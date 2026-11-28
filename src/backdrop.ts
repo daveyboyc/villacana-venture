@@ -1,7 +1,11 @@
 import * as THREE from "three";
 import data from "../data/backdrop.json";
+import gregorioSurroundings from "../data/gregorio_surroundings.json";
+import gregorioRestaurant from "../data/gregorio_restaurant.json";
 import { asset } from "./asset";
+import { closestOnSegment, pointInRing } from "./geom";
 import { addSprites, type SpriteKind, type SpritePlacement } from "./sprites";
+import type { Vec2 } from "./types";
 
 /**
  * The trees and mountains beyond the resort (data/backdrop.json, scripts/build_backdrop.py):
@@ -22,9 +26,47 @@ export function inResortBlock(x: number, z: number): boolean {
   return tx >= bx0 && tx <= bx1 && tz >= bz0 && tz <= bz1;
 }
 
+/**
+ * Aerial backdrop fill was placed before Gregorio's driveway existed, and several
+ * trunks landed on the grey-sett ramp and forecourt. Those canopies are already
+ * represented by the surroundings planting, so skip any backdrop trunk on (or
+ * within a short clearance of) the modelled paving or the restaurant itself.
+ */
+const PAVING_CLEARANCE = 0.8;
+const gregorioPavedRings: Vec2[][] = [
+  gregorioSurroundings.drivewayForecourt.ring as Vec2[],
+  gregorioRestaurant.mainBuilding.ring as Vec2[],
+  gregorioRestaurant.terrace.ring as Vec2[],
+];
+const luzPoints = gregorioSurroundings.calleDeLaLuz.points as Vec2[];
+const luzHalf = gregorioSurroundings.calleDeLaLuz.width / 2;
+
+function distToRing(x: number, z: number, ring: Vec2[]): number {
+  let best = Infinity;
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i], b = ring[(i + 1) % ring.length];
+    best = Math.min(best, closestOnSegment(x, z, a[0], a[1], b[0], b[1]).d);
+  }
+  return best;
+}
+
+function distToPolyline(x: number, z: number, points: Vec2[]): number {
+  let best = Infinity;
+  for (let i = 0; i < points.length - 1; i++) {
+    best = Math.min(best, closestOnSegment(x, z, points[i][0], points[i][1], points[i + 1][0], points[i + 1][1]).d);
+  }
+  return best;
+}
+
+function onGregorioPaving(x: number, z: number): boolean {
+  if (distToPolyline(x, z, luzPoints) <= luzHalf + PAVING_CLEARANCE) return true;
+  return gregorioPavedRings.some((ring) => pointInRing(x, z, ring) || distToRing(x, z, ring) <= PAVING_CLEARANCE);
+}
+
 export function addBackdropTrees(scene: THREE.Scene, courts: { x: number; z: number }[]): void {
   const near = new Map<SpriteKind, SpritePlacement[]>(), far = new Map<SpriteKind, SpritePlacement[]>();
   for (const [kind, x, z, scale] of trees) {
+    if (onGregorioPaving(x, z)) continue;
     const close = kind !== "palm" && courts.some((c) => Math.hypot(c.x - x, c.z - z) < NEAR);
     const list = close ? near : far;
     if (!list.has(kind)) list.set(kind, []);
