@@ -1,5 +1,6 @@
 import { wallGuides } from './wall-guides';
 import { createShotgun } from "./shotgun";
+import { createPlayLoader } from "./play-loader";
 import {replacesLaneGroundOpening,inLaneFrontageBand} from "./middle-pool-lane-frontages";
 import {inspectionTargets} from "./inspection-targets";
 import {bindWalkControls} from "./walk-controls";
@@ -114,6 +115,7 @@ const phoneInspect=navigator.maxTouchPoints>0&&matchMedia("(max-width:900px), (m
 if(phoneInspect)document.body.classList.add("mobile-inspect");
 const pageQuery=new URLSearchParams(location.search);
 const shotgunMode=pageQuery.get("weapon")==="shotgun";
+const playLoader=shotgunMode?createPlayLoader():null;
 const detailMode=pageQuery.get("details");
 const layoutOnly=detailMode==="1"?false:detailMode==="0"?true:!phoneInspect;
 document.body.dataset.details=layoutOnly?"0":"1";
@@ -151,6 +153,7 @@ const canvas = document.querySelector<HTMLCanvasElement>("#scene")!;
 const input: InputState = { moveX: 0, moveZ: 0, run: false, jump: false, lookDx: 0, lookDy: 0, zoom: 0, interact: false };
 
 if(new URLSearchParams(location.search).get('study')==='silvia'){
+  playLoader?.dispose();
   if(!embedded)trackEvent('session_started',{entry:'silvia_study',initial_view:'study',device_type:detectDeviceType(),viewport_width:innerWidth,viewport_height:innerHeight});
   void import('./silvia-study').then(m=>m.bootSilviaStudy());
 }else{
@@ -158,13 +161,17 @@ if(new URLSearchParams(location.search).get('study')==='silvia'){
     const p=new URLSearchParams(location.search);
     trackEvent('session_started',{entry:'slice',initial_view:p.get('view')==='walk'?'walk':'overview',device_type:detectDeviceType(),viewport_width:innerWidth,viewport_height:innerHeight,initial_area:p.get('area'),initial_photo:p.get('photo')});
   }
-  void boot();
+  void boot().catch((err)=>{
+    playLoader?.error(err instanceof Error?err.message:"Could not load the resort.");
+    console.error(err);
+  });
 }
 
 async function boot(): Promise<void> {
   const photoView = photoCamera();
   const detailLink=document.querySelector<HTMLAnchorElement>("#layout-details")!;
   const detailUrl=new URL(location.href);if(layoutOnly)detailUrl.searchParams.set("details","1");else detailUrl.searchParams.delete("details");detailLink.href=detailUrl.pathname+detailUrl.search;detailLink.textContent=layoutOnly?"Layout · show details":"Details · show layout";
+  await playLoader?.step(5, "Fetching resort map…");
   const skeleton = (await (await fetch(asset("/map/skeleton.json"))).json()) as Skeleton;
   if (skeleton.boundaryReference) lowered = loweredRoads(skeleton.boundaryReference);
   suppressInEvaLawn(skeleton);
@@ -245,6 +252,7 @@ async function boot(): Promise<void> {
   // turns it off to compare.
   const batching=!photoView&&!new URLSearchParams(location.search).has("export")&&new URLSearchParams(location.search).get("batch")!=="0";
   const detailSteps:{build:DetailBuild;spatial?:boolean}[]=[];
+  await playLoader?.step(15, "Building terrain & pools…");
   const planting=await addGround(scene, skeleton, centre, poolRings,buildings.some(b=>b.id===SILVIA_HOST));
   if(planting)detailSteps.push({build:planting,spatial:true});
   addFrontageDivisions(scene);
@@ -252,6 +260,7 @@ async function boot(): Promise<void> {
   const backdrop=new THREE.Scene();backdrop.visible=!layoutOnly;backdrop.userData.noDrape=true;backdrop.userData.noOcclusion=true;scene.add(backdrop);
   addRidge(scene);
   addBuildings(scene, buildings, skeleton.floorHeight);
+  await playLoader?.step(30, "Building seafront & courtyards…");
   // Tiled roof-edge parapets measured through solved photo cameras (data/plain_fronts.json parapets).
   addStationParapets(scene, (id) => { const b = buildings.find((x) => x.id === id); if (!b) return undefined; const c = centroid(b.ring); return siteY(c.x, c.z) + b.floors * skeleton.floorHeight; });
   const host=buildings.find(b=>b.id===SILVIA_HOST);
@@ -347,6 +356,7 @@ async function boot(): Promise<void> {
   if(!layoutOnly)detailSteps.push({build:(into)=>{addGardenWalls(into, walls, skeleton.boundaryReference);addGardenGates(into, gates, walls);}});
   // The trees and hills beyond the resort show only on a walk with details on.
   if(!layoutOnly)detailSteps.push({build:()=>addBackdrop(backdrop)});
+  await playLoader?.step(45, "Building streets & gardens…");
   // Front gardens and facade details across the north pool (data/north_pool_frontages.json).
   addNorthPoolFrontageStructure(scene);
   if(!layoutOnly)detailSteps.push({build:(into)=>addNorthPoolFrontageDetails(into)});
@@ -515,7 +525,7 @@ async function boot(): Promise<void> {
   type WalkingView='first'|'third';
   const validView=(v:string|null):v is WalkingView=>v==='first'||v==='third';
   const queryView=new URLSearchParams(location.search).get('camera');
-  let walkingView:WalkingView|null=shotgunMode?'first':validView(queryView)?queryView:null;
+  let walkingView:WalkingView|null=validView(queryView)?queryView:shotgunMode?'first':null;
   if(!walkingView){try{const stored=localStorage.getItem('villacana.walk-camera');if(validView(stored))walkingView=stored;}catch{/* Private browsing may deny storage. */}}
   const chooseView=(mode:WalkingView)=>{
     walkingView=mode;pitch=.45;resetPointers();
@@ -708,7 +718,10 @@ async function boot(): Promise<void> {
   // Nearest first: rings of distance from where the camera looks when the details start.
   const RINGS=[60,140,Infinity];
   const pendingDetails:(()=>void)[]=[];
+  let totalDetailSteps=0;
+  let playLoaderDone=false;
   if(!deferDetails){for(const step of detailSteps)runDetail(step,()=>true);detailSteps.length=0;}
+  await playLoader?.step(58, "Draping terrain & batching…");
   // Everything is built on the flat; now lift it onto the ground heights.
   drapeScene(scene, buildings);
   settleMiddlePoolPathCover(scene);
@@ -729,9 +742,12 @@ async function boot(): Promise<void> {
     available:()=>!overview&&!references.active()&&canvas.dataset.ready==='true'&&(!embedded||parent.document.body.dataset.appView!=='map'),
     resetInput:()=>resetPointers(),
     resetPlayer:()=>{player.place(spawn[0],spawn[1],0);player.y=world.groundHeight?.(player.x,player.z)??0;camYaw=Math.atan2(start.x-spawn[0],-(start.z-spawn[1]));pitch=.45;},
+    cameraMode:()=>walkingView==='third'?'third':'first',
+    setCameraMode:(mode)=>chooseView(mode),
   }):null;
 
   if(batching)batchStatic(scene);
+  playLoader?.set(65, "Loading resort details…");
   const patioGuides=wallGuides(scene,liveGroundY,(points)=>{
     const at=centroid(points);overviewCentre.set(at.x,liveGroundY(at.x,at.z)+.5,at.z);
     const span=Math.max(...points.map(p=>Math.hypot(p[0]-at.x,p[1]-at.z)));
@@ -863,7 +879,7 @@ async function boot(): Promise<void> {
     stroll.sample(performance.now(), overview, player.x, player.z, overviewCentre.x, overviewCentre.z);
 
     const inCloseSpace=!!host && (silviaCloseCamera(player.x,player.z)||(host.holes??[]).some(r=>pointInRing(player.x,player.z,r)));
-    const firstPerson=!overview && (shotgunMode||walkingView==='first'||(walkingView===null&&inCloseSpace));
+    const firstPerson=!overview && (walkingView==='first'||(walkingView===null&&(shotgunMode||inCloseSpace)));
     document.querySelector('#camera-first')!.setAttribute('aria-pressed',String(firstPerson));
     document.querySelector('#camera-third')!.setAttribute('aria-pressed',String(!overview&&!firstPerson));
     document.querySelector<HTMLElement>('#walk-pad')!.hidden=overview;
@@ -939,7 +955,7 @@ async function boot(): Promise<void> {
         if(hit){const reach=Math.max(.15,hit.distance-.2);camera.position.copy(target).addScaledVector(walkCameraDirection,reach);player.group.visible=reach>2.2;}
       }
     }
-    const walkingFov=shotgunMode&&!overview?70:!overview&&!firstPerson&&inCloseSpace?70:55;
+    const walkingFov=shotgunMode&&!overview&&firstPerson?70:!overview&&!firstPerson&&inCloseSpace?70:55;
     if(camera.fov!==walkingFov){camera.fov=walkingFov;camera.updateProjectionMatrix();}
     camera.lookAt(target);
     // Looking through a photo's camera replaces the walking camera (src/photo-camera.ts).
@@ -969,10 +985,21 @@ async function boot(): Promise<void> {
         if(r===0){for(const step of detailSteps)if(!step.spatial)pendingDetails.push(()=>runDetail(step,()=>true));pendingDetails.push(startKit);}
       }
       detailSteps.length=0;
-    }else if(pendingDetails.length)pendingDetails.shift()!();
+      totalDetailSteps=pendingDetails.length;
+    }else if(pendingDetails.length){
+      pendingDetails.shift()!();
+      if(playLoader&&totalDetailSteps>0){
+        const completed=totalDetailSteps-pendingDetails.length;
+        playLoader.set(65+Math.round((completed/Math.max(1,totalDetailSteps))*35),`Loading resort details (${completed}/${totalDetailSteps})…`);
+      }
+    }
     // Ready for checks and photo renders once the details (if shown) are all in.
     canvas.dataset.details=layoutOnly?"off":pendingDetails.length||detailSteps.length?"loading":"done";
-    if(!pendingDetails.length&&!detailSteps.length)canvas.dataset.ready="true";canvas.dataset.player=`${player.x.toFixed(3)},${player.z.toFixed(3)}`;canvas.dataset.closeCamera=String(closeCamera);canvas.dataset.cameraView=overview?"overview":firstPerson?"first":"third";canvas.dataset.move=`${input.moveX.toFixed(2)},${input.moveZ.toFixed(2)}`;canvas.dataset.yaw=camYaw.toFixed(4);
+    if(!pendingDetails.length&&!detailSteps.length){
+      canvas.dataset.ready="true";
+      if(playLoader&&!playLoaderDone){playLoaderDone=true;playLoader.done();}
+    }
+    canvas.dataset.player=`${player.x.toFixed(3)},${player.z.toFixed(3)}`;canvas.dataset.closeCamera=String(closeCamera);canvas.dataset.cameraView=overview?"overview":firstPerson?"first":"third";canvas.dataset.move=`${input.moveX.toFixed(2)},${input.moveZ.toFixed(2)}`;canvas.dataset.yaw=camYaw.toFixed(4);
 
     input.jump = false;
     input.lookDx = 0;
