@@ -3871,6 +3871,19 @@
      "features": [],
      "tasks": [],
      "state": "open"
+    },
+    {
+     "id": "photo-picasso-west-front-patios",
+     "area": "picasso",
+     "kind": "photo",
+     "ask": "Walk down Calle de Picasso (the footpath west of the car park) from the north entrance to Calle Eva and take one straight-on photo of each house's front garden/patio (walls, timber gates, hedges, piers and porches), plus one angled view along each of the three terraces, and note which house IMG_3196.jpg shows.",
+     "why": "The 15 front patios along terraces 6265501, 6266801 and 6365201 are traced from Esri World Imagery zoom 19 and filled in from IMG_3196.jpg (the only ground photo of the house fronts, house identity unconfirmed); all are marked inferred until ground photos arrive.",
+     "photoRequest": "picasso-west-front-patios",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
     }
    ],
    "cameras": [
@@ -8729,6 +8742,19 @@
      "ask": "From the middle of the forecourt by the pool building, photograph square-on: the 90 MILES building's front (its sign, awning, stepped wall and door) looking south-west, the hotel's low block with the grey containers and the low white garden wall looking north-east, and the low walls and parking on the east side by the plane-tree garden.",
      "why": "IMG_3118 and IMG_3119 see the forecourt only along the road from 20-30 m; the 90 MILES block's depth and lower front, the garden wall's ends and the east side's low walls are read from bearings and the 2015 survey (task picasso-beach-forecourt-buildings)",
      "photoRequest": "picasso-forecourt-square-on",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-picasso-west-front-patios",
+     "area": "picasso",
+     "kind": "photo",
+     "ask": "Walk down Calle de Picasso (the footpath west of the car park) from the north entrance to Calle Eva and take one straight-on photo of each house's front garden/patio (walls, timber gates, hedges, piers and porches), plus one angled view along each of the three terraces, and note which house IMG_3196.jpg shows.",
+     "why": "The 15 front patios along terraces 6265501, 6266801 and 6365201 are traced from Esri World Imagery zoom 19 and filled in from IMG_3196.jpg (the only ground photo of the house fronts, house identity unconfirmed); all are marked inferred until ground photos arrive.",
+     "photoRequest": "picasso-west-front-patios",
      "status": "open",
      "sources": [],
      "features": [],

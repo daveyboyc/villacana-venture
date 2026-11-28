@@ -1012,7 +1012,11 @@
       "radius": 8,
       "since": "2026-11-24",
       "status": "answered",
-      "answeredBy": ["google-maps/03-street-view-loira-entry-barrier-2024-10.jpg", "google-maps/04-street-view-bolivia-exit-barrier-2024-10.jpg", "google-maps/05-3d-top-down-car-park-north-entrance.jpg"],
+      "answeredBy": [
+        "google-maps/03-street-view-loira-entry-barrier-2024-10.jpg",
+        "google-maps/04-street-view-bolivia-exit-barrier-2024-10.jpg",
+        "google-maps/05-3d-top-down-car-park-north-entrance.jpg"
+      ],
       "note": "25 Nov 2026: answered by Dave's Google imagery rather than a new ground photo. Street View from Calle Loira and Calle Bolivia (Oct 2024) and the Google 3D top-down view (reference/google-maps/03-05) settle the corner: the entry barrier closes the west lane beside the gatehouse island and the exit barrier the east lane at the long wall's north end; both are built (data/picasso_car_park.json barriers, data/ground_plan_picasso.json). The CALLE DE PICASSO plinth, lawn strip and brick path west of the entry lane are still to trace (task picasso-car-park-north-entrance)."
     },
     {
@@ -1121,6 +1125,24 @@
       "priority": 2,
       "radius": 8,
       "since": "2026-11-27",
+      "status": "open"
+    },
+    {
+      "id": "picasso-west-front-patios",
+      "area": "picasso",
+      "at": [
+        -92.0,
+        -10.0
+      ],
+      "look": [
+        -96.5,
+        -12.5
+      ],
+      "ask": "Walk down Calle de Picasso (the footpath west of the car park) from the north entrance to Calle Eva and take one straight-on photo of each house's front garden/patio (walls, timber gates, hedges, piers and porches), plus one angled view along each of the three terraces, and note which house IMG_3196.jpg shows.",
+      "why": "The 15 front patios along terraces 6265501, 6266801 and 6365201 are traced from Esri World Imagery zoom 19 and filled in from IMG_3196.jpg (the only ground photo of the house fronts, house identity unconfirmed); all are marked inferred until ground photos arrive.",
+      "priority": 2,
+      "radius": 15,
+      "since": "2026-11-28",
       "status": "open"
     }
   ]

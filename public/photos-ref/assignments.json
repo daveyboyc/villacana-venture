@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 579,
-  "photosCitedByModel": 276,
-  "modelFeaturesWithPhotoCitations": 316
+  "features": 594,
+  "photosCitedByModel": 277,
+  "modelFeaturesWithPhotoCitations": 317
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -25663,7 +25663,9 @@
      "angleOffset": 26.1
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "picasso_front_patios.json:picasso-patio-s4"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -55.0,

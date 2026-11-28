@@ -73,6 +73,16 @@
       "path": "public/photos-ref/IMG_3106.jpg"
     },
     {
+      "id": "IMG_3118.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3118.jpg"
+    },
+    {
+      "id": "IMG_3119.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3119.jpg"
+    },
+    {
       "id": "IMG_3120.jpg",
       "private": false,
       "path": "public/photos-ref/IMG_3120.jpg"
@@ -123,14 +133,29 @@
       "path": "public/photos-ref/IMG_3129.jpg"
     },
     {
-      "id": "IMG_3130.jpg",
+      "id": "IMG_3134.jpg",
       "private": false,
-      "path": "public/photos-ref/IMG_3130.jpg"
+      "path": "public/photos-ref/IMG_3134.jpg"
     },
     {
-      "id": "IMG_3131.jpg",
+      "id": "IMG_3184.jpg",
       "private": false,
-      "path": "public/photos-ref/IMG_3131.jpg"
+      "path": "public/photos-ref/IMG_3184.jpg"
+    },
+    {
+      "id": "IMG_3189.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3189.jpg"
+    },
+    {
+      "id": "IMG_3194.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3194.jpg"
+    },
+    {
+      "id": "IMG_3196.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3196.jpg"
     },
     {
       "id": "ref:apple-maps/07-3d-north-pool-looking-east-to-picasso.png",
@@ -141,6 +166,36 @@
       "id": "ref:apple-maps/12-3d-main-pool-east-steps-picasso.png",
       "private": true,
       "path": "reference/apple-maps/12-3d-main-pool-east-steps-picasso.png"
+    },
+    {
+      "id": "ref:google-maps/03-street-view-loira-entry-barrier-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/03-street-view-loira-entry-barrier-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/04-street-view-bolivia-exit-barrier-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/04-street-view-bolivia-exit-barrier-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg",
+      "private": true,
+      "path": "reference/google-maps/05-3d-top-down-car-park-north-entrance.jpg"
+    },
+    {
+      "id": "ref:google-maps/06-street-view-bolivia-gatehouse-north-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/06-street-view-bolivia-gatehouse-north-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/07-street-view-bolivia-gatehouse-window-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/07-street-view-bolivia-gatehouse-window-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/08-street-view-bolivia-exit-lane-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/08-street-view-bolivia-exit-lane-2024-10.jpg"
     }
   ],
   "features": [],

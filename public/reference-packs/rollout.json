@@ -1,7 +1,7 @@
 {
   "about": "Area counts overlap. Pilot source annotation is distinct from complete area inventory or placement approval. Templates are uninspected candidates.",
-  "uniqueReferences": 670,
-  "uniquePublicPhotos": 639,
+  "uniqueReferences": 683,
+  "uniquePublicPhotos": 646,
   "annotatedSources": 6,
   "areas": [
     {
@@ -37,8 +37,8 @@
     {
       "id": "cervantes",
       "name": "Calle Miguel de Cervantes",
-      "references": 87,
-      "publicPhotos": 87,
+      "references": 89,
+      "publicPhotos": 89,
       "privateReferences": 0,
       "annotatedSources": [],
       "status": "not-started",
@@ -77,8 +77,8 @@
     {
       "id": "main-pool",
       "name": "Main pool",
-      "references": 47,
-      "publicPhotos": 42,
+      "references": 44,
+      "publicPhotos": 39,
       "privateReferences": 5,
       "annotatedSources": [],
       "status": "not-started",
@@ -117,9 +117,9 @@
     {
       "id": "north-lanes",
       "name": "Loira, Bolivia, Alberto and Isabel",
-      "references": 35,
-      "publicPhotos": 35,
-      "privateReferences": 0,
+      "references": 42,
+      "publicPhotos": 36,
+      "privateReferences": 6,
       "annotatedSources": [],
       "status": "not-started",
       "wave": 4
@@ -127,9 +127,9 @@
     {
       "id": "picasso",
       "name": "Pintor Picasso and the car park",
-      "references": 25,
-      "publicPhotos": 23,
-      "privateReferences": 2,
+      "references": 36,
+      "publicPhotos": 28,
+      "privateReferences": 8,
       "annotatedSources": [],
       "status": "not-started",
       "wave": 4

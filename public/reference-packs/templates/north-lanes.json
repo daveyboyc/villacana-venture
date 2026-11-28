@@ -33,6 +33,11 @@
       "path": "public/photos-ref/IMG_3130.jpg"
     },
     {
+      "id": "IMG_3131.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3131.jpg"
+    },
+    {
       "id": "IMG_3132.jpg",
       "private": false,
       "path": "public/photos-ref/IMG_3132.jpg"
@@ -191,6 +196,36 @@
       "id": "IMG_3170.jpg",
       "private": false,
       "path": "public/photos-ref/IMG_3170.jpg"
+    },
+    {
+      "id": "ref:google-maps/03-street-view-loira-entry-barrier-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/03-street-view-loira-entry-barrier-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/04-street-view-bolivia-exit-barrier-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/04-street-view-bolivia-exit-barrier-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg",
+      "private": true,
+      "path": "reference/google-maps/05-3d-top-down-car-park-north-entrance.jpg"
+    },
+    {
+      "id": "ref:google-maps/06-street-view-bolivia-gatehouse-north-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/06-street-view-bolivia-gatehouse-north-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/07-street-view-bolivia-gatehouse-window-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/07-street-view-bolivia-gatehouse-window-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/08-street-view-bolivia-exit-lane-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/08-street-view-bolivia-exit-lane-2024-10.jpg"
     }
   ],
   "features": [],

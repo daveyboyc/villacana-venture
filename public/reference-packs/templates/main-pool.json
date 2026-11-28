@@ -213,21 +213,6 @@
       "path": "public/photos-ref/IMG_3119.jpg"
     },
     {
-      "id": "IMG_3120.jpg",
-      "private": false,
-      "path": "public/photos-ref/IMG_3120.jpg"
-    },
-    {
-      "id": "IMG_3121.jpg",
-      "private": false,
-      "path": "public/photos-ref/IMG_3121.jpg"
-    },
-    {
-      "id": "IMG_3122.jpg",
-      "private": false,
-      "path": "public/photos-ref/IMG_3122.jpg"
-    },
-    {
       "id": "ref:apple-maps/05-top-down-main-pool-and-lawn.png",
       "private": true,
       "path": "reference/apple-maps/05-top-down-main-pool-and-lawn.png"
