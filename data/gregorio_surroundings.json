@@ -147,7 +147,9 @@
     "trees": [
       { "kind": "tree", "at": [-118.8, -77.2], "yOffset": 0.52, "scale": 1.45, "note": "Large multi-trunked broadleaf tree on the NE curved lawn island (Street View Oct 2024)" },
       { "kind": "tree", "at": [-127.6, -72.4], "yOffset": 0.42, "scale": 1.35, "note": "Spreading broadleaf tree on the SW raised lawn behind the sign (Street View Oct 2024)" },
-      { "kind": "tree", "at": [-134.5, -67.8], "yOffset": 0.40, "scale": 1.15, "note": "Tree on SW raised lawn (Street View Oct 2024)" }
+      { "kind": "tree", "at": [-134.5, -67.8], "yOffset": 0.40, "scale": 1.15, "note": "Tree on SW raised lawn (Street View Oct 2024)" },
+      { "kind": "norfolk_pine", "at": [-126.8, -69.0], "yOffset": 0.42, "scale": 0.58, "note": "Norfolk Island pine (monkey-puzzle kind) immediately west of the BAR RESTAURANTE GREGORIO sign on the SW raised lawn (Street View 90c17588, Oct 2024). Scale 0.58 of the 26 m model, about 15 m." },
+      { "kind": "norfolk_pine", "at": [-132.5, -98.5], "yOffset": 0.08, "scale": 0.58, "note": "Norfolk Island pine east of the restaurant, just past the SE end of the forecourt wall (website banner branches, gal_entrada.jpg, Street View 90c17588 right skyline). Scale 0.58, about 15 m." }
     ],
     "palms": [
       { "at": [-130.5, -66.8], "yOffset": 0.40, "scale": 0.78 },
