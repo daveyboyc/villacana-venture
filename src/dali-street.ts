@@ -7,7 +7,8 @@ import { pointInRing } from "./geom";
 import { surfaceTexture } from "./materials";
 import { siteY } from "./terrain";
 import { lanternPost } from "./lantern-post";
-import { inDaliStrip } from "./dali-strip-levels";
+import { daliStripSurface, inDaliStrip } from "./dali-strip-levels";
+import { inDoorSillReview } from "./door-sills";
 import type { Vec2 } from "./types";
 
 const fence = layout.barriers.find((b) => b.id === street.fence.barrierId);
@@ -109,6 +110,41 @@ function solid(positions: number[], material: THREE.Material, name: string): THR
   return mesh;
 }
 
+/** Terrain-following box ribbon along a segment [a, b], subdivided every ~1.5 m so it tracks siteY cleanly. */
+function addRibbon(
+  out: number[],
+  a: Vec2,
+  b: Vec2,
+  ox: number,
+  oz: number,
+  offset: number,
+  width: number,
+  bottomY: number,
+  topY: number,
+): void {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const n = Math.max(1, Math.ceil(len / 1.5));
+  const half = width / 2;
+  const pt = (t: number, d: number): Vec2 => [
+    a[0] + (b[0] - a[0]) * t + ox * (offset + d),
+    a[1] + (b[1] - a[1]) * t + oz * (offset + d),
+  ];
+  const v = (p: Vec2, yOff: number): number[] => [p[0], siteY(p[0], p[1]) + yOff, p[1]];
+  for (let k = 0; k < n; k++) {
+    const t0 = k / n, t1 = (k + 1) / n;
+    const l0 = pt(t0, -half), r0 = pt(t0, half);
+    const l1 = pt(t1, -half), r1 = pt(t1, half);
+    // Top face
+    quad(out, v(l0, topY), v(l1, topY), v(r1, topY), v(r0, topY));
+    // Left (road-side) face
+    quad(out, v(l0, bottomY), v(l0, topY), v(l1, topY), v(l1, bottomY));
+    // Right (outer) face
+    quad(out, v(r1, bottomY), v(r1, topY), v(r0, topY), v(r0, bottomY));
+    if (k === 0) quad(out, v(r0, bottomY), v(r0, topY), v(l0, topY), v(l0, bottomY));
+    if (k === n - 1) quad(out, v(l1, bottomY), v(l1, topY), v(r1, topY), v(r1, bottomY));
+  }
+}
+
 /**
  * The house-side walk is a step up from the asphalt. IMG_2291, IMG_2292 and
  * IMG_2293 show a white kerb, grass and terracotta tiles 0.10–0.15 m above the
@@ -128,28 +164,31 @@ function addSidewalk(group: THREE.Group): void {
     const [ea, eb] = edge;
     const mid: Vec2 = [(ea[0] + eb[0]) / 2, (ea[1] + eb[1]) / 2];
     if (onBuiltFootpath(mid)) continue;
+    // Seaward turning stub beside the coastal wall (IMG_2284, IMG_2989) has no lawn/footpath behind it.
+    if (mid[1] > 217) continue;
     const hit = roadHit(mid);
     const n = Math.hypot(mid[0] - hit.x, mid[1] - hit.z) || 1;
     const ox = (mid[0] - hit.x) / n, oz = (mid[1] - hit.z) / n;
     const walkMid = shift(mid, ox, oz, kerbW + lawnW + pathW / 2);
     if (insideHouse(walkMid)) continue;
     // Generated filler: in 1 m pieces, left out where the photographed strip (src/dali-strip-levels.ts,
-    // IMG_3082-3089) shows a wider lawn and a sunk path instead.
+    // IMG_3082-3089) or door-sills (footpath kerb / south arch approach) already defines the surface.
     const pieces = Math.max(1, Math.ceil(Math.hypot(eb[0] - ea[0], eb[1] - ea[1])));
     for (let i = 0; i < pieces; i++) {
-    const a: Vec2 = [ea[0] + (eb[0] - ea[0]) * i / pieces, ea[1] + (eb[1] - ea[1]) * i / pieces];
-    const b: Vec2 = [ea[0] + (eb[0] - ea[0]) * (i + 1) / pieces, ea[1] + (eb[1] - ea[1]) * (i + 1) / pieces];
-    const pm: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    if ([0.3, kerbW + lawnW / 2, kerbW + lawnW + pathW / 2].some((d) => inDaliStrip(...shift(pm, ox, oz, d)))) continue;
-    const k0 = a, k1 = b;
-    const l0 = shift(a, ox, oz, kerbW), l1 = shift(b, ox, oz, kerbW);
-    const g0 = shift(a, ox, oz, kerbW + lawnW), g1 = shift(b, ox, oz, kerbW + lawnW);
-    const p0 = shift(a, ox, oz, kerbW + lawnW + pathW), p1 = shift(b, ox, oz, kerbW + lawnW + pathW);
-    top(stone, k0, k1, l1, l0, KERB + 0.012);
-    riser(stone, k0, k1, KERB + 0.012);
-    top(lawn, l0, l1, g1, g0, KERB - 0.01);
-    top(path, g0, g1, p1, p0, KERB);
-    riser(path, g0, g1, KERB);
+      const a: Vec2 = [ea[0] + (eb[0] - ea[0]) * i / pieces, ea[1] + (eb[1] - ea[1]) * i / pieces];
+      const b: Vec2 = [ea[0] + (eb[0] - ea[0]) * (i + 1) / pieces, ea[1] + (eb[1] - ea[1]) * (i + 1) / pieces];
+      const pm: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const samples = [0.3, kerbW + lawnW / 2, kerbW + lawnW + pathW / 2].map((d) => shift(pm, ox, oz, d));
+      if (samples.some((p) => inDaliStrip(p[0], p[1]) || inDoorSillReview(p[0], p[1]))) continue;
+      const k0 = a, k1 = b;
+      const l0 = shift(a, ox, oz, kerbW), l1 = shift(b, ox, oz, kerbW);
+      const g0 = shift(a, ox, oz, kerbW + lawnW), g1 = shift(b, ox, oz, kerbW + lawnW);
+      const p0 = shift(a, ox, oz, kerbW + lawnW + pathW), p1 = shift(b, ox, oz, kerbW + lawnW + pathW);
+      top(stone, k0, k1, l1, l0, KERB + 0.012);
+      riser(stone, k0, k1, KERB + 0.012);
+      top(lawn, l0, l1, g1, g0, KERB - 0.01);
+      top(path, g0, g1, p1, p0, KERB);
+      riser(path, g0, g1, KERB);
     }
   }
   if (stone.length) group.add(solid(stone, kerbMat, "dali-sidewalk-kerb"), solid(lawn, grass, "dali-sidewalk-lawn"), solid(path, tiles, "dali-sidewalk"));
@@ -159,21 +198,22 @@ function addSidewalk(group: THREE.Group): void {
 export function addDaliStreet(scene: THREE.Scene): void {
   const group = new THREE.Group();
   group.name = "dali-street-scene";
-  const concrete = new THREE.MeshStandardMaterial({ color: "#e4e0d4", roughness: 0.92 });
-  const white = new THREE.MeshStandardMaterial({ color: "#f4f1e8", roughness: 0.8 });
+  // Every child is built at live siteY(x, z): prevent drapeScene from lifting the whole 230 m group rigidly.
+  group.userData.noDrape = true;
+  const concrete = new THREE.MeshStandardMaterial({ color: "#e4e0d4", roughness: 0.92, side: THREE.DoubleSide });
+  const white = new THREE.MeshStandardMaterial({ color: "#f4f1e8", roughness: 0.8, side: THREE.DoubleSide });
   const dressed = daliDressedFence();
   const { plinthHeight, plinthThickness, curbHeight, curbWidth, curbOffset, curbBase } = street.fence;
+  const plinthPos: number[] = [];
+  const curbPos: number[] = [];
   for (let i = 0; i < dressed.length - 1; i++) {
     const a = dressed[i], b = dressed[i + 1];
-    const dx = b[0] - a[0], dz = b[1] - a[1], length = Math.hypot(dx, dz);
-    const angle = Math.atan2(dz, dx);
-    const mid: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
     const [ox, oz] = outward(a, b);
-    const plinth = box(length, plinthHeight, plinthThickness, concrete, street.fence.id, mid[0], plinthHeight / 2, mid[1], -angle);
-    plinth.userData.structural = true;
-    group.add(plinth);
-    group.add(box(length, curbHeight, curbWidth, white, street.fence.id + "-curb", mid[0] - ox * curbOffset, curbBase + curbHeight / 2, mid[1] - oz * curbOffset, -angle));
+    addRibbon(plinthPos, a, b, ox, oz, 0, plinthThickness, -0.10, plinthHeight);
+    addRibbon(curbPos, a, b, ox, oz, -curbOffset, curbWidth, curbBase - 0.04, curbBase + curbHeight);
   }
+  if (plinthPos.length) group.add(solid(plinthPos, concrete, street.fence.id));
+  if (curbPos.length) group.add(solid(curbPos, white, street.fence.id + "-curb"));
   addSidewalk(group);
   scene.add(group);
   if (scene.userData.layoutOnly) return;
@@ -193,7 +233,8 @@ export function addDaliStreet(scene: THREE.Scene): void {
       const x = a[0] + dx / length * (at + piece / 2) + ox * hedge.outward;
       const z = a[1] + dz / length * (at + piece / 2) + oz * hedge.outward;
       if (!clear(x, z, Math.hypot(piece / 2, hedge.depth / 2))) continue;
-      hedgeGroup.add(box(piece, hedge.height, hedge.depth, hedgeMat, hedge.id, x, hedge.base + hedge.height / 2, z, -Math.atan2(dz, dx)));
+      const base = siteY(x, z) + hedge.base;
+      hedgeGroup.add(box(piece, hedge.height, hedge.depth, hedgeMat, hedge.id, x, base + hedge.height / 2, z, -Math.atan2(dz, dx)));
     }
   }
   if (hedgeGroup.children.length) group.add(hedgeGroup);
@@ -205,7 +246,8 @@ export function addDaliStreet(scene: THREE.Scene): void {
     if (!clear(x, z, street.lanterns.radius)) continue;
     const lamp = lanternPost({ height: street.lanterns.height, name: street.lanterns.id });
     const hit = roadHit([x, z]);
-    lamp.position.set(x, 0, z);
+    const y = daliStripSurface(x, z) ?? (siteY(x, z) + ASPHALT + KERB);
+    lamp.position.set(x, y, z);
     lamp.rotation.y = Math.atan2(hit.x - x, hit.z - z);
     lamps.add(lamp);
   }

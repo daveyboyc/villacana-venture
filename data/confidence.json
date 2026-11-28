@@ -1103,6 +1103,10 @@
       "level": "estimated",
       "why": "The pier and mailbox are photographed in IMG_3086 and IMG_3087. The pier's size is judged from the mailbox, and its position is ±0.5 m."
     },
+    "dali_car_park_details.json:dali-car-park-details": {
+      "level": "estimated",
+      "why": "Show-details parked cars (16 in marked bay centres), west eucalyptus tree screen, south lawn-strip bollard lamps, Eva-corner CCTV post and seaward turning-area yellow line, no-parking signs, modern lamp, gate shrub and coastal palm. All read from ground photos; no solved camera along Dalí yet."
+    },
     "street:picasso-access": {
       "level": "inferred",
       "why": "Calle de Picasso: seen at its north end behind the CALLE DE PICASSO plinth (IMG_3131); the rest traced from the pale band on the aerial (0.45 m rms) and Google's map label, not photographed. Width 1.8 m estimated; levels from the laser survey."
@@ -1711,20 +1715,6 @@
         "IMG_2971.jpg"
       ],
       "why": "A lower kerbed bed with a trained climber runs along the house under its barred windows north of the raised corner bed (IMG_2686, IMG_2969); not modelled (discrepancy elena-north-west-lower-bed)."
-    },
-    {
-      "id": "gap:dali-lawn-bollards",
-      "name": "Pintor Dalí · green bollard lamps with white globes on the lawn strip",
-      "at": [
-        -180.2,
-        88.9
-      ],
-      "photos": [
-        "IMG_3082.jpg",
-        "IMG_3083.jpg",
-        "IMG_3084.jpg"
-      ],
-      "why": "Short green bollard lamps with white globes stand on the lawn by the path kerb (IMG_3082-3084); not placed. The main-pool lawn bollard model (public/models/lawn/bollard.glb) may fit; their spacing needs a longer view."
     },
     {
       "id": "gap:picasso-west-path-garden-wall",

@@ -298,6 +298,9 @@ def features(s):
     cp_det=json.loads((ROOT/'data/picasso_car_park_details.json').read_text()) # Show-details trees, island planting, south accessible bays and parked cars
     cp_det_pts=[cp_det['island']['hedgeRing']['centre']]+[p['at'] for p in cp_det['centreRowPalms']['items']]+[p['at'] for p in cp_det['westStripTrees']['items']]+[p['at'] for p in cp_det['southEnd']['plants']]+[p['at'] for p in cp_det['eastRoadTrees']['items']]
     add('picasso_car_park_details.json:picasso-car-park-trees-and-cars',cp_det['name'],'reference feature','Esri aerial and unsolved ground photos (IMG_3097, 3098, 3100, 3125, 3129, 3189, 3194); Show details only',evidence=[e for e in cp_det['evidence'] if e!='map:ground'],points=cp_det_pts)
+    dali_det=json.loads((ROOT/'data/dali_car_park_details.json').read_text()) # Show-details parked cars, west eucalyptus screen, lawn bollards, CCTV post and seaward turning area details
+    dali_det_pts=list(dali_det['lawnBollards']['items'])+[dali_det['cctvPost']['at'],dali_det['seawardEnd']['seawardLamp']['at'],dali_det['seawardEnd']['gateShrub']['at'],dali_det['seawardEnd']['coastalPalm']['at']]+[s['at'] for s in dali_det['seawardEnd']['noParkingSigns']]
+    add('dali_car_park_details.json:dali-car-park-details',dali_det['name'],'reference feature','unsolved ground photos along Pintor Dalí; Show details only',evidence=dali_det['evidence'],points=dali_det_pts)
     fg=json.loads((ROOT/'data/picasso_formal_garden.json').read_text()) # formal parterre garden, fountain, directory sign and lower courtyard
     nw=fg['parterre']['nwCorner']
     add('picasso_formal_garden.json:picasso-formal-garden-nw','Formal parterre NW corner: kerb, boxwood hedge, topiary, yucca, directory sign and bench','reference feature','unsolved ground photos (IMG_3184, IMG_3097, IMG_3098) and Esri aerial',evidence=nw['evidence'],points=[nw['topiaryAt'],nw['yuccaAt'],nw['signAt'],nw['benchAt']])

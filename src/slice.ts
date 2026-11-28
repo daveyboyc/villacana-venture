@@ -49,6 +49,7 @@ import {addCervantesPatioWalls,cervantesPatioWallRings,inCervantesWallReview} fr
 import {addDaliThreshold,inDaliThreshold} from "./dali-threshold";
 import {addDaliStripLevels,daliStripPropLift} from "./dali-strip-levels";
 import {addDaliStreet} from "./dali-street";
+import {addDaliCarParkDetails} from "./dali-car-park-details";
 import {addFrontageDivisions,inReviewedFrontage} from "./frontages";
 import {addPoolDecks,onPoolDeck,paintPoolDecks} from "./pool-deck";
 import {addBackdropTrees,addRidge,inResortBlock} from "./backdrop";
@@ -398,6 +399,7 @@ async function boot(): Promise<void> {
   addPicassoEntranceStructure(scene); // north entrance: gatehouse wing walls and the CALLE DE PICASSO plinth (data/picasso_entrance_details.json)
   if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addPicassoEntranceDetails(into,keep)}); // north entrance windows, signs, pillar, lantern and planting
   if(!layoutOnly)detailSteps.push({build:(into)=>addPicassoCarParkDetails(into)}); // car park island planting, central-row palms, west-strip trees, south accessible bays and parked cars (data/picasso_car_park_details.json)
+  if(!layoutOnly)detailSteps.push({build:(into)=>addDaliCarParkDetails(into)}); // Dalí car park: parked cars, west eucalyptus screen, lawn bollards, Eva-corner CCTV and seaward turning details (data/dali_car_park_details.json)
   if(!layoutOnly)detailSteps.push({build:(into)=>addPicassoFormalGardenDetails(into)}); // formal parterre hedges, directory sign + solar lamp, bench, yucca and lower-courtyard trees (data/picasso_formal_garden.json)
   addMiddleSwGateway(scene);
   addNorthWestCanopies(scene,skeleton.buildings);
