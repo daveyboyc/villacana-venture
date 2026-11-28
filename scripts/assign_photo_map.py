@@ -298,6 +298,11 @@ def features(s):
     cp_det=json.loads((ROOT/'data/picasso_car_park_details.json').read_text()) # Show-details trees, island planting, south accessible bays and parked cars
     cp_det_pts=[cp_det['island']['hedgeRing']['centre']]+[p['at'] for p in cp_det['centreRowPalms']['items']]+[p['at'] for p in cp_det['westStripTrees']['items']]+[p['at'] for p in cp_det['southEnd']['plants']]+[p['at'] for p in cp_det['eastRoadTrees']['items']]
     add('picasso_car_park_details.json:picasso-car-park-trees-and-cars',cp_det['name'],'reference feature','Esri aerial and unsolved ground photos (IMG_3097, 3098, 3100, 3125, 3129, 3189, 3194); Show details only',evidence=[e for e in cp_det['evidence'] if e!='map:ground'],points=cp_det_pts)
+    fg=json.loads((ROOT/'data/picasso_formal_garden.json').read_text()) # formal parterre garden, fountain, directory sign and lower courtyard
+    nw=fg['parterre']['nwCorner']
+    add('picasso_formal_garden.json:picasso-formal-garden-nw','Formal parterre NW corner: kerb, boxwood hedge, topiary, yucca, directory sign and bench','reference feature','unsolved ground photos (IMG_3184, IMG_3097, IMG_3098) and Esri aerial',evidence=nw['evidence'],points=[nw['topiaryAt'],nw['yuccaAt'],nw['signAt'],nw['benchAt']])
+    ct=fg['courtyard']
+    add('picasso_formal_garden.json:picasso-formal-garden-interior-and-courtyard','Formal parterre interior, fountain and lower courtyard planting','reference feature','inferred from Esri aerial and Dave recollection (28 Nov 2026); no ground photo yet',evidence=[],ring=fg['parterre']['corners'],points=[fg['parterre']['fountain']['centre'],ct['shadeTree']['at'],ct['officePalm']['at'],*[p['at'] for p in ct['southPalms']]])
     garden=json.loads((ROOT/'data/cervantes_garden_door.json').read_text())
     wall_points=[[garden['origin'][i]+a*garden['along'][i] for i in range(2)] for a in [-garden['wallWidth']/2,garden['wallWidth']/2]]
     add('cervantes_garden_door.json:'+garden['id'],garden['name'],'reference feature','authored photo/levels interpretation',points=wall_points,evidence=garden['evidence'])
@@ -394,7 +399,7 @@ def features(s):
     plain_fronts=json.loads((ROOT/'data/plain_fronts.json').read_text())
     box=lambda b:[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]]
     for f in plain_fronts['fronts']+plain_fronts.get('bareWalls',[]):
-        add('plain_fronts.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['trust'],evidence=f['evidence'],ring=box(f['box']))
+        add('plain_fronts.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['trust'],evidence=[e for e in f['evidence'] if e!='map:ground'],ring=box(f['box']))
     for f in plain_fronts.get('parapets',[]):
         add('plain_fronts.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['trust'],evidence=f['evidence'],points=[f['from'],f['to']])
     # Front gardens and facade details across the north pool (data/north_pool_frontages.json, src/north-pool-frontages.ts).

@@ -1870,7 +1870,7 @@
     "generated": 274
    },
    "placement": {
-    "features": 41,
+    "features": 45,
     "verified": 0,
     "disputed": 13
    },
@@ -1963,8 +1963,8 @@
    },
    "confidence": {
     "photographed": 0,
-    "estimated": 40,
-    "inferred": 1,
+    "estimated": 43,
+    "inferred": 2,
     "registry": 0,
     "gaps": 8
    },
@@ -1973,9 +1973,9 @@
     "Footprints: 46% stand on surveyed roof; they barely correlate with the surveyed roofs, so no shift is measured.",
     "Photos: 28, 28 placed; no camera solved.",
     "Facades: 0 of 274 kit parts traced from photos.",
-    "How sure: 0 photographed, 40 estimated, 1 inferred, 8 known gaps.",
-    "Placement: 0 of 41 features verified, 19 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 14 still open; 10 evidence requests. This is not whole-area acceptance."
+    "How sure: 0 photographed, 43 estimated, 2 inferred, 8 known gaps.",
+    "Placement: 0 of 45 features verified, 19 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 14 still open; 12 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -2144,6 +2144,32 @@
       "state": "open"
      },
      {
+      "id": "photo-picasso-formal-garden-centre",
+      "area": "picasso",
+      "kind": "photo",
+      "ask": "From the west walk beside the formal parterre garden south-east of the Picasso car park, photograph across the centre of the parterre showing the circular fountain basin, the clipped low hedge ring, the four quadrant beds, and the opposite utility-row wall.",
+      "why": "IMG_3184 and IMG_3097 only show the NW corner of the parterre (kerb, boxwood hedge, lantana, yucca, topiary drum, VILLACANA directory sign and bench); the centre parterre layout and tiered fountain are inferred from the Esri aerial and Dave's recollection (28 Nov 2026).",
+      "photoRequest": "picasso-formal-garden-centre",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-picasso-office-east-courtyard",
+      "area": "picasso",
+      "kind": "photo",
+      "ask": "From the south end of the formal parterre or through the dark slatted gate on the service road, photograph the lower courtyard between the office east wall, the utility row and the pool building north wall, showing the ground surface, the large spreading shade tree, and the palms against the buildings.",
+      "why": "No ground photo sees the lower courtyard behind the dark slatted gate; its ground finish, unkerbed shade tree, Canary palm and four south fan palms are inferred from the Esri aerial (28 Nov 2026).",
+      "photoRequest": "picasso-office-east-courtyard",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
       "id": "photo-picasso-west-front-patios",
       "area": "picasso",
       "kind": "photo",
@@ -2161,7 +2187,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 10 spots",
+    "headline": "Photos needed: 12 spots",
     "requests": [
      {
       "id": "picasso-bin-store-front",
@@ -2255,6 +2281,38 @@
       ],
       "ask": "From the middle of the forecourt by the pool building, photograph square-on: the 90 MILES building's front (its sign, awning, stepped wall and door) looking south-west, the hotel's low block with the grey containers and the low white garden wall looking north-east, and the low walls and parking on the east side by the plane-tree garden.",
       "why": "IMG_3118 and IMG_3119 see the forecourt only along the road from 20-30 m; the 90 MILES block's depth and lower front, the garden wall's ends and the east side's low walls are read from bearings and the 2015 survey (task picasso-beach-forecourt-buildings)",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "picasso-formal-garden-centre",
+      "at": [
+       -41.0,
+       35.0
+      ],
+      "look": [
+       -36.8,
+       37.5
+      ],
+      "ask": "From the west walk beside the formal parterre garden south-east of the Picasso car park, photograph across the centre of the parterre showing the circular fountain basin, the clipped low hedge ring, the four quadrant beds, and the opposite utility-row wall.",
+      "why": "IMG_3184 and IMG_3097 only show the NW corner of the parterre (kerb, boxwood hedge, lantana, yucca, topiary drum, VILLACANA directory sign and bench); the centre parterre layout and tiered fountain are inferred from the Esri aerial and Dave's recollection (28 Nov 2026).",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "picasso-office-east-courtyard",
+      "at": [
+       -35.0,
+       48.0
+      ],
+      "look": [
+       -28.0,
+       54.0
+      ],
+      "ask": "From the south end of the formal parterre or through the dark slatted gate on the service road, photograph the lower courtyard between the office east wall, the utility row and the pool building north wall, showing the ground surface, the large spreading shade tree, and the palms against the buildings.",
+      "why": "No ground photo sees the lower courtyard behind the dark slatted gate; its ground finish, unkerbed shade tree, Canary palm and four south fan palms are inferred from the Esri aerial (28 Nov 2026).",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -3626,7 +3684,7 @@
     "generated": 2452
    },
    "placement": {
-    "features": 594,
+    "features": 600,
     "verified": 0,
     "disputed": 76
    },
@@ -3935,8 +3993,8 @@
    },
    "confidence": {
     "photographed": 95,
-    "estimated": 229,
-    "inferred": 38,
+    "estimated": 232,
+    "inferred": 41,
     "registry": 232,
     "gaps": 50
    },
@@ -3945,9 +4003,9 @@
     "Footprints: 82% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 662, 642 placed; 8 cameras solved, 3 stations holding.",
     "Facades: 30 of 2482 kit parts traced from photos.",
-    "How sure: 95 photographed, 229 estimated, 38 inferred, 50 known gaps.",
-    "Placement: 0 of 594 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 42 still open; 59 evidence requests. This is not whole-area acceptance."
+    "How sure: 95 photographed, 232 estimated, 41 inferred, 50 known gaps.",
+    "Placement: 0 of 600 features verified, 73 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 42 still open; 61 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -4813,6 +4871,32 @@
       "state": "open"
      },
      {
+      "id": "photo-picasso-formal-garden-centre",
+      "area": "picasso",
+      "kind": "photo",
+      "ask": "From the west walk beside the formal parterre garden south-east of the Picasso car park, photograph across the centre of the parterre showing the circular fountain basin, the clipped low hedge ring, the four quadrant beds, and the opposite utility-row wall.",
+      "why": "IMG_3184 and IMG_3097 only show the NW corner of the parterre (kerb, boxwood hedge, lantana, yucca, topiary drum, VILLACANA directory sign and bench); the centre parterre layout and tiered fountain are inferred from the Esri aerial and Dave's recollection (28 Nov 2026).",
+      "photoRequest": "picasso-formal-garden-centre",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-picasso-office-east-courtyard",
+      "area": "picasso",
+      "kind": "photo",
+      "ask": "From the south end of the formal parterre or through the dark slatted gate on the service road, photograph the lower courtyard between the office east wall, the utility row and the pool building north wall, showing the ground surface, the large spreading shade tree, and the palms against the buildings.",
+      "why": "No ground photo sees the lower courtyard behind the dark slatted gate; its ground finish, unkerbed shade tree, Canary palm and four south fan palms are inferred from the Esri aerial (28 Nov 2026).",
+      "photoRequest": "picasso-office-east-courtyard",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
       "id": "photo-picasso-west-front-patios",
       "area": "picasso",
       "kind": "photo",
@@ -4830,7 +4914,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 48 spots",
+    "headline": "Photos needed: 50 spots",
     "requests": [
      {
       "id": "alberto",
@@ -5468,6 +5552,38 @@
       ],
       "ask": "From the middle of the forecourt by the pool building, photograph square-on: the 90 MILES building's front (its sign, awning, stepped wall and door) looking south-west, the hotel's low block with the grey containers and the low white garden wall looking north-east, and the low walls and parking on the east side by the plane-tree garden.",
       "why": "IMG_3118 and IMG_3119 see the forecourt only along the road from 20-30 m; the 90 MILES block's depth and lower front, the garden wall's ends and the east side's low walls are read from bearings and the 2015 survey (task picasso-beach-forecourt-buildings)",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "picasso-formal-garden-centre",
+      "at": [
+       -41.0,
+       35.0
+      ],
+      "look": [
+       -36.8,
+       37.5
+      ],
+      "ask": "From the west walk beside the formal parterre garden south-east of the Picasso car park, photograph across the centre of the parterre showing the circular fountain basin, the clipped low hedge ring, the four quadrant beds, and the opposite utility-row wall.",
+      "why": "IMG_3184 and IMG_3097 only show the NW corner of the parterre (kerb, boxwood hedge, lantana, yucca, topiary drum, VILLACANA directory sign and bench); the centre parterre layout and tiered fountain are inferred from the Esri aerial and Dave's recollection (28 Nov 2026).",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "picasso-office-east-courtyard",
+      "at": [
+       -35.0,
+       48.0
+      ],
+      "look": [
+       -28.0,
+       54.0
+      ],
+      "ask": "From the south end of the formal parterre or through the dark slatted gate on the service road, photograph the lower courtyard between the office east wall, the utility row and the pool building north wall, showing the ground surface, the large spreading shade tree, and the palms against the buildings.",
+      "why": "No ground photo sees the lower courtyard behind the dark slatted gate; its ground finish, unkerbed shade tree, Canary palm and four south fan palms are inferred from the Esri aerial (28 Nov 2026).",
       "priority": 2,
       "state": "open",
       "photos": []

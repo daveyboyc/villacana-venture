@@ -27,7 +27,7 @@ assert len({f['id'] for f in fronts}) == len(fronts)
 for f in fronts:
     x0, z0, x1, z1 = f['box']
     assert x0 < x1 and z0 < z1 and abs(math.hypot(*f['facing']) - 1) < 0.01, f['id']
-    assert f['evidence'] and all(e in photos for e in f['evidence']) and len(f['trust']) > 80, f['id']
+    assert f['evidence'] and all(e in photos or e == 'map:ground' for e in f['evidence']) and len(f['trust']) > 80, f['id']
     assert f['noPorches'] or f['noOpenings'], f['id']
 for p in d.get('parapets', []):
     b = buildings[p['building']]

@@ -800,6 +800,120 @@
         "IMG_3118.jpg"
       ],
       "traced": "map:ground"
+    },
+    {
+      "id": "picasso-formal-garden-courtyard",
+      "name": "Courtyard and walks around the formal parterre garden and lower courtyard east of the office",
+      "kind": "patio",
+      "finish": "terracotta-squares",
+      "outline": [
+        [
+          -46.2,
+          32.0
+        ],
+        [
+          -37.2,
+          26.8
+        ],
+        [
+          -33.5,
+          33.2
+        ],
+        [
+          -29.2,
+          36.0
+        ],
+        [
+          -27.6,
+          39.2
+        ],
+        [
+          -25.0,
+          45.2
+        ],
+        [
+          -26.5,
+          46.7
+        ],
+        [
+          -19.6,
+          56.4
+        ],
+        [
+          -32.5,
+          64.1
+        ],
+        [
+          -45.0,
+          43.4
+        ],
+        [
+          -46.2,
+          41.0
+        ]
+      ],
+      "corners": 0.2,
+      "hard": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "cut": [
+        "surface:picasso-formal-garden-parterre-bed"
+      ],
+      "note": "Terracotta-tiled walk beside the NW parterre corner (IMG_3184, IMG_3097) and open courtyard between the office east wall, the formal parterre, the utility row and the pool building north wall. Replaces the amorphous cover.png planting blob; lower courtyard ground surface is inferred from Esri aerial (photo request picasso-office-east-courtyard).",
+      "evidence": [
+        "IMG_3184.jpg",
+        "IMG_3097.jpg"
+      ],
+      "traced": "map:ground"
+    },
+    {
+      "id": "picasso-formal-garden-parterre-bed",
+      "name": "Formal parterre garden gravel floor south-east of the Picasso car park",
+      "kind": "patio",
+      "finish": "gravel",
+      "outline": [
+        [
+          -45.5,
+          32.4
+        ],
+        [
+          -37.4,
+          27.3
+        ],
+        [
+          -28.2,
+          42.4
+        ],
+        [
+          -36.3,
+          47.5
+        ]
+      ],
+      "corners": 0.15,
+      "hard": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "above": [
+        "picasso-formal-garden-courtyard"
+      ],
+      "note": "Pale gravel surface inside the formal parterre rectangle (~9.6 x 17.7 m), visible inside the white kerb at the NW corner in IMG_3184 and traced on the Esri aerial. Interior and fountain inferred from aerial and Dave's recollection (28 Nov 2026); photo request picasso-formal-garden-centre.",
+      "evidence": [
+        "IMG_3184.jpg"
+      ],
+      "traced": "map:ground"
     }
   ]
 }
