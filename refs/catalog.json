@@ -17032,7 +17032,8 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "plain_fronts.json:picasso-office-east-front"
   ]
  },
  {
@@ -23200,7 +23201,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars",
+   "picasso_formal_garden.json:picasso-formal-garden-nw",
+   "ground_plan_picasso.json:picasso-formal-garden-courtyard"
   ],
   "looksAt": [
    -58,
@@ -23243,7 +23246,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars",
+   "picasso_formal_garden.json:picasso-formal-garden-nw"
   ],
   "looksAt": [
    -56,
@@ -26074,7 +26078,12 @@
    "altitude": 6.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "picasso_formal_garden.json:picasso-formal-garden-nw",
+   "ground_plan_picasso.json:picasso-formal-garden-courtyard",
+   "ground_plan_picasso.json:picasso-formal-garden-parterre-bed",
+   "plain_fronts.json:picasso-office-east-front"
+  ],
   "looksAt": [
    -46,
    30
@@ -26083,7 +26092,8 @@
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
    "parking:Picasso car park",
-   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars",
+   "ground_plan_picasso.json:picasso-formal-garden-courtyard"
   ],
   "subject": "formal garden south-east of the car park"
  },
@@ -26158,7 +26168,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars",
+   "plain_fronts.json:picasso-office-east-front"
   ],
   "looksAt": [
    -52,

@@ -205,6 +205,46 @@
     "IMG_2367.jpg",
     "IMG_2261.jpg"
    ]
+  },
+  {
+   "id": "picasso-office-east-front",
+   "box": [
+    -45.6,
+    43.2,
+    -32.3,
+    64.9
+   ],
+   "facing": [
+    0.857,
+    -0.516
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "Esri aerial shows a plain white east wall on Comunidad Villacana / Oficinas (registry 6364501UF1366S_part5) facing the lower courtyard with no terracotta porch roofs; IMG_3194 and IMG_3184 show the plain white office wall at its north end; confirmed by Dave 28 Nov 2026.",
+   "evidence": [
+    "IMG_3194.jpg",
+    "IMG_3184.jpg",
+    "map:ground"
+   ]
+  },
+  {
+   "id": "picasso-pool-building-north-front",
+   "box": [
+    -33.0,
+    56.5,
+    -19.6,
+    65.0
+   ],
+   "facing": [
+    -0.521,
+    -0.854
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "Esri aerial shows no projecting terracotta porch roofs on the north face of registry 6364501UF1366S_part5 facing the lower courtyard garden.",
+   "evidence": [
+    "map:ground"
+   ]
   }
  ],
  "parapets": [

@@ -16,6 +16,7 @@ import {paintSeawardPaving} from "./seaward-paving";
 import {addPicassoServiceRoad,picassoServiceRings} from "./picasso-service-road";
 import { addPicassoCarPark, picassoCarParkRings } from "./picasso-car-park";
 import { addPicassoCarParkDetails } from "./picasso-car-park-details";
+import { addPicassoFormalGardenDetails, addPicassoFormalGardenStructure, inPicassoFormalGarden } from "./picasso-formal-garden";
 import { addPicassoServiceFrontage, picassoServiceFrontageRings } from "./picasso-service-frontage";
 import { addPicassoBinStoreDetails } from "./picasso-bin-store-details";
 import { addPicassoBeachLane, addPicassoBeachLaneDetails, picassoBeachLaneRings } from "./picasso-beach-lane";
@@ -373,6 +374,7 @@ async function boot(): Promise<void> {
   if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addElenaNorthCornerDetails(into,keep)}); // Elena north corner: bougainvillea, lantern and CALLE DE ELENA tiles (data/elena_north_corner_details.json)
   addPicassoServiceRoad(scene,!layoutOnly,canPlaceDecoration);
   addPicassoCarPark(scene); // main car park: long east wall and round island kerb (data/picasso_car_park.json)
+  addPicassoFormalGardenStructure(scene); // formal parterre kerb, gravel bed and tiered fountain south-east of the car park (data/picasso_formal_garden.json)
   addPicassoServiceFrontage(scene); // south of the car park: hotel lower wing, bin yard and the utility row (data/picasso_service_frontage.json)
   addPicassoBeachLane(scene); // the road on to the beach: tower and the east building's terrace and eaves (data/picasso_beach_lane.json)
   if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addPicassoBeachLaneDetails(into,keep)}); // the lane's bollard and drain grate at the paseo
@@ -383,6 +385,7 @@ async function boot(): Promise<void> {
   addPicassoEntranceStructure(scene); // north entrance: gatehouse wing walls and the CALLE DE PICASSO plinth (data/picasso_entrance_details.json)
   if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addPicassoEntranceDetails(into,keep)}); // north entrance windows, signs, pillar, lantern and planting
   if(!layoutOnly)detailSteps.push({build:(into)=>addPicassoCarParkDetails(into)}); // car park island planting, central-row palms, west-strip trees, south accessible bays and parked cars (data/picasso_car_park_details.json)
+  if(!layoutOnly)detailSteps.push({build:(into)=>addPicassoFormalGardenDetails(into)}); // formal parterre hedges, directory sign + solar lamp, bench, yucca and lower-courtyard trees (data/picasso_formal_garden.json)
   addMiddleSwGateway(scene);
   addNorthWestCanopies(scene,skeleton.buildings);
   addRaisedTerraces(scene);
@@ -1234,7 +1237,7 @@ async function addGround(scene: THREE.Scene, skeleton: Skeleton, centre: { x: nu
         if (coverAt(jx, jz) !== wanted) continue;
         // Nothing grows on the sand.
         if (seaside?.inZone(jx, jz)) continue;
-        if (inMiddlePoolReview(jx, jz) || inEvaLawn(jx, jz) || inEvaLane(jx, jz)) continue;
+        if (inMiddlePoolReview(jx, jz) || inEvaLawn(jx, jz) || inEvaLane(jx, jz) || inPicassoFormalGarden(jx, jz)) continue;
         out.push({ x: jx, y:poolGroundY(jx,jz), z: jz, scale: 0.75 + hash(x + 7, z) * 0.5 });
       }
     }

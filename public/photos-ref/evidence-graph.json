@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 579,
-  "photosCitedByModel": 276,
-  "modelFeaturesWithPhotoCitations": 316
+  "features": 585,
+  "photosCitedByModel": 277,
+  "modelFeaturesWithPhotoCitations": 320
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -4265,6 +4265,24 @@
    ]
   },
   {
+   "id": "picasso_formal_garden.json:picasso-formal-garden-nw",
+   "name": "Formal parterre NW corner: kerb, boxwood hedge, topiary, yucca, directory sign and bench",
+   "kind": "reference feature",
+   "source": "unsolved ground photos (IMG_3184, IMG_3097, IMG_3098) and Esri aerial",
+   "evidence": [
+    "IMG_3184.jpg",
+    "IMG_3097.jpg",
+    "IMG_3098.jpg"
+   ]
+  },
+  {
+   "id": "picasso_formal_garden.json:picasso-formal-garden-interior-and-courtyard",
+   "name": "Formal parterre interior, fountain and lower courtyard planting",
+   "kind": "reference feature",
+   "source": "inferred from Esri aerial and Dave recollection (28 Nov 2026); no ground photo yet",
+   "evidence": []
+  },
+  {
    "id": "cervantes_garden_door.json:cervantes-garden-door",
    "name": "Cervantes junction · raised garden door and private patio",
    "kind": "reference feature",
@@ -5155,6 +5173,25 @@
    ]
   },
   {
+   "id": "ground_plan_picasso.json:picasso-formal-garden-courtyard",
+   "name": "Courtyard and walks around the formal parterre garden and lower courtyard east of the office",
+   "kind": "reference feature",
+   "source": "Terracotta-tiled walk beside the NW parterre corner (IMG_3184, IMG_3097) and open courtyard between the office east wall, the formal parterre, the utility row and the pool building north wall. Replaces the amorphous cover.png planting blob; lower courtyard ground surface is inferred from Esri aerial (photo request picasso-office-east-courtyard).",
+   "evidence": [
+    "IMG_3184.jpg",
+    "IMG_3097.jpg"
+   ]
+  },
+  {
+   "id": "ground_plan_picasso.json:picasso-formal-garden-parterre-bed",
+   "name": "Formal parterre garden gravel floor south-east of the Picasso car park",
+   "kind": "reference feature",
+   "source": "Pale gravel surface inside the formal parterre rectangle (~9.6 x 17.7 m), visible inside the white kerb at the NW corner in IMG_3184 and traced on the Esri aerial. Interior and fountain inferred from aerial and Dave's recollection (28 Nov 2026); photo request picasso-formal-garden-centre.",
+   "evidence": [
+    "IMG_3184.jpg"
+   ]
+  },
+  {
    "id": "plain_fronts.json:north-pool-station-row",
    "name": "north pool station row",
    "kind": "reference feature",
@@ -5258,6 +5295,23 @@
     "IMG_2367.jpg",
     "IMG_2261.jpg"
    ]
+  },
+  {
+   "id": "plain_fronts.json:picasso-office-east-front",
+   "name": "picasso office east front",
+   "kind": "reference feature",
+   "source": "Esri aerial shows a plain white east wall on Comunidad Villacana / Oficinas (registry 6364501UF1366S_part5) facing the lower courtyard with no terracotta porch roofs; IMG_3194 and IMG_3184 show the plain white office wall at its north end; confirmed by Dave 28 Nov 2026.",
+   "evidence": [
+    "IMG_3194.jpg",
+    "IMG_3184.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:picasso-pool-building-north-front",
+   "name": "picasso pool building north front",
+   "kind": "reference feature",
+   "source": "Esri aerial shows no projecting terracotta porch roofs on the north face of registry 6364501UF1366S_part5 facing the lower courtyard garden.",
+   "evidence": []
   },
   {
    "id": "plain_fronts.json:north-pool-gated-patio-walls",
@@ -27816,6 +27870,18 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_3097.jpg",
+   "to": "picasso_formal_garden.json:picasso-formal-garden-nw",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3097.jpg",
+   "to": "ground_plan_picasso.json:picasso-formal-garden-courtyard",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3098.jpg",
    "to": "parking:Picasso car park",
    "relation": "camera-nearby",
@@ -27831,6 +27897,12 @@
   {
    "from": "photo:IMG_3098.jpg",
    "to": "picasso_car_park_details.json:picasso-car-park-trees-and-cars",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3098.jpg",
+   "to": "picasso_formal_garden.json:picasso-formal-garden-nw",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -29636,6 +29708,30 @@
    "angleOffset": 16.4
   },
   {
+   "from": "photo:IMG_3184.jpg",
+   "to": "picasso_formal_garden.json:picasso-formal-garden-nw",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3184.jpg",
+   "to": "ground_plan_picasso.json:picasso-formal-garden-courtyard",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3184.jpg",
+   "to": "ground_plan_picasso.json:picasso-formal-garden-parterre-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3184.jpg",
+   "to": "plain_fronts.json:picasso-office-east-front",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3189.jpg",
    "to": "parking:Picasso car park",
    "relation": "camera-nearby",
@@ -29697,6 +29793,12 @@
   {
    "from": "photo:IMG_3194.jpg",
    "to": "picasso_car_park_details.json:picasso-car-park-trees-and-cars",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3194.jpg",
+   "to": "plain_fronts.json:picasso-office-east-front",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
