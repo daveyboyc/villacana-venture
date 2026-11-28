@@ -1122,6 +1122,42 @@
       "radius": 8,
       "since": "2026-11-27",
       "status": "open"
+    },
+    {
+      "id": "picasso-formal-garden-centre",
+      "area": "picasso",
+      "at": [
+        -41.0,
+        35.0
+      ],
+      "look": [
+        -36.8,
+        37.5
+      ],
+      "ask": "From the west walk beside the formal parterre garden south-east of the Picasso car park, photograph across the centre of the parterre showing the circular fountain basin, the clipped low hedge ring, the four quadrant beds, and the opposite utility-row wall.",
+      "why": "IMG_3184 and IMG_3097 only show the NW corner of the parterre (kerb, boxwood hedge, lantana, yucca, topiary drum, VILLACANA directory sign and bench); the centre parterre layout and tiered fountain are inferred from the Esri aerial and Dave's recollection (28 Nov 2026).",
+      "priority": 2,
+      "radius": 6,
+      "since": "2026-11-28",
+      "status": "open"
+    },
+    {
+      "id": "picasso-office-east-courtyard",
+      "area": "picasso",
+      "at": [
+        -35.0,
+        48.0
+      ],
+      "look": [
+        -28.0,
+        54.0
+      ],
+      "ask": "From the south end of the formal parterre or through the dark slatted gate on the service road, photograph the lower courtyard between the office east wall, the utility row and the pool building north wall, showing the ground surface, the large spreading shade tree, and the palms against the buildings.",
+      "why": "No ground photo sees the lower courtyard behind the dark slatted gate; its ground finish, unkerbed shade tree, Canary palm and four south fan palms are inferred from the Esri aerial (28 Nov 2026).",
+      "priority": 2,
+      "radius": 8,
+      "since": "2026-11-28",
+      "status": "open"
     }
   ]
 }

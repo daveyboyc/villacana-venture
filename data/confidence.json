@@ -179,6 +179,22 @@
    "level": "estimated",
    "why": "Show-details layer (28 Nov 2026): round-island clipped hedge ring, tall palm, candelabra euphorbia and fan-palm clump (IMG_3100); six central-row palms in 1.0 m kerb pits (aerial, IMG_3100); seven raised west-lawn trees (aerial); south accessible-bay wheelchair markings, sign post, bollard and bed planting + Norfolk pine (IMG_3097, 3098, 3189, 3194); east roadside trees (IMG_3125, 3129); and 12 parked cars as scale references. All estimated from aerial and unsolved photos; no camera is solved yet."
   },
+  "picasso_formal_garden.json:picasso-formal-garden-nw": {
+   "level": "estimated",
+   "why": "NW corner of the formal parterre garden south-east of the Picasso car park (28 Nov 2026): low white kerb, clipped boxwood perimeter hedge, orange-red lantana pockets, rounded clipped topiary drum, yucca, VILLACANA directory sign on galvanized pole with angled solar street lamp, and dark wooden bench facing the office terracotta walk. Estimated from IMG_3184, IMG_3097, IMG_3098 and the Esri aerial; no camera is solved yet."
+  },
+  "picasso_formal_garden.json:picasso-formal-garden-interior-and-courtyard": {
+   "level": "inferred",
+   "why": "Interior of the formal parterre (circular pale-stone tiered fountain basin at [-36.8, 37.5], inner clipped hedge ring r=2.65 m, four symmetrical curved-corner quadrant beds) and lower courtyard (large spreading shade tree on open unkerbed ground, Canary palm beside office SE corner, four fan palms along the pool building north wall). Inferred from the Esri aerial and Dave's recollection (28 Nov 2026); no ground photo yet (photo requests picasso-formal-garden-centre and picasso-office-east-courtyard)."
+  },
+  "ground_plan_picasso.json:picasso-formal-garden-courtyard": {
+   "level": "inferred",
+   "why": "Terracotta-tiled walk beside the NW parterre corner (IMG_3184, IMG_3097) extended across the open lower courtyard between the office east wall, formal parterre, utility row and pool building north wall so it replaces the generic cover.png planting blob. Lower courtyard surface finish is inferred from the Esri aerial (photo request picasso-office-east-courtyard)."
+  },
+  "ground_plan_picasso.json:picasso-formal-garden-parterre-bed": {
+   "level": "estimated",
+   "why": "Pale gravel surface inside the formal parterre rectangle (~9.6 x 17.7 m), visible inside the white kerb at the NW corner in IMG_3184 and traced on the Esri aerial. Interior centre inferred until photo request picasso-formal-garden-centre is answered."
+  },
   "parking:Picasso car park": {
    "level": "estimated",
    "why": "East edge on the long wall's inner face (aerial). West edge at the face of the grass strip's retaining wall at the back of the west bays, 3.1 m west of their car line, with a gap where Calle Cervantes comes in (laser survey, 26 Nov 2026). The south edge and the north end are still the earlier map trace; the central bay row is read from car positions on the aerial (±1.5 m)."

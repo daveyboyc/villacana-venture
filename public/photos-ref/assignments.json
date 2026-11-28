@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 579,
-  "photosCitedByModel": 276,
-  "modelFeaturesWithPhotoCitations": 316
+  "features": 585,
+  "photosCitedByModel": 277,
+  "modelFeaturesWithPhotoCitations": 320
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -22905,7 +22905,9 @@
     }
    ],
    "citedBy": [
-    "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
+    "picasso_car_park_details.json:picasso-car-park-trees-and-cars",
+    "picasso_formal_garden.json:picasso-formal-garden-nw",
+    "ground_plan_picasso.json:picasso-formal-garden-courtyard"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -22939,7 +22941,8 @@
     }
    ],
    "citedBy": [
-    "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
+    "picasso_car_park_details.json:picasso-car-park-trees-and-cars",
+    "picasso_formal_garden.json:picasso-formal-garden-nw"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -25537,7 +25540,12 @@
      "angleOffset": 16.4
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "picasso_formal_garden.json:picasso-formal-garden-nw",
+    "ground_plan_picasso.json:picasso-formal-garden-courtyard",
+    "ground_plan_picasso.json:picasso-formal-garden-parterre-bed",
+    "plain_fronts.json:picasso-office-east-front"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -41.8,
@@ -25620,7 +25628,8 @@
     }
    ],
    "citedBy": [
-    "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
+    "picasso_car_park_details.json:picasso-car-park-trees-and-cars",
+    "plain_fronts.json:picasso-office-east-front"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
