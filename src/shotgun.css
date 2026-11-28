@@ -21,10 +21,11 @@
 #sg-menu{position:absolute;inset:0;pointer-events:auto;display:flex;align-items:center;justify-content:center;background:#111b1f7d;overflow:auto;padding:12px}
 .sg-card{max-width:390px;max-height:calc(100% - 30px);overflow:auto;background:#202b29f5;border:2px solid #87947b;border-top:5px solid #d99748;padding:22px;box-shadow:8px 8px 0 #0005;box-sizing:border-box;text-align:center}
 .sg-kicker{font-size:10px;letter-spacing:2px;color:#dca35b}.sg-card h1{font-size:27px;line-height:1.1;margin:14px 0}.sg-card p{font:14px/1.6 system-ui,sans-serif;font-weight:400}.sg-card small{font-size:11px;color:#c3ccbc}.sg-card button,.sg-card a{display:block;width:100%;box-sizing:border-box;margin:10px 0 0}#shotgun-hud #sg-start{background:#b76931;border-color:#f0b570;font-size:16px}
-body.shotgun-mode :is(#inspection-jump,#walk-camera,#walk-touch-help,#layout-details,#title,#areas,#back,#current-route,#gate-control,.reference-tools,.reference-layer,#scorecard){display:none!important}
+body.shotgun-mode :is(#inspection-jump,#walk-camera,#walk-touch-help,#layout-details,#title,#areas,#back,#current-route,.reference-tools,.reference-layer,#scorecard){display:none!important}
 body.shotgun-mode #walk-pad{bottom:calc(76px + env(safe-area-inset-bottom));z-index:10}
 body.shotgun-mode #jump{bottom:calc(176px + env(safe-area-inset-bottom));right:max(24px,env(safe-area-inset-right));z-index:10;min-height:44px}
-body.shotgun-mode:has(#sg-menu:not([hidden])) :is(#walk-pad,#jump){visibility:hidden}
+body.shotgun-mode #gate-control{z-index:10;bottom:calc(76px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%)}
+body.shotgun-mode:has(#sg-menu:not([hidden])) :is(#walk-pad,#jump,#gate-control){visibility:hidden}
 @media(max-height:500px){.sg-top{top:6px}.sg-top>span{font-size:11px}.sg-top small{font-size:9px}.sg-card{padding:12px;max-width:520px}.sg-card h1{font-size:22px;margin:6px 0}.sg-card p{margin:6px 0;font-size:12px}.sg-card #sg-instructions{display:none}.sg-card button,.sg-card a{margin-top:6px}.sg-bottom{min-height:42px}.sg-bottom b{font-size:20px}body.shotgun-mode #walk-pad{width:108px;height:108px}body.shotgun-mode #walk-pad .walk-thumb{left:32px;top:32px}}
 @media(prefers-reduced-motion:reduce){.sg-firing .sg-viewmodel{animation:none}#sg-weapon{transform:translateX(-50%)}}
 #shotgun-hud #sg-reload{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(178px + env(safe-area-inset-bottom));width:88px;min-height:44px;background:#394338;border-color:#d6b36d;font-size:12px;padding:8px 4px}
@@ -38,3 +39,8 @@ body.shotgun-mode #jump{bottom:calc(232px + env(safe-area-inset-bottom))}
 #sg-shell{bottom:44%}
 @media(max-height:500px){.sg-reloading .sg-viewmodel{transform:translate(12px,8px) rotate(-12deg)}}
 @media(max-height:500px) and (prefers-reduced-motion:reduce){.sg-reloading .sg-viewmodel{transform:none}}
+#shotgun-hud[data-camera="third"] :is(#sg-weapon,#sg-crosshair,#sg-hit,#sg-fire,#sg-reload,.sg-bottom){display:none!important}
+body.shotgun-mode[data-play-camera="third"] #walk-pad{bottom:calc(20px + env(safe-area-inset-bottom))}
+body.shotgun-mode[data-play-camera="third"] #jump{bottom:calc(24px + env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right))}
+body.shotgun-mode[data-play-camera="third"] #gate-control{bottom:calc(24px + env(safe-area-inset-bottom))}
+@media(max-width:480px){.sg-top{left:8px;right:8px;gap:4px}.sg-top>span{font-size:11px;min-width:0}.sg-top small{font-size:8px;letter-spacing:1px}.sg-top>div{gap:4px;flex-shrink:0}.sg-top button{font-size:11px;padding:8px 7px;white-space:nowrap}}

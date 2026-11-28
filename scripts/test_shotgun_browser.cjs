@@ -10,15 +10,36 @@ const fs=require('node:fs');
   try{
     const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
     const page=await context.newPage(),errors=[];page.setDefaultTimeout(240000);page.on('pageerror',e=>errors.push(e.message));
-    await page.goto(url+'/?view=fps&place=silvia&camera=third&at=0,0');
+    await page.goto(url+'/?view=fps&place=silvia&at=0,0');
     const frame=page.frameLocator('#resort-scene'),canvas=frame.locator('#scene'),hud=frame.locator('#shotgun-hud');
-    await frame.locator('#scene[data-ready=true]').waitFor();console.log('North pool ready');
+    await frame.locator('#play-loader').waitFor({state:'attached'});
+    await frame.locator('#scene[data-ready=true]').waitFor();console.log('Whole resort play ready');
+    assert.equal(await frame.locator('#play-loader').getAttribute('data-done'),'true');
+    assert.equal(await frame.locator('#play-loader').getAttribute('data-progress'),'100');
+    assert.equal(await frame.locator('#play-loader').isVisible(),false);
     assert.equal(await canvas.getAttribute('data-camera-view'),'first');
     const src=new URL(await page.locator('#resort-scene').getAttribute('src'));
-    assert.equal(src.searchParams.get('pool'),'north');assert.equal(src.searchParams.get('view'),'walk');assert.equal(src.searchParams.has('place'),false);assert.equal(src.searchParams.has('at'),false);
+    assert.equal(src.searchParams.get('pool'),'north,middle,south,main');assert.equal(src.searchParams.get('view'),'walk');assert.equal(src.searchParams.has('place'),false);assert.equal(src.searchParams.has('at'),false);assert.equal(src.searchParams.has('area'),false);
     assert.equal(await hud.getAttribute('data-shots'),'0');
     await frame.locator('#sg-start').tap();
     assert.equal(await hud.getAttribute('data-state'),'playing');
+    assert.equal(await frame.locator('#sg-weapon').isVisible(),true);
+    // Switch to third-person mode: gun HUD must be hidden and firing disabled.
+    await frame.locator('#sg-camera').tap();
+    await page.waitForFunction(()=>document.querySelector('#resort-scene').contentDocument.querySelector('#scene').dataset.cameraView==='third');
+    assert.equal(await hud.getAttribute('data-camera'),'third');
+    assert.equal(await frame.locator('#sg-weapon').isVisible(),false);
+    assert.equal(await frame.locator('#sg-crosshair').isVisible(),false);
+    assert.equal(await frame.locator('#sg-fire').isVisible(),false);
+    assert.equal(await frame.locator('#sg-reload').isVisible(),false);
+    assert.equal(await frame.locator('.sg-bottom').isVisible(),false);
+    await canvas.evaluate(()=>document.body.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyF',bubbles:true})));
+    assert.equal(await hud.getAttribute('data-shots'),'0','Fired in third-person mode');
+    // Switch back to first-person mode: gun HUD returns.
+    await frame.locator('#sg-camera').tap();
+    await page.waitForFunction(()=>document.querySelector('#resort-scene').contentDocument.querySelector('#scene').dataset.cameraView==='first');
+    assert.equal(await hud.getAttribute('data-camera'),'first');
+    assert.equal(await frame.locator('#sg-weapon').isVisible(),true);
     await page.screenshot({path:dir+'/mobile-play.png'});
     // Actual multitouch: hold the joystick, turn with another finger, fire without releasing the first.
     const cdp=await context.newCDPSession(page);

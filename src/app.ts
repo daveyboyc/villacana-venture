@@ -41,10 +41,10 @@ function setView(view: View, history = true): void {
     // Preserve old bookmarked scene focus/coordinates when opening the canonical app.
     for (const key of ["details", "at", "look", "study", "place", "camera", "area", "scorecard", "wallGuides", "wall"]) if (url.searchParams.has(key)) scene.searchParams.set(key, url.searchParams.get(key)!);
     if (view === "fps") {
-      for (const key of ["photo", "at", "look", "study", "place", "scorecard"]) scene.searchParams.delete(key);
-      scene.searchParams.set("pool", "north");
-      scene.searchParams.set("area", "north-pool");
-      scene.searchParams.set("camera", "first");
+      for (const key of ["photo", "at", "look", "study", "place", "scorecard", "area"]) scene.searchParams.delete(key);
+      scene.searchParams.set("pool", "north,middle,south,main");
+      const camera = url.searchParams.get("camera");
+      scene.searchParams.set("camera", camera === "first" || camera === "third" ? camera : "first");
       scene.searchParams.set("weapon", "shotgun");
       scene.searchParams.set("details", "1");
     }

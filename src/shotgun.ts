@@ -15,13 +15,14 @@ export function tracePellet(ray:THREE.Raycaster, targets:THREE.Object3D[], block
 
 type Options={scene:THREE.Scene;camera:THREE.PerspectiveCamera;canvas:HTMLCanvasElement;
   centre:{x:number;z:number};groundY:(x:number,z:number)=>number;ignoreObject:THREE.Object3D;
-  available:()=>boolean;resetInput:()=>void;resetPlayer:()=>void};
+  available:()=>boolean;resetInput:()=>void;resetPlayer:()=>void;
+  cameraMode?:()=>'first'|'third';setCameraMode?:(mode:'first'|'third')=>void};
 
-export function createShotgun({scene,camera,canvas,centre,groundY,ignoreObject,available,resetInput,resetPlayer}:Options){
+export function createShotgun({scene,camera,canvas,centre,groundY,ignoreObject,available,resetInput,resetPlayer,cameraMode,setCameraMode}:Options){
   const abort=new AbortController(),signal=abort.signal;
   const hud=document.createElement('section');hud.id='shotgun-hud';hud.dataset.shots='0';hud.dataset.hits='0';
   hud.innerHTML=`
-    <div class="sg-top"><span>NORTH POOL <small>ARCADE TEST</small></span><div><button id="sg-mute" aria-pressed="false" aria-label="Mute shotgun sound">Sound on</button><button id="sg-pause">Pause</button></div></div>
+    <div class="sg-top"><span>VILLACANA <small>WHOLE RESORT</small></span><div><button id="sg-camera" aria-pressed="false" aria-label="Switch camera view">3rd person</button><button id="sg-mute" aria-pressed="false" aria-label="Mute shotgun sound">Sound on</button><button id="sg-pause">Pause</button></div></div>
     <div id="sg-crosshair" aria-hidden="true">＋</div><div id="sg-hit" aria-hidden="true">×</div>
     <div id="sg-weapon" aria-hidden="true"><div class="sg-viewmodel">
       <svg id="sg-flash" viewBox="0 0 120 130" shape-rendering="crispEdges"><path fill="#a52c10" d="M54 0h12v24h12V12h12v30h18v12h12v18h-18v12h12v12H84v18H72v16H48v-16H36V96H6V84h12V72H0V54h18V42h18V12h12v18h6Z"/><path fill="#ff9d22" d="M54 12h12v30h12V30h6v24h24v12H90v18h12v6H78v18H66v12H54v-12H42V90H18v-6h12V66H12V54h24V36h6v12h12Z"/><path fill="#fff4bd" d="M54 42h12v18h12v12h12v6H78v12H66v12H54V90H42V78H30v-6h12V60h12Z"/></svg>
@@ -31,15 +32,19 @@ export function createShotgun({scene,camera,canvas,centre,groundY,ignoreObject,a
     <div class="sg-bottom"><span>SHOTGUN <b id="sg-ammo">8/8</b><small>SHELLS</small></span><span id="sg-status" role="status">Ready</span><span><b id="sg-score">0 / 3</b><small>TARGETS</small></span></div>
     <button id="sg-reload" aria-label="Reload shotgun" disabled>RELOAD</button>
     <button id="sg-fire" aria-label="Fire shotgun" disabled>FIRE</button>
-    <div id="sg-menu"><div class="sg-card"><span class="sg-kicker">VILLACANA / NORTH POOL</span><h1>Poolside shotgun</h1><p id="sg-instructions">Left thumb to move. Drag the scene to aim.<br>Tap FIRE. Tap RELOAD to insert more shells.<br><small>Keyboard: WASD · drag to aim · F to fire · R to reload · Esc to pause</small></p><p id="sg-message">Loading courtyard…</p><button id="sg-start" disabled>Loading…</button><button id="sg-reset">Restart targets & position</button><a href="./?view=overview&area=north-pool" target="_top">Back to Inspect</a></div></div>`;
+    <div id="sg-menu"><div class="sg-card"><span class="sg-kicker">VILLACANA / WHOLE RESORT</span><h1>Explore &amp; Play</h1><p id="sg-instructions">Left thumb to move. Drag the scene to aim.<br>Tap FIRE. Tap RELOAD to insert more shells.<br>3rd person explores without the gun.<br><small>Keyboard: WASD · drag to aim · F to fire · R to reload · V to switch 1st / 3rd person · Esc to pause</small></p><p id="sg-message">Loading resort…</p><button id="sg-start" disabled>Loading…</button><button id="sg-menu-camera">Switch to 3rd person (no gun)</button><button id="sg-reset">Restart targets & position</button><a href="./?view=overview" target="_top">Back to Inspect</a></div></div>`;
   document.body.append(hud);document.body.classList.add('shotgun-mode');
   const el=<T extends HTMLElement=HTMLElement>(id:string)=>hud.querySelector<T>('#'+id)!;
   const menu=el('sg-menu'),start=el<HTMLButtonElement>('sg-start'),fire=el<HTMLButtonElement>('sg-fire'),status=el('sg-status'),weapon=el('sg-weapon'),hitMarker=el('sg-hit');
+  const crosshair=el('sg-crosshair'),bottomBar=hud.querySelector<HTMLElement>('.sg-bottom')!;
+  const cameraBtn=el<HTMLButtonElement>('sg-camera'),menuCameraBtn=el<HTMLButtonElement>('sg-menu-camera');
   let paused=true,disposed=false,shots=0,hits=0,muted=false,hitTime=0,impactTime=0;
   let blockers:THREE.Object3D[]|null=null;
   const cycle=new ShotgunCycle();
   let lastTick=performance.now(),emptyUntil=0;
   const reload=el<HTMLButtonElement>('sg-reload');
+  const getCamera=():'first'|'third'=>cameraMode?cameraMode():'first';
+  const isThirdPerson=()=>getCamera()==='third';
   const audio=createShotgunAudio(state=>{
     hud.dataset.audio=state;
     if(state==='error')el('sg-mute').textContent='Sound unavailable';
@@ -61,17 +66,41 @@ export function createShotgun({scene,camera,canvas,centre,groundY,ignoreObject,a
   const ray=new THREE.Raycaster();ray.far=60;
   const active=()=>!disposed&&!paused&&available()&&!document.hidden;
   const sync=()=>{
+    const third=isThirdPerson();
     hud.dataset.shots=String(shots);hud.dataset.hits=String(hits);hud.dataset.state=paused?'paused':'playing';
     hud.dataset.ammo=String(cycle.ammo);hud.dataset.action=cycle.phase;
+    hud.dataset.camera=third?'third':'first';
+    document.body.dataset.playCamera=third?'third':'first';
     el('sg-score').textContent=`${hits} / 3`;el('sg-ammo').textContent=`${cycle.ammo}/${SHOTGUN_CAPACITY}`;
     weapon.dataset.action=cycle.phase;
-    weapon.classList.toggle('sg-reloading',cycle.reloading);weapon.classList.toggle('sg-loading',cycle.phase==='loading');
-    reload.disabled=!active()||!cycle.canReload;reload.textContent=cycle.reloading?'LOADING':'RELOAD';
+    weapon.classList.toggle('sg-reloading',!third&&cycle.reloading);weapon.classList.toggle('sg-loading',!third&&cycle.phase==='loading');
+    cameraBtn.hidden=!setCameraMode;menuCameraBtn.hidden=!setCameraMode;
+    cameraBtn.textContent=third?'1st person':'3rd person';cameraBtn.setAttribute('aria-pressed',String(third));
+    menuCameraBtn.textContent=third?'Switch to 1st person (with shotgun)':'Switch to 3rd person (no gun)';
+    weapon.hidden=third;
+    crosshair.hidden=third;
+    hitMarker.hidden=third||hitTime===0;
+    fire.hidden=third;
+    reload.hidden=third;
+    bottomBar.hidden=third;
+    group.visible=!third;
+    reload.disabled=third||!active()||!cycle.canReload;reload.textContent=cycle.reloading?'LOADING':'RELOAD';
     reload.classList.toggle('sg-empty',cycle.ammo===0&&!cycle.reloading);
+    if(third)fire.disabled=true;
+  };
+  const toggleCamera=()=>{
+    if(!setCameraMode)return;
+    const next=isThirdPerson()?'first':'third';
+    setCameraMode(next);
+    if(next==='third'){
+      cycle.cancelReload();audio.stop();weapon.classList.remove('sg-firing');
+      hitTime=0;impactTime=0;impactGeometry.setDrawRange(0,0);
+    }
+    sync();
   };
   const pause=(stopAudio=true)=>{paused=true;cycle.cancelReload();if(stopAudio)audio.stop();resetInput();menu.hidden=false;fire.disabled=true;start.textContent=shots?'Resume':'Start playing';sync();};
   function requestShot(){
-    if(!active())return;
+    if(isThirdPerson()||!active())return;
     audio.unlock();
     const result=cycle.fire();
     if(result==='empty'){if(performance.now()>emptyUntil){audio.play('empty');emptyUntil=performance.now()+300;}status.textContent='EMPTY · RELOAD';return;}
@@ -79,7 +108,7 @@ export function createShotgun({scene,camera,canvas,centre,groundY,ignoreObject,a
     lastTick=performance.now();audio.stop();audio.play('fire');shoot();sync();
   }
   function requestReload(){
-    if(!active()||!cycle.reload())return;
+    if(isThirdPerson()||!active()||!cycle.reload())return;
     lastTick=performance.now();
     audio.unlock();audio.stop();audio.play('reload-open');
     weapon.classList.remove('sg-firing');status.textContent='Opening…';sync();
@@ -110,17 +139,19 @@ export function createShotgun({scene,camera,canvas,centre,groundY,ignoreObject,a
     status.textContent=hits===3?'All targets hit!':hit?'HIT!':'PUMP…';sync();
     if(hits===3){pause(false);el('sg-message').textContent=`All 3 targets hit in ${shots} shots. Restart for another round.`;start.textContent='Keep exploring';}
   }
-  start.addEventListener('click',()=>{if(!available())return;paused=false;lastTick=performance.now();audio.unlock();resetInput();menu.hidden=true;fire.disabled=false;sync();},{signal});
+  start.addEventListener('click',()=>{if(!available())return;paused=false;lastTick=performance.now();audio.unlock();resetInput();menu.hidden=true;fire.disabled=isThirdPerson();sync();},{signal});
   fire.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();requestShot();},{signal});
   // Keyboard/assistive activation has no preceding pointer event.
   fire.addEventListener('click',e=>{if(e.detail===0)requestShot();},{signal});
   reload.addEventListener('click',requestReload,{signal});
+  cameraBtn.addEventListener('click',toggleCamera,{signal});
+  menuCameraBtn.addEventListener('click',toggleCamera,{signal});
   el('sg-pause').addEventListener('click',()=>pause(),{signal});
   el('sg-reset').addEventListener('click',()=>{
     pause();resetPlayer();shots=hits=0;cycle.reset();hitTime=impactTime=0;emptyUntil=0;lastTick=performance.now();targets.forEach(t=>t.visible=true);impactGeometry.setDrawRange(0,0);weapon.classList.remove('sg-firing');status.textContent='Ready';el('sg-message').textContent='Eight shells. Unlimited reserve. Tap RELOAD to refill.';start.textContent='Start playing';sync();
   },{signal});
   el('sg-mute').addEventListener('click',()=>{muted=!muted;audio.mute(muted);el('sg-mute').setAttribute('aria-pressed',String(muted));el('sg-mute').textContent=muted?'Sound off':'Sound on';},{signal});
-  window.addEventListener('keydown',e=>{if(e.target instanceof Element&&e.target.closest('input,textarea,select'))return;if(e.code==='Escape')pause();if(e.code==='KeyR'&&!e.repeat){e.preventDefault();requestReload();}if(e.code==='KeyF'&&!e.repeat){e.preventDefault();requestShot();}},{signal});
+  window.addEventListener('keydown',e=>{if(e.target instanceof Element&&e.target.closest('input,textarea,select'))return;if(e.code==='Escape')pause();if(e.code==='KeyV'&&!e.repeat){e.preventDefault();toggleCamera();}if(e.code==='KeyR'&&!e.repeat){e.preventDefault();requestReload();}if(e.code==='KeyF'&&!e.repeat){e.preventDefault();requestShot();}},{signal});
   let mouseDown:{x:number;y:number}|null=null;
   canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)mouseDown={x:e.clientX,y:e.clientY};},{signal});
   canvas.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&mouseDown&&Math.hypot(e.clientX-mouseDown.x,e.clientY-mouseDown.y)<5)requestShot();mouseDown=null;},{signal});
@@ -128,16 +159,22 @@ export function createShotgun({scene,camera,canvas,centre,groundY,ignoreObject,a
   window.addEventListener('blur',()=>pause(),{signal});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();},{signal});
   window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==='villacana-controls-reset')pause();},{signal});
-  const dispose=()=>{if(disposed)return;disposed=true;abort.abort();group.removeFromParent();geometry.dispose();material.dispose();texture.dispose();impactGeometry.dispose();impactMaterial.dispose();audio.dispose();hud.remove();document.body.classList.remove('shotgun-mode');};
+  const dispose=()=>{if(disposed)return;disposed=true;abort.abort();group.removeFromParent();geometry.dispose();material.dispose();texture.dispose();impactGeometry.dispose();impactMaterial.dispose();audio.dispose();hud.remove();document.body.classList.remove('shotgun-mode');delete document.body.dataset.playCamera;};
   window.addEventListener('pagehide',e=>{if(e.persisted)pause();else dispose();},{signal});
   sync();
   return {playing:active,dispose,update(dt:number,moving:boolean){
     if(disposed)return;
     const now=performance.now(),elapsed=Math.max(0,(now-lastTick)/1000);lastTick=now;
-    const ready=available();start.disabled=!ready;fire.disabled=!active();
+    const ready=available(),third=isThirdPerson();start.disabled=!ready;fire.disabled=third||!active();
     if(!ready&&!paused)pause();
     if(ready&&start.textContent==='Loading…'){start.textContent='Start playing';el('sg-message').textContent='Eight shells. Unlimited reserve. Tap RELOAD to refill.';}
     for(const t of targets)t.quaternion.copy(camera.quaternion);
+    if(third){
+      hitTime=0;impactTime=0;impactGeometry.setDrawRange(0,0);
+      weapon.style.setProperty('--sway','0px');
+      sync();
+      return;
+    }
     if(active()){
       for(const cue of cycle.advance(elapsed))audio.play(cue);
       if(active())status.textContent=cycle.reloading?`Loading ${cycle.ammo}/${SHOTGUN_CAPACITY}`:cycle.phase==='pump'?'PUMP…':cycle.ammo===0?'EMPTY · RELOAD':hits===3?'All targets hit!':'Ready';
