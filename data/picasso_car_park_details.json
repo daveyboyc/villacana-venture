@@ -1,0 +1,105 @@
+{
+  "id": "picasso-car-park-details",
+  "name": "Picasso (main) car park: island planting, central-row palms, west-strip trees, south accessible bays and parked cars",
+  "evidence": [
+    "IMG_3100.jpg",
+    "IMG_3097.jpg",
+    "IMG_3098.jpg",
+    "IMG_3189.jpg",
+    "IMG_3194.jpg",
+    "IMG_3125.jpg",
+    "IMG_3129.jpg",
+    "map:ground"
+  ],
+  "trust": "Estimated (28 Nov 2026). All positions read from the Esri World Imagery zoom 19 aerial (public/map/ground.jpg) and ground-level photos (IMG_3097, IMG_3098, IMG_3100, IMG_3125, IMG_3129, IMG_3189, IMG_3194). No camera in the car park is solved yet, so none of these placements is measured.",
+  "island": {
+    "hedgeRing": {
+      "centre": [-55.9, 10.8],
+      "radius": 4.55,
+      "thickness": 0.8,
+      "height": 0.78
+    },
+    "tallPalm": {
+      "x": -56.2,
+      "z": 10.2,
+      "height": 11.5,
+      "seed": 3100
+    },
+    "euphorbia": {
+      "x": -54.8,
+      "z": 12.2,
+      "height": 2.6,
+      "seed": 3101
+    },
+    "plants": [
+      { "kind": "fan_palm", "at": [-57.6, 11.4], "scale": 1.15 },
+      { "kind": "palm", "at": [-56.9, 9.1], "scale": 0.85 }
+    ],
+    "trust": "Estimated from IMG_3100 and Esri World Imagery zoom 19 inside the 5.3 m kerb island centred at [-55.9, 10.8]; no solved camera yet."
+  },
+  "centreRowPalms": {
+    "trust": "Estimated from Esri World Imagery zoom 19 and IMG_3100. Six palms with 1.0x1.0 m concrete kerb and soil pads along the centreRow midline; no solved camera yet.",
+    "items": [
+      { "at": [-94.0, -54.2], "kind": "palm", "scale": 1.05, "pit": true },
+      { "at": [-88.8, -45.6], "kind": "palm", "scale": 1.15, "pit": true },
+      { "at": [-82.7, -35.3], "kind": "palm", "scale": 1.0, "pit": true },
+      { "at": [-76.0, -24.2], "kind": "palm", "scale": 1.2, "pit": true },
+      { "at": [-69.8, -13.9], "kind": "palm", "scale": 0.95, "pit": true },
+      { "at": [-64.7, -5.3], "kind": "palm", "scale": 1.1, "pit": true }
+    ]
+  },
+  "westStripTrees": {
+    "trust": "Estimated from Esri World Imagery zoom 19 along the raised west grass strip behind the retaining wall (data/picasso_west_lawn.json); no photo shows the west side and no camera is solved yet.",
+    "items": [
+      { "at": [-113.0, -52.0], "kind": "palm", "scale": 1.05 },
+      { "at": [-105.0, -39.0], "kind": "feathery_tree", "scale": 0.95 },
+      { "at": [-95.0, -24.0], "kind": "palm", "scale": 1.1 },
+      { "at": [-86.0, -9.0], "kind": "tree", "scale": 0.95 },
+      { "at": [-77.5, 6.0], "kind": "palm", "scale": 1.0 },
+      { "at": [-66.5, 24.5], "kind": "feathery_tree", "scale": 0.9 },
+      { "at": [-60.5, 32.0], "kind": "palm", "scale": 1.05 }
+    ]
+  },
+  "southEnd": {
+    "trust": "Estimated from IMG_3097, IMG_3098, IMG_3189, IMG_3194 and Esri World Imagery zoom 19. Two accessible bays at the west end of southRow with wheelchair markings, galvanized sign post, red-and-white bollard, south-end bed planting and the tall Norfolk pine behind the office; no solved camera yet.",
+    "accessibleBays": [0, 1],
+    "plants": [
+      { "at": [-58.0, 32.5], "kind": "fan_palm", "scale": 1.05 },
+      { "at": [-56.2, 33.8], "kind": "bird_of_paradise", "scale": 0.9 },
+      { "at": [-54.5, 35.5], "kind": "palm", "scale": 1.05 },
+      { "at": [-50.5, 34.5], "kind": "fan_palm", "scale": 1.0 },
+      { "at": [-48.2, 33.0], "kind": "bird_of_paradise", "scale": 0.85 },
+      { "at": [-46.0, 31.5], "kind": "palm", "scale": 1.0 },
+      { "at": [-56.5, 44.0], "kind": "norfolk_pine", "scale": 1.0 }
+    ]
+  },
+  "eastRoadTrees": {
+    "trust": "Estimated from IMG_3125, IMG_3129 and Esri World Imagery zoom 19. Row of slender Mediterranean trees and pines ~8.5 m east of the long wall (well clear of the 6 m Calle Pintor Picasso roadway); no solved camera yet.",
+    "items": [
+      { "at": [-75.5, -60.5], "kind": "eucalyptus", "scale": 0.85 },
+      { "at": [-71.68, -51.7], "kind": "umbrella_pine", "scale": 0.9 },
+      { "at": [-64.41, -39.73], "kind": "tree", "scale": 0.95 },
+      { "at": [-57.14, -27.77], "kind": "eucalyptus", "scale": 0.9 },
+      { "at": [-49.87, -15.8], "kind": "umbrella_pine", "scale": 0.85 },
+      { "at": [-42.6, -3.84], "kind": "tree", "scale": 0.95 },
+      { "at": [-35.34, 8.13], "kind": "eucalyptus", "scale": 0.85 }
+    ]
+  },
+  "parkedCars": {
+    "trust": "Estimated scale references in Show details only (IMG_3097, IMG_3100 and Esri World Imagery zoom 19). Placed at exact bay centres clear of central-row palm pits and the Calle Cervantes gap; no solved camera yet.",
+    "items": [
+      { "row": "south", "bay": 0, "style": "suv", "color": "#c4c7ca", "reversed": false },
+      { "row": "south", "bay": 3, "style": "sedan", "color": "#f0f1ee", "reversed": true },
+      { "row": "centreEast", "bay": 24, "style": "hatchback", "color": "#6e7378", "reversed": false },
+      { "row": "centreEast", "bay": 17, "style": "sedan", "color": "#263a52", "reversed": true },
+      { "row": "centreEast", "bay": 7, "style": "hatchback", "color": "#e8eaec", "reversed": false },
+      { "row": "centreWest", "bay": 2, "style": "suv", "color": "#3d4247", "reversed": false },
+      { "row": "centreWest", "bay": 12, "style": "hatchback", "color": "#b4322e", "reversed": true },
+      { "row": "centreWest", "bay": 21, "style": "sedan", "color": "#d6d9dc", "reversed": false },
+      { "row": "west0", "bay": 4, "style": "hatchback", "color": "#4f657a", "reversed": false },
+      { "row": "west0", "bay": 13, "style": "suv", "color": "#edece6", "reversed": true },
+      { "row": "west0", "bay": 22, "style": "sedan", "color": "#585c60", "reversed": false },
+      { "row": "west1", "bay": 3, "style": "hatchback", "color": "#c8b99e", "reversed": false }
+    ]
+  }
+}

@@ -142,16 +142,18 @@ export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryRefe
   if (reference.mainParking) {
     const park = reference.mainParking;
     flat(park.ring, "#969995", 0.26);
-    const angle = -park.rotation * Math.PI / 180;
     const noses: Record<string, Vec2> = { east: [1, 0], west: [-1, 0], north: [0, -1], south: [0, 1] };
     for (const row of park.rows) {
       const [a, b] = row.points;
       const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const [tx, tz] = noses[row.nose];
-      const nx = tx * Math.cos(angle) - tz * Math.sin(angle), nz = tx * Math.sin(angle) + tz * Math.cos(angle);
-      for (let at = 0; at <= length; at += 2.5) {
+      if (length < 1e-6) continue;
+      const ux = (b[0] - a[0]) / length, uz = (b[1] - a[1]) / length;
+      const [hx, hz] = noses[row.nose];
+      let nx = uz, nz = -ux;
+      if (nx * hx + nz * hz < 0) { nx = -nx; nz = -nz; }
+      for (let at = 0; at <= length + 0.01; at += 2.5) {
         const stripe = new THREE.Mesh(new THREE.BoxGeometry(5, 0.025, 0.08), white);
-        stripe.position.set(a[0] + (b[0] - a[0]) * at / length + nx * 2.5, 0.29, a[1] + (b[1] - a[1]) * at / length + nz * 2.5);
+        stripe.position.set(a[0] + ux * at + nx * 2.5, 0.29, a[1] + uz * at + nz * 2.5);
         stripe.rotation.y = Math.atan2(-nz, nx); scene.add(stripe);
       }
     }

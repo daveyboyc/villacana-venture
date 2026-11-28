@@ -360,20 +360,19 @@ async function boot(): Promise<void> {
   for (const kerb of skeleton.kerbs) {
     traced.append(el("path", { d: "M" + kerb.map((p) => `${p[0]} ${p[1]}`).join("L"), fill: "none", stroke: "#e9e4da", "stroke-width": 0.6 }));
   }
-  // Bays are 2.5 m wide and 5 m deep, marked with white lines.
-  const turn = (rot * Math.PI) / 180;
-  const noseTurned: Record<string, Vec2> = { east: [1, 0], west: [-1, 0], north: [0, -1], south: [0, 1] };
+  // Bays are 2.5 m wide and 5 m deep, marked with white lines perpendicular to each row.
+  const noseHint: Record<string, Vec2> = { east: [1, 0], west: [-1, 0], north: [0, -1], south: [0, 1] };
   for (const row of skeleton.parkingRows) {
     const [a, b] = row.points;
-    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const [tx, tz] = noseTurned[row.nose];
-    // The nose direction is given in the turned view; turn it back into map metres.
-    const nx = tx * Math.cos(-turn) - tz * Math.sin(-turn);
-    const nz = tx * Math.sin(-turn) + tz * Math.cos(-turn);
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const ux = (b[0] - a[0]) / length, uz = (b[1] - a[1]) / length;
+    const [hx, hz] = noseHint[row.nose] ?? [1, 0];
+    let nx = uz, nz = -ux;
+    if (nx * hx + nz * hz < 0) { nx = -nx; nz = -nz; }
     let d = "";
     for (let s = 0; s <= length + 0.01; s += 2.5) {
-      const x = a[0] + ((b[0] - a[0]) * s) / length;
-      const z = a[1] + ((b[1] - a[1]) * s) / length;
+      const x = a[0] + ux * s;
+      const z = a[1] + uz * s;
       d += `M${x} ${z}L${x + nx * 5} ${z + nz * 5}`;
     }
     traced.append(el("path", { d, fill: "none", stroke: "#f4f1ea", "stroke-width": 0.18 }));

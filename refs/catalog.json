@@ -23199,7 +23199,9 @@
    "altitude": 6.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
+  ],
   "looksAt": [
    -58,
    24
@@ -23207,7 +23209,8 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "parking:Picasso car park",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
   ],
   "subject": "accessible bays and tiled plaza edge at the car park's south end"
  },
@@ -23239,7 +23242,9 @@
    "altitude": 6.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
+  ],
   "looksAt": [
    -56,
    27
@@ -23325,6 +23330,7 @@
   },
   "citedBy": [
    "picasso_car_park.json:picasso-car-park-island",
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars",
    "picasso_service_frontage.json:picasso-bin-yard",
    "picasso_service_frontage.json:picasso-bin-store-details"
   ],
@@ -23336,7 +23342,8 @@
   "looksAtFeatures": [
    "parking:Picasso car park",
    "picasso_car_park.json:picasso-car-park-island",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
   ],
   "subject": "round hedged palm island in the car park"
  },
@@ -24207,7 +24214,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "picasso_car_park.json:picasso-car-park-wall"
+   "picasso_car_park.json:picasso-car-park-wall",
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
   ],
   "looksAt": [
    -45,
@@ -24253,7 +24261,8 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
   ],
   "subject": "hedge gap east of the road"
  },
@@ -24360,7 +24369,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "picasso_car_park.json:picasso-car-park-wall"
+   "picasso_car_park.json:picasso-car-park-wall",
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
   ],
   "looksAt": [
    -66,
@@ -24368,6 +24378,7 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars",
    "backdrop.json:aerial-trees",
    "street:picasso"
   ],
@@ -26071,7 +26082,8 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "parking:Picasso car park"
+   "parking:Picasso car park",
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
   ],
   "subject": "formal garden south-east of the car park"
  },
@@ -26103,7 +26115,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "picasso_car_park.json:picasso-car-park-island"
+   "picasso_car_park.json:picasso-car-park-island",
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
   ],
   "looksAt": [
    -52,
@@ -26144,13 +26157,16 @@
    "altitude": 7.1,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
+  ],
   "looksAt": [
    -52,
    38
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars",
    "backdrop.json:aerial-trees"
   ],
   "subject": "tiled walk and community office front"
@@ -26190,7 +26206,8 @@
   "looksAtFeatures": [
    "picasso_west_lawn.json:picasso-west-lawn",
    "parking:Picasso car park",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "picasso_car_park_details.json:picasso-car-park-trees-and-cars"
   ],
   "subject": "house fronts south-west of the car park's south end"
  },

@@ -295,6 +295,9 @@ def features(s):
         add('picasso_entrance_details.json:'+key,name,'reference feature','Street View Oct 2024 and the registered Google 3D top-down view; positions about 1 m',evidence=ent['evidence'],**geom)
     for bar in car_park.get('barriers',[]): # the north-entrance security barrier (boom line, closed)
         add('picasso_car_park.json:'+bar['id'],bar['name'],'reference feature','phone pin (about 5 m) and ground-plane readings in unsolved IMG_3131; pivot end inferred',evidence=bar['evidence'],points=[bar['pivot'],bar['restPost']])
+    cp_det=json.loads((ROOT/'data/picasso_car_park_details.json').read_text()) # Show-details trees, island planting, south accessible bays and parked cars
+    cp_det_pts=[cp_det['island']['hedgeRing']['centre']]+[p['at'] for p in cp_det['centreRowPalms']['items']]+[p['at'] for p in cp_det['westStripTrees']['items']]+[p['at'] for p in cp_det['southEnd']['plants']]+[p['at'] for p in cp_det['eastRoadTrees']['items']]
+    add('picasso_car_park_details.json:picasso-car-park-trees-and-cars',cp_det['name'],'reference feature','Esri aerial and unsolved ground photos (IMG_3097, 3098, 3100, 3125, 3129, 3189, 3194); Show details only',evidence=[e for e in cp_det['evidence'] if e!='map:ground'],points=cp_det_pts)
     garden=json.loads((ROOT/'data/cervantes_garden_door.json').read_text())
     wall_points=[[garden['origin'][i]+a*garden['along'][i] for i in range(2)] for a in [-garden['wallWidth']/2,garden['wallWidth']/2]]
     add('cervantes_garden_door.json:'+garden['id'],garden['name'],'reference feature','authored photo/levels interpretation',points=wall_points,evidence=garden['evidence'])

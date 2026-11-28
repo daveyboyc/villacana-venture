@@ -173,7 +173,11 @@
   },
   "picasso_car_park.json:picasso-car-park-island": {
    "level": "estimated",
-   "why": "Hedge-ringed island on a white kerb in IMG_3100; centre and radius from the aerial to about 0.5 m. Kerb height is a guess; the hedge and palms are not built yet."
+   "why": "Hedge-ringed island on a white kerb in IMG_3100; centre and radius from the aerial to about 0.5 m. Kerb height is a guess; island hedge ring, tall palm, euphorbia and fan palm added in Show details (28 Nov 2026)."
+  },
+  "picasso_car_park_details.json:picasso-car-park-trees-and-cars": {
+   "level": "estimated",
+   "why": "Show-details layer (28 Nov 2026): round-island clipped hedge ring, tall palm, candelabra euphorbia and fan-palm clump (IMG_3100); six central-row palms in 1.0 m kerb pits (aerial, IMG_3100); seven raised west-lawn trees (aerial); south accessible-bay wheelchair markings, sign post, bollard and bed planting + Norfolk pine (IMG_3097, 3098, 3189, 3194); east roadside trees (IMG_3125, 3129); and 12 parked cars as scale references. All estimated from aerial and unsolved photos; no camera is solved yet."
   },
   "parking:Picasso car park": {
    "level": "estimated",
