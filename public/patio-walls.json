@@ -6,7 +6,7 @@
     "kerb": 4,
     "enclosure": 23,
     "gap": 29,
-    "context": 50
+    "context": 65
   },
   "records": [
     {
@@ -4456,6 +4456,484 @@
       "confidence": "inferred",
       "placement": "unreviewed",
       "basis": "Model group context, not a traced wall axis or quantity. Not photographed. The laser survey holds the grass strip at the path's level, up to 0.84 m above the car park; the retaining wall stands where the survey changes level, 3.1 m west of the bays' car line, about 0.5 m. Its white render and coping follow the resort's other walls; the aerial's green edge at about 4.0 m and a pale band in front of it leave the wall's exact line and top open; the 2014-15 surface model shows no hedge on it.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-n1",
+      "name": "Calle de Picasso · north terrace front patio 1",
+      "kind": "context",
+      "points": [
+        [
+          -115.53,
+          -47.48
+        ],
+        [
+          -112.05,
+          -41.64
+        ],
+        [
+          -116.55,
+          -38.95
+        ],
+        [
+          -120.04,
+          -44.79
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. Outline traced from Esri World Imagery zoom 19 between registry 6265501UF1366N_part6 and Calle de Picasso; low wall, picket gate, hedge and terracotta walk style taken from IMG_3196.jpg.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-n2",
+      "name": "Calle de Picasso · north terrace front patio 2",
+      "kind": "context",
+      "points": [
+        [
+          -112.05,
+          -41.64
+        ],
+        [
+          -108.41,
+          -35.54
+        ],
+        [
+          -112.92,
+          -32.85
+        ],
+        [
+          -116.55,
+          -38.95
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. Outline traced from Esri World Imagery zoom 19 between registry 6265501UF1366N_part6 and Calle de Picasso (white party wall visible on aerial at s=21.1); fittings inferred from IMG_3196.jpg.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-n3",
+      "name": "Calle de Picasso · north terrace front patio 3",
+      "kind": "context",
+      "points": [
+        [
+          -108.41,
+          -35.54
+        ],
+        [
+          -105.08,
+          -29.96
+        ],
+        [
+          -109.5,
+          -27.32
+        ],
+        [
+          -111.14,
+          -30.07
+        ],
+        [
+          -113.97,
+          -28.38
+        ],
+        [
+          -115.66,
+          -31.21
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. L-shaped recessed garden traced from Esri World Imagery zoom 19 against registry 6265501UF1366N_part7; fittings inferred from IMG_3196.jpg.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-n4",
+      "name": "Calle de Picasso · north terrace front border 4",
+      "kind": "context",
+      "points": [
+        [
+          -105.08,
+          -29.96
+        ],
+        [
+          -101.59,
+          -24.12
+        ],
+        [
+          -103.27,
+          -23.12
+        ],
+        [
+          -106.75,
+          -28.96
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. Narrow hedged front border traced from Esri World Imagery zoom 19 in front of projecting wing 6265501UF1366N_part8.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-m1",
+      "name": "Calle de Picasso · middle terrace front patio 1",
+      "kind": "context",
+      "points": [
+        [
+          -98.78,
+          -19.4
+        ],
+        [
+          -95.34,
+          -13.65
+        ],
+        [
+          -102.68,
+          -9.26
+        ],
+        [
+          -106.12,
+          -15.02
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. North recessed garden of middle terrace traced from Esri World Imagery zoom 19 against registry 6266801UF1366N_part6 (mature tree canopy visible on aerial); wall and gate style from IMG_3196.jpg.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-m2",
+      "name": "Calle de Picasso · middle terrace front border 2",
+      "kind": "context",
+      "points": [
+        [
+          -95.34,
+          -13.65
+        ],
+        [
+          -92.11,
+          -8.24
+        ],
+        [
+          -93.66,
+          -7.31
+        ],
+        [
+          -96.89,
+          -12.72
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. Shallow planted front border between projecting wing 6266801UF1366N_part3 and Calle de Picasso.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-m3",
+      "name": "Calle de Picasso · middle terrace front patio 3",
+      "kind": "context",
+      "points": [
+        [
+          -92.11,
+          -8.24
+        ],
+        [
+          -88.63,
+          -2.4
+        ],
+        [
+          -92.88,
+          0.14
+        ],
+        [
+          -96.37,
+          -5.7
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. Recessed central patio bay of 6266801UF1366N_part3 traced from Esri World Imagery zoom 19; wall, gate and walk style from IMG_3196.jpg.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-m4",
+      "name": "Calle de Picasso · middle terrace front border 4",
+      "kind": "context",
+      "points": [
+        [
+          -88.63,
+          -2.4
+        ],
+        [
+          -85.15,
+          3.44
+        ],
+        [
+          -86.61,
+          4.31
+        ],
+        [
+          -90.09,
+          -1.52
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. Shallow planted front border between projecting wing 6266801UF1366N_part3 and Calle de Picasso.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-m5",
+      "name": "Calle de Picasso · middle terrace front patio 5",
+      "kind": "context",
+      "points": [
+        [
+          -85.15,
+          3.44
+        ],
+        [
+          -81.71,
+          9.2
+        ],
+        [
+          -89.06,
+          13.58
+        ],
+        [
+          -92.49,
+          7.82
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. South recessed garden of middle terrace traced from Esri World Imagery zoom 19 against 6266801UF1366N_part7 beside Calle Cervantes; fittings inferred from IMG_3196.jpg.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-s1",
+      "name": "Calle de Picasso · south terrace front border 1",
+      "kind": "context",
+      "points": [
+        [
+          -78.81,
+          13.87
+        ],
+        [
+          -75.27,
+          19.79
+        ],
+        [
+          -75.87,
+          20.15
+        ],
+        [
+          -79.41,
+          14.23
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. Narrow white-kerbed planted verge between projecting wing 6365201UF1366N_part2 and Calle de Picasso.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-s2",
+      "name": "Calle de Picasso · south terrace front patio 2",
+      "kind": "context",
+      "points": [
+        [
+          -75.36,
+          19.85
+        ],
+        [
+          -72.03,
+          25.43
+        ],
+        [
+          -79.11,
+          29.65
+        ],
+        [
+          -80.8,
+          26.82
+        ],
+        [
+          -77.97,
+          25.13
+        ],
+        [
+          -79.61,
+          22.38
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. L-shaped recessed front patio traced from Esri World Imagery zoom 19 against 6365201UF1366N_part15; fittings inferred from IMG_3196.jpg.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-s3",
+      "name": "Calle de Picasso · south terrace front patio 3",
+      "kind": "context",
+      "points": [
+        [
+          -72.03,
+          25.43
+        ],
+        [
+          -68.54,
+          31.27
+        ],
+        [
+          -71.85,
+          33.24
+        ],
+        [
+          -75.34,
+          27.4
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. Front patio traced from Esri World Imagery zoom 19 against 6365201UF1366N_part16 north half; fittings inferred from IMG_3196.jpg.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-s4",
+      "name": "Calle de Picasso · south terrace front patio 4",
+      "kind": "context",
+      "points": [
+        [
+          -68.54,
+          31.27
+        ],
+        [
+          -65.01,
+          37.19
+        ],
+        [
+          -68.32,
+          39.17
+        ],
+        [
+          -71.85,
+          33.24
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "picasso"
+      ],
+      "evidence": [
+        "IMG_3196.jpg"
+      ],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred from Esri World Imagery zoom 19 and IMG_3196.jpg (which shows a tiled porch, low rounded white garden wall, dark timber picket gate, clipped hedge, terracotta walk with central grass strip, and white bench-pier with yellow-blue azulejo tile; exact house match not yet confirmed).",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-s5",
+      "name": "Calle de Picasso · south terrace front patio 5",
+      "kind": "context",
+      "points": [
+        [
+          -65.01,
+          37.19
+        ],
+        [
+          -61.78,
+          42.6
+        ],
+        [
+          -66.03,
+          45.14
+        ],
+        [
+          -67.57,
+          42.56
+        ],
+        [
+          -70.15,
+          44.1
+        ],
+        [
+          -71.84,
+          41.27
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. L-shaped recessed front garden traced from Esri World Imagery zoom 19 against 6365201UF1366N_part17; fittings inferred from IMG_3196.jpg.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-s6",
+      "name": "Calle de Picasso · south terrace front border 6",
+      "kind": "context",
+      "points": [
+        [
+          -61.7,
+          42.55
+        ],
+        [
+          -58.16,
+          48.48
+        ],
+        [
+          -58.76,
+          48.84
+        ],
+        [
+          -62.3,
+          42.91
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. Narrow white-kerbed planted verge between projecting wing 6365201UF1366N_part18 and Calle de Picasso near Calle Eva.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {

@@ -1870,7 +1870,7 @@
     "generated": 274
    },
    "placement": {
-    "features": 44,
+    "features": 45,
     "verified": 0,
     "disputed": 13
    },
@@ -1964,7 +1964,7 @@
    "confidence": {
     "photographed": 0,
     "estimated": 43,
-    "inferred": 1,
+    "inferred": 2,
     "registry": 0,
     "gaps": 8
    },
@@ -1973,9 +1973,9 @@
     "Footprints: 46% stand on surveyed roof; they barely correlate with the surveyed roofs, so no shift is measured.",
     "Photos: 28, 28 placed; no camera solved.",
     "Facades: 0 of 274 kit parts traced from photos.",
-    "How sure: 0 photographed, 43 estimated, 1 inferred, 8 known gaps.",
-    "Placement: 0 of 44 features verified, 19 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 14 still open; 11 evidence requests. This is not whole-area acceptance."
+    "How sure: 0 photographed, 43 estimated, 2 inferred, 8 known gaps.",
+    "Placement: 0 of 45 features verified, 19 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 14 still open; 12 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -2168,13 +2168,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-picasso-west-front-patios",
+      "area": "picasso",
+      "kind": "photo",
+      "ask": "Walk down Calle de Picasso (the footpath west of the car park) from the north entrance to Calle Eva and take one straight-on photo of each house's front garden/patio (walls, timber gates, hedges, piers and porches), plus one angled view along each of the three terraces, and note which house IMG_3196.jpg shows.",
+      "why": "The 15 front patios along terraces 6265501, 6266801 and 6365201 are traced from Esri World Imagery zoom 19 and filled in from IMG_3196.jpg (the only ground photo of the house fronts, house identity unconfirmed); all are marked inferred until ground photos arrive.",
+      "photoRequest": "picasso-west-front-patios",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 6
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 11 spots",
+    "headline": "Photos needed: 12 spots",
     "requests": [
      {
       "id": "picasso-bin-store-front",
@@ -2332,6 +2345,22 @@
       ],
       "ask": "From the hotel side of the service road, photograph square-on across to the west side at three spots: the bin store's street face with its green door, the substation with its maroon doors, and the meter box and slatted gate, each with the kerb in frame; then one along the slatted gate to where it ends.",
       "why": "the row's order is clear but its lengths and how far each face stands back from the kerb are judged from oblique views; where the slatted gate ends is not seen",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "picasso-west-front-patios",
+      "at": [
+       -92.0,
+       -10.0
+      ],
+      "look": [
+       -96.5,
+       -12.5
+      ],
+      "ask": "Walk down Calle de Picasso (the footpath west of the car park) from the north entrance to Calle Eva and take one straight-on photo of each house's front garden/patio (walls, timber gates, hedges, piers and porches), plus one angled view along each of the three terraces, and note which house IMG_3196.jpg shows.",
+      "why": "The 15 front patios along terraces 6265501, 6266801 and 6365201 are traced from Esri World Imagery zoom 19 and filled in from IMG_3196.jpg (the only ground photo of the house fronts, house identity unconfirmed); all are marked inferred until ground photos arrive.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -3655,7 +3684,7 @@
     "generated": 2452
    },
    "placement": {
-    "features": 585,
+    "features": 600,
     "verified": 0,
     "disputed": 76
    },
@@ -3965,7 +3994,7 @@
    "confidence": {
     "photographed": 95,
     "estimated": 232,
-    "inferred": 26,
+    "inferred": 41,
     "registry": 232,
     "gaps": 50
    },
@@ -3974,9 +4003,9 @@
     "Footprints: 82% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 662, 642 placed; 8 cameras solved, 3 stations holding.",
     "Facades: 30 of 2482 kit parts traced from photos.",
-    "How sure: 95 photographed, 232 estimated, 26 inferred, 50 known gaps.",
-    "Placement: 0 of 585 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 42 still open; 60 evidence requests. This is not whole-area acceptance."
+    "How sure: 95 photographed, 232 estimated, 41 inferred, 50 known gaps.",
+    "Placement: 0 of 600 features verified, 73 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 42 still open; 61 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -4866,13 +4895,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-picasso-west-front-patios",
+      "area": "picasso",
+      "kind": "photo",
+      "ask": "Walk down Calle de Picasso (the footpath west of the car park) from the north entrance to Calle Eva and take one straight-on photo of each house's front garden/patio (walls, timber gates, hedges, piers and porches), plus one angled view along each of the three terraces, and note which house IMG_3196.jpg shows.",
+      "why": "The 15 front patios along terraces 6265501, 6266801 and 6365201 are traced from Esri World Imagery zoom 19 and filled in from IMG_3196.jpg (the only ground photo of the house fronts, house identity unconfirmed); all are marked inferred until ground photos arrive.",
+      "photoRequest": "picasso-west-front-patios",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 44
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 49 spots",
+    "headline": "Photos needed: 50 spots",
     "requests": [
      {
       "id": "alberto",
@@ -5574,6 +5616,22 @@
       ],
       "ask": "From the hotel side of the service road, photograph square-on across to the west side at three spots: the bin store's street face with its green door, the substation with its maroon doors, and the meter box and slatted gate, each with the kerb in frame; then one along the slatted gate to where it ends.",
       "why": "the row's order is clear but its lengths and how far each face stands back from the kerb are judged from oblique views; where the slatted gate ends is not seen",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "picasso-west-front-patios",
+      "at": [
+       -92.0,
+       -10.0
+      ],
+      "look": [
+       -96.5,
+       -12.5
+      ],
+      "ask": "Walk down Calle de Picasso (the footpath west of the car park) from the north entrance to Calle Eva and take one straight-on photo of each house's front garden/patio (walls, timber gates, hedges, piers and porches), plus one angled view along each of the three terraces, and note which house IMG_3196.jpg shows.",
+      "why": "The 15 front patios along terraces 6265501, 6266801 and 6365201 are traced from Esri World Imagery zoom 19 and filled in from IMG_3196.jpg (the only ground photo of the house fronts, house identity unconfirmed); all are marked inferred until ground photos arrive.",
       "priority": 2,
       "state": "open",
       "photos": []

@@ -26208,7 +26208,9 @@
    "altitude": 7.4,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "picasso_front_patios.json:picasso-patio-s4"
+  ],
   "looksAt": [
    -62,
    32
@@ -26256,8 +26258,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "picasso_front_patios.json:picasso-patio-m5",
    "backdrop.json:aerial-trees",
-   "street:picasso-access"
+   "street:picasso-access",
+   "picasso_front_patios.json:picasso-patio-m4"
   ],
   "subject": "Cervantes lane at its east end"
  },
@@ -26294,6 +26298,7 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "picasso_front_patios.json:picasso-patio-m5",
    "backdrop.json:aerial-trees"
   ],
   "subject": "octagon-tiled path"

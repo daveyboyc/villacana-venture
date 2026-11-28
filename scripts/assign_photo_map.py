@@ -337,6 +337,9 @@ def features(s):
     lawn=json.loads((ROOT/'data/picasso_west_lawn.json').read_text()) # Calle de Picasso's raised grass strip and retaining wall
     o,w=lawn['frame']['origin'],lawn['frame']['toward'];l=math.dist(o,w);U=[(w[0]-o[0])/l,(w[1]-o[1])/l];at=lambda s,q:[round(o[0]+U[0]*s-U[1]*q,2),round(o[1]+U[1]*s+U[0]*q,2)]
     add('picasso_west_lawn.json:'+lawn['id'],lawn['name'],'reference feature','laser-survey levels; wall line where the survey steps, not photographed',evidence=lawn['evidence'],points=[at(s,lawn['wall']['offset']) for span in lawn['spans'] for s in span])
+    fp=json.loads((ROOT/'data/picasso_front_patios.json').read_text()) # Calle de Picasso west-side marked-out front patios (aerial + IMG_3196.jpg style, inferred)
+    for pt in fp['patios']:
+        add('picasso_front_patios.json:'+pt['id'],pt['name'],'reference feature',pt['trust'],evidence=pt['evidence'],ring=pt['ring'])
     for steps in json.loads((ROOT/'data/picasso_path_steps.json').read_text())['flights']: # Calle de Picasso: drops from the laser survey, form inferred
         add('steps:'+steps['id'],steps['name'],'reference feature','laser-survey drop; steps beside a ramp inferred, not photographed',points=[steps['foot'],steps['toward']],evidence=steps['evidence'])
 

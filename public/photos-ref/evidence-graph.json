@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 585,
-  "photosCitedByModel": 277,
-  "modelFeaturesWithPhotoCitations": 320
+  "features": 600,
+  "photosCitedByModel": 278,
+  "modelFeaturesWithPhotoCitations": 321
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -4621,6 +4621,113 @@
    "name": "Calle de Picasso · raised grass strip and its retaining wall at the back of the west bays",
    "kind": "reference feature",
    "source": "laser-survey levels; wall line where the survey steps, not photographed",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-n1",
+   "name": "Calle de Picasso · north terrace front patio 1",
+   "kind": "reference feature",
+   "source": "Inferred. Outline traced from Esri World Imagery zoom 19 between registry 6265501UF1366N_part6 and Calle de Picasso; low wall, picket gate, hedge and terracotta walk style taken from IMG_3196.jpg.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-n2",
+   "name": "Calle de Picasso · north terrace front patio 2",
+   "kind": "reference feature",
+   "source": "Inferred. Outline traced from Esri World Imagery zoom 19 between registry 6265501UF1366N_part6 and Calle de Picasso (white party wall visible on aerial at s=21.1); fittings inferred from IMG_3196.jpg.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-n3",
+   "name": "Calle de Picasso · north terrace front patio 3",
+   "kind": "reference feature",
+   "source": "Inferred. L-shaped recessed garden traced from Esri World Imagery zoom 19 against registry 6265501UF1366N_part7; fittings inferred from IMG_3196.jpg.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-n4",
+   "name": "Calle de Picasso · north terrace front border 4",
+   "kind": "reference feature",
+   "source": "Inferred. Narrow hedged front border traced from Esri World Imagery zoom 19 in front of projecting wing 6265501UF1366N_part8.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-m1",
+   "name": "Calle de Picasso · middle terrace front patio 1",
+   "kind": "reference feature",
+   "source": "Inferred. North recessed garden of middle terrace traced from Esri World Imagery zoom 19 against registry 6266801UF1366N_part6 (mature tree canopy visible on aerial); wall and gate style from IMG_3196.jpg.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-m2",
+   "name": "Calle de Picasso · middle terrace front border 2",
+   "kind": "reference feature",
+   "source": "Inferred. Shallow planted front border between projecting wing 6266801UF1366N_part3 and Calle de Picasso.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-m3",
+   "name": "Calle de Picasso · middle terrace front patio 3",
+   "kind": "reference feature",
+   "source": "Inferred. Recessed central patio bay of 6266801UF1366N_part3 traced from Esri World Imagery zoom 19; wall, gate and walk style from IMG_3196.jpg.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-m4",
+   "name": "Calle de Picasso · middle terrace front border 4",
+   "kind": "reference feature",
+   "source": "Inferred. Shallow planted front border between projecting wing 6266801UF1366N_part3 and Calle de Picasso.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-m5",
+   "name": "Calle de Picasso · middle terrace front patio 5",
+   "kind": "reference feature",
+   "source": "Inferred. South recessed garden of middle terrace traced from Esri World Imagery zoom 19 against 6266801UF1366N_part7 beside Calle Cervantes; fittings inferred from IMG_3196.jpg.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-s1",
+   "name": "Calle de Picasso · south terrace front border 1",
+   "kind": "reference feature",
+   "source": "Inferred. Narrow white-kerbed planted verge between projecting wing 6365201UF1366N_part2 and Calle de Picasso.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-s2",
+   "name": "Calle de Picasso · south terrace front patio 2",
+   "kind": "reference feature",
+   "source": "Inferred. L-shaped recessed front patio traced from Esri World Imagery zoom 19 against 6365201UF1366N_part15; fittings inferred from IMG_3196.jpg.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-s3",
+   "name": "Calle de Picasso · south terrace front patio 3",
+   "kind": "reference feature",
+   "source": "Inferred. Front patio traced from Esri World Imagery zoom 19 against 6365201UF1366N_part16 north half; fittings inferred from IMG_3196.jpg.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-s4",
+   "name": "Calle de Picasso · south terrace front patio 4",
+   "kind": "reference feature",
+   "source": "Inferred from Esri World Imagery zoom 19 and IMG_3196.jpg (which shows a tiled porch, low rounded white garden wall, dark timber picket gate, clipped hedge, terracotta walk with central grass strip, and white bench-pier with yellow-blue azulejo tile; exact house match not yet confirmed).",
+   "evidence": [
+    "IMG_3196.jpg"
+   ]
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-s5",
+   "name": "Calle de Picasso · south terrace front patio 5",
+   "kind": "reference feature",
+   "source": "Inferred. L-shaped recessed front garden traced from Esri World Imagery zoom 19 against 6365201UF1366N_part17; fittings inferred from IMG_3196.jpg.",
+   "evidence": []
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-s6",
+   "name": "Calle de Picasso · south terrace front border 6",
+   "kind": "reference feature",
+   "source": "Inferred. Narrow white-kerbed planted verge between projecting wing 6365201UF1366N_part18 and Calle de Picasso near Calle Eva.",
    "evidence": []
   },
   {
@@ -29828,6 +29935,12 @@
    "relation": "possibly-in-view",
    "distance": 21.9,
    "angleOffset": 26.1
+  },
+  {
+   "from": "photo:IMG_3196.jpg",
+   "to": "picasso_front_patios.json:picasso-patio-s4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_3202.jpg",

@@ -448,9 +448,19 @@
       "path": "public/photos-ref/IMG_3096.jpg"
     },
     {
-      "id": "IMG_3097.jpg",
+      "id": "IMG_3202.jpg",
       "private": false,
-      "path": "public/photos-ref/IMG_3097.jpg"
+      "path": "public/photos-ref/IMG_3202.jpg"
+    },
+    {
+      "id": "IMG_3203.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3203.jpg"
+    },
+    {
+      "id": "IMG_3206.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3206.jpg"
     }
   ],
   "features": [],

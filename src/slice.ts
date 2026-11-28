@@ -23,6 +23,7 @@ import { addPicassoBeachLane, addPicassoBeachLaneDetails, picassoBeachLaneRings 
 import { addPicassoForecourt, addPicassoForecourtDetails, picassoForecourtRings } from "./picasso-forecourt";
 import { addPicassoWestLawn, picassoWestLawnRings } from "./picasso-west-lawn";
 import { addPicassoEntranceDetails, addPicassoEntranceStructure, picassoEntranceRings } from "./picasso-entrance-details";
+import { addPicassoFrontPatioDetails, addPicassoFrontPatios, inPicassoFrontPatios, picassoFrontPatioRings } from "./picasso-front-patios";
 import {addEvaLawn,evaWallRings,inEvaLawn,suppressInEvaLawn} from "./eva-walled-lawn";
 import {addEvaLane,inEvaLane,suppressInEvaLane} from "./eva-lane";
 import {addAlbertoPassage,inAlbertoPorch,suppressInAlbertoPorch} from "./alberto-passage";
@@ -340,8 +341,8 @@ async function boot(): Promise<void> {
   player.group.userData.noDrape = true;
   player.group.userData.dynamic = true;
   scene.add(player.group);
-  const walls = (layoutOnly?[]:skeleton.gardenWalls).filter(([x, z]) => Math.hypot(x - centre.x, z - centre.z) < RADIUS && !inReviewedFrontage(x,z) && !inCervantesWallReview(x,z) && !inCervantesNorthPatios(x,z) && !inElenaNorthReview(x,z) && !inElenaEastPatios(x,z) && !inCervantesEastSouthPatios(x,z) && !inDoorSillReview(x,z) && !inSouthPoolPassage(x,z) && !replacedGardenWall(x,z) && canPlaceDecoration(x,z,.6));
-  const gates = (layoutOnly?[]:skeleton.gardenGates).filter(([x,z])=>!inReviewedFrontage(x,z) && !inCervantesWallReview(x,z) && !inCervantesNorthPatios(x,z) && !inElenaNorthReview(x,z) && !inElenaEastPatios(x,z) && !inCervantesEastSouthPatios(x,z) && !inDoorSillReview(x,z) && !replacedGardenWall(x,z) && canPlaceDecoration(x,z,1.8));
+  const walls = (layoutOnly?[]:skeleton.gardenWalls).filter(([x, z]) => Math.hypot(x - centre.x, z - centre.z) < RADIUS && !inReviewedFrontage(x,z) && !inCervantesWallReview(x,z) && !inCervantesNorthPatios(x,z) && !inElenaNorthReview(x,z) && !inElenaEastPatios(x,z) && !inCervantesEastSouthPatios(x,z) && !inDoorSillReview(x,z) && !inSouthPoolPassage(x,z) && !inPicassoFrontPatios(x,z) && !replacedGardenWall(x,z) && canPlaceDecoration(x,z,.6));
+  const gates = (layoutOnly?[]:skeleton.gardenGates).filter(([x,z])=>!inReviewedFrontage(x,z) && !inCervantesWallReview(x,z) && !inCervantesNorthPatios(x,z) && !inElenaNorthReview(x,z) && !inElenaEastPatios(x,z) && !inCervantesEastSouthPatios(x,z) && !inDoorSillReview(x,z) && !inPicassoFrontPatios(x,z) && !replacedGardenWall(x,z) && canPlaceDecoration(x,z,1.8));
   // Joined up neighbour to neighbour, so the walls go in as one piece, not by distance.
   if(!layoutOnly)detailSteps.push({build:(into)=>{addGardenWalls(into, walls, skeleton.boundaryReference);addGardenGates(into, gates, walls);}});
   // The trees and hills beyond the resort show only on a walk with details on.
@@ -382,6 +383,8 @@ async function boot(): Promise<void> {
   if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addPicassoForecourtDetails(into,keep)}); // the 90 MILES sign and the grey containers
   if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addPicassoBinStoreDetails(into,keep)}); // bin store signs, doors, fire boxes, bougainvillea, ramp and containers (data/picasso_service_frontage.json binStoreDetails)
   addPicassoWestLawn(scene); // the raised grass strip beside Calle de Picasso and its wall at the back of the west bays (data/picasso_west_lawn.json)
+  addPicassoFrontPatios(scene); // marked-out front patio areas, enclosing white walls and piers along Calle de Picasso (data/picasso_front_patios.json)
+  if(!layoutOnly)detailSteps.push({build:(into)=>addPicassoFrontPatioDetails(into)}); // picket gates, clipped hedges, azulejo plaques, planters, furniture and lanterns
   addPicassoEntranceStructure(scene); // north entrance: gatehouse wing walls and the CALLE DE PICASSO plinth (data/picasso_entrance_details.json)
   if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addPicassoEntranceDetails(into,keep)}); // north entrance windows, signs, pillar, lantern and planting
   if(!layoutOnly)detailSteps.push({build:(into)=>addPicassoCarParkDetails(into)}); // car park island planting, central-row palms, west-strip trees, south accessible bays and parked cars (data/picasso_car_park_details.json)
@@ -406,6 +409,7 @@ async function boot(): Promise<void> {
   fenceRings.push(...picassoBeachLaneRings()); // the lane tower and the east terrace wall
   fenceRings.push(...picassoForecourtRings()); // the plane-tree garden wall on the forecourt
   fenceRings.push(...picassoWestLawnRings()); // the retaining wall at the back of the west bays
+  fenceRings.push(...picassoFrontPatioRings()); // enclosing white walls along Calle de Picasso front patios (gate openings stay open)
   fenceRings.push(...picassoEntranceRings()); // north-entrance wing walls and plinth
   fenceRings.push(...raisedTerraceRings()); // terrace faces and stair cheeks; openings stay open
   fenceRings.push(...middleSwRings(),...middleSouthRings(),...middlePoolRings()); // traced middle pool gateway and planter are solid
