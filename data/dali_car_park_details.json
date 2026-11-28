@@ -1,0 +1,114 @@
+{
+  "id": "dali-car-park-details",
+  "name": "Pintor Dalí car park: parked cars, west eucalyptus tree screen, lawn-strip bollard lamps, Eva-corner CCTV post and seaward turning area details",
+  "evidence": [
+    "IMG_2269.jpg",
+    "IMG_2270.jpg",
+    "IMG_2276.jpg",
+    "IMG_2277.jpg",
+    "IMG_2278.jpg",
+    "IMG_2279.jpg",
+    "IMG_2281.jpg",
+    "IMG_2284.jpg",
+    "IMG_2296.jpg",
+    "IMG_2297.jpg",
+    "IMG_2524.jpg",
+    "IMG_2525.jpg",
+    "IMG_2526.jpg",
+    "IMG_2554.jpg",
+    "IMG_2699.jpg",
+    "IMG_2987.jpg",
+    "IMG_2988.jpg",
+    "IMG_2989.jpg",
+    "IMG_3082.jpg",
+    "IMG_3084.jpg",
+    "IMG_3086.jpg"
+  ],
+  "trust": "Estimated (28 Nov 2026). All Show-details placements read from ground-level photos of Pintor Dalí; no camera along Dalí is solved yet, so none of these positions is measured.",
+  "parkedCars": {
+    "trust": "Estimated scale references in Show details only (IMG_2269, IMG_2270, IMG_2278, IMG_2524, IMG_2525, IMG_2526, IMG_2554, IMG_2699, IMG_3082, IMG_3086). Placed at exact marked bay centres derived from data/dali_cervantes.json bayLine and bayRings, clear of Cervantes crossing, Eva, Patricia, Jorge and the south arch approach; no solved camera yet.",
+    "items": [
+      { "ring": 0, "bay": 2, "style": "hatchback", "color": "#e8eaec", "reversed": false },
+      { "ring": 0, "bay": 5, "style": "suv", "color": "#3d4247", "reversed": true },
+      { "ring": 0, "bay": 9, "style": "sedan", "color": "#263a52", "reversed": false },
+      { "ring": 0, "bay": 13, "style": "hatchback", "color": "#c4c7ca", "reversed": true },
+      { "ring": 0, "bay": 17, "style": "suv", "color": "#2f4e73", "reversed": false },
+      { "ring": 1, "bay": 2, "style": "suv", "color": "#2c3136", "reversed": true },
+      { "ring": 1, "bay": 5, "style": "hatchback", "color": "#f0f1ee", "reversed": false },
+      { "ring": 1, "bay": 9, "style": "sedan", "color": "#6e7378", "reversed": true },
+      { "ring": 1, "bay": 13, "style": "hatchback", "color": "#4f657a", "reversed": false },
+      { "ring": 1, "bay": 16, "style": "suv", "color": "#d6d9dc", "reversed": true },
+      { "ring": 2, "bay": 2, "style": "hatchback", "color": "#585c60", "reversed": false },
+      { "ring": 2, "bay": 6, "style": "suv", "color": "#edece6", "reversed": true },
+      { "ring": 2, "bay": 10, "style": "sedan", "color": "#b4322e", "reversed": false },
+      { "ring": 2, "bay": 14, "style": "hatchback", "color": "#c8b99e", "reversed": true },
+      { "ring": 3, "bay": 2, "style": "suv", "color": "#484e54", "reversed": false },
+      { "ring": 3, "bay": 6, "style": "hatchback", "color": "#e4e6e8", "reversed": true }
+    ]
+  },
+  "westTreeScreen": {
+    "trust": "Estimated from IMG_2269, IMG_2270, IMG_2277, IMG_2278, IMG_2524, IMG_2526, IMG_2987, IMG_2988. Tall eucalyptus and Mediterranean tree screen standing ~3.2 m outside the west chain-link fence and clipped hedge; completely outside the resort boundary.",
+    "outward": 3.2,
+    "spacing": 11.0,
+    "pattern": ["eucalyptus", "eucalyptus", "tree", "eucalyptus", "palm", "eucalyptus", "tree"]
+  },
+  "lawnBollards": {
+    "trust": "Estimated from IMG_3082 and IMG_3084 (closes gap:dali-lawn-bollards). Five short dark-green cylindrical bollard lamps (~0.52 m tall) with frosted white globes standing ~0.35 m into the lawn strip west of the house-side footpath kerb south of the Cervantes apron.",
+    "height": 0.52,
+    "radius": 0.065,
+    "items": [
+      [-184.25, 81.9],
+      [-181.55, 87.3],
+      [-178.95, 92.6],
+      [-176.25, 98.1],
+      [-173.45, 103.8]
+    ]
+  },
+  "cctvPost": {
+    "trust": "Estimated from IMG_2554. Dark-green cylindrical post (~3.4 m tall) with two white dome/bullet security cameras mounted at the top, standing on the kerbed lawn edge at the Dalí/Eva corner.",
+    "at": [-168.1, 128.4],
+    "height": 3.4,
+    "yawDeg": -155
+  },
+  "seawardEnd": {
+    "trust": "Estimated from IMG_2281, IMG_2284, IMG_2296, IMG_2297 and IMG_2989. Yellow no-parking kerb line along the tall white coastal wall and turning apron, two circular blue/red no-parking signs (one on the coastal wall, one on the mesh fence), the modern white pole flat-head lamp seaward of the mesh fence, lavender/rosemary shrub beside the pedestrian gate and tall palm behind the wall.",
+    "yellowLine": [
+      [-123.6, 232.1],
+      [-117.3, 224.8],
+      [-118.4, 222.5],
+      [-120.2, 221.4]
+    ],
+    "noParkingSigns": [
+      {
+        "id": "dali-coastal-no-parking-wall",
+        "at": [-120.1, 228.1],
+        "heightAboveAsphalt": 1.45,
+        "radius": 0.22,
+        "normal": [-0.76, 0.65]
+      },
+      {
+        "id": "dali-coastal-no-parking-mesh",
+        "at": [-127.0, 232.15],
+        "heightAboveAsphalt": 1.35,
+        "radius": 0.2,
+        "normal": [-0.11, -0.99]
+      }
+    ],
+    "seawardLamp": {
+      "at": [-127.1, 233.6],
+      "height": 4.2,
+      "yawDeg": 170
+    },
+    "gateShrub": {
+      "at": [-122.9, 231.1],
+      "width": 1.5,
+      "depth": 0.75,
+      "height": 0.65,
+      "yawDeg": -49
+    },
+    "coastalPalm": {
+      "at": [-115.8, 226.8],
+      "scale": 1.15
+    }
+  }
+}

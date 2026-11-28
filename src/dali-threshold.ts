@@ -44,11 +44,15 @@ export function addDaliThreshold(scene:THREE.Scene):void {
     mesh.position.y=.278;mesh.receiveShadow=true;mesh.userData.referenceSurface=zone.id;scene.add(mesh);
   }
   const white=plasterMaterial("#fffdf3");
-  for(const kerb of daliThresholdKerbs)for(let i=1;i<kerb.points.length;i++) {
-    const a=kerb.points[i-1],b=kerb.points[i],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
-    if(length<.01)continue;
-    const mesh=new THREE.Mesh(new THREE.BoxGeometry(length,kerb.height,kerb.width),white);
-    mesh.position.set((a[0]+b[0])/2,.275+kerb.height/2,(a[1]+b[1])/2);mesh.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);
-    mesh.castShadow=mesh.receiveShadow=true;scene.add(mesh);
+  // Path-side kerbs (dali-curb-1-*) are now built at their photographed heights by src/dali-strip-levels.ts.
+  for(const kerb of daliThresholdKerbs) {
+    if(kerb.id.startsWith("dali-curb-1-"))continue;
+    for(let i=1;i<kerb.points.length;i++) {
+      const a=kerb.points[i-1],b=kerb.points[i],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      if(length<.01)continue;
+      const mesh=new THREE.Mesh(new THREE.BoxGeometry(length,kerb.height,kerb.width),white);
+      mesh.position.set((a[0]+b[0])/2,.275+kerb.height/2,(a[1]+b[1])/2);mesh.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);
+      mesh.castShadow=mesh.receiveShadow=true;scene.add(mesh);
+    }
   }
 }

@@ -200,11 +200,11 @@ House fronts, shutters, balconies, porches, roofs, chimneys, arches.
 
 | Reference | Viewpoint | Use for | What it shows |
 | --- | --- | --- | --- |
+| [IMG_2279.jpg](../../public/photos-ref/IMG_2279.jpg) | ground | facades, planting, materials | Pintor Dalí: houses, lamps and parking bays **Looks at:** A black lantern and the white house frontage beside the parking bays. _Used by: dali_car_park_details.json:dali-car-park-details, dali_street.json:dali-house-lanterns._ |
 | [IMG_2283.jpg](../../public/photos-ref/IMG_2283.jpg) | ground | levels, layout, facades | Pintor Dalí: raised stone approach and archway _Used by: south_pool_passage.json:south-pool-dali-passage, door_sills.json:dali-south-arch-approach._ |
 | [IMG_2295.jpg](../../public/photos-ref/IMG_2295.jpg) | ground | layout, facades | Dalí seaward end: covered access and shutters _Used by: south_pool_passage.json:south-pool-dali-passage, door_sills.json:dali-south-arch-approach._ |
-| [IMG_2279.jpg](../../public/photos-ref/IMG_2279.jpg) | ground | facades, planting, materials | Pintor Dalí: houses, lamps and parking bays **Looks at:** A black lantern and the white house frontage beside the parking bays. _Used by: dali_street.json:dali-house-lanterns._ |
+| [IMG_2525.jpg](../../public/photos-ref/IMG_2525.jpg) | ground | layout, facades, planting, materials | Dali car park bays and the white houses along its east side _Used by: dali_car_park_details.json:dali-car-park-details._ |
 | [IMG_2291.jpg](../../public/photos-ref/IMG_2291.jpg) | ground | facades, layout | Pintor Dalí: arched entrance and white facade _Used by: door_sills.json:dali-footpath-kerb._ |
-| [IMG_2525.jpg](../../public/photos-ref/IMG_2525.jpg) | ground | layout, facades, planting, materials | Dali car park bays and the white houses along its east side |
 | [IMG_2556.jpg](../../public/photos-ref/IMG_2556.jpg) | ground | layout, facades, planting, materials | Footpath along the west side of the block, house with grilled windows **Note:** Pin is on the Dali road edge; the footpath is the Calle Eva west-side footpath. |
 | [IMG_2477.jpg](../../public/photos-ref/IMG_2477.jpg) | ground | facades, planting, materials | House frontage on Dalí with arched entry and bougainvillea **Looks at:** white house frontage with arched entry on the east side of Dalí. **Note:** Subject point is an approximate 8 m offset along the phone heading, not surveyed. |
 | [IMG_2478.jpg](../../public/photos-ref/IMG_2478.jpg) | ground | facades, layout, materials | White arched gateway with lanterns into a planted passage **Looks at:** arched white gateway from Dalí footpath. **Note:** Which registry opening this is is unidentified; GPS puts the camera on the Dalí road edge heading ENE. Subject point is a rough ~5 m offset. |

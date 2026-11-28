@@ -66,8 +66,10 @@ export function addCoastalGate(
   };
   for (const wall of coastalWalls) {
     const [a, b] = wall.points,
-      base = height((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) + 0.26;
-    const mesh = bar(a, b, base, wall.height, wall.thickness, white);
+      base = height((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) + 0.26,
+      lowBase = Math.min(height(...a), height(...b)) + 0.22,
+      wallH = base + wall.height - lowBase;
+    const mesh = bar(a, b, lowBase, wallH, wall.thickness, white);
     mesh.name = wall.id;
     const meshHeight = "meshHeight" in wall ? wall.meshHeight : 0;
     if (meshHeight) {

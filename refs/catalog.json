@@ -3402,6 +3402,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details",
    "dali_street.json:dali-fence-plinth",
    "dali_street.json:dali-west-hedge",
    "dali_street.json:dali-house-lanterns"
@@ -3446,6 +3447,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details",
    "dali_street.json:dali-fence-plinth",
    "dali_street.json:dali-west-hedge",
    "dali_street.json:dali-house-lanterns"
@@ -3636,6 +3638,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details",
    "dali_street.json:dali-house-lanterns"
   ],
   "looksAt": [
@@ -3646,6 +3649,7 @@
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
    "parking:Dalí car park",
+   "dali_car_park_details.json:dali-car-park-details",
    "dali_street.json:dali-house-lanterns"
   ],
   "subject": "Parking bays, black lanterns and the outer fence toward the sea"
@@ -3676,6 +3680,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details",
    "dali_street.json:dali-fence-plinth"
   ],
   "looksAt": [
@@ -3718,6 +3723,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details",
    "dali_street.json:dali-fence-plinth",
    "dali_street.json:dali-west-hedge",
    "dali_street.json:dali-house-lanterns"
@@ -3761,6 +3767,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details",
    "dali_street.json:dali-house-lanterns"
   ],
   "looksAt": [
@@ -3843,7 +3850,9 @@
    "accuracy": 2.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details"
+  ],
   "looksAt": [
    -128.6,
    209.9
@@ -3959,6 +3968,7 @@
    "coastal_gate.json:dali-coastal-mesh-base",
    "coastal_gate.json:dali-coastal-gate-pier",
    "coastal_gate.json:dali-coastal-solid-wall",
+   "dali_car_park_details.json:dali-car-park-details",
    "gate:dali-coastal-gate"
   ],
   "looksAt": [
@@ -3968,6 +3978,7 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "parking:Dalí car park",
+   "dali_car_park_details.json:dali-car-park-details",
    "coastal_gate.json:dali-coastal-solid-wall",
    "street:dali"
   ]
@@ -4428,6 +4439,7 @@
    "coastal_gate.json:dali-coastal-mesh-base",
    "coastal_gate.json:dali-coastal-gate-pier",
    "coastal_gate.json:dali-coastal-solid-wall",
+   "dali_car_park_details.json:dali-car-park-details",
    "gate:dali-coastal-gate"
   ],
   "looksAt": [
@@ -4466,6 +4478,7 @@
    "coastal_gate.json:dali-coastal-mesh-base",
    "coastal_gate.json:dali-coastal-gate-pier",
    "coastal_gate.json:dali-coastal-solid-wall",
+   "dali_car_park_details.json:dali-car-park-details",
    "gate:dali-coastal-gate"
   ],
   "looksAt": [
@@ -9697,7 +9710,9 @@
    "altitude": 7.3,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details"
+  ],
   "looksAt": [
    -185.0,
    102.5
@@ -9738,7 +9753,9 @@
    "altitude": 7.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details"
+  ],
   "looksAt": [
    -183.2,
    101.5
@@ -9777,7 +9794,9 @@
    "altitude": 6.5,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details"
+  ],
   "looksAt": [
    -188.5,
    90.7
@@ -10505,7 +10524,9 @@
    "altitude": 8.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details"
+  ],
   "looksAt": [
    -170.8,
    116.2
@@ -10513,6 +10534,7 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "parking:Dalí car park",
+   "dali_car_park_details.json:dali-car-park-details",
    "backdrop.json:aerial-trees",
    "dali_street.json:dali-house-lanterns"
   ]
@@ -16197,7 +16219,9 @@
    "altitude": 8.4,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details"
+  ],
   "looksAt": [
    -139.7,
    178.2
@@ -16401,7 +16425,8 @@
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
    "street:eva-west-footpath",
-   "dali_street.json:dali-house-lanterns"
+   "dali_street.json:dali-house-lanterns",
+   "dali_car_park_details.json:dali-car-park-details"
   ]
  },
  {
@@ -20594,7 +20619,9 @@
    "altitude": 6.6,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details"
+  ],
   "looksAt": [
    -131.3,
    219.4
@@ -20604,7 +20631,7 @@
    "parking:Dalí car park",
    "street:dali",
    "backdrop.json:aerial-trees",
-   "dali_street.json:dali-fence-plinth"
+   "dali_car_park_details.json:dali-car-park-details"
   ],
   "subject": "west side of Pintor Dalí opposite the arcade ramp"
  },
@@ -20635,7 +20662,9 @@
    "altitude": 7.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details"
+  ],
   "looksAt": [
    -131.8,
    210.2
@@ -20677,7 +20706,9 @@
    "altitude": 6.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details"
+  ],
   "looksAt": [
    -113.8,
    219.1
@@ -22574,6 +22605,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details",
    "dali_strip_levels.json:dali-lawn-strip-3",
    "dali_strip_levels.json:dali-house-footpath-3",
    "dali_strip_levels.json:dali-south-lawn-kerb"
@@ -22626,9 +22658,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "dali_cervantes_threshold.json:dali-lawn-strip-2",
+   "dali_car_park_details.json:dali-car-park-details",
    "backdrop.json:aerial-trees",
-   "dali_strip_levels.json:dali-south-lawn-kerb",
-   "dali_cervantes_threshold.json:dali-house-footpath-2"
+   "dali_strip_levels.json:dali-south-lawn-kerb"
   ],
   "subject": "Strelitzia nicolai clump on the Dalí lawn strip"
  },
@@ -22660,6 +22692,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details",
    "dali_strip_levels.json:dali-lawn-strip-3",
    "dali_strip_levels.json:dali-house-footpath-3",
    "dali_strip_levels.json:dali-south-lawn-kerb"
@@ -22743,6 +22776,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "dali_car_park_details.json:dali-car-park-details",
    "dali_strip_levels.json:dali-north-lawn-bed",
    "dali_strip_levels.json:dali-apron-bed-pier"
   ],

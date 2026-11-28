@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 600,
-  "photosCitedByModel": 278,
-  "modelFeaturesWithPhotoCitations": 321
+  "features": 601,
+  "photosCitedByModel": 287,
+  "modelFeaturesWithPhotoCitations": 322
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -4262,6 +4262,35 @@
     "IMG_3194.jpg",
     "IMG_3125.jpg",
     "IMG_3129.jpg"
+   ]
+  },
+  {
+   "id": "dali_car_park_details.json:dali-car-park-details",
+   "name": "Pintor Dalí car park: parked cars, west eucalyptus tree screen, lawn-strip bollard lamps, Eva-corner CCTV post and seaward turning area details",
+   "kind": "reference feature",
+   "source": "unsolved ground photos along Pintor Dalí; Show details only",
+   "evidence": [
+    "IMG_2269.jpg",
+    "IMG_2270.jpg",
+    "IMG_2276.jpg",
+    "IMG_2277.jpg",
+    "IMG_2278.jpg",
+    "IMG_2279.jpg",
+    "IMG_2281.jpg",
+    "IMG_2284.jpg",
+    "IMG_2296.jpg",
+    "IMG_2297.jpg",
+    "IMG_2524.jpg",
+    "IMG_2525.jpg",
+    "IMG_2526.jpg",
+    "IMG_2554.jpg",
+    "IMG_2699.jpg",
+    "IMG_2987.jpg",
+    "IMG_2988.jpg",
+    "IMG_2989.jpg",
+    "IMG_3082.jpg",
+    "IMG_3084.jpg",
+    "IMG_3086.jpg"
    ]
   },
   {
@@ -13746,6 +13775,12 @@
   },
   {
    "from": "photo:IMG_2269.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2269.jpg",
    "to": "dali_street.json:dali-fence-plinth",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -13793,6 +13828,12 @@
    "relation": "possibly-in-view",
    "distance": 40.7,
    "angleOffset": 26.5
+  },
+  {
+   "from": "photo:IMG_2270.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2270.jpg",
@@ -14052,6 +14093,12 @@
   },
   {
    "from": "photo:IMG_2276.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2276.jpg",
    "to": "dali_street.json:dali-house-lanterns",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -14067,6 +14114,12 @@
    "to": "street:dali",
    "relation": "camera-nearby",
    "gap": 0.7
+  },
+  {
+   "from": "photo:IMG_2277.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2277.jpg",
@@ -14100,6 +14153,12 @@
   },
   {
    "from": "photo:IMG_2278.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2278.jpg",
    "to": "dali_street.json:dali-fence-plinth",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -14127,6 +14186,12 @@
    "to": "street:dali",
    "relation": "camera-nearby",
    "gap": 0
+  },
+  {
+   "from": "photo:IMG_2279.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2279.jpg",
@@ -14201,6 +14266,12 @@
    "gap": 0.0
   },
   {
+   "from": "photo:IMG_2281.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2282.jpg",
    "to": "parking:Dalí car park",
    "relation": "camera-nearby",
@@ -14270,6 +14341,12 @@
   {
    "from": "photo:IMG_2284.jpg",
    "to": "coastal_gate.json:dali-coastal-solid-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2284.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -14688,6 +14765,12 @@
   },
   {
    "from": "photo:IMG_2296.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2296.jpg",
    "to": "gate:dali-coastal-gate",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -14719,6 +14802,12 @@
   {
    "from": "photo:IMG_2297.jpg",
    "to": "coastal_gate.json:dali-coastal-solid-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2297.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -19193,6 +19282,12 @@
    "gap": 0
   },
   {
+   "from": "photo:IMG_2524.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2525.jpg",
    "to": "parking:Dalí car park",
    "relation": "camera-nearby",
@@ -19212,6 +19307,12 @@
    "angleOffset": 30.9
   },
   {
+   "from": "photo:IMG_2525.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2526.jpg",
    "to": "parking:Dalí car park",
    "relation": "camera-nearby",
@@ -19229,6 +19330,12 @@
    "relation": "possibly-in-view",
    "distance": 36.6,
    "angleOffset": 7.7
+  },
+  {
+   "from": "photo:IMG_2526.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2537.jpg",
@@ -19663,6 +19770,12 @@
    "relation": "possibly-in-view",
    "distance": 37.8,
    "angleOffset": 10.6
+  },
+  {
+   "from": "photo:IMG_2554.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2555.jpg",
@@ -23562,6 +23675,12 @@
    "angleOffset": 33.8
   },
   {
+   "from": "photo:IMG_2699.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2700.jpg",
    "to": "parking:Dalí car park",
    "relation": "camera-nearby",
@@ -26720,6 +26839,12 @@
    "gap": 5.6
   },
   {
+   "from": "photo:IMG_2987.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2988.jpg",
    "to": "parking:Dalí car park",
    "relation": "camera-nearby",
@@ -26732,6 +26857,12 @@
    "gap": 4.8
   },
   {
+   "from": "photo:IMG_2988.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2989.jpg",
    "to": "parking:Dalí car park",
    "relation": "camera-nearby",
@@ -26742,6 +26873,12 @@
    "to": "street:dali",
    "relation": "camera-nearby",
    "gap": 3.6
+  },
+  {
+   "from": "photo:IMG_2989.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2990.jpg",
@@ -27574,6 +27711,12 @@
   },
   {
    "from": "photo:IMG_3082.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3082.jpg",
    "to": "dali_strip_levels.json:dali-lawn-strip-3",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -27602,6 +27745,12 @@
    "relation": "possibly-in-view",
    "distance": 31.8,
    "angleOffset": 17.5
+  },
+  {
+   "from": "photo:IMG_3084.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_3084.jpg",
@@ -27680,6 +27829,12 @@
    "relation": "possibly-in-view",
    "distance": 37.6,
    "angleOffset": 6.4
+  },
+  {
+   "from": "photo:IMG_3086.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_3086.jpg",
