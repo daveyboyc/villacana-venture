@@ -3,7 +3,7 @@ import data from "../data/gregorio_surroundings.json";
 import { barrierRings } from "./boundaries";
 import { carParkBarrier } from "./car-park-barrier";
 import { photoMetres, photoTexture, plasterMaterial, surfaceTexture } from "./materials";
-import { addSprites, type SpritePlacement } from "./sprites";
+import { addSprites, type SpriteKind, type SpritePlacement } from "./sprites";
 import { refine, siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
@@ -532,7 +532,7 @@ export function addGregorioSurroundings(scene: THREE.Scene): void {
     group.add(pier);
   }
 
-  // 7. Show details: wall lanterns, spreading trees on the lawn islands, roadside palms, cycad & shrubs.
+  // 7. Show details: wall lanterns, lawn trees (including Norfolk pines), roadside palms, cycad & shrubs.
   if (scene.userData.layoutOnly) return;
 
   for (const [lx, lz] of data.swRetainingWall.lanternAt as Vec2[]) {
@@ -562,10 +562,14 @@ export function addGregorioSurroundings(scene: THREE.Scene): void {
   }
 
   // Reuse the app's existing 3D tree/palm/cycad sprite helpers (drapeScene lifts each by siteY).
-  const treePlaces: SpritePlacement[] = data.planting.trees.map((t) => ({
-    x: t.at[0], y: ROAD + t.yOffset, z: t.at[1], scale: t.scale, clearance: 0.3,
-  }));
-  addSprites(scene, "tree", treePlaces);
+  const treesByKind = new Map<SpriteKind, SpritePlacement[]>();
+  for (const t of data.planting.trees) {
+    const kind = t.kind as SpriteKind;
+    const list = treesByKind.get(kind) ?? [];
+    list.push({ x: t.at[0], y: ROAD + t.yOffset, z: t.at[1], scale: t.scale, clearance: 0.3 });
+    treesByKind.set(kind, list);
+  }
+  for (const [kind, places] of treesByKind) addSprites(scene, kind, places);
 
   const palmPlaces: SpritePlacement[] = data.planting.palms.map((p) => ({
     x: p.at[0], y: ROAD + p.yOffset, z: p.at[1], scale: p.scale, clearance: 0.3,
