@@ -28,14 +28,28 @@ const PAVING = 0.27;
 
 const at = (s: number, o: number): Vec2 => [ox + U[0] * s + E[0] * o, oz + U[1] * s + E[1] * o];
 
-type PatioSpec = (typeof data.patios)[number] & {
+interface PatioSpec {
+  id: string;
+  name: string;
+  terrace: string;
+  kind: string;
+  s0: number;
+  s1: number;
+  oFront: number;
+  oBack: number;
   recess?: [number, number, number];
   gate?: [number, number];
   apronDepth?: number;
+  bench: boolean;
+  furniture: string;
   climber?: string | null;
-};
+  accent: string;
+  northWall: boolean;
+  southWall: boolean;
+  ring: Vec2[];
+}
 
-const patios = data.patios as PatioSpec[];
+const patios = data.patios as unknown as PatioSpec[];
 
 /** World Y of a patio surface: level with the adjacent stretch of Calle de Picasso. */
 function patioY(p: PatioSpec): number {
@@ -397,7 +411,7 @@ export function addPicassoFrontPatios(scene: THREE.Scene): void {
  * kept off Layout): dark timber picket gates, clipped hedges inside the low white walls,
  * azulejo tile plaques on the bench-piers, patio furniture/planters, accent planting and lanterns.
  */
-export function addPicassoFrontPatioDetails(into: THREE.Group): void {
+export function addPicassoFrontPatioDetails(into: THREE.Object3D): void {
   const group = new THREE.Group();
   group.name = `${data.id}-details`;
   group.userData.noDrape = true;
