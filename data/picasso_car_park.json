@@ -6,6 +6,8 @@
   "IMG_3125.jpg",
   "IMG_3129.jpg",
   "IMG_3100.jpg",
+  "IMG_3097.jpg",
+  "IMG_3098.jpg",
   "IMG_3189.jpg",
   "IMG_3131.jpg",
   "ref:google-maps/03-street-view-loira-entry-barrier-2024-10.jpg",
@@ -42,6 +44,50 @@
    ]
   ],
   "trust": "Estimated. Midline of the central nose-to-nose bays read from car positions on the aerial (±1.5 m), parallel to the wall, ending short of the round island."
+ },
+ "westRows": [
+  {
+   "points": [
+    [
+     -111.74,
+     -53.99
+    ],
+    [
+     -75.47,
+     8.21
+    ]
+   ],
+   "nose": "east",
+   "trust": "Estimated. Traced from the Esri aerial west car line (aerial-measures.json / data/picasso_west_lawn.json frame, offset 2.95 m west of the car line, s = 2.0 to 74.0 m north of Calle Cervantes, right beside the retaining wall at 3.1 m), fixing picasso-car-park-west-row-angle; no solved camera yet."
+  },
+  {
+   "points": [
+    [
+     -72.95,
+     12.53
+    ],
+    [
+     -63.63,
+     28.51
+    ]
+   ],
+   "nose": "east",
+   "trust": "Estimated. Traced from the Esri aerial west car line (aerial-measures.json / data/picasso_west_lawn.json frame, offset 2.95 m west of the car line, s = 79.0 to 97.5 m south of Calle Cervantes, right beside the retaining wall at 3.1 m), fixing picasso-car-park-west-row-angle; no solved camera yet."
+  }
+ ],
+ "southRow": {
+  "points": [
+   [
+    -55.2,
+    29.8
+   ],
+   [
+    -42.7,
+    23.2
+   ]
+  ],
+  "nose": "north",
+  "trust": "Estimated. Traced from the south bays visible on the Esri aerial (public/map/ground.jpg) and IMG_3097, IMG_3098, IMG_3189 (5 bays, ~14.1 m long, stripes pointing north-west into the car park, parallel to the east wall); no solved camera yet."
  },
  "island": {
   "id": "picasso-car-park-island",

@@ -305,13 +305,13 @@ AREAS = [
     # The formal garden south of the car park.
     ("planter", "", [(-55, 9), (-45, 9), (-45, 26), (-55, 26)]),
 ]
-# Rows of parking bays: where the row runs, and which way the cars nose in.
+# Rows of parking bays: where the row runs, and which way the cars nose in (data/picasso_car_park.json).
 PARKING_ROWS = [
-    ((-68.7, -96), (-68.7, -3), "east"),
+    *[(turned(row["points"][0]), turned(row["points"][1]), row["nose"]) for row in CAR_PARK["westRows"]],
     # The central nose-to-nose row, parallel to the long east wall (data/picasso_car_park.json).
     (turned(CAR_PARK["centreRow"]["points"][0]), turned(CAR_PARK["centreRow"]["points"][1]), "west"),
     (turned(CAR_PARK["centreRow"]["points"][0]), turned(CAR_PARK["centreRow"]["points"][1]), "east"),
-    ((-61, 3), (-50, 3), "north"),
+    (turned(CAR_PARK["southRow"]["points"][0]), turned(CAR_PARK["southRow"]["points"][1]), CAR_PARK["southRow"]["nose"]),
 ]
 # Kerbs drawn on the map. The old "kerb down the middle" stood in for the long east wall, about
 # 5 degrees off its line; the wall is now built from data/picasso_car_park.json.

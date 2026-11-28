@@ -15,6 +15,7 @@ import {paintElenaPaving,elenaSurfaceSamples} from "./elena-lane-paving";
 import {paintSeawardPaving} from "./seaward-paving";
 import {addPicassoServiceRoad,picassoServiceRings} from "./picasso-service-road";
 import { addPicassoCarPark, picassoCarParkRings } from "./picasso-car-park";
+import { addPicassoCarParkDetails } from "./picasso-car-park-details";
 import { addPicassoServiceFrontage, picassoServiceFrontageRings } from "./picasso-service-frontage";
 import { addPicassoBinStoreDetails } from "./picasso-bin-store-details";
 import { addPicassoBeachLane, addPicassoBeachLaneDetails, picassoBeachLaneRings } from "./picasso-beach-lane";
@@ -381,6 +382,7 @@ async function boot(): Promise<void> {
   addPicassoWestLawn(scene); // the raised grass strip beside Calle de Picasso and its wall at the back of the west bays (data/picasso_west_lawn.json)
   addPicassoEntranceStructure(scene); // north entrance: gatehouse wing walls and the CALLE DE PICASSO plinth (data/picasso_entrance_details.json)
   if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addPicassoEntranceDetails(into,keep)}); // north entrance windows, signs, pillar, lantern and planting
+  if(!layoutOnly)detailSteps.push({build:(into)=>addPicassoCarParkDetails(into)}); // car park island planting, central-row palms, west-strip trees, south accessible bays and parked cars (data/picasso_car_park_details.json)
   addMiddleSwGateway(scene);
   addNorthWestCanopies(scene,skeleton.buildings);
   addRaisedTerraces(scene);
