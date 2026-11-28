@@ -701,6 +701,7 @@ async function boot(): Promise<void> {
     const [vx, vz] = centreOf(sf.viewBounds);
     // Labels stay within the local planning window even though natural outlines
     // continue beyond it. The lower third is the sea, the middle is the beach.
+    const turn = (rot * Math.PI) / 180;
     const toMap = (dx: number, dz: number): Vec2 => [vx + dx * Math.cos(turn) + dz * Math.sin(turn), vz - dx * Math.sin(turn) + dz * Math.cos(turn)];
     const [sx, sz] = toMap(0, 55);
     const [bx, bz] = toMap(-10, -2);
