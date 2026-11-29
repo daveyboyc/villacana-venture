@@ -239,43 +239,15 @@
    "name": "Calle Eva west: Dali car park to the middle pool corner",
    "axis": [
     [
-     -166.987,
-     121.602
-    ],
-    [
-     -166.266,
-     120.402
-    ],
-    [
-     -166.133,
-     120.199
-    ],
-    [
-     -165.983,
-     120.008
-    ],
-    [
-     -165.819,
-     119.829
-    ],
-    [
-     -165.641,
-     119.664
-    ],
-    [
-     -165.45,
-     119.514
-    ],
-    [
-     -165.247,
-     119.38
+     -167.692,
+     120.859
     ],
     [
      -139.549,
      103.835
     ]
    ],
-   "axisBasis": "0.9 m south-east of the mapped Eva centreline, so the photographed band and the raised planter fit between the registry fronts (north-west house 0.6 m from the mapped line, south-east house 1.9 m); a 3 m fillet into the Dali stub as IMG_2552 shows the path curving, stopping at the edge of the mapped Dali parking bay. It ends where the photographed stretch ends; the mapped 1.2 m ribbon carries on from there.",
+   "axisBasis": "0.9 m south-east of the mapped Eva centreline, so the photographed band and the raised planter fit between the registry fronts (north-west house 0.6 m from the mapped line, south-east house 1.9 m); straight to the exact tangent point [-167.692, 120.859] where the smooth circular corner arc (R = 2.31 m in data/eva_west_frontages.json) turns onto Calle Pintor Dalí (IMG_2552, IMG_2704 and Esri aerial). It ends where the photographed stretch ends; the mapped 1.2 m ribbon carries on from there.",
    "evidence": [
     "IMG_2553.jpg",
     "IMG_2551.jpg",
