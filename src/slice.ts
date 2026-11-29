@@ -27,6 +27,7 @@ import { addPicassoEntranceDetails, addPicassoEntranceStructure, picassoEntrance
 import { addPicassoFrontPatioDetails, addPicassoFrontPatios, inPicassoFrontPatios, picassoFrontPatioRings } from "./picasso-front-patios";
 import {addEvaLawn,evaWallRings,inEvaLawn,suppressInEvaLawn} from "./eva-walled-lawn";
 import {addEvaLane,inEvaLane,suppressInEvaLane} from "./eva-lane";
+import {addEvaWestFrontages,addEvaWestFrontageDetails,evaWestFrontageRings} from "./eva-west-frontages";
 import {addAlbertoPassage,inAlbertoPorch,suppressInAlbertoPorch} from "./alberto-passage";
 import {lanternPost} from "./lantern-post";
 import {addSouthPoolPassage,addSouthPoolPassageFloor,inSouthPoolPassage,passageFloorY,SOUTH_POOL_HOST,southPoolGroundParts,southPoolUpperParts} from "./south-pool-passage";
@@ -374,6 +375,8 @@ async function boot(): Promise<void> {
   if(skeleton.boundaryReference)addCervantesEastSouthPatios(scene,skeleton.boundaryReference);
   addEvaLawn(scene);
   addEvaLane(scene);
+  addEvaWestFrontages(scene);
+  if(!layoutOnly)detailSteps.push({build:(into)=>addEvaWestFrontageDetails(into)}); // Calle Eva west & Dalí corner bollard, hatches, lantern CCTV, plaques, cypresses, climbers and loquat tree (data/eva_west_frontages.json)
   addAlbertoPassage(scene);
   addSouthPoolPassage(scene);
   addJorgeLane(scene);
@@ -415,7 +418,7 @@ async function boot(): Promise<void> {
   fenceRings.push(...groundPlanSolidRings()); // ground-plan planter walls, walls, hedges and fences
   fenceRings.push(...cervantesEastSouthRings()); // issue #89: solid closed south patio frontage
   fenceRings.push(...elenaEastPatioRings()); // issue #38: photographed patio enclosure walls are solid
-  fenceRings.push(...evaWallRings());
+  fenceRings.push(...evaWallRings(), ...evaWestFrontageRings());
   fenceRings.push(...loiraWallRings(), ...gregorioRestaurantRings(), ...gregorioSurroundingsRings(), ...juanGrisPergolaPostRings());
   fenceRings.push(...laneWallRings()); // Calle Elena and Calle Jorge garden and patio walls, doors closed
   fenceRings.push(...cervantesLaneEdgeRings()); // Cervantes beds and hedge planters

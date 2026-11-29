@@ -539,14 +539,16 @@
         "data/middle_pool.json",
         "data/eva_walled_lawn.json",
         "data/eva_lane.json",
-        "data/alberto_passage.json"
+        "data/alberto_passage.json",
+        "data/eva_west_frontages.json"
       ],
       "src": [
         "src/middle-pool.ts",
         "src/eva-walled-lawn.ts",
         "src/eva-lane.ts",
         "src/clipped-plants.ts",
-        "src/alberto-passage.ts"
+        "src/alberto-passage.ts",
+        "src/eva-west-frontages.ts"
       ],
       "notes": [
         "IMG_2339: walled lawn corners with bougainvillea trained flat along the walls and green bollard lights.",
@@ -559,7 +561,8 @@
         "8 Nov photos (IMG_2727-2732, IMG_2785-2790): Eva east of the Teodoro Rojo junction is paved in octagonal terracotta with small square inserts (like the seaward lanes), not the big square tiles of the west part; it has white rendered benches with azulejo panels, hedged white planters, lanterns on lawns and strelitzia clumps, and a walled side garden with brick-nosed steps (IMG_2728/2729). Square tiles with aggregate margins resume further west (IMG_2788-2790). Not built yet (task eva-east-lane).",
         "8 Nov photos IMG_2705-2712 walk Eva west from the Dali car park to the middle pool south-west gateway (IMG_2710) and on into the garden (IMG_2711, IMG_2712): the square-tiled band with aggregate margins carries through the gate and meets the crazy paving at the lawn.",
         "IMG_2792 (8 Nov): a covered porch with the plaque CALLE ALBERTO 22 40 opens off the path north of Calle Eva east, in the only recess of registry block 6265601UF1366N_part1 (3.1 m wide, 1 m deep). Built as photographed (alberto_passage.json). The block has an inner courtyard about 7 m behind the porch; the passage to it is drawn on the map as inferred but not cut in 3D. Open: which way it turns and where it comes out.",
-        "17 Nov: IMG_3005-3007 show an octagon-tiled lane beside a hedged white planter, with drain slots, a round manhole cover and bougainvillea houses beyond. Tile size and cover positions can be measured from IMG_3007."
+        "17 Nov: IMG_3005-3007 show an octagon-tiled lane beside a hedged white planter, with drain slots, a round manhole cover and bougainvillea houses beyond. Tile size and cover positions can be measured from IMG_3007.",
+        "29 Nov 2026 (Eva west & Dalí corner): lifted eva-lane-west by +0.26 m (to siteY + 0.35 m) so its curved terracotta mouth, kerbs and lawn island sit cleanly above the Dalí asphalt (0.275 m) instead of 18.5 cm below it; moved duplicate dali-house-lantern #5 north along bayRing 1 to [-173.2, 113.1]; switched off wrong generated brown porch roofs on 6264401UF1366S_part3 in data/plain_fronts.json; built SE and NW white garden walls with brown wooden doors, CALLE EVA and CALLE EVA 23 tile plaques, green/yellow bollard, two metal inspection hatches, lantern CCTV camera, cypresses, bougainvillea, jasmine, plumbago and leaning loquat tree in data/eva_west_frontages.json & src/eva-west-frontages.ts (all estimated, no solved camera yet)."
       ]
     },
     {

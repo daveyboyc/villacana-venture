@@ -304,6 +304,26 @@
     "IMG_3202.jpg",
     "IMG_2444.jpg"
    ]
+  },
+  {
+   "id": "eva-west-south-row",
+   "box": [
+    -164.5,
+    104.5,
+    -138.5,
+    131.5
+   ],
+   "facing": [
+    -0.516,
+    -0.857
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "IMG_2553 and IMG_2549 look along Calle Eva west past the north-west faces of registry 6264401UF1366S_part3 behind the kerbed rose beds and white garden wall: plain white plastered walls with recessed upper openings and no projecting brown tiled porch roofs or timber balconies. Generated porches are switched off while ground and upper openings remain as generated.",
+   "evidence": [
+    "IMG_2553.jpg",
+    "IMG_2549.jpg"
+   ]
   }
  ],
  "parapets": [
