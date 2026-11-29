@@ -247,6 +247,10 @@
       "level": "estimated",
       "why": "Rising grey-sett driveway ramp, forecourt paving, sandstone-and-brick retaining walls along Calle Loira and Calle de la Luz, BAR / RESTAURANTE / GREGORIO monument sign, sandstone entrance pier, NE curved raised lawn island, C. de la Luz barrier arm and trees read from Google Street View Oct 2024 at 2 C. Loira (owner screenshots, not committed), registered Esri aerial (~1.5 m), OSM ways 625813541/188318996 and PNOA-LiDAR (data/terrain.json 2020-21 and 2014-15 tile 316-4038). Positions and heights are estimated (~0.5-1.5 m); no camera is solved."
     },
+    "loira_north_outlines.json:loira-north-outlines": {
+      "level": "inferred",
+      "why": "Stage-2 layout outlines west of Gregorio Restaurante running along Calle Loira and north to the Camper Park turnaround and BV House. Building and parcel outlines come from Spanish Catastro (6267301UF1366N Gregorio Beach Camper Park, 6167905UF1366N Marbella Horses stables, 6167904UF1366N BV House + pool, 6166305UF1366N west corner villa + pool); roads (Calle Nilo, Calle Támesis, Calle de la Luz north) and equestrian sand rings come from OpenStreetMap (data/villacana.osm.gz ways 46692128, 46692115, 188318996, 625813538-625813540); parcel joins checked against registered Esri World Imagery (public/map/ground.jpg) and owner Google Maps satellite screenshot (Imagery © Google, 2026). Heights, fences, pitch dividers and unphotographed yard boundaries are schematic layout outlines pending ground-level photos; no solved camera covers this area."
+    },
     "ground_plan_north_lanes.json:juan-gris-paving": {
       "level": "estimated",
       "why": "Four terracotta courses are visible inside the wall. The west extension follows the aerial path band to Dalí and reuses the adjacent lane finish."

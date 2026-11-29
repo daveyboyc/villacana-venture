@@ -6,7 +6,7 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 612,
+  "features": 613,
   "photosCitedByModel": 291,
   "modelFeaturesWithPhotoCitations": 333
  },
@@ -3703,6 +3703,13 @@
    "name": "Gregorio Restaurante surroundings: rising grey-sett driveway, forecourt, stone-and-brick retaining walls, BAR RESTAURANTE GREGORIO sign, lawn islands and C. de la Luz barrier",
    "kind": "reference feature",
    "source": "Grey-sett driveway ramp, forecourt paving, stone-and-brick retaining walls, BAR RESTAURANTE GREGORIO roadside sign, sandstone entrance pier, NE curved lawn island, NE forecourt wall and Calle de la Luz asphalt/barrier are traced from the registered Esri aerial (~1.5 m), OSM ways 625813541/188318996 and Google Street View Oct 2024 at 2 C. Loira (owner screenshots, not committed). Elevations follow data/terrain.json (2020-21 MDT) and PNOA-LiDAR 2014-15 (tile 316-4038): Calle Loira 1.29 m, raised lawn behind stone retaining wall 2.0-2.16 m (+0.7-0.85 m step), climbing driveway 1.29->2.23 m, forecourt 2.23-2.56 m, and restaurant terrace/hall floor ~1.65-1.75 m above Calle Loira. Rendered road/paving surfaces include the app's +0.27 m road clearance (matching src/boundaries.ts). Wall heights, coping dimensions, pier lanterns, sign lettering and tree placements are estimated from the Street View shots (~0.5-1.5 m); no camera is solved.",
+   "evidence": []
+  },
+  {
+   "id": "loira_north_outlines.json:loira-north-outlines",
+   "name": "Calle Loira north outlines (west of Gregorio Restaurante: Camper Park, Marbella Horses, BV House, Calle Nilo & Calle Támesis)",
+   "kind": "reference feature",
+   "source": "Inferred layout outlines from Spanish Catastro building/parcel footprints, OpenStreetMap road/equestrian-pitch geometry, registered Esri aerial (south of z = -98.4) and Google Maps satellite screenshot (Imagery © Google, 2026). Elevations follow data/terrain.json (PNOA-LiDAR 2020-21 MDT, clamped beyond x = -270 and z = -160). Building heights, fence heights, northern Camper Park turnaround, pitch dividers and unphotographed garden divisions are schematic layout outlines (~1-3 m); no ground-level photos or solved cameras cover this area.",
    "evidence": []
   },
   {

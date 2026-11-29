@@ -4,6 +4,7 @@ import gregorioSurroundings from "../data/gregorio_surroundings.json";
 import gregorioRestaurant from "../data/gregorio_restaurant.json";
 import { asset } from "./asset";
 import { closestOnSegment, pointInRing } from "./geom";
+import { loiraNorthExcludedRings, loiraNorthRoadPolylines } from "./loira-north-outlines";
 import { addSprites, type SpriteKind, type SpritePlacement } from "./sprites";
 import type { Vec2 } from "./types";
 
@@ -27,19 +28,21 @@ export function inResortBlock(x: number, z: number): boolean {
 }
 
 /**
- * Aerial backdrop fill was placed before Gregorio's driveway existed, and several
- * trunks landed on the grey-sett ramp and forecourt. Those canopies are already
- * represented by the surroundings planting, so skip any backdrop trunk on (or
- * within a short clearance of) the modelled paving or the restaurant itself.
+ * Aerial backdrop fill was placed before Gregorio's driveway and the Calle Loira north outlines
+ * existed, and several trunks landed on roads, arenas, pools and buildings. Skip any backdrop
+ * trunk on (or within a short clearance of) those modelled rings or road strips.
  */
 const PAVING_CLEARANCE = 0.8;
 const gregorioPavedRings: Vec2[][] = [
   gregorioSurroundings.drivewayForecourt.ring as Vec2[],
   gregorioRestaurant.mainBuilding.ring as Vec2[],
   gregorioRestaurant.terrace.ring as Vec2[],
+  ...loiraNorthExcludedRings(),
 ];
-const luzPoints = gregorioSurroundings.calleDeLaLuz.points as Vec2[];
-const luzHalf = gregorioSurroundings.calleDeLaLuz.width / 2;
+const excludedRoads: { points: Vec2[]; half: number }[] = [
+  { points: gregorioSurroundings.calleDeLaLuz.points as Vec2[], half: gregorioSurroundings.calleDeLaLuz.width / 2 },
+  ...loiraNorthRoadPolylines().map((r) => ({ points: r.points, half: r.width / 2 })),
+];
 
 function distToRing(x: number, z: number, ring: Vec2[]): number {
   let best = Infinity;
@@ -59,7 +62,7 @@ function distToPolyline(x: number, z: number, points: Vec2[]): number {
 }
 
 function onGregorioPaving(x: number, z: number): boolean {
-  if (distToPolyline(x, z, luzPoints) <= luzHalf + PAVING_CLEARANCE) return true;
+  if (excludedRoads.some((r) => distToPolyline(x, z, r.points) <= r.half + PAVING_CLEARANCE)) return true;
   return gregorioPavedRings.some((ring) => pointInRing(x, z, ring) || distToRing(x, z, ring) <= PAVING_CLEARANCE);
 }
 
