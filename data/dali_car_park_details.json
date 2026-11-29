@@ -65,10 +65,10 @@
     ]
   },
   "cctvPost": {
-    "trust": "Estimated from IMG_2554. Dark-green cylindrical post (~3.4 m tall) with two white dome/bullet security cameras mounted at the top, standing on the kerbed lawn edge at the Dalí/Eva corner.",
-    "at": [-168.1, 128.4],
+    "trust": "Estimated from IMG_2554 and IMG_2555. Dark-green cylindrical post (~3.4 m tall) with two white dome/bullet security cameras mounted at the top, standing on the NW kerb corner of eva-west-lawn-island beside the Dalí parking bay edge.",
+    "at": [-169.15, 118.55],
     "height": 3.4,
-    "yawDeg": -155
+    "yawDeg": -25
   },
   "seawardEnd": {
     "trust": "Estimated from IMG_2281, IMG_2284, IMG_2296, IMG_2297 and IMG_2989. Yellow no-parking kerb line along the tall white coastal wall and turning apron, two circular blue/red no-parking signs (one on the coastal wall, one on the mesh fence), the modern white pole flat-head lamp seaward of the mesh fence, lavender/rosemary shrub beside the pedestrian gate and tall palm behind the wall.",

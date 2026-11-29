@@ -224,12 +224,12 @@ export function addDaliCarParkDetails(scene: THREE.Scene): void {
     root.add(bollard);
   }
 
-  // 4. CCTV double-camera post at the Dalí/Eva corner (IMG_2554).
+  // 4. CCTV double-camera post on the NW corner of eva-west-lawn-island (IMG_2554, IMG_2555).
   const cctvSpec = data.cctvPost;
   const [cx, cz] = cctvSpec.at as Vec2;
   const cctv = buildCctvPost(cctvSpec.height);
   cctv.name = "dali-eva-cctv-post";
-  cctv.position.set(cx, siteY(cx, cz) + ASPHALT + 0.12, cz);
+  cctv.position.set(cx, siteY(cx, cz) + 0.08, cz);
   cctv.rotation.y = (cctvSpec.yawDeg * Math.PI) / 180;
   root.add(cctv);
 
