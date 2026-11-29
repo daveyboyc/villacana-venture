@@ -9,6 +9,7 @@ import { siteY } from "./terrain";
 import { lanternPost } from "./lantern-post";
 import { daliStripSurface, inDaliStrip } from "./dali-strip-levels";
 import { inDoorSillReview } from "./door-sills";
+import { inEvaLane } from "./eva-lane";
 import type { Vec2 } from "./types";
 
 const fence = layout.barriers.find((b) => b.id === street.fence.barrierId);
@@ -172,14 +173,15 @@ function addSidewalk(group: THREE.Group): void {
     const walkMid = shift(mid, ox, oz, kerbW + lawnW + pathW / 2);
     if (insideHouse(walkMid)) continue;
     // Generated filler: in 1 m pieces, left out where the photographed strip (src/dali-strip-levels.ts,
-    // IMG_3082-3089) or door-sills (footpath kerb / south arch approach) already defines the surface.
+    // IMG_3082-3089), door-sills (footpath kerb / south arch approach) or Calle Eva (src/eva-lane.ts,
+    // IMG_2551-2555) already defines the surface.
     const pieces = Math.max(1, Math.ceil(Math.hypot(eb[0] - ea[0], eb[1] - ea[1])));
     for (let i = 0; i < pieces; i++) {
       const a: Vec2 = [ea[0] + (eb[0] - ea[0]) * i / pieces, ea[1] + (eb[1] - ea[1]) * i / pieces];
       const b: Vec2 = [ea[0] + (eb[0] - ea[0]) * (i + 1) / pieces, ea[1] + (eb[1] - ea[1]) * (i + 1) / pieces];
       const pm: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      const samples = [0.3, kerbW + lawnW / 2, kerbW + lawnW + pathW / 2].map((d) => shift(pm, ox, oz, d));
-      if (samples.some((p) => inDaliStrip(p[0], p[1]) || inDoorSillReview(p[0], p[1]))) continue;
+      const samples = [0, 0.3, kerbW + lawnW / 2, kerbW + lawnW + pathW / 2].map((d) => shift(pm, ox, oz, d));
+      if (samples.some((p) => inDaliStrip(p[0], p[1]) || inDoorSillReview(p[0], p[1]) || inEvaLane(p[0], p[1]))) continue;
       const k0 = a, k1 = b;
       const l0 = shift(a, ox, oz, kerbW), l1 = shift(b, ox, oz, kerbW);
       const g0 = shift(a, ox, oz, kerbW + lawnW), g1 = shift(b, ox, oz, kerbW + lawnW);
