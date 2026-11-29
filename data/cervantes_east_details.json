@@ -1,0 +1,197 @@
+{
+  "id": "cervantes-east-details",
+  "name": "Calle Miguel de Cervantes east · planting, candelabra cacti, lanterns, paving accents and south gable details",
+  "about": "Show-details layer (Stage 2) for the east end of Calle Miguel de Cervantes (between Calle Alberto and Calle de Picasso): foreground junction lawn pollarded tree, feathery tree, bird-of-paradise, wicker patio set and wall signs (IMG_3202, IMG_2444); two massive candelabra Euphorbia behind the brick steps and planter (IMG_2442, IMG_3202); further north lawn pollarded tree, flowering shrub, bougainvillea over the arched garden door, kerb sign and corner lantern (IMG_2446); junction dark-green lantern on the Picasso raised lawn kerb corner (IMG_3202, IMG_2444); pebble-mosaic paving bands and utility inspection covers (IMG_3202, IMG_3203); and the black-grilled arched window and white rainwater downpipe on the north gable wall of 6365201UF1366N_part2 (IMG_2444, IMG_3202).",
+  "datum": 0.275,
+  "axis": {
+    "origin": [-194.62, 82.22],
+    "along": [0.859, -0.512],
+    "right": [0.512, 0.859]
+  },
+  "junctionLawn": {
+    "evidence": ["IMG_3202.jpg", "IMG_2444.jpg"],
+    "pollardedTree": {
+      "id": "cervantes-east-junction-pollarded-tree",
+      "s": 131.2,
+      "o": -3.6,
+      "scale": 1.08,
+      "yaw": 0.4
+    },
+    "featheryTree": {
+      "id": "cervantes-east-junction-feathery-tree",
+      "s": 129.6,
+      "o": -8.0,
+      "scale": 0.72,
+      "yaw": 1.2
+    },
+    "birdOfParadise": {
+      "id": "cervantes-east-junction-strelitzia",
+      "s": 128.8,
+      "o": -10.8,
+      "scale": 0.34,
+      "yaw": 0.8
+    },
+    "patioSet": {
+      "id": "cervantes-east-junction-wicker-set",
+      "s": 130.8,
+      "o": -10.3,
+      "tableRadius": 0.48,
+      "tableHeight": 0.72,
+      "chairs": 4
+    },
+    "wallSigns": {
+      "id": "cervantes-east-junction-wall-signs",
+      "s": 125.86,
+      "o": -6.0,
+      "cctvHeight": 1.56,
+      "noDogsHeight": 1.22
+    }
+  },
+  "candelabraCacti": {
+    "evidence": ["IMG_2442.jpg", "IMG_3202.jpg", "IMG_3203.jpg"],
+    "items": [
+      {
+        "id": "cervantes-east-euphorbia-west",
+        "s": 119.8,
+        "o": -2.35,
+        "height": 3.9,
+        "seed": 2442,
+        "arms": 14
+      },
+      {
+        "id": "cervantes-east-euphorbia-east",
+        "s": 121.6,
+        "o": -2.25,
+        "height": 4.35,
+        "seed": 3202,
+        "arms": 16
+      }
+    ]
+  },
+  "furtherNorthLawn": {
+    "evidence": ["IMG_2446.jpg"],
+    "pollardedTree": {
+      "id": "cervantes-east-further-pollarded-tree",
+      "s": 108.5,
+      "o": -2.8,
+      "scale": 1.04,
+      "yaw": 2.1
+    },
+    "floweringShrub": {
+      "id": "cervantes-east-further-shrub",
+      "s": 104.2,
+      "o": -2.6,
+      "radius": 0.52,
+      "height": 0.72,
+      "seed": 2446
+    },
+    "bougainvillea": {
+      "id": "cervantes-east-further-bougainvillea",
+      "wallS": [101.5, 107.0],
+      "o": -4.55,
+      "doorS": 104.2,
+      "sprites": [
+        { "s": 102.0, "o": -4.45, "scale": 0.62, "lift": 0.85 },
+        { "s": 104.2, "o": -4.45, "scale": 0.72, "lift": 1.15 },
+        { "s": 106.4, "o": -4.45, "scale": 0.64, "lift": 0.95 }
+      ]
+    },
+    "lantern": {
+      "id": "cervantes-east-further-lantern",
+      "s": 97.2,
+      "o": -1.15,
+      "height": 3.45
+    },
+    "kerbSign": {
+      "id": "cervantes-east-further-kerb-sign",
+      "s": 100.5,
+      "o": -4.06,
+      "height": 0.14
+    }
+  },
+  "junctionLantern": {
+    "id": "cervantes-east-junction-lantern",
+    "evidence": ["IMG_3202.jpg", "IMG_2444.jpg"],
+    "at": [-78.3, 10.3],
+    "height": 3.55
+  },
+  "pavingAccents": {
+    "evidence": ["IMG_3202.jpg", "IMG_3203.jpg"],
+    "lift": 0.006,
+    "pebbleBands": [
+      {
+        "id": "cervantes-east-pebble-band-mouth",
+        "s": [134.02, 134.28],
+        "o": [-0.85, 0.72]
+      },
+      {
+        "id": "cervantes-east-pebble-band-junction",
+        "s": [135.7, 136.0],
+        "o": [-2.0, 1.8]
+      },
+      {
+        "id": "cervantes-east-pebble-band-picasso-edge",
+        "s": [134.32, 134.58],
+        "o": [-7.2, -0.75]
+      }
+    ],
+    "inspectionCovers": [
+      {
+        "id": "cervantes-east-cover-iron-mouth",
+        "s": 135.25,
+        "o": 0.28,
+        "lenS": 0.65,
+        "lenO": 0.42,
+        "kind": "iron"
+      },
+      {
+        "id": "cervantes-east-cover-concrete-mouth",
+        "s": 135.25,
+        "o": -0.35,
+        "lenS": 0.56,
+        "lenO": 0.34,
+        "kind": "concrete"
+      },
+      {
+        "id": "cervantes-east-cover-iron-lane",
+        "s": 132.4,
+        "o": -0.15,
+        "lenS": 0.38,
+        "lenO": 0.38,
+        "kind": "iron"
+      },
+      {
+        "id": "cervantes-east-cover-iron-steps",
+        "s": 121.4,
+        "o": 0.0,
+        "lenS": 0.36,
+        "lenO": 0.36,
+        "kind": "iron"
+      }
+    ]
+  },
+  "southGableWall": {
+    "id": "cervantes-east-south-gable-details",
+    "buildingId": "6365201UF1366N_part2",
+    "evidence": ["IMG_2444.jpg", "IMG_3202.jpg"],
+    "wallStart": [-88.13, 19.58],
+    "wallEnd": [-79.4, 14.28],
+    "window": {
+      "t": 0.72,
+      "width": 1.12,
+      "sillHeight": 1.05,
+      "springHeight": 1.9,
+      "archTopHeight": 2.16,
+      "grilleDepth": 0.065,
+      "verticalBars": 7,
+      "horizontalBars": 3
+    },
+    "downpipe": {
+      "t": 0.44,
+      "radius": 0.042,
+      "bottomHeight": 0.05,
+      "topHeight": 2.62,
+      "offsetFromWall": 0.055
+    }
+  }
+}

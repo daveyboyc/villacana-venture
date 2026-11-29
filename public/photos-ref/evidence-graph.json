@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 601,
-  "photosCitedByModel": 287,
-  "modelFeaturesWithPhotoCitations": 322
+  "features": 610,
+  "photosCitedByModel": 290,
+  "modelFeaturesWithPhotoCitations": 331
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -4001,6 +4001,7 @@
    "kind": "reference feature",
    "source": "photo interpretation against the registry house fronts and the lane tiles; about 1 m along, 0.2 m across",
    "evidence": [
+    "IMG_3202.jpg",
     "IMG_2444.jpg",
     "IMG_2443.jpg"
    ]
@@ -4291,6 +4292,67 @@
     "IMG_3082.jpg",
     "IMG_3084.jpg",
     "IMG_3086.jpg"
+   ]
+  },
+  {
+   "id": "cervantes_east_structure.json:cervantes-east-junction-lawn",
+   "name": "Cervantes east · foreground north junction lawn",
+   "kind": "reference feature",
+   "source": "unsolved ground photos (IMG_3202, IMG_2442, IMG_2444, IMG_3203, IMG_2446) in Cervantes axis frame",
+   "evidence": [
+    "IMG_3202.jpg",
+    "IMG_2444.jpg"
+   ]
+  },
+  {
+   "id": "cervantes_east_structure.json:cervantes-east-further-north-lawn",
+   "name": "Cervantes east · further north lawn west of the candelabra cacti",
+   "kind": "reference feature",
+   "source": "unsolved ground photos (IMG_3202, IMG_2442, IMG_2444, IMG_3203, IMG_2446) in Cervantes axis frame",
+   "evidence": [
+    "IMG_2446.jpg"
+   ]
+  },
+  {
+   "id": "cervantes_east_structure.json:cervantes-east-north-garden-wall",
+   "name": "Cervantes east · ramped white garden wall with brown arched door and lawn kerb",
+   "kind": "reference feature",
+   "source": "unsolved ground photos (IMG_3202, IMG_2442, IMG_2444, IMG_3203, IMG_2446) in Cervantes axis frame",
+   "evidence": [
+    "IMG_2446.jpg"
+   ]
+  },
+  {
+   "id": "cervantes_east_structure.json:cervantes-east-north-seat-pillar",
+   "name": "Cervantes east · white sculpted seat pillar with azulejo crest and meter hatch",
+   "kind": "reference feature",
+   "source": "unsolved ground photos (IMG_3202, IMG_2442, IMG_2444, IMG_3203, IMG_2446) in Cervantes axis frame",
+   "evidence": [
+    "IMG_2442.jpg",
+    "IMG_3203.jpg"
+   ]
+  },
+  {
+   "id": "cervantes_east_structure.json:cervantes-east-north-brick-steps",
+   "name": "Cervantes east · three brick-edged steps beside the seat pillar",
+   "kind": "reference feature",
+   "source": "unsolved ground photos (IMG_3202, IMG_2442, IMG_2444, IMG_3203, IMG_2446) in Cervantes axis frame",
+   "evidence": [
+    "IMG_2442.jpg",
+    "IMG_3203.jpg"
+   ]
+  },
+  {
+   "id": "cervantes_east_details.json:cervantes-east-details",
+   "name": "Calle Miguel de Cervantes east · planting, candelabra cacti, lanterns, paving accents and south gable details",
+   "kind": "reference feature",
+   "source": "unsolved ground photos (IMG_3202, IMG_2442, IMG_2444, IMG_3203, IMG_2446); Show details only",
+   "evidence": [
+    "IMG_2442.jpg",
+    "IMG_2444.jpg",
+    "IMG_2446.jpg",
+    "IMG_3202.jpg",
+    "IMG_3203.jpg"
    ]
   },
   {
@@ -5448,6 +5510,35 @@
    "kind": "reference feature",
    "source": "Esri aerial shows no projecting terracotta porch roofs on the north face of registry 6364501UF1366S_part5 facing the lower courtyard garden.",
    "evidence": []
+  },
+  {
+   "id": "plain_fronts.json:cervantes-east-north-lawns-south-fronts",
+   "name": "cervantes east north lawns south fronts",
+   "kind": "reference feature",
+   "source": "IMG_3202 and IMG_2446 look across the two north lawns of Calle Miguel de Cervantes east toward the south faces of registry 6266801UF1366N_part7, part5, part2 and part3: white plastered walls with recessed windows, iron balconies and a garden wall in front, without projecting generated tiled porch roofs.",
+   "evidence": [
+    "IMG_3202.jpg",
+    "IMG_2446.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:cervantes-east-north-part7-east-front",
+   "name": "cervantes east north part7 east front",
+   "kind": "reference feature",
+   "source": "IMG_3202 looks west from the Picasso junction across the foreground north lawn onto the east face of registry 6266801UF1366N_part7 behind the pollarded and feathery trees: a plain white wall with no projecting tiled porch roof or wooden balcony.",
+   "evidence": [
+    "IMG_3202.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:cervantes-east-south-gable-north-front",
+   "name": "cervantes east south gable north front",
+   "kind": "reference feature",
+   "source": "IMG_3202 and IMG_2444 show the north Cervantes-facing gable wall of registry 6365201UF1366N_part2 at the east mouth of the lane: a plain white sloped gable wall with a single barred window, a downpipe and a small white meter hatch, with no ground-floor doors, porches or generated shuttered openings.",
+   "evidence": [
+    "IMG_3202.jpg",
+    "IMG_2444.jpg"
+   ]
   },
   {
    "id": "plain_fronts.json:north-pool-gated-patio-walls",
@@ -16847,6 +16938,24 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2442.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-north-seat-pillar",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2442.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-north-brick-steps",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2442.jpg",
+   "to": "cervantes_east_details.json:cervantes-east-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2443.jpg",
    "to": "street:cervantes",
    "relation": "camera-nearby",
@@ -16923,6 +17032,24 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2444.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-junction-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2444.jpg",
+   "to": "cervantes_east_details.json:cervantes-east-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2444.jpg",
+   "to": "plain_fronts.json:cervantes-east-south-gable-north-front",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2445.jpg",
    "to": "street:cervantes",
    "relation": "camera-nearby",
@@ -16975,6 +17102,30 @@
    "relation": "possibly-in-view",
    "distance": 42.4,
    "angleOffset": 0.4
+  },
+  {
+   "from": "photo:IMG_2446.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-further-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2446.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-north-garden-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2446.jpg",
+   "to": "cervantes_east_details.json:cervantes-east-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2446.jpg",
+   "to": "plain_fronts.json:cervantes-east-north-lawns-south-fronts",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2447.jpg",
@@ -30131,6 +30282,42 @@
    "angleOffset": 6.3
   },
   {
+   "from": "photo:IMG_3202.jpg",
+   "to": "cervantes_lane_edges.json:cervantes-east-north-thuja-planter",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3202.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-junction-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3202.jpg",
+   "to": "cervantes_east_details.json:cervantes-east-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3202.jpg",
+   "to": "plain_fronts.json:cervantes-east-north-lawns-south-fronts",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3202.jpg",
+   "to": "plain_fronts.json:cervantes-east-north-part7-east-front",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3202.jpg",
+   "to": "plain_fronts.json:cervantes-east-south-gable-north-front",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3203.jpg",
    "to": "street:cervantes",
    "relation": "camera-nearby",
@@ -30240,6 +30427,24 @@
    "relation": "possibly-in-view",
    "distance": 17.4,
    "angleOffset": 7.2
+  },
+  {
+   "from": "photo:IMG_3203.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-north-seat-pillar",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3203.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-north-brick-steps",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3203.jpg",
+   "to": "cervantes_east_details.json:cervantes-east-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_3206.jpg",

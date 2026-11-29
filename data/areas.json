@@ -327,7 +327,9 @@
         "data/cervantes_east_south_patios.json",
         "data/cervantes_lane_edges.json",
         "data/cervantes_alberto_steps.json",
-        "data/lane_walls.json"
+        "data/lane_walls.json",
+        "data/cervantes_east_structure.json",
+        "data/cervantes_east_details.json"
       ],
       "src": [
         "src/cervantes-walls.ts",
@@ -339,7 +341,9 @@
         "src/elena-junction-details.ts",
         "src/cervantes-east-south-patios.ts",
         "src/cervantes-lane-edges.ts",
-        "src/lane-walls.ts"
+        "src/lane-walls.ts",
+        "src/cervantes-east-structure.ts",
+        "src/cervantes-east-details.ts"
       ],
       "notes": [
         "Straight narrow lane, square terracotta tiles, window grilles, lantern brackets; a drain and sloping exit onto Dalí (IMG_2273–2275).",
@@ -359,7 +363,8 @@
         "16 November 2026 (task cervantes-lane-edges): the laser survey along the centreline is level at +1.15-1.2 m from the Dalí exit to Elena, drops 0.6 m at the Elena steps (riser faces measured against the 0.4 m tiles in IMG_2286 agree: about 0.2 m each; the old 0.21 m survey figure came from comparison points that did not span the drop), level at +0.53-0.57 m to Calle Alberto, drops 0.27 m at two steps beside a ramp just west of the Alberto crossing (IMG_2448/2449, now built), then level at +0.2-0.25 m to the Picasso end. Open: the survey puts the Elena drop about 2 m west of the photo-placed flight (discrepancy cervantes-elena-steps-position). Built along the lane: a 1.7 m north garden wall with a planted bed in front from the Dalí exit to the Elena garden door, a 2.1 m south wall with two doors and a jade bed at its foot from the Elena patios to the Alberto corner (93 m), kerbed beds at the north house fronts and the Alberto corner, and white hedge planters and beds from 110 m to the Picasso end (docs/CERVANTES_LANE_EDGES.md); the north lane kerb west of Elena lowered to 0.15 m. Not built: the seat pillar and the two brick flights at about 114 and 119 m, the lawn kerb by the end house, a second door at 72.5 m in the existing south wall.",
         "17 November 2026: the Cervantes ramp and three steps at the Elena junction, with their foot drain, moved 2.0 m west and the Elena 24 garden door with its steps 1.0 m west (Dave: they were not in the right place). IMG_2262 shows the drain at the near lawn's north-east kerb corner; the 2020-21 laser survey and IMG_2196 agree. Not yet measured through a solved ground camera (docs/reviews/cervantes-elena-steps-position). The 0.65 m wall between the ramp and the lawn is a low kerb in the photos (open: cervantes-kerb-walls-height).",
         "17 November 2026: the patio wall with a brown door on Cervantes south between the house and the CALLE ELENA corner is built (2.2 m, from the Elena 24 roof photo, IMG_2467, IMG_2264), the wall between the ramp and the near lawn is a 0.15 m kerb, and the junction lawns sit 0.1 m above the lane behind 0.14 m kerbs as photographed. Cervantes patio walls had been drawn 0.21 m too tall (fixed).",
-        "19 November 2026: IMG_3091 reads CALLE DE MIGUEL in black-and-white tiles on the wall at the lane's west end, so the lane's own sign says Calle de Miguel (IMG_2288's CALLE MIGUEL agrees). IMG_3090/3092: a banana plant with a fruit bunch and purple bud grows in a garden north of the lane (data/objects.json miguel-banana-1, ±3 m). IMG_3094-3096: an arched porch on the south side with a potted kentia palm, terracotta floor with blue-and-white inset tiles, a pebble mat and a schefflera."
+        "19 November 2026: IMG_3091 reads CALLE DE MIGUEL in black-and-white tiles on the wall at the lane's west end, so the lane's own sign says Calle de Miguel (IMG_2288's CALLE MIGUEL agrees). IMG_3090/3092: a banana plant with a fruit bunch and purple bud grows in a garden north of the lane (data/objects.json miguel-banana-1, ±3 m). IMG_3094-3096: an arched porch on the south side with a potted kentia palm, terracotta floor with blue-and-white inset tiles, a pebble mat and a schefflera.",
+        "28 November 2026 (Cervantes east / Picasso junction, three-stage subagent build & review): shortened cervantes-east-north-thuja-planter to s=[123, 129] to open the foreground junction lawn (IMG_3202, IMG_2444); fixed the grey terrain tear on picasso-path-cervantes-steps in src/ramp-steps.ts; switched off wrong generated tiled porch roofs and south-gable openings in data/plain_fronts.json; built the foreground junction lawn, further north lawn, ramped white garden wall with brown arched door (IMG_2446), white sculpted seat pillar with azulejo crest/meter hatch and three brick-edged steps (IMG_2442, IMG_3203) in data/cervantes_east_structure.json; added Show-details pollarded and feathery trees, wicker patio set, two candelabra Euphorbia, bougainvillea garland, junction and further-lawn lantern posts, pebble divider bands, utility covers and south gable window grille/downpipe in data/cervantes_east_details.json. All estimated (no solved camera yet)."
       ]
     },
     {

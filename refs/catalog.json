@@ -6382,7 +6382,10 @@
   "citedBy": [
    "cervantes_lane_edges.json:cervantes-east-north-planter",
    "cervantes_lane_edges.json:cervantes-east-north-brick-planter",
-   "cervantes_lane_edges.json:cervantes-east-south-planter"
+   "cervantes_lane_edges.json:cervantes-east-south-planter",
+   "cervantes_east_structure.json:cervantes-east-north-seat-pillar",
+   "cervantes_east_structure.json:cervantes-east-north-brick-steps",
+   "cervantes_east_details.json:cervantes-east-details"
   ],
   "looksAt": [
    -108.0,
@@ -6390,7 +6393,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "cervantes_east_structure.json:cervantes-east-north-garden-wall",
+   "cervantes_east_structure.json:cervantes-east-further-north-lawn",
+   "plain_fronts.json:cervantes-east-north-lawns-south-fronts"
   ],
   "subject": "Cervantes lane east end, white seat pillar and brick-edged steps"
  },
@@ -6435,7 +6441,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "cervantes_east_structure.json:cervantes-east-north-garden-wall",
+   "cervantes_east_structure.json:cervantes-east-further-north-lawn",
+   "plain_fronts.json:cervantes-east-north-lawns-south-fronts"
   ],
   "subject": "Cervantes lane east end, white seat pillar and brick-edged steps"
  },
@@ -6468,7 +6477,10 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "cervantes_lane_edges.json:cervantes-east-north-thuja-planter"
+   "cervantes_lane_edges.json:cervantes-east-north-thuja-planter",
+   "cervantes_east_structure.json:cervantes-east-junction-lawn",
+   "cervantes_east_details.json:cervantes-east-details",
+   "plain_fronts.json:cervantes-east-south-gable-north-front"
   ],
   "looksAt": [
    -70.0,
@@ -6513,8 +6525,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "cervantes_east_structure.json:cervantes-east-further-north-lawn",
    "street:cervantes",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "cervantes_east_details.json:cervantes-east-details"
   ]
  },
  {
@@ -6544,7 +6558,12 @@
    "altitude": 6.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "cervantes_east_structure.json:cervantes-east-further-north-lawn",
+   "cervantes_east_structure.json:cervantes-east-north-garden-wall",
+   "cervantes_east_details.json:cervantes-east-details",
+   "plain_fronts.json:cervantes-east-north-lawns-south-fronts"
+  ],
   "looksAt": [
    -125.0,
    27.0
@@ -6589,7 +6608,8 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "plain_fronts.json:cervantes-east-north-lawns-south-fronts"
   ],
   "subject": "Private patio and house rear north of the lane"
  },
@@ -26285,17 +26305,24 @@
    "altitude": 7.6,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "cervantes_lane_edges.json:cervantes-east-north-thuja-planter",
+   "cervantes_east_structure.json:cervantes-east-junction-lawn",
+   "cervantes_east_details.json:cervantes-east-details",
+   "plain_fronts.json:cervantes-east-north-lawns-south-fronts",
+   "plain_fronts.json:cervantes-east-north-part7-east-front",
+   "plain_fronts.json:cervantes-east-south-gable-north-front"
+  ],
   "looksAt": [
    -85,
    5
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "cervantes_east_structure.json:cervantes-east-junction-lawn",
    "picasso_front_patios.json:picasso-patio-m5",
    "backdrop.json:aerial-trees",
-   "street:picasso-access",
-   "picasso_front_patios.json:picasso-patio-m4"
+   "street:picasso-access"
   ],
   "subject": "Cervantes lane at its east end"
  },
@@ -26325,7 +26352,11 @@
    "altitude": 7.3,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "cervantes_east_structure.json:cervantes-east-north-seat-pillar",
+   "cervantes_east_structure.json:cervantes-east-north-brick-steps",
+   "cervantes_east_details.json:cervantes-east-details"
+  ],
   "looksAt": [
    -90,
    12
@@ -26333,6 +26364,8 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "picasso_front_patios.json:picasso-patio-m5",
+   "plain_fronts.json:cervantes-east-north-lawns-south-fronts",
+   "plain_fronts.json:cervantes-east-north-part7-east-front",
    "backdrop.json:aerial-trees"
   ],
   "subject": "octagon-tiled path"
@@ -26367,7 +26400,9 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "cervantes_east_structure.json:cervantes-east-further-north-lawn",
    "backdrop.json:aerial-trees",
+   "cervantes_east_details.json:cervantes-east-details",
    "street:cervantes"
   ]
  },

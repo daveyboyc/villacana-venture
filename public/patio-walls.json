@@ -6,7 +6,7 @@
     "kerb": 4,
     "enclosure": 23,
     "gap": 29,
-    "context": 65
+    "context": 66
   },
   "records": [
     {
@@ -3580,12 +3580,12 @@
           18.43
         ],
         [
-          -79.57,
-          12.54
+          -84.3,
+          15.36
         ],
         [
-          -79.98,
-          11.85
+          -84.71,
+          14.67
         ],
         [
           -89.86,
@@ -3597,12 +3597,13 @@
         "cervantes"
       ],
       "evidence": [
+        "IMG_3202.jpg",
         "IMG_2444.jpg",
         "IMG_2443.jpg"
       ],
       "confidence": "estimated",
       "placement": "unreviewed",
-      "basis": "Model group context, not a traced wall axis or quantity. White planter wall with a tall thuja hedge to the end of the lane in IMG_2444 and IMG_2443; height by eye.",
+      "basis": "Model group context, not a traced wall axis or quantity. White planter wall with a tall thuja hedge in IMG_2444, IMG_2443 and IMG_3202; shortened to s=129 so the foreground junction lawn stays open; height by eye.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -3920,6 +3921,40 @@
       "confidence": "estimated",
       "placement": "disputed",
       "basis": "Model group context, not a traced wall axis or quantity. Exit barrier: boom, white cabinet and no-entry sign in Street View from Calle Bolivia (Oct 2024); ends from the registered Google 3D top-down screenshot, about 1.5 m. Its rest post is not seen close up and is drawn like the entry barrier's.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "cervantes_east_structure.json:cervantes-east-north-garden-wall",
+      "name": "Cervantes east · ramped white garden wall with brown arched door and lawn kerb",
+      "kind": "context",
+      "points": [
+        [
+          -113.71,
+          28.71
+        ],
+        [
+          -102.63,
+          22.1
+        ],
+        [
+          -102.74,
+          21.91
+        ],
+        [
+          -113.82,
+          28.52
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "cervantes"
+      ],
+      "evidence": [
+        "IMG_2446.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Ramped white garden wall with brown arched garden door and low ramped lawn kerb behind the further north lawn in IMG_2446; door station and wall height estimated.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {

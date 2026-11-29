@@ -85,6 +85,8 @@ import { addGregorioRestaurant, gregorioRestaurantRings } from "./gregorio-resta
 import { addGregorioSurroundings, gregorioSurroundingsRings } from "./gregorio-surroundings";
 import { addLaneWalls, laneWallRings } from "./lane-walls";
 import { addCervantesLaneEdges, addCervantesLaneEdgePlanting, cervantesLaneEdgeRings } from "./cervantes-lane-edges";
+import { addCervantesEastStructure, cervantesEastStructureRings } from "./cervantes-east-structure";
+import { addCervantesEastDetails } from "./cervantes-east-details";
 import { addElenaJunctionDetails } from "./elena-junction-details";
 import { addElenaNorthCornerDetails } from "./elena-north-corner-details";
 import { addMainPoolLawn, inLawnPlainFront, lawnSolidRings, PLAIN_LAWN_BUILDINGS } from "./main-pool-lawn";
@@ -381,6 +383,8 @@ async function boot(): Promise<void> {
   addJuanGrisPergolas(scene, liveGroundY);
   addLaneWalls(scene); // garden and patio walls along Calle Elena, Calle Jorge and Calle Cervantes (data/lane_walls.json)
   addCervantesLaneEdges(scene); // Cervantes beds and hedge planters along the lane (data/cervantes_lane_edges.json)
+  addCervantesEastStructure(scene); // Cervantes east north lawns, ramped garden wall, seat pillar and brick steps (data/cervantes_east_structure.json)
+  if(!layoutOnly)detailSteps.push({build:(into)=>addCervantesEastDetails(into)}); // Cervantes east planting, candelabra cacti, lanterns, paving accents and south gable details (data/cervantes_east_details.json)
   if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addCervantesLaneEdgePlanting(into,keep)});
   if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addElenaJunctionDetails(into,keep)}); // Elena junction lawn trees, cypresses, climbers, lamp and sign (data/elena_junction_details.json)
   if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addElenaNorthCornerDetails(into,keep)}); // Elena north corner: bougainvillea, lantern and CALLE DE ELENA tiles (data/elena_north_corner_details.json)
@@ -415,6 +419,7 @@ async function boot(): Promise<void> {
   fenceRings.push(...loiraWallRings(), ...gregorioRestaurantRings(), ...gregorioSurroundingsRings(), ...juanGrisPergolaPostRings());
   fenceRings.push(...laneWallRings()); // Calle Elena and Calle Jorge garden and patio walls, doors closed
   fenceRings.push(...cervantesLaneEdgeRings()); // Cervantes beds and hedge planters
+  fenceRings.push(...cervantesEastStructureRings()); // Cervantes east north garden wall and seat pillar
   fenceRings.push(...picassoServiceRings());
   fenceRings.push(...picassoCarParkRings()); // long car-park wall and the island are solid
   fenceRings.push(...picassoServiceFrontageRings()); // hotel lower wing, bin yard walls and the utility row
