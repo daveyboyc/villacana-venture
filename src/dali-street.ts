@@ -102,6 +102,9 @@ function riser(out: number[], a: Vec2, b: Vec2, h: number) {
 function solid(positions: number[], material: THREE.Material, name: string): THREE.Mesh {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  const uv: number[] = [];
+  for (let i = 0; i < positions.length; i += 3) uv.push(positions[i], positions[i + 2]);
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
   geometry.computeVertexNormals();
   const mesh = new THREE.Mesh(geometry, material);
   mesh.name = name;
@@ -154,9 +157,21 @@ function addRibbon(
  * are estimated from those photos.
  */
 function addSidewalk(group: THREE.Group): void {
-  const tiles = new THREE.MeshStandardMaterial({ color: "#c56b45", map: surfaceTexture("paving"), roughness: 0.92, side: THREE.DoubleSide });
+  const tiles = new THREE.MeshStandardMaterial({ color: "#ffffff", map: surfaceTexture("paving"), roughness: 0.92, side: THREE.DoubleSide });
   const grass = new THREE.MeshStandardMaterial({ color: "#6d8a48", map: surfaceTexture("turf"), roughness: 1, side: THREE.DoubleSide });
   const kerbMat = new THREE.MeshStandardMaterial({ color: "#f7f4ee", roughness: 0.7, side: THREE.DoubleSide });
+  // Smooth asphalt infill closing the sharp triangular notch between bayRing 1's south end and door_sills.footpathKerb at the Eva corner.
+  const evaApron: number[] = [];
+  const pA: Vec2 = [-171.9, 124.2], pB: Vec2 = [-166.75, 123.61], pC: Vec2 = [-168.46, 130.09], pD: Vec2 = [-171.85, 128.4];
+  const gridN = 6;
+  const bi = (u: number, v: number): Vec2 => [
+    (1 - u) * (1 - v) * pA[0] + u * (1 - v) * pB[0] + u * v * pC[0] + (1 - u) * v * pD[0],
+    (1 - u) * (1 - v) * pA[1] + u * (1 - v) * pB[1] + u * v * pC[1] + (1 - u) * v * pD[1],
+  ];
+  for (let i = 0; i < gridN; i++) for (let j = 0; j < gridN; j++) {
+    top(evaApron, bi(i / gridN, j / gridN), bi((i + 1) / gridN, j / gridN), bi((i + 1) / gridN, (j + 1) / gridN), bi(i / gridN, (j + 1) / gridN), 0.002);
+  }
+  group.add(solid(evaApron, new THREE.MeshStandardMaterial({ color: "#7f8384", roughness: 1, side: THREE.DoubleSide }), "dali-eva-asphalt-apron"));
   const kerbW = 0.16, lawnW = 0.9, pathW = 1.5;
   const path: number[] = [], lawn: number[] = [], stone: number[] = [];
   for (const ring of layout.parking.bayRings as Vec2[][]) {

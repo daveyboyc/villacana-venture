@@ -63,8 +63,10 @@ export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryRefe
   for(const road of reference.roads) {
     if (!road.heights) {
       const elena=elenaPavingFor(road);
-      flat(ribbon(road.points,road.width+(road.surface==="terracotta"?0.12:0.35)),elena?.marginColor??"#f4f0e5",0.25);
-      flat(ribbon(road.points,road.width),road.surface==="asphalt"?"#7f8384":"#ffffff",0.27,road.surface==="terracotta"?(elena?elenaPavingTexture():(seawardRoadTexture(road)??tiles)):undefined,elena?road:undefined);
+      // Calle Eva's curved west entrance onto Dalí is built by src/eva-lane.ts; skip the old straight diagonal stub across the Dalí asphalt.
+      const pts=road.id==="eva"&&road.points.length>2?road.points.slice(1):road.points;
+      flat(ribbon(pts,road.width+(road.surface==="terracotta"?0.12:0.35)),elena?.marginColor??"#f4f0e5",0.25);
+      flat(ribbon(pts,road.width),road.surface==="asphalt"?"#7f8384":"#ffffff",road.surface==="asphalt"?0.273:0.27,road.surface==="terracotta"?(elena?elenaPavingTexture():(seawardRoadTexture(road)??tiles)):undefined,elena?road:undefined);
       continue;
     }
     // One quad per centreline segment preserves every change of slope.
