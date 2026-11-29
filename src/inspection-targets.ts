@@ -1,4 +1,5 @@
 import loira from "../data/loira_boundary.json";
+import loiraNorthOutlines from "../data/loira_north_outlines.json";
 import type { Skeleton, Vec2 } from './types';
 
 export type InspectionTarget = { id: string; name: string; group: string; points: Vec2[] };
@@ -32,6 +33,30 @@ export function inspectionTargets(skeleton: Skeleton): InspectionTarget[] {
     points: [nearWindow(referenceOpening.along - 4), nearWindow(referenceOpening.along + 4)] });
   targets.push({ id: 'loira-dali', name: 'Calle Loira · Pintor Dalí bend', group: 'Lanes & roads',
     points: loira.points.slice(0, referenceOpening.segment + 1) as Vec2[] });
+  targets.push({
+    id: 'loira-north-outlines',
+    name: 'Calle Loira · north outlines (west of Gregorio)',
+    group: 'Lanes & roads',
+    points: loiraNorthOutlines.zones.flatMap((z) => z.ring as Vec2[]),
+  });
+  const horsesZone = loiraNorthOutlines.zones.find((z) => z.id === 'marbella-horses-compound');
+  if (horsesZone) {
+    targets.push({
+      id: 'marbella-horses',
+      name: 'Marbella Horses (Pony Club Villacana)',
+      group: 'Lanes & roads',
+      points: horsesZone.ring as Vec2[],
+    });
+  }
+  const camperZone = loiraNorthOutlines.zones.find((z) => z.id === 'camper-park-compound');
+  if (camperZone) {
+    targets.push({
+      id: 'gregorio-camper-park',
+      name: 'Gregorio Beach Camper Park',
+      group: 'Lanes & roads',
+      points: camperZone.ring as Vec2[],
+    });
+  }
   // The full Calle Jorge line is too long for the fittings to read. This frames the photographed east end.
   const jorge = skeleton.streets.find((s) => s.id === 'jorge');
   if (jorge?.points && jorge.points.length >= 2) {

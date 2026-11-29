@@ -84,6 +84,7 @@ import { addJuanGrisPergolas, juanGrisPergolaPostRings } from "./juan-gris-pergo
 import { addLoiraBoundary, loiraWallRings } from "./loira-boundary";
 import { addGregorioRestaurant, gregorioRestaurantRings } from "./gregorio-restaurant";
 import { addGregorioSurroundings, gregorioSurroundingsRings } from "./gregorio-surroundings";
+import { addLoiraNorthOutlines, loiraNorthOutlinesRings } from "./loira-north-outlines";
 import { addLaneWalls, laneWallRings } from "./lane-walls";
 import { addCervantesLaneEdges, addCervantesLaneEdgePlanting, cervantesLaneEdgeRings } from "./cervantes-lane-edges";
 import { addCervantesEastStructure, cervantesEastStructureRings } from "./cervantes-east-structure";
@@ -383,6 +384,7 @@ async function boot(): Promise<void> {
   addLoiraBoundary(scene);
   addGregorioRestaurant(scene);
   addGregorioSurroundings(scene);
+  addLoiraNorthOutlines(scene);
   addJuanGrisPergolas(scene, liveGroundY);
   addLaneWalls(scene); // garden and patio walls along Calle Elena, Calle Jorge and Calle Cervantes (data/lane_walls.json)
   addCervantesLaneEdges(scene); // Cervantes beds and hedge planters along the lane (data/cervantes_lane_edges.json)
@@ -419,7 +421,7 @@ async function boot(): Promise<void> {
   fenceRings.push(...cervantesEastSouthRings()); // issue #89: solid closed south patio frontage
   fenceRings.push(...elenaEastPatioRings()); // issue #38: photographed patio enclosure walls are solid
   fenceRings.push(...evaWallRings(), ...evaWestFrontageRings());
-  fenceRings.push(...loiraWallRings(), ...gregorioRestaurantRings(), ...gregorioSurroundingsRings(), ...juanGrisPergolaPostRings());
+  fenceRings.push(...loiraWallRings(), ...gregorioRestaurantRings(), ...gregorioSurroundingsRings(), ...loiraNorthOutlinesRings(), ...juanGrisPergolaPostRings());
   fenceRings.push(...laneWallRings()); // Calle Elena and Calle Jorge garden and patio walls, doors closed
   fenceRings.push(...cervantesLaneEdgeRings()); // Cervantes beds and hedge planters
   fenceRings.push(...cervantesEastStructureRings()); // Cervantes east north garden wall and seat pillar

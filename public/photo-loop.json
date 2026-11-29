@@ -4237,6 +4237,32 @@
      "features": [],
      "tasks": [],
      "state": "open"
+    },
+    {
+     "id": "photo-loira-north-marbella-horses",
+     "area": "north-lanes",
+     "kind": "photo",
+     "ask": "From Calle Loira at the Calle Nilo corner, photograph the Marbella Horses (Pony Club Villacana) entrance, southern sand paddock fence, stable facades and roofs, and look up Calle Nilo toward the riding arena and BV House.",
+     "why": "Stage-2 layout outlines in data/loira_north_outlines.json are inferred from Catastro, OSM and satellite imagery with no ground-level photos yet.",
+     "photoRequest": "loira-north-marbella-horses",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-loira-north-camper-park-loira",
+     "area": "north-lanes",
+     "kind": "photo",
+     "ask": "From Calle Loira west of Gregorio's retaining wall, photograph the south palm verge, Camper Park boundary fence/gate, and the open meadow across Calle Nilo toward Calle Támesis.",
+     "why": "Stage-2 layout outlines west of Gregorio Restaurante in data/loira_north_outlines.json are inferred from Catastro, OSM and satellite imagery pending ground-level viewpoints.",
+     "photoRequest": "loira-north-camper-park-loira",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
     }
    ],
    "cameras": [
@@ -8807,6 +8833,32 @@
      "ask": "Walk down Calle de Picasso (the footpath west of the car park) from the north entrance to Calle Eva and take one straight-on photo of each house's front garden/patio (walls, timber gates, hedges, piers and porches), plus one angled view along each of the three terraces, and note which house IMG_3196.jpg shows.",
      "why": "The 15 front patios along terraces 6265501, 6266801 and 6365201 are traced from Esri World Imagery zoom 19 and filled in from IMG_3196.jpg (the only ground photo of the house fronts, house identity unconfirmed); all are marked inferred until ground photos arrive.",
      "photoRequest": "picasso-west-front-patios",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-loira-north-marbella-horses",
+     "area": "north-lanes",
+     "kind": "photo",
+     "ask": "From Calle Loira at the Calle Nilo corner, photograph the Marbella Horses (Pony Club Villacana) entrance, southern sand paddock fence, stable facades and roofs, and look up Calle Nilo toward the riding arena and BV House.",
+     "why": "Stage-2 layout outlines in data/loira_north_outlines.json are inferred from Catastro, OSM and satellite imagery with no ground-level photos yet.",
+     "photoRequest": "loira-north-marbella-horses",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-loira-north-camper-park-loira",
+     "area": "north-lanes",
+     "kind": "photo",
+     "ask": "From Calle Loira west of Gregorio's retaining wall, photograph the south palm verge, Camper Park boundary fence/gate, and the open meadow across Calle Nilo toward Calle Támesis.",
+     "why": "Stage-2 layout outlines west of Gregorio Restaurante in data/loira_north_outlines.json are inferred from Catastro, OSM and satellite imagery pending ground-level viewpoints.",
+     "photoRequest": "loira-north-camper-park-loira",
      "status": "open",
      "sources": [],
      "features": [],
