@@ -224,14 +224,9 @@ export function addDaliCarParkDetails(scene: THREE.Scene): void {
     root.add(bollard);
   }
 
-  // 4. CCTV double-camera post on the NW corner of eva-west-lawn-island (IMG_2554, IMG_2555).
-  const cctvSpec = data.cctvPost;
-  const [cx, cz] = cctvSpec.at as Vec2;
-  const cctv = buildCctvPost(cctvSpec.height);
-  cctv.name = "dali-eva-cctv-post";
-  cctv.position.set(cx, siteY(cx, cz) + 0.08, cz);
-  cctv.rotation.y = (cctvSpec.yawDeg * Math.PI) / 180;
-  root.add(cctv);
+  // 4. Eva/Dalí corner lantern already stands on eva-west-lawn-island via src/eva-lane.ts (IMG_2552);
+  // keep the twin-camera CCTV post disabled here so we do not stack two poles 1.2 m apart at the corner.
+  void buildCctvPost;
 
   // 5. Seaward turning area: yellow no-parking line, two no-parking signs, modern lamp, gate shrub & palm.
   const sea = data.seawardEnd;
