@@ -245,6 +245,65 @@
    "evidence": [
     "map:ground"
    ]
+  },
+  {
+   "id": "cervantes-east-north-lawns-south-fronts",
+   "box": [
+    -106.5,
+    5.0,
+    -88.0,
+    23.5
+   ],
+   "facing": [
+    0.515,
+    0.857
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "IMG_3202 and IMG_2446 look across the two north lawns of Calle Miguel de Cervantes east toward the south faces of registry 6266801UF1366N_part7, part5, part2 and part3: white plastered walls with recessed windows, iron balconies and a garden wall in front, without projecting generated tiled porch roofs.",
+   "evidence": [
+    "IMG_3202.jpg",
+    "IMG_2446.jpg"
+   ]
+  },
+  {
+   "id": "cervantes-east-north-part7-east-front",
+   "box": [
+    -93.0,
+    7.5,
+    -88.5,
+    14.0
+   ],
+   "facing": [
+    0.857,
+    -0.515
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "IMG_3202 looks west from the Picasso junction across the foreground north lawn onto the east face of registry 6266801UF1366N_part7 behind the pollarded and feathery trees: a plain white wall with no projecting tiled porch roof or wooden balcony.",
+   "evidence": [
+    "IMG_3202.jpg"
+   ]
+  },
+  {
+   "id": "cervantes-east-south-gable-north-front",
+   "box": [
+    -88.5,
+    14.0,
+    -79.0,
+    20.0
+   ],
+   "facing": [
+    -0.515,
+    -0.857
+   ],
+   "noPorches": true,
+   "noOpenings": true,
+   "trust": "IMG_3202 and IMG_2444 show the north Cervantes-facing gable wall of registry 6365201UF1366N_part2 at the east mouth of the lane: a plain white sloped gable wall with a single barred window, a downpipe and a small white meter hatch, with no ground-floor doors, porches or generated shuttered openings.",
+   "evidence": [
+    "IMG_3202.jpg",
+    "IMG_2444.jpg"
+   ]
   }
  ],
  "parapets": [

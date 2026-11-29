@@ -973,7 +973,31 @@
     },
     "cervantes_lane_edges.json:cervantes-east-north-thuja-planter": {
       "level": "estimated",
-      "why": "White planter wall with a tall thuja hedge to the end of the lane in IMG_2444 and IMG_2443; height by eye."
+      "why": "White planter wall with a tall thuja hedge in IMG_2444, IMG_2443 and IMG_3202; shortened to s=129 so the foreground junction lawn stays open; height by eye."
+    },
+    "cervantes_east_structure.json:cervantes-east-junction-lawn": {
+      "level": "estimated",
+      "why": "Flush green lawn between Cervantes, Calle de Picasso and the shortened thuja planter, clear in IMG_3202 and IMG_2444; bounds read in the Cervantes axis frame against registry footprints."
+    },
+    "cervantes_east_structure.json:cervantes-east-further-north-lawn": {
+      "level": "estimated",
+      "why": "Flush green north lawn west of the candelabra-cactus stretch, clear in IMG_2446; bounds estimated against the registry house fronts."
+    },
+    "cervantes_east_structure.json:cervantes-east-north-garden-wall": {
+      "level": "estimated",
+      "why": "Ramped white garden wall with brown arched garden door and low ramped lawn kerb behind the further north lawn in IMG_2446; door station and wall height estimated."
+    },
+    "cervantes_east_structure.json:cervantes-east-north-seat-pillar": {
+      "level": "estimated",
+      "why": "White sculpted bench/seat pillar with stepped curved crest, azulejo tile panel and recessed meter hatch in IMG_2442 and IMG_3203; station and dimensions estimated."
+    },
+    "cervantes_east_structure.json:cervantes-east-north-brick-steps": {
+      "level": "estimated",
+      "why": "Three white risers with brick-on-edge treads beside the seat pillar in IMG_2442 and IMG_3203; station and dimensions estimated."
+    },
+    "cervantes_east_details.json:cervantes-east-details": {
+      "level": "estimated",
+      "why": "Show-details pollarded and feathery trees, wicker patio set, two candelabra Euphorbia, bougainvillea garland, junction and further-lawn lantern posts, pebble divider bands, utility covers and south gable window grille/downpipe from IMG_3202, IMG_2442, IMG_2444, IMG_3203 and IMG_2446; no solved camera yet."
     },
     "cervantes_lane_edges.json:cervantes-east-south-planter": {
       "level": "estimated",

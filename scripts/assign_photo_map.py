@@ -301,6 +301,14 @@ def features(s):
     dali_det=json.loads((ROOT/'data/dali_car_park_details.json').read_text()) # Show-details parked cars, west eucalyptus screen, lawn bollards, CCTV post and seaward turning area details
     dali_det_pts=list(dali_det['lawnBollards']['items'])+[dali_det['cctvPost']['at'],dali_det['seawardEnd']['seawardLamp']['at'],dali_det['seawardEnd']['gateShrub']['at'],dali_det['seawardEnd']['coastalPalm']['at']]+[s['at'] for s in dali_det['seawardEnd']['noParkingSigns']]
     add('dali_car_park_details.json:dali-car-park-details',dali_det['name'],'reference feature','unsolved ground photos along Pintor Dalí; Show details only',evidence=dali_det['evidence'],points=dali_det_pts)
+    ce_str=json.loads((ROOT/'data/cervantes_east_structure.json').read_text()) # Cervantes east: junction & further north lawns, ramped garden wall with arched door, seat pillar and brick steps
+    for item in (*ce_str['lawns'], ce_str['gardenWall'], ce_str['seatPillar'], ce_str['brickSteps']):
+        add('cervantes_east_structure.json:'+item['id'],item['name'],'reference feature','unsolved ground photos (IMG_3202, IMG_2442, IMG_2444, IMG_3203, IMG_2446) in Cervantes axis frame',evidence=item['evidence'],ring=item['ring'])
+    ce_det=json.loads((ROOT/'data/cervantes_east_details.json').read_text()) # Cervantes east Show-details trees, candelabra cacti, lanterns, paving accents and gable details
+    ce_ax=ce_det['axis']; ce_pt=lambda s,o:[round(ce_ax['origin'][0]+ce_ax['along'][0]*s+ce_ax['right'][0]*o,2),round(ce_ax['origin'][1]+ce_ax['along'][1]*s+ce_ax['right'][1]*o,2)]
+    ce_det_pts=[ce_det['junctionLantern']['at'],ce_pt(ce_det['furtherNorthLawn']['lantern']['s'],ce_det['furtherNorthLawn']['lantern']['o']),*[ce_pt(c['s'],c['o']) for c in ce_det['candelabraCacti']['items']],ce_pt(ce_det['junctionLawn']['pollardedTree']['s'],ce_det['junctionLawn']['pollardedTree']['o']),ce_pt(ce_det['junctionLawn']['featheryTree']['s'],ce_det['junctionLawn']['featheryTree']['o'])]
+    ce_det_ev=sorted({e for k in ('junctionLawn','candelabraCacti','furtherNorthLawn','junctionLantern','pavingAccents','southGableWall') for e in ce_det[k].get('evidence',[])})
+    add('cervantes_east_details.json:cervantes-east-details',ce_det['name'],'reference feature','unsolved ground photos (IMG_3202, IMG_2442, IMG_2444, IMG_3203, IMG_2446); Show details only',evidence=ce_det_ev,points=ce_det_pts)
     fg=json.loads((ROOT/'data/picasso_formal_garden.json').read_text()) # formal parterre garden, fountain, directory sign and lower courtyard
     nw=fg['parterre']['nwCorner']
     add('picasso_formal_garden.json:picasso-formal-garden-nw','Formal parterre NW corner: kerb, boxwood hedge, topiary, yucca, directory sign and bench','reference feature','unsolved ground photos (IMG_3184, IMG_3097, IMG_3098) and Esri aerial',evidence=nw['evidence'],points=[nw['topiaryAt'],nw['yuccaAt'],nw['signAt'],nw['benchAt']])

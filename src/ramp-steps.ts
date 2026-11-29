@@ -51,23 +51,86 @@ export function stepsGroundOffset(x: number, z: number): number {
 export function addRampSteps(scene: THREE.Scene, reference: BoundaryReference): void {
   const tread = new THREE.MeshStandardMaterial({ color: "#ffffff", map: surfaceTexture("paving"), roughness: 1 });
   const riser = plasterMaterial("#f6f2e8");
+  const TREAD_LIFT = 0.015;
+  const RAMP_LIFT = 0.014;
+  const FOOT_SKIRT = 0.12;
   for (const f of flights) {
     const { steps, foot, up, side } = f;
     const road = reference.roads.find((r) => r.id === steps.road);
     if (!road) continue;
+    const totalRise = rise(f);
     const base = roadHeight(road, ...foot).height + siteY(...foot);
+    const bottom = base - FOOT_SKIRT;
     const width = steps.across[1] - steps.across[0], mid = (steps.across[0] + steps.across[1]) / 2;
+    const yaw = Math.atan2(up[0], up[1]);
     steps.risers.forEach((start, i) => {
-      // Each step is a block from its riser to the top of the flight, stacked on the one below.
-      const run = steps.end - start, height = (rise(f) * (i + 1)) / steps.risers.length;
+      // Non-overlapping step blocks rooted below the road datum so side faces never z-fight and treads clear terrain triangles.
+      const stop = i < steps.risers.length - 1 ? steps.risers[i + 1] : steps.end;
+      const run = stop - start;
+      const top = base + (totalRise * (i + 1)) / steps.risers.length + TREAD_LIFT;
+      const height = top - bottom;
       const block = new THREE.Mesh(new THREE.BoxGeometry(width, height, run), [riser, riser, tread, riser, riser, riser]);
       const at = start + run / 2;
-      block.position.set(foot[0] + up[0] * at + side[0] * mid, base + height / 2, foot[1] + up[1] * at + side[1] * mid);
-      block.rotation.y = Math.atan2(up[0], up[1]);
+      block.position.set(foot[0] + up[0] * at + side[0] * mid, bottom + height / 2, foot[1] + up[1] * at + side[1] * mid);
+      block.rotation.y = yaw;
       block.castShadow = block.receiveShadow = true;
       block.userData.noDrape = true;
+      block.userData.structural = true;
       block.name = steps.id;
       scene.add(block);
     });
+    // Half-width step flights sit beside a smooth terracotta ramp: cap the ramp half cleanly above the draped road/terrain.
+    if (steps.across[0] * steps.across[1] >= 0) {
+      const halfRoad = road.width / 2;
+      const r0 = steps.across[1] <= 0 ? steps.across[1] : -halfRoad;
+      const r1 = steps.across[1] <= 0 ? halfRoad : steps.across[0];
+      if (r1 - r0 > 0.1) {
+        const a0 = -0.15, a1 = steps.end + 0.15;
+        const sample = (along: number) => base + totalRise * Math.max(0, Math.min(1, along / steps.end)) + RAMP_LIFT;
+        const pt = (along: number, across: number, y: number): [number, number, number] => [
+          foot[0] + up[0] * along + side[0] * across,
+          y,
+          foot[1] + up[1] * along + side[1] * across,
+        ];
+        const segs = [a0, 0, steps.end, a1];
+        const topPos: number[] = [], topUv: number[] = [], skirtPos: number[] = [];
+        const pushQuad = (out: number[], a: [number, number, number], b: [number, number, number], c: [number, number, number], d: [number, number, number]) => {
+          out.push(...a, ...b, ...c, ...a, ...c, ...d);
+        };
+        for (let k = 0; k < segs.length - 1; k++) {
+          const sA = segs[k], sB = segs[k + 1], yA = sample(sA), yB = sample(sB);
+          const p00 = pt(sA, r0, yA), p01 = pt(sA, r1, yA), p11 = pt(sB, r1, yB), p10 = pt(sB, r0, yB);
+          pushQuad(topPos, p00, p01, p11, p10);
+          topUv.push(r0, sA, r1, sA, r1, sB, r0, sA, r1, sB, r0, sB);
+          // Outer and inner vertical skirts down to bottom so no terrain sliver shows beneath the ramp edge.
+          pushQuad(skirtPos, pt(sA, r0, bottom), pt(sB, r0, bottom), p10, p00);
+          pushQuad(skirtPos, pt(sB, r1, bottom), pt(sA, r1, bottom), p01, p11);
+        }
+        const rampGeom = new THREE.BufferGeometry();
+        rampGeom.setAttribute("position", new THREE.Float32BufferAttribute(topPos, 3));
+        rampGeom.setAttribute("uv", new THREE.Float32BufferAttribute(topUv, 2));
+        rampGeom.computeVertexNormals();
+        const rampMat = tread.clone();
+        rampMat.side = THREE.DoubleSide;
+        const rampMesh = new THREE.Mesh(rampGeom, rampMat);
+        rampMesh.receiveShadow = true;
+        rampMesh.userData.noDrape = true;
+        rampMesh.userData.structural = true;
+        rampMesh.name = `${steps.id}-ramp`;
+        scene.add(rampMesh);
+
+        const skirtGeom = new THREE.BufferGeometry();
+        skirtGeom.setAttribute("position", new THREE.Float32BufferAttribute(skirtPos, 3));
+        skirtGeom.computeVertexNormals();
+        const skirtMat = riser.clone();
+        skirtMat.side = THREE.DoubleSide;
+        const skirtMesh = new THREE.Mesh(skirtGeom, skirtMat);
+        skirtMesh.receiveShadow = true;
+        skirtMesh.userData.noDrape = true;
+        skirtMesh.userData.structural = true;
+        skirtMesh.name = `${steps.id}-ramp-skirt`;
+        scene.add(skirtMesh);
+      }
+    }
   }
 }

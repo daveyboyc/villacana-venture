@@ -1,0 +1,262 @@
+{
+ "id": "cervantes-east-structure",
+ "name": "Calle Miguel de Cervantes east · north lawns, ramped garden wall, seat pillar and brick steps",
+ "about": "Structural ground and masonry on the north side of Calle Miguel de Cervantes east (between Calle Alberto and Calle de Picasso): two flush green lawns filling the open space between the lane and the houses, the ramped white garden wall with its brown arched door and low ramped lawn kerb behind the further north lawn (IMG_2446), and the white sculpted seat pillar with recessed meter hatch, azulejo crest and three brick-edged steps in the gap between the north beds (IMG_2442, IMG_3203). Built on live siteY(x, z) + paving datum 0.275 with userData.structural = true.",
+ "datum": 0.275,
+ "axis": {
+  "origin": [
+   -194.62,
+   82.22
+  ],
+  "along": [
+   0.859,
+   -0.512
+  ],
+  "right": [
+   0.512,
+   0.859
+  ]
+ },
+ "lawns": [
+  {
+   "id": "cervantes-east-junction-lawn",
+   "name": "Cervantes east · foreground north junction lawn",
+   "evidence": [
+    "IMG_3202.jpg",
+    "IMG_2444.jpg"
+   ],
+   "rects": [
+    {
+     "s": [
+      129.08,
+      134.42
+     ],
+     "o": [
+      -11.45,
+      -0.72
+     ]
+    },
+    {
+     "s": [
+      125.98,
+      129.08
+     ],
+     "o": [
+      -11.45,
+      -1.8
+     ]
+    },
+    {
+     "s": [
+      123.02,
+      125.98
+     ],
+     "o": [
+      -4.85,
+      -1.8
+     ]
+    }
+   ],
+   "ring": [
+    [
+     -84.11,
+     15.51
+    ],
+    [
+     -79.52,
+     12.78
+    ],
+    [
+     -85.02,
+     3.56
+    ],
+    [
+     -92.27,
+     7.88
+    ],
+    [
+     -88.89,
+     13.55
+    ],
+    [
+     -91.43,
+     15.07
+    ],
+    [
+     -89.87,
+     17.69
+    ],
+    [
+     -84.66,
+     14.58
+    ]
+   ],
+   "basis": "IMG_3202 and IMG_2444 show an open flush green lawn on the north side of the Cervantes east mouth between Calle de Picasso, the shortened thuja planter (ending at s 129.0) and the white walls of 6266801UF1366N_part7 and part3."
+  },
+  {
+   "id": "cervantes-east-further-north-lawn",
+   "name": "Cervantes east · further north lawn west of the candelabra cacti",
+   "evidence": [
+    "IMG_2446.jpg"
+   ],
+   "rects": [
+    {
+     "s": [
+      96.7,
+      110.7
+     ],
+     "o": [
+      -4.65,
+      -0.72
+     ]
+    }
+   ],
+   "ring": [
+    [
+     -111.92,
+     32.09
+    ],
+    [
+     -99.9,
+     24.92
+    ],
+    [
+     -101.91,
+     21.55
+    ],
+    [
+     -113.94,
+     28.72
+    ]
+   ],
+   "basis": "IMG_2446 shows an open flush green lawn on the north side of Cervantes east of Calle Alberto, bounded on the north by a low ramped white kerb and a white garden wall with a brown arched door."
+  }
+ ],
+ "gardenWall": {
+  "id": "cervantes-east-north-garden-wall",
+  "name": "Cervantes east · ramped white garden wall with brown arched door and lawn kerb",
+  "evidence": [
+   "IMG_2446.jpg"
+  ],
+  "s": [
+   96.9,
+   109.8
+  ],
+  "o": -4.65,
+  "thickness": 0.22,
+  "heightStart": 1.65,
+  "heightEnd": 1.95,
+  "kerb": {
+   "s": [
+    96.9,
+    109.8
+   ],
+   "o": -4.15,
+   "thickness": 0.16,
+   "heightStart": 0.15,
+   "heightEnd": 0.38
+  },
+  "door": {
+   "s": 104.2,
+   "width": 0.92,
+   "height": 1.95,
+   "surroundHeight": 2.15,
+   "surroundWidth": 1.16
+  },
+  "ring": [
+   [
+    -113.71,
+    28.71
+   ],
+   [
+    -102.63,
+    22.1
+   ],
+   [
+    -102.74,
+    21.91
+   ],
+   [
+    -113.82,
+    28.52
+   ]
+  ],
+  "basis": "IMG_2446 shows a white plastered garden wall behind the further north lawn in front of 6266801UF1366N_part1/part2/part5, with a brown arched wooden door in a slightly taller arched white surround and a low ramped white lawn kerb in front."
+ },
+ "seatPillar": {
+  "id": "cervantes-east-north-seat-pillar",
+  "name": "Cervantes east · white sculpted seat pillar with azulejo crest and meter hatch",
+  "evidence": [
+   "IMG_2442.jpg",
+   "IMG_3203.jpg"
+  ],
+  "s": [
+   118.45,
+   119.4
+  ],
+  "o": [
+   -1.8,
+   -0.95
+  ],
+  "seatHeight": 0.45,
+  "seatDepth": 0.42,
+  "pillarHeight": 1.55,
+  "crestHeight": 1.72,
+  "ring": [
+   [
+    -93.36,
+    20.76
+   ],
+   [
+    -92.54,
+    20.27
+   ],
+   [
+    -92.98,
+    19.54
+   ],
+   [
+    -93.79,
+    20.03
+   ]
+  ],
+  "basis": "IMG_2442 and IMG_3203 show a white plastered bench seat backed by a sculpted pillar with a stepped/curved crest, a small azulejo tile crest on the front face, and a recessed white meter hatch on the east side face facing the brick steps."
+ },
+ "brickSteps": {
+  "id": "cervantes-east-north-brick-steps",
+  "name": "Cervantes east · three brick-edged steps beside the seat pillar",
+  "evidence": [
+   "IMG_2442.jpg",
+   "IMG_3203.jpg"
+  ],
+  "s": [
+   119.42,
+   120.18
+  ],
+  "o": [
+   -1.79,
+   -0.95
+  ],
+  "risers": 3,
+  "totalRise": 0.45,
+  "ring": [
+   [
+    -92.52,
+    20.26
+   ],
+   [
+    -91.87,
+    19.87
+   ],
+   [
+    -92.3,
+    19.15
+   ],
+   [
+    -92.95,
+    19.54
+   ]
+  ],
+  "basis": "IMG_2442 and IMG_3203 show three white-riser, terracotta-brick-tread steps climbing north from the lane immediately east of the white seat pillar up to the garden level behind the brick-coped planter."
+ }
+}

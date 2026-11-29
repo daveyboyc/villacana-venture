@@ -448,7 +448,7 @@
    "kind": "raised",
    "s": [
     123.0,
-    134.5
+    129.0
    ],
    "o": [
     -0.95,
@@ -462,12 +462,12 @@
      18.43
     ],
     [
-     -79.57,
-     12.54
+     -84.3,
+     15.36
     ],
     [
-     -79.98,
-     11.85
+     -84.71,
+     14.67
     ],
     [
      -89.86,
@@ -481,17 +481,18 @@
      {
       "s": [
        123.0,
-       134.5
+       129.0
       ],
       "look": "thuja"
      }
     ]
    },
    "evidence": [
+    "IMG_3202.jpg",
     "IMG_2444.jpg",
     "IMG_2443.jpg"
    ],
-   "basis": "IMG_2444 looks east along the last stretch to the car park: the house wall stands on the lane on the right (south), and on the left a white planter wall about 0.6 m high carries a tall clipped thuja hedge to the end of the lane, where the lawn and the car park open out. 25 Nov 2026: its east end stops at s 134.5, 0.1 m short of the west edge of Calle de Picasso, the footpath the lane meets (task picasso-west-path); it had run 0.4 m onto the path."
+   "basis": "IMG_3202 and IMG_2444 show the east end of Calle Cervantes: the house wall stands on the lane on the south, while on the north a white planter wall about 0.6 m high carries a clipped thuja hedge that stops behind the pollarded tree at s 129.0, leaving the ~5.5 m foreground junction lawn open to Calle de Picasso."
   },
   {
    "id": "cervantes-east-south-planter",
