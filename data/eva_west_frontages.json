@@ -9,9 +9,12 @@
     "IMG_2551.jpg",
     "IMG_2552.jpg",
     "IMG_2553.jpg",
-    "IMG_2555.jpg"
+    "IMG_2555.jpg",
+    "IMG_2703.jpg",
+    "IMG_2704.jpg",
+    "IMG_2705.jpg"
   ],
-  "trust": "Estimated from ground-level photos IMG_2549, IMG_2551, IMG_2552, IMG_2553 and IMG_2555 along Calle Eva west and the Pintor Dalí corner. All coordinates are in eva-lane-west (s, c) run coordinates seated on the lifted siteY + 0.35 m datum, keeping registry buildings and the protected 1.2 m Eva route clear.",
+  "trust": "Estimated from ground-level photos IMG_2549, IMG_2551, IMG_2552, IMG_2553, IMG_2555, IMG_2703, IMG_2704 and IMG_2705 along Calle Eva west and the Pintor Dalí corner. All wall/patio coordinates are in eva-lane-west (s, c) run coordinates seated on the lifted siteY + 0.35 m datum; the curved corner footpath interpolates smoothly from siteY + 0.35 m at Eva's mouth to siteY + 0.392 m at door_sills.footpathKerb (s = 2.5), keeping registry buildings, Dalí asphalt/bays and the protected 1.2 m Eva route clear.",
   "walls": [
     {
       "id": "eva-west-se-wall-dali",
@@ -28,6 +31,33 @@
         "evidence": ["IMG_2551.jpg", "IMG_2553.jpg"]
       },
       "evidence": ["IMG_2551.jpg", "IMG_2553.jpg"]
+    },
+    {
+      "id": "eva-west-se-patio-west-wall",
+      "from": [2.9, 3.6],
+      "to": [2.9, 9.98],
+      "height": 2.0,
+      "thickness": 0.22,
+      "sloping": true,
+      "evidence": ["IMG_2704.jpg", "IMG_2553.jpg"]
+    },
+    {
+      "id": "eva-west-se-patio-div-1",
+      "from": [6.5, 3.6],
+      "to": [6.5, 9.98],
+      "height": 1.85,
+      "thickness": 0.2,
+      "sloping": true,
+      "evidence": ["IMG_2553.jpg"]
+    },
+    {
+      "id": "eva-west-se-patio-div-2",
+      "from": [10.84, 3.6],
+      "to": [10.84, 10.15],
+      "height": 1.85,
+      "thickness": 0.2,
+      "sloping": true,
+      "evidence": ["IMG_2553.jpg"]
     },
     {
       "id": "eva-west-se-wall-return",
@@ -62,14 +92,78 @@
       "evidence": ["IMG_2551.jpg", "IMG_2553.jpg", "IMG_2555.jpg"]
     }
   ],
-  "bollard": {
-    "id": "eva-west-corner-bollard",
-    "s": 10.6,
-    "c": -1.8,
-    "height": 0.58,
-    "radius": 0.085,
-    "evidence": ["IMG_2551.jpg", "IMG_2553.jpg"]
+  "patios": [
+    {
+      "id": "eva-west-se-patio-1",
+      "s": [2.9, 6.5],
+      "c": [3.6, 9.98],
+      "table": [4.75, 6.9],
+      "planters": [[3.55, 4.35], [5.85, 9.25], [3.55, 9.25]],
+      "evidence": ["IMG_2704.jpg", "IMG_2553.jpg"]
+    },
+    {
+      "id": "eva-west-se-patio-2",
+      "s": [6.6, 10.8],
+      "c": [3.6, 10.72],
+      "table": [8.7, 7.25],
+      "planters": [[7.25, 4.35], [10.15, 9.9], [7.25, 9.9]],
+      "evidence": ["IMG_2553.jpg"]
+    },
+    {
+      "id": "eva-west-se-patio-3",
+      "s": [10.84, 15.19],
+      "c": [3.6, 10.15],
+      "table": [13.0, 6.95],
+      "planters": [[11.55, 4.35], [14.5, 9.45], [11.55, 9.45]],
+      "evidence": ["IMG_2553.jpg"]
+    }
+  ],
+  "cornerFootpath": {
+    "id": "eva-dali-corner-footpath",
+    "origin": [-168.457, 130.089],
+    "along": [0.4508, 0.8925],
+    "toward": [0.8925, -0.4508],
+    "startOffset": 0.35,
+    "endOffset": 0.392,
+    "marginWidth": 0.14,
+    "kerbWidth": 0.12,
+    "kerbHeight": 0.12,
+    "westEdge": [[-7.758, 4.605], [-4.2, 5.45], [-0.5, 2.25], [2.5, 1.85]],
+    "eastEdge": [[-6.066, 5.671], [-2.6, 6.85], [0.0, 4.1], [2.5, 3.26]],
+    "grassStrip": {
+      "id": "eva-dali-corner-grass",
+      "tStart": 0.28,
+      "westEdge": [[-4.841, 4.431], [-3.2, 3.35], [-0.1, 0.38], [2.5, 0.14]],
+      "roadKerbWidth": 0.14
+    },
+    "plantedBorder": {
+      "id": "eva-dali-corner-border",
+      "tStart": 0.1,
+      "tEnd": 0.86,
+      "taperFrom": 0.74,
+      "width": 0.45,
+      "kerbWidth": 0.1
+    },
+    "evidence": ["IMG_2703.jpg", "IMG_2704.jpg", "IMG_2552.jpg"]
   },
+  "bollards": [
+    {
+      "id": "eva-west-corner-bollard",
+      "s": 10.6,
+      "c": -1.8,
+      "height": 0.58,
+      "radius": 0.085,
+      "evidence": ["IMG_2551.jpg", "IMG_2553.jpg"]
+    },
+    {
+      "id": "eva-west-dali-corner-bollard",
+      "s": 2.2,
+      "c": -3.35,
+      "height": 0.58,
+      "radius": 0.085,
+      "evidence": ["IMG_2705.jpg"]
+    }
+  ],
   "hatches": [
     {
       "id": "eva-west-lawn-hatch-a",
@@ -221,6 +315,18 @@
       "flowers": 130,
       "side": "sw",
       "evidence": ["IMG_2555.jpg"]
+    },
+    {
+      "id": "eva-west-se-patio-west-bougainvillea",
+      "from": [2.78, 4.0],
+      "to": [2.78, 9.2],
+      "base": 1.25,
+      "height": 1.25,
+      "depth": 0.48,
+      "colour": "#c4297c",
+      "flowers": 160,
+      "side": "sw",
+      "evidence": ["IMG_2704.jpg"]
     }
   ],
   "loquat": {

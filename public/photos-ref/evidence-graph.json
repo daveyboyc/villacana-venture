@@ -7,7 +7,7 @@
   "suggested": 369,
   "photos": 646,
   "features": 614,
-  "photosCitedByModel": 291,
+  "photosCitedByModel": 293,
   "modelFeaturesWithPhotoCitations": 333
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
@@ -4379,7 +4379,10 @@
     "IMG_2551.jpg",
     "IMG_2552.jpg",
     "IMG_2553.jpg",
-    "IMG_2555.jpg"
+    "IMG_2555.jpg",
+    "IMG_2703.jpg",
+    "IMG_2704.jpg",
+    "IMG_2705.jpg"
    ]
   },
   {
@@ -24046,6 +24049,12 @@
    "angleOffset": 11.6
   },
   {
+   "from": "photo:IMG_2703.jpg",
+   "to": "eva_west_frontages.json:eva-west-frontages",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2704.jpg",
    "to": "street:eva-west-footpath",
    "relation": "camera-nearby",
@@ -24076,6 +24085,12 @@
    "relation": "possibly-in-view",
    "distance": 44.6,
    "angleOffset": 28.2
+  },
+  {
+   "from": "photo:IMG_2704.jpg",
+   "to": "eva_west_frontages.json:eva-west-frontages",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2705.jpg",
@@ -24125,6 +24140,12 @@
   {
    "from": "photo:IMG_2705.jpg",
    "to": "eva_lane.json:eva-lane-west",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2705.jpg",
+   "to": "eva_west_frontages.json:eva-west-frontages",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },

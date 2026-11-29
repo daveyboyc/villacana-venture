@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import data from "../data/eva_west_frontages.json";
 import evaData from "../data/eva_lane.json";
-import { wallClimber } from "./clipped-plants";
-import { plasterMaterial } from "./materials";
+import { looseShrub, wallClimber } from "./clipped-plants";
+import { plasterMaterial, surfaceTexture } from "./materials";
 import { addSprites } from "./sprites";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
@@ -10,10 +10,14 @@ import type { Vec2 } from "./types";
 /**
  * Calle Eva west & Pintor Dalí corner frontages (data/eva_west_frontages.json):
  * - Structure (Layout + Show details, collision): SE white garden wall with brown door,
- *   step-back return & recess wall, and NW white corner garden wall with curved-top brown door.
- * - Details (Show details only): green/yellow bollard, two flush metal inspection hatches,
- *   lantern CCTV camera head, CALLE EVA and CALLE EVA 23 ceramic tile plaques, cypresses,
- *   bougainvillea, jasmine, plumbago and leaning loquat tree.
+ *   Patio 1 west enclosing wall, two transverse patio divider walls, sloping terracotta
+ *   SE patios, curved Eva–Dalí corner footpath with aggregate margins, white rounded kerbs,
+ *   tapering Dalí grass strip and narrow house-side planted border, step-back return & recess
+ *   wall, and NW white corner garden wall with curved-top brown door.
+ * - Details (Show details only): both green/yellow bollards on the NW lawn island, two flush
+ *   metal inspection hatches, lantern CCTV camera head, CALLE EVA and CALLE EVA 23 ceramic
+ *   tile plaques, cypresses, bougainvillea/jasmine/plumbago climbers, patio planters & bistro
+ *   sets, corner border greenery and leaning loquat tree.
  */
 type Guard = (x: number, z: number, radius: number) => boolean;
 
@@ -153,7 +157,306 @@ function buildDoor(
   return g;
 }
 
-/** Structural Calle Eva west garden walls and doors (visible in Layout and Show details). */
+function pushQuad(out: number[], a: number[], b: number[], c: number[], d: number[]): void {
+  out.push(...a, ...b, ...c, ...a, ...c, ...d);
+}
+
+function solidMesh(positions: number[], material: THREE.Material, name: string, uvScale = 1): THREE.Mesh {
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  const uv: number[] = [];
+  for (let i = 0; i < positions.length; i += 3) uv.push(positions[i] * uvScale, positions[i + 2] * uvScale);
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  geometry.computeVertexNormals();
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.name = name;
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  mesh.userData.noDrape = true;
+  mesh.userData.structural = true;
+  return mesh;
+}
+
+function cubic2(pts: number[][], t: number): Vec2 {
+  const u = 1 - t;
+  const u2 = u * u, t2 = t * t;
+  return [
+    u2 * u * pts[0][0] + 3 * u2 * t * pts[1][0] + 3 * u * t2 * pts[2][0] + t2 * t * pts[3][0],
+    u2 * u * pts[0][1] + 3 * u2 * t * pts[1][1] + 3 * u * t2 * pts[2][1] + t2 * t * pts[3][1],
+  ];
+}
+
+function kerbToWorld(s: number, c: number): Vec2 {
+  const cf = data.cornerFootpath;
+  return [
+    cf.origin[0] + cf.along[0] * s + cf.toward[0] * c,
+    cf.origin[1] + cf.along[1] * s + cf.toward[1] * c,
+  ];
+}
+
+/** Terrain-following box wall with coping, subdivided so base and top track siteY(x, z) smoothly. */
+function addSlopingWallSpan(
+  root: THREE.Group,
+  a: Vec2,
+  b: Vec2,
+  height: number,
+  thickness: number,
+  white: THREE.Material,
+  copingH: number,
+  name: string,
+): void {
+  const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz);
+  if (len < 0.05) return;
+  const nx = -dz / len, nz = dx / len;
+  const n = Math.max(1, Math.ceil(len / 1.1));
+  const bodyPos: number[] = [];
+  const capPos: number[] = [];
+
+  const addPrism = (out: number[], halfW: number, yBot: (p: Vec2) => number, yTop: (p: Vec2) => number) => {
+    const pt = (t: number, d: number): Vec2 => [a[0] + dx * t + nx * d, a[1] + dz * t + nz * d];
+    const v = (p: Vec2, y: number): number[] => [p[0], y, p[1]];
+    for (let k = 0; k < n; k++) {
+      const t0 = k / n, t1 = (k + 1) / n;
+      const l0 = pt(t0, -halfW), r0 = pt(t0, halfW);
+      const l1 = pt(t1, -halfW), r1 = pt(t1, halfW);
+      const lb0 = v(l0, yBot(l0)), lt0 = v(l0, yTop(l0));
+      const rb0 = v(r0, yBot(r0)), rt0 = v(r0, yTop(r0));
+      const lb1 = v(l1, yBot(l1)), lt1 = v(l1, yTop(l1));
+      const rb1 = v(r1, yBot(r1)), rt1 = v(r1, yTop(r1));
+      // Top
+      pushQuad(out, lt0, lt1, rt1, rt0);
+      // Left & right faces
+      pushQuad(out, lb0, lt0, lt1, lb1);
+      pushQuad(out, rb1, rt1, rt0, rb0);
+      // End caps
+      if (k === 0) pushQuad(out, rb0, rt0, lt0, lb0);
+      if (k === n - 1) pushQuad(out, lb1, lt1, rt1, rb1);
+    }
+  };
+
+  addPrism(bodyPos, thickness / 2, (p) => siteY(...p) + data.datumOffset - 0.14, (p) => siteY(...p) + data.datumOffset + height);
+  addPrism(capPos, (thickness + 0.05) / 2, (p) => siteY(...p) + data.datumOffset + height, (p) => siteY(...p) + data.datumOffset + height + copingH);
+  root.add(solidMesh(bodyPos, white, name), solidMesh(capPos, white, name + "-coping"));
+}
+
+/** Subdivided terrain-following terracotta patio floor following siteY(x, z) + datumOffset. */
+function addSlopingPatioFloor(
+  root: THREE.Group,
+  s0: number,
+  s1: number,
+  c0: number,
+  c1: number,
+  pavingMat: THREE.Material,
+  name: string,
+): void {
+  const ns = Math.max(1, Math.ceil(Math.abs(s1 - s0) / 0.9));
+  const nc = Math.max(1, Math.ceil(Math.abs(c1 - c0) / 0.9));
+  const pos: number[] = [];
+  const v = (s: number, c: number): number[] => {
+    const [x, z] = axis.at(s, c);
+    return [x, siteY(x, z) + data.datumOffset, z];
+  };
+  for (let i = 0; i < ns; i++) {
+    const sa = s0 + ((s1 - s0) * i) / ns;
+    const sb = s0 + ((s1 - s0) * (i + 1)) / ns;
+    for (let j = 0; j < nc; j++) {
+      const ca = c0 + ((c1 - c0) * j) / nc;
+      const cb = c0 + ((c1 - c0) * (j + 1)) / nc;
+      pushQuad(pos, v(sa, ca), v(sa, cb), v(sb, cb), v(sb, ca));
+    }
+  }
+  root.add(solidMesh(pos, pavingMat, name));
+}
+
+/** Sweep a rounded white kerb profile along a 3D world polyline [(x, baseY, z), ...]. */
+function sweepRoundedKerb(
+  line: [number, number, number][],
+  width: number,
+  height: number,
+  bottomDrop = 0.04,
+): number[] {
+  const hw = width / 2;
+  const profile: [number, number][] = [
+    [-hw, -bottomDrop],
+    [-hw, height * 0.55],
+    [-hw * 0.6, height * 0.9],
+    [0, height],
+    [hw * 0.6, height * 0.9],
+    [hw, height * 0.55],
+    [hw, -bottomDrop],
+  ];
+  const frames = line.map((p, i) => {
+    const a = line[Math.max(0, i - 1)];
+    const b = line[Math.min(line.length - 1, i + 1)];
+    const dx = b[0] - a[0], dz = b[2] - a[2];
+    const l = Math.hypot(dx, dz) || 1;
+    return { p, nx: -dz / l, nz: dx / l };
+  });
+  const pt = (f: { p: [number, number, number]; nx: number; nz: number }, [off, dy]: [number, number]): number[] => [
+    f.p[0] + f.nx * off,
+    f.p[1] + dy,
+    f.p[2] + f.nz * off,
+  ];
+  const out: number[] = [];
+  for (let i = 1; i < frames.length; i++) {
+    for (let k = 1; k < profile.length; k++) {
+      pushQuad(out, pt(frames[i - 1], profile[k - 1]), pt(frames[i - 1], profile[k]), pt(frames[i], profile[k]), pt(frames[i], profile[k - 1]));
+    }
+  }
+  for (const f of [frames[0], frames[frames.length - 1]]) {
+    for (let k = 2; k < profile.length; k++) {
+      out.push(...pt(f, profile[0]), ...pt(f, profile[k - 1]), ...pt(f, profile[k]));
+    }
+  }
+  return out;
+}
+
+/** Continuous curved corner footpath, tapering Dalí grass strip and narrow east planted border (IMG_2703, IMG_2704, IMG_2552). */
+function addCornerFootpath(
+  root: THREE.Group,
+  white: THREE.Material,
+  pavingMat: THREE.Material,
+  turfMat: THREE.Material,
+): void {
+  const cf = data.cornerFootpath;
+  const aggregateMat = new THREE.MeshStandardMaterial({ color: "#8a847a", roughness: 0.98, side: THREE.DoubleSide });
+  const soilMat = new THREE.MeshStandardMaterial({ color: "#5a4634", roughness: 1, side: THREE.DoubleSide });
+
+  const elev = (t: number) => cf.startOffset + (cf.endOffset - cf.startOffset) * t;
+  const liftAt = (s: number, c: number, yOff: number): number[] => {
+    const [x, z] = kerbToWorld(s, c);
+    return [x, siteY(x, z) + yOff, z];
+  };
+
+  // Sample N stations along the curved footpath from Eva mouth (t = 0) to footpathKerb s = 2.5 (t = 1).
+  const N = 28;
+  type Station = {
+    t: number;
+    ws: number; wc: number;
+    es: number; ec: number;
+    ux: number; uc: number;
+    w: number;
+    y: number;
+  };
+  const st: Station[] = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    const [ws, wc] = cubic2(cf.westEdge, t);
+    const [es, ec] = cubic2(cf.eastEdge, t);
+    const w = Math.hypot(es - ws, ec - wc) || 1;
+    st.push({ t, ws, wc, es, ec, ux: (es - ws) / w, uc: (ec - wc) / w, w, y: elev(t) });
+  }
+
+  const pavingPos: number[] = [];
+  const marginPos: number[] = [];
+  const westKerbLine: [number, number, number][] = [];
+  const eastKerbLine: [number, number, number][] = [];
+
+  for (let i = 0; i <= N; i++) {
+    const s = st[i];
+    const [wx, wz] = kerbToWorld(s.ws - s.ux * (cf.kerbWidth / 2), s.wc - s.uc * (cf.kerbWidth / 2));
+    westKerbLine.push([wx, siteY(wx, wz) + s.y - 0.015, wz]);
+    const [ex, ez] = kerbToWorld(s.es + s.ux * (cf.kerbWidth / 2), s.ec + s.uc * (cf.kerbWidth / 2));
+    eastKerbLine.push([ex, siteY(ex, ez) + s.y - 0.015, ez]);
+
+    if (i === 0) continue;
+    const p = st[i - 1];
+    const m = cf.marginWidth;
+    const across = (q: Station, d: number, dy: number) => liftAt(q.ws + q.ux * d, q.wc + q.uc * d, q.y + dy);
+
+    // West aggregate margin
+    pushQuad(marginPos, across(p, 0, -0.005), across(p, m, -0.005), across(s, m, -0.005), across(s, 0, -0.005));
+    // Terracotta tiled footpath (subdivided across in 3 strips so cross-slope follows siteY)
+    for (let k = 0; k < 3; k++) {
+      const f0 = k / 3, f1 = (k + 1) / 3;
+      const dp0 = m + (p.w - 2 * m) * f0, dp1 = m + (p.w - 2 * m) * f1;
+      const ds0 = m + (s.w - 2 * m) * f0, ds1 = m + (s.w - 2 * m) * f1;
+      pushQuad(pavingPos, across(p, dp0, 0), across(p, dp1, 0), across(s, ds1, 0), across(s, ds0, 0));
+    }
+    // East aggregate margin
+    pushQuad(marginPos, across(p, p.w - m, -0.005), across(p, p.w, -0.005), across(s, s.w, -0.005), across(s, s.w - m, -0.005));
+  }
+
+  root.add(
+    solidMesh(pavingPos, pavingMat, cf.id + "-paving"),
+    solidMesh(marginPos, aggregateMat, cf.id + "-margins"),
+    solidMesh(sweepRoundedKerb(westKerbLine, cf.kerbWidth, cf.kerbHeight), white, cf.id + "-kerb-west"),
+    solidMesh(sweepRoundedKerb(eastKerbLine, cf.kerbWidth, cf.kerbHeight), white, cf.id + "-kerb-east"),
+  );
+
+  // Tapering white-kerbed green grass strip on the Dalí (west) side of the curved footpath.
+  const gs = cf.grassStrip;
+  const NG = 20;
+  const grassPos: number[] = [];
+  const roadKerbLine: [number, number, number][] = [];
+  const roadKerbW = gs.roadKerbWidth;
+  const grassPts: { g: Vec2; wk: Vec2; y: number }[] = [];
+
+  for (let i = 0; i <= NG; i++) {
+    const u = i / NG;
+    const t = gs.tStart + (1 - gs.tStart) * u;
+    const [ws, wc] = cubic2(cf.westEdge, t);
+    const [es, ec] = cubic2(cf.eastEdge, t);
+    const w = Math.hypot(es - ws, ec - wc) || 1;
+    const ux = (es - ws) / w, uc = (ec - wc) / w;
+    const wk: Vec2 = [ws - ux * cf.kerbWidth, wc - uc * cf.kerbWidth];
+    const g = cubic2(gs.westEdge, u);
+    const y = elev(t);
+    grassPts.push({ g, wk, y });
+
+    const [rkx, rkz] = kerbToWorld(g[0], g[1] - roadKerbW / 2);
+    roadKerbLine.push([rkx, siteY(rkx, rkz) + y - 0.015, rkz]);
+  }
+
+  for (let i = 1; i <= NG; i++) {
+    const p = grassPts[i - 1], q = grassPts[i];
+    // Subdivide grass width in 2 strips so it tracks siteY cleanly across the full 1.7 m width.
+    for (let k = 0; k < 2; k++) {
+      const f0 = k / 2, f1 = (k + 1) / 2;
+      const lerp2 = (a: Vec2, b: Vec2, f: number): Vec2 => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      const p0 = lerp2(p.g, p.wk, f0), p1 = lerp2(p.g, p.wk, f1);
+      const q0 = lerp2(q.g, q.wk, f0), q1 = lerp2(q.g, q.wk, f1);
+      pushQuad(grassPos, liftAt(p0[0], p0[1], p.y - 0.012), liftAt(p1[0], p1[1], p.y - 0.012), liftAt(q1[0], q1[1], q.y - 0.012), liftAt(q0[0], q0[1], q.y - 0.012));
+    }
+  }
+  root.add(
+    solidMesh(grassPos, turfMat, gs.id),
+    solidMesh(sweepRoundedKerb(roadKerbLine, roadKerbW, cf.kerbHeight, 0.14), white, gs.id + "-road-kerb"),
+  );
+
+  // Narrow white-kerbed planted border wrapping along the house-side (east) edge of the curved footpath.
+  const pb = cf.plantedBorder;
+  const NB = 18;
+  const borderPos: number[] = [];
+  const borderKerbLine: [number, number, number][] = [];
+  const borderPts: { inner: Vec2; outer: Vec2; y: number }[] = [];
+
+  for (let i = 0; i <= NB; i++) {
+    const t = pb.tStart + ((pb.tEnd - pb.tStart) * i) / NB;
+    const [ws, wc] = cubic2(cf.westEdge, t);
+    const [es, ec] = cubic2(cf.eastEdge, t);
+    const w = Math.hypot(es - ws, ec - wc) || 1;
+    const ux = (es - ws) / w, uc = (ec - wc) / w;
+    const bw = t > pb.taperFrom ? pb.width * Math.max(0.05, (pb.tEnd - t) / (pb.tEnd - pb.taperFrom)) : pb.width;
+    const inner: Vec2 = [es + ux * cf.kerbWidth, ec + uc * cf.kerbWidth];
+    const outer: Vec2 = [es + ux * (cf.kerbWidth + bw), ec + uc * (cf.kerbWidth + bw)];
+    const y = elev(t);
+    borderPts.push({ inner, outer, y });
+
+    const [kx, kz] = kerbToWorld(outer[0] + ux * (pb.kerbWidth / 2), outer[1] + uc * (pb.kerbWidth / 2));
+    borderKerbLine.push([kx, siteY(kx, kz) + y - 0.015, kz]);
+  }
+  for (let i = 1; i <= NB; i++) {
+    const p = borderPts[i - 1], q = borderPts[i];
+    pushQuad(borderPos, liftAt(p.inner[0], p.inner[1], p.y + 0.025), liftAt(p.outer[0], p.outer[1], p.y + 0.025), liftAt(q.outer[0], q.outer[1], q.y + 0.025), liftAt(q.inner[0], q.inner[1], q.y + 0.025));
+  }
+  root.add(
+    solidMesh(borderPos, soilMat, pb.id + "-soil"),
+    solidMesh(sweepRoundedKerb(borderKerbLine, pb.kerbWidth, cf.kerbHeight * 0.85), white, pb.id + "-kerb"),
+  );
+}
+
+/** Structural Calle Eva west garden walls, doors, sloping SE patios and curved Dalí corner footpath (visible in Layout and Show details). */
 export function addEvaWestFrontages(scene: THREE.Scene): void {
   const root = new THREE.Group();
   root.name = data.id;
@@ -161,8 +464,11 @@ export function addEvaWestFrontages(scene: THREE.Scene): void {
   root.userData.structural = true;
 
   const white = plasterMaterial("#f7f4ec");
+  white.side = THREE.DoubleSide;
   const timber = new THREE.MeshStandardMaterial({ color: "#5d3b26", roughness: 0.88 });
   const iron = new THREE.MeshStandardMaterial({ color: "#2b2e30", roughness: 0.5, metalness: 0.55 });
+  const pavingMat = new THREE.MeshStandardMaterial({ color: "#ffffff", map: surfaceTexture("paving"), roughness: 0.92, side: THREE.DoubleSide });
+  const turfMat = new THREE.MeshStandardMaterial({ color: "#6d8a48", map: surfaceTexture("turf"), roughness: 1, side: THREE.DoubleSide });
   const copingH = 0.07;
 
   const addWallSpan = (a: Vec2, b: Vec2, height: number, thickness: number, name: string) => {
@@ -202,7 +508,11 @@ export function addEvaWestFrontages(scene: THREE.Scene): void {
     const ux = dx / len, uz = dz / len;
 
     if (!w.door) {
-      addWallSpan(a, b, w.height, w.thickness, w.id);
+      if ("sloping" in w && w.sloping) {
+        addSlopingWallSpan(root, a, b, w.height, w.thickness, white, copingH, w.id);
+      } else {
+        addWallSpan(a, b, w.height, w.thickness, w.id);
+      }
       continue;
     }
 
@@ -235,6 +545,14 @@ export function addEvaWestFrontages(scene: THREE.Scene): void {
     doorGroup.rotation.y = -Math.atan2(dz, dx);
     root.add(doorGroup);
   }
+
+  // Sloping terracotta SE front patios between eva-west-se-wall-dali and 6264401UF1366S_part3.
+  for (const pt of data.patios) {
+    addSlopingPatioFloor(root, pt.s[0], pt.s[1], pt.c[0], pt.c[1], pavingMat, pt.id + "-floor");
+  }
+
+  // Continuous curved Eva–Dalí corner footpath, tapering Dalí grass strip and narrow east planted border.
+  addCornerFootpath(root, white, pavingMat, turfMat);
 
   scene.add(root);
 }
@@ -383,6 +701,86 @@ function normalOf(dir: string): Vec2 {
   return [-AXIS_R[0], -AXIS_R[1]]; // "nw"
 }
 
+/** Potted terracotta planter with dark soil and small Mediterranean shrub. */
+function buildTerracottaPlanter(seed: number): THREE.Group {
+  const g = new THREE.Group();
+  const clay = new THREE.MeshStandardMaterial({ color: "#b55d3c", roughness: 0.85 });
+  const soil = new THREE.MeshStandardMaterial({ color: "#4a3828", roughness: 1 });
+  const potH = 0.42;
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.16, potH, 12), clay);
+  pot.position.y = potH / 2;
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.25, 0.055, 12), clay);
+  rim.position.y = potH - 0.025;
+  const topSoil = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.02, 12), soil);
+  topSoil.position.y = potH - 0.03;
+  for (const m of [pot, rim, topSoil]) {
+    m.castShadow = true;
+    m.receiveShadow = true;
+    m.userData.noDrape = true;
+    g.add(m);
+  }
+  const shrub = looseShrub({
+    width: 0.48,
+    depth: 0.48,
+    height: 0.45 + ((seed * 17) % 5) * 0.04,
+    seed,
+    leaf: "small",
+    leafSize: [0.055, 0.035],
+    greens: ["#3d5e2f", "#4c7039", "#5c8044"],
+    stems: 4,
+    flowers: seed % 2 === 0 ? { count: 10, colour: "#d64572" } : undefined,
+  });
+  shrub.position.y = potH - 0.04;
+  shrub.traverse((o) => { o.userData.noDrape = true; });
+  g.add(shrub);
+  return g;
+}
+
+/** Compact white/wrought-iron patio bistro table with two chairs. */
+function buildPatioTableSet(): THREE.Group {
+  const g = new THREE.Group();
+  const frame = new THREE.MeshStandardMaterial({ color: "#e8e4da", roughness: 0.65, metalness: 0.15 });
+  const topMat = new THREE.MeshStandardMaterial({ color: "#f3efe6", roughness: 0.75 });
+  const cushion = new THREE.MeshStandardMaterial({ color: "#c97a57", roughness: 0.92 });
+
+  const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.04, 16), topMat);
+  tableTop.position.y = 0.72;
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.7, 10), frame);
+  post.position.y = 0.35;
+  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.035, 12), frame);
+  foot.position.y = 0.018;
+  g.add(tableTop, post, foot);
+
+  for (const sgn of [-1, 1]) {
+    const chair = new THREE.Group();
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.045, 0.42), cushion);
+    seat.position.y = 0.44;
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.44, 0.04), frame);
+    back.position.set(0, 0.66, -0.19);
+    chair.add(seat, back);
+    for (const lx of [-0.18, 0.18]) {
+      for (const lz of [-0.18, 0.18]) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.44, 6), frame);
+        leg.position.set(lx, 0.22, lz);
+        chair.add(leg);
+      }
+    }
+    chair.position.set(0, 0, sgn * 0.74);
+    chair.rotation.y = sgn > 0 ? Math.PI : 0;
+    g.add(chair);
+  }
+
+  g.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (m.isMesh) {
+      m.castShadow = true;
+      m.receiveShadow = true;
+      m.userData.noDrape = true;
+    }
+  });
+  return g;
+}
+
 /** Show-details pass for Calle Eva west & Pintor Dalí corner. */
 export function addEvaWestFrontageDetails(scene: THREE.Scene): void {
   if (scene.userData.layoutOnly) return;
@@ -394,9 +792,8 @@ export function addEvaWestFrontageDetails(scene: THREE.Scene): void {
   root.name = data.id + "-details";
   root.userData.noDrape = true;
 
-  // 1. Short green & yellow-topped bollard at the east corner of eva-west-lawn-island (IMG_2551, IMG_2553).
-  {
-    const b = data.bollard;
+  // 1. Short green & yellow-topped bollards at both corners of eva-west-lawn-island (IMG_2551, IMG_2553, IMG_2705).
+  for (const b of data.bollards) {
     const p = axis.at(b.s, b.c);
     if (clear(p, b.radius + 0.04)) {
       const bollard = buildGreenYellowBollard(b.height, b.radius);
@@ -455,7 +852,7 @@ export function addEvaWestFrontageDetails(scene: THREE.Scene): void {
     root.add(tree);
   }
 
-  // 6. Bougainvillea, white jasmine and blue plumbago climbers (IMG_2549, IMG_2551, IMG_2553, IMG_2555).
+  // 6. Bougainvillea, white jasmine and blue plumbago climbers (IMG_2549, IMG_2551, IMG_2553, IMG_2555, IMG_2704).
   for (const cl of data.climbers) {
     const a = axis.at(cl.from[0], cl.from[1]);
     const b = axis.at(cl.to[0], cl.to[1]);
@@ -504,6 +901,60 @@ export function addEvaWestFrontageDetails(scene: THREE.Scene): void {
       child.name = lq.id;
       child.userData.noDrape = true;
       root.add(child);
+    }
+  }
+
+  // 8. Potted terracotta planters and compact bistro sets inside the three SE front patios.
+  for (const pt of data.patios) {
+    if (pt.table) {
+      const tp = axis.at(pt.table[0], pt.table[1]);
+      if (clear(tp, 0.95)) {
+        const set = buildPatioTableSet();
+        set.name = `${pt.id}-bistro`;
+        set.position.set(tp[0], siteY(...tp) + data.datumOffset, tp[1]);
+        set.rotation.y = laneYaw + (seed % 3) * 0.25;
+        root.add(set);
+      }
+    }
+    pt.planters.forEach((pl, idx) => {
+      const pp = axis.at(pl[0], pl[1]);
+      if (!clear(pp, 0.3)) return;
+      const pot = buildTerracottaPlanter(seed++);
+      pot.name = `${pt.id}-planter-${idx}`;
+      pot.position.set(pp[0], siteY(...pp) + data.datumOffset, pp[1]);
+      root.add(pot);
+    });
+  }
+
+  // 9. Low Mediterranean greenery in the narrow white-kerbed corner planted border (IMG_2703, IMG_2704).
+  {
+    const cf = data.cornerFootpath;
+    const pb = cf.plantedBorder;
+    const count = 6;
+    for (let i = 0; i < count; i++) {
+      const t = pb.tStart + 0.08 + ((pb.taperFrom - pb.tStart - 0.1) * i) / (count - 1);
+      const [ws, wc] = cubic2(cf.westEdge, t);
+      const [es, ec] = cubic2(cf.eastEdge, t);
+      const w = Math.hypot(es - ws, ec - wc) || 1;
+      const ux = (es - ws) / w, uc = (ec - wc) / w;
+      const p = kerbToWorld(es + ux * (cf.kerbWidth + pb.width * 0.5), ec + uc * (cf.kerbWidth + pb.width * 0.5));
+      if (!clear(p, 0.24)) { seed++; continue; }
+      const yOff = cf.startOffset + (cf.endOffset - cf.startOffset) * t + 0.02;
+      const shrub = looseShrub({
+        width: 0.42,
+        depth: 0.36,
+        height: 0.36 + ((seed * 13) % 5) * 0.05,
+        seed: seed++,
+        leaf: "small",
+        leafSize: [0.05, 0.032],
+        greens: ["#3b5a2c", "#4b6d37", "#5a7c42"],
+        stems: 4,
+        flowers: i % 2 === 0 ? { count: 9, colour: i === 2 ? "#c82d7a" : "#e5d56a" } : undefined,
+      });
+      shrub.name = `${pb.id}-shrub-${i}`;
+      shrub.position.set(p[0], siteY(...p) + yOff, p[1]);
+      shrub.traverse((o) => { o.userData.noDrape = true; });
+      root.add(shrub);
     }
   }
 

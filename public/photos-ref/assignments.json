@@ -7,7 +7,7 @@
   "suggested": 369,
   "photos": 646,
   "features": 614,
-  "photosCitedByModel": 291,
+  "photosCitedByModel": 293,
   "modelFeaturesWithPhotoCitations": 333
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
@@ -16485,7 +16485,9 @@
      "angleOffset": 11.6
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "eva_west_frontages.json:eva-west-frontages"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -153.0,
@@ -16534,7 +16536,9 @@
      "angleOffset": 28.2
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "eva_west_frontages.json:eva-west-frontages"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -163.7,
@@ -16595,7 +16599,8 @@
     }
    ],
    "citedBy": [
-    "eva_lane.json:eva-lane-west"
+    "eva_lane.json:eva-lane-west",
+    "eva_west_frontages.json:eva-west-frontages"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {

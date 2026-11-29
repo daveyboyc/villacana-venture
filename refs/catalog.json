@@ -16414,7 +16414,9 @@
    "altitude": 9.4,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_west_frontages.json:eva-west-frontages"
+  ],
   "looksAt": [
    -155.6,
    141.5
@@ -16452,7 +16454,9 @@
    "altitude": 9.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_west_frontages.json:eva-west-frontages"
+  ],
   "looksAt": [
    -166.1,
    126.8
@@ -16493,7 +16497,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "eva_lane.json:eva-lane-west"
+   "eva_lane.json:eva-lane-west",
+   "eva_west_frontages.json:eva-west-frontages"
   ],
   "looksAt": [
    -168.2,
