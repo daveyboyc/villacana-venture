@@ -5,6 +5,7 @@ import gregorioRestaurant from "../data/gregorio_restaurant.json";
 import { asset } from "./asset";
 import { closestOnSegment, pointInRing } from "./geom";
 import { loiraNorthExcludedRings, loiraNorthRoadPolylines } from "./loira-north-outlines";
+import { lisaShopNeExcludedRings, lisaShopNeRoadPolylines } from "./lisa-shop-ne-outlines";
 import { addSprites, type SpriteKind, type SpritePlacement } from "./sprites";
 import type { Vec2 } from "./types";
 
@@ -28,9 +29,9 @@ export function inResortBlock(x: number, z: number): boolean {
 }
 
 /**
- * Aerial backdrop fill was placed before Gregorio's driveway and the Calle Loira north outlines
- * existed, and several trunks landed on roads, arenas, pools and buildings. Skip any backdrop
- * trunk on (or within a short clearance of) those modelled rings or road strips.
+ * Aerial backdrop fill was placed before Gregorio's driveway and the northern perimeter outlines
+ * existed, and several trunks landed on roads, arenas, courts, pools and buildings. Skip any
+ * backdrop trunk on (or within a short clearance of) those modelled rings or road strips.
  */
 const PAVING_CLEARANCE = 0.8;
 const gregorioPavedRings: Vec2[][] = [
@@ -38,10 +39,12 @@ const gregorioPavedRings: Vec2[][] = [
   gregorioRestaurant.mainBuilding.ring as Vec2[],
   gregorioRestaurant.terrace.ring as Vec2[],
   ...loiraNorthExcludedRings(),
+  ...lisaShopNeExcludedRings(),
 ];
 const excludedRoads: { points: Vec2[]; half: number }[] = [
   { points: gregorioSurroundings.calleDeLaLuz.points as Vec2[], half: gregorioSurroundings.calleDeLaLuz.width / 2 },
   ...loiraNorthRoadPolylines().map((r) => ({ points: r.points, half: r.width / 2 })),
+  ...lisaShopNeRoadPolylines().map((r) => ({ points: r.points, half: r.width / 2 })),
 ];
 
 function distToRing(x: number, z: number, ring: Vec2[]): number {

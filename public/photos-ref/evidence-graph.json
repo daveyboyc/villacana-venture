@@ -6,7 +6,7 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 613,
+  "features": 614,
   "photosCitedByModel": 291,
   "modelFeaturesWithPhotoCitations": 333
  },
@@ -3710,6 +3710,13 @@
    "name": "Calle Loira north outlines (west of Gregorio Restaurante: Camper Park, Marbella Horses, BV House, Calle Nilo & Calle Támesis)",
    "kind": "reference feature",
    "source": "Inferred Stage-2 layout outlines from Spanish Catastro building/parcel footprints, OpenStreetMap road/equestrian-pitch geometry, registered Esri aerial (south of z = -98.4) and Google Maps satellite screenshot (Imagery © Google, 2026). Elevations follow data/terrain.json (PNOA-LiDAR 2020-21 MDT, clamped beyond x = -270 and z = -160). Building heights, arena fences, pitch dividers, inferred kiosks/shelters and unphotographed garden divisions are schematic layout outlines (~1-3 m); the northern cutoff intentionally stops at the Camper Park turnaround and BV House north turnout paddock (the dirt paddock and C. Revuelta junction further north remain out of scope). No ground-level photos or solved cameras cover this area.",
+   "evidence": []
+  },
+  {
+   "id": "lisa_shop_ne_outlines.json:lisa-shop-ne-outlines",
+   "name": "Lisa Shop, Macdonald Villacana Resort & Calle Fragata north-east outlines",
+   "kind": "reference feature",
+   "source": "Inferred Stage-2 layout outlines from Spanish Catastro building/pool footprints (including interior courtyards), OpenStreetMap road/tennis-court/garden geometry, registered Esri aerial (south of z = -98.4) and Apple Maps 3D overview from north. Elevations follow data/terrain.json (PNOA-LiDAR 2020-21 MDT, clamped north of z = -160). Building heights (3.0 m per Catastro floor), tennis fence, walkways and east/north cutoff boundaries (Albayalde east column and northern end of Macdonald Block 3) are schematic layout outlines pending ground-level photos; no solved camera covers this area.",
    "evidence": []
   },
   {
