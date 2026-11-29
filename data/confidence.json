@@ -251,6 +251,10 @@
       "level": "inferred",
       "why": "Stage-2 layout outlines west of Gregorio Restaurante running along Calle Loira and north to the Camper Park turnaround and BV House. Building and parcel outlines come from Spanish Catastro (6267301UF1366N Gregorio Beach Camper Park, 6167905UF1366N Marbella Horses stables, 6167904UF1366N BV House + pool, 6166305UF1366N west corner villa + pool); roads (Calle Nilo, Calle Támesis, Calle de la Luz north) and equestrian sand rings come from OpenStreetMap (data/villacana.osm.gz ways 46692128, 46692115, 188318996, 625813538-625813540); parcel joins checked against registered Esri World Imagery (public/map/ground.jpg) and owner Google Maps satellite screenshot (Imagery © Google, 2026). Heights, fences, pitch dividers and unphotographed yard boundaries are schematic layout outlines pending ground-level photos; no solved camera covers this area."
     },
+    "lisa_shop_ne_outlines.json:lisa-shop-ne-outlines": {
+      "level": "inferred",
+      "why": "Stage-2 layout outlines for the north-east corner opposite Gregorio Restaurante around Lisa Shop / Macdonald Villacana Reception (Catastro 6268806UF1366N), the red tennis court (OSM 47117799), Macdonald Villacana Resort grounds, walkways, pools and Blocks 1-3 (Catastro 6268802-6268805UF1366N), Calle Fragata, Calle Mesana, Calle Trinquete and the hotel east access road (OSM 460015204, 46692137, 46692138, 47117797), the tall hotel north garden, Playa del Sol north bungalows (Catastro 6367901, 6466301-06, 6466351-56) and west Albayalde courtyards and pools (Catastro 6368301UF1366N). Checked against Esri World Imagery (public/map/ground.jpg) and Apple Maps 3D overview from north (reference/apple-maps/01-3d-overview-from-north.png). Building heights, tennis fence and parcel edges are schematic outlines pending ground-level photos; no solved camera covers this area."
+    },
     "ground_plan_north_lanes.json:juan-gris-paving": {
       "level": "estimated",
       "why": "Four terracotta courses are visible inside the wall. The west extension follows the aerial path band to Dalí and reuses the adjacent lane finish."

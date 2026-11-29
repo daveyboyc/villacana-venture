@@ -4263,6 +4263,32 @@
      "features": [],
      "tasks": [],
      "state": "open"
+    },
+    {
+     "id": "photo-lisa-shop-bolivia-corner",
+     "area": "north-lanes",
+     "kind": "photo",
+     "ask": "From Calle Bolivia across from the Villacana north entrance, photograph the Lisa Shop / Macdonald Villacana Reception building front, roof, signs, curved kerb planter and the Calle de la Luz / Calle Fragata corner.",
+     "why": "Stage-2 layout outlines in data/lisa_shop_ne_outlines.json are inferred from Catastro, OSM and aerial/3D overviews with no ground-level photos yet.",
+     "photoRequest": "lisa-shop-bolivia-corner",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-macdonald-fragata-tennis-pool",
+     "area": "north-lanes",
+     "kind": "photo",
+     "ask": "From the Calle Fragata bend east of Lisa Shop, photograph the red tennis court fence and boundary wall, the tall hotel north garden opposite, and look north up Calle Fragata toward Macdonald Resort and Albayalde.",
+     "why": "Stage-2 layout outlines east of Calle de la Luz in data/lisa_shop_ne_outlines.json are inferred pending ground-level viewpoints.",
+     "photoRequest": "macdonald-fragata-tennis-pool",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
     }
    ],
    "cameras": [
@@ -8859,6 +8885,32 @@
      "ask": "From Calle Loira west of Gregorio's retaining wall, photograph the south palm verge, Camper Park boundary fence/gate, and the open meadow across Calle Nilo toward Calle Támesis.",
      "why": "Stage-2 layout outlines west of Gregorio Restaurante in data/loira_north_outlines.json are inferred from Catastro, OSM and satellite imagery pending ground-level viewpoints.",
      "photoRequest": "loira-north-camper-park-loira",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-lisa-shop-bolivia-corner",
+     "area": "north-lanes",
+     "kind": "photo",
+     "ask": "From Calle Bolivia across from the Villacana north entrance, photograph the Lisa Shop / Macdonald Villacana Reception building front, roof, signs, curved kerb planter and the Calle de la Luz / Calle Fragata corner.",
+     "why": "Stage-2 layout outlines in data/lisa_shop_ne_outlines.json are inferred from Catastro, OSM and aerial/3D overviews with no ground-level photos yet.",
+     "photoRequest": "lisa-shop-bolivia-corner",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-macdonald-fragata-tennis-pool",
+     "area": "north-lanes",
+     "kind": "photo",
+     "ask": "From the Calle Fragata bend east of Lisa Shop, photograph the red tennis court fence and boundary wall, the tall hotel north garden opposite, and look north up Calle Fragata toward Macdonald Resort and Albayalde.",
+     "why": "Stage-2 layout outlines east of Calle de la Luz in data/lisa_shop_ne_outlines.json are inferred pending ground-level viewpoints.",
+     "photoRequest": "macdonald-fragata-tennis-pool",
      "status": "open",
      "sources": [],
      "features": [],

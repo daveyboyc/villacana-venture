@@ -21,6 +21,7 @@ import {elenaEastPatioWalls,elenaEastPergola,elenaEastPergolaPosts,inElenaEastPa
 import { juanGrisPergolas } from "./juan-gris-pergolas";
 import { loiraWall } from "./loira-boundary";
 import loiraNorthOutlinesData from "../data/loira_north_outlines.json";
+import lisaShopNeOutlinesData from "../data/lisa_shop_ne_outlines.json";
 import gregorioRestaurant from "../data/gregorio_restaurant.json";
 import gregorioSurroundings from "../data/gregorio_surroundings.json";
 import {laneWalls,laneWallDoorSpans} from "./lane-walls";
@@ -621,11 +622,137 @@ async function boot(): Promise<void> {
     );
   }
   world.append(loiraNorth);
+  // Outlines in the north-east corner around Lisa Shop, Macdonald Villacana Resort & Calle Fragata (data/lisa_shop_ne_outlines.json).
+  const lisaNe = el("g", { id: "lisa-shop-ne-outlines" });
+  const neTitled = (node: SVGElement, text: string) => {
+    const title = el("title", {});
+    title.textContent = text;
+    node.append(title);
+    lisaNe.append(node);
+  };
+  for (const zone of lisaShopNeOutlinesData.zones) {
+    neTitled(
+      el("path", {
+        d: path(zone.ring as Vec2[]),
+        fill: zone.color,
+        "fill-opacity": 0.78,
+        stroke: "none",
+        "data-lisa-ne-id": zone.id,
+      }),
+      `${zone.name} · inferred layout outline · ${lisaShopNeOutlinesData.trust}`,
+    );
+  }
+  for (const sz of lisaShopNeOutlinesData.subzones) {
+    neTitled(
+      el("path", {
+        d: path(sz.ring as Vec2[]),
+        fill: sz.color,
+        "fill-opacity": 0.85,
+        stroke: "none",
+        "data-lisa-ne-id": sz.id,
+      }),
+      `${sz.name} · inferred layout outline`,
+    );
+  }
+  for (const line of lisaShopNeOutlinesData.outlineLines) {
+    lisaNe.append(
+      el("path", {
+        d: "M" + (line.points as Vec2[]).map((p) => p.join(" ")).join("L"),
+        fill: "none",
+        stroke: line.color,
+        "stroke-width": 0.65,
+        "stroke-dasharray": "1.6 0.8",
+        "data-lisa-ne-id": line.id,
+      }),
+    );
+  }
+  for (const walk of lisaShopNeOutlinesData.walkways) {
+    lisaNe.append(
+      el("path", {
+        d: "M" + (walk.points as Vec2[]).map((p) => p.join(" ")).join("L"),
+        fill: "none",
+        stroke: "#d4cbb9",
+        "stroke-width": walk.width,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "data-lisa-ne-id": walk.id,
+      }),
+    );
+  }
+  {
+    const tc = lisaShopNeOutlinesData.tennisCourt;
+    neTitled(
+      el("path", {
+        d: path(tc.ring as Vec2[]),
+        fill: tc.color,
+        "fill-opacity": 0.94,
+        stroke: "#354b3c",
+        "stroke-width": 0.45,
+        "data-lisa-ne-id": tc.id,
+      }),
+      `${tc.name} · OSM tennis pitch · ${lisaShopNeOutlinesData.trust}`,
+    );
+    for (const seg of tc.lines) {
+      lisaNe.append(
+        el("path", {
+          d: "M" + (seg as Vec2[]).map((p) => p.join(" ")).join("L"),
+          fill: "none",
+          stroke: "#f6f4ee",
+          "stroke-width": 0.14,
+        }),
+      );
+    }
+  }
+  for (const road of lisaShopNeOutlinesData.roads) {
+    const pts = road.points as Vec2[];
+    neTitled(
+      el("path", {
+        d: "M" + pts.map((p) => p.join(" ")).join("L"),
+        fill: "none",
+        stroke: road.color,
+        "stroke-width": road.width,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "data-lisa-ne-id": road.id,
+      }),
+      `${road.name} · ${lisaShopNeOutlinesData.trust}`,
+    );
+  }
+  for (const pool of lisaShopNeOutlinesData.pools) {
+    neTitled(
+      el("path", {
+        d: path(pool.ring as Vec2[]),
+        fill: "#4ec0d4",
+        stroke: "#e8e3d6",
+        "stroke-width": 0.45,
+        "data-lisa-ne-id": pool.id,
+      }),
+      `${pool.name} (${pool.parcelId}) · Catastro pool outline`,
+    );
+  }
+  for (const b of lisaShopNeOutlinesData.buildings as { id: string; name: string; parcelId: string; roofColor: string; ring: number[][]; holes?: number[][][] }[]) {
+    neTitled(
+      el("path", {
+        d: path(b.ring as Vec2[], (b.holes ?? []) as Vec2[][]),
+        "fill-rule": "evenodd",
+        fill: b.roofColor,
+        "fill-opacity": 0.9,
+        stroke: "#4a453e",
+        "stroke-width": 0.35,
+        "data-lisa-ne-id": b.id,
+      }),
+      `${b.name} (${b.parcelId}) · inferred layout outline`,
+    );
+  }
+  world.append(lisaNe);
   world.append(streets);
   for (const roadLabel of [
     { name: "Calle Nilo", at: [-236.0, -92.0] as Vec2, angle: -90 },
     { name: "Calle Támesis", at: [-274.0, -66.0] as Vec2, angle: -90 },
     { name: "Calle de la Luz", at: [-156.0, -158.0] as Vec2, angle: -90 },
+    { name: "Calle Fragata", at: [-108.0, -188.0] as Vec2, angle: -90 },
+    { name: "Calle Mesana", at: [-66.0, -177.0] as Vec2, angle: 0 },
+    { name: "Calle Trinquete", at: [-100.0, -240.0] as Vec2, angle: 0 },
   ]) {
     const t = label(roadLabel.name, roadLabel.at[0], roadLabel.at[1], roadLabel.angle, "#233f4b");
     t.setAttribute("font-size", "2.4");
@@ -634,6 +761,7 @@ async function boot(): Promise<void> {
   }
   for (const placeLabel of [
     ...loiraNorthOutlinesData.labels,
+    ...lisaShopNeOutlinesData.labels,
     { id: "label-gregorio", text: "Gregorio Restaurante", at: [-141.0, -90.0] },
   ]) {
     const t = label(placeLabel.text, placeLabel.at[0], placeLabel.at[1], 0, "#3f463d");

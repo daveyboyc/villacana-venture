@@ -247,6 +247,8 @@ def features(s):
     add('gregorio_surroundings.json:'+gregorio_surr['id'],gregorio_surr['name'],'reference feature',gregorio_surr['trust'],evidence=[],ring=gregorio_surr['drivewayForecourt']['ring'])
     loira_north=json.loads((ROOT/'data/loira_north_outlines.json').read_text())
     add('loira_north_outlines.json:'+loira_north['id'],loira_north['name'],'reference feature',loira_north['trust'],evidence=[],ring=loira_north['coverageRing'])
+    lisa_ne=json.loads((ROOT/'data/lisa_shop_ne_outlines.json').read_text())
+    add('lisa_shop_ne_outlines.json:'+lisa_ne['id'],lisa_ne['name'],'reference feature',lisa_ne['trust'],evidence=[],ring=lisa_ne['coverageRing'])
     juan_gris=json.loads((ROOT/'data/juan_gris_pergolas.json').read_text())
     for pergola in juan_gris['pergolas']:
         a,b=pergola['wall']

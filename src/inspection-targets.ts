@@ -1,5 +1,6 @@
 import loira from "../data/loira_boundary.json";
 import loiraNorthOutlines from "../data/loira_north_outlines.json";
+import lisaShopNeOutlines from "../data/lisa_shop_ne_outlines.json";
 import type { Skeleton, Vec2 } from './types';
 
 export type InspectionTarget = { id: string; name: string; group: string; points: Vec2[] };
@@ -55,6 +56,21 @@ export function inspectionTargets(skeleton: Skeleton): InspectionTarget[] {
       name: 'Gregorio Beach Camper Park',
       group: 'Lanes & roads',
       points: camperZone.ring as Vec2[],
+    });
+  }
+  targets.push({
+    id: 'lisa-shop-ne-outlines',
+    name: 'Lisa Shop & Macdonald Resort (NE outlines)',
+    group: 'Lanes & roads',
+    points: lisaShopNeOutlines.zones.flatMap((z) => z.ring as Vec2[]),
+  });
+  const lisaBuildings = lisaShopNeOutlines.buildings.filter((b) => b.datumGroup === 'lisa-shop');
+  if (lisaBuildings.length) {
+    targets.push({
+      id: 'lisa-shop',
+      name: 'Lisa Shop / Macdonald Reception & tennis court',
+      group: 'Lanes & roads',
+      points: [...lisaBuildings.flatMap((b) => b.ring as Vec2[]), ...(lisaShopNeOutlines.tennisCourt.ring as Vec2[])],
     });
   }
   // The full Calle Jorge line is too long for the fittings to read. This frames the photographed east end.
