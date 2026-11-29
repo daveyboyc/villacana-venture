@@ -20,7 +20,7 @@ import {cervantesNorthPartitions,inCervantesNorthPatios} from "./cervantes-north
 import {elenaEastPatioWalls,elenaEastPergola,elenaEastPergolaPosts,inElenaEastPatios} from "./elena-east-patios";
 import { juanGrisPergolas } from "./juan-gris-pergolas";
 import { loiraWall } from "./loira-boundary";
-import { loiraNorthOutlinesData } from "./loira-north-outlines";
+import loiraNorthOutlinesData from "../data/loira_north_outlines.json";
 import gregorioRestaurant from "../data/gregorio_restaurant.json";
 import gregorioSurroundings from "../data/gregorio_surroundings.json";
 import {laneWalls,laneWallDoorSpans} from "./lane-walls";
@@ -488,8 +488,8 @@ async function boot(): Promise<void> {
     const title=el("title",{});title.textContent=`${ramp.name}: ${ramp.trust}`;node.append(title);streets.append(node);
     names.append(label("Ramp",(a[0]+b[0])/2,(a[1]+b[1])/2-4,0,"#985339"));
   }
-  world.append(streets);
   // Outlines north of Calle Loira and west of Gregorio Restaurante (data/loira_north_outlines.json), plus Gregorio's.
+  // Appended before `streets` so Calle Loira's asphalt always draws cleanly on top of northern parcel edges.
   const loiraNorth = el("g", { id: "loira-north-outlines" });
   const lnTitled = (node: SVGElement, text: string) => {
     const title = el("title", {});
@@ -503,12 +503,22 @@ async function boot(): Promise<void> {
         d: path(zone.ring as Vec2[]),
         fill: zone.color,
         "fill-opacity": 0.78,
-        stroke: zone.edgeColor,
-        "stroke-width": 0.55,
-        "stroke-dasharray": "1.6 0.8",
+        stroke: "none",
         "data-loira-north-id": zone.id,
       }),
       `${zone.name} · inferred layout outline · ${loiraNorthOutlinesData.trust}`,
+    );
+  }
+  for (const line of loiraNorthOutlinesData.outlineLines) {
+    loiraNorth.append(
+      el("path", {
+        d: "M" + (line.points as Vec2[]).map((p) => p.join(" ")).join("L"),
+        fill: "none",
+        stroke: line.color,
+        "stroke-width": 0.65,
+        "stroke-dasharray": "1.6 0.8",
+        "data-loira-north-id": line.id,
+      }),
     );
   }
   for (const seg of loiraNorthOutlinesData.pitchLines) {
@@ -550,8 +560,24 @@ async function boot(): Promise<void> {
     );
   }
   lnTitled(
+    el("path", {
+      d: "M" + (gregorioSurroundings.calleDeLaLuz.points as Vec2[]).map((p) => p.join(" ")).join("L"),
+      fill: "none",
+      stroke: "#7f8384",
+      "stroke-width": gregorioSurroundings.calleDeLaLuz.width,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "data-gregorio-id": gregorioSurroundings.calleDeLaLuz.id,
+    }),
+    `${gregorioSurroundings.name} · Calle de la Luz`,
+  );
+  lnTitled(
     el("path", { d: path(gregorioSurroundings.swRaisedLawn.ring as Vec2[]), fill: "#6d834f", "fill-opacity": 0.85, stroke: "#c4b08e", "stroke-width": 0.4, "data-gregorio-id": gregorioSurroundings.swRaisedLawn.id }),
     `${gregorioSurroundings.name}`,
+  );
+  lnTitled(
+    el("path", { d: path(gregorioSurroundings.neLawnIsland.ring as Vec2[]), fill: "#6d834f", "fill-opacity": 0.85, stroke: "#c4b08e", "stroke-width": 0.35, "data-gregorio-id": gregorioSurroundings.neLawnIsland.id }),
+    `${gregorioSurroundings.name} · NE lawn island`,
   );
   lnTitled(
     el("path", { d: path(gregorioSurroundings.drivewayForecourt.ring as Vec2[]), fill: "#b4b2ad", "fill-opacity": 0.9, stroke: "#8a8883", "stroke-width": 0.35, "data-gregorio-id": gregorioSurroundings.drivewayForecourt.id }),
@@ -595,6 +621,7 @@ async function boot(): Promise<void> {
     );
   }
   world.append(loiraNorth);
+  world.append(streets);
   for (const roadLabel of [
     { name: "Calle Nilo", at: [-236.0, -92.0] as Vec2, angle: -90 },
     { name: "Calle Támesis", at: [-274.0, -66.0] as Vec2, angle: -90 },

@@ -3709,7 +3709,7 @@
    "id": "loira_north_outlines.json:loira-north-outlines",
    "name": "Calle Loira north outlines (west of Gregorio Restaurante: Camper Park, Marbella Horses, BV House, Calle Nilo & Calle Támesis)",
    "kind": "reference feature",
-   "source": "Inferred layout outlines from Spanish Catastro building/parcel footprints, OpenStreetMap road/equestrian-pitch geometry, registered Esri aerial (south of z = -98.4) and Google Maps satellite screenshot (Imagery © Google, 2026). Elevations follow data/terrain.json (PNOA-LiDAR 2020-21 MDT, clamped beyond x = -270 and z = -160). Building heights, fence heights, northern Camper Park turnaround, pitch dividers and unphotographed garden divisions are schematic layout outlines (~1-3 m); no ground-level photos or solved cameras cover this area.",
+   "source": "Inferred Stage-2 layout outlines from Spanish Catastro building/parcel footprints, OpenStreetMap road/equestrian-pitch geometry, registered Esri aerial (south of z = -98.4) and Google Maps satellite screenshot (Imagery © Google, 2026). Elevations follow data/terrain.json (PNOA-LiDAR 2020-21 MDT, clamped beyond x = -270 and z = -160). Building heights, arena fences, pitch dividers, inferred kiosks/shelters and unphotographed garden divisions are schematic layout outlines (~1-3 m); the northern cutoff intentionally stops at the Camper Park turnaround and BV House north turnout paddock (the dirt paddock and C. Revuelta junction further north remain out of scope). No ground-level photos or solved cameras cover this area.",
    "evidence": []
   },
   {

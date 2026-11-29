@@ -15,12 +15,14 @@ import type { Vec2 } from "./types";
 export const loiraNorthOutlinesData = data;
 
 const ZONE_LIFT = 0.22;
-const SUBZONE_LIFT = 0.235;
-const PITCH_LINE_LIFT = 0.245;
+const SUBZONE_LIFT = 0.232;
+const OUTLINE_LIFT = 0.242;
+const PITCH_LINE_LIFT = 0.246;
 const ARENA_LIFT = 0.255;
-const ROAD_EDGE_LIFT = 0.262;
+const ROAD_EDGE_LIFT = 0.263;
 const ROAD_LIFT = 0.27;
-const BUILDING_FOUNDATION = 1.6;
+const BUILDING_FOUNDATION = 2.0;
+const POOL_SKIRT_DEPTH = 0.9;
 
 /** Collision rings for the Catastro/aerial building outlines north of Calle Loira. */
 export function loiraNorthOutlinesRings(): Vec2[][] {
@@ -45,10 +47,13 @@ function shapeOf(ring: Vec2[]): THREE.Shape {
   return new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
 }
 
-/** Flat horizontal polygon mesh with world-metre UVs, refined cleanly over `heightAt(x, z)`. */
+/**
+ * Flat horizontal polygon mesh with world-metre UVs, refined using `siteY` directly so `terrain.ts`
+ * clips every surface along the exact 2 m survey grid diagonals, then shifted cleanly by `lift`.
+ */
 function drapedSurface(
   ring: Vec2[],
-  heightAt: (x: number, z: number) => number,
+  lift: number,
   material: THREE.Material,
   name: string,
 ): THREE.Mesh {
@@ -61,9 +66,10 @@ function drapedSurface(
     uvs[i * 2 + 1] = pos.getZ(i);
   }
   raw.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
-  const geo = refine(raw, heightAt, new THREE.Matrix4());
+  const geo = refine(raw, siteY, new THREE.Matrix4());
   if (geo !== raw) raw.dispose();
   const mesh = new THREE.Mesh(geo, material);
+  mesh.position.y = lift;
   mesh.name = name;
   mesh.receiveShadow = true;
   mesh.userData.noDrape = true;
@@ -90,48 +96,7 @@ function ribbon(points: Vec2[], width: number): Vec2[] {
   return [...left, ...right.reverse()];
 }
 
-/** Low boundary curb/outline strip along a closed ring, following `siteY`. */
-function addBoundaryCurb(
-  parent: THREE.Object3D,
-  ring: Vec2[],
-  baseLift: number,
-  height: number,
-  thickness: number,
-  material: THREE.Material,
-  name: string,
-): void {
-  const n = ring.length;
-  for (let i = 0; i < n; i++) {
-    const a = ring[i];
-    const b = ring[(i + 1) % n];
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    if (len < 0.08) continue;
-    const dx = (b[0] - a[0]) / len;
-    const dz = (b[1] - a[1]) / len;
-    const y0 = siteY(a[0], a[1]) + baseLift;
-    const y1 = siteY(b[0], b[1]) + baseLift;
-    const shape = new THREE.Shape();
-    shape.moveTo(-thickness / 2, y0 - 0.35);
-    shape.lineTo(len + thickness / 2, y1 - 0.35);
-    shape.lineTo(len + thickness / 2, y1 + height);
-    shape.lineTo(-thickness / 2, y0 + height);
-    shape.closePath();
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false });
-    const coords = geo.getAttribute("position");
-    for (let k = 0; k < coords.count; k++) {
-      const along = coords.getX(k);
-      const across = coords.getZ(k) - thickness / 2;
-      coords.setXYZ(k, a[0] + dx * along - dz * across, coords.getY(k), a[1] + dz * along + dx * across);
-    }
-    geo.computeVertexNormals();
-    const mesh = new THREE.Mesh(geo, material);
-    mesh.name = name;
-    mesh.castShadow = mesh.receiveShadow = true;
-    parent.add(mesh);
-  }
-}
-
-/** Post-and-rail equestrian fence around a sand paddock, riding arena or round lunge ring. */
+/** Post-and-rail equestrian fence built post-to-post (~3 m spans) so rails hug the hillside slope. */
 function addArenaFence(
   parent: THREE.Object3D,
   ring: Vec2[],
@@ -143,53 +108,57 @@ function addArenaFence(
   const postW = 0.11;
   const railH = 0.08;
   const railT = 0.06;
-  const postGeo = new THREE.BoxGeometry(postW, fenceHeight + 0.25, postW);
+  const postGeo = new THREE.BoxGeometry(postW, fenceHeight + 0.28, postW);
   const railLevels = [fenceHeight * 0.48, fenceHeight * 0.92];
 
   for (let i = 0; i < n; i++) {
     const a = ring[i];
     const b = ring[(i + 1) % n];
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    if (len < 0.08) continue;
-    const dx = (b[0] - a[0]) / len;
-    const dz = (b[1] - a[1]) / len;
+    const edgeLen = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (edgeLen < 0.08) continue;
+    const dx = (b[0] - a[0]) / edgeLen;
+    const dz = (b[1] - a[1]) / edgeLen;
 
-    // Fence posts spaced roughly every 3 m along each edge (skip final endpoint: placed by next edge).
-    const steps = Math.max(1, Math.round(len / 3.0));
+    const steps = Math.max(1, Math.round(edgeLen / 3.0));
+    const spanLen = edgeLen / steps;
     for (let s = 0; s < steps; s++) {
-      const t = s / steps;
-      const px = a[0] + (b[0] - a[0]) * t;
-      const pz = a[1] + (b[1] - a[1]) * t;
-      const py = siteY(px, pz) + ARENA_LIFT;
+      const t0 = s / steps;
+      const t1 = (s + 1) / steps;
+      const p0x = a[0] + (b[0] - a[0]) * t0;
+      const p0z = a[1] + (b[1] - a[1]) * t0;
+      const p1x = a[0] + (b[0] - a[0]) * t1;
+      const p1z = a[1] + (b[1] - a[1]) * t1;
+      const y0 = siteY(p0x, p0z) + ARENA_LIFT;
+      const y1 = siteY(p1x, p1z) + ARENA_LIFT;
+
+      // Fence post at start of this span (end post placed by next span/edge).
       const post = new THREE.Mesh(postGeo, material);
-      post.position.set(px, py + (fenceHeight - 0.25) / 2, pz);
+      post.position.set(p0x, y0 + (fenceHeight - 0.28) / 2, p0z);
       post.castShadow = post.receiveShadow = true;
       post.name = `${name}-post`;
       parent.add(post);
-    }
 
-    // Two sloped horizontal rails connecting consecutive vertices.
-    const y0 = siteY(a[0], a[1]) + ARENA_LIFT;
-    const y1 = siteY(b[0], b[1]) + ARENA_LIFT;
-    for (const level of railLevels) {
-      const shape = new THREE.Shape();
-      shape.moveTo(0, y0 + level - railH / 2);
-      shape.lineTo(len, y1 + level - railH / 2);
-      shape.lineTo(len, y1 + level + railH / 2);
-      shape.lineTo(0, y0 + level + railH / 2);
-      shape.closePath();
-      const geo = new THREE.ExtrudeGeometry(shape, { depth: railT, bevelEnabled: false });
-      const coords = geo.getAttribute("position");
-      for (let k = 0; k < coords.count; k++) {
-        const along = coords.getX(k);
-        const across = coords.getZ(k) - railT / 2;
-        coords.setXYZ(k, a[0] + dx * along - dz * across, coords.getY(k), a[1] + dz * along + dx * across);
+      // Two sloped horizontal rails connecting post s directly to post s + 1.
+      for (const level of railLevels) {
+        const shape = new THREE.Shape();
+        shape.moveTo(0, y0 + level - railH / 2);
+        shape.lineTo(spanLen, y1 + level - railH / 2);
+        shape.lineTo(spanLen, y1 + level + railH / 2);
+        shape.lineTo(0, y0 + level + railH / 2);
+        shape.closePath();
+        const geo = new THREE.ExtrudeGeometry(shape, { depth: railT, bevelEnabled: false });
+        const coords = geo.getAttribute("position");
+        for (let k = 0; k < coords.count; k++) {
+          const along = coords.getX(k);
+          const across = coords.getZ(k) - railT / 2;
+          coords.setXYZ(k, p0x + dx * along - dz * across, coords.getY(k), p0z + dz * along + dx * across);
+        }
+        geo.computeVertexNormals();
+        const rail = new THREE.Mesh(geo, material);
+        rail.castShadow = rail.receiveShadow = true;
+        rail.name = `${name}-rail`;
+        parent.add(rail);
       }
-      geo.computeVertexNormals();
-      const rail = new THREE.Mesh(geo, material);
-      rail.castShadow = rail.receiveShadow = true;
-      rail.name = `${name}-rail`;
-      parent.add(rail);
     }
   }
 }
@@ -205,6 +174,7 @@ export function addLoiraNorthOutlines(scene: THREE.Scene): void {
   const turfTex = surfaceTexture("turf");
   const wallMat = plasterMaterial("#efeae0");
   const copingMat = new THREE.MeshStandardMaterial({ color: "#e8e3d6", roughness: 0.9 });
+  const copingSideMat = new THREE.MeshStandardMaterial({ color: "#d5cfc0", roughness: 0.94 });
   const poolWaterMat = new THREE.MeshStandardMaterial({ color: "#58bfd1", roughness: 0.35, metalness: 0.05 });
   const roadEdgeMat = new THREE.MeshStandardMaterial({ color: "#e5dfd2", roughness: 0.94 });
   const pitchLineMat = new THREE.MeshStandardMaterial({ color: "#dad4c6", roughness: 0.95 });
@@ -212,7 +182,7 @@ export function addLoiraNorthOutlines(scene: THREE.Scene): void {
   const timberFenceMat = new THREE.MeshStandardMaterial({ color: "#9c856b", roughness: 0.92 });
   const outlineLineMat = new THREE.LineBasicMaterial({ color: "#59564e" });
 
-  // 1. Parcel and field ground zones draped over surveyed terrain.
+  // 1. Parcel and field ground zones draped on the exact 2 m survey grid.
   for (const zone of data.zones) {
     const ring = zone.ring as Vec2[];
     const lift = zone.id === "marbella-horses-north-garden" ? SUBZONE_LIFT : ZONE_LIFT;
@@ -222,86 +192,92 @@ export function addLoiraNorthOutlines(scene: THREE.Scene): void {
       map: isVegetated ? turfTex : undefined,
       roughness: 0.96,
     });
-    group.add(drapedSurface(ring, (x, z) => siteY(x, z) + lift, mat, zone.id));
-
-    const curbMat = new THREE.MeshStandardMaterial({ color: zone.edgeColor, roughness: 0.94 });
-    addBoundaryCurb(group, ring, lift, 0.24, 0.22, curbMat, `${zone.id}-outline`);
+    group.add(drapedSurface(ring, lift, mat, zone.id));
   }
 
-  // 2. Camper Park schematic pitch-bay dividers along both sides of the central track.
+  // 2. Non-duplicated ground-hugging parcel boundary outline strips (never on road centrelines).
+  const outlineMats = new Map<string, THREE.MeshStandardMaterial>();
+  for (const line of data.outlineLines) {
+    let mat = outlineMats.get(line.color);
+    if (!mat) {
+      mat = new THREE.MeshStandardMaterial({ color: line.color, roughness: 0.95 });
+      outlineMats.set(line.color, mat);
+    }
+    group.add(drapedSurface(ribbon(line.points as Vec2[], 0.42), OUTLINE_LIFT, mat, line.id));
+  }
+
+  // 3. Camper Park schematic pitch-bay dividers along both sides of the central track.
   for (let i = 0; i < data.pitchLines.length; i++) {
     const seg = data.pitchLines[i] as Vec2[];
-    group.add(
-      drapedSurface(
-        ribbon(seg, 0.24),
-        (x, z) => siteY(x, z) + PITCH_LINE_LIFT,
-        pitchLineMat,
-        `camper-park-pitch-line-${i + 1}`,
-      ),
-    );
+    group.add(drapedSurface(ribbon(seg, 0.24), PITCH_LINE_LIFT, pitchLineMat, `camper-park-pitch-line-${i + 1}`));
   }
 
-  // 3. Equestrian sand paddock, main riding arena and round lunge ring with post-and-rail fences.
+  // 4. Equestrian sand paddock, main riding arena and round lunge ring with post-and-rail fences.
   for (const arena of data.arenas) {
     const ring = arena.ring as Vec2[];
     const sandMat = new THREE.MeshStandardMaterial({ color: arena.color, roughness: 0.97 });
-    group.add(drapedSurface(ring, (x, z) => siteY(x, z) + ARENA_LIFT, sandMat, arena.id));
+    group.add(drapedSurface(ring, ARENA_LIFT, sandMat, arena.id));
     const fenceMat = arena.id === "marbella-horses-south-paddock" ? timberFenceMat : whiteFenceMat;
     addArenaFence(group, ring, arena.fenceHeight, fenceMat, `${arena.id}-fence`);
   }
 
-  // 4. Roads and tracks (Calle Nilo, Calle Támesis, north cross-track, C. de la Luz north, Camper Park track).
+  // 5. Roads and tracks (Calle Nilo, Calle Támesis, north track, C. de la Luz north, Camper Park track).
   for (const road of data.roads) {
     const pts = road.points as Vec2[];
     if (road.id !== "calle-de-la-luz-north") {
-      group.add(
-        drapedSurface(
-          ribbon(pts, road.width + 0.36),
-          (x, z) => siteY(x, z) + ROAD_EDGE_LIFT,
-          roadEdgeMat,
-          `${road.id}-edge`,
-        ),
-      );
+      group.add(drapedSurface(ribbon(pts, road.width + 0.36), ROAD_EDGE_LIFT, roadEdgeMat, `${road.id}-edge`));
     }
     const roadMat = new THREE.MeshStandardMaterial({ color: road.color, roughness: 0.94 });
-    group.add(drapedSurface(ribbon(pts, road.width), (x, z) => siteY(x, z) + ROAD_LIFT, roadMat, road.id));
+    group.add(drapedSurface(ribbon(pts, road.width), ROAD_LIFT, roadMat, road.id));
   }
 
-  // 5. Swimming pool outlines (BV House and west corner villa) on level pool datums.
+  // 6. Swimming pool outlines (BV House and west corner villa) with extruded coping plinths on level datums.
   for (const pool of data.pools) {
     const ring = pool.ring as Vec2[];
     const c = centroid(ring);
-    const y = siteY(c.x, c.z) + ARENA_LIFT + 0.04;
-    // Pale coping band slightly larger than water ring.
+    const topY = siteY(c.x, c.z) + ARENA_LIFT + 0.04;
     const copingRing: Vec2[] = ring.map(([x, z]) => {
       const dx = x - c.x;
       const dz = z - c.z;
       const len = Math.hypot(dx, dz) || 1;
       return [x + (dx / len) * 0.55, z + (dz / len) * 0.55];
     });
-    const copingGeo = new THREE.ShapeGeometry(shapeOf(copingRing));
+    const copingGeo = new THREE.ExtrudeGeometry(shapeOf(copingRing), { depth: POOL_SKIRT_DEPTH, bevelEnabled: false });
     copingGeo.rotateX(-Math.PI / 2);
-    const coping = new THREE.Mesh(copingGeo, copingMat);
-    coping.position.y = y - 0.02;
-    coping.receiveShadow = true;
+    const coping = new THREE.Mesh(copingGeo, [copingMat, copingSideMat]);
+    coping.position.y = topY - POOL_SKIRT_DEPTH;
+    coping.castShadow = coping.receiveShadow = true;
     coping.name = `${pool.id}-coping`;
     group.add(coping);
 
     const waterGeo = new THREE.ShapeGeometry(shapeOf(ring));
     waterGeo.rotateX(-Math.PI / 2);
     const water = new THREE.Mesh(waterGeo, poolWaterMat);
-    water.position.y = y + 0.01;
+    water.position.y = topY + 0.015;
     water.receiveShadow = true;
     water.name = pool.id;
     group.add(water);
   }
 
-  // 6. Structural building outline masses on level datums with opaque materials and extrusion groups.
+  // 7. Structural building outline masses sharing one level datum per building group.
+  const groupCentroids = new Map<string, { sx: number; sz: number; count: number }>();
+  for (const b of data.buildings) {
+    const c = centroid(b.ring as Vec2[]);
+    const acc = groupCentroids.get(b.datumGroup) ?? { sx: 0, sz: 0, count: 0 };
+    acc.sx += c.x;
+    acc.sz += c.z;
+    acc.count += 1;
+    groupCentroids.set(b.datumGroup, acc);
+  }
+  const groupDatumY = new Map<string, number>();
+  for (const [key, acc] of groupCentroids) {
+    groupDatumY.set(key, siteY(acc.sx / acc.count, acc.sz / acc.count) + ZONE_LIFT);
+  }
+
   const roofMats = new Map<string, THREE.MeshStandardMaterial>();
   for (const b of data.buildings) {
     const ring = b.ring as Vec2[];
-    const c = centroid(ring);
-    const datumY = siteY(c.x, c.z) + ZONE_LIFT;
+    const datumY = groupDatumY.get(b.datumGroup) ?? siteY(centroid(ring).x, centroid(ring).z) + ZONE_LIFT;
     let roofMat = roofMats.get(b.roofColor);
     if (!roofMat) {
       roofMat = new THREE.MeshStandardMaterial({ color: b.roofColor, roughness: 0.92 });
