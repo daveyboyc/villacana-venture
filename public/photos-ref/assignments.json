@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 610,
-  "photosCitedByModel": 290,
-  "modelFeaturesWithPhotoCitations": 331
+  "features": 612,
+  "photosCitedByModel": 291,
+  "modelFeaturesWithPhotoCitations": 333
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -10358,7 +10358,9 @@
    ],
    "citedBy": [
     "eva_lane.json:eva-lane-west",
-    "eva_lane.json:eva-lane-west-edges"
+    "eva_lane.json:eva-lane-west-edges",
+    "eva_west_frontages.json:eva-west-frontages",
+    "plain_fronts.json:eva-west-south-row"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -10419,7 +10421,8 @@
    "inViewCandidates": [],
    "citedBy": [
     "eva_lane.json:eva-lane-west",
-    "eva_lane.json:eva-lane-west-edges"
+    "eva_lane.json:eva-lane-west-edges",
+    "eva_west_frontages.json:eva-west-frontages"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -10448,7 +10451,8 @@
    "inViewCandidates": [],
    "citedBy": [
     "eva_lane.json:eva-lane-west",
-    "eva_lane.json:eva-lane-west-edges"
+    "eva_lane.json:eva-lane-west-edges",
+    "eva_west_frontages.json:eva-west-frontages"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -10489,7 +10493,9 @@
    "inViewCandidates": [],
    "citedBy": [
     "eva_lane.json:eva-lane-west",
-    "eva_lane.json:eva-lane-west-edges"
+    "eva_lane.json:eva-lane-west-edges",
+    "eva_west_frontages.json:eva-west-frontages",
+    "plain_fronts.json:eva-west-south-row"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -10607,7 +10613,9 @@
      "angleOffset": 16.4
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "eva_west_frontages.json:eva-west-frontages"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -168.6,

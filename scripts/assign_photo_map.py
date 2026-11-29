@@ -309,6 +309,10 @@ def features(s):
     ce_det_pts=[ce_det['junctionLantern']['at'],ce_pt(ce_det['furtherNorthLawn']['lantern']['s'],ce_det['furtherNorthLawn']['lantern']['o']),*[ce_pt(c['s'],c['o']) for c in ce_det['candelabraCacti']['items']],ce_pt(ce_det['junctionLawn']['pollardedTree']['s'],ce_det['junctionLawn']['pollardedTree']['o']),ce_pt(ce_det['junctionLawn']['featheryTree']['s'],ce_det['junctionLawn']['featheryTree']['o'])]
     ce_det_ev=sorted({e for k in ('junctionLawn','candelabraCacti','furtherNorthLawn','junctionLantern','pavingAccents','southGableWall') for e in ce_det[k].get('evidence',[])})
     add('cervantes_east_details.json:cervantes-east-details',ce_det['name'],'reference feature','unsolved ground photos (IMG_3202, IMG_2442, IMG_2444, IMG_3203, IMG_2446); Show details only',evidence=ce_det_ev,points=ce_det_pts)
+    ewf=json.loads((ROOT/'data/eva_west_frontages.json').read_text()) # Calle Eva west garden walls, doors, plaques, bollard, hatches, CCTV and planting
+    eva_w=next(r for r in json.loads((ROOT/'data/eva_lane.json').read_text())['runs'] if r['id']=='eva-lane-west')['axis']
+    ewf_pts=[eva_w[0],eva_w[-1]]
+    add('eva_west_frontages.json:eva-west-frontages',ewf['name'],'reference feature','unsolved ground photos (IMG_2549, IMG_2551, IMG_2552, IMG_2553, IMG_2555) along eva-lane-west',evidence=ewf['evidence'],points=ewf_pts)
     fg=json.loads((ROOT/'data/picasso_formal_garden.json').read_text()) # formal parterre garden, fountain, directory sign and lower courtyard
     nw=fg['parterre']['nwCorner']
     add('picasso_formal_garden.json:picasso-formal-garden-nw','Formal parterre NW corner: kerb, boxwood hedge, topiary, yucca, directory sign and bench','reference feature','unsolved ground photos (IMG_3184, IMG_3097, IMG_3098) and Esri aerial',evidence=nw['evidence'],points=[nw['topiaryAt'],nw['yuccaAt'],nw['signAt'],nw['benchAt']])

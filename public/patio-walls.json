@@ -6,7 +6,7 @@
     "kerb": 4,
     "enclosure": 23,
     "gap": 29,
-    "context": 66
+    "context": 67
   },
   "records": [
     {
@@ -3955,6 +3955,36 @@
       "confidence": "estimated",
       "placement": "unreviewed",
       "basis": "Model group context, not a traced wall axis or quantity. Ramped white garden wall with brown arched garden door and low ramped lawn kerb behind the further north lawn in IMG_2446; door station and wall height estimated.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "eva_west_frontages.json:eva-west-frontages",
+      "name": "Calle Eva west: garden walls, doors, corner plaques, bollard, hatches, CCTV and planting",
+      "kind": "context",
+      "points": [
+        [
+          -166.99,
+          121.6
+        ],
+        [
+          -139.55,
+          103.83
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "eva"
+      ],
+      "evidence": [
+        "IMG_2549.jpg",
+        "IMG_2551.jpg",
+        "IMG_2552.jpg",
+        "IMG_2553.jpg",
+        "IMG_2555.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. SE and NW white garden walls with brown wooden doors, CALLE EVA and CALLE EVA 23 tile plaques, green/yellow bollard, two metal hatches, lantern CCTV camera, cypresses, bougainvillea, jasmine, plumbago and leaning loquat tree from IMG_2549, IMG_2551, IMG_2552, IMG_2553 and IMG_2555; no solved camera yet.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {

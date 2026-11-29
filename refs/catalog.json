@@ -2634,8 +2634,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "eva_lane.json:eva-lane-west",
+   "plain_fronts.json:eva-west-south-row",
    "backdrop.json:aerial-trees",
-   "street:eva"
+   "eva_west_frontages.json:eva-west-frontages"
   ]
  },
  {
@@ -2671,7 +2672,8 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "plain_fronts.json:eva-west-south-row"
   ]
  },
  {
@@ -4258,6 +4260,7 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:eva-west-south-row",
    "backdrop.json:aerial-trees"
   ]
  },
@@ -4932,9 +4935,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "plain_fronts.json:eva-west-south-row",
    "street:eva",
-   "raised_terraces.json:middle-pool-oleander-bed",
-   "eva_lane.json:eva-lane-west"
+   "raised_terraces.json:middle-pool-oleander-bed"
   ]
  },
  {
@@ -10327,7 +10330,9 @@
   },
   "citedBy": [
    "eva_lane.json:eva-lane-west",
-   "eva_lane.json:eva-lane-west-edges"
+   "eva_lane.json:eva-lane-west-edges",
+   "eva_west_frontages.json:eva-west-frontages",
+   "plain_fronts.json:eva-west-south-row"
   ],
   "looksAt": [
    -154.2,
@@ -10336,9 +10341,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "eva_lane.json:eva-lane-west",
+   "plain_fronts.json:eva-west-south-row",
    "street:eva",
-   "eva_lane.json:eva-lane-west-edges",
-   "backdrop.json:aerial-trees"
+   "eva_lane.json:eva-lane-west-edges"
   ],
   "subject": "Eva west stretch looking south-west between a white wall and a raised planted bed"
  },
@@ -10376,6 +10381,7 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "plain_fronts.json:eva-west-south-row",
    "eva_lane.json:eva-lane-west-edges",
    "backdrop.json:aerial-trees",
    "eva_lane.json:eva-lane-west"
@@ -10413,7 +10419,8 @@
   },
   "citedBy": [
    "eva_lane.json:eva-lane-west",
-   "eva_lane.json:eva-lane-west-edges"
+   "eva_lane.json:eva-lane-west-edges",
+   "eva_west_frontages.json:eva-west-frontages"
   ],
   "looksAt": [
    -161.5,
@@ -10422,9 +10429,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "eva_lane.json:eva-lane-west",
+   "plain_fronts.json:eva-west-south-row",
    "street:eva",
-   "backdrop.json:aerial-trees",
-   "eva_lane.json:eva-lane-west-edges"
+   "backdrop.json:aerial-trees"
   ],
   "subject": "Eva west stretch looking south-west to the Dali car park: kerbed bed left, kerbed lawn island and lantern right"
  },
@@ -10458,7 +10465,8 @@
   },
   "citedBy": [
    "eva_lane.json:eva-lane-west",
-   "eva_lane.json:eva-lane-west-edges"
+   "eva_lane.json:eva-lane-west-edges",
+   "eva_west_frontages.json:eva-west-frontages"
   ],
   "looksAt": [
    -168.0,
@@ -10503,7 +10511,9 @@
   },
   "citedBy": [
    "eva_lane.json:eva-lane-west",
-   "eva_lane.json:eva-lane-west-edges"
+   "eva_lane.json:eva-lane-west-edges",
+   "eva_west_frontages.json:eva-west-frontages",
+   "plain_fronts.json:eva-west-south-row"
   ],
   "looksAt": [
    -161.4,
@@ -10512,9 +10522,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "eva_lane.json:eva-lane-west",
+   "plain_fronts.json:eva-west-south-row",
    "street:eva",
-   "backdrop.json:aerial-trees",
-   "eva_lane.json:eva-lane-west-edges"
+   "backdrop.json:aerial-trees"
   ],
   "subject": "Eva west stretch looking north-east from the Dali end: kerbed lawn left, kerbed planted bed right"
  },
@@ -10556,8 +10566,8 @@
   "looksAtFeatures": [
    "parking:Dalí car park",
    "backdrop.json:aerial-trees",
-   "dali_street.json:dali-house-lanterns",
-   "dali_car_park_details.json:dali-car-park-details"
+   "dali_car_park_details.json:dali-car-park-details",
+   "dali_street.json:dali-house-lanterns"
   ]
  },
  {
@@ -10588,7 +10598,9 @@
    "altitude": 8.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "eva_west_frontages.json:eva-west-frontages"
+  ],
   "looksAt": [
    -168.0,
    115.8
@@ -16529,7 +16541,8 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "plain_fronts.json:eva-west-south-row"
   ]
  },
  {
@@ -16568,10 +16581,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:eva-west-south-row",
    "backdrop.json:aerial-trees",
    "eva_lane.json:eva-lane-west-edges",
-   "street:eva",
-   "eva_lane.json:eva-lane-west"
+   "street:eva"
   ]
  },
  {
@@ -16609,10 +16622,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:eva-west-south-row",
    "backdrop.json:aerial-trees",
    "street:eva",
-   "eva_lane.json:eva-lane-west",
-   "eva_lane.json:eva-lane-west-edges"
+   "eva_lane.json:eva-lane-west"
   ]
  },
  {

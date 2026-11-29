@@ -17,12 +17,13 @@ Calle Eva round the middle pool, and its west-side footpath to Patricia.
 - 8 Nov photos IMG_2705-2712 walk Eva west from the Dali car park to the middle pool south-west gateway (IMG_2710) and on into the garden (IMG_2711, IMG_2712): the square-tiled band with aggregate margins carries through the gate and meets the crazy paving at the lawn.
 - IMG_2792 (8 Nov): a covered porch with the plaque CALLE ALBERTO 22 40 opens off the path north of Calle Eva east, in the only recess of registry block 6265601UF1366N_part1 (3.1 m wide, 1 m deep). Built as photographed (alberto_passage.json). The block has an inner courtyard about 7 m behind the porch; the passage to it is drawn on the map as inferred but not cut in 3D. Open: which way it turns and where it comes out.
 - 17 Nov: IMG_3005-3007 show an octagon-tiled lane beside a hedged white planter, with drain slots, a round manhole cover and bougainvillea houses beyond. Tile size and cover positions can be measured from IMG_3007.
+- 29 Nov 2026 (Eva west & Dalí corner): lifted eva-lane-west by +0.26 m (to siteY + 0.35 m) so its curved terracotta mouth, kerbs and lawn island sit cleanly above the Dalí asphalt (0.275 m) instead of 18.5 cm below it; moved duplicate dali-house-lantern #5 north along bayRing 1 to [-173.2, 113.1]; switched off wrong generated brown porch roofs on 6264401UF1366S_part3 in data/plain_fronts.json; built SE and NW white garden walls with brown wooden doors, CALLE EVA and CALLE EVA 23 tile plaques, green/yellow bollard, two metal inspection hatches, lantern CCTV camera, cypresses, bougainvillea, jasmine, plumbago and leaning loquat tree in data/eva_west_frontages.json & src/eva-west-frontages.ts (all estimated, no solved camera yet).
 
 ## Read first
 
 - docs: `docs/STREET_LAYOUT.md`, `docs/MIDDLE_POOL.md`, `docs/EVA_WALLED_LAWN.md`, `docs/EVA_LANE.md`, `docs/ALBERTO_PASSAGE.md`
-- data: `data/street_layout.json`, `data/middle_pool.json`, `data/eva_walled_lawn.json`, `data/eva_lane.json`, `data/alberto_passage.json`
-- src: `src/middle-pool.ts`, `src/eva-walled-lawn.ts`, `src/eva-lane.ts`, `src/clipped-plants.ts`, `src/alberto-passage.ts`
+- data: `data/street_layout.json`, `data/middle_pool.json`, `data/eva_walled_lawn.json`, `data/eva_lane.json`, `data/alberto_passage.json`, `data/eva_west_frontages.json`
+- src: `src/middle-pool.ts`, `src/eva-walled-lawn.ts`, `src/eva-lane.ts`, `src/clipped-plants.ts`, `src/alberto-passage.ts`, `src/eva-west-frontages.ts`
 - contact sheet: `reference/contact-sheets/eva.jpg` (thumbnails of everything below, numbered in this order)
 
 ## Coverage
@@ -87,12 +88,21 @@ graph LR
   F6 --> PIMG_2338_jpg(["IMG_2338"])
   F6 --> PIMG_2339_jpg(["IMG_2339"])
   F6 --> PIMG_2503_jpg(["IMG_2503"])
-  A --> F7["Middle pool · east gateway from Calle Eva · unreviewed"]
-  F7 --> PIMG_2244_jpg(["IMG_2244"])
-  F7 --> PIMG_2340_jpg(["IMG_2340"])
-  A --> F8["Middle pool · stone steps up to Calle Eva · unreviewed"]
-  F8 --> PIMG_2248_jpg(["IMG_2248"])
-  F8 --> PIMG_2333_jpg(["IMG_2333"])
+  A --> F7["Calle Eva west: garden walls, doors, corner plaques, bollard, hatches, CCTV and planting · unreviewed"]
+  F7 --> PIMG_2549_jpg(["IMG_2549"])
+  F7 --> PIMG_2551_jpg(["IMG_2551"])
+  F7 --> PIMG_2552_jpg(["IMG_2552"])
+  F7 --> PIMG_2553_jpg(["IMG_2553"])
+  F7 --> PIMG_2555_jpg(["IMG_2555"])
+  A --> F8["Middle pool · east gateway from Calle Eva · unreviewed"]
+  F8 --> PIMG_2244_jpg(["IMG_2244"])
+  F8 --> PIMG_2340_jpg(["IMG_2340"])
+  A --> F9["eva west south row · unreviewed"]
+  F9 --> PIMG_2549_jpg(["IMG_2549"])
+  F9 --> PIMG_2553_jpg(["IMG_2553"])
+  A --> F10["Middle pool · stone steps up to Calle Eva · unreviewed"]
+  F10 --> PIMG_2248_jpg(["IMG_2248"])
+  F10 --> PIMG_2333_jpg(["IMG_2333"])
 ```
 
 ## Placement evidence
@@ -108,7 +118,9 @@ graph LR
 | `eva_lane.json:eva-lane-west` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `eva_lane.json:eva-lane-west-edges` | disputed | differs | open discrepancy photo-discrepancy:144ccc942e819053 |
 | `eva_walled_lawn.json:eva-walled-lawn` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `eva_west_frontages.json:eva-west-frontages` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `middle_pool.json:middle-pool-east-gateway` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:eva-west-south-row` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `steps:middle-pool-sw-steps` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 
 ## Photo checks
@@ -139,15 +151,15 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 
 | Reference | Viewpoint | Use for | What it shows |
 | --- | --- | --- | --- |
+| [IMG_2553.jpg](../../public/photos-ref/IMG_2553.jpg) | ground | layout, planting, facades, materials | Calle Eva west footpath looking east between white houses and a planted bed **Looks at:** Eva west stretch looking north-east from the Dali end: kerbed lawn left, kerbed planted bed right. _Used by: eva_lane.json:eva-lane-west, eva_lane.json:eva-lane-west-edges, eva_west_frontages.json:eva-west-frontages, plain_fronts.json:eva-west-south-row._ |
+| [IMG_2549.jpg](../../public/photos-ref/IMG_2549.jpg) | ground | layout, materials, planting | Calle Eva: lane between a white wall and planted beds, towards the middle pool **Looks at:** Eva west stretch looking south-west between a white wall and a raised planted bed. _Used by: eva_lane.json:eva-lane-west, eva_lane.json:eva-lane-west-edges, eva_west_frontages.json:eva-west-frontages, plain_fronts.json:eva-west-south-row._ |
+| [IMG_2551.jpg](../../public/photos-ref/IMG_2551.jpg) | ground | layout, materials, signage, planting | Calle Eva west footpath at the Dali end, terracotta path beside a lawn island **Looks at:** Eva west stretch looking south-west to the Dali car park: kerbed bed left, kerbed lawn island and lantern right. **Note:** Pin is at the Eva/Dali junction. _Used by: eva_lane.json:eva-lane-west, eva_lane.json:eva-lane-west-edges, eva_west_frontages.json:eva-west-frontages._ |
 | [IMG_2503.jpg](../../public/photos-ref/IMG_2503.jpg) | ground | layout, planting, materials | Eva tiled footpath beside lawn with magnolia and lamp post **Looks at:** North-east end of the Eva lawn: the kerbed bed with a clipped oleander, the lantern and the round clipped tree, looking west across the lawn to the walled corner. _Used by: eva_walled_lawn.json:eva-walled-lawn, eva_lane.json:eva-lane-east, eva_lane.json:eva-lane-east-edges._ |
+| [IMG_2552.jpg](../../public/photos-ref/IMG_2552.jpg) | ground | layout, materials, levels | Curved kerbed footpath meeting the Dali car park aisle **Looks at:** Eva west end: the tiled path curving onto the Dali footpath between white kerbs, slot drain, lawn and lantern. _Used by: eva_lane.json:eva-lane-west, eva_lane.json:eva-lane-west-edges, eva_west_frontages.json:eva-west-frontages._ |
 | [IMG_2336.jpg](../../public/photos-ref/IMG_2336.jpg) | ground | layout, planting | Calle Eva east of the middle pool: tiled path between lawns **Looks at:** Eva tiled lane beside lawns, clipped trees and dark lantern posts. **Note:** Subject coordinate is an approximate photo-content interpretation, not a surveyed location. _Used by: eva_walled_lawn.json:eva-walled-lawn, eva_lane.json:eva-lane-east, eva_lane.json:eva-lane-east-edges._ |
 | [IMG_2677.jpg](../../public/photos-ref/IMG_2677.jpg) | ground | layout, facades, planting, signage, materials | Calle Eva path to the middle pool east gateway with bougainvillea and house beyond **Looks at:** Eva tiled lane at the middle pool east gateway: kerbed bed on the left, lawn with a tiled spur and clipped hedge on the right. **Note:** Same gateway as IMG_2340/2244 and the standing point of IMG_2678. _Used by: eva_lane.json:eva-lane-east, eva_lane.json:eva-lane-east-edges._ |
 | [IMG_2792.jpg](../../public/photos-ref/IMG_2792.jpg) | ground | facades, layout, levels, materials, signage | Passage mouth with a CALLE ALBERTO 22-40 sign **Looks at:** The CALLE ALBERTO 22 40 covered porch: arch, red studded ramp, tiled step, plaque and AGUA POTABLE hatch on the back wall. **Note:** Pin (+/-4.7 m) is just east of registry block 6265601UF1366N_part1, facing the only recess in its facade (3.1 m wide, 1 m deep); the porch is built there. The plaque names houses 22-40 of Calle Alberto, reached through this porch off Calle Eva east, so the map's Calle Alberto label in the north lanes covers at most part of the street. _Used by: alberto_passage.json:calle-alberto-22-40-porch, alberto_passage.json:calle-alberto-22-40-route._ |
-| [IMG_2551.jpg](../../public/photos-ref/IMG_2551.jpg) | ground | layout, materials, signage, planting | Calle Eva west footpath at the Dali end, terracotta path beside a lawn island **Looks at:** Eva west stretch looking south-west to the Dali car park: kerbed bed left, kerbed lawn island and lantern right. **Note:** Pin is at the Eva/Dali junction. _Used by: eva_lane.json:eva-lane-west, eva_lane.json:eva-lane-west-edges._ |
-| [IMG_2553.jpg](../../public/photos-ref/IMG_2553.jpg) | ground | layout, planting, facades, materials | Calle Eva west footpath looking east between white houses and a planted bed **Looks at:** Eva west stretch looking north-east from the Dali end: kerbed lawn left, kerbed planted bed right. _Used by: eva_lane.json:eva-lane-west, eva_lane.json:eva-lane-west-edges._ |
 | [IMG_2504.jpg](../../public/photos-ref/IMG_2504.jpg) | ground | layout, materials, planting | Long tiled path to an arched iron gate **Looks at:** Eva tiled lane looking south-west to the middle pool east gateway: white rounded kerb and hedge on the left, lawn on the right. **Note:** Pin at the Teodoro Rojo/Eva edge; heading 241 looks SW along Eva to the middle pool east gateway (same gateway, notice boards and espaliered bougainvillea wall as IMG_2677 and IMG_2340). _Used by: eva_lane.json:eva-lane-east, eva_lane.json:eva-lane-east-edges._ |
-| [IMG_2549.jpg](../../public/photos-ref/IMG_2549.jpg) | ground | layout, materials, planting | Calle Eva: lane between a white wall and planted beds, towards the middle pool **Looks at:** Eva west stretch looking south-west between a white wall and a raised planted bed. _Used by: eva_lane.json:eva-lane-west, eva_lane.json:eva-lane-west-edges._ |
-| [IMG_2552.jpg](../../public/photos-ref/IMG_2552.jpg) | ground | layout, materials, levels | Curved kerbed footpath meeting the Dali car park aisle **Looks at:** Eva west end: the tiled path curving onto the Dali footpath between white kerbs, slot drain, lawn and lantern. _Used by: eva_lane.json:eva-lane-west, eva_lane.json:eva-lane-west-edges._ |
 | [IMG_2676.jpg](../../public/photos-ref/IMG_2676.jpg) | ground | layout, materials, planting | Terracotta path between hedge and lawn at the Teodoro Rojo end of Calle Eva **Looks at:** Eva tiled lane looking south-west: grey aggregate margins, white raised kerb and hedge on the left, lawn on the right. **Note:** Pin is at the NE corner by Teodoro Rojo; view runs SW along the path past the lawn toward the middle pool entrance gateway. _Used by: eva_lane.json:eva-lane-east, eva_lane.json:eva-lane-east-edges._ |
 | [IMG_2338.jpg](../../public/photos-ref/IMG_2338.jpg) | ground | planting, facades | Calle Eva: brown door, yellow-flowered shrub, lawn **Looks at:** Brown Eva frontage door with yellow-flowered shrub beside lawn. **Note:** Subject coordinate is an approximate photo-content interpretation, not a surveyed location. _Used by: eva_walled_lawn.json:eva-walled-lawn, eva_lane.json:eva-lane-east-edges._ |
 | [IMG_2340.jpg](../../public/photos-ref/IMG_2340.jpg) | ground | layout, facades, signage | Calle Eva: east gateway into the middle pool courtyard **Looks at:** Middle pool east gateway from Calle Eva, open iron leaf and notices. **Note:** The middle pool east gate from Calle Eva; IMG_2244 shows it from inside. Subject reviewed from pixels 2026-11-13; look-at marker is approximate, not a solved camera or measured fitting anchor. _Used by: middle_pool.json:middle-pool-east-gateway._ |
@@ -192,11 +204,11 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2243.jpg](../../public/photos-ref/IMG_2243.jpg) | ground | layout | Tiled lane beside a lawn to an arched gateway |
 | [IMG_2251.jpg](../../public/photos-ref/IMG_2251.jpg) | ground | layout | Narrow lane through an arch, planting both sides |
 | [IMG_2679.jpg](../../public/photos-ref/IMG_2679.jpg) | ground | layout, planting, facades, materials, view | Middle pool lawn with crazy-paving path and glass-fenced pool, looking west **Looks at:** Middle pool and east-lobe twin showers beside the life ring. **Note:** Pin on the lawn NE of the pool; shows the west houses on the far side of the pool. Subject reviewed from pixels 2026-11-13; look-at marker is approximate, not a solved camera or measured fitting anchor. _Used by: middle_pool.json:middle-pool-shower._ |
+| [IMG_2555.jpg](../../public/photos-ref/IMG_2555.jpg) | ground | facades, planting, layout | Dali car park edge with lawn islands and white house with brown gate _Used by: eva_west_frontages.json:eva-west-frontages._ |
 | [IMG_2291.jpg](../../public/photos-ref/IMG_2291.jpg) | ground | facades, layout | Pintor Dalí: arched entrance and white facade _Used by: door_sills.json:dali-footpath-kerb._ |
 | [IMG_2678.jpg](../../public/photos-ref/IMG_2678.jpg) | ground | layout, facades, materials, planting, view | Looking through the middle pool east gateway at the pool and houses beyond **Note:** Looks SW across the clover-shaped pool; the pool shown is the middle pool by position, and glass fence matches the existing note that the fence is skipped in the model. |
 | [IMG_2501.jpg](../../public/photos-ref/IMG_2501.jpg) | ground | layout, facades, materials, planting | Open tiled court at the Teodoro Rojo and Eva junction |
 | [IMG_2556.jpg](../../public/photos-ref/IMG_2556.jpg) | ground | layout, facades, planting, materials | Footpath along the west side of the block, house with grilled windows **Note:** Pin is on the Dali road edge; the footpath is the Calle Eva west-side footpath. |
-| [IMG_2555.jpg](../../public/photos-ref/IMG_2555.jpg) | ground | facades, planting, layout | Dali car park edge with lawn islands and white house with brown gate |
 | [IMG_2558.jpg](../../public/photos-ref/IMG_2558.jpg) | ground | layout, materials, planting | Terracotta footpath with kerbed planters leading to a brown gate **Note:** Pin altitude 9.3 m reads 'above ground', but the picture is at ground level (GPS height noise). |
 | [IMG_2701.jpg](../../public/photos-ref/IMG_2701.jpg) | ground | layout, materials, planting | Small tiled forecourt at the Dali kerb with a lantern **Note:** Altitude reads above 9 m, but the picture is at eye level on the lane (GPS height noise). |
 | [IMG_2711.jpg](../../public/photos-ref/IMG_2711.jpg) | ground | layout, materials, planting | Through the gate: tiled path into the middle pool garden |
