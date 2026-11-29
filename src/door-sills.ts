@@ -180,7 +180,6 @@ export function addDoorSills(scene: THREE.Scene): void {
   const turf = new THREE.MeshStandardMaterial({ color: "#718658", map: surfaceTexture("turf"), roughness: 1, side: THREE.DoubleSide });
   const band = (s: number) => bandHeight(s);
   const L = kerb.lawn, kw = kerb.kerbWidth, path: number[] = [], lawn: number[] = [], stone: number[] = [];
-  path.push(...sheet(kerbPoint, [0, kerb.taper], [0, kerb.width], band, DALI_SURFACE)); // unphotographed: no kerb, the rise fades out
   path.push(...sheet(kerbPoint, [L.from, L.to], [L.across[1], kerb.width], band, DALI_SURFACE));
   path.push(...sheet(kerbPoint, [kerb.pathKerbFrom, kerb.length], [kerb.pathEdge + kw, kerb.width], band, DALI_SURFACE));
   lawn.push(...sheet(kerbPoint, [L.from, L.to], L.across, (s) => band(s) - 0.01, DALI_SURFACE));
@@ -188,7 +187,6 @@ export function addDoorSills(scene: THREE.Scene): void {
   stone.push(...sheet(kerbPoint, [kerb.taper, kerb.pathKerbFrom], [0, kw], kerbTop, DALI_SURFACE));
   stone.push(...sheet(kerbPoint, [kerb.pathKerbFrom - kw, kerb.pathKerbFrom], [kw, kerb.pathEdge + kw], kerbTop, DALI_SURFACE));
   stone.push(...sheet(kerbPoint, [kerb.pathKerbFrom, kerb.length], [kerb.pathEdge, kerb.pathEdge + kw], kerbTop, DALI_SURFACE));
-  stone.push(...face(kerbPoint(0, 0), kerbPoint(kerb.taper, 0), DALI_SURFACE, band(0), band(kerb.taper)));
   stone.push(...face(kerbPoint(kerb.taper, 0), kerbPoint(kerb.pathKerbFrom, 0), DALI_SURFACE, kerbTop(kerb.taper), kerbTop(kerb.pathKerbFrom)));
   stone.push(...face(kerbPoint(kerb.pathKerbFrom, 0), kerbPoint(kerb.pathKerbFrom, kerb.pathEdge), DALI_SURFACE, kerb.rise, kerb.rise));
   stone.push(...face(kerbPoint(kerb.pathKerbFrom, kerb.pathEdge), kerbPoint(kerb.length, kerb.pathEdge), DALI_SURFACE, kerb.rise, kerb.rise));

@@ -10474,10 +10474,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "eva_lane.json:eva-lane-west",
    "street:eva",
    "backdrop.json:aerial-trees",
-   "parking:Dalí car park",
-   "dali_car_park_details.json:dali-car-park-details"
+   "parking:Dalí car park"
   ],
   "subject": "Eva west end: the tiled path curving onto the Dali footpath between white kerbs, slot drain, lawn and lantern"
  },

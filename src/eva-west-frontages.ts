@@ -311,7 +311,7 @@ function sweepRoundedKerb(
   return out;
 }
 
-/** Continuous curved corner footpath, tapering Dalí grass strip and narrow east planted border (IMG_2703, IMG_2704, IMG_2552). */
+/** Continuous smooth circular corner footpath (R = 2.31 m), tapering Dalí grass strip and narrow east planted border (IMG_2703, IMG_2704, IMG_2552). */
 function addCornerFootpath(
   root: THREE.Group,
   white: THREE.Material,
@@ -323,68 +323,99 @@ function addCornerFootpath(
   const soilMat = new THREE.MeshStandardMaterial({ color: "#5a4634", roughness: 1, side: THREE.DoubleSide });
 
   const elev = (t: number) => cf.startOffset + (cf.endOffset - cf.startOffset) * t;
-  const liftAt = (s: number, c: number, yOff: number): number[] => {
+  const liftWorld = (x: number, z: number, yOff: number): number[] => [x, siteY(x, z) + yOff, z];
+  const liftKerb = (s: number, c: number, yOff: number): number[] => {
     const [x, z] = kerbToWorld(s, c);
     return [x, siteY(x, z) + yOff, z];
   };
 
-  // Sample N stations along the curved footpath from Eva mouth (t = 0) to footpathKerb s = 2.5 (t = 1).
-  const N = 28;
-  type Station = {
-    t: number;
-    ws: number; wc: number;
-    es: number; ec: number;
-    ux: number; uc: number;
-    w: number;
-    y: number;
-  };
+  // Build stations along the exact circular arc (tangent to eva-lane-west at s=0 and footpathKerb at s=-5.59)
+  // followed by the straight leg to footpathKerb s=2.5. Normal (nx, nz) points east (house-side / inward).
+  const { centre, radius, startPoint, endPoint } = cf.arc;
+  const a0 = Math.atan2(startPoint[1] - centre[1], startPoint[0] - centre[0]);
+  const a1 = Math.atan2(endPoint[1] - centre[1], endPoint[0] - centre[0]);
+  let da = a1 - a0;
+  if (da > Math.PI) da -= 2 * Math.PI;
+  if (da < -Math.PI) da += 2 * Math.PI;
+
+  const arcLen = radius * Math.abs(da);
+  const straightLen = Math.hypot(cf.straightEnd[0] - endPoint[0], cf.straightEnd[1] - endPoint[1]);
+  const totalLen = arcLen + straightLen;
+  const twLen = Math.hypot(cf.toward[0], cf.toward[1]) || 1;
+  const twx = cf.toward[0] / twLen, twz = cf.toward[1] / twLen;
+
+  type Station = { cx: number; cz: number; nx: number; nz: number; t: number; y: number };
   const st: Station[] = [];
-  for (let i = 0; i <= N; i++) {
-    const t = i / N;
-    const [ws, wc] = cubic2(cf.westEdge, t);
-    const [es, ec] = cubic2(cf.eastEdge, t);
-    const w = Math.hypot(es - ws, ec - wc) || 1;
-    st.push({ t, ws, wc, es, ec, ux: (es - ws) / w, uc: (ec - wc) / w, w, y: elev(t) });
+  const nArc = 24;
+  for (let i = 0; i <= nArc; i++) {
+    const f = i / nArc;
+    const ang = a0 + da * f;
+    const ox = Math.cos(ang), oz = Math.sin(ang);
+    const t = (arcLen * f) / totalLen;
+    st.push({
+      cx: centre[0] + radius * ox,
+      cz: centre[1] + radius * oz,
+      nx: -ox,
+      nz: -oz,
+      t,
+      y: elev(t),
+    });
+  }
+  const nStraight = 12;
+  for (let i = 1; i <= nStraight; i++) {
+    const f = i / nStraight;
+    const t = (arcLen + straightLen * f) / totalLen;
+    st.push({
+      cx: endPoint[0] + (cf.straightEnd[0] - endPoint[0]) * f,
+      cz: endPoint[1] + (cf.straightEnd[1] - endPoint[1]) * f,
+      nx: twx,
+      nz: twz,
+      t,
+      y: elev(t),
+    });
   }
 
+  const hw = cf.halfWidth;
+  const m = cf.marginWidth;
+  const kw = cf.kerbWidth;
   const pavingPos: number[] = [];
   const marginPos: number[] = [];
   const westKerbLine: [number, number, number][] = [];
   const eastKerbLine: [number, number, number][] = [];
 
-  for (let i = 0; i <= N; i++) {
+  const atOff = (q: Station, off: number, dy: number): number[] =>
+    liftWorld(q.cx + q.nx * off, q.cz + q.nz * off, q.y + dy);
+
+  for (let i = 0; i < st.length; i++) {
     const s = st[i];
-    const [wx, wz] = kerbToWorld(s.ws - s.ux * (cf.kerbWidth / 2), s.wc - s.uc * (cf.kerbWidth / 2));
+    const wx = s.cx - s.nx * (hw + kw / 2), wz = s.cz - s.nz * (hw + kw / 2);
     westKerbLine.push([wx, siteY(wx, wz) + s.y - 0.015, wz]);
-    const [ex, ez] = kerbToWorld(s.es + s.ux * (cf.kerbWidth / 2), s.ec + s.uc * (cf.kerbWidth / 2));
+    const ex = s.cx + s.nx * (hw + kw / 2), ez = s.cz + s.nz * (hw + kw / 2);
     eastKerbLine.push([ex, siteY(ex, ez) + s.y - 0.015, ez]);
 
     if (i === 0) continue;
     const p = st[i - 1];
-    const m = cf.marginWidth;
-    const across = (q: Station, d: number, dy: number) => liftAt(q.ws + q.ux * d, q.wc + q.uc * d, q.y + dy);
-
     // West aggregate margin
-    pushQuad(marginPos, across(p, 0, -0.005), across(p, m, -0.005), across(s, m, -0.005), across(s, 0, -0.005));
+    pushQuad(marginPos, atOff(p, -hw, -0.005), atOff(p, -hw + m, -0.005), atOff(s, -hw + m, -0.005), atOff(s, -hw, -0.005));
     // Terracotta tiled footpath (subdivided across in 3 strips so cross-slope follows siteY)
+    const p0 = -hw + m, p1 = hw - m;
     for (let k = 0; k < 3; k++) {
-      const f0 = k / 3, f1 = (k + 1) / 3;
-      const dp0 = m + (p.w - 2 * m) * f0, dp1 = m + (p.w - 2 * m) * f1;
-      const ds0 = m + (s.w - 2 * m) * f0, ds1 = m + (s.w - 2 * m) * f1;
-      pushQuad(pavingPos, across(p, dp0, 0), across(p, dp1, 0), across(s, ds1, 0), across(s, ds0, 0));
+      const d0 = p0 + ((p1 - p0) * k) / 3;
+      const d1 = p0 + ((p1 - p0) * (k + 1)) / 3;
+      pushQuad(pavingPos, atOff(p, d0, 0), atOff(p, d1, 0), atOff(s, d1, 0), atOff(s, d0, 0));
     }
     // East aggregate margin
-    pushQuad(marginPos, across(p, p.w - m, -0.005), across(p, p.w, -0.005), across(s, s.w, -0.005), across(s, s.w - m, -0.005));
+    pushQuad(marginPos, atOff(p, hw - m, -0.005), atOff(p, hw, -0.005), atOff(s, hw, -0.005), atOff(s, hw - m, -0.005));
   }
 
   root.add(
     solidMesh(pavingPos, pavingMat, cf.id + "-paving"),
     solidMesh(marginPos, aggregateMat, cf.id + "-margins"),
-    solidMesh(sweepRoundedKerb(westKerbLine, cf.kerbWidth, cf.kerbHeight), white, cf.id + "-kerb-west"),
-    solidMesh(sweepRoundedKerb(eastKerbLine, cf.kerbWidth, cf.kerbHeight), white, cf.id + "-kerb-east"),
+    solidMesh(sweepRoundedKerb(westKerbLine, kw, cf.kerbHeight), white, cf.id + "-kerb-west"),
+    solidMesh(sweepRoundedKerb(eastKerbLine, kw, cf.kerbHeight), white, cf.id + "-kerb-east"),
   );
 
-  // Tapering white-kerbed green grass strip on the Dalí (west) side of the curved footpath.
+  // Tapering white-kerbed green grass strip on the Dalí (west) side of the straight leg, meeting door_sills lawn at s = 2.5.
   const gs = cf.grassStrip;
   const NG = 20;
   const grassPos: number[] = [];
@@ -394,14 +425,12 @@ function addCornerFootpath(
 
   for (let i = 0; i <= NG; i++) {
     const u = i / NG;
-    const t = gs.tStart + (1 - gs.tStart) * u;
-    const [ws, wc] = cubic2(cf.westEdge, t);
-    const [es, ec] = cubic2(cf.eastEdge, t);
-    const w = Math.hypot(es - ws, ec - wc) || 1;
-    const ux = (es - ws) / w, uc = (ec - wc) / w;
-    const wk: Vec2 = [ws - ux * cf.kerbWidth, wc - uc * cf.kerbWidth];
     const g = cubic2(gs.westEdge, u);
-    const y = elev(t);
+    const sFk = gs.sStart + (gs.sEnd - gs.sStart) * u;
+    const wk: Vec2 = [sFk, gs.eastAcross];
+    const [ex, ez] = kerbToWorld(sFk, 2.71);
+    const dStraight = Math.hypot(ex - endPoint[0], ez - endPoint[1]);
+    const y = elev(Math.min(1, (arcLen + dStraight) / totalLen));
     grassPts.push({ g, wk, y });
 
     const [rkx, rkz] = kerbToWorld(g[0], g[1] - roadKerbW / 2);
@@ -410,13 +439,12 @@ function addCornerFootpath(
 
   for (let i = 1; i <= NG; i++) {
     const p = grassPts[i - 1], q = grassPts[i];
-    // Subdivide grass width in 2 strips so it tracks siteY cleanly across the full 1.7 m width.
     for (let k = 0; k < 2; k++) {
       const f0 = k / 2, f1 = (k + 1) / 2;
       const lerp2 = (a: Vec2, b: Vec2, f: number): Vec2 => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
       const p0 = lerp2(p.g, p.wk, f0), p1 = lerp2(p.g, p.wk, f1);
       const q0 = lerp2(q.g, q.wk, f0), q1 = lerp2(q.g, q.wk, f1);
-      pushQuad(grassPos, liftAt(p0[0], p0[1], p.y - 0.012), liftAt(p1[0], p1[1], p.y - 0.012), liftAt(q1[0], q1[1], q.y - 0.012), liftAt(q0[0], q0[1], q.y - 0.012));
+      pushQuad(grassPos, liftKerb(p0[0], p0[1], p.y - 0.012), liftKerb(p1[0], p1[1], p.y - 0.012), liftKerb(q1[0], q1[1], q.y - 0.012), liftKerb(q0[0], q0[1], q.y - 0.012));
     }
   }
   root.add(
@@ -426,29 +454,22 @@ function addCornerFootpath(
 
   // Narrow white-kerbed planted border wrapping along the house-side (east) edge of the curved footpath.
   const pb = cf.plantedBorder;
-  const NB = 18;
   const borderPos: number[] = [];
   const borderKerbLine: [number, number, number][] = [];
   const borderPts: { inner: Vec2; outer: Vec2; y: number }[] = [];
 
-  for (let i = 0; i <= NB; i++) {
-    const t = pb.tStart + ((pb.tEnd - pb.tStart) * i) / NB;
-    const [ws, wc] = cubic2(cf.westEdge, t);
-    const [es, ec] = cubic2(cf.eastEdge, t);
-    const w = Math.hypot(es - ws, ec - wc) || 1;
-    const ux = (es - ws) / w, uc = (ec - wc) / w;
-    const bw = t > pb.taperFrom ? pb.width * Math.max(0.05, (pb.tEnd - t) / (pb.tEnd - pb.taperFrom)) : pb.width;
-    const inner: Vec2 = [es + ux * cf.kerbWidth, ec + uc * cf.kerbWidth];
-    const outer: Vec2 = [es + ux * (cf.kerbWidth + bw), ec + uc * (cf.kerbWidth + bw)];
-    const y = elev(t);
-    borderPts.push({ inner, outer, y });
-
-    const [kx, kz] = kerbToWorld(outer[0] + ux * (pb.kerbWidth / 2), outer[1] + uc * (pb.kerbWidth / 2));
-    borderKerbLine.push([kx, siteY(kx, kz) + y - 0.015, kz]);
+  for (const s of st) {
+    if (s.t < pb.tStart - 1e-4 || s.t > pb.tEnd + 1e-4) continue;
+    const bw = s.t > pb.taperFrom ? pb.width * Math.max(0.05, (pb.tEnd - s.t) / (pb.tEnd - pb.taperFrom)) : pb.width;
+    const inner: Vec2 = [s.cx + s.nx * (hw + kw), s.cz + s.nz * (hw + kw)];
+    const outer: Vec2 = [s.cx + s.nx * (hw + kw + bw), s.cz + s.nz * (hw + kw + bw)];
+    borderPts.push({ inner, outer, y: s.y });
+    const kx = outer[0] + s.nx * (pb.kerbWidth / 2), kz = outer[1] + s.nz * (pb.kerbWidth / 2);
+    borderKerbLine.push([kx, siteY(kx, kz) + s.y - 0.015, kz]);
   }
-  for (let i = 1; i <= NB; i++) {
+  for (let i = 1; i < borderPts.length; i++) {
     const p = borderPts[i - 1], q = borderPts[i];
-    pushQuad(borderPos, liftAt(p.inner[0], p.inner[1], p.y + 0.025), liftAt(p.outer[0], p.outer[1], p.y + 0.025), liftAt(q.outer[0], q.outer[1], q.y + 0.025), liftAt(q.inner[0], q.inner[1], q.y + 0.025));
+    pushQuad(borderPos, liftWorld(p.inner[0], p.inner[1], p.y + 0.025), liftWorld(p.outer[0], p.outer[1], p.y + 0.025), liftWorld(q.outer[0], q.outer[1], q.y + 0.025), liftWorld(q.inner[0], q.inner[1], q.y + 0.025));
   }
   root.add(
     solidMesh(borderPos, soilMat, pb.id + "-soil"),
@@ -930,14 +951,38 @@ export function addEvaWestFrontageDetails(scene: THREE.Scene): void {
   {
     const cf = data.cornerFootpath;
     const pb = cf.plantedBorder;
+    const { centre, radius, startPoint, endPoint } = cf.arc;
+    const a0 = Math.atan2(startPoint[1] - centre[1], startPoint[0] - centre[0]);
+    const a1 = Math.atan2(endPoint[1] - centre[1], endPoint[0] - centre[0]);
+    let da = a1 - a0;
+    if (da > Math.PI) da -= 2 * Math.PI;
+    if (da < -Math.PI) da += 2 * Math.PI;
+    const arcLen = radius * Math.abs(da);
+    const straightLen = Math.hypot(cf.straightEnd[0] - endPoint[0], cf.straightEnd[1] - endPoint[1]);
+    const totalLen = arcLen + straightLen;
+    const twLen = Math.hypot(cf.toward[0], cf.toward[1]) || 1;
+    const twx = cf.toward[0] / twLen, twz = cf.toward[1] / twLen;
+    const off = cf.halfWidth + cf.kerbWidth + pb.width * 0.5;
     const count = 6;
     for (let i = 0; i < count; i++) {
       const t = pb.tStart + 0.08 + ((pb.taperFrom - pb.tStart - 0.1) * i) / (count - 1);
-      const [ws, wc] = cubic2(cf.westEdge, t);
-      const [es, ec] = cubic2(cf.eastEdge, t);
-      const w = Math.hypot(es - ws, ec - wc) || 1;
-      const ux = (es - ws) / w, uc = (ec - wc) / w;
-      const p = kerbToWorld(es + ux * (cf.kerbWidth + pb.width * 0.5), ec + uc * (cf.kerbWidth + pb.width * 0.5));
+      const dist = t * totalLen;
+      let cx: number, cz: number, nx: number, nz: number;
+      if (dist <= arcLen) {
+        const ang = a0 + da * (dist / arcLen);
+        const ox = Math.cos(ang), oz = Math.sin(ang);
+        cx = centre[0] + radius * ox;
+        cz = centre[1] + radius * oz;
+        nx = -ox;
+        nz = -oz;
+      } else {
+        const f = (dist - arcLen) / straightLen;
+        cx = endPoint[0] + (cf.straightEnd[0] - endPoint[0]) * f;
+        cz = endPoint[1] + (cf.straightEnd[1] - endPoint[1]) * f;
+        nx = twx;
+        nz = twz;
+      }
+      const p: Vec2 = [cx + nx * off, cz + nz * off];
       if (!clear(p, 0.24)) { seed++; continue; }
       const yOff = cf.startOffset + (cf.endOffset - cf.startOffset) * t + 0.02;
       const shrub = looseShrub({

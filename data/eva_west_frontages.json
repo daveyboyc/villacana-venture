@@ -125,21 +125,29 @@
     "toward": [0.8925, -0.4508],
     "startOffset": 0.35,
     "endOffset": 0.392,
+    "halfWidth": 1.0,
     "marginWidth": 0.14,
     "kerbWidth": 0.12,
     "kerbHeight": 0.12,
-    "westEdge": [[-7.758, 4.605], [-6.8, 1.25], [-2.5, 1.85], [2.5, 1.85]],
-    "eastEdge": [[-6.066, 5.671], [-5.2, 2.95], [-1.5, 3.26], [2.5, 3.26]],
+    "arc": {
+      "centre": [-166.495, 122.836],
+      "radius": 2.3111,
+      "startPoint": [-167.692, 120.859],
+      "endPoint": [-168.558, 123.878]
+    },
+    "straightEnd": [-164.911, 131.099],
     "grassStrip": {
       "id": "eva-dali-corner-grass",
-      "tStart": 0.35,
-      "westEdge": [[-5.637, 2.34], [-3.0, 1.25], [-0.4, 0.25], [2.5, 0.14]],
+      "sStart": -4.8,
+      "sEnd": 2.5,
+      "eastAcross": 1.59,
+      "westEdge": [[-4.8, 1.59], [-2.5, 0.92], [-0.2, 0.24], [2.5, 0.14]],
       "roadKerbWidth": 0.14
     },
     "plantedBorder": {
       "id": "eva-dali-corner-border",
-      "tStart": 0.1,
-      "tEnd": 0.86,
+      "tStart": 0.0,
+      "tEnd": 0.88,
       "taperFrom": 0.74,
       "width": 0.45,
       "kerbWidth": 0.1
