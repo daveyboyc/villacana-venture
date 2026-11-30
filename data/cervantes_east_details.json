@@ -68,12 +68,12 @@
         "height": 4.35,
         "seed": 3202,
         "spread": 3.4,
-        "trunks": 2,
+        "trunks": 1,
         "trunkRadius": 0.32,
         "stemScale": 1.7
       }
     ],
-    "look": "Drawn with the shared winged candelabra model (src/candelabra-cactus.ts), thickened to IMG_2442: the east (nearer) plant has a massive grey gnarled trunk about 0.6 m across and stout four-winged arms; the west one is slimmer with a broad crown. Thickness, spread and trunk count are read by eye from IMG_2442 and IMG_3202, not measured (2026-11-30)."
+    "look": "Drawn with the shared winged candelabra model (src/candelabra-cactus.ts), thickened to IMG_2442: the east (nearer) plant rises from one massive grey gnarled trunk about 0.6 m across with stout four-winged arms; the west one is slimmer with a broad crown. Thickness, spread and trunk count are read by eye from IMG_2442 and IMG_3202, not measured (2026-11-30)."
   },
   "furtherNorthLawn": {
     "evidence": ["IMG_2446.jpg"],
