@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import data from "../data/cervantes_east_structure.json";
-import { plasterMaterial, surfaceTexture } from "./materials";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { brickCourseMaterial, plasterMaterial, surfaceTexture } from "./materials";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
@@ -9,8 +10,8 @@ import type { Vec2 } from "./types";
  * (data/cervantes_east_structure.json):
  * - Two flush green north lawns (foreground junction lawn + further north lawn)
  * - Ramped white garden wall with brown arched door and low ramped white lawn kerb (IMG_2446)
- * - White sculpted seat pillar (bench) with stepped/curved crest, azulejo tile crest,
- *   recessed white meter hatch, and three brick-edged steps (IMG_2442, IMG_3203)
+ * - White hand-plastered seat pillar (bench) with soft edges, a two-step crest and cushion cap, an
+ *   azulejo and a framed meter hatch, and three steps with brick-on-edge treads (IMG_2442, IMG_3203)
  */
 
 const { origin, along, right } = data.axis;
@@ -166,34 +167,65 @@ function laneBox(
   return mesh;
 }
 
-/** Small blue-and-yellow Andalusian azulejo crest texture for the seat pillar front face (IMG_2442). */
+/** A lane-aligned box with rounded edges and corners, like hand-applied render, centred at (s, o) from y0 to y1. */
+function softBox(
+  s: number,
+  o: number,
+  lenS: number,
+  lenO: number,
+  y0: number,
+  y1: number,
+  radius: number,
+  material: THREE.Material,
+  name: string,
+): THREE.Mesh {
+  const [x, z] = at(s, o);
+  const h = Math.max(0.01, y1 - y0);
+  const r = Math.max(0.002, Math.min(radius, lenS / 2 - 0.001, lenO / 2 - 0.001, h / 2 - 0.001));
+  const mesh = new THREE.Mesh(new RoundedBoxGeometry(lenS, h, lenO, 3, r), material);
+  mesh.position.set(x, y0 + h / 2, z);
+  mesh.rotation.y = LANE_YAW;
+  mesh.castShadow = mesh.receiveShadow = true;
+  mesh.name = name;
+  return mesh;
+}
+
+/**
+ * The glazed azulejo on the seat pillar (IMG_2442): a square tile with a cobalt border, an ochre and
+ * yellow eight-pointed star on white and small corner quarter-motifs, in the Andalusian manner.
+ * Painted, not a copy of the tile's exact design, which the photo does not resolve.
+ */
 function azulejoTexture(): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
-  const ctx = canvas.getContext("2d");
-  if (ctx) {
-    ctx.fillStyle = "#f4f1e6";
-    ctx.fillRect(0, 0, 64, 64);
-    ctx.strokeStyle = "#1f4e8c";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(4, 4, 56, 56);
-    ctx.fillStyle = "#e0b12a";
-    ctx.beginPath();
-    ctx.arc(32, 32, 16, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#1f4e8c";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(32, 12);
-    ctx.lineTo(32, 52);
-    ctx.moveTo(12, 32);
-    ctx.lineTo(52, 32);
-    ctx.stroke();
-    ctx.fillStyle = "#1f4e8c";
-    ctx.beginPath();
-    ctx.arc(32, 32, 6, 0, Math.PI * 2);
-    ctx.fill();
+  canvas.width = canvas.height = 128;
+  const g = canvas.getContext("2d")!;
+  g.fillStyle = "#f3efe2";
+  g.fillRect(0, 0, 128, 128);
+  g.strokeStyle = "#1d4a8a";
+  g.lineWidth = 7;
+  g.strokeRect(5, 5, 118, 118);
+  g.lineWidth = 2;
+  g.strokeRect(13, 13, 102, 102);
+  const star = (r1: number, r2: number, fill: string) => {
+    g.beginPath();
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? r2 : r1;
+      g.lineTo(64 + Math.cos(a) * r, 64 + Math.sin(a) * r);
+    }
+    g.closePath();
+    g.fillStyle = fill;
+    g.fill();
+  };
+  star(44, 24, "#1d4a8a");
+  star(36, 19, "#e3a925");
+  star(22, 12, "#c96a1c");
+  g.fillStyle = "#1d4a8a";
+  g.beginPath(); g.arc(64, 64, 7, 0, Math.PI * 2); g.fill();
+  for (const [cx, cy] of [[13, 13], [115, 13], [13, 115], [115, 115]]) {
+    g.fillStyle = "#e3a925";
+    g.beginPath(); g.arc(cx, cy, 11, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#2f7a5c";
+    g.beginPath(); g.arc(cx, cy, 5, 0, Math.PI * 2); g.fill();
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -242,7 +274,7 @@ export function addCervantesEastStructure(scene: THREE.Scene): void {
   const whiteTrim = plasterMaterial("#efeae0");
   const doorWood = new THREE.MeshStandardMaterial({ color: "#5c3d28", roughness: 0.85 });
   const doorHardware = new THREE.MeshStandardMaterial({ color: "#2b2520", roughness: 0.5, metalness: 0.4 });
-  const brick = new THREE.MeshStandardMaterial({ color: "#b35a38", roughness: 0.92 });
+  const hatchDoor = new THREE.MeshStandardMaterial({ color: "#f1eee6", roughness: 0.6 });
   const soil = new THREE.MeshStandardMaterial({ color: "#5a4634", roughness: 1 });
   const turf = new THREE.MeshStandardMaterial({
     color: "#6d8a48",
@@ -330,159 +362,65 @@ export function addCervantesEastStructure(scene: THREE.Scene): void {
     ),
   );
 
-  // 3. White sculpted seat pillar (bench) with stepped/curved crest, azulejo crest and recessed meter hatch (IMG_2442, IMG_3203).
+  // 3. White hand-plastered seat pillar (bench) (IMG_2442, IMG_3203): a low seat block on the lane side, a
+  // tall pillar behind it whose top steps in twice and ends in a rounded cushion cap, an azulejo on the
+  // lane face near the top and a framed meter hatch on the east face. Every mass has softly rounded
+  // edges, as hand-applied render does in the photos; plain boxes read as hard concrete.
   const sp = data.seatPillar;
   const spS = (sp.s[0] + sp.s[1]) / 2;
   const spW = sp.s[1] - sp.s[0];
   const spBase = groundAt(spS, (sp.o[0] + sp.o[1]) / 2);
 
-  // Front bench seat block (lane side).
+  // Seat block on the lane side, its top a separate slightly proud slab with a rounded nose.
   const seatO0 = sp.o[1] - sp.seatDepth;
   const seatO1 = sp.o[1];
-  group.add(
-    laneBox(
-      spS,
-      (seatO0 + seatO1) / 2,
-      spW,
-      sp.seatDepth,
-      spBase - FOOT,
-      spBase + sp.seatHeight - 0.04,
-      white,
-      `${sp.id}-seat-base`,
-    ),
-  );
-  group.add(
-    laneBox(
-      spS,
-      (seatO0 + seatO1) / 2 + 0.015,
-      spW + 0.04,
-      sp.seatDepth + 0.03,
-      spBase + sp.seatHeight - 0.04,
-      spBase + sp.seatHeight,
-      white,
-      `${sp.id}-seat-top`,
-    ),
-  );
+  group.add(softBox(spS, (seatO0 + seatO1) / 2, spW, sp.seatDepth, spBase - FOOT, spBase + sp.seatHeight - 0.05, 0.04, white, `${sp.id}-seat-base`));
+  group.add(softBox(spS, (seatO0 + seatO1) / 2 + 0.015, spW + 0.03, sp.seatDepth + 0.03, spBase + sp.seatHeight - 0.065, spBase + sp.seatHeight, 0.03, white, `${sp.id}-seat-top`));
 
-  // Tall white pillar behind the seat.
+  // Pillar shaft behind the seat.
   const pilO0 = sp.o[0];
   const pilO1 = seatO0;
   const pilO = (pilO0 + pilO1) / 2;
   const pilD = pilO1 - pilO0;
   const pilW = spW - 0.14;
-  group.add(laneBox(spS, pilO, pilW, pilD, spBase - FOOT, spBase + sp.pillarHeight, white, `${sp.id}-pillar`));
+  const shaftTop = spBase + sp.pillarHeight - 0.16;
+  group.add(softBox(spS, pilO, pilW, pilD, spBase - FOOT, shaftTop, 0.035, white, `${sp.id}-pillar`));
+  // Crest: two set-back steps, then a rounded cushion cap up to the crest height.
+  const capTop = spBase + sp.crestHeight + 0.06;
+  group.add(softBox(spS, pilO, pilW - 0.08, pilD - 0.06, shaftTop - 0.02, shaftTop + 0.1, 0.03, white, `${sp.id}-crest-step`));
+  group.add(softBox(spS, pilO, pilW - 0.2, pilD - 0.12, shaftTop + 0.08, shaftTop + 0.2, 0.03, white, `${sp.id}-crest-step-2`));
+  group.add(softBox(spS, pilO, pilW - 0.3, pilD - 0.16, shaftTop + 0.17, capTop, Math.min(0.11, (capTop - shaftTop - 0.17) / 2 - 0.005), white, `${sp.id}-crest-cap`));
 
-  // Stepped shoulders + central curved/arched crest cap.
-  group.add(
-    laneBox(
-      spS,
-      pilO,
-      pilW + 0.04,
-      pilD + 0.04,
-      spBase + sp.pillarHeight,
-      spBase + sp.pillarHeight + 0.05,
-      white,
-      `${sp.id}-crest-step`,
-    ),
-  );
-  group.add(
-    archedPanel(
-      spS,
-      pilO,
-      pilW * 0.72,
-      sp.crestHeight - sp.pillarHeight,
-      pilD - 0.04,
-      0.1,
-      spBase + sp.pillarHeight + 0.04,
-      white,
-      `${sp.id}-crest-arch`,
-    ),
-  );
-
-  // Recessed white meter hatch on the east face of the pillar (facing the brick steps).
+  // Framed meter hatch on the east face (facing the brick steps): a raised frame and a flush door.
   const hatchS = spS + pilW / 2;
-  group.add(
-    laneBox(
-      hatchS + 0.012,
-      pilO,
-      0.025,
-      0.34,
-      spBase + 0.64,
-      spBase + 1.14,
-      whiteTrim,
-      `${sp.id}-meter-frame`,
-    ),
-  );
-  group.add(
-    laneBox(
-      hatchS + 0.02,
-      pilO,
-      0.012,
-      0.28,
-      spBase + 0.67,
-      spBase + 1.11,
-      white,
-      `${sp.id}-meter-door`,
-    ),
-  );
+  group.add(softBox(hatchS + 0.012, pilO, 0.03, 0.36, spBase + 0.6, spBase + 1.16, 0.008, whiteTrim, `${sp.id}-meter-frame`));
+  group.add(laneBox(hatchS + 0.026, pilO, 0.008, 0.29, spBase + 0.64, spBase + 1.12, hatchDoor, `${sp.id}-meter-door`));
+  group.add(laneBox(hatchS + 0.031, pilO + 0.1, 0.006, 0.03, spBase + 0.86, spBase + 0.9, doorHardware, `${sp.id}-meter-lock`));
 
-  // Azulejo ceramic tile crest on the upper front (south) face of the pillar.
-  const azulejoMat = new THREE.MeshStandardMaterial({ map: azulejoTexture(), roughness: 0.35 });
-  group.add(
-    laneBox(
-      spS,
-      pilO1 + 0.01,
-      0.26,
-      0.02,
-      spBase + 1.24,
-      spBase + 1.5,
-      azulejoMat,
-      `${sp.id}-azulejo`,
-    ),
-  );
+  // Glazed azulejo set into the lane face, near the top of the shaft.
+  const azulejoMat = new THREE.MeshStandardMaterial({ map: azulejoTexture(), roughness: 0.22, metalness: 0.02 });
+  group.add(laneBox(spS - pilW * 0.18, pilO1 + 0.008, 0.2, 0.012, shaftTop - 0.3, shaftTop - 0.1, azulejoMat, `${sp.id}-azulejo`));
 
-  // 4. Three brick-edged steps climbing north immediately east of the seat pillar (IMG_2442, IMG_3203).
+  // 4. Three steps climbing north just east of the seat pillar (IMG_2442, IMG_3203): white rendered risers,
+  // each tread a course of terracotta bricks laid on edge, their ends showing as a row of small headers
+  // along the nosing.
   const bs = data.brickSteps;
   const bsS = (bs.s[0] + bs.s[1]) / 2;
   const bsW = bs.s[1] - bs.s[0];
   const bsBase = groundAt(bsS, bs.o[1]);
   const treadDepth = (bs.o[1] - bs.o[0]) / bs.risers;
   const stepRise = bs.totalRise / bs.risers;
-  const brickThick = 0.055;
+  const brickThick = 0.07;
+  const treadBrick = brickCourseMaterial(bsW + 0.03);
 
   for (let i = 0; i < bs.risers; i++) {
     const oFront = bs.o[1] - i * treadDepth;
     const oBack = bs.o[1] - (i + 1) * treadDepth;
     const oMid = (oFront + oBack) / 2;
     const topY = bsBase + (i + 1) * stepRise;
-    // White plastered riser base
-    group.add(
-      laneBox(
-        bsS,
-        oMid,
-        bsW,
-        treadDepth,
-        bsBase - FOOT,
-        topY - brickThick,
-        white,
-        `${bs.id}-riser-${i}`,
-      ),
-    );
-    // Warm terracotta brick-on-edge tread slab with slight nosing overhang
-    group.add(
-      laneBox(
-        bsS,
-        oMid + 0.01,
-        bsW + 0.02,
-        treadDepth + 0.02,
-        topY - brickThick,
-        topY,
-        brick,
-        `${bs.id}-tread-${i}`,
-      ),
-    );
+    group.add(softBox(bsS, oMid - 0.01, bsW, treadDepth, bsBase - FOOT, topY - brickThick + 0.005, 0.02, white, `${bs.id}-riser-${i}`));
+    group.add(laneBox(bsS, oMid + 0.015, bsW + 0.03, treadDepth + 0.03, topY - brickThick, topY, treadBrick, `${bs.id}-tread-${i}`));
   }
-
   group.traverse((obj) => {
     obj.userData.noDrape = true;
     obj.userData.structural = true;

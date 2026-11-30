@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import data from "../data/cervantes_east_details.json";
+import { candelabraCactus } from "./candelabra-cactus";
 import { seeded } from "./clipped-plants";
 import { lanternPost } from "./lantern-post";
 import { plasterMaterial } from "./materials";
@@ -12,7 +13,7 @@ import type { Vec2 } from "./types";
  * Show-details layer (Stage 2) for the east end of Calle Miguel de Cervantes
  * (data/cervantes_east_details.json):
  * - Foreground junction lawn pollarded tree, feathery tree, bird-of-paradise, wicker patio set and wall signs (IMG_3202, IMG_2444)
- * - Two massive procedural candelabra Euphorbia behind the brick steps and planter (IMG_2442, IMG_3202)
+ * - Two massive candelabra Euphorbia behind the brick steps and planter, from the shared winged model (IMG_2442, IMG_3202)
  * - Further north lawn pollarded tree, flowering shrub, bougainvillea over the arched garden door, kerb sign and corner lantern (IMG_2446)
  * - Junction dark-green lantern on the south-west kerb corner of the Picasso raised grass strip (IMG_3202, IMG_2444)
  * - Pebble-mosaic paving divider bands and flush utility inspection covers (IMG_3202, IMG_3203)
@@ -157,100 +158,6 @@ function noDogsSignTexture(): THREE.CanvasTexture {
     g.lineTo(98, 98);
     g.stroke();
   });
-}
-
-/**
- * Massive procedural candelabra Euphorbia (Euphorbia candelabrum / ingens, IMG_2442, IMG_3202):
- * gnarled woody lower trunk rising into two tiers of fluted green ribbed upright arms.
- */
-function massiveCandelabraEuphorbia(height: number, armCount: number, seed: number, name: string): THREE.Group {
-  const rng = seeded(seed);
-  const g = new THREE.Group();
-  g.name = name;
-
-  const barkMat = new THREE.MeshStandardMaterial({ color: "#606354", roughness: 0.92 });
-  const stemMat = new THREE.MeshStandardMaterial({ color: "#486b38", roughness: 0.78 });
-  const armMat = new THREE.MeshStandardMaterial({ color: "#557a42", roughness: 0.74 });
-  const tipMat = new THREE.MeshStandardMaterial({ color: "#6b9150", roughness: 0.7 });
-
-  // Woody lower trunk with slight organic lean
-  const trunkH = height * 0.36;
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, trunkH, 7), barkMat);
-  trunk.position.y = trunkH / 2;
-  trunk.rotation.z = (rng() - 0.5) * 0.1;
-  trunk.castShadow = trunk.receiveShadow = true;
-  g.add(trunk);
-
-  // Central green ribbed column rising above the woody base
-  const coreH = height * 0.74;
-  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, coreH, 6), stemMat);
-  core.position.y = trunkH * 0.75 + coreH / 2;
-  core.castShadow = core.receiveShadow = true;
-  g.add(core);
-
-  const coreCap = new THREE.Mesh(new THREE.SphereGeometry(0.11, 6, 5), tipMat);
-  coreCap.position.y = trunkH * 0.75 + coreH;
-  coreCap.castShadow = true;
-  g.add(coreCap);
-
-  const up = new THREE.Vector3(0, 1, 0);
-
-  // Primary + secondary tiers of ribbed candelabra arms
-  for (let i = 0; i < armCount; i++) {
-    const az = i * 2.39996 + (rng() - 0.5) * 0.28;
-    const tier = i / armCount;
-    const baseY = height * (0.24 + tier * 0.34);
-    const reach = 0.32 + rng() * 0.56;
-    const topY = height * (0.64 + rng() * 0.36);
-    const dx = Math.cos(az);
-    const dz = Math.sin(az);
-
-    const p0 = new THREE.Vector3(dx * 0.1, baseY, dz * 0.1);
-    const p1 = new THREE.Vector3(dx * reach, baseY + 0.18 + rng() * 0.14, dz * reach);
-    const elbowLen = p0.distanceTo(p1);
-    const elbow = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.088, elbowLen, 5), armMat);
-    elbow.position.copy(p0).add(p1).multiplyScalar(0.5);
-    elbow.quaternion.setFromUnitVectors(up, p1.clone().sub(p0).normalize());
-    elbow.castShadow = elbow.receiveShadow = true;
-    g.add(elbow);
-
-    const rise = Math.max(0.45, topY - p1.y);
-    const armR = 0.064 + rng() * 0.018;
-    const arm = new THREE.Mesh(new THREE.CylinderGeometry(armR * 0.88, armR, rise, 5), i % 2 === 0 ? armMat : stemMat);
-    arm.position.set(p1.x, p1.y + rise / 2, p1.z);
-    arm.castShadow = arm.receiveShadow = true;
-    g.add(arm);
-
-    const tip = new THREE.Mesh(new THREE.SphereGeometry(armR * 0.88, 6, 4), tipMat);
-    tip.position.set(p1.x, p1.y + rise, p1.z);
-    tip.castShadow = true;
-    g.add(tip);
-
-    // Secondary outer offshoot on roughly half of the primary arms for dense candelabra crown
-    if (i % 2 === 0 && rise > 0.85) {
-      const subAz = az + (rng() - 0.5) * 0.7;
-      const subBaseY = p1.y + rise * (0.3 + rng() * 0.28);
-      const subReach = 0.2 + rng() * 0.18;
-      const q0 = new THREE.Vector3(p1.x, subBaseY, p1.z);
-      const q1 = new THREE.Vector3(p1.x + Math.cos(subAz) * subReach, subBaseY + 0.12, p1.z + Math.sin(subAz) * subReach);
-      const subElbow = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.062, q0.distanceTo(q1), 5), armMat);
-      subElbow.position.copy(q0).add(q1).multiplyScalar(0.5);
-      subElbow.quaternion.setFromUnitVectors(up, q1.clone().sub(q0).normalize());
-      subElbow.castShadow = true;
-      g.add(subElbow);
-
-      const subRise = Math.max(0.35, (p1.y + rise - q1.y) * (0.72 + rng() * 0.25));
-      const subArm = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.056, subRise, 5), armMat);
-      subArm.position.set(q1.x, q1.y + subRise / 2, q1.z);
-      subArm.castShadow = true;
-      g.add(subArm);
-
-      const subTip = new THREE.Mesh(new THREE.SphereGeometry(0.048, 5, 4), tipMat);
-      subTip.position.set(q1.x, q1.y + subRise, q1.z);
-      g.add(subTip);
-    }
-  }
-  return g;
 }
 
 /** Simple woven/wicker round patio table and 4 curved-back wicker chairs (IMG_3202). */
@@ -644,7 +551,8 @@ export function addCervantesEastDetails(scene: THREE.Scene): void {
   // 2. Two massive candelabra cacti (Euphorbia) behind the brick steps & planter (IMG_2442, IMG_3202)
   for (const item of data.candelabraCacti.items) {
     const [cx, cz] = at(item.s, item.o);
-    const cactus = massiveCandelabraEuphorbia(item.height, item.arms, item.seed, item.id);
+    const cactus = candelabraCactus({ height: item.height, spread: item.spread, seed: item.seed, trunks: item.trunks, trunkRadius: item.trunkRadius, stemScale: item.stemScale });
+    cactus.name = item.id;
     cactus.position.set(cx, siteY(cx, cz) + DATUM - 0.08, cz);
     root.add(cactus);
   }
