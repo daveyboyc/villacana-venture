@@ -22,13 +22,113 @@
   },
   "patios": [
     {
+      "id": "picasso-patio-n0a",
+      "name": "Calle de Picasso \u00b7 corner house front border (part4)",
+      "terrace": "6265501",
+      "kind": "front-border",
+      "s0": 0.72,
+      "s1": 7.95,
+      "oFront": -0.96,
+      "oBack": -3.05,
+      "gate": [
+        6.4,
+        7.8
+      ],
+      "openEntry": true,
+      "bench": false,
+      "furniture": "pots",
+      "climber": null,
+      "accent": "tree",
+      "northWall": true,
+      "southWall": false,
+      "evidence": [
+        "IMG_3131.jpg",
+        "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg"
+      ],
+      "trust": "Estimated from IMG_3131 and Dave\u2019s Google 3D top-down view (Imagery \u00a9 Google 2026) against restored Catastro wing 6265501UF1366N_part4: low white front wall with clipped hedge along Calle de Picasso turning along Calle de Juan Gris, with an open entry to the brown doorway on the south side.",
+      "ring": [
+        [
+          -122.33,
+          -59.24
+        ],
+        [
+          -118.62,
+          -53.03
+        ],
+        [
+          -120.42,
+          -51.96
+        ],
+        [
+          -124.12,
+          -58.17
+        ]
+      ]
+    },
+    {
+      "id": "picasso-patio-n0b",
+      "name": "Calle de Picasso \u00b7 corner house front patio (part5)",
+      "terrace": "6265501",
+      "kind": "patio-garden",
+      "s0": 7.95,
+      "s1": 14.3,
+      "oFront": -0.96,
+      "oBack": -5.55,
+      "recess": [
+        11.2,
+        14.3,
+        -9.6
+      ],
+      "gate": [
+        12.7,
+        13.9
+      ],
+      "apronDepth": 1.8,
+      "bench": true,
+      "furniture": "bistro",
+      "climber": "bougainvillea",
+      "accent": "shrub",
+      "northWall": false,
+      "southWall": false,
+      "evidence": [
+        "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg"
+      ],
+      "trust": "Inferred. Recessed front garden between restored Catastro 6265501UF1366N_part5 and Calle de Picasso traced from Esri World Imagery zoom 19 and Dave\u2019s Google 3D top-down view (Imagery \u00a9 Google 2026); wall and gate style from IMG_3196.jpg.",
+      "ring": [
+        [
+          -118.62,
+          -53.03
+        ],
+        [
+          -115.37,
+          -47.58
+        ],
+        [
+          -122.79,
+          -43.15
+        ],
+        [
+          -124.38,
+          -45.81
+        ],
+        [
+          -120.9,
+          -47.89
+        ],
+        [
+          -122.56,
+          -50.68
+        ]
+      ]
+    },
+    {
       "id": "picasso-patio-n1",
       "name": "Calle de Picasso \u00b7 north terrace front patio 1",
       "terrace": "6265501",
       "kind": "patio-garden",
       "s0": 14.3,
       "s1": 21.1,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -6.4,
       "gate": [
         14.6,
@@ -45,12 +145,12 @@
       "trust": "Inferred. Outline traced from Esri World Imagery zoom 19 between registry 6265501UF1366N_part6 and Calle de Picasso; low wall, picket gate, hedge and terracotta walk style taken from IMG_3196.jpg.",
       "ring": [
         [
-          -115.53,
-          -47.48
+          -115.37,
+          -47.58
         ],
         [
-          -112.05,
-          -41.64
+          -111.88,
+          -41.74
         ],
         [
           -116.55,
@@ -69,7 +169,7 @@
       "kind": "patio-garden",
       "s0": 21.1,
       "s1": 28.2,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -6.4,
       "gate": [
         21.4,
@@ -86,12 +186,12 @@
       "trust": "Inferred. Outline traced from Esri World Imagery zoom 19 between registry 6265501UF1366N_part6 and Calle de Picasso (white party wall visible on aerial at s=21.1); fittings inferred from IMG_3196.jpg.",
       "ring": [
         [
-          -112.05,
-          -41.64
+          -111.88,
+          -41.74
         ],
         [
-          -108.41,
-          -35.54
+          -108.25,
+          -35.64
         ],
         [
           -112.92,
@@ -110,7 +210,7 @@
       "kind": "patio-garden",
       "s0": 28.2,
       "s1": 34.7,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -6.3,
       "recess": [
         28.2,
@@ -132,12 +232,12 @@
       "trust": "Inferred. L-shaped recessed garden traced from Esri World Imagery zoom 19 against registry 6265501UF1366N_part7; fittings inferred from IMG_3196.jpg.",
       "ring": [
         [
-          -108.41,
-          -35.54
+          -108.25,
+          -35.64
         ],
         [
-          -105.08,
-          -29.96
+          -104.91,
+          -30.06
         ],
         [
           -109.5,
@@ -164,7 +264,7 @@
       "kind": "front-border",
       "s0": 34.7,
       "s1": 41.5,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -3.1,
       "gate": [
         40.0,
@@ -180,12 +280,12 @@
       "trust": "Inferred. Narrow hedged front border traced from Esri World Imagery zoom 19 in front of projecting wing 6265501UF1366N_part8.",
       "ring": [
         [
-          -105.08,
-          -29.96
+          -104.91,
+          -30.06
         ],
         [
-          -101.59,
-          -24.12
+          -101.43,
+          -24.22
         ],
         [
           -103.27,
@@ -204,7 +304,7 @@
       "kind": "patio-garden",
       "s0": 47.0,
       "s1": 53.7,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -9.7,
       "gate": [
         52.2,
@@ -221,12 +321,12 @@
       "trust": "Inferred. North recessed garden of middle terrace traced from Esri World Imagery zoom 19 against registry 6266801UF1366N_part6 (mature tree canopy visible on aerial); wall and gate style from IMG_3196.jpg.",
       "ring": [
         [
-          -98.78,
-          -19.4
+          -98.61,
+          -19.5
         ],
         [
-          -95.34,
-          -13.65
+          -95.18,
+          -13.74
         ],
         [
           -102.68,
@@ -245,7 +345,7 @@
       "kind": "front-border",
       "s0": 53.7,
       "s1": 60.0,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -2.95,
       "bench": false,
       "furniture": "none",
@@ -257,12 +357,12 @@
       "trust": "Inferred. Shallow planted front border between projecting wing 6266801UF1366N_part3 and Calle de Picasso.",
       "ring": [
         [
-          -95.34,
-          -13.65
+          -95.18,
+          -13.74
         ],
         [
-          -92.11,
-          -8.24
+          -91.95,
+          -8.33
         ],
         [
           -93.66,
@@ -281,7 +381,7 @@
       "kind": "patio-garden",
       "s0": 60.0,
       "s1": 66.8,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -6.1,
       "gate": [
         60.8,
@@ -298,12 +398,12 @@
       "trust": "Inferred. Recessed central patio bay of 6266801UF1366N_part3 traced from Esri World Imagery zoom 19; wall, gate and walk style from IMG_3196.jpg.",
       "ring": [
         [
-          -92.11,
-          -8.24
+          -91.95,
+          -8.33
         ],
         [
-          -88.63,
-          -2.4
+          -88.47,
+          -2.49
         ],
         [
           -92.88,
@@ -322,7 +422,7 @@
       "kind": "front-border",
       "s0": 66.8,
       "s1": 73.6,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -2.85,
       "bench": false,
       "furniture": "none",
@@ -334,12 +434,12 @@
       "trust": "Inferred. Shallow planted front border between projecting wing 6266801UF1366N_part3 and Calle de Picasso.",
       "ring": [
         [
-          -88.63,
-          -2.4
+          -88.47,
+          -2.49
         ],
         [
-          -85.15,
-          3.44
+          -84.98,
+          3.35
         ],
         [
           -86.61,
@@ -358,7 +458,7 @@
       "kind": "patio-garden",
       "s0": 73.6,
       "s1": 80.3,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -9.7,
       "gate": [
         73.9,
@@ -375,12 +475,12 @@
       "trust": "Inferred. South recessed garden of middle terrace traced from Esri World Imagery zoom 19 against 6266801UF1366N_part7 beside Calle Cervantes; fittings inferred from IMG_3196.jpg.",
       "ring": [
         [
-          -85.15,
-          3.44
+          -84.98,
+          3.35
         ],
         [
-          -81.71,
-          9.2
+          -81.55,
+          9.1
         ],
         [
           -89.06,
@@ -399,7 +499,7 @@
       "kind": "verge",
       "s0": 85.8,
       "s1": 92.7,
-      "oFront": -1.05,
+      "oFront": -0.96,
       "oBack": -1.75,
       "bench": false,
       "furniture": "none",
@@ -411,12 +511,12 @@
       "trust": "Inferred. Narrow white-kerbed planted verge between projecting wing 6365201UF1366N_part2 and Calle de Picasso.",
       "ring": [
         [
-          -78.81,
-          13.87
+          -78.73,
+          13.82
         ],
         [
-          -75.27,
-          19.79
+          -75.2,
+          19.75
         ],
         [
           -75.87,
@@ -435,7 +535,7 @@
       "kind": "patio-garden",
       "s0": 92.7,
       "s1": 99.2,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -6.1,
       "recess": [
         95.9,
@@ -457,12 +557,12 @@
       "trust": "Inferred. L-shaped recessed front patio traced from Esri World Imagery zoom 19 against 6365201UF1366N_part15; fittings inferred from IMG_3196.jpg.",
       "ring": [
         [
-          -75.36,
-          19.85
+          -75.2,
+          19.75
         ],
         [
-          -72.03,
-          25.43
+          -71.87,
+          25.33
         ],
         [
           -79.11,
@@ -489,7 +589,7 @@
       "kind": "patio-garden",
       "s0": 99.2,
       "s1": 106.0,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -5.0,
       "gate": [
         104.4,
@@ -506,12 +606,12 @@
       "trust": "Inferred. Front patio traced from Esri World Imagery zoom 19 against 6365201UF1366N_part16 north half; fittings inferred from IMG_3196.jpg.",
       "ring": [
         [
-          -72.03,
-          25.43
+          -71.87,
+          25.33
         ],
         [
-          -68.54,
-          31.27
+          -68.38,
+          31.17
         ],
         [
           -71.85,
@@ -530,7 +630,7 @@
       "kind": "patio-garden",
       "s0": 106.0,
       "s1": 112.9,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -5.0,
       "gate": [
         111.2,
@@ -549,12 +649,12 @@
       "trust": "Inferred from Esri World Imagery zoom 19 and IMG_3196.jpg (which shows a tiled porch, low rounded white garden wall, dark timber picket gate, clipped hedge, terracotta walk with central grass strip, and white bench-pier with yellow-blue azulejo tile; exact house match not yet confirmed).",
       "ring": [
         [
-          -68.54,
-          31.27
+          -68.38,
+          31.17
         ],
         [
-          -65.01,
-          37.19
+          -64.85,
+          37.1
         ],
         [
           -68.32,
@@ -573,7 +673,7 @@
       "kind": "patio-garden",
       "s0": 112.9,
       "s1": 119.2,
-      "oFront": -1.15,
+      "oFront": -0.96,
       "oBack": -6.1,
       "recess": [
         112.9,
@@ -595,12 +695,12 @@
       "trust": "Inferred. L-shaped recessed front garden traced from Esri World Imagery zoom 19 against 6365201UF1366N_part17; fittings inferred from IMG_3196.jpg.",
       "ring": [
         [
-          -65.01,
-          37.19
+          -64.85,
+          37.1
         ],
         [
-          -61.78,
-          42.6
+          -61.62,
+          42.51
         ],
         [
           -66.03,
@@ -627,7 +727,7 @@
       "kind": "verge",
       "s0": 119.2,
       "s1": 126.1,
-      "oFront": -1.05,
+      "oFront": -0.96,
       "oBack": -1.75,
       "bench": false,
       "furniture": "none",
@@ -639,12 +739,12 @@
       "trust": "Inferred. Narrow white-kerbed planted verge between projecting wing 6365201UF1366N_part18 and Calle de Picasso near Calle Eva.",
       "ring": [
         [
-          -61.7,
-          42.55
+          -61.62,
+          42.51
         ],
         [
-          -58.16,
-          48.48
+          -58.08,
+          48.43
         ],
         [
           -58.76,

@@ -26,8 +26,8 @@ export function addLoiraBoundary(scene: THREE.Scene): void {
     const shape = new THREE.Shape();
     const start = i === 0 ? 0 : -thickness / 2;
     const end = i === points.length - 2 ? length : length + thickness / 2;
-    shape.moveTo(start, -0.18);
-    shape.lineTo(end, -0.18);
+    shape.moveTo(start, -0.35);
+    shape.lineTo(end, -0.35);
     shape.lineTo(end, height);
     const openings = windows.filter(window => window.segment === i).sort((a, b) => b.along - a.along);
     for (const window of openings) {
@@ -55,7 +55,7 @@ export function addLoiraBoundary(scene: THREE.Scene): void {
     for (let k = 0; k < coords.count; k++) {
       const s = coords.getX(k), across = coords.getZ(k) - thickness / 2;
       const x = a[0] + dx * s - dz * across, z = a[1] + dz * s + dx * across;
-      coords.setXYZ(k, x, coords.getY(k) + siteY(a[0] + dx * s, a[1] + dz * s) + 0.06, z);
+      coords.setXYZ(k, x, coords.getY(k) + siteY(a[0] + dx * s, a[1] + dz * s) + 0.25, z);
     }
     geometry.computeVertexNormals();
     const mesh = new THREE.Mesh(geometry, plaster);
@@ -65,7 +65,7 @@ export function addLoiraBoundary(scene: THREE.Scene): void {
     for (const window of openings) {
       const x = a[0] + dx * window.along, z = a[1] + dz * window.along;
       const frame = windowFittings(window, thickness, iron, tile);
-      frame.position.set(x, siteY(x, z) + 0.06, z);
+      frame.position.set(x, siteY(x, z) + 0.25, z);
       frame.rotation.y = -Math.atan2(dz, dx);
       wall.add(frame);
     }

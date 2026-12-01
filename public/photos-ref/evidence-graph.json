@@ -1,14 +1,14 @@
 {
  "version": 1,
- "inputDigest": "3df15a392cc2a0db03528ef3a6e1063e7dab4bf184e213a1017b06d3fc8b7ec4",
+ "inputDigest": "4743cfe34666674609cb3b5b9b463d2aaa9aebcad44e1a53182ce5e072224ceb",
  "summary": {
   "unplaced": 4,
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 616,
-  "photosCitedByModel": 294,
-  "modelFeaturesWithPhotoCitations": 335
+  "features": 624,
+  "photosCitedByModel": 295,
+  "modelFeaturesWithPhotoCitations": 339
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -190,6 +190,13 @@
    "evidence": []
   },
   {
+   "id": "building:6165502UF1366N_part1",
+   "name": "6165502UF1366N_part1",
+   "kind": "building",
+   "source": "registry",
+   "passage": false
+  },
+  {
    "id": "building:6263501UF1366S_part1",
    "name": "6263501UF1366S_part1",
    "kind": "building",
@@ -353,6 +360,13 @@
    "passage": false
   },
   {
+   "id": "building:6265501UF1366N_part1",
+   "name": "6265501UF1366N_part1",
+   "kind": "building",
+   "source": "registry",
+   "passage": false
+  },
+  {
    "id": "building:6265501UF1366N_part2",
    "name": "6265501UF1366N_part2",
    "kind": "building",
@@ -362,6 +376,20 @@
   {
    "id": "building:6265501UF1366N_part3",
    "name": "6265501UF1366N_part3",
+   "kind": "building",
+   "source": "registry",
+   "passage": false
+  },
+  {
+   "id": "building:6265501UF1366N_part4",
+   "name": "6265501UF1366N_part4",
+   "kind": "building",
+   "source": "registry",
+   "passage": false
+  },
+  {
+   "id": "building:6265501UF1366N_part5",
+   "name": "6265501UF1366N_part5",
    "kind": "building",
    "source": "registry",
    "passage": false
@@ -3640,7 +3668,9 @@
    "kind": "reference feature",
    "source": "photo/aerial interpretation; about 1 m",
    "evidence": [
-    "IMG_3134.jpg"
+    "IMG_3134.jpg",
+    "IMG_3135.jpg",
+    "IMG_3136.jpg"
    ]
   },
   {
@@ -4771,6 +4801,25 @@
    "evidence": []
   },
   {
+   "id": "picasso_front_patios.json:picasso-patio-n0a",
+   "name": "Calle de Picasso · corner house front border (part4)",
+   "kind": "reference feature",
+   "source": "Estimated from IMG_3131 and Dave’s Google 3D top-down view (Imagery © Google 2026) against restored Catastro wing 6265501UF1366N_part4: low white front wall with clipped hedge along Calle de Picasso turning along Calle de Juan Gris, with an open entry to the brown doorway on the south side.",
+   "evidence": [
+    "IMG_3131.jpg",
+    "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg"
+   ]
+  },
+  {
+   "id": "picasso_front_patios.json:picasso-patio-n0b",
+   "name": "Calle de Picasso · corner house front patio (part5)",
+   "kind": "reference feature",
+   "source": "Inferred. Recessed front garden between restored Catastro 6265501UF1366N_part5 and Calle de Picasso traced from Esri World Imagery zoom 19 and Dave’s Google 3D top-down view (Imagery © Google 2026); wall and gate style from IMG_3196.jpg.",
+   "evidence": [
+    "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg"
+   ]
+  },
+  {
    "id": "picasso_front_patios.json:picasso-patio-n1",
    "name": "Calle de Picasso · north terrace front patio 1",
    "kind": "reference feature",
@@ -5225,7 +5274,7 @@
    "id": "ground_plan_north_lanes.json:juan-gris-paving",
    "name": "Calle de Juan Gris terracotta footpath",
    "kind": "reference feature",
-   "source": "The Esri aerial shows a pale band to Pintor Dalí. Its continuation as Juan Gris paving is inferred from the adjoining photographed lane. IMG_3136, IMG_3146 and IMG_3152 show four square courses with pale grout and grey edge mortar.",
+   "source": "The Esri aerial shows a pale band to Pintor Dalí. Its continuation as Juan Gris paving is inferred from the adjoining photographed lane. IMG_3136, IMG_3146 and IMG_3152 show four square courses with pale grout and grey edge mortar. Raised by 0.215 m (+0.27 m total) so it meets Calle de Picasso, Calle Alberto and the brick entrance path level without a step.",
    "evidence": [
     "IMG_3133.jpg",
     "IMG_3136.jpg",
@@ -5352,20 +5401,22 @@
    "id": "ground_plan_picasso.json:picasso-west-lawn-strip",
    "name": "Lawn strip west of the entry lane, with the CALLE DE PICASSO plinth",
    "kind": "reference feature",
-   "source": "The narrow lawn between the brick path and the house gardens, with the white CALLE DE PICASSO plinth on it (IMG_3131). Traced from Dave's Google 3D top-down screenshot (Imagery © Google 2026) registered to the aerial, about 1.5 m. It is cut short at the car-park outline's north edge, which overlies the rest (discrepancy picasso-car-park-west-edge-gardens).",
+   "source": "The lawn strip between Calle de Picasso (west edge at o=+0.96), the brick-edged entrance path (east), Calle de Juan Gris (north, flush along juan-gris-paving's south edge, IMG_3132), and the raised west car-park lawn (south, meeting picasso-west-lawn at s=9.15), carrying the CALLE DE PICASSO plinth and lantern (IMG_3131). Raised to +0.24 m to match picasso-west-lawn and sit cleanly beside the +0.27 m paths. Traced from Dave's Google 3D top-down screenshot (Imagery © Google 2026) and Esri World Imagery zoom 19.",
    "evidence": [
     "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg",
-    "IMG_3131.jpg"
+    "IMG_3131.jpg",
+    "IMG_3132.jpg"
    ]
   },
   {
    "id": "ground_plan_picasso.json:picasso-west-brick-path",
    "name": "Terracotta path between the entry lane and the lawn strip",
    "kind": "reference feature",
-   "source": "Terracotta tiles with a brick edge along the asphalt (IMG_3131); the photo shows octagon-pattern tiles, drawn here like the Juan Gris paving it joins at the north end. Traced from Dave's Google 3D top-down screenshot (Imagery © Google 2026) registered to the aerial, about 1.5 m.",
+   "source": "Terracotta walkway along the east side of the lawn strip with a brick border along the asphalt entry lane (IMG_3131), trimmed flush to the south edge of juan-gris-paving at the north end so the two tiled surfaces meet cleanly without overlapping. Raised by 0.22 m (+0.275 m total) to sit cleanly at road/path datum. Traced from Dave's Google 3D top-down screenshot (Imagery © Google 2026) registered to the aerial.",
    "evidence": [
     "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg",
-    "IMG_3131.jpg"
+    "IMG_3131.jpg",
+    "IMG_3132.jpg"
    ]
   },
   {
@@ -5604,6 +5655,24 @@
    "evidence": [
     "IMG_2553.jpg",
     "IMG_2549.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:juan-gris-corner-house-north",
+   "name": "juan gris corner house north",
+   "kind": "reference feature",
+   "source": "IMG_3134 looks west down Calle de Juan Gris along the north face of corner wing 6265501UF1366N_part4: plain white plaster wall with a ground-floor window above a low hedged planter bed, and no projecting brown tiled porch roofs or balconies.",
+   "evidence": [
+    "IMG_3134.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:juan-gris-corner-house-east",
+   "name": "juan gris corner house east",
+   "kind": "reference feature",
+   "source": "IMG_3131 looks across the CALLE DE PICASSO plinth at the east face of corner wing 6265501UF1366N_part4: plain white plaster wall with a recessed window and brown doorway on the left behind the low hedged wall, with no projecting tiled porch roofs.",
+   "evidence": [
+    "IMG_3131.jpg"
    ]
   },
   {
@@ -29253,6 +29322,20 @@
   },
   {
    "from": "photo:IMG_3131.jpg",
+   "to": "building:6265501UF1366N_part4",
+   "relation": "possibly-in-view",
+   "distance": 19.1,
+   "angleOffset": 16.5
+  },
+  {
+   "from": "photo:IMG_3131.jpg",
+   "to": "building:6265501UF1366N_part5",
+   "relation": "possibly-in-view",
+   "distance": 23.8,
+   "angleOffset": 33.4
+  },
+  {
+   "from": "photo:IMG_3131.jpg",
    "to": "building:6265501UF1366N_part9",
    "relation": "possibly-in-view",
    "distance": 37.8,
@@ -29308,6 +29391,12 @@
   },
   {
    "from": "photo:IMG_3131.jpg",
+   "to": "picasso_front_patios.json:picasso-patio-n0a",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3131.jpg",
    "to": "ground_plan_picasso.json:picasso-north-entrance-asphalt",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -29331,16 +29420,41 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_3131.jpg",
+   "to": "plain_fronts.json:juan-gris-corner-house-east",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3132.jpg",
    "to": "street:loira",
    "relation": "camera-nearby",
    "gap": 2.0
   },
   {
+   "from": "photo:IMG_3132.jpg",
+   "to": "ground_plan_picasso.json:picasso-west-lawn-strip",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3132.jpg",
+   "to": "ground_plan_picasso.json:picasso-west-brick-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3133.jpg",
    "to": "street:loira",
    "relation": "camera-nearby",
    "gap": 0
+  },
+  {
+   "from": "photo:IMG_3133.jpg",
+   "to": "building:6265501UF1366N_part1",
+   "relation": "possibly-in-view",
+   "distance": 39.8,
+   "angleOffset": 32.5
   },
   {
    "from": "photo:IMG_3133.jpg",
@@ -29368,6 +29482,13 @@
   },
   {
    "from": "photo:IMG_3134.jpg",
+   "to": "building:6265501UF1366N_part4",
+   "relation": "possibly-in-view",
+   "distance": 13.2,
+   "angleOffset": 27.2
+  },
+  {
+   "from": "photo:IMG_3134.jpg",
    "to": "building:6265501UF1366N_part12",
    "relation": "possibly-in-view",
    "distance": 26.1,
@@ -29382,13 +29503,6 @@
   },
   {
    "from": "photo:IMG_3134.jpg",
-   "to": "building:6265501UF1366N_part2",
-   "relation": "possibly-in-view",
-   "distance": 42.3,
-   "angleOffset": 31.2
-  },
-  {
-   "from": "photo:IMG_3134.jpg",
    "to": "lane_walls.json:juan-gris-east-hedge",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -29396,6 +29510,12 @@
   {
    "from": "photo:IMG_3134.jpg",
    "to": "lane_walls.json:juan-gris-east-screen",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3134.jpg",
+   "to": "plain_fronts.json:juan-gris-corner-house-north",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -29413,7 +29533,20 @@
   },
   {
    "from": "photo:IMG_3135.jpg",
+   "to": "building:6265501UF1366N_part1",
+   "relation": "possibly-in-view",
+   "distance": 29.7,
+   "angleOffset": 14.7
+  },
+  {
+   "from": "photo:IMG_3135.jpg",
    "to": "lane_walls.json:juan-gris-east-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3135.jpg",
+   "to": "lane_walls.json:juan-gris-east-screen",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -29437,7 +29570,20 @@
   },
   {
    "from": "photo:IMG_3136.jpg",
+   "to": "building:6265501UF1366N_part1",
+   "relation": "possibly-in-view",
+   "distance": 28.5,
+   "angleOffset": 13.2
+  },
+  {
+   "from": "photo:IMG_3136.jpg",
    "to": "lane_walls.json:juan-gris-east-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3136.jpg",
+   "to": "lane_walls.json:juan-gris-east-screen",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -29468,17 +29614,17 @@
   },
   {
    "from": "photo:IMG_3137.jpg",
+   "to": "building:6265501UF1366N_part1",
+   "relation": "possibly-in-view",
+   "distance": 20.5,
+   "angleOffset": 28.0
+  },
+  {
+   "from": "photo:IMG_3137.jpg",
    "to": "building:6265501UF1366N_part2",
    "relation": "possibly-in-view",
    "distance": 28.2,
    "angleOffset": 14.2
-  },
-  {
-   "from": "photo:IMG_3137.jpg",
-   "to": "building:6265501UF1366N_part3",
-   "relation": "possibly-in-view",
-   "distance": 29.1,
-   "angleOffset": 6.4
   },
   {
    "from": "photo:IMG_3138.jpg",
@@ -29515,6 +29661,13 @@
   },
   {
    "from": "photo:IMG_3139.jpg",
+   "to": "building:6265501UF1366N_part5",
+   "relation": "possibly-in-view",
+   "distance": 14.1,
+   "angleOffset": 30.7
+  },
+  {
+   "from": "photo:IMG_3139.jpg",
    "to": "building:6265501UF1366N_part12",
    "relation": "possibly-in-view",
    "distance": 15.2,
@@ -29528,23 +29681,30 @@
    "angleOffset": 22.7
   },
   {
-   "from": "photo:IMG_3139.jpg",
-   "to": "building:6265501UF1366N_part6",
-   "relation": "possibly-in-view",
-   "distance": 23.2,
-   "angleOffset": 22.1
-  },
-  {
    "from": "photo:IMG_3140.jpg",
    "to": "street:loira",
    "relation": "camera-nearby",
    "gap": 1.0
   },
   {
+   "from": "photo:IMG_3140.jpg",
+   "to": "building:6265501UF1366N_part1",
+   "relation": "possibly-in-view",
+   "distance": 16.9,
+   "angleOffset": 34.1
+  },
+  {
    "from": "photo:IMG_3141.jpg",
    "to": "street:loira",
    "relation": "camera-nearby",
    "gap": 1.2
+  },
+  {
+   "from": "photo:IMG_3141.jpg",
+   "to": "building:6265501UF1366N_part1",
+   "relation": "possibly-in-view",
+   "distance": 14.5,
+   "angleOffset": 23.0
   },
   {
    "from": "photo:IMG_3141.jpg",
@@ -29563,6 +29723,13 @@
    "to": "street:loira",
    "relation": "camera-nearby",
    "gap": 1.3
+  },
+  {
+   "from": "photo:IMG_3142.jpg",
+   "to": "building:6265501UF1366N_part1",
+   "relation": "possibly-in-view",
+   "distance": 10.1,
+   "angleOffset": 28.3
   },
   {
    "from": "photo:IMG_3142.jpg",
@@ -29684,6 +29851,13 @@
   },
   {
    "from": "photo:IMG_3146.jpg",
+   "to": "building:6165502UF1366N_part1",
+   "relation": "possibly-in-view",
+   "distance": 38.8,
+   "angleOffset": 6.0
+  },
+  {
+   "from": "photo:IMG_3146.jpg",
    "to": "building:6266601UF1366N_part3",
    "relation": "possibly-in-view",
    "distance": 41.2,
@@ -29715,6 +29889,13 @@
   },
   {
    "from": "photo:IMG_3147.jpg",
+   "to": "building:6165502UF1366N_part1",
+   "relation": "possibly-in-view",
+   "distance": 35.0,
+   "angleOffset": 5.1
+  },
+  {
+   "from": "photo:IMG_3147.jpg",
    "to": "lane_walls.json:juan-gris-middle-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -29733,6 +29914,13 @@
   },
   {
    "from": "photo:IMG_3148.jpg",
+   "to": "building:6165502UF1366N_part1",
+   "relation": "possibly-in-view",
+   "distance": 27.9,
+   "angleOffset": 0.5
+  },
+  {
+   "from": "photo:IMG_3148.jpg",
    "to": "building:6165501UF1366N_part6",
    "relation": "possibly-in-view",
    "distance": 38.7,
@@ -29743,6 +29931,13 @@
    "to": "street:loira",
    "relation": "camera-nearby",
    "gap": 4.2
+  },
+  {
+   "from": "photo:IMG_3149.jpg",
+   "to": "building:6165502UF1366N_part1",
+   "relation": "possibly-in-view",
+   "distance": 19.5,
+   "angleOffset": 12.0
   },
   {
    "from": "photo:IMG_3149.jpg",
@@ -29798,6 +29993,13 @@
    "to": "street:loira",
    "relation": "camera-nearby",
    "gap": 4.0
+  },
+  {
+   "from": "photo:IMG_3152.jpg",
+   "to": "building:6165502UF1366N_part1",
+   "relation": "possibly-in-view",
+   "distance": 16.1,
+   "angleOffset": 3.9
   },
   {
    "from": "photo:IMG_3152.jpg",
@@ -30939,6 +31141,18 @@
   {
    "from": "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg",
    "to": "picasso_car_park.json:picasso-car-park-exit-barrier",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg",
+   "to": "picasso_front_patios.json:picasso-patio-n0a",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg",
+   "to": "picasso_front_patios.json:picasso-patio-n0b",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },

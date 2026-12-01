@@ -1,14 +1,14 @@
 {
  "version": 1,
- "inputDigest": "3df15a392cc2a0db03528ef3a6e1063e7dab4bf184e213a1017b06d3fc8b7ec4",
+ "inputDigest": "4743cfe34666674609cb3b5b9b463d2aaa9aebcad44e1a53182ce5e072224ceb",
  "summary": {
   "unplaced": 4,
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 616,
-  "photosCitedByModel": 294,
-  "modelFeaturesWithPhotoCitations": 335
+  "features": 624,
+  "photosCitedByModel": 295,
+  "modelFeaturesWithPhotoCitations": 339
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -24062,6 +24062,16 @@
    "nearby": [],
    "inViewCandidates": [
     {
+     "id": "building:6265501UF1366N_part4",
+     "distance": 19.1,
+     "angleOffset": 16.5
+    },
+    {
+     "id": "building:6265501UF1366N_part5",
+     "distance": 23.8,
+     "angleOffset": 33.4
+    },
+    {
      "id": "building:6265501UF1366N_part9",
      "distance": 37.8,
      "angleOffset": 32.1
@@ -24076,10 +24086,12 @@
     "picasso_entrance_details.json:lantern",
     "picasso_entrance_details.json:planting",
     "picasso_car_park.json:picasso-car-park-north-barrier",
+    "picasso_front_patios.json:picasso-patio-n0a",
     "ground_plan_picasso.json:picasso-north-entrance-asphalt",
     "ground_plan_picasso.json:picasso-entry-planter",
     "ground_plan_picasso.json:picasso-west-lawn-strip",
-    "ground_plan_picasso.json:picasso-west-brick-path"
+    "ground_plan_picasso.json:picasso-west-brick-path",
+    "plain_fronts.json:juan-gris-corner-house-east"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -24106,7 +24118,10 @@
     }
    ],
    "inViewCandidates": [],
-   "citedBy": [],
+   "citedBy": [
+    "ground_plan_picasso.json:picasso-west-lawn-strip",
+    "ground_plan_picasso.json:picasso-west-brick-path"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -113.4,
@@ -24131,7 +24146,13 @@
      "gap": 0
     }
    ],
-   "inViewCandidates": [],
+   "inViewCandidates": [
+    {
+     "id": "building:6265501UF1366N_part1",
+     "distance": 39.8,
+     "angleOffset": 32.5
+    }
+   ],
    "citedBy": [
     "loira_boundary.json:loira-resort-wall",
     "ground_plan_north_lanes.json:juan-gris-paving"
@@ -24168,6 +24189,11 @@
    ],
    "inViewCandidates": [
     {
+     "id": "building:6265501UF1366N_part4",
+     "distance": 13.2,
+     "angleOffset": 27.2
+    },
+    {
      "id": "building:6265501UF1366N_part12",
      "distance": 26.1,
      "angleOffset": 34.1
@@ -24176,16 +24202,12 @@
      "id": "building:6265501UF1366N_part9",
      "distance": 33.3,
      "angleOffset": 24.6
-    },
-    {
-     "id": "building:6265501UF1366N_part2",
-     "distance": 42.3,
-     "angleOffset": 31.2
     }
    ],
    "citedBy": [
     "lane_walls.json:juan-gris-east-hedge",
-    "lane_walls.json:juan-gris-east-screen"
+    "lane_walls.json:juan-gris-east-screen",
+    "plain_fronts.json:juan-gris-corner-house-north"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -24217,9 +24239,16 @@
      "gap": 3.6
     }
    ],
-   "inViewCandidates": [],
+   "inViewCandidates": [
+    {
+     "id": "building:6265501UF1366N_part1",
+     "distance": 29.7,
+     "angleOffset": 14.7
+    }
+   ],
    "citedBy": [
     "lane_walls.json:juan-gris-east-hedge",
+    "lane_walls.json:juan-gris-east-screen",
     "loira_boundary.json:loira-resort-wall",
     "juan_gris_pergolas.json:juan-gris-pergola-east"
    ],
@@ -24247,9 +24276,16 @@
      "gap": 0
     }
    ],
-   "inViewCandidates": [],
+   "inViewCandidates": [
+    {
+     "id": "building:6265501UF1366N_part1",
+     "distance": 28.5,
+     "angleOffset": 13.2
+    }
+   ],
    "citedBy": [
     "lane_walls.json:juan-gris-east-hedge",
+    "lane_walls.json:juan-gris-east-screen",
     "juan_gris_pergolas.json:juan-gris-pergola-east",
     "ground_plan_north_lanes.json:juan-gris-paving"
    ],
@@ -24284,14 +24320,14 @@
      "angleOffset": 12.8
     },
     {
+     "id": "building:6265501UF1366N_part1",
+     "distance": 20.5,
+     "angleOffset": 28.0
+    },
+    {
      "id": "building:6265501UF1366N_part2",
      "distance": 28.2,
      "angleOffset": 14.2
-    },
-    {
-     "id": "building:6265501UF1366N_part3",
-     "distance": 29.1,
-     "angleOffset": 6.4
     }
    ],
    "citedBy": [],
@@ -24363,6 +24399,11 @@
    ],
    "inViewCandidates": [
     {
+     "id": "building:6265501UF1366N_part5",
+     "distance": 14.1,
+     "angleOffset": 30.7
+    },
+    {
      "id": "building:6265501UF1366N_part12",
      "distance": 15.2,
      "angleOffset": 8.4
@@ -24371,11 +24412,6 @@
      "id": "building:6265501UF1366N_part9",
      "distance": 16.8,
      "angleOffset": 22.7
-    },
-    {
-     "id": "building:6265501UF1366N_part6",
-     "distance": 23.2,
-     "angleOffset": 22.1
     }
    ],
    "citedBy": [],
@@ -24403,7 +24439,13 @@
      "gap": 1.0
     }
    ],
-   "inViewCandidates": [],
+   "inViewCandidates": [
+    {
+     "id": "building:6265501UF1366N_part1",
+     "distance": 16.9,
+     "angleOffset": 34.1
+    }
+   ],
    "citedBy": [],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -24429,7 +24471,13 @@
      "gap": 1.2
     }
    ],
-   "inViewCandidates": [],
+   "inViewCandidates": [
+    {
+     "id": "building:6265501UF1366N_part1",
+     "distance": 14.5,
+     "angleOffset": 23.0
+    }
+   ],
    "citedBy": [
     "loira_boundary.json:loira-resort-wall",
     "ground_plan_north_lanes.json:juan-gris-paving"
@@ -24459,6 +24507,11 @@
     }
    ],
    "inViewCandidates": [
+    {
+     "id": "building:6265501UF1366N_part1",
+     "distance": 10.1,
+     "angleOffset": 28.3
+    },
     {
      "id": "building:6266601UF1366N_part2",
      "distance": 41.7,
@@ -24638,6 +24691,11 @@
    ],
    "inViewCandidates": [
     {
+     "id": "building:6165502UF1366N_part1",
+     "distance": 38.8,
+     "angleOffset": 6.0
+    },
+    {
      "id": "building:6266601UF1366N_part3",
      "distance": 41.2,
      "angleOffset": 33.4
@@ -24672,7 +24730,13 @@
      "gap": 2.2
     }
    ],
-   "inViewCandidates": [],
+   "inViewCandidates": [
+    {
+     "id": "building:6165502UF1366N_part1",
+     "distance": 35.0,
+     "angleOffset": 5.1
+    }
+   ],
    "citedBy": [
     "lane_walls.json:juan-gris-middle-bed",
     "juan_gris_pergolas.json:juan-gris-pergola-middle"
@@ -24702,6 +24766,11 @@
     }
    ],
    "inViewCandidates": [
+    {
+     "id": "building:6165502UF1366N_part1",
+     "distance": 27.9,
+     "angleOffset": 0.5
+    },
     {
      "id": "building:6165501UF1366N_part6",
      "distance": 38.7,
@@ -24734,6 +24803,11 @@
     }
    ],
    "inViewCandidates": [
+    {
+     "id": "building:6165502UF1366N_part1",
+     "distance": 19.5,
+     "angleOffset": 12.0
+    },
     {
      "id": "building:6165501UF1366N_part4",
      "distance": 40.2,
@@ -24820,6 +24894,11 @@
     }
    ],
    "inViewCandidates": [
+    {
+     "id": "building:6165502UF1366N_part1",
+     "distance": 16.1,
+     "angleOffset": 3.9
+    },
     {
      "id": "building:6165501UF1366N_part4",
      "distance": 37.1,

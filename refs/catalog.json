@@ -24546,10 +24546,12 @@
    "picasso_entrance_details.json:lantern",
    "picasso_entrance_details.json:planting",
    "picasso_car_park.json:picasso-car-park-north-barrier",
+   "picasso_front_patios.json:picasso-patio-n0a",
    "ground_plan_picasso.json:picasso-north-entrance-asphalt",
    "ground_plan_picasso.json:picasso-entry-planter",
    "ground_plan_picasso.json:picasso-west-lawn-strip",
-   "ground_plan_picasso.json:picasso-west-brick-path"
+   "ground_plan_picasso.json:picasso-west-brick-path",
+   "plain_fronts.json:juan-gris-corner-house-east"
   ],
   "looksAt": [
    -115.6,
@@ -24587,7 +24589,10 @@
    "altitude": 4.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "ground_plan_picasso.json:picasso-west-lawn-strip",
+   "ground_plan_picasso.json:picasso-west-brick-path"
+  ],
   "looksAt": [
    -119.4,
    -65.3
@@ -24640,7 +24645,7 @@
    "ground_plan_north_lanes.json:juan-gris-paving",
    "backdrop.json:aerial-trees",
    "loira_boundary.json:loira-resort-wall",
-   "street:loira"
+   "plain_fronts.json:juan-gris-corner-house-north"
   ],
   "subject": "White boundary wall and terracotta path"
  },
@@ -24670,7 +24675,8 @@
   },
   "citedBy": [
    "lane_walls.json:juan-gris-east-hedge",
-   "lane_walls.json:juan-gris-east-screen"
+   "lane_walls.json:juan-gris-east-screen",
+   "plain_fronts.json:juan-gris-corner-house-north"
   ],
   "looksAt": [
    -123.5,
@@ -24712,6 +24718,7 @@
   },
   "citedBy": [
    "lane_walls.json:juan-gris-east-hedge",
+   "lane_walls.json:juan-gris-east-screen",
    "loira_boundary.json:loira-resort-wall",
    "juan_gris_pergolas.json:juan-gris-pergola-east"
   ],
@@ -24724,7 +24731,7 @@
    "loira_boundary.json:loira-resort-wall",
    "backdrop.json:aerial-trees",
    "ground_plan_north_lanes.json:juan-gris-paving",
-   "street:loira"
+   "plain_fronts.json:juan-gris-corner-house-north"
   ],
   "subject": "Juan Gris east wall opening, cropped reveal and tiled sill"
  },
@@ -24753,6 +24760,7 @@
   },
   "citedBy": [
    "lane_walls.json:juan-gris-east-hedge",
+   "lane_walls.json:juan-gris-east-screen",
    "juan_gris_pergolas.json:juan-gris-pergola-east",
    "ground_plan_north_lanes.json:juan-gris-paving"
   ],
@@ -24764,8 +24772,8 @@
   "looksAtFeatures": [
    "street:loira",
    "backdrop.json:aerial-trees",
-   "loira_boundary.json:loira-resort-wall",
-   "ground_plan_north_lanes.json:juan-gris-paving"
+   "juan_gris_pergolas.json:juan-gris-pergola-east",
+   "loira_boundary.json:loira-resort-wall"
   ]
  },
  {
@@ -25414,8 +25422,8 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "juan_gris_pergolas.json:juan-gris-pergola-west",
-   "ground_plan_north_lanes.json:juan-gris-paving"
+   "ground_plan_north_lanes.json:juan-gris-paving",
+   "juan_gris_pergolas.json:juan-gris-pergola-west"
   ],
   "subject": "Terracotta paving, wall and grille along Juan Gris"
  },
@@ -26822,6 +26830,8 @@
    "picasso_entrance_details.json:planting",
    "picasso_car_park.json:picasso-car-park-north-barrier",
    "picasso_car_park.json:picasso-car-park-exit-barrier",
+   "picasso_front_patios.json:picasso-patio-n0a",
+   "picasso_front_patios.json:picasso-patio-n0b",
    "ground_plan_picasso.json:picasso-north-entrance-asphalt",
    "ground_plan_picasso.json:picasso-gatehouse-island",
    "ground_plan_picasso.json:picasso-gatehouse-lawn",

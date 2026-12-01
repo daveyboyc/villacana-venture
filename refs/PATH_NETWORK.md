@@ -18,7 +18,7 @@ Canonical inspector: `/?view=map&network=1`. Source content tags, citations and 
 - tracedSides: 0
 - tunnelCandidates: 11
 - confirmedUniqueTunnels: unresolved
-- registryOutlines: 230
+- registryOutlines: 234
 
 ## Area gaps
 

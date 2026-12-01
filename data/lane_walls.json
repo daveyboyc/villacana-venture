@@ -6,7 +6,7 @@
   "walls": [
     {
       "id": "elena-south-lawn-west-wall",
-      "name": "Elena south · white wall with two brown doors west of the junction lawns",
+      "name": "Elena south \u00b7 white wall with two brown doors west of the junction lawns",
       "area": "elena",
       "points": [
         [
@@ -56,7 +56,7 @@
     },
     {
       "id": "elena-south-mouth-patio-wall",
-      "name": "Elena south · low patio wall on the east side of the lane mouth",
+      "name": "Elena south \u00b7 low patio wall on the east side of the lane mouth",
       "area": "elena",
       "points": [
         [
@@ -75,11 +75,11 @@
       "evidence": [
         "IMG_2358.jpg"
       ],
-      "basis": "IMG_2358, from the roof north of Cervantes looking south-south-east down Calle Elena, shows on the left of the lane mouth a paved patio in front of a house door hung with bougainvillea, closed off from the lane by a low white wall about waist high with a hedge and the lamp post outside it. Built from the end of the existing Cervantes south wall east of Elena (data/cervantes_patio_walls.json, cervantes-patio-south-3) to the north-west corner of registry 6265601UF1366N_part1, about 1.4 m east of the lane centreline. Height by eye; whether it has a gate is not visible. The Google satellite view (Imagery © Google 2026, zoom 21, fetched 16 November 2026) shows a white line along the west edge of the red-tiled patio, which supports the lane-side line; in IMG_2358 the wall that shows clearly is the one across the patio's north side."
+      "basis": "IMG_2358, from the roof north of Cervantes looking south-south-east down Calle Elena, shows on the left of the lane mouth a paved patio in front of a house door hung with bougainvillea, closed off from the lane by a low white wall about waist high with a hedge and the lamp post outside it. Built from the end of the existing Cervantes south wall east of Elena (data/cervantes_patio_walls.json, cervantes-patio-south-3) to the north-west corner of registry 6265601UF1366N_part1, about 1.4 m east of the lane centreline. Height by eye; whether it has a gate is not visible. The Google satellite view (Imagery \u00a9 Google 2026, zoom 21, fetched 16 November 2026) shows a white line along the west edge of the red-tiled patio, which supports the lane-side line; in IMG_2358 the wall that shows clearly is the one across the patio's north side."
     },
     {
       "id": "jorge-garden-east-wall",
-      "name": "Calle Jorge · tall patio wall with lantern and meter box at the east side of the cactus garden",
+      "name": "Calle Jorge \u00b7 tall patio wall with lantern and meter box at the east side of the cactus garden",
       "area": "seaward-lanes",
       "points": [
         [
@@ -102,7 +102,7 @@
     },
     {
       "id": "jorge-patio-wall-117",
-      "name": "Calle Jorge · patio wall from the house corner to the planter at 117.5 m",
+      "name": "Calle Jorge \u00b7 patio wall from the house corner to the planter at 117.5 m",
       "area": "seaward-lanes",
       "points": [
         [
@@ -123,7 +123,7 @@
     },
     {
       "id": "jorge-patio-wall-124",
-      "name": "Calle Jorge · patio wall between the last patio and the plinth lawn at 124.5 m",
+      "name": "Calle Jorge \u00b7 patio wall between the last patio and the plinth lawn at 124.5 m",
       "area": "seaward-lanes",
       "points": [
         [
@@ -144,7 +144,7 @@
     },
     {
       "id": "cervantes-north-garden-wall-west",
-      "name": "Cervantes west · white garden wall on the north side, Dalí exit to the Elena garden door",
+      "name": "Cervantes west \u00b7 white garden wall on the north side, Dal\u00ed exit to the Elena garden door",
       "area": "cervantes",
       "points": [
         [
@@ -166,11 +166,11 @@
         "IMG_2275.jpg",
         "IMG_2264.jpg"
       ],
-      "basis": "Between the Dalí exit and the Elena junction the north side of the lane is a white garden wall about 1.5-1.8 m high, with bougainvillea over it and banana leaves behind, set back behind a planted bed (IMG_2274 looking north-east, IMG_2468 and IMG_2264 looking west, IMG_2275 at the exit). The model had open paving here up to the houses 6 m back. The line, 2.0 m off the centreline, is where the three photographed patio partitions behind it end (data/cervantes_north_patios.json) and the garden door's wall stands (data/cervantes_garden_door.json), which it meets at its west end. West end at the exit planter. No door asserted: none shows from the lane, though the patios behind must have one. 17 November 2026: east end moved 1.0 m west with the garden door wall it meets (data/cervantes_garden_door.json, task elena-junction-lawns-roof)."
+      "basis": "Between the Dal\u00ed exit and the Elena junction the north side of the lane is a white garden wall about 1.5-1.8 m high, with bougainvillea over it and banana leaves behind, set back behind a planted bed (IMG_2274 looking north-east, IMG_2468 and IMG_2264 looking west, IMG_2275 at the exit). The model had open paving here up to the houses 6 m back. The line, 2.0 m off the centreline, is where the three photographed patio partitions behind it end (data/cervantes_north_patios.json) and the garden door's wall stands (data/cervantes_garden_door.json), which it meets at its west end. West end at the exit planter. No door asserted: none shows from the lane, though the patios behind must have one. 17 November 2026: east end moved 1.0 m west with the garden door wall it meets (data/cervantes_garden_door.json, task elena-junction-lawns-roof)."
     },
     {
       "id": "cervantes-south-garden-wall-alberto",
-      "name": "Cervantes · tall white wall on the south side, east of the Elena patios to Calle Alberto",
+      "name": "Cervantes \u00b7 tall white wall on the south side, east of the Elena patios to Calle Alberto",
       "area": "cervantes",
       "points": [
         [
@@ -216,7 +216,7 @@
     },
     {
       "id": "cervantes-elena-patio-front-wall",
-      "name": "Cervantes south · patio wall with a brown door between the house and the Elena lawns' west wall",
+      "name": "Cervantes south \u00b7 patio wall with a brown door between the house and the Elena lawns' west wall",
       "area": "cervantes",
       "points": [
         [
@@ -252,7 +252,7 @@
     },
     {
       "id": "elena-south-cypress-wall",
-      "name": "Elena south · white wall with two cypresses at the far end of the lawns",
+      "name": "Elena south \u00b7 white wall with two cypresses at the far end of the lawns",
       "area": "elena",
       "points": [
         [
@@ -279,7 +279,7 @@
     },
     {
       "id": "elena-north-corner-patio-wall",
-      "name": "Elena north mouth · white patio wall with the CALLE DE ELENA plaque and a brown double door, round the west corner onto Cervantes",
+      "name": "Elena north mouth \u00b7 white patio wall with the CALLE DE ELENA plaque and a brown double door, round the west corner onto Cervantes",
       "area": "elena",
       "points": [
         [
@@ -324,55 +324,57 @@
     },
     {
       "id": "juan-gris-east-hedge",
-      "name": "Juan Gris · East hedge wall",
+      "name": "Juan Gris \u00b7 East hedge wall",
       "area": "north-lanes",
       "points": [
         [
-          -126.8,
-          -56.581
+          -126.71,
+          -56.55
         ],
         [
-          -125.109,
-          -57.526
+          -124.09,
+          -58.12
         ]
       ],
-      "height": 0.78,
+      "height": 0.58,
       "thickness": 0.2,
-      "raise": 0,
+      "raise": 0.25,
       "doors": [],
       "evidence": [
         "IMG_3134.jpg",
         "IMG_3135.jpg",
         "IMG_3136.jpg"
       ],
-      "basis": "The hedge shows over the lowered white wall east of the first pergola. Stations and dimensions are estimated from the unsolved sequence along the mapped paving. 25 Nov 2026: its east end moves 3.1 m west with the garden screen, which now ends at Calle de Picasso."
+      "basis": "Low white planter wall topped by a clipped hedge flush along the south edge of Calle de Juan Gris in front of the north window of restored Catastro corner wing 6265501UF1366N_part4 (IMG_3134), meeting the corner border wall (picasso-patio-n0a) at (-124.09, -58.12). Order corrected relative to juan-gris-east-screen (discrepancy juan-gris-east-walls-order)."
     },
     {
       "id": "juan-gris-east-screen",
-      "name": "Juan Gris · East garden screen",
+      "name": "Juan Gris \u00b7 East garden screen",
       "area": "north-lanes",
       "points": [
         [
-          -125.109,
-          -57.526
+          -132.01,
+          -53.34
         ],
         [
-          -122.409,
-          -59.103
+          -129.65,
+          -54.75
         ]
       ],
       "height": 1.78,
       "thickness": 0.2,
-      "raise": 0,
+      "raise": 0.25,
       "doors": [],
       "evidence": [
-        "IMG_3134.jpg"
+        "IMG_3134.jpg",
+        "IMG_3135.jpg",
+        "IMG_3136.jpg"
       ],
-      "basis": "The white garden wall steps up beside the hedge near the signed end. Stations and dimensions are estimated from the unsolved sequence along the mapped paving. 25 Nov 2026: moved 3.1 m west along its line, so that it ends at the west edge of Calle de Picasso, which leaves Juan Gris southward here between the corner garden and the lawn strip (IMG_3131, Google 3D top-down view); it had stood across the path's mouth. IMG_3134 may show the low hedged wall nearer the corner and this taller wall further west (discrepancy juan-gris-east-walls-order)."
+      "basis": "Tall white garden screen wall west of restored Catastro corner wing 6265501UF1366N_part4 carrying the east pergola along Calle de Juan Gris (IMG_3134, IMG_3135, IMG_3136). Moved west of part4 to match photo order (discrepancy juan-gris-east-walls-order)."
     },
     {
       "id": "juan-gris-middle-bed",
-      "name": "Juan Gris · Middle planting border",
+      "name": "Juan Gris \u00b7 Middle planting border",
       "area": "north-lanes",
       "points": [
         [
@@ -386,7 +388,7 @@
       ],
       "height": 0.26,
       "thickness": 0.15,
-      "raise": 0,
+      "raise": 0.22,
       "doors": [],
       "evidence": [
         "IMG_3146.jpg",
@@ -397,7 +399,7 @@
     },
     {
       "id": "juan-gris-grille-bed",
-      "name": "Juan Gris · Verge grille planting border",
+      "name": "Juan Gris \u00b7 Verge grille planting border",
       "area": "north-lanes",
       "points": [
         [
@@ -411,7 +413,7 @@
       ],
       "height": 0.24,
       "thickness": 0.15,
-      "raise": 0,
+      "raise": 0.22,
       "doors": [],
       "evidence": [
         "IMG_3152.jpg"
@@ -421,7 +423,7 @@
     },
     {
       "id": "juan-gris-west-bed",
-      "name": "Juan Gris · West planting border",
+      "name": "Juan Gris \u00b7 West planting border",
       "area": "north-lanes",
       "points": [
         [
@@ -435,7 +437,7 @@
       ],
       "height": 0.32,
       "thickness": 0.16,
-      "raise": 0,
+      "raise": 0.22,
       "doors": [],
       "evidence": [
         "IMG_3153.jpg",

@@ -17,11 +17,11 @@
     },
     "ground_plan_picasso.json:picasso-west-lawn-strip": {
       "level": "estimated",
-      "why": "Lawn strip with the plinth in IMG_3131; outline from the registered Google top-down view (about 1.5 m), cut short at the car-park outline."
+      "why": "Lawn strip with the CALLE DE PICASSO plinth and lantern in IMG_3131 and north kerb beside Juan Gris in IMG_3132; squared to Calle de Picasso, Calle de Juan Gris and picasso-west-lawn from the registered Google top-down view and Esri aerial, raised to +0.24 m. No solved camera."
     },
     "ground_plan_picasso.json:picasso-west-brick-path": {
       "level": "estimated",
-      "why": "Terracotta path with a brick edge in IMG_3131; outline from the registered Google top-down view (about 1.5 m). The photo's octagon tiles are drawn as squares."
+      "why": "Terracotta walkway with brick border along the asphalt in IMG_3131 wrapping into the Juan Gris mouth (IMG_3132); raised to +0.275 m to meet the asphalt and lanes level. No solved camera."
     },
     "picasso_entrance_details.json:wings": {
       "level": "estimated",
@@ -197,7 +197,7 @@
     },
     "parking:Picasso car park": {
       "level": "estimated",
-      "why": "East edge on the long wall's inner face (aerial). West edge at the face of the grass strip's retaining wall at the back of the west bays, 3.1 m west of their car line, with a gap where Calle Cervantes comes in (laser survey, 26 Nov 2026). The south edge and the north end are still the earlier map trace; the central bay row is read from car positions on the aerial (±1.5 m)."
+      "why": "East edge on the long wall's inner face (aerial). West edge at the face of the grass strip's retaining wall at the back of the west bays, 3.1 m west of their car line, with a gap where Calle Cervantes comes in (laser survey, 26 Nov 2026). The south edge and the north end are still the earlier map trace; the central bay row is read from car positions on the aerial (\u00b11.5 m)."
     },
     "lane_walls.json:juan-gris-east-hedge": {
       "level": "estimated",
@@ -249,7 +249,7 @@
     },
     "loira_north_outlines.json:loira-north-outlines": {
       "level": "inferred",
-      "why": "Stage-2 layout outlines west of Gregorio Restaurante running along Calle Loira and north to the Camper Park turnaround and BV House. Building and parcel outlines come from Spanish Catastro (6267301UF1366N Gregorio Beach Camper Park, 6167905UF1366N Marbella Horses stables, 6167904UF1366N BV House + pool, 6166305UF1366N west corner villa + pool); roads (Calle Nilo, Calle Támesis, Calle de la Luz north) and equestrian sand rings come from OpenStreetMap (data/villacana.osm.gz ways 46692128, 46692115, 188318996, 625813538-625813540); parcel joins checked against registered Esri World Imagery (public/map/ground.jpg) and owner Google Maps satellite screenshot (Imagery © Google, 2026). Heights, fences, pitch dividers and unphotographed yard boundaries are schematic layout outlines pending ground-level photos; no solved camera covers this area."
+      "why": "Stage-2 layout outlines west of Gregorio Restaurante running along Calle Loira and north to the Camper Park turnaround and BV House. Building and parcel outlines come from Spanish Catastro (6267301UF1366N Gregorio Beach Camper Park, 6167905UF1366N Marbella Horses stables, 6167904UF1366N BV House + pool, 6166305UF1366N west corner villa + pool); roads (Calle Nilo, Calle T\u00e1mesis, Calle de la Luz north) and equestrian sand rings come from OpenStreetMap (data/villacana.osm.gz ways 46692128, 46692115, 188318996, 625813538-625813540); parcel joins checked against registered Esri World Imagery (public/map/ground.jpg) and owner Google Maps satellite screenshot (Imagery \u00a9 Google, 2026). Heights, fences, pitch dividers and unphotographed yard boundaries are schematic layout outlines pending ground-level photos; no solved camera covers this area."
     },
     "lisa_shop_ne_outlines.json:lisa-shop-ne-outlines": {
       "level": "inferred",
@@ -257,11 +257,11 @@
     },
     "lisa_shop_details.json:lisa-shop-details": {
       "level": "estimated",
-      "why": "Calle Bolivia frontage of 6268806UF1366N traced from Dave's four Oct 2024 Google Street View screenshots (Imagery © Google; reference/google-maps/09..12-street-view-bolivia-*.jpg): Lisa's Shop occupies only the recessed SE corner bay of part4 (blue barred 'Lisa's Shop' fruit-heart window on the east return wall, round projecting Coca-Cola sign and barred Coca-Cola side window on the projecting corner, short white 'Lisa's Shop' awning over the barred dark-wood shop door, raised terracotta-and-white-diamond landing with two white-riser steps, left ramp, low right planter and dark-green tubular kerb guardrail), while part2 is a blank bougainvillea-lined white wall and the central diamond-tiled walkway leads to tan glazed residential doors under an arched Juliet balcony, fronted by smooth white-kerbed raised lawns with steel bollards and a continuous terracotta sidewalk. Roof massing, 7 north gallery windows, external east stair, two-tone green/red tennis court, Calle de la Luz parking bays and Macdonald south pool courtyard come from Apple Maps 3D (reference/apple-maps/01-3d-overview-from-north.png), Esri aerial (public/map/ground.jpg), Catastro and OSM. Graded estimated because no camera is mathematically solved."
+      "why": "Calle Bolivia frontage of 6268806UF1366N traced from Dave's four Oct 2024 Google Street View screenshots (Imagery \u00a9 Google; reference/google-maps/09..12-street-view-bolivia-*.jpg): Lisa's Shop occupies only the recessed SE corner bay of part4 (blue barred 'Lisa's Shop' fruit-heart window on the east return wall, round projecting Coca-Cola sign and barred Coca-Cola side window on the projecting corner, short white 'Lisa's Shop' awning over the barred dark-wood shop door, raised terracotta-and-white-diamond landing with two white-riser steps, left ramp, low right planter and dark-green tubular kerb guardrail), while part2 is a blank bougainvillea-lined white wall and the central diamond-tiled walkway leads to tan glazed residential doors under an arched Juliet balcony, fronted by smooth white-kerbed raised lawns with steel bollards and a continuous terracotta sidewalk. Roof massing, 7 north gallery windows, external east stair, two-tone green/red tennis court, Calle de la Luz parking bays and Macdonald south pool courtyard come from Apple Maps 3D (reference/apple-maps/01-3d-overview-from-north.png), Esri aerial (public/map/ground.jpg), Catastro and OSM. Graded estimated because no camera is mathematically solved."
     },
     "ground_plan_north_lanes.json:juan-gris-paving": {
       "level": "estimated",
-      "why": "Four terracotta courses are visible inside the wall. The west extension follows the aerial path band to Dalí and reuses the adjacent lane finish."
+      "why": "Four terracotta courses are visible inside the wall. The west extension follows the aerial path band to Dal\u00ed and reuses the adjacent lane finish."
     },
     "ground_plan_north_lanes.json:loira-west-verge": {
       "level": "inferred",
@@ -297,7 +297,7 @@
     },
     "jorge_lane.json:jorge-lane-bench": {
       "level": "estimated",
-      "why": "The bench shape is clear in IMG_2231, IMG_2232 and IMG_2596, and IMG_2182/2229 show it on the lawn side of the lane. The station is the pin cluster, ±2 to ±5 m, set 1.55 m off the centreline."
+      "why": "The bench shape is clear in IMG_2231, IMG_2232 and IMG_2596, and IMG_2182/2229 show it on the lawn side of the lane. The station is the pin cluster, \u00b12 to \u00b15 m, set 1.55 m off the centreline."
     },
     "jorge_lane.json:jorge-lane-benches-aerial": {
       "level": "inferred",
@@ -305,11 +305,11 @@
     },
     "jorge_lane.json:jorge-lane-sign": {
       "level": "estimated",
-      "why": "IMG_2597 shows the CALLE DE JORGE plinth and the black lamp beside the path. The pin is ±2.6 m, so the plinth is estimated 1.2 m off the centreline."
+      "why": "IMG_2597 shows the CALLE DE JORGE plinth and the black lamp beside the path. The pin is \u00b12.6 m, so the plinth is estimated 1.2 m off the centreline."
     },
     "jorge_lane.json:jorge-lane-fittings": {
       "level": "estimated",
-      "why": "Square tiles, the SANEA cover and grate, slot drains at the Teodoro junction, the green cover in the grass, the dragon tree (a stout forked trunk with a ball of sword leaves on each limb, IMG_2230 and IMG_2594), the candelabra tree, house 20, the CALLE DE TEODORO plaque, the one lamp post on the kerb corner and the olive by the plinth are photographed in IMG_2183, IMG_2230, IMG_2231, IMG_2233, IMG_2234, IMG_2596 and IMG_2597. Stations are read from those pins, ±2 to ±5 m, so the positions are estimated. The candelabra tree stands on the open garden lawn about 6.8 m back from the lane; that distance, its 5.6 m height and 4.2 m spread are estimates."
+      "why": "Square tiles, the SANEA cover and grate, slot drains at the Teodoro junction, the green cover in the grass, the dragon tree (a stout forked trunk with a ball of sword leaves on each limb, IMG_2230 and IMG_2594), the candelabra tree, house 20, the CALLE DE TEODORO plaque, the one lamp post on the kerb corner and the olive by the plinth are photographed in IMG_2183, IMG_2230, IMG_2231, IMG_2233, IMG_2234, IMG_2596 and IMG_2597. Stations are read from those pins, \u00b12 to \u00b15 m, so the positions are estimated. The candelabra tree stands on the open garden lawn about 6.8 m back from the lane; that distance, its 5.6 m height and 4.2 m spread are estimates."
     },
     "jorge_lane.json:jorge-lane-verge": {
       "level": "estimated",
@@ -321,7 +321,7 @@
     },
     "jorge_lane.json:jorge-lane-west": {
       "level": "estimated",
-      "why": "IMG_2280 and IMG_2696-2698 show the west entrance from the Pintor Dalí car park: sandstone flags about 2 m wide between two white-painted kerbs, a lamp post at the end of the left kerb, lawn both sides, two round clipped trees on the north lawn, a shrub border and a house with bougainvillea on the south side, a white gateway at the far end. The aerial agrees on the lawns, tree crowns and house. Kerb length, path width and plant positions are estimated to about 1 m; the flags are built to 28 m, where the aerial shows a white mark read as the gateway."
+      "why": "IMG_2280 and IMG_2696-2698 show the west entrance from the Pintor Dal\u00ed car park: sandstone flags about 2 m wide between two white-painted kerbs, a lamp post at the end of the left kerb, lawn both sides, two round clipped trees on the north lawn, a shrub border and a house with bougainvillea on the south side, a white gateway at the far end. The aerial agrees on the lawns, tree crowns and house. Kerb length, path width and plant positions are estimated to about 1 m; the flags are built to 28 m, where the aerial shows a white mark read as the gateway."
     },
     "jorge_lane.json:jorge-lane-gateway": {
       "level": "estimated",
@@ -381,7 +381,7 @@
     },
     "main_pool_lawn.json:enrique-shop-front": {
       "level": "estimated",
-      "why": "IMG_2775 and IMG_2776 show three blue box awnings lettered FISH PORTIONS · MEATS · PUBLIC PEOPLE, RACIONES · PESCADOS · CARNES · PIZZAS and BAR & RESTAURANTE ENRIQUE, a wall lantern and menu boards at the head of the steps. They are built in that order, but the storey they hang on is not modelled (gap:enrique-shop-storey), so they stand in the air at an estimated spot."
+      "why": "IMG_2775 and IMG_2776 show three blue box awnings lettered FISH PORTIONS \u00b7 MEATS \u00b7 PUBLIC PEOPLE, RACIONES \u00b7 PESCADOS \u00b7 CARNES \u00b7 PIZZAS and BAR & RESTAURANTE ENRIQUE, a wall lantern and menu boards at the head of the steps. They are built in that order, but the storey they hang on is not modelled (gap:enrique-shop-storey), so they stand in the air at an estimated spot."
     },
     "south_pool_passage.json:south-pool-dali-passage": {
       "level": "estimated",
@@ -629,7 +629,7 @@
     },
     "barraka_boardwalk.json:barraka-barbecue-boat": {
       "level": "estimated",
-      "why": "IMG_2223, IMG_2346 and IMG_2347 show a sand-filled metal boat with logs and a flame left of the green aisle; the hull is a schematic about 3.2 m long and the position is estimated to ±3 m. The thatched cooking shelter, net mound and kayaks stay unbuilt."
+      "why": "IMG_2223, IMG_2346 and IMG_2347 show a sand-filled metal boat with logs and a flame left of the green aisle; the hull is a schematic about 3.2 m long and the position is estimated to \u00b13 m. The thatched cooking shelter, net mound and kayaks stay unbuilt."
     },
     "beach_verge.json:barraka-front-shrubs": {
       "level": "estimated",
@@ -957,7 +957,7 @@
     },
     "lane_walls.json:cervantes-north-garden-wall-west": {
       "level": "estimated",
-      "why": "IMG_2274, IMG_2468, IMG_2275 and IMG_2264 show a white garden wall about 1.5-1.8 m high behind the planted bed on the north side from the Dalí exit to Elena. Its line is where the photographed patio partitions and the garden door wall stand (2.0 m off the centreline); height by eye; no door is visible from the lane. No camera is solved."
+      "why": "IMG_2274, IMG_2468, IMG_2275 and IMG_2264 show a white garden wall about 1.5-1.8 m high behind the planted bed on the north side from the Dal\u00ed exit to Elena. Its line is where the photographed patio partitions and the garden door wall stand (2.0 m off the centreline); height by eye; no door is visible from the lane. No camera is solved."
     },
     "lane_walls.json:cervantes-south-garden-wall-alberto": {
       "level": "estimated",
@@ -1145,11 +1145,11 @@
     },
     "dali_strip_levels.json:dali-apron-bed-pier": {
       "level": "estimated",
-      "why": "The pier and mailbox are photographed in IMG_3086 and IMG_3087. The pier's size is judged from the mailbox, and its position is ±0.5 m."
+      "why": "The pier and mailbox are photographed in IMG_3086 and IMG_3087. The pier's size is judged from the mailbox, and its position is \u00b10.5 m."
     },
     "dali_car_park_details.json:dali-car-park-details": {
       "level": "estimated",
-      "why": "Show-details parked cars (16 in marked bay centres), west eucalyptus tree screen, south lawn-strip bollard lamps, Eva-corner CCTV post and seaward turning-area yellow line, no-parking signs, modern lamp, gate shrub and coastal palm. All read from ground photos; no solved camera along Dalí yet."
+      "why": "Show-details parked cars (16 in marked bay centres), west eucalyptus tree screen, south lawn-strip bollard lamps, Eva-corner CCTV post and seaward turning-area yellow line, no-parking signs, modern lamp, gate shrub and coastal palm. All read from ground photos; no solved camera along Dal\u00ed yet."
     },
     "street:picasso-access": {
       "level": "inferred",
@@ -1226,6 +1226,14 @@
     "picasso_front_patios.json:picasso-patio-s6": {
       "level": "inferred",
       "why": "Inferred. Narrow white-kerbed planted verge between projecting wing 6365201UF1366N_part18 and Calle de Picasso near Calle Eva."
+    },
+    "picasso_front_patios.json:picasso-patio-n0a": {
+      "level": "estimated",
+      "why": "Estimated from IMG_3131 and Dave\u2019s Google 3D top-down view (Imagery \u00a9 Google 2026) against restored Catastro wing 6265501UF1366N_part4: low white wall with clipped hedge along Calle de Picasso turning along Calle de Juan Gris, with an open entry to the brown doorway on the south side. No solved camera."
+    },
+    "picasso_front_patios.json:picasso-patio-n0b": {
+      "level": "inferred",
+      "why": "Inferred. Recessed front garden between restored Catastro 6265501UF1366N_part5 and Calle de Picasso traced from Esri World Imagery zoom 19 and Dave\u2019s Google 3D top-down view (Imagery \u00a9 Google 2026); wall and gate style from IMG_3196.jpg."
     }
   },
   "gaps": [
@@ -1259,7 +1267,7 @@
     },
     {
       "id": "gap:elena-east-patios",
-      "name": "Elena north · patios behind the garden wall",
+      "name": "Elena north \u00b7 patios behind the garden wall",
       "at": [
         -146.5,
         40.5
@@ -1274,7 +1282,7 @@
     },
     {
       "id": "gap:elena-25-courtyard",
-      "name": "CALLE ELENA 25 · covered passage and inner courtyard",
+      "name": "CALLE ELENA 25 \u00b7 covered passage and inner courtyard",
       "at": [
         -121.75,
         59.26
@@ -1287,7 +1295,7 @@
     },
     {
       "id": "gap:elena-walkway-east-steps",
-      "name": "CALLE ELENA 18-36 walkway · two steps and ramp at the east portal",
+      "name": "CALLE ELENA 18-36 walkway \u00b7 two steps and ramp at the east portal",
       "at": [
         -154.5,
         38.5
@@ -1301,7 +1309,7 @@
     },
     {
       "id": "gap:cervantes-east-planter-front",
-      "name": "Cervantes junction · lane-edge wall east of the garden-door planter",
+      "name": "Cervantes junction \u00b7 lane-edge wall east of the garden-door planter",
       "at": [
         -150.97,
         55.18
@@ -1314,7 +1322,7 @@
     },
     {
       "id": "gap:north-pool-west-terrace-tree",
-      "name": "North pool · spreading tree leaning over the north-west raised terrace",
+      "name": "North pool \u00b7 spreading tree leaning over the north-west raised terrace",
       "at": [
         -193.0,
         20.8
@@ -1383,7 +1391,7 @@
     },
     {
       "id": "gap:dali-house-fronts",
-      "name": "Pintor Dalí · house arches, palms and the seaward modern lamp",
+      "name": "Pintor Dal\u00ed \u00b7 house arches, palms and the seaward modern lamp",
       "at": [
         -154.0,
         160.0
@@ -1670,7 +1678,7 @@
     },
     {
       "id": "gap:jorge-silvia-lawn-wall",
-      "name": "Calle Jorge at Calle Silvia · white wall round the north-east corner of the south-pool lawn",
+      "name": "Calle Jorge at Calle Silvia \u00b7 white wall round the north-east corner of the south-pool lawn",
       "at": [
         -91.04,
         170.05
@@ -1683,7 +1691,7 @@
     },
     {
       "id": "gap:jorge-south-recesses",
-      "name": "Calle Jorge east stretch · gaps between the south-side house blocks",
+      "name": "Calle Jorge east stretch \u00b7 gaps between the south-side house blocks",
       "at": [
         -43.03,
         149.18
@@ -1696,7 +1704,7 @@
     },
     {
       "id": "gap:cervantes-east-seat-steps",
-      "name": "Cervantes east · white seat pillar and two brick-edged flights into the north garden",
+      "name": "Cervantes east \u00b7 white seat pillar and two brick-edged flights into the north garden",
       "at": [
         -92.81,
         20.02
@@ -1709,7 +1717,7 @@
     },
     {
       "id": "gap:cervantes-south-wall-door-72",
-      "name": "Cervantes east of Elena · second door in the south wall",
+      "name": "Cervantes east of Elena \u00b7 second door in the south wall",
       "at": [
         -131.65,
         46.26
@@ -1722,7 +1730,7 @@
     },
     {
       "id": "gap:cervantes-east-south-lawn-kerb",
-      "name": "Cervantes east · lawn and low rounded kerb on the south side by the seat",
+      "name": "Cervantes east \u00b7 lawn and low rounded kerb on the south side by the seat",
       "at": [
         -90.02,
         21.38
@@ -1735,7 +1743,7 @@
     },
     {
       "id": "gap:cervantes-alberto-south-return",
-      "name": "Cervantes at Alberto · the south wall turning down Calle Alberto",
+      "name": "Cervantes at Alberto \u00b7 the south wall turning down Calle Alberto",
       "at": [
         -113.45,
         36.75
@@ -1747,7 +1755,7 @@
     },
     {
       "id": "gap:elena-north-west-lower-bed",
-      "name": "Elena north · lower bed along the house front north of the corner",
+      "name": "Elena north \u00b7 lower bed along the house front north of the corner",
       "at": [
         -151.0,
         46.5
