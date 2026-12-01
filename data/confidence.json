@@ -1234,6 +1234,58 @@
     "picasso_front_patios.json:picasso-patio-n0b": {
       "level": "inferred",
       "why": "Inferred. Recessed front garden between restored Catastro 6265501UF1366N_part5 and Calle de Picasso traced from Esri World Imagery zoom 19 and Dave\u2019s Google 3D top-down view (Imagery \u00a9 Google 2026); wall and gate style from IMG_3196.jpg."
+    },
+    "lane_walls.json:juan-gris-east-low-wall": {
+      "level": "estimated",
+      "why": "Low stepped white garden wall with clipped hedges west of the east pergola screen up to the brick-and-pebble spur (IMG_3135, IMG_3136). Estimated along the traced lane; no solved camera."
+    },
+    "lane_walls.json:juan-gris-spur-west-wall": {
+      "level": "estimated",
+      "why": "White garden wall closing the patio between the brick-and-pebble spur and restored Catastro wing 6265501UF1366N_part1 (IMG_3141). Estimated; no solved camera."
+    },
+    "lane_walls.json:juan-gris-alberto-west-wall": {
+      "level": "estimated",
+      "why": "Tall white patio wall west of Calle Alberto behind juan-gris-middle-bed carrying the CALLE DE ALBERTO plaque (IMG_3143) and a closed timber patio door (IMG_3147). Estimated; no solved camera."
+    },
+    "lane_walls.json:juan-gris-alberto-corner-bed": {
+      "level": "estimated",
+      "why": "Low white planting border continuing juan-gris-middle-bed east to the Calle Alberto corner (IMG_3143, IMG_3146). Estimated; no solved camera."
+    },
+    "lane_walls.json:juan-gris-mid-west-wall": {
+      "level": "estimated",
+      "why": "Tall white patio wall with a closed timber door running west from the middle pergola toward the grille opening (IMG_3147, IMG_3148). Estimated; no solved camera."
+    },
+    "lane_walls.json:juan-gris-mid-west-bed": {
+      "level": "estimated",
+      "why": "Low white planting border along the foot of the middle-west patio wall (IMG_3148, IMG_3149). Estimated; no solved camera."
+    },
+    "lane_walls.json:juan-gris-grille-patio-wall": {
+      "level": "estimated",
+      "why": "Tall white patio wall behind juan-gris-grille-bed with a closed timber garden door just west of the grille pergola (IMG_3149, IMG_3152). Estimated; no solved camera."
+    },
+    "lane_walls.json:juan-gris-west-patio-wall": {
+      "level": "estimated",
+      "why": "Tall plain white patio wall rising behind juan-gris-west-bed and the west pergola (IMG_3153-3155). Estimated; no solved camera."
+    },
+    "lane_walls.json:juan-gris-dali-patio-wall": {
+      "level": "inferred",
+      "why": "Inferred continuation of the white house-side patio wall along the far-western stretch of Calle de Juan Gris toward Calle Pintor Dal\u00ed (background of IMG_3153-3155 and Esri World Imagery zoom 19)."
+    },
+    "lane_walls.json:juan-gris-dali-bed": {
+      "level": "inferred",
+      "why": "Inferred low white planting border continuing along the south side of Calle de Juan Gris toward the Calle Pintor Dal\u00ed bend (background of IMG_3153, IMG_3155 and Esri aerial)."
+    },
+    "lane_walls.json:juan-gris-middle-west-bed": {
+      "level": "estimated",
+      "why": "Low white planting kerb continuing juan-gris-middle-bed west under the middle pergola (IMG_3146, IMG_3147); unsolved cameras."
+    },
+    "lane_walls.json:juan-gris-grille-east-bed": {
+      "level": "estimated",
+      "why": "Low white planting kerb opposite the verge grille east of juan-gris-grille-door (IMG_3149, IMG_3152); unsolved cameras."
+    },
+    "lane_walls.json:juan-gris-west-pergola-bed": {
+      "level": "estimated",
+      "why": "Low white planting kerb continuing juan-gris-west-bed west under the west pergola to juan-gris-dali-bed (IMG_3153, IMG_3155); unsolved cameras."
     }
   },
   "gaps": [

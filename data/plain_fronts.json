@@ -362,6 +362,26 @@
    "evidence": [
     "IMG_3131.jpg"
    ]
+  },
+  {
+   "id": "juan-gris-part1-north",
+   "box": [
+    -154.0,
+    -45.5,
+    -143.5,
+    -38.0
+   ],
+   "facing": [
+    -0.51,
+    -0.86
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "IMG_3141 and IMG_3142 look west down Calle de Juan Gris past the north wall of restored Catastro wing 6265501UF1366N_part1: plain white plastered wall with a single recessed window under a shallow arched drip-moulding, and no projecting brown tiled porch roofs or balconies.",
+   "evidence": [
+    "IMG_3141.jpg",
+    "IMG_3142.jpg"
+   ]
   }
  ],
  "parapets": [

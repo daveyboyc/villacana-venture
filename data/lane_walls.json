@@ -446,6 +446,381 @@
       ],
       "basis": "A low white wall contains the bed before the western span. Stations and dimensions are estimated from the unsolved sequence along the mapped paving.",
       "kind": "planting-border"
+    },
+    {
+      "id": "juan-gris-east-low-wall",
+      "name": "Juan Gris \u00b7 East hedged garden wall",
+      "area": "north-lanes",
+      "points": [
+        [
+          -136.38,
+          -50.99
+        ],
+        [
+          -132.06,
+          -53.43
+        ]
+      ],
+      "height": 0.62,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3135.jpg",
+        "IMG_3136.jpg"
+      ],
+      "basis": "Low stepped white garden wall topped with clipped hedges west of the east pergola screen running up to the brick-and-pebble spur (IMG_3135, IMG_3136). Estimated along the traced lane."
+    },
+    {
+      "id": "juan-gris-spur-west-wall",
+      "name": "Juan Gris \u00b7 Garden wall west of brick spur",
+      "area": "north-lanes",
+      "points": [
+        [
+          -144.73,
+          -45.93
+        ],
+        [
+          -139.07,
+          -49.33
+        ]
+      ],
+      "height": 1.45,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3141.jpg",
+        "IMG_3138.jpg"
+      ],
+      "basis": "White garden wall enclosing the patio between the brick-and-pebble spur and restored Catastro wing 6265501UF1366N_part1 (IMG_3141). Leaves the spur mouth open."
+    },
+    {
+      "id": "juan-gris-alberto-west-wall",
+      "name": "Juan Gris \u00b7 Tall patio wall west of Calle Alberto",
+      "area": "north-lanes",
+      "points": [
+        [
+          -166.86,
+          -30.26
+        ],
+        [
+          -157.71,
+          -36.97
+        ],
+        [
+          -155.61,
+          -33.56
+        ]
+      ],
+      "height": 1.95,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3143.jpg",
+        "IMG_3146.jpg",
+        "IMG_3147.jpg"
+      ],
+      "basis": "Tall white patio wall behind the planted border west of Calle Alberto, turning south along the west edge of Calle Alberto to meet 6266601UF1366N_part2 and carrying the east-facing CALLE DE ALBERTO plaque (IMG_3143, IMG_3144, IMG_3146). Leaves Calle Alberto completely open."
+    },
+    {
+      "id": "juan-gris-alberto-corner-bed",
+      "name": "Juan Gris \u00b7 Calle Alberto corner planting border",
+      "area": "north-lanes",
+      "points": [
+        [
+          -159.89,
+          -35.99
+        ],
+        [
+          -157.56,
+          -37.69
+        ],
+        [
+          -155.19,
+          -33.82
+        ]
+      ],
+      "height": 0.26,
+      "thickness": 0.15,
+      "raise": 0.22,
+      "doors": [],
+      "kind": "planting-border",
+      "evidence": [
+        "IMG_3143.jpg",
+        "IMG_3146.jpg"
+      ],
+      "basis": "Low white planting kerb continuing juan-gris-middle-bed east to the Calle Alberto corner and wrapping south along the east-facing return wall beneath the CALLE DE ALBERTO plaque (IMG_3143, IMG_3144), keeping Calle Alberto open."
+    },
+    {
+      "id": "juan-gris-mid-west-wall",
+      "name": "Juan Gris \u00b7 Middle-west patio wall",
+      "area": "north-lanes",
+      "points": [
+        [
+          -178.78,
+          -23.3
+        ],
+        [
+          -166.86,
+          -30.26
+        ]
+      ],
+      "height": 1.95,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [
+        {
+          "id": "juan-gris-mid-west-door",
+          "at": [
+            -171.52,
+            -27.54
+          ],
+          "width": 0.92,
+          "height": 1.85
+        },
+        {
+          "id": "juan-gris-alberto-door",
+          "at": [
+            -168.07,
+            -29.55
+          ],
+          "width": 0.92,
+          "height": 1.85
+        }
+      ],
+      "evidence": [
+        "IMG_3147.jpg",
+        "IMG_3148.jpg"
+      ],
+      "basis": "Tall white patio wall running west from the middle pergola join toward the grille opening, with two closed brown timber doors including the sunlit door immediately west of the middle pergola (IMG_3147, IMG_3148)."
+    },
+    {
+      "id": "juan-gris-mid-west-bed",
+      "name": "Juan Gris \u00b7 Middle-west planting border",
+      "area": "north-lanes",
+      "points": [
+        [
+          -178.86,
+          -23.84
+        ],
+        [
+          -172.64,
+          -27.46
+        ]
+      ],
+      "height": 0.26,
+      "thickness": 0.15,
+      "raise": 0.22,
+      "doors": [],
+      "kind": "planting-border",
+      "evidence": [
+        "IMG_3148.jpg",
+        "IMG_3149.jpg"
+      ],
+      "basis": "Low white planting border along the foot of the middle-west patio wall (IMG_3148, IMG_3149)."
+    },
+    {
+      "id": "juan-gris-grille-patio-wall",
+      "name": "Juan Gris \u00b7 Verge grille patio wall",
+      "area": "north-lanes",
+      "points": [
+        [
+          -190.04,
+          -16.38
+        ],
+        [
+          -179.14,
+          -23.09
+        ]
+      ],
+      "height": 1.95,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [
+        {
+          "id": "juan-gris-grille-door",
+          "at": [
+            -184.42,
+            -19.84
+          ],
+          "width": 0.92,
+          "height": 1.85
+        }
+      ],
+      "evidence": [
+        "IMG_3149.jpg",
+        "IMG_3152.jpg"
+      ],
+      "basis": "Tall white patio wall behind juan-gris-grille-bed with a closed brown timber garden door just west of the grille pergola (IMG_3152). Leaves the north-row archway alley open at its west end (IMG_3157)."
+    },
+    {
+      "id": "juan-gris-west-patio-wall",
+      "name": "Juan Gris \u00b7 West patio wall",
+      "area": "north-lanes",
+      "points": [
+        [
+          -205.92,
+          -9.21
+        ],
+        [
+          -198.5,
+          -12.78
+        ],
+        [
+          -192.68,
+          -14.9
+        ]
+      ],
+      "height": 2.15,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3154.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Tall plain white patio wall rising behind juan-gris-west-bed and the west pergola (IMG_3153-3155)."
+    },
+    {
+      "id": "juan-gris-dali-patio-wall",
+      "name": "Juan Gris \u00b7 Far-west patio wall to Calle Pintor Dal\u00ed",
+      "area": "north-lanes",
+      "points": [
+        [
+          -227.09,
+          2.96
+        ],
+        [
+          -224.9,
+          1.13
+        ],
+        [
+          -215.01,
+          -4.27
+        ],
+        [
+          -206.01,
+          -9.17
+        ]
+      ],
+      "height": 1.75,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3154.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Inferred continuation of the white house-side patio wall along the far-western stretch of Calle de Juan Gris visible in the background of IMG_3153-3155 and on the Esri aerial, ending clear of the Calle Pintor Dal\u00ed mouth."
+    },
+    {
+      "id": "juan-gris-dali-bed",
+      "name": "Juan Gris \u00b7 Far-west planting border to Calle Pintor Dal\u00ed",
+      "area": "north-lanes",
+      "points": [
+        [
+          -224.44,
+          0.3
+        ],
+        [
+          -215.24,
+          -4.71
+        ],
+        [
+          -206.51,
+          -9.47
+        ]
+      ],
+      "height": 0.3,
+      "thickness": 0.16,
+      "raise": 0.22,
+      "doors": [],
+      "kind": "planting-border",
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Inferred low white planting border continuing along the south side of Calle de Juan Gris toward the Calle Pintor Dal\u00ed bend (background of IMG_3153, IMG_3155 and Esri aerial)."
+    },
+    {
+      "id": "juan-gris-middle-west-bed",
+      "name": "Juan Gris \u00b7 Middle pergola planting border",
+      "area": "north-lanes",
+      "points": [
+        [
+          -166.74,
+          -30.96
+        ],
+        [
+          -162.75,
+          -33.89
+        ]
+      ],
+      "height": 0.26,
+      "thickness": 0.15,
+      "raise": 0.22,
+      "doors": [],
+      "kind": "planting-border",
+      "evidence": [
+        "IMG_3146.jpg",
+        "IMG_3147.jpg"
+      ],
+      "basis": "Low white planting kerb continuing juan-gris-middle-bed west under the middle pergola to the seg 6/7 bend (IMG_3146, IMG_3147)."
+    },
+    {
+      "id": "juan-gris-grille-east-bed",
+      "name": "Juan Gris \u00b7 Verge grille east planting border",
+      "area": "north-lanes",
+      "points": [
+        [
+          -183.87,
+          -20.76
+        ],
+        [
+          -179.48,
+          -23.46
+        ]
+      ],
+      "height": 0.24,
+      "thickness": 0.15,
+      "raise": 0.22,
+      "doors": [],
+      "kind": "planting-border",
+      "evidence": [
+        "IMG_3149.jpg",
+        "IMG_3151.jpg",
+        "IMG_3152.jpg"
+      ],
+      "basis": "Low white planting kerb opposite the verge grille window east of juan-gris-grille-door (IMG_3149, IMG_3152), keeping the patio door open."
+    },
+    {
+      "id": "juan-gris-west-pergola-bed",
+      "name": "Juan Gris \u00b7 West pergola planting border",
+      "area": "north-lanes",
+      "points": [
+        [
+          -206.14,
+          -9.66
+        ],
+        [
+          -198.88,
+          -13.15
+        ]
+      ],
+      "height": 0.26,
+      "thickness": 0.15,
+      "raise": 0.22,
+      "doors": [],
+      "kind": "planting-border",
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Low white planting kerb continuing from juan-gris-west-bed west under the west pergola to meet juan-gris-dali-bed (IMG_3153, IMG_3155)."
     }
   ]
 }

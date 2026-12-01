@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 624,
-  "photosCitedByModel": 295,
-  "modelFeaturesWithPhotoCitations": 339
+  "features": 638,
+  "photosCitedByModel": 298,
+  "modelFeaturesWithPhotoCitations": 353
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -24249,6 +24249,7 @@
    "citedBy": [
     "lane_walls.json:juan-gris-east-hedge",
     "lane_walls.json:juan-gris-east-screen",
+    "lane_walls.json:juan-gris-east-low-wall",
     "loira_boundary.json:loira-resort-wall",
     "juan_gris_pergolas.json:juan-gris-pergola-east"
    ],
@@ -24286,6 +24287,7 @@
    "citedBy": [
     "lane_walls.json:juan-gris-east-hedge",
     "lane_walls.json:juan-gris-east-screen",
+    "lane_walls.json:juan-gris-east-low-wall",
     "juan_gris_pergolas.json:juan-gris-pergola-east",
     "ground_plan_north_lanes.json:juan-gris-paving"
    ],
@@ -24372,7 +24374,9 @@
      "angleOffset": 27.3
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "lane_walls.json:juan-gris-spur-west-wall"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -136.8,
@@ -24479,8 +24483,10 @@
     }
    ],
    "citedBy": [
+    "lane_walls.json:juan-gris-spur-west-wall",
     "loira_boundary.json:loira-resort-wall",
-    "ground_plan_north_lanes.json:juan-gris-paving"
+    "ground_plan_north_lanes.json:juan-gris-paving",
+    "plain_fronts.json:juan-gris-part1-north"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -24519,7 +24525,8 @@
     }
    ],
    "citedBy": [
-    "loira_boundary.json:loira-resort-wall"
+    "loira_boundary.json:loira-resort-wall",
+    "plain_fronts.json:juan-gris-part1-north"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -24568,7 +24575,10 @@
      "angleOffset": 9.5
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "lane_walls.json:juan-gris-alberto-west-wall",
+    "lane_walls.json:juan-gris-alberto-corner-bed"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -155.7,
@@ -24703,6 +24713,9 @@
    ],
    "citedBy": [
     "lane_walls.json:juan-gris-middle-bed",
+    "lane_walls.json:juan-gris-alberto-west-wall",
+    "lane_walls.json:juan-gris-alberto-corner-bed",
+    "lane_walls.json:juan-gris-middle-west-bed",
     "juan_gris_pergolas.json:juan-gris-pergola-middle",
     "ground_plan_north_lanes.json:juan-gris-paving"
    ],
@@ -24739,6 +24752,9 @@
    ],
    "citedBy": [
     "lane_walls.json:juan-gris-middle-bed",
+    "lane_walls.json:juan-gris-alberto-west-wall",
+    "lane_walls.json:juan-gris-mid-west-wall",
+    "lane_walls.json:juan-gris-middle-west-bed",
     "juan_gris_pergolas.json:juan-gris-pergola-middle"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
@@ -24777,7 +24793,10 @@
      "angleOffset": 31.1
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "lane_walls.json:juan-gris-mid-west-wall",
+    "lane_walls.json:juan-gris-mid-west-bed"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -172.1,
@@ -24815,6 +24834,9 @@
     }
    ],
    "citedBy": [
+    "lane_walls.json:juan-gris-mid-west-bed",
+    "lane_walls.json:juan-gris-grille-patio-wall",
+    "lane_walls.json:juan-gris-grille-east-bed",
     "loira_boundary.json:loira-resort-wall",
     "juan_gris_pergolas.json:juan-gris-pergola-grille"
    ],
@@ -24866,6 +24888,7 @@
    "nearby": [],
    "inViewCandidates": [],
    "citedBy": [
+    "lane_walls.json:juan-gris-grille-east-bed",
     "loira_boundary.json:loira-resort-wall",
     "ground_plan_north_lanes.json:loira-window-verge"
    ],
@@ -24907,6 +24930,8 @@
    ],
    "citedBy": [
     "lane_walls.json:juan-gris-grille-bed",
+    "lane_walls.json:juan-gris-grille-patio-wall",
+    "lane_walls.json:juan-gris-grille-east-bed",
     "juan_gris_pergolas.json:juan-gris-pergola-grille",
     "juan_gris_pergolas.json:juan-gris-pergola-west",
     "ground_plan_north_lanes.json:juan-gris-paving"
@@ -24942,6 +24967,10 @@
    ],
    "citedBy": [
     "lane_walls.json:juan-gris-west-bed",
+    "lane_walls.json:juan-gris-west-patio-wall",
+    "lane_walls.json:juan-gris-dali-patio-wall",
+    "lane_walls.json:juan-gris-dali-bed",
+    "lane_walls.json:juan-gris-west-pergola-bed",
     "loira_boundary.json:loira-resort-wall",
     "juan_gris_pergolas.json:juan-gris-pergola-west",
     "ground_plan_north_lanes.json:juan-gris-paving"
@@ -24977,6 +25006,8 @@
    ],
    "citedBy": [
     "lane_walls.json:juan-gris-west-bed",
+    "lane_walls.json:juan-gris-west-patio-wall",
+    "lane_walls.json:juan-gris-dali-patio-wall",
     "loira_boundary.json:loira-resort-wall"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
@@ -25010,6 +25041,10 @@
    ],
    "citedBy": [
     "lane_walls.json:juan-gris-west-bed",
+    "lane_walls.json:juan-gris-west-patio-wall",
+    "lane_walls.json:juan-gris-dali-patio-wall",
+    "lane_walls.json:juan-gris-dali-bed",
+    "lane_walls.json:juan-gris-west-pergola-bed",
     "loira_boundary.json:loira-resort-wall",
     "juan_gris_pergolas.json:juan-gris-pergola-west"
    ],

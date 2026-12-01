@@ -24719,6 +24719,7 @@
   "citedBy": [
    "lane_walls.json:juan-gris-east-hedge",
    "lane_walls.json:juan-gris-east-screen",
+   "lane_walls.json:juan-gris-east-low-wall",
    "loira_boundary.json:loira-resort-wall",
    "juan_gris_pergolas.json:juan-gris-pergola-east"
   ],
@@ -24761,6 +24762,7 @@
   "citedBy": [
    "lane_walls.json:juan-gris-east-hedge",
    "lane_walls.json:juan-gris-east-screen",
+   "lane_walls.json:juan-gris-east-low-wall",
    "juan_gris_pergolas.json:juan-gris-pergola-east",
    "ground_plan_north_lanes.json:juan-gris-paving"
   ],
@@ -24832,7 +24834,9 @@
    "altitude": 6.6,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "lane_walls.json:juan-gris-spur-west-wall"
+  ],
   "looksAt": [
    -134.4,
    -46.4
@@ -24938,8 +24942,10 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "lane_walls.json:juan-gris-spur-west-wall",
    "loira_boundary.json:loira-resort-wall",
-   "ground_plan_north_lanes.json:juan-gris-paving"
+   "ground_plan_north_lanes.json:juan-gris-paving",
+   "plain_fronts.json:juan-gris-part1-north"
   ],
   "looksAt": [
    -153,
@@ -24948,9 +24954,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "ground_plan_north_lanes.json:juan-gris-paving",
+   "plain_fronts.json:juan-gris-part1-north",
    "backdrop.json:aerial-trees",
-   "loira_boundary.json:loira-resort-wall",
-   "street:loira"
+   "loira_boundary.json:loira-resort-wall"
   ],
   "subject": "Terracotta paving between the white wall and houses"
  },
@@ -24981,7 +24987,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "loira_boundary.json:loira-resort-wall"
+   "loira_boundary.json:loira-resort-wall",
+   "plain_fronts.json:juan-gris-part1-north"
   ],
   "looksAt": [
    -144.77,
@@ -25019,7 +25026,10 @@
    "altitude": 5.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "lane_walls.json:juan-gris-alberto-west-wall",
+   "lane_walls.json:juan-gris-alberto-corner-bed"
+  ],
   "looksAt": [
    -156.3,
    -33.0
@@ -25027,6 +25037,8 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "lane_walls.json:juan-gris-alberto-west-wall",
+   "lane_walls.json:juan-gris-alberto-corner-bed",
    "street:alberto"
   ]
  },
@@ -25061,7 +25073,8 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "street:alberto"
+   "street:alberto",
+   "plain_fronts.json:juan-gris-part1-north"
   ]
  },
  {
@@ -25123,6 +25136,9 @@
   },
   "citedBy": [
    "lane_walls.json:juan-gris-middle-bed",
+   "lane_walls.json:juan-gris-alberto-west-wall",
+   "lane_walls.json:juan-gris-alberto-corner-bed",
+   "lane_walls.json:juan-gris-middle-west-bed",
    "juan_gris_pergolas.json:juan-gris-pergola-middle",
    "ground_plan_north_lanes.json:juan-gris-paving"
   ],
@@ -25163,6 +25179,9 @@
   },
   "citedBy": [
    "lane_walls.json:juan-gris-middle-bed",
+   "lane_walls.json:juan-gris-alberto-west-wall",
+   "lane_walls.json:juan-gris-mid-west-wall",
+   "lane_walls.json:juan-gris-middle-west-bed",
    "juan_gris_pergolas.json:juan-gris-pergola-middle"
   ],
   "looksAt": [
@@ -25200,7 +25219,10 @@
    "altitude": 6.4,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "lane_walls.json:juan-gris-mid-west-wall",
+   "lane_walls.json:juan-gris-mid-west-bed"
+  ],
   "looksAt": [
    -177.5,
    -27.2
@@ -25240,6 +25262,9 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "lane_walls.json:juan-gris-mid-west-bed",
+   "lane_walls.json:juan-gris-grille-patio-wall",
+   "lane_walls.json:juan-gris-grille-east-bed",
    "loira_boundary.json:loira-resort-wall",
    "juan_gris_pergolas.json:juan-gris-pergola-grille"
   ],
@@ -25326,6 +25351,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "lane_walls.json:juan-gris-grille-east-bed",
    "loira_boundary.json:loira-resort-wall",
    "ground_plan_north_lanes.json:loira-window-verge"
   ],
@@ -25367,6 +25393,8 @@
   },
   "citedBy": [
    "lane_walls.json:juan-gris-grille-bed",
+   "lane_walls.json:juan-gris-grille-patio-wall",
+   "lane_walls.json:juan-gris-grille-east-bed",
    "juan_gris_pergolas.json:juan-gris-pergola-grille",
    "juan_gris_pergolas.json:juan-gris-pergola-west",
    "ground_plan_north_lanes.json:juan-gris-paving"
@@ -25411,6 +25439,10 @@
   },
   "citedBy": [
    "lane_walls.json:juan-gris-west-bed",
+   "lane_walls.json:juan-gris-west-patio-wall",
+   "lane_walls.json:juan-gris-dali-patio-wall",
+   "lane_walls.json:juan-gris-dali-bed",
+   "lane_walls.json:juan-gris-west-pergola-bed",
    "loira_boundary.json:loira-resort-wall",
    "juan_gris_pergolas.json:juan-gris-pergola-west",
    "ground_plan_north_lanes.json:juan-gris-paving"
@@ -25422,8 +25454,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "ground_plan_north_lanes.json:juan-gris-paving",
-   "juan_gris_pergolas.json:juan-gris-pergola-west"
+   "lane_walls.json:juan-gris-west-patio-wall",
+   "lane_walls.json:juan-gris-west-pergola-bed",
+   "ground_plan_north_lanes.json:juan-gris-paving"
   ],
   "subject": "Terracotta paving, wall and grille along Juan Gris"
  },
@@ -25455,6 +25488,8 @@
   },
   "citedBy": [
    "lane_walls.json:juan-gris-west-bed",
+   "lane_walls.json:juan-gris-west-patio-wall",
+   "lane_walls.json:juan-gris-dali-patio-wall",
    "loira_boundary.json:loira-resort-wall"
   ],
   "looksAt": [
@@ -25499,6 +25534,10 @@
   },
   "citedBy": [
    "lane_walls.json:juan-gris-west-bed",
+   "lane_walls.json:juan-gris-west-patio-wall",
+   "lane_walls.json:juan-gris-dali-patio-wall",
+   "lane_walls.json:juan-gris-dali-bed",
+   "lane_walls.json:juan-gris-west-pergola-bed",
    "loira_boundary.json:loira-resort-wall",
    "juan_gris_pergolas.json:juan-gris-pergola-west"
   ],
