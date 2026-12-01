@@ -395,6 +395,7 @@
    "id": "cervantes-east-north-brick-planter",
    "name": "Cervantes east · low brick-coped planter wall by the seat pillar",
    "kind": "raised",
+   "coping": "brick",
    "s": [
     120.2,
     123.0

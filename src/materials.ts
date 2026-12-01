@@ -115,3 +115,38 @@ export function groundMaterial(map:THREE.Texture,lawnCanvas:HTMLCanvasElement,me
   material.customProgramCacheKey=()=>detail?"mapped-turf-detail-v1":"mapped-turf-v1";
   return material;
 }
+
+let brickCanvas: HTMLCanvasElement | undefined;
+/** Metres one brick on edge takes along a course, joint included. */
+const BRICK_ON_EDGE = 0.062, BRICKS_PER_IMAGE = 16;
+/**
+ * Terracotta bricks laid on edge, as on the step treads and wall copings of Calle Miguel de Cervantes east
+ * (IMG_2442, IMG_3203): seen from above each brick is a strip about 6 cm wide running across the course with a
+ * pale mortar joint, each a slightly different fired colour. For a box `length` metres long whose u runs along
+ * the course; the bricks keep their real width whatever the length.
+ */
+export function brickCourseMaterial(length: number): THREE.MeshStandardMaterial {
+  if (!brickCanvas) {
+    const c = document.createElement("canvas"), cell = 32;
+    c.width = cell * BRICKS_PER_IMAGE; c.height = 128;
+    const g = c.getContext("2d")!;
+    g.fillStyle = "#cdbfa8"; g.fillRect(0, 0, c.width, c.height);
+    let seed = 2442;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < BRICKS_PER_IMAGE; i++) {
+      const shade = rand(), x = i * cell;
+      g.fillStyle = `rgb(${Math.round(176 + shade * 34)},${Math.round(86 + shade * 26)},${Math.round(54 + shade * 18)})`;
+      g.fillRect(x + 2, 2, cell - 4, 124);
+      for (let k = 0; k < 40; k++) {
+        g.fillStyle = rand() < 0.5 ? "rgba(90,40,25,0.25)" : "rgba(235,190,150,0.25)";
+        g.fillRect(x + 2 + rand() * (cell - 5), 2 + rand() * 123, 1.5, 1.5);
+      }
+      g.fillStyle = "rgba(70,30,15,0.18)"; g.fillRect(x + 2, 2, 2, 124);
+    }
+    brickCanvas = c;
+  }
+  const tex = new THREE.CanvasTexture(brickCanvas);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  tex.wrapS = THREE.RepeatWrapping; tex.repeat.set(length / (BRICK_ON_EDGE * BRICKS_PER_IMAGE), 1);
+  return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 });
+}

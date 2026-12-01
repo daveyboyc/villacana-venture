@@ -3963,8 +3963,8 @@
       "kind": "context",
       "points": [
         [
-          -166.99,
-          121.6
+          -167.69,
+          120.86
         ],
         [
           -139.55,
@@ -3980,7 +3980,10 @@
         "IMG_2551.jpg",
         "IMG_2552.jpg",
         "IMG_2553.jpg",
-        "IMG_2555.jpg"
+        "IMG_2555.jpg",
+        "IMG_2703.jpg",
+        "IMG_2704.jpg",
+        "IMG_2705.jpg"
       ],
       "confidence": "estimated",
       "placement": "unreviewed",

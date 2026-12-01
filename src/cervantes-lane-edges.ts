@@ -4,7 +4,7 @@ import elena from "../data/elena_south_beds.json";
 import elenaCorner from "../data/elena_north_corner.json";
 import { clippedHedge, fanPalm, looseShrub } from "./clipped-plants";
 import { groundElenaWall } from "./elena-wall-ground";
-import { plasterMaterial } from "./materials";
+import { brickCourseMaterial, plasterMaterial } from "./materials";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
@@ -15,7 +15,8 @@ type Axis = { origin: number[]; along: number[]; right: number[] };
 /** `join` leaves out the kerb where two planters meet as one bed: an end (`s0`/`s1`), or a stretch [from, to] of the
  * `near` (o[0]) or `far` (o[1]) side. */
 export type PlanterJoin = { ends?: string[]; near?: number[]; far?: number[] };
-export type LaneEdgePlanter = { id: string; name: string; kind: string; s: number[]; o: number[]; height: number; wall: number; ring: Vec2[]; planting: LaneEdgePlanting; evidence: string[]; basis: string; axis: Axis; join?: PlanterJoin };
+/** `coping: "brick"` caps the lane-face wall with a course of bricks on edge, wider than the wall (IMG_2442). */
+export type LaneEdgePlanter = { id: string; name: string; kind: string; s: number[]; o: number[]; height: number; wall: number; ring: Vec2[]; planting: LaneEdgePlanting; evidence: string[]; basis: string; axis: Axis; join?: PlanterJoin; coping?: string };
 /** Cervantes beds (data/cervantes_lane_edges.json), the Elena south beds (data/elena_south_beds.json) and the Elena north
  * corner bed (data/elena_north_corner.json), each in its own lane frame. */
 export const cervantesLaneEdges: LaneEdgePlanter[] = [data, elena, elenaCorner].flatMap((file) => file.planters.map((p) => ({ ...p, ring: p.ring as Vec2[], axis: file.axis })));
@@ -55,6 +56,11 @@ export function addCervantesLaneEdges(scene: THREE.Scene): void {
     const mid = (near + far) / 2, inner = Math.abs(far - near) - 2 * t;
     const open0 = join.ends?.includes("s0"), open1 = join.ends?.includes("s1");
     for (const [s, open] of [[s0 + t / 2, open0], [s1 - t / 2, open1]] as [number, boolean | undefined][]) if (!open) group.add(box(A(s, mid - sign * inner / 2), A(s, mid + sign * inner / 2), -FOOT, p.height, t, white, p.id));
+    if (p.coping === "brick") {
+      // Bricks on edge laid across the lane-face wall, overhanging it a little on the lane side, and across the ends.
+      const width = Math.max(t + 0.04, 0.24), o = near + sign * (width / 2 - 0.03);
+      group.add(box(A(s0, o), A(s1, o), p.height, p.height + 0.065, width, brickCourseMaterial(s1 - s0), p.id + "-brick-coping"));
+    }
     // Soil just under the kerb top, between the walls (to the end where it joins another bed).
     group.add(box(A(open0 ? s0 : s0 + t, mid), A(open1 ? s1 : s1 - t, mid), p.height - 0.08, p.height - 0.03, inner, soil, p.id + "-soil"));
   }

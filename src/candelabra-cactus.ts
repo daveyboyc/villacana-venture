@@ -7,7 +7,9 @@ import * as THREE from "three";
  * constrictions and a rounded tip. Built from numbers and seeded, so it is the same on every load.
  * An original illustrative model of the plant type, not a scan. Local frame: y up, standing on y = 0.
  */
-export type CandelabraOptions = { height: number; spread: number; seed: number; trunks?: number };
+/** `trunkRadius` (default 0.17 m) and `stemScale` (default 1) thicken the plant: the Cervantes east pair (IMG_2442) are old
+ * Euphorbia ingens with massive gnarled trunks and arms about twice as stout as the Calle Jorge tree. */
+export type CandelabraOptions = { height: number; spread: number; seed: number; trunks?: number; trunkRadius?: number; stemScale?: number };
 
 const RADIAL = 16, WINGS = 4, RING_STEP = 0.07;
 const BARK = new THREE.Color("#b0ab98"), GREEN = new THREE.Color("#7d9273"), GROOVE = new THREE.Color("#5b7058"), RIDGE = new THREE.Color("#a5b295");
@@ -88,7 +90,7 @@ export function candelabraCactus(o: CandelabraOptions): THREE.Mesh {
       arm(at, dir, Math.min(R, Math.hypot(at.x, at.z) + 0.35 + rand() * 0.55), radius * 0.94, depth + 1);
     }
   };
-  const trunks = o.trunks ?? 3;
+  const trunks = o.trunks ?? 3, trunkR = o.trunkRadius ?? 0.17, stemScale = o.stemScale ?? 1;
   for (let i = 0; i < trunks; i++) {
     // Trunks rise from close together, lean apart and carry on as the central stems of the crown.
     const a = (i / trunks) * Math.PI * 2 + rand() * 0.7, lean = 0.3 + rand() * 0.25, foot = new THREE.Vector3(Math.cos(a) * 0.16, 0, Math.sin(a) * 0.16);
@@ -97,7 +99,7 @@ export function candelabraCactus(o: CandelabraOptions): THREE.Mesh {
     const top = fork.clone().addScaledVector(out, 0.2 + rand() * 0.25); top.y = crownTop(Math.hypot(top.x, top.z));
     const trunk = new THREE.CatmullRomCurve3([foot, foot.clone().lerp(fork, 0.5).add(new THREE.Vector3((rand() - 0.5) * 0.08, 0, (rand() - 0.5) * 0.08)), fork, fork.clone().lerp(top, 0.5), top], false, "centripetal");
     const woodEnd = forkY / top.y;
-    stems.push({ curve: trunk, radius: (t) => 0.17 - 0.085 * Math.min(1, t / (woodEnd * 1.15)), woody: (t) => THREE.MathUtils.clamp(1.25 - t / woodEnd, 0, 1), tint: (rand() - 0.5) * 0.04, phase: rand() });
+    stems.push({ curve: trunk, radius: (t) => trunkR - (trunkR - 0.085 * stemScale) * Math.min(1, t / (woodEnd * 1.15)), woody: (t) => THREE.MathUtils.clamp(1.25 - t / woodEnd, 0, 1), tint: (rand() - 0.5) * 0.04, phase: rand() });
     // Whorls of arms round the head of each trunk.
     const arms = 7 + Math.floor(rand() * 3);
     for (let k = 0; k < arms; k++) {
@@ -105,7 +107,7 @@ export function candelabraCactus(o: CandelabraOptions): THREE.Mesh {
       const turn = (k / arms) * Math.PI * 2 + rand() * 0.9, dir = new THREE.Vector3(Math.cos(turn), 0, Math.sin(turn));
       // Arms favour the outside of the clump, so the crown opens like a vase.
       dir.addScaledVector(out, 0.9).normalize();
-      arm(at, dir, R * (0.45 + rand() * 0.55), 0.078 + rand() * 0.012, 0);
+      arm(at, dir, R * (0.45 + rand() * 0.55), (0.078 + rand() * 0.012) * stemScale, 0);
     }
   }
   const pos: number[] = [], col: number[] = [], idx: number[] = [];

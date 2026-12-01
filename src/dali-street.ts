@@ -160,10 +160,10 @@ function addSidewalk(group: THREE.Group): void {
   const tiles = new THREE.MeshStandardMaterial({ color: "#ffffff", map: surfaceTexture("paving"), roughness: 0.92, side: THREE.DoubleSide });
   const grass = new THREE.MeshStandardMaterial({ color: "#6d8a48", map: surfaceTexture("turf"), roughness: 1, side: THREE.DoubleSide });
   const kerbMat = new THREE.MeshStandardMaterial({ color: "#f7f4ee", roughness: 0.7, side: THREE.DoubleSide });
-  // Smooth asphalt infill closing the sharp triangular notch between bayRing 1's south end and door_sills.footpathKerb at the Eva corner.
+  // Smooth asphalt infill closing the junction between shortened bayRing 1's south end and door_sills.footpathKerb at s = 2.5.
   const evaApron: number[] = [];
-  const pA: Vec2 = [-171.9, 124.2], pB: Vec2 = [-166.75, 123.61], pC: Vec2 = [-168.46, 130.09], pD: Vec2 = [-171.85, 128.4];
-  const gridN = 6;
+  const pA: Vec2 = [-171.97, 120.04], pB: Vec2 = [-169.2, 118.69], pC: Vec2 = [-167.33, 132.32], pD: Vec2 = [-171.0, 131.5];
+  const gridN = 8;
   const bi = (u: number, v: number): Vec2 => [
     (1 - u) * (1 - v) * pA[0] + u * (1 - v) * pB[0] + u * v * pC[0] + (1 - u) * v * pD[0],
     (1 - u) * (1 - v) * pA[1] + u * (1 - v) * pB[1] + u * v * pC[1] + (1 - u) * v * pD[1],
