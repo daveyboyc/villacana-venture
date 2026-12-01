@@ -1,6 +1,6 @@
 {
   "about": "Area counts overlap. Pilot source annotation is distinct from complete area inventory or placement approval. Templates are uninspected candidates.",
-  "uniqueReferences": 683,
+  "uniqueReferences": 687,
   "uniquePublicPhotos": 646,
   "annotatedSources": 6,
   "areas": [
@@ -117,9 +117,9 @@
     {
       "id": "north-lanes",
       "name": "Loira, Bolivia, Alberto and Isabel",
-      "references": 42,
+      "references": 46,
       "publicPhotos": 36,
-      "privateReferences": 6,
+      "privateReferences": 10,
       "annotatedSources": [],
       "status": "not-started",
       "wave": 4
