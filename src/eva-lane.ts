@@ -105,6 +105,7 @@ export function evaLaneSurfaces(): EvaSurface[] {
   return out;
 }
 
+const clipRun: string[] = data.runs.flatMap((run) => axisOf(run).stations(0, axisOf(run).length).slice(1).map(() => run.id));
 const clipQuads: Vec2[][] = data.runs.flatMap((run) => {
   const axis = axisOf(run), [c0, c1] = run.clip, st = axis.stations(0, axis.length);
   return st.slice(1).map((s, i) => {
@@ -146,7 +147,28 @@ export function outsideEvaLane(ring: Vec2[]): Vec2[][] {
   return parts;
 }
 
+/**
+ * Visible datum of a run above the plain Eva levels. Calle Eva west is built 0.26 m higher so its
+ * mouth sits above the Dalí asphalt (IMG_2552); src/eva-west-frontages.ts seats its walls, patios and
+ * corner footpath on the same siteY + 0.35 m. Meshes and the ground offset below share this number.
+ */
+const RUN_LIFT: Record<string, number> = { "eva-lane-west": 0.26 };
+const runLift = (run: Run): number => RUN_LIFT[run.id] ?? 0;
+
 const outline = evaLaneSurfaces().filter((s) => s.kind !== "kerb");
+/** Where a lifted run is built: its paving, margins, beds, lawns, spurs and planters, and the ribbon cut around them. */
+const liftedFootprints = data.runs.filter((run) => runLift(run)).map((run) => {
+  const h = data.bandHalf + data.margin, parts = [...run.beds, ...run.lawns, ...run.spurs, ...run.planters];
+  return {
+    lift: runLift(run),
+    rings: [evaRect(run, 0, axisOf(run).length, -h, h), ...parts.map((f) => evaRect(run, f.s[0], f.s[1], f.c[0], f.c[1])), ...clipQuads.filter((_, i) => clipRun[i] === run.id)],
+  };
+});
+/** Extra ground over the inherited player datum where a run is built above the plain Eva levels, so walk ground and the visible paving agree. */
+export function evaLaneGroundOffset(x: number, z: number): number {
+  for (const f of liftedFootprints) if (f.rings.some((r) => pointInRing(x, z, r))) return f.lift;
+  return 0;
+}
 /** Inside the photographed lane, its beds or lawn edges: generated walls, gates and clutter give way. */
 export const inEvaLane = (x: number, z: number): boolean => outline.some((s) => pointInRing(x, z, s.ring)) || clipQuads.some((q) => pointInRing(x, z, q));
 export function suppressInEvaLane<T extends { gardenWalls: Vec2[]; gardenGates: Vec2[]; props: { x: number; z: number }[] }>(skeleton: T): void {
@@ -250,19 +272,19 @@ export function addEvaLane(scene: THREE.Scene): void {
   const drain = new THREE.MeshStandardMaterial({ map: drainTexture(), roughness: .6, metalness: .3 });
   const kerbProfile: [number, number][] = [[-k.width / 2, 0], [-k.width / 2, k.height * .55], [-k.width * .3, k.height * .9], [0, k.height], [k.width * .3, k.height * .9], [k.width / 2, k.height * .55], [k.width / 2, 0]];
   for (const run of data.runs) {
-    const len = axisOf(run).length, runLift = run.id === "eva-lane-west" ? 0.26 : 0;
-    group.add(onGround(strip(run, 0, len, -h, h, L.paving + runLift, (s, c) => [(c + h) / band, s / band]), tiles, run.id + "-paving"));
-    for (const [c0, c1] of [[-h - m, -h], [h, h + m]]) group.add(onGround(strip(run, 0, len, c0, c1, L.margin + runLift, (s, c) => [c / .8, s / .8]), aggregate, run.id + "-margin"));
-    for (const sp of run.spurs) group.add(onGround(strip(run, sp.s[0], sp.s[1], sp.c[0], sp.c[1], L.paving + runLift + .002, (s, c) => [(s - sp.s[0]) / band, c / band]), tiles, sp.id));
-    for (const l of run.lawns) group.add(onGround(strip(run, l.s[0], l.s[1], l.c[0], l.c[1], L.lawn + runLift, (s, c) => [c / 1.6, s / 1.6]), turf, l.id));
-    for (const b of run.beds) group.add(onGround(strip(run, b.s[0], b.s[1], b.c[0], b.c[1], L.soil + runLift, (s, c) => [c, s]), soil, b.id));
-    for (const kb of run.kerbs) group.add(onGround(sweep(localLine(run, kb.line), kerbProfile, L.lawn + runLift - .03), white, kb.id));
+    const len = axisOf(run).length, lift = runLift(run);
+    group.add(onGround(strip(run, 0, len, -h, h, L.paving + lift, (s, c) => [(c + h) / band, s / band]), tiles, run.id + "-paving"));
+    for (const [c0, c1] of [[-h - m, -h], [h, h + m]]) group.add(onGround(strip(run, 0, len, c0, c1, L.margin + lift, (s, c) => [c / .8, s / .8]), aggregate, run.id + "-margin"));
+    for (const sp of run.spurs) group.add(onGround(strip(run, sp.s[0], sp.s[1], sp.c[0], sp.c[1], L.paving + lift + .002, (s, c) => [(s - sp.s[0]) / band, c / band]), tiles, sp.id));
+    for (const l of run.lawns) group.add(onGround(strip(run, l.s[0], l.s[1], l.c[0], l.c[1], L.lawn + lift, (s, c) => [c / 1.6, s / 1.6]), turf, l.id));
+    for (const b of run.beds) group.add(onGround(strip(run, b.s[0], b.s[1], b.c[0], b.c[1], L.soil + lift, (s, c) => [c, s]), soil, b.id));
+    for (const kb of run.kerbs) group.add(onGround(sweep(localLine(run, kb.line), kerbProfile, L.lawn + lift - .03), white, kb.id));
     for (const p of run.planters) {
       const ring = evaRect(run, p.s[0], p.s[1], p.c[0], p.c[1]), wall: [number, number][] = [[-p.wall / 2, 0], [-p.wall / 2, L.planterHeight], [p.wall / 2, L.planterHeight], [p.wall / 2, 0]];
-      group.add(onGround(sweep([...ring, ring[0]], wall, L.lawn + runLift - .03), white, p.id));
-      group.add(onGround(strip(run, p.s[0], p.s[1], p.c[0] + p.wall, p.c[1] - p.wall, L.lawn + runLift + L.planterHeight - .05, (s, c) => [c, s]), soil, p.id + "-soil"));
+      group.add(onGround(sweep([...ring, ring[0]], wall, L.lawn + lift - .03), white, p.id));
+      group.add(onGround(strip(run, p.s[0], p.s[1], p.c[0] + p.wall, p.c[1] - p.wall, L.lawn + lift + L.planterHeight - .05, (s, c) => [c, s]), soil, p.id + "-soil"));
     }
-    for (const d of run.drains) group.add(onGround(strip(run, d.s - d.width / 2, d.s + d.width / 2, -h, h, L.paving + runLift + .004, (s, c) => [(c + h) / .25, s / d.width]), drain, d.id));
+    for (const d of run.drains) group.add(onGround(strip(run, d.s - d.width / 2, d.s + d.width / 2, -h, h, L.paving + lift + .004, (s, c) => [(c + h) / .25, s / d.width]), drain, d.id));
   }
   if (scene.userData.layoutOnly) return;
   const guard = scene.userData.decorationClearance as ((x: number, z: number, radius: number) => boolean) | undefined;
@@ -279,7 +301,7 @@ export function addEvaLane(scene: THREE.Scene): void {
   };
   let seed = 101;
   for (const run of data.runs) {
-    const axis = axisOf(run), runLift = run.id === "eva-lane-west" ? 0.26 : 0;
+    const axis = axisOf(run), lift = runLift(run);
     for (const b of run.beds) {
       const hd = b.hedge; if (!hd) continue;
       // Pieces no longer than 1.2 m, each guarded with its whole visible footprint.
@@ -293,14 +315,14 @@ export function addEvaLane(scene: THREE.Scene): void {
           : hd.kind === "edging"
             ? clippedHedge({ length: len, depth: hd.depth, height: h, seed: seed++, clip: 5.5, leafSize: [0.045, 0.03], greens: ["#45632f", "#557539", "#628143"] })
             : clippedHedge({ length: len, depth: hd.depth, height: h, seed: seed++, greens: ["#344f2b", "#425f33", "#52713b"] });
-        place(plant, axis, s0, s1, hd.c, hd.depth, b.id + "-hedge", L.soil + runLift - .02);
+        place(plant, axis, s0, s1, hd.c, hd.depth, b.id + "-hedge", L.soil + lift - .02);
       }
     }
     for (const sh of run.shrubs) for (const [from, to] of sh.s) for (let s = from; s <= to + 1e-6; s += sh.spacing) {
       const jitter = (((seed * 53) % 11) - 5) * .06, p = axis.at(s + jitter, sh.c);
       if (!clear(p, .35)) { seed++; continue; }
       const plant = looseShrub({ width: .6, depth: .55, height: .55 + ((seed * 29) % 7) * .03, seed: seed++, leaf: "small", leafSize: [0.06, 0.04], greens: ["#3f5a30", "#4c6a37", "#5d7a42"], stems: 5, flowers: { count: 14, colour: "#d9547a" } });
-      place(plant, axis, s + jitter - .3, s + jitter + .3, sh.c, .55, sh.id + "-shrub", L.soil + runLift - .02);
+      place(plant, axis, s + jitter - .3, s + jitter + .3, sh.c, .55, sh.id + "-shrub", L.soil + lift - .02);
     }
     for (const cl of run.climbers) {
       // Pieces up to 1.5 m, grown from the wall face back towards the lane; each guarded.
@@ -311,18 +333,18 @@ export function addEvaLane(scene: THREE.Scene): void {
         const plant = wallClimber({ length: step, height: cl.height * (0.85 + ((seed * 13) % 9) * .03), depth: cl.depth, seed: seed++, flowers: Math.round(step * 45) });
         // Local z grows out from the wall: the wall is on the run's right, so turn the climber to face left.
         const inner = new THREE.Group(); plant.position.set(-step / 2, 0, cl.depth / 2); plant.rotation.y = Math.PI; plant.position.x = step / 2; inner.add(plant);
-        place(inner, axis, s0, s1, c, cl.depth, cl.id + "-climber", L.soil + runLift - .02);
+        place(inner, axis, s0, s1, c, cl.depth, cl.id + "-climber", L.soil + lift - .02);
       }
     }
     for (const lamp of run.lamps) {
       const p = axis.at(lamp.s, lamp.c); if (!clear(p, LANTERN_RADIUS)) continue;
       const post = lanternPost({ name: lamp.id });
-      post.position.set(p[0], siteY(...p) + L.lawn + runLift, p[1]); post.rotation.y = -Math.atan2(axis.points[1][1] - axis.points[0][1], axis.points[1][0] - axis.points[0][0]);
+      post.position.set(p[0], siteY(...p) + L.lawn + lift, p[1]); post.rotation.y = -Math.atan2(axis.points[1][1] - axis.points[0][1], axis.points[1][0] - axis.points[0][0]);
       post.traverse((o) => { o.userData.noDrape = true; }); details.add(post);
     }
     for (const plant of run.plants) {
       const p = axis.at(plant.s, plant.c), holder = new THREE.Scene(); holder.userData = { ...scene.userData };
-      addSprites(holder, plant.kind as SpriteKind, [{ x: p[0], z: p[1], scale: plant.scale, y: siteY(...p) + L.lawn + runLift }]);
+      addSprites(holder, plant.kind as SpriteKind, [{ x: p[0], z: p[1], scale: plant.scale, y: siteY(...p) + L.lawn + lift }]);
       for (const child of [...holder.children]) { child.name = plant.id; child.userData.noDrape = true; details.add(child); }
     }
   }
