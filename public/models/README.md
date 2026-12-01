@@ -50,6 +50,14 @@ Built by `scripts/build_kit.py`; placed through `data/facade_kit.json` (`src/fac
 - `pool/` (`ladder`, `step-rail`, `life-ring`): built by `scripts/build_pool_kit.py`, placed by `src/pool-kit.ts`.
 - `lawn/` (`bollard`, `bin`, `cover`): built by `scripts/build_lawn_kit.py`, placed by `src/main-pool-lawn.ts`.
 
+## Built in code (no `.glb`)
+
+Some reusable assets are generated in TypeScript at load time instead of in Blender. Reuse these before writing a new one.
+
+| Asset | Function | Options | Used by | Photos |
+| --- | --- | --- | --- | --- |
+| Candelabra Euphorbia (winged stems, scalloped edges, woody gnarled trunks) | `candelabraCactus` in `src/candelabra-cactus.ts` | `height`, `spread`, `seed`, `trunks`, `trunkRadius`, `stemScale` | Calle Jorge, Calle Miguel de Cervantes east | IMG_2183, IMG_2233, IMG_2442 |
+
 ## Adding a plant
 
 1. Write a builder function (reuse `Plant` from `scripts/build_plants.py`, as `build_garden_plants.py` does) and build it.
