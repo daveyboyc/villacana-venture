@@ -10,7 +10,7 @@
     {
       "id": "juan-gris-pergola-east",
       "name": "Juan Gris east pergola",
-      "wall": [[-130.3,-56.42],[-128,-57.74]],
+      "wall": [[-132.8,-54.99],[-130.63,-56.23]],
       "beams": 5,
       "evidence": ["IMG_3135.jpg", "IMG_3136.jpg"]
     },

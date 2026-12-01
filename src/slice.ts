@@ -81,6 +81,7 @@ import { addLoweredLanes, laneDrop, loweredRoads, onLoweredLane } from "./lowere
 import { addSeafrontFence, seafrontFenceRings } from "./seafront-fence";
 import { addPicassoLawnWall, picassoLawnWallRings } from "./picasso-lawn-wall";
 import { addJuanGrisPergolas, juanGrisPergolaPostRings } from "./juan-gris-pergolas";
+import { addJuanGrisDetails } from "./juan-gris-details";
 import { addLoiraBoundary, loiraWallRings } from "./loira-boundary";
 import { addGregorioRestaurant, gregorioRestaurantRings } from "./gregorio-restaurant";
 import { addGregorioSurroundings, gregorioSurroundingsRings } from "./gregorio-surroundings";
@@ -391,6 +392,7 @@ async function boot(): Promise<void> {
   addLisaShopStructure(scene);
   if(!layoutOnly)detailSteps.push({build:(into)=>addLisaShopDetails(into)}); // Lisa's Shop facade windows, signage, awning, street lamps, parked cars, pool loungers & planting (data/lisa_shop_details.json)
   addJuanGrisPergolas(scene, liveGroundY);
+  if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addJuanGrisDetails(into,keep)}); // Calle de Juan Gris wall planters, lanterns, pergola drapes, south beds, CALLE DE ALBERTO plaque, covers and Loira verge trees (data/juan_gris_details.json)
   addLaneWalls(scene); // garden and patio walls along Calle Elena, Calle Jorge and Calle Cervantes (data/lane_walls.json)
   addCervantesLaneEdges(scene); // Cervantes beds and hedge planters along the lane (data/cervantes_lane_edges.json)
   addCervantesEastStructure(scene); // Cervantes east north lawns, ramped garden wall, seat pillar and brick steps (data/cervantes_east_structure.json)
@@ -1378,7 +1380,7 @@ function addBuildings(scene: THREE.Scene, buildings: SkeletonBuilding[], floorHe
       const lowerGeo=new THREE.ExtrudeGeometry(shapeOf(part.ring,part.holes),{depth:3.35,bevelEnabled:false});lowerGeo.rotateX(-Math.PI/2);
       const lower=new THREE.Mesh(lowerGeo,[cap,wall]);lower.castShadow=lower.receiveShadow=true;lower.userData.base=base;lower.userData.structural=true;lower.name='silvia-host-ground';scene.add(lower);
     }}
-    const outline=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(b.ring.map(([x,z])=>new THREE.Vector3(x,height-skirt+lift+.012,z))),new THREE.LineBasicMaterial({color:b.floors>0?"#59564e":"#936347"}));
+    const outline=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(b.ring.map(([x,z])=>new THREE.Vector3(x,height-skirt+.012,z))),new THREE.LineBasicMaterial({color:b.floors>0?"#59564e":"#936347"}));
     outline.position.y=mesh.position.y-lift;outline.userData.base=base;
     if (b.id === BARRAKA_BUILDING) outline.userData.noDrape = true;
     scene.add(outline);

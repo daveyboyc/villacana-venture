@@ -39,6 +39,10 @@ R_EARTH = 6_378_137.0
 VIEW_ROTATION = 26.0
 # The Villacana block and its near surroundings, in the turned frame (metres).
 AREA = (-215.0, -95.0, 75.0, 175.0)
+# Extra northern strip inside the Villacana block (south of Calle Loira) so Catastro parts
+# along Calle de Juan Gris (6265501UF1366N_part1/4/5, 6165502UF1366N_part1) are not clipped
+# out by AREA's -95 m cutoff without shifting cover.png or pulling in north-east blocks.
+NORTH_BLOCK_BUILDINGS = (-215.0, -106.0, -70.0, -94.0)
 # The block itself: between Loira, Pintor Dalí, the car park and the promenade.
 BLOCK = (-196.0, -78.0, -18.0, 158.0)
 
@@ -212,7 +216,8 @@ def build_buildings() -> list[dict]:
     walls = {p["id"]: p for p in corrections.get("boundaryWalls", [])}
     for part in read_features("buildingpart.gml.gz", "BuildingPart"):
         ring = part["rings"][0]
-        if not inside(AREA, centroid(ring)):
+        c = centroid(ring)
+        if not (inside(AREA, c) or inside(NORTH_BLOCK_BUILDINGS, c)):
             continue
         entry = {"id": part["id"], "floors": part["floors"], "ring": rounded(ring)}
         if len(part["rings"]) > 1:

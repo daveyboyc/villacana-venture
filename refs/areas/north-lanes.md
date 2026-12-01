@@ -14,12 +14,14 @@ The northern boundary roads and the lanes round the north pool's upper side.
 - 29 Nov 2026 (Lisa Shop / NE corner outlines): added Stage-2 layout outlines in the opposite corner east of Calle de la Luz and north of Calle Bolivia / the tall Playa del Sol hotel tower in data/lisa_shop_ne_outlines.json and src/lisa-shop-ne-outlines.ts (shown in Inspect Layout, Show details and the 2D blueprint map). Includes Lisa Shop / Macdonald Villacana Reception (Catastro 6268806UF1366N), the red tennis court with white markings and post-to-post perimeter fence (OSM way 47117799), Macdonald Villacana Resort grounds, walkways, south and north pools and Blocks 1-3 (Catastro 6268802-6268805UF1366N with interior courtyards), Calle Fragata, Calle Mesana, Calle Trinquete and the hotel east access road (OSM ways 460015204, 46692137, 46692138, 47117797), the tall hotel north garden, Playa del Sol north bungalows (Catastro 6367901, 6466301-06, 6466351-56) and west Albayalde courtyard blocks and diamond pools (Catastro 6368301UF1366N). Graded inferred pending ground-level photos.
 - 30 Nov 2026 (Lisa Shop details pass): added architectural build and Show-details fittings around Lisa's Shop / Macdonald Villacana Reception (Catastro 6268806UF1366N) in data/lisa_shop_details.json and src/lisa-shop-details.ts from Apple Maps 3D (reference/apple-maps/01-3d-overview-from-north.png) and Esri World Imagery (public/map/ground.jpg).
 - 1 Dec 2026 (Lisa Shop Street View correction): rebuilt the Calle Bolivia frontage of 6268806UF1366N from Dave's four Oct 2024 Google Street View screenshots (Imagery © Google; reference/google-maps/09..12-street-view-bolivia-*.jpg). Lisa's Shop occupies only the recessed SE corner bay of part4 (blue barred 'Lisa's Shop' fruit-heart window on the east return wall, round projecting Coca-Cola corner sign and barred Coca-Cola side window on the projecting corner, short white 'Lisa's Shop' awning over the barred dark-wood shop door, raised terracotta-and-white-diamond landing with two white-riser steps, left ramp, low white right planter and dark-green kerb guardrail). Part2 is a blank bougainvillea-lined white plaster wall; the central terracotta diamond-inset walkway serves tan glazed double residential doors under a wall lantern and upper Juliet balcony; front lawns have smooth whitewashed curved retaining walls with short steel bollards behind a continuous terracotta sidewalk. Graded estimated (no solved camera).
+- 1 Dec 2026 (Juan Gris / Picasso corner): restored four Villacana Catastro building parts clipped out by AREA’s -95 m turned_z cutoff in scripts/build_skeleton.py (6265501UF1366N_part4 1F, part5 2F, part1 1F, and 6165502UF1366N_part1 1F via NORTH_BLOCK_BUILDINGS; cover.png unchanged), switched off generated porches on part4’s north and east faces (data/plain_fronts.json, IMG_3131/3134), and fixed floating roof outlines above passage buildings in src/slice.ts. Added corner patios picasso-patio-n0a (IMG_3131 hedged front border and open doorway entry) and picasso-patio-n0b (part5 front garden) and moved oFront on all 17 patios in data/picasso_front_patios.json from -1.15 to -0.96 so Calle de Picasso’s border fits flush against every patio wall and bench-pier with zero gap. Squared up picasso-west-lawn-strip (+0.24 m with north kerb, IMG_3132), picasso-west-brick-path (+0.275 m trimmed flush to juan-gris-paving’s south edge), and juan-gris-paving (1.36 m wide, +0.27 m) so all paths and lawns meet cleanly on one datum; raised plinth/lantern to +0.24 m and added Show-details CALLE DE JUAN GRIS tile plaque, white bougainvillea wall planter, CCTV pole/sign and part4 north hedge (IMG_3131-3134); reversed juan-gris-east-hedge and juan-gris-east-screen order to match part4 and IMG_3134-3136. All estimated/inferred; no solved camera yet.
+- 1 Dec 2026 (Juan Gris full corridor to Dalí): extended juan-gris-paving 0.9 m west to meet Calle Pintor Dalí flush at +0.27 m (data/ground_plan_north_lanes.json); enhanced src/loira-boundary.ts with stepped moulded cornice caps, projecting ogee stucco sill aprons and central iron scroll medallions on the three arched openings (IMG_3142, IMG_3149-3151) and the projecting terracotta-topped step at loira-window-west (IMG_3153-3155); switched off generated porches on restored wing 6265501UF1366N_part1 north face (data/plain_fronts.json, IMG_3141-3142); completed south-side enclosing patio walls, three closed timber doors and planting border kerbs along the full 135 m corridor from the east pergola all the way to the Dalí bend while keeping the brick spur, Calle Alberto and north-row archway alley open (data/lane_walls.json); added Show-details module data/juan_gris_details.json + src/juan-gris-details.ts with 14 white wall planters (lantana + pink climbing bougainvillea), 5 black wall carriage lanterns, pergola bougainvillea drapes and middle-pergola dome CCTV camera (IMG_3146), CALLE DE ALBERTO tile plaque (IMG_3143), 11 south-side hedges/oleander/flowering/succulent beds, 6 flush cast-iron inspection covers and 4 Loira verge shade trees. Estimated along photographed segments (IMG_3132-3155); far-western Dalí stretch (segs 1-2) graded inferred.
 
 ## Read first
 
 - docs: `docs/STREET_LAYOUT.md`, `docs/reviews/calle-loira/README.md`
-- data: `data/street_layout.json`, `data/loira_boundary.json`, `data/gregorio_restaurant.json`, `data/gregorio_surroundings.json`, `data/loira_north_outlines.json`, `data/lisa_shop_ne_outlines.json`, `data/lisa_shop_details.json`, `data/ground_plan_north_lanes.json`
-- src: `src/loira-boundary.ts`, `src/gregorio-restaurant.ts`, `src/gregorio-surroundings.ts`, `src/loira-north-outlines.ts`, `src/lisa-shop-ne-outlines.ts`, `src/lisa-shop-details.ts`
+- data: `data/street_layout.json`, `data/loira_boundary.json`, `data/gregorio_restaurant.json`, `data/gregorio_surroundings.json`, `data/loira_north_outlines.json`, `data/lisa_shop_ne_outlines.json`, `data/lisa_shop_details.json`, `data/ground_plan_north_lanes.json`, `data/juan_gris_details.json`
+- src: `src/loira-boundary.ts`, `src/gregorio-restaurant.ts`, `src/gregorio-surroundings.ts`, `src/loira-north-outlines.ts`, `src/lisa-shop-ne-outlines.ts`, `src/lisa-shop-details.ts`, `src/juan-gris-details.ts`
 - contact sheet: `reference/contact-sheets/north-lanes.jpg` (thumbnails of everything below, numbered in this order)
 
 ## Coverage
@@ -56,9 +58,11 @@ graph LR
   F1 --> PIMG_3151_jpg(["IMG_3151"])
   A --> F2["Terracotta path between the entry lane and the lawn strip · unreviewed"]
   F2 --> PIMG_3131_jpg(["IMG_3131"])
+  F2 --> PIMG_3132_jpg(["IMG_3132"])
   F2 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
   A --> F3["Lawn strip west of the entry lane, with the CALLE DE PICASSO plinth · unreviewed"]
   F3 --> PIMG_3131_jpg(["IMG_3131"])
+  F3 --> PIMG_3132_jpg(["IMG_3132"])
   F3 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
   A --> F4["Juan Gris east pergola · unreviewed"]
   F4 --> PIMG_3135_jpg(["IMG_3135"])
@@ -73,37 +77,92 @@ graph LR
   F7 --> PIMG_3152_jpg(["IMG_3152"])
   F7 --> PIMG_3153_jpg(["IMG_3153"])
   F7 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F8["Juan Gris · East hedge wall · disputed"]
-  F8 --> PIMG_3134_jpg(["IMG_3134"])
-  F8 --> PIMG_3135_jpg(["IMG_3135"])
-  F8 --> PIMG_3136_jpg(["IMG_3136"])
-  A --> F9["Juan Gris · East garden screen · disputed"]
-  F9 --> PIMG_3134_jpg(["IMG_3134"])
-  A --> F10["Juan Gris · Verge grille planting border · unreviewed"]
-  F10 --> PIMG_3152_jpg(["IMG_3152"])
-  A --> F11["Juan Gris · Middle planting border · unreviewed"]
-  F11 --> PIMG_3146_jpg(["IMG_3146"])
-  F11 --> PIMG_3147_jpg(["IMG_3147"])
-  A --> F12["Juan Gris · West planting border · unreviewed"]
-  F12 --> PIMG_3153_jpg(["IMG_3153"])
-  F12 --> PIMG_3154_jpg(["IMG_3154"])
-  F12 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F13["Lisa's Shop / Macdonald Villacana Reception & immediate surroundings · unreviewed"]
-  F13 --> Pref_google_maps_09_street_view_bolivia_lisa_shop_corner_2024_10_jpg(["09-street-view-bolivia-lisa-shop-corner-2024-10"])
-  F13 --> Pref_google_maps_10_street_view_bolivia_lisa_shop_front_2024_10_jpg(["10-street-view-bolivia-lisa-shop-front-2024-10"])
-  F13 --> Pref_google_maps_11_street_view_bolivia_mid_frontage_2024_10_jpg(["11-street-view-bolivia-mid-frontage-2024-10"])
-  F13 --> Pref_google_maps_12_street_view_bolivia_west_wall_2024_10_jpg(["12-street-view-bolivia-west-wall-2024-10"])
-  A --> F14["Calle Loira resort boundary wall · disputed"]
-  F14 --> PIMG_3133_jpg(["IMG_3133"])
+  A --> F8["Juan Gris · Calle Alberto corner planting border · unreviewed"]
+  F8 --> PIMG_3143_jpg(["IMG_3143"])
+  F8 --> PIMG_3146_jpg(["IMG_3146"])
+  A --> F9["Juan Gris · Tall patio wall west of Calle Alberto · unreviewed"]
+  F9 --> PIMG_3143_jpg(["IMG_3143"])
+  F9 --> PIMG_3146_jpg(["IMG_3146"])
+  F9 --> PIMG_3147_jpg(["IMG_3147"])
+  A --> F10["Juan Gris · Far-west planting border to Calle Pintor Dalí · unreviewed"]
+  F10 --> PIMG_3153_jpg(["IMG_3153"])
+  F10 --> PIMG_3155_jpg(["IMG_3155"])
+  A --> F11["Juan Gris · Far-west patio wall to Calle Pintor Dalí · unreviewed"]
+  F11 --> PIMG_3153_jpg(["IMG_3153"])
+  F11 --> PIMG_3154_jpg(["IMG_3154"])
+  F11 --> PIMG_3155_jpg(["IMG_3155"])
+  A --> F12["Juan Gris · East hedge wall · disputed"]
+  F12 --> PIMG_3134_jpg(["IMG_3134"])
+  F12 --> PIMG_3135_jpg(["IMG_3135"])
+  F12 --> PIMG_3136_jpg(["IMG_3136"])
+  A --> F13["Juan Gris · East hedged garden wall · unreviewed"]
+  F13 --> PIMG_3135_jpg(["IMG_3135"])
+  F13 --> PIMG_3136_jpg(["IMG_3136"])
+  A --> F14["Juan Gris · East garden screen · disputed"]
+  F14 --> PIMG_3134_jpg(["IMG_3134"])
   F14 --> PIMG_3135_jpg(["IMG_3135"])
-  F14 --> PIMG_3141_jpg(["IMG_3141"])
-  F14 --> PIMG_3142_jpg(["IMG_3142"])
-  F14 --> PIMG_3149_jpg(["IMG_3149"])
-  F14 --> PIMG_3150_jpg(["IMG_3150"])
-  F14 --> PIMG_3151_jpg(["IMG_3151"])
-  F14 --> PIMG_3153_jpg(["IMG_3153"])
-  F14 --> PIMG_3154_jpg(["IMG_3154"])
-  F14 --> PIMG_3155_jpg(["IMG_3155"])
+  F14 --> PIMG_3136_jpg(["IMG_3136"])
+  A --> F15["Juan Gris · Verge grille planting border · unreviewed"]
+  F15 --> PIMG_3152_jpg(["IMG_3152"])
+  A --> F16["Juan Gris · Verge grille east planting border · unreviewed"]
+  F16 --> PIMG_3149_jpg(["IMG_3149"])
+  F16 --> PIMG_3151_jpg(["IMG_3151"])
+  F16 --> PIMG_3152_jpg(["IMG_3152"])
+  A --> F17["Juan Gris · Verge grille patio wall · unreviewed"]
+  F17 --> PIMG_3149_jpg(["IMG_3149"])
+  F17 --> PIMG_3152_jpg(["IMG_3152"])
+  A --> F18["Juan Gris · Middle-west planting border · unreviewed"]
+  F18 --> PIMG_3148_jpg(["IMG_3148"])
+  F18 --> PIMG_3149_jpg(["IMG_3149"])
+  A --> F19["Juan Gris · Middle-west patio wall · unreviewed"]
+  F19 --> PIMG_3147_jpg(["IMG_3147"])
+  F19 --> PIMG_3148_jpg(["IMG_3148"])
+  A --> F20["Juan Gris · Middle planting border · unreviewed"]
+  F20 --> PIMG_3146_jpg(["IMG_3146"])
+  F20 --> PIMG_3147_jpg(["IMG_3147"])
+  A --> F21["Juan Gris · Middle pergola planting border · unreviewed"]
+  F21 --> PIMG_3146_jpg(["IMG_3146"])
+  F21 --> PIMG_3147_jpg(["IMG_3147"])
+  A --> F22["Juan Gris · Garden wall west of brick spur · unreviewed"]
+  F22 --> PIMG_3138_jpg(["IMG_3138"])
+  F22 --> PIMG_3141_jpg(["IMG_3141"])
+  A --> F23["Juan Gris · West planting border · unreviewed"]
+  F23 --> PIMG_3153_jpg(["IMG_3153"])
+  F23 --> PIMG_3154_jpg(["IMG_3154"])
+  F23 --> PIMG_3155_jpg(["IMG_3155"])
+  A --> F24["Juan Gris · West patio wall · unreviewed"]
+  F24 --> PIMG_3153_jpg(["IMG_3153"])
+  F24 --> PIMG_3154_jpg(["IMG_3154"])
+  F24 --> PIMG_3155_jpg(["IMG_3155"])
+  A --> F25["Juan Gris · West pergola planting border · unreviewed"]
+  F25 --> PIMG_3153_jpg(["IMG_3153"])
+  F25 --> PIMG_3155_jpg(["IMG_3155"])
+  A --> F26["Lisa's Shop / Macdonald Villacana Reception & immediate surroundings · unreviewed"]
+  F26 --> Pref_google_maps_09_street_view_bolivia_lisa_shop_corner_2024_10_jpg(["09-street-view-bolivia-lisa-shop-corner-2024-10"])
+  F26 --> Pref_google_maps_10_street_view_bolivia_lisa_shop_front_2024_10_jpg(["10-street-view-bolivia-lisa-shop-front-2024-10"])
+  F26 --> Pref_google_maps_11_street_view_bolivia_mid_frontage_2024_10_jpg(["11-street-view-bolivia-mid-frontage-2024-10"])
+  F26 --> Pref_google_maps_12_street_view_bolivia_west_wall_2024_10_jpg(["12-street-view-bolivia-west-wall-2024-10"])
+  A --> F27["Calle Loira resort boundary wall · disputed"]
+  F27 --> PIMG_3133_jpg(["IMG_3133"])
+  F27 --> PIMG_3135_jpg(["IMG_3135"])
+  F27 --> PIMG_3141_jpg(["IMG_3141"])
+  F27 --> PIMG_3142_jpg(["IMG_3142"])
+  F27 --> PIMG_3149_jpg(["IMG_3149"])
+  F27 --> PIMG_3150_jpg(["IMG_3150"])
+  F27 --> PIMG_3151_jpg(["IMG_3151"])
+  F27 --> PIMG_3153_jpg(["IMG_3153"])
+  F27 --> PIMG_3154_jpg(["IMG_3154"])
+  F27 --> PIMG_3155_jpg(["IMG_3155"])
+  A --> F28["Calle de Picasso · corner house front border (part4) · unreviewed"]
+  F28 --> PIMG_3131_jpg(["IMG_3131"])
+  F28 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
+  A --> F29["juan gris corner house east · unreviewed"]
+  F29 --> PIMG_3131_jpg(["IMG_3131"])
+  A --> F30["juan gris corner house north · unreviewed"]
+  F30 --> PIMG_3134_jpg(["IMG_3134"])
+  A --> F31["juan gris part1 north · unreviewed"]
+  F31 --> PIMG_3141_jpg(["IMG_3141"])
+  F31 --> PIMG_3142_jpg(["IMG_3142"])
 ```
 
 ## Placement evidence
@@ -120,13 +179,30 @@ graph LR
 | `juan_gris_pergolas.json:juan-gris-pergola-grille` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `juan_gris_pergolas.json:juan-gris-pergola-middle` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `juan_gris_pergolas.json:juan-gris-pergola-west` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:juan-gris-alberto-corner-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:juan-gris-alberto-west-wall` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:juan-gris-dali-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:juan-gris-dali-patio-wall` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `lane_walls.json:juan-gris-east-hedge` | disputed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy juan-gris-east-walls-order |
+| `lane_walls.json:juan-gris-east-low-wall` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `lane_walls.json:juan-gris-east-screen` | disputed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy juan-gris-east-walls-order |
 | `lane_walls.json:juan-gris-grille-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:juan-gris-grille-east-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:juan-gris-grille-patio-wall` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:juan-gris-mid-west-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:juan-gris-mid-west-wall` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `lane_walls.json:juan-gris-middle-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:juan-gris-middle-west-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:juan-gris-spur-west-wall` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `lane_walls.json:juan-gris-west-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:juan-gris-west-patio-wall` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:juan-gris-west-pergola-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `lisa_shop_details.json:lisa-shop-details` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `loira_boundary.json:loira-resort-wall` | disputed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy loira-outer-frontage |
+| `picasso_front_patios.json:picasso-patio-n0a` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:juan-gris-corner-house-east` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:juan-gris-corner-house-north` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:juan-gris-part1-north` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 
 ## Photo checks
 
@@ -143,23 +219,23 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 
 | Reference | Viewpoint | Use for | What it shows |
 | --- | --- | --- | --- |
-| [IMG_3131.jpg](../../public/photos-ref/IMG_3131.jpg) | ground | layout, signage, levels | CALLE DE PICASSO plinth, barrier arm and ramp between white walls **Looks at:** barrier and CALLE DE PICASSO plinth at the north end. **Note:** A red-and-white barrier arm (with a fixed red-white post) across the asphalt; beyond, a terracotta path with a brick edge, a white plinth lettered CALLE DE PICASSO on a lawn, a hedged garden wall, lantern post and a ramp rising between white walls with a tiled name plaque. Which side of the car park the barrier stands on is not settled from this photo. The barrier is closed and its boom rests in the fork of a red rest post with a black photocell box; it is the entry barrier in the west lane of the north entrance, built from this photo and placed from Dave's Google 3D top-down screenshot (data/picasso_car_park.json barriers); the camera pin is corrected to match, and looksAt now follows the compass heading, which the boom's direction in the Google view confirms to within 3 degrees. _Used by: picasso_entrance_details.json:wings, picasso_entrance_details.json:plinth, picasso_entrance_details.json:windows, picasso_entrance_details.json:signs, picasso_entrance_details.json:pillar, picasso_entrance_details.json:lantern, picasso_entrance_details.json:planting, picasso_car_park.json:picasso-car-park-north-barrier, ground_plan_picasso.json:picasso-north-entrance-asphalt, ground_plan_picasso.json:picasso-entry-planter, ground_plan_picasso.json:picasso-west-lawn-strip, ground_plan_picasso.json:picasso-west-brick-path._ |
-| [IMG_3153.jpg](../../public/photos-ref/IMG_3153.jpg) | ground | layout, materials | Western Juan Gris path with arched grille and raised sill **Looks at:** Terracotta paving, wall and grille along Juan Gris. **Note:** Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved. _Used by: lane_walls.json:juan-gris-west-bed, loira_boundary.json:loira-resort-wall, juan_gris_pergolas.json:juan-gris-pergola-west, ground_plan_north_lanes.json:juan-gris-paving._ |
-| [IMG_3135.jpg](../../public/photos-ref/IMG_3135.jpg) | ground | layout, materials | Juan Gris east wall opening, cropped reveal and tiled sill **Looks at:** Juan Gris east wall opening, cropped reveal and tiled sill. **Note:** Subject station is estimated along the traced wall using the unsolved camera and its view down the lane. _Used by: lane_walls.json:juan-gris-east-hedge, loira_boundary.json:loira-resort-wall, juan_gris_pergolas.json:juan-gris-pergola-east._ |
-| [IMG_3155.jpg](../../public/photos-ref/IMG_3155.jpg) | ground | layout, materials | Alternate Juan Gris west opening view **Looks at:** Alternate Juan Gris west opening view. **Note:** Subject station is estimated along the traced wall using the unsolved camera and its view down the lane. _Used by: lane_walls.json:juan-gris-west-bed, loira_boundary.json:loira-resort-wall, juan_gris_pergolas.json:juan-gris-pergola-west._ |
+| [IMG_3131.jpg](../../public/photos-ref/IMG_3131.jpg) | ground | layout, signage, levels | CALLE DE PICASSO plinth, barrier arm and ramp between white walls **Looks at:** barrier and CALLE DE PICASSO plinth at the north end. **Note:** A red-and-white barrier arm (with a fixed red-white post) across the asphalt; beyond, a terracotta path with a brick edge, a white plinth lettered CALLE DE PICASSO on a lawn, a hedged garden wall, lantern post and a ramp rising between white walls with a tiled name plaque. Which side of the car park the barrier stands on is not settled from this photo. The barrier is closed and its boom rests in the fork of a red rest post with a black photocell box; it is the entry barrier in the west lane of the north entrance, built from this photo and placed from Dave's Google 3D top-down screenshot (data/picasso_car_park.json barriers); the camera pin is corrected to match, and looksAt now follows the compass heading, which the boom's direction in the Google view confirms to within 3 degrees. _Used by: picasso_entrance_details.json:wings, picasso_entrance_details.json:plinth, picasso_entrance_details.json:windows, picasso_entrance_details.json:signs, picasso_entrance_details.json:pillar, picasso_entrance_details.json:lantern, picasso_entrance_details.json:planting, picasso_car_park.json:picasso-car-park-north-barrier, picasso_front_patios.json:picasso-patio-n0a, ground_plan_picasso.json:picasso-north-entrance-asphalt, ground_plan_picasso.json:picasso-entry-planter, ground_plan_picasso.json:picasso-west-lawn-strip, ground_plan_picasso.json:picasso-west-brick-path, plain_fronts.json:juan-gris-corner-house-east._ |
+| [IMG_3153.jpg](../../public/photos-ref/IMG_3153.jpg) | ground | layout, materials | Western Juan Gris path with arched grille and raised sill **Looks at:** Terracotta paving, wall and grille along Juan Gris. **Note:** Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved. _Used by: lane_walls.json:juan-gris-west-bed, lane_walls.json:juan-gris-west-patio-wall, lane_walls.json:juan-gris-dali-patio-wall, lane_walls.json:juan-gris-dali-bed, lane_walls.json:juan-gris-west-pergola-bed, loira_boundary.json:loira-resort-wall, juan_gris_pergolas.json:juan-gris-pergola-west, ground_plan_north_lanes.json:juan-gris-paving._ |
+| [IMG_3155.jpg](../../public/photos-ref/IMG_3155.jpg) | ground | layout, materials | Alternate Juan Gris west opening view **Looks at:** Alternate Juan Gris west opening view. **Note:** Subject station is estimated along the traced wall using the unsolved camera and its view down the lane. _Used by: lane_walls.json:juan-gris-west-bed, lane_walls.json:juan-gris-west-patio-wall, lane_walls.json:juan-gris-dali-patio-wall, lane_walls.json:juan-gris-dali-bed, lane_walls.json:juan-gris-west-pergola-bed, loira_boundary.json:loira-resort-wall, juan_gris_pergolas.json:juan-gris-pergola-west._ |
+| [IMG_3135.jpg](../../public/photos-ref/IMG_3135.jpg) | ground | layout, materials | Juan Gris east wall opening, cropped reveal and tiled sill **Looks at:** Juan Gris east wall opening, cropped reveal and tiled sill. **Note:** Subject station is estimated along the traced wall using the unsolved camera and its view down the lane. _Used by: lane_walls.json:juan-gris-east-hedge, lane_walls.json:juan-gris-east-screen, lane_walls.json:juan-gris-east-low-wall, loira_boundary.json:loira-resort-wall, juan_gris_pergolas.json:juan-gris-pergola-east._ |
+| [IMG_3149.jpg](../../public/photos-ref/IMG_3149.jpg) | ground | layout, materials | Juan Gris wall opening over the Loira grass verge **Looks at:** Juan Gris wall opening over the Loira grass verge. **Note:** Subject station is estimated along the traced wall using the unsolved camera and its view down the lane. _Used by: lane_walls.json:juan-gris-mid-west-bed, lane_walls.json:juan-gris-grille-patio-wall, lane_walls.json:juan-gris-grille-east-bed, loira_boundary.json:loira-resort-wall, juan_gris_pergolas.json:juan-gris-pergola-grille._ |
+| [IMG_3141.jpg](../../public/photos-ref/IMG_3141.jpg) | ground | layout, materials | Juan Gris: terracotta lane alongside the white outer wall **Looks at:** Terracotta paving between the white wall and houses. **Note:** Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved. _Used by: lane_walls.json:juan-gris-spur-west-wall, loira_boundary.json:loira-resort-wall, ground_plan_north_lanes.json:juan-gris-paving, plain_fronts.json:juan-gris-part1-north._ |
+| [IMG_3154.jpg](../../public/photos-ref/IMG_3154.jpg) | ground | layout, materials | Juan Gris west barred opening and low tiled threshold **Looks at:** Juan Gris west barred opening and low tiled threshold. **Note:** Subject station is estimated along the traced wall using the unsolved camera and its view down the lane. **Compass:** the subject is 68° from the phone heading; trust looksAt, not the heading. _Used by: lane_walls.json:juan-gris-west-bed, lane_walls.json:juan-gris-west-patio-wall, lane_walls.json:juan-gris-dali-patio-wall, loira_boundary.json:loira-resort-wall._ |
+| [IMG_3151.jpg](../../public/photos-ref/IMG_3151.jpg) | ground | layout, materials | Alternate close view through the Juan Gris grille **Looks at:** Barred opening and opposite frontage. **Note:** Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved. _Used by: lane_walls.json:juan-gris-grille-east-bed, loira_boundary.json:loira-resort-wall, ground_plan_north_lanes.json:loira-window-verge._ |
 | [IMG_3133.jpg](../../public/photos-ref/IMG_3133.jpg) | ground | layout, materials, signage | Juan Gris street plaque and inside face of the Loira boundary **Looks at:** White boundary wall and terracotta path. **Note:** Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved. _Used by: loira_boundary.json:loira-resort-wall, ground_plan_north_lanes.json:juan-gris-paving._ |
-| [IMG_3141.jpg](../../public/photos-ref/IMG_3141.jpg) | ground | layout, materials | Juan Gris: terracotta lane alongside the white outer wall **Looks at:** Terracotta paving between the white wall and houses. **Note:** Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved. _Used by: loira_boundary.json:loira-resort-wall, ground_plan_north_lanes.json:juan-gris-paving._ |
-| [IMG_3149.jpg](../../public/photos-ref/IMG_3149.jpg) | ground | layout, materials | Juan Gris wall opening over the Loira grass verge **Looks at:** Juan Gris wall opening over the Loira grass verge. **Note:** Subject station is estimated along the traced wall using the unsolved camera and its view down the lane. _Used by: loira_boundary.json:loira-resort-wall, juan_gris_pergolas.json:juan-gris-pergola-grille._ |
+| [IMG_3142.jpg](../../public/photos-ref/IMG_3142.jpg) | ground | layout, materials | Juan Gris middle wall opening beside raised planter **Looks at:** Juan Gris middle wall opening beside raised planter. **Note:** Subject station is estimated along the traced wall using the unsolved camera and its view down the lane. _Used by: loira_boundary.json:loira-resort-wall, plain_fronts.json:juan-gris-part1-north._ |
 | [IMG_3150.jpg](../../public/photos-ref/IMG_3150.jpg) | ground | layout, materials | Juan Gris barred arch looking over the Loira verge and asphalt **Looks at:** Barred opening, sill and grass outside. **Note:** Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved. _Used by: loira_boundary.json:loira-resort-wall, ground_plan_north_lanes.json:loira-window-verge._ |
-| [IMG_3151.jpg](../../public/photos-ref/IMG_3151.jpg) | ground | layout, materials | Alternate close view through the Juan Gris grille **Looks at:** Barred opening and opposite frontage. **Note:** Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved. _Used by: loira_boundary.json:loira-resort-wall, ground_plan_north_lanes.json:loira-window-verge._ |
-| [IMG_3154.jpg](../../public/photos-ref/IMG_3154.jpg) | ground | layout, materials | Juan Gris west barred opening and low tiled threshold **Looks at:** Juan Gris west barred opening and low tiled threshold. **Note:** Subject station is estimated along the traced wall using the unsolved camera and its view down the lane. **Compass:** the subject is 68° from the phone heading; trust looksAt, not the heading. _Used by: lane_walls.json:juan-gris-west-bed, loira_boundary.json:loira-resort-wall._ |
 | `reference/google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg` | ground | facades, layout, signage, materials, planting | Street View from Calle Bolivia: Lisa's Shop corner recess and east stepped wing **Note:** Google Street View, image capture Oct 2024 at 113 C Bolivia (Imagery © Google), phone screenshot sent by Dave on 1 Dec 2026. Shows Lisa's Shop occupying only the recessed SE corner bay of 6268806UF1366N_part4: dark-wood double door behind a black wrought-iron security gate under a short white awning lettered 'Lisa's Shop', raised terracotta-and-white-diamond landing with two white-riser steps and left ramp, dark-green tubular steel kerb guardrail, terracotta tiled sidewalk with stone kerb, upper arched French door with black Juliet balcony, arched Coca-Cola barred side window and round projecting Coca-Cola sign on the projecting left corner, and the stepped white east wing with a small arched window and curved white-walled lawn bed. _Used by: lisa_shop_details.json:lisa-shop-details._ |
 | `reference/google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg` | ground | facades, signage, materials, layout | Street View from Calle Bolivia: Lisa's Shop blue fruit-heart window and entrance steps **Note:** Google Street View, image capture Oct 2024 at 113 C Bolivia (Imagery © Google), phone screenshot sent by Dave on 1 Dec 2026. Close view of the recessed Lisa's Shop corner: blue barred shop window on the east-facing return wall of part4 painted 'Lisa's Shop' over a colourful fruit-and-vegetable heart, projecting round red Coca-Cola sign on the corner, short white 'Lisa's Shop' awning over the dark barred shop entrance, terracotta landing with white diamond insets, two white-riser steps, left ramp, low white right planter box, and dark-green two-rail kerb guardrail. _Used by: lisa_shop_details.json:lisa-shop-details._ |
 | `reference/google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg` | ground | facades, layout, planting, materials | Street View from Calle Bolivia: middle residential frontage and raised white-kerbed lawn **Note:** Google Street View, image capture Oct 2024 at 113 C Bolivia (Imagery © Google), phone screenshot sent by Dave on 1 Dec 2026. Shows the middle Calle Bolivia frontage of 6268806UF1366N_part4 between the residential entrance and Lisa's Shop: smooth curved white plaster retaining wall holding a raised green lawn with a short stainless-steel bollard light, terracotta square-tiled sidewalk with grey stone kerb, bougainvillea and lavender shrubs, ground-level white AC compressor unit, and upper arched French doors with black iron Juliet balconies. _Used by: lisa_shop_details.json:lisa-shop-details._ |
 | `reference/google-maps/12-street-view-bolivia-west-wall-2024-10.jpg` | ground | facades, layout, planting, materials | Street View from Calle Bolivia: blank west wall, bougainvillea and central residential doorway **Note:** Google Street View, image capture Oct 2024 at C Bolivia (Imagery © Google), phone screenshot sent by Dave on 1 Dec 2026. Shows the west bay (6268806UF1366N_part2) as a blank windowless white plaster wall covered at its base in climbing bougainvillea and flowering shrubs behind the raised white-kerbed lawn with a steel bollard, a tall date palm at the Calle de la Luz corner, and the central terracotta diamond-inset walkway leading to tan glazed double residential doors under a small black wall lantern and arched upper Juliet balcony. _Used by: lisa_shop_details.json:lisa-shop-details._ |
-| [IMG_3142.jpg](../../public/photos-ref/IMG_3142.jpg) | ground | layout, materials | Juan Gris middle wall opening beside raised planter **Looks at:** Juan Gris middle wall opening beside raised planter. **Note:** Subject station is estimated along the traced wall using the unsolved camera and its view down the lane. _Used by: loira_boundary.json:loira-resort-wall._ |
 | [IMG_3130.jpg](../../public/photos-ref/IMG_3130.jpg) | ground | layout, signage | Low white wall with sign post at the north end of the car park **Looks at:** low white wall and sign post at the north entrance. **Note:** A white wall about 1.1 m high with a sign post at its end, flowering bougainvillea garden walls beyond, a Zantza Seguridad security sign and a Comunidad Villacana sign; the sign post shows only the back of a road sign. GPS ±21 m, so which corner it is still needs confirming. |
-| `reference/google-maps/05-3d-top-down-car-park-north-entrance.jpg` | aerial | layout | Google 3D top-down: the car park's north entrance with both barrier booms **Note:** Google Maps 3D view, nearly top-down and north-up, screenshot sent by Dave on 25 Nov 2026 (Imagery © Google 2026; capture date not shown). Shows the Calle Loira / Bolivia / Pintor Picasso junction, the gatehouse island (Villacana pin) with its round bed and terracotta apron, the narrow planter, the brick-and-lawn strip west of the entry lane, the long wall, and both closed booms as thin lines with their cabinets and post shadows. Registered to the Esri aerial at 0.0385 m per pixel with the long wall's north end on (-91.4, -67.8); features agree to about 1-2 m (data/picasso_car_park.json barriers). _Used by: picasso_car_park.json:picasso-car-park-gatehouse, picasso_entrance_details.json:wings, picasso_entrance_details.json:plinth, picasso_entrance_details.json:windows, picasso_entrance_details.json:signs, picasso_entrance_details.json:pillar, picasso_entrance_details.json:lantern, picasso_entrance_details.json:planting, picasso_car_park.json:picasso-car-park-north-barrier, picasso_car_park.json:picasso-car-park-exit-barrier, ground_plan_picasso.json:picasso-north-entrance-asphalt, ground_plan_picasso.json:picasso-gatehouse-island, ground_plan_picasso.json:picasso-gatehouse-lawn, ground_plan_picasso.json:picasso-entry-planter, ground_plan_picasso.json:picasso-west-lawn-strip, ground_plan_picasso.json:picasso-west-brick-path._ |
+| `reference/google-maps/05-3d-top-down-car-park-north-entrance.jpg` | aerial | layout | Google 3D top-down: the car park's north entrance with both barrier booms **Note:** Google Maps 3D view, nearly top-down and north-up, screenshot sent by Dave on 25 Nov 2026 (Imagery © Google 2026; capture date not shown). Shows the Calle Loira / Bolivia / Pintor Picasso junction, the gatehouse island (Villacana pin) with its round bed and terracotta apron, the narrow planter, the brick-and-lawn strip west of the entry lane, the long wall, and both closed booms as thin lines with their cabinets and post shadows. Registered to the Esri aerial at 0.0385 m per pixel with the long wall's north end on (-91.4, -67.8); features agree to about 1-2 m (data/picasso_car_park.json barriers). _Used by: picasso_car_park.json:picasso-car-park-gatehouse, picasso_entrance_details.json:wings, picasso_entrance_details.json:plinth, picasso_entrance_details.json:windows, picasso_entrance_details.json:signs, picasso_entrance_details.json:pillar, picasso_entrance_details.json:lantern, picasso_entrance_details.json:planting, picasso_car_park.json:picasso-car-park-north-barrier, picasso_car_park.json:picasso-car-park-exit-barrier, picasso_front_patios.json:picasso-patio-n0a, picasso_front_patios.json:picasso-patio-n0b, ground_plan_picasso.json:picasso-north-entrance-asphalt, ground_plan_picasso.json:picasso-gatehouse-island, ground_plan_picasso.json:picasso-gatehouse-lawn, ground_plan_picasso.json:picasso-entry-planter, ground_plan_picasso.json:picasso-west-lawn-strip, ground_plan_picasso.json:picasso-west-brick-path._ |
 | `reference/google-maps/03-street-view-loira-entry-barrier-2024-10.jpg` | ground | layout, signage | Street View from Calle Loira into the car park: the entry barrier closed **Note:** Google Street View, image capture Oct 2024 (Imagery © Google), screenshot sent by Dave on 25 Nov 2026. Looks south into the car park's west (entry) lane: the red-and-white boom closed from a plain white drive cabinet about 1 m high on the gatehouse island (left) to a red rest post with a red-white bollard beyond it (right), a lane arrow by the rest post. Left: the gatehouse's grilled window, STOP sign, ACCESO PLAYA / TO THE BEACH sign, lawn with a brick-edged white kerb. Right: a white pillar with notices and a ZONA VIDEOVIGILADA sign, bougainvillea over the brick-edged narrow planter. _Used by: picasso_car_park.json:picasso-car-park-gatehouse, picasso_entrance_details.json:wings, picasso_entrance_details.json:plinth, picasso_entrance_details.json:windows, picasso_entrance_details.json:signs, picasso_entrance_details.json:pillar, picasso_entrance_details.json:lantern, picasso_entrance_details.json:planting, picasso_car_park.json:picasso-car-park-north-barrier, ground_plan_picasso.json:picasso-north-entrance-asphalt, ground_plan_picasso.json:picasso-gatehouse-island, ground_plan_picasso.json:picasso-gatehouse-lawn, ground_plan_picasso.json:picasso-entry-planter._ |
 | `reference/google-maps/04-street-view-bolivia-exit-barrier-2024-10.jpg` | ground | layout, signage | Street View from Calle Bolivia: the exit barrier between the gatehouse island and the long wall **Note:** Google Street View, image capture Oct 2024 (Imagery © Google), screenshot sent by Dave on 25 Nov 2026. Looks south-west from Calle Bolivia: on the left the Calle Pintor Picasso service road runs down beside the long white wall; in the centre the east (exit) lane is closed by a red-and-white boom from a white drive cabinet on the gatehouse island, under a no-entry sign, to the wall's north end with a blue sign. Right: the gatehouse with its grilled window and the round island lawn on a brick-edged kerb; the entry barrier shows beyond it with its red-white posts and STOP sign. _Used by: picasso_car_park.json:picasso-car-park-gatehouse, picasso_entrance_details.json:wings, picasso_entrance_details.json:plinth, picasso_entrance_details.json:windows, picasso_entrance_details.json:signs, picasso_entrance_details.json:pillar, picasso_entrance_details.json:lantern, picasso_entrance_details.json:planting, picasso_car_park.json:picasso-car-park-exit-barrier, ground_plan_picasso.json:picasso-north-entrance-asphalt, ground_plan_picasso.json:picasso-gatehouse-island._ |
 | `reference/google-maps/06-street-view-bolivia-gatehouse-north-2024-10.jpg` | ground | layout, planting, signage | Street View from Calle Bolivia: the gatehouse island's north side **Note:** Google Street View, image capture Oct 2024 (Imagery © Google), phone screenshot sent by Dave on 25 Nov 2026. The island's round lawn bed on a brick border over a white kerb, a giant strelitzia clump and sago palms, the gatehouse's grilled window, and a white wing wall sloping down from the gatehouse towards the entry barrier with its STOP sign beyond. _Used by: picasso_entrance_details.json:wings, picasso_entrance_details.json:plinth, picasso_entrance_details.json:windows, picasso_entrance_details.json:signs, picasso_entrance_details.json:pillar, picasso_entrance_details.json:lantern, picasso_entrance_details.json:planting._ |
@@ -174,20 +250,20 @@ The camera stood in or near this area. Check what the picture actually shows bef
 
 | Reference | Viewpoint | Use for | What it shows |
 | --- | --- | --- | --- |
-| [IMG_3152.jpg](../../public/photos-ref/IMG_3152.jpg) | not reviewed | not reviewed | IMG_3152 _Used by: lane_walls.json:juan-gris-grille-bed, juan_gris_pergolas.json:juan-gris-pergola-grille, juan_gris_pergolas.json:juan-gris-pergola-west, ground_plan_north_lanes.json:juan-gris-paving._ |
-| [IMG_3136.jpg](../../public/photos-ref/IMG_3136.jpg) | not reviewed | not reviewed | IMG_3136 _Used by: lane_walls.json:juan-gris-east-hedge, juan_gris_pergolas.json:juan-gris-pergola-east, ground_plan_north_lanes.json:juan-gris-paving._ |
-| [IMG_3146.jpg](../../public/photos-ref/IMG_3146.jpg) | not reviewed | not reviewed | IMG_3146 _Used by: lane_walls.json:juan-gris-middle-bed, juan_gris_pergolas.json:juan-gris-pergola-middle, ground_plan_north_lanes.json:juan-gris-paving._ |
-| [IMG_3134.jpg](../../public/photos-ref/IMG_3134.jpg) | not reviewed | not reviewed | IMG_3134 _Used by: lane_walls.json:juan-gris-east-hedge, lane_walls.json:juan-gris-east-screen._ |
-| [IMG_3147.jpg](../../public/photos-ref/IMG_3147.jpg) | not reviewed | not reviewed | IMG_3147 _Used by: lane_walls.json:juan-gris-middle-bed, juan_gris_pergolas.json:juan-gris-pergola-middle._ |
-| [IMG_3132.jpg](../../public/photos-ref/IMG_3132.jpg) | not reviewed | not reviewed | IMG_3132 |
+| [IMG_3146.jpg](../../public/photos-ref/IMG_3146.jpg) | not reviewed | not reviewed | IMG_3146 _Used by: lane_walls.json:juan-gris-middle-bed, lane_walls.json:juan-gris-alberto-west-wall, lane_walls.json:juan-gris-alberto-corner-bed, lane_walls.json:juan-gris-middle-west-bed, juan_gris_pergolas.json:juan-gris-pergola-middle, ground_plan_north_lanes.json:juan-gris-paving._ |
+| [IMG_3152.jpg](../../public/photos-ref/IMG_3152.jpg) | not reviewed | not reviewed | IMG_3152 _Used by: lane_walls.json:juan-gris-grille-bed, lane_walls.json:juan-gris-grille-patio-wall, lane_walls.json:juan-gris-grille-east-bed, juan_gris_pergolas.json:juan-gris-pergola-grille, juan_gris_pergolas.json:juan-gris-pergola-west, ground_plan_north_lanes.json:juan-gris-paving._ |
+| [IMG_3136.jpg](../../public/photos-ref/IMG_3136.jpg) | not reviewed | not reviewed | IMG_3136 _Used by: lane_walls.json:juan-gris-east-hedge, lane_walls.json:juan-gris-east-screen, lane_walls.json:juan-gris-east-low-wall, juan_gris_pergolas.json:juan-gris-pergola-east, ground_plan_north_lanes.json:juan-gris-paving._ |
+| [IMG_3147.jpg](../../public/photos-ref/IMG_3147.jpg) | not reviewed | not reviewed | IMG_3147 _Used by: lane_walls.json:juan-gris-middle-bed, lane_walls.json:juan-gris-alberto-west-wall, lane_walls.json:juan-gris-mid-west-wall, lane_walls.json:juan-gris-middle-west-bed, juan_gris_pergolas.json:juan-gris-pergola-middle._ |
+| [IMG_3134.jpg](../../public/photos-ref/IMG_3134.jpg) | not reviewed | not reviewed | IMG_3134 _Used by: lane_walls.json:juan-gris-east-hedge, lane_walls.json:juan-gris-east-screen, plain_fronts.json:juan-gris-corner-house-north._ |
+| [IMG_3132.jpg](../../public/photos-ref/IMG_3132.jpg) | not reviewed | not reviewed | IMG_3132 _Used by: ground_plan_picasso.json:picasso-west-lawn-strip, ground_plan_picasso.json:picasso-west-brick-path._ |
+| [IMG_3143.jpg](../../public/photos-ref/IMG_3143.jpg) | not reviewed | not reviewed | IMG_3143 _Used by: lane_walls.json:juan-gris-alberto-west-wall, lane_walls.json:juan-gris-alberto-corner-bed._ |
+| [IMG_3148.jpg](../../public/photos-ref/IMG_3148.jpg) | not reviewed | not reviewed | IMG_3148 _Used by: lane_walls.json:juan-gris-mid-west-wall, lane_walls.json:juan-gris-mid-west-bed._ |
+| [IMG_3138.jpg](../../public/photos-ref/IMG_3138.jpg) | not reviewed | not reviewed | IMG_3138 _Used by: lane_walls.json:juan-gris-spur-west-wall._ |
 | [IMG_3137.jpg](../../public/photos-ref/IMG_3137.jpg) | not reviewed | not reviewed | IMG_3137 |
-| [IMG_3138.jpg](../../public/photos-ref/IMG_3138.jpg) | not reviewed | not reviewed | IMG_3138 |
 | [IMG_3139.jpg](../../public/photos-ref/IMG_3139.jpg) | not reviewed | not reviewed | IMG_3139 |
 | [IMG_3140.jpg](../../public/photos-ref/IMG_3140.jpg) | not reviewed | not reviewed | IMG_3140 |
-| [IMG_3143.jpg](../../public/photos-ref/IMG_3143.jpg) | not reviewed | not reviewed | IMG_3143 |
 | [IMG_3144.jpg](../../public/photos-ref/IMG_3144.jpg) | not reviewed | not reviewed | IMG_3144 |
 | [IMG_3145.jpg](../../public/photos-ref/IMG_3145.jpg) | not reviewed | not reviewed | IMG_3145 |
-| [IMG_3148.jpg](../../public/photos-ref/IMG_3148.jpg) | not reviewed | not reviewed | IMG_3148 |
 | [IMG_3156.jpg](../../public/photos-ref/IMG_3156.jpg) | not reviewed | not reviewed | IMG_3156 |
 | [IMG_3157.jpg](../../public/photos-ref/IMG_3157.jpg) | not reviewed | not reviewed | IMG_3157 |
 | [IMG_3158.jpg](../../public/photos-ref/IMG_3158.jpg) | not reviewed | not reviewed | IMG_3158 |

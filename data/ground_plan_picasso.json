@@ -14,8 +14,8 @@
           -62.6
         ],
         [
-          -114.6,
-          -66.48
+          -113.85,
+          -65.9
         ],
         [
           -108.0,
@@ -326,33 +326,49 @@
       "finish": "lawn",
       "outline": [
         [
-          -120.0,
-          -61.0
+          -120.68,
+          -60.23
         ],
         [
-          -117.0,
-          -61.0
+          -117.62,
+          -62.1
         ],
         [
-          -114.05,
-          -54.1
+          -112.8,
+          -55.11
         ],
         [
-          -117.0,
-          -54.1
+          -116.36,
+          -52.98
         ]
       ],
-      "corners": 0.3,
+      "corners": 0.25,
       "hard": [
         0,
         1,
         2,
         3
       ],
-      "note": "The narrow lawn between the brick path and the house gardens, with the white CALLE DE PICASSO plinth on it (IMG_3131). Traced from Dave's Google 3D top-down screenshot (Imagery © Google 2026) registered to the aerial, about 1.5 m. It is cut short at the car-park outline's north edge, which overlies the rest (discrepancy picasso-car-park-west-edge-gardens).",
+      "raise": 0.24,
+      "edges": [
+        {
+          "kind": "kerb",
+          "from": 0,
+          "to": 1,
+          "height": 0.06,
+          "width": 0.12,
+          "base": 0.24,
+          "note": "Low grey kerb separating the lawn strip from Calle de Juan Gris (IMG_3132).",
+          "evidence": [
+            "IMG_3132.jpg"
+          ]
+        }
+      ],
+      "note": "The lawn strip between Calle de Picasso (west edge at o=+0.96), the brick-edged entrance path (east), Calle de Juan Gris (north, flush along juan-gris-paving's south edge, IMG_3132), and the raised west car-park lawn (south, meeting picasso-west-lawn at s=9.15), carrying the CALLE DE PICASSO plinth and lantern (IMG_3131). Raised to +0.24 m to match picasso-west-lawn and sit cleanly beside the +0.27 m paths. Traced from Dave's Google 3D top-down screenshot (Imagery © Google 2026) and Esri World Imagery zoom 19.",
       "evidence": [
         "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg",
-        "IMG_3131.jpg"
+        "IMG_3131.jpg",
+        "IMG_3132.jpg"
       ],
       "traced": "map:ground"
     },
@@ -363,12 +379,12 @@
       "finish": "terracotta-squares",
       "outline": [
         [
-          -117.0,
-          -61.0
+          -117.62,
+          -62.1
         ],
         [
-          -115.4,
-          -62.9
+          -114.37,
+          -64.09
         ],
         [
           -114.8,
@@ -379,21 +395,24 @@
           -54.57
         ],
         [
-          -114.05,
-          -54.1
+          -112.8,
+          -55.11
         ]
       ],
-      "corners": 0.3,
+      "corners": 0.25,
       "hard": [
         0,
+        1,
         2,
         3,
         4
       ],
-      "note": "Terracotta tiles with a brick edge along the asphalt (IMG_3131); the photo shows octagon-pattern tiles, drawn here like the Juan Gris paving it joins at the north end. Traced from Dave's Google 3D top-down screenshot (Imagery © Google 2026) registered to the aerial, about 1.5 m.",
+      "raise": 0.22,
+      "note": "Terracotta walkway along the east side of the lawn strip with a brick border along the asphalt entry lane (IMG_3131), trimmed flush to the south edge of juan-gris-paving at the north end so the two tiled surfaces meet cleanly without overlapping. Raised by 0.22 m (+0.275 m total) to sit cleanly at road/path datum. Traced from Dave's Google 3D top-down screenshot (Imagery © Google 2026) registered to the aerial.",
       "evidence": [
         "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg",
-        "IMG_3131.jpg"
+        "IMG_3131.jpg",
+        "IMG_3132.jpg"
       ],
       "traced": "map:ground",
       "edges": [
@@ -401,6 +420,8 @@
           "kind": "brick-border",
           "from": 2,
           "to": 3,
+          "base": 0.27,
+          "height": 0.035,
           "note": "Brick edge between the path and the asphalt (IMG_3131).",
           "evidence": [
             "IMG_3131.jpg"

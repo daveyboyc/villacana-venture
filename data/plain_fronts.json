@@ -324,6 +324,64 @@
     "IMG_2553.jpg",
     "IMG_2549.jpg"
    ]
+  },
+  {
+   "id": "juan-gris-corner-house-north",
+   "box": [
+    -130.0,
+    -58.5,
+    -123.0,
+    -53.5
+   ],
+   "facing": [
+    -0.51,
+    -0.86
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "IMG_3134 looks west down Calle de Juan Gris along the north face of corner wing 6265501UF1366N_part4: plain white plaster wall with a ground-floor window above a low hedged planter bed, and no projecting brown tiled porch roofs or balconies.",
+   "evidence": [
+    "IMG_3134.jpg"
+   ]
+  },
+  {
+   "id": "juan-gris-corner-house-east",
+   "box": [
+    -124.5,
+    -58.2,
+    -119.8,
+    -51.4
+   ],
+   "facing": [
+    0.86,
+    -0.51
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "IMG_3131 looks across the CALLE DE PICASSO plinth at the east face of corner wing 6265501UF1366N_part4: plain white plaster wall with a recessed window and brown doorway on the left behind the low hedged wall, with no projecting tiled porch roofs.",
+   "evidence": [
+    "IMG_3131.jpg"
+   ]
+  },
+  {
+   "id": "juan-gris-part1-north",
+   "box": [
+    -154.0,
+    -45.5,
+    -143.5,
+    -38.0
+   ],
+   "facing": [
+    -0.51,
+    -0.86
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "IMG_3141 and IMG_3142 look west down Calle de Juan Gris past the north wall of restored Catastro wing 6265501UF1366N_part1: plain white plastered wall with a single recessed window under a shallow arched drip-moulding, and no projecting brown tiled porch roofs or balconies.",
+   "evidence": [
+    "IMG_3141.jpg",
+    "IMG_3142.jpg"
+   ]
   }
  ],
  "parapets": [

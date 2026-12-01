@@ -2,11 +2,11 @@
   "version": 1,
   "scope": "Existing explicit patio/garden wall axes in six source files, all standing zero-storey registry enclosures, and wall-related recorded gaps. Other renderer-specific retaining walls, planter rims and generated filler are not patio-wall traces. Other wall/patio/terrace model groups are included as context only, without wall quantities. Physical resort-wide wall survey remains incomplete.",
   "totals": {
-    "wall": 27,
-    "kerb": 4,
+    "wall": 34,
+    "kerb": 10,
     "enclosure": 23,
     "gap": 29,
-    "context": 67
+    "context": 69
   },
   "records": [
     {
@@ -2044,21 +2044,21 @@
       "kind": "wall",
       "points": [
         [
-          -126.8,
-          -56.581
+          -126.71,
+          -56.55
         ],
         [
-          -125.109,
-          -57.526
+          -124.09,
+          -58.12
         ]
       ],
       "areas": [
         "north-lanes"
       ],
-      "heightM": 0.78,
+      "heightM": 0.58,
       "thicknessM": 0.2,
-      "lengthM": 1.94,
-      "grossFaceM2": 1.51,
+      "lengthM": 3.05,
+      "grossFaceM2": 1.77,
       "openings": [],
       "routeOpenings": [],
       "evidence": [
@@ -2067,7 +2067,7 @@
         "IMG_3136.jpg"
       ],
       "confidence": "estimated",
-      "basis": "The hedge shows over the lowered white wall east of the first pergola. Stations and dimensions are estimated from the unsolved sequence along the mapped paving. 25 Nov 2026: its east end moves 3.1 m west with the garden screen, which now ends at Calle de Picasso.",
+      "basis": "Low white planter wall topped by a clipped hedge flush along the south edge of Calle de Juan Gris in front of the north window of restored Catastro corner wing 6265501UF1366N_part4 (IMG_3134), meeting the corner border wall (picasso-patio-n0a) at (-124.09, -58.12). Order corrected relative to juan-gris-east-screen (discrepancy juan-gris-east-walls-order).",
       "placement": "disputed",
       "solvedCameras": [],
       "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
@@ -2079,12 +2079,12 @@
       "kind": "wall",
       "points": [
         [
-          -125.109,
-          -57.526
+          -132.01,
+          -53.34
         ],
         [
-          -122.409,
-          -59.103
+          -129.65,
+          -54.75
         ]
       ],
       "areas": [
@@ -2092,15 +2092,17 @@
       ],
       "heightM": 1.78,
       "thicknessM": 0.2,
-      "lengthM": 3.13,
-      "grossFaceM2": 5.57,
+      "lengthM": 2.75,
+      "grossFaceM2": 4.89,
       "openings": [],
       "routeOpenings": [],
       "evidence": [
-        "IMG_3134.jpg"
+        "IMG_3134.jpg",
+        "IMG_3135.jpg",
+        "IMG_3136.jpg"
       ],
       "confidence": "estimated",
-      "basis": "The white garden wall steps up beside the hedge near the signed end. Stations and dimensions are estimated from the unsolved sequence along the mapped paving. 25 Nov 2026: moved 3.1 m west along its line, so that it ends at the west edge of Calle de Picasso, which leaves Juan Gris southward here between the corner garden and the lawn strip (IMG_3131, Google 3D top-down view); it had stood across the path's mouth. IMG_3134 may show the low hedged wall nearer the corner and this taller wall further west (discrepancy juan-gris-east-walls-order).",
+      "basis": "Tall white garden screen wall west of restored Catastro corner wing 6265501UF1366N_part4 carrying the east pergola along Calle de Juan Gris (IMG_3134, IMG_3135, IMG_3136). Moved west of part4 to match photo order (discrepancy juan-gris-east-walls-order).",
       "placement": "disputed",
       "solvedCameras": [],
       "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
@@ -2203,6 +2205,505 @@
       ],
       "confidence": "estimated",
       "basis": "A low white wall contains the bed before the western span. Stations and dimensions are estimated from the unsolved sequence along the mapped paving.",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-east-low-wall",
+      "name": "Juan Gris · East hedged garden wall",
+      "kind": "wall",
+      "points": [
+        [
+          -136.38,
+          -50.99
+        ],
+        [
+          -132.06,
+          -53.43
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 0.62,
+      "thicknessM": 0.2,
+      "lengthM": 4.96,
+      "grossFaceM2": 3.08,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3135.jpg",
+        "IMG_3136.jpg"
+      ],
+      "confidence": "estimated",
+      "basis": "Low stepped white garden wall topped with clipped hedges west of the east pergola screen running up to the brick-and-pebble spur (IMG_3135, IMG_3136). Estimated along the traced lane.",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-spur-west-wall",
+      "name": "Juan Gris · Garden wall west of brick spur",
+      "kind": "wall",
+      "points": [
+        [
+          -144.73,
+          -45.93
+        ],
+        [
+          -139.07,
+          -49.33
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 1.45,
+      "thicknessM": 0.2,
+      "lengthM": 6.6,
+      "grossFaceM2": 9.57,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3141.jpg",
+        "IMG_3138.jpg"
+      ],
+      "confidence": "estimated",
+      "basis": "White garden wall enclosing the patio between the brick-and-pebble spur and restored Catastro wing 6265501UF1366N_part1 (IMG_3141). Leaves the spur mouth open.",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-alberto-west-wall",
+      "name": "Juan Gris · Tall patio wall west of Calle Alberto",
+      "kind": "wall",
+      "points": [
+        [
+          -166.86,
+          -30.26
+        ],
+        [
+          -157.71,
+          -36.97
+        ],
+        [
+          -155.61,
+          -33.56
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 1.95,
+      "thicknessM": 0.2,
+      "lengthM": 15.35,
+      "grossFaceM2": 29.94,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3143.jpg",
+        "IMG_3146.jpg",
+        "IMG_3147.jpg"
+      ],
+      "confidence": "estimated",
+      "basis": "Tall white patio wall behind the planted border west of Calle Alberto, turning south along the west edge of Calle Alberto to meet 6266601UF1366N_part2 and carrying the east-facing CALLE DE ALBERTO plaque (IMG_3143, IMG_3144, IMG_3146). Leaves Calle Alberto completely open.",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-alberto-corner-bed",
+      "name": "Juan Gris · Calle Alberto corner planting border",
+      "kind": "kerb",
+      "points": [
+        [
+          -159.89,
+          -35.99
+        ],
+        [
+          -157.56,
+          -37.69
+        ],
+        [
+          -155.19,
+          -33.82
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 0.26,
+      "thicknessM": 0.15,
+      "lengthM": 7.42,
+      "grossFaceM2": 1.93,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3143.jpg",
+        "IMG_3146.jpg"
+      ],
+      "confidence": "estimated",
+      "basis": "Low white planting kerb continuing juan-gris-middle-bed east to the Calle Alberto corner and wrapping south along the east-facing return wall beneath the CALLE DE ALBERTO plaque (IMG_3143, IMG_3144), keeping Calle Alberto open.",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-mid-west-wall",
+      "name": "Juan Gris · Middle-west patio wall",
+      "kind": "wall",
+      "points": [
+        [
+          -178.78,
+          -23.3
+        ],
+        [
+          -166.86,
+          -30.26
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 1.95,
+      "thicknessM": 0.2,
+      "lengthM": 13.8,
+      "grossFaceM2": 26.92,
+      "openings": [
+        {
+          "id": "juan-gris-mid-west-door",
+          "at": [
+            -171.52,
+            -27.54
+          ],
+          "width": 0.92,
+          "height": 1.85
+        },
+        {
+          "id": "juan-gris-alberto-door",
+          "at": [
+            -168.07,
+            -29.55
+          ],
+          "width": 0.92,
+          "height": 1.85
+        }
+      ],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3147.jpg",
+        "IMG_3148.jpg"
+      ],
+      "confidence": "estimated",
+      "basis": "Tall white patio wall running west from the middle pergola join toward the grille opening, with two closed brown timber doors including the sunlit door immediately west of the middle pergola (IMG_3147, IMG_3148).",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-mid-west-bed",
+      "name": "Juan Gris · Middle-west planting border",
+      "kind": "kerb",
+      "points": [
+        [
+          -178.86,
+          -23.84
+        ],
+        [
+          -172.64,
+          -27.46
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 0.26,
+      "thicknessM": 0.15,
+      "lengthM": 7.2,
+      "grossFaceM2": 1.87,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3148.jpg",
+        "IMG_3149.jpg"
+      ],
+      "confidence": "estimated",
+      "basis": "Low white planting border along the foot of the middle-west patio wall (IMG_3148, IMG_3149).",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-grille-patio-wall",
+      "name": "Juan Gris · Verge grille patio wall",
+      "kind": "wall",
+      "points": [
+        [
+          -190.04,
+          -16.38
+        ],
+        [
+          -179.14,
+          -23.09
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 1.95,
+      "thicknessM": 0.2,
+      "lengthM": 12.8,
+      "grossFaceM2": 24.96,
+      "openings": [
+        {
+          "id": "juan-gris-grille-door",
+          "at": [
+            -184.42,
+            -19.84
+          ],
+          "width": 0.92,
+          "height": 1.85
+        }
+      ],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3149.jpg",
+        "IMG_3152.jpg"
+      ],
+      "confidence": "estimated",
+      "basis": "Tall white patio wall behind juan-gris-grille-bed with a closed brown timber garden door just west of the grille pergola (IMG_3152). Leaves the north-row archway alley open at its west end (IMG_3157).",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-west-patio-wall",
+      "name": "Juan Gris · West patio wall",
+      "kind": "wall",
+      "points": [
+        [
+          -205.92,
+          -9.21
+        ],
+        [
+          -198.5,
+          -12.78
+        ],
+        [
+          -192.68,
+          -14.9
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 2.15,
+      "thicknessM": 0.2,
+      "lengthM": 14.43,
+      "grossFaceM2": 31.02,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3154.jpg",
+        "IMG_3155.jpg"
+      ],
+      "confidence": "estimated",
+      "basis": "Tall plain white patio wall rising behind juan-gris-west-bed and the west pergola (IMG_3153-3155).",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-dali-patio-wall",
+      "name": "Juan Gris · Far-west patio wall to Calle Pintor Dalí",
+      "kind": "wall",
+      "points": [
+        [
+          -227.09,
+          2.96
+        ],
+        [
+          -224.9,
+          1.13
+        ],
+        [
+          -215.01,
+          -4.27
+        ],
+        [
+          -206.01,
+          -9.17
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 1.75,
+      "thicknessM": 0.2,
+      "lengthM": 24.37,
+      "grossFaceM2": 42.65,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3154.jpg",
+        "IMG_3155.jpg"
+      ],
+      "confidence": "inferred",
+      "basis": "Inferred continuation of the white house-side patio wall along the far-western stretch of Calle de Juan Gris visible in the background of IMG_3153-3155 and on the Esri aerial, ending clear of the Calle Pintor Dalí mouth.",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-dali-bed",
+      "name": "Juan Gris · Far-west planting border to Calle Pintor Dalí",
+      "kind": "kerb",
+      "points": [
+        [
+          -224.44,
+          0.3
+        ],
+        [
+          -215.24,
+          -4.71
+        ],
+        [
+          -206.51,
+          -9.47
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 0.3,
+      "thicknessM": 0.16,
+      "lengthM": 20.42,
+      "grossFaceM2": 6.13,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "confidence": "inferred",
+      "basis": "Inferred low white planting border continuing along the south side of Calle de Juan Gris toward the Calle Pintor Dalí bend (background of IMG_3153, IMG_3155 and Esri aerial).",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-middle-west-bed",
+      "name": "Juan Gris · Middle pergola planting border",
+      "kind": "kerb",
+      "points": [
+        [
+          -166.74,
+          -30.96
+        ],
+        [
+          -162.75,
+          -33.89
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 0.26,
+      "thicknessM": 0.15,
+      "lengthM": 4.95,
+      "grossFaceM2": 1.29,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3146.jpg",
+        "IMG_3147.jpg"
+      ],
+      "confidence": "estimated",
+      "basis": "Low white planting kerb continuing juan-gris-middle-bed west under the middle pergola to the seg 6/7 bend (IMG_3146, IMG_3147).",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-grille-east-bed",
+      "name": "Juan Gris · Verge grille east planting border",
+      "kind": "kerb",
+      "points": [
+        [
+          -183.87,
+          -20.76
+        ],
+        [
+          -179.48,
+          -23.46
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 0.24,
+      "thicknessM": 0.15,
+      "lengthM": 5.15,
+      "grossFaceM2": 1.24,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3149.jpg",
+        "IMG_3151.jpg",
+        "IMG_3152.jpg"
+      ],
+      "confidence": "estimated",
+      "basis": "Low white planting kerb opposite the verge grille window east of juan-gris-grille-door (IMG_3149, IMG_3152), keeping the patio door open.",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:juan-gris-west-pergola-bed",
+      "name": "Juan Gris · West pergola planting border",
+      "kind": "kerb",
+      "points": [
+        [
+          -206.14,
+          -9.66
+        ],
+        [
+          -198.88,
+          -13.15
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 0.26,
+      "thicknessM": 0.15,
+      "lengthM": 8.06,
+      "grossFaceM2": 2.09,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "confidence": "estimated",
+      "basis": "Low white planting kerb continuing from juan-gris-west-bed west under the west pergola to meet juan-gris-dali-bed (IMG_3153, IMG_3155).",
       "placement": "unreviewed",
       "solvedCameras": [],
       "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
@@ -4527,17 +5028,95 @@
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
+      "id": "picasso_front_patios.json:picasso-patio-n0a",
+      "name": "Calle de Picasso · corner house front border (part4)",
+      "kind": "context",
+      "points": [
+        [
+          -122.33,
+          -59.24
+        ],
+        [
+          -118.62,
+          -53.03
+        ],
+        [
+          -120.42,
+          -51.96
+        ],
+        [
+          -124.12,
+          -58.17
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "north-lanes",
+        "picasso"
+      ],
+      "evidence": [
+        "IMG_3131.jpg",
+        "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Estimated from IMG_3131 and Dave’s Google 3D top-down view (Imagery © Google 2026) against restored Catastro wing 6265501UF1366N_part4: low white wall with clipped hedge along Calle de Picasso turning along Calle de Juan Gris, with an open entry to the brown doorway on the south side. No solved camera.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-n0b",
+      "name": "Calle de Picasso · corner house front patio (part5)",
+      "kind": "context",
+      "points": [
+        [
+          -118.62,
+          -53.03
+        ],
+        [
+          -115.37,
+          -47.58
+        ],
+        [
+          -122.79,
+          -43.15
+        ],
+        [
+          -124.38,
+          -45.81
+        ],
+        [
+          -120.9,
+          -47.89
+        ],
+        [
+          -122.56,
+          -50.68
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "picasso"
+      ],
+      "evidence": [
+        "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg"
+      ],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. Recessed front garden between restored Catastro 6265501UF1366N_part5 and Calle de Picasso traced from Esri World Imagery zoom 19 and Dave’s Google 3D top-down view (Imagery © Google 2026); wall and gate style from IMG_3196.jpg.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
       "id": "picasso_front_patios.json:picasso-patio-n1",
       "name": "Calle de Picasso · north terrace front patio 1",
       "kind": "context",
       "points": [
         [
-          -115.53,
-          -47.48
+          -115.37,
+          -47.58
         ],
         [
-          -112.05,
-          -41.64
+          -111.88,
+          -41.74
         ],
         [
           -116.55,
@@ -4562,12 +5141,12 @@
       "kind": "context",
       "points": [
         [
-          -112.05,
-          -41.64
+          -111.88,
+          -41.74
         ],
         [
-          -108.41,
-          -35.54
+          -108.25,
+          -35.64
         ],
         [
           -112.92,
@@ -4592,12 +5171,12 @@
       "kind": "context",
       "points": [
         [
-          -108.41,
-          -35.54
+          -108.25,
+          -35.64
         ],
         [
-          -105.08,
-          -29.96
+          -104.91,
+          -30.06
         ],
         [
           -109.5,
@@ -4630,12 +5209,12 @@
       "kind": "context",
       "points": [
         [
-          -105.08,
-          -29.96
+          -104.91,
+          -30.06
         ],
         [
-          -101.59,
-          -24.12
+          -101.43,
+          -24.22
         ],
         [
           -103.27,
@@ -4660,12 +5239,12 @@
       "kind": "context",
       "points": [
         [
-          -98.78,
-          -19.4
+          -98.61,
+          -19.5
         ],
         [
-          -95.34,
-          -13.65
+          -95.18,
+          -13.74
         ],
         [
           -102.68,
@@ -4690,12 +5269,12 @@
       "kind": "context",
       "points": [
         [
-          -95.34,
-          -13.65
+          -95.18,
+          -13.74
         ],
         [
-          -92.11,
-          -8.24
+          -91.95,
+          -8.33
         ],
         [
           -93.66,
@@ -4720,12 +5299,12 @@
       "kind": "context",
       "points": [
         [
-          -92.11,
-          -8.24
+          -91.95,
+          -8.33
         ],
         [
-          -88.63,
-          -2.4
+          -88.47,
+          -2.49
         ],
         [
           -92.88,
@@ -4750,12 +5329,12 @@
       "kind": "context",
       "points": [
         [
-          -88.63,
-          -2.4
+          -88.47,
+          -2.49
         ],
         [
-          -85.15,
-          3.44
+          -84.98,
+          3.35
         ],
         [
           -86.61,
@@ -4780,12 +5359,12 @@
       "kind": "context",
       "points": [
         [
-          -85.15,
-          3.44
+          -84.98,
+          3.35
         ],
         [
-          -81.71,
-          9.2
+          -81.55,
+          9.1
         ],
         [
           -89.06,
@@ -4810,12 +5389,12 @@
       "kind": "context",
       "points": [
         [
-          -78.81,
-          13.87
+          -78.73,
+          13.82
         ],
         [
-          -75.27,
-          19.79
+          -75.2,
+          19.75
         ],
         [
           -75.87,
@@ -4840,12 +5419,12 @@
       "kind": "context",
       "points": [
         [
-          -75.36,
-          19.85
+          -75.2,
+          19.75
         ],
         [
-          -72.03,
-          25.43
+          -71.87,
+          25.33
         ],
         [
           -79.11,
@@ -4878,12 +5457,12 @@
       "kind": "context",
       "points": [
         [
-          -72.03,
-          25.43
+          -71.87,
+          25.33
         ],
         [
-          -68.54,
-          31.27
+          -68.38,
+          31.17
         ],
         [
           -71.85,
@@ -4908,12 +5487,12 @@
       "kind": "context",
       "points": [
         [
-          -68.54,
-          31.27
+          -68.38,
+          31.17
         ],
         [
-          -65.01,
-          37.19
+          -64.85,
+          37.1
         ],
         [
           -68.32,
@@ -4942,12 +5521,12 @@
       "kind": "context",
       "points": [
         [
-          -65.01,
-          37.19
+          -64.85,
+          37.1
         ],
         [
-          -61.78,
-          42.6
+          -61.62,
+          42.51
         ],
         [
           -66.03,
@@ -4980,12 +5559,12 @@
       "kind": "context",
       "points": [
         [
-          -61.7,
-          42.55
+          -61.62,
+          42.51
         ],
         [
-          -58.16,
-          48.48
+          -58.08,
+          48.43
         ],
         [
           -58.76,

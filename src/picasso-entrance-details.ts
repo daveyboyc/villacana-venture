@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import data from "../data/picasso_entrance_details.json";
 import carPark from "../data/picasso_car_park.json";
+import { clippedHedge, wallClimber } from "./clipped-plants";
 import { lanternPost, LANTERN_RADIUS } from "./lantern-post";
 import { plasterMaterial } from "./materials";
 import { addSprites, SPRITE_SIZE, type SpriteKind } from "./sprites";
@@ -12,12 +13,13 @@ import type { Vec2 } from "./types";
  * Street View screenshots (Oct 2024, Imagery © Google), the registered Google 3D top-down view and IMG_3131.
  * Structure, drawn in Layout: the gatehouse's two sloping white wing walls and the CALLE DE PICASSO plinth.
  * Show details: the gatehouse's arched grilled windows and blue plaque, the STOP, beach, no-entry and dead-end signs,
- * the COMUNIDAD VILLACANA board, the notice pillar at the narrow planter, the lantern by the plinth, and the island's
- * strelitzias, cycads, feathery tree and palm and the planter's bougainvillea. Planting keeps the shared route guard.
+ * the COMUNIDAD VILLACANA board, the notice pillar at the narrow planter, the lantern by the plinth, the Juan Gris
+ * mouth plaque/planter/CCTV/north hedge (IMG_3131-3134), and the island's strelitzias, cycads, feathery tree and palm
+ * and the planter's bougainvillea. Planting keeps the shared route guard.
  */
 type Guard = (x: number, z: number, radius: number) => boolean;
 /** Paving and the island stand above the terrain as the ground plan draws them (data/ground_plan_picasso.json). */
-const ASPHALT = 0.27, ISLAND = 0.42, LAWN_BED = 0.43, PLANTER = 0.53;
+const ASPHALT = 0.27, WEST_LAWN = 0.24, ISLAND = 0.42, LAWN_BED = 0.43, PLANTER = 0.53;
 const house = carPark.gatehouse.ring as Vec2[];
 
 function canvasTexture(w: number, h: number, paint: (g: CanvasRenderingContext2D) => void): THREE.CanvasTexture {
@@ -28,7 +30,7 @@ function canvasTexture(w: number, h: number, paint: (g: CanvasRenderingContext2D
 
 /** The painted faces of the signs: a road sign's symbol, the beach arrow, the community board and the plinth's tiles. */
 function signFace(kind: string, text = ""): THREE.CanvasTexture {
-  return canvasTexture(256, kind === "beach" || kind === "board" || kind === "plinth" || kind === "notice" ? 160 : 256, (g) => {
+  return canvasTexture(kind === "tile-plaque" ? 512 : 256, kind === "tile-plaque" ? 96 : kind === "beach" || kind === "board" || kind === "plinth" || kind === "notice" ? 160 : 256, (g) => {
     const W = g.canvas.width, H = g.canvas.height;
     g.clearRect(0, 0, W, H);
     if (kind === "stop") {
@@ -68,6 +70,24 @@ function signFace(kind: string, text = ""): THREE.CanvasTexture {
         g.fillStyle = "#faf8f2"; g.fillRect(x, 12, tile - 1, 34); g.strokeStyle = "#20242c"; g.lineWidth = 2; g.strokeRect(x + 1, 13, tile - 3, 32);
         g.fillStyle = "#15181e"; g.font = "bold 24px Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(ch, x + tile / 2, 30);
       });
+    } else if (kind === "tile-plaque") {
+      const n = text.length, tile = (W - 16) / n;
+      [...text].forEach((ch, i) => {
+        if (ch === " ") return;
+        const x = 8 + i * tile;
+        g.fillStyle = "#1f2328"; g.fillRect(x + 1, 10, tile - 2, H - 20);
+        g.strokeStyle = "#e6e2d8"; g.lineWidth = 2; g.strokeRect(x + 2, 11, tile - 4, H - 22);
+        g.fillStyle = "#f7f5ef"; g.font = "bold 46px Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(ch, x + tile / 2, H / 2 + 2);
+      });
+    } else if (kind === "cctv-yellow") {
+      g.fillStyle = "#f0c824"; g.fillRect(0, 0, W, H);
+      g.strokeStyle = "#1c1e20"; g.lineWidth = 8; g.strokeRect(6, 6, W - 12, H - 12);
+      g.fillStyle = "#1c1e20"; g.font = "bold 24px Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText("ZONA", W / 2, 38); g.fillText("VIDEOVIGILADA", W / 2, 68);
+      g.fillRect(W * 0.25, 96, W * 0.42, 48);
+      g.beginPath(); g.moveTo(W * 0.67, 108); g.lineTo(W * 0.80, 96); g.lineTo(W * 0.80, 144); g.lineTo(W * 0.67, 132); g.closePath(); g.fill();
+      g.fillStyle = "#ffffff"; g.fillRect(20, 174, W - 40, 62);
     }
   });
 }
@@ -102,7 +122,7 @@ export function addPicassoEntranceStructure(scene: THREE.Scene): void {
     const a = w.from as Vec2, b = w.to as Vec2, wall = slopingWall(a, b, w.heights, w.thickness, white);
     wall.position.set(a[0], siteY(a[0], a[1]) + ISLAND, a[1]); wall.name = w.id; group.add(wall);
   }
-  const p = data.plinth, [px, pz] = p.at as Vec2, base = siteY(px, pz);
+  const p = data.plinth, [px, pz] = p.at as Vec2, base = siteY(px, pz) + WEST_LAWN;
   const block = new THREE.Mesh(new THREE.BoxGeometry(p.width, p.height + 0.1, p.depth), white);
   block.position.set(px, base + (p.height - 0.1) / 2, pz); block.rotation.y = turnTo(p.face);
   block.name = p.id; block.castShadow = block.receiveShadow = true; group.add(block);
@@ -124,7 +144,7 @@ export function picassoEntranceRings(): Vec2[][] {
   return rings;
 }
 
-/** Show details: windows, plaque, signs, board, notice pillar, lantern and planting. */
+/** Show details: windows, plaque, signs, board, notice pillar, lantern, Juan Gris mouth fittings and planting. */
 export function addPicassoEntranceDetails(into: THREE.Scene, keep: (x: number, z: number) => boolean): void {
   const guard = into.userData.decorationClearance as Guard | undefined;
   const clear = (x: number, z: number, r: number) => !guard || guard(x, z, r);
@@ -134,6 +154,7 @@ export function addPicassoEntranceDetails(into: THREE.Scene, keep: (x: number, z
   const recess = new THREE.MeshStandardMaterial({ color: "#2b2a27", roughness: 0.9 });
   const steel = new THREE.MeshStandardMaterial({ color: "#a9aeb1", roughness: 0.4, metalness: 0.7 });
   const white = plasterMaterial("#f4f1e8");
+  const soil = new THREE.MeshStandardMaterial({ color: "#4a3b2c", roughness: 0.95 });
   const faceFrame = (face: number[], along: number) => {
     const a = house[face[0]], b = house[face[1]], u: Vec2 = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(u[0], u[1]);
     const centre = house.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4], [0, 0]);
@@ -192,7 +213,63 @@ export function addPicassoEntranceDetails(into: THREE.Scene, keep: (x: number, z
 
   // The resort lantern by the plinth.
   { const l = data.lantern, [x, z] = l.at as Vec2;
-    if (keep(x, z) && clear(x, z, LANTERN_RADIUS)) { const post = lanternPost({ name: l.id }); post.position.set(x, siteY(x, z), z); root.add(post); } else omit(l.id); }
+    if (keep(x, z) && clear(x, z, LANTERN_RADIUS)) { const post = lanternPost({ name: l.id }); post.position.set(x, siteY(x, z) + WEST_LAWN, z); root.add(post); } else omit(l.id); }
+
+  // Juan Gris east mouth details: CALLE DE JUAN GRIS plaque, white bougainvillea wall planter, CCTV pole & north hedge (IMG_3131-3134).
+  const jg = data.juanGrisMouth;
+  if (jg) {
+    { const q = jg.plaque, [x, z] = q.at as Vec2;
+      if (keep(x, z)) {
+        const plaque = panel(q.width, q.height, signFace("tile-plaque", q.text));
+        plaque.position.set(x, siteY(x, z) + ASPHALT + q.y, z);
+        plaque.rotation.y = turnTo(q.face);
+        plaque.name = "juan-gris-street-plaque";
+        root.add(plaque);
+      } else omit("juan-gris-street-plaque"); }
+    { const pl = jg.planter, [x, z] = pl.at as Vec2;
+      if (keep(x, z)) {
+        const g = new THREE.Group(); g.name = "juan-gris-mouth-planter";
+        const box = new THREE.Mesh(new THREE.BoxGeometry(pl.width, pl.height, pl.depth), white);
+        box.position.y = pl.height / 2; box.castShadow = box.receiveShadow = true; g.add(box);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(pl.width - 0.1, 0.03, pl.depth - 0.1), soil);
+        top.position.y = pl.height - 0.01; g.add(top);
+        const climber = wallClimber({ length: 0.95, height: 1.15, depth: 0.28, seed: 3132, flowers: 42, flowerColour: "#d92b7a", sparse: true });
+        climber.position.set(-0.48, pl.height - 0.05, -pl.depth * 0.45); g.add(climber);
+        g.position.set(x, siteY(x, z) + ASPHALT, z);
+        g.rotation.y = turnTo(pl.face);
+        root.add(g);
+      } else omit("juan-gris-mouth-planter"); }
+    { const c = jg.cctv, [x, z] = c.at as Vec2;
+      if (keep(x, z)) {
+        const g = new THREE.Group(); g.name = "juan-gris-mouth-cctv";
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, c.poleHeight, 8), steel);
+        pole.position.set(0, 1.30 + c.poleHeight / 2, 0.032); pole.castShadow = true; g.add(pole);
+        for (const by of [1.34, 1.72]) {
+          const br = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 0.05), steel);
+          br.position.set(0, by, 0.015); g.add(br);
+        }
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), white);
+        dome.position.set(0, 1.30 + c.poleHeight, 0.09); g.add(dome);
+        const warn = panel(0.24, 0.34, signFace("cctv-yellow"));
+        warn.position.set(0.18, 1.48, 0.008); g.add(warn);
+        g.position.set(x, siteY(x, z) + ASPHALT, z);
+        g.rotation.y = turnTo(c.face);
+        root.add(g);
+      } else omit("juan-gris-mouth-cctv"); }
+    { const nh = jg.northHedge, a = nh.from as Vec2, b = nh.to as Vec2;
+      const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+      if (keep(mx, mz)) {
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const h = clippedHedge({
+          length: len, depth: nh.depth, height: nh.height, seed: 3134, clip: 4.5, density: 200,
+          leaf: "glossy", leafSize: [0.1, 0.14], greens: ["#2e5324", "#3b652c", "#497534", "#23401c"], inside: "#1d3517",
+        });
+        h.position.set(mx, siteY(mx, mz) + ASPHALT + 0.42, mz);
+        h.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]);
+        h.name = "juan-gris-part4-north-hedge";
+        root.add(h);
+      } else omit("juan-gris-part4-north-hedge"); }
+  }
 
   // Planting: sprites standing on the raised island bed or the planter.
   const sprites: Partial<Record<SpriteKind, { x: number; y: number; z: number; scale: number; clearance?: number }[]>> = {};
