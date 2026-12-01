@@ -25,6 +25,7 @@ Cervantes, the straight tiled lane across the block from Pintor Dalí to the Pic
 - 17 November 2026: the patio wall with a brown door on Cervantes south between the house and the CALLE ELENA corner is built (2.2 m, from the Elena 24 roof photo, IMG_2467, IMG_2264), the wall between the ramp and the near lawn is a 0.15 m kerb, and the junction lawns sit 0.1 m above the lane behind 0.14 m kerbs as photographed. Cervantes patio walls had been drawn 0.21 m too tall (fixed).
 - 19 November 2026: IMG_3091 reads CALLE DE MIGUEL in black-and-white tiles on the wall at the lane's west end, so the lane's own sign says Calle de Miguel (IMG_2288's CALLE MIGUEL agrees). IMG_3090/3092: a banana plant with a fruit bunch and purple bud grows in a garden north of the lane (data/objects.json miguel-banana-1, ±3 m). IMG_3094-3096: an arched porch on the south side with a potted kentia palm, terracotta floor with blue-and-white inset tiles, a pebble mat and a schefflera.
 - 28 November 2026 (Cervantes east / Picasso junction, three-stage subagent build & review): shortened cervantes-east-north-thuja-planter to s=[123, 129] to open the foreground junction lawn (IMG_3202, IMG_2444); fixed the grey terrain tear on picasso-path-cervantes-steps in src/ramp-steps.ts; switched off wrong generated tiled porch roofs and south-gable openings in data/plain_fronts.json; built the foreground junction lawn, further north lawn, ramped white garden wall with brown arched door (IMG_2446), white sculpted seat pillar with azulejo crest/meter hatch and three brick-edged steps (IMG_2442, IMG_3203) in data/cervantes_east_structure.json; added Show-details pollarded and feathery trees, wicker patio set, two candelabra Euphorbia, bougainvillea garland, junction and further-lawn lantern posts, pebble divider bands, utility covers and south gable window grille/downpipe in data/cervantes_east_details.json. All estimated (no solved camera yet).
+- 30 Nov 2026 (Dave asked for the octagon tiles): IMG_2448 at the Calle Alberto crossing shows large plain squares west of the crossing and handmade terracotta octagons with small square insets east of it; IMG_2445, IMG_2443, IMG_2442, IMG_3202 and IMG_3203 carry them on to the pebble band at the Picasso end. Built as cervantes-east-octagon-paving (data/cervantes_east_structure.json), wall to wall between the planters (about 1.9 m, wider than the mapped 1.2 m ribbon) from about 96.6 m to 134 m along the lane. Open: the exact start at the crossing (good to about 1 m), the tile size and joint phase, and whether a grey margin or gutter runs along the south edge (IMG_3203 left).
 
 ## Read first
 
@@ -99,69 +100,72 @@ graph LR
   A --> F8["Cervantes east · white sculpted seat pillar with azulejo crest and meter hatch · unreviewed"]
   F8 --> PIMG_2442_jpg(["IMG_2442"])
   F8 --> PIMG_3203_jpg(["IMG_3203"])
-  A --> F9["Cervantes junction · raised garden door and private patio · unreviewed"]
-  F9 --> PIMG_2196_jpg(["IMG_2196"])
-  F9 --> PIMG_2287_jpg(["IMG_2287"])
-  F9 --> PIMG_2327_jpg(["IMG_2327"])
-  F9 --> PIMG_2328_jpg(["IMG_2328"])
-  A --> F10["cervantes-junction-north-bed · unreviewed"]
+  A --> F9["Cervantes east · octagonal terracotta paving with square insets, Alberto crossing to the Picasso end · unreviewed"]
+  F9 --> PIMG_2442_jpg(["IMG_2442"])
+  F9 --> PIMG_2443_jpg(["IMG_2443"])
+  F9 --> PIMG_2445_jpg(["IMG_2445"])
+  F9 --> PIMG_2448_jpg(["IMG_2448"])
+  F9 --> PIMG_3202_jpg(["IMG_3202"])
+  F9 --> PIMG_3203_jpg(["IMG_3203"])
+  A --> F10["Cervantes junction · raised garden door and private patio · unreviewed"]
   F10 --> PIMG_2196_jpg(["IMG_2196"])
   F10 --> PIMG_2287_jpg(["IMG_2287"])
   F10 --> PIMG_2327_jpg(["IMG_2327"])
   F10 --> PIMG_2328_jpg(["IMG_2328"])
-  F10 --> PIMG_2355_jpg(["IMG_2355"])
-  A --> F11["cervantes-junction-north-patio · unreviewed"]
-  F11 --> PIMG_2358_jpg(["IMG_2358"])
-  F11 --> PIMG_2359_jpg(["IMG_2359"])
-  F11 --> PIMG_2367_jpg(["IMG_2367"])
-  F11 --> PIMG_2369_jpg(["IMG_2369"])
-  A --> F12["Cervantes at Alberto · lantana and clipped hedge bed on the north corner · unreviewed"]
-  F12 --> PIMG_2448_jpg(["IMG_2448"])
-  F12 --> PIMG_2794_jpg(["IMG_2794"])
-  A --> F13["Cervantes east · low brick-coped planter wall by the seat pillar · unreviewed"]
-  F13 --> PIMG_2442_jpg(["IMG_2442"])
-  F13 --> PIMG_2443_jpg(["IMG_2443"])
-  A --> F14["Cervantes east · raised hedge planter on the north side · unreviewed"]
+  A --> F11["cervantes-junction-north-bed · unreviewed"]
+  F11 --> PIMG_2196_jpg(["IMG_2196"])
+  F11 --> PIMG_2287_jpg(["IMG_2287"])
+  F11 --> PIMG_2327_jpg(["IMG_2327"])
+  F11 --> PIMG_2328_jpg(["IMG_2328"])
+  F11 --> PIMG_2355_jpg(["IMG_2355"])
+  A --> F12["cervantes-junction-north-patio · unreviewed"]
+  F12 --> PIMG_2358_jpg(["IMG_2358"])
+  F12 --> PIMG_2359_jpg(["IMG_2359"])
+  F12 --> PIMG_2367_jpg(["IMG_2367"])
+  F12 --> PIMG_2369_jpg(["IMG_2369"])
+  A --> F13["Cervantes at Alberto · lantana and clipped hedge bed on the north corner · unreviewed"]
+  F13 --> PIMG_2448_jpg(["IMG_2448"])
+  F13 --> PIMG_2794_jpg(["IMG_2794"])
+  A --> F14["Cervantes east · low brick-coped planter wall by the seat pillar · unreviewed"]
   F14 --> PIMG_2442_jpg(["IMG_2442"])
   F14 --> PIMG_2443_jpg(["IMG_2443"])
-  A --> F15["Cervantes east · shrub bed between the north steps and the seat · unreviewed"]
+  A --> F15["Cervantes east · raised hedge planter on the north side · unreviewed"]
+  F15 --> PIMG_2442_jpg(["IMG_2442"])
   F15 --> PIMG_2443_jpg(["IMG_2443"])
-  A --> F16["Cervantes east end · white planter wall with a thuja hedge · unreviewed"]
+  A --> F16["Cervantes east · shrub bed between the north steps and the seat · unreviewed"]
   F16 --> PIMG_2443_jpg(["IMG_2443"])
-  F16 --> PIMG_2444_jpg(["IMG_2444"])
-  F16 --> PIMG_3202_jpg(["IMG_3202"])
-  A --> F17["Cervantes east · raised hedge planter on the south side · unreviewed"]
-  F17 --> PIMG_2442_jpg(["IMG_2442"])
+  A --> F17["Cervantes east end · white planter wall with a thuja hedge · unreviewed"]
   F17 --> PIMG_2443_jpg(["IMG_2443"])
-  A --> F18["Cervantes at the Elena north mouth · raised hedge and plumbago bed along the corner patio wall · disputed"]
-  F18 --> PIMG_2455_jpg(["IMG_2455"])
-  F18 --> PIMG_2463_jpg(["IMG_2463"])
-  F18 --> PIMG_2514_jpg(["IMG_2514"])
-  F18 --> PIMG_2686_jpg(["IMG_2686"])
-  F18 --> PIMG_2799_jpg(["IMG_2799"])
-  F18 --> PIMG_2800_jpg(["IMG_2800"])
-  F18 --> PIMG_2965_jpg(["IMG_2965"])
-  F18 --> PIMG_2966_jpg(["IMG_2966"])
-  F18 --> PIMG_2967_jpg(["IMG_2967"])
-  A --> F19["Cervantes east of Elena · lantana bed at the house front · unreviewed"]
-  F19 --> PIMG_2453_jpg(["IMG_2453"])
-  F19 --> PIMG_2796_jpg(["IMG_2796"])
-  F19 --> PIMG_2797_jpg(["IMG_2797"])
-  A --> F20["Cervantes east of the porch · bed at the house front · unreviewed"]
-  F20 --> PIMG_2450_jpg(["IMG_2450"])
-  F20 --> PIMG_2794_jpg(["IMG_2794"])
-  A --> F21["Cervantes before Alberto · bed at the house front · unreviewed"]
-  F21 --> PIMG_2449_jpg(["IMG_2449"])
+  F17 --> PIMG_2444_jpg(["IMG_2444"])
+  F17 --> PIMG_3202_jpg(["IMG_3202"])
+  A --> F18["Cervantes east · raised hedge planter on the south side · unreviewed"]
+  F18 --> PIMG_2442_jpg(["IMG_2442"])
+  F18 --> PIMG_2443_jpg(["IMG_2443"])
+  A --> F19["Cervantes at the Elena north mouth · raised hedge and plumbago bed along the corner patio wall · disputed"]
+  F19 --> PIMG_2455_jpg(["IMG_2455"])
+  F19 --> PIMG_2463_jpg(["IMG_2463"])
+  F19 --> PIMG_2514_jpg(["IMG_2514"])
+  F19 --> PIMG_2686_jpg(["IMG_2686"])
+  F19 --> PIMG_2799_jpg(["IMG_2799"])
+  F19 --> PIMG_2800_jpg(["IMG_2800"])
+  F19 --> PIMG_2965_jpg(["IMG_2965"])
+  F19 --> PIMG_2966_jpg(["IMG_2966"])
+  F19 --> PIMG_2967_jpg(["IMG_2967"])
+  A --> F20["Cervantes east of Elena · lantana bed at the house front · unreviewed"]
+  F20 --> PIMG_2453_jpg(["IMG_2453"])
+  F20 --> PIMG_2796_jpg(["IMG_2796"])
+  F20 --> PIMG_2797_jpg(["IMG_2797"])
+  A --> F21["Cervantes east of the porch · bed at the house front · unreviewed"]
+  F21 --> PIMG_2450_jpg(["IMG_2450"])
   F21 --> PIMG_2794_jpg(["IMG_2794"])
-  A --> F22["Cervantes west · planted bed between the lane kerb and the north garden wall · unreviewed"]
-  F22 --> PIMG_2264_jpg(["IMG_2264"])
-  F22 --> PIMG_2274_jpg(["IMG_2274"])
-  F22 --> PIMG_2467_jpg(["IMG_2467"])
-  F22 --> PIMG_2468_jpg(["IMG_2468"])
-  A --> F23["Cervantes to Alberto · narrow bed at the foot of the south wall · unreviewed"]
-  F23 --> PIMG_2449_jpg(["IMG_2449"])
-  F23 --> PIMG_2450_jpg(["IMG_2450"])
-  F23 --> PIMG_2794_jpg(["IMG_2794"])
+  A --> F22["Cervantes before Alberto · bed at the house front · unreviewed"]
+  F22 --> PIMG_2449_jpg(["IMG_2449"])
+  F22 --> PIMG_2794_jpg(["IMG_2794"])
+  A --> F23["Cervantes west · planted bed between the lane kerb and the north garden wall · unreviewed"]
+  F23 --> PIMG_2264_jpg(["IMG_2264"])
+  F23 --> PIMG_2274_jpg(["IMG_2274"])
+  F23 --> PIMG_2467_jpg(["IMG_2467"])
+  F23 --> PIMG_2468_jpg(["IMG_2468"])
   A --> F24["Cervantes to Alberto · narrow bed at the foot of the south wall · unreviewed"]
   F24 --> PIMG_2449_jpg(["IMG_2449"])
   F24 --> PIMG_2450_jpg(["IMG_2450"])
@@ -170,99 +174,95 @@ graph LR
   F25 --> PIMG_2449_jpg(["IMG_2449"])
   F25 --> PIMG_2450_jpg(["IMG_2450"])
   F25 --> PIMG_2794_jpg(["IMG_2794"])
-  A --> F26["Cervantes north · east visible patio partition · unreviewed"]
-  F26 --> PIMG_2359_jpg(["IMG_2359"])
-  F26 --> PIMG_2368_jpg(["IMG_2368"])
-  F26 --> PIMG_2369_jpg(["IMG_2369"])
-  A --> F27["Cervantes north · middle visible patio partition · unreviewed"]
+  A --> F26["Cervantes to Alberto · narrow bed at the foot of the south wall · unreviewed"]
+  F26 --> PIMG_2449_jpg(["IMG_2449"])
+  F26 --> PIMG_2450_jpg(["IMG_2450"])
+  F26 --> PIMG_2794_jpg(["IMG_2794"])
+  A --> F27["Cervantes north · east visible patio partition · unreviewed"]
   F27 --> PIMG_2359_jpg(["IMG_2359"])
   F27 --> PIMG_2368_jpg(["IMG_2368"])
   F27 --> PIMG_2369_jpg(["IMG_2369"])
-  A --> F28["Cervantes north · west visible patio partition · unreviewed"]
+  A --> F28["Cervantes north · middle visible patio partition · unreviewed"]
   F28 --> PIMG_2359_jpg(["IMG_2359"])
   F28 --> PIMG_2368_jpg(["IMG_2368"])
   F28 --> PIMG_2369_jpg(["IMG_2369"])
-  A --> F29["Cervantes · north patio wall 1 · unreviewed"]
-  F29 --> PIMG_2263_jpg(["IMG_2263"])
-  F29 --> PIMG_2264_jpg(["IMG_2264"])
-  F29 --> PIMG_2265_jpg(["IMG_2265"])
-  F29 --> PIMG_2273_jpg(["IMG_2273"])
-  F29 --> PIMG_2274_jpg(["IMG_2274"])
-  F29 --> PIMG_2275_jpg(["IMG_2275"])
-  A --> F30["Cervantes · north patio wall east of garden door · unreviewed"]
+  A --> F29["Cervantes north · west visible patio partition · unreviewed"]
+  F29 --> PIMG_2359_jpg(["IMG_2359"])
+  F29 --> PIMG_2368_jpg(["IMG_2368"])
+  F29 --> PIMG_2369_jpg(["IMG_2369"])
+  A --> F30["Cervantes · north patio wall 1 · unreviewed"]
   F30 --> PIMG_2263_jpg(["IMG_2263"])
   F30 --> PIMG_2264_jpg(["IMG_2264"])
   F30 --> PIMG_2265_jpg(["IMG_2265"])
   F30 --> PIMG_2273_jpg(["IMG_2273"])
   F30 --> PIMG_2274_jpg(["IMG_2274"])
   F30 --> PIMG_2275_jpg(["IMG_2275"])
-  A --> F31["Cervantes · south patio wall 1 · unreviewed"]
+  A --> F31["Cervantes · north patio wall east of garden door · unreviewed"]
   F31 --> PIMG_2263_jpg(["IMG_2263"])
   F31 --> PIMG_2264_jpg(["IMG_2264"])
   F31 --> PIMG_2265_jpg(["IMG_2265"])
   F31 --> PIMG_2273_jpg(["IMG_2273"])
   F31 --> PIMG_2274_jpg(["IMG_2274"])
   F31 --> PIMG_2275_jpg(["IMG_2275"])
-  A --> F32["Cervantes · low kerb along the near Elena lawn · disputed"]
-  F32 --> PIMG_2262_jpg(["IMG_2262"])
+  A --> F32["Cervantes · south patio wall 1 · unreviewed"]
   F32 --> PIMG_2263_jpg(["IMG_2263"])
   F32 --> PIMG_2264_jpg(["IMG_2264"])
   F32 --> PIMG_2265_jpg(["IMG_2265"])
   F32 --> PIMG_2273_jpg(["IMG_2273"])
   F32 --> PIMG_2274_jpg(["IMG_2274"])
   F32 --> PIMG_2275_jpg(["IMG_2275"])
-  F32 --> PIMG_2286_jpg(["IMG_2286"])
-  F32 --> PIMG_2328_jpg(["IMG_2328"])
-  A --> F33["Cervantes · south patio wall 2, west of the Elena lawn wall · unreviewed"]
+  A --> F33["Cervantes · low kerb along the near Elena lawn · disputed"]
+  F33 --> PIMG_2262_jpg(["IMG_2262"])
   F33 --> PIMG_2263_jpg(["IMG_2263"])
   F33 --> PIMG_2264_jpg(["IMG_2264"])
   F33 --> PIMG_2265_jpg(["IMG_2265"])
   F33 --> PIMG_2273_jpg(["IMG_2273"])
   F33 --> PIMG_2274_jpg(["IMG_2274"])
   F33 --> PIMG_2275_jpg(["IMG_2275"])
-  A --> F34["Cervantes · south patio wall 3 · unreviewed"]
+  F33 --> PIMG_2286_jpg(["IMG_2286"])
+  F33 --> PIMG_2328_jpg(["IMG_2328"])
+  A --> F34["Cervantes · south patio wall 2, west of the Elena lawn wall · unreviewed"]
   F34 --> PIMG_2263_jpg(["IMG_2263"])
   F34 --> PIMG_2264_jpg(["IMG_2264"])
   F34 --> PIMG_2265_jpg(["IMG_2265"])
   F34 --> PIMG_2273_jpg(["IMG_2273"])
   F34 --> PIMG_2274_jpg(["IMG_2274"])
   F34 --> PIMG_2275_jpg(["IMG_2275"])
-  A --> F35["Cervantes apron · rounded pier with mailbox at the raised bed's corner · unreviewed"]
-  F35 --> PIMG_3086_jpg(["IMG_3086"])
-  F35 --> PIMG_3087_jpg(["IMG_3087"])
-  A --> F36["Pintor Dalí · raised lawn bed and kerb wall north of the Cervantes apron · unreviewed"]
+  A --> F35["Cervantes · south patio wall 3 · unreviewed"]
+  F35 --> PIMG_2263_jpg(["IMG_2263"])
+  F35 --> PIMG_2264_jpg(["IMG_2264"])
+  F35 --> PIMG_2265_jpg(["IMG_2265"])
+  F35 --> PIMG_2273_jpg(["IMG_2273"])
+  F35 --> PIMG_2274_jpg(["IMG_2274"])
+  F35 --> PIMG_2275_jpg(["IMG_2275"])
+  A --> F36["Cervantes apron · rounded pier with mailbox at the raised bed's corner · unreviewed"]
   F36 --> PIMG_3086_jpg(["IMG_3086"])
   F36 --> PIMG_3087_jpg(["IMG_3087"])
-  F36 --> PIMG_3088_jpg(["IMG_3088"])
-  F36 --> PIMG_3089_jpg(["IMG_3089"])
-  A --> F37["Elena south · sill at the second door, north along the same wall · unreviewed"]
-  F37 --> PIMG_2261_jpg(["IMG_2261"])
-  F37 --> PIMG_2330_jpg(["IMG_2330"])
-  A --> F38["Elena south · sill at the door at the end of the lawn path · unreviewed"]
-  F38 --> PIMG_2260_jpg(["IMG_2260"])
+  A --> F37["Pintor Dalí · raised lawn bed and kerb wall north of the Cervantes apron · unreviewed"]
+  F37 --> PIMG_3086_jpg(["IMG_3086"])
+  F37 --> PIMG_3087_jpg(["IMG_3087"])
+  F37 --> PIMG_3088_jpg(["IMG_3088"])
+  F37 --> PIMG_3089_jpg(["IMG_3089"])
+  A --> F38["Elena south · sill at the second door, north along the same wall · unreviewed"]
   F38 --> PIMG_2261_jpg(["IMG_2261"])
   F38 --> PIMG_2330_jpg(["IMG_2330"])
-  A --> F39["Elena east patios · white wall behind the plumbago bed on Cervantes · unreviewed"]
-  F39 --> PIMG_2197_jpg(["IMG_2197"])
-  F39 --> PIMG_2356_jpg(["IMG_2356"])
-  A --> F40["Elena north mouth · raised fan-palm bed under the CALLE DE ELENA wall · disputed"]
-  F40 --> PIMG_2455_jpg(["IMG_2455"])
-  F40 --> PIMG_2514_jpg(["IMG_2514"])
-  F40 --> PIMG_2686_jpg(["IMG_2686"])
-  F40 --> PIMG_2799_jpg(["IMG_2799"])
-  F40 --> PIMG_2800_jpg(["IMG_2800"])
-  F40 --> PIMG_2965_jpg(["IMG_2965"])
-  F40 --> PIMG_2966_jpg(["IMG_2966"])
-  F40 --> PIMG_2967_jpg(["IMG_2967"])
-  A --> F41["Elena north corner · bougainvillea over the patio wall · unreviewed"]
+  A --> F39["Elena south · sill at the door at the end of the lawn path · unreviewed"]
+  F39 --> PIMG_2260_jpg(["IMG_2260"])
+  F39 --> PIMG_2261_jpg(["IMG_2261"])
+  F39 --> PIMG_2330_jpg(["IMG_2330"])
+  A --> F40["Elena east patios · white wall behind the plumbago bed on Cervantes · unreviewed"]
+  F40 --> PIMG_2197_jpg(["IMG_2197"])
+  F40 --> PIMG_2356_jpg(["IMG_2356"])
+  A --> F41["Elena north mouth · raised fan-palm bed under the CALLE DE ELENA wall · disputed"]
   F41 --> PIMG_2455_jpg(["IMG_2455"])
-  F41 --> PIMG_2463_jpg(["IMG_2463"])
+  F41 --> PIMG_2514_jpg(["IMG_2514"])
+  F41 --> PIMG_2686_jpg(["IMG_2686"])
   F41 --> PIMG_2799_jpg(["IMG_2799"])
   F41 --> PIMG_2800_jpg(["IMG_2800"])
   F41 --> PIMG_2965_jpg(["IMG_2965"])
   F41 --> PIMG_2966_jpg(["IMG_2966"])
   F41 --> PIMG_2967_jpg(["IMG_2967"])
-  A --> F42["Elena north corner · lantern on its bracket · unreviewed"]
+  A --> F42["Elena north corner · bougainvillea over the patio wall · unreviewed"]
   F42 --> PIMG_2455_jpg(["IMG_2455"])
   F42 --> PIMG_2463_jpg(["IMG_2463"])
   F42 --> PIMG_2799_jpg(["IMG_2799"])
@@ -270,7 +270,7 @@ graph LR
   F42 --> PIMG_2965_jpg(["IMG_2965"])
   F42 --> PIMG_2966_jpg(["IMG_2966"])
   F42 --> PIMG_2967_jpg(["IMG_2967"])
-  A --> F43["Elena north corner · CALLE DE ELENA tiles · unreviewed"]
+  A --> F43["Elena north corner · lantern on its bracket · unreviewed"]
   F43 --> PIMG_2455_jpg(["IMG_2455"])
   F43 --> PIMG_2463_jpg(["IMG_2463"])
   F43 --> PIMG_2799_jpg(["IMG_2799"])
@@ -278,87 +278,95 @@ graph LR
   F43 --> PIMG_2965_jpg(["IMG_2965"])
   F43 --> PIMG_2966_jpg(["IMG_2966"])
   F43 --> PIMG_2967_jpg(["IMG_2967"])
-  A --> F44["Cervantes / Elena · front lawn 1 · disputed"]
-  F44 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
-  F44 --> PIMG_2260_jpg(["IMG_2260"])
-  F44 --> PIMG_2261_jpg(["IMG_2261"])
-  F44 --> PIMG_2263_jpg(["IMG_2263"])
-  F44 --> PIMG_2329_jpg(["IMG_2329"])
-  F44 --> PIMG_2342_jpg(["IMG_2342"])
-  F44 --> PIMG_2358_jpg(["IMG_2358"])
-  F44 --> PIMG_2367_jpg(["IMG_2367"])
-  A --> F45["Cervantes / Elena · front lawn 2 · disputed"]
+  A --> F44["Elena north corner · CALLE DE ELENA tiles · unreviewed"]
+  F44 --> PIMG_2455_jpg(["IMG_2455"])
+  F44 --> PIMG_2463_jpg(["IMG_2463"])
+  F44 --> PIMG_2799_jpg(["IMG_2799"])
+  F44 --> PIMG_2800_jpg(["IMG_2800"])
+  F44 --> PIMG_2965_jpg(["IMG_2965"])
+  F44 --> PIMG_2966_jpg(["IMG_2966"])
+  F44 --> PIMG_2967_jpg(["IMG_2967"])
+  A --> F45["Cervantes / Elena · front lawn 1 · disputed"]
   F45 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
   F45 --> PIMG_2260_jpg(["IMG_2260"])
   F45 --> PIMG_2261_jpg(["IMG_2261"])
+  F45 --> PIMG_2263_jpg(["IMG_2263"])
   F45 --> PIMG_2329_jpg(["IMG_2329"])
   F45 --> PIMG_2342_jpg(["IMG_2342"])
   F45 --> PIMG_2358_jpg(["IMG_2358"])
   F45 --> PIMG_2367_jpg(["IMG_2367"])
-  A --> F46["Cervantes / Elena · paved front enclosure · unreviewed"]
+  A --> F46["Cervantes / Elena · front lawn 2 · disputed"]
+  F46 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
   F46 --> PIMG_2260_jpg(["IMG_2260"])
   F46 --> PIMG_2261_jpg(["IMG_2261"])
-  A --> F47["Front-door approach between lawns · disputed"]
-  F47 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
+  F46 --> PIMG_2329_jpg(["IMG_2329"])
+  F46 --> PIMG_2342_jpg(["IMG_2342"])
+  F46 --> PIMG_2358_jpg(["IMG_2358"])
+  F46 --> PIMG_2367_jpg(["IMG_2367"])
+  A --> F47["Cervantes / Elena · paved front enclosure · unreviewed"]
   F47 --> PIMG_2260_jpg(["IMG_2260"])
   F47 --> PIMG_2261_jpg(["IMG_2261"])
-  F47 --> PIMG_2330_jpg(["IMG_2330"])
-  A --> F48["Cervantes · planting along low wall · unreviewed"]
-  F48 --> PIMG_2273_jpg(["IMG_2273"])
-  F48 --> PIMG_2274_jpg(["IMG_2274"])
-  A --> F49["Cervantes / Elena · clipped standard 1 · disputed"]
-  F49 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
-  F49 --> PIMG_2262_jpg(["IMG_2262"])
-  F49 --> PIMG_2329_jpg(["IMG_2329"])
-  F49 --> PIMG_2342_jpg(["IMG_2342"])
-  F49 --> PIMG_2358_jpg(["IMG_2358"])
-  F49 --> PIMG_2367_jpg(["IMG_2367"])
-  A --> F50["Cervantes south · patio wall with a brown door between the house and the Elena lawns' west wall · disputed"]
+  A --> F48["Front-door approach between lawns · disputed"]
+  F48 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
+  F48 --> PIMG_2260_jpg(["IMG_2260"])
+  F48 --> PIMG_2261_jpg(["IMG_2261"])
+  F48 --> PIMG_2330_jpg(["IMG_2330"])
+  A --> F49["Cervantes · planting along low wall · unreviewed"]
+  F49 --> PIMG_2273_jpg(["IMG_2273"])
+  F49 --> PIMG_2274_jpg(["IMG_2274"])
+  A --> F50["Cervantes / Elena · clipped standard 1 · disputed"]
   F50 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
   F50 --> PIMG_2262_jpg(["IMG_2262"])
-  F50 --> PIMG_2264_jpg(["IMG_2264"])
-  F50 --> PIMG_2467_jpg(["IMG_2467"])
-  A --> F51["Cervantes west · white garden wall on the north side, Dalí exit to the Elena garden door · unreviewed"]
+  F50 --> PIMG_2329_jpg(["IMG_2329"])
+  F50 --> PIMG_2342_jpg(["IMG_2342"])
+  F50 --> PIMG_2358_jpg(["IMG_2358"])
+  F50 --> PIMG_2367_jpg(["IMG_2367"])
+  A --> F51["Cervantes south · patio wall with a brown door between the house and the Elena lawns' west wall · disputed"]
+  F51 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
+  F51 --> PIMG_2262_jpg(["IMG_2262"])
   F51 --> PIMG_2264_jpg(["IMG_2264"])
-  F51 --> PIMG_2274_jpg(["IMG_2274"])
-  F51 --> PIMG_2275_jpg(["IMG_2275"])
-  F51 --> PIMG_2468_jpg(["IMG_2468"])
-  A --> F52["Cervantes · tall white wall on the south side, east of the Elena patios to Calle Alberto · unreviewed"]
-  F52 --> PIMG_2448_jpg(["IMG_2448"])
-  F52 --> PIMG_2449_jpg(["IMG_2449"])
-  F52 --> PIMG_2450_jpg(["IMG_2450"])
-  F52 --> PIMG_2794_jpg(["IMG_2794"])
-  F52 --> PIMG_2795_jpg(["IMG_2795"])
-  A --> F53["Elena north mouth · white patio wall with the CALLE DE ELENA plaque and a brown double door, round the west corner onto Cervantes · disputed"]
-  F53 --> PIMG_2455_jpg(["IMG_2455"])
-  F53 --> PIMG_2514_jpg(["IMG_2514"])
-  F53 --> PIMG_2686_jpg(["IMG_2686"])
-  F53 --> PIMG_2799_jpg(["IMG_2799"])
-  F53 --> PIMG_2800_jpg(["IMG_2800"])
-  F53 --> PIMG_2965_jpg(["IMG_2965"])
-  F53 --> PIMG_2966_jpg(["IMG_2966"])
-  F53 --> PIMG_2967_jpg(["IMG_2967"])
-  F53 --> PIMG_2969_jpg(["IMG_2969"])
-  A --> F54["cervantes east north lawns south fronts · unreviewed"]
-  F54 --> PIMG_2446_jpg(["IMG_2446"])
-  F54 --> PIMG_3202_jpg(["IMG_3202"])
-  A --> F55["cervantes east north part7 east front · unreviewed"]
+  F51 --> PIMG_2467_jpg(["IMG_2467"])
+  A --> F52["Cervantes west · white garden wall on the north side, Dalí exit to the Elena garden door · unreviewed"]
+  F52 --> PIMG_2264_jpg(["IMG_2264"])
+  F52 --> PIMG_2274_jpg(["IMG_2274"])
+  F52 --> PIMG_2275_jpg(["IMG_2275"])
+  F52 --> PIMG_2468_jpg(["IMG_2468"])
+  A --> F53["Cervantes · tall white wall on the south side, east of the Elena patios to Calle Alberto · unreviewed"]
+  F53 --> PIMG_2448_jpg(["IMG_2448"])
+  F53 --> PIMG_2449_jpg(["IMG_2449"])
+  F53 --> PIMG_2450_jpg(["IMG_2450"])
+  F53 --> PIMG_2794_jpg(["IMG_2794"])
+  F53 --> PIMG_2795_jpg(["IMG_2795"])
+  A --> F54["Elena north mouth · white patio wall with the CALLE DE ELENA plaque and a brown double door, round the west corner onto Cervantes · disputed"]
+  F54 --> PIMG_2455_jpg(["IMG_2455"])
+  F54 --> PIMG_2514_jpg(["IMG_2514"])
+  F54 --> PIMG_2686_jpg(["IMG_2686"])
+  F54 --> PIMG_2799_jpg(["IMG_2799"])
+  F54 --> PIMG_2800_jpg(["IMG_2800"])
+  F54 --> PIMG_2965_jpg(["IMG_2965"])
+  F54 --> PIMG_2966_jpg(["IMG_2966"])
+  F54 --> PIMG_2967_jpg(["IMG_2967"])
+  F54 --> PIMG_2969_jpg(["IMG_2969"])
+  A --> F55["cervantes east north lawns south fronts · unreviewed"]
+  F55 --> PIMG_2446_jpg(["IMG_2446"])
   F55 --> PIMG_3202_jpg(["IMG_3202"])
-  A --> F56["cervantes east south gable north front · unreviewed"]
-  F56 --> PIMG_2444_jpg(["IMG_2444"])
+  A --> F56["cervantes east north part7 east front · unreviewed"]
   F56 --> PIMG_3202_jpg(["IMG_3202"])
-  A --> F57["Cervantes / Elena ramp · unreviewed"]
-  F57 --> PIMG_2262_jpg(["IMG_2262"])
-  F57 --> PIMG_2265_jpg(["IMG_2265"])
-  F57 --> PIMG_2286_jpg(["IMG_2286"])
-  A --> F58["Cervantes / Alberto · two steps beside the ramp · unreviewed"]
-  F58 --> PIMG_2448_jpg(["IMG_2448"])
-  F58 --> PIMG_2449_jpg(["IMG_2449"])
-  A --> F59["Cervantes / Elena · steps beside the ramp · unreviewed"]
-  F59 --> PIMG_2262_jpg(["IMG_2262"])
-  F59 --> PIMG_2286_jpg(["IMG_2286"])
-  F59 --> PIMG_2328_jpg(["IMG_2328"])
-  F59 --> PIMG_2355_jpg(["IMG_2355"])
+  A --> F57["cervantes east south gable north front · unreviewed"]
+  F57 --> PIMG_2444_jpg(["IMG_2444"])
+  F57 --> PIMG_3202_jpg(["IMG_3202"])
+  A --> F58["Cervantes / Elena ramp · unreviewed"]
+  F58 --> PIMG_2262_jpg(["IMG_2262"])
+  F58 --> PIMG_2265_jpg(["IMG_2265"])
+  F58 --> PIMG_2286_jpg(["IMG_2286"])
+  A --> F59["Cervantes / Alberto · two steps beside the ramp · unreviewed"]
+  F59 --> PIMG_2448_jpg(["IMG_2448"])
+  F59 --> PIMG_2449_jpg(["IMG_2449"])
+  A --> F60["Cervantes / Elena · steps beside the ramp · unreviewed"]
+  F60 --> PIMG_2262_jpg(["IMG_2262"])
+  F60 --> PIMG_2286_jpg(["IMG_2286"])
+  F60 --> PIMG_2328_jpg(["IMG_2328"])
+  F60 --> PIMG_2355_jpg(["IMG_2355"])
 ```
 
 ## Placement evidence
@@ -376,6 +384,7 @@ graph LR
 | `cervantes_east_structure.json:cervantes-east-north-brick-steps` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `cervantes_east_structure.json:cervantes-east-north-garden-wall` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `cervantes_east_structure.json:cervantes-east-north-seat-pillar` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `cervantes_east_structure.json:cervantes-east-octagon-paving` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `cervantes_garden_door.json:cervantes-garden-door` | unreviewed | not-comparable | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `cervantes_garden_door.json:cervantes-junction-north-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `cervantes_garden_door.json:cervantes-junction-north-patio` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
@@ -451,11 +460,13 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2274.jpg](../../public/photos-ref/IMG_2274.jpg) | ground | planting, materials | Cervantes: planting and paving detail _Used by: frontage_divisions.json:cervantes-west-planting, cervantes_patio_walls.json:cervantes-patio-north-1, cervantes_patio_walls.json:cervantes-patio-north-east, cervantes_patio_walls.json:cervantes-patio-south-1, cervantes_patio_walls.json:cervantes-patio-south-2, cervantes_patio_walls.json:cervantes-patio-south-2-west, cervantes_patio_walls.json:cervantes-patio-south-3, lane_walls.json:cervantes-north-garden-wall-west, cervantes_lane_edges.json:cervantes-north-bed-west._ |
 | [IMG_2264.jpg](../../public/photos-ref/IMG_2264.jpg) | ground | layout | Cervantes: lane facing toward Pintor Dalí _Used by: cervantes_patio_walls.json:cervantes-patio-north-1, cervantes_patio_walls.json:cervantes-patio-north-east, cervantes_patio_walls.json:cervantes-patio-south-1, cervantes_patio_walls.json:cervantes-patio-south-2, cervantes_patio_walls.json:cervantes-patio-south-2-west, cervantes_patio_walls.json:cervantes-patio-south-3, lane_walls.json:cervantes-north-garden-wall-west, lane_walls.json:cervantes-elena-patio-front-wall, cervantes_lane_edges.json:cervantes-north-bed-west._ |
 | [IMG_2260.jpg](../../public/photos-ref/IMG_2260.jpg) | ground | layout, planting | Cervantes junction: white terraces and small lawns _Used by: frontage_divisions.json:cervantes-elena-lawn-1, frontage_divisions.json:cervantes-elena-lawn-2, frontage_divisions.json:cervantes-front-patio, frontage_divisions.json:cervantes-lawn-door-path, junction_lawns.json:junction-pollarded-2, junction_lawns.json:junction-pollarded-3, lane_walls.json:elena-south-lawn-west-wall, door_sills.json:elena-lawn-door-sill._ |
+| [IMG_2442.jpg](../../public/photos-ref/IMG_2442.jpg) | ground | layout, planting, materials, levels | Cervantes east end: lane with candelabra cacti, white seat pillar and brick-edged steps **Looks at:** Cervantes lane east end, white seat pillar and brick-edged steps. **Note:** Pin is +-13 m and sits in the lawn north of the lane; the camera was most likely on the lane itself. Heading 251 follows the lane axis. looksAt is an estimate 20 m along the view. _Used by: cervantes_lane_edges.json:cervantes-east-north-planter, cervantes_lane_edges.json:cervantes-east-north-brick-planter, cervantes_lane_edges.json:cervantes-east-south-planter, cervantes_east_structure.json:cervantes-east-north-seat-pillar, cervantes_east_structure.json:cervantes-east-north-brick-steps, cervantes_east_structure.json:cervantes-east-octagon-paving, cervantes_east_details.json:cervantes-east-details._ |
 | [IMG_2794.jpg](../../public/photos-ref/IMG_2794.jpg) | ground | layout, planting, facades | Lane with bougainvillea and grille windows, looking south-west _Used by: lane_walls.json:cervantes-south-garden-wall-alberto, cervantes_lane_edges.json:cervantes-north-bed-house-2, cervantes_lane_edges.json:cervantes-north-bed-house-3, cervantes_lane_edges.json:cervantes-alberto-corner-bed, cervantes_lane_edges.json:cervantes-south-wall-foot-bed-1, cervantes_lane_edges.json:cervantes-south-wall-foot-bed-2, cervantes_lane_edges.json:cervantes-south-wall-foot-bed-3._ |
+| [IMG_3202.jpg](../../public/photos-ref/IMG_3202.jpg) | ground | layout, materials, planting | Cervantes east end: octagonal terracotta tiles, lawn and pollarded trees **Looks at:** Cervantes lane at its east end. **Note:** Octagon-and-square terracotta tiling with a pebble band and service covers, a raised white-kerbed lawn with a pollarded tree and lamp post, a narrow tiled path on between white houses. _Used by: cervantes_lane_edges.json:cervantes-east-north-thuja-planter, cervantes_east_structure.json:cervantes-east-junction-lawn, cervantes_east_structure.json:cervantes-east-octagon-paving, cervantes_east_details.json:cervantes-east-details, plain_fronts.json:cervantes-east-north-lawns-south-fronts, plain_fronts.json:cervantes-east-north-part7-east-front, plain_fronts.json:cervantes-east-south-gable-north-front._ |
 | [IMG_2265.jpg](../../public/photos-ref/IMG_2265.jpg) | ground | layout, levels | Cervantes: lane facing into the resort _Used by: cervantes_patio_walls.json:cervantes-patio-north-1, cervantes_patio_walls.json:cervantes-patio-north-east, cervantes_patio_walls.json:cervantes-patio-south-1, cervantes_patio_walls.json:cervantes-patio-south-2, cervantes_patio_walls.json:cervantes-patio-south-2-west, cervantes_patio_walls.json:cervantes-patio-south-3, ramp:cervantes-elena-ramp._ |
 | [IMG_2273.jpg](../../public/photos-ref/IMG_2273.jpg) | ground | facades, layout | Cervantes: straight lane and barred windows _Used by: frontage_divisions.json:cervantes-west-planting, cervantes_patio_walls.json:cervantes-patio-north-1, cervantes_patio_walls.json:cervantes-patio-north-east, cervantes_patio_walls.json:cervantes-patio-south-1, cervantes_patio_walls.json:cervantes-patio-south-2, cervantes_patio_walls.json:cervantes-patio-south-2-west, cervantes_patio_walls.json:cervantes-patio-south-3._ |
 | [IMG_2263.jpg](../../public/photos-ref/IMG_2263.jpg) | ground | layout | Cervantes: lane and clipped planting toward the junction _Used by: frontage_divisions.json:cervantes-elena-lawn-1, cervantes_patio_walls.json:cervantes-patio-north-1, cervantes_patio_walls.json:cervantes-patio-north-east, cervantes_patio_walls.json:cervantes-patio-south-1, cervantes_patio_walls.json:cervantes-patio-south-2, cervantes_patio_walls.json:cervantes-patio-south-2-west, cervantes_patio_walls.json:cervantes-patio-south-3._ |
-| [IMG_2442.jpg](../../public/photos-ref/IMG_2442.jpg) | ground | layout, planting, materials, levels | Cervantes east end: lane with candelabra cacti, white seat pillar and brick-edged steps **Looks at:** Cervantes lane east end, white seat pillar and brick-edged steps. **Note:** Pin is +-13 m and sits in the lawn north of the lane; the camera was most likely on the lane itself. Heading 251 follows the lane axis. looksAt is an estimate 20 m along the view. _Used by: cervantes_lane_edges.json:cervantes-east-north-planter, cervantes_lane_edges.json:cervantes-east-north-brick-planter, cervantes_lane_edges.json:cervantes-east-south-planter, cervantes_east_structure.json:cervantes-east-north-seat-pillar, cervantes_east_structure.json:cervantes-east-north-brick-steps, cervantes_east_details.json:cervantes-east-details._ |
+| [IMG_2443.jpg](../../public/photos-ref/IMG_2443.jpg) | ground | layout, planting, materials, levels | Cervantes east end: same view, a few metres on **Looks at:** Cervantes lane east end, white seat pillar and brick-edged steps. **Note:** Pin -89.8, 17.3 +-5.7 m is on the lane edge. Use with IMG_2442 for the brick-edged step and kerb geometry (rise and nosing are visible). _Used by: cervantes_lane_edges.json:cervantes-east-north-planter, cervantes_lane_edges.json:cervantes-east-north-shrub-bed, cervantes_lane_edges.json:cervantes-east-north-brick-planter, cervantes_lane_edges.json:cervantes-east-north-thuja-planter, cervantes_lane_edges.json:cervantes-east-south-planter, cervantes_east_structure.json:cervantes-east-octagon-paving._ |
 | [IMG_2449.jpg](../../public/photos-ref/IMG_2449.jpg) | ground | signage, layout, planting, levels | Cervantes lane west of Alberto: 'CALLE DE MIGUEL' wall plaque and receding tiled lane **Looks at:** Lane west of the Alberto crossing with the Calle de Miguel plaque. **Note:** The plaque spells the lane 'Calle de Miguel', which supports the Cervantes lane being signed Miguel (see IMG_2288 and the Miguel passage task). The exact text of the wall plaque should be checked at full size. looksAt estimated along heading 233. _Used by: lane_walls.json:cervantes-south-garden-wall-alberto, cervantes_lane_edges.json:cervantes-north-bed-house-3, cervantes_lane_edges.json:cervantes-south-wall-foot-bed-1, cervantes_lane_edges.json:cervantes-south-wall-foot-bed-2, cervantes_lane_edges.json:cervantes-south-wall-foot-bed-3, steps:cervantes-alberto-steps._ |
 | [IMG_2455.jpg](../../public/photos-ref/IMG_2455.jpg) | ground | signage, planting, layout, levels | Cervantes at Elena: raised white bed with palms, 'CALLE DE ELENA' sign and brown door **Looks at:** North-side white bed, garden door and Calle de Elena plaque at the junction. **Note:** The raised white fan-palm bed, CALLE DE ELENA plaque, lamp and brown double door are on the corner wall west of the Elena north mouth (IMG_2514, IMG_2800, IMG_2966, IMG_2967), not the Elena 24 garden door and its bed (IMG_2196/2287), which come after it further west with the hedge and plumbago (IMG_2463). Corrected 18 November 2026; the earlier note matched it to the garden door. Magnolia over the wall; lantana bed in the foreground. _Used by: lane_walls.json:elena-north-corner-patio-wall, elena_north_corner_details.json:climbers, elena_north_corner_details.json:lamp, elena_north_corner_details.json:sign, cervantes_lane_edges.json:cervantes-elena-corner-bed, elena_north_corner.json:elena-north-corner-bed._ |
 | [IMG_2965.jpg](../../public/photos-ref/IMG_2965.jpg) | ground | layout, planting, facades, signage | Cervantes east of Elena looking west-south-west toward the Elena junction **Looks at:** Calle Miguel de Cervantes east of Elena looking west-south-west toward the Calle Elena junction. _Used by: lane_walls.json:elena-north-corner-patio-wall, elena_north_corner_details.json:climbers, elena_north_corner_details.json:lamp, elena_north_corner_details.json:sign, cervantes_lane_edges.json:cervantes-elena-corner-bed, elena_north_corner.json:elena-north-corner-bed._ |
@@ -463,22 +474,20 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2967.jpg](../../public/photos-ref/IMG_2967.jpg) | ground | planting, materials, signage, layout | Fan-palm corner planter under the CALLE DE ELENA plaque, terracotta path running west **Looks at:** Same corner planter as IMG_2966, seen from its east end. **Note:** The north-west corner of the Elena north mouth on Cervantes (Elena north meets Cervantes at about x -145; this corner is west of it, east of the Elena 24 garden door). The red drain grating runs across the Elena north mouth at the bed's east end. _Used by: lane_walls.json:elena-north-corner-patio-wall, elena_north_corner_details.json:climbers, elena_north_corner_details.json:lamp, elena_north_corner_details.json:sign, cervantes_lane_edges.json:cervantes-elena-corner-bed, elena_north_corner.json:elena-north-corner-bed._ |
 | [IMG_2799.jpg](../../public/photos-ref/IMG_2799.jpg) | ground | layout, planting, signage | Lane with a kerbed bed and a CALLE plaque ahead _Used by: lane_walls.json:elena-north-corner-patio-wall, elena_north_corner_details.json:climbers, elena_north_corner_details.json:lamp, elena_north_corner_details.json:sign, cervantes_lane_edges.json:cervantes-elena-corner-bed, elena_north_corner.json:elena-north-corner-bed._ |
 | [IMG_2800.jpg](../../public/photos-ref/IMG_2800.jpg) | ground | layout, planting, signage | Fan palm bed and street plaque at a lane corner **Looks at:** Fan-palm raised bed, CALLE DE ELENA plaque, wall lamp and bougainvillea on the corner wall west of the Elena north mouth. **Note:** The north-west corner of the Elena north mouth on Cervantes (Elena north meets Cervantes at about x -145; this corner is west of it, east of the Elena 24 garden door). Camera on Cervantes looking west; the drain across the Elena north mouth is in the foreground, the Elena 24 garden-door hedge and the Cervantes steps beyond. _Used by: lane_walls.json:elena-north-corner-patio-wall, elena_north_corner_details.json:climbers, elena_north_corner_details.json:lamp, elena_north_corner_details.json:sign, cervantes_lane_edges.json:cervantes-elena-corner-bed, elena_north_corner.json:elena-north-corner-bed._ |
-| [IMG_3202.jpg](../../public/photos-ref/IMG_3202.jpg) | ground | layout, materials, planting | Cervantes east end: octagonal terracotta tiles, lawn and pollarded trees **Looks at:** Cervantes lane at its east end. **Note:** Octagon-and-square terracotta tiling with a pebble band and service covers, a raised white-kerbed lawn with a pollarded tree and lamp post, a narrow tiled path on between white houses. _Used by: cervantes_lane_edges.json:cervantes-east-north-thuja-planter, cervantes_east_structure.json:cervantes-east-junction-lawn, cervantes_east_details.json:cervantes-east-details, plain_fronts.json:cervantes-east-north-lawns-south-fronts, plain_fronts.json:cervantes-east-north-part7-east-front, plain_fronts.json:cervantes-east-south-gable-north-front._ |
 | [IMG_2360.jpg](../../public/photos-ref/IMG_2360.jpg) | roof | layout, facades, planting, view | Roof by Elena: looking east-north-east along Cervantes **Looks at:** Cervantes east of Elena, seen along its line. **Note:** Roof shot. The camera pin is inside a building; the subject is the Cervantes side, up to 50+ m away. _Used by: cervantes_east_hedge.json:cervantes-east-plumbago-kerb, cervantes_east_south_patios.json:cervantes-east-south-wall, cervantes_east_south_patios.json:cervantes-east-south-door, cervantes_east_south_patios.json:cervantes-east-south-pergola, cervantes_east_south_patios.json:cervantes-east-south-climber._ |
-| [IMG_2443.jpg](../../public/photos-ref/IMG_2443.jpg) | ground | layout, planting, materials, levels | Cervantes east end: same view, a few metres on **Looks at:** Cervantes lane east end, white seat pillar and brick-edged steps. **Note:** Pin -89.8, 17.3 +-5.7 m is on the lane edge. Use with IMG_2442 for the brick-edged step and kerb geometry (rise and nosing are visible). _Used by: cervantes_lane_edges.json:cervantes-east-north-planter, cervantes_lane_edges.json:cervantes-east-north-shrub-bed, cervantes_lane_edges.json:cervantes-east-north-brick-planter, cervantes_lane_edges.json:cervantes-east-north-thuja-planter, cervantes_lane_edges.json:cervantes-east-south-planter._ |
 | [IMG_2450.jpg](../../public/photos-ref/IMG_2450.jpg) | ground | layout, facades, planting, materials | Cervantes lane: arched covered porch on the north side, bougainvillea wall opposite **Looks at:** Arched porch opening on the north side of the lane. **Note:** Camera on the lane at (-121.9, 39.0); the arch is the mouth of the covered passage seen in IMG_2451/2452 about 6 m ahead on the right (north side). Alignment between the two photos is by eye only. _Used by: lane_walls.json:cervantes-south-garden-wall-alberto, cervantes_lane_edges.json:cervantes-north-bed-house-2, cervantes_lane_edges.json:cervantes-south-wall-foot-bed-1, cervantes_lane_edges.json:cervantes-south-wall-foot-bed-2, cervantes_lane_edges.json:cervantes-south-wall-foot-bed-3._ |
+| [IMG_2448.jpg](../../public/photos-ref/IMG_2448.jpg) | ground | signage, layout, materials, levels | Cervantes/Alberto junction: signed wall and paving change, path with three white steps ahead **Looks at:** Lane beyond the Alberto crossing with three white steps. **Note:** Pin is on the blue street line at the Alberto label, but the photo shows the Alberto sign on the wall; the street ID depends on which map street is right, so treat the area as cervantes plus north-lanes. looksAt is estimated 20 m along heading 243. _Used by: lane_walls.json:cervantes-south-garden-wall-alberto, cervantes_lane_edges.json:cervantes-alberto-corner-bed, cervantes_east_structure.json:cervantes-east-octagon-paving, steps:cervantes-alberto-steps._ |
 | [IMG_2463.jpg](../../public/photos-ref/IMG_2463.jpg) | ground | levels, layout, planting, facades | Cervantes at Elena from the east: garden door, hedge bed and the three steps **Looks at:** Garden door, hedge bed and steps at the Elena junction. **Note:** Same junction as IMG_2196/2287/2327/2464; a view from the east useful for the bed length and wall coping. looksAt taken from the existing door tags; camera pin is +-3.4 m. _Used by: elena_north_corner_details.json:climbers, elena_north_corner_details.json:lamp, elena_north_corner_details.json:sign, cervantes_lane_edges.json:cervantes-elena-corner-bed._ |
 | [IMG_2369.jpg](../../public/photos-ref/IMG_2369.jpg) | roof | layout, facades, view | Roof by Elena: patios and terraces south-west (second shot) **Looks at:** The walled patios north of Cervantes. **Note:** Roof shot: the pin is the roof. _Used by: cervantes_north_patios.json:cervantes-north-partition-east, cervantes_north_patios.json:cervantes-north-partition-middle, cervantes_north_patios.json:cervantes-north-partition-west, cervantes_garden_door.json:cervantes-junction-north-patio._ |
 | [IMG_2444.jpg](../../public/photos-ref/IMG_2444.jpg) | ground | layout, facades, view | Cervantes east end: looking back east along the lane to the car park side **Looks at:** Lane end opening towards the car park. **Note:** Cars at the far end are probably the Picasso car park but that is not certain from the photo; the lane end is about 15 m away. looksAt is estimated along heading 65. _Used by: cervantes_lane_edges.json:cervantes-east-north-thuja-planter, cervantes_east_structure.json:cervantes-east-junction-lawn, cervantes_east_details.json:cervantes-east-details, plain_fronts.json:cervantes-east-south-gable-north-front._ |
 | [IMG_2446.jpg](../../public/photos-ref/IMG_2446.jpg) | ground | layout, facades, planting | Cervantes north lawn with white two-storey house, balcony and arched garden gate **Looks at:** North-side lawn, house and arched garden door west of the Alberto crossing. **Note:** Pin -103.2, 27.2 is on the lane; the lawn and house are about 20 m to the west-north-west. looksAt is estimated along heading 272 and not registered. Which house/frontage this is has not been matched to the registry footprint. _Used by: cervantes_east_structure.json:cervantes-east-further-north-lawn, cervantes_east_structure.json:cervantes-east-north-garden-wall, cervantes_east_details.json:cervantes-east-details, plain_fronts.json:cervantes-east-north-lawns-south-fronts._ |
 | [IMG_2328.jpg](../../public/photos-ref/IMG_2328.jpg) | ground | levels, layout | Cervantes at Elena: ramp and steps side by side, drain at the foot **Looks at:** The ramp and steps side by side. _Used by: cervantes_patio_walls.json:cervantes-patio-south-2, cervantes_garden_door.json:cervantes-garden-door, cervantes_garden_door.json:cervantes-junction-north-bed, steps:cervantes-elena-steps._ |
 | [IMG_2359.jpg](../../public/photos-ref/IMG_2359.jpg) | roof | layout, facades | Roof by Elena: over barrel tiles to the Cervantes patios **Looks at:** The walled patios along Cervantes. **Note:** Roof shot: the pin is the roof. _Used by: cervantes_north_patios.json:cervantes-north-partition-east, cervantes_north_patios.json:cervantes-north-partition-middle, cervantes_north_patios.json:cervantes-north-partition-west, cervantes_garden_door.json:cervantes-junction-north-patio._ |
-| [IMG_2448.jpg](../../public/photos-ref/IMG_2448.jpg) | ground | signage, layout, materials, levels | Cervantes/Alberto junction: signed wall and paving change, path with three white steps ahead **Looks at:** Lane beyond the Alberto crossing with three white steps. **Note:** Pin is on the blue street line at the Alberto label, but the photo shows the Alberto sign on the wall; the street ID depends on which map street is right, so treat the area as cervantes plus north-lanes. looksAt is estimated 20 m along heading 243. _Used by: lane_walls.json:cervantes-south-garden-wall-alberto, cervantes_lane_edges.json:cervantes-alberto-corner-bed, steps:cervantes-alberto-steps._ |
+| [IMG_3203.jpg](../../public/photos-ref/IMG_3203.jpg) | ground | materials, levels | Octagonal terracotta tiled path beside a low white wall and brick-edged steps **Looks at:** octagon-tiled path. **Note:** Same octagon-and-square tiling as IMG_3202, between a low white wall and brick-edged steps; no door is in frame. The phone pin is ±104 m, so the location is not established; probably near IMG_3202. _Used by: cervantes_east_structure.json:cervantes-east-north-seat-pillar, cervantes_east_structure.json:cervantes-east-north-brick-steps, cervantes_east_structure.json:cervantes-east-octagon-paving, cervantes_east_details.json:cervantes-east-details._ |
 | [IMG_2327.jpg](../../public/photos-ref/IMG_2327.jpg) | ground | levels, layout, facades | Cervantes at Elena: steps up to a door beside the lane **Looks at:** The garden-door steps: two red treads and the threshold, the west bed's rounded end and the east planter. **Note:** Door-steps detail recheck 27 October: each red tread is two rows of small square quarry tiles; a third white riser climbs from the second tread to the threshold tiles in front of the door. The bottom step's rounded west end wraps in front of the bed's thickened rounded end. _Used by: cervantes_garden_door.json:cervantes-garden-door, cervantes_garden_door.json:cervantes-junction-north-bed, cervantes_garden_door.json:cervantes-junction-east-planter._ |
 | [IMG_2368.jpg](../../public/photos-ref/IMG_2368.jpg) | roof | layout, facades, view | Roof by Elena: patios and terraces south-west, along Cervantes **Looks at:** The walled patios north of Cervantes. **Note:** Roof shot: the pin is the roof. _Used by: cervantes_north_patios.json:cervantes-north-partition-east, cervantes_north_patios.json:cervantes-north-partition-middle, cervantes_north_patios.json:cervantes-north-partition-west._ |
 | [IMG_2329.jpg](../../public/photos-ref/IMG_2329.jpg) | ground | layout, planting | Cervantes/Elena junction: lawn with a pollarded tree and white kerb _Used by: frontage_divisions.json:cervantes-elena-lawn-1, frontage_divisions.json:cervantes-elena-lawn-2, junction_lawns.json:junction-pollarded-1._ |
 | [IMG_2342.jpg](../../public/photos-ref/IMG_2342.jpg) | ground | layout, planting | Cervantes/Elena junction: lawn corner with pollarded tree and drain **Note:** GPS ±14 m. _Used by: frontage_divisions.json:cervantes-elena-lawn-1, frontage_divisions.json:cervantes-elena-lawn-2, junction_lawns.json:junction-pollarded-1._ |
-| [IMG_3203.jpg](../../public/photos-ref/IMG_3203.jpg) | ground | materials, levels | Octagonal terracotta tiled path beside a low white wall and brick-edged steps **Looks at:** octagon-tiled path. **Note:** Same octagon-and-square tiling as IMG_3202, between a low white wall and brick-edged steps; no door is in frame. The phone pin is ±104 m, so the location is not established; probably near IMG_3202. _Used by: cervantes_east_structure.json:cervantes-east-north-seat-pillar, cervantes_east_structure.json:cervantes-east-north-brick-steps, cervantes_east_details.json:cervantes-east-details._ |
 | [IMG_2467.jpg](../../public/photos-ref/IMG_2467.jpg) | ground | layout, facades, planting | Cervantes west of Elena: lane with brown door, grilles and oleander hedge **Looks at:** Cervantes lane west of Elena. **Note:** Pin (-154.2, 59.1) +-4.5 m; looksAt estimated 22 m along heading 238. _Used by: lane_walls.json:cervantes-elena-patio-front-wall, cervantes_lane_edges.json:cervantes-north-bed-west._ |
 | [IMG_2468.jpg](../../public/photos-ref/IMG_2468.jpg) | ground | layout, facades, planting | Cervantes west end: arcaded porch on the left, dracaena and shrub bed on the right **Looks at:** West end of the lane towards Dali. **Note:** Pin (-167.1, 65.2) +-2.3 m. The arch is the mouth of the south-side covered passage seen in IMG_2288/2469. looksAt estimated 20 m along heading 242. _Used by: lane_walls.json:cervantes-north-garden-wall-west, cervantes_lane_edges.json:cervantes-north-bed-west._ |
 | [IMG_3087.jpg](../../public/photos-ref/IMG_3087.jpg) | ground | layout, planting, materials | Raised white planter on the north side of the Cervantes apron, with fan palms **Looks at:** raised planter at the Cervantes apron. _Used by: dali_strip_levels.json:dali-north-lawn-bed, dali_strip_levels.json:dali-apron-bed-pier._ |
@@ -489,6 +498,7 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2796.jpg](../../public/photos-ref/IMG_2796.jpg) | ground | layout, planting, facades | Lane beside a brown door and flowering beds _Used by: cervantes_lane_edges.json:cervantes-north-bed-house-1._ |
 | [IMG_2795.jpg](../../public/photos-ref/IMG_2795.jpg) | ground | layout, planting | Lane between a white wall and flowering shrubs _Used by: lane_walls.json:cervantes-south-garden-wall-alberto._ |
 | [IMG_2797.jpg](../../public/photos-ref/IMG_2797.jpg) | ground | layout, planting | Lane through flowering beds towards a white wall _Used by: cervantes_lane_edges.json:cervantes-north-bed-house-1._ |
+| [IMG_2445.jpg](../../public/photos-ref/IMG_2445.jpg) | ground | materials | Octagonal terracotta paving close-up on Cervantes **Note:** Camera looks down at the floor so only the pattern is usable; heading 240 (along the lane) comes from the pin metadata. Octagon pattern here (about 0.4 m octagons) differs from the square tiles used west of Elena. _Used by: cervantes_east_structure.json:cervantes-east-octagon-paving._ |
 | [IMG_2451.jpg](../../public/photos-ref/IMG_2451.jpg) | ground | layout, facades, materials, signage | Cervantes north side: covered 'Calle Miguel' passage with azulejo-inset floor and far arch **Looks at:** Interior of the covered Calle Miguel passage, far arch. **Note:** Pin -126.6, 41.1 +-2.5 m is at the lane edge, so the camera stands at the passage mouth. Probably the Miguel passage of task cervantes-identify-miguel-passage (flat ceiling, far arch, door sets on both sides) but it is a different place from IMG_2288/2469, whose pin is at the south-west end near Dali. Two Calle Miguel plaques exist, so identity of the model portal is still open. looksAt estimated 8 m along heading 342. |
 | [IMG_2452.jpg](../../public/photos-ref/IMG_2452.jpg) | ground | layout, facades, materials, signage | Cervantes north side: covered Calle Miguel passage, second view **Looks at:** Interior of the covered Calle Miguel passage, far arch. **Note:** Pin -126.3, 41.7 +-2.5 m. Shows the recessed door and wall more clearly than IMG_2451; the left side is hidden by plants. |
 | [IMG_2464.jpg](../../public/photos-ref/IMG_2464.jpg) | ground | levels, layout, signage, planting | Elena junction on Cervantes: three steps beside the ramp, drain and 'ELENA' plaque **Looks at:** Elena steps and ramp at the junction. **Note:** Pin (-147.2, 54.4) +-3.7 m is about 7 m east of the steps and the bearing (239 against about 245 expected) agrees. Good source for the cervantes-elena-steps tread and ramp check. |
@@ -516,7 +526,6 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_3091.jpg](../../public/photos-ref/IMG_3091.jpg) | ground | signage, facades | CALLE DE MIGUEL street sign on the white wall at the lane's west end **Looks at:** Calle de Miguel name sign. **Note:** Ground shot despite the 9.4 m phone altitude: the sign is at eye level and the neighbouring shots from the same spot (IMG_3088-3090) read 7.7-7.9 m. |
 | [IMG_3096.jpg](../../public/photos-ref/IMG_3096.jpg) | ground | materials, planting | Inside the arched porch: terracotta tiles with blue-and-white insets, pebble mat, schefflera **Looks at:** porch floor off Calle de Miguel. **Compass:** the subject is 118° from the phone heading; trust looksAt, not the heading. |
 | [IMG_2266.jpg](../../public/photos-ref/IMG_2266.jpg) | ground | layout | Calle Cervantes exit onto Pintor Dalí: planter and opposite hedge |
-| [IMG_2445.jpg](../../public/photos-ref/IMG_2445.jpg) | ground | materials | Octagonal terracotta paving close-up on Cervantes **Note:** Camera looks down at the floor so only the pattern is usable; heading 240 (along the lane) comes from the pin metadata. Octagon pattern here (about 0.4 m octagons) differs from the square tiles used west of Elena. |
 | [IMG_2462.jpg](../../public/photos-ref/IMG_2462.jpg) | ground | planting | Bougainvillea over a white wall above a plumbago and clipped hedge, Elena junction **Note:** Close planting shot at the junction; heading 289 points at the white garden wall near the brown door (IMG_2196), but the location within the junction is not established. |
 | [IMG_3092.jpg](../../public/photos-ref/IMG_3092.jpg) | ground | planting | Banana plant with a fruit bunch and purple bud over the Calle de Miguel gardens **Looks at:** banana plant north of Calle de Miguel. |
 | [IMG_3095.jpg](../../public/photos-ref/IMG_3095.jpg) | ground | facades | Arched porch and eaves on Calle de Miguel, looking up **Looks at:** arched porch facade. |

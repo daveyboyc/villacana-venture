@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 623,
-  "photosCitedByModel": 294,
-  "modelFeaturesWithPhotoCitations": 338
+  "features": 624,
+  "photosCitedByModel": 295,
+  "modelFeaturesWithPhotoCitations": 339
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -4395,6 +4395,20 @@
    "source": "unsolved ground photos (IMG_3202, IMG_2442, IMG_2444, IMG_3203, IMG_2446) in Cervantes axis frame",
    "evidence": [
     "IMG_2442.jpg",
+    "IMG_3203.jpg"
+   ]
+  },
+  {
+   "id": "cervantes_east_structure.json:cervantes-east-octagon-paving",
+   "name": "Cervantes east · octagonal terracotta paving with square insets, Alberto crossing to the Picasso end",
+   "kind": "reference feature",
+   "source": "unsolved ground photos (IMG_3202, IMG_2442, IMG_2444, IMG_3203, IMG_2446) in Cervantes axis frame",
+   "evidence": [
+    "IMG_2448.jpg",
+    "IMG_2445.jpg",
+    "IMG_2443.jpg",
+    "IMG_2442.jpg",
+    "IMG_3202.jpg",
     "IMG_3203.jpg"
    ]
   },
@@ -17092,6 +17106,12 @@
   },
   {
    "from": "photo:IMG_2442.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-octagon-paving",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2442.jpg",
    "to": "cervantes_east_details.json:cervantes-east-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -17150,6 +17170,12 @@
   {
    "from": "photo:IMG_2443.jpg",
    "to": "cervantes_lane_edges.json:cervantes-east-south-planter",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2443.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-octagon-paving",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -17216,6 +17242,12 @@
    "relation": "possibly-in-view",
    "distance": 41.1,
    "angleOffset": 27.2
+  },
+  {
+   "from": "photo:IMG_2445.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-octagon-paving",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2446.jpg",
@@ -17323,6 +17355,12 @@
   {
    "from": "photo:IMG_2448.jpg",
    "to": "cervantes_lane_edges.json:cervantes-alberto-corner-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2448.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-octagon-paving",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -30629,6 +30667,12 @@
   },
   {
    "from": "photo:IMG_3202.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-octagon-paving",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3202.jpg",
    "to": "cervantes_east_details.json:cervantes-east-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -30771,6 +30815,12 @@
   {
    "from": "photo:IMG_3203.jpg",
    "to": "cervantes_east_structure.json:cervantes-east-north-brick-steps",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3203.jpg",
+   "to": "cervantes_east_structure.json:cervantes-east-octagon-paving",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },

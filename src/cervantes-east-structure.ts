@@ -2,6 +2,7 @@ import * as THREE from "three";
 import data from "../data/cervantes_east_structure.json";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { brickCourseMaterial, plasterMaterial, surfaceTexture } from "./materials";
+import { seawardPavingCanvas } from "./seaward-paving";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
@@ -80,6 +81,34 @@ function buildTerrainPatch(
   geom.setIndex(indices);
   geom.computeVertexNormals();
 
+  const mesh = new THREE.Mesh(geom, material);
+  mesh.receiveShadow = true;
+  mesh.name = name;
+  return mesh;
+}
+
+/** A terrain-following surface over the lane-frame rectangle [s0, s1] x [o0, o1] whose texture runs along the lane:
+ * one texture image covers `metres` both ways, so a tile grid stays square to the lane. */
+function laneSurface(s0: number, s1: number, o0: number, o1: number, lift: number, metres: number, material: THREE.Material, name: string): THREE.Mesh {
+  const ns = Math.max(1, Math.ceil((s1 - s0) / 0.5)), no = Math.max(1, Math.ceil((o1 - o0) / 0.5));
+  const positions: number[] = [], uvs: number[] = [], indices: number[] = [];
+  for (let i = 0; i <= ns; i++) {
+    const s = s0 + ((s1 - s0) * i) / ns;
+    for (let k = 0; k <= no; k++) {
+      const o = o0 + ((o1 - o0) * k) / no, [x, z] = at(s, o);
+      positions.push(x, siteY(x, z) + DATUM + lift, z);
+      uvs.push(o / metres, s / metres);
+    }
+  }
+  for (let i = 0; i < ns; i++) for (let k = 0; k < no; k++) {
+    const a = i * (no + 1) + k, b = a + no + 1;
+    indices.push(a, a + 1, b + 1, a, b + 1, b);
+  }
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geom.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geom.setIndex(indices);
+  geom.computeVertexNormals();
   const mesh = new THREE.Mesh(geom, material);
   mesh.receiveShadow = true;
   mesh.name = name;
@@ -361,6 +390,16 @@ export function addCervantesEastStructure(scene: THREE.Scene): void {
       `${gw.id}-door-handle`,
     ),
   );
+
+  // Octagonal terracotta paving with square insets from the Alberto crossing to the Picasso end (IMG_2448, IMG_2445,
+  // IMG_2442, IMG_3202, IMG_3203), laid over the square-tiled street ribbon.
+  const op = data.octagonPaving;
+  const octagons = new THREE.CanvasTexture(seawardPavingCanvas("octagonal", 1024));
+  octagons.colorSpace = THREE.SRGBColorSpace;
+  octagons.wrapS = octagons.wrapT = THREE.RepeatWrapping;
+  octagons.anisotropy = 8;
+  const octagonMat = new THREE.MeshStandardMaterial({ map: octagons, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  group.add(laneSurface(op.s[0], op.s[1], op.o[0], op.o[1], op.lift, op.tile * 4, octagonMat, op.id));
 
   // 3. White hand-plastered seat pillar (bench) (IMG_2442, IMG_3203): a low seat block on the lane side, a
   // tall pillar behind it whose top steps in twice and ends in a rounded cushion cap, an azulejo on the
