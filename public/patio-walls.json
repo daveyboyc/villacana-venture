@@ -6,7 +6,7 @@
     "kerb": 4,
     "enclosure": 23,
     "gap": 29,
-    "context": 67
+    "context": 69
   },
   "records": [
     {
@@ -2044,21 +2044,21 @@
       "kind": "wall",
       "points": [
         [
-          -126.8,
-          -56.581
+          -126.71,
+          -56.55
         ],
         [
-          -125.109,
-          -57.526
+          -124.09,
+          -58.12
         ]
       ],
       "areas": [
         "north-lanes"
       ],
-      "heightM": 0.78,
+      "heightM": 0.58,
       "thicknessM": 0.2,
-      "lengthM": 1.94,
-      "grossFaceM2": 1.51,
+      "lengthM": 3.05,
+      "grossFaceM2": 1.77,
       "openings": [],
       "routeOpenings": [],
       "evidence": [
@@ -2067,7 +2067,7 @@
         "IMG_3136.jpg"
       ],
       "confidence": "estimated",
-      "basis": "The hedge shows over the lowered white wall east of the first pergola. Stations and dimensions are estimated from the unsolved sequence along the mapped paving. 25 Nov 2026: its east end moves 3.1 m west with the garden screen, which now ends at Calle de Picasso.",
+      "basis": "Low white planter wall topped by a clipped hedge flush along the south edge of Calle de Juan Gris in front of the north window of restored Catastro corner wing 6265501UF1366N_part4 (IMG_3134), meeting the corner border wall (picasso-patio-n0a) at (-124.09, -58.12). Order corrected relative to juan-gris-east-screen (discrepancy juan-gris-east-walls-order).",
       "placement": "disputed",
       "solvedCameras": [],
       "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
@@ -2079,12 +2079,12 @@
       "kind": "wall",
       "points": [
         [
-          -125.109,
-          -57.526
+          -132.01,
+          -53.34
         ],
         [
-          -122.409,
-          -59.103
+          -129.65,
+          -54.75
         ]
       ],
       "areas": [
@@ -2092,15 +2092,17 @@
       ],
       "heightM": 1.78,
       "thicknessM": 0.2,
-      "lengthM": 3.13,
-      "grossFaceM2": 5.57,
+      "lengthM": 2.75,
+      "grossFaceM2": 4.89,
       "openings": [],
       "routeOpenings": [],
       "evidence": [
-        "IMG_3134.jpg"
+        "IMG_3134.jpg",
+        "IMG_3135.jpg",
+        "IMG_3136.jpg"
       ],
       "confidence": "estimated",
-      "basis": "The white garden wall steps up beside the hedge near the signed end. Stations and dimensions are estimated from the unsolved sequence along the mapped paving. 25 Nov 2026: moved 3.1 m west along its line, so that it ends at the west edge of Calle de Picasso, which leaves Juan Gris southward here between the corner garden and the lawn strip (IMG_3131, Google 3D top-down view); it had stood across the path's mouth. IMG_3134 may show the low hedged wall nearer the corner and this taller wall further west (discrepancy juan-gris-east-walls-order).",
+      "basis": "Tall white garden screen wall west of restored Catastro corner wing 6265501UF1366N_part4 carrying the east pergola along Calle de Juan Gris (IMG_3134, IMG_3135, IMG_3136). Moved west of part4 to match photo order (discrepancy juan-gris-east-walls-order).",
       "placement": "disputed",
       "solvedCameras": [],
       "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
@@ -4527,17 +4529,95 @@
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
+      "id": "picasso_front_patios.json:picasso-patio-n0a",
+      "name": "Calle de Picasso · corner house front border (part4)",
+      "kind": "context",
+      "points": [
+        [
+          -122.33,
+          -59.24
+        ],
+        [
+          -118.62,
+          -53.03
+        ],
+        [
+          -120.42,
+          -51.96
+        ],
+        [
+          -124.12,
+          -58.17
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "north-lanes",
+        "picasso"
+      ],
+      "evidence": [
+        "IMG_3131.jpg",
+        "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Estimated from IMG_3131 and Dave’s Google 3D top-down view (Imagery © Google 2026) against restored Catastro wing 6265501UF1366N_part4: low white wall with clipped hedge along Calle de Picasso turning along Calle de Juan Gris, with an open entry to the brown doorway on the south side. No solved camera.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "picasso_front_patios.json:picasso-patio-n0b",
+      "name": "Calle de Picasso · corner house front patio (part5)",
+      "kind": "context",
+      "points": [
+        [
+          -118.62,
+          -53.03
+        ],
+        [
+          -115.37,
+          -47.58
+        ],
+        [
+          -122.79,
+          -43.15
+        ],
+        [
+          -124.38,
+          -45.81
+        ],
+        [
+          -120.9,
+          -47.89
+        ],
+        [
+          -122.56,
+          -50.68
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "picasso"
+      ],
+      "evidence": [
+        "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg"
+      ],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Inferred. Recessed front garden between restored Catastro 6265501UF1366N_part5 and Calle de Picasso traced from Esri World Imagery zoom 19 and Dave’s Google 3D top-down view (Imagery © Google 2026); wall and gate style from IMG_3196.jpg.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
       "id": "picasso_front_patios.json:picasso-patio-n1",
       "name": "Calle de Picasso · north terrace front patio 1",
       "kind": "context",
       "points": [
         [
-          -115.53,
-          -47.48
+          -115.37,
+          -47.58
         ],
         [
-          -112.05,
-          -41.64
+          -111.88,
+          -41.74
         ],
         [
           -116.55,
@@ -4562,12 +4642,12 @@
       "kind": "context",
       "points": [
         [
-          -112.05,
-          -41.64
+          -111.88,
+          -41.74
         ],
         [
-          -108.41,
-          -35.54
+          -108.25,
+          -35.64
         ],
         [
           -112.92,
@@ -4592,12 +4672,12 @@
       "kind": "context",
       "points": [
         [
-          -108.41,
-          -35.54
+          -108.25,
+          -35.64
         ],
         [
-          -105.08,
-          -29.96
+          -104.91,
+          -30.06
         ],
         [
           -109.5,
@@ -4630,12 +4710,12 @@
       "kind": "context",
       "points": [
         [
-          -105.08,
-          -29.96
+          -104.91,
+          -30.06
         ],
         [
-          -101.59,
-          -24.12
+          -101.43,
+          -24.22
         ],
         [
           -103.27,
@@ -4660,12 +4740,12 @@
       "kind": "context",
       "points": [
         [
-          -98.78,
-          -19.4
+          -98.61,
+          -19.5
         ],
         [
-          -95.34,
-          -13.65
+          -95.18,
+          -13.74
         ],
         [
           -102.68,
@@ -4690,12 +4770,12 @@
       "kind": "context",
       "points": [
         [
-          -95.34,
-          -13.65
+          -95.18,
+          -13.74
         ],
         [
-          -92.11,
-          -8.24
+          -91.95,
+          -8.33
         ],
         [
           -93.66,
@@ -4720,12 +4800,12 @@
       "kind": "context",
       "points": [
         [
-          -92.11,
-          -8.24
+          -91.95,
+          -8.33
         ],
         [
-          -88.63,
-          -2.4
+          -88.47,
+          -2.49
         ],
         [
           -92.88,
@@ -4750,12 +4830,12 @@
       "kind": "context",
       "points": [
         [
-          -88.63,
-          -2.4
+          -88.47,
+          -2.49
         ],
         [
-          -85.15,
-          3.44
+          -84.98,
+          3.35
         ],
         [
           -86.61,
@@ -4780,12 +4860,12 @@
       "kind": "context",
       "points": [
         [
-          -85.15,
-          3.44
+          -84.98,
+          3.35
         ],
         [
-          -81.71,
-          9.2
+          -81.55,
+          9.1
         ],
         [
           -89.06,
@@ -4810,12 +4890,12 @@
       "kind": "context",
       "points": [
         [
-          -78.81,
-          13.87
+          -78.73,
+          13.82
         ],
         [
-          -75.27,
-          19.79
+          -75.2,
+          19.75
         ],
         [
           -75.87,
@@ -4840,12 +4920,12 @@
       "kind": "context",
       "points": [
         [
-          -75.36,
-          19.85
+          -75.2,
+          19.75
         ],
         [
-          -72.03,
-          25.43
+          -71.87,
+          25.33
         ],
         [
           -79.11,
@@ -4878,12 +4958,12 @@
       "kind": "context",
       "points": [
         [
-          -72.03,
-          25.43
+          -71.87,
+          25.33
         ],
         [
-          -68.54,
-          31.27
+          -68.38,
+          31.17
         ],
         [
           -71.85,
@@ -4908,12 +4988,12 @@
       "kind": "context",
       "points": [
         [
-          -68.54,
-          31.27
+          -68.38,
+          31.17
         ],
         [
-          -65.01,
-          37.19
+          -64.85,
+          37.1
         ],
         [
           -68.32,
@@ -4942,12 +5022,12 @@
       "kind": "context",
       "points": [
         [
-          -65.01,
-          37.19
+          -64.85,
+          37.1
         ],
         [
-          -61.78,
-          42.6
+          -61.62,
+          42.51
         ],
         [
           -66.03,
@@ -4980,12 +5060,12 @@
       "kind": "context",
       "points": [
         [
-          -61.7,
-          42.55
+          -61.62,
+          42.51
         ],
         [
-          -58.16,
-          48.48
+          -58.08,
+          48.43
         ],
         [
           -58.76,

@@ -4173,6 +4173,7 @@
       "lane_walls.json:juan-gris-east-hedge",
       "street:picasso-access"
      ],
+     "note": "1 Dec 2026: reversed order after restoring clipped Catastro corner wing 6265501UF1366N_part4. juan-gris-east-hedge now sits at the east end under part4’s north window meeting picasso-patio-n0a’s corner border wall (IMG_3131, IMG_3134), and juan-gris-east-screen + juan-gris-pergola-east moved west of part4 (IMG_3135, IMG_3136). Kept open until measured through a solved camera.",
      "state": "needs-evidence",
      "blockers": [
       "Photos up Calle de Picasso at its two drops (steps, ramp or both) and of the edge between its hedge strip and the car park below."
@@ -7860,6 +7861,7 @@
       "lane_walls.json:juan-gris-east-hedge",
       "street:picasso-access"
      ],
+     "note": "1 Dec 2026: reversed order after restoring clipped Catastro corner wing 6265501UF1366N_part4. juan-gris-east-hedge now sits at the east end under part4’s north window meeting picasso-patio-n0a’s corner border wall (IMG_3131, IMG_3134), and juan-gris-east-screen + juan-gris-pergola-east moved west of part4 (IMG_3135, IMG_3136). Kept open until measured through a solved camera.",
      "state": "needs-evidence",
      "blockers": [
       "Photos up Calle de Picasso at its two drops (steps, ramp or both) and of the edge between its hedge strip and the car park below."

@@ -23,6 +23,7 @@ Calle Pintor Picasso, the inner car-park access aisle and the Picasso car park.
 - 28 November 2026 (Show details, data/picasso_car_park_details.json, src/picasso-car-park-details.ts): added the round island's clipped hedge ring, tall palm, candelabra euphorbia, fan palm and secondary palm (IMG_3100); six central-row palms in 1.0x1.0 m white concrete kerb pits along centreRow; seven trees/palms along the raised west grass strip; south accessible-bay wheelchair paint decals, galvanized sign post, red-and-white bollard and south-bed planting plus the tall Norfolk pine behind the office (IMG_3097, 3098, 3189, 3194); seven roadside trees ~8.5 m east of the long wall (IMG_3125, 3129); and 12 parked cars as scale references in Show details only. All estimated from Esri World Imagery zoom 19 and unsolved photos; discrepancies picasso-car-park-west-row-angle and picasso-car-park-island-and-palms stay open until measured by a solved camera.
 - 28 November 2026 (formal parterre garden & lower courtyard, data/picasso_formal_garden.json, src/picasso-formal-garden.ts): removed generated terracotta porch roofs on the office east wall and pool building north wall (data/plain_fronts.json) and excluded generic cover.png tree scatter inside the courtyard (src/slice.ts); added terracotta courtyard and gravel parterre surfaces in data/ground_plan_picasso.json; built the low white parterre kerb, gravel bed and circular pale-stone tiered fountain (Layout + Show details), and in Show details the clipped perimeter and inner quadrant boxwood hedges, orange-red lantana pockets, NW clipped topiary drum, VILLACANA directory sign with solar street lamp, dark wooden bench, yucca, unkerbed courtyard shade tree, office Canary palm and four south fan palms. NW corner estimated from IMG_3184, IMG_3097 and IMG_3098; parterre interior, fountain and lower courtyard inferred from Esri aerial and Dave's recollection (photo requests picasso-formal-garden-centre and picasso-office-east-courtyard).
 - 28 November 2026 (Calle de Picasso front patios, data/picasso_front_patios.json, src/picasso-front-patios.ts): marked out 15 front patio and garden border areas along the west side of Calle de Picasso across all three terraces (6265501 north: n1-n4; 6266801 middle: m1-m5; 6365201 south: s1-s6), traced from Esri World Imagery zoom 19 against the registry footprints at each terrace's surveyed path level (+1.16 m, +0.68 m, +0.18 m). Layout draws the lawn beds, rear terracotta patio aprons, terracotta entry walks with central grass strips, low rounded white enclosing/party walls with gate openings, stepped gate piers and curved-crest white bench-piers (solid wall rings added to collision and drawn on the 2D map; generated garden walls/gates suppressed inside the patios). Show details adds dark timber picket gates, clipped hedges, blue-and-yellow azulejo tile plaques, pier lanterns, patio bistro sets/terracotta planters, accent planting (including the mature canopy tree in m1) and wall climbers, following IMG_3196.jpg as the style template. All 15 units are marked inferred in data/confidence.json pending ground photos (photo request picasso-west-front-patios).
+- 1 Dec 2026 (Juan Gris / Picasso corner): restored four Villacana Catastro building parts clipped out by AREA’s -95 m turned_z cutoff in scripts/build_skeleton.py (6265501UF1366N_part4 1F, part5 2F, part1 1F, and 6165502UF1366N_part1 1F via NORTH_BLOCK_BUILDINGS; cover.png unchanged), switched off generated porches on part4’s north and east faces (data/plain_fronts.json, IMG_3131/3134), and fixed floating roof outlines above passage buildings in src/slice.ts. Added corner patios picasso-patio-n0a (IMG_3131 hedged front border and open doorway entry) and picasso-patio-n0b (part5 front garden) and moved oFront on all 17 patios in data/picasso_front_patios.json from -1.15 to -0.96 so Calle de Picasso’s border fits flush against every patio wall and bench-pier with zero gap. Squared up picasso-west-lawn-strip (+0.24 m with north kerb, IMG_3132), picasso-west-brick-path (+0.275 m wrapping into the Juan Gris mouth), and juan-gris-paving (1.36 m wide, +0.27 m) so all paths and lawns meet cleanly on one datum; raised plinth/lantern to +0.24 m and added Show-details CALLE DE JUAN GRIS tile plaque, white bougainvillea wall planter, CCTV pole/sign and part4 north hedge (IMG_3131-3134); reversed juan-gris-east-hedge and juan-gris-east-screen order to match part4 and IMG_3134-3136. All estimated/inferred; no solved camera yet.
 
 ## Read first
 
@@ -117,45 +118,55 @@ graph LR
   F10 --> PIMG_3106_jpg(["IMG_3106"])
   F10 --> PIMG_3123_jpg(["IMG_3123"])
   F10 --> PIMG_3124_jpg(["IMG_3124"])
-  A --> F11["Terracotta path between the entry lane and the lawn strip · unreviewed"]
-  F11 --> PIMG_3131_jpg(["IMG_3131"])
-  F11 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
-  A --> F12["Lawn strip west of the entry lane, with the CALLE DE PICASSO plinth · unreviewed"]
-  F12 --> PIMG_3131_jpg(["IMG_3131"])
+  A --> F11["White tower with three slit openings and a television aerial, at the bend by the hotel's low block · unreviewed"]
+  F11 --> PIMG_2613_jpg(["IMG_2613"])
+  F11 --> PIMG_3067_jpg(["IMG_3067"])
+  F11 --> PIMG_3105_jpg(["IMG_3105"])
+  F11 --> PIMG_3106_jpg(["IMG_3106"])
+  F11 --> PIMG_3118_jpg(["IMG_3118"])
+  A --> F12["Exit barrier, east lane of the car park's north entrance, between the gatehouse island and the long wall · disputed"]
+  F12 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
   F12 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
-  A --> F13["White tower with three slit openings and a television aerial, at the bend by the hotel's low block · unreviewed"]
-  F13 --> PIMG_2613_jpg(["IMG_2613"])
-  F13 --> PIMG_3067_jpg(["IMG_3067"])
-  F13 --> PIMG_3105_jpg(["IMG_3105"])
-  F13 --> PIMG_3106_jpg(["IMG_3106"])
-  F13 --> PIMG_3118_jpg(["IMG_3118"])
-  A --> F14["Exit barrier, east lane of the car park's north entrance, between the gatehouse island and the long wall · disputed"]
-  F14 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
-  F14 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
-  A --> F15["Gatehouse on the island between the car park's entry and exit lanes · unreviewed"]
+  A --> F13["Gatehouse on the island between the car park's entry and exit lanes · unreviewed"]
+  F13 --> Pref_google_maps_03_street_view_loira_entry_barrier_2024_10_jpg(["03-street-view-loira-entry-barrier-2024-10"])
+  F13 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
+  F13 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
+  A --> F14["Round hedged palm island in the main car park · unreviewed"]
+  F14 --> PIMG_3100_jpg(["IMG_3100"])
+  F14 --> PIMG_3189_jpg(["IMG_3189"])
+  A --> F15["Entry barrier, west lane of the car park's north entrance (boom, rest post and bollard) · disputed"]
+  F15 --> PIMG_3131_jpg(["IMG_3131"])
   F15 --> Pref_google_maps_03_street_view_loira_entry_barrier_2024_10_jpg(["03-street-view-loira-entry-barrier-2024-10"])
-  F15 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
   F15 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
-  A --> F16["Round hedged palm island in the main car park · unreviewed"]
-  F16 --> PIMG_3100_jpg(["IMG_3100"])
-  F16 --> PIMG_3189_jpg(["IMG_3189"])
-  A --> F17["Entry barrier, west lane of the car park's north entrance (boom, rest post and bollard) · disputed"]
-  F17 --> PIMG_3131_jpg(["IMG_3131"])
-  F17 --> Pref_google_maps_03_street_view_loira_entry_barrier_2024_10_jpg(["03-street-view-loira-entry-barrier-2024-10"])
-  F17 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
-  A --> F18["Long white wall between the car park and Calle Pintor Picasso · unreviewed"]
-  F18 --> PIMG_3124_jpg(["IMG_3124"])
-  F18 --> PIMG_3125_jpg(["IMG_3125"])
-  F18 --> PIMG_3129_jpg(["IMG_3129"])
-  A --> F19["Picasso (main) car park: island planting, central-row palms, west-strip trees, south accessible bays and parked cars · unreviewed"]
-  F19 --> PIMG_3097_jpg(["IMG_3097"])
-  F19 --> PIMG_3098_jpg(["IMG_3098"])
-  F19 --> PIMG_3100_jpg(["IMG_3100"])
-  F19 --> PIMG_3125_jpg(["IMG_3125"])
-  F19 --> PIMG_3129_jpg(["IMG_3129"])
-  F19 --> PIMG_3189_jpg(["IMG_3189"])
-  F19 --> PIMG_3194_jpg(["IMG_3194"])
-  A --> F20["North entrance · lantern by the plinth · unreviewed"]
+  A --> F16["Long white wall between the car park and Calle Pintor Picasso · unreviewed"]
+  F16 --> PIMG_3124_jpg(["IMG_3124"])
+  F16 --> PIMG_3125_jpg(["IMG_3125"])
+  F16 --> PIMG_3129_jpg(["IMG_3129"])
+  A --> F17["Picasso (main) car park: island planting, central-row palms, west-strip trees, south accessible bays and parked cars · unreviewed"]
+  F17 --> PIMG_3097_jpg(["IMG_3097"])
+  F17 --> PIMG_3098_jpg(["IMG_3098"])
+  F17 --> PIMG_3100_jpg(["IMG_3100"])
+  F17 --> PIMG_3125_jpg(["IMG_3125"])
+  F17 --> PIMG_3129_jpg(["IMG_3129"])
+  F17 --> PIMG_3189_jpg(["IMG_3189"])
+  F17 --> PIMG_3194_jpg(["IMG_3194"])
+  A --> F18["North entrance · lantern by the plinth · unreviewed"]
+  F18 --> PIMG_3131_jpg(["IMG_3131"])
+  F18 --> Pref_google_maps_03_street_view_loira_entry_barrier_2024_10_jpg(["03-street-view-loira-entry-barrier-2024-10"])
+  F18 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
+  F18 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
+  F18 --> Pref_google_maps_06_street_view_bolivia_gatehouse_north_2024_10_jpg(["06-street-view-bolivia-gatehouse-north-2024-10"])
+  F18 --> Pref_google_maps_07_street_view_bolivia_gatehouse_window_2024_10_jpg(["07-street-view-bolivia-gatehouse-window-2024-10"])
+  F18 --> Pref_google_maps_08_street_view_bolivia_exit_lane_2024_10_jpg(["08-street-view-bolivia-exit-lane-2024-10"])
+  A --> F19["North entrance · notice pillar at the narrow planter · unreviewed"]
+  F19 --> PIMG_3131_jpg(["IMG_3131"])
+  F19 --> Pref_google_maps_03_street_view_loira_entry_barrier_2024_10_jpg(["03-street-view-loira-entry-barrier-2024-10"])
+  F19 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
+  F19 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
+  F19 --> Pref_google_maps_06_street_view_bolivia_gatehouse_north_2024_10_jpg(["06-street-view-bolivia-gatehouse-north-2024-10"])
+  F19 --> Pref_google_maps_07_street_view_bolivia_gatehouse_window_2024_10_jpg(["07-street-view-bolivia-gatehouse-window-2024-10"])
+  F19 --> Pref_google_maps_08_street_view_bolivia_exit_lane_2024_10_jpg(["08-street-view-bolivia-exit-lane-2024-10"])
+  A --> F20["North entrance · island strelitzias, cycads, tree and palm, planter bougainvillea · unreviewed"]
   F20 --> PIMG_3131_jpg(["IMG_3131"])
   F20 --> Pref_google_maps_03_street_view_loira_entry_barrier_2024_10_jpg(["03-street-view-loira-entry-barrier-2024-10"])
   F20 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
@@ -163,7 +174,7 @@ graph LR
   F20 --> Pref_google_maps_06_street_view_bolivia_gatehouse_north_2024_10_jpg(["06-street-view-bolivia-gatehouse-north-2024-10"])
   F20 --> Pref_google_maps_07_street_view_bolivia_gatehouse_window_2024_10_jpg(["07-street-view-bolivia-gatehouse-window-2024-10"])
   F20 --> Pref_google_maps_08_street_view_bolivia_exit_lane_2024_10_jpg(["08-street-view-bolivia-exit-lane-2024-10"])
-  A --> F21["North entrance · notice pillar at the narrow planter · unreviewed"]
+  A --> F21["North entrance · CALLE DE PICASSO plinth · unreviewed"]
   F21 --> PIMG_3131_jpg(["IMG_3131"])
   F21 --> Pref_google_maps_03_street_view_loira_entry_barrier_2024_10_jpg(["03-street-view-loira-entry-barrier-2024-10"])
   F21 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
@@ -171,7 +182,7 @@ graph LR
   F21 --> Pref_google_maps_06_street_view_bolivia_gatehouse_north_2024_10_jpg(["06-street-view-bolivia-gatehouse-north-2024-10"])
   F21 --> Pref_google_maps_07_street_view_bolivia_gatehouse_window_2024_10_jpg(["07-street-view-bolivia-gatehouse-window-2024-10"])
   F21 --> Pref_google_maps_08_street_view_bolivia_exit_lane_2024_10_jpg(["08-street-view-bolivia-exit-lane-2024-10"])
-  A --> F22["North entrance · island strelitzias, cycads, tree and palm, planter bougainvillea · unreviewed"]
+  A --> F22["North entrance · STOP, beach, no-entry and dead-end signs and the community board · unreviewed"]
   F22 --> PIMG_3131_jpg(["IMG_3131"])
   F22 --> Pref_google_maps_03_street_view_loira_entry_barrier_2024_10_jpg(["03-street-view-loira-entry-barrier-2024-10"])
   F22 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
@@ -179,7 +190,7 @@ graph LR
   F22 --> Pref_google_maps_06_street_view_bolivia_gatehouse_north_2024_10_jpg(["06-street-view-bolivia-gatehouse-north-2024-10"])
   F22 --> Pref_google_maps_07_street_view_bolivia_gatehouse_window_2024_10_jpg(["07-street-view-bolivia-gatehouse-window-2024-10"])
   F22 --> Pref_google_maps_08_street_view_bolivia_exit_lane_2024_10_jpg(["08-street-view-bolivia-exit-lane-2024-10"])
-  A --> F23["North entrance · CALLE DE PICASSO plinth · unreviewed"]
+  A --> F23["North entrance · gatehouse arched grilled windows · unreviewed"]
   F23 --> PIMG_3131_jpg(["IMG_3131"])
   F23 --> Pref_google_maps_03_street_view_loira_entry_barrier_2024_10_jpg(["03-street-view-loira-entry-barrier-2024-10"])
   F23 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
@@ -187,7 +198,7 @@ graph LR
   F23 --> Pref_google_maps_06_street_view_bolivia_gatehouse_north_2024_10_jpg(["06-street-view-bolivia-gatehouse-north-2024-10"])
   F23 --> Pref_google_maps_07_street_view_bolivia_gatehouse_window_2024_10_jpg(["07-street-view-bolivia-gatehouse-window-2024-10"])
   F23 --> Pref_google_maps_08_street_view_bolivia_exit_lane_2024_10_jpg(["08-street-view-bolivia-exit-lane-2024-10"])
-  A --> F24["North entrance · STOP, beach, no-entry and dead-end signs and the community board · unreviewed"]
+  A --> F24["North entrance · gatehouse wing walls · unreviewed"]
   F24 --> PIMG_3131_jpg(["IMG_3131"])
   F24 --> Pref_google_maps_03_street_view_loira_entry_barrier_2024_10_jpg(["03-street-view-loira-entry-barrier-2024-10"])
   F24 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
@@ -195,39 +206,28 @@ graph LR
   F24 --> Pref_google_maps_06_street_view_bolivia_gatehouse_north_2024_10_jpg(["06-street-view-bolivia-gatehouse-north-2024-10"])
   F24 --> Pref_google_maps_07_street_view_bolivia_gatehouse_window_2024_10_jpg(["07-street-view-bolivia-gatehouse-window-2024-10"])
   F24 --> Pref_google_maps_08_street_view_bolivia_exit_lane_2024_10_jpg(["08-street-view-bolivia-exit-lane-2024-10"])
-  A --> F25["North entrance · gatehouse arched grilled windows · unreviewed"]
-  F25 --> PIMG_3131_jpg(["IMG_3131"])
-  F25 --> Pref_google_maps_03_street_view_loira_entry_barrier_2024_10_jpg(["03-street-view-loira-entry-barrier-2024-10"])
-  F25 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
-  F25 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
-  F25 --> Pref_google_maps_06_street_view_bolivia_gatehouse_north_2024_10_jpg(["06-street-view-bolivia-gatehouse-north-2024-10"])
-  F25 --> Pref_google_maps_07_street_view_bolivia_gatehouse_window_2024_10_jpg(["07-street-view-bolivia-gatehouse-window-2024-10"])
-  F25 --> Pref_google_maps_08_street_view_bolivia_exit_lane_2024_10_jpg(["08-street-view-bolivia-exit-lane-2024-10"])
-  A --> F26["North entrance · gatehouse wing walls · unreviewed"]
-  F26 --> PIMG_3131_jpg(["IMG_3131"])
-  F26 --> Pref_google_maps_03_street_view_loira_entry_barrier_2024_10_jpg(["03-street-view-loira-entry-barrier-2024-10"])
-  F26 --> Pref_google_maps_04_street_view_bolivia_exit_barrier_2024_10_jpg(["04-street-view-bolivia-exit-barrier-2024-10"])
-  F26 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
-  F26 --> Pref_google_maps_06_street_view_bolivia_gatehouse_north_2024_10_jpg(["06-street-view-bolivia-gatehouse-north-2024-10"])
-  F26 --> Pref_google_maps_07_street_view_bolivia_gatehouse_window_2024_10_jpg(["07-street-view-bolivia-gatehouse-window-2024-10"])
-  F26 --> Pref_google_maps_08_street_view_bolivia_exit_lane_2024_10_jpg(["08-street-view-bolivia-exit-lane-2024-10"])
-  A --> F27["Black 90 MILES sign board at the top of the upper block's south-east face · unreviewed"]
+  A --> F25["Black 90 MILES sign board at the top of the upper block's south-east face · unreviewed"]
+  F25 --> PIMG_3118_jpg(["IMG_3118"])
+  A --> F26["Upper storey of the 90 MILES building: the pool building's road end, two storeys above the forecourt · disputed"]
+  F26 --> PIMG_3105_jpg(["IMG_3105"])
+  F26 --> PIMG_3106_jpg(["IMG_3106"])
+  F26 --> PIMG_3118_jpg(["IMG_3118"])
+  A --> F27["Two large grey wheeled refuse containers at the low block's south corner · disputed"]
+  F27 --> PIMG_3105_jpg(["IMG_3105"])
   F27 --> PIMG_3118_jpg(["IMG_3118"])
-  A --> F28["Upper storey of the 90 MILES building: the pool building's road end, two storeys above the forecourt · disputed"]
-  F28 --> PIMG_3105_jpg(["IMG_3105"])
-  F28 --> PIMG_3106_jpg(["IMG_3106"])
+  F27 --> PIMG_3119_jpg(["IMG_3119"])
+  A --> F28["Low white wall along the plane-tree garden's forecourt edge · unreviewed"]
   F28 --> PIMG_3118_jpg(["IMG_3118"])
-  A --> F29["Two large grey wheeled refuse containers at the low block's south corner · disputed"]
-  F29 --> PIMG_3105_jpg(["IMG_3105"])
-  F29 --> PIMG_3118_jpg(["IMG_3118"])
-  F29 --> PIMG_3119_jpg(["IMG_3119"])
-  A --> F30["Low white wall along the plane-tree garden's forecourt edge · unreviewed"]
-  F30 --> PIMG_3118_jpg(["IMG_3118"])
-  F30 --> PIMG_3119_jpg(["IMG_3119"])
-  A --> F31["Formal parterre NW corner: kerb, boxwood hedge, topiary, yucca, directory sign and bench · unreviewed"]
-  F31 --> PIMG_3097_jpg(["IMG_3097"])
-  F31 --> PIMG_3098_jpg(["IMG_3098"])
-  F31 --> PIMG_3184_jpg(["IMG_3184"])
+  F28 --> PIMG_3119_jpg(["IMG_3119"])
+  A --> F29["Formal parterre NW corner: kerb, boxwood hedge, topiary, yucca, directory sign and bench · unreviewed"]
+  F29 --> PIMG_3097_jpg(["IMG_3097"])
+  F29 --> PIMG_3098_jpg(["IMG_3098"])
+  F29 --> PIMG_3184_jpg(["IMG_3184"])
+  A --> F30["Calle de Picasso · corner house front border (part4) · unreviewed"]
+  F30 --> PIMG_3131_jpg(["IMG_3131"])
+  F30 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
+  A --> F31["Calle de Picasso · corner house front patio (part5) · unreviewed"]
+  F31 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
   A --> F32["Calle de Picasso · south terrace front patio 4 · unreviewed"]
   F32 --> PIMG_3196_jpg(["IMG_3196"])
   A --> F33["Bin store: signs, doors, fire-safety boxes, bougainvillea, shrub, planter, motorbike bay, inside signs, terrazzo floor, lantern and containers · disputed"]
@@ -296,8 +296,6 @@ graph LR
 | `ground_plan_picasso.json:picasso-hotel-apron` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `ground_plan_picasso.json:picasso-north-entrance-asphalt` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `ground_plan_picasso.json:picasso-service-pavement` | disputed | differs | open discrepancy photo-discrepancy:6f7e259da979a7bc; open discrepancy photo-discrepancy:5e80078816244ebc; open discrepancy photo-discrepancy:496aff94c91dd943 |
-| `ground_plan_picasso.json:picasso-west-brick-path` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
-| `ground_plan_picasso.json:picasso-west-lawn-strip` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `picasso_beach_lane.json:picasso-lane-tower` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `picasso_car_park.json:picasso-car-park-exit-barrier` | disputed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy picasso-car-park-north-entrance-apron |
 | `picasso_car_park.json:picasso-car-park-gatehouse` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
@@ -317,6 +315,8 @@ graph LR
 | `picasso_forecourt.json:picasso-forecourt-containers` | disputed | differs | open discrepancy photo-discrepancy:463d1eb433e28f99 |
 | `picasso_forecourt.json:picasso-forecourt-garden-wall` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `picasso_formal_garden.json:picasso-formal-garden-nw` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `picasso_front_patios.json:picasso-patio-n0a` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `picasso_front_patios.json:picasso-patio-n0b` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `picasso_front_patios.json:picasso-patio-s4` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `picasso_service_frontage.json:picasso-bin-store-details` | disputed | differs | open discrepancy photo-discrepancy:7bfbc6139380caa0; open discrepancy photo-discrepancy:338c11c152b80b76; open discrepancy photo-discrepancy:3654c1035815d2ad |
 | `picasso_service_frontage.json:picasso-bin-yard` | disputed | differs | open discrepancy photo-discrepancy:72c914a52ae0ef8a; open discrepancy photo-discrepancy:f94a522ab42d7c7e; open discrepancy photo-discrepancy:4e5ced70d5d25718; open model-loop discrepancy picasso-bin-yard-far-wall |
@@ -370,7 +370,7 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 
 | Reference | Viewpoint | Use for | What it shows |
 | --- | --- | --- | --- |
-| `reference/google-maps/05-3d-top-down-car-park-north-entrance.jpg` | aerial | layout | Google 3D top-down: the car park's north entrance with both barrier booms **Note:** Google Maps 3D view, nearly top-down and north-up, screenshot sent by Dave on 25 Nov 2026 (Imagery © Google 2026; capture date not shown). Shows the Calle Loira / Bolivia / Pintor Picasso junction, the gatehouse island (Villacana pin) with its round bed and terracotta apron, the narrow planter, the brick-and-lawn strip west of the entry lane, the long wall, and both closed booms as thin lines with their cabinets and post shadows. Registered to the Esri aerial at 0.0385 m per pixel with the long wall's north end on (-91.4, -67.8); features agree to about 1-2 m (data/picasso_car_park.json barriers). _Used by: picasso_car_park.json:picasso-car-park-gatehouse, picasso_entrance_details.json:wings, picasso_entrance_details.json:plinth, picasso_entrance_details.json:windows, picasso_entrance_details.json:signs, picasso_entrance_details.json:pillar, picasso_entrance_details.json:lantern, picasso_entrance_details.json:planting, picasso_car_park.json:picasso-car-park-north-barrier, picasso_car_park.json:picasso-car-park-exit-barrier, ground_plan_picasso.json:picasso-north-entrance-asphalt, ground_plan_picasso.json:picasso-gatehouse-island, ground_plan_picasso.json:picasso-gatehouse-lawn, ground_plan_picasso.json:picasso-entry-planter, ground_plan_picasso.json:picasso-west-lawn-strip, ground_plan_picasso.json:picasso-west-brick-path._ |
+| `reference/google-maps/05-3d-top-down-car-park-north-entrance.jpg` | aerial | layout | Google 3D top-down: the car park's north entrance with both barrier booms **Note:** Google Maps 3D view, nearly top-down and north-up, screenshot sent by Dave on 25 Nov 2026 (Imagery © Google 2026; capture date not shown). Shows the Calle Loira / Bolivia / Pintor Picasso junction, the gatehouse island (Villacana pin) with its round bed and terracotta apron, the narrow planter, the brick-and-lawn strip west of the entry lane, the long wall, and both closed booms as thin lines with their cabinets and post shadows. Registered to the Esri aerial at 0.0385 m per pixel with the long wall's north end on (-91.4, -67.8); features agree to about 1-2 m (data/picasso_car_park.json barriers). _Used by: picasso_car_park.json:picasso-car-park-gatehouse, picasso_entrance_details.json:wings, picasso_entrance_details.json:plinth, picasso_entrance_details.json:windows, picasso_entrance_details.json:signs, picasso_entrance_details.json:pillar, picasso_entrance_details.json:lantern, picasso_entrance_details.json:planting, picasso_car_park.json:picasso-car-park-north-barrier, picasso_car_park.json:picasso-car-park-exit-barrier, picasso_front_patios.json:picasso-patio-n0a, picasso_front_patios.json:picasso-patio-n0b, ground_plan_picasso.json:picasso-north-entrance-asphalt, ground_plan_picasso.json:picasso-gatehouse-island, ground_plan_picasso.json:picasso-gatehouse-lawn, ground_plan_picasso.json:picasso-entry-planter, ground_plan_picasso.json:picasso-west-lawn-strip, ground_plan_picasso.json:picasso-west-brick-path._ |
 | `reference/google-maps/03-street-view-loira-entry-barrier-2024-10.jpg` | ground | layout, signage | Street View from Calle Loira into the car park: the entry barrier closed **Note:** Google Street View, image capture Oct 2024 (Imagery © Google), screenshot sent by Dave on 25 Nov 2026. Looks south into the car park's west (entry) lane: the red-and-white boom closed from a plain white drive cabinet about 1 m high on the gatehouse island (left) to a red rest post with a red-white bollard beyond it (right), a lane arrow by the rest post. Left: the gatehouse's grilled window, STOP sign, ACCESO PLAYA / TO THE BEACH sign, lawn with a brick-edged white kerb. Right: a white pillar with notices and a ZONA VIDEOVIGILADA sign, bougainvillea over the brick-edged narrow planter. _Used by: picasso_car_park.json:picasso-car-park-gatehouse, picasso_entrance_details.json:wings, picasso_entrance_details.json:plinth, picasso_entrance_details.json:windows, picasso_entrance_details.json:signs, picasso_entrance_details.json:pillar, picasso_entrance_details.json:lantern, picasso_entrance_details.json:planting, picasso_car_park.json:picasso-car-park-north-barrier, ground_plan_picasso.json:picasso-north-entrance-asphalt, ground_plan_picasso.json:picasso-gatehouse-island, ground_plan_picasso.json:picasso-gatehouse-lawn, ground_plan_picasso.json:picasso-entry-planter._ |
 | `reference/google-maps/04-street-view-bolivia-exit-barrier-2024-10.jpg` | ground | layout, signage | Street View from Calle Bolivia: the exit barrier between the gatehouse island and the long wall **Note:** Google Street View, image capture Oct 2024 (Imagery © Google), screenshot sent by Dave on 25 Nov 2026. Looks south-west from Calle Bolivia: on the left the Calle Pintor Picasso service road runs down beside the long white wall; in the centre the east (exit) lane is closed by a red-and-white boom from a white drive cabinet on the gatehouse island, under a no-entry sign, to the wall's north end with a blue sign. Right: the gatehouse with its grilled window and the round island lawn on a brick-edged kerb; the entry barrier shows beyond it with its red-white posts and STOP sign. _Used by: picasso_car_park.json:picasso-car-park-gatehouse, picasso_entrance_details.json:wings, picasso_entrance_details.json:plinth, picasso_entrance_details.json:windows, picasso_entrance_details.json:signs, picasso_entrance_details.json:pillar, picasso_entrance_details.json:lantern, picasso_entrance_details.json:planting, picasso_car_park.json:picasso-car-park-exit-barrier, ground_plan_picasso.json:picasso-north-entrance-asphalt, ground_plan_picasso.json:picasso-gatehouse-island._ |
 | [IMG_2345.jpg](../../public/photos-ref/IMG_2345.jpg) | ground | layout, materials, levels | Pintor Picasso: service road, utility sheds and bins **Looks at:** the service road north-west from the hotel's low block: slatted gate, meter box, substation and green-door building on the left, the hotel wing's plinth and ramp on the right. **Note:** Reviewed 26 Nov 2026: left, from near to far, a dark slatted gate, a white meter box, the maroon substation doors under a brown cap, the white building with a green door and the long wall; right, the hotel wing with a stone plinth, railings, a ramp and recycling bins under plane trees. The pin (±5.5 m) reads about 4 m south-east of the camera. _Used by: picasso_service_road.json:picasso-utility-front, picasso_service_road.json:picasso-boundary-wall, picasso_service_road.json:picasso-stone-plinth, picasso_service_frontage.json:picasso-hotel-lower-wing, picasso_service_frontage.json:picasso-substation, picasso_service_frontage.json:picasso-meter-box, picasso_service_frontage.json:picasso-slatted-gate, picasso_service_frontage.json:picasso-service-gate, ground_plan_picasso.json:picasso-service-pavement._ |
@@ -412,4 +412,4 @@ The camera stood in or near this area. Check what the picture actually shows bef
 
 | Reference | Viewpoint | Use for | What it shows |
 | --- | --- | --- | --- |
-| [IMG_3134.jpg](../../public/photos-ref/IMG_3134.jpg) | not reviewed | not reviewed | IMG_3134 _Used by: lane_walls.json:juan-gris-east-hedge, lane_walls.json:juan-gris-east-screen._ |
+| [IMG_3134.jpg](../../public/photos-ref/IMG_3134.jpg) | not reviewed | not reviewed | IMG_3134 _Used by: lane_walls.json:juan-gris-east-hedge, lane_walls.json:juan-gris-east-screen, plain_fronts.json:juan-gris-corner-house-north._ |

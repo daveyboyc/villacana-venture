@@ -207,7 +207,7 @@
       "id": "jorge-planter-gaps-vs-aerial",
       "area": "seaward-lanes",
       "kind": "placement",
-      "description": "On the north side of Calle Jorge the Esri and Google aerials show a white patio wall square to the lane at about 111.1 m, from the house corner of 6364401UF1366S_part2 to the planters, and the first brick entrance about 2 m west of it. The model's planter entrances (data/jorge_lane.json boundary gaps 112.4-113.5 and 114.7-115.8 m, with their number niches) were placed from photo pins (±2-5 m), and the garden end placed the same way proved 4 m too far east. Built as they are, a wall at 111.1 m would stand between the first entrance and the patio IMG_2230 shows it leading into, so that wall is left out (independent review, docs/reviews/lane-walls/). Needs the planter entrances re-placed against the aerial or a square-on photo (photo request jorge-east-square-on); walls at 117.5 and 124.5 m should be re-checked against them then.",
+      "description": "On the north side of Calle Jorge the Esri and Google aerials show a white patio wall square to the lane at about 111.1 m, from the house corner of 6364401UF1366S_part2 to the planters, and the first brick entrance about 2 m west of it. The model's planter entrances (data/jorge_lane.json boundary gaps 112.4-113.5 and 114.7-115.8 m, with their number niches) were placed from photo pins (\u00b12-5 m), and the garden end placed the same way proved 4 m too far east. Built as they are, a wall at 111.1 m would stand between the first entrance and the patio IMG_2230 shows it leading into, so that wall is left out (independent review, docs/reviews/lane-walls/). Needs the planter entrances re-placed against the aerial or a square-on photo (photo request jorge-east-square-on); walls at 117.5 and 124.5 m should be re-checked against them then.",
       "sources": [
         "IMG_2230.jpg"
       ],
@@ -250,7 +250,7 @@
       "id": "cervantes-kerb-walls-height",
       "area": "cervantes",
       "kind": "height",
-      "description": "The lane-edge 'patio walls' of data/cervantes_patio_walls.json are 0.65 m high on both sides from the Dalí exit to east of Elena. In the November photos (IMG_2264, IMG_2467, IMG_2468, IMG_2274) the bed edges on the north side are low rounded kerbs of about 0.15-0.2 m with the planting standing over them, and on the south side the houses and garden walls come down to the lane. 17 November 2026: cervantes-patio-north-1 lowered to 0.15 m with the new at-grade bed behind it (independent review); the other four (south-1, south-2, south-3, north-east) are still 0.65 m. 17 November 2026 (Dave): south-2 split at the Elena lawns' west wall; the stretch along the near Elena lawn is now the 0.15 m kerb IMG_2262, IMG_2286 and IMG_2328 show, carried to the lawn corner at the foot drain; the stretch west of the wall (cervantes-patio-south-2-west) stays 0.65 m. src/cervantes-walls.ts drew every one of these walls 0.21 m above its recorded height (it stood them on the stored 0.27 m road height instead of the lane surface at 0.06 m); fixed, so north-1 now shows its 0.15 m and the 0.65 m walls 0.65 m. Still open: south-1, south-2-west, south-3 and north-east at 0.65 m. Later the same day: east of the house corner, south-2-west is replaced by the photographed 2.2 m patio wall with a door; west of it, in front of the house face, it stays 0.65 m (open).",
+      "description": "The lane-edge 'patio walls' of data/cervantes_patio_walls.json are 0.65 m high on both sides from the Dal\u00ed exit to east of Elena. In the November photos (IMG_2264, IMG_2467, IMG_2468, IMG_2274) the bed edges on the north side are low rounded kerbs of about 0.15-0.2 m with the planting standing over them, and on the south side the houses and garden walls come down to the lane. 17 November 2026: cervantes-patio-north-1 lowered to 0.15 m with the new at-grade bed behind it (independent review); the other four (south-1, south-2, south-3, north-east) are still 0.65 m. 17 November 2026 (Dave): south-2 split at the Elena lawns' west wall; the stretch along the near Elena lawn is now the 0.15 m kerb IMG_2262, IMG_2286 and IMG_2328 show, carried to the lawn corner at the foot drain; the stretch west of the wall (cervantes-patio-south-2-west) stays 0.65 m. src/cervantes-walls.ts drew every one of these walls 0.21 m above its recorded height (it stood them on the stored 0.27 m road height instead of the lane surface at 0.06 m); fixed, so north-1 now shows its 0.15 m and the 0.65 m walls 0.65 m. Still open: south-1, south-2-west, south-3 and north-east at 0.65 m. Later the same day: east of the house corner, south-2-west is replaced by the photographed 2.2 m patio wall with a door; west of it, in front of the house face, it stays 0.65 m (open).",
       "sources": [
         "IMG_2262.jpg",
         "IMG_2264.jpg",
@@ -508,7 +508,7 @@
       "requests": [
         "picasso-car-park-wall-inner-face"
       ],
-      "description": "A plain white rendered wall about 2.5-3 m high, with no openings, separates the car park from the Calle Pintor Picasso service road along its whole length (IMG_3125 and IMG_3129 look along it from the road side; IMG_3124 shows its south end at the white utility building). On the aerial it is a straight bright line with a shadow from about (-91.4, -67.8) to (-35.7, 23.9), about 107 m, read to ±0.5-1 m. The model has no wall there: Inspect shows the car park and the road as one continuous grey surface, and the blueprint's middle kerb (build_skeleton.py KERBS) is about 5° off the wall's line, 4 m east of it at the north end and 3 m west of it at z=0.",
+      "description": "A plain white rendered wall about 2.5-3 m high, with no openings, separates the car park from the Calle Pintor Picasso service road along its whole length (IMG_3125 and IMG_3129 look along it from the road side; IMG_3124 shows its south end at the white utility building). On the aerial it is a straight bright line with a shadow from about (-91.4, -67.8) to (-35.7, 23.9), about 107 m, read to \u00b10.5-1 m. The model has no wall there: Inspect shows the car park and the road as one continuous grey surface, and the blueprint's middle kerb (build_skeleton.py KERBS) is about 5\u00b0 off the wall's line, 4 m east of it at the north end and 3 m west of it at z=0.",
       "sources": [
         "IMG_3124.jpg",
         "IMG_3125.jpg",
@@ -548,7 +548,7 @@
       "requests": [
         "picasso-car-park-centre-row"
       ],
-      "description": "The central nose-to-nose row of bays (with palms between) runs parallel to the long wall on the aerial, about 9.5 m west of it, from about z -56 to the round island. The model's central row (build_skeleton.py PARKING_ROWS) is about 6° off that line: it matches near z=-15 but is about 4.3 m east of the aerial row at its north end (z -55.9: model x -90.7, aerial about -95.0) and about 3.4 m west of it at its south end (z 9.7). The west row of angled bays is a separate finding (picasso-car-park-west-row-angle). The aerial row midline is read from car positions to ±1.5 m. Palm crowns are not used, because tall palms lean and are displaced on the imagery.",
+      "description": "The central nose-to-nose row of bays (with palms between) runs parallel to the long wall on the aerial, about 9.5 m west of it, from about z -56 to the round island. The model's central row (build_skeleton.py PARKING_ROWS) is about 6\u00b0 off that line: it matches near z=-15 but is about 4.3 m east of the aerial row at its north end (z -55.9: model x -90.7, aerial about -95.0) and about 3.4 m west of it at its south end (z 9.7). The west row of angled bays is a separate finding (picasso-car-park-west-row-angle). The aerial row midline is read from car positions to \u00b11.5 m. Palm crowns are not used, because tall palms lean and are displaced on the imagery.",
       "sources": [
         "IMG_3100.jpg",
         "map:ground"
@@ -556,7 +556,7 @@
       "features": [
         "parking:Picasso car park"
       ],
-      "note": "24 Nov 2026: central row moved onto the aerial midline, parallel to the wall, as an estimate (±1.5 m). Stays open until measured."
+      "note": "24 Nov 2026: central row moved onto the aerial midline, parallel to the wall, as an estimate (\u00b11.5 m). Stays open until measured."
     },
     {
       "id": "picasso-car-park-island-and-palms",
@@ -686,7 +686,7 @@
       "features": [
         "parking:Picasso car park",
         "picasso_car_park.json:picasso-car-park-north-barrier",
-    "picasso_car_park.json:picasso-car-park-exit-barrier"
+        "picasso_car_park.json:picasso-car-park-exit-barrier"
       ],
       "note": "25 Nov 2026: found when placing the barrier (docs/reviews/picasso-car-park-barrier). Needs the north-entrance layout (aisles either side of the planted island, the separator, the asphalt apron to Calle Loira and Calle Bolivia) traced from a solved camera or the requested view (picasso-car-park-north-entrance) before it is built. 25 Nov (later): the asphalt round both lanes, the gatehouse island (terracotta apron, lawn bed, white kerbs), the gatehouse and the narrow planter are now built from the registered Google top-down view (data/ground_plan_picasso.json, picasso_car_park.json gatehouse). Still missing: the brick path, lawn strip and CALLE DE PICASSO plinth west of the entry lane, the ramp between white walls, the island's trees and palms, the planter's bougainvillea and notice pillar, and the STOP, ACCESO PLAYA and no-entry signs. 25 Nov (detail pass, with Street View 06-08): the brick path and lawn strip west of the entry lane, the CALLE DE PICASSO plinth, the lantern, the gatehouse's wing walls and windows, the STOP, beach, no-entry and dead-end signs, the community board, the notice pillar and the island and planter planting are built (data/picasso_entrance_details.json). Still missing: the ramp between white walls with the CALLE JUAN GRIS plaque (IMG_3131), and the octagon pattern of the path tiles."
     },
@@ -709,7 +709,8 @@
         "lane_walls.json:juan-gris-east-screen",
         "lane_walls.json:juan-gris-east-hedge",
         "street:picasso-access"
-      ]
+      ],
+      "note": "1 Dec 2026: reversed order after restoring clipped Catastro corner wing 6265501UF1366N_part4. juan-gris-east-hedge now sits at the east end under part4\u2019s north window meeting picasso-patio-n0a\u2019s corner border wall (IMG_3131, IMG_3134), and juan-gris-east-screen + juan-gris-pergola-east moved west of part4 (IMG_3135, IMG_3136). Kept open until measured through a solved camera."
     },
     {
       "id": "picasso-west-path-open-levels",

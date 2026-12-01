@@ -28,7 +28,7 @@ export function addJuanGrisPergolas(scene: THREE.Scene, ground: (x: number, z: n
   group.name = "juan-gris-pergolas";
   group.userData.noDrape = true;
   for (const { id, ring: [a, b, c, d], beams } of juanGrisPergolas) {
-    const base = (ground(...a) + ground(...b)) / 2;
+    const base = (ground(...a) + ground(...b)) / 2 + 0.25;
     const y = base + underside;
     const support = 0.13;
     // The photographed beams meet the plastered boundary wall and a house-side bearer.

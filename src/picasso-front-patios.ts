@@ -39,6 +39,7 @@ interface PatioSpec {
   oBack: number;
   recess?: [number, number, number];
   gate?: [number, number];
+  openEntry?: boolean;
   apronDepth?: number;
   bench: boolean;
   furniture: string;
@@ -137,7 +138,7 @@ export function picassoFrontPatioRings(): Vec2[][] {
   for (const p of patios) {
     for (const seg of patioWallSegments(p)) rings.push(wallRing(seg));
     const bench = benchInfo(p);
-    if (bench) rings.push(rectRing(bench.s0, bench.s1, p.oFront - 0.39, p.oFront + 0.15));
+    if (bench) rings.push(rectRing(bench.s0, bench.s1, p.oFront - 0.55, p.oFront));
   }
   return rings;
 }
@@ -173,19 +174,19 @@ export function picassoFrontPatiosPlan(): PicassoPatioPlan {
         const [gs0, gs1] = p.gate;
         walks.push({
           id: `${p.id}-walk`,
-          ring: rectRing(gs0 - 0.05, gs1 + 0.05, p.oBack + p.apronDepth - 0.1, p.oFront + 0.25),
+          ring: rectRing(gs0 - 0.05, gs1 + 0.05, p.oBack + p.apronDepth - 0.1, p.oFront + 0.06),
         });
       }
     } else if (p.kind === "front-border" && p.gate) {
       const [gs0, gs1] = p.gate;
-      walks.push({ id: `${p.id}-walk`, ring: rectRing(gs0, gs1, p.oBack, p.oFront + 0.25) });
+      walks.push({ id: `${p.id}-walk`, ring: rectRing(gs0, gs1, p.oBack, p.oFront + 0.06) });
     }
     for (const seg of patioWallSegments(p)) {
       walls.push({ id: `${p.id}-wall`, ring: wallRing(seg) });
     }
     const bench = benchInfo(p);
     if (bench) {
-      walls.push({ id: `${p.id}-bench`, ring: rectRing(bench.s0, bench.s1, p.oFront - 0.39, p.oFront + 0.15) });
+      walls.push({ id: `${p.id}-bench`, ring: rectRing(bench.s0, bench.s1, p.oFront - 0.55, p.oFront) });
     }
   }
   return { lawns, aprons, walks, walls };
@@ -311,7 +312,7 @@ export function addPicassoFrontPatios(scene: THREE.Scene): void {
       if (p.gate) {
         const [gs0, gs1] = p.gate;
         const oApronFront = p.oBack + p.apronDepth;
-        const walkRing = rectRing(gs0 - 0.06, gs1 + 0.06, oApronFront - 0.05, p.oFront + 0.25);
+        const walkRing = rectRing(gs0 - 0.06, gs1 + 0.06, oApronFront - 0.05, p.oFront + 0.06);
         group.add(flatPoly(walkRing, y + 0.016, 1, terra, `${p.id}-walk`));
         // Central grass strip in the entry walk (IMG_3196.jpg) when walk is long enough
         if (p.oFront - oApronFront > 1.3) {
@@ -320,12 +321,12 @@ export function addPicassoFrontPatios(scene: THREE.Scene): void {
           group.add(flatPoly(stripRing, y + 0.02, 1.2, turf, `${p.id}-walk-strip`));
         }
         // Pebble threshold band flush with Calle de Picasso's west edge (o = -0.90)
-        const pebRing = rectRing(gs0 - 0.08, gs1 + 0.08, p.oFront + 0.15, p.oFront + 0.25);
+        const pebRing = rectRing(gs0 - 0.08, gs1 + 0.08, p.oFront - 0.04, p.oFront + 0.06);
         group.add(flatPoly(pebRing, y + 0.018, 0.8, pebble, `${p.id}-threshold`));
       }
     } else if (p.kind === "front-border" && p.gate) {
       const [gs0, gs1] = p.gate;
-      group.add(flatPoly(rectRing(gs0, gs1, p.oBack, p.oFront + 0.25), y + 0.016, 1, terra, `${p.id}-walk`));
+      group.add(flatPoly(rectRing(gs0, gs1, p.oBack, p.oFront + 0.06), y + 0.016, 1, terra, `${p.id}-walk`));
     }
 
     // 3. Low rounded-top white enclosing & party walls
@@ -375,10 +376,10 @@ export function addPicassoFrontPatios(scene: THREE.Scene): void {
       // Curved-crest white bench-pier beside the gate (replaces that front-wall span, IMG_3196.jpg)
       const bench = benchInfo(p);
       if (bench) {
-        const oBackWall = p.oFront - 0.28; // [-1.54, -1.32]
+        const oBackWall = p.oFront - 0.44;
         const [bx, bz] = at(bench.centreS, oBackWall);
-        // Seat block facing east toward the path (front edge at oFront + 0.15 = -1.00, clear of path at -0.90)
-        const [seatX, seatZ] = at(bench.centreS, p.oFront - 0.02);
+        // Seat block facing east toward the path (front edge flush with oFront = -0.96, clear of path at -0.90)
+        const [seatX, seatZ] = at(bench.centreS, p.oFront - 0.17);
         const seatH = 0.42 + data.wall.below;
         addBox(seatX, y - data.wall.below + seatH / 2, seatZ, 1.04, seatH, 0.34, yawAlong, white, `${p.id}-bench-seat`);
         // Back wall with gentle arched crest
@@ -435,7 +436,7 @@ export function addPicassoFrontPatioDetails(into: THREE.Object3D): void {
     const seedBase = 7100 + idx * 137;
 
     // 1. Dark timber picket gate in each gate opening (IMG_3196.jpg)
-    if (p.gate) {
+    if (p.gate && !p.openEntry) {
       const [gs0, gs1] = p.gate;
       const gw = Math.max(0.7, gs1 - gs0 - 0.1);
       const gm = (gs0 + gs1) / 2;
@@ -502,8 +503,8 @@ export function addPicassoFrontPatioDetails(into: THREE.Object3D): void {
       const pw = data.wall.pierWidth;
       const southLonger = p.s1 - gs1 >= gs0 - p.s0;
       if (bench) {
-        // Flush on the east face of bench-back (o = oFront - 0.28 + 0.11 = oFront - 0.17)
-        const [bx, bz] = at(bench.centreS, p.oFront - 0.16);
+        // Flush on the east face of bench-back (o = oFront - 0.44 + 0.11 = oFront - 0.33)
+        const [bx, bz] = at(bench.centreS, p.oFront - 0.32);
         const tile = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.36, 0.02), azulejoMat);
         tile.position.set(bx, y + 0.72, bz);
         tile.rotation.y = yawAlong;
@@ -598,8 +599,15 @@ export function addPicassoFrontPatioDetails(into: THREE.Object3D): void {
     const gardenMidO = (p.oFront - 0.8 + (p.oBack + (p.apronDepth ?? 0))) / 2;
 
     if (p.accent === "tree") {
-      const [tx0, tz0] = at(p.s0 + 2.8, -5.2);
-      const tree = roundClippedTree({ trunk: 1.85, crown: 2.35, crownHeight: 2.1, seed: seedBase + 31 });
+      const shallow = p.kind === "front-border";
+      const oTree = shallow ? (p.oFront + p.oBack) / 2 : Math.max(p.oBack + 1.2, Math.min(p.oFront - 1.1, -5.2));
+      const sTree = shallow ? p.s0 + 1.8 : p.s0 + 2.8;
+      const [tx0, tz0] = at(sTree, oTree);
+      const tree = roundClippedTree(
+        shallow
+          ? { trunk: 1.25, crown: 1.35, crownHeight: 1.45, seed: seedBase + 31 }
+          : { trunk: 1.85, crown: 2.35, crownHeight: 2.1, seed: seedBase + 31 },
+      );
       tree.position.set(tx0, y, tz0);
       addMesh(tree, `${p.id}-tree`);
     } else if (p.accent === "fan-palm") {
