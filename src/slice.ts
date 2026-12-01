@@ -503,7 +503,11 @@ async function boot(): Promise<void> {
     start.x=top[0]; start.z=top[1];
     document.querySelector("#title")!.textContent = "Calle Cervantes · Elena ramp";
   }
-  if(new URLSearchParams(location.search).get("view")==="coastal-gate"){spawn[0]=coastalAccess.points[0][0];spawn[1]=coastalAccess.points[0][1];start.x=gate.at[0];start.z=gate.at[1];}
+  if(new URLSearchParams(location.search).get("view")==="coastal-gate"){
+    spawn[0]=coastalAccess.points[0][0];spawn[1]=coastalAccess.points[0][1];start.x=gate.at[0];start.z=gate.at[1];
+    // The link opens in Inspect, so frame the gate there as the Dalí link does.
+    inspectAt??={x:gate.at[0],z:gate.at[1],distance:14,pitch:0.6};
+  }
   // A link can start the walk anywhere: ?at=x,z stands the player there and &look=x,z faces them
   // that way. Both are in the master map's turned frame (sea downward), in metres.
   const spot = (name: string): Vec2 | undefined => {
@@ -892,7 +896,8 @@ async function boot(): Promise<void> {
     const currentRoute=document.querySelector<HTMLElement>("#current-route")!;
     const nearbyNames=routes.map(r=>({name:r.name,d:Math.min(...r.points.slice(1).map((b,i)=>closestOnSegment(player.x,player.z,...r.points[i],...b).d)),width:r.width})).filter(r=>r.d<r.width/2+.7).sort((a,b)=>a.d-b.d);
     const routeNames=[...new Set(nearbyNames.map(r=>r.name))].slice(0,2);currentRoute.hidden=overview||!routeNames.length;currentRoute.textContent=routeNames.join(" · ");
-    gateButton.hidden=overview||Math.hypot(player.x-gate.at[0],player.z-gate.at[1])>6;
+    // Walking: offered beside the gate. Inspect: offered while the view is centred on it.
+    gateButton.hidden=overview?Math.hypot(overviewCentre.x-gate.at[0],overviewCentre.z-gate.at[1])>12:Math.hypot(player.x-gate.at[0],player.z-gate.at[1])>6;
     if(!overview && !references.active() && (!shotgun||shotgun.playing())) player.update(dt, input, world, camYaw);
     scorecard.update(overview?overviewCentre.x:player.x,overview?overviewCentre.z:player.z);
     stroll.sample(performance.now(), overview, player.x, player.z, overviewCentre.x, overviewCentre.z);

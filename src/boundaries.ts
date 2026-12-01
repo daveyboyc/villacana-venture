@@ -1,6 +1,7 @@
 import streetDressing from "../data/dali_street.json";
 import {outsideLanePaving} from "./middle-pool-lane-frontages";
-import {outsideEvaLane} from "./eva-lane";
+import {evaLaneGroundOffset,outsideEvaLane} from "./eva-lane";
+import {cornerFootpathGroundOffset} from "./eva-west-frontages";
 import {seawardRoadTexture} from "./seaward-paving";
 import {daliBayStripeParts} from "./dali-threshold";
 import {elenaPavingFor,elenaPavingTexture,applyElenaPavingUv} from "./elena-lane-paving";
@@ -36,6 +37,12 @@ export function roadHeight(road: BoundaryReference["roads"][number], x: number, 
 }
 
 export function referenceGroundHeight(reference: BoundaryReference, x: number, z: number): number {
+  // The photographed Eva lane replaces the reference Eva ribbon; where it is built lifted, the ground follows it.
+  const eva = evaLaneGroundOffset(x, z);
+  if (eva) return 0.06 + eva;
+  // The curved Eva–Dalí corner footpath (#342) is built at its own datum; the ground follows its tiles.
+  const corner = cornerFootpathGroundOffset(x, z);
+  if (corner) return 0.06 + corner;
   for (const road of reference.roads) {
     if (!road.heights) continue;
     const hit = roadHeight(road, x, z);
