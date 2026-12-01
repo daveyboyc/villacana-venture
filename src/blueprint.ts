@@ -692,6 +692,13 @@ async function boot(): Promise<void> {
       }),
       `${tc.name} · OSM tennis pitch · ${lisaShopNeOutlinesData.trust}`,
     );
+    lisaNe.append(
+      el("path", {
+        d: path(tc.innerRing as Vec2[]),
+        fill: tc.innerColor,
+        "fill-opacity": 0.96,
+      }),
+    );
     for (const seg of tc.lines) {
       lisaNe.append(
         el("path", {

@@ -235,10 +235,12 @@ export function addLisaShopNeOutlines(scene: THREE.Scene): void {
     group.add(drapedSurface(ribbon(walk.points as Vec2[], walk.width), WALK_LIFT, walkMat, walk.id));
   }
 
-  // 5. Red tennis court behind Lisa Shop with crisp white court lines and post-to-post fence.
+  // 5. Two-tone tennis court behind Lisa Shop (sage-green outer surround + terracotta-red inner playing court).
   const tc = data.tennisCourt;
   const courtMat = new THREE.MeshStandardMaterial({ color: tc.color, roughness: 0.92 });
   group.add(drapedSurface(tc.ring as Vec2[], COURT_LIFT, courtMat, tc.id));
+  const innerCourtMat = new THREE.MeshStandardMaterial({ color: tc.innerColor, roughness: 0.92 });
+  group.add(drapedSurface(tc.innerRing as Vec2[], COURT_LIFT + 0.0025, innerCourtMat, `${tc.id}-inner`));
   for (let i = 0; i < tc.lines.length; i++) {
     group.add(
       drapedSurface(ribbon(tc.lines[i] as Vec2[], 0.09), COURT_LINE_LIFT, courtLineMat, `${tc.id}-line-${i + 1}`),
@@ -283,7 +285,8 @@ export function addLisaShopNeOutlines(scene: THREE.Scene): void {
   }
 
   // 8. Structural building outline masses sharing one level datum per building group (preserving interior holes).
-  const buildings = data.buildings as BuildingSpec[];
+  // Lisa's Shop / Reception (6268806UF1366N) is rendered in full architectural detail by src/lisa-shop-details.ts.
+  const buildings = (data.buildings as BuildingSpec[]).filter((b) => !b.id.startsWith("lisa-shop-"));
   const groupCentroids = new Map<string, { sx: number; sz: number; count: number }>();
   for (const b of buildings) {
     const c = centroid(b.ring as Vec2[]);

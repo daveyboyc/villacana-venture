@@ -529,7 +529,7 @@
   "tennisCourt": {
     "id": "macd-tennis-court",
     "name": "Macdonald Villacana tennis court",
-    "color": "#b45c49",
+    "color": "#6f8a64",
     "fenceHeight": 2.5,
     "ring": [
       [
@@ -649,6 +649,35 @@
           -97.66,
           -107.56
         ]
+      ]
+    ],
+    "innerColor": "#b76652",
+    "innerRing": [
+      [
+        -115.68,
+        -112.39
+      ],
+      [
+        -91.99,
+        -125.34
+      ],
+      [
+        -85.76,
+        -113.93
+      ],
+      [
+        -109.45,
+        -100.98
+      ]
+    ],
+    "netPosts": [
+      [
+        -103.79,
+        -118.78
+      ],
+      [
+        -97.66,
+        -107.55
       ]
     ]
   },
@@ -4133,8 +4162,8 @@
       "name": "Lisa Shop / Macdonald Reception (6268806UF1366N_part2)",
       "parcelId": "6268806UF1366N_part2",
       "datumGroup": "lisa-shop",
-      "floors": 1,
-      "height": 3.2,
+      "floors": 2,
+      "height": 6.0,
       "roofColor": "#c57752",
       "ring": [
         [
