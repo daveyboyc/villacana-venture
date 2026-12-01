@@ -6,7 +6,7 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 614,
+  "features": 615,
   "photosCitedByModel": 293,
   "modelFeaturesWithPhotoCitations": 333
  },
@@ -3717,6 +3717,13 @@
    "name": "Lisa Shop, Macdonald Villacana Resort & Calle Fragata north-east outlines",
    "kind": "reference feature",
    "source": "Inferred Stage-2 layout outlines from Spanish Catastro building/pool footprints (including interior courtyards), OpenStreetMap road/tennis-court/garden geometry, registered Esri aerial (south of z = -98.4) and Apple Maps 3D overview from north. Elevations follow data/terrain.json (PNOA-LiDAR 2020-21 MDT, clamped north of z = -160). Building heights (3.0 m per Catastro floor), tennis fence, walkways and east/north cutoff boundaries (Albayalde east column and northern end of Macdonald Block 3) are schematic layout outlines pending ground-level photos; no solved camera covers this area.",
+   "evidence": []
+  },
+  {
+   "id": "lisa_shop_details.json:lisa-shop-details",
+   "name": "Lisa's Shop / Macdonald Villacana Reception & immediate surroundings",
+   "kind": "reference feature",
+   "source": "inferred",
    "evidence": []
   },
   {

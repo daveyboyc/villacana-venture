@@ -86,6 +86,7 @@ import { addGregorioRestaurant, gregorioRestaurantRings } from "./gregorio-resta
 import { addGregorioSurroundings, gregorioSurroundingsRings } from "./gregorio-surroundings";
 import { addLoiraNorthOutlines, loiraNorthOutlinesRings } from "./loira-north-outlines";
 import { addLisaShopNeOutlines, lisaShopNeOutlinesRings } from "./lisa-shop-ne-outlines";
+import { addLisaShopDetails, addLisaShopStructure } from "./lisa-shop-details";
 import { addLaneWalls, laneWallRings } from "./lane-walls";
 import { addCervantesLaneEdges, addCervantesLaneEdgePlanting, cervantesLaneEdgeRings } from "./cervantes-lane-edges";
 import { addCervantesEastStructure, cervantesEastStructureRings } from "./cervantes-east-structure";
@@ -387,6 +388,8 @@ async function boot(): Promise<void> {
   addGregorioSurroundings(scene);
   addLoiraNorthOutlines(scene);
   addLisaShopNeOutlines(scene);
+  addLisaShopStructure(scene);
+  if(!layoutOnly)detailSteps.push({build:(into)=>addLisaShopDetails(into)}); // Lisa's Shop facade windows, signage, awning, street lamps, parked cars, pool loungers & planting (data/lisa_shop_details.json)
   addJuanGrisPergolas(scene, liveGroundY);
   addLaneWalls(scene); // garden and patio walls along Calle Elena, Calle Jorge and Calle Cervantes (data/lane_walls.json)
   addCervantesLaneEdges(scene); // Cervantes beds and hedge planters along the lane (data/cervantes_lane_edges.json)
