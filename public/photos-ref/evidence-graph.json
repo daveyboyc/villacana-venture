@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 624,
-  "photosCitedByModel": 295,
-  "modelFeaturesWithPhotoCitations": 339
+  "features": 638,
+  "photosCitedByModel": 298,
+  "modelFeaturesWithPhotoCitations": 353
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -3704,6 +3704,140 @@
    ]
   },
   {
+   "id": "lane_walls.json:juan-gris-east-low-wall",
+   "name": "Juan Gris · East hedged garden wall",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3135.jpg",
+    "IMG_3136.jpg"
+   ]
+  },
+  {
+   "id": "lane_walls.json:juan-gris-spur-west-wall",
+   "name": "Juan Gris · Garden wall west of brick spur",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3141.jpg",
+    "IMG_3138.jpg"
+   ]
+  },
+  {
+   "id": "lane_walls.json:juan-gris-alberto-west-wall",
+   "name": "Juan Gris · Tall patio wall west of Calle Alberto",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3143.jpg",
+    "IMG_3146.jpg",
+    "IMG_3147.jpg"
+   ]
+  },
+  {
+   "id": "lane_walls.json:juan-gris-alberto-corner-bed",
+   "name": "Juan Gris · Calle Alberto corner planting border",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3143.jpg",
+    "IMG_3146.jpg"
+   ]
+  },
+  {
+   "id": "lane_walls.json:juan-gris-mid-west-wall",
+   "name": "Juan Gris · Middle-west patio wall",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3147.jpg",
+    "IMG_3148.jpg"
+   ]
+  },
+  {
+   "id": "lane_walls.json:juan-gris-mid-west-bed",
+   "name": "Juan Gris · Middle-west planting border",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3148.jpg",
+    "IMG_3149.jpg"
+   ]
+  },
+  {
+   "id": "lane_walls.json:juan-gris-grille-patio-wall",
+   "name": "Juan Gris · Verge grille patio wall",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3149.jpg",
+    "IMG_3152.jpg"
+   ]
+  },
+  {
+   "id": "lane_walls.json:juan-gris-west-patio-wall",
+   "name": "Juan Gris · West patio wall",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3153.jpg",
+    "IMG_3154.jpg",
+    "IMG_3155.jpg"
+   ]
+  },
+  {
+   "id": "lane_walls.json:juan-gris-dali-patio-wall",
+   "name": "Juan Gris · Far-west patio wall to Calle Pintor Dalí",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3153.jpg",
+    "IMG_3154.jpg",
+    "IMG_3155.jpg"
+   ]
+  },
+  {
+   "id": "lane_walls.json:juan-gris-dali-bed",
+   "name": "Juan Gris · Far-west planting border to Calle Pintor Dalí",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3153.jpg",
+    "IMG_3155.jpg"
+   ]
+  },
+  {
+   "id": "lane_walls.json:juan-gris-middle-west-bed",
+   "name": "Juan Gris · Middle pergola planting border",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3146.jpg",
+    "IMG_3147.jpg"
+   ]
+  },
+  {
+   "id": "lane_walls.json:juan-gris-grille-east-bed",
+   "name": "Juan Gris · Verge grille east planting border",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3149.jpg",
+    "IMG_3151.jpg",
+    "IMG_3152.jpg"
+   ]
+  },
+  {
+   "id": "lane_walls.json:juan-gris-west-pergola-bed",
+   "name": "Juan Gris · West pergola planting border",
+   "kind": "reference feature",
+   "source": "photo/aerial interpretation; about 1 m",
+   "evidence": [
+    "IMG_3153.jpg",
+    "IMG_3155.jpg"
+   ]
+  },
+  {
    "id": "loira_boundary.json:loira-resort-wall",
    "name": "Calle Loira resort boundary wall",
    "kind": "reference feature",
@@ -5274,7 +5408,7 @@
    "id": "ground_plan_north_lanes.json:juan-gris-paving",
    "name": "Calle de Juan Gris terracotta footpath",
    "kind": "reference feature",
-   "source": "The Esri aerial shows a pale band to Pintor Dalí. Its continuation as Juan Gris paving is inferred from the adjoining photographed lane. IMG_3136, IMG_3146 and IMG_3152 show four square courses with pale grout and grey edge mortar. Raised by 0.215 m (+0.27 m total) so it meets Calle de Picasso, Calle Alberto and the brick entrance path level without a step.",
+   "source": "The Esri aerial shows a pale band to Pintor Dalí. Its continuation as Juan Gris paving is inferred from the adjoining photographed lane and extended 0.9 m west to meet Calle Pintor Dalí flush. IMG_3136, IMG_3146 and IMG_3152 show four square courses with pale grout and grey edge mortar. Raised by 0.215 m (+0.27 m total) so it meets Calle de Picasso, Calle Alberto, Calle Pintor Dalí and the brick entrance path level without a step.",
    "evidence": [
     "IMG_3133.jpg",
     "IMG_3136.jpg",
@@ -5673,6 +5807,16 @@
    "source": "IMG_3131 looks across the CALLE DE PICASSO plinth at the east face of corner wing 6265501UF1366N_part4: plain white plaster wall with a recessed window and brown doorway on the left behind the low hedged wall, with no projecting tiled porch roofs.",
    "evidence": [
     "IMG_3131.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:juan-gris-part1-north",
+   "name": "juan gris part1 north",
+   "kind": "reference feature",
+   "source": "IMG_3141 and IMG_3142 look west down Calle de Juan Gris past the north wall of restored Catastro wing 6265501UF1366N_part1: plain white plastered wall with a single recessed window under a shallow arched drip-moulding, and no projecting brown tiled porch roofs or balconies.",
+   "evidence": [
+    "IMG_3141.jpg",
+    "IMG_3142.jpg"
    ]
   },
   {
@@ -29552,6 +29696,12 @@
   },
   {
    "from": "photo:IMG_3135.jpg",
+   "to": "lane_walls.json:juan-gris-east-low-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3135.jpg",
    "to": "loira_boundary.json:loira-resort-wall",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -29584,6 +29734,12 @@
   {
    "from": "photo:IMG_3136.jpg",
    "to": "lane_walls.json:juan-gris-east-screen",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3136.jpg",
+   "to": "lane_walls.json:juan-gris-east-low-wall",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -29654,6 +29810,12 @@
    "angleOffset": 27.3
   },
   {
+   "from": "photo:IMG_3138.jpg",
+   "to": "lane_walls.json:juan-gris-spur-west-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3139.jpg",
    "to": "street:loira",
    "relation": "camera-nearby",
@@ -29708,6 +29870,12 @@
   },
   {
    "from": "photo:IMG_3141.jpg",
+   "to": "lane_walls.json:juan-gris-spur-west-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3141.jpg",
    "to": "loira_boundary.json:loira-resort-wall",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -29715,6 +29883,12 @@
   {
    "from": "photo:IMG_3141.jpg",
    "to": "ground_plan_north_lanes.json:juan-gris-paving",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3141.jpg",
+   "to": "plain_fronts.json:juan-gris-part1-north",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -29741,6 +29915,12 @@
   {
    "from": "photo:IMG_3142.jpg",
    "to": "loira_boundary.json:loira-resort-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3142.jpg",
+   "to": "plain_fronts.json:juan-gris-part1-north",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -29776,6 +29956,18 @@
    "relation": "possibly-in-view",
    "distance": 32.7,
    "angleOffset": 9.5
+  },
+  {
+   "from": "photo:IMG_3143.jpg",
+   "to": "lane_walls.json:juan-gris-alberto-west-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3143.jpg",
+   "to": "lane_walls.json:juan-gris-alberto-corner-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_3144.jpg",
@@ -29871,6 +30063,24 @@
   },
   {
    "from": "photo:IMG_3146.jpg",
+   "to": "lane_walls.json:juan-gris-alberto-west-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3146.jpg",
+   "to": "lane_walls.json:juan-gris-alberto-corner-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3146.jpg",
+   "to": "lane_walls.json:juan-gris-middle-west-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3146.jpg",
    "to": "juan_gris_pergolas.json:juan-gris-pergola-middle",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -29902,6 +30112,24 @@
   },
   {
    "from": "photo:IMG_3147.jpg",
+   "to": "lane_walls.json:juan-gris-alberto-west-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3147.jpg",
+   "to": "lane_walls.json:juan-gris-mid-west-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3147.jpg",
+   "to": "lane_walls.json:juan-gris-middle-west-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3147.jpg",
    "to": "juan_gris_pergolas.json:juan-gris-pergola-middle",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -29927,6 +30155,18 @@
    "angleOffset": 31.1
   },
   {
+   "from": "photo:IMG_3148.jpg",
+   "to": "lane_walls.json:juan-gris-mid-west-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3148.jpg",
+   "to": "lane_walls.json:juan-gris-mid-west-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3149.jpg",
    "to": "street:loira",
    "relation": "camera-nearby",
@@ -29945,6 +30185,24 @@
    "relation": "possibly-in-view",
    "distance": 40.2,
    "angleOffset": 34.7
+  },
+  {
+   "from": "photo:IMG_3149.jpg",
+   "to": "lane_walls.json:juan-gris-mid-west-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3149.jpg",
+   "to": "lane_walls.json:juan-gris-grille-patio-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3149.jpg",
+   "to": "lane_walls.json:juan-gris-grille-east-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_3149.jpg",
@@ -29973,6 +30231,12 @@
   {
    "from": "photo:IMG_3150.jpg",
    "to": "ground_plan_north_lanes.json:loira-window-verge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3151.jpg",
+   "to": "lane_walls.json:juan-gris-grille-east-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -30016,6 +30280,18 @@
   },
   {
    "from": "photo:IMG_3152.jpg",
+   "to": "lane_walls.json:juan-gris-grille-patio-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3152.jpg",
+   "to": "lane_walls.json:juan-gris-grille-east-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3152.jpg",
    "to": "juan_gris_pergolas.json:juan-gris-pergola-grille",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -30049,6 +30325,30 @@
   {
    "from": "photo:IMG_3153.jpg",
    "to": "lane_walls.json:juan-gris-west-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3153.jpg",
+   "to": "lane_walls.json:juan-gris-west-patio-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3153.jpg",
+   "to": "lane_walls.json:juan-gris-dali-patio-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3153.jpg",
+   "to": "lane_walls.json:juan-gris-dali-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3153.jpg",
+   "to": "lane_walls.json:juan-gris-west-pergola-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -30092,6 +30392,18 @@
   },
   {
    "from": "photo:IMG_3154.jpg",
+   "to": "lane_walls.json:juan-gris-west-patio-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3154.jpg",
+   "to": "lane_walls.json:juan-gris-dali-patio-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3154.jpg",
    "to": "loira_boundary.json:loira-resort-wall",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -30113,6 +30425,30 @@
   {
    "from": "photo:IMG_3155.jpg",
    "to": "lane_walls.json:juan-gris-west-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3155.jpg",
+   "to": "lane_walls.json:juan-gris-west-patio-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3155.jpg",
+   "to": "lane_walls.json:juan-gris-dali-patio-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3155.jpg",
+   "to": "lane_walls.json:juan-gris-dali-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3155.jpg",
+   "to": "lane_walls.json:juan-gris-west-pergola-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },

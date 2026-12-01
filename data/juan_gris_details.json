@@ -1,0 +1,840 @@
+{
+  "id": "juan-gris-details",
+  "name": "Calle de Juan Gris \u00b7 wall planters, climbers, carriage lanterns, pergola drapes, south planting borders, street sign, inspection covers and Loira verge trees",
+  "about": "Show-details fittings and planting along the entire 135 m length of Calle de Juan Gris from the Picasso corner west to Calle Pintor Dal\u00ed (drawn by src/juan-gris-details.ts). Positions follow the Loira boundary wall segments (data/loira_boundary.json) and the Juan Gris photo sequence (IMG_3132-3155); far-western stretch beyond IMG_3155 (segs 1-2) is inferred from the background of IMG_3153-3155 and Esri World Imagery zoom 19.",
+  "area": "north-lanes",
+  "evidence": [
+    "IMG_3132.jpg",
+    "IMG_3133.jpg",
+    "IMG_3135.jpg",
+    "IMG_3136.jpg",
+    "IMG_3140.jpg",
+    "IMG_3141.jpg",
+    "IMG_3142.jpg",
+    "IMG_3143.jpg",
+    "IMG_3144.jpg",
+    "IMG_3146.jpg",
+    "IMG_3147.jpg",
+    "IMG_3148.jpg",
+    "IMG_3149.jpg",
+    "IMG_3150.jpg",
+    "IMG_3151.jpg",
+    "IMG_3152.jpg",
+    "IMG_3153.jpg",
+    "IMG_3154.jpg",
+    "IMG_3155.jpg"
+  ],
+  "trust": "Estimated along the traced wall and lane from unsolved ground photos IMG_3132-3155; segments 1-2 near Calle Pintor Dal\u00ed are inferred from photo backgrounds and Esri aerial.",
+  "wallPlanters": [
+    {
+      "id": "jg-planter-seg9-east",
+      "at": [
+        -125.94,
+        -58.6
+      ],
+      "face": [
+        0.498,
+        0.867
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.25,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3135.jpg"
+      ],
+      "climberSide": "west"
+    },
+    {
+      "id": "jg-planter-seg9-west",
+      "at": [
+        -134.22,
+        -53.84
+      ],
+      "face": [
+        0.498,
+        0.867
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.45,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3135.jpg",
+        "IMG_3136.jpg"
+      ]
+    },
+    {
+      "id": "jg-planter-seg8-east",
+      "at": [
+        -141.02,
+        -49.86
+      ],
+      "face": [
+        0.514,
+        0.857
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.35,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3141.jpg"
+      ]
+    },
+    {
+      "id": "jg-planter-seg8-window",
+      "at": [
+        -144.62,
+        -47.69
+      ],
+      "face": [
+        0.514,
+        0.857
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.45,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3141.jpg",
+        "IMG_3142.jpg"
+      ],
+      "climberSide": "west"
+    },
+    {
+      "id": "jg-planter-seg8-west",
+      "at": [
+        -150.8,
+        -43.99
+      ],
+      "face": [
+        0.514,
+        0.857
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.55,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3142.jpg"
+      ]
+    },
+    {
+      "id": "jg-planter-seg7-east",
+      "at": [
+        -158.8,
+        -38.39
+      ],
+      "face": [
+        0.591,
+        0.806
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.5,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3146.jpg",
+        "IMG_3147.jpg"
+      ]
+    },
+    {
+      "id": "jg-planter-seg6-east",
+      "at": [
+        -170.7,
+        -30.09
+      ],
+      "face": [
+        0.504,
+        0.864
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.45,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3147.jpg",
+        "IMG_3148.jpg"
+      ]
+    },
+    {
+      "id": "jg-planter-seg6-west",
+      "at": [
+        -177.61,
+        -26.06
+      ],
+      "face": [
+        0.504,
+        0.864
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.4,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3148.jpg",
+        "IMG_3149.jpg"
+      ]
+    },
+    {
+      "id": "jg-planter-seg5-window",
+      "at": [
+        -181.27,
+        -23.89
+      ],
+      "face": [
+        0.524,
+        0.852
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.55,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3149.jpg",
+        "IMG_3151.jpg"
+      ],
+      "climberSide": "west"
+    },
+    {
+      "id": "jg-planter-seg5-west",
+      "at": [
+        -188.76,
+        -19.27
+      ],
+      "face": [
+        0.524,
+        0.852
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.6,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3152.jpg"
+      ]
+    },
+    {
+      "id": "jg-planter-seg4-west",
+      "at": [
+        -196.91,
+        -15.26
+      ],
+      "face": [
+        0.345,
+        0.939
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.75,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3154.jpg",
+        "IMG_3155.jpg"
+      ]
+    },
+    {
+      "id": "jg-planter-seg3-mid",
+      "at": [
+        -204.35,
+        -11.96
+      ],
+      "face": [
+        0.433,
+        0.901
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.55,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ]
+    },
+    {
+      "id": "jg-planter-seg2-mid",
+      "at": [
+        -211.47,
+        -8.24
+      ],
+      "face": [
+        0.478,
+        0.878
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.45,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ]
+    },
+    {
+      "id": "jg-planter-seg1-mid",
+      "at": [
+        -220.94,
+        -3.08
+      ],
+      "face": [
+        0.479,
+        0.878
+      ],
+      "width": 0.86,
+      "height": 0.34,
+      "depth": 0.32,
+      "climberHeight": 1.4,
+      "flowerColour": "#d92b7a",
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ]
+    }
+  ],
+  "lanterns": [
+    {
+      "id": "jg-lantern-seg9",
+      "at": [
+        -129.09,
+        -56.96
+      ],
+      "face": [
+        0.498,
+        0.867
+      ],
+      "evidence": [
+        "IMG_3133.jpg"
+      ]
+    },
+    {
+      "id": "jg-lantern-seg8",
+      "at": [
+        -148.3,
+        -45.66
+      ],
+      "face": [
+        0.514,
+        0.857
+      ],
+      "evidence": [
+        "IMG_3142.jpg"
+      ]
+    },
+    {
+      "id": "jg-lantern-seg6",
+      "at": [
+        -174.06,
+        -28.31
+      ],
+      "face": [
+        0.504,
+        0.864
+      ],
+      "evidence": [
+        "IMG_3147.jpg"
+      ]
+    },
+    {
+      "id": "jg-lantern-seg3",
+      "at": [
+        -202.61,
+        -12.95
+      ],
+      "face": [
+        0.433,
+        0.901
+      ],
+      "evidence": [
+        "IMG_3154.jpg"
+      ]
+    },
+    {
+      "id": "jg-lantern-seg1",
+      "at": [
+        -223.55,
+        -1.82
+      ],
+      "face": [
+        0.479,
+        0.878
+      ],
+      "evidence": [
+        "IMG_3154.jpg"
+      ]
+    }
+  ],
+  "pergolaDrapes": [
+    {
+      "id": "jg-drape-middle",
+      "from": [
+        -167.11,
+        -31.63
+      ],
+      "to": [
+        -163.92,
+        -33.97
+      ],
+      "flowers": "#d92b7a",
+      "evidence": [
+        "IMG_3146.jpg",
+        "IMG_3147.jpg"
+      ]
+    },
+    {
+      "id": "jg-drape-grille",
+      "from": [
+        -184.56,
+        -21.23
+      ],
+      "to": [
+        -182.44,
+        -22.54
+      ],
+      "flowers": "#d92b7a",
+      "evidence": [
+        "IMG_3149.jpg",
+        "IMG_3152.jpg"
+      ]
+    },
+    {
+      "id": "jg-drape-west",
+      "from": [
+        -199.97,
+        -13.46
+      ],
+      "to": [
+        -196.86,
+        -14.71
+      ],
+      "flowers": "#d92b7a",
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3154.jpg",
+        "IMG_3155.jpg"
+      ]
+    }
+  ],
+  "pergolaCctv": {
+    "id": "jg-middle-pergola-cctv",
+    "at": [
+      -163.29,
+      -34.16
+    ],
+    "face": [
+      0.806,
+      -0.591
+    ],
+    "y": 2.2,
+    "evidence": [
+      "IMG_3146.jpg"
+    ],
+    "basis": "White dome CCTV camera and small junction box mounted on the east face of the first dark timber beam of juan-gris-pergola-middle (IMG_3146)."
+  },
+  "albertoPlaque": {
+    "id": "jg-alberto-plaque",
+    "at": [
+      -157.0,
+      -36.04
+    ],
+    "face": [
+      0.8524,
+      -0.5229
+    ],
+    "width": 1.38,
+    "height": 0.26,
+    "y": 1.32,
+    "text": "CALLE DE ALBERTO",
+    "evidence": [
+      "IMG_3143.jpg",
+      "IMG_3144.jpg"
+    ],
+    "basis": "Black-and-white tile street sign CALLE DE ALBERTO mounted on the east-facing white garden return wall running south along the west edge of Calle Alberto (IMG_3143, IMG_3144)."
+  },
+  "southPlantings": [
+    {
+      "id": "jg-east-hedge-1",
+      "kind": "clipped-hedge",
+      "from": [
+        -136.19,
+        -51.06
+      ],
+      "to": [
+        -134.28,
+        -52.15
+      ],
+      "base": 0.56,
+      "height": 0.72,
+      "depth": 0.44,
+      "seed": 3135,
+      "evidence": [
+        "IMG_3135.jpg",
+        "IMG_3136.jpg"
+      ]
+    },
+    {
+      "id": "jg-east-hedge-2",
+      "kind": "clipped-hedge",
+      "from": [
+        -134.02,
+        -52.3
+      ],
+      "to": [
+        -132.2,
+        -53.35
+      ],
+      "base": 0.56,
+      "height": 0.78,
+      "depth": 0.44,
+      "seed": 3136,
+      "evidence": [
+        "IMG_3135.jpg",
+        "IMG_3136.jpg"
+      ]
+    },
+    {
+      "id": "jg-alberto-corner-shrubs",
+      "kind": "oleander-bed",
+      "from": [
+        -159.7,
+        -35.82
+      ],
+      "to": [
+        -157.93,
+        -37.12
+      ],
+      "base": 0.24,
+      "height": 0.72,
+      "depth": 0.42,
+      "seed": 3143,
+      "evidence": [
+        "IMG_3143.jpg",
+        "IMG_3144.jpg"
+      ]
+    },
+    {
+      "id": "jg-alberto-return-shrubs",
+      "kind": "oleander-bed",
+      "from": [
+        -157.41,
+        -36.96
+      ],
+      "to": [
+        -155.5,
+        -33.85
+      ],
+      "base": 0.24,
+      "height": 0.72,
+      "depth": 0.42,
+      "seed": 3144,
+      "evidence": [
+        "IMG_3143.jpg",
+        "IMG_3144.jpg"
+      ]
+    },
+    {
+      "id": "jg-middle-bed-shrubs",
+      "kind": "flowering-bed",
+      "from": [
+        -166.35,
+        -30.94
+      ],
+      "to": [
+        -159.9,
+        -35.67
+      ],
+      "base": 0.24,
+      "height": 0.85,
+      "depth": 0.42,
+      "seed": 3146,
+      "evidence": [
+        "IMG_3146.jpg",
+        "IMG_3147.jpg"
+      ]
+    },
+    {
+      "id": "jg-mid-west-shrubs",
+      "kind": "flowering-bed",
+      "from": [
+        -178.56,
+        -23.73
+      ],
+      "to": [
+        -172.69,
+        -27.16
+      ],
+      "base": 0.24,
+      "height": 0.82,
+      "depth": 0.42,
+      "seed": 3148,
+      "evidence": [
+        "IMG_3148.jpg",
+        "IMG_3149.jpg"
+      ]
+    },
+    {
+      "id": "jg-grille-bed-oleander",
+      "kind": "oleander-bed",
+      "from": [
+        -189.75,
+        -16.87
+      ],
+      "to": [
+        -185.66,
+        -19.38
+      ],
+      "base": 0.24,
+      "height": 1.05,
+      "depth": 0.42,
+      "seed": 3152,
+      "evidence": [
+        "IMG_3149.jpg",
+        "IMG_3152.jpg"
+      ]
+    },
+    {
+      "id": "jg-grille-east-oleander",
+      "kind": "oleander-bed",
+      "from": [
+        -183.57,
+        -20.66
+      ],
+      "to": [
+        -179.78,
+        -23.0
+      ],
+      "base": 0.24,
+      "height": 0.92,
+      "depth": 0.42,
+      "seed": 3151,
+      "evidence": [
+        "IMG_3149.jpg",
+        "IMG_3152.jpg"
+      ]
+    },
+    {
+      "id": "jg-west-bed-succulents",
+      "kind": "succulent-bed",
+      "from": [
+        -196.05,
+        -13.94
+      ],
+      "to": [
+        -193.14,
+        -15.01
+      ],
+      "base": 0.28,
+      "height": 0.56,
+      "depth": 0.42,
+      "seed": 3153,
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3154.jpg",
+        "IMG_3155.jpg"
+      ]
+    },
+    {
+      "id": "jg-west-pergola-shrubs",
+      "kind": "oleander-bed",
+      "from": [
+        -205.76,
+        -9.58
+      ],
+      "to": [
+        -198.91,
+        -12.87
+      ],
+      "base": 0.26,
+      "height": 0.82,
+      "depth": 0.42,
+      "seed": 3155,
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ]
+    },
+    {
+      "id": "jg-dali-bed-east",
+      "kind": "clipped-hedge",
+      "from": [
+        -214.87,
+        -4.65
+      ],
+      "to": [
+        -206.57,
+        -9.16
+      ],
+      "base": 0.26,
+      "height": 0.72,
+      "depth": 0.42,
+      "seed": 3156,
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ]
+    },
+    {
+      "id": "jg-dali-bed-west",
+      "kind": "clipped-hedge",
+      "from": [
+        -224.15,
+        0.42
+      ],
+      "to": [
+        -215.48,
+        -4.31
+      ],
+      "base": 0.26,
+      "height": 0.7,
+      "depth": 0.42,
+      "seed": 3157,
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ]
+    }
+  ],
+  "manholes": [
+    {
+      "id": "jg-cover-mouth",
+      "at": [
+        -117.14,
+        -63.06
+      ],
+      "size": 0.44,
+      "evidence": [
+        "IMG_3132.jpg",
+        "IMG_3133.jpg"
+      ]
+    },
+    {
+      "id": "jg-cover-spur",
+      "at": [
+        -138.87,
+        -50.55
+      ],
+      "size": 0.32,
+      "evidence": [
+        "IMG_3140.jpg"
+      ]
+    },
+    {
+      "id": "jg-cover-mid",
+      "at": [
+        -164.58,
+        -33.42
+      ],
+      "size": 0.28,
+      "evidence": [
+        "IMG_3147.jpg"
+      ]
+    },
+    {
+      "id": "jg-cover-grille",
+      "at": [
+        -183.47,
+        -21.74
+      ],
+      "size": 0.26,
+      "evidence": [
+        "IMG_3152.jpg"
+      ]
+    },
+    {
+      "id": "jg-cover-west",
+      "at": [
+        -194.06,
+        -15.76
+      ],
+      "size": 0.36,
+      "evidence": [
+        "IMG_3155.jpg"
+      ]
+    },
+    {
+      "id": "jg-cover-dali",
+      "at": [
+        -222.0,
+        -1.9
+      ],
+      "size": 0.34,
+      "evidence": [
+        "IMG_3155.jpg"
+      ]
+    }
+  ],
+  "loiraVergeTrees": [
+    {
+      "id": "loira-verge-tree-grille",
+      "at": [
+        -182.05,
+        -24.97
+      ],
+      "trunk": 2.4,
+      "crown": 2.4,
+      "crownHeight": 2.2,
+      "seed": 3150,
+      "evidence": [
+        "IMG_3150.jpg",
+        "IMG_3151.jpg"
+      ]
+    },
+    {
+      "id": "loira-verge-tree-west-1",
+      "at": [
+        -212.76,
+        -10.6
+      ],
+      "trunk": 2.3,
+      "crown": 2.5,
+      "crownHeight": 2.3,
+      "seed": 3158,
+      "evidence": [
+        "IMG_3150.jpg"
+      ]
+    },
+    {
+      "id": "loira-verge-tree-west-2",
+      "at": [
+        -222.22,
+        -5.44
+      ],
+      "trunk": 2.5,
+      "crown": 2.6,
+      "crownHeight": 2.4,
+      "seed": 3159,
+      "evidence": [
+        "IMG_3150.jpg"
+      ]
+    },
+    {
+      "id": "loira-verge-tree-west-3",
+      "at": [
+        -226.4,
+        -3.9
+      ],
+      "trunk": 2.2,
+      "crown": 2.3,
+      "crownHeight": 2.1,
+      "seed": 3160,
+      "evidence": [
+        "IMG_3150.jpg"
+      ]
+    }
+  ]
+}
