@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 615,
-  "photosCitedByModel": 293,
-  "modelFeaturesWithPhotoCitations": 334
+  "features": 616,
+  "photosCitedByModel": 294,
+  "modelFeaturesWithPhotoCitations": 335
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -6367,6 +6367,7 @@
     "cervantes_lane_edges.json:cervantes-east-south-planter",
     "cervantes_east_structure.json:cervantes-east-north-seat-pillar",
     "cervantes_east_structure.json:cervantes-east-north-brick-steps",
+    "cervantes_east_structure.json:cervantes-east-octagon-paving",
     "cervantes_east_details.json:cervantes-east-details"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
@@ -6415,7 +6416,8 @@
     "cervantes_lane_edges.json:cervantes-east-north-shrub-bed",
     "cervantes_lane_edges.json:cervantes-east-north-brick-planter",
     "cervantes_lane_edges.json:cervantes-east-north-thuja-planter",
-    "cervantes_lane_edges.json:cervantes-east-south-planter"
+    "cervantes_lane_edges.json:cervantes-east-south-planter",
+    "cervantes_east_structure.json:cervantes-east-octagon-paving"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -6495,7 +6497,9 @@
      "angleOffset": 27.2
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "cervantes_east_structure.json:cervantes-east-octagon-paving"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -99.5,
@@ -6625,6 +6629,7 @@
    "citedBy": [
     "lane_walls.json:cervantes-south-garden-wall-alberto",
     "cervantes_lane_edges.json:cervantes-alberto-corner-bed",
+    "cervantes_east_structure.json:cervantes-east-octagon-paving",
     "steps:cervantes-alberto-steps"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
@@ -25779,6 +25784,7 @@
    "citedBy": [
     "cervantes_lane_edges.json:cervantes-east-north-thuja-planter",
     "cervantes_east_structure.json:cervantes-east-junction-lawn",
+    "cervantes_east_structure.json:cervantes-east-octagon-paving",
     "cervantes_east_details.json:cervantes-east-details",
     "plain_fronts.json:cervantes-east-north-lawns-south-fronts",
     "plain_fronts.json:cervantes-east-north-part7-east-front",
@@ -25913,6 +25919,7 @@
    "citedBy": [
     "cervantes_east_structure.json:cervantes-east-north-seat-pillar",
     "cervantes_east_structure.json:cervantes-east-north-brick-steps",
+    "cervantes_east_structure.json:cervantes-east-octagon-paving",
     "cervantes_east_details.json:cervantes-east-details"
    ],
    "geometryReview": "No recorded photo-to-model comparison",

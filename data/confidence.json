@@ -1007,6 +1007,10 @@
       "level": "estimated",
       "why": "White sculpted bench/seat pillar with stepped curved crest, azulejo tile panel and recessed meter hatch in IMG_2442 and IMG_3203; station and dimensions estimated."
     },
+    "cervantes_east_structure.json:cervantes-east-octagon-paving": {
+      "level": "estimated",
+      "why": "Octagonal terracotta with square insets from the Alberto crossing to the Picasso end in IMG_2448, IMG_2445, IMG_2442, IMG_3202 and IMG_3203; the start at the crossing is good to about 1 m, and tile size and joint phase are estimated from the photos."
+    },
     "cervantes_east_structure.json:cervantes-east-north-brick-steps": {
       "level": "estimated",
       "why": "Three white risers with brick-on-edge treads beside the seat pillar in IMG_2442 and IMG_3203; station and dimensions estimated."
