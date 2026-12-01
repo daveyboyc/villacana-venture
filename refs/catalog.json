@@ -27203,5 +27203,94 @@
   "sourceRevision": null,
   "note": "Probably the middle pool; not confirmed. A wall sign may read CALLE DE ISABEL. Found on the web, never publish.",
   "citedBy": []
+ },
+ {
+  "id": "ref:google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg",
+  "kind": "map-screenshot",
+  "path": "reference/google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg",
+  "title": "Street View from Calle Bolivia: Lisa's Shop corner recess and east stepped wing",
+  "shows": [
+   "north-lanes"
+  ],
+  "areasBasis": "reviewed",
+  "viewpoint": "ground",
+  "useFor": [
+   "facades",
+   "layout",
+   "signage",
+   "materials",
+   "planting"
+  ],
+  "sourceRevision": null,
+  "note": "Google Street View, image capture Oct 2024 at 113 C Bolivia (Imagery © Google), phone screenshot sent by Dave on 1 Dec 2026. Shows Lisa's Shop occupying only the recessed SE corner bay of 6268806UF1366N_part4: dark-wood double door behind a black wrought-iron security gate under a short white awning lettered 'Lisa's Shop', raised terracotta-and-white-diamond landing with two white-riser steps and left ramp, dark-green tubular steel kerb guardrail, terracotta tiled sidewalk with stone kerb, upper arched French door with black Juliet balcony, arched Coca-Cola barred side window and round projecting Coca-Cola sign on the projecting left corner, and the stepped white east wing with a small arched window and curved white-walled lawn bed.",
+  "citedBy": [
+   "lisa_shop_details.json:lisa-shop-details"
+  ]
+ },
+ {
+  "id": "ref:google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg",
+  "kind": "map-screenshot",
+  "path": "reference/google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg",
+  "title": "Street View from Calle Bolivia: Lisa's Shop blue fruit-heart window and entrance steps",
+  "shows": [
+   "north-lanes"
+  ],
+  "areasBasis": "reviewed",
+  "viewpoint": "ground",
+  "useFor": [
+   "facades",
+   "signage",
+   "materials",
+   "layout"
+  ],
+  "sourceRevision": null,
+  "note": "Google Street View, image capture Oct 2024 at 113 C Bolivia (Imagery © Google), phone screenshot sent by Dave on 1 Dec 2026. Close view of the recessed Lisa's Shop corner: blue barred shop window on the east-facing return wall of part4 painted 'Lisa's Shop' over a colourful fruit-and-vegetable heart, projecting round red Coca-Cola sign on the corner, short white 'Lisa's Shop' awning over the dark barred shop entrance, terracotta landing with white diamond insets, two white-riser steps, left ramp, low white right planter box, and dark-green two-rail kerb guardrail.",
+  "citedBy": [
+   "lisa_shop_details.json:lisa-shop-details"
+  ]
+ },
+ {
+  "id": "ref:google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg",
+  "kind": "map-screenshot",
+  "path": "reference/google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg",
+  "title": "Street View from Calle Bolivia: middle residential frontage and raised white-kerbed lawn",
+  "shows": [
+   "north-lanes"
+  ],
+  "areasBasis": "reviewed",
+  "viewpoint": "ground",
+  "useFor": [
+   "facades",
+   "layout",
+   "planting",
+   "materials"
+  ],
+  "sourceRevision": null,
+  "note": "Google Street View, image capture Oct 2024 at 113 C Bolivia (Imagery © Google), phone screenshot sent by Dave on 1 Dec 2026. Shows the middle Calle Bolivia frontage of 6268806UF1366N_part4 between the residential entrance and Lisa's Shop: smooth curved white plaster retaining wall holding a raised green lawn with a short stainless-steel bollard light, terracotta square-tiled sidewalk with grey stone kerb, bougainvillea and lavender shrubs, ground-level white AC compressor unit, and upper arched French doors with black iron Juliet balconies.",
+  "citedBy": [
+   "lisa_shop_details.json:lisa-shop-details"
+  ]
+ },
+ {
+  "id": "ref:google-maps/12-street-view-bolivia-west-wall-2024-10.jpg",
+  "kind": "map-screenshot",
+  "path": "reference/google-maps/12-street-view-bolivia-west-wall-2024-10.jpg",
+  "title": "Street View from Calle Bolivia: blank west wall, bougainvillea and central residential doorway",
+  "shows": [
+   "north-lanes"
+  ],
+  "areasBasis": "reviewed",
+  "viewpoint": "ground",
+  "useFor": [
+   "facades",
+   "layout",
+   "planting",
+   "materials"
+  ],
+  "sourceRevision": null,
+  "note": "Google Street View, image capture Oct 2024 at C Bolivia (Imagery © Google), phone screenshot sent by Dave on 1 Dec 2026. Shows the west bay (6268806UF1366N_part2) as a blank windowless white plaster wall covered at its base in climbing bougainvillea and flowering shrubs behind the raised white-kerbed lawn with a steel bollard, a tall date palm at the Calle de la Luz corner, and the central terracotta diamond-inset walkway leading to tan glazed double residential doors under a small black wall lantern and arched upper Juliet balcony.",
+  "citedBy": [
+   "lisa_shop_details.json:lisa-shop-details"
+  ]
  }
 ]

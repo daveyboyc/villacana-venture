@@ -11,8 +11,8 @@ Canonical inspector: `/?view=map&network=1`. Source content tags, citations and 
 - sourceObservations: 59
 - sourcePixelTraces: 57
 - sourcePixelLocators: 32
-- sources: 683
-- uninspectedSources: 613
+- sources: 687
+- uninspectedSources: 617
 - routes: 25
 - segments: 179
 - tracedSides: 0
@@ -32,7 +32,7 @@ Canonical inspector: `/?view=map&network=1`. Source content tags, citations and 
 | Calle Miguel de Cervantes | 89 / 61 | 1 | 1 | partial |
 | Calle Pintor Dalí | 68 / 68 | 3 | 0 | uninspected |
 | Pintor Picasso and the car park | 36 / 36 | 2 | 0 | uninspected |
-| Loira, Bolivia, Alberto and Isabel | 42 / 42 | 4 | 6 | uninspected |
+| Loira, Bolivia, Alberto and Isabel | 46 / 46 | 4 | 6 | uninspected |
 | Calle Eva | 61 / 61 | 2 | 0 | uninspected |
 | Patricia, Silvia, Jorge, Teodoro Rojo and Guillermo | 162 / 162 | 6 | 2 | uninspected |
 | Barraka and the beach | 88 / 88 | 1 | 0 | uninspected |

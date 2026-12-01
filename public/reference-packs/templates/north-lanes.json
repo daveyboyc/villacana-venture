@@ -226,6 +226,26 @@
       "id": "ref:google-maps/08-street-view-bolivia-exit-lane-2024-10.jpg",
       "private": true,
       "path": "reference/google-maps/08-street-view-bolivia-exit-lane-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/12-street-view-bolivia-west-wall-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/12-street-view-bolivia-west-wall-2024-10.jpg"
     }
   ],
   "features": [],

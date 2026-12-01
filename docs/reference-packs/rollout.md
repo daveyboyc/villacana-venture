@@ -14,7 +14,7 @@ Generated from the current reference catalogue. Six pilot source sheets do not c
 | 3 | North pool | 32 | 22 / 10 | 0 | not-started |
 | 3 | The paseo | 104 | 100 / 4 | 0 | not-started |
 | 4 | Calle Eva | 61 | 61 / 0 | 0 | not-started |
-| 4 | Loira, Bolivia, Alberto and Isabel | 42 | 36 / 6 | 0 | not-started |
+| 4 | Loira, Bolivia, Alberto and Isabel | 46 | 36 / 10 | 0 | not-started |
 | 4 | Pintor Picasso and the car park | 36 | 28 / 8 | 0 | not-started |
 | 4 | South pool | 28 | 23 / 5 | 0 | not-started |
 | 4 | The whole resort | 34 | 29 / 5 | 0 | not-started |

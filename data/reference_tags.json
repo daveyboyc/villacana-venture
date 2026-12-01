@@ -8875,180 +8875,182 @@
   ],
   "subject": "porch floor off Calle de Miguel"
  },
-  "IMG_3133.jpg": {
-    "title": "Juan Gris street plaque and inside face of the Loira boundary",
-    "shows": [
-      "north-lanes"
-    ],
-    "viewpoint": "ground",
-    "useFor": [
-      "layout",
-      "materials",
-      "signage"
-    ],
-    "looksAt": [
-      -125,
-      -59
-    ],
-    "subject": "White boundary wall and terracotta path",
-    "note": "Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved."
-  },
-  "IMG_3141.jpg": {
-    "title": "Juan Gris: terracotta lane alongside the white outer wall",
-    "shows": [
-      "north-lanes"
-    ],
-    "viewpoint": "ground",
-    "useFor": [
-      "layout",
-      "materials"
-    ],
-    "looksAt": [
-      -153,
-      -42
-    ],
-    "subject": "Terracotta paving between the white wall and houses",
-    "note": "Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved."
-  },
-  "IMG_3150.jpg": {
-    "title": "Juan Gris barred arch looking over the Loira verge and asphalt",
-    "shows": [
-      "north-lanes"
-    ],
-    "viewpoint": "ground",
-    "useFor": [
-      "layout",
-      "materials"
-    ],
-    "looksAt": [
-      -181.4,
-      -24.1
-    ],
-    "subject": "Barred opening, sill and grass outside",
-    "note": "Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved."
-  },
-  "IMG_3151.jpg": {
-    "title": "Alternate close view through the Juan Gris grille",
-    "shows": [
-      "north-lanes"
-    ],
-    "viewpoint": "ground",
-    "useFor": [
-      "layout",
-      "materials"
-    ],
-    "looksAt": [
-      -181.4,
-      -24.1
-    ],
-    "subject": "Barred opening and opposite frontage",
-    "note": "Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved."
-  },
-  "IMG_3153.jpg": {
-    "title": "Western Juan Gris path with arched grille and raised sill",
-    "shows": [
-      "north-lanes"
-    ],
-    "viewpoint": "ground",
-    "useFor": [
-      "layout",
-      "materials"
-    ],
-    "looksAt": [
-      -200,
-      -11
-    ],
-    "subject": "Terracotta paving, wall and grille along Juan Gris",
-    "note": "Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved."
-  },
-  "IMG_3135.jpg": {
-    "title": "Juan Gris east wall opening, cropped reveal and tiled sill",
-    "shows": [
-      "north-lanes"
-    ],
-    "viewpoint": "ground",
-    "useFor": [
-      "layout",
-      "materials"
-    ],
-    "looksAt": [
-      -126.08,
-      -58.85
-    ],
-    "subject": "Juan Gris east wall opening, cropped reveal and tiled sill",
-    "note": "Subject station is estimated along the traced wall using the unsolved camera and its view down the lane."
-  },
-  "IMG_3142.jpg": {
-    "title": "Juan Gris middle wall opening beside raised planter",
-    "shows": [
-      "north-lanes"
-    ],
-    "viewpoint": "ground",
-    "useFor": [
-      "layout",
-      "materials"
-    ],
-    "looksAt": [
-      -144.77,
-      -47.94
-    ],
-    "subject": "Juan Gris middle wall opening beside raised planter",
-    "note": "Subject station is estimated along the traced wall using the unsolved camera and its view down the lane."
-  },
-  "IMG_3149.jpg": {
-    "title": "Juan Gris wall opening over the Loira grass verge",
-    "shows": [
-      "north-lanes"
-    ],
-    "viewpoint": "ground",
-    "useFor": [
-      "layout",
-      "materials"
-    ],
-    "looksAt": [
-      -181.42,
-      -24.13
-    ],
-    "subject": "Juan Gris wall opening over the Loira grass verge",
-    "note": "Subject station is estimated along the traced wall using the unsolved camera and its view down the lane."
-  },
-  "IMG_3154.jpg": {
-    "title": "Juan Gris west barred opening and low tiled threshold",
-    "shows": [
-      "north-lanes"
-    ],
-    "viewpoint": "ground",
-    "useFor": [
-      "layout",
-      "materials"
-    ],
-    "looksAt": [
-      -195.36,
-      -16.13
-    ],
-    "subject": "Juan Gris west barred opening and low tiled threshold",
-    "note": "Subject station is estimated along the traced wall using the unsolved camera and its view down the lane."
-  },
-  "IMG_3155.jpg": {
-    "title": "Alternate Juan Gris west opening view",
-    "shows": [
-      "north-lanes"
-    ],
-    "viewpoint": "ground",
-    "useFor": [
-      "layout",
-      "materials"
-    ],
-    "looksAt": [
-      -195.36,
-      -16.13
-    ],
-    "subject": "Alternate Juan Gris west opening view",
-    "note": "Subject station is estimated along the traced wall using the unsolved camera and its view down the lane."
-  },
+ "IMG_3133.jpg": {
+  "title": "Juan Gris street plaque and inside face of the Loira boundary",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "layout",
+   "materials",
+   "signage"
+  ],
+  "looksAt": [
+   -125,
+   -59
+  ],
+  "subject": "White boundary wall and terracotta path",
+  "note": "Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved."
+ },
+ "IMG_3141.jpg": {
+  "title": "Juan Gris: terracotta lane alongside the white outer wall",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "layout",
+   "materials"
+  ],
+  "looksAt": [
+   -153,
+   -42
+  ],
+  "subject": "Terracotta paving between the white wall and houses",
+  "note": "Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved."
+ },
+ "IMG_3150.jpg": {
+  "title": "Juan Gris barred arch looking over the Loira verge and asphalt",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "layout",
+   "materials"
+  ],
+  "looksAt": [
+   -181.4,
+   -24.1
+  ],
+  "subject": "Barred opening, sill and grass outside",
+  "note": "Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved."
+ },
+ "IMG_3151.jpg": {
+  "title": "Alternate close view through the Juan Gris grille",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "layout",
+   "materials"
+  ],
+  "looksAt": [
+   -181.4,
+   -24.1
+  ],
+  "subject": "Barred opening and opposite frontage",
+  "note": "Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved."
+ },
+ "IMG_3153.jpg": {
+  "title": "Western Juan Gris path with arched grille and raised sill",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "layout",
+   "materials"
+  ],
+  "looksAt": [
+   -200,
+   -11
+  ],
+  "subject": "Terracotta paving, wall and grille along Juan Gris",
+  "note": "Subject position is approximate. The phone pin locates the camera on Juan Gris; this camera is unsolved."
+ },
+ "IMG_3135.jpg": {
+  "title": "Juan Gris east wall opening, cropped reveal and tiled sill",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "layout",
+   "materials"
+  ],
+  "looksAt": [
+   -126.08,
+   -58.85
+  ],
+  "subject": "Juan Gris east wall opening, cropped reveal and tiled sill",
+  "note": "Subject station is estimated along the traced wall using the unsolved camera and its view down the lane."
+ },
+ "IMG_3142.jpg": {
+  "title": "Juan Gris middle wall opening beside raised planter",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "layout",
+   "materials"
+  ],
+  "looksAt": [
+   -144.77,
+   -47.94
+  ],
+  "subject": "Juan Gris middle wall opening beside raised planter",
+  "note": "Subject station is estimated along the traced wall using the unsolved camera and its view down the lane."
+ },
+ "IMG_3149.jpg": {
+  "title": "Juan Gris wall opening over the Loira grass verge",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "layout",
+   "materials"
+  ],
+  "looksAt": [
+   -181.42,
+   -24.13
+  ],
+  "subject": "Juan Gris wall opening over the Loira grass verge",
+  "note": "Subject station is estimated along the traced wall using the unsolved camera and its view down the lane."
+ },
+ "IMG_3154.jpg": {
+  "title": "Juan Gris west barred opening and low tiled threshold",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "layout",
+   "materials"
+  ],
+  "looksAt": [
+   -195.36,
+   -16.13
+  ],
+  "subject": "Juan Gris west barred opening and low tiled threshold",
+  "note": "Subject station is estimated along the traced wall using the unsolved camera and its view down the lane."
+ },
+ "IMG_3155.jpg": {
+  "title": "Alternate Juan Gris west opening view",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "layout",
+   "materials"
+  ],
+  "looksAt": [
+   -195.36,
+   -16.13
+  ],
+  "subject": "Alternate Juan Gris west opening view",
+  "note": "Subject station is estimated along the traced wall using the unsolved camera and its view down the lane."
+ },
  "IMG_3097.jpg": {
   "title": "Car park south end: accessible bays and the tiled step up to the office walk",
-  "shows": ["picasso"],
+  "shows": [
+   "picasso"
+  ],
   "viewpoint": "ground",
   "useFor": [
    "layout",
@@ -9065,7 +9067,9 @@
  },
  "IMG_3098.jpg": {
   "title": "Car park south end: accessible bays, tiled step and hedged palm beds",
-  "shows": ["picasso"],
+  "shows": [
+   "picasso"
+  ],
   "viewpoint": "ground",
   "useFor": [
    "layout",
@@ -9082,7 +9086,9 @@
  },
  "IMG_3099.jpg": {
   "title": "Bin store front: RUBBISH COLLECTION / DEPOSITO BASURA, hotel block behind",
-  "shows": ["picasso"],
+  "shows": [
+   "picasso"
+  ],
   "viewpoint": "ground",
   "useFor": [
    "layout",
@@ -9552,5 +9558,66 @@
   ],
   "subject": "the forecourt between the pool building and the hotel's low block",
   "note": "Reviewed 26 Nov 2026: the tower's base and white walls on the left with a blue lorry and building materials; on the right two big grey containers in front of the hotel's low block (white, flat overhanging slab roof, louvre, pipe railing) and a low white wall along the plane-tree garden; in the middle distance, about 50 m off, the utility row's white meter box, slatted gate and the Ormazabal substation's maroon doors, then the bin store's green door in the long wall; palms and plane trees beyond (identities re-read 26 Nov 2026, task picasso-beach-forecourt-buildings)."
+ },
+ "ref:google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg": {
+  "kind": "map-screenshot",
+  "title": "Street View from Calle Bolivia: Lisa's Shop corner recess and east stepped wing",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "facades",
+   "layout",
+   "signage",
+   "materials",
+   "planting"
+  ],
+  "note": "Google Street View, image capture Oct 2024 at 113 C Bolivia (Imagery © Google), phone screenshot sent by Dave on 1 Dec 2026. Shows Lisa's Shop occupying only the recessed SE corner bay of 6268806UF1366N_part4: dark-wood double door behind a black wrought-iron security gate under a short white awning lettered 'Lisa's Shop', raised terracotta-and-white-diamond landing with two white-riser steps and left ramp, dark-green tubular steel kerb guardrail, terracotta tiled sidewalk with stone kerb, upper arched French door with black Juliet balcony, arched Coca-Cola barred side window and round projecting Coca-Cola sign on the projecting left corner, and the stepped white east wing with a small arched window and curved white-walled lawn bed."
+ },
+ "ref:google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg": {
+  "kind": "map-screenshot",
+  "title": "Street View from Calle Bolivia: Lisa's Shop blue fruit-heart window and entrance steps",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "facades",
+   "signage",
+   "materials",
+   "layout"
+  ],
+  "note": "Google Street View, image capture Oct 2024 at 113 C Bolivia (Imagery © Google), phone screenshot sent by Dave on 1 Dec 2026. Close view of the recessed Lisa's Shop corner: blue barred shop window on the east-facing return wall of part4 painted 'Lisa's Shop' over a colourful fruit-and-vegetable heart, projecting round red Coca-Cola sign on the corner, short white 'Lisa's Shop' awning over the dark barred shop entrance, terracotta landing with white diamond insets, two white-riser steps, left ramp, low white right planter box, and dark-green two-rail kerb guardrail."
+ },
+ "ref:google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg": {
+  "kind": "map-screenshot",
+  "title": "Street View from Calle Bolivia: middle residential frontage and raised white-kerbed lawn",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "facades",
+   "layout",
+   "planting",
+   "materials"
+  ],
+  "note": "Google Street View, image capture Oct 2024 at 113 C Bolivia (Imagery © Google), phone screenshot sent by Dave on 1 Dec 2026. Shows the middle Calle Bolivia frontage of 6268806UF1366N_part4 between the residential entrance and Lisa's Shop: smooth curved white plaster retaining wall holding a raised green lawn with a short stainless-steel bollard light, terracotta square-tiled sidewalk with grey stone kerb, bougainvillea and lavender shrubs, ground-level white AC compressor unit, and upper arched French doors with black iron Juliet balconies."
+ },
+ "ref:google-maps/12-street-view-bolivia-west-wall-2024-10.jpg": {
+  "kind": "map-screenshot",
+  "title": "Street View from Calle Bolivia: blank west wall, bougainvillea and central residential doorway",
+  "shows": [
+   "north-lanes"
+  ],
+  "viewpoint": "ground",
+  "useFor": [
+   "facades",
+   "layout",
+   "planting",
+   "materials"
+  ],
+  "note": "Google Street View, image capture Oct 2024 at C Bolivia (Imagery © Google), phone screenshot sent by Dave on 1 Dec 2026. Shows the west bay (6268806UF1366N_part2) as a blank windowless white plaster wall covered at its base in climbing bougainvillea and flowering shrubs behind the raised white-kerbed lawn with a steel bollard, a tall date palm at the Calle de la Luz corner, and the central terracotta diamond-inset walkway leading to tan glazed double residential doors under a small black wall lantern and arched upper Juliet balcony."
  }
 }

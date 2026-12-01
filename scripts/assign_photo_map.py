@@ -250,7 +250,7 @@ def features(s):
     lisa_ne=json.loads((ROOT/'data/lisa_shop_ne_outlines.json').read_text())
     add('lisa_shop_ne_outlines.json:'+lisa_ne['id'],lisa_ne['name'],'reference feature',lisa_ne['trust'],evidence=[],ring=lisa_ne['coverageRing'])
     lisa_det=json.loads((ROOT/'data/lisa_shop_details.json').read_text())
-    add('lisa_shop_details.json:'+lisa_det['id'],lisa_det['name'],'reference feature',lisa_det['trust'],evidence=[],ring=lisa_det['coverageRing'])
+    add('lisa_shop_details.json:'+lisa_det['id'],lisa_det['name'],'reference feature',lisa_det['trust'],evidence=[e for e in lisa_det.get('evidence',[]) if e.startswith('ref:')],ring=lisa_det['coverageRing'])
     juan_gris=json.loads((ROOT/'data/juan_gris_pergolas.json').read_text())
     for pergola in juan_gris['pergolas']:
         a,b=pergola['wall']

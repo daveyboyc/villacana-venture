@@ -8,7 +8,7 @@
   "photos": 646,
   "features": 615,
   "photosCitedByModel": 293,
-  "modelFeaturesWithPhotoCitations": 333
+  "modelFeaturesWithPhotoCitations": 334
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -3723,8 +3723,13 @@
    "id": "lisa_shop_details.json:lisa-shop-details",
    "name": "Lisa's Shop / Macdonald Villacana Reception & immediate surroundings",
    "kind": "reference feature",
-   "source": "inferred",
-   "evidence": []
+   "source": "estimated",
+   "evidence": [
+    "ref:google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg",
+    "ref:google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg",
+    "ref:google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg",
+    "ref:google-maps/12-street-view-bolivia-west-wall-2024-10.jpg"
+   ]
   },
   {
    "id": "juan_gris_pergolas.json:juan-gris-pergola-east",
@@ -10404,6 +10409,26 @@
    "id": "ref:google-maps/08-street-view-bolivia-exit-lane-2024-10.jpg",
    "kind": "reference",
    "name": "ref:google-maps/08-street-view-bolivia-exit-lane-2024-10.jpg"
+  },
+  {
+   "id": "ref:google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg",
+   "kind": "reference",
+   "name": "ref:google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg"
+  },
+  {
+   "id": "ref:google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg",
+   "kind": "reference",
+   "name": "ref:google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg"
+  },
+  {
+   "id": "ref:google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg",
+   "kind": "reference",
+   "name": "ref:google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg"
+  },
+  {
+   "id": "ref:google-maps/12-street-view-bolivia-west-wall-2024-10.jpg",
+   "kind": "reference",
+   "name": "ref:google-maps/12-street-view-bolivia-west-wall-2024-10.jpg"
   },
   {
    "id": "ref:web/south-pool-01-looking-north-palm.jpg",
@@ -31026,6 +31051,30 @@
   {
    "from": "ref:google-maps/08-street-view-bolivia-exit-lane-2024-10.jpg",
    "to": "picasso_entrance_details.json:planting",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "ref:google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg",
+   "to": "lisa_shop_details.json:lisa-shop-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "ref:google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg",
+   "to": "lisa_shop_details.json:lisa-shop-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "ref:google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg",
+   "to": "lisa_shop_details.json:lisa-shop-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "ref:google-maps/12-street-view-bolivia-west-wall-2024-10.jpg",
+   "to": "lisa_shop_details.json:lisa-shop-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },

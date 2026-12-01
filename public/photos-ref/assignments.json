@@ -8,7 +8,7 @@
   "photos": 646,
   "features": 615,
   "photosCitedByModel": 293,
-  "modelFeaturesWithPhotoCitations": 333
+  "modelFeaturesWithPhotoCitations": 334
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [

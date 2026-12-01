@@ -1,9 +1,13 @@
 {
   "id": "lisa-shop-details",
   "name": "Lisa's Shop / Macdonald Villacana Reception & immediate surroundings",
-  "trust": "inferred",
-  "note": "Architectural massing, roof parapet, rooftop equipment, north gallery windows, external east staircase, two-tone green/red tennis court with central net, north cypress hedge, Calle de la Luz diagonal parking, Calle Bolivia raised front lawn beds with white kerbs and central terracotta entrance walkway, and Macdonald south pool loungers/parasols/trees derived from Apple Maps 3D (reference/apple-maps/01-3d-overview-from-north.png), Esri World Imagery (public/map/ground.jpg), Spanish Catastro 6268806UF1366N and OSM way 47117799. Ground-level south storefront glazing, striped awning and LISA'S SHOP signage are inferred from business listing (comerciosdeestepona.es) pending open ground-level photo request lisa-shop-bolivia-corner.",
+  "trust": "estimated",
+  "note": "Architectural build and ground-level details for 6268806UF1366N (Lisa's Shop occupying only the recessed SE corner bay of part4, plus the residential Calle Bolivia frontage, blank bougainvillea-lined west wall of part2, central residential doorway, two-tone green/red tennis court, Calle de la Luz diagonal parking, and Macdonald south pool courtyard). Calle Bolivia frontage traced from Dave's four Oct 2024 Google Street View screenshots (Imagery \u00a9 Google; reference/google-maps/09..12-street-view-bolivia-*.jpg); north gallery windows, roof, east stair, two-tone tennis court, and pool courtyard traced from Apple Maps 3D (reference/apple-maps/01-3d-overview-from-north.png), Esri World Imagery (public/map/ground.jpg), Spanish Catastro 6268806UF1366N and OSM way 47117799. Graded estimated (no solved camera).",
   "evidence": [
+    "ref:google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg",
+    "ref:google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg",
+    "ref:google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg",
+    "ref:google-maps/12-street-view-bolivia-west-wall-2024-10.jpg",
     "reference/apple-maps/01-3d-overview-from-north.png",
     "reference/google-maps/05-3d-top-down-car-park-north-entrance.jpg",
     "public/map/ground.jpg"
@@ -161,9 +165,9 @@
     "parapetThickness": 0.28,
     "roofColor": "#c97450",
     "wallColor": "#f4f1ea",
-    "copingColor": "#a8563c",
-    "signText": "LISA'S SHOP",
-    "signSubtext": "SUPERMERCADO \u00b7 PAN CALIENTE",
+    "copingColor": "#f4f1ea",
+    "signText": "Lisa's Shop",
+    "signSubtext": "",
     "northWindowsU": [
       5.2,
       8.0,
@@ -173,13 +177,6 @@
       19.2,
       22.0
     ],
-    "southUpperWindowsU": [
-      2.8,
-      6.6,
-      10.9,
-      15.2,
-      19.0
-    ],
     "stairStart": [
       -81.42,
       -111.82
@@ -188,87 +185,195 @@
       -85.88,
       -109.32
     ],
-    "stairWidth": 1.05
+    "stairWidth": 1.05,
+    "centralEntryU": 12.0,
+    "southJulietBalconiesU": [
+      12.0,
+      16.5
+    ],
+    "southCornerWindowU": 20.2,
+    "cocaColaWindowU": 20.1,
+    "acUnitU": 15.8,
+    "shopRecess": {
+      "eastWallU": 21.93,
+      "eastWindowV": -1.25,
+      "frontWallV": -2.44,
+      "frontCenterU": 23.45,
+      "awningWidth": 2.92,
+      "cornerSignAt": [
+        -87.14,
+        -94.45
+      ],
+      "landingRing": [
+        [
+          -88.26,
+          -96.59
+        ],
+        [
+          -85.7,
+          -98.03
+        ],
+        [
+          -84.34,
+          -95.62
+        ],
+        [
+          -86.91,
+          -94.18
+        ]
+      ],
+      "planterRing": [
+        [
+          -85.59,
+          -97.84
+        ],
+        [
+          -84.87,
+          -98.25
+        ],
+        [
+          -83.62,
+          -96.02
+        ],
+        [
+          -84.34,
+          -95.62
+        ]
+      ],
+      "guardrail": [
+        [
+          -85.54,
+          -89.94
+        ],
+        [
+          -83.12,
+          -93.39
+        ]
+      ]
+    },
+    "eastWingWindow": {
+      "u": 27.1,
+      "v": -6.35,
+      "yOffset": 2.15
+    }
   },
   "surfaces": {
     "westLawn": [
       [
-        -108.38,
-        -80.99
+        -108.57,
+        -82.14
       ],
       [
-        -97.3,
-        -87.2
+        -96.69,
+        -88.81
       ],
       [
-        -95.64,
-        -84.24
+        -95.09,
+        -85.95
       ],
       [
-        -105.37,
-        -78.89
+        -105.57,
+        -80.07
       ],
       [
-        -107.69,
-        -79.14
+        -107.47,
+        -80.18
       ]
     ],
-    "eastLawn": [
+    "midLawn": [
       [
-        -94.86,
-        -88.57
+        -94.66,
+        -90.0
       ],
       [
-        -86.58,
-        -93.22
+        -87.3,
+        -94.13
       ],
       [
-        -84.69,
-        -93.13
+        -86.64,
+        -92.96
       ],
       [
-        -86.58,
-        -89.55
+        -86.84,
+        -90.83
       ],
       [
-        -93.1,
-        -85.43
+        -93.03,
+        -87.11
       ]
     ],
-    "frontPath": [
+    "eastShopLawn": [
       [
-        -107.27,
-        -83.1
+        -86.65,
+        -101.43
       ],
       [
-        -86.69,
-        -94.65
+        -83.12,
+        -103.41
       ],
       [
-        -86.05,
-        -93.51
+        -81.44,
+        -100.63
       ],
       [
-        -106.64,
-        -81.97
+        -82.0,
+        -98.14
+      ],
+      [
+        -83.84,
+        -96.42
       ]
     ],
     "entryWalk": [
       [
-        -97.94,
-        -88.33
+        -96.72,
+        -89.13
       ],
       [
-        -95.5,
-        -89.7
+        -94.89,
+        -90.16
       ],
       [
-        -92.81,
-        -84.91
+        -93.08,
+        -86.93
       ],
       [
-        -95.3,
-        -83.62
+        -94.91,
+        -85.9
+      ]
+    ],
+    "boliviaSidewalk": [
+      [
+        -107.26,
+        -78.98
+      ],
+      [
+        -86.67,
+        -90.53
+      ],
+      [
+        -83.44,
+        -94.98
+      ],
+      [
+        -80.44,
+        -100.27
+      ],
+      [
+        -79.21,
+        -99.7
+      ],
+      [
+        -82.45,
+        -94.04
+      ],
+      [
+        -85.64,
+        -89.5
+      ],
+      [
+        -106.57,
+        -77.76
       ]
     ],
     "westApron": [
@@ -305,6 +410,28 @@
       [
         -117.38,
         -93.77
+      ]
+    ],
+    "shopStepApron": [
+      [
+        -87.94,
+        -93.6
+      ],
+      [
+        -83.75,
+        -95.95
+      ],
+      [
+        -83.29,
+        -94.72
+      ],
+      [
+        -86.67,
+        -90.53
+      ],
+      [
+        -87.21,
+        -91.49
       ]
     ]
   },
@@ -357,24 +484,6 @@
     ],
     "benchYawDeg": 28.66
   },
-  "lanterns": [
-    [
-      -96.18,
-      -83.76
-    ],
-    [
-      -92.42,
-      -85.64
-    ],
-    [
-      -105.16,
-      -78.72
-    ],
-    [
-      -84.45,
-      -92.29
-    ]
-  ],
   "parkedCars": [
     {
       "at": [
@@ -523,10 +632,10 @@
     {
       "kind": "palm",
       "at": [
-        -109.39,
-        -84.83
+        -107.67,
+        -82.59
       ],
-      "scale": 0.95
+      "scale": 1.05
     },
     {
       "kind": "tree",
@@ -537,36 +646,68 @@
       "scale": 1.15
     },
     {
-      "kind": "fan_palm",
+      "kind": "bougainvillea",
       "at": [
-        -107.18,
-        -79.66
+        -104.84,
+        -83.66
       ],
-      "scale": 0.85
+      "scale": 0.95
     },
     {
       "kind": "bougainvillea",
       "at": [
-        -102.09,
-        -82.85
+        -102.05,
+        -85.23
       ],
-      "scale": 0.8
+      "scale": 0.9
     },
     {
-      "kind": "yucca",
+      "kind": "bougainvillea",
       "at": [
-        -89.72,
-        -90.02
+        -99.43,
+        -86.7
+      ],
+      "scale": 1.0
+    },
+    {
+      "kind": "bougainvillea",
+      "at": [
+        -93.32,
+        -90.12
+      ],
+      "scale": 0.95
+    },
+    {
+      "kind": "bougainvillea",
+      "at": [
+        -90.62,
+        -91.64
+      ],
+      "scale": 0.9
+    },
+    {
+      "kind": "hedge",
+      "at": [
+        -87.31,
+        -93.09
       ],
       "scale": 0.75
     },
     {
+      "kind": "hedge",
+      "at": [
+        -84.27,
+        -98.92
+      ],
+      "scale": 0.8
+    },
+    {
       "kind": "bougainvillea",
       "at": [
-        -86.83,
-        -92.44
+        -83.38,
+        -101.83
       ],
-      "scale": 0.85
+      "scale": 0.95
     },
     {
       "kind": "palm",
@@ -705,6 +846,20 @@
     [
       -130.54,
       -109.66
+    ]
+  ],
+  "bollards": [
+    [
+      -96.56,
+      -85.67
+    ],
+    [
+      -92.27,
+      -88.04
+    ],
+    [
+      -87.86,
+      -91.01
     ]
   ]
 }
