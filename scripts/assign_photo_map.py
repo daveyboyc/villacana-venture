@@ -308,7 +308,7 @@ def features(s):
     dali_det_pts=list(dali_det['lawnBollards']['items'])+[dali_det['cctvPost']['at'],dali_det['seawardEnd']['seawardLamp']['at'],dali_det['seawardEnd']['gateShrub']['at'],dali_det['seawardEnd']['coastalPalm']['at']]+[s['at'] for s in dali_det['seawardEnd']['noParkingSigns']]
     add('dali_car_park_details.json:dali-car-park-details',dali_det['name'],'reference feature','unsolved ground photos along Pintor Dalí; Show details only',evidence=dali_det['evidence'],points=dali_det_pts)
     ce_str=json.loads((ROOT/'data/cervantes_east_structure.json').read_text()) # Cervantes east: junction & further north lawns, ramped garden wall with arched door, seat pillar and brick steps
-    for item in (*ce_str['lawns'], ce_str['gardenWall'], ce_str['seatPillar'], ce_str['brickSteps']):
+    for item in (*ce_str['lawns'], ce_str['gardenWall'], ce_str['seatPillar'], ce_str['brickSteps'], ce_str['octagonPaving']):
         add('cervantes_east_structure.json:'+item['id'],item['name'],'reference feature','unsolved ground photos (IMG_3202, IMG_2442, IMG_2444, IMG_3203, IMG_2446) in Cervantes axis frame',evidence=item['evidence'],ring=item['ring'])
     ce_det=json.loads((ROOT/'data/cervantes_east_details.json').read_text()) # Cervantes east Show-details trees, candelabra cacti, lanterns, paving accents and gable details
     ce_ax=ce_det['axis']; ce_pt=lambda s,o:[round(ce_ax['origin'][0]+ce_ax['along'][0]*s+ce_ax['right'][0]*o,2),round(ce_ax['origin'][1]+ce_ax['along'][1]*s+ce_ax['right'][1]*o,2)]
