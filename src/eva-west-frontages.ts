@@ -194,6 +194,53 @@ function kerbToWorld(s: number, c: number): Vec2 {
   ];
 }
 
+/** The corner footpath's centreline: the circular arc from eva-lane-west, then the straight leg to footpathKerb s = 2.5. */
+const cornerLine = (() => {
+  const cf = data.cornerFootpath;
+  const { centre, radius, startPoint, endPoint } = cf.arc;
+  const a0 = Math.atan2(startPoint[1] - centre[1], startPoint[0] - centre[0]);
+  const a1 = Math.atan2(endPoint[1] - centre[1], endPoint[0] - centre[0]);
+  let da = a1 - a0;
+  if (da > Math.PI) da -= 2 * Math.PI;
+  if (da < -Math.PI) da += 2 * Math.PI;
+  const arcLen = radius * Math.abs(da);
+  const straightLen = Math.hypot(cf.straightEnd[0] - endPoint[0], cf.straightEnd[1] - endPoint[1]);
+  const totalLen = arcLen + straightLen;
+  /** Paving height above siteY at fraction t of the centreline. */
+  const elev = (t: number) => cf.startOffset + (cf.endOffset - cf.startOffset) * t;
+  return { a0, da, arcLen, straightLen, totalLen, elev };
+})();
+
+/** Fraction t along the corner footpath for a point on its paving (margins included), or undefined off it. */
+function cornerFootpathT(x: number, z: number): number | undefined {
+  const cf = data.cornerFootpath, hw = cf.halfWidth;
+  const { centre, radius, endPoint } = cf.arc;
+  const { a0, da, arcLen, straightLen, totalLen } = cornerLine;
+  // Straight leg: along endPoint -> straightEnd, within the half-width either side.
+  const ux = (cf.straightEnd[0] - endPoint[0]) / straightLen, uz = (cf.straightEnd[1] - endPoint[1]) / straightLen;
+  const along = (x - endPoint[0]) * ux + (z - endPoint[1]) * uz;
+  const across = -(x - endPoint[0]) * uz + (z - endPoint[1]) * ux;
+  if (along >= 0 && along <= straightLen && Math.abs(across) <= hw) return (arcLen + along) / totalLen;
+  // Arc: within the half-width of the radius and between its end angles.
+  const r = Math.hypot(x - centre[0], z - centre[1]);
+  if (Math.abs(r - radius) > hw) return undefined;
+  let a = Math.atan2(z - centre[1], x - centre[0]) - a0;
+  while (a > Math.PI) a -= 2 * Math.PI;
+  while (a < -Math.PI) a += 2 * Math.PI;
+  const f = a / da;
+  return f >= 0 && f <= 1 ? (arcLen * f) / totalLen : undefined;
+}
+
+/**
+ * Extra ground over the inherited player datum (siteY + 0.06) on the corner footpath paving, so walk
+ * ground stands on its visible tiles at siteY + elev(t), the same height the mesh is built at. Since #342
+ * the paving also owns footpathKerb s 0-2.5, so src/door-sills.ts adds nothing there. 0 off the paving.
+ */
+export function cornerFootpathGroundOffset(x: number, z: number): number {
+  const t = cornerFootpathT(x, z);
+  return t === undefined ? 0 : cornerLine.elev(t) - 0.06;
+}
+
 /** Terrain-following box wall with coping, subdivided so base and top track siteY(x, z) smoothly. */
 function addSlopingWallSpan(
   root: THREE.Group,
@@ -322,7 +369,7 @@ function addCornerFootpath(
   const aggregateMat = new THREE.MeshStandardMaterial({ color: "#8a847a", roughness: 0.98, side: THREE.DoubleSide });
   const soilMat = new THREE.MeshStandardMaterial({ color: "#5a4634", roughness: 1, side: THREE.DoubleSide });
 
-  const elev = (t: number) => cf.startOffset + (cf.endOffset - cf.startOffset) * t;
+  const elev = cornerLine.elev;
   const liftWorld = (x: number, z: number, yOff: number): number[] => [x, siteY(x, z) + yOff, z];
   const liftKerb = (s: number, c: number, yOff: number): number[] => {
     const [x, z] = kerbToWorld(s, c);
@@ -331,16 +378,8 @@ function addCornerFootpath(
 
   // Build stations along the exact circular arc (tangent to eva-lane-west at s=0 and footpathKerb at s=-5.59)
   // followed by the straight leg to footpathKerb s=2.5. Normal (nx, nz) points east (house-side / inward).
-  const { centre, radius, startPoint, endPoint } = cf.arc;
-  const a0 = Math.atan2(startPoint[1] - centre[1], startPoint[0] - centre[0]);
-  const a1 = Math.atan2(endPoint[1] - centre[1], endPoint[0] - centre[0]);
-  let da = a1 - a0;
-  if (da > Math.PI) da -= 2 * Math.PI;
-  if (da < -Math.PI) da += 2 * Math.PI;
-
-  const arcLen = radius * Math.abs(da);
-  const straightLen = Math.hypot(cf.straightEnd[0] - endPoint[0], cf.straightEnd[1] - endPoint[1]);
-  const totalLen = arcLen + straightLen;
+  const { centre, radius, endPoint } = cf.arc;
+  const { a0, da, arcLen, straightLen, totalLen } = cornerLine;
   const twLen = Math.hypot(cf.toward[0], cf.toward[1]) || 1;
   const twx = cf.toward[0] / twLen, twz = cf.toward[1] / twLen;
 

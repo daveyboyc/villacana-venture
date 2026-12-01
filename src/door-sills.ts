@@ -3,6 +3,7 @@ import data from "../data/door_sills.json";
 import skeleton from "../public/map/skeleton.json";
 import { closestOnSegment, pointInRing } from "./geom";
 import { plasterMaterial, surfaceTexture } from "./materials";
+import { cornerFootpathGroundOffset } from "./eva-west-frontages";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
@@ -115,6 +116,8 @@ export const inDoorSillReview = (x:number,z:number):boolean => localRings.some(r
  * approximation; the photographed feature itself stands at its visible mesh datum. */
 export function doorSillsGroundOffset(x: number, z: number): number {
   if(x<bounds.minX||x>bounds.maxX||z<bounds.minZ||z>bounds.maxZ)return 0;
+  // #342 handed footpathKerb s 0-2.5 to the Eva–Dalí corner footpath, which sets its own ground (src/boundaries.ts).
+  if(cornerFootpathGroundOffset(x,z))return 0;
   const gap=(ring:Vec2[])=>pointInRing(x,z,ring)?0:Math.min(...ring.map((a,i)=>closestOnSegment(x,z,...a,...ring[(i+1)%ring.length]).d));
   const sillDistance=Math.min(...data.sills.map(s=>gap(sillRing(s))));
   const roadDistance=Math.min(...[footpathBandRing,footpathParkingApronRing,approachRing].map(gap));
