@@ -99,11 +99,18 @@ function top(out: number[], a: Vec2, b: Vec2, c: Vec2, d: Vec2, h: number) {
 function riser(out: number[], a: Vec2, b: Vec2, h: number) {
   quad(out, atHeight(a, 0), atHeight(a, h), atHeight(b, h), atHeight(b, 0));
 }
+const TURN_RAD = (skeleton.viewRotation * Math.PI) / 180;
+const TURN_COS = Math.cos(TURN_RAD);
+const TURN_SIN = Math.sin(TURN_RAD);
+
 function solid(positions: number[], material: THREE.Material, name: string): THREE.Mesh {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   const uv: number[] = [];
-  for (let i = 0; i < positions.length; i += 3) uv.push(positions[i], positions[i + 2]);
+  for (let i = 0; i < positions.length; i += 3) {
+    const x = positions[i], z = positions[i + 2];
+    uv.push(x * TURN_COS - z * TURN_SIN, x * TURN_SIN + z * TURN_COS);
+  }
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
   geometry.computeVertexNormals();
   const mesh = new THREE.Mesh(geometry, material);
@@ -301,33 +308,39 @@ function addNorthDaliCornerPath(group: THREE.Group): void {
   const roadEdge = 2.0; // exact east edge of 4.0 m Dalí asphalt
   const pathOuter = 3.55; // stays clear of 6165501UF1366N_part3 (min east = 3.61 m) and part4 (3.89 m)
 
-  // 1. Continuous NW corner footpath from Juan Gris exit (s = 7.8 m) south to bayRing[0] head (s = 38.3 m).
-  const stations: number[] = [7.8, 8.57, 9.3, 10.0, segStarts[1], 11.3, 12.0];
-  for (let s = 13.0; s <= 38.0; s += 1.0) stations.push(s);
+  // 1. Continuous NW corner footpath from the west end of loira-resort-wall (s = 7.60 m) south to bayRing[0] head (s = 38.3 m).
+  // Outer edge hugs dali-nw-corner-wall (east 4.60 -> 3.85 m over s = 8.66..14.20 m) so there is zero unpaved
+  // seam under the corner lantern, then narrows to 3.55 m past 6165501UF1366N_part4/part3/part5.
+  const stations: number[] = [7.6, 8.66, 9.5, segStarts[1], 11.4, 12.2, 13.2, 14.2];
+  for (let s = 15.0; s <= 38.0; s += 1.0) stations.push(s);
   stations.push(38.3);
-  const heightAt = (s: number): number => {
-    // Dropped flush across the Juan Gris mouth (s = 7.8..9.3 m), ramping gently to KERB by s = 12.0 m.
-    if (s <= 9.3) return 0.004;
-    if (s >= 12.0) return KERB;
-    return 0.004 + (KERB - 0.004) * (s - 9.3) / 2.7;
+  const outerAt = (s: number): number => {
+    if (s <= 8.66) return 4.60;
+    if (s <= 14.20) return 4.60 + (3.85 - 4.60) * ((s - 8.66) / (14.20 - 8.66));
+    return pathOuter;
   };
+  const heightAt = (s: number): number => {
+    // Match Juan Gris paving level (+0.27 m => ASPHALT + 0.002) across the mouth (s <= 8.66 m), ramping smoothly to KERB by s = 10.6 m.
+    if (s <= 8.66) return 0.002;
+    if (s >= 10.6) return KERB;
+    return 0.002 + (KERB - 0.002) * (s - 8.66) / (10.6 - 8.66);
+  };
+  // Flush triangular fillet tucked south of loira-resort-wall[0] meeting juan-gris-paving's NW corner [-228.07, 1.49].
+  {
+    const fA = atStation(7.6, 2.71), fB = atStation(7.6, 4.60), fC: Vec2 = [-228.07, 1.49];
+    path.push(...atHeight(fA, 0.002), ...atHeight(fB, 0.002), ...atHeight(fC, 0.002));
+  }
   for (let i = 0; i < stations.length - 1; i++) {
     const s0 = stations[i], s1 = stations[i + 1];
     const h0 = heightAt(s0), h1 = heightAt(s1);
     const k0 = atStation(s0, roadEdge), k1 = atStation(s1, roadEdge);
     const l0 = atStation(s0, roadEdge + kerbW), l1 = atStation(s1, roadEdge + kerbW);
-    const p0 = atStation(s0, pathOuter), p1 = atStation(s1, pathOuter);
-    if (s1 <= 9.31) {
-      // Omit the white kerb across the Calle de Juan Gris pedestrian mouth so terracotta flows flush off Juan Gris.
-      const m0 = atStation(s0, 1.90), m1 = atStation(s1, 1.90);
-      quad(path, atHeight(m0, h0), atHeight(m1, h1), atHeight(p1, h1), atHeight(p0, h0));
-    } else {
-      const kh0 = h0 + 0.01, kh1 = h1 + 0.01;
-      quad(stone, atHeight(k0, kh0), atHeight(k1, kh1), atHeight(l1, kh1), atHeight(l0, kh0));
-      quad(stone, atHeight(k0, 0), atHeight(k0, kh0), atHeight(k1, kh1), atHeight(k1, 0));
-      quad(path, atHeight(l0, h0), atHeight(l1, h1), atHeight(p1, h1), atHeight(p0, h0));
-    }
-    // Narrow grass infill between footpath (east = 3.55) and stepped-back 6165501UF1366N_part5 (s = 27.3..36.3 m)
+    const p0 = atStation(s0, outerAt(s0)), p1 = atStation(s1, outerAt(s1));
+    const kh0 = h0 + 0.012, kh1 = h1 + 0.012;
+    quad(stone, atHeight(k0, kh0), atHeight(k1, kh1), atHeight(l1, kh1), atHeight(l0, kh0));
+    quad(stone, atHeight(k0, 0), atHeight(k0, kh0), atHeight(k1, kh1), atHeight(k1, 0));
+    quad(path, atHeight(l0, h0), atHeight(l1, h1), atHeight(p1, h1), atHeight(p0, h0));
+    // Narrow grass infill between footpath (east = 3.55) and stepped-back 6165501UF1366N_part5 (s = 27.0..36.5 m)
     if (s0 >= 27.0 && s1 <= 36.5) {
       const g0 = atStation(s0, 4.45), g1 = atStation(s1, 4.45);
       if (!insideHouse(g0) && !insideHouse(g1)) {

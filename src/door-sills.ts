@@ -135,7 +135,11 @@ function mesh(positions: number[], material: THREE.Material, name: string): THRE
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   const uv: number[] = [];
-  for (let i = 0; i < positions.length; i += 3) uv.push(positions[i], positions[i + 2]);
+  const c = Math.cos((26 * Math.PI) / 180), s = Math.sin((26 * Math.PI) / 180);
+  for (let i = 0; i < positions.length; i += 3) {
+    const x = positions[i], z = positions[i + 2];
+    uv.push(x * c - z * s, x * s + z * c);
+  }
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
   geometry.computeVertexNormals();
   const m = new THREE.Mesh(geometry, material);

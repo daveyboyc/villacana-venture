@@ -96,6 +96,10 @@ export const inDaliStrip = (x: number, z: number): boolean => beds.some((b) => [
 /** How far a plant standing here must rise above the terrain to stand on the strip's visible surface. */
 export const daliStripPropLift = (x: number, z: number): number => { const y = daliStripSurface(x, z); return y === undefined ? 0 : y - siteY(x, z); };
 
+const DALI_TURN = (26 * Math.PI) / 180;
+const DALI_COS = Math.cos(DALI_TURN);
+const DALI_SIN = Math.sin(DALI_TURN);
+
 // ---- Meshes, built at absolute heights (not draped).
 function sheet(ring: Vec2[], height: (x: number, z: number) => number, material: THREE.Material, name: string): THREE.Mesh {
   // Densify the outline so the surface follows the levels between the traced vertices.
@@ -106,7 +110,11 @@ function sheet(ring: Vec2[], height: (x: number, z: number) => number, material:
   });
   const geometry = new THREE.ShapeGeometry(new THREE.Shape(dense.map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2);
   const p = geometry.getAttribute("position"), uv = geometry.getAttribute("uv");
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, height(x, z)); uv.setXY(i, x, z); }
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i);
+    p.setY(i, height(x, z));
+    uv.setXY(i, x * DALI_COS - z * DALI_SIN, x * DALI_SIN + z * DALI_COS);
+  }
   geometry.computeVertexNormals();
   const mesh = new THREE.Mesh(geometry, material);
   mesh.name = name; mesh.receiveShadow = true; mesh.userData.noDrape = true; mesh.userData.referenceSurface = name;
@@ -140,7 +148,10 @@ function solid(positions: number[], material: THREE.Material, name: string): THR
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   const uv: number[] = [];
-  for (let i = 0; i < positions.length; i += 3) uv.push(positions[i], positions[i + 1] + positions[i + 2]);
+  for (let i = 0; i < positions.length; i += 3) {
+    const x = positions[i], z = positions[i + 2];
+    uv.push(x * DALI_COS - z * DALI_SIN, x * DALI_SIN + z * DALI_COS);
+  }
   g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
   g.computeVertexNormals();
   const m = new THREE.Mesh(g, material);
