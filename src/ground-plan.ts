@@ -7,7 +7,7 @@ import northPool from "../data/ground_plan_north_pool.json";
 import picasso from "../data/ground_plan_picasso.json";
 import { clippedHedge, looseShrub } from "./clipped-plants";
 import { closestOnSegment, pointInRing } from "./geom";
-import { pavingCanvas, plasterMaterial, surfaceTexture } from "./materials";
+import { plasterMaterial, surfaceTexture } from "./materials";
 import { crazyPavingTexture } from "./north-pool-gardens";
 import { offsetLine, outlineRing, roundCorners, roundPolyline, smoothLine, smoothUnion, surfaceGeometry } from "./smooth-path";
 import type { Vec2 } from "./types";
@@ -284,26 +284,21 @@ function finishMaterial(finish: Finish): THREE.Material {
   return new THREE.MeshStandardMaterial({ ...base, color: FINISHES[finish].colour });
 }
 
-// Four courses from the shared square-tile swatch, with narrow grey mortar margins.
-const LANE_TILE_WIDTH_FRACTION = 0.92;
 function laneTileMaterial(): THREE.Material {
-  const tiles = pavingCanvas();
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = tiles.width;
-  const context = canvas.getContext("2d")!;
-  context.fillStyle = "#807b71";
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  const width = canvas.width * LANE_TILE_WIDTH_FRACTION;
-  context.drawImage(tiles, (canvas.width - width) / 2, 0, width, canvas.height);
-  const map = new THREE.CanvasTexture(canvas);
-  map.colorSpace = THREE.SRGBColorSpace;
-  map.wrapT = THREE.RepeatWrapping;
-  map.anisotropy = 8;
-  return new THREE.MeshStandardMaterial({ map, color: "#d5c7c1", roughness: 0.9, side: THREE.DoubleSide,
-    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  // Use the shared CC0 terracotta photo texture (0.356 m square tiles, repeat = 1 / 3.2) so lane-aligned
+  // paths like Calle de Juan Gris match Calle Pintor Dalí and adjoining patios with zero colour/scale seam.
+  return new THREE.MeshStandardMaterial({
+    map: surfaceTexture("paving"),
+    color: "#ffffff",
+    roughness: 0.92,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
 }
 
-/** Map each sampled cross-section to the swatch, keeping joints aligned through bends. */
+/** Map each sampled cross-section in real metres, keeping square tile joints aligned through bends. */
 function laneTileGeometry(line: Vec2[], width: number, ground: (x: number, z: number) => number, lift: number): THREE.BufferGeometry {
   const positions: number[] = [], uv: number[] = [], faces: number[] = [];
   const left = offsetLine(line, width / 2), right = offsetLine(line, -width / 2);
@@ -312,7 +307,7 @@ function laneTileGeometry(line: Vec2[], width: number, ground: (x: number, z: nu
     if (i) distance += Math.hypot(point[0] - line[i - 1][0], point[1] - line[i - 1][1]);
     for (const [column, [x, z]] of [left[i], point, right[i]].entries()) {
       positions.push(x, ground(x, z) + lift, z);
-      uv.push(column / 2, distance / (width * LANE_TILE_WIDTH_FRACTION));
+      uv.push((column - 1) * (width / 2), distance);
     }
     if (i) {
       const start = (i - 1) * 3;

@@ -38,7 +38,8 @@ export function addDaliThreshold(scene:THREE.Scene):void {
     const shape=new THREE.Shape(zone.ring.map(([x,z])=>new THREE.Vector2(x,-z)));
     const geometry=new THREE.ShapeGeometry(shape).rotateX(-Math.PI/2);
     const positions=geometry.getAttribute("position"),uv=geometry.getAttribute("uv");
-    for(let i=0;i<positions.count;i++)uv.setXY(i,positions.getX(i),positions.getZ(i));
+    const c=Math.cos(26*Math.PI/180),s=Math.sin(26*Math.PI/180);
+    for(let i=0;i<positions.count;i++){const x=positions.getX(i),z=positions.getZ(i);uv.setXY(i,x*c-z*s,x*s+z*c);}
     const map=zone.kind==="bays"?undefined:surfaceTexture(zone.kind==="lawn"?"turf":"paving");
     const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:zone.kind==="footpath"||zone.kind==="crossing"?"#ffffff":DALI_THRESHOLD_COLORS[zone.kind],map,roughness:1}));
     mesh.position.y=.278;mesh.receiveShadow=true;mesh.userData.referenceSurface=zone.id;scene.add(mesh);
