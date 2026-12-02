@@ -516,7 +516,10 @@ const path = require("node:path");
         if (Math.abs(world.groundHeight(...on) - siteY(...on) - world.groundHeight(...off) + siteY(...off) - k.rise) > .01) throw Error("Dalí footpath is not a kerb above the asphalt at " + sa);
         walk([off, on, off]);
       }
-      const visible = [[1.25, 2.5], [10, 3.0], [22, 3.0]].map(([sa, ca]) => top(band([sa, ca]), "-path"));
+      // #342 handed footpathKerb s 0-2.5 to the curved Eva–Dalí corner footpath, so s = 1.25 is sampled on its tiles.
+      const corner = new THREE.Scene(); (await import("/src/eva-west-frontages.ts")).addEvaWestFrontages(corner); corner.updateMatrixWorld(true);
+      const cornerTop = (p) => { ray.set(new THREE.Vector3(p[0], 9, p[1]), new THREE.Vector3(0, -1, 0)); const hit = ray.intersectObjects(corner.children, true).find(h => h.object.name === "eva-dali-corner-footpath-paving"); if (!hit) throw Error("No visible corner footpath paving at " + p); return hit.point.y - world.groundHeight(...p); };
+      const visible = [cornerTop(band([1.25, 2.5])), ...[[10, 3.0], [22, 3.0]].map(([sa, ca]) => top(band([sa, ca]), "-path"))];
       if (visible.some(delta=>Math.abs(delta)>.01)) throw Error("Dalí footpath tiles do not follow its player ground");
       const a = d.approach, arch = sills.approachPoint(0.6, 0), foot = sills.approachPoint(a.foot + 1, 0);
       const rise = world.groundHeight(...arch) - world.groundHeight(...foot);
@@ -537,7 +540,7 @@ const path = require("node:path");
       if (slope.some(delta=>Math.abs(delta)>.01)) throw Error("South Dalí flagstones do not follow the player ground");
       walk([foot, sills.approachPoint(0.6, 0), foot]);
       // Absolute contact: a settled player's actual shoe soles must touch the visible mesh.
-      const standOn=(point,label)=>{
+      const standOn=(point,label,into=scene)=>{
         player.place(...point,0);
         for(let i=0;i<180;i++)player.update(1/120,input,world,0);
         if(Math.hypot(player.x-point[0],player.z-point[1])>.02)throw Error(label+": contact sample is obstructed");
@@ -545,11 +548,12 @@ const path = require("node:path");
         const feet=[];
         player.group.traverse(o=>{if(o.isMesh&&o.geometry.type==="BoxGeometry"&&Math.abs(o.geometry.parameters.height-.08)<1e-6)feet.push(new THREE.Box3().setFromObject(o).min.y);});
         ray.set(new THREE.Vector3(point[0],9,point[1]),new THREE.Vector3(0,-1,0));
-        const hit=ray.intersectObjects(scene.children,true)[0];
+        const hit=ray.intersectObjects(into.children,true)[0];
         if(feet.length!==2||!hit||feet.some(y=>Math.abs(y-hit.point.y)>.015))throw Error(label+": settled shoe sole/visible mesh mismatch "+feet+" vs "+hit?.point.y);
       };
       for(const sill of d.sills)standOn(near(sill.door,sill.outward,sill.depth/2),sill.id);
-      for(const [st,c] of [[1.25,2.5],[10,3],[10,1],[10,.07],[20,3],[20,1],[20,k.pathEdge+k.kerbWidth/2]])standOn(sills.kerbPoint(st,c),"Dalí frontage "+st+","+c);
+      standOn(sills.kerbPoint(1.25,2.5),"Dalí frontage 1.25,2.5 (corner footpath, #342)",corner);
+      for(const [st,c] of [[10,3],[10,1],[10,.07],[20,3],[20,1],[20,k.pathEdge+k.kerbWidth/2]])standOn(sills.kerbPoint(st,c),"Dalí frontage "+st+","+c);
       for(const t of [.6,1,3,5.8,6.2,6.49])standOn(sills.approachPoint(t,0),"Approach "+t);
       const kerbContacts={left:0,right:0};
       for(const t of [1,3,5.8])for(const sign of [-1,1]){
