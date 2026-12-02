@@ -1,0 +1,538 @@
+{
+  "id": "juan-gris-west-patios",
+  "name": "Calle de Juan Gris west \u00b7 eight front patios with tunnel/octagonal tile patterns, furniture and planting",
+  "area": "north-lanes",
+  "about": "Front patio tile slabs (tunnel hopscotch pattern from src/silvia-paving.ts and octagonal terracotta from src/seaward-paving.ts) plus Show-details furniture and Andalusian patio planting across the eight terraced front patios of 6165501UF1366N_part4 behind juan-gris-dali-patio-wall and juan-gris-west-patio-wall.",
+  "trust": "Inferred from Esri World Imagery zoom 19 and Catastro townhouse facade bays (6165501UF1366N_part4); furniture and planting are illustrative Show-details matching the Villacana patio catalogue.",
+  "evidence": [
+    "IMG_3153.jpg",
+    "IMG_3155.jpg"
+  ],
+  "rowYaw": 0.5283,
+  "patios": [
+    {
+      "id": "jg-west-patio-1",
+      "name": "Juan Gris west \u00b7 Front patio 1 (NW corner)",
+      "tile": "tunnel",
+      "ring": [
+        [
+          -225.54,
+          8.06
+        ],
+        [
+          -221.69,
+          5.8
+        ],
+        [
+          -224.53,
+          0.93
+        ],
+        [
+          -224.9,
+          1.13
+        ],
+        [
+          -227.09,
+          2.96
+        ]
+      ],
+      "center": [
+        -224.85,
+        4.14
+      ],
+      "furniture": "bistro",
+      "accent": "fan-palm",
+      "accentAt": [
+        -226.09,
+        3.72
+      ],
+      "pots": [
+        {
+          "at": [
+            -224.48,
+            2.56
+          ],
+          "color": "#d94356",
+          "scale": 1.0
+        },
+        {
+          "at": [
+            -223.55,
+            5.17
+          ],
+          "color": "#d64572",
+          "scale": 0.86
+        }
+      ],
+      "climber": "jasmine",
+      "climberAt": [
+        -223.33,
+        3.38
+      ],
+      "climberFace": [
+        -0.8637,
+        0.504
+      ],
+      "seed": 6100
+    },
+    {
+      "id": "jg-west-patio-2",
+      "name": "Juan Gris west \u00b7 Front patio 2",
+      "tile": "tunnel",
+      "ring": [
+        [
+          -221.69,
+          5.8
+        ],
+        [
+          -218.08,
+          3.67
+        ],
+        [
+          -220.85,
+          -1.08
+        ],
+        [
+          -224.53,
+          0.93
+        ]
+      ],
+      "center": [
+        -221.45,
+        2.04
+      ],
+      "furniture": "dining-parasol",
+      "accent": "none",
+      "accentAt": [
+        -223.04,
+        1.65
+      ],
+      "pots": [
+        {
+          "at": [
+            -220.99,
+            0.51
+          ],
+          "color": "#f0a23a",
+          "scale": 1.0
+        },
+        {
+          "at": [
+            -220.12,
+            3.06
+          ],
+          "color": "#d64572",
+          "scale": 0.86
+        }
+      ],
+      "climber": "bougainvillea",
+      "climberAt": [
+        -219.7,
+        1.3
+      ],
+      "climberFace": [
+        -0.8637,
+        0.504
+      ],
+      "seed": 6197
+    },
+    {
+      "id": "jg-west-patio-3",
+      "name": "Juan Gris west \u00b7 Front patio 3 (recessed bay)",
+      "tile": "octagonal",
+      "ring": [
+        [
+          -218.08,
+          3.67
+        ],
+        [
+          -217.48,
+          4.41
+        ],
+        [
+          -213.98,
+          2.35
+        ],
+        [
+          -214.48,
+          1.5
+        ],
+        [
+          -217.16,
+          -3.1
+        ],
+        [
+          -220.85,
+          -1.08
+        ]
+      ],
+      "center": [
+        -217.8,
+        -0.04
+      ],
+      "furniture": "loungers-parasol",
+      "accent": "citrus",
+      "accentAt": [
+        -219.38,
+        -0.39
+      ],
+      "pots": [
+        {
+          "at": [
+            -217.32,
+            -1.55
+          ],
+          "color": "#d94356",
+          "scale": 1.0
+        },
+        {
+          "at": [
+            -216.49,
+            0.93
+          ],
+          "color": "#d64572",
+          "scale": 0.86
+        }
+      ],
+      "climber": "none",
+      "climberAt": [
+        -216.05,
+        -0.79
+      ],
+      "climberFace": [
+        -0.8637,
+        0.504
+      ],
+      "seed": 6294
+    },
+    {
+      "id": "jg-west-patio-4",
+      "name": "Juan Gris west \u00b7 Front patio 4",
+      "tile": "tunnel",
+      "ring": [
+        [
+          -214.48,
+          1.5
+        ],
+        [
+          -210.45,
+          -0.87
+        ],
+        [
+          -213.06,
+          -5.33
+        ],
+        [
+          -215.01,
+          -4.27
+        ],
+        [
+          -217.16,
+          -3.1
+        ]
+      ],
+      "center": [
+        -213.94,
+        -2.22
+      ],
+      "furniture": "bistro",
+      "accent": "none",
+      "accentAt": [
+        -215.62,
+        -2.49
+      ],
+      "pots": [
+        {
+          "at": [
+            -213.33,
+            -3.76
+          ],
+          "color": "#d64572",
+          "scale": 1.0
+        },
+        {
+          "at": [
+            -212.59,
+            -1.33
+          ],
+          "color": "#f0a23a",
+          "scale": 0.86
+        }
+      ],
+      "climber": "jasmine",
+      "climberAt": [
+        -212.01,
+        -3.08
+      ],
+      "climberFace": [
+        -0.8637,
+        0.504
+      ],
+      "seed": 6391
+    },
+    {
+      "id": "jg-west-patio-5",
+      "name": "Juan Gris west \u00b7 Front patio 5",
+      "tile": "tunnel",
+      "ring": [
+        [
+          -210.45,
+          -0.87
+        ],
+        [
+          -206.56,
+          -3.16
+        ],
+        [
+          -209.09,
+          -7.49
+        ],
+        [
+          -213.06,
+          -5.33
+        ]
+      ],
+      "center": [
+        -209.94,
+        -4.48
+      ],
+      "furniture": "dining-furled",
+      "accent": "fan-palm",
+      "accentAt": [
+        -211.57,
+        -4.74
+      ],
+      "pots": [
+        {
+          "at": [
+            -209.35,
+            -5.97
+          ],
+          "color": "#d94356",
+          "scale": 1.0
+        },
+        {
+          "at": [
+            -208.63,
+            -3.6
+          ],
+          "color": "#d64572",
+          "scale": 0.86
+        }
+      ],
+      "climber": "bougainvillea",
+      "climberAt": [
+        -208.08,
+        -5.3
+      ],
+      "climberFace": [
+        -0.8637,
+        0.504
+      ],
+      "seed": 6488
+    },
+    {
+      "id": "jg-west-patio-6",
+      "name": "Juan Gris west \u00b7 Front patio 6 (recessed bay)",
+      "tile": "octagonal",
+      "ring": [
+        [
+          -206.56,
+          -3.16
+        ],
+        [
+          -206.11,
+          -2.38
+        ],
+        [
+          -202.74,
+          -4.45
+        ],
+        [
+          -203.28,
+          -5.34
+        ],
+        [
+          -205.62,
+          -9.36
+        ],
+        [
+          -206.01,
+          -9.17
+        ],
+        [
+          -209.09,
+          -7.49
+        ]
+      ],
+      "center": [
+        -206.29,
+        -6.59
+      ],
+      "furniture": "loungers-parasol",
+      "accent": "none",
+      "accentAt": [
+        -207.73,
+        -6.88
+      ],
+      "pots": [
+        {
+          "at": [
+            -205.81,
+            -7.97
+          ],
+          "color": "#f0a23a",
+          "scale": 1.0
+        },
+        {
+          "at": [
+            -205.11,
+            -5.77
+          ],
+          "color": "#d64572",
+          "scale": 0.86
+        }
+      ],
+      "climber": "bougainvillea",
+      "climberAt": [
+        -204.67,
+        -7.33
+      ],
+      "climberFace": [
+        -0.8637,
+        0.504
+      ],
+      "seed": 6585
+    },
+    {
+      "id": "jg-west-patio-7",
+      "name": "Juan Gris west \u00b7 Front patio 7",
+      "tile": "tunnel",
+      "ring": [
+        [
+          -203.28,
+          -5.34
+        ],
+        [
+          -199.45,
+          -7.56
+        ],
+        [
+          -201.62,
+          -11.28
+        ],
+        [
+          -205.62,
+          -9.36
+        ]
+      ],
+      "center": [
+        -202.63,
+        -8.62
+      ],
+      "furniture": "bistro",
+      "accent": "citrus",
+      "accentAt": [
+        -204.19,
+        -8.83
+      ],
+      "pots": [
+        {
+          "at": [
+            -201.97,
+            -9.95
+          ],
+          "color": "#f0a23a",
+          "scale": 1.0
+        },
+        {
+          "at": [
+            -201.42,
+            -7.9
+          ],
+          "color": "#d64572",
+          "scale": 0.86
+        }
+      ],
+      "climber": "jasmine",
+      "climberAt": [
+        -200.78,
+        -9.39
+      ],
+      "climberFace": [
+        -0.8637,
+        0.504
+      ],
+      "seed": 6682
+    },
+    {
+      "id": "jg-west-patio-8",
+      "name": "Juan Gris west \u00b7 Front patio 8 (east unit)",
+      "tile": "tunnel",
+      "ring": [
+        [
+          -199.45,
+          -7.56
+        ],
+        [
+          -199.3,
+          -7.33
+        ],
+        [
+          -195.33,
+          -9.57
+        ],
+        [
+          -197.43,
+          -13.17
+        ],
+        [
+          -198.5,
+          -12.78
+        ],
+        [
+          -201.62,
+          -11.28
+        ]
+      ],
+      "center": [
+        -198.59,
+        -10.61
+      ],
+      "furniture": "dining-parasol",
+      "accent": "none",
+      "accentAt": [
+        -200.18,
+        -10.81
+      ],
+      "pots": [
+        {
+          "at": [
+            -197.84,
+            -11.88
+          ],
+          "color": "#d94356",
+          "scale": 1.0
+        },
+        {
+          "at": [
+            -197.35,
+            -9.91
+          ],
+          "color": "#d64572",
+          "scale": 0.86
+        }
+      ],
+      "climber": "bougainvillea",
+      "climberAt": [
+        -196.63,
+        -11.34
+      ],
+      "climberFace": [
+        -0.8637,
+        0.504
+      ],
+      "seed": 6779
+    }
+  ]
+}

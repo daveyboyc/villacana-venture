@@ -891,6 +891,198 @@
         "IMG_2476.jpg"
       ],
       "basis": "Inferred white front garden wall continuing south of the north-pool passage gap in front of stepped-back 6265201UF1366N_part6 up to 6265201UF1366N_part3 (IMG_2476 background and Esri aerial)."
+    },
+    {
+      "id": "juan-gris-west-patio-div-1-2",
+      "name": "Juan Gris west \u00b7 Patio 1/2 partition wall",
+      "area": "north-lanes",
+      "points": [
+        [
+          -221.69,
+          5.8
+        ],
+        [
+          -224.53,
+          0.93
+        ]
+      ],
+      "height": 1.65,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Inferred white front-patio partition wall traced from Esri World Imagery zoom 19 projecting perpendicular from the 6165501UF1366N_part4 townhouse party-wall recess to the outer Juan Gris patio wall."
+    },
+    {
+      "id": "juan-gris-west-patio-div-2-3",
+      "name": "Juan Gris west \u00b7 Patio 2/3 partition wall",
+      "area": "north-lanes",
+      "points": [
+        [
+          -218.08,
+          3.67
+        ],
+        [
+          -220.85,
+          -1.08
+        ]
+      ],
+      "height": 1.65,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Inferred white front-patio partition wall traced from Esri World Imagery zoom 19 projecting perpendicular from the 6165501UF1366N_part4 townhouse party-wall recess to the outer Juan Gris patio wall."
+    },
+    {
+      "id": "juan-gris-west-patio-div-3-4",
+      "name": "Juan Gris west \u00b7 Patio 3/4 partition wall",
+      "area": "north-lanes",
+      "points": [
+        [
+          -214.48,
+          1.5
+        ],
+        [
+          -217.16,
+          -3.1
+        ]
+      ],
+      "height": 1.65,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Inferred white front-patio partition wall traced from Esri World Imagery zoom 19 projecting perpendicular from the 6165501UF1366N_part4 townhouse party-wall recess to the outer Juan Gris patio wall."
+    },
+    {
+      "id": "juan-gris-west-patio-div-4-5",
+      "name": "Juan Gris west \u00b7 Patio 4/5 partition wall",
+      "area": "north-lanes",
+      "points": [
+        [
+          -210.45,
+          -0.87
+        ],
+        [
+          -213.06,
+          -5.33
+        ]
+      ],
+      "height": 1.65,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Inferred white front-patio partition wall traced from Esri World Imagery zoom 19 projecting perpendicular from the 6165501UF1366N_part4 townhouse party-wall recess to the outer Juan Gris patio wall."
+    },
+    {
+      "id": "juan-gris-west-patio-div-5-6",
+      "name": "Juan Gris west \u00b7 Patio 5/6 partition wall",
+      "area": "north-lanes",
+      "points": [
+        [
+          -206.56,
+          -3.16
+        ],
+        [
+          -209.09,
+          -7.49
+        ]
+      ],
+      "height": 1.65,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Inferred white front-patio partition wall traced from Esri World Imagery zoom 19 projecting perpendicular from the 6165501UF1366N_part4 townhouse party-wall recess to the outer Juan Gris patio wall."
+    },
+    {
+      "id": "juan-gris-west-patio-div-6-7",
+      "name": "Juan Gris west \u00b7 Patio 6/7 partition wall",
+      "area": "north-lanes",
+      "points": [
+        [
+          -203.28,
+          -5.34
+        ],
+        [
+          -205.62,
+          -9.36
+        ]
+      ],
+      "height": 1.65,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Inferred white front-patio partition wall traced from Esri World Imagery zoom 19 projecting perpendicular from the 6165501UF1366N_part4 townhouse party-wall recess to the outer Juan Gris patio wall."
+    },
+    {
+      "id": "juan-gris-west-patio-div-7-8",
+      "name": "Juan Gris west \u00b7 Patio 7/8 partition wall",
+      "area": "north-lanes",
+      "points": [
+        [
+          -199.45,
+          -7.56
+        ],
+        [
+          -201.62,
+          -11.28
+        ]
+      ],
+      "height": 1.65,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Inferred white front-patio partition wall traced from Esri World Imagery zoom 19 projecting perpendicular from the 6165501UF1366N_part4 townhouse party-wall recess to the outer Juan Gris patio wall."
+    },
+    {
+      "id": "juan-gris-west-patio-east-wall",
+      "name": "Juan Gris west \u00b7 Patio 8 east end wall",
+      "area": "north-lanes",
+      "points": [
+        [
+          -195.33,
+          -9.57
+        ],
+        [
+          -197.43,
+          -13.17
+        ]
+      ],
+      "height": 1.75,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Inferred white front-patio partition wall traced from Esri World Imagery zoom 19 projecting perpendicular from the 6165501UF1366N_part4 townhouse party-wall recess to the outer Juan Gris patio wall."
     }
   ]
 }

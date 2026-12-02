@@ -1298,6 +1298,38 @@
     "lane_walls.json:dali-north-patio-wall-2": {
       "level": "inferred",
       "why": "Front garden wall south of the north-pool passage opening in front of 6265201UF1366N_part6; inferred from IMG_2476 background and Esri aerial."
+    },
+    "lane_walls.json:juan-gris-west-patio-div-1-2": {
+      "level": "inferred",
+      "why": "Front-patio partition wall between terraced townhouses on 6165501UF1366N_part4, inferred from Esri aerial and Catastro facade party-wall bays."
+    },
+    "lane_walls.json:juan-gris-west-patio-div-2-3": {
+      "level": "inferred",
+      "why": "Front-patio partition wall between terraced townhouses on 6165501UF1366N_part4, inferred from Esri aerial and Catastro facade party-wall bays."
+    },
+    "lane_walls.json:juan-gris-west-patio-div-3-4": {
+      "level": "inferred",
+      "why": "Front-patio partition wall between terraced townhouses on 6165501UF1366N_part4, inferred from Esri aerial and Catastro facade party-wall bays."
+    },
+    "lane_walls.json:juan-gris-west-patio-div-4-5": {
+      "level": "inferred",
+      "why": "Front-patio partition wall between terraced townhouses on 6165501UF1366N_part4, inferred from Esri aerial and Catastro facade party-wall bays."
+    },
+    "lane_walls.json:juan-gris-west-patio-div-5-6": {
+      "level": "inferred",
+      "why": "Front-patio partition wall between terraced townhouses on 6165501UF1366N_part4, inferred from Esri aerial and Catastro facade party-wall bays."
+    },
+    "lane_walls.json:juan-gris-west-patio-div-6-7": {
+      "level": "inferred",
+      "why": "Front-patio partition wall between terraced townhouses on 6165501UF1366N_part4, inferred from Esri aerial and Catastro facade party-wall bays."
+    },
+    "lane_walls.json:juan-gris-west-patio-div-7-8": {
+      "level": "inferred",
+      "why": "Front-patio partition wall between terraced townhouses on 6165501UF1366N_part4, inferred from Esri aerial and Catastro facade party-wall bays."
+    },
+    "lane_walls.json:juan-gris-west-patio-east-wall": {
+      "level": "inferred",
+      "why": "Front-patio partition wall between terraced townhouses on 6165501UF1366N_part4, inferred from Esri aerial and Catastro facade party-wall bays."
     }
   },
   "gaps": [
