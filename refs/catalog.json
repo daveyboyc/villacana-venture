@@ -25447,6 +25447,14 @@
    "lane_walls.json:juan-gris-dali-bed",
    "lane_walls.json:juan-gris-west-pergola-bed",
    "lane_walls.json:dali-nw-corner-wall",
+   "lane_walls.json:juan-gris-west-patio-div-1-2",
+   "lane_walls.json:juan-gris-west-patio-div-2-3",
+   "lane_walls.json:juan-gris-west-patio-div-3-4",
+   "lane_walls.json:juan-gris-west-patio-div-4-5",
+   "lane_walls.json:juan-gris-west-patio-div-5-6",
+   "lane_walls.json:juan-gris-west-patio-div-6-7",
+   "lane_walls.json:juan-gris-west-patio-div-7-8",
+   "lane_walls.json:juan-gris-west-patio-east-wall",
    "loira_boundary.json:loira-resort-wall",
    "juan_gris_pergolas.json:juan-gris-pergola-west",
    "ground_plan_north_lanes.json:juan-gris-paving"
@@ -25459,8 +25467,8 @@
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
    "lane_walls.json:juan-gris-west-patio-wall",
-   "lane_walls.json:juan-gris-west-pergola-bed",
-   "ground_plan_north_lanes.json:juan-gris-paving"
+   "lane_walls.json:juan-gris-west-patio-div-7-8",
+   "lane_walls.json:juan-gris-west-pergola-bed"
   ],
   "subject": "Terracotta paving, wall and grille along Juan Gris"
  },
@@ -25543,6 +25551,14 @@
    "lane_walls.json:juan-gris-dali-bed",
    "lane_walls.json:juan-gris-west-pergola-bed",
    "lane_walls.json:dali-nw-corner-wall",
+   "lane_walls.json:juan-gris-west-patio-div-1-2",
+   "lane_walls.json:juan-gris-west-patio-div-2-3",
+   "lane_walls.json:juan-gris-west-patio-div-3-4",
+   "lane_walls.json:juan-gris-west-patio-div-4-5",
+   "lane_walls.json:juan-gris-west-patio-div-5-6",
+   "lane_walls.json:juan-gris-west-patio-div-6-7",
+   "lane_walls.json:juan-gris-west-patio-div-7-8",
+   "lane_walls.json:juan-gris-west-patio-east-wall",
    "loira_boundary.json:loira-resort-wall",
    "juan_gris_pergolas.json:juan-gris-pergola-west"
   ],

@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 641,
+  "features": 649,
   "photosCitedByModel": 299,
-  "modelFeaturesWithPhotoCitations": 356
+  "modelFeaturesWithPhotoCitations": 364
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -24975,6 +24975,14 @@
     "lane_walls.json:juan-gris-dali-bed",
     "lane_walls.json:juan-gris-west-pergola-bed",
     "lane_walls.json:dali-nw-corner-wall",
+    "lane_walls.json:juan-gris-west-patio-div-1-2",
+    "lane_walls.json:juan-gris-west-patio-div-2-3",
+    "lane_walls.json:juan-gris-west-patio-div-3-4",
+    "lane_walls.json:juan-gris-west-patio-div-4-5",
+    "lane_walls.json:juan-gris-west-patio-div-5-6",
+    "lane_walls.json:juan-gris-west-patio-div-6-7",
+    "lane_walls.json:juan-gris-west-patio-div-7-8",
+    "lane_walls.json:juan-gris-west-patio-east-wall",
     "loira_boundary.json:loira-resort-wall",
     "juan_gris_pergolas.json:juan-gris-pergola-west",
     "ground_plan_north_lanes.json:juan-gris-paving"
@@ -25050,6 +25058,14 @@
     "lane_walls.json:juan-gris-dali-bed",
     "lane_walls.json:juan-gris-west-pergola-bed",
     "lane_walls.json:dali-nw-corner-wall",
+    "lane_walls.json:juan-gris-west-patio-div-1-2",
+    "lane_walls.json:juan-gris-west-patio-div-2-3",
+    "lane_walls.json:juan-gris-west-patio-div-3-4",
+    "lane_walls.json:juan-gris-west-patio-div-4-5",
+    "lane_walls.json:juan-gris-west-patio-div-5-6",
+    "lane_walls.json:juan-gris-west-patio-div-6-7",
+    "lane_walls.json:juan-gris-west-patio-div-7-8",
+    "lane_walls.json:juan-gris-west-patio-east-wall",
     "loira_boundary.json:loira-resort-wall",
     "juan_gris_pergolas.json:juan-gris-pergola-west"
    ],
