@@ -3,6 +3,7 @@ import data from "../data/dali_car_park_details.json";
 import layout from "../data/dali_cervantes.json";
 import threshold from "../data/dali_cervantes_threshold.json";
 import { carParkCar, type CarStyle } from "./car-park-cars";
+import { clippedHedge, looseShrub, wallClimber } from "./clipped-plants";
 import { daliDressedFence } from "./dali-street";
 import { daliStripSurface } from "./dali-strip-levels";
 import { closestOnSegment, pointInRing } from "./geom";
@@ -290,6 +291,111 @@ export function addDaliCarParkDetails(scene: THREE.Scene): void {
 
   const [px, pz] = sea.coastalPalm.at as Vec2;
   addPlant("palm", px, siteY(px, pz) + 0.25, pz, sea.coastalPalm.scale);
+
+  // 6. Northern Dalí hedges, flowering borders, bougainvillea climbers, arched-gateway wall lanterns & apron dog-waste bin.
+  const north = data.northDaliDetails;
+  const surfaceAt = (x: number, z: number) => daliStripSurface(x, z) ?? (siteY(x, z) + ASPHALT + 0.12);
+  for (const h of north.hedges) {
+    const a = h.from as Vec2, b = h.to as Vec2;
+    const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const rotY = -Math.atan2(b[1] - a[1], b[0] - a[0]);
+    if (h.kind === "low-border") {
+      const count = Math.max(3, Math.round(len / 1.1));
+      for (let k = 0; k < count; k++) {
+        const t = (k + 0.5) / count;
+        const bx = a[0] + (b[0] - a[0]) * t, bz = a[1] + (b[1] - a[1]) * t;
+        const clump = looseShrub({
+          width: Math.min(1.2, len / count + 0.18),
+          depth: h.depth,
+          height: h.height * (0.85 + ((k * 29) % 10) * 0.03),
+          seed: h.seed + k * 23,
+          leaf: "small",
+          leafSize: [0.06, 0.04],
+          greens: ["#2f5525", "#3f6a30", "#4f7c3a"],
+          stems: 3,
+          flowers: { count: 22, colour: h.flowerColour, size: 0.05 },
+        });
+        clump.name = `${h.id}-${k}`;
+        clump.position.set(bx, surfaceAt(bx, bz) - 0.02, bz);
+        clump.rotation.y = rotY;
+        root.add(clump);
+      }
+    } else {
+      const hedge = clippedHedge({
+        length: len,
+        depth: h.depth,
+        height: h.height,
+        seed: h.seed,
+        clip: 4.0,
+        density: 190,
+        leaf: "glossy",
+        leafSize: [0.09, 0.12],
+        greens: ["#2c5223", "#3a652b", "#497635"],
+        inside: "#1d3517",
+        flowers: { count: Math.round(len * 18), colour: h.flowerColour, size: [0.075, 0.075] },
+      });
+      hedge.name = h.id;
+      hedge.position.set(mx, surfaceAt(mx, mz) - 0.02, mz);
+      hedge.rotation.y = rotY;
+      root.add(hedge);
+    }
+  }
+  for (const cl of north.climbers) {
+    const [cx, cz] = cl.at as Vec2;
+    const vine = wallClimber({
+      length: cl.length,
+      height: cl.height,
+      depth: cl.depth,
+      seed: cl.seed,
+      flowers: 48,
+      flowerColour: cl.flowerColour,
+      sparse: true,
+    });
+    const holder = new THREE.Group();
+    holder.name = cl.id;
+    vine.position.set(-cl.length / 2, 0, 0);
+    holder.add(vine);
+    holder.position.set(cx, surfaceAt(cx, cz), cz);
+    holder.rotation.y = Math.atan2(cl.face[0], cl.face[1]);
+    root.add(holder);
+  }
+  const lanternIron = new THREE.MeshStandardMaterial({ color: "#202326", roughness: 0.55, metalness: 0.45 });
+  const lanternGlow = new THREE.MeshStandardMaterial({ color: "#fff1c6", emissive: "#e8b44c", emissiveIntensity: 0.4, roughness: 0.4 });
+  for (const gl of north.gatewayLanterns) {
+    const [gx2, gz2] = gl.at as Vec2;
+    const lamp2 = new THREE.Group();
+    lamp2.name = gl.id;
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.16), lanternIron);
+    arm.position.set(0, 0, 0.08);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.068, 0.24, 6), lanternGlow);
+    body.position.set(0, 0.12, 0.14);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.135, 0.11, 6), lanternIron);
+    cap.position.set(0, 0.29, 0.14);
+    lamp2.add(arm, body, cap);
+    lamp2.position.set(gx2, surfaceAt(gx2, gz2) + gl.y, gz2);
+    lamp2.rotation.y = Math.atan2(gl.face[0], gl.face[1]);
+    root.add(lamp2);
+  }
+  {
+    // White dog-waste bin & dark-green bag dispenser beside the Cervantes apron mailbox pier (IMG_2267, IMG_3089).
+    const db = north.dogBin;
+    const [dx2, dz2] = db.at as Vec2;
+    const binGroup = new THREE.Group();
+    binGroup.name = db.id;
+    const binWhite = new THREE.MeshStandardMaterial({ color: "#f3f1eb", roughness: 0.5 });
+    const binGreen = new THREE.MeshStandardMaterial({ color: "#254032", roughness: 0.65 });
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 1.12, 8), binGreen);
+    post.position.y = 0.56;
+    const bin = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.34, 0.18), binWhite);
+    bin.position.set(0, 0.68, 0.08);
+    const disp = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 0.14), binGreen);
+    disp.position.set(0, 1.0, 0.07);
+    for (const m of [post, bin, disp]) { m.castShadow = m.receiveShadow = true; binGroup.add(m); }
+    binGroup.position.set(dx2, surfaceAt(dx2, dz2), dz2);
+    binGroup.rotation.y = Math.atan2(db.face[0], db.face[1]);
+    root.add(binGroup);
+  }
 
   // Emit sprites inside `root` (noDrape = true) so drapeScene does not lift them twice.
   root.userData.decorationClearance = scene.userData.decorationClearance;

@@ -13,6 +13,7 @@ Pintor Dalí, its car park and bays, the outer chain-link fence, the seaward tur
 - 16 November 2026: IMG_2985/2986 show the foot of the arcade ramp: flared rounded white kerbs and a three-groove concrete threshold onto the asphalt. IMG_2987/2988: the west side of the street is a continuous clipped ivy hedge about 2 m high on a white kerb, eucalyptus behind. IMG_2989: the seaward end has a curved yellow kerb line and a white wall with a no-parking sign under a green mesh fence to the beach.
 - 19 November 2026 (IMG_3082-3089): the house-side lawn strip south of the Cervantes apron carries giant white bird-of-paradise clumps (Strelitzia nicolai, one in flower), a gnarled leaning jacaranda at its west edge and short green bollard lamps with white globes by the path kerb; a loquat overhangs the path from a front garden. The strip and path continue south past the traced crossing zone. North of the apron the raised white planter (mailbox on its pier) holds a multi-trunked fan palm clump, orange Strelitzia reginae and purple trailing flowers; a sago cycad grows in the garden east of the path. Trees placed in data/objects.json from the photos, ±1.5-4 m. Levels (data/dali_strip_levels.json, src/dali-strip-levels.ts): north of the apron the lawn is a raised bed with a white kerb wall about 0.35 m above the path. South of it a 0.14 m kerb edges the path and the lawn rises to the parking. The path sits 0.35 m below the parking level, as the PNOA-LiDAR 2020-21 survey reads it, and the step closes about 22 m south of IMG_3082.
 - 28 November 2026 (Dalí car park review): fixed the dali-street-scene group level bug where drapeScene rigidly lifted the entire 230 m group by siteY(mid) (~1.1 m), which had double-draped the generated sidewalk ~1.1 m into the air, buried the north plinth/curb/hedge/lanterns and floated the south ones; plinth and curb are now terrain-following ribbons, hedge pieces and house-side lanterns sit on live siteY/daliStripSurface, addSidewalk no longer overlaps the south arch approach or seaward coastal wall, duplicate threshold kerbs (dali-curb-1-*) are skipped in favour of dali-strip-levels, and the coastal wall footing is grounded on the sloped asphalt. Added Show-details pass (data/dali_car_park_details.json, src/dali-car-park-details.ts): 16 parked cars (carParkCar) in marked bay centres, west eucalyptus tree screen behind the hedge, five south lawn-strip bollard lamps, Eva-corner CCTV post, and seaward turning-area yellow line, two no-parking signs, modern pole lamp, gate shrub and coastal palm. Still open: house-side arches/balconies/frontage details and solved ground cameras along Dalí.
+- 1 December 2026 (northern Dalí path & NW corner): completed the missing 30 m NW corner terracotta footpath and white kerb from the Calle de Juan Gris mouth south along 6165501UF1366N_part4/part3/part5 and turning east around the north head of bayRing[0] into the house-side sidewalk (src/dali-street.ts); fixed addSidewalk building clips along 6265201UF1366N_part3 and 6264601UF1366S_part1; added the photographed parking-edge 1-tile terracotta border along bayRing[0] and dali-lawn-strip-1 (src/dali-strip-levels.ts), the arched-gateway terracotta crossing apron and sloped white wing wall (IMG_2267, IMG_2477, IMG_2478, IMG_3089), three inferred northern garden walls (data/lane_walls.json), a tidied loira-west-verge NW bend, two northern house-side lanterns, two northern parked cars and northern Dalí hedges/bougainvillea/gateway lanterns/dog-waste bin in Show details (data/dali_car_park_details.json).
 
 ## Read first
 
@@ -179,15 +180,19 @@ graph LR
   F24 --> PIMG_2696_jpg(["IMG_2696"])
   F24 --> PIMG_2697_jpg(["IMG_2697"])
   F24 --> PIMG_2698_jpg(["IMG_2698"])
-  A --> F25["Calle de Jorge 39–67 passage, from the south-pool lawn into Pintor Dalí · unreviewed"]
-  F25 --> PIMG_2283_jpg(["IMG_2283"])
-  F25 --> PIMG_2294_jpg(["IMG_2294"])
-  F25 --> PIMG_2295_jpg(["IMG_2295"])
-  F25 --> PIMG_2639_jpg(["IMG_2639"])
-  F25 --> PIMG_2640_jpg(["IMG_2640"])
-  F25 --> PIMG_2641_jpg(["IMG_2641"])
-  F25 --> PIMG_2642_jpg(["IMG_2642"])
-  F25 --> PIMG_2645_jpg(["IMG_2645"])
+  A --> F25["Pintor Dalí north · front garden wall west of 6165501UF1366N_part2 · unreviewed"]
+  F25 --> PIMG_2476_jpg(["IMG_2476"])
+  A --> F26["Pintor Dalí north · front garden wall west of 6265201UF1366N_part6 · unreviewed"]
+  F26 --> PIMG_2476_jpg(["IMG_2476"])
+  A --> F27["Calle de Jorge 39–67 passage, from the south-pool lawn into Pintor Dalí · unreviewed"]
+  F27 --> PIMG_2283_jpg(["IMG_2283"])
+  F27 --> PIMG_2294_jpg(["IMG_2294"])
+  F27 --> PIMG_2295_jpg(["IMG_2295"])
+  F27 --> PIMG_2639_jpg(["IMG_2639"])
+  F27 --> PIMG_2640_jpg(["IMG_2640"])
+  F27 --> PIMG_2641_jpg(["IMG_2641"])
+  F27 --> PIMG_2642_jpg(["IMG_2642"])
+  F27 --> PIMG_2645_jpg(["IMG_2645"])
 ```
 
 ## Placement evidence
@@ -221,6 +226,8 @@ graph LR
 | `jorge_lane.json:jorge-lane-gateway` | disputed | differs | open discrepancy photo-discrepancy:d9aa2b2456ecf4d4 |
 | `jorge_lane.json:jorge-lane-middle` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `jorge_lane.json:jorge-lane-west` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:dali-north-patio-wall-1` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `lane_walls.json:dali-north-patio-wall-2` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `south_pool_passage.json:south-pool-dali-passage` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 
 ## Photo checks
@@ -262,6 +269,7 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2277.jpg](../../public/photos-ref/IMG_2277.jpg) | ground | layout, materials | Pintor Dalí: aisle, outer fence and white curb **Looks at:** The aisle, white curb and chain-link fence toward the sea. _Used by: dali_car_park_details.json:dali-car-park-details, dali_street.json:dali-fence-plinth._ |
 | [IMG_2294.jpg](../../public/photos-ref/IMG_2294.jpg) | ground | levels, layout | Dalí seaward end: flagstone approach to arch _Used by: south_pool_passage.json:south-pool-dali-passage, door_sills.json:dali-south-arch-approach._ |
 | [IMG_2295.jpg](../../public/photos-ref/IMG_2295.jpg) | ground | layout, facades | Dalí seaward end: covered access and shutters _Used by: south_pool_passage.json:south-pool-dali-passage, door_sills.json:dali-south-arch-approach._ |
+| [IMG_2476.jpg](../../public/photos-ref/IMG_2476.jpg) | ground | layout, facades | Calle Pintor Dalí looking north _Used by: lane_walls.json:dali-north-patio-wall-1, lane_walls.json:dali-north-patio-wall-2._ |
 | [IMG_2525.jpg](../../public/photos-ref/IMG_2525.jpg) | ground | layout, facades, planting, materials | Dali car park bays and the white houses along its east side _Used by: dali_car_park_details.json:dali-car-park-details._ |
 | [IMG_2989.jpg](../../public/photos-ref/IMG_2989.jpg) | ground | layout, signage, materials, view | Seaward end of Pintor Dalí: yellow kerb line, no-parking sign and mesh fence to the sea **Looks at:** seaward end of Pintor Dalí where it meets the beach fence. _Used by: dali_car_park_details.json:dali-car-park-details._ |
 | [IMG_2524.jpg](../../public/photos-ref/IMG_2524.jpg) | ground | layout, view, materials | Dali car park looking south: white kerb, chain-link fence, houses at far end **Note:** Pin lies on the west edge of the car park (GPS ±3.7 m); the west boundary fence runs along the right of frame. _Used by: dali_car_park_details.json:dali-car-park-details._ |
@@ -287,7 +295,6 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2558.jpg](../../public/photos-ref/IMG_2558.jpg) | ground | layout, materials, planting | Terracotta footpath with kerbed planters leading to a brown gate **Note:** Pin altitude 9.3 m reads 'above ground', but the picture is at ground level (GPS height noise). |
 | [IMG_2701.jpg](../../public/photos-ref/IMG_2701.jpg) | ground | layout, materials, planting | Small tiled forecourt at the Dali kerb with a lantern **Note:** Altitude reads above 9 m, but the picture is at eye level on the lane (GPS height noise). |
 | [IMG_2985.jpg](../../public/photos-ref/IMG_2985.jpg) | ground | levels, materials, layout | Foot of the flagstone ramp: flared white kerbs and grooved threshold onto Dalí **Looks at:** foot of the arcade ramp at Pintor Dalí. |
-| [IMG_2476.jpg](../../public/photos-ref/IMG_2476.jpg) | ground | layout, facades | Calle Pintor Dalí looking north |
 | [IMG_2700.jpg](../../public/photos-ref/IMG_2700.jpg) | ground | layout, planting | Dali car park aisle with white kerbs and frontage planters |
 | [IMG_2986.jpg](../../public/photos-ref/IMG_2986.jpg) | ground | levels, materials | Grooved concrete threshold between the flagstone ramp and the Dalí asphalt **Looks at:** threshold strip at the foot of the arcade ramp. |
 | [IMG_3085.jpg](../../public/photos-ref/IMG_3085.jpg) | ground | planting, facades | Dalí house-side path under a loquat, garden walls with bougainvillea **Looks at:** loquat over the house-side path. |
