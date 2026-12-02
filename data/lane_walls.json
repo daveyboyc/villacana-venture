@@ -821,6 +821,76 @@
         "IMG_3155.jpg"
       ],
       "basis": "Low white planting kerb continuing from juan-gris-west-bed west under the west pergola to meet juan-gris-dali-bed (IMG_3153, IMG_3155)."
+    },
+    {
+      "id": "dali-nw-corner-wall",
+      "name": "Pintor Dal\u00ed NW corner \u00b7 white garden wall returning from Juan Gris to 6165501UF1366N_part4",
+      "area": "dali",
+      "points": [
+        [
+          -227.09,
+          2.96
+        ],
+        [
+          -225.54,
+          8.06
+        ]
+      ],
+      "height": 1.65,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "basis": "Inferred white corner garden wall closing the NW patio corner between juan-gris-dali-patio-wall and 6165501UF1366N_part4 along Esri aerial imagery, staying clear east of the NW Dal\u00ed corner footpath."
+    },
+    {
+      "id": "dali-north-patio-wall-1",
+      "name": "Pintor Dal\u00ed north \u00b7 front garden wall west of 6165501UF1366N_part2",
+      "area": "dali",
+      "points": [
+        [
+          -209.89,
+          28.08
+        ],
+        [
+          -203.8,
+          40.91
+        ]
+      ],
+      "height": 1.45,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_2476.jpg"
+      ],
+      "basis": "Inferred white front garden wall running along the house side of the northern Dal\u00ed footpath in front of stepped-back 6165501UF1366N_part2 (visible in the north background of IMG_2476 and Esri aerial)."
+    },
+    {
+      "id": "dali-north-patio-wall-2",
+      "name": "Pintor Dal\u00ed north \u00b7 front garden wall west of 6265201UF1366N_part6",
+      "area": "dali",
+      "points": [
+        [
+          -202.25,
+          44.17
+        ],
+        [
+          -198.82,
+          51.39
+        ]
+      ],
+      "height": 1.45,
+      "thickness": 0.2,
+      "raise": 0.25,
+      "doors": [],
+      "evidence": [
+        "IMG_2476.jpg"
+      ],
+      "basis": "Inferred white front garden wall continuing south of the north-pool passage gap in front of stepped-back 6265201UF1366N_part6 up to 6265201UF1366N_part3 (IMG_2476 background and Esri aerial)."
     }
   ]
 }

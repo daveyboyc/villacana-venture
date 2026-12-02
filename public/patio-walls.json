@@ -2,7 +2,7 @@
   "version": 1,
   "scope": "Existing explicit patio/garden wall axes in six source files, all standing zero-storey registry enclosures, and wall-related recorded gaps. Other renderer-specific retaining walls, planter rims and generated filler are not patio-wall traces. Other wall/patio/terrace model groups are included as context only, without wall quantities. Physical resort-wide wall survey remains incomplete.",
   "totals": {
-    "wall": 34,
+    "wall": 37,
     "kerb": 10,
     "enclosure": 23,
     "gap": 29,
@@ -2704,6 +2704,106 @@
       ],
       "confidence": "estimated",
       "basis": "Low white planting kerb continuing from juan-gris-west-bed west under the west pergola to meet juan-gris-dali-bed (IMG_3153, IMG_3155).",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:dali-nw-corner-wall",
+      "name": "Pintor Dalí NW corner · white garden wall returning from Juan Gris to 6165501UF1366N_part4",
+      "kind": "wall",
+      "points": [
+        [
+          -227.09,
+          2.96
+        ],
+        [
+          -225.54,
+          8.06
+        ]
+      ],
+      "areas": [
+        "north-lanes"
+      ],
+      "heightM": 1.65,
+      "thicknessM": 0.2,
+      "lengthM": 5.33,
+      "grossFaceM2": 8.8,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_3153.jpg",
+        "IMG_3155.jpg"
+      ],
+      "confidence": "inferred",
+      "basis": "Inferred white corner garden wall closing the NW patio corner between juan-gris-dali-patio-wall and 6165501UF1366N_part4 along Esri aerial imagery, staying clear east of the NW Dalí corner footpath.",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:dali-north-patio-wall-1",
+      "name": "Pintor Dalí north · front garden wall west of 6165501UF1366N_part2",
+      "kind": "wall",
+      "points": [
+        [
+          -209.89,
+          28.08
+        ],
+        [
+          -203.8,
+          40.91
+        ]
+      ],
+      "areas": [
+        "dali"
+      ],
+      "heightM": 1.45,
+      "thicknessM": 0.2,
+      "lengthM": 14.2,
+      "grossFaceM2": 20.59,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_2476.jpg"
+      ],
+      "confidence": "inferred",
+      "basis": "Inferred white front garden wall running along the house side of the northern Dalí footpath in front of stepped-back 6165501UF1366N_part2 (visible in the north background of IMG_2476 and Esri aerial).",
+      "placement": "unreviewed",
+      "solvedCameras": [],
+      "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",
+      "levelRefs": []
+    },
+    {
+      "id": "lane_walls.json:dali-north-patio-wall-2",
+      "name": "Pintor Dalí north · front garden wall west of 6265201UF1366N_part6",
+      "kind": "wall",
+      "points": [
+        [
+          -202.25,
+          44.17
+        ],
+        [
+          -198.82,
+          51.39
+        ]
+      ],
+      "areas": [
+        "dali"
+      ],
+      "heightM": 1.45,
+      "thicknessM": 0.2,
+      "lengthM": 7.99,
+      "grossFaceM2": 11.59,
+      "openings": [],
+      "routeOpenings": [],
+      "evidence": [
+        "IMG_2476.jpg"
+      ],
+      "confidence": "inferred",
+      "basis": "Inferred white front garden wall continuing south of the north-pool passage gap in front of stepped-back 6265201UF1366N_part6 up to 6265201UF1366N_part3 (IMG_2476 background and Esri aerial).",
       "placement": "unreviewed",
       "solvedCameras": [],
       "levelState": "Unresolved wall-top datum; model height is not a surveyed elevation.",

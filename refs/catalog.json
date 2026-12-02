@@ -7840,7 +7840,10 @@
    "altitude": 7.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "lane_walls.json:dali-north-patio-wall-1",
+   "lane_walls.json:dali-north-patio-wall-2"
+  ],
   "looksAt": [
    -197.9,
    74.8
@@ -25443,6 +25446,7 @@
    "lane_walls.json:juan-gris-dali-patio-wall",
    "lane_walls.json:juan-gris-dali-bed",
    "lane_walls.json:juan-gris-west-pergola-bed",
+   "lane_walls.json:dali-nw-corner-wall",
    "loira_boundary.json:loira-resort-wall",
    "juan_gris_pergolas.json:juan-gris-pergola-west",
    "ground_plan_north_lanes.json:juan-gris-paving"
@@ -25538,6 +25542,7 @@
    "lane_walls.json:juan-gris-dali-patio-wall",
    "lane_walls.json:juan-gris-dali-bed",
    "lane_walls.json:juan-gris-west-pergola-bed",
+   "lane_walls.json:dali-nw-corner-wall",
    "loira_boundary.json:loira-resort-wall",
    "juan_gris_pergolas.json:juan-gris-pergola-west"
   ],

@@ -1286,6 +1286,18 @@
     "lane_walls.json:juan-gris-west-pergola-bed": {
       "level": "estimated",
       "why": "Low white planting kerb continuing juan-gris-west-bed west under the west pergola to juan-gris-dali-bed (IMG_3153, IMG_3155); unsolved cameras."
+    },
+    "lane_walls.json:dali-nw-corner-wall": {
+      "level": "inferred",
+      "why": "Corner garden wall closing the NW patio between Juan Gris and 6165501UF1366N_part4; inferred from Esri aerial and far west background of IMG_3153-3155."
+    },
+    "lane_walls.json:dali-north-patio-wall-1": {
+      "level": "inferred",
+      "why": "Front garden wall behind the northern Dal\u00ed footpath in front of 6165501UF1366N_part2; inferred from IMG_2476 background and Esri aerial."
+    },
+    "lane_walls.json:dali-north-patio-wall-2": {
+      "level": "inferred",
+      "why": "Front garden wall south of the north-pool passage opening in front of 6265201UF1366N_part6; inferred from IMG_2476 background and Esri aerial."
     }
   },
   "gaps": [

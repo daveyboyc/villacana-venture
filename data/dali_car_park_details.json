@@ -1,6 +1,6 @@
 {
   "id": "dali-car-park-details",
-  "name": "Pintor Dalí car park: parked cars, west eucalyptus tree screen, lawn-strip bollard lamps, Eva-corner CCTV post and seaward turning area details",
+  "name": "Pintor Dal\u00ed car park: parked cars, west eucalyptus tree screen, lawn-strip bollard lamps, Eva-corner CCTV post and seaward turning area details",
   "evidence": [
     "IMG_2269.jpg",
     "IMG_2270.jpg",
@@ -24,91 +24,455 @@
     "IMG_3084.jpg",
     "IMG_3086.jpg"
   ],
-  "trust": "Estimated (28 Nov 2026). All Show-details placements read from ground-level photos of Pintor Dalí; no camera along Dalí is solved yet, so none of these positions is measured.",
+  "trust": "Estimated (28 Nov 2026). All Show-details placements read from ground-level photos of Pintor Dal\u00ed; no camera along Dal\u00ed is solved yet, so none of these positions is measured.",
   "parkedCars": {
     "trust": "Estimated scale references in Show details only (IMG_2269, IMG_2270, IMG_2278, IMG_2524, IMG_2525, IMG_2526, IMG_2554, IMG_2699, IMG_3082, IMG_3086). Placed at exact marked bay centres derived from data/dali_cervantes.json bayLine and bayRings, clear of Cervantes crossing, Eva, Patricia, Jorge and the south arch approach; no solved camera yet.",
     "items": [
-      { "ring": 0, "bay": 2, "style": "hatchback", "color": "#e8eaec", "reversed": false },
-      { "ring": 0, "bay": 5, "style": "suv", "color": "#3d4247", "reversed": true },
-      { "ring": 0, "bay": 9, "style": "sedan", "color": "#263a52", "reversed": false },
-      { "ring": 0, "bay": 13, "style": "hatchback", "color": "#c4c7ca", "reversed": true },
-      { "ring": 0, "bay": 17, "style": "suv", "color": "#2f4e73", "reversed": false },
-      { "ring": 1, "bay": 2, "style": "suv", "color": "#2c3136", "reversed": true },
-      { "ring": 1, "bay": 5, "style": "hatchback", "color": "#f0f1ee", "reversed": false },
-      { "ring": 1, "bay": 9, "style": "sedan", "color": "#6e7378", "reversed": true },
-      { "ring": 1, "bay": 13, "style": "hatchback", "color": "#4f657a", "reversed": false },
-      { "ring": 1, "bay": 16, "style": "suv", "color": "#d6d9dc", "reversed": true },
-      { "ring": 2, "bay": 2, "style": "hatchback", "color": "#585c60", "reversed": false },
-      { "ring": 2, "bay": 6, "style": "suv", "color": "#edece6", "reversed": true },
-      { "ring": 2, "bay": 10, "style": "sedan", "color": "#b4322e", "reversed": false },
-      { "ring": 2, "bay": 14, "style": "hatchback", "color": "#c8b99e", "reversed": true },
-      { "ring": 3, "bay": 2, "style": "suv", "color": "#484e54", "reversed": false },
-      { "ring": 3, "bay": 6, "style": "hatchback", "color": "#e4e6e8", "reversed": true }
+      {
+        "ring": 0,
+        "bay": 15,
+        "style": "hatchback",
+        "color": "#1e4d92",
+        "reversed": true
+      },
+      {
+        "ring": 0,
+        "bay": 1,
+        "style": "suv",
+        "color": "#2b3036",
+        "reversed": false
+      },
+      {
+        "ring": 0,
+        "bay": 2,
+        "style": "hatchback",
+        "color": "#e8eaec",
+        "reversed": false
+      },
+      {
+        "ring": 0,
+        "bay": 5,
+        "style": "suv",
+        "color": "#3d4247",
+        "reversed": true
+      },
+      {
+        "ring": 0,
+        "bay": 9,
+        "style": "sedan",
+        "color": "#263a52",
+        "reversed": false
+      },
+      {
+        "ring": 0,
+        "bay": 13,
+        "style": "hatchback",
+        "color": "#c4c7ca",
+        "reversed": true
+      },
+      {
+        "ring": 0,
+        "bay": 17,
+        "style": "suv",
+        "color": "#2f4e73",
+        "reversed": false
+      },
+      {
+        "ring": 1,
+        "bay": 2,
+        "style": "suv",
+        "color": "#2c3136",
+        "reversed": true
+      },
+      {
+        "ring": 1,
+        "bay": 5,
+        "style": "hatchback",
+        "color": "#f0f1ee",
+        "reversed": false
+      },
+      {
+        "ring": 1,
+        "bay": 9,
+        "style": "sedan",
+        "color": "#6e7378",
+        "reversed": true
+      },
+      {
+        "ring": 1,
+        "bay": 13,
+        "style": "hatchback",
+        "color": "#4f657a",
+        "reversed": false
+      },
+      {
+        "ring": 1,
+        "bay": 16,
+        "style": "suv",
+        "color": "#d6d9dc",
+        "reversed": true
+      },
+      {
+        "ring": 2,
+        "bay": 2,
+        "style": "hatchback",
+        "color": "#585c60",
+        "reversed": false
+      },
+      {
+        "ring": 2,
+        "bay": 6,
+        "style": "suv",
+        "color": "#edece6",
+        "reversed": true
+      },
+      {
+        "ring": 2,
+        "bay": 10,
+        "style": "sedan",
+        "color": "#b4322e",
+        "reversed": false
+      },
+      {
+        "ring": 2,
+        "bay": 14,
+        "style": "hatchback",
+        "color": "#c8b99e",
+        "reversed": true
+      },
+      {
+        "ring": 3,
+        "bay": 2,
+        "style": "suv",
+        "color": "#484e54",
+        "reversed": false
+      },
+      {
+        "ring": 3,
+        "bay": 6,
+        "style": "hatchback",
+        "color": "#e4e6e8",
+        "reversed": true
+      }
     ]
   },
   "westTreeScreen": {
     "trust": "Estimated from IMG_2269, IMG_2270, IMG_2277, IMG_2278, IMG_2524, IMG_2526, IMG_2987, IMG_2988. Tall eucalyptus and Mediterranean tree screen standing ~3.2 m outside the west chain-link fence and clipped hedge; completely outside the resort boundary.",
     "outward": 3.2,
     "spacing": 11.0,
-    "pattern": ["eucalyptus", "eucalyptus", "tree", "eucalyptus", "palm", "eucalyptus", "tree"]
+    "pattern": [
+      "eucalyptus",
+      "eucalyptus",
+      "tree",
+      "eucalyptus",
+      "palm",
+      "eucalyptus",
+      "tree"
+    ]
   },
   "lawnBollards": {
     "trust": "Estimated from IMG_3082 and IMG_3084 (closes gap:dali-lawn-bollards). Five short dark-green cylindrical bollard lamps (~0.52 m tall) with frosted white globes standing ~0.35 m into the lawn strip west of the house-side footpath kerb south of the Cervantes apron.",
     "height": 0.52,
     "radius": 0.065,
     "items": [
-      [-184.25, 81.9],
-      [-181.55, 87.3],
-      [-178.95, 92.6],
-      [-176.25, 98.1],
-      [-173.45, 103.8]
+      [
+        -184.25,
+        81.9
+      ],
+      [
+        -181.55,
+        87.3
+      ],
+      [
+        -178.95,
+        92.6
+      ],
+      [
+        -176.25,
+        98.1
+      ],
+      [
+        -173.45,
+        103.8
+      ]
     ]
   },
   "cctvPost": {
-    "trust": "Estimated from IMG_2554 and IMG_2555. Dark-green cylindrical post (~3.4 m tall) with two white dome/bullet security cameras mounted at the top, standing on the NW kerb corner of eva-west-lawn-island beside the Dalí parking bay edge.",
-    "at": [-169.15, 118.55],
+    "trust": "Estimated from IMG_2554 and IMG_2555. Dark-green cylindrical post (~3.4 m tall) with two white dome/bullet security cameras mounted at the top, standing on the NW kerb corner of eva-west-lawn-island beside the Dal\u00ed parking bay edge.",
+    "at": [
+      -169.15,
+      118.55
+    ],
     "height": 3.4,
     "yawDeg": -25
   },
   "seawardEnd": {
     "trust": "Estimated from IMG_2281, IMG_2284, IMG_2296, IMG_2297 and IMG_2989. Yellow no-parking kerb line along the tall white coastal wall and turning apron, two circular blue/red no-parking signs (one on the coastal wall, one on the mesh fence), the modern white pole flat-head lamp seaward of the mesh fence, lavender/rosemary shrub beside the pedestrian gate and tall palm behind the wall.",
     "yellowLine": [
-      [-123.6, 232.1],
-      [-117.3, 224.8],
-      [-118.4, 222.5],
-      [-120.2, 221.4]
+      [
+        -123.6,
+        232.1
+      ],
+      [
+        -117.3,
+        224.8
+      ],
+      [
+        -118.4,
+        222.5
+      ],
+      [
+        -120.2,
+        221.4
+      ]
     ],
     "noParkingSigns": [
       {
         "id": "dali-coastal-no-parking-wall",
-        "at": [-120.1, 228.1],
+        "at": [
+          -120.1,
+          228.1
+        ],
         "heightAboveAsphalt": 1.45,
         "radius": 0.22,
-        "normal": [-0.76, 0.65]
+        "normal": [
+          -0.76,
+          0.65
+        ]
       },
       {
         "id": "dali-coastal-no-parking-mesh",
-        "at": [-127.0, 232.15],
+        "at": [
+          -127.0,
+          232.15
+        ],
         "heightAboveAsphalt": 1.35,
         "radius": 0.2,
-        "normal": [-0.11, -0.99]
+        "normal": [
+          -0.11,
+          -0.99
+        ]
       }
     ],
     "seawardLamp": {
-      "at": [-127.1, 233.6],
+      "at": [
+        -127.1,
+        233.6
+      ],
       "height": 4.2,
       "yawDeg": 170
     },
     "gateShrub": {
-      "at": [-122.9, 231.1],
+      "at": [
+        -122.9,
+        231.1
+      ],
       "width": 1.5,
       "depth": 0.75,
       "height": 0.65,
       "yawDeg": -49
     },
     "coastalPalm": {
-      "at": [-115.8, 226.8],
+      "at": [
+        -115.8,
+        226.8
+      ],
       "scale": 1.15
+    }
+  },
+  "northDaliDetails": {
+    "trust": "Estimated from IMG_2267, IMG_2270, IMG_2476, IMG_2477, IMG_2478 and IMG_3089; NW corner plantings north of IMG_2476 are inferred from Esri aerial.",
+    "hedges": [
+      {
+        "id": "dali-north-gateway-hibiscus",
+        "kind": "flowering-hedge",
+        "from": [
+          -198.82,
+          56.93
+        ],
+        "to": [
+          -197.88,
+          58.92
+        ],
+        "height": 0.92,
+        "depth": 0.44,
+        "flowerColour": "#d92b3a",
+        "seed": 2478,
+        "evidence": [
+          "IMG_2478.jpg",
+          "IMG_3089.jpg"
+        ]
+      },
+      {
+        "id": "dali-north-patio-hedge-1",
+        "kind": "flowering-hedge",
+        "from": [
+          -209.73,
+          28.9
+        ],
+        "to": [
+          -204.16,
+          40.64
+        ],
+        "height": 0.85,
+        "depth": 0.28,
+        "flowerColour": "#e25d8a",
+        "seed": 2476,
+        "evidence": [
+          "IMG_2476.jpg"
+        ]
+      },
+      {
+        "id": "dali-north-patio-hedge-2",
+        "kind": "flowering-hedge",
+        "from": [
+          -202.27,
+          44.62
+        ],
+        "to": [
+          -199.19,
+          51.12
+        ],
+        "height": 0.85,
+        "depth": 0.28,
+        "flowerColour": "#e8a820",
+        "seed": 2479,
+        "evidence": [
+          "IMG_2476.jpg"
+        ]
+      },
+      {
+        "id": "dali-footpath1-purple-border",
+        "kind": "low-border",
+        "from": [
+          -187.07,
+          71.27
+        ],
+        "to": [
+          -185.44,
+          74.71
+        ],
+        "height": 0.48,
+        "depth": 0.32,
+        "flowerColour": "#9d5ec4",
+        "seed": 3089,
+        "evidence": [
+          "IMG_3089.jpg",
+          "IMG_2267.jpg"
+        ]
+      }
+    ],
+    "climbers": [
+      {
+        "id": "dali-gateway-bougainvillea-south",
+        "at": [
+          -191.569,
+          65.559
+        ],
+        "face": [
+          -0.8594,
+          0.5113
+        ],
+        "length": 2.2,
+        "height": 2.4,
+        "depth": 0.18,
+        "flowerColour": "#c92b7e",
+        "seed": 2477,
+        "evidence": [
+          "IMG_2477.jpg",
+          "IMG_2267.jpg",
+          "IMG_3089.jpg"
+        ]
+      },
+      {
+        "id": "dali-gateway-bougainvillea-north",
+        "at": [
+          -197.643,
+          54.634
+        ],
+        "face": [
+          -0.8486,
+          0.529
+        ],
+        "length": 2.2,
+        "height": 2.3,
+        "depth": 0.18,
+        "flowerColour": "#c92b7e",
+        "seed": 2475,
+        "evidence": [
+          "IMG_2477.jpg",
+          "IMG_3089.jpg"
+        ]
+      },
+      {
+        "id": "dali-nw-corner-bougainvillea",
+        "at": [
+          -226.45,
+          5.25
+        ],
+        "face": [
+          -0.955,
+          0.295
+        ],
+        "length": 2.6,
+        "height": 1.65,
+        "depth": 0.24,
+        "flowerColour": "#d92b7a",
+        "seed": 3156,
+        "evidence": [
+          "IMG_3153.jpg",
+          "IMG_3155.jpg"
+        ]
+      }
+    ],
+    "gatewayLanterns": [
+      {
+        "id": "dali-gateway-lantern-north",
+        "at": [
+          -194.963,
+          59.707
+        ],
+        "face": [
+          -0.8513,
+          0.5246
+        ],
+        "y": 2.05,
+        "evidence": [
+          "IMG_2477.jpg",
+          "IMG_2478.jpg"
+        ]
+      },
+      {
+        "id": "dali-gateway-lantern-south",
+        "at": [
+          -194.2,
+          61.002
+        ],
+        "face": [
+          -0.8733,
+          0.4873
+        ],
+        "y": 2.05,
+        "evidence": [
+          "IMG_2477.jpg",
+          "IMG_2478.jpg"
+        ]
+      }
+    ],
+    "dogBin": {
+      "id": "dali-apron-dog-bin",
+      "at": [
+        -189.25,
+        76.95
+      ],
+      "face": [
+        -0.9034,
+        0.4287
+      ],
+      "evidence": [
+        "IMG_2267.jpg",
+        "IMG_3089.jpg"
+      ]
     }
   }
 }

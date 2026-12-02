@@ -174,6 +174,20 @@ function addSidewalk(group: THREE.Group): void {
   group.add(solid(evaApron, new THREE.MeshStandardMaterial({ color: "#7f8384", roughness: 1, side: THREE.DoubleSide }), "dali-eva-asphalt-apron"));
   const kerbW = 0.16, lawnW = 0.9, pathW = 1.5;
   const path: number[] = [], lawn: number[] = [], stone: number[] = [];
+  // North edge of dali-lawn-strip-1 (s = 75.66 m) where bayRing[0] meets the arched-gateway crossing apron.
+  const northStripEdge: Vec2 = [-196.84, 62.47];
+  const clearSpan = (a: Vec2, b: Vec2, ox: number, oz: number, target: number): number => {
+    const m: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    if (!insideHouse(shift(a, ox, oz, target)) && !insideHouse(shift(b, ox, oz, target)) && !insideHouse(shift(m, ox, oz, target))) {
+      return target;
+    }
+    for (let d = target - 0.06; d >= kerbW + 0.85; d -= 0.06) {
+      if (!insideHouse(shift(a, ox, oz, d)) && !insideHouse(shift(b, ox, oz, d)) && !insideHouse(shift(m, ox, oz, d))) {
+        return Math.max(kerbW + 0.85, d - 0.04);
+      }
+    }
+    return kerbW + 0.85;
+  };
   for (const ring of layout.parking.bayRings as Vec2[][]) {
     const edge = houseEdge(ring);
     if (!edge) continue;
@@ -187,28 +201,208 @@ function addSidewalk(group: THREE.Group): void {
     const ox = (mid[0] - hit.x) / n, oz = (mid[1] - hit.z) / n;
     const walkMid = shift(mid, ox, oz, kerbW + lawnW + pathW / 2);
     if (insideHouse(walkMid)) continue;
+    const isNorthRun = mid[1] < 78;
+    const edgeLen = Math.hypot(eb[0] - ea[0], eb[1] - ea[1]) || 1;
+    // Unit direction pointing north along bayRing[0] from northStripEdge
+    const northUx = (eb[0] - ea[0]) / edgeLen, northUz = (eb[1] - ea[1]) / edgeLen;
+    const northOfStrip = (p: Vec2) => (p[0] - northStripEdge[0]) * northUx + (p[1] - northStripEdge[1]) * northUz;
+    const rampHeight = (p: Vec2): number => {
+      if (!isNorthRun) return KERB;
+      const d = northOfStrip(p);
+      // Smoothly ramp from KERB (0.12 m) at 6.36 m north down to 0.04 m at 2.36 m north (s = 73.30 m).
+      const t = Math.max(0, Math.min(1, (d - 2.36) / 4.0));
+      return 0.04 + (KERB - 0.04) * t;
+    };
     // Generated filler: in 1 m pieces, left out where the photographed strip (src/dali-strip-levels.ts,
     // IMG_3082-3089), door-sills (footpath kerb / south arch approach) or Calle Eva (src/eva-lane.ts,
     // IMG_2551-2555) already defines the surface.
-    const pieces = Math.max(1, Math.ceil(Math.hypot(eb[0] - ea[0], eb[1] - ea[1])));
+    const pieces = Math.max(1, Math.ceil(edgeLen));
     for (let i = 0; i < pieces; i++) {
       const a: Vec2 = [ea[0] + (eb[0] - ea[0]) * i / pieces, ea[1] + (eb[1] - ea[1]) * i / pieces];
       const b: Vec2 = [ea[0] + (eb[0] - ea[0]) * (i + 1) / pieces, ea[1] + (eb[1] - ea[1]) * (i + 1) / pieces];
       const pm: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
       const samples = [0, 0.3, kerbW + lawnW / 2, kerbW + lawnW + pathW / 2].map((d) => shift(pm, ox, oz, d));
       if (samples.some((p) => inDaliStrip(p[0], p[1]) || inDoorSillReview(p[0], p[1]) || inEvaLane(p[0], p[1]))) continue;
+      // Leave room for the arched-gateway wing wall + crossing apron starting cleanly at s = 73.30 m (2.36 m north of strip).
+      if (isNorthRun && northOfStrip(pm) < 2.36) continue;
+      // Trim width cleanly against any encroaching building face (fixes clips at 6265201UF1366N_part3 and 6264601UF1366S_part1).
+      const span = clearSpan(a, b, ox, oz, kerbW + lawnW + pathW);
+      const localPathW = Math.max(0.75, Math.min(pathW, span - kerbW - 0.28));
+      const localLawnW = Math.max(0.10, Math.min(lawnW, span - kerbW - localPathW));
+      const hA = rampHeight(a), hB = rampHeight(b);
       const k0 = a, k1 = b;
       const l0 = shift(a, ox, oz, kerbW), l1 = shift(b, ox, oz, kerbW);
-      const g0 = shift(a, ox, oz, kerbW + lawnW), g1 = shift(b, ox, oz, kerbW + lawnW);
-      const p0 = shift(a, ox, oz, kerbW + lawnW + pathW), p1 = shift(b, ox, oz, kerbW + lawnW + pathW);
+      const g0 = shift(a, ox, oz, kerbW + localLawnW), g1 = shift(b, ox, oz, kerbW + localLawnW);
+      const p0 = shift(a, ox, oz, kerbW + localLawnW + localPathW), p1 = shift(b, ox, oz, kerbW + localLawnW + localPathW);
       top(stone, k0, k1, l1, l0, KERB + 0.012);
       riser(stone, k0, k1, KERB + 0.012);
-      top(lawn, l0, l1, g1, g0, KERB - 0.01);
-      top(path, g0, g1, p1, p0, KERB);
-      riser(path, g0, g1, KERB);
+      if (isNorthRun && localLawnW > 0.42) {
+        // Photographed single-row terracotta tile strip behind the white bay kerb (IMG_2267, IMG_2477, IMG_3089).
+        const t0 = shift(a, ox, oz, kerbW + 0.30), t1 = shift(b, ox, oz, kerbW + 0.30);
+        top(path, l0, l1, t1, t0, KERB);
+        top(lawn, t0, t1, g1, g0, KERB - 0.01);
+      } else {
+        top(lawn, l0, l1, g1, g0, KERB - 0.01);
+      }
+      // Continuous sloped footpath surface + closed white retaining riser up to lawn height so zero gap opens on the ramp.
+      quad(path, atHeight(g0, hA), atHeight(g1, hB), atHeight(p1, hB), atHeight(p0, hA));
+      riser(stone, g0, g1, KERB);
     }
   }
   if (stone.length) group.add(solid(stone, kerbMat, "dali-sidewalk-kerb"), solid(lawn, grass, "dali-sidewalk-lawn"), solid(path, tiles, "dali-sidewalk"));
+}
+
+/**
+ * Complete the northern Calle Pintor Dalí house-side path around the Juan Gris / Loira NW corner
+ * (s = 7.8..38.3 m), turning east around the north head of bayRing[0] into addSidewalk, plus the
+ * photographed terracotta entrance crossing apron and sloped white wing wall at the north end of
+ * dali-lawn-strip-1 (IMG_2267, IMG_2477, IMG_2478, IMG_3089).
+ */
+function addNorthDaliCornerPath(group: THREE.Group): void {
+  const tiles = new THREE.MeshStandardMaterial({ color: "#ffffff", map: surfaceTexture("paving"), roughness: 0.92, side: THREE.DoubleSide });
+  const grass = new THREE.MeshStandardMaterial({ color: "#6d8a48", map: surfaceTexture("turf"), roughness: 1, side: THREE.DoubleSide });
+  const kerbMat = new THREE.MeshStandardMaterial({ color: "#f7f4ee", roughness: 0.7, side: THREE.DoubleSide });
+  const rpts = road.points as Vec2[];
+
+  // Precompute segment lengths and unit east normals so bend vertex rpts[1] (s = 10.564 m) uses a smooth bisected normal.
+  const segStarts: number[] = [0];
+  const segNormals: Vec2[] = [];
+  for (let i = 0; i < rpts.length - 1; i++) {
+    const a = rpts[i], b = rpts[i + 1];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    segStarts.push(segStarts[i] + len);
+    segNormals.push([(b[1] - a[1]) / len, -(b[0] - a[0]) / len]);
+  }
+  const atStation = (s: number, east: number): Vec2 => {
+    let idx = rpts.length - 2;
+    for (let i = 0; i < rpts.length - 1; i++) {
+      if (s <= segStarts[i + 1] || i === rpts.length - 2) { idx = i; break; }
+    }
+    const a = rpts[idx], b = rpts[idx + 1];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const t = Math.max(0, Math.min(len, s - segStarts[idx]));
+    const cx = a[0] + ((b[0] - a[0]) / len) * t;
+    const cz = a[1] + ((b[1] - a[1]) / len) * t;
+    let [ex, ez] = segNormals[idx];
+    // Smoothly bisect normal within ±0.8 m of the rpts[1] bend so Section 1 has zero kerb/edge pinch.
+    const bendS = segStarts[1];
+    if (Math.abs(s - bendS) < 0.8 && segNormals.length > 1) {
+      const w = (s - (bendS - 0.8)) / 1.6;
+      const nx = segNormals[0][0] * (1 - w) + segNormals[1][0] * w;
+      const nz = segNormals[0][1] * (1 - w) + segNormals[1][1] * w;
+      const nl = Math.hypot(nx, nz) || 1;
+      ex = nx / nl; ez = nz / nl;
+    }
+    return [cx + ex * east, cz + ez * east];
+  };
+
+  const stone: number[] = [], path: number[] = [], lawn: number[] = [], wallPos: number[] = [];
+  const kerbW = 0.16;
+  const roadEdge = 2.0; // exact east edge of 4.0 m Dalí asphalt
+  const pathOuter = 3.55; // stays clear of 6165501UF1366N_part3 (min east = 3.61 m) and part4 (3.89 m)
+
+  // 1. Continuous NW corner footpath from Juan Gris exit (s = 7.8 m) south to bayRing[0] head (s = 38.3 m).
+  const stations: number[] = [7.8, 8.57, 9.3, 10.0, segStarts[1], 11.3, 12.0];
+  for (let s = 13.0; s <= 38.0; s += 1.0) stations.push(s);
+  stations.push(38.3);
+  const heightAt = (s: number): number => {
+    // Dropped flush across the Juan Gris mouth (s = 7.8..9.3 m), ramping gently to KERB by s = 12.0 m.
+    if (s <= 9.3) return 0.004;
+    if (s >= 12.0) return KERB;
+    return 0.004 + (KERB - 0.004) * (s - 9.3) / 2.7;
+  };
+  for (let i = 0; i < stations.length - 1; i++) {
+    const s0 = stations[i], s1 = stations[i + 1];
+    const h0 = heightAt(s0), h1 = heightAt(s1);
+    const k0 = atStation(s0, roadEdge), k1 = atStation(s1, roadEdge);
+    const l0 = atStation(s0, roadEdge + kerbW), l1 = atStation(s1, roadEdge + kerbW);
+    const p0 = atStation(s0, pathOuter), p1 = atStation(s1, pathOuter);
+    if (s1 <= 9.31) {
+      // Omit the white kerb across the Calle de Juan Gris pedestrian mouth so terracotta flows flush off Juan Gris.
+      const m0 = atStation(s0, 1.90), m1 = atStation(s1, 1.90);
+      quad(path, atHeight(m0, h0), atHeight(m1, h1), atHeight(p1, h1), atHeight(p0, h0));
+    } else {
+      const kh0 = h0 + 0.01, kh1 = h1 + 0.01;
+      quad(stone, atHeight(k0, kh0), atHeight(k1, kh1), atHeight(l1, kh1), atHeight(l0, kh0));
+      quad(stone, atHeight(k0, 0), atHeight(k0, kh0), atHeight(k1, kh1), atHeight(k1, 0));
+      quad(path, atHeight(l0, h0), atHeight(l1, h1), atHeight(p1, h1), atHeight(p0, h0));
+    }
+    // Narrow grass infill between footpath (east = 3.55) and stepped-back 6165501UF1366N_part5 (s = 27.3..36.3 m)
+    if (s0 >= 27.0 && s1 <= 36.5) {
+      const g0 = atStation(s0, 4.45), g1 = atStation(s1, 4.45);
+      if (!insideHouse(g0) && !insideHouse(g1)) {
+        quad(lawn, atHeight(p0, h0 - 0.01), atHeight(p1, h1 - 0.01), atHeight(g1, h1 - 0.01), atHeight(g0, h0 - 0.01));
+      }
+    }
+  }
+
+  // 2. Smooth east turn around the north head of bayRing[0] (s = 36.7..38.3 m, east = 3.55..9.06 m)
+  // with explicit column stop at east = 6.65 m so the returning kerb mitres 0.00 m flush into addSidewalk's kerb.
+  const turnStops = [pathOuter, 4.5, 5.5, 6.65, 7.85, 9.06];
+  for (let i = 0; i < turnStops.length - 1; i++) {
+    const e0 = turnStops[i], e1 = turnStops[i + 1];
+    const n0 = atStation(36.7, e0), n1 = atStation(36.7, e1);
+    const b0 = atStation(38.14, e0), b1 = atStation(38.14, e1);
+    const k0 = atStation(38.3, e0), k1 = atStation(38.3, e1);
+    top(path, n0, b0, b1, n1, KERB);
+    if (e1 <= 6.66) {
+      // Returning white kerb bordering the north edge of the first parking bay in bayRing[0].
+      top(stone, b0, k0, k1, b1, KERB + 0.012);
+      riser(stone, k0, k1, KERB + 0.012);
+    } else {
+      top(path, b0, k0, k1, b1, KERB);
+    }
+  }
+
+  // 3. Arched-gateway sloped white wing wall (spanning ONLY the lawn strip east = 6.55..7.52 m so the
+  // footpath stays 100% open!) + continuous terracotta crossing apron (s = 73.30..75.66 m, zero gap with
+  // bayRing[0] piece 19, building-clear of 6265201UF1366N_part3/part2; IMG_2267, IMG_2477, IMG_2478, IMG_3089).
+  const wingSegs = 3;
+  for (let i = 0; i < wingSegs; i++) {
+    const t0 = i / wingSegs, t1 = (i + 1) / wingSegs;
+    const e0 = 6.55 + (7.52 - 6.55) * t0;
+    const e1 = 6.55 + (7.52 - 6.55) * t1;
+    const h0 = 0.42 + (0.85 - 0.42) * t0;
+    const h1 = 0.42 + (0.85 - 0.42) * t1;
+    const n0 = atStation(73.30, e0), n1 = atStation(73.30, e1);
+    const s0 = atStation(73.48, e0), s1 = atStation(73.48, e1);
+    quad(wallPos, atHeight(n0, h0), atHeight(s0, h0), atHeight(s1, h1), atHeight(n1, h1));
+    quad(wallPos, atHeight(n0, 0), atHeight(n0, h0), atHeight(n1, h1), atHeight(n1, 0));
+    quad(wallPos, atHeight(s1, 0), atHeight(s1, h1), atHeight(s0, h0), atHeight(s0, 0));
+    if (i === 0) quad(wallPos, atHeight(s0, 0), atHeight(s0, h0), atHeight(n0, h0), atHeight(n0, 0));
+    if (i === wingSegs - 1) quad(wallPos, atHeight(n1, 0), atHeight(n1, h1), atHeight(s1, h1), atHeight(s1, 0));
+  }
+  // Footpath continuation alongside the wing wall (s = 73.30..73.48 m, east = 7.52..9.24 m, strictly west of part3).
+  {
+    const a0 = atStation(73.30, 7.52), a1 = atStation(73.30, 9.24);
+    const b0 = atStation(73.48, 7.52), b1 = atStation(73.48, 9.24);
+    quad(path, atHeight(a0, 0.04), atHeight(b0, 0.036), atHeight(b1, 0.036), atHeight(a1, 0.04));
+  }
+  // Terracotta crossing apron south of the wing wall (s = 73.48..75.66 m), tracking strictly west of part3/part2
+  // (east <= 9.24 at s=73.48 -> 9.42 at s=75.66) and ramping gently down to dali-house-footpath-1 (+0.012 m).
+  const apRows: [number, number, number][] = [
+    [73.48, 9.24, 0.036],
+    [74.77, 9.38, 0.022],
+    [75.66, 9.44, 0.012],
+  ];
+  for (let r = 0; r < apRows.length - 1; r++) {
+    const [sa, eaMax, ha] = apRows[r], [sb, ebMax, hb] = apRows[r + 1];
+    const cols = 4;
+    for (let c = 0; c < cols; c++) {
+      const u0 = c / cols, u1 = (c + 1) / cols;
+      const eA0 = 6.50 + (eaMax - 6.50) * u0, eA1 = 6.50 + (eaMax - 6.50) * u1;
+      const eB0 = 6.50 + (ebMax - 6.50) * u0, eB1 = 6.50 + (ebMax - 6.50) * u1;
+      const pA0 = atStation(sa, eA0), pA1 = atStation(sa, eA1);
+      const pB0 = atStation(sb, eB0), pB1 = atStation(sb, eB1);
+      quad(path, atHeight(pA0, ha), atHeight(pB0, hb), atHeight(pB1, hb), atHeight(pA1, ha));
+      if (c === 0) riser(stone, pA0, pB0, Math.max(ha, hb));
+    }
+  }
+
+  if (stone.length) group.add(solid(stone, kerbMat, "dali-nw-corner-kerb"));
+  if (path.length) group.add(solid(path, tiles, "dali-nw-corner-footpath"));
+  if (lawn.length) group.add(solid(lawn, grass, "dali-nw-corner-verge"));
+  if (wallPos.length) group.add(solid(wallPos, kerbMat, "dali-north-gateway-wing-wall"));
 }
 
 /** Plinth, curb and the house-side sidewalk. Hedge and lanterns are Details. */
@@ -232,6 +426,7 @@ export function addDaliStreet(scene: THREE.Scene): void {
   if (plinthPos.length) group.add(solid(plinthPos, concrete, street.fence.id));
   if (curbPos.length) group.add(solid(curbPos, white, street.fence.id + "-curb"));
   addSidewalk(group);
+  addNorthDaliCornerPath(group);
   scene.add(group);
   if (scene.userData.layoutOnly) return;
   const clear = scene.userData.decorationClearance as ((x: number, z: number, radius: number) => boolean) | undefined;

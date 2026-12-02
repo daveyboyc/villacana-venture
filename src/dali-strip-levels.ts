@@ -174,6 +174,32 @@ export function addDaliStripLevels(scene: THREE.Scene): void {
       // The raised bed's end wall facing the apron, down to the crossing tiles.
       if (bed.form === "raised") for (const [a, b] of sharedEdges(ring, crossing, 0.35))
         wall(kerb, a, b, (p) => base(...p), (p) => lawnSurface(bed, ...p) + (bed.kerbAbove ?? 0.03), bed.kerbWidth, inwardOf(a, b, ring));
+      // Parking-side white kerb + single-row terracotta tile border along dali-lawn-strip-1 (IMG_2267, IMG_2477, IMG_3089),
+      // stopping 0.78 m short of pe.b at the north face of dali-apron-bed-pier so it never passes through the pier.
+      if (bed.form === "raised") {
+        const pe = edges.find((e) => e.id === "north");
+        if (pe) {
+          const fullDx = pe.b[0] - pe.a[0], fullDz = pe.b[1] - pe.a[1], fullL = Math.hypot(fullDx, fullDz) || 1;
+          const trimL = Math.max(0.5, fullL - 0.78);
+          const dx = (fullDx / fullL) * trimL, dz = (fullDz / fullL) * trimL;
+          const endPt: Vec2 = [pe.a[0] + dx, pe.a[1] + dz];
+          const inw: Vec2 = [fullDz / fullL, -fullDx / fullL]; // east into the lawn strip
+          wall(kerb, pe.a, endPt, (p) => base(...p), (p) => lawnSurface(bed, ...p) + 0.02, 0.14, inw);
+          const tileStrip: number[] = [];
+          const n = Math.max(1, Math.ceil(trimL / 0.8));
+          const quad = (p: number[], q: number[], r: number[], s: number[]) => tileStrip.push(...p, ...q, ...r, ...p, ...r, ...s);
+          for (let k = 0; k < n; k++) {
+            const t0 = k / n, t1 = (k + 1) / n;
+            const p0: Vec2 = [pe.a[0] + dx * t0 + inw[0] * 0.14, pe.a[1] + dz * t0 + inw[1] * 0.14];
+            const p1: Vec2 = [pe.a[0] + dx * t1 + inw[0] * 0.14, pe.a[1] + dz * t1 + inw[1] * 0.14];
+            const q0: Vec2 = [p0[0] + inw[0] * 0.30, p0[1] + inw[1] * 0.30];
+            const q1: Vec2 = [p1[0] + inw[0] * 0.30, p1[1] + inw[1] * 0.30];
+            const y0 = lawnSurface(bed, ...p0) + 0.015, y1 = lawnSurface(bed, ...p1) + 0.015;
+            quad([p0[0], y0, p0[1]], [p1[0], y1, p1[1]], [q1[0], y1, q1[1]], [q0[0], y0, q0[1]]);
+          }
+          group.add(solid(tileStrip, tiles, `${levels.id}-north-tile-edge`));
+        }
+      }
     }
     group.add(solid(kerb, white, `${levels.id}-${which}-kerb`));
   }
