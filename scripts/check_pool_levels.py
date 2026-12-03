@@ -44,7 +44,10 @@ heights = [h for _, h in front['profile']]
 assert max(heights) == 0 and -2.4 <= min(heights) <= -2.0, 'Paseo must run from street level down to the big-pool lawn level (laser survey, about -2.3)'
 assert all(a[0] < b[0] for a, b in zip(front['profile'], front['profile'][1:]))
 # The ramp east of the foot of Calle Guillermo is the steepest stretch: 1.7 m over 14 m in the survey.
-assert all(abs(b[1] - a[1]) / (b[0] - a[0]) <= 0.125 for a, b in zip(front['profile'], front['profile'][1:])), 'Paseo too steep'
+# Sampled every metre (3 Dec 2026), the survey is steeper just west of the coast-path gate: -0.18 at turned x -70.2,
+# -0.77 at -66.4, -1.30 at -64.5, about 20 %. That stretch (turned x -70 to -62.4) may be up to 23 %; elsewhere 12.5 %.
+steep = lambda a, b: -70 <= a[0] and b[0] <= -62.4
+assert all(abs(b[1] - a[1]) / (b[0] - a[0]) <= (0.23 if steep(a, b) else 0.125) for a, b in zip(front['profile'], front['profile'][1:])), 'Paseo too steep'
 assert front['sea'] < -layout['drop'] and front['shore'] < front['sea'] <= front['shore'] + 0.3, 'Sea must lie just below the beach'
 mapped = [turned(p) for p in skeleton['seafront']['paseo']['points']]
 def paseo_height(x):

@@ -96,12 +96,15 @@ export function addSeafrontFence(scene: THREE.Scene, groundAt: (x: number, z: nu
   // opening, a flat moulded lintel over it and a shallow segmental hood with a projecting cornice above.
   const g = data.gate, hood = g.hood, r = g.opening / 2, outer = r + g.pier;
   const arch = new THREE.Group(); arch.name = g.id;
-  arch.position.set(gateAt[0], groundAt(...gateAt), gateAt[1]); arch.rotation.y = -Math.atan2(gateAlong[1], gateAlong[0]);
+  // The threshold stands at the survey's height on the gate line (data/seafront_fence.json gate.floor), between the
+  // paseo outside and the lawn rising to it inside, so neither face shows a raised base (2026-12-03).
+  const floor = (g as { floor?: number }).floor ?? groundAt(...gateAt);
+  arch.position.set(gateAt[0], floor, gateAt[1]); arch.rotation.y = -Math.atan2(gateAlong[1], gateAlong[0]);
   const part = (geometry: THREE.BufferGeometry, x: number, y: number, z = 0) => {
     const mesh = new THREE.Mesh(geometry, white); mesh.position.set(x, y, z); mesh.castShadow = mesh.receiveShadow = true; arch.add(mesh); return mesh;
   };
-  // Piers run 0.2 m into the ground so their feet never show an edge on sloping paving.
-  for (const side of [-1, 1]) part(new THREE.BoxGeometry(g.pier, g.spring + 0.2, g.depth), side * (r + g.pier / 2), (g.spring - 0.2) / 2);
+  // Piers run 0.5 m into the ground so their feet never show an edge where the paving and the lawn meet the threshold.
+  for (const side of [-1, 1]) part(new THREE.BoxGeometry(g.pier, g.spring + 0.5, g.depth), side * (r + g.pier / 2), (g.spring - 0.5) / 2);
   part(new THREE.BoxGeometry(2 * outer, hood.lintel, g.depth), 0, g.spring + hood.lintel / 2);
   part(new THREE.BoxGeometry(2 * outer + 2 * hood.cornice, 0.06, g.depth + 2 * hood.cornice), 0, g.spring + hood.lintel + 0.03);
   // The hood: a segment of a circle through both ends of the cornice, rising `rise` at the middle.
@@ -114,10 +117,12 @@ export function addSeafrontFence(scene: THREE.Scene, groundAt: (x: number, z: nu
   lip.absarc(0, sag - radius, radius - 0.02, Math.PI / 2 - sweep, Math.PI / 2 + sweep, false);
   part(new THREE.ExtrudeGeometry(lip, { depth: g.depth + 0.1, bevelEnabled: false }).translate(0, 0, -(g.depth + 0.1) / 2), 0, hoodBase);
   group.add(arch);
-  // IMG_2602 and IMG_2766 show a black iron leaf of vertical bars with ring motifs. It is swung open so the way through stays clear.
+  // IMG_2602, IMG_2759, IMG_2766 and IMG_2767 show a black iron leaf of vertical bars with ring motifs, shut, set just
+  // in from the paseo face (+z). It has no collision, so the way through stays walkable; "open" swings it in.
   const iron = new THREE.MeshStandardMaterial({ color: "#1c2420", roughness: 0.45, metalness: 0.55 });
   const leaf = new THREE.Group(); leaf.name = "guillermo-beach-gate-leaf";
-  leaf.position.set(-r + 0.04, 0, 0); leaf.rotation.y = 1.15;
+  const shut = (g as { leaf?: string }).leaf !== "open";
+  leaf.position.set(-r + 0.04, 0, shut ? g.depth / 2 - 0.08 : 0); leaf.rotation.y = shut ? 0 : 1.15;
   const width = g.opening - 0.08, tall = g.spring - 0.06;
   for (let i = 0; i < 7; i++) {
     const bar = new THREE.Mesh(new THREE.BoxGeometry(0.014, tall - 0.1, 0.014), iron);

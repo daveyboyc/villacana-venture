@@ -12351,8 +12351,8 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
-   "seafront_fence.json:main-pool-lawn-railing",
-   "ground_plan_main_pool.json:main-lawn"
+   "ground_plan_main_pool.json:main-lawn",
+   "seafront_fence.json:main-pool-lawn-railing"
   ],
   "subject": "The lawn corner and fence at the foot of the path",
   "headingOff": 47

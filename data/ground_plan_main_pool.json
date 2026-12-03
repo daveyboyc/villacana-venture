@@ -196,23 +196,23 @@
           122.09
         ],
         [
-          1.19,
-          123.53
+          2.04,
+          124.27
         ],
         [
-          -0.01,
-          125.21
+          -0.16,
+          126.97
         ],
         [
-          -3.38,
-          126.41
+          -2.36,
+          129.52
         ]
       ],
       "corners": 0.8,
       "above": [
         "main-pool-deck-band"
       ],
-      "note": "The big lawn between the pool deck, the Picasso-side wall, the hedge along the sea railing and the pink path, traced from the georeferenced aerial's green (scripts/trace_ground.py lawn, closing 0.7 m, simplified to 0.35 m; 2026-11-14); its west side is the pink path's east edge. IMG_2760, IMG_2761 and IMG_2603 show open lawn to the hedge. Edges good to about a metre (aerial 0.24 m a pixel, registered to 1-2 m). The lawn stops 0.2 m off the one-storey registry building along its north-east side (6364501UF1366S_part3), whose footprint the aerial's green reaches under.",
+      "note": "The big lawn between the pool deck, the Picasso-side wall, the hedge along the sea railing and the pink path, traced from the georeferenced aerial's green (scripts/trace_ground.py lawn, closing 0.7 m, simplified to 0.35 m; 2026-11-14); its west side is the pink path's east edge. IMG_2760, IMG_2761 and IMG_2603 show open lawn to the hedge. Edges good to about a metre (aerial 0.24 m a pixel, registered to 1-2 m). The lawn stops 0.2 m off the one-storey registry building along its north-east side (6364501UF1366S_part3), whose footprint the aerial's green reaches under. 2026-12-03: the corner by the beach gate follows the straightened sea railing (data/seafront_fence.json): the lawn and its hedge run on from the gate's white wing to the railing (IMG_2761, the aerial's hedge row) instead of stopping 3 m short of it.",
       "evidence": [
         "IMG_2760.jpg",
         "IMG_2761.jpg",
