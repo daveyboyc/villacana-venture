@@ -1,6 +1,6 @@
 {
  "version": 1,
- "inputDigest": "5f088be19bf356b1b881e646b425c832402d3ce8984ca45337b4ea989884faa2",
+ "inputDigest": "509ca09eac05131e76bd71a90ec12ecea6ba86397faf94e911eb0a267f6c3064",
  "summary": {
   "unplaced": 4,
   "needs-review": 273,
@@ -5446,7 +5446,7 @@
    "id": "ground_plan_main_pool.json:main-lawn",
    "name": "Main pool lawn",
    "kind": "reference feature",
-   "source": "The big lawn between the pool deck, the Picasso-side wall, the hedge along the sea railing and the pink path, traced from the georeferenced aerial's green (scripts/trace_ground.py lawn, closing 0.7 m, simplified to 0.35 m; 2026-11-14); its west side is the pink path's east edge. IMG_2760, IMG_2761 and IMG_2603 show open lawn to the hedge. Edges good to about a metre (aerial 0.24 m a pixel, registered to 1-2 m). The lawn stops 0.2 m off the one-storey registry building along its north-east side (6364501UF1366S_part3), whose footprint the aerial's green reaches under. 2026-12-03: the corner by the beach gate follows the straightened sea railing (data/seafront_fence.json): the lawn and its hedge run on from the gate's white wing to the railing (IMG_2761, the aerial's hedge row) instead of stopping 3 m short of it.",
+   "source": "The big lawn between the pool deck, the Picasso-side wall, the hedge along the sea railing and the pink path, traced from the georeferenced aerial's green (scripts/trace_ground.py lawn, closing 0.7 m, simplified to 0.35 m; 2026-11-14); its west side is the pink path's east edge. IMG_2760, IMG_2761 and IMG_2603 show open lawn to the hedge. Edges good to about a metre (aerial 0.24 m a pixel, registered to 1-2 m). The lawn stops 0.2 m off the one-storey registry building along its north-east side (6364501UF1366S_part3), whose footprint the aerial's green reaches under. 2026-12-03: the corner by the beach gate follows the straightened sea railing (data/seafront_fence.json): the lawn and its hedge run on from the gate's white wing to the railing (IMG_2761, the aerial's hedge row) instead of stopping 3 m short of it. 3 Dec 2026 (independent review): points 23-33 moved inland so they stand at least 0.9 m from the railing's centreline; the hedge stands 0.7 m wide just outside this outline, so it now sits wholly on the lawn side of the railing instead of poking through onto the paseo.",
    "evidence": [
     "IMG_2760.jpg",
     "IMG_2761.jpg",

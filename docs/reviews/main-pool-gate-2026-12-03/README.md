@@ -4,8 +4,8 @@ Dave: "the gate to the coast path is a bit weird as is the ramp to the right of 
 trees and objects are in the right place."
 
 Affected features: `seafront_fence.json:guillermo-beach-gate`, `seafront_fence.json:main-pool-lawn-railing`,
-`ground_plan_main_pool.json:main-lawn` (outline points 31-33), `main_pool.json` seafront profile
-(turned x -70 to -56), the terrain grid within 6.5 m of the gate, and props `main-pool-4, 5, 9, 10, 11,
+`ground_plan_main_pool.json:main-lawn` (outline points 23-33), `main_pool.json` seafront profile
+(turned x -70 to -56), the terrain grid within 6.5 m of the gate, and props `main-pool-3, 4, 5, 9, 10, 11,
 18, 19, 20, 21, 34, 35, 36` plus three `beach_verge.json` palms.
 
 Renders are `scripts/shoot_inspect.cjs` orbit views (map metres, `x,z,distance,pitch,bearing`), not photo
@@ -47,7 +47,26 @@ fence pieces (white/yellow walls, green railing, red gate), paseo centreline (ma
    - moved loungers `main-pool-18..21` and parasol `main-pool-34` from the lane and the private gardens
      into the lounger patch the aerial shows west of the pool (x -21 to -14, z 118 to 127).
    - kept: the tall palm on the right of the pink path (19 Nov, photographed), `main-pool-1` (on the
-     lane; the route guard drops it at runtime), `main-pool-3`, `6-8`.
+     lane; the route guard drops it at runtime), `6-8`.
+
+## Independent review and follow-up
+
+A reviewer agent that did not make the change checked the renders, the aerial overlays, the full-size
+photos and the survey (sampled every 1 m along the paseo: the new profile within about 0.1 m, worst 0.14 m
+at turned x -59; about 22 % from -70 to -66). It approved the gate, the railing line, the ramp and levels,
+and the object removals and moves, with one thing to fix before detail: the lawn outline sat only 0.35 m
+inland of the railing, and the hedge, drawn 0.7 m wide just outside the outline, poked through onto the
+paseo. Fixed: outline points 23-33 now stand at least 0.9 m from the railing's centreline
+(`g-e-details-after2.jpg`, `gate-b90-details-after2.jpg`). It also flagged `main-pool-3`, a palm from the
+same October web views standing on the paseo paving in front of Barraka with no tree on the aerial; removed.
+
+Still open from the review: the paseo is drawn level across its width, so at the gate face it is about
+0.2 m above the -1.66 threshold, where the survey and IMG_2766 show it falling flush into the gate; and the
+aerial shows a second round parasol mark near (-15, 124.6) with no parasol built.
+
+Photo-camera renders (`shoot_views.cjs --pose --initial --details`, hand-set starting poses, not solved):
+IMG_2766 shows the gate shut at paseo level; IMG_2761 shows one straight level railing behind the hedge
+with the remaining beach palms beyond it, as the photo does. These are diagnostics, not measurements.
 
 ## Limits
 
