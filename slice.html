@@ -39,14 +39,9 @@
       .reference-tools button { flex:none; min-height:44px; }
       #help { bottom:68px; }
       #walk-camera button[aria-pressed="true"], #overview-controls button[aria-pressed="true"] { background:#235f94; color:white; }
-      #alignment-notes { position:fixed; top:172px; right:12px; width:min(300px, calc(100vw - 24px)); max-height:35vh; overflow:auto; padding:12px; box-sizing:border-box; background:#fffdf8f2; border:1px solid #c9bfae; border-radius:12px; font-size:13px; z-index:3; }
-      #alignment-notes[hidden] { display:none; }
-      #alignment-notes summary { font-weight:700; cursor:pointer; }
-      #alignment-notes p { margin:8px 0; line-height:1.4; }
-      #alignment-notes button { background:none; border:0; color:#af1717; text-decoration:underline; cursor:pointer; font:inherit; text-align:left; padding:4px 0; }
       #overview-bearing { min-width:55px; align-self:center; font-variant-numeric:tabular-nums; }
       #overview-rotation { width:120px; }
-      @media(max-width:700px), (max-height:500px) { #inspection-jump {gap:4px;padding:6px;right:12px;}#inspection-jump label{font-size:12px;}#inspection-area{flex:1;width:170px;}#inspection-jump span{flex-basis:100%;}body.embedded #layout-details{top:112px!important;}#overview-controls button{font-size:12px;}body:not(.embedded) #overview-controls{max-width:calc(100vw - 24px);} #areas { flex-wrap:nowrap; overflow-x:auto; max-height:none; padding-bottom:4px; } #areas .chip { white-space:nowrap; } #alignment-notes { top:170px; max-height:23vh; font-size:12px; } #overview-controls, #walk-camera { gap:4px; } #overview-controls button, #walk-camera button, #overview-more > summary { padding:8px; } }
+      @media(max-width:700px), (max-height:500px) { #inspection-jump {gap:4px;padding:6px;right:12px;}#inspection-jump label{font-size:12px;}#inspection-area{flex:1;width:170px;}#inspection-jump span{flex-basis:100%;}body.embedded #layout-details{top:112px!important;}#overview-controls button{font-size:12px;}body:not(.embedded) #overview-controls{max-width:calc(100vw - 24px);} #areas { flex-wrap:nowrap; overflow-x:auto; max-height:none; padding-bottom:4px; } #areas .chip { white-space:nowrap; } #overview-controls, #walk-camera { gap:4px; } #overview-controls button, #walk-camera button, #overview-more > summary { padding:8px; } }
       #walk-pad, #walk-touch-help { display:none; }
       #walk-pad { position:fixed; z-index:5; bottom:calc(16px + env(safe-area-inset-bottom)); left:max(16px,env(safe-area-inset-left)); width:128px; height:128px; border:2px solid #fff9; border-radius:50%; background:#fffdf8c9; color:#264c40; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; box-shadow:0 2px 12px #0003; }
       #walk-pad[hidden], #walk-touch-help[hidden] { display:none!important; }
@@ -84,6 +79,7 @@
       body.mobile-inspect #mobile-views button { min-height:44px; border:1px solid #c9bfae; background:#fffdf8; border-radius:8px; padding:8px 12px; font:14px system-ui; color:#263b32; }
       body.mobile-inspect #mobile-views button[aria-pressed="true"] { background:#235f94; color:white; border-color:#235f94; }
       body.embedded.mobile-inspect #inspection-jump { top:8px; }
+      body.embedded.mobile-inspect #mobile-map { display:none; }
       #wall-guides-toggle {min-height:44px;padding:8px 12px;border:1px solid #c9bfae;border-radius:8px;background:#fffdf8;color:#263b32;font:14px system-ui;}
       #wall-guides-toggle[aria-pressed="true"] {background:#235f94;color:white;}
       #wall-guide-panel {position:fixed;left:12px;top:160px;max-height:35dvh;overflow:auto;width:min(300px,calc(100vw - 24px));box-sizing:border-box;padding:12px;background:#fffdf8f5;border:1px solid #c9bfae;border-radius:10px;z-index:5;font:13px/1.4 system-ui;color:#263b32;}
@@ -112,18 +108,8 @@
       <button id="overview-in" aria-label="Zoom in">+</button><button id="overview-out" aria-label="Zoom out">−</button>
       <button id="overview-fit">Whole resort</button><button id="overview-pan" aria-pressed="false">Pan</button><button id="overview-rotate" aria-pressed="true">Orbit</button><details id="overview-more"><summary aria-label="More camera controls">More</summary><div id="overview-advanced">
       <button id="overview-left" aria-label="Rotate left">↶</button><button id="overview-right" aria-label="Rotate right">↷</button>
-      <input id="overview-rotation" type="range" min="0" max="360" value="0" aria-label="Overview rotation in degrees"><output id="overview-bearing" aria-live="off">0°</output><button id="overview-top">Top down</button><button id="overview-north">North ↑</button><button id="overview-check" aria-pressed="true">Red map checks</button></div></details>
+      <input id="overview-rotation" type="range" min="0" max="360" value="0" aria-label="Overview rotation in degrees"><output id="overview-bearing" aria-live="off">0°</output><button id="overview-top">Top down</button><button id="overview-north">North ↑</button></div></details>
     </div>
-    <aside id="alignment-notes" aria-label="Map alignment notes" hidden>
-      <details id="alignment-details" open><summary>Map alignment checks</summary>
-      <p>Buildings, pools and street axes share the reference map coordinates.</p>
-      <button id="alignment-platform">1 · Main-pool platform — map outline</button>
-      <p>Solid red shows the registry outline used by the reference map. The overview uses a different photo-based platform outline; compare before changing either.</p>
-      <button id="alignment-coast">2 · Shoreline — needs review</button>
-      <p>Dashed red shows the shared map shoreline, not a verified correction. IMG_2285 is on the beach but its GPS falls in mapped sea. Check aerial alignment before moving it.</p>
-      <p>As in Google Maps: drag to pan; Ctrl-, Shift- or right-drag rotates and tilts about the point under the pointer; the wheel, a trackpad scroll or a pinch zooms towards the pointer. The arrow keys or WASD move forward, back and sideways. Orbit swaps what a plain drag does. On a phone one finger pans, two fingers twist to turn and slide up or down to tilt, and a pinch zooms towards your fingers. North ↑ resets the bearing.</p>
-      </details>
-    </aside>
     <button class="chip" id="overview" hidden>Inspect</button>
     <div class="chip" id="help" hidden>Drag to pan · Ctrl, Shift or right-drag to rotate and tilt · scroll or pinch to zoom · arrow keys move</div>
     <script type="module" src="/src/slice.ts"></script>
