@@ -67,6 +67,30 @@ solved station camera, including two later parts: a rectangular shuttered window
 arched window (`docs/reviews/facade-kit-traced`). The other walls are generated, one opening
 per 3.1 m as the flat shutters were.
 
+## Draw distance in Play (December 2026)
+
+Play (`?view=fps`) loads the whole resort with details on. Before this change a frame took about
+6,000 draw calls at the spawn (about 9,500 on desktop with ambient occlusion), most of them small
+pieces far away. `src/detail-distance.ts` now draws small pieces only as the player comes near,
+the way an open-world game streams detail in, so more detail can be added without slowing Play:
+
+- **How far:** about 85 m per metre of a piece's radius (where it would shrink to a dozen pixels),
+  at least 35 m and at most 240 m. Pieces 4 m across or more (houses, walls, ground, pools) are
+  always drawn. Small pieces stop casting shadows beyond 45 m.
+- **Batches:** in Play the static batcher (`src/static-batch.ts`, `tiered`) keeps pieces under 1 m
+  and under 4 m apart from larger ones, in 24 m and 40 m squares, so a batch of small things can be
+  dropped as a whole.
+- **Per object:** `userData.drawDistance` (metres) sets the distance for an object and everything
+  under it; `userData.alwaysDraw` keeps a subtree out (the backdrop uses it). Dynamic objects and
+  LODs (the facade kit) are left alone. Raycasts still find hidden pieces.
+- **Switches:** `?lod=0` turns it off, `?lod=1.5` draws everything half as far again.
+- **Measured** (headless, software GL, whole resort, at the spawn): about 6,070 draw calls per frame
+  without it and 2,180 with it; 2,378 of 3,483 managed pieces hidden. Screenshots at the spawn
+  and from three views turned by dragging were pixel-identical with it on and off.
+
+Inspect, Layout, Walk, photo renders and exports are unchanged: it runs only in Play, and draws
+everything again if Play switches to an overview.
+
 ## 3D plants (November 2026, north pool pilot step 2)
 
 `scripts/build_plants.py` builds the Strelitzia, clipped hedge, flowering hedge, yucca and

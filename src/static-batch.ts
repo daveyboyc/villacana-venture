@@ -17,14 +17,18 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
  * meshes, transparent or specially ordered objects, mirrored transforms, and anything hidden
  * when the batch is made. ShaderMaterials (the pool water) are merged only with meshes that use
  * that very material.
+ *
+ * `tiered` (Play mode's draw distance, src/detail-distance.ts) also keeps pieces of different
+ * sizes apart, small ones in smaller squares, and records each batch's largest piece in
+ * `userData.pieceRadius`, so a batch of small things can be left out of the draw far away.
  */
-export function batchStatic(root: THREE.Object3D, cell = 64): { batches: number; merged: number } {
+export function batchStatic(root: THREE.Object3D, cell = 64, tiered = false): { batches: number; merged: number } {
   root.updateMatrixWorld(true);
   const toRoot = root.matrixWorld.clone().invert();
   type Piece = { object: THREE.Mesh | THREE.Line; geometry: THREE.BufferGeometry };
-  const sets = new Map<string, { material: THREE.Material; mesh: boolean; object: THREE.Object3D; pieces: Piece[] }>();
+  const sets = new Map<string, { material: THREE.Material; mesh: boolean; object: THREE.Object3D; pieces: Piece[]; pieceRadius: number }>();
   const canonical = new Map<string, THREE.Material>();
-  const box = new THREE.Box3(), mid = new THREE.Vector3(), matrix = new THREE.Matrix4();
+  const box = new THREE.Box3(), mid = new THREE.Vector3(), size = new THREE.Vector3(), matrix = new THREE.Matrix4();
 
   const visit = (object: THREE.Object3D) => {
     if (!object.visible || object.userData.dynamic || object.userData.noBatch) return;
@@ -54,15 +58,20 @@ export function batchStatic(root: THREE.Object3D, cell = 64): { batches: number;
     } else parts.push({ material: mesh.material, geometry });
     if (materials.some((m) => m.transparent || m.clippingPlanes?.length)) return;
     box.setFromObject(object); box.getCenter(mid);
-    const square = `${Math.floor(mid.x / cell)},${Math.floor(mid.z / cell)}`;
+    const radius = box.getSize(size).length() / 2;
+    // Size bands for the draw distance: under 1 m, under 4 m (both culled far away), the rest.
+    const tier = !tiered ? 0 : radius < 1 ? 1 : radius < 4 ? 2 : 3;
+    const span = tier === 1 ? 24 : tier === 2 ? 40 : cell;
+    const square = `${Math.floor(mid.x / span)},${Math.floor(mid.z / span)},${tier}`;
     for (const part of parts) {
       const sign = signature(part.material);
       const material = canonical.get(sign) ?? (canonical.set(sign, part.material), part.material);
       const attributes = Object.entries(part.geometry.attributes).map(([name, a]) => `${name}:${a.itemSize}:${a.normalized}:${a.array.constructor.name}`).sort().join(",");
       const key = [sign, isMesh ? "mesh" : line.type, object.castShadow, object.receiveShadow, !!object.userData.noOcclusion, isMesh ? attributes : "line", part.geometry.index ? "indexed" : "flat", square].join("|");
       let set = sets.get(key);
-      if (!set) sets.set(key, (set = { material, mesh: isMesh, object, pieces: [] }));
+      if (!set) sets.set(key, (set = { material, mesh: isMesh, object, pieces: [], pieceRadius: 0 }));
       set.pieces.push({ object: mesh, geometry: part.geometry });
+      set.pieceRadius = Math.max(set.pieceRadius, radius);
     }
   };
   visit(root);
@@ -84,6 +93,7 @@ export function batchStatic(root: THREE.Object3D, cell = 64): { batches: number;
     batch.castShadow = set.object.castShadow; batch.receiveShadow = set.object.receiveShadow;
     batch.userData.noOcclusion = set.object.userData.noOcclusion;
     batch.userData.noDrape = true; batch.userData.batch = true;
+    if (tiered) batch.userData.pieceRadius = set.pieceRadius;
     batch.name = `batch:${set.material.type}`;
     batch.raycast = () => {};
     root.add(batch);

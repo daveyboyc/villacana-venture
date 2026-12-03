@@ -61,6 +61,7 @@ import {addDoorSills,doorSillsGroundOffset,inDoorSillReview} from "./door-sills"
 import {addMiddlePool,inMiddlePoolReview,middlePoolRings,suppressInMiddlePoolReview,settleMiddlePoolPathCover} from "./middle-pool";
 import {smoothClassEdges} from "./class-edges";
 import {batchStatic} from "./static-batch";
+import {createDetailDistance} from "./detail-distance";
 import {pavingCanvas,plasterMaterial,groundMaterial,photoMetres,photoTexture,surfaceTexture} from "./materials";
 import { mapLabels, referenceEditor } from "./references";
 import * as THREE from "three";
@@ -260,13 +261,17 @@ async function boot(): Promise<void> {
   // built (src/static-batch.ts). Photo renders and exports keep every piece as built; ?batch=0
   // turns it off to compare.
   const batching=!photoView&&!new URLSearchParams(location.search).has("export")&&new URLSearchParams(location.search).get("batch")!=="0";
+  // Play draws small pieces only as the player comes near (src/detail-distance.ts); ?lod=0 turns
+  // it off, ?lod=1.5 draws everything half as far again.
+  const lodScale=Number(pageQuery.get("lod")??1);
+  const drawDistance=shotgunMode&&!photoView&&!pageQuery.has("export")&&Number.isFinite(lodScale)&&lodScale>0;
   const detailSteps:{build:DetailBuild;spatial?:boolean}[]=[];
   await playLoader?.step(15, "Building terrain & pools…");
   const planting=await addGround(scene, skeleton, centre, poolRings,buildings.some(b=>b.id===SILVIA_HOST));
   if(planting)detailSteps.push({build:planting,spatial:true});
   addFrontageDivisions(scene);
   if (seaside && skeleton.seafront) addSeaside(scene, skeleton.seafront, seaside, centre, RADIUS + 25, (x, z) => siteY(x, z) + poolGroundY(x, z) + laneDrop(lowered, x, z));
-  const backdrop=new THREE.Scene();backdrop.visible=!layoutOnly;backdrop.userData.noDrape=true;backdrop.userData.noOcclusion=true;scene.add(backdrop);
+  const backdrop=new THREE.Scene();backdrop.visible=!layoutOnly;backdrop.userData.noDrape=true;backdrop.userData.noOcclusion=true;backdrop.userData.alwaysDraw=true;scene.add(backdrop);
   addRidge(scene);
   addBuildings(scene, buildings, skeleton.floorHeight);
   await playLoader?.step(30, "Building seafront & courtyards…");
@@ -737,7 +742,7 @@ async function boot(): Promise<void> {
     into.userData={decorationClearance:scene.userData.decorationClearance,protectedRoutes:scene.userData.protectedRoutes,layoutOnly};
     step.build(into,keep);
     drapeScene(into,buildings);
-    if(batching)batchStatic(into);
+    if(batching)batchStatic(into,64,drawDistance);
     into.userData.noDrape=true;
     if(into.children.length)scene.add(into);
   };
@@ -772,7 +777,9 @@ async function boot(): Promise<void> {
     setCameraMode:(mode)=>chooseView(mode),
   }):null;
 
-  if(batching)batchStatic(scene);
+  if(batching)batchStatic(scene,64,drawDistance);
+  const detailDistance=drawDistance?createDetailDistance(scene,lodScale):null;
+  if(detailDistance&&new URLSearchParams(location.search).has("debugScene"))(window as unknown as {villacanaDrawDistance:unknown}).villacanaDrawDistance=detailDistance;
   playLoader?.set(65, "Loading resort details…");
   const patioGuides=wallGuides(scene,liveGroundY,(points)=>{
     const at=centroid(points);overviewCentre.set(at.x,liveGroundY(at.x,at.z)+.5,at.z);
@@ -1002,6 +1009,7 @@ async function boot(): Promise<void> {
     controls.dataset.distance=distance.toFixed(2);controls.dataset.bearing=String(bearing);
     controls.dataset.centre=`${target.x.toFixed(2)},${target.z.toFixed(2)}`;
     references.update();updatePhotoLabels();
+    detailDistance?.update(camera,!overview,clock.elapsedTime);
     finish.render();
     if(deferDetails&&detailSteps.length&&!pendingDetails.length){
       const [fx,fz]=overview?[overviewCentre.x,overviewCentre.z]:[player.x,player.z];
