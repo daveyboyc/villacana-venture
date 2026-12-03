@@ -37,7 +37,7 @@ turned to map `(x cos + z sin, -x sin + z cos)`. Heights are metres above the mi
 ### A. Railing and paseo east of the gate: done
 
 The paseo's lawn bend point (17.6, 109.2), which `check_seafront.py` has always expected, had been lost
-when the history was squashed: the paseo used a raw OSM node 0.9 m inland, so its edge ran under the
+when the history was squashed: the paseo used a raw OSM node about 0.6 m inland, so its edge ran under the
 railing at turned x -46 to -40. Restored as data (`paseo_wall.json` `route.bends`, applied in
 `build_seafront.py`), and one railing vertex that jutted 0.3 m seaward of its neighbours put back on the
 plinth line the aerial shows. `check_seafront.py` and `check_seafront_fence.py`, red on `main`, pass.
@@ -58,15 +58,16 @@ seaward edge -1.49 (survey -1.62, -1.46, -1.44).
 Goal: measured approval (docs/PLACEMENT_VERIFICATION.md "Measured approval") for the gate, the railing
 from the gate to the lawn corner, the paseo edges and the lawn outline points 29-33.
 
-Photos with hand-set starting poses in `data/photo_poses.json` and no matches yet:
+Photos to solve. All but IMG_3074 have a hand-set starting pose in `data/photo_poses.json` and no matches
+yet; IMG_3074 has no entry and needs `photo_pose.py init` first:
 
 | Photo | Stands | Can fix | Cannot fix |
 | --- | --- | --- | --- |
 | IMG_2766 | paseo, 3 m north-east of the gate | gate piers, threshold, zebra, ramp-wall plinth | the railing east (behind the camera) |
 | IMG_2484 | paseo south-west of the gate, looking north-east to it | ramp wall, gate, zebra, paseo edges | the lawn |
 | IMG_2761 | pink path on the lawn, looking south-east | railing and hedge line, gate wing, shower | the paseo (hidden by the hedge) |
-| IMG_2759 | lawn by the gate (pin +-18.5 m, set from content) | gate wing, shower, bins | positions beyond 20 m |
-| IMG_2602 | the inner tiled path, looking at the gate from inside (its pin falls on the paseo) | gate from inside, the inner path's end and edges, the hedge's end | the railing east |
+| IMG_2759 | on the pink path about 15 m from the gateway (pin +-18.5 m; pose set from content) | gate wing, shower, bins | positions beyond 20 m |
+| IMG_2602 | the inner tiled path, looking at the gate from inside (pin and pose at (-7.5, 135.1); settle from the photo which side of the wall it stands) | gate from inside, the inner path's end and edges, the hedge's end | the railing east |
 | IMG_3074 | paseo at the lawn bend (10.9, 116.3), looking south-west to the gate | the paseo's bend and edges, plinth line, zebra, gate | the lawn |
 
 One camera fixes a direction, not a depth: every changed point needs two solved cameras, or one camera
@@ -74,6 +75,9 @@ plus the aerial, and the camera pairs above are chosen so each point is seen fro
 
 Steps, per photo (one agent per photo is fine; each touches only its own `photo_poses.json` entry):
 
+0. IMG_3074 only: `python3 scripts/photo_pose.py init IMG_3074`. Then, for every photo,
+   `node scripts/shoot_views.cjs <IMG> --pose --initial` (writes `layout-checks.local/model.json`, which
+   `guide` reads).
 1. `python3 scripts/photo_pose.py guide <IMG>` and mark controls on fixed, surveyed features: gate pier
    corners at the threshold, plinth ends, the zebra's corners, building corners of the kiosk and
    Barraka, the pool-building corner. Keep at least three as held-out checks.
@@ -132,8 +136,11 @@ with Show details), plus the lowered edge within 0.3 m of the survey.
   regeneration).
 - `check_placement_changes.py` lists every feature over changed terrain or paseo as changed geometry.
   Fix what your change can fix; never invent reviews. Say in the PR what it flags.
-- Shared files: one agent at a time edits `seafront_fence.json`, `ground_plan_main_pool.json` and
-  `main_pool.json`. `photo_poses.json` entries may be edited in parallel, one photo per agent; rebase
+- Shared files: `seafront_fence.json`, `ground_plan_main_pool.json`, `main_pool.json` and
+  `terrain.json` are edited by one agent at a time. Claim a task by setting its `owner` and status
+  `in-progress` in `data/build_queue.json` on `main` before editing them. Order: D step 1 (the kiosk-corner
+  `lowerArea` edge and its terrain cells) merges before C's integrator (C steps 4-6) starts editing these
+  files; C's per-photo solves (C steps 0-3) can run alongside it. `photo_poses.json` entries may be edited in parallel, one photo per agent; rebase
   before merging and regenerate `refs/` after the rebase.
 - Merge your own PR when its checks pass (AGENTS.md "Merging"); red checks that fail on `main` too are
   recorded in one PR comment.

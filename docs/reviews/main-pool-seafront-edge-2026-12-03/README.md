@@ -13,7 +13,7 @@ Renders are `scripts/shoot_inspect.cjs` orbit views, Show details unless named `
 `bend` (10,116,18,30,120) over the lawn bend, `gate-b90` (-5,133,25,35,90) in Layout.
 
 - **A. Paseo bend.** `aerial-bend-old-magenta-new-cyan.jpg`: the old centreline (magenta) bent at a raw
-  OSM node about 0.9 m inland of the line `scripts/check_seafront.py` expects; restored to (17.6, 109.2)
+  OSM node about 0.6 m inland of the line `scripts/check_seafront.py` expects; restored to (17.6, 109.2)
   (cyan; the thin lines are its edges). The railing (green) is now 1.75 m or more from the centreline
   everywhere (was 1.30 m), so the paving no longer runs under it (`bend-details-after.jpg`).
 - **B. Crossfall.** Before, the paseo was level across, about 0.2 m above the gate threshold
