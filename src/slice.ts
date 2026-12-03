@@ -1,6 +1,6 @@
 import { wallGuides } from './wall-guides';
 import { createShotgun } from "./shotgun";
-import { createPlayLoader } from "./play-loader";
+import { createInspectLoader, createPlayLoader, type InspectStepId } from "./play-loader";
 import {replacesLaneGroundOpening,inLaneFrontageBand} from "./middle-pool-lane-frontages";
 import {inspectionTargets} from "./inspection-targets";
 import {bindWalkControls} from "./walk-controls";
@@ -125,9 +125,11 @@ const phoneInspect=navigator.maxTouchPoints>0&&matchMedia("(max-width:900px), (m
 if(phoneInspect)document.body.classList.add("mobile-inspect");
 const pageQuery=new URLSearchParams(location.search);
 const shotgunMode=pageQuery.get("weapon")==="shotgun";
-const playLoader=shotgunMode?createPlayLoader():null;
 const detailMode=pageQuery.get("details");
 const layoutOnly=detailMode==="1"?false:detailMode==="0"?true:!phoneInspect;
+const isAutomated=pageQuery.has("photocam")||pageQuery.has("export")||pageQuery.get("study")==="silvia";
+const playLoader=shotgunMode?createPlayLoader():null;
+const inspectLoader=!shotgunMode&&!isAutomated?createInspectLoader({details:!layoutOnly}):null;
 document.body.dataset.details=layoutOnly?"0":"1";
 // A bare overview link, and the phone, mean the whole resort. A named pool link stays that pool.
 const askedPool=pageQuery.get("pool");
@@ -164,6 +166,7 @@ const input: InputState = { moveX: 0, moveZ: 0, run: false, jump: false, lookDx:
 
 if(new URLSearchParams(location.search).get('study')==='silvia'){
   playLoader?.dispose();
+  inspectLoader?.dispose();
   if(!embedded)trackEvent('session_started',{entry:'silvia_study',initial_view:'study',device_type:detectDeviceType(),viewport_width:innerWidth,viewport_height:innerHeight});
   void import('./silvia-study').then(m=>m.bootSilviaStudy());
 }else{
@@ -172,7 +175,9 @@ if(new URLSearchParams(location.search).get('study')==='silvia'){
     trackEvent('session_started',{entry:'slice',initial_view:p.get('view')==='walk'?'walk':'overview',device_type:detectDeviceType(),viewport_width:innerWidth,viewport_height:innerHeight,initial_area:p.get('area'),initial_photo:p.get('photo')});
   }
   void boot().catch((err)=>{
-    playLoader?.error(err instanceof Error?err.message:"Could not load the resort.");
+    const msg=err instanceof Error?err.message:"Could not load the resort.";
+    playLoader?.error(msg);
+    inspectLoader?.error(msg);
     console.error(err);
   });
 }
@@ -181,7 +186,11 @@ async function boot(): Promise<void> {
   const photoView = photoCamera();
   const detailLink=document.querySelector<HTMLAnchorElement>("#layout-details")!;
   const detailUrl=new URL(location.href);if(layoutOnly)detailUrl.searchParams.set("details","1");else detailUrl.searchParams.delete("details");detailLink.href=detailUrl.pathname+detailUrl.search;detailLink.textContent=layoutOnly?"Layout · show details":"Details · show layout";
-  await playLoader?.step(5, "Fetching resort map…");
+  const loadStep = async (detailsPct: number, layoutPct: number, stage: string, stepId: InspectStepId, detail?: string): Promise<void> => {
+    await playLoader?.step(detailsPct, stage);
+    await inspectLoader?.step(layoutOnly ? layoutPct : detailsPct, stage, stepId, detail);
+  };
+  await loadStep(5, 10, "Fetching resort map…", "map", "skeleton.json");
   const skeleton = (await (await fetch(asset("/map/skeleton.json"))).json()) as Skeleton;
   if (skeleton.boundaryReference) lowered = loweredRoads(skeleton.boundaryReference);
   suppressInEvaLawn(skeleton);
@@ -213,6 +222,7 @@ async function boot(): Promise<void> {
     return Math.hypot(c.x - centre.x, c.z - centre.z) < RADIUS + 25;
   };
   const buildings = skeleton.buildings.filter((b) => near(b.ring));
+  inspectLoader?.note("map", `${buildings.length} buildings · ${shown.length} pools`);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !shotgunMode });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, shotgunMode ? 1 : 2));
@@ -265,16 +275,16 @@ async function boot(): Promise<void> {
   // it off, ?lod=1.5 draws everything half as far again.
   const lodScale=Number(pageQuery.get("lod")??1);
   const drawDistance=shotgunMode&&!photoView&&!pageQuery.has("export")&&Number.isFinite(lodScale)&&lodScale>0;
-  const detailSteps:{build:DetailBuild;spatial?:boolean}[]=[];
-  await playLoader?.step(15, "Building terrain & pools…");
+  const detailSteps:{label:string;build:DetailBuild;spatial?:boolean}[]=[];
+  await loadStep(15, 25, "Building terrain, sky & pools…", "terrain");
   const planting=await addGround(scene, skeleton, centre, poolRings,buildings.some(b=>b.id===SILVIA_HOST));
-  if(planting)detailSteps.push({build:planting,spatial:true});
+  if(planting)detailSteps.push({label:"courtyard planting & trees",build:planting,spatial:true});
   addFrontageDivisions(scene);
   if (seaside && skeleton.seafront) addSeaside(scene, skeleton.seafront, seaside, centre, RADIUS + 25, (x, z) => siteY(x, z) + poolGroundY(x, z) + laneDrop(lowered, x, z));
   const backdrop=new THREE.Scene();backdrop.visible=!layoutOnly;backdrop.userData.noDrape=true;backdrop.userData.noOcclusion=true;backdrop.userData.alwaysDraw=true;scene.add(backdrop);
   addRidge(scene);
+  await loadStep(25, 42, "Building houses & Silvia tunnel…", "buildings", `${buildings.length} buildings`);
   addBuildings(scene, buildings, skeleton.floorHeight);
-  await playLoader?.step(30, "Building seafront & courtyards…");
   // Tiled roof-edge parapets measured through solved photo cameras (data/plain_fronts.json parapets).
   addStationParapets(scene, (id) => { const b = buildings.find((x) => x.id === id); if (!b) return undefined; const c = centroid(b.ring); return siteY(c.x, c.z) + b.floors * skeleton.floorHeight; });
   const host=buildings.find(b=>b.id===SILVIA_HOST);
@@ -292,6 +302,7 @@ async function boot(): Promise<void> {
     apron.rotation.x=-Math.PI/2;apron.position.y=silviaY+.051;apron.receiveShadow=true;apron.userData.noDrape=true;apron.name='silvia-street-connection';scene.add(apron);
     for(const along of [1,6]){const light=new THREE.PointLight('#fff0d4',1.5,7,2);const p=silviaWorld(0,along);light.position.set(p[0],silviaY+2.35,p[1]);scene.add(light);}
   }
+  await loadStep(35, 60, "Building seafront & courtyards…", "seafront");
   // No deck wall where the lawn meets the paseo, or along a lowered lane (its own walls stand there).
   if(mainPool) addPoolAccess(scene, (x,z) => !!seaside?.inZone(x,z) || onLoweredLane(lowered,x,z), {street:siteYStreet,lowered:siteYLowered});
   const terraceIds = new Set(mainPool ? mainPoolLayout.terraceBuildingIds : []);
@@ -312,7 +323,7 @@ async function boot(): Promise<void> {
   // The facade kit takes each house's floor level as draped (src/facade-kit.ts), so it starts once
   // the scene is draped; it loads its models and appears when they arrive.
   const startKit=()=>{if(kitWalls.size)void addFacadeKit(scene, houses, kitWalls, skeleton.floorHeight).then(kitReady);else kitReady([]);};
-  if(!layoutOnly)detailSteps.push({build:(into)=>{addShutters(into, houses, skeleton.floorHeight, kitWalls);addPorches(into, houses, skeleton.floorHeight);}});
+  if(!layoutOnly)detailSteps.push({label:"house shutters & porches",build:(into)=>{addShutters(into, houses, skeleton.floorHeight, kitWalls);addPorches(into, houses, skeleton.floorHeight);}});
   let sea: ReturnType<typeof addSeafrontOutlines> | undefined;
   let coast = new CoastField([[-5000, 9000], [5000, 9000]], [0, 0]);
   if (mainPool) {
@@ -358,7 +369,7 @@ async function boot(): Promise<void> {
   const props=skeleton.props.filter((p) => Math.hypot(p.x - centre.x, p.z - centre.z) < RADIUS && !inElenaNorthReview(p.x,p.z) && !inElenaEastPatios(p.x,p.z) && !inCervantesEastSouthPatios(p.x,p.z) && canPlaceDecoration(p.x,p.z,p.canopyOverhangs?TRUNK_CLEARANCE:propRadius(p.kind)));
   const inLayout=(p:Skeleton["props"][number])=>p.kind==="pool_steps"||p.kind==="pool_ladder";
   addProps(scene, poolRings, props.filter(inLayout));
-  if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addProps(into, poolRings, props.filter(p=>!inLayout(p)&&keep(p.x,p.z)))});
+  if(!layoutOnly)detailSteps.push({label:"poolside & courtyard props",spatial:true,build:(into,keep)=>addProps(into, poolRings, props.filter(p=>!inLayout(p)&&keep(p.x,p.z)))});
 
   const player = new Player();
   player.group.userData.noDrape = true;
@@ -367,13 +378,13 @@ async function boot(): Promise<void> {
   const walls = (layoutOnly?[]:skeleton.gardenWalls).filter(([x, z]) => Math.hypot(x - centre.x, z - centre.z) < RADIUS && !inReviewedFrontage(x,z) && !inCervantesWallReview(x,z) && !inCervantesNorthPatios(x,z) && !inElenaNorthReview(x,z) && !inElenaEastPatios(x,z) && !inCervantesEastSouthPatios(x,z) && !inDoorSillReview(x,z) && !inSouthPoolPassage(x,z) && !inPicassoFrontPatios(x,z) && !replacedGardenWall(x,z) && canPlaceDecoration(x,z,.6));
   const gates = (layoutOnly?[]:skeleton.gardenGates).filter(([x,z])=>!inReviewedFrontage(x,z) && !inCervantesWallReview(x,z) && !inCervantesNorthPatios(x,z) && !inElenaNorthReview(x,z) && !inElenaEastPatios(x,z) && !inCervantesEastSouthPatios(x,z) && !inDoorSillReview(x,z) && !inPicassoFrontPatios(x,z) && !replacedGardenWall(x,z) && canPlaceDecoration(x,z,1.8));
   // Joined up neighbour to neighbour, so the walls go in as one piece, not by distance.
-  if(!layoutOnly)detailSteps.push({build:(into)=>{addGardenWalls(into, walls, skeleton.boundaryReference);addGardenGates(into, gates, walls);}});
+  if(!layoutOnly)detailSteps.push({label:"garden walls & gates",build:(into)=>{addGardenWalls(into, walls, skeleton.boundaryReference);addGardenGates(into, gates, walls);}});
   // The trees and hills beyond the resort show only on a walk with details on.
-  if(!layoutOnly)detailSteps.push({build:()=>addBackdrop(backdrop)});
-  await playLoader?.step(45, "Building streets & gardens…");
+  if(!layoutOnly)detailSteps.push({label:"surrounding trees & hills",build:()=>addBackdrop(backdrop)});
+  await loadStep(48, 78, "Building streets, patios & gardens…", "streets");
   // Front gardens and facade details across the north pool (data/north_pool_frontages.json).
   addNorthPoolFrontageStructure(scene);
-  if(!layoutOnly)detailSteps.push({build:(into)=>addNorthPoolFrontageDetails(into)});
+  if(!layoutOnly)detailSteps.push({label:"north pool frontages",build:(into)=>addNorthPoolFrontageDetails(into)});
   // Generated wall details are illustrative; only source-traced walls affect collision.
   if (skeleton.boundaryReference) {addBoundaryReference(scene, skeleton.boundaryReference);addDaliStreet(scene);addLoweredLanes(scene,skeleton.boundaryReference,(x,z)=>seaside?.inZone(x,z)?seaside.y(x,z):poolGroundY(x,z));addDaliThreshold(scene);addDaliStripLevels(scene);addCervantesPatioWalls(scene,skeleton.boundaryReference);addCervantesEastHedge(scene,skeleton.boundaryReference);addRampSteps(scene,skeleton.boundaryReference);addCervantesGardenDoor(scene,skeleton.boundaryReference);addElenaNorth(scene);addCervantesNorthPatios(scene,skeleton.boundaryReference);}
   addDoorSills(scene); // issue #57: door sills, Dalí footpath kerb, south Dalí arch approach
@@ -386,7 +397,7 @@ async function boot(): Promise<void> {
   addEvaLawn(scene);
   addEvaLane(scene);
   addEvaWestFrontages(scene);
-  if(!layoutOnly)detailSteps.push({build:(into)=>addEvaWestFrontageDetails(into)}); // Calle Eva west & Dalí corner bollard, hatches, lantern CCTV, plaques, cypresses, climbers and loquat tree (data/eva_west_frontages.json)
+  if(!layoutOnly)detailSteps.push({label:"Calle Eva west frontages",build:(into)=>addEvaWestFrontageDetails(into)}); // Calle Eva west & Dalí corner bollard, hatches, lantern CCTV, plaques, cypresses, climbers and loquat tree (data/eva_west_frontages.json)
   addAlbertoPassage(scene);
   addSouthPoolPassage(scene);
   addJorgeLane(scene);
@@ -396,35 +407,35 @@ async function boot(): Promise<void> {
   addLoiraNorthOutlines(scene);
   addLisaShopNeOutlines(scene);
   addLisaShopStructure(scene);
-  if(!layoutOnly)detailSteps.push({build:(into)=>addLisaShopDetails(into)}); // Lisa's Shop facade windows, signage, awning, street lamps, parked cars, pool loungers & planting (data/lisa_shop_details.json)
+  if(!layoutOnly)detailSteps.push({label:"Lisa's shop & frontage",build:(into)=>addLisaShopDetails(into)}); // Lisa's Shop facade windows, signage, awning, street lamps, parked cars, pool loungers & planting (data/lisa_shop_details.json)
   addJuanGrisPergolas(scene, liveGroundY);
-  if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addJuanGrisDetails(into,keep)}); // Calle de Juan Gris wall planters, lanterns, pergola drapes, south beds, CALLE DE ALBERTO plaque, covers and Loira verge trees (data/juan_gris_details.json)
+  if(!layoutOnly)detailSteps.push({label:"Calle Juan Gris details",spatial:true,build:(into,keep)=>addJuanGrisDetails(into,keep)}); // Calle de Juan Gris wall planters, lanterns, pergola drapes, south beds, CALLE DE ALBERTO plaque, covers and Loira verge trees (data/juan_gris_details.json)
   addJuanGrisWestPatios(scene); // Western Juan Gris front-patio tunnel/octagonal tile slabs (data/juan_gris_west_patios.json)
-  if(!layoutOnly)detailSteps.push({build:(into)=>addJuanGrisWestPatioDetails(into)}); // Western Juan Gris front-patio furniture, parasols, terracotta pots, climbers and patio trees (data/juan_gris_west_patios.json)
+  if(!layoutOnly)detailSteps.push({label:"Juan Gris west patios",build:(into)=>addJuanGrisWestPatioDetails(into)}); // Western Juan Gris front-patio furniture, parasols, terracotta pots, climbers and patio trees (data/juan_gris_west_patios.json)
   addLaneWalls(scene); // garden and patio walls along Calle Elena, Calle Jorge and Calle Cervantes (data/lane_walls.json)
   addCervantesLaneEdges(scene); // Cervantes beds and hedge planters along the lane (data/cervantes_lane_edges.json)
   addCervantesEastStructure(scene); // Cervantes east north lawns, ramped garden wall, seat pillar and brick steps (data/cervantes_east_structure.json)
-  if(!layoutOnly)detailSteps.push({build:(into)=>addCervantesEastDetails(into)}); // Cervantes east planting, candelabra cacti, lanterns, paving accents and south gable details (data/cervantes_east_details.json)
-  if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addCervantesLaneEdgePlanting(into,keep)});
-  if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addElenaJunctionDetails(into,keep)}); // Elena junction lawn trees, cypresses, climbers, lamp and sign (data/elena_junction_details.json)
-  if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addElenaNorthCornerDetails(into,keep)}); // Elena north corner: bougainvillea, lantern and CALLE DE ELENA tiles (data/elena_north_corner_details.json)
+  if(!layoutOnly)detailSteps.push({label:"Calle Cervantes east",build:(into)=>addCervantesEastDetails(into)}); // Cervantes east planting, candelabra cacti, lanterns, paving accents and south gable details (data/cervantes_east_details.json)
+  if(!layoutOnly)detailSteps.push({label:"Cervantes lane planting",spatial:true,build:(into,keep)=>addCervantesLaneEdgePlanting(into,keep)});
+  if(!layoutOnly)detailSteps.push({label:"Calle Elena junction",spatial:true,build:(into,keep)=>addElenaJunctionDetails(into,keep)}); // Elena junction lawn trees, cypresses, climbers, lamp and sign (data/elena_junction_details.json)
+  if(!layoutOnly)detailSteps.push({label:"Calle Elena north corner",spatial:true,build:(into,keep)=>addElenaNorthCornerDetails(into,keep)}); // Elena north corner: bougainvillea, lantern and CALLE DE ELENA tiles (data/elena_north_corner_details.json)
   addPicassoServiceRoad(scene,!layoutOnly,canPlaceDecoration);
   addPicassoCarPark(scene); // main car park: long east wall and round island kerb (data/picasso_car_park.json)
   addPicassoFormalGardenStructure(scene); // formal parterre kerb, gravel bed and tiered fountain south-east of the car park (data/picasso_formal_garden.json)
   addPicassoServiceFrontage(scene); // south of the car park: hotel lower wing, bin yard and the utility row (data/picasso_service_frontage.json)
   addPicassoBeachLane(scene); // the road on to the beach: tower and the east building's terrace and eaves (data/picasso_beach_lane.json)
-  if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addPicassoBeachLaneDetails(into,keep)}); // the lane's bollard and drain grate at the paseo
+  if(!layoutOnly)detailSteps.push({label:"Picasso beach lane",spatial:true,build:(into,keep)=>addPicassoBeachLaneDetails(into,keep)}); // the lane's bollard and drain grate at the paseo
   addPicassoForecourt(scene); // the forecourt: 90 MILES upper block and the plane-tree garden wall (data/picasso_forecourt.json)
-  if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addPicassoForecourtDetails(into,keep)}); // the 90 MILES sign and the grey containers
-  if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addPicassoBinStoreDetails(into,keep)}); // bin store signs, doors, fire boxes, bougainvillea, ramp and containers (data/picasso_service_frontage.json binStoreDetails)
+  if(!layoutOnly)detailSteps.push({label:"Picasso forecourt",spatial:true,build:(into,keep)=>addPicassoForecourtDetails(into,keep)}); // the 90 MILES sign and the grey containers
+  if(!layoutOnly)detailSteps.push({label:"Picasso bin store",spatial:true,build:(into,keep)=>addPicassoBinStoreDetails(into,keep)}); // bin store signs, doors, fire boxes, bougainvillea, ramp and containers (data/picasso_service_frontage.json binStoreDetails)
   addPicassoWestLawn(scene); // the raised grass strip beside Calle de Picasso and its wall at the back of the west bays (data/picasso_west_lawn.json)
   addPicassoFrontPatios(scene); // marked-out front patio areas, enclosing white walls and piers along Calle de Picasso (data/picasso_front_patios.json)
-  if(!layoutOnly)detailSteps.push({build:(into)=>addPicassoFrontPatioDetails(into)}); // picket gates, clipped hedges, azulejo plaques, planters, furniture and lanterns
+  if(!layoutOnly)detailSteps.push({label:"Picasso front patios",build:(into)=>addPicassoFrontPatioDetails(into)}); // picket gates, clipped hedges, azulejo plaques, planters, furniture and lanterns
   addPicassoEntranceStructure(scene); // north entrance: gatehouse wing walls and the CALLE DE PICASSO plinth (data/picasso_entrance_details.json)
-  if(!layoutOnly)detailSteps.push({spatial:true,build:(into,keep)=>addPicassoEntranceDetails(into,keep)}); // north entrance windows, signs, pillar, lantern and planting
-  if(!layoutOnly)detailSteps.push({build:(into)=>addPicassoCarParkDetails(into)}); // car park island planting, central-row palms, west-strip trees, south accessible bays and parked cars (data/picasso_car_park_details.json)
-  if(!layoutOnly)detailSteps.push({build:(into)=>addDaliCarParkDetails(into)}); // Dalí car park: parked cars, west eucalyptus screen, lawn bollards, Eva-corner CCTV and seaward turning details (data/dali_car_park_details.json)
-  if(!layoutOnly)detailSteps.push({build:(into)=>addPicassoFormalGardenDetails(into)}); // formal parterre hedges, directory sign + solar lamp, bench, yucca and lower-courtyard trees (data/picasso_formal_garden.json)
+  if(!layoutOnly)detailSteps.push({label:"Picasso north entrance",spatial:true,build:(into,keep)=>addPicassoEntranceDetails(into,keep)}); // north entrance windows, signs, pillar, lantern and planting
+  if(!layoutOnly)detailSteps.push({label:"Picasso car park",build:(into)=>addPicassoCarParkDetails(into)}); // car park island planting, central-row palms, west-strip trees, south accessible bays and parked cars (data/picasso_car_park_details.json)
+  if(!layoutOnly)detailSteps.push({label:"Dalí car park",build:(into)=>addDaliCarParkDetails(into)}); // Dalí car park: parked cars, west eucalyptus screen, lawn bollards, Eva-corner CCTV and seaward turning details (data/dali_car_park_details.json)
+  if(!layoutOnly)detailSteps.push({label:"Picasso formal garden",build:(into)=>addPicassoFormalGardenDetails(into)}); // formal parterre hedges, directory sign + solar lamp, bench, yucca and lower-courtyard trees (data/picasso_formal_garden.json)
   addMiddleSwGateway(scene);
   addNorthWestCanopies(scene,skeleton.buildings);
   addRaisedTerraces(scene);
@@ -748,11 +759,12 @@ async function boot(): Promise<void> {
   };
   // Nearest first: rings of distance from where the camera looks when the details start.
   const RINGS=[60,140,Infinity];
-  const pendingDetails:(()=>void)[]=[];
+  const RING_LABELS=["near","mid","far"];
+  const pendingDetails:{label:string;run:()=>void}[]=[];
   let totalDetailSteps=0;
-  let playLoaderDone=false;
+  let loaderDone=false;
   if(!deferDetails){for(const step of detailSteps)runDetail(step,()=>true);detailSteps.length=0;}
-  await playLoader?.step(58, "Draping terrain & batching…");
+  await loadStep(58, 92, "Draping terrain & batching geometry…", "drape");
   // Everything is built on the flat; now lift it onto the ground heights.
   drapeScene(scene, buildings);
   settleMiddlePoolPathCover(scene);
@@ -780,7 +792,14 @@ async function boot(): Promise<void> {
   if(batching)batchStatic(scene,64,drawDistance);
   const detailDistance=drawDistance?createDetailDistance(scene,lodScale):null;
   if(detailDistance&&new URLSearchParams(location.search).has("debugScene"))(window as unknown as {villacanaDrawDistance:unknown}).villacanaDrawDistance=detailDistance;
-  playLoader?.set(65, "Loading resort details…");
+  if(deferDetails&&detailSteps.length){
+    playLoader?.set(65, "Loading resort details…");
+    inspectLoader?.set(65, "Loading resort details…", "details", `${detailSteps.length} modules`);
+    inspectLoader?.dock();
+  }else{
+    playLoader?.set(95, "Rendering first frame…");
+    inspectLoader?.set(98, "Rendering first frame…", "drape");
+  }
   const patioGuides=wallGuides(scene,liveGroundY,(points)=>{
     const at=centroid(points);overviewCentre.set(at.x,liveGroundY(at.x,at.z)+.5,at.z);
     const span=Math.max(...points.map(p=>Math.hypot(p[0]-at.x,p[1]-at.z)));
@@ -1015,24 +1034,32 @@ async function boot(): Promise<void> {
       const [fx,fz]=overview?[overviewCentre.x,overviewCentre.z]:[player.x,player.z];
       const ring=(x:number,z:number)=>RINGS.findIndex(r=>Math.hypot(x-fx,z-fz)<r);
       for(let r=0;r<RINGS.length;r++){
-        for(const step of detailSteps)if(step.spatial)pendingDetails.push(()=>runDetail(step,(x,z)=>ring(x,z)===r));
+        for(const step of detailSteps)if(step.spatial)pendingDetails.push({label:`${step.label} (${RING_LABELS[r]})`,run:()=>runDetail(step,(x,z)=>ring(x,z)===r)});
         // The pieces that cannot be split by place go in after the nearest ring.
-        if(r===0){for(const step of detailSteps)if(!step.spatial)pendingDetails.push(()=>runDetail(step,()=>true));pendingDetails.push(startKit);}
+        if(r===0){for(const step of detailSteps)if(!step.spatial)pendingDetails.push({label:step.label,run:()=>runDetail(step,()=>true)});pendingDetails.push({label:"3D facade kit",run:startKit});}
       }
       detailSteps.length=0;
       totalDetailSteps=pendingDetails.length;
     }else if(pendingDetails.length){
-      pendingDetails.shift()!();
-      if(playLoader&&totalDetailSteps>0){
+      const next=pendingDetails.shift()!;
+      next.run();
+      if((playLoader||inspectLoader)&&totalDetailSteps>0){
         const completed=totalDetailSteps-pendingDetails.length;
-        playLoader.set(65+Math.round((completed/Math.max(1,totalDetailSteps))*35),`Loading resort details (${completed}/${totalDetailSteps})…`);
+        const pct=65+Math.round((completed/Math.max(1,totalDetailSteps))*35);
+        const msg=`Loading ${next.label} (${completed}/${totalDetailSteps})…`;
+        playLoader?.set(pct,msg);
+        inspectLoader?.set(pct,msg,"details",`${completed}/${totalDetailSteps}`);
       }
     }
     // Ready for checks and photo renders once the details (if shown) are all in.
     canvas.dataset.details=layoutOnly?"off":pendingDetails.length||detailSteps.length?"loading":"done";
     if(!pendingDetails.length&&!detailSteps.length){
       canvas.dataset.ready="true";
-      if(playLoader&&!playLoaderDone){playLoaderDone=true;playLoader.done();}
+      if(!loaderDone){
+        loaderDone=true;
+        playLoader?.done();
+        inspectLoader?.done();
+      }
     }
     canvas.dataset.player=`${player.x.toFixed(3)},${player.z.toFixed(3)}`;canvas.dataset.closeCamera=String(closeCamera);canvas.dataset.cameraView=overview?"overview":firstPerson?"first":"third";canvas.dataset.move=`${input.moveX.toFixed(2)},${input.moveZ.toFixed(2)}`;canvas.dataset.yaw=camYaw.toFixed(4);
 
