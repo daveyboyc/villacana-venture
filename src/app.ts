@@ -46,6 +46,9 @@ function setView(view: View, history = true): void {
       const camera = url.searchParams.get("camera");
       scene.searchParams.set("camera", camera === "first" || camera === "third" ? camera : "first");
       scene.searchParams.set("weapon", "shotgun");
+      // Draw distance for small pieces (src/detail-distance.ts): ?lod=0 off, ?lod=1.5 further.
+      const lod = url.searchParams.get("lod");
+      if (lod) scene.searchParams.set("lod", lod);
       scene.searchParams.set("details", "1");
     }
     if (selectedPoint && view === "overview" && !url.searchParams.has("area")) {
