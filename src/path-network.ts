@@ -152,6 +152,6 @@ export async function pathNetwork(world: SVGGElement, focus: (points: Vec2[]) =>
   };
   window.addEventListener('popstate', restore);
   // Opening a source uses the existing photo panel, retaining the selected network feature.
-  document.querySelector('#app-photo-toggle')!.addEventListener('click', () => show(false));
+  document.querySelector('#view-map')?.addEventListener('click', () => show(false));
   render(); restore();
 }

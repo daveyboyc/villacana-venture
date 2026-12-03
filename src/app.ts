@@ -72,12 +72,11 @@ for (const type of ["keydown", "keyup"] as const) window.addEventListener(type, 
   body.dispatchEvent(new scene.KeyboardEvent(type, { code: e.code, key: e.key, bubbles: true, cancelable: true }));
   if (e.code.startsWith("Arrow")) e.preventDefault();
 });
-document.querySelector('#visit-silvia')!.addEventListener('click',()=>{
+window.addEventListener('visit-silvia',()=>{
   const url=new URL(location.href);url.searchParams.delete('study');url.searchParams.delete('at');url.searchParams.delete('look');url.searchParams.set('area','silvia-north');url.searchParams.set('place','silvia');url.searchParams.set('details','1');window.history.replaceState(null,'',url);
   trackEvent("area_jumped", { area_id: "silvia-north", area_name: "Silvia tunnel", source: "silvia_shortcut" });
   setView('overview');
 });
-document.querySelector("#app-photo-toggle")!.addEventListener("click", () => { setView("map"); document.querySelector<HTMLInputElement>("#photo-search")?.focus(); });
 const requestedView=():View=>{
   const url=new URL(location.href),mode=url.searchParams.get('view');
   return mode==='map'||mode==='walk'||mode==='fps'?mode:mode==='overview'||!url.searchParams.has('photo')?'overview':'map';

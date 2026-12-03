@@ -619,7 +619,7 @@ async function boot(): Promise<void> {
       }
     }
   };
-  const references=referenceEditor({surface:canvas,labels:mapLabels(skeleton),enabled:()=>overview,
+  const references=referenceEditor({surface:canvas,labels:mapLabels(skeleton),allowEditing:false,enabled:()=>overview,
     project:(x,z)=>{const p=new THREE.Vector3(x,liveGroundY(x,z)+1,z).project(camera),y=(1-p.y)*innerHeight/2;
       const areas=document.querySelector("#areas")!.getBoundingClientRect();
       const tools=document.querySelector(".reference-tools")?.getBoundingClientRect();
@@ -628,24 +628,6 @@ async function boot(): Promise<void> {
       return {x:(p.x+1)*innerWidth/2,y,visible:p.z>-1&&p.z<1&&p.x>-1&&p.x<1&&y>top&&y<bottom-12};},
     unproject:(x,y)=>{raycaster.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);const hit=raycaster.intersectObjects(scene.children,true).find(h=>h.object.userData.referenceSurface);const p=hit?.point??raycaster.ray.intersectPlane(refPlane,new THREE.Vector3());return p&&Math.abs(p.x)<500&&Math.abs(p.z)<500?[p.x,p.z]:null;}
   });
-  // Map targets stay in the same world coordinates at every zoom and bearing.
-  const checks = new THREE.Group();
-  checks.name="map-alignment-checks"; checks.userData.noDrape=true; checks.userData.dynamic=true;
-  const checkLine=(points:Vec2[],closed=false,dashed=false)=>{
-    const material=dashed?new THREE.LineDashedMaterial({color:0xe22222,depthTest:false,dashSize:2,gapSize:1}):new THREE.LineBasicMaterial({color:0xe22222,depthTest:false});
-    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints((closed?[...points,points[0]]:points).map(([x,z])=>new THREE.Vector3(x,liveGroundY(x,z)+.2,z))),material);
-    line.computeLineDistances();line.renderOrder=100;checks.add(line);
-  };
-  const platform=skeleton.buildings.find(b=>b.id===POOL_TERRACE_ID);
-  if(mainPool&&platform)checkLine(platform.ring,true);
-  if(seaside&&skeleton.seafront)checkLine(skeleton.seafront.coast,false,true);
-  scene.add(checks);
-  let showChecks=false;
-  document.querySelector("#overview-check")!.setAttribute("aria-pressed",String(showChecks));
-  const notes=document.querySelector<HTMLElement>("#alignment-notes")!;
-  if(matchMedia("(max-width:700px)").matches)document.querySelector<HTMLDetailsElement>("#alignment-details")!.open=false;
-  document.querySelector<HTMLButtonElement>("#alignment-platform")!.hidden=!mainPool;
-  document.querySelector<HTMLButtonElement>("#alignment-coast")!.hidden=!seaside;
   const controls=document.querySelector<HTMLElement>("#overview-controls")!;
   const action=(id:string,callback:()=>void)=>document.querySelector(id)!.addEventListener("click",callback);
   action("#overview-in",()=>{distance=Math.max(8,distance/1.3);});action("#overview-out",()=>{distance=Math.min(farthest*8,distance*1.3);});
@@ -668,10 +650,6 @@ async function boot(): Promise<void> {
   panMode(true);
   const rotation=document.querySelector<HTMLInputElement>("#overview-rotation")!;
   rotation.addEventListener("input",()=>{camYaw=-Number(rotation.value)*Math.PI/180;});
-  action("#overview-check",()=>{showChecks=!showChecks;document.querySelector("#overview-check")!.setAttribute("aria-pressed",String(showChecks));});
-  const focus=(points:Vec2[])=>{const at=centroid(points);overviewCentre.set(at.x,.5,at.z);distance=Math.min(farthest,85);pitch=Math.PI/2;resetInspectAnchor();};
-  action("#alignment-platform",()=>{if(platform)focus(platform.ring);});
-  action("#alignment-coast",()=>{if(skeleton.seafront)focus(skeleton.seafront.coast);});
   document.querySelector("#overview")!.textContent=overview?"Walk":"Inspect";
   const areaSelect=document.querySelector<HTMLSelectElement>('#inspection-area')!;
   const resortWide=POOL_IDS.filter(id=>id!=="toddler").length>1;
@@ -1019,8 +997,6 @@ async function boot(): Promise<void> {
     shotgun?.update(dt,moving);
     document.querySelector<HTMLElement>(".reference-tools")!.style.bottom=`calc(${controls.offsetHeight+24}px + env(safe-area-inset-bottom))`;
     patioGuides.update(overview&&!photoView);
-    checks.visible=overview&&showChecks;
-    notes.hidden=!overview||!showChecks;
     const bearing=((Math.round(-camYaw*180/Math.PI)%360)+360)%360;
     rotation.value=String(bearing);
     document.querySelector("#overview-bearing")!.textContent=`${bearing}°`;
