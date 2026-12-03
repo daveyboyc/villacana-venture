@@ -110,7 +110,10 @@
       "lintel": 0.22,
       "cornice": 0.07
     },
-    "note": "Shape from IMG_2602 (inside), IMG_2766 (paseo) and IMG_2485 (close): two square white piers, a rectangular opening about 1.25 m wide and 2.1 m high with a black iron leaf with ring motifs, a flat moulded lintel and above it a shallow segmental hood with a projecting cornice, about 2.85 m at its crown; the COMUNIDAD VILLACANA sign is on the paseo face of the wall beside it. Sizes by eye against the 2 m leaf (2026-11-13); it replaces a round-arched slab."
+    "floor": -1.66,
+    "surveyRadius": 6.5,
+    "leaf": "closed",
+    "note": "Shape from IMG_2602 (inside), IMG_2766 (paseo) and IMG_2485 (close): two square white piers, a rectangular opening about 1.25 m wide and 2.1 m high with a black iron leaf with ring motifs, a flat moulded lintel and above it a shallow segmental hood with a projecting cornice, about 2.85 m at its crown; the COMUNIDAD VILLACANA sign is on the paseo face of the wall beside it. Sizes by eye against the 2 m leaf (2026-11-13); it replaces a round-arched slab. 2026-12-03 (Dave: the gate is a bit weird): the gate stood on the paseo's height (-1.22), up to 0.9 m above the lawn held level just inside it, so its lawn side showed a raised base and the flagstone apron folded up to it. The laser survey (2020-21, 1 m) runs smoothly through the opening: about -1.8 just inside, -1.66 at the gate line, -1.5 on the paseo; IMG_2602, IMG_2759 and IMG_2766 show the threshold flush on both sides. 'floor' sets the threshold at the survey's height there, and 'surveyRadius' keeps the survey ground (not the held lawn level) within that distance of the gate in data/terrain.json (scripts/lidar_check.py grid). The iron leaf is drawn shut on the paseo face, as every photo of it shows (IMG_2602, IMG_2759, IMG_2766, IMG_2767); it is not part of the collision."
   },
   "stub": {
     "id": "guillermo-gate-east-wall",
@@ -136,16 +139,16 @@
         116.822
       ],
       [
-        -56.736,
-        112.449
+        -58.766,
+        115.698
       ],
       [
-        -53.377,
-        112.062
+        -55.671,
+        114.37
       ],
       [
-        -51.904,
-        111.802
+        -52.51,
+        112.908
       ],
       [
         -49.573,
@@ -201,6 +204,6 @@
     "post": 2.5,
     "paint": "#2a4335",
     "plinthFinish": "#d7b98d",
-    "note": "2026-11-19 (Dave): the railing continues from its old end past Barraka's north-west side to the corner of the Calle Pintor Picasso wall, where a white wall stood; Dave marked that stretch as fence."
+    "note": "2026-11-19 (Dave): the railing continues from its old end past Barraka's north-west side to the corner of the Calle Pintor Picasso wall, where a white wall stood; Dave marked that stretch as fence. 2026-12-03 (Dave: the gate is a bit weird, as is the ramp to the right of it): the railing left the gate's white wing and jogged 3.5 m inland before turning east along the lawn, cutting a corner off the lawn and leaving a bare wedge of sloping ground between the railing's stone plinth and the paseo. IMG_2761 (from the lawn) shows the bars running straight on from the white wing behind the hedge, IMG_2484 and IMG_3074 (from the paseo) show the railing following the paving's inland edge as the walk curves past the crossing, and the Esri aerial (public/map/ground.jpg) shows the dark hedge row running straight from the wing to rejoin the line about 9 m east. The first 9 m now follow that hedge row (read to about 0.5 m against the aerial's hedge and paving edge; the aerial is registered to 1-2 m)."
   }
 }

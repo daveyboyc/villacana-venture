@@ -17,9 +17,9 @@ const { chromium } = require("playwright");
     await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/slice.html?pool=${pool}&view=overview&debugScene=1&batch=0${flags.includes("--details") ? "&details=1" : ""}`);
     await page.waitForFunction(() => document.querySelector("#scene")?.dataset.ready === "true" && window.villacanaScene, null, { timeout: 300000 });
     const threeUrl = await page.evaluate(() => [...document.scripts].map((s) => s.src).find(Boolean));
-    const out = await page.evaluate(async (pts) => {
+    const out = await page.evaluate(async ([pts, cache]) => {
       const scene = window.villacanaScene;
-      const THREE = await import("/node_modules/.vite/deps/three.js").catch(() => null);
+      const THREE = await import(`/node_modules/${cache}/deps/three.js`).catch(() => import("/node_modules/.vite/deps/three.js")).catch(() => null);
       const name = (o) => { const n = []; for (let p = o; p; p = p.parent) if (p.name) n.push(p.name); return n.join(" < ") || `${o.type}#${o.id}`; };
       scene.updateMatrixWorld(true);
       const R = THREE ? new THREE.Raycaster() : null;
@@ -31,7 +31,7 @@ const { chromium } = require("playwright");
         const hits = R.intersectObjects(scene.children, true).filter((h) => h.object.visible && h.object.isMesh);
         return { at: p, hits: hits.slice(0, 6).map((h) => ({ y: +h.point.y.toFixed(2), mesh: name(h.object) + (h.object.isInstancedMesh ? ` [instanced x${h.object.count}]` : '') + (h.object.userData && Object.keys(h.object.userData).length ? ' ' + JSON.stringify(h.object.userData).slice(0, 80) : ''), at: [+h.point.x.toFixed(2), +h.point.z.toFixed(2)], material: h.object.material?.color?.getHexString?.() })) };
       });
-    }, pts);
+    }, [pts, `.vite-probe-${process.pid}`]);
     for (const p of out) { console.log(p.at.join(",")); for (const h of p.hits) console.log("   ", h.y, h.at.join(","), h.mesh, h.material ?? ""); }
   } finally { await browser.close(); await server.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -356,6 +356,15 @@ def grid(step=2.0, extent=(-270.0, -160.0, 130.0, 270.0)):
     # grid (the sloping corner by the foot of Calle Guillermo was taken out of the area on 2026-10-27).
     lawn = float(np.median(ground.inside(pools['main'], 4.0)) - datum)
     unknown |= lowered & (height > lawn + 0.6)
+    # Except at the beach gate: there the lawn rises to the threshold (survey about -1.8 just inside,
+    # -1.7 at the gate, -1.5 on the paseo) and IMG_2602, IMG_2759 and IMG_2766 show no step through it.
+    # Held level, the lawn stood 0.7-0.9 m below the gate and the inner tiled path beside it (2026-12-03).
+    # Within this radius the survey stands on both sides of the lowered edge.
+    fence = json.loads((ROOT / 'data/seafront_fence.json').read_text())['gate']
+    gate = scene([fence['at']])[0]
+    near_gate = np.hypot(gx - gate[0], gz - gate[1]) <= fence.get('surveyRadius', 6.5)
+    unknown &= ~near_gate
+    lowered |= sunk & near_gate
     height = np.where(lowered, height + levels['drop'], height)
     for b in model['buildings']:
         unknown |= within(b['ring'], 0.75)
