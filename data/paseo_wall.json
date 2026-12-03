@@ -316,6 +316,13 @@
   "trust": "Wall-relative centreline over the photographed retaining-wall run; 3 m width estimated from photos, about 1-2 m plan accuracy. OSM retained outside that run, including the coastal gate approach and Barraka boardwalk joins. No level changes or registry footprint corrections.",
   "retainBefore": 1,
   "retainAfter": 4,
+  "bends": [
+   {
+    "from": [13.48, 113.38],
+    "to": [17.6, 109.2],
+    "note": "The lawn bend: where the paving turns round Barraka's corner, the mapped OSM node sits about 0.9 m inland of the paving's centre on the aerial, which put the paseo's edge under the lawn railing (turned x -46 to -40). scripts/check_seafront.py has expected this bend point since the paseo was retraced; it was lost when the history was squashed. Restored 2026-12-03, read off the georeferenced aerial (about 0.5-1 m)."
+   }
+  ],
   "clear": {
    "width": 2.2,
    "offsetSeaward": 1.9,

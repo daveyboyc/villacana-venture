@@ -1,6 +1,6 @@
 {
  "version": 1,
- "inputDigest": "509ca09eac05131e76bd71a90ec12ecea6ba86397faf94e911eb0a267f6c3064",
+ "inputDigest": "60076c20e9a687a8f878460f2878fb02d9d672bcd06dcdbc58dbdbbf191b9937",
  "summary": {
   "unplaced": 4,
   "needs-review": 273,
@@ -12716,7 +12716,7 @@
      "id": "area:paseo",
      "name": "Paseo · Senda Litoral",
      "kind": "area",
-     "gap": 0
+     "gap": 0.2
     },
     {
      "id": "area:barraka",
@@ -12789,7 +12789,7 @@
      "id": "area:paseo",
      "name": "Paseo · Senda Litoral",
      "kind": "area",
-     "gap": 5.1
+     "gap": 4.0
     }
    ],
    "inViewCandidates": [
@@ -12830,7 +12830,7 @@
      "id": "area:paseo",
      "name": "Paseo · Senda Litoral",
      "kind": "area",
-     "gap": 0.7
+     "gap": 0.2
     },
     {
      "id": "area:barraka",
@@ -13718,7 +13718,7 @@
      "id": "area:paseo",
      "name": "Paseo · Senda Litoral",
      "kind": "area",
-     "gap": 1.8
+     "gap": 1.1
     },
     {
      "id": "area:beach",
@@ -17465,7 +17465,7 @@
      "id": "area:paseo",
      "name": "Paseo · Senda Litoral",
      "kind": "area",
-     "gap": 7.6
+     "gap": 8.2
     },
     {
      "id": "area:barraka",
@@ -22115,7 +22115,7 @@
      "id": "area:paseo",
      "name": "Paseo · Senda Litoral",
      "kind": "area",
-     "gap": 0.9
+     "gap": 0.5
     },
     {
      "id": "area:barraka",
@@ -22150,14 +22150,14 @@
    ],
    "nearby": [
     {
-     "id": "area:barraka",
-     "name": "Barraka Beach",
-     "kind": "area",
-     "gap": 1.2
-    },
-    {
      "id": "area:paseo",
      "name": "Paseo · Senda Litoral",
+     "kind": "area",
+     "gap": 0.3
+    },
+    {
+     "id": "area:barraka",
+     "name": "Barraka Beach",
      "kind": "area",
      "gap": 1.2
     }

@@ -87,7 +87,7 @@
    "..........gggggggggggffbbbbbbbbbbbbbkkkkkkkkkkkkkkkkkddddddddddddmmmmmmmllllllllllllllll",
    "...........ggggggggggfjjbbbbbbbbbbbbkkkkkkkkkkkkkkkkkddddddddddddmmmmmmlllllllllllllllll",
    "...........ggggggggggjjjjjjjbbbbbbbbkkkkkkkkkkkkkkkkkkddddddddddmmmmmlllllllllllllllllll",
-   "............gggggggggjjjjjjjbbkkbbbbkkkkkkkkkkkkkkkkkkkddddddddmmmmmllllllllllllllllllll",
+   "............gggggggggjjjjjjjbbkkbbbbkkkkkkkkkkkkkkkkkkkdddddddddmmmmllllllllllllllllllll",
    "............gggggggggjjjjjjjbkkkkkkkkkkkkkkkkkkkkkkkkkkddddddddmmmmlllllllllllllllllllll",
    ".............gggggggjjjjjjjjbkkkkkkkkkkkkkkkkkkkkkkkkkkkkdddddmmmmmlllllllllllllllllllll",
    ".............gggggggjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkdddmmmmmllllllllllllllllllllll",
@@ -810,7 +810,7 @@
     }
    ],
    "tasks": {
-    "open": 4,
+    "open": 5,
     "inProgress": 6,
     "titles": [
      "Calle Guillermo slopes down to the paseo; east pool steps come down from the Picasso wall",
@@ -959,7 +959,7 @@
       "state": "open"
      }
     ],
-    "readyTasks": 4
+    "readyTasks": 5
    },
    "light": {
     "colour": "red",
@@ -4099,7 +4099,7 @@
     }
    ],
    "tasks": {
-    "open": 58,
+    "open": 59,
     "inProgress": 65,
     "titles": [
      "North pool: resolve concealed ground edges, lane widths and remaining roof projections",
@@ -5078,7 +5078,7 @@
       "state": "open"
      }
     ],
-    "readyTasks": 44
+    "readyTasks": 45
    },
    "light": {
     "colour": "red",
