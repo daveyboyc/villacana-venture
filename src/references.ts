@@ -80,17 +80,22 @@ function validPoints(value: unknown): ReferencePoint[] {
 /** Same references, coordinates and persistence in the 2D map and 3D overview. */
 export function referenceEditor(options: {
   surface: HTMLElement | SVGSVGElement; labels: ReferencePoint[]; showLabels?: boolean;
+  allowEditing?: boolean;
   project: (x:number,z:number)=>ScreenPoint;
   unproject: (x:number,y:number)=>Vec2 | null;
   enabled?: ()=>boolean; onArm?: ()=>void;
 }) {
+  const allowEditing = options.allowEditing !== false;
   let points: ReferencePoint[]=[];
   let loadWarning="";
   try { points=validPoints(JSON.parse(localStorage.getItem(KEY)??"[]")); } catch { loadWarning="Saved references could not be read. Export your current references before leaving."; }
   let armed=false, selected:ReferencePoint|null=null, hidden=!options.showLabels;
   const layer=document.createElement("div");layer.className="reference-layer";document.body.append(layer);
   const tools=document.createElement("div");tools.className="reference-tools";
-  tools.innerHTML='<button id="ref-add" type="button">+ Label / reference</button><button id="ref-labels" type="button" aria-pressed="false">Labels</button><button id="ref-export" type="button">Export references</button><button id="ref-import" type="button">Import</button><input id="ref-file" type="file" accept="application/json,.json" hidden><span id="ref-status" role="status" aria-live="polite"></span>';
+  tools.innerHTML=(allowEditing?'<button id="ref-add" type="button">+ Label / reference</button>':'')
+    +'<button id="ref-labels" type="button" aria-pressed="false">Labels</button>'
+    +(allowEditing?'<button id="ref-export" type="button">Export references</button><button id="ref-import" type="button">Import</button><input id="ref-file" type="file" accept="application/json,.json" hidden>':'')
+    +'<span id="ref-status" role="status" aria-live="polite"></span>';
   document.body.append(tools);
   const confidence=confidenceOverlay({toolbar:tools,project:options.project,enabled:()=>options.enabled?.()??true});
   const coverage=coverageOverlay({toolbar:tools,project:options.project,enabled:()=>options.enabled?.()??true});
@@ -117,8 +122,13 @@ export function referenceEditor(options: {
       b.addEventListener("click",()=>open(p));b.addEventListener("pointerdown",e=>e.stopPropagation());layer.append(b);buttons.set(p.id,b);
     }
   };
-  const arm=(moving=false)=>{options.onArm?.();armed=!armed;layer.classList.toggle("placing",armed);get("ref-add").textContent=armed?"Cancel placement":"+ Label / reference";get("ref-add").setAttribute("aria-pressed",String(armed));status.textContent=armed?(moving?"Tap the new pin position.":"Tap the map to place a label or reference."):"";};
-  get("ref-add").addEventListener("click",()=>{selected=null;arm();});
+  const arm=(moving=false)=>{
+    options.onArm?.();armed=!armed;layer.classList.toggle("placing",armed);
+    const addBtn=document.getElementById("ref-add");
+    if(addBtn){addBtn.textContent=armed?"Cancel placement":"+ Label / reference";addBtn.setAttribute("aria-pressed",String(armed));}
+    status.textContent=armed?(moving?"Tap the new pin position.":"Tap the map to place a label or reference."):"";
+  };
+  document.getElementById("ref-add")?.addEventListener("click",()=>{selected=null;arm();});
   get("ref-labels").setAttribute("aria-pressed",String(!hidden));
   get("ref-labels").addEventListener("click",()=>{hidden=!hidden;get("ref-labels").setAttribute("aria-pressed",String(!hidden));});
   get("ref-close").addEventListener("click",()=>dialog.close());
@@ -135,19 +145,19 @@ export function referenceEditor(options: {
   void fetch(asset("/reference-index.json")).then(r=>r.json()).then((index:{references:{id:string;label:string;image:string|null}[]})=>{
     for(const p of index.references.filter(p=>p.image).sort((a,b)=>a.id.localeCompare(b.id)))photo.add(new Option(`${p.id} · ${p.label}`,p.id));if(selected){photo.value=selected.photo;media();}
   }).catch(()=>{status.textContent="Photo list unavailable. You can still add a web or Drive link.";});
-  get("ref-export").addEventListener("click",()=>{
+  document.getElementById("ref-export")?.addEventListener("click",()=>{
     const blob=new Blob([JSON.stringify({format:"villacana-references",version:1,references:points},null,2)],{type:"application/json"});
     const a=document.createElement("a"),href=URL.createObjectURL(blob);a.href=href;a.download="villacana-references.json";a.click();setTimeout(()=>URL.revokeObjectURL(href),1000);status.textContent=`Exported ${points.length} saved reference${points.length===1?"":"s"}.`;
   });
-  get("ref-import").addEventListener("click",()=>get<HTMLInputElement>("ref-file").click());
-  get<HTMLInputElement>("ref-file").addEventListener("change",async()=>{
-    const file=get<HTMLInputElement>("ref-file").files?.[0];if(!file)return;
+  document.getElementById("ref-import")?.addEventListener("click",()=>document.getElementById("ref-file")?.click());
+  document.getElementById("ref-file")?.addEventListener("change",async()=>{
+    const file=(document.getElementById("ref-file") as HTMLInputElement|null)?.files?.[0];if(!file)return;
     try {
       if(file.size>2_000_000)throw Error("Reference file is too large.");
       const data=JSON.parse(await file.text());if(data.format!=="villacana-references"||data.version!==1)throw Error("Choose a Villacana references export.");
       const incoming=validPoints(data.references);const merged=new Map(points.map(p=>[p.id,p]));incoming.forEach(p=>merged.set(p.id,p));points=validPoints([...merged.values()]);
       status.textContent=`Imported ${incoming.length} references. ${saveMessage(persist())}`;render();
-    }catch(e){status.textContent=(e as Error).message;}get<HTMLInputElement>("ref-file").value="";
+    }catch(e){status.textContent=(e as Error).message;}(document.getElementById("ref-file") as HTMLInputElement).value="";
   });
   let down:{id:number;x:number;y:number}|null=null;
   options.surface.addEventListener("pointerdown",((e:PointerEvent)=>{if(!armed)return;e.stopImmediatePropagation();e.preventDefault();down={id:e.pointerId,x:e.clientX,y:e.clientY};options.surface.setPointerCapture(e.pointerId);}) as EventListener,true);
