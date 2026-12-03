@@ -44,6 +44,17 @@ export function makeSeaside(sf: Seafront, rotation: number): Seaside {
     }
     return profile[profile.length - 1][1];
   };
+  // By the beach gate the paving falls toward its inland edge (main_pool.json seafront.crossfall); 0 elsewhere.
+  // Linear across the whole width, from 0 at the seaward edge to inlandEdge at the inland one, as the ribbon is
+  // drawn, so the sand under it never stands above it.
+  const fall = (levels as { crossfall?: { ramp: number[]; inlandEdge: number } }).crossfall;
+  const crossfall = (x: number, z: number, signed: number): number => {
+    const half = sf.paseo.width / 2;
+    if (!fall || signed >= half) return 0;
+    const along = x * cos - z * sin, [a, b, c, d] = fall.ramp;
+    const taper = along <= a || along >= d ? 0 : along < b ? (along - a) / (b - a) : along > c ? (d - along) / (d - c) : 1;
+    return fall.inlandEdge * taper * Math.min(1, (half - signed) / (2 * half));
+  };
   const run = paseo.slice(1).reduce((acc, b, i) => [...acc, acc[i] + Math.hypot(b[0] - paseo[i][0], b[1] - paseo[i][1])], [0]);
   /** Distance to the paseo's centre line, positive on the seaward side, the nearest point on it and how far along the paseo that is. */
   const toPaseo = (x: number, z: number) => {
@@ -86,7 +97,7 @@ export function makeSeaside(sf: Seafront, rotation: number): Seaside {
     walled: (x, z) => { const arc = toPaseo(x, z).arc; return arc >= s0 && arc <= s1; },
     inZone: (x, z) => { const p = toPaseo(x, z); return p.signed > -edgeAt(p.arc); },
     y: (x, z) => {
-      const p = toPaseo(x, z), top = paseoY(p.px, p.pz), out = Math.max(p.signed - sf.paseo.width / 2, 0), shore = toCoast(x, z);
+      const p = toPaseo(x, z), top = paseoY(p.px, p.pz) + crossfall(p.px, p.pz, p.signed), out = Math.max(p.signed - sf.paseo.width / 2, 0), shore = toCoast(x, z);
       if (pointInRing(x, z, sea)) return Math.max(levels.shore - shore * 0.04, levels.shore - 2.5);
       return top + (levels.shore - top) * out / ((out + shore) || 1);
     },
@@ -253,8 +264,10 @@ export function addSeaside(scene: THREE.Scene, sf: Seafront, seaside: Seaside, c
     const start = along; along += run;
     if (!near(a) && !near(b)) continue;
     const length = run || 1, nx = (b[1] - a[1]) / length * half, nz = -(b[0] - a[0]) / length * half;
-    const ay = seaside.y(a[0], a[1]) + 0.04, by = seaside.y(b[0], b[1]) + 0.04;
-    ribbon.push(a[0] + nx, ay, a[1] + nz, a[0] - nx, ay, a[1] - nz, b[0] + nx, by, b[1] + nz, b[0] + nx, by, b[1] + nz, a[0] - nx, ay, a[1] - nz, b[0] - nx, by, b[1] - nz);
+    // Each edge at its own height: (a + n) is the inland edge, which falls toward the beach gate (crossfall).
+    const ay = seaside.y(a[0] - nx, a[1] - nz) + 0.04, by = seaside.y(b[0] - nx, b[1] - nz) + 0.04;
+    const ai =seaside.y(a[0] + nx, a[1] + nz) + 0.04, bi = seaside.y(b[0] + nx, b[1] + nz) + 0.04;
+    ribbon.push(a[0] + nx, ai, a[1] + nz, a[0] - nx, ay, a[1] - nz, b[0] + nx, bi, b[1] + nz, b[0] + nx, bi, b[1] + nz, a[0] - nx, ay, a[1] - nz, b[0] - nx, by, b[1] - nz);
     // U crosses the walk; V accumulates distance even across cropped segments.
     const u = sf.paseo.width / 3, va = start / 3, vb = along / 3;
     ribbonUv.push(0, va, u, va, 0, vb, 0, vb, u, va, u, vb);

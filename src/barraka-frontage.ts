@@ -105,8 +105,15 @@ export function addBarrakaFrontage(scene: THREE.Scene, groundY: (x: number, z: n
   const barWidth = c.width / c.bars;
   for (let i = 0; i < c.bars; i++) {
     const across = (i + .5) * barWidth - c.width / 2, x = px - az * across, z = pz + ax * across;
-    const bar = new THREE.Mesh(new THREE.PlaneGeometry(c.depth, barWidth * .96), new THREE.MeshStandardMaterial({ color: i % 2 ? "#b0433d" : "#e9e6dd", roughness: .95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
-    bar.rotation.set(-Math.PI / 2, 0, Math.atan2(-az, ax)); bar.position.set(x, groundY(x, z) + .05, z); bar.receiveShadow = true; bar.name = c.id + "-bar"; crossing.add(bar);
+    // Each corner on the paving, which slopes along the walk and, by the gate, falls across it (seafront crossfall).
+    const len = Math.hypot(ax, az) || 1, ux = ax / len, uz = az / len, hl = c.depth / 2, hw = barWidth * .96 / 2;
+    const corner = (s: number, t: number): number[] => { const cx = x + ux * s - uz * t, cz = z + uz * s + ux * t; return [cx, groundY(cx, cz) + .05, cz]; };
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute([...corner(-hl, -hw), ...corner(hl, -hw), ...corner(hl, hw), ...corner(-hl, hw)], 3));
+    geometry.setIndex([0, 2, 1, 0, 3, 2]); geometry.computeVertexNormals();
+    if (geometry.attributes.normal.getY(0) < 0) geometry.setIndex([0, 1, 2, 0, 2, 3]), geometry.computeVertexNormals();
+    const bar = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: i % 2 ? "#b0433d" : "#e9e6dd", roughness: .95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+    bar.receiveShadow = true; bar.name = c.id + "-bar"; crossing.add(bar);
   }
   group.add(crossing);
 }
