@@ -365,7 +365,9 @@ def features(s):
         add('steps:'+steps['id'],steps['name'],'reference feature','laser-survey drop; steps beside a ramp inferred, not photographed',points=[steps['foot'],steps['toward']],evidence=steps['evidence'])
 
     dali_street=json.loads((ROOT/'data/dali_street.json').read_text())
-    dressed=next(b['points'] for b in s['boundaryReference']['barriers'] if b['id']==dali_street['fence']['barrierId'])[:-dali_street['fence']['stopBeforeLastSegments']]
+    stop_n=dali_street['fence']['stopBeforeLastSegments']
+    fence_pts=next(b['points'] for b in s['boundaryReference']['barriers'] if b['id']==dali_street['fence']['barrierId'])
+    dressed=fence_pts[:-stop_n] if stop_n else fence_pts
     add('dali_street.json:'+dali_street['fence']['id'],dali_street['fence']['name'],'reference feature',dali_street['fence']['trust'],points=dressed,evidence=dali_street['fence']['evidence'])
     add('dali_street.json:'+dali_street['hedge']['id'],dali_street['hedge']['name'],'reference feature',dali_street['hedge']['trust'],points=dressed,evidence=dali_street['hedge']['evidence'])
     add('dali_street.json:'+dali_street['lanterns']['id'],dali_street['lanterns']['name'],'reference feature',dali_street['lanterns']['trust'],points=dali_street['lanterns']['points'],evidence=dali_street['lanterns']['evidence'])

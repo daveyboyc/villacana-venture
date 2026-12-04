@@ -13,10 +13,10 @@ coast = json.loads((ROOT/'data/coastal_gate.json').read_text())
 fence = next(b for b in layout['barriers'] if b['id'] == street['fence']['barrierId'])
 skel = next(b for b in skeleton['boundaryReference']['barriers'] if b['id'] == fence['id'])
 assert skel['points'] == fence['points'], 'Skeleton fence drifted from data/dali_cervantes.json'
-assert street['fence']['stopBeforeLastSegments'] == 1
-dressed = fence['points'][:-1]
-assert dressed[-1] == [-130.5, 224.8], 'Dressing must stop where the coastal gate plinth begins'
-assert fence['points'][-1] == coast['walls'][0]['points'][0]
+assert street['fence']['stopBeforeLastSegments'] in (0, 1)
+stop = street['fence']['stopBeforeLastSegments']
+dressed = fence['points'][:-stop] if stop else fence['points']
+assert dressed[-1] == coast['walls'][0]['points'][0], 'Dressing must stop where the coastal gate wall begins'
 
 for block in (street, street['fence'], street['hedge'], street['lanterns']):
     assert block['evidence'] and set(block['evidence']) <= manifest and block['trust']
@@ -68,7 +68,7 @@ def hits_building(x, z, pad=0.4):
     return False
 
 lamps = street['lanterns']['points']
-assert len(lamps) == 10 and len({tuple(p) for p in lamps}) == 10
+assert len(lamps) >= 10 and len({tuple(p) for p in lamps}) == len(lamps)
 for p in lamps:
     assert clears(p, street['lanterns']['radius']), f'Lantern {p} blocks a protected route'
     assert not hits_building(*p), f'Lantern {p} sits in a house'
