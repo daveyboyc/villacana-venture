@@ -3895,8 +3895,8 @@
   "looksAtFeatures": [
    "parking:Dalí car park",
    "street:dali",
-   "backdrop.json:aerial-trees",
-   "dali_car_park_details.json:dali-car-park-details"
+   "dali_car_park_details.json:dali-car-park-details",
+   "backdrop.json:aerial-trees"
   ]
  },
  {
@@ -3935,7 +3935,8 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "parking:Dalí car park",
-   "street:dali"
+   "street:dali",
+   "dali_car_park_details.json:dali-car-park-details"
   ]
  },
  {
@@ -4527,7 +4528,8 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "parking:Dalí car park",
-   "street:dali"
+   "street:dali",
+   "dali_car_park_details.json:dali-car-park-details"
   ]
  },
  {
@@ -10520,7 +10522,7 @@
    "eva_lane.json:eva-lane-west",
    "street:eva",
    "backdrop.json:aerial-trees",
-   "parking:Dalí car park"
+   "dali_car_park_details.json:dali-car-park-details"
   ],
   "subject": "Eva west end: the tiled path curving onto the Dali footpath between white kerbs, slot drain, lawn and lantern"
  },
@@ -16388,7 +16390,7 @@
    "backdrop.json:aerial-trees",
    "street:eva-west-footpath",
    "parking:Dalí car park",
-   "dali_street.json:dali-house-lanterns"
+   "dali_car_park_details.json:dali-car-park-details"
   ]
  },
  {
@@ -20759,8 +20761,8 @@
   "looksAtFeatures": [
    "parking:Dalí car park",
    "street:dali",
-   "dali_car_park_details.json:dali-car-park-details",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "dali_car_park_details.json:dali-car-park-details"
   ],
   "subject": "west edge of Pintor Dalí looking north-west"
  },
