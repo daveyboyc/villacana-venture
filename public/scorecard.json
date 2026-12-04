@@ -120,7 +120,7 @@
    ".........................gggggggggmmmmmlllllllllllllllllllllllllllllllllllllllllllllllll",
    "..........................gggggggmmmmmllllllllllllllllllllllllllllllllllllllllllllllllll",
    "..........................ggggggmmmmmlllllllllllllllllllllllllllllllllllllllllllllllllll",
-   "..........................ggggmmmmmlllllllllllllllllllllllllllllllllllllllllllllllllllll",
+   "..........................gggggmmmmlllllllllllllllllllllllllllllllllllllllllllllllllllll",
    "...........................ggmmmmmllllllllllllllllllllllllllllllllllllllllllllllllllllll"
   ],
   "about": "Area of each cell: a letter indexes 'areas' (a = first), '.' is between areas."
@@ -1708,11 +1708,7 @@
      "within25cm": 0.94,
      "over50cm": 0.01
     },
-    "streets": {
-     "measured": 1,
-     "worstMiss": 0.72,
-     "worstStreet": "Calle Pintor Dalí"
-    },
+    "streets": null,
     "poolDecks": [],
     "photoSteps": {
      "measured": 1,
@@ -1798,7 +1794,7 @@
     "gaps": 1
    },
    "status": [
-    "Ground: 94% of open ground within 0.25 m of the laser survey; streets within 0.72 m.",
+    "Ground: 94% of open ground within 0.25 m of the laser survey.",
     "Footprints: 95% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 68, 68 placed; no camera solved.",
     "Facades: 0 of 127 kit parts traced from photos.",

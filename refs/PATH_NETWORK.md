@@ -14,7 +14,7 @@ Canonical inspector: `/?view=map&network=1`. Source content tags, citations and 
 - sources: 687
 - uninspectedSources: 617
 - routes: 25
-- segments: 179
+- segments: 178
 - tracedSides: 0
 - tunnelCandidates: 11
 - confirmedUniqueTunnels: unresolved
