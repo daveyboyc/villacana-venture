@@ -244,12 +244,12 @@
         233.4
       ],
       [
-        -121.05,
-        240.35
+        -121.55,
+        241.35
       ],
       [
-        -119.75,
-        239.05
+        -119.25,
+        239.4
       ]
     ],
     "noParkingSigns": [
@@ -270,7 +270,7 @@
         "id": "dali-coastal-no-parking-mesh",
         "at": [
           -114.55,
-          230.5
+          231.2
         ],
         "heightAboveAsphalt": 1.35,
         "radius": 0.2,
@@ -282,8 +282,8 @@
       {
         "id": "dali-coastal-no-parking-mesh-south",
         "at": [
-          -115.86,
-          235.57
+          -115.42,
+          235.98
         ],
         "heightAboveAsphalt": 1.35,
         "radius": 0.2,
@@ -295,15 +295,15 @@
     ],
     "seawardLamp": {
       "at": [
-        -116.03,
-        241.99
+        -116.1,
+        241.92
       ],
       "height": 4.2,
       "yawDeg": 170
     },
     "gateShrub": {
       "at": [
-        -120.35,
+        -119.55,
         239.15
       ],
       "width": 1.4,
