@@ -3884,6 +3884,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "coastal_gate.json:dali-coastal-mesh-base",
    "dali_car_park_details.json:dali-car-park-details"
   ],
   "looksAt": [
@@ -3894,7 +3895,8 @@
   "looksAtFeatures": [
    "parking:Dalí car park",
    "street:dali",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "dali_car_park_details.json:dali-car-park-details"
   ]
  },
  {
@@ -3922,14 +3924,18 @@
    "accuracy": 2.1,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "coastal_gate.json:dali-coastal-solid-wall",
+   "coastal_gate.json:dali-coastal-mesh-base"
+  ],
   "looksAt": [
    -124.0,
    218.5
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
-   "parking:Dalí car park"
+   "parking:Dalí car park",
+   "street:dali"
   ]
  },
  {
@@ -3998,9 +4004,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "coastal_gate.json:dali-coastal-mesh-base",
-   "coastal_gate.json:dali-coastal-gate-pier",
    "coastal_gate.json:dali-coastal-solid-wall",
+   "coastal_gate.json:dali-coastal-gate-pier",
+   "coastal_gate.json:dali-coastal-mesh-base",
    "dali_car_park_details.json:dali-car-park-details",
    "gate:dali-coastal-gate"
   ],
@@ -4011,9 +4017,8 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "parking:Dalí car park",
-   "dali_car_park_details.json:dali-car-park-details",
-   "coastal_gate.json:dali-coastal-solid-wall",
-   "street:dali"
+   "street:dali",
+   "dali_car_park_details.json:dali-car-park-details"
   ]
  },
  {
@@ -4470,9 +4475,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "coastal_gate.json:dali-coastal-mesh-base",
-   "coastal_gate.json:dali-coastal-gate-pier",
    "coastal_gate.json:dali-coastal-solid-wall",
+   "coastal_gate.json:dali-coastal-gate-pier",
+   "coastal_gate.json:dali-coastal-mesh-base",
    "dali_car_park_details.json:dali-car-park-details",
    "gate:dali-coastal-gate"
   ],
@@ -4509,9 +4514,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "coastal_gate.json:dali-coastal-mesh-base",
-   "coastal_gate.json:dali-coastal-gate-pier",
    "coastal_gate.json:dali-coastal-solid-wall",
+   "coastal_gate.json:dali-coastal-gate-pier",
+   "coastal_gate.json:dali-coastal-mesh-base",
    "dali_car_park_details.json:dali-car-park-details",
    "gate:dali-coastal-gate"
   ],
@@ -10768,8 +10773,8 @@
   "looksAtFeatures": [
    "street:eva-west-footpath",
    "backdrop.json:aerial-trees",
-   "dali_street.json:dali-house-lanterns",
-   "dali_car_park_details.json:dali-car-park-details"
+   "dali_car_park_details.json:dali-car-park-details",
+   "dali_street.json:dali-house-lanterns"
   ]
  },
  {
@@ -16501,8 +16506,8 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
-   "dali_car_park_details.json:dali-car-park-details",
    "backdrop.json:aerial-trees",
+   "dali_car_park_details.json:dali-car-park-details",
    "street:eva-west-footpath",
    "dali_street.json:dali-house-lanterns"
   ]
@@ -20710,8 +20715,8 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "parking:Dalí car park",
-   "street:dali",
-   "dali_car_park_details.json:dali-car-park-details",
+   "dali_street.json:dali-fence-plinth",
+   "dali_street.json:dali-west-hedge",
    "backdrop.json:aerial-trees"
   ],
   "subject": "west side of Pintor Dalí opposite the arcade ramp"
@@ -20754,6 +20759,7 @@
   "looksAtFeatures": [
    "parking:Dalí car park",
    "street:dali",
+   "dali_car_park_details.json:dali-car-park-details",
    "backdrop.json:aerial-trees"
   ],
   "subject": "west edge of Pintor Dalí looking north-west"
@@ -20788,6 +20794,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "coastal_gate.json:dali-coastal-mesh-base",
    "dali_car_park_details.json:dali-car-park-details"
   ],
   "looksAt": [

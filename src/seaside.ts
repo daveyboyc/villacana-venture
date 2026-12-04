@@ -255,22 +255,47 @@ export function addSeaside(scene: THREE.Scene, sf: Seafront, seaside: Seaside, c
   });
   const near = ([x, z]: Vec2) => Math.abs(x - centre.x) < span + 4 && Math.abs(z - centre.z) < span + 4;
 
-  // The paseo: a ribbon lying on the ground it crosses.
+  // The paseo: a ribbon lying on the ground it crosses, mitered at bends so adjacent segments join seamlessly.
   const ribbon: number[] = [], ribbonUv: number[] = [], stamped: boolean[] = [], line = steps(sf.paseo.points), half = sf.paseo.width / 2;
+  const miter = (i: number): Vec2 => {
+    const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)];
+    if (i > 0 && i < line.length - 1) {
+      const l1 = Math.hypot(line[i][0] - a[0], line[i][1] - a[1]) || 1;
+      const l2 = Math.hypot(b[0] - line[i][0], b[1] - line[i][1]) || 1;
+      const n1x = (line[i][1] - a[1]) / l1, n1z = -(line[i][0] - a[0]) / l1;
+      const n2x = (b[1] - line[i][1]) / l2, n2z = -(b[0] - line[i][0]) / l2;
+      const bx = n1x + n2x, bz = n1z + n2z, bl = Math.hypot(bx, bz) || 1;
+      const ux = bx / bl, uz = bz / bl;
+      const scale = Math.min(1.5, 1 / Math.max(0.5, ux * n1x + uz * n1z));
+      return [ux * half * scale, uz * half * scale];
+    }
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [(b[1] - a[1]) / length * half, -(b[0] - a[0]) / length * half];
+  };
+  const edgePts = line.map((p, i) => {
+    const [nx, nz] = miter(i);
+    const inland: Vec2 = [p[0] + nx, p[1] + nz], seaward: Vec2 = [p[0] - nx, p[1] - nz];
+    return {
+      inland, seaward,
+      yi: seaside.y(...inland) + 0.04,
+      ys: seaside.y(...seaward) + 0.04,
+    };
+  });
   let along = 0;
   for (let i = 0; i < line.length - 1; i++) {
     const a = line[i], b = line[i + 1];
     const run = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const start = along; along += run;
     if (!near(a) && !near(b)) continue;
-    const length = run || 1, nx = (b[1] - a[1]) / length * half, nz = -(b[0] - a[0]) / length * half;
-    // Each edge at its own height: (a + n) is the inland edge, which falls toward the beach gate (crossfall).
-    const ay = seaside.y(a[0] - nx, a[1] - nz) + 0.04, by = seaside.y(b[0] - nx, b[1] - nz) + 0.04;
-    const ai =seaside.y(a[0] + nx, a[1] + nz) + 0.04, bi = seaside.y(b[0] + nx, b[1] + nz) + 0.04;
-    ribbon.push(a[0] + nx, ai, a[1] + nz, a[0] - nx, ay, a[1] - nz, b[0] + nx, bi, b[1] + nz, b[0] + nx, bi, b[1] + nz, a[0] - nx, ay, a[1] - nz, b[0] - nx, by, b[1] - nz);
+    const va = edgePts[i], vb = edgePts[i + 1];
+    // Each edge at its own height: inland edge falls toward the beach gate (crossfall).
+    ribbon.push(
+      va.inland[0], va.yi, va.inland[1], va.seaward[0], va.ys, va.seaward[1], vb.inland[0], vb.yi, vb.inland[1],
+      vb.inland[0], vb.yi, vb.inland[1], va.seaward[0], va.ys, va.seaward[1], vb.seaward[0], vb.ys, vb.seaward[1],
+    );
     // U crosses the walk; V accumulates distance even across cropped segments.
-    const u = sf.paseo.width / 3, va = start / 3, vb = along / 3;
-    ribbonUv.push(0, va, u, va, 0, vb, 0, vb, u, va, u, vb);
+    const u = sf.paseo.width / 3, uvA = start / 3, uvB = along / 3;
+    ribbonUv.push(0, uvA, u, uvA, 0, uvB, 0, uvB, u, uvA, u, uvB);
     stamped.push(seaside.walled((a[0] + b[0]) / 2, (a[1] + b[1]) / 2));
   }
   // Material-only: exact original positions, ground heights and collision retained.

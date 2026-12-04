@@ -21,7 +21,7 @@
     "curbWidth": 0.16,
     "curbOffset": 0.5,
     "curbBase": 0.27,
-    "stopBeforeLastSegments": 1,
+    "stopBeforeLastSegments": 0,
     "evidence": [
       "IMG_2269.jpg",
       "IMG_2270.jpg",

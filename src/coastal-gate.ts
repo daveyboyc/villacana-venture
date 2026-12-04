@@ -3,8 +3,10 @@ import * as THREE from "three";
 import data from "../data/coastal_gate.json";
 import { barrierRings } from "./boundaries";
 import { plasterMaterial } from "./materials";
+import { refine, siteY } from "./terrain";
 import type { Boundary, Vec2 } from "./types";
 export const coastalParkingEnd = data.parkingEndRing as Vec2[];
+export const coastalConcreteApron = (data as { concreteApronRing?: number[][] }).concreteApronRing as Vec2[] | undefined;
 export const coastalWalls = data.walls.map((w) => ({
   ...w,
   points: w.points as Vec2[],
@@ -23,22 +25,31 @@ export function addCoastalGate(
   scene: THREE.Scene,
   height: (x: number, z: number) => number,
 ) {
-  const shape = new THREE.Shape(
-    coastalParkingEnd.map(([x, z]) => new THREE.Vector2(x, -z)),
-  );
-  const apronGeometry = new THREE.ShapeGeometry(shape).rotateX(-Math.PI / 2),
-    positions = apronGeometry.getAttribute("position");
-  for (let i = 0; i < positions.count; i++)
-    positions.setY(i, height(positions.getX(i), positions.getZ(i)) + 0.264);
-  apronGeometry.computeVertexNormals();
-  const apron = new THREE.Mesh(
-    apronGeometry,
-    new THREE.MeshStandardMaterial({ color: "#888b8b", roughness: 1 }),
-  );
-  apron.name = "dali-coastal-parking-end";
-  apron.userData.noDrape = true;
-  apron.receiveShadow = true;
-  scene.add(apron);
+  const flatGroundSurface = (ring: Vec2[], yOffset: number, color: string, name: string, offsetOrder = 0) => {
+    const shape = new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
+    const raw = new THREE.ShapeGeometry(shape).rotateX(-Math.PI / 2);
+    raw.translate(0, yOffset, 0);
+    // Cut along the 2 m survey grid diagonals via siteY so the turning apron sits flush with Dalí road/bays with zero z-fighting.
+    const geometry = refine(raw, siteY, new THREE.Matrix4());
+    if (geometry !== raw) raw.dispose();
+    const mesh = new THREE.Mesh(
+      geometry,
+      new THREE.MeshStandardMaterial({
+        color,
+        roughness: 1,
+        side: THREE.DoubleSide,
+        ...(offsetOrder ? { polygonOffset: true, polygonOffsetFactor: -offsetOrder, polygonOffsetUnits: -offsetOrder } : {}),
+      }),
+    );
+    mesh.name = name;
+    mesh.userData.noDrape = true;
+    mesh.receiveShadow = true;
+    scene.add(mesh);
+  };
+  flatGroundSurface(coastalParkingEnd, 0.274, "#7f8384", "dali-coastal-parking-end");
+  if (coastalConcreteApron?.length) {
+    flatGroundSurface(coastalConcreteApron, 0.284, "#cfc8ba", "dali-coastal-concrete-apron", 2);
+  }
   const white = plasterMaterial("#fffdf3"),
     steel = new THREE.MeshStandardMaterial({
       color: "#34423b",
@@ -65,37 +76,42 @@ export function addCoastalGate(
     return mesh;
   };
   for (const wall of coastalWalls) {
-    const [a, b] = wall.points,
-      base = height((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) + 0.26,
-      lowBase = Math.min(height(...a), height(...b)) + 0.22,
-      wallH = base + wall.height - lowBase;
-    const mesh = bar(a, b, lowBase, wallH, wall.thickness, white);
-    mesh.name = wall.id;
-    const meshHeight = "meshHeight" in wall ? wall.meshHeight : 0;
-    if (meshHeight) {
-      const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.14);
-      for (let i = 0; i <= n; i++) {
-        const x = a[0] + ((b[0] - a[0]) * i) / n,
-          z = a[1] + ((b[1] - a[1]) * i) / n;
-        bar(
-          [x - 0.009, z],
-          [x + 0.009, z],
-          base + wall.height,
-          meshHeight,
-          0.018,
-          steel,
-        );
+    for (let seg = 0; seg < wall.points.length - 1; seg++) {
+      const a = wall.points[seg],
+        b = wall.points[seg + 1],
+        base = height((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) + 0.26,
+        lowBase = Math.min(height(...a), height(...b)) + 0.2,
+        wallH = base + wall.height - lowBase;
+      const mesh = bar(a, b, lowBase, wallH, wall.thickness, white);
+      mesh.name = wall.id;
+      const meshHeight = "meshHeight" in wall ? wall.meshHeight : 0;
+      if (meshHeight) {
+        const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.14);
+        for (let i = 0; i <= n; i++) {
+          const x = a[0] + ((b[0] - a[0]) * i) / n,
+            z = a[1] + ((b[1] - a[1]) * i) / n;
+          bar(
+            [x - 0.009, z],
+            [x + 0.009, z],
+            base + wall.height,
+            meshHeight,
+            0.018,
+            steel,
+          );
+        }
+        for (let y = 0.2; y < meshHeight; y += 0.2)
+          bar(a, b, base + wall.height + y, 0.016, 0.018, steel);
       }
-      for (let y = 0.2; y < meshHeight; y += 0.2)
-        bar(a, b, base + wall.height + y, 0.016, 0.018, steel);
     }
   }
   const [a, b] = coastalGate.points,
     width = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    gateAngle = -Math.atan2(b[1] - a[1], b[0] - a[0]),
     base = height(...a) + 0.26;
   const pivot = new THREE.Group();
   pivot.name = coastalGate.id;
   pivot.position.set(a[0], base, a[1]);
+  pivot.rotation.y = gateAngle;
   pivot.userData.noDrape = true;
   pivot.userData.dynamic = true; // swings open: never merged into a static batch
   const leaf = (x: number, y: number, w: number, h: number) => {
@@ -118,7 +134,7 @@ export function addCoastalGate(
     },
     setOpen(value: boolean) {
       open = value;
-      pivot.rotation.y = value ? -Math.PI / 2 : 0;
+      pivot.rotation.y = gateAngle + (value ? -Math.PI / 2 : 0);
     },
     at: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] as Vec2,
   };

@@ -229,25 +229,34 @@ export function addDaliCarParkDetails(scene: THREE.Scene): void {
   // keep the twin-camera CCTV post disabled here so we do not stack two poles 1.2 m apart at the corner.
   void buildCctvPost;
 
-  // 5. Seaward turning area: yellow no-parking line, two no-parking signs, modern lamp, gate shrub & palm.
-  const sea = data.seawardEnd;
-  const yellowMat = new THREE.MeshStandardMaterial({ color: "#d8b42a", roughness: 0.85, side: THREE.DoubleSide });
-  const yPts = sea.yellowLine as Vec2[];
+  // 5. Seaward turning area: yellow no-parking lines, no-parking signs, modern lamp, gate shrub, bollard & palm.
+  const sea = data.seawardEnd as typeof data.seawardEnd & { yellowLineWest?: number[][]; apronBollard?: { at: number[]; height: number } };
+  const yellowMat = new THREE.MeshStandardMaterial({
+    color: "#d8b42a",
+    roughness: 0.85,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -3,
+    polygonOffsetUnits: -3,
+  });
+  const yellowLines = [sea.yellowLine as Vec2[], ...(sea.yellowLineWest ? [sea.yellowLineWest as Vec2[]] : [])];
   const yPos: number[] = [];
   const halfW = 0.06;
-  for (let i = 0; i < yPts.length - 1; i++) {
-    const a = yPts[i], b = yPts[i + 1];
-    const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz) || 1;
-    const nx = (-dz / len) * halfW, nz = (dx / len) * halfW;
-    const n = Math.max(1, Math.ceil(len / 1.0));
-    for (let k = 0; k < n; k++) {
-      const t0 = k / n, t1 = (k + 1) / n;
-      const p0: Vec2 = [a[0] + dx * t0, a[1] + dz * t0];
-      const p1: Vec2 = [a[0] + dx * t1, a[1] + dz * t1];
-      const v = (x: number, z: number) => [x, siteY(x, z) + ASPHALT + 0.012, z];
-      const a0 = v(p0[0] + nx, p0[1] + nz), b0 = v(p0[0] - nx, p0[1] - nz);
-      const a1 = v(p1[0] + nx, p1[1] + nz), b1 = v(p1[0] - nx, p1[1] - nz);
-      yPos.push(...a0, ...a1, ...b1, ...a0, ...b1, ...b0);
+  for (const yPts of yellowLines) {
+    for (let i = 0; i < yPts.length - 1; i++) {
+      const a = yPts[i], b = yPts[i + 1];
+      const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz) || 1;
+      const nx = (-dz / len) * halfW, nz = (dx / len) * halfW;
+      const n = Math.max(1, Math.ceil(len / 0.5));
+      for (let k = 0; k < n; k++) {
+        const t0 = k / n, t1 = (k + 1) / n;
+        const p0: Vec2 = [a[0] + dx * t0, a[1] + dz * t0];
+        const p1: Vec2 = [a[0] + dx * t1, a[1] + dz * t1];
+        const v = (x: number, z: number) => [x, siteY(x, z) + ASPHALT + 0.018, z];
+        const a0 = v(p0[0] + nx, p0[1] + nz), b0 = v(p0[0] - nx, p0[1] - nz);
+        const a1 = v(p1[0] + nx, p1[1] + nz), b1 = v(p1[0] - nx, p1[1] - nz);
+        yPos.push(...a0, ...a1, ...b1, ...a0, ...b1, ...b0);
+      }
     }
   }
   if (yPos.length) {
@@ -280,14 +289,37 @@ export function addDaliCarParkDetails(scene: THREE.Scene): void {
 
   const gs = sea.gateShrub;
   const [gx, gz] = gs.at as Vec2;
-  const shrubMat = new THREE.MeshStandardMaterial({ color: "#4d6145", roughness: 0.96 });
-  const shrub = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), shrubMat);
+  const shrub = looseShrub({
+    width: gs.width,
+    depth: gs.depth,
+    height: gs.height,
+    seed: 2284,
+    leaf: "small",
+    leafSize: [0.05, 0.025],
+    greens: ["#5a6b52", "#6d7d63", "#495942"],
+    stems: 5,
+    flowers: { count: 28, colour: "#8c74a8", size: 0.045 },
+  });
   shrub.name = "dali-coastal-gate-shrub";
-  shrub.scale.set(gs.width, gs.height * 1.4, gs.depth);
-  shrub.position.set(gx, siteY(gx, gz) + ASPHALT + gs.height * 0.35, gz);
+  shrub.position.set(gx, siteY(gx, gz) + ASPHALT, gz);
   shrub.rotation.y = (gs.yawDeg * Math.PI) / 180;
-  shrub.castShadow = shrub.receiveShadow = true;
   root.add(shrub);
+
+  if (sea.apronBollard) {
+    const [bx, bz] = sea.apronBollard.at as Vec2;
+    const bh = sea.apronBollard.height;
+    const bollard = new THREE.Group();
+    bollard.name = "dali-coastal-apron-bollard";
+    const postWhite = new THREE.MeshStandardMaterial({ color: "#f3f1ea", roughness: 0.5 });
+    const bandRed = new THREE.MeshStandardMaterial({ color: "#c42b2b", roughness: 0.5 });
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, bh, 12), postWhite);
+    shaft.position.y = bh / 2;
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.047, bh * 0.28, 12), bandRed);
+    band.position.y = bh * 0.78;
+    for (const m of [shaft, band]) { m.castShadow = m.receiveShadow = true; bollard.add(m); }
+    bollard.position.set(bx, siteY(bx, bz) + ASPHALT, bz);
+    root.add(bollard);
+  }
 
   const [px, pz] = sea.coastalPalm.at as Vec2;
   addPlant("palm", px, siteY(px, pz) + 0.25, pz, sea.coastalPalm.scale);

@@ -713,7 +713,7 @@ const path = require("node:path");
     open = false;
     const at = [
       (coastalGate.points[0][0] + coastalGate.points[1][0]) / 2,
-      coastalGate.points[0][1],
+      (coastalGate.points[0][1] + coastalGate.points[1][1]) / 2,
     ];
     const closed = world.solids.resolve(at[0], at[1], 0.42);
     if (Math.hypot(closed.x - at[0], closed.z - at[1]) < 0.4)

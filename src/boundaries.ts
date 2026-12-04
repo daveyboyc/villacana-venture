@@ -51,6 +51,24 @@ export function referenceGroundHeight(reference: BoundaryReference, x: number, z
   return 0.06;
 }
 
+function clipBeforeZ(points: Vec2[], maxZ: number): Vec2[] {
+  const out: Vec2[] = [];
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i];
+    if (p[1] <= maxZ) {
+      out.push(p);
+      continue;
+    }
+    if (i > 0 && points[i - 1][1] < maxZ) {
+      const a = points[i - 1];
+      const t = (maxZ - a[1]) / (p[1] - a[1]);
+      out.push([a[0] + (p[0] - a[0]) * t, maxZ]);
+    }
+    break;
+  }
+  return out;
+}
+
 export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryReference): void {
   const tiles=surfaceTexture("paving");
   const flat=(ring:Vec2[],color:string,y:number,map?:THREE.Texture,road?:BoundaryReference["roads"][number]) => {
@@ -71,7 +89,8 @@ export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryRefe
     if (!road.heights) {
       const elena=elenaPavingFor(road);
       // Calle Eva's curved west entrance onto Dalí is built by src/eva-lane.ts; skip the old straight diagonal stub across the Dalí asphalt.
-      const pts=road.id==="eva"&&road.points.length>2?road.points.slice(1):road.points;
+      // Dalí's visible lane stops cleanly inside the seaward turning apron (dali-coastal-parking-end, z >= 216.0) so its road-edge border never cuts across the turning area.
+      const pts=road.id==="eva"&&road.points.length>2?road.points.slice(1):road.id==="dali"?clipBeforeZ(road.points,216.5):road.points;
       flat(ribbon(pts,road.width+(road.surface==="terracotta"?0.12:0.35)),elena?.marginColor??"#f4f0e5",0.25);
       flat(ribbon(pts,road.width),road.surface==="asphalt"?"#7f8384":"#ffffff",road.surface==="asphalt"?0.273:0.27,road.surface==="terracotta"?(elena?elenaPavingTexture():(seawardRoadTexture(road)??tiles)):undefined,elena?road:undefined);
       continue;
