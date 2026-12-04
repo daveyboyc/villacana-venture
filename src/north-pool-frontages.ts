@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import data from "../data/north_pool_frontages.json";
 import { plasterMaterial } from "./materials";
+import { crazyPavingTexture } from "./north-pool-gardens";
+import { addKitModel, addPoolFittings } from "./pool-kit";
 import { raisedTerraceGroundOffset } from "./raised-terraces";
 import { addSprites } from "./sprites";
 import { siteY } from "./terrain";
@@ -9,8 +11,9 @@ import type { Vec2 } from "./types";
 /**
  * Front gardens and facade details of the houses across the north pool from the roof station
  * (data/north_pool_frontages.json): white patio furniture and parasols, awnings on the house walls,
- * bougainvillea climbing them, and the white arch over the alley mouth. The arch is structure and shows
- * in Layout; the rest is detail and shows with Show details.
+ * bougainvillea climbing them, pool showers, inspection hatches/covers, garden bollards, rooftop
+ * water tanks, flowering shrubs and the white arch over the alley mouth. The arch is structure and
+ * shows in Layout; the rest is detail and shows with Show details.
  */
 
 type Furniture = { id: string; kind: string; at: number[]; turn?: number; count?: number; seats?: number; open?: boolean; colour?: string; height?: number; size?: number };
@@ -18,6 +21,12 @@ type Awning = { id: string; wall: number[][]; out: number[]; height: number; dep
 type Climber = { id: string; at: number[]; height: number; spread: number; from?: number };
 type Gate = { id: string; at: number[]; along: number[]; width: number; height: number; wall: number; rise: number; colour: string };
 type Arch = { id: string; from: number[]; to: number[]; height: number; rise: number; depth: number; style?: "arch" | "canopy" };
+type Shower = { id: string; at: number[]; turn?: number };
+type RoofFixture = { id: string; kind: string; at: number[]; height: number; turn?: number };
+type Hatch = { id: string; at: number[]; size: number[]; turn?: number };
+type Cover = { id: string; at: number[]; turn?: number };
+type Bollard = { id: string; at: number[] };
+type Shrub = { id: string; kind: string; at: number[]; width?: number; height?: number; depth?: number; turn?: number; scale?: number };
 
 /**
  * A pool-facing wall in the photographed north frontage (data/north_pool_frontages.json): its awnings and
@@ -106,6 +115,25 @@ function piece(f: Furniture, m: THREE.Material, canvas: THREE.Material): THREE.G
     } else {
       const furled = new THREE.Mesh(new THREE.ConeGeometry(0.16, 1.5, 8), canvas); furled.position.y = 1.85; furled.rotation.x = Math.PI; furled.castShadow = true; g.add(furled);
     }
+  } else if (f.kind === "wrapped-parasol") {
+    // Tall white-wrapped folded parasol on a square cream stone base (IMG_2205, IMG_2207).
+    const stone = new THREE.MeshStandardMaterial({ color: "#e5dfd0", roughness: 0.85 });
+    const wrap = new THREE.MeshStandardMaterial({ color: "#f6f5f0", roughness: 0.78 });
+    g.add(box(0.5, 0.14, 0.5, stone, 0, 0.07, 0));
+    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 2.05, 10), wrap);
+    sleeve.position.y = 1.16; sleeve.castShadow = true; g.add(sleeve);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 6), wrap);
+    cap.position.y = 2.18; g.add(cap);
+  } else if (f.kind === "chiminea") {
+    // Small terracotta chiminea / brazier on a dark iron stand (IMG_2207).
+    const clay = new THREE.MeshStandardMaterial({ color: "#b66848", roughness: 0.88 });
+    const iron = new THREE.MeshStandardMaterial({ color: "#2d2a28", roughness: 0.7, metalness: 0.4 });
+    const belly = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 8), clay); belly.position.y = 0.44; belly.castShadow = true; g.add(belly);
+    const flue = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.13, 0.36, 10), clay); flue.position.y = 0.76; flue.castShadow = true; g.add(flue);
+    for (let i = 0; i < 3; i++) {
+      const a = (i * 2 * Math.PI) / 3;
+      g.add(box(0.03, 0.24, 0.03, iron, Math.cos(a) * 0.18, 0.12, Math.sin(a) * 0.18));
+    }
   }
   return g;
 }
@@ -193,9 +221,59 @@ export function addNorthPoolFrontageStructure(scene: THREE.Scene): void {
   }
 }
 
-/** Details: furniture, parasols, awnings and climbers (Show details only). */
+/** Stone-inlaid inspection hatch with a white slatted drainage border flush in the lawn (IMG_2204, IMG_2205). */
+function stoneHatch(h: Hatch): THREE.Group {
+  const g = new THREE.Group(); g.name = h.id; g.userData.noDrape = true;
+  const [w, d] = h.size;
+  const frameMat = new THREE.MeshStandardMaterial({ color: "#ebe9e2", roughness: 0.72 });
+  const grateMat = new THREE.MeshStandardMaterial({ color: "#d5d3cb", roughness: 0.78 });
+  const stoneMat = new THREE.MeshStandardMaterial({ map: crazyPavingTexture(), roughness: 0.92 });
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(w, 0.04, d), frameMat);
+  frame.position.y = 0.02; frame.receiveShadow = true; g.add(frame);
+  const inner = new THREE.Mesh(new THREE.BoxGeometry(w - 0.16, 0.045, d - 0.16), stoneMat);
+  inner.position.y = 0.022; inner.receiveShadow = true; g.add(inner);
+  // Subtle drainage slots along the perimeter frame.
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, 0.042, 0.03), grateMat);
+  for (const s of [-1, 1]) { const b = bar.clone(); b.position.set(0, 0.021, s * (d / 2 - 0.045)); g.add(b); }
+  return g;
+}
+
+/** Organic leafy shrub or wall creeper cluster with optional flowers (IMG_2206, IMG_2208). */
+function shrubCluster(s: Shrub): THREE.Group {
+  const g = new THREE.Group(); g.name = s.id; g.userData.noDrape = true;
+  const w = s.width ?? 1.5, h = s.height ?? 1.0, d = s.depth ?? 0.7;
+  const leafDark = new THREE.MeshStandardMaterial({ color: s.kind === "creeper" ? "#2e5426" : "#3a6130", roughness: 0.9 });
+  const leafLight = new THREE.MeshStandardMaterial({ color: s.kind === "creeper" ? "#457034" : "#4f7c40", roughness: 0.88 });
+  const count = 9;
+  for (let i = 0; i < count; i++) {
+    const t = i / (count - 1) - 0.5;
+    const r = Math.min(w, d) * (0.38 + ((i * 37) % 10) * 0.02);
+    const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), i % 2 ? leafLight : leafDark);
+    puff.scale.set(1.15, (h / (r * 2)) * (0.72 + ((i * 17) % 5) * 0.08), 0.95);
+    puff.position.set(t * w * 0.72, h * (0.42 + ((i * 13) % 4) * 0.08), (((i * 23) % 7) - 3) * d * 0.06);
+    puff.castShadow = true; puff.receiveShadow = true; g.add(puff);
+  }
+  if (s.kind === "plumbago") {
+    const blue = new THREE.MeshStandardMaterial({ color: "#8fa8df", roughness: 0.8 });
+    const yellow = new THREE.MeshStandardMaterial({ color: "#d6b84e", roughness: 0.85 });
+    for (let i = 0; i < 14; i++) {
+      const a = (i * 2.39996) % (Math.PI * 2), f = (i + 0.5) / 14 - 0.5;
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.065, 6, 5), i < 11 ? blue : yellow);
+      dot.position.set(f * w * 0.85, h * (0.55 + Math.abs(Math.sin(a)) * 0.35), Math.cos(a) * d * 0.38);
+      g.add(dot);
+    }
+  }
+  return g;
+}
+
+/** Details: furniture, parasols, awnings, climbers, pool showers, hatches, covers, bollards, roof tanks and shrubs (Show details only). */
 export function addNorthPoolFrontageDetails(scene: THREE.Scene): void {
   const m = white(), canvas = new THREE.MeshStandardMaterial({ color: "#e9e7df", roughness: 0.9, side: THREE.DoubleSide });
+  const steel = new THREE.MeshStandardMaterial({ color: "#d7dde0", roughness: 0.3, metalness: 0.85 });
+  const darkMetal = new THREE.MeshStandardMaterial({ color: "#2d3033", roughness: 0.65, metalness: 0.35 });
+  const GROUND = 0.06;
+  const guard = scene.userData.decorationClearance as ((x: number, z: number, radius: number) => boolean) | undefined;
+
   for (const f of data.furniture as Furniture[]) {
     const g = piece(f, m, f.colour ? new THREE.MeshStandardMaterial({ color: f.colour, roughness: 0.9, side: THREE.DoubleSide }) : canvas);
     const [x, z] = f.at as Vec2;
@@ -207,4 +285,65 @@ export function addNorthPoolFrontageDetails(scene: THREE.Scene): void {
   const before = scene.children.length;
   addSprites(scene, "bougainvillea", (data.climbers as Climber[]).map((c) => ({ x: c.at[0], z: c.at[1], y: floorY(c.at[0], c.at[1]) + (c.from ?? 1.0), scale: Math.max(c.spread, c.height - (c.from ?? 1.0)) / 2.6 })));
   for (const child of scene.children.slice(before)) child.userData.noDrape = true;
+
+  // Kit models placed in world y (siteY + offset) live in a noDrape group so drapeScene does not lift them twice.
+  const kitGroup = new THREE.Group(); kitGroup.name = "north-pool:kit-details"; kitGroup.userData.noDrape = true; scene.add(kitGroup);
+
+  // Stainless swan-neck pool showers (public/models/pool/shower-post.glb).
+  const showers = ((data as { showers?: Shower[] }).showers ?? []).map((s) => ({
+    x: s.at[0], y: siteY(s.at[0], s.at[1]) + GROUND, z: s.at[1], turn: ((s.turn ?? 0) * Math.PI) / 180,
+  }));
+  if (showers.length) addPoolFittings(kitGroup, "shower-post", showers, steel);
+
+  // Twin rooftop water tanks on the NW terrace house (public/models/pool/roof-water-tanks.glb).
+  const tanks = ((data as { roofFixtures?: RoofFixture[] }).roofFixtures ?? []).map((r) => ({
+    x: r.at[0], y: siteY(r.at[0], r.at[1]) + r.height, z: r.at[1], turn: ((r.turn ?? 0) * Math.PI) / 180,
+  }));
+  if (tanks.length) {
+    const stand = new THREE.BoxGeometry(1.98, 1.25, 0.96).translate(0, 0.625, 0);
+    addKitModel(kitGroup, "/models/pool/roof-water-tanks.glb", stand, tanks, m, "north-pool:roof-water-tanks");
+  }
+
+  // Stone-inlaid inspection hatch beside the east deck tongue.
+  for (const h of (data as { hatches?: Hatch[] }).hatches ?? []) {
+    const g = stoneHatch(h);
+    g.position.set(h.at[0], siteY(h.at[0], h.at[1]) + GROUND, h.at[1]);
+    g.rotation.y = ((h.turn ?? 0) * Math.PI) / 180;
+    scene.add(g);
+  }
+
+  // Dark square cast-iron inspection covers flush in the lawn (public/models/lawn/cover.glb).
+  const covers = ((data as { covers?: Cover[] }).covers ?? []).map((c) => ({
+    x: c.at[0], y: siteY(c.at[0], c.at[1]) + GROUND, z: c.at[1], turn: ((c.turn ?? 0) * Math.PI) / 180,
+  }));
+  if (covers.length) {
+    addKitModel(kitGroup, "/models/lawn/cover.glb", new THREE.BoxGeometry(0.42, 0.03, 0.42).translate(0, 0.015, 0), covers, darkMetal, "north-pool:lawn-cover");
+  }
+
+  // Dark mushroom-top garden bollard lights (public/models/lawn/bollard.glb).
+  const bollards = ((data as { bollards?: Bollard[] }).bollards ?? [])
+    .filter((b) => !guard || guard(b.at[0], b.at[1], 0.2))
+    .map((b) => ({ x: b.at[0], y: siteY(b.at[0], b.at[1]) + GROUND, z: b.at[1], turn: 0 }));
+  if (bollards.length) {
+    addKitModel(kitGroup, "/models/lawn/bollard.glb", new THREE.CylinderGeometry(0.08, 0.08, 0.55, 8).translate(0, 0.275, 0), bollards, darkMetal, "north-pool:bollard");
+  }
+
+  // Photographed wall creeper, plumbago border, and NW terrace oleander accents.
+  const oleanders: { x: number; y: number; z: number; scale?: number }[] = [];
+  for (const s of (data as { shrubs?: Shrub[] }).shrubs ?? []) {
+    if (s.kind === "oleander") {
+      oleanders.push({ x: s.at[0], y: floorY(s.at[0], s.at[1]), z: s.at[1], scale: s.scale });
+      continue;
+    }
+    if (guard && !guard(s.at[0], s.at[1], Math.min(s.width ?? 1, s.depth ?? 0.7) / 2)) continue;
+    const g = shrubCluster(s);
+    g.position.set(s.at[0], floorY(s.at[0], s.at[1]), s.at[1]);
+    g.rotation.y = ((s.turn ?? 0) * Math.PI) / 180;
+    scene.add(g);
+  }
+  if (oleanders.length) {
+    const start = scene.children.length;
+    addSprites(scene, "oleander", oleanders);
+    for (const child of scene.children.slice(start)) child.userData.noDrape = true;
+  }
 }

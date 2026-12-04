@@ -117,6 +117,30 @@
    "evidence": ["IMG_2206.jpg"],
    "height": 2.0,
    "size": 1.1
+  },
+  {
+   "id": "station-folded-parasol",
+   "kind": "wrapped-parasol",
+   "at": [-165.69, 23.42],
+   "turn": 20,
+   "note": "Tall white-wrapped folded parasol on a square cream stone base on the patio right in front of the yucca (IMG_2205 x 1088, IMG_2207); previously read from IMG_2205 alone as a white post.",
+   "evidence": ["IMG_2205.jpg", "IMG_2207.jpg"]
+  },
+  {
+   "id": "station-chiminea",
+   "kind": "chiminea",
+   "at": [-165.1, 24.1],
+   "note": "Small terracotta chiminea/brazier standing on the crazy-paved patio beside the wrapped parasol (IMG_2207).",
+   "evidence": ["IMG_2207.jpg"]
+  },
+  {
+   "id": "station-patio-dining",
+   "kind": "dining-set",
+   "seats": 4,
+   "at": [-164.6, 25.0],
+   "turn": 30,
+   "note": "Patio dining table with white chairs under the eaves of the station block (IMG_2207); position estimated from IMG_2207.",
+   "evidence": ["IMG_2207.jpg"]
   }
  ],
  "awnings": [
@@ -259,6 +283,134 @@
    "box": [-163.6, 11.5, -160.4, 16.5],
    "note": "IMG_2205 (x 900-1100, y 600-660) shows open crazy paving here along Calle Isabel up to the iron gate, with the feathery tree's trunk and the yucca: the generated low wall, its hedge and white arched gate are left out.",
    "evidence": ["IMG_2205.jpg"]
+  }
+ ],
+ "showers": [
+  {
+   "id": "np-shower-east",
+   "at": [-171.17, 19.19],
+   "turn": -115,
+   "note": "Stainless swan-neck pool shower post on the east deck tongue right beside the pump box o4 (IMG_2204, IMG_2205; 0.32 m cross-camera agreement).",
+   "evidence": ["IMG_2204.jpg", "IMG_2205.jpg"]
+  },
+  {
+   "id": "np-shower-north-w",
+   "at": [-178.65, 14.55],
+   "turn": 10,
+   "note": "West post of the twin stainless swan-neck pool shower station on the north deck edge behind the steps (IMG_2204, IMG_2205).",
+   "evidence": ["IMG_2204.jpg", "IMG_2205.jpg"]
+  },
+  {
+   "id": "np-shower-north-e",
+   "at": [-178.15, 14.3],
+   "turn": 10,
+   "note": "East post of the twin stainless swan-neck pool shower station beside np-shower-north-w (IMG_2204, IMG_2205).",
+   "evidence": ["IMG_2204.jpg", "IMG_2205.jpg"]
+  }
+ ],
+ "roofFixtures": [
+  {
+   "id": "np-nw-roof-water-tanks",
+   "kind": "roof-water-tanks",
+   "at": [-186.8, 9.4],
+   "height": 6.35,
+   "turn": 30,
+   "note": "Twin white cylindrical rooftop water storage tanks on a low base on the flat roof of 6165501UF1366N_part5 above the blue-striped awning house (IMG_2204, IMG_2206).",
+   "evidence": ["IMG_2204.jpg", "IMG_2206.jpg"]
+  }
+ ],
+ "hatches": [
+  {
+   "id": "np-east-deck-hatch",
+   "at": [-169.65, 18.1],
+   "size": [1.18, 0.84],
+   "turn": 20,
+   "note": "Rectangular stone-inlaid inspection hatch with white slatted drainage frame flush in the lawn right east of the pump box (IMG_2204, IMG_2205; 0.22 m cross-camera agreement).",
+   "evidence": ["IMG_2204.jpg", "IMG_2205.jpg"]
+  }
+ ],
+ "covers": [
+  {
+   "id": "np-cover-ne",
+   "at": [-167.95, 15.04],
+   "turn": 20,
+   "note": "Dark square cast-iron inspection cover flush in the north-east lawn (IMG_2204, IMG_2205; 0.45 m cross-camera agreement).",
+   "evidence": ["IMG_2204.jpg", "IMG_2205.jpg"]
+  },
+  {
+   "id": "np-cover-south",
+   "at": [-174.35, 27.75],
+   "turn": 25,
+   "note": "Dark square cast-iron inspection cover flush in the south lawn near the long hedge (IMG_2204).",
+   "evidence": ["IMG_2204.jpg"]
+  },
+  {
+   "id": "np-cover-se",
+   "at": [-168.41, 24.25],
+   "turn": 25,
+   "note": "Dark square cast-iron inspection cover flush in the south-east lawn in front of the long hedge (IMG_2205).",
+   "evidence": ["IMG_2205.jpg"]
+  },
+  {
+   "id": "np-cover-sw",
+   "at": [-178.38, 27.66],
+   "turn": 20,
+   "note": "Dark square cast-iron inspection cover flush in the south-west lawn beside the Strelitzia clump (IMG_2204, IMG_2206; 0.57 m cross-camera agreement).",
+   "evidence": ["IMG_2204.jpg", "IMG_2206.jpg"]
+  }
+ ],
+ "bollards": [
+  {
+   "id": "np-bollard-sw",
+   "at": [-179.9, 29.8],
+   "note": "Dark mushroom-top garden bollard light on the south-west lawn behind the hibiscus hedge (IMG_2208).",
+   "evidence": ["IMG_2208.jpg"]
+  },
+  {
+   "id": "np-bollard-east",
+   "at": [-162.8, 23.6],
+   "note": "Dark mushroom-top garden bollard light on the east lawn beside Calle Isabel (IMG_2207).",
+   "evidence": ["IMG_2207.jpg"]
+  }
+ ],
+ "shrubs": [
+  {
+   "id": "np-near-block-creeper",
+   "kind": "creeper",
+   "at": [-181.6, 33.8],
+   "width": 1.9,
+   "height": 2.3,
+   "depth": 0.7,
+   "turn": 30,
+   "note": "Lush dark-green climbing shrub mass against the lower west face of the near block beside the station (IMG_2206, IMG_2208).",
+   "evidence": ["IMG_2206.jpg", "IMG_2208.jpg"]
+  },
+  {
+   "id": "np-plumbago-bed",
+   "kind": "plumbago",
+   "at": [-182.9, 31.3],
+   "width": 2.1,
+   "height": 0.95,
+   "depth": 0.85,
+   "turn": 35,
+   "note": "Blue plumbago and low flowering border shrubs along the foot of the gated patio east wall (IMG_2206, IMG_2208).",
+   "evidence": ["IMG_2206.jpg", "IMG_2208.jpg"]
+  },
+  {
+   "id": "np-terrace-oleander-1",
+   "kind": "oleander",
+   "at": [-188.6, 15.6],
+   "scale": 0.95,
+   "note": "Flowering oleander accent in the north-west raised terrace bed (IMG_2204, IMG_2206).",
+   "evidence": ["IMG_2204.jpg", "IMG_2206.jpg"]
+  },
+  {
+   "id": "np-terrace-oleander-2",
+   "kind": "oleander",
+   "at": [-185.4, 13.0],
+   "scale": 0.9,
+   "note": "Flowering oleander accent along the straight north-west raised terrace bed (IMG_2204, IMG_2206).",
+   "evidence": ["IMG_2204.jpg", "IMG_2206.jpg"]
   }
  ]
 }

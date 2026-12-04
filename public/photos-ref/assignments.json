@@ -1,14 +1,14 @@
 {
  "version": 1,
- "inputDigest": "60076c20e9a687a8f878460f2878fb02d9d672bcd06dcdbc58dbdbbf191b9937",
+ "inputDigest": "1aca610294b262a987cb6c085b39b9176fab0757abb05cc4eb0680b7977d8a8a",
  "summary": {
   "unplaced": 4,
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 649,
+  "features": 667,
   "photosCitedByModel": 299,
-  "modelFeaturesWithPhotoCitations": 364
+  "modelFeaturesWithPhotoCitations": 382
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -1106,7 +1106,17 @@
     "north_pool_frontages.json:np-awning-blue-stripes",
     "north_pool_frontages.json:np-awning-grey",
     "north_pool_frontages.json:np-awning-white",
-    "north_pool_frontages.json:np-alley-arch"
+    "north_pool_frontages.json:np-alley-arch",
+    "north_pool_frontages.json:np-shower-east",
+    "north_pool_frontages.json:np-shower-north-w",
+    "north_pool_frontages.json:np-shower-north-e",
+    "north_pool_frontages.json:np-nw-roof-water-tanks",
+    "north_pool_frontages.json:np-east-deck-hatch",
+    "north_pool_frontages.json:np-cover-ne",
+    "north_pool_frontages.json:np-cover-south",
+    "north_pool_frontages.json:np-cover-sw",
+    "north_pool_frontages.json:np-terrace-oleander-1",
+    "north_pool_frontages.json:np-terrace-oleander-2"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -1161,9 +1171,16 @@
     "north_pool_frontages.json:np-porch-armchairs-b",
     "north_pool_frontages.json:np-porch-lounger-c",
     "north_pool_frontages.json:np-porch-dining-d",
+    "north_pool_frontages.json:station-folded-parasol",
     "north_pool_frontages.json:np-bougainvillea-3",
     "north_pool_frontages.json:np-awning-grey",
-    "north_pool_frontages.json:np-awning-white"
+    "north_pool_frontages.json:np-awning-white",
+    "north_pool_frontages.json:np-shower-east",
+    "north_pool_frontages.json:np-shower-north-w",
+    "north_pool_frontages.json:np-shower-north-e",
+    "north_pool_frontages.json:np-east-deck-hatch",
+    "north_pool_frontages.json:np-cover-ne",
+    "north_pool_frontages.json:np-cover-se"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -1216,7 +1233,13 @@
     "north_pool_frontages.json:west-patio-parasol",
     "north_pool_frontages.json:west-patio-bougainvillea",
     "north_pool_frontages.json:west-patio-gate-1",
-    "north_pool_frontages.json:west-patio-gate-2"
+    "north_pool_frontages.json:west-patio-gate-2",
+    "north_pool_frontages.json:np-nw-roof-water-tanks",
+    "north_pool_frontages.json:np-cover-sw",
+    "north_pool_frontages.json:np-near-block-creeper",
+    "north_pool_frontages.json:np-plumbago-bed",
+    "north_pool_frontages.json:np-terrace-oleander-1",
+    "north_pool_frontages.json:np-terrace-oleander-2"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -1256,7 +1279,11 @@
     "raised_terraces.json:north-pool-north-patios",
     "plain_fronts.json:north-pool-station-row",
     "plain_fronts.json:north-pool-station-near",
-    "plain_fronts.json:north-pool-station-parapet"
+    "plain_fronts.json:north-pool-station-parapet",
+    "north_pool_frontages.json:station-folded-parasol",
+    "north_pool_frontages.json:station-chiminea",
+    "north_pool_frontages.json:station-patio-dining",
+    "north_pool_frontages.json:np-bollard-east"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -1303,7 +1330,10 @@
     "plain_fronts.json:north-pool-station-parapet",
     "north_pool_frontages.json:west-patio-bougainvillea",
     "north_pool_frontages.json:west-patio-gate-1",
-    "north_pool_frontages.json:west-patio-gate-2"
+    "north_pool_frontages.json:west-patio-gate-2",
+    "north_pool_frontages.json:np-bollard-sw",
+    "north_pool_frontages.json:np-near-block-creeper",
+    "north_pool_frontages.json:np-plumbago-bed"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {

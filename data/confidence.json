@@ -927,6 +927,78 @@
       "level": "photographed",
       "why": "Continuous crazy paving in IMG_2205 from the lawn to the iron gate and along the east block; its south end is hidden and estimated."
     },
+    "north_pool_frontages.json:station-folded-parasol": {
+      "level": "photographed",
+      "why": "Tall white-wrapped folded parasol on a square cream stone base cast through solved IMG_2205 onto the patio in front of the yucca, confirmed close-up in IMG_2207."
+    },
+    "north_pool_frontages.json:station-chiminea": {
+      "level": "estimated",
+      "why": "Small terracotta chiminea beside the wrapped parasol in IMG_2207; position relative to the parasol is estimated from IMG_2207."
+    },
+    "north_pool_frontages.json:station-patio-dining": {
+      "level": "estimated",
+      "why": "Patio table and four white chairs visible below the eaves in IMG_2207; position estimated from IMG_2207."
+    },
+    "north_pool_frontages.json:np-shower-east": {
+      "level": "photographed",
+      "why": "Stainless swan-neck shower post beside the east pump box, cast through solved IMG_2204 and IMG_2205 (0.32 m cross-camera agreement)."
+    },
+    "north_pool_frontages.json:np-shower-north-w": {
+      "level": "photographed",
+      "why": "West post of the twin stainless shower station behind the north entry steps in IMG_2204 and IMG_2205; snapped onto the north deck edge."
+    },
+    "north_pool_frontages.json:np-shower-north-e": {
+      "level": "photographed",
+      "why": "East post of the twin stainless shower station beside np-shower-north-w in IMG_2204 and IMG_2205; snapped onto the north deck edge."
+    },
+    "north_pool_frontages.json:np-nw-roof-water-tanks": {
+      "level": "estimated",
+      "why": "Twin white rooftop water tanks visible on the NW terrace house roof in IMG_2204 and IMG_2206; placed on the registry part5 roof slab."
+    },
+    "north_pool_frontages.json:np-east-deck-hatch": {
+      "level": "photographed",
+      "why": "Stone-inlaid inspection hatch with white slatted border flush in the lawn east of the pump box, cast through solved IMG_2204 and IMG_2205 (0.22 m agreement)."
+    },
+    "north_pool_frontages.json:np-cover-ne": {
+      "level": "photographed",
+      "why": "Cast-iron inspection cover in the north-east lawn, cast through solved IMG_2204 and IMG_2205 (0.45 m agreement)."
+    },
+    "north_pool_frontages.json:np-cover-south": {
+      "level": "photographed",
+      "why": "Cast-iron inspection cover in the south lawn, cast through solved IMG_2204."
+    },
+    "north_pool_frontages.json:np-cover-se": {
+      "level": "photographed",
+      "why": "Cast-iron inspection cover in the south-east lawn, cast through solved IMG_2205."
+    },
+    "north_pool_frontages.json:np-cover-sw": {
+      "level": "photographed",
+      "why": "Cast-iron inspection cover in the south-west lawn beside the Strelitzia clump, cast through solved IMG_2204 and IMG_2206 (0.57 m agreement)."
+    },
+    "north_pool_frontages.json:np-bollard-sw": {
+      "level": "estimated",
+      "why": "Dark mushroom-top garden bollard light behind the hibiscus hedge in IMG_2208; position estimated relative to the hedge."
+    },
+    "north_pool_frontages.json:np-bollard-east": {
+      "level": "estimated",
+      "why": "Dark mushroom-top garden bollard light on the east lawn beside Calle Isabel in IMG_2207; position estimated from IMG_2207."
+    },
+    "north_pool_frontages.json:np-near-block-creeper": {
+      "level": "estimated",
+      "why": "Lush green climbing shrub mass against the near block's lower west face in IMG_2206 and IMG_2208."
+    },
+    "north_pool_frontages.json:np-plumbago-bed": {
+      "level": "estimated",
+      "why": "Blue plumbago and low flowering shrubs along the foot of the gated patio east wall in IMG_2206 and IMG_2208."
+    },
+    "north_pool_frontages.json:np-terrace-oleander-1": {
+      "level": "estimated",
+      "why": "Flowering oleander accent in the north-west raised terrace bed (IMG_2204, IMG_2206)."
+    },
+    "north_pool_frontages.json:np-terrace-oleander-2": {
+      "level": "estimated",
+      "why": "Flowering oleander accent along the straight north-west raised terrace bed (IMG_2204, IMG_2206)."
+    },
     "elena_east_patios.json:elena-east-patios-divider-south": {
       "level": "inferred",
       "why": "Line from the georeferenced aerial (white wall top and shadow) agreeing to about 0.15 m with the registry party-wall jog; no photo shows the wall and no solved camera places it."

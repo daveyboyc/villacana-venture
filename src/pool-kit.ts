@@ -10,7 +10,7 @@ import { asset } from "./asset";
  * life ring) points along `turn` (radians about y, 0 = +z). A simple stand-in is drawn at once
  * and swapped for the instanced model when it has loaded; the three models are about 90 kB.
  */
-export type PoolFitting = "ladder" | "step-rail" | "life-ring";
+export type PoolFitting = "ladder" | "step-rail" | "life-ring" | "pump-box" | "shower-post";
 export type FittingPlace = { x: number; y: number; z: number; turn: number };
 
 const models = new Map<string, Promise<THREE.Object3D | null>>();
@@ -35,19 +35,24 @@ function standIn(kind: PoolFitting): THREE.BufferGeometry {
   } else if (kind === "life-ring") {
     parts.push(new THREE.CylinderGeometry(0.024, 0.024, 1.45, 6).translate(0, 0.725, 0));
     parts.push(new THREE.TorusGeometry(0.3, 0.075, 8, 18).translate(0, 1.165, 0.1));
+  } else if (kind === "pump-box") {
+    parts.push(new THREE.BoxGeometry(1.2, 0.6, 0.88).translate(0, 0.3, 0));
+  } else if (kind === "shower-post") {
+    parts.push(new THREE.CylinderGeometry(0.024, 0.024, 2.05, 8).translate(0, 1.025, 0));
+    parts.push(new THREE.TorusGeometry(0.19, 0.024, 6, 10, Math.PI).rotateY(Math.PI / 2).translate(0, 2.02, 0.19));
   } else {
     parts.push(new THREE.CylinderGeometry(0.024, 0.024, 0.7, 6).translate(0, 0.35, -0.4));
   }
   return mergeGeometries(parts.map((p) => p.deleteAttribute("uv")), false)!;
 }
 
-export function addPoolFittings(scene: THREE.Scene, kind: PoolFitting, places: FittingPlace[], material: THREE.Material): void {
+export function addPoolFittings(scene: THREE.Object3D, kind: PoolFitting, places: FittingPlace[], material: THREE.Material): void {
   addKitModel(scene, `/models/pool/${kind}.glb`, standIn(kind), places, material, `pool-fitting:${kind}`);
 }
 
 /**
- * Instances of a Blender-built kit model (public/models/...glb) at each place: `standIn` is drawn at
- * once in `material` and swapped for the model when it has loaded (or kept if it cannot load).
+ * Instances of a kit model (public/models/...glb) at each place: `standIn` is drawn at once in
+ * `material` and swapped for the model when it has loaded (or kept if it cannot load).
  */
 export function addKitModel(scene: THREE.Object3D, url: string, standInGeometry: THREE.BufferGeometry, places: FittingPlace[], material: THREE.Material, name: string): void {
   if (!places.length) return;
@@ -59,16 +64,20 @@ export function addKitModel(scene: THREE.Object3D, url: string, standInGeometry:
   scene.add(rough);
   void kitModel(url).then((model) => {
     if (!model || !rough.parent) return;
-    const parent = rough.parent;
+    const parent = rough.parent, live = new THREE.Matrix4();
     model.traverse((o) => {
       const source = o as THREE.Mesh;
       if (!source.isMesh) return;
       const part = new THREE.InstancedMesh(source.geometry, source.material, places.length);
-      matrices.forEach((m, i) => part.setMatrixAt(i, m.clone().multiply(source.matrixWorld)));
+      for (let i = 0; i < places.length; i++) {
+        rough.getMatrixAt(i, live);
+        part.setMatrixAt(i, live.clone().multiply(source.matrixWorld));
+      }
       part.computeBoundingSphere();
       part.castShadow = true;
       part.receiveShadow = true;
       part.name = name;
+      if (rough.userData.noDrape) part.userData.noDrape = true;
       parent.add(part);
     });
     parent.remove(rough);
