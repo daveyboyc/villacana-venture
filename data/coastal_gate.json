@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-12-04",
   "name": "Dalí coastal wall and pedestrian gate",
-  "trust": "Wall/mesh/gate arrangement aligned to IMG_2281, IMG_2282, IMG_2284, IMG_2296, IMG_2297, IMG_2989 and Esri World Imagery zoom 19 (public/map/ground.jpg): tall solid white wall on the west continuing the hedge/fence line to the SW pedestrian gate, white gate pier on the east jamb, and low white plinth with rigid metal mesh along the south and south-east edges. Position and dimensions estimated (~1 m aerial precision); not a property survey.",
+  "trust": "Wall, mesh and gate set against Esri World Imagery zoom 19 (public/map/ground.jpg) and IMG_2281, IMG_2282, IMG_2284, IMG_2296, IMG_2297, IMG_2637, IMG_2989. The light turning apron on the aerial runs south to the promenade; the wall and the pedestrian gate sit on that edge, 0.6 m onto the pink paseo, so the paving meets the wall as IMG_2637 shows. Tall solid wall on the west, gate and pier at the opening, low plinth and mesh continuing east along the same edge. About 1 m aerial precision, not a property survey.",
   "evidence": [
     "IMG_2281.jpg",
     "IMG_2282.jpg",
@@ -15,12 +15,12 @@
     "name": "Dalí · coastal pedestrian gate",
     "points": [
       [
-        -123.55,
-        233.6
+        -119.1,
+        239.68
       ],
       [
-        -122.4,
-        233.8
+        -117.9,
+        238.78
       ]
     ],
     "height": 1.9,
@@ -44,12 +44,20 @@
         [
           -123.55,
           233.6
+        ],
+        [
+          -121.8,
+          241.73
+        ],
+        [
+          -119.1,
+          239.68
         ]
       ],
       "height": 1.9,
       "thickness": 0.22,
       "solid": true,
-      "trust": "IMG_2282, IMG_2284 and IMG_2297 show the tall solid white wall continuing the west fence/hedge line south-east to the pedestrian gate, with a terracotta kerb ledge and yellow line at its foot.",
+      "trust": "IMG_2282, IMG_2284 and IMG_2297 show the tall white wall continuing the west hedge to the pedestrian gate. On the Esri aerial the apron continues south to the promenade, so the wall runs out to that edge and then along it. The bend stays south of the Dalí carriageway.",
       "evidence": [
         "IMG_2282.jpg",
         "IMG_2284.jpg",
@@ -62,12 +70,12 @@
       "name": "Dalí · gate pier",
       "points": [
         [
-          -122.4,
-          233.8
+          -117.9,
+          238.78
         ],
         [
-          -122.05,
-          233.85
+          -117.61,
+          238.56
         ]
       ],
       "height": 1.9,
@@ -85,12 +93,20 @@
       "name": "Dalí · white plinth and rigid metal mesh",
       "points": [
         [
-          -122.05,
-          233.85
+          -117.61,
+          238.56
         ],
         [
-          -119.3,
-          233.9
+          -117.3,
+          237.96
+        ],
+        [
+          -116.05,
+          236.64
+        ],
+        [
+          -114.79,
+          235.32
         ],
         [
           -114.2,
@@ -101,7 +117,7 @@
       "meshHeight": 1.45,
       "thickness": 0.22,
       "solid": true,
-      "trust": "IMG_2281, IMG_2282, IMG_2284, IMG_2296, IMG_2297 and IMG_2989 show the low white plinth with dark rigid metal mesh running east and north-east from the gate pier along the south and east edges of the turning area, matching the aerial shadow line.",
+      "trust": "IMG_2281, IMG_2282, IMG_2284, IMG_2296, IMG_2297 and IMG_2989 show the low white plinth and rigid mesh from the gate pier along the seaward edge. That run is the same aerial pavement edge as the gate, 0.6 m onto the paseo, and it turns inland before the sandstone wall.",
       "evidence": [
         "IMG_2281.jpg",
         "IMG_2282.jpg",
@@ -121,12 +137,12 @@
         232.2
       ],
       [
-        -122.97,
-        233.7
+        -119.63,
+        237.96
       ],
       [
-        -122.5,
-        235.5
+        -118.5,
+        239.23
       ],
       [
         -117.9,
@@ -134,7 +150,7 @@
       ]
     ],
     "width": 1.1,
-    "trust": "Gate connection visible in ground photos; short connector and meeting point on mapped paseo approximate"
+    "trust": "The route crosses the turning area and the gate, which now stands on the promenade, and still ends on the mapped paseo at [-117.9, 239.9]."
   },
   "parkingEndRing": [
     [
@@ -166,12 +182,28 @@
       227.6
     ],
     [
-      -119.3,
-      233.9
+      -114.79,
+      235.32
     ],
     [
-      -122.4,
-      233.8
+      -116.05,
+      236.64
+    ],
+    [
+      -117.3,
+      237.96
+    ],
+    [
+      -117.61,
+      238.56
+    ],
+    [
+      -119.1,
+      239.68
+    ],
+    [
+      -121.8,
+      241.73
     ],
     [
       -123.55,
