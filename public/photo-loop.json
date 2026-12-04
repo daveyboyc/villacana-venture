@@ -1290,6 +1290,13 @@
      "requests": []
     },
     {
+     "id": "main-pool-seafront-edge-measure",
+     "title": "Big-pool sea corner: solve the gate-corner photo cameras and measure the gate, railing, paseo edges and lawn edge",
+     "priority": 1,
+     "dependencies": [],
+     "requests": []
+    },
+    {
      "id": "enrique-shop-storey",
      "title": "Enrique's: the shop storey above the street-level terrace at the head of the steps",
      "priority": 2,
@@ -12299,6 +12306,13 @@
     {
      "id": "main-pool-gate-corner",
      "title": "Main pool lawn's sea corner: inner path, gate surround and kiosk ground from new photos",
+     "priority": 1,
+     "dependencies": [],
+     "requests": []
+    },
+    {
+     "id": "main-pool-seafront-edge-measure",
+     "title": "Big-pool sea corner: solve the gate-corner photo cameras and measure the gate, railing, paseo edges and lawn edge",
      "priority": 1,
      "dependencies": [],
      "requests": []

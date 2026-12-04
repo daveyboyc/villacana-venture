@@ -59,6 +59,7 @@ ready: 0, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepte
 - **photo open** `photo-lawn-east-path`: From the deck's east corner, along the thin pale line across the north-east corner of the big lawn to the Picasso-side wall: what it is (path, stepping stones, a service trench) and where it meets the wall. Why: The aerial shows a pale line about 0.7 m wide there; no ground photo does, so it is built as inferred concrete (ground_plan_main_pool.json lawn-east-path)
 - **photo open** `photo-picasso-lawn-wall`: From the big-pool lawn, the long white wall on the Calle Pintor Picasso side, square-on, with a person beside it for height. Then from the street, the same wall, and any gate or opening in it down to the coastal path. Why: IMG_2764 shows the wall along the lawn but not square-on, and not from the street. The line is the aerial edge, good to about 1 m.
 - Ready task: `main-pool-gate-corner` — Main pool lawn's sea corner: inner path, gate surround and kiosk ground from new photos
+- Ready task: `main-pool-seafront-edge-measure` — Big-pool sea corner: solve the gate-corner photo cameras and measure the gate, railing, paseo edges and lawn edge
 - Ready task: `enrique-shop-storey` — Enrique's: the shop storey above the street-level terrace at the head of the steps
 - Ready task: `main-pool-lawn-cameras` — Main pool lawn and Enrique's steps: solve the photo cameras and close what still differs
 - Ready task: `path-network-inventory-main-pool` — Main pool: full-source path, tunnel and boundary inventory
@@ -339,6 +340,7 @@ ready: 24, needs-evidence: 15, needs-source-access: 0, awaiting-review: 3, accep
 - Ready task: `loop-discrepancies` — Photo-to-model loop: discrepancy records, pixel-to-map projection and the first north-pool comparison
 - Ready task: `loop-measured-approval` — Photo-to-model loop: placement gate accepts measured, agent-reviewed changes
 - Ready task: `main-pool-gate-corner` — Main pool lawn's sea corner: inner path, gate surround and kiosk ground from new photos
+- Ready task: `main-pool-seafront-edge-measure` — Big-pool sea corner: solve the gate-corner photo cameras and measure the gate, railing, paseo edges and lawn edge
 - Ready task: `north-pool-unresolved-plan` — North pool: resolve concealed ground edges, lane widths and remaining roof projections
 - Ready task: `retexture-surfaces` — Retexture plaster, terracotta and crazy paving from the photos
 - Ready task: `silvia-covered-passage-reference-audit` — Resolve the Silvia tunnel entrance, its components and connection to the lane

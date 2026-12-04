@@ -41,6 +41,9 @@ def build_seafront(buildings, rotation):
     gate_join = json.loads((ROOT / 'data/coastal_gate.json').read_text())['route']['points'][-1]
     before, after = route[:trace['retainBefore']] + [gate_join], route[trace['retainAfter']:]
     route = before + retraced + after
+    # Mapped nodes the aerial puts elsewhere (data/paseo_wall.json route.bends), moved in place so joins keep their index.
+    for bend in trace.get('bends', []):
+        route[route.index(bend['from'])] = bend['to']
     # What must stay clear: the full paving off the wall run, and along it only the
     # walk beyond the lamps at the wall foot (the paving itself stays full width).
     clear = trace['clear']

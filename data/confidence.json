@@ -617,7 +617,7 @@
     },
     "seafront_fence.json:guillermo-beach-gate": {
       "level": "estimated",
-      "why": "IMG_2602, IMG_2766 and IMG_2485 show the gate's square piers, rectangular opening, moulded lintel, segmental hood, ring-pattern leaf and sign; widths and heights are by eye against the leaf (request beach-gateway for a square-on view). The slope beside it is closed (Dave, 13 Nov). 3 Dec 2026: the gate stands on the surveyed ground at -1.66 (PNOA 2021: lawn about -1.8 just inside, paseo centre -1.5), not on a base 0.9 m above a lawn held level, and its leaf is drawn shut as IMG_2602, IMG_2759 and IMG_2766 show; the ground within 6.5 m of it follows the survey (scripts/lidar_check.py surveyRadius)."
+      "why": "IMG_2602, IMG_2766 and IMG_2485 show the gate's square piers, rectangular opening, moulded lintel, segmental hood, ring-pattern leaf and sign; widths and heights are by eye against the leaf (request beach-gateway for a square-on view). The slope beside it is closed (Dave, 13 Nov). 3 Dec 2026: the gate stands on the surveyed ground at -1.66 (PNOA 2021: lawn about -1.8 just inside, paseo centre -1.5), not on a base 0.9 m above a lawn held level, and its leaf is drawn shut as IMG_2602, IMG_2759 and IMG_2766 show; the ground within 6.5 m of it follows the survey (scripts/lidar_check.py surveyRadius). The paseo's inland edge falls 0.2 m toward the gate (survey sampled across the paving), so the threshold is flush with the paving as IMG_2766 shows."
     },
     "seafront_fence.json:guillermo-ramp-wall": {
       "level": "inferred",
@@ -669,7 +669,7 @@
     },
     "seafront_fence.json:main-pool-lawn-railing": {
       "level": "estimated",
-      "why": "Dark green bars on a sandstone plinth (IMG_2604, 2609, 2610, 2630, 2631). The run toward Barraka is the lawn edge of the widened pink terrace, 2 to 3 m inland of the old line that sat on the beach side of that paving. The stone rises toward the restaurant, by eye from IMG_2610. Not a surveyed fit. 3 Dec 2026: the first 8 m east of the gate run straight along the paseo edge to the lawn corner (IMG_2761, IMG_2484, IMG_3074, aerial); the inland jog that left a bare sloping wedge by the gate is gone. Read off the aerial, about 0.5-1 m."
+      "why": "Dark green bars on a sandstone plinth (IMG_2604, 2609, 2610, 2630, 2631). The run toward Barraka is the lawn edge of the widened pink terrace, 2 to 3 m inland of the old line that sat on the beach side of that paving. The stone rises toward the restaurant, by eye from IMG_2610. Not a surveyed fit. 3 Dec 2026: the first 8 m east of the gate run straight along the paseo edge to the lawn corner (IMG_2761, IMG_2484, IMG_3074, aerial); the inland jog that left a bare sloping wedge by the gate is gone. Read off the aerial, about 0.5-1 m. 3 Dec 2026 (second pass): the paseo's lawn bend is restored at (17.6, 109.2), so the paving no longer runs under the railing at turned x -46 to -40, and a railing vertex 0.3 m seaward of the plinth line on the aerial is back on it."
     },
     "paseo_details.json:paseo-white-lamp-3": {
       "level": "estimated",

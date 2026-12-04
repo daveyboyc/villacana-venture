@@ -12793,9 +12793,9 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "area:paseo",
    "barraka_frontage.json:barraka-lounge-garden",
-   "beach_verge.json:barraka-front-verge",
-   "area:paseo"
+   "beach_verge.json:barraka-front-verge"
   ],
   "subject": "Roped rattan lounge set on the beach-side verge"
  },
@@ -13685,9 +13685,9 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "area:paseo",
    "barraka_frontage.json:barraka-lounge-garden",
-   "beach_verge.json:barraka-front-verge",
-   "area:paseo"
+   "beach_verge.json:barraka-front-verge"
   ],
   "subject": "Roped rattan lounge set on the beach-side verge"
  },
@@ -17500,8 +17500,8 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "ground_plan_main_pool.json:main-lawn",
-   "area:paseo",
-   "seafront_fence.json:main-pool-lawn-railing"
+   "seafront_fence.json:main-pool-lawn-railing",
+   "area:paseo"
   ],
   "subject": "the big lawn towards Barraka, the hedge along the sea railing and the service lid"
  },
@@ -17880,8 +17880,8 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "ground_plan_main_pool.json:main-lawn",
-   "area:paseo",
-   "seafront_fence.json:main-pool-lawn-railing"
+   "seafront_fence.json:main-pool-lawn-railing",
+   "area:paseo"
   ],
   "subject": "The paseo, sandstone wall with green bar fence, white solar lamp and Barraka Beach frontage ahead"
  },
