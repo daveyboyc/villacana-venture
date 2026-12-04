@@ -26,17 +26,18 @@ s = json.loads((ROOT / 'public/map/skeleton.json').read_text())
 photos = {p['file'] for p in json.loads((ROOT / 'public/photos-ref/manifest.json').read_text())}
 houses = [b for b in s['buildings'] if b['floors'] > 0]
 lanes = s['boundaryReference']['roads']
-ids = [x['id'] for k in ('furniture', 'awnings', 'climbers', 'arches', 'gates') for x in d[k]]
+DETAIL_KEYS = ('furniture', 'awnings', 'climbers', 'arches', 'gates', 'showers', 'roofFixtures', 'hatches', 'covers', 'bollards', 'shrubs')
+ids = [x['id'] for k in DETAIL_KEYS for x in d.get(k, [])]
 assert len(ids) == len(set(ids)), 'duplicate ids'
-KINDS = {'dining-set', 'bistro-set', 'armchair', 'loungers', 'side-table', 'parasol'}
+KINDS = {'dining-set', 'bistro-set', 'armchair', 'loungers', 'side-table', 'parasol', 'wrapped-parasol', 'chiminea'}
 
 
 def on_front(p, tol=0.1):
     return min(ring_gap(p, b['ring']) for b in houses) < tol
 
 
-for k in ('furniture', 'awnings', 'climbers', 'arches', 'gates'):
-    for x in d[k]:
+for k in DETAIL_KEYS:
+    for x in d.get(k, []):
         assert x['evidence'] and all(e in photos for e in x['evidence']) and len(x['note']) > 40, f"{x['id']}: evidence and a note"
 for f in d['furniture']:
     assert f['kind'] in KINDS, f"{f['id']}: unknown kind {f['kind']}"

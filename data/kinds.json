@@ -2,6 +2,7 @@
  "tree": {"label": "Tree", "means": "A broad-leaved tree with a round crown", "r": 2.4, "fill": "#3f7d45", "edge": "#2c5f37"},
  "feathery_tree": {"label": "Feathery tree", "means": "Light, feathery foliage (jacaranda or similar)", "r": 2.6, "fill": "#7aa648", "edge": "#4d7d3a"},
  "pollarded_tree": {"label": "Pollarded tree", "means": "Thick trunk cut back to stumps", "r": 1.2, "fill": "#5c8f47", "edge": "#5a4636"},
+ "gnarled_pollard": {"label": "Gnarled pollarded trunk", "means": "Freshly pollarded bare forked olive/mulberry trunk with stubby knuckles", "r": 0.8, "fill": "#6b5642", "edge": "#3d3024"},
  "palm": {"label": "Palm", "means": "Tall single-trunk palm", "r": 2.2, "fill": "#3f7d45", "edge": "#7b6248"},
  "pine": {"label": "Pine", "means": "Tall dark conifer", "r": 2.6, "fill": "#234a2c", "edge": "#16321f"},
  "monkey_puzzle": {"label": "Monkey-puzzle tree", "means": "Tall conifer with tiered horizontal branches (Norfolk Island pine)", "r": 2.2, "fill": "#2f5f37", "edge": "#16321f"},

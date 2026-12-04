@@ -34,6 +34,7 @@ Built by `scripts/build_trees.py`. The `-far` versions are lighter, for trees we
 | `broadleaf.glb`, `broadleaf-far.glb` | `tree` (also used for the Dalí loquat) |
 | `spreading-tree.glb` | `feathery_tree` (jacaranda and similar) |
 | `pollarded-tree.glb` | `pollarded_tree` |
+| `gnarled-pollard.glb` | `gnarled_pollard` (built by `scripts/build_north_pool_kit.py`, IMG_2204, IMG_2205) |
 | `umbrella-pine.glb`, `umbrella-pine-far.glb` | `umbrella_pine` |
 | `norfolk-pine.glb`, `norfolk-pine-far.glb` | `norfolk_pine` |
 | `eucalyptus.glb`, `eucalyptus-far.glb` | `eucalyptus` |
@@ -48,7 +49,8 @@ Built by `scripts/build_kit.py`; placed through `data/facade_kit.json` (`src/fac
 ## Pool and lawn fittings
 
 - `pool/` (`ladder`, `step-rail`, `life-ring`): built by `scripts/build_pool_kit.py`, placed by `src/pool-kit.ts`.
-- `lawn/` (`bollard`, `bin`, `cover`): built by `scripts/build_lawn_kit.py`, placed by `src/main-pool-lawn.ts`.
+- `pool/` (`shower-post`, `pump-box`, `roof-water-tanks`): built by `scripts/build_north_pool_kit.py`, placed by `src/pool-kit.ts`, `src/slice.ts` and `src/north-pool-frontages.ts` (IMG_2204, IMG_2205, IMG_2206).
+- `lawn/` (`bollard`, `bin`, `cover`): built by `scripts/build_lawn_kit.py`, placed by `src/main-pool-lawn.ts` and `src/north-pool-frontages.ts`.
 
 ## Built in code (no `.glb`)
 

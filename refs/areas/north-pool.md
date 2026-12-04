@@ -22,6 +22,7 @@ The clover-shaped north pool, its lawn ring, crazy-paving path, curved garden wa
 - 15 Nov (ground plan complete): through the solved station camera the lawn's south edge is the long south hedge and the hibiscus hedge with its white kerb, 3-5 m north of the earlier aerial trace (the aerial read the hedges as grass); a path runs south beside the hibiscus hedge from the west paving and another through the gap in the south hedges; the twelve hibiscus hedge objects are replaced by these hedges; the feathery tree by the north paving and the yucca by Calle Isabel are moved to their photo positions; the giant strelitzia already matched. Open: the north paving discrepancy, south of the hedges (unseen), and the buildings next to the camera that block IMG_2206 (north-pool-station-foreground).
 - 15 Nov (north-pool-station-foreground): the station camera (IMG_2204-2208) stands on the south row's roof half a metre south of the edge it shares with the one-storey part1; the barrel tiles at its feet are a parapet coping on that edge at about 8.0-8.3 m (rays through the tile ends), and beyond it the photos look straight down into the gardens. The row's north face has no projecting balconies or porch roofs, and the near block and notch face are plain. South of the west path two white patio walls about 1.8 m high with curved cappings and brown doors enclose a terracotta patio with a parasol (floor casts to about -184, 31.8); the generated 1 m garden walls stand in the right place but without height, cappings or doors. Open: the gates' positions (feet hidden from the roof; request north-pool-gated-patio-gates), the near block's notch corner about 0.4-0.5 m east and its top about 1 m low in IMG_2206, and the yucca by Calle Isabel, dropped by the route-clearance guard (north-pool-station-details).
 - 15 Nov (north-pool-north-frontage): through the solved IMG_2205 camera the north patios' white plinth wall runs 0.2-2.3 m north of the earlier trace, with its three white steps where IMG_2204 also puts them; the crazy-paving path (about 1.1-1.7 m) runs at its foot and the lawn reaches up to it, so the lawn is 1-3 m deeper on the north side than drawn. The patios run back to the house walls (tables under the grey and white awnings), the porch fronts between x -167 and -174.6 standing higher. Photographed: the blue striped awning on the north-west terrace house, a grey and a white retractable awning, a parasol over two loungers, three dining sets, bougainvillea on three walls, the pollarded tree in front of the grey awning and an arched canopy over the alley mouth. Open: depth near the house fronts (one roof station; ground-level photos requested, north-pool-north-row-ground), the lawn tree and yucca dropped by the route guard, the moulded window surrounds.
+- 3 Dec 2026 (north-pool accuracy & new 3D assets): checked all north-pool objects through solved IMG_2204-2206 cameras. Fixed major placement errors: bird-of-paradise clump o7/o8 moved ~7 m onto the lawn edge right against the south-west deck coping (0.49-0.57 m cross-camera agreement); east life ring o6 moved ~4.8 m north to the north-east deck edge north of the pump box (0.37 m agreement); north life ring o5 refitted and third west life ring added beside the Strelitzia; NW terrace feathery tree added (canopyOverhangs). Built four new reusable glTF 2.0 assets (scripts/build_north_pool_kit.py): pump-box.glb (1.2 m white box with overhanging lid and front-only louvres), shower-post.glb (stainless swan-neck pool showers placed east beside the pump box and as the twin north shower station), roof-water-tanks.glb (twin white tanks on the NW terrace house roof), and gnarled-pollard.glb (bare forked pollarded trunk replacing the generic green umbrella on o12). Added photographed Show-details features: stone-inlaid east inspection hatch (0.22 m agreement), four cast-iron lawn covers, two garden bollard lights, station-foreground wrapped parasol/chiminea/dining set (IMG_2205, IMG_2207), near-block creeper and plumbago bed (IMG_2206, IMG_2208), and upgraded the NW terrace planting to a continuous clipped hedge with oleander accents. Open: single roof station still limits depth near house fronts; IMG_3164-3170 camera pins fall near north-pool but show the middle pool.
 
 ## Read first
 
@@ -104,113 +105,161 @@ graph LR
   A --> F10["np awning white · unreviewed"]
   F10 --> PIMG_2204_jpg(["IMG_2204"])
   F10 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F11["np bougainvillea 1 · unreviewed"]
-  F11 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F12["np bougainvillea 2 · unreviewed"]
-  F12 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F13["np bougainvillea 3 · unreviewed"]
+  A --> F11["np bollard east · unreviewed"]
+  F11 --> PIMG_2207_jpg(["IMG_2207"])
+  A --> F12["np bollard sw · unreviewed"]
+  F12 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F13["np bougainvillea 1 · unreviewed"]
   F13 --> PIMG_2204_jpg(["IMG_2204"])
-  F13 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F14["np patio armchair · unreviewed"]
+  A --> F14["np bougainvillea 2 · unreviewed"]
   F14 --> PIMG_2204_jpg(["IMG_2204"])
-  F14 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F15["np patio dining a · unreviewed"]
+  A --> F15["np bougainvillea 3 · unreviewed"]
   F15 --> PIMG_2204_jpg(["IMG_2204"])
   F15 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F16["np patio loungers · unreviewed"]
+  A --> F16["np cover ne · unreviewed"]
   F16 --> PIMG_2204_jpg(["IMG_2204"])
   F16 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F17["np patio parasol · unreviewed"]
-  F17 --> PIMG_2204_jpg(["IMG_2204"])
+  A --> F17["np cover se · unreviewed"]
   F17 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F18["np patio side table · unreviewed"]
-  F18 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F19["np porch armchairs b · unreviewed"]
+  A --> F18["np cover south · unreviewed"]
+  F18 --> PIMG_2204_jpg(["IMG_2204"])
+  A --> F19["np cover sw · unreviewed"]
   F19 --> PIMG_2204_jpg(["IMG_2204"])
-  F19 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F20["np porch dining d · unreviewed"]
+  F19 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F20["np east deck hatch · unreviewed"]
   F20 --> PIMG_2204_jpg(["IMG_2204"])
   F20 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F21["np porch lounger c · unreviewed"]
-  F21 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F22["nw terrace bistro · unreviewed"]
+  A --> F21["np near block creeper · unreviewed"]
+  F21 --> PIMG_2206_jpg(["IMG_2206"])
+  F21 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F22["np nw roof water tanks · unreviewed"]
   F22 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F23["nw terrace dining · unreviewed"]
+  F22 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F23["np patio armchair · unreviewed"]
   F23 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F24["nw terrace folded parasol · unreviewed"]
+  F23 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F24["np patio dining a · unreviewed"]
   F24 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F25["nw terrace table · unreviewed"]
+  F24 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F25["np patio loungers · unreviewed"]
   F25 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F26["west patio bougainvillea · unreviewed"]
-  F26 --> PIMG_2206_jpg(["IMG_2206"])
-  F26 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F27["west patio gate 1 · unreviewed"]
-  F27 --> PIMG_2206_jpg(["IMG_2206"])
-  F27 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F28["west patio gate 2 · unreviewed"]
+  F25 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F26["np patio parasol · unreviewed"]
+  F26 --> PIMG_2204_jpg(["IMG_2204"])
+  F26 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F27["np patio side table · unreviewed"]
+  F27 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F28["np plumbago bed · unreviewed"]
   F28 --> PIMG_2206_jpg(["IMG_2206"])
   F28 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F29["west patio parasol · unreviewed"]
-  F29 --> PIMG_2206_jpg(["IMG_2206"])
-  A --> F30["North pool west · observed upper balcony canopy 1 · unreviewed"]
-  F30 --> Pref_apple_maps_02_3d_north_pool_png(["02-3d-north-pool"])
-  F30 --> Pref_apple_maps_08_3d_north_pool_looking_west_porches_png(["08-3d-north-pool-looking-west-porches"])
-  F30 --> Pref_apple_maps_09_3d_north_pool_looking_south_png(["09-3d-north-pool-looking-south"])
-  A --> F31["North pool west · observed upper balcony canopy 2 · unreviewed"]
-  F31 --> Pref_apple_maps_02_3d_north_pool_png(["02-3d-north-pool"])
-  F31 --> Pref_apple_maps_08_3d_north_pool_looking_west_porches_png(["08-3d-north-pool-looking-west-porches"])
-  F31 --> Pref_apple_maps_09_3d_north_pool_looking_south_png(["09-3d-north-pool-looking-south"])
-  A --> F32["North pool west · observed upper balcony canopy 3 · unreviewed"]
-  F32 --> Pref_apple_maps_02_3d_north_pool_png(["02-3d-north-pool"])
-  F32 --> Pref_apple_maps_08_3d_north_pool_looking_west_porches_png(["08-3d-north-pool-looking-west-porches"])
-  F32 --> Pref_apple_maps_09_3d_north_pool_looking_south_png(["09-3d-north-pool-looking-south"])
-  A --> F33["north pool gated patio walls · disputed"]
-  F33 --> PIMG_2206_jpg(["IMG_2206"])
-  F33 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F34["north pool isabel east block · disputed"]
+  A --> F29["np porch armchairs b · unreviewed"]
+  F29 --> PIMG_2204_jpg(["IMG_2204"])
+  F29 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F30["np porch dining d · unreviewed"]
+  F30 --> PIMG_2204_jpg(["IMG_2204"])
+  F30 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F31["np porch lounger c · unreviewed"]
+  F31 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F32["np shower east · unreviewed"]
+  F32 --> PIMG_2204_jpg(["IMG_2204"])
+  F32 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F33["np shower north e · unreviewed"]
+  F33 --> PIMG_2204_jpg(["IMG_2204"])
+  F33 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F34["np shower north w · unreviewed"]
+  F34 --> PIMG_2204_jpg(["IMG_2204"])
   F34 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F35["north pool north row recess · unreviewed"]
+  A --> F35["np terrace oleander 1 · unreviewed"]
   F35 --> PIMG_2204_jpg(["IMG_2204"])
-  F35 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F36["north pool north row return · unreviewed"]
+  F35 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F36["np terrace oleander 2 · unreviewed"]
   F36 --> PIMG_2204_jpg(["IMG_2204"])
-  F36 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F37["north pool parasol house · unreviewed"]
+  F36 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F37["nw terrace bistro · unreviewed"]
   F37 --> PIMG_2204_jpg(["IMG_2204"])
-  F37 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F38["north pool station near · unreviewed"]
-  F38 --> PIMG_2206_jpg(["IMG_2206"])
-  F38 --> PIMG_2207_jpg(["IMG_2207"])
-  F38 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F39["north pool station notch west face · unreviewed"]
-  F39 --> PIMG_2206_jpg(["IMG_2206"])
-  A --> F40["north pool station parapet · disputed"]
-  F40 --> PIMG_2205_jpg(["IMG_2205"])
-  F40 --> PIMG_2206_jpg(["IMG_2206"])
-  F40 --> PIMG_2207_jpg(["IMG_2207"])
-  F40 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F41["north pool station row · disputed"]
-  F41 --> PIMG_2205_jpg(["IMG_2205"])
-  F41 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F38["nw terrace dining · unreviewed"]
+  F38 --> PIMG_2204_jpg(["IMG_2204"])
+  A --> F39["nw terrace folded parasol · unreviewed"]
+  F39 --> PIMG_2204_jpg(["IMG_2204"])
+  A --> F40["nw terrace table · unreviewed"]
+  F40 --> PIMG_2204_jpg(["IMG_2204"])
+  A --> F41["station chiminea · unreviewed"]
   F41 --> PIMG_2207_jpg(["IMG_2207"])
-  F41 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F42["north pool · disputed"]
-  F42 --> PIMG_2204_jpg(["IMG_2204"])
+  A --> F42["station folded parasol · unreviewed"]
   F42 --> PIMG_2205_jpg(["IMG_2205"])
-  F42 --> PIMG_2206_jpg(["IMG_2206"])
-  A --> F43["North pool deck · unreviewed"]
-  F43 --> PIMG_2204_jpg(["IMG_2204"])
-  F43 --> PIMG_2205_jpg(["IMG_2205"])
-  F43 --> PIMG_2206_jpg(["IMG_2206"])
-  A --> F44["North pool · low northern patio plinths and white steps · disputed"]
-  F44 --> PIMG_2204_jpg(["IMG_2204"])
-  F44 --> PIMG_2205_jpg(["IMG_2205"])
-  F44 --> PIMG_2207_jpg(["IMG_2207"])
+  F42 --> PIMG_2207_jpg(["IMG_2207"])
+  A --> F43["station patio dining · unreviewed"]
+  F43 --> PIMG_2207_jpg(["IMG_2207"])
+  A --> F44["west patio bougainvillea · unreviewed"]
+  F44 --> PIMG_2206_jpg(["IMG_2206"])
   F44 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F45["North pool · north-west raised terrace and tiled stair · disputed"]
-  F45 --> PIMG_2204_jpg(["IMG_2204"])
+  A --> F45["west patio gate 1 · unreviewed"]
   F45 --> PIMG_2206_jpg(["IMG_2206"])
   F45 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F46["west patio gate 2 · unreviewed"]
+  F46 --> PIMG_2206_jpg(["IMG_2206"])
+  F46 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F47["west patio parasol · unreviewed"]
+  F47 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F48["North pool west · observed upper balcony canopy 1 · unreviewed"]
+  F48 --> Pref_apple_maps_02_3d_north_pool_png(["02-3d-north-pool"])
+  F48 --> Pref_apple_maps_08_3d_north_pool_looking_west_porches_png(["08-3d-north-pool-looking-west-porches"])
+  F48 --> Pref_apple_maps_09_3d_north_pool_looking_south_png(["09-3d-north-pool-looking-south"])
+  A --> F49["North pool west · observed upper balcony canopy 2 · unreviewed"]
+  F49 --> Pref_apple_maps_02_3d_north_pool_png(["02-3d-north-pool"])
+  F49 --> Pref_apple_maps_08_3d_north_pool_looking_west_porches_png(["08-3d-north-pool-looking-west-porches"])
+  F49 --> Pref_apple_maps_09_3d_north_pool_looking_south_png(["09-3d-north-pool-looking-south"])
+  A --> F50["North pool west · observed upper balcony canopy 3 · unreviewed"]
+  F50 --> Pref_apple_maps_02_3d_north_pool_png(["02-3d-north-pool"])
+  F50 --> Pref_apple_maps_08_3d_north_pool_looking_west_porches_png(["08-3d-north-pool-looking-west-porches"])
+  F50 --> Pref_apple_maps_09_3d_north_pool_looking_south_png(["09-3d-north-pool-looking-south"])
+  A --> F51["north pool gated patio walls · disputed"]
+  F51 --> PIMG_2206_jpg(["IMG_2206"])
+  F51 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F52["north pool isabel east block · disputed"]
+  F52 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F53["north pool north row recess · unreviewed"]
+  F53 --> PIMG_2204_jpg(["IMG_2204"])
+  F53 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F54["north pool north row return · unreviewed"]
+  F54 --> PIMG_2204_jpg(["IMG_2204"])
+  F54 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F55["north pool parasol house · unreviewed"]
+  F55 --> PIMG_2204_jpg(["IMG_2204"])
+  F55 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F56["north pool station near · unreviewed"]
+  F56 --> PIMG_2206_jpg(["IMG_2206"])
+  F56 --> PIMG_2207_jpg(["IMG_2207"])
+  F56 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F57["north pool station notch west face · unreviewed"]
+  F57 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F58["north pool station parapet · disputed"]
+  F58 --> PIMG_2205_jpg(["IMG_2205"])
+  F58 --> PIMG_2206_jpg(["IMG_2206"])
+  F58 --> PIMG_2207_jpg(["IMG_2207"])
+  F58 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F59["north pool station row · disputed"]
+  F59 --> PIMG_2205_jpg(["IMG_2205"])
+  F59 --> PIMG_2206_jpg(["IMG_2206"])
+  F59 --> PIMG_2207_jpg(["IMG_2207"])
+  F59 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F60["north pool · disputed"]
+  F60 --> PIMG_2204_jpg(["IMG_2204"])
+  F60 --> PIMG_2205_jpg(["IMG_2205"])
+  F60 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F61["North pool deck · unreviewed"]
+  F61 --> PIMG_2204_jpg(["IMG_2204"])
+  F61 --> PIMG_2205_jpg(["IMG_2205"])
+  F61 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F62["North pool · low northern patio plinths and white steps · disputed"]
+  F62 --> PIMG_2204_jpg(["IMG_2204"])
+  F62 --> PIMG_2205_jpg(["IMG_2205"])
+  F62 --> PIMG_2207_jpg(["IMG_2207"])
+  F62 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F63["North pool · north-west raised terrace and tiled stair · disputed"]
+  F63 --> PIMG_2204_jpg(["IMG_2204"])
+  F63 --> PIMG_2206_jpg(["IMG_2206"])
+  F63 --> PIMG_2208_jpg(["IMG_2208"])
 ```
 
 ## Placement evidence
@@ -230,21 +279,39 @@ graph LR
 | `north_pool_frontages.json:np-awning-blue-stripes` | disputed | differs | open discrepancy photo-discrepancy:7a704589cd416b16 |
 | `north_pool_frontages.json:np-awning-grey` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-awning-white` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-bollard-east` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-bollard-sw` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-bougainvillea-1` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-bougainvillea-2` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-bougainvillea-3` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-cover-ne` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-cover-se` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-cover-south` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-cover-sw` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-east-deck-hatch` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-near-block-creeper` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-nw-roof-water-tanks` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-patio-armchair` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-patio-dining-a` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-patio-loungers` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-patio-parasol` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-patio-side-table` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-plumbago-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-porch-armchairs-b` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-porch-dining-d` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-porch-lounger-c` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-shower-east` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-shower-north-e` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-shower-north-w` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-terrace-oleander-1` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-terrace-oleander-2` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:nw-terrace-bistro` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:nw-terrace-dining` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:nw-terrace-folded-parasol` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:nw-terrace-table` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:station-chiminea` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:station-folded-parasol` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:station-patio-dining` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:west-patio-bougainvillea` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:west-patio-gate-1` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:west-patio-gate-2` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
@@ -308,11 +375,11 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 
 | Reference | Viewpoint | Use for | What it shows |
 | --- | --- | --- | --- |
-| [IMG_2204.jpg](../../public/photos-ref/IMG_2204.jpg) | upper-floor | layout, facades, view | North pool from above: whole courtyard, terraces, mountains behind **Looks at:** The north pool. **Note:** Taken from an upper floor; the camera pin is inside a building. _Used by: pool:north, backdrop.json:photo-trees, backdrop.json:aerial-trees, pool_decks.json:north-deck, raised_terraces.json:north-pool-west-terrace, raised_terraces.json:north-pool-north-patios, ground_plan_north_pool.json:north-pool-lawn, ground_plan_north_pool.json:north-pool-lawn-path, ground_plan_north_pool.json:calle-isabel-crazy-paving, plain_fronts.json:north-pool-north-row-recess, plain_fronts.json:north-pool-north-row-return, plain_fronts.json:north-pool-parasol-house, north_pool_frontages.json:np-patio-parasol, north_pool_frontages.json:np-patio-loungers, north_pool_frontages.json:np-patio-armchair, north_pool_frontages.json:np-patio-dining-a, north_pool_frontages.json:np-porch-armchairs-b, north_pool_frontages.json:np-porch-dining-d, north_pool_frontages.json:nw-terrace-dining, north_pool_frontages.json:nw-terrace-table, north_pool_frontages.json:nw-terrace-folded-parasol, north_pool_frontages.json:nw-terrace-bistro, north_pool_frontages.json:np-bougainvillea-1, north_pool_frontages.json:np-bougainvillea-2, north_pool_frontages.json:np-bougainvillea-3, north_pool_frontages.json:np-awning-blue-stripes, north_pool_frontages.json:np-awning-grey, north_pool_frontages.json:np-awning-white, north_pool_frontages.json:np-alley-arch._ |
-| [IMG_2205.jpg](../../public/photos-ref/IMG_2205.jpg) | upper-floor | layout, facades, view | North pool from above, looking north to the mountains **Looks at:** The north pool. **Note:** Taken from an upper floor; the camera pin is inside a building. _Used by: pool:north, backdrop.json:photo-trees, backdrop.json:aerial-trees, pool_decks.json:north-deck, raised_terraces.json:north-pool-north-patios, ground_plan_north_pool.json:north-pool-lawn, ground_plan_north_pool.json:north-pool-lawn-path, ground_plan_north_pool.json:calle-isabel-crazy-paving, ground_plan_north_pool.json:calle-isabel-east-paving, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-north-row-recess, plain_fronts.json:north-pool-north-row-return, plain_fronts.json:north-pool-parasol-house, plain_fronts.json:north-pool-isabel-east-block, plain_fronts.json:north-pool-station-parapet, north_pool_frontages.json:np-patio-parasol, north_pool_frontages.json:np-patio-loungers, north_pool_frontages.json:np-patio-side-table, north_pool_frontages.json:np-patio-armchair, north_pool_frontages.json:np-patio-dining-a, north_pool_frontages.json:np-porch-armchairs-b, north_pool_frontages.json:np-porch-lounger-c, north_pool_frontages.json:np-porch-dining-d, north_pool_frontages.json:np-bougainvillea-3, north_pool_frontages.json:np-awning-grey, north_pool_frontages.json:np-awning-white._ |
-| [IMG_2206.jpg](../../public/photos-ref/IMG_2206.jpg) | upper-floor | layout, facades | North pool from above, west side terraces **Looks at:** The north pool, west side. _Used by: pool:north, backdrop.json:photo-trees, backdrop.json:aerial-trees, pool_decks.json:north-deck, raised_terraces.json:north-pool-west-terrace, ground_plan_north_pool.json:north-pool-lawn, ground_plan_north_pool.json:north-pool-lawn-path, ground_plan_north_pool.json:north-pool-west-gated-patio, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-station-near, plain_fronts.json:north-pool-station-notch-west-face, plain_fronts.json:north-pool-gated-patio-walls, plain_fronts.json:north-pool-station-parapet, north_pool_frontages.json:west-patio-parasol, north_pool_frontages.json:west-patio-bougainvillea, north_pool_frontages.json:west-patio-gate-1, north_pool_frontages.json:west-patio-gate-2._ |
-| [IMG_2208.jpg](../../public/photos-ref/IMG_2208.jpg) | upper-floor | materials, layout | Barrel roof tiles, curved hedges and path below, pool edge **Looks at:** The north pool garden and path below the roof. _Used by: raised_terraces.json:north-pool-west-terrace, raised_terraces.json:north-pool-north-patios, ground_plan_north_pool.json:north-pool-lawn-path, ground_plan_north_pool.json:north-pool-west-gated-patio, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-station-near, plain_fronts.json:north-pool-gated-patio-walls, plain_fronts.json:north-pool-station-parapet, north_pool_frontages.json:west-patio-bougainvillea, north_pool_frontages.json:west-patio-gate-1, north_pool_frontages.json:west-patio-gate-2._ |
-| [IMG_2207.jpg](../../public/photos-ref/IMG_2207.jpg) | upper-floor | materials, planting | Looking down over lichen-mottled barrel roof tiles to the north pool garden **Looks at:** The north pool garden below the roof. **Compass:** the subject is 60° from the phone heading; trust looksAt, not the heading. _Used by: raised_terraces.json:north-pool-north-patios, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-station-near, plain_fronts.json:north-pool-station-parapet._ |
+| [IMG_2204.jpg](../../public/photos-ref/IMG_2204.jpg) | upper-floor | layout, facades, view | North pool from above: whole courtyard, terraces, mountains behind **Looks at:** The north pool. **Note:** Taken from an upper floor; the camera pin is inside a building. _Used by: pool:north, backdrop.json:photo-trees, backdrop.json:aerial-trees, pool_decks.json:north-deck, raised_terraces.json:north-pool-west-terrace, raised_terraces.json:north-pool-north-patios, ground_plan_north_pool.json:north-pool-lawn, ground_plan_north_pool.json:north-pool-lawn-path, ground_plan_north_pool.json:calle-isabel-crazy-paving, plain_fronts.json:north-pool-north-row-recess, plain_fronts.json:north-pool-north-row-return, plain_fronts.json:north-pool-parasol-house, north_pool_frontages.json:np-patio-parasol, north_pool_frontages.json:np-patio-loungers, north_pool_frontages.json:np-patio-armchair, north_pool_frontages.json:np-patio-dining-a, north_pool_frontages.json:np-porch-armchairs-b, north_pool_frontages.json:np-porch-dining-d, north_pool_frontages.json:nw-terrace-dining, north_pool_frontages.json:nw-terrace-table, north_pool_frontages.json:nw-terrace-folded-parasol, north_pool_frontages.json:nw-terrace-bistro, north_pool_frontages.json:np-bougainvillea-1, north_pool_frontages.json:np-bougainvillea-2, north_pool_frontages.json:np-bougainvillea-3, north_pool_frontages.json:np-awning-blue-stripes, north_pool_frontages.json:np-awning-grey, north_pool_frontages.json:np-awning-white, north_pool_frontages.json:np-alley-arch, north_pool_frontages.json:np-shower-east, north_pool_frontages.json:np-shower-north-w, north_pool_frontages.json:np-shower-north-e, north_pool_frontages.json:np-nw-roof-water-tanks, north_pool_frontages.json:np-east-deck-hatch, north_pool_frontages.json:np-cover-ne, north_pool_frontages.json:np-cover-south, north_pool_frontages.json:np-cover-sw, north_pool_frontages.json:np-terrace-oleander-1, north_pool_frontages.json:np-terrace-oleander-2._ |
+| [IMG_2205.jpg](../../public/photos-ref/IMG_2205.jpg) | upper-floor | layout, facades, view | North pool from above, looking north to the mountains **Looks at:** The north pool. **Note:** Taken from an upper floor; the camera pin is inside a building. _Used by: pool:north, backdrop.json:photo-trees, backdrop.json:aerial-trees, pool_decks.json:north-deck, raised_terraces.json:north-pool-north-patios, ground_plan_north_pool.json:north-pool-lawn, ground_plan_north_pool.json:north-pool-lawn-path, ground_plan_north_pool.json:calle-isabel-crazy-paving, ground_plan_north_pool.json:calle-isabel-east-paving, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-north-row-recess, plain_fronts.json:north-pool-north-row-return, plain_fronts.json:north-pool-parasol-house, plain_fronts.json:north-pool-isabel-east-block, plain_fronts.json:north-pool-station-parapet, north_pool_frontages.json:np-patio-parasol, north_pool_frontages.json:np-patio-loungers, north_pool_frontages.json:np-patio-side-table, north_pool_frontages.json:np-patio-armchair, north_pool_frontages.json:np-patio-dining-a, north_pool_frontages.json:np-porch-armchairs-b, north_pool_frontages.json:np-porch-lounger-c, north_pool_frontages.json:np-porch-dining-d, north_pool_frontages.json:station-folded-parasol, north_pool_frontages.json:np-bougainvillea-3, north_pool_frontages.json:np-awning-grey, north_pool_frontages.json:np-awning-white, north_pool_frontages.json:np-shower-east, north_pool_frontages.json:np-shower-north-w, north_pool_frontages.json:np-shower-north-e, north_pool_frontages.json:np-east-deck-hatch, north_pool_frontages.json:np-cover-ne, north_pool_frontages.json:np-cover-se._ |
+| [IMG_2206.jpg](../../public/photos-ref/IMG_2206.jpg) | upper-floor | layout, facades | North pool from above, west side terraces **Looks at:** The north pool, west side. _Used by: pool:north, backdrop.json:photo-trees, backdrop.json:aerial-trees, pool_decks.json:north-deck, raised_terraces.json:north-pool-west-terrace, ground_plan_north_pool.json:north-pool-lawn, ground_plan_north_pool.json:north-pool-lawn-path, ground_plan_north_pool.json:north-pool-west-gated-patio, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-station-near, plain_fronts.json:north-pool-station-notch-west-face, plain_fronts.json:north-pool-gated-patio-walls, plain_fronts.json:north-pool-station-parapet, north_pool_frontages.json:west-patio-parasol, north_pool_frontages.json:west-patio-bougainvillea, north_pool_frontages.json:west-patio-gate-1, north_pool_frontages.json:west-patio-gate-2, north_pool_frontages.json:np-nw-roof-water-tanks, north_pool_frontages.json:np-cover-sw, north_pool_frontages.json:np-near-block-creeper, north_pool_frontages.json:np-plumbago-bed, north_pool_frontages.json:np-terrace-oleander-1, north_pool_frontages.json:np-terrace-oleander-2._ |
+| [IMG_2208.jpg](../../public/photos-ref/IMG_2208.jpg) | upper-floor | materials, layout | Barrel roof tiles, curved hedges and path below, pool edge **Looks at:** The north pool garden and path below the roof. _Used by: raised_terraces.json:north-pool-west-terrace, raised_terraces.json:north-pool-north-patios, ground_plan_north_pool.json:north-pool-lawn-path, ground_plan_north_pool.json:north-pool-west-gated-patio, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-station-near, plain_fronts.json:north-pool-gated-patio-walls, plain_fronts.json:north-pool-station-parapet, north_pool_frontages.json:west-patio-bougainvillea, north_pool_frontages.json:west-patio-gate-1, north_pool_frontages.json:west-patio-gate-2, north_pool_frontages.json:np-bollard-sw, north_pool_frontages.json:np-near-block-creeper, north_pool_frontages.json:np-plumbago-bed._ |
+| [IMG_2207.jpg](../../public/photos-ref/IMG_2207.jpg) | upper-floor | materials, planting | Looking down over lichen-mottled barrel roof tiles to the north pool garden **Looks at:** The north pool garden below the roof. **Compass:** the subject is 60° from the phone heading; trust looksAt, not the heading. _Used by: raised_terraces.json:north-pool-north-patios, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-station-near, plain_fronts.json:north-pool-station-parapet, north_pool_frontages.json:station-folded-parasol, north_pool_frontages.json:station-chiminea, north_pool_frontages.json:station-patio-dining, north_pool_frontages.json:np-bollard-east._ |
 | `reference/apple-maps/02-3d-north-pool.png` | aerial | layout, facades | Apple Maps 3D: north pool and surrounding terraces _Used by: north_west_canopies.json:north-west-balcony-canopy-1, north_west_canopies.json:north-west-balcony-canopy-2, north_west_canopies.json:north-west-balcony-canopy-3._ |
 | `reference/apple-maps/08-3d-north-pool-looking-west-porches.png` | aerial | facades | Apple Maps 3D: north pool looking west, front porches, tiled canopies, balconies _Used by: north_west_canopies.json:north-west-balcony-canopy-1, north_west_canopies.json:north-west-balcony-canopy-2, north_west_canopies.json:north-west-balcony-canopy-3._ |
 | `reference/apple-maps/09-3d-north-pool-looking-south.png` | aerial | layout | Apple Maps 3D: north pool looking south, lawn ring, curved path, deck _Used by: north_west_canopies.json:north-west-balcony-canopy-1, north_west_canopies.json:north-west-balcony-canopy-2, north_west_canopies.json:north-west-balcony-canopy-3._ |

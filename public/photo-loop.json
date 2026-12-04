@@ -190,7 +190,7 @@
      "id": "north-pool-pump-box-look",
      "area": "north-pool",
      "kind": "appearance",
-     "description": "The pump box (o4) is now placed and turned as photographed, but the model draws louvres on all four sides where IMG_2204 and IMG_2205 show them on the front-right face only, and it is 1.1 m long against about 1.2 m. The shower post beside it is not modelled.",
+     "description": "The pump box (o4) is now placed and turned as photographed, but the model draws louvres on all four sides where IMG_2204 and IMG_2205 show them on the front-right face only, and it is 1.1 m long against about 1.2 m. The shower post beside it is not modelled. 3 Dec 2026: replaced with public/models/pool/pump-box.glb (1.20 x 0.60 x 0.88 m, overhanging lid, front-only louvres) and added the east stainless swan-neck shower post (np-shower-east, public/models/pool/shower-post.glb) cast through IMG_2204/2205 (0.32 m agreement). Kept open pending visual render verification in Inspect.",
      "sources": [
       "IMG_2204.jpg",
       "IMG_2205.jpg"
@@ -7193,7 +7193,7 @@
      "id": "north-pool-pump-box-look",
      "area": "north-pool",
      "kind": "appearance",
-     "description": "The pump box (o4) is now placed and turned as photographed, but the model draws louvres on all four sides where IMG_2204 and IMG_2205 show them on the front-right face only, and it is 1.1 m long against about 1.2 m. The shower post beside it is not modelled.",
+     "description": "The pump box (o4) is now placed and turned as photographed, but the model draws louvres on all four sides where IMG_2204 and IMG_2205 show them on the front-right face only, and it is 1.1 m long against about 1.2 m. The shower post beside it is not modelled. 3 Dec 2026: replaced with public/models/pool/pump-box.glb (1.20 x 0.60 x 0.88 m, overhanging lid, front-only louvres) and added the east stainless swan-neck shower post (np-shower-east, public/models/pool/shower-post.glb) cast through IMG_2204/2205 (0.32 m agreement). Kept open pending visual render verification in Inspect.",
      "sources": [
       "IMG_2204.jpg",
       "IMG_2205.jpg"

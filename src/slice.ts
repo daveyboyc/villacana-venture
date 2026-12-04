@@ -1627,21 +1627,6 @@ function slatTexture(): THREE.CanvasTexture {
   return texture;
 }
 
-/** Horizontal louvre slats with shadowed gaps, for the pool plant-room boxes. */
-function louvreTexture(): THREE.CanvasTexture {
-  const c = document.createElement("canvas");
-  c.width = 64;
-  c.height = 64;
-  const g = c.getContext("2d")!;
-  g.fillStyle = "#ffffff";
-  g.fillRect(0, 0, 64, 64);
-  g.fillStyle = "#b9b9b4";
-  for (let y = 10; y < 60; y += 5) g.fillRect(6, y, 52, 2);
-  const texture = new THREE.CanvasTexture(c);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
-
 /** Hand-placed things from the skeleton, each drawn according to its kind. */
 function addProps(scene: THREE.Scene, poolRings: Vec2[][], props: Skeleton["props"]): void {
   const white = plasterMaterial(WALL);
@@ -1678,11 +1663,8 @@ function addProps(scene: THREE.Scene, poolRings: Vec2[][], props: Skeleton["prop
         break;
       }
       case "pump_box": {
-        // White plant-room box with louvred sides and a plain lid, as by the pools.
-        const sides = new THREE.MeshStandardMaterial({ color: WALL, map: louvreTexture(), roughness: 0.7 });
-        const box = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.5, 0.9), [sides, sides, white, white, sides, sides]);
-        box.rotation.y = ((p.turn ?? 0) * Math.PI) / 180;
-        add(box, p.x, 0.32, p.z);
+        // White plant-room enclosure with overhanging lid and front-only louvres (public/models/pool/pump-box.glb).
+        (fittings["pump-box"] ??= []).push({ x: p.x, y: groundY(p.x, p.z), z: p.z, turn: ((p.turn ?? 0) * Math.PI) / 180 });
         break;
       }
       case "life_ring": {
@@ -1727,7 +1709,7 @@ function addProps(scene: THREE.Scene, poolRings: Vec2[][], props: Skeleton["prop
         // Shown on the master map; not yet built in 3D.
         break;
       default:
-        if (p.kind in SPRITE_SIZE) (sprites[p.kind as SpriteKind] ??= []).push({ x: p.x, z: p.z, ...(p.turn !== undefined ? { yaw: p.turn * Math.PI / 180 } : {}), ...(p.canopyOverhangs ? { clearance: TRUNK_CLEARANCE } : {}) });
+        if (p.kind in SPRITE_SIZE) (sprites[p.kind as SpriteKind] ??= []).push({ x: p.x, z: p.z, ...(p.onTerrace ? { y: raisedTerraceGroundOffset(p.x, p.z) } : {}), ...(p.turn !== undefined ? { yaw: p.turn * Math.PI / 180 } : {}), ...(p.canopyOverhangs ? { clearance: TRUNK_CLEARANCE } : {}) });
     }
   }
   for (const [kind, places] of Object.entries(fittings)) addPoolFittings(scene, kind as PoolFitting, places, steel);

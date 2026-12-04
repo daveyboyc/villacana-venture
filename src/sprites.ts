@@ -17,6 +17,7 @@ export type SpriteKind =
   | "tree"
   | "feathery_tree"
   | "pollarded_tree"
+  | "gnarled_pollard"
   | "magnolia"
   | "pine"
   | "umbrella_pine"
@@ -40,6 +41,7 @@ export const SPRITE_SIZE: Record<SpriteKind, { w: number; h: number; shadow: boo
   tree: { w: 5.2, h: 6.2, shadow: true },
   feathery_tree: { w: 5.6, h: 5.4, shadow: true },
   pollarded_tree: { w: 2.6, h: 4.2, shadow: true },
+  gnarled_pollard: { w: 1.8, h: 3.5, shadow: true },
   magnolia: { w: 2.4, h: 3.2, shadow: true },
   pine: { w: 6, h: 16, shadow: false },
   umbrella_pine: { w: 10, h: 12, shadow: true },
@@ -121,12 +123,12 @@ export function addSprites(scene: THREE.Scene, kind: SpriteKind, places: SpriteP
  */
 const MODELS: Partial<Record<SpriteKind, string>> = {
   bird_of_paradise: "plants/strelitzia", palm: "plants/palm", banana: "plants/banana", fan_palm: "plants/fan-palm-clump", cycad: "plants/cycad", yucca: "plants/yucca", hedge: "plants/hedge", hibiscus_hedge: "plants/hibiscus-hedge",
-  tree: "trees/broadleaf", feathery_tree: "trees/spreading-tree", pollarded_tree: "trees/pollarded-tree",
+  tree: "trees/broadleaf", feathery_tree: "trees/spreading-tree", pollarded_tree: "trees/pollarded-tree", gnarled_pollard: "trees/gnarled-pollard",
   umbrella_pine: "trees/umbrella-pine", norfolk_pine: "trees/norfolk-pine", eucalyptus: "trees/eucalyptus",
 };
 /** Single photographed plants whose 3D model also loads on small screens, where the others keep their cards:
  * the banana's card is only a borrowed Strelitzia picture, without the photographed bunch. */
-const ALWAYS_MODEL = new Set<SpriteKind>(["banana"]);
+const ALWAYS_MODEL = new Set<SpriteKind>(["banana", "gnarled_pollard"]);
 /** Lighter versions for trees far beyond the resort: a few lumpy clumps, no leaf cards. */
 const FAR_MODELS: Partial<Record<SpriteKind, string>> = {
   palm: "trees/palm-far", tree: "trees/broadleaf-far", umbrella_pine: "trees/umbrella-pine-far",
@@ -288,6 +290,12 @@ const PAINTERS: Record<SpriteKind, (b: Brush) => void> = {
     b.stem(0.48, 0.55, 0.3, 0.74, 0.08, "#5a4636");
     b.stem(0.48, 0.55, 0.68, 0.76, 0.08, "#5a4636");
     for (const [x, y] of [[0.28, 0.8], [0.5, 0.72], [0.7, 0.82]]) b.foliage(x, y, 0.16, 0.1, "#3c6b3a", "#5c8f47", "#86b35a", 26);
+  },
+  gnarled_pollard(b) {
+    b.stem(0.5, 0, 0.52, 0.52, 0.14, "#54463a");
+    b.stem(0.52, 0.48, 0.24, 0.86, 0.09, "#54463a");
+    b.stem(0.52, 0.48, 0.78, 0.92, 0.09, "#54463a");
+    for (const [x, y] of [[0.24, 0.88], [0.78, 0.94]]) b.foliage(x, y, 0.08, 0.05, "#4a6136", "#5c7344", "#7a9458", 8);
   },
   magnolia(b) {
     // Dense glossy shrub with rusty leaf backs, as in the Elena beds (IMG_2364, IMG_2365).

@@ -34,30 +34,42 @@
   {
     "id": "o5",
     "kind": "life_ring",
-    "x": -180.2,
-    "z": 16.4,
-    "evidence": "photo:IMG_2204.jpg"
+    "x": -181.36,
+    "z": 16.0,
+    "evidence": "photo:IMG_2204.jpg, IMG_2205.jpg (solved station camera)",
+    "note": "Refitted 2026-12-03 through solved IMG_2204 and IMG_2205 cameras onto the north deck edge left of the steps."
   },
   {
     "id": "o6",
     "kind": "life_ring",
-    "x": -170.66,
-    "z": 21.69,
-    "evidence": "photo:reference/03-07 (north pool, sent in chat)"
+    "x": -170.94,
+    "z": 16.86,
+    "evidence": "photo:IMG_2204.jpg, IMG_2205.jpg (solved station camera)",
+    "note": "Moved 2026-12-03: casts through solved IMG_2204 and IMG_2205 cameras (0.37 m agreement) to the north-east deck edge north of the pump box; it previously stood ~4.8 m too far south."
+  },
+  {
+    "id": "np-life-ring-west",
+    "kind": "life_ring",
+    "x": -178.35,
+    "z": 24.68,
+    "evidence": "photo:IMG_2204.jpg, IMG_2206.jpg (solved station camera)",
+    "note": "Added 2026-12-03: third life ring on the south-west pool deck beside the Strelitzia clump (0.56 m agreement between IMG_2204 and IMG_2206)."
   },
   {
     "id": "o7",
     "kind": "bird_of_paradise",
-    "x": -185.26,
-    "z": 22.49,
-    "evidence": "photo:reference/03-07 (north pool, sent in chat)"
+    "x": -178.87,
+    "z": 26.5,
+    "evidence": "photo:IMG_2204.jpg, IMG_2206.jpg (solved station camera)",
+    "note": "Moved 2026-12-03: tall left Strelitzia stem casts through solved IMG_2204 and IMG_2206 cameras (0.57 m agreement) to the lawn right against the south-west deck coping; it previously stood ~7.5 m too far north-west."
   },
   {
     "id": "o8",
     "kind": "bird_of_paradise",
-    "x": -184.76,
-    "z": 23.89,
-    "evidence": "photo:reference/03-07 (north pool, sent in chat)"
+    "x": -178.15,
+    "z": 26.19,
+    "evidence": "photo:IMG_2204.jpg, IMG_2206.jpg (solved station camera)",
+    "note": "Moved 2026-12-03: right Strelitzia clump casts through solved IMG_2204 and IMG_2206 cameras (0.49 m agreement) right beside o7 against the south-west deck coping."
   },
   {
     "id": "o9",
@@ -78,12 +90,23 @@
   },
   {
     "id": "o12",
-    "kind": "pollarded_tree",
+    "kind": "gnarled_pollard",
     "x": -175.35,
     "z": 7.0,
+    "turn": 25,
     "evidence": "photo:IMG_2205.jpg, IMG_2204.jpg (solved station camera)",
     "onTerrace": true,
-    "note": "Moved 2026-11-15: both station cameras put the trunk at x -175.35 (IMG_2205 x 507, IMG_2204 x 1185), standing in the north patio in front of the grey awning; depth from the wall follows the photo (the single station fixes depth near the house fronts only to 1-2 m). It stood 2.3 m west."
+    "note": "Moved 2026-11-15: both station cameras put the trunk at x -175.35 (IMG_2205 x 507, IMG_2204 x 1185), standing in the north patio in front of the grey awning; depth from the wall follows the photo (the single station fixes depth near the house fronts only to 1-2 m). Switched 2026-12-03 to gnarled_pollard (public/models/trees/gnarled-pollard.glb) to match the bare forked pollarded trunk photographed in IMG_2204 and IMG_2205."
+  },
+  {
+    "id": "np-nw-terrace-tree",
+    "kind": "feathery_tree",
+    "x": -193.2,
+    "z": 20.6,
+    "evidence": "photo:IMG_2204.jpg, IMG_2206.jpg (solved station camera)",
+    "onTerrace": true,
+    "canopyOverhangs": true,
+    "note": "Added 2026-12-03: large spreading feathery tree overhanging the north-west raised terrace dining table (IMG_2204 far left, IMG_2206 centre); trunk base cast onto the 1.93 m terrace floor."
   },
   {
     "id": "o13",
@@ -300,22 +323,6 @@
     "z": 42.8,
     "evidence": "photo:IMG_2200.jpg",
     "note": "Second mature magnolia in the same bed, roughly 6 m SSE of the first, same distance from the lane; position along the bed is +/- 3 m."
-  },
-  {
-    "id": "calle-elena-9",
-    "kind": "bird_of_paradise",
-    "x": -177.8,
-    "z": 26.6,
-    "evidence": "photo:IMG_2204.jpg",
-    "note": "Giant strelitzia clump (two stems, the western one taller) on the lawn just outside the glass pool fence, south of the pool beside the deck spur that carries ladder o2."
-  },
-  {
-    "id": "calle-elena-10",
-    "kind": "life_ring",
-    "x": -177.6,
-    "z": 25.5,
-    "evidence": "photo:IMG_2204.jpg",
-    "note": "Third life ring, on the south pool fence at the base of the deck spur, immediately pool-side of the strelitzia (also in IMG_2206, IMG_2208)."
   },
   {
     "id": "calle-elena-12",
