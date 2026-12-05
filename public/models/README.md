@@ -24,6 +24,26 @@ The map kind is the `kind` used in `data/objects.json` and `data/kinds.json`. `s
 | `banana-bunch.glb` | (none yet) | The photographed banana bunch on its own: stalk, two clusters of hands, rachis, bud and lifted bract. Origin at the top of the stalk. | `scripts/build_banana.py` | IMG_3092 |
 | `fan-palm-clump.glb` | `fan_palm` | Mediterranean fan palm (Chamaerops humilis), multi-trunked clump | `scripts/build_garden_plants.py` | IMG_3087, IMG_3088 |
 | `cycad.glb` | `cycad` | Sago cycad (Cycas revoluta) | `scripts/build_garden_plants.py` | IMG_3086 |
+| `bougainvillea.glb`, `bougainvillea-arch.glb` | `bougainvillea` | Climbing bougainvillea shrub and sweeping arch garland (magenta bracts sampled from photos; mobile uses `villacana-vegetation.png` card) | `scripts/build_resort_assets.py` | IMG_2462, IMG_2640, IMG_2196, IMG_2205 |
+
+## Props, furniture & lamps (`props/`)
+
+Built deterministically by `scripts/build_resort_assets.py` (pure Python glTF 2.0 `.glb` exporter, no external dependencies; CC0-1.0 project originals). Small screens keep lightweight stand-in primitives.
+
+| Model | Map kind / hook | What it is | Built by | Photos |
+| --- | --- | --- | --- | --- |
+| `parasol.glb`, `parasol-thatch.glb`, `parasol-furled.glb` | `parasol` (`src/slice.ts`) | Ribbed octagonal market parasol with stone base, beach thatched palm parasol with topknot, and wrapped folded patio parasol | `scripts/build_resort_assets.py` | IMG_2205, IMG_2206, IMG_2207, IMG_2608, IMG_2225, IMG_2617 |
+| `sun-lounger.glb`, `sun-lounger-timber.glb` | `blue_sun_lounger`, `sun_lounger` (`src/slice.ts`) | White resin contoured sling lounger (cobalt blue or taupe mesh) and dark-timber beach sunbed with sand cushion | `scripts/build_resort_assets.py` | IMG_2614, IMG_2617, IMG_2205, IMG_2225 |
+| `terracotta-pot.glb`, `terracotta-pot-banded.glb`, `terracotta-pot-empty.glb` | `plant_pot` (`src/slice.ts`) | Rolled-rim terracotta pot with saucer and Schefflera, relief-banded planter with Strelitzia, and soil-only pot | `scripts/build_resort_assets.py` | IMG_2507, IMG_2667, IMG_2614, IMG_2608 |
+| `paseo-solar-lamp.glb`, `dali-cctv-lamp.glb` | `paseo-details.ts` (`lamp`) | Tapered white paseo mast with bolted gusset base & cantilevered solar LED head; Dalí dark-green twin-CCTV pole | `scripts/build_resort_assets.py` | IMG_2480, IMG_2604, IMG_2628, IMG_2554 |
+
+## Vehicles (`cars/`)
+
+Built deterministically by `scripts/build_resort_assets.py` (`+x` forward, standing on `y = 0`, `car-paint` material dynamically tinted per bay in `src/car-park-cars.ts`; small screens keep the extruded procedural car fallback).
+
+| Model | Hook | What it is | Built by | Photos |
+| --- | --- | --- | --- | --- |
+| `compact-hatchback.glb`, `sedan.glb`, `compact-suv.glb` | `carParkCar` (`src/car-park-cars.ts`) | Sculpted low-poly European hatchback, saloon and compact SUV with flared arches, 5-spoke alloys, recessed glass, lights and Spanish plates | `scripts/build_resort_assets.py` | IMG_2524, IMG_2525, IMG_2526, IMG_2554, IMG_3082, IMG_3086 |
 
 ## Trees (`trees/`)
 

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { instantiateGlb, loadCatalogGlb } from "./assets/catalog";
 import data from "../data/paseo_details.json";
 import wallData from "../data/paseo_wall.json";
 import { paseoWallFace } from "./paseo-wall";
@@ -58,6 +59,18 @@ export function addPaseoDetails(scene: THREE.Scene, seaside: Seaside, inlandY: (
       const headX = p.x - p.tz * .125, headZ = p.z + p.tx * .125;
       feature.add(box(.32, .03, .65, solar, f.id + "-head", headX, y + f.height + .02, headZ, angle));
       feature.add(box(.2, .05, .5, lampDark, f.id + "-led", headX, y + f.height - .03, headZ, angle));
+      if (!matchMedia("(max-width:700px), (max-height:500px)").matches) {
+        void loadCatalogGlb("/models/props/paseo-solar-lamp.glb").then((model) => {
+          if (!model || !feature.parent) return;
+          const lamp = instantiateGlb(model);
+          lamp.name = f.id + "-model";
+          lamp.position.set(p.x, y, p.z);
+          lamp.rotation.y = angle;
+          lamp.scale.set(1, f.height / 4.0, 1);
+          feature.clear();
+          feature.add(lamp);
+        });
+      }
     } else {
       // A flush horizontal surface is not an obstructing prop: it intentionally lies
       // within the photographed walk. No vertical volume, sprite or solid is added.

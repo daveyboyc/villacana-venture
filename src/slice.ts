@@ -72,6 +72,7 @@ import { addSprites, SPRITE_SIZE, type SpriteKind, type SpritePlacement } from "
 import type { BoundaryReference, InputState, Skeleton, SkeletonBuilding, Vec2 } from "./types";
 import { addPools, nearestWall, POOL_STAND, poolSteps } from "./water";
 import { addPoolFittings, type FittingPlace, type PoolFitting } from "./pool-kit";
+import { addReusableProps, type PropPlace } from "./assets/props-kit";
 import { addClubhouseFront, addMainPoolTerraces, addRoofFins, addSeafront } from "./main-pool";
 import { addSeafrontOutlines } from "./seafront";
 import { addSeaside, makeSeaside, type Seaside } from "./seaside";
@@ -1636,6 +1637,10 @@ function addProps(scene: THREE.Scene, poolRings: Vec2[][], props: Skeleton["prop
   const blueLounger = new THREE.MeshStandardMaterial({ color: "#4096d2", roughness: 0.8 });
   const sprites: Partial<Record<SpriteKind, SpritePlacement[]>> = {};
   const fittings: Partial<Record<PoolFitting, FittingPlace[]>> = {};
+  const parasols: PropPlace[] = [];
+  const sunLoungers: PropPlace[] = [];
+  const blueLoungers: PropPlace[] = [];
+  const plantPots: PropPlace[] = [];
   const add = (mesh: THREE.Mesh, x: number, y: number, z: number) => {
     mesh.position.set(x, y+groundY(x,z), z);
     mesh.castShadow = true;
@@ -1674,16 +1679,15 @@ function addProps(scene: THREE.Scene, poolRings: Vec2[][], props: Skeleton["prop
         break;
       }
       case "parasol": {
-        add(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.3, 8), steel), p.x, 1.15, p.z);
-        add(new THREE.Mesh(new THREE.ConeGeometry(1.5, 0.5, 8), canvas), p.x, 2.45, p.z);
+        parasols.push({ x: p.x, y: groundY(p.x, p.z), z: p.z, turn: ((p.turn ?? 0) * Math.PI) / 180 });
         break;
       }
-      case "blue_sun_lounger":
+      case "blue_sun_lounger": {
+        blueLoungers.push({ x: p.x, y: groundY(p.x, p.z), z: p.z, turn: ((p.turn ?? 0) * Math.PI) / 180 });
+        break;
+      }
       case "sun_lounger": {
-        const fabric = p.kind === "blue_sun_lounger" ? blueLounger : mesh;
-        add(new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.06, 1.3), fabric), p.x, 0.32, p.z);
-        const back = add(new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.06, 0.75), fabric), p.x, 0.58, p.z - 0.9);
-        back.rotation.x = 0.85;
+        sunLoungers.push({ x: p.x, y: groundY(p.x, p.z), z: p.z, turn: ((p.turn ?? 0) * Math.PI) / 180 });
         break;
       }
       case "bench": {
@@ -1696,8 +1700,10 @@ function addProps(scene: THREE.Scene, poolRings: Vec2[][], props: Skeleton["prop
         break;
       }
       case "plant_pot": {
-        add(new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.22, 0.5, 12), new THREE.MeshStandardMaterial({ color: "#c27a5a", roughness: 0.9 })), p.x, 0.25, p.z);
-        (sprites.oleander ??= []).push({ x: p.x, y: 0.45, z: p.z, scale: 0.6 });
+        plantPots.push({ x: p.x, y: groundY(p.x, p.z), z: p.z, turn: ((p.turn ?? 0) * Math.PI) / 180 });
+        if (matchMedia("(max-width:700px), (max-height:500px)").matches) {
+          (sprites.oleander ??= []).push({ x: p.x, y: 0.45, z: p.z, scale: 0.6 });
+        }
         break;
       }
       case "monkey_puzzle":
@@ -1713,6 +1719,10 @@ function addProps(scene: THREE.Scene, poolRings: Vec2[][], props: Skeleton["prop
     }
   }
   for (const [kind, places] of Object.entries(fittings)) addPoolFittings(scene, kind as PoolFitting, places, steel);
+  addReusableProps(scene, "parasol", "/models/props/parasol.glb", parasols, canvas, "prop:parasol");
+  addReusableProps(scene, "sun_lounger", "/models/props/sun-lounger.glb", sunLoungers, mesh, "prop:sun_lounger", { sling: "#767068" });
+  addReusableProps(scene, "sun_lounger", "/models/props/sun-lounger.glb", blueLoungers, blueLounger, "prop:blue_sun_lounger", { sling: "#2d5694" });
+  addReusableProps(scene, "plant_pot", "/models/props/terracotta-pot.glb", plantPots, new THREE.MeshStandardMaterial({ color: "#a65c3e", roughness: 0.9 }), "prop:plant_pot");
   for (const [kind, places] of Object.entries(sprites)) addSprites(scene, kind as SpriteKind, places.map(p=>({...p,y:(p.y??0)+groundY(p.x,p.z)+daliStripPropLift(p.x,p.z)})));
 }
 

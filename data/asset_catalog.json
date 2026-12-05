@@ -1,0 +1,658 @@
+{
+  "about": "Villacana reusable 3D asset catalogue (docs/REUSABLE_ASSETS_PRD.md). Metres, Y-up, +x east / +z south unless noted. Every photo citation refers to a public image in public/photos-ref/.",
+  "version": 1,
+  "assets": [
+    {
+      "id": "bougainvillea",
+      "revision": 1,
+      "name": "Bougainvillea climber",
+      "category": "plants",
+      "batch": "2026-12",
+      "description": "Gnarled woody climbing stems with mid-green ovate foliage and dense sprays of magenta-rose papery bracts sampled from Elena and north-pool courtyard photos.",
+      "modelPath": "/models/plants/bougainvillea.glb",
+      "mapKind": "bougainvillea",
+      "dimensions": { "width": 2.4, "depth": 1.2, "height": 2.6 },
+      "origin": "base-centre, y=0, +z outward from wall",
+      "mobileFallback": "Crossed photo-referenced atlas card (villacana-vegetation.png)",
+      "evidence": ["IMG_2462.jpg", "IMG_2640.jpg", "IMG_2196.jpg", "IMG_2205.jpg", "IMG_2206.jpg"],
+      "source": {
+        "kind": "procedural-python",
+        "script": "scripts/build_resort_assets.py",
+        "licence": "CC0-1.0 (project original)",
+        "author": "Villacana project"
+      },
+      "variants": [
+        {
+          "id": "wall-climber",
+          "label": "Wall climber (magenta)",
+          "modelPath": "/models/plants/bougainvillea.glb",
+          "note": "Default 2.6m spreading climber used by MODELS.bougainvillea (IMG_2462, IMG_2196)."
+        },
+        {
+          "id": "crimson-bract",
+          "label": "Deep crimson-magenta",
+          "modelPath": "/models/plants/bougainvillea.glb",
+          "materialOverrides": {
+            "boug-bract-deep": "#851346",
+            "boug-bract-mid": "#ab1f5f",
+            "boug-bract-sun": "#c93877"
+          },
+          "note": "Richer crimson-magenta bract tone seen in shaded courtyard corners (IMG_2196)."
+        },
+        {
+          "id": "arch-garland",
+          "label": "Arch garland (sweeping)",
+          "modelPath": "/models/plants/bougainvillea-arch.glb",
+          "dimensions": { "width": 2.8, "depth": 0.9, "height": 2.0 },
+          "note": "Wide lateral sweep trained over courtyard archways (IMG_2640)."
+        }
+      ]
+    },
+    {
+      "id": "parasol",
+      "revision": 1,
+      "name": "Pool, café & beach parasol",
+      "category": "furniture",
+      "batch": "2026-12",
+      "description": "Ribbed octagonal market parasol on weighted stone base with underside struts and top wind vent, plus furled patio sleeve and thatched beach variants.",
+      "modelPath": "/models/props/parasol.glb",
+      "mapKind": "parasol",
+      "dimensions": { "width": 2.96, "depth": 2.96, "height": 2.70 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Lightweight pole and 8-sided cone stand-in",
+      "evidence": ["IMG_2205.jpg", "IMG_2206.jpg", "IMG_2608.jpg", "IMG_2207.jpg", "IMG_2225.jpg", "IMG_2617.jpg"],
+      "source": {
+        "kind": "procedural-python",
+        "script": "scripts/build_resort_assets.py",
+        "licence": "CC0-1.0 (project original)",
+        "author": "Villacana project"
+      },
+      "variants": [
+        {
+          "id": "pool-cream",
+          "label": "Pool / café cream",
+          "modelPath": "/models/props/parasol.glb",
+          "materialOverrides": { "canopy": "#efe6d2", "canopy-trim": "#d9ceb6" },
+          "note": "Warm cream canvas canopy standard across pool lawns and café terraces (IMG_2608)."
+        },
+        {
+          "id": "patio-dove-grey",
+          "label": "Patio dove grey",
+          "modelPath": "/models/props/parasol.glb",
+          "materialOverrides": { "canopy": "#b6bcc2", "canopy-trim": "#9da3a9" },
+          "note": "Grey-white north-pool patio parasol (IMG_2205, IMG_2206)."
+        },
+        {
+          "id": "patio-lilac",
+          "label": "West patio lilac-grey",
+          "modelPath": "/models/props/parasol.glb",
+          "materialOverrides": { "canopy": "#b4b0c6", "canopy-trim": "#9792ad" },
+          "note": "Muted lilac-grey patio canopy (IMG_2206)."
+        },
+        {
+          "id": "furled",
+          "label": "Furled (wrapped sleeve)",
+          "modelPath": "/models/props/parasol-furled.glb",
+          "dimensions": { "width": 0.50, "depth": 0.50, "height": 2.32 },
+          "note": "Folded cream canvas cover tied on a square stone base (IMG_2205, IMG_2207, IMG_2608)."
+        },
+        {
+          "id": "beach-thatch",
+          "label": "Beach thatched palm",
+          "modelPath": "/models/props/parasol-thatch.glb",
+          "dimensions": { "width": 3.04, "depth": 3.04, "height": 2.86 },
+          "note": "Weathered palm-thatch conical beach parasol with upright topknot (IMG_2225, IMG_2617, IMG_2606)."
+        }
+      ]
+    },
+    {
+      "id": "sun-lounger",
+      "revision": 1,
+      "name": "Sun lounger",
+      "category": "furniture",
+      "batch": "2026-12",
+      "description": "Contoured white resin pool lounger with sled legs, curved armrests, reclined backrest and woven sling, plus dark-timber beach bed with sand cushion.",
+      "modelPath": "/models/props/sun-lounger.glb",
+      "mapKind": "blue_sun_lounger",
+      "dimensions": { "width": 0.72, "depth": 1.92, "height": 0.85 },
+      "origin": "base-centre, y=0, -z head / +z foot",
+      "mobileFallback": "3-box simplified lounger stand-in",
+      "evidence": ["IMG_2614.jpg", "IMG_2617.jpg", "IMG_2205.jpg", "IMG_2225.jpg"],
+      "source": {
+        "kind": "procedural-python",
+        "script": "scripts/build_resort_assets.py",
+        "licence": "CC0-1.0 (project original)",
+        "author": "Villacana project"
+      },
+      "variants": [
+        {
+          "id": "cobalt-blue",
+          "label": "Pool cobalt blue",
+          "modelPath": "/models/props/sun-lounger.glb",
+          "materialOverrides": { "sling": "#2d5694" },
+          "note": "White frame with cobalt-blue woven sling (IMG_2614, IMG_2617; map kind blue_sun_lounger)."
+        },
+        {
+          "id": "taupe-mesh",
+          "label": "Patio stone-taupe",
+          "modelPath": "/models/props/sun-lounger.glb",
+          "materialOverrides": { "sling": "#767068" },
+          "note": "White frame with muted taupe mesh sling (IMG_2205; map kind sun_lounger)."
+        },
+        {
+          "id": "beach-timber",
+          "label": "Beach timber & sand pad",
+          "modelPath": "/models/props/sun-lounger-timber.glb",
+          "dimensions": { "width": 0.76, "depth": 1.96, "height": 0.52 },
+          "note": "Dark stained timber sunbed with two-piece cream/sand cushion (IMG_2225)."
+        }
+      ]
+    },
+    {
+      "id": "terracotta-pot",
+      "revision": 1,
+      "name": "Terracotta plant pot",
+      "category": "props",
+      "batch": "2026-12",
+      "description": "Rolled-rim flared terracotta pot with matching saucer, potting soil and Schefflera or Strelitzia planting, sampled from Elena passage and Barraka aisle photos.",
+      "modelPath": "/models/props/terracotta-pot.glb",
+      "mapKind": "plant_pot",
+      "dimensions": { "width": 0.65, "depth": 0.65, "height": 1.12 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Tapered terracotta cylinder + oleander card stand-in",
+      "evidence": ["IMG_2507.jpg", "IMG_2667.jpg", "IMG_2614.jpg", "IMG_2608.jpg"],
+      "source": {
+        "kind": "procedural-python",
+        "script": "scripts/build_resort_assets.py",
+        "licence": "CC0-1.0 (project original)",
+        "author": "Villacana project"
+      },
+      "variants": [
+        {
+          "id": "classic-schefflera",
+          "label": "Classic pot + Schefflera",
+          "modelPath": "/models/props/terracotta-pot.glb",
+          "note": "Smooth flared pot with saucer and glossy palmate Schefflera (IMG_2507, IMG_2667)."
+        },
+        {
+          "id": "banded-strelitzia",
+          "label": "Banded planter + Strelitzia",
+          "modelPath": "/models/props/terracotta-pot-banded.glb",
+          "dimensions": { "width": 0.76, "depth": 0.76, "height": 1.32 },
+          "note": "Large relief-banded planter with Strelitzia fan (IMG_2614, IMG_2608)."
+        },
+        {
+          "id": "empty-pot",
+          "label": "Pot & saucer (soil only)",
+          "modelPath": "/models/props/terracotta-pot-empty.glb",
+          "dimensions": { "width": 0.64, "depth": 0.64, "height": 0.52 },
+          "note": "Bare terracotta pot with rolled rim and drainage saucer."
+        }
+      ]
+    },
+    {
+      "id": "street-lamp",
+      "revision": 1,
+      "name": "Street & paseo lamp posts",
+      "category": "props",
+      "batch": "2026-12",
+      "description": "Paseo cantilevered white solar LED lamp post, traditional bottle-green resort lane lantern post, and Pintor Dalí twin-CCTV pole.",
+      "modelPath": "/models/props/paseo-solar-lamp.glb",
+      "mapKind": "lamp_post",
+      "dimensions": { "width": 0.31, "depth": 0.76, "height": 4.06 },
+      "origin": "base-centre, y=0, +z head reach",
+      "mobileFallback": "4-primitive pole + head stand-in",
+      "evidence": ["IMG_2480.jpg", "IMG_2604.jpg", "IMG_2628.jpg", "IMG_2234.jpg", "IMG_2503.jpg", "IMG_2554.jpg"],
+      "source": {
+        "kind": "procedural-python",
+        "script": "scripts/build_resort_assets.py",
+        "licence": "CC0-1.0 (project original)",
+        "author": "Villacana project"
+      },
+      "variants": [
+        {
+          "id": "paseo-solar",
+          "label": "Paseo white solar lamp",
+          "modelPath": "/models/props/paseo-solar-lamp.glb",
+          "note": "Tapered white mast, bolted gusset plate, photovoltaic top array & warm LED head (IMG_2480, IMG_2604)."
+        },
+        {
+          "id": "lane-lantern",
+          "label": "Green lane lantern post",
+          "builder": "lantern-post",
+          "dimensions": { "width": 0.44, "depth": 0.44, "height": 3.50 },
+          "note": "Traditional bottle-green steel post with four-pane frosted lantern (IMG_2234, IMG_2503, IMG_2594)."
+        },
+        {
+          "id": "dali-cctv-pole",
+          "label": "Dalí CCTV lamp pole",
+          "modelPath": "/models/props/dali-cctv-lamp.glb",
+          "dimensions": { "width": 0.45, "depth": 0.55, "height": 3.88 },
+          "note": "Bottle-green bolted post with twin white bullet cameras at the Eva/Dalí corner (IMG_2554)."
+        }
+      ]
+    },
+    {
+      "id": "parked-car",
+      "revision": 1,
+      "name": "Parked car (European fleet)",
+      "category": "vehicles",
+      "batch": "2026-12",
+      "description": "Sculpted low-poly European parked cars (+x forward, resting on y=0) with flared wheel arches, 5-spoke alloys, recessed tinted glass, lights and Spanish plates.",
+      "modelPath": "/models/cars/compact-hatchback.glb",
+      "dimensions": { "width": 4.05, "depth": 1.74, "height": 1.46 },
+      "origin": "base-centre, y=0, +x nose",
+      "mobileFallback": "Extruded procedural car geometry (src/car-park-cars.ts)",
+      "evidence": ["IMG_2524.jpg", "IMG_2525.jpg", "IMG_2526.jpg", "IMG_2554.jpg", "IMG_3082.jpg", "IMG_3086.jpg"],
+      "source": {
+        "kind": "procedural-python",
+        "script": "scripts/build_resort_assets.py",
+        "licence": "CC0-1.0 (project original)",
+        "author": "Villacana project"
+      },
+      "variants": [
+        {
+          "id": "hatchback-slate",
+          "label": "Hatchback (slate blue)",
+          "modelPath": "/models/cars/compact-hatchback.glb",
+          "materialOverrides": { "car-paint": "#1e4d92" },
+          "note": "Compact European hatchback in slate blue (IMG_2524)."
+        },
+        {
+          "id": "hatchback-silver",
+          "label": "Hatchback (metallic grey)",
+          "modelPath": "/models/cars/compact-hatchback.glb",
+          "materialOverrides": { "car-paint": "#787c80" },
+          "note": "Compact hatchback in metallic grey (IMG_2554)."
+        },
+        {
+          "id": "hatchback-white",
+          "label": "Hatchback (pearl white)",
+          "modelPath": "/models/cars/compact-hatchback.glb",
+          "materialOverrides": { "car-paint": "#e8eaec" },
+          "note": "Compact white hatchback (IMG_2524, IMG_2526)."
+        },
+        {
+          "id": "sedan-navy",
+          "label": "Sedan (dark navy)",
+          "modelPath": "/models/cars/sedan.glb",
+          "dimensions": { "width": 4.45, "depth": 1.78, "height": 1.44 },
+          "materialOverrides": { "car-paint": "#263a52" },
+          "note": "Four-door saloon in dark navy (IMG_2525, IMG_2526)."
+        },
+        {
+          "id": "sedan-crimson",
+          "label": "Sedan (crimson red)",
+          "modelPath": "/models/cars/sedan.glb",
+          "dimensions": { "width": 4.45, "depth": 1.78, "height": 1.44 },
+          "materialOverrides": { "car-paint": "#b4322e" },
+          "note": "Four-door saloon in crimson red."
+        },
+        {
+          "id": "suv-charcoal",
+          "label": "Compact SUV (charcoal)",
+          "modelPath": "/models/cars/compact-suv.glb",
+          "dimensions": { "width": 4.55, "depth": 1.84, "height": 1.72 },
+          "materialOverrides": { "car-paint": "#2b3036" },
+          "note": "Compact crossover SUV with roof rails (IMG_2526, IMG_2554)."
+        }
+      ]
+    },
+
+    {
+      "id": "strelitzia",
+      "revision": 1,
+      "name": "Giant bird of paradise (Strelitzia nicolai)",
+      "category": "plants",
+      "description": "Clump of grey stems carrying flat fans of wind-torn paddle leaves beside the pools.",
+      "modelPath": "/models/plants/strelitzia.glb",
+      "mapKind": "bird_of_paradise",
+      "dimensions": { "width": 3.4, "depth": 3.4, "height": 4.6 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed vegetation atlas card (villacana-vegetation.png)",
+      "evidence": ["IMG_2204.jpg", "IMG_2206.jpg", "IMG_3083.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_plants.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [{ "id": "default", "label": "Standard clump", "modelPath": "/models/plants/strelitzia.glb" }]
+    },
+    {
+      "id": "palm",
+      "revision": 1,
+      "name": "Canary date palm",
+      "category": "plants",
+      "description": "Diamond-scarred trunk under a dense dome of arching feather fronds.",
+      "modelPath": "/models/plants/palm.glb",
+      "mapKind": "palm",
+      "dimensions": { "width": 5.0, "depth": 5.0, "height": 10.0 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed vegetation atlas card; distant palm-far.glb",
+      "evidence": ["IMG_2204.jpg", "IMG_2764.jpg", "IMG_2765.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_plants.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "default", "label": "Full palm", "modelPath": "/models/plants/palm.glb" },
+        { "id": "far", "label": "Distant (-far)", "modelPath": "/models/trees/palm-far.glb" }
+      ]
+    },
+    {
+      "id": "yucca",
+      "revision": 1,
+      "name": "Many-headed yucca",
+      "category": "plants",
+      "description": "Branching leaning trunks ending in spiky rosettes over skirts of dry leaves.",
+      "modelPath": "/models/plants/yucca.glb",
+      "mapKind": "yucca",
+      "dimensions": { "width": 4.2, "depth": 4.2, "height": 4.8 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed painted card",
+      "evidence": ["IMG_2205.jpg", "IMG_2207.jpg", "IMG_2594.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_plants.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [{ "id": "default", "label": "5-headed clump", "modelPath": "/models/plants/yucca.glb" }]
+    },
+    {
+      "id": "hedge",
+      "revision": 1,
+      "name": "Clipped hedge",
+      "category": "plants",
+      "description": "Boxy rounded clipped hedge piece covered in three-tone leaves, plain or with red hibiscus flowers.",
+      "modelPath": "/models/plants/hedge.glb",
+      "mapKind": "hedge",
+      "dimensions": { "width": 1.85, "depth": 1.85, "height": 1.3 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed vegetation atlas card",
+      "evidence": ["IMG_2204.jpg", "IMG_2205.jpg", "IMG_2206.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_plants.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "plain", "label": "Plain clipped hedge", "modelPath": "/models/plants/hedge.glb" },
+        { "id": "hibiscus", "label": "Hibiscus flowering hedge", "modelPath": "/models/plants/hibiscus-hedge.glb" }
+      ]
+    },
+    {
+      "id": "banana",
+      "revision": 1,
+      "name": "Banana plant (Musa)",
+      "category": "plants",
+      "description": "Fruited banana plant with photo-extracted leaf strips and hanging bunch with purple male bud.",
+      "modelPath": "/models/plants/banana.glb",
+      "mapKind": "banana",
+      "dimensions": { "width": 4.4, "depth": 4.4, "height": 6.0 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Bird-of-paradise card fallback (full 3D loads on phones too)",
+      "evidence": ["IMG_3092.jpg", "IMG_3090.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_banana.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "whole-plant", "label": "Full banana plant", "modelPath": "/models/plants/banana.glb" },
+        { "id": "bunch-only", "label": "Fruit bunch & bud", "modelPath": "/models/plants/banana-bunch.glb", "dimensions": { "width": 0.6, "depth": 0.6, "height": 1.2 } }
+      ]
+    },
+    {
+      "id": "fan-palm",
+      "revision": 1,
+      "name": "Mediterranean fan palm",
+      "category": "plants",
+      "description": "Multi-trunked Chamaerops humilis clump with stiff palmate fans.",
+      "modelPath": "/models/plants/fan-palm-clump.glb",
+      "mapKind": "fan_palm",
+      "dimensions": { "width": 3.0, "depth": 3.0, "height": 4.2 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed palm card",
+      "evidence": ["IMG_3087.jpg", "IMG_3088.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_garden_plants.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [{ "id": "default", "label": "6-trunk clump", "modelPath": "/models/plants/fan-palm-clump.glb" }]
+    },
+    {
+      "id": "cycad",
+      "revision": 1,
+      "name": "Sago cycad",
+      "category": "plants",
+      "description": "Short shaggy trunk under a flat rosette of glossy pinnate fronds.",
+      "modelPath": "/models/plants/cycad.glb",
+      "mapKind": "cycad",
+      "dimensions": { "width": 2.2, "depth": 2.2, "height": 1.6 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed yucca card",
+      "evidence": ["IMG_3086.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_garden_plants.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [{ "id": "default", "label": "Standard rosette", "modelPath": "/models/plants/cycad.glb" }]
+    },
+    {
+      "id": "candelabra-cactus",
+      "revision": 1,
+      "name": "Candelabra Euphorbia",
+      "category": "plants",
+      "description": "Four-winged scalloped succulent stems rising from gnarled pale woody trunks.",
+      "builder": "candelabra-cactus",
+      "mapKind": "cactus",
+      "dimensions": { "width": 3.2, "depth": 3.2, "height": 4.6 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed painted cactus card",
+      "evidence": ["IMG_2183.jpg", "IMG_2233.jpg", "IMG_2442.jpg"],
+      "source": { "kind": "procedural-ts", "script": "src/candelabra-cactus.ts", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "jorge", "label": "Calle Jorge (slender)", "params": { "height": 4.6, "spread": 3.2, "seed": 2183 } },
+        { "id": "cervantes", "label": "Cervantes east (stout)", "params": { "height": 5.2, "spread": 3.8, "seed": 2442, "trunkRadius": 0.30, "stemScale": 1.8 } }
+      ]
+    },
+    {
+      "id": "broadleaf-tree",
+      "revision": 1,
+      "name": "Broadleaf tree",
+      "category": "trees",
+      "description": "Rounded broadleaf tree (including the Dalí loquat) with distant -far lump variant.",
+      "modelPath": "/models/trees/broadleaf.glb",
+      "mapKind": "tree",
+      "dimensions": { "width": 5.2, "depth": 5.2, "height": 6.2 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed painted card; distant -far.glb",
+      "evidence": ["IMG_2204.jpg", "IMG_2205.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_trees.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "near", "label": "Detailed (near)", "modelPath": "/models/trees/broadleaf.glb" },
+        { "id": "far", "label": "Distant (-far)", "modelPath": "/models/trees/broadleaf-far.glb" }
+      ]
+    },
+    {
+      "id": "spreading-tree",
+      "revision": 1,
+      "name": "Spreading tree (Jacaranda)",
+      "category": "trees",
+      "description": "Wide airy feathery canopy tree seen across pool courtyards and Dalí.",
+      "modelPath": "/models/trees/spreading-tree.glb",
+      "mapKind": "feathery_tree",
+      "dimensions": { "width": 5.6, "depth": 5.6, "height": 5.4 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed painted card",
+      "evidence": ["IMG_2205.jpg", "IMG_2206.jpg", "IMG_3082.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_trees.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [{ "id": "default", "label": "Full crown", "modelPath": "/models/trees/spreading-tree.glb" }]
+    },
+    {
+      "id": "pollarded-tree",
+      "revision": 1,
+      "name": "Pollarded tree",
+      "category": "trees",
+      "description": "Pruned courtyard tree with thick limbs cut back to leafy knuckles.",
+      "modelPath": "/models/trees/pollarded-tree.glb",
+      "mapKind": "pollarded_tree",
+      "dimensions": { "width": 2.6, "depth": 2.6, "height": 4.2 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed painted card",
+      "evidence": ["IMG_2204.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_trees.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "leafy", "label": "Leafy pollard", "modelPath": "/models/trees/pollarded-tree.glb" },
+        { "id": "gnarled-bare", "label": "Gnarled bare pollard", "modelPath": "/models/trees/gnarled-pollard.glb", "dimensions": { "width": 1.8, "depth": 1.8, "height": 3.5 } }
+      ]
+    },
+    {
+      "id": "umbrella-pine",
+      "revision": 1,
+      "name": "Stone / umbrella pine",
+      "category": "trees",
+      "description": "Tall Mediterranean stone pine with flat umbrella crown and distant -far variant.",
+      "modelPath": "/models/trees/umbrella-pine.glb",
+      "mapKind": "umbrella_pine",
+      "dimensions": { "width": 10.0, "depth": 10.0, "height": 12.0 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed painted card; distant -far.glb",
+      "evidence": ["IMG_2204.jpg", "IMG_2205.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_trees.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "near", "label": "Detailed (near)", "modelPath": "/models/trees/umbrella-pine.glb" },
+        { "id": "far", "label": "Distant (-far)", "modelPath": "/models/trees/umbrella-pine-far.glb" }
+      ]
+    },
+    {
+      "id": "norfolk-pine",
+      "revision": 1,
+      "name": "Norfolk Island pine",
+      "category": "trees",
+      "description": "Tall landmark tiered conifer visible above the north-pool skyline.",
+      "modelPath": "/models/trees/norfolk-pine.glb",
+      "mapKind": "norfolk_pine",
+      "dimensions": { "width": 7.0, "depth": 7.0, "height": 26.0 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed painted card; distant -far.glb",
+      "evidence": ["IMG_2205.jpg", "IMG_2594.jpg", "IMG_2608.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_trees.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "near", "label": "Detailed (near)", "modelPath": "/models/trees/norfolk-pine.glb" },
+        { "id": "far", "label": "Distant (-far)", "modelPath": "/models/trees/norfolk-pine-far.glb" }
+      ]
+    },
+    {
+      "id": "eucalyptus",
+      "revision": 1,
+      "name": "Eucalyptus tree",
+      "category": "trees",
+      "description": "Tall pale-barked eucalyptus screen along the western resort boundary.",
+      "modelPath": "/models/trees/eucalyptus.glb",
+      "mapKind": "eucalyptus",
+      "dimensions": { "width": 9.0, "depth": 9.0, "height": 20.0 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed painted card; distant -far.glb",
+      "evidence": ["IMG_2206.jpg", "IMG_2524.jpg", "IMG_2526.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_trees.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "near", "label": "Detailed (near)", "modelPath": "/models/trees/eucalyptus.glb" },
+        { "id": "far", "label": "Distant (-far)", "modelPath": "/models/trees/eucalyptus-far.glb" }
+      ]
+    },
+    {
+      "id": "shutter-door",
+      "revision": 1,
+      "name": "Louvred shutter door",
+      "category": "facade",
+      "description": "Arched brown louvred doors inside a white moulded plaster surround.",
+      "modelPath": "/models/shutter-door.glb",
+      "dimensions": { "width": 1.2, "depth": 0.2, "height": 2.3 },
+      "origin": "bottom-centre on wall face",
+      "mobileFallback": "Flat shutter quad beyond 120m or on untraced mobile walls",
+      "evidence": ["IMG_2204.jpg", "IMG_2205.jpg", "IMG_2206.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_kit.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [{ "id": "default", "label": "Standard arched door", "modelPath": "/models/shutter-door.glb" }]
+    },
+    {
+      "id": "shutter-window",
+      "revision": 1,
+      "name": "Shuttered & arched windows",
+      "category": "facade",
+      "description": "Rectangular shuttered window and narrow arched casement window with white surrounds.",
+      "modelPath": "/models/shutter-window.glb",
+      "dimensions": { "width": 1.4, "depth": 0.2, "height": 1.1 },
+      "origin": "bottom-centre on wall face",
+      "mobileFallback": "Flat shutter quad beyond 120m or on untraced mobile walls",
+      "evidence": ["IMG_2204.jpg", "IMG_2205.jpg", "IMG_2206.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_kit.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "rectangular", "label": "Rectangular shutter window", "modelPath": "/models/shutter-window.glb" },
+        { "id": "arched", "label": "Narrow arched window", "modelPath": "/models/arched-window.glb", "dimensions": { "width": 0.7, "depth": 0.2, "height": 1.3 } }
+      ]
+    },
+    {
+      "id": "balcony",
+      "revision": 1,
+      "name": "Facade balconies",
+      "category": "facade",
+      "description": "White slab & black iron ring-balustrade balcony, and timber balcony with barrel-tile lean-to.",
+      "modelPath": "/models/iron-balcony.glb",
+      "dimensions": { "width": 1.8, "depth": 0.8, "height": 1.2 },
+      "origin": "floor-level on wall face",
+      "mobileFallback": "Dropped beyond 120m or on untraced mobile walls",
+      "evidence": ["IMG_2204.jpg", "IMG_2205.jpg", "IMG_2206.jpg", "IMG_2196.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_kit.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "iron", "label": "Iron ring balcony", "modelPath": "/models/iron-balcony.glb" },
+        { "id": "wood", "label": "Timber & barrel-tile balcony", "modelPath": "/models/wood-balcony.glb", "dimensions": { "width": 3.0, "depth": 1.1, "height": 2.6 } }
+      ]
+    },
+    {
+      "id": "pool-ladder",
+      "revision": 1,
+      "name": "Stainless pool ladder & step rail",
+      "category": "props",
+      "description": "Brushed stainless steel goose-neck pool ladder with three treads, plus sloping pool step handrail.",
+      "modelPath": "/models/pool/ladder.glb",
+      "mapKind": "pool_ladder",
+      "dimensions": { "width": 0.55, "depth": 0.72, "height": 1.85 },
+      "origin": "deck-level at pool wall edge, +z into pool",
+      "mobileFallback": "Simple tubular rail stand-in",
+      "evidence": ["IMG_2195.jpg", "IMG_2204.jpg", "IMG_2205.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_pool_kit.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "ladder", "label": "Goose-neck ladder", "modelPath": "/models/pool/ladder.glb" },
+        { "id": "step-rail", "label": "Pool step handrail", "modelPath": "/models/pool/step-rail.glb", "dimensions": { "width": 0.10, "depth": 1.5, "height": 1.7 } }
+      ]
+    },
+    {
+      "id": "life-ring",
+      "revision": 1,
+      "name": "Pool life ring on post",
+      "category": "props",
+      "description": "Orange lifebuoy with four white bands and grab line hung on a stainless post.",
+      "modelPath": "/models/pool/life-ring.glb",
+      "mapKind": "life_ring",
+      "dimensions": { "width": 0.76, "depth": 0.25, "height": 1.45 },
+      "origin": "base-centre at deck level, +z towards pool",
+      "mobileFallback": "Simple cylinder + torus stand-in",
+      "evidence": ["IMG_2195.jpg", "IMG_2204.jpg", "IMG_2205.jpg", "IMG_2206.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_pool_kit.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [{ "id": "default", "label": "Standard orange ring", "modelPath": "/models/pool/life-ring.glb" }]
+    },
+    {
+      "id": "pool-shower-pump",
+      "revision": 1,
+      "name": "Pool shower, pump box & roof tanks",
+      "category": "props",
+      "description": "North-pool kit fittings: swan-neck stainless shower post, louvred white pump box, and twin rooftop water tanks.",
+      "modelPath": "/models/pool/shower-post.glb",
+      "mapKind": "pump_box",
+      "dimensions": { "width": 0.20, "depth": 0.45, "height": 2.25 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Simple cylinder/box stand-in",
+      "evidence": ["IMG_2204.jpg", "IMG_2205.jpg", "IMG_2206.jpg"],
+      "source": { "kind": "procedural-python", "script": "scripts/build_north_pool_kit.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "shower-post", "label": "Swan-neck pool shower", "modelPath": "/models/pool/shower-post.glb" },
+        { "id": "pump-box", "label": "Louvred pump box", "modelPath": "/models/pool/pump-box.glb", "dimensions": { "width": 1.2, "depth": 0.88, "height": 0.6 } },
+        { "id": "roof-water-tanks", "label": "Twin rooftop tanks", "modelPath": "/models/pool/roof-water-tanks.glb", "dimensions": { "width": 1.98, "depth": 0.96, "height": 1.29 } }
+      ]
+    },
+    {
+      "id": "lawn-fittings",
+      "revision": 1,
+      "name": "Lawn bollard, bin & service cover",
+      "category": "props",
+      "description": "Main-pool lawn path fittings: bottle-green bollard light, wooden-slat litter bin, and flush grey service cover.",
+      "modelPath": "/models/lawn/bollard.glb",
+      "dimensions": { "width": 0.26, "depth": 0.26, "height": 0.59 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Low-poly kit GLB (<34 kB)",
+      "evidence": ["IMG_2764.jpg", "IMG_2765.jpg", "IMG_2759.jpg", "IMG_2760.jpg", "IMG_2761.jpg", "IMG_2763.jpg"],
+      "source": { "kind": "procedural-blender", "script": "scripts/build_lawn_kit.py", "licence": "CC0-1.0 (project original)", "author": "Villacana project" },
+      "variants": [
+        { "id": "bollard", "label": "Green lawn bollard", "modelPath": "/models/lawn/bollard.glb" },
+        { "id": "bin", "label": "Wooden-slat litter bin", "modelPath": "/models/lawn/bin.glb", "dimensions": { "width": 0.46, "depth": 0.46, "height": 0.76 } },
+        { "id": "cover", "label": "Flush service cover", "modelPath": "/models/lawn/cover.glb", "dimensions": { "width": 0.63, "depth": 0.63, "height": 0.02 } }
+      ]
+    }
+  ]
+}
