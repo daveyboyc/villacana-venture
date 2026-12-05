@@ -16,10 +16,21 @@ Task `dali-house-fronts` · area **Calle Pintor Dalí** · priority P2 · facade
 - `public/photos-ref/IMG_2280.jpg`: Pintor Dalí: flagstone pedestrian entrance (ground — pin ±2.0 m; looks at The flagstone pedestrian entrance, with a black lantern and white curbs)
 - `public/photos-ref/IMG_2281.jpg`: Pintor Dalí seaward end: turning area and fence (ground — pin ±2.0 m)
 - `public/photos-ref/IMG_2291.jpg`: Pintor Dalí: arched entrance and white facade (ground — pin ±5.6 m)
+- `public/photos-ref/IMG_2477.jpg`: House frontage on Dalí with arched entry and bougainvillea (ground — pin ±2.8 m; looks at white house frontage with arched entry on the east side of Dalí)
+- `public/photos-ref/IMG_2478.jpg`: White arched gateway with lanterns into a planted passage (ground — pin ±2.9 m; looks at arched white gateway from Dalí footpath)
+- `public/photos-ref/IMG_2552.jpg`: Curved kerbed footpath meeting the Dali car park aisle (ground — pin ±3.1 m; looks at Eva west end: the tiled path curving onto the Dali footpath between white kerbs, slot drain, lawn and lantern)
+- `public/photos-ref/IMG_2555.jpg`: Dali car park edge with lawn islands and white house with brown gate (ground — pin ±2.6 m)
+- `public/photos-ref/IMG_2556.jpg`: Footpath along the west side of the block, house with grilled windows (ground — pin ±2.5 m)
+- `public/photos-ref/IMG_2558.jpg`: Terracotta footpath with kerbed planters leading to a brown gate (ground — pin ±2.6 m)
+- `public/photos-ref/IMG_2292.jpg`: Pintor Dalí: continuous tiled footpath and lawns (ground — pin ±2.7 m)
+- `public/photos-ref/IMG_2293.jpg`: Pintor Dalí: lane entrance, ramp and drain (ground — pin ±5.0 m)
+- `public/photos-ref/IMG_2700.jpg`: Dali car park aisle with white kerbs and frontage planters (ground — pin ±5.5 m)
+- `public/photos-ref/IMG_2701.jpg`: Small tiled forecourt at the Dali kerb with a lantern (ground — pin ±2.8 m)
+- `public/photos-ref/IMG_2696.jpg`: Crazy-paving path from the Dali parking into a garden lane (ground — pin ±5.6 m; looks at the flagged west entrance of Calle Jorge from the Dalí car park)
 
 ## Build
 
-The aisle curb, plinth, hedge and black lanterns are in. Trace the arches, shuttered windows, balcony grilles, palms and bougainvillea that the house-side photos actually show, and the modern flat lamp at the turning area. Leave a house plain where no photo shows its front.
+The aisle curb, plinth, hedge and black lanterns are in. Trace the arches, shuttered windows, balcony grilles, palms and bougainvillea that the house-side photos actually show, and the modern flat lamp at the turning area. Leave a house plain where no photo shows its front. Include the photographed Dalí architectural and street assets audited 5 Dec 2026: twin moulded passage archways with pyramidal finials, upper tiled loggias, coach lanterns and slot drains (IMG_2477/2478 north arch & IMG_2291/2556 CALLE MARTA 1-19), curved-pediment wooden garden doors, wrought-iron window grilles (rejas) & Juliette balconies, upper dark-timber verandas/balconies, stepped white street-side planter boxes south of Patricia (IMG_2700), flush/angled metal utility hatches, CCTV-equipped corner lantern poles (IMG_2554, IMG_2698), T-capped white parking bay lines, ceramic street plaques, and candelabra cactus at the Patricia corner (IMG_2293).
 
 ## Do not
 

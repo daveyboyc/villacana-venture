@@ -3003,13 +3003,107 @@
    "name": "Calle Pintor Dalí",
    "counts": {
     "ready": 0,
-    "needs-evidence": 0,
+    "needs-evidence": 1,
     "needs-source-access": 0,
     "awaiting-review": 0,
     "accepted": 0
    },
-   "discrepancies": [],
-   "requests": [],
+   "discrepancies": [
+    {
+     "id": "dali-eva-patricia-footpath-inverted",
+     "area": "dali",
+     "kind": "height",
+     "description": "data/door_sills.json (dali-footpath-kerb) currently lifts the Dalí house-side footpath +0.12 m ABOVE the parking asphalt, whereas PNOA-LiDAR (+0.20..+0.34 m) and full-size photos (IMG_2552, IMG_2556, IMG_2558, IMG_2701, IMG_2703, IMG_2704, IMG_2291-2293) prove the parking asphalt sits 0.25-0.35 m HIGHER than the footpath, with a curved ramp down from Calle Eva, a steeply banked grass verge transitioning to a vertical white retaining kerb wall along the parking bays, and a 5-tile terracotta ramp down into Calle Patricia.",
+     "sources": [
+      "IMG_2552.jpg",
+      "IMG_2556.jpg",
+      "IMG_2558.jpg",
+      "IMG_2701.jpg",
+      "IMG_2703.jpg",
+      "IMG_2704.jpg",
+      "IMG_2291.jpg",
+      "IMG_2292.jpg",
+      "IMG_2293.jpg"
+     ],
+     "features": [
+      "door_sills.json:dali-footpath-kerb"
+     ],
+     "task": "ground-plan-dali",
+     "status": "open",
+     "requests": [
+      "dali-eva-patricia-retaining-kerb"
+     ],
+     "state": "needs-evidence",
+     "blockers": [
+      "Low side-on views along the Dalí footpath from the Calle Eva curved ramp past CALLE MARTA 1-19 to the Calle Patricia mouth ramp, showing the retaining kerb height against the raised parking bays and the 5-tile Patricia ramp side profile."
+     ]
+    }
+   ],
+   "requests": [
+    {
+     "id": "dali-eva-patricia-retaining-kerb",
+     "area": "dali",
+     "kind": "photo",
+     "ask": "Low side-on views along the Dalí footpath from the Calle Eva curved ramp past CALLE MARTA 1-19 to the Calle Patricia mouth ramp, showing the retaining kerb height against the raised parking bays and the 5-tile Patricia ramp side profile.",
+     "why": "Verify exact kerb heights and ramp profiles to fix the inverted door_sills.json dali-footpath-kerb and build dali-eva-corner-ramp and dali-patricia-mouth-ramp.",
+     "photoRequest": "dali-eva-patricia-retaining-kerb",
+     "features": [
+      "door_sills.json:dali-footpath-kerb"
+     ],
+     "tasks": [
+      "ground-plan-dali"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2552.jpg",
+      "IMG_2556.jpg",
+      "IMG_2558.jpg",
+      "IMG_2701.jpg",
+      "IMG_2703.jpg",
+      "IMG_2704.jpg"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "photo-dali-north-stretch-walk",
+     "area": "dali",
+     "kind": "photo",
+     "ask": "Walk Pintor Dalí from the northern arched gateway up to the Calle Juan Gris corner (s=0-75 m, currently zero photos). Take photos along both the parking aisle and the house-side footpath, including a side-on view of the ~0.5 m rise between 6265201UF1366N_part3 and 6165501UF1366N_part2 showing whether it is a ramp or steps.",
+     "why": "levels item dali-north-plateau-drop: PNOA-LiDAR shows a 0.55-0.58 m plateau drop across this stretch with zero ground coverage",
+     "photoRequest": "dali-north-stretch-walk",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-dali-north-arch-step-side",
+     "area": "dali",
+     "kind": "photo",
+     "ask": "Side-on low shot at the northern arched gateway on Pintor Dalí showing the single riser down from the parking crossing apron to the house-side footpath, the slot drain, and the sloping white cheek wall.",
+     "why": "levels item dali-north-arch-step: fix exact riser height, tread depth and cheek-wall profile",
+     "photoRequest": "dali-north-arch-step-side",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-dali-west-patios-w1-w3",
+     "area": "dali",
+     "kind": "photo",
+     "ask": "From the Dalí parking bays north of the Calle de Jorge tunnel (s=220-242 m), photograph the front gardens, hedges, doors and patios W1-W3 of 6263501UF1366S_part1, including any entry steps or kerbs up to the patio slabs.",
+     "why": "W1-W3 are currently inferred from Esri/Apple aerials and PNOA-LiDAR shows the house floor +0.25-0.33 m above the sloping parking apron",
+     "photoRequest": "dali-west-patios-w1-w3",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    }
+   ],
    "cameras": [
     {
      "photo": "IMG_2218.jpg",
@@ -3354,13 +3448,6 @@
    ],
    "readyTasks": [
     {
-     "id": "ground-plan-dali",
-     "title": "Calle Pintor Dalí: smooth paths, patios and green spaces with their edges and boundaries",
-     "priority": 2,
-     "dependencies": [],
-     "requests": []
-    },
-    {
      "id": "path-network-inventory-dali",
      "title": "Calle Pintor Dalí: full-source path, tunnel and boundary inventory",
      "priority": 2,
@@ -3377,6 +3464,15 @@
       "dali-street-scene"
      ],
      "requests": []
+    },
+    {
+     "id": "ground-plan-dali",
+     "title": "Calle Pintor Dalí: smooth paths, patios and green spaces with their edges and boundaries",
+     "priority": 2,
+     "dependencies": [],
+     "requests": [
+      "dali-eva-patricia-retaining-kerb"
+     ]
     }
    ]
   },
@@ -7026,7 +7122,7 @@
    "name": "The whole resort",
    "counts": {
     "ready": 24,
-    "needs-evidence": 15,
+    "needs-evidence": 16,
     "needs-source-access": 0,
     "awaiting-review": 4,
     "accepted": 0
@@ -8041,6 +8137,35 @@
       "placement requires two solved photo cameras, or one solved camera plus the aerial",
       "all appearance checklist items must pass in Inspect Details"
      ]
+    },
+    {
+     "id": "dali-eva-patricia-footpath-inverted",
+     "area": "dali",
+     "kind": "height",
+     "description": "data/door_sills.json (dali-footpath-kerb) currently lifts the Dalí house-side footpath +0.12 m ABOVE the parking asphalt, whereas PNOA-LiDAR (+0.20..+0.34 m) and full-size photos (IMG_2552, IMG_2556, IMG_2558, IMG_2701, IMG_2703, IMG_2704, IMG_2291-2293) prove the parking asphalt sits 0.25-0.35 m HIGHER than the footpath, with a curved ramp down from Calle Eva, a steeply banked grass verge transitioning to a vertical white retaining kerb wall along the parking bays, and a 5-tile terracotta ramp down into Calle Patricia.",
+     "sources": [
+      "IMG_2552.jpg",
+      "IMG_2556.jpg",
+      "IMG_2558.jpg",
+      "IMG_2701.jpg",
+      "IMG_2703.jpg",
+      "IMG_2704.jpg",
+      "IMG_2291.jpg",
+      "IMG_2292.jpg",
+      "IMG_2293.jpg"
+     ],
+     "features": [
+      "door_sills.json:dali-footpath-kerb"
+     ],
+     "task": "ground-plan-dali",
+     "status": "open",
+     "requests": [
+      "dali-eva-patricia-retaining-kerb"
+     ],
+     "state": "needs-evidence",
+     "blockers": [
+      "Low side-on views along the Dalí footpath from the Calle Eva curved ramp past CALLE MARTA 1-19 to the Calle Patricia mouth ramp, showing the retaining kerb height against the raised parking bays and the 5-tile Patricia ramp side profile."
+     ]
     }
    ],
    "requests": [
@@ -8284,6 +8409,30 @@
      "sources": [
       "IMG_3105.jpg",
       "IMG_3106.jpg"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "dali-eva-patricia-retaining-kerb",
+     "area": "dali",
+     "kind": "photo",
+     "ask": "Low side-on views along the Dalí footpath from the Calle Eva curved ramp past CALLE MARTA 1-19 to the Calle Patricia mouth ramp, showing the retaining kerb height against the raised parking bays and the 5-tile Patricia ramp side profile.",
+     "why": "Verify exact kerb heights and ramp profiles to fix the inverted door_sills.json dali-footpath-kerb and build dali-eva-corner-ramp and dali-patricia-mouth-ramp.",
+     "photoRequest": "dali-eva-patricia-retaining-kerb",
+     "features": [
+      "door_sills.json:dali-footpath-kerb"
+     ],
+     "tasks": [
+      "ground-plan-dali"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2552.jpg",
+      "IMG_2556.jpg",
+      "IMG_2558.jpg",
+      "IMG_2701.jpg",
+      "IMG_2703.jpg",
+      "IMG_2704.jpg"
      ],
      "state": "open"
     },
@@ -8983,6 +9132,45 @@
      "ask": "From the Calle Fragata bend east of Lisa Shop, photograph the red tennis court fence and boundary wall, the tall hotel north garden opposite, and look north up Calle Fragata toward Macdonald Resort and Albayalde.",
      "why": "Stage-2 layout outlines east of Calle de la Luz in data/lisa_shop_ne_outlines.json are inferred pending ground-level viewpoints.",
      "photoRequest": "macdonald-fragata-tennis-pool",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-dali-north-stretch-walk",
+     "area": "dali",
+     "kind": "photo",
+     "ask": "Walk Pintor Dalí from the northern arched gateway up to the Calle Juan Gris corner (s=0-75 m, currently zero photos). Take photos along both the parking aisle and the house-side footpath, including a side-on view of the ~0.5 m rise between 6265201UF1366N_part3 and 6165501UF1366N_part2 showing whether it is a ramp or steps.",
+     "why": "levels item dali-north-plateau-drop: PNOA-LiDAR shows a 0.55-0.58 m plateau drop across this stretch with zero ground coverage",
+     "photoRequest": "dali-north-stretch-walk",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-dali-north-arch-step-side",
+     "area": "dali",
+     "kind": "photo",
+     "ask": "Side-on low shot at the northern arched gateway on Pintor Dalí showing the single riser down from the parking crossing apron to the house-side footpath, the slot drain, and the sloping white cheek wall.",
+     "why": "levels item dali-north-arch-step: fix exact riser height, tread depth and cheek-wall profile",
+     "photoRequest": "dali-north-arch-step-side",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-dali-west-patios-w1-w3",
+     "area": "dali",
+     "kind": "photo",
+     "ask": "From the Dalí parking bays north of the Calle de Jorge tunnel (s=220-242 m), photograph the front gardens, hedges, doors and patios W1-W3 of 6263501UF1366S_part1, including any entry steps or kerbs up to the patio slabs.",
+     "why": "W1-W3 are currently inferred from Esri/Apple aerials and PNOA-LiDAR shows the house floor +0.25-0.33 m above the sloping parking apron",
+     "photoRequest": "dali-west-patios-w1-w3",
      "status": "open",
      "sources": [],
      "features": [],
@@ -12423,13 +12611,6 @@
      "requests": []
     },
     {
-     "id": "ground-plan-dali",
-     "title": "Calle Pintor Dalí: smooth paths, patios and green spaces with their edges and boundaries",
-     "priority": 2,
-     "dependencies": [],
-     "requests": []
-    },
-    {
      "id": "ground-plan-elena",
      "title": "Calle Elena: smooth paths, patios and green spaces with their edges and boundaries",
      "priority": 2,
@@ -12733,6 +12914,15 @@
       "eva-lane-details"
      ],
      "requests": []
+    },
+    {
+     "id": "ground-plan-dali",
+     "title": "Calle Pintor Dalí: smooth paths, patios and green spaces with their edges and boundaries",
+     "priority": 2,
+     "dependencies": [],
+     "requests": [
+      "dali-eva-patricia-retaining-kerb"
+     ]
     },
     {
      "id": "picasso-90-miles-front",
