@@ -1,14 +1,14 @@
 {
  "version": 1,
- "inputDigest": "bcd523600317c1aa911bbd884cfed73b2419903196cb2b7340f0ea46ff063f9e",
+ "inputDigest": "b9a896292c1a2fd49dd7361c087aa836dbd4610f93791866e54a085c11c6754a",
  "summary": {
   "unplaced": 4,
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 667,
-  "photosCitedByModel": 300,
-  "modelFeaturesWithPhotoCitations": 382
+  "features": 705,
+  "photosCitedByModel": 303,
+  "modelFeaturesWithPhotoCitations": 420
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -2269,6 +2269,7 @@
    "kind": "reference feature",
    "source": "authored photo/map interpretation",
    "evidence": [
+    "IMG_2282.jpg",
     "IMG_2284.jpg",
     "IMG_2296.jpg",
     "IMG_2297.jpg"
@@ -2285,6 +2286,7 @@
     "IMG_2284.jpg",
     "IMG_2296.jpg",
     "IMG_2297.jpg",
+    "IMG_2298.jpg",
     "IMG_2989.jpg"
    ]
   },
@@ -4583,10 +4585,13 @@
     "IMG_2284.jpg",
     "IMG_2296.jpg",
     "IMG_2297.jpg",
+    "IMG_2298.jpg",
+    "IMG_2299.jpg",
     "IMG_2524.jpg",
     "IMG_2525.jpg",
     "IMG_2526.jpg",
     "IMG_2554.jpg",
+    "IMG_2637.jpg",
     "IMG_2699.jpg",
     "IMG_2987.jpg",
     "IMG_2988.jpg",
@@ -5240,9 +5245,374 @@
    "kind": "reference feature",
    "source": "authored photo/map interpretation",
    "evidence": [
+    "IMG_2282.jpg",
     "IMG_2284.jpg",
     "IMG_2296.jpg",
     "IMG_2297.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-west-patio-1",
+   "name": "Pintor Dalí · west front patio 1 (north of Calle de Jorge arch)",
+   "kind": "reference feature",
+   "source": "Front patio along the west face of 6263501UF1366S_part1 traced from Esri World Imagery zoom 19 and Apple Maps top-down, with W4 beside the tunnel approach corroborated by IMG_2283, IMG_2294, IMG_2295 and IMG_2984 (~0.5-1 m aerial precision).",
+   "evidence": [
+    "IMG_2281.jpg",
+    "IMG_2283.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-west-patio-2",
+   "name": "Pintor Dalí · west front patio 2",
+   "kind": "reference feature",
+   "source": "Front patio along the west face of 6263501UF1366S_part1 traced from Esri World Imagery zoom 19 and Apple Maps top-down, with W4 beside the tunnel approach corroborated by IMG_2283, IMG_2294, IMG_2295 and IMG_2984 (~0.5-1 m aerial precision).",
+   "evidence": [
+    "IMG_2281.jpg",
+    "IMG_2283.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-west-patio-3",
+   "name": "Pintor Dalí · west front patio 3",
+   "kind": "reference feature",
+   "source": "Front patio along the west face of 6263501UF1366S_part1 traced from Esri World Imagery zoom 19 and Apple Maps top-down, with W4 beside the tunnel approach corroborated by IMG_2283, IMG_2294, IMG_2295 and IMG_2984 (~0.5-1 m aerial precision).",
+   "evidence": [
+    "IMG_2281.jpg",
+    "IMG_2283.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-west-patio-4",
+   "name": "Pintor Dalí · west front patio 4 (beside Calle de Jorge arch)",
+   "kind": "reference feature",
+   "source": "Front patio along the west face of 6263501UF1366S_part1 traced from Esri World Imagery zoom 19 and Apple Maps top-down, with W4 beside the tunnel approach corroborated by IMG_2283, IMG_2294, IMG_2295 and IMG_2984 (~0.5-1 m aerial precision).",
+   "evidence": [
+    "IMG_2283.jpg",
+    "IMG_2294.jpg",
+    "IMG_2295.jpg",
+    "IMG_2984.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-sw-corner-patio",
+   "name": "Pintor Dalí · south-west corner walled front patio",
+   "kind": "reference feature",
+   "source": "Terracotta-tiled front patio wrapping the SW corner of 6263501UF1366S_part1 behind a level white garden wall (topY 2.08 m), traced from Apple Maps top-down and Esri World Imagery and confirmed by IMG_2296 and IMG_2989 (~0.5-1 m).",
+   "evidence": [
+    "IMG_2296.jpg",
+    "IMG_2989.jpg",
+    "IMG_2282.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-1",
+   "name": "Seaward front patio 1 (west, beside SW palm)",
+   "kind": "reference feature",
+   "source": "Bright pale-tiled seaward front patio on the south facade of 6263501UF1366S_part1, traced from Esri World Imagery zoom 19 and Apple Maps and corroborated by IMG_2298 and IMG_2299 (~0.5 m).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-2",
+   "name": "Seaward front patio 2",
+   "kind": "reference feature",
+   "source": "Bright pale-tiled seaward front patio on the south facade of 6263501UF1366S_part1, traced from Esri World Imagery zoom 19 and Apple Maps and corroborated by IMG_2298 and IMG_2299 (~0.5 m).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-3",
+   "name": "Seaward front patio 3",
+   "kind": "reference feature",
+   "source": "Bright pale-tiled seaward front patio on the south facade of 6263501UF1366S_part1, traced from Esri World Imagery zoom 19 and Apple Maps and corroborated by IMG_2298 and IMG_2299 (~0.5 m).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-4",
+   "name": "Seaward front patio 4 (east, beside SE palm)",
+   "kind": "reference feature",
+   "source": "Bright pale-tiled seaward front patio on the south facade of 6263501UF1366S_part1, traced from Esri World Imagery zoom 19 and Apple Maps and corroborated by IMG_2298 and IMG_2299 (~0.5 m).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-west-garden-1",
+   "name": "Pintor Dalí · west front front garden bed 1 (north of Calle de Jorge arch)",
+   "kind": "reference feature",
+   "source": "Front garden strip between west front patio and parking-bay kerb, traced from Esri World Imagery and Apple Maps (W4 directly photographed in IMG_2283, IMG_2294, IMG_2984).",
+   "evidence": [
+    "IMG_2281.jpg",
+    "IMG_2283.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-west-garden-2",
+   "name": "Pintor Dalí · west front front garden bed 2",
+   "kind": "reference feature",
+   "source": "Front garden strip between west front patio and parking-bay kerb, traced from Esri World Imagery and Apple Maps (W4 directly photographed in IMG_2283, IMG_2294, IMG_2984).",
+   "evidence": [
+    "IMG_2281.jpg",
+    "IMG_2283.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-west-garden-3",
+   "name": "Pintor Dalí · west front front garden bed 3",
+   "kind": "reference feature",
+   "source": "Front garden strip between west front patio and parking-bay kerb, traced from Esri World Imagery and Apple Maps (W4 directly photographed in IMG_2283, IMG_2294, IMG_2984).",
+   "evidence": [
+    "IMG_2281.jpg",
+    "IMG_2283.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-west-garden-4",
+   "name": "Pintor Dalí · west front front garden bed 4 (beside Calle de Jorge arch)",
+   "kind": "reference feature",
+   "source": "Front garden strip between west front patio and parking-bay kerb, traced from Esri World Imagery and Apple Maps (W4 directly photographed in IMG_2283, IMG_2294, IMG_2984).",
+   "evidence": [
+    "IMG_2283.jpg",
+    "IMG_2294.jpg",
+    "IMG_2984.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-tunnel-south-garden",
+   "name": "Pintor Dalí · planted front garden south of Calle de Jorge approach",
+   "kind": "reference feature",
+   "source": "Planted garden bed immediately south of the flagstone tunnel approach (blue plumbago, pink hibiscus, clipped green hedge against the arch pier), backed by a low white kerb meeting the right curved flare kerb flush (IMG_2283, IMG_2294, IMG_2295).",
+   "evidence": [
+    "IMG_2283.jpg",
+    "IMG_2294.jpg",
+    "IMG_2295.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-sw-planted-border",
+   "name": "Pintor Dalí · curved planted border beside coastal concrete apron",
+   "kind": "reference feature",
+   "source": "Curved ~0.85 m wide kerbed planting strip outside the SW white patio wall along the concrete turning apron, planted with bougainvillea, orange lantana, yellow flowers and clipped green shrubs (IMG_2296, IMG_2989).",
+   "evidence": [
+    "IMG_2296.jpg",
+    "IMG_2989.jpg",
+    "IMG_2282.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-seaward-lawn",
+   "name": "Seaward green lawn between 6263501UF1366S_part1 patios and paseo retaining wall",
+   "kind": "reference feature",
+   "source": "Seaward lawn strip between the four south front patios of 6263501UF1366S_part1, the white west garden end wall and the yellow sandstone paseo retaining wall, sitting cleanly below the sandstone coping (IMG_2298, IMG_2637, Esri aerial).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg",
+    "IMG_2637.jpg",
+    "IMG_2638.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-west-patio-div-12",
+   "name": "Pintor Dalí · west patio divider wall (12)",
+   "kind": "reference feature",
+   "source": "White garden/patio dividing wall along the west frontage of 6263501UF1366S_part1, inferred from Apple Maps top-down and Esri World Imagery (~1 m).",
+   "evidence": [
+    "IMG_2283.jpg",
+    "IMG_2294.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-west-patio-div-23",
+   "name": "Pintor Dalí · west patio divider wall (23)",
+   "kind": "reference feature",
+   "source": "White garden/patio dividing wall along the west frontage of 6263501UF1366S_part1, inferred from Apple Maps top-down and Esri World Imagery (~1 m).",
+   "evidence": [
+    "IMG_2283.jpg",
+    "IMG_2294.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-west-patio-div-34",
+   "name": "Pintor Dalí · west patio divider wall (34)",
+   "kind": "reference feature",
+   "source": "White garden/patio dividing wall along the west frontage of 6263501UF1366S_part1, inferred from Apple Maps top-down and Esri World Imagery (~1 m).",
+   "evidence": [
+    "IMG_2283.jpg",
+    "IMG_2294.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-west-patio-4-front-wall",
+   "name": "Pintor Dalí · west patio 4 front wall",
+   "kind": "reference feature",
+   "source": "Low white garden wall fronting the patio immediately north of the Calle de Jorge tunnel approach, traced from Apple Maps and Esri aerial.",
+   "evidence": [
+    "IMG_2283.jpg",
+    "IMG_2294.jpg",
+    "IMG_2984.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-sw-patio-wall",
+   "name": "Pintor Dalí · south-west patio enclosing white wall",
+   "kind": "reference feature",
+   "source": "Solid level-topped white patio garden wall behind the ~0.85 m wide curved planted border and red-and-white bollard at the SW corner of 6263501UF1366S_part1 (IMG_2296, IMG_2989).",
+   "evidence": [
+    "IMG_2296.jpg",
+    "IMG_2989.jpg",
+    "IMG_2282.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-coastal-garden-end-wall",
+   "name": "Pintor Dalí · tall white west garden wall to paseo corner",
+   "kind": "reference feature",
+   "source": "Level-topped white garden wall (topY 1.88 m, clearly below the 2.24 m coastal mesh top) enclosing the west side of the seaward lawn of 6263501UF1366S_part1: presents its broad sunlit west face behind the left coastal mesh panel in IMG_2282, IMG_2296 and IMG_2989, and forms the white end wall/pier where the yellow sandstone paseo retaining wall ends in IMG_2637, IMG_2638 and IMG_2298.",
+   "evidence": [
+    "IMG_2282.jpg",
+    "IMG_2296.jpg",
+    "IMG_2298.jpg",
+    "IMG_2637.jpg",
+    "IMG_2638.jpg",
+    "IMG_2989.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-1-front-w",
+   "name": "Seaward front patio 1 (west, beside SW palm) · low white front wall (west)",
+   "kind": "reference feature",
+   "source": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-1-front-e",
+   "name": "Seaward front patio 1 (west, beside SW palm) · low white front wall (east)",
+   "kind": "reference feature",
+   "source": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-2-front-w",
+   "name": "Seaward front patio 2 · low white front wall (west)",
+   "kind": "reference feature",
+   "source": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-2-front-e",
+   "name": "Seaward front patio 2 · low white front wall (east)",
+   "kind": "reference feature",
+   "source": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-3-front-w",
+   "name": "Seaward front patio 3 · low white front wall (west)",
+   "kind": "reference feature",
+   "source": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-3-front-e",
+   "name": "Seaward front patio 3 · low white front wall (east)",
+   "kind": "reference feature",
+   "source": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-4-front-w",
+   "name": "Seaward front patio 4 (east, beside SE palm) · low white front wall (west)",
+   "kind": "reference feature",
+   "source": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-4-front-e",
+   "name": "Seaward front patio 4 (east, beside SE palm) · low white front wall (east)",
+   "kind": "reference feature",
+   "source": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-end-w",
+   "name": "Seaward patio dividing wall (w)",
+   "kind": "reference feature",
+   "source": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-div-12",
+   "name": "Seaward patio dividing wall (12)",
+   "kind": "reference feature",
+   "source": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-div-23",
+   "name": "Seaward patio dividing wall (23)",
+   "kind": "reference feature",
+   "source": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-div-34",
+   "name": "Seaward patio dividing wall (34)",
+   "kind": "reference feature",
+   "source": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali_coastal_patios.json:dali-south-patio-end-e",
+   "name": "Seaward patio dividing wall (e)",
+   "kind": "reference feature",
+   "source": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial).",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
    ]
   },
   {
@@ -5288,7 +5658,9 @@
     "IMG_2295.jpg",
     "IMG_2978.jpg",
     "IMG_2983.jpg",
-    "IMG_2984.jpg"
+    "IMG_2984.jpg",
+    "IMG_2985.jpg",
+    "IMG_2986.jpg"
    ]
   },
   {
@@ -5929,6 +6301,41 @@
    "evidence": [
     "IMG_3141.jpg",
     "IMG_3142.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:dali-south-arch-recess",
+   "name": "dali south arch recess",
+   "kind": "reference feature",
+   "source": "IMG_2283, IMG_2294, IMG_2295 and IMG_2984 look straight into the recessed Calle de Jorge 39-67 archway mouth on the west face of 6263501UF1366S_part1: white semicircular arch with flanking black lanterns, wide dark brown upper louvred shutters and terracotta barrel-tile eaves above, built explicitly rather than as generic generated openings or porch roofs.",
+   "evidence": [
+    "IMG_2283.jpg",
+    "IMG_2294.jpg",
+    "IMG_2295.jpg",
+    "IMG_2984.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:dali-coastal-south-face",
+   "name": "dali coastal south face",
+   "kind": "reference feature",
+   "source": "IMG_2298 and IMG_2299 look straight at the seaward south facade of 6263501UF1366S_part1 above the four white-walled front patios: plain white facade with brown shuttered bays, shallow iron balconies and yellow-and-white striped awnings on bays 1 and 3, with no generic projecting brown tiled porch roofs.",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:dali-south-arch-flanks",
+   "name": "dali south arch flanks",
+   "kind": "reference feature",
+   "source": "IMG_2283, IMG_2294, IMG_2295, IMG_2296 and IMG_2989 show the west facade wings of 6263501UF1366S_part1 immediately flanking the Calle de Jorge archway (edges 0->1 and 6->7): plain white walls with shallow black iron Juliet railings and brown shuttered windows, with no projecting brown tiled porch roofs overhanging the front gardens or SW patio.",
+   "evidence": [
+    "IMG_2283.jpg",
+    "IMG_2294.jpg",
+    "IMG_2295.jpg",
+    "IMG_2296.jpg",
+    "IMG_2989.jpg"
    ]
   },
   {
@@ -15134,6 +15541,42 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2281.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-1",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2281.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-2",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2281.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-3",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2281.jpg",
+   "to": "dali_coastal_patios.json:dali-west-garden-1",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2281.jpg",
+   "to": "dali_coastal_patios.json:dali-west-garden-2",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2281.jpg",
+   "to": "dali_coastal_patios.json:dali-west-garden-3",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2282.jpg",
    "to": "parking:Dalí car park",
    "relation": "camera-nearby",
@@ -15153,7 +15596,43 @@
   },
   {
    "from": "photo:IMG_2282.jpg",
+   "to": "coastal_gate.json:dali-coastal-gate-pier",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2282.jpg",
    "to": "coastal_gate.json:dali-coastal-mesh-base",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2282.jpg",
+   "to": "gate:dali-coastal-gate",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2282.jpg",
+   "to": "dali_coastal_patios.json:dali-sw-corner-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2282.jpg",
+   "to": "dali_coastal_patios.json:dali-sw-planted-border",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2282.jpg",
+   "to": "dali_coastal_patios.json:dali-sw-patio-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2282.jpg",
+   "to": "dali_coastal_patios.json:dali-coastal-garden-end-wall",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -15184,7 +15663,97 @@
   },
   {
    "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-1",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-2",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-3",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-west-garden-1",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-west-garden-2",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-west-garden-3",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-west-garden-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-tunnel-south-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-div-12",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-div-23",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-div-34",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-4-front-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
    "to": "door_sills.json:dali-south-arch-approach",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "plain_fronts.json:dali-south-arch-recess",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2283.jpg",
+   "to": "plain_fronts.json:dali-south-arch-flanks",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -15578,7 +16147,61 @@
   },
   {
    "from": "photo:IMG_2294.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2294.jpg",
+   "to": "dali_coastal_patios.json:dali-west-garden-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2294.jpg",
+   "to": "dali_coastal_patios.json:dali-tunnel-south-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2294.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-div-12",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2294.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-div-23",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2294.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-div-34",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2294.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-4-front-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2294.jpg",
    "to": "door_sills.json:dali-south-arch-approach",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2294.jpg",
+   "to": "plain_fronts.json:dali-south-arch-recess",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2294.jpg",
+   "to": "plain_fronts.json:dali-south-arch-flanks",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -15609,7 +16232,31 @@
   },
   {
    "from": "photo:IMG_2295.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2295.jpg",
+   "to": "dali_coastal_patios.json:dali-tunnel-south-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2295.jpg",
    "to": "door_sills.json:dali-south-arch-approach",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2295.jpg",
+   "to": "plain_fronts.json:dali-south-arch-recess",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2295.jpg",
+   "to": "plain_fronts.json:dali-south-arch-flanks",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -15652,6 +16299,36 @@
   {
    "from": "photo:IMG_2296.jpg",
    "to": "gate:dali-coastal-gate",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2296.jpg",
+   "to": "dali_coastal_patios.json:dali-sw-corner-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2296.jpg",
+   "to": "dali_coastal_patios.json:dali-sw-planted-border",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2296.jpg",
+   "to": "dali_coastal_patios.json:dali-sw-patio-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2296.jpg",
+   "to": "dali_coastal_patios.json:dali-coastal-garden-end-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2296.jpg",
+   "to": "plain_fronts.json:dali-south-arch-flanks",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -15716,6 +16393,138 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2298.jpg",
+   "to": "coastal_gate.json:dali-coastal-mesh-base",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-1",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-2",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-3",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-seaward-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-coastal-garden-end-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-1-front-w",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-1-front-e",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-2-front-w",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-2-front-e",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-3-front-w",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-3-front-e",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-4-front-w",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-4-front-e",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-end-w",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-div-12",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-div-23",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-div-34",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-end-e",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2298.jpg",
+   "to": "plain_fronts.json:dali-coastal-south-face",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2299.jpg",
    "to": "area:beach",
    "relation": "camera-nearby",
@@ -15730,6 +16539,126 @@
   {
    "from": "photo:IMG_2299.jpg",
    "to": "paseo_wall.json:paseo-retaining-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-1",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-2",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-3",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-seaward-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-1-front-w",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-1-front-e",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-2-front-w",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-2-front-e",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-3-front-w",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-3-front-e",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-4-front-w",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-4-front-e",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-end-w",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-div-12",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-div-23",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-div-34",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "dali_coastal_patios.json:dali-south-patio-end-e",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2299.jpg",
+   "to": "plain_fronts.json:dali-coastal-south-face",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -23139,10 +24068,40 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2637.jpg",
+   "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2637.jpg",
+   "to": "dali_coastal_patios.json:dali-south-seaward-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2637.jpg",
+   "to": "dali_coastal_patios.json:dali-coastal-garden-end-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2638.jpg",
    "to": "area:paseo",
    "relation": "camera-nearby",
    "gap": 0
+  },
+  {
+   "from": "photo:IMG_2638.jpg",
+   "to": "dali_coastal_patios.json:dali-south-seaward-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2638.jpg",
+   "to": "dali_coastal_patios.json:dali-coastal-garden-end-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2639.jpg",
@@ -27852,7 +28811,31 @@
   },
   {
    "from": "photo:IMG_2984.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2984.jpg",
+   "to": "dali_coastal_patios.json:dali-west-garden-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2984.jpg",
+   "to": "dali_coastal_patios.json:dali-west-patio-4-front-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2984.jpg",
    "to": "door_sills.json:dali-south-arch-approach",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2984.jpg",
+   "to": "plain_fronts.json:dali-south-arch-recess",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -27861,6 +28844,12 @@
    "to": "parking:Dalí car park",
    "relation": "camera-nearby",
    "gap": 2.3
+  },
+  {
+   "from": "photo:IMG_2985.jpg",
+   "to": "door_sills.json:dali-south-arch-approach",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2986.jpg",
@@ -27873,6 +28862,12 @@
    "to": "street:dali",
    "relation": "camera-nearby",
    "gap": 6.4
+  },
+  {
+   "from": "photo:IMG_2986.jpg",
+   "to": "door_sills.json:dali-south-arch-approach",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2987.jpg",
@@ -27931,6 +28926,36 @@
   {
    "from": "photo:IMG_2989.jpg",
    "to": "dali_car_park_details.json:dali-car-park-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2989.jpg",
+   "to": "dali_coastal_patios.json:dali-sw-corner-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2989.jpg",
+   "to": "dali_coastal_patios.json:dali-sw-planted-border",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2989.jpg",
+   "to": "dali_coastal_patios.json:dali-sw-patio-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2989.jpg",
+   "to": "dali_coastal_patios.json:dali-coastal-garden-end-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2989.jpg",
+   "to": "plain_fronts.json:dali-south-arch-flanks",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },

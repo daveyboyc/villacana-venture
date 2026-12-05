@@ -2,7 +2,7 @@
   "roads": [
     {
       "id": "dali",
-      "name": "Calle Pintor Dalí",
+      "name": "Calle Pintor Dal\u00ed",
       "width": 4.0,
       "points": [
         [
@@ -52,7 +52,7 @@
       ],
       "surface": "asphalt",
       "trust": "Lane refitted on 13 October 2026 between the photographed fence and the registry house fronts, checked against the aerial; a single 4 m lane, width approximate",
-      "referenceId": "street-Calle Pintor Dalí"
+      "referenceId": "street-Calle Pintor Dal\u00ed"
     },
     {
       "id": "cervantes",
@@ -117,7 +117,7 @@
         ]
       ],
       "surface": "terracotta",
-      "trust": "Google standard map, satellite imagery and walking-route cross-check, 12 October 2026; local alignment and widths approximate (roughly 1–2 m reference precision)",
+      "trust": "Google standard map, satellite imagery and walking-route cross-check, 12 October 2026; local alignment and widths approximate (roughly 1\u20132 m reference precision)",
       "referenceId": "street-Calle Cervantes",
       "aliases": [
         "Calle Cervantes",
@@ -142,7 +142,7 @@
     }
   ],
   "parking": {
-    "name": "Dalí car park",
+    "name": "Dal\u00ed car park",
     "ring": [
       [
         -234.18,
@@ -253,7 +253,7 @@
     ],
     "depth": 4.4,
     "spacing": 2.5,
-    "trust": "IMG_2267–2270: nose-in bays on the house side. Refitted on 13 October 2026: bays are drawn only where a full bay stands clear of the registry house fronts ('runs', turned-frame metres); elsewhere cars park along the lane. Spacing approximate",
+    "trust": "IMG_2267\u20132270: nose-in bays on the house side. Refitted on 13 October 2026: bays are drawn only where a full bay stands clear of the registry house fronts ('runs', turned-frame metres); elsewhere cars park along the lane. Spacing approximate",
     "accessRing": [
       [
         -119.77,
@@ -527,12 +527,12 @@
       ],
       [
         [
-          -124.491,
-          216.1
+          -123.857,
+          217.383
         ],
         [
-          -119.769,
-          216.1
+          -120.27,
+          215.124
         ],
         [
           -131.75,
@@ -549,7 +549,7 @@
   "barriers": [
     {
       "id": "dali-west-fence",
-      "name": "Pintor Dalí fence boundary",
+      "name": "Pintor Dal\u00ed fence boundary",
       "points": [
         [
           -239.36,
@@ -587,7 +587,7 @@
     81.78
   ],
   "connection": {
-    "name": "Calle Miguel de Cervantes → Picasso car park",
+    "name": "Calle Miguel de Cervantes \u2192 Picasso car park",
     "from": [
       -194.62,
       82.22
@@ -597,7 +597,7 @@
       11.79
     ],
     "destination": "Calle Pintor Picasso / main car park",
-    "trust": "Google standard map, satellite imagery and walking-route cross-check, 12 October 2026; local alignment and widths approximate (roughly 1–2 m reference precision)",
+    "trust": "Google standard map, satellite imagery and walking-route cross-check, 12 October 2026; local alignment and widths approximate (roughly 1\u20132 m reference precision)",
     "destinations": [
       "dali",
       "picasso"

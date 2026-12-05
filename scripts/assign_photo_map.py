@@ -374,6 +374,13 @@ def features(s):
     for r in s['boundaryReference'].get('ramps',[]):add('ramp:'+r['id'],r['name'],'reference feature','authored photo/map interpretation',points=r['points'],evidence=re.findall(r'[A-Za-z0-9][A-Za-z0-9_-]*\.jpg',json.dumps(r['evidence'])))
     coastal=json.loads((ROOT/'data/coastal_gate.json').read_text())['gate']
     add('gate:'+coastal['id'],coastal['name'],'reference feature','authored photo/map interpretation',points=coastal['points'],evidence=coastal['evidence'])
+    dcp=json.loads((ROOT/'data/dali_coastal_patios.json').read_text())
+    for pt in dcp['patios']:
+        add('dali_coastal_patios.json:'+pt['id'],pt['name'],'reference feature',pt['trust'],evidence=pt['evidence'],ring=pt['ring'])
+    for gd in dcp['gardens']:
+        add('dali_coastal_patios.json:'+gd['id'],gd['name'],'reference feature',gd['trust'],evidence=gd['evidence'],ring=gd['ring'])
+    for wl in dcp['walls']:
+        add('dali_coastal_patios.json:'+wl['id'],wl['name'],'reference feature',wl['trust'],evidence=wl['evidence'],points=wl['points'])
     # Issue #57: door sills, the kerbed Dalí footpath and the south Dalí approach (data/door_sills.json).
     sills=json.loads((ROOT/'data/door_sills.json').read_text())
     for f in sills['sills']:add('door_sills.json:'+f['id'],f['name'],'reference feature','photo-placed sill; height from the levels survey',evidence=f['evidence'],points=[f['door']])

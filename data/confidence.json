@@ -445,19 +445,19 @@
     },
     "coastal_gate.json:dali-coastal-mesh-base": {
       "level": "photographed",
-      "why": "Wall, mesh and gate arrangement clear in three ground photos; position about 1-2 m."
+      "why": "Low 0.50 m white plinth + 1.40 m rigid mesh with central bend traced against Esri World Imagery and IMG_2281, IMG_2282, IMG_2284, IMG_2296-2298, IMG_2989 (~0.5-1 m aerial precision)."
     },
     "coastal_gate.json:dali-coastal-gate-pier": {
       "level": "photographed",
-      "why": "Wall, mesh and gate arrangement clear in three ground photos; position about 1-2 m."
+      "why": "White gate pier collinear with tall west wall at SW corner traced against Esri aerial and IMG_2282, IMG_2284, IMG_2296, IMG_2297 (~0.5-1 m)."
     },
     "coastal_gate.json:dali-coastal-solid-wall": {
       "level": "photographed",
-      "why": "Wall, mesh and gate arrangement clear in three ground photos; position about 1-2 m."
+      "why": "Tall white west wall with terracotta tile ledge and yellow kerb traced against Esri aerial and IMG_2282, IMG_2284, IMG_2296, IMG_2297 (~0.5-1 m)."
     },
     "gate:dali-coastal-gate": {
       "level": "photographed",
-      "why": "The gate is clear in three ground photos."
+      "why": "Narrow pedestrian gate collinear with west coastal wall at SW corner, clear in IMG_2282, IMG_2284, IMG_2296, IMG_2297 (~0.5-1 m)."
     },
     "paseo_details.json:paseo-white-lamp-1": {
       "level": "photographed",
@@ -561,7 +561,7 @@
     },
     "door_sills.json:dali-south-arch-approach": {
       "level": "photographed",
-      "why": "Flagstone approach and kerbs clear in three photos; rise within the survey range."
+      "why": "Sandstone crazy-paving approach with symmetric smooth narrow-at-foot flare, bullnose white kerbs, arch concrete sill and 3-groove threshold strip (IMG_2283, IMG_2294, IMG_2295, IMG_2984-2986; PNOA-LiDAR 0.08 m rise)."
     },
     "north_west_canopies.json:north-west-balcony-canopy-1": {
       "level": "photographed",
@@ -1221,7 +1221,7 @@
     },
     "dali_car_park_details.json:dali-car-park-details": {
       "level": "estimated",
-      "why": "Show-details parked cars (16 in marked bay centres), west eucalyptus tree screen, south lawn-strip bollard lamps, Eva-corner CCTV post and seaward turning-area yellow line, no-parking signs, modern lamp, gate shrub and coastal palm. All read from ground photos; no solved camera along Dal\u00ed yet."
+      "why": "Show-details parked cars, west eucalyptus screen, lawn bollards, seaward turning yellow/white lines, 3 no-parking signs, modern lamp, gate shrub, bollard, pier plaque, outer bin, west reeds and BOTH seaward Canary Island date palms (west SW corner & east SE corner; IMG_2281-2284, IMG_2296-2299, IMG_2637, IMG_2989). Unsolved ground cameras (~0.5-1 m aerial precision)."
     },
     "street:picasso-access": {
       "level": "inferred",
@@ -1402,6 +1402,146 @@
     "lane_walls.json:juan-gris-west-patio-east-wall": {
       "level": "inferred",
       "why": "Front-patio partition wall between terraced townhouses on 6165501UF1366N_part4, inferred from Esri aerial and Catastro facade party-wall bays."
+    },
+    "dali_coastal_patios.json:dali-west-patio-1": {
+      "level": "inferred",
+      "why": "West front patio of 6263501UF1366S_part1 traced from Esri World Imagery zoom 19 and Apple Maps top-down (~0.5-1 m); not directly photographed at ground level."
+    },
+    "dali_coastal_patios.json:dali-west-patio-2": {
+      "level": "inferred",
+      "why": "West front patio of 6263501UF1366S_part1 traced from Esri World Imagery zoom 19 and Apple Maps top-down (~0.5-1 m); not directly photographed at ground level."
+    },
+    "dali_coastal_patios.json:dali-west-patio-3": {
+      "level": "inferred",
+      "why": "West front patio of 6263501UF1366S_part1 traced from Esri World Imagery zoom 19 and Apple Maps top-down (~0.5-1 m); not directly photographed at ground level."
+    },
+    "dali_coastal_patios.json:dali-west-patio-4": {
+      "level": "photographed",
+      "why": "Front patio along the west face of 6263501UF1366S_part1 traced from Esri World Imagery zoom 19 and Apple Maps top-down, with W4 beside the tunnel approach corroborated by IMG_2283, IMG_2294, IMG_2295 and IMG_2984 (~0.5-1 m aerial precision)."
+    },
+    "dali_coastal_patios.json:dali-sw-corner-patio": {
+      "level": "photographed",
+      "why": "Terracotta-tiled front patio wrapping the SW corner of 6263501UF1366S_part1 behind a level white garden wall (topY 2.08 m), traced from Apple Maps top-down and Esri World Imagery and confirmed by IMG_2296 and IMG_2989 (~0.5-1 m)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-1": {
+      "level": "photographed",
+      "why": "Bright pale-tiled seaward front patio on the south facade of 6263501UF1366S_part1, traced from Esri World Imagery zoom 19 and Apple Maps and corroborated by IMG_2298 and IMG_2299 (~0.5 m)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-2": {
+      "level": "photographed",
+      "why": "Bright pale-tiled seaward front patio on the south facade of 6263501UF1366S_part1, traced from Esri World Imagery zoom 19 and Apple Maps and corroborated by IMG_2298 and IMG_2299 (~0.5 m)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-3": {
+      "level": "photographed",
+      "why": "Bright pale-tiled seaward front patio on the south facade of 6263501UF1366S_part1, traced from Esri World Imagery zoom 19 and Apple Maps and corroborated by IMG_2298 and IMG_2299 (~0.5 m)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-4": {
+      "level": "photographed",
+      "why": "Bright pale-tiled seaward front patio on the south facade of 6263501UF1366S_part1, traced from Esri World Imagery zoom 19 and Apple Maps and corroborated by IMG_2298 and IMG_2299 (~0.5 m)."
+    },
+    "dali_coastal_patios.json:dali-west-garden-1": {
+      "level": "inferred",
+      "why": "West front garden strip behind parking-bay kerb traced from Esri World Imagery and Apple Maps top-down (~0.5-1 m); not directly photographed."
+    },
+    "dali_coastal_patios.json:dali-west-garden-2": {
+      "level": "inferred",
+      "why": "West front garden strip behind parking-bay kerb traced from Esri World Imagery and Apple Maps top-down (~0.5-1 m); not directly photographed."
+    },
+    "dali_coastal_patios.json:dali-west-garden-3": {
+      "level": "inferred",
+      "why": "West front garden strip behind parking-bay kerb traced from Esri World Imagery and Apple Maps top-down (~0.5-1 m); not directly photographed."
+    },
+    "dali_coastal_patios.json:dali-west-garden-4": {
+      "level": "photographed",
+      "why": "Front garden strip between west front patio and parking-bay kerb, traced from Esri World Imagery and Apple Maps (W4 directly photographed in IMG_2283, IMG_2294, IMG_2984)."
+    },
+    "dali_coastal_patios.json:dali-tunnel-south-garden": {
+      "level": "photographed",
+      "why": "Planted garden bed immediately south of the flagstone tunnel approach (blue plumbago, pink hibiscus, clipped green hedge against the arch pier), backed by a low white kerb meeting the right curved flare kerb flush (IMG_2283, IMG_2294, IMG_2295)."
+    },
+    "dali_coastal_patios.json:dali-sw-planted-border": {
+      "level": "photographed",
+      "why": "Curved ~0.85 m wide kerbed planting strip outside the SW white patio wall along the concrete turning apron, planted with bougainvillea, orange lantana, yellow flowers and clipped green shrubs (IMG_2296, IMG_2989)."
+    },
+    "dali_coastal_patios.json:dali-south-seaward-lawn": {
+      "level": "photographed",
+      "why": "Seaward lawn strip between the four south front patios of 6263501UF1366S_part1, the white west garden end wall and the yellow sandstone paseo retaining wall, sitting cleanly below the sandstone coping (IMG_2298, IMG_2637, Esri aerial)."
+    },
+    "dali_coastal_patios.json:dali-west-patio-div-12": {
+      "level": "inferred",
+      "why": "West patio dividing/front wall inferred from Apple Maps top-down and Esri World Imagery (~1 m); not directly photographed."
+    },
+    "dali_coastal_patios.json:dali-west-patio-div-23": {
+      "level": "inferred",
+      "why": "West patio dividing/front wall inferred from Apple Maps top-down and Esri World Imagery (~1 m); not directly photographed."
+    },
+    "dali_coastal_patios.json:dali-west-patio-div-34": {
+      "level": "inferred",
+      "why": "West patio dividing/front wall inferred from Apple Maps top-down and Esri World Imagery (~1 m); not directly photographed."
+    },
+    "dali_coastal_patios.json:dali-west-patio-4-front-wall": {
+      "level": "inferred",
+      "why": "West patio dividing/front wall inferred from Apple Maps top-down and Esri World Imagery (~1 m); not directly photographed."
+    },
+    "dali_coastal_patios.json:dali-sw-patio-wall": {
+      "level": "photographed",
+      "why": "Solid level-topped white patio garden wall behind the ~0.85 m wide curved planted border and red-and-white bollard at the SW corner of 6263501UF1366S_part1 (IMG_2296, IMG_2989)."
+    },
+    "dali_coastal_patios.json:dali-coastal-garden-end-wall": {
+      "level": "photographed",
+      "why": "Level-topped white garden wall (topY 1.88 m, clearly below the 2.24 m coastal mesh top) enclosing the west side of the seaward lawn of 6263501UF1366S_part1: presents its broad sunlit west face behind the left coastal mesh panel in IMG_2282, IMG_2296 and IMG_2989, and forms the white end wall/pier where the yellow sandstone paseo retaining wall ends in IMG_2637, IMG_2638 and IMG_2298."
+    },
+    "dali_coastal_patios.json:dali-south-patio-1-front-w": {
+      "level": "photographed",
+      "why": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-1-front-e": {
+      "level": "photographed",
+      "why": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-2-front-w": {
+      "level": "photographed",
+      "why": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-2-front-e": {
+      "level": "photographed",
+      "why": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-3-front-w": {
+      "level": "photographed",
+      "why": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-3-front-e": {
+      "level": "photographed",
+      "why": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-4-front-w": {
+      "level": "photographed",
+      "why": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-4-front-e": {
+      "level": "photographed",
+      "why": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-end-w": {
+      "level": "photographed",
+      "why": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-div-12": {
+      "level": "photographed",
+      "why": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-div-23": {
+      "level": "photographed",
+      "why": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-div-34": {
+      "level": "photographed",
+      "why": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial)."
+    },
+    "dali_coastal_patios.json:dali-south-patio-end-e": {
+      "level": "photographed",
+      "why": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial)."
     }
   },
   "gaps": [

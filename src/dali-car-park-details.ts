@@ -187,8 +187,8 @@ export function addDaliCarParkDetails(scene: THREE.Scene): void {
 
   // 2. West eucalyptus & Mediterranean tree screen outside the chain-link fence.
   const sprites: Partial<Record<SpriteKind, SpritePlacement[]>> = {};
-  const addPlant = (kind: SpriteKind, x: number, y: number, z: number, scale: number) => {
-    (sprites[kind] ??= []).push({ x, y, z, scale });
+  const addPlant = (kind: SpriteKind, x: number, y: number, z: number, scale: number, clearance?: number) => {
+    (sprites[kind] ??= []).push(clearance !== undefined ? { x, y, z, scale, clearance } : { x, y, z, scale });
   };
   const dressed = daliDressedFence();
   const screen = data.westTreeScreen;
@@ -229,44 +229,62 @@ export function addDaliCarParkDetails(scene: THREE.Scene): void {
   // keep the twin-camera CCTV post disabled here so we do not stack two poles 1.2 m apart at the corner.
   void buildCctvPost;
 
-  // 5. Seaward turning area: yellow no-parking lines, no-parking signs, modern lamp, gate shrub, bollard & palm.
-  const sea = data.seawardEnd as typeof data.seawardEnd & { yellowLineWest?: number[][]; apronBollard?: { at: number[]; height: number } };
-  const yellowMat = new THREE.MeshStandardMaterial({
-    color: "#d8b42a",
-    roughness: 0.85,
-    side: THREE.DoubleSide,
-    polygonOffset: true,
-    polygonOffsetFactor: -3,
-    polygonOffsetUnits: -3,
-  });
-  const yellowLines = [sea.yellowLine as Vec2[], ...(sea.yellowLineWest ? [sea.yellowLineWest as Vec2[]] : [])];
-  const yPos: number[] = [];
-  const halfW = 0.06;
-  for (const yPts of yellowLines) {
-    for (let i = 0; i < yPts.length - 1; i++) {
-      const a = yPts[i], b = yPts[i + 1];
-      const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz) || 1;
-      const nx = (-dz / len) * halfW, nz = (dx / len) * halfW;
-      const n = Math.max(1, Math.ceil(len / 0.5));
-      for (let k = 0; k < n; k++) {
-        const t0 = k / n, t1 = (k + 1) / n;
-        const p0: Vec2 = [a[0] + dx * t0, a[1] + dz * t0];
-        const p1: Vec2 = [a[0] + dx * t1, a[1] + dz * t1];
-        const v = (x: number, z: number) => [x, siteY(x, z) + ASPHALT + 0.018, z];
-        const a0 = v(p0[0] + nx, p0[1] + nz), b0 = v(p0[0] - nx, p0[1] - nz);
-        const a1 = v(p1[0] + nx, p1[1] + nz), b1 = v(p1[0] - nx, p1[1] - nz);
-        yPos.push(...a0, ...a1, ...b1, ...a0, ...b1, ...b0);
+  // 5. Seaward turning area: yellow no-parking lines, south bay line, no-parking signs, modern lamp, gate shrub, bollard, pier plaque, wheelie bin, reeds & both tall palms.
+  type SeawardEndExt = typeof data.seawardEnd & {
+    yellowLineWest?: number[][];
+    southBayMark?: number[][];
+    apronBollard?: { at: number[]; height: number };
+    gatePierPlaque?: { at: number[]; normal: number[] };
+    wheelieBin?: { at: number[]; yawDeg: number };
+    westReeds?: { at: number[]; width: number; depth: number; height: number; yawDeg: number; seed: number }[];
+    coastalPalms?: { id: string; at: number[]; scale: number }[];
+  };
+  const sea = data.seawardEnd as SeawardEndExt;
+  const paintRibbon = (lines: Vec2[][], color: string, halfW: number, lift: number, name: string) => {
+    const pos: number[] = [];
+    for (const pts of lines) {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz) || 1;
+        const nx = (-dz / len) * halfW, nz = (dx / len) * halfW;
+        const n = Math.max(1, Math.ceil(len / 0.5));
+        for (let k = 0; k < n; k++) {
+          const t0 = k / n, t1 = (k + 1) / n;
+          const p0: Vec2 = [a[0] + dx * t0, a[1] + dz * t0];
+          const p1: Vec2 = [a[0] + dx * t1, a[1] + dz * t1];
+          const v = (x: number, z: number) => [x, siteY(x, z) + ASPHALT + lift, z];
+          const a0 = v(p0[0] + nx, p0[1] + nz), b0 = v(p0[0] - nx, p0[1] - nz);
+          const a1 = v(p1[0] + nx, p1[1] + nz), b1 = v(p1[0] - nx, p1[1] - nz);
+          pos.push(...a0, ...a1, ...b1, ...a0, ...b1, ...b0);
+        }
       }
     }
-  }
-  if (yPos.length) {
+    if (!pos.length) return;
     const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(yPos, 3));
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
     g.computeVertexNormals();
-    const yellowMesh = new THREE.Mesh(g, yellowMat);
-    yellowMesh.name = "dali-seaward-yellow-line";
-    yellowMesh.receiveShadow = true;
-    root.add(yellowMesh);
+    const mat = new THREE.MeshStandardMaterial({
+      color,
+      roughness: 0.85,
+      side: THREE.DoubleSide,
+      polygonOffset: true,
+      polygonOffsetFactor: -3,
+      polygonOffsetUnits: -3,
+    });
+    const m = new THREE.Mesh(g, mat);
+    m.name = name;
+    m.receiveShadow = true;
+    root.add(m);
+  };
+  paintRibbon(
+    [sea.yellowLine as Vec2[], ...(sea.yellowLineWest ? [sea.yellowLineWest as Vec2[]] : [])],
+    "#d8b42a",
+    0.06,
+    0.018,
+    "dali-seaward-yellow-line",
+  );
+  if (sea.southBayMark?.length) {
+    paintRibbon([sea.southBayMark as Vec2[]], "#ecebe4", 0.055, 0.016, "dali-seaward-south-bay-mark");
   }
 
   const signMat = new THREE.MeshStandardMaterial({ map: noParkingTexture(), transparent: true, roughness: 0.45, side: THREE.DoubleSide });
@@ -283,7 +301,7 @@ export function addDaliCarParkDetails(scene: THREE.Scene): void {
   const [lx, lz] = sea.seawardLamp.at as Vec2;
   const lamp = buildSeawardLamp(sea.seawardLamp.height);
   lamp.name = "dali-seaward-lamp";
-  lamp.position.set(lx, siteY(lx, lz) + 0.15, lz);
+  lamp.position.set(lx, siteY(lx, lz) + 0.08, lz);
   lamp.rotation.y = (sea.seawardLamp.yawDeg * Math.PI) / 180;
   root.add(lamp);
 
@@ -301,7 +319,7 @@ export function addDaliCarParkDetails(scene: THREE.Scene): void {
     flowers: { count: 28, colour: "#8c74a8", size: 0.045 },
   });
   shrub.name = "dali-coastal-gate-shrub";
-  shrub.position.set(gx, siteY(gx, gz) + ASPHALT, gz);
+  shrub.position.set(gx, siteY(gx, gz) + ASPHALT + 0.08, gz);
   shrub.rotation.y = (gs.yawDeg * Math.PI) / 180;
   root.add(shrub);
 
@@ -321,8 +339,69 @@ export function addDaliCarParkDetails(scene: THREE.Scene): void {
     root.add(bollard);
   }
 
-  const [px, pz] = sea.coastalPalm.at as Vec2;
-  addPlant("palm", px, siteY(px, pz) + 0.25, pz, sea.coastalPalm.scale);
+  if (sea.gatePierPlaque) {
+    const [px2, pz2] = sea.gatePierPlaque.at as Vec2;
+    const [nx, nz] = sea.gatePierPlaque.normal as Vec2;
+    const plaqueGroup = new THREE.Group();
+    plaqueGroup.name = "dali-coastal-gate-pier-plaque";
+    const notice = new THREE.Mesh(
+      new THREE.BoxGeometry(0.22, 0.14, 0.015),
+      new THREE.MeshStandardMaterial({ color: "#222528", roughness: 0.55 }),
+    );
+    notice.position.set(0, 1.48, 0.01);
+    const intercom = new THREE.Mesh(
+      new THREE.BoxGeometry(0.09, 0.14, 0.03),
+      new THREE.MeshStandardMaterial({ color: "#e8e7e2", roughness: 0.45 }),
+    );
+    intercom.position.set(0.06, 1.24, 0.015);
+    plaqueGroup.add(notice, intercom);
+    plaqueGroup.position.set(px2, siteY(px2, pz2) + ASPHALT, pz2);
+    plaqueGroup.rotation.y = Math.atan2(nx, nz);
+    root.add(plaqueGroup);
+  }
+
+  if (sea.wheelieBin) {
+    const [wx, wz] = sea.wheelieBin.at as Vec2;
+    const binG = new THREE.Group();
+    binG.name = "dali-coastal-wheelie-bin";
+    const bodyMat = new THREE.MeshStandardMaterial({ color: "#4d5256", roughness: 0.72 });
+    const lidMat = new THREE.MeshStandardMaterial({ color: "#3b3f42", roughness: 0.65 });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.92, 0.64), bodyMat);
+    body.position.y = 0.50;
+    const lid = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.08, 0.68), lidMat);
+    lid.position.y = 1.00;
+    for (const m of [body, lid]) { m.castShadow = m.receiveShadow = true; binG.add(m); }
+    binG.position.set(wx, siteY(wx, wz) + 0.06, wz);
+    binG.rotation.y = (sea.wheelieBin.yawDeg * Math.PI) / 180;
+    root.add(binG);
+  }
+
+  for (const r of sea.westReeds ?? []) {
+    const [rx, rz] = r.at as Vec2;
+    const reed = looseShrub({
+      width: r.width,
+      depth: r.depth,
+      height: r.height,
+      seed: r.seed,
+      leaf: "small",
+      leafSize: [0.06, 0.24],
+      greens: ["#49593a", "#5d6c48", "#747e54"],
+      stems: 9,
+      flowers: { count: 24, colour: "#c6b99c", size: 0.14 },
+    });
+    reed.name = `dali-coastal-west-reeds-${r.seed}`;
+    reed.position.set(rx, siteY(rx, rz) + 0.1, rz);
+    reed.rotation.y = (r.yawDeg * Math.PI) / 180;
+    root.add(reed);
+  }
+
+  // Both tall Canary Island date palms flanking the seaward facade of 6263501UF1366S_part1 (IMG_2281, IMG_2296, IMG_2298, IMG_2299, IMG_2989).
+  // Use trunk clearance (0.3 m) per photographed overhanging-canopy rule so the east palm near the paseo is not filtered out.
+  const palmSpecs = sea.coastalPalms?.length ? sea.coastalPalms : [{ id: "dali-coastal-palm-west", ...sea.coastalPalm }];
+  for (const palmSpec of palmSpecs) {
+    const [px, pz] = palmSpec.at as Vec2;
+    addPlant("palm", px, siteY(px, pz) + 0.05, pz, palmSpec.scale, 0.3);
+  }
 
   // 6. Northern Dalí hedges, flowering borders, bougainvillea climbers, arched-gateway wall lanterns & apron dog-waste bin.
   const north = data.northDaliDetails;

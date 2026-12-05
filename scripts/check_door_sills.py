@@ -130,10 +130,12 @@ assert dot((cam['x'], cam['z']), arch, out) > a['foot'], 'IMG_2283 camera stands
 
 
 def inner(t, side):
-    if side != a['flare']['side']:
-        return a['halfWidth']
     f = a['flare']
-    return a['halfWidth'] + f['extra'] * min(1, max(0, (t - f['from']) / (f['to'] - f['from'])))
+    if f['side'] != 'both' and side != f['side']:
+        return a['halfWidth']
+    u = min(1, max(0, (t - f['from']) / (f['to'] - f['from'])))
+    smooth = 0.5 - 0.5 * math.cos(math.pi * u)
+    return a['halfWidth'] + f['extra'] * smooth
 
 
 def surface(t):
