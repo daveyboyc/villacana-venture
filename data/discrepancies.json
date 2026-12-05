@@ -792,6 +792,23 @@
         "picasso_service_frontage.json:picasso-bin-yard"
       ],
       "note": "27 Nov 2026: found by the independent review of picasso-bin-store-finish (docs/reviews/picasso-bin-store-finish). Stage 3 (levels): check the yard floor, the street door's sill and the road at the door against the laser survey with scripts/lidar_check.py, then set the floor, the door and the ramp to one consistent level; the terrain file is generated and is not edited by hand."
+    },
+    {
+      "id": "barraka-boat-search-browser-test",
+      "area": "barraka-beach",
+      "kind": "completeness",
+      "task": "continuous-evidence-loop",
+      "status": "fixed",
+      "requests": [],
+      "description": "The Continuous evidence loop browser test (scripts/test_photo_map_browser.cjs) asserted that searching 'Barraka beach boat' returned exactly ['IMG_2223.jpg', 'IMG_2346.jpg', 'IMG_2347.jpg']. After commit a78bbf86 tagged IMG_3051.jpg ('Beach and a stranded boat over the picket rail', area barraka-beach), IMG_3051.jpg legitimately matched that search as well; PR #284 (1393d119) relaxed scripts/test_reference_index.py for IMG_3051.jpg but missed scripts/test_photo_map_browser.cjs.",
+      "sources": [
+        "IMG_2223.jpg",
+        "IMG_2346.jpg",
+        "IMG_2347.jpg",
+        "IMG_3051.jpg"
+      ],
+      "features": [],
+      "resolution": "2026-12-05: verified IMG_3051.jpg at full size shows a stranded boat on the beach over the boardwalk picket rail (genuine boat photo, not mis-tagged). Updated scripts/test_photo_map_browser.cjs to match #284: require all three Barraka barbecue-boat photos (IMG_2223.jpg, IMG_2346.jpg, IMG_2347.jpg) and keep the barbecue-boat caveat checks while allowing other non-barbecue boats (IMG_3051.jpg). No photo tags or geometry changed."
     }
   ]
 }

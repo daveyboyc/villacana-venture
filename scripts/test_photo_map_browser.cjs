@@ -21,8 +21,12 @@ const fs = require('node:fs');
     assert.equal(await page.locator('#photo-labels').isChecked(), true, 'photo IDs visible by default');
     await page.screenshot({path:'layout-checks.local/unified-map-desktop.png'});
     await page.fill('#photo-search', 'Barraka beach boat');
-    assert.deepEqual(await page.locator('.photo-result').evaluateAll(rows => rows.map(r => r.dataset.referenceId)), ['IMG_2223.jpg', 'IMG_2346.jpg', 'IMG_2347.jpg']);
-    await page.locator('.photo-result').first().click();
+    const boatResults = await page.locator('.photo-result').evaluateAll(rows => rows.map(r => ({ id: r.dataset.referenceId, label: r.querySelector('strong')?.textContent ?? '' })));
+    const barbecueBoats = ['IMG_2223.jpg', 'IMG_2346.jpg', 'IMG_2347.jpg'];
+    // Other boats on the beach (e.g. IMG_3051 stranded boat) may also match; keep the barbecue-boat caveat checks (#284).
+    for (const id of barbecueBoats) assert.ok(boatResults.some(r => r.id === id && r.label.includes('barbecue')), `expected barbecue boat ${id} in ${JSON.stringify(boatResults)}`);
+    for (const r of boatResults) if (!barbecueBoats.includes(r.id)) assert.ok(!r.label.includes('barbecue'), `unexpected barbecue label on ${r.id}: ${r.label}`);
+    await page.locator('.photo-result[data-reference-id="IMG_2223.jpg"]').click();
     assert.ok(page.url().includes('photo=IMG_2223.jpg'));
     await page.click('#copy-agent-reference');
     const copied = await page.evaluate(() => navigator.clipboard.readText());
