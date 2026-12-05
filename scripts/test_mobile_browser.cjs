@@ -127,6 +127,8 @@ const fs = require('node:fs');
     await touch('touchMove', [[1,147,343],[2,243,457]]);
     await touch('touchEnd', []);
     await mobile.waitForFunction(b => document.querySelector('#overview-controls').dataset.bearing !== b, bearing);
+    const twistedBearing = Number(await mobile.locator('#overview-controls').getAttribute('data-bearing'));
+    assert(twistedBearing > 0 && twistedBearing < 90, `clockwise two-finger twist rotates clockwise (bearing ${twistedBearing})`);
     await resort();
     await mobile.waitForFunction(() => document.querySelector('#overview-controls').dataset.bearing === '0');
     console.log('Phone details, hidden labels, one-finger pan, two-finger tilt, twist and pinch-to-point PASS');
@@ -136,6 +138,8 @@ const fs = require('node:fs');
     await waitDistance(before);
     assert(await distance() > before, 'overview pinch must zoom out beyond fit');
     await touch('touchEnd', []);
+    const pageViewport = await mobile.evaluate(() => ({ x: window.scrollX, y: window.scrollY, scale: window.visualViewport ? window.visualViewport.scale : 1 }));
+    assert.deepEqual(pageViewport, { x: 0, y: 0, scale: 1 }, 'touch gestures must not scroll or zoom the browser page');
     await resort();
     console.log('Overview zoom, pan and whole resort PASS');
     for (const viewport of [{width:390,height:844},{width:320,height:568},{width:844,height:390}]) {
