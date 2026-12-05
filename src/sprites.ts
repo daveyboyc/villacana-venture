@@ -122,7 +122,7 @@ export function addSprites(scene: THREE.Scene, kind: SpriteKind, places: SpriteP
  * size of the card it replaces, under public/models/.
  */
 const MODELS: Partial<Record<SpriteKind, string>> = {
-  bird_of_paradise: "plants/strelitzia", palm: "plants/palm", banana: "plants/banana", fan_palm: "plants/fan-palm-clump", cycad: "plants/cycad", yucca: "plants/yucca", hedge: "plants/hedge", hibiscus_hedge: "plants/hibiscus-hedge",
+  bird_of_paradise: "plants/strelitzia", palm: "plants/palm", banana: "plants/banana", fan_palm: "plants/fan-palm-clump", cycad: "plants/cycad", yucca: "plants/yucca", hedge: "plants/hedge", hibiscus_hedge: "plants/hibiscus-hedge", bougainvillea: "plants/bougainvillea",
   tree: "trees/broadleaf", feathery_tree: "trees/spreading-tree", pollarded_tree: "trees/pollarded-tree", gnarled_pollard: "trees/gnarled-pollard",
   umbrella_pine: "trees/umbrella-pine", norfolk_pine: "trees/norfolk-pine", eucalyptus: "trees/eucalyptus",
 };
@@ -195,6 +195,20 @@ function paint(kind: SpriteKind): THREE.CanvasTexture {
   texture.colorSpace = THREE.SRGBColorSpace;
   cache.set(kind, texture);
   return texture;
+}
+
+/** Single crossed-card preview for the asset gallery's phone-fallback view. */
+export function plantCardPreview(kind: SpriteKind): THREE.Group {
+  const { w, h, shadow } = SPRITE_SIZE[kind];
+  const card = new THREE.PlaneGeometry(w, h).translate(0, h / 2, 0);
+  const geometry = mergeGeometries([card, card.clone().rotateY(Math.PI / 2)])!;
+  const material = new THREE.MeshStandardMaterial({ map: paint(kind), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.9 });
+  if (kind in ATLAS_CELLS) void atlasFor(kind).then((texture) => { if (texture) { material.map = texture; material.needsUpdate = true; } });
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.castShadow = shadow;
+  const g = new THREE.Group();
+  g.add(mesh);
+  return g;
 }
 
 /** A few painterly strokes with a repeatable random wobble. */

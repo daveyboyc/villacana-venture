@@ -399,7 +399,11 @@ function loadCarGlb(modelUrl: string): Promise<THREE.Object3D | null> {
   return cached;
 }
 
-function normalizeExternalCar(source: THREE.Object3D, targetLength: number): THREE.Group | null {
+function normalizeExternalCar(
+  source: THREE.Object3D,
+  targetLength: number,
+  bodyMaterial?: THREE.Material,
+): THREE.Group | null {
   const clone = source.clone(true);
   clone.updateMatrixWorld(true);
 
@@ -425,6 +429,13 @@ function normalizeExternalCar(source: THREE.Object3D, targetLength: number): THR
   clone.traverse((obj) => {
     const mesh = obj as THREE.Mesh;
     if (mesh.isMesh) {
+      if (bodyMaterial) {
+        if (Array.isArray(mesh.material)) {
+          mesh.material = mesh.material.map((m) => (m.name === "car-paint" ? bodyMaterial : m));
+        } else if (mesh.material?.name === "car-paint") {
+          mesh.material = bodyMaterial;
+        }
+      }
       mesh.castShadow = true;
       mesh.receiveShadow = true;
     }
@@ -477,11 +488,14 @@ export function carParkCar(spec?: CarSpec): THREE.Group {
     addPart(group, geo.roofRails, mats.roofRail, `${name}-roof-rails`, true, true);
   }
 
-  if (spec?.modelUrl) {
-    const targetLength = spec.targetLength ?? 4.3;
-    void loadCarGlb(spec.modelUrl).then((loaded) => {
+  const smallScreen = typeof matchMedia === "function" && matchMedia("(max-width:700px), (max-height:500px)").matches;
+  const defaultGlb = `/models/cars/${style === "suv" ? "compact-suv" : style === "sedan" ? "sedan" : "compact-hatchback"}.glb`;
+  const modelUrl = spec?.modelUrl !== undefined ? spec.modelUrl : (smallScreen ? "" : defaultGlb);
+  if (modelUrl) {
+    const targetLength = spec?.targetLength ?? STYLE_DIMS[style].length;
+    void loadCarGlb(modelUrl).then((loaded) => {
       if (!loaded) return;
-      const normalized = normalizeExternalCar(loaded, targetLength);
+      const normalized = normalizeExternalCar(loaded, targetLength, bodyMat);
       if (!normalized) return;
       group.clear();
       group.add(normalized);
