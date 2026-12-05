@@ -262,7 +262,8 @@
       "photos": [
         "IMG_2275.jpg",
         "IMG_2289.jpg",
-        "IMG_2266.jpg"
+        "IMG_2266.jpg",
+        "IMG_2471.jpg"
       ],
       "model": "built",
       "compare": {
@@ -275,7 +276,7 @@
           77.5
         ]
       },
-      "note": "No step or riser: the pale tiled apron meets the Dalí asphalt flush, with a slot drain 2.5-3.2 m in from the road. A raised white planter of 0.4-0.6 m on the north side of the exit."
+      "note": "No step or riser: the pale tiled apron meets the Dalí asphalt flush, with a slot drain 2.5-3.2 m in from the road. A raised white planter of 0.4-0.6 m on the north side of the exit. 2026-12-05 audit (IMG_2471): flush at the Dalí asphalt, then the tiled apron itself ramps down about 0.30-0.38 m over 9-10 tile rows (~3.5-4.0 m) to the horizontal slot drain at the lower house-side footpath level (matching the 0.35 m drop in data/dali_strip_levels.json); left white kerb tapers from flush at the road to ~0.35 m at the drain."
     },
     {
       "id": "elena-south-sills",
@@ -611,7 +612,7 @@
       ],
       "model": "built",
       "task": "door-sills",
-      "note": "The house-side footpath stands a kerb above the asphalt; passage floors under the arches are flush with it, with a slot drain at the threshold."
+      "note": "The house-side footpath stands a kerb above the asphalt; passage floors under the arches are flush with it, with a slot drain at the threshold. 2026-12-05 audit WARNING: IMG_2556, IMG_2558, IMG_2703, IMG_2704, IMG_2291-2292 and PNOA-LiDAR (+0.20..+0.34 m) show the parking asphalt standing 0.25-0.35 m ABOVE this footpath (not below it); see dali-eva-patricia-parking-drop and discrepancy dali-eva-patricia-footpath-inverted."
     },
     {
       "id": "elena-walkway-east-steps",
@@ -805,6 +806,210 @@
       "model": "built",
       "task": "picasso-service-road-levels-and-beach",
       "note": "Survey only, 26 Nov 2026 (the photos show the road falling gently towards the sea but give no height): the 2020-21 ground model reads the forecourt by the hotel's low block at a median -1.09 m (p10-p90 -1.31 to -0.90) and the concrete lane at -1.70 m (-1.90 to -1.46), its west footway at -1.74 m. The terrain grid follows within 0.03-0.08 m (forecourt -1.08, lane -1.77, footway -1.83). The lane's footway kerb (photo-judged 0.12 m, IMG_2613, IMG_3067) is below the 1 m survey's resolution: across it the survey reads a median 0.00 m (range -0.21..+0.12, 19 places); it is drawn by the ground plan's kerb edge."
+    },
+    {
+      "id": "dali-north-plateau-drop",
+      "area": "dali",
+      "type": "ramp",
+      "from": "the house-side footpath north of the northern arched gateway",
+      "rise": [
+        0.4,
+        0.58
+      ],
+      "confidence": "medium",
+      "at": [
+        -203.0,
+        44.0
+      ],
+      "atAccuracy": 5,
+      "compare": {
+        "low": [
+          -199.5,
+          51.1
+        ],
+        "high": [
+          -206.5,
+          36.3
+        ]
+      },
+      "photos": [
+        "IMG_2472.jpg",
+        "IMG_3089.jpg",
+        "IMG_2267.jpg"
+      ],
+      "model": "missing",
+      "task": "ground-plan-dali",
+      "note": "2026-12-05 audit: PNOA-LiDAR shows the northern block (6165501UF1366N_part2-5 at +1.74..+1.79 m) sitting 0.55-0.58 m above the Cervantes block (6265201UF1366N_part2-4 at +1.15..+1.19 m), with the house-side footpath dropping 0.44 m between s=50 and s=64 m while the road stays ~+1.65..+1.72 m. The far background of IMG_2472, IMG_3089 and IMG_2267 shows the tiled footpath and its left white retaining kerb curving and climbing steeply northward past the northern arched gateway. Needs close-up ground photos (request dali-north-stretch-walk) to confirm ramp vs steps."
+    },
+    {
+      "id": "dali-north-arch-step",
+      "area": "dali",
+      "type": "steps",
+      "from": "the lower house-side footpath at the northern arched gateway",
+      "rise": [
+        0.15,
+        0.2
+      ],
+      "confidence": "high",
+      "risers": 1,
+      "at": [
+        -196.0,
+        62.5
+      ],
+      "atAccuracy": 3,
+      "photos": [
+        "IMG_2478.jpg",
+        "IMG_2477.jpg"
+      ],
+      "model": "missing",
+      "task": "ground-plan-dali",
+      "note": "2026-12-05 audit: IMG_2478 shows a crisp 1-riser step (~0.15-0.18 m, terracotta/brick nosing course) stepping down from the parking-level terracotta crossing apron to the lower house-side tiled footpath, with a full-width recessed slot drain across the archway sill and a sloping white cheek wall descending from the raised lawn bed on the right."
+    },
+    {
+      "id": "dali-eva-corner-ramp",
+      "area": "dali",
+      "type": "ramp",
+      "from": "the sunken Dalí house-side footpath south of Calle Eva",
+      "rise": [
+        0.35,
+        0.5
+      ],
+      "confidence": "high",
+      "run": [
+        4.0,
+        6.0
+      ],
+      "at": [
+        -163.6,
+        124.2
+      ],
+      "atAccuracy": 3,
+      "compare": {
+        "low": [
+          -162.7,
+          126.1
+        ],
+        "high": [
+          -164.6,
+          122.3
+        ]
+      },
+      "photos": [
+        "IMG_2552.jpg",
+        "IMG_2551.jpg",
+        "IMG_2704.jpg"
+      ],
+      "model": "missing",
+      "task": "ground-plan-dali",
+      "note": "2026-12-05 audit: major plateau transition between the middle block (6265801UF1366N_part3 at +1.18 m) and the Calle Marta / Eva south block (6264401UF1366S_part3 at +0.63-0.69 m). PNOA-LiDAR drops 0.40 m in 4.3 m (-11.1% grade) right where IMG_2552 shows the terracotta footpath curving out of Calle Eva down a ramp to a recessed red slotted drain grate before turning south along the sunken footpath (IMG_2704). Needs an explicit terrain.json ramp and crisp curved kerbs."
+    },
+    {
+      "id": "dali-eva-patricia-parking-drop",
+      "area": "dali",
+      "type": "retaining-wall",
+      "from": "the Dalí house-side footpath beside CALLE MARTA 1-19",
+      "rise": [
+        0.25,
+        0.35
+      ],
+      "confidence": "high",
+      "at": [
+        -157.5,
+        145.5
+      ],
+      "atAccuracy": 3,
+      "compare": {
+        "low": [
+          -153.7,
+          143.9
+        ],
+        "high": [
+          -161.8,
+          147.8
+        ]
+      },
+      "photos": [
+        "IMG_2704.jpg",
+        "IMG_2556.jpg",
+        "IMG_2558.jpg",
+        "IMG_2703.jpg",
+        "IMG_2291.jpg",
+        "IMG_2292.jpg"
+      ],
+      "model": "differs",
+      "task": "ground-plan-dali",
+      "note": "2026-12-05 audit: PNOA-LiDAR (+0.20..+0.34 m) and six ground photos prove the Dalí parking asphalt stands 0.25-0.35 m ABOVE the house-side terracotta footpath from Calle Eva to Calle Patricia (not below it as door_sills.json dali-footpath-kerb currently models). Along the northern ~17 m (IMG_2704, IMG_2556) a narrow grass strip banks steeply down from the asphalt kerb to the footpath kerb; south of the grass strip (IMG_2558, IMG_2703) a vertical white retaining kerb wall holds up the parking bays with a sunken narrow flower bed along its foot. Needs a terrain.json steps breakline and reversal of dali-footpath-kerb."
+    },
+    {
+      "id": "dali-patricia-mouth-ramp",
+      "area": "dali",
+      "type": "ramp",
+      "from": "Calle Patricia at the transverse slot drain",
+      "rise": [
+        0.2,
+        0.3
+      ],
+      "confidence": "high",
+      "run": [
+        1.8,
+        2.4
+      ],
+      "at": [
+        -147.0,
+        167.2
+      ],
+      "atAccuracy": 3,
+      "compare": {
+        "low": [
+          -142.9,
+          165.2
+        ],
+        "high": [
+          -151.0,
+          169.1
+        ]
+      },
+      "photos": [
+        "IMG_2701.jpg",
+        "IMG_2293.jpg"
+      ],
+      "model": "missing",
+      "task": "ground-plan-dali",
+      "note": "2026-12-05 audit: IMG_2701 and IMG_2293 show a crisp 5-tile (~2.0 m) terracotta tiled ramp bounded by white kerbs descending 0.25-0.30 m from the raised Dalí parking asphalt down to the Calle Patricia terracotta lane (LiDAR diff +0.21 m across the 2 m grid). A sloped dark-green diamond-plate utility hatch steps down alongside its north kerb and a transverse recessed slot drain crosses the foot of the ramp."
+    },
+    {
+      "id": "dali-jorge-mouth-entry",
+      "area": "dali",
+      "type": "level",
+      "from": "the Dalí parking asphalt",
+      "rise": [
+        0.0,
+        0.1
+      ],
+      "confidence": "high",
+      "at": [
+        -135.8,
+        188.5
+      ],
+      "atAccuracy": 3,
+      "compare": {
+        "low": [
+          -140.2,
+          190.5
+        ],
+        "high": [
+          -131.5,
+          186.5
+        ]
+      },
+      "photos": [
+        "IMG_2696.jpg",
+        "IMG_2697.jpg",
+        "IMG_2698.jpg",
+        "IMG_2280.jpg"
+      ],
+      "model": "none",
+      "note": "2026-12-05 audit: IMG_2696-2698 and IMG_2280 confirm the Calle Jorge crazy-paving sandstone flagstone path meets the Dalí asphalt flush across a smooth concrete threshold apron between low white flank kerbs (no steps; LiDAR diff +0.035 m across the entry)."
     }
   ],
   "photosWanted": [
@@ -831,6 +1036,14 @@
     {
       "for": "paseo-east-end-height",
       "ask": "At the east end of the sandstone wall by Calle Guillermo, take a side-on photograph showing the paseo surface, wall foot, coping and garden floor together, with a person or measured reference beside the wall. Also photograph along the paseo towards the main-pool lawn, including any ramp, step or change of grade. This distinguishes paseo rise from gardens falling while retaining the established pool level."
+    },
+    {
+      "for": "dali-north-plateau-drop",
+      "ask": "Walk Pintor Dalí north of the northern arched gateway (s=0-75 m, up to the Juan Gris corner): one photo every 15 m along both the parking aisle and the house-side footpath, plus a side-on view of the ~0.5 m climb between 6265201UF1366N_part3 and 6165501UF1366N_part2 to confirm whether it is a curved ramp or steps."
+    },
+    {
+      "for": "dali-west-patios-w1-w3",
+      "ask": "Ground-level views of the west front garden entries and patios W1-W3 north of the Calle de Jorge tunnel (s=220-242 m) showing whether the patios sit level with the parking or step up to 6263501UF1366S_part1's +0.64 m floor datum."
     }
   ]
 }
