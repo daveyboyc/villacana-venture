@@ -2,13 +2,16 @@ import "./app.css";
 import "./blueprint";
 import { detectDeviceType, initAnalytics, trackEvent } from "./analytics";
 import { asset } from "./asset";
+import type { AssetsGallery } from "./assets-gallery";
 
 initAnalytics();
 
-type View = "map" | "overview" | "walk" | "fps";
+type View = "map" | "overview" | "walk" | "fps" | "assets";
 const mapPage = document.querySelector<HTMLElement>("#map-page")!;
 const scenePage = document.querySelector<HTMLElement>("#scene-page")!;
+const assetsPage = document.querySelector<HTMLElement>("#assets-page")!;
 const frame = document.querySelector<HTMLIFrameElement>("#resort-scene")!;
+let assetsGallery: AssetsGallery | null = null;
 let selectedPoint: number[] | null = null;
 let currentView: View | null = null;
 let frameRotation = 26;
@@ -28,9 +31,21 @@ function setView(view: View, history = true): void {
   currentView = view;
   frame.contentWindow?.postMessage({type:"villacana-controls-reset"},location.origin);
   document.body.dataset.appView = view;
-  mapPage.hidden = view !== "map"; scenePage.hidden = view === "map";
-  for (const mode of ["map", "overview", "walk", "fps"] as const) document.querySelector(`#view-${mode}`)!.setAttribute("aria-pressed", String(mode === view));
-  if (view !== "map") {
+  mapPage.hidden = view !== "map";
+  scenePage.hidden = view === "map" || view === "assets";
+  assetsPage.hidden = view !== "assets";
+  for (const mode of ["map", "overview", "walk", "fps", "assets"] as const) document.querySelector(`#view-${mode}`)!.setAttribute("aria-pressed", String(mode === view));
+  if (view === "assets") {
+    document.querySelectorAll<HTMLDialogElement>("dialog[open]").forEach(d => d.close());
+    void import("./assets-gallery").then(({ AssetsGallery }) => {
+      if (currentView !== "assets") return;
+      assetsGallery ??= new AssetsGallery(assetsPage);
+      assetsGallery.open(new URL(location.href).searchParams);
+    });
+  } else {
+    assetsGallery?.close();
+  }
+  if (view !== "map" && view !== "assets") {
     const scene = new URL(asset("/slice.html"), location.href);
     scene.searchParams.set("pool", "north,middle,south,main");
     scene.searchParams.set("embedded", "1");
@@ -62,7 +77,7 @@ function setView(view: View, history = true): void {
   }
   window.dispatchEvent(new Event("resize"));
 }
-for (const view of ["map", "overview", "walk", "fps"] as const) document.querySelector(`#view-${view}`)!.addEventListener("click", () => setView(view));
+for (const view of ["map", "overview", "walk", "fps", "assets"] as const) document.querySelector(`#view-${view}`)!.addEventListener("click", () => setView(view));
 // Arrow keys and WASD move the 3D view even while focus is on the page around it.
 for (const type of ["keydown", "keyup"] as const) window.addEventListener(type, e => {
   if (scenePage.hidden || e.metaKey || e.ctrlKey || e.altKey || !/^(Arrow(Up|Down|Left|Right)|Key[WASD])$/.test(e.code)) return;
@@ -79,7 +94,7 @@ window.addEventListener('visit-silvia',()=>{
 });
 const requestedView=():View=>{
   const url=new URL(location.href),mode=url.searchParams.get('view');
-  return mode==='map'||mode==='walk'||mode==='fps'?mode:mode==='overview'||!url.searchParams.has('photo')?'overview':'map';
+  return mode==='map'||mode==='walk'||mode==='fps'||mode==='assets'?mode:mode==='overview'||!url.searchParams.has('photo')?'overview':'map';
 };
 window.addEventListener("popstate", () => setView(requestedView(),false));
 window.addEventListener("reference-selected", ((event: CustomEvent<{ id: string; label: string; point: number[] | null; camera: number[] | null }>) => {
