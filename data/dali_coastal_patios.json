@@ -1,0 +1,1136 @@
+{
+  "id": "dali-coastal-patios",
+  "name": "Seaward Pintor Dal\u00ed & coastal gate front gardens, patios and enclosing walls",
+  "checkedAt": "2026-12-05",
+  "evidence": [
+    "IMG_2281.jpg",
+    "IMG_2282.jpg",
+    "IMG_2283.jpg",
+    "IMG_2294.jpg",
+    "IMG_2295.jpg",
+    "IMG_2296.jpg",
+    "IMG_2298.jpg",
+    "IMG_2299.jpg",
+    "IMG_2637.jpg",
+    "IMG_2638.jpg",
+    "IMG_2984.jpg",
+    "IMG_2989.jpg"
+  ],
+  "trust": "Front gardens, terraced patios, low white kerbs and white garden/patio walls wrapping the west, south-west and seaward (south) faces of 6263501UF1366S_part1 beside the Calle de Jorge tunnel approach and Dal\u00ed coastal gate. Traced from Esri World Imagery zoom 19 (public/map/ground.jpg) and Apple Maps top-down, cross-checked against IMG_2281-2283, IMG_2294-2299, IMG_2637-2638, IMG_2984 and IMG_2989 (~0.5-1 m aerial precision; west patios W1-W3 inferred from aerial/Apple Maps).",
+  "westRowYaw": 0.5622,
+  "southRowYaw": 2.1115,
+  "patios": [
+    {
+      "id": "dali-west-patio-1",
+      "name": "Pintor Dal\u00ed \u00b7 west front patio 1 (north of Calle de Jorge arch)",
+      "side": "west",
+      "surface": "terracotta",
+      "ring": [
+        [
+          -127.34,
+          192.16
+        ],
+        [
+          -129.59,
+          193.58
+        ],
+        [
+          -126.39,
+          198.65
+        ],
+        [
+          -124.15,
+          197.24
+        ]
+      ],
+      "evidence": [
+        "IMG_2281.jpg",
+        "IMG_2283.jpg"
+      ],
+      "trust": "Front patio along the west face of 6263501UF1366S_part1 traced from Esri World Imagery zoom 19 and Apple Maps top-down, with W4 beside the tunnel approach corroborated by IMG_2283, IMG_2294, IMG_2295 and IMG_2984 (~0.5-1 m aerial precision)."
+    },
+    {
+      "id": "dali-west-patio-2",
+      "name": "Pintor Dal\u00ed \u00b7 west front patio 2",
+      "side": "west",
+      "surface": "terracotta",
+      "ring": [
+        [
+          -124.17,
+          197.49
+        ],
+        [
+          -126.62,
+          199.03
+        ],
+        [
+          -123.16,
+          204.53
+        ],
+        [
+          -120.7,
+          202.99
+        ]
+      ],
+      "evidence": [
+        "IMG_2281.jpg",
+        "IMG_2283.jpg"
+      ],
+      "trust": "Front patio along the west face of 6263501UF1366S_part1 traced from Esri World Imagery zoom 19 and Apple Maps top-down, with W4 beside the tunnel approach corroborated by IMG_2283, IMG_2294, IMG_2295 and IMG_2984 (~0.5-1 m aerial precision)."
+    },
+    {
+      "id": "dali-west-patio-3",
+      "name": "Pintor Dal\u00ed \u00b7 west front patio 3",
+      "side": "west",
+      "surface": "terracotta",
+      "ring": [
+        [
+          -120.22,
+          202.92
+        ],
+        [
+          -123.39,
+          204.92
+        ],
+        [
+          -120.94,
+          208.81
+        ],
+        [
+          -117.76,
+          206.81
+        ]
+      ],
+      "evidence": [
+        "IMG_2281.jpg",
+        "IMG_2283.jpg"
+      ],
+      "trust": "Front patio along the west face of 6263501UF1366S_part1 traced from Esri World Imagery zoom 19 and Apple Maps top-down, with W4 beside the tunnel approach corroborated by IMG_2283, IMG_2294, IMG_2295 and IMG_2984 (~0.5-1 m aerial precision)."
+    },
+    {
+      "id": "dali-west-patio-4",
+      "name": "Pintor Dal\u00ed \u00b7 west front patio 4 (beside Calle de Jorge arch)",
+      "side": "west",
+      "surface": "terracotta",
+      "ring": [
+        [
+          -118.21,
+          207.32
+        ],
+        [
+          -121.08,
+          209.14
+        ],
+        [
+          -118.31,
+          213.54
+        ],
+        [
+          -115.44,
+          211.72
+        ]
+      ],
+      "evidence": [
+        "IMG_2283.jpg",
+        "IMG_2294.jpg",
+        "IMG_2295.jpg",
+        "IMG_2984.jpg"
+      ],
+      "trust": "Front patio along the west face of 6263501UF1366S_part1 traced from Esri World Imagery zoom 19 and Apple Maps top-down, with W4 beside the tunnel approach corroborated by IMG_2283, IMG_2294, IMG_2295 and IMG_2984 (~0.5-1 m aerial precision)."
+    },
+    {
+      "id": "dali-sw-corner-patio",
+      "name": "Pintor Dal\u00ed \u00b7 south-west corner walled front patio",
+      "side": "southwest",
+      "surface": "terracotta",
+      "ring": [
+        [
+          -114.39,
+          217.39
+        ],
+        [
+          -116.64,
+          218.81
+        ],
+        [
+          -115.7,
+          221.65
+        ],
+        [
+          -114.2,
+          224.25
+        ],
+        [
+          -110.83,
+          223.05
+        ],
+        [
+          -112.59,
+          220.26
+        ]
+      ],
+      "evidence": [
+        "IMG_2296.jpg",
+        "IMG_2989.jpg",
+        "IMG_2282.jpg"
+      ],
+      "trust": "Terracotta-tiled front patio wrapping the SW corner of 6263501UF1366S_part1 behind a level white garden wall (topY 2.08 m), traced from Apple Maps top-down and Esri World Imagery and confirmed by IMG_2296 and IMG_2989 (~0.5-1 m)."
+    },
+    {
+      "id": "dali-south-patio-1",
+      "name": "Seaward front patio 1 (west, beside SW palm)",
+      "side": "south",
+      "surface": "cream-tile",
+      "ring": [
+        [
+          -110.66,
+          222.95
+        ],
+        [
+          -105.94,
+          220.12
+        ],
+        [
+          -104.27,
+          222.9
+        ],
+        [
+          -108.99,
+          225.73
+        ]
+      ],
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Bright pale-tiled seaward front patio on the south facade of 6263501UF1366S_part1, traced from Esri World Imagery zoom 19 and Apple Maps and corroborated by IMG_2298 and IMG_2299 (~0.5 m)."
+    },
+    {
+      "id": "dali-south-patio-2",
+      "name": "Seaward front patio 2",
+      "side": "south",
+      "surface": "cream-tile",
+      "ring": [
+        [
+          -105.69,
+          219.96
+        ],
+        [
+          -100.97,
+          217.13
+        ],
+        [
+          -99.3,
+          219.92
+        ],
+        [
+          -104.01,
+          222.75
+        ]
+      ],
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Bright pale-tiled seaward front patio on the south facade of 6263501UF1366S_part1, traced from Esri World Imagery zoom 19 and Apple Maps and corroborated by IMG_2298 and IMG_2299 (~0.5 m)."
+    },
+    {
+      "id": "dali-south-patio-3",
+      "name": "Seaward front patio 3",
+      "side": "south",
+      "surface": "cream-tile",
+      "ring": [
+        [
+          -100.71,
+          216.98
+        ],
+        [
+          -95.83,
+          214.04
+        ],
+        [
+          -94.15,
+          216.83
+        ],
+        [
+          -99.04,
+          219.76
+        ]
+      ],
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Bright pale-tiled seaward front patio on the south facade of 6263501UF1366S_part1, traced from Esri World Imagery zoom 19 and Apple Maps and corroborated by IMG_2298 and IMG_2299 (~0.5 m)."
+    },
+    {
+      "id": "dali-south-patio-4",
+      "name": "Seaward front patio 4 (east, beside SE palm)",
+      "side": "south",
+      "surface": "cream-tile",
+      "ring": [
+        [
+          -95.57,
+          213.89
+        ],
+        [
+          -90.85,
+          211.06
+        ],
+        [
+          -89.39,
+          213.5
+        ],
+        [
+          -94.1,
+          216.33
+        ]
+      ],
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Bright pale-tiled seaward front patio on the south facade of 6263501UF1366S_part1, traced from Esri World Imagery zoom 19 and Apple Maps and corroborated by IMG_2298 and IMG_2299 (~0.5 m)."
+    }
+  ],
+  "gardens": [
+    {
+      "id": "dali-west-garden-1",
+      "name": "Pintor Dal\u00ed \u00b7 west front front garden bed 1 (north of Calle de Jorge arch)",
+      "surface": "lawn",
+      "ring": [
+        [
+          -129.59,
+          193.58
+        ],
+        [
+          -130.83,
+          194.36
+        ],
+        [
+          -128.08,
+          199.72
+        ],
+        [
+          -126.39,
+          198.65
+        ]
+      ],
+      "evidence": [
+        "IMG_2281.jpg",
+        "IMG_2283.jpg"
+      ],
+      "trust": "Front garden strip between west front patio and parking-bay kerb, traced from Esri World Imagery and Apple Maps (W4 directly photographed in IMG_2283, IMG_2294, IMG_2984)."
+    },
+    {
+      "id": "dali-west-garden-2",
+      "name": "Pintor Dal\u00ed \u00b7 west front front garden bed 2",
+      "surface": "lawn",
+      "ring": [
+        [
+          -126.62,
+          199.03
+        ],
+        [
+          -127.99,
+          199.9
+        ],
+        [
+          -125.01,
+          205.7
+        ],
+        [
+          -123.16,
+          204.53
+        ]
+      ],
+      "evidence": [
+        "IMG_2281.jpg",
+        "IMG_2283.jpg"
+      ],
+      "trust": "Front garden strip between west front patio and parking-bay kerb, traced from Esri World Imagery and Apple Maps (W4 directly photographed in IMG_2283, IMG_2294, IMG_2984)."
+    },
+    {
+      "id": "dali-west-garden-3",
+      "name": "Pintor Dal\u00ed \u00b7 west front front garden bed 3",
+      "surface": "lawn",
+      "ring": [
+        [
+          -123.39,
+          204.92
+        ],
+        [
+          -124.92,
+          205.88
+        ],
+        [
+          -122.81,
+          209.99
+        ],
+        [
+          -120.94,
+          208.81
+        ]
+      ],
+      "evidence": [
+        "IMG_2281.jpg",
+        "IMG_2283.jpg"
+      ],
+      "trust": "Front garden strip between west front patio and parking-bay kerb, traced from Esri World Imagery and Apple Maps (W4 directly photographed in IMG_2283, IMG_2294, IMG_2984)."
+    },
+    {
+      "id": "dali-west-garden-4",
+      "name": "Pintor Dal\u00ed \u00b7 west front front garden bed 4 (beside Calle de Jorge arch)",
+      "surface": "soil",
+      "ring": [
+        [
+          -121.08,
+          209.14
+        ],
+        [
+          -122.72,
+          210.17
+        ],
+        [
+          -120.17,
+          215.18
+        ],
+        [
+          -119.94,
+          214.79
+        ],
+        [
+          -119.58,
+          214.34
+        ],
+        [
+          -118.31,
+          213.54
+        ]
+      ],
+      "evidence": [
+        "IMG_2283.jpg",
+        "IMG_2294.jpg",
+        "IMG_2984.jpg"
+      ],
+      "trust": "Front garden strip between west front patio and parking-bay kerb, traced from Esri World Imagery and Apple Maps (W4 directly photographed in IMG_2283, IMG_2294, IMG_2984)."
+    },
+    {
+      "id": "dali-tunnel-south-garden",
+      "name": "Pintor Dal\u00ed \u00b7 planted front garden south of Calle de Jorge approach",
+      "surface": "soil",
+      "ring": [
+        [
+          -114.51,
+          214.22
+        ],
+        [
+          -118.19,
+          216.53
+        ],
+        [
+          -118.76,
+          216.67
+        ],
+        [
+          -119.21,
+          216.71
+        ],
+        [
+          -117.53,
+          219.37
+        ],
+        [
+          -114.39,
+          217.39
+        ],
+        [
+          -115.59,
+          215.49
+        ],
+        [
+          -114.24,
+          214.65
+        ]
+      ],
+      "evidence": [
+        "IMG_2283.jpg",
+        "IMG_2294.jpg",
+        "IMG_2295.jpg"
+      ],
+      "trust": "Planted garden bed immediately south of the flagstone tunnel approach (blue plumbago, pink hibiscus, clipped green hedge against the arch pier), backed by a low white kerb meeting the right curved flare kerb flush (IMG_2283, IMG_2294, IMG_2295)."
+    },
+    {
+      "id": "dali-sw-planted-border",
+      "name": "Pintor Dal\u00ed \u00b7 curved planted border beside coastal concrete apron",
+      "surface": "soil",
+      "ring": [
+        [
+          -116.64,
+          218.81
+        ],
+        [
+          -117.53,
+          219.37
+        ],
+        [
+          -116.85,
+          221.55
+        ],
+        [
+          -115.85,
+          223.45
+        ],
+        [
+          -114.75,
+          225.35
+        ],
+        [
+          -113.55,
+          227.35
+        ],
+        [
+          -114.2,
+          224.25
+        ],
+        [
+          -115.7,
+          221.65
+        ]
+      ],
+      "evidence": [
+        "IMG_2296.jpg",
+        "IMG_2989.jpg",
+        "IMG_2282.jpg"
+      ],
+      "trust": "Curved ~0.85 m wide kerbed planting strip outside the SW white patio wall along the concrete turning apron, planted with bougainvillea, orange lantana, yellow flowers and clipped green shrubs (IMG_2296, IMG_2989)."
+    },
+    {
+      "id": "dali-south-seaward-lawn",
+      "name": "Seaward green lawn between 6263501UF1366S_part1 patios and paseo retaining wall",
+      "surface": "lawn",
+      "ring": [
+        [
+          -110.83,
+          223.05
+        ],
+        [
+          -114.2,
+          224.25
+        ],
+        [
+          -113.55,
+          227.35
+        ],
+        [
+          -112.25,
+          228.15
+        ],
+        [
+          -111.55,
+          230.52
+        ],
+        [
+          -109.0,
+          228.73
+        ],
+        [
+          -106.39,
+          227.17
+        ],
+        [
+          -103.64,
+          225.82
+        ],
+        [
+          -100.93,
+          224.47
+        ],
+        [
+          -98.63,
+          222.94
+        ],
+        [
+          -96.44,
+          220.93
+        ],
+        [
+          -94.23,
+          218.9
+        ],
+        [
+          -92.01,
+          216.86
+        ],
+        [
+          -89.65,
+          214.99
+        ],
+        [
+          -87.8,
+          211.8
+        ],
+        [
+          -90.61,
+          210.91
+        ]
+      ],
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg",
+        "IMG_2637.jpg",
+        "IMG_2638.jpg"
+      ],
+      "trust": "Seaward lawn strip between the four south front patios of 6263501UF1366S_part1, the white west garden end wall and the yellow sandstone paseo retaining wall, sitting cleanly below the sandstone coping (IMG_2298, IMG_2637, Esri aerial)."
+    }
+  ],
+  "walls": [
+    {
+      "id": "dali-west-patio-div-12",
+      "name": "Pintor Dal\u00ed \u00b7 west patio divider wall (12)",
+      "points": [
+        [
+          -124.14,
+          197.35
+        ],
+        [
+          -126.59,
+          198.9
+        ]
+      ],
+      "height": 1.45,
+      "thickness": 0.2,
+      "solid": true,
+      "evidence": [
+        "IMG_2283.jpg",
+        "IMG_2294.jpg"
+      ],
+      "trust": "White garden/patio dividing wall along the west frontage of 6263501UF1366S_part1, inferred from Apple Maps top-down and Esri World Imagery (~1 m)."
+    },
+    {
+      "id": "dali-west-patio-div-23",
+      "name": "Pintor Dal\u00ed \u00b7 west patio divider wall (23)",
+      "points": [
+        [
+          -120.44,
+          202.94
+        ],
+        [
+          -123.36,
+          204.78
+        ]
+      ],
+      "height": 1.45,
+      "thickness": 0.2,
+      "solid": true,
+      "evidence": [
+        "IMG_2283.jpg",
+        "IMG_2294.jpg"
+      ],
+      "trust": "White garden/patio dividing wall along the west frontage of 6263501UF1366S_part1, inferred from Apple Maps top-down and Esri World Imagery (~1 m)."
+    },
+    {
+      "id": "dali-west-patio-div-34",
+      "name": "Pintor Dal\u00ed \u00b7 west patio divider wall (34)",
+      "points": [
+        [
+          -118.01,
+          207.08
+        ],
+        [
+          -121.14,
+          209.05
+        ]
+      ],
+      "height": 1.45,
+      "thickness": 0.2,
+      "solid": true,
+      "evidence": [
+        "IMG_2283.jpg",
+        "IMG_2294.jpg"
+      ],
+      "trust": "White garden/patio dividing wall along the west frontage of 6263501UF1366S_part1, inferred from Apple Maps top-down and Esri World Imagery (~1 m)."
+    },
+    {
+      "id": "dali-west-patio-4-front-wall",
+      "name": "Pintor Dal\u00ed \u00b7 west patio 4 front wall",
+      "points": [
+        [
+          -121.14,
+          209.05
+        ],
+        [
+          -118.95,
+          212.52
+        ]
+      ],
+      "height": 1.35,
+      "thickness": 0.2,
+      "solid": true,
+      "evidence": [
+        "IMG_2283.jpg",
+        "IMG_2294.jpg",
+        "IMG_2984.jpg"
+      ],
+      "trust": "Low white garden wall fronting the patio immediately north of the Calle de Jorge tunnel approach, traced from Apple Maps and Esri aerial."
+    },
+    {
+      "id": "dali-sw-patio-wall",
+      "name": "Pintor Dal\u00ed \u00b7 south-west patio enclosing white wall",
+      "points": [
+        [
+          -114.39,
+          217.39
+        ],
+        [
+          -116.64,
+          218.81
+        ],
+        [
+          -115.7,
+          221.65
+        ],
+        [
+          -114.2,
+          224.25
+        ]
+      ],
+      "height": 1.65,
+      "topY": 2.08,
+      "thickness": 0.22,
+      "solid": true,
+      "evidence": [
+        "IMG_2296.jpg",
+        "IMG_2989.jpg",
+        "IMG_2282.jpg"
+      ],
+      "trust": "Solid level-topped white patio garden wall behind the ~0.85 m wide curved planted border and red-and-white bollard at the SW corner of 6263501UF1366S_part1 (IMG_2296, IMG_2989)."
+    },
+    {
+      "id": "dali-coastal-garden-end-wall",
+      "name": "Pintor Dal\u00ed \u00b7 tall white west garden wall to paseo corner",
+      "points": [
+        [
+          -114.2,
+          224.25
+        ],
+        [
+          -113.55,
+          227.35
+        ],
+        [
+          -112.25,
+          228.15
+        ],
+        [
+          -111.55,
+          230.52
+        ]
+      ],
+      "height": 1.75,
+      "topY": 1.88,
+      "thickness": 0.24,
+      "solid": true,
+      "evidence": [
+        "IMG_2282.jpg",
+        "IMG_2296.jpg",
+        "IMG_2298.jpg",
+        "IMG_2637.jpg",
+        "IMG_2638.jpg",
+        "IMG_2989.jpg"
+      ],
+      "trust": "Level-topped white garden wall (topY 1.88 m, clearly below the 2.24 m coastal mesh top) enclosing the west side of the seaward lawn of 6263501UF1366S_part1: presents its broad sunlit west face behind the left coastal mesh panel in IMG_2282, IMG_2296 and IMG_2989, and forms the white end wall/pier where the yellow sandstone paseo retaining wall ends in IMG_2637, IMG_2638 and IMG_2298."
+    },
+    {
+      "id": "dali-south-patio-1-front-w",
+      "name": "Seaward front patio 1 (west, beside SW palm) \u00b7 low white front wall (west)",
+      "points": [
+        [
+          -108.99,
+          225.73
+        ],
+        [
+          -107.1,
+          224.6
+        ]
+      ],
+      "height": 1.05,
+      "topY": 1.15,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    {
+      "id": "dali-south-patio-1-front-e",
+      "name": "Seaward front patio 1 (west, beside SW palm) \u00b7 low white front wall (east)",
+      "points": [
+        [
+          -106.16,
+          224.03
+        ],
+        [
+          -104.27,
+          222.9
+        ]
+      ],
+      "height": 1.05,
+      "topY": 1.15,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    {
+      "id": "dali-south-patio-2-front-w",
+      "name": "Seaward front patio 2 \u00b7 low white front wall (west)",
+      "points": [
+        [
+          -104.01,
+          222.75
+        ],
+        [
+          -102.13,
+          221.62
+        ]
+      ],
+      "height": 1.05,
+      "topY": 1.15,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    {
+      "id": "dali-south-patio-2-front-e",
+      "name": "Seaward front patio 2 \u00b7 low white front wall (east)",
+      "points": [
+        [
+          -101.18,
+          221.05
+        ],
+        [
+          -99.3,
+          219.92
+        ]
+      ],
+      "height": 1.05,
+      "topY": 1.15,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    {
+      "id": "dali-south-patio-3-front-w",
+      "name": "Seaward front patio 3 \u00b7 low white front wall (west)",
+      "points": [
+        [
+          -99.04,
+          219.76
+        ],
+        [
+          -97.07,
+          218.58
+        ]
+      ],
+      "height": 1.05,
+      "topY": 1.15,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    {
+      "id": "dali-south-patio-3-front-e",
+      "name": "Seaward front patio 3 \u00b7 low white front wall (east)",
+      "points": [
+        [
+          -96.13,
+          218.01
+        ],
+        [
+          -94.15,
+          216.83
+        ]
+      ],
+      "height": 1.05,
+      "topY": 1.15,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    {
+      "id": "dali-south-patio-4-front-w",
+      "name": "Seaward front patio 4 (east, beside SE palm) \u00b7 low white front wall (west)",
+      "points": [
+        [
+          -94.1,
+          216.33
+        ],
+        [
+          -92.22,
+          215.2
+        ]
+      ],
+      "height": 1.05,
+      "topY": 1.15,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    {
+      "id": "dali-south-patio-4-front-e",
+      "name": "Seaward front patio 4 (east, beside SE palm) \u00b7 low white front wall (east)",
+      "points": [
+        [
+          -91.27,
+          214.63
+        ],
+        [
+          -89.39,
+          213.5
+        ]
+      ],
+      "height": 1.05,
+      "topY": 1.15,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white plastered front patio wall with thin coping facing the seaward lawn and paseo (IMG_2298)."
+    },
+    {
+      "id": "dali-south-patio-end-w",
+      "name": "Seaward patio dividing wall (w)",
+      "points": [
+        [
+          -110.7,
+          222.97
+        ],
+        [
+          -109.03,
+          225.76
+        ]
+      ],
+      "height": 1.22,
+      "topY": 1.28,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial)."
+    },
+    {
+      "id": "dali-south-patio-div-12",
+      "name": "Seaward patio dividing wall (12)",
+      "points": [
+        [
+          -105.81,
+          220.04
+        ],
+        [
+          -104.14,
+          222.83
+        ]
+      ],
+      "height": 1.22,
+      "topY": 1.32,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial)."
+    },
+    {
+      "id": "dali-south-patio-div-23",
+      "name": "Seaward patio dividing wall (23)",
+      "points": [
+        [
+          -100.84,
+          217.05
+        ],
+        [
+          -99.17,
+          219.84
+        ]
+      ],
+      "height": 1.22,
+      "topY": 1.32,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial)."
+    },
+    {
+      "id": "dali-south-patio-div-34",
+      "name": "Seaward patio dividing wall (34)",
+      "points": [
+        [
+          -95.7,
+          213.96
+        ],
+        [
+          -94.02,
+          216.75
+        ]
+      ],
+      "height": 1.22,
+      "topY": 1.32,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial)."
+    },
+    {
+      "id": "dali-south-patio-end-e",
+      "name": "Seaward patio dividing wall (e)",
+      "points": [
+        [
+          -90.81,
+          211.03
+        ],
+        [
+          -89.34,
+          213.47
+        ]
+      ],
+      "height": 1.22,
+      "topY": 1.28,
+      "thickness": 0.2,
+      "coping": true,
+      "solid": true,
+      "evidence": [
+        "IMG_2298.jpg",
+        "IMG_2299.jpg"
+      ],
+      "trust": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial)."
+    }
+  ],
+  "kerbs": [
+    {
+      "id": "dali-west-bays-back-kerb",
+      "name": "Pintor Dal\u00ed \u00b7 west front-garden parking kerb",
+      "points": [
+        [
+          -130.83,
+          194.36
+        ],
+        [
+          -120.16,
+          215.19
+        ]
+      ],
+      "height": 0.14,
+      "width": 0.15,
+      "evidence": [
+        "IMG_2283.jpg",
+        "IMG_2294.jpg"
+      ],
+      "trust": "Low white kerb separating the parking bays from the west front garden beds of 6263501UF1366S_part1, meeting the left curved tunnel kerb flush."
+    },
+    {
+      "id": "dali-tunnel-south-bay-kerb",
+      "name": "Pintor Dal\u00ed \u00b7 white kerb behind single parking bay south of tunnel",
+      "points": [
+        [
+          -119.22,
+          216.69
+        ],
+        [
+          -117.52,
+          219.39
+        ]
+      ],
+      "height": 0.14,
+      "width": 0.16,
+      "evidence": [
+        "IMG_2283.jpg",
+        "IMG_2294.jpg",
+        "IMG_2282.jpg"
+      ],
+      "trust": "Low white kerb at the back of the single parking bay immediately south of the tunnel chute, meeting the right curved flare kerb flush (IMG_2283, IMG_2294)."
+    },
+    {
+      "id": "dali-sw-planted-border-kerb",
+      "name": "Pintor Dal\u00ed \u00b7 low white kerb along coastal apron planted border",
+      "points": [
+        [
+          -117.53,
+          219.37
+        ],
+        [
+          -116.85,
+          221.55
+        ],
+        [
+          -115.85,
+          223.45
+        ],
+        [
+          -114.75,
+          225.35
+        ],
+        [
+          -113.55,
+          227.35
+        ]
+      ],
+      "height": 0.14,
+      "width": 0.15,
+      "evidence": [
+        "IMG_2296.jpg",
+        "IMG_2989.jpg",
+        "IMG_2282.jpg"
+      ],
+      "trust": "Low white kerb edging the planted border against the curved pale concrete apron, with the red-and-white bollard at its north corner (IMG_2296, IMG_2989)."
+    }
+  ]
+}

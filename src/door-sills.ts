@@ -2,7 +2,7 @@ import * as THREE from "three";
 import data from "../data/door_sills.json";
 import skeleton from "../public/map/skeleton.json";
 import { closestOnSegment, pointInRing } from "./geom";
-import { plasterMaterial, surfaceTexture } from "./materials";
+import { photoTexture, plasterMaterial, surfaceTexture } from "./materials";
 import { cornerFootpathGroundOffset } from "./eva-west-frontages";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
@@ -80,12 +80,26 @@ export function approachSurface(t: number): number {
   if (t <= ap.slope) return ap.rise + (ap.footRise - ap.rise) * (t - ap.level) / (ap.slope - ap.level);
   return ap.footRise * Math.max(0, ap.foot - t) / (ap.foot - ap.slope);
 }
-/** Inner half-width (flagstone edge) on one side; the photographed right-hand kerb kinks outward. */
+/** Inner half-width (flagstone edge) on one side; narrows smoothly into the parking chute (IMG_2283, IMG_2984). */
 export function approachInner(t: number, side: "left" | "right"): number {
-  if (side !== ap.flare.side) return ap.halfWidth;
-  return ap.halfWidth + ap.flare.extra * Math.min(1, Math.max(0, (t - ap.flare.from) / (ap.flare.to - ap.flare.from)));
+  if (ap.flare.side !== "both" && side !== ap.flare.side) return ap.halfWidth;
+  const u = Math.min(1, Math.max(0, (t - ap.flare.from) / (ap.flare.to - ap.flare.from)));
+  const smooth = 0.5 - 0.5 * Math.cos(Math.PI * u);
+  return ap.halfWidth + ap.flare.extra * smooth;
 }
-const approachStations = [0, ap.level, ap.flare.from, ap.flare.to, ap.slope, ap.foot];
+const approachStations = [
+  0,
+  0.38,
+  ap.level,
+  ap.flare.from,
+  ap.flare.from + (ap.flare.to - ap.flare.from) * 0.2,
+  ap.flare.from + (ap.flare.to - ap.flare.from) * 0.4,
+  ap.flare.from + (ap.flare.to - ap.flare.from) * 0.6,
+  ap.flare.from + (ap.flare.to - ap.flare.from) * 0.8,
+  ap.flare.to,
+  ap.slope,
+  ap.foot,
+];
 /** The rise is measured from the asphalt at the foot: the terrain rule's guessed west rise falls away under the arch. */
 export const approachBase = (): number => siteY(...approachPoint(ap.foot, 0));
 function approachRise(x: number, z: number): number | undefined {
@@ -201,25 +215,65 @@ export function addDoorSills(scene: THREE.Scene): void {
   const grate = new THREE.MeshStandardMaterial({ color: "#3b4243", roughness: 0.8 }), drain: number[] = [];
   drain.push(...sheet(kerbPoint, kerb.drain.along, kerb.drain.across, (s) => band(s) + 0.006, DALI_SURFACE));
   scene.add(mesh(path, tiles, kerb.id + "-path"), mesh(lawn, turf, kerb.id + "-lawn"), mesh(stone, white, kerb.id + "-kerb"), mesh(drain, grate, kerb.drain.id));
-  // The flagstone approach: stone between the kerbs, a grooved concrete foot strip, rounded white kerbs.
-  const flag = new THREE.MeshStandardMaterial({ color: "#a39b8c", map: surfaceTexture("mosaic"), roughness: 1, side: THREE.DoubleSide });
-  const concrete = new THREE.MeshStandardMaterial({ color: "#c9c4b7", roughness: 1, side: THREE.DoubleSide });
-  const along = approachStations.filter((t) => t <= ap.slope), stones: number[] = [], strip: number[] = [], kerbs: number[] = [];
+  // The flagstone approach: warm sandstone crazy-paving between bullnose white kerbs, smooth arch sill, and 3-groove concrete foot strip (IMG_2283, IMG_2294, IMG_2984-2986).
+  const flag = new THREE.MeshStandardMaterial({
+    color: "#e6dcc8",
+    map: photoTexture("crazy-paving"),
+    normalMap: photoTexture("crazy-paving", true),
+    normalScale: new THREE.Vector2(0.75, 0.75),
+    roughness: 0.94,
+    side: THREE.DoubleSide,
+  });
+  const concrete = new THREE.MeshStandardMaterial({ color: "#cbc4b5", roughness: 0.95, side: THREE.DoubleSide });
+  const grooveMat = new THREE.MeshStandardMaterial({ color: "#767066", roughness: 0.98, side: THREE.DoubleSide });
+  const along = approachStations.filter((t) => t >= 0.38 && t <= ap.slope), stones: number[] = [], strip: number[] = [], grooves: number[] = [], kerbs: number[] = [];
   const across = (t: number, f: number) => -approachInner(t, "left") + f * (approachInner(t, "left") + approachInner(t, "right"));
   const span = (u: number, v: number) => approachPoint(u, across(u, v)), base = approachBase();
-  const level = (point: (u: number, v: number) => Vec2, h: (t: number) => number) => (u: number, v: number) => base + h(u) - siteY(...point(u, v));
-  stones.push(...sheet(span, along, [0, 1], level(span, approachSurface), DALI_SURFACE));
-  strip.push(...sheet(span, [ap.slope, ap.foot], [0, 1], level(span, (t) => approachSurface(t) + 0.004), DALI_SURFACE));
-  for (const g of [0.3, 0.5, 0.7]) strip.push(...sheet(span, [ap.slope + 0.15, ap.foot - 0.12], [g - 0.01, g + 0.01], level(span, (t) => approachSurface(t) + 0.008), DALI_SURFACE));
+  // Keep flagstones proud of live PNOA-LiDAR terrain & asphalt (+0.012 m at foot to flush with passageFloorY at arch) instead of burying under the +0.14 m terrain rise.
+  const surfaceOffset = (p: Vec2, t: number) => Math.max(0.012, base + approachSurface(t) - siteY(...p));
+  const level = (point: (u: number, v: number) => Vec2, extra = 0) => (u: number, v: number) => surfaceOffset(point(u, v), u) + extra;
+  stones.push(...sheet(span, along, [0, 1], level(span, 0), DALI_SURFACE));
+  // Smooth concrete sill band at arch mouth meeting arcade terracotta tiles (IMG_2984).
+  strip.push(...sheet(span, [0, 0.38], [0, 1], level(span, 0.004), DALI_SURFACE));
+  // Grooved concrete threshold strip at the asphalt foot with 3 transverse drainage grooves (IMG_2283, IMG_2985, IMG_2986).
+  strip.push(...sheet(span, [ap.slope, ap.foot], [0, 1], level(span, 0.004), DALI_SURFACE));
+  for (const frac of [0.28, 0.5, 0.72]) {
+    const gt = ap.slope + (ap.foot - ap.slope) * frac;
+    grooves.push(...sheet(span, [gt - 0.018, gt + 0.018], [0.16, 0.84], level(span, 0.008), DALI_SURFACE));
+  }
+  // Bullnose rounded white kerbs (5-profile arch across width for smooth rounded top, IMG_2283, IMG_2984, IMG_2985).
+  const kerbProfile: [number, number][] = [[0, 0], [0.15, 0.045], [0.5, 0.068], [0.85, 0.045], [1, 0]];
   for (const sign of [-1, 1]) {
-    const side = sign > 0 ? "right" : "left", edge = (t: number, k: number) => approachPoint(t, sign * (approachInner(t, side) + k * ap.kerbWidth));
-    const top = (t: number, k: number) => base + approachSurface(t) + ap.kerbHeight - siteY(...edge(t, k));
-    kerbs.push(...sheet(edge, approachStations, [0, 1], top, DALI_SURFACE));
+    const side = sign > 0 ? "right" : "left";
+    const edge = (t: number, k: number) => approachPoint(t, sign * (approachInner(t, side) + k * ap.kerbWidth));
+    const kerbH = (t: number) => ap.kerbHeight * (0.78 + 0.22 * (t / ap.foot));
+    for (let p = 1; p < kerbProfile.length; p++) {
+      const [k0, h0] = kerbProfile[p - 1], [k1, h1] = kerbProfile[p];
+      const stripPt = (t: number, v: number) => edge(t, k0 + (k1 - k0) * v);
+      const stripH = (t: number, v: number) => surfaceOffset(stripPt(t, v), t) + kerbH(t) + h0 + (h1 - h0) * v;
+      kerbs.push(...sheet(stripPt, approachStations, [0, 1], stripH, DALI_SURFACE));
+    }
+    const sideTop = (t: number, k: number) => surfaceOffset(edge(t, k), t) + kerbH(t);
     for (let i = 1; i < approachStations.length; i++) {
       const a = approachStations[i - 1], b = approachStations[i];
-      for (const k of [0, 1]) kerbs.push(...face(edge(a, k), edge(b, k), DALI_SURFACE, top(a, k), top(b, k)));
+      for (const k of [0, 1]) kerbs.push(...face(edge(a, k), edge(b, k), DALI_SURFACE, sideTop(a, k), sideTop(b, k)));
     }
-    kerbs.push(...face(edge(ap.foot, 0), edge(ap.foot, 1), DALI_SURFACE, top(ap.foot, 0), top(ap.foot, 1)));
+    // Rounded foot end-cap facing the asphalt (IMG_2985, IMG_2986).
+    for (let p = 1; p < kerbProfile.length; p++) {
+      const [k0, h0] = kerbProfile[p - 1], [k1, h1] = kerbProfile[p];
+      kerbs.push(...face(
+        edge(ap.foot, k0),
+        edge(ap.foot, k1),
+        DALI_SURFACE,
+        sideTop(ap.foot, k0) + h0,
+        sideTop(ap.foot, k1) + h1,
+      ));
+    }
   }
-  scene.add(mesh(stones, flag, ap.id + "-flagstones"), mesh(strip, concrete, ap.id + "-grooved-strip"), mesh(kerbs, white, ap.id + "-kerbs"));
+  scene.add(
+    mesh(stones, flag, ap.id + "-flagstones"),
+    mesh(strip, concrete, ap.id + "-grooved-strip"),
+    mesh(grooves, grooveMat, ap.id + "-grooves"),
+    mesh(kerbs, white, ap.id + "-kerbs"),
+  );
 }

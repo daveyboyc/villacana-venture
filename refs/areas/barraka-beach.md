@@ -94,6 +94,65 @@ graph LR
   A --> F7["6465801UF1366N_part6 · unreviewed"]
   F7 --> PIMG_2346_jpg(["IMG_2346"])
   F7 --> PIMG_2347_jpg(["IMG_2347"])
+  A --> F8["Seaward front patio 1 (west, beside SW palm) · unreviewed"]
+  F8 --> PIMG_2298_jpg(["IMG_2298"])
+  F8 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F9["Seaward front patio 1 (west, beside SW palm) · low white front wall (east) · unreviewed"]
+  F9 --> PIMG_2298_jpg(["IMG_2298"])
+  F9 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F10["Seaward front patio 1 (west, beside SW palm) · low white front wall (west) · unreviewed"]
+  F10 --> PIMG_2298_jpg(["IMG_2298"])
+  F10 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F11["Seaward front patio 2 · unreviewed"]
+  F11 --> PIMG_2298_jpg(["IMG_2298"])
+  F11 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F12["Seaward front patio 2 · low white front wall (east) · unreviewed"]
+  F12 --> PIMG_2298_jpg(["IMG_2298"])
+  F12 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F13["Seaward front patio 2 · low white front wall (west) · unreviewed"]
+  F13 --> PIMG_2298_jpg(["IMG_2298"])
+  F13 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F14["Seaward front patio 3 · unreviewed"]
+  F14 --> PIMG_2298_jpg(["IMG_2298"])
+  F14 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F15["Seaward front patio 3 · low white front wall (east) · unreviewed"]
+  F15 --> PIMG_2298_jpg(["IMG_2298"])
+  F15 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F16["Seaward front patio 3 · low white front wall (west) · unreviewed"]
+  F16 --> PIMG_2298_jpg(["IMG_2298"])
+  F16 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F17["Seaward front patio 4 (east, beside SE palm) · unreviewed"]
+  F17 --> PIMG_2298_jpg(["IMG_2298"])
+  F17 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F18["Seaward front patio 4 (east, beside SE palm) · low white front wall (east) · unreviewed"]
+  F18 --> PIMG_2298_jpg(["IMG_2298"])
+  F18 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F19["Seaward front patio 4 (east, beside SE palm) · low white front wall (west) · unreviewed"]
+  F19 --> PIMG_2298_jpg(["IMG_2298"])
+  F19 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F20["Seaward patio dividing wall (12) · unreviewed"]
+  F20 --> PIMG_2298_jpg(["IMG_2298"])
+  F20 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F21["Seaward patio dividing wall (23) · unreviewed"]
+  F21 --> PIMG_2298_jpg(["IMG_2298"])
+  F21 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F22["Seaward patio dividing wall (34) · unreviewed"]
+  F22 --> PIMG_2298_jpg(["IMG_2298"])
+  F22 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F23["Seaward patio dividing wall (e) · unreviewed"]
+  F23 --> PIMG_2298_jpg(["IMG_2298"])
+  F23 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F24["Seaward patio dividing wall (w) · unreviewed"]
+  F24 --> PIMG_2298_jpg(["IMG_2298"])
+  F24 --> PIMG_2299_jpg(["IMG_2299"])
+  A --> F25["Seaward green lawn between 6263501UF1366S_part1 patios and paseo retaining wall · unreviewed"]
+  F25 --> PIMG_2298_jpg(["IMG_2298"])
+  F25 --> PIMG_2299_jpg(["IMG_2299"])
+  F25 --> PIMG_2637_jpg(["IMG_2637"])
+  F25 --> PIMG_2638_jpg(["IMG_2638"])
+  A --> F26["dali coastal south face · unreviewed"]
+  F26 --> PIMG_2298_jpg(["IMG_2298"])
+  F26 --> PIMG_2299_jpg(["IMG_2299"])
 ```
 
 ## Placement evidence
@@ -110,6 +169,25 @@ graph LR
 | `barraka_facade.json:barraka-facade` | unreviewed | not-comparable | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `building:6465801UF1366N_part5` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `building:6465801UF1366N_part6` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-1` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-1-front-e` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-1-front-w` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-2` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-2-front-e` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-2-front-w` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-3` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-3-front-e` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-3-front-w` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-4` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-4-front-e` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-4-front-w` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-div-12` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-div-23` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-div-34` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-end-e` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-patio-end-w` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-seaward-lawn` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:dali-coastal-south-face` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 
 ## Photo checks
 
@@ -143,6 +221,8 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 
 | Reference | Viewpoint | Use for | What it shows |
 | --- | --- | --- | --- |
+| [IMG_2298.jpg](../../public/photos-ref/IMG_2298.jpg) | ground | facades, view, materials | Beach: white seaward houses and palm _Used by: area:beach, paseo_wall.json:paseo-retaining-wall, coastal_gate.json:dali-coastal-mesh-base, dali_car_park_details.json:dali-car-park-details, dali_coastal_patios.json:dali-south-patio-1, dali_coastal_patios.json:dali-south-patio-2, dali_coastal_patios.json:dali-south-patio-3, dali_coastal_patios.json:dali-south-patio-4, dali_coastal_patios.json:dali-south-seaward-lawn, dali_coastal_patios.json:dali-coastal-garden-end-wall, dali_coastal_patios.json:dali-south-patio-1-front-w, dali_coastal_patios.json:dali-south-patio-1-front-e, dali_coastal_patios.json:dali-south-patio-2-front-w, dali_coastal_patios.json:dali-south-patio-2-front-e, dali_coastal_patios.json:dali-south-patio-3-front-w, dali_coastal_patios.json:dali-south-patio-3-front-e, dali_coastal_patios.json:dali-south-patio-4-front-w, dali_coastal_patios.json:dali-south-patio-4-front-e, dali_coastal_patios.json:dali-south-patio-end-w, dali_coastal_patios.json:dali-south-patio-div-12, dali_coastal_patios.json:dali-south-patio-div-23, dali_coastal_patios.json:dali-south-patio-div-34, dali_coastal_patios.json:dali-south-patio-end-e, plain_fronts.json:dali-coastal-south-face._ |
+| [IMG_2299.jpg](../../public/photos-ref/IMG_2299.jpg) | ground | facades, view, materials | Beach: houses along the shore _Used by: area:beach, paseo_wall.json:paseo-retaining-wall, dali_car_park_details.json:dali-car-park-details, dali_coastal_patios.json:dali-south-patio-1, dali_coastal_patios.json:dali-south-patio-2, dali_coastal_patios.json:dali-south-patio-3, dali_coastal_patios.json:dali-south-patio-4, dali_coastal_patios.json:dali-south-seaward-lawn, dali_coastal_patios.json:dali-south-patio-1-front-w, dali_coastal_patios.json:dali-south-patio-1-front-e, dali_coastal_patios.json:dali-south-patio-2-front-w, dali_coastal_patios.json:dali-south-patio-2-front-e, dali_coastal_patios.json:dali-south-patio-3-front-w, dali_coastal_patios.json:dali-south-patio-3-front-e, dali_coastal_patios.json:dali-south-patio-4-front-w, dali_coastal_patios.json:dali-south-patio-4-front-e, dali_coastal_patios.json:dali-south-patio-end-w, dali_coastal_patios.json:dali-south-patio-div-12, dali_coastal_patios.json:dali-south-patio-div-23, dali_coastal_patios.json:dali-south-patio-div-34, dali_coastal_patios.json:dali-south-patio-end-e, plain_fronts.json:dali-coastal-south-face._ |
 | [IMG_2609.jpg](../../public/photos-ref/IMG_2609.jpg) | ground | layout, planting, materials, view | Barraka beach-side lounge garden looking south-west along the paseo **Looks at:** Roped rattan lounge set on the beach-side verge. **Note:** GPS +-12 m puts the pin on the lawn corner; the awnings and deck show the camera stood on Barraka's own terrace near its west corner. looksAt is read by eye from this photo and IMG_2631 (two bearings meet near [12,120]), not measured. _Used by: paseo_details.json:paseo-white-lamp-1, paseo_details.json:paseo-white-lamp-2, paseo_details.json:paseo-white-lamp-3, paseo_details.json:paseo-white-lamp-4, beach_verge.json:barraka-front-verge, beach_verge.json:barraka-front-shrubs, barraka_frontage.json:barraka-lounge-garden, barraka_frontage.json:paseo-painted-crossing, seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
 | [IMG_2631.jpg](../../public/photos-ref/IMG_2631.jpg) | ground | layout, planting, materials, view | Looking south-south-west from Barraka's awning across the roped lounge garden and paseo **Looks at:** Roped rattan lounge set on the beach-side verge. **Note:** looksAt is by eye (meets the IMG_2609 bearing near [12,120]); not measured. _Used by: beach_verge.json:barraka-front-verge, beach_verge.json:barraka-front-shrubs, barraka_frontage.json:barraka-lounge-garden, barraka_frontage.json:paseo-painted-crossing, seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
 | [IMG_2347.jpg](../../public/photos-ref/IMG_2347.jpg) | ground | signage, materials, layout | Barraka barbecue boat, planted sign and boardwalk towards the sea **Looks at:** Sand-filled barbecue boat beside the Barraka boardwalk. **Note:** Owner clarification and full originals IMG_2346/2347 confirm the planter, log-filled cooking boat and thatched cooking shelter on the LEFT of the green wooden aisle looking towards the sea; the boat is beyond the planter. The aisle belongs on the northeast flank of actual restaurant 6364501UF1366S_part8, not the old southwest run. Boat and cooking hut are distinct from the planted sign and remain unmodelled; their exact footprint/scale is unresolved. See docs/reviews/barraka-planter-placement. _Used by: building:6465801UF1366N_part5, building:6465801UF1366N_part6, barraka_boardwalk.json:barraka-boardwalk, barraka_boardwalk.json:barraka-sign-planter, barraka_boardwalk.json:barraka-beach-seating, barraka_boardwalk.json:barraka-barbecue-boat._ |
@@ -153,8 +233,6 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2227.jpg](../../public/photos-ref/IMG_2227.jpg) | ground | view, facades, levels | From the beach looking west along the white seafront houses **Looks at:** east end of the sandstone wall and the corner house by Calle Guillermo. **Note:** Read 2026-10-21 at full size. The sandstone wall with mesh fence is low (under 1 m above the sand) all the way to its east end, where a white wall with a tiled panel takes over; the corner house there stands about 1 m above the beach, not 3 m. _Used by: paseo_wall.json:paseo-retaining-wall, seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
 | [IMG_2610.jpg](../../public/photos-ref/IMG_2610.jpg) | ground | materials, layout, levels | Barraka terrace paving, slot drain and curved sandstone wall under green railings **Looks at:** Curved sandstone wall and green railing at Barraka's west corner. **Note:** Pin +-4 m sits at Barraka's west corner; looksAt is a by-eye estimate of the curved wall about 8 m away. _Used by: seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
 | [IMG_2223.jpg](../../public/photos-ref/IMG_2223.jpg) | ground | materials | Barraka Beach barbecue boat beside the timber boardwalk **Looks at:** Sand-filled barbecue boat beside the Barraka boardwalk. **Note:** Owner clarification and full originals IMG_2346/2347 confirm the planter, log-filled cooking boat and thatched cooking shelter on the LEFT of the green wooden aisle looking towards the sea; the boat is beyond the planter. The aisle belongs on the northeast flank of actual restaurant 6364501UF1366S_part8, not the old southwest run. Boat and cooking hut are distinct from the planted sign and remain unmodelled; their exact footprint/scale is unresolved. See docs/reviews/barraka-planter-placement. **Compass:** the subject is 89° from the phone heading; trust looksAt, not the heading. _Used by: barraka_boardwalk.json:barraka-boardwalk, barraka_boardwalk.json:barraka-beach-seating, barraka_boardwalk.json:barraka-barbecue-boat._ |
-| [IMG_2298.jpg](../../public/photos-ref/IMG_2298.jpg) | ground | facades, view, materials | Beach: white seaward houses and palm _Used by: area:beach, paseo_wall.json:paseo-retaining-wall._ |
-| [IMG_2299.jpg](../../public/photos-ref/IMG_2299.jpg) | ground | facades, view, materials | Beach: houses along the shore _Used by: area:beach, paseo_wall.json:paseo-retaining-wall._ |
 | [IMG_2225.jpg](../../public/photos-ref/IMG_2225.jpg) | ground | materials | Thatched parasols and wooden loungers on the beach _Used by: barraka_boardwalk.json:barraka-boardwalk, barraka_boardwalk.json:barraka-beach-seating._ |
 | [IMG_2285.jpg](../../public/photos-ref/IMG_2285.jpg) | ground | facades, materials, view | Beach: resort and restaurant frontage _Used by: area:beach._ |
 | [IMG_2619.jpg](../../public/photos-ref/IMG_2619.jpg) | ground | layout, materials, facades | Barraka thatched cooking shelter, net-covered mound and kayaks on the sand **Looks at:** Thatched cooking shelter and net-covered mound. **Note:** looksAt is a by-eye estimate about 15 m along the heading from a +-2 m pin; shelter position is not measured. _Used by: barraka_facade.json:barraka-facade._ |

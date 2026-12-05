@@ -139,18 +139,18 @@
       0.533
     ],
     "rise": 0.08,
-    "level": 1.0,
-    "slope": 6.0,
-    "foot": 6.5,
+    "level": 3.7,
+    "slope": 9.7,
+    "foot": 10.2,
     "footRise": 0.02,
-    "halfWidth": 1.05,
+    "halfWidth": 1.12,
     "kerbWidth": 0.18,
-    "kerbHeight": 0.18,
+    "kerbHeight": 0.2,
     "flare": {
-      "side": "right",
-      "from": 4.4,
-      "to": 5.4,
-      "extra": 0.72
+      "side": "both",
+      "from": 5.6,
+      "to": 6.8,
+      "extra": -0.44
     },
     "building": "6263501UF1366S_part1",
     "evidence": [
@@ -159,9 +159,11 @@
       "IMG_2295.jpg",
       "IMG_2978.jpg",
       "IMG_2983.jpg",
-      "IMG_2984.jpg"
+      "IMG_2984.jpg",
+      "IMG_2985.jpg",
+      "IMG_2986.jpg"
     ],
-    "trust": "Flagstones between rounded white kerbs rise gently, with no step, from a grooved concrete strip at the asphalt to the arched passage (IMG_2283, corroborated by IMG_2294/2295). The arch is put at the back of the recess in registry building 6263501UF1366S_part1; the axis is square to that face and passes within 0.8 m of the IMG_2283 camera, whose heading (60 deg) matches the 58 deg here. The left kerb runs straight and the right one kinks outward towards the parking, as photographed; the foot ends at the edge of the bays beside it. Rise 0.08 m from the national laser survey (PNOA-LiDAR 2020-21, scripts/lidar_check.py: 0.47 m at the foot to 0.53 m at the arch, against the middle pool deck), not the 0.25 m first read by eye; kerbs 0.18 m above the asphalt by eye. The arcade floor inside is flush with its top (IMG_2984). The passage through the building is opened in data/south_pool_passage.json (Calle de Jorge 39-67, estimated to about 2 m).",
+    "trust": "Warm sandstone/grey crazy-paving flagstones between rounded bullnose white kerbs rise gently (0.08 m over 6.0 m, PNOA-LiDAR 2020-21) from a three-groove concrete threshold strip at the parking aisle (t = 9.7-10.2 m, flush with the fronts of parked cars) to a smooth concrete sill at the arched passage mouth (IMG_2283, IMG_2294, IMG_2295, IMG_2984, IMG_2985, IMG_2986). Both left and right kerbs run narrow and parallel (~1.36 m clear width) through the parking-bay chute (t = 6.8-10.2 m), then curve smoothly outward symmetrically (t = 5.6-6.8 m) to ~2.24 m clear width between the front gardens up to the arch in 6263501UF1366S_part1. The earlier flare had the wide and narrow ends reversed and stopped short at the back of the bays (6.5 m). The arcade floor inside continues flush from its top (IMG_2984).",
     "photoHeading": {
       "IMG_2283.jpg": 60,
       "IMG_2294.jpg": 55,

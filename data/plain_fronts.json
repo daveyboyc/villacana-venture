@@ -382,6 +382,71 @@
     "IMG_3141.jpg",
     "IMG_3142.jpg"
    ]
+  },
+  {
+   "id": "dali-south-arch-recess",
+   "box": [
+    -115.4,
+    210.8,
+    -113.0,
+    214.2
+   ],
+   "facing": [
+    -0.846,
+    0.533
+   ],
+   "noPorches": true,
+   "noOpenings": true,
+   "trust": "IMG_2283, IMG_2294, IMG_2295 and IMG_2984 look straight into the recessed Calle de Jorge 39-67 archway mouth on the west face of 6263501UF1366S_part1: white semicircular arch with flanking black lanterns, wide dark brown upper louvred shutters and terracotta barrel-tile eaves above, built explicitly rather than as generic generated openings or porch roofs.",
+   "evidence": [
+    "IMG_2283.jpg",
+    "IMG_2294.jpg",
+    "IMG_2295.jpg",
+    "IMG_2984.jpg"
+   ]
+  },
+  {
+   "id": "dali-coastal-south-face",
+   "box": [
+    -111.5,
+    210.5,
+    -90.2,
+    223.5
+   ],
+   "facing": [
+    0.515,
+    0.857
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "IMG_2298 and IMG_2299 look straight at the seaward south facade of 6263501UF1366S_part1 above the four white-walled front patios: plain white facade with brown shuttered bays, shallow iron balconies and yellow-and-white striped awnings on bays 1 and 3, with no generic projecting brown tiled porch roofs.",
+   "evidence": [
+    "IMG_2298.jpg",
+    "IMG_2299.jpg"
+   ]
+  },
+  {
+   "id": "dali-south-arch-flanks",
+   "box": [
+    -118.6,
+    206.8,
+    -112.3,
+    220.6
+   ],
+   "facing": [
+    -0.85,
+    0.52
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "IMG_2283, IMG_2294, IMG_2295, IMG_2296 and IMG_2989 show the west facade wings of 6263501UF1366S_part1 immediately flanking the Calle de Jorge archway (edges 0->1 and 6->7): plain white walls with shallow black iron Juliet railings and brown shuttered windows, with no projecting brown tiled porch roofs overhanging the front gardens or SW patio.",
+   "evidence": [
+    "IMG_2283.jpg",
+    "IMG_2294.jpg",
+    "IMG_2295.jpg",
+    "IMG_2296.jpg",
+    "IMG_2989.jpg"
+   ]
   }
  ],
  "parapets": [

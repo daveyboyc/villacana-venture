@@ -1,13 +1,16 @@
 {
-  "checkedAt": "2026-12-04",
+  "checkedAt": "2026-12-05",
   "name": "Dalí coastal wall and pedestrian gate",
-  "trust": "Wall, mesh and gate set against Esri World Imagery zoom 19 (public/map/ground.jpg) and IMG_2281, IMG_2282, IMG_2284, IMG_2296, IMG_2297, IMG_2637, IMG_2989. The light turning apron on the aerial runs south to the promenade; the wall and the pedestrian gate sit on that edge, 0.6 m onto the pink paseo, so the paving meets the wall as IMG_2637 shows. Tall solid wall on the west, gate and pier at the opening, low plinth and mesh continuing east along the same edge. About 1 m aerial precision, not a property survey.",
+  "trust": "Wall, pedestrian gate, gate pier, low white plinth, rigid metal mesh, turning asphalt, curved concrete apron and outer gravel apron measured against Esri World Imagery zoom 19 (public/map/ground.jpg), Apple Maps top-down, and IMG_2281, IMG_2282, IMG_2284, IMG_2296, IMG_2297, IMG_2298, IMG_2637, IMG_2638, IMG_2989. The tall white west wall runs straight south-south-east from the end of the west ivy hedge (-127.6, 225.4) with the narrow pedestrian gate and white gate pier in the same straight wall plane at the SW corner (-124.25, 232.35 to -123.38, 234.15). From that corner the low white plinth and rigid dark mesh fence run east 4.0 m to the photographed bend (-119.35, 234.25), then straight north-east 9.0 m to meet the west garden end wall of 6263501UF1366S_part1 at (-113.55, 227.35). Outside the fence lies the open pale gravel/concrete apron linking to the west end of the pink stamped paseo; the access route passes through the gate and meets the mapped paseo at (-117.9, 239.9). About 0.5-1 m aerial precision, not a property survey.",
   "evidence": [
     "IMG_2281.jpg",
     "IMG_2282.jpg",
     "IMG_2284.jpg",
     "IMG_2296.jpg",
     "IMG_2297.jpg",
+    "IMG_2298.jpg",
+    "IMG_2637.jpg",
+    "IMG_2638.jpg",
     "IMG_2989.jpg"
   ],
   "gate": {
@@ -15,18 +18,19 @@
     "name": "Dalí · coastal pedestrian gate",
     "points": [
       [
-        -119.1,
-        239.68
+        -124.25,
+        232.35
       ],
       [
-        -117.9,
-        238.78
+        -123.75,
+        233.38
       ]
     ],
     "height": 1.9,
     "thickness": 0.08,
     "defaultState": "closed as photographed",
     "evidence": [
+      "IMG_2282.jpg",
       "IMG_2284.jpg",
       "IMG_2296.jpg",
       "IMG_2297.jpg"
@@ -42,22 +46,14 @@
           225.4
         ],
         [
-          -123.55,
-          233.6
-        ],
-        [
-          -121.8,
-          241.73
-        ],
-        [
-          -119.1,
-          239.68
+          -124.25,
+          232.35
         ]
       ],
       "height": 1.9,
       "thickness": 0.22,
       "solid": true,
-      "trust": "IMG_2282, IMG_2284 and IMG_2297 show the tall white wall continuing the west hedge to the pedestrian gate. On the Esri aerial the apron continues south to the promenade, so the wall runs out to that edge and then along it. The bend stays south of the Dalí carriageway.",
+      "trust": "IMG_2282, IMG_2284 and IMG_2297 show the tall solid white wall continuing straight SSE on the exact line of the west ivy hedge to the north jamb of the pedestrian gate, with a narrow terracotta tile ledge and yellow-painted kerb at its foot inside the car park.",
       "evidence": [
         "IMG_2282.jpg",
         "IMG_2284.jpg",
@@ -70,19 +66,20 @@
       "name": "Dalí · gate pier",
       "points": [
         [
-          -117.9,
-          238.78
+          -123.75,
+          233.38
         ],
         [
-          -117.61,
-          238.56
+          -123.38,
+          234.15
         ]
       ],
       "height": 1.9,
       "thickness": 0.22,
       "solid": true,
-      "trust": "IMG_2284 and IMG_2297 show the white gate pier on the east jamb between the pedestrian gate and the low mesh plinth.",
+      "trust": "IMG_2282, IMG_2284 and IMG_2297 show the tall white gate pier (~0.85 m wide, same 1.9 m height as the west wall) continuing in the same straight line past the south jamb of the pedestrian gate to the SW corner where the low mesh plinth turns east.",
       "evidence": [
+        "IMG_2282.jpg",
         "IMG_2284.jpg",
         "IMG_2296.jpg",
         "IMG_2297.jpg"
@@ -93,41 +90,52 @@
       "name": "Dalí · white plinth and rigid metal mesh",
       "points": [
         [
-          -117.61,
-          238.56
+          -123.38,
+          234.15
         ],
         [
-          -117.3,
-          237.96
+          -119.35,
+          234.25
         ],
         [
-          -116.05,
-          236.64
-        ],
-        [
-          -114.79,
-          235.32
-        ],
-        [
-          -114.2,
-          227.6
+          -113.55,
+          227.35
         ]
       ],
-      "height": 0.45,
-      "meshHeight": 1.45,
+      "height": 0.5,
+      "meshHeight": 1.4,
       "thickness": 0.22,
       "solid": true,
-      "trust": "IMG_2281, IMG_2282, IMG_2284, IMG_2296, IMG_2297 and IMG_2989 show the low white plinth and rigid mesh from the gate pier along the seaward edge. That run is the same aerial pavement edge as the gate, 0.6 m onto the paseo, and it turns inland before the sandstone wall.",
+      "trust": "IMG_2281, IMG_2282, IMG_2284, IMG_2296, IMG_2297, IMG_2298 and IMG_2989 with Esri World Imagery show the ~0.50 m white plinth and ~1.40 m rigid dark metal mesh (top level with the 1.90 m gate pier) running east ~4.0 m from the SW gate pier corner to the distinct bend at (-119.35, 234.25), then straight north-east ~9.0 m to meet the white west garden wall of 6263501UF1366S_part1 at (-113.55, 227.35).",
       "evidence": [
         "IMG_2281.jpg",
         "IMG_2282.jpg",
         "IMG_2284.jpg",
         "IMG_2296.jpg",
         "IMG_2297.jpg",
+        "IMG_2298.jpg",
         "IMG_2989.jpg"
       ]
     }
   ],
+  "wallFootLedge": {
+    "from": [
+      -127.6,
+      225.4
+    ],
+    "to": [
+      -124.25,
+      232.35
+    ],
+    "tileWidth": 0.26,
+    "kerbWidth": 0.12,
+    "height": 0.09,
+    "evidence": [
+      "IMG_2284.jpg",
+      "IMG_2297.jpg"
+    ],
+    "trust": "IMG_2284 and IMG_2297 show a single-tile-wide terracotta ledge and pale yellow-painted concrete kerb running along the inside foot of the tall white west wall."
+  },
   "route": {
     "id": "dali-coastal-access",
     "name": "Dalí gate → paseo",
@@ -137,12 +145,16 @@
         232.2
       ],
       [
-        -119.63,
-        237.96
+        -124.0,
+        232.87
       ],
       [
-        -118.5,
-        239.23
+        -125.1,
+        233.5
+      ],
+      [
+        -122.0,
+        236.6
       ],
       [
         -117.9,
@@ -150,7 +162,7 @@
       ]
     ],
     "width": 1.1,
-    "trust": "The route crosses the turning area and the gate, which now stands on the promenade, and still ends on the mapped paseo at [-117.9, 239.9]."
+    "trust": "The route crosses the turning area, exits through the relocated pedestrian gate at (-124.0, 232.87), crosses the open pale gravel apron outside the fence, and joins the mapped paseo at (-117.9, 239.9)."
   },
   "parkingEndRing": [
     [
@@ -158,102 +170,156 @@
       214.5
     ],
     [
-      -124.0,
+      -124.8,
       214.5
     ],
     [
-      -119.769,
-      216.1
+      -123.857,
+      217.383
     ],
     [
-      -115.57,
-      215.48
+      -123.25,
+      217.16
     ],
     [
-      -112.59,
-      220.26
+      -122.32,
+      218.61
     ],
     [
-      -110.83,
-      223.05
+      -119.16,
+      216.65
     ],
     [
-      -114.2,
-      227.6
+      -117.53,
+      219.37
     ],
     [
-      -114.79,
-      235.32
+      -116.85,
+      221.55
     ],
     [
-      -116.05,
-      236.64
+      -115.85,
+      223.45
     ],
     [
-      -117.3,
-      237.96
+      -114.75,
+      225.35
     ],
     [
-      -117.61,
-      238.56
+      -113.55,
+      227.35
     ],
     [
-      -119.1,
-      239.68
+      -119.35,
+      234.25
     ],
     [
-      -121.8,
-      241.73
+      -123.38,
+      234.15
     ],
     [
-      -123.55,
-      233.6
+      -124.25,
+      232.35
     ],
     [
-      -127.4,
+      -127.6,
       225.4
     ]
   ],
   "concreteApronRing": [
     [
-      -118.9,
-      217.3
+      -117.53,
+      219.37
     ],
     [
-      -117.4,
-      216.6
+      -119.65,
+      220.72
     ],
     [
-      -115.57,
-      215.48
+      -119.75,
+      221.65
     ],
     [
-      -112.59,
-      220.26
+      -119.05,
+      223.0
     ],
     [
-      -110.83,
-      223.05
+      -117.9,
+      224.3
     ],
     [
-      -114.2,
-      227.6
+      -116.7,
+      225.45
     ],
     [
-      -116.4,
-      225.0
+      -115.45,
+      226.5
     ],
     [
-      -117.4,
-      223.2
+      -114.1,
+      227.35
     ],
     [
-      -117.6,
-      221.3
+      -113.55,
+      227.35
     ],
     [
-      -118.4,
-      219.4
+      -114.75,
+      225.35
+    ],
+    [
+      -115.85,
+      223.45
+    ],
+    [
+      -116.85,
+      221.55
+    ]
+  ],
+  "outerApronRing": [
+    [
+      -126.2,
+      231.6
+    ],
+    [
+      -124.25,
+      232.35
+    ],
+    [
+      -123.38,
+      234.15
+    ],
+    [
+      -119.35,
+      234.25
+    ],
+    [
+      -113.55,
+      227.35
+    ],
+    [
+      -112.15,
+      228.5
+    ],
+    [
+      -111.45,
+      230.65
+    ],
+    [
+      -113.8,
+      234.8
+    ],
+    [
+      -117.9,
+      239.9
+    ],
+    [
+      -122.4,
+      239.2
+    ],
+    [
+      -126.4,
+      235.2
     ]
   ]
 }

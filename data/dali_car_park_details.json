@@ -12,10 +12,13 @@
     "IMG_2284.jpg",
     "IMG_2296.jpg",
     "IMG_2297.jpg",
+    "IMG_2298.jpg",
+    "IMG_2299.jpg",
     "IMG_2524.jpg",
     "IMG_2525.jpg",
     "IMG_2526.jpg",
     "IMG_2554.jpg",
+    "IMG_2637.jpg",
     "IMG_2699.jpg",
     "IMG_2987.jpg",
     "IMG_2988.jpg",
@@ -207,124 +210,197 @@
     "yawDeg": -25
   },
   "seawardEnd": {
-    "trust": "Estimated from IMG_2281, IMG_2282, IMG_2284, IMG_2296, IMG_2297, IMG_2989 and Esri World Imagery zoom 19. Yellow no-parking kerb line along the tall west coastal wall, curved yellow line around the east-side concrete apron, circular blue/red no-parking signs on the solid wall and mesh fence, modern white pole flat-head lamp seaward of the mesh fence, lavender/rosemary shrub beside the pedestrian gate, red-and-white bollard at the concrete apron corner, and tall palm behind the mesh corner.",
+    "trust": "Measured against Esri World Imagery zoom 19, Apple Maps top-down, and IMG_2281, IMG_2282, IMG_2283, IMG_2284, IMG_2294, IMG_2296, IMG_2297, IMG_2298, IMG_2299, IMG_2637 and IMG_2989. Yellow no-parking kerb lines along the tall west wall and around the curved east concrete apron, white L-line marking the single parking bay south of the tunnel chute, three circular blue/red no-parking signs (1 on west wall, 2 on NE mesh posts), modern white solar lamp outside the east-west mesh fence, rosemary/lavender shrub beside the west wall gate, red-and-white bollard at the concrete apron kerb corner, notice plaque & intercom on the gate pier, dark grey wheelie bin outside the NE mesh fence, tall pampas/reeds behind the west wall, and BOTH tall Canary Island date palms flanking the seaward facade of 6263501UF1366S_part1 (west SW corner & east SE corner).",
     "yellowLine": [
       [
+        -117.53,
+        219.37
+      ],
+      [
+        -119.65,
+        220.72
+      ],
+      [
+        -119.75,
+        221.65
+      ],
+      [
         -119.05,
-        217.25
+        223.0
       ],
       [
-        -118.45,
-        219.4
+        -117.9,
+        224.3
       ],
       [
-        -117.65,
-        221.3
+        -116.7,
+        225.45
       ],
       [
-        -117.45,
-        223.2
+        -115.45,
+        226.5
       ],
       [
-        -116.45,
-        225.0
-      ],
-      [
-        -114.4,
-        227.4
+        -114.1,
+        227.35
       ]
     ],
     "yellowLineWest": [
       [
-        -127.05,
-        225.7
+        -127.08,
+        225.65
       ],
       [
-        -123.3,
-        233.4
+        -123.73,
+        232.6
+      ]
+    ],
+    "southBayMark": [
+      [
+        -118.97,
+        217.18
       ],
       [
-        -121.55,
-        241.35
+        -122.0,
+        219.1
       ],
       [
-        -119.25,
-        239.4
+        -120.7,
+        221.2
       ]
     ],
     "noParkingSigns": [
       {
         "id": "dali-coastal-no-parking-wall",
         "at": [
-          -125.47,
-          229.43
+          -125.72,
+          228.97
         ],
         "heightAboveAsphalt": 1.45,
         "radius": 0.22,
         "normal": [
-          0.896,
-          -0.443
-        ]
-      },
-      {
-        "id": "dali-coastal-no-parking-mesh",
-        "at": [
-          -114.55,
-          231.2
-        ],
-        "heightAboveAsphalt": 1.35,
-        "radius": 0.2,
-        "normal": [
-          -1.0,
-          0.0
+          0.901,
+          -0.434
         ]
       },
       {
         "id": "dali-coastal-no-parking-mesh-south",
         "at": [
-          -115.42,
-          235.98
+          -117.7,
+          232.22
         ],
         "heightAboveAsphalt": 1.35,
         "radius": 0.2,
         "normal": [
-          -0.73,
-          -0.69
+          -0.766,
+          -0.643
+        ]
+      },
+      {
+        "id": "dali-coastal-no-parking-mesh",
+        "at": [
+          -114.95,
+          228.95
+        ],
+        "heightAboveAsphalt": 1.35,
+        "radius": 0.2,
+        "normal": [
+          -0.766,
+          -0.643
         ]
       }
     ],
     "seawardLamp": {
       "at": [
-        -116.1,
-        241.92
+        -121.4,
+        235.1
       ],
       "height": 4.2,
-      "yawDeg": 170
+      "yawDeg": 180
     },
     "gateShrub": {
       "at": [
-        -119.55,
-        239.15
+        -124.55,
+        230.95
       ],
-      "width": 1.4,
-      "depth": 0.7,
-      "height": 0.65,
-      "yawDeg": -63
+      "width": 1.35,
+      "depth": 0.65,
+      "height": 0.68,
+      "yawDeg": -64
     },
     "apronBollard": {
       "at": [
-        -118.9,
-        217.4
+        -117.53,
+        219.37
       ],
       "height": 0.88
     },
+    "gatePierPlaque": {
+      "at": [
+        -123.43,
+        233.7
+      ],
+      "normal": [
+        0.901,
+        -0.434
+      ]
+    },
+    "wheelieBin": {
+      "at": [
+        -115.2,
+        232.1
+      ],
+      "yawDeg": 35
+    },
+    "westReeds": [
+      {
+        "at": [
+          -126.4,
+          229.6
+        ],
+        "width": 2.4,
+        "depth": 1.1,
+        "height": 2.85,
+        "yawDeg": -64,
+        "seed": 22841
+      },
+      {
+        "at": [
+          -126.2,
+          231.5
+        ],
+        "width": 2.1,
+        "depth": 1.0,
+        "height": 2.65,
+        "yawDeg": -64,
+        "seed": 22971
+      }
+    ],
     "coastalPalm": {
       "at": [
-        -113.5,
-        223.5
+        -112.4,
+        224.2
       ],
-      "scale": 1.15
-    }
+      "scale": 1.22
+    },
+    "coastalPalms": [
+      {
+        "id": "dali-coastal-palm-west",
+        "at": [
+          -112.4,
+          224.2
+        ],
+        "scale": 1.22
+      },
+      {
+        "id": "dali-coastal-palm-east",
+        "at": [
+          -89.7,
+          212.4
+        ],
+        "scale": 1.26
+      }
+    ]
   },
   "northDaliDetails": {
     "trust": "Estimated from IMG_2267, IMG_2270, IMG_2476, IMG_2477, IMG_2478 and IMG_3089; NW corner plantings north of IMG_2476 are inferred from Esri aerial.",

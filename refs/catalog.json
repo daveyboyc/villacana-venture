@@ -3885,7 +3885,13 @@
   },
   "citedBy": [
    "coastal_gate.json:dali-coastal-mesh-base",
-   "dali_car_park_details.json:dali-car-park-details"
+   "dali_car_park_details.json:dali-car-park-details",
+   "dali_coastal_patios.json:dali-west-patio-1",
+   "dali_coastal_patios.json:dali-west-patio-2",
+   "dali_coastal_patios.json:dali-west-patio-3",
+   "dali_coastal_patios.json:dali-west-garden-1",
+   "dali_coastal_patios.json:dali-west-garden-2",
+   "dali_coastal_patios.json:dali-west-garden-3"
   ],
   "looksAt": [
    -128.6,
@@ -3895,7 +3901,6 @@
   "looksAtFeatures": [
    "parking:Dalí car park",
    "street:dali",
-   "dali_car_park_details.json:dali-car-park-details",
    "backdrop.json:aerial-trees"
   ]
  },
@@ -3926,7 +3931,13 @@
   },
   "citedBy": [
    "coastal_gate.json:dali-coastal-solid-wall",
-   "coastal_gate.json:dali-coastal-mesh-base"
+   "coastal_gate.json:dali-coastal-gate-pier",
+   "coastal_gate.json:dali-coastal-mesh-base",
+   "gate:dali-coastal-gate",
+   "dali_coastal_patios.json:dali-sw-corner-patio",
+   "dali_coastal_patios.json:dali-sw-planted-border",
+   "dali_coastal_patios.json:dali-sw-patio-wall",
+   "dali_coastal_patios.json:dali-coastal-garden-end-wall"
   ],
   "looksAt": [
    -124.0,
@@ -3935,8 +3946,8 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "parking:Dalí car park",
-   "street:dali",
-   "dali_car_park_details.json:dali-car-park-details"
+   "door_sills.json:dali-south-arch-approach",
+   "street:dali"
   ]
  },
  {
@@ -3967,7 +3978,22 @@
   },
   "citedBy": [
    "south_pool_passage.json:south-pool-dali-passage",
-   "door_sills.json:dali-south-arch-approach"
+   "dali_coastal_patios.json:dali-west-patio-1",
+   "dali_coastal_patios.json:dali-west-patio-2",
+   "dali_coastal_patios.json:dali-west-patio-3",
+   "dali_coastal_patios.json:dali-west-patio-4",
+   "dali_coastal_patios.json:dali-west-garden-1",
+   "dali_coastal_patios.json:dali-west-garden-2",
+   "dali_coastal_patios.json:dali-west-garden-3",
+   "dali_coastal_patios.json:dali-west-garden-4",
+   "dali_coastal_patios.json:dali-tunnel-south-garden",
+   "dali_coastal_patios.json:dali-west-patio-div-12",
+   "dali_coastal_patios.json:dali-west-patio-div-23",
+   "dali_coastal_patios.json:dali-west-patio-div-34",
+   "dali_coastal_patios.json:dali-west-patio-4-front-wall",
+   "door_sills.json:dali-south-arch-approach",
+   "plain_fronts.json:dali-south-arch-recess",
+   "plain_fronts.json:dali-south-arch-flanks"
   ],
   "looksAt": [
    -118.7,
@@ -3975,8 +4001,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:dali-south-arch-flanks",
    "door_sills.json:dali-south-arch-approach",
-   "parking:Dalí car park"
+   "dali_coastal_patios.json:dali-west-garden-4",
+   "dali_coastal_patios.json:dali-west-patio-4"
   ]
  },
  {
@@ -4405,14 +4433,28 @@
   },
   "citedBy": [
    "south_pool_passage.json:south-pool-dali-passage",
-   "door_sills.json:dali-south-arch-approach"
+   "dali_coastal_patios.json:dali-west-patio-4",
+   "dali_coastal_patios.json:dali-west-garden-4",
+   "dali_coastal_patios.json:dali-tunnel-south-garden",
+   "dali_coastal_patios.json:dali-west-patio-div-12",
+   "dali_coastal_patios.json:dali-west-patio-div-23",
+   "dali_coastal_patios.json:dali-west-patio-div-34",
+   "dali_coastal_patios.json:dali-west-patio-4-front-wall",
+   "door_sills.json:dali-south-arch-approach",
+   "plain_fronts.json:dali-south-arch-recess",
+   "plain_fronts.json:dali-south-arch-flanks"
   ],
   "looksAt": [
    -118.0,
    210.3
   ],
   "looksAtBasis": "estimated 6 m along the heading",
-  "looksAtFeatures": []
+  "looksAtFeatures": [
+   "dali_coastal_patios.json:dali-west-patio-4",
+   "plain_fronts.json:dali-south-arch-flanks",
+   "dali_coastal_patios.json:dali-west-patio-4-front-wall",
+   "dali_coastal_patios.json:dali-west-garden-4"
+  ]
  },
  {
   "id": "IMG_2295.jpg",
@@ -4441,14 +4483,23 @@
   },
   "citedBy": [
    "south_pool_passage.json:south-pool-dali-passage",
-   "door_sills.json:dali-south-arch-approach"
+   "dali_coastal_patios.json:dali-west-patio-4",
+   "dali_coastal_patios.json:dali-tunnel-south-garden",
+   "door_sills.json:dali-south-arch-approach",
+   "plain_fronts.json:dali-south-arch-recess",
+   "plain_fronts.json:dali-south-arch-flanks"
   ],
   "looksAt": [
    -117.9,
    210.7
   ],
   "looksAtBasis": "estimated 6 m along the heading",
-  "looksAtFeatures": []
+  "looksAtFeatures": [
+   "dali_coastal_patios.json:dali-west-patio-4",
+   "plain_fronts.json:dali-south-arch-flanks",
+   "dali_coastal_patios.json:dali-west-patio-4-front-wall",
+   "dali_coastal_patios.json:dali-west-garden-4"
+  ]
  },
  {
   "id": "IMG_2296.jpg",
@@ -4480,14 +4531,24 @@
    "coastal_gate.json:dali-coastal-gate-pier",
    "coastal_gate.json:dali-coastal-mesh-base",
    "dali_car_park_details.json:dali-car-park-details",
-   "gate:dali-coastal-gate"
+   "gate:dali-coastal-gate",
+   "dali_coastal_patios.json:dali-sw-corner-patio",
+   "dali_coastal_patios.json:dali-sw-planted-border",
+   "dali_coastal_patios.json:dali-sw-patio-wall",
+   "dali_coastal_patios.json:dali-coastal-garden-end-wall",
+   "plain_fronts.json:dali-south-arch-flanks"
   ],
   "looksAt": [
    -117.0,
    217.4
   ],
   "looksAtBasis": "estimated 6 m along the heading",
-  "looksAtFeatures": []
+  "looksAtFeatures": [
+   "dali_coastal_patios.json:dali-tunnel-south-garden",
+   "plain_fronts.json:dali-south-arch-flanks",
+   "dali_coastal_patios.json:dali-sw-corner-patio",
+   "dali_coastal_patios.json:dali-sw-patio-wall"
+  ]
  },
  {
   "id": "IMG_2297.jpg",
@@ -4528,8 +4589,7 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "parking:Dalí car park",
-   "street:dali",
-   "dali_car_park_details.json:dali-car-park-details"
+   "street:dali"
   ]
  },
  {
@@ -4561,7 +4621,29 @@
   },
   "citedBy": [
    "area:beach",
-   "paseo_wall.json:paseo-retaining-wall"
+   "paseo_wall.json:paseo-retaining-wall",
+   "coastal_gate.json:dali-coastal-mesh-base",
+   "dali_car_park_details.json:dali-car-park-details",
+   "dali_coastal_patios.json:dali-south-patio-1",
+   "dali_coastal_patios.json:dali-south-patio-2",
+   "dali_coastal_patios.json:dali-south-patio-3",
+   "dali_coastal_patios.json:dali-south-patio-4",
+   "dali_coastal_patios.json:dali-south-seaward-lawn",
+   "dali_coastal_patios.json:dali-coastal-garden-end-wall",
+   "dali_coastal_patios.json:dali-south-patio-1-front-w",
+   "dali_coastal_patios.json:dali-south-patio-1-front-e",
+   "dali_coastal_patios.json:dali-south-patio-2-front-w",
+   "dali_coastal_patios.json:dali-south-patio-2-front-e",
+   "dali_coastal_patios.json:dali-south-patio-3-front-w",
+   "dali_coastal_patios.json:dali-south-patio-3-front-e",
+   "dali_coastal_patios.json:dali-south-patio-4-front-w",
+   "dali_coastal_patios.json:dali-south-patio-4-front-e",
+   "dali_coastal_patios.json:dali-south-patio-end-w",
+   "dali_coastal_patios.json:dali-south-patio-div-12",
+   "dali_coastal_patios.json:dali-south-patio-div-23",
+   "dali_coastal_patios.json:dali-south-patio-div-34",
+   "dali_coastal_patios.json:dali-south-patio-end-e",
+   "plain_fronts.json:dali-coastal-south-face"
   ],
   "looksAt": [
    -81.8,
@@ -4601,7 +4683,27 @@
   },
   "citedBy": [
    "area:beach",
-   "paseo_wall.json:paseo-retaining-wall"
+   "paseo_wall.json:paseo-retaining-wall",
+   "dali_car_park_details.json:dali-car-park-details",
+   "dali_coastal_patios.json:dali-south-patio-1",
+   "dali_coastal_patios.json:dali-south-patio-2",
+   "dali_coastal_patios.json:dali-south-patio-3",
+   "dali_coastal_patios.json:dali-south-patio-4",
+   "dali_coastal_patios.json:dali-south-seaward-lawn",
+   "dali_coastal_patios.json:dali-south-patio-1-front-w",
+   "dali_coastal_patios.json:dali-south-patio-1-front-e",
+   "dali_coastal_patios.json:dali-south-patio-2-front-w",
+   "dali_coastal_patios.json:dali-south-patio-2-front-e",
+   "dali_coastal_patios.json:dali-south-patio-3-front-w",
+   "dali_coastal_patios.json:dali-south-patio-3-front-e",
+   "dali_coastal_patios.json:dali-south-patio-4-front-w",
+   "dali_coastal_patios.json:dali-south-patio-4-front-e",
+   "dali_coastal_patios.json:dali-south-patio-end-w",
+   "dali_coastal_patios.json:dali-south-patio-div-12",
+   "dali_coastal_patios.json:dali-south-patio-div-23",
+   "dali_coastal_patios.json:dali-south-patio-div-34",
+   "dali_coastal_patios.json:dali-south-patio-end-e",
+   "plain_fronts.json:dali-coastal-south-face"
   ],
   "looksAt": [
    -78.7,
@@ -5683,10 +5785,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "dali_coastal_patios.json:dali-south-seaward-lawn",
+   "plain_fronts.json:dali-coastal-south-face",
    "paseo_details.json:paseo-west-hedge",
-   "area:paseo",
-   "paseo_wall.json:paseo-timber-edge",
-   "paseo_wall.json:paseo-retaining-wall"
+   "dali_coastal_patios.json:dali-south-patio-3-front-w"
   ]
  },
  {
@@ -5730,7 +5832,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
-   "paseo_details.json:paseo-west-hedge"
+   "dali_coastal_patios.json:dali-south-patio-1",
+   "dali_coastal_patios.json:dali-south-seaward-lawn",
+   "plain_fronts.json:dali-coastal-south-face",
+   "dali_coastal_patios.json:dali-south-patio-1-front-e"
   ]
  },
  {
@@ -10522,7 +10627,7 @@
    "eva_lane.json:eva-lane-west",
    "street:eva",
    "backdrop.json:aerial-trees",
-   "dali_car_park_details.json:dali-car-park-details"
+   "parking:Dalí car park"
   ],
   "subject": "Eva west end: the tiled path curving onto the Dali footpath between white kerbs, slot drain, lawn and lantern"
  },
@@ -10694,8 +10799,8 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "street:eva-west-footpath",
-   "backdrop.json:aerial-trees",
    "dali_car_park_details.json:dali-car-park-details",
+   "backdrop.json:aerial-trees",
    "dali_street.json:dali-house-lanterns"
   ]
  },
@@ -10775,8 +10880,8 @@
   "looksAtFeatures": [
    "street:eva-west-footpath",
    "backdrop.json:aerial-trees",
-   "dali_car_park_details.json:dali-car-park-details",
-   "dali_street.json:dali-house-lanterns"
+   "dali_street.json:dali-house-lanterns",
+   "dali_car_park_details.json:dali-car-park-details"
   ]
  },
  {
@@ -13888,6 +13993,7 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:dali-coastal-south-face",
    "area:paseo",
    "paseo_wall.json:paseo-timber-edge"
   ]
@@ -13924,7 +14030,10 @@
    "paseo_details.json:paseo-white-lamp-1",
    "paseo_details.json:paseo-white-lamp-2",
    "paseo_details.json:paseo-white-lamp-3",
-   "paseo_details.json:paseo-white-lamp-4"
+   "paseo_details.json:paseo-white-lamp-4",
+   "dali_car_park_details.json:dali-car-park-details",
+   "dali_coastal_patios.json:dali-south-seaward-lawn",
+   "dali_coastal_patios.json:dali-coastal-garden-end-wall"
   ],
   "looksAt": [
    -105.6,
@@ -13967,7 +14076,10 @@
    "altitude": 6.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "dali_coastal_patios.json:dali-south-seaward-lawn",
+   "dali_coastal_patios.json:dali-coastal-garden-end-wall"
+  ],
   "looksAt": [
    -110.1,
    229.8
@@ -13977,7 +14089,7 @@
    "paseo_wall.json:paseo-retaining-wall",
    "area:paseo",
    "paseo_wall.json:paseo-timber-edge",
-   "paseo_details.json:paseo-west-hedge"
+   "dali_coastal_patios.json:dali-south-seaward-lawn"
   ]
  },
  {
@@ -14017,7 +14129,9 @@
    213.8
   ],
   "looksAtBasis": "estimated 6 m along the heading",
-  "looksAtFeatures": []
+  "looksAtFeatures": [
+   "plain_fronts.json:dali-coastal-south-face"
+  ]
  },
  {
   "id": "IMG_2640.jpg",
@@ -14056,7 +14170,9 @@
    208.8
   ],
   "looksAtBasis": "estimated 6 m along the heading",
-  "looksAtFeatures": []
+  "looksAtFeatures": [
+   "plain_fronts.json:dali-coastal-south-face"
+  ]
  },
  {
   "id": "IMG_2641.jpg",
@@ -16390,7 +16506,7 @@
    "backdrop.json:aerial-trees",
    "street:eva-west-footpath",
    "parking:Dalí car park",
-   "dali_car_park_details.json:dali-car-park-details"
+   "dali_street.json:dali-house-lanterns"
   ]
  },
  {
@@ -20593,14 +20709,21 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "door_sills.json:dali-south-arch-approach"
+   "dali_coastal_patios.json:dali-west-patio-4",
+   "dali_coastal_patios.json:dali-west-garden-4",
+   "dali_coastal_patios.json:dali-west-patio-4-front-wall",
+   "door_sills.json:dali-south-arch-approach",
+   "plain_fronts.json:dali-south-arch-recess"
   ],
   "looksAt": [
    -110.4,
    215.3
   ],
   "looksAtBasis": "reviewed",
-  "looksAtFeatures": [],
+  "looksAtFeatures": [
+   "plain_fronts.json:dali-coastal-south-face",
+   "plain_fronts.json:dali-south-arch-flanks"
+  ],
   "subject": "west mouth of the arcade and the flagstone ramp down to Pintor Dalí"
  },
  {
@@ -20630,7 +20753,9 @@
    "altitude": 6.4,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "door_sills.json:dali-south-arch-approach"
+  ],
   "looksAt": [
    -121.6,
    213.9
@@ -20638,6 +20763,7 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "parking:Dalí car park",
+   "dali_coastal_patios.json:dali-west-garden-4",
    "backdrop.json:aerial-trees"
   ],
   "subject": "foot of the arcade ramp at Pintor Dalí"
@@ -20668,7 +20794,9 @@
    "altitude": 6.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "door_sills.json:dali-south-arch-approach"
+  ],
   "looksAt": [
    -122.4,
    214.9
@@ -20676,7 +20804,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "parking:Dalí car park",
-   "backdrop.json:aerial-trees"
+   "dali_coastal_patios.json:dali-west-garden-4",
+   "backdrop.json:aerial-trees",
+   "door_sills.json:dali-south-arch-approach"
   ],
   "subject": "threshold strip at the foot of the arcade ramp"
  },
@@ -20761,8 +20891,8 @@
   "looksAtFeatures": [
    "parking:Dalí car park",
    "street:dali",
-   "backdrop.json:aerial-trees",
-   "dali_car_park_details.json:dali-car-park-details"
+   "dali_car_park_details.json:dali-car-park-details",
+   "backdrop.json:aerial-trees"
   ],
   "subject": "west edge of Pintor Dalí looking north-west"
  },
@@ -20797,14 +20927,24 @@
   },
   "citedBy": [
    "coastal_gate.json:dali-coastal-mesh-base",
-   "dali_car_park_details.json:dali-car-park-details"
+   "dali_car_park_details.json:dali-car-park-details",
+   "dali_coastal_patios.json:dali-sw-corner-patio",
+   "dali_coastal_patios.json:dali-sw-planted-border",
+   "dali_coastal_patios.json:dali-sw-patio-wall",
+   "dali_coastal_patios.json:dali-coastal-garden-end-wall",
+   "plain_fronts.json:dali-south-arch-flanks"
   ],
   "looksAt": [
    -113.8,
    219.1
   ],
   "looksAtBasis": "reviewed",
-  "looksAtFeatures": [],
+  "looksAtFeatures": [
+   "dali_coastal_patios.json:dali-sw-corner-patio",
+   "plain_fronts.json:dali-south-arch-flanks",
+   "dali_coastal_patios.json:dali-sw-patio-wall",
+   "dali_coastal_patios.json:dali-tunnel-south-garden"
+  ],
   "subject": "seaward end of Pintor Dalí where it meets the beach fence"
  },
  {
@@ -21055,7 +21195,10 @@
    215.0
   ],
   "looksAtBasis": "reviewed",
-  "looksAtFeatures": [],
+  "looksAtFeatures": [
+   "plain_fronts.json:dali-coastal-south-face",
+   "plain_fronts.json:dali-south-arch-flanks"
+  ],
   "subject": "south pool lawn and its seaward house row",
   "headingOff": 55
  },

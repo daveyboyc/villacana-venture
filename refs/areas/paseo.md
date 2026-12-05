@@ -89,35 +89,32 @@ graph LR
   F4 --> PIMG_2631_jpg(["IMG_2631"])
   F4 --> PIMG_2633_jpg(["IMG_2633"])
   F4 --> PIMG_2770_jpg(["IMG_2770"])
-  A --> F5["Concrete lane between the pool building's sheds and lawn wall and the east building's terrace · disputed"]
-  F5 --> PIMG_2613_jpg(["IMG_2613"])
-  F5 --> PIMG_3067_jpg(["IMG_3067"])
-  F5 --> PIMG_3118_jpg(["IMG_3118"])
-  A --> F6["Kerbed concrete footway along the west walls of the lane to the beach · unreviewed"]
+  A --> F5["Seaward green lawn between 6263501UF1366S_part1 patios and paseo retaining wall · unreviewed"]
+  F5 --> PIMG_2298_jpg(["IMG_2298"])
+  F5 --> PIMG_2299_jpg(["IMG_2299"])
+  F5 --> PIMG_2637_jpg(["IMG_2637"])
+  F5 --> PIMG_2638_jpg(["IMG_2638"])
+  A --> F6["Concrete lane between the pool building's sheds and lawn wall and the east building's terrace · disputed"]
   F6 --> PIMG_2613_jpg(["IMG_2613"])
   F6 --> PIMG_3067_jpg(["IMG_3067"])
   F6 --> PIMG_3118_jpg(["IMG_3118"])
-  A --> F7["Paseo · east green windbreak · unreviewed"]
-  F7 --> PIMG_2350_jpg(["IMG_2350"])
-  A --> F8["Paseo · south-pool clipped hedge · unreviewed"]
-  F8 --> PIMG_2349_jpg(["IMG_2349"])
+  A --> F7["Kerbed concrete footway along the west walls of the lane to the beach · unreviewed"]
+  F7 --> PIMG_2613_jpg(["IMG_2613"])
+  F7 --> PIMG_3067_jpg(["IMG_3067"])
+  F7 --> PIMG_3118_jpg(["IMG_3118"])
+  A --> F8["Paseo · east green windbreak · unreviewed"]
   F8 --> PIMG_2350_jpg(["IMG_2350"])
-  A --> F9["Paseo · flush square service cover · unreviewed"]
-  F9 --> PIMG_2354_jpg(["IMG_2354"])
-  A --> F10["Paseo · west clipped hedge · unreviewed"]
-  F10 --> PIMG_2352_jpg(["IMG_2352"])
+  A --> F9["Paseo · south-pool clipped hedge · unreviewed"]
+  F9 --> PIMG_2349_jpg(["IMG_2349"])
+  F9 --> PIMG_2350_jpg(["IMG_2350"])
+  A --> F10["Paseo · flush square service cover · unreviewed"]
   F10 --> PIMG_2354_jpg(["IMG_2354"])
-  A --> F11["Paseo · west green windbreak · unreviewed"]
+  A --> F11["Paseo · west clipped hedge · unreviewed"]
   F11 --> PIMG_2352_jpg(["IMG_2352"])
-  A --> F12["Paseo · white lamp 1 · unreviewed"]
+  F11 --> PIMG_2354_jpg(["IMG_2354"])
+  A --> F12["Paseo · west green windbreak · unreviewed"]
   F12 --> PIMG_2352_jpg(["IMG_2352"])
-  F12 --> PIMG_2354_jpg(["IMG_2354"])
-  F12 --> PIMG_2480_jpg(["IMG_2480"])
-  F12 --> PIMG_2604_jpg(["IMG_2604"])
-  F12 --> PIMG_2609_jpg(["IMG_2609"])
-  F12 --> PIMG_2618_jpg(["IMG_2618"])
-  F12 --> PIMG_2637_jpg(["IMG_2637"])
-  A --> F13["Paseo · white lamp 2 · unreviewed"]
+  A --> F13["Paseo · white lamp 1 · unreviewed"]
   F13 --> PIMG_2352_jpg(["IMG_2352"])
   F13 --> PIMG_2354_jpg(["IMG_2354"])
   F13 --> PIMG_2480_jpg(["IMG_2480"])
@@ -125,43 +122,51 @@ graph LR
   F13 --> PIMG_2609_jpg(["IMG_2609"])
   F13 --> PIMG_2618_jpg(["IMG_2618"])
   F13 --> PIMG_2637_jpg(["IMG_2637"])
-  A --> F14["Paseo · white lamp 3 · unreviewed"]
-  F14 --> PIMG_2350_jpg(["IMG_2350"])
+  A --> F14["Paseo · white lamp 2 · unreviewed"]
+  F14 --> PIMG_2352_jpg(["IMG_2352"])
+  F14 --> PIMG_2354_jpg(["IMG_2354"])
   F14 --> PIMG_2480_jpg(["IMG_2480"])
   F14 --> PIMG_2604_jpg(["IMG_2604"])
   F14 --> PIMG_2609_jpg(["IMG_2609"])
   F14 --> PIMG_2618_jpg(["IMG_2618"])
   F14 --> PIMG_2637_jpg(["IMG_2637"])
-  A --> F15["Paseo · white lamp 4 · unreviewed"]
+  A --> F15["Paseo · white lamp 3 · unreviewed"]
   F15 --> PIMG_2350_jpg(["IMG_2350"])
   F15 --> PIMG_2480_jpg(["IMG_2480"])
   F15 --> PIMG_2604_jpg(["IMG_2604"])
   F15 --> PIMG_2609_jpg(["IMG_2609"])
   F15 --> PIMG_2618_jpg(["IMG_2618"])
   F15 --> PIMG_2637_jpg(["IMG_2637"])
-  A --> F16["Paseo · sandstone retaining wall and mesh fence · unreviewed"]
-  F16 --> PIMG_2227_jpg(["IMG_2227"])
-  F16 --> PIMG_2298_jpg(["IMG_2298"])
-  F16 --> PIMG_2299_jpg(["IMG_2299"])
-  F16 --> PIMG_2349_jpg(["IMG_2349"])
+  A --> F16["Paseo · white lamp 4 · unreviewed"]
   F16 --> PIMG_2350_jpg(["IMG_2350"])
-  F16 --> PIMG_2352_jpg(["IMG_2352"])
-  F16 --> PIMG_2354_jpg(["IMG_2354"])
-  A --> F17["Paseo · timber edge onto the beach · unreviewed"]
+  F16 --> PIMG_2480_jpg(["IMG_2480"])
+  F16 --> PIMG_2604_jpg(["IMG_2604"])
+  F16 --> PIMG_2609_jpg(["IMG_2609"])
+  F16 --> PIMG_2618_jpg(["IMG_2618"])
+  F16 --> PIMG_2637_jpg(["IMG_2637"])
+  A --> F17["Paseo · sandstone retaining wall and mesh fence · unreviewed"]
+  F17 --> PIMG_2227_jpg(["IMG_2227"])
+  F17 --> PIMG_2298_jpg(["IMG_2298"])
+  F17 --> PIMG_2299_jpg(["IMG_2299"])
+  F17 --> PIMG_2349_jpg(["IMG_2349"])
   F17 --> PIMG_2350_jpg(["IMG_2350"])
-  F17 --> PIMG_2351_jpg(["IMG_2351"])
   F17 --> PIMG_2352_jpg(["IMG_2352"])
   F17 --> PIMG_2354_jpg(["IMG_2354"])
-  A --> F18["Raised terrace and eaves along the long building on the lane's east side (registry 6465801UF1366N_part2) · disputed"]
-  F18 --> PIMG_2613_jpg(["IMG_2613"])
-  F18 --> PIMG_3067_jpg(["IMG_3067"])
-  A --> F19["The lane's mouth at the paseo: bollard and drain grate · unreviewed"]
+  A --> F18["Paseo · timber edge onto the beach · unreviewed"]
+  F18 --> PIMG_2350_jpg(["IMG_2350"])
+  F18 --> PIMG_2351_jpg(["IMG_2351"])
+  F18 --> PIMG_2352_jpg(["IMG_2352"])
+  F18 --> PIMG_2354_jpg(["IMG_2354"])
+  A --> F19["Raised terrace and eaves along the long building on the lane's east side (registry 6465801UF1366N_part2) · disputed"]
   F19 --> PIMG_2613_jpg(["IMG_2613"])
-  F19 --> PIMG_3066_jpg(["IMG_3066"])
   F19 --> PIMG_3067_jpg(["IMG_3067"])
-  A --> F20["South lawn above the paseo · unreviewed"]
-  F20 --> PIMG_2188_jpg(["IMG_2188"])
-  F20 --> PIMG_2349_jpg(["IMG_2349"])
+  A --> F20["The lane's mouth at the paseo: bollard and drain grate · unreviewed"]
+  F20 --> PIMG_2613_jpg(["IMG_2613"])
+  F20 --> PIMG_3066_jpg(["IMG_3066"])
+  F20 --> PIMG_3067_jpg(["IMG_3067"])
+  A --> F21["South lawn above the paseo · unreviewed"]
+  F21 --> PIMG_2188_jpg(["IMG_2188"])
+  F21 --> PIMG_2349_jpg(["IMG_2349"])
 ```
 
 ## Placement evidence
@@ -175,6 +180,7 @@ graph LR
 | `barraka_frontage.json:paseo-painted-crossing` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `beach_verge.json:barraka-front-shrubs` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `beach_verge.json:barraka-front-verge` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `dali_coastal_patios.json:dali-south-seaward-lawn` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `ground_plan_picasso.json:picasso-beach-lane-concrete` | disputed | differs | open discrepancy photo-discrepancy:bd1a1210b0abfd53 |
 | `ground_plan_picasso.json:picasso-beach-lane-footway` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `paseo_details.json:paseo-east-windbreak` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
@@ -211,11 +217,11 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2604.jpg](../../public/photos-ref/IMG_2604.jpg) | ground | layout, view, facades, materials | Paseo past the Barraka restaurant with lamp post and lounge seating **Looks at:** Barraka beach restaurant. _Used by: paseo_details.json:paseo-white-lamp-1, paseo_details.json:paseo-white-lamp-2, paseo_details.json:paseo-white-lamp-3, paseo_details.json:paseo-white-lamp-4, barraka_frontage.json:barraka-lounge-garden, barraka_facade.json:barraka-facade, seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
 | [IMG_2350.jpg](../../public/photos-ref/IMG_2350.jpg) | ground | layout, levels, materials, view | Paseo looking north-east: stamped walk, sandstone retaining wall **Note:** The sandstone retaining wall shows the resort ground standing about 1.2 m above the paseo here. _Used by: area:paseo, paseo_wall.json:paseo-retaining-wall, paseo_wall.json:paseo-timber-edge, paseo_details.json:paseo-pool-hedge, paseo_details.json:paseo-east-windbreak, paseo_details.json:paseo-white-lamp-3, paseo_details.json:paseo-white-lamp-4._ |
 | [IMG_2352.jpg](../../public/photos-ref/IMG_2352.jpg) | ground | layout, levels, materials | Paseo looking west: sandstone wall, mesh fence, lamp posts _Used by: area:paseo, paseo_wall.json:paseo-retaining-wall, paseo_wall.json:paseo-timber-edge, paseo_details.json:paseo-west-hedge, paseo_details.json:paseo-west-windbreak, paseo_details.json:paseo-white-lamp-1, paseo_details.json:paseo-white-lamp-2._ |
+| [IMG_2637.jpg](../../public/photos-ref/IMG_2637.jpg) | ground | layout, materials, planting | Paseo end by the Calle Pintor Dali car park with hedge behind mesh fence **Looks at:** Dali end of the paseo: wall end, mesh fence and lamp. **Note:** looksAt is the wall end about 6 m ahead along the heading, by eye from the pin (+-4.7 m). _Used by: paseo_details.json:paseo-white-lamp-1, paseo_details.json:paseo-white-lamp-2, paseo_details.json:paseo-white-lamp-3, paseo_details.json:paseo-white-lamp-4, dali_car_park_details.json:dali-car-park-details, dali_coastal_patios.json:dali-south-seaward-lawn, dali_coastal_patios.json:dali-coastal-garden-end-wall._ |
 | [IMG_2354.jpg](../../public/photos-ref/IMG_2354.jpg) | ground | layout, levels | Paseo curving north-east beside the sandstone wall _Used by: area:paseo, paseo_wall.json:paseo-retaining-wall, paseo_wall.json:paseo-timber-edge, paseo_details.json:paseo-west-hedge, paseo_details.json:paseo-white-lamp-1, paseo_details.json:paseo-white-lamp-2, paseo_details.json:paseo-service-cover._ |
 | [IMG_2484.jpg](../../public/photos-ref/IMG_2484.jpg) | ground | layout, materials, view | Paseo near Calle Guillermo with painted crossing **Looks at:** Painted crossing across the paseo beside the beach gateway. **Note:** looksAt is about 10 m ahead along the heading, where the red and white bars cross the paving (position read to about 2 m). _Used by: barraka_frontage.json:barraka-lounge-garden, barraka_frontage.json:paseo-painted-crossing, seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
 | [IMG_3067.jpg](../../public/photos-ref/IMG_3067.jpg) | ground | layout, materials | Paseo lane between a white wall with doors and the sandstone wall and fence **Note:** The lane meets the paseo; check against the Calle Guillermo end before naming it. _Used by: picasso_beach_lane.json:picasso-lane-tower, picasso_beach_lane.json:picasso-lane-east-terrace, picasso_beach_lane.json:picasso-lane-mouth, ground_plan_picasso.json:picasso-beach-lane-concrete, ground_plan_picasso.json:picasso-beach-lane-footway._ |
 | [IMG_2480.jpg](../../public/photos-ref/IMG_2480.jpg) | ground | materials, layout, view | Paseo looking east with solar lamp and sandstone wall **Looks at:** Solar-head lamp post at the wall foot beside the paseo. **Note:** looksAt is the nearest lamp, about 6 m ahead along the heading, by eye from the pin (+-3.6 m). _Used by: paseo_details.json:paseo-white-lamp-1, paseo_details.json:paseo-white-lamp-2, paseo_details.json:paseo-white-lamp-3, paseo_details.json:paseo-white-lamp-4._ |
-| [IMG_2637.jpg](../../public/photos-ref/IMG_2637.jpg) | ground | layout, materials, planting | Paseo end by the Calle Pintor Dali car park with hedge behind mesh fence **Looks at:** Dali end of the paseo: wall end, mesh fence and lamp. **Note:** looksAt is the wall end about 6 m ahead along the heading, by eye from the pin (+-4.7 m). _Used by: paseo_details.json:paseo-white-lamp-1, paseo_details.json:paseo-white-lamp-2, paseo_details.json:paseo-white-lamp-3, paseo_details.json:paseo-white-lamp-4._ |
 | [IMG_2766.jpg](../../public/photos-ref/IMG_2766.jpg) | ground | layout, materials, planting | Painted crossing and blue plumbago at a gated wall **Looks at:** the beach gateway with plumbago either side and the painted crossing in front of it. _Used by: barraka_frontage.json:paseo-painted-crossing, seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
 | [IMG_2767.jpg](../../public/photos-ref/IMG_2767.jpg) | ground | layout, materials, planting | Painted crossing at the gated wall, looking south-west **Looks at:** the painted crossing right outside the beach gateway, the paseo running on south-west. _Used by: barraka_frontage.json:paseo-painted-crossing, seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
 | [IMG_2349.jpg](../../public/photos-ref/IMG_2349.jpg) | ground | levels, layout, materials | From the paseo: sandstone retaining wall and fence below the south pool **Note:** Shows the retaining wall right below the south pool. _Used by: paseo_wall.json:paseo-retaining-wall, south_pool.json:south-pool-seaward-level, paseo_details.json:paseo-pool-hedge._ |
@@ -224,6 +230,7 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2485.jpg](../../public/photos-ref/IMG_2485.jpg) | ground | signage, facades, planting | Comunidad Villacana gate sign at the end of Calle Guillermo **Looks at:** Comunidad Villacana sign on the Guillermo gate wall. **Note:** 13 Nov: looksAt moved onto the sign beside the gate pier as now modelled. Subject offset (~2 m) from the pin is approximate. **Compass:** the subject is 120° from the phone heading; trust looksAt, not the heading. _Used by: seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
 | [IMG_2483.jpg](../../public/photos-ref/IMG_2483.jpg) | ground | planting, view | Paseo looking north-east, second shot: agave verge to Barraka **Looks at:** Barraka beach restaurant at the end of the paseo. _Used by: area:paseo, beach_verge.json:barraka-front-verge, beach_verge.json:barraka-front-shrubs._ |
 | [IMG_2633.jpg](../../public/photos-ref/IMG_2633.jpg) | ground | layout, planting, materials | West paseo bend with agave verge and timber edge _Used by: beach_verge.json:barraka-front-verge, beach_verge.json:barraka-front-shrubs._ |
+| [IMG_2638.jpg](../../public/photos-ref/IMG_2638.jpg) | ground | layout, levels, materials | Paseo wall end and kerbed junction near Dali car park _Used by: dali_coastal_patios.json:dali-south-seaward-lawn, dali_coastal_patios.json:dali-coastal-garden-end-wall._ |
 | [IMG_2351.jpg](../../public/photos-ref/IMG_2351.jpg) | ground | materials, view | Paseo looking south: stamped walk, timber edge, beach and sea _Used by: area:paseo, paseo_wall.json:paseo-timber-edge._ |
 | [IMG_2770.jpg](../../public/photos-ref/IMG_2770.jpg) | ground | layout, view | Paseo edge and grass verge towards Barraka _Used by: beach_verge.json:barraka-front-verge, beach_verge.json:barraka-front-shrubs._ |
 | [IMG_2608.jpg](../../public/photos-ref/IMG_2608.jpg) | ground | view, facades, layout, materials | From the Barraka terrace looking SW along the paseo to the white houses **Looks at:** Paseo and lawn railing towards the white houses. **Note:** Pin (+/-12.6 m) on the lawn; camera is really on the restaurant terrace. looksAt is 25 m along the phone heading from the terrace spot of IMG_2631 (21.1, 108.5), by eye; the +-12.6 m pin is not used. _Used by: barraka_frontage.json:barraka-lounge-garden._ |
@@ -238,7 +245,6 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2622.jpg](../../public/photos-ref/IMG_2622.jpg) | ground | layout, view, facades | Paseo north-east of Barraka with white cottage behind chain-link fence **Note:** Cottage lies outside the catalogued Villacana areas. |
 | [IMG_2625.jpg](../../public/photos-ref/IMG_2625.jpg) | ground | layout, materials, view | Paseo looking south-west beside the sandstone wall and glazed building **Note:** Pin is on the paseo; the building is a neighbouring property outside the catalogued Villacana areas. |
 | [IMG_2636.jpg](../../public/photos-ref/IMG_2636.jpg) | ground | layout, materials, planting | Paseo and sandstone wall with green shade cloth near Calle Pintor Dali |
-| [IMG_2638.jpg](../../public/photos-ref/IMG_2638.jpg) | ground | layout, levels, materials | Paseo wall end and kerbed junction near Dali car park |
 | [IMG_2769.jpg](../../public/photos-ref/IMG_2769.jpg) | ground | layout, materials, view | Paseo towards Barraka beside the railing |
 | [IMG_3036.jpg](../../public/photos-ref/IMG_3036.jpg) | ground | layout, materials, view | Timber boardwalk with a long pink wall on its right and a lamp pole, looking south-west **Note:** Outside the modelled resort: the pin is off the aerial for IMG_3036-3039. The timber boardwalk is a separate structure beyond the paseo end. |
 | [IMG_3037.jpg](../../public/photos-ref/IMG_3037.jpg) | ground | layout, materials, view | Boardwalk bend between a white building and the pink wall, palms and pampas grass **Note:** Outside the modelled resort: the pin is off the aerial for IMG_3036-3039. The timber boardwalk is a separate structure beyond the paseo end. |
@@ -274,16 +280,19 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_3074.jpg](../../public/photos-ref/IMG_3074.jpg) | ground | layout, materials | Paseo bending south-west with a crossing marking and the gateway of the lawn side **Looks at:** paseo bend and gate pillar. |
 | [IMG_3071.jpg](../../public/photos-ref/IMG_3071.jpg) | ground | materials | Pink stamped paving with a slot drain and the sandstone planter edge |
 | [IMG_2609.jpg](../../public/photos-ref/IMG_2609.jpg) | ground | layout, planting, materials, view | Barraka beach-side lounge garden looking south-west along the paseo **Looks at:** Roped rattan lounge set on the beach-side verge. **Note:** GPS +-12 m puts the pin on the lawn corner; the awnings and deck show the camera stood on Barraka's own terrace near its west corner. looksAt is read by eye from this photo and IMG_2631 (two bearings meet near [12,120]), not measured. _Used by: paseo_details.json:paseo-white-lamp-1, paseo_details.json:paseo-white-lamp-2, paseo_details.json:paseo-white-lamp-3, paseo_details.json:paseo-white-lamp-4, beach_verge.json:barraka-front-verge, beach_verge.json:barraka-front-shrubs, barraka_frontage.json:barraka-lounge-garden, barraka_frontage.json:paseo-painted-crossing, seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
+| [IMG_2296.jpg](../../public/photos-ref/IMG_2296.jpg) | ground | layout | Dalí seaward end: parking turn and coast boundary _Used by: coastal_gate.json:dali-coastal-solid-wall, coastal_gate.json:dali-coastal-gate-pier, coastal_gate.json:dali-coastal-mesh-base, dali_car_park_details.json:dali-car-park-details, gate:dali-coastal-gate, dali_coastal_patios.json:dali-sw-corner-patio, dali_coastal_patios.json:dali-sw-planted-border, dali_coastal_patios.json:dali-sw-patio-wall, dali_coastal_patios.json:dali-coastal-garden-end-wall, plain_fronts.json:dali-south-arch-flanks._ |
 | [IMG_2763.jpg](../../public/photos-ref/IMG_2763.jpg) | ground | layout, materials, view | Pink path curving round a white wall to the sea fence **Looks at:** flagstone path between the hedge and the round white wall, mesh sea fence beyond. _Used by: seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing, main_pool_lawn.json:lawn-white-rooms, main_pool_lawn.json:lawn-kiosk-plain, ground_plan_main_pool.json:lawn-strip-guillermo, ground_plan_main_pool.json:lawn-pink-paths, ground_plan_main_pool.json:lawn-inner-path, ground_plan_main_pool.json:lawn-flagstone-apron._ |
 | [IMG_2759.jpg](../../public/photos-ref/IMG_2759.jpg) | ground | layout, materials, view | Lawn path to a white gateway towards the sea **Looks at:** arched beach gateway at the end of the pink path, bin and bollard beside it. **Note:** Pin is vague (+/-18.5 m); the view across the large lawn to the sea gateway places it on the main pool lawn. **Compass:** the subject is 63° from the phone heading; trust looksAt, not the heading. _Used by: seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing, main_pool_lawn.json:lawn-white-rooms, main_pool_lawn.json:lawn-sea-hedge, main_pool_lawn.json:lawn-kiosk-plain, ground_plan_main_pool.json:lawn-pink-paths, ground_plan_main_pool.json:lawn-flagstone-apron._ |
+| [IMG_2281.jpg](../../public/photos-ref/IMG_2281.jpg) | ground | layout | Pintor Dalí seaward end: turning area and fence _Used by: coastal_gate.json:dali-coastal-mesh-base, dali_car_park_details.json:dali-car-park-details, dali_coastal_patios.json:dali-west-patio-1, dali_coastal_patios.json:dali-west-patio-2, dali_coastal_patios.json:dali-west-patio-3, dali_coastal_patios.json:dali-west-garden-1, dali_coastal_patios.json:dali-west-garden-2, dali_coastal_patios.json:dali-west-garden-3._ |
+| [IMG_2282.jpg](../../public/photos-ref/IMG_2282.jpg) | ground | layout | Pintor Dalí seaward end: wall and paseo boundary _Used by: coastal_gate.json:dali-coastal-solid-wall, coastal_gate.json:dali-coastal-gate-pier, coastal_gate.json:dali-coastal-mesh-base, gate:dali-coastal-gate, dali_coastal_patios.json:dali-sw-corner-patio, dali_coastal_patios.json:dali-sw-planted-border, dali_coastal_patios.json:dali-sw-patio-wall, dali_coastal_patios.json:dali-coastal-garden-end-wall._ |
 | [IMG_2631.jpg](../../public/photos-ref/IMG_2631.jpg) | ground | layout, planting, materials, view | Looking south-south-west from Barraka's awning across the roped lounge garden and paseo **Looks at:** Roped rattan lounge set on the beach-side verge. **Note:** looksAt is by eye (meets the IMG_2609 bearing near [12,120]); not measured. _Used by: beach_verge.json:barraka-front-verge, beach_verge.json:barraka-front-shrubs, barraka_frontage.json:barraka-lounge-garden, barraka_frontage.json:paseo-painted-crossing, seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
+| [IMG_2989.jpg](../../public/photos-ref/IMG_2989.jpg) | ground | layout, signage, materials, view | Seaward end of Pintor Dalí: yellow kerb line, no-parking sign and mesh fence to the sea **Looks at:** seaward end of Pintor Dalí where it meets the beach fence. _Used by: coastal_gate.json:dali-coastal-mesh-base, dali_car_park_details.json:dali-car-park-details, dali_coastal_patios.json:dali-sw-corner-patio, dali_coastal_patios.json:dali-sw-planted-border, dali_coastal_patios.json:dali-sw-patio-wall, dali_coastal_patios.json:dali-coastal-garden-end-wall, plain_fronts.json:dali-south-arch-flanks._ |
 | [IMG_2761.jpg](../../public/photos-ref/IMG_2761.jpg) | ground | layout, materials, view | Lawn and pink path towards the seafront railing **Looks at:** lawn beside the pink path: square service lid, bin and bollard, the hedge along the sea railing. _Used by: seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing, main_pool_lawn.json:lawn-bollards-bins, main_pool_lawn.json:lawn-sea-hedge, ground_plan_main_pool.json:main-lawn, ground_plan_main_pool.json:lawn-pink-paths._ |
 | [IMG_2226.jpg](../../public/photos-ref/IMG_2226.jpg) | ground | view, facades, layout, levels | From the beach looking back at the resort frontage **Looks at:** big-pool lawn frontage: white railings, Guillermo gateway at left. **Note:** Read 2026-10-21 at full size. West to east (left to right): corner houses with a white wall and tiled panel, a white round-arched gateway at paseo level (the foot of Calle Guillermo), a short white wall, then white railings along the big-pool lawn up to Barraka's raised deck at right; the restaurant's blue awnings behind. The lawn and the gateway's foot are about level with the paseo. Built as data/seafront_fence.json. _Used by: beach_verge.json:barraka-front-verge, beach_verge.json:barraka-front-shrubs, seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
 | [IMG_2602.jpg](../../public/photos-ref/IMG_2602.jpg) | ground | layout, facades, signage, materials | Arched white gate pillar with iron gate, signs and bollard light at the lawn corner **Looks at:** coastal lawn gate pier and iron gate. **Note:** 13 Nov: looksAt moved onto the gateway as now modelled (it was a rough 5 m inland estimate). looksAt is a rough estimate of the gate position from the aerial (not measured). _Used by: seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing, ground_plan_main_pool.json:lawn-inner-path, ground_plan_main_pool.json:lawn-flagstone-apron._ |
 | [IMG_2618.jpg](../../public/photos-ref/IMG_2618.jpg) | ground | facades, layout, signage, materials | Barraka's north-east facade seen from the beach side of the paseo **Looks at:** Barraka restaurant, north-east and north-west faces. **Note:** looksAt is the building centre taken from the aerial outline (consistent with IMG_2482 looksAt [28.8,110.5]). _Used by: paseo_details.json:paseo-white-lamp-1, paseo_details.json:paseo-white-lamp-2, paseo_details.json:paseo-white-lamp-3, paseo_details.json:paseo-white-lamp-4, barraka_facade.json:barraka-facade._ |
 | [IMG_2613.jpg](../../public/photos-ref/IMG_2613.jpg) | ground | layout, facades, materials | Service lane between the main-pool lawn walls and the neighbouring building, looking north-west **Looks at:** the service lane north from the paseo: white walls with doors on the left, the long building's low terrace wall and eaves on the right. **Note:** Which wall belongs to which property is uncertain; the left wall appears to be the boundary of the lawn's north-east side and the right wall the neighbouring red-roofed building. Stone blocks under black sheeting are temporary. _Used by: picasso_beach_lane.json:picasso-lane-tower, picasso_beach_lane.json:picasso-lane-east-terrace, picasso_beach_lane.json:picasso-lane-mouth, ground_plan_picasso.json:picasso-beach-lane-concrete, ground_plan_picasso.json:picasso-beach-lane-footway._ |
 | [IMG_2284.jpg](../../public/photos-ref/IMG_2284.jpg) | ground | layout | Pintor Dalí: pedestrian gate to the paseo _Used by: coastal_gate.json:dali-coastal-solid-wall, coastal_gate.json:dali-coastal-gate-pier, coastal_gate.json:dali-coastal-mesh-base, dali_car_park_details.json:dali-car-park-details, gate:dali-coastal-gate._ |
-| [IMG_2296.jpg](../../public/photos-ref/IMG_2296.jpg) | ground | layout | Dalí seaward end: parking turn and coast boundary _Used by: coastal_gate.json:dali-coastal-solid-wall, coastal_gate.json:dali-coastal-gate-pier, coastal_gate.json:dali-coastal-mesh-base, dali_car_park_details.json:dali-car-park-details, gate:dali-coastal-gate._ |
 | [IMG_2297.jpg](../../public/photos-ref/IMG_2297.jpg) | ground | layout | Dalí seaward end: narrow pedestrian gate _Used by: coastal_gate.json:dali-coastal-solid-wall, coastal_gate.json:dali-coastal-gate-pier, coastal_gate.json:dali-coastal-mesh-base, dali_car_park_details.json:dali-car-park-details, gate:dali-coastal-gate._ |
 | [IMG_2601.jpg](../../public/photos-ref/IMG_2601.jpg) | ground | layout, materials, view, planting | Tiled landing at the foot of the lane with hedge and green fence to the beach **Looks at:** the inner tiled path ending at a lawn strip, the hedge and the mesh fence. **Note:** Foot of Calle Guillermo. Tile joints change to a fan pattern at the far left. _Used by: seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing, ground_plan_main_pool.json:lawn-inner-path._ |
 | [IMG_2630.jpg](../../public/photos-ref/IMG_2630.jpg) | ground | facades, signage, materials, layout | Barraka's glazed north-west frontage with sandbags along the slot drain **Looks at:** Barraka north-west glazed frontage. **Note:** Pin +-6.8 m is at the building corner; looksAt by eye. Sandbags are temporary. _Used by: barraka_facade.json:barraka-facade, seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
@@ -292,9 +301,6 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2603.jpg](../../public/photos-ref/IMG_2603.jpg) | ground | layout, view, facades, planting | Pink lawn path with bollard lights and a pool-side white curved-roof building **Looks at:** pink lawn path to the main pool with bollards and a slatted bin beside it. **Note:** Which pool-side building this is (Bistro Enrique's or 90 Miles) is not confirmed from the image. _Used by: main_pool_lawn.json:lawn-bollards-bins, ground_plan_main_pool.json:main-lawn, ground_plan_main_pool.json:lawn-pink-paths._ |
 | [IMG_2610.jpg](../../public/photos-ref/IMG_2610.jpg) | ground | materials, layout, levels | Barraka terrace paving, slot drain and curved sandstone wall under green railings **Looks at:** Curved sandstone wall and green railing at Barraka's west corner. **Note:** Pin +-4 m sits at Barraka's west corner; looksAt is a by-eye estimate of the curved wall about 8 m away. _Used by: seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
 | `reference/apple-maps/11-3d-guillermo-slope-to-paseo.png` | aerial | layout, levels | Apple Maps 3D: Calle Guillermo sloping down beside the pool lawn to the paseo **Note:** Dave, 2026-10-21. The lane runs down continuously from the restaurant's west end to the paseo between the house gardens and a long white wall on the pool-lawn side; the wall's lawn face gets lower towards the sea. Calle Jorge joins part-way down with no visible steps. The single-storey white kiosk at the foot stands at lawn and paseo level; the lane passes west of it to the beach gate and zebra crossing. Heights are not measurable from the mesh. _Used by: seafront_fence.json:guillermo-beach-gate, seafront_fence.json:guillermo-ramp-wall, seafront_fence.json:main-pool-lawn-railing._ |
-| [IMG_2989.jpg](../../public/photos-ref/IMG_2989.jpg) | ground | layout, signage, materials, view | Seaward end of Pintor Dalí: yellow kerb line, no-parking sign and mesh fence to the sea **Looks at:** seaward end of Pintor Dalí where it meets the beach fence. _Used by: coastal_gate.json:dali-coastal-mesh-base, dali_car_park_details.json:dali-car-park-details._ |
-| [IMG_2281.jpg](../../public/photos-ref/IMG_2281.jpg) | ground | layout | Pintor Dalí seaward end: turning area and fence _Used by: coastal_gate.json:dali-coastal-mesh-base, dali_car_park_details.json:dali-car-park-details._ |
-| [IMG_2282.jpg](../../public/photos-ref/IMG_2282.jpg) | ground | layout | Pintor Dalí seaward end: wall and paseo boundary _Used by: coastal_gate.json:dali-coastal-solid-wall, coastal_gate.json:dali-coastal-mesh-base._ |
 | [IMG_2642.jpg](../../public/photos-ref/IMG_2642.jpg) | ground | layout, materials, planting, view, facades | Open iron gate onto crazy-paving path and south pool lawn **Note:** Pin has +-22 m GPS. The visible pool lobe lies about 45 deg to the left of the heading whereas the south pool centre from the pin is about 17 deg, so the pin is probably roughly 10 m too far south-east; do not use it to place the gate without a camera solve. Glass pool fence is skipped by project decision. _Used by: south_pool_passage.json:south-pool-dali-passage._ |
 | [IMG_3073.jpg](../../public/photos-ref/IMG_3073.jpg) | ground | layout, facades, planting | Main pool lawn and pool terrace through the green bar fence _Used by: main_pool.json:clubhouse-front._ |
 | `reference/web/south-pool-02-looking-south-east-sea.jpg` | ground | layout, view | South pool looking south-east: sea beyond, low white wall and fence at the seaward edge **Note:** Found on the web. Reference only, never publish. _Used by: pool_decks.json:south-deck._ |
