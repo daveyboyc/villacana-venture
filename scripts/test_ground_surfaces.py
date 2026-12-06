@@ -114,6 +114,13 @@ class Overlaps(unittest.TestCase):
             fresh, grown = g.compare([row], {'conflicts': [row]}, g.retired_ids(root))
             self.assertEqual([hit['id'] for hit in fresh], ['ground-overlap-x'])
             self.assertEqual(grown, [])
+            # The allowance does not return if the returned marker is dropped.
+            # The accepted review in reviewHistory still retires the id.
+            item.pop('returned')
+            (data / 'discrepancies.json').write_text(json.dumps({'discrepancies': [item]}, indent=2) + '\n')
+            fresh, grown = g.compare([row], {'conflicts': [row]}, g.retired_ids(root))
+            self.assertEqual([hit['id'] for hit in fresh], ['ground-overlap-x'])
+            self.assertEqual(grown, [])
 
     def test_a_closed_conflict_that_comes_back_is_new(self):
         row = {'id': 'ground-overlap-x', 'areaM2': 1, 'penetrationM': 0.1, 'gapM': 0}

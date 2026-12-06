@@ -632,19 +632,27 @@ def find_conflicts(surfaces, patios, walls, buildings, terrain, photos):
     return found
 
 
+def accepted_before(item):
+    """An accepted review, including one already moved into reviewHistory."""
+    reviews = list(item.get('reviewHistory') or [])
+    if item.get('review'):
+        reviews.append(item['review'])
+    return any(isinstance(review, dict) and review.get('decision') == 'accepted' for review in reviews)
+
+
 def retired_ids(root=ROOT):
     """Ids that must not be grandfathered by the baseline.
 
-    A fixed or closed conflict is retired. Reopening sets returned, so the
-    retirement survives the status change and the check keeps failing while
-    the geometry is still there.
+    A fixed or closed conflict is retired. So is one that was accepted and
+    then came back: reopening sets returned, and the accepted review kept in
+    reviewHistory retires it even if that marker is removed.
     """
     path = root / 'data' / 'discrepancies.json'
     if not path.exists():
         return set()
     return {item['id'] for item in load(path).get('discrepancies', [])
             if str(item.get('id', '')).startswith('ground-')
-            and (item.get('status') in ('fixed', 'closed') or item.get('returned') is True)}
+            and (item.get('status') in ('fixed', 'closed') or item.get('returned') is True or accepted_before(item))}
 
 
 def compare(found, baseline, retired=()):
