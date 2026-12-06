@@ -395,14 +395,14 @@
       "notes": "Front counter. Length is the fitted shell length, not the concept board.",
       "yaw": -2.9921256697830154,
       "world": {
-        "x": -18.146,
+        "x": -16.996,
         "y": 0,
-        "z": 60.346
+        "z": 60.266
       },
       "local": {
-        "x": -1.409,
+        "x": -0.284,
         "y": 0,
-        "z": 8.044
+        "z": 8.294
       },
       "size": {
         "x": 8,
@@ -418,14 +418,14 @@
       "notes": "Service side against the far wall. Aisle between it and the counter is not a required player route.",
       "yaw": -2.9921256697830154,
       "world": {
-        "x": -17.949,
+        "x": -16.799,
         "y": 0,
-        "z": 59.036
+        "z": 58.956
       },
       "local": {
-        "x": -1.409,
+        "x": -0.284,
         "y": 0,
-        "z": 9.369
+        "z": 9.619
       },
       "size": {
         "x": 8,
@@ -487,14 +487,14 @@
       "notes": "A column is recalled. This position is a placeholder off the main route.",
       "yaw": 3.141592653589793,
       "world": {
-        "x": -31.298,
+        "x": -31.279,
         "y": 0,
-        "z": 65.923
+        "z": 65.8
       },
       "local": {
         "x": -13.584,
         "y": 0,
-        "z": 0.57
+        "z": 0.695
       },
       "size": {
         "x": 0.45,
@@ -1572,10 +1572,10 @@
     "The terrace walking surface is the existing part4 roof. No second floor is laid on it.",
     "Inside a carved room the walk height uses the host floor datum, so the player stands on the flat floor. The survey slope under the shell is not a second surface. The stage adds its own 0.2 m.",
     "Room floors replace the street ground sheet inside the carved rooms (one surface, the sheet is cut to the same ring).",
-    "The owner marked 90 Miles to fill its end of the restaurant block up to the shared wall. The greybox is 26.64 m along the pool front by 20.32 m inland. Exact metres are still inferred from the registry ring.",
+    "The owner marked 90 Miles to fill its end of the restaurant block up to the shared wall. The greybox frame is 26.64 m by 20.32 m on its own axes, not the length of the pool front. Exact metres are still inferred from the registry ring.",
     "The bar stays on the inland wall and faces the terrace door. Bar length is still the configured target.",
     "The shared wall is 0.5 of the way along the pool front, and the rooms stop 12 m inland so the deep back wing of the shell stays outside the public rooms.",
-    "The owner marked Enrique's to fill its end of the restaurant block up to the same shared wall. The greybox is 24.55 m along the pool front by 15.57 m inland, with 4.50 m of that kept as the dining zone. Exact metres are still inferred from the registry ring.",
+    "The owner marked Enrique's to fill its end of the restaurant block up to the same shared wall. The greybox frame is 24.55 m by 15.57 m on its own axes, with 4.50 m of that width kept as the dining zone. Exact metres are still inferred from the registry ring.",
     "The bar stays on the inland wall and faces the terrace door. Bar length is still the configured target.",
     "The shared wall is 0.5 of the way along the pool front, and the rooms stop 12 m inland so the deep back wing of the shell stays outside the public rooms."
   ]

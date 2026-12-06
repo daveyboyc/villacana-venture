@@ -101,9 +101,9 @@ const assert = require("assert");
       for (const kind of ["bar-front", "back-bar", "table", "stool"]) {
         for (const anchor of layout.anchors.filter((a) => a.venue === venue.id && a.kind === kind)) {
           checkedFixtures++;
-          for (const corner of boxRing([anchor.world.x, anchor.world.z], Math.PI - anchor.yaw, anchor.size.x, anchor.size.z)) {
-            assert.ok(inside(venue.room, corner), `${anchor.id} footprint leaves the room`);
-          }
+          const foot = boxRing([anchor.world.x, anchor.world.z], Math.PI - anchor.yaw, anchor.size.x, anchor.size.z);
+          const leaked = clipping.difference([[foot]], [[venue.room]]).reduce((sum, poly) => sum + Math.abs(ringArea(poly[0])), 0);
+          assert.ok(leaked < 0.01, `${anchor.id} footprint leaves the room by ${leaked.toFixed(3)} m²`);
         }
       }
       assert.ok(checkedFixtures >= 2, `${venue.id} fixture check did not see the bar`);

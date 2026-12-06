@@ -338,7 +338,12 @@ function furnish(id: "90miles" | "enriques", room: Vec2[], chain: Vec2[], wing: 
   const dining = miles ? 0 : Math.min(spec.venues.enriques.diningAlongTarget, Math.max(2.5, width - 7));
   const barRoomX1 = xMax - dining;
   const back = v.backbarDepth, aisle = v.serviceAisle, barD = v.barDepth;
-  const boxInside = (x: number, z: number, w: number, d: number) => rect(frame, x - w / 2, x + w / 2, z - d / 2, z + d / 2).every((p) => pointInRing(p[0], p[1], room));
+  const boxInside = (x: number, z: number, w: number, d: number) => {
+    const ring = rect(frame, x - w / 2, x + w / 2, z - d / 2, z + d / 2);
+    const outside = clipping.difference([[ring]], [[room]]) as Vec2[][][];
+    const leaked = outside.reduce((sum, poly) => sum + Math.abs(ringArea(poly[0] as Vec2[])), 0);
+    return leaked < 0.01;
+  };
   let placedBar: { x: number; z: number; len: number } | null = null;
   for (let len = v.barLengthTarget; !placedBar && len >= 2; len -= 0.25) {
     for (let z = zMax - WALL - back - aisle - barD / 2; z > zMin + 1.2 && !placedBar; z -= 0.25) {
@@ -398,8 +403,8 @@ function furnish(id: "90miles" | "enriques", room: Vec2[], chain: Vec2[], wing: 
   const doorEdge = doorOn(room, doorI, doorT - doorFrac, doorT + doorFrac);
   const notes = [
     miles
-      ? `The owner marked 90 Miles to fill its end of the restaurant block up to the shared wall. The greybox is ${width.toFixed(2)} m along the pool front by ${depth.toFixed(2)} m inland. Exact metres are still inferred from the registry ring.`
-      : `The owner marked Enrique's to fill its end of the restaurant block up to the same shared wall. The greybox is ${width.toFixed(2)} m along the pool front by ${depth.toFixed(2)} m inland, with ${dining.toFixed(2)} m of that kept as the dining zone. Exact metres are still inferred from the registry ring.`,
+      ? `The owner marked 90 Miles to fill its end of the restaurant block up to the shared wall. The greybox frame is ${width.toFixed(2)} m by ${depth.toFixed(2)} m on its own axes, not the length of the pool front. Exact metres are still inferred from the registry ring.`
+      : `The owner marked Enrique's to fill its end of the restaurant block up to the same shared wall. The greybox frame is ${width.toFixed(2)} m by ${depth.toFixed(2)} m on its own axes, with ${dining.toFixed(2)} m of that width kept as the dining zone. Exact metres are still inferred from the registry ring.`,
     "The bar stays on the inland wall and faces the terrace door. Bar length is still the configured target.",
     `The shared wall is ${spec.extent.splitAlong} of the way along the pool front, and the rooms stop ${spec.extent.depthCap} m inland so the deep back wing of the shell stays outside the public rooms.`,
   ];
