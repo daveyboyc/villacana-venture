@@ -1,0 +1,69 @@
+# Evaluation — restaurant greybox
+
+Gate: layout review. Results below are what was run for this branch. They are not placement approval.
+
+## Fitted result
+
+- 90 Miles: 10.00 m (bar wall) × 5.00 m (along the glass), bar 8.00 m. Illustrative target was 12 × 8 m.
+- Enrique’s: bar room 8.00 m, dining 3.25 m, depth 7.20 m, bar 6.50 m. Illustrative target was 17 m of frontage and 8 m of depth.
+- 90 Miles is entered from the terrace door only.
+- Hosts: part5 mass, part6 wing, part4 terrace roof.
+
+## Checks run on this branch
+
+| Check | Result |
+| --- | --- |
+| `npx tsc --noEmit` | Pass, including the final note edit. |
+| `npm run build` | Pass. Prebuild reported 687 references, 0 problems, then `tsc` and the Vite build. |
+| `node scripts/test_restaurant_interiors.cjs` | Pass. Unique anchors, rooms outside the carved solid, door ≥ 1.2 m, route from the door to the bar, floors overlap the terrace by under 0.05 m², terrace offset and the Enrique steps. |
+| `python3 scripts/check_restaurant_contract.py` | Pass. 36 anchors, no confirmed confidence. |
+| `python3 scripts/test_restaurant_assets.py` | Pass on the working tree. 11 props fit the sockets they claim. Those files ship on the assets branch, not in the greybox scene. |
+| `python3 scripts/test_model_loop.py` | Pass (13). |
+| `python3 scripts/test_reference_index.py` | Pass (17). |
+| `python3 scripts/test_placement_verification.py` | Pass (31). |
+| `python3 scripts/test_photo_assignment.py` | Pass (12). |
+| `python3 scripts/test_path_network_inventory.py` | Pass (9). |
+| `python3 scripts/test_drive_intake.py` | Pass (5). |
+| `python3 scripts/build_reference_packs.py --check` and `test_reference_packs.py` | Pass (10). |
+| `python3 scripts/test_path_network.py` | Fail, and it fails the same way on `origin/main`: `path-coverage:north-lanes` `sourceCount` is 46 in the committed file and the test still expects 2. This greybox did not change that count. |
+| `python3 scripts/check_placement_changes.py --base origin/main` | Fail, 242 features. Editing `src/slice.ts` changes the model digest of every building that lists that file as an input. No placement packet was invented. The interiors are inferred and are not a measured approval. |
+| `node scripts/test_layout_browser.cjs` | Fail at the South Dalí approach: rise 0.16 m, survey band 0.05–0.12 m. The test's ground function does not call the restaurant walk offset, and that approach is not on this shell. The same suite already fails on `main` at this approach. |
+
+`public/patio-walls.json` is rewritten by `build_patio_walls.py` with area tags that are empty in the committed file. That happens from a clean tree too, so it is not part of this change and was restored.
+
+## Screenshots
+
+Inspect, `pool=main`, embedded. Phone is 390×844. Desktop is 1400×900. Plan views hide the two restaurant roofs so the rooms can be seen, and draw the room outlines. A pitch of 88° looks straight up (the camera sits on the vertical), so the plan shots use 70–72°.
+
+- `docs/reviews/restaurant-interiors/exterior-pool-desktop.png`
+- `docs/reviews/restaurant-interiors/exterior-pool-phone.png`
+- `docs/reviews/restaurant-interiors/topdown-plan-desktop.png`
+- `docs/reviews/restaurant-interiors/topdown-plan-phone.png`
+- `docs/reviews/restaurant-interiors/miles-plan-desktop.png`
+- `docs/reviews/restaurant-interiors/miles-plan-phone.png`
+- `docs/reviews/restaurant-interiors/enrique-plan-desktop.png`
+- `docs/reviews/restaurant-interiors/enrique-plan-phone.png`
+- `docs/reviews/restaurant-interiors/miles-entrance-desktop.png`
+- `docs/reviews/restaurant-interiors/miles-entrance-phone.png`
+- `docs/reviews/restaurant-interiors/miles-entrance-details-desktop.png`
+- `docs/reviews/restaurant-interiors/miles-piano-desktop.png`
+- `docs/reviews/restaurant-interiors/miles-piano-phone.png`
+- `docs/reviews/restaurant-interiors/enrique-bar-desktop.png`
+- `docs/reviews/restaurant-interiors/enrique-bar-phone.png`
+- `docs/reviews/restaurant-interiors/enrique-bar-details-desktop.png`
+- `docs/reviews/restaurant-interiors/enrique-terrace-desktop.png`
+- `docs/reviews/restaurant-interiors/enrique-terrace-phone.png`
+- `docs/reviews/restaurant-interiors/terrace-reentry-desktop.png`
+- `docs/reviews/restaurant-interiors/terrace-reentry-phone.png`
+
+Annotated plan, independent of the camera: `docs/reviews/restaurant-interiors/floorplan.svg`.
+
+In the app: `slice.html?pool=main&details=0&restaurantPlan=1&inspect=<x>,<z>,<distance>,<pitchDeg>,<bearingDeg>`. Show-details frames are taken once the interior proxies are in the scene. The resort-wide detail queue keeps loading after that, so those frames are the restaurants, not a finished load of every plant on the site.
+
+## Still assumptions
+
+- Which existing room is 90 Miles and which is Enrique’s, beyond the signs on the outside.
+- Every interior length, including the ones that now fit the shell.
+- Dining on the right, the column, the stage and the piano.
+- That the part4 roof is the terrace people walk out onto at these doors. The level disagreement with the road is untouched.
+- No solved camera looks into either room.

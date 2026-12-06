@@ -80,6 +80,7 @@ import { addSeaside, makeSeaside, type Seaside } from "./seaside";
 import { drapeScene, groundSheet, refine, siteY, siteYLowered, siteYStreet } from "./terrain";
 import mainPoolLayout from "../data/main_pool.json";
 import { accessWallRings, addPoolAccess, poolGroundY, lowerPoolRing, lowerPoolHoles, poolTerraceRing, lowerPoolSurface, gardenFallSurface, sheetCutRing, LOWER_POOL_Y, POOL_TERRACE_ID } from "./pool-levels";
+import { addRestaurantInteriors, restaurantFixtureRings, restaurantFloorRings, restaurantGroundParts, restaurantShell, restaurantWalkOffset, restaurantWallHeight } from "./restaurant-interiors";
 import { addLoweredLanes, laneDrop, loweredRoads, onLoweredLane } from "./lowered-lanes";
 import { addSeafrontFence, seafrontFenceRings } from "./seafront-fence";
 import { addPicassoLawnWall, picassoLawnWallRings } from "./picasso-lawn-wall";
@@ -287,6 +288,7 @@ async function boot(): Promise<void> {
   addRidge(scene);
   await loadStep(25, 42, "Building houses & Silvia tunnel…", "buildings", `${buildings.length} buildings`);
   addBuildings(scene, buildings, skeleton.floorHeight);
+  addRestaurantInteriors(scene, buildings, !layoutOnly);
   // Tiled roof-edge parapets measured through solved photo cameras (data/plain_fronts.json parapets).
   addStationParapets(scene, (id) => { const b = buildings.find((x) => x.id === id); if (!b) return undefined; const c = centroid(b.ring); return siteY(c.x, c.z) + b.floors * skeleton.floorHeight; });
   const host=buildings.find(b=>b.id===SILVIA_HOST);
@@ -468,8 +470,8 @@ async function boot(): Promise<void> {
   fenceRings.push(...middleSwRings(),...middleSouthRings(),...middlePoolRings()); // traced middle pool gateway and planter are solid
   // Covered walk-throughs remain open; traced patio walls use their own rings.
   const solidBuildings = buildings.filter((b) => !b.passage && b.floors>0);
-  const buildingParts=solidBuildings.flatMap(b=>southPoolGroundParts(b,silviaGroundParts(b)).map(p=>({...p,id:b.id})));
-  const solids = new Solids([...buildingParts.map((b) => b.id===POOL_TERRACE_ID?poolTerraceRing:b.ring), ...silviaWallRings(), ...fenceRings, ...cervantesPatioWallRings(),...cervantesNorthPartitionRings(),...gardenDoorRings(),...elenaNorthRings(),...coastalWallRings(), ...accessWallRings(), ...seaWallRings(skeleton.seaWall?.points ?? [], seaside ? paseoWallCovers : undefined), ...(seaside ? paseoWallRings() : []), ...(seaside && mainPool ? seafrontFenceRings() : []), ...(mainPool ? lawnSolidRings() : []), ...(mainPool ? picassoLawnWallRings() : []), barrakaBarbecueBoat], Object.fromEntries(buildingParts.flatMap((b,i)=>b.id===POOL_TERRACE_ID?[[i,-0.5]]:[])), Object.fromEntries(buildingParts.map((b,i)=>[i,b.holes])));
+  const buildingParts=solidBuildings.flatMap(b=>restaurantGroundParts(b, southPoolGroundParts(b,silviaGroundParts(b))).map(p=>({...p,id:b.id})));
+  const solids = new Solids([...buildingParts.map((b) => b.id===POOL_TERRACE_ID?poolTerraceRing:b.ring), ...restaurantFixtureRings(), ...silviaWallRings(), ...fenceRings, ...cervantesPatioWallRings(),...cervantesNorthPartitionRings(),...gardenDoorRings(),...elenaNorthRings(),...coastalWallRings(), ...accessWallRings(), ...seaWallRings(skeleton.seaWall?.points ?? [], seaside ? paseoWallCovers : undefined), ...(seaside ? paseoWallRings() : []), ...(seaside && mainPool ? seafrontFenceRings() : []), ...(mainPool ? lawnSolidRings() : []), ...(mainPool ? picassoLawnWallRings() : []), barrakaBarbecueBoat], Object.fromEntries(buildingParts.flatMap((b,i)=>b.id===POOL_TERRACE_ID?[[i,-0.5]]:[])), Object.fromEntries(buildingParts.map((b,i)=>[i,b.holes])));
   const start = centroid(pool.ring);
   const spawn = findSpawn(start, pool.ring, buildings, poolRings);
   let inspectAt: { x: number; z: number; distance: number; pitch: number } | null = null;
@@ -549,7 +551,7 @@ async function boot(): Promise<void> {
   if (at) { spawn[0] = at[0]; spawn[1] = at[1]; }
   if (look) { start.x = look[0]; start.z = look[1]; }
   player.place(spawn[0], spawn[1], 0);
-  const baseGround = (x:number,z:number):number => host && inSilviaFloor(x,z) ? silviaY+.06 : seaside?.inZone(x,z) ? seaside.y(x,z) + 0.06 : siteY(x,z) + stepsGroundOffset(x,z) + elenaWalkwayGroundOffset(x,z) + raisedTerraceGroundOffset(x,z) + doorSillsGroundOffset(x,z) + gardenGroundOffset(x,z,skeleton.boundaryReference) + poolGroundY(x,z) + (skeleton.boundaryReference ? referenceGroundHeight(skeleton.boundaryReference,x,z) : 0.06);
+  const baseGround = (x:number,z:number):number => host && inSilviaFloor(x,z) ? silviaY+.06 : seaside?.inZone(x,z) ? seaside.y(x,z) + 0.06 : siteY(x,z) + stepsGroundOffset(x,z) + elenaWalkwayGroundOffset(x,z) + raisedTerraceGroundOffset(x,z) + doorSillsGroundOffset(x,z) + gardenGroundOffset(x,z,skeleton.boundaryReference) + poolGroundY(x,z) + restaurantWalkOffset(x,z) + (skeleton.boundaryReference ? referenceGroundHeight(skeleton.boundaryReference,x,z) : 0.06);
   const world: MoveWorld = {
     solids:new GatedSolids(solids,()=>gate.open),
     coast,
@@ -1234,6 +1236,8 @@ async function addGround(scene: THREE.Scene, skeleton: Skeleton, centre: { x: nu
   const groundHoles=showLowerDeck?[...pools.filter(r=>!pointInRing(...r[0],lowerPoolRing)),sheetCutRing]:[...pools];
   const cutSilvia=hasSilvia&&silviaSlabFloor.every(([x,z])=>Math.abs(x-centre.x)<span&&Math.abs(z-centre.z)<span);
   if(cutSilvia)groundHoles.push(silviaSlabFloor);
+  const restaurantFloors=restaurantFloorRings().filter((ring)=>ring.some(([x,z])=>Math.abs(x-centre.x)<span+2&&Math.abs(z-centre.z)<span+2));
+  if(restaurantFloors.length)groundHoles.push(...restaurantFloors);
   const geometry = groundSheet([centre.x - span, centre.z - span], [centre.x + span, centre.z + span],
     groundHoles);
   if(showLowerDeck) for(const ring of lowerPoolHoles) {const island=new THREE.Mesh(new THREE.ShapeGeometry(shapeOf(ring)).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:"#c78667",roughness:0.95}));island.userData.referenceSurface=true;scene.add(island);}
@@ -1372,6 +1376,29 @@ function addBuildings(scene: THREE.Scene, buildings: SkeletonBuilding[], floorHe
       for (const part of southPoolUpperParts(b)) storey(part, floorHeight, Math.max(floorHeight, height - floorHeight), "south-pool-passage-upper");
       const outline=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(b.ring.map(([x,z])=>new THREE.Vector3(x,height+.012,z))),new THREE.LineBasicMaterial({color:"#59564e"}));
       outline.userData.base=base;scene.add(outline);
+      continue;
+    }
+    const shell = restaurantShell(b.id);
+    if (shell && b.floors > 0) {
+      const base: Vec2 = [c.x, c.z];
+      const y0 = pointInRing(c.x, c.z, lowerPoolRing) ? LOWER_POOL_Y : seaside?.inZone(c.x, c.z) ? seaside.y(c.x, c.z) : 0;
+      shell.parts.forEach((part, pi) => {
+        const geo = new THREE.ExtrudeGeometry(shapeOf(part.ring, part.holes), { depth: restaurantWallHeight, bevelEnabled: false });
+        geo.rotateX(-Math.PI / 2);
+        const mesh = new THREE.Mesh(geo, [cap, wall]);
+        mesh.position.y = y0; mesh.castShadow = mesh.receiveShadow = true;
+        mesh.userData.base = base; mesh.userData.structural = true;
+        mesh.name = pi === 0 ? `building:${b.id}` : `building-wall:${b.id}`;
+        scene.add(mesh);
+      });
+      const roofGeo = new THREE.ExtrudeGeometry(shapeOf(b.ring, b.holes), { depth: Math.max(0.12, height - restaurantWallHeight), bevelEnabled: false });
+      roofGeo.rotateX(-Math.PI / 2);
+      const roof = new THREE.Mesh(roofGeo, [cap, wall]);
+      roof.position.y = y0 + restaurantWallHeight; roof.castShadow = roof.receiveShadow = true;
+      roof.userData.base = base; roof.userData.structural = true; roof.name = `building-roof:${b.id}`;
+      scene.add(roof);
+      const outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(b.ring.map(([x, z]) => new THREE.Vector3(x, height + 0.012, z))), new THREE.LineBasicMaterial({ color: "#59564e" }));
+      outline.position.y = y0; outline.userData.base = base; scene.add(outline);
       continue;
     }
     // Barraka's white mass is only the upper storey. The glazed lower restaurant is drawn with the facade.

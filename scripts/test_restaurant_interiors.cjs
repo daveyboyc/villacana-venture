@@ -1,0 +1,159 @@
+/**
+ * Greybox checks for the two restaurant interiors. Geometry only: no browser.
+ * WRITE=1 also refreshes the anchor contract and the annotated floor plan.
+ */
+const fs = require("fs");
+const assert = require("assert");
+
+(async () => {
+  const { createServer } = await import("vite");
+  const server = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
+  try {
+    const mod = await server.ssrLoadModule("/src/restaurant-interiors.ts");
+    const geom = await server.ssrLoadModule("/src/geom.ts");
+    const levels = await server.ssrLoadModule("/src/pool-levels.ts");
+    const clipping = (await import("polygon-clipping")).default;
+    const { pointInRing, Solids } = geom;
+    const layout = mod.restaurantLayout();
+    const contract = mod.restaurantAnchorContract();
+    const inside = (ring, p) => pointInRing(p[0], p[1], ring);
+    const solid = (parts, p) => parts.some((part) => inside(part.ring, p) && !part.holes.some((h) => inside(h, p)));
+    const centroid = (ring) => ring.reduce((s, p) => [s[0] + p[0], s[1] + p[1]], [0, 0]).map((n) => n / ring.length);
+
+    assert.equal(layout.mass.id, "6364501UF1366S_part5");
+    assert.equal(layout.wing.id, "6364501UF1366S_part6");
+    assert.equal(contract.version, "0.1.0");
+    assert.equal(contract.hosts.mass, layout.mass.id);
+    assert.ok(!JSON.stringify(contract).includes('"confirmed"'), "fitted sizes must not be marked confirmed");
+
+    const ids = layout.anchors.map((a) => a.id);
+    assert.equal(new Set(ids).size, ids.length, "anchor ids must be unique");
+    for (const id of ["90miles.bar", "90miles.stage", "90miles.piano", "90miles.entrance", "90miles.balcony", "enriques.bar", "enriques.dining", "enriques.entrance", "enriques.terrace"]) {
+      assert.ok(ids.includes(id), `missing anchor ${id}`);
+    }
+    for (let i = 1; i <= 5; i++) assert.ok(ids.includes(`90miles.table.${i}`), `missing 90miles.table.${i}`);
+    for (let i = 1; i <= 4; i++) assert.ok(ids.includes(`enriques.table.${i}`), `missing enriques.table.${i}`);
+    for (let i = 1; i <= 8; i++) assert.ok(ids.includes(`enriques.stool.${i}`), `missing enriques.stool.${i}`);
+    for (let i = 1; i <= 4; i++) assert.ok(ids.includes(`enriques.pendant.${i}`), `missing enriques.pendant.${i}`);
+    for (const anchor of layout.anchors) {
+      assert.ok(anchor.confidence === "inferred" || anchor.confidence === "placeholder", anchor.id);
+      assert.ok(anchor.size.x > 0 && anchor.size.y > 0 && anchor.size.z > 0, anchor.id);
+    }
+
+    const host = JSON.parse(fs.readFileSync("public/map/skeleton.json", "utf8")).buildings.find((b) => b.id === layout.mass.id);
+    for (const venue of layout.venues) {
+      assert.ok(dist(venue.doorEdge[0], venue.doorEdge[1]) >= 1.2, `${venue.id} door is under 1.2 m`);
+      for (const corner of venue.room) assert.ok(inside(host.ring, corner), `${venue.id} leaves the shell`);
+      const at = centroid(venue.room);
+      assert.ok(!solid(layout.mass.parts, at), `${venue.id} room is still inside the shell solid`);
+      const door = centroid(venue.doorEdge);
+      assert.ok(!solid(layout.mass.parts, door), `${venue.id} doorway is still walled`);
+      const bar = layout.anchors.find((a) => a.id === `${venue.id}.bar`);
+      assert.ok(inside(venue.room, [bar.world.x, bar.world.z]), `${venue.id} bar is outside its room`);
+    }
+    const terrace = levels.poolTerraceRing;
+    const terraceAt = centroid(terrace);
+    let terraceSample = inside(terrace, terraceAt) ? terraceAt : null;
+    if (!terraceSample) {
+      for (let i = 0; i < terrace.length && !terraceSample; i++) {
+        const a = terrace[i], b = terrace[(i + 1) % terrace.length];
+        const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        const edge = [b[0] - a[0], b[1] - a[1]];
+        const el = Math.hypot(edge[0], edge[1]) || 1;
+        for (const n of [[-edge[1] / el, edge[0] / el], [edge[1] / el, -edge[0] / el]]) {
+          const p = [mid[0] + n[0] * 1.2, mid[1] + n[1] * 1.2];
+          if (inside(terrace, p)) { terraceSample = p; break; }
+        }
+      }
+    }
+    assert.ok(terraceSample, "terrace ring has no interior sample");
+    const deck = levels.poolGroundY(terraceSample[0], terraceSample[1]);
+    const lift = mod.restaurantWalkOffset(terraceSample[0], terraceSample[1]);
+    if (deck < -0.05) assert.ok(Math.abs(lift + deck) < 0.05, `terrace offset ${lift} does not cancel deck ${deck}`);
+    else assert.equal(lift, 0);
+    const step = levels.poolAccess[1].points[0];
+    assert.equal(mod.restaurantWalkOffset(step[0], step[1]), 0, "Enrique steps keep their own height");
+
+    const overlap = clipping.intersection(
+      layout.floors.map((f) => [f.ring]),
+      [levels.poolTerraceRing],
+    );
+    const overlapArea = overlap.reduce((sum, poly) => sum + Math.abs(ringArea(poly[0])), 0);
+    assert.ok(overlapArea < 0.05, `room floors overlap the terrace by ${overlapArea.toFixed(3)} m²`);
+
+    const wallParts = [...layout.mass.parts, ...(layout.wing ? layout.wing.parts : [])];
+    const rings = [...wallParts.map((p) => p.ring), ...mod.restaurantFixtureRings()];
+    const holes = Object.fromEntries(wallParts.map((p, i) => [i, p.holes]));
+    const solids = new Solids(rings, {}, holes);
+    for (const venue of layout.venues) {
+      const door = centroid(venue.doorEdge);
+      const bar = layout.anchors.find((a) => a.id === `${venue.id}.bar`);
+      const out = outward(venue.room, venue.doorEdge[0], venue.doorEdge[1]);
+      const facing = [Math.sin(bar.yaw), -Math.cos(bar.yaw)];
+      const outside = [door[0] + out[0] * 0.7, door[1] + out[1] * 0.7];
+      const insideDoor = [door[0] - out[0] * 0.7, door[1] - out[1] * 0.7];
+      const goal = [bar.world.x + facing[0] * (bar.size.z / 2 + 0.85), bar.world.z + facing[1] * (bar.size.z / 2 + 0.85)];
+      for (const [name, p] of [["outside", outside], ["inside", insideDoor], ["bar", goal]]) {
+        const hit = solids.resolve(p[0], p[1], 0.42);
+        const moved = Math.hypot(hit.x - p[0], hit.z - p[1]);
+        assert.ok(moved < 0.15, `${venue.id} ${name} is blocked (shoved ${moved.toFixed(2)} m)`);
+      }
+      let p = insideDoor;
+      let reached = false;
+      for (let step = 0; step < 48; step++) {
+        if (dist(p, goal) < 0.6) { reached = true; break; }
+        const n = dist(p, goal) || 1;
+        const next = [p[0] + (goal[0] - p[0]) / n * 0.35, p[1] + (goal[1] - p[1]) / n * 0.35];
+        const hit = solids.resolve(next[0], next[1], 0.42);
+        if (dist([hit.x, hit.z], goal) > dist(p, goal) + 0.05 && dist([hit.x, hit.z], p) < 0.05) break;
+        p = [hit.x, hit.z];
+      }
+      assert.ok(reached, `${venue.id} cannot reach the bar (stopped ${dist(p, goal).toFixed(2)} m away)`);
+    }
+
+    const wingClear = layout.wing.parts.some((part) => {
+      const door = centroid(layout.venues[1].doorEdge);
+      return !inside(part.ring, door);
+    });
+    assert.ok(wingClear || !solid(layout.wing.parts, centroid(layout.venues[1].doorEdge)), "Enrique door is blocked by the glazed wing");
+
+    if (process.env.WRITE === "1") {
+      fs.mkdirSync("docs/reviews/restaurant-interiors", { recursive: true });
+      fs.writeFileSync("data/restaurant_anchor_contract.json", JSON.stringify(contract, null, 2) + "\n");
+      fs.writeFileSync("docs/reviews/restaurant-interiors/floorplan.svg", mod.restaurantFloorplanSvg());
+    }
+    const fitted = layout.venues.map((v) => `${v.name} ${v.fitted.width.toFixed(2)}×${v.fitted.depth.toFixed(2)} m bar ${v.fitted.bar.toFixed(2)} m`).join("; ");
+    console.log(`restaurant interiors ok — ${fitted}`);
+    console.log(`anchors ${ids.length}; wing parts ${layout.wing.parts.length}; mass parts ${layout.mass.parts.length}`);
+  } finally {
+    await server.close();
+  }
+})().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
+
+function dist(a, b) {
+  return Math.hypot(a[0] - b[0], a[1] - b[1]);
+}
+function ringArea(ring) {
+  let a = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const p = ring[i], q = ring[(i + 1) % ring.length];
+    a += p[0] * q[1] - q[0] * p[1];
+  }
+  return a / 2;
+}
+function outward(room, a, b) {
+  const e = [b[0] - a[0], b[1] - a[1]];
+  const n = Math.hypot(e[0], e[1]) || 1;
+  let nx = -e[1] / n, nz = e[0] / n;
+  const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let c = false;
+  const x = m[0] + nx * 0.2, z = m[1] + nz * 0.2;
+  for (let i = 0; i < room.length; i++) {
+    const [x1, z1] = room[i], [x2, z2] = room[(i + 1) % room.length];
+    if ((z1 > z) !== (z2 > z) && x < ((x2 - x1) * (z - z1)) / (z2 - z1 || 1e-12) + x1) c = !c;
+  }
+  return c ? [-nx, -nz] : [nx, nz];
+}
