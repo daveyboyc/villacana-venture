@@ -78,7 +78,49 @@ const assert = require("assert");
       assert.ok(!solid(layout.mass.parts, door), `${venue.id} doorway is still walled`);
       const bar = layout.anchors.find((a) => a.id === `${venue.id}.bar`);
       assert.ok(inside(venue.room, [bar.world.x, bar.world.z]), `${venue.id} bar is outside its room`);
+      for (let i = 0; i < venue.room.length; i++) {
+        const a = venue.room[i], b = venue.room[(i + 1) % venue.room.length];
+        for (const t of [0.25, 0.5, 0.75]) {
+          const p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+          assert.ok(inside(host.ring, p), `${venue.id} edge leaves the shell`);
+        }
+        for (let j = i + 1; j < venue.room.length; j++) {
+          const c = venue.room[j], d = venue.room[(j + 1) % venue.room.length];
+          if (j === i || (j + 1) % venue.room.length === i || (i + 1) % venue.room.length === j) continue;
+          assert.ok(!segmentsCross(a, b, c, d), `${venue.id} floor ring crosses itself`);
+        }
+      }
+      for (const kind of ["bar", "backbar", "table", "stool"]) {
+        for (const anchor of layout.anchors.filter((a) => a.venue === venue.id && a.kind === kind)) {
+          for (const corner of boxRing([anchor.world.x, anchor.world.z], anchor.yaw, anchor.size.x, anchor.size.z)) {
+            assert.ok(inside(venue.room, corner), `${anchor.id} footprint leaves the room`);
+          }
+        }
+      }
     }
+    let wallsKept = 0;
+    for (let i = 0; i < host.ring.length; i++) {
+      const a = host.ring[i], b = host.ring[(i + 1) % host.ring.length];
+      if (dist(a, b) < 4) continue;
+      const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const follows = layout.venues.some((v) => v.room.some((p, j) => {
+        const q = v.room[(j + 1) % v.room.length];
+        const vx = q[0] - p[0], vz = q[1] - p[1];
+        let t = ((mid[0] - p[0]) * vx + (mid[1] - p[1]) * vz) / (vx * vx + vz * vz || 1);
+        t = Math.max(0, Math.min(1, t));
+        return Math.hypot(mid[0] - (p[0] + vx * t), mid[1] - (p[1] + vz * t)) < 0.7;
+      }));
+      if (!follows) continue;
+      const edge = [b[0] - a[0], b[1] - a[1]];
+      const el = Math.hypot(edge[0], edge[1]) || 1;
+      for (const n of [[-edge[1] / el, edge[0] / el], [edge[1] / el, -edge[0] / el]]) {
+        const p = [mid[0] + n[0] * 0.12, mid[1] + n[1] * 0.12];
+        if (!inside(host.ring, p)) continue;
+        assert.ok(solid(layout.mass.parts, p), `exterior wall removed beside ${mid.map((n) => n.toFixed(1)).join(",")}`);
+        wallsKept++;
+      }
+    }
+    assert.ok(wallsKept >= 2, `exterior walls beside the rooms were not kept (${wallsKept})`);
     const terrace = levels.poolTerraceRing;
     const terraceAt = centroid(terrace);
     let terraceSample = inside(terrace, terraceAt) ? terraceAt : null;
@@ -194,7 +236,7 @@ const assert = require("assert");
       fs.writeFileSync("data/restaurant_anchor_contract.json", JSON.stringify(contract, null, 2) + "\n");
       fs.writeFileSync("docs/reviews/restaurant-interiors/floorplan.svg", mod.restaurantFloorplanSvg());
     }
-    const fitted = layout.venues.map((v) => `${v.name} ${v.fitted.width.toFixed(2)}×${v.fitted.depth.toFixed(2)} m bar ${v.fitted.bar.toFixed(2)} m`).join("; ");
+    const fitted = layout.venues.map((v) => `${v.name} ${v.fitted.width.toFixed(2)}×${v.fitted.depth.toFixed(2)} m ${Math.abs(ringArea(v.room)).toFixed(0)} m² bar ${v.fitted.bar.toFixed(2)} m`).join("; ");
     console.log(`restaurant interiors ok — ${fitted}`);
     console.log(`anchors ${ids.length}; wing parts ${layout.wing.parts.length}; mass parts ${layout.mass.parts.length}`);
   } finally {
@@ -213,6 +255,11 @@ function localX(yaw) {
 }
 function localZ(yaw) {
   return [Math.sin(yaw), -Math.cos(yaw)];
+}
+function segmentsCross(a, b, c, d) {
+  const side = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  const d1 = side(a, b, c), d2 = side(a, b, d), d3 = side(c, d, a), d4 = side(c, d, b);
+  return d1 * d2 < 0 && d3 * d4 < 0;
 }
 function boxRing(at, yaw, sx, sz) {
   const c = (x, z) => [at[0] + Math.cos(yaw) * x + Math.sin(yaw) * z, at[1] - Math.sin(yaw) * x + Math.cos(yaw) * z];

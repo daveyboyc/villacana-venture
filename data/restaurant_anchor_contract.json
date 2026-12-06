@@ -32,45 +32,33 @@
       "id": "90miles",
       "name": "90 Miles",
       "fittedMetres": {
-        "width": 24.81558558962405,
-        "depth": 12.610006370629952,
+        "width": 20.37454212627604,
+        "depth": 10.405667927969807,
         "bar": 8
       },
       "confidence": "inferred",
       "frame": {
         "origin": [
-          -17.95,
-          68.51
+          -18.539067438552433,
+          68.8273153329219
         ],
         "x": [
-          0.9001759977996304,
-          -0.43552631721336826
+          0.8803929954367362,
+          -0.474244845608185
         ],
         "z": [
-          -0.43552631721336826,
-          -0.9001759977996304
+          -0.474244845608185,
+          -0.8803929954367362
         ]
       },
       "room": [
         [
-          -34.90765479895952,
-          64.71027436656232
+          -32.140551299023485,
+          64.67757568292379
         ],
         [
-          -31.10623141149159,
-          63.74821947717224
-        ],
-        [
-          -32.62,
-          64.56
-        ],
-        [
-          -23.51268623944715,
-          59.17693791070624
-        ],
-        [
-          -21.846103808534927,
-          58.114309781783646
+          -21.73023058275784,
+          58.32941802655957
         ],
         [
           -21.522376802279688,
@@ -81,56 +69,12 @@
           57.81087020400996
         ],
         [
-          -15.582980012865915,
-          55.266339028341875
+          -15.799552258496375,
+          55.25039006535514
         ],
         [
-          -14.111503191913952,
-          57.24142288961964
-        ],
-        [
-          -11.93568119191395,
-          59.72107588961965
-        ],
-        [
-          -9.505033191913952,
-          62.14192288961965
-        ],
-        [
-          -7.758498039539123,
-          63.84565080786763
-        ],
-        [
-          -8.851390596087601,
-          64.6481197423584
-        ],
-        [
-          -10.481197545705875,
-          65.9440899630039
-        ],
-        [
-          -13.915483191913951,
-          68.08132888961966
-        ],
-        [
-          -16.519653441481463,
-          69.54562663937648
-        ],
-        [
-          -16.698355106200175,
-          69.3681793086558
-        ],
-        [
-          -17.01130965209599,
-          69.54415038328408
-        ],
-        [
-          -17.95,
-          68.51
-        ],
-        [
-          -18.939642428876912,
-          68.95933916643672
+          -9.577240993666035,
+          63.60226240477982
         ],
         [
           -19.09774085925332,
@@ -141,16 +85,8 @@
           72.11454051238613
         ],
         [
-          -25.63057253487295,
-          72.30403585672417
-        ],
-        [
-          -26.390887814759633,
-          73.25671311455605
-        ],
-        [
-          -27.517525056396508,
-          74.10710757098389
+          -27.101227170501478,
+          73.04197871550606
         ]
       ]
     },
@@ -158,30 +94,30 @@
       "id": "enriques",
       "name": "Bistro Enrique's",
       "fittedMetres": {
-        "width": 25.062414363428267,
-        "depth": 15.746621429517178,
+        "width": 21.891743339255235,
+        "depth": 11.735875757821486,
         "bar": 6.5,
         "dining": 4.5
       },
       "confidence": "inferred",
       "frame": {
         "origin": [
-          -35.50512110942158,
-          79.32531224598205
+          -35.02875978526512,
+          78.56540251458961
         ],
         "x": [
-          0.531135189755769,
-          -0.8472870884199187
+          0.5311351897557698,
+          -0.8472870884199183
         ],
         "z": [
-          -0.8472870884199187,
-          -0.531135189755769
+          -0.8472870884199183,
+          -0.5311351897557698
         ]
       },
       "room": [
         [
-          -48.28706283269775,
-          77.91315506594603
+          -48.104949841673445,
+          77.48282401242241
         ],
         [
           -47.47044978076498,
@@ -220,52 +156,20 @@
           64.92113292788193
         ],
         [
-          -28.187700170651713,
-          74.54458850703121
-        ],
-        [
-          -31.308678580932664,
-          76.9003270186375
-        ],
-        [
-          -31.423146918361265,
-          76.67631555964566
-        ],
-        [
-          -31.711227576091286,
-          76.89376105610533
-        ],
-        [
-          -33.22,
-          75.68
-        ],
-        [
-          -33.86845445940077,
-          76.5364890813939
+          -30.653655723757474,
+          70.92710390425941
         ],
         [
           -33.979336212582446,
           76.23235611262302
         ],
         [
-          -36.89141673903855,
-          80.87781790482681
+          -36.80335445492571,
+          80.7373375944563
         ],
         [
-          -39.72497225850706,
-          87.5734793458485
-        ],
-        [
-          -40.51058890903819,
-          91.16356473722914
-        ],
-        [
-          -41.54,
-          89.4
-        ],
-        [
-          -47.43,
-          79.33
+          -43.32299978665764,
+          85.65841604196552
         ]
       ]
     }
@@ -277,16 +181,16 @@
       "kind": "bar-front",
       "confidence": "inferred",
       "notes": "Front counter. Length is the fitted shell length, not the concept board.",
-      "yaw": 2.690969776893432,
+      "yaw": 2.647486567162232,
       "world": {
-        "x": -24.275,
+        "x": -21.722,
         "y": 0,
-        "z": 61.372
+        "z": 60.455
       },
       "local": {
-        "x": -2.585,
+        "x": 1.168,
         "y": 0,
-        "z": 9.18
+        "z": 8.881
       },
       "size": {
         "x": 8,
@@ -300,16 +204,16 @@
       "kind": "back-bar",
       "confidence": "inferred",
       "notes": "Service side against the far wall. Aisle between it and the counter is not a required player route.",
-      "yaw": 2.690969776893432,
+      "yaw": 2.647486567162232,
       "world": {
-        "x": -24.852,
+        "x": -22.35,
         "y": 0,
-        "z": 60.18
+        "z": 59.288
       },
       "local": {
-        "x": -2.585,
+        "x": 1.168,
         "y": 0,
-        "z": 10.505
+        "z": 10.206
       },
       "size": {
         "x": 8,
@@ -323,16 +227,16 @@
       "kind": "stage",
       "confidence": "inferred",
       "notes": "Left of the room when facing the bar. Height 0.2 m is a placeholder.",
-      "yaw": -0.45062287669636103,
+      "yaw": -0.49410608642756115,
       "world": {
-        "x": -30.8,
+        "x": -28.616,
         "y": 0,
-        "z": 67.345
+        "z": 67.952
       },
       "local": {
-        "x": -11.06,
+        "x": -8.457,
         "y": 0,
-        "z": 6.645
+        "z": 5.55
       },
       "size": {
         "x": 2.5,
@@ -346,16 +250,16 @@
       "kind": "piano",
       "confidence": "placeholder",
       "notes": "White piano is recalled, not measured. Floor contact is the stage top. The exact instrument is unknown.",
-      "yaw": -0.45062287669636103,
+      "yaw": -0.49410608642756115,
       "world": {
-        "x": -30.8,
+        "x": -28.616,
         "y": 0.2,
-        "z": 67.345
+        "z": 67.952
       },
       "local": {
-        "x": -11.06,
+        "x": -8.457,
         "y": 0.2,
-        "z": 6.645
+        "z": 5.55
       },
       "size": {
         "x": 1.5,
@@ -371,14 +275,14 @@
       "notes": "A column is recalled. This position is a placeholder off the main route.",
       "yaw": 3.141592653589793,
       "world": {
-        "x": -28.486,
+        "x": -26.236,
         "y": 0,
-        "z": 69.373
+        "z": 67.731
       },
       "local": {
-        "x": -9.86,
+        "x": -6.257,
         "y": 0,
-        "z": 3.812
+        "z": 4.615
       },
       "size": {
         "x": 0.45,
@@ -394,14 +298,14 @@
       "notes": "Opening in the existing shell wall. Width follows the door edge. Bay rhythm is not taken from the concept board.",
       "yaw": -0.49410608642755804,
       "world": {
-        "x": -20.468,
+        "x": -19.84,
         "y": 0,
-        "z": 69.469
+        "z": 69.13
       },
       "local": {
-        "x": -2.684,
+        "x": -1.289,
         "y": 0,
-        "z": 0.234
+        "z": 0.35
       },
       "size": {
         "x": 3.4,
@@ -417,14 +321,14 @@
       "notes": "Connected entrance onto the existing terrace. The street door is not confirmed. Width follows the door edge.",
       "yaw": -0.49410608642755804,
       "world": {
-        "x": -20.468,
+        "x": -19.84,
         "y": 0,
-        "z": 69.469
+        "z": 69.13
       },
       "local": {
-        "x": -2.684,
+        "x": -1.289,
         "y": 0,
-        "z": 0.234
+        "z": 0.35
       },
       "size": {
         "x": 1.4,
@@ -440,17 +344,17 @@
       "notes": "The balcony is the existing terrace roof outside this front. 2 m is the illustrative depth, not a survey.",
       "yaw": -0.49410608642755804,
       "world": {
-        "x": -19.911,
+        "x": -19.282,
         "y": 0,
-        "z": 70.503
+        "z": 70.165
       },
       "local": {
-        "x": -2.633,
+        "x": -1.289,
         "y": 0,
-        "z": -0.94
+        "z": -0.825
       },
       "size": {
-        "x": 12.61,
+        "x": 10.406,
         "y": 1.05,
         "z": 2
       }
@@ -461,16 +365,16 @@
       "kind": "table",
       "confidence": "placeholder",
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
-      "yaw": 2.690969776893432,
+      "yaw": 2.647486567162232,
       "world": {
-        "x": -26.662,
+        "x": -24.767,
         "y": 0,
-        "z": 73.02
+        "z": 70.34
       },
       "local": {
-        "x": -9.806,
+        "x": -6.2,
         "y": 0,
-        "z": -0.266
+        "z": 1.622
       },
       "size": {
         "x": 0.8,
@@ -484,16 +388,16 @@
       "kind": "table",
       "confidence": "placeholder",
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
-      "yaw": 2.690969776893432,
+      "yaw": 2.647486567162232,
       "world": {
-        "x": -17.736,
+        "x": -23.964,
         "y": 0,
-        "z": 68.746
+        "z": 69.907
       },
       "local": {
-        "x": 0.09,
+        "x": -5.288,
         "y": 0,
-        "z": -0.305
+        "z": 1.622
       },
       "size": {
         "x": 0.8,
@@ -507,16 +411,16 @@
       "kind": "table",
       "confidence": "placeholder",
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
-      "yaw": 2.690969776893432,
+      "yaw": 2.647486567162232,
       "world": {
-        "x": -16.926,
+        "x": -23.16,
         "y": 0,
-        "z": 68.354
+        "z": 69.475
       },
       "local": {
-        "x": 0.99,
+        "x": -4.375,
         "y": 0,
-        "z": -0.305
+        "z": 1.622
       },
       "size": {
         "x": 0.8,
@@ -530,16 +434,16 @@
       "kind": "table",
       "confidence": "placeholder",
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
-      "yaw": 2.690969776893432,
+      "yaw": 2.647486567162232,
       "world": {
-        "x": -16.116,
+        "x": -22.357,
         "y": 0,
-        "z": 67.962
+        "z": 69.042
       },
       "local": {
-        "x": 1.89,
+        "x": -3.463,
         "y": 0,
-        "z": -0.305
+        "z": 1.622
       },
       "size": {
         "x": 0.8,
@@ -553,16 +457,16 @@
       "kind": "table",
       "confidence": "placeholder",
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
-      "yaw": 2.690969776893432,
+      "yaw": 2.647486567162232,
       "world": {
-        "x": -14.495,
+        "x": -21.554,
         "y": 0,
-        "z": 67.178
+        "z": 68.609
       },
       "local": {
-        "x": 3.69,
+        "x": -2.551,
         "y": 0,
-        "z": -0.305
+        "z": 1.622
       },
       "size": {
         "x": 0.8,
@@ -576,14 +480,14 @@
       "kind": "bar-front",
       "confidence": "inferred",
       "notes": "Front counter. Length is the fitted shell length, not the concept board.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -44.244,
+        "x": -44.538,
         "y": 0,
-        "z": 74.041
+        "z": 74.511
       },
       "local": {
-        "x": -0.164,
+        "x": -1.615,
         "y": 0,
         "z": 10.211
       },
@@ -599,14 +503,14 @@
       "kind": "back-bar",
       "confidence": "inferred",
       "notes": "Service side against the far wall. Aisle between it and the counter is not a required player route.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -45.366,
+        "x": -45.661,
         "y": 0,
-        "z": 73.337
+        "z": 73.807
       },
       "local": {
-        "x": -0.164,
+        "x": -1.615,
         "y": 0,
         "z": 11.536
       },
@@ -624,14 +528,14 @@
       "notes": "A column is recalled. This position is a placeholder off the main route.",
       "yaw": 3.141592653589793,
       "world": {
-        "x": -39.575,
+        "x": -41.569,
         "y": 0,
-        "z": 79.652
+        "z": 79.057
       },
       "local": {
-        "x": -2.439,
+        "x": -3.89,
         "y": 0,
-        "z": 3.275
+        "z": 5.28
       },
       "size": {
         "x": 0.45,
@@ -645,16 +549,16 @@
       "kind": "glazing",
       "confidence": "inferred",
       "notes": "Opening in the existing shell wall. Width follows the door edge. Bay rhythm is not taken from the concept board.",
-      "yaw": -1.1704574138044717,
+      "yaw": -1.010856529680503,
       "world": {
-        "x": -37.221,
+        "x": -36.243,
         "y": 0,
-        "z": 81.656
+        "z": 79.844
       },
       "local": {
-        "x": -2.886,
+        "x": -1.728,
         "y": 0,
-        "z": 0.216
+        "z": 0.35
       },
       "size": {
         "x": 3.4,
@@ -668,16 +572,16 @@
       "kind": "entrance",
       "confidence": "inferred",
       "notes": "Connected entrance onto the existing terrace. The street door is not confirmed. Width follows the door edge.",
-      "yaw": -1.1704574138044717,
+      "yaw": -1.010856529680503,
       "world": {
-        "x": -37.221,
+        "x": -36.243,
         "y": 0,
-        "z": 81.656
+        "z": 79.844
       },
       "local": {
-        "x": -2.886,
+        "x": -1.728,
         "y": 0,
-        "z": 0.216
+        "z": 0.35
       },
       "size": {
         "x": 1.4,
@@ -691,19 +595,19 @@
       "kind": "terrace",
       "confidence": "inferred",
       "notes": "Raised terrace: the existing part4 roof overlooking the pool. Not a patio. 2.5 m is illustrative.",
-      "yaw": -1.1704574138044717,
+      "yaw": -1.010856529680503,
       "world": {
-        "x": -35.909,
+        "x": -35.036,
         "y": 0,
-        "z": 82.212
+        "z": 80.601
       },
       "local": {
-        "x": -2.66,
+        "x": -1.728,
         "y": 0,
-        "z": -1.191
+        "z": -1.075
       },
       "size": {
-        "x": 25.062,
+        "x": 21.892,
         "y": 1.05,
         "z": 2.5
       }
@@ -714,21 +618,21 @@
       "kind": "dining-room",
       "confidence": "inferred",
       "notes": "Adjoining zone to the right when facing the bar. Side is a blockout.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -33.697,
+        "x": -35.397,
         "y": 0,
-        "z": 68.51
+        "z": 67.445
       },
       "local": {
-        "x": 10.123,
+        "x": 9.227,
         "y": 0,
-        "z": 4.213
+        "z": 6.218
       },
       "size": {
         "x": 4.5,
         "y": 2.7,
-        "z": 15.747
+        "z": 11.736
       }
     },
     {
@@ -737,16 +641,16 @@
       "kind": "table",
       "confidence": "placeholder",
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -30.562,
+        "x": -38.49,
         "y": 0,
-        "z": 75.979
+        "z": 81.075
       },
       "local": {
-        "x": 5.461,
+        "x": -3.965,
         "y": 0,
-        "z": -2.411
+        "z": 1.6
       },
       "size": {
         "x": 0.8,
@@ -760,16 +664,16 @@
       "kind": "table",
       "confidence": "placeholder",
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -30.084,
+        "x": -36.578,
         "y": 0,
-        "z": 75.216
+        "z": 78.025
       },
       "local": {
-        "x": 6.361,
+        "x": -0.365,
         "y": 0,
-        "z": -2.411
+        "z": 1.6
       },
       "size": {
         "x": 0.8,
@@ -783,16 +687,16 @@
       "kind": "table",
       "confidence": "placeholder",
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -40.407,
+        "x": -36.1,
         "y": 0,
-        "z": 89.989
+        "z": 77.262
       },
       "local": {
-        "x": -11.639,
+        "x": 0.535,
         "y": 0,
-        "z": -1.511
+        "z": 1.6
       },
       "size": {
         "x": 0.8,
@@ -806,16 +710,16 @@
       "kind": "table",
       "confidence": "placeholder",
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -31.803,
+        "x": -35.622,
         "y": 0,
-        "z": 76.263
+        "z": 76.5
       },
       "local": {
-        "x": 4.561,
+        "x": 1.435,
         "y": 0,
-        "z": -1.511
+        "z": 1.6
       },
       "size": {
         "x": 0.8,
@@ -829,14 +733,14 @@
       "kind": "stool",
       "confidence": "placeholder",
       "notes": "Stool spacing along the fitted counter. The board's count of 8 is illustrative.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -45.098,
+        "x": -45.392,
         "y": 0,
-        "z": 76.862
+        "z": 77.332
       },
       "local": {
-        "x": -3.008,
+        "x": -4.459,
         "y": 0,
         "z": 9.436
       },
@@ -852,14 +756,14 @@
       "kind": "stool",
       "confidence": "placeholder",
       "notes": "Stool spacing along the fitted counter. The board's count of 8 is illustrative.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -44.666,
+        "x": -44.96,
         "y": 0,
-        "z": 76.174
+        "z": 76.643
       },
       "local": {
-        "x": -2.195,
+        "x": -3.646,
         "y": 0,
         "z": 9.436
       },
@@ -875,14 +779,14 @@
       "kind": "stool",
       "confidence": "placeholder",
       "notes": "Stool spacing along the fitted counter. The board's count of 8 is illustrative.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -44.234,
+        "x": -44.529,
         "y": 0,
-        "z": 75.485
+        "z": 75.955
       },
       "local": {
-        "x": -1.383,
+        "x": -2.834,
         "y": 0,
         "z": 9.436
       },
@@ -898,14 +802,14 @@
       "kind": "stool",
       "confidence": "placeholder",
       "notes": "Stool spacing along the fitted counter. The board's count of 8 is illustrative.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -43.803,
+        "x": -44.097,
         "y": 0,
-        "z": 74.797
+        "z": 75.266
       },
       "local": {
-        "x": -0.57,
+        "x": -2.021,
         "y": 0,
         "z": 9.436
       },
@@ -921,14 +825,14 @@
       "kind": "stool",
       "confidence": "placeholder",
       "notes": "Stool spacing along the fitted counter. The board's count of 8 is illustrative.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -43.371,
+        "x": -43.666,
         "y": 0,
-        "z": 74.108
+        "z": 74.578
       },
       "local": {
-        "x": 0.242,
+        "x": -1.209,
         "y": 0,
         "z": 9.436
       },
@@ -944,14 +848,14 @@
       "kind": "stool",
       "confidence": "placeholder",
       "notes": "Stool spacing along the fitted counter. The board's count of 8 is illustrative.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -42.94,
+        "x": -43.234,
         "y": 0,
-        "z": 73.42
+        "z": 73.89
       },
       "local": {
-        "x": 1.055,
+        "x": -0.396,
         "y": 0,
         "z": 9.436
       },
@@ -967,14 +871,14 @@
       "kind": "stool",
       "confidence": "placeholder",
       "notes": "Stool spacing along the fitted counter. The board's count of 8 is illustrative.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -42.508,
+        "x": -42.803,
         "y": 0,
-        "z": 72.731
+        "z": 73.201
       },
       "local": {
-        "x": 1.867,
+        "x": 0.416,
         "y": 0,
         "z": 9.436
       },
@@ -990,14 +894,14 @@
       "kind": "stool",
       "confidence": "placeholder",
       "notes": "Stool spacing along the fitted counter. The board's count of 8 is illustrative.",
-      "yaw": 2.1307361239092844,
+      "yaw": 2.1307361239092852,
       "world": {
-        "x": -42.077,
+        "x": -42.371,
         "y": 0,
-        "z": 72.043
+        "z": 72.513
       },
       "local": {
-        "x": 2.68,
+        "x": 1.229,
         "y": 0,
         "z": 9.436
       },
@@ -1015,12 +919,12 @@
       "notes": "Socket only. No light is added in the greybox. Height is the fixture, not a verified hanging length.",
       "yaw": 3.141592653589793,
       "world": {
-        "x": -45.538,
+        "x": -45.833,
         "y": 0,
-        "z": 76.106
+        "z": 76.576
       },
       "local": {
-        "x": -2.601,
+        "x": -4.053,
         "y": 0,
         "z": 10.211
       },
@@ -1038,12 +942,12 @@
       "notes": "Socket only. No light is added in the greybox. Height is the fixture, not a verified hanging length.",
       "yaw": 3.141592653589793,
       "world": {
-        "x": -44.675,
+        "x": -44.97,
         "y": 0,
-        "z": 74.729
+        "z": 75.199
       },
       "local": {
-        "x": -0.976,
+        "x": -2.428,
         "y": 0,
         "z": 10.211
       },
@@ -1061,12 +965,12 @@
       "notes": "Socket only. No light is added in the greybox. Height is the fixture, not a verified hanging length.",
       "yaw": 3.141592653589793,
       "world": {
-        "x": -43.812,
+        "x": -44.107,
         "y": 0,
-        "z": 73.352
+        "z": 73.822
       },
       "local": {
-        "x": 0.649,
+        "x": -0.803,
         "y": 0,
         "z": 10.211
       },
@@ -1084,12 +988,12 @@
       "notes": "Socket only. No light is added in the greybox. Height is the fixture, not a verified hanging length.",
       "yaw": 3.141592653589793,
       "world": {
-        "x": -42.949,
+        "x": -43.244,
         "y": 0,
-        "z": 71.976
+        "z": 72.445
       },
       "local": {
-        "x": 2.274,
+        "x": 0.822,
         "y": 0,
         "z": 10.211
       },
@@ -1136,24 +1040,12 @@
       "name": "90 Miles public room (greybox)",
       "ring": [
         [
-          -34.908,
-          64.71
+          -32.141,
+          64.678
         ],
         [
-          -31.106,
-          63.748
-        ],
-        [
-          -32.62,
-          64.56
-        ],
-        [
-          -23.513,
-          59.177
-        ],
-        [
-          -21.846,
-          58.114
+          -21.73,
+          58.329
         ],
         [
           -21.522,
@@ -1164,56 +1056,12 @@
           57.811
         ],
         [
-          -15.583,
-          55.266
+          -15.8,
+          55.25
         ],
         [
-          -14.112,
-          57.241
-        ],
-        [
-          -11.936,
-          59.721
-        ],
-        [
-          -9.505,
-          62.142
-        ],
-        [
-          -7.758,
-          63.846
-        ],
-        [
-          -8.851,
-          64.648
-        ],
-        [
-          -10.481,
-          65.944
-        ],
-        [
-          -13.915,
-          68.081
-        ],
-        [
-          -16.52,
-          69.546
-        ],
-        [
-          -16.698,
-          69.368
-        ],
-        [
-          -17.011,
-          69.544
-        ],
-        [
-          -17.95,
-          68.51
-        ],
-        [
-          -18.94,
-          68.959
+          -9.577,
+          63.602
         ],
         [
           -19.098,
@@ -1224,16 +1072,8 @@
           72.115
         ],
         [
-          -25.631,
-          72.304
-        ],
-        [
-          -26.391,
-          73.257
-        ],
-        [
-          -27.518,
-          74.107
+          -27.101,
+          73.042
         ]
       ],
       "evidence": []
@@ -1243,8 +1083,8 @@
       "name": "Bistro Enrique's public room (greybox)",
       "ring": [
         [
-          -48.287,
-          77.913
+          -48.105,
+          77.483
         ],
         [
           -47.47,
@@ -1283,52 +1123,20 @@
           64.921
         ],
         [
-          -28.188,
-          74.545
-        ],
-        [
-          -31.309,
-          76.9
-        ],
-        [
-          -31.423,
-          76.676
-        ],
-        [
-          -31.711,
-          76.894
-        ],
-        [
-          -33.22,
-          75.68
-        ],
-        [
-          -33.868,
-          76.536
+          -30.654,
+          70.927
         ],
         [
           -33.979,
           76.232
         ],
         [
-          -36.891,
-          80.878
+          -36.803,
+          80.737
         ],
         [
-          -39.725,
-          87.573
-        ],
-        [
-          -40.511,
-          91.164
-        ],
-        [
-          -41.54,
-          89.4
-        ],
-        [
-          -47.43,
-          79.33
+          -43.323,
+          85.658
         ]
       ],
       "evidence": []
@@ -1340,10 +1148,10 @@
     "The terrace walking surface is the existing part4 roof. No second floor is laid on it.",
     "Inside a carved room the walk height uses the host floor datum, so the player stands on the flat floor. The survey slope under the shell is not a second surface. The stage adds its own 0.2 m.",
     "Room floors replace the street ground sheet inside the carved rooms (one surface, the sheet is cut to the same ring).",
-    "The owner marked 90 Miles to fill its end of the restaurant block up to the shared wall. The greybox is 24.82 m along the pool front by 12.61 m inland. Exact metres are still inferred from the registry ring.",
+    "The owner marked 90 Miles to fill its end of the restaurant block up to the shared wall. The greybox is 20.37 m along the pool front by 10.41 m inland. Exact metres are still inferred from the registry ring.",
     "The bar stays on the inland wall and faces the terrace door. Bar length is still the configured target.",
     "The shared wall is 0.5 of the way along the pool front, and the rooms stop 12 m inland so the deep back wing of the shell stays outside the public rooms.",
-    "The owner marked Enrique's to fill its end of the restaurant block up to the same shared wall. The greybox is 25.06 m along the pool front by 15.75 m inland, with 4.50 m of that kept as the dining zone. Exact metres are still inferred from the registry ring.",
+    "The owner marked Enrique's to fill its end of the restaurant block up to the same shared wall. The greybox is 21.89 m along the pool front by 11.74 m inland, with 4.50 m of that kept as the dining zone. Exact metres are still inferred from the registry ring.",
     "The bar stays on the inland wall and faces the terrace door. Bar length is still the configured target.",
     "The shared wall is 0.5 of the way along the pool front, and the rooms stop 12 m inland so the deep back wing of the shell stays outside the public rooms."
   ]

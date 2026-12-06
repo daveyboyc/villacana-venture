@@ -4,9 +4,9 @@ Gate: layout review. Results below are what was run for this branch. They are no
 
 ## Fitted result
 
-- 90 Miles: 24.82 m along the pool front × 12.61 m in its frame, 242 m², bar 8.00 m. The earlier greybox was 10.00 × 5.00 m.
-- Enrique’s: 25.06 m along the pool front × 15.75 m in its frame, 232 m², dining zone 4.50 m, bar 6.50 m. The earlier greybox was 11.25 × 7.20 m.
-- Inland depth is capped at 12 m from the pool front. The two frame depths differ because the front kinks. Exact metres are inferred.
+- 90 Miles: 20.37 m along the pool front × 10.41 m in its frame, 196 m², bar 8.00 m. The earlier greybox was 10.00 × 5.00 m.
+- Enrique’s: 21.89 m along the pool front × 11.74 m in its frame, 190 m², dining zone 4.50 m, bar 6.50 m. The earlier greybox was 11.25 × 7.20 m.
+- Inland depth is capped at 12 m from the pool front. Both rooms are inset by the 0.35 m shell wall, so the exterior wall remains. The two frame depths differ because the front kinks. Exact metres are inferred. Bar, back bar, table and stool footprints sit inside the floor, and the floor rings do not cross themselves.
 - 90 Miles stage: the recalled 3.00 m by 2.50 m platform now fits, 0.20 m high. The piano socket is 0.2 m up in both world and local height.
 - 90 Miles is entered from the terrace door only.
 - Hosts: part5 mass, part6 wing, part4 terrace roof.
@@ -17,7 +17,7 @@ Gate: layout review. Results below are what was run for this branch. They are no
 | --- | --- |
 | `npx tsc --noEmit` | Pass, including the final note edit. |
 | `npm run build` | Pass. Prebuild reported 687 references, 0 problems, then `tsc` and the Vite build. |
-| `node scripts/test_restaurant_interiors.cjs` | Pass after the extent change. Unique anchors, rooms inside the shell and outside the carved solid, door ≥ 1.2 m, the glazed-wing door itself is open, route from the door to the bar, floors overlap the terrace by under 0.05 m² and do not overlap each other. The bar faces the terrace door. The stage footprint does not meet the bar. The piano socket is at the stage height. The partition sits on the dining edge. Walk height matches the host floor datum, and the stage adds 0.2 m. The middle-pool floor hole stays gated. |
+| `node scripts/test_restaurant_interiors.cjs` | Pass after the wall inset. Unique anchors, rooms inside the shell and outside the carved solid, exterior wall kept beside the rooms, floor edges inside the shell and not self-crossing, door ≥ 1.2 m, the glazed-wing door itself is open, route from the door to the bar, floors overlap the terrace by under 0.05 m² and do not overlap each other. Bar, back bar, table and stool footprints sit inside the floor. The bar faces the terrace door. The stage footprint does not meet the bar. The piano socket is at the stage height. The partition sits on the dining edge. Walk height matches the host floor datum, and the stage adds 0.2 m. The middle-pool floor hole stays gated. |
 | `python3 scripts/check_restaurant_contract.py` | Pass. 36 anchors, version 0.2.0, confidence stays inferred. |
 | `python3 scripts/test_restaurant_assets.py` | Pass on the working tree. 11 props fit the sockets they claim. Those files ship on the assets branch, not in the greybox scene. |
 | `python3 scripts/test_model_loop.py` | Pass (13). |

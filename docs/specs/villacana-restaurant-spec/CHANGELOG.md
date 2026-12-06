@@ -4,7 +4,7 @@
 
 - David marked the live plan and said both rooms were too small. The marked screenshot is `docs/reviews/restaurant-interiors/owner-marked-extents.png`.
 - 90 Miles and Enrique's now fill the pool front of the existing shell (edges 19–27) and meet on a 0.35 m shared wall at the middle of that front. The outdoor world and the terrace roof are unchanged.
-- Fitted frame sizes: 90 Miles 24.82 m along the front by 12.61 m, 242 m², bar 8.00 m, stage 3.00 m by 2.50 m. Enrique's 25.06 m along the front by 15.75 m, 232 m², bar 6.50 m, dining zone 4.50 m. Inland depth is capped at 12 m. The frame depths differ where the front kinks. These metres are inferred from the registry ring.
+- Fitted frame sizes: 90 Miles 20.37 m along the front by 10.41 m, 196 m², bar 8.00 m, stage 3.00 m by 2.50 m. Enrique's 21.89 m along the front by 11.74 m, 190 m², bar 6.50 m, dining zone 4.50 m. Inland depth is capped at 12 m. The rooms are inset by the 0.35 m shell wall, so the exterior wall stays and the frame is shorter than the raw frontage. The frame depths differ where the front kinks. These metres are inferred from the registry ring. The bar, back bar, tables and stools sit fully inside the floor.
 - The extent stays in `data/restaurant_interiors.json` (`extent.frontEdges`, `extent.splitAlong`, `extent.depthCap`). Anchor contract is version 0.2.0, status `owner-extents`. Venue confidence stays inferred.
 - Assumptions. On the screenshot the top-left room is Enrique's and the bottom-right room is 90 Miles. The shared wall is the midpoint of the pool front, which is where the scribble crosses the cream roof. The long line beside the red roof is the inland edge, so the rooms stop 12 m in and do not take the deep back wing. Bar lengths stay the configured targets.
 

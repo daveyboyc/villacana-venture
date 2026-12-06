@@ -187,17 +187,58 @@ function largestRing(multi: Vec2[][][]): Vec2[] {
   return best;
 }
 
-/** Move vertices that sit on the shell boundary strictly inside it. pointInRing misses the boundary. */
-function pullInside(ring: Vec2[], host: Host): Vec2[] {
-  const c = ring.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / ring.length) as Vec2;
-  return dedupe(ring.map((p) => {
-    if (insideHost(p, host)) return p;
-    for (let t = 0.01; t <= 0.6; t += 0.01) {
-      const q = lerp(p, c, t);
-      if (insideHost(q, host)) return lerp(q, c, 0.01);
+/** A half-plane that keeps everything on the `keep` side of a line `amount` in from edge a→b. */
+function insetHalfPlane(a: Vec2, b: Vec2, keep: Vec2, amount: number): Vec2[] {
+  const along = unit(sub(b, a));
+  const origin = add(lerp(a, b, 0.5), keep, amount);
+  const big = 250;
+  return [
+    add(origin, along, -big),
+    add(origin, along, big),
+    add(add(origin, along, big), keep, big),
+    add(add(origin, along, -big), keep, big),
+  ];
+}
+
+function multiArea(multi: Vec2[][][]): number {
+  let best = 0;
+  for (const poly of multi) best = Math.max(best, Math.abs(ringArea(poly[0] as Vec2[])));
+  return best;
+}
+
+/**
+ * Move edges that lie on the shell in by the wall thickness. Each cut keeps the
+ * side that still holds the room, so a concave corner cannot flip the wall inward.
+ * Edges are re-read after every cut: a new edge created on the shell is inset too.
+ */
+function insetShellEdges(ring: Vec2[], host: Host, amount: number): Vec2[] {
+  let acc: Vec2[][][] = [[ring]];
+  for (let pass = 0; pass < 24; pass++) {
+    const current = largestRing(acc);
+    let cut = false;
+    for (let i = 0; i < current.length; i++) {
+      const a = current[i], b = current[(i + 1) % current.length];
+      if (dist(a, b) < 0.2) continue;
+      const onShell = [0.25, 0.5, 0.75].every((t) => closestEdge(host.ring, lerp(a, b, t)).d < 0.05);
+      if (!onShell) continue;
+      const along = unit(sub(b, a));
+      const left: Vec2 = [-along[1], along[0]];
+      const prev = multiArea(acc);
+      let best: Vec2[][][] | null = null;
+      let bestArea = -1;
+      for (const keep of [left, mul(left, -1)]) {
+        const next = clipping.intersection(acc, [[insetHalfPlane(a, b, keep, amount)]]) as Vec2[][][];
+        const area = next.length ? multiArea(next) : 0;
+        if (area > bestArea) { best = next; bestArea = area; }
+      }
+      if (!best || bestArea < prev * 0.7) continue;
+      acc = best;
+      cut = true;
+      break;
     }
-    return c;
-  }));
+    if (!cut) break;
+  }
+  return largestRing(acc);
 }
 
 function inwardReach(host: Host, origin: Vec2, dir: Vec2, cap: number): number {
@@ -254,8 +295,9 @@ function buildFrontage(host: Host, wing: Host | null): [Venue, Venue] {
     return [add(shift, ortho, -big), add(add(shift, ortho, big), back, 0), add(add(shift, ortho, big), back, big), add(add(shift, ortho, -big), back, big)];
   };
   // sign -1 keeps the 90 Miles end (against the front tangent). +1 keeps Enrique's end.
-  const milesRing = pullInside(largestRing(clipping.intersection(band, [[half(-1)]]) as Vec2[][][]), host);
-  const enriqueRing = pullInside(largestRing(clipping.intersection(band, [[half(1)]]) as Vec2[][][]), host);
+  // Inset after the split so the shared wall, which is not on the shell, keeps its thickness.
+  const milesRing = insetShellEdges(largestRing(clipping.intersection(band, [[half(-1)]]) as Vec2[][][]), host, WALL);
+  const enriqueRing = insetShellEdges(largestRing(clipping.intersection(band, [[half(1)]]) as Vec2[][][]), host, WALL);
   return [
     furnish("90miles", milesRing, chain),
     furnish("enriques", enriqueRing, chain, wing),
@@ -306,15 +348,27 @@ function furnish(id: "90miles" | "enriques", room: Vec2[], chain: Vec2[], wing: 
   const dining = miles ? 0 : Math.min(spec.venues.enriques.diningAlongTarget, Math.max(2.5, width - 7));
   const barRoomX1 = xMax - dining;
   const back = v.backbarDepth, aisle = v.serviceAisle, barD = v.barDepth;
-  let barZ = zMax - WALL - back - aisle - barD / 2;
-  let span = xSpanAt(frame, room, barZ, xMin + 0.4, barRoomX1 - 0.4);
-  while (!span && barZ > zMin + 2) {
-    barZ -= 0.25;
-    span = xSpanAt(frame, room, barZ, xMin + 0.4, barRoomX1 - 0.4);
+  const boxInside = (x: number, z: number, w: number, d: number) => rect(frame, x - w / 2, x + w / 2, z - d / 2, z + d / 2).every((p) => pointInRing(p[0], p[1], room));
+  let placedBar: { x: number; z: number; len: number } | null = null;
+  for (let len = v.barLengthTarget; !placedBar && len >= 2; len -= 0.25) {
+    for (let z = zMax - WALL - back - aisle - barD / 2; z > zMin + 1.2 && !placedBar; z -= 0.25) {
+      const backZ = z + barD / 2 + aisle + back / 2;
+      const span = xSpanAt(frame, room, z, xMin + len / 2 + 0.3, barRoomX1 - len / 2 - 0.3);
+      if (!span) continue;
+      const mid = (span[0] + span[1]) / 2;
+      for (let step = 0; step <= (span[1] - span[0]) / 2 + 0.01; step += 0.5) {
+        for (const x of step === 0 ? [mid] : [mid - step, mid + step]) {
+          if (x - len / 2 < span[0] - 0.05 || x + len / 2 > span[1] + 0.05) continue;
+          if (boxInside(x, z, len, barD) && boxInside(x, backZ, len, back)) { placedBar = { x, z, len }; break; }
+        }
+        if (placedBar) break;
+      }
+    }
   }
-  if (!span) throw new Error(`${id} has no inland wall for the bar`);
-  const barLen = Math.min(v.barLengthTarget, span[1] - span[0] - 0.4);
-  const barX = (span[0] + span[1]) / 2;
+  if (!placedBar) throw new Error(`${id} bar and back bar do not both fit the room`);
+  const barLen = placedBar.len;
+  const barX = placedBar.x;
+  const barZ = placedBar.z;
   const fronts = frontEdgesOf(room, chain);
   if (!fronts.length) throw new Error(`${id} lost its pool front`);
   const wingAt = wing ? wing.ring.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / wing.ring.length) as Vec2 : null;
@@ -382,13 +436,18 @@ function furnish(id: "90miles" | "enriques", room: Vec2[], chain: Vec2[], wing: 
   const barFront = world(frame, barX, barZ - barD);
   const seatX0 = miles ? xMin + (stage ? stage.size[0] + WALL + 0.5 : 0.6) : xMin + 0.6;
   const seatX1 = miles ? xMax - 0.6 : barRoomX1 - 0.5;
-  const tables = seat(frame, seatX0, seatX1, zMin + 0.8, barZ - barD / 2 - 0.8, doorPoint, barFront, v.tables)
-    .filter((t) => pointInRing(t.at[0], t.at[1], room));
+  const tables = seat(frame, room, seatX0, seatX1, zMin + 0.8, barZ - barD / 2 - 0.8, doorPoint, barFront, v.tables);
   fillTables(frame, room, tables, v.tables, seatX0, seatX1, zMin + 0.8, barZ - barD / 2 - 0.8, doorPoint, barFront);
   const stools = miles ? [] : Array.from({ length: spec.venues.enriques.stools }, (_, i) => {
     const t = (i + 0.5) / spec.venues.enriques.stools;
     return { at: world(frame, barX - barLen / 2 + barLen * t, barZ - barD / 2 - 0.45) };
-  }).filter((s) => pointInRing(s.at[0], s.at[1], room));
+  }).filter((s) => {
+    const local = localOf(frame, s.at);
+    return [-0.2, 0.2].every((dx) => [-0.2, 0.2].every((dz) => {
+      const p = world(frame, local[0] + dx, local[1] + dz);
+      return pointInRing(p[0], p[1], room);
+    }));
+  });
   const pendants = miles ? [] : Array.from({ length: spec.venues.enriques.pendants }, (_, i) => ({
     at: world(frame, barX - barLen / 2 + barLen * (i + 0.5) / spec.venues.enriques.pendants, barZ),
   }));
@@ -411,7 +470,16 @@ function footprintsClear(a: Vec2, b: Vec2, span = TABLE_SPAN): boolean {
   return Math.abs(a[0] - b[0]) >= span || Math.abs(a[1] - b[1]) >= span;
 }
 
-function seat(frame: Frame, x0: number, x1: number, z0: number, z1: number, door: Vec2, barFront: Vec2, count: number): { at: Vec2; local: Vec2 }[] {
+function tableInside(frame: Frame, room: Vec2[], local: Vec2): boolean {
+  const h = 0.4;
+  for (const dx of [-h, h]) for (const dz of [-h, h]) {
+    const p = world(frame, local[0] + dx, local[1] + dz);
+    if (!pointInRing(p[0], p[1], room)) return false;
+  }
+  return true;
+}
+
+function seat(frame: Frame, room: Vec2[], x0: number, x1: number, z0: number, z1: number, door: Vec2, barFront: Vec2, count: number): { at: Vec2; local: Vec2 }[] {
   const out: { at: Vec2; local: Vec2 }[] = [];
   const spanX = x1 - x0, spanZ = z1 - z0;
   if (spanX < 0.8 || spanZ < 0.8) return out;
@@ -421,7 +489,7 @@ function seat(frame: Frame, x0: number, x1: number, z0: number, z1: number, door
     const col = i % cols, row = Math.floor(i / cols);
     if (row >= rows) break;
     const local: Vec2 = [x0 + (col + 0.5) * (spanX / cols), z0 + (row + 0.5) * (spanZ / rows)];
-    if (!placeTable(frame, local, door, barFront, out)) continue;
+    if (!placeTable(frame, room, local, door, barFront, out)) continue;
     out.push({ at: world(frame, local[0], local[1]), local });
   }
   return out;
@@ -431,15 +499,15 @@ function fillTables(frame: Frame, room: Vec2[], tables: { at: Vec2; local: Vec2 
   for (let z = z0 + 0.45; z <= z1 - 0.45 && tables.length < limit; z += TABLE_SPAN) {
     for (let x = x0 + 0.45; x <= x1 - 0.45 && tables.length < limit; x += TABLE_SPAN) {
       const local: Vec2 = [x, z];
-      const at = world(frame, x, z);
-      if (!pointInRing(at[0], at[1], room) || !placeTable(frame, local, door, barFront, tables)) continue;
-      tables.push({ at, local });
+      if (!placeTable(frame, room, local, door, barFront, tables)) continue;
+      tables.push({ at: world(frame, local[0], local[1]), local });
     }
   }
 }
 
-function placeTable(frame: Frame, local: Vec2, door: Vec2, barFront: Vec2, existing: { local: Vec2 }[]): boolean {
+function placeTable(frame: Frame, room: Vec2[], local: Vec2, door: Vec2, barFront: Vec2, existing: { local: Vec2 }[]): boolean {
   const at = world(frame, local[0], local[1]);
+  if (!tableInside(frame, room, local)) return false;
   if (dist(at, door) < 1.3) return false;
   if (closestEdge([door, barFront], at).d < spec.shell.routeClear / 2 + 0.35) return false;
   return existing.every((t) => footprintsClear(t.local, local));
