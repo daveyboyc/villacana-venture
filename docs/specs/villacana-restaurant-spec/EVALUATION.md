@@ -6,6 +6,7 @@ Gate: layout review. Results below are what was run for this branch. They are no
 
 - 90 Miles: 10.00 m (bar wall) × 5.00 m (along the glass), bar 8.00 m. Illustrative target was 12 × 8 m.
 - Enrique’s: bar room 8.00 m, dining 3.25 m, depth 7.20 m, bar 6.50 m. Illustrative target was 17 m of frontage and 8 m of depth.
+- 90 Miles stage: 2.50 m deep by 1.95 m along the glass. It stops before the counter. The recalled 3 m by 2.5 m platform does not fit. The piano socket is 0.2 m up, on that platform.
 - 90 Miles is entered from the terrace door only.
 - Hosts: part5 mass, part6 wing, part4 terrace roof.
 
@@ -15,7 +16,7 @@ Gate: layout review. Results below are what was run for this branch. They are no
 | --- | --- |
 | `npx tsc --noEmit` | Pass, including the final note edit. |
 | `npm run build` | Pass. Prebuild reported 687 references, 0 problems, then `tsc` and the Vite build. |
-| `node scripts/test_restaurant_interiors.cjs` | Pass. Unique anchors, rooms outside the carved solid, door ≥ 1.2 m, route from the door to the bar, floors overlap the terrace by under 0.05 m², terrace offset and the Enrique steps. Table footprints do not overlap. Opening width follows the door edge; the 90 Miles bar stays across the room. |
+| `node scripts/test_restaurant_interiors.cjs` | Pass. Unique anchors, rooms outside the carved solid, door ≥ 1.2 m, the glazed-wing door itself is open, route from the door to the bar, floors overlap the terrace by under 0.05 m², terrace offset and the Enrique steps. Table footprints do not overlap. Opening width follows the door edge; the 90 Miles bar stays across the room. The stage footprint does not meet the bar. The piano socket is at the stage height. The partition sits on the fitted dining edge. Walk height at each room centre matches the host floor datum, and the stage adds 0.2 m. |
 | `python3 scripts/check_restaurant_contract.py` | Pass. 36 anchors, no confirmed confidence. |
 | `python3 scripts/test_restaurant_assets.py` | Pass on the working tree. 11 props fit the sockets they claim. Those files ship on the assets branch, not in the greybox scene. |
 | `python3 scripts/test_model_loop.py` | Pass (13). |

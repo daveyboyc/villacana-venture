@@ -169,19 +169,19 @@
       "notes": "Left of the room when facing the bar. Height 0.2 m is a placeholder.",
       "yaw": 1.0141235262001778,
       "world": {
-        "x": -16.428,
+        "x": -16.872,
         "y": 0,
-        "z": 59.469
+        "z": 59.746
       },
       "local": {
         "x": -8.75,
         "y": 0,
-        "z": 2.35
+        "z": 1.827
       },
       "size": {
         "x": 2.5,
         "y": 0.2,
-        "z": 3
+        "z": 1.953
       }
     },
     {
@@ -189,17 +189,17 @@
       "venue": "90miles",
       "kind": "piano",
       "confidence": "placeholder",
-      "notes": "White piano is recalled, not measured. Proxy occupies the stage anchor; the exact instrument is unknown.",
+      "notes": "White piano is recalled, not measured. Floor contact is the stage top. The exact instrument is unknown.",
       "yaw": 1.0141235262001778,
       "world": {
-        "x": -16.428,
-        "y": 0,
-        "z": 59.469
+        "x": -16.872,
+        "y": 0.2,
+        "z": 59.746
       },
       "local": {
         "x": -8.75,
         "y": 0,
-        "z": 2.35
+        "z": 1.827
       },
       "size": {
         "x": 1.5,
@@ -1026,9 +1026,11 @@
     "Placement reuses registry 6364501UF1366S. The concept-board map inset was not used.",
     "Interior partitions, door positions, bar lengths and the dining room's side are inferred. They stay in data/restaurant_interiors.json and this module so they can move without rebuilding props.",
     "The terrace walking surface is the existing part4 roof. No second floor is laid on it.",
+    "Inside a carved room the walk height uses the host floor datum, so the player stands on the flat floor. The survey slope under the shell is not a second surface. The stage adds its own 0.2 m.",
     "Room floors replace the street ground sheet inside the carved rooms (one surface, the sheet is cut to the same ring).",
     "Illustrative room was 12 m wide by 8 m deep. Registry edge 19 is 7.70 m, and the shell stays deep for only part of that front, so the greybox is 10.00 m on the bar wall by 5.00 m along the glass.",
     "Right-hand wall is the pool front, opening onto the existing terrace. That matches the recalled arrangement (bar ahead, balcony to the right) only as a blockout.",
+    "Stage is 2.50 m deep by 1.95 m along the glass, and stops before the counter. The recalled 3 m by 2.5 m platform does not fit this frontage.",
     "The near wall is still inside the building, so the provisional street entrance is not opened. Entry for review is the terrace door.",
     "Illustrative plan was a 12 × 8 m bar room plus a 5 × 8 m dining room. The deeper part of this front holds a 8.00 m bar room and a 3.25 m dining room, 7.20 m deep. The shallower west tip is left as the existing shell.",
     "Dining sits to the right when facing the bar. That side is a blockout; the photos do not fix it.",

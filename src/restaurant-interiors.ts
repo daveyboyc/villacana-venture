@@ -4,6 +4,7 @@ import spec from "../data/restaurant_interiors.json";
 import skeleton from "../public/map/skeleton.json";
 import { pointInRing, yawFromDirection } from "./geom";
 import { poolAccess, poolGroundY, poolTerraceRing } from "./pool-levels";
+import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
 /**
@@ -204,16 +205,18 @@ function buildNinety(host: Host): Venue {
     `Illustrative room was 12 m wide by 8 m deep. Registry edge ${edge} is ${span.toFixed(2)} m, and the shell stays deep for only part of that front, so the greybox is ${width.toFixed(2)} m on the bar wall by ${depth.toFixed(2)} m along the glass.`,
     "Right-hand wall is the pool front, opening onto the existing terrace. That matches the recalled arrangement (bar ahead, balcony to the right) only as a blockout.",
   ];
-  const stageW = Math.min(v.stage[0], depth - 1.6);
+  // The counter occupies the far end. Stop the stage short of its near face so the two footprints do not meet.
+  const stageZ0 = z0 + 0.5;
+  const stageW = Math.min(v.stage[0], depth - 1.6, barZ - barD / 2 - 0.35 - stageZ0);
   const stageD = Math.min(v.stage[1], (width - 1.2) * 0.34);
-  const stage = stageW >= 2.2 && stageD >= 1.6 ? {
-    at: world(frame, x1 - width + WALL + stageD / 2, z0 + 0.5 + stageW / 2),
+  const stage = stageW >= 1.6 && stageD >= 1.6 ? {
+    at: world(frame, x1 - width + WALL + stageD / 2, stageZ0 + stageW / 2),
     yaw: yawOf(frame.z),
     size: [stageD, v.stage[2], stageW] as [number, number, number],
-    ring: rect(frame, x1 - width + WALL, x1 - width + WALL + stageD, z0 + 0.5, z0 + 0.5 + stageW),
+    ring: rect(frame, x1 - width + WALL, x1 - width + WALL + stageD, stageZ0, stageZ0 + stageW),
   } : null;
   if (!stage) notes.push("The 3 × 2.5 m stage does not fit this shell; no stage platform was forced in.");
-  else if (stageW < v.stage[0] - 0.05 || stageD < v.stage[1] - 0.05) notes.push(`Stage is ${stageD.toFixed(2)} × ${stageW.toFixed(2)} m. The recalled 3 × 2.5 m platform does not fit this frontage.`);
+  else if (stageW < v.stage[0] - 0.05 || stageD < v.stage[1] - 0.05) notes.push(`Stage is ${stageD.toFixed(2)} m deep by ${stageW.toFixed(2)} m along the glass, and stops before the counter. The recalled 3 m by 2.5 m platform does not fit this frontage.`);
   const column = world(frame, x1 - width + WALL + stageD + 0.7, z0 + depth * 0.55);
   const doorEdge = doorOn(room, 1, 0.35, 0.35 + DOOR / depth);
   const nearOutside = world(frame, x1 - width / 2, z0 - 0.5);
@@ -378,8 +381,8 @@ function partitionRings(venue: Venue): Vec2[][] {
   if (venue.id !== "enriques") return [];
   const xs = venue.room.map((p) => localOf(venue.frame, p)[0]);
   const zs = venue.room.map((p) => localOf(venue.frame, p)[1]);
-  const x0 = Math.min(...xs), x1 = Math.max(...xs);
-  const dining = x1 - x0 > spec.venues.enriques.barRoomAlongTarget + 2 ? Math.min(spec.venues.enriques.diningAlongTarget, (x1 - x0) * 0.38) : Math.max(0, x1 - x0 - venue.fitted.bar - 1.4);
+  const x1 = Math.max(...xs);
+  const dining = venue.fitted.dining ?? Math.max(2, venue.fitted.width - venue.fitted.bar - 1);
   if (dining < 2.2) return [];
   const xSplit = x1 - dining;
   const z0 = Math.min(...zs) + 0.15, z1 = Math.max(...zs) - 0.15;
@@ -388,12 +391,12 @@ function partitionRings(venue: Venue): Vec2[][] {
   return [seg(z0, gap0), seg(gap1, z1)].filter((r): r is Vec2[] => !!r);
 }
 
-function anchor(v: Venue, id: string, kind: string, at: Vec2, yaw: number, size: [number, number, number], local: Vec2, notes: string, confidence: Anchor["confidence"] = "inferred"): Anchor {
+function anchor(v: Venue, id: string, kind: string, at: Vec2, yaw: number, size: [number, number, number], local: Vec2, notes: string, confidence: Anchor["confidence"] = "inferred", floorY = 0): Anchor {
   return {
     id, venue: v.id, kind, confidence, notes,
     // Stored yaw is the project convention (0 looks north). The mesh yaw passed in aims local +Z.
     yaw: yawFromDirection(Math.sin(yaw), Math.cos(yaw)),
-    world: { x: round(at[0]), y: 0, z: round(at[1]) },
+    world: { x: round(at[0]), y: round(floorY), z: round(at[1]) },
     local: { x: round(local[0]), y: 0, z: round(local[1]) },
     size: { x: round(size[0]), y: round(size[1]), z: round(size[2]) },
   };
@@ -406,7 +409,7 @@ function anchorsOf(v: Venue): Anchor[] {
     anchor(v, `${v.id}.backbar`, "back-bar", v.backbar.at, v.backbar.yaw, v.backbar.size, v.backbar.local, "Service side against the far wall. Aisle between it and the counter is not a required player route."),
   ];
   if (v.stage) list.push(anchor(v, `${v.id}.stage`, "stage", v.stage.at, v.stage.yaw, v.stage.size, localOf(v.frame, v.stage.at), "Left of the room when facing the bar. Height 0.2 m is a placeholder."));
-  if (v.piano) list.push(anchor(v, `${v.id}.piano`, "piano", v.piano.at, v.piano.yaw, [1.5, 1.05, 0.6], localOf(v.frame, v.piano.at), "White piano is recalled, not measured. Proxy occupies the stage anchor; the exact instrument is unknown.", "placeholder"));
+  if (v.piano) list.push(anchor(v, `${v.id}.piano`, "piano", v.piano.at, v.piano.yaw, [1.5, 1.05, 0.6], localOf(v.frame, v.piano.at), "White piano is recalled, not measured. Floor contact is the stage top. The exact instrument is unknown.", "placeholder", v.stage?.size[1] ?? 0));
   if (v.column) list.push(anchor(v, `${v.id}.column`, "column", v.column, 0, [v.columnDiameter, CEILING, v.columnDiameter], localOf(v.frame, v.column), "A column is recalled. This position is a placeholder off the main route."));
   const openingYaw = yawWidthAlong(sub(v.doorEdge[1], v.doorEdge[0]));
   list.push(anchor(v, `${v.id}.glazing`, "glazing", lerp(v.doorEdge[0], v.doorEdge[1], 0.5), openingYaw, [dist(v.doorEdge[0], v.doorEdge[1]) + 2, 2.2, 0.08], localOf(v.frame, lerp(v.doorEdge[0], v.doorEdge[1], 0.5)), "Opening in the existing shell wall. Width follows the door edge. Bay rhythm is not taken from the concept board."));
@@ -460,6 +463,7 @@ function compute(): Layout {
       "Placement reuses registry 6364501UF1366S. The concept-board map inset was not used.",
       "Interior partitions, door positions, bar lengths and the dining room's side are inferred. They stay in data/restaurant_interiors.json and this module so they can move without rebuilding props.",
       "The terrace walking surface is the existing part4 roof. No second floor is laid on it.",
+      "Inside a carved room the walk height uses the host floor datum, so the player stands on the flat floor. The survey slope under the shell is not a second surface. The stage adds its own 0.2 m.",
       "Room floors replace the street ground sheet inside the carved rooms (one surface, the sheet is cut to the same ring).",
       ...miles.notes, ...enrique.notes,
     ],
@@ -558,15 +562,19 @@ export function restaurantWalkOffset(x: number, z: number): number {
     }
     if (nearest <= access.width / 2) return 0;
   }
-  let lift = 0;
+  const layout = restaurantLayout();
+  const datum = siteY(layout.hostBase[0], layout.hostBase[1]);
+  for (const floor of layout.floors) {
+    if (!pointInRing(x, z, floor.ring)) continue;
+    const venue = layout.venues.find((v) => v.id === floor.id);
+    const stage = venue?.stage && pointInRing(x, z, venue.stage.ring) ? venue.stage.size[1] : 0;
+    return datum - siteY(x, z) + stage;
+  }
   if (pointInRing(x, z, poolTerraceRing)) {
     const deck = poolGroundY(x, z);
-    if (deck < -0.05) lift = -deck;
+    if (deck < -0.05) return -deck;
   }
-  for (const venue of restaurantLayout().venues) {
-    if (venue.stage && pointInRing(x, z, venue.stage.ring)) return lift + venue.stage.size[1];
-  }
-  return lift;
+  return 0;
 }
 
 export function restaurantAnchorContract(): Record<string, unknown> {
@@ -630,12 +638,13 @@ ${text(north, "N (−z)")}
 
 const grey = (color: string, roughness = 0.85) => new THREE.MeshStandardMaterial({ color, roughness });
 
-function addBox(parent: THREE.Object3D, name: string, center: Vec2, y: number, size: [number, number, number], yaw: number, material: THREE.Material): THREE.Mesh {
+function addBox(parent: THREE.Object3D, name: string, center: Vec2, y: number, size: [number, number, number], yaw: number, material: THREE.Material, structural = false): THREE.Mesh {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2]), material);
   mesh.name = name;
   mesh.position.set(center[0], y, center[1]);
   mesh.rotation.y = yaw;
   mesh.castShadow = mesh.receiveShadow = true;
+  if (structural) mesh.userData.structural = true;
   parent.add(mesh);
   return mesh;
 }
@@ -662,8 +671,10 @@ export function addRestaurantInteriors(scene: THREE.Scene, buildingsPresent: { i
     mesh.userData.referenceSurface = true;
     root.add(mesh);
     const venue = layout.venues.find((v) => v.id === floor.id)!;
-    const ceiling = new THREE.Mesh(new THREE.ShapeGeometry(shape), venue.id === "90miles" ? grey("#2c2926") : grey("#f3efe4"));
-    ceiling.rotation.x = Math.PI / 2;
+    const ceilingMat = venue.id === "90miles" ? grey("#2c2926") : grey("#f3efe4");
+    ceilingMat.side = THREE.BackSide;
+    const ceiling = new THREE.Mesh(new THREE.ShapeGeometry(shape), ceilingMat);
+    ceiling.rotation.x = -Math.PI / 2;
     ceiling.position.y = CEILING;
     ceiling.name = `restaurant-ceiling:${floor.id}`;
     root.add(ceiling);
@@ -678,28 +689,28 @@ export function addRestaurantInteriors(scene: THREE.Scene, buildingsPresent: { i
       o.position.set(at[0], 0, at[1]);
       group.add(o);
     };
-    addBox(group, `proxy-${venue.id}.bar`, venue.bar.at, venue.bar.size[1] / 2, venue.bar.size, venue.bar.yaw, barMat[venue.id]);
-    const top = addBox(group, `proxy-${venue.id}.bar-top`, venue.bar.at, venue.bar.size[1] + 0.02, [venue.bar.size[0], 0.04, venue.bar.size[2]], venue.bar.yaw, topMat[venue.id]);
+    addBox(group, `proxy-${venue.id}.bar`, venue.bar.at, venue.bar.size[1] / 2, venue.bar.size, venue.bar.yaw, barMat[venue.id], true);
+    const top = addBox(group, `proxy-${venue.id}.bar-top`, venue.bar.at, venue.bar.size[1] + 0.02, [venue.bar.size[0], 0.04, venue.bar.size[2]], venue.bar.yaw, topMat[venue.id], true);
     top.position.y = venue.bar.size[1];
-    addBox(group, `proxy-${venue.id}.backbar`, venue.backbar.at, venue.backbar.size[1] / 2, venue.backbar.size, venue.backbar.yaw, grey("#6d675f"));
-    if (venue.column) addBox(group, `proxy-${venue.id}.column`, venue.column, CEILING / 2, [venue.columnDiameter, CEILING, venue.columnDiameter], 0, grey("#ddd8d0"));
-    if (venue.stage) addBox(group, `proxy-${venue.id}.stage`, venue.stage.at, venue.stage.size[1] / 2, venue.stage.size, venue.stage.yaw, grey("#5c4634"));
+    addBox(group, `proxy-${venue.id}.backbar`, venue.backbar.at, venue.backbar.size[1] / 2, venue.backbar.size, venue.backbar.yaw, grey("#6d675f"), true);
+    if (venue.column) addBox(group, `proxy-${venue.id}.column`, venue.column, CEILING / 2, [venue.columnDiameter, CEILING, venue.columnDiameter], 0, grey("#ddd8d0"), true);
+    if (venue.stage) addBox(group, `proxy-${venue.id}.stage`, venue.stage.at, venue.stage.size[1] / 2, venue.stage.size, venue.stage.yaw, grey("#5c4634"), true);
     for (const ring of partitionRings(venue)) {
       const c = ring.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / ring.length) as Vec2;
       const edge = sub(ring[2], ring[1]);
-      addBox(group, `proxy-${venue.id}.partition`, c, CEILING / 2, [0.16, CEILING, dist(ring[1], ring[2])], Math.atan2(edge[0], edge[1]), grey("#c8c2b8"));
+      addBox(group, `proxy-${venue.id}.partition`, c, CEILING / 2, [0.16, CEILING, dist(ring[1], ring[2])], Math.atan2(edge[0], edge[1]), grey("#c8c2b8"), true);
     }
     if (details) {
-      if (venue.piano) addBox(group, "proxy-90miles.piano", venue.piano.at, 0.52, [1.5, 1.05, 0.6], venue.piano.yaw, grey("#f4f4f2"));
-      for (const table of venue.tables) addBox(group, `proxy-${venue.id}.table`, table.at, 0.375, [0.8, 0.75, 0.8], 0, grey("#8a6244"));
-      for (const stool of venue.stools) addBox(group, "proxy-enriques.stool", stool.at, 0.4, [0.38, 0.8, 0.38], 0, grey("#4d4a46"));
+      if (venue.piano && venue.stage) addBox(group, "proxy-90miles.piano", venue.piano.at, venue.stage.size[1] + 1.05 / 2, [1.5, 1.05, 0.6], venue.piano.yaw, grey("#f4f4f2"));
+      for (const table of venue.tables) addBox(group, `proxy-${venue.id}.table`, table.at, 0.375, [0.8, 0.75, 0.8], venue.bar.yaw, grey("#8a6244"));
+      for (const stool of venue.stools) addBox(group, "proxy-enriques.stool", stool.at, 0.4, [0.38, 0.8, 0.38], venue.bar.yaw, grey("#4d4a46"));
     }
     for (const item of layout.anchors.filter((a) => a.venue === venue.id)) marker(item.id, [item.world.x, item.world.z]);
   }
   for (const ring of layout.rails) {
     const c = ring.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / ring.length) as Vec2;
     const edge = sub(ring[1], ring[0]);
-    addBox(root, "restaurant-rail", c, 0.52, [0.08, 1.05, dist(ring[0], ring[1])], Math.atan2(edge[0], edge[1]), grey("#9aa3a8", 0.45));
+    addBox(root, "restaurant-rail", c, 0.52, [0.08, 1.05, dist(ring[0], ring[1])], Math.atan2(edge[0], edge[1]), grey("#9aa3a8", 0.45), true);
   }
   if (typeof location !== "undefined" && new URLSearchParams(location.search).has("restaurantPlan")) {
     if (typeof document !== "undefined" && !document.getElementById("restaurant-plan-legend")) {

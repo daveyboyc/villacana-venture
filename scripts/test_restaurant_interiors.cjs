@@ -132,11 +132,41 @@ const assert = require("assert");
       assert.ok(reached, `${venue.id} cannot reach the bar (stopped ${dist(p, goal).toFixed(2)} m away)`);
     }
 
-    const wingClear = layout.wing.parts.some((part) => {
-      const door = centroid(layout.venues[1].doorEdge);
-      return !inside(part.ring, door);
+    assert.ok(!solid(layout.wing.parts, centroid(layout.venues[1].doorEdge)), "Enrique door is blocked by the glazed wing");
+
+    const miles = layout.venues[0];
+    const barRing = boxRing(miles.bar.at, miles.bar.yaw, miles.bar.size[0], miles.bar.size[2]);
+    const stageHit = clipping.intersection([miles.stage.ring], [barRing]);
+    const stageArea = stageHit.reduce((sum, poly) => sum + Math.abs(ringArea(poly[0])), 0);
+    assert.ok(stageArea < 0.01, `stage overlaps the bar by ${stageArea.toFixed(3)} m²`);
+    const piano = layout.anchors.find((a) => a.id === "90miles.piano");
+    assert.equal(piano.world.y, miles.stage.size[1], "piano floor contact should be the stage top");
+
+    const dining = layout.anchors.find((a) => a.id === "enriques.dining");
+    const enrique = layout.venues[1];
+    const axis = localX(dining.yaw);
+    const partitions = mod.restaurantFixtureRings().filter((ring) => {
+      if (!inside(enrique.room, centroid(ring))) return false;
+      const lens = ring.map((p, i) => dist(p, ring[(i + 1) % ring.length]));
+      return Math.min(...lens) < 0.2 && Math.max(...lens) > 2;
     });
-    assert.ok(wingClear || !solid(layout.wing.parts, centroid(layout.venues[1].doorEdge)), "Enrique door is blocked by the glazed wing");
+    assert.ok(partitions.length >= 1, "Enrique partition is missing");
+    for (const ring of partitions) {
+      const c = centroid(ring);
+      const along = (c[0] - dining.world.x) * axis[0] + (c[1] - dining.world.z) * axis[1];
+      assert.ok(Math.abs(Math.abs(along) - dining.size.x / 2) < 0.12, `partition is ${along.toFixed(2)} m from the dining centre`);
+    }
+
+    const terrain = await server.ssrLoadModule("/src/terrain.ts");
+    const yBase = terrain.siteY(layout.hostBase[0], layout.hostBase[1]);
+    for (const venue of layout.venues) {
+      const c = centroid(venue.room);
+      const ground = terrain.siteY(c[0], c[1]) + mod.restaurantWalkOffset(c[0], c[1]);
+      assert.ok(Math.abs(ground - yBase) < 0.02, `${venue.id} walk height is ${(ground - yBase).toFixed(3)} m off the floor`);
+    }
+    const stageC = centroid(miles.stage.ring);
+    const stageGround = terrain.siteY(stageC[0], stageC[1]) + mod.restaurantWalkOffset(stageC[0], stageC[1]);
+    assert.ok(Math.abs(stageGround - (yBase + miles.stage.size[1])) < 0.02, "stage walk height should sit on the platform");
 
     if (process.env.WRITE === "1") {
       fs.mkdirSync("docs/reviews/restaurant-interiors", { recursive: true });
@@ -162,6 +192,10 @@ function localX(yaw) {
 }
 function localZ(yaw) {
   return [Math.sin(yaw), -Math.cos(yaw)];
+}
+function boxRing(at, yaw, sx, sz) {
+  const c = (x, z) => [at[0] + Math.cos(yaw) * x + Math.sin(yaw) * z, at[1] - Math.sin(yaw) * x + Math.cos(yaw) * z];
+  return [c(-sx / 2, -sz / 2), c(sx / 2, -sz / 2), c(sx / 2, sz / 2), c(-sx / 2, sz / 2)];
 }
 function footprintsOverlap(a, b) {
   const dx = b.world.x - a.world.x, dz = b.world.z - a.world.z;
