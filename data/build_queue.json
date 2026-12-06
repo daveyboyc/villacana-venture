@@ -4465,6 +4465,31 @@
       ],
       "dependsOn": [],
       "status": "open"
+    },
+    {
+      "id": "ground-surface-conflicts",
+      "area": "whole-resort",
+      "priority": 2,
+      "kind": "structure",
+      "title": "One ground surface per patch, tunnel patio floors, and white patio walls",
+      "photos": [
+        "IMG_2206.jpg",
+        "IMG_2204.jpg",
+        "IMG_2190.jpg"
+      ],
+      "build": "Fix the single worst open discrepancy whose id starts with ground-. Worst means the largest overlap area, then the deepest penetration, then the longest unwalled patio run. One conflict per pull request. Give each patch one surface and meet the neighbour on a clean edge, kerb or step. Switch a patio floor to the tunnel paving (silviaPavingMaterial in src/silvia-paving.ts) unless a floorException with catalogue photo evidence and a note is recorded on that patio. Close an open patio side with a white wall: the photographed height where it is measured, otherwise an inferred 1.5 m wall marked inferred. Leave a gap only where a photo shows an opening or a gate. A white wall already at least 0.5 m high counts; do not raise a photographed low wall to 1.5 m.",
+      "avoid": "Do not add conflicts to data/ground_surface_baseline.json to pass the check. Do not edit data/terrain.json by hand. Do not build or tune Walk. Do not delete a discrepancy; close it only with the loop review packet after the check no longer reports that id.",
+      "accept": [
+        "python3 scripts/test_ground_surfaces.py",
+        "The fixed conflict id is absent from a fresh run, and no new conflict id appears",
+        "Inspect, Layout, with Show details: the patch has one surface or the patio is walled"
+      ],
+      "features": [],
+      "dependsOn": [
+        "ground-plan-framework"
+      ],
+      "status": "open",
+      "notes": "Standing task. Each pull request fixes one open ground-* discrepancy and leaves this task open until none remain. Sort by measure.areaM2, then measure.penetrationM, then measure.gapM."
     }
   ]
 }
