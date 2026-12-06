@@ -75,6 +75,12 @@ const assert = require("assert");
       for (const corner of venue.room) assert.ok(shellGap(host.ring, corner) < 0.04, `${venue.id} leaves the shell by ${shellGap(host.ring, corner).toFixed(2)} m`);
       const at = centroid(venue.room);
       assert.ok(!solid(layout.mass.parts, at), `${venue.id} room is still inside the shell solid`);
+      let solidOverlap = 0;
+      for (const part of layout.mass.parts) {
+        const hit = clipping.intersection([[venue.room]], [[part.ring, ...(part.holes ?? [])]]);
+        solidOverlap += hit.reduce((sum, poly) => sum + Math.abs(ringArea(poly[0])), 0);
+      }
+      assert.ok(solidOverlap < 0.05, `${venue.id} floor still overlaps the shell solid by ${solidOverlap.toFixed(3)} m²`);
       const door = centroid(venue.doorEdge);
       assert.ok(!solid(layout.mass.parts, door), `${venue.id} doorway is still walled`);
       const bar = layout.anchors.find((a) => a.id === `${venue.id}.bar`);
