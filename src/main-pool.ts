@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { centroid, pointInRing } from "./geom";
 import type { SkeletonBuilding, Vec2 } from "./types";
 import { LOWER_POOL_Y, POOL_TERRACE_ID } from "./pool-levels";
+import { restaurantGlazingGaps } from "./restaurant-interiors";
 import layout from "../data/main_pool.json";
 import { boxAwning } from "./main-pool-lawn";
 
@@ -128,9 +129,21 @@ export function addClubhouseFront(scene: THREE.Scene, buildings: SkeletonBuildin
       mesh.rotation.y = Math.atan2(f.n[0], f.n[1]); mesh.castShadow = mesh.receiveShadow = true; group.add(mesh); return mesh;
     };
     for (const f of faces) {
-      put(f, glass, 0.5, (sill + head) / 2, f.length - 0.08, head - sill, 0.05, 0.03).name = "clubhouse-glazing";
+      const gaps = restaurantGlazingGaps(b.id, f.a, f.b).sort((p, q) => p[0] - q[0]);
+      const spans: [number, number][] = [];
+      let cursor = 0.04;
+      for (const [g0, g1] of gaps) {
+        if (g0 > cursor + 0.15) spans.push([cursor, g0]);
+        cursor = Math.max(cursor, g1);
+      }
+      if (f.length - 0.04 > cursor + 0.15) spans.push([cursor, f.length - 0.04]);
+      for (const [s0, s1] of spans) put(f, glass, (s0 + s1) / 2 / f.length, (sill + head) / 2, s1 - s0, head - sill, 0.05, 0.03).name = "clubhouse-glazing";
       const bays = Math.max(1, Math.round(f.length / mullion));
-      for (let k = 0; k <= bays; k++) put(f, frame, k / bays, (sill + head) / 2, 0.07, head - sill, 0.08, 0.05).name = "clubhouse-mullion";
+      for (let k = 0; k <= bays; k++) {
+        const at = (k / bays) * f.length;
+        if (gaps.some(([g0, g1]) => at > g0 + 0.02 && at < g1 - 0.02)) continue;
+        put(f, frame, k / bays, (sill + head) / 2, 0.07, head - sill, 0.08, 0.05).name = "clubhouse-mullion";
+      }
       put(f, frame, 0.5, sill - 0.04, f.length, 0.08, 0.12, 0.06).name = "clubhouse-sill";
       put(f, frame, 0.5, head + 0.04, f.length, 0.08, 0.12, 0.06).name = "clubhouse-transom";
     }

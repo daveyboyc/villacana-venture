@@ -1,0 +1,31 @@
+# Evidence register — restaurant interiors
+
+Confidence here is the layout register. It is not a `placement-verified-by` approval and it does not grade the interiors as photographed.
+
+| Item | Source | Confidence | Notes |
+| --- | --- | --- | --- |
+| Shell identity | Registry building `6364501UF1366S` in `public/map/skeleton.json`. part5 street-level mass, part6 glazed wing, part4 terrace volume. | Inferred for the interior use. The footprints are the existing model. | Reused. Not duplicated. Concept-board map inset was not used. |
+| Pool-side glazing and the Enrique sign | `data/main_pool.json` `clubhouseFront`. Photos cited there: IMG_2765, IMG_2764, IMG_3076, IMG_3073, IMG_3077. | Photographed for the exterior front. | The interior behind that glass is not in those photos. |
+| Enrique steps and shop awning | `levels.enriqueSteps`, `data/main_pool_lawn.json` shop. Photos IMG_2775, IMG_2776, IMG_2777. | Estimated for the shop front. | The storey behind the awning is `gap:enrique-shop-storey`. This greybox does not invent that storey. |
+| 90 Miles sign | `data/picasso_forecourt.json`. Photos IMG_3118, IMG_3105, IMG_3106. Area trust: estimated, no solved camera on the forecourt. | Estimated for the sign. | The upper sign block is left unchanged. |
+| 90 Miles lower front | `gap:picasso-90-miles-front`. IMG_3118 shows a one-storey front; the model draws part4 about 2.8 m below the road. | Known gap. | Not corrected in this greybox. |
+| Terrace is a raised roof, not a patio | Spec and the photos of the pool front. part4 is `poolTerraceRing`. | Inferred as the walking surface outside these doors. | No tunnel paving and no enclosing patio walls were added. Rails and a labelled terrace band follow the spec. The 2 m and 2.5 m depths are illustrative. |
+| Room sizes | Registry rings, measured in `src/restaurant-interiors.ts` against `public/map/skeleton.json`. | Inferred. | See PLAN.md. Not surveyed. |
+| Door positions | Chosen so a 1.4 m opening crosses the shell and, for Enrique’s, part6. | Inferred. | 90 Miles’ near-wall street door was not cut: that wall is still inside the building. Entry for review is the terrace door. |
+| Bar on the far wall, stage to the left, balcony to the right | Recalled arrangement, drawn on the concept board. | Placeholder / inferred blockout. | The board is an AI interpretation, not a plan. |
+| Dining to the right of the bar | Spec blockout. | Inferred. | The photos do not fix which side the dining room is on. |
+| Materials (terracotta, plaster, dark ceiling, cream ceiling) | Concept boards, as colour direction only. | Placeholder. | Not used as textures. Procedural colours in the greybox and in the shared material swatches. |
+| Column, eight stools, four pendants, table counts | Concept board. | Placeholder. | Counts and positions are not a measured fit-out. Pendants are sockets. No lights were added. |
+| Survey or measured drawing of either interior | None in the repo. | Absent. | This is the highest source the spec asks for, and it is missing. |
+
+## Explicitly not used as truth
+
+- `docs/specs/villacana-restaurant-spec/references/90-miles-concept.png`
+- `docs/specs/villacana-restaurant-spec/references/enriques-concept.png`, including the map inset
+- villacana.com photographs
+
+Those images were read as design intent. They are not textures and not dimensions.
+
+## Ground surfaces
+
+PR #368 (ground-surface overlap) is open, not merged. This greybox still follows it: room floors replace the street sheet inside the carved rings, the terrace keeps the single existing roof, and the stage is a 0.20 m walk offset with no second floor mesh. A future merge of that check should not see a new stack from these rooms.

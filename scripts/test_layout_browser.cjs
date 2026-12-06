@@ -72,7 +72,8 @@ const path = require("node:path");
     const buildings = s.buildings.filter((b) => b.floors > 0 && !b.passage);
     const silvia=await import("/src/silvia-map.ts");
     const jorge=await import("/src/south-pool-passage.ts");
-    const parts=buildings.flatMap(b=>jorge.southPoolGroundParts(b, silvia.silviaGroundParts(b)).map(p=>({...p,id:b.id})));
+    const restaurants=await import("/src/restaurant-interiors.ts");
+    const parts=buildings.flatMap(b=>restaurants.restaurantGroundParts(b, jorge.southPoolGroundParts(b, silvia.silviaGroundParts(b))).map(p=>({...p,id:b.id})));
     const base = new Solids(
       [
         ...parts.map((b) =>
