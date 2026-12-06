@@ -633,19 +633,25 @@ def find_conflicts(surfaces, patios, walls, buildings, terrain, photos):
 
 
 def retired_ids(root=ROOT):
-    """Conflicts already closed or fixed. A later return is a new failure."""
+    """Ids that must not be grandfathered by the baseline.
+
+    A fixed or closed conflict is retired. Reopening sets returned, so the
+    retirement survives the status change and the check keeps failing while
+    the geometry is still there.
+    """
     path = root / 'data' / 'discrepancies.json'
     if not path.exists():
         return set()
     return {item['id'] for item in load(path).get('discrepancies', [])
-            if str(item.get('id', '')).startswith('ground-') and item.get('status') in ('fixed', 'closed')}
+            if str(item.get('id', '')).startswith('ground-')
+            and (item.get('status') in ('fixed', 'closed') or item.get('returned') is True)}
 
 
 def compare(found, baseline, retired=()):
     """New ids fail. Growth fails. A baseline id the model no longer reports is a fix, and passes.
 
-    retired ids have been closed or fixed. They no longer grandfather a conflict:
-    if the same id comes back, it is new again.
+    retired ids have been closed or fixed, or were reopened after that. They no
+    longer grandfather a conflict: if the same id is still reported, it is new again.
     """
     retired = set(retired)
     previous = {row['id']: row for row in baseline.get('conflicts', [])}
@@ -1590,8 +1596,10 @@ def indent_json(item):
 def reopen_returned(rows, root=ROOT):
     """A closed or fixed conflict that the fresh run reports again goes back to open.
 
-    One record per id. A previous review moves into reviewHistory; it no longer
-    accepts the discrepancy, because the geometry has returned.
+    One record per id. The previous review moves into reviewHistory. Sources,
+    model features, area, kind and evidence requests stay, because the placement
+    gate rejects a discrepancy that drops them. returned stays set so the
+    baseline no longer excuses the conflict.
     """
     path = root / 'data' / 'discrepancies.json'
     if not path.exists():
@@ -1607,12 +1615,21 @@ def reopen_returned(rows, root=ROOT):
             continue
         history = list(item.get('reviewHistory') or [])
         if item.get('review'):
-            history.append(item['review'])
-        item.clear()
-        item.update(nxt)
-        item['status'] = 'open'
+            history.append(item.pop('review'))
         if history:
             item['reviewHistory'] = history
+        sources = list(item.get('sources') or [])
+        for source in nxt['sources']:
+            if source not in sources:
+                sources.append(source)
+        item['sources'] = sources
+        item['status'] = 'open'
+        item['returned'] = True
+        item['description'] = nxt['description']
+        item['at'] = nxt['at']
+        item['position'] = nxt['position']
+        item['measure'] = nxt['measure']
+        item['groundFeatures'] = nxt['groundFeatures']
         reopened.append(item['id'])
     if reopened:
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')

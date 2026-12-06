@@ -91,7 +91,9 @@ class Overlaps(unittest.TestCase):
             (data / 'discrepancies.json').write_text(json.dumps({
                 'discrepancies': [{
                     'id': 'ground-overlap-x', 'status': 'closed', 'kind': 'appearance',
-                    'description': 'old', 'sources': ['map:ground'], 'features': [],
+                    'area': 'picasso', 'description': 'old',
+                    'sources': ['map:ground', 'IMG_2190.jpg'], 'features': ['some-feature'],
+                    'requests': ['need-a-photo'],
                     'review': {'decision': 'accepted', 'notes': 'it was gone'},
                 }],
             }, indent=2) + '\n')
@@ -99,9 +101,19 @@ class Overlaps(unittest.TestCase):
             self.assertEqual(reopened, ['ground-overlap-x'])
             saved = json.loads((data / 'discrepancies.json').read_text())['discrepancies']
             self.assertEqual(len(saved), 1)
-            self.assertEqual(saved[0]['status'], 'open')
-            self.assertEqual(saved[0]['reviewHistory'][0]['notes'], 'it was gone')
-            self.assertNotIn('review', saved[0])
+            item = saved[0]
+            self.assertEqual(item['status'], 'open')
+            self.assertTrue(item['returned'])
+            self.assertEqual(item['reviewHistory'][0]['notes'], 'it was gone')
+            self.assertNotIn('review', item)
+            self.assertEqual(item['features'], ['some-feature'])
+            self.assertEqual(item['sources'], ['map:ground', 'IMG_2190.jpg'])
+            self.assertEqual(item['requests'], ['need-a-photo'])
+            self.assertEqual(item['area'], 'picasso')
+            self.assertEqual(item['kind'], 'appearance')
+            fresh, grown = g.compare([row], {'conflicts': [row]}, g.retired_ids(root))
+            self.assertEqual([hit['id'] for hit in fresh], ['ground-overlap-x'])
+            self.assertEqual(grown, [])
 
     def test_a_closed_conflict_that_comes_back_is_new(self):
         row = {'id': 'ground-overlap-x', 'areaM2': 1, 'penetrationM': 0.1, 'gapM': 0}
