@@ -1,5 +1,10 @@
 # Change log — restaurant interiors
 
+## 2026-12-06 — socket review
+
+- 90 Miles table sockets were one row of 0.8 m tops 0.37 m apart. They now sit on a 0.9 m grid, so the footprints do not meet. Still placeholder.
+- 90 Miles glazing, entrance and balcony yaw now runs the width axis along the glass. The bar yaw is unchanged. Enrique’s door was already along its wall.
+
 ## 2026-12-06 — layout greybox, review gate
 
 - Added the greybox module `src/restaurant-interiors.ts` and `data/restaurant_interiors.json`.

@@ -135,6 +135,12 @@ function yawOf(forward: Vec2): number {
   return Math.atan2(forward[0], forward[1]);
 }
 
+/** Mesh yaw whose local +X (the socket width) runs along `dir`. */
+function yawWidthAlong(dir: Vec2): number {
+  const u = unit(dir);
+  return Math.atan2(-u[1], u[0]);
+}
+
 function insideHost(p: Vec2, host: Host): boolean {
   return pointInRing(p[0], p[1], host.ring) && !(host.holes ?? []).some((h) => pointInRing(p[0], p[1], h));
 }
@@ -215,12 +221,12 @@ function buildNinety(host: Host): Venue {
   notes.push(nearDoor
     ? "A second opening is cut on the near wall only because that wall is already the outside of the shell. It is not a confirmed door."
     : "The near wall is still inside the building, so the provisional street entrance is not opened. Entry for review is the terrace door.");
-  const tables = seat(frame, x1 - width + (stage ? stageD + 0.8 : 0.6), x1 - 0.7, z0 + 0.8, barZ - barD / 2 - 0.9, world(frame, x1 - 0.3, z0 + depth * 0.45), world(frame, barX, barZ - barD), v.tables);
-  for (const at of [0.3, 0.48, 0.66].flatMap((x) => [0.32, 0.55].map((z) => world(frame, x1 - width * x, z0 + (barZ - z0) * z)))) {
-    if (tables.length >= v.tables) break;
-    if (!pointInRing(at[0], at[1], room) || tables.some((t) => dist(t.at, at) < 0.75)) continue;
-    tables.push({ at, local: localOf(frame, at) });
-  }
+  const seatX0 = x1 - width + (stage ? stageD + 0.8 : 0.6);
+  const seatZ1 = barZ - barD / 2 - 0.9;
+  const doorPoint = world(frame, x1 - 0.3, z0 + depth * 0.45);
+  const barFront = world(frame, barX, barZ - barD);
+  const tables = seat(frame, seatX0, x1 - 0.7, z0 + 0.8, seatZ1, doorPoint, barFront, v.tables);
+  fillTables(frame, room, tables, v.tables, seatX0, x1 - 0.7, z0 + 0.8, seatZ1, doorPoint, barFront);
   return {
     id: "90miles", name: v.name, frame, room, floor: room, doorEdge, nearDoor, column, columnDiameter: v.columnDiameter,
     bar: { at: world(frame, barX, barZ), yaw: yawOf(mul(frame.z, -1)), size: [barLen, v.barHeight, barD], local: [barX, barZ] },
@@ -274,13 +280,13 @@ function buildEnrique(host: Host): Venue {
   const doorFrom = (barAlong * 0.5 - DOOR / 2) / (barAlong + dining);
   const doorTo = doorFrom + DOOR / (barAlong + dining);
   const column = world(frame, xLo + barAlong * 0.48, z0 + depth * 0.46);
-  const tables = seat(frame, xLo + 0.7, xLo + barAlong - 0.7, z0 + 1.1, barZ - 1.1, world(frame, barX, z0 + 0.9), world(frame, barX, barZ - 1), Math.min(v.tables, 3))
-    .concat(seat(frame, xLo + barAlong + 0.6, xLo + barAlong + dining - 0.5, z0 + 0.8, z0 + depth - 0.8, world(frame, xLo + barAlong + dining / 2, z0 + depth / 2), world(frame, xLo + barAlong + dining / 2, z0 + 0.4), 2));
-  for (const at of [0.35, 0.7].map((t) => world(frame, xLo + barAlong + dining * t, z0 + depth * 0.45))) {
-    if (tables.length >= v.tables) break;
-    if (!pointInRing(at[0], at[1], room) || tables.some((t) => dist(t.at, at) < 0.75)) continue;
-    tables.push({ at, local: localOf(frame, at) });
-  }
+  const barDoor = world(frame, barX, z0 + 0.9);
+  const barFace = world(frame, barX, barZ - 1);
+  const tables = seat(frame, xLo + 0.7, xLo + barAlong - 0.7, z0 + 1.1, barZ - 1.1, barDoor, barFace, Math.min(v.tables, 3));
+  const dineDoor = world(frame, xLo + barAlong + dining / 2, z0 + depth / 2);
+  const dineFace = world(frame, xLo + barAlong + dining / 2, z0 + 0.4);
+  tables.push(...seat(frame, xLo + barAlong + 0.6, xLo + barAlong + dining - 0.5, z0 + 0.8, z0 + depth - 0.8, dineDoor, dineFace, 2));
+  fillTables(frame, room, tables, v.tables, xLo + 0.7, xLo + barAlong + dining - 0.5, z0 + 0.8, barZ - 1.1, barDoor, barFace);
   const stools = Array.from({ length: v.stools }, (_, i) => {
     const t = (i + 0.5) / v.stools;
     return { at: world(frame, barX - barLen / 2 + barLen * t, barZ - v.barDepth / 2 - 0.45) };
@@ -299,20 +305,44 @@ function buildEnrique(host: Host): Venue {
   };
 }
 
+const TABLE_SPAN = 0.9;
+
+function footprintsClear(a: Vec2, b: Vec2, span = TABLE_SPAN): boolean {
+  return Math.abs(a[0] - b[0]) >= span || Math.abs(a[1] - b[1]) >= span;
+}
+
 function seat(frame: Frame, x0: number, x1: number, z0: number, z1: number, door: Vec2, barFront: Vec2, count: number): { at: Vec2; local: Vec2 }[] {
   const out: { at: Vec2; local: Vec2 }[] = [];
-  if (x1 - x0 < 1 || z1 - z0 < 1) return out;
+  const spanX = x1 - x0, spanZ = z1 - z0;
+  if (spanX < 0.8 || spanZ < 0.8) return out;
+  const cols = Math.max(1, Math.floor(spanX / TABLE_SPAN));
+  const rows = Math.max(1, Math.floor(spanZ / TABLE_SPAN));
   for (let i = 0; i < count; i++) {
-    const col = i % 2, row = Math.floor(i / 2);
-    const x = x0 + (x1 - x0) * (col === 0 ? 0.28 : 0.72);
-    const z = z0 + (z1 - z0) * ((row + 0.5) / Math.max(1, Math.ceil(count / 2)));
-    const at = world(frame, x, z);
-    if (dist(at, door) < 1.3) continue;
-    const route = closestEdge([door, barFront], at);
-    if (route.d < spec.shell.routeClear / 2 + 0.35) continue;
-    out.push({ at, local: [x, z] });
+    const col = i % cols, row = Math.floor(i / cols);
+    if (row >= rows) break;
+    const local: Vec2 = [x0 + (col + 0.5) * (spanX / cols), z0 + (row + 0.5) * (spanZ / rows)];
+    if (!placeTable(frame, local, door, barFront, out)) continue;
+    out.push({ at: world(frame, local[0], local[1]), local });
   }
   return out;
+}
+
+function fillTables(frame: Frame, room: Vec2[], tables: { at: Vec2; local: Vec2 }[], limit: number, x0: number, x1: number, z0: number, z1: number, door: Vec2, barFront: Vec2): void {
+  for (let z = z0 + 0.45; z <= z1 - 0.45 && tables.length < limit; z += TABLE_SPAN) {
+    for (let x = x0 + 0.45; x <= x1 - 0.45 && tables.length < limit; x += TABLE_SPAN) {
+      const local: Vec2 = [x, z];
+      const at = world(frame, x, z);
+      if (!pointInRing(at[0], at[1], room) || !placeTable(frame, local, door, barFront, tables)) continue;
+      tables.push({ at, local });
+    }
+  }
+}
+
+function placeTable(frame: Frame, local: Vec2, door: Vec2, barFront: Vec2, existing: { local: Vec2 }[]): boolean {
+  const at = world(frame, local[0], local[1]);
+  if (dist(at, door) < 1.3) return false;
+  if (closestEdge([door, barFront], at).d < spec.shell.routeClear / 2 + 0.35) return false;
+  return existing.every((t) => footprintsClear(t.local, local));
 }
 
 /** Illustrative terrace band outside a door. Not a floor and not a surveyed depth. */
@@ -378,11 +408,12 @@ function anchorsOf(v: Venue): Anchor[] {
   if (v.stage) list.push(anchor(v, `${v.id}.stage`, "stage", v.stage.at, v.stage.yaw, v.stage.size, localOf(v.frame, v.stage.at), "Left of the room when facing the bar. Height 0.2 m is a placeholder."));
   if (v.piano) list.push(anchor(v, `${v.id}.piano`, "piano", v.piano.at, v.piano.yaw, [1.5, 1.05, 0.6], localOf(v.frame, v.piano.at), "White piano is recalled, not measured. Proxy occupies the stage anchor; the exact instrument is unknown.", "placeholder"));
   if (v.column) list.push(anchor(v, `${v.id}.column`, "column", v.column, 0, [v.columnDiameter, CEILING, v.columnDiameter], localOf(v.frame, v.column), "A column is recalled. This position is a placeholder off the main route."));
-  list.push(anchor(v, `${v.id}.glazing`, "glazing", lerp(v.doorEdge[0], v.doorEdge[1], 0.5), v.bar.yaw, [dist(v.doorEdge[0], v.doorEdge[1]) + 2, 2.2, 0.08], localOf(v.frame, lerp(v.doorEdge[0], v.doorEdge[1], 0.5)), "Opening in the existing shell wall. Bay rhythm is not taken from the concept board."));
-  list.push(anchor(v, `${v.id}.entrance`, "entrance", lerp(v.doorEdge[0], v.doorEdge[1], 0.5), v.bar.yaw, [DOOR, 2.2, WALL], localOf(v.frame, lerp(v.doorEdge[0], v.doorEdge[1], 0.5)), v.nearDoor ? "Terrace door. A second opening is on the near wall where the shell already ends." : "Connected entrance onto the existing terrace. The street door is not confirmed."));
+  const openingYaw = yawWidthAlong(sub(v.doorEdge[1], v.doorEdge[0]));
+  list.push(anchor(v, `${v.id}.glazing`, "glazing", lerp(v.doorEdge[0], v.doorEdge[1], 0.5), openingYaw, [dist(v.doorEdge[0], v.doorEdge[1]) + 2, 2.2, 0.08], localOf(v.frame, lerp(v.doorEdge[0], v.doorEdge[1], 0.5)), "Opening in the existing shell wall. Width follows the door edge. Bay rhythm is not taken from the concept board."));
+  list.push(anchor(v, `${v.id}.entrance`, "entrance", lerp(v.doorEdge[0], v.doorEdge[1], 0.5), openingYaw, [DOOR, 2.2, WALL], localOf(v.frame, lerp(v.doorEdge[0], v.doorEdge[1], 0.5)), v.nearDoor ? "Terrace door. A second opening is on the near wall where the shell already ends." : "Connected entrance onto the existing terrace. The street door is not confirmed. Width follows the door edge."));
   const band = v.balcony.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / v.balcony.length) as Vec2;
-  if (v.id === "90miles") list.push(anchor(v, "90miles.balcony", "balcony", band, v.bar.yaw, [v.fitted.depth, 1.05, spec.venues["90miles"].balconyDepthTarget], localOf(v.frame, band), "The balcony is the existing terrace roof outside this front. 2 m is the illustrative depth, not a survey."));
-  if (v.id === "enriques") list.push(anchor(v, "enriques.terrace", "terrace", band, v.bar.yaw, [v.fitted.width, 1.05, spec.venues.enriques.terraceDepthTarget], localOf(v.frame, band), "Raised terrace: the existing part4 roof overlooking the pool. Not a patio. 2.5 m is illustrative."));
+  if (v.id === "90miles") list.push(anchor(v, "90miles.balcony", "balcony", band, openingYaw, [v.fitted.depth, 1.05, spec.venues["90miles"].balconyDepthTarget], localOf(v.frame, band), "The balcony is the existing terrace roof outside this front. 2 m is the illustrative depth, not a survey."));
+  if (v.id === "enriques") list.push(anchor(v, "enriques.terrace", "terrace", band, openingYaw, [v.fitted.width, 1.05, spec.venues.enriques.terraceDepthTarget], localOf(v.frame, band), "Raised terrace: the existing part4 roof overlooking the pool. Not a patio. 2.5 m is illustrative."));
   if (v.id === "enriques") {
     const xs = v.room.map((p) => localOf(v.frame, p)[0]);
     const zs = v.room.map((p) => localOf(v.frame, p)[1]);

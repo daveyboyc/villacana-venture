@@ -39,6 +39,27 @@ const assert = require("assert");
       assert.ok(anchor.confidence === "inferred" || anchor.confidence === "placeholder", anchor.id);
       assert.ok(anchor.size.x > 0 && anchor.size.y > 0 && anchor.size.z > 0, anchor.id);
     }
+    for (const venue of layout.venues) {
+      const tables = layout.anchors.filter((a) => a.venue === venue.id && a.kind === "table");
+      for (let i = 0; i < tables.length; i++) {
+        for (let j = i + 1; j < tables.length; j++) {
+          assert.ok(!footprintsOverlap(tables[i], tables[j]), `${tables[i].id} overlaps ${tables[j].id}`);
+        }
+      }
+      const edge = [venue.doorEdge[1][0] - venue.doorEdge[0][0], venue.doorEdge[1][1] - venue.doorEdge[0][1]];
+      const el = Math.hypot(edge[0], edge[1]) || 1;
+      for (const kind of ["entrance", "glazing", "balcony", "terrace"]) {
+        const socket = layout.anchors.find((a) => a.venue === venue.id && a.kind === kind);
+        if (!socket) continue;
+        const width = localX(socket.yaw);
+        const align = Math.abs(width[0] * edge[0] + width[1] * edge[1]) / el;
+        assert.ok(align > 0.98, `${socket.id} width axis is ${align.toFixed(3)} off the door edge`);
+      }
+      const bar = layout.anchors.find((a) => a.id === `${venue.id}.bar`);
+      const barWidth = localX(bar.yaw);
+      const doorAlign = Math.abs(barWidth[0] * edge[0] + barWidth[1] * edge[1]) / el;
+      if (venue.id === "90miles") assert.ok(doorAlign < 0.2, "90 Miles bar should stay across the room, not along the glass");
+    }
 
     const host = JSON.parse(fs.readFileSync("public/map/skeleton.json", "utf8")).buildings.find((b) => b.id === layout.mass.id);
     for (const venue of layout.venues) {
@@ -135,6 +156,19 @@ const assert = require("assert");
 
 function dist(a, b) {
   return Math.hypot(a[0] - b[0], a[1] - b[1]);
+}
+function localX(yaw) {
+  return [-Math.cos(yaw), -Math.sin(yaw)];
+}
+function localZ(yaw) {
+  return [Math.sin(yaw), -Math.cos(yaw)];
+}
+function footprintsOverlap(a, b) {
+  const dx = b.world.x - a.world.x, dz = b.world.z - a.world.z;
+  const x = localX(a.yaw), z = localZ(a.yaw);
+  const lx = Math.abs(dx * x[0] + dz * x[1]);
+  const lz = Math.abs(dx * z[0] + dz * z[1]);
+  return lx < (a.size.x + b.size.x) / 2 - 0.001 && lz < (a.size.z + b.size.z) / 2 - 0.001;
 }
 function ringArea(ring) {
   let a = 0;

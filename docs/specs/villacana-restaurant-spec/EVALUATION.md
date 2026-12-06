@@ -15,7 +15,7 @@ Gate: layout review. Results below are what was run for this branch. They are no
 | --- | --- |
 | `npx tsc --noEmit` | Pass, including the final note edit. |
 | `npm run build` | Pass. Prebuild reported 687 references, 0 problems, then `tsc` and the Vite build. |
-| `node scripts/test_restaurant_interiors.cjs` | Pass. Unique anchors, rooms outside the carved solid, door ≥ 1.2 m, route from the door to the bar, floors overlap the terrace by under 0.05 m², terrace offset and the Enrique steps. |
+| `node scripts/test_restaurant_interiors.cjs` | Pass. Unique anchors, rooms outside the carved solid, door ≥ 1.2 m, route from the door to the bar, floors overlap the terrace by under 0.05 m², terrace offset and the Enrique steps. Table footprints do not overlap. Opening width follows the door edge; the 90 Miles bar stays across the room. |
 | `python3 scripts/check_restaurant_contract.py` | Pass. 36 anchors, no confirmed confidence. |
 | `python3 scripts/test_restaurant_assets.py` | Pass on the working tree. 11 props fit the sockets they claim. Those files ship on the assets branch, not in the greybox scene. |
 | `python3 scripts/test_model_loop.py` | Pass (13). |
