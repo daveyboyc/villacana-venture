@@ -12,9 +12,9 @@ def check(ok, message):
     if not ok:
         errors.append(message)
 
-check(contract.get("version") == "0.1.0", "contract version")
+check(contract.get("version") == "0.2.0", "contract version")
 check(contract.get("units") == "metres", "units")
-check(contract.get("status") == "layout-review", "status stays at the layout review gate")
+check(contract.get("status") == "owner-extents", "status records the owner extent mark")
 check(contract["hosts"]["mass"] == "6364501UF1366S_part5", "host is the existing shell")
 check(contract["hosts"]["terrace"] == "6364501UF1366S_part4", "terrace is the existing roof")
 ids = [a["id"] for a in contract["anchors"]]

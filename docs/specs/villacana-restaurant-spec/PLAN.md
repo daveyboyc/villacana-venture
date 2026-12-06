@@ -1,6 +1,6 @@
 # Implementation plan — restaurant interiors
 
-Status: layout review. Neither workstream is approved for merge.
+Status: owner marked the room extents on 2026-12-06. Exact interior metres stay inferred.
 
 Two workstreams stay independent. A is the greybox on this branch. B is shared props on `feature/villacana-restaurant-assets`, built against `data/restaurant_anchor_contract.json` and not fitted into the scene.
 
@@ -18,14 +18,14 @@ The concept-board map inset is not a source. No second shell is added. Registry 
 
 ## How the greybox is fitted
 
-Illustrative sizes from the boards are targets. The module shrinks them until the rectangle stays inside the registry ring.
+The owner marked both rooms to fill the restaurant block. `extent` in `data/restaurant_interiors.json` is the fit: pool-front edges, the shared-wall fraction, and the inland depth cap. Bar lengths stay the configured targets.
 
-| Venue | Target from the board | Fitted greybox | Why it changed |
+| Venue | Earlier greybox | After the marked extents | How the metres were read |
 | --- | --- | --- | --- |
-| 90 Miles | 12 m wide × 8 m deep | 10.00 m on the bar wall × 5.00 m along the glass, bar 8.00 m | Edge 19 is 7.70 m. Only about 5 m of that front is deep enough for a 10 m bar wall. |
-| Enrique’s | 12 × 8 m bar room plus 5 × 8 m dining | 8.00 m bar room, 3.25 m dining, 7.20 m deep, bar 6.50 m | The front kinks, and the west tip is shallow. The room keeps the deeper east part. |
+| 90 Miles | 10.00 m × 5.00 m, bar 8.00 m | 24.82 m along the pool front × 12.61 m in its frame, 242 m², bar 8.00 m, stage 3.00 × 2.50 m | Half of the pool front up to the shared wall. Inland cap 12 m. |
+| Enrique’s | 8.00 m bar room, 3.25 m dining, 7.20 m deep | 25.06 m along the pool front × 15.75 m in its frame, 232 m², dining 4.50 m, bar 6.50 m | The other half of the same front. The frame depth is longer than the 12 m cap because the front kinks. |
 
-Local axes, both venues: +Z faces the bar, +X is to the right of someone facing the bar, Y is up. 90 Miles’ right-hand wall is the pool front. Enrique’s glazed front faces the pool. Dining is to the right when facing the bar. That side is a blockout.
+Local axes, both venues: +Z faces the bar, +X is to the right of someone facing the bar, Y is up. Both terrace doors are on the pool front. The bar is on the inland wall. Dining stays to the right when facing Enrique’s bar. That side is still a blockout.
 
 ## Playable geometry
 

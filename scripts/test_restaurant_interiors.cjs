@@ -22,7 +22,7 @@ const assert = require("assert");
 
     assert.equal(layout.mass.id, "6364501UF1366S_part5");
     assert.equal(layout.wing.id, "6364501UF1366S_part6");
-    assert.equal(contract.version, "0.1.0");
+    assert.equal(contract.version, "0.2.0");
     assert.equal(contract.hosts.mass, layout.mass.id);
     assert.ok(!JSON.stringify(contract).includes('"confirmed"'), "fitted sizes must not be marked confirmed");
 
@@ -56,10 +56,17 @@ const assert = require("assert");
         assert.ok(align > 0.98, `${socket.id} width axis is ${align.toFixed(3)} off the door edge`);
       }
       const bar = layout.anchors.find((a) => a.id === `${venue.id}.bar`);
-      const barWidth = localX(bar.yaw);
-      const doorAlign = Math.abs(barWidth[0] * edge[0] + barWidth[1] * edge[1]) / el;
-      if (venue.id === "90miles") assert.ok(doorAlign < 0.2, "90 Miles bar should stay across the room, not along the glass");
+      const doorMid = centroid(venue.doorEdge);
+      const towardDoor = [doorMid[0] - bar.world.x, doorMid[1] - bar.world.z];
+      const facing = [Math.sin(bar.yaw), -Math.cos(bar.yaw)];
+      const face = (facing[0] * towardDoor[0] + facing[1] * towardDoor[1]) / (Math.hypot(towardDoor[0], towardDoor[1]) || 1);
+      assert.ok(face > 0.5, `${venue.id} bar should face its terrace door (${face.toFixed(2)})`);
+      assert.ok(venue.fitted.width > 15 && venue.fitted.depth > 6, `${venue.id} should fill its end of the block (${venue.fitted.width.toFixed(1)}×${venue.fitted.depth.toFixed(1)})`);
     }
+    const rooms = layout.venues.map((v) => [v.room]);
+    const shared = clipping.intersection(rooms[0], rooms[1]);
+    const sharedArea = shared.reduce((sum, poly) => sum + Math.abs(ringArea(poly[0])), 0);
+    assert.ok(sharedArea < 0.05, `the two rooms overlap by ${sharedArea.toFixed(3)} m²`);
 
     const host = JSON.parse(fs.readFileSync("public/map/skeleton.json", "utf8")).buildings.find((b) => b.id === layout.mass.id);
     for (const venue of layout.venues) {

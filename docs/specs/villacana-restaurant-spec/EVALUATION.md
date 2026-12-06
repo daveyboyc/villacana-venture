@@ -4,9 +4,10 @@ Gate: layout review. Results below are what was run for this branch. They are no
 
 ## Fitted result
 
-- 90 Miles: 10.00 m (bar wall) × 5.00 m (along the glass), bar 8.00 m. Illustrative target was 12 × 8 m.
-- Enrique’s: bar room 8.00 m, dining 3.25 m, depth 7.20 m, bar 6.50 m. Illustrative target was 17 m of frontage and 8 m of depth.
-- 90 Miles stage: 2.50 m deep by 1.95 m along the glass. It stops before the counter. The recalled 3 m by 2.5 m platform does not fit. The piano socket is 0.2 m up in both world and local height, on that platform.
+- 90 Miles: 24.82 m along the pool front × 12.61 m in its frame, 242 m², bar 8.00 m. The earlier greybox was 10.00 × 5.00 m.
+- Enrique’s: 25.06 m along the pool front × 15.75 m in its frame, 232 m², dining zone 4.50 m, bar 6.50 m. The earlier greybox was 11.25 × 7.20 m.
+- Inland depth is capped at 12 m from the pool front. The two frame depths differ because the front kinks. Exact metres are inferred.
+- 90 Miles stage: the recalled 3.00 m by 2.50 m platform now fits, 0.20 m high. The piano socket is 0.2 m up in both world and local height.
 - 90 Miles is entered from the terrace door only.
 - Hosts: part5 mass, part6 wing, part4 terrace roof.
 
@@ -16,8 +17,8 @@ Gate: layout review. Results below are what was run for this branch. They are no
 | --- | --- |
 | `npx tsc --noEmit` | Pass, including the final note edit. |
 | `npm run build` | Pass. Prebuild reported 687 references, 0 problems, then `tsc` and the Vite build. |
-| `node scripts/test_restaurant_interiors.cjs` | Pass. Unique anchors, rooms outside the carved solid, door ≥ 1.2 m, the glazed-wing door itself is open, route from the door to the bar, floors overlap the terrace by under 0.05 m², terrace offset and the Enrique steps. Table footprints do not overlap. Opening width follows the door edge; the 90 Miles bar stays across the room. The stage footprint does not meet the bar. The piano socket is at the stage height in both frames. The partition sits on the fitted dining edge. Walk height at each room centre matches the host floor datum, and the stage adds 0.2 m. The middle-pool view does not cut a restaurant floor hole: the host is outside the 85 m cutoff while one Enrique corner still clips that sheet. |
-| `python3 scripts/check_restaurant_contract.py` | Pass. 36 anchors, no confirmed confidence. |
+| `node scripts/test_restaurant_interiors.cjs` | Pass after the extent change. Unique anchors, rooms inside the shell and outside the carved solid, door ≥ 1.2 m, the glazed-wing door itself is open, route from the door to the bar, floors overlap the terrace by under 0.05 m² and do not overlap each other. The bar faces the terrace door. The stage footprint does not meet the bar. The piano socket is at the stage height. The partition sits on the dining edge. Walk height matches the host floor datum, and the stage adds 0.2 m. The middle-pool floor hole stays gated. |
+| `python3 scripts/check_restaurant_contract.py` | Pass. 36 anchors, version 0.2.0, confidence stays inferred. |
 | `python3 scripts/test_restaurant_assets.py` | Pass on the working tree. 11 props fit the sockets they claim. Those files ship on the assets branch, not in the greybox scene. |
 | `python3 scripts/test_model_loop.py` | Pass (13). |
 | `python3 scripts/test_reference_index.py` | Pass (17). |
@@ -31,6 +32,16 @@ Gate: layout review. Results below are what was run for this branch. They are no
 | `node scripts/test_layout_browser.cjs` | Fail at the South Dalí approach: rise 0.16 m, survey band 0.05–0.12 m. The test's ground function does not call the restaurant walk offset, and that approach is not on this shell. The same suite already fails on `main` at this approach. |
 
 `public/patio-walls.json` is rewritten by `build_patio_walls.py` with area tags that are empty in the committed file. That happens from a clean tree too, so it is not part of this change and was restored.
+
+## Extent screenshots (2026-12-06)
+
+Same Inspect camera for before and after: `inspect=-24,68,48,68,90`, `pool=main`, `details=0`, `restaurantPlan=1`. Phone is 390×844 with the phone header. Desktop is 1400×900.
+
+- `docs/reviews/restaurant-interiors/extents-before-phone.png`
+- `docs/reviews/restaurant-interiors/extents-before-desktop.png`
+- `docs/reviews/restaurant-interiors/extents-after-phone.png`
+- `docs/reviews/restaurant-interiors/extents-after-desktop.png`
+- `docs/reviews/restaurant-interiors/owner-marked-extents.png` (the marked screenshot)
 
 ## Screenshots
 

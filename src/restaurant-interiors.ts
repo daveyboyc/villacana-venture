@@ -9,10 +9,10 @@ import type { Vec2 } from "./types";
 
 /**
  * Greybox for Bistro Enrique's and 90 Miles, cut into the existing main-pool
- * restaurant shell (registry 6364501UF1366S). The concept boards are not plans:
- * every fitted length is whatever the registry footprint can hold, and is marked
- * inferred. One metre is one world unit. Local +Z faces the bar; local +X is to
- * the right of someone facing the bar.
+ * restaurant shell (registry 6364501UF1366S). The owner marked both rooms to
+ * fill the pool-front block and meet on one shared wall. Exact metres are still
+ * inferred from that ring. One metre is one world unit. Local +Z faces the bar;
+ * local +X is to the right of someone facing the bar.
  */
 
 type Host = { id: string; ring: Vec2[]; holes?: Vec2[][] };
@@ -146,13 +146,6 @@ function insideHost(p: Vec2, host: Host): boolean {
   return pointInRing(p[0], p[1], host.ring) && !(host.holes ?? []).some((h) => pointInRing(p[0], p[1], h));
 }
 
-function fits(host: Host, frame: Frame, x0: number, x1: number, z0: number, z1: number): boolean {
-  for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) {
-    if (!insideHost(world(frame, x0 + (x1 - x0) * i / 4, z0 + (z1 - z0) * j / 4), host)) return false;
-  }
-  return x1 - x0 > 2 && z1 - z0 > 2;
-}
-
 function inwardNormal(ring: Vec2[], i: number): Vec2 {
   const a = ring[i], b = ring[(i + 1) % ring.length];
   const edge = unit(sub(b, a));
@@ -173,138 +166,242 @@ function expectEdge(host: Host, index: number, sample: Vec2, what: string): void
   if (hit.d > 0.4) throw new Error(`${what} is no longer registry edge ${index} (off by ${hit.d.toFixed(2)} m). The shell moved; do not keep the old room.`);
 }
 
-function buildNinety(host: Host): Venue {
-  const edge = spec.venues["90miles"].frontEdge;
-  expectEdge(host, edge, [-10.53, 66.1], "90 Miles front");
-  const a = host.ring[edge], b = host.ring[(edge + 1) % host.ring.length];
-  let forward = unit(sub(b, a));
-  let right: Vec2 = [-forward[1], forward[0]];
-  const mid = lerp(a, b, 0.5);
-  if (pointInRing(mid[0] + right[0] * 0.45, mid[1] + right[1] * 0.45, host.ring)) {
-    forward = mul(forward, -1);
-    right = [-forward[1], forward[0]];
+function ringArea(ring: Vec2[]): number {
+  let a = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const p = ring[i], q = ring[(i + 1) % ring.length];
+    a += p[0] * q[1] - q[0] * p[1];
   }
-  const origin = dist(add(a, forward, 0.2), b) < dist(add(b, forward, 0.2), a) ? a : b;
-  const frame: Frame = { origin, x: right, z: forward };
-  const span = Math.abs(localOf(frame, a)[1] - localOf(frame, b)[1]);
-  const z0 = WALL;
-  // The frontage is deep for only part of its length. Keep the bar wall (local x) and shorten along the glass until that width fits.
-  let width = spec.venues["90miles"].clearWidthTarget;
-  let depth = Math.min(span - WALL * 2, 8);
-  const x1 = -WALL;
-  while (depth > 4 && !fits(host, frame, x1 - width, x1, z0, z0 + depth)) depth -= 0.25;
-  while (width > 4 && !fits(host, frame, x1 - width, x1, z0, z0 + depth)) width -= 0.25;
-  if (!fits(host, frame, x1 - width, x1, z0, z0 + depth)) throw new Error("90 Miles room does not fit the shell");
-  const room = rect(frame, x1 - width, x1, z0, z0 + depth);
-  const v = spec.venues["90miles"];
-  const barLen = Math.min(v.barLengthTarget, width - 1.2);
-  const aisle = v.serviceAisle, back = v.backbarDepth, barD = v.barDepth;
-  const barZ = z0 + depth - WALL - back - aisle - barD / 2;
-  const barX = x1 - width / 2;
-  const notes = [
-    `Illustrative room was 12 m wide by 8 m deep. Registry edge ${edge} is ${span.toFixed(2)} m, and the shell stays deep for only part of that front, so the greybox is ${width.toFixed(2)} m on the bar wall by ${depth.toFixed(2)} m along the glass.`,
-    "Right-hand wall is the pool front, opening onto the existing terrace. That matches the recalled arrangement (bar ahead, balcony to the right) only as a blockout.",
-  ];
-  // The counter occupies the far end. Stop the stage short of its near face so the two footprints do not meet.
-  const stageZ0 = z0 + 0.5;
-  const stageW = Math.min(v.stage[0], depth - 1.6, barZ - barD / 2 - 0.35 - stageZ0);
-  const stageD = Math.min(v.stage[1], (width - 1.2) * 0.34);
-  const stage = stageW >= 1.6 && stageD >= 1.6 ? {
-    at: world(frame, x1 - width + WALL + stageD / 2, stageZ0 + stageW / 2),
-    yaw: yawOf(frame.z),
-    size: [stageD, v.stage[2], stageW] as [number, number, number],
-    ring: rect(frame, x1 - width + WALL, x1 - width + WALL + stageD, stageZ0, stageZ0 + stageW),
-  } : null;
-  if (!stage) notes.push("The 3 × 2.5 m stage does not fit this shell; no stage platform was forced in.");
-  else if (stageW < v.stage[0] - 0.05 || stageD < v.stage[1] - 0.05) notes.push(`Stage is ${stageD.toFixed(2)} m deep by ${stageW.toFixed(2)} m along the glass, and stops before the counter. The recalled 3 m by 2.5 m platform does not fit this frontage.`);
-  const column = world(frame, x1 - width + WALL + stageD + 0.7, z0 + depth * 0.55);
-  const doorEdge = doorOn(room, 1, 0.35, 0.35 + DOOR / depth);
-  const nearOutside = world(frame, x1 - width / 2, z0 - 0.5);
-  const nearDoor = !pointInRing(nearOutside[0], nearOutside[1], host.ring) ? doorOn(room, 0, 0.25, 0.25 + DOOR / width) : null;
-  notes.push(nearDoor
-    ? "A second opening is cut on the near wall only because that wall is already the outside of the shell. It is not a confirmed door."
-    : "The near wall is still inside the building, so the provisional street entrance is not opened. Entry for review is the terrace door.");
-  const seatX0 = x1 - width + (stage ? stageD + 0.8 : 0.6);
-  const seatZ1 = barZ - barD / 2 - 0.9;
-  const doorPoint = world(frame, x1 - 0.3, z0 + depth * 0.45);
-  const barFront = world(frame, barX, barZ - barD);
-  const tables = seat(frame, seatX0, x1 - 0.7, z0 + 0.8, seatZ1, doorPoint, barFront, v.tables);
-  fillTables(frame, room, tables, v.tables, seatX0, x1 - 0.7, z0 + 0.8, seatZ1, doorPoint, barFront);
-  return {
-    id: "90miles", name: v.name, frame, room, floor: room, doorEdge, nearDoor, column, columnDiameter: v.columnDiameter,
-    bar: { at: world(frame, barX, barZ), yaw: yawOf(mul(frame.z, -1)), size: [barLen, v.barHeight, barD], local: [barX, barZ] },
-    backbar: { at: world(frame, barX, z0 + depth - WALL - back / 2), yaw: yawOf(mul(frame.z, -1)), size: [barLen, 1.6, back], local: [barX, z0 + depth - WALL - back / 2] },
-    stage, tables, stools: [], pendants: [],
-    piano: stage ? { at: stage.at, yaw: stage.yaw } : null,
-    balcony: bandOutside(room, doorEdge, v.balconyDepthTarget),
-    notes, fitted: { width, depth, bar: barLen },
-  };
+  return a / 2;
 }
 
-function buildEnrique(host: Host): Venue {
-  const [e0, e1] = spec.venues.enriques.frontEdges;
-  expectEdge(host, e0, [-34.9, 78.36], "Enrique front");
-  const inward = unit(add(inwardNormal(host.ring, e0), inwardNormal(host.ring, e1)));
-  const origin = host.ring[e0];
-  const frame: Frame = { origin, x: [-inward[1], inward[0]], z: inward };
-  const front = [host.ring[e0], host.ring[e1], host.ring[(e1 + 1) % host.ring.length]];
-  const xs = front.map((p) => localOf(frame, p)[0]);
-  const zs = front.map((p) => localOf(frame, p)[1]);
-  const xHi = Math.max(...xs) - WALL;
-  const v = spec.venues.enriques;
-  // The glazed front kinks, and the west end of it is shallow. The room starts behind that kink and keeps to the deeper east end.
-  let dining = v.diningAlongTarget;
-  let barAlong = v.barRoomAlongTarget;
-  let depth = v.clearDepthTarget;
-  const z0 = Math.max(...zs) + WALL;
-  const place = () => xHi - (barAlong + dining);
-  const fit = () => place() > Math.min(...xs) + WALL && fits(host, frame, place(), xHi, z0, z0 + depth);
-  while ((dining > 2.5 || barAlong > 6.5) && !fit()) {
-    if (dining > 2.5) dining -= 0.25;
-    else barAlong -= 0.25;
+function largestRing(multi: Vec2[][][]): Vec2[] {
+  let best: Vec2[] = [];
+  let bestA = 0;
+  for (const poly of multi) {
+    const ring = dedupe(poly[0] as Vec2[]);
+    const area = Math.abs(ringArea(ring));
+    if (area > bestA) { best = ring; bestA = area; }
   }
-  while (depth > 5 && !fit()) depth -= 0.25;
-  while ((dining > 2 || barAlong > 4) && !fit()) {
-    if (dining > 2) dining -= 0.25;
-    else barAlong -= 0.25;
-  }
-  if (!fit()) throw new Error("Enrique's room does not fit the shell");
-  const xLo = place();
-  const room = rect(frame, xLo, xHi, z0, z0 + depth);
-  const barLen = Math.min(v.barLengthTarget, barAlong - 1.1);
-  const barX = xLo + barAlong / 2;
-  const barZ = z0 + depth - WALL - v.backbarDepth - v.serviceAisle - v.barDepth / 2;
-  const notes = [
-    `Illustrative plan was a 12 × 8 m bar room plus a 5 × 8 m dining room. The deeper part of this front holds a ${barAlong.toFixed(2)} m bar room and a ${dining.toFixed(2)} m dining room, ${depth.toFixed(2)} m deep. The shallower west tip is left as the existing shell.`,
-    "Dining sits to the right when facing the bar. That side is a blockout; the photos do not fix it.",
-    "The glazed front faces the pool terrace. Part6, the existing glazed wing, is opened only at the door so the wing is not a second shell.",
-    "Bar length, stool count and pendant count are from the concept board, then shortened to the shell. They are not a measured fit-out.",
-  ];
-  const doorFrom = (barAlong * 0.5 - DOOR / 2) / (barAlong + dining);
-  const doorTo = doorFrom + DOOR / (barAlong + dining);
-  const column = world(frame, xLo + barAlong * 0.48, z0 + depth * 0.46);
-  const barDoor = world(frame, barX, z0 + 0.9);
-  const barFace = world(frame, barX, barZ - 1);
-  const tables = seat(frame, xLo + 0.7, xLo + barAlong - 0.7, z0 + 1.1, barZ - 1.1, barDoor, barFace, Math.min(v.tables, 3));
-  const dineDoor = world(frame, xLo + barAlong + dining / 2, z0 + depth / 2);
-  const dineFace = world(frame, xLo + barAlong + dining / 2, z0 + 0.4);
-  tables.push(...seat(frame, xLo + barAlong + 0.6, xLo + barAlong + dining - 0.5, z0 + 0.8, z0 + depth - 0.8, dineDoor, dineFace, 2));
-  fillTables(frame, room, tables, v.tables, xLo + 0.7, xLo + barAlong + dining - 0.5, z0 + 0.8, barZ - 1.1, barDoor, barFace);
-  const stools = Array.from({ length: v.stools }, (_, i) => {
-    const t = (i + 0.5) / v.stools;
-    return { at: world(frame, barX - barLen / 2 + barLen * t, barZ - v.barDepth / 2 - 0.45) };
-  }).filter((s) => Math.abs(localOf(frame, s.at)[0] - barX) < barLen / 2);
-  const pendants = Array.from({ length: v.pendants }, (_, i) => ({
-    at: world(frame, barX - barLen / 2 + barLen * (i + 0.5) / v.pendants, barZ),
+  if (best.length < 3) throw new Error("restaurant extent cut produced an empty room");
+  return best;
+}
+
+/** Move vertices that sit on the shell boundary strictly inside it. pointInRing misses the boundary. */
+function pullInside(ring: Vec2[], host: Host): Vec2[] {
+  const c = ring.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / ring.length) as Vec2;
+  return dedupe(ring.map((p) => {
+    if (insideHost(p, host)) return p;
+    for (let t = 0.01; t <= 0.6; t += 0.01) {
+      const q = lerp(p, c, t);
+      if (insideHost(q, host)) return lerp(q, c, 0.01);
+    }
+    return c;
   }));
+}
+
+function inwardReach(host: Host, origin: Vec2, dir: Vec2, cap: number): number {
+  let got = 0;
+  for (let d = 0.4; d <= cap + 0.01; d += 0.2) {
+    if (!insideHost(add(origin, dir, d), host)) break;
+    got = d;
+  }
+  return got;
+}
+
+/**
+ * Both public rooms fill the pool front of the shell and meet on a shared wall.
+ * 90 Miles keeps the end at edge 19. Enrique's keeps the end at edge 27.
+ */
+function buildFrontage(host: Host, wing: Host | null): [Venue, Venue] {
+  const extent = spec.extent;
+  const edges = extent.frontEdges;
+  for (let k = 0; k < edges.length - 1; k++) {
+    if (edges[k + 1] !== edges[k] + 1) throw new Error("restaurant front edges must be one continuous run");
+  }
+  expectEdge(host, spec.venues["90miles"].frontEdge, [-10.53, 66.1], "90 Miles front");
+  expectEdge(host, spec.venues.enriques.frontEdges[0], [-34.9, 78.36], "Enrique front");
+  const chain: Vec2[] = edges.map((i) => host.ring[i]);
+  chain.push(host.ring[(edges[edges.length - 1] + 1) % host.ring.length]);
+  const cum = [0];
+  for (let i = 1; i < chain.length; i++) cum.push(cum[i - 1] + dist(chain[i - 1], chain[i]));
+  const total = cum[cum.length - 1];
+  const slabs: Vec2[][] = [];
+  for (let i = 0; i < edges.length; i++) {
+    const a = chain[i], b = chain[i + 1];
+    const n = inwardNormal(host.ring, edges[i]);
+    const along = unit(sub(b, a));
+    const far = Math.min(extent.depthCap, Math.max(inwardReach(host, lerp(a, b, 0.5), n, extent.depthCap), inwardReach(host, a, n, extent.depthCap), inwardReach(host, b, n, extent.depthCap)));
+    if (far < WALL + 1.2) continue;
+    const a0 = add(a, along, -1.5), b0 = add(b, along, 1.5);
+    slabs.push([add(a0, n, WALL), add(b0, n, WALL), add(b0, n, far), add(a0, n, far)]);
+  }
+  if (!slabs.length) throw new Error("restaurant frontage has no usable depth");
+  let acc = [[slabs[0]]] as Vec2[][][];
+  for (const slab of slabs.slice(1)) acc = clipping.union(acc, [[slab]]) as Vec2[][][];
+  const band = clipping.intersection(acc, [[host.ring]]) as Vec2[][][];
+  const splitAt = Math.max(0.05, Math.min(0.95, extent.splitAlong)) * total;
+  let seg = 0;
+  while (seg < cum.length - 2 && cum[seg + 1] < splitAt) seg++;
+  const span = cum[seg + 1] - cum[seg] || 1;
+  const split = lerp(chain[seg], chain[seg + 1], (splitAt - cum[seg]) / span);
+  const tangent = unit(sub(chain[seg + 1], chain[seg]));
+  const half = (sign: number): Vec2[] => {
+    const ortho: Vec2 = [-tangent[1], tangent[0]];
+    const shift = add(split, tangent, sign * (WALL / 2));
+    const back = mul(tangent, sign);
+    const big = 200;
+    return [add(shift, ortho, -big), add(add(shift, ortho, big), back, 0), add(add(shift, ortho, big), back, big), add(add(shift, ortho, -big), back, big)];
+  };
+  // sign -1 keeps the 90 Miles end (against the front tangent). +1 keeps Enrique's end.
+  const milesRing = pullInside(largestRing(clipping.intersection(band, [[half(-1)]]) as Vec2[][][]), host);
+  const enriqueRing = pullInside(largestRing(clipping.intersection(band, [[half(1)]]) as Vec2[][][]), host);
+  return [
+    furnish("90miles", milesRing, chain),
+    furnish("enriques", enriqueRing, chain, wing),
+  ];
+}
+
+function frameOf(room: Vec2[], chain: Vec2[]): Frame {
+  const c = room.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / room.length) as Vec2;
+  const hit = closestEdge(chain, c);
+  let z = unit(sub(c, hit.point));
+  if (len(sub(c, hit.point)) < 0.3) z = [0, 1];
+  return { origin: hit.point, x: [-z[1], z[0]], z };
+}
+
+function xSpanAt(frame: Frame, room: Vec2[], z: number, x0: number, x1: number): [number, number] | null {
+  let lo = Infinity, hi = -Infinity;
+  for (let x = x0; x <= x1; x += 0.25) {
+    const p = world(frame, x, z);
+    if (!pointInRing(p[0], p[1], room)) continue;
+    lo = Math.min(lo, x);
+    hi = Math.max(hi, x);
+  }
+  return hi - lo > 1.2 ? [lo, hi] : null;
+}
+
+function frontEdgesOf(room: Vec2[], chain: Vec2[]): number[] {
+  const out: number[] = [];
+  for (let i = 0; i < room.length; i++) {
+    const a = room[i], b = room[(i + 1) % room.length];
+    if (dist(a, b) < 1.5) continue;
+    if (closestEdge(chain, lerp(a, b, 0.5)).d > 1.4) continue;
+    out.push(i);
+  }
+  return out;
+}
+
+function furnish(id: "90miles" | "enriques", room: Vec2[], chain: Vec2[], wing: Host | null = null): Venue {
+  const frame = frameOf(room, chain);
+  const locals = room.map((p) => localOf(frame, p));
+  const xMin = Math.min(...locals.map((p) => p[0]));
+  const xMax = Math.max(...locals.map((p) => p[0]));
+  const zMin = Math.min(...locals.map((p) => p[1]));
+  const zMax = Math.max(...locals.map((p) => p[1]));
+  const width = xMax - xMin;
+  const depth = zMax - zMin;
+  const miles = id === "90miles";
+  const v = miles ? spec.venues["90miles"] : spec.venues.enriques;
+  const dining = miles ? 0 : Math.min(spec.venues.enriques.diningAlongTarget, Math.max(2.5, width - 7));
+  const barRoomX1 = xMax - dining;
+  const back = v.backbarDepth, aisle = v.serviceAisle, barD = v.barDepth;
+  let barZ = zMax - WALL - back - aisle - barD / 2;
+  let span = xSpanAt(frame, room, barZ, xMin + 0.4, barRoomX1 - 0.4);
+  while (!span && barZ > zMin + 2) {
+    barZ -= 0.25;
+    span = xSpanAt(frame, room, barZ, xMin + 0.4, barRoomX1 - 0.4);
+  }
+  if (!span) throw new Error(`${id} has no inland wall for the bar`);
+  const barLen = Math.min(v.barLengthTarget, span[1] - span[0] - 0.4);
+  const barX = (span[0] + span[1]) / 2;
+  const fronts = frontEdgesOf(room, chain);
+  if (!fronts.length) throw new Error(`${id} lost its pool front`);
+  const wingAt = wing ? wing.ring.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / wing.ring.length) as Vec2 : null;
+  let doorI = fronts[0];
+  let doorScore = Infinity;
+  for (const i of fronts) {
+    const mid = lerp(room[i], room[(i + 1) % room.length], 0.5);
+    const lx = localOf(frame, mid)[0];
+    const prefer = wingAt ? dist(mid, wingAt) : Math.abs(lx - barX);
+    if (prefer < doorScore) { doorScore = prefer; doorI = i; }
+  }
+  const edgeLen = dist(room[doorI], room[(doorI + 1) % room.length]);
+  const doorFrac = Math.min(0.45, (DOOR / edgeLen) / 2);
+  // Keep the opening on the bar-room side of a kinked front when the chosen edge is long enough to slide.
+  let doorT = 0.5;
+  if (edgeLen > DOOR + 1) {
+    const want = world(frame, barX, Math.max(zMin, 0.4));
+    let bestT = 0.5, bestD = Infinity;
+    for (let t = doorFrac + 0.02; t <= 1 - doorFrac - 0.02; t += 0.05) {
+      const d = dist(lerp(room[doorI], room[(doorI + 1) % room.length], t), want);
+      if (d < bestD) { bestD = d; bestT = t; }
+    }
+    doorT = bestT;
+  }
+  const doorEdge = doorOn(room, doorI, doorT - doorFrac, doorT + doorFrac);
+  const notes = [
+    miles
+      ? `The owner marked 90 Miles to fill its end of the restaurant block up to the shared wall. The greybox is ${width.toFixed(2)} m along the pool front by ${depth.toFixed(2)} m inland. Exact metres are still inferred from the registry ring.`
+      : `The owner marked Enrique's to fill its end of the restaurant block up to the same shared wall. The greybox is ${width.toFixed(2)} m along the pool front by ${depth.toFixed(2)} m inland, with ${dining.toFixed(2)} m of that kept as the dining zone. Exact metres are still inferred from the registry ring.`,
+    "The bar stays on the inland wall and faces the terrace door. Bar length is still the configured target.",
+    `The shared wall is ${spec.extent.splitAlong} of the way along the pool front, and the rooms stop ${spec.extent.depthCap} m inland so the deep back wing of the shell stays outside the public rooms.`,
+  ];
+  let stage: Venue["stage"] = null;
+  if (miles) {
+    const specStage = spec.venues["90miles"].stage;
+    const fitsStage = (x0: number, z0: number, stageD: number, stageW: number) => {
+      const ring = rect(frame, x0, x0 + stageD, z0, z0 + stageW);
+      const clearOfBar = ring.every((p) => localOf(frame, p)[1] < barZ - barD / 2 - 0.35);
+      return clearOfBar && ring.every((p) => pointInRing(p[0], p[1], room)) ? ring : null;
+    };
+    let placed: { ring: Vec2[]; stageD: number; stageW: number; x0: number; z0: number } | null = null;
+    for (let stageD = specStage[1]; !placed && stageD >= 1.6; stageD -= 0.25) {
+      for (let stageW = specStage[0]; !placed && stageW >= 1.6; stageW -= 0.25) {
+        for (let x0 = xMin + 0.3; !placed && x0 < barX - stageD; x0 += 0.5) {
+          for (let z0 = zMin + 0.2; z0 < barZ - barD - stageW; z0 += 0.5) {
+            const ring = fitsStage(x0, z0, stageD, stageW);
+            if (ring) { placed = { ring, stageD, stageW, x0, z0 }; break; }
+          }
+        }
+      }
+    }
+    if (placed) {
+      stage = {
+        at: world(frame, placed.x0 + placed.stageD / 2, placed.z0 + placed.stageW / 2),
+        yaw: yawOf(frame.z),
+        size: [placed.stageD, specStage[2], placed.stageW],
+        ring: placed.ring,
+      };
+      if (placed.stageW < specStage[0] - 0.05 || placed.stageD < specStage[1] - 0.05) notes.push(`Stage is ${placed.stageD.toFixed(2)} m by ${placed.stageW.toFixed(2)} m. The recalled 3 m by 2.5 m platform does not fit.`);
+    } else notes.push("The stage does not fit inside the marked room.");
+  }
+  const column = world(frame, miles ? xMin + WALL + (stage ? stage.size[0] : 0) + 0.9 : barX - barLen * 0.35, (zMin + barZ) / 2);
+  const columnOk = pointInRing(column[0], column[1], room) ? column : null;
+  const doorPoint = lerp(doorEdge[0], doorEdge[1], 0.5);
+  const barFront = world(frame, barX, barZ - barD);
+  const seatX0 = miles ? xMin + (stage ? stage.size[0] + WALL + 0.5 : 0.6) : xMin + 0.6;
+  const seatX1 = miles ? xMax - 0.6 : barRoomX1 - 0.5;
+  const tables = seat(frame, seatX0, seatX1, zMin + 0.8, barZ - barD / 2 - 0.8, doorPoint, barFront, v.tables)
+    .filter((t) => pointInRing(t.at[0], t.at[1], room));
+  fillTables(frame, room, tables, v.tables, seatX0, seatX1, zMin + 0.8, barZ - barD / 2 - 0.8, doorPoint, barFront);
+  const stools = miles ? [] : Array.from({ length: spec.venues.enriques.stools }, (_, i) => {
+    const t = (i + 0.5) / spec.venues.enriques.stools;
+    return { at: world(frame, barX - barLen / 2 + barLen * t, barZ - barD / 2 - 0.45) };
+  }).filter((s) => pointInRing(s.at[0], s.at[1], room));
+  const pendants = miles ? [] : Array.from({ length: spec.venues.enriques.pendants }, (_, i) => ({
+    at: world(frame, barX - barLen / 2 + barLen * (i + 0.5) / spec.venues.enriques.pendants, barZ),
+  }));
+  const fitted = { width, depth, bar: barLen, ...(miles ? {} : { dining }) };
   return {
-    id: "enriques", name: v.name, frame, room, floor: room,
-    doorEdge: doorOn(room, 0, doorFrom, doorTo), nearDoor: null, column, columnDiameter: v.columnDiameter,
-    bar: { at: world(frame, barX, barZ), yaw: yawOf(mul(frame.z, -1)), size: [barLen, v.barHeight, v.barDepth], local: [barX, barZ] },
-    backbar: { at: world(frame, barX, z0 + depth - WALL - v.backbarDepth / 2), yaw: yawOf(mul(frame.z, -1)), size: [barLen, 1.5, v.backbarDepth], local: [barX, z0 + depth - WALL - v.backbarDepth / 2] },
-    stage: null, piano: null, tables, stools, pendants,
-    balcony: bandOutside(room, doorOn(room, 0, doorFrom, doorTo), v.terraceDepthTarget),
-    notes, fitted: { width: barAlong + dining, depth, bar: barLen, dining },
+    id, name: v.name, frame, room, floor: room, doorEdge, nearDoor: null,
+    column: columnOk, columnDiameter: v.columnDiameter,
+    bar: { at: world(frame, barX, barZ), yaw: yawOf(mul(frame.z, -1)), size: [barLen, v.barHeight, barD], local: [barX, barZ] },
+    backbar: { at: world(frame, barX, barZ + barD / 2 + aisle + back / 2), yaw: yawOf(mul(frame.z, -1)), size: [barLen, miles ? 1.6 : 1.5, back], local: [barX, barZ + barD / 2 + aisle + back / 2] },
+    stage, tables, stools, pendants,
+    piano: stage ? { at: stage.at, yaw: stage.yaw } : null,
+    balcony: bandOutside(room, doorEdge, miles ? spec.venues["90miles"].balconyDepthTarget : spec.venues.enriques.terraceDepthTarget),
+    notes, fitted,
   };
 }
 
@@ -436,8 +533,7 @@ function compute(): Layout {
   const mass = byId.get(HOSTS.mass);
   const wing = byId.get(HOSTS.enriqueWing);
   if (!mass) throw new Error(`missing restaurant shell ${HOSTS.mass}`);
-  const miles = buildNinety(mass);
-  const enrique = buildEnrique(mass);
+  const [miles, enrique] = buildFrontage(mass, wing ?? null);
   const venues = [miles, enrique];
   const cuts = venues.flatMap((venue) => {
     const doors = [venue.doorEdge, ...(venue.nearDoor ? [venue.nearDoor] : [])];
@@ -598,7 +694,7 @@ export function restaurantAnchorContract(): Record<string, unknown> {
   return {
     version: layout.version,
     units: "metres",
-    status: "layout-review",
+    status: "owner-extents",
     world: spec.world,
     local: spec.local,
     yaw: "Radians, project convention: 0 looks north (−z). A prop's local +Z faces this way. Three.js rotation.y is π − yaw.",

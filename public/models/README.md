@@ -82,7 +82,7 @@ Some reusable assets are generated in TypeScript at load time instead of in Blen
 
 ## Restaurant review props (`restaurant/`)
 
-Not loaded by the game. Shared stand-ins for the restaurant anchor contract (`data/restaurant_anchor_contract.json`, version 0.1.0). Built by `scripts/build_restaurant_props.py` with the same glTF writer as the north-pool kit: metres, y up, origin on the floor, local +z forward. No photograph is baked in. Venue bars, the piano and the pendants are not in this set; they wait until the layout is approved. Sizes are checked by `scripts/test_restaurant_assets.py`.
+Not loaded by the game. Shared stand-ins for the restaurant anchor contract (`data/restaurant_anchor_contract.json`, version 0.2.0). Built by `scripts/build_restaurant_props.py` with the same glTF writer as the north-pool kit: metres, y up, origin on the floor, local +z forward. No photograph is baked in. Venue bars, the piano and the pendants are not in this set; they wait until the layout is approved. Sizes are checked by `scripts/test_restaurant_assets.py`.
 
 | File | What it is |
 | --- | --- |

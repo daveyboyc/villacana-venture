@@ -10,7 +10,7 @@ Layout review gate. Do not merge either pull request from this round.
 - [x] Doors the player radius can pass. 90 Miles street door left uncut and recorded.
 - [x] Terrace is the existing roof, with rails. Patio wall rules not applied.
 - [x] One floor surface per room. No floor stacked on the terrace.
-- [x] Anchor contract `data/restaurant_anchor_contract.json` (version 0.1.0).
+- [x] Anchor contract `data/restaurant_anchor_contract.json` (version 0.2.0, owner extents).
 - [x] Top-down plan: `docs/reviews/restaurant-interiors/floorplan.svg` and `restaurantPlan=1` in Inspect.
 - [x] Inspect screenshots at 390×844 and desktop. Paths in EVALUATION.md. Plan views show both rooms; the terrace door and the Enrique corridor are visible; Show details adds the table and stool proxies.
 - [x] `scripts/test_restaurant_interiors.cjs` and `scripts/check_restaurant_contract.py`.

@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "units": "metres",
   "world": { "x": "east", "y": "up", "z": "south" },
   "local": {
@@ -15,6 +15,12 @@
     "note": "part4 is drawn as the raised terrace roof (poolTerraceRing) from the pool deck up to street level. part5 is the street-level mass. part6 is the glazed wing on the west pool front, in front of Enrique's. 90 Miles' pool front (part5 edge 19) opens onto the terrace with no wing between them. The 90 MILES sign block is the existing upper storey in data/picasso_forecourt.json and is not rebuilt."
   },
   "shell": { "wall": 0.35, "ceiling": 2.7, "storey": 3.0, "doorClear": 1.4, "routeClear": 1.1 },
+  "extent": {
+    "frontEdges": [19, 20, 21, 22, 23, 24, 25, 26, 27],
+    "splitAlong": 0.5,
+    "depthCap": 12,
+    "note": "The owner marked both venues to fill the restaurant block and meet on one shared wall. splitAlong is the fraction of the pool frontage from the 90 Miles end. depthCap is how far the public rooms run inland from that front. Metres come from the registry ring."
+  },
   "venues": {
     "90miles": {
       "name": "90 Miles",
