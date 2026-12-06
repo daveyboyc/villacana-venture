@@ -80,6 +80,20 @@ Some reusable assets are generated in TypeScript at load time instead of in Blen
 | --- | --- | --- | --- | --- |
 | Candelabra Euphorbia (winged stems, scalloped edges, woody gnarled trunks) | `candelabraCactus` in `src/candelabra-cactus.ts` | `height`, `spread`, `seed`, `trunks`, `trunkRadius`, `stemScale` | Calle Jorge, Calle Miguel de Cervantes east | IMG_2183, IMG_2233, IMG_2442 |
 
+## Restaurant review props (`restaurant/`)
+
+Not loaded by the game. Shared stand-ins for the restaurant anchor contract (`data/restaurant_anchor_contract.json`, version 0.1.0). Built by `scripts/build_restaurant_props.py` with the same glTF writer as the north-pool kit: metres, y up, origin on the floor, local +z forward. No photograph is baked in. Venue bars, the piano and the pendants are not in this set; they wait until the layout is approved. Sizes are checked by `scripts/test_restaurant_assets.py`.
+
+| File | What it is |
+| --- | --- |
+| `dining-table.glb` | 0.80 × 0.75 × 0.80 m timber table, the table-anchor socket |
+| `dining-chair.glb` | Companion chair. No anchor fixes this size |
+| `bar-stool.glb` | 0.40 m wide, seat top at 0.75 m |
+| `rail-segment.glb` | One metre of rail, 1.05 m high |
+| `window-bay.glb`, `door-bay.glb` | Reusable frames. The door outer size is 1.40 × 2.20 m |
+| `planter.glb` | Shared planter, not placed |
+| `terracotta-tile.glb`, `wall-plaster.glb`, `ceiling-dark.glb`, `ceiling-cream.glb` | Material swatches, not photos of either floor |
+
 ## Adding a plant
 
 1. Write a builder function (reuse `Plant` from `scripts/build_plants.py`, as `build_garden_plants.py` does) and build it.
