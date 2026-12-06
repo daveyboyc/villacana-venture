@@ -82,18 +82,17 @@ const fs = require('node:fs');
     const unplaced=index.references.find(r=>!r.private&&!r.camera);
     await page.fill('#photo-search',unplaced.id); await page.locator('.photo-result').click();
     assert.ok((await page.locator('#photo-detail').textContent()).includes('No camera position'));
-    // blueprint.html redirects to the map. Following that link in this page waits
-    // for `load` until SwiftShader has destroyed the embedded resort scene, and
-    // that destruction overruns the 45s step budget on the CI runner. Open the
-    // legacy link in a new page so the redirect and photo card are still required,
-    // then continue the layout checks there.
+    // blueprint.html redirects to the map. Leaving the embedded SwiftShader scene
+    // running keeps a core busy: the redirect can reach `load` while the photo
+    // card never paints within 45s on the CI runner. Close the scene first, then
+    // follow the legacy link and still require its photo heading.
     const legacy = await context.newPage();
     legacy.setDefaultTimeout(45000);
     watchPage(legacy);
-    await legacy.goto(site+'/blueprint.html?photo=IMG_2223.jpg');
-    await legacy.waitForSelector('#photo-detail h2');
     await page.close();
     page = legacy;
+    await page.goto(site+'/blueprint.html?photo=IMG_2223.jpg');
+    await page.waitForSelector('#photo-detail h2');
     await page.screenshot({path:'layout-checks.local/unified-map-boat.png'});
     console.log("Private and unplaced source discovery PASS");
     // Mobile portrait and small landscape: search, card, full image, mode controls.
