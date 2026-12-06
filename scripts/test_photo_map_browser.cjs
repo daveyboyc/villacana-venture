@@ -12,8 +12,10 @@ const fs = require('node:fs');
   fs.mkdirSync('layout-checks.local', { recursive: true });
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: Number(process.env.VILLACANA_TEST_DEVICE_SCALE || 1), permissions: ['clipboard-read', 'clipboard-write'] });
-    const page = await context.newPage(); page.setDefaultTimeout(45000);
-    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    let page = await context.newPage(); page.setDefaultTimeout(45000);
+    const errors = [];
+    const watchPage = (target) => target.on('pageerror', (e) => errors.push(e.message));
+    watchPage(page);
     const index = JSON.parse(fs.readFileSync('public/reference-index.json'));
     await page.goto(site + '/?view=map'); await page.waitForSelector('.photo-result');
     assert.equal(await page.locator('.photo-result').count(), index.references.length, 'all references including private/unplaced are discoverable');
@@ -80,7 +82,17 @@ const fs = require('node:fs');
     const unplaced=index.references.find(r=>!r.private&&!r.camera);
     await page.fill('#photo-search',unplaced.id); await page.locator('.photo-result').click();
     assert.ok((await page.locator('#photo-detail').textContent()).includes('No camera position'));
-    await page.goto(site+'/blueprint.html?photo=IMG_2223.jpg'); await page.waitForSelector('#photo-detail h2');
+    // blueprint.html redirects to the map. Follow that legacy link in a new page
+    // while the embedded scene stays open, require the photo heading, and only
+    // then close the scene page. Later layout checks continue on the redirect.
+    const legacy = await context.newPage();
+    legacy.setDefaultTimeout(45000);
+    watchPage(legacy);
+    const scenePage = page;
+    page = legacy;
+    await page.goto(site+'/blueprint.html?photo=IMG_2223.jpg');
+    await page.waitForSelector('#photo-detail h2');
+    await scenePage.close();
     await page.screenshot({path:'layout-checks.local/unified-map-boat.png'});
     console.log("Private and unplaced source discovery PASS");
     // Mobile portrait and small landscape: search, card, full image, mode controls.
