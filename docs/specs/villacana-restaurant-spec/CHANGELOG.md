@@ -4,7 +4,7 @@
 
 - The ceiling used the opposite rotation from the floor, so it sat on the mirrored side of the room. It now uses the floor's rotation and is drawn from below, so a plan view still shows the floor.
 - The 90 Miles stage overlapped the counter. It is now 2.50 m deep by 1.95 m along the glass and stops short of the bar. The recalled 3 m by 2.5 m platform does not fit. Still inferred.
-- The piano proxy and its socket now sit on the stage top (0.2 m), not through the platform.
+- The piano proxy and its socket now sit on the stage top (0.2 m), not through the platform. Local height uses that same contact, because the venue frame has no vertical offset.
 - Enrique's partition used 38% of the room width. It now sits on the fitted dining edge (3.25 m).
 - Table and stool proxies use the bar yaw, the same orientation as their sockets.
 - Walking inside either room uses the host floor datum, so the player stands on the flat floor. Measured site height at the 90 Miles centre was about 1 m below that datum. The terrace offset and the Enrique steps are unchanged.

@@ -397,7 +397,8 @@ function anchor(v: Venue, id: string, kind: string, at: Vec2, yaw: number, size:
     // Stored yaw is the project convention (0 looks north). The mesh yaw passed in aims local +Z.
     yaw: yawFromDirection(Math.sin(yaw), Math.cos(yaw)),
     world: { x: round(at[0]), y: round(floorY), z: round(at[1]) },
-    local: { x: round(local[0]), y: 0, z: round(local[1]) },
+    // The venue frame is horizontal, so local y is the same floor-contact height as world y.
+    local: { x: round(local[0]), y: round(floorY), z: round(local[1]) },
     size: { x: round(size[0]), y: round(size[1]), z: round(size[2]) },
   };
 }

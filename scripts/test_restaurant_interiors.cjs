@@ -141,6 +141,7 @@ const assert = require("assert");
     assert.ok(stageArea < 0.01, `stage overlaps the bar by ${stageArea.toFixed(3)} m²`);
     const piano = layout.anchors.find((a) => a.id === "90miles.piano");
     assert.equal(piano.world.y, miles.stage.size[1], "piano floor contact should be the stage top");
+    assert.equal(piano.local.y, piano.world.y, "piano local height should match the stage top");
 
     const dining = layout.anchors.find((a) => a.id === "enriques.dining");
     const enrique = layout.venues[1];
