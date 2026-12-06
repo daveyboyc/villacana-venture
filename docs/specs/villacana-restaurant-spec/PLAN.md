@@ -1,0 +1,45 @@
+# Implementation plan — restaurant interiors
+
+Status: layout review. Neither workstream is approved for merge.
+
+Two workstreams stay independent. A is the greybox on this branch. B is shared props on `feature/villacana-restaurant-assets`, built against `data/restaurant_anchor_contract.json` and not fitted into the scene.
+
+## What this round builds
+
+A. Cut two public rooms into the existing registry shell `6364501UF1366S` and make them reviewable in Inspect, Layout and Show details. The player can enter, cross, and leave with the controls that already exist. The Walk camera and controller are unchanged.
+
+B. In parallel, and on its own branch, build the shared props and plain materials the contract names. Venue-specific bars, the piano and the pendants stay sockets until the owner accepts the layout.
+
+## Placement
+
+The host is the street-level mass `6364501UF1366S_part5`, beside the main pool. `part6` is the glazed wing on Enrique’s pool front. `part4` is the raised terrace roof (`poolTerraceRing`), already drawn from the pool deck up to street level. The 90 MILES sign block in `data/picasso_forecourt.json` stays as it is.
+
+The concept-board map inset is not a source. No second shell is added. Registry footprints are not moved.
+
+## How the greybox is fitted
+
+Illustrative sizes from the boards are targets. The module shrinks them until the rectangle stays inside the registry ring.
+
+| Venue | Target from the board | Fitted greybox | Why it changed |
+| --- | --- | --- | --- |
+| 90 Miles | 12 m wide × 8 m deep | 10.00 m on the bar wall × 5.00 m along the glass, bar 8.00 m | Edge 19 is 7.70 m. Only about 5 m of that front is deep enough for a 10 m bar wall. |
+| Enrique’s | 12 × 8 m bar room plus 5 × 8 m dining | 8.00 m bar room, 3.25 m dining, 7.20 m deep, bar 6.50 m | The front kinks, and the west tip is shallow. The room keeps the deeper east part. |
+
+Local axes, both venues: +Z faces the bar, +X is to the right of someone facing the bar, Y is up. 90 Miles’ right-hand wall is the pool front. Enrique’s glazed front faces the pool. Dining is to the right when facing the bar. That side is a blockout.
+
+## Playable geometry
+
+- Walls are the existing shell with the room and a door tongue removed (the same boolean cut the Jorge arcade uses). The roof slab keeps the original footprint from 2.7 m to the 3.0 m storey.
+- One floor mesh fills a hole of the same ring in the street ground sheet. Nothing is stacked on that sheet.
+- The terrace walking surface is the existing part4 roof. No new terrace floor. A walk offset cancels the pool-deck drop only where that roof still reports the lowered lawn, and it leaves the Enrique steps alone.
+- The stage is 0.20 m, applied as a walk offset, not a second ground mesh and not a solid.
+- Bars, the back bar, the column, the dining partition and the outer terrace rails are solids. Tables, stools and the piano proxy appear only with Show details.
+- Clubhouse glazing is split around the new door gaps. Sills and transoms stay.
+
+## Asset contract
+
+`data/restaurant_anchor_contract.json` is the frozen list of anchor ids, sizes, yaw and confidence. Props use project yaw (`0` looks north). They do not apply the survey drape; the host group already does. Venue-specific hero meshes are not in this round.
+
+## What waits for the owner
+
+Door positions, the dining room’s side, bar lengths, the column, the stage and the near-wall entrance (not opened: that wall is still inside the shell). After approval, B fits the venue-specific pieces onto these anchors. Until then both pull requests stay open.
