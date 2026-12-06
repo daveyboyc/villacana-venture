@@ -235,8 +235,8 @@
       "venue": "90miles",
       "kind": "glazing",
       "confidence": "inferred",
-      "notes": "Opening in the existing shell wall. Bay rhythm is not taken from the concept board.",
-      "yaw": -2.1274691273896154,
+      "notes": "Opening in the existing shell wall. Width follows the door edge. Bay rhythm is not taken from the concept board.",
+      "yaw": 2.584919852995079,
       "world": {
         "x": -11.607,
         "y": 0,
@@ -258,8 +258,8 @@
       "venue": "90miles",
       "kind": "entrance",
       "confidence": "inferred",
-      "notes": "Connected entrance onto the existing terrace. The street door is not confirmed.",
-      "yaw": -2.1274691273896154,
+      "notes": "Connected entrance onto the existing terrace. The street door is not confirmed. Width follows the door edge.",
+      "yaw": 2.584919852995079,
       "world": {
         "x": -11.607,
         "y": 0,
@@ -282,7 +282,7 @@
       "kind": "balcony",
       "confidence": "inferred",
       "notes": "The balcony is the existing terrace roof outside this front. 2 m is the illustrative depth, not a survey.",
-      "yaw": -2.1274691273896154,
+      "yaw": 2.584919852995079,
       "world": {
         "x": -10.986,
         "y": 0,
@@ -307,14 +307,14 @@
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
       "yaw": -2.1274691273896154,
       "world": {
-        "x": -15.505,
+        "x": -15.816,
         "y": 0,
-        "z": 62.876
+        "z": 61.68
       },
       "local": {
-        "x": -5.37,
+        "x": -6.55,
         "y": 0,
-        "z": 1.334
+        "z": 1.702
       },
       "size": {
         "x": 0.8,
@@ -330,14 +330,14 @@
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
       "yaw": -2.1274691273896154,
       "world": {
-        "x": -14.11,
+        "x": -15.288,
         "y": 0,
-        "z": 65.117
+        "z": 62.529
       },
       "local": {
-        "x": -2.73,
+        "x": -5.55,
         "y": 0,
-        "z": 1.334
+        "z": 1.702
       },
       "size": {
         "x": 0.8,
@@ -353,12 +353,12 @@
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
       "yaw": -2.1274691273896154,
       "world": {
-        "x": -15.193,
+        "x": -14.759,
         "y": 0,
-        "z": 62.682
+        "z": 63.378
       },
       "local": {
-        "x": -5.37,
+        "x": -4.55,
         "y": 0,
         "z": 1.702
       },
@@ -376,12 +376,12 @@
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
       "yaw": -2.1274691273896154,
       "world": {
-        "x": -13.798,
+        "x": -14.231,
         "y": 0,
-        "z": 64.923
+        "z": 64.227
       },
       "local": {
-        "x": -2.73,
+        "x": -3.55,
         "y": 0,
         "z": 1.702
       },
@@ -399,14 +399,14 @@
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
       "yaw": -2.1274691273896154,
       "world": {
-        "x": -16.325,
+        "x": -13.703,
         "y": 0,
-        "z": 61.526
+        "z": 65.076
       },
       "local": {
-        "x": -6.95,
+        "x": -2.55,
         "y": 0,
-        "z": 1.351
+        "z": 1.702
       },
       "size": {
         "x": 0.8,
@@ -488,8 +488,8 @@
       "venue": "enriques",
       "kind": "glazing",
       "confidence": "inferred",
-      "notes": "Opening in the existing shell wall. Bay rhythm is not taken from the concept board.",
-      "yaw": 2.050935681847304,
+      "notes": "Opening in the existing shell wall. Width follows the door edge. Bay rhythm is not taken from the concept board.",
+      "yaw": 2.050935681847305,
       "world": {
         "x": -37.488,
         "y": 0,
@@ -511,8 +511,8 @@
       "venue": "enriques",
       "kind": "entrance",
       "confidence": "inferred",
-      "notes": "Connected entrance onto the existing terrace. The street door is not confirmed.",
-      "yaw": 2.050935681847304,
+      "notes": "Connected entrance onto the existing terrace. The street door is not confirmed. Width follows the door edge.",
+      "yaw": 2.050935681847305,
       "world": {
         "x": -37.488,
         "y": 0,
@@ -535,7 +535,7 @@
       "kind": "terrace",
       "confidence": "inferred",
       "notes": "Raised terrace: the existing part4 roof overlooking the pool. Not a patio. 2.5 m is illustrative.",
-      "yaw": 2.050935681847304,
+      "yaw": 2.050935681847305,
       "world": {
         "x": -36.224,
         "y": 0,
@@ -583,14 +583,14 @@
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
       "yaw": 2.050935681847304,
       "world": {
-        "x": -39.827,
+        "x": -40.232,
         "y": 0,
-        "z": 82.445
+        "z": 83.786
       },
       "local": {
-        "x": -9.052,
+        "x": -10.429,
         "y": 0,
-        "z": 2.736
+        "z": 2.475
       },
       "size": {
         "x": 0.8,
@@ -606,14 +606,14 @@
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
       "yaw": 2.050935681847304,
       "world": {
-        "x": -38.486,
+        "x": -39.797,
         "y": 0,
-        "z": 79.869
+        "z": 82.95
       },
       "local": {
-        "x": -6.148,
+        "x": -9.486,
         "y": 0,
-        "z": 2.736
+        "z": 2.475
       },
       "size": {
         "x": 0.8,
@@ -629,14 +629,14 @@
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
       "yaw": 2.050935681847304,
       "world": {
-        "x": -41.213,
+        "x": -37.835,
         "y": 0,
-        "z": 81.723
+        "z": 79.985
       },
       "local": {
-        "x": -9.052,
+        "x": -5.95,
         "y": 0,
-        "z": 4.298
+        "z": 2.104
       },
       "size": {
         "x": 0.8,
@@ -652,14 +652,14 @@
       "notes": "Loose table in the seating zone, clear of the 1.1 m route. Count is not a known capacity.",
       "yaw": 2.050935681847304,
       "world": {
-        "x": -37.989,
+        "x": -37.419,
         "y": 0,
-        "z": 75.973
+        "z": 79.187
       },
       "local": {
-        "x": -2.462,
+        "x": -5.05,
         "y": 0,
-        "z": 4.094
+        "z": 2.104
       },
       "size": {
         "x": 0.8,

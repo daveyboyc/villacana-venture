@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Shared restaurant props match the anchor-contract sockets they claim."""
+"""Shared restaurant props match the anchor-contract sockets they claim.
+
+The committed glTF files are checked first. A rebuild goes to a temp directory
+and is compared with those files, so a stale commit cannot be overwritten into a pass.
+"""
 import json
-import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-subprocess.check_call([sys.executable, str(ROOT / "scripts" / "build_restaurant_props.py")], cwd=ROOT)
-
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_restaurant_props import glb_bounds  # noqa: E402
+from build_restaurant_props import build, glb_bounds  # noqa: E402
 
 contract = json.loads((ROOT / "data" / "restaurant_anchor_contract.json").read_text())
 manifest = json.loads((ROOT / "data" / "restaurant_asset_manifest.json").read_text())
@@ -51,6 +53,16 @@ for asset in manifest["assets"]:
                 continue
             for axis, key in enumerate("xyz"):
                 check(size[axis] <= socket[key] + 0.02, f"{asset['id']} {key} exceeds {anchor['id']}")
+
+with tempfile.TemporaryDirectory(prefix=".restaurant-prop-check-", dir=ROOT) as tmp:
+    tmp_path = Path(tmp)
+    build(tmp_path, tmp_path / "manifest.json")
+    fresh = json.loads((tmp_path / "manifest.json").read_text())
+    check(fresh == manifest, "committed manifest differs from a fresh build")
+    for asset in manifest["assets"]:
+        committed = (ROOT / asset["file"]).read_bytes()
+        rebuilt = (tmp_path / Path(asset["file"]).name).read_bytes()
+        check(committed == rebuilt, f"{asset['id']} glb differs from a fresh build")
 
 if errors:
     print("\n".join(errors))

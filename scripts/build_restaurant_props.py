@@ -148,12 +148,13 @@ def manifest_entry(name, asset, kind, kinds, note):
     }
 
 
-def build():
-    OUT.mkdir(parents=True, exist_ok=True)
+def build(out_dir=None, manifest_path=None):
+    out = Path(out_dir) if out_dir else OUT
+    out.mkdir(parents=True, exist_ok=True)
     entries = []
     for name, factory, kind, kinds, note in ASSETS:
         asset = factory()
-        asset.export_glb(OUT / f"{name}.glb")
+        asset.export_glb(out / f"{name}.glb")
         entries.append(manifest_entry(name, asset, kind, kinds, note))
     document = {
         "version": "0.1.0",
@@ -164,7 +165,7 @@ def build():
         "note": "Shared props and material swatches for review. They are not added to the resort scene. Venue-specific bars, the piano and the pendants wait for layout approval. No concept-board or website image is baked in.",
         "assets": entries,
     }
-    path = ROOT / "data" / "restaurant_asset_manifest.json"
+    path = Path(manifest_path) if manifest_path else ROOT / "data" / "restaurant_asset_manifest.json"
     path.write_text(json.dumps(document, indent=2) + "\n")
     print(f"wrote {len(entries)} restaurant props")
     return document
