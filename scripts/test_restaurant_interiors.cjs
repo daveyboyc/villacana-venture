@@ -53,15 +53,24 @@ const assert = require("assert");
         if (!socket) continue;
         const width = localX(socket.yaw);
         const align = Math.abs(width[0] * edge[0] + width[1] * edge[1]) / el;
-        assert.ok(align > 0.98, `${socket.id} width axis is ${align.toFixed(3)} off the door edge`);
+        const onTheRight = venue.id === "90miles" && (kind === "balcony" || kind === "glazing");
+        if (onTheRight) {
+          const inland = venue.frame.z;
+          const along = Math.abs(width[0] * inland[0] + width[1] * inland[1]) / (Math.hypot(inland[0], inland[1]) || 1);
+          assert.ok(along > 0.98, `${socket.id} should run along the right-hand wall (${along.toFixed(3)})`);
+        } else {
+          assert.ok(align > 0.98, `${socket.id} width axis is ${align.toFixed(3)} off the entrance`);
+        }
       }
       const bar = layout.anchors.find((a) => a.id === `${venue.id}.bar`);
       const doorMid = centroid(venue.doorEdge);
       const towardDoor = [doorMid[0] - bar.world.x, doorMid[1] - bar.world.z];
       const facing = [Math.sin(bar.yaw), -Math.cos(bar.yaw)];
       const face = (facing[0] * towardDoor[0] + facing[1] * towardDoor[1]) / (Math.hypot(towardDoor[0], towardDoor[1]) || 1);
-      assert.ok(face > 0.5, `${venue.id} bar should face its terrace door (${face.toFixed(2)})`);
-      assert.ok(venue.fitted.width > 15 && venue.fitted.depth > 6, `${venue.id} should fill its end of the block (${venue.fitted.width.toFixed(1)}×${venue.fitted.depth.toFixed(1)})`);
+      assert.ok(face > 0.5, `${venue.id} bar should face its entrance (${face.toFixed(2)})`);
+      assert.ok(venue.fitted.extentWidth > 15 && venue.fitted.extentDepth > 6, `${venue.id} extent should fill its end of the block`);
+      const aspect = venue.id === "90miles" ? 12 / 8 : 17 / 8;
+      assert.ok(Math.abs(venue.fitted.width / venue.fitted.depth - aspect) < 0.03, `${venue.id} public room is ${venue.fitted.width.toFixed(2)}×${venue.fitted.depth.toFixed(2)}, not the plan proportion`);
     }
     const rooms = layout.venues.map((v) => [v.room]);
     const shared = clipping.intersection(rooms[0], rooms[1]);
@@ -202,6 +211,14 @@ const assert = require("assert");
     const stageHit = clipping.intersection([miles.stage.ring], [barRing]);
     const stageArea = stageHit.reduce((sum, poly) => sum + Math.abs(ringArea(poly[0])), 0);
     assert.ok(stageArea < 0.01, `stage overlaps the bar by ${stageArea.toFixed(3)} m²`);
+    assert.ok(Math.abs(miles.fitted.bar / miles.fitted.width - 8 / 12) < 0.03, "90 Miles bar should be two thirds of the far wall");
+    assert.ok(Math.abs(miles.stage.size[0] / miles.fitted.width - 3 / 12) < 0.03, "90 Miles stage should be a quarter of the width");
+    const stageAnchor = layout.anchors.find((a) => a.id === "90miles.stage");
+    const milesBar = layout.anchors.find((a) => a.id === "90miles.bar");
+    assert.ok(stageAnchor.local.x < milesBar.local.x - 1, "stage should sit left of the bar");
+    const enriqueFit = layout.venues[1].fitted;
+    assert.ok(Math.abs(enriqueFit.dining / enriqueFit.width - 5 / 17) < 0.03, "dining room should keep a 5 m share of the 17 m plan");
+    assert.ok(Math.abs(enriqueFit.bar / (enriqueFit.width - enriqueFit.dining) - 7.5 / 12) < 0.03, "Enrique bar should stay 7.5 m of the 12 m bar room");
     const piano = layout.anchors.find((a) => a.id === "90miles.piano");
     assert.equal(piano.world.y, miles.stage.size[1], "piano floor contact should be the stage top");
     assert.equal(piano.local.y, piano.world.y, "piano local height should match the stage top");

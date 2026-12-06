@@ -4,10 +4,12 @@ Gate: layout review. Results below are what was run for this branch. They are no
 
 ## Fitted result
 
-- 90 Miles: 26.64 m by 20.32 m, the floor's extent on its own frame axes, 235 m², bar 8.00 m. That pair is not the length of the pool front. The earlier greybox was 10.00 × 5.00 m. Its door is on the terrace front. The solid mass part7 occupies the middle of that front, and the door does not open into it.
-- Enrique’s: 24.55 m by 15.57 m on its own frame axes, 228 m², dining zone 4.50 m, bar 6.50 m. The earlier greybox was 11.25 × 7.20 m. Its door passes through the glazed wing.
-- The two rooms meet on a 0.35 m shared wall. Shell edges are inset by a strip along that edge, so the exterior wall remains and the shared wall is not cut away. Inland depth is capped at 12 m straight in from the front. The frame depths are longer because the front kinks. Exact metres are inferred. Bar, back bar, table and stool footprints sit inside the floor, and the floor rings do not cross themselves.
-- 90 Miles stage: the recalled 3.00 m by 2.50 m platform now fits, 0.20 m high. The piano socket is 0.2 m up in both world and local height.
+The marked floors still fill the pool front. The public rooms are the concept-board plans scaled uniformly inside those floors. Terracotta is the public room. Grey is back-of-house.
+
+- 90 Miles public room: 13.80 m by 9.20 m, the 12 × 8 plan at scale 1.15, bar 9.20 m along the far wall, stage 3.45 m by 2.88 m on the left, windows on the right. The marked floor is 235 m², about 23.4 m by 14.0 m on its own axes, not the length of the pool front. The door is on the terrace front. The solid mass part7 occupies the middle of that front, and the door does not open into it.
+- Enrique’s public room: 14.45 m by 6.80 m, the 17 × 8 plan at scale 0.85, bar room 10.20 m, dining room 4.25 m on the right, bar 6.38 m on the back wall. A larger 17:8 rectangle does not fit the bent floor. The marked floor is 228 m², about 22.6 m by 16.8 m on its own axes. The door passes through the glazed wing.
+- The two floors meet on a 0.35 m shared wall. Shell edges are inset by a strip along that edge, so the exterior wall remains and the shared wall is not cut away. Inland depth is capped at 12 m straight in from the front. Exact metres are inferred. Bar, back bar, table and stool footprints sit inside the floor, and the floor rings do not cross themselves.
+- 90 Miles stage is 0.20 m high. The piano socket is 0.2 m up in both world and local height.
 - 90 Miles is entered from the terrace door only.
 - Hosts: part5 mass, part6 wing, part4 terrace roof.
 
@@ -28,7 +30,7 @@ Gate: layout review. Results below are what was run for this branch. They are no
 | `python3 scripts/test_drive_intake.py` | Pass (5). |
 | `python3 scripts/build_reference_packs.py --check` and `test_reference_packs.py` | Pass (10). |
 | `python3 scripts/test_path_network.py` | Fail, and it fails the same way on `origin/main`: `path-coverage:north-lanes` `sourceCount` is 46 in the committed file and the test still expects 2. This greybox did not change that count. |
-| `python3 scripts/check_placement_changes.py --base origin/main` | Fail, 242 features. Editing `src/slice.ts` changes the model digest of every building that lists that file as an input. No placement packet was invented. The interiors are inferred and are not a measured approval. |
+| `python3 scripts/check_placement_changes.py --base origin/main` | Fail, 226 features. Editing `src/restaurant-interiors.ts` changes the model digest of every feature that lists that file as an input. No placement packet was invented. The interiors are inferred and are not a measured approval. |
 | `node scripts/test_layout_browser.cjs` | Fail at the South Dalí approach: rise 0.16 m, survey band 0.05–0.12 m. The test's ground function does not call the restaurant walk offset, and that approach is not on this shell. The same suite already fails on `main` at this approach. |
 
 `public/patio-walls.json` is rewritten by `build_patio_walls.py` with area tags that are empty in the committed file. That happens from a clean tree too, so it is not part of this change and was restored.

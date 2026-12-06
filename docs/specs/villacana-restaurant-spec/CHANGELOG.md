@@ -1,5 +1,14 @@
 # Change log — restaurant interiors
 
+## 2026-12-06 — proportional rooms inside the marked extents
+
+David's review of the grown rooms: the floors filled the block, and the interior layout was stretched out of the approved plan. Each public room is again the concept-board plan, scaled uniformly, with the leftover floor drawn as back-of-house.
+
+- 90 Miles public room: the 12 × 8 m plan at scale 1.15, so 13.80 × 9.20 m. Bar 9.20 m along the far wall (two thirds of that wall). Stage 3.45 × 2.88 m, 0.20 m high, on the left. Windows and the balcony sill on the right. Column just left of centre. Five tables in the middle. Entrance on the near side, onto the terrace. The marked floor is still 235 m², about 23.4 × 14.0 m on the room axes. The rest is back-of-house.
+- Enrique's public room: the 17 × 8 m plan (12 m bar room and 5 m dining room) at scale 0.85, so 14.45 × 6.80 m. A larger copy of that 17:8 plan does not sit inside the bent floor. Bar room 10.20 m on the left, bar 6.38 m and the back bar on its back wall, eight stools. Dining room 4.25 m on the right. Glazed front and the entrance on the near side, onto the terrace, through the glazed wing. The marked floor is still 228 m², about 22.6 × 16.8 m on the room axes. The rest is back-of-house.
+- Where the pool front kinks, a short threshold joins the terrace door to the near wall. It does not move the bar, the stage, or the tables. 90 Miles stays at the edge-19 end. The terrace roof is unchanged.
+- Plan sizes live in `data/restaurant_interiors.json` (`venues.*.plan`). Vertical sizes stay the spec: ceiling 2.7 m, bar 1.1 m, stage 0.2 m.
+
 ## 2026-12-06 — owner extent mark
 
 - David marked the live plan and said both rooms were too small. The marked screenshot is `docs/reviews/restaurant-interiors/owner-marked-extents.png`.

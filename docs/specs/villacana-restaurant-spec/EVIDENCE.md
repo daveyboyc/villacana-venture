@@ -12,8 +12,8 @@ Confidence here is the layout register. It is not a `placement-verified-by` appr
 | Terrace is a raised roof, not a patio | Spec and the photos of the pool front. part4 is `poolTerraceRing`. | Inferred as the walking surface outside these doors. | No tunnel paving and no enclosing patio walls were added. Rails and a labelled terrace band follow the spec. The 2 m and 2.5 m depths are illustrative. |
 | Room extents | Owner's marked screenshot of the live greybox plan (`slice.html?pool=main&details=0&restaurantPlan=1`, Whole resort, top-down), saved at `docs/reviews/restaurant-interiors/owner-marked-extents.png`. | Owner-confirmed extents. Exact metres still inferred. | The mark is read as both venues filling the pool front of `6364501UF1366S_part5` (edges 19–27) and meeting on a shared wall. Which room is which, the midpoint of that wall, and the inland edge are inferences from the ink. Each shell edge is inset by a 0.35 m strip, so the exterior wall stays and the shared wall is not cut away. 90 Miles opens onto the terrace. The solid part7 along the middle of the front is left intact. The metres are read off the registry ring. |
 | Door positions | Chosen so a 1.4 m opening crosses the shell and, for Enrique’s, part6. | Inferred. | 90 Miles’ near-wall street door was not cut: that wall is still inside the building. Entry for review is the terrace door. |
-| Bar on the far wall, stage to the left, balcony to the right | Recalled arrangement, drawn on the concept board. | Placeholder / inferred blockout. | The board is an AI interpretation, not a plan. |
-| Dining to the right of the bar | Spec blockout. | Inferred. | The photos do not fix which side the dining room is on. |
+| Bar on the far wall, stage to the left, balcony to the right | Spec A2 and `references/90-miles-concept.png`. | Placeholder / inferred blockout. | Relative arrangement and the 12 × 8 proportion. The board is not a survey. The public room is that plan at scale 1.15 (13.80 × 9.20 m). Leftover marked floor is back-of-house. |
+| Dining to the right of the bar | Spec A3 and `references/enriques-concept.png`. | Inferred. | The photos do not fix which side the dining room is on. The public room keeps the 17 × 8 proportion (12 m bar room, 5 m dining) at scale 0.85, 14.45 × 6.80 m, because a larger copy does not fit the bent floor. |
 | Materials (terracotta, plaster, dark ceiling, cream ceiling) | Concept boards, as colour direction only. | Placeholder. | Not used as textures. Procedural colours in the greybox and in the shared material swatches. |
 | Column, eight stools, four pendants, table counts | Concept board. | Placeholder. | Counts and positions are not a measured fit-out. Pendants are sockets. No lights were added. |
 | Survey or measured drawing of either interior | None in the repo. | Absent. | This is the highest source the spec asks for, and it is missing. |
@@ -24,7 +24,7 @@ Confidence here is the layout register. It is not a `placement-verified-by` appr
 - `docs/specs/villacana-restaurant-spec/references/enriques-concept.png`, including the map inset
 - villacana.com photographs
 
-Those images were read as design intent. They are not textures and not dimensions.
+Those images were read as design intent. They fix the relative arrangement and the aspect of each public room. They are not textures and they are not surveyed metres. The metres are the largest uniform copy of that plan that fits the marked floor.
 
 ## Ground surfaces
 
