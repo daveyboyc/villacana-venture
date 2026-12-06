@@ -218,28 +218,6 @@
       "detail": "road-margin overlaps terracotta-road"
     },
     {
-      "id": "ground-overlap-2a57f4736f",
-      "kind": "overlap",
-      "features": [
-        "road:eva:margin",
-        "road:eva:surface"
-      ],
-      "materials": [
-        "road-margin",
-        "terracotta-road"
-      ],
-      "at": [
-        -116.27,
-        93.78
-      ],
-      "areaM2": 121.81,
-      "penetrationM": 0.06,
-      "verticalGapM": 0.02,
-      "gapM": 0.0,
-      "area": "eva",
-      "detail": "road-margin overlaps terracotta-road"
-    },
-    {
       "id": "ground-overlap-07476c4295",
       "kind": "overlap",
       "features": [
@@ -325,6 +303,28 @@
       "verticalGapM": 0.02,
       "gapM": 0.0,
       "area": "north-lanes",
+      "detail": "road-margin overlaps terracotta-road"
+    },
+    {
+      "id": "ground-overlap-2a57f4736f",
+      "kind": "overlap",
+      "features": [
+        "road:eva:margin",
+        "road:eva:surface"
+      ],
+      "materials": [
+        "road-margin",
+        "terracotta-road"
+      ],
+      "at": [
+        -116.27,
+        93.78
+      ],
+      "areaM2": 107.521,
+      "penetrationM": 0.06,
+      "verticalGapM": 0.02,
+      "gapM": 0.0,
+      "area": "eva",
       "detail": "road-margin overlaps terracotta-road"
     },
     {
@@ -457,6 +457,28 @@
       "verticalGapM": 0.02,
       "gapM": 0.0,
       "area": "eva",
+      "detail": "road-margin overlaps terracotta-road"
+    },
+    {
+      "id": "ground-overlap-ea9033eb53",
+      "kind": "overlap",
+      "features": [
+        "road:silvia-north:margin",
+        "road:silvia-north:surface"
+      ],
+      "materials": [
+        "road-margin",
+        "terracotta-road"
+      ],
+      "at": [
+        -110.64,
+        129.76
+      ],
+      "areaM2": 16.729,
+      "penetrationM": 0.06,
+      "verticalGapM": 0.02,
+      "gapM": 0.0,
+      "area": "seaward-lanes",
       "detail": "road-margin overlaps terracotta-road"
     },
     {
@@ -5256,6 +5278,24 @@
       "detail": "terracotta overlaps terracotta"
     },
     {
+      "id": "ground-patio-enclosure-0177a05bcf",
+      "kind": "patio-enclosure",
+      "features": [
+        "middle-pool-north-terrace"
+      ],
+      "materials": [],
+      "at": [
+        -130.28,
+        81.6
+      ],
+      "areaM2": 0.0,
+      "penetrationM": 0.0,
+      "verticalGapM": 0.0,
+      "gapM": 19.34,
+      "area": "middle-pool",
+      "detail": "longest unwalled run 19.34 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+    },
+    {
       "id": "ground-patio-enclosure-0cc671cc65",
       "kind": "patio-enclosure",
       "features": [
@@ -5272,24 +5312,6 @@
       "gapM": 11.64,
       "area": "middle-pool",
       "detail": "longest unwalled run 11.64 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
-    },
-    {
-      "id": "ground-patio-enclosure-0177a05bcf",
-      "kind": "patio-enclosure",
-      "features": [
-        "middle-pool-north-terrace"
-      ],
-      "materials": [],
-      "at": [
-        -130.28,
-        81.6
-      ],
-      "areaM2": 0.0,
-      "penetrationM": 0.0,
-      "verticalGapM": 0.0,
-      "gapM": 10.39,
-      "area": "middle-pool",
-      "detail": "longest unwalled run 10.39 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-a9b5f0cc37",

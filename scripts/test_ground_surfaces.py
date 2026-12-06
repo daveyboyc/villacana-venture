@@ -53,6 +53,35 @@ class Overlaps(unittest.TestCase):
         b = surface('b', 'pool-deck', square(0.2, 0.2, 1.8, 1.8), extra=g.VERT_M)
         self.assertIsNone(g.measure_pair(a, b, None))
 
+    def test_a_three_centimetre_step_survives_float_error(self):
+        a = surface('a', 'asphalt', square(0, 0, 2, 2), extra=0.27)
+        b = surface('b', 'concrete', square(0.2, 0.2, 1.8, 1.8), extra=0.30)
+        self.assertFalse(g.in_fighting_band(0.30 - 0.27))
+        self.assertIsNone(g.measure_pair(a, b, None))
+
+    def test_a_clipped_midpoint_does_not_drop_the_whole_segment(self):
+        def mask(x, _z):
+            return not (4 < x < 6)
+        length = g.polyline_length([(0, 0), (10, 0)], mask)
+        self.assertAlmostEqual(length, 8, delta=0.5)
+        self.assertEqual(g.polyline_length([(0, 0), (10, 0)], lambda _x, _z: False), 0)
+
+    def test_a_masked_out_edge_is_not_penetration(self):
+        a = surface('a', 'lawn', square(0, 0, 2, 2))
+        b = surface('b', 'pebble', square(1.9, 0.5, 3, 1.5))
+        a.mask = lambda _x, _z: False
+        self.assertIsNone(g.measure_pair(a, b, None))
+
+    def test_terrace_face_height_is_above_the_floor(self):
+        self.assertAlmostEqual(g.height_above_floor(0.8, 0.45, 0.035), 0.385)
+        self.assertLess(g.height_above_floor(0.8, 0.45, 0.035), g.MIN_WALL_M)
+
+    def test_a_closed_conflict_that_comes_back_is_new(self):
+        row = {'id': 'ground-overlap-x', 'areaM2': 1, 'penetrationM': 0.1, 'gapM': 0}
+        fresh, grown = g.compare([row], {'conflicts': [row]}, retired={'ground-overlap-x'})
+        self.assertEqual([item['id'] for item in fresh], ['ground-overlap-x'])
+        self.assertEqual(grown, [])
+
     def test_a_thin_strip_deeper_than_five_centimetres_conflicts(self):
         a = surface('a', 'lawn', square(0, 0, 2, 2))
         b = surface('b', 'pebble', square(1.94, 0.5, 2.6, 1.5))

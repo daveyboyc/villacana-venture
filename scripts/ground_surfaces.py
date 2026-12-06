@@ -157,14 +157,28 @@ def ribbon(points, width):
     return edge(points, 1, width) + edge(points, -1, width)[::-1]
 
 
-def polyline_length(points, mask=None):
+def polyline_length(points, mask=None, step=0.5):
+    """Length of the centreline that the clip still draws.
+
+    A segment is not dropped because its midpoint is clipped. Only the samples
+    that fail the mask are left out, and the length is zero when the whole
+    centreline is masked.
+    """
     total = 0.0
     for a, b in zip(points, points[1:]):
-        if mask is not None:
-            mx, mz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-            if not mask(mx, mz):
-                continue
-        total += hypot(b[0] - a[0], b[1] - a[1])
+        length = hypot(b[0] - a[0], b[1] - a[1])
+        if length <= 0:
+            continue
+        if mask is None:
+            total += length
+            continue
+        pieces = max(1, int(math.ceil(length / step)))
+        kept = 0
+        for k in range(pieces):
+            t = (k + 0.5) / pieces
+            if mask(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t):
+                kept += 1
+        total += length * kept / pieces
     return total
 
 
@@ -269,6 +283,21 @@ class WallSeg:
     white: bool
 
 
+def in_fighting_band(gap):
+    """Under 3 cm. A float that lands on 3 cm (0.30 - 0.27) is a step, not a fight."""
+    return gap < VERT_M - 1e-6
+
+
+def height_above_floor(face_height, rise, coping=0.0):
+    """How far a terrace face stands above the patio floor, coping included.
+
+    face.height and rise are both measured from the ground at the terrace base.
+    The floor sits at the rise, so a face of 0.8 m beside a 0.45 m floor is
+    0.35 m above the patio, not a 0.8 m enclosure.
+    """
+    return max(0.0, float(face_height) - float(rise)) + float(coping or 0)
+
+
 def constant_gap(a, b):
     if a.absolute is not None and b.absolute is not None:
         return abs(a.absolute - b.absolute)
@@ -342,7 +371,7 @@ def longest_run(samples, open_flags):
 def measure_pair(a, b, terrain):
     """Return a conflict dict, or None. Same-id parts are one surface and are not paired."""
     cg = constant_gap(a, b)
-    if cg is not None and cg >= VERT_M:
+    if cg is not None and not in_fighting_band(cg):
         return None
     if not boxes_overlap(a.bbox, b.bbox):
         return None
@@ -376,7 +405,7 @@ def measure_pair(a, b, terrain):
                 if a.contains(x, z) and b.contains(x, z):
                     da = a.boundary_dist(x, z)
                     db = b.boundary_dist(x, z)
-                    near = cg is None and gap_at(a, b, x, z, terrain) < VERT_M
+                    near = cg is None and in_fighting_band(gap_at(a, b, x, z, terrain))
                     if da is not None and db is not None and da > INSET_M and db > INSET_M and (cg is not None or near):
                         count += 1
                         sx += x
@@ -389,9 +418,11 @@ def measure_pair(a, b, terrain):
         for src, dst in ((a, b), (b, a)):
             for outer, _holes in src.polys:
                 for x, z in edge_samples(outer, 0.3):
+                    if src.mask is not None and not src.mask(x, z):
+                        continue
                     if not dst.contains(x, z):
                         continue
-                    if cg is None and gap_at(a, b, x, z, terrain) >= VERT_M:
+                    if cg is None and not in_fighting_band(gap_at(a, b, x, z, terrain)):
                         continue
                     d = dst.boundary_dist(x, z)
                     if d is not None and d > pen:
@@ -580,15 +611,29 @@ def find_conflicts(surfaces, patios, walls, buildings, terrain, photos):
     return found
 
 
-def compare(found, baseline):
-    """New ids fail. Growth fails. A baseline id the model no longer reports is a fix, and passes."""
+def retired_ids(root=ROOT):
+    """Conflicts already closed or fixed. A later return is a new failure."""
+    path = root / 'data' / 'discrepancies.json'
+    if not path.exists():
+        return set()
+    return {item['id'] for item in load(path).get('discrepancies', [])
+            if str(item.get('id', '')).startswith('ground-') and item.get('status') in ('fixed', 'closed')}
+
+
+def compare(found, baseline, retired=()):
+    """New ids fail. Growth fails. A baseline id the model no longer reports is a fix, and passes.
+
+    retired ids have been closed or fixed. They no longer grandfather a conflict:
+    if the same id comes back, it is new again.
+    """
+    retired = set(retired)
     previous = {row['id']: row for row in baseline.get('conflicts', [])}
     current = {row['id']: row for row in found}
-    fresh = [current[i] for i in sorted(current) if i not in previous]
+    fresh = [current[i] for i in sorted(current) if i not in previous or i in retired]
     grown = []
     for i, row in current.items():
         old = previous.get(i)
-        if old is None:
+        if old is None or i in retired:
             continue
         if (row['areaM2'] > old.get('areaM2', 0) + AREA_GROWTH_M2
                 or row['penetrationM'] > old.get('penetrationM', 0) + PEN_GROWTH_M
@@ -1265,7 +1310,9 @@ def add_terraces(root, surfaces, patios, walls, terrain, area_of):
         if not is_patio_feature(terrace['id'], terrace.get('name', '')):
             continue
         face = terrace.get('face') or {}
-        height = float(face.get('height') or terrace.get('rise') or 0)
+        rise = float(terrace.get('rise') or 0)
+        coping = (face.get('coping') or {}).get('height') or 0
+        height = height_above_floor(face.get('height') or rise, rise, coping)
         white = face.get('finish') != 'sandstone'
         ring = [(p[0], p[1]) for p in terrace['outline']]
         edges = terrace.get('edges') or []
@@ -1427,8 +1474,19 @@ def discrepancy_for(row):
         'kind': kind,
         'description': '. '.join(bits) + '.',
         'sources': ['map:ground'],
+        # features stays empty. model_loop prefixes every entry with model:, and
+        # these ids (road:picasso:margin, a ground-plan file key) are not model
+        # nodes. An open completeness item would also mark those features disputed.
+        # groundFeatures keeps the pair for the loop without a dangling edge.
         'features': [],
         'groundFeatures': row['features'],
+        'at': [round(row['at'][0], 2), round(row['at'][1], 2)],
+        'position': {
+            'at': [round(row['at'][0], 2), round(row['at'][1], 2)],
+            'uncertaintyM': 0.25,
+            'basis': 'model footprint, not a photo survey',
+            'limits': 'About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position.',
+        },
         'task': 'ground-surface-conflicts',
         'status': 'open',
         'requests': [],
@@ -1449,8 +1507,10 @@ def queue_task(photos):
         'kind': 'structure',
         'title': 'One ground surface per patch, tunnel patio floors, and white patio walls',
         'photos': photos,
+        'standing': True,
         'build': 'Fix the single worst open discrepancy whose id starts with ground-. '
-                 'Worst means the largest overlap area, then the deepest penetration, then the longest unwalled patio run. '
+                 'Rank a fresh `python3 scripts/ground_surfaces.py --json` by overlap area, then penetration, then open run. '
+                 'data/discrepancies.json only says which ids are still open; do not rank the stored measure if a fresh run disagrees. '
                  'One conflict per pull request. Give each patch one surface and meet the neighbour on a clean edge, kerb or step. '
                  'Switch a patio floor to the tunnel paving (silviaPavingMaterial in src/silvia-paving.ts) unless a floorException '
                  'with catalogue photo evidence and a note is recorded on that patio. Close an open patio side with a white wall: '
@@ -1468,8 +1528,8 @@ def queue_task(photos):
         'features': [],
         'dependsOn': ['ground-plan-framework'],
         'status': 'open',
-        'notes': 'Standing task. Each pull request fixes one open ground-* discrepancy and leaves this task open until none remain. '
-                 'Sort by measure.areaM2, then measure.penetrationM, then measure.gapM.',
+        'notes': 'Standing task. Each pull request fixes one open ground-* discrepancy and leaves this task open until a fresh run reports none. '
+                 'The photos on this task show the tunnel floor. Check the conflict you pick from that area\'s own cameras.',
     }
 
 
@@ -1552,7 +1612,7 @@ def main(argv=None):
         if not BASELINE.exists():
             print('missing data/ground_surface_baseline.json', file=sys.stderr)
             return 1
-        fresh, grown = compare(rows, load(BASELINE))
+        fresh, grown = compare(rows, load(BASELINE), retired_ids())
         for row in fresh:
             print(f'new {row["id"]} {row["detail"]}', file=sys.stderr)
         for row in grown:

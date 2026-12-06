@@ -103,9 +103,11 @@ patio surface is allowed only where a photo shows it, recorded on the patio as
 `floorException: {material, evidence: [catalogue photo ids], note}`.
 
 Every patio is fully closed by white walls, whether or not it has been
-photo-checked. A white wall at least 0.5 m high closes its side: that is above
-a kerb, a verge or a planter lip, and it includes a photographed low wall such
-as the 0.58 m Picasso front walls. Use the photographed height where it has
+photo-checked. A white wall at least 0.5 m above the patio floor closes its
+side, coping included: that is above a kerb, a verge or a planter lip, and it
+includes a photographed low wall such as the 0.58 m Picasso front walls. A
+terrace face measured from the ground is only the part that stands above the
+floor. Use the photographed height where it has
 been measured. Otherwise infer a wall about 1.5 m high (the ground-plan wall
 default) and mark it inferred. Leave a gap only for an opening or a gate a
 photo shows. A standing house closes its own side. A path, planter, bed or

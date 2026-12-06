@@ -3081,11 +3081,11 @@
     "Facades: 0 of 597 kit parts traced from photos.",
     "How sure: 1 photographed, 17 estimated, 4 inferred, 5 known gaps.",
     "Placement: 0 of 22 features verified, 4 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 40 still open; 14 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 41 still open; 14 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 40,
+     "ready": 41,
      "needs-evidence": 0,
      "needs-source-access": 0,
      "awaiting-review": 0,
@@ -4246,11 +4246,11 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 129 photographed, 273 estimated, 67 inferred, 49 known gaps.",
     "Placement: 0 of 705 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 335 still open; 69 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 336 still open; 69 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 315,
+     "ready": 316,
      "needs-evidence": 16,
      "needs-source-access": 0,
      "awaiting-review": 4,

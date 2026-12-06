@@ -299,10 +299,15 @@ def issue_body(t,spec,catalog):
     lines+=['','## Build','',t['build'],'','## Do not','',t['avoid'],'','## Done when','']
     lines+=[f'- [ ] {a}' for a in t['accept']]
     lines+=['- [ ] Standard checks in `docs/HANDOVER.md` pass (source checks, build, both browser tests)',
-            '- [ ] New features cite their photos in `evidence`; area notes updated; `build_references.py --check` passes',
-            f"- [ ] `data/build_queue.json`: `{t['id']}` set to done",
-            '- [ ] Geometry work declares changed feature IDs in `features`; each has a fresh measured placement packet with independent approval; discrepancies resolved in `data/placement_reviews.json`',
-            '- [ ] Before/after renders from each photo\'s camera (`scripts/shoot_views.cjs <photos> --task=<id> --as=before|after`), each compared with its photo and recorded in `data/photo_checks.json` (matches, or differs with an open follow-up task); `--check` fails without them']
+            '- [ ] New features cite their photos in `evidence`; area notes updated; `build_references.py --check` passes']
+    if t.get('standing'):
+        lines+=[f"- [ ] Leave `{t['id']}` open while any of its discrepancies are open. Set it to done only when a fresh run reports none.",
+                '- [ ] Geometry work declares changed feature IDs in `features`; each has a fresh measured placement packet with independent approval; discrepancies resolved in `data/placement_reviews.json`',
+                '- [ ] Before/after renders from cameras that show the conflict being fixed (that area\'s own brief, not only the photos listed on this standing task). Record them with `scripts/shoot_views.cjs <photos> --task=<id> --as=before|after` in `data/photo_checks.json`']
+    else:
+        lines+=[f"- [ ] `data/build_queue.json`: `{t['id']}` set to done",
+                '- [ ] Geometry work declares changed feature IDs in `features`; each has a fresh measured placement packet with independent approval; discrepancies resolved in `data/placement_reviews.json`',
+                '- [ ] Before/after renders from each photo\'s camera (`scripts/shoot_views.cjs <photos> --task=<id> --as=before|after`), each compared with its photo and recorded in `data/photo_checks.json` (matches, or differs with an open follow-up task); `--check` fails without them']
     if t.get('dependsOn'):lines+=['',f"Depends on: {', '.join('`'+d+'`' for d in t['dependsOn'])}"]
     return '\n'.join(lines)+'\n'
 

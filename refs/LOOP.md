@@ -42,8 +42,8 @@ ready: 13, needs-evidence: 4, needs-source-access: 0, awaiting-review: 1, accept
 
 ready: 4, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepted: 0
 
+- **ready** `ground-patio-enclosure-0177a05bcf`: longest unwalled run 19.34 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-130.3, 81.6). features middle-pool-north-terrace. open run 19.34 m.
 - **ready** `ground-patio-enclosure-0cc671cc65`: longest unwalled run 11.64 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-123.0, 80.1). features middle-pool-curved-hedge-patio. open run 11.64 m.
-- **ready** `ground-patio-enclosure-0177a05bcf`: longest unwalled run 10.39 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-130.3, 81.6). features middle-pool-north-terrace. open run 10.39 m.
 - **ready** `ground-patio-material-5af2c14b8c`: patio floor is not the tunnel paving (src/silvia-paving.ts) and has no photo-backed floorException. at (-123.0, 80.1). features middle-pool-curved-hedge-patio. materials crazy-paving.
 - **ready** `ground-patio-material-b7fde09c6e`: patio floor is not the tunnel paving (src/silvia-paving.ts) and has no photo-backed floorException. at (-130.3, 81.6). features middle-pool-north-terrace. materials crazy-paving.
 - Ready task: `ground-plan-middle-pool` — Middle pool: smooth paths, patios and green spaces with their edges and boundaries
@@ -414,7 +414,7 @@ ready: 27, needs-evidence: 2, needs-source-access: 0, awaiting-review: 0, accept
 
 ready: 15, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepted: 0
 
-- **ready** `ground-overlap-2a57f4736f`: road-margin overlaps terracotta-road. at (-116.3, 93.8). features road:eva:margin, road:eva:surface. materials road-margin, terracotta-road. overlap 121.81 m². penetration 0.06 m. vertical gap 0.02 m.
+- **ready** `ground-overlap-2a57f4736f`: road-margin overlaps terracotta-road. at (-116.3, 93.8). features road:eva:margin, road:eva:surface. materials road-margin, terracotta-road. overlap 107.521 m². penetration 0.06 m. vertical gap 0.02 m.
 - **ready** `ground-overlap-a5555f4ad3`: road-margin overlaps terracotta-road. at (-151.6, 154.9). features road:eva-west-footpath:margin, road:eva-west-footpath:surface. materials road-margin, terracotta-road. overlap 42.908 m². penetration 0.06 m. vertical gap 0.02 m.
 - **ready** `ground-overlap-32fcf52aa9`: road-margin overlaps asphalt. at (-152.6, 153.2). features road:eva-west-footpath:margin, parking:bay:2. materials road-margin, asphalt. overlap 4.312 m². penetration 1.217 m. vertical gap 0.025 m.
 - **ready** `ground-overlap-4205cc41ef`: terracotta-road overlaps asphalt. at (-152.6, 153.2). features road:eva-west-footpath:surface, parking:bay:2. materials terracotta-road, asphalt. overlap 4.125 m². penetration 1.157 m. vertical gap 0.005 m.
@@ -435,7 +435,7 @@ ready: 15, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accept
 
 ## Patricia, Silvia, Jorge, Teodoro Rojo and Guillermo
 
-ready: 40, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepted: 0
+ready: 41, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepted: 0
 
 - **ready** `jorge-planter-gaps-vs-aerial`: On the north side of Calle Jorge the Esri and Google aerials show a white patio wall square to the lane at about 111.1 m, from the house corner of 6364401UF1366S_part2 to the planters, and the first brick entrance about 2 m west of it. The model's planter entrances (data/jorge_lane.json boundary gaps 112.4-113.5 and 114.7-115.8 m, with their number niches) were placed from photo pins (±2-5 m), and the garden end placed the same way proved 4 m too far east. Built as they are, a wall at 111.1 m would stand between the first entrance and the patio IMG_2230 shows it leading into, so that wall is left out (independent review, docs/reviews/lane-walls/). Needs the planter entrances re-placed against the aerial or a square-on photo (photo request jorge-east-square-on); walls at 117.5 and 124.5 m should be re-checked against them then.
 - **ready** `ground-overlap-234c1ce499`: road-margin overlaps terracotta-road. at (-20.5, 125.7). features road:jorge:margin, road:jorge:surface. materials road-margin, terracotta-road. overlap 163.541 m². penetration 0.06 m. vertical gap 0.02 m.
@@ -443,6 +443,7 @@ ready: 40, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accept
 - **ready** `ground-overlap-07476c4295`: road-margin overlaps terracotta-road. at (-14.3, 135.8). features road:guillermo:margin, road:guillermo:surface. materials road-margin, terracotta-road. overlap 118.872 m². penetration 0.06 m. vertical gap 0.015 m.
 - **ready** `ground-overlap-a787e5782f`: road-margin overlaps terracotta-road. at (-57.6, 147.2). features road:teodoro-rojo:margin, road:teodoro-rojo:surface. materials road-margin, terracotta-road. overlap 101.229 m². penetration 0.06 m. vertical gap 0.02 m.
 - **ready** `ground-overlap-92c296a9e9`: road-margin overlaps terracotta-road. at (-94.3, 168.5). features road:silvia-south:margin, road:silvia-south:surface. materials road-margin, terracotta-road. overlap 49.866 m². penetration 0.06 m. vertical gap 0.02 m.
+- **ready** `ground-overlap-ea9033eb53`: road-margin overlaps terracotta-road. at (-110.6, 129.8). features road:silvia-north:margin, road:silvia-north:surface. materials road-margin, terracotta-road. overlap 16.729 m². penetration 0.06 m. vertical gap 0.02 m.
 - **ready** `ground-duplicate-b75e5c9d1a`: road-margin overlaps road-margin. at (-79.3, 110.5). features road:patricia:margin, road:teodoro-rojo:margin. materials road-margin, road-margin. overlap 1.625 m². penetration 0.608 m. vertical gap 0.0 m.
 - **ready** `ground-overlap-2a21abdfe1`: terracotta-road overlaps road-margin. at (-79.2, 110.5). features road:patricia:surface, road:teodoro-rojo:margin. materials terracotta-road, road-margin. overlap 1.438 m². penetration 0.607 m. vertical gap 0.02 m.
 - **ready** `ground-overlap-c92265f15a`: road-margin overlaps terracotta-road. at (-79.3, 110.5). features road:patricia:margin, road:teodoro-rojo:surface. materials road-margin, terracotta-road. overlap 1.438 m². penetration 0.548 m. vertical gap 0.02 m.
@@ -516,7 +517,7 @@ ready: 0, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepte
 
 ## The whole resort
 
-ready: 315, needs-evidence: 16, needs-source-access: 0, awaiting-review: 4, accepted: 0
+ready: 316, needs-evidence: 16, needs-source-access: 0, awaiting-review: 4, accepted: 0
 
 - **needs-evidence** `loira-outer-frontage`: The outside face of the resort wall, the opposite frontage and the western continuation are only partly visible. The width, opening station and wall foot cannot be fixed from the current unsolved cameras.
 - **awaiting-review** `north-deck-shape`: Compare the current water/construction/deck edges separately, including the squared deck tongue east of the steps. The approved loop PRD records this difference; measure the current model before correcting it.
@@ -571,17 +572,18 @@ ready: 315, needs-evidence: 16, needs-source-access: 0, awaiting-review: 4, acce
 - **ready** `ground-overlap-89c3814ce8`: asphalt overlaps road-margin. at (-4.8, 59.3). features ground_plan_picasso.json:picasso-beach-road-forecourt, road:picasso:margin. materials asphalt, road-margin. overlap 162.562 m². penetration 5.594 m. vertical gap 0.02 m.
 - **ready** `ground-duplicate-ee6ffc2e4f`: asphalt overlaps asphalt. at (-4.8, 59.3). features ground_plan_picasso.json:picasso-beach-road-forecourt, road:picasso:surface. materials asphalt, asphalt. overlap 155.375 m². penetration 5.766 m. vertical gap 0.003 m.
 - **ready** `ground-overlap-624f0dbfd7`: road-margin overlaps terracotta-road. at (-78.8, 110.2). features road:patricia:margin, road:patricia:surface. materials road-margin, terracotta-road. overlap 152.631 m². penetration 0.06 m. vertical gap 0.02 m.
-- **ready** `ground-overlap-2a57f4736f`: road-margin overlaps terracotta-road. at (-116.3, 93.8). features road:eva:margin, road:eva:surface. materials road-margin, terracotta-road. overlap 121.81 m². penetration 0.06 m. vertical gap 0.02 m.
 - **ready** `ground-overlap-07476c4295`: road-margin overlaps terracotta-road. at (-14.3, 135.8). features road:guillermo:margin, road:guillermo:surface. materials road-margin, terracotta-road. overlap 118.872 m². penetration 0.06 m. vertical gap 0.015 m.
 - **ready** `ground-overlap-67b6e1f120`: road-margin overlaps asphalt. at (18.9, 85.6). features road:picasso-beach-lane:margin, road:picasso-beach-lane:surface. materials road-margin, asphalt. overlap 113.687 m². penetration 0.175 m. vertical gap 0.023 m.
 - **ready** `ground-overlap-34026111e1`: road-margin overlaps asphalt. at (-87.7, -82.4). features road:bolivia:margin, road:bolivia:surface. materials road-margin, asphalt. overlap 112.202 m². penetration 0.175 m. vertical gap 0.023 m.
 - **ready** `ground-overlap-ac4f5bcb97`: road-margin overlaps terracotta-road. at (-112.3, 33.1). features road:alberto:margin, road:alberto:surface. materials road-margin, terracotta-road. overlap 107.524 m². penetration 0.06 m. vertical gap 0.02 m.
+- **ready** `ground-overlap-2a57f4736f`: road-margin overlaps terracotta-road. at (-116.3, 93.8). features road:eva:margin, road:eva:surface. materials road-margin, terracotta-road. overlap 107.521 m². penetration 0.06 m. vertical gap 0.02 m.
 - **ready** `ground-overlap-a787e5782f`: road-margin overlaps terracotta-road. at (-57.6, 147.2). features road:teodoro-rojo:margin, road:teodoro-rojo:surface. materials road-margin, terracotta-road. overlap 101.229 m². penetration 0.06 m. vertical gap 0.02 m.
 - **ready** `ground-overlap-65310da89f`: road-margin overlaps terracotta-road. at (-137.8, 89.4). features road:elena-south:margin, road:elena-south:surface. materials road-margin, terracotta-road. overlap 56.479 m². penetration 0.06 m. vertical gap 0.02 m.
 - **ready** `ground-overlap-8c6da0cb87`: road-margin overlaps terracotta-road. at (-163.0, 7.8). features road:isabel:margin, road:isabel:surface. materials road-margin, terracotta-road. overlap 50.476 m². penetration 0.06 m. vertical gap 0.02 m.
 - **ready** `ground-overlap-92c296a9e9`: road-margin overlaps terracotta-road. at (-94.3, 168.5). features road:silvia-south:margin, road:silvia-south:surface. materials road-margin, terracotta-road. overlap 49.866 m². penetration 0.06 m. vertical gap 0.02 m.
 - **ready** `ground-overlap-854bdb555e`: road-margin overlaps terracotta-road. at (-145.1, 52.7). features road:elena-north:margin, road:elena-north:surface. materials road-margin, terracotta-road. overlap 46.887 m². penetration 0.06 m. vertical gap 0.02 m.
 - **ready** `ground-overlap-a5555f4ad3`: road-margin overlaps terracotta-road. at (-151.6, 154.9). features road:eva-west-footpath:margin, road:eva-west-footpath:surface. materials road-margin, terracotta-road. overlap 42.908 m². penetration 0.06 m. vertical gap 0.02 m.
+- **ready** `ground-overlap-ea9033eb53`: road-margin overlaps terracotta-road. at (-110.6, 129.8). features road:silvia-north:margin, road:silvia-north:surface. materials road-margin, terracotta-road. overlap 16.729 m². penetration 0.06 m. vertical gap 0.02 m.
 - **ready** `ground-overlap-6c759afab6`: turf overlaps terracotta. at (-93.7, -3.3). features picasso-patio-m3-lawn, picasso-patio-m3-apron. materials turf, terracotta. overlap 14.062 m². penetration 2.202 m. vertical gap 0.014 m.
 - **ready** `ground-overlap-1c3e6197c3`: turf overlaps terracotta. at (-89.8, 10.1). features picasso-patio-m5-lawn, picasso-patio-m5-apron. materials turf, terracotta. overlap 13.875 m². penetration 2.203 m. vertical gap 0.014 m.
 - **ready** `ground-overlap-4eb32e7eab`: turf overlaps terracotta. at (-103.5, -12.7). features picasso-patio-m1-lawn, picasso-patio-m1-apron. materials turf, terracotta. overlap 13.812 m². penetration 2.2 m. vertical gap 0.014 m.
@@ -800,8 +802,8 @@ ready: 315, needs-evidence: 16, needs-source-access: 0, awaiting-review: 4, acce
 - **ready** `ground-duplicate-c1cdb0a184`: terracotta overlaps terracotta. at (-117.7, -44.7). features picasso-patio-n1-apron, picasso-patio-n1-walk. materials terracotta, terracotta. penetration 0.05 m. vertical gap 0.002 m.
 - **ready** `ground-duplicate-d791019a43`: terracotta overlaps terracotta. at (-67.1, 37.6). features picasso-patio-s4-apron, picasso-patio-s4-walk. materials terracotta, terracotta. penetration 0.05 m. vertical gap 0.002 m.
 - **ready** `ground-duplicate-eb1b4f4614`: terracotta overlaps terracotta. at (-93.5, -5.2). features picasso-patio-m3-apron, picasso-patio-m3-walk. materials terracotta, terracotta. penetration 0.05 m. vertical gap 0.002 m.
+- **ready** `ground-patio-enclosure-0177a05bcf`: longest unwalled run 19.34 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-130.3, 81.6). features middle-pool-north-terrace. open run 19.34 m.
 - **ready** `ground-patio-enclosure-0cc671cc65`: longest unwalled run 11.64 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-123.0, 80.1). features middle-pool-curved-hedge-patio. open run 11.64 m.
-- **ready** `ground-patio-enclosure-0177a05bcf`: longest unwalled run 10.39 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-130.3, 81.6). features middle-pool-north-terrace. open run 10.39 m.
 - **ready** `ground-patio-enclosure-a9b5f0cc37`: longest unwalled run 9.87 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-172.0, 6.8). features north-pool-north-patios. open run 9.87 m.
 - **ready** `ground-patio-enclosure-d4eda5df62`: longest unwalled run 7.68 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-126.9, 195.4). features dali-west-patio-1. open run 7.68 m.
 - **ready** `ground-patio-enclosure-56016f8b72`: longest unwalled run 5.75 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-123.7, 201.0). features dali-west-patio-2. open run 5.75 m.
