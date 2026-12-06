@@ -88,11 +88,13 @@ uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
 
 ## Merging
 
-Dave's rule: never wait for him. When your work is done and its checks pass, merge
-your own PR into `main` yourself (or push straight to `main`) and push. Do not leave
-a PR open for approval. If a check is red for a reason outside your change, such as
-the placement gate flagging a renderer edit, merge anyway and record in one PR
-comment what failed and why.
+Dave's rule (updated 2026-12-06): never wait for him, but merge only on green.
+When your work is done, open a PR and wait for its checks. If every check passes
+and none fails, merge it into `main` yourself and go straight on to the next item
+in the build queue. If any check fails, even one that looks unrelated to your
+change, do not merge: fix the failure on the PR (or, if it is already failing on
+`main`, fix it first as its own PR), then merge once everything is green. Never
+force-push, and do not push straight to `main`.
 
 ## Build queue
 
