@@ -212,6 +212,13 @@ class PatioRules(unittest.TestCase):
         self.assertTrue(any(h['kind'] == 'patio-wall-colour' for h in hits))
         self.assertFalse(any(h['kind'] == 'patio-enclosure' for h in hits))
 
+    def test_each_non_white_wall_is_flagged(self):
+        walls = self.walls()
+        walls[0] = g.WallSeg('sand', walls[0].a, walls[0].b, 1.5, False)
+        walls[2] = g.WallSeg('brick', walls[2].a, walls[2].b, 1.5, False)
+        hits = [h for h in g.patio_enclosure_conflicts([self.patio()], walls, []) if h['kind'] == 'patio-wall-colour']
+        self.assertEqual(sorted(h['features'][1] for h in hits), ['brick', 'sand'])
+
     def test_a_declared_opening_is_not_a_missing_wall(self):
         # The south side is open, and an opening centred on it is as wide as that side.
         patio = self.patio(openings=[(2, 0, 4)])

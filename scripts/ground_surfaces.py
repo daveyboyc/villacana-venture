@@ -592,7 +592,8 @@ def patio_enclosure_conflicts(patios, walls, buildings):
             continue
         samples = perimeter_samples(patio.ring)
         open_flags = []
-        coloured = None
+        coloured = []
+        seen_colour = set()
         for x, z, _length in samples:
             if opening_covers(patio, x, z) or building_covers(buildings, x, z):
                 open_flags.append(False)
@@ -604,8 +605,9 @@ def patio_enclosure_conflicts(patios, walls, buildings):
                 if dist_seg(x, z, wall.a[0], wall.a[1], wall.b[0], wall.b[1]) > COVER_M:
                     continue
                 covered = True
-                if not wall.white and coloured is None:
-                    coloured = wall
+                if not wall.white and wall.id not in seen_colour:
+                    seen_colour.add(wall.id)
+                    coloured.append(wall)
             open_flags.append(not covered)
         gap, gap_at_point = longest_run(samples, open_flags)
         centre = (sum(p[0] for p in patio.ring) / len(patio.ring), sum(p[1] for p in patio.ring) / len(patio.ring))
@@ -614,11 +616,11 @@ def patio_enclosure_conflicts(patios, walls, buildings):
                 'patio-enclosure', [patio.id], [], gap_at_point or centre, patio.area, gap_m=gap,
                 detail=f'longest unwalled run {gap:.2f} m (white wall ≥ {MIN_WALL_M:.1f} m above the floor, or a standing house, or a declared opening)',
             ))
-        if coloured is not None:
-            wall_at = ((coloured.a[0] + coloured.b[0]) / 2, (coloured.a[1] + coloured.b[1]) / 2)
+        for wall in coloured:
+            wall_at = ((wall.a[0] + wall.b[0]) / 2, (wall.a[1] + wall.b[1]) / 2)
             found.append(conflict(
-                'patio-wall-colour', [patio.id, coloured.id], [], wall_at, patio.area,
-                detail=f'{coloured.id} is along the patio and is not white',
+                'patio-wall-colour', [patio.id, wall.id], [], wall_at, patio.area,
+                detail=f'{wall.id} is along the patio and is not white',
             ))
     return found
 
