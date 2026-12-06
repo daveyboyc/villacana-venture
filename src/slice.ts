@@ -80,7 +80,7 @@ import { addSeaside, makeSeaside, type Seaside } from "./seaside";
 import { drapeScene, groundSheet, refine, siteY, siteYLowered, siteYStreet } from "./terrain";
 import mainPoolLayout from "../data/main_pool.json";
 import { accessWallRings, addPoolAccess, poolGroundY, lowerPoolRing, lowerPoolHoles, poolTerraceRing, lowerPoolSurface, gardenFallSurface, sheetCutRing, LOWER_POOL_Y, POOL_TERRACE_ID } from "./pool-levels";
-import { addRestaurantInteriors, restaurantFixtureRings, restaurantFloorRings, restaurantGroundParts, restaurantShell, restaurantWalkOffset, restaurantWallHeight } from "./restaurant-interiors";
+import { addRestaurantInteriors, restaurantFixtureRings, restaurantFloorHoles, restaurantGroundParts, restaurantInView, restaurantShell, restaurantWalkOffset, restaurantWallHeight } from "./restaurant-interiors";
 import { addLoweredLanes, laneDrop, loweredRoads, onLoweredLane } from "./lowered-lanes";
 import { addSeafrontFence, seafrontFenceRings } from "./seafront-fence";
 import { addPicassoLawnWall, picassoLawnWallRings } from "./picasso-lawn-wall";
@@ -225,6 +225,7 @@ async function boot(): Promise<void> {
     return Math.hypot(c.x - centre.x, c.z - centre.z) < RADIUS + 25;
   };
   const buildings = skeleton.buildings.filter((b) => near(b.ring));
+  const restaurants = restaurantInView(buildings);
   inspectLoader?.note("map", `${buildings.length} buildings · ${shown.length} pools`);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !shotgunMode });
@@ -280,7 +281,7 @@ async function boot(): Promise<void> {
   const drawDistance=shotgunMode&&!photoView&&!pageQuery.has("export")&&Number.isFinite(lodScale)&&lodScale>0;
   const detailSteps:{label:string;build:DetailBuild;spatial?:boolean}[]=[];
   await loadStep(15, 25, "Building terrain, sky & pools…", "terrain");
-  const planting=await addGround(scene, skeleton, centre, poolRings,buildings.some(b=>b.id===SILVIA_HOST));
+  const planting=await addGround(scene, skeleton, centre, poolRings,buildings.some(b=>b.id===SILVIA_HOST),restaurants);
   if(planting)detailSteps.push({label:"courtyard planting & trees",build:planting,spatial:true});
   addFrontageDivisions(scene);
   if (seaside && skeleton.seafront) addSeaside(scene, skeleton.seafront, seaside, centre, RADIUS + 25, (x, z) => siteY(x, z) + poolGroundY(x, z) + laneDrop(lowered, x, z));
@@ -471,7 +472,7 @@ async function boot(): Promise<void> {
   // Covered walk-throughs remain open; traced patio walls use their own rings.
   const solidBuildings = buildings.filter((b) => !b.passage && b.floors>0);
   const buildingParts=solidBuildings.flatMap(b=>restaurantGroundParts(b, southPoolGroundParts(b,silviaGroundParts(b))).map(p=>({...p,id:b.id})));
-  const solids = new Solids([...buildingParts.map((b) => b.id===POOL_TERRACE_ID?poolTerraceRing:b.ring), ...restaurantFixtureRings(), ...silviaWallRings(), ...fenceRings, ...cervantesPatioWallRings(),...cervantesNorthPartitionRings(),...gardenDoorRings(),...elenaNorthRings(),...coastalWallRings(), ...accessWallRings(), ...seaWallRings(skeleton.seaWall?.points ?? [], seaside ? paseoWallCovers : undefined), ...(seaside ? paseoWallRings() : []), ...(seaside && mainPool ? seafrontFenceRings() : []), ...(mainPool ? lawnSolidRings() : []), ...(mainPool ? picassoLawnWallRings() : []), barrakaBarbecueBoat], Object.fromEntries(buildingParts.flatMap((b,i)=>b.id===POOL_TERRACE_ID?[[i,-0.5]]:[])), Object.fromEntries(buildingParts.map((b,i)=>[i,b.holes])));
+  const solids = new Solids([...buildingParts.map((b) => b.id===POOL_TERRACE_ID?poolTerraceRing:b.ring), ...(restaurants ? restaurantFixtureRings() : []), ...silviaWallRings(), ...fenceRings, ...cervantesPatioWallRings(),...cervantesNorthPartitionRings(),...gardenDoorRings(),...elenaNorthRings(),...coastalWallRings(), ...accessWallRings(), ...seaWallRings(skeleton.seaWall?.points ?? [], seaside ? paseoWallCovers : undefined), ...(seaside ? paseoWallRings() : []), ...(seaside && mainPool ? seafrontFenceRings() : []), ...(mainPool ? lawnSolidRings() : []), ...(mainPool ? picassoLawnWallRings() : []), barrakaBarbecueBoat], Object.fromEntries(buildingParts.flatMap((b,i)=>b.id===POOL_TERRACE_ID?[[i,-0.5]]:[])), Object.fromEntries(buildingParts.map((b,i)=>[i,b.holes])));
   const start = centroid(pool.ring);
   const spawn = findSpawn(start, pool.ring, buildings, poolRings);
   let inspectAt: { x: number; z: number; distance: number; pitch: number } | null = null;
@@ -551,7 +552,7 @@ async function boot(): Promise<void> {
   if (at) { spawn[0] = at[0]; spawn[1] = at[1]; }
   if (look) { start.x = look[0]; start.z = look[1]; }
   player.place(spawn[0], spawn[1], 0);
-  const baseGround = (x:number,z:number):number => host && inSilviaFloor(x,z) ? silviaY+.06 : seaside?.inZone(x,z) ? seaside.y(x,z) + 0.06 : siteY(x,z) + stepsGroundOffset(x,z) + elenaWalkwayGroundOffset(x,z) + raisedTerraceGroundOffset(x,z) + doorSillsGroundOffset(x,z) + gardenGroundOffset(x,z,skeleton.boundaryReference) + poolGroundY(x,z) + restaurantWalkOffset(x,z) + (skeleton.boundaryReference ? referenceGroundHeight(skeleton.boundaryReference,x,z) : 0.06);
+  const baseGround = (x:number,z:number):number => host && inSilviaFloor(x,z) ? silviaY+.06 : seaside?.inZone(x,z) ? seaside.y(x,z) + 0.06 : siteY(x,z) + stepsGroundOffset(x,z) + elenaWalkwayGroundOffset(x,z) + raisedTerraceGroundOffset(x,z) + doorSillsGroundOffset(x,z) + gardenGroundOffset(x,z,skeleton.boundaryReference) + poolGroundY(x,z) + (restaurants ? restaurantWalkOffset(x,z) : 0) + (skeleton.boundaryReference ? referenceGroundHeight(skeleton.boundaryReference,x,z) : 0.06);
   const world: MoveWorld = {
     solids:new GatedSolids(solids,()=>gate.open),
     coast,
@@ -1100,7 +1101,7 @@ export function deckSlabCanvas(): HTMLCanvasElement {
 /** A Show-details piece: adds to `into` whatever of it stands where `keep` says. */
 type DetailBuild = (into: THREE.Scene, keep: (x: number, z: number) => boolean) => void;
 
-async function addGround(scene: THREE.Scene, skeleton: Skeleton, centre: { x: number; z: number }, pools: Vec2[][],hasSilvia:boolean): Promise<DetailBuild | undefined> {
+async function addGround(scene: THREE.Scene, skeleton: Skeleton, centre: { x: number; z: number }, pools: Vec2[][],hasSilvia:boolean,restaurants:boolean): Promise<DetailBuild | undefined> {
   const cover = skeleton.cover;
   const image = await new THREE.ImageLoader().loadAsync(asset(cover.image));
   const w = cover.maxX - cover.minX;
@@ -1236,7 +1237,7 @@ async function addGround(scene: THREE.Scene, skeleton: Skeleton, centre: { x: nu
   const groundHoles=showLowerDeck?[...pools.filter(r=>!pointInRing(...r[0],lowerPoolRing)),sheetCutRing]:[...pools];
   const cutSilvia=hasSilvia&&silviaSlabFloor.every(([x,z])=>Math.abs(x-centre.x)<span&&Math.abs(z-centre.z)<span);
   if(cutSilvia)groundHoles.push(silviaSlabFloor);
-  const restaurantFloors=restaurantFloorRings().filter((ring)=>ring.some(([x,z])=>Math.abs(x-centre.x)<span+2&&Math.abs(z-centre.z)<span+2));
+  const restaurantFloors=restaurantFloorHoles(centre,span,restaurants);
   if(restaurantFloors.length)groundHoles.push(...restaurantFloors);
   const geometry = groundSheet([centre.x - span, centre.z - span], [centre.x + span, centre.z + span],
     groundHoles);

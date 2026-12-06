@@ -165,6 +165,19 @@ const assert = require("assert");
       const ground = terrain.siteY(c[0], c[1]) + mod.restaurantWalkOffset(c[0], c[1]);
       assert.ok(Math.abs(ground - yBase) < 0.02, `${venue.id} walk height is ${(ground - yBase).toFixed(3)} m off the floor`);
     }
+    const middle = JSON.parse(fs.readFileSync("public/map/skeleton.json", "utf8")).pools.find((p) => p.id === "middle");
+    const middleAt = centroid(middle.ring);
+    const middleCentre = { x: middleAt[0], z: middleAt[1] };
+    const hostDist = dist(layout.hostBase, middleAt);
+    const span = 85;
+    assert.ok(hostDist > span, `host should sit outside the middle-pool building cutoff (dist ${hostDist.toFixed(1)})`);
+    const enriqueClips = layout.venues[1].floor.some(([x, z]) => Math.abs(x - middleCentre.x) < span + 2 && Math.abs(z - middleCentre.z) < span + 2);
+    assert.ok(enriqueClips, "Enrique's floor should clip the middle-pool ground sheet");
+    assert.equal(mod.restaurantInView([{ id: layout.mass.id }]), true);
+    assert.equal(mod.restaurantInView([]), false);
+    assert.equal(mod.restaurantFloorHoles(middleCentre, span, false).length, 0, "a clipped floor must not open a hole when the host is outside the view");
+    assert.ok(mod.restaurantFloorHoles(middleCentre, span, true).length >= 1, "the same corner is cut when the host is drawn");
+
     const stageC = centroid(miles.stage.ring);
     const stageGround = terrain.siteY(stageC[0], stageC[1]) + mod.restaurantWalkOffset(stageC[0], stageC[1]);
     assert.ok(Math.abs(stageGround - (yBase + miles.stage.size[1])) < 0.02, "stage walk height should sit on the platform");

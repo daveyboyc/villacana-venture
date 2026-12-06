@@ -32,6 +32,8 @@ const shots = [
   { name: "enrique-bar-details", details: 1, plan: 1, inspect: [...enriqueBar, 20, 70, bearing(enriqueBar, enriqueDoor)] },
   { name: "enrique-terrace", details: 0, plan: 0, inspect: [...enriqueTerrace, 16, 28, bearing(enriqueTerrace, [enriqueTerrace[0], enriqueTerrace[1] + 8])] },
   { name: "terrace-reentry", details: 0, plan: 0, inspect: [-20, 84, 28, 30, 180] },
+  // Middle-pool view: the host is outside the building cutoff, so this edge must keep its ground.
+  { name: "middle-pool-edge", pool: "middle", details: 0, plan: 0, inspect: [-46, 82, 22, 62, 90] },
 ];
 
 (async () => {
@@ -56,7 +58,7 @@ const shots = [
         if (only && !only.has(shot.name)) continue;
         if (viewport === "phone" && shot.name.endsWith("-details")) continue;
         const inspect = shot.inspect.map((n) => Number(n).toFixed(2)).join(",");
-        const url = `${site}/slice.html?pool=main&embedded=1&details=${shot.details}&debugScene=1${shot.plan ? "&restaurantPlan=1" : ""}&inspect=${inspect}`;
+        const url = `${site}/slice.html?pool=${shot.pool || "main"}&embedded=1&details=${shot.details}&debugScene=1${shot.plan ? "&restaurantPlan=1" : ""}&inspect=${inspect}`;
         await page.goto(url, { waitUntil: "domcontentloaded" });
         try {
           if (shot.details) {

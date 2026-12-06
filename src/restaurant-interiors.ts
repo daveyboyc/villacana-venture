@@ -513,6 +513,21 @@ export function restaurantFloorRings(): Vec2[][] {
   return restaurantLayout().floors.map((f) => f.ring);
 }
 
+/** The interiors belong to this view only when the host mass is drawn. */
+export function restaurantInView(buildings: { id: string }[]): boolean {
+  return buildings.some((b) => b.id === HOSTS.mass);
+}
+
+/**
+ * Floor rings to cut from this view's ground sheet. `active` is restaurantInView:
+ * a corner that merely clips the sheet is not enough, because the replacement
+ * floor is skipped with the host.
+ */
+export function restaurantFloorHoles(centre: { x: number; z: number }, span: number, active: boolean): Vec2[][] {
+  if (!active) return [];
+  return restaurantFloorRings().filter((ring) => ring.some(([x, z]) => Math.abs(x - centre.x) < span + 2 && Math.abs(z - centre.z) < span + 2));
+}
+
 export function restaurantFixtureRings(): Vec2[][] {
   const layout = restaurantLayout();
   const rings: Vec2[][] = [...layout.rails, ...layout.venues.flatMap(partitionRings)];

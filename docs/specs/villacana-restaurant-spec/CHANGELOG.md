@@ -10,6 +10,7 @@
 - Walking inside either room uses the host floor datum, so the player stands on the flat floor. Measured site height at the 90 Miles centre was about 1 m below that datum. The terrace offset and the Enrique steps are unchanged.
 - Bars, partitions, columns, the stage and the rails are marked structural so the existing walk-camera ray stops on them. The walk camera and controller were not edited.
 - The glazed-wing doorway check now fails if the door itself is still solid.
+- A middle-pool view no longer cuts Enrique’s floor out of the ground sheet. The host is 101 m from that view’s centre and outside the 85 m building cutoff, while one corner of the fitted floor still crossed the sheet. The floor hole, the fixture collision and the walk offset now follow the same decision as the drawn host.
 
 ## 2026-12-06 — socket review
 
