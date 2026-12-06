@@ -5285,15 +5285,15 @@
       ],
       "materials": [],
       "at": [
-        -130.28,
-        81.6
+        -126.55,
+        80.2
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 19.34,
       "area": "middle-pool",
-      "detail": "longest unwalled run 19.34 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 19.34 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-0cc671cc65",
@@ -5303,15 +5303,15 @@
       ],
       "materials": [],
       "at": [
-        -123.0,
-        80.13
+        -121.44,
+        78.66
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 11.64,
       "area": "middle-pool",
-      "detail": "longest unwalled run 11.64 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 11.64 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-a9b5f0cc37",
@@ -5321,15 +5321,15 @@
       ],
       "materials": [],
       "at": [
-        -172.01,
-        6.82
+        -165.28,
+        8.51
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 9.87,
       "area": "north-pool",
-      "detail": "longest unwalled run 9.87 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 9.87 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-d4eda5df62",
@@ -5339,15 +5339,15 @@
       ],
       "materials": [],
       "at": [
-        -126.87,
-        195.41
+        -128.66,
+        195.06
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 7.68,
       "area": "dali",
-      "detail": "longest unwalled run 7.68 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 7.68 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-56016f8b72",
@@ -5357,15 +5357,15 @@
       ],
       "materials": [],
       "at": [
-        -123.66,
-        201.01
+        -124.89,
+        201.78
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 5.75,
       "area": "dali",
-      "detail": "longest unwalled run 5.75 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 5.75 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-7475087c63",
@@ -5375,15 +5375,15 @@
       ],
       "materials": [],
       "at": [
-        -184.47,
-        30.95
+        -184.1,
+        32.98
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 4.59,
       "area": "north-pool",
-      "detail": "longest unwalled run 4.59 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 4.59 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-9a9c82c4dd",
@@ -5393,15 +5393,15 @@
       ],
       "materials": [],
       "at": [
-        -120.58,
-        205.87
+        -122.1,
+        206.97
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 3.87,
       "area": "dali",
-      "detail": "longest unwalled run 3.87 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 3.87 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-c7a8a0a682",
@@ -5411,15 +5411,15 @@
       ],
       "materials": [],
       "at": [
-        -118.26,
-        210.43
+        -117.28,
+        212.89
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 3.41,
       "area": "dali",
-      "detail": "longest unwalled run 3.41 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 3.41 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-21ab06d71f",
@@ -5429,15 +5429,15 @@
       ],
       "materials": [],
       "at": [
-        -114.06,
-        220.9
+        -112.4,
+        223.61
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 2.38,
       "area": "dali",
-      "detail": "longest unwalled run 2.38 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 2.38 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-dcc15bddfe",
@@ -5447,15 +5447,15 @@
       ],
       "materials": [],
       "at": [
-        -155.97,
-        29.45
+        -157.24,
+        27.21
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 1.71,
       "area": "elena",
-      "detail": "longest unwalled run 1.71 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 1.71 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-def76245d2",
@@ -5465,15 +5465,15 @@
       ],
       "materials": [],
       "at": [
-        -94.42,
-        -10.53
+        -93.02,
+        -7.69
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 1.0,
       "area": "picasso",
-      "detail": "longest unwalled run 1.00 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 1.00 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-6978584a6f",
@@ -5483,15 +5483,15 @@
       ],
       "materials": [],
       "at": [
-        -92.42,
-        -4.09
+        -92.79,
+        -7.83
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 0.98,
       "area": "picasso",
-      "detail": "longest unwalled run 0.98 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 0.98 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-37de4ff46e",
@@ -5501,15 +5501,15 @@
       ],
       "materials": [],
       "at": [
-        -120.77,
-        -48.02
+        -119.45,
+        -52.54
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 0.97,
       "area": "picasso",
-      "detail": "longest unwalled run 0.97 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 0.97 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-434bfbd012",
@@ -5519,15 +5519,15 @@
       ],
       "materials": [],
       "at": [
-        -110.57,
-        -30.45
+        -105.95,
+        -29.44
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 0.97,
       "area": "picasso",
-      "detail": "longest unwalled run 0.97 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 0.97 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-623c58546a",
@@ -5537,15 +5537,15 @@
       ],
       "materials": [],
       "at": [
-        -104.09,
-        -26.59
+        -105.73,
+        -29.57
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 0.95,
       "area": "picasso",
-      "detail": "longest unwalled run 0.95 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 0.95 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-7b07931dd1",
@@ -5555,15 +5555,15 @@
       ],
       "materials": [],
       "at": [
-        -121.37,
-        -55.6
+        -119.62,
+        -52.44
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 0.93,
       "area": "picasso",
-      "detail": "longest unwalled run 0.93 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 0.93 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-83eea01197",
@@ -5573,15 +5573,15 @@
       ],
       "materials": [],
       "at": [
-        -87.02,
-        8.46
+        -85.84,
+        3.86
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 0.75,
       "area": "picasso",
-      "detail": "longest unwalled run 0.75 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 0.75 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-951252117c",
@@ -5591,15 +5591,15 @@
       ],
       "materials": [],
       "at": [
-        -100.65,
-        -14.38
+        -96.04,
+        -13.23
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 0.75,
       "area": "picasso",
-      "detail": "longest unwalled run 0.75 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 0.75 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-enclosure-fe4bea3395",
@@ -5609,15 +5609,15 @@
       ],
       "materials": [],
       "at": [
-        -87.54,
-        0.91
+        -85.8,
+        3.83
       ],
       "areaM2": 0.0,
       "penetrationM": 0.0,
       "verticalGapM": 0.0,
       "gapM": 0.71,
       "area": "picasso",
-      "detail": "longest unwalled run 0.71 m (white wall ≥ 0.5 m, or a standing house, or a declared opening)"
+      "detail": "longest unwalled run 0.71 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening)"
     },
     {
       "id": "ground-patio-material-0f07d96765",

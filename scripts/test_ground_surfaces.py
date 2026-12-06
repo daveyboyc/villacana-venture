@@ -76,6 +76,33 @@ class Overlaps(unittest.TestCase):
         self.assertAlmostEqual(g.height_above_floor(0.8, 0.45, 0.035), 0.385)
         self.assertLess(g.height_above_floor(0.8, 0.45, 0.035), g.MIN_WALL_M)
 
+    def test_a_returned_conflict_reopens_its_record(self):
+        import tempfile
+        row = {
+            'id': 'ground-overlap-x', 'kind': 'overlap', 'detail': 'the stack is back',
+            'at': (1.0, 2.0), 'features': ['a', 'b'], 'materials': ['lawn', 'pebble'],
+            'area': 'whole-resort', 'areaM2': 1.0, 'penetrationM': 0.1,
+            'verticalGapM': 0.01, 'gapM': 0.0,
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            data = root / 'data'
+            data.mkdir()
+            (data / 'discrepancies.json').write_text(json.dumps({
+                'discrepancies': [{
+                    'id': 'ground-overlap-x', 'status': 'closed', 'kind': 'appearance',
+                    'description': 'old', 'sources': ['map:ground'], 'features': [],
+                    'review': {'decision': 'accepted', 'notes': 'it was gone'},
+                }],
+            }, indent=2) + '\n')
+            reopened = g.reopen_returned([row], root)
+            self.assertEqual(reopened, ['ground-overlap-x'])
+            saved = json.loads((data / 'discrepancies.json').read_text())['discrepancies']
+            self.assertEqual(len(saved), 1)
+            self.assertEqual(saved[0]['status'], 'open')
+            self.assertEqual(saved[0]['reviewHistory'][0]['notes'], 'it was gone')
+            self.assertNotIn('review', saved[0])
+
     def test_a_closed_conflict_that_comes_back_is_new(self):
         row = {'id': 'ground-overlap-x', 'areaM2': 1, 'penetrationM': 0.1, 'gapM': 0}
         fresh, grown = g.compare([row], {'conflicts': [row]}, retired={'ground-overlap-x'})
@@ -142,7 +169,9 @@ class PatioRules(unittest.TestCase):
 
     def test_an_open_side_is_flagged(self):
         hits = g.patio_enclosure_conflicts([self.patio()], self.walls(sides=(0, 1, 2)), [])
-        self.assertTrue(any(h['kind'] == 'patio-enclosure' for h in hits))
+        gap = next(h for h in hits if h['kind'] == 'patio-enclosure')
+        # The open side is x=0. The point is on that run, not the patio centre at x=2.
+        self.assertLess(gap['at'][0], 0.5)
 
     def test_a_short_wall_does_not_enclose(self):
         hits = g.patio_enclosure_conflicts([self.patio()], self.walls(height=0.45), [])
@@ -224,7 +253,7 @@ class Resort(unittest.TestCase):
         self.assertIn('elena-north-visible-patio-floor', ids)
 
     def test_baseline_matches_the_model_and_the_thresholds(self):
-        fresh, grown = g.compare(self.found, self.baseline)
+        fresh, grown = g.compare(self.found, self.baseline, g.retired_ids(ROOT))
         self.assertEqual([row['id'] for row in fresh], [], msg=g.summarise(fresh))
         self.assertEqual([row['id'] for row in grown], [], msg=g.summarise(grown))
         tol = self.baseline['tolerances']

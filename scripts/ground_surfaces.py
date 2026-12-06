@@ -348,24 +348,44 @@ def perimeter_samples(ring, step=SAMPLE_M):
     return samples
 
 
+def run_point(samples, i0, i1):
+    """A sample on the run from i0 to i1, wrapping around the ring."""
+    idxs = []
+    i = i0
+    while True:
+        idxs.append(i)
+        if i == i1:
+            break
+        i = (i + 1) % len(samples)
+    mid = samples[idxs[len(idxs) // 2]]
+    return (mid[0], mid[1])
+
+
 def longest_run(samples, open_flags):
+    """Length of the longest uncovered stretch, and a point on that stretch."""
     n = len(samples)
     if n == 0 or not any(open_flags):
-        return 0.0
+        return 0.0, None
     lengths = [s[2] for s in samples]
     if all(open_flags):
-        return sum(lengths)
+        mid = samples[n // 2]
+        return sum(lengths), (mid[0], mid[1])
     start = next(i for i, flag in enumerate(open_flags) if not flag)
     best = run = 0.0
+    best_at = None
+    run_start = None
     for k in range(n):
         i = (start + k) % n
         if open_flags[i]:
+            if run == 0.0:
+                run_start = i
             run += lengths[i]
             if run > best:
                 best = run
+                best_at = run_point(samples, run_start, i)
         else:
             run = 0.0
-    return best
+    return best, best_at
 
 
 def measure_pair(a, b, terrain):
@@ -587,16 +607,17 @@ def patio_enclosure_conflicts(patios, walls, buildings):
                 if not wall.white and coloured is None:
                     coloured = wall
             open_flags.append(not covered)
-        gap = longest_run(samples, open_flags)
-        at = (sum(p[0] for p in patio.ring) / len(patio.ring), sum(p[1] for p in patio.ring) / len(patio.ring))
+        gap, gap_at_point = longest_run(samples, open_flags)
+        centre = (sum(p[0] for p in patio.ring) / len(patio.ring), sum(p[1] for p in patio.ring) / len(patio.ring))
         if gap > GAP_RUN_M:
             found.append(conflict(
-                'patio-enclosure', [patio.id], [], at, patio.area, gap_m=gap,
-                detail=f'longest unwalled run {gap:.2f} m (white wall ≥ {MIN_WALL_M:.1f} m, or a standing house, or a declared opening)',
+                'patio-enclosure', [patio.id], [], gap_at_point or centre, patio.area, gap_m=gap,
+                detail=f'longest unwalled run {gap:.2f} m (white wall ≥ {MIN_WALL_M:.1f} m above the floor, or a standing house, or a declared opening)',
             ))
         if coloured is not None:
+            wall_at = ((coloured.a[0] + coloured.b[0]) / 2, (coloured.a[1] + coloured.b[1]) / 2)
             found.append(conflict(
-                'patio-wall-colour', [patio.id, coloured.id], [], at, patio.area,
+                'patio-wall-colour', [patio.id, coloured.id], [], wall_at, patio.area,
                 detail=f'{coloured.id} is along the patio and is not white',
             ))
     return found
@@ -1453,6 +1474,23 @@ def write_baseline(rows, path=BASELINE):
     path.write_text(json.dumps(baseline_document(rows), indent=2, ensure_ascii=False) + '\n')
 
 
+def position_of(row):
+    at = [round(row['at'][0], 2), round(row['at'][1], 2)]
+    if row['kind'] == 'patio-material':
+        basis = 'patio centre, the mean of the outline, not a photo survey'
+        limits = 'Not the location of one material patch, and not a surveyed subject position.'
+    elif row['kind'] == 'patio-enclosure':
+        basis = 'a point on the longest unwalled run, not a photo survey'
+        limits = 'A perimeter sample on that run, every 0.25 m. Not a surveyed subject position.'
+    elif row['kind'] == 'patio-wall-colour':
+        basis = 'the midpoint of the non-white wall, not a photo survey'
+        limits = 'The wall segment itself. Not a surveyed subject position.'
+    else:
+        basis = 'model footprint, not a photo survey'
+        limits = 'About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position.'
+    return {'at': at, 'uncertaintyM': 0.25, 'basis': basis, 'limits': limits}
+
+
 def discrepancy_for(row):
     kind = 'completeness' if row['kind'] in ('patio-enclosure', 'patio-wall-colour') else 'appearance'
     bits = [row['detail'], f'at ({row["at"][0]:.1f}, {row["at"][1]:.1f})']
@@ -1481,12 +1519,7 @@ def discrepancy_for(row):
         'features': [],
         'groundFeatures': row['features'],
         'at': [round(row['at'][0], 2), round(row['at'][1], 2)],
-        'position': {
-            'at': [round(row['at'][0], 2), round(row['at'][1], 2)],
-            'uncertaintyM': 0.25,
-            'basis': 'model footprint, not a photo survey',
-            'limits': 'About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position.',
-        },
+        'position': position_of(row),
         'task': 'ground-surface-conflicts',
         'status': 'open',
         'requests': [],
@@ -1554,6 +1587,38 @@ def indent_json(item):
     return '\n'.join(('    ' + line) if line else line for line in raw.splitlines())
 
 
+def reopen_returned(rows, root=ROOT):
+    """A closed or fixed conflict that the fresh run reports again goes back to open.
+
+    One record per id. A previous review moves into reviewHistory; it no longer
+    accepts the discrepancy, because the geometry has returned.
+    """
+    path = root / 'data' / 'discrepancies.json'
+    if not path.exists():
+        return []
+    data = load(path)
+    fresh = {row['id']: discrepancy_for(row) for row in rows}
+    reopened = []
+    for item in data.get('discrepancies', []):
+        if item.get('status') not in ('fixed', 'closed'):
+            continue
+        nxt = fresh.get(item.get('id'))
+        if nxt is None:
+            continue
+        history = list(item.get('reviewHistory') or [])
+        if item.get('review'):
+            history.append(item['review'])
+        item.clear()
+        item.update(nxt)
+        item['status'] = 'open'
+        if history:
+            item['reviewHistory'] = history
+        reopened.append(item['id'])
+    if reopened:
+        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    return reopened
+
+
 def sync_queue(rows, root=ROOT):
     photos = []
     for name in ('IMG_2206.jpg', 'IMG_2204.jpg', 'IMG_2190.jpg'):
@@ -1563,6 +1628,9 @@ def sync_queue(rows, root=ROOT):
         raise RuntimeError('ground-surface task needs a catalogue photo')
     disc_path = root / 'data' / 'discrepancies.json'
     queue_path = root / 'data' / 'build_queue.json'
+    reopened = reopen_returned(rows, root)
+    if reopened:
+        print('reopened ' + ', '.join(reopened))
     existing = {item['id'] for item in load(disc_path)['discrepancies']}
     fresh = [discrepancy_for(row) for row in severities(rows) if row['id'] not in existing]
     for item in fresh:

@@ -9443,7 +9443,7 @@
       "id": "ground-patio-enclosure-0177a05bcf",
       "area": "middle-pool",
       "kind": "completeness",
-      "description": "longest unwalled run 19.34 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-130.3, 81.6). features middle-pool-north-terrace. open run 19.34 m.",
+      "description": "longest unwalled run 19.34 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-126.5, 80.2). features middle-pool-north-terrace. open run 19.34 m.",
       "sources": [
         "map:ground"
       ],
@@ -9452,17 +9452,17 @@
         "middle-pool-north-terrace"
       ],
       "at": [
-        -130.28,
-        81.6
+        -126.55,
+        80.2
       ],
       "position": {
         "at": [
-          -130.28,
-          81.6
+          -126.55,
+          80.2
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9478,7 +9478,7 @@
       "id": "ground-patio-enclosure-0cc671cc65",
       "area": "middle-pool",
       "kind": "completeness",
-      "description": "longest unwalled run 11.64 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-123.0, 80.1). features middle-pool-curved-hedge-patio. open run 11.64 m.",
+      "description": "longest unwalled run 11.64 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-121.4, 78.7). features middle-pool-curved-hedge-patio. open run 11.64 m.",
       "sources": [
         "map:ground"
       ],
@@ -9487,17 +9487,17 @@
         "middle-pool-curved-hedge-patio"
       ],
       "at": [
-        -123.0,
-        80.13
+        -121.44,
+        78.66
       ],
       "position": {
         "at": [
-          -123.0,
-          80.13
+          -121.44,
+          78.66
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9513,7 +9513,7 @@
       "id": "ground-patio-enclosure-a9b5f0cc37",
       "area": "north-pool",
       "kind": "completeness",
-      "description": "longest unwalled run 9.87 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-172.0, 6.8). features north-pool-north-patios. open run 9.87 m.",
+      "description": "longest unwalled run 9.87 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-165.3, 8.5). features north-pool-north-patios. open run 9.87 m.",
       "sources": [
         "map:ground"
       ],
@@ -9522,17 +9522,17 @@
         "north-pool-north-patios"
       ],
       "at": [
-        -172.01,
-        6.82
+        -165.28,
+        8.51
       ],
       "position": {
         "at": [
-          -172.01,
-          6.82
+          -165.28,
+          8.51
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9548,7 +9548,7 @@
       "id": "ground-patio-enclosure-d4eda5df62",
       "area": "dali",
       "kind": "completeness",
-      "description": "longest unwalled run 7.68 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-126.9, 195.4). features dali-west-patio-1. open run 7.68 m.",
+      "description": "longest unwalled run 7.68 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-128.7, 195.1). features dali-west-patio-1. open run 7.68 m.",
       "sources": [
         "map:ground"
       ],
@@ -9557,17 +9557,17 @@
         "dali-west-patio-1"
       ],
       "at": [
-        -126.87,
-        195.41
+        -128.66,
+        195.06
       ],
       "position": {
         "at": [
-          -126.87,
-          195.41
+          -128.66,
+          195.06
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9583,7 +9583,7 @@
       "id": "ground-patio-enclosure-56016f8b72",
       "area": "dali",
       "kind": "completeness",
-      "description": "longest unwalled run 5.75 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-123.7, 201.0). features dali-west-patio-2. open run 5.75 m.",
+      "description": "longest unwalled run 5.75 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-124.9, 201.8). features dali-west-patio-2. open run 5.75 m.",
       "sources": [
         "map:ground"
       ],
@@ -9592,17 +9592,17 @@
         "dali-west-patio-2"
       ],
       "at": [
-        -123.66,
-        201.01
+        -124.89,
+        201.78
       ],
       "position": {
         "at": [
-          -123.66,
-          201.01
+          -124.89,
+          201.78
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9618,7 +9618,7 @@
       "id": "ground-patio-enclosure-7475087c63",
       "area": "north-pool",
       "kind": "completeness",
-      "description": "longest unwalled run 4.59 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-184.5, 30.9). features ground_plan_north_pool.json:north-pool-west-gated-patio. open run 4.59 m.",
+      "description": "longest unwalled run 4.59 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-184.1, 33.0). features ground_plan_north_pool.json:north-pool-west-gated-patio. open run 4.59 m.",
       "sources": [
         "map:ground"
       ],
@@ -9627,17 +9627,17 @@
         "ground_plan_north_pool.json:north-pool-west-gated-patio"
       ],
       "at": [
-        -184.47,
-        30.95
+        -184.1,
+        32.98
       ],
       "position": {
         "at": [
-          -184.47,
-          30.95
+          -184.1,
+          32.98
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9653,7 +9653,7 @@
       "id": "ground-patio-enclosure-9a9c82c4dd",
       "area": "dali",
       "kind": "completeness",
-      "description": "longest unwalled run 3.87 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-120.6, 205.9). features dali-west-patio-3. open run 3.87 m.",
+      "description": "longest unwalled run 3.87 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-122.1, 207.0). features dali-west-patio-3. open run 3.87 m.",
       "sources": [
         "map:ground"
       ],
@@ -9662,17 +9662,17 @@
         "dali-west-patio-3"
       ],
       "at": [
-        -120.58,
-        205.87
+        -122.1,
+        206.97
       ],
       "position": {
         "at": [
-          -120.58,
-          205.87
+          -122.1,
+          206.97
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9688,7 +9688,7 @@
       "id": "ground-patio-enclosure-c7a8a0a682",
       "area": "dali",
       "kind": "completeness",
-      "description": "longest unwalled run 3.41 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-118.3, 210.4). features dali-west-patio-4. open run 3.41 m.",
+      "description": "longest unwalled run 3.41 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-117.3, 212.9). features dali-west-patio-4. open run 3.41 m.",
       "sources": [
         "map:ground"
       ],
@@ -9697,17 +9697,17 @@
         "dali-west-patio-4"
       ],
       "at": [
-        -118.26,
-        210.43
+        -117.28,
+        212.89
       ],
       "position": {
         "at": [
-          -118.26,
-          210.43
+          -117.28,
+          212.89
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9723,7 +9723,7 @@
       "id": "ground-patio-enclosure-21ab06d71f",
       "area": "dali",
       "kind": "completeness",
-      "description": "longest unwalled run 2.38 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-114.1, 220.9). features dali-sw-corner-patio. open run 2.38 m.",
+      "description": "longest unwalled run 2.38 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-112.4, 223.6). features dali-sw-corner-patio. open run 2.38 m.",
       "sources": [
         "map:ground"
       ],
@@ -9732,17 +9732,17 @@
         "dali-sw-corner-patio"
       ],
       "at": [
-        -114.06,
-        220.9
+        -112.4,
+        223.61
       ],
       "position": {
         "at": [
-          -114.06,
-          220.9
+          -112.4,
+          223.61
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9758,7 +9758,7 @@
       "id": "ground-patio-enclosure-dcc15bddfe",
       "area": "elena",
       "kind": "completeness",
-      "description": "longest unwalled run 1.71 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-156.0, 29.4). features elena-north-visible-patio-floor. open run 1.71 m.",
+      "description": "longest unwalled run 1.71 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-157.2, 27.2). features elena-north-visible-patio-floor. open run 1.71 m.",
       "sources": [
         "map:ground"
       ],
@@ -9767,17 +9767,17 @@
         "elena-north-visible-patio-floor"
       ],
       "at": [
-        -155.97,
-        29.45
+        -157.24,
+        27.21
       ],
       "position": {
         "at": [
-          -155.97,
-          29.45
+          -157.24,
+          27.21
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9793,7 +9793,7 @@
       "id": "ground-patio-enclosure-def76245d2",
       "area": "picasso",
       "kind": "completeness",
-      "description": "longest unwalled run 1.00 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-94.4, -10.5). features picasso-patio-m2. open run 1.0 m.",
+      "description": "longest unwalled run 1.00 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-93.0, -7.7). features picasso-patio-m2. open run 1.0 m.",
       "sources": [
         "map:ground"
       ],
@@ -9802,17 +9802,17 @@
         "picasso-patio-m2"
       ],
       "at": [
-        -94.42,
-        -10.53
+        -93.02,
+        -7.69
       ],
       "position": {
         "at": [
-          -94.42,
-          -10.53
+          -93.02,
+          -7.69
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9828,7 +9828,7 @@
       "id": "ground-patio-enclosure-6978584a6f",
       "area": "picasso",
       "kind": "completeness",
-      "description": "longest unwalled run 0.98 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-92.4, -4.1). features picasso-patio-m3. open run 0.98 m.",
+      "description": "longest unwalled run 0.98 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-92.8, -7.8). features picasso-patio-m3. open run 0.98 m.",
       "sources": [
         "map:ground"
       ],
@@ -9837,17 +9837,17 @@
         "picasso-patio-m3"
       ],
       "at": [
-        -92.42,
-        -4.09
+        -92.79,
+        -7.83
       ],
       "position": {
         "at": [
-          -92.42,
-          -4.09
+          -92.79,
+          -7.83
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9863,7 +9863,7 @@
       "id": "ground-patio-enclosure-37de4ff46e",
       "area": "picasso",
       "kind": "completeness",
-      "description": "longest unwalled run 0.97 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-120.8, -48.0). features picasso-patio-n0b. open run 0.97 m.",
+      "description": "longest unwalled run 0.97 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-119.5, -52.5). features picasso-patio-n0b. open run 0.97 m.",
       "sources": [
         "map:ground"
       ],
@@ -9872,17 +9872,17 @@
         "picasso-patio-n0b"
       ],
       "at": [
-        -120.77,
-        -48.02
+        -119.45,
+        -52.54
       ],
       "position": {
         "at": [
-          -120.77,
-          -48.02
+          -119.45,
+          -52.54
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9898,7 +9898,7 @@
       "id": "ground-patio-enclosure-434bfbd012",
       "area": "picasso",
       "kind": "completeness",
-      "description": "longest unwalled run 0.97 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-110.6, -30.4). features picasso-patio-n3. open run 0.97 m.",
+      "description": "longest unwalled run 0.97 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-106.0, -29.4). features picasso-patio-n3. open run 0.97 m.",
       "sources": [
         "map:ground"
       ],
@@ -9907,17 +9907,17 @@
         "picasso-patio-n3"
       ],
       "at": [
-        -110.57,
-        -30.45
+        -105.95,
+        -29.44
       ],
       "position": {
         "at": [
-          -110.57,
-          -30.45
+          -105.95,
+          -29.44
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9933,7 +9933,7 @@
       "id": "ground-patio-enclosure-623c58546a",
       "area": "picasso",
       "kind": "completeness",
-      "description": "longest unwalled run 0.95 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-104.1, -26.6). features picasso-patio-n4. open run 0.95 m.",
+      "description": "longest unwalled run 0.95 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-105.7, -29.6). features picasso-patio-n4. open run 0.95 m.",
       "sources": [
         "map:ground"
       ],
@@ -9942,17 +9942,17 @@
         "picasso-patio-n4"
       ],
       "at": [
-        -104.09,
-        -26.59
+        -105.73,
+        -29.57
       ],
       "position": {
         "at": [
-          -104.09,
-          -26.59
+          -105.73,
+          -29.57
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -9968,7 +9968,7 @@
       "id": "ground-patio-enclosure-7b07931dd1",
       "area": "picasso",
       "kind": "completeness",
-      "description": "longest unwalled run 0.93 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-121.4, -55.6). features picasso-patio-n0a. open run 0.93 m.",
+      "description": "longest unwalled run 0.93 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-119.6, -52.4). features picasso-patio-n0a. open run 0.93 m.",
       "sources": [
         "map:ground"
       ],
@@ -9977,17 +9977,17 @@
         "picasso-patio-n0a"
       ],
       "at": [
-        -121.37,
-        -55.6
+        -119.62,
+        -52.44
       ],
       "position": {
         "at": [
-          -121.37,
-          -55.6
+          -119.62,
+          -52.44
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10003,7 +10003,7 @@
       "id": "ground-patio-enclosure-83eea01197",
       "area": "picasso",
       "kind": "completeness",
-      "description": "longest unwalled run 0.75 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-87.0, 8.5). features picasso-patio-m5. open run 0.75 m.",
+      "description": "longest unwalled run 0.75 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-85.8, 3.9). features picasso-patio-m5. open run 0.75 m.",
       "sources": [
         "map:ground"
       ],
@@ -10012,17 +10012,17 @@
         "picasso-patio-m5"
       ],
       "at": [
-        -87.02,
-        8.46
+        -85.84,
+        3.86
       ],
       "position": {
         "at": [
-          -87.02,
-          8.46
+          -85.84,
+          3.86
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10038,7 +10038,7 @@
       "id": "ground-patio-enclosure-951252117c",
       "area": "picasso",
       "kind": "completeness",
-      "description": "longest unwalled run 0.75 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-100.7, -14.4). features picasso-patio-m1. open run 0.75 m.",
+      "description": "longest unwalled run 0.75 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-96.0, -13.2). features picasso-patio-m1. open run 0.75 m.",
       "sources": [
         "map:ground"
       ],
@@ -10047,17 +10047,17 @@
         "picasso-patio-m1"
       ],
       "at": [
-        -100.65,
-        -14.38
+        -96.04,
+        -13.23
       ],
       "position": {
         "at": [
-          -100.65,
-          -14.38
+          -96.04,
+          -13.23
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10073,7 +10073,7 @@
       "id": "ground-patio-enclosure-fe4bea3395",
       "area": "picasso",
       "kind": "completeness",
-      "description": "longest unwalled run 0.71 m (white wall ≥ 0.5 m, or a standing house, or a declared opening). at (-87.5, 0.9). features picasso-patio-m4. open run 0.71 m.",
+      "description": "longest unwalled run 0.71 m (white wall ≥ 0.5 m above the floor, or a standing house, or a declared opening). at (-85.8, 3.8). features picasso-patio-m4. open run 0.71 m.",
       "sources": [
         "map:ground"
       ],
@@ -10082,17 +10082,17 @@
         "picasso-patio-m4"
       ],
       "at": [
-        -87.54,
-        0.91
+        -85.8,
+        3.83
       ],
       "position": {
         "at": [
-          -87.54,
-          0.91
+          -85.8,
+          3.83
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "a point on the longest unwalled run, not a photo survey",
+        "limits": "A perimeter sample on that run, every 0.25 m. Not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10126,8 +10126,8 @@
           0.91
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10161,8 +10161,8 @@
           -4.09
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10196,8 +10196,8 @@
           1.29
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10231,8 +10231,8 @@
           213.69
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10266,8 +10266,8 @@
           -10.53
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10301,8 +10301,8 @@
           29.29
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10336,8 +10336,8 @@
           210.43
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10371,8 +10371,8 @@
           -43.27
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10406,8 +10406,8 @@
           -37.3
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10441,8 +10441,8 @@
           6.82
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10476,8 +10476,8 @@
           219.94
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10511,8 +10511,8 @@
           -5.91
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10546,8 +10546,8 @@
           8.46
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10581,8 +10581,8 @@
           80.13
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10616,8 +10616,8 @@
           222.93
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10651,8 +10651,8 @@
           205.87
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10686,8 +10686,8 @@
           195.41
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10721,8 +10721,8 @@
           29.45
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10756,8 +10756,8 @@
           220.9
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10791,8 +10791,8 @@
           -48.02
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10826,8 +10826,8 @@
           -30.45
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10861,8 +10861,8 @@
           120.01
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10896,8 +10896,8 @@
           -14.38
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10931,8 +10931,8 @@
           122.48
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -10966,8 +10966,8 @@
           201.01
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -11001,8 +11001,8 @@
           81.6
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -11036,8 +11036,8 @@
           42.11
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -11071,8 +11071,8 @@
           124.24
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -11106,8 +11106,8 @@
           -26.59
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -11141,8 +11141,8 @@
           216.9
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -11176,8 +11176,8 @@
           35.17
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -11211,8 +11211,8 @@
           30.95
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -11246,8 +11246,8 @@
           24.84
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
@@ -11281,8 +11281,8 @@
           -55.6
         ],
         "uncertaintyM": 0.25,
-        "basis": "model footprint, not a photo survey",
-        "limits": "About the 0.25 m sample grid, or a point on the road centreline. Not a surveyed subject position."
+        "basis": "patio centre, the mean of the outline, not a photo survey",
+        "limits": "Not the location of one material patch, and not a surveyed subject position."
       },
       "task": "ground-surface-conflicts",
       "status": "open",
