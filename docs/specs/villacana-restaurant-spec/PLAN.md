@@ -22,8 +22,8 @@ The owner marked both rooms to fill the restaurant block. `extent` in `data/rest
 
 | Venue | Earlier greybox | After the marked extents | How the metres were read |
 | --- | --- | --- | --- |
-| 90 Miles | 10.00 m × 5.00 m, bar 8.00 m | 20.37 m along the pool front × 10.41 m in its frame, 196 m², bar 8.00 m, stage 3.00 × 2.50 m | Half of the pool front up to the shared wall, inset by the 0.35 m shell wall. Inland cap 12 m. |
-| Enrique’s | 8.00 m bar room, 3.25 m dining, 7.20 m deep | 21.89 m along the pool front × 11.74 m in its frame, 190 m², dining 4.50 m, bar 6.50 m | The other half of the same front, with the same wall inset. The frame depth is longer than the cap because the front kinks. |
+| 90 Miles | 10.00 m × 5.00 m, bar 8.00 m | 26.64 m along the pool front × 20.32 m in its frame, 235 m², bar 8.00 m, stage 3.00 × 2.50 m | Half of the pool front up to the 0.35 m shared wall. Shell edges inset by a local strip. Door on the terrace front. |
+| Enrique’s | 8.00 m bar room, 3.25 m dining, 7.20 m deep | 24.55 m along the pool front × 15.57 m in its frame, 228 m², dining 4.50 m, bar 6.50 m | The other half of the same front. Frame depth is longer than the 12 m inland cap because the front kinks. Door through the glazed wing. |
 
 Local axes, both venues: +Z faces the bar, +X is to the right of someone facing the bar, Y is up. Both terrace doors are on the pool front. The bar is on the inland wall. Dining stays to the right when facing Enrique’s bar. That side is still a blockout.
 

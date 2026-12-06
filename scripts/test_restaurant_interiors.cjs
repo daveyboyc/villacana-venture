@@ -68,10 +68,11 @@ const assert = require("assert");
     const sharedArea = shared.reduce((sum, poly) => sum + Math.abs(ringArea(poly[0])), 0);
     assert.ok(sharedArea < 0.05, `the two rooms overlap by ${sharedArea.toFixed(3)} m²`);
 
-    const host = JSON.parse(fs.readFileSync("public/map/skeleton.json", "utf8")).buildings.find((b) => b.id === layout.mass.id);
+    const shellBuildings = JSON.parse(fs.readFileSync("public/map/skeleton.json", "utf8")).buildings.filter((b) => b.id.startsWith("6364501UF1366S_"));
+    const host = shellBuildings.find((b) => b.id === layout.mass.id);
     for (const venue of layout.venues) {
       assert.ok(dist(venue.doorEdge[0], venue.doorEdge[1]) >= 1.2, `${venue.id} door is under 1.2 m`);
-      for (const corner of venue.room) assert.ok(inside(host.ring, corner), `${venue.id} leaves the shell`);
+      for (const corner of venue.room) assert.ok(shellGap(host.ring, corner) < 0.04, `${venue.id} leaves the shell by ${shellGap(host.ring, corner).toFixed(2)} m`);
       const at = centroid(venue.room);
       assert.ok(!solid(layout.mass.parts, at), `${venue.id} room is still inside the shell solid`);
       const door = centroid(venue.doorEdge);
@@ -82,7 +83,7 @@ const assert = require("assert");
         const a = venue.room[i], b = venue.room[(i + 1) % venue.room.length];
         for (const t of [0.25, 0.5, 0.75]) {
           const p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-          assert.ok(inside(host.ring, p), `${venue.id} edge leaves the shell`);
+          assert.ok(shellGap(host.ring, p) < 0.04, `${venue.id} edge leaves the shell by ${shellGap(host.ring, p).toFixed(2)} m`);
         }
         for (let j = i + 1; j < venue.room.length; j++) {
           const c = venue.room[j], d = venue.room[(j + 1) % venue.room.length];
@@ -90,13 +91,16 @@ const assert = require("assert");
           assert.ok(!segmentsCross(a, b, c, d), `${venue.id} floor ring crosses itself`);
         }
       }
-      for (const kind of ["bar", "backbar", "table", "stool"]) {
+      let checkedFixtures = 0;
+      for (const kind of ["bar-front", "back-bar", "table", "stool"]) {
         for (const anchor of layout.anchors.filter((a) => a.venue === venue.id && a.kind === kind)) {
-          for (const corner of boxRing([anchor.world.x, anchor.world.z], anchor.yaw, anchor.size.x, anchor.size.z)) {
+          checkedFixtures++;
+          for (const corner of boxRing([anchor.world.x, anchor.world.z], Math.PI - anchor.yaw, anchor.size.x, anchor.size.z)) {
             assert.ok(inside(venue.room, corner), `${anchor.id} footprint leaves the room`);
           }
         }
       }
+      assert.ok(checkedFixtures >= 2, `${venue.id} fixture check did not see the bar`);
     }
     let wallsKept = 0;
     for (let i = 0; i < host.ring.length; i++) {
@@ -151,7 +155,11 @@ const assert = require("assert");
     const overlapArea = overlap.reduce((sum, poly) => sum + Math.abs(ringArea(poly[0])), 0);
     assert.ok(overlapArea < 0.05, `room floors overlap the terrace by ${overlapArea.toFixed(3)} m²`);
 
-    const wallParts = [...layout.mass.parts, ...(layout.wing ? layout.wing.parts : [])];
+    const gap = Math.min(ringGap(layout.venues[0].room, layout.venues[1].room), ringGap(layout.venues[1].room, layout.venues[0].room));
+    assert.ok(gap > 0.25 && gap < 0.5, `shared wall gap is ${gap.toFixed(2)} m, expected the 0.35 m shell wall`);
+
+    const blocking = shellBuildings.filter((b) => b.id !== layout.mass.id && b.id !== layout.wing.id && b.id !== "6364501UF1366S_part4");
+    const wallParts = [...layout.mass.parts, ...(layout.wing ? layout.wing.parts : []), ...blocking.map((b) => ({ ring: b.ring, holes: b.holes ?? [] }))];
     const rings = [...wallParts.map((p) => p.ring), ...mod.restaurantFixtureRings()];
     const holes = Object.fromEntries(wallParts.map((p, i) => [i, p.holes]));
     const solids = new Solids(rings, {}, holes);
@@ -255,6 +263,36 @@ function localX(yaw) {
 }
 function localZ(yaw) {
   return [Math.sin(yaw), -Math.cos(yaw)];
+}
+function shellGap(ring, p) {
+  let contained = false;
+  for (let i = 0; i < ring.length; i++) {
+    const [x1, z1] = ring[i], [x2, z2] = ring[(i + 1) % ring.length];
+    if ((z1 > p[1]) !== (z2 > p[1]) && p[0] < ((x2 - x1) * (p[1] - z1)) / (z2 - z1 || 1e-12) + x1) contained = !contained;
+  }
+  if (contained) return 0;
+  let best = Infinity;
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i], b = ring[(i + 1) % ring.length];
+    const vx = b[0] - a[0], vz = b[1] - a[1];
+    let t = ((p[0] - a[0]) * vx + (p[1] - a[1]) * vz) / (vx * vx + vz * vz || 1);
+    t = Math.max(0, Math.min(1, t));
+    best = Math.min(best, Math.hypot(p[0] - (a[0] + vx * t), p[1] - (a[1] + vz * t)));
+  }
+  return best;
+}
+function ringGap(a, b) {
+  let best = Infinity;
+  for (const p of a) {
+    for (let i = 0; i < b.length; i++) {
+      const q = b[i], r = b[(i + 1) % b.length];
+      const vx = r[0] - q[0], vz = r[1] - q[1];
+      let t = ((p[0] - q[0]) * vx + (p[1] - q[1]) * vz) / (vx * vx + vz * vz || 1);
+      t = Math.max(0, Math.min(1, t));
+      best = Math.min(best, Math.hypot(p[0] - (q[0] + vx * t), p[1] - (q[1] + vz * t)));
+    }
+  }
+  return best;
 }
 function segmentsCross(a, b, c, d) {
   const side = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);

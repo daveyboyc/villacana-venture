@@ -187,19 +187,6 @@ function largestRing(multi: Vec2[][][]): Vec2[] {
   return best;
 }
 
-/** A half-plane that keeps everything on the `keep` side of a line `amount` in from edge a→b. */
-function insetHalfPlane(a: Vec2, b: Vec2, keep: Vec2, amount: number): Vec2[] {
-  const along = unit(sub(b, a));
-  const origin = add(lerp(a, b, 0.5), keep, amount);
-  const big = 250;
-  return [
-    add(origin, along, -big),
-    add(origin, along, big),
-    add(add(origin, along, big), keep, big),
-    add(add(origin, along, -big), keep, big),
-  ];
-}
-
 function multiArea(multi: Vec2[][][]): number {
   let best = 0;
   for (const poly of multi) best = Math.max(best, Math.abs(ringArea(poly[0] as Vec2[])));
@@ -207,9 +194,8 @@ function multiArea(multi: Vec2[][][]): number {
 }
 
 /**
- * Move edges that lie on the shell in by the wall thickness. Each cut keeps the
- * side that still holds the room, so a concave corner cannot flip the wall inward.
- * Edges are re-read after every cut: a new edge created on the shell is inset too.
+ * Move edges that lie on the shell in by the wall thickness. The cut is a strip
+ * along that edge only, so a concave corner cannot slice away the shared wall.
  */
 function insetShellEdges(ring: Vec2[], host: Host, amount: number): Vec2[] {
   let acc: Vec2[][][] = [[ring]];
@@ -218,20 +204,24 @@ function insetShellEdges(ring: Vec2[], host: Host, amount: number): Vec2[] {
     let cut = false;
     for (let i = 0; i < current.length; i++) {
       const a = current[i], b = current[(i + 1) % current.length];
-      if (dist(a, b) < 0.2) continue;
+      const edgeLen = dist(a, b);
+      if (edgeLen < 0.2) continue;
       const onShell = [0.25, 0.5, 0.75].every((t) => closestEdge(host.ring, lerp(a, b, t)).d < 0.05);
       if (!onShell) continue;
       const along = unit(sub(b, a));
       const left: Vec2 = [-along[1], along[0]];
       const prev = multiArea(acc);
       let best: Vec2[][][] | null = null;
-      let bestArea = -1;
-      for (const keep of [left, mul(left, -1)]) {
-        const next = clipping.intersection(acc, [[insetHalfPlane(a, b, keep, amount)]]) as Vec2[][][];
-        const area = next.length ? multiArea(next) : 0;
-        if (area > bestArea) { best = next; bestArea = area; }
+      let bestLoss = -1;
+      for (const inn of [left, mul(left, -1)]) {
+        const a0 = add(a, along, -amount);
+        const b0 = add(b, along, amount);
+        const strip = [a0, b0, add(b0, inn, amount + 0.02), add(a0, inn, amount + 0.02)];
+        const next = clipping.difference(acc, [[strip]]) as Vec2[][][];
+        const loss = prev - (next.length ? multiArea(next) : 0);
+        if (loss > 0.02 && loss < edgeLen * amount * 3 + 1 && loss > bestLoss) { best = next; bestLoss = loss; }
       }
-      if (!best || bestArea < prev * 0.7) continue;
+      if (!best) continue;
       acc = best;
       cut = true;
       break;
@@ -372,27 +362,39 @@ function furnish(id: "90miles" | "enriques", room: Vec2[], chain: Vec2[], wing: 
   const fronts = frontEdgesOf(room, chain);
   if (!fronts.length) throw new Error(`${id} lost its pool front`);
   const wingAt = wing ? wing.ring.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / wing.ring.length) as Vec2 : null;
-  let doorI = fronts[0];
-  let doorScore = Infinity;
-  for (const i of fronts) {
-    const mid = lerp(room[i], room[(i + 1) % room.length], 0.5);
-    const lx = localOf(frame, mid)[0];
-    const prefer = wingAt ? dist(mid, wingAt) : Math.abs(lx - barX);
-    if (prefer < doorScore) { doorScore = prefer; doorI = i; }
-  }
-  const edgeLen = dist(room[doorI], room[(doorI + 1) % room.length]);
-  const doorFrac = Math.min(0.45, (DOOR / edgeLen) / 2);
-  // Keep the opening on the bar-room side of a kinked front when the chosen edge is long enough to slide.
-  let doorT = 0.5;
-  if (edgeLen > DOOR + 1) {
-    const want = world(frame, barX, Math.max(zMin, 0.4));
-    let bestT = 0.5, bestD = Infinity;
-    for (let t = doorFrac + 0.02; t <= 1 - doorFrac - 0.02; t += 0.05) {
-      const d = dist(lerp(room[doorI], room[(doorI + 1) % room.length], t), want);
-      if (d < bestD) { bestD = d; bestT = t; }
+  const doorBlocked = buildings.filter((b) => b.id.startsWith("6364501UF1366S_") && b.id !== HOSTS.mass && b.id !== HOSTS.enriqueWing && b.id !== HOSTS.terrace);
+  const opensClear = (a: Vec2, b: Vec2, t: number) => {
+    const mid = lerp(a, b, t);
+    const n = outwardOf(room, a, b);
+    const side = unit(sub(b, a));
+    for (const along of [-DOOR / 2, 0, DOOR / 2]) {
+      for (const out of [0.45, 0.9, 1.3]) {
+        const p = add(add(mid, side, along), n, out);
+        if (doorBlocked.some((block) => pointInRing(p[0], p[1], block.ring))) return false;
+      }
     }
-    doorT = bestT;
+    return true;
+  };
+  let doorI = -1;
+  let doorT = 0.5;
+  let doorFrac = 0.2;
+  let doorScore = Infinity;
+  const want = world(frame, barX, Math.max(zMin, 0.4));
+  for (const i of fronts) {
+    const a = room[i], b = room[(i + 1) % room.length];
+    const edgeLen = dist(a, b);
+    const frac = Math.min(0.45, (DOOR / edgeLen) / 2);
+    const samples = edgeLen > DOOR + 1
+      ? Array.from({ length: 18 }, (_, k) => frac + 0.02 + (k / 17) * (1 - 2 * frac - 0.04))
+      : [0.5];
+    for (const t of samples) {
+      if (!opensClear(a, b, t)) continue;
+      const mid = lerp(a, b, t);
+      const prefer = (wingAt ? dist(mid, wingAt) : 0) + dist(mid, want);
+      if (prefer < doorScore) { doorScore = prefer; doorI = i; doorT = t; doorFrac = frac; }
+    }
   }
+  if (doorI < 0) throw new Error(`${id} terrace door is blocked by another part of the shell`);
   const doorEdge = doorOn(room, doorI, doorT - doorFrac, doorT + doorFrac);
   const notes = [
     miles
