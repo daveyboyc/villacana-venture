@@ -86,6 +86,34 @@ uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
   private environment files, and never publish API keys, signed download URLs or
   original photo metadata blobs.
 
+## Ground surfaces
+
+One patch of ground has one surface. Adjacent materials meet on a clean shared
+edge, or on a deliberate kerb, edging or step, matching the photos and the
+aerial. Do not stack or overlap ground meshes in the z-fighting band (under
+3 cm apart). Run `python3 scripts/test_ground_surfaces.py`. Never add a row to
+`data/ground_surface_baseline.json` to get a pull request through: fix the
+conflict, or record a real photo exception. Existing rows are the allowlist the
+nightly loop works through, worst overlap first.
+
+Patio floors use the tunnel paving: `silviaPavingMaterial()` in
+`src/silvia-paving.ts`, the `offset-square-and-insert` layout in
+`data/silvia_tunnel.json`. Reuse that material; do not copy it. A different
+patio surface is allowed only where a photo shows it, recorded on the patio as
+`floorException: {material, evidence: [catalogue photo ids], note}`.
+
+Every patio is fully closed by white walls, whether or not it has been
+photo-checked. A white wall at least 0.5 m above the patio floor closes its
+side, coping included: that is above a kerb, a verge or a planter lip, and it
+includes a photographed low wall such as the 0.58 m Picasso front walls. A
+terrace face measured from the ground is only the part that stands above the
+floor. Use the photographed height where it has
+been measured. Otherwise infer a wall about 1.5 m high (the ground-plan wall
+default) and mark it inferred. Leave a gap only for an opening or a gate a
+photo shows. A standing house closes its own side. A path, planter, bed or
+island is not a patio just because a ground-plan surface is tagged `patio`;
+the id or the name has to be the patio.
+
 ## Merging
 
 Dave's rule (updated 2026-12-06): never wait for him, but merge only on green.

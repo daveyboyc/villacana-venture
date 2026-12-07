@@ -54,6 +54,7 @@ jobs:
           LOOP_AREA: ${{ inputs.area || 'north-pool' }}
         run: python3 scripts/photo_loop.py --area "$LOOP_AREA"
       - run: python3 scripts/test_model_loop.py
+      - run: python3 scripts/test_ground_surfaces.py
       - run: python3 scripts/test_reference_index.py
       - run: python3 scripts/test_placement_verification.py
       - run: npm run build
