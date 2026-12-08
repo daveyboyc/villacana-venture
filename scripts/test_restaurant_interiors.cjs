@@ -98,7 +98,24 @@ const assert = require("assert");
     const park = layout.anchors.find((a) => a.id === "enriques.carpark");
     assert.equal(park.kind, "entrance");
     assert.ok(Math.abs(park.size.x - 1.4) < 0.05 && Math.abs(park.size.y - 2.2) < 0.05, "car-park door is not the 1.4 × 2.2 entrance");
-    const milesDoor = layout.venues.find((v) => v.id === "90miles").doorEdge;
+    const milesVenue = layout.venues.find((v) => v.id === "90miles");
+    assert.ok(milesVenue.hall, "90 Miles needs the entrance hall");
+    const hallDoor = centroid(milesVenue.hall.door);
+    assert.ok(!solid(layout.mass.parts, hallDoor), "the garden door is still walled");
+    assert.ok(inside(milesVenue.room, hallDoor), "the garden door is outside the 90 Miles floor");
+    assert.equal(milesVenue.hall.toilets.length, 2, "the hall has two toilet doors");
+    for (const toilet of milesVenue.hall.toilets) assert.ok(inside(milesVenue.room, toilet.at), `${toilet.id} is outside the room`);
+    const archMid = centroid(milesVenue.hall.arch);
+    const archGap = Math.min(...milesVenue.publicRing.map((p, i) => {
+      const q = milesVenue.publicRing[(i + 1) % milesVenue.publicRing.length];
+      return distToSeg(p, q, archMid);
+    }));
+    assert.ok(archGap < 0.8, `the dining arch is ${archGap.toFixed(2)} m from the public room`);
+    assert.ok(Math.abs(dist(milesVenue.hall.arch[0], milesVenue.hall.arch[1]) - 1.6) < 0.05, "the dining arch is not the inferred 1.6 m opening");
+    const hallOnPublic = clipping.intersection([[milesVenue.hall.floor]], [[milesVenue.publicRing]]);
+    const hallPublicArea = hallOnPublic.reduce((sum, poly) => sum + Math.abs(ringArea(poly[0])), 0);
+    assert.ok(hallPublicArea < 0.05, `the hall floor covers the dining room by ${hallPublicArea.toFixed(3)} m²`);
+    const milesDoor = milesVenue.doorEdge;
     assert.ok(dist(centroid(milesDoor), centroid(enriqueRoom.doorEdge)) > 8, "the terrace doors moved");
 
     const shellBuildings = JSON.parse(fs.readFileSync("public/map/skeleton.json", "utf8")).buildings.filter((b) => b.id.startsWith("6364501UF1366S_"));

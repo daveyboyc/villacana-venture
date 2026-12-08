@@ -104,7 +104,7 @@ export async function photoLibrary(options: { svg: SVGSVGElement; world: SVGGEle
       button("Open full photo", detail, open).id = "openPhoto";
     } else {
       make("p", "Reference image (not bundled in the web app) — open the source in the repository.", detail).className = "photo-state";
-      if (r.sourceUrl) { const link = make("a", "Open reference image", detail); link.href = r.sourceUrl; link.target = "_blank"; link.rel = "noopener noreferrer"; }
+      if (r.sourceUrl) { const link = make("a", r.kind === "photo-sphere" ? "Open in Google Maps" : "Open reference image", detail); link.href = r.sourceUrl; link.target = "_blank"; link.rel = "noopener noreferrer"; }
     }
     make("p", r.observation || r.subject || r.label, detail);
     const cameraText = r.camera ? `Camera [${r.camera.x}, ${r.camera.z}] m · ${r.camera.accuracy === undefined ? "uncertainty unknown; dashed 10 m search radius" : `GPS ±${r.camera.accuracy} m`}.` : "No camera position recorded; this reference stays in the list.";
@@ -178,7 +178,7 @@ export async function photoLibrary(options: { svg: SVGSVGElement; world: SVGGEle
       if (r.thumbnail) { const img = make("img", "", row); img.src = asset("/" + r.thumbnail); img.alt = ""; img.loading = "lazy"; }
       const span = make("span", "", row); make("small", r.id.replace(/\.jpg$/, ""), span); make("strong", caption(r), span);
       if (r.private || !r.camera) make("small", r.private ? "Reference source · area reference" : "No camera position", span);
-      row.addEventListener("click", () => select(r, true, true, "search_list"));
+      row.addEventListener("click", () => { select(r, true, true, "search_list"); if (r.kind === "photo-sphere" && r.sourceUrl) window.open(r.sourceUrl, "_blank", "noopener,noreferrer"); });
     }
     update();
   }
@@ -187,8 +187,8 @@ export async function photoLibrary(options: { svg: SVGSVGElement; world: SVGGEle
     const g = svgNode("g", { class: "photo-map-pin", "data-photo-file": r.id, tabindex: "0", role: "button", "aria-label": `${r.id}: ${r.label}` });
     const title = svgNode("title", {}); title.textContent = `${r.id} · ${r.label}`; g.append(title);
     g.append(svgNode("circle", { r: 4, fill: "#28614d", stroke: "white", "stroke-width": 1.5 }));
-    const text = svgNode("text", { x: 7, y: -5, "font-size": 11 }); text.textContent = r.id.replace(/\.jpg$/, ""); g.append(text);
-    g.addEventListener("pointerdown", e => e.stopPropagation()); g.addEventListener("click", e => { e.stopPropagation(); select(r, true, true, "map_pin"); });
+    const text = svgNode("text", { x: 7, y: -5, "font-size": 11 }); text.textContent = r.kind === "photo-sphere" ? r.label : r.id.replace(/\.jpg$/, ""); g.append(text);
+    g.addEventListener("pointerdown", e => e.stopPropagation()); g.addEventListener("click", e => { e.stopPropagation(); select(r, true, true, "map_pin"); if (r.kind === "photo-sphere" && r.sourceUrl) window.open(r.sourceUrl, "_blank", "noopener,noreferrer"); });
     g.addEventListener("keydown", e => { if ((e as KeyboardEvent).key === "Enter") select(r, true, true, "map_pin"); }); pins.set(r.id, g); layer.append(g);
   }
   function update() {
@@ -205,7 +205,7 @@ export async function photoLibrary(options: { svg: SVGSVGElement; world: SVGGEle
       g.setAttribute("transform", `translate(${r.camera.x} ${r.camera.z}) rotate(${-options.rotation()}) scale(${scale})`);
       const circle = g.querySelector("circle")!; circle.setAttribute("fill", r.id === selected?.id ? "#c33268" : "#28614d"); circle.setAttribute("r", r.id === selected?.id ? "6" : "4");
       const p = new DOMPoint(r.camera.x, r.camera.z).matrixTransform(matrix);
-      const width = r.id.length * 6 + 12, box = [p.x + 5, p.y - 18, p.x + width, p.y + 1];
+      const width = (r.kind === "photo-sphere" ? r.label.length : r.id.length) * 6 + 12, box = [p.x + 5, p.y - 18, p.x + width, p.y + 1];
       const blocked = p.x > rect.left - width && p.y > rect.top && p.y < rect.bottom;
       const fits = allowed.has(r.id) && p.y > 110 && p.x > 0 && p.x < innerWidth - 20 && !blocked && !boxes.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
       g.querySelector("text")!.setAttribute("display", labels.checked && (fits || r.id === selected?.id) ? "" : "none");

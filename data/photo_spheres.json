@@ -1,0 +1,56 @@
+{
+  "about": "Google Maps photo spheres for 90 Miles. The map pin is the stated camera position (Imagery © Google). It is not a solved camera and it is not inside the room. Links are the full photo-sphere URLs. The saved frames are in docs/specs/villacana-restaurant-spec/references/.",
+  "spheres": [
+    {
+      "id": "90-miles-360-interior",
+      "label": "90 Miles 360: interior",
+      "lat": 36.4544888,
+      "lng": -5.050191,
+      "heading": 324.62,
+      "x": -17.1,
+      "z": 79.17,
+      "url": "https://www.google.com/maps/@36.4544888,-5.050191,3a,75y,324.62h,88.02t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgICqjfqIwQE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U-fG665DUg9lw5QY-MyiVUNtvBlpUQZ0E2y10hVQdjHfWwiSf_FLjI0r1Zj2ry5QR6JNfsOKJz5j3TYYVHMY3Mn4vNl1ZSueC1f0btV9SG3pNBEwB4goSvsRrRHKnMFMHkrtc2L1A%3Dw900-h600-k-no-pi1.9800797400177004-ya324.6156295414341-ro0-fo100!7i6720!8i3360",
+      "image": "docs/specs/villacana-restaurant-spec/references/90-miles-360.jpg",
+      "shows": ["main-pool"],
+      "useFor": ["layout"],
+      "subject": "90 Miles dining room",
+      "looksAt": [-16.03, 68.97],
+      "observation": "Inside 90 Miles: bar and red stools, glass onto the terrace, canopy outside, square columns, stone arch, dark ceiling, light wood-effect floor.",
+      "note": "Imagery © Google. Stated camera 36.4544888, -5.050191, heading 324.62°. The pin projects to about (-17.1, 79.2), outside the shell. Not a solved camera."
+    },
+    {
+      "id": "90-miles-360-entrance",
+      "label": "90 Miles 360: entrance",
+      "lat": 36.4544225,
+      "lng": -5.0500946,
+      "heading": 336.9,
+      "x": -8.47,
+      "z": 86.55,
+      "url": "https://www.google.com/maps/@36.4544225,-5.0500946,3a,75y,336.9h,95.58t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgICqjbruhQE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U8icBbBLBLEEsBgHNExHCxDy9EUMmqQGUwFXJMtplqtwPgXzoBBg19qUtwI4m2HcxWsEtTXzvoK1e0dB52jzvG93n8T8ZNBgFsOlO02JDubGpwxNLTbbSuSsd2nIlp11cmDEAemZQ%3Dw900-h600-k-no-pi-5.58291216273561-ya336.8964402426189-ro0-fo100!7i6720!8i3360",
+      "image": "docs/specs/villacana-restaurant-spec/references/90-miles-360-entrance.jpg",
+      "shows": ["main-pool"],
+      "useFor": ["facades"],
+      "subject": "90 Miles arched garden entrance",
+      "looksAt": [-9.63, 64.99],
+      "observation": "Outside the arched entrance: white arch, dark 90 miles sign, wood and glass door, terracotta path, palms, raised planter, and a second door to the right.",
+      "note": "Imagery © Google. Stated camera 36.4544225, -5.0500946, heading 336.9°. The pin projects to about (-8.5, 86.6), outside the shell. Not a solved camera. The second door is not built."
+    },
+    {
+      "id": "90-miles-360-hallway",
+      "label": "90 Miles 360: hallway + toilets",
+      "lat": 36.4544757,
+      "lng": -5.0501225,
+      "heading": 336.9,
+      "x": -10.97,
+      "z": 80.63,
+      "url": "https://www.google.com/maps/@36.4544757,-5.0501225,3a,75y,336.9h,95.58t/data=!3m7!1e1!3m5!1sCIHM0ogKEICAgICqjbrurQE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U_-V0TgZMPSBfq_fsiJZtZ5460VhXkxSRFQkJUj8YOpUoi-5GZv1MzRhgNDmmKMgwBnSjArCnxc3a6KTBjSevcio1jRRsevyo6rkNluC1e2OUuqs_Bf8fb4Pf9em5rRUJzQvcNDjA%3Dw900-h600-k-no-pi-5.58291216273561-ya336.8964402426189-ro0-fo100!7i6720!8i3360",
+      "image": "docs/specs/villacana-restaurant-spec/references/90-miles-360-hallway.jpg",
+      "shows": ["main-pool"],
+      "useFor": ["layout"],
+      "subject": "90 Miles entrance hall and toilets",
+      "looksAt": [-12.9, 64.2],
+      "observation": "Inside the entrance hall: slate floor, white walls, framed photographs, two saloon toilet doors, an arch into the dining room, and a glass door out to the garden path.",
+      "note": "Imagery © Google. Stated camera 36.4544757, -5.0501225, heading 336.9°. The pin projects to about (-11.0, 80.6), outside the shell. Not a solved camera. The greybox hall is the reading of this frame."
+    }
+  ]
+}

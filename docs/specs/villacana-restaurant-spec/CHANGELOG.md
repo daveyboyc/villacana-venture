@@ -1,5 +1,9 @@
 # Change log — restaurant interiors
 
+## 2026-12-08 — entrance hall and the three photo spheres
+
+The hallway sphere (36.4544757, −5.0501225, heading 336.9°) is the entrance sequence: glass garden door, slate hall, two saloon toilet doors on one wall, then an arch into the dining room. The greybox follows that order on the leftover floor. The public rooms stay 13.80 × 9.20 m and 14.45 × 6.80 m. The door is on shell edge 19 under the parapet sign. That station, the hall length, and the 1.6 m arch are inferred. The three Google Maps links, with lat, lng and heading, are in `photo-spheres.md`, and the same three pins are on the photo map. Each pin opens its Google Maps link. None of the stated cameras falls inside the shell.
+
 ## 2026-12-08 — 90 Miles photo sphere
 
 David's Google Maps photo sphere from inside 90 Miles is saved at `docs/specs/villacana-restaurant-spec/references/90-miles-360.jpg` (Imagery © Google; the file also carries a Guru360 watermark). Stated position 36.4544888, −5.050191, view heading about 325°. That pin projects to about (−17.1, 79.2), on the terrace side of the room, about 9 m outside the front wall. It is not a solved camera. The greybox was not moved. The evidence register records what the frame shows and what stays inferred.

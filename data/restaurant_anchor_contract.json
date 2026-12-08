@@ -524,7 +524,7 @@
         "z": 0.615
       },
       "size": {
-        "x": 19.749,
+        "x": 18.354,
         "y": 2.2,
         "z": 0.08
       }
@@ -534,7 +534,7 @@
       "venue": "90miles",
       "kind": "entrance",
       "confidence": "inferred",
-      "notes": "Connected entrance onto the existing terrace. The street door is not confirmed. Width follows the door edge.",
+      "notes": "Glass onto the pool terrace. The garden door is the separate arched entrance into the hall. Width follows the door edge.",
       "yaw": -0.5122295882097868,
       "world": {
         "x": -16.03,
@@ -550,6 +550,121 @@
         "x": 1.4,
         "y": 2.2,
         "z": 0.35
+      }
+    },
+    {
+      "id": "90miles.garden-door",
+      "venue": "90miles",
+      "kind": "garden-door",
+      "confidence": "inferred",
+      "notes": "Arched garden entrance into the hall, on shell edge 19 under the parapet sign. The hallway sphere shows one glass door. The 1.4 m width and this station are inferred.",
+      "yaw": -0.5566728005947141,
+      "world": {
+        "x": -9.631,
+        "y": 0,
+        "z": 64.992
+      },
+      "local": {
+        "x": 8.933,
+        "y": 0,
+        "z": -1.337
+      },
+      "size": {
+        "x": 1.4,
+        "y": 2.2,
+        "z": 0.35
+      }
+    },
+    {
+      "id": "90miles.hall",
+      "venue": "90miles",
+      "kind": "hallway",
+      "confidence": "inferred",
+      "notes": "Slate-floored hall between the garden door and the dining room. Length and width are inferred from the leftover floor, not measured.",
+      "yaw": 1.3440386610033848,
+      "world": {
+        "x": -11.682,
+        "y": 0,
+        "z": 64.744
+      },
+      "local": {
+        "x": 7.312,
+        "y": 0,
+        "z": -0.056
+      },
+      "size": {
+        "x": 2.4,
+        "y": 2.7,
+        "z": 6.731
+      }
+    },
+    {
+      "id": "90miles.dining-arch",
+      "venue": "90miles",
+      "kind": "arch",
+      "confidence": "inferred",
+      "notes": "Open arch from the hall into the dining room. The sphere shows the opening. The 1.6 m width is inferred.",
+      "yaw": 1.3440386610033848,
+      "world": {
+        "x": -16.304,
+        "y": 0,
+        "z": 65.871
+      },
+      "local": {
+        "x": 2.78,
+        "y": 0,
+        "z": 1.393
+      },
+      "size": {
+        "x": 1.6,
+        "y": 2.2,
+        "z": 0.35
+      }
+    },
+    {
+      "id": "90miles.toilet.1",
+      "venue": "90miles",
+      "kind": "toilet",
+      "confidence": "inferred",
+      "notes": "One of the two saloon half-doors on the hall wall. The sphere shows the pair. Which is Ladies and which is Gents is not fixed.",
+      "yaw": -0.22675766579151282,
+      "world": {
+        "x": -12.673,
+        "y": 0,
+        "z": 63.802
+      },
+      "local": {
+        "x": 6.958,
+        "y": 0,
+        "z": 1.265
+      },
+      "size": {
+        "x": 0.8,
+        "y": 1.1,
+        "z": 0.06
+      }
+    },
+    {
+      "id": "90miles.toilet.2",
+      "venue": "90miles",
+      "kind": "toilet",
+      "confidence": "inferred",
+      "notes": "One of the two saloon half-doors on the hall wall. The sphere shows the pair. Which is Ladies and which is Gents is not fixed.",
+      "yaw": -0.22675766579151282,
+      "world": {
+        "x": -13.53,
+        "y": 0,
+        "z": 64
+      },
+      "local": {
+        "x": 6.124,
+        "y": 0,
+        "z": 1.543
+      },
+      "size": {
+        "x": 0.8,
+        "y": 1.1,
+        "z": 0.06
       }
     },
     {
@@ -1603,6 +1718,7 @@
     "Public room is the 12 × 8 m plan scaled by 1.15 to 13.80 × 9.20 m. The marked extent is 23.43 × 14.00 m. Leftover floor is back-of-house, not extra seating.",
     "Facing the far wall: the bar runs along that wall at two thirds of its width, the stage and piano are on the left, the column is central, the tables are in the middle, and the entrance is on the near side. The balcony windows are the one run along the curved front.",
     "The shared wall is 0.5 of the way along the pool front, and the rooms stop 12 m inland. 90 Miles stays at the edge-19 end. Exact metres are still inferred from the registry ring.",
+    "Garden door, hall, two toilet half-doors on the inland wall, then an arch into the dining room. The hallway sphere shows this sequence. The metres, the edge-19 door, and which wall is inland are inferred.",
     "Public room is the 17 × 8 m plan (12 m bar room and 5 m dining room) scaled by 0.85 to 14.45 × 6.80 m. The marked extent is 22.57 × 16.77 m. Leftover floor is back-of-house.",
     "The long bar and back bar are on the back wall of the bar room. Dining is the adjoining room on the right when facing the bar. The terrace entrance is on the near side. The balcony windows are the one run along the curved front.",
     "The shared wall is 0.5 of the way along the pool front, and the rooms stop 12 m inland. 90 Miles stays at the edge-19 end. Exact metres are still inferred from the registry ring.",

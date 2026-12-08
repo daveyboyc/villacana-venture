@@ -27,6 +27,14 @@ Do not replace the existing game engine, world or control scheme. Inspect the re
 
 A Google Maps photo sphere taken inside 90 Miles (Imagery © Google). David gives it as 36.4544888, −5.050191, view heading about 325°. The file also carries a Guru360 watermark. It is a photograph of the room, not a measured plan. The evidence register says what it shows and what it does not fix.
 
+### 90 Miles — entrance and hallway
+
+![90 Miles arched entrance](references/90-miles-360-entrance.jpg)
+
+![90 Miles entrance hall and toilets](references/90-miles-360-hallway.jpg)
+
+The entrance sphere and the hallway sphere are the same door, outside and then inside (Imagery © Google). The hall greybox is that sequence: garden door, slate hall, two toilet half-doors, arch into the dining room. All three sphere links, with lat, lng and heading, are in [photo-spheres.md](photo-spheres.md). The same pins are on the photo map and open the Google Maps links.
+
 ### Bistro Enrique’s — concept board
 
 ![Bistro Enrique’s inferred layout and render concept](references/enriques-concept.png)

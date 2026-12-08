@@ -709,13 +709,16 @@ async function boot(): Promise<void> {
   const photoLabels=document.createElement("div");photoLabels.className="reference-layer photo-overview-labels";document.body.append(photoLabels);
   const photoButtons:{button:HTMLButtonElement;x:number;z:number;selected:boolean}[]=[];
   const selectedPhoto=new URLSearchParams(location.search).get("photo");
-  void fetch(asset("/reference-index.json")).then(r=>r.json()).then((index:{references:{id:string;label:string;camera?:{x:number;z:number}}[]})=>{
+  void fetch(asset("/reference-index.json")).then(r=>r.json()).then((index:{references:{id:string;label:string;kind?:string;sourceUrl?:string|null;camera?:{x:number;z:number}}[]})=>{
     for(const r of index.references) {
       if(!r.camera)continue;
-      const button=document.createElement("button");button.hidden=true;button.className="reference-pin";button.textContent=r.id.replace(/\.jpg$/,"");button.title=`${r.id} · ${r.label} · camera location`;
+      const button=document.createElement("button");button.hidden=true;button.className="reference-pin";button.textContent=r.kind==="photo-sphere"?r.label:r.id.replace(/\.jpg$/,"");button.title=`${r.id} · ${r.label} · camera location`;
       button.dataset.photoId=r.id;
       button.addEventListener("pointerdown",e=>e.stopPropagation());
-      button.addEventListener("click",()=>{if(embedded)parent.postMessage({type:"villacana-map",photo:r.id},location.origin);else location.href=asset("/")+`?view=map&photo=${encodeURIComponent(r.id)}`;});
+      button.addEventListener("click",()=>{
+        if(r.kind==="photo-sphere"&&r.sourceUrl){window.open(r.sourceUrl,"_blank","noopener,noreferrer");return;}
+        if(embedded)parent.postMessage({type:"villacana-map",photo:r.id},location.origin);else location.href=asset("/")+`?view=map&photo=${encodeURIComponent(r.id)}`;
+      });
       photoLabels.append(button);photoButtons.push({button,x:r.camera.x,z:r.camera.z,selected:r.id===selectedPhoto});
     }
     photoButtons.sort((a,b)=>Number(b.selected)-Number(a.selected));

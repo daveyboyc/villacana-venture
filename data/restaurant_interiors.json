@@ -27,6 +27,15 @@
     "thickness": 0.14,
     "note": "Grey covering over the balcony walkway along the pool front, from Enrique's to 90 Miles. The open terrace beyond it is the existing part4 roof. Not a floor and not an interior."
   },
+  "hallway": {
+    "doorAlong": 2.5,
+    "width": 2.4,
+    "arch": 1.6,
+    "toiletDoor": 0.8,
+    "toiletDoorHeight": 1.1,
+    "stall": 1.15,
+    "note": "90 Miles entrance hall, read from the hallway photo sphere. The door is on shell edge 19, under the parapet sign, and the hall runs through the leftover floor to an arch into the public room. Toilets are two half-doors on the inland wall. Metres are inferred."
+  },
   "venues": {
     "90miles": {
       "name": "90 Miles",

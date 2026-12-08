@@ -53,6 +53,14 @@ type Venue = {
   publicBox: { x0: number; z0: number; w: number; d: number; s: number };
   service: Vec2[][];
   fitted: { width: number; depth: number; bar: number; dining?: number; extentWidth: number; extentDepth: number };
+  hall: Hall | null;
+};
+type Hall = {
+  floor: Vec2[];
+  door: [Vec2, Vec2];
+  arch: [Vec2, Vec2];
+  walls: Vec2[][];
+  toilets: { id: string; at: Vec2; yaw: number; size: [number, number, number] }[];
 };
 type Shell = { id: string; parts: { ring: Vec2[]; holes: Vec2[][] }[] };
 type Layout = {
@@ -340,7 +348,7 @@ function subtractDoor(a: Vec2, b: Vec2, doors: Vec2[][]): [Vec2, Vec2][] {
 }
 
 function windowSpans(venues: Venue[], facade: Vec2[]): Layout["windows"] {
-  const doors = venues.map((v) => v.doorEdge);
+  const doors = venues.flatMap((v) => [v.doorEdge, ...(v.hall ? [v.hall.door] : [])]);
   const out: Layout["windows"] = [];
   for (const venue of venues) {
     for (let i = 0; i < venue.room.length; i++) {
@@ -651,7 +659,7 @@ function furnish(id: "90miles" | "enriques", room: Vec2[], chain: Vec2[], host: 
     backbar: { at: world(frame, barX, barZ + barD / 2 + aisle + back / 2), yaw: yawOf(mul(frame.z, -1)), size: [barLen, miles ? 1.6 : 1.5, back], local: [barX, barZ + barD / 2 + aisle + back / 2] },
     stage, tables, stools, pendants,
     piano: stage ? { at: stage.at, yaw: stage.yaw } : null,
-    balcony, notes, publicRing: publicFloor, publicBox, service, fitted,
+    balcony, notes, publicRing: publicFloor, publicBox, service, fitted, hall: null,
   };
 }
 
@@ -800,7 +808,18 @@ function anchorsOf(v: Venue): Anchor[] {
   const glassAt = lerp(longest.a, longest.b, 0.5);
   const glassLen = glass.reduce((sum, w) => sum + dist(w.a, w.b), 0);
   list.push(anchor(v, `${v.id}.glazing`, "glazing", glassAt, yawWidthAlong(sub(longest.b, longest.a)), [glassLen, 2.2, 0.08], localOf(v.frame, glassAt), "One window run along the curved pool front, shared from Enrique's to 90 Miles. No step between the two rooms."));
-  list.push(anchor(v, `${v.id}.entrance`, "entrance", lerp(v.doorEdge[0], v.doorEdge[1], 0.5), openingYaw, [DOOR, 2.2, WALL], localOf(v.frame, lerp(v.doorEdge[0], v.doorEdge[1], 0.5)), v.nearDoor ? "Terrace door on the pool front. A second entrance is on the back wall, toward the car park." : "Connected entrance onto the existing terrace. The street door is not confirmed. Width follows the door edge."));
+  list.push(anchor(v, `${v.id}.entrance`, "entrance", lerp(v.doorEdge[0], v.doorEdge[1], 0.5), openingYaw, [DOOR, 2.2, WALL], localOf(v.frame, lerp(v.doorEdge[0], v.doorEdge[1], 0.5)), v.nearDoor ? "Terrace door on the pool front. A second entrance is on the back wall, toward the car park." : "Glass onto the pool terrace. The garden door is the separate arched entrance into the hall. Width follows the door edge."));
+  if (v.hall) {
+    const doorAt = lerp(v.hall.door[0], v.hall.door[1], 0.5);
+    const archAt = lerp(v.hall.arch[0], v.hall.arch[1], 0.5);
+    const hallC = v.hall.floor.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / v.hall.floor.length) as Vec2;
+    list.push(anchor(v, "90miles.garden-door", "garden-door", doorAt, yawWidthAlong(sub(v.hall.door[1], v.hall.door[0])), [DOOR, 2.2, WALL], localOf(v.frame, doorAt), "Arched garden entrance into the hall, on shell edge 19 under the parapet sign. The hallway sphere shows one glass door. The 1.4 m width and this station are inferred."));
+    list.push(anchor(v, "90miles.hall", "hallway", hallC, yawWidthAlong(sub(v.hall.arch[1], v.hall.arch[0])), [spec.hallway.width, CEILING, dist(doorAt, archAt)], localOf(v.frame, hallC), "Slate-floored hall between the garden door and the dining room. Length and width are inferred from the leftover floor, not measured."));
+    list.push(anchor(v, "90miles.dining-arch", "arch", archAt, yawWidthAlong(sub(v.hall.arch[1], v.hall.arch[0])), [spec.hallway.arch, 2.2, WALL], localOf(v.frame, archAt), "Open arch from the hall into the dining room. The sphere shows the opening. The 1.6 m width is inferred."));
+    for (const toilet of v.hall.toilets) {
+      list.push(anchor(v, toilet.id, "toilet", toilet.at, toilet.yaw, toilet.size, localOf(v.frame, toilet.at), "One of the two saloon half-doors on the hall wall. The sphere shows the pair. Which is Ladies and which is Gents is not fixed."));
+    }
+  }
   if (v.nearDoor) {
     const at = lerp(v.nearDoor[0], v.nearDoor[1], 0.5);
     list.push(anchor(v, `${v.id}.carpark`, "entrance", at, yawWidthAlong(sub(v.nearDoor[1], v.nearDoor[0])), [DOOR, 2.2, WALL], localOf(v.frame, at), "Car-park entrance on the building's back wall. Inferred from the owner's aerial and the plan. Width is the standard 1.4 m door."));
@@ -821,21 +840,115 @@ function anchorsOf(v: Venue): Anchor[] {
   return list;
 }
 
+/** A thin wall strip. The long axis runs from `a` to `b`. */
+function strip(a: Vec2, b: Vec2, thickness: number): Vec2[] {
+  const d = unit(sub(b, a));
+  const n: Vec2 = [-d[1], d[0]];
+  const h = thickness / 2;
+  return [add(a, n, -h), add(b, n, -h), add(b, n, h), add(a, n, h)];
+}
+
+/**
+ * 90 Miles entrance hall, from the hallway photo sphere.
+ * The sphere is not a solved camera. The door sits on shell edge 19 under the
+ * parapet sign, clear of that edge's midpoint so the exterior wall sample stays.
+ * The hall crosses the leftover floor and opens through an arch into the public room.
+ * Toilets are the pair of half-doors on the inland wall.
+ */
+function milesHall(venue: Venue, host: Host): Hall | null {
+  if (venue.id !== "90miles") return null;
+  const specHall = spec.hallway;
+  const edge = spec.venues["90miles"].frontEdge;
+  const shellA = host.ring[edge], shellB = host.ring[(edge + 1) % host.ring.length];
+  const along = unit(sub(shellB, shellA));
+  const inward = inwardNormal(host.ring, edge);
+  const center = add(add(shellA, along, specHall.doorAlong), inward, WALL + 0.12);
+  const door: [Vec2, Vec2] = [add(center, along, -DOOR / 2), add(center, along, DOOR / 2)];
+  const pub = venue.publicRing;
+  const pubC = pub.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / pub.length) as Vec2;
+  const origin = add(add(shellA, along, specHall.doorAlong), inward, 1.15);
+  const forward = unit(sub(pubC, origin));
+  const half = specHall.width / 2;
+  let length = 1;
+  for (let d = 1.2; d < 14; d += 0.1) {
+    const p = add(origin, forward, d);
+    const sides = [-half, half].map((s) => add(p, [-forward[1], forward[0]], s));
+    if (!pointInRing(p[0], p[1], venue.room) || sides.some((q) => !pointInRing(q[0], q[1], venue.room))) break;
+    if (pointInRing(p[0], p[1], pub) || sides.some((q) => pointInRing(q[0], q[1], pub))) break;
+    length = d;
+  }
+  if (length < 3) throw new Error("90 Miles hall does not reach from the garden door toward the dining room");
+  length -= 0.12;
+  const side: Vec2 = [-forward[1], forward[0]];
+  const stallOk = (sign: number) => [0.35, 0.5, 0.65].every((t) => [0.35, 0.9].every((extra) => {
+    const p = add(add(origin, forward, length * t), side, sign * (half + extra));
+    return pointInRing(p[0], p[1], venue.room) && !pointInRing(p[0], p[1], pub);
+  }));
+  const stallSign = stallOk(1) ? 1 : stallOk(-1) ? -1 : 0;
+  if (!stallSign) throw new Error("90 Miles toilets have no wall clear of the dining room");
+  const corner = (alongM: number, sideM: number): Vec2 => add(add(origin, forward, alongM), side, sideM);
+  const rect = [corner(0, -half), corner(0, half), corner(length, half), corner(length, -half)];
+  const approach = [add(door[0], inward, -0.05), add(door[1], inward, -0.05), corner(0.15, half * 0.45), corner(0.15, -half * 0.45)];
+  let floorMulti = clipping.union([[rect]], [[approach]]) as Vec2[][][];
+  floorMulti = clipping.intersection(floorMulti, [[venue.room]]) as Vec2[][][];
+  floorMulti = clipping.difference(floorMulti, [[pub]]) as Vec2[][][];
+  const floor = largestRing(floorMulti);
+  const archHalf = specHall.arch / 2;
+  const arch: [Vec2, Vec2] = [corner(length, -archHalf), corner(length, archHalf)];
+  const doorW = specHall.toiletDoor;
+  const pair = length * 0.45;
+  const gap0 = pair - doorW - 0.14;
+  const gap1 = pair + doorW + 0.14;
+  const walls: Vec2[][] = [
+    strip(corner(0, -stallSign * half), corner(length, -stallSign * half), 0.12),
+    strip(corner(0.15, stallSign * half), corner(Math.max(0.4, gap0), stallSign * half), 0.12),
+    strip(corner(gap1, stallSign * half), corner(length - 0.08, stallSign * half), 0.12),
+    strip(corner(length, -half), corner(length, -archHalf), 0.12),
+    strip(corner(length, archHalf), corner(length, half), 0.12),
+  ];
+  const yaw = yawWidthAlong(forward);
+  const toilets = [-0.5, 0.5].map((slot, i) => {
+    const at = corner(pair + slot * (doorW + 0.08), stallSign * half);
+    return { id: `90miles.toilet.${i + 1}`, at, yaw, size: [doorW, specHall.toiletDoorHeight, 0.06] as [number, number, number] };
+  });
+  const stallA = corner(pair - doorW - 0.1, stallSign * half);
+  const stallB = corner(pair + doorW + 0.1, stallSign * (half + specHall.stall));
+  const stall = [stallA, corner(pair + doorW + 0.1, stallSign * half), stallB, corner(pair - doorW - 0.1, stallSign * (half + specHall.stall))];
+  const stallIn = stall.every((p) => pointInRing(p[0], p[1], venue.room) && !pointInRing(p[0], p[1], pub));
+  if (stallIn) {
+    const bay = clipping.intersection([[stall]], [[venue.room]]) as Vec2[][][];
+    const bayOnly = clipping.difference(bay, [[pub]]) as Vec2[][][];
+    if (bayOnly.length) {
+      const grown = clipping.union([[floor]], bayOnly) as Vec2[][][];
+      const next = largestRing(grown);
+      floor.length = 0;
+      floor.push(...next);
+    }
+    walls.push(strip(corner(pair - doorW - 0.06, stallSign * half), corner(pair - doorW - 0.06, stallSign * (half + specHall.stall)), 0.1));
+    walls.push(strip(corner(pair + doorW + 0.06, stallSign * half), corner(pair + doorW + 0.06, stallSign * (half + specHall.stall)), 0.1));
+    walls.push(strip(corner(pair, stallSign * half), corner(pair, stallSign * (half + specHall.stall)), 0.08));
+    walls.push(strip(corner(pair - doorW - 0.06, stallSign * (half + specHall.stall)), corner(pair + doorW + 0.06, stallSign * (half + specHall.stall)), 0.1));
+  }
+  venue.notes.push("Garden door, hall, two toilet half-doors on the inland wall, then an arch into the dining room. The hallway sphere shows this sequence. The metres, the edge-19 door, and which wall is inland are inferred.");
+  return { floor, door, arch, walls, toilets };
+}
+
 function compute(): Layout {
   const mass = byId.get(HOSTS.mass);
   const wing = byId.get(HOSTS.enriqueWing);
   if (!mass) throw new Error(`missing restaurant shell ${HOSTS.mass}`);
   const [miles, enrique] = buildFrontage(mass, wing ?? null);
+  miles.hall = milesHall(miles, mass);
   const venues = [miles, enrique];
   const facade = facadeOf(mass);
   const windows = windowSpans(venues, facade);
   for (const venue of venues) venue.frontGlazing = windows.filter((w) => w.venue === venue.id);
   const canopy = canopyBand(mass);
   const cuts = venues.flatMap((venue) => {
-    const doors = [venue.doorEdge, ...(venue.nearDoor ? [venue.nearDoor] : [])];
+    const doors = [venue.doorEdge, ...(venue.nearDoor ? [venue.nearDoor] : []), ...(venue.hall ? [venue.hall.door] : [])];
     return [venue.room, ...doors.map((door) => doorTongue(venue.room, door[0], door[1]))];
   });
-  const openings: Vec2[][] = venues.flatMap((venue) => [venue.doorEdge, ...(venue.nearDoor ? [venue.nearDoor] : [])]);
+  const openings: Vec2[][] = venues.flatMap((venue) => [venue.doorEdge, ...(venue.nearDoor ? [venue.nearDoor] : []), ...(venue.hall ? [venue.hall.door, venue.hall.arch] : [])]);
   let wingParts: { ring: Vec2[]; holes: Vec2[][] }[] | null = null;
   if (wing) {
     const passage = corridorCut(wing.ring, enrique.room, enrique.doorEdge[0], enrique.doorEdge[1]);
@@ -924,7 +1037,7 @@ export function restaurantFloorHoles(centre: { x: number; z: number }, span: num
 
 export function restaurantFixtureRings(): Vec2[][] {
   const layout = restaurantLayout();
-  const rings: Vec2[][] = [...layout.rails, ...layout.venues.flatMap(partitionRings)];
+  const rings: Vec2[][] = [...layout.rails, ...layout.venues.flatMap(partitionRings), ...layout.venues.flatMap((v) => v.hall?.walls ?? [])];
   for (const v of layout.venues) {
     rings.push(foot(v.frame, v.bar.local[0], v.bar.local[1], v.bar.size[0], v.bar.size[2]));
     rings.push(foot(v.frame, v.backbar.local[0], v.backbar.local[1], v.backbar.size[0], v.backbar.size[2]));
@@ -1045,6 +1158,7 @@ export function restaurantFloorplanSvg(): string {
 <path d="${path(poolTerraceRing)}" fill="#e4d3b8" stroke="#8a7048" stroke-width="1"/>
 ${layout.canopy.length >= 4 ? `<path d="${path(layout.canopy)}" fill="#d5d8da" stroke="#6e757a" stroke-width="1"/>` : ""}
 ${layout.venues.map((v) => `<path d="${path(v.room)}" fill="${v.id === "90miles" ? "#d9cfc6" : "#efe6d6"}" stroke="#3d3832" stroke-width="1.4"/>`).join("\n")}
+${layout.venues.filter((v) => v.hall).map((v) => `<path d="${path(v.hall!.floor)}" fill="#5c6b78" stroke="#243038" stroke-width="1.2"/>`).join("\n")}
 ${layout.windows.map((w) => `<path d="M${sx(w.a[0]).toFixed(1)},${sy(w.a[1]).toFixed(1)} L${sx(w.b[0]).toFixed(1)},${sy(w.b[1]).toFixed(1)}" fill="none" stroke="#2f6f86" stroke-width="2"/>`).join("\n")}
 ${shellRings.map((ring) => `<path d="${path(ring)}" fill="none" stroke="#24211d" stroke-width="1.2"/>`).join("\n")}
 ${layout.venues.map((v) => text(v.room.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / v.room.length) as Vec2, `${v.name} ${v.fitted.width.toFixed(1)}×${v.fitted.depth.toFixed(1)} m inferred`)).join("\n")}
@@ -1117,6 +1231,18 @@ export function addRestaurantInteriors(scene: THREE.Scene, buildingsPresent: { i
     addBox(group, `proxy-${venue.id}.backbar`, venue.backbar.at, venue.backbar.size[1] / 2, venue.backbar.size, venue.backbar.yaw, grey("#6d675f"), true);
     if (venue.column) addBox(group, `proxy-${venue.id}.column`, venue.column, CEILING / 2, [venue.columnDiameter, CEILING, venue.columnDiameter], 0, grey("#ddd8d0"), true);
     if (venue.stage) addBox(group, `proxy-${venue.id}.stage`, venue.stage.at, venue.stage.size[1] / 2, venue.stage.size, venue.stage.yaw, grey("#5c4634"), true);
+    if (venue.hall) {
+      layFloor(venue.hall.floor, grey("#3e4854"), `restaurant-hall:${venue.id}`, 0.032);
+      for (const ring of venue.hall.walls) {
+        if (dist(ring[0], ring[1]) < 0.2) continue;
+        const c = ring.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / ring.length) as Vec2;
+        const edge = sub(ring[1], ring[0]);
+        addBox(group, `proxy-${venue.id}.hall-wall`, c, CEILING / 2, [0.12, CEILING, dist(ring[0], ring[1])], Math.atan2(edge[0], edge[1]), grey("#d9d4cc"), true);
+      }
+      for (const toilet of venue.hall.toilets) addBox(group, `proxy-${toilet.id}`, toilet.at, toilet.size[1] / 2, toilet.size, toilet.yaw, grey("#8d7352"), true);
+      const archMid = lerp(venue.hall.arch[0], venue.hall.arch[1], 0.5);
+      addBox(group, `proxy-${venue.id}.dining-arch`, archMid, 2.35, [dist(venue.hall.arch[0], venue.hall.arch[1]), 0.32, 0.12], yawWidthAlong(sub(venue.hall.arch[1], venue.hall.arch[0])), grey("#d9d4cc"), true);
+    }
     for (const ring of partitionRings(venue)) {
       const c = ring.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / ring.length) as Vec2;
       const edge = sub(ring[2], ring[1]);
@@ -1160,6 +1286,7 @@ export function addRestaurantInteriors(scene: THREE.Scene, buildingsPresent: { i
   for (const venue of layout.venues) {
     draw(venue.room, venue.id === "90miles" ? "#7a3032" : "#1d4e86");
     draw(venue.publicRing, venue.id === "90miles" ? "#3d1818" : "#0e2a4e");
+    if (venue.hall) draw(venue.hall.floor, "#243038");
   }
   if (layout.canopy.length >= 4) draw(layout.canopy, "#6e757a");
   for (const span of layout.windows) draw([span.a, span.b], "#2f6f86");
@@ -1169,7 +1296,7 @@ export function addRestaurantInteriors(scene: THREE.Scene, buildingsPresent: { i
     const legend = document.createElement("aside");
     legend.id = "restaurant-plan-legend";
     legend.hidden = true;
-    legend.textContent = "Terracotta is the public room, grey is back-of-house. The grey band is the canopy. Red is 90 Miles, blue is Enrique’s.";
+    legend.textContent = "Terracotta is the public room, grey is back-of-house, slate is the 90 Miles hall. The grey band is the canopy. Red is 90 Miles, blue is Enrique’s.";
     Object.assign(legend.style, { position: "fixed", left: "8px", top: "58px", zIndex: "6", maxWidth: "168px", padding: "6px 8px", background: "#fffdf8f2", border: "1px solid #c9bfae", borderRadius: "8px", color: "#263b32", font: "12px system-ui, sans-serif" });
     document.body.append(legend);
   }

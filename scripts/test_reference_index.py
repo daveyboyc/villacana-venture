@@ -24,6 +24,13 @@ class ReferenceDiscovery(unittest.TestCase):
         self.assertEqual({r['id'] for r in rows}, {r['id'] for r in self.catalog})
         for r in rows:
             self.assertEqual(parse_qs(urlparse(r['mapUrl']).query)['photo'], [r['id']])
+            if r.get('kind') == 'photo-sphere':
+                self.assertFalse(r['private'])
+                self.assertIsNone(r['image'])
+                self.assertIsNone(r['thumbnail'])
+                self.assertTrue(r['sourceUrl'].startswith('https://www.google.com/maps/'), r['id'])
+                self.assertIsNotNone(r['camera'])
+                continue
             if r['private']:
                 self.assertIsNone(r['image'])
                 self.assertIsNone(r['thumbnail'])
@@ -87,6 +94,9 @@ class ReferenceDiscovery(unittest.TestCase):
         self.assertEqual(self.index['frame']['viewRotation'], skeleton['viewRotation'])
         manifest = {p['file']: p for p in json.loads((ROOT / 'public/photos-ref/manifest.json').read_text())}
         for r in self.index['references']:
+            if r.get('kind') == 'photo-sphere':
+                self.assertTrue(r['sourceUrl'].startswith('https://www.google.com/maps/'), r['id'])
+                continue
             if r['camera']:
                 self.assertEqual([r['camera']['x'], r['camera']['z']], [manifest[r['id']]['x'], manifest[r['id']]['z']])
 

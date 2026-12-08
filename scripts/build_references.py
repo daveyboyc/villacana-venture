@@ -95,6 +95,36 @@ def reference_files(reference:Path):
     rel=(p.relative_to(reference) for p in reference.rglob('*') if p.suffix.lower() in keep)
     return sorted(str(r) for r in rel if r.parts[0] not in ('.git','contact-sheets','uploads') and r.parts[:2]!=('photos','drive'))
 
+def load_photo_spheres(problems, area_ids, topic_ids):
+    """Google Maps photo spheres kept beside the Drive photos. The pin opens the sphere URL."""
+    path = ROOT / 'data/photo_spheres.json'
+    if not path.exists():
+        return []
+    out = []
+    for sphere in load(path).get('spheres', []):
+        name = sphere.get('id', '?')
+        image = ROOT / sphere.get('image', '')
+        if not image.is_file():
+            problems.append(f'{name}: photo sphere image is missing')
+        for area in sphere.get('shows', []):
+            if area not in area_ids:
+                problems.append(f'{name}: unknown area {area!r}')
+        for topic in sphere.get('useFor', []):
+            if topic not in topic_ids:
+                problems.append(f'{name}: unknown topic {topic!r}')
+        if not str(sphere.get('url', '')).startswith('https://www.google.com/maps/'):
+            problems.append(f'{name}: photo sphere needs a Google Maps URL')
+        out.append({
+            'id': sphere['id'], 'kind': 'photo-sphere', 'path': sphere['image'], 'title': sphere['label'],
+            'shows': sphere.get('shows', []), 'areasBasis': 'reviewed', 'viewpoint': 'ground',
+            'useFor': sphere.get('useFor', []), 'note': sphere.get('note'), 'observation': sphere.get('observation') or '',
+            'originalUrl': sphere.get('url'), 'sourceUrl': sphere.get('url'),
+            'camera': {'x': sphere['x'], 'z': sphere['z'], 'heading': sphere['heading'], 'trust': 'Google Maps photo sphere position. Not a solved camera.'},
+            'subject': sphere.get('subject'), 'looksAt': sphere.get('looksAt'),
+            'looksAtBasis': 'reviewed' if sphere.get('looksAt') else None, 'citedBy': [],
+        })
+    return out
+
 def build(reference:Path):
     spec=load(ROOT/'data/areas.json');areas=spec['areas'];topics=spec['topics']
     area_ids={a['id'] for a in areas};topic_ids={t['id'] for t in topics}
@@ -137,6 +167,8 @@ def build(reference:Path):
     for path in sorted(files-{k[4:] for k in tags if k.startswith('ref:')}):
         problems.append(f'ref:{path}: in {reference.name} but has no entry in data/reference_tags.json')
         catalog.append({'id':'ref:'+path,'kind':'reference','path':f'{reference.name}/{path}','title':path,'shows':[],'areasBasis':'untagged','viewpoint':None,'useFor':[],'note':None,'citedBy':[]})
+    for sphere in load_photo_spheres(problems, area_ids, topic_ids):
+        catalog.append(sphere)
     known={e['id'] for e in catalog}
     for key,tag in tags.items():
         if key not in known:problems.append(f'{key}: tagged but not indexed')
@@ -443,7 +475,7 @@ def sheets(spec,catalog,reference:Path):
         if not here:continue
         rows=math.ceil(len(here)/cols);sheet=Image.new('RGB',(cols*cell,rows*(cell+26)),'white');draw=ImageDraw.Draw(sheet)
         for i,e in enumerate(here):
-            path=ROOT/e['path'] if e['path'].startswith('public/') else reference/e['id'][4:]
+            path=ROOT/e['path'] if e['path'].startswith(('public/','docs/')) else reference/e['id'][4:]
             x,y=(i%cols)*cell,(i//cols)*(cell+26)
             try:
                 with Image.open(path) as im:
@@ -464,12 +496,16 @@ def public_reference_index(catalog,features,checks,spec):
     entries=[]
     for e in catalog:
         private=e['id'].startswith('ref:')
+        sphere=e.get('kind')=='photo-sphere'
         source=e['path']
+        source_url=e.get('sourceUrl')
+        if source_url is None and private:
+            source_url='https://github.com/daveyboyc/villacana-venture/blob/'+(e.get('sourceRevision') or 'main')+'/reference/'+quote(e['id'][4:],safe='/')
         entry={
             'id':e['id'], 'label':e['title'], 'kind':e['kind'], 'private':private,
-            'sourcePath':source, 'sourceUrl':('https://github.com/daveyboyc/villacana-venture/blob/'+(e.get('sourceRevision') or 'main')+'/reference/'+quote(e['id'][4:],safe='/') if private else None),
-            'image':None if private else e['path'].removeprefix('public/'),
-            'thumbnail':None if private else 'photos-ref/thumbs/'+e['id'],
+            'sourcePath':source, 'sourceUrl':source_url,
+            'image':None if private or sphere else e['path'].removeprefix('public/'),
+            'thumbnail':None if private or sphere else 'photos-ref/thumbs/'+e['id'],
             'areas':e['shows'], 'viewpoint':e.get('viewpoint'), 'useFor':e['useFor'],
             'observation':e.get('observation') or '', 'note':e.get('note') or '',
             'camera':e.get('camera'), 'subject':e.get('subject'),
