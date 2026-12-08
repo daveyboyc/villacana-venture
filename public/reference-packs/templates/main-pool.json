@@ -236,6 +236,21 @@
       "id": "ref:apple-maps/13-3d-main-pool-terrace-both-stairs.png",
       "private": true,
       "path": "reference/apple-maps/13-3d-main-pool-terrace-both-stairs.png"
+    },
+    {
+      "id": "90-miles-360-interior",
+      "private": true,
+      "path": "docs/specs/villacana-restaurant-spec/references/90-miles-360.jpg"
+    },
+    {
+      "id": "90-miles-360-entrance",
+      "private": true,
+      "path": "docs/specs/villacana-restaurant-spec/references/90-miles-360-entrance.jpg"
+    },
+    {
+      "id": "90-miles-360-hallway",
+      "private": true,
+      "path": "docs/specs/villacana-restaurant-spec/references/90-miles-360-hallway.jpg"
     }
   ],
   "features": [],
