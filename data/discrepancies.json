@@ -830,10 +830,11 @@
         "door_sills.json:dali-footpath-kerb"
       ],
       "task": "ground-plan-dali",
-      "status": "open",
+      "status": "fixed",
       "requests": [
         "dali-eva-patricia-retaining-kerb"
-      ]
+      ],
+      "resolution": "2026-12-08: reversed dali-footpath-kerb in data/door_sills.json & src/door-sills.ts against PNOA-LiDAR and IMG_2552/2556/2558/2701/2703/2704/2291-2293. Raised parking bays sit flush with live Dalí asphalt above the lower house-side footpath, with a 0 mm seam blend from Calle Eva (endOffset 0.287 + red slot drain), banked northern grass verge (s = 2.5-16.7 m), vertical white retaining kerb wall + sunken flower bed (s = 16.7-27.58 m), sloped dark-green utility hatch (s = 27.58-28.20 m), and 5-tile terracotta Calle Patricia mouth ramp (s = 28.2-30.7 m, bayRings[2] trimmed clear). Stage 2-4 independently verified and passed."
     }
   ]
 }

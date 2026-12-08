@@ -201,8 +201,8 @@ function addSidewalk(group: THREE.Group): void {
     const [ea, eb] = edge;
     const mid: Vec2 = [(ea[0] + eb[0]) / 2, (ea[1] + eb[1]) / 2];
     if (onBuiltFootpath(mid)) continue;
-    // Seaward turning stub beside the coastal wall (IMG_2284, IMG_2989) has no lawn/footpath behind it.
-    if (mid[1] > 217) continue;
+    // Seaward turning stub beside the coastal wall (IMG_2284, IMG_2989) and Patricia-to-Jorge stepped planters (IMG_2700, IMG_2699) have no generic sidewalk.
+    if (mid[1] > 152) continue;
     const hit = roadHit(mid);
     const n = Math.hypot(mid[0] - hit.x, mid[1] - hit.z) || 1;
     const ox = (mid[0] - hit.x) / n, oz = (mid[1] - hit.z) / n;
@@ -367,14 +367,16 @@ function addNorthDaliCornerPath(group: THREE.Group): void {
     }
   }
 
-  // 3. Arched-gateway sloped white wing wall (spanning ONLY the lawn strip east = 6.55..7.52 m so the
-  // footpath stays 100% open!) + continuous terracotta crossing apron (s = 73.30..75.66 m, zero gap with
-  // bayRing[0] piece 19, building-clear of 6265201UF1366N_part3/part2; IMG_2267, IMG_2477, IMG_2478, IMG_3089).
+  // 3. Arched-gateway sloped white wing wall (east = 6.55..7.55 m closing the north edge of the upper crossing
+  // apron while matching addSidewalk piece 19's west edge 7.55 m cleanly!) + stepped terracotta crossing apron
+  // (s = 73.48..75.64 m, strictly north of dali-lawn-strip-1 at s = 75.656; IMG_2267, IMG_2477, IMG_2478, IMG_3089).
+  const stepE = 7.55;
+  const hUpper = 0.172, hLower = 0.012;
   const wingSegs = 3;
   for (let i = 0; i < wingSegs; i++) {
     const t0 = i / wingSegs, t1 = (i + 1) / wingSegs;
-    const e0 = 6.55 + (7.52 - 6.55) * t0;
-    const e1 = 6.55 + (7.52 - 6.55) * t1;
+    const e0 = 6.55 + (stepE - 6.55) * t0;
+    const e1 = 6.55 + (stepE - 6.55) * t1;
     const h0 = 0.42 + (0.85 - 0.42) * t0;
     const h1 = 0.42 + (0.85 - 0.42) * t1;
     const n0 = atStation(73.30, e0), n1 = atStation(73.30, e1);
@@ -385,35 +387,66 @@ function addNorthDaliCornerPath(group: THREE.Group): void {
     if (i === 0) quad(wallPos, atHeight(s0, 0), atHeight(s0, h0), atHeight(n0, h0), atHeight(n0, 0));
     if (i === wingSegs - 1) quad(wallPos, atHeight(n1, 0), atHeight(n1, h1), atHeight(s1, h1), atHeight(s1, 0));
   }
-  // Footpath continuation alongside the wing wall (s = 73.30..73.48 m, east = 7.52..9.24 m, strictly west of part3).
+  // Footpath continuation alongside the wing wall (s = 73.30..73.48 m), matching addSidewalk's exact
+  // east = 7.55..9.05 m & h = 0.04 at s = 73.30 and widening smoothly to east = 7.55..9.24 m & hLower at s = 73.48.
   {
-    const a0 = atStation(73.30, 7.52), a1 = atStation(73.30, 9.24);
-    const b0 = atStation(73.48, 7.52), b1 = atStation(73.48, 9.24);
-    quad(path, atHeight(a0, 0.04), atHeight(b0, 0.036), atHeight(b1, 0.036), atHeight(a1, 0.04));
+    const a0 = atStation(73.30, stepE), a1 = atStation(73.30, 9.05);
+    const b0 = atStation(73.48, stepE), b1 = atStation(73.48, 9.24);
+    quad(path, atHeight(a0, 0.04), atHeight(b0, hLower), atHeight(b1, hLower), atHeight(a1, 0.04));
   }
-  // Terracotta crossing apron south of the wing wall (s = 73.48..75.66 m), tracking strictly west of part3/part2
-  // (east <= 9.24 at s=73.48 -> 9.42 at s=75.66) and ramping gently down to dali-house-footpath-1 (+0.012 m).
-  const apRows: [number, number, number][] = [
-    [73.48, 9.24, 0.036],
-    [74.77, 9.38, 0.022],
-    [75.66, 9.44, 0.012],
+  // Terracotta crossing apron south of the wing wall (s = 73.48..75.64 m, strictly north of dali-lawn-strip-1; IMG_2477, IMG_2478):
+  // West half (east = 6.50..7.55) stays at the upper crossing level (+0.172 m), then steps cleanly down 1 riser
+  // (0.16 m with dark-terracotta brick nosing) onto the lower house-side footpath landing (+0.012 m, east = 7.55..9.45).
+  const apRows: [number, number][] = [
+    [73.48, 9.24],
+    [74.77, 9.42],
+    [75.64, 9.45],
   ];
+  const nosingPos: number[] = [], drainPos: number[] = [], coverPos: number[] = [];
   for (let r = 0; r < apRows.length - 1; r++) {
-    const [sa, eaMax, ha] = apRows[r], [sb, ebMax, hb] = apRows[r + 1];
-    const cols = 4;
-    for (let c = 0; c < cols; c++) {
-      const u0 = c / cols, u1 = (c + 1) / cols;
-      const eA0 = 6.50 + (eaMax - 6.50) * u0, eA1 = 6.50 + (eaMax - 6.50) * u1;
-      const eB0 = 6.50 + (ebMax - 6.50) * u0, eB1 = 6.50 + (ebMax - 6.50) * u1;
-      const pA0 = atStation(sa, eA0), pA1 = atStation(sa, eA1);
-      const pB0 = atStation(sb, eB0), pB1 = atStation(sb, eB1);
-      quad(path, atHeight(pA0, ha), atHeight(pB0, hb), atHeight(pB1, hb), atHeight(pA1, ha));
-      if (c === 0) riser(stone, pA0, pB0, Math.max(ha, hb));
-    }
+    const [sa, eaMax] = apRows[r], [sb, ebMax] = apRows[r + 1];
+    // Upper parking-level terracotta crossing tread (east = 6.50..stepE - 0.18)
+    const u0 = atStation(sa, 6.50), u1 = atStation(sa, stepE - 0.18);
+    const v0 = atStation(sb, 6.50), v1 = atStation(sb, stepE - 0.18);
+    quad(path, atHeight(u0, hUpper), atHeight(v0, hUpper), atHeight(v1, hUpper), atHeight(u1, hUpper));
+    riser(stone, u0, v0, hUpper);
+    // Darker brick/terracotta step nosing course + 0.16 m vertical riser down to lower footpath (IMG_2478)
+    const n0 = atStation(sa, stepE - 0.18), n1 = atStation(sa, stepE);
+    const m0 = atStation(sb, stepE - 0.18), m1 = atStation(sb, stepE);
+    quad(nosingPos, atHeight(n0, hUpper + 0.004), atHeight(m0, hUpper + 0.004), atHeight(m1, hUpper + 0.004), atHeight(n1, hUpper + 0.004));
+    quad(nosingPos, atHeight(n1, hLower), atHeight(n1, hUpper + 0.004), atHeight(m1, hUpper + 0.004), atHeight(m1, hLower));
+    // Lower footpath landing flush with the archway threshold (east = stepE..eMax)
+    const l0 = atStation(sa, stepE), l1 = atStation(sa, eaMax);
+    const k0 = atStation(sb, stepE), k1 = atStation(sb, ebMax);
+    quad(path, atHeight(l0, hLower), atHeight(k0, hLower), atHeight(k1, hLower), atHeight(l1, hLower));
+  }
+  // Recessed dark-steel archway sill slot drain strictly across 6265201UF1366N_part2's open threshold (s = 74.77..75.56, clear of part3 & dali-lawn-strip-1) + red square cover (IMG_2478).
+  {
+    const da = atStation(74.77, 9.24), db = atStation(75.56, 9.24), dc = atStation(75.56, 9.44), dd = atStation(74.77, 9.44);
+    quad(drainPos, atHeight(da, hLower + 0.008), atHeight(db, hLower + 0.008), atHeight(dc, hLower + 0.008), atHeight(dd, hLower + 0.008));
+    const ca = atStation(74.90, 8.15), cb = atStation(75.22, 8.15), cc = atStation(75.22, 8.47), cd = atStation(74.90, 8.47);
+    quad(coverPos, atHeight(ca, hLower + 0.008), atHeight(cb, hLower + 0.008), atHeight(cc, hLower + 0.008), atHeight(cd, hLower + 0.008));
+  }
+  // Sloping white right-hand cheek wall capping the north end of dali-lawn-strip-1 (s = 75.47..75.65, east = 6.55..8.25,
+  // proud of the +0.35 m raised turf with solid watertight end-caps; IMG_2478).
+  for (let i = 0; i < 3; i++) {
+    const t0 = i / 3, t1 = (i + 1) / 3;
+    const e0 = 6.55 + (8.25 - 6.55) * t0, e1 = 6.55 + (8.25 - 6.55) * t1;
+    const h0 = 0.56 + (0.44 - 0.56) * t0, h1 = 0.56 + (0.44 - 0.56) * t1;
+    const a0 = atStation(75.47, e0), a1 = atStation(75.47, e1);
+    const b0 = atStation(75.65, e0), b1 = atStation(75.65, e1);
+    quad(wallPos, atHeight(a0, h0), atHeight(b0, h0), atHeight(b1, h1), atHeight(a1, h1));
+    quad(wallPos, atHeight(a0, 0), atHeight(a0, h0), atHeight(a1, h1), atHeight(a1, 0));
+    quad(wallPos, atHeight(b1, 0), atHeight(b1, h1), atHeight(b0, h0), atHeight(b0, 0));
+    if (i === 0) quad(wallPos, atHeight(b0, 0), atHeight(b0, h0), atHeight(a0, h0), atHeight(a0, 0));
+    if (i === 2) quad(wallPos, atHeight(a1, 0), atHeight(a1, h1), atHeight(b1, h1), atHeight(b1, 0));
   }
 
   if (stone.length) group.add(solid(stone, kerbMat, "dali-nw-corner-kerb"));
   if (path.length) group.add(solid(path, tiles, "dali-nw-corner-footpath"));
+  if (nosingPos.length) group.add(solid(nosingPos, new THREE.MeshStandardMaterial({ color: "#8e4d37", roughness: 0.9, side: THREE.DoubleSide }), "dali-north-arch-step-nosing"));
+  if (drainPos.length) group.add(solid(drainPos, new THREE.MeshStandardMaterial({ color: "#32383a", roughness: 0.72, metalness: 0.35, side: THREE.DoubleSide }), "dali-north-arch-slot-drain"));
+  if (coverPos.length) group.add(solid(coverPos, new THREE.MeshStandardMaterial({ color: "#a54a39", roughness: 0.78, side: THREE.DoubleSide }), "dali-north-arch-red-cover"));
   if (lawn.length) group.add(solid(lawn, grass, "dali-nw-corner-verge"));
   if (wallPos.length) group.add(solid(wallPos, kerbMat, "dali-north-gateway-wing-wall"));
 }

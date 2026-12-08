@@ -27,8 +27,8 @@ const zone = (id: string): Zone => zones.find((z) => z.id === id)!;
 type Bed = { zones: string[]; paths: string[]; form: string; kerbAbove?: number; kerbHeight?: number; kerbWidth: number; lawnAtKerb?: number };
 const beds = levels.beds as Bed[];
 
-/** Zones drawn here instead of as flat sheets. */
-export const DALI_STRIP_ZONES = new Set(beds.flatMap((b) => [...b.zones, ...b.paths]));
+/** Zones drawn here instead of as flat sheets (including the sloped Cervantes crossing apron, IMG_2471). */
+export const DALI_STRIP_ZONES = new Set([...beds.flatMap((b) => [...b.zones, ...b.paths]), "cervantes-parking-crossing"]);
 
 const [ox, oz] = levels.station.origin as Vec2, [fx, fz] = levels.station.along as Vec2;
 const station = (x: number, z: number) => (x - ox) * fx + (z - oz) * fz;
@@ -83,16 +83,46 @@ function lawnSurface(bed: Bed, x: number, z: number): number {
   return Math.max(base(x, z) + CLEAR, kerbSide, kerbSide + (ref + d - kerbSide) * w);
 }
 
+const CROSS_WEST: Vec2 = [-194.62, 82.22];
+const CROSS_EAST: Vec2 = [-185.38, 76.71];
+const CROSS_LEN = Math.hypot(CROSS_EAST[0] - CROSS_WEST[0], CROSS_EAST[1] - CROSS_WEST[1]) || 1;
+const CROSS_UX = (CROSS_EAST[0] - CROSS_WEST[0]) / CROSS_LEN;
+const CROSS_UZ = (CROSS_EAST[1] - CROSS_WEST[1]) / CROSS_LEN;
+const CROSS_RX = -CROSS_UZ;
+const CROSS_RZ = CROSS_UX;
+const CROSS_D0 = 6.5;
+const CROSS_D1 = 10.0;
+const crossAlong = (x: number, z: number) => (x - CROSS_WEST[0]) * CROSS_UX + (z - CROSS_WEST[1]) * CROSS_UZ;
+const crossAcross = (x: number, z: number) => (x - CROSS_WEST[0]) * CROSS_RX + (z - CROSS_WEST[1]) * CROSS_RZ;
+function crossingSurface(x: number, z: number): number {
+  const d = crossAlong(x, z);
+  if (d <= CROSS_D0) return base(x, z) + 0.014;
+  if (d >= CROSS_D1) return pathLevel(x, z);
+  const a = crossAcross(x, z);
+  const yStart = base(CROSS_WEST[0] + CROSS_UX * CROSS_D0 + CROSS_RX * a, CROSS_WEST[1] + CROSS_UZ * CROSS_D0 + CROSS_RZ * a) + 0.014;
+  const yEnd = pathLevel(CROSS_WEST[0] + CROSS_UX * CROSS_D1 + CROSS_RX * a, CROSS_WEST[1] + CROSS_UZ * CROSS_D1 + CROSS_RZ * a);
+  const t = (d - CROSS_D0) / (CROSS_D1 - CROSS_D0);
+  const lin = yStart + (yEnd - yStart) * t;
+  // Stay strictly proud of daliParkingApron (siteY + 0.276 = base + 0.004) over the convex shoulder, tapering to exact yEnd at d = CROSS_D1.
+  const apronGuard = base(x, z) + 0.012;
+  const wGuard = d <= 8.85 ? 1 : Math.max(0, 1 - (d - 8.85) / (CROSS_D1 - 8.85));
+  return Math.max(lin, apronGuard * wGuard + yEnd * (1 - wGuard));
+}
+
 /** Visible surface height over the strip, or undefined off it. */
 export function daliStripSurface(x: number, z: number): number | undefined {
   for (const bed of beds) {
     for (const id of bed.zones) if (pointInRing(x, z, zone(id).ring)) return lawnSurface(bed, x, z);
     for (const id of bed.paths) if (pointInRing(x, z, zone(id).ring)) return pathLevel(x, z);
   }
+  const crossZone = zones.find((z0) => z0.id === "cervantes-parking-crossing");
+  if (crossZone && pointInRing(x, z, crossZone.ring)) return crossingSurface(x, z);
   return undefined;
 }
-/** Inside the photographed strip (its lawn or path), where generated sidewalk filler must not be drawn. */
-export const inDaliStrip = (x: number, z: number): boolean => beds.some((b) => [...b.zones, ...b.paths].some((id) => pointInRing(x, z, zone(id).ring)));
+/** Inside the photographed strip (its lawn, path or sloped Cervantes crossing), where generated sidewalk filler must not be drawn. */
+export const inDaliStrip = (x: number, z: number): boolean =>
+  beds.some((b) => [...b.zones, ...b.paths].some((id) => pointInRing(x, z, zone(id).ring))) ||
+  pointInRing(x, z, threshold.crossingRing as Vec2[]);
 /** How far a plant standing here must rise above the terrain to stand on the strip's visible surface. */
 export const daliStripPropLift = (x: number, z: number): number => { const y = daliStripSurface(x, z); return y === undefined ? 0 : y - siteY(x, z); };
 
@@ -214,6 +244,69 @@ export function addDaliStripLevels(scene: THREE.Scene): void {
     }
     group.add(solid(kerb, white, `${levels.id}-${which}-kerb`));
   }
+  // Cervantes crossing apron (IMG_2471): flush with Dalí parking on the west (d <= 6.50), ramping smoothly down
+  // between the north raised bed and south lawn strip (d = 6.50..10.00) to meet dali-house-footpath-1/2 at the slot drain.
+  {
+    const crossZone = zones.find((z0) => z0.id === "cervantes-parking-crossing");
+    if (crossZone) {
+      const rampMesh = sheet(crossZone.ring, crossingSurface, tiles, "cervantes-parking-crossing");
+      rampMesh.userData.structural = true;
+      group.add(rampMesh);
+    }
+    // Tapering south white kerb along the south edge of the Cervantes ramp (d = 6.50..10.00, IMG_2471 left).
+    const southA: Vec2 = [CROSS_WEST[0] + CROSS_UX * CROSS_D0 + CROSS_RX * 1.05, CROSS_WEST[1] + CROSS_UZ * CROSS_D0 + CROSS_RZ * 1.05];
+    const southB: Vec2 = [CROSS_WEST[0] + CROSS_UX * CROSS_D1 + CROSS_RX * 1.05, CROSS_WEST[1] + CROSS_UZ * CROSS_D1 + CROSS_RZ * 1.05];
+    const rampKerb: number[] = [];
+    wall(
+      rampKerb,
+      southA,
+      southB,
+      (p) => crossingSurface(p[0], p[1]) - 0.02,
+      (p) => {
+        const f = Math.max(0, Math.min(1, (crossAlong(p[0], p[1]) - CROSS_D0) / (CROSS_D1 - CROSS_D0)));
+        return crossingSurface(p[0], p[1]) + 0.03 + 0.11 * f;
+      },
+      0.13,
+      [CROSS_RX, CROSS_RZ],
+    );
+    group.add(solid(rampKerb, white, "dali-cervantes-ramp-south-kerb"));
+
+    // Horizontal dark-steel slot drain flush with both lawn ends (d = 10.00) + red square cover mid-ramp + red side grille on footpath,
+    // each built as a surface-conforming sloped sheet so zero edge floats or clips on the ramp pitch or cross-slope (IMG_2471).
+    const drainSteel = new THREE.MeshStandardMaterial({ color: "#343a3c", roughness: 0.72, metalness: 0.35, side: THREE.DoubleSide });
+    const redCoverMat = new THREE.MeshStandardMaterial({ color: "#a54a39", roughness: 0.78, side: THREE.DoubleSide });
+    const addSlopedRect = (
+      out: number[],
+      d0: number,
+      d1: number,
+      a0: number,
+      a1: number,
+      nA: number,
+      yFn: (x: number, z: number) => number,
+      lift: number,
+    ) => {
+      const pt = (d: number, a: number): number[] => {
+        const px = CROSS_WEST[0] + CROSS_UX * d + CROSS_RX * a;
+        const pz = CROSS_WEST[1] + CROSS_UZ * d + CROSS_RZ * a;
+        return [px, yFn(px, pz) + lift, pz];
+      };
+      for (let i = 0; i < nA; i++) {
+        const fa0 = a0 + (a1 - a0) * (i / nA), fa1 = a0 + (a1 - a0) * ((i + 1) / nA);
+        const p0 = pt(d0, fa0), p1 = pt(d1, fa0), p2 = pt(d1, fa1), p3 = pt(d0, fa1);
+        out.push(...p0, ...p1, ...p2, ...p0, ...p2, ...p3);
+      }
+    };
+    const slotPos: number[] = [], redMidPos: number[] = [], redSidePos: number[] = [];
+    addSlopedRect(slotPos, CROSS_D1 - 0.09, CROSS_D1 + 0.09, -0.99, +0.99, 6, crossingSurface, 0.009);
+    addSlopedRect(redMidPos, 8.25 - 0.16, 8.25 + 0.16, -0.12 - 0.16, -0.12 + 0.16, 2, crossingSurface, 0.009);
+    addSlopedRect(redSidePos, 10.14 - 0.11, 10.14 + 0.11, -1.12 - 0.14, -1.12 + 0.14, 2, pathLevel, 0.009);
+    group.add(
+      solid(slotPos, drainSteel, "dali-cervantes-apron-slot-drain"),
+      solid(redMidPos, redCoverMat, "dali-cervantes-apron-red-cover"),
+      solid(redSidePos, redCoverMat, "dali-cervantes-apron-red-grille"),
+    );
+  }
+
   // The rounded pier with the mailbox at the bed's corner by the apron (IMG_3086, IMG_3087).
   const pier = levels.pier, [px, pz] = pier.at as Vec2, foot = base(px, pz);
   const body = new THREE.Mesh(new THREE.BoxGeometry(pier.size[0], pier.height - pier.size[0] / 2, pier.size[1]), white);

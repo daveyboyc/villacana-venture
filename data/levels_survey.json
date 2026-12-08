@@ -861,9 +861,9 @@
         "IMG_2478.jpg",
         "IMG_2477.jpg"
       ],
-      "model": "missing",
+      "model": "built",
       "task": "ground-plan-dali",
-      "note": "2026-12-05 audit: IMG_2478 shows a crisp 1-riser step (~0.15-0.18 m, terracotta/brick nosing course) stepping down from the parking-level terracotta crossing apron to the lower house-side tiled footpath, with a full-width recessed slot drain across the archway sill and a sloping white cheek wall descending from the raised lawn bed on the right."
+      "note": "2026-12-08 built (src/dali-street.ts): crisp 1-riser step (0.16 m with dark-terracotta brick nosing) stepping down from the parking-level terracotta crossing apron to the lower house-side tiled footpath, recessed dark-steel slot drain strictly across the 6265201UF1366N_part2 archway sill, red square cover, and sloping white right-hand cheek wall capping dali-lawn-strip-1 (IMG_2477, IMG_2478)."
     },
     {
       "id": "dali-eva-corner-ramp",
@@ -899,9 +899,9 @@
         "IMG_2551.jpg",
         "IMG_2704.jpg"
       ],
-      "model": "missing",
+      "model": "built",
       "task": "ground-plan-dali",
-      "note": "2026-12-05 audit: major plateau transition between the middle block (6265801UF1366N_part3 at +1.18 m) and the Calle Marta / Eva south block (6264401UF1366S_part3 at +0.63-0.69 m). PNOA-LiDAR drops 0.40 m in 4.3 m (-11.1% grade) right where IMG_2552 shows the terracotta footpath curving out of Calle Eva down a ramp to a recessed red slotted drain grate before turning south along the sunken footpath (IMG_2704). Needs an explicit terrain.json ramp and crisp curved kerbs."
+      "note": "2026-12-08 built (data/eva_west_frontages.json, src/eva-west-frontages.ts, src/door-sills.ts): lowered cornerFootpath.endOffset to 0.287 m for a 0.000 m seam onto the lower Dalí house-side footpath, and added the surface-conforming terracotta-red transverse slot drain across the curved ramp foot (IMG_2552, IMG_2704)."
     },
     {
       "id": "dali-eva-patricia-parking-drop",
@@ -936,9 +936,9 @@
         "IMG_2291.jpg",
         "IMG_2292.jpg"
       ],
-      "model": "differs",
+      "model": "built",
       "task": "ground-plan-dali",
-      "note": "2026-12-05 audit: PNOA-LiDAR (+0.20..+0.34 m) and six ground photos prove the Dalí parking asphalt stands 0.25-0.35 m ABOVE the house-side terracotta footpath from Calle Eva to Calle Patricia (not below it as door_sills.json dali-footpath-kerb currently models). Along the northern ~17 m (IMG_2704, IMG_2556) a narrow grass strip banks steeply down from the asphalt kerb to the footpath kerb; south of the grass strip (IMG_2558, IMG_2703) a vertical white retaining kerb wall holds up the parking bays with a sunken narrow flower bed along its foot. Needs a terrain.json steps breakline and reversal of dali-footpath-kerb."
+      "note": "2026-12-08 built (data/door_sills.json, src/door-sills.ts): reversed dali-footpath-kerb so the flush PNOA-LiDAR parking bays stand naturally above the lower house-side terracotta footpath, with a smoothly blended banked grass verge (s = 2.5-16.7 m) turning 90 deg into a vertical white retaining kerb wall + sunken flower bed (s = 16.7-27.58 m) and exposed-aggregate footpath margins (IMG_2556, IMG_2558, IMG_2703, IMG_2704, IMG_2291-2292)."
     },
     {
       "id": "dali-patricia-mouth-ramp",
@@ -973,9 +973,9 @@
         "IMG_2701.jpg",
         "IMG_2293.jpg"
       ],
-      "model": "missing",
+      "model": "built",
       "task": "ground-plan-dali",
-      "note": "2026-12-05 audit: IMG_2701 and IMG_2293 show a crisp 5-tile (~2.0 m) terracotta tiled ramp bounded by white kerbs descending 0.25-0.30 m from the raised Dalí parking asphalt down to the Calle Patricia terracotta lane (LiDAR diff +0.21 m across the 2 m grid). A sloped dark-green diamond-plate utility hatch steps down alongside its north kerb and a transverse recessed slot drain crosses the foot of the ramp."
+      "note": "2026-12-08 built (data/door_sills.json, src/door-sills.ts, data/dali_cervantes.json): 5-tile terracotta mouth ramp (s = 28.2-30.7 m, c = 0.25-2.05 m, centred on Calle Patricia with bayRings[2] trimmed clear) bounded by white flank kerbs, sloped dark-green diamond-plate utility hatch alongside its north kerb (s = 27.58-28.20 m), transverse slot drain, and smooth blend onto draped Calle Patricia (IMG_2701, IMG_2293)."
     },
     {
       "id": "dali-jorge-mouth-entry",
