@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
+<title>Restaurant greybox, top down. World +x east, +z south. Inferred.</title>
+<rect width="100%" height="100%" fill="#f6f3ec"/>
+<path d="M868.8,361.3 L867.7,322.5 L866.9,295.4 L859.6,289.8 L769.3,331.9 L692.6,364.2 L641.3,387.4 L632.0,392.2 L622.8,397.6 L612.9,403.6 L604.2,410.2 L585.0,423.7 L568.9,435.5 L548.3,453.0 L526.1,424.8 L490.1,466.0 L465.5,498.3 L461.5,506.7 L458.1,514.9 L455.0,523.5 L451.3,532.4 L448.4,541.2 L443.6,554.0 L433.6,580.4 L426.2,602.6 L455.9,640.0 L457.9,642.6 L490.8,630.6 L485.5,601.0 L518.8,524.4 L550.9,473.0 L601.4,434.9 L644.7,402.3 L711.9,379.3 L764.8,381.6 L833.8,384.4 Z" fill="#e4d3b8" stroke="#8a7048" stroke-width="1"/>
+<path d="M698.0,239.1 L770.9,326.9 L829.5,299.6 L756.6,211.8 Z" fill="#d9cfc6" stroke="#3d3832" stroke-width="1.4"/>
+<path d="M417.0,512.2 L488.7,409.0 L400.6,374.6 L328.9,477.8 Z" fill="#efe6d6" stroke="#3d3832" stroke-width="1.4"/>
+<path d="M91.2,181.6 L273.0,99.9 L276.8,107.6 L280.4,106.5 L278.6,103.3 L334.9,77.4 L509.7,294.9 L684.3,215.0 L686.3,218.5 L698.8,212.6 L717.9,202.7 L740.8,191.6 L766.6,217.5 L797.2,243.7 L831.4,269.2 L859.6,289.8 L810.3,312.8 L807.8,309.7 L829.5,299.6 L756.6,211.8 L698.0,239.1 L770.9,326.9 L791.4,317.4 L793.9,320.4 L769.3,331.9 L728.4,349.2 L712.1,335.7 L612.2,376.1 L526.1,424.8 L501.4,409.9 L455.0,465.3 L451.8,471.0 L447.0,469.1 L488.7,409.0 L400.6,374.6 L328.9,477.8 L417.0,512.2 L438.0,482.0 L444.3,484.4 L416.3,534.0 L404.4,574.7 L386.6,551.8 L305.3,447.7 L162.5,270.7 Z" fill="none" stroke="#24211d" stroke-width="1.2"/>
+<path d="M404.4,574.7 L416.3,534.0 L444.3,484.4 L468.8,494.0 L465.5,498.3 L461.5,506.7 L458.1,514.9 L455.0,523.5 L451.3,532.4 L448.4,541.2 L443.6,554.0 L433.6,580.4 L426.2,602.6 Z" fill="none" stroke="#24211d" stroke-width="1.2"/>
+<path d="M451.8,471.0 L455.0,465.3 L501.4,409.9 L526.1,424.8 L490.1,466.0 L478.4,481.4 Z" fill="none" stroke="#24211d" stroke-width="1.2"/>
+<text x="763.7" y="269.4" font-size="13" font-family="sans-serif" fill="#1c1915">90 Miles 10.0×5.0 m inferred</text>
+<text x="408.8" y="443.4" font-size="13" font-family="sans-serif" fill="#1c1915">Bistro Enrique's 11.3×7.2 m inferred</text>
+<text x="480.0" y="46.3" font-size="13" font-family="sans-serif" fill="#1c1915">N (−z)</text>
+<text x="36" y="706" font-size="12" font-family="sans-serif" fill="#5c564c">Existing terrace roof and registry shell. Dimensions are fitted, not surveyed. Concept boards were not used as a plan.</text>
+</svg>

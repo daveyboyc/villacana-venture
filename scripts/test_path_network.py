@@ -25,12 +25,20 @@ class PathNetwork(unittest.TestCase):
         sources = [r['sourceId'] for r in self.rows if r['kind']=='path-source-accounting']
         self.assertEqual(len(sources), len(set(sources)))
         self.assertEqual(set(sources), {r['id'] for r in read('refs/catalog.json')})
-        # North-lanes has two catalogued photos (IMG_2448 at Alberto, IMG_2686 at Elena).
-        # Neither has been source-inspected, so coverage is uninspected rather than "no sources".
+        # North-lanes coverage follows the catalogue (IMG_2448 at Alberto and
+        # IMG_2686 at Elena, plus later lane photos). None of those sources have
+        # been inspected for this area, so coverage stays uninspected rather than
+        # "no sources", and the count is not a frozen census.
+        catalogued = [e['id'] for e in read('refs/catalog.json') if 'north-lanes' in e.get('shows', [])]
+        self.assertTrue({'IMG_2448.jpg', 'IMG_2686.jpg'} <= set(catalogued))
         north = self.ids['path-coverage:north-lanes']
         self.assertEqual(north['sourceCoverage'], 'uninspected')
-        self.assertEqual(north['sourceCount'], 2)
-        self.assertEqual(north['uninspectedSources'], 2)
+        self.assertEqual(north['sourceCount'], len(catalogued))
+        self.assertEqual(north['uninspectedSources'], len(catalogued))
+        for photo in ('IMG_2448.jpg', 'IMG_2686.jpg'):
+            row = self.ids['path-source:'+photo]
+            self.assertIn('north-lanes', row['areas'])
+            self.assertNotIn('north-lanes', row['inspectionScopes'])
         self.assertFalse(north['inventoryComplete'])
 
     def test_no_invented_physical_edges_or_portals(self):

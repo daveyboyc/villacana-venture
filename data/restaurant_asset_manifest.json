@@ -1,0 +1,170 @@
+{
+  "version": "0.1.0",
+  "contract": "data/restaurant_anchor_contract.json",
+  "contractVersion": "0.1.0",
+  "units": "metres",
+  "axis": "+z forward, y up, origin on the floor. Project yaw 0 looks north; these meshes face local +z.",
+  "note": "Shared props and material swatches for review. They are not added to the resort scene. Venue-specific bars, the piano and the pendants wait for layout approval. No concept-board or website image is baked in.",
+  "assets": [
+    {
+      "id": "dining-table",
+      "file": "public/models/restaurant/dining-table.glb",
+      "kind": "table",
+      "fitsAnchorKinds": [
+        "table"
+      ],
+      "size": {
+        "x": 0.8,
+        "y": 0.75,
+        "z": 0.8
+      },
+      "floorContact": true,
+      "confidence": "placeholder",
+      "notes": "Socket size of the table anchors. A plain timber table, not a measured piece."
+    },
+    {
+      "id": "dining-chair",
+      "file": "public/models/restaurant/dining-chair.glb",
+      "kind": "chair",
+      "fitsAnchorKinds": [],
+      "size": {
+        "x": 0.42,
+        "y": 0.99,
+        "z": 0.43
+      },
+      "floorContact": true,
+      "confidence": "placeholder",
+      "notes": "Companion to the table. No contract anchor fixes this size."
+    },
+    {
+      "id": "bar-stool",
+      "file": "public/models/restaurant/bar-stool.glb",
+      "kind": "stool",
+      "fitsAnchorKinds": [
+        "stool"
+      ],
+      "size": {
+        "x": 0.4,
+        "y": 0.75,
+        "z": 0.4
+      },
+      "floorContact": true,
+      "confidence": "placeholder",
+      "notes": "Matches the stool socket: 0.40 m wide, seat top at 0.75 m."
+    },
+    {
+      "id": "rail-segment",
+      "file": "public/models/restaurant/rail-segment.glb",
+      "kind": "rail",
+      "fitsAnchorKinds": [],
+      "size": {
+        "x": 1.0,
+        "y": 1.05,
+        "z": 0.04
+      },
+      "floorContact": true,
+      "confidence": "placeholder",
+      "notes": "One metre of terrace rail, 1.05 m high. The greybox rails are generated runs, not this mesh."
+    },
+    {
+      "id": "window-bay",
+      "file": "public/models/restaurant/window-bay.glb",
+      "kind": "window-bay",
+      "fitsAnchorKinds": [],
+      "size": {
+        "x": 1.2,
+        "y": 2.2,
+        "z": 0.08
+      },
+      "floorContact": true,
+      "confidence": "placeholder",
+      "notes": "Reusable frame. Bay rhythm is not taken from the concept board."
+    },
+    {
+      "id": "door-bay",
+      "file": "public/models/restaurant/door-bay.glb",
+      "kind": "door-bay",
+      "fitsAnchorKinds": [
+        "entrance"
+      ],
+      "size": {
+        "x": 1.4,
+        "y": 2.2,
+        "z": 0.08
+      },
+      "floorContact": true,
+      "confidence": "placeholder",
+      "notes": "Outer size matches the 1.40 \u00d7 2.20 m entrance socket. Depth is the frame, not the wall."
+    },
+    {
+      "id": "planter",
+      "file": "public/models/restaurant/planter.glb",
+      "kind": "planter",
+      "fitsAnchorKinds": [],
+      "size": {
+        "x": 0.86,
+        "y": 0.45,
+        "z": 0.46
+      },
+      "floorContact": true,
+      "confidence": "placeholder",
+      "notes": "Shared planter. Not placed on the terrace in this round."
+    },
+    {
+      "id": "terracotta-tile",
+      "file": "public/models/restaurant/terracotta-tile.glb",
+      "kind": "material",
+      "fitsAnchorKinds": [],
+      "size": {
+        "x": 1.0,
+        "y": 0.02,
+        "z": 1.0
+      },
+      "floorContact": true,
+      "confidence": "placeholder",
+      "notes": "Procedural tile swatch for the contract material terracotta_tile. Not a photograph of either floor."
+    },
+    {
+      "id": "wall-plaster",
+      "file": "public/models/restaurant/wall-plaster.glb",
+      "kind": "material",
+      "fitsAnchorKinds": [],
+      "size": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.05
+      },
+      "floorContact": true,
+      "confidence": "placeholder",
+      "notes": "Shared plaster swatch for the contract material wall_plaster."
+    },
+    {
+      "id": "ceiling-dark",
+      "file": "public/models/restaurant/ceiling-dark.glb",
+      "kind": "material",
+      "fitsAnchorKinds": [],
+      "size": {
+        "x": 1.0,
+        "y": 0.02,
+        "z": 1.0
+      },
+      "floorContact": true,
+      "confidence": "placeholder",
+      "notes": "Swatch for ceiling_dark. 90 Miles direction, placeholder."
+    },
+    {
+      "id": "ceiling-cream",
+      "file": "public/models/restaurant/ceiling-cream.glb",
+      "kind": "material",
+      "fitsAnchorKinds": [],
+      "size": {
+        "x": 1.0,
+        "y": 0.02,
+        "z": 1.0
+      },
+      "floorContact": true,
+      "confidence": "placeholder",
+      "notes": "Swatch for ceiling_cream. Enrique direction, placeholder."
+    }
+  ]
+}
