@@ -1,6 +1,6 @@
 {
   "about": "Area counts overlap. Pilot source annotation is distinct from complete area inventory or placement approval. Templates are uninspected candidates.",
-  "uniqueReferences": 687,
+  "uniqueReferences": 690,
   "uniquePublicPhotos": 646,
   "annotatedSources": 6,
   "areas": [
@@ -77,9 +77,9 @@
     {
       "id": "main-pool",
       "name": "Main pool",
-      "references": 44,
+      "references": 47,
       "publicPhotos": 39,
-      "privateReferences": 5,
+      "privateReferences": 8,
       "annotatedSources": [],
       "status": "not-started",
       "wave": 3

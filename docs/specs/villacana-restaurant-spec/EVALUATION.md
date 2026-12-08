@@ -4,9 +4,12 @@ Gate: layout review. Results below are what was run for this branch. They are no
 
 ## Fitted result
 
-- 90 Miles: 10.00 m (bar wall) × 5.00 m (along the glass), bar 8.00 m. Illustrative target was 12 × 8 m.
-- Enrique’s: bar room 8.00 m, dining 3.25 m, depth 7.20 m, bar 6.50 m. Illustrative target was 17 m of frontage and 8 m of depth.
-- 90 Miles stage: 2.50 m deep by 1.95 m along the glass. It stops before the counter. The recalled 3 m by 2.5 m platform does not fit. The piano socket is 0.2 m up in both world and local height, on that platform.
+The marked floors still fill the pool front. The public rooms are the concept-board plans scaled uniformly inside those floors. Terracotta is the public room. Grey is back-of-house.
+
+- 90 Miles public room: 13.80 m by 9.20 m, the 12 × 8 plan at scale 1.15, bar 9.20 m along the far wall, stage 3.45 m by 2.88 m on the left, windows on the right. The marked floor is 235 m², about 23.4 m by 14.0 m on its own axes, not the length of the pool front. The door is on the terrace front. The solid mass part7 occupies the middle of that front, and the door does not open into it.
+- Enrique’s public room: 14.45 m by 6.80 m, the 17 × 8 plan at scale 0.85, bar room 10.20 m, dining room 4.25 m on the right, bar 6.38 m on the back wall. A larger 17:8 rectangle does not fit the bent floor. The marked floor is 228 m², about 22.6 m by 16.8 m on its own axes. The door passes through the glazed wing.
+- The two floors meet on a 0.35 m shared wall. Shell edges are inset by a strip along that edge, so the exterior wall remains and the shared wall is not cut away. Inland depth is capped at 12 m straight in from the front. Exact metres are inferred. Bar, back bar, table and stool footprints sit inside the floor, and the floor rings do not cross themselves.
+- 90 Miles stage is 0.20 m high. The piano socket is 0.2 m up in both world and local height.
 - 90 Miles is entered from the terrace door only.
 - Hosts: part5 mass, part6 wing, part4 terrace roof.
 
@@ -16,8 +19,8 @@ Gate: layout review. Results below are what was run for this branch. They are no
 | --- | --- |
 | `npx tsc --noEmit` | Pass, including the final note edit. |
 | `npm run build` | Pass. Prebuild reported 687 references, 0 problems, then `tsc` and the Vite build. |
-| `node scripts/test_restaurant_interiors.cjs` | Pass. Unique anchors, rooms outside the carved solid, door ≥ 1.2 m, the glazed-wing door itself is open, route from the door to the bar, floors overlap the terrace by under 0.05 m², terrace offset and the Enrique steps. Table footprints do not overlap. Opening width follows the door edge; the 90 Miles bar stays across the room. The stage footprint does not meet the bar. The piano socket is at the stage height in both frames. The partition sits on the fitted dining edge. Walk height at each room centre matches the host floor datum, and the stage adds 0.2 m. The middle-pool view does not cut a restaurant floor hole: the host is outside the 85 m cutoff while one Enrique corner still clips that sheet. |
-| `python3 scripts/check_restaurant_contract.py` | Pass. 36 anchors, no confirmed confidence. |
+| `node scripts/test_restaurant_interiors.cjs` | Pass. Unique anchors, rooms inside the shell, each floor overlaps the carved shell solid by under 0.05 m², exterior wall kept beside the rooms, shared-wall gap between 0.25 m and 0.50 m, floor edges inside the shell and not self-crossing, door ≥ 1.2 m and not opening into part7, the glazed-wing door itself is open, route from the door to the bar with part7 in the collision, floors overlap the terrace by under 0.05 m² and do not overlap each other. Each bar, back bar, table and stool footprint overlaps the outside of the floor by under 0.01 m². The bar faces the terrace door. The stage footprint does not meet the bar. The piano socket is at the stage height. The partition sits on the dining edge. Walk height matches the host floor datum, and the stage adds 0.2 m. The middle-pool floor hole stays gated. |
+| `python3 scripts/check_restaurant_contract.py` | Pass. 36 anchors, version 0.2.0, confidence stays inferred. |
 | `python3 scripts/test_restaurant_assets.py` | Pass on the working tree. 11 props fit the sockets they claim. Those files ship on the assets branch, not in the greybox scene. |
 | `python3 scripts/test_model_loop.py` | Pass (13). |
 | `python3 scripts/test_reference_index.py` | Pass (17). |
@@ -27,10 +30,22 @@ Gate: layout review. Results below are what was run for this branch. They are no
 | `python3 scripts/test_drive_intake.py` | Pass (5). |
 | `python3 scripts/build_reference_packs.py --check` and `test_reference_packs.py` | Pass (10). |
 | `python3 scripts/test_path_network.py` | Fail, and it fails the same way on `origin/main`: `path-coverage:north-lanes` `sourceCount` is 46 in the committed file and the test still expects 2. This greybox did not change that count. |
-| `python3 scripts/check_placement_changes.py --base origin/main` | Fail, 242 features. Editing `src/slice.ts` changes the model digest of every building that lists that file as an input. No placement packet was invented. The interiors are inferred and are not a measured approval. |
+| `python3 scripts/check_placement_changes.py --base origin/main` | Fail, 226 features. Editing `src/restaurant-interiors.ts` changes the model digest of every feature that lists that file as an input. No placement packet was invented. The interiors are inferred and are not a measured approval. |
 | `node scripts/test_layout_browser.cjs` | Fail at the South Dalí approach: rise 0.16 m, survey band 0.05–0.12 m. The test's ground function does not call the restaurant walk offset, and that approach is not on this shell. The same suite already fails on `main` at this approach. |
 
 `public/patio-walls.json` is rewritten by `build_patio_walls.py` with area tags that are empty in the committed file. That happens from a clean tree too, so it is not part of this change and was restored.
+
+## Extent screenshots (2026-12-08)
+
+Same Inspect camera for before and after: `inspect=-24,68,48,68,90`, `pool=main`, `details=0`, `restaurantPlan=1`. Phone is 390×844 with the phone header. Desktop is 1400×900. Before is the proportional layout. After adds Enrique's back door, the one window line, and the canopy. The canopy view is `inspect=-28,76,32,46,15`.
+
+- `docs/reviews/restaurant-interiors/extents-before-phone.png`
+- `docs/reviews/restaurant-interiors/extents-before-desktop.png`
+- `docs/reviews/restaurant-interiors/extents-after-phone.png`
+- `docs/reviews/restaurant-interiors/extents-after-desktop.png`
+- `docs/reviews/restaurant-interiors/balcony-canopy-desktop.png` (the window line and the canopy, from the terrace side)
+- `docs/reviews/restaurant-interiors/owner-marked-extents.png` (the marked screenshot)
+- `docs/reviews/restaurant-interiors/owner-aerial-canopy.png` (Imagery © Google)
 
 ## Screenshots
 

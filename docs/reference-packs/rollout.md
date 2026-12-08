@@ -10,7 +10,7 @@ Generated from the current reference catalogue. Six pilot source sheets do not c
 | 2 | Calle Pintor Dalí | 68 | 68 / 0 | 0 | not-started |
 | 2 | Calle Elena | 117 | 117 / 0 | 0 | not-started |
 | 3 | Barraka and the beach | 88 | 87 / 1 | 0 | not-started |
-| 3 | Main pool | 44 | 39 / 5 | 0 | not-started |
+| 3 | Main pool | 47 | 39 / 8 | 0 | not-started |
 | 3 | North pool | 32 | 22 / 10 | 0 | not-started |
 | 3 | The paseo | 104 | 100 / 4 | 0 | not-started |
 | 4 | Calle Eva | 61 | 61 / 0 | 0 | not-started |

@@ -11,7 +11,7 @@ Work to do: [QUEUE.md](QUEUE.md) lists the build tasks by priority; `docs/HANDOV
 | North pool | 32 | 20 | [areas/north-pool.md](areas/north-pool.md) |
 | Middle pool | 43 | 43 | [areas/middle-pool.md](areas/middle-pool.md) |
 | South pool | 28 | 28 | [areas/south-pool.md](areas/south-pool.md) |
-| Main pool | 44 | 44 | [areas/main-pool.md](areas/main-pool.md) |
+| Main pool | 47 | 47 | [areas/main-pool.md](areas/main-pool.md) |
 | Calle Elena | 117 | 113 | [areas/elena.md](areas/elena.md) |
 | Calle Miguel de Cervantes | 89 | 88 | [areas/cervantes.md](areas/cervantes.md) |
 | Calle Pintor Dalí | 68 | 68 | [areas/dali.md](areas/dali.md) |
@@ -25,9 +25,9 @@ Work to do: [QUEUE.md](QUEUE.md) lists the build tasks by priority; `docs/HANDOV
 
 | Topic | Reviewed references | Brief |
 | --- | --- | --- |
-| Layout | 530 | [topics/layout.md](topics/layout.md) |
+| Layout | 532 | [topics/layout.md](topics/layout.md) |
 | Levels and slopes | 98 | [topics/levels.md](topics/levels.md) |
-| Facades and roofs | 276 | [topics/facades.md](topics/facades.md) |
+| Facades and roofs | 277 | [topics/facades.md](topics/facades.md) |
 | Materials | 408 | [topics/materials.md](topics/materials.md) |
 | Planting | 298 | [topics/planting.md](topics/planting.md) |
 | Signs | 89 | [topics/signage.md](topics/signage.md) |
@@ -38,7 +38,7 @@ Work to do: [QUEUE.md](QUEUE.md) lists the build tasks by priority; `docs/HANDOV
 Use the canonical app root (`/?view=map`) and search a photo ID, place or visible subject. The same complete index, including unbundled `reference/` and unplaced sources, is `public/reference-index.json`. Agents can run `python3 scripts/find_reference.py boat` or `python3 scripts/find_reference.py --area north-pool --json`. Each entry gives a stable map link, source path, camera uncertainty, separate subject context, citations and current checks. Open full images before editing; images in `reference/` are not bundled in the deployed site.
 
 
-687 references: 645 reviewed, 42 with areas suggested only from the camera position.
+690 references: 648 reviewed, 42 with areas suggested only from the camera position.
 
 Here “reviewed references” means content/area tags were inspected; it does not certify model placement. Placement approval is separate from photo diagnostics: see [graph.json](graph.json) v2, [placement records](../data/placement_reviews.json) and [placement policy](../docs/PLACEMENT_VERIFICATION.md). Citation links and software results do not grant placement approval. Open discrepancies block it.
 

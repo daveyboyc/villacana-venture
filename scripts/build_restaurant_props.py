@@ -159,7 +159,7 @@ def build(out_dir=None, manifest_path=None):
     document = {
         "version": "0.1.0",
         "contract": "data/restaurant_anchor_contract.json",
-        "contractVersion": "0.1.0",
+        "contractVersion": json.loads((ROOT / "data" / "restaurant_anchor_contract.json").read_text())["version"],
         "units": "metres",
         "axis": "+z forward, y up, origin on the floor. Project yaw 0 looks north; these meshes face local +z.",
         "note": "Shared props and material swatches for review. They are not added to the resort scene. Venue-specific bars, the piano and the pendants wait for layout approval. No concept-board or website image is baked in.",

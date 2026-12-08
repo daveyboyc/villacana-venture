@@ -52,9 +52,11 @@ function setView(view: View, history = true): void {
     if(url.searchParams.has("photo"))scene.searchParams.set("photo",url.searchParams.get("photo")!);
     scene.searchParams.set("view", view === "overview" ? "overview" : "walk");
     const phone=navigator.maxTouchPoints>0&&matchMedia("(max-width:900px), (max-height:500px)").matches;
-    if(view==="overview"&&phone&&!url.searchParams.has("details"))scene.searchParams.set("details","1");
+    // A phone opens Inspect with the roofs and the fittings on. The restaurant link asks for Layout so both floors show.
+    if(view==="overview"&&url.searchParams.get("area")==="restaurants"&&!url.searchParams.has("details"))scene.searchParams.set("details","0");
+    else if(view==="overview"&&phone&&!url.searchParams.has("details"))scene.searchParams.set("details","1");
     // Preserve old bookmarked scene focus/coordinates when opening the canonical app.
-    for (const key of ["details", "at", "look", "study", "place", "camera", "area", "scorecard", "wallGuides", "wall"]) if (url.searchParams.has(key)) scene.searchParams.set(key, url.searchParams.get(key)!);
+    for (const key of ["details", "at", "look", "study", "place", "camera", "area", "scorecard", "wallGuides", "wall", "restaurantPlan", "inspect"]) if (url.searchParams.has(key)) scene.searchParams.set(key, url.searchParams.get(key)!);
     if (view === "fps") {
       for (const key of ["photo", "at", "look", "study", "place", "scorecard", "area"]) scene.searchParams.delete(key);
       scene.searchParams.set("pool", "north,middle,south,main");

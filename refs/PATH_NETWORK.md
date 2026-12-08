@@ -11,8 +11,8 @@ Canonical inspector: `/?view=map&network=1`. Source content tags, citations and 
 - sourceObservations: 59
 - sourcePixelTraces: 57
 - sourcePixelLocators: 32
-- sources: 687
-- uninspectedSources: 617
+- sources: 690
+- uninspectedSources: 620
 - routes: 25
 - segments: 179
 - tracedSides: 0
@@ -27,7 +27,7 @@ Canonical inspector: `/?view=map&network=1`. Source content tags, citations and 
 | North pool | 32 / 32 | 0 | 0 | uninspected |
 | Middle pool | 43 / 43 | 0 | 0 | uninspected |
 | South pool | 28 / 28 | 0 | 0 | uninspected |
-| Main pool | 44 / 44 | 0 | 0 | uninspected |
+| Main pool | 47 / 47 | 0 | 0 | uninspected |
 | Calle Elena | 117 / 78 | 2 | 2 | partial |
 | Calle Miguel de Cervantes | 89 / 61 | 1 | 1 | partial |
 | Calle Pintor Dalí | 68 / 68 | 3 | 0 | uninspected |

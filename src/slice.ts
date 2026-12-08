@@ -80,7 +80,7 @@ import { addSeaside, makeSeaside, type Seaside } from "./seaside";
 import { drapeScene, groundSheet, refine, siteY, siteYLowered, siteYStreet } from "./terrain";
 import mainPoolLayout from "../data/main_pool.json";
 import { accessWallRings, addPoolAccess, poolGroundY, lowerPoolRing, lowerPoolHoles, poolTerraceRing, lowerPoolSurface, gardenFallSurface, sheetCutRing, LOWER_POOL_Y, POOL_TERRACE_ID } from "./pool-levels";
-import { addRestaurantInteriors, restaurantFixtureRings, restaurantFloorHoles, restaurantGroundParts, restaurantInView, restaurantShell, restaurantWalkOffset, restaurantWallHeight } from "./restaurant-interiors";
+import { addRestaurantInteriors, restaurantFixtureRings, restaurantFloorHoles, restaurantGroundParts, restaurantInView, restaurantLayout, restaurantShell, restaurantWalkOffset, restaurantWallHeight, revealRestaurantPlan } from "./restaurant-interiors";
 import { addLoweredLanes, laneDrop, loweredRoads, onLoweredLane } from "./lowered-lanes";
 import { addSeafrontFence, seafrontFenceRings } from "./seafront-fence";
 import { addPicassoLawnWall, picassoLawnWallRings } from "./picasso-lawn-wall";
@@ -663,6 +663,8 @@ async function boot(): Promise<void> {
   const resortWide=POOL_IDS.filter(id=>id!=="toddler").length>1;
   const targets=inspectionTargets(skeleton).filter(t=>resortWide||t.id==='whole-resort'||t.points.some(([x,z])=>Math.hypot(x-centre.x,z-centre.z)<RADIUS-20));
   if(seaside)targets.push({id:'coastal-gate',name:'Coastal gate',group:'Coast',points:coastalAccess.points});
+  // Both public rooms. The bare overview looks at the whole resort with the roofs on, so this is the link that shows the layouts.
+  targets.push({id:'restaurants',name:"Restaurants · 90 Miles and Enrique's",group:'Restaurants',points:restaurantLayout().venues.flatMap(v=>v.room)});
   for(const group of [...new Set(targets.map(t=>t.group))]){
     const options=document.createElement('optgroup');options.label=group;
     for(const target of targets.filter(t=>t.group===group)){const option=document.createElement('option');option.value=target.id;option.textContent=target.name;options.append(option);}
@@ -678,6 +680,14 @@ async function boot(): Promise<void> {
     const destination=targets.find(t=>t.id===id);if(!destination)return;
     overview=true;inspectionStarted=true;savedInspection=null;resetPointers();resetInspectAnchor();camYaw=0;areaSelect.value=id;
     if(id==='whole-resort'){overviewCentre.set(centre.x,.5,centre.z);distance=farthest*0.72;pitch=0.9;}
+    else if(id==='restaurants'){
+      const xs=destination.points.map(p=>p[0]),zs=destination.points.map(p=>p[1]);
+      const x=(Math.min(...xs)+Math.max(...xs))/2,z=(Math.min(...zs)+Math.max(...zs))/2;
+      overviewCentre.set(x,liveGroundY(x,z)+.5,z);pitch=68*Math.PI/180;camYaw=-Math.PI/2;
+      const halfWidth=(Math.max(...xs)-Math.min(...xs))/2+4,halfDepth=(Math.max(...zs)-Math.min(...zs))/2+4;
+      const vTan=Math.tan(camera.fov*Math.PI/360),hTan=vTan*Math.max(camera.aspect,0.4);
+      distance=Math.max(halfWidth/hTan,halfDepth/(vTan*Math.sin(pitch)))*1.12;
+    }
     else{
       const xs=destination.points.map(p=>p[0]),zs=destination.points.map(p=>p[1]);
       const x=(Math.min(...xs)+Math.max(...xs))/2,z=(Math.min(...zs)+Math.max(...zs))/2;
@@ -686,6 +696,7 @@ async function boot(): Promise<void> {
       const tan=Math.tan(camera.fov*Math.PI/360);
       distance=Math.max(55,halfWidth/(tan*camera.aspect),halfDepth/(tan*Math.sin(pitch)))*1.25;
     }
+    revealRestaurantPlan(scene,id==='restaurants'||pageQuery.has('restaurantPlan'));
     rememberArea(id);
     if(track)trackEvent("area_jumped",{area_id:id,area_name:destination.name,source:"dropdown"});
   };
@@ -693,17 +704,21 @@ async function boot(): Promise<void> {
   areaSelect.addEventListener('change',()=>{jumpToArea(areaSelect.value);canvas.focus({preventScroll:true});});
   const initialArea=new URLSearchParams(location.search).get('area');
   if(initialArea && overview)jumpToArea(initialArea,false);
+  else if(pageQuery.has('restaurantPlan'))revealRestaurantPlan(scene,true);
   // Photo labels share the canonical index and always reopen the same selected source.
   const photoLabels=document.createElement("div");photoLabels.className="reference-layer photo-overview-labels";document.body.append(photoLabels);
   const photoButtons:{button:HTMLButtonElement;x:number;z:number;selected:boolean}[]=[];
   const selectedPhoto=new URLSearchParams(location.search).get("photo");
-  void fetch(asset("/reference-index.json")).then(r=>r.json()).then((index:{references:{id:string;label:string;camera?:{x:number;z:number}}[]})=>{
+  void fetch(asset("/reference-index.json")).then(r=>r.json()).then((index:{references:{id:string;label:string;kind?:string;sourceUrl?:string|null;camera?:{x:number;z:number}}[]})=>{
     for(const r of index.references) {
       if(!r.camera)continue;
-      const button=document.createElement("button");button.hidden=true;button.className="reference-pin";button.textContent=r.id.replace(/\.jpg$/,"");button.title=`${r.id} · ${r.label} · camera location`;
+      const button=document.createElement("button");button.hidden=true;button.className="reference-pin";button.textContent=r.kind==="photo-sphere"?r.label:r.id.replace(/\.jpg$/,"");button.title=`${r.id} · ${r.label} · camera location`;
       button.dataset.photoId=r.id;
       button.addEventListener("pointerdown",e=>e.stopPropagation());
-      button.addEventListener("click",()=>{if(embedded)parent.postMessage({type:"villacana-map",photo:r.id},location.origin);else location.href=asset("/")+`?view=map&photo=${encodeURIComponent(r.id)}`;});
+      button.addEventListener("click",()=>{
+        if(r.kind==="photo-sphere"&&r.sourceUrl){window.open(r.sourceUrl,"_blank","noopener,noreferrer");return;}
+        if(embedded)parent.postMessage({type:"villacana-map",photo:r.id},location.origin);else location.href=asset("/")+`?view=map&photo=${encodeURIComponent(r.id)}`;
+      });
       photoLabels.append(button);photoButtons.push({button,x:r.camera.x,z:r.camera.z,selected:r.id===selectedPhoto});
     }
     photoButtons.sort((a,b)=>Number(b.selected)-Number(a.selected));

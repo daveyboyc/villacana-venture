@@ -21,6 +21,20 @@ Do not replace the existing game engine, world or control scheme. Inspect the re
 
 ![90 Miles inferred layout and render concept](references/90-miles-concept.png)
 
+### 90 Miles — interior photo sphere
+
+![90 Miles interior, equirectangular photo sphere](references/90-miles-360.jpg)
+
+A Google Maps photo sphere taken inside 90 Miles (Imagery © Google). David gives it as 36.4544888, −5.050191, view heading about 325°. The file also carries a Guru360 watermark. It is a photograph of the room, not a measured plan. The evidence register says what it shows and what it does not fix.
+
+### 90 Miles — entrance and hallway
+
+![90 Miles arched entrance](references/90-miles-360-entrance.jpg)
+
+![90 Miles entrance hall and toilets](references/90-miles-360-hallway.jpg)
+
+The entrance sphere and the hallway sphere are the same door, outside and then inside (Imagery © Google). The hall greybox is that sequence: garden door, slate hall, two toilet half-doors, arch into the dining room. All three sphere links, with lat, lng and heading, are in [photo-spheres.md](photo-spheres.md). The same pins are on the photo map and open the Google Maps links.
+
 ### Bistro Enrique’s — concept board
 
 ![Bistro Enrique’s inferred layout and render concept](references/enriques-concept.png)
@@ -45,7 +59,7 @@ Do not replace the existing game engine, world or control scheme. Inspect the re
 | 90 Miles Google Maps | https://www.google.com/maps/search/?api=1&query=90+Miles+Villacana+Estepona |
 | Villacana satellite view | https://www.google.com/maps?q=Villacana+Estepona+Spain&t=k&z=19 |
 
-Links are carried forward from the research conversation; they have not been revalidated for this package. No original photographic files or authentic satellite captures are bundled. Inspect these references when accessible; log unavailable links and conflicts. Use externally sourced imagery only as permitted; do not scrape or redistribute proprietary Google imagery or restaurant photos as game textures without appropriate rights.
+Links are carried forward from the research conversation; they have not been revalidated for this package. The 90 Miles photo sphere above is the owner's copy of a Google Maps photo sphere and is kept with this spec. It is not a game texture. Inspect these references when accessible; log unavailable links and conflicts. Use externally sourced imagery only as permitted; do not scrape or redistribute proprietary Google imagery or restaurant photos as game textures without appropriate rights.
 
 ### Evidence hierarchy
 
