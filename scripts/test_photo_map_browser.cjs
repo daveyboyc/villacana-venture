@@ -10,9 +10,10 @@ const fs = require('node:fs');
   const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const site = `http://127.0.0.1:${server.httpServer.address().port}`;
   fs.mkdirSync('layout-checks.local', { recursive: true });
+  let page;
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: Number(process.env.VILLACANA_TEST_DEVICE_SCALE || 1), permissions: ['clipboard-read', 'clipboard-write'] });
-    let page = await context.newPage(); page.setDefaultTimeout(45000);
+    page = await context.newPage(); page.setDefaultTimeout(45000);
     const errors = [];
     const watchPage = (target) => target.on('pageerror', (e) => errors.push(e.message));
     watchPage(page);
@@ -130,5 +131,5 @@ const fs = require('node:fs');
     }
     assert.deepEqual(errors,[]);
     console.log(`Unified map: ${index.references.length} sources, boat search, camera/subject separation, full photo, links, private/unplaced sources, local reviews and mobile PASS`);
-  } catch(error) { const page=browser.contexts()[0]?.pages()[0];if(page)await page.screenshot({path:"layout-checks.local/unified-map-failure.png"}).catch(()=>{});throw error; } finally { await browser.close(); await server.close(); }
+  } catch(error) { if(page)await page.screenshot({path:"layout-checks.local/unified-map-failure.png"}).catch(()=>{});throw error; } finally { await browser.close(); await server.close(); }
 })().catch(e=>{console.error(e);process.exit(1);});
