@@ -93,6 +93,30 @@ MATERIALS = {
     'car-plate':       ('#eff1f3', 0.55, 0.05, False),
     'car-plate-eu':    ('#1e4d9b', 0.55, 0.05, False),
     'car-rail':        ('#6a6f75', 0.36, 0.60, False),
+
+    # Batch 2 — Dalí & resort-wide facade portals, garden doors, rejas, drains, hatches, Strelitzia nicolai
+    'plaster-white':   ('#f7f4ec', 0.90, 0.00, False),
+    'plaster-shade':   ('#ebe5d8', 0.92, 0.00, False),
+    'arch-vault':      ('#282522', 0.96, 0.00, False),
+    'roof-tile':       ('#a75a3e', 0.84, 0.00, False),
+    'roof-tile-alt':   ('#944c33', 0.86, 0.00, False),
+    'wood-dark':       ('#563724', 0.84, 0.00, False),
+    'wood-mid':        ('#6b462e', 0.82, 0.00, False),
+    'wood-groove':     ('#3b2417', 0.90, 0.00, False),
+    'iron-black':      ('#202326', 0.48, 0.68, False),
+    'lantern-glass':   ('#f3e7c4', 0.25, 0.05, False),
+    'window-glass':    ('#1e2a34', 0.16, 0.35, False),
+    'drain-steel':     ('#394042', 0.62, 0.55, False),
+    'drain-trough':    ('#1b1e1f', 0.94, 0.05, False),
+    'drain-red':       ('#9c4334', 0.76, 0.18, False),
+    'hatch-green':     ('#2d4438', 0.58, 0.36, False),
+    'hatch-frame':     ('#49504d', 0.66, 0.42, False),
+    'strel-stem':      ('#5c6642', 0.82, 0.00, False),
+    'strel-leaf-dark': ('#3a5b32', 0.56, 0.00, True),
+    'strel-leaf-mid':  ('#4f7340', 0.52, 0.00, True),
+    'strel-leaf-sun':  ('#6b8c4e', 0.48, 0.00, True),
+    'strel-bract':     ('#3a2c44', 0.55, 0.00, True),
+    'strel-petal':     ('#f4f2ec', 0.52, 0.00, True),
 }
 
 
@@ -1106,6 +1130,415 @@ def build_cars():
     )
 
 
+# ---------------------------------------------------------------------------
+# 7. Moulded Andalusian passage archway portal (IMG_2477, IMG_2478, IMG_2291, IMG_2556)
+# ---------------------------------------------------------------------------
+def build_passage_archway():
+    """Width 3.20 m, depth 0.65 m, height 5.40 m, standing on y=0, +z outward onto street."""
+    a = AssetBuilder('passage-archway')
+    white = a.part('plaster-white')
+    shade = a.part('plaster-shade')
+    vault = a.part('arch-vault')
+    tile = a.part('roof-tile')
+    tile_alt = a.part('roof-tile-alt')
+    wood = a.part('wood-dark')
+    iron = a.part('iron-black')
+    glass = a.part('lantern-glass')
+    wglass = a.part('window-glass')
+
+    W = 3.20
+    arch_r = 0.92
+    spring_y = 1.88
+    arch_top = spring_y + arch_r  # 2.80 m
+    wall_d = 0.44
+    z_front = 0.22
+
+    # Twin stepped plinths & flanking pilasters
+    for sgn in (-1.0, 1.0):
+        px = sgn * (arch_r + 0.34)
+        white.add_box((px, 0.22, z_front - 0.14), (0.72, 0.44, wall_d + 0.08))
+        white.add_box((px, 1.48, z_front - 0.18), (0.64, 2.52, wall_d))
+        # Pilaster outer trim & impost capital
+        white.add_box((sgn * (arch_r + 0.08), spring_y * 0.5, z_front + 0.06), (0.18, spring_y, 0.12))
+        white.add_box((sgn * (arch_r + 0.12), spring_y + 0.04, z_front + 0.08), (0.28, 0.11, 0.18))
+
+    # Spandrel wall above arch + recessed dark archway opening backing
+    white.add_box((0.0, arch_top + 0.18, z_front - 0.18), (W, 0.36, wall_d))
+    vault.add_box((0.0, spring_y * 0.5, z_front - 0.36), (arch_r * 2.02, spring_y, 0.08))
+    # Semicircular dark arch back-fill & moulded white voussoir arch ring
+    n_arc = 18
+    for i in range(n_arc):
+        a0 = math.pi * i / n_arc
+        a1 = math.pi * (i + 1) / n_arc
+        ca0, sa0 = math.cos(a0), math.sin(a0)
+        ca1, sa1 = math.cos(a1), math.sin(a1)
+        # Vault dark inner soffit & back closure
+        z_back = z_front - 0.36
+        z_in = z_front - 0.02
+        p0 = (arch_r * ca0, spring_y + arch_r * sa0, z_back)
+        p1 = (arch_r * ca1, spring_y + arch_r * sa1, z_back)
+        p2 = (arch_r * ca1, spring_y + arch_r * sa1, z_in)
+        p3 = (arch_r * ca0, spring_y + arch_r * sa0, z_in)
+        vault.add_quad(p0, p3, p2, p1)
+        vault.add_tri((0.0, spring_y, z_back + 0.02), p0, p1)
+        # Projecting white moulded arch ring (front + outer rim)
+        r_out = arch_r + 0.18
+        z_ring = z_front + 0.09
+        q0 = (arch_r * ca0, spring_y + arch_r * sa0, z_ring)
+        q1 = (arch_r * ca1, spring_y + arch_r * sa1, z_ring)
+        q2 = (r_out * ca1, spring_y + r_out * sa1, z_ring)
+        q3 = (r_out * ca0, spring_y + r_out * sa0, z_ring)
+        white.add_quad(q0, q1, q2, q3)
+        q2b = (r_out * ca1, spring_y + r_out * sa1, z_front - 0.02)
+        q3b = (r_out * ca0, spring_y + r_out * sa0, z_front - 0.02)
+        white.add_quad(q3, q2, q2b, q3b)
+        # Spandrel triangular fill from arch ring up to cornice y = 3.04
+        x0, x1 = r_out * ca0, r_out * ca1
+        y0, y1 = spring_y + r_out * sa0, spring_y + r_out * sa1
+        white.add_quad((x0, y0, z_front + 0.01), (x1, y1, z_front + 0.01), (x1, 3.04, z_front + 0.01), (x0, 3.04, z_front + 0.01))
+
+    # Moulded horizontal cornice band at first-floor balcony datum
+    white.add_box((0.0, 3.08, z_front + 0.08), (W + 0.18, 0.16, 0.56))
+    shade.add_box((0.0, 3.00, z_front + 0.06), (W + 0.10, 0.06, 0.50))
+
+    # Twin pyramidal white corner finials flanking the upper loggia (IMG_2477, IMG_2291)
+    for sgn in (-1.0, 1.0):
+        fx = sgn * (W * 0.5 - 0.14)
+        fz = z_front + 0.14
+        white.add_box((fx, 3.24, fz), (0.28, 0.18, 0.28))
+        # Pyramid cap
+        apex = (fx, 3.58, fz)
+        h = 0.12
+        by = 3.33
+        c0, c1, c2, c3 = (fx - h, by, fz + h), (fx + h, by, fz + h), (fx + h, by, fz - h), (fx - h, by, fz - h)
+        for u, v in ((c0, c1), (c1, c2), (c2, c3), (c3, c0)):
+            white.add_tri(u, v, apex)
+
+    # Upper recessed balcony loggia with white balustrade, centre divider wall & twin dark-wood doors
+    white.add_box((0.0, 3.60, z_front + 0.12), (W - 0.24, 0.88, 0.16))  # solid white balcony parapet
+    white.add_box((0.0, 4.06, z_front + 0.12), (W - 0.18, 0.07, 0.22))  # parapet coping
+    for sgn in (-1.0, 0.0, 1.0):
+        white.add_box((sgn * (W * 0.5 - 0.14), 4.18, z_front - 0.14), (0.24, 2.04, 0.52))
+    shade.add_box((0.0, 4.18, z_front - 0.36), (W - 0.32, 2.00, 0.08))
+    for sgn in (-1.0, 1.0):
+        dx = sgn * 0.72
+        wood.add_box((dx, 4.10, z_front - 0.30), (0.94, 1.82, 0.08))
+        wglass.add_box((dx, 4.28, z_front - 0.26), (0.72, 1.02, 0.03))
+        iron.add_box((dx, 4.02, z_front - 0.24), (0.76, 0.03, 0.02))
+        iron.add_box((dx, 4.52, z_front - 0.24), (0.76, 0.03, 0.02))
+
+    # Sloped terracotta barrel-tile eaves (y = 5.08..5.42)
+    white.add_box((0.0, 5.14, z_front - 0.12), (W + 0.14, 0.18, 0.58))
+    n_tiles = 16
+    for i in range(n_tiles):
+        tx = -W * 0.5 + (i + 0.5) * (W / n_tiles)
+        tp = tile if i % 2 == 0 else tile_alt
+        tp.add_tube(
+            [(tx, 5.40, z_front - 0.36), (tx, 5.14, z_front + 0.34)],
+            0.075,
+            sides=8,
+            caps=True,
+        )
+
+    # Twin matte-black coach wall lanterns mounted on the pilasters (IMG_2477, IMG_2291)
+    for sgn in (-1.0, 1.0):
+        lx = sgn * (arch_r + 0.26)
+        ly = 2.24
+        lz = z_front + 0.16
+        iron.add_box((lx, ly, z_front + 0.03), (0.10, 0.22, 0.04))
+        iron.add_box((lx, ly + 0.04, z_front + 0.10), (0.04, 0.04, 0.16))
+        glass.add_box((lx, ly - 0.08, lz), (0.13, 0.20, 0.13))
+        iron.add_box((lx, ly + 0.04, lz), (0.20, 0.05, 0.20))
+        iron.add_box((lx, ly + 0.10, lz), (0.11, 0.07, 0.11))
+        iron.add_box((lx, ly - 0.20, lz), (0.12, 0.04, 0.12))
+
+    a.export_glb(ROOT / 'public/models/facade/passage-archway.glb')
+
+
+# ---------------------------------------------------------------------------
+# 8. Curved-pediment wooden garden wall door & half-height shutter (IMG_2700, 2701, 2293)
+# ---------------------------------------------------------------------------
+def build_garden_wall_door():
+    """Width 1.26 m, depth 0.34 m, height 2.34 m, standing on y=0, +z outward."""
+    a = AssetBuilder('garden-wall-door')
+    white = a.part('plaster-white')
+    wood = a.part('wood-dark')
+    wood_m = a.part('wood-mid')
+    groove = a.part('wood-groove')
+    iron = a.part('iron-black')
+
+    door_w, door_h = 0.96, 1.98
+    pil_w, wall_d = 0.15, 0.26
+
+    # Flanking white pilasters
+    for sgn in (-1.0, 1.0):
+        white.add_box((sgn * (door_w * 0.5 + pil_w * 0.5), 1.04, 0.0), (pil_w, 2.08, wall_d + 0.06))
+        white.add_box((sgn * (door_w * 0.5 + pil_w * 0.5), 2.08, 0.0), (pil_w + 0.04, 0.06, wall_d + 0.10))
+
+    # Curved white plaster coping pediment arching over the doorway
+    half = door_w * 0.5 + pil_w + 0.04
+    n_seg = 12
+    for i in range(n_seg):
+        u0 = -1.0 + 2.0 * i / n_seg
+        u1 = -1.0 + 2.0 * (i + 1) / n_seg
+        x0, x1 = half * u0, half * u1
+        y0 = 2.04 + 0.24 * (1.0 - u0 * u0)
+        y1 = 2.04 + 0.24 * (1.0 - u1 * u1)
+        ym = 0.5 * (y0 + y1)
+        seg_l = math.hypot(x1 - x0, y1 - y0) + 0.02
+        ang = math.atan2(y1 - y0, x1 - x0)
+        white.add_box((0.5 * (x0 + x1), ym, 0.0), (seg_l, 0.11, wall_d + 0.08), rot_z=ang)
+        # Fill white spandrel down to lintel top (y = 1.98)
+        fill_h = max(0.02, ym - 1.98)
+        white.add_box((0.5 * (x0 + x1), 1.98 + fill_h * 0.5, 0.0), (abs(x1 - x0) + 0.01, fill_h, wall_d))
+
+    # Recessed vertical-plank timber leaf + grooves + cross rails + iron latch & strap hinges
+    wood.add_box((0.0, door_h * 0.5, 0.0), (door_w, door_h, 0.06))
+    n_planks = 8
+    pw = door_w / n_planks
+    for i in range(n_planks):
+        px = -door_w * 0.5 + (i + 0.5) * pw
+        part = wood_m if i % 2 == 0 else wood
+        part.add_box((px, door_h * 0.5, 0.032), (pw - 0.012, door_h - 0.04, 0.012))
+        part.add_box((px, door_h * 0.5, -0.032), (pw - 0.012, door_h - 0.04, 0.012))
+        if i > 0:
+            gx = -door_w * 0.5 + i * pw
+            groove.add_box((gx, door_h * 0.5, 0.034), (0.010, door_h - 0.04, 0.010))
+    for ry in (0.18, 0.98, door_h - 0.18):
+        wood.add_box((0.0, ry, 0.044), (door_w - 0.06, 0.08, 0.022))
+        wood.add_box((0.0, ry, -0.044), (door_w - 0.06, 0.08, 0.022))
+    # Iron latch plate, pull handle & two strap hinges
+    iron.add_box((door_w * 0.5 - 0.11, 0.98, 0.056), (0.055, 0.22, 0.018))
+    iron.add_box((door_w * 0.5 - 0.11, 0.98, 0.095), (0.022, 0.14, 0.06))
+    for hy in (0.34, door_h - 0.34):
+        iron.add_box((-door_w * 0.5 + 0.16, hy, 0.056), (0.30, 0.045, 0.014))
+
+    a.export_glb(ROOT / 'public/models/facade/garden-wall-door.glb')
+
+
+def build_garden_wall_shutter():
+    """Half-height shuttered wall niche (IMG_2701, IMG_2293): width 1.04 m, depth 0.30 m, height 1.18 m."""
+    a = AssetBuilder('garden-wall-shutter')
+    white = a.part('plaster-white')
+    wood = a.part('wood-dark')
+    wood_m = a.part('wood-mid')
+    iron = a.part('iron-black')
+
+    w, h = 0.80, 0.92
+    d = 0.26
+    for sgn in (-1.0, 1.0):
+        white.add_box((sgn * (w * 0.5 + 0.06), h * 0.5, 0.0), (0.12, h + 0.06, d + 0.04))
+    white.add_box((0.0, 0.04, 0.02), (w + 0.26, 0.08, d + 0.06))
+    # Gentle arched header
+    for i in range(8):
+        u0 = -1.0 + 2.0 * i / 8
+        u1 = -1.0 + 2.0 * (i + 1) / 8
+        x0, x1 = (w * 0.5 + 0.12) * u0, (w * 0.5 + 0.12) * u1
+        y0, y1 = h + 0.06 + 0.14 * (1.0 - u0 * u0), h + 0.06 + 0.14 * (1.0 - u1 * u1)
+        white.add_box((0.5 * (x0 + x1), 0.5 * (y0 + y1), 0.0), (math.hypot(x1 - x0, y1 - y0) + 0.02, 0.09, d + 0.06), rot_z=math.atan2(y1 - y0, x1 - x0))
+    # Twin louvred wooden shutter leaves
+    for sgn in (-1.0, 1.0):
+        lx = sgn * (w * 0.25)
+        wood.add_box((lx, 0.08 + h * 0.46, 0.02), (w * 0.47, h - 0.06, 0.05))
+        for k in range(8):
+            ly = 0.16 + k * 0.095
+            wood_m.add_box((lx, ly, 0.052), (w * 0.36, 0.045, 0.024), rot_x=0.35)
+    iron.add_box((0.0, 0.52, 0.065), (0.06, 0.10, 0.025))
+    a.export_glb(ROOT / 'public/models/facade/garden-wall-shutter.glb')
+
+
+# ---------------------------------------------------------------------------
+# 9. Protruding black wrought-iron window reja (IMG_2477, 2291, 2292, 2558, 2696)
+# ---------------------------------------------------------------------------
+def build_window_reja():
+    """Width 1.32 m, depth 0.32 m, height 1.48 m, origin bottom-centre on wall face, +z outward."""
+    a = AssetBuilder('window-reja')
+    white = a.part('plaster-white')
+    tile = a.part('roof-tile')
+    wood = a.part('wood-dark')
+    wglass = a.part('window-glass')
+    iron = a.part('iron-black')
+
+    w, h = 1.08, 1.22
+    # Projecting terracotta sill + white moulded brackets
+    tile.add_box((0.0, 0.05, 0.14), (w + 0.24, 0.07, 0.28))
+    for sgn in (-1.0, 1.0):
+        white.add_box((sgn * (w * 0.46), -0.02, 0.11), (0.12, 0.10, 0.20))
+    # Moulded white surround & cornice hood
+    for sgn in (-1.0, 1.0):
+        white.add_box((sgn * (w * 0.5 + 0.05), 0.08 + h * 0.5, 0.03), (0.10, h, 0.06))
+    white.add_box((0.0, 0.08 + h + 0.06, 0.08), (w + 0.24, 0.10, 0.18))
+    # Recessed dark glass & twin wooden shutters
+    wglass.add_box((0.0, 0.08 + h * 0.5, 0.015), (w - 0.04, h - 0.04, 0.03))
+    for sgn in (-1.0, 1.0):
+        wood.add_box((sgn * (w * 0.26), 0.08 + h * 0.5, 0.045), (w * 0.45, h - 0.06, 0.03))
+    wood.add_box((0.0, 0.08 + h * 0.5, 0.052), (0.04, h - 0.06, 0.04))
+
+    # Protruding black wrought-iron reja grille cage
+    gz = 0.24
+    # Top & bottom horizontal rails + return arms into the wall
+    for ry in (0.14, 0.14 + h - 0.10):
+        iron.add_box((0.0, ry, gz), (w + 0.08, 0.026, 0.026))
+        for sgn in (-1.0, 1.0):
+            iron.add_box((sgn * (w * 0.5 + 0.03), ry, gz * 0.5), (0.024, 0.024, gz))
+    # 7 vertical iron bars with gentle belly curve & decorative central scroll rings
+    n_bars = 7
+    for i in range(n_bars):
+        bx = -w * 0.48 + (w * 0.96) * i / (n_bars - 1)
+        iron.add_tube([(bx, 0.11, gz), (bx, 0.14 + h - 0.06, gz)], 0.011, sides=8)
+    # 2 side vertical bars
+    for sgn in (-1.0, 1.0):
+        iron.add_tube([(sgn * (w * 0.5 + 0.03), 0.14, gz * 0.52), (sgn * (w * 0.5 + 0.03), 0.14 + h - 0.10, gz * 0.52)], 0.010, sides=8)
+    # Central decorative wrought-iron scroll rings between bars (Andalusian detail)
+    ring_y = 0.08 + h * 0.5
+    for rx in (-0.34, 0.0, 0.34):
+        pts = [(rx + 0.095 * math.cos(2 * math.pi * k / 12), ring_y + 0.095 * math.sin(2 * math.pi * k / 12), gz) for k in range(13)]
+        iron.add_tube(pts, 0.009, sides=6, caps=False)
+    for ry in (0.28, 0.08 + h - 0.22):
+        iron.add_box((0.0, ry, gz), (w + 0.06, 0.018, 0.018))
+
+    a.export_glb(ROOT / 'public/models/facade/window-reja.glb')
+
+
+# ---------------------------------------------------------------------------
+# 10. Recessed linear slot drains (steel & terracotta-red; IMG_2478, 2471, 2552, 2701)
+# ---------------------------------------------------------------------------
+def _build_slot_drain(name, frame_mat):
+    a = AssetBuilder(name)
+    frame = a.part(frame_mat)
+    trough = a.part('drain-trough')
+    W, D, H = 1.80, 0.22, 0.035
+    # Outer bevelled frame rails
+    frame.add_box((0.0, H * 0.5, +D * 0.5 - 0.018), (W, H, 0.036))
+    frame.add_box((0.0, H * 0.5, -D * 0.5 + 0.018), (W, H, 0.036))
+    frame.add_box((-W * 0.5 + 0.018, H * 0.5, 0.0), (0.036, H, D))
+    frame.add_box((+W * 0.5 - 0.018, H * 0.5, 0.0), (0.036, H, D))
+    # Shadowed trench floor
+    trough.add_box((0.0, 0.008, 0.0), (W - 0.06, 0.016, D - 0.06))
+    # 20 slotted transverse grating bars
+    n_bars = 20
+    for i in range(n_bars):
+        bx = -W * 0.5 + 0.08 + (W - 0.16) * i / (n_bars - 1)
+        frame.add_box((bx, H - 0.008, 0.0), (0.026, 0.016, D - 0.04))
+    a.export_glb(ROOT / f'public/models/props/{name}.glb')
+
+
+def build_slot_drains():
+    _build_slot_drain('slot-drain', 'drain-steel')
+    _build_slot_drain('slot-drain-red', 'drain-red')
+
+
+# ---------------------------------------------------------------------------
+# 11. Diamond-plate utility inspection hatches (single & twin; IMG_2472, 3089, 2552, 2701)
+# ---------------------------------------------------------------------------
+def _build_utility_hatch(name, twin=False):
+    a = AssetBuilder(name)
+    lid = a.part('hatch-green')
+    frame = a.part('hatch-frame')
+    iron = a.part('iron-black')
+    W = 1.24 if twin else 0.66
+    D = 0.62 if twin else 0.56
+    H = 0.042
+    # Heavy outer steel curb frame
+    frame.add_box((0.0, H * 0.45, +D * 0.5 - 0.022), (W, H * 0.9, 0.044))
+    frame.add_box((0.0, H * 0.45, -D * 0.5 + 0.022), (W, H * 0.9, 0.044))
+    frame.add_box((-W * 0.5 + 0.022, H * 0.45, 0.0), (0.044, H * 0.9, D))
+    frame.add_box((+W * 0.5 - 0.022, H * 0.45, 0.0), (0.044, H * 0.9, D))
+    if twin:
+        frame.add_box((0.0, H * 0.45, 0.0), (0.036, H * 0.9, D - 0.04))
+
+    panels = [(-W * 0.25, W * 0.46), (+W * 0.25, W * 0.46)] if twin else [(0.0, W - 0.09)]
+    for cx, pw in panels:
+        pd = D - 0.09
+        lid.add_box((cx, H * 0.55, 0.0), (pw, H * 0.65, pd))
+        # Raised diamond-plate tread lozenges
+        nx, nz = 5, 4
+        for ix in range(nx):
+            for iz in range(nz):
+                tx = cx - pw * 0.38 + (pw * 0.76) * ix / (nx - 1)
+                tz = -pd * 0.36 + (pd * 0.72) * iz / (nz - 1)
+                rot = 0.785 if (ix + iz) % 2 == 0 else -0.785
+                lid.add_box((tx, H * 0.92, tz), (0.048, 0.008, 0.016), rot_y=rot)
+        # Twin barrel hinges along -z edge + recessed lift key slot near +z edge
+        for hx in (cx - pw * 0.30, cx + pw * 0.30):
+            iron.add_tube([(hx - 0.035, H * 0.92, -pd * 0.5), (hx + 0.035, H * 0.92, -pd * 0.5)], 0.014, sides=8)
+        iron.add_box((cx, H * 0.92, pd * 0.34), (0.08, 0.010, 0.035))
+
+    a.export_glb(ROOT / f'public/models/props/{name}.glb')
+
+
+def build_utility_hatches():
+    _build_utility_hatch('utility-hatch', twin=False)
+    _build_utility_hatch('utility-hatch-twin', twin=True)
+
+
+# ---------------------------------------------------------------------------
+# 12. Giant white bird-of-paradise (Strelitzia nicolai; IMG_3082, 2473, 2525, 2551, 2555)
+# ---------------------------------------------------------------------------
+def build_strelitzia_giant():
+    """Sculptural multi-trunk banana-fan Strelitzia nicolai clump (~2.6 m x 2.4 m x 3.4 m)."""
+    a = AssetBuilder('strelitzia-giant')
+    stem = a.part('strel-stem')
+    leaf_d = a.part('strel-leaf-dark')
+    leaf_m = a.part('strel-leaf-mid')
+    leaf_s = a.part('strel-leaf-sun')
+    bract = a.part('strel-bract')
+    petal = a.part('strel-petal')
+    rng = random.Random(2555)
+
+    # 4 clumping woody-green trunks fanning in distinct 2D planes (signature Strelitzia nicolai habit)
+    trunks = [
+        (0.0, 0.0, 0.25, 1.65, 0.095),
+        (0.32, 0.18, 1.45, 1.35, 0.082),
+        (-0.28, 0.22, 2.55, 1.25, 0.080),
+        (0.06, -0.30, 0.90, 1.05, 0.072),
+    ]
+    for idx, (ox, oz, plane_ang, h_stem, r_base) in enumerate(trunks):
+        px, pz = math.cos(plane_ang), math.sin(plane_ang)
+        nx, nz = -pz, px
+        # Gently curving ringed trunk
+        lean = 0.22 if idx > 0 else 0.08
+        path = []
+        radii = []
+        for k in range(6):
+            t = k / 5.0
+            path.append((ox + px * lean * t * t, h_stem * t, oz + pz * lean * t * t))
+            radii.append(r_base * (1.0 - 0.35 * t))
+        stem.add_tube(path, radii, sides=10)
+        crown = path[-1]
+
+        # Characteristic flat 2D fan of 8 large paddle leaves per stem (4 each side of the plane)
+        for side in (-1.0, 1.0):
+            for tier in range(4):
+                elev = 0.28 + tier * 0.28 + rng.uniform(-0.04, 0.04)
+                yaw_jit = rng.uniform(-0.14, 0.14)
+                dir_x = side * (px * math.cos(yaw_jit) - pz * math.sin(yaw_jit))
+                dir_z = side * (px * math.sin(yaw_jit) + pz * math.cos(yaw_jit))
+                stalk_len = 0.55 + tier * 0.16
+                stalk_dir = vunit((dir_x * math.cos(elev), math.sin(elev), dir_z * math.cos(elev)))
+                leaf_base = vadd(crown, (0.0, -0.22 + tier * 0.08, 0.0))
+                stalk_tip = vadd(leaf_base, stalk_dir, stalk_len)
+                stem.add_tube([leaf_base, stalk_tip], [0.026, 0.014], sides=6)
+
+                # Broad paddle blade with slight characteristic droop & colour variation
+                blade_part = [leaf_d, leaf_m, leaf_s][(idx + tier) % 3]
+                blade_dir = vunit((stalk_dir[0], max(0.06, stalk_dir[1] - 0.12), stalk_dir[2]))
+                side_vec = vunit((nx + rng.uniform(-0.15, 0.15), 0.18, nz + rng.uniform(-0.15, 0.15)))
+                blade_len = 0.95 + (3 - tier) * 0.10 + rng.uniform(-0.08, 0.08)
+                blade_w = 0.24 + rng.uniform(-0.03, 0.04)
+                blade_part.add_blade(stalk_tip, blade_dir, side_vec, blade_len, blade_w, droop=0.34, fold=0.16, segments=7)
+
+        # Dark purple-slate & white crane-bill flower bract on the two tallest stems
+        if idx < 2:
+            fb = vadd(crown, (px * 0.12, 0.10, pz * 0.12))
+            fd = vunit((px * 0.92, 0.35, pz * 0.92))
+            ft = vadd(fb, fd, 0.34)
+            bract.add_tube([fb, ft], [0.045, 0.012], sides=7)
+            petal.add_blade(vadd(fb, fd, 0.12), vunit((px * 0.3, 0.92, pz * 0.3)), (nx, 0.0, nz), 0.22, 0.055, droop=0.12, fold=0.18, segments=4)
+
+    a.export_glb(ROOT / 'public/models/plants/strelitzia-giant.glb')
+
+
 def main():
     build_bougainvillea()
     build_bougainvillea_arch()
@@ -1120,6 +1553,13 @@ def main():
     build_paseo_solar_lamp()
     build_dali_cctv_lamp()
     build_cars()
+    build_passage_archway()
+    build_garden_wall_door()
+    build_garden_wall_shutter()
+    build_window_reja()
+    build_slot_drains()
+    build_utility_hatches()
+    build_strelitzia_giant()
 
 
 if __name__ == '__main__':

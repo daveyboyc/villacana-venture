@@ -52,6 +52,7 @@ import {addDaliStripLevels,daliStripPropLift} from "./dali-strip-levels";
 import {addDaliStreet} from "./dali-street";
 import {addDaliCarParkDetails} from "./dali-car-park-details";
 import {addDaliCoastalPatioDetails,addDaliCoastalPatios,daliCoastalPatioRings,inDaliCoastalPatios} from "./dali-coastal-patios";
+import {addDaliFrontageDetails,addDaliFrontages,daliFrontageRings,inDaliFrontages} from "./dali-frontages";
 import {addFrontageDivisions,inReviewedFrontage} from "./frontages";
 import {addPoolDecks,onPoolDeck,paintPoolDecks} from "./pool-deck";
 import {addBackdropTrees,addRidge,inResortBlock} from "./backdrop";
@@ -380,8 +381,8 @@ async function boot(): Promise<void> {
   player.group.userData.noDrape = true;
   player.group.userData.dynamic = true;
   scene.add(player.group);
-  const walls = (layoutOnly?[]:skeleton.gardenWalls).filter(([x, z]) => Math.hypot(x - centre.x, z - centre.z) < RADIUS && !inReviewedFrontage(x,z) && !inCervantesWallReview(x,z) && !inCervantesNorthPatios(x,z) && !inElenaNorthReview(x,z) && !inElenaEastPatios(x,z) && !inCervantesEastSouthPatios(x,z) && !inDoorSillReview(x,z) && !inSouthPoolPassage(x,z) && !inPicassoFrontPatios(x,z) && !inDaliCoastalPatios(x,z) && !replacedGardenWall(x,z) && canPlaceDecoration(x,z,.6));
-  const gates = (layoutOnly?[]:skeleton.gardenGates).filter(([x,z])=>!inReviewedFrontage(x,z) && !inCervantesWallReview(x,z) && !inCervantesNorthPatios(x,z) && !inElenaNorthReview(x,z) && !inElenaEastPatios(x,z) && !inCervantesEastSouthPatios(x,z) && !inDoorSillReview(x,z) && !inPicassoFrontPatios(x,z) && !inDaliCoastalPatios(x,z) && !replacedGardenWall(x,z) && canPlaceDecoration(x,z,1.8));
+  const walls = (layoutOnly?[]:skeleton.gardenWalls).filter(([x, z]) => Math.hypot(x - centre.x, z - centre.z) < RADIUS && !inReviewedFrontage(x,z) && !inCervantesWallReview(x,z) && !inCervantesNorthPatios(x,z) && !inElenaNorthReview(x,z) && !inElenaEastPatios(x,z) && !inCervantesEastSouthPatios(x,z) && !inDoorSillReview(x,z) && !inSouthPoolPassage(x,z) && !inPicassoFrontPatios(x,z) && !inDaliCoastalPatios(x,z) && !inDaliFrontages(x,z) && !replacedGardenWall(x,z) && canPlaceDecoration(x,z,.6));
+  const gates = (layoutOnly?[]:skeleton.gardenGates).filter(([x,z])=>!inReviewedFrontage(x,z) && !inCervantesWallReview(x,z) && !inCervantesNorthPatios(x,z) && !inElenaNorthReview(x,z) && !inElenaEastPatios(x,z) && !inCervantesEastSouthPatios(x,z) && !inDoorSillReview(x,z) && !inPicassoFrontPatios(x,z) && !inDaliCoastalPatios(x,z) && !inDaliFrontages(x,z) && !replacedGardenWall(x,z) && canPlaceDecoration(x,z,1.8));
   // Joined up neighbour to neighbour, so the walls go in as one piece, not by distance.
   if(!layoutOnly)detailSteps.push({label:"garden walls & gates",build:(into)=>{addGardenWalls(into, walls, skeleton.boundaryReference);addGardenGates(into, gates, walls);}});
   // The trees and hills beyond the resort show only on a walk with details on.
@@ -441,11 +442,13 @@ async function boot(): Promise<void> {
   if(!layoutOnly)detailSteps.push({label:"Picasso car park",build:(into)=>addPicassoCarParkDetails(into)}); // car park island planting, central-row palms, west-strip trees, south accessible bays and parked cars (data/picasso_car_park_details.json)
   if(!layoutOnly)detailSteps.push({label:"Dalí car park",build:(into)=>addDaliCarParkDetails(into)}); // Dalí car park: parked cars, west eucalyptus screen, lawn bollards, Eva-corner CCTV and seaward turning details (data/dali_car_park_details.json)
   if(!layoutOnly)detailSteps.push({label:"Dalí coastal patios",build:(into)=>addDaliCoastalPatioDetails(into)}); // Dalí coastal archway facade, tunnel front gardens, SW bougainvillea border, west & south patios (data/dali_coastal_patios.json)
+  if(!layoutOnly)detailSteps.push({label:"Dalí frontages, archways & planting",build:(into)=>addDaliFrontageDetails(into)}); // Dalí passage archways, curved-pediment garden wall doors, rejas, balconies, plaques, hatches, Strelitzia, candelabra cactus & planter shrubs (data/dali_frontages.json)
   if(!layoutOnly)detailSteps.push({label:"Picasso formal garden",build:(into)=>addPicassoFormalGardenDetails(into)}); // formal parterre hedges, directory sign + solar lamp, bench, yucca and lower-courtyard trees (data/picasso_formal_garden.json)
   addMiddleSwGateway(scene);
   addNorthWestCanopies(scene,skeleton.buildings);
   addRaisedTerraces(scene);
   addDaliCoastalPatios(scene); // front gardens, terraced patios, low kerbs & white walls around Dalí coastal gate and 6263501UF1366S_part1 (data/dali_coastal_patios.json)
+  addDaliFrontages(scene); // stepped white street-side planter boxes and enclosing garden walls along Pintor Dalí (data/dali_frontages.json)
   const gate=addCoastalGate(scene,liveGroundY);
   if(layoutOnly&&skeleton.boundaryReference)addLayoutRoutes(scene,routes,skeleton.boundaryReference,liveGroundY);
   const fenceRings = barrierRings(skeleton.boundaryReference?.barriers ?? []);
@@ -466,7 +469,7 @@ async function boot(): Promise<void> {
   fenceRings.push(...picassoWestLawnRings()); // the retaining wall at the back of the west bays
   fenceRings.push(...picassoFrontPatioRings()); // enclosing white walls along Calle de Picasso front patios (gate openings stay open)
   fenceRings.push(...picassoEntranceRings()); // north-entrance wing walls and plinth
-  fenceRings.push(...daliCoastalPatioRings()); // white patio/garden walls around Dalí coastal gate and 6263501UF1366S_part1
+  fenceRings.push(...daliCoastalPatioRings(), ...daliFrontageRings()); // white patio/garden walls along Pintor Dalí and coastal gate
   fenceRings.push(...raisedTerraceRings()); // terrace faces and stair cheeks; openings stay open
   fenceRings.push(...middleSwRings(),...middleSouthRings(),...middlePoolRings()); // traced middle pool gateway and planter are solid
   // Covered walk-throughs remain open; traced patio walls use their own rings.

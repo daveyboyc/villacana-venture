@@ -112,19 +112,44 @@
         "IMG_2292.jpg"
       ]
     },
+    "patriciaRamp": {
+      "id": "dali-patricia-mouth-ramp",
+      "name": "Pintor Dalí · 5-tile terracotta mouth ramp down into Calle Patricia",
+      "sFrom": 28.2,
+      "sTo": 30.7,
+      "cFrom": 0.25,
+      "cTo": 2.05,
+      "kerbWidth": 0.14,
+      "hatchWidth": 0.62,
+      "drainAcross": [
+        2.12,
+        2.36
+      ],
+      "evidence": [
+        "IMG_2701.jpg",
+        "IMG_2293.jpg"
+      ]
+    },
     "evidence": [
       "IMG_2291.jpg",
       "IMG_2292.jpg",
-      "IMG_2293.jpg"
+      "IMG_2293.jpg",
+      "IMG_2556.jpg",
+      "IMG_2558.jpg",
+      "IMG_2701.jpg",
+      "IMG_2703.jpg",
+      "IMG_2704.jpg"
     ],
-    "trust": "IMG_2291 and IMG_2292 show the house-side tiled footpath and a grass strip standing a white kerb above the asphalt, and the porch floor under the arch flush with the path behind a slot drain. IMG_2292 shows the lawn strip ending with the kerb turned in to the path's own edge; past it cars nose up to the path, as on the left of IMG_2293, whose right-hand kerb runs along the lane like the south end here. The kerb follows the Dalí car park's house-side edge in data/dali_cervantes.json from the building corner by Eva to the corner where the bays start; the footprint runs on into the registry building, which hides it. The lawn-strip end (±3 m), the arch position (±2 m) and 0.12 m are estimates. The 2.5 m north of the building corner is not photographed: the rise fades out there instead of adding a kerb. The map puts Calle Patricia about 3.7 m further south than the end of the band, across the bay tip, so the apron is not carried on into the lane.",
+    "trust": "Updated 5 Dec 2026 against PNOA-LiDAR (+0.14..+0.42 m across c=0..3 m) and IMG_2556, IMG_2558, IMG_2701, IMG_2703, IMG_2704, IMG_2291-2293: the Dalí parking asphalt stands naturally above the house-side terracotta footpath (not below it). From s = 2.5 to 4.5 m the paving, grass verge and white footpath kerb blend smoothly from the Calle Eva corner footpath (eva-dali-corner-footpath) onto the level house-side footpath and banked northern grass verge (s = 2.5-16.7 m past CALLE MARTA 1-19). At s = 16.7 m the kerb turns inward 90 deg and from s = 16.7 to 27.58 m a vertical white retaining kerb wall holds up the raised parking bays with a sunken narrow flower bed along its foot. At s = 27.58-28.20 m a sloped dark-green diamond-plate utility hatch steps down cleanly onto the north flank of the 5-tile terracotta Calle Patricia mouth ramp (s = 28.2-30.7 m, c = 0.25-2.05 m, centred on Calle Patricia at s = 29.75 m) bounded by white flank kerbs and backed by a transverse slot drain.",
     "parkingApron": {
       "overlap": 0.2,
       "evidence": [
         "IMG_2292.jpg",
-        "IMG_2293.jpg"
+        "IMG_2293.jpg",
+        "IMG_2558.jpg",
+        "IMG_2701.jpg"
       ],
-      "trust": "The photographed white kerb meets asphalt directly. A finite L-shaped apron joins the unchanged Dalí ribbon to the existing kerb: to across 0 before the lawn ends, and to the inward-turned path kerb at across 1.85 afterwards. It overlaps the old asphalt by at least 0.1 m to close the inherited narrow white-border/sliver and the 1.85 m gap after the lawn. Ends remain the existing photographed full-height-kerb and frontage-end stations. Estimated local paving correction, no new bay trace or street extent."
+      "trust": "Raised asphalt bay apron flush with live PNOA-LiDAR Dalí asphalt at c = 0, meeting the white retaining kerb wall along s = 16.7-27.58 m and feeding the 5-tile terracotta mouth ramp down into Calle Patricia at s = 28.2-30.7 m."
     }
   },
   "approach": {

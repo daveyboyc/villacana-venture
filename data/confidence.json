@@ -1542,9 +1542,75 @@
     "dali_coastal_patios.json:dali-south-patio-end-e": {
       "level": "photographed",
       "why": "Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial)."
+    },
+    "dali_frontages.json:dali-patricia-planter-1": {
+      "level": "estimated",
+      "why": "Stepped white plastered street-side planter box confirmed by IMG_2293 & IMG_2700; placed to ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
+    },
+    "dali_frontages.json:dali-patricia-planter-2": {
+      "level": "estimated",
+      "why": "Stepped white plastered street-side planter box confirmed by IMG_2700; placed to ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
+    },
+    "dali_frontages.json:dali-patricia-planter-3": {
+      "level": "estimated",
+      "why": "Stepped white plastered street-side planter box confirmed by IMG_2700 & IMG_2699; placed to ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
+    },
+    "dali_frontages.json:dali-patricia-planter-4": {
+      "level": "estimated",
+      "why": "Stepped white plastered street-side planter box confirmed by IMG_2700 & IMG_2699; placed to ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
+    },
+    "dali_frontages.json:dali-patricia-planter-5": {
+      "level": "estimated",
+      "why": "Stepped white plastered street-side planter box confirmed by IMG_2699; placed to ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
+    },
+    "dali_frontages.json:dali-patricia-south-corner-return": {
+      "level": "estimated",
+      "why": "White corner patio return wall on the south side of Calle Patricia (IMG_2293, IMG_2700); ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
+    },
+    "dali_frontages.json:dali-patricia-garden-wall-1": {
+      "level": "estimated",
+      "why": "White enclosing patio wall behind planter box 1 (IMG_2293, IMG_2700); ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
+    },
+    "dali_frontages.json:dali-patricia-garden-wall-2": {
+      "level": "estimated",
+      "why": "White enclosing patio wall behind planter box 2 between curved-pediment doors (IMG_2700); ~0.5-1 m aerial precision."
+    },
+    "dali_frontages.json:dali-patricia-garden-wall-3": {
+      "level": "estimated",
+      "why": "White enclosing patio wall behind planter box 3 (IMG_2700, IMG_2699); ~0.5-1 m aerial precision."
+    },
+    "dali_frontages.json:dali-patricia-garden-wall-4": {
+      "level": "estimated",
+      "why": "White enclosing patio wall behind planter box 4 (IMG_2700, IMG_2699); ~0.5-1 m aerial precision."
+    },
+    "dali_frontages.json:dali-patricia-garden-wall-5": {
+      "level": "estimated",
+      "why": "White enclosing patio wall behind planter box 5 north of Calle Jorge (IMG_2699); ~0.5-1 m aerial precision."
+    },
+    "dali_frontages.json:dali-patricia-south-end-return": {
+      "level": "estimated",
+      "why": "South return patio wall closing 6264601UF1366S_part1 onto the Calle Jorge north lawn (IMG_2699, IMG_2696); ~0.5-1 m aerial precision."
+    },
+    "dali_frontages.json:dali-patricia-north-corner-wall": {
+      "level": "estimated",
+      "why": "White corner patio wall closing the north side of Calle Patricia behind the mouth ramp (IMG_2293, IMG_2701); ~0.5-1 m aerial precision."
     }
   },
   "gaps": [
+    {
+      "id": "gap:dali-north-plateau-drop",
+      "name": "Pintor Dalí northern stretch (s = 0-75 m) and 0.58 m plateau drop",
+      "at": [
+        -210.5,
+        42.0
+      ],
+      "photos": [
+        "IMG_2472.jpg",
+        "IMG_3089.jpg"
+      ],
+      "why": "PNOA-LiDAR shows a 0.55-0.58 m drop between the northern block and Cervantes block across s = 50-64 m, but no close-up ground photos exist north of the northern archway to confirm ramp vs steps or northern frontages. Left unbuilt pending photo request dali-north-stretch-walk.",
+      "decision": "needs-photos"
+    },
     {
       "id": "gap:loira-outer-frontage",
       "name": "Calle Loira opposite frontage and western wall extent",

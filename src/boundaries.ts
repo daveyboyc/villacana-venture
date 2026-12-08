@@ -1,4 +1,5 @@
 import streetDressing from "../data/dali_street.json";
+import daliFrontagesData from "../data/dali_frontages.json";
 import {outsideLanePaving} from "./middle-pool-lane-frontages";
 import {evaLaneGroundOffset,outsideEvaLane} from "./eva-lane";
 import {cornerFootpathGroundOffset} from "./eva-west-frontages";
@@ -187,14 +188,34 @@ export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryRefe
     }
   }
   const bays=reference.parking;
+  const planterRings = daliFrontagesData.planters.map((p) => p.ring as Vec2[]);
+  const clipOutsidePlanters = (p: Vec2, q: Vec2): Vec2 => {
+    const segLen = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (segLen < 0.05) return q;
+    const hits = (t: number) => {
+      const pt: Vec2 = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+      return planterRings.some((r) => pointInRing(pt[0], pt[1], r));
+    };
+    if (!hits(1)) return q;
+    let lo = 0, hi = 1;
+    for (let k = 0; k < 14; k++) {
+      const mid = (lo + hi) / 2;
+      if (hits(mid)) hi = mid; else lo = mid;
+    }
+    const safeT = Math.max(0, lo - 0.04 / segLen);
+    return [p[0] + (q[0] - p[0]) * safeT, p[1] + (q[1] - p[1]) * safeT];
+  };
   for(let i=0;i<bays.bayLine.length-1;i++) {
     const a=bays.bayLine[i],b=bays.bayLine[i+1];const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
     for(let at=0;at<length;at+=bays.spacing) {
       if(!(bays.bayRings??[bays.ring]).some(ring=>pointInRing(a[0]+dx/length*at+dz/length*bays.depth/2,a[1]+dz/length*at-dx/length*bays.depth/2,ring))) continue;
       const start:Vec2=[a[0]+dx/length*at,a[1]+dz/length*at];
       const end:Vec2=[start[0]+dz/length*bays.depth,start[1]-dx/length*bays.depth];
-      for(const [p,q] of daliBayStripeParts(start,end)) {
-      const mesh=new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(q[0]-p[0],q[1]-p[1]),0.025,0.08),white);
+      for(const [p, rawQ] of daliBayStripeParts(start,end)) {
+      const q = clipOutsidePlanters(p, rawQ);
+      const stripeLen = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (stripeLen < 0.2) continue;
+      const mesh=new THREE.Mesh(new THREE.BoxGeometry(stripeLen,0.025,0.08),white);
       mesh.position.set((p[0]+q[0])/2,0.29,(p[1]+q[1])/2);
       mesh.rotation.y=-Math.atan2(q[1]-p[1],q[0]-p[0]);
 
@@ -202,7 +223,16 @@ export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryRefe
         const a = r.points[j];
         return closestOnSegment(mesh.position.x, mesh.position.z, a[0], a[1], b[0], b[1]).d < r.width / 2 + 0.25;
       }));
-      if (!crossesWalk) scene.add(mesh);
+      if (!crossesWalk) {
+        scene.add(mesh);
+        // Photographed T-cap at the road-side (aisle) end of each bay divider (IMG_2278, IMG_2279, IMG_2552, IMG_2699, IMG_2700).
+        if (Math.hypot(p[0] - start[0], p[1] - start[1]) < 0.25) {
+          const cap = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.025, 0.08), white);
+          cap.position.set(p[0], 0.29, p[1]);
+          cap.rotation.y = -Math.atan2(dz, dx);
+          scene.add(cap);
+        }
+      }
       }
     }
   }
