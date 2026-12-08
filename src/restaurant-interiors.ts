@@ -810,13 +810,14 @@ function anchorsOf(v: Venue): Anchor[] {
   list.push(anchor(v, `${v.id}.glazing`, "glazing", glassAt, yawWidthAlong(sub(longest.b, longest.a)), [glassLen, 2.2, 0.08], localOf(v.frame, glassAt), "One window run along the curved pool front, shared from Enrique's to 90 Miles. No step between the two rooms."));
   list.push(anchor(v, `${v.id}.entrance`, "entrance", lerp(v.doorEdge[0], v.doorEdge[1], 0.5), openingYaw, [DOOR, 2.2, WALL], localOf(v.frame, lerp(v.doorEdge[0], v.doorEdge[1], 0.5)), v.nearDoor ? "Terrace door on the pool front. A second entrance is on the back wall, toward the car park." : "Glass onto the pool terrace. The garden door is the separate arched entrance into the hall. Width follows the door edge."));
   if (v.hall) {
-    const doorAt = lerp(v.hall.door[0], v.hall.door[1], 0.5);
-    const archAt = lerp(v.hall.arch[0], v.hall.arch[1], 0.5);
-    const hallC = v.hall.floor.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / v.hall.floor.length) as Vec2;
-    list.push(anchor(v, "90miles.garden-door", "garden-door", doorAt, yawWidthAlong(sub(v.hall.door[1], v.hall.door[0])), [DOOR, 2.2, WALL], localOf(v.frame, doorAt), "Arched garden entrance into the hall, on shell edge 19 under the parapet sign. The hallway sphere shows one glass door. The 1.4 m width and this station are inferred."));
-    list.push(anchor(v, "90miles.hall", "hallway", hallC, yawWidthAlong(sub(v.hall.arch[1], v.hall.arch[0])), [spec.hallway.width, CEILING, dist(doorAt, archAt)], localOf(v.frame, hallC), "Slate-floored hall between the garden door and the dining room. Length and width are inferred from the leftover floor, not measured."));
-    list.push(anchor(v, "90miles.dining-arch", "arch", archAt, yawWidthAlong(sub(v.hall.arch[1], v.hall.arch[0])), [spec.hallway.arch, 2.2, WALL], localOf(v.frame, archAt), "Open arch from the hall into the dining room. The sphere shows the opening. The 1.6 m width is inferred."));
-    for (const toilet of v.hall.toilets) {
+    const hall = v.hall;
+    const doorAt = lerp(hall.door[0], hall.door[1], 0.5);
+    const archAt = lerp(hall.arch[0], hall.arch[1], 0.5);
+    const hallC = hall.floor.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((n) => n / hall.floor.length) as Vec2;
+    list.push(anchor(v, "90miles.garden-door", "garden-door", doorAt, yawWidthAlong(sub(hall.door[1], hall.door[0])), [DOOR, 2.2, WALL], localOf(v.frame, doorAt), "Arched garden entrance into the hall, on shell edge 19 under the parapet sign. The hallway sphere shows one glass door. The 1.4 m width and this station are inferred."));
+    list.push(anchor(v, "90miles.hall", "hallway", hallC, yawWidthAlong(sub(hall.arch[1], hall.arch[0])), [spec.hallway.width, CEILING, dist(doorAt, archAt)], localOf(v.frame, hallC), "Slate-floored hall between the garden door and the dining room. Length and width are inferred from the leftover floor, not measured."));
+    list.push(anchor(v, "90miles.dining-arch", "arch", archAt, yawWidthAlong(sub(hall.arch[1], hall.arch[0])), [spec.hallway.arch, 2.2, WALL], localOf(v.frame, archAt), "Open arch from the hall into the dining room. The sphere shows the opening. The 1.6 m width is inferred."));
+    for (const toilet of hall.toilets) {
       list.push(anchor(v, toilet.id, "toilet", toilet.at, toilet.yaw, toilet.size, localOf(v.frame, toilet.at), "One of the two saloon half-doors on the hall wall. The sphere shows the pair. Which is Ladies and which is Gents is not fixed."));
     }
   }
