@@ -1,5 +1,9 @@
 # Change log — restaurant interiors
 
+## 2026-12-08 — 90 Miles photo sphere
+
+David's Google Maps photo sphere from inside 90 Miles is saved at `docs/specs/villacana-restaurant-spec/references/90-miles-360.jpg` (Imagery © Google; the file also carries a Guru360 watermark). Stated position 36.4544888, −5.050191, view heading about 325°. That pin projects to about (−17.1, 79.2), on the terrace side of the room, about 9 m outside the front wall. It is not a solved camera. The greybox was not moved. The evidence register records what the frame shows and what stays inferred.
+
 ## 2026-12-08 — car-park door, one window line, balcony canopy
 
 David's aerial (Imagery © Google, saved at `docs/reviews/restaurant-interiors/owner-aerial-canopy.png`): Bistro Enrique's on the left, 90 Miles on the right, the pool below. Three corrections. The public rooms are unchanged: 90 Miles 13.80 × 9.20 m, Enrique's 14.45 × 6.80 m, leftover still grey back-of-house.
