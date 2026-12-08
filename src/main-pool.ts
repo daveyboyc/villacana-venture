@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { centroid, pointInRing } from "./geom";
 import type { SkeletonBuilding, Vec2 } from "./types";
 import { LOWER_POOL_Y, POOL_TERRACE_ID } from "./pool-levels";
-import { restaurantGlazingGaps, restaurantOnFacade } from "./restaurant-interiors";
+import { restaurantBalconyEdge, restaurantGlazingGaps, restaurantOnFacade } from "./restaurant-interiors";
 import layout from "../data/main_pool.json";
 import { boxAwning } from "./main-pool-lawn";
 
@@ -119,7 +119,10 @@ export function addClubhouseFront(scene: THREE.Scene, buildings: SkeletonBuildin
       if (pointInRing(mx + nx * 0.2, mz + nz * 0.2, b.ring)) { nx = -nx; nz = -nz; }
       const toward = Math.hypot(pool.x - mx, pool.z - mz);
       if (((pool.x - mx) * nx + (pool.z - mz) * nz) / toward < 0.3) return;
-      const onFront = restaurantOnFacade([(a[0] + e[0]) / 2, (a[1] + e[1]) / 2]);
+      const onFront = restaurantBalconyEdge([a[0], a[1]], [e[0], e[1]]);
+      const mid: [number, number] = [(a[0] + e[0]) / 2, (a[1] + e[1]) / 2];
+      // The two registry returns sit on the front but head about 70° off the run. They are not a second line.
+      if (!onFront && restaurantOnFacade(mid)) return;
       // Part6 and part7 step off the curved front. Their outer faces are not a second window line.
       if ((b.id.endsWith("_part6") || b.id.endsWith("_part7")) && !onFront) return;
       // A face hidden behind another upper-storey part stays plain, unless it is the one balcony line.

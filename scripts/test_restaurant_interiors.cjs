@@ -28,7 +28,7 @@ const assert = require("assert");
 
     const ids = layout.anchors.map((a) => a.id);
     assert.equal(new Set(ids).size, ids.length, "anchor ids must be unique");
-    for (const id of ["90miles.bar", "90miles.stage", "90miles.piano", "90miles.entrance", "90miles.balcony", "enriques.bar", "enriques.dining", "enriques.entrance", "enriques.carpark", "enriques.terrace"]) {
+    for (const id of ["90miles.bar", "90miles.stage", "90miles.piano", "90miles.entrance", "90miles.balcony", "enriques.bar", "enriques.dining", "enriques.entrance", "enriques.terrace"]) {
       assert.ok(ids.includes(id), `missing anchor ${id}`);
     }
     for (let i = 1; i <= 5; i++) assert.ok(ids.includes(`90miles.table.${i}`), `missing 90miles.table.${i}`);
@@ -87,17 +87,22 @@ const assert = require("assert");
     assert.ok(layout.windows.length >= 4, "the balcony window line is one run, not two short bars");
     assert.ok(Math.max(...offsets) < 0.55, `a window leaves the curved front by ${Math.max(...offsets).toFixed(2)} m`);
     assert.ok(Math.max(...offsets) - Math.min(...offsets) < 0.3, "the window line steps between the two restaurants");
+    const headings = layout.windows.map((w) => Math.atan2(w.b[0] - w.a[0], -(w.b[1] - w.a[1])));
+    const ordered = layout.windows.map((w, i) => ({ i, along: alongChain(layout.facade, [(w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2]) })).sort((p, q) => p.along - q.along);
+    for (let i = 1; i < ordered.length; i++) {
+      let jump = Math.abs(headings[ordered[i].i] - headings[ordered[i - 1].i]) % (Math.PI * 2);
+      if (jump > Math.PI) jump = Math.PI * 2 - jump;
+      assert.ok(jump < 40 * Math.PI / 180, `the window line kinks by ${(jump * 180 / Math.PI).toFixed(0)}°`);
+    }
     assert.ok(layout.venues.every((v) => layout.windows.some((w) => w.venue === v.id)), "each restaurant needs the shared window line");
-    const canopyArea = Math.abs(ringArea(layout.canopy));
+    const canopyArea = layout.canopy.reduce((sum, ring) => sum + Math.abs(ringArea(ring)), 0);
     assert.ok(canopyArea > 70 && canopyArea < 220, `canopy area ${canopyArea.toFixed(0)} m² is not a band over the walkway`);
     assert.equal(layout.canopyDepth, 2.8);
+    const canopyOff = Math.max(...layout.canopy.flat().map((p) => alongOpen(layout.facade, p)));
+    assert.ok(canopyOff < 3.3, `the canopy spikes ${canopyOff.toFixed(2)} m off the front`);
     const enriqueRoom = layout.venues.find((v) => v.id === "enriques");
-    assert.ok(enriqueRoom.nearDoor, "Enrique's needs a car-park door");
-    const parkMid = centroid(enriqueRoom.nearDoor);
-    assert.ok(alongOpen(layout.facade, parkMid) > 2.5, "the car-park door is on the pool front");
-    const park = layout.anchors.find((a) => a.id === "enriques.carpark");
-    assert.equal(park.kind, "entrance");
-    assert.ok(Math.abs(park.size.x - 1.4) < 0.05 && Math.abs(park.size.y - 2.2) < 0.05, "car-park door is not the 1.4 × 2.2 entrance");
+    assert.equal(enriqueRoom.nearDoor, null, "Enrique's marked floor has no face onto the car park");
+    assert.equal(layout.anchors.find((a) => a.id === "enriques.carpark"), undefined);
     const milesVenue = layout.venues.find((v) => v.id === "90miles");
     assert.ok(milesVenue.hall, "90 Miles needs the entrance hall");
     const hallDoor = centroid(milesVenue.hall.door);
@@ -327,6 +332,19 @@ function distToSeg(a, b, p) {
   let t = ((p[0] - a[0]) * vx + (p[1] - a[1]) * vz) / (vx * vx + vz * vz || 1);
   t = Math.max(0, Math.min(1, t));
   return Math.hypot(p[0] - (a[0] + vx * t), p[1] - (a[1] + vz * t));
+}
+function alongChain(chain, p) {
+  let walked = 0;
+  let best = { along: 0, d: Infinity };
+  for (let i = 0; i < chain.length - 1; i++) {
+    const a = chain[i], b = chain[i + 1];
+    const vx = b[0] - a[0], vz = b[1] - a[1], l2 = vx * vx + vz * vz || 1;
+    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vz) / l2));
+    const d = Math.hypot(p[0] - (a[0] + vx * t), p[1] - (a[1] + vz * t));
+    if (d < best.d) best = { along: walked + Math.hypot(vx, vz) * t, d };
+    walked += Math.hypot(vx, vz);
+  }
+  return best.along;
 }
 function alongOpen(chain, p) {
   let best = Infinity;

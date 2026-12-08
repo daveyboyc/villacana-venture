@@ -234,6 +234,28 @@ class PlacementPolicy(unittest.TestCase):
         self.assertEqual(change_errors(before,after,['scripts/build_references.py']),[])
         after['nodes'][0]['placement']['status']='verified';self.assertEqual(change_errors(before,after,['data/sample.json']),[])
 
+    def test_ci_rebaselines_renderer_hash_when_geometry_is_unchanged(self):
+        geom = {'ring': [[0, 0], [4, 0], [4, 3]]}
+        before = {'modelState': {
+            'building:a': {'modelDigest': 'old', 'contextDigest': 'old', 'geometry': geom, 'inputs': {'src/slice.ts': 'h1'}},
+            'main_pool.json:clubhouse-front': {'modelDigest': 'old', 'contextDigest': 'old', 'geometry': geom,
+                                               'inputs': {'data/main_pool.json': 'd', 'src/slice.ts': 'h1', 'src/main-pool.ts': 'm1'}},
+        }, 'nodes': []}
+        after = {'modelState': {
+            'building:a': {'modelDigest': 'new', 'contextDigest': 'new', 'geometry': geom, 'inputs': {'src/slice.ts': 'h2'}},
+            'main_pool.json:clubhouse-front': {'modelDigest': 'new2', 'contextDigest': 'new', 'geometry': geom,
+                                               'inputs': {'data/main_pool.json': 'd', 'src/slice.ts': 'h2', 'src/main-pool.ts': 'm2'}},
+        }, 'nodes': []}
+        self.assertEqual(change_errors(before, after, ['src/slice.ts', 'src/main-pool.ts']), [])
+        moved = copy.deepcopy(after)
+        moved['modelState']['building:a']['geometry'] = {'ring': [[0, 0], [9, 0], [4, 3]]}
+        moved['nodes'] = [{'id': 'model:building:a', 'kind': 'model-feature', 'featureId': 'building:a', 'placement': {'status': 'unreviewed'}}]
+        self.assertTrue(any('building:a' in e for e in change_errors(before, moved, ['src/slice.ts'])))
+        data = copy.deepcopy(after)
+        data['modelState']['main_pool.json:clubhouse-front']['inputs']['data/main_pool.json'] = 'changed'
+        data['nodes'] = [{'id': 'model:main_pool.json:clubhouse-front', 'kind': 'model-feature', 'featureId': 'main_pool.json:clubhouse-front', 'placement': {'status': 'unreviewed'}}]
+        self.assertTrue(any('clubhouse-front' in e for e in change_errors(before, data, ['data/main_pool.json'])))
+
     def test_ci_shared_helper_needs_declared_current_review(self):
         before={'modelState':{'f':{'modelDigest':'same','contextDigest':'old'}}}
         after={'modelState':{'f':{'modelDigest':'same','contextDigest':'new'}},'nodes':[{'id':'model:f','kind':'model-feature','featureId':'f','placement':{'status':'verified','contextDigest':'new'}}]}

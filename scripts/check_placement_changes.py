@@ -9,6 +9,22 @@ from placement_verification import UI_MODULES, WORKFLOW_DATA
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def renderer_hash_only(old, new):
+    """A shared renderer file changed and the feature's own outline did not.
+
+    modelDigest includes src/slice.ts for every building, so a camera or label
+    edit looks like 200 footprints moved. PLACEMENT_VERIFICATION.md treats that
+    as renderer context: the outline is unchanged, and the file hash already
+    lives in contextDigest. A change to the feature's own data file, or to its
+    ring or points, is still a geometry change.
+    """
+    if 'geometry' not in old or 'geometry' not in new or old['geometry'] != new['geometry']:
+        return False
+    old_in, new_in = old.get('inputs') or {}, new.get('inputs') or {}
+    changed = [k for k in set(old_in) | set(new_in) if old_in.get(k) != new_in.get(k)]
+    return bool(changed) and all(k.startswith('src/') for k in changed)
+
+
 def geometry_path(path):
     p=Path(path)
     return (path.startswith('src/') and p.suffix=='.ts' and p.name not in UI_MODULES or
@@ -57,12 +73,14 @@ def change_errors(before, after, changed):
     old,new=before['modelState'],after['modelState']
     removed=set(old)-set(new)
     errors += [f'{id}: removal requires a reviewed retirement record; keep a graph tombstone until that evidence is recorded' for id in sorted(removed)]
-    affected={id for id,state in new.items() if id not in old or state['modelDigest']!=old[id]['modelDigest']}
+    raw={id for id,state in new.items() if id not in old or state['modelDigest']!=old[id]['modelDigest']}
+    # Re-baseline features whose digest moved only because a shared renderer hash changed.
+    affected={id for id in raw if id not in old or not renderer_hash_only(old[id], new[id])}
     nodes={n['featureId']:n for n in after['nodes'] if n.get('kind')=='model-feature'}
     # A shared entry/helper edit can affect placement even if feature data stayed identical.
-    if not affected and not removed and not any(p.startswith('src/') for p in geometry) and not any(state['contextDigest']!=old.get(id,{}).get('contextDigest') for id,state in new.items()):
+    if not raw and not removed and not any(p.startswith('src/') for p in geometry) and not any(state['contextDigest']!=old.get(id,{}).get('contextDigest') for id,state in new.items()):
         return errors  # Names, citations and trust notes alone do not move a feature.
-    if not affected:
+    if not raw:
         tasks=[n for n in after['nodes'] if n.get('kind')=='build-task' and n.get('placement',{}).get('features')]
         affected={id for t in tasks for id in t['placement']['features'] if id in nodes and nodes[id]['placement']['contextDigest']!=old.get(id,{}).get('contextDigest')}
         if not affected:

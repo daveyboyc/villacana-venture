@@ -512,19 +512,19 @@
       "kind": "glazing",
       "confidence": "inferred",
       "notes": "One window run along the curved pool front, shared from Enrique's to 90 Miles. No step between the two rooms.",
-      "yaw": -0.4941060864275616,
+      "yaw": -0.49410608642756293,
       "world": {
-        "x": -22.408,
+        "x": -21.588,
         "y": 0,
-        "z": 70.514
+        "z": 70.469
       },
       "local": {
-        "x": -4.848,
+        "x": -4.126,
         "y": 0,
-        "z": 0.615
+        "z": 0.225
       },
       "size": {
-        "x": 18.354,
+        "x": 18.727,
         "y": 2.2,
         "z": 0.08
       }
@@ -880,19 +880,19 @@
       "kind": "glazing",
       "confidence": "inferred",
       "notes": "One window run along the curved pool front, shared from Enrique's to 90 Miles. No step between the two rooms.",
-      "yaw": -1.1704574138044717,
+      "yaw": -1.170457413804471,
       "world": {
-        "x": -38.316,
+        "x": -37.993,
         "y": 0,
-        "z": 84.244
+        "z": 84.378
       },
       "local": {
-        "x": -4.491,
+        "x": -4.374,
         "y": 0,
-        "z": -1.026
+        "z": -1.356
       },
       "size": {
-        "x": 20.824,
+        "x": 19.657,
         "y": 2.2,
         "z": 0.08
       }
@@ -902,7 +902,7 @@
       "venue": "enriques",
       "kind": "entrance",
       "confidence": "inferred",
-      "notes": "Terrace door on the pool front. A second entrance is on the back wall, toward the car park.",
+      "notes": "Glass onto the pool terrace. The garden door is the separate arched entrance into the hall. Width follows the door edge.",
       "yaw": -1.010856529680513,
       "world": {
         "x": -35.829,
@@ -913,29 +913,6 @@
         "x": 0.932,
         "y": 0,
         "z": 0.52
-      },
-      "size": {
-        "x": 1.4,
-        "y": 2.2,
-        "z": 0.35
-      }
-    },
-    {
-      "id": "enriques.carpark",
-      "venue": "enriques",
-      "kind": "entrance",
-      "confidence": "inferred",
-      "notes": "Car-park entrance on the building's back wall. Inferred from the owner's aerial and the plan. Width is the standard 1.4 m door.",
-      "yaw": 1.0424405844237754,
-      "world": {
-        "x": -43.648,
-        "y": 0,
-        "z": 85.054
-      },
-      "local": {
-        "x": -8.666,
-        "y": 0,
-        "z": 2.388
       },
       "size": {
         "x": 1.4,
@@ -1712,7 +1689,8 @@
     "Placement reuses registry 6364501UF1366S. The concept-board map inset was not used.",
     "Interior partitions, door positions, bar lengths and the dining room's side are inferred. They stay in data/restaurant_interiors.json and this module so they can move without rebuilding props.",
     "The terrace walking surface is the existing part4 roof. No second floor is laid on it.",
-    "The balcony windows are one run along the curved pool front. The grey band outside that line is a canopy over the walkway, not a floor. The open terrace beyond it stays the part4 roof.",
+    "The balcony windows follow the pool front in one run. The two registry returns that head about 70° off that run are not glazed, and the canopy skips them too. The grey band is one covering, 2.8 m deep, on the same edges as the glass. It is not a floor. The walkway under it is open. The terrace beyond it stays the part4 roof.",
+    "Enrique's has no car-park door. The car park is on Calle Pintor Picasso, beside 90 Miles. The only clear exterior edge on Enrique's back faces west, toward the next roof.",
     "Inside a carved room the walk height uses the host floor datum, so the player stands on the flat floor. The survey slope under the shell is not a second surface. The stage adds its own 0.2 m.",
     "Room floors replace the street ground sheet inside the carved rooms (one surface, the sheet is cut to the same ring).",
     "Public room is the 12 × 8 m plan scaled by 1.15 to 13.80 × 9.20 m. The marked extent is 23.43 × 14.00 m. Leftover floor is back-of-house, not extra seating.",
@@ -1722,6 +1700,6 @@
     "Public room is the 17 × 8 m plan (12 m bar room and 5 m dining room) scaled by 0.85 to 14.45 × 6.80 m. The marked extent is 22.57 × 16.77 m. Leftover floor is back-of-house.",
     "The long bar and back bar are on the back wall of the bar room. Dining is the adjoining room on the right when facing the bar. The terrace entrance is on the near side. The balcony windows are the one run along the curved front.",
     "The shared wall is 0.5 of the way along the pool front, and the rooms stop 12 m inland. 90 Miles stays at the edge-19 end. Exact metres are still inferred from the registry ring.",
-    "Car-park entrance on the back wall, the exterior face away from the pool. The terrace door stays on the near side."
+    "No car-park entrance. The marked floor's only clear exterior back edge faces west, into the next roof, and the car park is on the Picasso side, at 90 Miles. The terrace door stays on the pool front."
   ]
 }

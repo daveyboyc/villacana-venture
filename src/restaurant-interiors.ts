@@ -75,7 +75,7 @@ type Layout = {
   floors: { id: string; ring: Vec2[] }[];
   facade: Vec2[];
   windows: { venue: "90miles" | "enriques"; a: Vec2; b: Vec2 }[];
-  canopy: Vec2[];
+  canopy: Vec2[][];
   canopyDepth: number;
   notes: string[];
 };
@@ -305,8 +305,8 @@ function buildFrontage(host: Host, wing: Host | null): [Venue, Venue] {
   const milesRing = insetShellEdges(largestRing(clipping.intersection(band, [[half(-1)]]) as Vec2[][][]), host, WALL);
   const enriqueRing = insetShellEdges(largestRing(clipping.intersection(band, [[half(1)]]) as Vec2[][][]), host, WALL);
   return [
-    furnish("90miles", milesRing, chain, host),
-    furnish("enriques", enriqueRing, chain, host, wing),
+    furnish("90miles", milesRing, chain),
+    furnish("enriques", enriqueRing, chain, wing),
   ];
 }
 
@@ -322,6 +322,31 @@ function alongFacade(chain: Vec2[], p: Vec2): number {
   let best = Infinity;
   for (let i = 0; i < chain.length - 1; i++) best = Math.min(best, closestEdge([chain[i], chain[i + 1]], p).d);
   return best;
+}
+
+const KINK = 40 * Math.PI / 180;
+
+function headingOf(a: Vec2, b: Vec2): number {
+  return Math.atan2(b[0] - a[0], -(b[1] - a[1]));
+}
+
+function turnAbs(a: number, b: number): number {
+  let d = Math.abs(a - b) % (Math.PI * 2);
+  if (d > Math.PI) d = Math.PI * 2 - d;
+  return d;
+}
+
+/** Wall edges of the front that continue the run. The short returns, which head about 70° off it, are not part of the line. */
+function balconyEdges(chain: Vec2[]): [Vec2, Vec2][] {
+  const edges = [] as { a: Vec2; b: Vec2; h: number }[];
+  for (let i = 0; i < chain.length - 1; i++) edges.push({ a: chain[i], b: chain[i + 1], h: headingOf(chain[i], chain[i + 1]) });
+  return edges.filter((edge, i) => {
+    const prev = edges[i - 1], next = edges[i + 1];
+    const offPrev = !!prev && turnAbs(prev.h, edge.h) > KINK;
+    const offNext = !!next && turnAbs(edge.h, next.h) > KINK;
+    if (prev && next) return !(offPrev && offNext);
+    return !(offPrev || offNext);
+  }).map((edge) => [edge.a, edge.b]);
 }
 
 /** Drop a doorway out of a wall span so the window run stays one line with a gap at each door. */
@@ -350,65 +375,56 @@ function subtractDoor(a: Vec2, b: Vec2, doors: Vec2[][]): [Vec2, Vec2][] {
 function windowSpans(venues: Venue[], facade: Vec2[]): Layout["windows"] {
   const doors = venues.flatMap((v) => [v.doorEdge, ...(v.hall ? [v.hall.door] : [])]);
   const out: Layout["windows"] = [];
-  for (const venue of venues) {
-    for (let i = 0; i < venue.room.length; i++) {
-      const a = venue.room[i], b = venue.room[(i + 1) % venue.room.length];
-      if (dist(a, b) < 0.9) continue;
-      if (alongFacade(facade, lerp(a, b, 0.5)) > 0.7) continue;
-      for (const span of subtractDoor(a, b, doors)) out.push({ venue: venue.id, a: span[0], b: span[1] });
+  const nearest = (p: Vec2): Venue => venues.reduce((best, venue) => {
+    const d = pointInRing(p[0], p[1], venue.room) ? 0 : closestEdge(venue.room, p).d;
+    return d < best.d ? { venue, d } : best;
+  }, { venue: venues[0], d: Infinity }).venue;
+  for (const [a, b] of balconyEdges(facade)) {
+    const steps = Math.max(2, Math.ceil(dist(a, b) / 0.5));
+    let run: { venue: Venue; t0: number } | null = null;
+    const cuts: [Venue, number, number][] = [];
+    for (let k = 0; k <= steps; k++) {
+      const t = k / steps;
+      const venue = nearest(lerp(a, b, t));
+      if (!run) run = { venue, t0: 0 };
+      else if (venue.id !== run.venue.id) {
+        cuts.push([run.venue, run.t0, t]);
+        run = { venue, t0: t };
+      }
+    }
+    if (run) cuts.push([run.venue, run.t0, 1]);
+    for (const [venue, t0, t1] of cuts) {
+      for (const span of subtractDoor(lerp(a, b, t0), lerp(a, b, t1), doors)) out.push({ venue: venue.id, a: span[0], b: span[1] });
     }
   }
   if (!venues.every((v) => out.some((w) => w.venue === v.id))) throw new Error("balcony window line does not reach both restaurants");
   return out;
 }
 
-/** One band outside the curved front. Quads overlap at the kinks and the union stays a single covering. */
-function canopyBand(host: Host): Vec2[] {
-  const depth = spec.canopy.depth;
-  let acc: Vec2[][][] | null = null;
-  for (const i of spec.extent.frontEdges) {
-    const a = host.ring[i], b = host.ring[(i + 1) % host.ring.length];
-    const n = outwardOf(host.ring, a, b);
-    const along = unit(sub(b, a));
-    const a0 = add(a, along, -0.2);
-    const b0 = add(b, along, 0.2);
-    const quad = [add(a0, n, 0.06), add(b0, n, 0.06), add(b0, n, depth), add(a0, n, depth)];
-    acc = acc ? clipping.union(acc, [[quad]]) as Vec2[][][] : [[quad]];
-  }
-  if (!acc) throw new Error("balcony canopy has no front");
-  return largestRing(acc);
+/** Outward from the shell, even when the edge is a chord across a dropped notch. */
+function awayFrom(host: Host, a: Vec2, b: Vec2): Vec2 {
+  const e = unit(sub(b, a));
+  let n: Vec2 = [-e[1], e[0]];
+  const mid = lerp(a, b, 0.5);
+  const c = host.ring.reduce((s, p) => [s[0] + p[0], s[1] + p[1]] as Vec2, [0, 0] as Vec2).map((v) => v / host.ring.length) as Vec2;
+  if (dot(n, sub(mid, c)) < 0) n = mul(n, -1);
+  return n;
 }
 
-/**
- * Enrique's door on the back wall, the exterior face away from the pool.
- * The terrace door stays where it is. 90 Miles already has its street-side entrance.
- */
-function carParkDoor(room: Vec2[], host: Host, chain: Vec2[], frame: Frame, box: { z0: number; d: number }): [Vec2, Vec2] | null {
-  let best: { i: number; t: number; score: number } | null = null;
-  for (let i = 0; i < room.length; i++) {
-    const a = room[i], b = room[(i + 1) % room.length];
-    const edgeLen = dist(a, b);
-    if (edgeLen < DOOR + 2) continue;
-    const frac = (DOOR / edgeLen) / 2;
-    for (let t = frac + 0.04; t <= 1 - frac - 0.04; t += 0.06) {
-      const mid = lerp(a, b, t);
-      const shell = closestEdge(host.ring, mid);
-      if (shell.d < 0.2 || shell.d > 0.55) continue;
-      if (alongFacade(chain, mid) < 2.5) continue;
-      const n = outwardOf(room, a, b);
-      const probe = add(mid, n, 0.9);
-      if (pointInRing(probe[0], probe[1], host.ring)) continue;
-      if (!edgeOpensClear(room, a, b, t)) continue;
-      const local = localOf(frame, mid);
-      const beside = local[1] > box.z0 - 0.4 && local[1] < box.z0 + box.d + 0.4 ? 6 : 0;
-      const score = edgeLen + beside - Math.abs(t - 0.7);
-      if (!best || score > best.score) best = { i, t, score };
-    }
+/** One covering outside each balcony edge. A short overlap joins a gentle corner and is too short to spike at a return. */
+function canopyBand(host: Host): Vec2[][] {
+  let acc: Vec2[][][] | null = null;
+  for (const [a, b] of balconyEdges(facadeOf(host))) {
+    const n = awayFrom(host, a, b);
+    const along = unit(sub(b, a));
+    const a0 = add(a, along, -0.05);
+    const b0 = add(b, along, 0.05);
+    const quad = [add(a0, n, 0.06), add(b0, n, 0.06), add(b0, n, spec.canopy.depth), add(a0, n, spec.canopy.depth)];
+    acc = acc ? clipping.union(acc, [[quad]]) as Vec2[][][] : [[quad]];
   }
-  if (!best) return null;
-  const a = room[best.i], b = room[(best.i + 1) % room.length];
-  const frac = (DOOR / dist(a, b)) / 2;
-  return doorOn(room, best.i, best.t - frac, best.t + frac);
+  const rings = (acc ?? []).map((poly) => dedupe(poly[0] as Vec2[])).filter((ring) => ring.length >= 4);
+  if (!rings.length) throw new Error("balcony canopy has no front");
+  return rings;
 }
 
 function frameOf(room: Vec2[], chain: Vec2[]): Frame {
@@ -528,7 +544,7 @@ function orientPublic(room: Vec2[], chain: Vec2[], canonW: number, canonD: numbe
   return refined && refined.s >= best.s - 0.001 ? { frame: best.frame, ...refined } : best;
 }
 
-function furnish(id: "90miles" | "enriques", room: Vec2[], chain: Vec2[], host: Host, wing: Host | null = null): Venue {
+function furnish(id: "90miles" | "enriques", room: Vec2[], chain: Vec2[], wing: Host | null = null): Venue {
   const miles = id === "90miles";
   const v = miles ? spec.venues["90miles"] : spec.venues.enriques;
   const plan = v.plan;
@@ -587,8 +603,9 @@ function furnish(id: "90miles" | "enriques", room: Vec2[], chain: Vec2[], host: 
   if (doorI < 0) throw new Error(`${id} terrace door is blocked by another part of the shell`);
   const doorEdge = doorOn(room, doorI, doorT - doorFrac, doorT + doorFrac);
   const publicFloor = entranceThreshold(frame, room, publicRing, doorEdge, x0, z0, width);
-  const nearDoor = miles ? null : carParkDoor(room, host, chain, frame, { z0, d: depth });
-  if (!miles && !nearDoor) throw new Error("Enrique's car-park door has no clear opening on the back wall");
+  // The aerial puts the car park on Calle Pintor Picasso, beside 90 Miles. Enrique's half of this shell
+  // has no exterior face onto that side: the only clear back edge opens west, toward the next roof.
+  const nearDoor: [Vec2, Vec2] | null = null;
   const notes = [
     miles
       ? `Public room is the 12 × 8 m plan scaled by ${s.toFixed(2)} to ${width.toFixed(2)} × ${depth.toFixed(2)} m. The marked extent is ${extentWidth.toFixed(2)} × ${extentDepth.toFixed(2)} m. Leftover floor is back-of-house, not extra seating.`
@@ -598,7 +615,7 @@ function furnish(id: "90miles" | "enriques", room: Vec2[], chain: Vec2[], host: 
       : "The long bar and back bar are on the back wall of the bar room. Dining is the adjoining room on the right when facing the bar. The terrace entrance is on the near side. The balcony windows are the one run along the curved front.",
     `The shared wall is ${spec.extent.splitAlong} of the way along the pool front, and the rooms stop ${spec.extent.depthCap} m inland. 90 Miles stays at the edge-19 end. Exact metres are still inferred from the registry ring.`,
   ];
-  if (nearDoor) notes.push("Car-park entrance on the back wall, the exterior face away from the pool. The terrace door stays on the near side.");
+  if (!miles) notes.push("No car-park entrance. The marked floor's only clear exterior back edge faces west, into the next roof, and the car park is on the Picasso side, at 90 Miles. The terrace door stays on the pool front.");
   let stage: Venue["stage"] = null;
   if (miles) {
     const stageW = spec.venues["90miles"].plan.stageWidth * s;
@@ -749,24 +766,6 @@ function bandOutside(room: Vec2[], door: Vec2[], depth: number): Vec2[] {
   return [p(0.35, -half), p(0.35, half), p(depth, half), p(depth, -half)];
 }
 
-function fallRails(venue: Venue): Vec2[][] {
-  const door = lerp(venue.doorEdge[0], venue.doorEdge[1], 0.5);
-  const rings: Vec2[][] = [];
-  const ring = poolTerraceRing;
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i], b = ring[(i + 1) % ring.length];
-    const edge = sub(b, a), L = len(edge);
-    if (L < 1.2) continue;
-    const mid = lerp(a, b, 0.5);
-    if (dist(mid, door) > 16) continue;
-    let n = unit([-edge[1], edge[0]]);
-    if (pointInRing(mid[0] + n[0] * 0.4, mid[1] + n[1] * 0.4, ring)) n = mul(n, -1);
-    if (dot(n, unit(sub(mid, door))) < 0.35) continue;
-    const t = unit(edge);
-    rings.push([add(a, t, 0.15), add(b, t, -0.15), add(add(b, t, -0.15), n, 0.12), add(add(a, t, 0.15), n, 0.12)]);
-  }
-  return rings;
-}
 
 function partitionRings(venue: Venue): Vec2[][] {
   if (venue.id !== "enriques") return [];
@@ -964,14 +963,16 @@ function compute(): Layout {
     hostBase: base,
     mass: { id: mass.id, parts: cutSolid(mass.ring, mass.holes ?? [], cuts) },
     wing: wing && wingParts ? { id: wing.id, parts: wingParts } : null,
-    venues, anchors: venues.flatMap(anchorsOf), rails: venues.flatMap(fallRails), openings,
+    // No extra walls on the terrace. The edges facing the doors are the covered walkway, and boxes there stood in it as disconnected walls. The pool drop already has its own edge.
+    venues, anchors: venues.flatMap(anchorsOf), rails: [], openings,
     floors: venues.map((v) => ({ id: v.id, ring: v.floor })),
     facade, windows, canopy, canopyDepth: spec.canopy.depth,
     notes: [
       "Placement reuses registry 6364501UF1366S. The concept-board map inset was not used.",
       "Interior partitions, door positions, bar lengths and the dining room's side are inferred. They stay in data/restaurant_interiors.json and this module so they can move without rebuilding props.",
       "The terrace walking surface is the existing part4 roof. No second floor is laid on it.",
-      "The balcony windows are one run along the curved pool front. The grey band outside that line is a canopy over the walkway, not a floor. The open terrace beyond it stays the part4 roof.",
+      "The balcony windows follow the pool front in one run. The two registry returns that head about 70° off that run are not glazed, and the canopy skips them too. The grey band is one covering, 2.8 m deep, on the same edges as the glass. It is not a floor. The walkway under it is open. The terrace beyond it stays the part4 roof.",
+      "Enrique's has no car-park door. The car park is on Calle Pintor Picasso, beside 90 Miles. The only clear exterior edge on Enrique's back faces west, toward the next roof.",
       "Inside a carved room the walk height uses the host floor datum, so the player stands on the flat floor. The survey slope under the shell is not a second surface. The stage adds its own 0.2 m.",
       "Room floors replace the street ground sheet inside the carved rooms (one surface, the sheet is cut to the same ring).",
       ...miles.notes, ...enrique.notes,
@@ -1059,9 +1060,22 @@ function ngon(c: Vec2, r: number, n: number): Vec2[] {
   });
 }
 
-/** True when a point sits on the curved pool front, the one balcony window line. */
+/** True when a point sits on the curved pool front, including the two return jogs. */
 export function restaurantOnFacade(p: Vec2): boolean {
   return alongFacade(restaurantLayout().facade, p) < 0.5;
+}
+
+/** True when an exterior edge is part of the one balcony line, not a return jog off it. */
+export function restaurantBalconyEdge(a: Vec2, b: Vec2): boolean {
+  const mid = lerp(a, b, 0.5);
+  const heading = headingOf(a, b);
+  for (const [p, q] of balconyEdges(restaurantLayout().facade)) {
+    const dx = q[0] - p[0], dz = q[1] - p[1], l2 = dx * dx + dz * dz || 1;
+    const t = Math.max(0, Math.min(1, ((mid[0] - p[0]) * dx + (mid[1] - p[1]) * dz) / l2));
+    const d = Math.hypot(mid[0] - (p[0] + dx * t), mid[1] - (p[1] + dz * t));
+    if (d < 0.55 && turnAbs(heading, headingOf(p, q)) < 25 * Math.PI / 180) return true;
+  }
+  return false;
 }
 
 /** Metres along an exterior face where glazing should stop for a door. */
@@ -1157,7 +1171,7 @@ export function restaurantFloorplanSvg(): string {
 <title>Restaurant greybox, top down. World +x east, +z south. Inferred.</title>
 <rect width="100%" height="100%" fill="#f6f3ec"/>
 <path d="${path(poolTerraceRing)}" fill="#e4d3b8" stroke="#8a7048" stroke-width="1"/>
-${layout.canopy.length >= 4 ? `<path d="${path(layout.canopy)}" fill="#d5d8da" stroke="#6e757a" stroke-width="1"/>` : ""}
+${layout.canopy.map((ring) => `<path d="${path(ring)}" fill="#d5d8da" stroke="#6e757a" stroke-width="1"/>`).join("\n")}
 ${layout.venues.map((v) => `<path d="${path(v.room)}" fill="${v.id === "90miles" ? "#d9cfc6" : "#efe6d6"}" stroke="#3d3832" stroke-width="1.4"/>`).join("\n")}
 ${layout.venues.filter((v) => v.hall).map((v) => `<path d="${path(v.hall!.floor)}" fill="#5c6b78" stroke="#243038" stroke-width="1.2"/>`).join("\n")}
 ${layout.windows.map((w) => `<path d="M${sx(w.a[0]).toFixed(1)},${sy(w.a[1]).toFixed(1)} L${sx(w.b[0]).toFixed(1)},${sy(w.b[1]).toFixed(1)}" fill="none" stroke="#2f6f86" stroke-width="2"/>`).join("\n")}
@@ -1260,8 +1274,8 @@ export function addRestaurantInteriors(scene: THREE.Scene, buildingsPresent: { i
     const mid = lerp(span.a, span.b, 0.5);
     addBox(root, `proxy-${span.venue}.windows`, mid, 1.15, [0.08, 2.1, dist(span.a, span.b)], yawOf(sub(span.b, span.a)), grey("#d5e4ea", 0.15), true);
   }
-  if (layout.canopy.length >= 4) {
-    const shape = new THREE.Shape(layout.canopy.map(([x, z]) => new THREE.Vector2(x, -z)));
+  for (const ring of layout.canopy) {
+    const shape = new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
     const slab = new THREE.ExtrudeGeometry(shape, { depth: spec.canopy.thickness, bevelEnabled: false });
     const canopyMat = grey("#b7bcc0", 0.62);
     canopyMat.side = THREE.DoubleSide;
@@ -1289,7 +1303,7 @@ export function addRestaurantInteriors(scene: THREE.Scene, buildingsPresent: { i
     draw(venue.publicRing, venue.id === "90miles" ? "#3d1818" : "#0e2a4e");
     if (venue.hall) draw(venue.hall.floor, "#243038");
   }
-  if (layout.canopy.length >= 4) draw(layout.canopy, "#6e757a");
+  for (const ring of layout.canopy) draw(ring, "#6e757a");
   for (const span of layout.windows) draw([span.a, span.b], "#2f6f86");
   draw(poolTerraceRing, "#8a7048");
   root.add(lines);

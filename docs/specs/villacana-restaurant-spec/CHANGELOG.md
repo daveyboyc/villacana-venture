@@ -1,5 +1,14 @@
 # Change log — restaurant interiors
 
+## 2026-12-08 — the balcony line, the covering, and Enrique's door
+
+David looked at the live plan and said the layout was clearly wrong. Compared with his aerial and the three 90 Miles spheres:
+
+- The balcony glass followed two registry returns (shell edges 21 and 24) that head about 70° off the rest of the front, so the window line zigzagged. Those returns are no longer glazed. The remaining glass is one run along the curved front, from Enrique's to 90 Miles. The public rooms are still 13.80 × 9.20 m and 14.45 × 6.80 m.
+- The canopy was a union of overlapping slabs, and the corners grew triangular spikes. It is now one covering, 2.8 m deep, on the same edges as the glass, with a short overlap only where two kept edges meet. It still covers the walkway. It is not a floor.
+- Grey boxes along the terrace edges facing the doors stood in that walkway as disconnected walls. They are not drawn. The walkway under the canopy is open, as the aerial shows it.
+- The car-park door drawn at about (−43.6, 85.1) opens west, toward the next roof. The aerial puts the car park on Calle Pintor Picasso, beside 90 Miles. Enrique's half of this shell has no exterior face on that side, so the door is removed. The only street entrance stays the 90 Miles garden door.
+
 ## 2026-12-08 — entrance hall and the three photo spheres
 
 The hallway sphere (36.4544757, −5.0501225, heading 336.9°) is the entrance sequence: glass garden door, slate hall, two saloon toilet doors on one wall, then an arch into the dining room. The greybox follows that order on the leftover floor. The public rooms stay 13.80 × 9.20 m and 14.45 × 6.80 m. The door is on shell edge 19 under the parapet sign. That station, the hall length, and the 1.6 m arch are inferred. The three Google Maps links, with lat, lng and heading, are in `photo-spheres.md`, and the same three pins are on the photo map. Each pin opens its Google Maps link. None of the stated cameras falls inside the shell.
