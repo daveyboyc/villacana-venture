@@ -21,6 +21,12 @@
     "depthCap": 12,
     "note": "The owner marked both venues to fill the restaurant block and meet on one shared wall. splitAlong is the fraction of the pool frontage from the 90 Miles end. depthCap is how far the public rooms run inland from that front. Metres come from the registry ring."
   },
+  "canopy": {
+    "depth": 2.8,
+    "height": 2.85,
+    "thickness": 0.14,
+    "note": "Grey covering over the balcony walkway along the pool front, from Enrique's to 90 Miles. The open terrace beyond it is the existing part4 roof. Not a floor and not an interior."
+  },
   "venues": {
     "90miles": {
       "name": "90 Miles",

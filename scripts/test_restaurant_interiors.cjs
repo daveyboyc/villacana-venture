@@ -28,7 +28,7 @@ const assert = require("assert");
 
     const ids = layout.anchors.map((a) => a.id);
     assert.equal(new Set(ids).size, ids.length, "anchor ids must be unique");
-    for (const id of ["90miles.bar", "90miles.stage", "90miles.piano", "90miles.entrance", "90miles.balcony", "enriques.bar", "enriques.dining", "enriques.entrance", "enriques.terrace"]) {
+    for (const id of ["90miles.bar", "90miles.stage", "90miles.piano", "90miles.entrance", "90miles.balcony", "enriques.bar", "enriques.dining", "enriques.entrance", "enriques.carpark", "enriques.terrace"]) {
       assert.ok(ids.includes(id), `missing anchor ${id}`);
     }
     for (let i = 1; i <= 5; i++) assert.ok(ids.includes(`90miles.table.${i}`), `missing 90miles.table.${i}`);
@@ -53,7 +53,13 @@ const assert = require("assert");
         if (!socket) continue;
         const width = localX(socket.yaw);
         const align = Math.abs(width[0] * edge[0] + width[1] * edge[1]) / el;
-        const onTheRight = venue.id === "90miles" && (kind === "balcony" || kind === "glazing");
+        if (kind === "glazing") {
+          const mid = [socket.world.x, socket.world.z];
+          const onLine = layout.windows.some((w) => w.venue === venue.id && distToSeg(w.a, w.b, mid) < 0.45);
+          assert.ok(onLine, `${socket.id} is not on the balcony window line`);
+          continue;
+        }
+        const onTheRight = venue.id === "90miles" && kind === "balcony";
         if (onTheRight) {
           const inland = venue.frame.z;
           const along = Math.abs(width[0] * inland[0] + width[1] * inland[1]) / (Math.hypot(inland[0], inland[1]) || 1);
@@ -76,6 +82,24 @@ const assert = require("assert");
     const shared = clipping.intersection(rooms[0], rooms[1]);
     const sharedArea = shared.reduce((sum, poly) => sum + Math.abs(ringArea(poly[0])), 0);
     assert.ok(sharedArea < 0.05, `the two rooms overlap by ${sharedArea.toFixed(3)} m²`);
+
+    const offsets = layout.windows.map((w) => alongOpen(layout.facade, [(w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2]));
+    assert.ok(layout.windows.length >= 4, "the balcony window line is one run, not two short bars");
+    assert.ok(Math.max(...offsets) < 0.55, `a window leaves the curved front by ${Math.max(...offsets).toFixed(2)} m`);
+    assert.ok(Math.max(...offsets) - Math.min(...offsets) < 0.3, "the window line steps between the two restaurants");
+    assert.ok(layout.venues.every((v) => layout.windows.some((w) => w.venue === v.id)), "each restaurant needs the shared window line");
+    const canopyArea = Math.abs(ringArea(layout.canopy));
+    assert.ok(canopyArea > 70 && canopyArea < 220, `canopy area ${canopyArea.toFixed(0)} m² is not a band over the walkway`);
+    assert.equal(layout.canopyDepth, 2.8);
+    const enriqueRoom = layout.venues.find((v) => v.id === "enriques");
+    assert.ok(enriqueRoom.nearDoor, "Enrique's needs a car-park door");
+    const parkMid = centroid(enriqueRoom.nearDoor);
+    assert.ok(alongOpen(layout.facade, parkMid) > 2.5, "the car-park door is on the pool front");
+    const park = layout.anchors.find((a) => a.id === "enriques.carpark");
+    assert.equal(park.kind, "entrance");
+    assert.ok(Math.abs(park.size.x - 1.4) < 0.05 && Math.abs(park.size.y - 2.2) < 0.05, "car-park door is not the 1.4 × 2.2 entrance");
+    const milesDoor = layout.venues.find((v) => v.id === "90miles").doorEdge;
+    assert.ok(dist(centroid(milesDoor), centroid(enriqueRoom.doorEdge)) > 8, "the terrace doors moved");
 
     const shellBuildings = JSON.parse(fs.readFileSync("public/map/skeleton.json", "utf8")).buildings.filter((b) => b.id.startsWith("6364501UF1366S_"));
     const host = shellBuildings.find((b) => b.id === layout.mass.id);
@@ -280,6 +304,17 @@ const assert = require("assert");
 
 function dist(a, b) {
   return Math.hypot(a[0] - b[0], a[1] - b[1]);
+}
+function distToSeg(a, b, p) {
+  const vx = b[0] - a[0], vz = b[1] - a[1];
+  let t = ((p[0] - a[0]) * vx + (p[1] - a[1]) * vz) / (vx * vx + vz * vz || 1);
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(p[0] - (a[0] + vx * t), p[1] - (a[1] + vz * t));
+}
+function alongOpen(chain, p) {
+  let best = Infinity;
+  for (let i = 0; i < chain.length - 1; i++) best = Math.min(best, distToSeg(chain[i], chain[i + 1], p));
+  return best;
 }
 function localX(yaw) {
   return [-Math.cos(yaw), -Math.sin(yaw)];

@@ -511,20 +511,20 @@
       "venue": "90miles",
       "kind": "glazing",
       "confidence": "inferred",
-      "notes": "Windows on the right when facing the bar. The entrance stays on the near side.",
-      "yaw": 1.0221316098039426,
+      "notes": "One window run along the curved pool front, shared from Enrique's to 90 Miles. No step between the two rooms.",
+      "yaw": -0.4941060864275616,
       "world": {
-        "x": -18.665,
+        "x": -22.408,
         "y": 0,
-        "z": 62.426
+        "z": 70.514
       },
       "local": {
-        "x": 2.563,
+        "x": -4.848,
         "y": 0,
-        "z": 5.564
+        "z": 0.615
       },
       "size": {
-        "x": 9.2,
+        "x": 19.749,
         "y": 2.2,
         "z": 0.08
       }
@@ -557,7 +557,7 @@
       "venue": "90miles",
       "kind": "balcony",
       "confidence": "inferred",
-      "notes": "Right-hand windows and balcony when facing the bar. Depth scales with the 12 × 8 plan. The pool terrace roof is not moved.",
+      "notes": "Concept-board balcony sill on the right when facing the bar. The window run is the shared curved front, and the canopy is the covering over that walkway.",
       "yaw": 1.0221316098039426,
       "world": {
         "x": -18.842,
@@ -764,7 +764,30 @@
       "venue": "enriques",
       "kind": "glazing",
       "confidence": "inferred",
-      "notes": "Glazed frontage on the near side, onto the raised terrace. Bay rhythm is not taken from the concept board.",
+      "notes": "One window run along the curved pool front, shared from Enrique's to 90 Miles. No step between the two rooms.",
+      "yaw": -1.1704574138044717,
+      "world": {
+        "x": -38.316,
+        "y": 0,
+        "z": 84.244
+      },
+      "local": {
+        "x": -4.491,
+        "y": 0,
+        "z": -1.026
+      },
+      "size": {
+        "x": 20.824,
+        "y": 2.2,
+        "z": 0.08
+      }
+    },
+    {
+      "id": "enriques.entrance",
+      "venue": "enriques",
+      "kind": "entrance",
+      "confidence": "inferred",
+      "notes": "Terrace door on the pool front. A second entrance is on the back wall, toward the car park.",
       "yaw": -1.010856529680513,
       "world": {
         "x": -35.829,
@@ -777,27 +800,27 @@
         "z": 0.52
       },
       "size": {
-        "x": 14.45,
+        "x": 1.4,
         "y": 2.2,
-        "z": 0.08
+        "z": 0.35
       }
     },
     {
-      "id": "enriques.entrance",
+      "id": "enriques.carpark",
       "venue": "enriques",
       "kind": "entrance",
       "confidence": "inferred",
-      "notes": "Connected entrance onto the existing terrace. The street door is not confirmed. Width follows the door edge.",
-      "yaw": -1.010856529680513,
+      "notes": "Car-park entrance on the building's back wall. Inferred from the owner's aerial and the plan. Width is the standard 1.4 m door.",
+      "yaw": 1.0424405844237754,
       "world": {
-        "x": -35.829,
+        "x": -43.648,
         "y": 0,
-        "z": 79.183
+        "z": 85.054
       },
       "local": {
-        "x": 0.932,
+        "x": -8.666,
         "y": 0,
-        "z": 0.52
+        "z": 2.388
       },
       "size": {
         "x": 1.4,
@@ -1574,13 +1597,15 @@
     "Placement reuses registry 6364501UF1366S. The concept-board map inset was not used.",
     "Interior partitions, door positions, bar lengths and the dining room's side are inferred. They stay in data/restaurant_interiors.json and this module so they can move without rebuilding props.",
     "The terrace walking surface is the existing part4 roof. No second floor is laid on it.",
+    "The balcony windows are one run along the curved pool front. The grey band outside that line is a canopy over the walkway, not a floor. The open terrace beyond it stays the part4 roof.",
     "Inside a carved room the walk height uses the host floor datum, so the player stands on the flat floor. The survey slope under the shell is not a second surface. The stage adds its own 0.2 m.",
     "Room floors replace the street ground sheet inside the carved rooms (one surface, the sheet is cut to the same ring).",
     "Public room is the 12 × 8 m plan scaled by 1.15 to 13.80 × 9.20 m. The marked extent is 23.43 × 14.00 m. Leftover floor is back-of-house, not extra seating.",
-    "Facing the far wall: the bar runs along that wall at two thirds of its width, the stage and piano are on the left, the windows are on the right, the column is central, the tables are in the middle, and the entrance is on the near side.",
+    "Facing the far wall: the bar runs along that wall at two thirds of its width, the stage and piano are on the left, the column is central, the tables are in the middle, and the entrance is on the near side. The balcony windows are the one run along the curved front.",
     "The shared wall is 0.5 of the way along the pool front, and the rooms stop 12 m inland. 90 Miles stays at the edge-19 end. Exact metres are still inferred from the registry ring.",
     "Public room is the 17 × 8 m plan (12 m bar room and 5 m dining room) scaled by 0.85 to 14.45 × 6.80 m. The marked extent is 22.57 × 16.77 m. Leftover floor is back-of-house.",
-    "The long bar and back bar are on the back wall of the bar room. Dining is the adjoining room on the right when facing the bar. The near side is the glazed frontage onto the terrace, with the entrance in the bar room.",
-    "The shared wall is 0.5 of the way along the pool front, and the rooms stop 12 m inland. 90 Miles stays at the edge-19 end. Exact metres are still inferred from the registry ring."
+    "The long bar and back bar are on the back wall of the bar room. Dining is the adjoining room on the right when facing the bar. The terrace entrance is on the near side. The balcony windows are the one run along the curved front.",
+    "The shared wall is 0.5 of the way along the pool front, and the rooms stop 12 m inland. 90 Miles stays at the edge-19 end. Exact metres are still inferred from the registry ring.",
+    "Car-park entrance on the back wall, the exterior face away from the pool. The terrace door stays on the near side."
   ]
 }

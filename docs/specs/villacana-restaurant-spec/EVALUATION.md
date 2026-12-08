@@ -35,15 +35,17 @@ The marked floors still fill the pool front. The public rooms are the concept-bo
 
 `public/patio-walls.json` is rewritten by `build_patio_walls.py` with area tags that are empty in the committed file. That happens from a clean tree too, so it is not part of this change and was restored.
 
-## Extent screenshots (2026-12-06)
+## Extent screenshots (2026-12-08)
 
-Same Inspect camera for before and after: `inspect=-24,68,48,68,90`, `pool=main`, `details=0`, `restaurantPlan=1`. Phone is 390×844 with the phone header. Desktop is 1400×900.
+Same Inspect camera for before and after: `inspect=-24,68,48,68,90`, `pool=main`, `details=0`, `restaurantPlan=1`. Phone is 390×844 with the phone header. Desktop is 1400×900. Before is the proportional layout. After adds Enrique's back door, the one window line, and the canopy. The canopy view is `inspect=-28,76,32,46,15`.
 
 - `docs/reviews/restaurant-interiors/extents-before-phone.png`
 - `docs/reviews/restaurant-interiors/extents-before-desktop.png`
 - `docs/reviews/restaurant-interiors/extents-after-phone.png`
 - `docs/reviews/restaurant-interiors/extents-after-desktop.png`
+- `docs/reviews/restaurant-interiors/balcony-canopy-desktop.png` (the window line and the canopy, from the terrace side)
 - `docs/reviews/restaurant-interiors/owner-marked-extents.png` (the marked screenshot)
+- `docs/reviews/restaurant-interiors/owner-aerial-canopy.png` (Imagery © Google)
 
 ## Screenshots
 

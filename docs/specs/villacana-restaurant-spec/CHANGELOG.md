@@ -1,5 +1,13 @@
 # Change log — restaurant interiors
 
+## 2026-12-08 — car-park door, one window line, balcony canopy
+
+David's aerial (Imagery © Google, saved at `docs/reviews/restaurant-interiors/owner-aerial-canopy.png`): Bistro Enrique's on the left, 90 Miles on the right, the pool below. Three corrections. The public rooms are unchanged: 90 Miles 13.80 × 9.20 m, Enrique's 14.45 × 6.80 m, leftover still grey back-of-house.
+
+- Enrique's has a 1.4 m entrance on the back wall, the exterior face toward the car park (about −43.6, 85.1). 90 Miles' existing entrance is left where it is. The terrace doors are unchanged.
+- The balcony windows are one run along the curved pool front, shell edges 19–27, from Enrique's to 90 Miles. The old bars, one on 90 Miles' right wall and one on Enrique's near wall, are gone. Glazing on the part6 and part7 faces that step off that curve is not drawn.
+- The grey band outside that line is a canopy, 2.8 m deep and 0.14 m thick, at 2.85 m. It covers the balcony walkway. It is not a floor and it is not added to the walk. The open terrace beyond it is still the part4 roof.
+
 ## 2026-12-06 — proportional rooms inside the marked extents
 
 David's review of the grown rooms: the floors filled the block, and the interior layout was stretched out of the approved plan. Each public room is again the concept-board plan, scaled uniformly, with the leftover floor drawn as back-of-house.
