@@ -82,20 +82,17 @@ const fs = require('node:fs');
     const unplaced=index.references.find(r=>!r.private&&!r.camera);
     await page.fill('#photo-search',unplaced.id); await page.locator('.photo-result').click();
     assert.ok((await page.locator('#photo-detail').textContent()).includes('No camera position'));
-    // blueprint.html is a client redirect to /?photo=…&view=map. Playwright's
-    // default waitUntil:'load' follows that redirect. On this same page the
-    // embedded resort is still running under SwiftShader, and Chromium does not
-    // fire load until that context is destroyed — past the 45s budget on the CI
-    // runner (main run 47688286191, and again on PR #373 run 47964490058).
-    // A second page can reach load while the scene stays up, but closing the
-    // scene afterwards stalls the shared GPU process and the next screenshot
-    // then times out (PR #366, run 47625589659). Close the scene first, accept
-    // the document as soon as it commits, and require the photo heading rather
-    // than the load event. Layout checks continue on the redirect.
+    // blueprint.html is a client redirect to /?photo=…&view=map. The embedded
+    // resort is still running under SwiftShader on this page. Chromium does not
+    // fire load until that context is destroyed (main run 47688286191, PR #373
+    // run 47964490058). Closing the scene first wedges the GPU process and the
+    // next navigation never commits (PR #373 run 47966891616). Closing it
+    // afterwards stalls the next screenshot (PR #366, run 47625589659). A second
+    // page can finish while the scene stays up, so leave this page open and
+    // require the photo heading on the new one. Layout checks continue there.
     const legacy = await context.newPage();
-    legacy.setDefaultTimeout(45000);
+    legacy.setDefaultTimeout(90000);
     watchPage(legacy);
-    await page.close();
     page = legacy;
     await page.goto(site+'/blueprint.html?photo=IMG_2223.jpg', { waitUntil: 'commit' });
     await page.waitForSelector('#photo-detail h2');
