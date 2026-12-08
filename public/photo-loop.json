@@ -6,10 +6,10 @@
    "id": "north-pool",
    "name": "North pool",
    "counts": {
-    "ready": 5,
+    "ready": 4,
     "needs-evidence": 4,
     "needs-source-access": 0,
-    "awaiting-review": 1,
+    "awaiting-review": 2,
     "accepted": 0
    },
    "discrepancies": [
@@ -172,7 +172,8 @@
      "id": "north-pool-ladder-look",
      "area": "north-pool",
      "kind": "appearance",
-     "description": "The pool ladders render as small arcs barely above the coping; IMG_2204 and IMG_2205 show tall goose-neck stainless rails anchored on the deck. Positions now match the photos; the fitting's size or height (pool_ladder in src/slice.ts and src/pool-kit.ts) does not.",
+     "description": "The pool ladders were reported as small arcs barely above the coping, against the tall goose-neck stainless rails in IMG_2204 and IMG_2205. Positions already match the photos and the aerial.",
+     "resolution": "8 Dec 2026, measured and not rebuilt. The shipped ladder (apex 0.95 m, deck anchors 0.53 m back from the coping, arch radius 0.33 m, rails 0.50 m apart, 48 mm tube) was drawn through the solved IMG_2205 camera on the south-west ladder (o2) and through IMG_2204 on o2 and the east ladder (o3). That profile lies on the photographed rails: the arch on the arch, the feet on the deck plates. A trial raised to 1.20 m with the feet 0.66 m back sits above the rails and puts the plates behind the real anchors (green on the overlays; red is the shipped profile). o2 and o3 were not moved. The tube and the steel (#e6eaec, roughness 0.3, metalness 0.85) already match the shower-post stainless; the roof photos do not resolve a different diameter. Renders of the shipped mesh and of the rejected trial, plus the overlays: docs/reviews/north-pool-ladder-look/. Phone frames are the same solved-camera renders fitted in a 390x844 window. Awaiting an independent look at the overlays against the full-size photos.",
      "sources": [
       "IMG_2204.jpg",
       "IMG_2205.jpg"
@@ -181,10 +182,20 @@
       "pool:north"
      ],
      "task": "pool-deck-outline",
-     "status": "open",
+     "status": "fixed",
      "requests": [],
-     "state": "ready",
-     "blockers": []
+     "state": "awaiting-review",
+     "blockers": [
+      "a different reviewer must inspect the actual sources and comparisons",
+      "review needs date, accepted decision and notes",
+      "review packet digest missing or changed; independent reviewer must attest this exact packet",
+      "review must inspect every declared source at full size",
+      "acceptance snapshot missing or stale; re-render and re-review",
+      "render: file paths must be relative to the public repository",
+      "comparison: file paths must be relative to the public repository",
+      "overlay: file paths must be relative to the public repository",
+      "all appearance checklist items must pass in Inspect Details"
+     ]
     },
     {
      "id": "north-pool-pump-box-look",
@@ -7121,10 +7132,10 @@
    "id": "whole-resort",
    "name": "The whole resort",
    "counts": {
-    "ready": 24,
+    "ready": 23,
     "needs-evidence": 16,
     "needs-source-access": 0,
-    "awaiting-review": 4,
+    "awaiting-review": 5,
     "accepted": 0
    },
    "discrepancies": [
@@ -7310,7 +7321,8 @@
      "id": "north-pool-ladder-look",
      "area": "north-pool",
      "kind": "appearance",
-     "description": "The pool ladders render as small arcs barely above the coping; IMG_2204 and IMG_2205 show tall goose-neck stainless rails anchored on the deck. Positions now match the photos; the fitting's size or height (pool_ladder in src/slice.ts and src/pool-kit.ts) does not.",
+     "description": "The pool ladders were reported as small arcs barely above the coping, against the tall goose-neck stainless rails in IMG_2204 and IMG_2205. Positions already match the photos and the aerial.",
+     "resolution": "8 Dec 2026, measured and not rebuilt. The shipped ladder (apex 0.95 m, deck anchors 0.53 m back from the coping, arch radius 0.33 m, rails 0.50 m apart, 48 mm tube) was drawn through the solved IMG_2205 camera on the south-west ladder (o2) and through IMG_2204 on o2 and the east ladder (o3). That profile lies on the photographed rails: the arch on the arch, the feet on the deck plates. A trial raised to 1.20 m with the feet 0.66 m back sits above the rails and puts the plates behind the real anchors (green on the overlays; red is the shipped profile). o2 and o3 were not moved. The tube and the steel (#e6eaec, roughness 0.3, metalness 0.85) already match the shower-post stainless; the roof photos do not resolve a different diameter. Renders of the shipped mesh and of the rejected trial, plus the overlays: docs/reviews/north-pool-ladder-look/. Phone frames are the same solved-camera renders fitted in a 390x844 window. Awaiting an independent look at the overlays against the full-size photos.",
      "sources": [
       "IMG_2204.jpg",
       "IMG_2205.jpg"
@@ -7319,10 +7331,20 @@
       "pool:north"
      ],
      "task": "pool-deck-outline",
-     "status": "open",
+     "status": "fixed",
      "requests": [],
-     "state": "ready",
-     "blockers": []
+     "state": "awaiting-review",
+     "blockers": [
+      "a different reviewer must inspect the actual sources and comparisons",
+      "review needs date, accepted decision and notes",
+      "review packet digest missing or changed; independent reviewer must attest this exact packet",
+      "review must inspect every declared source at full size",
+      "acceptance snapshot missing or stale; re-render and re-review",
+      "render: file paths must be relative to the public repository",
+      "comparison: file paths must be relative to the public repository",
+      "overlay: file paths must be relative to the public repository",
+      "all appearance checklist items must pass in Inspect Details"
+     ]
     },
     {
      "id": "north-pool-pump-box-look",

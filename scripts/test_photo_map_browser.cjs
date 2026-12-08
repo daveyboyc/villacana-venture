@@ -10,9 +10,10 @@ const fs = require('node:fs');
   const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const site = `http://127.0.0.1:${server.httpServer.address().port}`;
   fs.mkdirSync('layout-checks.local', { recursive: true });
+  let page;
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: Number(process.env.VILLACANA_TEST_DEVICE_SCALE || 1), permissions: ['clipboard-read', 'clipboard-write'] });
-    let page = await context.newPage(); page.setDefaultTimeout(45000);
+    page = await context.newPage(); page.setDefaultTimeout(45000);
     const errors = [];
     const watchPage = (target) => target.on('pageerror', (e) => errors.push(e.message));
     watchPage(page);
@@ -82,21 +83,19 @@ const fs = require('node:fs');
     const unplaced=index.references.find(r=>!r.private&&!r.camera);
     await page.fill('#photo-search',unplaced.id); await page.locator('.photo-result').click();
     assert.ok((await page.locator('#photo-detail').textContent()).includes('No camera position'));
-    // blueprint.html is a client redirect to /?photo=…&view=map. Playwright's
-    // default waitUntil:'load' follows that redirect. On this same page the
-    // embedded resort is still running under SwiftShader, and Chromium does not
-    // fire load until that context is destroyed — past the 45s budget on the CI
-    // runner (main run 47688286191). A second page can reach load while the
-    // scene stays up, but closing the scene afterwards stalls the shared GPU
-    // process and the next screenshot then times out (PR #366, run 47625589659).
-    // Close the scene first so teardown overlaps the new page's load wait, then
-    // still require the photo heading. Layout checks continue on the redirect.
+    // blueprint.html is a client redirect to /?photo=…&view=map. The embedded
+    // resort is still running under SwiftShader on this page. Chromium does not
+    // fire load until that context is destroyed (main run 47688286191, PR #373
+    // run 47964490058). Closing the scene first wedges the GPU process and the
+    // next navigation never commits (PR #373 run 47966891616). Closing it
+    // afterwards stalls the next screenshot (PR #366, run 47625589659). A second
+    // page can finish while the scene stays up, so leave this page open and
+    // require the photo heading on the new one. Layout checks continue there.
     const legacy = await context.newPage();
-    legacy.setDefaultTimeout(45000);
+    legacy.setDefaultTimeout(90000);
     watchPage(legacy);
-    await page.close();
     page = legacy;
-    await page.goto(site+'/blueprint.html?photo=IMG_2223.jpg');
+    await page.goto(site+'/blueprint.html?photo=IMG_2223.jpg', { waitUntil: 'commit' });
     await page.waitForSelector('#photo-detail h2');
     await page.screenshot({path:'layout-checks.local/unified-map-boat.png'});
     console.log("Private and unplaced source discovery PASS");
@@ -132,5 +131,5 @@ const fs = require('node:fs');
     }
     assert.deepEqual(errors,[]);
     console.log(`Unified map: ${index.references.length} sources, boat search, camera/subject separation, full photo, links, private/unplaced sources, local reviews and mobile PASS`);
-  } catch(error) { const page=browser.contexts()[0]?.pages()[0];if(page)await page.screenshot({path:"layout-checks.local/unified-map-failure.png"}).catch(()=>{});throw error; } finally { await browser.close(); await server.close(); }
+  } catch(error) { if(page)await page.screenshot({path:"layout-checks.local/unified-map-failure.png"}).catch(()=>{});throw error; } finally { await browser.close(); await server.close(); }
 })().catch(e=>{console.error(e);process.exit(1);});
