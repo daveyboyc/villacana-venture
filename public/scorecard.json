@@ -252,10 +252,10 @@
    ],
    "loop": {
     "counts": {
-     "ready": 5,
+     "ready": 4,
      "needs-evidence": 4,
      "needs-source-access": 0,
-     "awaiting-review": 1,
+     "awaiting-review": 2,
      "accepted": 0
     },
     "requests": [
@@ -4250,10 +4250,10 @@
    ],
    "loop": {
     "counts": {
-     "ready": 24,
+     "ready": 23,
      "needs-evidence": 16,
      "needs-source-access": 0,
-     "awaiting-review": 4,
+     "awaiting-review": 5,
      "accepted": 0
     },
     "requests": [
