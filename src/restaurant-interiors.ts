@@ -1150,31 +1150,41 @@ export function addRestaurantInteriors(scene: THREE.Scene, buildingsPresent: { i
     const edge = sub(ring[1], ring[0]);
     addBox(root, "restaurant-rail", c, 0.52, [0.08, 1.05, dist(ring[0], ring[1])], Math.atan2(edge[0], edge[1]), grey("#9aa3a8", 0.45), true);
   }
-  if (typeof location !== "undefined" && new URLSearchParams(location.search).has("restaurantPlan")) {
-    if (typeof document !== "undefined" && !document.getElementById("restaurant-plan-legend")) {
-      const legend = document.createElement("aside");
-      legend.id = "restaurant-plan-legend";
-      legend.textContent = "Greybox plan, inferred: terracotta is the public room, grey is back-of-house, tan is the open terrace. The grey band on the pool front is the balcony canopy. Red outline is 90 Miles, blue is Enrique’s. Not a survey.";
-      Object.assign(legend.style, { position: "fixed", left: "12px", bottom: "78px", zIndex: "6", maxWidth: "280px", padding: "8px 10px", background: "#fffdf8f2", border: "1px solid #c9bfae", borderRadius: "8px", color: "#263b32", font: "13px system-ui, sans-serif" });
-      document.body.append(legend);
-    }
-    for (const id of [HOSTS.mass, HOSTS.enriqueWing, "6364501UF1366S_part7"]) {
-      const roof = scene.getObjectByName(`building-roof:${id}`);
-      if (roof) roof.visible = false;
-    }
-    const lines = new THREE.Group();
-    lines.name = "restaurant-plan";
-    const draw = (ring: Vec2[], color: string) => {
-      const geo = new THREE.BufferGeometry().setFromPoints([...ring, ring[0]].map(([x, z]) => new THREE.Vector3(x, 0.35, z)));
-      lines.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color })));
-    };
-    for (const venue of layout.venues) {
-      draw(venue.room, venue.id === "90miles" ? "#7a3032" : "#1d4e86");
-      draw(venue.publicRing, venue.id === "90miles" ? "#3d1818" : "#0e2a4e");
-    }
-    if (layout.canopy.length >= 4) draw(layout.canopy, "#6e757a");
-    for (const span of layout.windows) draw([span.a, span.b], "#2f6f86");
-    draw(poolTerraceRing, "#8a7048");
-    root.add(lines);
+  const lines = new THREE.Group();
+  lines.name = "restaurant-plan";
+  lines.visible = false;
+  const draw = (ring: Vec2[], color: string) => {
+    const geo = new THREE.BufferGeometry().setFromPoints([...ring, ring[0]].map(([x, z]) => new THREE.Vector3(x, 0.35, z)));
+    lines.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color })));
+  };
+  for (const venue of layout.venues) {
+    draw(venue.room, venue.id === "90miles" ? "#7a3032" : "#1d4e86");
+    draw(venue.publicRing, venue.id === "90miles" ? "#3d1818" : "#0e2a4e");
   }
+  if (layout.canopy.length >= 4) draw(layout.canopy, "#6e757a");
+  for (const span of layout.windows) draw([span.a, span.b], "#2f6f86");
+  draw(poolTerraceRing, "#8a7048");
+  root.add(lines);
+  if (typeof document !== "undefined" && !document.getElementById("restaurant-plan-legend")) {
+    const legend = document.createElement("aside");
+    legend.id = "restaurant-plan-legend";
+    legend.hidden = true;
+    legend.textContent = "Terracotta is the public room, grey is back-of-house. The grey band is the canopy. Red is 90 Miles, blue is Enrique’s.";
+    Object.assign(legend.style, { position: "fixed", left: "8px", top: "58px", zIndex: "6", maxWidth: "168px", padding: "6px 8px", background: "#fffdf8f2", border: "1px solid #c9bfae", borderRadius: "8px", color: "#263b32", font: "12px system-ui, sans-serif" });
+    document.body.append(legend);
+  }
+}
+
+/** Lift the roofs over both rooms so the greybox floors read from above. The upper sign block sits on that roof. */
+export function revealRestaurantPlan(scene: THREE.Scene, on: boolean): void {
+  for (const id of [HOSTS.mass, HOSTS.enriqueWing, "6364501UF1366S_part7"]) {
+    const roof = scene.getObjectByName(`building-roof:${id}`);
+    if (roof) roof.visible = !on;
+  }
+  const upper = scene.getObjectByName("picasso-90-miles-upper");
+  if (upper) upper.visible = !on;
+  const lines = scene.getObjectByName("restaurant-plan");
+  if (lines) lines.visible = on;
+  const legend = typeof document !== "undefined" ? document.getElementById("restaurant-plan-legend") : null;
+  if (legend) legend.hidden = !on;
 }
