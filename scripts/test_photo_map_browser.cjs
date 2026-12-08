@@ -86,17 +86,18 @@ const fs = require('node:fs');
     // default waitUntil:'load' follows that redirect. On this same page the
     // embedded resort is still running under SwiftShader, and Chromium does not
     // fire load until that context is destroyed — past the 45s budget on the CI
-    // runner (main run 47688286191). A second page can reach load while the
-    // scene stays up, but closing the scene afterwards stalls the shared GPU
-    // process and the next screenshot then times out (PR #366, run 47625589659).
-    // Close the scene first so teardown overlaps the new page's load wait, then
-    // still require the photo heading. Layout checks continue on the redirect.
+    // runner (main run 47688286191, and again on PR #373 run 47964490058).
+    // A second page can reach load while the scene stays up, but closing the
+    // scene afterwards stalls the shared GPU process and the next screenshot
+    // then times out (PR #366, run 47625589659). Close the scene first, accept
+    // the document as soon as it commits, and require the photo heading rather
+    // than the load event. Layout checks continue on the redirect.
     const legacy = await context.newPage();
     legacy.setDefaultTimeout(45000);
     watchPage(legacy);
     await page.close();
     page = legacy;
-    await page.goto(site+'/blueprint.html?photo=IMG_2223.jpg');
+    await page.goto(site+'/blueprint.html?photo=IMG_2223.jpg', { waitUntil: 'commit' });
     await page.waitForSelector('#photo-detail h2');
     await page.screenshot({path:'layout-checks.local/unified-map-boat.png'});
     console.log("Private and unplaced source discovery PASS");
