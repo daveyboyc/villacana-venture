@@ -86,14 +86,14 @@ export function bindWalkControls({canvas,pad,input,isOverview,isPan,pan,toggleOv
   pairFrame=0;
   const now=[...looks.values()];
   if(now.length!==2){pair=null;return;}
-  if(!pair){pair=now.map(p=>({...p}));return;}
+  if(!pair){pair=now.map(p=>({...p}));if(isOverview())orbitAt?.({x:(now[0].x+now[1].x)/2,y:(now[0].y+now[1].y)/2});return;}
   const [a,b]=now,[pa,pb]=pair;
   const before=Math.hypot(pb.x-pa.x,pb.y-pa.y),after=Math.hypot(b.x-a.x,b.y-a.y);
   if(before>5&&after>5){
    const pinch=Math.log(before/after)/.08;input.zoom+=pinch;
    if(isOverview()){
-    if(Math.abs(pinch)>.05)zoomAt?.((a.x+b.x)/2,(a.y+b.y)/2);
-    const turn=Math.atan2(b.y-a.y,b.x-a.x)-Math.atan2(pb.y-pa.y,pb.x-pa.x);input.lookDx+=Math.atan2(Math.sin(turn),Math.cos(turn))/.0045;
+    if(Math.abs(pinch)>.005)zoomAt?.((a.x+b.x)/2,(a.y+b.y)/2);
+    const turn=Math.atan2(b.y-a.y,b.x-a.x)-Math.atan2(pb.y-pa.y,pb.x-pa.x);input.lookDx-=Math.atan2(Math.sin(turn),Math.cos(turn))/.0045;
    }
   }
   // Sliding the pair up or down tilts the view.
@@ -109,8 +109,8 @@ export function bindWalkControls({canvas,pad,input,isOverview,isPan,pan,toggleOv
    return;
   }else if(looks.size<=2){
    if(stick&&e.pointerId===stick.id){touch.x=clamp((e.clientX-stick.x)/50,-1,1);touch.z=clamp(-(e.clientY-stick.y)/50,-1,1);read();}
-   // The ground follows the pointer or finger both ways, like grabbing a map.
-   else if(isOverview()&&dragPans(e,isPan()))pan(e.clientX-prev.x,-(e.clientY-prev.y));
+   // On touch in Inspect, one finger always pans the ground under the finger; desktop follows Pan/Orbit.
+   else if(isOverview()&&(e.pointerType==='touch'||dragPans(e,isPan())))pan(e.clientX-prev.x,-(e.clientY-prev.y));
    else{input.lookDx+=e.clientX-prev.x;input.lookDy+=e.clientY-prev.y;}
   }
   looks.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -138,8 +138,8 @@ export function bindWalkControls({canvas,pad,input,isOverview,isPan,pan,toggleOv
  canvas.addEventListener('gesturechange',e=>{
   e.preventDefault();
   const rotation=(e as Event&{rotation?:number}).rotation;
-  if(!isOverview()||typeof rotation!=='number')return;
-  input.lookDx+=(rotation-twist)*Math.PI/180/0.0045;twist=rotation;
+  if(!isOverview()||looks.size>0||typeof rotation!=='number')return;
+  input.lookDx-=(rotation-twist)*Math.PI/180/0.0045;twist=rotation;
  },{passive:false});
  window.addEventListener('blur',reset);window.addEventListener('resize',reset);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
