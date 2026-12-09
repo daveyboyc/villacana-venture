@@ -491,6 +491,10 @@
       "level": "photographed",
       "why": "Planter box clear in IMG_2201, sized from the tiles."
     },
+    "elena_north.json:elena-north-west-lower-bed": {
+      "level": "estimated",
+      "why": "The low white kerb, the soil and the two planter boxes standing in it are clear in IMG_2686, IMG_2198 and IMG_2201, and the trained climber in IMG_2969, IMG_2970 and IMG_2971. The lane face continues the corner bed; the back follows the registry house front, which steps toward the lane. No solved camera, and the aerial does not resolve the strip, so the outline is estimated to about 0.5-1 m. The stone shelf is not placed."
+    },
     "elena_north.json:elena-north-garden-door-path": {
       "level": "photographed",
       "why": "Terracotta spur to the closed door clear in IMG_2200/2201."
@@ -2060,21 +2064,6 @@
         "IMG_2448.jpg"
       ],
       "why": "IMG_2448 shows the tall south wall turning the corner at about 93 m, its ALBERTO-plaque face running south along Calle Alberto, with a clipped hedge about 1.5 m tall in front of it at the corner. The lane-side wall stops at the corner; the return and the hedge are not built, because Calle Alberto south of Cervantes is not traced."
-    },
-    {
-      "id": "gap:elena-north-west-lower-bed",
-      "name": "Elena north \u00b7 lower bed along the house front north of the corner",
-      "at": [
-        -151.0,
-        46.5
-      ],
-      "photos": [
-        "IMG_2686.jpg",
-        "IMG_2969.jpg",
-        "IMG_2970.jpg",
-        "IMG_2971.jpg"
-      ],
-      "why": "A lower kerbed bed with a trained climber runs along the house under its barred windows north of the raised corner bed (IMG_2686, IMG_2969); not modelled (discrepancy elena-north-west-lower-bed)."
     },
     {
       "id": "gap:picasso-west-path-garden-wall",

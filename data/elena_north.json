@@ -294,6 +294,29 @@
     "IMG_2200.jpg"
    ],
    "trust": "Second hedged bed with a pollarded tree near the Cervantes end. A short path to a garden door runs between the two hedged beds. Approximate."
+  },
+  {
+   "id": "elena-north-west-lower-bed",
+   "name": "Elena north · lower kerbed bed under the west house windows",
+   "ring": [
+    [-148.788, 47.881],
+    [-153.487, 39.82],
+    [-154.587, 40.464],
+    [-151.951, 44.66],
+    [-152.292, 44.79],
+    [-149.963, 48.567]
+   ],
+   "kerb": 0.25,
+   "planting": "low",
+   "evidence": [
+    "IMG_2686.jpg",
+    "IMG_2198.jpg",
+    "IMG_2201.jpg",
+    "IMG_2969.jpg",
+    "IMG_2970.jpg",
+    "IMG_2971.jpg"
+   ],
+   "trust": "Lower white-kerbed bed of jade and euonymus along the west house, north of the raised corner bed, with the two white planter boxes standing in it (IMG_2686, IMG_2198, IMG_2201). A trained climber grows on the wall under the barred windows (IMG_2969, IMG_2970, IMG_2971). In the Elena north frame (the same axis as elena-north-corner-bed) it runs from s 6.02 to 15.35: the lane face is 0.76 m west of the centreline, on the grey margin, continuing that bed's kerb line; the back is 0.12 m off the registry house front (6265201UF1366N_part4), which steps about 0.36 m toward the lane at s 10.5. It stops at the house return, short of the separate west planting strip. Kerb 0.25 m, the low kerb used on this lane, clearly under the 0.5 m raised bed; the 0.6 m boxes stand above it. The Esri aerial does not resolve the strip. No solved camera, so the outline is estimated to about 0.5-1 m. The stone shelf beside a barred window is photographed and not placed."
   }
  ],
  "planters": [
@@ -323,7 +346,7 @@
     "IMG_2201.jpg",
     "IMG_2198.jpg"
    ],
-   "trust": "Small white rendered planter box against the west house front (IMG_2201). Size from the 0.4 m tiles; position approximate."
+   "trust": "Small white rendered planter box standing in the lower kerbed bed against the west house front (IMG_2201, IMG_2686). Size from the 0.4 m tiles; position approximate. The box is not moved."
   },
   {
    "id": "elena-north-planter-box-2",
@@ -351,7 +374,7 @@
     "IMG_2201.jpg",
     "IMG_2198.jpg"
    ],
-   "trust": "Second planter box beside the first, under the barred window (IMG_2201). Approximate."
+   "trust": "Second planter box beside the first, standing in the same lower bed under the barred window (IMG_2201, IMG_2686). Approximate. The box is not moved."
   }
  ],
  "sources": [

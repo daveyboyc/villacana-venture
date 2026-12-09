@@ -4,6 +4,8 @@ import skeleton from "../public/map/skeleton.json";
 import {elenaPavingTexture,applyElenaPavingUv} from "./elena-lane-paving";
 import {groundElenaWall} from "./elena-wall-ground";
 import { pointInRing } from "./geom";
+import { looseShrub, wallClimber } from "./clipped-plants";
+import cornerAxis from "../data/elena_north_corner.json";
 import { plasterMaterial, surfaceTexture } from "./materials";
 import { addSprites, type SpritePlacement } from "./sprites";
 import type { Vec2 } from "./types";
@@ -186,6 +188,7 @@ export function addElenaNorth(scene: THREE.Scene): void {
     scene.add(mesh);
   }
   addElenaNorthPlanting(scene, west, east);
+  addWestLowerBedDetail(scene);
 }
 
 /** Painted plants for the Details view, inside the beds and over the gateway. */
@@ -208,7 +211,8 @@ function addElenaNorthPlanting(scene: THREE.Scene, west: Vec2[], east: Vec2[]): 
       // Spider-plant-like strap leaves fill the hedged beds (IMG_2201).
       for (let s = s0 + 0.75; s < s1 - 0.6; s += 0.6) for (const o of [o0 + 0.75, o1 - 0.75]) strap.push(lane(s, o, y, 1.1));
     }
-    else for (let s = s0 + 0.8; s < s1 - 0.4; s += 1.6) shrubs.push(lane(s, (o0 + o1) / 2 - 0.1, y, 0.6));
+    // The west lower bed is loose shrubs and a trained climber, not the clipped hedge used on the east beds.
+    else if (bed.planting !== "low") for (let s = s0 + 0.8; s < s1 - 0.4; s += 1.6) shrubs.push(lane(s, (o0 + o1) / 2 - 0.1, y, 0.6));
   }
   addSprites(scene, "magnolia", magnolia);
   addSprites(scene, "pollarded_tree", pollarded);
@@ -221,4 +225,68 @@ function addElenaNorthPlanting(scene: THREE.Scene, west: Vec2[], east: Vec2[]): 
   // Bougainvillea spills over the gateway wall either side of the arch (IMG_2363).
   const over = (part: Vec2[], t: number): SpritePlacement => ({ x: part[0][0] + (part[1][0] - part[0][0]) * t, y: gateway.height - 0.5, z: part[0][1] + (part[1][1] - part[0][1]) * t, scale: 0.7 });
   addSprites(scene, "bougainvillea", [over(west, 0.3), over(east, 0.55)]);
+}
+
+/**
+ * Show-details planting in the lower west bed: loose jade and euonymus in the soil, and a sparse
+ * trained climber on the house wall under the barred windows. The kerb itself is Layout.
+ * The stone shelf beside one window is photographed (IMG_2969, IMG_2970) and not placed.
+ */
+function addWestLowerBedDetail(scene: THREE.Scene): void {
+  if (scene.userData.layoutOnly) return;
+  const bed = elenaNorthBeds.find((b) => b.id === "elena-north-west-lower-bed");
+  if (!bed) return;
+  const guard = scene.userData.decorationClearance as ((x: number, z: number, r: number) => boolean) | undefined;
+  const clear = (x: number, z: number, r: number) => !guard || guard(x, z, r);
+  const axis = cornerAxis.axis;
+  const origin = axis.origin as Vec2, along = axis.along as Vec2, right = axis.right as Vec2;
+  const at = (s: number, o: number): Vec2 => [origin[0] + along[0] * s + right[0] * o, origin[1] + along[1] * s + right[1] * o];
+  const frameOf = (p: Vec2): Vec2 => [(p[0] - origin[0]) * along[0] + (p[1] - origin[1]) * along[1], (p[0] - origin[0]) * right[0] + (p[1] - origin[1]) * right[1]];
+  const y = bed.kerb - 0.04;
+  const boxS = elenaNorthPlanters.map((box) => frameOf(box.ring.reduce((a, q) => [a[0] + q[0] / box.ring.length, a[1] + q[1] / box.ring.length] as Vec2, [0, 0] as Vec2))[0]);
+  let seed = 2686;
+  for (let s = 6.55; s < 15.0; s += 1.15) {
+    if (boxS.some((b) => Math.abs(b - s) < 0.7)) continue;
+    let o0 = Infinity, o1 = -Infinity;
+    for (let o = -2.45; o <= -0.7; o += 0.04) {
+      const p = at(s, o);
+      if (pointInRing(p[0], p[1], bed.ring)) { o0 = Math.min(o0, o); o1 = Math.max(o1, o); }
+    }
+    if (!(o1 - o0 > 0.4)) continue;
+    const p = at(s, (o0 + o1) / 2);
+    if (!clear(p[0], p[1], 0.35)) continue;
+    const pale = seed % 2 === 0;
+    const shrub = looseShrub({
+      width: 0.72, depth: 0.5, height: 0.55, seed: seed++, leaf: "glossy", leafSize: [0.06, 0.042], stems: 4,
+      greens: pale ? ["#5c7840", "#8d9844", "#c9c56a"] : ["#3f5c30", "#4d6e36", "#5d7f40"],
+    });
+    shrub.position.set(p[0], y, p[1]);
+    shrub.rotation.y = seed * 0.7;
+    shrub.name = bed.id;
+    shrub.traverse((o) => { o.userData.noDrape = true; });
+    scene.add(shrub);
+  }
+  bed.ring.forEach((a, i) => {
+    const b = bed.ring[(i + 1) % bed.ring.length];
+    const fa = frameOf(a), fb = frameOf(b);
+    if (fa[1] > -1.5 || fb[1] > -1.5) return;
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (len < 0.8) return;
+    const pieces = Math.max(1, Math.round(len / 1.3)), step = len / pieces;
+    const ux = (b[0] - a[0]) / len, uz = (b[1] - a[1]) / len;
+    for (let k = 0; k < pieces; k++) {
+      let xx = ux, xz = uz, zx = -uz, zz = ux;
+      if (zx * right[0] + zz * right[1] < 0) { xx = -xx; xz = -xz; zx = -zx; zz = -zz; }
+      const start = xx === ux ? k : k + 1;
+      const originPt: Vec2 = [a[0] + ux * step * start, a[1] + uz * step * start];
+      const mid: Vec2 = [a[0] + ux * (step * k + step / 2), a[1] + uz * (step * k + step / 2)];
+      if (!clear(mid[0], mid[1], Math.hypot(step, 0.28) / 2)) continue;
+      const piece = wallClimber({ length: step, height: 2.05, depth: 0.28, seed: seed++, flowers: Math.round(step * 3), flowerColour: "#c46b8a", sparse: true });
+      piece.position.set(originPt[0], y, originPt[1]);
+      piece.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(xx, 0, xz), new THREE.Vector3(0, 1, 0), new THREE.Vector3(zx, 0, zz)));
+      piece.name = bed.id + "-climber";
+      piece.traverse((o) => { o.userData.noDrape = true; });
+      scene.add(piece);
+    }
+  });
 }
