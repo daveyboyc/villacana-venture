@@ -17,7 +17,8 @@ what actually lines it.
 | Planting strip, west side, north half | IMG_2363 | Low kerb along the west houses up to the covered walkway. |
 | Magnolia bed | IMG_2365, IMG_2364, IMG_2362 | Raised 0.3 m white-kerbed bed of tall glossy shrubs, edged with strap-leaved plants. |
 | Two hedged beds with pollarded trees | IMG_2197–2201, IMG_2365 | Boxed by a clipped hedge, spider-plant-like strap leaves inside. A short path to a garden door runs between them. |
-| Two white planter boxes | IMG_2201, IMG_2198 | Against the west house front under the barred window. |
+| Two white planter boxes | IMG_2201, IMG_2198 | Against the west house front under the barred window. Left where they were; they stand in the lower bed below. |
+| Lower kerbed bed under the west windows | IMG_2686, IMG_2198, IMG_2201, IMG_2969–2971 | 0.25 m white kerb north of the raised corner bed, to the house return. The aerial does not resolve it. The stone shelf by a barred window is not placed. See docs/reviews/elena-north-west-lower-bed. |
 
 Beds, planter boxes and walls are solid; the gateway is open. Generated garden
 walls, gates, porch props and scattered planting are suppressed inside the

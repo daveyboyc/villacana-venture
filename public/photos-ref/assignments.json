@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 705,
-  "photosCitedByModel": 303,
-  "modelFeaturesWithPhotoCitations": 420
+  "features": 706,
+  "photosCitedByModel": 305,
+  "modelFeaturesWithPhotoCitations": 421
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -800,6 +800,7 @@
    ],
    "citedBy": [
     "elena_north.json:elena-north-tree-bed-2",
+    "elena_north.json:elena-north-west-lower-bed",
     "elena_north.json:elena-north-planter-box-1",
     "elena_north.json:elena-north-planter-box-2"
    ],
@@ -954,6 +955,7 @@
     "elena_north.json:elena-north-garden-wall",
     "elena_north.json:elena-north-window-return",
     "elena_north.json:elena-north-tree-bed-1",
+    "elena_north.json:elena-north-west-lower-bed",
     "elena_north.json:elena-north-planter-box-1",
     "elena_north.json:elena-north-planter-box-2",
     "elena_north.json:elena-north-garden-door-path"
@@ -15961,6 +15963,7 @@
     }
    ],
    "citedBy": [
+    "elena_north.json:elena-north-west-lower-bed",
     "lane_walls.json:elena-north-corner-patio-wall",
     "cervantes_lane_edges.json:cervantes-elena-corner-bed",
     "elena_north_corner.json:elena-north-corner-bed"
@@ -20199,6 +20202,7 @@
     }
    ],
    "citedBy": [
+    "elena_north.json:elena-north-west-lower-bed",
     "lane_walls.json:elena-north-corner-patio-wall"
    ],
    "geometryReview": "observed",
@@ -20248,7 +20252,9 @@
      "angleOffset": 17.9
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_north.json:elena-north-west-lower-bed"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -146.2,
@@ -20296,7 +20302,9 @@
      "angleOffset": 28.5
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_north.json:elena-north-west-lower-bed"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -147.0,

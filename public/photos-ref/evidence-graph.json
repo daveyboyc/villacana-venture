@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 705,
-  "photosCitedByModel": 303,
-  "modelFeaturesWithPhotoCitations": 420
+  "features": 706,
+  "photosCitedByModel": 305,
+  "modelFeaturesWithPhotoCitations": 421
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -2524,6 +2524,20 @@
     "IMG_2197.jpg",
     "IMG_2198.jpg",
     "IMG_2200.jpg"
+   ]
+  },
+  {
+   "id": "elena_north.json:elena-north-west-lower-bed",
+   "name": "Elena north · lower kerbed bed under the west house windows",
+   "kind": "reference feature",
+   "source": "authored photo/map interpretation",
+   "evidence": [
+    "IMG_2686.jpg",
+    "IMG_2198.jpg",
+    "IMG_2201.jpg",
+    "IMG_2969.jpg",
+    "IMG_2970.jpg",
+    "IMG_2971.jpg"
    ]
   },
   {
@@ -12098,6 +12112,12 @@
   },
   {
    "from": "photo:IMG_2198.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2198.jpg",
    "to": "elena_north.json:elena-north-planter-box-1",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -12287,6 +12307,12 @@
   {
    "from": "photo:IMG_2201.jpg",
    "to": "elena_north.json:elena-north-tree-bed-1",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2201.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -25232,6 +25258,12 @@
   },
   {
    "from": "photo:IMG_2686.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2686.jpg",
    "to": "lane_walls.json:elena-north-corner-patio-wall",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -28591,6 +28623,12 @@
   },
   {
    "from": "photo:IMG_2969.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2969.jpg",
    "to": "lane_walls.json:elena-north-corner-patio-wall",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -28629,6 +28667,12 @@
    "angleOffset": 17.9
   },
   {
+   "from": "photo:IMG_2970.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2971.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -28660,6 +28704,12 @@
    "relation": "possibly-in-view",
    "distance": 31.8,
    "angleOffset": 28.5
+  },
+  {
+   "from": "photo:IMG_2971.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2972.jpg",

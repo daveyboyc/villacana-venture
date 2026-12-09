@@ -434,7 +434,7 @@
     {
       "area": "elena",
       "task": "elena-north-corner",
-      "status": "open",
+      "status": "fixed",
       "requests": [],
       "id": "elena-north-west-lower-bed",
       "kind": "completeness",
@@ -443,12 +443,15 @@
         "IMG_2686.jpg",
         "IMG_2969.jpg",
         "IMG_2970.jpg",
-        "IMG_2971.jpg"
+        "IMG_2971.jpg",
+        "map:ground"
       ],
       "features": [
         "elena_north.json:elena-north-planter-box-1",
-        "elena_north.json:elena-north-planter-box-2"
-      ]
+        "elena_north.json:elena-north-planter-box-2",
+        "elena_north.json:elena-north-west-lower-bed"
+      ],
+      "resolution": "9 December 2026: built elena_north.json elena-north-west-lower-bed, a 0.25 m white kerb from s 6.02 to 15.35 in the Elena north frame. The lane face is 0.76 m west of the centreline, continuing the raised corner bed's kerb; the back is 0.12 m off the registry house front, which steps toward the lane at s 10.5, and the bed stops at that house's return. The two planter boxes are unchanged and stand in the bed. Show details adds low shrubs and a sparse trained climber on the wall. The Esri aerial (public/map/ground.jpg, 0.24 m/px) does not resolve this strip, so this is not a measured position: about 0.5-1 m, from the house front and the lane kerb. The stone shelf beside a barred window (IMG_2969, IMG_2970) is not placed, because the photos do not fix which window. Ready for review. Not closed, and not self-approved."
     },
     {
       "area": "elena",
