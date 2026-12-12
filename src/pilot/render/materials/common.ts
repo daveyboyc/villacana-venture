@@ -1,0 +1,225 @@
+import * as THREE from "three";
+import { G } from "../globals";
+
+/**
+ * Shared GLSL for every pilot material: hashes, noise, tile lattice, bump from derivatives, specular AA,
+ * probe GI, oct-encoded G-buffer output. Material chunks implement `PS pilotSurface(vec3 wp, vec2 uv, vec3 wn)`.
+ */
+export const LIB_GLSL = /* glsl */ `
+layout(location = 1) out highp vec4 gNormal;
+varying vec3 vPWorld;
+varying vec3 vPNormal;
+varying vec2 vPUv;
+varying float vPSway;
+varying float vPSeed;
+uniform float uTime;
+uniform vec3 uSunDir;
+uniform vec3 uSunColor;
+uniform float uBounce;
+uniform float uProbeOn;
+uniform sampler3D uProbeA;
+uniform sampler3D uProbeB;
+uniform sampler3D uProbeC;
+uniform sampler3D uProbeD;
+uniform vec3 uProbeOrigin;
+uniform vec3 uProbeSize;
+uniform float uFlash;
+float g_sunVis = 1.0;
+
+struct PS {
+  vec3 albedo;
+  float alpha;
+  float rough;
+  float metal;
+  float height;
+  float bump;
+  float ao;
+  vec3 emissive;
+  float clear;
+  float ccRough;
+  float trans;
+};
+PS newPS() { PS s; s.albedo = vec3(0.5); s.alpha = 1.0; s.rough = 0.8; s.metal = 0.0; s.height = 0.0; s.bump = 1.0; s.ao = 1.0; s.emissive = vec3(0.0); s.clear = 0.0; s.ccRough = 0.2; s.trans = 0.0; return s; }
+
+float hash11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }
+float hash21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+float hash31(vec3 p3){ p3 = fract(p3 * 0.1031); p3 += dot(p3, p3.zyx + 31.32); return fract((p3.x + p3.y) * p3.z); }
+vec2 hash22(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.xx + p3.yz) * p3.zy); }
+float vnoise(vec3 p){
+  vec3 i = floor(p); vec3 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  float a = hash31(i), b = hash31(i + vec3(1,0,0)), c = hash31(i + vec3(0,1,0)), d = hash31(i + vec3(1,1,0));
+  float e = hash31(i + vec3(0,0,1)), g = hash31(i + vec3(1,0,1)), h = hash31(i + vec3(0,1,1)), k = hash31(i + vec3(1,1,1));
+  return mix(mix(mix(a, b, f.x), mix(c, d, f.x), f.y), mix(mix(e, g, f.x), mix(h, k, f.x), f.y), f.z);
+}
+float vnoise2(vec2 p){
+  vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash21(i), hash21(i + vec2(1,0)), f.x), mix(hash21(i + vec2(0,1)), hash21(i + vec2(1,1)), f.x), f.y);
+}
+float fbm3(vec3 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * vnoise(p); p = p * 2.03 + 11.7; a *= 0.5; } return s; }
+float fbm2(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * vnoise2(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
+float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+float pfwidth(vec2 p){ return max(length(dFdx(p)), length(dFdy(p))); }
+float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+
+/** Rounded-rectangle tile lattice. Returns id in .zw, local 0..1 uv in .xy; d = distance to nearest joint in metres. */
+struct Tile { vec2 id; vec2 uv; float edge; vec2 local; };
+Tile tileLattice(vec2 p, vec2 size, float rowOffset){
+  Tile t;
+  vec2 q = p / size;
+  float row = floor(q.y);
+  q.x += rowOffset * mod(row, 2.0);
+  t.id = vec2(floor(q.x), row);
+  t.uv = fract(q);
+  vec2 dm = min(t.uv, 1.0 - t.uv) * size;
+  t.edge = min(dm.x, dm.y);
+  t.local = (t.uv - 0.5) * size;
+  return t;
+}
+
+vec3 pilotBump(vec3 N, float h, float s){
+  vec3 sx = dFdx(-vViewPosition);
+  vec3 sy = dFdy(-vViewPosition);
+  float dhx = dFdx(h) * s;
+  float dhy = dFdy(h) * s;
+  vec3 R1 = cross(sy, N);
+  vec3 R2 = cross(N, sx);
+  float det = dot(sx, R1);
+  vec3 grad = sign(det) * (dhx * R1 + dhy * R2);
+  return normalize(abs(det) * N - grad);
+}
+
+vec2 octEnc(vec3 n){
+  n /= (abs(n.x) + abs(n.y) + abs(n.z));
+  vec2 e = n.z >= 0.0 ? n.xy : (1.0 - abs(n.yx)) * vec2(n.x >= 0.0 ? 1.0 : -1.0, n.y >= 0.0 ? 1.0 : -1.0);
+  return e;
+}
+
+vec3 pilotProbe(vec3 wp, vec3 nW, out float skyVis, out float inside){
+  vec3 p = wp + nW * 0.55;
+  vec3 uvw = (p - uProbeOrigin) / uProbeSize;
+  vec3 m = min(uvw, 1.0 - uvw);
+  inside = smoothstep(0.0, 0.03, min(min(m.x, m.y), m.z)) * uProbeOn;
+  vec3 c = clamp(uvw, 0.0, 1.0);
+  vec4 A = texture(uProbeA, c);
+  vec3 B = texture(uProbeB, c).rgb;
+  vec3 C = texture(uProbeC, c).rgb;
+  vec3 D = texture(uProbeD, c).rgb;
+  skyVis = A.a;
+  vec3 E = A.rgb + (2.0 / 3.0) * (B * nW.x + C * nW.y + D * nW.z);
+  return max(E, vec3(0.0)) * 3.14159265;
+}
+`;
+
+const VERT_PARS = /* glsl */ `
+varying vec3 vPWorld;
+varying vec3 vPNormal;
+varying vec2 vPUv;
+varying float vPSway;
+varying float vPSeed;
+attribute float aSeed;
+uniform float uTime;
+uniform float uWind;
+`;
+
+const INDIRECT = /* glsl */ `
+#if defined( RE_IndirectDiffuse )
+  vec3 pEnv = vec3(0.0);
+  #if defined( USE_ENVMAP ) && defined( STANDARD ) && defined( ENVMAP_TYPE_CUBE_UV )
+    pEnv = getIBLIrradiance( geometryNormal );
+  #endif
+  vec3 nWorld = inverseTransformDirection( geometryNormal, viewMatrix );
+  float pSkyVis = 1.0; float pInside = 0.0;
+  vec3 pIrr = pilotProbe( vPWorld, nWorld, pSkyVis, pInside );
+  vec3 flatAmb = pEnv * 0.35;
+  iblIrradiance += mix( pEnv * 0.9, mix( flatAmb, pIrr, uBounce ), pInside );
+  pSkyVis = mix( 1.0, pSkyVis, pInside );
+#else
+  float pSkyVis = 1.0;
+#endif
+#if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
+  float specOcc = mix( 1.0, smoothstep( 0.05, 0.6, pSkyVis ), 0.92 );
+  radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ) * specOcc;
+  #ifdef USE_CLEARCOAT
+    clearcoatRadiance += getIBLRadiance( geometryViewDir, geometryClearcoatNormal, material.clearcoatRoughness ) * specOcc;
+  #endif
+#endif
+`;
+
+export interface MaterialOpts {
+  /** GLSL defining PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) (plus any helpers and uniforms) */
+  surface: string;
+  physical?: boolean;
+  params?: THREE.MeshStandardMaterialParameters & THREE.MeshPhysicalMaterialParameters;
+  uniforms?: Record<string, THREE.IUniform>;
+  /** extra vertex code run after begin_vertex (may modify `transformed`) */
+  vertexBegin?: string;
+  vertexPars?: string;
+  key: string;
+  /** write alpha 0 into the G-buffer so blending leaves it untouched */
+  transparent?: boolean;
+  translucency?: boolean;
+}
+
+/** Build a MeshStandard/Physical material patched with the pilot chunks. */
+export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
+  const base = { color: 0xffffff, roughness: 1, metalness: 0, ...(o.params ?? {}) };
+  const m = o.physical ? new THREE.MeshPhysicalMaterial({ ...base, clearcoat: 1 }) : new THREE.MeshStandardMaterial(base);
+  m.shadowSide = THREE.DoubleSide;
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = G.uTime;
+    shader.uniforms.uWind = G.uWind;
+    shader.uniforms.uSunDir = G.uSunDir;
+    shader.uniforms.uSunColor = G.uSunColor;
+    shader.uniforms.uBounce = G.uBounce;
+    shader.uniforms.uProbeOn = G.uProbeOn;
+    shader.uniforms.uProbeA = G.uProbeA;
+    shader.uniforms.uProbeB = G.uProbeB;
+    shader.uniforms.uProbeC = G.uProbeC;
+    shader.uniforms.uProbeD = G.uProbeD;
+    shader.uniforms.uProbeOrigin = G.uProbeOrigin;
+    shader.uniforms.uProbeSize = G.uProbeSize;
+    shader.uniforms.uPcss = G.uPcss;
+    shader.uniforms.uFlash = G.uFlash;
+    if (o.uniforms) for (const k of Object.keys(o.uniforms)) shader.uniforms[k] = o.uniforms[k];
+
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", `#include <common>\n${VERT_PARS}\n${o.vertexPars ?? ""}`)
+      .replace("#include <begin_vertex>", `#include <begin_vertex>\n${o.vertexBegin ?? "vPSway = 0.0;"}`)
+      .replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>\n vPWorld = (modelMatrix * vec4(transformed, 1.0)).xyz; vPNormal = normalize(mat3(modelMatrix) * objectNormal); vPUv = uv; vPSeed = aSeed;`,
+      );
+
+    let f = shader.fragmentShader;
+    f = f.replace("#include <common>", `#include <common>\n${LIB_GLSL}\n${o.surface}`);
+    f = f.replace("#include <map_fragment>", "PS ps = pilotSurface(vPWorld, vPUv, normalize(vPNormal));\n diffuseColor.rgb = ps.albedo; diffuseColor.a *= ps.alpha;");
+    f = f.replace("#include <roughnessmap_fragment>", "float roughnessFactor = ps.rough;");
+    f = f.replace("#include <metalnessmap_fragment>", "float metalnessFactor = ps.metal;");
+    f = f.replace("#include <normal_fragment_maps>", "normal = pilotBump( normal, ps.height, ps.bump );");
+    f = f.replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += ps.emissive;");
+    f = f.replace(
+      "#include <lights_physical_fragment>",
+      `#include <lights_physical_fragment>
+      { vec3 dn = dFdx(normal); vec3 dm = dFdy(normal); float var = 0.25 * (dot(dn, dn) + dot(dm, dm));
+        material.roughness = clamp(sqrt(material.roughness * material.roughness + min(2.0 * var, 0.18)), 0.04, 1.0); }
+      #ifdef USE_CLEARCOAT
+        material.clearcoat = ps.clear; material.clearcoatRoughness = clamp(ps.ccRough, 0.03, 1.0);
+      #endif`,
+    );
+    f = f.replace("#include <lights_fragment_maps>", INDIRECT);
+    f = f.replace(
+      "#include <aomap_fragment>",
+      `reflectedLight.indirectDiffuse *= ps.ao;
+       reflectedLight.indirectSpecular *= mix(1.0, ps.ao, 0.6);
+       ${o.translucency ? "{ vec3 sunV = normalize((viewMatrix * vec4(uSunDir, 0.0)).xyz); float back = max(dot(-normalize(vViewPosition), sunV), 0.0); float thru = ps.trans * (0.25 + 0.75 * pow(back, 3.0)) * g_sunVis; reflectedLight.directDiffuse += diffuseColor.rgb * uSunColor * 0.9 * thru; }" : ""}`,
+    );
+    f = f.replace(
+      "#include <dithering_fragment>",
+      `#include <dithering_fragment>
+       gNormal = vec4(octEnc(normal), material.roughness, ${o.transparent ? "0.0" : "g_sunVis"});`,
+    );
+    shader.fragmentShader = f;
+  };
+  m.customProgramCacheKey = () => o.key;
+  return m;
+}

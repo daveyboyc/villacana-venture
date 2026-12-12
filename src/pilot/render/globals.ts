@@ -1,0 +1,34 @@
+import * as THREE from "three";
+
+/** Uniform objects shared (by reference) by every pilot material and pass. */
+function emptyProbe(): THREE.Data3DTexture {
+  const t = new THREE.Data3DTexture(new Uint16Array(4), 1, 1, 1);
+  t.format = THREE.RGBAFormat;
+  t.type = THREE.HalfFloatType;
+  t.needsUpdate = true;
+  return t;
+}
+
+export const G = {
+  uTime: { value: 0 },
+  uSunDir: { value: new THREE.Vector3(0, 1, 0) },
+  uSunColor: { value: new THREE.Color(1, 1, 1) },
+  uSunIntensity: { value: 5 },
+  uSkyHorizon: { value: new THREE.Color(0.8, 0.6, 0.4) },
+  uSkyZenith: { value: new THREE.Color(0.1, 0.2, 0.4) },
+  uSkyGlow: { value: new THREE.Color(1, 0.5, 0.2) },
+  uSkyGround: { value: new THREE.Color(0.2, 0.15, 0.1) },
+  uBounce: { value: 1 },
+  uProbeA: { value: emptyProbe() as THREE.Texture },
+  uProbeB: { value: emptyProbe() as THREE.Texture },
+  uProbeC: { value: emptyProbe() as THREE.Texture },
+  uProbeD: { value: emptyProbe() as THREE.Texture },
+  uProbeOrigin: { value: new THREE.Vector3(0, 0, 0) },
+  uProbeSize: { value: new THREE.Vector3(1, 1, 1) },
+  uProbeOn: { value: 0 },
+  uPcss: { value: new THREE.Vector4(100, 0.02, 0.0092, 14) },
+  uWind: { value: 1 },
+  uFlash: { value: 0 },
+};
+
+export type Globals = typeof G;
