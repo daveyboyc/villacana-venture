@@ -3,7 +3,7 @@ import { mulberry32, range, type Rng } from "../util/rng";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import { MeshBuilder } from "../util/mesh";
-import { DECK, FENCE } from "./site";
+import { DECK, FENCE, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR, WALK_HW, WALK_LEN } from "./site";
 
 /** Accumulates instance transforms and colours for one geometry, then emits an InstancedMesh. */
 class Scatter {
@@ -225,6 +225,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const bladeS = new Scatter(bladeGeo(0.16), M.fronds);
   const tuftS = new Scatter(bladeGeo(0.05, 0.2), M.leaves, false);
   const cores: THREE.BufferGeometry[] = [];
+  const mounds: THREE.BufferGeometry[] = [];
+  const petalS = new Scatter(bractGeo(3), M.bracts, false);
+  const dryS = new Scatter(leafGeo(0.5), M.bark, false);
+  const herbS = new Scatter(bladeGeo(0.035, 0.15), M.leaves, true);
+  // bed volumes and fallen petals draw from their own stream so the v3 climber layout stays put
+  const vr = mulberry32(4242);
   const wires = new MeshBuilder();
   const trunks: THREE.BufferGeometry[] = [];
   const palmTrunks: THREE.BufferGeometry[] = [];
@@ -244,23 +250,23 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
 
   /** A leafy ball (shrub or canopy lobe): leaves on a jittered sphere shell pointing outward. */
-  const leafBall = (cx: number, cy: number, cz: number, rad: number, n: number, kind: number, sc = leafS, size = 0.09, flowers?: { col: () => THREE.Color; frac: number; sc: Scatter; size: number }) => {
+  const leafBall = (cx: number, cy: number, cz: number, rad: number, n: number, kind: number, sc = leafS, size = 0.09, flowers?: { col: () => THREE.Color; frac: number; sc: Scatter; size: number }, R: Rng = rng) => {
     const count = Math.round(n * D);
     for (let i = 0; i < count; i++) {
-      const u = rng() * 2 - 1;
-      const th = rng() * Math.PI * 2;
-      const rr = rad * (0.75 + 0.25 * Math.cbrt(rng()));
+      const u = R() * 2 - 1;
+      const th = R() * Math.PI * 2;
+      const rr = rad * (0.75 + 0.25 * Math.cbrt(R()));
       const sx = Math.sqrt(1 - u * u) * Math.cos(th);
       const sz = Math.sqrt(1 - u * u) * Math.sin(th);
       const x = cx + sx * rr;
       const y = cy + u * rr * 0.85;
       const z = cz + sz * rr;
       if (y < 0.02) continue;
-      if (flowers && rng() < flowers.frac) {
-        place(flowers.sc, x, y, z, rng() * 6, rng() * 6, rng() * 6, flowers.size * range(rng, 0.7, 1.3), flowers.col());
+      if (flowers && R() < flowers.frac) {
+        place(flowers.sc, x, y, z, R() * 6, R() * 6, R() * 6, flowers.size * range(R, 0.7, 1.3), flowers.col());
       } else {
         const yaw = Math.atan2(sx, sz);
-        place(sc, x, y, z, -Math.acos(Math.max(-1, Math.min(1, u))) + range(rng, -0.5, 0.5), yaw + range(rng, -0.6, 0.6), range(rng, -0.6, 0.6), size * range(rng, 0.75, 1.25), green(rng, kind));
+        place(sc, x, y, z, -Math.acos(Math.max(-1, Math.min(1, u))) + range(R, -0.5, 0.5), yaw + range(R, -0.6, 0.6), range(R, -0.6, 0.6), size * range(R, 0.75, 1.25), green(R, kind));
       }
     }
   };
@@ -288,8 +294,64 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       if (w > 0.8 && i % 3 === 1) leafBall(b.x, 0.45, b.z, Math.min(0.5, w * 0.4), 180, 0, leafS, 0.08);
       leafBall(b.x, 0.18, b.z, gr, 150, 0, leafS, 0.07, { col: () => fc.clone().multiplyScalar(range(rng, 0.8, 1.1)), frac: 0.16, sc: flowerS, size: 0.026 });
     }
-    if (zr < 0.42) {
-      // clipped hedge block
+    // 3D bed volume: mounded soil, then a self-shadowing shrub, a rosemary / lavender clump or an agave rosette,
+    // and fallen bougainvillea petals and dry leaves along the kerb
+    {
+      const base = b.lane === "garden" ? WALK_FLOOR : 0.0;
+      const tx = -b.nz, tz = b.nx;
+      if (i % 2 === 0 && w > 0.35) {
+        const mg = new THREE.SphereGeometry(1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2);
+        mg.scale(Math.min(0.6, w * 0.6), 0.2 + 0.06 * vr(), 0.45);
+        mg.rotateY(Math.atan2(b.nx, b.nz));
+        mg.translate(b.x, base + 0.08, b.z);
+        mounds.push(mg);
+        const pick = mulberry32(i * 977 + zone)();
+        if (pick < 0.5) {
+          // rounded shrub with a dark core so it has real mass and self-shadow
+          const r = Math.min(0.62, w * 0.5) * range(vr, 0.85, 1.15);
+          const core = new THREE.IcosahedronGeometry(r * 0.78, 1);
+          const pa = core.attributes.position as THREE.BufferAttribute;
+          for (let k = 0; k < pa.count; k++) { const f = 0.85 + 0.3 * vr(); pa.setXYZ(k, pa.getX(k) * f, pa.getY(k) * f * 0.85, pa.getZ(k) * f); }
+          core.computeVertexNormals();
+          core.translate(b.x, base + 0.12 + r * 0.7, b.z);
+          cores.push(core);
+          leafBall(b.x, base + 0.14 + r * 0.75, b.z, r, 560, 0, leafS, 0.095, vr() < 0.35 ? { col: () => new THREE.Color(0.9, 0.86, 0.8), frac: 0.06, sc: flowerS, size: 0.02 } : undefined, vr);
+        } else if (pick < 0.72) {
+          // rosemary / lavender: upright grey-green needles with violet spikes
+          const lav = pick > 0.56;
+          const n = Math.round(120 * D);
+          for (let k = 0; k < n; k++) {
+            const a = vr() * Math.PI * 2, rr = Math.sqrt(vr()) * Math.min(0.32, w * 0.4);
+            const x = b.x + Math.cos(a) * rr, z = b.z + Math.sin(a) * rr;
+            const hgt = range(vr, 0.5, 0.9) * (1 - rr * 0.8);
+            const col = new THREE.Color(range(vr, 0.12, 0.2), range(vr, 0.2, 0.28), range(vr, 0.12, 0.18));
+            place(herbS, x, base + 0.1, z, range(vr, -0.35, 0.35) + (rr > 0.2 ? 0.2 : 0), vr() * 6.3, range(vr, -0.3, 0.3), hgt, col);
+            if (lav && vr() < 0.45) place(flowerS, x + range(vr, -0.03, 0.03), base + 0.1 + hgt * 0.95, z + range(vr, -0.03, 0.03), vr() * 6, vr() * 6, vr() * 6, 0.022, new THREE.Color(range(vr, 0.32, 0.42), range(vr, 0.2, 0.26), range(vr, 0.62, 0.78)));
+          }
+        } else {
+          // agave rosette: thick blue-grey blades fanning out from the soil
+          const n = 16;
+          for (let k = 0; k < n; k++) {
+            const a = (k / n) * Math.PI * 2 + vr() * 0.3;
+            const tilt = k < 5 ? range(vr, 0.15, 0.4) : range(vr, 0.6, 1.15);
+            const col = new THREE.Color(range(vr, 0.17, 0.22), range(vr, 0.26, 0.32), range(vr, 0.22, 0.27));
+            place(bladeS, b.x, base + 0.16, b.z, -tilt, a, 0, range(vr, 0.75, 1.0), col);
+          }
+          obstacles.push({ x: b.x, z: b.z, r: 0.3 });
+        }
+      }
+      // petals and leaves on the path just beyond the kerb
+      const pk = Math.round(range(vr, 2, 6) * D);
+      for (let k = 0; k < pk; k++) {
+        const off = w / 2 + 0.16 + Math.pow(vr(), 2) * 0.4;
+        const along = range(vr, -0.35, 0.35);
+        const x = b.x - b.nx * off + tx * along, z = b.z - b.nz * off + tz * along;
+        if (vr() < 0.7) place(petalS, x, base + 0.004, z, -Math.PI / 2 + range(vr, -0.2, 0.2), vr() * 6.3, 0, range(vr, 0.025, 0.04), magenta(vr));
+        else place(dryS, x, base + 0.006, z, -Math.PI / 2 + range(vr, -0.25, 0.25), vr() * 6.3, 0, range(vr, 0.05, 0.08), new THREE.Color(range(vr, 0.45, 0.6), range(vr, 0.3, 0.4), range(vr, 0.12, 0.18)));
+      }
+    }
+    if (zr < 0.2) {
+      // clipped hedge block (rarer now: most beds read as loose shrubs, herbs and agaves)
       const h = 0.75 + 0.35 * mulberry32(zone * 13)();
       const g = new THREE.BoxGeometry(0.62, h, Math.min(w, 0.95) * 0.9);
       g.lookAt(new THREE.Vector3(b.nx, 0, b.nz));
@@ -337,6 +399,22 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       // low mounded ground cover
       leafBall(b.x, 0.18, b.z, 0.3, 90, 0, leafS, 0.07);
     }
+  }
+
+  // 1b. Blown petals and dry leaves tucked into the wall-floor corners of the walkway and Calle Miguel
+  {
+    const corner = (f: typeof WALK, len: number, hw: number, y: number, n: number) => {
+      for (let k = 0; k < n * D; k++) {
+        const a = vr() * len;
+        const side = vr() < 0.5 ? -1 : 1;
+        const c = side * (hw - 0.03 - Math.pow(vr(), 2.5) * 0.35);
+        const x = f.ox + f.ax * a + f.cx * c, z = f.oz + f.az * a + f.cz * c;
+        if (vr() < 0.6) place(petalS, x, y + 0.004, z, -Math.PI / 2 + range(vr, -0.3, 0.3), vr() * 6.3, 0, range(vr, 0.025, 0.04), magenta(vr));
+        else place(dryS, x, y + 0.006, z, -Math.PI / 2 + range(vr, -0.3, 0.3), vr() * 6.3, 0, range(vr, 0.05, 0.085), new THREE.Color(range(vr, 0.42, 0.58), range(vr, 0.28, 0.38), range(vr, 0.1, 0.16)));
+      }
+    };
+    corner(WALK, WALK_LEN, WALK_HW, WALK_FLOOR, 110);
+    corner(MIGUEL, MIGUEL_LEN, MIGUEL_HW, 0, 70);
   }
 
   // 2. Bougainvillea over walls: woody trunks plus cascading bract and leaf masses on the wall face and coping.
@@ -526,6 +604,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const out = [
     leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
     fanS.build("fan-palms"), featherS.build("feather-palms"), bladeS.build("blades"), tuftS.build("lawn-tufts"),
+    petalS.build("fallen-petals"), dryS.build("dry-leaves"), herbS.build("herbs"),
   ];
   if (wires.vertexCount) {
     const wm = new THREE.Mesh(wires.build(), M.ironBlack);
@@ -547,6 +626,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   mergeAdd(palmTrunks, M.palmBark, "palm-trunks");
   mergeAdd(hedgeCores, M.foliageCore, "hedge-cores");
   mergeAdd(cores, M.foliageCore, "foliage-cores");
+  mergeAdd(mounds, M.soilMound, "soil-mounds");
   return { group, obstacles, emitters };
 }
 

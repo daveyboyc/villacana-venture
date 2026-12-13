@@ -126,7 +126,7 @@ export class ShaftPass {
         uFrame: { value: 0 },
         uGain: { value: 1.0 },
         uBias: { value: 0.0003 },
-        uHaze: { value: 0.0016 },
+        uHaze: { value: 0.0006 },
         uAirA: { value: a },
         uAirB: { value: b },
       },

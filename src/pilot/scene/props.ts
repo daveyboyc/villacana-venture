@@ -72,9 +72,16 @@ export function buildProps(M: Mats, archi: Architecture): Props {
   const potGeo = lathe([[0.0, 0.0], [0.17, 0.0], [0.2, 0.05], [0.25, 0.42], [0.28, 0.46], [0.29, 0.5], [0.255, 0.5], [0.23, 0.46], [0.0, 0.44]]);
   const smallPot = lathe([[0, 0], [0.11, 0], [0.13, 0.04], [0.16, 0.28], [0.18, 0.31], [0.15, 0.31], [0, 0.29]]);
   const glazedPot = lathe([[0, 0], [0.12, 0], [0.2, 0.12], [0.24, 0.3], [0.2, 0.48], [0.16, 0.52], [0.18, 0.55], [0.14, 0.55], [0, 0.5]]);
+  const saucerGeo = lathe([[0, 0], [0.22, 0], [0.27, 0.035], [0.255, 0.04], [0.2, 0.012], [0, 0.012]], 24);
   const pot = (x: number, y: number, z: number, big: boolean, flower: PlantBall["flower"] = "none", glazed = false) => {
     const m = new THREE.Mesh(glazed ? glazedPot : big ? potGeo : smallPot, glazed ? M.ceramicBlue : M.pot);
-    m.position.set(x, y, z);
+    m.position.set(x, y + 0.03, z);
+    // terracotta saucer under every pot, with a dark damp ring
+    const sc = new THREE.Mesh(saucerGeo, M.pot);
+    sc.position.set(x, y, z);
+    sc.scale.setScalar(big ? 1.0 : 0.7);
+    sc.receiveShadow = true;
+    group.add(sc);
     m.rotation.y = x * 3.1;
     m.castShadow = true;
     m.receiveShadow = true;
@@ -158,6 +165,90 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     tm.castShadow = true;
     tm.receiveShadow = true;
     group.add(tm);
+  }
+  // lived-in clutter: coiled garden hoses on wall hooks, leaning brooms in recesses, spare saucers stacked by a bed
+  {
+    const hoseCoil = (x: number, y: number, z: number, nx: number, nz: number) => {
+      const loops: THREE.BufferGeometry[] = [];
+      for (let k = 0; k < 5; k++) {
+        const g = new THREE.TorusGeometry(0.2 + k * 0.006, 0.011, 6, 36);
+        g.rotateZ(k * 0.4);
+        g.translate(0.004 * k, -0.012 * k, 0.022 * k);
+        loops.push(g);
+      }
+      // the hose end dropping to the floor
+      const tail = new THREE.CylinderGeometry(0.011, 0.011, y - 0.02, 6);
+      tail.translate(0.17, -(y - 0.02) / 2 - 0.12, 0.05);
+      loops.push(tail);
+      for (const g of loops) {
+        const m = new THREE.Mesh(g, M.hose);
+        m.position.set(x + nx * 0.03, y, z + nz * 0.03);
+        m.lookAt(x + nx, y, z + nz);
+        m.castShadow = true;
+        group.add(m);
+      }
+      // hook
+      const hk = new MeshBuilder();
+      hk.obox(x + nx * 0.04, z + nz * 0.04, -nz, nx, 0.04, 0.08, y + 0.17, y + 0.2);
+      const hm = new THREE.Mesh(hk.build(), M.ironBlack);
+      group.add(hm);
+    };
+    const broom = (x: number, z: number, y0: number, nx: number, nz: number, yaw: number) => {
+      const g = new THREE.Group();
+      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.3, 8), M.timber);
+      handle.position.y = 0.75;
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 0.05), M.timberDark);
+      head.position.y = 0.12;
+      const brist = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.1, 0.045), M.coir);
+      brist.position.y = 0.05;
+      g.add(handle, head, brist);
+      g.position.set(x - nx * 0.18, y0, z - nz * 0.18);
+      g.rotation.set(0, yaw, 0, "YXZ");
+      g.rotateX(-0.2);
+      g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
+      group.add(g);
+    };
+    // walkway: hose on the south wall behind the red-flower pot, broom against the north wall by the arch
+    {
+      // coiled flat on the floor against the south wall, its end trailing to a tap
+      const [x, z] = toWorld(WALK, 5.75, -WALK_HW + 0.32);
+      for (let k = 0; k < 5; k++) {
+        const g = new THREE.TorusGeometry(0.2 - k * 0.012, 0.012, 6, 36);
+        g.rotateX(Math.PI / 2);
+        g.translate(0.01 * k, 0.012 + k * 0.016, -0.008 * k);
+        const m = new THREE.Mesh(g, M.hose);
+        m.position.set(x, WALK_FLOOR, z);
+        m.castShadow = true;
+        group.add(m);
+      }
+      const [tx, tz] = toWorld(WALK, 5.75, -WALK_HW + 0.02);
+      const tap = new MeshBuilder();
+      tap.obox(tx, tz, WALK.ax, WALK.az, 0.05, 0.08, WALK_FLOOR + 0.55, WALK_FLOOR + 0.6);
+      tap.obox(tx + WALK.cx * 0.04, tz + WALK.cz * 0.04, WALK.ax, WALK.az, 0.03, 0.03, WALK_FLOOR + 0.48, WALK_FLOOR + 0.58);
+      const tm = new THREE.Mesh(tap.build(), M.steel);
+      tm.castShadow = true;
+      group.add(tm);
+      const run = new THREE.CylinderGeometry(0.012, 0.012, 0.5, 6);
+      const rm = new THREE.Mesh(run, M.hose);
+      rm.position.set(tx + WALK.cx * 0.06, WALK_FLOOR + 0.25, tz + WALK.cz * 0.06);
+      group.add(rm);
+      void hoseCoil;
+      const [bx, bz] = toWorld(WALK, 8.75, WALK_HW - 0.02);
+      broom(bx, bz, WALK_FLOOR, -WALK.cx, -WALK.cz, Math.atan2(WALK.ax, WALK.az));
+    }
+    // Calle Miguel: broom in the corner by the far arch, stacked saucers by the bench
+    {
+      const [bx, bz] = toWorld(MIGUEL, 6.95, -MIGUEL_HW + 0.02);
+      broom(bx, bz, 0, MIGUEL.cx, MIGUEL.cz, Math.atan2(MIGUEL.ax, MIGUEL.az));
+      const sg = lathe([[0, 0], [0.16, 0], [0.2, 0.03], [0.19, 0.035], [0.15, 0.01], [0, 0.01]], 20);
+      const [sx, sz] = toWorld(MIGUEL, 2.9, MIGUEL_HW - 0.25);
+      for (let k = 0; k < 4; k++) {
+        const m = new THREE.Mesh(sg, M.pot);
+        m.position.set(sx, k * 0.022, sz);
+        m.castShadow = true;
+        group.add(m);
+      }
+    }
   }
   return { group, balls, obstacles };
 }

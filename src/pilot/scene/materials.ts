@@ -40,6 +40,10 @@ export function makeMats() {
     lifeRing: S.cloth(new THREE.Color(0.75, 0.12, 0.06), "lifering"),
     lifeRingWhite: S.cloth(new THREE.Color(0.8, 0.8, 0.78), "liferingw"),
     soil: S.cloth(new THREE.Color(0.12, 0.08, 0.05), "soil"),
+    timberGreen: S.timber(new THREE.Color(0.035, 0.11, 0.06), "timberGreen"),
+    coir: S.coir(),
+    hose: S.cloth(new THREE.Color(0.03, 0.22, 0.06), "hose"),
+    soilMound: S.soilMound(),
   };
 }
 

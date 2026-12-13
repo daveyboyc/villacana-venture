@@ -70,9 +70,11 @@ vec3 filmic(vec3 color){
   return clamp(fromRec * color, 0.0, 1.0);
 }
 vec3 oetf(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.0), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+// the bloom pyramid sums five levels (about 3.7x the image): normalise it so glow is energy-conserving
+const float BLOOM_NORM = 1.0 / 3.7;
 vec3 fetch(vec2 uv, float e){
   vec3 c = texture2D(tHdr, uv).rgb;
-  vec3 b = texture2D(tBloom, uv).rgb;
+  vec3 b = texture2D(tBloom, uv).rgb * BLOOM_NORM;
   return c * e + b * e * uBloomAmt;
 }
 void main(){
@@ -100,9 +102,17 @@ void main(){
   float lc = luma(min(col, vec3(4.0))); float la = luma(min(avg, vec3(4.0)));
   float amt = uSharp * 0.55 * (1.0 - smoothstep(0.5, 2.5, lc));
   col += (lc - la) * amt * vec3(1.0);
-  // veiling glare around bright areas
-  col += texture2D(tBloom, uv).rgb * e * uHalo * 1.6;
+  // veiling glare only from genuine highlights (soft knee), so shade and the air between beams stay clean
+  vec3 blm = texture2D(tBloom, uv).rgb * BLOOM_NORM * e;
+  vec3 knee = max(blm - vec3(0.85), vec3(0.0));
+  col += knee * uHalo * 9.0;
   col = max(col, vec3(0.0));
+  // open sky: no sharpening halo, no bloom veil, no fringing; just the exposed sky radiance plus the sun's own glow
+  float skyW = 1.0 - smoothstep(0.0, 0.03, texture2D(tG, uv).b);
+  if (skyW > 0.0) {
+    vec3 rawSky = texture2D(tHdr, uv).rgb * e + knee * uHalo * 9.0;
+    col = mix(col, rawSky, skyW);
+  }
   // sun disc occlusion test on the HDR (the disc is far brighter than anything else), then glow, starburst and ghosts
   if (uSunUV.z > 0.5 && uFlare > 0.0) {
     float vis = 0.0;
@@ -135,17 +145,21 @@ void main(){
   }
   // white balance cooled at the low end to keep the amber of the sun
   float lm = luma(col);
-  // split tone: cool, deep shadows; warm golden highlights
-  col *= mix(vec3(0.9, 0.97, 1.1), vec3(1.0), smoothstep(0.0, 0.16, lm));
-  col *= mix(vec3(1.0), vec3(1.07, 1.0, 0.88), smoothstep(0.3, 2.5, lm));
+  vec3 skyIn = col;
+  // split tone (same for every view): cool, deep shadows; warm golden highlights
+  float scene = 1.0 - skyW;
+  col *= mix(vec3(1.0), mix(vec3(0.88, 0.96, 1.1), vec3(1.0), smoothstep(0.0, 0.18, lm)), scene);
+  col *= mix(vec3(1.0), mix(vec3(1.0), vec3(1.08, 1.0, 0.86), smoothstep(0.25, 2.2, lm)), scene);
   vec3 mapped = uTone < 0.5 ? neutral(col) : filmic(col);
-  // the open sky is tone-mapped hue-preserving, so it stays a clear azure / amber instead of greying out
-  float skyW = 1.0 - smoothstep(0.0, 0.03, texture2D(tG, uv).b);
+  // the open sky is tone-mapped hue-preserving (no AgX hue skew, no grade tint), so amber stays amber and azure stays azure
   if (skyW > 0.0) {
-    float m = max(col.r, max(col.g, col.b));
-    float mm = 1.0 - exp(-m * 1.15);
-    vec3 sk = col * (mm / max(m, 1e-4));
-    sk = mix(sk, vec3(mm), smoothstep(2.0, 9.0, m) * 0.55);
+    float m = max(skyIn.r, max(skyIn.g, skyIn.b));
+    float mm = 1.0 - exp(-m * 1.25);
+    vec3 sk = skyIn * (mm / max(m, 1e-4));
+    // only the sun disc itself burns to white
+    sk = mix(sk, vec3(mm), smoothstep(4.0, 14.0, m) * 0.6);
+    // linear display values: the oetf below lifts them, so pre-darken a touch to keep the zenith a deep cobalt
+    sk = pow(sk, vec3(1.18));
     mapped = mix(mapped, sk, skyW);
   }
   vec3 outc = oetf(clamp(mapped, 0.0, 1.0));

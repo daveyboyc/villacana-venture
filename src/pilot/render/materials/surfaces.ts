@@ -55,10 +55,10 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float fine = vnoise2(q * 48.0);
   // rising damp: ochre tide mark at the foot with a darker splash band
   float footN = fbm2(vec2(q.x * 1.3, 0.0) + 9.0);
-  float tideY = 0.32 + 0.3 * footN;
+  float tideY = 0.3 + 0.12 * footN;
   float foot = 1.0 - smoothstep(0.0, tideY, yf);
   float tide = smoothstep(0.06, 0.0, abs(yf - tideY)) * 0.6;
-  base = mix(base, vec3(0.62, 0.5, 0.33), (foot * 0.42 + tide * 0.3) * vert);
+  base = mix(base, vec3(0.6, 0.47, 0.3), (foot * 0.55 + tide * 0.45) * vert);
   float splash = (1.0 - smoothstep(0.0, 0.16, yf)) * vert;
   base = mix(base, base * vec3(0.62, 0.56, 0.48), splash * 0.65);
   // drip stains: vertical ochre-grey runs below the window sills and from the copings
@@ -67,7 +67,15 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float sill1 = (1.0 - smoothstep(0.0, 0.9, 0.82 - yf)) * step(yf, 0.82);
   float sill2 = (1.0 - smoothstep(0.0, 1.4, 3.5 - yf)) * step(yf, 3.5) * step(1.8, yf);
   float drip = run * max(sill1, sill2) * vert;
-  base = mix(base, base * vec3(0.8, 0.74, 0.62), drip * 0.55);
+  // streaks running down from the copings and lantern brackets (top of the ground floor)
+  float topRun = smoothstep(0.55, 0.85, vnoise2(vec2(q.x * 5.0, 3.0 + vPSeed * 7.0))) * smoothstep(1.4, 2.6, yf) * (1.0 - smoothstep(2.6, 3.2, yf));
+  topRun *= 0.5 + 0.5 * vnoise2(vec2(q.x * 9.0, q.y * 1.2));
+  drip = max(drip, topRun * vert);
+  base = mix(base, base * vec3(0.72, 0.66, 0.55), drip * 0.7);
+  // patches where the limewash has flaked off: crisp-edged, slightly sunken, greyer render beneath
+  float flakeN = fbm2(q * 2.4 + vPSeed * 11.0 + 31.0);
+  float flake = smoothstep(0.785, 0.8, flakeN) * vert;
+  base = mix(base, vec3(0.66, 0.62, 0.55) * uTint, flake * 0.85);
   float grime = smoothstep(0.7, 0.95, vnoise2(vec2(q.x * 2.2, q.y * 0.18) + 4.0)) * smoothstep(0.6, 3.0, yf) * vert;
   base = mix(base, base * vec3(0.86, 0.83, 0.76), grime * 0.35);
   // crevice: soft occlusion where the wall meets the floor
@@ -75,8 +83,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   base *= 1.0 - 0.18 * crev;
   s.albedo = base;
   s.ao = 1.0 - 0.45 * crev * crev;
-  s.rough = 0.9 - 0.06 * patchy - 0.05 * stroke;
-  s.height = trowel * 0.011 + stroke * 0.004 + (mid * 0.0028) * rMid + (fine * 0.0007) * rFine + fbm2(q * 18.0) * 0.0012 * rFine - foot * 0.0012 * fine * rFine;
+  // hand-rendered lime: big uneven undulations, trowel fans, mid bumps, micro pits; rough matte with smoother trowelled ridges
+  float bumps = fbm2(q * 2.2 + 13.0);
+  float pits = smoothstep(0.78, 0.9, vnoise2(q * 55.0 + 7.0)) * rFine;
+  float rMid2 = 1.0 - smoothstep(0.02, 0.05, fw);
+  s.rough = clamp(0.97 - 0.16 * stroke - 0.1 * patchy + 0.06 * pits - 0.08 * trowel, 0.55, 1.0);
+  s.height = bumps * 0.03 + trowel * 0.026 + stroke * 0.012 + (mid * 0.008) * rMid2 + (fine * 0.0018) * rFine
+           + fbm2(q * 18.0) * 0.003 * rMid - pits * 0.0035 - flake * 0.004 - foot * 0.002 * fine * rFine;
   return s;
 }`,
   });
@@ -171,7 +184,8 @@ vec3 octagonDot(vec2 p, out float rough, out float h, out float glaze){
   // the glaze goes satin with distance (Toksvig-style): broad coherent sheen, no point sparkles
   float far = 1.0 - resolved(0.02);
   rough = mix(mix(0.26 + 0.2 * wear, 0.16, sheen) + far * 0.14, 0.95, grout * (1.0 - far));
-  glaze = (1.0 - grout) * (0.55 + 0.3 * smoothstep(0.7, 0.3, wear)) * (1.0 - 0.4 * far);
+  // worn satin glaze: only the unworn patches keep a clear coat, so the floor reads deep red, not a milky mirror
+  glaze = (1.0 - grout) * (0.22 + 0.18 * smoothstep(0.7, 0.3, wear)) * (1.0 - 0.6 * far);
   h = (-grout * 0.0022 + (1.0 - grout) * 0.0008 * smoothstep(0.0, 0.03, de)) * resolved(0.012);
   return c;
 }
@@ -304,25 +318,32 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
         float g2 = 1.0 - smoothstep(0.002, 0.005, te);
         c = mix(az, vec3(0.16, 0.13, 0.1), g2);
         rough = mix(0.1 + 0.1 * fbm2(lp * 3.0), 0.9, g2);
-        glaze = 1.0 - g2;
+        glaze = (1.0 - g2) * 0.55;
         h = -g2 * 0.003;
       } else {
         float r2, h2; c = terracottaTile(bp * 2.0, 0.2, 9.0, r2, h2) * 0.8; rough = r2; h = h2; glaze = 0.3;
       }
     }
   } else if (kind > 2.5 && kind < 3.5) {
-    Tile t = tileLattice(p, vec2(0.6, 0.6), 0.5);
+    // large-format tumbled travertine (60 x 40 cm, staggered): per-slab tone, banded veins, pores, crisp dark joints
+    Tile t = tileLattice(p, vec2(0.6, 0.4), 0.5);
     float id = hash21(t.id + 4.0);
-    float vein = smoothstep(0.03, 0.0, abs(fbm2(vec2(p.x * 3.0 + id * 7.0, p.y * 0.6)) - 0.5));
-    c = vec3(0.9, 0.84, 0.72) * (0.94 + 0.08 * id) * (0.95 + 0.08 * fbm2(p * 3.0 + id * 5.0));
-    c = mix(c, vec3(0.8, 0.7, 0.55), vein * 0.25 * resolved(0.03));
-    float pit = smoothstep(0.76, 0.82, vnoise2(p * 40.0)) * resolved(0.025);
-    c *= 1.0 - pit * 0.12;
+    float id2 = hash21(t.id + 19.0);
+    float band = fbm2(vec2(p.x * 1.2 + id * 9.0, p.y * 7.0 + id2 * 5.0));
+    float vein = smoothstep(0.035, 0.0, abs(band - 0.5));
+    vec3 warm = mix(vec3(0.86, 0.76, 0.6), vec3(0.93, 0.86, 0.72), id);
+    c = warm * (0.9 + 0.16 * id2) * (0.92 + 0.14 * fbm2(p * 2.5 + id * 5.0));
+    c = mix(c, vec3(0.74, 0.62, 0.46), vein * 0.35 * resolved(0.03));
+    float pit = smoothstep(0.72, 0.8, vnoise2(p * 38.0 + id * 3.0)) * resolved(0.025);
+    c *= 1.0 - pit * 0.22;
+    float edgeDirt = 1.0 - smoothstep(0.0, 0.05, t.edge);
+    c *= 1.0 - 0.1 * edgeDirt;
     float gw = max(g_fw, 0.001);
-    float grout = (1.0 - smoothstep(0.0025 - gw * 0.5, 0.005 + gw, t.edge)) * mix(0.35, 1.0, resolved(0.01));
-    c = mix(c, vec3(0.62, 0.57, 0.5), grout);
-    rough = mix(0.62 - 0.08 * id, 0.9, grout);
-    h = (-grout * 0.0025 - pit * 0.0005) * resolved(0.01) + fbm2(p * 6.0) * 0.0008;
+    float grout = (1.0 - smoothstep(0.003 - gw * 0.5, 0.0065 + gw, t.edge)) * mix(0.45, 1.0, resolved(0.01));
+    c = mix(c, vec3(0.36, 0.31, 0.25), grout);
+    rough = mix(0.7 - 0.12 * id, 0.95, grout);
+    // lippage, raking-light pores and a soft tumbled surface
+    h = (-grout * 0.005 - pit * 0.0012) * resolved(0.01) + fbm2(p * 6.0 + id) * 0.0022 + (id2 - 0.5) * 0.0015 * (1.0 - grout) + vnoise2(p * 90.0) * 0.0004 * resolved(0.015);
   } else if (kind > 3.5) {
     c = lawn(p, rough, h);
   } else {
@@ -330,7 +351,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     // bark-mulched bed with low green moss and fallen leaves, never a black void
     c = vec3(0.26, 0.17, 0.1) * (0.75 + 0.5 * n);
     float moss = smoothstep(0.45, 0.7, fbm2(p * 2.2 + 5.0));
-    c = mix(c, vec3(0.09, 0.17, 0.05), moss * 0.7);
+    c = mix(c, vec3(0.09, 0.17, 0.05), moss * 0.3);
     float leaf = smoothstep(0.7, 0.78, vnoise2(p * 13.0 + 3.0)) * resolved(0.05);
     c = mix(c, vec3(0.42, 0.3, 0.13), leaf * 0.6);
     rough = 0.97;
@@ -695,53 +716,45 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   });
 }
 
-/** Pool water: refracted mosaic floor with depth absorption, animated caustics and ripple normals. */
+/** Pool water: layered wind ripples (normals), refracted mosaic floor, depth absorption from the shallow steps to the deep
+ * end, and a soft organic caustic shimmer (domain-warped ridged noise, never a cell grid). Fresnel sky and sun glints come
+ * from the clear-coat specular on the rippled normal. */
 export function water(): THREE.MeshStandardMaterial {
   return pilotMaterial({
     key: "water",
     physical: true,
     surface: /* glsl */ `
-/** Caustic network: animated cellular edges (F2 - F1), two octaves, widened with the pixel footprint. */
-float causticCells(vec2 p, float t, float fw){
-  vec2 i = floor(p); vec2 f = fract(p);
-  float d1 = 9.0, d2 = 9.0;
-  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
-    vec2 g = vec2(float(x), float(y));
-    vec2 h = hash22(i + g);
-    vec2 o = 0.5 + 0.38 * sin(t * (0.6 + 0.5 * h) + 6.2831 * h);
-    float d = length(g + o - f);
-    if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d;
-  }
-  float e = d2 - d1;
-  float w = 0.045 + fw * 1.5;
-  return (1.0 - smoothstep(0.0, w, e)) * (0.35 / (1.0 + fw * 12.0) + 0.65 * (1.0 - smoothstep(0.0, 0.4, fw)));
-}
-float caustic(vec2 p, float t, float fw){
-  vec2 w = vec2(sin(p.y * 0.9 + t * 0.5), cos(p.x * 0.8 - t * 0.4)) * 0.25;
-  return causticCells(p * 1.3 + w, t * 0.8, fw * 1.3) * 1.0 + causticCells(p * 2.6 - w * 1.7 + 3.1, t * 1.1, fw * 2.6) * 0.55;
+float ridgeN(vec2 p){ return 1.0 - abs(vnoise2(p) * 2.0 - 1.0); }
+float causticOrganic(vec2 p, float t, float fw){
+  vec2 w = vec2(fbm2(p * 0.7 + vec2(t * 0.11, 0.0)), fbm2(p * 0.7 + vec2(3.7, t * 0.09))) * 1.6;
+  float a = ridgeN(p * 1.1 + w + t * 0.05);
+  float b = ridgeN(p * 2.3 - w * 0.8 + 5.1 - t * 0.07);
+  float c = pow(a, 5.0) * 0.65 + pow(b, 6.0) * 0.35;
+  return c * (1.0 - smoothstep(0.03, 0.2, fw));
 }
 float g_sunVisPool(vec3 wp){ return 1.0; }
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   vec2 p = wp.xz;
   float t = uTime;
+  // wind ripples: long swell, cross chop and fine cat's-paw octaves
   float h = 0.0;
-  h += sin(dot(p, vec2(1.3, 0.7)) * 3.1 + t * 1.4) * 0.0035;
-  h += sin(dot(p, vec2(-0.6, 1.1)) * 4.7 + t * 1.9) * 0.0025;
-  h += sin(dot(p, vec2(0.2, -1.3)) * 8.3 + t * 2.6) * 0.0012;
-  h += (fbm2(p * 2.5 + vec2(t * 0.22, t * 0.17)) - 0.5) * 0.012;
+  h += sin(dot(p, vec2(0.9, 0.45)) * 1.7 + t * 0.9) * 0.004;
+  h += (fbm2(p * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02;
+  h += (fbm2(p * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
+  h += (vnoise2(p * 9.0 + vec2(t * 0.6, -t * 0.4)) - 0.5) * 0.0028;
   vec3 V = normalize(wp - cameraPosition);
   vec3 R = refract(V, vec3(0.0, 1.0, 0.0), 1.0 / 1.33);
-  float depth = 1.05 + 0.55 * smoothstep(3.5, 0.0, length(p - vec2(-177.4, 20.15)));
+  float dc = length(p - vec2(-177.4, 20.15));
+  // deep end around the centre of the clover, shallow toward the rim and the north steps
+  float depth = 0.9 + 0.9 * smoothstep(3.8, 0.5, dc);
   vec2 fp = p + R.xz / max(-R.y, 0.25) * depth;
   float fw = pfwidth(fp);
-  // pale aqua mosaic floor; the tiny tiles and their grout average out before they can speckle
   Tile tt = tileLattice(fp, vec2(0.05), 0.0);
   float tres = 1.0 - smoothstep(0.012, 0.03, fw);
-  vec3 tile = mix(vec3(0.5, 0.86, 0.9), vec3(0.62, 0.93, 0.95), mix(0.5, hash21(tt.id), tres));
+  vec3 tile = mix(vec3(0.55, 0.88, 0.9), vec3(0.66, 0.94, 0.95), mix(0.5, hash21(tt.id), tres));
   float gr = (1.0 - smoothstep(0.0015, 0.003 + fw, tt.edge)) * tres;
-  tile = mix(tile, vec3(0.86, 0.92, 0.92), gr * 0.3);
-  // stepped entry in the north lobe: two white-edged travertine steps, much shallower
+  tile = mix(tile, vec3(0.86, 0.92, 0.92), gr * 0.25);
   vec2 lobe = vec2(-177.4, 20.15 - 2.45);
   float lr = length(fp - lobe);
   float inLobe = step(fp.y, lobe.y + 0.4);
@@ -752,13 +765,14 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   tile = mix(tile, vec3(0.95), sedge);
   depth = mix(depth, 0.3, step1);
   depth = mix(depth, 0.6, step2);
-  float cs = caustic(fp * 2.4, t, fw * 2.4) * 0.8;
-  // turquoise: red is absorbed first, a touch of green next
-  vec3 absorb = exp(-vec3(0.8, 0.13, 0.085) * depth * 1.5);
-  s.albedo = tile * absorb * (0.8 + 1.5 * cs * g_sunVisPool(wp));
-  s.emissive = tile * absorb * vec3(0.05, 0.16, 0.2) * 0.6;
-  s.rough = 0.03;
-  s.height = h * (1.0 - smoothstep(0.02, 0.08, pfwidth(p)) * 0.6);
+  float cs = causticOrganic(fp * 1.6, t, fw * 1.6);
+  // turquoise over the shallows, rich teal-blue in the deep: red goes first, then green
+  vec3 absorb = exp(-vec3(0.95, 0.19, 0.11) * depth * 1.5);
+  s.albedo = tile * absorb * (0.78 + 0.7 * cs * g_sunVisPool(wp));
+  s.emissive = tile * absorb * vec3(0.04, 0.14, 0.19) * 0.6;
+  s.rough = 0.02;
+  s.clear = 1.0; s.ccRough = 0.02;
+  s.height = h * (1.0 - smoothstep(0.02, 0.1, pfwidth(p)) * 0.5);
   return s;
 }`,
   });
@@ -844,6 +858,51 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.albedo = uCloth * (0.9 + 0.1 * fbm3(wp * 4.0));
   s.rough = 0.9;
   s.height = weave * 0.0002;
+  return s;
+}`,
+  });
+}
+
+/** Coir doormat: coarse brown fibre with a dusty centre. */
+export function coir(): THREE.MeshStandardMaterial {
+  return pilotMaterial({
+    key: "coir",
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+  PS s = newPS();
+  vec2 q = wp.xz;
+  float f = vnoise2(q * vec2(260.0, 70.0)) * vnoise2(q * vec2(70.0, 260.0));
+  float n = fbm2(q * 6.0);
+  vec3 c = vec3(0.34, 0.22, 0.1) * (0.65 + 0.7 * f) * (0.85 + 0.3 * n);
+  c = mix(c, c * vec3(0.7, 0.66, 0.6), smoothstep(0.45, 0.8, fbm2(q * 2.0 + 3.0)) * 0.5);
+  s.albedo = c;
+  s.rough = 0.98;
+  s.height = f * 0.004;
+  return s;
+}`,
+  });
+}
+
+/** Mounded dark bed soil: crumbly loam, bark chips, a few pale pebbles and dry leaves. */
+export function soilMound(): THREE.MeshStandardMaterial {
+  return pilotMaterial({
+    key: "soilmound",
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+  PS s = newPS();
+  vec2 q = wp.xz + wp.y * 0.7;
+  float n = fbm2(q * 4.0);
+  float crumbs = vnoise2(q * 60.0);
+  vec3 c = vec3(0.1, 0.065, 0.04) * (0.7 + 0.6 * n) * (0.8 + 0.4 * crumbs);
+  float chip = smoothstep(0.72, 0.8, vnoise2(q * 18.0 + 4.0));
+  c = mix(c, vec3(0.3, 0.19, 0.1), chip * 0.6);
+  float peb = smoothstep(0.86, 0.9, vnoise2(q * 34.0 + 9.0));
+  c = mix(c, vec3(0.45, 0.42, 0.38), peb * 0.7);
+  float leaf = smoothstep(0.82, 0.86, vnoise2(q * 11.0 + 2.0));
+  c = mix(c, vec3(0.4, 0.27, 0.1), leaf * 0.55);
+  s.albedo = c;
+  s.rough = 0.97;
+  s.height = n * 0.02 + crumbs * 0.004 + chip * 0.003 + peb * 0.004;
   return s;
 }`,
   });

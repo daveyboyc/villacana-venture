@@ -97,7 +97,7 @@ async function boot(): Promise<void> {
     sun.color.copy(skyState.colour);
     sun.intensity = G.uSunIntensity.value;
     pipeline.sunColor.copy(skyState.colour).multiplyScalar(G.uSunIntensity.value / 7);
-    pipeline.shaftGain = store.value.time === "golden" ? 2.8 : 1.0;
+    pipeline.shaftGain = store.value.time === "golden" ? 2.6 : 1.0;
     pipeline.flare = store.value.time === "midday" ? 0.5 : 1;
     fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize);
     renderer.shadowMap.needsUpdate = true;

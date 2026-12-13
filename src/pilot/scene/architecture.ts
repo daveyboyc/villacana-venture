@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import polygonClipping, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import { REGISTRY } from "../data/registry";
+import { BOUNDS } from "../area";
 import { MeshBuilder } from "../util/mesh";
 import { mulberry32, hashString, type Rng } from "../util/rng";
 import { pointInPoly, signedArea, toWorld, type Frame, type P2 } from "../util/geom";
@@ -143,6 +144,9 @@ interface Builders {
   soffit: MeshBuilder;
   pane: MeshBuilder;
   awning: MeshBuilder;
+  shutterG: MeshBuilder;
+  coir: MeshBuilder;
+  hose: MeshBuilder;
 }
 
 /** Striped canvas awning over a ground-floor bay: sloped sheet plus a front valance. */
@@ -258,13 +262,13 @@ function shutterAjar(B: Builders, e: { p: P2; d: P2; n: P2 }, hinge: number, w: 
 }
 
 /** Louvred shutter panel (slats as thin boxes) between u0..u1, y0..y1, standing o0..o0+0.04 off the wall. */
-function shutter(B: Builders, box: Box6, u0: number, u1: number, y0: number, y1: number, o0: number): void {
+function shutter(B: Builders, box: Box6, u0: number, u1: number, y0: number, y1: number, o0: number, mb: MeshBuilder = B.timber): void {
   const t = 0.035;
-  box(B.timber, u0, u0 + 0.05, o0, o0 + t, y0, y1);
-  box(B.timber, u1 - 0.05, u1, o0, o0 + t, y0, y1);
-  box(B.timber, u0, u1, o0, o0 + t, y0, y0 + 0.06);
-  box(B.timber, u0, u1, o0, o0 + t, y1 - 0.06, y1);
-  for (let y = y0 + 0.08; y < y1 - 0.08; y += 0.055) box(B.timber, u0 + 0.04, u1 - 0.04, o0 + 0.005, o0 + t - 0.004, y, y + 0.035);
+  box(mb, u0, u0 + 0.05, o0, o0 + t, y0, y1);
+  box(mb, u1 - 0.05, u1, o0, o0 + t, y0, y1);
+  box(mb, u0, u1, o0, o0 + t, y0, y0 + 0.06);
+  box(mb, u0, u1, o0, o0 + t, y1 - 0.06, y1);
+  for (let y = y0 + 0.08; y < y1 - 0.08; y += 0.055) box(mb, u0 + 0.04, u1 - 0.04, o0 + 0.005, o0 + t - 0.004, y, y + 0.035);
 }
 
 /** Projecting window grille (reja) with a cornice and a tile ledge (IMG_2461, IMG_2686). */
@@ -329,6 +333,17 @@ function door(B: Builders, box: Box6, uc: number, w: number, rng: Rng): void {
   box(B.terra, uc - hw - 0.05, uc + hw + 0.05, 0, 0.34, 0.0, 0.11);
   // blank ceramic house-number tile (no names)
   box(B.ceramic, uc + hw + 0.32, uc + hw + 0.54, 0, 0.015, 1.55, 1.72);
+  // coir doormat on the threshold, with a darker bound edge
+  box(B.coir, uc - hw + 0.08, uc + hw - 0.08, 0.36, 0.86, 0.0, 0.018);
+  box(B.timberDark, uc - hw + 0.06, uc + hw - 0.06, 0.34, 0.36, 0.0, 0.02);
+  // light switch beside the frame, a small conduit box above it
+  box(B.painted, uc - hw - 0.4, uc - hw - 0.32, 0, 0.025, 1.18, 1.28);
+  box(B.painted, uc - hw - 0.385, uc - hw - 0.335, 0, 0.012, 1.28, 2.2);
+  // wall postbox on alternate doors
+  if (rng() < 0.55) {
+    box(B.ironG, uc + hw + 0.3, uc + hw + 0.58, 0, 0.1, 1.0, 1.32);
+    box(B.ironB, uc + hw + 0.34, uc + hw + 0.54, 0.1, 0.106, 1.24, 1.26);
+  }
 }
 
 /** Small terracotta-slot wall vent (air brick). */
@@ -343,6 +358,58 @@ function downpipe(B: Builders, box: Box6, u: number, H: number): void {
   for (let y = 0.6; y < H - 0.3; y += 1.2) box(B.ironB, u - 0.06, u + 0.06, 0.0, 0.05, y, y + 0.03);
   box(B.painted, u - 0.05, u + 0.12, 0.04, 0.16, 0.0, 0.14);
   box(B.painted, u - 0.11, u + 0.11, 0.0, 0.2, H - 0.22, H - 0.12);
+  // grey utility junction box beside the pipe, with water stain running under it
+  box(B.painted, u + 0.16, u + 0.42, 0, 0.09, 0.55, 0.88);
+}
+
+/** Side / rear walls that still face open ground: shuttered windows with deep reveals and sills, upper casements. */
+function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
+  const box = edgeBox(e);
+  const L = e.len;
+  if (L < 2.4) return;
+  const bays = Math.max(1, Math.floor((L - 0.6) / 2.7));
+  const step = L / bays;
+  const twoStorey = e.H > 4.5;
+  for (let b = 0; b < bays; b++) {
+    const uc = step * (b + 0.5);
+    const r = rng();
+    if (r < 0.62) {
+      windowUnit(B, box, uc, 0.8, 1.0, 2.0);
+      if (rng() < 0.55) {
+        // closed green louvred shutters
+        shutter(B, box, uc - 0.41, uc - 0.01, 1.01, 1.99, 0.03, B.shutterG);
+        shutter(B, box, uc + 0.01, uc + 0.41, 1.01, 1.99, 0.03, B.shutterG);
+      } else {
+        // shutters folded back flat against the wall either side
+        shutter(B, box, uc - 0.98, uc - 0.56, 1.01, 1.99, 0.0, B.shutterG);
+        shutter(B, box, uc + 0.56, uc + 0.98, 1.01, 1.99, 0.0, B.shutterG);
+      }
+    } else if (r < 0.8) {
+      windowUnit(B, box, uc, 0.5, 1.45, 1.95);
+      reja(B, box, uc, 0.5, 1.45, 1.95, 0.1);
+    }
+    if (twoStorey && rng() < 0.85) {
+      windowUnit(B, box, uc, 0.8, 3.55, 4.75);
+      if (rng() < 0.5) {
+        shutter(B, box, uc - 0.98, uc - 0.56, 3.56, 4.74, 0.0, B.shutterG);
+        shutter(B, box, uc + 0.56, uc + 0.98, 3.56, 4.74, 0.0, B.shutterG);
+      } else {
+        shutter(B, box, uc - 0.41, uc - 0.01, 3.56, 4.74, 0.03, B.timber);
+        shutter(B, box, uc + 0.01, uc + 0.41, 3.56, 4.74, 0.03, B.timber);
+      }
+    }
+    if (rng() < 0.3) vent(B, box, uc + 0.9, 0.3);
+  }
+  if (L > 3 && rng() < 0.6) downpipe(B, box, L - 0.25, e.H);
+}
+
+/** Whitewashed chimney stack with a little pantile hood. */
+function chimney(B: Builders, x: number, z: number, y0: number, h: number): void {
+  B.stucco.obox(x, z, 1, 0, 0.6, 0.48, y0, y0 + h);
+  B.painted.obox(x, z, 1, 0, 0.7, 0.58, y0 + h, y0 + h + 0.06);
+  for (const s of [-1, 1]) B.painted.obox(x + s * 0.24, z, 1, 0, 0.1, 0.4, y0 + h + 0.06, y0 + h + 0.3);
+  B.terra.obox(x, z, 1, 0, 0.8, 0.66, y0 + h + 0.3, y0 + h + 0.36);
+  B.roof.obox(x, z, 1, 0, 0.74, 0.6, y0 + h + 0.36, y0 + h + 0.44);
 }
 
 function balcony(B: Builders, box: Box6, uc: number, y: number): void {
@@ -429,12 +496,12 @@ function parapet(B: Builders, e: EdgeInfo): void {
   box(B.painted, -0.04, e.len + 0.04, -0.25, 0.04, e.H + 0.55, e.H + 0.62);
 }
 
-/** Barrel-tile eave rising from the facade top back over the roof (seen from the lane as a pitched roof). */
-function eave(B: Builders, e: EdgeInfo): void {
-  // a shallow pantile overhang over a short upstand: reads as a proper eave, never as a free-floating tilted slab
-  const over = 0.45;
-  const back = 0.95;
-  const rise = 0.36;
+/** Overhanging pantile roof pitched back from the facade top: timber rafter tails under the eave, a fascia row of
+ * curved tile ends, and a capped ridge. depth limits how far back the slope runs so narrow houses meet as a hip. */
+function eave(B: Builders, e: EdgeInfo, depth = 1.0): void {
+  const over = 0.55;
+  const back = Math.max(0.7, Math.min(2.2, depth));
+  const rise = (over + back) * 0.4;
   const y0 = e.H - 0.06;
   const P = (u: number, o: number): [number, number] => [e.p[0] + e.d[0] * u + e.n[0] * o, e.p[1] + e.d[1] * u + e.n[1] * o];
   const a = P(-0.05, over);
@@ -443,23 +510,28 @@ function eave(B: Builders, e: EdgeInfo): void {
   const d = P(-0.05, -back);
   const slope = Math.hypot(over + back, rise);
   B.roof.quadUV([a[0], y0, a[1]], [b[0], y0, b[1]], [c[0], y0 + rise, c[1]], [d[0], y0 + rise, d[1]], [0, 0], [e.len + 0.1, 0], [e.len + 0.1, slope], [0, slope]);
-  // underside (painted soffit) so the eave is solid from below
-  B.soffit.quad([b[0], y0 - 0.04, b[1]], [a[0], y0 - 0.04, a[1]], [d[0], y0 + rise - 0.04, d[1]], [c[0], y0 + rise - 0.04, c[1]]);
-  // whitewashed upstand closing the back of the slope, and the two triangular ends
-  {
-    const bx = edgeBox(e);
-    bx(B.stucco, -0.05, e.len + 0.05, -back - 0.16, -back + 0.02, e.H - 0.1, y0 + rise + 0.06);
-    bx(B.painted, -0.07, e.len + 0.07, -back - 0.2, -back + 0.06, y0 + rise + 0.06, y0 + rise + 0.12);
-    for (const u of [-0.05, e.len + 0.05]) {
-      const f = P(u, over);
-      const g = P(u, -back);
-      B.stucco.quad([f[0], y0 - 0.04, f[1]], [g[0], y0 - 0.04, g[1]], [g[0], y0 + rise - 0.03, g[1]], [f[0], y0 - 0.03, f[1]]);
-      B.stucco.quad([f[0], y0 - 0.03, f[1]], [g[0], y0 + rise - 0.03, g[1]], [g[0], y0 - 0.04, g[1]], [f[0], y0 - 0.04, f[1]]);
-    }
-  }
-  // fascia row of tile ends
+  // timber soffit boards so the eave is solid from below
+  B.soffit.quad([b[0], y0 - 0.05, b[1]], [a[0], y0 - 0.05, a[1]], [d[0], y0 + rise - 0.05, d[1]], [c[0], y0 + rise - 0.05, c[1]]);
   const box = edgeBox(e);
-  box(B.terra, -0.05, e.len + 0.05, over - 0.06, over, y0 - 0.12, y0);
+  // exposed rafter tails
+  for (let u = 0.18; u < e.len - 0.1; u += 0.5) box(B.timberDark, u - 0.045, u + 0.045, 0, over - 0.05, y0 - 0.17, y0 - 0.05);
+  // fascia board and a row of rounded tile ends along the drip edge
+  box(B.timberDark, -0.05, e.len + 0.05, over - 0.06, over - 0.02, y0 - 0.12, y0 - 0.02);
+  for (let u = 0.0; u < e.len; u += 0.21) {
+    box(B.terra, u + 0.02, u + 0.19, over - 0.03, over + 0.04, y0 - 0.02, y0 + 0.05);
+    box(B.terra, u + 0.05, u + 0.16, over - 0.03, over + 0.04, y0 + 0.05, y0 + 0.09);
+  }
+  // capped ridge along the top of the slope plus a whitewashed upstand behind it
+  box(B.stucco, -0.05, e.len + 0.05, -back - 0.14, -back + 0.02, e.H - 0.1, y0 + rise);
+  box(B.terra, -0.06, e.len + 0.06, -back - 0.12, -back + 0.1, y0 + rise - 0.02, y0 + rise + 0.07);
+  box(B.terra, -0.06, e.len + 0.06, -back - 0.08, -back + 0.06, y0 + rise + 0.07, y0 + rise + 0.12);
+  // triangular whitewashed ends
+  for (const u of [-0.05, e.len + 0.05]) {
+    const f = P(u, over);
+    const g = P(u, -back);
+    B.stucco.quad([f[0], y0 - 0.05, f[1]], [g[0], y0 - 0.05, g[1]], [g[0], y0 + rise - 0.03, g[1]], [f[0], y0 - 0.03, f[1]]);
+    B.stucco.quad([f[0], y0 - 0.03, f[1]], [g[0], y0 + rise - 0.03, g[1]], [g[0], y0 - 0.05, g[1]], [f[0], y0 - 0.05, f[1]]);
+  }
 }
 
 /** Wall with a round-arched opening, extruded thick along the frame axis starting at along = a. */
@@ -495,6 +567,7 @@ export function buildArchitecture(M: Mats): Architecture {
     stucco: new MeshBuilder(), painted: new MeshBuilder(), glass: new MeshBuilder(), timber: new MeshBuilder(), timberDark: new MeshBuilder(),
     ironG: new MeshBuilder(), ironB: new MeshBuilder(), terra: new MeshBuilder(), roof: new MeshBuilder(), lantern: new MeshBuilder(),
     ceramic: new MeshBuilder(), rubber: new MeshBuilder(), soffit: new MeshBuilder(), pane: new MeshBuilder(), awning: new MeshBuilder(),
+    shutterG: new MeshBuilder(), coir: new MeshBuilder(), hose: new MeshBuilder(),
   };
   const bulbs: { x: number; y: number; z: number }[] = [];
   const lanterns: LanternSpot[] = [];
@@ -583,8 +656,25 @@ export function buildArchitecture(M: Mats): Architecture {
           const dist = Math.hypot(tx, tz);
           if (kind === "back" && dist < 30 && (tx * n[0] + tz * n[1]) / dist > 0.55 && len > 2.5) kind = "pool";
         }
-        if (inRect(RECTS[0], mx, mz, 0.6) || inRect(RECTS[1], mx, mz, 0.8) || inRect(RECTS[3], mx, mz, 0.8)) kind = "back";
+        const passageWall = inRect(RECTS[0], mx, mz, 0.6) || inRect(RECTS[1], mx, mz, 0.8) || inRect(RECTS[3], mx, mz, 0.8);
+        if (passageWall) kind = "back";
         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
+        // how deep the house runs behind this wall (for the roof pitch)
+        let depth = 0.2;
+        {
+          const cx0 = (p[0] + q[0]) / 2;
+          const cz0 = (p[1] + q[1]) / 2;
+          while (depth < 8 && pointInPoly(cx0 - n[0] * depth, cz0 - n[1] * depth, outer)) depth += 0.2;
+        }
+        if (kind === "back" && !passageWall && ring === rings[0] && len > 2.4) {
+          // a side wall that faces open ground near the pilot gets windows too (no blank boxes)
+          const ox = (p[0] + q[0]) / 2 + n[0] * 1.6;
+          const oz = (p[1] + q[1]) / 2 + n[1] * 1.6;
+          const near = ox > BOUNDS.x0 - 12 && ox < BOUNDS.x1 + 12 && oz > BOUNDS.z0 - 12 && oz < BOUNDS.z1 + 12;
+          let open = near && !insideMasses(masses, ox, oz);
+          for (const r of RECTS) if (inRect(r, ox, oz, 0.6)) open = false;
+          if (open) detailBack(B, e, mulberry32(hashString("b" + p[0].toFixed(2) + "," + p[1].toFixed(2))));
+        }
         if (kind === "lane" || kind === "pool") {
           const rng = mulberry32(hashString(p[0].toFixed(2) + "," + p[1].toFixed(2)));
           detailFacade(B, e, rng, lanterns);
@@ -593,9 +683,16 @@ export function buildArchitecture(M: Mats): Architecture {
         if (i < 0 || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
         } else if (pitched || kind === "lane" || kind === "pool") {
-          if (len > 0.8) eave(B, e);
+          if (len > 0.8) eave(B, e, depth / 2 - 0.05);
         } else if (len > 0.3) parapet(B, e);
       }
+    }
+    // chimney on larger pitched houses
+    if (pitched && Math.abs(signedArea(outer)) > 28 && pointInPoly(cx, cz, outer)) {
+      const cr = mulberry32(hashString("ch" + cx.toFixed(1)));
+      const jx = cx + (cr() - 0.5) * 1.5;
+      const jz = cz + (cr() - 0.5) * 1.5;
+      if (pointInPoly(jx, jz, outer)) chimney(B, jx, jz, H - 0.1, 1.7 + cr() * 0.5);
     }
     // roof cap
     try {
@@ -916,6 +1013,9 @@ export function buildArchitecture(M: Mats): Architecture {
   }
   add(B.ceramic, M.ceramicBlue, false, "ceramic");
   add(B.awning, M.awning, true, "awnings");
+  add(B.shutterG, M.timberGreen, true, "shutters-green");
+  add(B.coir, M.coir, false, "doormats");
+  add(B.hose, M.hose, true, "hose");
   add(B.rubber, M.rubber, false, "rubber");
   for (const g of archGeoms) {
     const m = new THREE.Mesh(g, M.stucco);

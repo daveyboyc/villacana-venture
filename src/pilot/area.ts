@@ -35,7 +35,7 @@ export interface HeroCam {
  * (plus or minus 2 to 6 m); only H6 is a solved pose (data/photo_poses.json, IMG_2204, 0.79 m held-out).
  */
 export const HEROES: HeroCam[] = [
-  { id: "H1", label: "Into the sun", photo: "IMG_2520", x: -155.81, z: 39.66, yaw: 241, pitch: 1, fov: 62, sunEl: 19, sunAz: 246, note: "Covered walkway from the top of the portal steps, looking west to the arch" },
+  { id: "H1", label: "Into the sun", photo: "IMG_2520", x: -155.81, z: 39.66, yaw: 241, pitch: 1, fov: 62, sunEl: 20, sunAz: 233, note: "Covered walkway from the top of the portal steps, looking west to the arch" },
   { id: "H2", label: "Portal steps", photo: "IMG_2459", x: -153.56, z: 38.15, yaw: 240, pitch: -13, fov: 62, note: "White-nosed steps and the red ramp at the walkway portal" },
   { id: "H3", label: "Junction", photo: "IMG_2540", x: -146.3, z: 53.25, yaw: 239, pitch: 0, fov: 62, ev: 0.2, note: "Elena/Cervantes junction, looking west along Cervantes" },
   { id: "H4", label: "Calle Miguel", photo: "IMG_2541", x: -170.51, z: 69.21, yaw: 162, pitch: 3, fov: 62, note: "Inside the Calle Miguel covered passage" },

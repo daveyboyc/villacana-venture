@@ -25,9 +25,9 @@ export const LOOKS: Record<TimePreset, SkyLook> = {
   golden: {
     when: "2026-10-10T17:10:00Z",
     label: "Golden hour",
-    horizon: [1.0, 0.62, 0.34],
-    mid: [0.52, 0.7, 1.0],
-    zenith: [0.09, 0.32, 1.0],
+    horizon: [1.0, 0.6, 0.3],
+    mid: [0.36, 0.66, 1.0],
+    zenith: [0.05, 0.3, 0.92],
     glow: [1.0, 0.52, 0.2],
     ground: [0.22, 0.15, 0.11],
     sunPower: 8.5,
@@ -108,9 +108,13 @@ vec3 skyRad(vec3 d) {
   vec2 sxz = normalize(uSunDir.xz + 1e-4);
   vec2 dxz = normalize(d.xz + 1e-4);
   float toward = dot(sxz, dxz) * 0.5 + 0.5;
-  vec3 hor = mix(uSkyHorizon * vec3(0.92, 0.98, 1.12) + vec3(0.0, 0.04, 0.12), uSkyHorizon * 1.08, toward);
-  vec3 col = mix(hor, uSkyMid, smoothstep(0.0, 0.3, up));
-  col = mix(col, uSkyZenith, smoothstep(0.18, 0.85, up));
+  // away from the sun the horizon is a softer peach-gold; toward it a glowing amber. Never pink.
+  vec3 hor = mix(uSkyHorizon * vec3(1.05, 1.08, 1.0), uSkyHorizon * 1.12, toward);
+  // pale gold band just above the horizon: orange -> gold -> cyan-azure passes through no grey/lavender blend
+  vec3 gold = mix(hor, vec3(1.0, 0.9, 0.62) * max(max(hor.r, hor.g), 0.6), 0.55);
+  vec3 col = mix(hor, gold, smoothstep(0.0, 0.06, up));
+  col = mix(col, uSkyMid, smoothstep(0.04, 0.3, up));
+  col = mix(col, uSkyZenith, smoothstep(0.22, 0.9, up));
   float lowSky = 1.0 - 0.55 * clamp(d.y * 2.5, 0.0, 1.0);
   col += uSkyGlow * (pow(mu, 4.0) * 0.45 + pow(mu, 32.0) * 1.4 + pow(mu, 400.0) * 4.0) * lowSky;
   col = mix(col, uSkyGround, smoothstep(0.0, -0.1, d.y));
@@ -125,8 +129,8 @@ export function skyRadCPU(d: [number, number, number], look: SkyLook, sunDir: TH
     const k = Math.min(Math.max((x - a) / (b - a), 0), 1);
     return k * k * (3 - 2 * k);
   };
-  const t1 = ss(0, 0.3, up);
-  const t2 = ss(0.18, 0.85, up);
+  const t1 = ss(0.04, 0.3, up);
+  const t2 = ss(0.22, 0.9, up);
   const lowSky = 1 - 0.55 * Math.min(Math.max(d[1] * 2.5, 0), 1);
   const g = (Math.pow(mu, 4) * 0.45 + Math.pow(mu, 32) * 1.4 + Math.pow(mu, 400) * 4) * lowSky;
   const gt = (() => {
