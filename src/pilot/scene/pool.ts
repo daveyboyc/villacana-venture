@@ -147,7 +147,7 @@ export function buildPool(M: Mats): PoolBuild {
       const az = z0 + (z1 - z0) * t0;
       const bx = x0 + (x1 - x0) * t1;
       const bz = z0 + (z1 - z0) * t1;
-      fg.quad([ax, 0.06, az], [bx, 0.06, bz], [bx, 1.08, bz], [ax, 1.08, az]);
+      fg.quadUV([ax, 0.06, az], [bx, 0.06, bz], [bx, 1.08, bz], [ax, 1.08, az], [0, 0], [1, 0], [1, 1], [0, 1]);
       // brushed-steel spigot posts with two glass clamps each
       const ux = (bx - ax) / Math.hypot(bx - ax, bz - az);
       const uz = (bz - az) / Math.hypot(bx - ax, bz - az);
@@ -216,6 +216,38 @@ export function buildPool(M: Mats): PoolBuild {
       m.castShadow = true;
       group.add(m);
     }
+  }
+  // parasols with white tables on the lawn beyond the fence (IMG_2204)
+  {
+    const canopy: THREE.BufferGeometry[] = [];
+    const poles: THREE.BufferGeometry[] = [];
+    for (const [x, z, r] of [[-169.4, 14.2, 1.25], [-169.2, 24.6, 1.35]] as const) {
+      const c = new THREE.ConeGeometry(r, 0.42, 8, 1, true);
+      c.translate(x, 2.38, z);
+      canopy.push(c);
+      const v = new THREE.CylinderGeometry(r * 0.98, r, 0.12, 8, 1, true);
+      v.translate(x, 2.12, z);
+      canopy.push(v);
+      const p = new THREE.CylinderGeometry(0.025, 0.025, 2.6, 8);
+      p.translate(x, 1.3, z);
+      poles.push(p);
+      const t = new THREE.CylinderGeometry(0.42, 0.42, 0.04, 20);
+      t.translate(x, 0.72, z);
+      poles.push(t);
+      const l = new THREE.CylinderGeometry(0.035, 0.05, 0.7, 8);
+      l.translate(x, 0.35, z);
+      poles.push(l);
+      obstacles.push({ x, z, r: 0.5 });
+    }
+    const cm2 = new THREE.Mesh(mergeGeoms(canopy), M.cushion);
+    (cm2.material as THREE.Material).side = THREE.DoubleSide;
+    cm2.castShadow = true;
+    cm2.receiveShadow = true;
+    group.add(cm2);
+    const pm = new THREE.Mesh(mergeGeoms(poles), M.lounger);
+    pm.castShadow = true;
+    pm.receiveShadow = true;
+    group.add(pm);
   }
   // pump / skimmer box (registry pump_box)
   {

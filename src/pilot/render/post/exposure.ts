@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { makePass, makeRT, runPass } from "./fullscreen";
 
 const EXP_FRAG = /* glsl */ `
-uniform sampler2D tColor; uniform sampler2D tPrev; uniform float uDt; uniform float uFirst; uniform float uKey; uniform vec2 uSize;
+uniform sampler2D tColor; uniform sampler2D tG; uniform sampler2D tPrev; uniform float uDt; uniform float uFirst; uniform float uKey; uniform vec2 uSize;
 varying vec2 vUv;
 float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 void main(){
@@ -17,6 +17,9 @@ void main(){
     // highlights count a little more so a bright sun-lit wall holds the exposure down
     // highlights weigh much more so sunlit patches hold the exposure and the shade falls deep
     float hw = 1.0 + 3.0 * smoothstep(0.6, 4.0, l);
+    // the open sky barely moves the iris: expose for the place, let the sky glow
+    float sky = 1.0 - step(0.01, textureLod(tG, uv, 0.0).b);
+    hw *= mix(1.0, 0.2, sky);
     sum += log2(l + 0.01) * w * hw; wsum += w * hw;
   }
   float avg = exp2(sum / wsum);
@@ -35,7 +38,7 @@ export class ExposurePass {
   private first = 1;
 
   constructor() {
-    this.mat = makePass(EXP_FRAG, { tColor: { value: null }, tPrev: { value: null }, uDt: { value: 0.016 }, uFirst: { value: 1 }, uKey: { value: 0.12 }, uSize: { value: new THREE.Vector2(1, 1) } });
+    this.mat = makePass(EXP_FRAG, { tColor: { value: null }, tG: { value: null }, tPrev: { value: null }, uDt: { value: 0.016 }, uFirst: { value: 1 }, uKey: { value: 0.12 }, uSize: { value: new THREE.Vector2(1, 1) } });
   }
 
   get texture(): THREE.Texture {
@@ -43,9 +46,10 @@ export class ExposurePass {
   }
 
   /** Metres the scene; `colour` must have mipmaps. Call once per displayed frame. */
-  render(r: THREE.WebGLRenderer, colour: THREE.Texture, w: number, h: number, dt: number): void {
+  render(r: THREE.WebGLRenderer, colour: THREE.Texture, w: number, h: number, dt: number, gbuf: THREE.Texture): void {
     const u = this.mat.uniforms;
     u.tColor.value = colour;
+    u.tG.value = gbuf;
     u.tPrev.value = this.a.texture;
     u.uDt.value = Math.min(dt, 0.1);
     u.uFirst.value = this.first;

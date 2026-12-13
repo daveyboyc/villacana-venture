@@ -9,6 +9,16 @@ import {
   inRect, laneProject, laneRings, rectRing, type Lane,
 } from "./site";
 import type { Mats } from "./materials";
+import { mergeGeoms } from "./foliage";
+
+/** Smooth turned iron parts (lantern caps, finials, chain links) collected while building, merged at the end. */
+let IRON_SMOOTH: THREE.BufferGeometry[] = [];
+
+function latheAt(profile: [number, number][], x: number, y: number, z: number, seg = 28): THREE.BufferGeometry {
+  const g = new THREE.LatheGeometry(profile.map(([r, h]) => new THREE.Vector2(r, h)), seg);
+  g.translate(x, y, z);
+  return g;
+}
 
 export interface EdgeInfo {
   p: P2;
@@ -132,6 +142,52 @@ interface Builders {
   rubber: MeshBuilder;
   soffit: MeshBuilder;
   pane: MeshBuilder;
+  awning: MeshBuilder;
+}
+
+/** Striped canvas awning over a ground-floor bay: sloped sheet plus a front valance. */
+function awningOver(B: Builders, e: { p: P2; d: P2; n: P2 }, u0: number, u1: number, y: number, out: number): void {
+  const P = (u: number, o: number): [number, number] => [e.p[0] + e.d[0] * u + e.n[0] * o, e.p[1] + e.d[1] * u + e.n[1] * o];
+  const a = P(u0, 0.02);
+  const b = P(u1, 0.02);
+  const c = P(u1, out);
+  const d = P(u0, out);
+  const yl = y - out * 0.38;
+  B.awning.quad([a[0], y, a[1]], [d[0], yl, d[1]], [c[0], yl, c[1]], [b[0], y, b[1]]);
+  B.awning.quad([d[0], yl, d[1]], [d[0], yl - 0.2, d[1]], [c[0], yl - 0.2, c[1]], [c[0], yl, c[1]]);
+  // iron arms
+  const box = edgeBox(e);
+  for (const u of [u0 + 0.05, u1 - 0.05]) box(B.ironB, u - 0.01, u + 0.01, 0.0, out, yl - 0.02, yl);
+}
+
+/** Timber balcony with dark iron railings under a terracotta pantile canopy on timber brackets (IMG_2204). */
+function timberBalcony(B: Builders, e: { p: P2; d: P2; n: P2 }, uc: number, y: number, w: number): void {
+  const box = edgeBox(e);
+  const hw = w / 2;
+  windowUnit(B, box, uc, 0.85, y + 0.1, y + 2.15);
+  box(B.timberDark, uc - hw, uc + hw, 0, 0.95, y - 0.12, y);
+  for (const u of [uc - hw + 0.1, uc, uc + hw - 0.1]) box(B.timberDark, u - 0.05, u + 0.05, 0, 0.85, y - 0.3, y - 0.12);
+  box(B.timber, uc - hw, uc + hw, 0.88, 0.95, y + 0.95, y + 1.0);
+  for (let u = uc - hw + 0.04; u <= uc + hw - 0.03; u += 0.12) box(B.ironB, u - 0.009, u + 0.009, 0.9, 0.92, y, y + 0.95);
+  for (const s of [-1, 1]) {
+    box(B.timber, uc + s * hw - 0.035, uc + s * hw + 0.035, 0.0, 0.95, y + 0.95, y + 1.0);
+    for (let o = 0.08; o < 0.9; o += 0.12) box(B.ironB, uc + s * hw - 0.009, uc + s * hw + 0.009, o - 0.009, o + 0.009, y, y + 0.95);
+  }
+  // pantile canopy
+  const P = (u: number, o: number): [number, number] => [e.p[0] + e.d[0] * u + e.n[0] * o, e.p[1] + e.d[1] * u + e.n[1] * o];
+  const yt = y + 2.55;
+  const a = P(uc - hw - 0.15, 0.0);
+  const b = P(uc + hw + 0.15, 0.0);
+  const c = P(uc + hw + 0.15, 1.15);
+  const d = P(uc - hw - 0.15, 1.15);
+  const sl = Math.hypot(1.15, 0.42);
+  B.roof.quadUV([d[0], yt - 0.42, d[1]], [c[0], yt - 0.42, c[1]], [b[0], yt, b[1]], [a[0], yt, a[1]], [0, 0], [w + 0.3, 0], [w + 0.3, sl], [0, sl]);
+  B.soffit.quad([a[0], yt - 0.05, a[1]], [b[0], yt - 0.05, b[1]], [c[0], yt - 0.46, c[1]], [d[0], yt - 0.46, d[1]]);
+  box(B.terra, uc - hw - 0.15, uc + hw + 0.15, 1.08, 1.15, yt - 0.5, yt - 0.42);
+  for (const s of [-1, 1]) {
+    box(B.timberDark, uc + s * (hw + 0.05) - 0.05, uc + s * (hw + 0.05) + 0.05, 0, 1.05, yt - 0.5, yt - 0.42);
+    box(B.timberDark, uc + s * (hw + 0.05) - 0.04, uc + s * (hw + 0.05) + 0.04, 0, 0.08, yt - 1.1, yt - 0.42);
+  }
 }
 
 /** Wrought-iron hanging lantern: four corner posts, bottom plate, top band, stepped roof and finial, amber glass panes,
@@ -142,19 +198,36 @@ function hangingLantern(B: Builders, cx: number, cz: number, ax: number, az: num
   const at = (u: number, v: number): [number, number] => [cx + ax * u + cxz * v, cz + az * u + czz * v];
   const H = 0.5;
   const hw = 0.13;
-  B.ironB.obox(cx, cz, ax, az, 0.014, 0.014, yb + H + 0.2, yTop);
-  // chain links suggested by small boxes along the rod
-  for (let y = yb + H + 0.24; y < yTop - 0.04; y += 0.09) B.ironB.obox(cx, cz, ax, az, 0.03, 0.008, y, y + 0.05);
   for (const [u, v] of [[-hw, -hw], [hw, -hw], [hw, hw], [-hw, hw]] as const) {
     const [x, z] = at(u, v);
     B.ironB.obox(x, z, ax, az, 0.022, 0.022, yb, yb + H);
   }
-  B.ironB.obox(cx, cz, ax, az, 0.3, 0.3, yb - 0.035, yb);
-  B.ironB.obox(cx, cz, ax, az, 0.16, 0.16, yb - 0.09, yb - 0.035);
-  B.ironB.obox(cx, cz, ax, az, 0.32, 0.32, yb + H, yb + H + 0.035);
-  B.ironB.obox(cx, cz, ax, az, 0.24, 0.24, yb + H + 0.035, yb + H + 0.08);
-  B.ironB.obox(cx, cz, ax, az, 0.15, 0.15, yb + H + 0.08, yb + H + 0.13);
-  B.ironB.obox(cx, cz, ax, az, 0.06, 0.06, yb + H + 0.13, yb + H + 0.21);
+  // thin square frames top and bottom of the glazing
+  B.ironB.obox(cx, cz, ax, az, 0.29, 0.29, yb - 0.012, yb + 0.012);
+  B.ironB.obox(cx, cz, ax, az, 0.29, 0.29, yb + H - 0.012, yb + H + 0.012);
+  // smooth turned iron: a flared, tapering bell cap with a ball finial, a hanging ring, a chain to a ceiling rose,
+  // and a tapered drop with a small finial under the body (IMG_2520)
+  const yt = yb + H + 0.012;
+  IRON_SMOOTH.push(
+    latheAt([[0.0, 0.0], [0.205, 0.0], [0.212, 0.012], [0.2, 0.026], [0.165, 0.05], [0.12, 0.085], [0.082, 0.122], [0.055, 0.155], [0.04, 0.18], [0.034, 0.2], [0.042, 0.215], [0.046, 0.23], [0.036, 0.245], [0.0, 0.25]], cx, yt, cz),
+  );
+  const fin = new THREE.SphereGeometry(0.03, 16, 12);
+  fin.translate(cx, yt + 0.275, cz);
+  IRON_SMOOTH.push(fin);
+  const ring = new THREE.TorusGeometry(0.028, 0.006, 8, 20);
+  ring.rotateY(Math.atan2(az, ax));
+  ring.translate(cx, yt + 0.33, cz);
+  IRON_SMOOTH.push(ring);
+  let k = 0;
+  for (let y = yt + 0.37; y < yTop - 0.07; y += 0.042) {
+    const link = new THREE.TorusGeometry(0.019, 0.0045, 6, 14);
+    link.scale(0.7, 1.25, 1);
+    link.rotateY(k++ % 2 ? Math.atan2(az, ax) : Math.atan2(az, ax) + Math.PI / 2);
+    link.translate(cx, y, cz);
+    IRON_SMOOTH.push(link);
+  }
+  IRON_SMOOTH.push(latheAt([[0.0, -0.06], [0.03, -0.058], [0.055, -0.045], [0.075, -0.02], [0.085, 0.0], [0.0, 0.0]], cx, yTop, cz));
+  IRON_SMOOTH.push(latheAt([[0.0, -0.11], [0.012, -0.1], [0.022, -0.075], [0.06, -0.045], [0.15, -0.015], [0.19, -0.005], [0.19, 0.0], [0.0, 0.0]], cx, yb - 0.012, cz));
   // glazing bars across each face
   for (const y of [yb + H * 0.5]) {
     for (const s of [-1, 1]) {
@@ -318,7 +391,10 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
       windowUnit(B, box, uc, 0.6, 1.25, 1.85);
       reja(B, box, uc, 0.6, 1.25, 1.85, 0.12);
     }
-    if (twoStorey) {
+    if (e.kind === "pool" && r < 0.78 && rng() < 0.6) awningOver(B, e, uc - Math.min(1.0, step * 0.42), uc + Math.min(1.0, step * 0.42), 2.45, 1.15);
+    if (twoStorey && e.kind === "pool" && rng() < 0.5) {
+      timberBalcony(B, e, uc, 3.3, Math.min(1.9, step * 0.8));
+    } else if (twoStorey) {
       const r2 = rng();
       if (r2 < 0.55) {
         windowUnit(B, box, uc, 0.9, 3.55, 4.85);
@@ -355,9 +431,10 @@ function parapet(B: Builders, e: EdgeInfo): void {
 
 /** Barrel-tile eave rising from the facade top back over the roof (seen from the lane as a pitched roof). */
 function eave(B: Builders, e: EdgeInfo): void {
-  const over = 0.42;
-  const back = 1.7;
-  const rise = 0.75;
+  // a shallow pantile overhang over a short upstand: reads as a proper eave, never as a free-floating tilted slab
+  const over = 0.45;
+  const back = 0.95;
+  const rise = 0.36;
   const y0 = e.H - 0.06;
   const P = (u: number, o: number): [number, number] => [e.p[0] + e.d[0] * u + e.n[0] * o, e.p[1] + e.d[1] * u + e.n[1] * o];
   const a = P(-0.05, over);
@@ -368,6 +445,18 @@ function eave(B: Builders, e: EdgeInfo): void {
   B.roof.quadUV([a[0], y0, a[1]], [b[0], y0, b[1]], [c[0], y0 + rise, c[1]], [d[0], y0 + rise, d[1]], [0, 0], [e.len + 0.1, 0], [e.len + 0.1, slope], [0, slope]);
   // underside (painted soffit) so the eave is solid from below
   B.soffit.quad([b[0], y0 - 0.04, b[1]], [a[0], y0 - 0.04, a[1]], [d[0], y0 + rise - 0.04, d[1]], [c[0], y0 + rise - 0.04, c[1]]);
+  // whitewashed upstand closing the back of the slope, and the two triangular ends
+  {
+    const bx = edgeBox(e);
+    bx(B.stucco, -0.05, e.len + 0.05, -back - 0.16, -back + 0.02, e.H - 0.1, y0 + rise + 0.06);
+    bx(B.painted, -0.07, e.len + 0.07, -back - 0.2, -back + 0.06, y0 + rise + 0.06, y0 + rise + 0.12);
+    for (const u of [-0.05, e.len + 0.05]) {
+      const f = P(u, over);
+      const g = P(u, -back);
+      B.stucco.quad([f[0], y0 - 0.04, f[1]], [g[0], y0 - 0.04, g[1]], [g[0], y0 + rise - 0.03, g[1]], [f[0], y0 - 0.03, f[1]]);
+      B.stucco.quad([f[0], y0 - 0.03, f[1]], [g[0], y0 + rise - 0.03, g[1]], [g[0], y0 - 0.04, g[1]], [f[0], y0 - 0.04, f[1]]);
+    }
+  }
   // fascia row of tile ends
   const box = edgeBox(e);
   box(B.terra, -0.05, e.len + 0.05, over - 0.06, over, y0 - 0.12, y0);
@@ -405,13 +494,14 @@ export function buildArchitecture(M: Mats): Architecture {
   const B: Builders = {
     stucco: new MeshBuilder(), painted: new MeshBuilder(), glass: new MeshBuilder(), timber: new MeshBuilder(), timberDark: new MeshBuilder(),
     ironG: new MeshBuilder(), ironB: new MeshBuilder(), terra: new MeshBuilder(), roof: new MeshBuilder(), lantern: new MeshBuilder(),
-    ceramic: new MeshBuilder(), rubber: new MeshBuilder(), soffit: new MeshBuilder(), pane: new MeshBuilder(),
+    ceramic: new MeshBuilder(), rubber: new MeshBuilder(), soffit: new MeshBuilder(), pane: new MeshBuilder(), awning: new MeshBuilder(),
   };
   const bulbs: { x: number; y: number; z: number }[] = [];
   const lanterns: LanternSpot[] = [];
   const climbers: ClimberSpot[] = [];
   const beds: BedSpot[] = [];
   const signs: Architecture["signs"] = [];
+  IRON_SMOOTH = [];
 
   // 1. Registry masses minus the clearance buffers.
   const buffers = clipBuffers();
@@ -502,7 +592,7 @@ export function buildArchitecture(M: Mats): Architecture {
         }
         if (i < 0 || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
-        } else if (pitched || kind === "lane") {
+        } else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e);
         } else if (len > 0.3) parapet(B, e);
       }
@@ -817,7 +907,15 @@ export function buildArchitecture(M: Mats): Architecture {
       group.add(m);
     }
   }
+  if (IRON_SMOOTH.length) {
+    const m = new THREE.Mesh(mergeGeoms(IRON_SMOOTH), M.ironBlack);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    m.name = "lantern-iron";
+    group.add(m);
+  }
   add(B.ceramic, M.ceramicBlue, false, "ceramic");
+  add(B.awning, M.awning, true, "awnings");
   add(B.rubber, M.rubber, false, "rubber");
   for (const g of archGeoms) {
     const m = new THREE.Mesh(g, M.stucco);

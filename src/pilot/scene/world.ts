@@ -188,13 +188,13 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     G.uCoverA.value[i].set(c[0], c[1], c[2], c[3]);
     G.uCoverB.value[i].set(c[4], c[5], c[6], c[7]);
   });
-  const airs: AirBox[] = covers.map((c) => ({ cx: c[0], cz: c[1], ax: c[2], az: c[3], halfLen: c[4] + 1.2, halfWidth: c[5] + 0.2, height: c[6] + 0.2, density: 0.045 }));
+  const airs: AirBox[] = covers.map((c) => ({ cx: c[0], cz: c[1], ax: c[2], az: c[3], halfLen: c[4] + 1.2, halfWidth: c[5] + 0.2, height: c[6] + 0.2, density: 0.32 }));
   {
     // dusty air in the court and the pergola garden, where the low sun comes in
     const a0 = WALK_COURT.a0;
     const a1 = WALK_GARDEN.a0 + 12;
     const [gx, gz] = toWorld(WALK, (a0 + a1) / 2, 0);
-    airs.push({ cx: gx, cz: gz, ax: WALK.ax, az: WALK.az, halfLen: (a1 - a0) / 2, halfWidth: WALK_COURT.hw + 0.2, height: 3.6, density: 0.03 });
+    airs.push({ cx: gx, cz: gz, ax: WALK.ax, az: WALK.az, halfLen: (a1 - a0) / 2, halfWidth: WALK_COURT.hw + 0.2, height: 3.6, density: 0.26 });
   }
   const coverAt = (x: number, z: number): number => {
     for (const c of covers) {

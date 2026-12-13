@@ -7,6 +7,7 @@ import { ExposurePass } from "./post/exposure";
 import { makePass, runPass } from "./post/fullscreen";
 import { ShaftPass, type AirBox } from "./post/shafts";
 import { SSRPass } from "./post/ssr";
+import { G } from "./globals";
 
 export interface FrameParams {
   time: number;
@@ -53,6 +54,8 @@ export class Pipeline {
   preRender: Array<(r: THREE.WebGLRenderer, scene: THREE.Scene, cam: THREE.PerspectiveCamera) => void> = [];
   debug: string | null = null;
   fixedExposure: number | null = null;
+  /** per-view exposure bias (EV) added to the user's setting */
+  viewEV = 0;
   private sunUV = new THREE.Vector3();
   private sunTmp = new THREE.Vector3();
   camera: THREE.PerspectiveCamera | null = null;
@@ -155,6 +158,7 @@ export class Pipeline {
     const s = this.settings();
     for (const hook of this.preRender) hook(r, scene, camera);
     this.camera = camera;
+    G.uExpTex.value = this.exposure.texture;
 
     r.setRenderTarget(this.sceneRT);
     r.setClearColor(0x000000, 1);
@@ -188,7 +192,7 @@ export class Pipeline {
   finishFrom(hdr: THREE.Texture, f: FrameParams, s: Settings): void {
     const r = this.renderer;
     this.bloom.render(r, hdr, this.width, this.height);
-    this.exposure.render(r, this.comp.merged.texture, this.width, this.height, f.dt);
+    this.exposure.render(r, this.comp.merged.texture, this.width, this.height, f.dt, this.sceneRT.textures[1]);
     if (this.debug) {
       const m = this.debugMat.uniforms;
       let tex: THREE.Texture = hdr;
@@ -228,13 +232,14 @@ export class Pipeline {
       const dir = this.sunTmp.copy(this.sun.position).sub(this.sun.target.position).normalize();
       const p = dir.clone().multiplyScalar(300).add(this.camera.position).project(this.camera);
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion);
-      if (fwd.dot(dir) > 0 && Math.abs(p.x) < 1.3 && Math.abs(p.y) < 1.3) this.sunUV.set(p.x * 0.5 + 0.5, p.y * 0.5 + 0.5, 1);
+      if (fwd.dot(dir) > 0 && Math.abs(p.x) < 0.98 && Math.abs(p.y) < 0.98) this.sunUV.set(p.x * 0.5 + 0.5, p.y * 0.5 + 0.5, 1);
     }
     this.comp.finish(r, hdr, this.bloom.output, this.exposure.texture, {
+      gbuf: this.sceneRT.textures[1],
       sunUV: this.sunUV,
       sunCol: this.sunColor,
       flare: this.flare,
-      ev: s.exposure,
+      ev: s.exposure + this.viewEV,
       bodycam: s.bodycam,
       sharp: s.sharpness,
       grain: s.grain ? 0.019 : 0,

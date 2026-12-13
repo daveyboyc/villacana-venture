@@ -7,6 +7,8 @@ import type { TimePreset } from "../config";
 export interface SkyLook {
   when: string;
   horizon: [number, number, number];
+  /** colour about 20 degrees up: keeps the warm-to-blue blend luminous instead of greying it */
+  mid: [number, number, number];
   zenith: [number, number, number];
   glow: [number, number, number];
   ground: [number, number, number];
@@ -23,9 +25,10 @@ export const LOOKS: Record<TimePreset, SkyLook> = {
   golden: {
     when: "2026-10-10T17:10:00Z",
     label: "Golden hour",
-    horizon: [0.95, 0.72, 0.55],
-    zenith: [0.11, 0.23, 0.55],
-    glow: [1.0, 0.5, 0.18],
+    horizon: [1.0, 0.62, 0.34],
+    mid: [0.52, 0.7, 1.0],
+    zenith: [0.09, 0.32, 1.0],
+    glow: [1.0, 0.52, 0.2],
     ground: [0.22, 0.15, 0.11],
     sunPower: 8.5,
     // low sun lined up with the Calle Elena walkway (axis 240 deg) so it rakes through the west arch
@@ -35,8 +38,9 @@ export const LOOKS: Record<TimePreset, SkyLook> = {
   afternoon: {
     when: "2026-09-20T15:30:00Z",
     label: "Late afternoon",
-    horizon: [0.95, 0.86, 0.74],
-    zenith: [0.24, 0.44, 0.92],
+    horizon: [0.98, 0.84, 0.66],
+    mid: [0.6, 0.74, 0.95],
+    zenith: [0.2, 0.42, 0.95],
     glow: [1.0, 0.72, 0.4],
     ground: [0.3, 0.24, 0.18],
     sunPower: 9.5,
@@ -44,8 +48,9 @@ export const LOOKS: Record<TimePreset, SkyLook> = {
   midday: {
     when: "2026-10-10T11:00:00Z",
     label: "Photo light (midday)",
-    horizon: [0.7, 0.82, 0.98],
-    zenith: [0.2, 0.4, 0.86],
+    horizon: [0.72, 0.84, 0.98],
+    mid: [0.5, 0.68, 0.98],
+    zenith: [0.2, 0.4, 0.88],
     glow: [1.0, 0.92, 0.78],
     ground: [0.34, 0.3, 0.25],
     sunPower: 11.0,
@@ -54,6 +59,8 @@ export const LOOKS: Record<TimePreset, SkyLook> = {
 
 /** URL overrides (?el=&az=) for lighting studies. */
 export const SUN_OVERRIDE = { el: NaN, az: NaN };
+/** Art-directed sun for the current photo view (set by the hero camera; NaN = use the look's own). */
+export const HERO_SUN = { el: NaN, az: NaN };
 
 export interface SkyState {
   preset: TimePreset;
@@ -69,16 +76,22 @@ export function applyLook(preset: TimePreset): SkyState {
     sun.elevation = look.el;
     sun.azimuth = look.az;
   }
+  if (preset === "golden" && Number.isFinite(HERO_SUN.el) && Number.isFinite(HERO_SUN.az)) {
+    sun.elevation = HERO_SUN.el;
+    sun.azimuth = HERO_SUN.az;
+  }
   if (Number.isFinite(SUN_OVERRIDE.el)) sun.elevation = SUN_OVERRIDE.el;
   if (Number.isFinite(SUN_OVERRIDE.az)) sun.azimuth = SUN_OVERRIDE.az;
   const v = sunVector(sun);
   const dir = new THREE.Vector3(v[0], v[1], v[2]).normalize();
-  const c = sunColour(sun.elevation);
+  // golden hour keeps its amber even when a view lifts the sun a little for beams through openings
+  const c = sunColour(preset === "golden" ? Math.min(sun.elevation, 8.5) : sun.elevation);
   const colour = new THREE.Color(c[0], c[1], c[2]);
   G.uSunDir.value.copy(dir);
   G.uSunColor.value.copy(colour);
   G.uSunIntensity.value = look.sunPower * (0.55 + 0.45 * Math.min(1, Math.sin((sun.elevation * Math.PI) / 180) * 3));
   G.uSkyHorizon.value.setRGB(...look.horizon);
+  G.uSkyMid.value.setRGB(...look.mid);
   G.uSkyZenith.value.setRGB(...look.zenith);
   G.uSkyGlow.value.setRGB(...look.glow);
   G.uSkyGround.value.setRGB(...look.ground);
@@ -87,14 +100,19 @@ export function applyLook(preset: TimePreset): SkyState {
 
 /** GLSL shared by the dome, the cube capture and (mirrored in TS below) the GI bake. */
 export const SKY_GLSL = /* glsl */ `
-uniform vec3 uSunDir; uniform vec3 uSkyHorizon; uniform vec3 uSkyZenith; uniform vec3 uSkyGlow; uniform vec3 uSkyGround;
+uniform vec3 uSunDir; uniform vec3 uSkyHorizon; uniform vec3 uSkyMid; uniform vec3 uSkyZenith; uniform vec3 uSkyGlow; uniform vec3 uSkyGround;
 vec3 skyRad(vec3 d) {
   float mu = max(dot(d, uSunDir), 0.0);
   float up = clamp(d.y, 0.0, 1.0);
-  vec3 col = mix(uSkyHorizon, uSkyZenith, pow(up, 0.42));
+  // three stops so the amber horizon passes through a luminous pale band into clear azure (never a grey-purple blend)
+  vec2 sxz = normalize(uSunDir.xz + 1e-4);
+  vec2 dxz = normalize(d.xz + 1e-4);
+  float toward = dot(sxz, dxz) * 0.5 + 0.5;
+  vec3 hor = mix(uSkyHorizon * vec3(0.92, 0.98, 1.12) + vec3(0.0, 0.04, 0.12), uSkyHorizon * 1.08, toward);
+  vec3 col = mix(hor, uSkyMid, smoothstep(0.0, 0.3, up));
+  col = mix(col, uSkyZenith, smoothstep(0.18, 0.85, up));
   float lowSky = 1.0 - 0.55 * clamp(d.y * 2.5, 0.0, 1.0);
   col += uSkyGlow * (pow(mu, 4.0) * 0.45 + pow(mu, 32.0) * 1.4 + pow(mu, 400.0) * 4.0) * lowSky;
-  col = mix(col, uSkyHorizon * 1.15, (1.0 - smoothstep(0.0, 0.22, d.y)) * 0.35);
   col = mix(col, uSkyGround, smoothstep(0.0, -0.1, d.y));
   return col;
 }`;
@@ -103,7 +121,12 @@ vec3 skyRad(vec3 d) {
 export function skyRadCPU(d: [number, number, number], look: SkyLook, sunDir: THREE.Vector3, out: [number, number, number]): void {
   const mu = Math.max(d[0] * sunDir.x + d[1] * sunDir.y + d[2] * sunDir.z, 0);
   const up = Math.min(Math.max(d[1], 0), 1);
-  const t = Math.pow(up, 0.42);
+  const ss = (a: number, b: number, x: number) => {
+    const k = Math.min(Math.max((x - a) / (b - a), 0), 1);
+    return k * k * (3 - 2 * k);
+  };
+  const t1 = ss(0, 0.3, up);
+  const t2 = ss(0.18, 0.85, up);
   const lowSky = 1 - 0.55 * Math.min(Math.max(d[1] * 2.5, 0), 1);
   const g = (Math.pow(mu, 4) * 0.45 + Math.pow(mu, 32) * 1.4 + Math.pow(mu, 400) * 4) * lowSky;
   const gt = (() => {
@@ -111,7 +134,8 @@ export function skyRadCPU(d: [number, number, number], look: SkyLook, sunDir: TH
     return x * x * (3 - 2 * x);
   })();
   for (let i = 0; i < 3; i++) {
-    let c = look.horizon[i] * (1 - t) + look.zenith[i] * t + look.glow[i] * g;
+    let c = look.horizon[i] * (1 - t1) + look.mid[i] * t1;
+    c = c * (1 - t2) + look.zenith[i] * t2 + look.glow[i] * g;
     c = c * (1 - gt) + look.ground[i] * gt;
     out[i] = c;
   }
@@ -124,7 +148,10 @@ void main(){ vDir = position; vec4 p = modelViewMatrix * vec4(position, 1.0); gl
 const DOME_FRAG = /* glsl */ `
 layout(location = 1) out highp vec4 gNormal;
 varying vec3 vDir;
-uniform vec3 uSunColor; uniform float uDisc;
+uniform vec3 uSunColor; uniform float uDisc; uniform float uSkyGain;
+#ifdef MRT
+uniform sampler2D uExpTex;
+#endif
 ${SKY_GLSL}
 float h1(float x){ return fract(sin(x*127.1)*43758.5453); }
 float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
@@ -135,7 +162,13 @@ float ridge(float a){
 }
 void main(){
   vec3 d = normalize(vDir);
-  vec3 col = skyRad(d);
+  vec3 col = skyRad(d) * uSkyGain;
+  #ifdef MRT
+    // the open sky keeps a luminous, saturated blue on screen however hard the iris closes for a sunlit floor
+    float ev = max(texture2D(uExpTex, vec2(0.5)).r, 1e-3);
+    float zl = luma(uSkyZenith * uSkyGain);
+    col *= clamp(0.42 / (ev * zl), 0.85, 1.35);
+  #endif
   float mu = dot(d, uSunDir);
   #ifdef DISC
     float disc = smoothstep(0.99996, 0.999985, mu);
@@ -176,6 +209,9 @@ export function makeDomeMaterial(mrt: boolean, disc: boolean): THREE.ShaderMater
       uSunDir: G.uSunDir,
       uSunColor: G.uSunColor,
       uSkyHorizon: G.uSkyHorizon,
+      uSkyMid: G.uSkyMid,
+      uSkyGain: mrt ? G.uSkyGain : { value: 1 },
+      uExpTex: G.uExpTex,
       uSkyZenith: G.uSkyZenith,
       uSkyGlow: G.uSkyGlow,
       uSkyGround: G.uSkyGround,

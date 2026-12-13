@@ -147,7 +147,8 @@ const INDIRECT = /* glsl */ `
   vec3 pIrr = pilotProbe( vPWorld, nWorld, pSkyVis, pInside );
   vec3 flatAmb = pEnv * 0.35;
   float pCov = pilotCover( vPWorld );
-  vec3 pEnvD = pEnv * 0.36 * ( 1.0 - 0.72 * pCov );
+  // open-air shade is filled by the blue sky (cool), covered passages much less
+  vec3 pEnvD = pEnv * 0.55 * ( 1.0 - 0.8 * pCov );
   // warm bounce off the sunlit terracotta: from below in the open, weaker and floor-led inside the passages
   vec3 pBounce = uGroundBounce * uBounce * ( ( 0.3 - 0.25 * nWorld.y ) * ( 1.0 - 0.6 * pCov ) + pCov * ( 0.2 - 0.14 * nWorld.y ) );
   iblIrradiance += mix( pEnvD + pBounce, mix( flatAmb, pIrr, uBounce ), pInside );
@@ -244,7 +245,10 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
       { vec3 dn = dFdx(normal); vec3 dm = dFdy(normal); float var = 0.25 * (dot(dn, dn) + dot(dm, dm));
         material.roughness = clamp(sqrt(material.roughness * material.roughness + min(2.0 * var, 0.18)), 0.04, 1.0); }
       #ifdef USE_CLEARCOAT
-        material.clearcoat = ps.clear; material.clearcoatRoughness = clamp(ps.ccRough, 0.03, 1.0);
+        { vec3 dn2 = dFdx(normal); vec3 dm2 = dFdy(normal); float var2 = 0.25 * (dot(dn2, dn2) + dot(dm2, dm2));
+          float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
+          float cr = ps.ccRough + 0.08 * pow(1.0 - nv, 4.0);
+          material.clearcoat = ps.clear; material.clearcoatRoughness = clamp(sqrt(cr * cr + min(3.0 * var2, 0.25)), 0.03, 1.0); }
       #endif`,
     );
     f = f.replace("#include <lights_fragment_maps>", INDIRECT);

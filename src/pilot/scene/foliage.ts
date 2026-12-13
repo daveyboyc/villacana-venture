@@ -188,9 +188,9 @@ function place(sc: Scatter, x: number, y: number, z: number, rx: number, ry: num
 }
 
 function green(r: Rng, kind = 0): THREE.Color {
-  if (kind === 1) return new THREE.Color(range(r, 0.03, 0.06), range(r, 0.09, 0.15), range(r, 0.025, 0.045)); // hedge, dark
-  if (kind === 2) return new THREE.Color(range(r, 0.08, 0.14), range(r, 0.16, 0.24), range(r, 0.04, 0.07)); // palm, olive
-  return new THREE.Color(range(r, 0.035, 0.08), range(r, 0.1, 0.19), range(r, 0.025, 0.05));
+  if (kind === 1) return new THREE.Color(range(r, 0.04, 0.075), range(r, 0.12, 0.2), range(r, 0.03, 0.055)); // hedge, rich dark green
+  if (kind === 2) return new THREE.Color(range(r, 0.09, 0.15), range(r, 0.18, 0.27), range(r, 0.045, 0.08)); // palm, olive
+  return new THREE.Color(range(r, 0.05, 0.11), range(r, 0.15, 0.27), range(r, 0.03, 0.065));
 }
 
 function magenta(r: Rng): THREE.Color {
@@ -281,6 +281,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const zone = Math.floor(b.s / 6.5) + (b.nx > 0 ? 100 : 0);
     const zr = mulberry32(zone * 7919 + b.lane.length * 31)();
     const w = b.width;
+    // every bed gets a lit carpet of groundcover (lantana / gazania / sedum) so no bed reads as a black hole
+    {
+      const gr = Math.min(0.42, w * 0.55);
+      const fc = [new THREE.Color(0.85, 0.8, 0.72), new THREE.Color(0.75, 0.22, 0.42), new THREE.Color(0.45, 0.3, 0.75), new THREE.Color(0.9, 0.55, 0.08)][Math.floor(mulberry32(zone * 31 + 7)() * 4)];
+      if (w > 0.8 && i % 3 === 1) leafBall(b.x, 0.45, b.z, Math.min(0.5, w * 0.4), 180, 0, leafS, 0.08);
+      leafBall(b.x, 0.18, b.z, gr, 150, 0, leafS, 0.07, { col: () => fc.clone().multiplyScalar(range(rng, 0.8, 1.1)), frac: 0.16, sc: flowerS, size: 0.026 });
+    }
     if (zr < 0.42) {
       // clipped hedge block
       const h = 0.75 + 0.35 * mulberry32(zone * 13)();
@@ -288,7 +295,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       g.lookAt(new THREE.Vector3(b.nx, 0, b.nz));
       g.translate(b.x, h / 2, b.z);
       cores.push(g);
-      const n = 210;
+      const n = 340;
       for (let k = 0; k < n * D; k++) {
         const face = rng();
         let x = b.x + range(rng, -0.33, 0.33) * -b.nz + range(rng, -0.45, 0.45) * Math.min(w, 0.95) * b.nx;
@@ -319,19 +326,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         }
       }
     } else if (zr < 0.88 && i % 6 === 0 && w > 0.6) {
-      // fan palm (Chamaerops)
-      const h = range(rng, 0.5, 1.2);
-      trunk(b.x, 0, b.z, b.x, h, b.z, 0.09, 0.07, palmTrunks);
-      const nf = 16;
-      for (let k = 0; k < nf; k++) {
-        const yaw = (k / nf) * Math.PI * 2 + rng() * 0.3;
-        const tilt = range(rng, 0.15, 1.2);
-        place(fanS, b.x, h, b.z, -tilt, yaw, range(rng, -0.2, 0.2), range(rng, 0.8, 1.1), green(rng, 2));
+      // full Mediterranean shrub (pittosporum / myrtle): three overlapping leafy lobes with a few blossoms
+      for (let k = 0; k < 3; k++) {
+        const a = (k / 3) * Math.PI * 2 + rng();
+        const rr = range(rng, 0.38, 0.5);
+        leafBall(b.x + Math.cos(a) * 0.22, rr * 0.95 + range(rng, 0.0, 0.25), b.z + Math.sin(a) * 0.22, rr, 200, 0, leafS, 0.075, { col: () => new THREE.Color(0.9, 0.86, 0.78), frac: 0.05, sc: flowerS, size: 0.02 });
       }
-      obstacles.push({ x: b.x, z: b.z, r: 0.2 });
+      obstacles.push({ x: b.x, z: b.z, r: 0.35 });
     } else {
-      // low ground cover
-      leafBall(b.x, 0.12, b.z, 0.22, 26, 0, leafS, 0.06);
+      // low mounded ground cover
+      leafBall(b.x, 0.18, b.z, 0.3, 90, 0, leafS, 0.07);
     }
   }
 
@@ -451,7 +455,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tree(-157.2, 61.8, 4.0, 2.2, true);
   tree(-139.0, 47.0, 5.0, 3.0, false);
   tree(-166.5, 79.7, 4.2, 2.4, true);
-  for (const [x, z, h] of [[-188.4, 75.6, 9], [-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-160.0, 9.0, 13], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12], [-190.0, 12.0, 10]] as const) tallPalm(x, z, h);
+  for (const [x, z, h] of [[-188.4, 75.6, 9], [-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12], [-190.0, 12.0, 10]] as const) tallPalm(x, z, h);
   for (const [x, z, h] of [[-187.5, 22.0, 9], [-187.0, 18.0, 8.5], [-133.5, 56.0, 8], [-178.0, 86.0, 9.5], [-160.5, 70.5, 8]] as const) cypress(x, z, h);
   // bird of paradise and yucca by the pool
   const agave = (x: number, z: number, s: number) => {
@@ -474,6 +478,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     for (let k = 0; k < 4; k++) place(flowerS, x + range(rng, -0.25, 0.25), range(rng, 0.85, 1.1), z + range(rng, -0.25, 0.25), 0, rng() * 6, 1.4, 0.06, new THREE.Color(0.8, 0.28, 0.03));
     obstacles.push({ x, z, r: 0.4 });
   };
+  // short feather palms on the pool lawn, framing the deck (IMG_2204)
+  tallPalm(-169.9, 11.6, 5.4);
+  tallPalm(-169.7, 28.4, 4.3);
   strelitzia(-178.87, 27.6);
   strelitzia(-172.2, 28.4);
   agave(-178.0, 28.1, 0.75);

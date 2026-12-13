@@ -4,7 +4,7 @@ import { HEROES, findHero, type HeroCam } from "./area";
 import { IS_TOUCH, PRESETS, readParams, type Quality, type Settings } from "./config";
 import { G } from "./render/globals";
 import { Pipeline } from "./render/renderer";
-import { Sky, SUN_OVERRIDE, applyLook, type SkyState } from "./render/sky";
+import { HERO_SUN, Sky, SUN_OVERRIDE, applyLook, type SkyState } from "./render/sky";
 import { fitSunShadow, installPCSS } from "./render/shadows";
 import { SettingsStore } from "./settings";
 import { buildWorld, type World } from "./scene/world";
@@ -97,7 +97,7 @@ async function boot(): Promise<void> {
     sun.color.copy(skyState.colour);
     sun.intensity = G.uSunIntensity.value;
     pipeline.sunColor.copy(skyState.colour).multiplyScalar(G.uSunIntensity.value / 7);
-    pipeline.shaftGain = store.value.time === "golden" ? 2.1 : 1.0;
+    pipeline.shaftGain = store.value.time === "golden" ? 2.8 : 1.0;
     pipeline.flare = store.value.time === "midday" ? 0.5 : 1;
     fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize);
     renderer.shadowMap.needsUpdate = true;
@@ -135,8 +135,16 @@ async function boot(): Promise<void> {
     player.teleport(h.x, h.z, h.yaw, h.pitch, h.y);
     // photo views carry the light they were composed for (the pool is only sunlit before the sun drops behind the west houses)
     const want = h.time ?? "golden";
-    if (light && !params.time && store.value.time !== want) {
-      store.value.time = want;
+    if (light) pipeline.viewEV = h.ev ?? 0;
+    const el = h.sunEl ?? NaN;
+    const az = h.sunAz ?? NaN;
+    const sunChanged = !(Object.is(HERO_SUN.el, el) && Object.is(HERO_SUN.az, az));
+    if (light) {
+      HERO_SUN.el = el;
+      HERO_SUN.az = az;
+    }
+    if (light && ((!params.time && store.value.time !== want) || sunChanged)) {
+      if (!params.time) store.value.time = want;
       applyTime();
       const sel = document.getElementById("s-time") as HTMLSelectElement | null;
       if (sel) sel.value = want;

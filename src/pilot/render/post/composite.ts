@@ -10,14 +10,16 @@ ${POST_COMMON}
 void main(){
   vec3 c = texture2D(tColor, vUv).rgb;
   vec4 g = texture2D(tG, vUv);
-  if (uAO > 0.0) {
+  // the sky dome writes a zero G-buffer (no roughness): it must never be darkened by AO or tinted by SSR
+  float isSky = 1.0 - step(0.01, g.b);
+  if (uAO > 0.0 && isSky < 0.5) {
     float ao = texture2D(tAO, vUv).r;
     // sunlit pixels keep their direct light; AO bites into the indirect-lit ones
     float sun = clamp(g.a, 0.0, 1.0);
     ao = mix(ao, 1.0, sun * 0.8);
     c *= mix(1.0, ao, uAO);
   }
-  if (uSSR > 0.0) {
+  if (uSSR > 0.0 && isSky < 0.5) {
     vec4 s = texture2D(tSSR, vUv);
     float r = g.b;
     float nv = 0.55;
@@ -29,7 +31,7 @@ void main(){
 }`;
 
 const COMP_FRAG = /* glsl */ `
-uniform sampler2D tHdr; uniform sampler2D tBloom; uniform sampler2D tExp;
+uniform sampler2D tHdr; uniform sampler2D tBloom; uniform sampler2D tExp; uniform sampler2D tG;
 uniform vec2 uRes; uniform float uEV; uniform float uBodycam; uniform float uSharp; uniform float uGrain; uniform float uTime;
 uniform float uTone; uniform float uBloomAmt; uniform float uHalo; uniform float uFringe; uniform float uDistort; uniform float uAutoExp;
 uniform vec3 uSunUV; uniform vec3 uSunCol; uniform float uFlare;
@@ -60,7 +62,7 @@ vec3 filmic(vec3 color){
   color = clamp((log2(max(color, 1e-10)) - minEv) / (maxEv - minEv), 0.0, 1.0);
   color = agxCurve(color);
   // look: slope / power / saturation (punchy), applied in the sigmoid's display space
-  color = pow(max(color, 0.0), vec3(1.32));
+  color = pow(max(color, 0.0), vec3(1.2));
   float l = dot(color, vec3(0.2126, 0.7152, 0.0722));
   color = l + 1.28 * (color - l);
   color = outset * color;
@@ -137,10 +139,19 @@ void main(){
   col *= mix(vec3(0.9, 0.97, 1.1), vec3(1.0), smoothstep(0.0, 0.16, lm));
   col *= mix(vec3(1.0), vec3(1.07, 1.0, 0.88), smoothstep(0.3, 2.5, lm));
   vec3 mapped = uTone < 0.5 ? neutral(col) : filmic(col);
+  // the open sky is tone-mapped hue-preserving, so it stays a clear azure / amber instead of greying out
+  float skyW = 1.0 - smoothstep(0.0, 0.03, texture2D(tG, uv).b);
+  if (skyW > 0.0) {
+    float m = max(col.r, max(col.g, col.b));
+    float mm = 1.0 - exp(-m * 1.15);
+    vec3 sk = col * (mm / max(m, 1e-4));
+    sk = mix(sk, vec3(mm), smoothstep(2.0, 9.0, m) * 0.55);
+    mapped = mix(mapped, sk, skyW);
+  }
   vec3 outc = oetf(clamp(mapped, 0.0, 1.0));
   // optical vignette: smooth cos^4-like falloff, no hard housing edge
   float vr = r2 * 1.35;
-  float fall = mix(1.0, 1.0 / ((1.0 + vr * 0.55) * (1.0 + vr * 0.55)), 0.8 * uBodycam);
+  float fall = mix(1.0, 1.0 / ((1.0 + vr * 0.55) * (1.0 + vr * 0.55)), 0.6 * uBodycam);
   outc *= fall;
   // grain, animated; dither
   float gn = ign(gl_FragCoord.xy + floor(uTime * 24.0) * 11.3) - 0.5;
@@ -170,6 +181,7 @@ export class CompositePass {
       tHdr: { value: null },
       tBloom: { value: null },
       tExp: { value: null },
+      tG: { value: null },
       uRes: { value: new THREE.Vector2(w, h) },
       uEV: { value: 0 },
       uBodycam: { value: 1 },
@@ -211,7 +223,7 @@ export class CompositePass {
     hdr: THREE.Texture,
     bloom: THREE.Texture,
     exposure: THREE.Texture,
-    o: { ev: number; bodycam: number; sharp: number; grain: number; time: number; tone: number; auto: boolean; sunUV: THREE.Vector3; sunCol: THREE.Color; flare: number },
+    o: { gbuf: THREE.Texture; ev: number; bodycam: number; sharp: number; grain: number; time: number; tone: number; auto: boolean; sunUV: THREE.Vector3; sunCol: THREE.Color; flare: number },
   ): void {
     const u = this.comp.uniforms;
     u.uSunUV.value.copy(o.sunUV);
@@ -220,6 +232,7 @@ export class CompositePass {
     u.tHdr.value = hdr;
     u.tBloom.value = bloom;
     u.tExp.value = exposure;
+    u.tG.value = o.gbuf;
     u.uEV.value = o.ev;
     u.uBodycam.value = o.bodycam;
     u.uSharp.value = o.sharp;

@@ -16,6 +16,11 @@ export const G = {
   uSunIntensity: { value: 5 },
   uSkyHorizon: { value: new THREE.Color(0.8, 0.6, 0.4) },
   uSkyZenith: { value: new THREE.Color(0.1, 0.2, 0.4) },
+  uSkyMid: { value: new THREE.Color(0.6, 0.7, 0.8) },
+  /** the visible dome is art-directed brighter than the light it casts, so it reads luminous behind sunlit walls */
+  uSkyGain: { value: 2.2 },
+  /** last frame's auto-exposure (1x1), so the visible dome can hold its displayed brightness */
+  uExpTex: { value: null as THREE.Texture | null },
   uSkyGlow: { value: new THREE.Color(1, 0.5, 0.2) },
   uSkyGround: { value: new THREE.Color(0.2, 0.15, 0.1) },
   uBounce: { value: 1 },

@@ -21,9 +21,9 @@ export interface QualityPreset {
 /** maxPixels / rayScale / steps / reflectionScale follow Afterlight's presets. */
 export const PRESETS: Record<Quality, QualityPreset> = {
   performance: { label: "Performance", maxPixels: 975e3, rayScale: 0.333, steps: 25, reflectionScale: 0.35, msaa: 0, shadowSize: 2048, gtao: "off", ssr: "off", foliageDensity: 0.5, giStep: 2 },
-  balanced: { label: "Balanced", maxPixels: 3.7e6, rayScale: 0.43, steps: 36, reflectionScale: 0.45, msaa: 4, shadowSize: 4096, gtao: "half", ssr: "half", foliageDensity: 0.8, giStep: 1 },
-  high: { label: "Native", maxPixels: Infinity, rayScale: 0.5, steps: 48, reflectionScale: 0.56, msaa: 4, shadowSize: 4096, gtao: "half", ssr: "half", foliageDensity: 1, giStep: 1 },
-  ultra: { label: "Ultra", maxPixels: Infinity, rayScale: 0.66, steps: 72, reflectionScale: 0.85, msaa: 4, shadowSize: 4096, gtao: "full", ssr: "full", foliageDensity: 1, giStep: 1 },
+  balanced: { label: "Balanced", maxPixels: 3.7e6, rayScale: 0.43, steps: 48, reflectionScale: 0.45, msaa: 4, shadowSize: 4096, gtao: "half", ssr: "half", foliageDensity: 0.8, giStep: 1 },
+  high: { label: "Native", maxPixels: Infinity, rayScale: 0.5, steps: 64, reflectionScale: 0.56, msaa: 4, shadowSize: 4096, gtao: "half", ssr: "half", foliageDensity: 1, giStep: 1 },
+  ultra: { label: "Ultra", maxPixels: Infinity, rayScale: 0.66, steps: 96, reflectionScale: 0.85, msaa: 4, shadowSize: 4096, gtao: "full", ssr: "full", foliageDensity: 1, giStep: 1 },
 };
 
 export interface Settings {

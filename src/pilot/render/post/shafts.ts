@@ -4,7 +4,7 @@ import { POST_COMMON, makePass, makeRT, runPass } from "./fullscreen";
 const SHAFT_FRAG = /* glsl */ `
 #include <packing>
 uniform sampler2D tDepth; uniform sampler2D tShadow; uniform mat4 uInvViewProj; uniform mat4 uShadowMat; uniform vec3 uCam;
-uniform vec3 uSunDir; uniform vec3 uSunColor; uniform float uFrame; uniform float uGain; uniform float uBias;
+uniform vec3 uSunDir; uniform vec3 uSunColor; uniform float uFrame; uniform float uGain; uniform float uBias; uniform float uHaze;
 uniform vec4 uAirA[4]; uniform vec4 uAirB[4];
 varying vec2 vUv;
 ${POST_COMMON}
@@ -19,6 +19,32 @@ float airDensity(vec3 p){
   }
   return d;
 }
+/** Ray span [t0, t1] through the union of the dusty air boxes (t0 > t1 when the ray misses them all). */
+vec2 airSpan(vec3 o, vec3 d){
+  float t0 = 1e9, t1 = -1e9;
+  for (int i = 0; i < 4; i++) {
+    if (uAirB[i].z <= 0.0) continue;
+    vec2 ax = uAirB[i].xy; vec2 bx = vec2(-ax.y, ax.x);
+    vec2 q = o.xz - uAirA[i].xy;
+    vec3 lo = vec3(dot(q, ax), o.y, dot(q, bx));
+    vec3 ld = vec3(dot(d.xz, ax), d.y, dot(d.xz, bx));
+    vec3 lo3 = vec3(-uAirA[i].z, 0.0, -uAirA[i].w);
+    vec3 hi3 = vec3(uAirA[i].z, uAirB[i].w, uAirA[i].w);
+    vec3 inv = 1.0 / (ld + vec3(1e-6));
+    vec3 ta = (lo3 - lo) * inv; vec3 tb = (hi3 - lo) * inv;
+    vec3 tmn = min(ta, tb); vec3 tmx = max(ta, tb);
+    float n = max(max(tmn.x, tmn.y), tmn.z);
+    float f = min(min(tmx.x, tmx.y), tmx.z);
+    if (f > max(n, 0.0)) { t0 = min(t0, max(n, 0.0)); t1 = max(t1, f); }
+  }
+  return vec2(t0, t1);
+}
+float sunLit(vec3 p){
+  vec4 sc = uShadowMat * vec4(p, 1.0);
+  vec3 s = sc.xyz / sc.w;
+  if (s.x > 0.0 && s.x < 1.0 && s.y > 0.0 && s.y < 1.0 && s.z < 1.0) return step(s.z - uBias, unpackRGBAToDepth(texture2D(tShadow, s.xy)));
+  return 1.0;
+}
 void main(){
   float dep = texture2D(tDepth, vUv).r;
   vec4 w = uInvViewProj * vec4(vUv * 2.0 - 1.0, dep * 2.0 - 1.0, 1.0);
@@ -27,25 +53,36 @@ void main(){
   wf /= wf.w;
   vec3 dir = normalize(wf.xyz - uCam);
   float len = min(length(w.xyz - uCam), 60.0);
-  if (dep >= 0.99999) len = 60.0;
+  bool skyPx = dep >= 0.99999;
+  if (skyPx) len = 20.0;
   float jit = ign(gl_FragCoord.xy + uFrame * 7.13);
   float cosT = dot(dir, uSunDir);
-  float g = 0.7;
+  // a moderate forward lobe: beams stay visible from the side and the sun itself does not bloom into a fog ball
+  float g = 0.5;
   float hg = (1.0 - g * g) / (4.0 * 3.14159265 * pow(1.0 + g * g - 2.0 * g * cosT, 1.5));
-  float phase = mix(0.0796, hg, 0.8);
+  float phase = mix(0.0796, hg, 0.55);
   float sum = 0.0;
-  float stepLen = len / float(STEPS);
-  for (int i = 0; i < STEPS; i++) {
-    float t = (float(i) + jit) * stepLen;
-    vec3 p = uCam + dir * t;
-    vec4 sc = uShadowMat * vec4(p, 1.0);
-    vec3 s = sc.xyz / sc.w;
-    float lit = 1.0;
-    if (s.x > 0.0 && s.x < 1.0 && s.y > 0.0 && s.y < 1.0 && s.z < 1.0) {
-      lit = step(s.z - uBias, unpackRGBAToDepth(texture2D(tShadow, s.xy)));
+  // 1. most of the samples go into the dusty air boxes (passages, court, pergola): short steps give hard-edged beams
+  vec2 sp = airSpan(uCam, dir);
+  sp.y = min(sp.y, len);
+  const int NA = STEPS * 3 / 4;
+  const int NH = STEPS - NA;
+  if (skyPx) sp = vec2(1e9, -1e9);
+  if (sp.y > sp.x) {
+    float sl = (sp.y - sp.x) / float(NA);
+    for (int i = 0; i < NA; i++) {
+      float t = sp.x + (float(i) + jit) * sl;
+      vec3 p = uCam + dir * t;
+      sum += sunLit(p) * (airDensity(p) + uHaze * exp(-max(p.y, 0.0) * 0.22)) * sl;
     }
-    float dens = 0.0075 * exp(-max(p.y, 0.0) * 0.22) + airDensity(p);
-    sum += lit * dens * stepLen;
+  }
+  // 2. a thin aerial haze along the rest of the ray
+  float stepLen = len / float(NH);
+  for (int i = 0; i < NH; i++) {
+    float t = (float(i) + jit) * stepLen;
+    if (t > sp.x && t < sp.y) continue;
+    vec3 p = uCam + dir * t;
+    sum += sunLit(p) * uHaze * exp(-max(p.y, 0.0) * 0.22) * stepLen;
   }
   vec3 col = uSunColor * sum * phase * uGain;
   gl_FragColor = vec4(col, 1.0);
@@ -89,6 +126,7 @@ export class ShaftPass {
         uFrame: { value: 0 },
         uGain: { value: 1.0 },
         uBias: { value: 0.0003 },
+        uHaze: { value: 0.0016 },
         uAirA: { value: a },
         uAirB: { value: b },
       },
