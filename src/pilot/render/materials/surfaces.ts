@@ -24,20 +24,29 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float big = fbm2(q * 0.33 + vPSeed * 17.0);
   float mid = fbm2(q * 2.1 + 5.0);
   float fine = vnoise2(q * 41.0);
-  vec3 base = vec3(0.80, 0.775, 0.735) * uTint;
-  base *= 0.955 + 0.07 * big;
+  float trowel = fbm2(vec2(q.x * 0.9 + q.y * 0.4, q.y * 1.6) + 2.0);
+  vec3 base = vec3(0.885, 0.875, 0.85) * uTint;
+  base *= 0.96 + 0.06 * big;
   float patchy = smoothstep(0.56, 0.6, fbm2(q * 0.55 + 3.1 + vPSeed * 3.0));
-  base *= mix(1.0, 1.03, patchy);
+  base *= mix(1.0, 1.025, patchy);
+  float vert = step(abs(wn.y), 0.7);
+  // rising damp: warm ochre tide mark at the foot with a darker splash band
   float footN = fbm2(vec2(q.x * 1.3, 0.0) + 9.0);
-  float foot = 1.0 - smoothstep(0.02, 0.32 + 0.22 * footN, wp.y);
-  base = mix(base, base * vec3(0.66, 0.62, 0.57), foot * 0.6 * step(abs(wn.y), 0.7));
-  float streak = smoothstep(0.66, 0.95, vnoise2(vec2(q.x * 3.3, q.y * 0.22 + vPSeed))) * smoothstep(0.6, 3.2, wp.y) * 0.1;
-  base *= 1.0 - streak * step(abs(wn.y), 0.7);
-  float crack = smoothstep(0.012, 0.0, abs(fbm2(q * 1.7 + 2.0) - 0.5)) * smoothstep(0.62, 0.72, fbm2(q * 0.8 + 7.0));
-  base *= 1.0 - crack * 0.25;
+  float foot = 1.0 - smoothstep(0.02, 0.38 + 0.3 * footN, wp.y);
+  float tide = smoothstep(0.05, 0.0, abs(wp.y - (0.38 + 0.3 * footN))) * 0.5;
+  base = mix(base, vec3(0.6, 0.48, 0.32), (foot * 0.5 + tide * 0.35) * vert);
+  base = mix(base, base * 0.7, (1.0 - smoothstep(0.0, 0.1, wp.y)) * vert * 0.6);
+  // run-off streaks (ochre) under sills and copings
+  float streakN = vnoise2(vec2(q.x * 4.1, q.y * 0.25 + vPSeed * 3.0));
+  float streak = smoothstep(0.7, 0.95, streakN) * smoothstep(0.5, 2.6, wp.y) * vert;
+  base = mix(base, base * vec3(0.84, 0.76, 0.62), streak * 0.4);
+  // hairline cracks
+  float cn = fbm2(q * 1.4 + 2.0);
+  float crack = smoothstep(0.006, 0.0, abs(cn - 0.5)) * smoothstep(0.6, 0.7, fbm2(q * 0.7 + 7.0));
+  base *= 1.0 - crack * 0.5;
   s.albedo = base;
-  s.rough = 0.86 - 0.05 * patchy;
-  s.height = mid * 0.0035 + fine * 0.0006 + fbm2(q * 9.0) * 0.0012 - crack * 0.0012;
+  s.rough = 0.88 - 0.08 * patchy - 0.05 * trowel;
+  s.height = trowel * 0.006 + mid * 0.004 + fine * 0.0008 + fbm2(q * 9.0) * 0.0018 - crack * 0.0016 - foot * 0.001 * fine;
   return s;
 }`,
   });
@@ -76,10 +85,11 @@ vec3 terracottaTile(vec2 p, float tsz, float salt, out float rough, out float h)
   c *= 0.82 + 0.34 * mott;
   float chip = smoothstep(0.75, 0.9, vnoise2(p * 30.0 + id * 3.0)) * (1.0 - smoothstep(0.0, 0.02, t.edge));
   float grout = 1.0 - smoothstep(0.0035, 0.0075, t.edge);
-  vec3 gc = vec3(0.43, 0.40, 0.36) * (0.85 + 0.2 * vnoise2(p * 40.0));
-  c = mix(c, c * 0.75, chip);
+  vec3 gc = vec3(0.17, 0.14, 0.11) * (0.85 + 0.2 * vnoise2(p * 40.0));
+  c = mix(c, c * 0.72, chip);
+  c *= 0.9 + 0.22 * hash21(t.id + 41.0 + salt);
   c = mix(c, gc, grout);
-  rough = mix(0.58 + 0.25 * mott, 0.95, grout);
+  rough = mix(0.42 + 0.3 * mott, 0.95, grout);
   float pores = vnoise2(p * 95.0);
   h = -grout * 0.0035 + (1.0 - grout) * (0.0012 * pores + 0.0016 * smoothstep(0.0, 0.025, t.edge)) - chip * 0.001;
   return c;
@@ -117,12 +127,13 @@ vec3 octagonDot(vec2 p, out float rough, out float h, out float glaze){
   float de = isDot > 0.5 ? dotEdge : edgeOct;
   float grout = 1.0 - smoothstep(0.003, 0.007, de);
   c = mix(c, dotc, isDot);
-  vec3 gc = vec3(0.45, 0.41, 0.36);
+  vec3 gc = vec3(0.16, 0.13, 0.1);
   c = mix(c, gc, grout);
   float wear = fbm2(p * 1.3);
-  rough = mix(0.32 + 0.25 * wear, 0.95, grout);
-  glaze = (1.0 - grout) * (0.55 + 0.45 * smoothstep(0.7, 0.3, wear));
-  h = -grout * 0.003 + (1.0 - grout) * 0.0014 * smoothstep(0.0, 0.02, de);
+  float sheen = smoothstep(0.55, 0.7, fbm2(p * 0.7 + 4.0));
+  rough = mix(mix(0.22 + 0.22 * wear, 0.12, sheen), 0.95, grout);
+  glaze = (1.0 - grout) * (0.7 + 0.3 * smoothstep(0.7, 0.3, wear));
+  h = -grout * 0.0022 + (1.0 - grout) * 0.0008 * smoothstep(0.0, 0.03, de);
   return c;
 }
 vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
@@ -160,6 +171,7 @@ export interface GroundUniforms {
   uMatA: { value: THREE.Vector4[] };
   uPool: { value: THREE.Vector4[] };
   uDeck: { value: THREE.Vector4 };
+  uFence: { value: THREE.Vector4 };
 }
 
 /**
@@ -177,6 +189,20 @@ uniform vec4 uRectA[8]; uniform vec4 uRectB[8]; uniform vec4 uRectC[8];
 uniform vec4 uMatA[4];
 uniform vec4 uPool[5];
 uniform vec4 uDeck;
+uniform vec4 uFence;
+vec3 lawn(vec2 p, out float rough, out float h){
+  float n = fbm2(p * 0.8);
+  float blades = vnoise2(p * vec2(160.0, 40.0)) * vnoise2(p * vec2(40.0, 170.0));
+  float stripe = step(0.5, fract(p.x / 1.4 + 0.08 * sin(p.y * 0.3)));
+  vec3 c = mix(vec3(0.08, 0.17, 0.035), vec3(0.16, 0.29, 0.06), n);
+  c *= 0.86 + 0.2 * stripe;
+  c *= 0.75 + 0.5 * blades;
+  float dry = smoothstep(0.62, 0.8, fbm2(p * 0.35 + 6.0));
+  c = mix(c, vec3(0.2, 0.18, 0.07), dry * 0.4);
+  rough = 0.92;
+  h = blades * 0.004 + n * 0.002;
+  return c;
+}
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   vec2 p = wp.xz;
@@ -203,7 +229,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       kind = uRectC[i].x; lp = vec2(a, c); edgeD = min(min(a - uRectB[i].x, uRectB[i].y - a), min(c - uRectB[i].z, uRectB[i].w - c)); hw = 2.0;
     }
   }
-  if (p.x > uDeck.x && p.x < uDeck.y && p.y > uDeck.z && p.y < uDeck.w && kind < 0.5) kind = 3.0;
+  if (p.x > uDeck.x && p.x < uDeck.y && p.y > uDeck.z && p.y < uDeck.w && kind < 0.5) {
+    // pale travertine inside the glass fence (plus a margin), manicured lawn beyond it
+    bool inF = p.x > uFence.x - 0.9 && p.x < uFence.y + 0.9 && p.y > uFence.z - 0.9 && p.y < uFence.w + 0.9;
+    kind = inF ? 3.0 : 4.0;
+  }
   float rough = 0.9, h = 0.0, glaze = 0.0;
   vec3 c;
   if (kind > 0.5 && kind < 1.5) {
@@ -216,16 +246,38 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     rough -= 0.25 * damp;
   } else if (kind > 1.5 && kind < 2.5) {
     c = octagonDot(lp, rough, h, glaze);
+    if (edgeD < 0.26 && hw > 1.5) {
+      // border: a row of blue-and-white azulejos set in from the wall, a terracotta strip at the wall
+      vec2 bp = vec2(lp.x, edgeD);
+      if (edgeD > 0.05) {
+        vec2 tq = vec2(lp.x / 0.2, (edgeD - 0.05) / 0.2);
+        vec2 tid = floor(tq);
+        vec2 tf = fract(tq) - 0.5;
+        vec3 az = azulejo(tf, step(0.5, hash21(tid + 7.0)));
+        float te = min(0.5 - abs(tf.x), 0.5 - abs(tf.y)) * 0.2;
+        float g2 = 1.0 - smoothstep(0.002, 0.005, te);
+        c = mix(az, vec3(0.16, 0.13, 0.1), g2);
+        rough = mix(0.1 + 0.1 * fbm2(lp * 3.0), 0.9, g2);
+        glaze = 1.0 - g2;
+        h = -g2 * 0.003;
+      } else {
+        float r2, h2; c = terracottaTile(bp * 2.0, 0.2, 9.0, r2, h2) * 0.8; rough = r2; h = h2; glaze = 0.3;
+      }
+    }
   } else if (kind > 2.5 && kind < 3.5) {
-    Tile t = tileLattice(p, vec2(0.6, 0.4), 0.5);
+    Tile t = tileLattice(p, vec2(0.6, 0.6), 0.5);
     float id = hash21(t.id + 4.0);
-    c = vec3(0.74, 0.67, 0.54) * (0.88 + 0.18 * id) * (0.9 + 0.2 * fbm2(p * 3.0));
-    float pit = smoothstep(0.72, 0.8, vnoise2(p * 60.0));
-    c *= 1.0 - pit * 0.25;
-    float grout = 1.0 - smoothstep(0.003, 0.006, t.edge);
-    c = mix(c, vec3(0.6, 0.56, 0.5), grout);
-    rough = mix(0.62, 0.9, grout);
-    h = -grout * 0.003 - pit * 0.0008 + vnoise2(p * 25.0) * 0.0008;
+    float vein = smoothstep(0.03, 0.0, abs(fbm2(vec2(p.x * 3.0 + id * 7.0, p.y * 0.6)) - 0.5));
+    c = vec3(0.86, 0.8, 0.68) * (0.92 + 0.12 * id) * (0.93 + 0.12 * fbm2(p * 3.0 + id * 5.0));
+    c = mix(c, vec3(0.72, 0.62, 0.48), vein * 0.35);
+    float pit = smoothstep(0.74, 0.8, vnoise2(p * 60.0));
+    c *= 1.0 - pit * 0.3;
+    float grout = 1.0 - smoothstep(0.0025, 0.005, t.edge);
+    c = mix(c, vec3(0.42, 0.38, 0.32), grout);
+    rough = mix(0.55 - 0.1 * id, 0.9, grout);
+    h = -grout * 0.0035 - pit * 0.0009 + vnoise2(p * 25.0) * 0.0006;
+  } else if (kind > 3.5) {
+    c = lawn(p, rough, h);
   } else {
     float n = fbm2(p * 3.5);
     c = vec3(0.15, 0.10, 0.065) * (0.7 + 0.6 * n);
@@ -257,6 +309,24 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float petal = smoothstep(0.2, 0.14, r);
       vec3 pcol = mix(vec3(0.55, 0.03, 0.22), vec3(0.42, 0.10, 0.06), step(0.8, hash11(hc * 3.0)));
       c = mix(c, pcol, petal); rough = mix(rough, 0.6, petal); glaze *= 1.0 - petal; h += petal * 0.0006;
+    }
+  }
+  if (kind > 0.5 && kind < 3.5) {
+    // grit and wear in the margins, the odd dry leaf
+    float near2 = 1.0 - smoothstep(0.0, 0.3, edgeD);
+    float grit = vnoise2(p * 70.0) * fbm2(p * 4.0);
+    c = mix(c, c * vec3(0.72, 0.68, 0.62), near2 * smoothstep(0.15, 0.4, grit) * 0.6);
+    rough = mix(rough, 0.9, near2 * 0.5);
+    vec2 lc = floor(p / 0.23);
+    float hl = hash21(lc + 13.1);
+    if (hl > 0.985 - 0.05 * near2) {
+      vec2 o = hash22(lc + 2.0) - 0.5;
+      float ang = hl * 40.0;
+      vec2 f = fract(p / 0.23) - 0.5 - o * 0.4;
+      f = vec2(cos(ang) * f.x - sin(ang) * f.y, sin(ang) * f.x + cos(ang) * f.y);
+      float leafm = smoothstep(0.05, 0.0, length(f * vec2(1.0, 2.6)) - 0.12);
+      vec3 lcol = mix(vec3(0.33, 0.2, 0.07), vec3(0.45, 0.32, 0.12), hash11(hl * 7.0));
+      c = mix(c, lcol, leafm); rough = mix(rough, 0.85, leafm); glaze *= 1.0 - leafm; h += leafm * 0.0008;
     }
   }
   s.albedo = c;
@@ -295,7 +365,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 f = fract(wp.xz / 0.03) - 0.5;
   float stud = smoothstep(0.32, 0.22, length(f));
   float dust = fbm2(wp.xz * 6.0);
-  s.albedo = mix(vec3(0.36, 0.06, 0.05), vec3(0.42, 0.25, 0.2), (1.0 - stud) * dust * 0.5);
+  s.albedo = mix(vec3(0.5, 0.045, 0.03), vec3(0.45, 0.2, 0.15), (1.0 - stud) * dust * 0.35);
   s.rough = 0.8 - stud * 0.15;
   s.height = stud * 0.0025;
   return s;
@@ -408,8 +478,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   vec3 V = normalize(cameraPosition - wp);
   float f = pow(1.0 - abs(dot(V, wn)), 4.0);
-  s.albedo = vec3(0.55, 0.7, 0.66);
-  s.alpha = 0.06 + 0.5 * f;
+  s.albedo = vec3(0.5, 0.68, 0.64);
+  s.alpha = 0.14 + 0.55 * f;
   s.rough = 0.05;
   return s;
 }`,
@@ -537,9 +607,9 @@ export function steel(): THREE.MeshStandardMaterial {
     surface: /* glsl */ `
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
-  s.albedo = vec3(0.72, 0.72, 0.7);
+  s.albedo = vec3(0.56, 0.57, 0.58);
   s.metal = 1.0;
-  s.rough = 0.18 + 0.08 * vnoise(wp * 40.0);
+  s.rough = 0.28 + 0.1 * vnoise(wp * 40.0);
   return s;
 }`,
   });
@@ -578,6 +648,17 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   tile = mix(tile, vec3(0.08, 0.2, 0.55), step(0.985, hash21(tt.id + 9.0)));
   float gr = 1.0 - smoothstep(0.0012, 0.0025, tt.edge);
   tile = mix(tile, vec3(0.8, 0.85, 0.85), gr * 0.35);
+  // stepped entry in the north lobe: two white-edged travertine steps, much shallower
+  vec2 lobe = vec2(-177.4, 20.15 - 2.45);
+  float lr = length(fp - lobe);
+  float inLobe = step(fp.y, lobe.y + 0.4);
+  float step1 = inLobe * step(lr, 2.6) * step(1.95, lr);
+  float step2 = inLobe * step(lr, 1.95) * step(1.35, lr);
+  float sedge = inLobe * (smoothstep(0.05, 0.0, abs(lr - 1.95)) + smoothstep(0.05, 0.0, abs(lr - 1.35))) * step(lr, 2.6);
+  tile = mix(tile, vec3(0.86, 0.85, 0.8), max(step1, step2) * 0.85);
+  tile = mix(tile, vec3(0.95), sedge);
+  depth = mix(depth, 0.3, step1);
+  depth = mix(depth, 0.6, step2);
   float cs = caustic(fp * 1.6, t);
   vec3 absorb = exp(-vec3(0.55, 0.10, 0.07) * depth * 1.6);
   s.albedo = tile * absorb * (0.65 + 1.1 * cs);
@@ -626,6 +707,30 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   return s;
 }`,
   });
+}
+
+/** Amber lantern glass: see-through so the bulb shows, with a faint warm glow of its own. */
+export function lanternPane(): THREE.MeshStandardMaterial {
+  const m = pilotMaterial({
+    key: "lanternpane",
+    transparent: true,
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+  PS s = newPS();
+  vec3 V = normalize(cameraPosition - wp);
+  float f = pow(1.0 - abs(dot(V, wn)), 3.0);
+  float seed = fbm3(wp * 30.0);
+  s.albedo = vec3(0.9, 0.62, 0.3);
+  s.alpha = 0.28 + 0.4 * f + 0.1 * seed;
+  s.rough = 0.12;
+  s.emissive = vec3(1.0, 0.55, 0.22) * (0.9 + 0.5 * seed) * (0.96 + 0.04 * sin(uTime * 9.0));
+  return s;
+}`,
+  });
+  m.transparent = true;
+  m.depthWrite = false;
+  m.side = THREE.DoubleSide;
+  return m;
 }
 
 /** Woven canvas (lounger cushions) and plain painted colours. */

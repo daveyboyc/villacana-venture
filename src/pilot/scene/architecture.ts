@@ -5,7 +5,7 @@ import { MeshBuilder } from "../util/mesh";
 import { mulberry32, hashString, type Rng } from "../util/rng";
 import { pointInPoly, signedArea, toWorld, type Frame, type P2 } from "../util/geom";
 import {
-  DECK, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_HW, WALK_LEN,
+  DECK, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
   inRect, laneProject, laneRings, rectRing, type Lane,
 } from "./site";
 import type { Mats } from "./materials";
@@ -54,6 +54,8 @@ export interface Architecture {
   climbers: ClimberSpot[];
   beds: BedSpot[];
   signs: { x: number; y: number; z: number; nx: number; nz: number; text: string; w: number }[];
+  /** lamp bulbs inside the lantern cages */
+  bulbs: { x: number; y: number; z: number }[];
 }
 
 /** Is the point on any walkable paving (lanes within their walk range, rects, the pool deck)? */
@@ -73,6 +75,9 @@ function clipBuffers(): Polygon[] {
   for (const l of LANES) for (const r of laneRings(l, l.front)) polys.push([close(r)]);
   polys.push([close(rectRing(WALK, -2.6, WALK_LEN + 0.01, -WALK_HW - 0.3, WALK_HW + 0.3))]);
   polys.push([close(rectRing(WALK, WALK_COURT.a0, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw))]);
+  polys.push([close(rectRing(WALK, WALK_GARDEN.a0 - 0.01, WALK_GARDEN.a1 + 0.3, -WALK_GARDEN.hw - 0.32, WALK_GARDEN.hw + 0.32))]);
+  // open patio behind the garden gate: keeps the low sun's path down the walkway clear
+  polys.push([close(rectRing(WALK, WALK_GARDEN.a1 + 0.3, WALK_GARDEN.a1 + 16, -3.2, 3.2))]);
   polys.push([close(rectRing(MIGUEL, -1.0, MIGUEL_LEN + 0.01, -MIGUEL_HW - 0.3, MIGUEL_HW + 0.3))]);
   polys.push([close([[DECK.x0, DECK.z0], [DECK.x1, DECK.z0], [DECK.x1, DECK.z1], [DECK.x0, DECK.z1]])]);
   // junction plaza
@@ -126,6 +131,57 @@ interface Builders {
   ceramic: MeshBuilder;
   rubber: MeshBuilder;
   soffit: MeshBuilder;
+  pane: MeshBuilder;
+}
+
+/** Wrought-iron hanging lantern: four corner posts, bottom plate, top band, stepped roof and finial, amber glass panes,
+ * a bulb inside. (cx, cz) centre, (ax, az) frame axis, body from yb to yb + 0.5, hung from yTop on a rod. */
+function hangingLantern(B: Builders, cx: number, cz: number, ax: number, az: number, yb: number, yTop: number, bulbs: { x: number; y: number; z: number }[]): void {
+  const cxz = -az;
+  const czz = ax;
+  const at = (u: number, v: number): [number, number] => [cx + ax * u + cxz * v, cz + az * u + czz * v];
+  const H = 0.5;
+  const hw = 0.13;
+  B.ironB.obox(cx, cz, ax, az, 0.014, 0.014, yb + H + 0.2, yTop);
+  // chain links suggested by small boxes along the rod
+  for (let y = yb + H + 0.24; y < yTop - 0.04; y += 0.09) B.ironB.obox(cx, cz, ax, az, 0.03, 0.008, y, y + 0.05);
+  for (const [u, v] of [[-hw, -hw], [hw, -hw], [hw, hw], [-hw, hw]] as const) {
+    const [x, z] = at(u, v);
+    B.ironB.obox(x, z, ax, az, 0.022, 0.022, yb, yb + H);
+  }
+  B.ironB.obox(cx, cz, ax, az, 0.3, 0.3, yb - 0.035, yb);
+  B.ironB.obox(cx, cz, ax, az, 0.16, 0.16, yb - 0.09, yb - 0.035);
+  B.ironB.obox(cx, cz, ax, az, 0.32, 0.32, yb + H, yb + H + 0.035);
+  B.ironB.obox(cx, cz, ax, az, 0.24, 0.24, yb + H + 0.035, yb + H + 0.08);
+  B.ironB.obox(cx, cz, ax, az, 0.15, 0.15, yb + H + 0.08, yb + H + 0.13);
+  B.ironB.obox(cx, cz, ax, az, 0.06, 0.06, yb + H + 0.13, yb + H + 0.21);
+  // glazing bars across each face
+  for (const y of [yb + H * 0.5]) {
+    for (const s of [-1, 1]) {
+      const [x1, z1] = at(s * hw, 0);
+      B.ironB.obox(x1, z1, ax, az, 0.012, hw * 2, y - 0.006, y + 0.006);
+      const [x2, z2] = at(0, s * hw);
+      B.ironB.obox(x2, z2, ax, az, hw * 2, 0.012, y - 0.006, y + 0.006);
+    }
+  }
+  B.pane.obox(cx, cz, ax, az, hw * 2 - 0.01, hw * 2 - 0.01, yb + 0.005, yb + H - 0.005);
+  // bulb socket
+  B.ironB.obox(cx, cz, ax, az, 0.035, 0.035, yb + H * 0.62, yb + H - 0.01);
+  bulbs.push({ x: cx, y: yb + H * 0.52, z: cz });
+}
+
+/** Ajar shutter leaf hinged at u = hinge (opening toward +u when dir = 1), opened by ang radians off the wall. */
+function shutterAjar(B: Builders, e: { p: P2; d: P2; n: P2 }, hinge: number, w: number, y0: number, y1: number, ang: number, dir: number): void {
+  const du: P2 = [e.d[0] * Math.cos(ang) * dir + e.n[0] * Math.sin(ang), e.d[1] * Math.cos(ang) * dir + e.n[1] * Math.sin(ang)];
+  const hx = e.p[0] + e.d[0] * hinge + e.n[0] * 0.03;
+  const hz = e.p[1] + e.d[1] * hinge + e.n[1] * 0.03;
+  const cx = hx + du[0] * (w / 2);
+  const cz = hz + du[1] * (w / 2);
+  const dd: P2 = [du[0] * dir, du[1] * dir];
+  B.timber.obox(cx, cz, dd[0], dd[1], w, 0.035, y0, y0 + 0.06);
+  B.timber.obox(cx, cz, dd[0], dd[1], w, 0.035, y1 - 0.06, y1);
+  for (const s of [-1, 1]) B.timber.obox(cx + du[0] * s * (w / 2 - 0.025), cz + du[1] * s * (w / 2 - 0.025), dd[0], dd[1], 0.05, 0.035, y0, y1);
+  for (let y = y0 + 0.08; y < y1 - 0.08; y += 0.055) B.timber.obox(cx, cz, dd[0], dd[1], w - 0.08, 0.026, y, y + 0.035);
 }
 
 /** Louvred shutter panel (slats as thin boxes) between u0..u1, y0..y1, standing o0..o0+0.04 off the wall. */
@@ -159,15 +215,20 @@ function reja(B: Builders, box: Box6, uc: number, w: number, y0: number, y1: num
 
 function windowUnit(B: Builders, box: Box6, uc: number, w: number, y0: number, y1: number): void {
   const hw = w / 2;
+  const rv = 0.17; // reveal depth: the glass sits this far behind the face of the surround
   box(B.glass, uc - hw, uc + hw, -0.02, 0.006, y0, y1);
-  // painted surround standing proud of the wall
-  box(B.painted, uc - hw - 0.1, uc - hw, 0, 0.05, y0 - 0.02, y1 + 0.1);
-  box(B.painted, uc + hw, uc + hw + 0.1, 0, 0.05, y0 - 0.02, y1 + 0.1);
-  box(B.painted, uc - hw - 0.1, uc + hw + 0.1, 0, 0.05, y1, y1 + 0.1);
+  // deep painted reveal (jambs and head) standing proud of the wall
+  box(B.painted, uc - hw - 0.12, uc - hw, 0, rv, y0 - 0.02, y1 + 0.12);
+  box(B.painted, uc + hw, uc + hw + 0.12, 0, rv, y0 - 0.02, y1 + 0.12);
+  box(B.painted, uc - hw - 0.12, uc + hw + 0.12, 0, rv, y1, y1 + 0.12);
+  // plaster band framing the reveal
+  box(B.painted, uc - hw - 0.17, uc + hw + 0.17, 0, rv - 0.03, y1 + 0.12, y1 + 0.17);
   // timber casement cross
   box(B.timberDark, uc - 0.02, uc + 0.02, 0.0, 0.02, y0, y1);
   box(B.timberDark, uc - hw, uc + hw, 0.0, 0.02, y0 + (y1 - y0) * 0.62, y0 + (y1 - y0) * 0.62 + 0.04);
-  box(B.terra, uc - hw - 0.12, uc + hw + 0.12, 0, 0.09, y0 - 0.06, y0);
+  // projecting terracotta sill with a white drip below
+  box(B.terra, uc - hw - 0.14, uc + hw + 0.14, 0, rv + 0.07, y0 - 0.06, y0);
+  box(B.painted, uc - hw - 0.1, uc + hw + 0.1, 0, rv - 0.02, y0 - 0.11, y0 - 0.06);
 }
 
 function door(B: Builders, box: Box6, uc: number, w: number, rng: Rng): void {
@@ -185,12 +246,30 @@ function door(B: Builders, box: Box6, uc: number, w: number, rng: Rng): void {
     }
     box(B.ironB, l0 + lw * (k === 0 ? 0.85 : 0.15) - 0.015, l0 + lw * (k === 0 ? 0.85 : 0.15) + 0.015, 0.0, 0.06, 1.0, 1.06);
   }
-  box(B.painted, uc - hw - 0.12, uc - hw, 0, 0.06, 0.0, h + 0.12);
-  box(B.painted, uc + hw, uc + hw + 0.12, 0, 0.06, 0.0, h + 0.12);
-  box(B.painted, uc - hw - 0.12, uc + hw + 0.12, 0, 0.06, h, h + 0.12);
+  // thick dark-timber frame, recessed inside a deep painted reveal
+  box(B.timberDark, uc - hw - 0.09, uc - hw, -0.04, 0.1, 0.0, h + 0.09);
+  box(B.timberDark, uc + hw, uc + hw + 0.09, -0.04, 0.1, 0.0, h + 0.09);
+  box(B.timberDark, uc - hw - 0.09, uc + hw + 0.09, -0.04, 0.1, h, h + 0.09);
+  box(B.painted, uc - hw - 0.24, uc - hw - 0.09, 0, 0.2, 0.0, h + 0.24);
+  box(B.painted, uc + hw + 0.09, uc + hw + 0.24, 0, 0.2, 0.0, h + 0.24);
+  box(B.painted, uc - hw - 0.24, uc + hw + 0.24, 0, 0.2, h + 0.09, h + 0.24);
   box(B.terra, uc - hw - 0.05, uc + hw + 0.05, 0, 0.34, 0.0, 0.11);
   // blank ceramic house-number tile (no names)
-  box(B.ceramic, uc + hw + 0.2, uc + hw + 0.44, 0, 0.015, 1.55, 1.73);
+  box(B.ceramic, uc + hw + 0.32, uc + hw + 0.54, 0, 0.015, 1.55, 1.72);
+}
+
+/** Small terracotta-slot wall vent (air brick). */
+function vent(B: Builders, box: Box6, uc: number, y: number): void {
+  box(B.painted, uc - 0.13, uc + 0.13, 0, 0.03, y - 0.08, y + 0.08);
+  for (let k = -2; k <= 2; k++) box(B.ironB, uc - 0.1, uc + 0.1, 0.0, 0.035, y + k * 0.028 - 0.006, y + k * 0.028 + 0.006);
+}
+
+/** Round downpipe with brackets and a shoe at the foot. */
+function downpipe(B: Builders, box: Box6, u: number, H: number): void {
+  box(B.painted, u - 0.045, u + 0.045, 0.04, 0.13, 0.12, H - 0.15);
+  for (let y = 0.6; y < H - 0.3; y += 1.2) box(B.ironB, u - 0.06, u + 0.06, 0.0, 0.05, y, y + 0.03);
+  box(B.painted, u - 0.05, u + 0.12, 0.04, 0.16, 0.0, 0.14);
+  box(B.painted, u - 0.11, u + 0.11, 0.0, 0.2, H - 0.22, H - 0.12);
 }
 
 function balcony(B: Builders, box: Box6, uc: number, y: number): void {
@@ -231,7 +310,8 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
         shutter(B, box, uc - 0.46, uc - 0.01, 0.86, 1.94, 0.008);
         shutter(B, box, uc + 0.01, uc + 0.46, 0.86, 1.94, 0.008);
       }
-      reja(B, box, uc, 0.95, 0.85, 1.95, 0.2);
+      reja(B, box, uc, 0.95, 0.85, 1.95, 0.26);
+      if (rng() < 0.5) vent(B, box, uc + 0.85, 0.32);
     } else if (r < 0.62) {
       door(B, box, uc, rng() < 0.5 ? 1.0 : 1.4, rng);
     } else if (r < 0.78) {
@@ -242,8 +322,11 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
       const r2 = rng();
       if (r2 < 0.55) {
         windowUnit(B, box, uc, 0.9, 3.55, 4.85);
-        shutter(B, box, uc - 0.98, uc - 0.52, 3.55, 4.85, 0.01);
-        shutter(B, box, uc + 0.52, uc + 0.98, 3.55, 4.85, 0.01);
+        // leaves at varied ajar angles
+        const a1 = range01(rng) * 1.3 + 0.15;
+        const a2 = range01(rng) * 1.3 + 0.15;
+        shutterAjar(B, e, uc - 0.58, 0.46, 3.55, 4.85, Math.PI - a1, 1);
+        shutterAjar(B, e, uc + 0.58, 0.46, 3.55, 4.85, a2, 1);
       } else if (r2 < 0.75) {
         balcony(B, box, uc, 3.3);
       } else if (r2 < 0.85) {
@@ -254,8 +337,20 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     }
     if (b % 3 === 1 && rng() < 0.7) carriageLantern(B, box, Math.min(L - 0.3, uc + step * 0.5), 2.25, lanterns, e);
   }
-  // white downpipe at one end
-  if (rng() < 0.4) box(B.painted, 0.12, 0.2, 0.02, 0.1, 0, e.H - 0.1);
+  // downpipes at the ends of longer fronts
+  if (L > 3 && rng() < 0.75) downpipe(B, box, 0.25, e.H);
+  if (L > 7 && rng() < 0.5) downpipe(B, box, L - 0.25, e.H);
+}
+
+function range01(r: Rng): number {
+  return r();
+}
+
+/** Flat roof with a painted parapet and coping (the white flat-roofed houses of IMG_2204). */
+function parapet(B: Builders, e: EdgeInfo): void {
+  const box = edgeBox(e);
+  box(B.stucco, -0.02, e.len + 0.02, -0.22, 0, e.H, e.H + 0.55);
+  box(B.painted, -0.04, e.len + 0.04, -0.25, 0.04, e.H + 0.55, e.H + 0.62);
 }
 
 /** Barrel-tile eave rising from the facade top back over the roof (seen from the lane as a pitched roof). */
@@ -310,8 +405,9 @@ export function buildArchitecture(M: Mats): Architecture {
   const B: Builders = {
     stucco: new MeshBuilder(), painted: new MeshBuilder(), glass: new MeshBuilder(), timber: new MeshBuilder(), timberDark: new MeshBuilder(),
     ironG: new MeshBuilder(), ironB: new MeshBuilder(), terra: new MeshBuilder(), roof: new MeshBuilder(), lantern: new MeshBuilder(),
-    ceramic: new MeshBuilder(), rubber: new MeshBuilder(), soffit: new MeshBuilder(),
+    ceramic: new MeshBuilder(), rubber: new MeshBuilder(), soffit: new MeshBuilder(), pane: new MeshBuilder(),
   };
+  const bulbs: { x: number; y: number; z: number }[] = [];
   const lanterns: LanternSpot[] = [];
   const climbers: ClimberSpot[] = [];
   const beds: BedSpot[] = [];
@@ -357,6 +453,8 @@ export function buildArchitecture(M: Mats): Architecture {
       H = heightAt((p0[0] + p1[0]) / 2 + 0.01, (p0[1] + p1[1]) / 2 + 0.01);
     }
     B.stucco.seed = (hashString(String(cx.toFixed(1))) % 997) / 997;
+    // roof type per mass: barrel-tile pitched eaves all round, or a flat roof behind a parapet
+    const pitched = mulberry32(hashString(cx.toFixed(1) + "/" + cz.toFixed(1)))() < 0.62;
     const rings = poly.map((r, i) => {
       const ring = (r as P2[]).slice(0, -1);
       const area = signedArea(ring);
@@ -388,14 +486,25 @@ export function buildArchitecture(M: Mats): Architecture {
           }
         }
         if (mx > DECK.x0 && mx < DECK.x1 && mz > DECK.z0 && mz < DECK.z1) kind = "pool";
+        {
+          // fronts that look onto the pool garden across open ground count as pool fronts too
+          const tx = POOL_C[0] - mx;
+          const tz = POOL_C[1] - mz;
+          const dist = Math.hypot(tx, tz);
+          if (kind === "back" && dist < 30 && (tx * n[0] + tz * n[1]) / dist > 0.55 && len > 2.5) kind = "pool";
+        }
         if (inRect(RECTS[0], mx, mz, 0.6) || inRect(RECTS[1], mx, mz, 0.8) || inRect(RECTS[3], mx, mz, 0.8)) kind = "back";
         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
         if (kind === "lane" || kind === "pool") {
           const rng = mulberry32(hashString(p[0].toFixed(2) + "," + p[1].toFixed(2)));
           detailFacade(B, e, rng, lanterns);
-          if (len > 0.8) eave(B, e);
           if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2) });
         }
+        if (i < 0 || ring !== rings[0]) {
+          /* courtyard holes keep plain walls */
+        } else if (pitched || kind === "lane") {
+          if (len > 0.8) eave(B, e);
+        } else if (len > 0.3) parapet(B, e);
       }
     }
     // roof cap
@@ -445,19 +554,60 @@ export function buildArchitecture(M: Mats): Architecture {
   const archGeoms: THREE.BufferGeometry[] = [];
   archGeoms.push(archWall(W, -0.3, WALK_HW + 0.3, 0, top, WALK_HW - 0.05, 2.25, 0.3));
   archGeoms.push(archWall(W, wl - 0.3, WALK_HW + 0.3, WALK_FLOOR - 0.01, top, 1.15, WALK_FLOOR + 1.95, 0.32));
+  // projecting plaster band at the springing of the west arch (IMG_2520), both faces, plus the impost returns
+  for (const [a0, a1] of [[wl - 0.36, wl - 0.3], [wl + 0.02, wl + 0.08]] as const) {
+    for (const s of [-1, 1]) fbox(B.painted, W, a0, a1, s * 1.15, s * WALK_HW, WALK_FLOOR + 1.88, WALK_FLOOR + 1.98);
+  }
+  for (const s of [-1, 1]) fbox(B.painted, W, wl - 0.36, wl + 0.08, s * 1.15 - 0.04, s * 1.15 + 0.04, WALK_FLOOR + 1.88, WALK_FLOOR + 1.98);
+  // plaster band at the east portal springing
+  for (const s of [-1, 1]) fbox(B.painted, W, -0.36, -0.28, s * (WALK_HW - 0.05), s * (WALK_HW + 0.3), 2.18, 2.28);
   // court walls and the gates 36 / 34
   const ct = WALK_COURT;
   fbox(B.stucco, W, ct.a0, ct.a1 + 0.3, -ct.hw - 0.3, -ct.hw, 0, 3.4);
   fbox(B.stucco, W, ct.a0, ct.a1 + 0.3, ct.hw, ct.hw + 0.3, 0, 3.4);
-  archGeoms.push(archWall(W, ct.a1, ct.hw + 0.3, 0, 3.4, 0.0001, 0.0, 0.3));
-  for (const [c, label] of [[-1.05, "36"], [1.05, "34"]] as const) {
-    fbox(B.timberDark, W, ct.a1 - 0.03, ct.a1, c - 0.55, c + 0.55, WALK_FLOOR, WALK_FLOOR + 1.95);
-    for (let k = -0.5; k <= 0.51; k += 0.1) fbox(B.ironB, W, ct.a1 - 0.07, ct.a1 - 0.05, c + k - 0.008, c + k + 0.008, WALK_FLOOR, WALK_FLOOR + 1.95);
-    fbox(B.ironB, W, ct.a1 - 0.08, ct.a1 - 0.04, c - 0.55, c + 0.55, WALK_FLOOR + 1.9, WALK_FLOOR + 1.96);
-    fbox(B.ironB, W, ct.a1 - 0.08, ct.a1 - 0.04, c - 0.55, c + 0.55, WALK_FLOOR + 0.95, WALK_FLOOR + 0.99);
-    const sp = toWorld(W, ct.a1 - 0.02, c);
-    signs.push({ x: sp[0], y: WALK_FLOOR + 2.15, z: sp[1], nx: -W.ax, nz: -W.az, text: label, w: 0.26 });
+  // gates 36 / 34 face each other across the court (dark timber behind green-black iron bars)
+  for (const [c, label] of [[-ct.hw, "36"], [ct.hw, "34"]] as const) {
+    const s = Math.sign(c);
+    const am = (ct.a0 + ct.a1) / 2 + 0.2;
+    fbox(B.timberDark, W, am - 0.55, am + 0.55, c - s * 0.03, c, WALK_FLOOR, WALK_FLOOR + 1.95);
+    for (let k = -0.5; k <= 0.51; k += 0.1) fbox(B.ironB, W, am + k - 0.008, am + k + 0.008, c - s * 0.075, c - s * 0.055, WALK_FLOOR, WALK_FLOOR + 1.95);
+    fbox(B.ironB, W, am - 0.55, am + 0.55, c - s * 0.085, c - s * 0.045, WALK_FLOOR + 1.9, WALK_FLOOR + 1.96);
+    fbox(B.ironB, W, am - 0.55, am + 0.55, c - s * 0.085, c - s * 0.045, WALK_FLOOR + 0.95, WALK_FLOOR + 0.99);
+    fbox(B.painted, W, am - 0.72, am + 0.72, c - s * 0.12, c, WALK_FLOOR + 1.95, WALK_FLOOR + 2.1);
+    const sp = toWorld(W, am + 0.75, c - s * 0.02);
+    signs.push({ x: sp[0], y: WALK_FLOOR + 1.6, z: sp[1], nx: -W.cx * s, nz: -W.cz * s, text: label, w: 0.2 });
   }
+  // garden passage: low whitewashed walls with copings, beds, a timber pergola, a gate in the far wall
+  const gd = WALK_GARDEN;
+  const gwH = WALK_FLOOR + 2.25;
+  for (const s of [-1, 1]) {
+    fbox(B.stucco, W, gd.a0, gd.a1 + 0.3, s * gd.hw, s * (gd.hw + 0.3), 0, gwH);
+    fbox(B.painted, W, gd.a0, gd.a1 + 0.3, s * (gd.hw - 0.04), s * (gd.hw + 0.34), gwH, gwH + 0.07);
+    // bed kerbs
+    fbox(B.painted, W, gd.a0 + 0.3, gd.a1 - 0.3, s * gd.path, s * (gd.path + 0.1), WALK_FLOOR, WALK_FLOOR + 0.16);
+    const p = toWorld(W, s > 0 ? gd.a0 + 0.4 : gd.a1 - 0.4, s * gd.hw);
+    const q = toWorld(W, s > 0 ? gd.a1 - 0.4 : gd.a0 + 0.4, s * gd.hw);
+    climbers.push({ p, q, n: [-W.cx * s, -W.cz * s], top: gwH + 0.05 });
+    for (let a = gd.a0 + 0.6; a < gd.a1 - 0.4; a += 0.6) {
+      const [bx, bz] = toWorld(W, a, s * (gd.path + gd.hw) / 2 + s * 0.05);
+      beds.push({ x: bx, z: bz, nx: W.cx * s, nz: W.cz * s, width: gd.hw - gd.path - 0.12, lane: "garden", s: a });
+    }
+  }
+  // platform under the garden floor
+  fbox(B.terra, W, gd.a0, gd.a1 + 0.3, -gd.hw, gd.hw, 0, WALK_FLOOR - 0.001);
+  // far wall with a timber garden gate
+  archGeoms.push(archWall(W, gd.a1 + 0.3, gd.hw + 0.3, 0, gwH + 0.35, 0.62, WALK_FLOOR + 1.75, 0.3));
+  fbox(B.timberDark, W, gd.a1 + 0.42, gd.a1 + 0.47, -0.65, 0.65, WALK_FLOOR, WALK_FLOOR + 2.4);
+  fbox(B.painted, W, gd.a1 + 0.27, gd.a1 + 0.64, -gd.hw - 0.34, gd.hw + 0.34, gwH + 0.35, gwH + 0.42);
+  // pergola: posts and cross slats over the first part of the passage (striped sun through the arch)
+  // posts stand in the beds against the walls; thin flat slats a metre apart throw bars of low sun down the walkway
+  const pergY = WALK_FLOOR + 2.55;
+  const pergEnd = gd.a1 - 1.0;
+  for (let a = gd.a0 + 0.9; a <= pergEnd; a += 2.6) {
+    for (const s of [-1, 1]) fbox(B.timberDark, W, a - 0.06, a + 0.06, s * (gd.hw - 0.12) - 0.06, s * (gd.hw - 0.12) + 0.06, WALK_FLOOR, pergY);
+  }
+  for (const s of [-1, 1]) fbox(B.timberDark, W, gd.a0 + 0.6, pergEnd + 0.2, s * (gd.hw - 0.12) - 0.07, s * (gd.hw - 0.12) + 0.07, pergY, pergY + 0.16);
+  for (let a = gd.a0 + 0.7; a <= pergEnd; a += 1.0) fbox(B.timberDark, W, a - 0.06, a + 0.06, -gd.hw - 0.15, gd.hw + 0.15, pergY + 0.16, pergY + 0.21);
   climbers.push({ p: toWorld(W, ct.a0 + 0.2, ct.hw), q: toWorld(W, ct.a1 - 0.2, ct.hw), n: [-W.cx, -W.cz], top: 3.4 });
   climbers.push({ p: toWorld(W, ct.a1 - 0.2, -ct.hw), q: toWorld(W, ct.a0 + 0.2, -ct.hw), n: [W.cx, W.cz], top: 3.4 });
   // walkway side walls: panelled doors and louvred windows facing the passage
@@ -487,11 +637,8 @@ export function buildArchitecture(M: Mats): Architecture {
   // hanging lanterns down the walkway
   for (const a of [3.0, 7.0]) {
     const [x, z] = toWorld(W, a, 0);
-    B.ironB.obox(x, z, W.ax, W.az, 0.012, 0.012, WALK_CEIL - 0.55, WALK_CEIL);
-    B.lantern.obox(x, z, W.ax, W.az, 0.2, 0.2, WALK_CEIL - 0.88, WALK_CEIL - 0.6);
-    B.ironB.obox(x, z, W.ax, W.az, 0.26, 0.26, WALK_CEIL - 0.6, WALK_CEIL - 0.55);
-    B.ironB.obox(x, z, W.ax, W.az, 0.24, 0.24, WALK_CEIL - 0.92, WALK_CEIL - 0.88);
-    lanterns.push({ x, y: WALK_CEIL - 0.75, z, hanging: true });
+    hangingLantern(B, x, z, W.ax, W.az, WALK_CEIL - 1.0, WALK_CEIL, bulbs);
+    lanterns.push({ x, y: WALK_CEIL - 0.74, z, hanging: true });
   }
   // walkway roof eave toward the lane, and the street sign by the portal
   {
@@ -518,11 +665,8 @@ export function buildArchitecture(M: Mats): Architecture {
   archGeoms.push(archWall(Mg, MIGUEL_LEN - 0.3, MIGUEL_HW + 0.3, 0, mt, 1.1, 1.85, 0.3));
   {
     const [x, z] = toWorld(Mg, 3.4, 0);
-    B.ironB.obox(x, z, Mg.ax, Mg.az, 0.012, 0.012, MIGUEL_CEIL - 0.5, MIGUEL_CEIL);
-    B.lantern.obox(x, z, Mg.ax, Mg.az, 0.2, 0.2, MIGUEL_CEIL - 0.83, MIGUEL_CEIL - 0.55);
-    B.ironB.obox(x, z, Mg.ax, Mg.az, 0.26, 0.26, MIGUEL_CEIL - 0.55, MIGUEL_CEIL - 0.5);
-    B.ironB.obox(x, z, Mg.ax, Mg.az, 0.24, 0.24, MIGUEL_CEIL - 0.87, MIGUEL_CEIL - 0.83);
-    lanterns.push({ x, y: MIGUEL_CEIL - 0.7, z, hanging: true });
+    hangingLantern(B, x, z, Mg.ax, Mg.az, MIGUEL_CEIL - 0.98, MIGUEL_CEIL, bulbs);
+    lanterns.push({ x, y: MIGUEL_CEIL - 0.72, z, hanging: true });
     const p = toWorld(Mg, -0.3, -MIGUEL_HW - 0.3);
     const q = toWorld(Mg, -0.3, MIGUEL_HW + 0.3);
     const dx = q[0] - p[0];
@@ -662,7 +806,17 @@ export function buildArchitecture(M: Mats): Architecture {
   add(B.terra, M.terracotta, true, "terra");
   add(B.roof, M.roof, true, "roof");
   add(B.soffit, M.painted, false, "soffit");
-  add(B.lantern, M.lantern, false, "lantern");
+  add(B.lantern, M.lanternPane, false, "lantern");
+  add(B.pane, M.lanternPane, false, "lantern-panes");
+  {
+    const bg = new THREE.SphereGeometry(0.032, 12, 8);
+    for (const b of bulbs) {
+      const m = new THREE.Mesh(bg, M.bulb);
+      m.position.set(b.x, b.y, b.z);
+      m.scale.set(1, 1.35, 1);
+      group.add(m);
+    }
+  }
   add(B.ceramic, M.ceramicBlue, false, "ceramic");
   add(B.rubber, M.rubber, false, "rubber");
   for (const g of archGeoms) {
@@ -672,5 +826,5 @@ export function buildArchitecture(M: Mats): Architecture {
     group.add(m);
   }
   void WALK_FLOOR;
-  return { group, masses, lanterns, climbers, beds, signs };
+  return { group, masses, lanterns, climbers, beds, signs, bulbs };
 }

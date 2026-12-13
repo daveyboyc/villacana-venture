@@ -9,10 +9,11 @@ import { makeMats, type Mats } from "./materials";
 import { buildPool } from "./pool";
 import { buildProps } from "./props";
 import {
-  DECK, FENCE, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, POOL_CIRCLES, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_HW, WALK_LEN,
+  DECK, FENCE, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, POOL_CIRCLES, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
   groundY, inPool, inRect, laneProject,
 } from "./site";
 import type { AirBox } from "../render/post/shafts";
+import { buildMotes } from "./motes";
 
 export type Surface = "tile" | "glaze" | "pebble" | "deck" | "rubber";
 
@@ -30,6 +31,7 @@ export interface World {
   lights: THREE.PointLight[];
   emitters: { x: number; z: number; kind: string }[];
   poolCentre: [number, number];
+  motes: ReturnType<typeof buildMotes>;
 }
 
 const PEBBLE_MATS: [number, number, number, number][] = [];
@@ -52,6 +54,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     uMatA: { value: Array.from({ length: 4 }, v4) },
     uPool: { value: Array.from({ length: 5 }, v4) },
     uDeck: { value: new THREE.Vector4(DECK.x0, DECK.x1, DECK.z0, DECK.z1) },
+    uFence: { value: new THREE.Vector4(FENCE.x0, FENCE.x1, FENCE.z0, FENCE.z1) },
   };
   let li = 0;
   for (const l of LANES) {
@@ -93,6 +96,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       [1.65, WALK_COURT.a1, 0.12, WALK_HW],
       [WALK_COURT.a0, WALK_COURT.a1, -WALK_COURT.hw, -WALK_HW],
       [WALK_COURT.a0, WALK_COURT.a1, WALK_HW, WALK_COURT.hw],
+      [WALK_GARDEN.a0, WALK_GARDEN.a1 + 0.3, -WALK_GARDEN.hw, WALK_GARDEN.hw],
     ];
     const pos: number[] = [];
     const idx: number[] = [];
@@ -165,7 +169,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   // lantern light: the two walkway lanterns and the Calle Miguel lantern carry real point lights
   const lights: THREE.PointLight[] = [];
   for (const l of arch.lanterns.filter((s) => s.hanging)) {
-    const p = new THREE.PointLight(0xffb469, 2.2, 7.5, 2);
+    const p = new THREE.PointLight(0xffc489, 1.3, 6.5, 2);
     p.position.set(l.x, l.y - 0.05, l.z);
     p.castShadow = false;
     group.add(p);
@@ -184,7 +188,14 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     G.uCoverA.value[i].set(c[0], c[1], c[2], c[3]);
     G.uCoverB.value[i].set(c[4], c[5], c[6], c[7]);
   });
-  const airs: AirBox[] = covers.map((c) => ({ cx: c[0], cz: c[1], ax: c[2], az: c[3], halfLen: c[4] + 1.2, halfWidth: c[5] + 0.2, height: c[6] + 0.2, density: 0.022 }));
+  const airs: AirBox[] = covers.map((c) => ({ cx: c[0], cz: c[1], ax: c[2], az: c[3], halfLen: c[4] + 1.2, halfWidth: c[5] + 0.2, height: c[6] + 0.2, density: 0.045 }));
+  {
+    // dusty air in the court and the pergola garden, where the low sun comes in
+    const a0 = WALK_COURT.a0;
+    const a1 = WALK_GARDEN.a0 + 12;
+    const [gx, gz] = toWorld(WALK, (a0 + a1) / 2, 0);
+    airs.push({ cx: gx, cz: gz, ax: WALK.ax, az: WALK.az, halfLen: (a1 - a0) / 2, halfWidth: WALK_COURT.hw + 0.2, height: 3.6, density: 0.03 });
+  }
   const coverAt = (x: number, z: number): number => {
     for (const c of covers) {
       const dx = x - c[0];
@@ -211,8 +222,13 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     return "tile";
   };
   void FENCE;
+  const motes = buildMotes([
+    { f: WALK, a0: 0.2, a1: WALK_LEN, c0: -WALK_HW + 0.05, c1: WALK_HW - 0.05, y0: WALK_FLOOR + 0.1, y1: WALK_CEIL - 0.1, n: 1400 },
+    { f: WALK, a0: WALK_LEN, a1: WALK_GARDEN.a0 + 10, c0: -WALK_GARDEN.hw, c1: WALK_GARDEN.hw, y0: WALK_FLOOR + 0.1, y1: 3.3, n: 1600 },
+  ]);
+  group.add(motes.group);
   scene.add(group);
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
-  return { group, mats: M, arch, walkable, groundY, surfaceAt, coverAt, airs, lights, emitters, poolCentre: POOL_C };
+  return { group, mats: M, arch, walkable, groundY, surfaceAt, coverAt, airs, lights, emitters, poolCentre: POOL_C, motes };
 }

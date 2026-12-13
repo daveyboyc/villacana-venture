@@ -15,7 +15,8 @@ void main(){
     vec3 c = textureLod(tColor, uv, lod).rgb;
     float l = min(luma(c), 5.0);
     // highlights count a little more so a bright sun-lit wall holds the exposure down
-    float hw = 1.0 + 0.6 * smoothstep(0.8, 3.0, l);
+    // highlights weigh much more so sunlit patches hold the exposure and the shade falls deep
+    float hw = 1.0 + 3.0 * smoothstep(0.6, 4.0, l);
     sum += log2(l + 0.01) * w * hw; wsum += w * hw;
   }
   float avg = exp2(sum / wsum);
@@ -34,7 +35,7 @@ export class ExposurePass {
   private first = 1;
 
   constructor() {
-    this.mat = makePass(EXP_FRAG, { tColor: { value: null }, tPrev: { value: null }, uDt: { value: 0.016 }, uFirst: { value: 1 }, uKey: { value: 0.22 }, uSize: { value: new THREE.Vector2(1, 1) } });
+    this.mat = makePass(EXP_FRAG, { tColor: { value: null }, tPrev: { value: null }, uDt: { value: 0.016 }, uFirst: { value: 1 }, uKey: { value: 0.12 }, uSize: { value: new THREE.Vector2(1, 1) } });
   }
 
   get texture(): THREE.Texture {

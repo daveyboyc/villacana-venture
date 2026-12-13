@@ -147,9 +147,9 @@ const INDIRECT = /* glsl */ `
   vec3 pIrr = pilotProbe( vPWorld, nWorld, pSkyVis, pInside );
   vec3 flatAmb = pEnv * 0.35;
   float pCov = pilotCover( vPWorld );
-  vec3 pEnvD = pEnv * 0.9 * ( 1.0 - 0.86 * pCov );
-  // warm bounce off the sunlit terracotta: from below in the open, from floor and walls inside the passages
-  vec3 pBounce = uGroundBounce * uBounce * ( ( 0.55 - 0.45 * nWorld.y ) * ( 1.0 - 0.5 * pCov ) + pCov * ( 0.75 - 0.35 * nWorld.y ) );
+  vec3 pEnvD = pEnv * 0.36 * ( 1.0 - 0.72 * pCov );
+  // warm bounce off the sunlit terracotta: from below in the open, weaker and floor-led inside the passages
+  vec3 pBounce = uGroundBounce * uBounce * ( ( 0.3 - 0.25 * nWorld.y ) * ( 1.0 - 0.6 * pCov ) + pCov * ( 0.2 - 0.14 * nWorld.y ) );
   iblIrradiance += mix( pEnvD + pBounce, mix( flatAmb, pIrr, uBounce ), pInside );
   pSkyVis = mix( 1.0 - 0.8 * pCov, pSkyVis, pInside );
 #else

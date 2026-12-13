@@ -60,7 +60,7 @@ export const DEFAULTS: Settings = {
   flashlight: false,
   sound: true,
   grain: true,
-  tone: "neutral",
+  tone: "filmic",
 };
 
 export interface Params {

@@ -2,6 +2,8 @@ import * as THREE from "three";
 import { mulberry32, range, type Rng } from "../util/rng";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
+import { MeshBuilder } from "../util/mesh";
+import { DECK, FENCE } from "./site";
 
 /** Accumulates instance transforms and colours for one geometry, then emits an InstancedMesh. */
 class Scatter {
@@ -46,6 +48,25 @@ function leafGeo(w = 0.42): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Narrow pointed blade (agave, bird of paradise, lawn tuft), base at the origin, tip at +y = 1. */
+function bladeGeo(w = 0.16, fold = 0.5): THREE.BufferGeometry {
+  const pts: [number, number][] = [[0, 0], [w * 0.5, 0.12], [w * 0.48, 0.45], [w * 0.28, 0.78], [0, 1], [-w * 0.28, 0.78], [-w * 0.48, 0.45], [-w * 0.5, 0.12]];
+  const pos: number[] = [];
+  const uv: number[] = [];
+  for (const [x, y] of pts) {
+    pos.push(x, y, -Math.abs(x) * fold - y * y * 0.12);
+    uv.push(x / w + 0.5, y);
+  }
+  const idx: number[] = [];
+  for (let i = 1; i < pts.length - 1; i++) idx.push(0, i, i + 1);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
@@ -167,7 +188,7 @@ function place(sc: Scatter, x: number, y: number, z: number, rx: number, ry: num
 }
 
 function green(r: Rng, kind = 0): THREE.Color {
-  if (kind === 1) return new THREE.Color(range(r, 0.02, 0.04), range(r, 0.07, 0.11), range(r, 0.02, 0.035)); // hedge, dark
+  if (kind === 1) return new THREE.Color(range(r, 0.03, 0.06), range(r, 0.09, 0.15), range(r, 0.025, 0.045)); // hedge, dark
   if (kind === 2) return new THREE.Color(range(r, 0.08, 0.14), range(r, 0.16, 0.24), range(r, 0.04, 0.07)); // palm, olive
   return new THREE.Color(range(r, 0.035, 0.08), range(r, 0.1, 0.19), range(r, 0.025, 0.05));
 }
@@ -201,6 +222,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const flowerS = new Scatter(bractGeo(5), M.bracts, false);
   const fanS = new Scatter(fanFrondGeo(), M.fronds);
   const featherS = new Scatter(featherFrondGeo(), M.fronds);
+  const bladeS = new Scatter(bladeGeo(0.16), M.fronds);
+  const tuftS = new Scatter(bladeGeo(0.05, 0.2), M.leaves, false);
+  const cores: THREE.BufferGeometry[] = [];
+  const wires = new MeshBuilder();
   const trunks: THREE.BufferGeometry[] = [];
   const palmTrunks: THREE.BufferGeometry[] = [];
   const hedgeCores: THREE.BufferGeometry[] = [];
@@ -262,8 +287,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const g = new THREE.BoxGeometry(0.62, h, Math.min(w, 0.95) * 0.9);
       g.lookAt(new THREE.Vector3(b.nx, 0, b.nz));
       g.translate(b.x, h / 2, b.z);
-      hedgeCores.push(g);
-      const n = 70;
+      cores.push(g);
+      const n = 210;
       for (let k = 0; k < n * D; k++) {
         const face = rng();
         let x = b.x + range(rng, -0.33, 0.33) * -b.nz + range(rng, -0.45, 0.45) * Math.min(w, 0.95) * b.nx;
@@ -274,7 +299,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           x -= b.nx * Math.min(w, 0.95) * 0.45 * (face < 0.7 ? 1 : 0);
           z -= b.nz * Math.min(w, 0.95) * 0.45 * (face < 0.7 ? 1 : 0);
         }
-        place(hedgeS, x, y, z, range(rng, -1.5, 1.5), rng() * 6.3, range(rng, -1, 1), 0.06 * range(rng, 0.8, 1.2), green(rng, 1));
+        place(hedgeS, x, y, z, range(rng, -1.5, 1.5), rng() * 6.3, range(rng, -1, 1), 0.065 * range(rng, 0.8, 1.2), green(rng, 1));
       }
     } else if (zr < 0.62) {
       // flowering shrub (plumbago / pittosporum)
@@ -286,11 +311,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     } else if (zr < 0.8) {
       // monstera / clivia clump: broad leaves on stalks
       if (i % 2 === 0) {
-        const n = Math.round(9 * D);
+        const n = Math.round(16 * D);
         for (let k = 0; k < n; k++) {
           const yaw = rng() * Math.PI * 2;
           const tilt = range(rng, 0.3, 1.1);
-          place(bigLeafS, b.x + range(rng, -0.2, 0.2), range(rng, 0.05, 0.35), b.z + range(rng, -0.2, 0.2), -tilt, yaw, 0, range(rng, 0.35, 0.6), green(rng, 0));
+          place(bigLeafS, b.x + range(rng, -0.2, 0.2), range(rng, 0.05, 0.3), b.z + range(rng, -0.2, 0.2), -tilt, yaw, 0, range(rng, 0.22, 0.38), green(rng, 0));
         }
       }
     } else if (zr < 0.88 && i % 6 === 0 && w > 0.6) {
@@ -326,19 +351,43 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const bx = c.p[0] + ux * s0 + c.n[0] * 0.12;
       const bz = c.p[1] + uz * s0 + c.n[1] * 0.12;
       if (isWalkable(bx, bz, 0.05)) continue;
-      trunk(bx, 0, bz, bx + c.n[0] * 0.05, c.top * 0.8, bz + c.n[1] * 0.05, 0.05, 0.03);
-      const n = Math.round(span * 420 * D);
-      for (let j = 0; j < n; j++) {
+      const yb = Math.max(0, c.top - 2.6);
+      trunk(bx, yb, bz, bx + c.n[0] * 0.05, c.top * 0.8, bz + c.n[1] * 0.05, 0.05, 0.03);
+      // a few woody canes fanning up the wall
+      for (let w = 0; w < 3; w++) trunk(bx, yb + 0.3, bz, bx + ux * range(rng, -0.9, 0.9) + c.n[0] * 0.08, c.top - range(rng, 0.1, 0.6), bz + uz * range(rng, -0.9, 0.9) + c.n[1] * 0.08, 0.025, 0.012);
+      const clusters = Math.round(span * 34 * D);
+      for (let j = 0; j < clusters; j++) {
         const t = range(rng, -0.5, 0.5) * span;
-        const hang = Math.pow(rng(), 0.6);
-        const y = c.top + 0.25 - hang * (c.top * 0.9) * (0.6 + 0.4 * Math.cos(t * 1.6));
-        if (y < 0.15) continue;
-        const out = 0.05 + range(rng, 0, 0.35) * (1 - hang * 0.5) + (y > c.top - 0.2 ? range(rng, -0.3, 0.1) : 0);
-        const x = c.p[0] + ux * (s0 + t) + c.n[0] * out;
-        const z = c.p[1] + uz * (s0 + t) + c.n[1] * out;
-        if (isWalkable(x, z, -0.05) && y < 2.0) continue;
-        if (rng() < 0.62) place(bractS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.03, 0.045), magenta(rng));
-        else place(leafS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.06, 0.09), green(rng, 0));
+        const hang = Math.pow(rng(), 0.7);
+        const cy = c.top + 0.2 - hang * Math.min(2.4, c.top * 0.85) * (0.55 + 0.45 * Math.cos(t * 1.4));
+        if (cy < 0.25) continue;
+        const cOut = 0.08 + range(rng, 0, 0.3) * (1 - hang * 0.6) + (cy > c.top - 0.25 ? range(rng, -0.35, 0.05) : 0);
+        const cr = range(rng, 0.1, 0.2);
+        const deep = rng();
+        const bracts = Math.round(range(rng, 8, 18));
+        const baseCol = magenta(rng);
+        if (deep < 0.25) baseCol.setRGB(range(rng, 0.42, 0.55), range(rng, 0.01, 0.03), range(rng, 0.08, 0.14));
+        for (let k = 0; k < bracts + 8; k++) {
+          const ox = range(rng, -1, 1) * cr;
+          const oy = range(rng, -1, 0.6) * cr;
+          const oz = range(rng, -0.4, 1) * cr;
+          const x = c.p[0] + ux * (s0 + t + ox) + c.n[0] * (cOut + oz);
+          const y = cy + oy;
+          const z = c.p[1] + uz * (s0 + t + ox) + c.n[1] * (cOut + oz);
+          if (y < 0.15) continue;
+          if (isWalkable(x, z, -0.05) && y < 2.0) continue;
+          if (k < bracts) {
+            const col = baseCol.clone().multiplyScalar(range(rng, 0.8, 1.15));
+            place(bractS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.035, 0.055), col);
+          } else place(leafS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.08, 0.12), green(rng, 1));
+        }
+      }
+      // galvanised training wires on the wall behind
+      for (const wy of [1.2, 2.0, 2.8]) {
+        if (wy > c.top - 0.15 || wy < yb + 0.3) continue;
+        const wx = c.p[0] + ux * s0 + c.n[0] * 0.035;
+        const wz = c.p[1] + uz * s0 + c.n[1] * 0.035;
+        wires.obox(wx, wz, ux, uz, span + 0.4, 0.008, wy - 0.004, wy + 0.004);
       }
       emitters.push({ x: bx, z: bz, kind: "cicada" });
     }
@@ -372,13 +421,26 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
   const cypress = (x: number, z: number, h: number) => {
     trunk(x, 0, z, x, h * 0.3, z, 0.12, 0.1);
-    const n = Math.round(900 * D);
+    // dense dark core so the column reads solid, layered sprays on its skin
+    const core = new THREE.CylinderGeometry(0.06, 0.5, h - 0.7, 10, 6);
+    const pa = core.getAttribute("position");
+    for (let i = 0; i < pa.count; i++) {
+      const yy = pa.getY(i) / (h - 0.7) + 0.5;
+      const prof = Math.sin(Math.min(1, (1 - yy) * 1.25) * Math.PI * 0.5) * 0.5 + 0.04;
+      const ang = Math.atan2(pa.getZ(i), pa.getX(i));
+      const rr = prof * (0.9 + 0.15 * Math.sin(ang * 5 + yy * 9));
+      pa.setXYZ(i, Math.cos(ang) * rr, pa.getY(i), Math.sin(ang) * rr);
+    }
+    core.computeVertexNormals();
+    core.translate(x, 0.7 + (h - 0.7) / 2, z);
+    cores.push(core);
+    const n = Math.round(1700 * D);
     for (let k = 0; k < n; k++) {
       const t = rng();
       const y = 0.6 + t * (h - 0.6);
-      const r = 0.55 * Math.sin(Math.min(1, (1 - t) * 1.25) * Math.PI * 0.5) * (0.8 + 0.4 * rng()) + 0.05;
+      const r = 0.55 * Math.sin(Math.min(1, (1 - t) * 1.25) * Math.PI * 0.5) * (0.85 + 0.25 * rng()) + 0.05;
       const a = rng() * Math.PI * 2;
-      place(hedgeS, x + Math.cos(a) * r, y, z + Math.sin(a) * r, range(rng, -1, 0.2), a + Math.PI / 2, range(rng, -0.5, 0.5), 0.12, green(rng, 1));
+      place(hedgeS, x + Math.cos(a) * r, y, z + Math.sin(a) * r, range(rng, -1.2, 0.0), a + Math.PI / 2, range(rng, -0.5, 0.5), range(rng, 0.13, 0.18), green(rng, 1));
     }
   };
   tree(-149.3, 37.0, 4.6, 2.6, true);
@@ -392,16 +454,78 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   for (const [x, z, h] of [[-188.4, 75.6, 9], [-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-160.0, 9.0, 13], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12], [-190.0, 12.0, 10]] as const) tallPalm(x, z, h);
   for (const [x, z, h] of [[-187.5, 22.0, 9], [-187.0, 18.0, 8.5], [-133.5, 56.0, 8], [-178.0, 86.0, 9.5], [-160.5, 70.5, 8]] as const) cypress(x, z, h);
   // bird of paradise and yucca by the pool
-  for (const [x, z] of [[-178.87, 27.6], [-178.15, 27.9], [-172.2, 28.4], [-184.2, 12.0]] as const) {
-    for (let k = 0; k < 10 * D; k++) place(bigLeafS, x + range(rng, -0.2, 0.2), 0.1, z + range(rng, -0.2, 0.2), range(rng, -0.6, -0.2), rng() * 6.3, 0, range(rng, 0.7, 1.1), green(rng, 2));
-    for (let k = 0; k < 4; k++) place(flowerS, x + range(rng, -0.25, 0.25), range(rng, 0.9, 1.2), z + range(rng, -0.25, 0.25), 0, rng() * 6, 1.4, 0.06, new THREE.Color(0.8, 0.28, 0.03));
+  const agave = (x: number, z: number, s: number) => {
+    const n = 34;
+    for (let k = 0; k < n; k++) {
+      const t = k / n;
+      const tilt = 0.15 + t * 1.15;
+      const col = new THREE.Color(range(rng, 0.1, 0.14), range(rng, 0.2, 0.25), range(rng, 0.15, 0.19));
+      place(bladeS, x, 0.04, z, -tilt, k * 2.399 + rng() * 0.2, 0, s * (1.05 - t * 0.45) * range(rng, 0.9, 1.1), col);
+    }
+    obstacles.push({ x, z, r: 0.35 * s + 0.2 });
+  };
+  const strelitzia = (x: number, z: number) => {
+    for (let k = 0; k < 12; k++) {
+      const yaw = rng() * 6.3;
+      const tilt = range(rng, 0.1, 0.6);
+      trunk(x, 0, z, x + Math.sin(yaw) * Math.sin(tilt) * 0.5, Math.cos(tilt) * 0.5, z + Math.cos(yaw) * Math.sin(tilt) * 0.5, 0.012, 0.01);
+      place(bladeS, x + Math.sin(yaw) * Math.sin(tilt) * 0.5, Math.cos(tilt) * 0.5, z + Math.cos(yaw) * Math.sin(tilt) * 0.5, -tilt - 0.2, yaw, range(rng, -0.3, 0.3), range(rng, 0.5, 0.75), green(rng, 0));
+    }
+    for (let k = 0; k < 4; k++) place(flowerS, x + range(rng, -0.25, 0.25), range(rng, 0.85, 1.1), z + range(rng, -0.25, 0.25), 0, rng() * 6, 1.4, 0.06, new THREE.Color(0.8, 0.28, 0.03));
+    obstacles.push({ x, z, r: 0.4 });
+  };
+  strelitzia(-178.87, 27.6);
+  strelitzia(-172.2, 28.4);
+  agave(-178.0, 28.1, 0.75);
+  agave(-183.1, 12.5, 0.9);
+  agave(-169.4, 12.2, 0.7);
+
+  // pool garden: clipped hedges round the lawn and a lawn of tufts outside the fence (IMG_2204)
+  const hedgeRow = (x0: number, z0: number, x1: number, z1: number, h: number, dep: number) => {
+    const len = Math.hypot(x1 - x0, z1 - z0);
+    const ux = (x1 - x0) / len;
+    const uz = (z1 - z0) / len;
+    const g = new THREE.BoxGeometry(len, h - 0.08, dep - 0.1);
+    g.rotateY(-Math.atan2(uz, ux));
+    g.translate((x0 + x1) / 2, (h - 0.08) / 2, (z0 + z1) / 2);
+    cores.push(g);
+    const n = Math.round(len * dep * 260 * D);
+    for (let k = 0; k < n; k++) {
+      const s = range(rng, 0, len);
+      const face = rng();
+      let o = range(rng, -0.5, 0.5) * dep;
+      let y = range(rng, 0.05, h);
+      if (face < 0.4) y = h + range(rng, -0.04, 0.02);
+      else o = (face < 0.7 ? -0.5 : 0.5) * dep + range(rng, -0.03, 0.03);
+      place(hedgeS, x0 + ux * s - uz * o, y, z0 + uz * s + ux * o, range(rng, -1.5, 1.5), rng() * 6.3, range(rng, -1, 1), 0.07 * range(rng, 0.8, 1.2), green(rng, 1));
+    }
+    for (let s = 0.3; s < len; s += 0.6) obstacles.push({ x: x0 + ux * s, z: z0 + uz * s, r: dep * 0.5 + 0.05 });
+  };
+  hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7);
+  hedgeRow(DECK.x0 + 0.5, DECK.z0 + 0.8, DECK.x0 + 0.5, DECK.z1 - 2.6, 0.95, 0.7);
+  hedgeRow(DECK.x0 + 1.2, DECK.z0 + 0.5, DECK.x1 - 3.0, DECK.z0 + 0.5, 0.8, 0.6);
+  {
+    const n = Math.round(9000 * D);
+    for (let k = 0; k < n; k++) {
+      const x = range(rng, DECK.x0 + 0.9, DECK.x1 - 0.3);
+      const z = range(rng, DECK.z0 + 0.9, DECK.z1 - 1.0);
+      if (x > FENCE.x0 - 0.9 && x < FENCE.x1 + 0.9 && z > FENCE.z0 - 0.9 && z < FENCE.z1 + 0.9) continue;
+      const g = new THREE.Color(range(rng, 0.05, 0.1), range(rng, 0.12, 0.2), range(rng, 0.025, 0.045));
+      place(tuftS, x, 0, z, range(rng, -0.35, 0.35), rng() * 6.3, range(rng, -0.3, 0.3), range(rng, 0.06, 0.11), g);
+    }
   }
 
   // 4. Meshes.
   const out = [
     leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
-    fanS.build("fan-palms"), featherS.build("feather-palms"),
+    fanS.build("fan-palms"), featherS.build("feather-palms"), bladeS.build("blades"), tuftS.build("lawn-tufts"),
   ];
+  if (wires.vertexCount) {
+    const wm = new THREE.Mesh(wires.build(), M.ironBlack);
+    wm.castShadow = true;
+    wm.receiveShadow = true;
+    group.add(wm);
+  }
   for (const m of out) if (m) group.add(m);
   const mergeAdd = (list: THREE.BufferGeometry[], mat: THREE.Material, name: string) => {
     if (!list.length) return;
@@ -414,7 +538,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
   mergeAdd(trunks, M.bark, "trunks");
   mergeAdd(palmTrunks, M.palmBark, "palm-trunks");
-  mergeAdd(hedgeCores, M.soil, "hedge-cores");
+  mergeAdd(hedgeCores, M.foliageCore, "hedge-cores");
+  mergeAdd(cores, M.foliageCore, "foliage-cores");
   return { group, obstacles, emitters };
 }
 

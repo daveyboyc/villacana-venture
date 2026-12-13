@@ -47,6 +47,8 @@ export const WALK_CEIL = 3.05;
 /** small court beyond the west arch, gates 36 / 34 at its far end */
 export const WALK_COURT = { a0: WALK_LEN, a1: WALK_LEN + 3.6, hw: 2.3 };
 export const WALK_APRON = { a0: -1.6, a1: 0, hw: 1.65 };
+/** open garden passage beyond the court (IMG_2520: the arch frames a sunlit planted lane), pergola over its first half */
+export const WALK_GARDEN = { a0: WALK_COURT.a1, a1: WALK_COURT.a1 + 19, hw: 1.7, path: 0.95 };
 
 /** Calle Miguel covered passage: from Cervantes south-south-east into the block (IMG_2541 heading 160). */
 export const MIGUEL: Frame = frameFrom([-170.75, 68.45], [0.3, 0.954]);
@@ -110,6 +112,7 @@ export const RECTS: RectArea[] = [
   { id: "walk-court", f: WALK, a0: WALK_COURT.a0, a1: WALK_COURT.a1, c0: -WALK_COURT.hw, c1: WALK_COURT.hw, kind: 2, y: WALK_FLOOR },
   { id: "miguel", f: MIGUEL, a0: -0.6, a1: MIGUEL_LEN, c0: -MIGUEL_HW, c1: MIGUEL_HW, kind: 2, y: 0 },
   { id: "junction", f: frameFrom([-145.08, 52.69], [0.5034, 0.864]), a0: -1.6, a1: 1.6, c0: -1.6, c1: 1.6, kind: 1, y: 0 },
+  { id: "walk-garden", f: WALK, a0: WALK_GARDEN.a0, a1: WALK_GARDEN.a1 - 0.5, c0: -WALK_GARDEN.path, c1: WALK_GARDEN.path, kind: 1, y: WALK_FLOOR },
 ];
 
 /** Walkway floor height: three 0.133 m risers at along 0, 0.5, 1.0 on the south share; a red ramp on the north share. */
@@ -124,6 +127,7 @@ export function walkwayFloorAt(a: number, c: number): number {
 export function groundY(x: number, z: number): number {
   const [a, c] = toLocal(WALK, x, z);
   if (a >= 0 && a <= WALK_COURT.a1 + 0.2 && Math.abs(c) <= WALK_COURT.hw + 0.3) return walkwayFloorAt(a, c);
+  if (a > WALK_COURT.a1 && a <= WALK_GARDEN.a1 + 0.3 && Math.abs(c) <= WALK_GARDEN.hw + 0.3) return WALK_FLOOR;
   return 0;
 }
 

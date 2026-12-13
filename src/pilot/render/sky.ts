@@ -12,6 +12,9 @@ export interface SkyLook {
   ground: [number, number, number];
   /** multiplier on direct sun irradiance */
   sunPower: number;
+  /** art-directed sun position (degrees) overriding the date */
+  el?: number;
+  az?: number;
   label: string;
 }
 
@@ -20,17 +23,20 @@ export const LOOKS: Record<TimePreset, SkyLook> = {
   golden: {
     when: "2026-10-10T17:10:00Z",
     label: "Golden hour",
-    horizon: [1.0, 0.62, 0.38],
-    zenith: [0.1, 0.2, 0.46],
+    horizon: [0.95, 0.72, 0.55],
+    zenith: [0.11, 0.23, 0.55],
     glow: [1.0, 0.5, 0.18],
     ground: [0.22, 0.15, 0.11],
-    sunPower: 7.0,
+    sunPower: 8.5,
+    // low sun lined up with the Calle Elena walkway (axis 240 deg) so it rakes through the west arch
+    el: 7.5,
+    az: 241,
   },
   afternoon: {
     when: "2026-09-20T15:30:00Z",
     label: "Late afternoon",
-    horizon: [0.88, 0.74, 0.58],
-    zenith: [0.16, 0.32, 0.7],
+    horizon: [0.95, 0.86, 0.74],
+    zenith: [0.24, 0.44, 0.92],
     glow: [1.0, 0.72, 0.4],
     ground: [0.3, 0.24, 0.18],
     sunPower: 9.5,
@@ -46,6 +52,9 @@ export const LOOKS: Record<TimePreset, SkyLook> = {
   },
 };
 
+/** URL overrides (?el=&az=) for lighting studies. */
+export const SUN_OVERRIDE = { el: NaN, az: NaN };
+
 export interface SkyState {
   preset: TimePreset;
   sun: SunPos;
@@ -56,6 +65,12 @@ export interface SkyState {
 export function applyLook(preset: TimePreset): SkyState {
   const look = LOOKS[preset];
   const sun = sunPosition(new Date(look.when), LAT, LON);
+  if (look.el !== undefined && look.az !== undefined) {
+    sun.elevation = look.el;
+    sun.azimuth = look.az;
+  }
+  if (Number.isFinite(SUN_OVERRIDE.el)) sun.elevation = SUN_OVERRIDE.el;
+  if (Number.isFinite(SUN_OVERRIDE.az)) sun.azimuth = SUN_OVERRIDE.az;
   const v = sunVector(sun);
   const dir = new THREE.Vector3(v[0], v[1], v[2]).normalize();
   const c = sunColour(sun.elevation);
@@ -78,7 +93,8 @@ vec3 skyRad(vec3 d) {
   float up = clamp(d.y, 0.0, 1.0);
   vec3 col = mix(uSkyHorizon, uSkyZenith, pow(up, 0.42));
   float lowSky = 1.0 - 0.55 * clamp(d.y * 2.5, 0.0, 1.0);
-  col += uSkyGlow * (pow(mu, 5.0) * 0.32 + pow(mu, 32.0) * 1.1) * lowSky;
+  col += uSkyGlow * (pow(mu, 4.0) * 0.45 + pow(mu, 32.0) * 1.4 + pow(mu, 400.0) * 4.0) * lowSky;
+  col = mix(col, uSkyHorizon * 1.15, (1.0 - smoothstep(0.0, 0.22, d.y)) * 0.35);
   col = mix(col, uSkyGround, smoothstep(0.0, -0.1, d.y));
   return col;
 }`;
@@ -89,7 +105,7 @@ export function skyRadCPU(d: [number, number, number], look: SkyLook, sunDir: TH
   const up = Math.min(Math.max(d[1], 0), 1);
   const t = Math.pow(up, 0.42);
   const lowSky = 1 - 0.55 * Math.min(Math.max(d[1] * 2.5, 0), 1);
-  const g = (Math.pow(mu, 5) * 0.32 + Math.pow(mu, 32) * 1.1) * lowSky;
+  const g = (Math.pow(mu, 4) * 0.45 + Math.pow(mu, 32) * 1.4 + Math.pow(mu, 400) * 4) * lowSky;
   const gt = (() => {
     const x = Math.min(Math.max(d[1] / -0.1, 0), 1);
     return x * x * (3 - 2 * x);
@@ -111,6 +127,7 @@ varying vec3 vDir;
 uniform vec3 uSunColor; uniform float uDisc;
 ${SKY_GLSL}
 float h1(float x){ return fract(sin(x*127.1)*43758.5453); }
+float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 float ridge(float a){
   float s = 0.0; float amp = 1.0;
   for(int i=0;i<4;i++){ float f = pow(2.0, float(i)) * 3.0; s += amp * (sin(a*f + h1(float(i))*6.28) * 0.5 + 0.5); amp *= 0.5; }
@@ -123,6 +140,11 @@ void main(){
   #ifdef DISC
     float disc = smoothstep(0.99996, 0.999985, mu);
     col += uSunColor * (disc * uDisc + pow(max(mu, 0.0), 900.0) * 3.0);
+  #endif
+  #ifdef ENVCOOL
+    // the light that fills the shade comes mostly from the open blue sky: cool and desaturate the capture
+    float el0 = luma(col);
+    col = mix(col, vec3(el0) * vec3(0.82, 0.95, 1.2), 0.55);
   #endif
   #ifdef MOUNTAINS
     float az = atan(d.x, -d.z);
@@ -140,6 +162,7 @@ void main(){
 export function makeDomeMaterial(mrt: boolean, disc: boolean): THREE.ShaderMaterial {
   const defines: Record<string, string> = {};
   if (mrt) defines.MRT = "1";
+  else defines.ENVCOOL = "1";
   if (disc) {
     defines.DISC = "1";
     defines.MOUNTAINS = "1";

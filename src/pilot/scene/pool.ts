@@ -148,10 +148,22 @@ export function buildPool(M: Mats): PoolBuild {
       const bx = x0 + (x1 - x0) * t1;
       const bz = z0 + (z1 - z0) * t1;
       fg.quad([ax, 0.06, az], [bx, 0.06, bz], [bx, 1.08, bz], [ax, 1.08, az]);
-      for (const [px, pz] of [[ax, az], [bx, bz]]) {
-        const g = new THREE.CylinderGeometry(0.025, 0.03, 0.22, 8);
-        g.translate(px, 0.11, pz);
+      // brushed-steel spigot posts with two glass clamps each
+      const ux = (bx - ax) / Math.hypot(bx - ax, bz - az);
+      const uz = (bz - az) / Math.hypot(bx - ax, bz - az);
+      for (const [px, pz, s] of [[ax, az, -1], [bx, bz, 1]] as const) {
+        const g = new THREE.CylinderGeometry(0.022, 0.026, 1.12, 10);
+        g.translate(px + ux * s * 0.012, 0.56, pz + uz * s * 0.012);
         posts.push(g);
+        const base = new THREE.CylinderGeometry(0.045, 0.05, 0.03, 12);
+        base.translate(px + ux * s * 0.012, 0.015, pz + uz * s * 0.012);
+        posts.push(base);
+        for (const y of [0.25, 0.85]) {
+          const c = new THREE.BoxGeometry(0.06, 0.07, 0.035);
+          c.rotateY(-Math.atan2(uz, ux));
+          c.translate(px - ux * s * 0.01, y, pz - uz * s * 0.01);
+          posts.push(c);
+        }
       }
     }
   }
@@ -168,7 +180,7 @@ export function buildPool(M: Mats): PoolBuild {
   const frame = new MeshBuilder();
   const cush = new MeshBuilder();
   for (const x of [-183.0, -180.6, -178.2, -175.8]) {
-    const z = 28.0;
+    const z = 27.35;
     for (const [dx, dz] of [[-0.3, -0.9], [0.3, -0.9], [-0.3, 0.9], [0.3, 0.9]]) frame.box(x + dx - 0.02, 0, z + dz - 0.02, x + dx + 0.02, 0.3, z + dz + 0.02);
     frame.box(x - 0.34, 0.3, z - 0.95, x + 0.34, 0.34, z + 0.95);
     cush.box(x - 0.31, 0.34, z - 0.35, x + 0.31, 0.4, z + 0.92);

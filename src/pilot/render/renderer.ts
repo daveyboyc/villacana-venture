@@ -49,9 +49,13 @@ export class Pipeline {
   sun: THREE.DirectionalLight | null = null;
   sunColor = new THREE.Color(1, 1, 1);
   shaftGain = 1;
+  flare = 1;
   preRender: Array<(r: THREE.WebGLRenderer, scene: THREE.Scene, cam: THREE.PerspectiveCamera) => void> = [];
   debug: string | null = null;
   fixedExposure: number | null = null;
+  private sunUV = new THREE.Vector3();
+  private sunTmp = new THREE.Vector3();
+  camera: THREE.PerspectiveCamera | null = null;
 
   constructor(canvas: HTMLCanvasElement, private settings: () => Settings) {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance", stencil: false, alpha: false, preserveDrawingBuffer: false });
@@ -150,6 +154,7 @@ export class Pipeline {
     const r = this.renderer;
     const s = this.settings();
     for (const hook of this.preRender) hook(r, scene, camera);
+    this.camera = camera;
 
     r.setRenderTarget(this.sceneRT);
     r.setClearColor(0x000000, 1);
@@ -218,7 +223,17 @@ export class Pipeline {
       runPass(r, this.debugMat, null);
       return;
     }
+    this.sunUV.set(0, 0, 0);
+    if (this.sun && this.camera) {
+      const dir = this.sunTmp.copy(this.sun.position).sub(this.sun.target.position).normalize();
+      const p = dir.clone().multiplyScalar(300).add(this.camera.position).project(this.camera);
+      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion);
+      if (fwd.dot(dir) > 0 && Math.abs(p.x) < 1.3 && Math.abs(p.y) < 1.3) this.sunUV.set(p.x * 0.5 + 0.5, p.y * 0.5 + 0.5, 1);
+    }
     this.comp.finish(r, hdr, this.bloom.output, this.exposure.texture, {
+      sunUV: this.sunUV,
+      sunCol: this.sunColor,
+      flare: this.flare,
       ev: s.exposure,
       bodycam: s.bodycam,
       sharp: s.sharpness,

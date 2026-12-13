@@ -4,7 +4,7 @@ import { HEROES, findHero, type HeroCam } from "./area";
 import { IS_TOUCH, PRESETS, readParams, type Quality, type Settings } from "./config";
 import { G } from "./render/globals";
 import { Pipeline } from "./render/renderer";
-import { Sky, applyLook, type SkyState } from "./render/sky";
+import { Sky, SUN_OVERRIDE, applyLook, type SkyState } from "./render/sky";
 import { fitSunShadow, installPCSS } from "./render/shadows";
 import { SettingsStore } from "./settings";
 import { buildWorld, type World } from "./scene/world";
@@ -49,12 +49,17 @@ function placeName(x: number, z: number): string {
 
 async function boot(): Promise<void> {
   const params = readParams();
+  {
+    const q = new URLSearchParams(location.search);
+    if (q.get("el")) SUN_OVERRIDE.el = Number(q.get("el"));
+    if (q.get("az")) SUN_OVERRIDE.az = Number(q.get("az"));
+  }
   if (IS_TOUCH) document.body.classList.add("touch");
   if (!params.hud) document.body.classList.add("nohud");
   const canvas = $<HTMLCanvasElement>("view");
   const store = new SettingsStore(params.time ? { time: params.time } : {});
   if (params.quality) store.value.quality = params.quality;
-  else if (IS_TOUCH && !localStorage.getItem("villacana-pilot-settings-v1")) store.value.quality = SettingsStore.defaultQuality(true);
+  else if (IS_TOUCH && !localStorage.getItem("villacana-pilot-settings-v2")) store.value.quality = SettingsStore.defaultQuality(true);
   if (params.cam || !params.hud) store.value.flashlight = false;
 
   let pipeline: Pipeline;
@@ -92,14 +97,15 @@ async function boot(): Promise<void> {
     sun.color.copy(skyState.colour);
     sun.intensity = G.uSunIntensity.value;
     pipeline.sunColor.copy(skyState.colour).multiplyScalar(G.uSunIntensity.value / 7);
-    pipeline.shaftGain = store.value.time === "golden" ? 1.25 : 0.7;
+    pipeline.shaftGain = store.value.time === "golden" ? 2.1 : 1.0;
+    pipeline.flare = store.value.time === "midday" ? 0.5 : 1;
     fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize);
     renderer.shadowMap.needsUpdate = true;
     sky.refreshEnvironment(scene);
     // warm bounce off the sunlit terracotta, scaled by the light hitting the ground
     const se = Math.max(0.1, Math.sin((skyState.sun.elevation * Math.PI) / 180));
     const k = G.uSunIntensity.value * Math.pow(se, 0.6) * 0.42;
-    G.uGroundBounce.value.setRGB(skyState.colour.r * 0.48 * k, skyState.colour.g * 0.25 * k, skyState.colour.b * 0.14 * k);
+    G.uGroundBounce.value.setRGB(skyState.colour.r * 0.4 * k, skyState.colour.g * 0.26 * k, skyState.colour.b * 0.17 * k);
   };
 
   const q = PRESETS[store.value.quality];
@@ -125,12 +131,20 @@ async function boot(): Promise<void> {
   const player = new Player({ walkable: world.walkable, groundY: world.groundY });
   const sound = new Soundscape(world.emitters, world.poolCentre);
   const hero = findHero(params.cam);
-  const goHero = (h: HeroCam) => {
+  const goHero = (h: HeroCam, light = true) => {
     player.teleport(h.x, h.z, h.yaw, h.pitch, h.y);
+    // photo views carry the light they were composed for (the pool is only sunlit before the sun drops behind the west houses)
+    const want = h.time ?? "golden";
+    if (light && !params.time && store.value.time !== want) {
+      store.value.time = want;
+      applyTime();
+      const sel = document.getElementById("s-time") as HTMLSelectElement | null;
+      if (sel) sel.value = want;
+    }
     const img = $<HTMLImageElement>("compare");
     img.src = "photos-ref/" + h.photo + ".jpg";
   };
-  goHero(hero ?? START);
+  goHero(hero ?? START, !!hero);
   player.apply(camera, 0, 0);
 
   setLoader(0.92, "Compiling shaders");
@@ -438,6 +452,8 @@ async function boot(): Promise<void> {
       }
       $("place").style.opacity = t - placeT < 3.5 ? "1" : "0";
     }
+    world.motes.group.visible = s.shafts;
+    world.motes.bind(sun, pipeline.height / (2 * Math.tan((camera.fov * Math.PI) / 360)));
     pipeline.render(scene, camera, { time: t, dt });
     frames++;
     fpsN++;

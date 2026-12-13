@@ -118,8 +118,8 @@ export function fitSunShadow(light: THREE.DirectionalLight, sunDir: THREE.Vector
   }
   const range = cam.far - cam.near;
   const texelM = Math.max(xe, ye) / size;
-  light.shadow.bias = -0.03 / range;
-  light.shadow.normalBias = texelM * 1.6;
+  light.shadow.bias = -0.05 / range;
+  light.shadow.normalBias = texelM * 2.6;
   light.shadow.radius = 1;
   G.uPcss.value.set(range, texelM, 2 * Math.tan((0.265 * Math.PI) / 180), 14);
   return { range, texelM };

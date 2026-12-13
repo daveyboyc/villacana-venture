@@ -5,12 +5,12 @@ const SHAFT_FRAG = /* glsl */ `
 #include <packing>
 uniform sampler2D tDepth; uniform sampler2D tShadow; uniform mat4 uInvViewProj; uniform mat4 uShadowMat; uniform vec3 uCam;
 uniform vec3 uSunDir; uniform vec3 uSunColor; uniform float uFrame; uniform float uGain; uniform float uBias;
-uniform vec4 uAirA[2]; uniform vec4 uAirB[2];
+uniform vec4 uAirA[4]; uniform vec4 uAirB[4];
 varying vec2 vUv;
 ${POST_COMMON}
 float airDensity(vec3 p){
   float d = 0.0;
-  for (int i = 0; i < 2; i++) {
+  for (int i = 0; i < 4; i++) {
     vec2 q = p.xz - uAirA[i].xy;
     float a = dot(q, uAirB[i].xy);
     float c = dot(q, vec2(-uAirB[i].y, uAirB[i].x));
@@ -26,8 +26,8 @@ void main(){
   vec4 wf = uInvViewProj * vec4(vUv * 2.0 - 1.0, 1.0, 1.0);
   wf /= wf.w;
   vec3 dir = normalize(wf.xyz - uCam);
-  float len = min(length(w.xyz - uCam), 45.0);
-  if (dep >= 0.99999) len = 45.0;
+  float len = min(length(w.xyz - uCam), 60.0);
+  if (dep >= 0.99999) len = 60.0;
   float jit = ign(gl_FragCoord.xy + uFrame * 7.13);
   float cosT = dot(dir, uSunDir);
   float g = 0.7;
@@ -44,7 +44,7 @@ void main(){
     if (s.x > 0.0 && s.x < 1.0 && s.y > 0.0 && s.y < 1.0 && s.z < 1.0) {
       lit = step(s.z - uBias, unpackRGBAToDepth(texture2D(tShadow, s.xy)));
     }
-    float dens = 0.0032 * exp(-max(p.y, 0.0) * 0.28) + airDensity(p);
+    float dens = 0.0075 * exp(-max(p.y, 0.0) * 0.22) + airDensity(p);
     sum += lit * dens * stepLen;
   }
   vec3 col = uSunColor * sum * phase * uGain;
@@ -70,9 +70,9 @@ export class ShaftPass {
 
   constructor(w: number, h: number, steps: number, airs: AirBox[]) {
     this.rt = makeRT(w, h);
-    const a = [new THREE.Vector4(), new THREE.Vector4()];
-    const b = [new THREE.Vector4(), new THREE.Vector4()];
-    airs.slice(0, 2).forEach((box, i) => {
+    const a = [0, 1, 2, 3].map(() => new THREE.Vector4());
+    const b = [0, 1, 2, 3].map(() => new THREE.Vector4());
+    airs.slice(0, 4).forEach((box, i) => {
       a[i].set(box.cx, box.cz, box.halfLen, box.halfWidth);
       b[i].set(box.ax, box.az, box.density, box.height);
     });

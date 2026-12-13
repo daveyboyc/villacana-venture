@@ -20,6 +20,8 @@ export interface HeroCam {
   fov: number;
   /** absolute eye height; otherwise floor + 1.55 */
   y?: number;
+  /** light preset this view was composed for (default golden hour) */
+  time?: "golden" | "afternoon" | "midday";
   note: string;
 }
 
@@ -34,8 +36,8 @@ export const HEROES: HeroCam[] = [
   { id: "H4", label: "Calle Miguel", photo: "IMG_2541", x: -170.51, z: 69.21, yaw: 162, pitch: 3, fov: 62, note: "Inside the Calle Miguel covered passage" },
   { id: "H5", label: "Calle Miguel arch", photo: "IMG_2544", x: -168.75, z: 74.6, yaw: 342, pitch: 2, fov: 62, note: "Looking back north through the Calle Miguel arch" },
   { id: "H6", label: "Elena north", photo: "IMG_2974", x: -152.5, z: 40.9, yaw: 330, pitch: 0, fov: 62, note: "Calle Elena from the walkway mouth toward the north pool" },
-  { id: "H7", label: "Grille", photo: "IMG_2461", x: -150.3, z: 44.0, yaw: 238, pitch: -2, fov: 62, note: "Green twisted-iron grille and shutters at hand distance" },
-  { id: "H8", label: "North pool", photo: "IMG_2204", x: -169.7, z: 27.9, yaw: 308, pitch: -10, fov: 62, note: "North pool deck, clover pool and glass fence" },
+  { id: "H7", label: "Grille", photo: "IMG_2461", x: -149.75, z: 43.65, yaw: 238, pitch: -2, fov: 62, note: "Green twisted-iron grille and shutters at hand distance" },
+  { id: "H8", label: "North pool", photo: "IMG_2204", x: -183.1, z: 24.6, yaw: 78, pitch: -7, fov: 62, time: "afternoon", note: "North pool from the west deck: clover pool, glass fence, sunlit houses beyond" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {

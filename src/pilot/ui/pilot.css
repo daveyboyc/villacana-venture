@@ -5,9 +5,11 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font: 
 [hidden] { display: none !important; }
 #loader, #title { position: fixed; inset: 0; display: grid; place-items: center; z-index: 20; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 #loader { background: radial-gradient(ellipse at 50% 60%, rgba(40, 22, 10, .7), rgba(8, 5, 3, .97)); }
-#title { background: linear-gradient(to top, rgba(10, 6, 4, .82), rgba(10, 6, 4, .05) 55%, rgba(10, 6, 4, .35)); align-items: end; }
+#title { background: linear-gradient(to top, rgba(8, 5, 3, .92), rgba(8, 5, 3, .55) 34%, rgba(8, 5, 3, .08) 62%, rgba(8, 5, 3, .4)); align-items: end; }
 .loader-card, .title-card { max-width: 36rem; padding: 1.5rem 1.5rem 9vh; text-align: center; }
 .loader-card { padding-bottom: 1.5rem; }
+.title-card { position: relative; margin-bottom: 6vh; padding: 1.6rem 2rem 1.8rem; border-radius: 18px; background: radial-gradient(ellipse at 50% 55%, rgba(10, 6, 3, .72), rgba(10, 6, 3, .5) 70%, rgba(10, 6, 3, .3)); -webkit-backdrop-filter: blur(10px) saturate(.8); backdrop-filter: blur(10px) saturate(.8); box-shadow: 0 10px 60px rgba(0, 0, 0, .45); }
+@media (max-width: 520px) { .title-card { margin: 0 .8rem 4vh; padding: 1.3rem 1.2rem 1.5rem; } }
 .loader-card h1, .title-card h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: .02em; margin: .25rem 0 .8rem; font-size: clamp(1.8rem, 5vw, 3.1rem); text-shadow: 0 2px 18px rgba(0, 0, 0, .6); }
 .kicker { text-transform: uppercase; letter-spacing: .3em; font-size: .72rem; color: var(--amber); margin: 0; text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
 .sub { color: #e6d6bf; margin: 0 auto 1.4rem; max-width: 30rem; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }

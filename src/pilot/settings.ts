@@ -1,6 +1,6 @@
 import { DEFAULTS, PRESETS, type Settings, type Quality } from "./config";
 
-const KEY = "villacana-pilot-settings-v1";
+const KEY = "villacana-pilot-settings-v2";
 
 type Listener = (s: Settings, changed: keyof Settings | null) => void;
 
