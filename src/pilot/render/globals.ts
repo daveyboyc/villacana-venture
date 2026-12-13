@@ -37,6 +37,10 @@ export const G = {
   uCoverA: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 1, 0)) },
   uCoverB: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, -100, 1)) },
   uGroundBounce: { value: new THREE.Color(0.25, 0.14, 0.08) },
+  /** water-stain sources on the walls (x, z, top y, half width): under window sills and postboxes */
+  uStains: { value: Array.from({ length: 24 }, () => new THREE.Vector4(0, 0, 0, 0)) },
+  /** 0 normal golden hour, 1 a deeper amber sky band and warmer shade (the north pool view) */
+  uSkyWarm: { value: 0 },
 };
 
 export type Globals = typeof G;

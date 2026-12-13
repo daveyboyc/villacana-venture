@@ -91,20 +91,21 @@ async function boot(): Promise<void> {
   torch.target.position.set(0, -0.3, -4);
   camera.add(torch, torch.target);
 
+  let heroShafts = 1;
   let skyState: SkyState = applyLook(store.value.time);
   const applyTime = (): void => {
     skyState = applyLook(store.value.time);
     sun.color.copy(skyState.colour);
     sun.intensity = G.uSunIntensity.value;
     pipeline.sunColor.copy(skyState.colour).multiplyScalar(G.uSunIntensity.value / 7);
-    pipeline.shaftGain = store.value.time === "golden" ? 2.6 : 1.0;
+    pipeline.shaftGain = (store.value.time === "golden" ? 2.6 : 1.0) * heroShafts;
     pipeline.flare = store.value.time === "midday" ? 0.5 : 1;
     fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize);
     renderer.shadowMap.needsUpdate = true;
     sky.refreshEnvironment(scene);
     // warm bounce off the sunlit terracotta, scaled by the light hitting the ground
     const se = Math.max(0.1, Math.sin((skyState.sun.elevation * Math.PI) / 180));
-    const k = G.uSunIntensity.value * Math.pow(se, 0.6) * 0.42;
+    const k = G.uSunIntensity.value * Math.pow(se, 0.6) * 0.42 * (1 + 0.9 * G.uSkyWarm.value);
     G.uGroundBounce.value.setRGB(skyState.colour.r * 0.4 * k, skyState.colour.g * 0.26 * k, skyState.colour.b * 0.17 * k);
   };
 
@@ -138,7 +139,10 @@ async function boot(): Promise<void> {
     if (light) pipeline.viewEV = h.ev ?? 0;
     const el = h.sunEl ?? NaN;
     const az = h.sunAz ?? NaN;
-    const sunChanged = !(Object.is(HERO_SUN.el, el) && Object.is(HERO_SUN.az, az));
+    const warm = light ? h.warm ?? 0 : G.uSkyWarm.value;
+    const sunChanged = !(Object.is(HERO_SUN.el, el) && Object.is(HERO_SUN.az, az)) || warm !== G.uSkyWarm.value;
+    G.uSkyWarm.value = warm;
+    if (light) heroShafts = h.shafts ?? 1;
     if (light) {
       HERO_SUN.el = el;
       HERO_SUN.az = az;

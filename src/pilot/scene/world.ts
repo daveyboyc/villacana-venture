@@ -55,7 +55,13 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     uPool: { value: Array.from({ length: 5 }, v4) },
     uDeck: { value: new THREE.Vector4(DECK.x0, DECK.x1, DECK.z0, DECK.z1) },
     uFence: { value: new THREE.Vector4(FENCE.x0, FENCE.x1, FENCE.z0, FENCE.z1) },
+    uWet: { value: new THREE.Vector4(0, 0, 0, 0) },
   };
+  {
+    // damp tiles round the coiled hose and the geranium pot on the walkway's south side
+    const [x, z] = toWorld(WALK, 5.2, -WALK_HW + 0.55);
+    gu.uWet.value.set(x, z, 0.75, WALK_FLOOR);
+  }
   let li = 0;
   for (const l of LANES) {
     let acc = 0;
@@ -170,7 +176,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   const lights: THREE.PointLight[] = [];
   for (const l of arch.lanterns.filter((s) => s.hanging)) {
     const p = new THREE.PointLight(0xffc489, 1.3, 6.5, 2);
-    p.position.set(l.x, l.y - 0.05, l.z);
+    // below the lantern body: lights the floor and walls, never the iron bars a centimetre from the bulb
+    p.position.set(l.x, l.y - 0.9, l.z);
     p.castShadow = false;
     group.add(p);
     lights.push(p);
@@ -188,7 +195,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     G.uCoverA.value[i].set(c[0], c[1], c[2], c[3]);
     G.uCoverB.value[i].set(c[4], c[5], c[6], c[7]);
   });
-  const airs: AirBox[] = covers.map((c) => ({ cx: c[0], cz: c[1], ax: c[2], az: c[3], halfLen: c[4] + 1.2, halfWidth: c[5] + 0.2, height: c[6] + 0.2, density: 0.34 }));
+  const airs: AirBox[] = covers.map((c) => ({ cx: c[0], cz: c[1], ax: c[2], az: c[3], halfLen: c[4] + 1.2, halfWidth: c[5] + 0.2, height: c[6] + 0.2, density: 0.2 }));
   {
     // dusty air in the court and the pergola garden, where the low sun comes in
     const a0 = WALK_COURT.a0;
@@ -212,7 +219,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       const dz = z - m[1];
       const ca = Math.cos(m[3]);
       const sa = Math.sin(m[3]);
-      if (Math.abs(ca * dx + sa * dz) < m[2] && Math.abs(-sa * dx + ca * dz) < m[2] * 0.68) return "pebble";
+      if (Math.abs(ca * dx + sa * dz) < m[2] && Math.abs(-sa * dx + ca * dz) < m[2] * 0.86) return "pebble";
     }
     const [a, c] = toLocal(WALK, x, z);
     if (a > 0 && a < 1.65 && c > 0.12 && c < WALK_HW) return "rubber";

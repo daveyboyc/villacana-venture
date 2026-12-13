@@ -5,9 +5,23 @@ const SHAFT_FRAG = /* glsl */ `
 #include <packing>
 uniform sampler2D tDepth; uniform sampler2D tShadow; uniform mat4 uInvViewProj; uniform mat4 uShadowMat; uniform vec3 uCam;
 uniform vec3 uSunDir; uniform vec3 uSunColor; uniform float uFrame; uniform float uGain; uniform float uBias; uniform float uHaze;
-uniform vec4 uAirA[4]; uniform vec4 uAirB[4];
+uniform vec4 uAirA[4]; uniform vec4 uAirB[4]; uniform float uTime; uniform float uNear; uniform float uFar;
 varying vec2 vUv;
 ${POST_COMMON}
+float sh21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+float sn2(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(sh21(i), sh21(i + vec2(1,0)), f.x), mix(sh21(i + vec2(0,1)), sh21(i + vec2(1,1)), f.x), f.y); }
+// dust filaments stretched along the sun direction: constant along each light ray, so the lit volume breaks into
+// distinct crisp diagonal beams with clean dark air between them (Afterlight's look) instead of a uniform milky wedge
+vec3 g_T; vec3 g_B;
+float streaks(vec3 p){
+  vec2 q = vec2(dot(p, g_T), dot(p, g_B));
+  float drift = uTime * 0.02;
+  float a = sn2(q * 2.6 + vec2(drift, 0.0));
+  float b = sn2(q * 6.1 + vec2(3.1, -drift * 1.7));
+  float n = a * 0.7 + b * 0.3;
+  return 0.01 + 4.4 * smoothstep(0.55, 0.78, n);
+}
 float airDensity(vec3 p){
   float d = 0.0;
   for (int i = 0; i < 4; i++) {
@@ -57,6 +71,8 @@ void main(){
   if (skyPx) len = 20.0;
   float jit = ign(gl_FragCoord.xy + uFrame * 7.13);
   float cosT = dot(dir, uSunDir);
+  g_T = normalize(cross(uSunDir, abs(uSunDir.y) > 0.95 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0)));
+  g_B = cross(g_T, uSunDir);
   // a moderate forward lobe: beams stay visible from the side and the sun itself does not bloom into a fog ball
   float g = 0.5;
   float hg = (1.0 - g * g) / (4.0 * 3.14159265 * pow(1.0 + g * g - 2.0 * g * cosT, 1.5));
@@ -73,7 +89,8 @@ void main(){
     for (int i = 0; i < NA; i++) {
       float t = sp.x + (float(i) + jit) * sl;
       vec3 p = uCam + dir * t;
-      sum += sunLit(p) * (airDensity(p) + uHaze * exp(-max(p.y, 0.0) * 0.22)) * sl;
+      float lit = sunLit(p);
+      if (lit > 0.0) sum += lit * (airDensity(p) * streaks(p) + uHaze * exp(-max(p.y, 0.0) * 0.22)) * sl;
     }
   }
   // 2. a thin aerial haze along the rest of the ray
@@ -85,7 +102,9 @@ void main(){
     sum += sunLit(p) * uHaze * exp(-max(p.y, 0.0) * 0.22) * stepLen;
   }
   vec3 col = uSunColor * sum * phase * uGain;
-  gl_FragColor = vec4(col, 1.0);
+  // alpha carries the view depth so the merge can upsample depth-aware (no beam light bleeding over near silhouettes)
+  float vz = skyPx ? 1000.0 : -perspectiveDepthToViewZ(dep, uNear, uFar);
+  gl_FragColor = vec4(col, vz);
 }`;
 
 export interface AirBox {
@@ -126,7 +145,10 @@ export class ShaftPass {
         uFrame: { value: 0 },
         uGain: { value: 1.0 },
         uBias: { value: 0.0003 },
-        uHaze: { value: 0.0006 },
+        uHaze: { value: 0.00015 },
+        uTime: { value: 0 },
+        uNear: { value: 0.05 },
+        uFar: { value: 400 },
         uAirA: { value: a },
         uAirB: { value: b },
       },
@@ -163,6 +185,9 @@ export class ShaftPass {
     u.uSunDir.value.copy(light.position).sub(light.target.position).normalize();
     u.uSunColor.value.copy(sunColor);
     u.uFrame.value = this.frame++ % 32;
+    u.uTime.value = performance.now() / 1000;
+    u.uNear.value = camera.near;
+    u.uFar.value = camera.far;
     u.uGain.value = gain;
     u.uBias.value = Math.abs(light.shadow.bias) * 1.5 + 0.0002;
     runPass(r, this.mat, this.rt);

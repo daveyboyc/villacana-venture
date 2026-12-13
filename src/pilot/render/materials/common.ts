@@ -27,6 +27,7 @@ uniform float uFlash;
 uniform vec4 uCoverA[4];
 uniform vec4 uCoverB[4];
 uniform vec3 uGroundBounce;
+uniform float uSkyWarm;
 float g_sunVis = 1.0;
 /** 0 in the open, rising to 1 deep inside a covered passage (walkway, Calle Miguel). */
 float pilotCover(vec3 wp){
@@ -149,6 +150,8 @@ const INDIRECT = /* glsl */ `
   float pCov = pilotCover( vPWorld );
   // open-air shade is filled by the blue sky (cool), covered passages much less
   vec3 pEnvD = pEnv * 0.55 * ( 1.0 - 0.8 * pCov );
+  // true golden hour: the open shade is filled warm-brown (sunlit walls and terracotta) with a hint of sky blue
+  pEnvD = mix( pEnvD, vec3( dot( pEnvD, vec3( 0.333 ) ) ) * vec3( 1.22, 0.96, 0.74 ), uSkyWarm * 0.7 );
   // warm bounce off the sunlit terracotta: from below in the open, weaker and floor-led inside the passages
   vec3 pBounce = uGroundBounce * uBounce * ( ( 0.3 - 0.25 * nWorld.y ) * ( 1.0 - 0.6 * pCov ) + pCov * ( 0.2 - 0.14 * nWorld.y ) );
   iblIrradiance += mix( pEnvD + pBounce, mix( flatAmb, pIrr, uBounce ), pInside );
@@ -205,6 +208,7 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
     shader.uniforms.uCoverA = G.uCoverA;
     shader.uniforms.uCoverB = G.uCoverB;
     shader.uniforms.uGroundBounce = G.uGroundBounce;
+    shader.uniforms.uSkyWarm = G.uSkyWarm;
     if (o.uniforms) for (const k of Object.keys(o.uniforms)) shader.uniforms[k] = o.uniforms[k];
 
     shader.vertexShader = shader.vertexShader

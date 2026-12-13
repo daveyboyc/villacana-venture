@@ -145,23 +145,51 @@ function fanFrondGeo(leaflets = 22, radius = 0.75): THREE.BufferGeometry {
 }
 
 /** Feather frond (Washingtonia / phoenix silhouette): arched rachis with pinnae. Origin at the base, along +y then drooping. */
-function featherFrondGeo(len = 2.4, pinnae = 26): THREE.BufferGeometry {
+function featherFrondGeo(len = 2.6, pinnae = 34): THREE.BufferGeometry {
   const pos: number[] = [];
   const uv: number[] = [];
   const idx: number[] = [];
-  const rach = (t: number): [number, number, number] => [0, Math.sin(t * 1.7) * len * 0.55, -t * len * 0.15 - t * t * len * 0.55];
+  // arching rachis: rises out of the crown, peaks around 60 % of its length, then droops toward the tip
+  const rach = (t: number): THREE.Vector3 => new THREE.Vector3(0, len * (0.42 * Math.sin(t * Math.PI * 0.62) - 0.3 * t * t), -t * len);
+  const tan = (t: number): THREE.Vector3 => rach(Math.min(1, t + 0.01)).sub(rach(Math.max(0, t - 0.01))).normalize();
+  // the rachis itself: a tapering multi-segment strap
+  {
+    const segs = 14;
+    const b = pos.length / 3;
+    for (let j = 0; j <= segs; j++) {
+      const t = j / segs;
+      const p = rach(t);
+      const w = 0.035 * (1 - t * 0.8);
+      pos.push(p.x - w, p.y + 0.01, p.z, p.x + w, p.y + 0.01, p.z);
+      uv.push(0.45, t, 0.55, t);
+    }
+    for (let j = 0; j < segs; j++) {
+      const i0 = b + j * 2;
+      idx.push(i0, i0 + 1, i0 + 3, i0, i0 + 3, i0 + 2);
+    }
+  }
+  // pinnae: narrow three-segment leaflets angled toward the tip, V-folded upward along the rachis (keel), drooping at their ends
+  const up = new THREE.Vector3(0, 1, 0);
   for (let k = 0; k < pinnae; k++) {
-    const t = 0.15 + (k / pinnae) * 0.85;
-    const [x, y, z] = rach(t);
+    const t = 0.1 + (k / pinnae) * 0.88;
+    const base = rach(t);
+    const T = tan(t);
     for (const side of [-1, 1]) {
-      const L = 0.5 * Math.sin(t * Math.PI) + 0.12;
+      const L = (0.7 * Math.sin(Math.min(1, t * 1.05 + 0.08) * Math.PI) + 0.14) * (0.9 + 0.2 * ((k * 7 + (side > 0 ? 3 : 0)) % 5) / 5);
+      const D = new THREE.Vector3(side * 0.78, 0.3 - t * 0.35, 0).addScaledVector(T, 0.5).normalize();
       const b = pos.length / 3;
-      const ex = x + side * L;
-      const ey = y - L * 0.35;
-      const ez = z + L * 0.1;
-      pos.push(x, y, z, x, y + 0.04, z, ex, ey, ez);
-      uv.push(0.5, 0, 0.5, 0.1, side > 0 ? 1 : 0, 1);
-      idx.push(b, b + 1, b + 2);
+      const segs = 3;
+      for (let j = 0; j <= segs; j++) {
+        const s = j / segs;
+        const p = base.clone().addScaledVector(D, L * s).addScaledVector(up, -0.22 * L * s * s);
+        const w = 0.042 * (1 - s * 0.75);
+        pos.push(p.x - T.x * w, p.y - T.y * w, p.z - T.z * w, p.x + T.x * w, p.y + T.y * w + 0.004, p.z + T.z * w);
+        uv.push(0, s, 1, s);
+      }
+      for (let j = 0; j < segs; j++) {
+        const i0 = b + j * 2;
+        idx.push(i0, i0 + 1, i0 + 3, i0, i0 + 3, i0 + 2);
+      }
     }
   }
   const g = new THREE.BufferGeometry();
@@ -272,7 +300,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
 
   for (const b of balls) {
-    leafBall(b.x, b.y, b.z, b.r, b.n, 0, leafS, 0.075, b.flower === "red" ? { col: () => new THREE.Color(0.72, range(rng, 0.01, 0.05), 0.03), frac: 0.18, sc: flowerS, size: 0.03 } : undefined);
+    // potted shrubs: a solid dark-green core (so the bush never reads as a see-through ghost in the sunbeam) under a dense
+    // shell of rich Mediterranean leaves in two layers; the outer leaves catch the low sun as a warm rim
+    const core = new THREE.IcosahedronGeometry(b.r * 0.8, 2);
+    const pa = core.attributes.position as THREE.BufferAttribute;
+    for (let k = 0; k < pa.count; k++) { const f = 0.88 + 0.22 * vr(); pa.setXYZ(k, pa.getX(k) * f, pa.getY(k) * f * 0.92, pa.getZ(k) * f); }
+    core.computeVertexNormals();
+    core.translate(b.x, b.y, b.z);
+    cores.push(core);
+    leafBall(b.x, b.y, b.z, b.r * 0.86, Math.round(b.n * 0.8), 1, leafS, 0.08, undefined, vr);
+    leafBall(b.x, b.y, b.z, b.r, Math.round(b.n * 1.6), 1, leafS, 0.092, b.flower === "red" ? { col: () => new THREE.Color(0.72, range(rng, 0.01, 0.05), 0.03), frac: 0.14, sc: flowerS, size: 0.032 } : undefined);
   }
 
   // 1. Beds: clipped hedges, flowering shrubs, monstera / clivia clumps, fan palms (IMG_2686, 2540, 2973, 2967).
@@ -407,14 +444,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       for (let k = 0; k < n * D; k++) {
         const a = vr() * len;
         const side = vr() < 0.5 ? -1 : 1;
-        const c = side * (hw - 0.03 - Math.pow(vr(), 2.5) * 0.35);
+        const c = side * (hw - 0.03 - Math.pow(vr(), 3.0) * 0.4);
         const x = f.ox + f.ax * a + f.cx * c, z = f.oz + f.az * a + f.cz * c;
-        if (vr() < 0.6) place(petalS, x, y + 0.004, z, -Math.PI / 2 + range(vr, -0.3, 0.3), vr() * 6.3, 0, range(vr, 0.025, 0.04), magenta(vr));
-        else place(dryS, x, y + 0.006, z, -Math.PI / 2 + range(vr, -0.3, 0.3), vr() * 6.3, 0, range(vr, 0.05, 0.085), new THREE.Color(range(vr, 0.42, 0.58), range(vr, 0.28, 0.38), range(vr, 0.1, 0.16)));
+        if (vr() < 0.62) place(petalS, x, y + 0.006, z, -Math.PI / 2 + range(vr, -0.45, 0.45), vr() * 6.3, range(vr, -0.3, 0.3), range(vr, 0.04, 0.065), magenta(vr).multiplyScalar(range(vr, 0.85, 1.25)));
+        else place(dryS, x, y + 0.012, z, -Math.PI / 2 + range(vr, -0.6, 0.6), vr() * 6.3, range(vr, -0.6, 0.6), range(vr, 0.07, 0.11), new THREE.Color(range(vr, 0.42, 0.58), range(vr, 0.28, 0.38), range(vr, 0.1, 0.16)));
       }
     };
-    corner(WALK, WALK_LEN, WALK_HW, WALK_FLOOR, 110);
-    corner(MIGUEL, MIGUEL_LEN, MIGUEL_HW, 0, 70);
+    corner(WALK, WALK_LEN, WALK_HW, WALK_FLOOR, 320);
+    corner(MIGUEL, MIGUEL_LEN, MIGUEL_HW, 0, 220);
   }
 
   // 2. Bougainvillea over walls: woody trunks plus cascading bract and leaf masses on the wall face and coping.
@@ -434,22 +471,26 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const bz = c.p[1] + uz * s0 + c.n[1] * 0.12;
       if (isWalkable(bx, bz, 0.05)) continue;
       const yb = Math.max(0, c.top - 2.6);
-      trunk(bx, yb, bz, bx + c.n[0] * 0.05, c.top * 0.8, bz + c.n[1] * 0.05, 0.05, 0.03);
-      // a few woody canes fanning up the wall
-      for (let w = 0; w < 3; w++) trunk(bx, yb + 0.3, bz, bx + ux * range(rng, -0.9, 0.9) + c.n[0] * 0.08, c.top - range(rng, 0.1, 0.6), bz + uz * range(rng, -0.9, 0.9) + c.n[1] * 0.08, 0.025, 0.012);
-      const clusters = Math.round(span * 34 * D);
+      // the woody trunk hugs the wall; short canes stay hidden inside the bract masses (no bare sticks poking out)
+      trunk(bx - c.n[0] * 0.06, yb, bz - c.n[1] * 0.06, bx - c.n[0] * 0.04, c.top * 0.7, bz - c.n[1] * 0.04, 0.045, 0.028);
+      for (let w = 0; w < 2; w++) {
+        const off = range(rng, -0.5, 0.5);
+        rng();
+        trunk(bx - c.n[0] * 0.04, c.top * 0.45, bz - c.n[1] * 0.04, bx + ux * off - c.n[0] * 0.03, c.top - range(rng, 0.3, 0.6), bz + uz * off - c.n[1] * 0.03, 0.018, 0.01);
+      }
+      const clusters = Math.round(span * 62 * D);
       for (let j = 0; j < clusters; j++) {
         const t = range(rng, -0.5, 0.5) * span;
         const hang = Math.pow(rng(), 0.7);
         const cy = c.top + 0.2 - hang * Math.min(2.4, c.top * 0.85) * (0.55 + 0.45 * Math.cos(t * 1.4));
         if (cy < 0.25) continue;
         const cOut = 0.08 + range(rng, 0, 0.3) * (1 - hang * 0.6) + (cy > c.top - 0.25 ? range(rng, -0.35, 0.05) : 0);
-        const cr = range(rng, 0.1, 0.2);
+        const cr = range(rng, 0.14, 0.26);
         const deep = rng();
-        const bracts = Math.round(range(rng, 8, 18));
+        const bracts = Math.round(range(rng, 14, 26));
         const baseCol = magenta(rng);
         if (deep < 0.25) baseCol.setRGB(range(rng, 0.42, 0.55), range(rng, 0.01, 0.03), range(rng, 0.08, 0.14));
-        for (let k = 0; k < bracts + 8; k++) {
+        for (let k = 0; k < bracts + 14; k++) {
           const ox = range(rng, -1, 1) * cr;
           const oy = range(rng, -1, 0.6) * cr;
           const oz = range(rng, -0.4, 1) * cr;
@@ -460,7 +501,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           if (isWalkable(x, z, -0.05) && y < 2.0) continue;
           if (k < bracts) {
             const col = baseCol.clone().multiplyScalar(range(rng, 0.8, 1.15));
-            place(bractS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.035, 0.055), col);
+            place(bractS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.045, 0.07), col);
           } else place(leafS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.08, 0.12), green(rng, 1));
         }
       }
@@ -494,10 +535,17 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     emitters.push({ x, z, kind: "cicada" });
   };
   const tallPalm = (x: number, z: number, h: number) => {
-    trunk(x, 0, z, x + range(rng, -0.4, 0.4), h, z + range(rng, -0.4, 0.4), 0.26, 0.2, palmTrunks);
-    const nf = 18;
+    const tx = x + range(rng, -0.4, 0.4), tz = z + range(rng, -0.4, 0.4);
+    trunk(x, 0, z, tx, h, tz, 0.26, 0.2, palmTrunks);
+    // a fibrous boot of old leaf bases under the crown
+    trunk(tx, h - 0.6, tz, tx, h + 0.15, tz, 0.3, 0.34, palmTrunks);
+    // layered crown: an upper tier of young, upright fronds and a lower tier of long, arching ones, all radiating
+    const nf = 26;
     for (let k = 0; k < nf; k++) {
-      place(featherS, x, h, z, range(rng, -0.2, 0.5), (k / nf) * Math.PI * 2 + rng() * 0.3, 0, range(rng, 0.9, 1.2), green(rng, 2));
+      const upper = k % 3 === 0;
+      const pitch = upper ? range(rng, 0.35, 0.75) : range(rng, -0.45, 0.1);
+      const yaw = k * 2.399 + rng() * 0.25;
+      place(featherS, tx, h + (upper ? 0.12 : 0.0), tz, pitch, yaw, range(rng, -0.15, 0.15), (upper ? 0.75 : 1.0) * range(rng, 0.9, 1.15), green(rng, 2));
     }
     obstacles.push({ x, z, r: 0.35 });
   };

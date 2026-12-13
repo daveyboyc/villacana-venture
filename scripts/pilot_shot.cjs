@@ -30,7 +30,8 @@ const { chromium } = require("playwright");
     await page.evaluate(() => window.__pilot && window.__pilot.openPanel && window.__pilot.openPanel());
     await page.waitForTimeout(1500);
   }
-  await page.screenshot({ path: out });
+  // software GL can take several seconds per frame: give the capture room
+  await page.screenshot({ path: out, timeout: 180000 });
   const info = await page.evaluate(() => {
     const p = window.__pilot;
     return p ? { frames: p.frames || 0, fps: p.fps || 0, pos: p.camera ? p.camera.position.toArray().map((v) => +v.toFixed(2)) : null } : null;

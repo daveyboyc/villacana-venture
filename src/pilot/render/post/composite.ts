@@ -1,8 +1,11 @@
 import * as THREE from "three";
 import { LENS } from "../../config";
+import { G } from "../globals";
 import { POST_COMMON, makePass, makeRT, runPass } from "./fullscreen";
 
 const MERGE_FRAG = /* glsl */ `
+#include <packing>
+uniform sampler2D tDepth; uniform vec2 uShaftRes; uniform float uNear; uniform float uFar;
 uniform sampler2D tColor; uniform sampler2D tG; uniform sampler2D tAO; uniform sampler2D tShaft; uniform sampler2D tSSR;
 uniform float uAO; uniform float uShaft; uniform float uSSR;
 varying vec2 vUv;
@@ -24,9 +27,33 @@ void main(){
     float r = g.b;
     float nv = 0.55;
     float F = 0.04 + 0.96 * pow(1.0 - nv, 5.0);
-    c += s.rgb * s.a * mix(0.55, 0.12, smoothstep(0.1, 0.45, r)) * (F * 4.0) * uSSR;
+    // mirror-smooth water gets a strong reflection of the sunlit houses
+    float mirror = 1.0 - smoothstep(0.03, 0.09, r);
+    c += s.rgb * s.a * mix(0.55, 0.12, smoothstep(0.1, 0.45, r)) * (F * 4.0) * uSSR * (1.0 + 2.6 * mirror);
   }
-  if (uShaft > 0.0) c += texture2D(tShaft, vUv).rgb * uShaft;
+  if (uShaft > 0.0) {
+    // joint-bilateral upsample of the low-res beams: taps at a different depth from this pixel are rejected
+    float dep = texture2D(tDepth, vUv).r;
+    float z = dep >= 0.99999 ? 1000.0 : -perspectiveDepthToViewZ(dep, uNear, uFar);
+    vec2 st = vUv * uShaftRes - 0.5;
+    vec2 b0 = floor(st);
+    vec2 f = st - b0;
+    vec3 acc = vec3(0.0); float wsum = 0.0;
+    vec3 near = vec3(0.0); float best = 1e9;
+    // 4x4 gaussian footprint: also dissolves the per-pixel ray-march jitter (no checker pattern at low ray resolution)
+    for (int j = -1; j < 3; j++) for (int i = -1; i < 3; i++) {
+      vec2 o = vec2(float(i), float(j));
+      vec4 tp = texture2D(tShaft, (b0 + o + 0.5) / uShaftRes);
+      vec2 dd = o - f;
+      float wb = exp(-dot(dd, dd) * 1.5);
+      float dz = abs(tp.a - z) / max(z * 0.06, 0.05);
+      float w = wb / (1.0 + dz * dz * 8.0) + 1e-5 * wb;
+      acc += tp.rgb * w; wsum += w;
+      if (dz < best) { best = dz; near = tp.rgb; }
+    }
+    vec3 sh = wsum > 1e-3 ? acc / wsum : near;
+    c += sh * uShaft;
+  }
   gl_FragColor = vec4(c, 1.0);
 }`;
 
@@ -34,7 +61,7 @@ const COMP_FRAG = /* glsl */ `
 uniform sampler2D tHdr; uniform sampler2D tBloom; uniform sampler2D tExp; uniform sampler2D tG;
 uniform vec2 uRes; uniform float uEV; uniform float uBodycam; uniform float uSharp; uniform float uGrain; uniform float uTime;
 uniform float uTone; uniform float uBloomAmt; uniform float uHalo; uniform float uFringe; uniform float uDistort; uniform float uAutoExp;
-uniform vec3 uSunUV; uniform vec3 uSunCol; uniform float uFlare;
+uniform vec3 uSunUV; uniform vec3 uSunCol; uniform float uFlare; uniform float uWarm;
 varying vec2 vUv;
 ${POST_COMMON}
 vec3 neutral(vec3 color){
@@ -89,19 +116,19 @@ void main(){
   vec2 uv = q * 0.5 + 0.5;
   float e = texture2D(tExp, vec2(0.5)).r * exp2(uEV);
   if (uAutoExp < 0.5) e = exp2(uEV) * 1.0;
-  // lateral colour only toward the frame edges, a quarter of the old strength
-  float fr = uFringe * 0.25 * uBodycam * smoothstep(0.38, 1.0, r2) * 22.0;
-  vec3 col;
-  col.r = fetch(uv + p * fr, e).r;
-  col.g = fetch(uv, e).g;
-  col.b = fetch(uv - p * fr, e).b;
+  // no lateral colour: chromatic fringing put red/orange edges on the lantern irons and the arch, so it is off
+  vec3 col = fetch(uv, e);
   // sharpen on luminance (CAS-like)
   vec2 t = 1.0 / uRes;
   vec3 n1 = fetch(uv + vec2(t.x, 0.0), e), n2 = fetch(uv - vec2(t.x, 0.0), e), n3 = fetch(uv + vec2(0.0, t.y), e), n4 = fetch(uv - vec2(0.0, t.y), e);
   vec3 avg = (n1 + n2 + n3 + n4) * 0.25;
   float lc = luma(min(col, vec3(4.0))); float la = luma(min(avg, vec3(4.0)));
-  float amt = uSharp * 0.55 * (1.0 - smoothstep(0.5, 2.5, lc));
-  col += (lc - la) * amt * vec3(1.0);
+  float amt = uSharp * 0.45 * (1.0 - smoothstep(0.5, 2.5, lc));
+  // clamp the overshoot so high-contrast silhouettes get no bright/dark halo
+  float lmin = min(min(luma(min(n1, vec3(4.0))), luma(min(n2, vec3(4.0)))), min(luma(min(n3, vec3(4.0))), luma(min(n4, vec3(4.0)))));
+  float lmax = max(max(luma(min(n1, vec3(4.0))), luma(min(n2, vec3(4.0)))), max(luma(min(n3, vec3(4.0))), luma(min(n4, vec3(4.0)))));
+  float ls = clamp(lc + (lc - la) * amt, min(lmin, lc), max(lmax, lc));
+  col *= ls / max(lc, 1e-4);
   // veiling glare only from genuine highlights (soft knee), so shade and the air between beams stay clean
   vec3 blm = texture2D(tBloom, uv).rgb * BLOOM_NORM * e;
   vec3 knee = max(blm - vec3(0.85), vec3(0.0));
@@ -148,8 +175,10 @@ void main(){
   vec3 skyIn = col;
   // split tone (same for every view): cool, deep shadows; warm golden highlights
   float scene = 1.0 - skyW;
-  col *= mix(vec3(1.0), mix(vec3(0.88, 0.96, 1.1), vec3(1.0), smoothstep(0.0, 0.18, lm)), scene);
-  col *= mix(vec3(1.0), mix(vec3(1.0), vec3(1.08, 1.0, 0.86), smoothstep(0.25, 2.2, lm)), scene);
+  // (a golden-hour open view keeps its shade warm-brown with only a hint of sky blue)
+  vec3 shadeTint = mix(vec3(0.88, 0.96, 1.1), vec3(1.04, 0.97, 0.9), uWarm);
+  col *= mix(vec3(1.0), mix(shadeTint, vec3(1.0), smoothstep(0.0, 0.18, lm)), scene);
+  col *= mix(vec3(1.0), mix(vec3(1.0), mix(vec3(1.08, 1.0, 0.86), vec3(1.16, 0.99, 0.76), uWarm), smoothstep(0.25, 2.2, lm)), scene);
   vec3 mapped = uTone < 0.5 ? neutral(col) : filmic(col);
   // the open sky is tone-mapped hue-preserving (no AgX hue skew, no grade tint), so amber stays amber and azure stays azure
   if (skyW > 0.0) {
@@ -174,19 +203,53 @@ void main(){
   gl_FragColor = vec4(outc, 1.0);
 }`;
 
+// FXAA (Lottes 3.11 quality-lite) on the display-referred image: smooths the roof eaves and iron silhouettes
+const FXAA_FRAG = /* glsl */ `
+uniform sampler2D tSrc; uniform vec2 uRes;
+varying vec2 vUv;
+float lu(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
+void main(){
+  vec2 px = 1.0 / uRes;
+  vec3 rgbM = texture2D(tSrc, vUv).rgb;
+  vec3 rgbNW = texture2D(tSrc, vUv + vec2(-1.0, -1.0) * px).rgb;
+  vec3 rgbNE = texture2D(tSrc, vUv + vec2(1.0, -1.0) * px).rgb;
+  vec3 rgbSW = texture2D(tSrc, vUv + vec2(-1.0, 1.0) * px).rgb;
+  vec3 rgbSE = texture2D(tSrc, vUv + vec2(1.0, 1.0) * px).rgb;
+  float lM = lu(rgbM), lNW = lu(rgbNW), lNE = lu(rgbNE), lSW = lu(rgbSW), lSE = lu(rgbSE);
+  float lMin = min(lM, min(min(lNW, lNE), min(lSW, lSE)));
+  float lMax = max(lM, max(max(lNW, lNE), max(lSW, lSE)));
+  if (lMax - lMin < max(0.0312, lMax * 0.125)) { gl_FragColor = vec4(rgbM, 1.0); return; }
+  vec2 dir = vec2(-((lNW + lNE) - (lSW + lSE)), ((lNW + lSW) - (lNE + lSE)));
+  float red = max((lNW + lNE + lSW + lSE) * 0.25 * 0.125, 1.0 / 128.0);
+  float rcp = 1.0 / (min(abs(dir.x), abs(dir.y)) + red);
+  dir = clamp(dir * rcp, vec2(-8.0), vec2(8.0)) * px;
+  vec3 a = 0.5 * (texture2D(tSrc, vUv + dir * (1.0 / 3.0 - 0.5)).rgb + texture2D(tSrc, vUv + dir * (2.0 / 3.0 - 0.5)).rgb);
+  vec3 b = a * 0.5 + 0.25 * (texture2D(tSrc, vUv + dir * -0.5).rgb + texture2D(tSrc, vUv + dir * 0.5).rgb);
+  float lb = lu(b);
+  gl_FragColor = vec4((lb < lMin || lb > lMax) ? a : b, 1.0);
+}`;
+
 export class CompositePass {
   merged: THREE.WebGLRenderTarget;
+  ldr: THREE.WebGLRenderTarget;
+  private fxaa: THREE.ShaderMaterial;
   private merge: THREE.ShaderMaterial;
   private comp: THREE.ShaderMaterial;
 
   constructor(w: number, h: number) {
     this.merged = makeRT(w, h, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+    this.ldr = makeRT(w, h, { type: THREE.UnsignedByteType });
+    this.fxaa = makePass(FXAA_FRAG, { tSrc: { value: null }, uRes: { value: new THREE.Vector2(w, h) } });
     this.merge = makePass(MERGE_FRAG, {
       tColor: { value: null },
       tG: { value: null },
       tAO: { value: null },
       tShaft: { value: null },
       tSSR: { value: null },
+      tDepth: { value: null },
+      uShaftRes: { value: new THREE.Vector2(1, 1) },
+      uNear: { value: 0.05 },
+      uFar: { value: 400 },
       uAO: { value: 1 },
       uShaft: { value: 1 },
       uSSR: { value: 1 },
@@ -211,16 +274,25 @@ export class CompositePass {
       uSunUV: { value: new THREE.Vector3() },
       uSunCol: { value: new THREE.Color() },
       uFlare: { value: 1 },
+      uWarm: G.uSkyWarm,
     });
   }
 
   resize(w: number, h: number): void {
     this.merged.setSize(w, h);
+    this.ldr.setSize(w, h);
     this.comp.uniforms.uRes.value.set(w, h);
+    this.fxaa.uniforms.uRes.value.set(w, h);
   }
 
-  mergeInputs(r: THREE.WebGLRenderer, c: THREE.Texture, g: THREE.Texture, ao: THREE.Texture | null, shaft: THREE.Texture | null, ssr: THREE.Texture | null): void {
+  mergeInputs(r: THREE.WebGLRenderer, c: THREE.Texture, g: THREE.Texture, ao: THREE.Texture | null, shaft: THREE.Texture | null, ssr: THREE.Texture | null, depth?: THREE.Texture, cam?: THREE.PerspectiveCamera, shaftRes?: THREE.Vector2): void {
     const u = this.merge.uniforms;
+    u.tDepth.value = depth ?? null;
+    if (cam) {
+      u.uNear.value = cam.near;
+      u.uFar.value = cam.far;
+    }
+    if (shaftRes) u.uShaftRes.value.copy(shaftRes);
     u.tColor.value = c;
     u.tG.value = g;
     u.tAO.value = ao;
@@ -254,10 +326,13 @@ export class CompositePass {
     u.uTime.value = o.time;
     u.uTone.value = o.tone;
     u.uAutoExp.value = o.auto ? 1 : 0;
-    runPass(r, this.comp, null);
+    runPass(r, this.comp, this.ldr);
+    this.fxaa.uniforms.tSrc.value = this.ldr.texture;
+    runPass(r, this.fxaa, null);
   }
 
   dispose(): void {
     this.merged.dispose();
+    this.ldr.dispose();
   }
 }

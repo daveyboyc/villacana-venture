@@ -85,7 +85,8 @@ export function applyLook(preset: TimePreset): SkyState {
   const v = sunVector(sun);
   const dir = new THREE.Vector3(v[0], v[1], v[2]).normalize();
   // golden hour keeps its amber even when a view lifts the sun a little for beams through openings
-  const c = sunColour(preset === "golden" ? Math.min(sun.elevation, 8.5) : sun.elevation);
+  // a warm (true golden-hour) view takes the deeper amber of a sun a few degrees lower still
+  const c = sunColour(preset === "golden" ? Math.min(sun.elevation, G.uSkyWarm.value > 0 ? 5.5 : 8.5) : sun.elevation);
   const colour = new THREE.Color(c[0], c[1], c[2]);
   G.uSunDir.value.copy(dir);
   G.uSunColor.value.copy(colour);
@@ -100,6 +101,7 @@ export function applyLook(preset: TimePreset): SkyState {
 
 /** GLSL shared by the dome, the cube capture and (mirrored in TS below) the GI bake. */
 export const SKY_GLSL = /* glsl */ `
+uniform float uSkyWarm;
 uniform vec3 uSunDir; uniform vec3 uSkyHorizon; uniform vec3 uSkyMid; uniform vec3 uSkyZenith; uniform vec3 uSkyGlow; uniform vec3 uSkyGround;
 vec3 skyRad(vec3 d) {
   float mu = max(dot(d, uSunDir), 0.0);
@@ -110,11 +112,13 @@ vec3 skyRad(vec3 d) {
   float toward = dot(sxz, dxz) * 0.5 + 0.5;
   // away from the sun the horizon is a softer peach-gold; toward it a glowing amber. Never pink.
   vec3 hor = mix(uSkyHorizon * vec3(1.05, 1.08, 1.0), uSkyHorizon * 1.12, toward);
+  // true golden hour: the whole horizon glows amber-orange, even away from the sun
+  hor = mix(hor, uSkyHorizon * vec3(1.15, 0.98, 0.82), uSkyWarm * (1.0 - toward) * 0.8);
   // pale gold band just above the horizon: orange -> gold -> cyan-azure passes through no grey/lavender blend
   vec3 gold = mix(hor, vec3(1.0, 0.9, 0.62) * max(max(hor.r, hor.g), 0.6), 0.55);
-  vec3 col = mix(hor, gold, smoothstep(0.0, 0.06, up));
-  col = mix(col, uSkyMid, smoothstep(0.04, 0.3, up));
-  col = mix(col, uSkyZenith, smoothstep(0.22, 0.9, up));
+  vec3 col = mix(hor, gold, smoothstep(0.0, 0.06 + 0.07 * uSkyWarm, up) * (1.0 - 0.35 * uSkyWarm));
+  col = mix(col, uSkyMid, smoothstep(0.04 + 0.1 * uSkyWarm, 0.3 + 0.12 * uSkyWarm, up));
+  col = mix(col, uSkyZenith, smoothstep(0.22 - 0.04 * uSkyWarm, 0.9 - 0.25 * uSkyWarm, up));
   float lowSky = 1.0 - 0.55 * clamp(d.y * 2.5, 0.0, 1.0);
   col += uSkyGlow * (pow(mu, 4.0) * 0.45 + pow(mu, 32.0) * 1.4 + pow(mu, 400.0) * 4.0) * lowSky;
   col = mix(col, uSkyGround, smoothstep(0.0, -0.1, d.y));
@@ -181,7 +185,8 @@ void main(){
   #ifdef ENVCOOL
     // the light that fills the shade comes mostly from the open blue sky: cool and desaturate the capture
     float el0 = luma(col);
-    col = mix(col, vec3(el0) * vec3(0.82, 0.95, 1.2), 0.55);
+    col = mix(col, vec3(el0) * vec3(0.82, 0.95, 1.2), 0.55 * (1.0 - 0.75 * uSkyWarm));
+    col *= mix(vec3(1.0), vec3(1.1, 0.98, 0.84), uSkyWarm);
   #endif
   #ifdef MOUNTAINS
     float az = atan(d.x, -d.z);
@@ -219,6 +224,7 @@ export function makeDomeMaterial(mrt: boolean, disc: boolean): THREE.ShaderMater
       uSkyZenith: G.uSkyZenith,
       uSkyGlow: G.uSkyGlow,
       uSkyGround: G.uSkyGround,
+      uSkyWarm: G.uSkyWarm,
       uDisc: { value: 60 },
     },
     side: THREE.BackSide,

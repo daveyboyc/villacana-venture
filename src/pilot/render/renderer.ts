@@ -147,6 +147,12 @@ export class Pipeline {
     this.exposure.reset();
   }
 
+  private shaftResV = new THREE.Vector2(1, 1);
+  private shaftRes(): THREE.Vector2 {
+    if (this.shafts) this.shaftResV.set(this.shafts.rt.width, this.shafts.rt.height);
+    return this.shaftResV;
+  }
+
   setAirBoxes(a: AirBox[]): void {
     this.airs = a;
     if (this.sceneRT) this.build();
@@ -183,7 +189,7 @@ export class Pipeline {
       this.ssr.render(r, camera, hdr, depth, gbuf);
       ssrTex = this.ssr.rt.texture;
     }
-    this.comp.mergeInputs(r, hdr, gbuf, aoTex, shaftTex, ssrTex);
+    this.comp.mergeInputs(r, hdr, gbuf, aoTex, shaftTex, ssrTex, depth, camera, this.shaftRes());
     this.finishFrom(this.comp.merged.texture, f, s);
     r.setRenderTarget(null);
   }
@@ -277,7 +283,7 @@ export class Pipeline {
       this.ssr.render(r, camera, hdr, depth, gbuf);
       ssrTex = this.ssr.rt.texture;
     }
-    this.comp.mergeInputs(r, hdr, gbuf, aoTex, shaftTex, ssrTex);
+    this.comp.mergeInputs(r, hdr, gbuf, aoTex, shaftTex, ssrTex, depth, camera, this.shaftRes());
     return this.comp.merged.texture;
   }
 }

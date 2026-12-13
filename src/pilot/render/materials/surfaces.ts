@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { pilotMaterial } from "./common";
+import { G } from "../globals";
 import { WALK } from "../../scene/site";
 
 /** Walkway frame (origin, along) for the stucco's floor-height lookup. */
@@ -20,10 +21,11 @@ vec2 wallUV(vec3 wp, vec3 wn){ return abs(wn.y) > 0.7 ? wp.xz : vec2(dot(wp.xz, 
 export function stucco(tint = new THREE.Color(1, 1, 1), key = "stucco"): THREE.MeshStandardMaterial {
   return pilotMaterial({
     key,
-    uniforms: { uTint: { value: tint }, uWalkF: { value: WALK_FRAME } },
+    uniforms: { uTint: { value: tint }, uWalkF: { value: WALK_FRAME }, uStains: G.uStains },
     surface: WALL_UV + /* glsl */ `
 uniform vec3 uTint;
 uniform vec4 uWalkF;
+uniform vec4 uStains[24];
 float stuccoFloor(vec3 wp){
   // the walkway, its court and the garden passage stand on a 0.4 m platform; everything else on the street
   vec2 q = wp.xz - uWalkF.xy;
@@ -53,14 +55,37 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float stroke = smoothstep(0.35, 0.75, fbm2(vec2(q.x * 3.2 + q.y * 1.1, q.y * 5.5 - q.x * 0.8) + 9.0));
   float mid = fbm2(q * 7.0 + 5.0);
   float fine = vnoise2(q * 48.0);
-  // rising damp: ochre tide mark at the foot with a darker splash band
-  float footN = fbm2(vec2(q.x * 1.3, 0.0) + 9.0);
-  float tideY = 0.3 + 0.12 * footN;
-  float foot = 1.0 - smoothstep(0.0, tideY, yf);
-  float tide = smoothstep(0.06, 0.0, abs(yf - tideY)) * 0.6;
-  base = mix(base, vec3(0.6, 0.47, 0.3), (foot * 0.55 + tide * 0.45) * vert);
-  float splash = (1.0 - smoothstep(0.0, 0.16, yf)) * vert;
-  base = mix(base, base * vec3(0.62, 0.56, 0.48), splash * 0.65);
+  // rising damp: a clearly visible darker band along the bottom ~30 cm with a wavy ochre tide line, mottled inside,
+  // and a dark splash band right at the floor
+  float footN = fbm2(vec2(q.x * 1.6, 0.0) + 9.0);
+  float tideY = 0.24 + 0.14 * footN + 0.03 * sin(q.x * 3.7);
+  float tw = max(fw * 1.5, 0.012);
+  float foot = 1.0 - smoothstep(tideY - tw, tideY + tw, yf);
+  float tide = (1.0 - smoothstep(0.0, 0.035 + tw, abs(yf - tideY))) * 0.7;
+  float footMott = 0.75 + 0.5 * fbm2(q * vec2(4.0, 9.0) + 2.0);
+  base = mix(base, base * vec3(0.56, 0.5, 0.41) * footMott, foot * 0.9 * vert);
+  base = mix(base, vec3(0.5, 0.39, 0.25), tide * 0.55 * vert);
+  float splash = (1.0 - smoothstep(0.0, 0.12, yf)) * vert;
+  base = mix(base, base * vec3(0.55, 0.5, 0.43), splash * 0.7);
+  // water-stain streaks running down from window sills and wall postboxes
+  float stain = 0.0;
+  if (vert > 0.5) {
+    for (int i = 0; i < 24; i++) {
+      vec4 st = uStains[i];
+      if (st.w <= 0.0) continue;
+      float dxz = length(wp.xz - st.xy);
+      float below = st.z - wp.y;
+      if (dxz > st.w + 0.35 || below < -0.02 || below > 1.6) continue;
+      float across = 1.0 - smoothstep(st.w * 0.7, st.w + 0.05, dxz);
+      float runs = smoothstep(0.3, 0.7, vnoise2(vec2(q.x * 16.0, st.x * 3.1))) * (0.6 + 0.4 * vnoise2(vec2(q.x * 40.0, q.y * 2.0)));
+      float len = 0.55 + 0.9 * vnoise2(vec2(q.x * 7.0, st.z + 4.0));
+      float fade = 1.0 - smoothstep(0.0, len, below);
+      float head = (1.0 - smoothstep(0.0, 0.12, below)) * 0.5;
+      stain = max(stain, (runs * fade + head) * across);
+    }
+    stain = clamp(stain, 0.0, 1.0);
+    base = mix(base, base * vec3(0.5, 0.45, 0.37), stain * 0.85);
+  }
   // drip stains: vertical ochre-grey runs below the window sills and from the copings
   float col = vnoise2(vec2(q.x * 7.0, vPSeed * 13.0));
   float run = smoothstep(0.62, 0.9, col) * vnoise2(vec2(q.x * 3.0, q.y * 0.4 + 1.0));
@@ -177,6 +202,13 @@ vec3 octagonDot(vec2 p, out float rough, out float h, out float glaze){
   // the little azulejo dots collapse to their average colour before they can shimmer
   dotc = mix(vec3(0.42, 0.46, 0.6), dotc, resolved(0.05));
   c = mix(c, dotc, isDot);
+  // chipped corners: the odd tile has lost a flake of glaze at a corner, showing paler, rougher biscuit
+  float chipSel = step(0.8, hash21(id + 23.7));
+  vec2 cn = sign(f) * 0.5;
+  float cd = length((f - cn) * tsz);
+  float chipN = vnoise2(p * 60.0 + hid * 13.0);
+  float chip = chipSel * (1.0 - isDot) * (1.0 - smoothstep(0.018 + 0.02 * chipN, 0.03 + 0.02 * chipN, cd - 0.05 * tsz)) * resolved(0.02);
+  c = mix(c, vec3(0.5, 0.3, 0.2) * (0.8 + 0.3 * chipN), chip * 0.85);
   vec3 gc = vec3(0.16, 0.13, 0.1);
   c = mix(c, gc, grout);
   float wear = fbm2(p * 1.3);
@@ -186,9 +218,12 @@ vec3 octagonDot(vec2 p, out float rough, out float h, out float glaze){
   rough = mix(mix(0.26 + 0.2 * wear, 0.16, sheen) + far * 0.14, 0.95, grout * (1.0 - far));
   // worn satin glaze: only the unworn patches keep a clear coat, so the floor reads deep red, not a milky mirror
   glaze = (1.0 - grout) * (0.22 + 0.18 * smoothstep(0.7, 0.3, wear)) * (1.0 - 0.6 * far);
-  h = (-grout * 0.0022 + (1.0 - grout) * 0.0008 * smoothstep(0.0, 0.03, de)) * resolved(0.012);
+  h = (-grout * 0.0022 + (1.0 - grout) * 0.0008 * smoothstep(0.0, 0.03, de) - chip * 0.0015) * resolved(0.012);
+  rough = mix(rough, 0.9, chip);
+  glaze *= 1.0 - chip;
   return c;
 }
+vec2 uMatHalf = vec2(1.0);
 vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
   vec2 q = p / 0.028;
   vec2 i = floor(q);
@@ -201,21 +236,52 @@ vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
     if (d < md) { md2 = md; md = d; mid = i + g; } else if (d < md2) md2 = d;
   }
   float edge = sqrt(md2) - sqrt(md);
+  // Villacana pebble rosette (IMG_2520): a field of dark charcoal river pebbles; pale cream pebbles lay a square border,
+  // an inscribed circle and a six-petal compass rosette (seed-of-life arcs) with a pale boss at the centre
   float rr = length(lp);
-  // smooth ring bands (river-pebble rosette, IMG_2520): grey-blue and pale pebbles, never black-and-white static
-  float rp = rr * 4.5 + 0.15 * sin(atan(lp.y, lp.x) * 8.0);
-  float rw = max(fwidth(rp), 0.02);
-  float ring = smoothstep(0.5 - rw, 0.5 + rw, fract(rp)) * (1.0 - smoothstep(1.0 - rw, 1.0, fract(rp)));
+  float lw = 0.04;
+  float aw = max(fwidth(rr), 0.006);
+  float lines = 0.0;
+  // square border line set in from the mat edge, plus a second, finer line just inside it
+  vec2 aq = abs(lp);
+  float sq = min(uMatHalf.x - aq.x, 1.0 - aq.y);
+  lines = max(lines, 1.0 - smoothstep(lw - aw, lw + aw, abs(sq - 0.09)));
+  lines = max(lines, (1.0 - smoothstep(lw * 0.6 - aw, lw * 0.6 + aw, abs(sq - 0.2))) * 0.9);
+  float R = 0.74;
+  lines = max(lines, 1.0 - smoothstep(lw - aw, lw + aw, abs(rr - R)));
+  // six petals: circles of radius R/2 through the centre, kept inside the big circle
+  float inner = 1.0 - smoothstep(R - 0.01, R + 0.01, rr);
+  for (int k = 0; k < 6; k++) {
+    float a = float(k) * 1.0471976;
+    vec2 cc = vec2(cos(a), sin(a)) * (R * 0.5);
+    float d = abs(length(lp - cc) - R * 0.5);
+    lines = max(lines, (1.0 - smoothstep(lw * 0.85 - aw, lw * 0.85 + aw, d)) * inner);
+  }
+  // outer petal tips: circles of radius R/2 centred on the big circle, clipped to the ring (the compass points)
+  for (int k = 0; k < 6; k++) {
+    float a = float(k) * 1.0471976 + 0.5235988;
+    vec2 cc = vec2(cos(a), sin(a)) * R;
+    float d = abs(length(lp - cc) - R * 0.5);
+    lines = max(lines, (1.0 - smoothstep(lw * 0.75 - aw, lw * 0.75 + aw, d)) * inner * 0.95);
+  }
+  lines = max(lines, 1.0 - smoothstep(0.06 - aw, 0.06 + aw, rr));
+  // corner fans in the spandrels between the circle and the square
+  float corner = step(R + 0.06, rr) * step(sq, 0.6) * step(0.25, sq);
+  float fan = 1.0 - smoothstep(lw * 0.7 - aw, lw * 0.7 + aw, abs(length(aq - vec2(uMatHalf.x, 1.0)) - 0.42));
+  lines = max(lines, fan * corner);
   float res = resolved(0.028);
   float hv = mix(0.5, hash21(mid), res);
-  vec3 dark = vec3(0.17, 0.18, 0.2) * (0.85 + 0.3 * hv);
-  vec3 pale = vec3(0.5, 0.49, 0.45) * (0.88 + 0.2 * hv);
-  vec3 c = mix(dark, pale, ring);
+  float hv2 = hash21(mid + 5.7);
+  vec3 dark = mix(vec3(0.07, 0.07, 0.075), vec3(0.2, 0.2, 0.21), hv) * (0.9 + 0.2 * hv2);
+  vec3 pale = mix(vec3(0.66, 0.63, 0.56), vec3(0.8, 0.77, 0.7), hv);
+  // a pebble is pale when its centre sits on a line: crisp pebble-by-pebble edges, no ring smear
+  vec3 c = mix(dark, pale, smoothstep(0.35, 0.65, lines));
   float mortar = (1.0 - smoothstep(0.05, 0.22, edge)) * res;
-  vec3 mc = vec3(0.34, 0.32, 0.29);
+  vec3 mc = vec3(0.3, 0.28, 0.25);
   c = mix(c, mc, mortar);
   c = mix(mix(c, mc, 0.2), c, res);
-  rough = 0.9;
+  // matte stone: no clear coat, no glitter
+  rough = 0.93;
   h = (1.0 - mortar) * 0.003 * sqrt(clamp(edge, 0.0, 1.0)) * res;
   return c;
 }
@@ -231,6 +297,7 @@ export interface GroundUniforms {
   uPool: { value: THREE.Vector4[] };
   uDeck: { value: THREE.Vector4 };
   uFence: { value: THREE.Vector4 };
+  uWet: { value: THREE.Vector4 };
 }
 
 /**
@@ -249,6 +316,7 @@ uniform vec4 uMatA[4];
 uniform vec4 uPool[5];
 uniform vec4 uDeck;
 uniform vec4 uFence;
+uniform vec4 uWet;
 vec3 lawn(vec2 p, out float rough, out float h){
   float n = fbm2(p * 0.8);
   float blades = mix(0.3, vnoise2(p * vec2(160.0, 40.0)) * vnoise2(p * vec2(40.0, 170.0)), resolved(0.02));
@@ -362,11 +430,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     vec2 q = p - uMatA[i].xy;
     float ca = cos(uMatA[i].w), sa = sin(uMatA[i].w);
     vec2 m = vec2(ca * q.x + sa * q.y, -sa * q.x + ca * q.y);
-    vec2 hlf = vec2(uMatA[i].z, uMatA[i].z * 0.68);
+    vec2 hlf = vec2(uMatA[i].z, uMatA[i].z * 0.86);
     if (abs(m.x) < hlf.x && abs(m.y) < hlf.y && wp.y > -0.05) {
+      uMatHalf = vec2(hlf.x / hlf.y, 1.0);
       float pr, ph; vec3 pc = pebbles(p, m / hlf.y, pr, ph);
-      float frame = step(min(hlf.x - abs(m.x), hlf.y - abs(m.y)), 0.06);
-      c = mix(pc, vec3(0.70, 0.66, 0.58), frame); rough = mix(pr, 0.8, frame); h = ph; glaze = 0.0;
+      // a thin terracotta-tile kerb frames the mat
+      float frame = step(min(hlf.x - abs(m.x), hlf.y - abs(m.y)), 0.035);
+      c = mix(pc, vec3(0.42, 0.17, 0.08), frame); rough = mix(pr, 0.8, frame); h = ph; glaze = 0.0;
     }
   }
   if (kind > 0.5 && kind < 2.5) {
@@ -399,6 +469,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       vec3 lcol = mix(vec3(0.33, 0.2, 0.07), vec3(0.45, 0.32, 0.12), hash11(hl * 7.0));
       c = mix(c, lcol, leafm); rough = mix(rough, 0.85, leafm); glaze *= 1.0 - leafm; h += leafm * 0.0008;
     }
+  }
+  // a damp patch on the tiles by the hose and the potted geranium: darker, with a glossy wet film
+  if (uWet.z > 0.0) {
+    vec2 wq = (p - uWet.xy) / uWet.z;
+    float wd = length(wq * vec2(1.0, 1.5)) + 0.45 * (fbm2(p * 3.0 + 2.0) - 0.5);
+    float wet = (1.0 - smoothstep(0.6, 0.95, wd)) * step(abs(wp.y - uWet.w), 0.1);
+    c *= 1.0 - 0.3 * wet;
+    rough = mix(rough, 0.06, wet);
+    glaze = mix(glaze, 0.85, wet);
+    h *= 1.0 - 0.7 * wet;
   }
   s.albedo = c;
   s.rough = clamp(rough, 0.05, 1.0);
@@ -770,6 +850,12 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec3 absorb = exp(-vec3(0.95, 0.19, 0.11) * depth * 1.5);
   s.albedo = tile * absorb * (0.78 + 0.7 * cs * g_sunVisPool(wp));
   s.emissive = tile * absorb * vec3(0.04, 0.14, 0.19) * 0.6;
+  // golden sun glints dancing on the ripple crests (stronger toward grazing view)
+  float gl = vnoise2(p * 11.0 + vec2(t * 0.7, -t * 0.5)) * vnoise2(p * 17.0 - vec2(t * 0.4, t * 0.6));
+  float gl2 = vnoise2(p * 31.0 + vec2(-t * 0.9, t * 0.8));
+  float glint = smoothstep(0.62, 0.82, gl) * smoothstep(0.6, 0.85, gl2) * (1.0 - smoothstep(0.01, 0.05, pfwidth(p)));
+  float graze = 1.0 - abs(V.y);
+  s.emissive += uSunColor * vec3(1.0, 0.78, 0.45) * glint * (0.4 + 1.6 * graze * graze) * 0.8;
   s.rough = 0.02;
   s.clear = 1.0; s.ccRough = 0.02;
   s.height = h * (1.0 - smoothstep(0.02, 0.1, pfwidth(p)) * 0.5);
@@ -875,9 +961,14 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float n = fbm2(q * 6.0);
   vec3 c = vec3(0.34, 0.22, 0.1) * (0.65 + 0.7 * f) * (0.85 + 0.3 * n);
   c = mix(c, c * vec3(0.7, 0.66, 0.6), smoothstep(0.45, 0.8, fbm2(q * 2.0 + 3.0)) * 0.5);
+  // worn, trodden centre (flattened, paler, dusty) and frayed darker edges where the fibre has broken off
+  float trod = smoothstep(0.55, 0.85, fbm2(q * 3.5 + 1.7));
+  c = mix(c, vec3(0.42, 0.33, 0.21), trod * 0.45);
+  float fray = smoothstep(0.6, 0.9, vnoise2(q * 45.0)) * smoothstep(0.5, 0.75, fbm2(q * 9.0 + 4.0));
+  c = mix(c, c * 0.45, fray * 0.6);
   s.albedo = c;
   s.rough = 0.98;
-  s.height = f * 0.004;
+  s.height = f * 0.004 * (1.0 - 0.6 * trod) - fray * 0.003;
   return s;
 }`,
   });

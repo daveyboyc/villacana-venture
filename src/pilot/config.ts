@@ -44,7 +44,7 @@ export interface Settings {
 }
 
 /** Afterlight defaults: grain .019, halo .032, fringe 6.2e-4, distort .103, sharpness .95, bodycam 1, motion 1. */
-export const LENS = { grain: 0.019, halo: 0.032, fringe: 6.2e-4, distort: 0.103 };
+export const LENS = { grain: 0.019, halo: 0.032, fringe: 0, distort: 0.103 };
 
 export const DEFAULTS: Settings = {
   exposure: 0,
