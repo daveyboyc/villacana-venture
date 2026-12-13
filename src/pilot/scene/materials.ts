@@ -16,7 +16,7 @@ export function makeMats() {
     terracotta: S.terracotta(),
     rubber: S.rubberRamp(),
     roof: S.roofTiles(),
-    leaves: S.leaves("leaves", 0.55),
+    leaves: S.leaves("leaves", 0.72),
     bracts: S.leaves("bracts", 0.6),
     fronds: S.leaves("fronds", 0.5),
     bark: S.bark(),

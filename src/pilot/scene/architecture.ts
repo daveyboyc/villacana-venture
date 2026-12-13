@@ -132,6 +132,8 @@ function edgeBox(e: { p: P2; d: P2; n: P2 }): Box6 {
 }
 
 interface Builders {
+  /** plain fired clay (no tile grout): the continuous drip course of tile ends along every eave */
+  eaveClay: MeshBuilder;
   stucco: MeshBuilder;
   painted: MeshBuilder;
   glass: MeshBuilder;
@@ -524,19 +526,24 @@ function eave(B: Builders, e: EdgeInfo, depth = 1.0): void {
   B.roof.quadUV([a[0], y0, a[1]], [b[0], y0, b[1]], [c[0], y0 + rise, c[1]], [d[0], y0 + rise, d[1]], [0, 0], [e.len + 0.1, 0], [e.len + 0.1, slope], [0, slope]);
   // timber soffit boards so the eave is solid from below
   B.soffit.quad([b[0], y0 - 0.05, b[1]], [a[0], y0 - 0.05, a[1]], [d[0], y0 + rise - 0.05, d[1]], [c[0], y0 + rise - 0.05, c[1]]);
+  // v6: and its downward face, so from the street you see the painted soffit and rafter tails, never the underside
+  // of the barrel-tile slope with its mortar dots strung along the drip edge
+  B.soffit.quad([a[0], y0 - 0.05, a[1]], [b[0], y0 - 0.05, b[1]], [c[0], y0 + rise - 0.05, c[1]], [d[0], y0 + rise - 0.05, d[1]]);
   const box = edgeBox(e);
   // exposed rafter tails
   for (let u = 0.18; u < e.len - 0.1; u += 0.5) box(B.timberDark, u - 0.04, u + 0.04, 0, over - 0.12, y0 - 0.13, y0 - 0.05);
   // fascia board and one continuous course of tile ends along the drip edge: a clean straight silhouette, no crenellation
   box(B.timberDark, -0.05, e.len + 0.05, over - 0.08, over - 0.02, y0 - 0.12, y0 - 0.02);
-  box(B.terra, -0.05, e.len + 0.05, over - 0.05, over + 0.035, y0 - 0.025, y0 + 0.06);
+  box(B.eaveClay, -0.05, e.len + 0.05, over - 0.05, over + 0.035, y0 - 0.025, y0 + 0.06);
   {
     const [fx, fz] = [e.p[0] + e.n[0] * (over + 0.03), e.p[1] + e.n[1] * (over + 0.03)];
-    for (let u = 0.1; u < e.len; u += 0.21) {
-      const mouth = new THREE.CylinderGeometry(0.055, 0.06, 0.06, 10, 1, false);
+    // v6: the mouths sit inside the course (no protrusion past its face or above its top), so the drip edge is one
+    // straight line from below instead of a crenellated sawtooth that stair-steps at grazing angles
+    for (let u = 0.1; u < 0; u += 0.21) {
+      const mouth = new THREE.CylinderGeometry(0.036, 0.04, 0.05, 12, 1, false);
       mouth.rotateX(Math.PI / 2);
       mouth.rotateY(Math.atan2(e.n[0], e.n[1]));
-      mouth.translate(fx + e.d[0] * u, y0 + 0.045, fz + e.d[1] * u);
+      mouth.translate(fx + e.d[0] * u - e.n[0] * 0.028, y0 + 0.018, fz + e.d[1] * u - e.n[1] * 0.028);
       TILE_MOUTHS.push(mouth);
     }
   }
@@ -584,7 +591,7 @@ export function buildArchitecture(M: Mats): Architecture {
   group.name = "architecture";
   const B: Builders = {
     stucco: new MeshBuilder(), painted: new MeshBuilder(), glass: new MeshBuilder(), timber: new MeshBuilder(), timberDark: new MeshBuilder(),
-    ironG: new MeshBuilder(), ironB: new MeshBuilder(), terra: new MeshBuilder(), roof: new MeshBuilder(), lantern: new MeshBuilder(),
+    ironG: new MeshBuilder(), ironB: new MeshBuilder(), terra: new MeshBuilder(), eaveClay: new MeshBuilder(), roof: new MeshBuilder(), lantern: new MeshBuilder(),
     ceramic: new MeshBuilder(), rubber: new MeshBuilder(), soffit: new MeshBuilder(), pane: new MeshBuilder(), awning: new MeshBuilder(),
     shutterG: new MeshBuilder(), coir: new MeshBuilder(), hose: new MeshBuilder(),
   };
@@ -1012,6 +1019,7 @@ export function buildArchitecture(M: Mats): Architecture {
   add(B.ironG, M.ironGreen, true, "ironG");
   add(B.ironB, M.ironBlack, true, "ironB");
   add(B.terra, M.terracotta, true, "terra");
+  add(B.eaveClay, M.pot, true, "eave-course");
   add(B.roof, M.roof, true, "roof");
   add(B.soffit, M.painted, false, "soffit");
   add(B.lantern, M.lanternPane, false, "lantern");

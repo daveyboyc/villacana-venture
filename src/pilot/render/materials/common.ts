@@ -260,12 +260,13 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
       "#include <aomap_fragment>",
       `reflectedLight.indirectDiffuse *= ps.ao;
        reflectedLight.indirectSpecular *= mix(1.0, ps.ao, 0.6);
-       ${o.translucency ? "{ vec3 sunV = normalize((viewMatrix * vec4(uSunDir, 0.0)).xyz); float back = max(dot(-normalize(vViewPosition), sunV), 0.0); float thru = ps.trans * (0.25 + 0.75 * pow(back, 3.0)) * g_sunVis; reflectedLight.directDiffuse += diffuseColor.rgb * uSunColor * 0.9 * thru; }" : ""}`,
+       ${o.translucency ? "reflectedLight.indirectSpecular *= 0.3; reflectedLight.directSpecular *= 0.45;" : ""}
+       ${o.translucency ? "{ vec3 sunV = normalize((viewMatrix * vec4(uSunDir, 0.0)).xyz); float back = max(dot(-normalize(vViewPosition), sunV), 0.0); float thru = ps.trans * (0.15 + 0.85 * pow(back, 4.0)) * g_sunVis; vec3 tc = diffuseColor.rgb * diffuseColor.rgb * 2.2; reflectedLight.directDiffuse += tc * uSunColor * 0.75 * thru; }" : ""}`,
     );
     f = f.replace(
       "#include <dithering_fragment>",
       `#include <dithering_fragment>
-       gNormal = vec4(octEnc(normal), material.roughness, ${o.transparent ? "0.0" : "g_sunVis"});`,
+       gNormal = vec4(octEnc(normal), material.roughness${o.translucency || o.key === "foliagecore" ? " + 2.0" : ""}, ${o.transparent ? "0.0" : "g_sunVis"});`,
     );
     shader.fragmentShader = f;
   };

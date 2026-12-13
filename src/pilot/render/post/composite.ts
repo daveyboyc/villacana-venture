@@ -8,6 +8,7 @@ const MERGE_FRAG = /* glsl */ `
 uniform sampler2D tDepth; uniform vec2 uShaftRes; uniform float uNear; uniform float uFar;
 uniform sampler2D tColor; uniform sampler2D tG; uniform sampler2D tAO; uniform sampler2D tShaft; uniform sampler2D tSSR;
 uniform float uAO; uniform float uShaft; uniform float uSSR;
+uniform vec4 uHazeCol; uniform vec2 uGRes;
 varying vec2 vUv;
 ${POST_COMMON}
 void main(){
@@ -52,8 +53,24 @@ void main(){
       if (dz < best) { best = dz; near = tp.rgb; }
     }
     vec3 sh = wsum > 1e-3 ? acc / wsum : near;
-    c += sh * uShaft;
+    // foliage (roughness flag > 1.5) keeps its solid dark-green mass: beam scatter is cut over leaves and over the
+    // gaps between them (3x3 dilated mask), so a backlit shrub never reads as a pale see-through ghost
+    float fol = 0.0;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) fol += step(1.5, texture2D(tG, vUv + vec2(float(i), float(j)) * 1.5 / uGRes).b);
+    fol = smoothstep(0.0, 4.0, fol);
+    c += sh * uShaft * (1.0 - 0.85 * fol);
   }
+  // warm golden aerial perspective toward the distant backdrop (open golden-hour views only)
+  if (uHazeCol.a > 0.0 && isSky < 0.5) {
+    float dep2 = texture2D(tDepth, vUv).r;
+    float z2 = -perspectiveDepthToViewZ(dep2, uNear, uFar);
+    float hz = (1.0 - exp(-max(z2 - 10.0, 0.0) * uHazeCol.a)) * 0.6;
+    c = mix(c, uHazeCol.rgb, hz);
+  }
+  // sanitise: a single NaN / Inf / half-float-overflow pixel (degenerate normal, specular blow-up) would otherwise be
+  // smeared by the bloom pyramid into a stray white glowing disc
+  if (!(dot(c, vec3(1.0)) < 3.0e4) || any(isnan(c))) c = vec3(0.0);
+  c = max(c, vec3(0.0));
   gl_FragColor = vec4(c, 1.0);
 }`;
 
@@ -61,7 +78,7 @@ const COMP_FRAG = /* glsl */ `
 uniform sampler2D tHdr; uniform sampler2D tBloom; uniform sampler2D tExp; uniform sampler2D tG;
 uniform vec2 uRes; uniform float uEV; uniform float uBodycam; uniform float uSharp; uniform float uGrain; uniform float uTime;
 uniform float uTone; uniform float uBloomAmt; uniform float uHalo; uniform float uFringe; uniform float uDistort; uniform float uAutoExp;
-uniform vec3 uSunUV; uniform vec3 uSunCol; uniform float uFlare; uniform float uWarm;
+uniform vec3 uSunUV; uniform vec3 uSunCol; uniform float uFlare; uniform float uWarm; uniform vec3 uGlare;
 varying vec2 vUv;
 ${POST_COMMON}
 vec3 neutral(vec3 color){
@@ -163,12 +180,28 @@ void main(){
         vec2 gp = uSunUV.xy + axis * tpos * 2.0 * (0.5 + 0.25 * fk);
         float gr = length((uv - gp) * vec2(aspect, 1.0));
         float size = 0.025 + 0.03 * fract(fk * 0.37 + 0.2);
-        float ring = smoothstep(size, size * 0.6, gr) * (0.35 + 0.65 * smoothstep(size * 0.4, size, gr));
-        vec3 tint = mix(vec3(1.0, 0.55, 0.25), vec3(0.4, 0.7, 1.0), fract(fk * 0.61));
-        f += tint * ring * 0.05;
+        // thin tinted rings only (no filled white discs), faded out before they reach the frame edge
+        float ring = smoothstep(size, size * 0.75, gr) * smoothstep(size * 0.45, size * 0.85, gr);
+        float inFrame = smoothstep(0.02, 0.12, min(min(gp.x, 1.0 - gp.x), min(gp.y, 1.0 - gp.y)));
+        vec3 tint = mix(vec3(1.0, 0.55, 0.25), vec3(0.55, 0.62, 0.45), fract(fk * 0.61));
+        f += tint * ring * 0.03 * inFrame;
       }
       col += f * vis * uFlare * e * 0.6;
     }
+  }
+  // art-directed glare where low sun strikes the brightest stonework (e.g. the sunlit arch): a small warm starburst,
+  // gated by the exposed brightness at its source so it vanishes when the spot is shaded or occluded
+  if (uGlare.z > 0.0) {
+    vec2 gd = (uv - uGlare.xy) * vec2(aspect, 1.0);
+    float gr = length(gd);
+    float ga = atan(gd.y, gd.x);
+    vec3 src = vec3(0.0);
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) src += texture2D(tHdr, uGlare.xy + vec2(float(i), float(j)) * 0.006).rgb;
+    float gate = smoothstep(0.35, 1.2, luma(src / 9.0) * e);
+    float rays = pow(abs(cos(ga * 3.0 + 0.45)), 70.0) * 0.9 + pow(abs(cos(ga * 3.0 + 1.5)), 130.0) * 0.55 + pow(abs(cos(ga * 13.0 + 0.7)), 26.0) * 0.1;
+    vec3 gc = uSunCol * vec3(1.0, 0.82, 0.55);
+    vec3 gf = gc * (exp(-gr * 60.0) * 1.4 + exp(-gr * 13.0) * 0.22 + rays * exp(-gr * 6.5) * (0.35 + 0.65 * exp(-gr * 20.0)));
+    col += gf * gate * uGlare.z * e;
   }
   // white balance cooled at the low end to keep the amber of the sun
   float lm = luma(col);
@@ -176,8 +209,8 @@ void main(){
   // split tone (same for every view): cool, deep shadows; warm golden highlights
   float scene = 1.0 - skyW;
   // (a golden-hour open view keeps its shade warm-brown with only a hint of sky blue)
-  vec3 shadeTint = mix(vec3(0.88, 0.96, 1.1), vec3(1.04, 0.97, 0.9), uWarm);
-  col *= mix(vec3(1.0), mix(shadeTint, vec3(1.0), smoothstep(0.0, 0.18, lm)), scene);
+  vec3 shadeTint = mix(vec3(0.88, 0.96, 1.1), vec3(1.12, 0.95, 0.84), uWarm);
+  col *= mix(vec3(1.0), mix(shadeTint, vec3(1.0), smoothstep(0.0, mix(0.18, 0.3, uWarm), lm)), scene);
   col *= mix(vec3(1.0), mix(vec3(1.0), mix(vec3(1.08, 1.0, 0.86), vec3(1.16, 0.99, 0.76), uWarm), smoothstep(0.25, 2.2, lm)), scene);
   vec3 mapped = uTone < 0.5 ? neutral(col) : filmic(col);
   // the open sky is tone-mapped hue-preserving (no AgX hue skew, no grade tint), so amber stays amber and azure stays azure
@@ -253,6 +286,8 @@ export class CompositePass {
       uAO: { value: 1 },
       uShaft: { value: 1 },
       uSSR: { value: 1 },
+      uHazeCol: { value: new THREE.Vector4(0, 0, 0, 0) },
+      uGRes: { value: new THREE.Vector2(w, h) },
     });
     this.comp = makePass(COMP_FRAG, {
       tHdr: { value: null },
@@ -274,6 +309,7 @@ export class CompositePass {
       uSunUV: { value: new THREE.Vector3() },
       uSunCol: { value: new THREE.Color() },
       uFlare: { value: 1 },
+      uGlare: { value: new THREE.Vector3() },
       uWarm: G.uSkyWarm,
     });
   }
@@ -283,6 +319,12 @@ export class CompositePass {
     this.ldr.setSize(w, h);
     this.comp.uniforms.uRes.value.set(w, h);
     this.fxaa.uniforms.uRes.value.set(w, h);
+    this.merge.uniforms.uGRes.value.set(w, h);
+  }
+
+  /** Warm aerial haze colour (HDR) and density per metre; density 0 turns it off. */
+  setHaze(r: number, g: number, b: number, density: number): void {
+    this.merge.uniforms.uHazeCol.value.set(r, g, b, density);
   }
 
   mergeInputs(r: THREE.WebGLRenderer, c: THREE.Texture, g: THREE.Texture, ao: THREE.Texture | null, shaft: THREE.Texture | null, ssr: THREE.Texture | null, depth?: THREE.Texture, cam?: THREE.PerspectiveCamera, shaftRes?: THREE.Vector2): void {
@@ -309,12 +351,14 @@ export class CompositePass {
     hdr: THREE.Texture,
     bloom: THREE.Texture,
     exposure: THREE.Texture,
-    o: { gbuf: THREE.Texture; ev: number; bodycam: number; sharp: number; grain: number; time: number; tone: number; auto: boolean; sunUV: THREE.Vector3; sunCol: THREE.Color; flare: number },
+    o: { glare?: THREE.Vector3; gbuf: THREE.Texture; ev: number; bodycam: number; sharp: number; grain: number; time: number; tone: number; auto: boolean; sunUV: THREE.Vector3; sunCol: THREE.Color; flare: number },
   ): void {
     const u = this.comp.uniforms;
     u.uSunUV.value.copy(o.sunUV);
     u.uSunCol.value.copy(o.sunCol);
     u.uFlare.value = o.flare;
+    if (o.glare) u.uGlare.value.copy(o.glare);
+    else u.uGlare.value.set(0, 0, 0);
     u.tHdr.value = hdr;
     u.tBloom.value = bloom;
     u.tExp.value = exposure;

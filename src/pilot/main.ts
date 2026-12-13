@@ -98,7 +98,7 @@ async function boot(): Promise<void> {
     sun.color.copy(skyState.colour);
     sun.intensity = G.uSunIntensity.value;
     pipeline.sunColor.copy(skyState.colour).multiplyScalar(G.uSunIntensity.value / 7);
-    pipeline.shaftGain = (store.value.time === "golden" ? 2.6 : 1.0) * heroShafts;
+    pipeline.shaftGain = (store.value.time === "golden" ? 3.45 : 1.0) * heroShafts;
     pipeline.flare = store.value.time === "midday" ? 0.5 : 1;
     fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize);
     renderer.shadowMap.needsUpdate = true;
@@ -152,6 +152,17 @@ async function boot(): Promise<void> {
       applyTime();
       const sel = document.getElementById("s-time") as HTMLSelectElement | null;
       if (sel) sel.value = want;
+    }
+    // art-directed glare: pin the hero's screen point to a world point 11 m out along that view ray
+    pipeline.glareWorld = null;
+    pipeline.glareAmt = 0;
+    if (light && h.glare) {
+      player.apply(camera, 0, 0);
+      camera.updateMatrixWorld();
+      const p = new THREE.Vector3(h.glare[0] * 2 - 1, h.glare[1] * 2 - 1, 0.5).unproject(camera);
+      const dir = p.sub(camera.position).normalize();
+      pipeline.glareWorld = camera.position.clone().addScaledVector(dir, 11);
+      pipeline.glareAmt = h.glare[2];
     }
     const img = $<HTMLImageElement>("compare");
     img.src = "photos-ref/" + h.photo + ".jpg";

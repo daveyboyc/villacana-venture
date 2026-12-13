@@ -60,7 +60,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   {
     // damp tiles round the coiled hose and the geranium pot on the walkway's south side
     const [x, z] = toWorld(WALK, 5.2, -WALK_HW + 0.55);
-    gu.uWet.value.set(x, z, 0.75, WALK_FLOOR);
+    gu.uWet.value.set(x, z, 0.95, WALK_FLOOR);
   }
   let li = 0;
   for (const l of LANES) {

@@ -51,6 +51,18 @@ export class Pipeline {
   sunColor = new THREE.Color(1, 1, 1);
   shaftGain = 1;
   flare = 1;
+  /** world point of an art-directed glare (sunlit stonework) and its strength; null = none */
+  glareWorld: THREE.Vector3 | null = null;
+  glareAmt = 0;
+  private glareV = new THREE.Vector3();
+  /** warm aerial haze for open golden-hour views: density per metre at full warmth, colour as a multiple of the sun */
+  hazeDensity = 0.03;
+  hazeScale = 1.1;
+  private setMergeHaze(): void {
+    const w = G.uSkyWarm.value;
+    const k = this.hazeScale;
+    this.comp.setHaze(this.sunColor.r * k, this.sunColor.g * k * 0.8, this.sunColor.b * k * 0.5, w > 0 ? this.hazeDensity * w : 0);
+  }
   preRender: Array<(r: THREE.WebGLRenderer, scene: THREE.Scene, cam: THREE.PerspectiveCamera) => void> = [];
   debug: string | null = null;
   fixedExposure: number | null = null;
@@ -189,6 +201,7 @@ export class Pipeline {
       this.ssr.render(r, camera, hdr, depth, gbuf);
       ssrTex = this.ssr.rt.texture;
     }
+    this.setMergeHaze();
     this.comp.mergeInputs(r, hdr, gbuf, aoTex, shaftTex, ssrTex, depth, camera, this.shaftRes());
     this.finishFrom(this.comp.merged.texture, f, s);
     r.setRenderTarget(null);
@@ -240,7 +253,15 @@ export class Pipeline {
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion);
       if (fwd.dot(dir) > 0 && Math.abs(p.x) < 0.98 && Math.abs(p.y) < 0.98) this.sunUV.set(p.x * 0.5 + 0.5, p.y * 0.5 + 0.5, 1);
     }
+    this.glareV.set(0, 0, 0);
+    if (this.glareWorld && this.glareAmt > 0 && this.camera) {
+      const gp = this.glareWorld.clone().project(this.camera);
+      const toP = this.glareWorld.clone().sub(this.camera.position);
+      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion);
+      if (toP.dot(fwd) > 0 && Math.abs(gp.x) < 0.95 && Math.abs(gp.y) < 0.95) this.glareV.set(gp.x * 0.5 + 0.5, gp.y * 0.5 + 0.5, this.glareAmt);
+    }
     this.comp.finish(r, hdr, this.bloom.output, this.exposure.texture, {
+      glare: this.glareV,
       gbuf: this.sceneRT.textures[1],
       sunUV: this.sunUV,
       sunCol: this.sunColor,
@@ -283,6 +304,7 @@ export class Pipeline {
       this.ssr.render(r, camera, hdr, depth, gbuf);
       ssrTex = this.ssr.rt.texture;
     }
+    this.setMergeHaze();
     this.comp.mergeInputs(r, hdr, gbuf, aoTex, shaftTex, ssrTex, depth, camera, this.shaftRes());
     return this.comp.merged.texture;
   }

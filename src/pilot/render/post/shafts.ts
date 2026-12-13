@@ -20,7 +20,7 @@ float streaks(vec3 p){
   float a = sn2(q * 2.6 + vec2(drift, 0.0));
   float b = sn2(q * 6.1 + vec2(3.1, -drift * 1.7));
   float n = a * 0.7 + b * 0.3;
-  return 0.01 + 4.4 * smoothstep(0.55, 0.78, n);
+  return 0.008 + 5.0 * smoothstep(0.565, 0.735, n);
 }
 float airDensity(vec3 p){
   float d = 0.0;
@@ -90,7 +90,9 @@ void main(){
       float t = sp.x + (float(i) + jit) * sl;
       vec3 p = uCam + dir * t;
       float lit = sunLit(p);
-      if (lit > 0.0) sum += lit * (airDensity(p) * streaks(p) + uHaze * exp(-max(p.y, 0.0) * 0.22)) * sl;
+      // near-field ramp: no scatter right on the lens, so foreground props and foliage are never fogged over
+      float nearF = smoothstep(0.5, 2.6, t);
+      if (lit > 0.0) sum += lit * nearF * (airDensity(p) * streaks(p) + uHaze * exp(-max(p.y, 0.0) * 0.22)) * sl;
     }
   }
   // 2. a thin aerial haze along the rest of the ray

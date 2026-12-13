@@ -46,9 +46,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float blot = fbm2(q * 0.9 + 3.7 + vPSeed * 5.0);
   float patchy = smoothstep(0.5, 0.62, fbm2(q * 0.55 + 3.1 + vPSeed * 3.0));
   vec3 base = vec3(0.9, 0.885, 0.855) * uTint;
-  base *= 0.93 + 0.1 * big;
-  base = mix(base, base * vec3(0.95, 0.93, 0.88), smoothstep(0.45, 0.75, blot) * 0.6);
+  base *= 0.9 + 0.16 * big;
+  base = mix(base, base * vec3(0.93, 0.9, 0.84), smoothstep(0.45, 0.75, blot) * 0.7);
   base = mix(base, base * 1.04, patchy * 0.7);
+  // large repainted limewash patches: whole areas re-washed at different times, with soft brushed edges
+  float rp1 = fbm2(q * 0.21 + vec2(vPSeed * 23.0, 1.7));
+  float rp2 = fbm2(q * 0.27 + vec2(5.3, vPSeed * 19.0));
+  float fresh = smoothstep(0.5, 0.55, rp1);
+  float aged = smoothstep(0.56, 0.61, rp2) * (1.0 - fresh);
+  base = mix(base, base * vec3(1.07, 1.06, 1.02), fresh * 0.9);
+  base = mix(base, base * vec3(0.76, 0.7, 0.58), aged * 0.9);
   // trowel relief: overlapping fan-shaped strokes about a hand wide, read in raking light
   vec2 tq = vec2(q.x * 1.7 + sin(q.y * 2.1 + q.x * 0.7) * 0.35, q.y * 2.6 + sin(q.x * 1.9) * 0.3);
   float trowel = fbm2(tq + 2.0);
@@ -58,13 +65,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   // rising damp: a clearly visible darker band along the bottom ~30 cm with a wavy ochre tide line, mottled inside,
   // and a dark splash band right at the floor
   float footN = fbm2(vec2(q.x * 1.6, 0.0) + 9.0);
-  float tideY = 0.24 + 0.14 * footN + 0.03 * sin(q.x * 3.7);
+  float tideY = 0.22 + 0.1 * footN + 0.025 * sin(q.x * 3.7);
   float tw = max(fw * 1.5, 0.012);
   float foot = 1.0 - smoothstep(tideY - tw, tideY + tw, yf);
   float tide = (1.0 - smoothstep(0.0, 0.035 + tw, abs(yf - tideY))) * 0.7;
   float footMott = 0.75 + 0.5 * fbm2(q * vec2(4.0, 9.0) + 2.0);
-  base = mix(base, base * vec3(0.56, 0.5, 0.41) * footMott, foot * 0.9 * vert);
-  base = mix(base, vec3(0.5, 0.39, 0.25), tide * 0.55 * vert);
+  base = mix(base, base * vec3(0.36, 0.3, 0.22) * footMott, foot * vert);
+  base = mix(base, vec3(0.4, 0.3, 0.18), tide * 0.7 * vert);
+  // a pale salt bloom just above the tide line: the contrast that makes the damp band read at a distance
+  float salt = (1.0 - smoothstep(0.0, 0.035 + tw, abs(yf - tideY - 0.045))) * (0.6 + 0.4 * vnoise2(vec2(q.x * 6.0, 1.0)));
+  base = mix(base, vec3(0.96, 0.95, 0.91) * uTint, salt * 0.45 * vert);
   float splash = (1.0 - smoothstep(0.0, 0.12, yf)) * vert;
   base = mix(base, base * vec3(0.55, 0.5, 0.43), splash * 0.7);
   // water-stain streaks running down from window sills and wall postboxes
@@ -76,19 +86,21 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float dxz = length(wp.xz - st.xy);
       float below = st.z - wp.y;
       if (dxz > st.w + 0.35 || below < -0.02 || below > 1.6) continue;
-      float across = 1.0 - smoothstep(st.w * 0.7, st.w + 0.05, dxz);
-      float runs = smoothstep(0.3, 0.7, vnoise2(vec2(q.x * 16.0, st.x * 3.1))) * (0.6 + 0.4 * vnoise2(vec2(q.x * 40.0, q.y * 2.0)));
-      float len = 0.55 + 0.9 * vnoise2(vec2(q.x * 7.0, st.z + 4.0));
+      float across = 1.0 - smoothstep(st.w * 0.85, st.w + 0.16, dxz);
+      float runs = smoothstep(0.25, 0.6, vnoise2(vec2(q.x * 10.0, st.x * 3.1))) * (0.6 + 0.4 * vnoise2(vec2(q.x * 40.0, q.y * 2.0)));
+      runs = 0.4 + 0.6 * runs;
+      float len = 0.75 + 1.0 * vnoise2(vec2(q.x * 7.0, st.z + 4.0));
       float fade = 1.0 - smoothstep(0.0, len, below);
-      float head = (1.0 - smoothstep(0.0, 0.12, below)) * 0.5;
+      float head = (1.0 - smoothstep(0.0, 0.16, below)) * 0.6;
       stain = max(stain, (runs * fade + head) * across);
     }
     stain = clamp(stain, 0.0, 1.0);
-    base = mix(base, base * vec3(0.5, 0.45, 0.37), stain * 0.85);
+    // rust-brown under iron (fixings, brackets, postbox), grey-ochre further down
+    base = mix(base, base * mix(vec3(0.34, 0.26, 0.18), vec3(0.42, 0.24, 0.12), 0.5), stain);
   }
   // drip stains: vertical ochre-grey runs below the window sills and from the copings
   float col = vnoise2(vec2(q.x * 7.0, vPSeed * 13.0));
-  float run = smoothstep(0.62, 0.9, col) * vnoise2(vec2(q.x * 3.0, q.y * 0.4 + 1.0));
+  float run = smoothstep(0.55, 0.82, col) * (0.4 + 0.6 * vnoise2(vec2(q.x * 3.0, q.y * 0.4 + 1.0)));
   float sill1 = (1.0 - smoothstep(0.0, 0.9, 0.82 - yf)) * step(yf, 0.82);
   float sill2 = (1.0 - smoothstep(0.0, 1.4, 3.5 - yf)) * step(yf, 3.5) * step(1.8, yf);
   float drip = run * max(sill1, sill2) * vert;
@@ -96,13 +108,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float topRun = smoothstep(0.55, 0.85, vnoise2(vec2(q.x * 5.0, 3.0 + vPSeed * 7.0))) * smoothstep(1.4, 2.6, yf) * (1.0 - smoothstep(2.6, 3.2, yf));
   topRun *= 0.5 + 0.5 * vnoise2(vec2(q.x * 9.0, q.y * 1.2));
   drip = max(drip, topRun * vert);
-  base = mix(base, base * vec3(0.72, 0.66, 0.55), drip * 0.7);
+  base = mix(base, base * vec3(0.5, 0.43, 0.32), drip * 0.95);
   // patches where the limewash has flaked off: crisp-edged, slightly sunken, greyer render beneath
   float flakeN = fbm2(q * 2.4 + vPSeed * 11.0 + 31.0);
   float flake = smoothstep(0.785, 0.8, flakeN) * vert;
   base = mix(base, vec3(0.66, 0.62, 0.55) * uTint, flake * 0.85);
   float grime = smoothstep(0.7, 0.95, vnoise2(vec2(q.x * 2.2, q.y * 0.18) + 4.0)) * smoothstep(0.6, 3.0, yf) * vert;
-  base = mix(base, base * vec3(0.86, 0.83, 0.76), grime * 0.35);
+  base = mix(base, base * vec3(0.8, 0.76, 0.68), grime * 0.5);
   // crevice: soft occlusion where the wall meets the floor
   float crev = (1.0 - smoothstep(0.0, 0.35, yf)) * vert;
   base *= 1.0 - 0.18 * crev;
@@ -470,15 +482,34 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       c = mix(c, lcol, leafm); rough = mix(rough, 0.85, leafm); glaze *= 1.0 - leafm; h += leafm * 0.0008;
     }
   }
+  // crisp contact occlusion on the pool deck: at the foot of the coping and under each lounger's legs and body
+  if (p.x > uDeck.x && p.x < uDeck.y && p.y > uDeck.z && p.y < uDeck.w) {
+    float cao = 1.0;
+    float dp = 9.0;
+    for (int i = 0; i < 5; i++) { if (uPool[i].z > 0.0) dp = min(dp, length(p - uPool[i].xy) - uPool[i].z); }
+    cao *= 1.0 - 0.42 * (1.0 - smoothstep(0.36, 0.5, dp)) * smoothstep(0.3, 0.36, dp);
+    for (int k = 0; k < 4; k++) {
+      vec2 q = p - vec2(-183.0 + 2.4 * float(k), 27.35);
+      vec2 aq = abs(q) - vec2(0.3, 0.9);
+      cao *= 1.0 - 0.7 * exp(-dot(aq, aq) / 0.0016);
+      vec2 bq = max(abs(q) - vec2(0.28, 0.9), 0.0);
+      cao *= 1.0 - 0.3 * exp(-dot(bq, bq) / 0.012);
+    }
+    c *= cao;
+    s.ao = min(s.ao, cao);
+  }
   // a damp patch on the tiles by the hose and the potted geranium: darker, with a glossy wet film
   if (uWet.z > 0.0) {
     vec2 wq = (p - uWet.xy) / uWet.z;
     float wd = length(wq * vec2(1.0, 1.5)) + 0.45 * (fbm2(p * 3.0 + 2.0) - 0.5);
     float wet = (1.0 - smoothstep(0.6, 0.95, wd)) * step(abs(wp.y - uWet.w), 0.1);
-    c *= 1.0 - 0.3 * wet;
-    rough = mix(rough, 0.06, wet);
-    glaze = mix(glaze, 0.85, wet);
-    h *= 1.0 - 0.7 * wet;
+    // a standing film in the middle: near-black glossy water that mirrors the sunlit walls
+    float pud = 1.0 - smoothstep(0.25, 0.5, wd);
+    c *= 1.0 - 0.45 * wet - 0.2 * pud;
+    rough = mix(rough, 0.04, wet);
+    rough = mix(rough, 0.02, pud);
+    glaze = mix(glaze, 1.0, wet);
+    h *= 1.0 - 0.85 * wet - 0.15 * pud;
   }
   s.albedo = c;
   s.rough = clamp(rough, 0.05, 1.0);
@@ -832,7 +863,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float fw = pfwidth(fp);
   Tile tt = tileLattice(fp, vec2(0.05), 0.0);
   float tres = 1.0 - smoothstep(0.012, 0.03, fw);
-  vec3 tile = mix(vec3(0.55, 0.88, 0.9), vec3(0.66, 0.94, 0.95), mix(0.5, hash21(tt.id), tres));
+  vec3 tile = mix(vec3(0.4, 0.86, 0.88), vec3(0.54, 0.93, 0.94), mix(0.5, hash21(tt.id), tres));
   float gr = (1.0 - smoothstep(0.0015, 0.003 + fw, tt.edge)) * tres;
   tile = mix(tile, vec3(0.86, 0.92, 0.92), gr * 0.25);
   vec2 lobe = vec2(-177.4, 20.15 - 2.45);
@@ -841,21 +872,46 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float step1 = inLobe * step(lr, 2.6) * step(1.95, lr);
   float step2 = inLobe * step(lr, 1.95) * step(1.35, lr);
   float sedge = inLobe * (smoothstep(0.05, 0.0, abs(lr - 1.95)) + smoothstep(0.05, 0.0, abs(lr - 1.35))) * step(lr, 2.6);
-  tile = mix(tile, vec3(0.86, 0.85, 0.8), max(step1, step2) * 0.85);
-  tile = mix(tile, vec3(0.95), sedge);
+  // the steps are pale aqua under the water (not white): bright turquoise over the shallows
+  tile = mix(tile, vec3(0.7, 0.94, 0.93), max(step1, step2) * 0.85);
+  tile = mix(tile, vec3(0.86, 0.96, 0.95), sedge * 0.8);
   depth = mix(depth, 0.3, step1);
   depth = mix(depth, 0.6, step2);
   float cs = causticOrganic(fp * 1.6, t, fw * 1.6);
   // turquoise over the shallows, rich teal-blue in the deep: red goes first, then green
-  vec3 absorb = exp(-vec3(0.95, 0.19, 0.11) * depth * 1.5);
-  s.albedo = tile * absorb * (0.78 + 0.7 * cs * g_sunVisPool(wp));
-  s.emissive = tile * absorb * vec3(0.04, 0.14, 0.19) * 0.6;
+  vec3 absorb = exp(-vec3(1.3, 0.26, 0.12) * depth * 1.7);
+  // clear water: the floor colour comes through by absorption (no milky diffuse film on top)
+  s.albedo = tile * absorb * (0.5 + 0.75 * cs * g_sunVisPool(wp));
+  s.emissive = tile * absorb * vec3(0.03, 0.12, 0.17) * 0.55;
+  // Fresnel reflection on the rippled surface: warm amber sky low down, deep blue overhead, and the warm band of
+  // sunlit cream / terracotta house fronts around the pool near the horizon (the SSR adds the exact facades on top)
+  {
+    vec2 e1 = vec2(0.03, 0.0);
+    float hc = (fbm2(p * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02 + (fbm2(p * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
+    float hx = (fbm2((p + e1) * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02 + (fbm2((p + e1) * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
+    float hz = (fbm2((p + e1.yx) * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02 + (fbm2((p + e1.yx) * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
+    vec3 Nr = normalize(vec3(-(hx - hc) / 0.03 * 2.2, 1.0, -(hz - hc) / 0.03 * 2.2));
+    vec3 Rr = reflect(V, Nr);
+    float cosV = clamp(dot(-V, Nr), 0.0, 1.0);
+    float F = 0.02 + 0.98 * pow(1.0 - cosV, 5.0);
+    float ry = max(Rr.y, 0.0);
+    vec3 skyR = mix(vec3(1.0, 0.58, 0.28), vec3(0.3, 0.42, 0.72), smoothstep(0.05, 0.55, ry));
+    float az = atan(Rr.z, Rr.x);
+    float facade = 0.82 + 0.18 * vnoise2(vec2(az * 14.0, 0.0)) - 0.35 * smoothstep(0.55, 0.62, vnoise2(vec2(az * 40.0, ry * 30.0)));
+    vec3 houseR = mix(vec3(1.0, 0.8, 0.55), vec3(0.85, 0.42, 0.25), smoothstep(0.13, 0.16, ry) * 0.7) * facade;
+    float band = 1.0 - smoothstep(0.15, 0.2, ry);
+    vec3 refl = mix(skyR * 0.75, houseR, band) * uSunColor * 0.16;
+    s.emissive += refl * F * 2.3;
+    s.albedo *= 1.0 - F * 0.6;
+  }
   // golden sun glints dancing on the ripple crests (stronger toward grazing view)
-  float gl = vnoise2(p * 11.0 + vec2(t * 0.7, -t * 0.5)) * vnoise2(p * 17.0 - vec2(t * 0.4, t * 0.6));
-  float gl2 = vnoise2(p * 31.0 + vec2(-t * 0.9, t * 0.8));
-  float glint = smoothstep(0.62, 0.82, gl) * smoothstep(0.6, 0.85, gl2) * (1.0 - smoothstep(0.01, 0.05, pfwidth(p)));
+  float gl = vnoise2(p * 6.0 + vec2(t * 0.7, -t * 0.5)) * vnoise2(p * 9.5 - vec2(t * 0.4, t * 0.6));
+  float gl2 = vnoise2(p * 17.0 + vec2(-t * 0.9, t * 0.8));
+  float glint = smoothstep(0.6, 0.7, gl) * smoothstep(0.66, 0.8, gl2) * (1.0 - smoothstep(0.03, 0.09, pfwidth(p)));
   float graze = 1.0 - abs(V.y);
-  s.emissive += uSunColor * vec3(1.0, 0.78, 0.45) * glint * (0.4 + 1.6 * graze * graze) * 0.8;
+  // crisp golden sparkles on the sunward ripple crests
+  float sunward = 0.6 + 0.4 * max(dot(normalize(vec2(uSunDir.x, uSunDir.z)), normalize(V.xz)), 0.0);
+  s.emissive += uSunColor * vec3(1.0, 0.72, 0.36) * glint * (0.5 + 2.2 * graze * graze) * 2.4 * sunward;
   s.rough = 0.02;
   s.clear = 1.0; s.ccRough = 0.02;
   s.height = h * (1.0 - smoothstep(0.02, 0.1, pfwidth(p)) * 0.5);

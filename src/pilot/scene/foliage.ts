@@ -452,6 +452,32 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     };
     corner(WALK, WALK_LEN, WALK_HW, WALK_FLOOR, 320);
     corner(MIGUEL, MIGUEL_LEN, MIGUEL_HW, 0, 220);
+    // v6: drifts of fallen magenta bracts and curled dry leaves out on the tiles, sized to read in the hero views
+    const dv = mulberry32(60613);
+    const drift = (f: typeof WALK, a0: number, a1: number, hw: number, y: number, clumps: number) => {
+      for (let k = 0; k < clumps; k++) {
+        const ca = range(dv, a0, a1);
+        const side = k % 2 === 0 ? -1 : 1;
+        const cc = side * (hw - range(dv, 0.28, 0.8));
+        const n = Math.round(range(dv, 7, 15));
+        for (let j = 0; j < n; j++) {
+          const r = Math.pow(dv(), 0.7) * range(dv, 0.16, 0.32);
+          const th = dv() * Math.PI * 2;
+          const a = ca + Math.cos(th) * r * 1.6;
+          const c = Math.max(-hw + 0.22, Math.min(hw - 0.22, cc + Math.sin(th) * r));
+          const x = f.ox + f.ax * a + f.cx * c, z = f.oz + f.az * a + f.cz * c;
+          if (dv() < 0.72) place(petalS, x, y + 0.006 + j * 0.0004, z, -Math.PI / 2 + range(dv, -0.3, 0.3), dv() * 6.3, range(dv, -0.25, 0.25), range(dv, 0.075, 0.11), magenta(dv).multiplyScalar(range(dv, 1.0, 1.3)));
+          else {
+            const brown = dv();
+            const col = brown < 0.5 ? new THREE.Color(range(dv, 0.5, 0.62), range(dv, 0.33, 0.42), range(dv, 0.1, 0.15)) : new THREE.Color(range(dv, 0.32, 0.42), range(dv, 0.2, 0.26), range(dv, 0.08, 0.12));
+            // curled: lifted off the tile and rolled along its axis
+            place(dryS, x, y + 0.02, z, -Math.PI / 2 + range(dv, -0.7, 0.7), dv() * 6.3, range(dv, -0.9, 0.9), range(dv, 0.11, 0.16), col);
+          }
+        }
+      }
+    };
+    drift(WALK, 3.6, WALK_LEN - 0.4, WALK_HW, WALK_FLOOR, 12);
+    drift(MIGUEL, 1.0, MIGUEL_LEN - 0.3, MIGUEL_HW, 0, 9);
   }
 
   // 2. Bougainvillea over walls: woody trunks plus cascading bract and leaf masses on the wall face and coping.
