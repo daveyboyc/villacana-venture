@@ -24,7 +24,22 @@ uniform sampler3D uProbeD;
 uniform vec3 uProbeOrigin;
 uniform vec3 uProbeSize;
 uniform float uFlash;
+uniform vec4 uCoverA[4];
+uniform vec4 uCoverB[4];
+uniform vec3 uGroundBounce;
 float g_sunVis = 1.0;
+/** 0 in the open, rising to 1 deep inside a covered passage (walkway, Calle Miguel). */
+float pilotCover(vec3 wp){
+  float cov = 0.0;
+  for (int i = 0; i < 4; i++) {
+    vec2 q = wp.xz - uCoverA[i].xy;
+    float a = dot(q, uCoverA[i].zw);
+    float c = dot(q, vec2(-uCoverA[i].w, uCoverA[i].z));
+    float inside = step(abs(a), uCoverB[i].x) * step(abs(c), uCoverB[i].y + 0.05) * step(wp.y, uCoverB[i].z + 0.05);
+    cov = max(cov, inside * smoothstep(0.0, uCoverB[i].w, uCoverB[i].x - abs(a)));
+  }
+  return cov;
+}
 
 struct PS {
   vec3 albedo;
@@ -131,8 +146,12 @@ const INDIRECT = /* glsl */ `
   float pSkyVis = 1.0; float pInside = 0.0;
   vec3 pIrr = pilotProbe( vPWorld, nWorld, pSkyVis, pInside );
   vec3 flatAmb = pEnv * 0.35;
-  iblIrradiance += mix( pEnv * 0.9, mix( flatAmb, pIrr, uBounce ), pInside );
-  pSkyVis = mix( 1.0, pSkyVis, pInside );
+  float pCov = pilotCover( vPWorld );
+  vec3 pEnvD = pEnv * 0.9 * ( 1.0 - 0.86 * pCov );
+  // warm bounce off the sunlit terracotta: from below in the open, from floor and walls inside the passages
+  vec3 pBounce = uGroundBounce * uBounce * ( ( 0.55 - 0.45 * nWorld.y ) * ( 1.0 - 0.5 * pCov ) + pCov * ( 0.75 - 0.35 * nWorld.y ) );
+  iblIrradiance += mix( pEnvD + pBounce, mix( flatAmb, pIrr, uBounce ), pInside );
+  pSkyVis = mix( 1.0 - 0.8 * pCov, pSkyVis, pInside );
 #else
   float pSkyVis = 1.0;
 #endif
@@ -158,6 +177,8 @@ export interface MaterialOpts {
   /** write alpha 0 into the G-buffer so blending leaves it untouched */
   transparent?: boolean;
   translucency?: boolean;
+  /** discard below this alpha (cut-out leaves, grilles) */
+  alphaTest?: number;
 }
 
 /** Build a MeshStandard/Physical material patched with the pilot chunks. */
@@ -180,6 +201,9 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
     shader.uniforms.uProbeSize = G.uProbeSize;
     shader.uniforms.uPcss = G.uPcss;
     shader.uniforms.uFlash = G.uFlash;
+    shader.uniforms.uCoverA = G.uCoverA;
+    shader.uniforms.uCoverB = G.uCoverB;
+    shader.uniforms.uGroundBounce = G.uGroundBounce;
     if (o.uniforms) for (const k of Object.keys(o.uniforms)) shader.uniforms[k] = o.uniforms[k];
 
     shader.vertexShader = shader.vertexShader
@@ -187,12 +211,29 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
       .replace("#include <begin_vertex>", `#include <begin_vertex>\n${o.vertexBegin ?? "vPSway = 0.0;"}`)
       .replace(
         "#include <project_vertex>",
-        `#include <project_vertex>\n vPWorld = (modelMatrix * vec4(transformed, 1.0)).xyz; vPNormal = normalize(mat3(modelMatrix) * objectNormal); vPUv = uv; vPSeed = aSeed;`,
+        `#include <project_vertex>
+ { vec4 pw = vec4(transformed, 1.0); vec3 pn = objectNormal;
+   #ifdef USE_INSTANCING
+     pw = instanceMatrix * pw; pn = mat3(instanceMatrix) * pn;
+   #endif
+   vPWorld = (modelMatrix * pw).xyz; vPNormal = normalize(mat3(modelMatrix) * pn); }
+ vPUv = uv; vPSeed = aSeed;
+ #ifdef USE_INSTANCING
+   vPSeed = fract(float(gl_InstanceID) * 0.6180339 + aSeed);
+ #endif`,
       );
 
     let f = shader.fragmentShader;
     f = f.replace("#include <common>", `#include <common>\n${LIB_GLSL}\n${o.surface}`);
-    f = f.replace("#include <map_fragment>", "PS ps = pilotSurface(vPWorld, vPUv, normalize(vPNormal));\n diffuseColor.rgb = ps.albedo; diffuseColor.a *= ps.alpha;");
+    f = f.replace(
+      "#include <map_fragment>",
+      `PS ps = pilotSurface(vPWorld, vPUv, normalize(vPNormal));
+       #ifdef USE_MAP
+         { vec4 mc = texture2D(map, vMapUv); ps.albedo = mix(ps.albedo, mc.rgb, mc.a); }
+       #endif
+       diffuseColor.rgb = ps.albedo; diffuseColor.a *= ps.alpha;
+       ${o.alphaTest ? `if (diffuseColor.a < ${o.alphaTest.toFixed(3)}) discard;` : ""}`,
+    );
     f = f.replace("#include <roughnessmap_fragment>", "float roughnessFactor = ps.rough;");
     f = f.replace("#include <metalnessmap_fragment>", "float metalnessFactor = ps.metal;");
     f = f.replace("#include <normal_fragment_maps>", "normal = pilotBump( normal, ps.height, ps.bump );");

@@ -1,0 +1,212 @@
+/**
+ * Pilot site layout in repo metres (+x east, +z south, compass heading h points along (sin h, -cos h)).
+ *
+ * Lane centrelines come from public/map/skeleton.json streets (elena-north, cervantes, elena-south). The covered
+ * walkway frame comes from data/elena_walkway.json. The north pool centre comes from the registry pool ring. The
+ * Calle Miguel passage and its inner lane are estimated from the IMG_2541 / IMG_2469 / IMG_2544 pins.
+ * Everything here is an estimate for a rendering study, not a survey.
+ */
+import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
+
+export interface Lane {
+  id: string;
+  name: string;
+  pts: P2[];
+  /** half width of the paving */
+  hw: number;
+  /** distance from the centreline to the frontage (bed edge) */
+  front: number;
+  /** walkable arc-length range [from, to] along pts (metres) */
+  walk: [number, number];
+  /** 1 terracotta squares, 2 octagon-and-dot glazed */
+  kind: number;
+}
+
+export const LANES: Lane[] = [
+  { id: "pool-link", name: "North pool path", pts: [[-168.6, 19.7], [-164.75, 18.93]], hw: 0.8, front: 2.2, walk: [0, 99], kind: 1 },
+  { id: "elena-north", name: "Calle Elena", pts: [[-164.75, 18.93], [-145.08, 52.69]], hw: 0.75, front: 2.0, walk: [0, 99], kind: 1 },
+  {
+    id: "cervantes",
+    name: "Calle Miguel de Cervantes",
+    pts: [[-133.0, 45.55], [-142.06, 50.89], [-154.127, 58.085], [-158.44, 60.66], [-162.75, 63.22], [-186.03, 77.1], [-192.0, 80.7]],
+    hw: 0.75,
+    front: 1.9,
+    walk: [7.5, 54.5],
+    kind: 1,
+  },
+  { id: "elena-south", name: "Calle Elena (south)", pts: [[-153.67, 57.81], [-149.0, 65.4]], hw: 0.75, front: 1.9, walk: [0, 2.3], kind: 1 },
+  { id: "miguel-inner", name: "Calle Miguel inner walk", pts: [[-168.35, 75.7], [-163.6, 83.7], [-162.4, 86.6]], hw: 0.85, front: 2.3, walk: [0, 9.6], kind: 2 },
+];
+
+/** Covered walkway frame (data/elena_walkway.json): along runs west-south-west from the lane-side portal. */
+export const WALK: Frame = frameFrom([-154.925, 38.585], [-0.8685, 0.4956]);
+export const WALK_LEN = 9.05;
+export const WALK_HW = 1.65;
+export const WALK_FLOOR = 0.4;
+export const WALK_CEIL = 3.05;
+/** small court beyond the west arch, gates 36 / 34 at its far end */
+export const WALK_COURT = { a0: WALK_LEN, a1: WALK_LEN + 3.6, hw: 2.3 };
+export const WALK_APRON = { a0: -1.6, a1: 0, hw: 1.65 };
+
+/** Calle Miguel covered passage: from Cervantes south-south-east into the block (IMG_2541 heading 160). */
+export const MIGUEL: Frame = frameFrom([-170.75, 68.45], [0.3, 0.954]);
+export const MIGUEL_LEN = 7.4;
+export const MIGUEL_HW = 1.45;
+export const MIGUEL_CEIL = 2.85;
+
+/** North pool: centre of the registry ring (x -182.5..-172.3, z 15.1..25.2); clover from five circles. */
+export const POOL_C: P2 = [-177.4, 20.15];
+export const POOL_CIRCLES: [number, number, number][] = [
+  [0, 0, 3.55],
+  [-2.45, 0, 2.6],
+  [2.45, 0, 2.6],
+  [0, -2.45, 2.6],
+  [0, 2.45, 2.6],
+];
+export const POOL_WATER_Y = -0.16;
+export const POOL_DEPTH = 1.35;
+/** pool deck (travertine), walkable */
+export const DECK = { x0: -185.0, x1: -168.3, z0: 10.6, z1: 29.4 };
+/** glass fence rectangle around the pool, gate on the east side */
+export const FENCE = { x0: -183.7, x1: -171.0, z0: 13.6, z1: 26.7, gate: [18.9, 21.3] as [number, number] };
+
+export function poolRadius(theta: number): number {
+  // star-shaped union of circles seen from the centre: largest r where the ray is still inside
+  const dx = Math.cos(theta);
+  const dz = Math.sin(theta);
+  let best = 0;
+  for (const [cx, cz, r] of POOL_CIRCLES) {
+    const b = cx * dx + cz * dz;
+    const cc = cx * cx + cz * cz - r * r;
+    const disc = b * b - cc;
+    if (disc >= 0) best = Math.max(best, b + Math.sqrt(disc));
+  }
+  return best;
+}
+
+export function inPool(x: number, z: number, margin = 0): boolean {
+  const lx = x - POOL_C[0];
+  const lz = z - POOL_C[1];
+  for (const [cx, cz, r] of POOL_CIRCLES) if ((lx - cx) ** 2 + (lz - cz) ** 2 < (r + margin) ** 2) return true;
+  return false;
+}
+
+/** Oriented rectangles (in a frame) that are walkable paving. */
+export interface RectArea {
+  id: string;
+  f: Frame;
+  a0: number;
+  a1: number;
+  c0: number;
+  c1: number;
+  /** floor kind for the ground shader: 1 terracotta squares, 2 octagon-and-dot glazed, 3 travertine deck */
+  kind: number;
+  y: number;
+}
+
+export const RECTS: RectArea[] = [
+  { id: "walk-apron", f: WALK, a0: WALK_APRON.a0, a1: 0.02, c0: -WALK_HW, c1: WALK_HW, kind: 1, y: 0 },
+  { id: "walkway", f: WALK, a0: 0, a1: WALK_LEN, c0: -WALK_HW, c1: WALK_HW, kind: 2, y: WALK_FLOOR },
+  { id: "walk-court", f: WALK, a0: WALK_COURT.a0, a1: WALK_COURT.a1, c0: -WALK_COURT.hw, c1: WALK_COURT.hw, kind: 2, y: WALK_FLOOR },
+  { id: "miguel", f: MIGUEL, a0: -0.6, a1: MIGUEL_LEN, c0: -MIGUEL_HW, c1: MIGUEL_HW, kind: 2, y: 0 },
+  { id: "junction", f: frameFrom([-145.08, 52.69], [0.5034, 0.864]), a0: -1.6, a1: 1.6, c0: -1.6, c1: 1.6, kind: 1, y: 0 },
+];
+
+/** Walkway floor height: three 0.133 m risers at along 0, 0.5, 1.0 on the south share; a red ramp on the north share. */
+export function walkwayFloorAt(a: number, c: number): number {
+  if (a < 0) return 0;
+  if (a >= 1.0) return WALK_FLOOR;
+  if (c > 0.12) return Math.min(WALK_FLOOR, (a / 1.65) * WALK_FLOOR);
+  return a < 0.5 ? WALK_FLOOR / 3 : (2 * WALK_FLOOR) / 3;
+}
+
+/** Ground height under a point (all lanes at datum 0 apart from the raised walkway). */
+export function groundY(x: number, z: number): number {
+  const [a, c] = toLocal(WALK, x, z);
+  if (a >= 0 && a <= WALK_COURT.a1 + 0.2 && Math.abs(c) <= WALK_COURT.hw + 0.3) return walkwayFloorAt(a, c);
+  return 0;
+}
+
+export function laneLength(l: Lane): number {
+  let s = 0;
+  for (let i = 0; i + 1 < l.pts.length; i++) s += Math.hypot(l.pts[i + 1][0] - l.pts[i][0], l.pts[i + 1][1] - l.pts[i][1]);
+  return s;
+}
+
+/** Point and unit direction at arc length s along a lane. */
+export function lanePoint(l: Lane, s: number): { p: P2; d: P2 } {
+  let acc = 0;
+  for (let i = 0; i + 1 < l.pts.length; i++) {
+    const a = l.pts[i];
+    const b = l.pts[i + 1];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (s <= acc + len || i + 2 === l.pts.length) {
+      const t = Math.max(0, Math.min(1, (s - acc) / len));
+      return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], d: [(b[0] - a[0]) / len, (b[1] - a[1]) / len] };
+    }
+    acc += len;
+  }
+  return { p: l.pts[0], d: [1, 0] };
+}
+
+/** Distance to a lane centreline and the arc length of the closest point. */
+export function laneProject(l: Lane, x: number, z: number): { d: number; s: number; side: number } {
+  let best = { d: Infinity, s: 0, side: 0 };
+  let acc = 0;
+  for (let i = 0; i + 1 < l.pts.length; i++) {
+    const a = l.pts[i];
+    const b = l.pts[i + 1];
+    const dx = b[0] - a[0];
+    const dz = b[1] - a[1];
+    const len = Math.hypot(dx, dz);
+    let t = ((x - a[0]) * dx + (z - a[1]) * dz) / (len * len);
+    t = Math.max(0, Math.min(1, t));
+    const px = a[0] + dx * t;
+    const pz = a[1] + dz * t;
+    const d = Math.hypot(x - px, z - pz);
+    if (d < best.d) best = { d, s: acc + t * len, side: Math.sign(dx * (z - a[1]) - dz * (x - a[0])) };
+    acc += len;
+  }
+  return best;
+}
+
+export function inRect(r: RectArea, x: number, z: number, m = 0): boolean {
+  const [a, c] = toLocal(r.f, x, z);
+  return a >= r.a0 - m && a <= r.a1 + m && c >= r.c0 - m && c <= r.c1 + m;
+}
+
+export function rectRing(f: Frame, a0: number, a1: number, c0: number, c1: number): P2[] {
+  return [toWorld(f, a0, c0), toWorld(f, a1, c0), toWorld(f, a1, c1), toWorld(f, a0, c1)];
+}
+
+/** Capsule-ish ring around a lane segment chain with half width r (for building clipping). */
+export function laneRings(l: Lane, r: number): P2[][] {
+  const rings: P2[][] = [];
+  for (let i = 0; i + 1 < l.pts.length; i++) {
+    const a = l.pts[i];
+    const b = l.pts[i + 1];
+    const dx = b[0] - a[0];
+    const dz = b[1] - a[1];
+    const len = Math.hypot(dx, dz);
+    const ux = dx / len;
+    const uz = dz / len;
+    const nx = -uz * r;
+    const nz = ux * r;
+    const e = 0.02;
+    rings.push([
+      [a[0] - ux * e + nx, a[1] - uz * e + nz],
+      [b[0] + ux * e + nx, b[1] + uz * e + nz],
+      [b[0] + ux * e - nx, b[1] + uz * e - nz],
+      [a[0] - ux * e - nx, a[1] - uz * e - nz],
+    ]);
+    if (i > 0) {
+      const ring: P2[] = [];
+      for (let k = 0; k < 16; k++) {
+        const t = (k / 16) * Math.PI * 2;
+        ring.push([a[0] + Math.cos(t) * r, a[1] + Math.sin(t) * r]);
+      }
+      rings.push(ring);
+    }
+  }
+  return rings;
+}

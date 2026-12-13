@@ -1,45 +1,67 @@
 import * as THREE from "three";
 import "./ui/pilot.css";
-import { BOUNDS, HEROES, findHero } from "./area";
-import { IS_TOUCH, PRESETS, readParams } from "./config";
+import { HEROES, findHero, type HeroCam } from "./area";
+import { IS_TOUCH, PRESETS, readParams, type Quality, type Settings } from "./config";
 import { G } from "./render/globals";
 import { Pipeline } from "./render/renderer";
-import { Sky, applyLook, LOOKS, type SkyState } from "./render/sky";
+import { Sky, applyLook, type SkyState } from "./render/sky";
 import { fitSunShadow, installPCSS } from "./render/shadows";
 import { SettingsStore } from "./settings";
 import { buildWorld, type World } from "./scene/world";
+import { Player, type Input } from "./camera/player";
+import { Soundscape } from "./audio/soundscape";
+import { LANES, laneProject, inRect, RECTS, DECK } from "./scene/site";
 
 installPCSS();
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 function setLoader(p: number, text: string): void {
-  $("loader-bar").style.width = `${Math.round(p * 100)}%`;
+  $("loader-bar").style.width = Math.round(p * 100) + "%";
   $("loader-text").textContent = text;
 }
 
 function fatal(msg: string): void {
   const f = $("fatal");
   f.hidden = false;
-  f.innerHTML = `<div><h2>The pilot cannot start</h2><p>${msg}</p></div>`;
+  f.innerHTML = "<div><h2>The pilot cannot start</h2><p>" + msg + "</p></div>";
   $("loader").hidden = true;
 }
 
 const frameWait = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+const START: HeroCam = HEROES[0];
+
+function placeName(x: number, z: number): string {
+  if (inRect(RECTS[1], x, z) || inRect(RECTS[2], x, z)) return "Calle Elena · covered walkway";
+  if (inRect(RECTS[3], x, z)) return "Calle Miguel · covered passage";
+  if (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) return "North pool";
+  let best = "";
+  let bd = 9;
+  for (const l of LANES) {
+    const d = laneProject(l, x, z).d;
+    if (d < bd) {
+      bd = d;
+      best = l.name;
+    }
+  }
+  return best;
+}
 
 async function boot(): Promise<void> {
   const params = readParams();
   if (IS_TOUCH) document.body.classList.add("touch");
+  if (!params.hud) document.body.classList.add("nohud");
   const canvas = $<HTMLCanvasElement>("view");
   const store = new SettingsStore(params.time ? { time: params.time } : {});
   if (params.quality) store.value.quality = params.quality;
   else if (IS_TOUCH && !localStorage.getItem("villacana-pilot-settings-v1")) store.value.quality = SettingsStore.defaultQuality(true);
+  if (params.cam || !params.hud) store.value.flashlight = false;
 
   let pipeline: Pipeline;
   try {
     pipeline = new Pipeline(canvas, () => store.value);
   } catch (e) {
-    fatal(`WebGL 2 is required. ${(e as Error).message}`);
+    fatal("WebGL 2 is required. " + (e as Error).message);
     return;
   }
   if (!pipeline.caps.webgl2 || !pipeline.caps.halfFloat) {
@@ -49,7 +71,8 @@ async function boot(): Promise<void> {
   pipeline.debug = params.debug;
   const renderer = pipeline.renderer;
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.06, 320);
+  const camera = new THREE.PerspectiveCamera(62, 16 / 9, 0.05, 400);
+  scene.add(camera);
 
   setLoader(0.05, "Lighting the sky");
   const sky = new Sky(renderer);
@@ -58,6 +81,10 @@ async function boot(): Promise<void> {
   sun.castShadow = true;
   scene.add(sun, sun.target);
   pipeline.sun = sun;
+  const torch = new THREE.SpotLight(0xfff1dc, 0, 22, 0.42, 0.55, 1.6);
+  torch.position.set(0.12, -0.18, 0);
+  torch.target.position.set(0, -0.3, -4);
+  camera.add(torch, torch.target);
 
   let skyState: SkyState = applyLook(store.value.time);
   const applyTime = (): void => {
@@ -65,50 +92,367 @@ async function boot(): Promise<void> {
     sun.color.copy(skyState.colour);
     sun.intensity = G.uSunIntensity.value;
     pipeline.sunColor.copy(skyState.colour).multiplyScalar(G.uSunIntensity.value / 7);
+    pipeline.shaftGain = store.value.time === "golden" ? 1.25 : 0.7;
     fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize);
     renderer.shadowMap.needsUpdate = true;
     sky.refreshEnvironment(scene);
+    // warm bounce off the sunlit terracotta, scaled by the light hitting the ground
+    const se = Math.max(0.1, Math.sin((skyState.sun.elevation * Math.PI) / 180));
+    const k = G.uSunIntensity.value * Math.pow(se, 0.6) * 0.42;
+    G.uGroundBounce.value.setRGB(skyState.colour.r * 0.48 * k, skyState.colour.g * 0.25 * k, skyState.colour.b * 0.14 * k);
   };
 
   const q = PRESETS[store.value.quality];
   pipeline.setQuality(q);
-  const dpr = Math.min(window.devicePixelRatio || 1, IS_TOUCH ? 2 : 2.5);
+  const dprFor = () => Math.min(window.devicePixelRatio || 1, IS_TOUCH ? 2 : 2);
   const size = () => (params.w && params.h ? ([params.w, params.h] as const) : ([window.innerWidth, window.innerHeight] as const));
-  const [cw, ch] = size();
-  pipeline.fit(cw, ch, params.w ? 1 : dpr);
+  const refit = () => {
+    const [w, h] = size();
+    pipeline.fit(w, h, params.w ? 1 : dprFor());
+    camera.aspect = w / h;
+    camera.fov = w < h ? 78 : 62;
+    camera.updateProjectionMatrix();
+  };
+  refit();
   applyTime();
 
-  setLoader(0.2, "Building the lane");
+  setLoader(0.15, "Building Calle Elena");
   await frameWait();
-  const world: World = await buildWorld(scene, (p, t) => setLoader(0.2 + 0.7 * p, t), q);
-  void world;
+  const world: World = await buildWorld(scene, (p, t) => setLoader(0.15 + 0.7 * p, t), q);
+  pipeline.setAirBoxes(world.airs);
+  renderer.shadowMap.needsUpdate = true;
 
-  const hero = findHero(params.cam) ?? HEROES[0];
-  camera.position.set(hero.x, hero.y ?? 1.6, hero.z);
-  camera.rotation.order = "YXZ";
-  camera.rotation.set((hero.pitch * Math.PI) / 180, -(hero.yaw * Math.PI) / 180, 0);
-  camera.fov = hero.fov;
-  camera.aspect = cw / ch;
-  camera.updateProjectionMatrix();
+  const player = new Player({ walkable: world.walkable, groundY: world.groundY });
+  const sound = new Soundscape(world.emitters, world.poolCentre);
+  const hero = findHero(params.cam);
+  const goHero = (h: HeroCam) => {
+    player.teleport(h.x, h.z, h.yaw, h.pitch, h.y);
+    const img = $<HTMLImageElement>("compare");
+    img.src = "photos-ref/" + h.photo + ".jpg";
+  };
+  goHero(hero ?? START);
+  player.apply(camera, 0, 0);
 
-  setLoader(0.95, "Compiling shaders");
+  setLoader(0.92, "Compiling shaders");
   await renderer.compileAsync(scene, camera);
   setLoader(1, "Ready");
   $("loader").hidden = true;
-  void LOOKS;
-  void BOUNDS;
 
+  // ---------- state, input ----------
+  type Mode = "title" | "play" | "pause";
+  let mode: Mode = params.autostart || !params.hud ? "play" : "title";
+  const fixedCam = !!hero && (!params.hud || params.autostart);
+  let frozen = fixedCam && !params.hud;
+  const keys = new Set<string>();
+  const inp: Input = { move: new THREE.Vector2(), run: false, crouch: false, lookDX: 0, lookDY: 0 };
+  let crouchToggle = false;
+  let touchRun = false;
+  const stick = { id: -1, x: 0, y: 0, cx: 0, cy: 0 };
+  const look = { id: -1, x: 0, y: 0 };
+  let dragging = false;
+  let lastX = 0;
+  let lastY = 0;
+  const sens = 0.0022;
+
+  const hud = $("hud");
+  const panel = $("panel");
+  const title = $("title");
+  const showToast = (t: string) => {
+    const el = $("toast");
+    el.textContent = t;
+    el.classList.add("show");
+    clearTimeout((showToast as unknown as { h: number }).h);
+    (showToast as unknown as { h: number }).h = window.setTimeout(() => el.classList.remove("show"), 1800);
+  };
+  const setMode = (m: Mode) => {
+    mode = m;
+    title.hidden = m !== "title";
+    hud.hidden = m === "title" || !params.hud;
+    panel.hidden = m !== "pause";
+    if (m !== "play" && document.pointerLockElement) document.exitPointerLock();
+  };
+  setMode(mode);
+
+  const lock = () => {
+    if (IS_TOUCH || !params.hud) return;
+    try {
+      const r = canvas.requestPointerLock() as unknown as Promise<void> | undefined;
+      if (r && typeof r.catch === "function") r.catch(() => undefined);
+    } catch {
+      /* drag fallback */
+    }
+  };
+  $("explore").addEventListener("click", () => {
+    sound.start();
+    sound.setEnabled(store.value.sound);
+    frozen = false;
+    setMode("play");
+    lock();
+  });
+  const openPanel = () => setMode("pause");
+  $("title-gear").addEventListener("click", openPanel);
+  $("btn-pause").addEventListener("click", openPanel);
+  $("panel-close").addEventListener("click", () => setMode(title.hidden || mode !== "title" ? "play" : "title"));
+  $("btn-resume").addEventListener("click", () => {
+    sound.start();
+    setMode("play");
+    lock();
+  });
+  $("btn-restart").addEventListener("click", () => {
+    goHero(START);
+    setMode("play");
+    lock();
+    showToast("Back at the walkway steps");
+  });
+  document.addEventListener("pointerlockchange", () => {
+    if (!document.pointerLockElement && mode === "play" && !IS_TOUCH) setMode("pause");
+  });
+  canvas.addEventListener("click", () => {
+    if (mode === "play" && !document.pointerLockElement) lock();
+  });
+  window.addEventListener("keydown", (e) => {
+    keys.add(e.code);
+    if (e.code === "Escape") {
+      if (mode === "pause") {
+        setMode("play");
+        lock();
+      } else if (mode === "play") setMode("pause");
+    }
+    if (mode !== "play") return;
+    if (e.code === "KeyF" && !e.shiftKey) {
+      store.set("flashlight", !store.value.flashlight);
+      showToast(store.value.flashlight ? "Torch on" : "Torch off");
+    }
+    if (e.code === "KeyF" && e.shiftKey) void document.documentElement.requestFullscreen?.();
+    if (e.code === "KeyG") {
+      store.set("bounce", !store.value.bounce);
+      showToast(store.value.bounce ? "Bounced light on" : "Bounced light off");
+    }
+    if (e.code === "KeyC") crouchToggle = !crouchToggle;
+    if (e.code === "KeyP") saveStill();
+  });
+  window.addEventListener("keyup", (e) => keys.delete(e.code));
+  window.addEventListener("blur", () => keys.clear());
+  document.addEventListener("mousemove", (e) => {
+    if (mode !== "play") return;
+    if (document.pointerLockElement === canvas) {
+      inp.lookDX += e.movementX * sens;
+      inp.lookDY += e.movementY * sens;
+    } else if (dragging) {
+      inp.lookDX += (e.clientX - lastX) * sens * 1.4;
+      inp.lookDY += (e.clientY - lastY) * sens * 1.4;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    }
+  });
+  canvas.addEventListener("mousedown", (e) => {
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+  window.addEventListener("mouseup", () => (dragging = false));
+  // touch: left thumbstick element, drag anywhere else to look
+  const stickEl = $("stick");
+  const knob = stickEl.querySelector("i") as HTMLElement;
+  stickEl.addEventListener("touchstart", (e) => {
+    const t = e.changedTouches[0];
+    const r = stickEl.getBoundingClientRect();
+    stick.id = t.identifier;
+    stick.cx = r.left + r.width / 2;
+    stick.cy = r.top + r.height / 2;
+    stick.x = (t.clientX - stick.cx) / (r.width / 2);
+    stick.y = (t.clientY - stick.cy) / (r.height / 2);
+    e.preventDefault();
+  }, { passive: false });
+  const moveTouch = (e: TouchEvent) => {
+    for (const t of Array.from(e.changedTouches)) {
+      if (t.identifier === stick.id) {
+        const r = stickEl.getBoundingClientRect();
+        let x = (t.clientX - stick.cx) / (r.width / 2);
+        let y = (t.clientY - stick.cy) / (r.height / 2);
+        const l = Math.hypot(x, y);
+        if (l > 1) {
+          x /= l;
+          y /= l;
+        }
+        stick.x = x;
+        stick.y = y;
+        knob.style.transform = "translate(" + x * 34 + "px," + y * 34 + "px)";
+      } else if (t.identifier === look.id) {
+        inp.lookDX += (t.clientX - look.x) * 0.0048;
+        inp.lookDY += (t.clientY - look.y) * 0.0048;
+        look.x = t.clientX;
+        look.y = t.clientY;
+      }
+    }
+    e.preventDefault();
+  };
+  const endTouch = (e: TouchEvent) => {
+    for (const t of Array.from(e.changedTouches)) {
+      if (t.identifier === stick.id) {
+        stick.id = -1;
+        stick.x = stick.y = 0;
+        knob.style.transform = "";
+      }
+      if (t.identifier === look.id) look.id = -1;
+    }
+  };
+  canvas.addEventListener("touchstart", (e) => {
+    if (mode !== "play") return;
+    const t = e.changedTouches[0];
+    if (look.id < 0) {
+      look.id = t.identifier;
+      look.x = t.clientX;
+      look.y = t.clientY;
+    }
+    e.preventDefault();
+  }, { passive: false });
+  window.addEventListener("touchmove", moveTouch, { passive: false });
+  window.addEventListener("touchend", endTouch);
+  window.addEventListener("touchcancel", endTouch);
+  $("btn-crouch").addEventListener("click", () => (crouchToggle = !crouchToggle));
+  $("btn-run").addEventListener("click", () => {
+    touchRun = !touchRun;
+    $("btn-run").classList.toggle("on", touchRun);
+  });
+  $("btn-torch").addEventListener("click", () => store.set("flashlight", !store.value.flashlight));
+
+  // ---------- panel bindings ----------
+  const sliders: [keyof Settings, (v: number) => string][] = [
+    ["exposure", (v) => (v >= 0 ? "+" : "") + v.toFixed(1) + " EV"],
+    ["bodycam", (v) => Math.round(v * 100) + "%"],
+    ["motion", (v) => Math.round(v * 100) + "%"],
+    ["sharpness", (v) => Math.round(v * 100) + "%"],
+  ];
+  for (const [k, fmt] of sliders) {
+    const s = $<HTMLInputElement>("s-" + k);
+    const o = $<HTMLOutputElement>("o-" + k);
+    s.value = String(store.value[k]);
+    o.textContent = fmt(Number(s.value));
+    s.addEventListener("input", () => {
+      store.set(k, Number(s.value) as never);
+      o.textContent = fmt(Number(s.value));
+    });
+  }
+  const seg = $("s-quality");
+  const markQ = () => seg.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.q === store.value.quality));
+  markQ();
+  seg.querySelectorAll("button").forEach((b) =>
+    b.addEventListener("click", () => {
+      const qq = b.dataset.q as Quality;
+      store.set("quality", qq);
+      pipeline.setQuality(PRESETS[qq]);
+      refit();
+      applyTime();
+      markQ();
+      showToast(PRESETS[qq].label);
+    }),
+  );
+  const timeSel = $<HTMLSelectElement>("s-time");
+  timeSel.value = store.value.time;
+  timeSel.addEventListener("change", () => {
+    store.set("time", timeSel.value as Settings["time"]);
+    applyTime();
+  });
+  const toggles: [string, keyof Settings][] = [["t-bounce", "bounce"], ["t-shafts", "shafts"], ["t-reflections", "reflections"], ["t-flashlight", "flashlight"], ["t-sound", "sound"], ["t-grain", "grain"]];
+  for (const [id, k] of toggles) {
+    const el = $<HTMLInputElement>(id);
+    el.checked = !!store.value[k];
+    el.addEventListener("change", () => store.set(k, el.checked as never));
+  }
+  store.on((s, k) => {
+    for (const [id, kk] of toggles) if (kk === k) $<HTMLInputElement>(id).checked = !!s[kk];
+    if (k === "sound") sound.setEnabled(s.sound);
+  });
+  const pv = $("photo-views");
+  for (const h of HEROES) {
+    const b = document.createElement("button");
+    b.innerHTML = "<b>" + h.id + "</b>" + h.label;
+    b.title = h.note + " (" + h.photo + ")";
+    b.addEventListener("click", () => {
+      goHero(h);
+      setMode("play");
+      lock();
+    });
+    pv.appendChild(b);
+  }
+  const cmp = $<HTMLInputElement>("t-compare");
+  cmp.addEventListener("change", () => ($("compare").hidden = !cmp.checked));
+
+  const saveStill = () => {
+    pipeline.render(scene, camera, { time: performance.now() / 1000, dt: 1 / 60 });
+    const url = canvas.toDataURL("image/jpeg", 0.92);
+    const a = document.createElement("a");
+    const d = new Date();
+    const pad = (n: number) => String(n).padStart(2, "0");
+    a.download = "villacana-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + "-" + pad(d.getMinutes()) + "-" + pad(d.getSeconds()) + ".jpg";
+    a.href = url;
+    a.click();
+    showToast("Still saved");
+  };
+  $("btn-save").addEventListener("click", saveStill);
+  window.addEventListener("resize", refit);
+
+  // ---------- loop ----------
   let last = performance.now();
+  let frames = 0;
+  let fps = 0;
+  let fpsT = 0;
+  let fpsN = 0;
+  let lastPlace = "";
+  let placeT = 0;
+  const api = { camera, pipeline, scene, store, world, player, frames: 0, fps: 0, openPanel, goHero };
+  (window as unknown as { __pilot: unknown }).__pilot = api;
   const loop = (now: number): void => {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    G.uTime.value = now / 1000;
+    const t = now / 1000;
+    G.uTime.value = t;
+    const s = store.value;
+    G.uBounce.value += ((s.bounce ? 1 : 0) - G.uBounce.value) * Math.min(1, dt * 6);
+    torch.intensity = s.flashlight ? 14 : 0;
+    if (mode === "play" && !frozen) {
+      const k = (c: string) => (keys.has(c) ? 1 : 0);
+      inp.move.set(k("KeyD") - k("KeyA") + stick.x, k("KeyW") + k("ArrowUp") - k("KeyS") - k("ArrowDown") - stick.y);
+      inp.lookDX += (k("ArrowRight") - k("ArrowLeft")) * dt * 1.8;
+      inp.run = keys.has("ShiftLeft") || keys.has("ShiftRight") || touchRun || Math.hypot(stick.x, stick.y) > 0.95;
+      inp.crouch = crouchToggle;
+      player.update(dt, inp, s.motion);
+    } else if (mode === "title") {
+      inp.lookDX = Math.sin(t * 0.15) * 0.0006;
+      inp.lookDY = 0;
+      inp.move.set(0, 0);
+      player.update(dt, inp, s.motion);
+    }
+    inp.lookDX = 0;
+    inp.lookDY = 0;
+    player.apply(camera, frozen ? 0 : s.motion, t);
     sky.follow(camera);
-    pipeline.render(scene, camera, { time: now / 1000, dt });
+    sound.update(camera.position.x, camera.position.y, camera.position.z, player.yaw, world.coverAt(player.x, player.z), t);
+    if (mode === "play" && params.hud) {
+      const pn = placeName(player.x, player.z);
+      if (pn !== lastPlace) {
+        lastPlace = pn;
+        placeT = t;
+        $("place").textContent = pn;
+      }
+      $("place").style.opacity = t - placeT < 3.5 ? "1" : "0";
+    }
+    pipeline.render(scene, camera, { time: t, dt });
+    frames++;
+    fpsN++;
+    fpsT += dt;
+    if (fpsT > 1) {
+      fps = fpsN / fpsT;
+      fpsN = 0;
+      fpsT = 0;
+    }
+    api.frames = frames;
+    api.fps = Math.round(fps);
     requestAnimationFrame(loop);
   };
+  player.onStep = (spd) => sound.step(world.surfaceAt(player.x, player.z), spd, inp.crouch);
   requestAnimationFrame(loop);
-  (window as unknown as { __pilot: unknown }).__pilot = { camera, pipeline, scene, store };
 }
 
 boot().catch((e) => fatal(String(e && (e as Error).message ? (e as Error).message : e)));

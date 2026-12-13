@@ -28,14 +28,14 @@ export interface HeroCam {
  * (plus or minus 2 to 6 m); only H6 is a solved pose (data/photo_poses.json, IMG_2204, 0.79 m held-out).
  */
 export const HEROES: HeroCam[] = [
-  { id: "H1", label: "Into the sun", photo: "IMG_2520", x: -154.9, z: 37.4, yaw: 241, pitch: 2, fov: 50, note: "Walkway looking west, hand-set pin" },
-  { id: "H2", label: "Portal steps", photo: "IMG_2459", x: -154.2, z: 38.7, yaw: 240, pitch: -14, fov: 52, note: "Steps beside the red ramp, hand-set pin" },
-  { id: "H3", label: "Junction", photo: "IMG_2540", x: -151.0, z: 55.7, yaw: 245, pitch: 0, fov: 52, note: "Elena/Cervantes junction, unsolved pin" },
-  { id: "H4", label: "Calle Miguel", photo: "IMG_2541", x: -170.6, z: 65.2, yaw: 160, pitch: 4, fov: 52, note: "Covered passage, unsolved pin" },
-  { id: "H5", label: "Inner lane", photo: "IMG_2544", x: -168.3, z: 73.0, yaw: 146, pitch: 3, fov: 52, note: "Inner walk-through, unsolved pin" },
-  { id: "H6", label: "North pool", photo: "IMG_2204", x: -170.29, z: 36.59, yaw: 333.3, pitch: -16.1, fov: 51.6, y: 8.55, note: "Solved pose (0.79 m held-out)" },
-  { id: "H7", label: "Grille", photo: "IMG_2461", x: -150.0, z: 44.5, yaw: 210, pitch: 0, fov: 54, note: "Iron grille at hand distance" },
-  { id: "H8", label: "Fan palm planter", photo: "IMG_2967", x: -142.3, z: 51.6, yaw: 264, pitch: 2, fov: 52, note: "Palms in the white planter, unsolved pin" },
+  { id: "H1", label: "Into the sun", photo: "IMG_2520", x: -155.81, z: 39.66, yaw: 241, pitch: 1, fov: 62, note: "Covered walkway from the top of the portal steps, looking west to the arch" },
+  { id: "H2", label: "Portal steps", photo: "IMG_2459", x: -153.56, z: 38.15, yaw: 240, pitch: -13, fov: 62, note: "White-nosed steps and the red ramp at the walkway portal" },
+  { id: "H3", label: "Junction", photo: "IMG_2540", x: -146.3, z: 53.25, yaw: 239, pitch: 0, fov: 62, note: "Elena/Cervantes junction, looking west along Cervantes" },
+  { id: "H4", label: "Calle Miguel", photo: "IMG_2541", x: -170.51, z: 69.21, yaw: 162, pitch: 3, fov: 62, note: "Inside the Calle Miguel covered passage" },
+  { id: "H5", label: "Calle Miguel arch", photo: "IMG_2544", x: -168.75, z: 74.6, yaw: 342, pitch: 2, fov: 62, note: "Looking back north through the Calle Miguel arch" },
+  { id: "H6", label: "Elena north", photo: "IMG_2974", x: -152.5, z: 40.9, yaw: 330, pitch: 0, fov: 62, note: "Calle Elena from the walkway mouth toward the north pool" },
+  { id: "H7", label: "Grille", photo: "IMG_2461", x: -150.3, z: 44.0, yaw: 238, pitch: -2, fov: 62, note: "Green twisted-iron grille and shutters at hand distance" },
+  { id: "H8", label: "North pool", photo: "IMG_2204", x: -169.7, z: 27.9, yaw: 308, pitch: -10, fov: 62, note: "North pool deck, clover pool and glass fence" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {

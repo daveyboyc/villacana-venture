@@ -1,0 +1,451 @@
+import * as THREE from "three";
+import { mulberry32, range, type Rng } from "../util/rng";
+import type { Mats } from "./materials";
+import type { Architecture } from "./architecture";
+
+/** Accumulates instance transforms and colours for one geometry, then emits an InstancedMesh. */
+class Scatter {
+  mats: THREE.Matrix4[] = [];
+  cols: THREE.Color[] = [];
+  constructor(public geo: THREE.BufferGeometry, public mat: THREE.Material, public cast = true) {}
+  add(m: THREE.Matrix4, c: THREE.Color): void {
+    this.mats.push(m.clone());
+    this.cols.push(c.clone());
+  }
+  build(name: string): THREE.InstancedMesh | null {
+    if (!this.mats.length) return null;
+    const im = new THREE.InstancedMesh(this.geo, this.mat, this.mats.length);
+    for (let i = 0; i < this.mats.length; i++) {
+      im.setMatrixAt(i, this.mats[i]);
+      im.setColorAt(i, this.cols[i]);
+    }
+    im.instanceMatrix.needsUpdate = true;
+    if (im.instanceColor) im.instanceColor.needsUpdate = true;
+    im.castShadow = this.cast;
+    im.receiveShadow = true;
+    im.name = name;
+    im.computeBoundingSphere();
+    return im;
+  }
+}
+
+/** Flat leaf blade, base at the origin, tip at +y = 1, in the xy plane. */
+function leafGeo(w = 0.42): THREE.BufferGeometry {
+  const pts: [number, number][] = [[0, 0], [w * 0.45, 0.25], [w * 0.5, 0.5], [w * 0.32, 0.78], [0, 1], [-w * 0.32, 0.78], [-w * 0.5, 0.5], [-w * 0.45, 0.25]];
+  const pos: number[] = [];
+  const uv: number[] = [];
+  const nor: number[] = [];
+  for (const [x, y] of pts) {
+    // slight fold along the midrib
+    pos.push(x, y, -Math.abs(x) * 0.35);
+    uv.push(x / w + 0.5, y);
+    nor.push(0, 0, 1);
+  }
+  const idx: number[] = [];
+  for (let i = 1; i < pts.length - 1; i++) idx.push(0, i, i + 1);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Three papery bracts around a centre (bougainvillea) or a five-petal flower. */
+function bractGeo(petals = 3): THREE.BufferGeometry {
+  const pos: number[] = [];
+  const uv: number[] = [];
+  const idx: number[] = [];
+  for (let k = 0; k < petals; k++) {
+    const a = (k / petals) * Math.PI * 2;
+    const base = pos.length / 3;
+    const ring: [number, number, number][] = [[0, 0, 0]];
+    for (let j = 0; j <= 6; j++) {
+      const t = (j / 6 - 0.5) * 1.6;
+      const r = 1.0 - Math.abs(t) * 0.3;
+      const ang = a + t * 0.55;
+      ring.push([Math.cos(ang) * r, Math.sin(ang) * r, 0.25 + Math.abs(t) * 0.1]);
+    }
+    for (const p of ring) {
+      pos.push(p[0], p[2], p[1]);
+      uv.push(0.5 + p[0] * 0.5, 0.5 + p[1] * 0.5);
+    }
+    for (let j = 1; j < ring.length - 1; j++) idx.push(base, base + j, base + j + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Fan-palm frond: a petiole and a semicircular fan of strap leaflets. Origin at the petiole base, fan toward +y. */
+function fanFrondGeo(leaflets = 22, radius = 0.75): THREE.BufferGeometry {
+  const pos: number[] = [];
+  const uv: number[] = [];
+  const idx: number[] = [];
+  const pet = 0.55;
+  // petiole as a thin flat strip
+  const pb = pos.length / 3;
+  pos.push(-0.012, 0, 0, 0.012, 0, 0, 0.008, pet, 0, -0.008, pet, 0);
+  uv.push(0.45, 0, 0.55, 0, 0.55, 0.3, 0.45, 0.3);
+  idx.push(pb, pb + 1, pb + 2, pb, pb + 2, pb + 3);
+  for (let k = 0; k < leaflets; k++) {
+    const a = (k / (leaflets - 1) - 0.5) * Math.PI * 1.25;
+    const dx = Math.sin(a);
+    const dy = Math.cos(a);
+    const w = 0.028;
+    const b = pos.length / 3;
+    const droop = (t: number) => -t * t * 0.18 * (0.6 + Math.abs(a));
+    const segs = 4;
+    for (let j = 0; j <= segs; j++) {
+      const t = j / segs;
+      const r = t * radius;
+      const ww = w * (1 - t * 0.6);
+      const cx = dx * r;
+      const cy = pet + dy * r;
+      const cz = droop(t) + Math.abs(dx) * 0.05 * t;
+      pos.push(cx - dy * ww, cy + dx * ww, cz, cx + dy * ww, cy - dx * ww, cz - 0.01);
+      uv.push(0, t, 1, t);
+    }
+    for (let j = 0; j < segs; j++) {
+      const i0 = b + j * 2;
+      idx.push(i0, i0 + 1, i0 + 3, i0, i0 + 3, i0 + 2);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Feather frond (Washingtonia / phoenix silhouette): arched rachis with pinnae. Origin at the base, along +y then drooping. */
+function featherFrondGeo(len = 2.4, pinnae = 26): THREE.BufferGeometry {
+  const pos: number[] = [];
+  const uv: number[] = [];
+  const idx: number[] = [];
+  const rach = (t: number): [number, number, number] => [0, Math.sin(t * 1.7) * len * 0.55, -t * len * 0.15 - t * t * len * 0.55];
+  for (let k = 0; k < pinnae; k++) {
+    const t = 0.15 + (k / pinnae) * 0.85;
+    const [x, y, z] = rach(t);
+    for (const side of [-1, 1]) {
+      const L = 0.5 * Math.sin(t * Math.PI) + 0.12;
+      const b = pos.length / 3;
+      const ex = x + side * L;
+      const ey = y - L * 0.35;
+      const ez = z + L * 0.1;
+      pos.push(x, y, z, x, y + 0.04, z, ex, ey, ez);
+      uv.push(0.5, 0, 0.5, 0.1, side > 0 ? 1 : 0, 1);
+      idx.push(b, b + 1, b + 2);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+const _m = new THREE.Matrix4();
+const _q = new THREE.Quaternion();
+const _e = new THREE.Euler();
+const _p = new THREE.Vector3();
+const _s = new THREE.Vector3();
+
+function place(sc: Scatter, x: number, y: number, z: number, rx: number, ry: number, rz: number, s: number, c: THREE.Color): void {
+  _e.set(rx, ry, rz, "YXZ");
+  _q.setFromEuler(_e);
+  _p.set(x, y, z);
+  _s.set(s, s, s);
+  _m.compose(_p, _q, _s);
+  sc.add(_m, c);
+}
+
+function green(r: Rng, kind = 0): THREE.Color {
+  if (kind === 1) return new THREE.Color(range(r, 0.02, 0.04), range(r, 0.07, 0.11), range(r, 0.02, 0.035)); // hedge, dark
+  if (kind === 2) return new THREE.Color(range(r, 0.08, 0.14), range(r, 0.16, 0.24), range(r, 0.04, 0.07)); // palm, olive
+  return new THREE.Color(range(r, 0.035, 0.08), range(r, 0.1, 0.19), range(r, 0.025, 0.05));
+}
+
+function magenta(r: Rng): THREE.Color {
+  return new THREE.Color(range(r, 0.55, 0.78), range(r, 0.015, 0.05), range(r, 0.2, 0.36));
+}
+
+export interface Obstacle {
+  x: number;
+  z: number;
+  r: number;
+}
+
+export interface Foliage {
+  group: THREE.Group;
+  obstacles: Obstacle[];
+  emitters: { x: number; z: number; kind: "cicada" }[];
+}
+
+export interface PlantBall { x: number; y: number; z: number; r: number; n: number; flower?: "red" | "none" }
+
+export function buildFoliage(M: Mats, archi: Architecture, density: number, isWalkable: (x: number, z: number, m: number) => boolean, balls: PlantBall[] = []): Foliage {
+  const group = new THREE.Group();
+  group.name = "foliage";
+  const rng = mulberry32(20261212);
+  const leafS = new Scatter(leafGeo(), M.leaves);
+  const hedgeS = new Scatter(leafGeo(0.55), M.leaves);
+  const bigLeafS = new Scatter(leafGeo(0.7), M.leaves);
+  const bractS = new Scatter(bractGeo(3), M.bracts);
+  const flowerS = new Scatter(bractGeo(5), M.bracts, false);
+  const fanS = new Scatter(fanFrondGeo(), M.fronds);
+  const featherS = new Scatter(featherFrondGeo(), M.fronds);
+  const trunks: THREE.BufferGeometry[] = [];
+  const palmTrunks: THREE.BufferGeometry[] = [];
+  const hedgeCores: THREE.BufferGeometry[] = [];
+  const obstacles: Obstacle[] = [];
+  const emitters: Foliage["emitters"] = [];
+  const D = Math.max(0.3, density);
+
+  const trunk = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, r0: number, r1: number, list = trunks) => {
+    const len = Math.hypot(x1 - x0, y1 - y0, z1 - z0);
+    const g = new THREE.CylinderGeometry(r1, r0, len, 7, 1, true);
+    g.translate(0, len / 2, 0);
+    const dir = new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0).normalize();
+    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir));
+    g.translate(x0, y0, z0);
+    list.push(g);
+  };
+
+  /** A leafy ball (shrub or canopy lobe): leaves on a jittered sphere shell pointing outward. */
+  const leafBall = (cx: number, cy: number, cz: number, rad: number, n: number, kind: number, sc = leafS, size = 0.09, flowers?: { col: () => THREE.Color; frac: number; sc: Scatter; size: number }) => {
+    const count = Math.round(n * D);
+    for (let i = 0; i < count; i++) {
+      const u = rng() * 2 - 1;
+      const th = rng() * Math.PI * 2;
+      const rr = rad * (0.75 + 0.25 * Math.cbrt(rng()));
+      const sx = Math.sqrt(1 - u * u) * Math.cos(th);
+      const sz = Math.sqrt(1 - u * u) * Math.sin(th);
+      const x = cx + sx * rr;
+      const y = cy + u * rr * 0.85;
+      const z = cz + sz * rr;
+      if (y < 0.02) continue;
+      if (flowers && rng() < flowers.frac) {
+        place(flowers.sc, x, y, z, rng() * 6, rng() * 6, rng() * 6, flowers.size * range(rng, 0.7, 1.3), flowers.col());
+      } else {
+        const yaw = Math.atan2(sx, sz);
+        place(sc, x, y, z, -Math.acos(Math.max(-1, Math.min(1, u))) + range(rng, -0.5, 0.5), yaw + range(rng, -0.6, 0.6), range(rng, -0.6, 0.6), size * range(rng, 0.75, 1.25), green(rng, kind));
+      }
+    }
+  };
+
+  for (const b of balls) {
+    leafBall(b.x, b.y, b.z, b.r, b.n, 0, leafS, 0.075, b.flower === "red" ? { col: () => new THREE.Color(0.72, range(rng, 0.01, 0.05), 0.03), frac: 0.18, sc: flowerS, size: 0.03 } : undefined);
+  }
+
+  // 1. Beds: clipped hedges, flowering shrubs, monstera / clivia clumps, fan palms (IMG_2686, 2540, 2973, 2967).
+  const beds = archi.beds;
+  let run = 0;
+  for (let i = 0; i < beds.length; i++) {
+    const b = beds[i];
+    if (b.width < 0.3) continue;
+    const prev = beds[i - 1];
+    const contiguous = prev && prev.lane === b.lane && Math.hypot(prev.x - b.x, prev.z - b.z) < 0.9;
+    run = contiguous ? run + 1 : 0;
+    const zone = Math.floor(b.s / 6.5) + (b.nx > 0 ? 100 : 0);
+    const zr = mulberry32(zone * 7919 + b.lane.length * 31)();
+    const w = b.width;
+    if (zr < 0.42) {
+      // clipped hedge block
+      const h = 0.75 + 0.35 * mulberry32(zone * 13)();
+      const g = new THREE.BoxGeometry(0.62, h, Math.min(w, 0.95) * 0.9);
+      g.lookAt(new THREE.Vector3(b.nx, 0, b.nz));
+      g.translate(b.x, h / 2, b.z);
+      hedgeCores.push(g);
+      const n = 70;
+      for (let k = 0; k < n * D; k++) {
+        const face = rng();
+        let x = b.x + range(rng, -0.33, 0.33) * -b.nz + range(rng, -0.45, 0.45) * Math.min(w, 0.95) * b.nx;
+        let z = b.z + range(rng, -0.33, 0.33) * b.nx + range(rng, -0.45, 0.45) * Math.min(w, 0.95) * b.nz;
+        let y = range(rng, 0.05, h);
+        if (face < 0.35) y = h + range(rng, -0.02, 0.04);
+        else {
+          x -= b.nx * Math.min(w, 0.95) * 0.45 * (face < 0.7 ? 1 : 0);
+          z -= b.nz * Math.min(w, 0.95) * 0.45 * (face < 0.7 ? 1 : 0);
+        }
+        place(hedgeS, x, y, z, range(rng, -1.5, 1.5), rng() * 6.3, range(rng, -1, 1), 0.06 * range(rng, 0.8, 1.2), green(rng, 1));
+      }
+    } else if (zr < 0.62) {
+      // flowering shrub (plumbago / pittosporum)
+      if (i % 2 === 0) {
+        const r = Math.min(0.55, w * 0.55);
+        const blue = zr < 0.52;
+        leafBall(b.x, r * 0.95, b.z, r, 160, 0, leafS, 0.07, blue ? { col: () => new THREE.Color(range(rng, 0.3, 0.4), range(rng, 0.45, 0.55), range(rng, 0.75, 0.9)), frac: 0.22, sc: flowerS, size: 0.018 } : { col: () => new THREE.Color(0.75, range(rng, 0.02, 0.06), 0.04), frac: 0.08, sc: flowerS, size: 0.025 });
+      }
+    } else if (zr < 0.8) {
+      // monstera / clivia clump: broad leaves on stalks
+      if (i % 2 === 0) {
+        const n = Math.round(9 * D);
+        for (let k = 0; k < n; k++) {
+          const yaw = rng() * Math.PI * 2;
+          const tilt = range(rng, 0.3, 1.1);
+          place(bigLeafS, b.x + range(rng, -0.2, 0.2), range(rng, 0.05, 0.35), b.z + range(rng, -0.2, 0.2), -tilt, yaw, 0, range(rng, 0.35, 0.6), green(rng, 0));
+        }
+      }
+    } else if (zr < 0.88 && i % 6 === 0 && w > 0.6) {
+      // fan palm (Chamaerops)
+      const h = range(rng, 0.5, 1.2);
+      trunk(b.x, 0, b.z, b.x, h, b.z, 0.09, 0.07, palmTrunks);
+      const nf = 16;
+      for (let k = 0; k < nf; k++) {
+        const yaw = (k / nf) * Math.PI * 2 + rng() * 0.3;
+        const tilt = range(rng, 0.15, 1.2);
+        place(fanS, b.x, h, b.z, -tilt, yaw, range(rng, -0.2, 0.2), range(rng, 0.8, 1.1), green(rng, 2));
+      }
+      obstacles.push({ x: b.x, z: b.z, r: 0.2 });
+    } else {
+      // low ground cover
+      leafBall(b.x, 0.12, b.z, 0.22, 26, 0, leafS, 0.06);
+    }
+  }
+
+  // 2. Bougainvillea over walls: woody trunks plus cascading bract and leaf masses on the wall face and coping.
+  for (const c of archi.climbers) {
+    const dx = c.q[0] - c.p[0];
+    const dz = c.q[1] - c.p[1];
+    const len = Math.hypot(dx, dz);
+    if (len < 1) continue;
+    const ux = dx / len;
+    const uz = dz / len;
+    const masses = Math.max(1, Math.floor(len / 3.2));
+    for (let k = 0; k < masses; k++) {
+      if (rng() > 0.8) continue;
+      const s0 = (k + 0.5) * (len / masses) + range(rng, -0.6, 0.6);
+      const span = range(rng, 1.4, 2.6);
+      const bx = c.p[0] + ux * s0 + c.n[0] * 0.12;
+      const bz = c.p[1] + uz * s0 + c.n[1] * 0.12;
+      if (isWalkable(bx, bz, 0.05)) continue;
+      trunk(bx, 0, bz, bx + c.n[0] * 0.05, c.top * 0.8, bz + c.n[1] * 0.05, 0.05, 0.03);
+      const n = Math.round(span * 420 * D);
+      for (let j = 0; j < n; j++) {
+        const t = range(rng, -0.5, 0.5) * span;
+        const hang = Math.pow(rng(), 0.6);
+        const y = c.top + 0.25 - hang * (c.top * 0.9) * (0.6 + 0.4 * Math.cos(t * 1.6));
+        if (y < 0.15) continue;
+        const out = 0.05 + range(rng, 0, 0.35) * (1 - hang * 0.5) + (y > c.top - 0.2 ? range(rng, -0.3, 0.1) : 0);
+        const x = c.p[0] + ux * (s0 + t) + c.n[0] * out;
+        const z = c.p[1] + uz * (s0 + t) + c.n[1] * out;
+        if (isWalkable(x, z, -0.05) && y < 2.0) continue;
+        if (rng() < 0.62) place(bractS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.03, 0.045), magenta(rng));
+        else place(leafS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.06, 0.09), green(rng, 0));
+      }
+      emitters.push({ x: bx, z: bz, kind: "cicada" });
+    }
+  }
+
+  // 3. Trees and palms at the registry prop positions (public/map/skeleton.json props) and backdrop skyline.
+  const tree = (x: number, z: number, h: number, crown: number, pollard: boolean) => {
+    if (isWalkable(x, z, 0.3)) return;
+    trunk(x, 0, z, x + range(rng, -0.2, 0.2), h * 0.55, z + range(rng, -0.2, 0.2), 0.16, 0.1);
+    const lobes = pollard ? 5 : 4;
+    for (let k = 0; k < lobes; k++) {
+      const a = (k / lobes) * Math.PI * 2 + rng();
+      const r = crown * 0.5;
+      const lx = x + Math.cos(a) * r;
+      const lz = z + Math.sin(a) * r;
+      const ly = h * 0.72 + range(rng, -0.3, 0.4);
+      trunk(x, h * 0.5, z, lx, ly, lz, 0.08, 0.04);
+      leafBall(lx, ly + 0.2, lz, crown * 0.45, 260, 0, leafS, 0.11);
+    }
+    leafBall(x, h * 0.85, z, crown * 0.5, 240, 0, leafS, 0.11);
+    obstacles.push({ x, z, r: 0.3 });
+    emitters.push({ x, z, kind: "cicada" });
+  };
+  const tallPalm = (x: number, z: number, h: number) => {
+    trunk(x, 0, z, x + range(rng, -0.4, 0.4), h, z + range(rng, -0.4, 0.4), 0.26, 0.2, palmTrunks);
+    const nf = 18;
+    for (let k = 0; k < nf; k++) {
+      place(featherS, x, h, z, range(rng, -0.2, 0.5), (k / nf) * Math.PI * 2 + rng() * 0.3, 0, range(rng, 0.9, 1.2), green(rng, 2));
+    }
+    obstacles.push({ x, z, r: 0.35 });
+  };
+  const cypress = (x: number, z: number, h: number) => {
+    trunk(x, 0, z, x, h * 0.3, z, 0.12, 0.1);
+    const n = Math.round(900 * D);
+    for (let k = 0; k < n; k++) {
+      const t = rng();
+      const y = 0.6 + t * (h - 0.6);
+      const r = 0.55 * Math.sin(Math.min(1, (1 - t) * 1.25) * Math.PI * 0.5) * (0.8 + 0.4 * rng()) + 0.05;
+      const a = rng() * Math.PI * 2;
+      place(hedgeS, x + Math.cos(a) * r, y, z + Math.sin(a) * r, range(rng, -1, 0.2), a + Math.PI / 2, range(rng, -0.5, 0.5), 0.12, green(rng, 1));
+    }
+  };
+  tree(-149.3, 37.0, 4.6, 2.6, true);
+  tree(-147.2, 42.8, 4.2, 2.4, true);
+  tree(-168.46, 11.2, 6.0, 3.4, false);
+  tree(-163.0, 15.9, 5.2, 3.0, false);
+  tree(-175.35, 7.0, 4.4, 3.0, true);
+  tree(-157.2, 61.8, 4.0, 2.2, true);
+  tree(-139.0, 47.0, 5.0, 3.0, false);
+  tree(-166.5, 79.7, 4.2, 2.4, true);
+  for (const [x, z, h] of [[-188.4, 75.6, 9], [-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-160.0, 9.0, 13], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12], [-190.0, 12.0, 10]] as const) tallPalm(x, z, h);
+  for (const [x, z, h] of [[-187.5, 22.0, 9], [-187.0, 18.0, 8.5], [-133.5, 56.0, 8], [-178.0, 86.0, 9.5], [-160.5, 70.5, 8]] as const) cypress(x, z, h);
+  // bird of paradise and yucca by the pool
+  for (const [x, z] of [[-178.87, 27.6], [-178.15, 27.9], [-172.2, 28.4], [-184.2, 12.0]] as const) {
+    for (let k = 0; k < 10 * D; k++) place(bigLeafS, x + range(rng, -0.2, 0.2), 0.1, z + range(rng, -0.2, 0.2), range(rng, -0.6, -0.2), rng() * 6.3, 0, range(rng, 0.7, 1.1), green(rng, 2));
+    for (let k = 0; k < 4; k++) place(flowerS, x + range(rng, -0.25, 0.25), range(rng, 0.9, 1.2), z + range(rng, -0.25, 0.25), 0, rng() * 6, 1.4, 0.06, new THREE.Color(0.8, 0.28, 0.03));
+  }
+
+  // 4. Meshes.
+  const out = [
+    leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
+    fanS.build("fan-palms"), featherS.build("feather-palms"),
+  ];
+  for (const m of out) if (m) group.add(m);
+  const mergeAdd = (list: THREE.BufferGeometry[], mat: THREE.Material, name: string) => {
+    if (!list.length) return;
+    const merged = mergeGeoms(list);
+    const mesh = new THREE.Mesh(merged, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.name = name;
+    group.add(mesh);
+  };
+  mergeAdd(trunks, M.bark, "trunks");
+  mergeAdd(palmTrunks, M.palmBark, "palm-trunks");
+  mergeAdd(hedgeCores, M.soil, "hedge-cores");
+  return { group, obstacles, emitters };
+}
+
+/** Merge non-indexed or indexed geometries with position / normal / uv into one indexed geometry. */
+export function mergeGeoms(list: THREE.BufferGeometry[]): THREE.BufferGeometry {
+  const pos: number[] = [];
+  const nor: number[] = [];
+  const uv: number[] = [];
+  const idx: number[] = [];
+  for (const g0 of list) {
+    const g = g0.index ? g0 : g0;
+    const base = pos.length / 3;
+    const p = g.getAttribute("position");
+    const n = g.getAttribute("normal");
+    const u = g.getAttribute("uv");
+    for (let i = 0; i < p.count; i++) {
+      pos.push(p.getX(i), p.getY(i), p.getZ(i));
+      if (n) nor.push(n.getX(i), n.getY(i), n.getZ(i));
+      else nor.push(0, 1, 0);
+      if (u) uv.push(u.getX(i), u.getY(i));
+      else uv.push(0, 0);
+    }
+    if (g.index) for (let i = 0; i < g.index.count; i++) idx.push(g.index.getX(i) + base);
+    else for (let i = 0; i < p.count; i++) idx.push(base + i);
+    g0.dispose();
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  out.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  out.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  out.setIndex(pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(idx, 1) : new THREE.Uint16BufferAttribute(idx, 1));
+  out.computeBoundingSphere();
+  return out;
+}
