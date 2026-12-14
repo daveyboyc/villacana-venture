@@ -4,7 +4,13 @@ import type { MeshBuilder } from "../../util/mesh";
 import type { Mats } from "../../scene/materials";
 import type { Box } from "./index";
 import { at, rod, xyz } from "./forms";
-import { level } from "./plan";
+import { lane, level } from "./plan";
+import { wallPanel } from "../../util/solid";
+import type { P2 } from "../../util/geom";
+
+const hoodPitch = 0.026;
+const hoodCount = 46;
+export const hoodHalfWidth = hoodCount * hoodPitch / 2;
 
 export type Batch = (k: keyof Mats) => MeshBuilder;
 
@@ -152,13 +158,17 @@ export function fittings(
         const x = s + k * (w / 2 + 0.055);
         box("painted", x - 0.055, x + 0.055, o - 0.047, o + 0.02, y - 0.14, h + 0.043);
       }
-      for (let j = 0; j < 46; j++) {
-        const x = (j - 23) * 0.026;
+      const hood: P2[] = [[s - hoodHalfWidth, h]];
+      for (let j = 0; j < hoodCount; j++) {
+        const x = j * hoodPitch - hoodHalfWidth;
+        const next = s + ((j + 1) * hoodPitch - hoodHalfWidth);
         const top = 2.59 + 0.122 * Math.cos(5.1 * x);
-        box("stucco", s + x, s + x + 0.026, 0.985, 1.26, 2.46, top);
-        box("painted", s + x, s + x + 0.026, 0.804, 1.32, top - 0.006, top + 0.065);
-        box("coping", s + x, s + x + 0.026, 0.846, 0.99, top - 0.043, top - 0.005);
+        hood.push([s + x, top], [next, top]);
+        box("painted", s + x, next, 0.804, 1.32, top - 0.006, top + 0.065);
+        box("coping", s + x, next, 0.846, 0.99, top - 0.043, top - 0.005);
       }
+      hood.push([s + hoodHalfWidth, h]);
+      wallPanel(b("stucco"), lane, 0.985, 1.26, hood);
       return;
     }
     // IMG_3093: the bars extend below the smaller recessed window.

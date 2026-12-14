@@ -1,7 +1,7 @@
 import { eva } from "../../render/materials/paving";
 import { toLocal, toWorld } from "../../util/geom";
 import { EVA } from "../../scene/site";
-import { slab, moulding } from "./solid";
+import { slab, moulding } from "../../util/solid";
 import { garden } from "./garden";
 import { fittings } from "./details";
 import { paving, lime, mulch } from "./surfaces";

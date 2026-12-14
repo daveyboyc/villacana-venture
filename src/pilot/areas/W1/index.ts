@@ -1,5 +1,6 @@
+import { slab, wallPanel, wallRun } from "../../util/solid";
 import { garden } from "./garden";
-import { fittings } from "./detail";
+import { fittings, hoodHalfWidth } from "./detail";
 import * as THREE from "three";
 import { MeshBuilder } from "../../util/mesh";
 import type { Mats } from "../../scene/materials";
@@ -27,6 +28,10 @@ export function buildW1(M: Mats, ground: THREE.Material) {
     return [x, h, z];
   };
   const box: Box = (key, a, b, l, r, y, h) => {
+    if (key === "coping") {
+      slab(batch(key), [v(a, l, h), v(a, r, h), v(b, r, h), v(b, l, h)], h - y);
+      return;
+    }
     const [x, z] = point((a + b) / 2, (l + r) / 2);
     // obox leaves the soffit open. Close projecting pieces locally.
     if (y > 0) batch(key).quad(v(a, l, y), v(b, l, y), v(b, r, y), v(a, r, y));
@@ -102,27 +107,21 @@ export function buildW1(M: Mats, ground: THREE.Material) {
   // Existing B0 wall starts at station 13.50. No conjectural gates.
   box("stucco", 11.5, 13.5, -2.11, -1.89, 0, 2.3);
   box("stucco", 11.5, 11.7, -3.12, -2.11, 0, 2.3);
-  box("soil", 11.5, 24.95, -1.9, -0.94, 0, 0.69);
-  box("painted", 11.5, 24.95, -0.99, -0.91, 0, 0.707);
-  // Return to the existing narrower bed without a broken white edge.
-  const kerb = batch("painted");
-  const toe = v(24.95, -0.91, 0.707),
-    heel = v(24.95, -0.99, 0.707);
-  const end = v(25.78, -0.758, 0.8),
-    back = v(25.78, -0.878, 0.8);
-  kerb.quad(heel, toe, end, back);
-  kerb.quad(toe, v(24.95, -0.91, 0), v(25.78, -0.758, 0), end);
-  kerb.quad(heel, back, v(25.78, -0.878, 0), v(24.95, -0.99, 0));
-  // The B0 kerb continues past the taper, but its shrubs sit over bare
-  // paving. Carry the soil into the continuous B0 hedge (RAMP station 19), inside the rim.
-  const soil = batch("soil");
-  const wall = v(24.95, -1.9, 0.69), lip = v(24.95, -0.94, 0.69);
-  const wallEnd = v(25.78, -1.9, 0.69), lipEnd = v(25.78, -0.82, 0.69);
-  soil.quad(wall, lip, lipEnd, wallEnd);
-  soil.quad(wall, wallEnd, v(25.78, -1.9, 0), v(24.95, -1.9, 0));
-  soil.quad(lip, v(24.95, -0.94, 0), v(25.78, -0.82, 0), lipEnd);
-  box("soil", 25.78, 29.65, -1.9, -0.82, 0, 0.69);
-  kerb.quad(v(25.78, -0.758, 0), v(25.78, -0.878, 0), back, end);
+  // #383: one closed shell per material, with no internal faces at
+  // station 24.95. The level soil continues beneath the rising rim to B0.
+  const section = (s: number, left: number, right: number, top: number) =>
+    ({ left: point(s, left), right: point(s, right), base: 0, top });
+  wallRun(batch("painted"), [
+    section(11.5, -0.99, -0.91, 0.707),
+    section(24.95, -0.99, -0.91, 0.707),
+    section(25.78, -0.878, -0.758, 0.8),
+  ]);
+  wallRun(batch("soil"), [
+    section(11.5, -1.9, -0.94, 0.69),
+    section(24.95, -1.9, -0.94, 0.69),
+    section(25.78, -1.9, -0.82, 0.69),
+    section(29.65, -1.9, -0.82, 0.69),
+  ]);
   box("painted", 11.49, 11.6, -1.89, -0.99, 0, 0.707);
   // Capped returns on both sides of the crossing. Keep clear of the shutter hood.
   box("coping", 11.46, 11.76, -3.15, -1.855, 2.3, 2.35);
@@ -138,10 +137,18 @@ export function buildW1(M: Mats, ground: THREE.Material) {
     const l = s - width / 2,
       r = s + width / 2,
       back = i === 0 ? 1.26 : 1.91;
-    box("stucco", a, l, face, back, 0, top);
-    box("stucco", r, b, face, back, 0, top);
-    box("stucco", l, r, face, back, 0, sill);
-    box("stucco", l, r, face, back, head, top);
+    if (i === 0) {
+      // The stepped hood owns the soffit. Stop the jambs at its base.
+      wallPanel(batch("stucco"), lane, face, back, [
+        [a, 0], [b, 0], [b, top], [s + hoodHalfWidth, top], [s + hoodHalfWidth, head],
+        [r, head], [r, sill], [l, sill], [l, head], [s - hoodHalfWidth, head],
+        [s - hoodHalfWidth, top], [a, top],
+      ]);
+    } else {
+      wallPanel(batch("stucco"), lane, face, back,
+        [[a, 0], [b, 0], [b, top], [a, top]],
+        [[[l, sill], [r, sill], [r, head], [l, head]]]);
+    }
     box("timberDark", l, r, face + 0.12, face + 0.18, sill, head);
     if (i) box("painted", a, b, face - 0.05, face, 0, 0.81);
   }

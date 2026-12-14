@@ -1,7 +1,7 @@
 import { Color, type Material } from "three";
 import type { Mats } from "../../scene/materials";
 import type { MeshBuilder } from "../../util/mesh";
-import { moulding } from "./solid";
+import { moulding } from "../../util/solid";
 import { iron as agedIron } from "../../render/materials/surfaces";
 import { floor } from "./plan";
 export type Batch = (mat: Material) => MeshBuilder;
