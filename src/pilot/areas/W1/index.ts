@@ -70,10 +70,17 @@ export function buildW1(M: Mats, ground: THREE.Material) {
   box("stucco", 6.4, 10.09, 1, 1.1, 0, 0.98);
   box("lawn", 6.4, 9.99, 1.1, 2.22, 0, 0.938);
   box("painted", 9.99, 10.09, 1.1, 2.22, 0, 0.98);
-  box("stucco", 6.4, 10.1, -2.38, -1.01, 0, 1.055);
+  // IMG_3086: the lamp stands on a small pad within turf. The white
+  // edge turns behind the red outlet instead of filling the whole bed.
+  box("stucco", 6.4, 9.12, -2.38, -1.01, 0, 1.05);
+  box("stucco", 9.12, 10.1, -1.11, -1.01, 0, 1.055);
+  box("stucco", 10, 10.1, -2.38, -1.11, 0, 1.055);
+  box("lawn", 9.12, 10, -2.38, -1.11, 0, 1.018);
+  box("coping", 9.4, 9.76, -2.06, -1.70, 1.014, 1.054);
   box("stucco", 6.4, 9.12, -2.38, -1.01, 1.05, 1.38);
   box("soil", 6.46, 9.04, -2.32, -1.09, 1.38, 1.391);
   box("stucco", 8.84, 9.16, -1.93, -1.01, 1.38, 1.98);
+  box("stucco", 9.12, 9.16, -1.93, -1.11, 1.017, 1.38);
   for (const side of [-1, 1]) {
     const l = side < 0 ? -1.08 : 0.99,
       r = l + 0.09;

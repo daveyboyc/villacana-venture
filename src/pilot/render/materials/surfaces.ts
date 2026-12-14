@@ -130,6 +130,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   // patches where the limewash has flaked off: crisp-edged, slightly sunken, greyer render beneath
   float flakeN = fbm2(q * 2.4 + vPSeed * 11.0 + 31.0);
   float flake = smoothstep(0.785, 0.8, flakeN) * vert;
+  if(westWall) flake*=.27;
   base = mix(base, vec3(0.66, 0.62, 0.55) * uTint, flake * 0.85);
   float grime = smoothstep(0.7, 0.95, vnoise2(vec2(q.x * 2.2, q.y * 0.18) + 4.0)) * smoothstep(0.6, 3.0, yf) * vert;
   base = mix(base, base * vec3(0.8, 0.76, 0.68), grime * 0.5);
