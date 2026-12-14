@@ -17,7 +17,7 @@ const { chromium } = require("playwright");
     await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, { timeout: 180000 });
     const result = await page.evaluate(async () => {
       const { world, player } = window.__pilot;
-      const { WALK, WALK_COURT, WALK_HW, ELENA_SIDES } = await import("/src/pilot/scene/site.ts");
+      const { LANES, lanePoint, laneLength, RAMP, GATE, MIGUEL, MIGUEL_LEN, WALK, WALK_COURT, WALK_HW, ELENA_SIDES } = await import("/src/pilot/scene/site.ts");
       const { toWorld, toLocal } = await import("/src/pilot/util/geom.ts");
       const at = (a, c) => toWorld(WALK, a, c);
       // Raycast the rendered bays, catching a flat registry wall covering
@@ -40,6 +40,28 @@ const { chromium } = require("playwright");
           if (!world.walkable(...at(i / 10, c))) blocked.push([i / 10, c]);
         }
       }
+      // Follow both exterior branches, including the turn through Miguel
+      // and the walk from the lawn path through the pool fence opening.
+      const check = (id, p) => {
+        if (!world.walkable(...p)) blocked.push([id, ...p]);
+      };
+      for (const l of LANES.slice(0,3)) {
+        const start = l.id === "cervantes" ? 14 : 0;
+        const end = l.id === "cervantes" ? 44 : laneLength(l);
+        for (let s=start;s<end;s+=0.1) check(l.id,lanePoint(l,s).p);
+      }
+      for (let s=-0.35;s<MIGUEL_LEN+0.4;s+=0.1) check("miguel",toWorld(MIGUEL,s,0));
+      for (let x=-168.6;x>-171.55;x-=0.1) check("pool",[x,19.95]);
+      const archRay = new Raycaster(new Vector3(GATE.ox,0.5,GATE.oz),new Vector3(0,1,0));
+      const view = new Raycaster(new Vector3(MIGUEL.ox,2.1,MIGUEL.oz),new Vector3(MIGUEL.ax,0,MIGUEL.az));
+      const sightline = view.intersectObject(world.arch.group,true)[0]?.distance ?? 100;
+      const headroom = archRay.intersectObject(world.arch.group,true)[0]?.distance + 0.5;
+      const levels = [0.2,0.6,1.1,1.6,3.1].map(s => [0.4,-0.4].map(c => {
+        const [x,z] = toWorld(RAMP,s,c);
+        const ray = new Raycaster(new Vector3(x,1.2,z),new Vector3(0,-1,0));
+        const surface = ray.intersectObject(world.group.getObjectByName("cervantes-upper-lane"))[0];
+        return [world.groundY(x,z),surface?.point.y ?? 0];
+      }));
       const stops = [];
       player.teleport(...at(-1, 0), Math.atan2(WALK.ax, -WALK.az) * 180 / Math.PI, 0);
       for (const y of [1, -1]) {
@@ -50,7 +72,7 @@ const { chromium } = require("playwright");
       }
       const gate = WALK_COURT.a1;
       return {
-        entrances, blocked, stops, gate, closed: !world.walkable(...at(gate, 0)),
+        sightline, levels, headroom, entrances, blocked, stops, gate, closed: !world.walkable(...at(gate, 0)),
         ramp: [0.5, 1, 1.25, 1.65].map(a => world.groundY(...at(a, 0.65))),
         steps: [0.25, 0.75, 1.25].map(a => world.groundY(...at(a, -0.65))),
         mat: world.surfaceAt(...at(2.85, 0)),
@@ -58,6 +80,13 @@ const { chromium } = require("playwright");
     });
     assert.deepEqual(errors, []);
     assert.deepEqual(result.blocked, []);
+    assert.ok(result.sightline>8.5, "Miguel blocked at "+result.sightline);
+    assert.ok(Math.abs(result.headroom-2.2)<0.01);
+    const steps = [0,0.2,0.4,0.6,0.6], ramp = [0.04,0.12,0.22,0.32,0.6];
+    result.levels.forEach(([a,b],i) => {
+      for (const y of a) assert.ok(Math.abs(y-steps[i])<0.001);
+      for (const y of b) assert.ok(Math.abs(y-ramp[i])<0.001);
+    });
     assert.equal(result.mat, "pebble");
     assert.equal(result.entrances.length, 4);
     for (const bay of result.entrances) {

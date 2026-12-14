@@ -8,6 +8,8 @@
  */
 import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 
+import north from "../../../data/elena_north.json";
+import steps from "../../../data/cervantes_elena_steps.json";
 import walkway from "../../../data/elena_walkway.json";
 import gate from "../../../data/elena_gated_entry.json";
 
@@ -25,9 +27,21 @@ export interface Lane {
   kind: number;
 }
 
+// Intersect the mapped lane with the wall, as in src/elena-north.ts.
+// The opening is offset from the centre of the two unequal wings.
+const [west, east] = north.gateway.points as P2[];
+const lane = frameFrom(north.lane.from as P2, [north.lane.to[0] - north.lane.from[0], north.lane.to[1] - north.lane.from[1]]);
+const alongWall = frameFrom(west, [east[0] - west[0], east[1] - west[1]]);
+export const GATE_S = -toLocal(alongWall, lane.ox, lane.oz)[1] / (alongWall.cx * lane.ax + alongWall.cz * lane.az);
+export const GATE = frameFrom(toWorld(lane, GATE_S, 0), [alongWall.cx, alongWall.cz]);
+export const RAMP = frameFrom(steps.foot as P2, [steps.toward[0] - steps.foot[0], steps.toward[1] - steps.foot[1]]);
+export const RISE = 0.6;
+export const RUN = steps.end;
+export const RISERS = steps.risers;
+
 export const LANES: Lane[] = [
   { id: "pool-link", name: "North pool path", pts: [[-168.6, 19.7], [-164.75, 18.93]], hw: 0.8, front: 2.2, walk: [0, 99], kind: 1 },
-  { id: "elena-north", name: "Calle Elena", pts: [[-164.75, 18.93], [-145.08, 52.69]], hw: 0.75, front: 2.0, walk: [0, 99], kind: 1 },
+  { id: "elena-north", name: "Calle Elena", pts: [north.lane.from as P2, north.lane.to as P2], hw: 0.75, front: 2.0, walk: [0, 99], kind: 1 },
   {
     id: "cervantes",
     name: "Calle Miguel de Cervantes",
@@ -38,7 +52,7 @@ export const LANES: Lane[] = [
     kind: 1,
   },
   { id: "elena-south", name: "Calle Elena (south)", pts: [[-153.67, 57.81], [-149.0, 65.4]], hw: 0.75, front: 1.9, walk: [0, 2.3], kind: 1 },
-  { id: "miguel-inner", name: "Calle Miguel inner walk", pts: [[-168.35, 75.7], [-163.6, 83.7], [-162.4, 86.6]], hw: 0.85, front: 2.3, walk: [0, 9.6], kind: 2 },
+  { id: "miguel-inner", name: "Calle Miguel inner walk", pts: [[-168.53, 75.51], [-163.6, 83.7], [-162.4, 86.6]], hw: 0.85, front: 2.3, walk: [0, 9.6], kind: 2 },
 ];
 
 /** Covered walkway frame (data/elena_walkway.json): along runs west-south-west from the lane-side portal. */
@@ -77,7 +91,7 @@ export const WALK_GARDEN = { a0: WALK_COURT.a1, a1: WALK_COURT.a1 + 5, hw: 1.7, 
 export const MIGUEL: Frame = frameFrom([-170.75, 68.45], [0.3, 0.954]);
 export const MIGUEL_LEN = 7.4;
 export const MIGUEL_HW = 1.45;
-export const MIGUEL_CEIL = 2.85;
+export const MIGUEL_CEIL = RISE + 2.85;
 
 /** North pool: centre of the registry ring (x -182.5..-172.3, z 15.1..25.2); clover from five circles. */
 export const POOL_C: P2 = [-177.4, 20.15];
@@ -133,7 +147,7 @@ export const RECTS: RectArea[] = [
   { id: "walk-apron", f: WALK, a0: WALK_APRON.a0, a1: 0.02, c0: -WALK_HW, c1: WALK_HW, kind: 1, y: 0 },
   { id: "walkway", f: WALK, a0: 0, a1: WALK_LEN, c0: -WALK_HW, c1: WALK_HW, kind: 2, y: WALK_FLOOR },
   { id: "walk-court", f: WALK, a0: WALK_COURT.a0, a1: WALK_COURT.a1, c0: -WALK_COURT.hw, c1: WALK_COURT.hw, kind: 2, y: WALK_FLOOR },
-  { id: "miguel", f: MIGUEL, a0: -0.6, a1: MIGUEL_LEN, c0: -MIGUEL_HW, c1: MIGUEL_HW, kind: 2, y: 0 },
+  { id: "miguel", f: MIGUEL, a0: -0.6, a1: MIGUEL_LEN, c0: -MIGUEL_HW, c1: MIGUEL_HW, kind: 2, y: RISE },
   { id: "junction", f: frameFrom([-145.08, 52.69], [0.5034, 0.864]), a0: -1.6, a1: 1.6, c0: -1.6, c1: 1.6, kind: 1, y: 0 },
   { id: "walk-garden", f: WALK, a0: WALK_GARDEN.a0, a1: WALK_GARDEN.a1 - 0.5, c0: -WALK_GARDEN.path, c1: WALK_GARDEN.path, kind: 1, y: WALK_FLOOR },
 ];
@@ -146,13 +160,21 @@ export function walkwayFloorAt(a: number, c: number): number {
   return WALK_FLOOR * risers.filter(r => a >= r).length / risers.length;
 }
 
-/** Ground height under a point (all lanes at datum 0 apart from the raised walkway). */
+/** Exterior levels use Elena as the local datum. Positive cross is the north stair. */
 export function groundY(x: number, z: number): number {
   const [a, c] = toLocal(WALK, x, z);
   if (a >= 0 && a <= WALK_LEN && Math.abs(c) <= WALK_HW) return walkwayFloorAt(a, c);
   if (inEntrance(a, c)) return WALK_FLOOR + THRESHOLD;
   if (a > WALK_LEN && a <= WALK_COURT.a1 && Math.abs(c) <= WALK_COURT.hw) return WALK_FLOOR;
   if (a > WALK_COURT.a1 && a <= WALK_GARDEN.a1 + 0.3 && Math.abs(c) <= WALK_GARDEN.hw + 0.3) return WALK_FLOOR;
+  const [s, across] = toLocal(RAMP, x, z);
+  if (s > 0 && Math.abs(across) < 2.2) {
+    if (s >= RUN) return RISE;
+    if (across >= steps.across[0]) return RISE * RISERS.filter(r => s >= r).length / RISERS.length;
+    return RISE * s / RUN;
+  }
+  const [m, side] = toLocal(MIGUEL, x, z);
+  if ((m > -1 && m < MIGUEL_LEN + 1 && Math.abs(side) < 2) || laneProject(LANES[4], x, z).d < 2) return RISE;
   return 0;
 }
 

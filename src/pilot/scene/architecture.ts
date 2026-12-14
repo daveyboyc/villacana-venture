@@ -1,3 +1,7 @@
+import garden from "../../../data/cervantes_garden_door.json";
+import north from "../../../data/elena_north.json";
+import walls from "../../../data/lane_walls.json";
+import details from "../../../data/elena_north_corner_details.json";
 import walkway from "../../../data/elena_walkway.json";
 import gate from "../../../data/elena_gated_entry.json";
 import * as THREE from "three";
@@ -6,9 +10,9 @@ import { REGISTRY } from "../data/registry";
 import { BOUNDS } from "../area";
 import { MeshBuilder } from "../util/mesh";
 import { mulberry32, hashString, type Rng } from "../util/rng";
-import { pointInPoly, signedArea, toWorld, type Frame, type P2 } from "../util/geom";
+import { pointInPoly, signedArea, frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import {
-  BAY_DEPTH, BAY_WIDTH, ELENA_SIDES, THRESHOLD, DECK, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
+  GATE, GATE_S, RAMP, RISE, RUN, RISERS, groundY, BAY_DEPTH, BAY_WIDTH, ELENA_SIDES, THRESHOLD, DECK, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
   inRect, laneProject, laneRings, rectRing, type Lane,
 } from "./site";
 import type { Mats } from "./materials";
@@ -50,6 +54,8 @@ export interface ClimberSpot {
   q: P2;
   n: P2;
   top: number;
+  base?: number;
+  stemAt?: number;
 }
 
 export interface BedSpot {
@@ -96,7 +102,7 @@ function clipBuffers(): Polygon[] {
   }
   polys.push([close(rectRing(WALK, WALK_COURT.a0, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw))]);
   polys.push([close(rectRing(WALK, WALK_GARDEN.a0 - 0.01, WALK_GARDEN.a1 + 0.3, -WALK_GARDEN.hw - 0.32, WALK_GARDEN.hw + 0.32))]);
-  polys.push([close(rectRing(MIGUEL, -1.0, MIGUEL_LEN + 0.01, -MIGUEL_HW - 0.3, MIGUEL_HW + 0.3))]);
+  polys.push([close(rectRing(MIGUEL, -1.0, MIGUEL_LEN + 1.05, -MIGUEL_HW - 0.3, MIGUEL_HW + 0.3))]);
   polys.push([close([[DECK.x0, DECK.z0], [DECK.x1, DECK.z0], [DECK.x1, DECK.z1], [DECK.x0, DECK.z1]])]);
   // junction plaza
   const j: P2[] = [];
@@ -203,57 +209,16 @@ function timberBalcony(B: Builders, e: { p: P2; d: P2; n: P2 }, uc: number, y: n
   }
 }
 
-/** Wrought-iron hanging lantern: four corner posts, bottom plate, top band, stepped roof and finial, amber glass panes,
- * a bulb inside. (cx, cz) centre, (ax, az) frame axis, body from yb to yb + 0.5, hung from yTop on a rod. */
-function hangingLantern(B: Builders, cx: number, cz: number, ax: number, az: number, yb: number, yTop: number, bulbs: { x: number; y: number; z: number }[]): void {
-  const cxz = -az;
-  const czz = ax;
-  const at = (u: number, v: number): [number, number] => [cx + ax * u + cxz * v, cz + az * u + czz * v];
-  const H = 0.5;
-  const hw = 0.13;
-  for (const [u, v] of [[-hw, -hw], [hw, -hw], [hw, hw], [-hw, hw]] as const) {
-    const [x, z] = at(u, v);
-    B.ironB.obox(x, z, ax, az, 0.022, 0.022, yb, yb + H);
-  }
-  // thin square frames top and bottom of the glazing
-  B.ironB.obox(cx, cz, ax, az, 0.29, 0.29, yb - 0.012, yb + 0.012);
-  B.ironB.obox(cx, cz, ax, az, 0.29, 0.29, yb + H - 0.012, yb + H + 0.012);
-  // smooth turned iron: a flared, tapering bell cap with a ball finial, a hanging ring, a chain to a ceiling rose,
-  // and a tapered drop with a small finial under the body (IMG_2520)
-  const yt = yb + H + 0.012;
-  IRON_SMOOTH.push(
-    latheAt([[0.0, 0.0], [0.205, 0.0], [0.212, 0.012], [0.2, 0.026], [0.165, 0.05], [0.12, 0.085], [0.082, 0.122], [0.055, 0.155], [0.04, 0.18], [0.034, 0.2], [0.042, 0.215], [0.046, 0.23], [0.036, 0.245], [0.0, 0.25]], cx, yt, cz),
-  );
-  const fin = new THREE.SphereGeometry(0.03, 16, 12);
-  fin.translate(cx, yt + 0.275, cz);
-  IRON_SMOOTH.push(fin);
-  const ring = new THREE.TorusGeometry(0.028, 0.006, 8, 20);
-  ring.rotateY(Math.atan2(az, ax));
-  ring.translate(cx, yt + 0.33, cz);
-  IRON_SMOOTH.push(ring);
-  let k = 0;
-  for (let y = yt + 0.37; y < yTop - 0.07; y += 0.042) {
-    const link = new THREE.TorusGeometry(0.019, 0.0045, 6, 14);
-    link.scale(0.7, 1.25, 1);
-    link.rotateY(k++ % 2 ? Math.atan2(az, ax) : Math.atan2(az, ax) + Math.PI / 2);
-    link.translate(cx, y, cz);
-    IRON_SMOOTH.push(link);
-  }
-  IRON_SMOOTH.push(latheAt([[0.0, -0.06], [0.03, -0.058], [0.055, -0.045], [0.075, -0.02], [0.085, 0.0], [0.0, 0.0]], cx, yTop, cz));
-  IRON_SMOOTH.push(latheAt([[0.0, -0.11], [0.012, -0.1], [0.022, -0.075], [0.06, -0.045], [0.15, -0.015], [0.19, -0.005], [0.19, 0.0], [0.0, 0.0]], cx, yb - 0.012, cz));
-  // glazing bars across each face
-  for (const y of [yb + H * 0.5]) {
-    for (const s of [-1, 1]) {
-      const [x1, z1] = at(s * hw, 0);
-      B.ironB.obox(x1, z1, ax, az, 0.012, hw * 2, y - 0.006, y + 0.006);
-      const [x2, z2] = at(0, s * hw);
-      B.ironB.obox(x2, z2, ax, az, hw * 2, 0.012, y - 0.006, y + 0.006);
-    }
-  }
-  B.pane.obox(cx, cz, ax, az, hw * 2 - 0.01, hw * 2 - 0.01, yb + 0.005, yb + H - 0.005);
-  // bulb socket
-  B.ironB.obox(cx, cz, ax, az, 0.035, 0.035, yb + H * 0.62, yb + H - 0.01);
-  bulbs.push({ x: cx, y: yb + H * 0.52, z: cz });
+/** Small wrought-iron pendant shared by the two covered passages. */
+function pendant(B: Builders, f: Frame, a: number, ceiling: number): void {
+  const base = ceiling - 0.51;
+  const [x, z] = toWorld(f, a, 0);
+  for (const da of [-0.077, 0.077]) for (const c of [-0.077, 0.077])
+    fbox(B.ironB, f, a + da - 0.006, a + da + 0.006, c - 0.006, c + 0.006, base, base + 0.245);
+  fbox(B.pane, f, a - 0.074, a + 0.074, -0.074, 0.074, base, base + 0.245);
+  fbox(B.ironB, f, a - 0.09, a + 0.09, -0.09, 0.09, base - 0.012, base + 0.01);
+  IRON_SMOOTH.push(latheAt([[0,0],[0.134,0],[0.13,0.014],[0.07,0.041],[0.02,0.095],[0.011,0.106],[0.011,0.23],[0.054,0.245],[0.06,0.265]], x, base + 0.245, z));
+  IRON_SMOOTH.push(latheAt([[0,0],[0.015,0.012],[0.013,0.032],[0.083,0.06],[0.09,0.068]], x, base - 0.07, z));
 }
 
 /** Ajar shutter leaf hinged at u = hinge (opening toward +u when dir = 1), opened by ang radians off the wall. */
@@ -603,6 +568,7 @@ export function buildArchitecture(M: Mats): Architecture {
   const lanterns: LanternSpot[] = [];
   const climbers: ClimberSpot[] = [];
   const beds: BedSpot[] = [];
+  const front = frameFrom(garden.origin as P2,garden.along as P2);
   const signs: Architecture["signs"] = [];
   IRON_SMOOTH = [];
   TILE_MOUTHS = [];
@@ -933,16 +899,7 @@ export function buildArchitecture(M: Mats): Architecture {
   const h = walkway.hatch;
   fbox(B.painted, W, h.along - h.width / 2, h.along + h.width / 2, WALK_HW - 0.025, WALK_HW, h.up - h.height / 2, h.up + h.height / 2);
   // Two small unlit pendants visible in IMG_3163.
-  for (const a of [walkway.lantern.along, 6.95]) {
-    const base = WALK_CEIL - 0.51;
-    const [x, z] = toWorld(W, a, 0);
-    for (const da of [-0.077, 0.077]) for (const c of [-0.077, 0.077])
-      fbox(B.ironB, W, a + da - 0.006, a + da + 0.006, c - 0.006, c + 0.006, base, base + 0.245);
-    fbox(B.pane, W, a - 0.074, a + 0.074, -0.074, 0.074, base, base + 0.245);
-    fbox(B.ironB, W, a - 0.09, a + 0.09, -0.09, 0.09, base - 0.012, base + 0.01);
-    IRON_SMOOTH.push(latheAt([[0,0],[0.134,0],[0.13,0.014],[0.07,0.041],[0.02,0.095],[0.011,0.106],[0.011,0.23],[0.054,0.245],[0.06,0.265]], x, base + 0.245, z));
-    IRON_SMOOTH.push(latheAt([[0,0],[0.015,0.012],[0.013,0.032],[0.083,0.06],[0.09,0.068]], x, base - 0.07, z));
-  }
+  for (const a of [walkway.lantern.along, 6.95]) pendant(B,W,a,WALK_CEIL);
   // walkway roof eave toward the lane
   {
     const p = toWorld(W, -0.3, WALK_HW + 0.3);
@@ -954,6 +911,148 @@ export function buildArchitecture(M: Mats): Architecture {
     eave(B, { p, q, d, n: [d[1], -d[0]], len, H: top, kind: "lane" });
   }
 
+  {
+    // IMG_3164–67 and 3170. The iron leaves stand open on the lawn side.
+    const gateSpec = north.gateway;
+    const hw = gateSpec.opening[1];
+    const half = gateSpec.thickness / 2;
+    const head = new THREE.Shape();
+    head.moveTo(-hw - 0.16, 0);
+    head.lineTo(-hw, 0);
+    head.lineTo(-hw, gateSpec.archSpring);
+    head.absellipse(0, gateSpec.archSpring, hw, gateSpec.archCrown - gateSpec.archSpring, Math.PI, 0, true, 0);
+    head.lineTo(hw, 0);
+    head.lineTo(hw + 0.16, 0);
+    head.lineTo(hw + 0.16, gateSpec.top - 0.13);
+    head.quadraticCurveTo(0, gateSpec.top + 0.13, -hw - 0.16, gateSpec.top - 0.13);
+    const gateHead = new THREE.ExtrudeGeometry(head, {depth: gateSpec.thickness, bevelEnabled: false, curveSegments: 24});
+    gateHead.rotateY(Math.atan2(GATE.ax,GATE.az));
+    const [gx,gz] = toWorld(GATE,-half,0);
+    gateHead.translate(gx,0,gz);
+    archGeoms.push(gateHead);
+    // Curved overhanging coping with a narrow drip edge.
+    const lip = new THREE.Shape();
+    const topY = gateSpec.top - 0.13;
+    lip.moveTo(-0.98,topY-0.02);
+    lip.quadraticCurveTo(0,topY+0.27,0.98,topY-0.02);
+    lip.lineTo(0.98,topY+0.065);
+    lip.quadraticCurveTo(0,topY+0.355,-0.98,topY+0.065);
+    const cap = new THREE.ExtrudeGeometry(lip,{depth:0.42,bevelEnabled:false,curveSegments:24});
+    const [lx,lz] = toWorld(GATE,-0.21,0);
+    cap.rotateY(Math.atan2(GATE.ax,GATE.az)).translate(lx,0,lz);
+    archGeoms.push(cap);
+    // Flush burgundy inspection lids on the lawn side (IMG_3167).
+    for (const [a,c,size] of [[-1.75,0.28,0.38],[-2.15,0.28,0.38],[-2.9,-0.55,0.32]]) {
+      const r = size/2;
+      fbox(B.ironB,GATE,a-r,a+r,c-r,c+r,0,0.004);
+      fbox(B.rubber,GATE,a-r+0.011,a+r-0.011,c-r+0.011,c+r-0.011,0.004,0.007);
+      fbox(B.ironB,GATE,a-0.016,a+0.016,c-0.04,c+0.04,0.007,0.009);
+    }
+    for (const point of gateSpec.points) {
+      const edge = toLocal(GATE,point[0],point[1])[1], side = Math.sign(edge);
+      const box: Box6 = (m,a,b,c,d,y,h) => fbox(m,GATE,a,b,Math.min(c*side,d*side),Math.max(c*side,d*side),y,h);
+      box(B.stucco,-half,half,hw+0.15,Math.abs(edge),0,gateSpec.height);
+      box(B.painted,-half-0.025,half+0.025,hw+0.14,Math.abs(edge),1.99,2.06);
+      for (let i=0;i<=8;i++) {
+        const u = -0.9 + 0.091*i, r = i === 0 || i === 8 ? 0.018 : 0.009;
+        box(B.ironG,u-r,u+r,hw-0.044,hw-0.016,0.045,1.99);
+      }
+      for (const y of [0.045,0.26,1.01,1.78,1.96]) box(B.ironG,-0.92,-0.15,hw-0.05,hw,y,y+0.032);
+      for (const y of [0.23,1.54]) box(B.ironB,-0.22,-0.1,hw-0.06,hw+0.04,y,y+0.07);
+      // Deep barred returns, tiled sills and white troughs.
+      const wall = side > 0 ? 1.36 : 1.15;
+      box(B.painted,0.13,8.75,wall,wall+0.18,0,side > 0 ? 2.78 : 1.88);
+      box(B.painted,0.13,8.75,wall-0.025,wall+0.205,1.87,1.94);
+      const u = side > 0 ? 2.55 : 1.02;
+      const w = side > 0 ? 1.62 : 1.07;
+      box(B.timberDark,u,u+w,wall-0.03,wall,0.62,2.02);
+      for(let j=0;j<28;j++) box(B.timber,u,u+w,wall-0.045,wall-0.03,0.63+j*0.049,0.67+j*0.049);
+      box(B.painted,u-0.065,u+w+0.065,wall-0.22,wall,0.51,0.6);
+      box(B.terra,u-0.08,u+w+0.08,wall-0.24,wall,0.6,0.635);
+      for(let j=0;j<=12;j++){
+        const a = u+w*j/12;
+        box(B.ironG,a-0.011,a+0.011,wall-0.212,wall-0.19,0.63,2.07);
+      }
+      for(const y of [0.7,1.46,2.04]) {
+        box(B.ironG,u,u+w,wall-0.22,wall-0.18,y,y+0.028);
+        for(const a of [u,u+w]) box(B.ironG,a-0.012,a+0.012,wall-0.2,wall,y,y+0.028);
+      }
+      for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
+        box(B.painted,a-0.4,a+0.4,0.79,wall,0,0.31);
+        box(B.coir,a-0.36,a+0.36,0.84,wall-0.05,0.31,0.32);
+      }
+      const [x,z] = toWorld(GATE,0.16,side*1.01);
+      const [ex,ez] = toWorld(GATE,0.16,side*2.38);
+      climbers.push({p:[x,z],q:[ex,ez],n:[-GATE.ax,-GATE.az],top:2.42,base:1.65});
+    }
+    // Street corner from lane_walls and elena_north_corner_details.
+    const corner = walls.walls.find(w => w.id === "elena-north-corner-patio-wall")!;
+    for (let i=0;i<2;i++) {
+      const p = corner.points[i] as P2, q = corner.points[i+1] as P2;
+      const len = Math.hypot(q[0]-p[0],q[1]-p[1]);
+      const d: P2 = [(q[0]-p[0])/len,(q[1]-p[1])/len], n: P2 = [d[1],-d[0]];
+      const e: EdgeInfo = {p,q,d,n,len,H:corner.height,kind:"lane"};
+      const box = edgeBox(e);
+      box(B.stucco,i === 1 ? 0.012 : -0.12,len,-corner.thickness,0,0,corner.height);
+      box(B.painted,-0.14,len+0.14,-corner.thickness-0.03,0.04,corner.height,corner.height+0.065);
+      const at = (s:number,offset=0):P2 => [p[0]+s*d[0]+offset*n[0],p[1]+s*d[1]+offset*n[1]];
+      if (!i) {
+        const {centre,y,tileW,words,gap} = details.sign;
+        const [x,z] = at(centre - 0.04);
+        signs.push({x,z,y,nx:n[0],nz:n[1],text:words.join(" "),w:words.join("").length*tileW+2*gap});
+        const door = corner.doors[0];
+        const mid = Math.hypot(door.at[0]-p[0],door.at[1]-p[1]);
+        for (let k=0;k<10;k++) {
+          const u = mid+door.width*(k/10-0.5);
+          box(B.timberDark,u,u+door.width/10-0.003,0,0.046,0,door.height);
+        }
+        box(B.ironB,mid-0.07,mid-0.035,0.04,0.1,1.07,1.14);
+      } else carriageLantern(B,box,details.lamp.at,details.lamp.y-0.33,lanterns,e);
+      for(const vine of details.climbers.filter(v=>v.segment===i))
+        climbers.push({p:at(vine.from),q:at(vine.to),n,top:vine.base+vine.height-0.17,base:vine.base,stemAt:i === 0 ? 0.36 : undefined});
+    }
+    // IMG_2196, IMG_2327. Private three-step garden entry beside the public rise.
+
+    const w = garden.doorWidth/2;
+    fbox(B.painted,front,-garden.wallWidth/2,garden.wallWidth/2,-0.09,0.09,0,garden.wallHeight+garden.rise);
+    for (const step of garden.steps) {
+      fbox(B.painted,front,-step.width/2,step.width/2,step.front,step.back,0,step.top-0.02);
+      for (let j=0;j<6;j++) {
+        const a = step.width*(j/6-0.5);
+        fbox(B.terra,front,a,a+step.width/6-0.004,step.front,step.back-0.004,step.top-0.02,step.top);
+      }
+    }
+    for(let k=0;k<9;k++){
+      const a = w*(2*k/9-1);
+      fbox(B.timberDark,front,a,a+2*w/9-0.003,-0.115,-0.086,garden.rise,garden.rise+garden.doorHeight);
+    }
+    for (const a of [-w-garden.frame.width,w])
+      fbox(B.painted,front,a,a+garden.frame.width,-0.15,0.1,0,2.36);
+    fbox(B.painted,front,-0.55,0.55,-0.19,0.14,2.35,2.425);
+    fbox(B.ironB,front,0.21,0.27,-0.165,-0.11,1.31,1.37);
+    const gardenWall=walls.walls.find(w=>w.id==="cervantes-north-garden-wall-west")!;
+    const [end,start]=gardenWall.points as P2[];
+    const wallFrame=frameFrom(start,[end[0]-start[0],end[1]-start[1]]);
+    const length=Math.hypot(end[0]-start[0],end[1]-start[1]);
+    fbox(B.painted,wallFrame,0,length,-0.11,0.11,0,gardenWall.height+RISE);
+    fbox(B.painted,wallFrame,0,length,-0.14,0.14,gardenWall.height+RISE,gardenWall.height+RISE+0.065);
+    for(const a of [0.15,2.6,6.2,9.5,13.8,18.3,21.6,25.2,28.7])
+      climbers.push({p:toWorld(wallFrame,a,-0.13),q:toWorld(wallFrame,a+2.12,-0.13),
+        n:[-wallFrame.cx,-wallFrame.cz],top:2.75,base:1.25});
+    // Drain across the foot, three white risers, stone nosings, paired inspection covers.
+    fbox(B.ironB,RAMP,-0.075,0.075,-0.75,0.75,0,0.005);
+    for(let j=-24;j<=24;j++) fbox(B.rubber,RAMP,-0.069,0.069,j*0.03-0.006,j*0.03+0.006,0.005,0.009);
+    for(const c of [-0.21,0.21]){
+      fbox(B.ironB,RAMP,-1.66,-1.26,c-0.19,c+0.19,0,0.005);
+      fbox(B.painted,RAMP,-1.645,-1.275,c-0.175,c+0.175,0.005,0.008);
+      for (let i=0;i<7;i++) fbox(B.ironB,RAMP,-1.62,-1.3,c+i*0.046-0.14,c+i*0.046-0.137,0.008,0.01);
+    }
+    RISERS.forEach((s,i)=>{
+      const h = RISE*(i+1)/RISERS.length;
+      fbox(B.painted,RAMP,s,RISERS[i+1]??RUN,0.02,0.78,0,h-0.005);
+      fbox(B.painted,RAMP,s-0.016,s+0.095,0.01,0.78,h-0.043,h+0.004);
+    });
+  }
   // 3. Calle Miguel covered passage.
   const Mg = MIGUEL;
   const mt = 6.05;
@@ -961,13 +1060,14 @@ export function buildArchitecture(M: Mats): Architecture {
   fbox(B.stucco, Mg, 0, MIGUEL_LEN, MIGUEL_HW, MIGUEL_HW + 0.3, 0, mt);
   fbox(B.painted, Mg, 0, MIGUEL_LEN, -MIGUEL_HW, MIGUEL_HW, MIGUEL_CEIL, MIGUEL_CEIL + 0.25);
   fbox(B.stucco, Mg, 0, MIGUEL_LEN, -MIGUEL_HW - 0.3, MIGUEL_HW + 0.3, mt - 0.2, mt);
-  for (let a = 1.2; a < MIGUEL_LEN; a += 1.9) fbox(B.timberDark, Mg, a, a + 0.14, -MIGUEL_HW, MIGUEL_HW, MIGUEL_CEIL - 0.16, MIGUEL_CEIL);
-  archGeoms.push(archWall(Mg, -0.3, MIGUEL_HW + 0.3, 0, mt, MIGUEL_HW - 0.1, 2.05, 0.3));
-  archGeoms.push(archWall(Mg, MIGUEL_LEN - 0.3, MIGUEL_HW + 0.3, 0, mt, 1.1, 1.85, 0.3));
+  B.soffit.horizontal(rectRing(Mg,0,MIGUEL_LEN,-MIGUEL_HW,MIGUEL_HW),MIGUEL_CEIL,false);
+  archGeoms.push(archWall(Mg, -0.3, MIGUEL_HW + 0.3, 0, mt, MIGUEL_HW - 0.1, RISE + 1.48, 0.3));
+  archGeoms.push(archWall(Mg, MIGUEL_LEN - 0.3, MIGUEL_HW + 0.3, 0, mt, 1.1, RISE + 1.73, 0.3));
   {
     const [x, z] = toWorld(Mg, 3.4, 0);
-    hangingLantern(B, x, z, Mg.ax, Mg.az, MIGUEL_CEIL - 0.98, MIGUEL_CEIL, bulbs);
-    lanterns.push({ x, y: MIGUEL_CEIL - 0.72, z, hanging: true });
+    pendant(B,Mg,3.4,MIGUEL_CEIL);
+    bulbs.push({x,y:MIGUEL_CEIL-0.39,z});
+    lanterns.push({ x, y: MIGUEL_CEIL - 0.39, z, hanging: true });
     const p = toWorld(Mg, -0.3, -MIGUEL_HW - 0.3);
     const q = toWorld(Mg, -0.3, MIGUEL_HW + 0.3);
     const dx = q[0] - p[0];
@@ -975,17 +1075,27 @@ export function buildArchitecture(M: Mats): Architecture {
     const len = Math.hypot(dx, dz);
     const d: P2 = [dx / len, dz / len];
     eave(B, { p, q, d, n: [d[1], -d[0]], len, H: mt, kind: "lane" });
-    const sp = toWorld(Mg, 1.6, MIGUEL_HW - 0.01);
-    signs.push({ x: sp[0], y: 1.95, z: sp[1], nx: -Mg.cx, nz: -Mg.cz, text: "CALLE MIGUEL", w: 0.8 });
-    // passage side doors
-    for (const [a, c] of [[2.4, -MIGUEL_HW], [5.6, MIGUEL_HW]] as const) {
-      const side = Math.sign(c);
-      const pA = toWorld(Mg, 0, c);
-      const pB = toWorld(Mg, MIGUEL_LEN, c);
-      const fwd = side > 0;
-      const dd: P2 = fwd ? [Mg.ax, Mg.az] : [-Mg.ax, -Mg.az];
-      const e: EdgeInfo = { p: fwd ? pA : pB, q: fwd ? pB : pA, d: dd, n: [dd[1], -dd[0]], len: MIGUEL_LEN, H: mt, kind: "back" };
-      door(B, edgeBox(e), fwd ? a : MIGUEL_LEN - a, 1.0, mulberry32(Math.round(a * 10)));
+    const sp = toWorld(Mg, 1.18, MIGUEL_HW - 0.01);
+    signs.push({ x: sp[0], y: RISE+1.74, z: sp[1], nx: -Mg.cx, nz: -Mg.cz, text: "CALLE MIGUEL 1 19", w: 1.23 });
+    // IMG_2541/2470: paired panelled doors, smaller windows past the doors.
+    for (const side of [-1,1]) {
+      const box: Box6 = (mb,a,b,c,d,y,h) => fbox(mb,Mg,a,b,
+        side*MIGUEL_HW-Math.max(side*c,side*d),side*MIGUEL_HW-Math.min(side*c,side*d),RISE+y,RISE+h);
+      box(B.painted,0,7.1,0,0.045,0,0.14);
+      box(B.timberDark,2.24,3.96,0,0.084,0,2.3);
+      box(B.painted,2.18,4.02,0,0.26,0,0.095);
+      box(B.terra,2.23,3.97,0.08,0.24,0.095,0.11);
+      for(const a of [2.33,3.11]){
+        box(B.timber,a,a+0.76,0.084,0.11,0.11,2.22);
+        for(const [lo,hi] of [[0.2,0.86],[0.97,2.13]]){
+          box(B.timberDark,a+0.08,a+0.68,0.11,0.132,lo,hi);
+          box(B.timber,a+0.11,a+0.65,0.132,0.145,lo+0.035,hi-0.035);
+        }
+      }
+      for (const a of [3.02,3.16]) box(B.ironB,a,a+0.034,0.11,0.19,0.92,0.98);
+      box(B.timberDark,5.13,5.91,0,0.035,1,2.08);
+      for(let i=0;i<18;i++) box(B.timber,5.16,5.88,0.035,0.056,1.04+0.055*i,1.08+0.055*i);
+      box(B.terra,5.08,5.96,0,0.13,0.96,1);
     }
   }
   // arch and tile canopy at the far end of the inner walk
@@ -997,7 +1107,7 @@ export function buildArchitecture(M: Mats): Architecture {
     f.cx = -f.az;
     f.cz = f.ax;
     const segLen = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    archGeoms.push(archWall(f, segLen - 0.6, 2.6, 0, 3.6, 0.85, 2.0, 0.35));
+    archGeoms.push(archWall(f, segLen - 0.6, 2.6, 0, 3.6, 0.85, RISE + 2.0, 0.35));
     // dark recess behind the arch opening
     fbox(B.timberDark, f, segLen + 0.4, segLen + 0.45, -1.0, 1.0, 0, 3.0);
     fbox(B.stucco, f, segLen - 0.25, segLen + 0.45, -1.0, -0.85, 0, 3.0);
@@ -1033,7 +1143,23 @@ export function buildArchitecture(M: Mats): Architecture {
           const s1 = end;
           const c0 = a[0] + d[0] * ((s0 + s1) / 2) + n[0] * (l.hw + 0.06);
           const c1 = a[1] + d[1] * ((s0 + s1) / 2) + n[1] * (l.hw + 0.06);
-          B.painted.obox(c0, c1, d[0], d[1], s1 - s0, 0.12, 0, 0.2);
+          const y = groundY(c0,c1);
+          if(l.id === "cervantes" && i === 2) {
+            const point=(s:number,off:number,h:number):[number,number,number] =>
+              [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
+            const limits=[s0,...(s0<RUN && s1>RUN?[RUN]:[]),s1];
+            for(let j=1;j<limits.length;j++){
+              const l=limits[j-1],r=limits[j];
+              const yl=0.18+RISE*Math.min(1,l/RUN),yr=0.18+RISE*Math.min(1,r/RUN);
+              const u=side>0?0.75:0.87,v=1.62-u;
+              B.painted.quad(point(l,u,yl),point(l,v,yl),point(r,v,yr),point(r,u,yr));
+              B.painted.quad(point(l,u,0),point(l,u,yl),point(r,u,yr),point(r,u,0));
+              B.painted.quad(point(r,v,0),point(r,v,yr),point(l,v,yl),point(l,v,0));
+            }
+            runK=null;
+            return;
+          }
+          B.painted.obox(c0, c1, d[0], d[1], s1 - s0, 0.12, 0, y + 0.2);
           runK = null;
         };
         const flushW = (end: number) => {
@@ -1062,6 +1188,9 @@ export function buildArchitecture(M: Mats): Architecture {
           for (const o of LANES) if (o !== l && laneProject(o, kx, kz).d < o.hw + 0.1) kerbOk = false;
           for (const r of RECTS) if (inRect(r, kx, kz, 0.05)) kerbOk = false;
           if (kx > DECK.x0 && kx < DECK.x1 && kz > DECK.z0 && kz < DECK.z1) kerbOk = false;
+          const lawn = l.id === "pool-link" || (l.id === "elena-north" && sm < GATE_S + 8.8);
+          const gardenGap = l.id === "cervantes" && side > 0 && Math.abs(toLocal(front,kx,kz)[0]) < 0.72;
+          if (gardenGap || lawn) kerbOk = false;
           if (kerbOk && runK === null) runK = s;
           if (!kerbOk) flushK(s);
           const wx = a[0] + d[0] * sm + n[0] * (l.front + 0.15);
@@ -1069,13 +1198,17 @@ export function buildArchitecture(M: Mats): Architecture {
           let wallOk = !inMass(wx, wz) && !inPassage(wx, wz) && !onPaving(wx, wz, 0.3);
           for (const o of LANES) if (o !== l && laneProject(o, wx, wz).d < o.front + 0.05) wallOk = false;
           if (Math.hypot(wx + 145.08, wz - 52.69) < 3.3) wallOk = false;
+          if (lawn || (l.id === "elena-north" && side > 0 && sm > 33) ||
+              (l.id === "cervantes" && side > 0 && acc + sm > 12.5)) wallOk = false;
           if (wallOk && runW === null) runW = s;
           if (!wallOk) flushW(s);
           // beds between kerb and frontage
           const bo = (l.hw + 0.15 + l.front) / 2;
           const bx = a[0] + d[0] * sm + n[0] * bo;
           const bz = a[1] + d[1] * sm + n[1] * bo;
-          if (kerbOk && !inMass(bx, bz) && !onPaving(bx, bz, 0.1) && Math.round(sm / stepL) % 2 === 0) {
+          const [along,across] = toLocal(RAMP,bx,bz);
+          const grass = along > -0.8 && along < 4.2 && across < -0.7 && across > -3;
+          if (!grass && kerbOk && !inMass(bx, bz) && !onPaving(bx, bz, 0.1) && Math.round(sm / stepL) % 2 === 0) {
             beds.push({ x: bx, z: bz, nx: n[0], nz: n[1], width: l.front - l.hw - 0.2, lane: l.id, s: acc + sm });
           }
         }

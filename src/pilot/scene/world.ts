@@ -3,14 +3,15 @@ import * as THREE from "three";
 import type { QualityPreset } from "../config";
 import { G } from "../render/globals";
 import { groundMaterial, type GroundUniforms } from "../render/materials/surfaces";
-import { toLocal, toWorld } from "../util/geom";
+import { MeshBuilder } from "../util/mesh";
+import { toLocal, toWorld, type Frame } from "../util/geom";
 import { buildArchitecture, onPaving, type Architecture } from "./architecture";
 import { buildFoliage } from "./foliage";
 import { makeMats, type Mats } from "./materials";
 import { buildPool } from "./pool";
 import { buildProps } from "./props";
 import {
-  DECK, FENCE, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, POOL_CIRCLES, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
+  RAMP, RUN, RISE, RISERS, GATE, DECK, FENCE, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, POOL_CIRCLES, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
   groundY, inEntrance, inPool, inRect, laneProject,
 } from "./site";
 import type { AirBox } from "../render/post/shafts";
@@ -47,8 +48,9 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   progress(0.05, "Laying the terracotta");
   const v4 = () => new THREE.Vector4();
   const gu: GroundUniforms = {
-    uLaneA: { value: Array.from({ length: 8 }, v4) },
-    uLaneB: { value: Array.from({ length: 8 }, v4) },
+    uGateway: { value: new THREE.Vector4(GATE.ox,GATE.oz,GATE.ax,GATE.az) },
+    uLaneA: { value: Array.from({ length: 12 }, v4) },
+    uLaneB: { value: Array.from({ length: 12 }, v4) },
     uRectA: { value: Array.from({ length: 8 }, v4) },
     uRectB: { value: Array.from({ length: 8 }, v4) },
     uRectC: { value: Array.from({ length: 8 }, v4) },
@@ -60,7 +62,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   let li = 0;
   for (const l of LANES) {
     let acc = 0;
-    for (let i = 0; i + 1 < l.pts.length && li < 8; i++) {
+    for (let i = 0; i + 1 < l.pts.length && li < gu.uLaneA.value.length; i++) {
       const a = l.pts[i];
       const b = l.pts[i + 1];
       gu.uLaneA.value[li].set(a[0], a[1], b[0], b[1]);
@@ -127,6 +129,26 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   }
   await tick();
 
+  // IMG_2286. Keep the tile shader in world space across all the treads.
+  const upper = new MeshBuilder();
+  const strip = (f: Frame, a: number, b: number, l: number, r: number, y: number, end = y) => {
+    const at = (s: number, c: number, h: number): [number, number, number] => {
+      const [x, z] = toWorld(f, s, c);
+      return [x, h, z];
+    };
+    upper.quad(at(a,l,y), at(a,r,y), at(b,r,end), at(b,l,end));
+  };
+  strip(RAMP, 0, RUN, -0.77, 0.02, 0, RISE);
+  RISERS.forEach((a,i) => strip(RAMP, a, RISERS[i+1] ?? RUN, 0.02, 0.77, RISE * (i+1) / RISERS.length));
+  strip(RAMP, RUN, 39.4, -1.12, 1.12, RISE);
+  strip(MIGUEL, -0.9, MIGUEL_LEN, -MIGUEL_HW, MIGUEL_HW, RISE + 0.001);
+  const inner = LANES.find(l => l.id === "miguel-inner")!;
+  const [first, last] = [inner.pts[0], inner.pts[2]];
+  upper.box(first[0]-1.8, 0, first[1]-0.65, last[0]+1.8, RISE, last[1]+1);
+  const raised = new THREE.Mesh(upper.build(), gmat);
+  raised.receiveShadow = true;
+  raised.name = "cervantes-upper-lane";
+  group.add(raised);
   progress(0.2, "Raising the walls");
   const arch = buildArchitecture(M);
   group.add(arch.group);
@@ -156,6 +178,10 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (!ok) for (const r of RECTS) if (inRect(r, x, z, -0.22)) ok = true;
     if (!ok && x > DECK.x0 + 0.25 && x < DECK.x1 && z > DECK.z0 + 0.25 && z < DECK.z1 - 0.25) ok = true;
     if (!ok) return false;
+    const [gateA, gateC] = toLocal(GATE,x,z);
+    if (gateA > -1 && gateA < 0.4 && Math.abs(gateC) > 0.51 && Math.abs(gateC) < 3.9) return false;
+    const [ma, mc] = toLocal(MIGUEL,x,z);
+    if (Math.abs(ma - MIGUEL_LEN + 0.15) < 0.36 && Math.abs(mc) > 0.9 && Math.abs(mc) < MIGUEL_HW + 0.3) return false;
     if (inPool(x, z, 0.45)) return false;
     for (const o of obstacles) if (Math.hypot(x - o.x, z - o.z) < o.r + 0.2) return false;
     for (const [x0, z0, x1, z1] of pool.fence) {

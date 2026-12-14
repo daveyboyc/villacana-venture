@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { MeshBuilder } from "../util/mesh";
 import { toWorld } from "../util/geom";
-import { MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "./site";
+import { RISE, MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "./site";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import type { PlantBall } from "./foliage";
@@ -53,6 +53,19 @@ function signTexture(text: string, w: number): THREE.CanvasTexture {
       g.fillText(word, x + width / 2, 50, width - 6);
       x += width + 12;
     }
+  }
+  if (text === "CALLE DE ELENA" || text === "CALLE MIGUEL 1 19") {
+    const dark = text.includes("MIGUEL");
+    const width = cw / text.length;
+    g.clearRect(0,0,cw,ch);
+    g.font = "bold " + Math.round(ch*0.81) + "px Georgia, serif";
+    [...text].forEach((letter,i)=>{
+      if (letter === " ") return;
+      g.fillStyle = dark ? "#181923" : "#fffced";
+      g.fillRect(i*width+1,0,width-2,ch);
+      g.fillStyle = dark ? "#fffced" : "#171827";
+      g.fillText(letter,(i+0.5)*width,ch*0.54,width-5);
+    });
   }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -116,9 +129,9 @@ export function buildProps(M: Mats, archi: Architecture): Props {
       balls.push({ x: bx, y: WALK_FLOOR + 0.81 + i * 0.23 + (c > 0 ? 0.12 : 0), z: bz, r: 0.34 + 0.03 * i, n: 235 });
     }
   }
-  for (const [a, c, big] of [[1.0, -MIGUEL_HW + 0.35, true], [6.4, MIGUEL_HW - 0.35, true], [5.6, -MIGUEL_HW + 0.3, false]] as const) {
+  for (const [a, c, big] of [[1.0, -MIGUEL_HW + 0.35, true], [0.85, MIGUEL_HW - 0.35, true], [5.6, -MIGUEL_HW + 0.3, false]] as const) {
     const [x, z] = toWorld(MIGUEL, a, c);
-    pot(x, 0, z, big, "none", !big);
+    pot(x, RISE, z, big, "none", !big);
   }
   // geranium pots on the junction steps and by doors along the lanes
   for (const [x, z] of [[-153.15, 60.55], [-151.45, 59.49], [-150.6, 46.7], [-158.6, 26.6], [-146.0, 47.6]] as const) pot(x, 0, z, false, "red");
@@ -126,31 +139,22 @@ export function buildProps(M: Mats, archi: Architecture): Props {
   // dark timber bench in the Calle Miguel passage (IMG_2541)
   {
     const b = new MeshBuilder();
-    const [x, z] = toWorld(MIGUEL, 3.9, MIGUEL_HW - 0.28);
+    const [x, z] = toWorld(MIGUEL, 5.75, MIGUEL_HW - 0.28);
     const ux = MIGUEL.ax;
     const uz = MIGUEL.az;
-    b.obox(x, z, ux, uz, 1.5, 0.42, 0.42, 0.46);
-    b.obox(x - MIGUEL.cx * 0.0, z, ux, uz, 1.5, 0.05, 0.75, 0.88);
+    for (let j=-2;j<=2;j++) b.obox(x+MIGUEL.cx*j*0.082,z+MIGUEL.cz*j*0.082,ux,uz,1.5,0.074,0.42,0.46);
+    for(const y of [0.55,0.67,0.79]) b.obox(x+MIGUEL.cx*0.17,z+MIGUEL.cz*0.17,ux,uz,1.5,0.045,y,y+0.105);
     for (const s of [-0.65, 0.65]) {
       b.obox(x + ux * s, z + uz * s, ux, uz, 0.06, 0.4, 0, 0.42);
       b.obox(x + ux * s + MIGUEL.cx * 0.17, z + uz * s + MIGUEL.cz * 0.17, ux, uz, 0.05, 0.05, 0.42, 0.9);
     }
-    const m = new THREE.Mesh(b.build(), M.timberBench);
+    const m = new THREE.Mesh(b.build().translate(0,RISE,0), M.timberBench);
     m.castShadow = true;
     m.receiveShadow = true;
     group.add(m);
     obstacles.push({ x: x + ux * 0.5, z: z + uz * 0.5, r: 0.35 }, { x: x - ux * 0.5, z: z - uz * 0.5, r: 0.35 });
   }
 
-  // red cast slot drain and inset slabs at the junction (IMG_2540), meter hatch at the walkway portal (IMG_2518)
-  {
-    const d = new MeshBuilder();
-    d.obox(-149.6, 54.9, 0.859, -0.512, 1.0, 0.14, -0.01, 0.006);
-    d.obox(-143.4, 51.7, 0.859, -0.512, 0.7, 0.12, -0.01, 0.006);
-    const m = new THREE.Mesh(d.build(), M.rubber);
-    m.receiveShadow = true;
-    group.add(m);
-  }
   // white-nosed steps at the start of Calle Elena south (IMG_2540, IMG_2327), seen from the junction
   {
     const st = new MeshBuilder();
@@ -177,37 +181,6 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     tm.castShadow = true;
     tm.receiveShadow = true;
     group.add(tm);
-  }
-  // lived-in clutter: coiled garden hoses on wall hooks, leaning brooms in recesses, spare saucers stacked by a bed
-  {
-    const broom = (x: number, z: number, y0: number, nx: number, nz: number, yaw: number) => {
-      const g = new THREE.Group();
-      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.3, 8), M.timber);
-      handle.position.y = 0.75;
-      const head = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 0.05), M.timberDark);
-      head.position.y = 0.12;
-      const brist = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.1, 0.045), M.coir);
-      brist.position.y = 0.05;
-      g.add(handle, head, brist);
-      g.position.set(x - nx * 0.18, y0, z - nz * 0.18);
-      g.rotation.set(0, yaw, 0, "YXZ");
-      g.rotateX(-0.2);
-      g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
-      group.add(g);
-    };
-    // Calle Miguel: broom in the corner by the far arch, stacked saucers by the bench
-    {
-      const [bx, bz] = toWorld(MIGUEL, 6.95, -MIGUEL_HW + 0.02);
-      broom(bx, bz, 0, MIGUEL.cx, MIGUEL.cz, Math.atan2(MIGUEL.ax, MIGUEL.az));
-      const sg = lathe([[0, 0], [0.16, 0], [0.2, 0.03], [0.19, 0.035], [0.15, 0.01], [0, 0.01]], 20);
-      const [sx, sz] = toWorld(MIGUEL, 2.9, MIGUEL_HW - 0.25);
-      for (let k = 0; k < 4; k++) {
-        const m = new THREE.Mesh(sg, M.pot);
-        m.position.set(sx, k * 0.022, sz);
-        m.castShadow = true;
-        group.add(m);
-      }
-    }
   }
   return { group, balls, obstacles };
 }

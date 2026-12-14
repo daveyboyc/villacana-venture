@@ -1,10 +1,11 @@
+import lawn from "../../../data/junction_lawns.json";
 import { toWorld } from "../util/geom";
 import * as THREE from "three";
 import { mulberry32, range, type Rng } from "../util/rng";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import { MeshBuilder } from "../util/mesh";
-import { DECK, FENCE, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR } from "./site";
+import { RAMP, GATE, RISE, DECK, FENCE, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR } from "./site";
 
 /** Accumulates instance transforms and colours for one geometry, then emits an InstancedMesh. */
 class Scatter {
@@ -334,6 +335,27 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     leafBall(x, range(courtRng, 3.12, 3.54), z, range(courtRng, 0.36, 0.67), 280, 2, leafS, 0.12, undefined, courtRng);
   }
 
+  // IMG_2800: a continuous fan-palm bed below the corner tile sign.
+  const planting = mulberry32(3164);
+  for(let j=0;j<7;j++){
+    const s=1.45+j*0.64;
+    const x=-145.1-0.5036*s-1.32, z=52.7-0.864*s+0.77;
+    const y=range(planting,0.39,0.7);
+    trunk(x,0,z,x,y,z,0.095,0.073);
+    for(let i=0;i<19;i++) place(fanS,x,y,z,-range(planting,0.2,1.32),2.4*i+j,0,
+      range(planting,0.51,0.86),green(planting,2));
+  }
+  for(const side of [-1,1]) for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
+    const [x,z]=toWorld(GATE,a,side*0.97);
+    for(const offset of [-0.23,0,0.23]) for(let i=0;i<32;i++)
+      place(bladeS,x+offset*GATE.ax,0.313,z+offset*GATE.az,-range(planting,0.18,1.35),2.4*i,0,
+      range(planting,0.25,0.49),green(planting,2).multiplyScalar(i%4 ? 1 : 2.4));
+  }
+  const standard = lawn.trees[0];
+  const [tx,tz] = standard.point;
+  trunk(tx,0,tz,tx,1.55,tz,0.068,0.044);
+  leafBall(tx,1.65,tz,0.65,820,1,leafS,0.08);
+  obstacles.push({x:tx,z:tz,r:0.14});
   // 1. Beds: clipped hedges, flowering shrubs, monstera / clivia clumps, fan palms (IMG_2686, 2540, 2973, 2967).
   const beds = archi.beds;
   let run = 0;
@@ -467,7 +489,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         else place(dryS, x, y + 0.012, z, -Math.PI / 2 + range(vr, -0.6, 0.6), vr() * 6.3, range(vr, -0.6, 0.6), range(vr, 0.07, 0.11), new THREE.Color(range(vr, 0.42, 0.58), range(vr, 0.28, 0.38), range(vr, 0.1, 0.16)));
       }
     };
-    corner(MIGUEL, MIGUEL_LEN, MIGUEL_HW, 0, 220);
+    corner(MIGUEL, MIGUEL_LEN, MIGUEL_HW, RISE, 64);
     // v6: drifts of fallen magenta bracts and curled dry leaves out on the tiles, sized to read in the hero views
     const dv = mulberry32(60613);
     const drift = (f: typeof WALK, a0: number, a1: number, hw: number, y: number, clumps: number) => {
@@ -492,7 +514,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         }
       }
     };
-    drift(MIGUEL, 1.0, MIGUEL_LEN - 0.3, MIGUEL_HW, 0, 9);
+    drift(MIGUEL, 1.0, MIGUEL_LEN - 0.3, MIGUEL_HW, RISE, 3);
   }
 
   // 2. Bougainvillea over walls: woody trunks plus cascading bract and leaf masses on the wall face and coping.
@@ -505,13 +527,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const uz = dz / len;
     const masses = Math.max(1, Math.floor(len / 3.2));
     for (let k = 0; k < masses; k++) {
-      if (rng() > 0.8) continue;
-      const s0 = (k + 0.5) * (len / masses) + range(rng, -0.6, 0.6);
-      const span = range(rng, 1.4, 2.6);
-      const bx = c.p[0] + ux * s0 + c.n[0] * 0.12;
-      const bz = c.p[1] + uz * s0 + c.n[1] * 0.12;
+      if (rng() > 0.8 && c.base === undefined) continue;
+      const s0 = (k + 0.5) * (len / masses) + (c.base === undefined ? range(rng, -0.6, 0.6) : 0);
+      const span = c.base === undefined ? range(rng, 1.4, 2.6) : len;
+      const bx = c.p[0] + ux * (c.stemAt ?? s0) + c.n[0] * 0.12;
+      const bz = c.p[1] + uz * (c.stemAt ?? s0) + c.n[1] * 0.12;
       if (isWalkable(bx, bz, 0.05)) continue;
-      const yb = Math.max(0, c.top - 2.6);
+      const yb = 0;
       // the woody trunk hugs the wall; short canes stay hidden inside the bract masses (no bare sticks poking out)
       trunk(bx - c.n[0] * 0.06, yb, bz - c.n[1] * 0.06, bx - c.n[0] * 0.04, c.top * 0.7, bz - c.n[1] * 0.04, 0.045, 0.028);
       for (let w = 0; w < 2; w++) {
@@ -523,7 +545,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       for (let j = 0; j < clusters; j++) {
         const t = range(rng, -0.5, 0.5) * span;
         const hang = Math.pow(rng(), 0.7);
-        const cy = c.top + 0.2 - hang * Math.min(2.4, c.top * 0.85) * (0.55 + 0.45 * Math.cos(t * 1.4));
+        const cy = c.top + 0.2 - hang * (c.base === undefined ? Math.min(2.4, c.top * 0.85) : c.top - c.base) * (0.55 + 0.45 * Math.cos(t * 1.4));
         if (cy < 0.25) continue;
         const cOut = 0.08 + range(rng, 0, 0.3) * (1 - hang * 0.6) + (cy > c.top - 0.25 ? range(rng, -0.35, 0.05) : 0);
         const cr = range(rng, 0.14, 0.26);
@@ -548,7 +570,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       }
       // galvanised training wires on the wall behind
       for (const wy of [1.2, 2.0, 2.8]) {
-        if (wy > c.top - 0.15 || wy < yb + 0.3) continue;
+        if (c.base !== undefined || wy > c.top - 0.15 || wy < yb + 0.3) continue;
         const wx = c.p[0] + ux * s0 + c.n[0] * 0.035;
         const wz = c.p[1] + uz * s0 + c.n[1] * 0.035;
         wires.obox(wx, wz, ux, uz, span + 0.4, 0.008, wy - 0.004, wy + 0.004);
@@ -700,6 +722,17 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     for (let s = 0.3; s < len; s += 0.6) obstacles.push({ x: x0 + ux * s, z: z0 + uz * s, r: dep * 0.5 + 0.05 });
   };
+  for(const [start,end,h] of [[-0.69,0.2,0.96],[0.2,3.1,1.27],[3.1,12,1.54],[12,19,1.42]]) {
+    hedgeRow(...toWorld(RAMP,start,1.23),...toWorld(RAMP,end,1.23),h,0.59);
+    for(let a=start+0.28;a<end;a+=0.47){
+      const [x,z]=toWorld(RAMP,a,1.11);
+      leafBall(x,h-0.1,z,0.24,95,0,leafS,0.072,{col:()=>new THREE.Color(0.36,0.45,0.84),frac:0.24,sc:flowerS,size:0.043});
+    }
+  }
+  for (const side of [-1,1]){
+    const a = toWorld(GATE,-0.3,side*1.6), b = toWorld(GATE,-3.7,side*1.6);
+    hedgeRow(...a,...b,side > 0 ? 1.1 : 0.74,0.68);
+  }
   hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7);
   hedgeRow(DECK.x0 + 0.5, DECK.z0 + 0.8, DECK.x0 + 0.5, DECK.z1 - 2.6, 0.95, 0.7);
   hedgeRow(DECK.x0 + 1.2, DECK.z0 + 0.5, DECK.x1 - 3.0, DECK.z0 + 0.5, 0.8, 0.6);

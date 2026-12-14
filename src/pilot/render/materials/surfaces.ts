@@ -322,6 +322,7 @@ vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
 `;
 
 export interface GroundUniforms {
+  uGateway: { value: THREE.Vector4 };
   uLaneA: { value: THREE.Vector4[] };
   uLaneB: { value: THREE.Vector4[] };
   uRectA: { value: THREE.Vector4[] };
@@ -343,7 +344,8 @@ export function groundMaterial(u: GroundUniforms): THREE.MeshStandardMaterial {
     physical: true,
     uniforms: u as unknown as Record<string, THREE.IUniform>,
     surface: TERRACOTTA_GLSL + /* glsl */ `
-uniform vec4 uLaneA[8]; uniform vec4 uLaneB[8];
+uniform vec4 uLaneA[12]; uniform vec4 uLaneB[12];
+uniform vec4 uGateway;
 uniform vec4 uRectA[8]; uniform vec4 uRectB[8]; uniform vec4 uRectC[8];
 uniform vec4 uMatA[4];
 uniform vec4 uPool[5];
@@ -377,7 +379,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float clayEdge = 10.0;
   float apronEdge = 10.0;
   float best = 9.0;
-  for (int i = 0; i < 8; i++) {
+  for (int i = 0; i < 12; i++) {
     if (uLaneB[i].x <= 0.0) continue;
     vec2 a = uLaneA[i].xy, b = uLaneA[i].zw;
     vec2 ab = b - a; float L = length(ab); vec2 d = ab / L;
@@ -410,6 +412,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     bool inF = p.x > uFence.x - 0.9 && p.x < uFence.y + 0.9 && p.y > uFence.z - 0.9 && p.y < uFence.w + 0.9;
     kind = inF ? 3.0 : 4.0;
   }
+  // Beyond the gate the lane becomes a band of broken limestone in lawn.
+  vec2 gDelta = p-uGateway.xy;
+  float garden = dot(gDelta,uGateway.zw);
+  if (garden < -0.14 && p.y > 9.4 && p.x < -156.0 && p.x > uFence.y+0.8) {
+    float link = length(p-vec2(-165.05,clamp(p.y,9.4,19.0)));
+    kind = (clayEdge < 0.36 || link < 0.66 || (p.x > -165.0 && p.y < 16.0)) ? 5.0 : 4.0;
+    edgeD = max(0.0,0.36-clayEdge);
+  }
+  vec2 riseStart = p-uLaneA[4].xy;
+  vec2 uphill = normalize(uLaneA[4].zw-uLaneA[4].xy);
+  vec2 verge = vec2(dot(riseStart,uphill),dot(riseStart,vec2(-uphill.y,uphill.x)));
+  if(kind==0.0 && verge.x > -0.8 && verge.x < 4.2 && verge.y < -0.7 && verge.y > -3.0) kind=4.0;
   float rough = 0.9, h = 0.0, glaze = 0.0;
   vec3 c;
   if (kind > 0.5 && kind < 1.5) {
@@ -468,6 +482,21 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     rough = mix(0.7 - 0.12 * id, 0.95, grout);
     // lippage, raking-light pores and a soft tumbled surface
     h = (-grout * 0.005 - pit * 0.0012) * resolved(0.01) + fbm2(p * 6.0 + id) * 0.0022 + (id2 - 0.5) * 0.0015 * (1.0 - grout) + vnoise2(p * 90.0) * 0.0004 * resolved(0.015);
+  } else if (kind > 4.5) {
+    vec2 q = p*vec2(2.5,3.1) + 0.045*vec2(fbm2(p*9.0),fbm2(p*9.0+3.8));
+    float d1=9.0,d2=9.0,tone=0.0;
+    for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){
+      vec2 cell=floor(q)+vec2(float(i),float(j));
+      vec2 r=cell+hash22(cell)*0.78+0.11-q;
+      float d=dot(r,r);
+      if(d<d1){d2=d1;d1=d;tone=hash21(cell+8.0);} else d2=min(d,d2);
+    }
+    float joint=1.0-smoothstep(0.016,0.045+g_fw*2.7,sqrt(d2)-sqrt(d1));
+    float grain=fbm2(p*8.0)+0.22*vnoise2(p*145.0);
+    c=mix(vec3(0.45,0.335,0.245),vec3(0.77,0.67,0.51),tone)*(0.76+0.39*grain);
+    c=mix(c,vec3(0.33,0.30,0.26),joint);
+    rough=0.86+0.09*joint;
+    h=0.004*grain+tone*0.002-joint*0.006;
   } else if (kind > 3.5) {
     c = lawn(p, rough, h);
   } else {
