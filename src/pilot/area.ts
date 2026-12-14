@@ -1,3 +1,4 @@
+import { at as gatePoint } from "./areas/MP2/plan";
 import { evaViews } from "./areas/W2/views";
 /** Pilot area: Elena covered walkway, Elena/Cervantes junction, Calle Miguel arch, north pool. */
 
@@ -41,6 +42,8 @@ export interface HeroCam {
  * Hero cameras. x, z and heading come from the phone pins in public/reference-index.json
  * (plus or minus 2 to 6 m); the solved IMG_2204 view is upstairs, distinct from the H8 deck camera.
  */
+const [gateX,gateZ]=gatePoint(-1.45,0);
+const [returnX,returnZ]=gatePoint(12,.14);
 export const HEROES: HeroCam[] = [
   { id: "H1", label: "Calle Elena", photo: "IMG_2520", x: -155.33, z: 38.82, yaw: 240.29, pitch: -10, fov: 65, shafts: 0.32, ev: 0.45, note: "Covered walkway from the portal steps, looking west to the arch" },
   { id: "H2", label: "Portal steps", photo: "IMG_2459", x: -153.56, z: 38.15, yaw: 240.29, pitch: -21, fov: 65, shafts: 0.32, ev: 0.45, note: "White-nosed steps and the red ramp at the walkway portal" },
@@ -69,6 +72,8 @@ export const HEROES: HeroCam[] = [
   ...evaViews,
   { id: "MP1", label: "West planter steps", photo: "IMG_2331", x: -138, z: 88.48, yaw: 249, pitch: -17, fov: 62, time: "midday", note: "Side flight and upper bank, estimated from the fork" },
   { id: "MP1R", label: "West planter return", photo: "IMG_2331", x: -142.64, z: 90.2, yaw: 70, pitch: -19, fov: 62, time: "midday", note: "Reverse check looking down towards the middle pool" },
+  { id: "MP2", label: "South gate gardens", photo: "IMG_2334", x: gateX, z: gateZ, yaw: 148.56, pitch: -12, fov: 62, y: 1.62, time: "midday", note: "Estimated sightline along the three planted borders" },
+  { id: "MP2R", label: "Garden lane return", photo: "IMG_2334", x: returnX, z: returnZ, yaw: 329, pitch: -11, fov: 62, y: 1.62, time: "midday", note: "Reverse check from the provisional Silvia approach" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {

@@ -1,3 +1,5 @@
+import { buildMP2 } from "../areas/MP2";
+import { frontageWalk, local as frontageLocal } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
 import { atGrille, b0Run, w1Walk } from "../areas/W1/plan";
@@ -158,6 +160,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
             upper.vertex([x1,0,z1],normal,RUN,0));
   RISERS.forEach((a,i) => strip(RAMP, a, RISERS[i+1] ?? RUN, 0.02, 0.77, RISE * (i+1) / RISERS.length));
   group.add(buildW1(M,gmat));
+  group.add(buildMP2(M,q.foliageDensity));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south
   // edge of Cervantes. The old rectangular overlap was only 1 mm deep.
@@ -230,7 +233,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     const [eva,side] = toLocal(EVA,x,z);
     if (eva>=0 && eva<sw.end && (side < -0.6 || side > sw.across[1]) && Math.abs(side)<1.4) return false;
     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
-    ok = access(x,z) ?? ok;
+    ok = frontageWalk(x,z) || (access(x,z) ?? ok);
     if (atGrille(x,z) || (!ok && !w1Walk(x,z))) return false;
     if (z>89 && z<101 && x<-134 && x>-140 &&
         (pointInPoly(x,z,westPlanter) || distToPolyline(x,z,westPlanter)<0.22)) return false;
@@ -308,6 +311,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (inEntrance(a, c) && Math.abs(c) > WALK_HW) return "tile";
     if (a > 0 && a < 1.65 && c > 0.12 && c < WALK_HW) return "rubber";
     for (const r of RECTS) if (inRect(r, x, z) && r.kind === 2) return "glaze";
+    if (frontageWalk(x,z) && frontageLocal(x,z)[0]>=.15) return "tile";
     if (onPoolDeck(x,z) || (z > 85 && x > -139)) return "deck";
     for (const l of LANES) if (laneProject(l, x, z).d < l.hw && l.kind === 2) return "glaze";
     return "tile";
