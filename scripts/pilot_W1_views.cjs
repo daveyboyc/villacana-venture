@@ -4,6 +4,16 @@ const fs = require("node:fs");
 const [out, light = "midday", stage] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
 const views = {
+  planterEast: [24.1, -0.43, 30, -43],
+  planterWest: [26.8, -0.43, 268, -41],
+  planterStart: [24.95, -0.52, 329, -67],
+  planterMiddle: [25.4, -0.52, 329, -67],
+  planterHandoff: [26.75, -0.52, 329, -67],
+  hedgeEast: [27.8, -0.43, 30, -43],
+  hedgeWest: [30.55, -0.43, 268, -41],
+  hedgeEnd: [29.2, -0.52, 329, -67],
+  hedgeCrown: [29.65, -0.52, 329, -67],
+  planterEnd: [25.9, -0.52, 329, -67],
   eave: [20,-.42,123,59],
   rim: [11.3,.44,296,-24],
   returnSouth: [6, -0.46, 92, 3],
@@ -88,6 +98,19 @@ if (process.env.SWEEP) {
             b = Math.cos(yaw);
           const pos = (s, o = 0) => [-194.62 + a * s + b * o, 82.22 - b * s + a * o];
           const floor = scene.getObjectByName("W1-paving");
+          // Probe the rendered soil from wall to inner rim, including the
+          // previously exposed paving just beyond the 25.78 m return.
+          const soil = scene.getObjectByName("W1-soil");
+          for (let i = 0; i < 97; i++) {
+            const s = 24.923 + i * 0.049;
+            const edge = -0.99 + 0.112 * Math.max(0, Math.min(1, (s - 24.95) / 0.83));
+            for (const o of [-1.88, -1.38, edge - 0.01]) {
+              const [x, z] = pos(s, o);
+              const hits = new T.Raycaster(new T.Vector3(x, 1, z), new T.Vector3(0, -1, 0)).intersectObject(soil);
+              if (hits.length !== 1 || Math.abs(hits[0].point.y - 0.69) > 0.001)
+                throw Error("planter soil gap or overlap " + [s, o, hits.length]);
+            }
+          }
           // Sweep both sides of the oblique junction, including the shared edge.
           const upper = scene.getObjectByName("cervantes-upper-lane");
           for (let i = 0; i < 21; i++)
