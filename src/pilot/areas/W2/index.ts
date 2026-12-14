@@ -31,6 +31,7 @@ export function buildW2(m:Mats) {
   strip(m.terracotta,20.78,23.61,-1.5,-1);
   strip(m.terracotta,11.45,16.3,-1.82,-1);
   strip(m.terracotta,9.9,11.48,-6,-1,.078);
+  strip(m.terracotta,5.95,7.05,1,3.6,.064);
   strip(m.terracotta,18.9,20.5,1,4.63,.064);
   // IMG_2706–07, 2553. Boundary stepped back to a second garden entrance.
   function wall(a:number,b:number,c:number,d:number,h=2) {
@@ -47,7 +48,11 @@ export function buildW2(m:Mats) {
   box(m.timber,11.54,11.64,-5.075,-4.125,.8,2.75);
   // Fascia returns and actual voids at the estimated passage and private thresholds.
   const y=.6;
-  wall(11.69,16.3,-3.52,-1.8,5.68);
+  wall(11.69,11.92,-3.52,-1.8,5.68);
+  wall(12.94,16.3,-3.52,-1.8,5.68);
+  box(m.timberDark,11.92,12.94,-3.52,-1.96,.72,2.91);
+  box(m.stucco,11.92,12.94,-3.52,-1.8,2.91,6.45);
+  box(m.terracotta,11.92,12.94,-2,-1.77,.56,.78);
   wall(16.3,20.78,-3.51,-1.5,5.65);
   wall(23.61,29.54,-3.51,-1.49,5.72);
   box(m.stucco,20.78,23.61,-3.52,-1.49,3.66,6.31);
