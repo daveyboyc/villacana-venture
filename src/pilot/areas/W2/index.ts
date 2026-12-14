@@ -28,6 +28,7 @@ export function buildW2(m:Mats) {
   strip(m.lawn,0,11.45,-6,-1,.07);
   strip(m.soil,0,15.19,1,3.6,.06);
   strip(m.soil,15.19,24.2,1,4.8,.06);
+  strip(m.terracotta,20.78,23.61,-1.5,-1);
   strip(m.terracotta,11.45,16.3,-1.82,-1);
   strip(m.terracotta,9.9,11.48,-6,-1,.078);
   strip(m.terracotta,18.9,20.5,1,4.63,.064);
@@ -51,7 +52,7 @@ export function buildW2(m:Mats) {
   wall(23.61,29.54,-3.51,-1.49,5.72);
   box(m.stucco,20.78,23.61,-3.52,-1.49,3.66,6.31);
   for(const [a,b] of [[16.3,20.78],[23.61,29.54]]){
-    const c=a>31?-1.81:-1.48;
+    const c=-1.5;
     box(m.painted,a,b,c,-1,0,floor(a)+.29);
     box(m.soil,a+.06,b-.06,c+.02,-1.07,floor(a)+.29,floor(a)+.30);
   }
@@ -61,14 +62,35 @@ export function buildW2(m:Mats) {
   box(m.painted,29.68,30.82,-1.8,-1.25,.5,.68);
   box(m.painted,29.68,30.82,-2.1,-1.57,.68,.82);
   batch(m.rubber).quad([30.82,.82,-1.81],[30.82,.54,-1.24],[32,.54,-1.44],[32,.82,-1.81]);
-  wall(24.24,25.01,1.04,3.43,5.68);
-  wall(26.02,28.65,1.04,3.43,5.68);
-  wall(29.84,32.04,1.04,3.43,5.68);
-  for(const [a,b,c] of [[25.01,26.02,1.04],[28.65,29.84,1.04],[32.04,32.94,.66]]){
-    box(m.timberDark,a,b,c+.15,3.42,.45,2.7);
-    box(m.stucco,a,b,c,3.42,2.7,6.26);
-    box(m.terracotta,a,b,c-.06,c+.18,.4,.61);
+  box(m.painted,30.82,32,-1.81,-1.44,.38,.54);
+  batch(m.painted).quad([32,.54,-1.44],[32,.82,-1.81],[32,.53,-1.81],[32,.52,-1.44]);
+  // The NW bed follows the taper. End against the gate pier, never across it.
+  strip(m.soil,32,end,-1.43,-1,.18,true);
+  batch(m.painted).quad([32,.4,-1+offset(32)],[end,.4,-1+offset(end)],
+    [end,floor(end)+.18,-1+offset(end)],[32,floor(32)+.18,-1+offset(32)]);
+  wall(34.18,end,-2.32,-1.91,2.27);
+  wall(32.94,end,.19,1.19,2.27);
+  strip(m.terracotta,29.5,end,1,1.5,0,true);
+  strip(m.terracotta,29.5,32,-1.43,-1,0,true);
+  // IMG_2708: low wall and separate timber gate before the stair recess.
+  wall(24.24,25.01,1.04,1.23,2.08);
+  wall(26.02,28.65,1.04,1.23,2.08);
+  wall(24.24,24.44,1.23,3.43,2.08);
+  wall(24.24,28.65,3.14,3.43,5.68);
+  box(m.timberDark,25.01,26.02,1.14,1.24,.5,2.68);
+  for(let i=0;i<30;i++){
+    const s=24.82+i*.047;
+    box(m.painted,s,s+.047,.98,1.32,2.66,2.91-.31*(s-25.5)**2);
   }
+  wall(29.84,32.04,.99,3.43,5.68);
+  box(m.stucco,28.65,29.84,1.04,3.42,3.01,6.26);
+  box(m.timberDark,28.65,29.84,1.92,3.42,.45,3.01);
+  box(m.painted,28.65,29.84,.93,1.96,.45,.71);
+  box(m.painted,28.65,29.84,1.22,1.96,.71,.87);
+  box(m.stucco,28.42,28.65,1.04,3.43,.42,6.26);
+  box(m.timberDark,32.04,32.94,.61,3.42,.45,2.7);
+  box(m.stucco,32.04,32.94,.46,3.42,2.7,6.26);
+  box(m.terracotta,32.04,32.94,.43,.66,.4,.57);
   // D2 owns the tangent arc. The transverse drains are independent of that arc.
   for(const s of [.45,26.08])strip(m.ironBlack,s-.066,s+.066,-1,1,.002);
   for(const [mat,b] of banks){
