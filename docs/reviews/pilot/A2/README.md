@@ -4,7 +4,7 @@ Pilot base 44c091f, runtime 499a888. This is a construction check. The reference
 
 ## Reference and limits
 
-Compare [Inspect Layout](../W1/inspect-layout.jpg), [details](../W1/inspect-details.jpg), [W1 plan](../W1/plan.jpg) and [W2 plan](../W2/plan.jpg). IMG_2267/2268, 2281 and 2275 locate the Dalí approach and crossing. IMG_2274/2468 show planted cover and four columns of paving along Cervantes. They cannot fix the concealed soil section. IMG_3091 shows Miguel's grille. IMG_2708/2709 separate the W2 raised porch and drain from a through route. #153 supports finite returns and consistent corner heights. Its Elena dimensions do not transfer here.
+Compare [Inspect Layout](../W1/inspect-layout.jpg), [details](../W1/inspect-details.jpg), [W1 plan](../W1/plan.jpg) and [W2 plan](../W2/plan.jpg). IMG_2267/2268, 2281 and 2275 locate the Dalí approach and crossing. IMG_2274/2468 show planted cover and four columns of paving along Cervantes. They cannot fix the concealed soil section. IMG_3091 shows the Miguel lettering, shutter and curved hood. IMG_3093 shows the projecting grille. IMG_2708/2709 separate the W2 raised porch and drain from a through route. #153 supports finite returns and consistent corner heights. Its Elena dimensions do not transfer here.
 
 * Keep #383 placement under its defect owner. Carry separate closed soil and rim sections through W1 stations 11.50, 24.95 and 25.78 m. Soil continues to 29.65. Model rim rises from .707 to .800 over the last .83 m with soil at .690 and route at .600. Compare the taper from each end below. No intervening end caps or visible break at the station.
 * The W1 window panels use explicit openings. Reviewer B reproduced two coincident undersides .52 m above (s 14.30, c 1.049, y 1.94). A perimeter notch lets the first curved hood own its soffit. The same upward ray now hits once at 2.46. Repeat-closed outlines also use the normalized vertex list for triangulation.
@@ -13,7 +13,7 @@ Compare [Inspect Layout](../W1/inspect-layout.jpg), [details](../W1/inspect-deta
 
 ## Midday comparison
 
-Identical W1 view script and lens on both builds. Poses are local station, offset, yaw and pitch in metres and degrees. Ordinary views should remain visually stable. The ray checks isolate hidden surfaces.
+Identical W1 view script and lens (78° field of view, 1.62 m eye height) on both builds. Poses are local station, offset, yaw and pitch in metres and degrees. Ordinary views should remain visually stable. The ray checks isolate hidden surfaces.
 
 | View | Base | Candidate |
 |---|---|---|
