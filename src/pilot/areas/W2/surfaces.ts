@@ -11,13 +11,13 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   Tile t=tileLattice(p,vec2(pitch),0.);
   float id=hash21(t.id);
   float fine=vnoise2(p*184.);
-  float patch=fbm2(p*4.2+id*12.);
+  float mottle=fbm2(p*4.2+id*12.);
   float joint=porch?.004:.014;
   float edge=t.edge+(fine-.5)*.004;
   float clay=smoothstep(joint-.65*fw,joint+.65*fw+.002,edge);
   float lip=smoothstep(.011,.026,edge);
   vec3 col=mix(vec3(.42,.164,.095),vec3(.61,.295,.182),id);
-  col*=.79+.37*patch+.09*fine;
+  col*=.79+.37*mottle+.09*fine;
   float pits=smoothstep(.78,.91,fine)*(1.-smoothstep(.003,.012,fw));
   float wear=fbm2(p*2.6+4.);
   col*=1.-.48*pits-.28*smoothstep(.61,.79,wear);
@@ -34,6 +34,6 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     s.albedo=mortar*(.64+.52*fine);s.height=.002*fine;
   }
   s.ao=1.-.38*smoothstep(.84,1.,abs(uv.y))*(1.-step(1.001,abs(uv.y)));
-  s.rough=.91-.24*clay+.09*patch;
+  s.rough=.91-.24*clay+.09*mottle;
   return s;
 }`});
