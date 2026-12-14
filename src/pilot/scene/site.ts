@@ -1,3 +1,4 @@
+import { westGrade, rise as poolRise } from "../areas/MP1/grade";
 import { height } from "../areas/W2/plan";
 import sw from "../../../data/middle_pool_steps.json";
 import courtyard from "../../../data/middle_pool_north.json";
@@ -57,6 +58,7 @@ export const SOUTH_LANE: Lane = {
 // Pilot-only inference. The long courtyard hole of 6265801UF1366N_part5
 // leads towards the IMG_2546–49 pins. The exit through the block is not solved.
 export const EVA = frameFrom(sw.foot as P2, [sw.toward[0]-sw.foot[0],sw.toward[1]-sw.foot[1]]);
+export const bank = westGrade(SIDE_STAIR,EVA);
 export const EVA_END = 15.8;
 export const LINK: P2 = [-154.45,99.4];
 const outlet = toWorld(EVA,EVA_END,0);
@@ -181,7 +183,9 @@ export function groundY(x: number, z: number): number {
   if (a > WALK_COURT.a1 && a <= WALK_GARDEN.a1 + 0.3 && Math.abs(c) <= WALK_GARDEN.hw + 0.3) return WALK_FLOOR;
   const [u,v] = toLocal(SIDE_STAIR,x,z);
   if (u >= 0 && u <= courtyard.steps.end && Math.abs(v) <= courtyard.steps.width/2)
-    return 0.5 * courtyard.steps.risers.filter(r => u >= r).length / courtyard.steps.count;
+    return poolRise * courtyard.steps.risers.filter(r => u >= r).length / courtyard.steps.count;
+  const grade = bank.height(x,z);
+  if (grade !== undefined) return grade;
   const [s, across] = toLocal(RAMP, x, z);
   if (s > 0 && Math.abs(across) < 2.2) {
     if (s >= RUN) return RISE;

@@ -1,3 +1,4 @@
+import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
 import { atGrille, b0Run, w1Walk } from "../areas/W1/plan";
 import { streetTiles } from "../areas/W2/views";
@@ -20,7 +21,7 @@ import { buildPool } from "./pool";
 import { buildProps } from "./props";
 import {
   SOUTH, EVA, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
-  groundY, inEntrance, inPool, inRect, laneProject,
+  bank, groundY, inEntrance, inPool, inRect, laneProject,
 } from "./site";
 import type { AirBox } from "../render/post/shafts";
 import { buildMotes } from "./motes";
@@ -186,6 +187,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     return [x+INNER.ax*distance,RISE,z+INNER.az*distance];
   };
   upper.quad(evaMouth(-1.27,true),evaMouth(1.27,true),evaMouth(1.27,false),evaMouth(-1.27,false));
+  bank.draw(upper);
   const raised = new THREE.Mesh(upper.build(), gmat);
   raised.receiveShadow = true;
   raised.name = "cervantes-upper-lane";
@@ -224,7 +226,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       ok = onPoolDeck(x,z) || (x > -137.58 + Math.max(0,z-89.43)*0.45 && x < -121 && z > 86.3 && z < 98);
     }
     const [stair, offset] = toLocal(SIDE_STAIR,x,z);
-    if (stair >= -0.56 && stair < 4.28 && Math.abs(offset) < 0.31) ok = true;
+    if (stair >= -0.56 && stair < landingEnd - 0.22 && Math.abs(offset) < 0.31) ok = true;
     const [eva,side] = toLocal(EVA,x,z);
     if (eva>=0 && eva<sw.end && (side < -0.6 || side > sw.across[1]) && Math.abs(side)<1.4) return false;
     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
