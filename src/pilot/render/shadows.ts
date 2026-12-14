@@ -62,8 +62,10 @@ export interface ShadowFit {
  * Fit the sun's orthographic shadow camera to the pilot bounds. The camera's xy covers only the receivers (the
  * bounds); its depth range reaches out to casters in the backdrop that throw long low-sun shadows into the bounds.
  */
-export function fitSunShadow(light: THREE.DirectionalLight, sunDir: THREE.Vector3, size: number): ShadowFit {
-  const target = new THREE.Vector3((BOUNDS.x0 + BOUNDS.x1) / 2, 2, (BOUNDS.z0 + BOUNDS.z1) / 2);
+export function fitSunShadow(light: THREE.DirectionalLight, sunDir: THREE.Vector3, size: number, area?: typeof BOUNDS): ShadowFit {
+  const bounds = area ?? BOUNDS;
+  const backdrop = area ?? BACKDROP;
+  const target = new THREE.Vector3((bounds.x0 + bounds.x1) / 2, 2, (bounds.z0 + bounds.z1) / 2);
   light.target.position.copy(target);
   light.target.updateMatrixWorld();
   const center = target.clone().addScaledVector(sunDir, 200);
@@ -74,8 +76,8 @@ export function fitSunShadow(light: THREE.DirectionalLight, sunDir: THREE.Vector
   cam.lookAt(target);
   cam.updateMatrixWorld(true);
   const inv = cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
-  const recv = [BOUNDS.x0 - 3, BOUNDS.x1 + 3];
-  const recvZ = [BOUNDS.z0 - 3, BOUNDS.z1 + 3];
+  const recv = [bounds.x0 - 3, bounds.x1 + 3];
+  const recvZ = [bounds.z0 - 3, bounds.z1 + 3];
   let x0 = Infinity,
     x1 = -Infinity,
     y0 = Infinity,
@@ -83,7 +85,7 @@ export function fitSunShadow(light: THREE.DirectionalLight, sunDir: THREE.Vector
   const v = new THREE.Vector3();
   for (const x of recv)
     for (const z of recvZ)
-      for (const y of [-0.5, 8]) {
+      for (const y of [area ? -4 : -0.5, 8]) {
         v.set(x, y, z).applyMatrix4(inv);
         x0 = Math.min(x0, v.x);
         x1 = Math.max(x1, v.x);
@@ -92,9 +94,9 @@ export function fitSunShadow(light: THREE.DirectionalLight, sunDir: THREE.Vector
       }
   let zn = Infinity,
     zf = -Infinity;
-  for (const x of [BACKDROP.x0, BACKDROP.x1])
-    for (const z of [BACKDROP.z0, BACKDROP.z1])
-      for (const y of [-1, 14]) {
+  for (const x of [backdrop.x0, backdrop.x1])
+    for (const z of [backdrop.z0, backdrop.z1])
+      for (const y of [area ? -4 : -1, 14]) {
         v.set(x, y, z).applyMatrix4(inv);
         zn = Math.min(zn, -v.z);
         zf = Math.max(zf, -v.z);
