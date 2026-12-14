@@ -1,3 +1,7 @@
+import junction from "../../../data/elena_junction_details.json";
+import bedsSouth from "../../../data/elena_south_beds.json";
+import { lawns } from "./south";
+import { onPoolDeck } from "./poolPlan";
 import lawn from "../../../data/junction_lawns.json";
 import { toWorld } from "../util/geom";
 import * as THREE from "three";
@@ -5,7 +9,7 @@ import { mulberry32, range, type Rng } from "../util/rng";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import { MeshBuilder } from "../util/mesh";
-import { RAMP, GATE, RISE, DECK, FENCE, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR } from "./site";
+import { EVA, INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR } from "./site";
 
 /** Accumulates instance transforms and colours for one geometry, then emits an InstancedMesh. */
 class Scatter {
@@ -663,7 +667,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
   tree(-149.3, 37.0, 4.6, 2.6, true);
   tree(-147.2, 42.8, 4.2, 2.4, true);
-  tree(-168.46, 11.2, 6.0, 3.4, false);
+  tree(-168.46, 11.7, 6.0, 3.4, false);
   tree(-163.0, 15.9, 5.2, 3.0, false);
   tree(-175.35, 7.0, 4.4, 3.0, true);
   tree(-157.2, 61.8, 4.0, 2.2, true);
@@ -682,26 +686,27 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     obstacles.push({ x, z, r: 0.35 * s + 0.2 });
   };
-  const strelitzia = (x: number, z: number) => {
+  const strelitzia = (x: number, z: number, scale = 1) => {
     for (let k = 0; k < 12; k++) {
       const yaw = rng() * 6.3;
       const tilt = range(rng, 0.1, 0.6);
-      trunk(x, 0, z, x + Math.sin(yaw) * Math.sin(tilt) * 0.5, Math.cos(tilt) * 0.5, z + Math.cos(yaw) * Math.sin(tilt) * 0.5, 0.012, 0.01);
-      place(bladeS, x + Math.sin(yaw) * Math.sin(tilt) * 0.5, Math.cos(tilt) * 0.5, z + Math.cos(yaw) * Math.sin(tilt) * 0.5, -tilt - 0.2, yaw, range(rng, -0.3, 0.3), range(rng, 0.5, 0.75), green(rng, 0));
+      trunk(x, 0, z, x + Math.sin(yaw) * Math.sin(tilt) * 0.5 * scale, Math.cos(tilt) * 0.5 * scale, z + Math.cos(yaw) * Math.sin(tilt) * 0.5 * scale, 0.012 * scale, 0.01 * scale);
+      place(bladeS, x + Math.sin(yaw) * Math.sin(tilt) * 0.5 * scale, Math.cos(tilt) * 0.5 * scale, z + Math.cos(yaw) * Math.sin(tilt) * 0.5 * scale, -tilt - 0.2, yaw, range(rng, -0.3, 0.3), range(rng, 0.5, 0.75) * scale, green(rng, 0));
     }
-    for (let k = 0; k < 4; k++) place(flowerS, x + range(rng, -0.25, 0.25), range(rng, 0.85, 1.1), z + range(rng, -0.25, 0.25), 0, rng() * 6, 1.4, 0.06, new THREE.Color(0.8, 0.28, 0.03));
+    for (let k = 0; k < 4; k++) place(flowerS, x + range(rng, -0.25, 0.25), range(rng, 0.85, 1.1) * scale, z + range(rng, -0.25, 0.25), 0, rng() * 6, 1.4, 0.06, new THREE.Color(0.8, 0.28, 0.03));
     obstacles.push({ x, z, r: 0.4 });
   };
   // short feather palms on the pool lawn, framing the deck (IMG_2204)
   tallPalm(-169.9, 11.6, 5.4);
   tallPalm(-169.7, 28.4, 4.3);
-  strelitzia(-178.87, 27.6);
+  strelitzia(-178.87, 26.5, 2.4);
+  strelitzia(-178.15, 26.19, 2.1);
   strelitzia(-172.2, 28.4);
   agave(-178.0, 28.1, 0.75);
   agave(-183.1, 12.5, 0.9);
   agave(-169.4, 12.2, 0.7);
 
-  // pool garden: clipped hedges round the lawn and a lawn of tufts outside the fence (IMG_2204)
+  // pool garden: clipped hedges round the lawn and a lawn of tufts outside the deck (IMG_2204)
   const hedgeRow = (x0: number, z0: number, x1: number, z1: number, h: number, dep: number) => {
     const len = Math.hypot(x1 - x0, z1 - z0);
     const ux = (x1 - x0) / len;
@@ -741,11 +746,90 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     for (let k = 0; k < n; k++) {
       const x = range(rng, DECK.x0 + 0.9, DECK.x1 - 0.3);
       const z = range(rng, DECK.z0 + 0.9, DECK.z1 - 1.0);
-      if (x > FENCE.x0 - 0.9 && x < FENCE.x1 + 0.9 && z > FENCE.z0 - 0.9 && z < FENCE.z1 + 0.9) continue;
+      if (onPoolDeck(x,z)) continue;
       const g = new THREE.Color(range(rng, 0.05, 0.1), range(rng, 0.12, 0.2), range(rng, 0.025, 0.045));
       place(tuftS, x, 0, z, range(rng, -0.35, 0.35), rng() * 6.3, range(rng, -0.3, 0.3), range(rng, 0.06, 0.11), g);
     }
   }
+
+  // IMG_2330/2261. Keep the tiled spur between the lawns open, with
+  // clipped crowns overhanging the white kerbs and a pair of cypresses.
+  for (const t of lawn.trees.slice(1)) {
+    const [x,z] = t.point;
+    trunk(x,0,z,x,t.trunk+0.54,z,0.065,0.04);
+    leafBall(x,t.trunk+t.crownHeight/2,z,t.crown/2,960,1,leafS,0.076);
+    obstacles.push({x,z,r:0.15});
+  }
+  for(const t of junction.cypresses) cypress(t.at[0],t.at[1],t.height);
+  for(const bed of bedsSouth.planters) {
+    const offset=(bed.o[0]+bed.o[1])/2;
+    hedgeRow(...toWorld(SOUTH,bed.s[0],offset),...toWorld(SOUTH,bed.s[1],offset),bed.planting.height,0.34);
+    for(let s=bed.s[0]+0.2;s<bed.s[1];s+=0.37) {
+      const [x,z]=toWorld(SOUTH,s,offset);
+      leafBall(x,range(planting,1.14,1.38),z,0.245,126,0,leafS,0.068,
+        {col:()=>new THREE.Color(0.85,0.15,0.025),frac:0.12,sc:flowerS,size:0.044});
+    }
+  }
+  for(const ring of lawns) {
+    const [a,b,c,d]=ring;
+    for(let i=0;i<3800*D;i++) {
+      const u=rng(),v=rng();
+      const interp=(k:number)=>(1-v)*(a[k]+(b[k]-a[k])*u)+v*(d[k]+(c[k]-d[k])*u);
+      place(tuftS,interp(0),0.098,interp(1),range(rng,-0.38,0.38),rng()*6.28,0,range(rng,0.035,0.076),green(rng,2));
+    }
+  }
+  // IMG_2545–48: large leaves reaching over the raised walk, and two
+  // trailing baskets fixed to the return passage lintel.
+  for(const side of [-1,1]) {
+    const [x,z]=toWorld(INNER,-1.55,side*1.34);
+    for(let j=0;j<24;j++) place(bigLeafS,x,RISE+0.08,z,-range(planting,0.14,0.83),j*2.4,0,range(planting,0.65,1.42),green(planting,0));
+    const [bx,bz]=toWorld(INNER,INNER_LENGTH-1.65,side*0.83);
+    wires.obox(bx,bz,1,0,0.013,0.013,2.82,3.46);
+    leafBall(bx,2.78,bz,0.36,325,1,leafS,0.075);
+    for(let i=0;i<6;i++) {
+      const a=i*2.39;
+      for(let j=0;j<11;j++) place(leafS,bx+Math.cos(a)*0.22,2.73-j*0.05,bz+Math.sin(a)*0.22,2.1,a+j,0,0.135,green(planting,0));
+    }
+  }
+  for (const s of [-1,1]) {
+    hedgeRow(...toWorld(EVA,3.78,1.4*s),...toWorld(EVA,13.52,1.4*s),s>0?1.73:1.31,0.53);
+  }
+  // Courtyard landmarks o34–38. O35 falls on the walking line, so the
+  // existing clearance check keeps that uncertain tree out of the opening.
+  tallPalm(-122.57,81.95,7.1);
+  tree(-138.07,82.45,4.3,2.2,true);
+  tree(-142.07,86.45,5.7,3.4,false);
+  tree(-139.07,98.45,5.5,2.6,false);
+  tree(-126.07,103.95,5.8,3.45,false);
+  // IMG_2245: the model's o31–33 pins fall on or beside the path.
+  // Keep the clumps in the adjacent bed, clear of the walking surface.
+  for(const [x,z] of [[-138.53,90.98],[-138.0,92.04],[-137.45,93.42]]) strelitzia(x,z,2.6);
+  hedgeRow(-138.64,90.42,-134.84,98.71,1.44,0.8);
+  for(let k=0;k<32;k++) {
+    const t=k/32;
+    const x=-138.39+t*3.68, z=90.36+t*8.22;
+    leafBall(x,range(planting,1.27,1.48),z,range(planting,0.21,0.32),90,1,leafS,0.085,
+      {col:()=>new THREE.Color(0.71,0.024,0.04),frac:0.085,sc:flowerS,size:0.057});
+  }
+  // Wrap the flowering hedge around the return above the Eva steps.
+  hedgeRow(-134.96,98.59,-136.61,99.59,1.42,0.66);
+  for (let i=0;i<9;i++) {
+    leafBall(-134.95-i*0.2,1.37,98.66+i*0.12,0.235,80,1,leafS,0.08,
+      {col:()=>new THREE.Color(0.71,0.024,0.04),frac:0.09,sc:flowerS,size:0.055});
+  }
+  hedgeRow(-135.95,83.3,-125,82.1,1.15,0.65);
+  hedgeRow(-124.9,82.1,-118.3,83.5,1.14,0.69);
+  hedgeRow(-118.2,86.22,-117.1,93.57,1.04,0.85);
+  hedgeRow(-118.6,94.7,-127.7,100.67,0.87,0.62);
+  // Bird of paradise, garden beds and the palms behind the far patios.
+  for (const [x,z] of [[-123.85,82.46],[-121.22,82.97],[-118.35,87.51],[-118.17,88.23]]) strelitzia(x,z,2.38);
+
+  // Continue the gardens beyond the eastern gate and the Eva sightline.
+  tree(-112.4,84.9,5.7,3.3,false);
+  tallPalm(-111.8,89.3,8.7);
+  cypress(-115.2,86.8,5.4);
+  tree(-153.9,112.1,5.7,3.1,false);
+  hedgeRow(-156.2,114.4,-149.4,113.6,1.6,0.88);
 
   // 4. Meshes.
   const out = [

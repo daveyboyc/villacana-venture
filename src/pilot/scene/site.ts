@@ -1,3 +1,5 @@
+import sw from "../../../data/middle_pool_steps.json";
+import courtyard from "../../../data/middle_pool_north.json";
 /**
  * Pilot site layout in repo metres (+x east, +z south, compass heading h points along (sin h, -cos h)).
  *
@@ -8,6 +10,7 @@
  */
 import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 
+import beds from "../../../data/elena_south_beds.json";
 import north from "../../../data/elena_north.json";
 import steps from "../../../data/cervantes_elena_steps.json";
 import walkway from "../../../data/elena_walkway.json";
@@ -39,6 +42,28 @@ export const RISE = 0.6;
 export const RUN = steps.end;
 export const RISERS = steps.risers;
 
+const {foot,toward} = courtyard.steps;
+export const SIDE_STAIR = frameFrom(foot as P2, [toward[0]-foot[0],toward[1]-foot[1]]);
+export const SOUTH = frameFrom(beds.axis.origin as P2, beds.axis.along as P2);
+// Elena south, public/map/skeleton.json. The walking surface stays level
+// through the pergola to the west side of the middle pool.
+export const SOUTH_LANE: Lane = {
+  id: "elena-south", name: "Calle Elena (south)",
+  pts: [beds.axis.origin as P2, [-136.86,84.98], [-137.76,89.43], [-133.41,99.07]],
+  hw: 0.75, front: 1.37, walk: [0,99], kind: 1,
+};
+// Pilot-only inference. The long courtyard hole of 6265801UF1366N_part5
+// leads towards the IMG_2546–49 pins. The exit through the block is not solved.
+export const EVA = frameFrom(sw.foot as P2, [sw.toward[0]-sw.foot[0],sw.toward[1]-sw.foot[1]]);
+export const EVA_END = 15.8;
+export const LINK: P2 = [-154.45,99.4];
+const outlet = toWorld(EVA,EVA_END,0);
+export const INNER = frameFrom(LINK,[outlet[0]-LINK[0],outlet[1]-LINK[1]]);
+export const INNER_LENGTH = Math.hypot(outlet[0]-LINK[0],outlet[1]-LINK[1]);
+export const EVA_LANE: Lane = {
+  id: "eva-west", name: "Calle Eva", pts: [SOUTH_LANE.pts[3],sw.foot as P2,outlet],
+  hw: 1.0, front: 1.8, walk:[0,99], kind: 1,
+};
 export const LANES: Lane[] = [
   { id: "pool-link", name: "North pool path", pts: [[-168.6, 19.7], [-164.75, 18.93]], hw: 0.8, front: 2.2, walk: [0, 99], kind: 1 },
   { id: "elena-north", name: "Calle Elena", pts: [north.lane.from as P2, north.lane.to as P2], hw: 0.75, front: 2.0, walk: [0, 99], kind: 1 },
@@ -51,8 +76,9 @@ export const LANES: Lane[] = [
     walk: [7.5, 54.5],
     kind: 1,
   },
-  { id: "elena-south", name: "Calle Elena (south)", pts: [[-153.67, 57.81], [-149.0, 65.4]], hw: 0.75, front: 1.9, walk: [0, 2.3], kind: 1 },
-  { id: "miguel-inner", name: "Calle Miguel inner walk", pts: [[-168.53, 75.51], [-163.6, 83.7], [-162.4, 86.6]], hw: 0.85, front: 2.3, walk: [0, 9.6], kind: 2 },
+  SOUTH_LANE,
+  { id: "miguel-inner", name: "Calle Miguel inner walk", pts: [[-168.53, 75.51], [-163.6, 83.7], LINK], hw: 0.85, front: 2.3, walk: [0, 99], kind: 2 },
+  EVA_LANE,
 ];
 
 /** Covered walkway frame (data/elena_walkway.json): along runs west-south-west from the lane-side portal. */
@@ -89,46 +115,19 @@ export const WALK_GARDEN = { a0: WALK_COURT.a1, a1: WALK_COURT.a1 + 5, hw: 1.7, 
 
 /** Calle Miguel covered passage: from Cervantes south-south-east into the block (IMG_2541 heading 160). */
 export const MIGUEL: Frame = frameFrom([-170.75, 68.45], [0.3, 0.954]);
+// Keep the near arch and its returns off the full width of Cervantes.
+export const MIGUEL_START = 1.15;
 export const MIGUEL_LEN = 7.4;
 export const MIGUEL_HW = 1.45;
 export const MIGUEL_CEIL = RISE + 2.85;
 
-/** North pool: centre of the registry ring (x -182.5..-172.3, z 15.1..25.2); clover from five circles. */
-export const POOL_C: P2 = [-177.4, 20.15];
-export const POOL_CIRCLES: [number, number, number][] = [
-  [0, 0, 3.55],
-  [-2.45, 0, 2.6],
-  [2.45, 0, 2.6],
-  [0, -2.45, 2.6],
-  [0, 2.45, 2.6],
-];
+export { inPool } from "./poolPlan";
+export const POOL_C: P2 = [-176.66,20.09];
+export const MIDDLE_C: P2 = [-128.57,91.95];
 export const POOL_WATER_Y = -0.16;
 export const POOL_DEPTH = 1.35;
-/** pool deck (travertine), walkable */
+/** Walkable garden envelope, independent of the fitted paving edge. */
 export const DECK = { x0: -185.0, x1: -168.3, z0: 10.6, z1: 29.4 };
-/** glass fence rectangle around the pool, gate on the east side */
-export const FENCE = { x0: -183.7, x1: -171.0, z0: 13.6, z1: 26.7, gate: [18.9, 21.3] as [number, number] };
-
-export function poolRadius(theta: number): number {
-  // star-shaped union of circles seen from the centre: largest r where the ray is still inside
-  const dx = Math.cos(theta);
-  const dz = Math.sin(theta);
-  let best = 0;
-  for (const [cx, cz, r] of POOL_CIRCLES) {
-    const b = cx * dx + cz * dz;
-    const cc = cx * cx + cz * cz - r * r;
-    const disc = b * b - cc;
-    if (disc >= 0) best = Math.max(best, b + Math.sqrt(disc));
-  }
-  return best;
-}
-
-export function inPool(x: number, z: number, margin = 0): boolean {
-  const lx = x - POOL_C[0];
-  const lz = z - POOL_C[1];
-  for (const [cx, cz, r] of POOL_CIRCLES) if ((lx - cx) ** 2 + (lz - cz) ** 2 < (r + margin) ** 2) return true;
-  return false;
-}
 
 /** Oriented rectangles (in a frame) that are walkable paving. */
 export interface RectArea {
@@ -147,9 +146,10 @@ export const RECTS: RectArea[] = [
   { id: "walk-apron", f: WALK, a0: WALK_APRON.a0, a1: 0.02, c0: -WALK_HW, c1: WALK_HW, kind: 1, y: 0 },
   { id: "walkway", f: WALK, a0: 0, a1: WALK_LEN, c0: -WALK_HW, c1: WALK_HW, kind: 2, y: WALK_FLOOR },
   { id: "walk-court", f: WALK, a0: WALK_COURT.a0, a1: WALK_COURT.a1, c0: -WALK_COURT.hw, c1: WALK_COURT.hw, kind: 2, y: WALK_FLOOR },
-  { id: "miguel", f: MIGUEL, a0: -0.6, a1: MIGUEL_LEN, c0: -MIGUEL_HW, c1: MIGUEL_HW, kind: 2, y: RISE },
+  { id: "miguel", f: MIGUEL, a0: 0, a1: MIGUEL_LEN, c0: -MIGUEL_HW, c1: MIGUEL_HW, kind: 2, y: RISE },
   { id: "junction", f: frameFrom([-145.08, 52.69], [0.5034, 0.864]), a0: -1.6, a1: 1.6, c0: -1.6, c1: 1.6, kind: 1, y: 0 },
   { id: "walk-garden", f: WALK, a0: WALK_GARDEN.a0, a1: WALK_GARDEN.a1 - 0.5, c0: -WALK_GARDEN.path, c1: WALK_GARDEN.path, kind: 1, y: WALK_FLOOR },
+  { id: "miguel-return", f: INNER, a0: -0.25, a1: INNER_LENGTH, c0: -1.27, c1: 1.27, kind: 2, y: RISE },
 ];
 
 /** Walkway floor height: three 0.133 m risers at along 0, 0.5, 1.0 on the south share; a red ramp on the north share. */
@@ -161,18 +161,31 @@ export function walkwayFloorAt(a: number, c: number): number {
 }
 
 /** Exterior levels use Elena as the local datum. Positive cross is the north stair. */
+export function evaHeight(a: number,c: number) {
+  if (a < 0) return 0;
+  if (a >= sw.end) return 0.5 + (RISE-0.5)*Math.min(1,(a-sw.end)/(EVA_END-sw.end));
+  if (c >= sw.across[0] && c <= sw.across[1]) return 0.5*sw.risers.filter(r=>a>=r).length/sw.risers.length;
+  return 0.5*a/sw.end;
+}
 export function groundY(x: number, z: number): number {
   const [a, c] = toLocal(WALK, x, z);
   if (a >= 0 && a <= WALK_LEN && Math.abs(c) <= WALK_HW) return walkwayFloorAt(a, c);
   if (inEntrance(a, c)) return WALK_FLOOR + THRESHOLD;
   if (a > WALK_LEN && a <= WALK_COURT.a1 && Math.abs(c) <= WALK_COURT.hw) return WALK_FLOOR;
   if (a > WALK_COURT.a1 && a <= WALK_GARDEN.a1 + 0.3 && Math.abs(c) <= WALK_GARDEN.hw + 0.3) return WALK_FLOOR;
+  const [u,v] = toLocal(SIDE_STAIR,x,z);
+  if (u >= 0 && u <= courtyard.steps.end && Math.abs(v) <= courtyard.steps.width/2)
+    return 0.5 * courtyard.steps.risers.filter(r => u >= r).length / courtyard.steps.count;
   const [s, across] = toLocal(RAMP, x, z);
   if (s > 0 && Math.abs(across) < 2.2) {
     if (s >= RUN) return RISE;
     if (across >= steps.across[0]) return RISE * RISERS.filter(r => s >= r).length / RISERS.length;
     return RISE * s / RUN;
   }
+  const [e,ec] = toLocal(EVA,x,z);
+  if (e >= 0 && e < EVA_END+1.1 && Math.abs(ec) < 1.1) return evaHeight(e,ec);
+  const [ia,ic] = toLocal(INNER,x,z);
+  if (ia > -0.5 && ia <= INNER_LENGTH && Math.abs(ic)<1.4) return RISE;
   const [m, side] = toLocal(MIGUEL, x, z);
   if ((m > -1 && m < MIGUEL_LEN + 1 && Math.abs(side) < 2) || laneProject(LANES[4], x, z).d < 2) return RISE;
   return 0;

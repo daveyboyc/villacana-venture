@@ -38,10 +38,28 @@ The source checks are `python3 scripts/check_elena_walkway.py` and `python3 scri
 | [Cervantes rise](http://localhost:4731/pilot.html?cam=H11&t=midday) | IMG_2286, IMG_2355 | Drain, three right-hand steps and left ramp |
 | [Miguel passage](http://localhost:4731/pilot.html?cam=H4&t=midday) | IMG_2541, IMG_2470 | Flat ceiling, paired doors, bench, inner arch |
 | [Inner lane](http://localhost:4731/pilot.html?cam=H13&t=midday) | IMG_2544 | Look southeast through the arch. H5 looks back. |
-| [North pool gate](http://localhost:4731/pilot.html?cam=H10&t=midday) | IMG_3164–67, IMG_3170 | Open iron leaves, terracotta sills and irregular stone path. Turn left to reach the glass fence. |
+| [North pool gate](http://localhost:4731/pilot.html?cam=H10&t=midday) | IMG_3164–67, IMG_3170 | Open iron leaves, terracotta sills and irregular stone path. Turn left onto the open pool deck. |
 
 The opening uses the intersection of the lane and gateway in `data/elena_north.json`. Its span and crown are estimates. The photographed metalwork and planters are fitted by eye. The garden path follows the pilot centreline and its bend towards the pool, with approximate lawn margins. The corner uses `data/lane_walls.json` and `data/elena_north_corner_details.json`.
 
 The pilot sets Elena at zero. The 0.60 m relative rise comes from the Cervantes laser survey. The drain, step spacing and run follow `data/cervantes_elena_steps.json`. The survey locates the rise roughly 2 m farther west. The private steps are separate, from `data/cervantes_garden_door.json`. Upper Cervantes and Miguel share a level in this study. Miguel's axis, length and fittings remain estimates from photo pins. No registry changes or placement approval are implied.
 
 The pilot browser test also samples the exterior paths, compares collision heights against rendered treads and ramp, and checks sightlines through the Miguel and pool arches.
+
+## Walk to the middle pool
+
+| View | Photograph | Check |
+| --- | --- | --- |
+| [Elena south](http://localhost:4731/pilot.html?cam=H14&t=midday) | IMG_2330 | Level tiled lane between hedges and lawns |
+| [Garden entrance](http://localhost:4731/pilot.html?cam=H15&t=midday) | IMG_2331 | Open pergola and stone paths around the lawn |
+| [Middle pool](http://localhost:4731/pilot.html?cam=H16&t=midday) | IMG_2195 | West path and curved deck |
+| [North pool](http://localhost:4731/pilot.html?cam=H17&t=midday) | IMG_2204 | Westward view from the lawn |
+| [Miguel turn](http://localhost:4731/pilot.html?cam=H18&t=midday) | IMG_2469 | Approach the arch from Cervantes |
+| [Miguel courtyard](http://localhost:4731/pilot.html?cam=H19&t=midday) | IMG_2546–49 | Continue through the second passage and turn left onto Eva |
+| [Eva steps](http://localhost:4731/pilot.html?cam=H20&t=midday) | IMG_2333 | Look back at the three risers and parallel ramp |
+
+The Elena route follows the mapped lane. The alternate Miguel connection uses the courtyard outline and photo pins. The far exit through the building, its connection to Eva and the grade between the two landings are estimates. Plant heights and distant gardens are visual approximations.
+
+Both pools use registry outlines extracted by `scripts/pilot_extract.py`. Keep every pool free of glass barriers, posts and invisible perimeter fences. The water itself stops the player.
+
+Click or tap the scene to enable audio on a direct camera link. Distant surf and intermittent birdsong are generated locally with Web Audio. The Sound toggle in Settings mutes the entire mix.

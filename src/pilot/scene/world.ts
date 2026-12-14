@@ -1,17 +1,20 @@
+import sw from "../../../data/middle_pool_steps.json";
+import { inMiddlePool, onPoolDeck } from "./poolPlan";
 import walkway from "../../../data/elena_walkway.json";
 import * as THREE from "three";
 import type { QualityPreset } from "../config";
 import { G } from "../render/globals";
 import { groundMaterial, type GroundUniforms } from "../render/materials/surfaces";
 import { MeshBuilder } from "../util/mesh";
-import { toLocal, toWorld, type Frame } from "../util/geom";
+import { westPlanter } from "./south";
+import { pointInPoly, distToPolyline, frameFrom, toLocal, toWorld, type Frame } from "../util/geom";
 import { buildArchitecture, onPaving, type Architecture } from "./architecture";
 import { buildFoliage } from "./foliage";
 import { makeMats, type Mats } from "./materials";
 import { buildPool } from "./pool";
 import { buildProps } from "./props";
 import {
-  RAMP, RUN, RISE, RISERS, GATE, DECK, FENCE, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, POOL_CIRCLES, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
+  SOUTH, EVA, EVA_END, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
   groundY, inEntrance, inPool, inRect, laneProject,
 } from "./site";
 import type { AirBox } from "../render/post/shafts";
@@ -32,7 +35,6 @@ export interface World {
   airs: AirBox[];
   lights: THREE.PointLight[];
   emitters: { x: number; z: number; kind: string }[];
-  poolCentre: [number, number];
   motes: ReturnType<typeof buildMotes>;
 }
 
@@ -47,17 +49,18 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   // Ground: one plane, the shader picks each floor from the lane / rect tables.
   progress(0.05, "Laying the terracotta");
   const v4 = () => new THREE.Vector4();
+  const axis = (f: Frame) => ({ value: new THREE.Vector4(f.ox,f.oz,f.ax,f.az) });
   const gu: GroundUniforms = {
+    uEva: axis(EVA),
+    uSouth: axis(SOUTH),
     uGateway: { value: new THREE.Vector4(GATE.ox,GATE.oz,GATE.ax,GATE.az) },
-    uLaneA: { value: Array.from({ length: 12 }, v4) },
-    uLaneB: { value: Array.from({ length: 12 }, v4) },
+    uLaneA: { value: Array.from({ length: 16 }, v4) },
+    uLaneB: { value: Array.from({ length: 16 }, v4) },
     uRectA: { value: Array.from({ length: 8 }, v4) },
     uRectB: { value: Array.from({ length: 8 }, v4) },
     uRectC: { value: Array.from({ length: 8 }, v4) },
     uMatA: { value: Array.from({ length: 4 }, v4) },
-    uPool: { value: Array.from({ length: 5 }, v4) },
     uDeck: { value: new THREE.Vector4(DECK.x0, DECK.x1, DECK.z0, DECK.z1) },
-    uFence: { value: new THREE.Vector4(FENCE.x0, FENCE.x1, FENCE.z0, FENCE.z1) },
   };
   let li = 0;
   for (const l of LANES) {
@@ -81,11 +84,12 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     const { along, across } = walkway.pebbleMat;
     const [x1, z1] = toWorld(WALK, (along[0] + along[1]) / 2, (across[0] + across[1]) / 2);
     PEBBLE_MATS.push([x1, z1, (along[1] - along[0]) / 2, Math.atan2(WALK.az, WALK.ax)]);
+    const [ix,iz] = toWorld(INNER,4.85,0);
+    PEBBLE_MATS.push([ix,iz,0.76,Math.atan2(INNER.az,INNER.ax)]);
     const [x2, z2] = toWorld(MIGUEL, 4.9, 0);
     PEBBLE_MATS.push([x2, z2, 0.8, Math.atan2(MIGUEL.az, MIGUEL.ax)]);
   }
   PEBBLE_MATS.forEach((m, i) => gu.uMatA.value[i].set(m[0], m[1], m[2], m[3]));
-  POOL_CIRCLES.forEach(([cx, cz, r], i) => gu.uPool.value[i].set(POOL_C[0] + cx, POOL_C[1] + cz, r, 0));
   const gmat = groundMaterial(gu);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(170, 170).rotateX(-Math.PI / 2), gmat);
   ground.position.set(-160, 0, 50);
@@ -142,9 +146,18 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   RISERS.forEach((a,i) => strip(RAMP, a, RISERS[i+1] ?? RUN, 0.02, 0.77, RISE * (i+1) / RISERS.length));
   strip(RAMP, RUN, 39.4, -1.12, 1.12, RISE);
   strip(MIGUEL, -0.9, MIGUEL_LEN, -MIGUEL_HW, MIGUEL_HW, RISE + 0.001);
+  // Southwest approach: IMG_2333 has steps only on the north half.
+  strip(EVA,0,sw.end,-0.64,sw.across[0],0,0.5);
+  sw.risers.forEach((a,i) => strip(EVA,a,sw.risers[i+1] ?? sw.end,sw.across[0],sw.across[1],0.5*(i+1)/sw.risers.length));
+  strip(EVA,sw.end,EVA_END,-1.05,1.05,0.5,RISE);
+  strip(EVA,EVA_END,EVA_END+1,-1.05,1.05,RISE);
   const inner = LANES.find(l => l.id === "miguel-inner")!;
-  const [first, last] = [inner.pts[0], inner.pts[2]];
-  upper.box(first[0]-1.8, 0, first[1]-0.65, last[0]+1.8, RISE, last[1]+1);
+  for(let i=1;i<inner.pts.length;i++){
+    const [x,z]=inner.pts[i-1], [bx,bz]=inner.pts[i];
+    const f=frameFrom([x,z],[bx-x,bz-z]);
+    strip(f,-0.07,Math.hypot(bx-x,bz-z)+0.07,-1.15,1.15,RISE+0.0005*i);
+  }
+  strip(INNER,-0.35,INNER_LENGTH,-1.27,1.27,RISE+0.002);
   const raised = new THREE.Mesh(upper.build(), gmat);
   raised.receiveShadow = true;
   raised.name = "cervantes-upper-lane";
@@ -154,7 +167,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(arch.group);
   await tick();
 
-  progress(0.45, "Filling the north pool");
+  progress(0.45, "Filling the pools");
   const pool = buildPool(M);
   group.add(pool.group);
   const props = buildProps(M, arch);
@@ -177,20 +190,27 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     }
     if (!ok) for (const r of RECTS) if (inRect(r, x, z, -0.22)) ok = true;
     if (!ok && x > DECK.x0 + 0.25 && x < DECK.x1 && z > DECK.z0 + 0.25 && z < DECK.z1 - 0.25) ok = true;
+    if (!ok && x > -137.65 && x < -119.7 && z > 85.8 && z < 99.3) {
+      ok = onPoolDeck(x,z) || (x > -137.58 + Math.max(0,z-89.43)*0.45 && x < -121 && z > 86.3 && z < 98);
+    }
+    const [stair, offset] = toLocal(SIDE_STAIR,x,z);
+    if (stair >= -0.56 && stair < 4.28 && Math.abs(offset) < 0.31) ok = true;
+    const [eva,side] = toLocal(EVA,x,z);
+    if (eva>=0 && eva<sw.end && (side < -0.6 || side > sw.across[1]) && Math.abs(side)<1.4) return false;
+    if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
     if (!ok) return false;
+    if (z>89 && z<101 && x<-134 && x>-140 &&
+        (pointInPoly(x,z,westPlanter) || distToPolyline(x,z,westPlanter)<0.22)) return false;
+    const [ia,ic] = toLocal(INNER,x,z);
+    if (ia > INNER_LENGTH-1.39 && ia < INNER_LENGTH-0.78 && Math.abs(ic)>0.8 && Math.abs(ic)<1.8) return false;
+    if (ia > -0.78 && ia < 0.1 && Math.abs(ic) > 0.63 && Math.abs(ic) < 1.9) return false;
     const [gateA, gateC] = toLocal(GATE,x,z);
     if (gateA > -1 && gateA < 0.4 && Math.abs(gateC) > 0.51 && Math.abs(gateC) < 3.9) return false;
     const [ma, mc] = toLocal(MIGUEL,x,z);
     if (Math.abs(ma - MIGUEL_LEN + 0.15) < 0.36 && Math.abs(mc) > 0.9 && Math.abs(mc) < MIGUEL_HW + 0.3) return false;
-    if (inPool(x, z, 0.45)) return false;
+    if (ma > MIGUEL_START-0.48 && ma < MIGUEL_START+0.15 && Math.abs(mc) > 1.14 && Math.abs(mc) < 1.94) return false;
+    if (inMiddlePool(x,z,0.38) || inPool(x, z, 0.38)) return false;
     for (const o of obstacles) if (Math.hypot(x - o.x, z - o.z) < o.r + 0.2) return false;
-    for (const [x0, z0, x1, z1] of pool.fence) {
-      const dx = x1 - x0;
-      const dz = z1 - z0;
-      const l2 = dx * dx + dz * dz;
-      const t = Math.max(0, Math.min(1, ((x - x0) * dx + (z - z0) * dz) / l2));
-      if (Math.hypot(x - (x0 + dx * t), z - (z0 + dz * t)) < 0.28) return false;
-    }
     return true;
   };
 
@@ -216,8 +236,10 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   {
     const [wx, wz] = toWorld(WALK, WALK_LEN / 2, 0);
     covers.push([wx, wz, WALK.ax, WALK.az, WALK_LEN / 2, WALK_HW, WALK_CEIL, 2.4]);
-    const [mx, mz] = toWorld(MIGUEL, MIGUEL_LEN / 2, 0);
-    covers.push([mx, mz, MIGUEL.ax, MIGUEL.az, MIGUEL_LEN / 2, MIGUEL_HW, MIGUEL_CEIL, 2.2]);
+    const [mx, mz] = toWorld(MIGUEL, (MIGUEL_LEN + MIGUEL_START) / 2, 0);
+    const [ix,iz] = toWorld(INNER,INNER_LENGTH/2,0);
+    covers.push([ix,iz,INNER.ax,INNER.az,INNER_LENGTH/2,1.27,MIGUEL_CEIL,1.5]);
+    covers.push([mx, mz, MIGUEL.ax, MIGUEL.az, (MIGUEL_LEN - MIGUEL_START) / 2, MIGUEL_HW, MIGUEL_CEIL, 2.2]);
   }
   covers.forEach((c, i) => {
     G.uCoverA.value[i].set(c[0], c[1], c[2], c[3]);
@@ -253,11 +275,10 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (inEntrance(a, c) && Math.abs(c) > WALK_HW) return "tile";
     if (a > 0 && a < 1.65 && c > 0.12 && c < WALK_HW) return "rubber";
     for (const r of RECTS) if (inRect(r, x, z) && r.kind === 2) return "glaze";
-    if (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) return "deck";
+    if (onPoolDeck(x,z) || (z > 85 && x > -139)) return "deck";
     for (const l of LANES) if (laneProject(l, x, z).d < l.hw && l.kind === 2) return "glaze";
     return "tile";
   };
-  void FENCE;
   const motes = buildMotes([
     { f: WALK, a0: 0.2, a1: WALK_LEN, c0: -WALK_HW + 0.05, c1: WALK_HW - 0.05, y0: WALK_FLOOR + 0.1, y1: WALK_CEIL - 0.1, n: 1400 },
     { f: WALK, a0: WALK_LEN, a1: WALK_GARDEN.a1, c0: -WALK_GARDEN.hw, c1: WALK_GARDEN.hw, y0: WALK_FLOOR + 0.1, y1: 3.3, n: 1600 },
@@ -265,6 +286,6 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(motes.group);
   scene.add(group);
   progress(1, "Ready");
-  const emitters = [...foliage.emitters, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
-  return { group, mats: M, arch, walkable, groundY, surfaceAt, coverAt, airs, lights, emitters, poolCentre: POOL_C, motes };
+  const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
+  return { group, mats: M, arch, walkable, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
 }

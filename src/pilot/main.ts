@@ -34,6 +34,7 @@ const START: HeroCam = HEROES[0];
 function placeName(x: number, z: number): string {
   if (inRect(RECTS[1], x, z) || inRect(RECTS[2], x, z)) return "Calle Elena · covered walkway";
   if (inRect(RECTS[3], x, z)) return "Calle Miguel · covered passage";
+  if (x > -139 && x < -118 && z > 85.2) return "Middle pool";
   if (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) return "North pool";
   let best = "";
   let bd = 9;
@@ -131,7 +132,8 @@ async function boot(): Promise<void> {
   renderer.shadowMap.needsUpdate = true;
 
   const player = new Player({ walkable: world.walkable, groundY: world.groundY });
-  const sound = new Soundscape(world.emitters, world.poolCentre);
+  const sound = new Soundscape(world.emitters);
+  sound.setEnabled(store.value.sound);
   const hero = findHero(params.cam);
   const goHero = (h: HeroCam, light = true) => {
     player.teleport(h.x, h.z, h.yaw, h.pitch, h.y);
@@ -212,6 +214,15 @@ async function boot(): Promise<void> {
   };
   setMode(mode);
 
+  // Camera links skip Explore. Unlock Web Audio on the first play gesture
+  // and allow the same gestures to resume a context suspended by mobile OSes.
+  const unlockSound = () => {
+    if (mode === "play" && store.value.sound) sound.start();
+  };
+  window.addEventListener("click", unlockSound);
+  window.addEventListener("pointerdown", unlockSound);
+  window.addEventListener("touchend", unlockSound, { passive: true });
+
   const lock = () => {
     if (IS_TOUCH || !params.hud) return;
     try {
@@ -222,8 +233,6 @@ async function boot(): Promise<void> {
     }
   };
   $("explore").addEventListener("click", () => {
-    sound.start();
-    sound.setEnabled(store.value.sound);
     frozen = false;
     setMode("play");
     lock();
@@ -233,7 +242,6 @@ async function boot(): Promise<void> {
   $("btn-pause").addEventListener("click", openPanel);
   $("panel-close").addEventListener("click", () => setMode(title.hidden || mode !== "title" ? "play" : "title"));
   $("btn-resume").addEventListener("click", () => {
-    sound.start();
     setMode("play");
     lock();
   });
@@ -250,6 +258,7 @@ async function boot(): Promise<void> {
     if (mode === "play" && !document.pointerLockElement) lock();
   });
   window.addEventListener("keydown", (e) => {
+    if (!e.repeat) unlockSound();
     keys.add(e.code);
     if (e.code === "Escape") {
       if (mode === "pause") {
@@ -401,7 +410,10 @@ async function boot(): Promise<void> {
   }
   store.on((s, k) => {
     for (const [id, kk] of toggles) if (kk === k) $<HTMLInputElement>(id).checked = !!s[kk];
-    if (k === "sound") sound.setEnabled(s.sound);
+    if (k === "sound") {
+      sound.setEnabled(s.sound);
+      if (s.sound) sound.start();
+    }
   });
   const pv = $("photo-views");
   for (const h of HEROES) {

@@ -1,6 +1,6 @@
 /** Pilot area: Elena covered walkway, Elena/Cervantes junction, Calle Miguel arch, north pool. */
 
-export const BOUNDS = { x0: -186, x1: -130, z0: 14, z1: 88 };
+export const BOUNDS = { x0: -186, x1: -117, z0: 10, z1: 110 };
 /** Wider box used for backdrop buildings and the shadow caster range. */
 export const BACKDROP = { x0: -250, x1: -100, z0: -20, z1: 140 };
 export const LAT = 36.4552;
@@ -44,16 +44,23 @@ export const HEROES: HeroCam[] = [
   { id: "H1", label: "Calle Elena", photo: "IMG_2520", x: -155.33, z: 38.82, yaw: 240.29, pitch: -10, fov: 65, shafts: 0.32, ev: 0.45, note: "Covered walkway from the portal steps, looking west to the arch" },
   { id: "H2", label: "Portal steps", photo: "IMG_2459", x: -153.56, z: 38.15, yaw: 240.29, pitch: -21, fov: 65, shafts: 0.32, ev: 0.45, note: "White-nosed steps and the red ramp at the walkway portal" },
   { id: "H3", label: "Junction", photo: "IMG_2540", x: -146.3, z: 53.25, yaw: 239, pitch: 0, fov: 62, ev: 0.2, note: "Elena/Cervantes junction, looking west along Cervantes" },
-  { id: "H4", label: "Calle Miguel", photo: "IMG_2541", x: -170.51, z: 69.21, yaw: 162, pitch: -5, fov: 62, ev: 0.45, note: "Inside the Calle Miguel covered passage" },
+  { id: "H4", label: "Calle Miguel", photo: "IMG_2541", x: -170.18, z: 70.26, yaw: 162, pitch: -5, fov: 62, ev: 0.45, note: "Inside the Calle Miguel covered passage" },
   { id: "H5", label: "Calle Miguel arch", photo: "IMG_2544", x: -168.75, z: 74.6, yaw: 342, pitch: 2, fov: 62, sunEl: 29, sunAz: 12, ev: 0.25, shafts: 2.0, glare: [0.385, 0.5, 0.6], note: "Looking back north through the Calle Miguel arch" },
   { id: "H6", label: "Elena north", photo: "IMG_2974", x: -152.5, z: 40.9, yaw: 330, pitch: 0, fov: 62, note: "Calle Elena from the walkway mouth toward the north pool" },
   { id: "H7", label: "Grille", photo: "IMG_2461", x: -149.75, z: 43.65, yaw: 238, pitch: -2, fov: 62, note: "Green twisted-iron grille and shutters at hand distance" },
-  { id: "H8", label: "North pool", photo: "IMG_2204", x: -183.1, z: 24.6, yaw: 78, pitch: -7, fov: 62, sunEl: 15, sunAz: 215, warm: 0.28, ev: -0.1, note: "North pool from the west deck: clover pool, glass fence, sunlit houses beyond" },
+  { id: "H8", label: "North pool", photo: "IMG_2204", x: -183.1, z: 24.6, yaw: 78, pitch: -7, fov: 62, sunEl: 15, sunAz: 215, warm: 0.28, ev: -0.1, note: "North pool from the west deck: open water, stone coping and sunlit houses beyond" },
   { id: "H9", label: "Elena doorways", photo: "IMG_2537", x: -158.10, z: 42.68, yaw: 330.29, pitch: -13, fov: 62, shafts: 0.32, ev: 0.45, note: "Across the hallway from one recessed entrance to its opposite" },
   { id: "H10", label: "Pool garden gate", photo: "IMG_3165", x: -157.55, z: 31.29, yaw: 330, pitch: -7, fov: 62, ev: 0.3, note: "Open iron gates from Calle Elena onto the stone path" },
   { id: "H11", label: "Cervantes steps", photo: "IMG_2286", x: -151.8, z: 56.7, yaw: 239, pitch: -11, fov: 62, ev: 0.25, note: "Three risers and the ramp towards Miguel" },
   { id: "H12", label: "Elena corner", photo: "IMG_2800", x: -145.35, z: 52.76, yaw: 308, pitch: -4, fov: 62, ev: 0.3, note: "Fan palms and street tiles at the turn into Elena" },
   { id: "H13", label: "Miguel inner lane", photo: "IMG_2544", x: -168.75, z: 74.6, yaw: 155, pitch: -6, fov: 62, ev: 0.25, note: "From the passage towards the inner lane" },
+  { id: "H14", label: "Elena south", photo: "IMG_2330", x: -153.55, z: 58.01, yaw: 148, pitch: -7, fov: 62, ev: 0.24, note: "From the Cervantes junction past the two lawns towards the middle pool" },
+  { id: "H15", label: "Middle pool entrance", photo: "IMG_2331", x: -138.37, z: 82.54, yaw: 145, pitch: -6, fov: 62, ev: 0.22, note: "Elena through the open pergola onto stone paving" },
+  { id: "H16", label: "Middle pool", photo: "IMG_2195", x: -136.5, z: 93, yaw: 78, pitch: -11, fov: 62, sunEl: 26, sunAz: 228, note: "From the west path across the water" },
+  { id: "H17", label: "North pool garden", photo: "IMG_2204", x: -170, z: 21.5, yaw: 278, pitch: -12, fov: 62, sunEl: 24, sunAz: 213, note: "From the lawn looking west over the north pool" },
+  { id: "H18", label: "Miguel turn", photo: "IMG_2469", x: -168.25, z: 66.52, yaw: 198, pitch: -3, fov: 62, ev: 0.26, note: "Approach to the passage from Cervantes" },
+  { id: "H19", label: "Miguel courtyard", photo: "IMG_2546", x: -156.5, z: 95.9, yaw: 149, pitch: -4, fov: 62, ev: 0.34, note: "The second arch, estimated from the courtyard outline and photo pins" },
+  { id: "H20", label: "Eva steps", photo: "IMG_2333", x: -133.55, z: 99.15, yaw: 239, pitch: -11, fov: 62, note: "From the middle pool towards the stone steps and open gate" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {

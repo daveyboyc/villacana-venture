@@ -17,7 +17,7 @@ const { chromium } = require("playwright");
     await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, { timeout: 180000 });
     const result = await page.evaluate(async () => {
       const { world, player } = window.__pilot;
-      const { LANES, lanePoint, laneLength, RAMP, GATE, MIGUEL, MIGUEL_LEN, WALK, WALK_COURT, WALK_HW, ELENA_SIDES } = await import("/src/pilot/scene/site.ts");
+      const { EVA, INNER, INNER_LENGTH, SIDE_STAIR, LANES, lanePoint, laneLength, RAMP, GATE, MIGUEL, MIGUEL_LEN, WALK, WALK_COURT, WALK_HW, ELENA_SIDES } = await import("/src/pilot/scene/site.ts");
       const { toWorld, toLocal } = await import("/src/pilot/util/geom.ts");
       const at = (a, c) => toWorld(WALK, a, c);
       // Raycast the rendered bays, catching a flat registry wall covering
@@ -41,17 +41,41 @@ const { chromium } = require("playwright");
         }
       }
       // Follow both exterior branches, including the turn through Miguel
-      // and the walk from the lawn path through the pool fence opening.
+      // and the walk from the lawn path through the open pool garden.
       const check = (id, p) => {
         if (!world.walkable(...p)) blocked.push([id, ...p]);
       };
-      for (const l of LANES.slice(0,3)) {
+      for (const l of LANES) {
         const start = l.id === "cervantes" ? 14 : 0;
-        const end = l.id === "cervantes" ? 44 : laneLength(l);
+        const end = l.id === "cervantes" ? 44 : Math.min(l.walk[1],laneLength(l));
         for (let s=start;s<end;s+=0.1) check(l.id,lanePoint(l,s).p);
       }
       for (let s=-0.35;s<MIGUEL_LEN+0.4;s+=0.1) check("miguel",toWorld(MIGUEL,s,0));
-      for (let x=-168.6;x>-171.55;x-=0.1) check("pool",[x,19.95]);
+      for (let x=-168.6;x>-171.55;x-=0.1) check("pool",[x,20.75]);
+      for (let s=0;s<INNER_LENGTH-0.3;s+=0.1) check("second arch",toWorld(INNER,s,0));
+      for (let s=0;s<4.2;s+=0.1) check("side steps",toWorld(SIDE_STAIR,s,0));
+      // Collision alone cannot see an occluding registry sliver. Cast through
+      // each straight at torso height, including the turn past Miguel's pier.
+      for(const l of LANES.slice(2)) {
+        for(let k=1;k<l.pts.length;k++) {
+          const [x,z] = l.pts[k-1], [tx,tz] = l.pts[k];
+          const v = new Vector3(tx-x,0,tz-z);
+          const len=v.length();
+          if(l.id==="cervantes" && (k<3 || k>5)) continue;
+          const ray=new Raycaster(new Vector3(x,1.42,z),v.normalize(),0,len);
+          const hit=ray.intersectObject(world.arch.group,true)[0];
+          if(hit) blocked.push([l.id,k,hit.object.name,hit.point.x,hit.point.z]);
+        }
+      }
+      const passage = new Raycaster(new Vector3(INNER.ox,1.6,INNER.oz),
+        new Vector3(INNER.ax,0,INNER.az),0,INNER_LENGTH);
+      const wall = passage.intersectObject(world.arch.group,true)[0];
+      if (wall) blocked.push(["return",wall.object.name,wall.distance]);
+      const evaSteps = [0.22,0.65,1.2].map(s => world.groundY(...toWorld(EVA,s,0.3)));
+      const {HEROES} = await import("/src/pilot/area.ts");
+      for(const h of HEROES) check(h.id,[h.x,h.z]);
+      const wet = [[-176.66,20.09],[-128.57,91.95]].map(p=>world.walkable(...p));
+      const sideSteps = [0.6,1.9,2.7,3.7].map(s=>world.groundY(...toWorld(SIDE_STAIR,s,0)));
       const archRay = new Raycaster(new Vector3(GATE.ox,0.5,GATE.oz),new Vector3(0,1,0));
       const view = new Raycaster(new Vector3(MIGUEL.ox,2.1,MIGUEL.oz),new Vector3(MIGUEL.ax,0,MIGUEL.az));
       const sightline = view.intersectObject(world.arch.group,true)[0]?.distance ?? 100;
@@ -72,7 +96,7 @@ const { chromium } = require("playwright");
       }
       const gate = WALK_COURT.a1;
       return {
-        sightline, levels, headroom, entrances, blocked, stops, gate, closed: !world.walkable(...at(gate, 0)),
+        evaSteps, wet, sideSteps, sightline, levels, headroom, entrances, blocked, stops, gate, closed: !world.walkable(...at(gate, 0)),
         ramp: [0.5, 1, 1.25, 1.65].map(a => world.groundY(...at(a, 0.65))),
         steps: [0.25, 0.75, 1.25].map(a => world.groundY(...at(a, -0.65))),
         mat: world.surfaceAt(...at(2.85, 0)),
@@ -80,6 +104,9 @@ const { chromium } = require("playwright");
     });
     assert.deepEqual(errors, []);
     assert.deepEqual(result.blocked, []);
+    assert.deepEqual(result.evaSteps,[1/6,2/6,0.5]);
+    assert.deepEqual(result.wet,[false,false]);
+    assert.deepEqual(result.sideSteps,[0,1/6,2/6,0.5]);
     assert.ok(result.sightline>8.5, "Miguel blocked at "+result.sightline);
     assert.ok(Math.abs(result.headroom-2.2)<0.01);
     const steps = [0,0.2,0.4,0.6,0.6], ramp = [0.04,0.12,0.22,0.32,0.6];

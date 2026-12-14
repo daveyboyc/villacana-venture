@@ -1,3 +1,4 @@
+import { poolMask } from "../../scene/poolPlan";
 import * as THREE from "three";
 import { pilotMaterial } from "./common";
 import { G } from "../globals";
@@ -322,6 +323,8 @@ vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
 `;
 
 export interface GroundUniforms {
+  uEva: { value: THREE.Vector4 };
+  uSouth: { value: THREE.Vector4 };
   uGateway: { value: THREE.Vector4 };
   uLaneA: { value: THREE.Vector4[] };
   uLaneB: { value: THREE.Vector4[] };
@@ -329,9 +332,7 @@ export interface GroundUniforms {
   uRectB: { value: THREE.Vector4[] };
   uRectC: { value: THREE.Vector4[] };
   uMatA: { value: THREE.Vector4[] };
-  uPool: { value: THREE.Vector4[] };
   uDeck: { value: THREE.Vector4 };
-  uFence: { value: THREE.Vector4 };
 }
 
 /**
@@ -342,24 +343,24 @@ export function groundMaterial(u: GroundUniforms): THREE.MeshStandardMaterial {
   return pilotMaterial({
     key: "ground",
     physical: true,
-    uniforms: u as unknown as Record<string, THREE.IUniform>,
+    uniforms: { ...u, uPoolPlan: { value: poolMask() } },
     surface: TERRACOTTA_GLSL + /* glsl */ `
-uniform vec4 uLaneA[12]; uniform vec4 uLaneB[12];
-uniform vec4 uGateway;
+uniform vec4 uLaneA[16]; uniform vec4 uLaneB[16];
+uniform vec4 uGateway, uEva, uSouth;
 uniform vec4 uRectA[8]; uniform vec4 uRectB[8]; uniform vec4 uRectC[8];
 uniform vec4 uMatA[4];
-uniform vec4 uPool[5];
+uniform sampler2D uPoolPlan;
 uniform vec4 uDeck;
-uniform vec4 uFence;
+
 vec3 lawn(vec2 p, out float rough, out float h){
   float n = fbm2(p * 0.8);
   float blades = mix(0.3, vnoise2(p * vec2(160.0, 40.0)) * vnoise2(p * vec2(40.0, 170.0)), resolved(0.02));
   float stripe = step(0.5, fract(p.x / 1.4 + 0.08 * sin(p.y * 0.3)));
   vec3 c = mix(vec3(0.08, 0.17, 0.035), vec3(0.16, 0.29, 0.06), n);
-  c *= 0.86 + 0.2 * stripe;
+  c *= 0.94 + 0.065 * stripe;
   c *= 0.75 + 0.5 * blades;
-  float dry = smoothstep(0.62, 0.8, fbm2(p * 0.35 + 6.0));
-  c = mix(c, vec3(0.2, 0.18, 0.07), dry * 0.4);
+  float dry = smoothstep(0.37, 0.73, fbm2(p * 0.55 + 6.0) + 0.22 * (blades-0.25));
+  c = mix(c, vec3(0.29, 0.235, 0.096), dry * (p.y<32.0 ? 0.7 : 0.32));
   rough = 0.92;
   h = blades * 0.004 + n * 0.002;
   return c;
@@ -368,10 +369,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   vec2 p = wp.xz;
   g_fw = pfwidth(p);
-  if (wp.y < 0.05) { for (int i = 0; i < 5; i++) { if (length(p - uPool[i].xy) < uPool[i].z - 0.04) discard; } }
+  bool middle = p.y > 82.0;
+  vec2 local = (p - (middle ? vec2(-141.0,80.0) : vec2(-189.0,8.0))) / 24.0;
+  vec3 plan = vec3(0.0);
+  if (max(abs(local.x-0.5),abs(local.y-0.5)) < 0.5) {
+    plan = texture2D(uPoolPlan,vec2(local.x*0.5+(middle ? 0.5 : 0.0),local.y)).rgb;
+    if (wp.y < 0.05 && plan.r > 0.5) discard;
+  }
   float kind = 0.0; vec2 lp = vec2(0.0); float edgeD = 9.0; float hw = 1.0;
   bool elena = false;
-  // One physical paving grid for all the exterior clay paths, including
+  // One physical paving grid for the northern exterior paths, including
   // the apron and the junction. Rectangle boundaries only select coverage.
   vec2 laneAxis = normalize(uLaneA[1].zw - uLaneA[1].xy);
   vec2 delta = p - uLaneA[1].xy;
@@ -379,7 +386,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float clayEdge = 10.0;
   float apronEdge = 10.0;
   float best = 9.0;
-  for (int i = 0; i < 12; i++) {
+  for (int i = 0; i < 16; i++) {
     if (uLaneB[i].x <= 0.0) continue;
     vec2 a = uLaneA[i].xy, b = uLaneA[i].zw;
     vec2 ab = b - a; float L = length(ab); vec2 d = ab / L;
@@ -408,28 +415,65 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     }
   }
   if (p.x > uDeck.x && p.x < uDeck.y && p.y > uDeck.z && p.y < uDeck.w && kind < 0.5) {
-    // pale travertine inside the glass fence (plus a margin), manicured lawn beyond it
-    bool inF = p.x > uFence.x - 0.9 && p.x < uFence.y + 0.9 && p.y > uFence.z - 0.9 && p.y < uFence.w + 0.9;
-    kind = inF ? 3.0 : 4.0;
+    kind = 4.0;
+  }
+  vec2 ds = p-uSouth.xy;
+  vec2 south = uSouth.zw;
+  vec2 sg = vec2(dot(ds,south)-1.0,dot(ds,vec2(-south.y,south.x)));
+  // The pergola threshold follows a whole row of clay tiles.
+  bool threshold = abs(sg.y)<0.76 && sg.x>29.0 && sg.x<31.5;
+  if (p.x > -139.0 && p.x < -118.0 && p.y > 84.0 && p.y < 100.0) {
+    if (kind < 0.5) kind = 4.0;
+    if (!threshold && kind == 1.0 && p.x < -130.0) kind = 5.0;
+  }
+  // IMG_2331: limestone forks around a triangular grass island.
+  vec2 fork = p-vec2(-136.86,84.98);
+  vec2 forkEnd = vec2(6.72,1.31);
+  float toFork=length(fork-forkEnd*clamp(dot(fork,forkEnd)/dot(forkEnd,forkEnd),0.0,1.0));
+  if(toFork<0.69 && p.y>=84.96 && !threshold) kind=5.0;
+  vec2 east = p-vec2(-118.05,84.87);
+  vec2 axis = normalize(vec2(62.67,-36.73));
+  if(dot(east,axis)>-0.5 && abs(dot(east,vec2(-axis.y,axis.x)))<0.72) {
+    kind=1.0;
+    grid=vec2(dot(east,axis),dot(east,vec2(-axis.y,axis.x)));
+    clayEdge=abs(grid.y)-0.72;
   }
   // Beyond the gate the lane becomes a band of broken limestone in lawn.
   vec2 gDelta = p-uGateway.xy;
   float garden = dot(gDelta,uGateway.zw);
-  if (garden < -0.14 && p.y > 9.4 && p.x < -156.0 && p.x > uFence.y+0.8) {
+  if (garden < -0.14 && p.y > 9.4 && p.x < -156.0 && p.x > -170.6) {
     float link = length(p-vec2(-165.05,clamp(p.y,9.4,19.0)));
     kind = (clayEdge < 0.36 || link < 0.66 || (p.x > -165.0 && p.y < 16.0)) ? 5.0 : 4.0;
     edgeD = max(0.0,0.36-clayEdge);
   }
+  if (!middle && plan.g > 0.12 && kind < 0.5) kind = 4.0;
+  if (!middle && plan.r > 0.12 && plan.r < 0.45) kind = 5.0;
+  if (plan.g > 0.5) kind = 3.0;
   vec2 riseStart = p-uLaneA[4].xy;
   vec2 uphill = normalize(uLaneA[4].zw-uLaneA[4].xy);
   vec2 verge = vec2(dot(riseStart,uphill),dot(riseStart,vec2(-uphill.y,uphill.x)));
   if(kind==0.0 && verge.x > -0.8 && verge.x < 4.2 && verge.y < -0.7 && verge.y > -3.0) kind=4.0;
+  vec2 evaAxis = uEva.zw;
+  vec2 eve = p-uEva.xy;
+  vec2 eva = vec2(dot(eve,evaAxis),dot(eve,vec2(-evaAxis.y,evaAxis.x)));
+  bool upperEva = eva.x>=0.0 && eva.x<=16.8 && abs(eva.y)<1.01;
+  if(upperEva && kind!=2.0) {
+    kind=eva.x<2.6 && eva.y>=0.02 ? 5.0 : 1.0;
+  }
+  // The limestone landing meets the ramp squarely at its foot.
+  if(eva.x<0.0 && eva.x>-3.6 && abs(eva.y)<1.05 && kind==1.0) kind=5.0;
+  if(upperEva) {
+    grid=eva+vec2(0.0,0.19);
+  }
   float rough = 0.9, h = 0.0, glaze = 0.0;
   vec3 c;
   if (kind > 0.5 && kind < 1.5) {
     // IMG_2201: three full columns and a narrow aggregate margin.
     // The margin ends where the paving widens, with a flush mortar joint.
     edgeD = max(0.0,-clayEdge);
+    // Reset grout only under the transverse drain on the south branch.
+    bool branch = abs(sg.y) < 0.76 && sg.x<31.5;
+    if (branch && sg.x >= 0.0) grid = sg;
     float pitch = 0.42;
     c = terracottaTile(grid + vec2(0.0,1.5 * pitch), pitch, 0.0, rough, h);
     float edge = 1.0 - smoothstep(0.115 - g_fw, 0.12 + g_fw, edgeD);
@@ -441,6 +485,12 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     float damp = (1.0 - smoothstep(0.0, 0.16, edgeD)) * smoothstep(0.35, 0.65, fbm2(p * 1.5));
     c *= 1.0 - 0.3 * damp;
     rough -= 0.25 * damp;
+    if (branch && abs(sg.x)<0.048) {
+      float slot = step(abs(sg.x),0.035)*smoothstep(0.22,0.3,abs(fract(sg.y*38.0)-0.5))*resolved(0.03);
+      c = vec3(0.13,0.08,0.055)*(1.0-0.82*slot);
+      rough=0.67;
+      h=-0.002-0.006*slot;
+    }
   } else if (kind > 1.5 && kind < 2.5) {
     if (elena) c = elenaTile(lp, rough, h, glaze);
     else c = octagonDot(lp, rough, h, glaze);
@@ -555,22 +605,14 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       c = mix(c, lcol, leafm); rough = mix(rough, 0.85, leafm); glaze *= 1.0 - leafm; h += leafm * 0.0008;
     }
   }
-  // crisp contact occlusion on the pool deck: at the foot of the coping and under each lounger's legs and body
-  if (p.x > uDeck.x && p.x < uDeck.y && p.y > uDeck.z && p.y < uDeck.w) {
-    float cao = 1.0;
-    float dp = 9.0;
-    for (int i = 0; i < 5; i++) { if (uPool[i].z > 0.0) dp = min(dp, length(p - uPool[i].xy) - uPool[i].z); }
-    cao *= 1.0 - 0.42 * (1.0 - smoothstep(0.36, 0.5, dp)) * smoothstep(0.3, 0.36, dp);
-    for (int k = 0; k < 4; k++) {
-      vec2 q = p - vec2(-183.0 + 2.4 * float(k), 27.35);
-      vec2 aq = abs(q) - vec2(0.3, 0.9);
-      cao *= 1.0 - 0.7 * exp(-dot(aq, aq) / 0.0016);
-      vec2 bq = max(abs(q) - vec2(0.28, 0.9), 0.0);
-      cao *= 1.0 - 0.3 * exp(-dot(bq, bq) / 0.012);
-    }
-    c *= cao;
-    s.ao = min(s.ao, cao);
-  }
+  // The continuous pale apron follows the traced waterline, including
+  // the concave corners at the ladder pockets.
+  float rim = smoothstep(0.33,0.42,plan.b);
+  c = mix(c,vec3(0.81,0.731,0.595)*(0.91+0.15*vnoise2(p*36.0)),rim);
+  h = mix(h,0.0008*vnoise2(p*36.0),rim);
+  float rimAO = 1.0 - 0.34*plan.b*(1.0-rim);
+  c *= rimAO;
+  s.ao = min(s.ao,rimAO);
   if (elena) {
     // Contact shadows beneath the two rows of pots and at the wall returns.
     float radius = length(vec2(lp.x - 8.25, abs(lp.y) - 1.0));
@@ -740,34 +782,6 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   });
 }
 
-/** Frameless pool fence glass, transparent with a green edge tint. */
-export function fenceGlass(): THREE.MeshStandardMaterial {
-  const m = pilotMaterial({
-    key: "fenceglass",
-    transparent: true,
-    surface: /* glsl */ `
-PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
-  PS s = newPS();
-  vec3 V = normalize(cameraPosition - wp);
-  float f = pow(1.0 - abs(dot(V, wn)), 4.0);
-  // polished edges catch the light (the glass reads as panels, not air) and the faces carry a sky sheen
-  vec2 ew = max(fwidth(uv), vec2(1e-4));
-  vec2 ed = min(uv, 1.0 - uv) / ew;
-  float edge = 1.0 - smoothstep(0.6, 2.2, min(ed.x, ed.y));
-  float streak = smoothstep(0.55, 0.9, fbm2(vec2(uv.x * 3.0 + uv.y * 2.0, uv.y * 0.6) + wp.xz * 0.2)) * 0.5;
-  s.albedo = mix(vec3(0.42, 0.62, 0.6), vec3(0.8, 0.95, 0.92), edge);
-  s.alpha = clamp(0.1 + 0.5 * f + 0.05 * streak + 0.75 * edge, 0.0, 0.95);
-  s.rough = 0.04;
-  s.emissive = vec3(0.36, 0.5, 0.62) * (0.08 + 0.8 * f + 0.12 * streak) + vec3(0.6, 0.75, 0.72) * edge * 0.7;
-  return s;
-}`,
-  });
-  m.transparent = true;
-  m.depthWrite = false;
-  m.side = THREE.DoubleSide;
-  return m;
-}
-
 /** Striped blue-and-white canvas awning (IMG_2204). */
 export function awning(): THREE.MeshStandardMaterial {
   const m = pilotMaterial({
@@ -932,7 +946,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   });
 }
 
-/** Brushed stainless steel for pool ladders and fence posts. */
+/** Brushed stainless steel for pool ladders and handrails. */
 export function steel(): THREE.MeshStandardMaterial {
   return pilotMaterial({
     key: "steel",
@@ -976,9 +990,10 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   h += (vnoise2(p * 9.0 + vec2(t * 0.6, -t * 0.4)) - 0.5) * 0.0028;
   vec3 V = normalize(wp - cameraPosition);
   vec3 R = refract(V, vec3(0.0, 1.0, 0.0), 1.0 / 1.33);
-  float dc = length(p - vec2(-177.4, 20.15));
+  bool middle = p.y > 82.0;
+  float dc = length(p - (middle ? vec2(-128.57,91.95) : vec2(-176.66,20.09)));
   // deep end around the centre of the clover, shallow toward the rim and the north steps
-  float depth = 0.9 + 0.9 * smoothstep(3.8, 0.5, dc);
+  float depth = 1.78 - 0.88 * smoothstep(0.5, 5.5, dc);
   vec2 fp = p + R.xz / max(-R.y, 0.25) * depth;
   float fw = pfwidth(fp);
   Tile tt = tileLattice(fp, vec2(0.05), 0.0);
@@ -986,20 +1001,21 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec3 tile = mix(vec3(0.4, 0.86, 0.88), vec3(0.54, 0.93, 0.94), mix(0.5, hash21(tt.id), tres));
   float gr = (1.0 - smoothstep(0.0015, 0.003 + fw, tt.edge)) * tres;
   tile = mix(tile, vec3(0.86, 0.92, 0.92), gr * 0.25);
-  vec2 lobe = vec2(-177.4, 20.15 - 2.45);
-  float lr = length(fp - lobe);
-  float inLobe = step(fp.y, lobe.y + 0.4);
-  float step1 = inLobe * step(lr, 2.6) * step(1.95, lr);
-  float step2 = inLobe * step(lr, 1.95) * step(1.35, lr);
-  float sedge = inLobe * (smoothstep(0.05, 0.0, abs(lr - 1.95)) + smoothstep(0.05, 0.0, abs(lr - 1.35))) * step(lr, 2.6);
-  // the steps are pale aqua under the water (not white): bright turquoise over the shallows
-  tile = mix(tile, vec3(0.7, 0.94, 0.93), max(step1, step2) * 0.85);
-  tile = mix(tile, vec3(0.86, 0.96, 0.95), sedge * 0.8);
-  depth = mix(depth, 0.3, step1);
-  depth = mix(depth, 0.6, step2);
+  // IMG_2195 shows curved treads in the NE lobe. IMG_2204 shows
+  // a straight flight across the north pool's narrow western shoulder.
+  vec2 flight = fp - vec2(-179.26,17.59);
+  vec2 bend = fp - vec2(-124.56,89.45);
+  float run = middle ? 2.14-length(bend) : dot(flight,vec2(0.44,0.898));
+  float span = middle ? step(-0.63,bend.x)*step(bend.y,0.17)
+                      : 1.0-smoothstep(0.89,0.92,abs(dot(flight,vec2(0.898,-0.44))));
+  float steps = span * step(-0.12,run) * step(run,1.14);
+  float tread = clamp(floor(run / 0.38),0.0,2.0);
+  float nose = 1.0 - smoothstep(0.012,0.032+fw,abs(mod(run+0.19,0.38)-0.19));
+  tile = mix(tile,vec3(0.56,0.91,0.95)-nose*vec3(0.43,0.42,0.24),steps);
+  depth = mix(depth,0.21+0.23*tread,steps);
   float cs = causticOrganic(fp * 1.6, t, fw * 1.6);
   // turquoise over the shallows, rich teal-blue in the deep: red goes first, then green
-  vec3 absorb = exp(-vec3(1.3, 0.26, 0.12) * depth * 1.7);
+  vec3 absorb = exp(-vec3(1.42, 0.42, 0.14) * depth * 1.7);
   // clear water: the floor colour comes through by absorption (no milky diffuse film on top)
   s.albedo = tile * absorb * (0.5 + 0.75 * cs * g_sunVisPool(wp));
   s.emissive = tile * absorb * vec3(0.03, 0.12, 0.17) * 0.55;

@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { MeshBuilder } from "../util/mesh";
 import { toWorld } from "../util/geom";
-import { RISE, MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "./site";
+import { INNER_LENGTH, INNER, RISE, MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "./site";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import type { PlantBall } from "./foliage";
@@ -129,12 +129,16 @@ export function buildProps(M: Mats, archi: Architecture): Props {
       balls.push({ x: bx, y: WALK_FLOOR + 0.81 + i * 0.23 + (c > 0 ? 0.12 : 0), z: bz, r: 0.34 + 0.03 * i, n: 235 });
     }
   }
-  for (const [a, c, big] of [[1.0, -MIGUEL_HW + 0.35, true], [0.85, MIGUEL_HW - 0.35, true], [5.6, -MIGUEL_HW + 0.3, false]] as const) {
+  for (const [a, c, big] of [[1.78, -MIGUEL_HW + 0.35, true], [1.68, MIGUEL_HW - 0.35, true], [5.6, -MIGUEL_HW + 0.3, false]] as const) {
     const [x, z] = toWorld(MIGUEL, a, c);
     pot(x, RISE, z, big, "none", !big);
   }
+  for(const side of [-1,1]) {
+    const [x,z]=toWorld(INNER,INNER_LENGTH-1.72,side*0.86);
+    pot(x,RISE,z,false,"red");
+  }
   // geranium pots on the junction steps and by doors along the lanes
-  for (const [x, z] of [[-153.15, 60.55], [-151.45, 59.49], [-150.6, 46.7], [-158.6, 26.6], [-146.0, 47.6]] as const) pot(x, 0, z, false, "red");
+  for (const [x, z] of [[-150.6, 46.7], [-158.6, 26.6], [-146.0, 47.6]] as const) pot(x, 0, z, false, "red");
 
   // dark timber bench in the Calle Miguel passage (IMG_2541)
   {
@@ -155,32 +159,5 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     obstacles.push({ x: x + ux * 0.5, z: z + uz * 0.5, r: 0.35 }, { x: x - ux * 0.5, z: z - uz * 0.5, r: 0.35 });
   }
 
-  // white-nosed steps at the start of Calle Elena south (IMG_2540, IMG_2327), seen from the junction
-  {
-    const st = new MeshBuilder();
-    const tr = new MeshBuilder();
-    const ox = -153.67;
-    const oz = 57.81;
-    const ux = 0.526;
-    const uz = 0.85;
-    for (let k = 0; k < 4; k++) {
-      const s0 = 2.4 + k * 0.36;
-      const s1 = k === 3 ? 7.5 : s0 + 0.36;
-      const y = (k + 1) * 0.15;
-      const cx = ox + ux * ((s0 + s1) / 2);
-      const cz = oz + uz * ((s0 + s1) / 2);
-      st.obox(cx, cz, ux, uz, s1 - s0, 1.5, 0, y - 0.02);
-      tr.obox(cx + ux * 0.02, cz + uz * 0.02, ux, uz, s1 - s0 - 0.04, 1.5, y - 0.02, y);
-      st.obox(ox + ux * (s0 + 0.02), oz + uz * (s0 + 0.02), ux, uz, 0.04, 1.5, y - 0.03, y + 0.003);
-    }
-    const sm = new THREE.Mesh(st.build(), M.painted);
-    sm.castShadow = true;
-    sm.receiveShadow = true;
-    group.add(sm);
-    const tm = new THREE.Mesh(tr.build(), M.terracotta);
-    tm.castShadow = true;
-    tm.receiveShadow = true;
-    group.add(tm);
-  }
   return { group, balls, obstacles };
 }

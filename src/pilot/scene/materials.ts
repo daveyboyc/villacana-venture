@@ -1,3 +1,4 @@
+import { pilotMaterial } from "../render/materials/common";
 import * as THREE from "three";
 import * as S from "../render/materials/surfaces";
 
@@ -28,14 +29,25 @@ export function makeMats() {
     steel: S.steel(),
     water: S.water(),
     poolTile: S.poolTile(),
-    fenceGlass: S.fenceGlass(),
     awning: S.awning(),
     lantern: S.lanternGlass(7),
     lanternPane: S.lanternPane(),
     bulb: S.lanternGlass(55),
     foliageCore: S.foliageInterior(),
     brass: S.brass(),
-    lawn: S.cloth(new THREE.Color(0.05, 0.11, 0.03), "lawncolour"),
+    lawn: pilotMaterial({
+      key: "elena-turf",
+      surface: `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+  PS s = newPS();
+  float grain = vnoise2(wp.xz * 138.);
+  float dry = smoothstep(0.36,0.77,fbm2(wp.xz*1.24)+0.15*(grain-0.52));
+  s.albedo = mix(vec3(0.095,0.175,0.042),vec3(0.30,0.235,0.087),dry)*(0.68+0.58*grain);
+  s.rough=0.94;
+  s.height=grain*0.003;
+  return s;
+}`,
+    }),
     cushion: S.cloth(new THREE.Color(0.72, 0.68, 0.6), "cushion"),
     lounger: S.cloth(new THREE.Color(0.75, 0.74, 0.72), "loungerframe"),
     lifeRing: S.cloth(new THREE.Color(0.75, 0.12, 0.06), "lifering"),
