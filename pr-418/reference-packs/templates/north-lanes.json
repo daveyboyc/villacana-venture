@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "id": "north-lanes",
+  "title": "Loira, Bolivia, Alberto and Isabel reference pack",
+  "areas": [
+    "north-lanes"
+  ],
+  "scope": "One identified physical scene at a time; split uncertain connections.",
+  "sources": [],
+  "relationships": [],
+  "criticalChecks": [
+    "Opening/ceiling/wall/level inventory before finishes",
+    "Every feature has a pixel locator and stated uncertainty",
+    "Model state and placement approval kept separate"
+  ],
+  "name": "Loira, Bolivia, Alberto and Isabel",
+  "status": "not-started",
+  "instructions": "Inspect full sources before adding features. Split distinct views/places. Create observed pixel locators and uncertainties. Never infer world placement from camera GPS.",
+  "candidateSources": [
+    {
+      "id": "IMG_2448.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2448.jpg"
+    },
+    {
+      "id": "IMG_2686.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2686.jpg"
+    },
+    {
+      "id": "IMG_3130.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3130.jpg"
+    },
+    {
+      "id": "IMG_3131.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3131.jpg"
+    },
+    {
+      "id": "IMG_3132.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3132.jpg"
+    },
+    {
+      "id": "IMG_3133.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3133.jpg"
+    },
+    {
+      "id": "IMG_3134.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3134.jpg"
+    },
+    {
+      "id": "IMG_3135.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3135.jpg"
+    },
+    {
+      "id": "IMG_3136.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3136.jpg"
+    },
+    {
+      "id": "IMG_3137.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3137.jpg"
+    },
+    {
+      "id": "IMG_3138.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3138.jpg"
+    },
+    {
+      "id": "IMG_3139.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3139.jpg"
+    },
+    {
+      "id": "IMG_3140.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3140.jpg"
+    },
+    {
+      "id": "IMG_3141.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3141.jpg"
+    },
+    {
+      "id": "IMG_3142.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3142.jpg"
+    },
+    {
+      "id": "IMG_3143.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3143.jpg"
+    },
+    {
+      "id": "IMG_3144.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3144.jpg"
+    },
+    {
+      "id": "IMG_3145.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3145.jpg"
+    },
+    {
+      "id": "IMG_3146.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3146.jpg"
+    },
+    {
+      "id": "IMG_3147.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3147.jpg"
+    },
+    {
+      "id": "IMG_3148.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3148.jpg"
+    },
+    {
+      "id": "IMG_3149.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3149.jpg"
+    },
+    {
+      "id": "IMG_3150.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3150.jpg"
+    },
+    {
+      "id": "IMG_3151.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3151.jpg"
+    },
+    {
+      "id": "IMG_3152.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3152.jpg"
+    },
+    {
+      "id": "IMG_3153.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3153.jpg"
+    },
+    {
+      "id": "IMG_3154.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3154.jpg"
+    },
+    {
+      "id": "IMG_3155.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3155.jpg"
+    },
+    {
+      "id": "IMG_3156.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3156.jpg"
+    },
+    {
+      "id": "IMG_3157.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3157.jpg"
+    },
+    {
+      "id": "IMG_3158.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3158.jpg"
+    },
+    {
+      "id": "IMG_3159.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3159.jpg"
+    },
+    {
+      "id": "IMG_3161.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3161.jpg"
+    },
+    {
+      "id": "IMG_3162.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3162.jpg"
+    },
+    {
+      "id": "IMG_3169.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3169.jpg"
+    },
+    {
+      "id": "IMG_3170.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3170.jpg"
+    },
+    {
+      "id": "ref:google-maps/03-street-view-loira-entry-barrier-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/03-street-view-loira-entry-barrier-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/04-street-view-bolivia-exit-barrier-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/04-street-view-bolivia-exit-barrier-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/05-3d-top-down-car-park-north-entrance.jpg",
+      "private": true,
+      "path": "reference/google-maps/05-3d-top-down-car-park-north-entrance.jpg"
+    },
+    {
+      "id": "ref:google-maps/06-street-view-bolivia-gatehouse-north-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/06-street-view-bolivia-gatehouse-north-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/07-street-view-bolivia-gatehouse-window-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/07-street-view-bolivia-gatehouse-window-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/08-street-view-bolivia-exit-lane-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/08-street-view-bolivia-exit-lane-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/09-street-view-bolivia-lisa-shop-corner-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/10-street-view-bolivia-lisa-shop-front-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/11-street-view-bolivia-mid-frontage-2024-10.jpg"
+    },
+    {
+      "id": "ref:google-maps/12-street-view-bolivia-west-wall-2024-10.jpg",
+      "private": true,
+      "path": "reference/google-maps/12-street-view-bolivia-west-wall-2024-10.jpg"
+    }
+  ],
+  "features": [],
+  "observations": [],
+  "placementStatus": "unapproved"
+}
