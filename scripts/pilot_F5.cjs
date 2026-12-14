@@ -45,7 +45,7 @@ async function probe([id, x0, z0, yaw, frames, minimum]) {
   }
   function underside(objects, x, y, z) {
     const ray = new T.Raycaster(new T.Vector3(x, y - 0.6, z), new T.Vector3(0, 1, 0), 0, 0.61);
-    const hit = ray.intersectObjects(objects.filter(Boolean))[0];
+    const hit = ray.intersectObjects(objects)[0];
     if (!hit || Math.abs(hit.point.y - y) > 0.003) fail("missing underside", x, y, z, hit?.point.y);
   }
   function travel(p, lateral, forward, n, distance, stage) {
@@ -54,7 +54,16 @@ async function probe([id, x0, z0, yaw, frames, minimum]) {
     const a = Math.sin(p.yaw),
       b = Math.cos(p.yaw);
     const input = { move: new T.Vector2(lateral, forward), lookDX: 0, lookDY: 0, run: false, crouch: false };
-    for (let i = 0; i < n; i++) p.update(1 / 60, input, 0);
+    let stalled = 0;
+    for (let i = 0; i < n; i++) {
+      const px = p.x,
+        pz = p.z;
+      p.update(1 / 60, input, 0);
+      stalled = Math.hypot(p.x - px, p.z - pz) < 0.0001 ? stalled + 1 : 0;
+      // W1 should come to rest at Dalí, after crossing the measured test span.
+      if (stalled === 12 && Math.hypot(p.x - x, p.z - z) < distance)
+        fail(stage, px, world.groundY(px, pz), pz, { frame: i - 11 });
+    }
     const progress = (p.x - x) * (a * forward + b * lateral) + (p.z - z) * (a * lateral - b * forward);
     if (!(progress >= distance)) fail(stage, p.x, world.groundY(p.x, p.z), p.z, { progress, distance });
     return progress;
@@ -85,7 +94,11 @@ async function probe([id, x0, z0, yaw, frames, minimum]) {
     plane.geometry.dispose();
     plane.material.dispose();
     const [x, z] = west(18, 0.955);
-    underside([world.group.getObjectByName("W1-painted")], x, 2.86, z);
+    const soffits = [];
+    world.group.traverseVisible((obj) => {
+      if (obj.name === "W1-painted" && obj.material.visible) soffits.push(obj);
+    });
+    underside(soffits, x, 2.86, z);
   }
 
   if (
@@ -108,7 +121,11 @@ async function probe([id, x0, z0, yaw, frames, minimum]) {
   const floors = [];
   const ground = world.group.getObjectByName("ground").material;
   world.group.traverseVisible((obj) => {
-    if (obj.isMesh && (obj.material === ground || obj.name === "W2-clay" || obj.name === "W2-ironBlack"))
+    if (
+      obj.isMesh &&
+      obj.material.visible &&
+      (obj.material === ground || obj.name === "W2-clay" || obj.name === "W2-ironBlack")
+    )
       floors.push(obj);
   });
   let samples = 0;
@@ -173,8 +190,9 @@ async function main() {
     await browser.close();
     const out = fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(), "pilot-F5-"));
     console.log("W1 stills", out);
-    const suites = [["elena"], ["W1_views", out, "midday"], ["W2_route"]];
-    if (fs.existsSync("scripts/pilot_T1.cjs")) suites.push(["T1"]);
+    const suites = [["elena"], ["A1"], ["W1_views", out, "midday"], ["W2_route"]];
+    if (fs.existsSync("scripts/pilot_T1.cjs") || fs.existsSync("scripts/pilot_T1_render.cjs"))
+      suites.push(["T1"], ["T1_render"]);
     else console.log("T1 #405 pending, only W2 capacity checks available");
     for (const [name, ...args] of suites) {
       console.log("Running", name);
