@@ -21,6 +21,7 @@ import {
   seafrontFenceRings,
 } from "../../../seafront-fence";
 import { addSeaside, makeSeaside } from "../../../seaside";
+import { surfaceGeometry } from "../../../smooth-path";
 import { siteY } from "../../../terrain";
 import type { Skeleton, Vec2 } from "../../../types";
 import { buildMotes } from "../../scene/motes";
@@ -87,7 +88,23 @@ export async function buildCoast(
     "comunidad-villacana-sign",
   ) as THREE.Mesh;
   plaque.material = new THREE.MeshStandardMaterial({ color: 0xf5efe4 });
-  addCoastalGate(stage, inland);
+  const dali = addCoastalGate(stage, inland);
+  // The reference apron ends at a flat datum, but the pink ribbon is
+  // already falling here. Blend the last 2 m down under the paving.
+  const apron = stage.getObjectByName("dali-coastal-outer-apron") as THREE.Mesh;
+  const gateLevel = siteY(...dali.at) + 0.24;
+  const apronY = (x: number, z: number) => {
+    const d = Math.hypot(x - dali.at[0], z - dali.at[1]);
+    const ramp = THREE.MathUtils.lerp(
+      gateLevel,
+      Math.max(0, siteY(x, z)) + 0.03,
+      THREE.MathUtils.smoothstep(d, 0.6, 7.1),
+    );
+    const weight = THREE.MathUtils.smoothstep(distance(line, x, z), 1.55, 3.55);
+    return THREE.MathUtils.lerp(sea.y(x, z) + 0.025, ramp, weight);
+  };
+  apron.geometry.dispose();
+  apron.geometry = surfaceGeometry([[coastalOuterApron!]], apronY, 0, 5);
   const lawn = garden(sea.edge, inland);
   stage.add(lawn);
   addContext(stage, map, inland);
@@ -136,7 +153,9 @@ export async function buildCoast(
     new THREE.MeshStandardMaterial({ color: 0xd9c4a4 }),
   );
   // The paving falls east through the gateway. Match the apron at both jambs.
-  sill.geometry.applyMatrix4(new THREE.Matrix4().makeShear(-0.13, 0, 0, 0, 0, 0));
+  sill.geometry.applyMatrix4(
+    new THREE.Matrix4().makeShear(-0.13, 0, 0, 0, 0, 0),
+  );
   sill.name = "guillermo-sill";
   sill.position.set(gx, gate.floor + 0.025 - 0.31, gz);
   sill.rotation.y = -Math.atan2(az, ax);

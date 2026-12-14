@@ -56,6 +56,34 @@ const assert = require("node:assert/strict");
           }
         }
       }
+      // Cross the overlap laterally. The centreline alone missed a 17 cm lip.
+      for (let z = 234.8; z <= 235.61; z += 0.04) {
+        let y;
+        for (let x = -114.8; x <= -113.45; x += 0.04) {
+          const h = world.groundY(x, z);
+          if (world.walkable(x, z)) {
+            if (y !== undefined && Math.abs(h - y) > 0.045)
+              failures.push([x, z, y, h]);
+            y = h;
+          } else y = undefined;
+        }
+      }
+      const sill = world.group.getObjectByName("guillermo-sill");
+      for (const u of [-0.6, 0, 0.6]) {
+        let prev;
+        for (let v = -0.42; v <= 0.42; v += 0.01) {
+          const { x, z } = sill.localToWorld(
+            sill.position.clone().set(u, 0, v),
+          );
+          const y = world.groundY(x, z);
+          if (
+            world.walkable(x, z) ||
+            (prev !== undefined && Math.abs(y - prev) > 0.05)
+          )
+            failures.push(["sill", x, z, y]);
+          prev = y;
+        }
+      }
       for (const h of coastViews)
         if (!world.walkable(h.x, h.z)) failures.push(h.id);
       for (const point of [[-124, 232.865], beachGate.at])

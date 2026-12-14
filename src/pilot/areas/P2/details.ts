@@ -110,7 +110,12 @@ export function addDetails(
     });
     const mesh = new THREE.Mesh(
       surfaceGeometry([[ring]], floor, 0.009, width > 1 ? 5 : 3),
-      new THREE.MeshStandardMaterial({ color, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
+      new THREE.MeshStandardMaterial({
+        color,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+      }),
     );
     mesh.receiveShadow = true;
     group.add(mesh);
