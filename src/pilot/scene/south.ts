@@ -1,3 +1,4 @@
+import { rise as poolRise } from "../areas/MP1/grade";
 import sw from "../../../data/middle_pool_steps.json";
 import gate from "../../../data/middle_pool_sw_gateway.json";
 /** Geometry on the level branch from Cervantes to the middle pool.
@@ -220,10 +221,10 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
   edging(B.painted,[...outer,outer[0]],planter.wall,planter.height);
   B.coir.horizontal(outer,planter.height-0.025);
   const stair=along(SIDE_STAIR);
-  // The survey rise is confined to the spur west of the planter.
+  // Closed riser faces retain the sloping ground on both sides.
   stair(B.painted,0,steps.risers[0],-0.41,0.41,-0.04,0.005);
   steps.risers.forEach((u,i)=>{
-    const end=steps.risers[i+1] ?? steps.end, h=0.5*(i+1)/steps.count;
+    const end=steps.risers[i+1] ?? steps.end, h=poolRise*(i+1)/steps.count;
     stair(B.painted,u,end,-0.41,0.41,0,h);
     stair(B.terra,u+0.065,end,-0.39,0.39,h,h+0.004);
   });
