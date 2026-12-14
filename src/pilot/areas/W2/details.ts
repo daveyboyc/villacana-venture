@@ -1,7 +1,8 @@
-import type { Material } from "three";
+import { Color, type Material } from "three";
 import type { Mats } from "../../scene/materials";
 import type { MeshBuilder } from "../../util/mesh";
 import { moulding } from "./solid";
+import { iron as agedIron } from "../../render/materials/surfaces";
 import { floor } from "./plan";
 export type Batch = (mat: Material) => MeshBuilder;
 export type Box = (
@@ -136,7 +137,10 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
   box(m.awning, 14.1, 15.68, -1.31, -1.28, 3.06, 3.2);
   for (const a of [29.55, 31.97]) {
     box(white, a, a + 0.17, -1.86, -1.67, 0.59, 3.2);
-    for (const y of [0.62, 1.55, 2.89]) box(white, a - 0.03, a + 0.2, -1.9, -1.64, y, y + 0.08);
+    for (const y of [0.62, 1.55, 2.89]) {
+      // Stop the low collar at the ramp cheek.
+      box(white, a > 31 && y < 1 ? 32 : a - 0.03, a + 0.2, -1.9, -1.64, y, y + 0.08);
+    }
   }
   // IMG_2709 arch intrados over the two steps and parallel ramp.
   moulding(
@@ -173,6 +177,8 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
   box(iron, 31.855, 32.08, -1.45, -1.19, 2.54, 2.59);
   for (const x of [31.86, 32.056])
     for (const z of [-1.44, -1.226]) box(iron, x, x + 0.02, z, z + 0.02, 2.58, 2.89);
+  const casting = agedIron(new Color(0.19, 0.082, 0.054), "eva-oxide");
+  casting.name = "oxidised-iron";
   // Round cast cover in front of the porch, IMG_2709.
   for (let k = 0; k < 48; k++) {
     const a = (k * Math.PI) / 24,
@@ -182,12 +188,12 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
       return [x, floor(x) + lift, -0.63 + Math.sin(t) * r];
     }
     function band(r: number, t: number, y: number, h: number) {
-      const mesh = batch(iron);
+      const mesh = batch(casting);
       mesh.quad(ring(a, r, y), ring(b, r, y), ring(b, t, y), ring(a, t, y));
       mesh.quad(ring(a, t, h), ring(a, t, y), ring(b, t, y), ring(b, t, h));
       if (r > 0) mesh.quad(ring(b, r, h), ring(b, r, y), ring(a, r, y), ring(a, r, h));
     }
-    const face = batch(iron);
+    const face = batch(casting);
     face.quad(ring(a, 0, 0.003), ring(b, 0.192, 0.003), ring(b, 0.192, 0.003), ring(a, 0.192, 0.003));
     face.quad(ring(a, 0.192, -0.01), ring(a, 0.192, 0.003), ring(b, 0.192, 0.003), ring(b, 0.192, -0.01));
     for (const r of [0.033, 0.073, 0.113, 0.146, 0.181]) band(r, r + 0.008, 0.007, 0.003);
@@ -195,6 +201,11 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
       const [x, y, z] = ring(a, 0.166, 0.003);
       box(m.steel, x - 0.005, x + 0.005, z - 0.005, z + 0.005, y - 0.001, y + 0.003);
     }
+  }
+  for (let i = -7; i <= 7; i++) {
+    const x = 29.99 + i * 0.017;
+    const l = Math.sqrt(0.138 ** 2 - (x - 29.99) ** 2);
+    box(casting, x - 0.0025, x + 0.0025, -0.63 - l, -0.63 + l, floor(x) + 0.002, floor(x) + 0.0055);
   }
   for (const [a, b, c] of [
     [0, 9.79, -1.06],
@@ -211,8 +222,8 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
   for (const s of [0.45, 26.08]) {
     const y = floor(s);
     for (let i = 0; i < 57; i++)
-      box(iron, s - 0.055, s + 0.055, -1 + i * 0.035, -0.982 + i * 0.035, y - 0.004, y + 0.007);
-    for (const a of [s - 0.066, s + 0.055]) box(iron, a, a + 0.011, -1, 1, y - 0.008, y + 0.008);
+      box(casting, s - 0.055, s + 0.055, -1 + i * 0.035, -0.982 + i * 0.035, y - 0.004, y + 0.007);
+    for (const a of [s - 0.066, s + 0.055]) box(casting, a, a + 0.011, -1, 1, y - 0.008, y + 0.008);
   }
   for (const [s, c, w] of [
     [2.6, -1.9, 0.63],
@@ -221,8 +232,12 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
     [30.7, -0.08, 0.26],
   ]) {
     const y = floor(s) + (s < 4 ? 0.075 : 0.007);
-    box(iron, s - w / 2, s + w / 2, c - w * 0.42, c + w * 0.42, y - 0.03, y);
-    box(iron, s - w * 0.46, s + w * 0.46, c - w * 0.38, c + w * 0.38, y, y + 0.004);
+    box(casting, s - w / 2, s + w / 2, c - w * 0.42, c + w * 0.42, y - 0.03, y);
+    box(casting, s - w * 0.46, s + w * 0.46, c - w * 0.38, c + w * 0.38, y, y + 0.004);
+    for (let i = -5; i <= 5; i++) {
+      const x = s + i * w * 0.075;
+      box(casting, x - 0.004, x + 0.004, c - w * 0.34, c + w * 0.34, y + 0.004, y + 0.006);
+    }
   }
   for (const [s, c] of [
     [9.77, -1.58],

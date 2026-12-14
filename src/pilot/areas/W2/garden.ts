@@ -47,6 +47,10 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       const c = p.clone().addScaledVector(n, r),
         e = q.clone().addScaledVector(n, t);
       bark.quad(v(a), v(c), v(e), v(b));
+      if (r > 0.024) {
+        bark.quad(v(p), v(c), v(c), v(a));
+        bark.quad(v(q), v(b), v(b), v(e));
+      }
       a = c;
       b = e;
     }
@@ -159,8 +163,25 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   const base = new V(17.34, 0.87, -1.31),
     fork = new V(17.21, 2.62, -1.21);
   const knee = new V(17.43, 1.63, -1.26);
-  stem(base, knee, 0.135, 0.106);
-  stem(knee, fork, 0.11, 0.078);
+  // Share a single ring at the bend. Two open angled cylinders leave a
+  // crescent of wall visible through the trunk in the reverse view.
+  const profile: [V, number][] = [
+    [base, 0.135],
+    [base.clone().lerp(knee, 0.68), 0.111],
+    [knee, 0.11],
+    [knee.clone().lerp(fork, 0.22), 0.099],
+    [fork, 0.078],
+  ];
+  for (let i = 0; i < 12; i++) {
+    function point(j: number, k: number) {
+      const [p, r] = profile[j],
+        a = (k * Math.PI) / 6;
+      return v(p.clone().add(new V(Math.cos(a) * r, 0, Math.sin(a) * r)));
+    }
+    for (let j = 1; j < profile.length; j++)
+      bark.quad(point(j - 1, i), point(j, i), point(j, i + 1), point(j - 1, i + 1));
+    bark.quad(v(fork), point(4, i + 1), point(4, i + 1), point(4, i));
+  }
   for (const side of [-1, 1]) {
     const branch = knee.clone().lerp(fork, side < 0 ? 0.39 : 0.68);
     const elbow = branch.clone().add(new V(side * 0.24, 0.32, 0.055));
@@ -335,5 +356,14 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
         leaf(q, a + sign * 1.24, 0.38 * Math.sin(Math.PI * t) + 0.04, -0.215 * t, 0.032);
       p = q;
     }
+  }
+
+  // Lower broadleaf tier inside the white lip, kept away from the tree base.
+  for (const x of [16.61, 16.93, 17.77, 18.12, 18.51, 18.96, 19.41, 19.86, 20.37]) {
+    bush(new V(x, floor(16.3) + 0.28, -1.25), 0.57 + random() * 0.32, 0.146, 18);
+  }
+  for (const x of [5.81, 7.19, 18.76, 20.64]) {
+    for (let i = 0; i < 5; i++)
+      bush(new V(x, floor(x) + 0.05, 1.47 + i * 0.125), 0.25 + random() * 0.13, 0.092, 7);
   }
 }

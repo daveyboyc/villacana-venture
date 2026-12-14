@@ -197,8 +197,18 @@ export function buildW2(m: Mats, density = 1) {
     );
   }
   const stop = 34.18;
-  bed(32, stop, 0, -2.27, 0.17, plaster);
-  bed(32.08, stop - 0.08, 0.081, -2.27, 0.19, earth);
+  const edgePoint = (s: number, c: number): V3 => [s, floor(s) + 0.19, c];
+  bed(32.08, stop - 0.08, 0, -2.27, 0.17, plaster);
+  slab(
+    batch(earth),
+    [
+      edgePoint(32.08, -2.27),
+      edgePoint(32.08, offset(32.08) - 1.081),
+      edgePoint(stop - 0.08, offset(stop - 0.08) - 1.081),
+      edgePoint(stop - 0.08, -2.27),
+    ],
+    0.02,
+  );
   for (const a of [32, stop - 0.08]) bed(a, a + 0.08, 0, -2.27, 0.24, plaster);
   const edge = (s: number, c: number): V3 => [s, floor(s) + 0.24, offset(s) - 1 - c];
   slab(
@@ -262,7 +272,7 @@ export function buildW2(m: Mats, density = 1) {
           ? "W2-lime"
           : mat === earth
             ? "W2-earth"
-            : "W2-" + (Object.keys(m).find((k) => m[k as keyof Mats] === mat) ?? "leaves");
+            : "W2-" + (Object.keys(m).find((k) => m[k as keyof Mats] === mat) ?? (mat.name || "leaves"));
     mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);
   }
