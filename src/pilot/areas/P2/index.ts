@@ -1,0 +1,92 @@
+import * as THREE from "three";
+import { asset } from "../../../asset";
+import { addCoastalGate, coastalClosedGateRings, coastalWallRings, coastalParkingEnd, coastalOuterApron } from "../../../coastal-gate";
+import { closestOnSegment, pointInRing } from "../../../geom";
+import { laneDrop, loweredRoads } from "../../../lowered-lanes";
+import { addPaseoWall, paseoWallRings } from "../../../paseo-wall";
+import { poolGroundY } from "../../../pool-levels";
+import { addSeafrontFence, beachGate, seafrontFenceRings } from "../../../seafront-fence";
+import { addSeaside, makeSeaside } from "../../../seaside";
+import { siteY } from "../../../terrain";
+import type { Skeleton, Vec2 } from "../../../types";
+import { buildMotes } from "../../scene/motes";
+import type { World } from "../../scene/world";
+
+function distance(line: Vec2[], x: number, z: number) {
+  let d = Infinity;
+  for (let i = 1; i < line.length; i++)
+    d = Math.min(d, closestOnSegment(x, z, ...line[i-1], ...line[i]).d);
+  return d;
+}
+
+// The same inland edge as the sand bank. Context only, no access to the gardens.
+function garden(edge: Vec2[], height: (x: number, z: number) => number) {
+  const pos: number[] = [], idx: number[] = [];
+  for (const [x,z] of edge) {
+    for (let i = 0; i <= 36; i++) {
+      const px = x - i * .65, pz = z - i * .76;
+      const k = pos.length / 3;
+      pos.push(px, height(px,pz) - .015, pz);
+      if (k >= 37 && i) idx.push(k-38,k-1,k,k-38,k,k-37);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos,3));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  const lawn = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x87945b, side: THREE.DoubleSide }));
+  lawn.receiveShadow = true;
+  return lawn;
+}
+
+export async function buildCoast(scene: THREE.Scene): Promise<Omit<World, "arch" | "mats">> {
+  const response = await fetch(asset("/map/skeleton.json"));
+  if (!response.ok) throw new Error("Missing Paseo map");
+  const map: Skeleton = await response.json();
+  if (!map.seafront || !map.boundaryReference) throw new Error("Missing coastal boundaries");
+  const sf = map.seafront;
+  const line = sf.paseo.points.slice(1,65); // D2 apron through Picasso mouth
+  const sea = makeSeaside(sf, map.viewRotation);
+  const roads = loweredRoads(map.boundaryReference);
+  const inland = (x: number,z: number) => siteY(x,z) + poolGroundY(x,z) + laneDrop(roads,x,z);
+  const group = new THREE.Group();
+  group.name = "P2";
+  const stage = new THREE.Scene();
+  addSeaside(stage, sf, sea, {x:-48,z:168}, 102, inland);
+  addPaseoWall(stage, sf, sea, inland);
+  addSeafrontFence(stage, sea.y);
+  const plaque = stage.getObjectByName("comunidad-villacana-sign") as THREE.Mesh;
+  plaque.material = new THREE.MeshStandardMaterial({color:0xf5efe4});
+  addCoastalGate(stage, inland);
+  const lawn = garden(sea.edge, inland);
+  stage.add(lawn);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(1200,1200).rotateX(-Math.PI/2),
+    new THREE.MeshStandardMaterial({color:0x328c9c, roughness:.34}));
+  water.position.y = sea.seaY;
+  stage.add(water);
+  group.add(...stage.children.slice());
+  scene.add(group);
+
+  // Read the actual draped triangles, including offsets and the crossfall at Guillermo.
+  const surfaces = ["paseo-stamped-walk", "dali-coastal-outer-apron", "dali-coastal-parking-end",
+    "dali-coastal-concrete-apron"].map(name => group.getObjectByName(name)!);
+  const down = new THREE.Raycaster(new THREE.Vector3(),new THREE.Vector3(0,-1,0));
+  const groundY = (x:number,z:number) => {
+    down.ray.origin.set(x,20,z);
+    return down.intersectObjects(surfaces,false)[0]?.point.y ?? inland(x,z);
+  };
+  const walls = [...coastalWallRings(), ...coastalClosedGateRings(), ...seafrontFenceRings(), ...paseoWallRings()]
+    .map(ring => [...ring, ring[0]]);
+  const [gx,gz] = beachGate.at, [ax,az] = beachGate.along;
+  const walkable = (x:number,z:number) => {
+    const dx = x-gx, dz = z-gz;
+    const across = dz*ax-dx*az;
+    const insideView = across < -.45 && across > -3.8 && Math.abs(dx*ax+dz*az) < .75;
+    if (!insideView && distance(line,x,z) > sf.paseo.width/2 - .3 &&
+        !pointInRing(x,z,coastalOuterApron!) && !pointInRing(x,z,coastalParkingEnd)) return false;
+    if (Math.abs(across) < .44 && Math.abs(dx*ax+dz*az) < 1.1) return false;
+    return !walls.some(ring => pointInRing(x,z,ring) || distance(ring,x,z) < .23);
+  };
+  return {group, groundY, walkable, surfaceAt: () => "tile", coverAt: () => 0,
+    airs: [], lights: [], emitters: [], motes: buildMotes([])};
+}
