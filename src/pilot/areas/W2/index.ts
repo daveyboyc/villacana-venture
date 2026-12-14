@@ -1,3 +1,5 @@
+import { toLocal, toWorld } from "../../util/geom";
+import { EVA } from "../../scene/site";
 import { garden } from "./garden";
 import { fittings } from "./details";
 import { paving, lime, mulch } from "./surfaces";
@@ -42,6 +44,21 @@ export function buildW2(m: Mats, density = 1) {
     }
   }
   strip(clay, 0, end, -1, 1, 0, true);
+  // Same landing corners and elevations as B0, now sharing the clay lattice.
+  const landing = (t: number): V3 => {
+    const [s, c] = toLocal(axis, ...toWorld(EVA, 2.6, -t));
+    return [s, 0.5, c];
+  };
+  batch(clay).quadUV(
+    [end, floor(end), offset(end) - 1],
+    [end, floor(end), offset(end) + 1],
+    landing(1.05),
+    landing(-1.05),
+    [end, -1],
+    [end, 1],
+    [end + 0.85, 1.05],
+    [end + 0.85, -1.05],
+  );
   strip(m.lawn, 0, 9.9, -6, -1, 0.07);
   strip(earth, 0, 15.19, 1, 3.6, 0.06);
   strip(earth, 15.19, 24.2, 1, 4.8, 0.06);
@@ -63,6 +80,8 @@ export function buildW2(m: Mats, density = 1) {
   wall(20.5, 24.25, 4.51, 4.73);
   box(m.timber, 6.025, 6.975, 3.58, 3.67, 0.73, 2.69);
   box(m.timber, 18.9, 20.5, 4.54, 4.65, 0.6, 2.68);
+  // Continuous lime return behind the two shutter bays on the garden side.
+  wall(11.66, 11.86, -6.35, -1.801, 5.7);
   wall(11.45, 11.69, -6.2, -5.075);
   wall(11.45, 11.69, -4.125, -1.78);
   box(m.timber, 11.54, 11.64, -5.075, -4.125, 0.8, 2.75);
@@ -100,6 +119,21 @@ export function buildW2(m: Mats, density = 1) {
   );
   box(m.painted, 29.68, 30.82, -1.8, -1.25, 0.5, 0.68);
   box(m.painted, 29.68, 30.82, -1.802, -1.57, 0.68, 0.82);
+  for (const [c, d, h] of [
+    [-1.58, -1.24, 0.696],
+    [-1.8, -1.56, 0.836],
+  ]) {
+    batch(clay).quadUV(
+      [29.67, h, c],
+      [29.67, h, d],
+      [30.82, h, d],
+      [30.82, h, c],
+      [29.67, c],
+      [29.67, d],
+      [30.82, d],
+      [30.82, c],
+    );
+  }
   batch(m.rubber).quad([30.82, 0.82, -1.81], [30.82, 0.54, -1.24], [32, 0.54, -1.44], [32, 0.82, -1.81]);
   box(m.painted, 30.82, 32, -1.81, -1.44, 0.38, 0.54);
   batch(m.painted).quad([32, 0.54, -1.44], [32, 0.82, -1.81], [32, 0.53, -1.81], [32, 0.52, -1.44]);

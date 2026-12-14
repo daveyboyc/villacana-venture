@@ -10,13 +10,15 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   vec2 p=uv-vec2(34.56219,0.);
   float fw=max(.0004,pfwidth(p));
   bool porch=uv.x>29.65&&uv.x<32.01&&uv.y< -1.81;
-  float pitch=porch?.225:.43;
+  bool tread=uv.x>29.65&&uv.x<30.83&&uv.y<=-1.23&&wp.y>.67;
+  float pitch=(porch||tread)?.225:.43;
+  if(!porch&&!tread) p.x-=.08;
   if(!porch) p.y=mix(p.y,(p.y+.02)*(.43/.42),smoothstep(32.,34.56,uv.x));
   Tile t=tileLattice(p,vec2(pitch),0.);
   float id=hash21(t.id);
   float fine=vnoise2(p*184.);
   float mottle=fbm2(p*4.2+id*12.);
-  float joint=porch?.004:.014;
+  float joint=(porch||tread)?.004:.014;
   float chips=smoothstep(.68,.84,vnoise2(p*39.))*(1.-smoothstep(.004,.019,fw));
   float edge=t.edge+(fine-.5)*.004-.009*chips;
   float clay=smoothstep(joint-.65*fw,joint+.65*fw+.002,edge);

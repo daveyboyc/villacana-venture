@@ -123,7 +123,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   }
   // IMG_2549 loquat-like tree. Forks carry each finer tier, including overhanging crowns.
   function crown(p: V, angle: number, len: number, depth: number, r: number) {
-    const q = p.clone().add(new V(Math.cos(angle) * len, len * (0.43 + random()), Math.sin(angle) * len));
+    const q = p.clone().add(new V(Math.cos(angle) * len, len * (0.31 + random()), Math.sin(angle) * len));
     stem(p, q, r, r * 0.64);
     if (depth) {
       for (let i = 0; i < 3; i++) crown(q, angle + i * 2.1 + random(), len * 0.66, depth - 1, r * 0.56);
@@ -151,16 +151,16 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   }
   const hub = new V(31.31, 2.14, -2.91);
   stem(pot, hub, 0.042);
-  for (let k = 0; k < 8; k++) crown(hub, k * 2.4, 0.285, 1, 0.018);
+  for (let k = 0; k < 8; k++) crown(hub, k * 2.4, 0.23 + 0.03 * k, 1, 0.018);
   bush(new V(31.47, 1.21, -3.05), 0.32, 0.21, 14);
   const base = new V(17.34, 0.87, -1.31),
     fork = new V(17.21, 2.62, -1.21);
   stem(base, fork, 0.149, 0.108);
   for (let k = 0; k < 12; k++) crown(fork, k * 2.4, 0.32 + random() * 0.2, 2, 0.028);
-  for (let i = 0; i < 6; i++) crown(fork, i * 1.04, 0.66 + random() * 0.33, 3, 0.081);
+  for (let i = 0; i < 6; i++) crown(fork, i * 1.04, 0.73 + random() * 0.36, 3, 0.081);
   // Fanned Strelitzia clump, not spherical crown cards.
   for (let k = 0; k < 5; k++) {
-    const root = new V(9.23 + random() * 0.51, 0.83, -2.98 + random() * 0.5);
+    const root = new V(8.97 + random() * 0.77, 0.83, -2.98 + random() * 0.5);
     const fan = root.clone().add(new V(random() * 0.48 - 0.24, 1.1 + random(), random() * 0.54 - 0.27));
     stem(root, fan, 0.094, 0.063);
     for (let j = 0; j < 9; j++) {
@@ -169,7 +169,53 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
         .clone()
         .add(new V(Math.cos(a) * random() * 0.83, 0.32 + random() * 0.76, Math.sin(a) * random() * 0.87));
       stem(fan, mid, 0.03, 0.015);
-      leaf(mid, a, 0.29 + random() * 0.73, 0.53 + random() * 0.91, 0.175 + random() * 0.12);
+      // A bowed rib supports both sides of a split, paddle-shaped blade.
+      const len = 0.29 + random() * 0.73,
+        rise = 0.53 + random() * 0.91,
+        width = 0.175 + random() * 0.12;
+      skin.seed = 0.18 + random() * 0.77;
+      const x = Math.cos(a),
+        z = Math.sin(a);
+      for (const side of [-1, 1]) {
+        let rib = mid,
+          edge = mid.clone().add(new V(z * 0.005 * side, 0, -x * 0.005 * side));
+        for (let i = 1; i <= 9; i++) {
+          const t = i / 9,
+            w = width * Math.pow(Math.sin(Math.PI * t), 0.56);
+          const bend = 0.24 * Math.sin(t * Math.PI);
+          const q = mid.clone().add(new V(x * len * t, rise * t + bend, z * len * t));
+          const tip = q
+            .clone()
+            .add(new V(z * w * side, -w * (0.35 + 0.27 * Math.sin(t * 11 + k)), -x * w * side));
+          const prev = (i - 1) / 9;
+          if (i === 1 || i === 9 || (j + 3 * k + i * 2 + side) % 13 !== 0) {
+            skin.quadUV(
+              v(rib),
+              v(q),
+              v(tip),
+              v(edge),
+              [0.5, prev],
+              [0.5, t],
+              [0.5 + 0.5 * side, t],
+              [0.5 + 0.5 * side, prev],
+            );
+          } else {
+            const notch = edge.clone().lerp(tip, 0.8);
+            skin.quadUV(
+              v(rib),
+              v(q),
+              v(notch),
+              v(edge),
+              [0.5, prev],
+              [0.5, t],
+              [0.5 + 0.5 * side, t],
+              [0.5 + 0.5 * side, prev],
+            );
+          }
+          rib = q;
+          edge = tip;
+        }
+      }
     }
   }
   // Trained climbing stems. Terminal clusters share nodes with the finer twigs.
@@ -228,7 +274,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       leaf(foot, i * 2.4, 0.18 + random() * 0.21, 0.08 + random() * 0.36, 0.019);
   }
   for (let s = 16.58; s < 20.63; s += 0.3) {
-    const root = new V(s, 0.98, -1.13);
+    const root = new V(s, floor(16.3) + 0.295, -1.13);
     for (let j = 0; j < 9; j++)
       leaf(root, j * 2.4, 0.088 + random() * 0.15, 0.15 + random() * 0.21, 0.012);
   }
