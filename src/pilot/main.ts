@@ -7,6 +7,7 @@ import { Pipeline } from "./render/renderer";
 import { HERO_SUN, Sky, SUN_OVERRIDE, applyLook, type SkyState } from "./render/sky";
 import { fitSunShadow, installPCSS } from "./render/shadows";
 import { SettingsStore } from "./settings";
+import { miguelBanana } from "./areas/W1/banana";
 import { buildWorld, type World } from "./scene/world";
 import { Player, type Input } from "./camera/player";
 import { Soundscape } from "./audio/soundscape";
@@ -129,9 +130,16 @@ async function boot(): Promise<void> {
 
   setLoader(0.15, coast ? "Building the Paseo" : "Building Calle Elena");
   await frameWait();
+  // Decode the single photographed plant alongside world construction.
+  const banana = coast ? null : miguelBanana().catch((error) => {
+    console.warn("Miguel banana unavailable", error);
+    return null;
+  });
   const world: Omit<World, "arch" | "mats"> = coast
     ? await (await import("./areas/P2")).buildCoast(scene)
     : await buildWorld(scene, (p, t) => setLoader(0.15 + 0.7 * p, t), q);
+  const plant = await banana;
+  if (plant) world.group.getObjectByName("W1")?.add(plant);
   pipeline.setAirBoxes(world.airs);
   renderer.shadowMap.needsUpdate = true;
 

@@ -65,3 +65,7 @@ export function checkpoint(lists: unknown[][]) {
       list.length = lengths[i];
     });
 }
+
+// data/objects.json. IMG_3092 puts the bud near eye level. Behind the
+// wall only, infer a raised root bed near lane grade, not a surveyed patio.
+export const musa = { x: -170.47, z: 63.99, turn: -45, soil: 0.6 };
