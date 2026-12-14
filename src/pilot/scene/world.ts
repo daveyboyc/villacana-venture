@@ -1,3 +1,6 @@
+import { streetTiles } from "../areas/W2/views";
+import { buildW2 } from "../areas/W2";
+import { access } from "../areas/W2/plan";
 import sw from "../../../data/middle_pool_steps.json";
 import { inMiddlePool, onPoolDeck } from "./poolPlan";
 import walkway from "../../../data/elena_walkway.json";
@@ -14,7 +17,7 @@ import { makeMats, type Mats } from "./materials";
 import { buildPool } from "./pool";
 import { buildProps } from "./props";
 import {
-  SOUTH, EVA, EVA_END, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
+  SOUTH, EVA, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
   groundY, inEntrance, inPool, inRect, laneProject,
 } from "./site";
 import type { AirBox } from "../render/post/shafts";
@@ -149,8 +152,6 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   // Southwest approach: IMG_2333 has steps only on the north half.
   strip(EVA,0,sw.end,-0.64,sw.across[0],0,0.5);
   sw.risers.forEach((a,i) => strip(EVA,a,sw.risers[i+1] ?? sw.end,sw.across[0],sw.across[1],0.5*(i+1)/sw.risers.length));
-  strip(EVA,sw.end,EVA_END,-1.05,1.05,0.5,RISE);
-  strip(EVA,EVA_END,EVA_END+1,-1.05,1.05,RISE);
   const inner = LANES.find(l => l.id === "miguel-inner")!;
   for(let i=1;i<inner.pts.length;i++){
     const [x,z]=inner.pts[i-1], [bx,bz]=inner.pts[i];
@@ -164,7 +165,9 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(raised);
   progress(0.2, "Raising the walls");
   const arch = buildArchitecture(M);
+  arch.signs.push(...streetTiles);
   group.add(arch.group);
+  group.add(buildW2(M,q.foliageDensity));
   await tick();
 
   progress(0.45, "Filling the pools");
@@ -198,6 +201,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     const [eva,side] = toLocal(EVA,x,z);
     if (eva>=0 && eva<sw.end && (side < -0.6 || side > sw.across[1]) && Math.abs(side)<1.4) return false;
     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
+    ok = access(x,z) ?? ok;
     if (!ok) return false;
     if (z>89 && z<101 && x<-134 && x>-140 &&
         (pointInPoly(x,z,westPlanter) || distToPolyline(x,z,westPlanter)<0.22)) return false;

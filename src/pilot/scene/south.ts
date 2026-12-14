@@ -157,7 +157,6 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
     }
     for(const y of [0.54,0.73,1.52,h-0.3,h-0.1])
       eva(B.ironG,u-0.97,u-0.12,side*0.807,side*0.85,y,y+0.03);
-    eva(B.painted,u+0.15,15,side*1.03,side*1.15,0,0.7);
   }
   eva(B.painted,u-0.15,u+0.15,-w-gate.pierWidth,w+gate.pierWidth,h,h+gate.headHeight);
   eva(B.painted,u-0.2,u+0.2,-w-0.33,w+0.33,h+gate.headHeight,h+gate.headHeight+0.07);

@@ -1,3 +1,4 @@
+import { cuts, replaced } from "../areas/W2/plan";
 import { buildSouth, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
 import garden from "../../../data/cervantes_garden_door.json";
@@ -582,6 +583,7 @@ export function buildArchitecture(M: Mats): Architecture {
 
   // 1. Registry masses minus the clearance buffers.
   const buffers = clipBuffers();
+  for(const ring of cuts) buffers.push([close(ring)]);
   const regPolys: Polygon[] = REGISTRY.filter((b) => !b.passage || b.passage === "Calle Elena covered walkway").map((b) => [close(b.ring), ...b.holes.map(close)]);
   let masses: MultiPolygon = [];
   try {
@@ -643,6 +645,7 @@ export function buildArchitecture(M: Mats): Architecture {
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
+        if(replaced(mx,mz)) continue;
         let kind: EdgeInfo["kind"] = "back";
         let lane: Lane | undefined;
         for (const l of LANES) {

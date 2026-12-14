@@ -1,3 +1,4 @@
+import { height } from "../areas/W2/plan";
 import sw from "../../../data/middle_pool_steps.json";
 import courtyard from "../../../data/middle_pool_north.json";
 /**
@@ -61,7 +62,7 @@ const outlet = toWorld(EVA,EVA_END,0);
 export const INNER = frameFrom(LINK,[outlet[0]-LINK[0],outlet[1]-LINK[1]]);
 export const INNER_LENGTH = Math.hypot(outlet[0]-LINK[0],outlet[1]-LINK[1]);
 export const EVA_LANE: Lane = {
-  id: "eva-west", name: "Calle Eva", pts: [SOUTH_LANE.pts[3],sw.foot as P2,outlet],
+  id: "eva-west", name: "Calle Eva", pts: [SOUTH_LANE.pts[3],sw.foot as P2,toWorld(EVA,3.45,0)],
   hw: 1.0, front: 1.8, walk:[0,99], kind: 1,
 };
 export const LANES: Lane[] = [
@@ -168,6 +169,8 @@ export function evaHeight(a: number,c: number) {
   return 0.5*a/sw.end;
 }
 export function groundY(x: number, z: number): number {
+  const w2 = height(x,z);
+  if(w2 !== undefined) return w2;
   const [a, c] = toLocal(WALK, x, z);
   if (a >= 0 && a <= WALK_LEN && Math.abs(c) <= WALK_HW) return walkwayFloorAt(a, c);
   if (inEntrance(a, c)) return WALK_FLOOR + THRESHOLD;
