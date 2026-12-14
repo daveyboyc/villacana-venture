@@ -1,3 +1,4 @@
+import { cervantes, cervantesGLSL, eva, gl, stoneGLSL } from "./paving";
 import { poolMask } from "../../scene/poolPlan";
 import * as THREE from "three";
 import { pilotMaterial } from "./common";
@@ -386,7 +387,7 @@ export function groundMaterial(u: GroundUniforms): THREE.MeshStandardMaterial {
     key: "ground",
     physical: true,
     uniforms: { ...u, uPoolPlan: { value: poolMask() } },
-    surface: TERRACOTTA_GLSL + /* glsl */ `
+    surface: TERRACOTTA_GLSL + cervantesGLSL + stoneGLSL + /* glsl */ `
 uniform vec4 uLaneA[16]; uniform vec4 uLaneB[16];
 uniform vec4 uGateway, uEva, uSouth;
 uniform vec4 uRectA[8]; uniform vec4 uRectB[8]; uniform vec4 uRectC[8];
@@ -506,21 +507,19 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 eva = vec2(dot(eve,evaAxis),dot(eve,vec2(-evaAxis.y,evaAxis.x)));
   bool upperEva = eva.x>=0.0 && eva.x<=16.8 && abs(eva.y)<1.01;
   if(upperEva && kind!=2.0) {
-    kind=eva.x<2.6 && eva.y>=0.02 ? 5.0 : 1.0;
+    kind=eva.x<${gl(eva.ramp.end)} && eva.y>=${gl(eva.ramp.stoneFrom)} ? 5.0 : 1.0;
   }
   // The limestone landing meets the ramp squarely at its foot.
   if(eva.x<0.0 && eva.x>-3.6 && abs(eva.y)<1.05 && kind==1.0) kind=5.0;
   if(upperEva) {
-    grid=eva+vec2(0.0,0.19);
+    grid=eva+vec2(0.0,${gl(eva.ramp.crossPhase)});
   }
   // W1: one grid over the old and new meshes. The transverse path
   // and the Miguel portal trim mark the two changes of paving.
-  vec2 w1Axis=normalize(vec2(.859,-.512));
-  vec2 w1p=p-vec2(-194.62,82.22);
-  vec2 w1=vec2(dot(w1p,w1Axis),dot(w1p,vec2(-w1Axis.y,w1Axis.x)));
+  vec2 w1 = cervantesPosition(p);
   // The inlaid passage only starts past the aggregate strip at the
   // south edge. Keep the full northern margin continuous past the arch.
-  bool inlaid=kind==2. && w1.y>.84;
+  bool inlaid=kind==2. && w1.y>${gl(cervantes.miguelInset)};
   // IMG_2264 / 3094: continue the same four columns past the Miguel
   // jamb to the physical break at the top of the existing Elena ramp.
   bool west=wp.y>.53 && w1.x>1.99 && w1.x<44.14 && w1.y> -1.51 && w1.y<1.15 && !inlaid;
@@ -534,18 +533,15 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     // Keep the normal south grid beyond the lawn.
     bool branch = abs(sg.y) < 0.76 && sg.x<31.5;
     if (branch && sg.x >= 0.0) grid = sg;
-    float pitch = 0.42;
-    if(west) {
-      bool apron=w1.x<11.50;
-      pitch=apron?.40:.36;
-      grid=vec2(w1.x-(apron?10.10:11.50),w1.y+(apron?.92:.72)-1.5*pitch);
-      edgeD=(apron?1.035:.835)-abs(w1.y);
-      apronEdge=1.;
-    }
+    float pitch = upperEva ? ${gl(eva.ramp.pitch)} : 0.42;
     // IMG_2328 and 2263: the landing turns into Elena without an
     // aggregate cross-strip. Count courses from the two flush lids.
     vec2 seedOffset=vec2(0.);
     vec2 tileP=grid+vec2(0.,1.5*pitch);
+    if (west) {
+      tileP = cervantesGrid(w1,pitch,edgeD);
+      apronEdge=1.;
+    }
     float localFinish=1.-smoothstep(3.,6.,length(verge));
     if(mouth) localFinish=max(localFinish,1.-smoothstep(6.,9.96,sg.x));
     bool incline=foot && verge.x>=0.;
@@ -596,20 +592,21 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     }
     if(west) {
       c*=vec3(.84,.90,.99);
-      Tile cell=tileLattice(grid+vec2(0.,1.5*pitch),vec2(pitch),0.);
+      Tile cell=tileLattice(tileP,vec2(pitch),0.);
       float joint=.005+.003*vnoise2(p*27.);
       float mortar=1.-smoothstep(joint,joint+.005+g_fw,cell.edge);
       float scale=fbm2(p*8.+hash21(cell.id)*13.);
       c*=.84+.32*scale;
-      bool ramp=w1.x<10.10;
+      bool ramp=w1.x<${gl(cervantes.slot)};
       if(ramp) c=mix(c,vec3(.74,.51,.36),.36+.21*vnoise2(p*4.));
       float jointStrength=mix(.42,1.,resolved(.024));
       c=mix(c,(ramp?vec3(.70,.64,.55):vec3(.48,.45,.405))*(.84+.32*scale),mortar*jointStrength);
       // Aggregate crosses the lane under the drain and separates the
       // two tile modules at the transverse path. No clipped half-joints.
-      if(abs(w1.x-10.10)<.082 || abs(w1.x-11.50)<.056 || w1.x>44.08 || w1.x<2.10) edgeD=0.;
+      if(cervantesBreak(w1)) edgeD=0.;
     }
-    float edge = 1.0 - smoothstep(0.115 - g_fw, 0.12 + g_fw, edgeD);
+    float margin = west ? ${gl(cervantes.aggregate)} : 0.115;
+    float edge = 1.0 - smoothstep(margin - g_fw, margin + 0.005 + g_fw, edgeD);
     float border = edge * smoothstep(-0.01,0.025,apronEdge);
     float grit = mix(0.5, vnoise2(p * 165.0),resolved(0.013));
     if(west) {
@@ -678,20 +675,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     // lippage, raking-light pores and a soft tumbled surface
     h = (-grout * 0.005 - pit * 0.0012) * resolved(0.01) + fbm2(p * 6.0 + id) * 0.0022 + (id2 - 0.5) * 0.0015 * (1.0 - grout) + vnoise2(p * 90.0) * 0.0004 * resolved(0.015);
   } else if (kind > 4.5) {
-    vec2 q = p*vec2(2.5,3.1) + 0.045*vec2(fbm2(p*9.0),fbm2(p*9.0+3.8));
-    float d1=9.0,d2=9.0,tone=0.0;
-    for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){
-      vec2 cell=floor(q)+vec2(float(i),float(j));
-      vec2 r=cell+hash22(cell)*0.78+0.11-q;
-      float d=dot(r,r);
-      if(d<d1){d2=d1;d1=d;tone=hash21(cell+8.0);} else d2=min(d,d2);
-    }
-    float joint=1.0-smoothstep(0.016,0.045+g_fw*2.7,sqrt(d2)-sqrt(d1));
-    float grain=fbm2(p*8.0)+0.22*vnoise2(p*145.0);
-    c=mix(vec3(0.45,0.335,0.245),vec3(0.77,0.67,0.51),tone)*(0.76+0.39*grain);
-    c=mix(c,vec3(0.33,0.30,0.26),joint);
-    rough=0.86+0.09*joint;
-    h=0.004*grain+tone*0.002-joint*0.006;
+    c = brokenStone(p, g_fw, rough, h);
   } else if (kind > 3.5) {
     c = lawn(p, rough, h);
   } else {
