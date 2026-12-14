@@ -1,13 +1,17 @@
+import { garden } from "./garden";
+import { fittings } from "./details";
+import { paving } from "./surfaces";
 import * as THREE from "three";
 import type { Mats } from "../../scene/materials";
 import { MeshBuilder, type V3 } from "../../util/mesh";
 import { axis,end,floor,offset,stations } from "./plan";
 
-export function buildW2(m:Mats) {
+export function buildW2(m:Mats,density=1) {
   const group=new THREE.Group();
   group.name="W2";
   group.position.set(axis.ox,0,axis.oz);
   group.rotation.y=Math.atan2(-axis.az,axis.ax);
+  const clay=paving();
   const banks=new Map<THREE.Material,MeshBuilder>();
   function batch(mat:THREE.Material) {
     if(!banks.has(mat)) banks.set(mat,new MeshBuilder());
@@ -24,15 +28,15 @@ export function buildW2(m:Mats) {
       batch(mat).quadUV(v(u,c),v(u,d),v(w,d),v(w,c),[u,c],[u,d],[w,d],[w,c]);
     }
   }
-  strip(m.terracotta,0,end,-1,1,0,true);
+  strip(clay,0,end,-1,1,0,true);
   strip(m.lawn,0,11.45,-6,-1,.07);
   strip(m.soil,0,15.19,1,3.6,.06);
   strip(m.soil,15.19,24.2,1,4.8,.06);
-  strip(m.terracotta,20.78,23.61,-1.5,-1);
-  strip(m.terracotta,11.45,16.3,-1.82,-1);
-  strip(m.terracotta,9.9,11.48,-6,-1,.078);
-  strip(m.terracotta,5.95,7.05,1,3.6,.064);
-  strip(m.terracotta,18.9,20.5,1,4.63,.064);
+  strip(clay,20.78,23.61,-1.5,-1);
+  strip(clay,11.45,16.3,-1.82,-1);
+  strip(clay,9.9,11.48,-6,-1,.078);
+  strip(clay,5.95,7.05,1,3.6,.064);
+  strip(clay,18.9,20.5,1,4.63,.064);
   // IMG_2706–07, 2553. Boundary stepped back to a second garden entrance.
   function wall(a:number,b:number,c:number,d:number,h=2) {
     box(m.stucco,a,b,c,d,0,floor((a+b)/2)+h);
@@ -63,7 +67,8 @@ export function buildW2(m:Mats) {
   }
   wall(29.54,29.68,-3.51,-1.8,5.77);wall(32,34.2,-3.51,-2.27,5.77);
   box(m.stucco,29.68,32,-3.51,-1.8,3.13,6.31);
-  box(m.terracotta,29.68,32,-3.51,-1.8,y,y+.22);
+  box(m.terracotta,29.68,32,-3.51,-1.8,y,y+.218);
+  batch(clay).quadUV([29.68,.82,-3.51],[29.68,.82,-1.8],[32,.82,-1.8],[32,.82,-3.51],[29.68,-3.51],[29.68,-1.8],[32,-1.8],[32,-3.51]);
   box(m.painted,29.68,30.82,-1.8,-1.25,.5,.68);
   box(m.painted,29.68,30.82,-2.1,-1.57,.68,.82);
   batch(m.rubber).quad([30.82,.82,-1.81],[30.82,.54,-1.24],[32,.54,-1.44],[32,.82,-1.81]);
@@ -74,9 +79,10 @@ export function buildW2(m:Mats) {
   batch(m.painted).quad([32,.4,-1+offset(32)],[end,.4,-1+offset(end)],
     [end,floor(end)+.18,-1+offset(end)],[32,floor(32)+.18,-1+offset(32)]);
   wall(34.18,end,-2.32,-1.91,2.27);
-  wall(32.94,end,.19,1.19,2.27);
-  strip(m.terracotta,29.5,end,1,1.5,0,true);
-  strip(m.terracotta,29.5,32,-1.43,-1,0,true);
+  const length=end-32.94;
+  batch(m.stucco).obox(32.94+length/2,.85,.985,-.1724,length*1.024,1,0,2.78);
+  strip(clay,29.5,end,1,1.5,0,true);
+  strip(clay,29.5,32,-1.43,-1,0,true);
   // IMG_2708: low wall and separate timber gate before the stair recess.
   wall(24.24,25.01,1.04,1.23,2.08);
   wall(26.02,28.65,1.04,1.23,2.08);
@@ -98,6 +104,8 @@ export function buildW2(m:Mats) {
   box(m.terracotta,32.04,32.94,.43,.66,.4,.57);
   // D2 owns the tangent arc. The transverse drains are independent of that arc.
   for(const s of [.45,26.08])strip(m.ironBlack,s-.066,s+.066,-1,1,.002);
+  fittings(m,batch,box);
+  garden(batch,m,density);
   for(const [mat,b] of banks){
     const mesh=new THREE.Mesh(b.build(),mat);
     mesh.name="W2-"+mat.name;

@@ -24,7 +24,7 @@ export function access(x:number,z:number) {
   const [s,c]=locate(x,z);
   if(s< -0.5 || s>end || Math.abs(c)>1.5) return;
   if(s>20.98 && s<23.43 && c<-.74) return; // provisional Miguel passage
-  return s>=0 && Math.abs(c)<(s>end-0.45 ? .61 : .77);
+  return s>=-1e-7 && Math.abs(c)<(s>end-0.45 ? .61 : .77);
 }
 export const cuts = [[11.48,34.21,-3.5,.1],[24.2,32.94,.1,3.4]].map(([a,b,c,d])=>
   [[a,c],[b,c],[b,d],[a,d]].map(([s,v])=>toWorld(axis,s,v)));
