@@ -1,3 +1,4 @@
+import { frontageTiles } from "../../areas/MP2/tiles";
 import { cervantes, cervantesGLSL, eva, gl, stoneGLSL } from "./paving";
 import { poolMask } from "../../scene/poolPlan";
 import * as THREE from "three";
@@ -764,6 +765,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     float light = exp(-off*off/(blur*blur)) * (1.0 - smoothstep(1.8,3.0+blur,ray.y*dist));
     s.emissive += vec3(0.78,0.89,1.02) * light * glaze * smoothstep(0.0,0.75,abs(da)) * smoothstep(0.0,1.0,dist);
   }
+  ${frontageTiles}
   s.albedo = c;
   s.rough = clamp(rough, 0.05, 1.0);
   s.height = h;

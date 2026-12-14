@@ -740,17 +740,17 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   agave(-169.4, 12.2, 0.7);
 
   // pool garden: clipped hedges round the lawn and a lawn of tufts outside the deck (IMG_2204)
-  const hedgeRow = (x0: number, z0: number, x1: number, z1: number, h: number, dep: number) => {
+  const hedgeRow = (x0: number, z0: number, x1: number, z1: number, h: number, dep: number, trim = 0) => {
     const len = Math.hypot(x1 - x0, z1 - z0);
     const ux = (x1 - x0) / len;
     const uz = (z1 - z0) / len;
-    const g = new THREE.BoxGeometry(len, h - 0.08, dep - 0.1);
+    const g = new THREE.BoxGeometry(len - trim, h - 0.08, dep - 0.1);
     g.rotateY(-Math.atan2(uz, ux));
-    g.translate((x0 + x1) / 2, (h - 0.08) / 2, (z0 + z1) / 2);
+    g.translate((x0 + x1 - trim * ux) / 2, (h - 0.08) / 2, (z0 + z1 - trim * uz) / 2);
     cores.push(g);
     const n = Math.round(len * dep * 260 * D);
     for (let k = 0; k < n; k++) {
-      const s = range(rng, 0, len);
+      const s = range(rng, 0, len - trim);
       const face = rng();
       let o = range(rng, -0.5, 0.5) * dep;
       let y = range(rng, 0.05, h);
@@ -758,7 +758,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       else o = (face < 0.7 ? -0.5 : 0.5) * dep + range(rng, -0.03, 0.03);
       place(hedgeS, x0 + ux * s - uz * o, y, z0 + uz * s + ux * o, range(rng, -1.5, 1.5), rng() * 6.3, range(rng, -1, 1), 0.07 * range(rng, 0.8, 1.2), green(rng, 1));
     }
-    for (let s = 0.3; s < len; s += 0.6) obstacles.push({ x: x0 + ux * s, z: z0 + uz * s, r: dep * 0.5 + 0.05 });
+    for (let s = 0.3; s < len - trim; s += 0.6) obstacles.push({ x: x0 + ux * s, z: z0 + uz * s, r: dep * 0.5 + 0.05 });
   };
   for(const [start,end,h] of [[-0.69,0.2,0.96],[0.2,3.1,1.27],[3.1,12,1.54],[12,19,1.42]]) {
     hedgeRow(...toWorld(RAMP,start,1.23),...toWorld(RAMP,end,1.23),h,0.59);
@@ -830,7 +830,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tree(-138.07,82.45,4.3,2.2,true);
   tree(-142.07,86.45,5.7,3.4,false);
   tree(-139.07,98.45,5.5,2.6,false);
-  tree(-126.07,103.95,5.8,3.45,false);
+  // IMG_2334. The inferred trunk at (-126.07,103.95) occupied the south gate.
   // IMG_2245: the model's o31–33 pins fall on or beside the path.
   // Keep the clumps in the adjacent bed, clear of the walking surface.
   for(const [x,z] of [[-138.53,90.98],[-138.0,92.04],[-137.45,93.42]]) strelitzia(x,z,2.6);
@@ -850,7 +850,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   hedgeRow(-135.95,83.3,-125,82.1,1.15,0.65);
   hedgeRow(-124.9,82.1,-118.3,83.5,1.14,0.69);
   hedgeRow(-118.2,86.22,-117.1,93.57,1.04,0.85);
-  hedgeRow(-118.6,94.7,-127.7,100.67,0.87,0.62);
+  hedgeRow(-118.6,94.7,-127.7,100.67,0.87,0.62,0.74);
   // Bird of paradise, garden beds and the palms behind the far patios.
   for (const [x,z] of [[-123.85,82.46],[-121.22,82.97],[-118.35,87.51],[-118.17,88.23]]) strelitzia(x,z,2.38);
 
