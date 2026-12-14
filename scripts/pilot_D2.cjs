@@ -98,6 +98,28 @@ const { chromium } = require("playwright");
         check(at(2.1, 5.2), false);
         if (world.groundY(...at(2.1, 1)) - world.groundY(...at(2.1, 5)) < 0.35)
           throw Error("fork grade");
+        const { HEROES } = await import("/src/pilot/area.ts");
+        for (const id of ["D2", "D2R", "D2E"]) {
+          const camera = HEROES.find((h) => h.id === id);
+          const walker = new Player(world);
+          walker.teleport(camera.x, camera.z, camera.yaw, camera.pitch);
+          const distance = id === "D2E" ? 8 : 45;
+          for (let i = 0; i < distance * 18 + 8; i++) {
+            walker.update(
+              0.04,
+              {
+                move: new Vector2(0, 1),
+                lookDX: 0,
+                lookDY: 0,
+                run: false,
+                crouch: false,
+              },
+              0,
+            );
+          }
+          if (Math.hypot(walker.x - camera.x, walker.z - camera.z) < distance)
+            throw Error("blocked camera " + [id, walker.x, walker.z]);
+        }
         const route = [
           SOUTH_LANE.pts[0],
           toWorld(RAMP, 0, 0),
