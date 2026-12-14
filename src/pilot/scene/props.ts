@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { MeshBuilder } from "../util/mesh";
 import { toWorld } from "../util/geom";
-import { MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR, WALK_HW } from "./site";
+import { MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "./site";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import type { PlantBall } from "./foliage";
@@ -41,6 +41,19 @@ function signTexture(text: string, w: number): THREE.CanvasTexture {
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillText(text, cw / 2, ch * 0.54, cw * 0.86);
+  if (text === "CALLE ELENA 18 36") {
+    g.clearRect(0, 0, cw, ch);
+    let x = 0;
+    for (const word of text.split(" ")) {
+      const width = word.length * 34;
+      g.fillStyle = "#14181e";
+      g.fillRect(x, 15, width, 66);
+      g.fillStyle = "#faf9ed";
+      g.font = "bold 44px Georgia, serif";
+      g.fillText(word, x + width / 2, 50, width - 6);
+      x += width + 12;
+    }
+  }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
@@ -94,9 +107,14 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     const [x, z] = toWorld(WALK, 8.25, c);
     pot(x, WALK_FLOOR, z, true);
   }
-  {
-    const [x, z] = toWorld(WALK, 4.6, -WALK_HW + 0.3);
-    pot(x, WALK_FLOOR, z, false, "red");
+  for (const [a, c] of [[9.55, -0.91], [10.08, 0.92], [11.15, -0.93], [11.55, 0.94]]) {
+    const [x, z] = toWorld(WALK, a, c);
+    pot(x, WALK_FLOOR, z, false);
+    // The clipped hedges rise behind the pots toward the private gates.
+    for (let i = 0; i < 3; i++) {
+      const [bx, bz] = toWorld(WALK, a + 0.24 * i, c);
+      balls.push({ x: bx, y: WALK_FLOOR + 0.81 + i * 0.23 + (c > 0 ? 0.12 : 0), z: bz, r: 0.34 + 0.03 * i, n: 235 });
+    }
   }
   for (const [a, c, big] of [[1.0, -MIGUEL_HW + 0.35, true], [6.4, MIGUEL_HW - 0.35, true], [5.6, -MIGUEL_HW + 0.3, false]] as const) {
     const [x, z] = toWorld(MIGUEL, a, c);
@@ -132,12 +150,6 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     const m = new THREE.Mesh(d.build(), M.rubber);
     m.receiveShadow = true;
     group.add(m);
-    const h = new MeshBuilder();
-    const [x, z] = toWorld(WALK, -0.33, WALK_HW - 0.45);
-    h.obox(x, z, WALK.cx, WALK.cz, 0.4, 0.04, 0.5, 0.95);
-    const hm = new THREE.Mesh(h.build(), M.painted);
-    hm.castShadow = true;
-    group.add(hm);
   }
   // white-nosed steps at the start of Calle Elena south (IMG_2540, IMG_2327), seen from the junction
   {
@@ -168,31 +180,6 @@ export function buildProps(M: Mats, archi: Architecture): Props {
   }
   // lived-in clutter: coiled garden hoses on wall hooks, leaning brooms in recesses, spare saucers stacked by a bed
   {
-    const hoseCoil = (x: number, y: number, z: number, nx: number, nz: number) => {
-      const loops: THREE.BufferGeometry[] = [];
-      for (let k = 0; k < 5; k++) {
-        const g = new THREE.TorusGeometry(0.2 + k * 0.006, 0.011, 6, 36);
-        g.rotateZ(k * 0.4);
-        g.translate(0.004 * k, -0.012 * k, 0.022 * k);
-        loops.push(g);
-      }
-      // the hose end dropping to the floor
-      const tail = new THREE.CylinderGeometry(0.011, 0.011, y - 0.02, 6);
-      tail.translate(0.17, -(y - 0.02) / 2 - 0.12, 0.05);
-      loops.push(tail);
-      for (const g of loops) {
-        const m = new THREE.Mesh(g, M.hose);
-        m.position.set(x + nx * 0.03, y, z + nz * 0.03);
-        m.lookAt(x + nx, y, z + nz);
-        m.castShadow = true;
-        group.add(m);
-      }
-      // hook
-      const hk = new MeshBuilder();
-      hk.obox(x + nx * 0.04, z + nz * 0.04, -nz, nx, 0.04, 0.08, y + 0.17, y + 0.2);
-      const hm = new THREE.Mesh(hk.build(), M.ironBlack);
-      group.add(hm);
-    };
     const broom = (x: number, z: number, y0: number, nx: number, nz: number, yaw: number) => {
       const g = new THREE.Group();
       const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.3, 8), M.timber);
@@ -208,34 +195,6 @@ export function buildProps(M: Mats, archi: Architecture): Props {
       g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
       group.add(g);
     };
-    // walkway: hose on the south wall behind the red-flower pot, broom against the north wall by the arch
-    {
-      // coiled flat on the floor against the south wall, its end trailing to a tap
-      const [x, z] = toWorld(WALK, 5.75, -WALK_HW + 0.32);
-      for (let k = 0; k < 5; k++) {
-        const g = new THREE.TorusGeometry(0.2 - k * 0.012, 0.012, 6, 36);
-        g.rotateX(Math.PI / 2);
-        g.translate(0.01 * k, 0.012 + k * 0.016, -0.008 * k);
-        const m = new THREE.Mesh(g, M.hose);
-        m.position.set(x, WALK_FLOOR, z);
-        m.castShadow = true;
-        group.add(m);
-      }
-      const [tx, tz] = toWorld(WALK, 5.75, -WALK_HW + 0.02);
-      const tap = new MeshBuilder();
-      tap.obox(tx, tz, WALK.ax, WALK.az, 0.05, 0.08, WALK_FLOOR + 0.55, WALK_FLOOR + 0.6);
-      tap.obox(tx + WALK.cx * 0.04, tz + WALK.cz * 0.04, WALK.ax, WALK.az, 0.03, 0.03, WALK_FLOOR + 0.48, WALK_FLOOR + 0.58);
-      const tm = new THREE.Mesh(tap.build(), M.steel);
-      tm.castShadow = true;
-      group.add(tm);
-      const run = new THREE.CylinderGeometry(0.012, 0.012, 0.5, 6);
-      const rm = new THREE.Mesh(run, M.hose);
-      rm.position.set(tx + WALK.cx * 0.06, WALK_FLOOR + 0.25, tz + WALK.cz * 0.06);
-      group.add(rm);
-      void hoseCoil;
-      const [bx, bz] = toWorld(WALK, 8.75, WALK_HW - 0.02);
-      broom(bx, bz, WALK_FLOOR, -WALK.cx, -WALK.cz, Math.atan2(WALK.ax, WALK.az));
-    }
     // Calle Miguel: broom in the corner by the far arch, stacked saucers by the bench
     {
       const [bx, bz] = toWorld(MIGUEL, 6.95, -MIGUEL_HW + 0.02);

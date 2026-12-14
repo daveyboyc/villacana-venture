@@ -91,7 +91,8 @@ async function boot(): Promise<void> {
   torch.target.position.set(0, -0.3, -4);
   camera.add(torch, torch.target);
 
-  let heroShafts = 1;
+  let heroShafts = START.shafts ?? 1;
+  pipeline.viewEV = START.ev ?? 0;
   let skyState: SkyState = applyLook(store.value.time);
   const applyTime = (): void => {
     skyState = applyLook(store.value.time);
@@ -142,8 +143,9 @@ async function boot(): Promise<void> {
     const warm = light ? h.warm ?? 0 : G.uSkyWarm.value;
     const sunChanged = !(Object.is(HERO_SUN.el, el) && Object.is(HERO_SUN.az, az)) || warm !== G.uSkyWarm.value;
     G.uSkyWarm.value = warm;
-    if (light) heroShafts = h.shafts ?? 1;
     if (light) {
+      heroShafts = h.shafts ?? 1;
+      pipeline.shaftGain = (store.value.time === "golden" ? 3.45 : 1.0) * heroShafts;
       HERO_SUN.el = el;
       HERO_SUN.az = az;
     }

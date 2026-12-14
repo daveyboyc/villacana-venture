@@ -1,3 +1,4 @@
+import walkway from "../../../data/elena_walkway.json";
 import * as THREE from "three";
 import type { QualityPreset } from "../config";
 import { G } from "../render/globals";
@@ -55,13 +56,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     uPool: { value: Array.from({ length: 5 }, v4) },
     uDeck: { value: new THREE.Vector4(DECK.x0, DECK.x1, DECK.z0, DECK.z1) },
     uFence: { value: new THREE.Vector4(FENCE.x0, FENCE.x1, FENCE.z0, FENCE.z1) },
-    uWet: { value: new THREE.Vector4(0, 0, 0, 0) },
   };
-  {
-    // damp tiles round the coiled hose and the geranium pot on the walkway's south side
-    const [x, z] = toWorld(WALK, 5.2, -WALK_HW + 0.55);
-    gu.uWet.value.set(x, z, 0.95, WALK_FLOOR);
-  }
   let li = 0;
   for (const l of LANES) {
     let acc = 0;
@@ -81,8 +76,9 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   });
   PEBBLE_MATS.length = 0;
   {
-    const [x1, z1] = toWorld(WALK, 6.1, 0);
-    PEBBLE_MATS.push([x1, z1, 0.95, Math.atan2(WALK.az, WALK.ax)]);
+    const { along, across } = walkway.pebbleMat;
+    const [x1, z1] = toWorld(WALK, (along[0] + along[1]) / 2, (across[0] + across[1]) / 2);
+    PEBBLE_MATS.push([x1, z1, (along[1] - along[0]) / 2, Math.atan2(WALK.az, WALK.ax)]);
     const [x2, z2] = toWorld(MIGUEL, 4.9, 0);
     PEBBLE_MATS.push([x2, z2, 0.8, Math.atan2(MIGUEL.az, MIGUEL.ax)]);
   }
@@ -98,10 +94,9 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   {
     const g = new THREE.BufferGeometry();
     const pts: [number, number, number, number][] = [
-      [1.0, WALK_COURT.a1, -WALK_HW, 0.12],
-      [1.65, WALK_COURT.a1, 0.12, WALK_HW],
-      [WALK_COURT.a0, WALK_COURT.a1, -WALK_COURT.hw, -WALK_HW],
-      [WALK_COURT.a0, WALK_COURT.a1, WALK_HW, WALK_COURT.hw],
+      [1.0, WALK_LEN, -WALK_HW, 0.12],
+      [walkway.level.rampLength, WALK_LEN, 0.12, WALK_HW],
+      [WALK_LEN, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw],
       [WALK_GARDEN.a0, WALK_GARDEN.a1 + 0.3, -WALK_GARDEN.hw, WALK_GARDEN.hw],
     ];
     const pos: number[] = [];
@@ -110,7 +105,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       const b = pos.length / 3;
       for (const [a, c] of [[a0, c0], [a1, c0], [a1, c1], [a0, c1]]) {
         const [x, z] = toWorld(WALK, a, c);
-        pos.push(x, 0.4, z);
+        pos.push(x, WALK_FLOOR, z);
       }
       idx.push(b, b + 2, b + 1, b, b + 3, b + 2);
     }
@@ -146,7 +141,13 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
 
   const obstacles = [...pool.obstacles, ...props.obstacles];
   const walkable = (x: number, z: number): boolean => {
-    let ok = false;
+    // One continuous route across the apron, ramp and arch. Insetting
+    // neighbouring rectangles separately leaves invisible gaps at the seams.
+    const [a, c] = toLocal(WALK, x, z);
+    if (a >= WALK_COURT.a1 - 0.34 && a <= WALK_GARDEN.a1 && Math.abs(c) < WALK_GARDEN.hw) return false;
+    const width = a > WALK_LEN - 0.55 ? 1.15 : WALK_HW;
+    let ok = a >= -1.38 && a < WALK_COURT.a1 - 0.34 && Math.abs(c) < width - 0.22;
+    if (a >= 0 && a < WALK_COURT.a1 && Math.abs(c) < WALK_HW && !ok) return false;
     for (const l of LANES) {
       const pr = laneProject(l, x, z);
       if (pr.d <= l.hw - 0.05 && pr.s >= l.walk[0] && pr.s <= l.walk[1]) ok = true;
@@ -172,7 +173,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   for (const o of foliage.obstacles) obstacles.push(o);
   await tick();
 
-  // lantern light: the two walkway lanterns and the Calle Miguel lantern carry real point lights
+  // lantern light: only lit pendants carry real point lights
   const lights: THREE.PointLight[] = [];
   for (const l of arch.lanterns.filter((s) => s.hanging)) {
     const p = new THREE.PointLight(0xffc489, 1.3, 6.5, 2);
@@ -197,9 +198,9 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   });
   const airs: AirBox[] = covers.map((c) => ({ cx: c[0], cz: c[1], ax: c[2], az: c[3], halfLen: c[4] + 1.2, halfWidth: c[5] + 0.2, height: c[6] + 0.2, density: 0.2 }));
   {
-    // dusty air in the court and the pergola garden, where the low sun comes in
+    // dusty air in the court and garden, where the low sun comes in
     const a0 = WALK_COURT.a0;
-    const a1 = WALK_GARDEN.a0 + 12;
+    const a1 = WALK_GARDEN.a1;
     const [gx, gz] = toWorld(WALK, (a0 + a1) / 2, 0);
     airs.push({ cx: gx, cz: gz, ax: WALK.ax, az: WALK.az, halfLen: (a1 - a0) / 2, halfWidth: WALK_COURT.hw + 0.2, height: 3.6, density: 0.18 });
   }
@@ -219,7 +220,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       const dz = z - m[1];
       const ca = Math.cos(m[3]);
       const sa = Math.sin(m[3]);
-      if (Math.abs(ca * dx + sa * dz) < m[2] && Math.abs(-sa * dx + ca * dz) < m[2] * 0.86) return "pebble";
+      if (Math.abs(ca * dx + sa * dz) < m[2] && Math.abs(-sa * dx + ca * dz) < (m === PEBBLE_MATS[0] ? 0.6 : m[2] * 0.86)) return "pebble";
     }
     const [a, c] = toLocal(WALK, x, z);
     if (a > 0 && a < 1.65 && c > 0.12 && c < WALK_HW) return "rubber";
@@ -231,7 +232,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   void FENCE;
   const motes = buildMotes([
     { f: WALK, a0: 0.2, a1: WALK_LEN, c0: -WALK_HW + 0.05, c1: WALK_HW - 0.05, y0: WALK_FLOOR + 0.1, y1: WALK_CEIL - 0.1, n: 1400 },
-    { f: WALK, a0: WALK_LEN, a1: WALK_GARDEN.a0 + 10, c0: -WALK_GARDEN.hw, c1: WALK_GARDEN.hw, y0: WALK_FLOOR + 0.1, y1: 3.3, n: 1600 },
+    { f: WALK, a0: WALK_LEN, a1: WALK_GARDEN.a1, c0: -WALK_GARDEN.hw, c1: WALK_GARDEN.hw, y0: WALK_FLOOR + 0.1, y1: 3.3, n: 1600 },
   ]);
   group.add(motes.group);
   scene.add(group);

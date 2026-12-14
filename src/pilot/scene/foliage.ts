@@ -1,9 +1,10 @@
+import { toWorld } from "../util/geom";
 import * as THREE from "three";
 import { mulberry32, range, type Rng } from "../util/rng";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import { MeshBuilder } from "../util/mesh";
-import { DECK, FENCE, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR, WALK_HW, WALK_LEN } from "./site";
+import { DECK, FENCE, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR } from "./site";
 
 /** Accumulates instance transforms and colours for one geometry, then emits an InstancedMesh. */
 class Scatter {
@@ -312,6 +313,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     leafBall(b.x, b.y, b.z, b.r, Math.round(b.n * 1.6), 1, leafS, 0.092, b.flower === "red" ? { col: () => new THREE.Color(0.72, range(rng, 0.01, 0.05), 0.03), frac: 0.14, sc: flowerS, size: 0.032 } : undefined);
   }
 
+  // IMG_2202 / 2521: strap leaves behind the south pot, foliage
+  // overhanging the bright court. Keep the centre clear at eye level.
+  const courtRng = mulberry32(2202);
+  const [yuccaX, yuccaZ] = toWorld(WALK, 9.66, -0.94);
+  trunk(yuccaX, WALK_FLOOR, yuccaZ, yuccaX, 2.43, yuccaZ, 0.055, 0.034);
+  for (let k = 0; k < 58; k++) {
+    const tilt = range(courtRng, 0.18, 1.95);
+    place(bladeS, yuccaX, 2.43, yuccaZ, -tilt, k * 2.4, 0, range(courtRng, 0.48, 0.83), green(courtRng, 2));
+  }
+  for (let k = 0; k < 16; k++) {
+    const [x, z] = toWorld(WALK, range(courtRng, 10, 12.8), range(courtRng, -1, 1));
+    leafBall(x, range(courtRng, 3.12, 3.54), z, range(courtRng, 0.36, 0.67), 280, 2, leafS, 0.12, undefined, courtRng);
+  }
+
   // 1. Beds: clipped hedges, flowering shrubs, monstera / clivia clumps, fan palms (IMG_2686, 2540, 2973, 2967).
   const beds = archi.beds;
   let run = 0;
@@ -450,7 +465,6 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         else place(dryS, x, y + 0.012, z, -Math.PI / 2 + range(vr, -0.6, 0.6), vr() * 6.3, range(vr, -0.6, 0.6), range(vr, 0.07, 0.11), new THREE.Color(range(vr, 0.42, 0.58), range(vr, 0.28, 0.38), range(vr, 0.1, 0.16)));
       }
     };
-    corner(WALK, WALK_LEN, WALK_HW, WALK_FLOOR, 320);
     corner(MIGUEL, MIGUEL_LEN, MIGUEL_HW, 0, 220);
     // v6: drifts of fallen magenta bracts and curled dry leaves out on the tiles, sized to read in the hero views
     const dv = mulberry32(60613);
@@ -476,7 +490,6 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         }
       }
     };
-    drift(WALK, 3.6, WALK_LEN - 0.4, WALK_HW, WALK_FLOOR, 12);
     drift(MIGUEL, 1.0, MIGUEL_LEN - 0.3, MIGUEL_HW, 0, 9);
   }
 

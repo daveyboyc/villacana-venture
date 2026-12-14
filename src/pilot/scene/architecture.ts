@@ -1,3 +1,5 @@
+import walkway from "../../../data/elena_walkway.json";
+import gate from "../../../data/elena_gated_entry.json";
 import * as THREE from "three";
 import polygonClipping, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import { REGISTRY } from "../data/registry";
@@ -90,8 +92,6 @@ function clipBuffers(): Polygon[] {
   polys.push([close(rectRing(WALK, -2.6, WALK_LEN + 0.01, -WALK_HW - 0.3, WALK_HW + 0.3))]);
   polys.push([close(rectRing(WALK, WALK_COURT.a0, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw))]);
   polys.push([close(rectRing(WALK, WALK_GARDEN.a0 - 0.01, WALK_GARDEN.a1 + 0.3, -WALK_GARDEN.hw - 0.32, WALK_GARDEN.hw + 0.32))]);
-  // open patio behind the garden gate: keeps the low sun's path down the walkway clear
-  polys.push([close(rectRing(WALK, WALK_GARDEN.a1 + 0.3, WALK_GARDEN.a1 + 16, -3.2, 3.2))]);
   polys.push([close(rectRing(MIGUEL, -1.0, MIGUEL_LEN + 0.01, -MIGUEL_HW - 0.3, MIGUEL_HW + 0.3))]);
   polys.push([close([[DECK.x0, DECK.z0], [DECK.x1, DECK.z0], [DECK.x1, DECK.z1], [DECK.x0, DECK.z1]])]);
   // junction plaza
@@ -734,65 +734,70 @@ export function buildArchitecture(M: Mats): Architecture {
   const W = WALK;
   const top = 6.15;
   const wl = WALK_LEN;
-  fbox(B.stucco, W, 0, wl, -WALK_HW - 0.3, -WALK_HW, 0, top);
-  fbox(B.stucco, W, 0, wl, WALK_HW, WALK_HW + 0.3, 0, top);
-  fbox(B.painted, W, 0, wl, -WALK_HW, WALK_HW, WALK_CEIL, WALK_CEIL + 0.25);
-  fbox(B.stucco, W, 0, wl, -WALK_HW - 0.3, WALK_HW + 0.3, top - 0.2, top);
-  // cornice and beams under the ceiling
-  for (const c of [-WALK_HW, WALK_HW - 0.07]) fbox(B.painted, W, 0, wl, c, c + 0.07, WALK_CEIL - 0.08, WALK_CEIL);
-  for (let a = 1.5; a < wl; a += 2.2) fbox(B.timberDark, W, a, a + 0.14, -WALK_HW, WALK_HW, WALK_CEIL - 0.16, WALK_CEIL);
+  // The box helper omits undersides. Give the low plaster ceiling a
+  // downward face, including the reveals above the double doors.
+  B.painted.horizontal(rectRing(W, 0, wl, -WALK_HW - 0.26, WALK_HW + 0.26), WALK_CEIL, false);
+  fbox(B.stucco, W, 0, wl, -WALK_HW - 0.3, WALK_HW + 0.3, WALK_CEIL, top);
+  const { risers, rampLength, rampAcross } = walkway.level;
   // platform under the walkway floor (top face is drawn by the ground mesh)
-  fbox(B.terra, W, 1.0, WALK_COURT.a1, -WALK_HW, 0.12, 0, WALK_FLOOR - 0.001);
-  fbox(B.terra, W, 1.65, WALK_COURT.a1, 0.12, WALK_HW, 0, WALK_FLOOR - 0.001);
+  fbox(B.terra, W, risers[2] + 0.04, wl, -WALK_HW, rampAcross[0], 0, WALK_FLOOR - 0.001);
+  fbox(B.terra, W, walkway.level.rampLength, wl, rampAcross[0], WALK_HW, 0, WALK_FLOOR - 0.001);
   fbox(B.terra, W, WALK_COURT.a0, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw, 0, WALK_FLOOR - 0.001);
   // steps: terracotta treads, white nosings and risers
-  const rise = WALK_FLOOR / 3;
+  const rise = WALK_FLOOR / risers.length;
   for (let k = 0; k < 2; k++) {
-    const a0 = k * 0.5;
-    fbox(B.painted, W, a0, a0 + 0.5, -WALK_HW, 0.12, 0, (k + 1) * rise - 0.03);
-    fbox(B.terra, W, a0 + 0.04, a0 + 0.5, -WALK_HW, 0.12, (k + 1) * rise - 0.03, (k + 1) * rise);
-    fbox(B.painted, W, a0, a0 + 0.04, -WALK_HW, 0.12, (k + 1) * rise - 0.03, (k + 1) * rise + 0.004);
+    const a0 = risers[k];
+    fbox(B.painted, W, a0, risers[k + 1], -WALK_HW, rampAcross[0], 0, (k + 1) * rise - 0.03);
+    fbox(B.terra, W, a0 + 0.04, risers[k + 1], -WALK_HW, rampAcross[0], (k + 1) * rise - 0.03, (k + 1) * rise);
+    fbox(B.painted, W, a0, a0 + 0.04, -WALK_HW, rampAcross[0], (k + 1) * rise - 0.03, (k + 1) * rise + 0.004);
   }
-  fbox(B.painted, W, 1.0, 1.04, -WALK_HW, 0.12, WALK_FLOOR - 0.03, WALK_FLOOR + 0.004);
+  fbox(B.painted, W, risers[2], risers[2] + 0.04, -WALK_HW, rampAcross[0], 0, WALK_FLOOR + 0.004);
   // red studded ramp on the north share
   {
-    const c0 = 0.12;
+    const c0 = rampAcross[0];
     const c1 = WALK_HW;
     const p00 = toWorld(W, 0, c0);
     const p01 = toWorld(W, 0, c1);
-    const p10 = toWorld(W, 1.65, c0);
-    const p11 = toWorld(W, 1.65, c1);
+    const p10 = toWorld(W, rampLength, c0);
+    const p11 = toWorld(W, rampLength, c1);
     B.rubber.quad([p00[0], 0.005, p00[1]], [p01[0], 0.005, p01[1]], [p11[0], WALK_FLOOR, p11[1]], [p10[0], WALK_FLOOR, p10[1]]);
     B.painted.quad([p00[0], 0, p00[1]], [p10[0], 0, p10[1]], [p10[0], WALK_FLOOR, p10[1]], [p00[0], 0.005, p00[1]]);
   }
   // east portal arch and the facade over it, west arch to the court
   const archGeoms: THREE.BufferGeometry[] = [];
-  archGeoms.push(archWall(W, -0.3, WALK_HW + 0.3, 0, top, WALK_HW - 0.05, 2.25, 0.3));
-  archGeoms.push(archWall(W, wl - 0.3, WALK_HW + 0.3, WALK_FLOOR - 0.01, top, 1.15, WALK_FLOOR + 1.95, 0.32));
+  archGeoms.push(archWall(W, -0.3, WALK_HW + 0.3, 0, top, WALK_HW - 0.05, 1.72, 0.3));
+  archGeoms.push(archWall(W, wl - 0.3, WALK_HW + 0.3, WALK_FLOOR - 0.01, top, 1.15, WALK_FLOOR + 1.42, 0.32));
   // projecting plaster band at the springing of the west arch (IMG_2520), both faces, plus the impost returns
   for (const [a0, a1] of [[wl - 0.36, wl - 0.3], [wl + 0.02, wl + 0.08]] as const) {
-    for (const s of [-1, 1]) fbox(B.painted, W, a0, a1, s * 1.15, s * WALK_HW, WALK_FLOOR + 1.88, WALK_FLOOR + 1.98);
+    for (const s of [-1, 1]) fbox(B.painted, W, a0, a1, s * 1.15, s * WALK_HW, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
   }
-  for (const s of [-1, 1]) fbox(B.painted, W, wl - 0.36, wl + 0.08, s * 1.15 - 0.04, s * 1.15 + 0.04, WALK_FLOOR + 1.88, WALK_FLOOR + 1.98);
+  for (const s of [-1, 1]) fbox(B.painted, W, wl - 0.36, wl + 0.08, s * 1.15 - 0.04, s * 1.15 + 0.04, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
   // plaster band at the east portal springing
-  for (const s of [-1, 1]) fbox(B.painted, W, -0.36, -0.28, s * (WALK_HW - 0.05), s * (WALK_HW + 0.3), 2.18, 2.28);
+  for (const s of [-1, 1]) fbox(B.painted, W, -0.36, -0.28, s * (WALK_HW - 0.05), s * (WALK_HW + 0.3), 1.67, 1.75);
   // court walls and the gates 36 / 34
   const ct = WALK_COURT;
   fbox(B.stucco, W, ct.a0, ct.a1 + 0.3, -ct.hw - 0.3, -ct.hw, 0, 3.4);
   fbox(B.stucco, W, ct.a0, ct.a1 + 0.3, ct.hw, ct.hw + 0.3, 0, 3.4);
-  // gates 36 / 34 face each other across the court (dark timber behind green-black iron bars)
-  for (const [c, label] of [[-ct.hw, "36"], [ct.hw, "34"]] as const) {
-    const s = Math.sign(c);
-    const am = (ct.a0 + ct.a1) / 2 + 0.2;
-    fbox(B.timberDark, W, am - 0.55, am + 0.55, c - s * 0.03, c, WALK_FLOOR, WALK_FLOOR + 1.95);
-    for (let k = -0.5; k <= 0.51; k += 0.1) fbox(B.ironB, W, am + k - 0.008, am + k + 0.008, c - s * 0.075, c - s * 0.055, WALK_FLOOR, WALK_FLOOR + 1.95);
-    fbox(B.ironB, W, am - 0.55, am + 0.55, c - s * 0.085, c - s * 0.045, WALK_FLOOR + 1.9, WALK_FLOOR + 1.96);
-    fbox(B.ironB, W, am - 0.55, am + 0.55, c - s * 0.085, c - s * 0.045, WALK_FLOOR + 0.95, WALK_FLOOR + 0.99);
-    fbox(B.painted, W, am - 0.72, am + 0.72, c - s * 0.12, c, WALK_FLOOR + 1.95, WALK_FLOOR + 2.1);
-    const sp = toWorld(W, am + 0.75, c - s * 0.02);
-    signs.push({ x: sp[0], y: WALK_FLOOR + 1.6, z: sp[1], nx: -W.cx * s, nz: -W.cz * s, text: label, w: 0.2 });
+  // IMG_2202 and IMG_2361: paired iron gates across the private entry.
+  const step = gate.opening / 2 + gate.pierWidth / 2;
+  const head = WALK_FLOOR + gate.height;
+  const gd0 = ct.a1;
+  for (const c of [-step, 0, step]) {
+    const hw = gate.pierWidth / 2;
+    fbox(B.painted, W, gd0 - 0.13, gd0 + 0.13, c - hw, c + hw, WALK_FLOOR, head);
+    fbox(B.painted, W, gd0 - 0.17, gd0 + 0.17, c - hw - 0.04, c + hw + 0.04, head - 0.12, head);
   }
-  // garden passage: low whitewashed walls with copings, beds, a timber pergola, a gate in the far wall
+  fbox(B.painted, W, gd0 - 0.14, gd0 + 0.14, -ct.hw, ct.hw, head, head + gate.headHeight);
+  for (const side of [-1, 1]) {
+    const c = side * step / 2;
+    const half = (step - gate.pierWidth) / 2;
+    for (let k = -4; k <= 4; k++) {
+      const v = c + k * (half - 0.02) / 4;
+      fbox(B.ironG, W, gd0 - 0.02, gd0 + 0.02, v - 0.011, v + 0.011, WALK_FLOOR + 0.04, head - 0.08);
+    }
+    for (const y of [0.05, 0.95, 1.84, 2.05]) fbox(B.ironG, W, gd0 - 0.034, gd0 + 0.034, c - half, c + half, WALK_FLOOR + y, WALK_FLOOR + y + 0.045);
+  }
+  // Planted backdrop beyond the gates
   const gd = WALK_GARDEN;
   const gwH = WALK_FLOOR + 2.25;
   for (const s of [-1, 1]) {
@@ -810,52 +815,60 @@ export function buildArchitecture(M: Mats): Architecture {
   }
   // platform under the garden floor
   fbox(B.terra, W, gd.a0, gd.a1 + 0.3, -gd.hw, gd.hw, 0, WALK_FLOOR - 0.001);
-  // far wall with a timber garden gate
-  archGeoms.push(archWall(W, gd.a1 + 0.3, gd.hw + 0.3, 0, gwH + 0.35, 0.62, WALK_FLOOR + 1.75, 0.3));
-  fbox(B.timberDark, W, gd.a1 + 0.42, gd.a1 + 0.47, -0.65, 0.65, WALK_FLOOR, WALK_FLOOR + 2.4);
-  fbox(B.painted, W, gd.a1 + 0.27, gd.a1 + 0.64, -gd.hw - 0.34, gd.hw + 0.34, gwH + 0.35, gwH + 0.42);
-  // pergola: posts and cross slats over the first part of the passage (striped sun through the arch)
-  // posts stand in the beds against the walls; thin flat slats a metre apart throw bars of low sun down the walkway
-  const pergY = WALK_FLOOR + 2.55;
-  const pergEnd = gd.a1 - 1.0;
-  for (let a = gd.a0 + 0.9; a <= pergEnd; a += 2.6) {
-    for (const s of [-1, 1]) fbox(B.timberDark, W, a - 0.06, a + 0.06, s * (gd.hw - 0.12) - 0.06, s * (gd.hw - 0.12) + 0.06, WALK_FLOOR, pergY);
-  }
-  for (const s of [-1, 1]) fbox(B.timberDark, W, gd.a0 + 0.6, pergEnd + 0.2, s * (gd.hw - 0.12) - 0.07, s * (gd.hw - 0.12) + 0.07, pergY, pergY + 0.16);
-  for (let a = gd.a0 + 0.7; a <= pergEnd; a += 1.0) fbox(B.timberDark, W, a - 0.06, a + 0.06, -gd.hw - 0.15, gd.hw + 0.15, pergY + 0.16, pergY + 0.21);
+  fbox(B.painted, W, gd.a1, gd.a1 + 0.2, -gd.hw, gd.hw, WALK_FLOOR, gwH);
   climbers.push({ p: toWorld(W, ct.a0 + 0.2, ct.hw), q: toWorld(W, ct.a1 - 0.2, ct.hw), n: [-W.cx, -W.cz], top: 3.4 });
   climbers.push({ p: toWorld(W, ct.a1 - 0.2, -ct.hw), q: toWorld(W, ct.a0 + 0.2, -ct.hw), n: [W.cx, W.cz], top: 3.4 });
-  // walkway side walls: panelled doors and louvred windows facing the passage
-  for (const side of [-1, 1]) {
-    const c = side * WALK_HW;
-    const pA = toWorld(W, 0, c);
-    const pB = toWorld(W, wl, c);
-    const fwd = side > 0;
-    const dd: P2 = fwd ? [W.ax, W.az] : [-W.ax, -W.az];
-    const e: EdgeInfo = { p: fwd ? pA : pB, q: fwd ? pB : pA, d: dd, n: [dd[1], -dd[0]], len: wl, H: top, kind: "back" };
-    const box = edgeBox(e);
-    const yf = WALK_FLOOR;
-    const rng = mulberry32(side > 0 ? 11 : 23);
-    const spots = side > 0 ? [2.4, 5.0, 7.6] : [1.8, 4.6, 7.2];
-    spots.forEach((u, i) => {
-      const uu = u;
-      if ((i + (side > 0 ? 0 : 1)) % 2 === 0) {
-        const bx: Box6 = (mb, u0, u1, o0, o1, y0, y1) => box(mb, u0, u1, o0, o1, y0 + yf, y1 + yf);
-        door(B, bx, uu, 1.3, rng);
-      } else {
-        windowUnit(B, ((mb, u0, u1, o0, o1, y0, y1) => box(mb, u0, u1, o0, o1, y0, y1)) as Box6, uu, 0.8, yf + 1.0, yf + 2.1);
-        shutter(B, box, uu - 0.4, uu - 0.01, yf + 1.0, yf + 2.1, 0.01);
-        shutter(B, box, uu + 0.01, uu + 0.4, yf + 1.0, yf + 2.1, 0.01);
+  // IMG_2691: paired raised panels on each leaf, in a deep limewashed
+  // reveal. All door and window positions along the passage are estimates.
+  for (const { side, along, width, height } of walkway.doors) {
+    const box: Box6 = (mb, a0, a1, d0, d1, y0, y1) =>
+      fbox(mb, W, a0, a1, side * WALK_HW - Math.max(side * d0, side * d1), side * WALK_HW - Math.min(side * d0, side * d1), WALK_FLOOR + y0, WALK_FLOOR + y1);
+    const left = along - width / 2, right = along + width / 2;
+    const win = 6.55;
+    for (const [lo, hi] of [[0, left - 0.1], [right + 0.1, win - 0.44], [win + 0.44, wl]]) {
+      box(B.painted, lo, hi, -0.3, 0, -WALK_FLOOR, 2.65);
+      box(B.painted, Math.max(lo, 1.16), hi, 0, 0.026, 0, 0.1);
+    }
+    box(B.painted, left - 0.1, right + 0.1, -0.3, 0, height + 0.08, 2.65);
+    box(B.terra, left - 0.1, right + 0.1, -0.26, 0.01, -0.04, 0.008);
+    box(B.timberDark, left - 0.1, right + 0.1, -0.25, -0.19, 0, height + 0.08);
+    for (const u of [left, along]) {
+      const end = u + width / 2;
+      box(B.timberDark, u + 0.004, end - 0.004, -0.19, -0.16, 0.02, height);
+      for (const [bottom, upper] of [[0.12, 0.79], [0.9, height - 0.1]]) {
+        for (const [inset, depth] of [[0, 0.145], [0.015, 0.135], [0.036, 0.15]]) {
+          box(B.timberDark, u + 0.06 + inset, end - 0.06 - inset, -0.163, -depth, bottom + inset, upper - inset);
+        }
+        box(B.timber, u + 0.1, end - 0.1, -0.151, -0.144, bottom + 0.04, upper - 0.04);
       }
-    });
+    }
+    box(B.ironB, left + 0.015, left + 0.052, -0.16, -0.09, 0.82, 0.87);
+    box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 0, 0.97);
+    box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 2.08, 2.65);
+    box(B.terra, win - 0.46, win + 0.46, -0.25, 0.065, 0.96, 1);
+    box(B.timberDark, win - 0.44, win + 0.44, -0.25, -0.17, 1, 2.08);
+    shutter(B, box, win - 0.44, win, 1, 2.08, -0.16);
+    shutter(B, box, win, win + 0.44, 1, 2.08, -0.16);
+    // Blank resident plaque
+    box(B.ceramic, left - 0.42, left - 0.18, 0, 0.016, 1.53, 1.66);
   }
-  // hanging lanterns down the walkway
-  for (const a of [3.0, 7.0]) {
+  const sign = walkway.signs[0];
+  const [sx, sz] = toWorld(W, sign.along, WALK_HW);
+  signs.push({ x: sx, z: sz, y: WALK_FLOOR + sign.up, nx: -W.cx, nz: -W.cz, text: sign.text.join(" "), w: sign.width });
+  const h = walkway.hatch;
+  fbox(B.painted, W, h.along - h.width / 2, h.along + h.width / 2, WALK_HW - 0.025, WALK_HW, h.up - h.height / 2, h.up + h.height / 2);
+  // Two small unlit pendants visible in IMG_3163.
+  for (const a of [walkway.lantern.along, 6.95]) {
+    const base = WALK_CEIL - 0.51;
     const [x, z] = toWorld(W, a, 0);
-    hangingLantern(B, x, z, W.ax, W.az, WALK_CEIL - 1.0, WALK_CEIL, bulbs);
-    lanterns.push({ x, y: WALK_CEIL - 0.74, z, hanging: true });
+    for (const da of [-0.077, 0.077]) for (const c of [-0.077, 0.077])
+      fbox(B.ironB, W, a + da - 0.006, a + da + 0.006, c - 0.006, c + 0.006, base, base + 0.245);
+    fbox(B.pane, W, a - 0.074, a + 0.074, -0.074, 0.074, base, base + 0.245);
+    fbox(B.ironB, W, a - 0.09, a + 0.09, -0.09, 0.09, base - 0.012, base + 0.01);
+    IRON_SMOOTH.push(latheAt([[0,0],[0.134,0],[0.13,0.014],[0.07,0.041],[0.02,0.095],[0.011,0.106],[0.011,0.23],[0.054,0.245],[0.06,0.265]], x, base + 0.245, z));
+    IRON_SMOOTH.push(latheAt([[0,0],[0.015,0.012],[0.013,0.032],[0.083,0.06],[0.09,0.068]], x, base - 0.07, z));
   }
-  // walkway roof eave toward the lane, and the street sign by the portal
+  // walkway roof eave toward the lane
   {
     const p = toWorld(W, -0.3, WALK_HW + 0.3);
     const q = toWorld(W, -0.3, -WALK_HW - 0.3);
@@ -864,8 +877,6 @@ export function buildArchitecture(M: Mats): Architecture {
     const len = Math.hypot(dx, dz);
     const d: P2 = [dx / len, dz / len];
     eave(B, { p, q, d, n: [d[1], -d[0]], len, H: top, kind: "lane" });
-    const sp = toWorld(W, -0.32, -WALK_HW + 0.1);
-    signs.push({ x: sp[0], y: 2.55, z: sp[1], nx: -W.ax, nz: -W.az, text: "CALLE ELENA", w: 0.9 });
   }
 
   // 3. Calle Miguel covered passage.
@@ -1053,13 +1064,12 @@ export function buildArchitecture(M: Mats): Architecture {
   add(B.coir, M.coir, false, "doormats");
   add(B.hose, M.hose, true, "hose");
   add(B.rubber, M.rubber, false, "rubber");
-  for (const g of archGeoms) {
-    const m = new THREE.Mesh(g, M.stucco);
+  for (const [index, g] of archGeoms.entries()) {
+    const m = new THREE.Mesh(g, index < 2 ? M.painted : M.stucco);
     m.castShadow = true;
     m.receiveShadow = true;
     group.add(m);
   }
-  void WALK_FLOOR;
   {
     // the 24 stain sources nearest the covered walkway and Calle Miguel (the hero corridors)
     const [wx, wz] = toWorld(WALK, WALK_LEN / 2, 0);

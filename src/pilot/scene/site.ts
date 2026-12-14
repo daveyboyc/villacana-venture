@@ -8,6 +8,9 @@
  */
 import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 
+import walkway from "../../../data/elena_walkway.json";
+import gate from "../../../data/elena_gated_entry.json";
+
 export interface Lane {
   id: string;
   name: string;
@@ -39,16 +42,19 @@ export const LANES: Lane[] = [
 ];
 
 /** Covered walkway frame (data/elena_walkway.json): along runs west-south-west from the lane-side portal. */
-export const WALK: Frame = frameFrom([-154.925, 38.585], [-0.8685, 0.4956]);
-export const WALK_LEN = 9.05;
-export const WALK_HW = 1.65;
-export const WALK_FLOOR = 0.4;
-export const WALK_CEIL = 3.05;
-/** small court beyond the west arch, gates 36 / 34 at its far end */
-export const WALK_COURT = { a0: WALK_LEN, a1: WALK_LEN + 3.6, hw: 2.3 };
-export const WALK_APRON = { a0: -1.6, a1: 0, hw: 1.65 };
-/** open garden passage beyond the court (IMG_2520: the arch frames a sunlit planted lane), pergola over its first half */
-export const WALK_GARDEN = { a0: WALK_COURT.a1, a1: WALK_COURT.a1 + 19, hw: 1.7, path: 0.95 };
+export const WALK: Frame = frameFrom(walkway.frame.origin as P2, walkway.frame.along as P2);
+export const WALK_LEN = walkway.frame.length;
+export const WALK_HW = walkway.frame.halfWidth;
+export const WALK_FLOOR = walkway.level.rise;
+export const WALK_CEIL = WALK_FLOOR + 2.65;
+const ends = gate.points.map(([x, z]) => toLocal(WALK, x, z));
+export const WALK_COURT = {
+  a0: WALK_LEN, a1: (ends[0][0] + ends[1][0]) / 2,
+  hw: Math.abs(ends[0][1] - ends[1][1]) / 2,
+};
+export const WALK_APRON = { a0: -1.6, a1: 0, hw: WALK_HW };
+// Only scenery behind the private gates. The extent beyond them is uncertain.
+export const WALK_GARDEN = { a0: WALK_COURT.a1, a1: WALK_COURT.a1 + 5, hw: 1.7, path: 0.95 };
 
 /** Calle Miguel covered passage: from Cervantes south-south-east into the block (IMG_2541 heading 160). */
 export const MIGUEL: Frame = frameFrom([-170.75, 68.45], [0.3, 0.954]);
@@ -118,9 +124,9 @@ export const RECTS: RectArea[] = [
 /** Walkway floor height: three 0.133 m risers at along 0, 0.5, 1.0 on the south share; a red ramp on the north share. */
 export function walkwayFloorAt(a: number, c: number): number {
   if (a < 0) return 0;
-  if (a >= 1.0) return WALK_FLOOR;
-  if (c > 0.12) return Math.min(WALK_FLOOR, (a / 1.65) * WALK_FLOOR);
-  return a < 0.5 ? WALK_FLOOR / 3 : (2 * WALK_FLOOR) / 3;
+  const { rampAcross, rampLength, risers } = walkway.level;
+  if (c > rampAcross[0]) return Math.min(1, a / rampLength) * WALK_FLOOR;
+  return WALK_FLOOR * risers.filter(r => a >= r).length / risers.length;
 }
 
 /** Ground height under a point (all lanes at datum 0 apart from the raised walkway). */

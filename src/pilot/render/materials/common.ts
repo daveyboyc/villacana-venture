@@ -155,6 +155,23 @@ const INDIRECT = /* glsl */ `
   // warm bounce off the sunlit terracotta: from below in the open, weaker and floor-led inside the passages
   vec3 pBounce = uGroundBounce * uBounce * ( ( 0.3 - 0.25 * nWorld.y ) * ( 1.0 - 0.6 * pCov ) + pCov * ( 0.2 - 0.14 * nWorld.y ) );
   iblIrradiance += mix( pEnvD + pBounce, mix( flatAmb, pIrr, uBounce ), pInside );
+  // Diffuse daylight from both mouths of Elena. The baked probes do not
+  // account for the white plaster ceiling or the reflected courtyard light.
+  vec2 rel = vPWorld.xz - uCoverA[0].xy;
+  vec2 axis = uCoverA[0].zw;
+  float along = dot(rel, axis);
+  float across = abs(dot(rel, vec2(-axis.y,axis.x)));
+  float ends = uCoverB[0].x - abs(along);
+  float edge = uCoverB[0].y - across;
+  float ceiling = uCoverB[0].z - vPWorld.y;
+  float inside = smoothstep(-0.36,-0.18,edge) * smoothstep(-0.1,0.0,ceiling) * smoothstep(-0.2,0.5,ends);
+  float falloff = 0.55 + 1.2 * exp(-max(ends,0.0)*0.52);
+  float occ = 1.0 - 0.26 * exp(-abs(edge)*6.0) - 0.18 * exp(-abs(ceiling)*7.0);
+  iblIrradiance += vec3(1.0,0.97,0.92) * inside * occ * falloff * 2.5;
+  // The small open court receives sky light above the arch.
+  float court = smoothstep(-1.4,0.8,along-uCoverB[0].x) * (1.0-smoothstep(4.5,6.0,along-uCoverB[0].x));
+  court *= 1.0 - smoothstep(1.1,1.5,across);
+  iblIrradiance += vec3(8.2,8.5,7.6) * court * (1.0 - smoothstep(3.5,4.5,vPWorld.y));
   pSkyVis = mix( 1.0 - 0.8 * pCov, pSkyVis, pInside );
 #else
   float pSkyVis = 1.0;

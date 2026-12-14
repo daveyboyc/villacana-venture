@@ -190,6 +190,28 @@ vec3 azulejo(vec2 u, float id){
   c = mix(c, vec3(0.62, 0.42, 0.12), smoothstep(0.07, 0.03, r) * step(0.5, id));
   return c;
 }
+// Elena: the 17-cell repeat used by the Inspect model. The two lattice
+// vectors (4,1), (-1,4) leave one square insert per 4x4 clay tile.
+vec3 elenaTile(vec2 p, out float rough, out float h, out float glaze){
+  vec2 q = p / 0.06;
+  vec2 cell = floor(q);
+  float k = mod(cell.x - 4.0 * cell.y + 12.0, 17.0);
+  bool insertTile = k > 15.5;
+  vec2 offset = insertTile ? vec2(0.0) : vec2(mod(k, 4.0), 3.0 - floor(k / 4.0));
+  float size = insertTile ? 1.0 : 4.0;
+  vec2 f = (fract(q) + offset) / size - 0.5;
+  float joint = (0.5 - max(abs(f.x), abs(f.y))) * size * 0.06;
+  float seed = hash21(cell - offset);
+  float wear = fbm2(p * 8.0 + seed * 5.0);
+  float aa = max(g_fw * 0.55, 0.0006);
+  float grout = 1.0 - smoothstep(0.0014 - aa, 0.0023 + aa, joint);
+  vec3 clay = mix(vec3(0.24,0.061,0.032),vec3(0.41,0.126,0.063),seed) * (0.78 + 0.42 * wear);
+  vec3 col = insertTile ? mix(vec3(0.36,0.38,0.42), azulejo(f,seed),resolved(0.045)) : clay;
+  h = (smoothstep(0.0,0.005,joint) * 0.0014 + wear * 0.00065) * resolved(0.014);
+  rough = mix(0.19 + 0.14 * wear + 0.05 * seed,0.86,grout);
+  glaze = (1.0 - grout) * (0.42 + 0.32 * wear);
+  return mix(col, vec3(0.38,0.31,0.24), grout * resolved(0.018));
+}
 vec3 octagonDot(vec2 p, out float rough, out float h, out float glaze){
   float tsz = 0.24;
   vec2 q = p / tsz;
@@ -287,7 +309,7 @@ vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
   vec3 dark = mix(vec3(0.07, 0.07, 0.075), vec3(0.2, 0.2, 0.21), hv) * (0.9 + 0.2 * hv2);
   vec3 pale = mix(vec3(0.66, 0.63, 0.56), vec3(0.8, 0.77, 0.7), hv);
   // a pebble is pale when its centre sits on a line: crisp pebble-by-pebble edges, no ring smear
-  vec3 c = mix(dark, pale, smoothstep(0.35, 0.65, lines));
+  vec3 c = mix(dark, pale, smoothstep(0.35, 0.65, lines) * (uMatHalf.y > 1.0 ? 0.34 : 1.0));
   float mortar = (1.0 - smoothstep(0.05, 0.22, edge)) * res;
   vec3 mc = vec3(0.3, 0.28, 0.25);
   c = mix(c, mc, mortar);
@@ -309,7 +331,6 @@ export interface GroundUniforms {
   uPool: { value: THREE.Vector4[] };
   uDeck: { value: THREE.Vector4 };
   uFence: { value: THREE.Vector4 };
-  uWet: { value: THREE.Vector4 };
 }
 
 /**
@@ -328,7 +349,6 @@ uniform vec4 uMatA[4];
 uniform vec4 uPool[5];
 uniform vec4 uDeck;
 uniform vec4 uFence;
-uniform vec4 uWet;
 vec3 lawn(vec2 p, out float rough, out float h){
   float n = fbm2(p * 0.8);
   float blades = mix(0.3, vnoise2(p * vec2(160.0, 40.0)) * vnoise2(p * vec2(40.0, 170.0)), resolved(0.02));
@@ -348,6 +368,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   g_fw = pfwidth(p);
   if (wp.y < 0.05) { for (int i = 0; i < 5; i++) { if (length(p - uPool[i].xy) < uPool[i].z - 0.04) discard; } }
   float kind = 0.0; vec2 lp = vec2(0.0); float edgeD = 9.0; float hw = 1.0;
+  bool elena = false;
   float best = 9.0;
   for (int i = 0; i < 8; i++) {
     if (uLaneB[i].x <= 0.0) continue;
@@ -366,6 +387,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     float a = dot(q, uRectA[i].zw);
     float c = dot(q, vec2(-uRectA[i].w, uRectA[i].z));
     if (a >= uRectB[i].x && a <= uRectB[i].y && c >= uRectB[i].z && c <= uRectB[i].w && wp.y > uRectC[i].y - 0.05) {
+      elena = uRectC[i].y > 0.3 && uRectC[i].x == 2.0;
       kind = uRectC[i].x; lp = vec2(a, c); edgeD = min(min(a - uRectB[i].x, uRectB[i].y - a), min(c - uRectB[i].z, uRectB[i].w - c)); hw = 2.0;
     }
   }
@@ -385,8 +407,9 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     c *= 1.0 - 0.3 * damp;
     rough -= 0.25 * damp;
   } else if (kind > 1.5 && kind < 2.5) {
-    c = octagonDot(lp, rough, h, glaze);
-    if (edgeD < 0.26 && hw > 1.5) {
+    if (elena) c = elenaTile(lp, rough, h, glaze);
+    else c = octagonDot(lp, rough, h, glaze);
+    if (!elena && edgeD < 0.26 && hw > 1.5) {
       // border: a row of blue-and-white azulejos set in from the wall, a terracotta strip at the wall
       vec2 bp = vec2(lp.x, edgeD);
       if (edgeD > 0.05) {
@@ -442,10 +465,10 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     vec2 q = p - uMatA[i].xy;
     float ca = cos(uMatA[i].w), sa = sin(uMatA[i].w);
     vec2 m = vec2(ca * q.x + sa * q.y, -sa * q.x + ca * q.y);
-    vec2 hlf = vec2(uMatA[i].z, uMatA[i].z * 0.86);
+    vec2 hlf = vec2(uMatA[i].z, i == 0 ? 0.6 : uMatA[i].z * 0.86);
     if (abs(m.x) < hlf.x && abs(m.y) < hlf.y && wp.y > -0.05) {
-      uMatHalf = vec2(hlf.x / hlf.y, 1.0);
-      float pr, ph; vec3 pc = pebbles(p, m / hlf.y, pr, ph);
+      uMatHalf = hlf / min(hlf.x, hlf.y);
+      float pr, ph; vec3 pc = pebbles(p, m / min(hlf.x, hlf.y), pr, ph);
       // a thin terracotta-tile kerb frames the mat
       float frame = step(min(hlf.x - abs(m.x), hlf.y - abs(m.y)), 0.035);
       c = mix(pc, vec3(0.42, 0.17, 0.08), frame); rough = mix(pr, 0.8, frame); h = ph; glaze = 0.0;
@@ -498,18 +521,27 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     c *= cao;
     s.ao = min(s.ao, cao);
   }
-  // a damp patch on the tiles by the hose and the potted geranium: darker, with a glossy wet film
-  if (uWet.z > 0.0) {
-    vec2 wq = (p - uWet.xy) / uWet.z;
-    float wd = length(wq * vec2(1.0, 1.5)) + 0.45 * (fbm2(p * 3.0 + 2.0) - 0.5);
-    float wet = (1.0 - smoothstep(0.6, 0.95, wd)) * step(abs(wp.y - uWet.w), 0.1);
-    // a standing film in the middle: near-black glossy water that mirrors the sunlit walls
-    float pud = 1.0 - smoothstep(0.25, 0.5, wd);
-    c *= 1.0 - 0.45 * wet - 0.2 * pud;
-    rough = mix(rough, 0.04, wet);
-    rough = mix(rough, 0.02, pud);
-    glaze = mix(glaze, 1.0, wet);
-    h *= 1.0 - 0.85 * wet - 0.15 * pud;
+  if (elena) {
+    // Contact shadows beneath the two rows of pots and at the wall returns.
+    float radius = length(vec2(lp.x - 8.25, abs(lp.y) - 1.0));
+    float shade = 0.7 * (1.0 - smoothstep(0.18,0.55,radius));
+    shade += 0.43 * smoothstep(8.4,9.8,lp.x) * smoothstep(0.32,0.93,abs(lp.y));
+    shade += 0.24 * smoothstep(1.42,1.65,abs(lp.y));
+    c *= 1.0 - shade;
+    glaze *= 1.0 - shade;
+  }
+  if (elena && glaze > 0.0) {
+    // Broad reflection of the two bright openings on worn glaze. Project
+    // the reflected eye ray into the passage frame, fading off the jambs.
+    vec3 ray = reflect(normalize(wp - cameraPosition), vec3(0,1,0));
+    vec2 axis = uCoverA[0].zw;
+    float da = dot(ray.xz,axis);
+    float dc = dot(ray.xz,vec2(-axis.y,axis.x));
+    float dist = (da > 0.0 ? 8.8 - lp.x : lp.x) / max(0.01, abs(da));
+    float off = lp.y + dc * dist;
+    float blur = 0.4 + rough * dist;
+    float light = exp(-off*off/(blur*blur)) * (1.0 - smoothstep(1.8,3.0+blur,ray.y*dist));
+    s.emissive += vec3(0.78,0.89,1.02) * light * glaze * smoothstep(0.0,0.75,abs(da)) * smoothstep(0.0,1.0,dist);
   }
   s.albedo = c;
   s.rough = clamp(rough, 0.05, 1.0);
@@ -530,8 +562,14 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   float r, h;
   vec2 q = abs(wn.y) > 0.7 ? wp.xz : vec2(dot(wp.xz, vec2(-wn.z, wn.x)), wp.y);
+  vec2 axis = uCoverA[0].zw;
+  vec2 rel = wp.xz - uCoverA[0].xy;
+  vec2 local = vec2(dot(rel,axis) + uCoverB[0].x, dot(rel,vec2(-axis.y,axis.x)));
+  bool tread = abs(wn.y) > 0.7 && local.x >= 0.0 && local.x <= 1.01 && abs(local.y) <= uCoverB[0].y;
+  if (tread) q = local * vec2(0.96,1.0);
   g_fw = pfwidth(q);
   s.albedo = terracottaTile(q, 0.24, 3.0, r, h);
+  if (tread) s.albedo *= vec3(0.78,0.58,0.54);
   s.rough = r; s.height = h;
   return s;
 }`,
