@@ -1,28 +1,26 @@
+import { eva, evaGLSL, gl } from "../../render/materials/paving";
 import { pilotMaterial } from "../../render/materials/common";
 
 // The bottom of each quad uses the same metric UVs, even on the graded landing.
 export const paving = () =>
   pilotMaterial({
     key: "eva-pressed-clay",
-    surface: `
+    surface: evaGLSL + `
 PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   PS s=newPS();
-  vec2 p=uv-vec2(34.56219,0.);
+  vec2 p=uv-vec2(${gl(eva.end)},0.);
   float fw=max(.0004,pfwidth(p));
-  bool porch=vPSeed>.5&&vPSeed<1.5;
-  bool tread=vPSeed>1.5;
-  float approach=smoothstep(32.,34.56,uv.x);
-  float pitch=(porch||tread)?.225:.43;
-  // Match B0's 420 mm grid and phase on the landing (EVA along 3.45 to 2.60).
-  if(!porch&&!tread){
-    p.x=mix(p.x-.08,(p.x-.09)*(.43/.42),approach);
-    p.y=mix(p.y,(p.y+.02)*(.43/.42),approach);
-  }
+  float face=floor(vPSeed+.5);
+  bool porch=face==${gl(eva.face.porch)};
+  bool tread=face==${gl(eva.face.tread)};
+  float approach=smoothstep(${gl(eva.blendStart)},${gl(eva.end)},uv.x);
+  float pitch=(porch||tread)?${gl(eva.porch.pitch)}:${gl(eva.clay.pitch)};
+  if(!porch&&!tread) p=evaGrid(p,approach);
   Tile t=tileLattice(p,vec2(pitch),0.);
   float id=hash21(t.id);
   float fine=vnoise2(p*184.);
   float mottle=fbm2(p*4.2+id*12.);
-  float joint=(porch||tread)?.004:mix(.014,.0045,approach);
+  float joint=(porch||tread)?${gl(eva.porch.halfJoint)}:mix(${gl(eva.clay.halfJoint)},${gl(eva.ramp.halfJoint)},approach);
   float chips=smoothstep(.68,.84,vnoise2(p*39.))*(1.-smoothstep(.004,.019,fw));
   float edge=t.edge+(fine-.5)*.004-.009*chips;
   float clay=smoothstep(joint-.65*fw,joint+.65*fw+.002,edge);
@@ -44,14 +42,8 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   s.albedo=mix(mortar,col,clay);
   s.height=clay*(.002+.002*lip-.001*pits)+.0007*fine;
   if(porch){
-    vec2 q=.1125-abs(t.local);
-    float r=max(q.x,q.y);
-    if(r<.034){
-      float motif=1.-smoothstep(.002,.003+fw,abs(q.x-q.y));
-      float blue=max(motif,step(.022,r)*(1.-step(.027,r)));
-      s.albedo=mix(vec3(.85,.82,.69),vec3(.027,.115,.32),blue);
-    }
-  }else if(!tread && abs(uv.y)>.86 && abs(uv.y)<=1.){
+    s.albedo=porchInsert(s.albedo,t.local,fw);
+  }else if(!tread && abs(uv.y)>${gl(eva.clay.halfBand)} && abs(uv.y)<=1.){
     s.albedo=mix(mortar*(.64+.52*fine),s.albedo,approach);s.height=.002*fine;
   }
   s.ao=1.-.38*smoothstep(.84,1.,abs(uv.y))*(1.-step(1.001,abs(uv.y)));
