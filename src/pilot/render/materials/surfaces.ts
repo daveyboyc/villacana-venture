@@ -197,6 +197,28 @@ vec3 terracottaTile(vec2 p, float tsz, float salt, out float rough, out float h)
   h = (-grout * 0.0035 + (1.0 - grout) * (0.0012 * pores + 0.0016 * smoothstep(0.0, 0.025, t.edge)) - chip * 0.001) * resolved(0.01);
   return c;
 }
+// Sun-bleached cotto, lime joints and dark pinholes at the lawn (IMG_2342).
+vec3 junctionClay(vec2 p, float pitch, out float rough, out float h) {
+  Tile t=tileLattice(p,vec2(pitch),0.);
+  float id=hash21(t.id+4.27);
+  vec2 local=t.local+id*19.;
+  float fine=resolved(.018);
+  float grain=(vnoise2(local*137.)-.5)*fine;
+  float pits=smoothstep(.80,.94,grain+.5);
+  float wear=fbm2(local*9.);
+  float wash=smoothstep(.49,.73,wear+grain*.15);
+  vec3 clay=mix(vec3(.35,.145,.102),vec3(.59,.295,.18),id);
+  clay=mix(clay,vec3(.68,.49,.34),.10+.45*wash);
+  clay*=(.78+.42*wear+.18*grain)*(1.-.7*pits);
+  float edge=t.edge+.003*grain+.004*(vnoise2(p*47.)-.5);
+  float aa=max(.001,g_fw*.55);
+  float joint=(1.-smoothstep(.008-aa,.011+aa,edge))*resolved(.052);
+  float lip=1.-smoothstep(.009,.022,edge);
+  vec3 lime=vec3(.43,.37,.295)*(.78+.37*wear+.42*grain);
+  rough=mix(.67+.16*wear,.95,joint);
+  h=(.00032*grain-.0007*pits-.0011*lip-.0016*joint)*resolved(.021);
+  return mix(clay*(1.-.23*lip),lime,joint);
+}
 vec3 azulejo(vec2 u, float id){
   vec2 a = abs(u);
   float r = length(u);
@@ -471,6 +493,9 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 uphill = normalize(uLaneA[4].zw-uLaneA[4].xy);
   vec2 verge = vec2(dot(riseStart,uphill),dot(riseStart,vec2(-uphill.y,uphill.x)));
   if(kind==0.0 && verge.x > -0.8 && verge.x < 4.2 && verge.y < -0.7 && verge.y > -3.0) kind=4.0;
+  // Same frame as the ramp mesh. Fill the shoulder up to the white return.
+  bool foot=verge.x>-.16 && verge.x<3.01 && verge.y> -1.06 && verge.y<.78;
+  if(foot) kind=1.;
   vec2 evaAxis = uEva.zw;
   vec2 eve = p-uEva.xy;
   vec2 eva = vec2(dot(eve,evaAxis),dot(eve,vec2(-evaAxis.y,evaAxis.x)));
@@ -501,7 +526,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     // IMG_2201: three full columns and a narrow aggregate margin.
     // The margin ends where the paving widens, with a flush mortar joint.
     edgeD = max(0.0,-clayEdge);
-    // Reset grout only under the transverse drain on the south branch.
+    // South branch starts at a flush cross-joint beside the lawn.
     bool branch = abs(sg.y) < 0.76 && sg.x<31.5;
     if (branch && sg.x >= 0.0) grid = sg;
     float pitch = 0.42;
@@ -512,7 +537,29 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       edgeD=(apron?1.035:.835)-abs(w1.y);
       apronEdge=1.;
     }
-    c = terracottaTile(grid + vec2(0.0,1.5 * pitch), pitch, 0.0, rough, h);
+    // Four columns up the incline, three along Elena. Keep the existing
+    // Elena grid origin, including where the local clay finish fades out.
+    bool southRun=branch && sg.x>=0.;
+    if(foot && verge.x>=0. && !southRun) {
+      pitch=.36;
+      // Two wider ramp tiles meet the narrower step pair at the divider.
+      float across=verge.y-.02;
+      grid=vec2(verge.x-.12,across*(across<0. ? pitch/.47 : 1.)-1.5*pitch);
+      edgeD=min(min(1.035+verge.y,.855-verge.y),min(verge.x+.01,3.06-verge.x));
+      apronEdge=1.;
+    }
+    vec2 tileP=grid+vec2(0.,1.5*pitch);
+    float localFinish=1.-smoothstep(3.,6.,length(verge));
+    c=terracottaTile(tileP,pitch,0.,rough,h);
+    if(localFinish>0.) {
+      float jr,jh;
+      vec3 jc=junctionClay(tileP,pitch,jr,jh);
+      c=mix(c,jc,localFinish);
+      rough=mix(rough,jr,localFinish);
+      h=mix(h,jh,localFinish);
+      if(branch && abs(sg.x)<.045) edgeD=0.;
+      if(foot && abs(verge.x)<.11) edgeD=0.;
+    }
     if(west) {
       c*=vec3(.84,.90,.99);
       Tile cell=tileLattice(grid+vec2(0.,1.5*pitch),vec2(pitch),0.);
@@ -541,11 +588,15 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     float damp = (1.0 - smoothstep(0.0, 0.16, edgeD)) * smoothstep(0.35, 0.65, fbm2(p * 1.5));
     c *= 1.0 - 0.3 * damp;
     rough -= 0.25 * damp;
-    if (branch && abs(sg.x)<0.048) {
-      float slot = step(abs(sg.x),0.035)*smoothstep(0.22,0.3,abs(fract(sg.y*38.0)-0.5))*resolved(0.03);
-      c = vec3(0.13,0.08,0.055)*(1.0-0.82*slot);
-      rough=0.67;
-      h=-0.002-0.006*slot;
+    // IMG_2262/2355 show a single iron channel at the stair foot.
+    // Keep its frame and slots on the same surface as the sloping paving.
+    if(foot && abs(verge.x)<.074 && verge.y> -1.02 && verge.y<.75) {
+      float rib=abs(fract(verge.y/.031)-.5);
+      float slot=(1.-smoothstep(.23,.34,rib))*(1.-smoothstep(.048,.057,abs(verge.x)));
+      slot=mix(.42,slot,resolved(.04));
+      c=vec3(.152,.087,.062)*(.8+.4*grit)*(1.-.94*slot);
+      rough=.74;
+      h=-.001-.002*slot;
     }
   } else if (kind > 1.5 && kind < 2.5) {
     if (elena) c = elenaTile(lp, rough, h, glaze);
