@@ -1,4 +1,4 @@
-import { fork as daliFork } from "../D2/plan";
+import { fork as daliFork, mouth } from "../D2/plan";
 import { Color, type Material } from "three";
 import type { Mats } from "../../scene/materials";
 import type { MeshBuilder } from "../../util/mesh";
@@ -210,7 +210,7 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
   }
   for (const [a, b, c] of [
     [0, 9.79, -1.06],
-    [0, daliFork[0], 1.06],
+    [0, mouth, 1.06],
     [daliFork[1], 5.95, 1.06],
     [7.05, 18.9, 1.06],
     [20.5, 24.24, 1.06],

@@ -67,6 +67,8 @@ const { chromium } = require("playwright");
         }
         for (const a of [1.59, 2.1, 2.56])
           for (let i = 0; i < 49; i++) check(at(a, i * 0.1 + 0.015));
+        check(at(1.28, 1.02));
+        check(at(1.28, 1.6), false);
         // A collision pass alone can walk straight through a rendered wall.
         for (const [from, to] of [
           [point(8, 0), point(-1, 0)],

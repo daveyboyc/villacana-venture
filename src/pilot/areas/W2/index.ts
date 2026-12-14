@@ -1,4 +1,4 @@
-import { fork as daliFork } from "../D2/plan";
+import { fork as daliFork, mouth } from "../D2/plan";
 import { eva } from "../../render/materials/paving";
 import { toLocal, toWorld } from "../../util/geom";
 import { EVA } from "../../scene/site";
@@ -71,7 +71,7 @@ export function buildW2(m: Mats, density = 1) {
   strip(m.lawn, 0, 9.9, -6, -1, 0.07);
   // Separate garden cutouts. The gate paths continue at lane grade.
   for (const [a, b, w] of [
-    [0, daliFork[0], 3.6],
+    [0, mouth, 3.6],
     [daliFork[1], 5.95, 3.6],
     [7.05, 15.19, 3.6],
     [15.19, 18.9, 4.63],

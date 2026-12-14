@@ -8,7 +8,7 @@ import { MeshBuilder, type V3 } from "../../util/mesh";
 import { point } from "../W1/plan";
 import { at } from "../W2/plan";
 import { paving } from "../W2/surfaces";
-import { fork, grade, local, ramp, road, street } from "./plan";
+import { edgeAt, mouth, fork, grade, local, ramp, road, street } from "./plan";
 
 // Dedicated metric mesh. No additions to the shared ground uniform tables.
 export function buildD2(m: Mats) {
@@ -188,8 +188,20 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     [-178.4, 102.68],
     [-173.2, 113.1],
   ]) {
-    const [s, r] = local(x, z),
+    // Preserve longitudinal station, but the nominal 5.4 m offset now
+    // falls inside a stall. Seat the base in turf beyond the 6.58 m kerb.
+    const [s] = local(x, z);
+    const r = 6.78,
       y = grade(s);
+    block(
+      m.stucco,
+      s - 0.14,
+      s + 0.14,
+      r - 0.14,
+      r + 0.14,
+      y - 0.04,
+      y + 0.052,
+    );
     const post = (mat: THREE.Material, w: number, a: number, b: number) =>
       block(mat, s - w, s + w, r - w, r + w, y + a, y + b);
     post(m.ironBlack, 0.1, 0, 0.29);
@@ -242,26 +254,49 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     const [x, z] = at(u, c);
     return [x, y, z];
   }
-  tile.quadUV(
-    f(a, 1),
-    f(a, 5.3),
-    f(b, 5.3),
-    f(b, 1),
-    [a, 1],
-    [a, 5.3],
-    [b, 5.3],
-    [b, 1],
-  );
-  for (const [l, r] of [
-    [a - 0.1, a],
-    [b, b + 0.1],
-  ]) {
-    const wall = batch(m.painted);
-    wall.quad(f(l, 1, 0.93), f(l, 5.3, 0.93), f(r, 5.3, 0.93), f(r, 1, 0.93));
-    wall.quad(f(l, 1, 0), f(l, 5.3, 0), f(l, 5.3, 0.93), f(l, 1, 0.93));
-    wall.quad(f(r, 1, 0.93), f(r, 5.3, 0.93), f(r, 5.3, 0), f(r, 1, 0));
-    wall.quad(f(l, 1, 0), f(l, 1, 0.93), f(r, 1, 0.93), f(r, 1, 0));
-    wall.quad(f(l, 5.3, 0.93), f(l, 5.3, 0), f(r, 5.3, 0), f(r, 5.3, 0.93));
+  const wall = batch(m.painted),
+    earth = batch(m.soil);
+  const sections = [
+    1, 1.07, 1.14, 1.21, 1.28, 1.35, 1.42, 1.49, 1.56, 3.6, 5.3,
+  ];
+  for (let i = 1; i < sections.length; i++) {
+    const c = sections[i - 1],
+      d = sections[i];
+    const l = edgeAt(c),
+      r = edgeAt(d);
+    tile.quadUV(
+      f(l, c),
+      f(r, d),
+      f(b, d),
+      f(b, c),
+      [l, c],
+      [r, d],
+      [b, d],
+      [b, c],
+    );
+    if (d <= 3.6) {
+      const soil = (u: number, t: number) => f(u, t, 0.88 - 0.001 * u);
+      earth.quad(soil(mouth, c), soil(mouth, d), soil(r, d), i === 1 ? soil(r, d) : soil(l, c));
+    }
+    for (const [u, v] of [
+      [l - 0.1, r - 0.1],
+      [b, b],
+    ]) {
+      // The retaining wall stays high on the parking side of the descent.
+      const top = (x: number, t: number) => f(x, t, 0.93);
+      wall.quad(top(u, c), top(v, d), top(v + 0.1, d), top(u + 0.1, c));
+      wall.quad(f(u, c, 0), f(v, d, 0), top(v, d), top(u, c));
+      wall.quad(
+        top(u + 0.1, c),
+        top(v + 0.1, d),
+        f(v + 0.1, d, 0),
+        f(u + 0.1, c, 0),
+      );
+      if (i === 1)
+        wall.quad(f(u, c, 0), top(u, c), top(u + 0.1, c), f(u + 0.1, c, 0));
+      if (i === sections.length - 1)
+        wall.quad(top(v, d), f(v, d, 0), f(v + 0.1, d, 0), top(v + 0.1, d));
+    }
   }
   // Temporary visual return below the D2b handoff. Keep the lower
   // landing visible without enabling the unbuilt onward connection.
@@ -284,14 +319,13 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   );
   batch(m.stucco).quad(f(a, 5.3), f(a, 5.3, 0), f(b, 5.3, 0), f(b, 5.3));
   // Close the raised island and the cut soil at the descending fork.
-  const earth = batch(m.soil);
   earth.quad(
-    f(0, 3.6, 0.87),
+    f(0, 3.6, 0.88),
     f(0, 3.6, 0),
     f(a - 0.1, 3.6, 0),
-    f(a - 0.1, 3.6, 0.87),
+    f(a - 0.1, 3.6, 0.88),
   );
-  earth.quad(f(0, 1, 0), f(0, 3.6, 0), f(0, 3.6, 0.87), f(0, 1, 0.87));
+  earth.quad(f(0, 1, 0), f(0, 3.6, 0), f(0, 3.6, 0.88), f(0, 1, 0.88));
   for (const [mat, builder] of batches) {
     const mesh = new THREE.Mesh(builder.build(), mat);
     mesh.name = "D2-" + mat.name;
