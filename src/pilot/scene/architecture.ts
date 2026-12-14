@@ -1060,9 +1060,7 @@ export function buildArchitecture(M: Mats): Architecture {
     for(const a of [0.15,2.6,6.2,9.5,13.8,18.3,21.6,25.2,28.7])
       climbers.push({p:toWorld(wallFrame,a,-0.13),q:toWorld(wallFrame,a+2.12,-0.13),
         n:[-wallFrame.cx,-wallFrame.cz],top:2.75,base:1.25});
-    // Drain across the foot, three white risers, stone nosings, paired inspection covers.
-    fbox(B.ironB,RAMP,-0.075,0.075,-0.75,0.75,0,0.005);
-    for(let j=-24;j<=24;j++) fbox(B.rubber,RAMP,-0.069,0.069,j*0.03-0.006,j*0.03+0.006,0.005,0.009);
+    // IMG_2355: one transverse casting, shaded in the ramp surface.
     for(const c of [-0.21,0.21]){
       fbox(B.ironB,RAMP,-1.66,-1.26,c-0.19,c+0.19,0,0.005);
       fbox(B.painted,RAMP,-1.645,-1.275,c-0.175,c+0.175,0.005,0.008);
@@ -1269,10 +1267,6 @@ export function buildArchitecture(M: Mats): Architecture {
       acc += len;
     }
   }
-  // Lane-facing white rim along the first lawn, with a clear opening to Elena.
-  const [p,,,q] = lawns[0];
-  const dx=q[0]-p[0], dz=q[1]-p[1], len=Math.hypot(dx,dz);
-  B.painted.obox((p[0]+q[0])/2,(p[1]+q[1])/2,dx/len,dz/len,len,0.12,0,0.18);
   // deck perimeter: low white wall with hedge on the south and east
   B.painted.obox((DECK.x0 + DECK.x1) / 2, DECK.z1 + 0.1, 1, 0, DECK.x1 - DECK.x0, 0.2, 0, 0.5);
 

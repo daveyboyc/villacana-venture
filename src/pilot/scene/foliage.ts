@@ -4,7 +4,7 @@ import bedsSouth from "../../../data/elena_south_beds.json";
 import { lawns } from "./south";
 import { onPoolDeck } from "./poolPlan";
 import lawn from "../../../data/junction_lawns.json";
-import { toWorld } from "../util/geom";
+import { toWorld, toLocal } from "../util/geom";
 import * as THREE from "three";
 import { mulberry32, range, type Rng } from "../util/rng";
 import type { Mats } from "./materials";
@@ -374,7 +374,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   for (let i = 0; i < beds.length; i++) {
     const b = beds[i];
     if (b.width < 0.3) continue;
-    const undo=b.lane==="cervantes" && replaceBeds(b.x,b.z) ? discardPlant() : undefined;
+    // The traced east bed owns the mouth of Elena. A generic Cervantes
+    // mound here crosses its rim. Keep consuming the same random sequence.
+    const [along,across] = toLocal(SOUTH,b.x,b.z);
+    const mouth = along>.7 && along<2.2 && across<0 && across> -1.55;
+    const undo=b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
     const prev = beds[i - 1];
     const contiguous = prev && prev.lane === b.lane && Math.hypot(prev.x - b.x, prev.z - b.z) < 0.9;
     run = contiguous ? run + 1 : 0;

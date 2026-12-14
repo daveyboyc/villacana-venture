@@ -147,7 +147,14 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     };
     upper.quad(at(a,l,y), at(a,r,y), at(b,r,end), at(b,l,end));
   };
-  strip(RAMP, 0, RUN, -0.77, 0.02, 0, RISE);
+  // Carry the aggregate shoulder to the lawn rim (centre -1.126, width .16).
+  const shoulder = -1.046;
+  strip(RAMP, 0, RUN, shoulder, 0.02, 0, RISE);
+  const [x0,z0] = toWorld(RAMP,0,shoulder);
+  const [x1,z1] = toWorld(RAMP,RUN,shoulder);
+  const normal: [number,number,number] = [-RAMP.cx,0,-RAMP.cz];
+  upper.tri(upper.vertex([x0,0,z0],normal,0,0),upper.vertex([x1,RISE,z1],normal,RUN,RISE),
+            upper.vertex([x1,0,z1],normal,RUN,0));
   RISERS.forEach((a,i) => strip(RAMP, a, RISERS[i+1] ?? RUN, 0.02, 0.77, RISE * (i+1) / RISERS.length));
   group.add(buildW1(M,gmat));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);

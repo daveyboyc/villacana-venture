@@ -14,7 +14,7 @@ import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import { MeshBuilder } from "../util/mesh";
 import type { Architecture, Builders } from "./architecture";
 import type { Mats } from "./materials";
-import { EVA, SOUTH, SIDE_STAIR } from "./site";
+import { EVA, SOUTH, SIDE_STAIR, RAMP, RISE, RUN } from "./site";
 
 export const lawns = divisions.regions.filter(r => r.kind === "lawn").map(r => r.ring as P2[]);
 const west = "elena-south-lawn-west-wall";
@@ -35,6 +35,72 @@ function edging(b: MeshBuilder, pts: number[][], width: number, height: number) 
   }
 }
 
+// IMG_2262/2263/2342. Sweep one whitewashed section around each return.
+// A tangent arc leaves the straight runs on the traced axes. The inside
+// radius stays positive so adjacent sections never cross.
+function lawnRim(b: MeshBuilder, points: number[][], width: number, height: number, closed = false, incline = false) {
+  const half = width / 2, roll = Math.min(0.026, half * 0.68);
+  const path = points.map(([x,z]) => new THREE.Vector2(x,z));
+  const rings: number[][] = [];
+  const section = (p: THREE.Vector2, t: THREE.Vector2, rise = 0) => {
+    const ring: number[] = [];
+    const vertex = (offset: number, y: number, side: number, up: number) =>
+      ring.push(b.vertex([p.x-t.y*offset,y>0 ? y+rise : 0,p.y+t.x*offset],[-t.y*side,up,t.x*side],offset,y));
+    vertex(-half,0,-1,0);
+    for (const side of [-1,1]) {
+      for (let i=0;i<=5;i++) {
+        const a = (side < 0 ? i : 5-i)*Math.PI/10;
+        vertex(side*(half-roll+roll*Math.cos(a)),height-roll+roll*Math.sin(a),side*Math.cos(a),Math.sin(a));
+      }
+    }
+    vertex(half,0,1,0);
+    rings.push(ring);
+  };
+  const n = path.length;
+  path.forEach((p,i) => {
+    const incoming = p.clone().sub(path[(i+n-1)%n]).normalize();
+    const outgoing = path[(i+1)%n].clone().sub(p).normalize();
+    if (!closed && (i===0 || i===n-1)) {
+      section(p,i===0 ? outgoing : incoming,incline && i===0 ? RISE : 0);
+      // Split the first straight at the crest so the rail stays above the slope.
+      if (incline && i===0) {
+        const along = toLocal(RAMP,p.x,p.y)[0];
+        const speed = outgoing.x*RAMP.ax+outgoing.y*RAMP.az;
+        section(p.clone().addScaledVector(outgoing,(RUN-along)/speed),outgoing,RISE);
+      }
+      return;
+    }
+    const turn = Math.atan2(incoming.cross(outgoing),incoming.dot(outgoing));
+    const radius = half + 0.022;
+    const start = p.clone().addScaledVector(incoming,-radius*Math.tan(Math.abs(turn)/2));
+    const center = start.clone().addScaledVector(new THREE.Vector2(-incoming.y,incoming.x),Math.sign(turn)*radius);
+    for (let k=0;k<=10;k++) {
+      const a = turn*k/10;
+      const at = start.clone().rotateAround(center,a);
+      // Only the near bend adjoins the incline. Keep the door path level.
+      const rise = incline && i===1 ? RISE*toLocal(RAMP,at.x,at.y)[0]/RUN : 0;
+      section(at,new THREE.Vector2(Math.cos(incoming.angle()+a),Math.sin(incoming.angle()+a)),rise);
+    }
+  });
+  if (closed) rings.push(rings[0]);
+  for (let k=1;k<rings.length;k++) {
+    const a = rings[k-1], c = rings[k];
+    for (let j=1;j<a.length;j++) {
+      b.tri(a[j-1],a[j],c[j]);
+      b.tri(a[j-1],c[j],c[j-1]);
+    }
+  }
+  if (!closed) {
+    for (const end of [rings[0].slice().reverse(),rings[rings.length-1]]) {
+      const cap = end.map(i => b.pos.slice(i*3,i*3+3) as [number,number,number]);
+      const normal = new THREE.Vector3().subVectors(new THREE.Vector3(...cap[1]),new THREE.Vector3(...cap[0]))
+        .cross(new THREE.Vector3().subVectors(new THREE.Vector3(...cap[cap.length-1]),new THREE.Vector3(...cap[0]))).normalize();
+      const ids = cap.map(p=>b.vertex(p,[normal.x,normal.y,normal.z],0,p[1]));
+      for (let j=2;j<ids.length;j++) b.tri(ids[0],ids[j-1],ids[j]);
+    }
+  }
+}
+
 export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Architecture["signs"], vines: Architecture["climbers"]) {
   const turf = new MeshBuilder();
   for (const ring of lawns) turf.horizontal(ring,0.098);
@@ -42,10 +108,15 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
   mesh.name = "elena-junction-lawns";
   mesh.receiveShadow = true;
   group.add(mesh);
-  for (const b of divisions.borders) edging(B.painted,b.points,b.width,b.height);
+  for (const b of divisions.borders) {
+    // The ramp-facing return used to be a second, lower box in architecture.
+    const incline = b.id === "cervantes-elena-lawn-1-curb";
+    const points = incline ? [lawns[0][3],...b.points] : b.points;
+    lawnRim(B.painted,points,b.width,b.height,false,incline);
+  }
   const spur = divisions.regions.find(r=>r.id === "cervantes-lawn-door-path")!;
   B.terra.horizontal(spur.ring as P2[],0.006);
-  for (const b of beds.planters) edging(B.painted,[...b.ring,b.ring[0]],b.wall,b.height);
+  for (const b of beds.planters) lawnRim(B.painted,b.ring,b.wall,b.height,true);
 
   // Timber boards set inside a painted jamb with a projecting drip cap.
   const panel = (f: Frame, mid: number, w: number, h: number, face: number) => {
