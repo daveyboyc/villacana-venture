@@ -1,5 +1,6 @@
 import { toLocal, toWorld } from "../../util/geom";
 import { EVA } from "../../scene/site";
+import { slab, moulding } from "./solid";
 import { garden } from "./garden";
 import { fittings } from "./details";
 import { paving, lime, mulch } from "./surfaces";
@@ -43,7 +44,13 @@ export function buildW2(m: Mats, density = 1) {
       batch(mat).quadUV(v(u, c), v(u, d), v(w, d), v(w, c), [u, c], [u, d], [w, d], [w, c]);
     }
   }
-  strip(clay, 0, end, -1, 1, 0, true);
+  let start = 0;
+  for (const s of [0.45, 26.08]) {
+    strip(clay, start, s - 0.066, -1, 1);
+    strip(m.ironBlack, s - 0.066, s + 0.066, -1, 1);
+    start = s + 0.066;
+  }
+  strip(clay, start, end, -1, 1, 0, true);
   // Same landing corners and elevations as B0, now sharing the clay lattice.
   const landing = (t: number): V3 => {
     const [s, c] = toLocal(axis, ...toWorld(EVA, 2.6, -t));
@@ -60,13 +67,29 @@ export function buildW2(m: Mats, density = 1) {
     [end + 0.85, -1.05],
   );
   strip(m.lawn, 0, 9.9, -6, -1, 0.07);
-  strip(earth, 0, 15.19, 1, 3.6, 0.06);
-  strip(earth, 15.19, 24.2, 1, 4.8, 0.06);
+  // Separate garden cutouts. The gate paths continue at lane grade.
+  for (const [a, b, w] of [
+    [0, 5.95, 3.6],
+    [7.05, 15.19, 3.6],
+    [15.19, 18.9, 4.63],
+    [20.5, 24.24, 4.63],
+  ])
+    strip(earth, a, b, 1, w, 0.06);
+  for (const [a, b, w] of [
+    [5.95, 7.05, 3.6],
+    [18.9, 20.5, 4.63],
+  ]) {
+    strip(clay, a, b, 1, w);
+    for (const x of [a - 0.11, b]) box(plaster, x, x + 0.11, 1.1, w, 0.25, floor(x) + 0.115);
+  }
   strip(clay, 20.78, 23.61, -1.5, -1);
   strip(clay, 11.45, 16.3, -1.82, -1);
-  strip(clay, 9.9, 11.48, -6, -1, 0.005);
-  strip(clay, 5.95, 7.05, 1, 3.6, 0.065);
-  strip(clay, 18.9, 20.5, 1, 4.63, 0.064);
+  strip(clay, 9.9, 11.45, -5.15, -1);
+  box(plaster, 9.79, 9.9, -6, -1, 0.26, floor(9.9) + 0.12);
+  strip(earth, 9.9, 11.45, -6, -5.15, 0.06);
+  box(plaster, 9.9, 11.45, -5.25, -5.15, 0.26, 0.918);
+  strip(clay, 24.24, 29.5, 1, 1.24);
+  box(plaster, 24.32, 28.55, 1.21, 3.24, 0.3, 0.67);
   // IMG_2706–07, 2553. Boundary stepped back to a second garden entrance.
   function wall(a: number, b: number, c: number, d: number, h = 2) {
     box(plaster, a, b, c, d, 0, floor((a + b) / 2) + h);
@@ -86,7 +109,7 @@ export function buildW2(m: Mats, density = 1) {
   wall(11.45, 11.69, -4.125, -1.78);
   box(m.timber, 11.54, 11.64, -5.075, -4.125, 0.8, 2.75);
   // Fascia returns and actual voids at the estimated passage and private thresholds.
-  const y = 0.6;
+
   wall(11.69, 11.92, -3.52, -1.8, 5.68);
   wall(12.94, 16.3, -3.52, -1.8, 5.68);
   box(m.timberDark, 11.92, 12.94, -3.52, -1.96, 0.72, 2.91);
@@ -101,70 +124,120 @@ export function buildW2(m: Mats, density = 1) {
   ]) {
     const c = -1.5;
     box(m.painted, a, b, c, -1, 0, floor(a) + 0.29);
-    box(m.soil, a + 0.06, b - 0.06, c + 0.02, -1.07, floor(a) + 0.29, floor(a) + 0.3);
+    const y = floor(a) + 0.29;
+    box(earth, a + 0.066, b - 0.066, c + 0.01, -1.078, y, y + 0.022);
+    box(plaster, a, b, -1.078, -0.992, y, y + 0.067);
+    for (const x of [a, b - 0.066]) box(plaster, x, x + 0.066, c, -1.078, y, y + 0.067);
   }
   wall(29.54, 29.68, -3.51, -1.8, 5.77);
   wall(32, 34.2, -3.51, -2.27, 5.77);
   box(plaster, 29.68, 32, -3.51, -1.8, 3.13, 6.31);
-  box(m.terracotta, 29.68, 32, -3.51, -1.8, y, y + 0.218);
-  batch(clay).quadUV(
-    [29.68, 0.82, -3.51],
-    [29.68, 0.82, -1.8],
-    [32, 0.82, -1.8],
-    [32, 0.82, -3.51],
-    [29.68, -3.51],
-    [29.68, -1.8],
-    [32, -1.8],
-    [32, -3.51],
+  // Metric tile skins and solid finished nosings. Profile marks are per
+  // face, so no UV threshold can change the material partway across a tile.
+  function tread(a: number, b: number, c: number, d: number, low: number, h: number, mode = 2) {
+    const riser = batch(m.terracotta);
+    const rim: V3[] = [
+      [a, h, c],
+      [a, h, d],
+      [b, h, d],
+      [b, h, c],
+    ];
+    const foot = rim.map(([s, , z]): V3 => [s, low, z]);
+    riser.quad(foot[3], foot[2], foot[1], foot[0]);
+    for (let i = 0; i < 4; i++) {
+      const next = (i + 1) % 4;
+      riser.quad(foot[i], foot[next], rim[next], rim[i]);
+    }
+    const mesh = batch(clay);
+    mesh.seed = mode;
+    mesh.quadUV([a, h, c], [a, h, d], [b, h, d], [b, h, c], [a, c], [a, d], [b, d], [b, c]);
+    mesh.seed = 0;
+  }
+  tread(29.68, 32, -3.51, -1.8, 0.3, 0.82, 1);
+  box(m.painted, 29.68, 30.82, -1.8, -1.25, 0.3, 0.68);
+  box(m.painted, 29.68, 30.82, -1.8, -1.57, 0.68, 0.804);
+  tread(29.68, 30.82, -1.58, -1.235, 0.68, 0.696);
+  tread(29.68, 30.82, -1.8, -1.56, 0.804, 0.82);
+  slab(
+    batch(m.rubber),
+    [
+      [30.82, 0.82, -1.8],
+      [30.82, floor(30.82), offset(30.82) - 1],
+      [32, floor(32), offset(32) - 1],
+      [32, 0.82, -1.8],
+    ],
+    0,
+    0.32,
   );
-  box(m.painted, 29.68, 30.82, -1.8, -1.25, 0.5, 0.68);
-  box(m.painted, 29.68, 30.82, -1.802, -1.57, 0.68, 0.82);
-  for (const [c, d, h] of [
-    [-1.58, -1.24, 0.696],
-    [-1.8, -1.56, 0.836],
+  // Cut the apron at the stair toes and carry the longitudinal joints through.
+  for (const [a, b, c] of [
+    [29.54, 29.68, -1.81],
+    [29.68, 30.82, -1.25],
   ]) {
+    const v = (s: number, t: number): V3 => [s, floor(s), t];
+    const edge = (s: number) => offset(s) - 1;
     batch(clay).quadUV(
-      [29.67, h, c],
-      [29.67, h, d],
-      [30.82, h, d],
-      [30.82, h, c],
-      [29.67, c],
-      [29.67, d],
-      [30.82, d],
-      [30.82, c],
+      v(a, c),
+      v(a, edge(a)),
+      v(b, edge(b)),
+      v(b, c),
+      [a, c - offset(a)],
+      [a, -1],
+      [b, -1],
+      [b, c - offset(b)],
     );
   }
-  batch(m.rubber).quad([30.82, 0.82, -1.81], [30.82, 0.54, -1.24], [32, 0.54, -1.44], [32, 0.82, -1.81]);
-  box(m.painted, 30.82, 32, -1.81, -1.44, 0.38, 0.54);
-  batch(m.painted).quad([32, 0.54, -1.44], [32, 0.82, -1.81], [32, 0.53, -1.81], [32, 0.52, -1.44]);
-  // The NW bed follows the taper. End against the gate pier, never across it.
-  batch(m.soil).quad(
-    [32, 0.71, -2.29],
-    [32, 0.71, -1 + offset(32)],
-    [end, 0.687, -1 + offset(end)],
-    [end, 0.687, -2.29],
+  function bed(a: number, b: number, front: number, back: number, h: number, mat: THREE.Material) {
+    const v = (s: number, c: number): V3 => [s, floor(s) + h, c];
+    slab(
+      batch(mat),
+      [v(a, back), v(a, offset(a) - 1 - front), v(b, offset(b) - 1 - front), v(b, back)],
+      0,
+      0.25,
+    );
+  }
+  const stop = 34.18;
+  bed(32, stop, 0, -2.27, 0.17, plaster);
+  bed(32.08, stop - 0.08, 0.081, -2.27, 0.19, earth);
+  for (const a of [32, stop - 0.08]) bed(a, a + 0.08, 0, -2.27, 0.24, plaster);
+  const edge = (s: number, c: number): V3 => [s, floor(s) + 0.24, offset(s) - 1 - c];
+  slab(
+    batch(plaster),
+    [edge(32.08, 0.081), edge(32.08, 0), edge(stop - 0.08, 0), edge(stop - 0.08, 0.081)],
+    0.07,
   );
-  batch(m.painted).quad(
-    [32, 0.4, -1 + offset(32)],
-    [end, 0.4, -1 + offset(end)],
-    [end, floor(end) + 0.18, -1 + offset(end)],
-    [32, floor(32) + 0.18, -1 + offset(32)],
-  );
+  bed(stop, end, 0, -1.96, 0.17, plaster);
   wall(34.18, end, -2.32, -1.91, 2.27);
   const length = end - 32.94;
   batch(plaster).obox(32.94 + length / 2, 0.85, 0.985, -0.1724, length * 1.024, 1, 0, 2.78);
   strip(clay, 29.5, end, 1, 1.5, 0, true);
-  strip(clay, 29.5, 32, -1.43, -1, 0, true);
+
   // IMG_2708: low wall and separate timber gate before the stair recess.
   wall(24.24, 25.01, 1.04, 1.23, 2.08);
   wall(26.02, 28.65, 1.04, 1.23, 2.08);
   wall(24.24, 24.44, 1.23, 3.43, 2.08);
   wall(24.24, 28.65, 3.14, 3.43, 5.68);
   box(m.timberDark, 25.01, 26.02, 1.14, 1.24, 0.5, 2.68);
-  for (let i = 0; i < 30; i++) {
-    const s = 24.82 + i * 0.047;
-    box(m.painted, s, s + 0.047, 0.98, 1.32, 2.66, 2.91 - 0.31 * (s - 25.5) ** 2);
-  }
+  moulding(
+    batch(m.painted),
+    Array.from({ length: 31 }, (_, i) => {
+      const s = 24.82 + i * 0.047,
+        h = 2.91 - 0.31 * (s - 25.5) ** 2;
+      return [
+        [s, 2.66, 0.98],
+        [s, h, 0.98],
+        [s, h, 1.32],
+        [s, 2.66, 1.32],
+      ];
+    }),
+  );
+  for (const x of [24.9, 26.02]) box(plaster, x, x + 0.11, 0.986, 1.31, 0.32, 2.69);
+  for (const [a, b] of [
+    [24.24, 24.9],
+    [26.13, 28.42],
+  ])
+    box(plaster, a, b, 1.006, 1.262, 2.61, 2.716);
+  box(plaster, 24.207, 24.47, 1.262, 3.19, 2.61, 2.716);
   wall(29.84, 32.04, 0.99, 3.43, 5.68);
   box(plaster, 28.65, 29.84, 1.04, 3.42, 3.01, 6.26);
   box(m.timberDark, 28.65, 29.84, 1.92, 3.42, 0.45, 3.01);
@@ -174,8 +247,10 @@ export function buildW2(m: Mats, density = 1) {
   box(m.timberDark, 32.04, 32.94, 0.61, 3.42, 0.45, 2.7);
   box(plaster, 32.04, 32.94, 0.46, 3.42, 2.7, 6.26);
   box(m.terracotta, 32.04, 32.94, 0.43, 0.66, 0.4, 0.57);
-  // D2 owns the tangent arc. The transverse drains are independent of that arc.
-  for (const s of [0.45, 26.08]) strip(m.ironBlack, s - 0.066, s + 0.066, -1, 1, 0.002);
+  box(plaster, 31.91, 32.04, 0.46, 1.02, 0.31, 6.26);
+  box(plaster, 32.94, 33.05, 0.44, 1.03, 0.31, 6.26);
+  tread(28.65, 29.84, 0.918, 1.23, 0.71, 0.725);
+  tread(28.65, 29.84, 1.216, 1.96, 0.87, 0.885);
   fittings(m, batch, box);
   garden(batch, m, density);
   for (const [mat, b] of banks) {

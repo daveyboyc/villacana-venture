@@ -9,16 +9,20 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   PS s=newPS();
   vec2 p=uv-vec2(34.56219,0.);
   float fw=max(.0004,pfwidth(p));
-  bool porch=uv.x>29.65&&uv.x<32.01&&uv.y< -1.81;
-  bool tread=uv.x>29.65&&uv.x<30.83&&uv.y<=-1.23&&wp.y>.67;
+  bool porch=vPSeed>.5&&vPSeed<1.5;
+  bool tread=vPSeed>1.5;
+  float approach=smoothstep(32.,34.56,uv.x);
   float pitch=(porch||tread)?.225:.43;
-  if(!porch&&!tread) p.x-=.08;
-  if(!porch) p.y=mix(p.y,(p.y+.02)*(.43/.42),smoothstep(32.,34.56,uv.x));
+  // Match B0's 420 mm grid and phase on the landing (EVA along 3.45 to 2.60).
+  if(!porch&&!tread){
+    p.x=mix(p.x-.08,(p.x-.09)*(.43/.42),approach);
+    p.y=mix(p.y,(p.y+.02)*(.43/.42),approach);
+  }
   Tile t=tileLattice(p,vec2(pitch),0.);
   float id=hash21(t.id);
   float fine=vnoise2(p*184.);
   float mottle=fbm2(p*4.2+id*12.);
-  float joint=(porch||tread)?.004:.014;
+  float joint=(porch||tread)?.004:mix(.014,.0045,approach);
   float chips=smoothstep(.68,.84,vnoise2(p*39.))*(1.-smoothstep(.004,.019,fw));
   float edge=t.edge+(fine-.5)*.004-.009*chips;
   float clay=smoothstep(joint-.65*fw,joint+.65*fw+.002,edge);
@@ -35,16 +39,20 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   col*=1.-.29*smoothstep(.60,.78,fbm2(p*7.+id*8.));
   col*=1.-.48*pits-.28*smoothstep(.61,.79,wear);
   vec3 mortar=vec3(.37,.348,.305)*(.75+fine*.44);
+  mortar=mix(mortar,vec3(.17,.14,.11),approach);
+  col*=mix(vec3(1.),vec3(.93,.89,.81),approach);
   s.albedo=mix(mortar,col,clay);
   s.height=clay*(.002+.002*lip-.001*pits)+.0007*fine;
   if(porch){
-    vec2 q=abs(t.local);
-    if(q.x+q.y>.178){
-      float star=step(.021,abs(q.x-q.y));
-      s.albedo=mix(vec3(.027,.115,.32),vec3(.85,.82,.69),star);
+    vec2 q=.1125-abs(t.local);
+    float r=max(q.x,q.y);
+    if(r<.034){
+      float motif=1.-smoothstep(.002,.003+fw,abs(q.x-q.y));
+      float blue=max(motif,step(.022,r)*(1.-step(.027,r)));
+      s.albedo=mix(vec3(.85,.82,.69),vec3(.027,.115,.32),blue);
     }
-  }else if(abs(uv.y)>.86 && abs(uv.y)<1.001){
-    s.albedo=mortar*(.64+.52*fine);s.height=.002*fine;
+  }else if(!tread && abs(uv.y)>.86 && abs(uv.y)<=1.){
+    s.albedo=mix(mortar*(.64+.52*fine),s.albedo,approach);s.height=.002*fine;
   }
   s.ao=1.-.38*smoothstep(.84,1.,abs(uv.y))*(1.-step(1.001,abs(uv.y)));
   s.rough=.91-.24*clay+.09*mottle;

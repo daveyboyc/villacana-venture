@@ -1,6 +1,7 @@
 import type { Material } from "three";
 import type { Mats } from "../../scene/materials";
 import type { MeshBuilder } from "../../util/mesh";
+import { moulding } from "./solid";
 import { floor } from "./plan";
 export type Batch = (mat: Material) => MeshBuilder;
 export type Box = (
@@ -22,10 +23,19 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
   box(m.ironGreen, 33.09, 33.46, 0.182, 0.42, 1.883, 1.92);
   box(m.brass, 33.24, 33.29, 0.193, 0.21, 1.615, 1.65);
   // Rounded crest, timber stiles and inset panels facing the lawn.
-  for (let i = 0; i < 24; i++) {
-    const z = -5.22 + i * 0.052;
-    box(white, 11.36, 11.72, z, z + 0.053, 2.69, 2.98 - 0.4 * (z + 4.6) ** 2);
-  }
+  moulding(
+    batch(white),
+    Array.from({ length: 25 }, (_, i) => {
+      const z = -5.22 + i * 0.052,
+        h = 2.98 - 0.4 * (z + 4.6) ** 2;
+      return [
+        [11.72, 2.69, z],
+        [11.72, h, z],
+        [11.36, h, z],
+        [11.36, 2.69, z],
+      ];
+    }),
+  );
   for (let i = 0; i < 12; i++) {
     const z = -5.074 + i * 0.079;
     box(wood, 11.51, 11.55, z, z + 0.075, 0.805, 2.73);
@@ -53,7 +63,8 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
       box(mat, a, b, c + (side > 0 ? l : -r), c + (side > 0 ? r : -l), base + y, base + t);
     const door = kind === "gate";
     if (!door) part(m.glass, left, right, 0, 0.035, 0, h);
-    for (const a of [left - 0.06, right]) part(white, a, a + 0.06, 0, 0.092, -0.04, h + 0.065);
+    for (const a of [left - 0.06, right])
+      part(white, a, a + 0.06, -0.012, door ? 0.11 : 0.122, -0.04, h + 0.065);
     part(white, left - 0.09, right + 0.09, 0, 0.11, h, h + 0.085);
     part(m.terracotta, left - 0.08, right + 0.08, 0, 0.14, -0.04, 0);
     if (kind === "grille") {
@@ -79,7 +90,7 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
       part(m.steel, right - 0.22, right - 0.085, 0.106, 0.135, 0.96, 0.985);
     }
   }
-  joinery(12.43, -1.966, 0.96, 0.78, 2.1, 1, "gate");
+  joinery(12.43, -1.96, 0.89, 0.78, 2.1, 1, "gate");
   joinery(6.5, 3.58, 0.94, 0.77, 1.92, -1, "gate");
   joinery(19.7, 4.54, 1.54, 0.65, 2, -1, "gate");
   joinery(25.515, 1.14, 1, 0.57, 2.1, -1, "gate");
@@ -128,15 +139,24 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
     for (const y of [0.62, 1.55, 2.89]) box(white, a - 0.03, a + 0.2, -1.9, -1.64, y, y + 0.08);
   }
   // IMG_2709 arch intrados over the two steps and parallel ramp.
-  for (let i = 0; i < 42; i++) {
-    const s = 29.69 + i * 0.055,
-      u = (s - 30.845) / 1.17;
-    box(white, s, s + 0.0555, -2.08, -1.765, 3.12 - 0.63 * (1 - Math.sqrt(1 - u * u)), 3.15);
-  }
-  box(m.terracotta, 29.67, 30.82, -1.58, -1.24, 0.68, 0.695);
-  box(m.terracotta, 29.67, 30.82, -1.8, -1.56, 0.82, 0.835);
-  box(m.terracotta, 28.65, 29.84, 0.918, 1.23, 0.71, 0.725);
-  box(m.terracotta, 28.65, 29.84, 1.216, 1.96, 0.87, 0.885);
+  moulding(
+    batch(white),
+    Array.from({ length: 43 }, (_, i) => {
+      const u = Math.cos(Math.PI * (1 - i / 42)),
+        s = 30.845 + 1.155 * u;
+      const y = 3.12 - 0.63 * (1 - Math.sqrt(1 - u * u));
+      return [
+        [s, y, -2.08],
+        [s, 3.15, -2.08],
+        [s, 3.15, -1.765],
+        [s, y, -1.765],
+      ];
+    }),
+  );
+  // Inset planting pocket in the white plinth.
+  box(m.soil, 27.25, 27.94, 0.875, 1.035, 0.82, 0.961);
+  box(white, 27.19, 28, 0.832, 0.875, 0.42, 0.998);
+  for (const x of [27.19, 27.94]) box(white, x, x + 0.06, 0.875, 1.035, 0.42, 0.998);
   for (const [a, b] of [
     [24.24, 25.01],
     [26.02, 28.42],
@@ -154,23 +174,30 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
   for (const x of [31.86, 32.056])
     for (const z of [-1.44, -1.226]) box(iron, x, x + 0.02, z, z + 0.02, 2.58, 2.89);
   // Round cast cover in front of the porch, IMG_2709.
-  for (let k = 0; k < 32; k++) {
-    const a = (k * Math.PI) / 16,
-      b = ((k + 1) * Math.PI) / 16;
-    const ring = (t: number, r: number): [number, number, number] => [
-      29.99 + Math.cos(t) * r,
-      0.556,
-      -0.63 + Math.sin(t) * r,
-    ];
-    for (const [r, t] of [
-      [0.001, 0.137],
-      [0.14, 0.17],
-      [0.172, 0.192],
-    ])
-      batch(m.timberBench).quad(ring(a, r), ring(b, r), ring(b, t), ring(a, t));
+  for (let k = 0; k < 48; k++) {
+    const a = (k * Math.PI) / 24,
+      b = ((k + 1) * Math.PI) / 24;
+    function ring(t: number, r: number, lift: number): [number, number, number] {
+      const x = 29.99 + Math.cos(t) * r;
+      return [x, floor(x) + lift, -0.63 + Math.sin(t) * r];
+    }
+    function band(r: number, t: number, y: number, h: number) {
+      const mesh = batch(iron);
+      mesh.quad(ring(a, r, y), ring(b, r, y), ring(b, t, y), ring(a, t, y));
+      mesh.quad(ring(a, t, h), ring(a, t, y), ring(b, t, y), ring(b, t, h));
+      if (r > 0) mesh.quad(ring(b, r, h), ring(b, r, y), ring(a, r, y), ring(a, r, h));
+    }
+    const face = batch(iron);
+    face.quad(ring(a, 0, 0.003), ring(b, 0.192, 0.003), ring(b, 0.192, 0.003), ring(a, 0.192, 0.003));
+    face.quad(ring(a, 0.192, -0.01), ring(a, 0.192, 0.003), ring(b, 0.192, 0.003), ring(b, 0.192, -0.01));
+    for (const r of [0.033, 0.073, 0.113, 0.146, 0.181]) band(r, r + 0.008, 0.007, 0.003);
+    if (k % 3 === 0) {
+      const [x, y, z] = ring(a, 0.166, 0.003);
+      box(m.steel, x - 0.005, x + 0.005, z - 0.005, z + 0.005, y - 0.001, y + 0.003);
+    }
   }
   for (const [a, b, c] of [
-    [0, 9.88, -1.06],
+    [0, 9.79, -1.06],
     [0, 5.95, 1.06],
     [7.05, 18.9, 1.06],
     [20.5, 24.24, 1.06],
@@ -184,8 +211,8 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
   for (const s of [0.45, 26.08]) {
     const y = floor(s);
     for (let i = 0; i < 57; i++)
-      box(m.timber, s - 0.065, s + 0.065, -1 + i * 0.035, -0.982 + i * 0.035, y + 0.002, y + 0.007);
-    for (const a of [s - 0.072, s + 0.062]) box(m.timber, a, a + 0.011, -1, 1, y, y + 0.008);
+      box(iron, s - 0.055, s + 0.055, -1 + i * 0.035, -0.982 + i * 0.035, y - 0.004, y + 0.007);
+    for (const a of [s - 0.066, s + 0.055]) box(iron, a, a + 0.011, -1, 1, y - 0.008, y + 0.008);
   }
   for (const [s, c, w] of [
     [2.6, -1.9, 0.63],
@@ -195,7 +222,7 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
   ]) {
     const y = floor(s) + (s < 4 ? 0.075 : 0.007);
     box(iron, s - w / 2, s + w / 2, c - w * 0.42, c + w * 0.42, y - 0.03, y);
-    box(m.timberBench, s - w * 0.46, s + w * 0.46, c - w * 0.38, c + w * 0.38, y, y + 0.004);
+    box(iron, s - w * 0.46, s + w * 0.46, c - w * 0.38, c + w * 0.38, y, y + 0.004);
   }
   for (const [s, c] of [
     [9.77, -1.58],

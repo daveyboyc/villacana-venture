@@ -1,4 +1,5 @@
-import { cuts, replaced } from "../areas/W2/plan";
+import { lime } from "../areas/W2/surfaces";
+import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
 import { buildSouth, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
 import garden from "../../../data/cervantes_garden_door.json";
@@ -565,6 +566,7 @@ function fbox(mb: MeshBuilder, f: Frame, a0: number, a1: number, c0: number, c1:
 export function buildArchitecture(M: Mats): Architecture {
   const group = new THREE.Group();
   group.name = "architecture";
+  const evaWalls = new MeshBuilder();
   const B: Builders = {
     stucco: new MeshBuilder(), painted: new MeshBuilder(), glass: new MeshBuilder(), timber: new MeshBuilder(), timberDark: new MeshBuilder(),
     ironG: new MeshBuilder(), ironB: new MeshBuilder(), terra: new MeshBuilder(), eaveClay: new MeshBuilder(), roof: new MeshBuilder(), lantern: new MeshBuilder(),
@@ -641,7 +643,9 @@ export function buildArchitecture(M: Mats): Architecture {
         const d: P2 = [dx / len, dz / len];
         const n: P2 = [d[1], -d[0]];
         // wall faces outward along n
-        B.stucco.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
+        const [chain, cross] = toLocal(evaAxis,(p[0]+q[0])/2,(p[1]+q[1])/2);
+        const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
+        finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
@@ -1270,6 +1274,7 @@ export function buildArchitecture(M: Mats): Architecture {
     m.name = name;
     group.add(m);
   };
+  add(evaWalls, lime(), true, "eva-whitewash");
   add(B.stucco, M.stucco, true, "stucco");
   add(B.painted, M.painted, true, "painted");
   add(B.glass, M.glass, false, "glass");

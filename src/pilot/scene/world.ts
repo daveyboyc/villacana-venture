@@ -1,6 +1,6 @@
 import { streetTiles } from "../areas/W2/views";
 import { buildW2 } from "../areas/W2";
-import { access } from "../areas/W2/plan";
+import { access, axis as evaAxis } from "../areas/W2/plan";
 import sw from "../../../data/middle_pool_steps.json";
 import { inMiddlePool, onPoolDeck } from "./poolPlan";
 import walkway from "../../../data/elena_walkway.json";
@@ -158,7 +158,16 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     const f=frameFrom([x,z],[bx-x,bz-z]);
     strip(f,-0.07,Math.hypot(bx-x,bz-z)+0.07,-1.15,1.15,RISE+0.0005*i);
   }
-  strip(INNER,-0.35,INNER_LENGTH,-1.27,1.27,RISE+0.002);
+  // Clip both sides of Miguel to W2's planter back line. The two axes
+  // are slightly oblique, so a single shortened length leaves a wedge.
+  const mouth = (c: number, start: boolean): [number,number,number] => {
+    const [x,z] = toWorld(INNER,-0.35,c);
+    if (start) return [x,RISE+0.002,z];
+    const cross = toLocal(evaAxis,x,z)[1];
+    const distance = (-1.5-cross)/(INNER.ax*evaAxis.cx+INNER.az*evaAxis.cz);
+    return [x+INNER.ax*distance,RISE,z+INNER.az*distance];
+  };
+  upper.quad(mouth(-1.27,true),mouth(1.27,true),mouth(1.27,false),mouth(-1.27,false));
   const raised = new THREE.Mesh(upper.build(), gmat);
   raised.receiveShadow = true;
   raised.name = "cervantes-upper-lane";

@@ -1,4 +1,4 @@
-// Run against a Vite checkout with the coordinator patch applied.
+// Run against a Vite checkout of pilot/W2-eva-west.
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 (async () => {
@@ -93,6 +93,34 @@ const assert = require("node:assert/strict");
         if (!world.walkable(...point) || Math.abs(world.groundY(...point) - 0.6) > 0.001)
           errors.push(["Miguel", i, point]);
       }
+      const crossingSurfaces = [
+        area.getObjectByName("W2-clay"),
+        world.group.getObjectByName("cervantes-upper-lane"),
+      ];
+      let crossingChecks = 0;
+      for (const delta of [-0.74, -0.65, -0.45, 0, 0.45, 0.65, 0.74]) {
+        const s = 22.212226 + delta;
+        for (const reverse of [false, true]) {
+          const ends = [at(s, -2.1), at(s)];
+          if (reverse) ends.reverse();
+          player.teleport(...ends[0], 149, 0);
+          walk([ends[1]]);
+        }
+        // Offset samples from the common edge. Exact boundary hits can
+        // legitimately belong to both triangles in a closed mesh.
+        for (let i = 0; i < 105; i++) {
+          const [x, z] = at(s, -2.09 + 0.02 * i);
+          const ray = new Raycaster(new Vector3(x, 0.72, z), new Vector3(0, -1, 0), 0, 0.22);
+          const hits = ray.intersectObjects(crossingSurfaces);
+          if (
+            !world.walkable(x, z) ||
+            hits.length !== 1 ||
+            Math.abs(hits[0].point.y - world.groundY(x, z)) > 0.003
+          )
+            errors.push(["crossing", delta, i, hits.map((h) => [h.object.name, h.point.y])]);
+          crossingChecks++;
+        }
+      }
       player.teleport(...toWorld(EVA, 2.88, 0), 239, 0);
       for (let loop = 0; loop < 3; loop++)
         for (const dir of [-1, 1]) {
@@ -126,6 +154,7 @@ const assert = require("node:assert/strict");
         });
       }
       return {
+        crossingChecks,
         budgets,
         errors: errors.slice(0, 10),
         trips,

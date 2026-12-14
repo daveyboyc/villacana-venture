@@ -114,7 +114,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   ]) {
     for (let s = a; s < b; s += 0.26)
       bush(
-        new V(s, a > 32 ? 0.66 : floor(a) + 0.26, a > 32 ? -1.97 : -1.26),
+        new V(s, a > 32 ? 0.66 : floor(a) + 0.26, a > 32 ? -2.067 : -1.26),
         0.33 + random() * 0.43,
         0.17,
         14,
@@ -124,7 +124,15 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   // IMG_2549 loquat-like tree. Forks carry each finer tier, including overhanging crowns.
   function crown(p: V, angle: number, len: number, depth: number, r: number) {
     const q = p.clone().add(new V(Math.cos(angle) * len, len * (0.31 + random()), Math.sin(angle) * len));
-    stem(p, q, r, r * 0.64);
+    if (p.x < 22) q.z = Math.max(-1.14, q.z);
+    else q.z = Math.max(-3.19, Math.min(-2.28, q.z));
+    if (r > 0.035) {
+      const elbow = p.clone().lerp(q, 0.43);
+      elbow.y -= 0.09 * len;
+      elbow.x += 0.11 * len * Math.sin(angle);
+      stem(p, elbow, r, r * 0.83);
+      stem(elbow, q, r * 0.83, r * 0.64);
+    } else stem(p, q, r, r * 0.64);
     if (depth) {
       for (let i = 0; i < 3; i++) crown(q, angle + i * 2.1 + random(), len * 0.66, depth - 1, r * 0.56);
     } else {
@@ -142,12 +150,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     ];
     vessel.quad(pt(j, 0.18, 0.82), pt(j, 0.265, 1.24), pt(j + 1, 0.265, 1.24), pt(j + 1, 0.18, 0.82));
     vessel.quad(pt(j, 0.27, 1.19), pt(j, 0.27, 1.26), pt(j + 1, 0.27, 1.26), pt(j + 1, 0.27, 1.19));
-    batch(m.soil).quad(
-      pt(j, 0.002, 1.24),
-      pt(j, 0.27, 1.24),
-      pt(j + 1, 0.27, 1.24),
-      pt(j + 1, 0.002, 1.24),
-    );
+    batch(m.soil).quad(pt(j, 0, 1.24), pt(j + 1, 0.27, 1.24), pt(j + 1, 0.27, 1.24), pt(j, 0.27, 1.24));
   }
   const hub = new V(31.31, 2.14, -2.91);
   stem(pot, hub, 0.042);
@@ -155,7 +158,17 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   bush(new V(31.47, 1.21, -3.05), 0.32, 0.21, 14);
   const base = new V(17.34, 0.87, -1.31),
     fork = new V(17.21, 2.62, -1.21);
-  stem(base, fork, 0.149, 0.108);
+  const knee = new V(17.43, 1.63, -1.26);
+  stem(base, knee, 0.135, 0.106);
+  stem(knee, fork, 0.11, 0.078);
+  for (const side of [-1, 1]) {
+    const branch = knee.clone().lerp(fork, side < 0 ? 0.39 : 0.68);
+    const elbow = branch.clone().add(new V(side * 0.24, 0.32, 0.055));
+    const shoulder = elbow.clone().add(new V(side * 0.46, 0.43, 0.19));
+    stem(branch, elbow, 0.069, 0.054);
+    stem(elbow, shoulder, 0.057, 0.039);
+    crown(shoulder, side < 0 ? 2.7 : 0.31, 0.58, 2, 0.039);
+  }
   for (let k = 0; k < 12; k++) crown(fork, k * 2.4, 0.32 + random() * 0.2, 2, 0.028);
   for (let i = 0; i < 6; i++) crown(fork, i * 1.04, 0.73 + random() * 0.36, 3, 0.081);
   // Fanned Strelitzia clump, not spherical crown cards.
@@ -172,7 +185,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       // A bowed rib supports both sides of a split, paddle-shaped blade.
       const len = 0.29 + random() * 0.73,
         rise = 0.53 + random() * 0.91,
-        width = 0.175 + random() * 0.12;
+        width = 0.213 + random() * 0.14;
       skin.seed = 0.18 + random() * 0.77;
       const x = Math.cos(a),
         z = Math.sin(a);
@@ -225,12 +238,29 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     join.x -= 0.16;
     stem(root, join, 0.032);
     stem(join, tip, 0.024);
-    if (root.x < 33) {
+    {
       for (let i = 0; i < 6; i++) {
         const t = 0.28 + 0.12 * i,
           p = root.clone().lerp(join, t),
           side = i % 2 ? 1 : -1;
-        const q = p.clone().add(new V(0.18 * side, 0.32, root.z > 0 ? -0.06 : 0.06));
+        const q = p
+          .clone()
+          .add(new V((0.09 + random() * 0.21) * side, 0.21 + random() * 0.19, root.z > 0 ? -0.06 : 0.06));
+        for (let j = 1; j <= 3; j++) {
+          const base = p.clone().lerp(q, j / 4);
+          const end = base
+            .clone()
+            .add(
+              new V(
+                side * (0.06 + 0.17 * random()),
+                random() * 0.29 - 0.095,
+                (root.z > 0 ? -1 : 1) * 0.085,
+              ),
+            );
+          stem(base, end, 0.005, 0.002);
+          spray(end, 0.114, 6);
+          if (colour && i > 2 && random() < 0.42) spray(end, 0.065, 6, colour);
+        }
         stem(p, q, 0.009);
         spray(q, 0.14, 9);
         spray(p, 0.09, 6);
@@ -240,7 +270,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       let p = tip;
       for (let i = 1; i <= 12; i++) {
         const q = tip.clone().addScaledVector(spread, (i * dir) / 12);
-        q.y += 0.13 * Math.sin(i * 0.75);
+        q.y += 0.13 * Math.sin(i * 0.75) + 0.16 * Math.sin(i * 0.49 + root.x) - 0.095 * random();
         stem(p, q, 0.014);
         for (let k = 0; k < 6; k++) {
           const e = q
@@ -261,14 +291,19 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     [12.35, 3.32, 1],
     [16.63, 4.37, 0],
     [22, 4.33, 1],
-    [27.6, 1.018, 1],
+    [27.6, 0.925, 1],
   ])
-    vine(new V(x, floor(x), c), new V(x, floor(x) + 2.06, c - 0.04), new V(1.81, 0, 0), f);
+    vine(
+      new V(x, floor(x), c),
+      new V(x, floor(x) + 2.06, c - 0.04),
+      new V(x > 27 ? 0.81 : x === 16.63 ? 1.34 : x === 22 ? 1.02 : 1.81, 0, 0),
+      f,
+    );
   vine(new V(28.87, 0.86, -1.22), new V(28.68, 3.68, -1.19), new V(1.49, 0, 0), 1);
   vine(new V(33.73, 0.66, -2.05), new V(34.33, 2.96, -0.89), new V(0, 0, 1.32), 1);
   vine(new V(11.27, 0.77, -5.43), new V(11.24, 2.67, -4.58), new V(0, 0, 1.68), 1);
   vine(new V(24.05, 0.63, 1.69), new V(24.09, 2.74, 2.16), new V(0, 0, 1.23), 1);
-  for (let x = 32.2; x < 34.31; x += 0.13) {
+  for (let x = 32.2; x < 34.1; x += 0.13) {
     const foot = new V(x, 0.68, -2.03);
     for (let i = 0; i < 13; i++)
       leaf(foot, i * 2.4, 0.18 + random() * 0.21, 0.08 + random() * 0.36, 0.019);
