@@ -59,6 +59,16 @@ const assert = require("node:assert/strict");
           if (hit) errors.push(["obstructed", c, hit.object.name, locate(hit.point.x, hit.point.z)]);
         }
       }
+      // Extra checks on the replacement B0 landing and its split ramp edge.
+      for (const c of [-0.45, 0, 0.45])
+        for (let j = 0; j < 17; j++) {
+          const [x, z] = toWorld(EVA, 2.602 + j * 0.05, c);
+          const y = world.groundY(x, z);
+          const ray = new Raycaster(new Vector3(x, y + 0.2, z), new Vector3(0, -1, 0), 0, 0.4);
+          const hit = ray.intersectObject(area.getObjectByName("W2-clay"))[0];
+          if (!hit || Math.abs(hit.point.y - y) > 0.002)
+            errors.push(["gate floor", j, c, hit?.point.y, y]);
+        }
       const player = new Player(world);
       function walk(targets) {
         for (const [x, z] of targets) {
@@ -93,7 +103,30 @@ const assert = require("node:assert/strict");
       for (const s of [2, 12, 17, 25, 30, 33.4])
         for (const c of [-1.06, 1.06]) if (world.walkable(...at(s, c))) errors.push(["private", s, c]);
       if (world.walkable(...at(-0.1))) errors.push(["D2"]);
+      const { buildW2 } = await import("/src/pilot/areas/W2/index.ts");
+      const budgets = [];
+      for (const density of [0.5, 0.8, 1]) {
+        const t = performance.now();
+        const group = buildW2(world.mats, density);
+        let faces = 0,
+          storage = 0;
+        for (const mesh of group.children) {
+          faces += mesh.geometry.index.count / 3;
+          storage += mesh.geometry.index.array.byteLength;
+          for (const a of Object.values(mesh.geometry.attributes)) storage += a.array.byteLength;
+          mesh.geometry.dispose();
+          if (!Object.values(world.mats).includes(mesh.material)) mesh.material.dispose();
+        }
+        budgets.push({
+          density,
+          faces,
+          storage,
+          meshes: group.children.length,
+          buildMs: Math.round(performance.now() - t),
+        });
+      }
       return {
+        budgets,
         errors: errors.slice(0, 10),
         trips,
         worst,
@@ -108,7 +141,11 @@ const assert = require("node:assert/strict");
     console.log(result);
     assert.deepEqual(result.errors, []);
     assert.equal(result.start, result.finish);
-    assert(result.lanes <= 16 && result.rects <= 8);
+    const checkSlots = (lanes, rects) =>
+      assert(lanes <= 16 && rects <= 8, "pilot ground uniform capacity");
+    checkSlots(result.lanes, result.rects);
+    assert.throws(() => checkSlots(17, result.rects), /uniform capacity/);
+    assert.throws(() => checkSlots(result.lanes, 9), /uniform capacity/);
   } finally {
     await browser.close();
   }
