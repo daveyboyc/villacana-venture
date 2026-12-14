@@ -1,5 +1,8 @@
 import { buildW1 } from "../areas/W1";
 import { atGrille, b0Run, w1Walk } from "../areas/W1/plan";
+import { streetTiles } from "../areas/W2/views";
+import { buildW2 } from "../areas/W2";
+import { access, axis as evaAxis } from "../areas/W2/plan";
 import sw from "../../../data/middle_pool_steps.json";
 import { inMiddlePool, onPoolDeck } from "./poolPlan";
 import walkway from "../../../data/elena_walkway.json";
@@ -16,7 +19,7 @@ import { makeMats, type Mats } from "./materials";
 import { buildPool } from "./pool";
 import { buildProps } from "./props";
 import {
-  SOUTH, EVA, EVA_END, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
+  SOUTH, EVA, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
   groundY, inEntrance, inPool, inRect, laneProject,
 } from "./site";
 import type { AirBox } from "../render/post/shafts";
@@ -150,32 +153,41 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south
   // edge of Cervantes. The old rectangular overlap was only 1 mm deep.
-  const mouth = (c: number, far = false): [number,number,number] => {
+  const miguelMouth = (c: number, far = false): [number,number,number] => {
     const side = (a:number) => toLocal(RAMP,...toWorld(MIGUEL,a,c))[1];
     const a = far ? MIGUEL_LEN : (-1.12 - side(0)) / (side(1) - side(0));
     const [x,z] = toWorld(MIGUEL,a,c);
     return [x, RISE + (far ? .001 : 0), z];
   };
-  upper.quad(mouth(-MIGUEL_HW),mouth(MIGUEL_HW),mouth(MIGUEL_HW,true),mouth(-MIGUEL_HW,true));
+  upper.quad(miguelMouth(-MIGUEL_HW),miguelMouth(MIGUEL_HW),miguelMouth(MIGUEL_HW,true),miguelMouth(-MIGUEL_HW,true));
   // Southwest approach: IMG_2333 has steps only on the north half.
   strip(EVA,0,sw.end,-0.64,sw.across[0],0,0.5);
   sw.risers.forEach((a,i) => strip(EVA,a,sw.risers[i+1] ?? sw.end,sw.across[0],sw.across[1],0.5*(i+1)/sw.risers.length));
-  strip(EVA,sw.end,EVA_END,-1.05,1.05,0.5,RISE);
-  strip(EVA,EVA_END,EVA_END+1,-1.05,1.05,RISE);
   const inner = LANES.find(l => l.id === "miguel-inner")!;
   for(let i=1;i<inner.pts.length;i++){
     const [x,z]=inner.pts[i-1], [bx,bz]=inner.pts[i];
     const f=frameFrom([x,z],[bx-x,bz-z]);
     strip(f,-0.07,Math.hypot(bx-x,bz-z)+0.07,-1.15,1.15,RISE+0.0005*i);
   }
-  strip(INNER,-0.35,INNER_LENGTH,-1.27,1.27,RISE+0.002);
+  // Clip both sides of Miguel to W2's planter back line. The two axes
+  // are slightly oblique, so a single shortened length leaves a wedge.
+  const evaMouth = (c: number, start: boolean): [number,number,number] => {
+    const [x,z] = toWorld(INNER,-0.35,c);
+    if (start) return [x,RISE+0.002,z];
+    const cross = toLocal(evaAxis,x,z)[1];
+    const distance = (-1.5-cross)/(INNER.ax*evaAxis.cx+INNER.az*evaAxis.cz);
+    return [x+INNER.ax*distance,RISE,z+INNER.az*distance];
+  };
+  upper.quad(evaMouth(-1.27,true),evaMouth(1.27,true),evaMouth(1.27,false),evaMouth(-1.27,false));
   const raised = new THREE.Mesh(upper.build(), gmat);
   raised.receiveShadow = true;
   raised.name = "cervantes-upper-lane";
   group.add(raised);
   progress(0.2, "Raising the walls");
   const arch = buildArchitecture(M);
+  arch.signs.push(...streetTiles);
   group.add(arch.group);
+  group.add(buildW2(M,q.foliageDensity));
   await tick();
 
   progress(0.45, "Filling the pools");
@@ -209,6 +221,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     const [eva,side] = toLocal(EVA,x,z);
     if (eva>=0 && eva<sw.end && (side < -0.6 || side > sw.across[1]) && Math.abs(side)<1.4) return false;
     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
+    ok = access(x,z) ?? ok;
     if (atGrille(x,z) || (!ok && !w1Walk(x,z))) return false;
     if (z>89 && z<101 && x<-134 && x>-140 &&
         (pointInPoly(x,z,westPlanter) || distToPolyline(x,z,westPlanter)<0.22)) return false;

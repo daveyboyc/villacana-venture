@@ -10,7 +10,7 @@ import { mulberry32, range, type Rng } from "../util/rng";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import { MeshBuilder } from "../util/mesh";
-import { EVA, INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR } from "./site";
+import { INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR } from "./site";
 
 /** Accumulates instance transforms and colours for one geometry, then emits an InstancedMesh. */
 class Scatter {
@@ -807,9 +807,6 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       for(let j=0;j<11;j++) place(leafS,bx+Math.cos(a)*0.22,2.73-j*0.05,bz+Math.sin(a)*0.22,2.1,a+j,0,0.135,green(planting,0));
     }
   }
-  for (const s of [-1,1]) {
-    hedgeRow(...toWorld(EVA,3.78,1.4*s),...toWorld(EVA,13.52,1.4*s),s>0?1.73:1.31,0.53);
-  }
   // Courtyard landmarks o34–38. O35 falls on the walking line, so the
   // existing clearance check keeps that uncertain tree out of the opening.
   tallPalm(-122.57,81.95,7.1);
@@ -844,8 +841,6 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tree(-112.4,84.9,5.7,3.3,false);
   tallPalm(-111.8,89.3,8.7);
   cypress(-115.2,86.8,5.4);
-  tree(-153.9,112.1,5.7,3.1,false);
-  hedgeRow(-156.2,114.4,-149.4,113.6,1.6,0.88);
 
   // 4. Meshes.
   const out = [

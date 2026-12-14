@@ -113,6 +113,14 @@ if (process.env.SWEEP) {
               throw Error("missing soffit " + [s, o, hits[0]?.point.y]);
           }
           const walk = new player.constructor(world);
+          // Exercise the published spawn before the centred round trips.
+          // The previous off-axis W1 camera ran straight into the first grille.
+          walk.teleport(player.x, player.z, player.yaw * 180 / Math.PI, 0);
+          for (let i = 0; i < 1330; i++) {
+            walk.update(1 / 60, { move: { x: 0, y: 1 }, lookDX: 0, lookDY: 0, run: false, crouch: false }, 0);
+          }
+          const stop = (walk.x + 194.62) * a - (walk.z - 82.22) * b;
+          if (!(stop >= 2 && stop <= 2.5)) throw Error("W1 spawn blocked or overrun at " + stop);
           let worst = 0;
           for (let repeat = 0; repeat < 3; repeat++) {
             walk.teleport(...pos(32), (yaw * 180) / Math.PI + 180, 0);
@@ -146,7 +154,7 @@ if (process.env.SWEEP) {
           if (worst > 0.012 || world.walkable(...pos(12, 1)) || world.walkable(...pos(1.95)))
             throw Error("floor or boundary " + worst);
           return {
-            worst,
+            stop, worst,
             eye: player.eye,
             fov: camera.fov,
             objects: scene.getObjectByName("W1").children.length,

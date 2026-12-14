@@ -1,3 +1,5 @@
+import { lime } from "../areas/W2/surfaces";
+import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
 import { buildSouth, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
 import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
@@ -565,6 +567,7 @@ function fbox(mb: MeshBuilder, f: Frame, a0: number, a1: number, c0: number, c1:
 export function buildArchitecture(M: Mats): Architecture {
   const group = new THREE.Group();
   group.name = "architecture";
+  const evaWalls = new MeshBuilder();
   const B: Builders = {
     stucco: new MeshBuilder(), painted: new MeshBuilder(), glass: new MeshBuilder(), timber: new MeshBuilder(), timberDark: new MeshBuilder(),
     ironG: new MeshBuilder(), ironB: new MeshBuilder(), terra: new MeshBuilder(), eaveClay: new MeshBuilder(), roof: new MeshBuilder(), lantern: new MeshBuilder(),
@@ -583,6 +586,7 @@ export function buildArchitecture(M: Mats): Architecture {
 
   // 1. Registry masses minus the clearance buffers.
   const buffers = clipBuffers();
+  for(const ring of cuts) buffers.push([close(ring)]);
   const regPolys: Polygon[] = REGISTRY.filter((b) => !b.passage || b.passage === "Calle Elena covered walkway").map((b) => [close(b.ring), ...b.holes.map(close)]);
   let masses: MultiPolygon = [];
   try {
@@ -640,10 +644,13 @@ export function buildArchitecture(M: Mats): Architecture {
         const d: P2 = [dx / len, dz / len];
         const n: P2 = [d[1], -d[0]];
         // wall faces outward along n
-        B.stucco.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
+        const [chain, cross] = toLocal(evaAxis,(p[0]+q[0])/2,(p[1]+q[1])/2);
+        const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
+        finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
+        if(replaced(mx,mz)) continue;
         let kind: EdgeInfo["kind"] = "back";
         let lane: Lane | undefined;
         for (const l of LANES) {
@@ -666,8 +673,8 @@ export function buildArchitecture(M: Mats): Architecture {
         if (passageWall) kind = "back";
         // Keep procedural candidates in their original order for B0's seeded
         // foliage stream. Discard only the geometry covered by the W1 front.
-        const replaced = replaceFront(mx,mz);
-        const undo = replaced ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
+        const w1Replaced = replaceFront(mx,mz);
+        const undo = w1Replaced ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
           IRON_SMOOTH,TILE_MOUTHS,lanterns,STAINS]) : undefined;
         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
         // how deep the house runs behind this wall (for the roof pitch)
@@ -1278,6 +1285,7 @@ export function buildArchitecture(M: Mats): Architecture {
     m.name = name;
     group.add(m);
   };
+  add(evaWalls, lime(), true, "eva-whitewash");
   add(B.stucco, M.stucco, true, "stucco");
   add(B.painted, M.painted, true, "painted");
   add(B.glass, M.glass, false, "glass");
