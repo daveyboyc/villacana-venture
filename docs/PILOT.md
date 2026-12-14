@@ -2,6 +2,8 @@
 
 The standalone Three.js walkthrough starts at the entrance steps. From the lane, walk west through the passage to the private gates, then turn back to reach the north pool or Cervantes. The pilot uses its own scene, player and renderer.
 
+[Whole-resort PRD](reviews/pilot/RESORT_PRD.md) · [Parallel area assignments](reviews/pilot/area-queue.csv)
+
 ## Compare the passage
 
 Run `npm run dev` and visit these views.

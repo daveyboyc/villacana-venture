@@ -1,0 +1,17 @@
+id,wave,title,street_custody,pool_custody,area_tags,data_json_stems,scope,indexed_citations,start_photos,status
+B0,0,Baseline and outstanding joins,elena-north elena-south,north middle,elena middle-pool north-pool,elena_south_beds middle_pool_sw_gateway north_pool_frontages,Recheck H1–H20 and flag Miguel outlet,10,IMG_2358 IMG_2367 IMG_2330 IMG_2333,queued
+W1,1,Cervantes west and Dalí threshold,cervantes,,cervantes dali,dali_cervantes_threshold dali_cervantes,Existing west stub to threshold across Dalí,11,IMG_2267 IMG_2268 IMG_2275 IMG_2281,queued
+W2,1,Eva west to Dalí,eva,,eva middle-pool,eva_west_frontages eva_lane middle_pool_steps,Upgrade existing Eva stub beyond B0 steps and extend to Dalí,18,IMG_2549 IMG_2551 IMG_2552 IMG_2553,queued
+E1,1,Cervantes east to Alberto crossing,,,cervantes,cervantes_east_structure cervantes_alberto_steps,East stub to seat pillar including crossing,9,IMG_2446 IMG_2442 IMG_3203 IMG_3202,queued
+S1,1,Middle gate to Patricia,silvia-north,,seaward-lanes middle-pool,middle_pool_south_gate silvia_tunnel silvia_map,Outside B0 gate to north edge of Patricia,6,IMG_2192 IMG_2334 IMG_2335 IMG_2191,queued
+D2,1,Dalí spine and Patricia footpath,dali eva-west-footpath,,dali eva,dali_street dali_strip_levels dali_car_park_details,Join W1 and W2 then extend to coastal gate and north to Loira,39,IMG_2269 IMG_2270 IMG_2276 IMG_2277,queued
+E2,2,Eva east and Teodoro,teodoro-rojo,,eva seaward-lanes,eva_lane eva_walled_lawn middle_pool_lane_frontages,Outside B0 east gate to Picasso access and Jorge,18,IMG_2336 IMG_2504 IMG_2677 IMG_2676,queued
+S2,2,Patricia and lower Silvia,patricia silvia-south,,seaward-lanes,silvia_ramp_passages seaward_paving,Offset Patricia link to Jorge and D2 footpath,15,IMG_2656 IMG_2657 IMG_2658 IMG_2669,queued
+J2,2,Jorge and Guillermo,jorge guillermo,,seaward-lanes,jorge_lane guillermo_slope,Own Jorge intersections and Guillermo slope,29,IMG_2182 IMG_2183 IMG_2184 IMG_2229,queued
+P2,1,Paseo wall and gates,,,paseo,paseo_wall paseo_details coastal_gate,Promenade between Dalí and Picasso including public gates,23,IMG_2349 IMG_2350 IMG_2352 IMG_2354,queued
+B3,3,Barraka and shore,,,barraka-beach,barraka_boardwalk barraka_facade beach_verge,Seaward edge of P2 to beach and sea,19,IMG_2346 IMG_2347 IMG_2223 IMG_2225,queued
+L3,3,South pool and passage,,south,south-pool,south_pool south_pool_passage,Passage mouth to low seaward wall,10,IMG_2349 IMG_2188 IMG_2283 IMG_2294,queued
+M3,3,Main and toddler pools,,main toddler,main-pool,main_pool main_pool_lawn ground_plan_main_pool,Deck gardens and restaurant exteriors to public access,24,IMG_2764 IMG_2777 IMG_3076 IMG_3077,queued
+X3,3,Picasso approaches,picasso picasso-access picasso-beach-lane,,picasso,picasso_car_park picasso_beach_lane picasso_path_steps,Parking and service frontage to promenade,17,IMG_3124 IMG_3125 IMG_3129 IMG_3100,queued
+N4,4,North lanes and approaches,loira bolivia isabel alberto,,north-lanes,ground_plan_north_lanes juan_gris_details loira_north_outlines,North pool stubs to boundary including Juan Gris and remaining Alberto,19,IMG_3136 IMG_3146 IMG_3152 IMG_3133,queued
+R4,4,Residual map inventory,,,whole-resort,lane_walls passages entrance_planters,Reconcile unclaimed buildings paths props boundaries parking and skyline,53,IMG_2261 IMG_2358 IMG_2260 IMG_2330,queued
