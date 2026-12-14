@@ -1,3 +1,4 @@
+import { eva } from "../../render/materials/paving";
 import { toLocal, toWorld } from "../../util/geom";
 import { EVA } from "../../scene/site";
 import { slab, moulding } from "./solid";
@@ -45,15 +46,15 @@ export function buildW2(m: Mats, density = 1) {
     }
   }
   let start = 0;
-  for (const s of [0.45, 26.08]) {
-    strip(clay, start, s - 0.066, -1, 1);
-    strip(m.ironBlack, s - 0.066, s + 0.066, -1, 1);
-    start = s + 0.066;
+  for (const s of eva.drains) {
+    strip(clay, start, s - eva.drainHalfWidth, -1, 1);
+    strip(m.ironBlack, s - eva.drainHalfWidth, s + eva.drainHalfWidth, -1, 1);
+    start = s + eva.drainHalfWidth;
   }
   strip(clay, start, end, -1, 1, 0, true);
   // Same landing corners and elevations as B0, now sharing the clay lattice.
   const landing = (t: number): V3 => {
-    const [s, c] = toLocal(axis, ...toWorld(EVA, 2.6, -t));
+    const [s, c] = toLocal(axis, ...toWorld(EVA, eva.ramp.end, -t));
     return [s, 0.5, c];
   };
   batch(clay).quadUV(
@@ -63,8 +64,8 @@ export function buildW2(m: Mats, density = 1) {
     landing(-1.05),
     [end, -1],
     [end, 1],
-    [end + 0.85, 1.05],
-    [end + 0.85, -1.05],
+    [end + eva.gate - eva.ramp.end, 1.05],
+    [end + eva.gate - eva.ramp.end, -1.05],
   );
   strip(m.lawn, 0, 9.9, -6, -1, 0.07);
   // Separate garden cutouts. The gate paths continue at lane grade.
@@ -134,7 +135,7 @@ export function buildW2(m: Mats, density = 1) {
   box(plaster, 29.68, 32, -3.51, -1.8, 3.13, 6.31);
   // Metric tile skins and solid finished nosings. Profile marks are per
   // face, so no UV threshold can change the material partway across a tile.
-  function tread(a: number, b: number, c: number, d: number, low: number, h: number, mode = 2) {
+  function tread(a: number, b: number, c: number, d: number, low: number, h: number, mode: number = eva.face.tread) {
     const riser = batch(m.terracotta);
     const rim: V3[] = [
       [a, h, c],
@@ -151,9 +152,9 @@ export function buildW2(m: Mats, density = 1) {
     const mesh = batch(clay);
     mesh.seed = mode;
     mesh.quadUV([a, h, c], [a, h, d], [b, h, d], [b, h, c], [a, c], [a, d], [b, d], [b, c]);
-    mesh.seed = 0;
+    mesh.seed = eva.face.lane;
   }
-  tread(29.68, 32, -3.51, -1.8, 0.3, 0.82, 1);
+  tread(29.68, 32, -3.51, -1.8, 0.3, 0.82, eva.face.porch);
   box(m.painted, 29.68, 30.82, -1.8, -1.25, 0.3, 0.68);
   box(m.painted, 29.68, 30.82, -1.8, -1.57, 0.68, 0.804);
   tread(29.68, 30.82, -1.58, -1.235, 0.68, 0.696);

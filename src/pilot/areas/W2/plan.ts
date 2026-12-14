@@ -1,13 +1,14 @@
+import { eva } from "../../render/materials/paving";
 import { frameFrom, toLocal, toWorld, type P2 } from "../../util/geom";
 
 // eva-lane-west in eva_lane.json. Chainage increases NE, positive cross is SE.
-export const axis = frameFrom([-167.692, 120.859], [28.143, -17.024]);
-export const end = 34.56219260415519; // B0 gatewayAlong + half pier
+export const axis = frameFrom([...eva.origin], [...eva.along]);
+export const end = eva.end; // B0 station 3.45
 export const stations = [0, 10, 18, 20.78, 22.212226, 23.61, 29.5, end];
 export const offset = (s: number) => -0.88552083 * Math.max(0, (s - 29.5) / (end - 29.5));
 export const at = (s: number, c = 0) => toWorld(axis, s, c + offset(s));
 // Survey trends, translated to the B0 step datum. Hold the existing Miguel floor at its outlet.
-const grades = [0.81, 0.8, 0.61, 0.6, 0.6, 0.6, 0.55, 0.5 + (0.1 * (3.45 - 2.6)) / 13.2];
+const grades = [0.81, 0.8, 0.61, 0.6, 0.6, 0.6, 0.55, 0.5 + (0.1 * (eva.gate - eva.ramp.end)) / 13.2];
 export function floor(s: number) {
   const i = Math.max(
     1,

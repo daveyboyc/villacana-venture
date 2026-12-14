@@ -1,9 +1,9 @@
 import { frameFrom, toLocal, toWorld, type P2 } from "../../util/geom";
-import beds from "../../../../data/cervantes_lane_edges.json";
+import { cervantes } from "../../render/materials/paving";
 import steps from "../../../../data/cervantes_elena_steps.json";
 
 // Stations increase towards Elena, right offsets towards the south.
-export const lane = frameFrom(beds.axis.origin as P2, beds.axis.along as P2);
+export const lane = frameFrom(cervantes.axis.origin as P2, cervantes.axis.along as P2);
 export const station = (x: number, z: number) => toLocal(lane, x, z);
 export const point = (s: number, o: number) => toWorld(lane, s, o);
 export const b0Run = 30;
@@ -16,8 +16,8 @@ export const join = station(...seam(0))[0];
 export const profile = [
   [2, 0.85],
   [6.4, 0.95],
-  [10.1, 0.57],
-  [11.5, 0.57],
+  [cervantes.slot, 0.57],
+  [cervantes.crossing, 0.57],
   [join, 0.6],
 ];
 export function level(s: number) {
