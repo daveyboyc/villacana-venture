@@ -140,7 +140,9 @@ export function buildMP2(M: Mats, density: number) {
           );
       } else {
         const growth = plantSprays(rng, density, (u, v, r, t, n) => rod(wood, u, v, r, t, n), leaf);
-        growth.shrub(root, rng() * 6.28, p.scale * p.heightScale * (0.93 + 0.16 * rng()), p.scale * 0.68);
+        // Taper the first crown beside the private gap, including full-density leaves.
+        const radius = p.scale * (bed.id === "south-lane-right-far-bed" && i === 0 ? 0.42 : 0.68);
+        growth.shrub(root, rng() * 6.28, p.scale * p.heightScale * (0.93 + 0.16 * rng()), radius);
       }
     }
   }
