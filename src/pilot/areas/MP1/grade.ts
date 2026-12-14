@@ -1,3 +1,4 @@
+import { at as evaPoint, end as gate, floor } from "../W2/plan";
 import middle from "../../../../data/middle_pool.json";
 import north from "../../../../data/middle_pool_north.json";
 import sw from "../../../../data/middle_pool_steps.json";
@@ -39,8 +40,17 @@ export function westGrade(side: Frame, eva: Frame) {
   quad(head, left, outer, crest);
   faces.push([left, far, outer], [outer, shoulder, crest]);
   // Tie down the outside at the W2 shoulder, away from the tile strip.
-  const apron = se(3.45, 1.05, 0);
-  faces.push([outer, apron, shoulder]);
+  const apron = at(evaPoint(gate, -1), floor(gate));
+  // End at W2's closed planter return. The lane tapers between these
+  // stations, so a constant cross offset leaves a slit beside the tiles.
+  const bedEnd = 34.18;
+  const bed = at(evaPoint(bedEnd, -1), floor(bedEnd));
+  const base = at(evaPoint(bedEnd, -1.45), 0);
+  faces.push(
+    [outer, apron, shoulder],
+    [outer, base, apron],
+    [apron, base, bed],
+  );
   quad(turn, shoulder, lip, se(0.62, sw.across[1], 0));
 
   // Both flanks of the NW stair meet the existing closed riser boxes.
