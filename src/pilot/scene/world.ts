@@ -11,7 +11,7 @@ import { buildPool } from "./pool";
 import { buildProps } from "./props";
 import {
   DECK, FENCE, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, POOL_CIRCLES, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
-  groundY, inPool, inRect, laneProject,
+  groundY, inEntrance, inPool, inRect, laneProject,
 } from "./site";
 import type { AirBox } from "../render/post/shafts";
 import { buildMotes } from "./motes";
@@ -147,6 +147,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (a >= WALK_COURT.a1 - 0.34 && a <= WALK_GARDEN.a1 && Math.abs(c) < WALK_GARDEN.hw) return false;
     const width = a > WALK_LEN - 0.55 ? 1.15 : WALK_HW;
     let ok = a >= -1.38 && a < WALK_COURT.a1 - 0.34 && Math.abs(c) < width - 0.22;
+    if (inEntrance(a, c, 0.22)) ok = true;
     if (a >= 0 && a < WALK_COURT.a1 && Math.abs(c) < WALK_HW && !ok) return false;
     for (const l of LANES) {
       const pr = laneProject(l, x, z);
@@ -223,6 +224,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       if (Math.abs(ca * dx + sa * dz) < m[2] && Math.abs(-sa * dx + ca * dz) < (m === PEBBLE_MATS[0] ? 0.6 : m[2] * 0.86)) return "pebble";
     }
     const [a, c] = toLocal(WALK, x, z);
+    if (inEntrance(a, c) && Math.abs(c) > WALK_HW) return "tile";
     if (a > 0 && a < 1.65 && c > 0.12 && c < WALK_HW) return "rubber";
     for (const r of RECTS) if (inRect(r, x, z) && r.kind === 2) return "glaze";
     if (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) return "deck";

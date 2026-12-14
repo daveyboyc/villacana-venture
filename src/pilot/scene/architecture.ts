@@ -8,7 +8,7 @@ import { MeshBuilder } from "../util/mesh";
 import { mulberry32, hashString, type Rng } from "../util/rng";
 import { pointInPoly, signedArea, toWorld, type Frame, type P2 } from "../util/geom";
 import {
-  DECK, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
+  BAY_DEPTH, BAY_WIDTH, ELENA_SIDES, THRESHOLD, DECK, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
   inRect, laneProject, laneRings, rectRing, type Lane,
 } from "./site";
 import type { Mats } from "./materials";
@@ -90,6 +90,10 @@ function clipBuffers(): Polygon[] {
   const polys: Polygon[] = [];
   for (const l of LANES) for (const r of laneRings(l, l.front)) polys.push([close(r)]);
   polys.push([close(rectRing(WALK, -2.6, WALK_LEN + 0.01, -WALK_HW - 0.3, WALK_HW + 0.3))]);
+  for (const { side, bays } of ELENA_SIDES) for (const mid of bays) {
+    polys.push([close(rectRing(WALK, mid - BAY_WIDTH / 2 - 0.04, mid + BAY_WIDTH / 2 + 0.04,
+      side * (WALK_HW + 0.25), side * (WALK_HW + BAY_DEPTH + 0.12)))]);
+  }
   polys.push([close(rectRing(WALK, WALK_COURT.a0, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw))]);
   polys.push([close(rectRing(WALK, WALK_GARDEN.a0 - 0.01, WALK_GARDEN.a1 + 0.3, -WALK_GARDEN.hw - 0.32, WALK_GARDEN.hw + 0.32))]);
   polys.push([close(rectRing(MIGUEL, -1.0, MIGUEL_LEN + 0.01, -MIGUEL_HW - 0.3, MIGUEL_HW + 0.3))]);
@@ -818,31 +822,97 @@ export function buildArchitecture(M: Mats): Architecture {
   fbox(B.painted, W, gd.a1, gd.a1 + 0.2, -gd.hw, gd.hw, WALK_FLOOR, gwH);
   climbers.push({ p: toWorld(W, ct.a0 + 0.2, ct.hw), q: toWorld(W, ct.a1 - 0.2, ct.hw), n: [-W.cx, -W.cz], top: 3.4 });
   climbers.push({ p: toWorld(W, ct.a1 - 0.2, -ct.hw), q: toWorld(W, ct.a0 + 0.2, -ct.hw), n: [W.cx, W.cz], top: 3.4 });
-  // IMG_2691: paired raised panels on each leaf, in a deep limewashed
-  // reveal. All door and window positions along the passage are estimates.
-  for (const { side, along, width, height } of walkway.doors) {
+  // The two paired panels in IMG_2691 sit between separate apartment
+  // entrances. IMG_2537 shows the shallow arch and the facing thresholds.
+  const knobs: THREE.BufferGeometry[] = [];
+  const knob = (a: number, c: number, y: number, r: number) => {
+    const [x, z] = toWorld(W, a, c);
+    knobs.push(new THREE.SphereGeometry(r, 14, 10).translate(x, WALK_FLOOR + y, z));
+  };
+  for (const { side, along, width, height, bays } of ELENA_SIDES) {
+    // Positive depth points into the passage, negative into the wall.
     const box: Box6 = (mb, a0, a1, d0, d1, y0, y1) =>
       fbox(mb, W, a0, a1, side * WALK_HW - Math.max(side * d0, side * d1), side * WALK_HW - Math.min(side * d0, side * d1), WALK_FLOOR + y0, WALK_FLOOR + y1);
     const left = along - width / 2, right = along + width / 2;
-    const win = 6.55;
-    for (const [lo, hi] of [[0, left - 0.1], [right + 0.1, win - 0.44], [win + 0.44, wl]]) {
-      box(B.painted, lo, hi, -0.3, 0, -WALK_FLOOR, 2.65);
-      box(B.painted, Math.max(lo, 1.16), hi, 0, 0.026, 0, 0.1);
+    const win = 6.55, half = BAY_WIDTH / 2;
+    const start = bays[0] - half, endBay = bays[1] + half;
+    for (const [lo, hi] of [[0, start], [bays[0] + half, left - 0.1], [right + 0.1, bays[1] - half],
+        [endBay, win - 0.44], [win + 0.44, wl]]) {
+      box(B.painted, lo, hi, -BAY_DEPTH - 0.06, 0, -WALK_FLOOR, 2.65);
     }
+    // One white edge along the raised terracotta thresholds.
+    box(B.painted, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
     box(B.painted, left - 0.1, right + 0.1, -0.3, 0, height + 0.08, 2.65);
-    box(B.terra, left - 0.1, right + 0.1, -0.26, 0.01, -0.04, 0.008);
+    B.painted.horizontal(rectRing(W, left - 0.1, right + 0.1, side * WALK_HW, side * (WALK_HW + 0.27)), WALK_FLOOR + height + 0.08, false);
+    box(B.terra, left - 0.1, right + 0.1, -0.26, -0.025, 0, THRESHOLD);
+    for (const mid of bays) {
+      const lo = mid - half, hi = mid + half;
+      const depth = BAY_DEPTH, y = THRESHOLD;
+      box(B.terra, lo, hi, -depth - 0.04, -0.025, 0, y);
+      // Segmental plaster vault. Extrude along the cross-passage axis.
+      const shape = new THREE.Shape();
+      shape.moveTo(-half, 2.10);
+      shape.quadraticCurveTo(0, 2.32, half, 2.10);
+      shape.lineTo(half, 2.65);
+      shape.lineTo(-half, 2.65);
+      shape.closePath();
+      const vault = new THREE.ExtrudeGeometry(shape, { depth: depth + 0.05, bevelEnabled: false, curveSegments: 18 });
+      const [vx, vz] = toWorld(W, mid, side * WALK_HW + Math.min(side, 0) * (depth + 0.05));
+      vault.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(W.ax,0,W.az),
+        new THREE.Vector3(0,1,0), new THREE.Vector3(W.cx,0,W.cz)).setPosition(vx,WALK_FLOOR,vz));
+      const mesh = new THREE.Mesh(vault, M.painted);
+      mesh.castShadow = mesh.receiveShadow = true;
+      group.add(mesh);
+
+      // Dark stile-and-rail door, green iron grille and brass knob.
+      const face: Box6 = (mb, a0, a1, d0, d1, y0, y1) =>
+        box(mb, mid + a0, mid + a1, d0 - depth, d1 - depth, y + y0, y + y1);
+      face(B.timberDark, -half, half, -0.07, -0.015, 0, 2.14);
+      face(B.timberDark, -0.415, 0.415, -0.016, 0.008, 0.015, 1.99);
+      for (const sign of [-1, 1]) {
+        face(B.timberDark, sign * 0.438 - 0.023, sign * 0.438 + 0.023, -0.016, 0.036, 0, 2.045);
+        face(B.timber, sign * 0.373 - 0.036, sign * 0.373 + 0.036, 0.007, 0.026, 0.02, 1.98);
+      }
+      for (const y0 of [0.02, 0.82, 1.90]) face(B.timber, -0.34, 0.34, 0.007, 0.026, y0, y0 + 0.08);
+      for (let k = 0; k < 6; k++) {
+        const u = -0.33 + k * 0.11;
+        face(B.timberDark, u, u + 0.106, 0.008, 0.017, 0.1, 1.9);
+      }
+      face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
+      for (const off of [-0.11, 0, 0.11]) {
+        face(B.ironG, off - 0.01, off + 0.01, 0.021, 0.047, 1.18, 1.54);
+        face(B.ironG, -0.18, 0.18, 0.04, 0.059, 1.35 + off, 1.37 + off);
+      }
+      knob(mid - 0.32, side * (WALK_HW + depth - 0.05), y + 0.86, 0.034);
+      // Terracotta landing, tiled surround and coir inset (IMG_2523).
+      box(B.painted, mid - 0.37, mid + 0.37, -0.82, -0.14, y, y + 0.004);
+      for (let k = 0; k < 9; k++) {
+        const u = mid - 0.32 + 0.08 * k;
+        box(B.ceramic, u - 0.026, u + 0.026, -0.207, -0.155, y + 0.004, y + 0.006);
+      }
+      for (const sign of [-1, 1]) for (let k = 0; k < 7; k++) {
+        const u = mid + sign * 0.327, d = -0.28 - k * 0.08;
+        box(B.ceramic, u - 0.026, u + 0.026, d, d + 0.05, y + 0.004, y + 0.006);
+      }
+      box(B.coir, mid - 0.29, mid + 0.29, -0.81, -0.22, y + 0.004, y + 0.019);
+      box(B.painted, lo, lo + 0.022, -0.46, -0.38, 1.16, 1.25);
+    }
     box(B.timberDark, left - 0.1, right + 0.1, -0.25, -0.19, 0, height + 0.08);
     for (const u of [left, along]) {
       const end = u + width / 2;
       box(B.timberDark, u + 0.004, end - 0.004, -0.19, -0.16, 0.02, height);
       for (const [bottom, upper] of [[0.12, 0.79], [0.9, height - 0.1]]) {
-        for (const [inset, depth] of [[0, 0.145], [0.015, 0.135], [0.036, 0.15]]) {
-          box(B.timberDark, u + 0.06 + inset, end - 0.06 - inset, -0.163, -depth, bottom + inset, upper - inset);
+        // Open moulding rings leave the recessed panel visible inside.
+        for (const [inset, depth] of [[0, 0.134], [0.017, 0.126]]) {
+          const x0 = u + 0.06 + inset, x1 = end - 0.06 - inset;
+          const y0 = bottom + inset, y1 = upper - inset;
+          for (const x of [x0, x1 - 0.017]) box(B.timberDark, x, x + 0.017, -0.16, -depth, y0, y1);
+          for (const y of [y0, y1 - 0.017]) box(B.timberDark, x0 + 0.017, x1 - 0.017, -0.16, -depth, y, y + 0.017);
         }
         box(B.timber, u + 0.1, end - 0.1, -0.151, -0.144, bottom + 0.04, upper - 0.04);
       }
     }
-    box(B.ironB, left + 0.015, left + 0.052, -0.16, -0.09, 0.82, 0.87);
+    for (const offset of [-0.055, 0.055]) knob(along + offset, side * (WALK_HW + 0.132), 0.85, 0.03);
     box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 0, 0.97);
     box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 2.08, 2.65);
     box(B.terra, win - 0.46, win + 0.46, -0.25, 0.065, 0.96, 1);
@@ -850,10 +920,15 @@ export function buildArchitecture(M: Mats): Architecture {
     shutter(B, box, win - 0.44, win, 1, 2.08, -0.16);
     shutter(B, box, win, win + 0.44, 1, 2.08, -0.16);
     // Blank resident plaque
-    box(B.ceramic, left - 0.42, left - 0.18, 0, 0.016, 1.53, 1.66);
+    box(B.ceramic, left - 0.245, left - 0.115, 0, 0.016, 1.53, 1.66);
+    box(B.painted, 5.58, 5.90, 0, 0.012, 0.17, 0.38);
+    for (let k = 0; k < 5; k++) box(B.painted, 5.62, 5.86, 0.012, 0.025, 0.21 + k * 0.03, 0.223 + k * 0.03);
   }
+  const hardware = new THREE.Mesh(mergeGeoms(knobs), M.brass);
+  hardware.name = "elena-brass-knobs";
+  group.add(hardware);
   const sign = walkway.signs[0];
-  const [sx, sz] = toWorld(W, sign.along, WALK_HW);
+  const [sx, sz] = toWorld(W, Math.min(sign.along, rampLength - sign.width / 2 - 0.05), WALK_HW);
   signs.push({ x: sx, z: sz, y: WALK_FLOOR + sign.up, nx: -W.cx, nz: -W.cz, text: sign.text.join(" "), w: sign.width });
   const h = walkway.hatch;
   fbox(B.painted, W, h.along - h.width / 2, h.along + h.width / 2, WALK_HW - 0.025, WALK_HW, h.up - h.height / 2, h.up + h.height / 2);

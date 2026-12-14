@@ -17,9 +17,23 @@ const { chromium } = require("playwright");
     await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, { timeout: 180000 });
     const result = await page.evaluate(async () => {
       const { world, player } = window.__pilot;
-      const { WALK, WALK_COURT } = await import("/src/pilot/scene/site.ts");
+      const { WALK, WALK_COURT, WALK_HW, ELENA_SIDES } = await import("/src/pilot/scene/site.ts");
       const { toWorld, toLocal } = await import("/src/pilot/util/geom.ts");
       const at = (a, c) => toWorld(WALK, a, c);
+      // Raycast the rendered bays, catching a flat registry wall covering
+      // a doorway even when collision and ground height are correct.
+      const { Raycaster, Vector3 } = await import("/node_modules/three/build/three.module.js");
+      const entrances = [];
+      for (const { side, bays } of ELENA_SIDES) for (const mid of bays) {
+        const [x,z] = at(mid,0);
+        const ray = new Raycaster(new Vector3(x,1.52,z), new Vector3(side * WALK.cx,0,side * WALK.cz));
+        const hit = ray.intersectObject(world.arch.group,true)[0];
+        const inside = at(mid,side * (WALK_HW + 0.42));
+        entrances.push({
+          depth: hit?.distance - WALK_HW, clear: world.walkable(...inside),
+          height: world.groundY(...inside), closed: !world.walkable(...at(mid, side * (WALK_HW + 1))),
+        });
+      }
       const blocked = [];
       for (const c of [-0.6, 0.6, 0]) {
         for (let i = -11; i <= (c === 0 ? 125 : 70); i++) {
@@ -36,7 +50,7 @@ const { chromium } = require("playwright");
       }
       const gate = WALK_COURT.a1;
       return {
-        blocked, stops, gate, closed: !world.walkable(...at(gate, 0)),
+        entrances, blocked, stops, gate, closed: !world.walkable(...at(gate, 0)),
         ramp: [0.5, 1, 1.25, 1.65].map(a => world.groundY(...at(a, 0.65))),
         steps: [0.25, 0.75, 1.25].map(a => world.groundY(...at(a, -0.65))),
         mat: world.surfaceAt(...at(2.85, 0)),
@@ -45,6 +59,10 @@ const { chromium } = require("playwright");
     assert.deepEqual(errors, []);
     assert.deepEqual(result.blocked, []);
     assert.equal(result.mat, "pebble");
+    assert.equal(result.entrances.length, 4);
+    for (const bay of result.entrances) {
+      assert.ok(bay.depth > 0.8 && bay.depth < 1.05 && bay.clear && bay.closed && Math.abs(bay.height - 0.487) < 0.001, JSON.stringify(bay));
+    }
     assert.ok(result.closed && result.stops[0] > result.gate - 0.5 && result.stops[0] < result.gate);
     assert.ok(result.stops[1] < -1);
     result.ramp.forEach((y, i) => assert.ok(Math.abs(y - 0.4 * [0.5, 1, 1.25, 1.65][i] / 1.65) < 0.001));

@@ -49,6 +49,7 @@ export const HEROES: HeroCam[] = [
   { id: "H6", label: "Elena north", photo: "IMG_2974", x: -152.5, z: 40.9, yaw: 330, pitch: 0, fov: 62, note: "Calle Elena from the walkway mouth toward the north pool" },
   { id: "H7", label: "Grille", photo: "IMG_2461", x: -149.75, z: 43.65, yaw: 238, pitch: -2, fov: 62, note: "Green twisted-iron grille and shutters at hand distance" },
   { id: "H8", label: "North pool", photo: "IMG_2204", x: -183.1, z: 24.6, yaw: 78, pitch: -7, fov: 62, sunEl: 15, sunAz: 215, warm: 1, ev: -0.3, note: "North pool from the west deck: clover pool, glass fence, sunlit houses beyond" },
+  { id: "H9", label: "Elena doorways", photo: "IMG_2537", x: -158.10, z: 42.68, yaw: 330.29, pitch: -13, fov: 62, shafts: 0.32, ev: 0.45, note: "Across the hallway from one recessed entrance to its opposite" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {

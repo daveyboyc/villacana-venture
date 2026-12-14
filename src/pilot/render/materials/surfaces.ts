@@ -369,6 +369,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if (wp.y < 0.05) { for (int i = 0; i < 5; i++) { if (length(p - uPool[i].xy) < uPool[i].z - 0.04) discard; } }
   float kind = 0.0; vec2 lp = vec2(0.0); float edgeD = 9.0; float hw = 1.0;
   bool elena = false;
+  // One physical paving grid for all the exterior clay paths, including
+  // the apron and the junction. Rectangle boundaries only select coverage.
+  vec2 laneAxis = normalize(uLaneA[1].zw - uLaneA[1].xy);
+  vec2 delta = p - uLaneA[1].xy;
+  vec2 grid = vec2(dot(delta,laneAxis), dot(delta,vec2(-laneAxis.y,laneAxis.x)));
+  float clayEdge = 10.0;
+  float apronEdge = 10.0;
   float best = 9.0;
   for (int i = 0; i < 8; i++) {
     if (uLaneB[i].x <= 0.0) continue;
@@ -378,6 +385,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     vec2 cp = a + d * t;
     float dist = length(p - cp);
     float m = dist - uLaneB[i].x;
+    if (uLaneB[i].w == 1.0) clayEdge = min(clayEdge,m);
     if (m < best) { best = m; hw = uLaneB[i].x; float side = sign(d.x * (p.y - a.y) - d.y * (p.x - a.x)); lp = vec2(dot(p - a, d) + uLaneB[i].z, side * dist); kind = uLaneB[i].w; edgeD = -m; }
   }
   if (best > 0.0) kind = 0.0;
@@ -386,6 +394,12 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     vec2 q = p - uRectA[i].xy;
     float a = dot(q, uRectA[i].zw);
     float c = dot(q, vec2(-uRectA[i].w, uRectA[i].z));
+    if (uRectC[i].x == 1.0) {
+      vec2 d = max(uRectB[i].xz - vec2(a,c),vec2(a,c) - uRectB[i].yw);
+      float boundary = max(d.x,d.y);
+      clayEdge = min(clayEdge, boundary);
+      if (i == 0 || i == 4) apronEdge = min(apronEdge,boundary);
+    }
     if (a >= uRectB[i].x && a <= uRectB[i].y && c >= uRectB[i].z && c <= uRectB[i].w && wp.y > uRectC[i].y - 0.05) {
       elena = uRectC[i].y > 0.3 && uRectC[i].x == 2.0;
       kind = uRectC[i].x; lp = vec2(a, c); edgeD = min(min(a - uRectB[i].x, uRectB[i].y - a), min(c - uRectB[i].z, uRectB[i].w - c)); hw = 2.0;
@@ -399,10 +413,17 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float rough = 0.9, h = 0.0, glaze = 0.0;
   vec3 c;
   if (kind > 0.5 && kind < 1.5) {
-    c = terracottaTile(lp, 0.33, 0.0, rough, h);
-    float wl = 1.0 - smoothstep(0.1, hw * 0.8, abs(lp.y));
-    c *= mix(0.86, 1.06, wl);
-    rough -= 0.12 * wl;
+    // IMG_2201: three full columns and a narrow aggregate margin.
+    // The margin ends where the paving widens, with a flush mortar joint.
+    edgeD = max(0.0,-clayEdge);
+    float pitch = 0.42;
+    c = terracottaTile(grid + vec2(0.0,1.5 * pitch), pitch, 0.0, rough, h);
+    float edge = 1.0 - smoothstep(0.115 - g_fw, 0.12 + g_fw, edgeD);
+    float border = edge * smoothstep(-0.01,0.025,apronEdge);
+    float grit = mix(0.5, vnoise2(p * 165.0),resolved(0.013));
+    c = mix(c, vec3(0.295,0.282,0.255) * (0.7 + 0.6 * grit),border);
+    h = mix(h, (grit - 0.5) * 0.003,border);
+    rough = mix(rough - 0.08,0.94,border);
     float damp = (1.0 - smoothstep(0.0, 0.16, edgeD)) * smoothstep(0.35, 0.65, fbm2(p * 1.5));
     c *= 1.0 - 0.3 * damp;
     rough -= 0.25 * damp;
@@ -566,6 +587,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 rel = wp.xz - uCoverA[0].xy;
   vec2 local = vec2(dot(rel,axis) + uCoverB[0].x, dot(rel,vec2(-axis.y,axis.x)));
   bool tread = abs(wn.y) > 0.7 && local.x >= 0.0 && local.x <= 1.01 && abs(local.y) <= uCoverB[0].y;
+  if (abs(wn.y) > 0.7 && local.x > 1.5 && local.x < 5.6 && abs(local.y) < 2.85) q = local;
   if (tread) q = local * vec2(0.96,1.0);
   g_fw = pfwidth(q);
   s.albedo = terracottaTile(q, 0.24, 3.0, r, h);
@@ -754,7 +776,7 @@ export function leaves(key = "leaves", rough = 0.55): THREE.MeshStandardMaterial
         #endif
         float ph = dot(ip, vec3(0.7, 0.3, 0.5));
         float gust = 0.6 + 0.4 * sin(uTime * 0.45 + ip.x * 0.05);
-        transformed += vec3(sin(uTime * 1.9 + ph * 3.0), sin(uTime * 2.7 + ph * 5.0) * 0.6, cos(uTime * 1.6 + ph * 2.0)) * 0.03 * uWind * gust * (0.3 + abs(position.y) * 2.0);
+        transformed += vec3(sin(uTime * 1.9 + ph * 3.0), sin(uTime * 2.7 + ph * 5.0) * 0.6, cos(uTime * 1.6 + ph * 2.0)) * 0.03 * uWind * gust * abs(position.y) * 2.0;
       }`,
     surface: /* glsl */ `
 uniform float uLeafRough;
@@ -850,7 +872,38 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   });
 }
 
-/** Brushed stainless steel: pool ladders, fence posts. */
+export function brass(): THREE.MeshStandardMaterial {
+  return pilotMaterial({
+    key: "brass",
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  s.albedo = vec3(0.62,0.37,0.11);
+  s.metal = 0.63;
+  s.rough = 0.32 + 0.1 * vnoise(wp * 70.0);
+  return s;
+}`,
+  });
+}
+
+export function foliageInterior(): THREE.MeshStandardMaterial {
+  return pilotMaterial({
+    key: "foliagecore",
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  float clump = fbm3(wp * 6.0);
+  float blade = vnoise(wp * vec3(38.0,65.0,38.0));
+  float detail = smoothstep(0.32,0.76,0.65 * blade + 0.35 * clump);
+  s.albedo = mix(vec3(0.009,0.024,0.005),vec3(0.074,0.18,0.029),detail);
+  s.height = 0.009 * detail + 0.02 * clump;
+  s.rough = 0.88;
+  return s;
+}`,
+  });
+}
+
+/** Brushed stainless steel for pool ladders and fence posts. */
 export function steel(): THREE.MeshStandardMaterial {
   return pilotMaterial({
     key: "steel",

@@ -47,6 +47,23 @@ export const WALK_LEN = walkway.frame.length;
 export const WALK_HW = walkway.frame.halfWidth;
 export const WALK_FLOOR = walkway.level.rise;
 export const WALK_CEIL = WALK_FLOOR + 2.65;
+// IMG_2537 looks across between two entrances. The eastern returns are
+// visible in IMG_2518 and 2690. Fit the first bay beyond the red ramp.
+// Keep the registry walls fixed. The recess depths are estimates.
+export const THRESHOLD = 0.087;
+export const BAY_DEPTH = 0.94;
+export const BAY_WIDTH = 0.94;
+export const ELENA_SIDES = walkway.doors.map(door => {
+  const along = Math.max(door.along, walkway.level.rampLength + BAY_WIDTH + 0.26 + door.width / 2);
+  const offset = door.width / 2 + 0.26 + BAY_WIDTH / 2;
+  return { ...door, along, bays: [along - offset, along + offset] };
+});
+
+export function inEntrance(a: number, c: number, clearance = 0): boolean {
+  return Math.abs(c) <= WALK_HW + BAY_DEPTH - clearance &&
+    ELENA_SIDES.some(s => s.side * c > 0 && s.bays.some(mid => Math.abs(mid - a) < BAY_WIDTH / 2 - clearance));
+}
+
 const ends = gate.points.map(([x, z]) => toLocal(WALK, x, z));
 export const WALK_COURT = {
   a0: WALK_LEN, a1: (ends[0][0] + ends[1][0]) / 2,
@@ -132,7 +149,9 @@ export function walkwayFloorAt(a: number, c: number): number {
 /** Ground height under a point (all lanes at datum 0 apart from the raised walkway). */
 export function groundY(x: number, z: number): number {
   const [a, c] = toLocal(WALK, x, z);
-  if (a >= 0 && a <= WALK_COURT.a1 + 0.2 && Math.abs(c) <= WALK_COURT.hw + 0.3) return walkwayFloorAt(a, c);
+  if (a >= 0 && a <= WALK_LEN && Math.abs(c) <= WALK_HW) return walkwayFloorAt(a, c);
+  if (inEntrance(a, c)) return WALK_FLOOR + THRESHOLD;
+  if (a > WALK_LEN && a <= WALK_COURT.a1 && Math.abs(c) <= WALK_COURT.hw) return WALK_FLOOR;
   if (a > WALK_COURT.a1 && a <= WALK_GARDEN.a1 + 0.3 && Math.abs(c) <= WALK_GARDEN.hw + 0.3) return WALK_FLOOR;
   return 0;
 }

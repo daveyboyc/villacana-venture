@@ -278,13 +278,29 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     list.push(g);
   };
 
+  // A closed, mottled interior supports every leaf layer. Never jitter
+  // duplicate icosahedron vertices independently: that splits the faces.
+  const foliageMass = (x: number, y: number, z: number, r: number, squash: number) => {
+    const g = new THREE.IcosahedronGeometry(r, r > 0.3 ? 2 : 1);
+    const pos = g.getAttribute("position");
+    for (let i = 0; i < pos.count; i++) {
+      const v = new THREE.Vector3().fromBufferAttribute(pos, i);
+      const f = 1 + 0.055 * Math.sin(18 * v.x + 13 * v.y + 22 * v.z + x);
+      pos.setXYZ(i, v.x * f, v.y * f * squash, v.z * f);
+    }
+    // Retain smooth radial normals across the shared corners.
+    g.translate(x, y, z);
+    cores.push(g);
+  };
+
   /** A leafy ball (shrub or canopy lobe): leaves on a jittered sphere shell pointing outward. */
   const leafBall = (cx: number, cy: number, cz: number, rad: number, n: number, kind: number, sc = leafS, size = 0.09, flowers?: { col: () => THREE.Color; frac: number; sc: Scatter; size: number }, R: Rng = rng) => {
+    foliageMass(cx, cy, cz, rad * 0.94, 0.85);
     const count = Math.round(n * D);
     for (let i = 0; i < count; i++) {
       const u = R() * 2 - 1;
       const th = R() * Math.PI * 2;
-      const rr = rad * (0.75 + 0.25 * Math.cbrt(R()));
+      const rr = rad * (0.79 + 0.14 * Math.cbrt(R()));
       const sx = Math.sqrt(1 - u * u) * Math.cos(th);
       const sz = Math.sqrt(1 - u * u) * Math.sin(th);
       const x = cx + sx * rr;
@@ -295,21 +311,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         place(flowers.sc, x, y, z, R() * 6, R() * 6, R() * 6, flowers.size * range(R, 0.7, 1.3), flowers.col());
       } else {
         const yaw = Math.atan2(sx, sz);
-        place(sc, x, y, z, -Math.acos(Math.max(-1, Math.min(1, u))) + range(R, -0.5, 0.5), yaw + range(R, -0.6, 0.6), range(R, -0.6, 0.6), size * range(R, 0.75, 1.25), green(R, kind));
+        place(sc, x, y, z, Math.acos(Math.max(-1, Math.min(1, u))) + range(R, -0.5, 0.5), yaw + range(R, -0.6, 0.6), range(R, -0.6, 0.6), size * range(R, 0.75, 1.25), green(R, kind));
       }
     }
   };
 
   for (const b of balls) {
-    // potted shrubs: a solid dark-green core (so the bush never reads as a see-through ghost in the sunbeam) under a dense
-    // shell of rich Mediterranean leaves in two layers; the outer leaves catch the low sun as a warm rim
-    const core = new THREE.IcosahedronGeometry(b.r * 0.8, 2);
-    const pa = core.attributes.position as THREE.BufferAttribute;
-    for (let k = 0; k < pa.count; k++) { const f = 0.88 + 0.22 * vr(); pa.setXYZ(k, pa.getX(k) * f, pa.getY(k) * f * 0.92, pa.getZ(k) * f); }
-    core.computeVertexNormals();
-    core.translate(b.x, b.y, b.z);
-    cores.push(core);
-    leafBall(b.x, b.y, b.z, b.r * 0.86, Math.round(b.n * 0.8), 1, leafS, 0.08, undefined, vr);
     leafBall(b.x, b.y, b.z, b.r, Math.round(b.n * 1.6), 1, leafS, 0.092, b.flower === "red" ? { col: () => new THREE.Color(0.72, range(rng, 0.01, 0.05), 0.03), frac: 0.14, sc: flowerS, size: 0.032 } : undefined);
   }
 
@@ -361,12 +368,6 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         if (pick < 0.5) {
           // rounded shrub with a dark core so it has real mass and self-shadow
           const r = Math.min(0.62, w * 0.5) * range(vr, 0.85, 1.15);
-          const core = new THREE.IcosahedronGeometry(r * 0.78, 1);
-          const pa = core.attributes.position as THREE.BufferAttribute;
-          for (let k = 0; k < pa.count; k++) { const f = 0.85 + 0.3 * vr(); pa.setXYZ(k, pa.getX(k) * f, pa.getY(k) * f * 0.85, pa.getZ(k) * f); }
-          core.computeVertexNormals();
-          core.translate(b.x, base + 0.12 + r * 0.7, b.z);
-          cores.push(core);
           leafBall(b.x, base + 0.14 + r * 0.75, b.z, r, 560, 0, leafS, 0.095, vr() < 0.35 ? { col: () => new THREE.Color(0.9, 0.86, 0.8), frac: 0.06, sc: flowerS, size: 0.02 } : undefined, vr);
         } else if (pick < 0.72) {
           // rosemary / lavender: upright grey-green needles with violet spikes
@@ -412,14 +413,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const n = 340;
       for (let k = 0; k < n * D; k++) {
         const face = rng();
-        let x = b.x + range(rng, -0.33, 0.33) * -b.nz + range(rng, -0.45, 0.45) * Math.min(w, 0.95) * b.nx;
-        let z = b.z + range(rng, -0.33, 0.33) * b.nx + range(rng, -0.45, 0.45) * Math.min(w, 0.95) * b.nz;
-        let y = range(rng, 0.05, h);
-        if (face < 0.35) y = h + range(rng, -0.02, 0.04);
-        else {
-          x -= b.nx * Math.min(w, 0.95) * 0.45 * (face < 0.7 ? 1 : 0);
-          z -= b.nz * Math.min(w, 0.95) * 0.45 * (face < 0.7 ? 1 : 0);
-        }
+        // One tangential and one normal coordinate. Independent x/z
+        // offsets used to leave whole sprays floating out over the kerb.
+        const along = range(rng, -0.30, 0.30);
+        const halfDepth = Math.min(w, 0.95) * 0.45;
+        const across = face < 0.35 ? range(rng, -halfDepth, halfDepth)
+          : (face < 0.7 ? -1 : 1) * (halfDepth - 0.002);
+        const x = b.x - b.nz * along + b.nx * across;
+        const z = b.z + b.nx * along + b.nz * across;
+        const y = face < 0.35 ? h - 0.002 : range(rng, 0.05, h);
         place(hedgeS, x, y, z, range(rng, -1.5, 1.5), rng() * 6.3, range(rng, -1, 1), 0.065 * range(rng, 0.8, 1.2), green(rng, 1));
       }
     } else if (zr < 0.62) {
@@ -558,18 +560,43 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // 3. Trees and palms at the registry prop positions (public/map/skeleton.json props) and backdrop skyline.
   const tree = (x: number, z: number, h: number, crown: number, pollard: boolean) => {
     if (isWalkable(x, z, 0.3)) return;
-    trunk(x, 0, z, x + range(rng, -0.2, 0.2), h * 0.55, z + range(rng, -0.2, 0.2), 0.16, 0.1);
-    const lobes = pollard ? 5 : 4;
-    for (let k = 0; k < lobes; k++) {
-      const a = (k / lobes) * Math.PI * 2 + rng();
-      const r = crown * 0.5;
-      const lx = x + Math.cos(a) * r;
-      const lz = z + Math.sin(a) * r;
-      const ly = h * 0.72 + range(rng, -0.3, 0.4);
-      trunk(x, h * 0.5, z, lx, ly, lz, 0.08, 0.04);
-      leafBall(lx, ly + 0.2, lz, crown * 0.45, 260, 0, leafS, 0.11);
+    // A pollarded fork with wood all the way to each leafy spray.
+    // Keep branch positions stable when the quality setting changes.
+    const wood = mulberry32(Math.round(x * 1009 + z * 1709));
+    const leaves = mulberry32(Math.round(z * 1777 + x * 379));
+    const fork = new THREE.Vector3(x + range(wood, -0.14, 0.14), h * 0.49, z + range(wood, -0.14, 0.14));
+    trunk(x, 0, z, fork.x, fork.y, fork.z, 0.16, 0.11);
+    const limbs = pollard ? 6 : 5;
+    for (let k = 0; k <= limbs; k++) {
+      const angle = k * 2 * Math.PI / limbs + range(wood, -0.25, 0.25);
+      const r = k === limbs ? 0 : crown * range(wood, 0.36, 0.52);
+      const end = new THREE.Vector3(x + Math.cos(angle) * r,
+        h * (k === limbs ? 0.87 : range(wood, 0.65, 0.78)), z + Math.sin(angle) * r);
+      trunk(fork.x, fork.y, fork.z, end.x, end.y, end.z, 0.084, 0.043);
+      for (let j = 0; j < 6; j++) {
+        const yaw = angle + j * 2.4;
+        const span = crown * range(wood, 0.11, 0.27);
+        const tip = end.clone().add(new THREE.Vector3(span * Math.cos(yaw),
+          crown * range(wood, -0.025, 0.21), span * Math.sin(yaw)));
+        trunk(end.x, end.y, end.z, tip.x, tip.y, tip.z, 0.034, 0.012);
+        const radius = crown * range(wood, 0.14, 0.21);
+        // Overlapping inner clusters keep depth even at low leaf density.
+        foliageMass(tip.x, tip.y, tip.z, radius * 0.82, 0.84);
+        for (let m = 0; m < 18; m++) {
+          const a = m * 2.4 + yaw, u = (m + 0.5) / 9 - 1;
+          const w = Math.sqrt(1 - u * u);
+          const twig = new THREE.Vector3(Math.cos(a) * w, u * 0.84, Math.sin(a) * w).multiplyScalar(radius);
+          const base = tip.clone().addScaledVector(twig, 0.53);
+          const last = tip.clone().add(twig);
+          trunk(base.x, base.y, base.z, last.x, last.y, last.z, 0.011, 0.004);
+          for (let n = 0; n < Math.ceil(6 + 6 * D); n++) {
+            const b = last.clone().lerp(base, leaves() * 0.42);
+            place(leafS, b.x, b.y, b.z, range(leaves, 0.55, 2.25), Math.PI / 2 - a + range(leaves, -1.35, 1.35),
+              range(leaves, -0.75, 0.75), range(leaves, 0.10, 0.18), green(leaves, j % 3 === 0 ? 2 : 0));
+          }
+        }
+      }
     }
-    leafBall(x, h * 0.85, z, crown * 0.5, 240, 0, leafS, 0.11);
     obstacles.push({ x, z, r: 0.3 });
     emitters.push({ x, z, kind: "cicada" });
   };
