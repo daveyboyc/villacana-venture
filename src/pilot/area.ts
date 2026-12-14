@@ -67,6 +67,8 @@ export const HEROES: HeroCam[] = [
   { id: "W1", label: "Cervantes west", photo: "IMG_2468", x: -169.795210, z: 67.423385, yaw: 239.2, pitch: -11, fov: 62, ev: 0.25, time: "midday", note: "Estimated view along Cervantes" },
   { id: "W1E", label: "Cervantes east", photo: "IMG_2274", x: -180.182720, z: 73.824325, yaw: 59, pitch: -8, fov: 62, ev: 0.25, time: "midday", note: "Estimated view along Cervantes" },
   ...evaViews,
+  { id: "MP1", label: "West planter steps", photo: "IMG_2331", x: -138, z: 88.48, yaw: 249, pitch: -17, fov: 62, time: "midday", note: "Side flight and upper bank, estimated from the fork" },
+  { id: "MP1R", label: "West planter return", photo: "IMG_2331", x: -142.64, z: 90.2, yaw: 70, pitch: -19, fov: 62, time: "midday", note: "Reverse check looking down towards the middle pool" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {
