@@ -1,13 +1,17 @@
 import { pilotMaterial } from "../../render/materials/common";
 
 // The bottom of each quad uses the same metric UVs, even on the graded landing.
-export const paving=()=>pilotMaterial({key:"eva-pressed-clay",surface:`
+export const paving = () =>
+  pilotMaterial({
+    key: "eva-pressed-clay",
+    surface: `
 PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   PS s=newPS();
   vec2 p=uv-vec2(34.56219,0.);
   float fw=max(.0004,pfwidth(p));
   bool porch=uv.x>29.65&&uv.x<32.01&&uv.y< -1.81;
   float pitch=porch?.225:.43;
+  if(!porch) p.y=mix(p.y,(p.y+.02)*(.43/.42),smoothstep(32.,34.56,uv.x));
   Tile t=tileLattice(p,vec2(pitch),0.);
   float id=hash21(t.id);
   float fine=vnoise2(p*184.);
@@ -19,6 +23,10 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   float lip=smoothstep(.011,.026,edge);
   vec3 col=mix(vec3(.42,.164,.095),vec3(.61,.295,.182),id);
   col*=.79+.37*mottle+.09*fine;
+  if(uv.x<5.){
+    float crack=abs(p.y-.34*sin(uv.x*2.6)-.056*vnoise2(p*15.)-.11);
+    col*=1.-.68*(1.-smoothstep(.001,.003+fw*.42,crack))*(1.-smoothstep(1.3,2.2,uv.x));
+  }
   float pits=smoothstep(.78,.91,fine)*(1.-smoothstep(.003,.012,fw));
   float wear=fbm2(p*2.6+4.);
   col=mix(col,vec3(.7,.47,.32),(.14+.28*chips)*(1.-lip));
@@ -39,10 +47,14 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   s.ao=1.-.38*smoothstep(.84,1.,abs(uv.y))*(1.-step(1.001,abs(uv.y)));
   s.rough=.91-.24*clay+.09*mottle;
   return s;
-}`});
+}`,
+  });
 
 // Fine irregular limewash. The foot tracks the W2 grade rather than sea level.
-export const lime=()=>pilotMaterial({key:"eva-lime",surface:`
+export const lime = () =>
+  pilotMaterial({
+    key: "eva-lime",
+    surface: `
 PS pilotSurface(vec3 wp,vec2 uv,vec3 n) {
   PS s=newPS();
   vec2 q=abs(n.y)>.8?wp.xz:vec2(dot(wp.xz,vec2(-n.z,n.x)),wp.y);
@@ -58,4 +70,22 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n) {
   s.height=.0021*wash+.0007*grain+.0008*drag;
   s.rough=.86+.08*wash;
   return s;
-}`});
+}`,
+  });
+
+export const mulch = () =>
+  pilotMaterial({
+    key: "eva-earth",
+    surface: `
+PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
+  PS s=newPS();
+  float dry=fbm2(wp.xz*3.7);
+  float grit=vnoise2(wp.xz*132.);
+  float grit2=vnoise2(wp.xz*53.);
+  s.albedo=mix(vec3(.056,.028,.016),vec3(.28,.183,.09),dry)*(.49+.82*grit+.2*grit2);
+  s.albedo+=.11*smoothstep(.75,.88,grit2);
+  s.rough=.965;
+  s.height=.004*grit+.008*grit2+.013*dry;
+  return s;
+}`,
+  });
