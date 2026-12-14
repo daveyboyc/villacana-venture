@@ -184,7 +184,7 @@ export function garden(group: Group, b: Batch) {
     shrub(s, -1.45, 0.68, 0.9 + 0.47 * rng(), 0.42, s < 13 ? 0.81 : 0.91);
   // Shade tree behind the private wall, IMG_3091.
   const crotch = at(13.43, 2.26, 2.57);
-  rod(wood, at(13.75, 2.33, 0.1), crotch, 0.133, 0.085, 9);
+  rod(wood, at(13.75, 2.33, 0), crotch, 0.133, 0.085, 9);
   const leaders = [at(13.04, 2.37, 3.15), at(13.79, 2.13, 2.96), at(13.39, 1.76, 3.34)];
   for (const p of leaders) rod(wood, crotch, p, 0.078, 0.051, 9);
   for (let j = 0; j < 13; j++) {

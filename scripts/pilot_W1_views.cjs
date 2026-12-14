@@ -4,6 +4,11 @@ const fs = require("node:fs");
 const [out, light = "midday", stage] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
 const views = {
+  eave: [20,-.42,123,59],
+  rim: [11.3,.44,296,-24],
+  returnSouth: [6, -0.46, 92, 3],
+  returnNorth: [6, 0.46, 26, 3],
+  lids: [29.85, -0.1, 219, -56],
   2275: [16.05, 0, 239, -13],
   3090: [11.76, -0.12, 60, -10],
   2471: [12.5, 0, 239, -19],
@@ -13,6 +18,28 @@ const views = {
   join: [18.6, -0.3, 231, -45, 1.08],
   drain: [11.25, 0.43, 250, -37, 1.02],
 };
+if (process.env.SWEEP) {
+  for (let i = 0; i < 8; i++) views["approach" + i] = [47.3 - i * 1.85, 0, 239, -58];
+  // Adult eye, both directions. Adjacent downward frusta overlap.
+  for (let i = 0; i <= 16; i++) {
+    const s = 32.4 - i * 1.85;
+    views["floor" + String(i).padStart(2, "0")] = [s, 0, 239, -58];
+  }
+  for (const offset of [-1, 1])
+    for (const direction of [-1, 1]) {
+      for (const s of [6, 10.7, 14, 18, 22, 25.5, 29]) {
+        const yaw = (direction === 1 ? 59 : 239) + direction * offset * 33;
+        views[(offset > 0 ? "south" : "north") + (direction > 0 ? "E" : "W") + s] = [s, -0.46 * offset, yaw, 3];
+      }
+    }
+  Object.assign(views, {
+    eave: [20, -0.42, 123, 59],
+    ledge: [15.1, -0.37, 184, 18],
+    rim: [11.3, 0.44, 296, -24],
+    portal: [27.4, -0.4, 149, -49],
+    reverse: [3, 0, 59, -28],
+  });
+}
 (async () => {
   const browser = await chromium.launch({
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || "/usr/bin/chromium",
@@ -27,7 +54,9 @@ const views = {
     env: { ...process.env, EGL_PLATFORM: "surfaceless", LIBGL_ALWAYS_SOFTWARE: "1", LP_NUM_THREADS: "3" },
   });
   try {
-    const page = await browser.newPage({ viewport: { width: 480, height: 640 } });
+    const page = await browser.newPage({
+      viewport: { width: process.env.SWEEP ? 360 : 480, height: process.env.SWEEP ? 360 : 640 },
+    });
     page.on("pageerror", (e) => console.error(e.message));
     page.on("console", (m) => {
       if (m.type() === "error") console.error(m.text().slice(0, 500));
@@ -42,7 +71,9 @@ const views = {
     });
     await page.goto(
       (process.env.PILOT_BASE || "http://localhost:4731") +
-        "/pilot.html?cam=H11&hud=0&q=performance&t=" +
+        "/pilot.html?cam=" +
+        (stage === "before" ? "H11" : "W1") +
+        "&hud=0&q=performance&t=" +
         light,
       { timeout: 120000 },
     );
@@ -57,6 +88,30 @@ const views = {
             b = Math.cos(yaw);
           const pos = (s, o = 0) => [-194.62 + a * s + b * o, 82.22 - b * s + a * o];
           const floor = scene.getObjectByName("W1-paving");
+          // Sweep both sides of the oblique junction, including the shared edge.
+          const upper = scene.getObjectByName("cervantes-upper-lane");
+          for (let i = 0; i < 21; i++)
+            for (let j = 0; j < 18; j++) {
+              const [x, z] = pos(26.81 + i * 0.079, -0.62 + j * 0.129);
+              const hits = new T.Raycaster(new T.Vector3(x, 1, z), new T.Vector3(0, -1, 0)).intersectObject(
+                upper,
+              );
+              if (hits.length !== 1) throw Error("Miguel gap/overlap " + [i, j, hits.length]);
+            }
+          // Cast upward from the lane to the exposed undersides.
+          for (const [s, o, y, key, height] of [
+            [18.0, 0.955, 2.1, "painted", 2.86],
+            [20, 0.94, 4, "stucco", 6.23],
+            [17.48, 0.943, 0.83, "painted", 0.94],
+          ]) {
+            const [x, z] = pos(s, o);
+            const underside = scene.getObjectByName("W1-" + key);
+            const hits = new T.Raycaster(new T.Vector3(x, y, z), new T.Vector3(0, 1, 0)).intersectObject(
+              underside,
+            );
+            if (!hits.length || Math.abs(hits[0].point.y - height) > 0.003)
+              throw Error("missing soffit " + [s, o, hits[0]?.point.y]);
+          }
           const walk = new player.constructor(world);
           let worst = 0;
           for (let repeat = 0; repeat < 3; repeat++) {
@@ -101,17 +156,20 @@ const views = {
     for (const [name, pose] of Object.entries(views)) {
       if (process.env.ONLY && !process.env.ONLY.split(",").includes(name)) continue;
       const start = Date.now();
-      const bytes = await page.evaluate(([s, o, yaw, pitch, eye]) => {
-        const p = window.__pilot,
-          k = Math.hypot(0.859, 0.512);
-        const x = -194.62 + (0.859 * s + 0.512 * o) / k,
-          z = 82.22 + (-0.512 * s + 0.859 * o) / k;
-        p.player.teleport(x, z, yaw, pitch, 0.6 + (eye ?? 1.62));
-        p.player.apply(p.camera, 0, 1);
-        p.pipeline.exposure.reset();
-        p.pipeline.render(p.scene, p.camera, { time: 1, dt: 1 / 60 });
-        return p.pipeline.renderer.domElement.toDataURL("image/jpeg", 0.95).split(",")[1];
-      }, pose);
+      const bytes = await page.evaluate(
+        ([s, o, yaw, pitch, eye, poseFloor]) => {
+          const p = window.__pilot,
+            k = Math.hypot(0.859, 0.512);
+          const x = -194.62 + (0.859 * s + 0.512 * o) / k,
+            z = 82.22 + (-0.512 * s + 0.859 * o) / k;
+          p.player.teleport(x, z, yaw, pitch, (poseFloor ? p.world.groundY(x, z) : 0.6) + (eye ?? 1.62));
+          p.player.apply(p.camera, 0, 1);
+          p.pipeline.exposure.reset();
+          p.pipeline.render(p.scene, p.camera, { time: 1, dt: 1 / 60 });
+          return p.pipeline.renderer.domElement.toDataURL("image/jpeg", 0.95).split(",")[1];
+        },
+        [...pose.slice(0, 4), pose[4], !!process.env.SWEEP || name.startsWith("return")],
+      );
       fs.writeFileSync(out + "/" + name + ".jpg", Buffer.from(bytes, "base64"));
       console.log(
         name,

@@ -61,6 +61,8 @@ export const HEROES: HeroCam[] = [
   { id: "H18", label: "Miguel turn", photo: "IMG_2469", x: -168.25, z: 66.52, yaw: 198, pitch: -3, fov: 62, ev: 0.26, note: "Approach to the passage from Cervantes" },
   { id: "H19", label: "Miguel courtyard", photo: "IMG_2546", x: -156.5, z: 95.9, yaw: 149, pitch: -4, fov: 62, ev: 0.34, note: "The second arch, estimated from the courtyard outline and photo pins" },
   { id: "H20", label: "Eva steps", photo: "IMG_2333", x: -133.55, z: 99.15, yaw: 239, pitch: -11, fov: 62, note: "From the middle pool towards the stone steps and open gate" },
+  { id: "W1", label: "Cervantes west", photo: "IMG_2468", x: -169.539214, z: 67.852880, yaw: 236, pitch: -11, fov: 62, ev: 0.25, time: "midday", note: "Estimated view along Cervantes" },
+  { id: "W1E", label: "Cervantes east", photo: "IMG_2274", x: -180.182720, z: 73.824325, yaw: 59, pitch: -8, fov: 62, ev: 0.25, time: "midday", note: "Estimated view along Cervantes" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {

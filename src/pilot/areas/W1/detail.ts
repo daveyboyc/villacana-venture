@@ -80,14 +80,20 @@ export function fittings(
         rod(iron, p, q, 0.01);
         rod(iron, q, at(s, o, h + size * 1.87), 0.018);
       }
-    for (const [y, r] of [
-      [h, w * 0.86],
-      [h + size * 1.36, w * 1.15],
-      [h + size * 1.45, w],
-      [h + size * 1.58, w * 0.74],
-      [h + size * 1.71, w * 0.48],
-    ])
-      box("ironBlack", s - r, s + r, o - r, o + r, y - 0.014, y + 0.014);
+    box("ironBlack", s - w * 0.86, s + w * 0.86, o - w * 0.86, o + w * 0.86, h - 0.014, h + 0.014);
+    box("ironBlack", s - w * 1.15, s + w * 1.15, o - w * 1.15, o + w * 1.15, h + size * 1.31, h + size * 1.36);
+    // Continuous hipped canopy from the lip to the finial.
+    const corner = (k: number, r: number, y: number) =>
+      xyz(at(s + (k === 0 || k === 3 ? -r : r), o + (k < 2 ? -r : r), h + size * y));
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4;
+      iron.quad(
+        corner(j, w * 1.15, 1.36),
+        corner(i, w * 1.15, 1.36),
+        corner(i, 0.018, 1.86),
+        corner(j, 0.018, 1.86),
+      );
+    }
     rod(iron, at(s, o, h + size * 1.72), at(s, o, h + size * 2.07), 0.035, 0.012);
   }
   // IMG_2273, 3093. Grilles wrap around the projecting red sill.
@@ -159,6 +165,9 @@ export function fittings(
     box("stucco", s - w / 2, s + w / 2, o, o + 0.047, y, y + 0.49);
     box("stucco", s - w / 2, s + w / 2, o, o + 0.047, h - 0.23, h);
     box("terracotta", s - w / 2, s + w / 2, o - 0.02, o + 0.06, y + 0.49, y + 0.515);
+    // Projecting breast and foot meet the sill and lane (IMG_3093).
+    box("stucco", s - w / 2 - 0.035, s + w / 2 + 0.035, o - 0.148, o + 0.005, 0, y - 0.19);
+    box("painted", s - w / 2 - 0.05, s + w / 2 + 0.05, o - 0.175, o - 0.14, 0, 0.756);
     grille(s, o, w, y, h);
     box("timberDark", s - 0.48, s + 0.48, o - 0.011, o + 0.025, 4.18, 5.54);
     grille(s, o, 0.96, 4.18, 5.54);
@@ -184,10 +193,19 @@ export function fittings(
   ]) {
     box("painted", a, c, o - 0.032, o, 3.52, 3.6);
     box("stucco", a, c, o - 0.12, 1.93, 6.23, 6.36);
-    for (let s = a + 0.08; s < c - 0.04; s += 0.177)
+    // Bed the exposed tile noses continuously, including the change in setback.
+    box("coping", a, c, o - 0.19, o - 0.12, 6.29, 6.36);
+    const count = Math.ceil((c - a) / 0.166);
+    for (let i = 0; i < count; i++) {
+      const s = a + (i + 0.5) * (c - a) / count;
       rod(b("roof"), at(s, o - 0.2, 6.39), at(s, 1.95, 6.54), 0.083, 0.071, 10);
+    }
   }
-  rod(b("painted"), at(19.63, 1.046, 0.61), at(19.63, 1.046, 6.28), 0.044);
+  rod(b("painted"), at(19.63, 1.046, 0.59), at(19.63, 1.046, 6.28), 0.044);
+  for (const y of [0.84, 3.48, 5.92]) {
+    box("ironGreen", 19.6, 19.66, 1.05, 1.15, y, y + 0.029);
+    rod(green, at(19.63, 1.046, y), at(19.63, 1.046, y + 0.029), 0.05, 0.05, 10);
+  }
   // 2471 and 3086: raised litter-box pier, adjacent lamp and two grates.
   for (let i = 0; i < 30; i++) {
     const o = -1.93 + i * 0.031;
@@ -208,33 +226,45 @@ export function fittings(
   }
   for (let j = 0; j < 3; j++)
     for (let k = 0; k < 2; k++)
-      box("ironBlack", 10.1 + j * 0.06, 10.13 + j * 0.06, -1.26 + 0.11 * k, -1.17 + 0.11 * k, 0.578, 0.581);
+      box("ironBlack", 10.11 + j * 0.06, 10.14 + j * 0.06, -1.26 + 0.11 * k, -1.17 + 0.11 * k, 0.578, 0.581);
   // Gridded service lid follows the incline, not a horizontal block.
   function panel(key: keyof Mats, a: number, c: number, l: number, r: number, h: number) {
     const p = (s: number, o: number) => xyz(at(s, o, level(s) + h));
-    b(key).quad(p(a, l), p(a, r), p(c, r), p(c, l));
+    const rim = [p(a, l), p(a, r), p(c, r), p(c, l)];
+    b(key).quad(rim[0], rim[1], rim[2], rim[3]);
+    // Seat each casting in the slope. The raised ribs start on the insert.
+    const depth = h <= 0.005 ? h + 0.001 : h - 0.0049;
+    for (let i = 0; i < 4; i++) {
+      const u = rim[i], v = rim[(i + 1) % 4];
+      b(key).quad([u[0], u[1] - depth, u[2]], [v[0], v[1] - depth, v[2]], v, u);
+    }
   }
   panel("ironBlack", 8.51, 8.89, -0.514, -0.124, 0.003);
   panel("pot", 8.52, 8.88, -0.503, -0.137, 0.005);
   for (let i = 0; i < 19; i++) panel("terracotta", 8.535 + 0.018 * i, 8.539 + 0.018 * i, -0.49, -0.15, 0.006);
   panel("ironBlack", 8.69, 8.71, -0.33, -0.31, 0.008);
-  for (const [s, o, w] of [
-    [13.35, 0.36, 0.41],
-    [23.97, 0.25, 0.3],
-    [24.4, 0.25, 0.3],
+  // IMG_3094: paired rectangular covers at the mouth, smaller ribbed box
+  // across the next joint beyond the east jamb. Offsets are estimates.
+  for (const [s, o, length, width] of [
+    [13.35, 0.36, 0.41, 0.41],
+    [28.24, 0.36, 0.308, 0.51],
+    [28.6, 0.36, 0.308, 0.51],
+    [29.14, 0.36, 0.19, 0.36],
   ]) {
-    panel("ironBlack", s - w / 2, s + w / 2, o - w / 2, o + w / 2, 0.004);
-    panel(
-      s < 15 ? "coping" : "ironGreen",
-      s - w / 2 + 0.014,
-      s + w / 2 - 0.014,
-      o - w / 2 + 0.014,
-      o + w / 2 - 0.014,
-      0.006,
-    );
-    if (s > 15)
-      for (let t = -0.11; t < 0.12; t += 0.027)
-        panel("ironBlack", s + t, s + t + 0.003, o - 0.118, o + 0.118, 0.0069);
-    panel("ironBlack", s - 0.013, s + 0.013, o - 0.011, o + 0.011, 0.007);
+    const l = o - width / 2,
+      r = o + width / 2,
+      a = s - length / 2,
+      c = s + length / 2;
+    panel("ironBlack", a, c, l, r, 0.003);
+    panel(s < 15 ? "coping" : "ironGreen", a + 0.012, c - 0.012, l + 0.012, r - 0.012, 0.005);
+    if (s > 15) {
+      for (let t = l + 0.025; t < r - 0.018; t += 0.016)
+        panel("ironBlack", a + 0.018, c - 0.018, t, t + 0.005, 0.0065);
+      if (s < 29)
+        for (let t = a + 0.025; t < c - 0.018; t += 0.022)
+          panel("ironBlack", t, t + 0.004, l + 0.018, r - 0.018, 0.0075);
+      for (const offset of [-0.019, 0.019])
+        panel("ironBlack", s - 0.01, s + 0.01, o + offset - 0.015, o + offset + 0.015, 0.009);
+    } else panel("ironBlack", s - 0.013, s + 0.013, o - 0.011, o + 0.011, 0.007);
   }
 }

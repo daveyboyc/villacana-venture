@@ -148,7 +148,15 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   RISERS.forEach((a,i) => strip(RAMP, a, RISERS[i+1] ?? RUN, 0.02, 0.77, RISE * (i+1) / RISERS.length));
   group.add(buildW1(M,gmat));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
-  strip(MIGUEL, -0.9, MIGUEL_LEN, -MIGUEL_HW, MIGUEL_HW, RISE + 0.001);
+  // Intersect each side of the oblique Miguel passage with the south
+  // edge of Cervantes. The old rectangular overlap was only 1 mm deep.
+  const mouth = (c: number, far = false): [number,number,number] => {
+    const side = (a:number) => toLocal(RAMP,...toWorld(MIGUEL,a,c))[1];
+    const a = far ? MIGUEL_LEN : (-1.12 - side(0)) / (side(1) - side(0));
+    const [x,z] = toWorld(MIGUEL,a,c);
+    return [x, RISE + (far ? .001 : 0), z];
+  };
+  upper.quad(mouth(-MIGUEL_HW),mouth(MIGUEL_HW),mouth(MIGUEL_HW,true),mouth(-MIGUEL_HW,true));
   // Southwest approach: IMG_2333 has steps only on the north half.
   strip(EVA,0,sw.end,-0.64,sw.across[0],0,0.5);
   sw.risers.forEach((a,i) => strip(EVA,a,sw.risers[i+1] ?? sw.end,sw.across[0],sw.across[1],0.5*(i+1)/sw.risers.length));

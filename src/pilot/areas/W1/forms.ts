@@ -24,6 +24,24 @@ export function rod(b: MeshBuilder, p: Vec, q: Vec, r: number, end = r, n = 6) {
   for (let i = 0; i < n; i++) {
     const a = offset(i),
       c = offset(i + 1);
+    // Close both ends of hard fittings. Tiny twigs terminate inside leaves.
+    if (n >= 6 && r >= 0.01) {
+      for (const [centre, radius, sign] of [
+        [p, r, -1],
+        [q, end, 1],
+      ] as const) {
+        const normal = xyz(d.clone().multiplyScalar(sign));
+        const centreIndex = b.vertex(xyz(centre), normal, 0, 0);
+        const rim = (dir: Vec) =>
+          b.vertex(
+            xyz(centre.clone().addScaledVector(dir, radius)),
+            normal,
+            dir.dot(u) * radius,
+            dir.dot(v) * radius,
+          );
+        b.tri(centreIndex, rim(sign > 0 ? a : c), rim(sign > 0 ? c : a));
+      }
+    }
     b.quad(
       xyz(p.clone().addScaledVector(a, r)),
       xyz(p.clone().addScaledVector(c, r)),
