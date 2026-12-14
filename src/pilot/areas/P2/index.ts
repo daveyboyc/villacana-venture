@@ -1,3 +1,4 @@
+import { bindCoastMaterials } from "./materials";
 import * as THREE from "three";
 import { asset } from "../../../asset";
 import { addCoastalGate, coastalClosedGateRings, coastalWallRings, coastalParkingEnd, coastalOuterApron } from "../../../coastal-gate";
@@ -65,6 +66,7 @@ export async function buildCoast(scene: THREE.Scene): Promise<Omit<World, "arch"
   water.position.y = sea.seaY;
   stage.add(water);
   group.add(...stage.children.slice());
+  bindCoastMaterials(group);
   scene.add(group);
 
   // Read the actual draped triangles, including offsets and the crossfall at Guillermo.
