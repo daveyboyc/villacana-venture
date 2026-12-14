@@ -1,10 +1,9 @@
 import { slab, wallPanel, wallRun } from "../../util/solid";
-import { garden } from "./garden";
 import { fittings, hoodHalfWidth } from "./detail";
 import * as THREE from "three";
 import { MeshBuilder } from "../../util/mesh";
 import type { Mats } from "../../scene/materials";
-import { lane, point, level, profile, seam, join } from "./plan";
+import { musa, lane, point, level, profile, seam, join } from "./plan";
 
 type V = [number, number, number];
 export type Box = (mat: keyof Mats, a: number, b: number, l: number, r: number, y: number, h: number) => void;
@@ -156,7 +155,13 @@ export function buildW1(M: Mats, ground: THREE.Material) {
   bay(1, 15.42, 19.72, 6.26);
   bay(2, 19.72, 25.65, 6.26);
   box("stucco", 11.52, 11.72, 1.26, 3.28, 0, 2.49);
-  garden(group, batch);
+  // Local earth bank seats the pseudostem without raising the private
+  // garden floor or changing the public path. The foot meets the y=0 plane.
+  const bed = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 1.05, musa.soil, 20), M.soilMound);
+  bed.name = "W1-Musa-bed";
+  bed.position.set(musa.x, musa.soil / 2, musa.z);
+  bed.receiveShadow = true;
+  group.add(bed);
   fittings(group, box, batch, windows);
   // Materials supplied by B0 are shared. Only dispose W1-owned resources.
   group.userData.dispose = () => {
@@ -164,7 +169,7 @@ export function buildW1(M: Mats, ground: THREE.Material) {
     group.traverse((child) => {
       if (!(child instanceof THREE.Mesh)) return;
       child.geometry.dispose();
-      if (child.name === "W1-garden" || child.name === "W1-sign") {
+      if (child.name.startsWith("banana-") || child.name === "W1-sign") {
         child.material.map?.dispose();
         child.material.dispose();
       }

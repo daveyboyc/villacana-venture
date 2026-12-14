@@ -1,3 +1,4 @@
+import { garden } from "../areas/W1/garden";
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import junction from "../../../data/elena_junction_details.json";
 import bedsSouth from "../../../data/elena_south_beds.json";
@@ -249,6 +250,7 @@ export interface PlantBall { x: number; y: number; z: number; r: number; n: numb
 export function buildFoliage(M: Mats, archi: Architecture, density: number, isWalkable: (x: number, z: number, m: number) => boolean, balls: PlantBall[] = []): Foliage {
   const group = new THREE.Group();
   group.name = "foliage";
+  group.add(garden(M, density));
   const rng = mulberry32(20261212);
   const leafS = new Scatter(leafGeo(), M.leaves);
   const hedgeS = new Scatter(leafGeo(0.55), M.leaves);
@@ -544,7 +546,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const ux = dx / len;
     const uz = dz / len;
     const [s,o]=station(...c.p);
-    const undo = s>8 && s<26.1 && Math.abs(o)<2.3 ? discardPlant() : undefined;
+    // The generic over-wall mass at s=29.3 hides the Miguel fruit.
+    // Consume it as before, then retain only the supported W1 replacement.
+    const underMusa = s > 29 && s < 29.6 && o < -1.7 && o > -2.1;
+    const undo = (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa ? discardPlant() : undefined;
     const masses = Math.max(1, Math.floor(len / 3.2));
     for (let k = 0; k < masses; k++) {
       if (rng() > 0.8 && c.base === undefined) continue;
@@ -631,7 +636,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const twig = new THREE.Vector3(Math.cos(a) * w, u * 0.84, Math.sin(a) * w).multiplyScalar(radius);
           const base = tip.clone().addScaledVector(twig, 0.53);
           const last = tip.clone().add(twig);
-          trunk(base.x, base.y, base.z, last.x, last.y, last.z, 0.011, 0.004);
+          trunk(tip.x, tip.y, tip.z, last.x, last.y, last.z, 0.011, 0.004);
           for (let n = 0; n < Math.ceil(6 + 6 * D); n++) {
             const b = last.clone().lerp(base, leaves() * 0.42);
             place(leafS, b.x, b.y, b.z, range(leaves, 0.55, 2.25), Math.PI / 2 - a + range(leaves, -1.35, 1.35),
@@ -713,7 +718,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       trunk(x, 0, z, x + Math.sin(yaw) * Math.sin(tilt) * 0.5 * scale, Math.cos(tilt) * 0.5 * scale, z + Math.cos(yaw) * Math.sin(tilt) * 0.5 * scale, 0.012 * scale, 0.01 * scale);
       place(bladeS, x + Math.sin(yaw) * Math.sin(tilt) * 0.5 * scale, Math.cos(tilt) * 0.5 * scale, z + Math.cos(yaw) * Math.sin(tilt) * 0.5 * scale, -tilt - 0.2, yaw, range(rng, -0.3, 0.3), range(rng, 0.5, 0.75) * scale, green(rng, 0));
     }
-    for (let k = 0; k < 4; k++) place(flowerS, x + range(rng, -0.25, 0.25), range(rng, 0.85, 1.1) * scale, z + range(rng, -0.25, 0.25), 0, rng() * 6, 1.4, 0.06, new THREE.Color(0.8, 0.28, 0.03));
+    // Keep the existing flower anchors and draw order. Each flower now
+    // grows on a tapered stalk terminating exactly at its instance origin.
+    for (let k = 0; k < 4; k++) {
+      const tx = x + range(rng, -0.25, 0.25);
+      const ty = range(rng, 0.85, 1.1) * scale;
+      const tz = z + range(rng, -0.25, 0.25);
+      trunk(x, 0, z, tx, ty, tz, 0.009 * scale, 0.005 * scale);
+      place(flowerS, tx, ty, tz, 0, rng() * 6, 1.4, 0.06, new THREE.Color(0.8, 0.28, 0.03));
+    }
     obstacles.push({ x, z, r: 0.4 });
   };
   // short feather palms on the pool lawn, framing the deck (IMG_2204)
