@@ -1,3 +1,4 @@
+import { addContext } from "./context";
 import { bindCoastMaterials } from "./materials";
 import * as THREE from "three";
 import { asset } from "../../../asset";
@@ -49,7 +50,13 @@ export async function buildCoast(scene: THREE.Scene): Promise<Omit<World, "arch"
   const line = sf.paseo.points.slice(1,65); // D2 apron through Picasso mouth
   const sea = makeSeaside(sf, map.viewRotation);
   const roads = loweredRoads(map.boundaryReference);
-  const inland = (x: number,z: number) => siteY(x,z) + poolGroundY(x,z) + laneDrop(roads,x,z);
+  const inland = (x: number,z: number) => {
+    const h = siteY(x,z) + poolGroundY(x,z) + laneDrop(roads,x,z);
+    // Keep the survey through the gate. At Picasso meet the paving edge.
+    if (x < 21 || z > 102) return h;
+    const t = THREE.MathUtils.smoothstep(distance(line,x,z),1.5,5);
+    return THREE.MathUtils.lerp(sea.y(x,z),h,t);
+  };
   const group = new THREE.Group();
   group.name = "P2";
   const stage = new THREE.Scene();
@@ -61,6 +68,7 @@ export async function buildCoast(scene: THREE.Scene): Promise<Omit<World, "arch"
   addCoastalGate(stage, inland);
   const lawn = garden(sea.edge, inland);
   stage.add(lawn);
+  addContext(stage,map,inland);
   const water = new THREE.Mesh(new THREE.PlaneGeometry(1200,1200).rotateX(-Math.PI/2),
     new THREE.MeshStandardMaterial({color:0x328c9c, roughness:.34}));
   water.position.y = sea.seaY;
@@ -72,6 +80,7 @@ export async function buildCoast(scene: THREE.Scene): Promise<Omit<World, "arch"
   // Read the actual draped triangles, including offsets and the crossfall at Guillermo.
   const surfaces = ["paseo-stamped-walk", "dali-coastal-outer-apron", "dali-coastal-parking-end",
     "dali-coastal-concrete-apron"].map(name => group.getObjectByName(name)!);
+  surfaces.push(group.getObjectByName("lawn-flagstone-apron")!, group.getObjectByName("lawn-pink-paths")!,group.getObjectByName("picasso-mouth")!);
   const down = new THREE.Raycaster(new THREE.Vector3(),new THREE.Vector3(0,-1,0));
   const groundY = (x:number,z:number) => {
     down.ray.origin.set(x,20,z);
