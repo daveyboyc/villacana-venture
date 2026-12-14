@@ -39,7 +39,7 @@ function edging(b: MeshBuilder, pts: number[][], width: number, height: number) 
 // A tangent arc leaves the straight runs on the traced axes. The inside
 // radius stays positive so adjacent sections never cross.
 function lawnRim(b: MeshBuilder, points: number[][], width: number, height: number, closed = false, incline = false) {
-  const half = width / 2, roll = Math.min(0.026, half * 0.68);
+  const half = width / 2, roll = Math.min(0.020, half * 0.68);
   const path = points.map(([x,z]) => new THREE.Vector2(x,z));
   const rings: number[][] = [];
   const section = (p: THREE.Vector2, t: THREE.Vector2, rise = 0) => {
@@ -71,7 +71,12 @@ function lawnRim(b: MeshBuilder, points: number[][], width: number, height: numb
       return;
     }
     const turn = Math.atan2(incoming.cross(outgoing),incoming.dot(outgoing));
-    const radius = half + 0.022;
+    if (Math.abs(turn)<.001) {
+      section(p,outgoing);
+      return;
+    }
+    // Tight return in plan, with a wider roll across the crown (IMG_2342).
+    const radius = half + 0.006;
     const start = p.clone().addScaledVector(incoming,-radius*Math.tan(Math.abs(turn)/2));
     const center = start.clone().addScaledVector(new THREE.Vector2(-incoming.y,incoming.x),Math.sign(turn)*radius);
     for (let k=0;k<=10;k++) {
@@ -108,15 +113,25 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
   mesh.name = "elena-junction-lawns";
   mesh.receiveShadow = true;
   group.add(mesh);
+  const rim = new MeshBuilder();
   for (const b of divisions.borders) {
     // The ramp-facing return used to be a second, lower box in architecture.
     const incline = b.id === "cervantes-elena-lawn-1-curb";
     const points = incline ? [lawns[0][3],...b.points] : b.points;
-    lawnRim(B.painted,points,b.width,b.height,false,incline);
+    // Trace is the centreline. IMG_2262 shows about a quarter tile across.
+    lawnRim(rim,points,0.106,0.145,false,incline);
   }
   const spur = divisions.regions.find(r=>r.id === "cervantes-lawn-door-path")!;
   B.terra.horizontal(spur.ring as P2[],0.006);
-  for (const b of beds.planters) lawnRim(B.painted,b.ring,b.wall,b.height,true);
+  for (const b of beds.planters) lawnRim(rim,b.ring,b.wall,b.height,true);
+  // IMG_2327. The hedge edge carries on past the channel, turns into
+  // the private garden stair and is level from the drain to the door.
+  const hedgeEdge = [ [5.02,.85], [0,.85], [-1.045,.85], [-1.045,1.17] ];
+  lawnRim(rim,hedgeEdge.map(([s,c])=>toWorld(RAMP,s,c)),.14,.235,false,true);
+  const kerbs = new THREE.Mesh(rim.build(),M.lawnLime);
+  kerbs.name = "elena-lawn-lime";
+  kerbs.receiveShadow = kerbs.castShadow = true;
+  group.add(kerbs);
 
   // Timber boards set inside a painted jamb with a projecting drip cap.
   const panel = (f: Frame, mid: number, w: number, h: number, face: number) => {

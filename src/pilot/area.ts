@@ -62,6 +62,8 @@ export const HEROES: HeroCam[] = [
   { id: "H18", label: "Miguel turn", photo: "IMG_2469", x: -168.25, z: 66.52, yaw: 198, pitch: -3, fov: 62, ev: 0.26, note: "Approach to the passage from Cervantes" },
   { id: "H19", label: "Miguel courtyard", photo: "IMG_2546", x: -156.5, z: 95.9, yaw: 149, pitch: -4, fov: 62, ev: 0.34, note: "The second arch, estimated from the courtyard outline and photo pins" },
   { id: "H20", label: "Eva steps", photo: "IMG_2333", x: -133.55, z: 99.15, yaw: 239, pitch: -11, fov: 62, note: "From the middle pool towards the stone steps and open gate" },
+  { id: "H21", label: "Elena lawn corner", photo: "IMG_2342", x: -152.46, z: 58.47, yaw: 229, pitch: -47, fov: 62, ev: 0.42, time: "midday", note: "Look across the drain towards the rounded lawn rim" },
+  { id: "H22", label: "Elena ramp detail", photo: "IMG_2328", x: -152.11, z: 57.02, yaw: 239, pitch: -22, fov: 65, ev: 0.42, time: "midday", note: "Tile courses, inspection covers and the three steps" },
   { id: "W1", label: "Cervantes west", photo: "IMG_2468", x: -169.795210, z: 67.423385, yaw: 239.2, pitch: -11, fov: 62, ev: 0.25, time: "midday", note: "Estimated view along Cervantes" },
   { id: "W1E", label: "Cervantes east", photo: "IMG_2274", x: -180.182720, z: 73.824325, yaw: 59, pitch: -8, fov: 62, ev: 0.25, time: "midday", note: "Estimated view along Cervantes" },
   ...evaViews,

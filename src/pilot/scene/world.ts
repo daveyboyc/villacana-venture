@@ -147,8 +147,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     };
     upper.quad(at(a,l,y), at(a,r,y), at(b,r,end), at(b,l,end));
   };
-  // Carry the aggregate shoulder to the lawn rim (centre -1.126, width .16).
-  const shoulder = -1.046;
+  // Carry the aggregate shoulder to the lawn rim (centre -1.126, width .106).
+  const shoulder = -1.075;
   strip(RAMP, 0, RUN, shoulder, 0.02, 0, RISE);
   const [x0,z0] = toWorld(RAMP,0,shoulder);
   const [x1,z1] = toWorld(RAMP,RUN,shoulder);
