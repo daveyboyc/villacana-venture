@@ -18,7 +18,7 @@ const assert = require("node:assert/strict");
         "/map/skeleton.json",
     );
     const result = await page.evaluate(async () => {
-      const { Scene } = await import(
+      const { Scene, Raycaster, Vector3 } = await import(
         "/node_modules/three/build/three.module.js"
       );
       const { buildCoast } = await import("/src/pilot/areas/P2/index.ts");
@@ -68,6 +68,21 @@ const assert = require("node:assert/strict");
           } else y = undefined;
         }
       }
+      const ray = new Raycaster(new Vector3(), new Vector3(0, -1, 0));
+      const backing = ["paseo-inland-ground", "barraka-beach-sand"].map(
+        (name) => world.group.getObjectByName(name),
+      );
+      for (let i = 0; i < 34; i++)
+        for (let j = 0; j < 39; j++) {
+          const x = -117 + i * 0.2,
+            z = 231 + j * 0.2;
+          if (!world.walkable(x, z)) continue;
+          const y = world.groundY(x, z);
+          ray.ray.origin.set(x, y + 1.5, z);
+          const hit = ray.intersectObjects(backing, false)[0];
+          if (hit && hit.point.y > y)
+            failures.push(["buried apron", x, z, y, hit.point.y]);
+        }
       const sill = world.group.getObjectByName("guillermo-sill");
       for (const u of [-0.6, 0, 0.6]) {
         let prev;

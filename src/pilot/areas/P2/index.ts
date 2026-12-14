@@ -105,7 +105,15 @@ export async function buildCoast(
   };
   apron.geometry.dispose();
   apron.geometry = surfaceGeometry([[coastalOuterApron!]], apronY, 0, 5);
-  const lawn = garden(sea.edge, inland);
+  // Allow for a full grid cell beyond the ramp so no lawn triangle
+  // projects through the lowered edge, even on a diagonal.
+  const boundary = [...coastalOuterApron!, coastalOuterApron![0]];
+  const lawn = garden(sea.edge, (x, z) => {
+    const h = inland(x, z);
+    if (!pointInRing(x, z, boundary) && distance(boundary, x, z) > 1.6) return h;
+    return Math.min(h, apronY(x, z) - 0.1);
+  });
+  lawn.name = "paseo-inland-ground";
   stage.add(lawn);
   addContext(stage, map, inland);
   const water = new THREE.Mesh(
