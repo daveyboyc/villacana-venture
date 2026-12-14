@@ -113,7 +113,15 @@ export function buildW1(M: Mats, ground: THREE.Material) {
   kerb.quad(heel, toe, end, back);
   kerb.quad(toe, v(24.95, -0.91, 0), v(25.78, -0.758, 0), end);
   kerb.quad(heel, back, v(25.78, -0.878, 0), v(24.95, -0.99, 0));
-  batch("soil").quad(v(24.95, -1.9, 0.69), v(24.95, -0.94, 0.69), v(25.78, -0.82, 0.69), v(25.78, -1.9, 0.69));
+  // The B0 kerb continues past the taper, but its shrubs sit over bare
+  // paving. Carry the soil into the continuous B0 hedge (RAMP station 19), inside the rim.
+  const soil = batch("soil");
+  const wall = v(24.95, -1.9, 0.69), lip = v(24.95, -0.94, 0.69);
+  const wallEnd = v(25.78, -1.9, 0.69), lipEnd = v(25.78, -0.82, 0.69);
+  soil.quad(wall, lip, lipEnd, wallEnd);
+  soil.quad(wall, wallEnd, v(25.78, -1.9, 0), v(24.95, -1.9, 0));
+  soil.quad(lip, v(24.95, -0.94, 0), v(25.78, -0.82, 0), lipEnd);
+  box("soil", 25.78, 29.65, -1.9, -0.82, 0, 0.69);
   kerb.quad(v(25.78, -0.758, 0), v(25.78, -0.878, 0), back, end);
   box("painted", 11.49, 11.6, -1.89, -0.99, 0, 0.707);
   // Capped returns on both sides of the crossing. Keep clear of the shutter hood.
