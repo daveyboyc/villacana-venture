@@ -60,6 +60,8 @@ R4 starts an inventory in wave 0 using `public/map/skeleton.json` and `public/pa
 
 ## Working in parallel without overwriting another area
 
+Start each new #381 assignment with the [agent queue](AGENT_QUEUE.md). Its live claims and dependencies take precedence over the suggested waves. Reserve shared paths before editing. Each worker owns one numbered branch and worktree through independent review, serial merge into the pilot, deployment verification and release.
+
 1. The coordinator alone edits the CSV. Record assignee, source SHA, next review and blockers in the package report. Move the status from queued through evidence, layout, levels, filler, detail, integration and accepted. A blocked package records its last passed stage and the exact view or measurement needed. Other packages continue.
 2. Street custody in the CSV means responsibility for checking the entire named line for missing or duplicated spans. Local construction follows the narrower bounds above. B0 retains already built sections. W1 checks all Cervantes joins with E1. W2 checks all Eva joins with E2. Each junction has one geometry owner and two reviewers from adjoining sections. Resolve overlap before editing.
 3. At each join publish a shared ID, world x/z in metres (+x east, +z south), floor elevation and datum, heading, usable width, paving grid origin and pitch, wall endpoints, openings, collision limits, evidence IDs and confidence. Preserve survey offsets. Do not snap conflicting traces to hide disagreement.
