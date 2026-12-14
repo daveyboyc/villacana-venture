@@ -139,6 +139,17 @@ class QueueTest(unittest.TestCase):
                 q.claim("../first")
         self.assertEqual(set(q.refs()), {q.BASE, q.LEDGER})
 
+    def test_middle_pool(self):
+        rows = {n: issue() for n in (423, 424, 387, 408, 401)}
+        def eligible(resources=()):
+            claims = {"other": {"resources": resources}}
+            return [n for n, _ in q.choose(rows, {}, claims)]
+        self.assertEqual(eligible(), [423, 424, 401, 387, 408])
+        self.assertEqual(eligible(["W2"]), [424, 401, 387])
+        self.assertEqual(eligible(["S1"]), [423, 401, 408])
+        for n in (423, 424):
+            self.assertEqual(eligible(q.SCOPE[n].split()), [401])
+
     def test_scope(self):
         for path in ["src/app.ts", "index.html", "src/pilot/scene/world.ts", "src/pilot/areas/W2/index.ts",
                      "public/pilot/areas/W2/tiles.png", "scripts/pilot_elena.cjs"]:

@@ -16,7 +16,9 @@ PREFIX = "refs/heads/"
 # Ordered within each GitHub priority. Each name is an exclusive edit scope.
 SCOPE = {
     382: "baseline", 383: "W1 miguel", 384: "W2 miguel pool-gate",
-    407: "dali-survey", 399: "paving", 400: "walls", 401: "plants",
+    407: "dali-survey", 399: "paving", 400: "walls",
+    423: "MP1 middle-pool pool-gate W2", 424: "MP2 middle-pool pool-gate S1",
+    401: "plants",
     405: "surfaces", 411: "test-runner", 385: "D2 W1 W2 dali-survey",
     386: "E1 alberto", 387: "S1 pool-gate", 388: "P2 promenade",
     406: "assembly shadows sound", 408: "W2 pool-gate", 409: "W1 W2 plants",
