@@ -4,7 +4,31 @@ Use one Codex session per worker. Run `python3 scripts/pilot_queue.py status` to
 
 ## Copy into each new session
 
-> Work on one eligible sub-issue of Villacana #381. Read docs/reviews/pilot/AGENT_QUEUE.md, the PRD and AGENTS.md from the latest pilot branch. Use the queue tool to claim one task in a fresh worktree and reserve shared paths before editing. Read the full ticket, related PRs and neighbouring evidence. Follow the independent A/B/C reviews, tests, queued pilot merge, deployment verification, issue closure and release. Never push to main or bypass a hold. Report the issue, PR, evidence and live camera link.
+> Work one eligible issue from daveyboyc/villacana-venture #381. Read AGENTS.md, docs/reviews/pilot/AGENT_QUEUE.md and docs/reviews/pilot/RESORT_PRD.md on the latest pilot/afterlight-villacana. Claim atomically in a fresh worktree. After success, title this chat “#N · Area · Short task” and repeat it in the first update after claiming. If renaming is unavailable, use that heading in updates and the PR. State the main risk and how you’ll check it. Reserve shared files, check photos, map and model, run tests and independent A/B/C reviews, then use the queue to merge only into the pilot when safe. Verify deployment, close and release. Respect holds and never push to main. End with a two-line TL;DR giving status, result, evidence or preview, remaining risk and next step.
+
+## Chat title and handover
+
+1. Wait for a successful reservation. Check the issue number against your branch and the live claim. A candidate shown by `status` can go to another worker. When resuming, check the existing claim first. Never claim a second issue just to create a title.
+2. Read the ticket. Use **#N · Area · Short task** for this worker's chat and PR. Put the number first for narrow sidebars. Use the street or pool name, or the shared system for work across areas. Avoid generic project names and unexplained package codes. Keep the title stable. Only rename your own worker chat when the host offers a title tool. If unavailable, use the exact heading in your claim update, PR and final reply. A Git branch or PR title cannot change the chat sidebar.
+3. In the first update after claiming, give the heading, one sentence describing the intended change, and the main risk with the check that will address it. Include branch and base in the issue record. If waiting, name the dependency, what can proceed and what must wait. Update the same handover when the state changes.
+4. Link the issue, PR and evidence in the final reply. For visible work include the camera link. Distinguish a draft preview from a verified deployment. Keep logs in the evidence report. End every completion, hold or blocked handover with **TL;DR** and at most two brief lines. Give the status and result first, then the most important unresolved risk and next action. Say when no action is needed. A merged PR alone does not establish that a change is live.
+
+Examples of distinct titles
+
+- `#385 · Pintor Dalí · Connect Cervantes and Eva`
+- `#424 · Middle pool · Restore south gate gardens`
+- `#405 · Ground renderer · Prevent missing paths`
+- `#411 · Walkthrough tests · Check area seams`
+
+Example of a blocked handover
+
+> **#385 · Pintor Dalí · Connect Cervantes and Eva**
+>
+> **TL;DR**
+>
+> Waiting for #405 and #424 before integration. Survey work can continue.
+>
+> The approaches may meet at different heights. Recheck both crossings on the combined build.
 
 ## One-time setup
 
