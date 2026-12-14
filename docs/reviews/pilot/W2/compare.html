@@ -25,14 +25,15 @@ const rows=[
 [2710,"The pool gate","Compare the lintel planting and gate width. Look beyond to the unchanged B0 garden and its differing planting."],
 [2333,"From the courtyard","B0 keeps its three risers and adjacent ramp. This check looks back into the new lane."],
 [2248,"West through the narrow section","A mailbox marks the left wall. The paired treads and planter are on the right. The registry pinch determines the lateral shift."],
+[2549,"From the tree toward Dalí","Follow the trunk into the planter and look across to the garden breaks. The distant street remains outside the pilot package."],
 [2551,"Back toward the car park","The lawn and corner lantern are on the right. The opposite wall, trees and parking surface belong to the adjoining package."],
 [2552,"The western handoff","The W2 surface ends at the tangent. Beyond the drain the bend, curb, roadway and opposite backdrop are missing. This view fails integration until D2 arrives."],
 [91,"Looking down","Square paving, planter approach and the pool landing. Frames 91–93."],
 [94,"Surface transitions","The transverse grate, provisional Miguel junction and Dalí drain. Frames 94, 96 and 97."]
 ];
 for(const [id,title,copy] of rows){
-const pictures=id<100?(id===91?[91,92,93]:[94,96,97]).map(n=>['views/'+n+'.jpg','Check '+n]):
-[['../../../../public/photos-ref/IMG_'+id+'.jpg','IMG_'+id],['views/'+id+'.jpg','Midday'],...([2706,2708,2709,2710].includes(id)?[['views/gold-'+id+'.jpg','Golden hour']]:[])];
+const pictures=id<100?(id===91?[91,92,93]:[94,96,97]).map(n=>['construction/'+n+'.jpg','Check '+n]):
+[['../../../../public/photos-ref/IMG_'+id+'.jpg','IMG_'+id],['construction/'+id+'.jpg','Midday'],...([2706,2708,2709,2710,2549].includes(id)?[['construction/gold-'+id+'.jpg','Golden hour']]:[])];
 document.querySelector('main').insertAdjacentHTML('beforeend','<section><h2>'+title+'</h2><article>'+pictures.map(([url,label])=>'<figure><img src="'+url+'" alt="'+label+'"><figcaption>'+label+'</figcaption></figure>').join('')+'</article><p>'+copy+'</p></section>');
 }
 </script>

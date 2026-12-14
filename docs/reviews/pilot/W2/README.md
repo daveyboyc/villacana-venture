@@ -1,6 +1,6 @@
 # W2 · Calle Eva west
 
-Agent 2 · 14 December 2026 · PR #377 · base `e6dac00` · local work only
+Agent 2 · 14 December 2026 · `pilot/W2-eva-west` · base `pilot/afterlight-villacana` at `e6dac00`
 
 **Provisional visual reconstruction. Keep out of verified totals.** The modeled walk runs from the west face of the southwest pool gate to the tangent where the path turns toward Dalí. It replaces the part of the 15.8 m stub above the gate. Of the 34.64 m along the proposed centre, the last 5.14 m approaching the gate reconcile conflicting traces. The curb, street, parked vehicles, opposite backdrop, bend and Patricia fork need D2. Looking out over the unfinished western end is an integration failure until then.
 
@@ -8,7 +8,7 @@ Agent 2 · 14 December 2026 · PR #377 · base `e6dac00` · local work only
 
 ## Coordinator handoff
 
-Apply the scoped changes to the pilot base in a clean integration tree. Then check and apply the **separate** coordinator.patch. It adjusts only pilot assembly, hero list and shadow bounds, the local bounce term, procedural facade suppression and the stub’s surface, collision and filler. Do not apply the same changes twice. W2 adds no audio, player, pool or shared data changes. If rejected, leave the base pilot active. No shared patch is active in the package checkout.
+The standalone pilot on this branch includes the original implementation through `d157a92` and the coordinator integration in `9f80e1b`. No external patch is needed. See [construction review](construction.md) for the revised surfaces, independent findings, comparisons and regression results. The earlier evidence and renders below remain available for comparison.
 
 | Join | World x, z and floor (metres) | Direction into W2 | Boundary |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Apply the scoped changes to the pilot base in a clean integration tree. Then che
 
 For the straight span use **P = (−167.692,120.859) + s (0.855634,−0.517582) + c (0.517582,0.855634)**. Stations count toward the pool. The lane edges are c ±1 m, the usable walking strip ±0.77 m. From s 29.5 subtract 0.885521 × (s−29.5)/5.062193 from c. Chainage remains projected. The edge at the gate differs from the B0 normal by about 0.13°. Dimensions in plan.ts and index.ts are authoritative for this proposal.
 
-Four 0.40 m terracotta tiles plus pale 0.03 m joints, pitch 0.43 m. The longitudinal joint origin is s 34.64219 and the centre grout runs on c 0. The last 2.56 m blend the cross grid to B0’s 0.42 m pitch and 20 mm grout shift. Aggregate strips occupy 0.86–1 m. The small insert pattern belongs inside the porch only. The second drain sits at s 26.08, independent of s 0.45 at Dalí. Neither is a new step. The curb outside the drain remains open.
+Four 0.40 m terracotta tiles plus pale 0.03 m joints, pitch 0.43 m. The longitudinal joint origin is s 34.64219 and the centre grout runs on c 0. The last 2.56 m blend both grid axes to B0’s 0.42 m pitch and 20 mm grout shift. Aggregate strips occupy 0.86–1 m. The small insert pattern belongs inside the porch only. The second drain sits at s 26.08, independent of s 0.45 at Dalí. Neither is a new step. The curb outside the drain remains open.
 
 ## Evidence inventory and walking sequence
 
@@ -52,7 +52,7 @@ The frozen lidar_check.py grid in data/terrain.json uses the 2020–21 PNOA 1 m 
 3. Level from the middle pool deck through the foot, both ramp heads, gate, both grates and D2 curb. Record a tile and joint separately and the height at each private sill. The known inverted parking/footpath issue remains with D2.
 4. From the lawn bollard face the upper shutters, roof edge and full door return. From the opposite bed take a second oblique of the presumed 2550 double gate. These fix uncertain window counts, coping profiles and the spur width.
 
-## Verification
+## Original local verification
 
 Reviewed geometry `6085284` on `e6dac00` with coordinator.patch SHA-256 `f503c01b7005dce6eaa596c8c0cac27128605c8b1ce2fc3140f2c890692b5ffd`. The final documentation commit also adds coverage to the local test. No shared code is in the scoped commit. No deploy or push. The comparison script uses a 480 × 640 portrait viewport and a fixed-time capture. It resets exposure between views. The five new views use +0.64 EV. The B0 check uses zero bias. The existing interactive viewer uses its responsive FOV, so use the capture script to reproduce framing exactly.
 
