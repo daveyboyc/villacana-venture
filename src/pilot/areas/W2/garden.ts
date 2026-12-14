@@ -1,3 +1,4 @@
+import { fork as daliFork } from "../D2/plan";
 import { DoubleSide, Vector3 as V } from "three";
 import { pilotMaterial } from "../../render/materials/common";
 import type { Mats } from "../../scene/materials";
@@ -89,6 +90,8 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     }
   }
   function bush(root: V, h: number, r: number, n: number, flower = 0) {
+    // Preserve the seeded stream for every other garden when cutting the fork.
+    const stems = bark.idx.length, blades = skin.idx.length;
     for (let i = 0; i < n * (0.55 + density * 0.45); i++) {
       const a = i * 2.4,
         reach = r * Math.sqrt(random());
@@ -98,6 +101,10 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       stem(root, q, 0.009, 0.003);
       for (let j = 1; j <= 3; j++) spray(root.clone().lerp(q, j / 3), 0.067 + r * 0.13, 6);
       if (flower && random() < 0.23) spray(q, 0.048, 7, flower);
+    }
+    if (root.x > daliFork[0] - r - .12 && root.x < daliFork[1] + r + .12 && root.z > 1) {
+      bark.idx.length = stems;
+      skin.idx.length = blades;
     }
   }
   // Box edging opens at the two gates. Roses stand in bare soil behind it.
