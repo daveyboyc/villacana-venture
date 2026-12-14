@@ -1,4 +1,4 @@
-// Run against a Vite checkout of pilot/W2-eva-west.
+// Run against the integrated pilot Vite server.
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 (async () => {
@@ -17,9 +17,9 @@ const assert = require("node:assert/strict");
       const { buildWorld } = await import("/src/pilot/scene/world.ts");
       const { Player } = await import("/src/pilot/camera/player.ts");
       const { PRESETS } = await import("/src/pilot/config.ts");
-      const { at, locate, end, stations } = await import("/src/pilot/areas/W2/plan.ts");
+      const { at, locate, end, stations, axis, offset, floor } = await import("/src/pilot/areas/W2/plan.ts");
       const { LANES, RECTS, EVA, INNER, INNER_LENGTH } = await import("/src/pilot/scene/site.ts");
-      const { toWorld } = await import("/src/pilot/util/geom.ts");
+      const { toWorld, toLocal } = await import("/src/pilot/util/geom.ts");
       const world = await buildWorld(new Scene(), () => {}, PRESETS.performance);
       world.group.updateMatrixWorld(true);
       const area = world.group.getObjectByName("W2");
@@ -98,6 +98,75 @@ const assert = require("node:assert/strict");
         world.group.getObjectByName("cervantes-upper-lane"),
       ];
       let crossingChecks = 0;
+      // Compare the actual lane to the uncut registry, independently of the
+      // pilot's mass suppression. Report signed gaps, not placement approval.
+      const { buildings } = await (await fetch("/map/skeleton.json")).json();
+      const gate = toLocal(axis, ...toWorld(EVA, 3.45, 0));
+      if (Math.hypot(gate[0] - end, gate[1] - offset(end)) > 0.001)
+        errors.push(["gate join", gate]);
+      const gaps = {};
+      for (const [id, side] of [["6265801UF1366N_part5", -1], ["6264401UF1366S_part3", 1]]) {
+        const ring = buildings.find((b) => b.id === id).ring
+          .map(([x, z]) => toLocal(axis, x, z));
+        // The closest clearance can occur inside a face at the taper break.
+        const face = ring.filter(([s, c]) => s > 16 && s < end && side * c > 0 && side * c < 2);
+        for (let i = 0; i < ring.length; i++) {
+          const [a, ca] = ring[i], [b, cb] = ring[(i + 1) % ring.length];
+          if ((a - 29.5) * (b - 29.5) >= 0) continue;
+          const c = ca + (cb - ca) * (29.5 - a) / (b - a);
+          if (side * c > 0 && side * c < 2) face.push([29.5, c]);
+        }
+        const minimum = (shift) => Math.min(...face.map(([s, c]) => side * (c - shift(s)) - 1));
+        gaps[id] = [minimum(() => 0), minimum(() => gate[1]), minimum(offset)];
+        // Flag growth beyond the known NW corner conflict or a lost control.
+        if (face.length < 3 || gaps[id][2] < (side < 0 ? -0.057 : 0))
+          errors.push(["registry", id, gaps[id]]);
+      }
+      // Shoot horizontally into both lime faces above the coping.
+      const lime = area.getObjectByName("W2-lime");
+      for (const [s, c] of [[24.7, -1.49], [24.7, 1.04], [27.3, -1.49], [27.3, 1.04]]) {
+        const [x, z] = at(s);
+        const dir = new Vector3(axis.cx, 0, axis.cz).multiplyScalar(Math.sign(c));
+        const hit = new Raycaster(new Vector3(x, 1.9, z), dir).intersectObject(lime)[0];
+        if (!hit || Math.abs(hit.distance - Math.abs(c)) > 0.002)
+          errors.push(["wall", s, c, hit?.distance]);
+      }
+      // Count all route surfaces together, including the drain and B0.
+      // Avoid triangle boundaries and stair nosings by sampling inside spans.
+      const surfaces = [...crossingSurfaces, area.getObjectByName("W2-ironBlack")];
+      const samples = { edge: 0, stair: 0, ramp: 0, landing: 0 };
+      function checkSurface(kind, [x, z], expected, accessible) {
+        const ray = new Raycaster(new Vector3(x, expected + 0.2, z), new Vector3(0, -1, 0), 0, 0.4);
+        const hits = ray.intersectObjects(surfaces);
+        if (hits.length !== 1 || Math.abs(hits[0].point.y - expected) > 0.003 ||
+            Math.abs(world.groundY(x, z) - expected) > 0.003 || world.walkable(x, z) !== accessible)
+          errors.push([kind, x, z, expected, world.walkable(x, z), hits.map(h => [h.object.name, h.point.y])]);
+        samples[kind]++;
+      }
+      for (const s of [24.7, 26.08, 27.3, 29.49, 29.51, 30.7, 32.1, 33.8, 34.16, end - 0.01])
+        for (const c of [-0.98, -0.58, 0.58, 0.98])
+          checkSurface("edge", at(s, c === 0.98 && Math.abs(s - 29.5) < 0.02 ? 0.90 : c),
+            floor(s), Math.abs(c) < 0.6);
+      // Beyond the clear margin, the private tread intentionally covers clay.
+      for (const s of [29.49, 29.51]) {
+        const [x, z] = at(s, 0.98);
+        const ray = new Raycaster(new Vector3(x, 0.8, z), new Vector3(0, -1, 0), 0, 0.4);
+        const hits = ray.intersectObjects(surfaces);
+        if (hits.length !== 2 || Math.abs(hits[0].point.y - 0.725) > 0.001 ||
+            Math.abs(hits[1].point.y - floor(s)) > 0.003 || world.walkable(x, z))
+          errors.push(["private tread", s, hits.map(h => h.point.y)]);
+      }
+      for (const c of [0.08, 0.31, 0.54]) {
+        for (const a of [0.11, 0.46, 0.56, 0.91, 1.01, 1.8, 2.59]) {
+          // The west planter guard excludes the outer lower tread centres.
+          const guarded = c === 0.54 && a <= 0.56;
+          checkSurface("stair", toWorld(EVA, a, c), (a < 0.5 ? 1 : a < 0.95 ? 2 : 3) / 6, !guarded);
+          checkSurface("ramp", toWorld(EVA, a, -c), a / 5.2, true);
+        }
+        for (const a of [2.61, 3.3, 3.44])
+          for (const side of [-c, c])
+            checkSurface("landing", toWorld(EVA, a, side), 0.5 + (a - 2.6) / 132, true);
+      }
       for (const delta of [-0.74, -0.65, -0.45, 0, 0.45, 0.65, 0.74]) {
         const s = 22.212226 + delta;
         for (const reverse of [false, true]) {
@@ -155,6 +224,7 @@ const assert = require("node:assert/strict");
       }
       return {
         crossingChecks,
+        gate, gaps, samples,
         budgets,
         errors: errors.slice(0, 10),
         trips,
