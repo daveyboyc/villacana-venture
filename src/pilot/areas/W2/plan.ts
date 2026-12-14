@@ -24,12 +24,14 @@ export function locate(x: number, z: number): P2 {
 }
 export function height(x: number, z: number) {
   const [s, c] = locate(x, z);
-  if (s >= 0 && s <= end && Math.abs(c) <= 1) return floor(s);
+  if (s >= -1e-7 && s <= end && Math.abs(c) <= 1) return floor(s);
 }
 export function access(x: number, z: number) {
   const [s, c] = locate(x, z);
   if (s < -0.5 || s > end || Math.abs(c) > 1.5) return;
-  if (s > 20.98 && s < 23.43 && c < -0.74) return; // provisional Miguel passage
+  // Restore passage through the two inset margins. Keep the side arch
+  // narrower than the 2.83 m facade void to clear its existing piers.
+  if (Math.abs(s - 22.212226) < 0.77 && c < -0.74) return true;
   return s >= -1e-7 && Math.abs(c) < (s > end - 0.45 ? 0.61 : 0.77);
 }
 export const cuts = [

@@ -18,7 +18,7 @@ const assert = require("node:assert/strict");
       const { Player } = await import("/src/pilot/camera/player.ts");
       const { PRESETS } = await import("/src/pilot/config.ts");
       const { at, locate, end, stations } = await import("/src/pilot/areas/W2/plan.ts");
-      const { LANES, RECTS, EVA } = await import("/src/pilot/scene/site.ts");
+      const { LANES, RECTS, EVA, INNER, INNER_LENGTH } = await import("/src/pilot/scene/site.ts");
       const { toWorld } = await import("/src/pilot/util/geom.ts");
       const world = await buildWorld(new Scene(), () => {}, PRESETS.performance);
       world.group.updateMatrixWorld(true);
@@ -60,22 +60,34 @@ const assert = require("node:assert/strict");
         }
       }
       const player = new Player(world);
+      function walk(targets) {
+        for (const [x, z] of targets) {
+          let n = 0;
+          while (Math.hypot(player.x - x, player.z - z) > 0.09 && n++ < 900) {
+            player.yaw = Math.atan2(x - player.x, player.z - z);
+            player.update(
+              0.04,
+              { move: new Vector2(0, 1), lookDX: 0, lookDY: 0, run: false, crouch: false },
+              0,
+            );
+          }
+          if (n >= 900) errors.push(["walk", x, z, player.x, player.z]);
+        }
+      }
+      // The longitudinal lane test alone misses a collision gap across Miguel.
+      const inside = toWorld(INNER, INNER_LENGTH - 1.5, 0);
+      player.teleport(...inside, 149, 0);
+      walk([at(22.212226), inside]);
+      for (let i = 0; i <= 30; i++) {
+        const point = at(22.212226, -i * 0.05);
+        if (!world.walkable(...point) || Math.abs(world.groundY(...point) - 0.6) > 0.001)
+          errors.push(["Miguel", i, point]);
+      }
       player.teleport(...toWorld(EVA, 2.88, 0), 239, 0);
       for (let loop = 0; loop < 3; loop++)
         for (const dir of [-1, 1]) {
           const targets = dir === -1 ? [at(29.5), at(0.16)] : [at(29.5), at(end), toWorld(EVA, 2.88, 0)];
-          for (const [x, z] of targets) {
-            let n = 0;
-            while (Math.hypot(player.x - x, player.z - z) > 0.09 && n++ < 900) {
-              player.yaw = Math.atan2(x - player.x, player.z - z);
-              player.update(
-                0.04,
-                { move: new Vector2(0, 1), lookDX: 0, lookDY: 0, run: false, crouch: false },
-                0,
-              );
-            }
-            if (n >= 900) errors.push(["walk", x, z, player.x, player.z]);
-          }
+          walk(targets);
           trips.push(locate(player.x, player.z)[0]);
         }
       for (const s of [2, 12, 17, 25, 30, 33.4])
