@@ -12,7 +12,9 @@ import walkway from "../../../data/elena_walkway.json";
 import * as THREE from "three";
 import type { QualityPreset } from "../config";
 import { G } from "../render/globals";
-import { groundMaterial, type GroundUniforms } from "../render/materials/surfaces";
+import { b0, groundUniforms } from "./b0Ground";
+import { checkCapacity, limits } from "./surfaceTable";
+import { groundMaterial } from "../render/materials/surfaces";
 import { MeshBuilder } from "../util/mesh";
 import { westPlanter } from "./south";
 import { pointInPoly, distToPolyline, frameFrom, toLocal, toWorld, type Frame } from "../util/geom";
@@ -22,7 +24,7 @@ import { makeMats, type Mats } from "./materials";
 import { buildPool } from "./pool";
 import { buildProps } from "./props";
 import {
-  SOUTH, EVA, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
+  EVA, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
   bank, groundY, inEntrance, inPool, inRect, laneProject,
 } from "./site";
 import type { AirBox } from "../render/post/shafts";
@@ -46,8 +48,6 @@ export interface World {
   motes: ReturnType<typeof buildMotes>;
 }
 
-const PEBBLE_MATS: [number, number, number, number][] = [];
-
 export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: string) => void, q: QualityPreset): Promise<World> {
   const group = new THREE.Group();
   group.name = "world";
@@ -56,49 +56,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
 
   // Ground: one plane, the shader picks each floor from the lane / rect tables.
   progress(0.05, "Laying the terracotta");
-  const v4 = () => new THREE.Vector4();
-  const axis = (f: Frame) => ({ value: new THREE.Vector4(f.ox,f.oz,f.ax,f.az) });
-  const gu: GroundUniforms = {
-    uEva: axis(EVA),
-    uSouth: axis(SOUTH),
-    uGateway: { value: new THREE.Vector4(GATE.ox,GATE.oz,GATE.ax,GATE.az) },
-    uLaneA: { value: Array.from({ length: 16 }, v4) },
-    uLaneB: { value: Array.from({ length: 16 }, v4) },
-    uRectA: { value: Array.from({ length: 8 }, v4) },
-    uRectB: { value: Array.from({ length: 8 }, v4) },
-    uRectC: { value: Array.from({ length: 8 }, v4) },
-    uMatA: { value: Array.from({ length: 4 }, v4) },
-    uDeck: { value: new THREE.Vector4(DECK.x0, DECK.x1, DECK.z0, DECK.z1) },
-  };
-  let li = 0;
-  for (const l of LANES) {
-    let acc = 0;
-    for (let i = 0; i + 1 < l.pts.length && li < gu.uLaneA.value.length; i++) {
-      const a = l.pts[i];
-      const b = l.pts[i + 1];
-      gu.uLaneA.value[li].set(a[0], a[1], b[0], b[1]);
-      gu.uLaneB.value[li].set(l.hw, l.front, acc, l.kind);
-      acc += Math.hypot(b[0] - a[0], b[1] - a[1]);
-      li++;
-    }
-  }
-  RECTS.forEach((r, i) => {
-    gu.uRectA.value[i].set(r.f.ox, r.f.oz, r.f.ax, r.f.az);
-    gu.uRectB.value[i].set(r.a0, r.a1, r.c0, r.c1);
-    gu.uRectC.value[i].set(r.kind, r.y, 0, 0);
-  });
-  PEBBLE_MATS.length = 0;
-  {
-    const { along, across } = walkway.pebbleMat;
-    const [x1, z1] = toWorld(WALK, (along[0] + along[1]) / 2, (across[0] + across[1]) / 2);
-    PEBBLE_MATS.push([x1, z1, (along[1] - along[0]) / 2, Math.atan2(WALK.az, WALK.ax)]);
-    const [ix,iz] = toWorld(INNER,4.85,0);
-    PEBBLE_MATS.push([ix,iz,0.76,Math.atan2(INNER.az,INNER.ax)]);
-    const [x2, z2] = toWorld(MIGUEL, 4.9, 0);
-    PEBBLE_MATS.push([x2, z2, 0.8, Math.atan2(MIGUEL.az, MIGUEL.ax)]);
-  }
-  PEBBLE_MATS.forEach((m, i) => gu.uMatA.value[i].set(m[0], m[1], m[2], m[3]));
-  const gmat = groundMaterial(gu);
+  const gmat = groundMaterial(groundUniforms([b0]));
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(170, 170).rotateX(-Math.PI / 2), gmat);
   ground.position.set(-160, 0, 50);
   ground.receiveShadow = true;
@@ -277,6 +235,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     covers.push([ix,iz,INNER.ax,INNER.az,INNER_LENGTH/2,1.27,MIGUEL_CEIL,1.5]);
     covers.push([mx, mz, MIGUEL.ax, MIGUEL.az, (MIGUEL_LEN - MIGUEL_START) / 2, MIGUEL_HW, MIGUEL_CEIL, 2.2]);
   }
+  checkCapacity("covered passages", covers.length, G.uCoverA.value.length);
   covers.forEach((c, i) => {
     G.uCoverA.value[i].set(c[0], c[1], c[2], c[3]);
     G.uCoverB.value[i].set(c[4], c[5], c[6], c[7]);
@@ -289,6 +248,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     const [gx, gz] = toWorld(WALK, (a0 + a1) / 2, 0);
     airs.push({ cx: gx, cz: gz, ax: WALK.ax, az: WALK.az, halfLen: (a1 - a0) / 2, halfWidth: WALK_COURT.hw + 0.2, height: 3.6, density: 0.18 });
   }
+  checkCapacity("shaft air boxes", airs.length, limits.air);
   const coverAt = (x: number, z: number): number => {
     for (const c of covers) {
       const dx = x - c[0];
@@ -300,12 +260,10 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     return 0;
   };
   const surfaceAt = (x: number, z: number): Surface => {
-    for (const m of PEBBLE_MATS) {
-      const dx = x - m[0];
-      const dz = z - m[1];
-      const ca = Math.cos(m[3]);
-      const sa = Math.sin(m[3]);
-      if (Math.abs(ca * dx + sa * dz) < m[2] && Math.abs(-sa * dx + ca * dz) < (m === PEBBLE_MATS[0] ? 0.6 : m[2] * 0.86)) return "pebble";
+    for (const m of b0.mats) {
+      const dx = x - m.x, dz = z - m.z;
+      const ca = Math.cos(m.angle), sa = Math.sin(m.angle);
+      if (Math.abs(ca * dx + sa * dz) < m.along && Math.abs(-sa * dx + ca * dz) < m.across) return "pebble";
     }
     const [a, c] = toLocal(WALK, x, z);
     if (inEntrance(a, c) && Math.abs(c) > WALK_HW) return "tile";

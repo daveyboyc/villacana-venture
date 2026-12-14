@@ -68,6 +68,7 @@ export const EVA_LANE: Lane = {
   id: "eva-west", name: "Calle Eva", pts: [SOUTH_LANE.pts[3],sw.foot as P2,toWorld(EVA,3.45,0)],
   hw: 1.0, front: 1.8, walk:[0,99], kind: 1,
 };
+const MIGUEL_INNER: Lane = { id: "miguel-inner", name: "Calle Miguel inner walk", pts: [[-168.53, 75.51], [-163.6, 83.7], LINK], hw: 0.85, front: 2.3, walk: [0, 99], kind: 2 };
 export const LANES: Lane[] = [
   { id: "pool-link", name: "North pool path", pts: [[-168.6, 19.7], [-164.75, 18.93]], hw: 0.8, front: 2.2, walk: [0, 99], kind: 1 },
   { id: "elena-north", name: "Calle Elena", pts: [north.lane.from as P2, north.lane.to as P2], hw: 0.75, front: 2.0, walk: [0, 99], kind: 1 },
@@ -81,7 +82,7 @@ export const LANES: Lane[] = [
     kind: 1,
   },
   SOUTH_LANE,
-  { id: "miguel-inner", name: "Calle Miguel inner walk", pts: [[-168.53, 75.51], [-163.6, 83.7], LINK], hw: 0.85, front: 2.3, walk: [0, 99], kind: 2 },
+  MIGUEL_INNER,
   EVA_LANE,
 ];
 
@@ -197,7 +198,7 @@ export function groundY(x: number, z: number): number {
   const [ia,ic] = toLocal(INNER,x,z);
   if (ia > -0.5 && ia <= INNER_LENGTH && Math.abs(ic)<1.4) return RISE;
   const [m, side] = toLocal(MIGUEL, x, z);
-  if ((m > -1 && m < MIGUEL_LEN + 1 && Math.abs(side) < 2) || laneProject(LANES[4], x, z).d < 2) return RISE;
+  if ((m > -1 && m < MIGUEL_LEN + 1 && Math.abs(side) < 2) || laneProject(MIGUEL_INNER, x, z).d < 2) return RISE;
   return 0;
 }
 
