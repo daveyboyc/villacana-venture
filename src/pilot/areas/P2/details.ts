@@ -109,8 +109,8 @@ export function addDetails(
       return [centre[0] + u * a - v * b, centre[1] + v * a + u * b];
     });
     const mesh = new THREE.Mesh(
-      surfaceGeometry([[ring]], floor, 0.006, 3),
-      new THREE.MeshStandardMaterial({ color }),
+      surfaceGeometry([[ring]], floor, 0.009, width > 1 ? 5 : 3),
+      new THREE.MeshStandardMaterial({ color, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
     );
     mesh.receiveShadow = true;
     group.add(mesh);

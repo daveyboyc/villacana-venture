@@ -11,7 +11,6 @@ import { buildWorld, type World } from "./scene/world";
 import { Player, type Input } from "./camera/player";
 import { Soundscape } from "./audio/soundscape";
 import { LANES, laneProject, inRect, RECTS, DECK } from "./scene/site";
-
 import { coastBounds, coastViews } from "./areas/P2/views";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -29,7 +28,6 @@ function fatal(msg: string): void {
 }
 
 const frameWait = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
-
 
 function placeName(x: number, z: number): string {
   if (inRect(RECTS[1], x, z) || inRect(RECTS[2], x, z)) return "Calle Elena · covered walkway";

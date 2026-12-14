@@ -135,6 +135,8 @@ export async function buildCoast(
     new THREE.BoxGeometry(gate.opening + 0.08, 0.62, 0.62),
     new THREE.MeshStandardMaterial({ color: 0xd9c4a4 }),
   );
+  // The paving falls east through the gateway. Match the apron at both jambs.
+  sill.geometry.applyMatrix4(new THREE.Matrix4().makeShear(-0.13, 0, 0, 0, 0, 0));
   sill.name = "guillermo-sill";
   sill.position.set(gx, gate.floor + 0.025 - 0.31, gz);
   sill.rotation.y = -Math.atan2(az, ax);
