@@ -1,6 +1,6 @@
 # Starting the Villacana pilot queue
 
-Use one Codex session per worker. The first successful claim creates the coordination branch. No persistent service or GitHub Actions change is required. GitHub must allow atomic pushes and merge commits. Use Git, Python 3.10+ and an authenticated GitHub CLI with repository access.
+Use one Codex session per worker. Run `python3 scripts/pilot_queue.py status` to check the live queue. No persistent service or GitHub Actions change is required. GitHub must allow atomic pushes and merge commits. Use Git, Python 3.10+ and an authenticated GitHub CLI with repository access.
 
 ## Copy into each new session
 
@@ -9,6 +9,8 @@ Use one Codex session per worker. The first successful claim creates the coordin
 ## One-time setup
 
 Use the same version of the tool across all workers. Publish it to the pilot through one reviewed setup PR before dispatch. Authorise the reserved ledger branch `pilot/coordination` and numbered `pilot/issue-N` branches. Keep other work off those refs. The ledger has no files. Its commit messages hold the issue markers, reserved resources and waiting order. Never check it out as a base.
+
+The coordinator runs `python3 scripts/pilot_queue.py init --manual 382=pilot/B0-baseline --manual 383=pilot/W1-383-planter` once to seed existing work. Open manual tickets hold their scopes until GitHub shows the issue as closed. Repeating init leaves the ledger unchanged. Refresh the pilot and repeat final review if a manual merge changes the base.
 
 This is a cooperative protocol. GitHub permissions, required checks and protected branches are unchanged. Writers that bypass this tool can still interfere. Keep all pilot merges in this queue. There is no automatic job creation or background monitoring. A running worker handles its own job.
 

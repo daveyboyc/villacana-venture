@@ -71,7 +71,28 @@ def snapshot():
     state = json.loads(git("show", "-s", "--format=%B", old)) if old else {
         "version": 1, "claims": {}, "queue": []}
     require(state["version"] == 1, "Unknown queue format")
+    manual = [k for k, v in state["claims"].items() if "manual" in v]
+    if manual:
+        rows = issues()
+        for key in manual:
+            if rows.get(int(key), {}).get("state") == "closed":
+                del state["claims"][key]
     return remote, old, state
+
+
+def initialize(entries):
+    remote, old, state = snapshot()
+    if old:
+        print("Queue already initialized")
+        return
+    rows = issues() if entries else {}
+    for entry in entries:
+        key, _, branch = entry.partition("=")
+        require(key.isdecimal() and int(key) in SCOPE and str(int(key)) == key
+                and int(key) in rows and branch in remote, "Expected tracked N=pilot/branch")
+        if rows[int(key)]["state"] == "open":
+            state["claims"][key] = dict(manual=branch, resources=SCOPE[int(key)].split())
+    require(publish(None, state), "Concurrent initialization, inspect status")
 
 
 def publish(old, state, extra=()):
@@ -127,6 +148,7 @@ def preflight(directory, branch):
 def claim(directory, extra=()):
     for _ in range(12):
         remote, old, state = snapshot()
+        require(old, "Coordinator must initialize the queue first")
         base = fetch(BASE)
         require(git("rev-parse", "HEAD") == base, "Start from the latest pilot HEAD")
         require(not git("status", "--porcelain"), "Start from a clean checkout")
@@ -279,7 +301,8 @@ def land(pr_number, base, head, timeout, review):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["status", "claim", "reserve", "land", "leave", "finish"])
+    parser.add_argument("action", choices=["init", "status", "claim", "reserve", "land", "leave", "finish"])
+    parser.add_argument("--manual", action="append", default=[])
     parser.add_argument("--path")
     parser.add_argument("--resource", action="append", default=[])
     parser.add_argument("--pr", type=int)
@@ -293,8 +316,11 @@ def main():
         url = git("remote", "get-url", *flags, "--all", "origin")
         require(url.removesuffix(".git") in ["https://github.com/" + REPO, "git@github.com:" + REPO],
                 "Use the Villacana origin for both fetch and push")
-    if args.action == "status":
-        remote, _, state = snapshot()
+    if args.action == "init":
+        initialize(args.manual)
+    elif args.action == "status":
+        remote, old, state = snapshot()
+        require(old, "Queue has not been initialized")
         print(json.dumps(state, indent=2))
         print("Eligible in priority order")
         for n, resources in choose(issues(), remote, state["claims"]):

@@ -29,6 +29,22 @@ class QueueTest(unittest.TestCase):
         q.git("remote", "add", "origin", str(Path("../remote").resolve()))
         q.git("push", "-q", "origin", q.BASE)
         self.base = q.git("rev-parse", "HEAD")
+        if self._testMethodName not in ("test_atomic", "test_manual"):
+            q.initialize([])
+
+    def test_manual(self):
+        with self.assertRaisesRegex(RuntimeError, "initialize"):
+            q.claim("../new")
+        q.git("push", "-q", "origin", "HEAD:refs/heads/pilot/manual")
+        rows = {n: issue() for n in (382, 383, 384, 399)}
+        with patch.object(q, "issues", return_value=rows):
+            q.initialize(["382=pilot/manual", "383=pilot/manual"])
+            q.initialize([])
+            q.claim("../new")
+            self.assertEqual(set(q.snapshot()[2]["claims"]), {"382", "383", "399"})
+            rows[383]["state"] = "closed"
+            q.claim("../next")
+            self.assertEqual(set(q.snapshot()[2]["claims"]), {"382", "384", "399"})
 
     def test_atomic(self):
         # Two writers read exactly the same initial state. Both request
@@ -121,7 +137,7 @@ class QueueTest(unittest.TestCase):
         with patch.object(q, "issues", return_value={383: issue()}):
             with self.assertRaisesRegex(RuntimeError, "Local branch"):
                 q.claim("../first")
-        self.assertEqual(set(q.refs()), {q.BASE})
+        self.assertEqual(set(q.refs()), {q.BASE, q.LEDGER})
 
     def test_scope(self):
         for path in ["src/app.ts", "index.html", "src/pilot/scene/world.ts", "src/pilot/areas/W2/index.ts",
