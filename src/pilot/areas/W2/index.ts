@@ -1,0 +1,81 @@
+import * as THREE from "three";
+import type { Mats } from "../../scene/materials";
+import { MeshBuilder, type V3 } from "../../util/mesh";
+import { axis,end,floor,offset,stations } from "./plan";
+
+export function buildW2(m:Mats) {
+  const group=new THREE.Group();
+  group.name="W2";
+  group.position.set(axis.ox,0,axis.oz);
+  group.rotation.y=Math.atan2(-axis.az,axis.ax);
+  const banks=new Map<THREE.Material,MeshBuilder>();
+  function batch(mat:THREE.Material) {
+    if(!banks.has(mat)) banks.set(mat,new MeshBuilder());
+    return banks.get(mat)!;
+  }
+  function box(mat:THREE.Material,a:number,b:number,c:number,d:number,y:number,h:number) {
+    batch(mat).box(a,y,c,b,h,d);
+  }
+  function strip(mat:THREE.Material,a:number,b:number,c:number,d:number,lift=0,follow=false) {
+    const points=[a,...stations.filter(t=>t>a && t<b),b];
+    function v(s:number,t:number):V3 { return [s,floor(s)+lift,t+(follow?offset(s):0)]; }
+    for(let i=1;i<points.length;i++){
+      const u=points[i-1],w=points[i];
+      batch(mat).quadUV(v(u,c),v(u,d),v(w,d),v(w,c),[u,c],[u,d],[w,d],[w,c]);
+    }
+  }
+  strip(m.terracotta,0,end,-1,1,0,true);
+  strip(m.lawn,0,11.45,-6,-1,.07);
+  strip(m.soil,0,15.19,1,3.6,.06);
+  strip(m.soil,15.19,24.2,1,4.8,.06);
+  strip(m.terracotta,11.45,16.3,-1.82,-1);
+  strip(m.terracotta,9.9,11.48,-6,-1,.078);
+  strip(m.terracotta,18.9,20.5,1,4.63,.064);
+  // IMG_2706–07, 2553. Boundary stepped back to a second garden entrance.
+  function wall(a:number,b:number,c:number,d:number,h=2) {
+    box(m.stucco,a,b,c,d,0,floor((a+b)/2)+h);
+  }
+  wall(2.9,3.12,3.6,10.1);
+  for(const s of [6.5,10.84,15.19])wall(s,s+.19,3.6,10.4,1.86);
+  wall(2.9,6.025,3.49,3.71); wall(6.975,15.19,3.49,3.71);
+  wall(15.19,15.41,3.6,4.72);
+  wall(15.19,18.9,4.51,4.73); wall(20.5,24.25,4.51,4.73);
+  box(m.timber,6.025,6.975,3.58,3.67,.73,2.69);
+  box(m.timber,18.9,20.5,4.54,4.65,.6,2.68);
+  wall(11.45,11.69,-6.2,-5.075); wall(11.45,11.69,-4.125,-1.78);
+  box(m.timber,11.54,11.64,-5.075,-4.125,.8,2.75);
+  // Fascia returns and actual voids at the estimated passage and private thresholds.
+  const y=.6;
+  wall(11.69,16.3,-3.52,-1.8,5.68);
+  wall(16.3,20.78,-3.51,-1.5,5.65);
+  wall(23.61,29.54,-3.51,-1.49,5.72);
+  box(m.stucco,20.78,23.61,-3.52,-1.49,3.66,6.31);
+  for(const [a,b] of [[16.3,20.78],[23.61,29.54]]){
+    const c=a>31?-1.81:-1.48;
+    box(m.painted,a,b,c,-1,0,floor(a)+.29);
+    box(m.soil,a+.06,b-.06,c+.02,-1.07,floor(a)+.29,floor(a)+.30);
+  }
+  wall(29.54,29.68,-3.51,-1.8,5.77);wall(32,34.2,-3.51,-2.27,5.77);
+  box(m.stucco,29.68,32,-3.51,-1.8,3.13,6.31);
+  box(m.terracotta,29.68,32,-3.51,-1.8,y,y+.22);
+  box(m.painted,29.68,30.82,-1.8,-1.25,.5,.68);
+  box(m.painted,29.68,30.82,-2.1,-1.57,.68,.82);
+  batch(m.rubber).quad([30.82,.82,-1.81],[30.82,.54,-1.24],[32,.54,-1.44],[32,.82,-1.81]);
+  wall(24.24,25.01,1.04,3.43,5.68);
+  wall(26.02,28.65,1.04,3.43,5.68);
+  wall(29.84,32.04,1.04,3.43,5.68);
+  for(const [a,b,c] of [[25.01,26.02,1.04],[28.65,29.84,1.04],[32.04,32.94,.66]]){
+    box(m.timberDark,a,b,c+.15,3.42,.45,2.7);
+    box(m.stucco,a,b,c,3.42,2.7,6.26);
+    box(m.terracotta,a,b,c-.06,c+.18,.4,.61);
+  }
+  // D2 owns the tangent arc. The transverse drains are independent of that arc.
+  for(const s of [.45,26.08])strip(m.ironBlack,s-.066,s+.066,-1,1,.002);
+  for(const [mat,b] of banks){
+    const mesh=new THREE.Mesh(b.build(),mat);
+    mesh.name="W2-"+mat.name;
+    mesh.castShadow=mesh.receiveShadow=true;
+    group.add(mesh);
+  }
+  return group;
+}
