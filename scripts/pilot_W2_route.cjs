@@ -1,0 +1,77 @@
+// Run against a Vite checkout with the coordinator patch applied.
+const {chromium}=require("playwright");
+const assert=require("node:assert/strict");
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||"/usr/bin/chromium",args:["--no-sandbox"]});
+  try{
+    const p=await browser.newPage();
+    const base=process.env.PILOT_BASE||"http://localhost:4731";
+    await p.route("**/w2-test",r=>r.fulfill({contentType:"text/html",body:"<!doctype html>"}));
+    await p.goto(base+"/w2-test");
+    const result=await p.evaluate(async()=>{
+      const {Scene,Vector2,Vector3,Raycaster}=await import("/node_modules/three/build/three.module.js");
+      const {buildWorld}=await import("/src/pilot/scene/world.ts");
+      const {Player}=await import("/src/pilot/camera/player.ts");
+      const {PRESETS}=await import("/src/pilot/config.ts");
+      const {at,locate,end,stations}=await import("/src/pilot/areas/W2/plan.ts");
+      const {LANES,RECTS,EVA}=await import("/src/pilot/scene/site.ts");
+      const {toWorld}=await import("/src/pilot/util/geom.ts");
+      const world=await buildWorld(new Scene(),()=>{},PRESETS.performance);
+      world.group.updateMatrixWorld(true);
+      const area=world.group.getObjectByName("W2");
+      if(!area)throw Error("Coordinator patch missing");
+      const errors=[],trips=[];
+      let triangles=0,bytes=0,worst=0;
+      for(const mesh of area.children){
+        triangles+=mesh.geometry.index.count/3;
+        bytes+=mesh.geometry.index.array.byteLength;
+        for(const a of Object.values(mesh.geometry.attributes))bytes+=a.array.byteLength;
+      }
+      const count=()=>[area.children.length,world.emitters.length,world.group.children.length].join("/");
+      const start=count();
+      for(const c of [-.51,0,.51]){
+        for(let i=0;i<=240;i++){
+          const s=.01+(end-.02)*i/240;
+          const [x,z]=at(s,c);
+          if(!world.walkable(x,z))errors.push(["blocked",s,c]);
+          const y=world.groundY(x,z);
+          const ray=new Raycaster(new Vector3(x,y+.35,z),new Vector3(0,-1,0),0,.5);
+          const hit=ray.intersectObject(area,true)[0];
+          const dy=Math.abs((hit?.point.y??-5)-y);
+          worst=Math.max(worst,dy);
+          if(dy>.018)errors.push(["floor",s,c,dy]);
+        }
+        for(let i=1;i<stations.length;i++){
+          const [x,z]=at(stations[i-1],c),[tx,tz]=at(stations[i],c);
+          const vec=new Vector3(tx-x,0,tz-z),len=vec.length();
+          const ray=new Raycaster(new Vector3(x,2.06,z),vec.normalize(),0,len);
+          const hit=ray.intersectObjects([world.arch.group,area],true)[0];
+          if(hit)errors.push(["obstructed",c,hit.object.name,locate(hit.point.x,hit.point.z)]);
+        }
+      }
+      const player=new Player(world);
+      player.teleport(...toWorld(EVA,2.88,0),239,0);
+      for(let loop=0;loop<3;loop++)for(const dir of [-1,1]){
+        const targets=dir===-1?[at(29.5),at(.16)]:[at(29.5),at(end),toWorld(EVA,2.88,0)];
+        for(const [x,z] of targets){
+          let n=0;
+          while(Math.hypot(player.x-x,player.z-z)>.09&&n++<900){
+            player.yaw=Math.atan2(x-player.x,player.z-z);
+            player.update(.04,{move:new Vector2(0,1),lookDX:0,lookDY:0,run:false,crouch:false},0);
+          }
+          if(n>=900)errors.push(["walk",x,z,player.x,player.z]);
+        }
+        trips.push(locate(player.x,player.z)[0]);
+      }
+      for(const s of [2,12,17,25,30,33.4])for(const c of [-1.06,1.06])
+        if(world.walkable(...at(s,c)))errors.push(["private",s,c]);
+      if(world.walkable(...at(-.1)))errors.push(["D2"]);
+      return {errors:errors.slice(0,10),trips,worst,triangles,bytes,start,finish:count(),
+        lanes:LANES.reduce((a,l)=>a+l.pts.length-1,0),rects:RECTS.length};
+    });
+    console.log(result);
+    assert.deepEqual(result.errors,[]);
+    assert.equal(result.start,result.finish);
+    assert(result.lanes<=16 && result.rects<=8);
+  }finally{await browser.close()}
+})();

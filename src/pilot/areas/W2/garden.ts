@@ -37,6 +37,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     }
   }
   function leaf(p:V,a:number,l:number,rise:number,width:number,hue=0){
+    if(l<.001) return;
     const x=Math.cos(a),z=Math.sin(a);
     const q=p.clone().add(new V(x*l,rise,z*l));
     const mid=p.clone().lerp(q,.49);
@@ -71,7 +72,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       bush(new V(s,floor(s)+.05,2.1+random()*.49),.4+random()*.48,.31,18,1);
   }
   for(const [a,b] of [[16.42,20.64],[23.73,29.43],[32.12,34.13]]){
-    for(let s=a;s<b;s+=.26)bush(new V(s,a>32?.66:floor(a)+.26,a>32?-1.97:-1.26),.31+random()*.41,.17,12,random()<.5?2:1);
+    for(let s=a;s<b;s+=.26)bush(new V(s,a>32?.66:floor(a)+.26,a>32?-1.97:-1.26),.33+random()*.43,.17,14,random()<.5?2:1);
   }
   // IMG_2549 loquat-like tree. Forks carry each finer tier, including overhanging crowns.
   function crown(p:V,angle:number,len:number,depth:number,r:number){
@@ -80,12 +81,26 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     if(depth){
       for(let i=0;i<3;i++)crown(q,angle+i*2.1+random(),len*.66,depth-1,r*.56);
     }else{
-      for(let i=0;i<4;i++)spray(p.clone().lerp(q,.25*(i+1)),.235,9);
+      for(let i=0;i<4;i++)spray(p.clone().lerp(q,.25*(i+1)),.267,12);
     }
   }
-  const base=new V(17.34,.87,-1.31),fork=new V(17.21,2.42,-1.21);
+  // Potted broadleaf in the back corner of IMG_2709.
+  const pot=new V(31.47,.82,-3.05);
+  const vessel=batch(m.pot);
+  for(let j=0;j<20;j++){
+    const pt=(k:number,r:number,y:number):V3=>[pot.x+Math.cos(k*Math.PI/10)*r,y,pot.z+Math.sin(k*Math.PI/10)*r];
+    vessel.quad(pt(j,.18,.82),pt(j,.265,1.24),pt(j+1,.265,1.24),pt(j+1,.18,.82));
+    vessel.quad(pt(j,.27,1.19),pt(j,.27,1.26),pt(j+1,.27,1.26),pt(j+1,.27,1.19));
+    batch(m.soil).quad(pt(j,.002,1.24),pt(j,.27,1.24),pt(j+1,.27,1.24),pt(j+1,.002,1.24));
+  }
+  const hub=new V(31.39,2.01,-2.91);
+  stem(pot,hub,.042);
+  for(let k=0;k<8;k++)crown(hub,k*2.4,.257,1,.018);
+  bush(new V(31.47,1.21,-3.05),.32,.21,14);
+  const base=new V(17.34,.87,-1.31),fork=new V(17.21,2.62,-1.21);
   stem(base,fork,.149,.108);
-  for(let i=0;i<6;i++)crown(fork,i*1.04,.56+random()*.33,3,.081);
+  for(let k=0;k<12;k++)crown(fork,k*2.4,.32+random()*.2,2,.028);
+  for(let i=0;i<6;i++)crown(fork,i*1.04,.66+random()*.33,3,.081);
   // Fanned Strelitzia clump, not spherical crown cards.
   for(let k=0;k<5;k++){
     const root=new V(9.23+random()*.51,.83,-2.98+random()*.5);
@@ -100,6 +115,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   // Trained climbing stems. Terminal clusters share nodes with the finer twigs.
   function vine(root:V,tip:V,spread:V,colour:number){
     const join=root.clone().lerp(tip,.68);
+    if(root.x>33)join.set(34.25,2.86,-2.02);
     join.x-=.16;stem(root,join,.032);stem(join,tip,.024);
     for(const dir of [-1,1]){
       let p=tip;
@@ -109,13 +125,13 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
         for(let k=0;k<6;k++){
           const e=q.clone().add(new V(random()*.38-.19,random()*.66-.36,random()*.36-.18));
           stem(q,e,.004);spray(e,.136,9);spray(q.clone().lerp(e,.49),.113,5);
-          if(colour && random()<.5)spray(e,.082,7,colour);
+          if(colour && random()<.71)spray(e,.099,9,colour);
         }
         p=q;
       }
     }
   }
-  for(const [x,c,f] of [[3.56,3.36,1],[8.46,3.32,2],[12.35,3.32,1],[16.63,4.37,0],[22,4.33,1],[27.6,1.24,1]])
+  for(const [x,c,f] of [[3.56,3.36,1],[8.46,3.32,2],[12.35,3.32,1],[16.63,4.37,0],[22,4.33,1],[27.6,1.018,1]])
     vine(new V(x,floor(x),c),new V(x,floor(x)+2.06,c-.04),new V(1.81,0,0),f);
   vine(new V(28.87,.86,-1.22),new V(28.68,3.68,-1.19),new V(1.49,0,0),1);
   vine(new V(33.73,.66,-2.05),new V(34.33,2.96,-.89),new V(0,0,1.32),1);

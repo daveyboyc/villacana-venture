@@ -1,7 +1,7 @@
 import type {Material} from "three";
 import type {Mats} from "../../scene/materials";
 import type {MeshBuilder} from "../../util/mesh";
-import {floor,offset,end} from "./plan";
+import {floor} from "./plan";
 export type Batch=(mat:Material)=>MeshBuilder;
 export type Box=(mat:Material,a:number,b:number,c:number,d:number,y:number,h:number)=>void;
 export function fittings(m:Mats,batch:Batch,box:Box) {
@@ -66,6 +66,27 @@ export function fittings(m:Mats,batch:Batch,box:Box) {
     const s=29.69+i*.055, u=(s-30.845)/1.17;
     box(white,s,s+.0555,-2.08,-1.765,3.12-.63*(1-Math.sqrt(1-u*u)),3.15);
   }
+  box(m.terracotta,29.67,30.82,-1.58,-1.24,.68,.695);
+  box(m.terracotta,29.67,30.82,-1.8,-1.56,.82,.835);
+  box(m.terracotta,28.65,29.84,.918,1.23,.71,.725);
+  box(m.terracotta,28.65,29.84,1.216,1.96,.87,.885);
+  for(const [a,b] of [[24.24,25.01],[26.02,28.42],[29.84,32.04]]){
+    box(white,a,b,.947,1.08,.41,.91);
+    box(white,a,b,.932,1.08,.91,.938);
+  }
+  box(white,31.41,31.91,-3.501,-3.48,1.04,1.42);
+  box(m.steel,31.45,31.87,-3.481,-3.474,1.08,1.385);
+  box(iron,31.95,32.02,-1.88,-1.21,2.95,3.006);
+  box(iron,31.85,32.09,-1.46,-1.2,2.86,2.95);
+  box(m.lanternPane,31.88,32.06,-1.43,-1.22,2.59,2.86);
+  box(iron,31.855,32.08,-1.45,-1.19,2.54,2.59);
+  for(const x of [31.86,32.056])for(const z of [-1.44,-1.226])box(iron,x,x+.02,z,z+.02,2.58,2.89);
+  // Round cast cover in front of the porch, IMG_2709.
+  for(let k=0;k<32;k++){
+    const a=k*Math.PI/16,b=(k+1)*Math.PI/16;
+    const ring=(t:number,r:number):[number,number,number]=>[29.99+Math.cos(t)*r,.556,-.63+Math.sin(t)*r];
+    for(const [r,t] of [[.001,.137],[.14,.17],[.172,.192]])batch(m.timberBench).quad(ring(a,r),ring(b,r),ring(b,t),ring(a,t));
+  }
   for(const [a,b,c] of [[0,9.88,-1.06],[0,5.95,1.06],[7.05,18.9,1.06],[20.5,24.24,1.06]]){
     for(let s=a;s<b;s+=.54){
       const t=Math.min(b,s+.54);
@@ -81,9 +102,9 @@ export function fittings(m:Mats,batch:Batch,box:Box) {
   for(const [s,c,w] of [[2.6,-1.9,.63],[2.2,-2.7,.57],[31.92,.24,.29],[30.7,-.08,.26]]){
     const y=floor(s)+(s<4?.075:.007);
     box(iron,s-w/2,s+w/2,c-w*.42,c+w*.42,y-.03,y);
-    box(m.steel,s-w*.46,s+w*.46,c-w*.38,c+w*.38,y,y+.004);
+    box(m.timberBench,s-w*.46,s+w*.46,c-w*.38,c+w*.38,y,y+.004);
   }
-  for(const [s,c] of [[10.6,-1.8],[2.2,-3.35],[1.8,-2.4]]){
+  for(const [s,c] of [[9.77,-1.58],[2.2,-3.35],[1.8,-1.76]]){
     const y=floor(s), h=s===1.8?2.83:.61;
     box(m.ironGreen,s-.065,s+.065,c-.065,c+.065,y,y+h);
     box(m.lanternPane,s-.11,s+.11,c-.11,c+.11,y+h-.16,y+h+.042);
@@ -96,6 +117,4 @@ export function fittings(m:Mats,batch:Batch,box:Box) {
       box(m.steel,s-.16,s+.16,c-.02,c+.086,y+2.28,y+2.39);
     }
   }
-  const rim=batch(white);
-  rim.quad([32,.66,-1+offset(32)],[32,.69,-2.28],[end,.68,-2.28],[end,.68,-1+offset(end)]);
 }

@@ -13,13 +13,16 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   float fine=vnoise2(p*184.);
   float mottle=fbm2(p*4.2+id*12.);
   float joint=porch?.004:.014;
-  float edge=t.edge+(fine-.5)*.004;
+  float chips=smoothstep(.68,.84,vnoise2(p*39.))*(1.-smoothstep(.004,.019,fw));
+  float edge=t.edge+(fine-.5)*.004-.009*chips;
   float clay=smoothstep(joint-.65*fw,joint+.65*fw+.002,edge);
   float lip=smoothstep(.011,.026,edge);
   vec3 col=mix(vec3(.42,.164,.095),vec3(.61,.295,.182),id);
   col*=.79+.37*mottle+.09*fine;
   float pits=smoothstep(.78,.91,fine)*(1.-smoothstep(.003,.012,fw));
   float wear=fbm2(p*2.6+4.);
+  col=mix(col,vec3(.7,.47,.32),(.14+.28*chips)*(1.-lip));
+  col*=1.-.29*smoothstep(.60,.78,fbm2(p*7.+id*8.));
   col*=1.-.48*pits-.28*smoothstep(.61,.79,wear);
   vec3 mortar=vec3(.37,.348,.305)*(.75+fine*.44);
   s.albedo=mix(mortar,col,clay);
@@ -35,5 +38,24 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   }
   s.ao=1.-.38*smoothstep(.84,1.,abs(uv.y))*(1.-step(1.001,abs(uv.y)));
   s.rough=.91-.24*clay+.09*mottle;
+  return s;
+}`});
+
+// Fine irregular limewash. The foot tracks the W2 grade rather than sea level.
+export const lime=()=>pilotMaterial({key:"eva-lime",surface:`
+PS pilotSurface(vec3 wp,vec2 uv,vec3 n) {
+  PS s=newPS();
+  vec2 q=abs(n.y)>.8?wp.xz:vec2(dot(wp.xz,vec2(-n.z,n.x)),wp.y);
+  float along=dot(wp.xz-vec2(-167.692,120.859),vec2(.855634,-.517582));
+  float y=wp.y-(.81-.2*smoothstep(10.,18.,along)-.1*smoothstep(18.,35.,along));
+  float grain=vnoise2(q*108.);
+  float drag=fbm2(q*vec2(16.,2.4));
+  float wash=fbm2(q*2.35);
+  float dirt=(1.-smoothstep(.01,.22+drag*.19,y))*step(abs(n.y),.6);
+  s.albedo=vec3(.921,.907,.86)*(.934+.091*wash+.042*grain);
+  s.albedo*=1.-dirt*(.15+drag*.24);
+  s.ao=1.-.48*exp(-max(0.,y)*10.);
+  s.height=.0021*wash+.0007*grain+.0008*drag;
+  s.rough=.86+.08*wash;
   return s;
 }`});
