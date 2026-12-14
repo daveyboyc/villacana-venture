@@ -1,3 +1,4 @@
+import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import junction from "../../../data/elena_junction_details.json";
 import bedsSouth from "../../../data/elena_south_beds.json";
 import { lawns } from "./south";
@@ -361,11 +362,19 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   leafBall(tx,1.65,tz,0.65,820,1,leafS,0.08);
   obstacles.push({x:tx,z:tz,r:0.14});
   // 1. Beds: clipped hedges, flowering shrubs, monstera / clivia clumps, fan palms (IMG_2686, 2540, 2973, 2967).
+  // The legacy generator shares one random stream across all areas.
+  // Consume replaced candidates so W1 cannot reshuffle B0's gardens.
+  const discardPlant = () => checkpoint([
+    ...[leafS,hedgeS,bigLeafS,bractS,flowerS,fanS,featherS,bladeS,tuftS,petalS,dryS,herbS]
+      .flatMap(sc=>[sc.mats,sc.cols]),
+    obstacles,emitters,cores,mounds,trunks,palmTrunks,hedgeCores,wires.idx
+  ]);
   const beds = archi.beds;
   let run = 0;
   for (let i = 0; i < beds.length; i++) {
     const b = beds[i];
     if (b.width < 0.3) continue;
+    const undo=b.lane==="cervantes" && replaceBeds(b.x,b.z) ? discardPlant() : undefined;
     const prev = beds[i - 1];
     const contiguous = prev && prev.lane === b.lane && Math.hypot(prev.x - b.x, prev.z - b.z) < 0.9;
     run = contiguous ? run + 1 : 0;
@@ -479,6 +488,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       // low mounded ground cover
       leafBall(b.x, 0.18, b.z, 0.3, 90, 0, leafS, 0.07);
     }
+    undo?.();
   }
 
   // 1b. Blown petals and dry leaves tucked into the wall-floor corners of the walkway and Calle Miguel
@@ -529,6 +539,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     if (len < 1) continue;
     const ux = dx / len;
     const uz = dz / len;
+    const [s,o]=station(...c.p);
+    const undo = s>8 && s<26.1 && Math.abs(o)<2.3 ? discardPlant() : undefined;
     const masses = Math.max(1, Math.floor(len / 3.2));
     for (let k = 0; k < masses; k++) {
       if (rng() > 0.8 && c.base === undefined) continue;
@@ -581,6 +593,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       }
       emitters.push({ x: bx, z: bz, kind: "cicada" });
     }
+    undo?.();
   }
 
   // 3. Trees and palms at the registry prop positions (public/map/skeleton.json props) and backdrop skyline.
@@ -673,7 +686,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tree(-157.2, 61.8, 4.0, 2.2, true);
   tree(-139.0, 47.0, 5.0, 3.0, false);
   tree(-166.5, 79.7, 4.2, 2.4, true);
-  for (const [x, z, h] of [[-188.4, 75.6, 9], [-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12], [-190.0, 12.0, 10]] as const) tallPalm(x, z, h);
+  const discardPalm=discardPlant();
+  tallPalm(-188.4,75.6,9); // superseded by the low fan palm in IMG_3088
+  discardPalm();
+  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12], [-190.0, 12.0, 10]] as const) tallPalm(x, z, h);
   for (const [x, z, h] of [[-187.5, 22.0, 9], [-187.0, 18.0, 8.5], [-133.5, 56.0, 8], [-178.0, 86.0, 9.5], [-160.5, 70.5, 8]] as const) cypress(x, z, h);
   // bird of paradise and yucca by the pool
   const agave = (x: number, z: number, s: number) => {

@@ -1,5 +1,6 @@
 import { buildSouth, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
+import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
 import garden from "../../../data/cervantes_garden_door.json";
 import north from "../../../data/elena_north.json";
 import walls from "../../../data/lane_walls.json";
@@ -663,6 +664,11 @@ export function buildArchitecture(M: Mats): Architecture {
         }
         const passageWall = inRect(RECTS[0], mx, mz, 0.6) || inRect(RECTS[1], mx, mz, 0.8) || inRect(RECTS[3], mx, mz, 0.8);
         if (passageWall) kind = "back";
+        // Keep procedural candidates in their original order for B0's seeded
+        // foliage stream. Discard only the geometry covered by the W1 front.
+        const replaced = replaceFront(mx,mz);
+        const undo = replaced ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
+          IRON_SMOOTH,TILE_MOUTHS,lanterns,STAINS]) : undefined;
         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
         // how deep the house runs behind this wall (for the roof pitch)
         let depth = 0.2;
@@ -690,6 +696,7 @@ export function buildArchitecture(M: Mats): Architecture {
         } else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
         } else if (len > 0.3) parapet(B, e);
+        undo?.();
       }
     }
     // chimney on larger pitched houses
@@ -1201,10 +1208,13 @@ export function buildArchitecture(M: Mats): Architecture {
             const o = l.front + 0.13;
             const c0 = a[0] + d[0] * ((s0 + s1) / 2) + n[0] * o;
             const c1 = a[1] + d[1] * ((s0 + s1) / 2) + n[1] * o;
+            const undo = l.id==="cervantes" && replaceBeds(c0,c1)
+              ? checkpoint([B.stucco.idx,B.painted.idx]) : undefined;
             const h = 1.85;
             B.stucco.obox(c0, c1, d[0], d[1], s1 - s0, 0.26, -0.02, h);
             B.painted.obox(c0, c1, d[0], d[1], s1 - s0 + 0.02, 0.32, h, h + 0.06);
             B.painted.obox(c0, c1, d[0], d[1], s1 - s0, 0.2, h + 0.06, h + 0.12);
+            undo?.();
             const pA: P2 = [a[0] + d[0] * s0 + n[0] * l.front, a[1] + d[1] * s0 + n[1] * l.front];
             const pB: P2 = [a[0] + d[0] * s1 + n[0] * l.front, a[1] + d[1] * s1 + n[1] * l.front];
             climbers.push({ p: pA, q: pB, n: [-n[0], -n[1]], top: h + 0.1 });
@@ -1224,8 +1234,9 @@ export function buildArchitecture(M: Mats): Architecture {
           const traced = l === EVA_LANE || l === SOUTH_LANE && (i > 0 || sm > 29.6 || sm < (side > 0 ? 18.6 : 10.0));
           const lawnEdge = l.id === "cervantes" && side < 0 && alongSouth(kx,kz);
           if (gardenGap || lawn || traced || lawnEdge) kerbOk = false;
-          if (kerbOk && runK === null) runK = s;
-          if (!kerbOk) flushK(s);
+          const newKerb = l.id === "cervantes" && replaceBeds(kx,kz);
+          if (kerbOk && !newKerb && runK === null) runK = s;
+          if (!kerbOk || newKerb) flushK(s);
           const wx = a[0] + d[0] * sm + n[0] * (l.front + 0.15);
           const wz = a[1] + d[1] * sm + n[1] * (l.front + 0.15);
           let wallOk = !inMass(wx, wz) && !inPassage(wx, wz) && !onPaving(wx, wz, 0.3);

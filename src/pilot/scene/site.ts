@@ -12,6 +12,7 @@ import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 
 import beds from "../../../data/elena_south_beds.json";
 import north from "../../../data/elena_north.json";
+import { w1Ground } from "../areas/W1/plan";
 import steps from "../../../data/cervantes_elena_steps.json";
 import walkway from "../../../data/elena_walkway.json";
 import gate from "../../../data/elena_gated_entry.json";
@@ -168,6 +169,8 @@ export function evaHeight(a: number,c: number) {
   return 0.5*a/sw.end;
 }
 export function groundY(x: number, z: number): number {
+  const w1 = w1Ground(x,z);
+  if (w1 !== undefined) return w1;
   const [a, c] = toLocal(WALK, x, z);
   if (a >= 0 && a <= WALK_LEN && Math.abs(c) <= WALK_HW) return walkwayFloorAt(a, c);
   if (inEntrance(a, c)) return WALK_FLOOR + THRESHOLD;

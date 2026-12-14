@@ -1,3 +1,5 @@
+import { buildW1 } from "../areas/W1";
+import { atGrille, b0Run, w1Walk } from "../areas/W1/plan";
 import sw from "../../../data/middle_pool_steps.json";
 import { inMiddlePool, onPoolDeck } from "./poolPlan";
 import walkway from "../../../data/elena_walkway.json";
@@ -144,7 +146,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   };
   strip(RAMP, 0, RUN, -0.77, 0.02, 0, RISE);
   RISERS.forEach((a,i) => strip(RAMP, a, RISERS[i+1] ?? RUN, 0.02, 0.77, RISE * (i+1) / RISERS.length));
-  strip(RAMP, RUN, 39.4, -1.12, 1.12, RISE);
+  group.add(buildW1(M,gmat));
+  strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   strip(MIGUEL, -0.9, MIGUEL_LEN, -MIGUEL_HW, MIGUEL_HW, RISE + 0.001);
   // Southwest approach: IMG_2333 has steps only on the north half.
   strip(EVA,0,sw.end,-0.64,sw.across[0],0,0.5);
@@ -198,7 +201,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     const [eva,side] = toLocal(EVA,x,z);
     if (eva>=0 && eva<sw.end && (side < -0.6 || side > sw.across[1]) && Math.abs(side)<1.4) return false;
     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
-    if (!ok) return false;
+    if (atGrille(x,z) || (!ok && !w1Walk(x,z))) return false;
     if (z>89 && z<101 && x<-134 && x>-140 &&
         (pointInPoly(x,z,westPlanter) || distToPolyline(x,z,westPlanter)<0.22)) return false;
     const [ia,ic] = toLocal(INNER,x,z);
