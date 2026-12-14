@@ -36,3 +36,9 @@ npm run build
 python3 scripts/check_placement_changes.py --base origin/main
 npm run test:layout
 ```
+
+## Independent trial review
+
+Reviewer A compared the map, photographs, grades and generated views. The initial lamps fell inside parking stalls. The revised feet clear the painted kerb by 6 cm. On `d522d38` the reviewer passed provisional detail and the open turn. The effective fork width grows from 1.45 to 1.83 m across the first 0.56 m. A later finish correction carries the Eva mulch into the crescent. The rounded profile is still an estimate. No second drain was inferred.
+
+Reviewer B found an exposed wedge beneath the road seen from Eva and two bare cuts around the W1 apron. The revised low, reverse and approach views passed the construction retest. B ran an additional 81 pairs of probes straddling the curved collision margin, nine longitudinal rays and both loops. All 1,987 floor samples passed in the isolated test. Repetition in the crowns and distant road scenery remains visible. The local tests used software Chromium. Physical phones and thermal performance remain untested.

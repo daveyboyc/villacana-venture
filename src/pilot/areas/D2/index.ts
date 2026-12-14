@@ -7,7 +7,7 @@ import type { Mats } from "../../scene/materials";
 import { MeshBuilder, type V3 } from "../../util/mesh";
 import { point } from "../W1/plan";
 import { at } from "../W2/plan";
-import { paving } from "../W2/surfaces";
+import { mulch, paving } from "../W2/surfaces";
 import { edgeAt, mouth, fork, grade, local, ramp, road, street } from "./plan";
 
 // Dedicated metric mesh. No additions to the shared ground uniform tables.
@@ -255,7 +255,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     return [x, y, z];
   }
   const wall = batch(m.painted),
-    earth = batch(m.soil);
+    earth = batch(mulch());
   const sections = [
     1, 1.07, 1.14, 1.21, 1.28, 1.35, 1.42, 1.49, 1.56, 3.6, 5.3,
   ];
