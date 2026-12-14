@@ -1,6 +1,8 @@
-# W1 reproducibility and limits
+# W1 first implementation · reproducibility and limits
 
-Start two Vite dev servers, one on unmodified e6dac00 and one with both patches. Run from the patched checkout, with Playwright and a Chromium executable available. The checks import Three through Vite. Use the dev server for this reason.
+These figures describe 185e3ac. For the later review and new tests see [completion.md](completion.md).
+
+Start two Vite dev servers, one on unmodified e6dac00 and one on the integrated branch. Run from the patched checkout, with Playwright and a Chromium executable available. The checks import Three through Vite. Use the dev server for this reason.
 
 ```sh
 PILOT_BASE=http://localhost:4731 node scripts/pilot_W1_views.cjs /tmp/before midday before
