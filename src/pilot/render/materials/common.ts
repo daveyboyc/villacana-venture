@@ -155,6 +155,22 @@ const INDIRECT = /* glsl */ `
   // warm bounce off the sunlit terracotta: from below in the open, weaker and floor-led inside the passages
   vec3 pBounce = uGroundBounce * uBounce * ( ( 0.3 - 0.25 * nWorld.y ) * ( 1.0 - 0.6 * pCov ) + pCov * ( 0.2 - 0.14 * nWorld.y ) );
   iblIrradiance += mix( pEnvD + pBounce, mix( flatAmb, pIrr, uBounce ), pInside );
+  // White walls across the narrow W1 bed return light into deep shade.
+  vec2 wAxis=normalize(vec2(.859,-.512));
+  vec2 wRel=vPWorld.xz-vec2(-194.62,82.22);
+  float ws=dot(wRel,wAxis);
+  float wo=abs(dot(wRel,vec2(-wAxis.y,wAxis.x)));
+  float wSky=smoothstep(5.,12.,ws)*(1.-smoothstep(24.,29.,ws));
+  wSky*= (1.-smoothstep(1.9,3.,wo))*(1.-smoothstep(2.6,5.4,vPWorld.y));
+  iblIrradiance+=vec3(2.9,2.86,2.70)*wSky*uBounce*(1.-.5*uSkyWarm);
+  // W2: broad skylight reflected by the white garden walls. Fade before B0.
+  vec2 evaRel = vPWorld.xz - vec2(-167.692,120.859);
+  float evaS = dot(evaRel,vec2(.855634,-.517582));
+  float evaC = dot(evaRel,vec2(.517582,.855634));
+  float evaFill = smoothstep(-1.,2.,evaS)*(1.-smoothstep(33.8,35.3,evaS));
+  evaFill *= 1.-smoothstep(3.7,5.,abs(evaC));
+  iblIrradiance += vec3(1.,.985,.954)*evaFill*(.65+.35*nWorld.y)
+    * (1.35+2.9*max(uSunDir.y,0.))*uBounce;
   // Diffuse daylight from both mouths of Elena. The baked probes do not
   // account for the white plaster ceiling or the reflected courtyard light.
   vec2 rel = vPWorld.xz - uCoverA[0].xy;

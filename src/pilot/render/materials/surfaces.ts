@@ -42,6 +42,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float rFine = 1.0 - smoothstep(0.003, 0.008, fw);
   float vert = step(abs(wn.y), 0.7);
   float yf = wp.y - stuccoFloor(wp);
+  vec2 westRel=wp.xz-vec2(-194.62,82.22);
+  vec2 westDir=normalize(vec2(.859,-.512));
+  float ws=dot(westRel,westDir);
+  float wo=dot(westRel,vec2(-westDir.y,westDir.x));
+  // Include the whole terminal return, otherwise the floor datum jumps
+  // halfway along its exposed west face.
+  bool returnWall=ws>11.45 && ws<11.76 && ((wo>.78 && wo<3.31) || (wo< -1.85 && wo> -3.16));
+  bool planterWall=ws>6.38 && ws<10.12 && wo< -.99 && wo> -2.4;
+  bool westWall=returnWall || planterWall || (ws>11.45 && ws<25.66 && wo>.78 && wo<1.92);
+  if(westWall) yf=wp.y-(planterWall ? mix(.95,.57,clamp((ws-6.4)/3.7,0.,1.)) : .59);
   // tonal blotches: old lime coats, patched and re-washed
   float big = fbm2(q * 0.33 + vPSeed * 17.0);
   float blot = fbm2(q * 0.9 + 3.7 + vPSeed * 5.0);
@@ -70,14 +80,15 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float tw = max(fw * 1.5, 0.012);
   float foot = 1.0 - smoothstep(tideY - tw, tideY + tw, yf);
   float tide = (1.0 - smoothstep(0.0, 0.035 + tw, abs(yf - tideY))) * 0.7;
+  if(westWall){ foot*=.15; tide*=.12; }
   float footMott = 0.75 + 0.5 * fbm2(q * vec2(4.0, 9.0) + 2.0);
   base = mix(base, base * vec3(0.36, 0.3, 0.22) * footMott, foot * vert);
   base = mix(base, vec3(0.4, 0.3, 0.18), tide * 0.7 * vert);
   // a pale salt bloom just above the tide line: the contrast that makes the damp band read at a distance
   float salt = (1.0 - smoothstep(0.0, 0.035 + tw, abs(yf - tideY - 0.045))) * (0.6 + 0.4 * vnoise2(vec2(q.x * 6.0, 1.0)));
-  base = mix(base, vec3(0.96, 0.95, 0.91) * uTint, salt * 0.45 * vert);
+  base = mix(base, vec3(0.96, 0.95, 0.91) * uTint, salt * (westWall?.09:.45) * vert);
   float splash = (1.0 - smoothstep(0.0, 0.12, yf)) * vert;
-  base = mix(base, base * vec3(0.55, 0.5, 0.43), splash * 0.7);
+  base = mix(base, base * vec3(0.55, 0.5, 0.43), splash * (westWall?.27:.7));
   // water-stain streaks running down from window sills and wall postboxes
   float stain = 0.0;
   if (vert > 0.5) {
@@ -105,14 +116,21 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float sill1 = (1.0 - smoothstep(0.0, 0.9, 0.82 - yf)) * step(yf, 0.82);
   float sill2 = (1.0 - smoothstep(0.0, 1.4, 3.5 - yf)) * step(yf, 3.5) * step(1.8, yf);
   float drip = run * max(sill1, sill2) * vert;
+  // W1: no hard-edged generic sill marks across a solid patio wall.
+  if(westWall) {
+    float fromCap=(ws<15.42?2.49:6.26)-wp.y;
+    drip=run*(1.-smoothstep(0.,.62,fromCap))*.46*vert;
+    if(ws<15.42) base*=1.-.21*exp(-abs(fromCap)*8.);
+  }
   // streaks running down from the copings and lantern brackets (top of the ground floor)
   float topRun = smoothstep(0.55, 0.85, vnoise2(vec2(q.x * 5.0, 3.0 + vPSeed * 7.0))) * smoothstep(1.4, 2.6, yf) * (1.0 - smoothstep(2.6, 3.2, yf));
   topRun *= 0.5 + 0.5 * vnoise2(vec2(q.x * 9.0, q.y * 1.2));
-  drip = max(drip, topRun * vert);
+  if(!westWall) drip = max(drip, topRun * vert);
   base = mix(base, base * vec3(0.5, 0.43, 0.32), drip * 0.95);
   // patches where the limewash has flaked off: crisp-edged, slightly sunken, greyer render beneath
   float flakeN = fbm2(q * 2.4 + vPSeed * 11.0 + 31.0);
   float flake = smoothstep(0.785, 0.8, flakeN) * vert;
+  if(westWall) flake*=.27;
   base = mix(base, vec3(0.66, 0.62, 0.55) * uTint, flake * 0.85);
   float grime = smoothstep(0.7, 0.95, vnoise2(vec2(q.x * 2.2, q.y * 0.18) + 4.0)) * smoothstep(0.6, 3.0, yf) * vert;
   base = mix(base, base * vec3(0.8, 0.76, 0.68), grime * 0.5);
@@ -465,6 +483,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if(upperEva) {
     grid=eva+vec2(0.0,0.19);
   }
+  // W1: one grid over the old and new meshes. The transverse path
+  // and the Miguel portal trim mark the two changes of paving.
+  vec2 w1Axis=normalize(vec2(.859,-.512));
+  vec2 w1p=p-vec2(-194.62,82.22);
+  vec2 w1=vec2(dot(w1p,w1Axis),dot(w1p,vec2(-w1Axis.y,w1Axis.x)));
+  // The inlaid passage only starts past the aggregate strip at the
+  // south edge. Keep the full northern margin continuous past the arch.
+  bool inlaid=kind==2. && w1.y>.84;
+  // IMG_2264 / 3094: continue the same four columns past the Miguel
+  // jamb to the physical break at the top of the existing Elena ramp.
+  bool west=wp.y>.53 && w1.x>1.99 && w1.x<44.14 && w1.y> -1.51 && w1.y<1.15 && !inlaid;
+  if(west) kind=1.0;
   float rough = 0.9, h = 0.0, glaze = 0.0;
   vec3 c;
   if (kind > 0.5 && kind < 1.5) {
@@ -475,11 +505,37 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     bool branch = abs(sg.y) < 0.76 && sg.x<31.5;
     if (branch && sg.x >= 0.0) grid = sg;
     float pitch = 0.42;
+    if(west) {
+      bool apron=w1.x<11.50;
+      pitch=apron?.40:.36;
+      grid=vec2(w1.x-(apron?10.10:11.50),w1.y+(apron?.92:.72)-1.5*pitch);
+      edgeD=(apron?1.035:.835)-abs(w1.y);
+      apronEdge=1.;
+    }
     c = terracottaTile(grid + vec2(0.0,1.5 * pitch), pitch, 0.0, rough, h);
+    if(west) {
+      c*=vec3(.84,.90,.99);
+      Tile cell=tileLattice(grid+vec2(0.,1.5*pitch),vec2(pitch),0.);
+      float joint=.005+.003*vnoise2(p*27.);
+      float mortar=1.-smoothstep(joint,joint+.005+g_fw,cell.edge);
+      float scale=fbm2(p*8.+hash21(cell.id)*13.);
+      c*=.84+.32*scale;
+      bool ramp=w1.x<10.10;
+      if(ramp) c=mix(c,vec3(.74,.51,.36),.36+.21*vnoise2(p*4.));
+      float jointStrength=mix(.42,1.,resolved(.024));
+      c=mix(c,(ramp?vec3(.70,.64,.55):vec3(.48,.45,.405))*(.84+.32*scale),mortar*jointStrength);
+      // Aggregate crosses the lane under the drain and separates the
+      // two tile modules at the transverse path. No clipped half-joints.
+      if(abs(w1.x-10.10)<.082 || abs(w1.x-11.50)<.056 || w1.x>44.08 || w1.x<2.10) edgeD=0.;
+    }
     float edge = 1.0 - smoothstep(0.115 - g_fw, 0.12 + g_fw, edgeD);
     float border = edge * smoothstep(-0.01,0.025,apronEdge);
     float grit = mix(0.5, vnoise2(p * 165.0),resolved(0.013));
-    c = mix(c, vec3(0.295,0.282,0.255) * (0.7 + 0.6 * grit),border);
+    if(west) {
+      float stone=mix(.5,vnoise2(p*96.),resolved(.019));
+      grit=.62*stone+.38*grit;
+      c=mix(c,vec3(.39,.365,.33)*(.48+1.04*grit),border);
+    } else c = mix(c, vec3(0.295,0.282,0.255) * (0.7 + 0.6 * grit),border);
     h = mix(h, (grit - 0.5) * 0.003,border);
     rough = mix(rough - 0.08,0.94,border);
     float damp = (1.0 - smoothstep(0.0, 0.16, edgeD)) * smoothstep(0.35, 0.65, fbm2(p * 1.5));
