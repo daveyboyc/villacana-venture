@@ -206,16 +206,18 @@ vec3 junctionClay(vec2 p, float pitch, out float rough, out float h) {
   float grain=(vnoise2(local*137.)-.5)*fine;
   float pits=smoothstep(.80,.94,grain+.5);
   float wear=fbm2(local*9.);
-  float wash=smoothstep(.49,.73,wear+grain*.15);
-  vec3 clay=mix(vec3(.35,.145,.102),vec3(.59,.295,.18),id);
-  clay=mix(clay,vec3(.68,.49,.34),.10+.45*wash);
-  clay*=(.78+.42*wear+.18*grain)*(1.-.7*pits);
+  // Broad worn faces with broken patches of pale slip, as in IMG_2342.
+  float wash=smoothstep(.47,.65,wear+grain*.17);
+  float dark=smoothstep(.58,.7,1.-wear+.09*grain);
+  vec3 clay=mix(vec3(.372,.185,.15),vec3(.56,.288,.202),id);
+  clay=mix(clay,vec3(.69,.51,.38),.08+.36*wash);
+  clay*=(.8+.4*wear+.18*grain)*(1.-.65*pits-.21*dark);
   float edge=t.edge+.003*grain+.004*(vnoise2(p*47.)-.5);
   float aa=max(.001,g_fw*.55);
   float joint=(1.-smoothstep(.008-aa,.011+aa,edge))*resolved(.052);
   float lip=1.-smoothstep(.009,.022,edge);
-  vec3 lime=vec3(.43,.37,.295)*(.78+.37*wear+.42*grain);
-  rough=mix(.67+.16*wear,.95,joint);
+  vec3 lime=vec3(.49,.45,.395)*(.75+.37*wear+.58*grain);
+  rough=mix(.73+.15*wear,.95,joint);
   h=(.00032*grain-.0007*pits-.0011*lip-.0016*joint)*resolved(.021);
   return mix(clay*(1.-.23*lip),lime,joint);
 }
@@ -494,8 +496,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 verge = vec2(dot(riseStart,uphill),dot(riseStart,vec2(-uphill.y,uphill.x)));
   if(kind==0.0 && verge.x > -0.8 && verge.x < 4.2 && verge.y < -0.7 && verge.y > -3.0) kind=4.0;
   // Same frame as the ramp mesh. Fill the shoulder up to the white return.
-  bool foot=verge.x>-.16 && verge.x<3.01 && verge.y> -1.06 && verge.y<.78;
-  if(foot) kind=1.;
+  bool foot=verge.x>-.16 && verge.x<3.01 && verge.y> -1.079 && verge.y<.78;
+  // The tile apron continues to the planted edge on the east side.
+  bool mouth = sg.x>-.35 && sg.x<9.97 && sg.y>-.99 && sg.y<.71;
+  bool entry=verge.x> -2.65 && verge.x<0. && verge.y> -1.08 && verge.y<1.02;
+  if(foot || mouth || entry) kind=1.;
   vec2 evaAxis = uEva.zw;
   vec2 eve = p-uEva.xy;
   vec2 eva = vec2(dot(eve,evaAxis),dot(eve,vec2(-evaAxis.y,evaAxis.x)));
@@ -526,7 +531,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     // IMG_2201: three full columns and a narrow aggregate margin.
     // The margin ends where the paving widens, with a flush mortar joint.
     edgeD = max(0.0,-clayEdge);
-    // South branch starts at a flush cross-joint beside the lawn.
+    // Keep the normal south grid beyond the lawn.
     bool branch = abs(sg.y) < 0.76 && sg.x<31.5;
     if (branch && sg.x >= 0.0) grid = sg;
     float pitch = 0.42;
@@ -537,27 +542,56 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       edgeD=(apron?1.035:.835)-abs(w1.y);
       apronEdge=1.;
     }
-    // Four columns up the incline, three along Elena. Keep the existing
-    // Elena grid origin, including where the local clay finish fades out.
-    bool southRun=branch && sg.x>=0.;
-    if(foot && verge.x>=0. && !southRun) {
-      pitch=.36;
-      // Two wider ramp tiles meet the narrower step pair at the divider.
-      float across=verge.y-.02;
-      grid=vec2(verge.x-.12,across*(across<0. ? pitch/.47 : 1.)-1.5*pitch);
-      edgeD=min(min(1.035+verge.y,.855-verge.y),min(verge.x+.01,3.06-verge.x));
-      apronEdge=1.;
-    }
+    // IMG_2328 and 2263: the landing turns into Elena without an
+    // aggregate cross-strip. Count courses from the two flush lids.
+    vec2 seedOffset=vec2(0.);
     vec2 tileP=grid+vec2(0.,1.5*pitch);
     float localFinish=1.-smoothstep(3.,6.,length(verge));
+    if(mouth) localFinish=max(localFinish,1.-smoothstep(6.,9.96,sg.x));
+    bool incline=foot && verge.x>=0.;
+    if(incline) {
+      // IMG_2262: two full squares and a cut beside the white divider.
+      // The step nosings hide the reset at the start of each new tread.
+      pitch=.397;
+      float across=verge.y+.965;
+      float row=(verge.x-.12)*pitch/.41;
+      if(verge.y>=.02) {
+        across=verge.y+.176;
+        float start=verge.x>=1.45 ? 1.545 : (verge.x>=.92 ? 1.015 : (verge.x>=.4 ? .495 : .11));
+        row=verge.x-start;
+      }
+      tileP=vec2(row,across);
+      edgeD=min(min(1.082+verge.y,.793-verge.y),min(verge.x+.008,3.07-verge.x));
+      apronEdge=1.;
+    } else if(verge.x<0. && verge.x> -5. && verge.y<1.03 && verge.y> -11.1) {
+      // Same grout lines on both arms. Ease the surveyed angle difference
+      // into the lane, preserving its old grid outside the junction.
+      vec2 phase=vec2(.725-verge.y,verge.x+.30)/.36;
+      float elbow=smoothstep(.2,2.,sg.x);
+      phase=mix(phase,vec2(sg.x+1.725,sg.y-.233)/.36,elbow);
+      // Integer cycle offsets align grout with the remote grids. Offset
+      // only the legacy shader's seed, never the colour across the elbow.
+      bool downLane=sg.x>1.;
+      float blend=downLane ? smoothstep(5.,9.96,sg.x) : smoothstep(2.45,5.,-verge.x);
+      vec2 origin=downLane ? vec2(-8.,2.) : vec2(91.,27.);
+      if(downLane && mouth) tileP=sg+vec2(0.,1.5*pitch);
+      seedOffset=origin*pitch;
+      tileP=mix(phase*pitch+seedOffset,tileP,blend);
+      if(mouth || entry) {
+        float approach=min(1.19+verge.y,.84-verge.y);
+        // Keep the pebbled margin over the outside grout line.
+        float lane=min(sg.y+.955,.67-sg.y);
+        edgeD=max(approach,lane);
+        apronEdge=1.;
+      }
+    }
     c=terracottaTile(tileP,pitch,0.,rough,h);
     if(localFinish>0.) {
       float jr,jh;
-      vec3 jc=junctionClay(tileP,pitch,jr,jh);
+      vec3 jc=junctionClay(tileP-seedOffset,pitch,jr,jh);
       c=mix(c,jc,localFinish);
       rough=mix(rough,jr,localFinish);
       h=mix(h,jh,localFinish);
-      if(branch && abs(sg.x)<.045) edgeD=0.;
       if(foot && abs(verge.x)<.11) edgeD=0.;
     }
     if(west) {
@@ -590,11 +624,15 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     rough -= 0.25 * damp;
     // IMG_2262/2355 show a single iron channel at the stair foot.
     // Keep its frame and slots on the same surface as the sloping paving.
-    if(foot && abs(verge.x)<.074 && verge.y> -1.02 && verge.y<.75) {
+    if(foot && abs(verge.x)<.074 && verge.y> -1.055 && verge.y<.75) {
       float rib=abs(fract(verge.y/.031)-.5);
       float slot=(1.-smoothstep(.23,.34,rib))*(1.-smoothstep(.048,.057,abs(verge.x)));
       slot=mix(.42,slot,resolved(.04));
-      c=vec3(.152,.087,.062)*(.8+.4*grit)*(1.-.94*slot);
+      float rim=smoothstep(.056,.061,abs(verge.x))*(1.-smoothstep(.065,.072,abs(verge.x)));
+      float seam=1.-smoothstep(.001,.004,abs(fract(verge.y/.465)-.5)*.465);
+      c=vec3(.17,.102,.074)*(.68+.55*grit+.65*rim)*(1.-.94*slot)*(1.-.8*seam);
+      float stud=length(vec2(abs(verge.x)-.061,mod(verge.y+.2325,.465)-.2325));
+      c+=vec3(.16,.135,.1)*(1.-smoothstep(.004,.008,stud))*resolved(.018);
       rough=.74;
       h=-.001-.002*slot;
     }

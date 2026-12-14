@@ -565,6 +565,7 @@ function fbox(mb: MeshBuilder, f: Frame, a0: number, a1: number, c0: number, c1:
 }
 
 export function buildArchitecture(M: Mats): Architecture {
+  const aggregate = new MeshBuilder();
   const group = new THREE.Group();
   group.name = "architecture";
   const evaWalls = new MeshBuilder();
@@ -1061,15 +1062,15 @@ export function buildArchitecture(M: Mats): Architecture {
       climbers.push({p:toWorld(wallFrame,a,-0.13),q:toWorld(wallFrame,a+2.12,-0.13),
         n:[-wallFrame.cx,-wallFrame.cz],top:2.75,base:1.25});
     // IMG_2355: one transverse casting, shaded in the ramp surface.
-    for(const c of [-0.21,0.21]){
-      fbox(B.ironB,RAMP,-1.66,-1.26,c-0.19,c+0.19,0,0.005);
-      fbox(B.painted,RAMP,-1.645,-1.275,c-0.175,c+0.175,0.005,0.008);
-      for (let i=0;i<7;i++) fbox(B.ironB,RAMP,-1.62,-1.3,c+i*0.046-0.14,c+i*0.046-0.137,0.008,0.01);
+    // IMG_2328: two inset pebbled lids in neighbouring tile bays.
+    for(const c of [-.535,-.175]){
+      fbox(B.ironB,RAMP,-1.015,-.665,c-.175,c+.175,0,.004);
+      fbox(aggregate,RAMP,-1.004,-.676,c-.164,c+.164,.004,.006);
     }
     RISERS.forEach((s,i)=>{
       const h = RISE*(i+1)/RISERS.length;
       fbox(B.painted,RAMP,s,RISERS[i+1]??RUN,0.02,0.78,0,h-0.005);
-      fbox(B.painted,RAMP,s-0.016,s+0.095,0.01,0.78,h-0.043,h+0.004);
+      fbox(aggregate,RAMP,s-0.016,s+0.095,0.01,0.78,h-0.043,h+0.004);
     });
   }
   buildSouth(B,M,group,signs,climbers);
@@ -1187,6 +1188,12 @@ export function buildArchitecture(M: Mats): Architecture {
           const c0 = a[0] + d[0] * ((s0 + s1) / 2) + n[0] * (l.hw + 0.06);
           const c1 = a[1] + d[1] * ((s0 + s1) / 2) + n[1] * (l.hw + 0.06);
           const y = groundY(c0,c1);
+          // The swept planter in buildSouth owns the entire stair-side
+          // return, including the short stretch just before the grate.
+          if (l.id==="cervantes" && side>0 && (i===2 || (i===1 && s0>len-1.3))) {
+            runK=null;
+            return;
+          }
           if(l.id === "cervantes" && i === 2) {
             const point=(s:number,off:number,h:number):[number,number,number] =>
               [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
@@ -1316,6 +1323,7 @@ export function buildArchitecture(M: Mats): Architecture {
     m.name = "tile-mouths";
     group.add(m);
   }
+  add(aggregate, M.junctionStone, true, "elena-inserts");
   add(B.ceramic, M.ceramicBlue, false, "ceramic");
   add(B.awning, M.awning, true, "awnings");
   add(B.shutterG, M.timberGreen, true, "shutters-green");

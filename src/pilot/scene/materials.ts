@@ -35,6 +35,36 @@ export function makeMats() {
     bulb: S.lanternGlass(55),
     foliageCore: S.foliageInterior(),
     brass: S.brass(),
+    lawnLime: pilotMaterial({
+      key: "elena-rim",
+      surface: `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+  PS s = newPS();
+  float grain = vnoise(wp*185.);
+  float mottling = fbm2(wp.xz*13.+wp.y*5.);
+  float stain = (1.-smoothstep(.015,.095,uv.y+.025*(mottling-.5)))*(1.-max(0.,wn.y));
+  float chips = smoothstep(.65,.83,.7*grain+.3*mottling);
+  float dirt = smoothstep(.49,.73,mottling+.24*(grain-.5))*(1.-smoothstep(.02,.082,uv.y));
+  s.albedo = mix(vec3(.88,.835,.75),vec3(.32,.265,.19),min(1.,.78*stain+chips*.38+.54*dirt))
+             *(.8+.22*mottling+.14*grain);
+  s.rough=.91;
+  s.height=.00075*grain+.0011*mottling-.001*chips;
+  return s;
+}`,
+    }),
+    junctionStone: pilotMaterial({
+      key: "elena-aggregate",
+      surface: `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+  PS s = newPS();
+  float grit = vnoise(wp*410.);
+  float stone = smoothstep(.20,.66,vnoise(wp*295.));
+  s.albedo = mix(vec3(.138,.127,.11),vec3(.66,.64,.58),stone)*(.82+.40*grit);
+  s.rough=.94;
+  s.height=.001*(grit+stone);
+  return s;
+}`,
+    }),
     lawn: pilotMaterial({
       key: "elena-turf",
       surface: `
