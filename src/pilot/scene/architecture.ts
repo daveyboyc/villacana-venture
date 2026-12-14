@@ -1,3 +1,4 @@
+import { fronts as gardenFronts } from "../areas/MP2/plan";
 import { lime } from "../areas/W2/surfaces";
 import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
 import { buildSouth, lawns } from "./south";
@@ -361,13 +362,18 @@ function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
   if (L < 2.4) return;
   const bays = Math.max(1, Math.floor((L - 0.6) / 2.7));
   const step = L / bays;
+  // Replace only the ground opening on the two mapped garden faces.
+  const fitted = gardenFronts.some(({ facade }) =>
+    [e.p, e.q].every(([x, z]) => facade.some(([u, v]) => Math.hypot(x - u, z - v) < 0.001)));
   const twoStorey = e.H > 4.5;
   for (let b = 0; b < bays; b++) {
     const uc = step * (b + 0.5);
     const r = rng();
-    if (r < 0.62) {
+    // Keep the shutter draw even on replaced bays so later façades stay stable.
+    const closed = r < 0.62 && rng() < 0.55;
+    if (!fitted && r < 0.62) {
       windowUnit(B, box, uc, 0.8, 1.0, 2.0);
-      if (rng() < 0.55) {
+      if (closed) {
         // closed green louvred shutters
         shutter(B, box, uc - 0.41, uc - 0.01, 1.01, 1.99, 0.03, B.shutterG);
         shutter(B, box, uc + 0.01, uc + 0.41, 1.01, 1.99, 0.03, B.shutterG);
@@ -376,7 +382,7 @@ function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
         shutter(B, box, uc - 0.98, uc - 0.56, 1.01, 1.99, 0.0, B.shutterG);
         shutter(B, box, uc + 0.56, uc + 0.98, 1.01, 1.99, 0.0, B.shutterG);
       }
-    } else if (r < 0.8) {
+    } else if (!fitted && r < 0.8) {
       windowUnit(B, box, uc, 0.5, 1.45, 1.95);
       reja(B, box, uc, 0.5, 1.45, 1.95, 0.1);
     }
