@@ -121,7 +121,7 @@ export function buildW1(M: Mats, ground: THREE.Material) {
   soil.quad(wall, lip, lipEnd, wallEnd);
   soil.quad(wall, wallEnd, v(25.78, -1.9, 0), v(24.95, -1.9, 0));
   soil.quad(lip, v(24.95, -0.94, 0), v(25.78, -0.82, 0), lipEnd);
-  box("soil", 25.78, 29.2, -1.9, -0.82, 0, 0.69);
+  box("soil", 25.78, 29.65, -1.9, -0.82, 0, 0.69);
   kerb.quad(v(25.78, -0.758, 0), v(25.78, -0.878, 0), back, end);
   box("painted", 11.49, 11.6, -1.89, -0.99, 0, 0.707);
   // Capped returns on both sides of the crossing. Keep clear of the shutter hood.

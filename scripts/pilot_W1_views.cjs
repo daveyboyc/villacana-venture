@@ -12,6 +12,7 @@ const views = {
   hedgeEast: [27.8, -0.43, 30, -43],
   hedgeWest: [30.55, -0.43, 268, -41],
   hedgeEnd: [29.2, -0.52, 329, -67],
+  hedgeCrown: [29.65, -0.52, 329, -67],
   planterEnd: [25.9, -0.52, 329, -67],
   eave: [20,-.42,123,59],
   rim: [11.3,.44,296,-24],
@@ -100,7 +101,7 @@ if (process.env.SWEEP) {
           // Probe the rendered soil from wall to inner rim, including the
           // previously exposed paving just beyond the 25.78 m return.
           const soil = scene.getObjectByName("W1-soil");
-          for (let i = 0; i < 88; i++) {
+          for (let i = 0; i < 97; i++) {
             const s = 24.923 + i * 0.049;
             const edge = -0.99 + 0.112 * Math.max(0, Math.min(1, (s - 24.95) / 0.83));
             for (const o of [-1.88, -1.38, edge - 0.01]) {
