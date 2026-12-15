@@ -1085,6 +1085,47 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tallPalm(-111.8,89.3,8.7);
   cypress(-115.2,86.8,5.4);
 
+  // IMG_2361 and 2202. Woody stems climb the private face of the gate.
+  // Estimate the hidden roots inside the planted beds. Keep the middle
+  // open, with a larger flowering spray on the north (right) pier.
+  // Append to existing batches so earlier instance seeds remain stable.
+  const gateVine = mulberry32(23612202);
+  for (const side of [-1, 1]) {
+    const point = (a: number, c: number, y: number): [number, number, number] => {
+      const [x,z] = toWorld(WALK, WALK_GARDEN.a0 + a, side*c);
+      return [x, WALK_FLOOR + y, z];
+    };
+    const root = point(.58, 1.18, 0);
+    const knee = point(.26, 1.09, 1.19);
+    const fork = point(.205, .99, 2.28);
+    trunk(...root, ...knee, .031, .019);
+    trunk(...knee, ...fork, .019, .013);
+    const count = side > 0 ? 6 : 3;
+    for (let j = 0; j < count; j++) {
+      const c = .24 + .77*j/(count-1);
+      const bloom = side > 0 && (j === 2 || j === 4 || j === 5);
+      const over = point(.095, c+.08, 2.47 + gateVine()*.055);
+      const end = point(-.21, c, bloom ? 2.74 + gateVine()*.26 : 2.45 + gateVine()*.12);
+      trunk(...fork, ...over, .01, .007);
+      trunk(...over, ...end, .007, .004);
+      const tip = point(-.25, c-.08, end[1]-WALK_FLOOR-.16);
+      trunk(...end, ...tip, .004, .002);
+      // Thin leaves along the cane rather than a solid crown on the coping.
+      for (const [from,to] of [[over,end],[end,tip]]) {
+        for (let k = 0; k < 29*D; k++) {
+          const t = gateVine();
+          const x = from[0] + t*(to[0]-from[0]);
+          const y = from[1] + t*(to[1]-from[1]);
+          const z = from[2] + t*(to[2]-from[2]);
+          place(leafS, x,y,z, gateVine()*3, k*2.4, gateVine()*6, range(gateVine,.064,.125),
+            green(gateVine,1).multiplyScalar(range(gateVine,.78,1.68)));
+          if (bloom && k%4 === 0)
+            place(bractS, x,y,z, gateVine()*6, gateVine()*6, gateVine()*6, .078, magenta(gateVine));
+        }
+      }
+    }
+  }
+
   // 4. Meshes.
   const out = [
     leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
