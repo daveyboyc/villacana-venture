@@ -370,17 +370,22 @@ const INDIRECT = /* glsl */ `
     iblIrradiance += plaster * yard * (3.+canopy*17.);
   }
   // Saucer and canopy shadow for the pair at the arch and the four
-  // smaller pots on the court edges. Coordinates match scene/props.
+  // white beds on the court edges. Coordinates match scene/props.
   if (east>7.4 && east<12.4 && across<1.72 && vPWorld.y<2.) {
     float side = dot(rel,vec2(-axis.y,axis.x));
     vec2 q = vec2(east,side);
     float largePot = length(vec2(east-8.25,across-1.));
-    float smallPot = min(min(length(q-vec2(9.55,-.91)),length(q-vec2(10.08,.92))),
-                         min(length(q-vec2(11.15,-.93)),length(q-vec2(11.55,.94))));
-    float radius = min(largePot,smallPot/.7);
-    float contact = (1.-smoothstep(.18,.39,radius))*(1.-smoothstep(.41,.57,vPWorld.y));
+    // Distance to the rectangular plinth, including the four corners.
+    // The two rows are staggered. Select the nearer row by side.
+    vec2 plinth = vec2(.339,.198);
+    vec2 front = side<0. ? vec2(9.55,-.91) : vec2(10.08,.92);
+    vec2 rear = side<0. ? vec2(11.15,-.93) : vec2(11.55,.94);
+    float distBed = min(length(max(abs(q-front)-plinth,vec2(0.))),
+                        length(max(abs(q-rear)-plinth,vec2(0.))));
+    float contact = max(1.-smoothstep(.18,.39,largePot),1.-smoothstep(0.,.135,distBed))
+      *(1.-smoothstep(.41,.56,vPWorld.y));
     float lowerLeaves = smoothstep(.72,.99,vPWorld.y)*(1.-smoothstep(1.18,1.73,vPWorld.y));
-    float shade = 1.-smoothstep(.34,.66,min(largePot,smallPot));
+    float shade = 1.-smoothstep(.34,.66,min(largePot,distBed+.22));
     iblIrradiance *= 1.-.77*contact-.66*shade*lowerLeaves;
   }
 #else
