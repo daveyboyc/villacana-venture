@@ -1,3 +1,5 @@
+import { buildD2 } from "../areas/D2";
+import { daliWalk } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
 import { frontageWalk, local as frontageLocal } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
@@ -118,6 +120,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
             upper.vertex([x1,0,z1],normal,RUN,0));
   RISERS.forEach((a,i) => strip(RAMP, a, RISERS[i+1] ?? RUN, 0.02, 0.77, RISE * (i+1) / RISERS.length));
   group.add(buildW1(M,gmat));
+  group.add(buildD2(M));
   group.add(buildMP2(M,q.foliageDensity));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south
@@ -191,7 +194,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     const [eva,side] = toLocal(EVA,x,z);
     if (eva>=0 && eva<sw.end && (side < -0.6 || side > sw.across[1]) && Math.abs(side)<1.4) return false;
     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
-    ok = frontageWalk(x,z) || (access(x,z) ?? ok);
+    ok = daliWalk(x,z) || frontageWalk(x,z) || (access(x,z) ?? ok);
     if (atGrille(x,z) || (!ok && !w1Walk(x,z))) return false;
     if (z>89 && z<101 && x<-134 && x>-140 &&
         (pointInPoly(x,z,westPlanter) || distToPolyline(x,z,westPlanter)<0.22)) return false;
