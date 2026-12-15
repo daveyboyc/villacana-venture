@@ -3,6 +3,7 @@ import { garden } from "../areas/W1/garden";
 import { buildEvaGarden } from "../areas/W2";
 import type { Mats } from "./materials";
 import { BOUNDS, BACKDROP } from "../area";
+import { start as eastStart, end as eastEnd } from "../areas/E1/plan";
 import { street } from "../areas/D2/plan";
 import { point, seam } from "../areas/W1/plan";
 import { at, end } from "../areas/W2/plan";
@@ -40,6 +41,7 @@ const joins = {
   eva: at(0),
   east: at(end),
   south: gate(0, 0),
+  alberto: point(eastStart, 0),
 };
 type Join = keyof typeof joins;
 interface Section {
@@ -51,7 +53,8 @@ interface Section {
 
 // Resident mesh floors use their own metric grids and consume no T1 slots.
 export const sections: Section[] = [
-  { id: "B0", bounds: BOUNDS, joins: ["cervantes", "east", "south"], surface: b0 },
+  { id: "B0", bounds: BOUNDS, joins: ["cervantes", "east", "south", "alberto"], surface: b0 },
+  { id: "E1", bounds: extent([joins.alberto, point(eastEnd, 0)], 6), joins: ["alberto"] },
   { id: "W1", bounds: extent([joins.west, joins.cervantes, point(29, -2)], 4), joins: ["west", "cervantes"] },
   {
     id: "D2",
