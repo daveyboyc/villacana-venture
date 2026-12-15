@@ -102,8 +102,23 @@ export function buildProps(M: Mats, archi: Architecture): Props {
   const saucerGeo = lathe([[0, 0], [0.22, 0], [0.27, 0.035], [0.255, 0.04], [0.2, 0.012], [0, 0.012]], 24);
   // IMG_2520, 2519, 2690. The south pot carries the heavier lime bloom.
   // Last two profile stations form a recessed soil surface inside the lip.
-  const hallPot = lathe([[0,0],[0.17,0],[0.18,0.023],[0.185,0.07],[0.245,0.41],
-    [0.265,0.417],[0.272,0.476],[0.268,0.486],[0.249,0.486],[0.232,0.436],[0,0.436]], 32);
+  const hallProfile: [number, number][] = [[0,0],[0.17,0],[0.18,0.023],[0.185,0.07],[0.245,0.41],
+    [0.265,0.417],[0.272,0.476],[0.268,0.486],[0.249,0.486],[0.232,0.436],[0,0.436]];
+  const hallPot = lathe(hallProfile, 32);
+  // LatheGeometry stores a full profile per wedge. Collect the last quad
+  // of every wedge into a single soil draw, preserving triangle winding.
+  const indices = hallPot.getIndex()!.array;
+  const stride = (hallProfile.length - 1) * 6;
+  const clay: number[] = [], soil: number[] = [];
+  for (let i = 0; i < indices.length; i += stride) {
+    const end = i + stride;
+    clay.push(...indices.subarray(i, end - 6));
+    soil.push(...indices.subarray(end - 6, end));
+  }
+  hallPot.setIndex(clay.concat(soil));
+  hallPot.clearGroups();
+  hallPot.addGroup(0, clay.length, 0);
+  hallPot.addGroup(clay.length, soil.length, 1);
   const hallClay = pilotMaterial({
     key: "elena-arch-clay",
     surface: `PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
@@ -121,9 +136,6 @@ export function buildProps(M: Mats, archi: Architecture): Props {
       return s;
     }`,
   });
-  hallPot.clearGroups();
-  hallPot.addGroup(0, 9 * 32 * 6, 0);
-  hallPot.addGroup(9 * 32 * 6, 32 * 6, 1);
   const pot = (x: number, y: number, z: number, big: boolean, flower: PlantBall["flower"] = "none", glazed = false, hallSide = 0) => {
     const m = hallSide && big ? new THREE.Mesh(hallPot, [hallClay, M.soil]) : new THREE.Mesh(glazed ? glazedPot : big ? potGeo : smallPot, glazed ? M.ceramicBlue : M.pot);
     m.position.set(x, y + (hallSide ? 0.012 * (big ? 1 : 0.7) : 0.03), z);
