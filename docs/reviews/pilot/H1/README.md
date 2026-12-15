@@ -35,6 +35,11 @@
 
 17. ddc80a2 removed the duplicate tops of four clay support boxes under the tiled walk and retained the sides. Pass 14 showed plain clay covering the mosaic at return frames 37 and 40. Render the H1 round trip at 216 × 288, performance, midday, 60 movement updates per second, 15 ticks per image. Walk for ticks 0–341 and 480–821, turn 180° by a cosine ease over ticks 351–471, end at tick 840. Check the floor from ticks 540–630. Keep both the head-on and off-centre checks. The new step wear and lower sill attenuation change appearance only.
 
+18. b177dc9 localised the fan palm shading. Matched midday and golden H12 improved to 7.4 and 7.2. The material is shared by some nearby blades. H7 remained pixel-identical. H3 showed no perceptible change.
+19. 05c47a9 recovered the paired upper windows from standing and offset views. IMG_2202 and 2521 support the two blind arches on the right. B held the projecting grille because its supports stopped short of the wall.
+20. 70c92c2 embedded the six mounts and joined the side stiles. 96741ee added two blank dark inserts. B found an open underside above the shutter and at the ledges.
+21. 8a9c402 closed the undersides, left 25 mm clearance to the crown and passed 440 underside probes. Independent checks found no through gaps in 254,400 front and back samples of this wall. The 14 route legs matched pass 18. Retain the closed gates in IMG_2361 and the existing private stops.
+
 ## Provisional photographic fits
 
 The owner authorised estimates from existing photographs. Continue refinement with these values until better evidence is available. No measured survey, parcel update or public access change is implied.
@@ -50,6 +55,8 @@ The owner authorised estimates from existing photographs. Continue refinement wi
 - H6 lantern station 19.78 m, offset +0.954 m and height 2.04–2.431 m, frosted panes, returned plaster band and thirteen hedge crowns are provisional fits to IMG_2974. The canopy over the west gate uses two inferred boughs near hall stations 10.48 and 11.06 m. IMG_2203 informs the curved east limbs and shoots. The lion tiles are estimated at 70 mm across, 73 mm pitch. Their use on the other cream borders is provisional.
 
 - IMG_2459 informs light scuffs wrapping around 40 mm lips. IMG_2461 informs the curved woody fork and clusters beside the grille. IMG_2800 informs pleats on the fan and light through the leaves at the junction. These are reversible estimates. The missing hedge at the far end of the H6 sightline belongs to the north pool terrace, tracked under #451. Preserve the gateway.
+
+- West court estimates in pass 21 supersede the earlier sightline fit. The near gate iron reaches 1.94 m, head 2.00 m and twin crown 2.16 m above the walk. The two right-hand blind reveals are 0.165 m deep, at stations 10.55 and 11.78 m. The shuttered opening is at 12.52 m. The far window head is now at 5.70 m above datum. These values expose the paired upper windows at standing height while preserving the footprint. The low view is still partially occluded. Compare IMG_2202, 2361 and 2521. No identifying lettering is reproduced.
 
 ### Optional survey to refine estimates
 
