@@ -42,9 +42,9 @@ export function borders(
   for (const line of lines) {
     for (const [x, z] of smoothLine(line, 0.29)) {
       growth.shrub(
-        new T.Vector3(x, inland(x, z) + 0.34, z),
+        new T.Vector3(x, inland(x, z) + 0.25, z),
         rng() * 6,
-        0.19 + rng() * 0.12,
+        0.28 + rng() * 0.12,
         0.22,
         1.2,
       );
@@ -64,7 +64,7 @@ export function borders(
         2,
       );
     for (let i = 0; i < 7; i++)
-      growth.shrub(at(20.68 + i * 0.41, side * 1.47, -0.27), i, 1.36, 0.39);
+      growth.shrub(at(20.68 + i * 0.41, side * 1.47, -0.55), i, 1.64, 0.39);
     for (const s of [-0.13, 13.52])
       growth.climber(
         at(s, side * 1.09, -0.17),

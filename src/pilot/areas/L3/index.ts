@@ -210,6 +210,12 @@ export function southGarden(map: Skeleton, inland: Height) {
       .getObjectByName(SOUTH_POOL_PASSAGE.id + "-apron")!
       .removeFromParent();
     arcadeGroup.position.y = Math.min(west, east) - 0.02;
+    // IMG_2978 shows an arched lawn opening above the open iron leaves.
+    const portal = arcadeGroup.getObjectByName(SOUTH_POOL_PASSAGE.id + "-arch-dali")!.clone();
+    const [gx, gz] = passageAt(L - SOUTH_POOL_PASSAGE.arch.thickness, 0);
+    portal.name = "lawn-arch";
+    portal.position.set(gx, east - west, gz);
+    arcadeGroup.add(portal);
     const ground: Height = (x, z) => {
       const [s, q] = local(x, z);
       return s > L ? apron(s, q) : arcade(s);

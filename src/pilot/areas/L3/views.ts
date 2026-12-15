@@ -49,9 +49,9 @@ export const southViews: HeroCam[] = [
     id: "L3S",
     label: "Lawn from Paseo",
     photo: "IMG_2349",
-    x: -82.46,
-    z: 211.83,
-    yaw: 341,
+    x: -75.69,
+    z: 202.94,
+    yaw: 316,
     pitch: -3,
   },
 ].map((h) => ({

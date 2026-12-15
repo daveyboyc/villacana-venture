@@ -17,3 +17,15 @@ Run Vite on port 4833. Set PILOT_BASE=http://localhost:4833 and PLAYWRIGHT_CHROM
 * L3 passed 1,060 reciprocal route samples, max step 2.71 cm, rendered height error 2.30 cm maximum. All 472 water segments stopped movement. Tested 240 apron points allowing mapped rescue ring footprints. Ramp 0.08 m. P2 passed 4,406 adjacent samples. Elena passed.
 * check_south_pool_level.py and check_south_pool_passage.py passed. npm run build passed with chunk warnings. Placement change gate against origin/main passed. npm run test:layout reproduces the known Roam error of 0.16 m at South Dalí. The pilot uses approachSurface directly and the independent local rise test above. Roam remains unchanged.
 * A (accuracy) passed source, layout, levels and filler provisionally after the tiled court was widened. B (construction) walked the 32.7 m route both ways at centre and ±0.32 m. All 28 lateral seam probes and 480 walking points passed with maximum height difference 2.93 cm.
+
+B initially held unsupported roots, including the lawn-side hedge and eleven plants on the western returns. The revised stems extend below the lowest supporting face. B retested all 152 roots against the rendered triangles within 1 mm with zero unsupported. The principal remaining improvement is to replace plain background building shells with photographed apertures after their levels and frontage positions are established.
+
+## Matched views
+
+[Dalí approach](https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html?cam=L3&t=midday) · [Lawn gate](https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html?cam=L3R&t=midday) · [Deck](https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html?cam=L3D&t=midday) · [Palm and sea](https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html?cam=L3P&t=midday)
+
+The first four rows pair the prior coastal scene (left) with L3 (right). Rows show the ramp, courtyard, clover deck and low gate transition (-98,202.3) at yaw 58°, pitch −45°. The last two rows show the new reverse view beside the palm sightline, then the view inland from the Paseo and the Inspect Layout reference model. These are estimated comparisons. The gate, court, ladder rails and beds remain provisional.
+
+![Matched pilot views and Inspect Layout](views.jpg)
+
+B3 integration passed 1,248 samples with tile, deck and pebble audio surfaces. Neither the waterline nor the local passage imports an audio emitter. A further A review of pilot detail identified the sparse palm crown and blank terrace on the right in L3P. Keep photo acceptance open until the terrace, hedge and garden can be compared through calibrated cameras.
