@@ -56,15 +56,15 @@ function signTexture(text: string, w: number): THREE.CanvasTexture {
     }
   }
   if (text === "CALLE DE ELENA" || text === "CALLE MIGUEL 1 19") {
-    const dark = text.includes("MIGUEL");
+    // IMG_2800 and IMG_2967 show white capitals on dark tiles at Elena.
     const width = cw / text.length;
     g.clearRect(0,0,cw,ch);
     g.font = "bold " + Math.round(ch*0.81) + "px Georgia, serif";
     [...text].forEach((letter,i)=>{
       if (letter === " ") return;
-      g.fillStyle = dark ? "#181923" : "#fffced";
+      g.fillStyle = "#181923";
       g.fillRect(i*width+1,0,width-2,ch);
-      g.fillStyle = dark ? "#fffced" : "#171827";
+      g.fillStyle = "#fffced";
       g.fillText(letter,(i+0.5)*width,ch*0.54,width-5);
     });
   }

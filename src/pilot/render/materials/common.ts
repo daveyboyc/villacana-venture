@@ -232,8 +232,13 @@ const INDIRECT = /* glsl */ `
   vec2 lanePos = vPWorld.xz - vec2(-164.75,18.93);
   float station = dot(lanePos,northAxis);
   float lateral = abs(dot(lanePos,vec2(-northAxis.y,northAxis.x)));
+  // IMG_2455 and 2966. Return sky up the two-storey plaque frontage
+  // without brightening the shaded underside of the projecting eaves.
+  float facade = smoothstep(25.,29.,station)*(1.-smoothstep(34.,36.,station))
+    *smoothstep(.45,1.2,dot(lanePos,vec2(-northAxis.y,northAxis.x)))
+    *(1.-smoothstep(.05,.8,-nWorld.y));
   float lane = smoothstep(6.,10.,station)*(1.-smoothstep(35.,38.,station))
-    *(1.-smoothstep(2.1,2.85,lateral))*(1.-smoothstep(3.5,5.,vPWorld.y));
+    *(1.-smoothstep(2.1,2.85,lateral))*(1.-smoothstep(3.5+1.5*facade,5.+1.3*facade,vPWorld.y));
   float liftLane = smoothstep(.12,2.65,vPWorld.y);
   iblIrradiance += laneSky*lane*(1.-inside)*(4.+liftLane*14.)
     *(.68+.32*max(nWorld.y,abs(dot(nWorld.xz,northAxis))));
