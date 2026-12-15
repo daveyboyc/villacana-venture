@@ -1,15 +1,15 @@
 import { Shape, Path, ShapeGeometry, Vector2 } from "three";
 import { point } from "../W1/plan";
 
-// The shared plane would cover the downhill half. Keep the plane's original
-// local coordinates and cut only the inset occupied by the E1 terrain.
-export function insetGround() {
+// The shared plane would cover the downhill half. Keep the terrain cutout
+// independent of the outer extent. Shape y maps to world -z on rotation.
+export function insetGround({ x0, x1, z0, z1 }: { x0: number; x1: number; z0: number; z1: number }) {
   const shape = new Shape(
     [
-      [-85, -85],
-      [-85, 85],
-      [85, 85],
-      [85, -85],
+      [x0, -z1],
+      [x0, -z0],
+      [x1, -z0],
+      [x1, -z1],
     ].map(([x, y]) => new Vector2(x, y)),
   );
   shape.holes.push(
@@ -21,7 +21,7 @@ export function insetGround() {
         [71.7, 3],
       ].map(([s, o]) => {
         const [x, z] = point(s, o);
-        return new Vector2(x + 160, 50 - z);
+        return new Vector2(x, -z);
       }),
     ),
   );

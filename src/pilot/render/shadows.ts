@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { G } from "./globals";
-import { BACKDROP, BOUNDS } from "../area";
+import type { BOUNDS } from "../area";
+import { receivers, groundBounds, sections } from "../scene/sections";
 
 /** Replace three's getShadow with a PCSS: blocker search, penumbra from the solar disc, rotated Vogel PCF. */
 export function installPCSS(): void {
@@ -63,8 +64,8 @@ export interface ShadowFit {
  * bounds); its depth range reaches out to casters in the backdrop that throw long low-sun shadows into the bounds.
  */
 export function fitSunShadow(light: THREE.DirectionalLight, sunDir: THREE.Vector3, size: number, area?: typeof BOUNDS): ShadowFit {
-  const bounds = area ?? BOUNDS;
-  const backdrop = area ?? BACKDROP;
+  const bounds = area ?? receivers;
+  const backdrop = area ?? groundBounds;
   const target = new THREE.Vector3((bounds.x0 + bounds.x1) / 2, 2, (bounds.z0 + bounds.z1) / 2);
   light.target.position.copy(target);
   light.target.updateMatrixWorld();
@@ -76,22 +77,25 @@ export function fitSunShadow(light: THREE.DirectionalLight, sunDir: THREE.Vector
   cam.lookAt(target);
   cam.updateMatrixWorld(true);
   const inv = cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
-  const recv = [bounds.x0 - 3, bounds.x1 + 3];
-  const recvZ = [bounds.z0 - 3, bounds.z1 + 3];
+  // Fit each receiver separately. Projecting a single bounding rectangle
+  // would spend much of the shadow budget on the empty corners between arms.
+  const routes = area ? [area] : sections.map(s => s.bounds);
   let x0 = Infinity,
     x1 = -Infinity,
     y0 = Infinity,
     y1 = -Infinity;
   const v = new THREE.Vector3();
-  for (const x of recv)
-    for (const z of recvZ)
-      for (const y of [area ? -4 : -0.5, 8]) {
-        v.set(x, y, z).applyMatrix4(inv);
-        x0 = Math.min(x0, v.x);
-        x1 = Math.max(x1, v.x);
-        y0 = Math.min(y0, v.y);
-        y1 = Math.max(y1, v.y);
-      }
+  for (const b of routes) {
+    for (const x of [b.x0 - 3, b.x1 + 3])
+      for (const z of [b.z0 - 3, b.z1 + 3])
+        for (const y of [area ? -4 : -0.5, 8]) {
+          v.set(x, y, z).applyMatrix4(inv);
+          x0 = Math.min(x0, v.x);
+          x1 = Math.max(x1, v.x);
+          y0 = Math.min(y0, v.y);
+          y1 = Math.max(y1, v.y);
+        }
+  }
   let zn = Infinity,
     zf = -Infinity;
   for (const x of [backdrop.x0, backdrop.x1])
