@@ -33,6 +33,8 @@
 15. d6f840a restored the H6 lantern and greenery, adjusted light on the palms and hedge bases, and curved the east and west foliage. A identified ten heraldic lions on the doormat surround, superseding the nine floral inserts. The combined design proceeded to pass 16 for visual review.
 16. f1f646e uses a hand-drawn lion facing right from the passage, with ten sky-facing tiles across and eight down each side. Verify against IMG_2523 approaching the door and IMG_2537 looking back from it. Keep the north-west clay backing. Check the H6 lamp bracket, H7 leaves, H12 shadows and both ends of the hall. No changes to walking limits.
 
+17. ddc80a2 removed the duplicate tops of four clay support boxes under the tiled walk and retained the sides. Pass 14 showed plain clay covering the mosaic at return frames 37 and 40. Render the H1 round trip at 216 × 288, performance, midday, 60 movement updates per second, 15 ticks per image. Walk for ticks 0–341 and 480–821, turn 180° by a cosine ease over ticks 351–471, end at tick 840. Check the floor from ticks 540–630. Keep both the head-on and off-centre checks. The new step wear and lower sill attenuation change appearance only.
+
 ## Provisional photographic fits
 
 The owner authorised estimates from existing photographs. Continue refinement with these values until better evidence is available. No measured survey, parcel update or public access change is implied.
@@ -46,6 +48,8 @@ The owner authorised estimates from existing photographs. Continue refinement wi
 - IMG_2202 and 2521 support the white-edged beds. Each 0.70 × 0.42 m rim remains inside a 0.45 m obstacle exclusion radius. Root depth, hedge profile and bed length are inferred. IMG_2361 informs the rear leaf finish, arched caps, upper shutter divisions and lamp. The low arch test uses a 0.95 m eye, archStanding uses 1.62 m. Neither is an exact camera registration.
 
 - H6 lantern station 19.78 m, offset +0.954 m and height 2.04–2.431 m, frosted panes, returned plaster band and thirteen hedge crowns are provisional fits to IMG_2974. The canopy over the west gate uses two inferred boughs near hall stations 10.48 and 11.06 m. IMG_2203 informs the curved east limbs and shoots. The lion tiles are estimated at 70 mm across, 73 mm pitch. Their use on the other cream borders is provisional.
+
+- IMG_2459 informs light scuffs wrapping around 40 mm lips. IMG_2461 informs the curved woody fork and clusters beside the grille. IMG_2800 informs pleats on the fan and light through the leaves at the junction. These are reversible estimates. The missing hedge at the far end of the H6 sightline belongs to the north pool terrace, tracked under #451. Preserve the gateway.
 
 ### Optional survey to refine estimates
 
