@@ -31,6 +31,8 @@ const assert = require("node:assert/strict");
         const misses = [], point = new Vector3(), nearest = new Vector3();
         function checkClearance(v) {
           const [s, c] = local(v);
+          if (eva && s > 26.13 && s < 28.42 && c > 0 && v.y > 0.961 && v.y <= 2.716 &&
+              c >= (v.y < 2.61 ? 1.04 : 1.006)) throw Error("porch wall penetration " + v.toArray());
           if (v.y < (eva ? floor(Math.min(s, end)) : level(s)) + 1.87)
             clearance = Math.min(clearance, Math.abs(c));
         }

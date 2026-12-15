@@ -58,20 +58,20 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       b = e;
     }
   }
-  function leaf(p: V, a: number, l: number, rise: number, width: number, hue = 0, tint = random) {
+  function leaf(p: V, a: number, l: number, rise: number, width: number, hue = 0, tint = random, depth = 1) {
     if (l < 0.001) return;
     const x = Math.cos(a),
       z = Math.sin(a);
-    const q = p.clone().add(new V(x * l, rise, z * l));
+    const q = p.clone().add(new V(x * l, rise, z * l * depth));
     const mid = p.clone().lerp(q, 0.49);
     mid.y += l * 0.21;
     skin.seed = hue + tint();
     for (const side of [-1, 1]) {
-      const wing = mid.clone().add(new V(z * width * side, -width * 0.38, -x * width * side));
+      const wing = mid.clone().add(new V(z * width * side, -width * 0.38, -x * width * side * depth));
       const edge = p
         .clone()
         .lerp(q, 0.81)
-        .add(new V(z * width * side * 0.66, l * 0.08, -x * width * side * 0.66));
+        .add(new V(z * width * side * 0.66, l * 0.08, -x * width * side * depth * 0.66));
       skin.quadUV(
         v(p),
         v(wing),
@@ -84,11 +84,11 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       );
     }
   }
-  function spray(p: V, size: number, n: number, hue = 0) {
+  function spray(p: V, size: number, n: number, hue = 0, depth = 1) {
     const phase = random() * 6;
     for (let j = 0; j < n; j++) {
       const l = size * (0.51 + 0.6 * random());
-      leaf(p, phase + j * 2.4, l, l * (random() * 1.9 - 0.96), l * (hue ? 0.43 : 0.24), hue);
+      leaf(p, phase + j * 2.4, l, l * (random() * 1.9 - 0.96), l * (hue ? 0.43 : 0.24), hue, random, depth);
     }
   }
   function bush(root: V, h: number, r: number, n: number, flower = 0) {
@@ -283,7 +283,8 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     }
   }
   // Trained climbing stems. Terminal clusters share nodes with the finer twigs.
-  function vine(root: V, tip: V, spread: V, colour: number) {
+  function vine(root: V, tip: V, spread: V, colour: number, depth = 1) {
+    const foliage = (p: V, size: number, n: number, hue = 0) => spray(p, size, n, hue, depth);
     const join = root.clone().lerp(tip, 0.68);
     if (root.x > 33) join.set(34.25, 2.98, -2.12);
     join.x -= 0.16;
@@ -296,7 +297,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
           side = i % 2 ? 1 : -1;
         const q = p
           .clone()
-          .add(new V((0.09 + random() * 0.21) * side, 0.21 + random() * 0.19, root.z > 0 ? -0.06 : 0.06));
+          .add(new V((0.09 + random() * 0.21) * side, 0.21 + random() * 0.19, (root.z > 0 ? -0.06 : 0.06) * depth));
         for (let j = 1; j <= 3; j++) {
           const base = p.clone().lerp(q, j / 4);
           const end = base
@@ -305,16 +306,16 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
               new V(
                 side * (0.06 + 0.17 * random()),
                 random() * 0.29 - 0.095,
-                (root.z > 0 ? -1 : 1) * 0.085,
+                (root.z > 0 ? -1 : 1) * 0.085 * depth,
               ),
             );
           stem(base, end, 0.005, 0.002);
-          spray(end, 0.165, 6);
-          if (colour && i > 2 && random() < 0.42) spray(end, 0.065, 6, colour);
+          foliage(end, 0.165, 6);
+          if (colour && i > 2 && random() < 0.42) foliage(end, 0.065, 6, colour);
         }
         stem(p, q, 0.009);
-        spray(q, 0.177, 9);
-        spray(p, 0.126, 6);
+        foliage(q, 0.177, 9);
+        foliage(p, 0.126, 6);
       }
     }
     for (const dir of [-1, 1]) {
@@ -327,11 +328,11 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
         for (let k = 0; k < 6; k++) {
           const e = q
             .clone()
-            .add(new V(random() * 0.38 - 0.19, random() * 0.66 - 0.36, random() * 0.36 - 0.18));
+            .add(new V(random() * 0.38 - 0.19, random() * 0.66 - 0.36, (random() * 0.36 - 0.18) * depth));
           stem(q, e, 0.004);
-          spray(e, 0.194, 8);
-          spray(q.clone().lerp(e, 0.49), 0.154, 5);
-          if (colour && random() < 0.71) spray(e, 0.099, 9, colour);
+          foliage(e, 0.194, 8);
+          foliage(q.clone().lerp(e, 0.49), 0.154, 5);
+          if (colour && random() < 0.71) foliage(e, 0.099, 9, colour);
         }
         p = q;
       }
@@ -350,11 +351,9 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       new V(x === 16.63 ? 1.34 : x === 22 ? 1.02 : 1.81, 0, 0),
       f,
     );
-  // The narrow pocket in details.ts tops out at 0.961. Train the cane
-  // back over the plinth before it sends out the first lateral shoots.
-  const porchBend = new V(27.6, 1.19, 1.29);
-  stem(new V(27.6, 0.94, 0.925), porchBend, 0.035, 0.032);
-  vine(porchBend, new V(27.6, floor(27.6) + 2.06, 1.25), new V(0.81, 0, 0), 1);
+  // A shallow trellis between the pocket lip (0.875) and coping (1.006).
+  // Limit both twig reach and individual leaf depth, keeping the cane round.
+  vine(new V(27.6, 0.94, 0.94), new V(27.6, 2.78, 0.935), new V(0.78, 0, 0), 1, 0.165);
   vine(new V(28.87, 0.86, -1.22), new V(28.68, 3.68, -1.19), new V(1.49, 0, 0), 1);
   // Train the gate vine above head height and shorten the return at the porch.
   vine(new V(33.73, 0.66, -2.05), new V(34.33, 3.38, -0.89), new V(0, 0, 1.32), 1);
