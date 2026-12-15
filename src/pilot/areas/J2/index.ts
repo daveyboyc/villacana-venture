@@ -86,6 +86,10 @@ function profile(stage: THREE.Scene) {
     } else {
       const d = local(o.position.x, o.position.z)[1];
       o.position.y += correction(d);
+      // The isolated lawn and course surfaces sit below the old draped bases.
+      if (o.name === "jorge-guillermo-yucca") o.position.y -= 0.12;
+      if (o.name === "jorge-guillermo-west-hedge") o.position.y -= 0.07;
+      if (o.name.startsWith("jorge-cover-")) o.position.y = north(d) - 0.017;
     }
   }
   const y = Array.from({ length: Math.ceil(join) + 1 }, (_, s) => {
@@ -271,6 +275,11 @@ export function buildJorge(scene: THREE.Scene): Omit<World, "arch" | "mats"> {
   group.add(end);
   stage.getObjectByName("jorge-sign-letters")?.removeFromParent();
   const stageWalls = jorgeWallRuns();
+  // Pale mortar at the foot of the planters, stopping at every sill.
+  for (const [a, b] of stageWalls)
+    group.add(
+      sheet("mortar", material("path-edge"), a, b, -1.11, -0.92, y, -0.012),
+    );
   for (const o of [...stage.children]) {
     const id = o.name.slice("jorge-".length);
     // No unattached climbers on plain massing, no plaque lettering or sprites.
