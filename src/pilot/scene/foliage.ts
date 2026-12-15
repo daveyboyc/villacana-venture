@@ -10,7 +10,7 @@ import { mulberry32, range, type Rng } from "../util/rng";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import { MeshBuilder } from "../util/mesh";
-import { INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR } from "./site";
+import { INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR, WALK_GARDEN } from "./site";
 
 /** Accumulates instance transforms and colours for one geometry, then emits an InstancedMesh. */
 class Scatter {
@@ -371,6 +371,21 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       trunk(x, fork, z, tx, ty, tz, 0.021, 0.006);
       leafBall(tx, ty, tz, range(courtRng, 0.32, 0.56), 240, 2, leafS, 0.12,
         { col: () => magenta(courtRng), frac: 0.027, sc: bractS, size: 0.054 }, courtRng);
+    }
+  }
+
+  // IMG_2202: low planting beyond the ironwork. Estimate the hidden
+  // stems in the existing private beds without opening a public route.
+  for (const side of [-1, 1]) {
+    const a = WALK_GARDEN.a0 + (side < 0 ? 1.7 : 1.1);
+    const [x, z] = toWorld(WALK, a, side * (WALK_GARDEN.path + 0.14));
+    const fork = WALK_FLOOR + 0.49;
+    trunk(x, WALK_FLOOR, z, x, fork, z, 0.032, 0.019);
+    for (let k = 0; k < 5; k++) {
+      const [tx, tz] = toWorld(WALK, a + range(courtRng,-0.35,0.35), side * range(courtRng,0.5,1.02));
+      const ty = fork + range(courtRng,0.08,side < 0 ? 0.86 : 0.49);
+      trunk(x, fork, z, tx, ty, tz, 0.014, 0.005);
+      leafBall(tx, ty, tz, range(courtRng,0.18,0.32), 118, 2, leafS, 0.115, undefined, courtRng);
     }
   }
 

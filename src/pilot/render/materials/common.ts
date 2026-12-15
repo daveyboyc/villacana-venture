@@ -187,18 +187,19 @@ const INDIRECT = /* glsl */ `
   // The small open court receives sky light above the arch.
   float court = smoothstep(-1.4,0.8,along-uCoverB[0].x) * (1.0-smoothstep(4.5,6.0,along-uCoverB[0].x));
   court *= 1.0 - smoothstep(1.1,1.5,across);
-  iblIrradiance += vec3(8.2,8.5,7.6) * court * (1.0 - smoothstep(3.5,4.5,vPWorld.y));
+  iblIrradiance += vec3(12.3,12.65,11.2) * court * (1.0 - smoothstep(3.5,4.5,vPWorld.y));
   // IMG_2520. Warm courtyard bounce on the inside of the west arch.
   // Attenuate into the bays and below the sill. Keep the ceiling in shade.
   float west = along - uCoverB[0].x;
   float spill = smoothstep(-8.6,-0.35,west) * (1.0-smoothstep(0.0,1.8,west));
   float diffuse = 0.45 + 0.55 * max(0.0, dot(nWorld.xz,axis));
   vec3 plaster = vec3(1.0,0.89,0.71) * uBounce * (1.0-0.45*uSkyWarm);
-  iblIrradiance += plaster * spill * inside * occ * diffuse * (4.0 + 1.6*nWorld.y);
+  iblIrradiance += plaster * spill * inside * occ * diffuse * (7.0 + 1.8*nWorld.y);
   // Daylight visible through the private grille, fading down the planted path.
-  float garden = smoothstep(1.9,4.8,west) * (1.0-smoothstep(5.4,8.0,west));
+  // The rear wall is 8.94 m beyond the arch. Fade just behind it.
+  float garden = smoothstep(1.9,4.8,west) * (1.0-smoothstep(8.96,9.15,west));
   garden *= (1.0-smoothstep(1.1,1.65,across)) * (1.0-smoothstep(2.4,3.3,vPWorld.y));
-  iblIrradiance += plaster * garden * 8.0;
+  iblIrradiance += plaster * garden * 16.0;
   pSkyVis = mix( 1.0 - 0.8 * pCov, pSkyVis, pInside );
 #else
   float pSkyVis = 1.0;
