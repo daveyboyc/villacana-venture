@@ -1,6 +1,6 @@
 import north from "../../../data/elena_north.json";
 import { frameFrom, toWorld, type P2 } from "../util/geom";
-import type { MeshBuilder } from "../util/mesh";
+import type { MeshBuilder, V3 } from "../util/mesh";
 import type { Builders } from "./architecture";
 
 /**
@@ -47,6 +47,72 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   // the house. Stay on the private side of the existing wing.
   box(B.stucco,10.655,10.855,2.38,2.58,-.02,2.01);
   box(B.painted,10.625,10.885,2.37,2.58,2.01,2.075);
+
+  // H7, IMG_2461 and 2201. The camera ray meets the blank west
+  // frontage at station 28.99, offset 2.00. The rendered lane wall
+  // stands forward of the house here. Return the surround to the house
+  // above its coping and keep the adjacent bay beyond 30.2 separate.
+  // All dimensions and this station are provisional photographic fits.
+  const centre = 29.04;
+  const bay = (m: MeshBuilder, a: number, b: number, front: number, back: number, y: number, top: number) =>
+    box(m, centre+a, centre+b, front, back, y, top);
+  bay(B.stucco,-.565,.565,1.925,2.415,1.81,2.565);
+  bay(B.painted,-.565,.565,1.925,2.04,.34,1.82);
+  bay(B.painted,-.63,.63,1.57,2.02,.055,.37);
+  bay(B.terra,-.657,.657,1.546,2.02,.37,.405);
+  bay(B.terra,-.475,.475,1.805,1.95,1.365,1.404);
+  bay(B.timberDark,-.44,.44,1.896,1.95,1.40,2.425);
+  for (const offset of [-.22,.22]) {
+    for (const u of [offset-.194,offset+.194])
+      bay(B.timberDark,u-.022,u+.022,1.853,1.904,1.403,2.43);
+    for (const y of [1.403,1.889,2.377])
+      bay(B.timberDark,offset-.175,offset+.175,1.852,1.905,y,y+.052);
+    for (let k=0;k<22;k++) {
+      const y=1.456+.039*k+(k>=11?.052:0);
+      bay(B.timberDark,offset-.174,offset+.174,1.864,1.899,y,y+.031);
+    }
+  }
+  bay(B.painted,-.60,.60,1.79,2.41,2.485,2.585);
+  for (const y of [.46,1.14,1.98,2.39]) {
+    bay(B.ironG,-.557,.557,1.606,1.629,y,y+.018);
+    for (const s of [-.548,.548]) bay(B.ironG,s-.01,s+.01,1.615,1.932,y,y+.018);
+  }
+  // A square wrought bar makes two turns above and below its forged
+  // eye. The eye and bars share the existing green iron batch.
+  const point = (u: number, c: number, y: number): V3 => {
+    const [x,z] = toWorld(f,centre+u,c);
+    return [x,y,z];
+  };
+  for (let k=0;k<11;k++) {
+    const u=(k-5)*.109;
+    const eye = k%2===1;
+    const bar = (base:number, top:number) => {
+      const steps = eye ? 20 : 1;
+      const corner = (i:number,j:number) => {
+        const a = Math.PI*(4*i/steps+j/2+.25);
+        return point(u+.013*Math.cos(a),1.608+.013*Math.sin(a),base+(top-base)*i/steps);
+      };
+      for (let i=0;i<steps;i++) for (let j=0;j<4;j++)
+        B.ironG.quad(corner(i,j),corner(i+1,j),corner(i+1,j+1),corner(i,j+1));
+    };
+    if (!eye) { bar(.40,2.409); continue; }
+    bar(.40,1.526);
+    bar(1.654,2.409);
+    const loop = (i:number,r:number,c:number) => {
+      const a = Math.PI*i/8;
+      return point(u+(.045+r)*Math.cos(a),c,1.59+(.069+r)*Math.sin(a));
+    };
+    for (let i=0;i<16;i++) {
+      for (const face of [1.598,1.618]) {
+        const a=face===1.618?i:i+1,b=2*i+1-a;
+        B.ironG.quad(loop(a,.008,face),loop(b,.008,face),loop(b,-.008,face),loop(a,-.008,face));
+      }
+      for (const r of [-.008,.008]) {
+        const a=r<0?i:i+1,b=2*i+1-a;
+        B.ironG.quad(loop(a,r,1.618),loop(b,r,1.618),loop(b,r,1.598),loop(a,r,1.598));
+      }
+    }
+  }
 
   // IMG_2455 and 2800. Narrow return from the generated low wall into
   // the taller plaque wall. Their ends are 40 mm apart longitudinally.
