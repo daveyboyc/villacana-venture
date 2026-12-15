@@ -1,3 +1,4 @@
+import walkway from "../../../../data/elena_walkway.json";
 import { elenaLight } from "./elena";
 import { limits } from "../../scene/surfaceTable";
 import type { groundUniforms } from "../../scene/b0Ground";
@@ -167,6 +168,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
 
 /** White painted masonry: kerbs, nosings, planters, copings. */
 export function paintedWhite(): THREE.MeshStandardMaterial {
+  const { risers, stepAcross } = walkway.level;
   return pilotMaterial({
     key: "painted",
     surface: WALL_UV + /* glsl */ `
@@ -182,6 +184,36 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.albedo = c;
   s.rough = 0.72;
   s.height = vnoise2(q * 30.0) * 0.0008 + n * 0.001;
+
+  // IMG_2459. Provisional wear on the three white lips and riser faces.
+  // Unfold the 40 mm lip at its arris so a chip wraps over the corner.
+  vec2 axis = vec2(${gl(WALK.ax)},${gl(WALK.az)});
+  vec2 rel = wp.xz - vec2(${gl(WALK.ox)},${gl(WALK.oz)});
+  float along = dot(rel,axis);
+  float across = dot(rel,vec2(-axis.y,axis.x));
+  float pitch = ${gl(risers[1]-risers[0])};
+  float rise = ${gl(WALK_FLOOR/risers.length)};
+  float indexStep = floor((along - ${gl(risers[0])}) / pitch + .5);
+  float lip = along - (${gl(risers[0])} + indexStep * pitch);
+  float drop = (indexStep + 1.) * rise + .004 - wp.y;
+  float detail = 1. - smoothstep(.005,.018,pfwidth(q));
+  if (indexStep >= 0. && indexStep < ${gl(risers.length)}
+      && across > ${gl(stepAcross[0])} && across < ${gl(stepAcross[1])}
+      && drop >= -.001 && drop <= rise + .004
+      && ((abs(lip) < .001 && abs(dot(wn.xz,axis)) > .99)
+        || (abs(drop) < .001 && wn.y > .99 && lip >= 0. && lip <= .041))) {
+    vec2 p = vec2(across + indexStep * 4.3, lip - drop);
+    float grain = vnoise2(p * 205.);
+    float scrape = fbm2(p * vec2(18.,82.));
+    float stain = fbm2(p * vec2(5.,15.));
+    float edge = 1. - smoothstep(.002,.019,abs(p.y));
+    float chip = smoothstep(.70,.80,.68*scrape + .32*grain + .13*edge) * detail;
+    float rub = smoothstep(.51,.74,.64*stain + .36*scrape);
+    s.albedo = mix(c,vec3(.35,.30,.25),rub*.66);
+    s.albedo = mix(s.albedo,vec3(.21,.17,.13),chip*.87);
+    s.height += (.0011*(grain-.5) + .0014*(scrape-.5))*detail - .002*chip;
+    s.rough = .78 + .12*chip - .09*edge;
+  }
   return s;
 }`,
   });
