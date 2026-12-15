@@ -12,6 +12,7 @@ import { buildWorld, type World } from "./scene/world";
 import { Player, type Input } from "./camera/player";
 import { Soundscape } from "./audio/soundscape";
 import { LANES, laneProject, inRect, RECTS, DECK } from "./scene/site";
+import { bounds as jorgeBounds, jorgeViews } from "./areas/J2/views";
 import { coastBounds, coastViews } from "./areas/P2/views";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -50,9 +51,10 @@ function placeName(x: number, z: number): string {
 async function boot(): Promise<void> {
   const params = readParams();
   const coast = coastViews.find(h => h.id === params.cam?.toUpperCase());
-  const START = coast ? coastViews[0] : HEROES[0];
-  // P2 uses standard Three materials, without the pilot-only shader hooks.
-  if (!coast) installPCSS();
+  const jorge = jorgeViews.find(h => h.id === params.cam?.toUpperCase());
+  const START = jorge ? jorgeViews[0] : coast ? coastViews[0] : HEROES[0];
+  // P2 and J2 use standard Three materials, without the pilot-only shader hooks.
+  if (!coast && !jorge) installPCSS();
   {
     const q = new URLSearchParams(location.search);
     if (q.get("el")) SUN_OVERRIDE.el = Number(q.get("el"));
@@ -105,7 +107,7 @@ async function boot(): Promise<void> {
     pipeline.sunColor.copy(skyState.colour).multiplyScalar(G.uSunIntensity.value / 7);
     pipeline.shaftGain = (store.value.time === "golden" ? 3.45 : 1.0) * heroShafts;
     pipeline.flare = store.value.time === "midday" ? 0.5 : 1;
-    fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, coast && coastBounds);
+    fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, jorge ? jorgeBounds : coast && coastBounds);
     renderer.shadowMap.needsUpdate = true;
     sky.refreshEnvironment(scene);
     // warm bounce off the sunlit terracotta, scaled by the light hitting the ground
@@ -128,14 +130,16 @@ async function boot(): Promise<void> {
   refit();
   applyTime();
 
-  setLoader(0.15, coast ? "Building the Paseo" : "Building Calle Elena");
+  setLoader(0.15, jorge ? "Building Calle Jorge" : coast ? "Building the Paseo" : "Building Calle Elena");
   await frameWait();
   // Decode the single photographed plant alongside world construction.
-  const banana = coast ? null : miguelBanana().catch((error) => {
+  const banana = jorge || coast ? null : miguelBanana().catch((error) => {
     console.warn("Miguel banana unavailable", error);
     return null;
   });
-  const world: Omit<World, "arch" | "mats"> = coast
+  const world: Omit<World, "arch" | "mats"> = jorge
+    ? (await import("./areas/J2")).buildJorge(scene)
+    : coast
     ? await (await import("./areas/P2")).buildCoast(scene)
     : await buildWorld(scene, (p, t) => setLoader(0.15 + 0.7 * p, t), q);
   const plant = await banana;
@@ -149,7 +153,7 @@ async function boot(): Promise<void> {
   }
   const sound = new Soundscape(world.emitters);
   sound.setEnabled(store.value.sound);
-  const hero = coast ?? findHero(params.cam);
+  const hero = jorge ?? coast ?? findHero(params.cam);
   const goHero = (h: HeroCam, light = true) => {
     player.teleport(h.x, h.z, h.yaw, h.pitch, h.y);
     updateSections(true);
@@ -265,7 +269,7 @@ async function boot(): Promise<void> {
     goHero(START);
     setMode("play");
     lock();
-    showToast(coast ? "Back at the Dalí gate" : "Back at the walkway steps");
+    showToast(jorge ? "Back at the Jorge bench" : coast ? "Back at the Dalí gate" : "Back at the walkway steps");
   });
   document.addEventListener("pointerlockchange", () => {
     if (!document.pointerLockElement && mode === "play" && !IS_TOUCH) setMode("pause");
@@ -432,13 +436,13 @@ async function boot(): Promise<void> {
     }
   });
   const pv = $("photo-views");
-  for (const h of [...HEROES, ...coastViews]) {
+  for (const h of [...HEROES, ...coastViews, ...jorgeViews]) {
     const b = document.createElement("button");
     b.innerHTML = "<b>" + h.id + "</b>" + h.label;
     b.title = h.note + " (" + h.photo + ")";
     b.addEventListener("click", () => {
       // Until D2 connects the areas, switch scenes only by explicit camera selection.
-      if (coastViews.includes(h) !== !!coast) {
+      if (coastViews.includes(h) !== !!coast || jorgeViews.includes(h) !== !!jorge) {
         const url = new URL(location.href);
         url.searchParams.set("cam", h.id);
         location.assign(url);
@@ -505,7 +509,7 @@ async function boot(): Promise<void> {
     sky.follow(camera);
     sound.update(camera.position.x, camera.position.y, camera.position.z, player.yaw, world.coverAt(player.x, player.z), t);
     if (mode === "play" && params.hud) {
-      const pn = coast ? "Paseo · provisional" : placeName(player.x, player.z);
+      const pn = jorge ? "Jorge · provisional" : coast ? "Paseo · provisional" : placeName(player.x, player.z);
       if (pn !== lastPlace) {
         lastPlace = pn;
         placeT = t;
