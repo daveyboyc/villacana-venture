@@ -4,6 +4,7 @@ import type { Mats } from "../../scene/materials";
 import type { MeshBuilder } from "../../util/mesh";
 import { moulding } from "../../util/solid";
 import { iron as agedIron } from "../../render/materials/surfaces";
+import { castLid } from "./finishes";
 import { floor } from "./plan";
 export type Batch = (mat: Material) => MeshBuilder;
 export type Box = (
@@ -61,8 +62,15 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
   ) {
     const left = x - w / 2,
       right = x + w / 2;
-    const part = (mat: Material, a: number, b: number, l: number, r: number, y: number, t: number) =>
-      box(mat, a, b, c + (side > 0 ? l : -r), c + (side > 0 ? r : -l), base + y, base + t);
+    const part = (
+      mat: Material,
+      a: number,
+      b: number,
+      l: number,
+      r: number,
+      y: number,
+      t: number,
+    ) => box(mat, a, b, c + (side > 0 ? l : -r), c + (side > 0 ? r : -l), base + y, base + t);
     const door = kind === "gate";
     if (!door) part(m.glass, left, right, 0, 0.035, 0, h);
     for (const a of [left - 0.06, right])
@@ -137,11 +145,12 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
   box(m.awning, 14.1, 15.68, -1.81, -1.28, 3.19, 3.235);
   box(m.awning, 14.1, 15.68, -1.31, -1.28, 3.06, 3.2);
   for (const a of [29.55, 31.97]) {
-    box(white, a, a + 0.17, -1.86, -1.67, 0.59, 3.2);
-    for (const y of [0.62, 1.55, 2.89]) {
-      // Stop the low collar at the ramp cheek.
-      box(white, a > 31 && y < 1 ? 32 : a - 0.03, a + 0.2, -1.9, -1.64, y, y + 0.08);
-    }
+    // IMG_2709: a solid plinth bears on the planter end. The inner
+    // face stops exactly at the side of the private ramp / stair.
+    const left = a < 31;
+    box(white, left ? a - 0.03 : 32, left ? 29.68 : 32.18, -1.9, -1.635, 0.32, 1.15);
+    box(white, left ? a : 32, left ? 29.68 : a + 0.17, -1.86, -1.67, 1.15, 3.2);
+    box(white, a - 0.03, a + 0.2, -1.9, -1.64, 1.57, 1.606);
   }
   // IMG_2709 arch intrados over the two steps and parallel ramp.
   moulding(
@@ -181,32 +190,25 @@ export function fittings(m: Mats, batch: Batch, box: Box) {
   const casting = agedIron(new Color(0.19, 0.082, 0.054), "eva-oxide");
   casting.name = "oxidised-iron";
   // Round cast cover in front of the porch, IMG_2709.
+  const cover = castLid();
+  cover.name = "cast-lid";
+  const lid = batch(cover);
   for (let k = 0; k < 48; k++) {
     const a = (k * Math.PI) / 24,
       b = ((k + 1) * Math.PI) / 24;
-    function ring(t: number, r: number, lift: number): [number, number, number] {
-      const x = 29.99 + Math.cos(t) * r;
-      return [x, floor(x) + lift, -0.63 + Math.sin(t) * r];
+    function rim(t: number, lift: number): [number, number, number] {
+      const x = 29.99 + Math.cos(t) * 0.192;
+      return [x, floor(x) + lift, -0.63 + Math.sin(t) * 0.192];
     }
-    function band(r: number, t: number, y: number, h: number) {
-      const mesh = batch(casting);
-      mesh.quad(ring(a, r, y), ring(b, r, y), ring(b, t, y), ring(a, t, y));
-      mesh.quad(ring(a, t, h), ring(a, t, y), ring(b, t, y), ring(b, t, h));
-      if (r > 0) mesh.quad(ring(b, r, h), ring(b, r, y), ring(a, r, y), ring(a, r, h));
+    for (const sign of [1, -1]) {
+      const y = sign > 0 ? 0.004 : -0.01;
+      const normal: [number, number, number] = [0, sign, 0];
+      const center = lid.vertex([29.99, floor(29.99) + y, -0.63], normal, 0, 0);
+      const edge = (t: number) =>
+        lid.vertex(rim(t, y), normal, 0.192 * Math.cos(t), 0.192 * Math.sin(t));
+      lid.tri(center, edge(sign > 0 ? b : a), edge(sign > 0 ? a : b));
     }
-    const face = batch(casting);
-    face.quad(ring(a, 0, 0.003), ring(b, 0.192, 0.003), ring(b, 0.192, 0.003), ring(a, 0.192, 0.003));
-    face.quad(ring(a, 0.192, -0.01), ring(a, 0.192, 0.003), ring(b, 0.192, 0.003), ring(b, 0.192, -0.01));
-    for (const r of [0.033, 0.073, 0.113, 0.146, 0.181]) band(r, r + 0.008, 0.007, 0.003);
-    if (k % 3 === 0) {
-      const [x, y, z] = ring(a, 0.166, 0.003);
-      box(m.steel, x - 0.005, x + 0.005, z - 0.005, z + 0.005, y - 0.001, y + 0.003);
-    }
-  }
-  for (let i = -7; i <= 7; i++) {
-    const x = 29.99 + i * 0.017;
-    const l = Math.sqrt(0.138 ** 2 - (x - 29.99) ** 2);
-    box(casting, x - 0.0025, x + 0.0025, -0.63 - l, -0.63 + l, floor(x) + 0.002, floor(x) + 0.0055);
+    lid.quad(rim(a, -0.01), rim(a, 0.004), rim(b, 0.004), rim(b, -0.01));
   }
   for (const [a, b, c] of [
     [0, 9.79, -1.06],

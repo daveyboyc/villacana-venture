@@ -3,6 +3,7 @@ import { eva } from "../../render/materials/paving";
 import { toLocal, toWorld } from "../../util/geom";
 import { EVA } from "../../scene/site";
 import { slab, moulding } from "../../util/solid";
+import { porchMat } from "./finishes";
 import { garden } from "./garden";
 import { fittings } from "./details";
 import { paving, lime, mulch } from "./surfaces";
@@ -159,19 +160,18 @@ export function buildW2(m: Mats, density = 1, includeGarden = true) {
   tread(29.68, 32, -3.51, -1.8, 0.3, 0.82, eva.face.porch);
   box(m.painted, 29.68, 30.82, -1.8, -1.25, 0.3, 0.68);
   box(m.painted, 29.68, 30.82, -1.8, -1.57, 0.68, 0.804);
-  tread(29.68, 30.82, -1.58, -1.235, 0.68, 0.696);
+  tread(29.68, 30.82, -1.57, -1.235, 0.68, 0.696);
   tread(29.68, 30.82, -1.8, -1.56, 0.804, 0.82);
-  slab(
-    batch(m.rubber),
-    [
-      [30.82, 0.82, -1.8],
-      [30.82, floor(30.82), offset(30.82) - 1],
-      [32, floor(32), offset(32) - 1],
-      [32, 0.82, -1.8],
-    ],
-    0,
-    0.32,
-  );
+  // IMG_2709. The mat has a visible toe above the aggregate, with
+  // a solid backing. Keep its full footprint outside the public lane.
+  const toe = (s: number, lift: number): V3 => [s, floor(s) + lift, offset(s) - 1];
+  const profile = (lift: number, back: number): [V3, V3, V3, V3] => [
+    [30.82, back, -1.8], toe(30.82, lift), toe(32, lift), [32, back, -1.8],
+  ];
+  slab(batch(m.painted), profile(0, 0.805), 0, 0.32);
+  const mat = porchMat();
+  mat.name = "porch-mat";
+  slab(batch(mat), profile(0.015, 0.82), 0.015);
   // Cut the apron at the stair toes and carry the longitudinal joints through.
   for (const [a, b, c] of [
     [29.54, 29.68, -1.81],
