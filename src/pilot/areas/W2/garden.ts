@@ -33,6 +33,8 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   const up = new V(0, 1, 0);
   const v = (x: V) => x.toArray() as V3;
   function stem(p: V, q: V, r: number, t = r * 0.65) {
+    // Fine terminal shoots should still read against the lime in low resolution.
+    t = Math.max(t, 0.0035);
     const d = q.clone().sub(p).normalize();
     const u = d
         .clone()
@@ -99,7 +101,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
         .clone()
         .add(new V(Math.cos(a) * reach, h * (0.5 + random() * 0.51), Math.sin(a) * reach));
       stem(root, q, 0.009, 0.003);
-      for (let j = 1; j <= 3; j++) spray(root.clone().lerp(q, j / 3), 0.067 + r * 0.13, 6);
+      for (let j = 1; j <= 3; j++) spray(root.clone().lerp(q, j / 3), 0.089 + r * 0.13, 6);
       if (flower && random() < 0.23) spray(q, 0.048, 7, flower);
     }
     if (root.x > mouth - r - .12 && root.x < daliFork[1] + r + .12 && root.z > 1) {
@@ -114,7 +116,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     [20.66, 24.06],
   ]) {
     for (let s = a; s < b; s += 0.14)
-      bush(new V(s, floor(s) + 0.05, 1.31), 0.24 + random() * 0.092, 0.111, 9);
+      bush(new V(s, floor(s) + 0.05, 1.31), 0.35 + random() * 0.059, 0.137, 9);
     for (let s = a + 0.51; s < b; s += 1.26 + random() * 0.75)
       bush(new V(s, floor(s) + 0.05, 2.1 + random() * 0.49), 0.4 + random() * 0.48, 0.31, 18, 1);
   }
@@ -126,7 +128,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     for (let s = a; s < b; s += 0.26)
       bush(
         new V(s, a > 32 ? 0.66 : floor(a) + 0.26, a > 32 ? -2.067 : -1.26),
-        0.33 + random() * 0.43,
+        0.46 + random() * 0.36,
         0.17,
         14,
         random() < 0.5 ? 2 : 1,
@@ -135,8 +137,12 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   // IMG_2549 loquat-like tree. Forks carry each finer tier, including overhanging crowns.
   function crown(p: V, angle: number, len: number, depth: number, r: number) {
     const q = p.clone().add(new V(Math.cos(angle) * len, len * (0.31 + random()), Math.sin(angle) * len));
-    if (p.x < 22) q.z = Math.max(-1.14, q.z);
-    else q.z = Math.max(-3.19, Math.min(-2.28, q.z));
+    if (p.x < 22) {
+      // IMG_2549: the broadleaf leans out above the grille. Constrain
+      // lower laterals to the bed and carry the taller leaders upward.
+      if (depth === 3) q.y += 0.76 * len;
+      q.z = Math.max(-1.24, Math.min(q.y < 2.98 ? -0.99 : 0.72, q.z));
+    } else q.z = Math.max(-3.19, Math.min(-2.28, q.z));
     if (r > 0.035) {
       const elbow = p.clone().lerp(q, 0.43);
       elbow.y -= 0.09 * len;
@@ -147,7 +153,8 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     if (depth) {
       for (let i = 0; i < 3; i++) crown(q, angle + i * 2.1 + random(), len * 0.66, depth - 1, r * 0.56);
     } else {
-      for (let i = 0; i < 4; i++) spray(p.clone().lerp(q, 0.25 * (i + 1)), 0.263, 9);
+      const size = p.x < 22 ? 0.315 : 0.263;
+      for (let i = 0; i < 4; i++) spray(p.clone().lerp(q, 0.25 * (i + 1)), size, 9);
     }
   }
   // Potted broadleaf in the back corner of IMG_2709.
@@ -168,8 +175,8 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   for (let k = 0; k < 8; k++) crown(hub, k * 2.4, 0.23 + 0.03 * k, 1, 0.018);
   bush(new V(31.47, 1.21, -3.05), 0.32, 0.21, 14);
   const base = new V(17.34, 0.87, -1.31),
-    fork = new V(17.21, 2.62, -1.21);
-  const knee = new V(17.43, 1.63, -1.26);
+    fork = new V(17.04, 2.73, -1.03);
+  const knee = new V(17.37, 1.63, -1.26);
   // Share a single ring at the bend. Two open angled cylinders leave a
   // crescent of wall visible through the trunk in the reverse view.
   const profile: [V, number][] = [
@@ -262,7 +269,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   // Trained climbing stems. Terminal clusters share nodes with the finer twigs.
   function vine(root: V, tip: V, spread: V, colour: number) {
     const join = root.clone().lerp(tip, 0.68);
-    if (root.x > 33) join.set(34.25, 2.86, -2.02);
+    if (root.x > 33) join.set(34.25, 2.98, -2.12);
     join.x -= 0.16;
     stem(root, join, 0.032);
     stem(join, tip, 0.024);
@@ -286,12 +293,12 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
               ),
             );
           stem(base, end, 0.005, 0.002);
-          spray(end, 0.114, 6);
+          spray(end, 0.165, 6);
           if (colour && i > 2 && random() < 0.42) spray(end, 0.065, 6, colour);
         }
         stem(p, q, 0.009);
-        spray(q, 0.14, 9);
-        spray(p, 0.09, 6);
+        spray(q, 0.177, 9);
+        spray(p, 0.126, 6);
       }
     }
     for (const dir of [-1, 1]) {
@@ -305,8 +312,8 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
             .clone()
             .add(new V(random() * 0.38 - 0.19, random() * 0.66 - 0.36, random() * 0.36 - 0.18));
           stem(q, e, 0.004);
-          spray(e, 0.134, 8);
-          spray(q.clone().lerp(e, 0.49), 0.113, 5);
+          spray(e, 0.194, 8);
+          spray(q.clone().lerp(e, 0.49), 0.154, 5);
           if (colour && random() < 0.71) spray(e, 0.099, 9, colour);
         }
         p = q;
@@ -319,7 +326,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     [12.35, 3.32, 1],
     [16.63, 4.37, 0],
     [22, 4.33, 1],
-    [27.6, 0.925, 1],
+    [27.6, 1.29, 1],
   ])
     vine(
       new V(x, floor(x), c),
@@ -328,9 +335,10 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       f,
     );
   vine(new V(28.87, 0.86, -1.22), new V(28.68, 3.68, -1.19), new V(1.49, 0, 0), 1);
-  vine(new V(33.73, 0.66, -2.05), new V(34.33, 2.96, -0.89), new V(0, 0, 1.32), 1);
+  // Train the gate vine above head height and shorten the return at the porch.
+  vine(new V(33.73, 0.66, -2.05), new V(34.33, 3.38, -0.89), new V(0, 0, 1.32), 1);
   vine(new V(11.27, 0.77, -5.43), new V(11.24, 2.67, -4.58), new V(0, 0, 1.68), 1);
-  vine(new V(24.05, 0.63, 1.69), new V(24.09, 2.74, 2.16), new V(0, 0, 1.23), 1);
+  vine(new V(24.05, 0.63, 1.69), new V(24.09, 2.74, 2.16), new V(0, 0, 0.94), 1);
   for (let x = 32.2; x < 34.1; x += 0.13) {
     const foot = new V(x, 0.68, -2.03);
     for (let i = 0; i < 13; i++)

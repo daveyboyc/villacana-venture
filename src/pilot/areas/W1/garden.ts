@@ -55,12 +55,24 @@ export function garden(M: Mats, density: number) {
   const { climber, shrub, tree } = plantSprays(
     () => rng(),
     density,
-    (p, q, a, b, sides) => rod(wood, p, q, a, b, sides),
-    blade,
+    (p, q, a, b, sides) => {
+      // Thicken fine pedicels so attachment survives the performance downsample.
+      rod(wood, p, q, Math.max(a, 0.007), Math.max(b, 0.0035), sides);
+      // Carry basal foliage on the shrub forks, leaving the vine trunks open
+      // between the clipped edge and the wall canopy (IMG_2274).
+      if (sides === 5 && p.y < 0.69) {
+        for (let j = 1; j <= 6; j++)
+          blade(p.clone().lerp(q, j / 7), j * 2.4 + q.z, 0.118, 0.052, 0.095, 0.064, 0.29);
+      }
+    },
+    (p, a, len, w, rise, sag, tint) => {
+      const scale = tint > 0.7 ? 0.93 : p.y > 1.55 ? 1.57 : 1.17;
+      blade(p, a, len * scale, w * scale, rise, sag * scale, tint);
+    },
   );
   // IMG_2274 clipped plants inside the low kerb. Taller canes against the wall.
   for (let s = 11.82; s < 25.6; s += 0.245 + rng() * 0.1)
-    shrub(at(s, -1.245, 0.678), s, 0.48 + 0.22 * rng(), 0.235);
+    shrub(at(s, -1.31, 0.678), s, 0.59 + 0.19 * rng(), 0.22);
   rng = mulberry32(4094428816);
   for (const [s, h, fl] of [
     [11.96, 1.72, 0.91],
@@ -74,7 +86,7 @@ export function garden(M: Mats, density: number) {
     const root = at(s, -1.76, 0.67);
     for (let k = -2; k <= 2; k++) {
       const fork = root.clone().lerp(at(s + k * 0.38, -1.68, 0.69 + h), 0.62);
-      const crown = at(s + k * 0.43, -1.63 + rng() * 0.21, 0.67 + h + rng() * 0.37);
+      const crown = at(s + k * 0.43, -1.73 + rng() * 0.14, 0.67 + h + rng() * 0.37);
       climber(root, fork, crown, fl);
     }
   }
@@ -91,14 +103,14 @@ export function garden(M: Mats, density: number) {
   rng = mulberry32(3685289768);
   // IMG_2468 striped dracaena. The fruiting Musa is a separate mapped feature.
   for (const s of [19.13, 23.93, 24.33]) {
-    const head = at(s, -1.36, 1.43 + rng() * 0.35);
+    const head = at(s, -1.4, 1.43 + rng() * 0.35);
     rod(wood, at(s + 0.09, -1.39, 0.67), head, 0.038, 0.023);
     for (let i = 0; i < 23; i++)
-      blade(head, i * 2.4, 0.3 + rng() * 0.25, 0.058, 0.26 + rng() * 0.48, 0.14 + i * 0.04, 0.735, 8);
+      blade(head, i * 2.4, 0.3 + rng() * 0.25, 0.078, 0.26 + rng() * 0.48, 0.14 + i * 0.04, 0.735, 8);
   }
   rng = mulberry32(687629809);
   // IMG_3088 low fan palm and small lilac flowers in the raised planter.
-  const head = at(7.5, -1.83, 2.36);
+  const head = at(7.5, -2.03, 2.36);
   rod(palm, at(7.26, -1.85, 1.37), head, 0.165, 0.121, 9);
   for (let j = 0; j < 17; j++) {
     const a = j * 2.4,
@@ -120,7 +132,7 @@ export function garden(M: Mats, density: number) {
   for (let s = 6.57; s < 8.82; s += 0.31) shrub(at(s, -1.3, 1.38), s, 0.19, 0.24, 0.81);
   rng = mulberry32(724199201);
   // IMG_3086: squat cycad under the overhanging vine, not a second fan palm.
-  const centre = at(11.84, -1.54, 1.31);
+  const centre = at(11.84, -1.65, 1.31);
   rod(palm, at(11.82, -1.54, 0.684), centre, 0.14, 0.109, 9);
   for (let j = 0; j < 19; j++) {
     const a = j * 2.4,
@@ -139,7 +151,11 @@ export function garden(M: Mats, density: number) {
   }
   rng = mulberry32(1164211280);
   for (const s of [11.68, 12.18, 12.7, 13.27, 13.82, 15.8, 16.48, 22.81, 24.26])
-    shrub(at(s, -1.45, 0.68), s, 0.9 + 0.47 * rng(), 0.42, s < 13 ? 0.81 : 0.91);
+    shrub(at(s, -1.53, 0.68), s, (s < 14 ? 1.51 : 0.91) + 0.39 * rng(), 0.35, s < 13 ? 0.81 : 0.91);
+  // IMG_3090: raised green shoulder at the west return, below the flowering tips.
+  rng = mulberry32(3090);
+  for (const s of [12.03, 12.57, 13.07, 13.62, 14.07])
+    shrub(at(s, -1.43, 0.68), s, 1.39 + rng() * 0.38, 0.29);
   rng = mulberry32(1925033327);
   // Shade tree behind the private wall, IMG_3091.
   const crotch = at(13.43, 2.26, 2.57);
