@@ -868,8 +868,13 @@ export function buildArchitecture(M: Mats): Architecture {
   // IMG_2202 and 2521 show two blind vaulted recesses before the reja.
   // Provisional centres and depths. Keep the wall back continuous across
   // both niches, including below the tiled floor and behind the grille.
-  const courtWall: Box6 = (m, a, b, d0, d1, y0, y1) =>
-    fbox(m, W, a, b, ct.hw - d1, ct.hw - d0, y0, y1);
+  const courtWall: Box6 = (m, a, b, d0, d1, y0, y1) => {
+    // Keep the projecting ledges clear of the gate crown. The standard
+    // obox leaves the underside open. Here it is visible looking up.
+    const end = d1 > 0 ? Math.min(b,ct.a1-.205) : b;
+    fbox(m, W, a, end, ct.hw - d1, ct.hw - d0, y0, y1);
+    if (y0 > 0) m.horizontal(rectRing(W,a,end,ct.hw-d1,ct.hw-d0),y0,false);
+  };
   const reveal = .165;
   courtWall(B.stucco, ct.a0, ct.a1 + .30, -.30, -reveal, 0, 3.4);
   let jambStart = ct.a0;
@@ -957,6 +962,7 @@ export function buildArchitecture(M: Mats): Architecture {
     // IMG_2202. Small dark inserts on the white gate heads. Keep them
     // blank and inset the back into the web below the projecting lip.
     fbox(B.ironB,W,gd0-.151,gd0-.138,c-.074,c+.074,head+.019,head+.089);
+    B.ironB.horizontal(rectRing(W,gd0-.151,gd0-.138,c-.074,c+.074),head+.019,false);
     // IMG_2202: slender pickets behind square perimeter stiles. Keep the
     // private stop intact and let daylight show through the open ironwork.
     const bar = (offset: number, r: number, low: number, high: number) =>
