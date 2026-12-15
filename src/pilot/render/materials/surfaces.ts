@@ -542,6 +542,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 laneAxis = normalize(uElenaGrid.zw - uElenaGrid.xy);
   vec2 delta = p - uElenaGrid.xy;
   vec2 grid = vec2(dot(delta,laneAxis), dot(delta,vec2(-laneAxis.y,laneAxis.x)));
+  // Freeze Elena station coordinates before the other lanes choose their grids.
+  vec2 northGrid = grid;
   float clayEdge = 10.0;
   float apronEdge = 10.0;
   float best = 9.0;
@@ -700,6 +702,35 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       }
     }
     c=terracottaTile(tileP,pitch,0.,rough,h);
+    // IMG_2974, looking north from H6. Retain three full 420 mm courses
+    // across the existing grid. The irregular pale joints and staining
+    // are provisional, with a worn band along the middle and east rows.
+    float laneFinish=(1.-smoothstep(.76,1.04,abs(northGrid.y)))
+        *smoothstep(9.5,10.6,northGrid.x)*(1.-smoothstep(25.2,27.1,northGrid.x));
+    if (!west && !upperEva && !branch && laneFinish>0. && wp.y<.05) {
+      Tile slab=tileLattice(tileP,vec2(pitch),0.);
+      float seed=hash21(slab.id+19.57);
+      vec2 face=slab.local+seed*25.;
+      float tooth=(vnoise2(tileP*76.)-.5)*resolved(.025);
+      float grain=(vnoise2(face*154.)-.5)*resolved(.014);
+      float wear=fbm2(face*7.);
+      float pitting=smoothstep(.29,.46,grain);
+      float edge=slab.edge+.006*tooth+.004*(vnoise2(tileP*23.)-.5);
+      float aa=max(.001,.54*g_fw);
+      float mortar=(1.-smoothstep(.009-aa,.013+aa,edge))*resolved(.084);
+      float rim=1.-smoothstep(.011,.024,edge);
+      float splash=smoothstep(.46,.60,wear+.15*tooth+.27*grain);
+      float damp=smoothstep(.17,.74,seed+.19*smoothstep(-.48,.12,-grid.y));
+      float stain=damp*(.24+.76*splash)*(1.-.64*rim);
+      vec3 fired=mix(vec3(.385,.174,.14),vec3(.54,.272,.194),hash21(slab.id+5.2));
+      fired*=.78+.40*wear+.15*grain-.43*pitting;
+      fired*=1.-.56*stain-.19*rim;
+      vec3 joint=vec3(.61,.568,.493)*(.85+.28*wear+.42*tooth);
+      c=mix(c,mix(fired,joint,mortar),laneFinish);
+      rough=mix(rough,mix(.83-.19*stain,.98,mortar),laneFinish);
+      float relief=.00076*grain-.0006*pitting-.0012*rim-.0024*mortar;
+      h=mix(h,relief*resolved(.033),laneFinish);
+    }
     if(localFinish>0.) {
       float jr,jh;
       vec3 jc=junctionClay(tileP-seedOffset,pitch,jr,jh);
