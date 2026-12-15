@@ -226,6 +226,11 @@ function pendant(B: Builders, f: Frame, a: number, ceiling: number): void {
   for (const da of [-0.077, 0.077]) for (const c of [-0.077, 0.077])
     fbox(B.ironB, f, a + da - 0.006, a + da + 0.006, c - 0.006, c + 0.006, base, base + 0.245);
   if (f === WALK) {
+    // IMG_2690: turned rim and socket visible through the unlit glass.
+    IRON_SMOOTH.push(latheAt([[0,0],[.017,0],[.019,.007],[.017,.012],[.021,.032],[.021,.043]], x, base+.202,z));
+    for (const [h,r] of [[.252,.132],[.28,.084],[.345,.019]]) {
+      IRON_SMOOTH.push(new THREE.TorusGeometry(r,.004,6,24).rotateX(Math.PI/2).translate(x,base+h,z));
+    }
     // Four separate upright panes. A transparent lid coplanar with the
     // turned metal cap exposed its radial triangles at grazing angles.
     const corners = rectRing(f, a - .074, a + .074, -.074, .074);
@@ -827,6 +832,14 @@ export function buildArchitecture(M: Mats): Architecture {
       const r = Math.abs(k) === 3 ? 0.018 : 0.007;
       fbox(B.ironG, W, gd0 - r, gd0 + r, v - r, v + r, WALK_FLOOR + 0.05, WALK_FLOOR + 2.095);
     }
+    // A slim lock case and turned hinge pins belong to the leaf, clear of the public route.
+    const pivot = c + side * (half - .02), latch = c - side * (half - .055);
+    fbox(B.ironG, W, gd0-.041, gd0+.029, latch-.05, latch+.05, WALK_FLOOR+.89, WALK_FLOOR+1.065);
+    for (const y of [.17, 1.69]) {
+      fbox(B.ironG, W, gd0-.031, gd0+.031, pivot-.049, pivot+.049, WALK_FLOOR+y, WALK_FLOOR+y+.045);
+      const [px,pz] = toWorld(W,gd0-.028,pivot);
+      IRON_SMOOTH.push(latheAt([[0,0],[.014,0],[.014,.081],[.017,.085],[0,.095]],px,WALK_FLOOR+y-.02,pz,10));
+    }
     for (const y of [0.05, 0.95, 1.84, 2.05]) fbox(B.ironG, W, gd0 - 0.034, gd0 + 0.034, c - half, c + half, WALK_FLOOR + y, WALK_FLOOR + y + 0.045);
   }
   // Planted backdrop beyond the gates
@@ -855,7 +868,12 @@ export function buildArchitecture(M: Mats): Architecture {
   const knobs: THREE.BufferGeometry[] = [];
   const knob = (a: number, c: number, y: number, r: number) => {
     const [x, z] = toWorld(W, a, c);
-    knobs.push(new THREE.SphereGeometry(r, 14, 10).translate(x, WALK_FLOOR + y, z));
+    // Stepped escutcheon and a short stem set the ball clear of the stile.
+    const axis = new THREE.Vector3(-Math.sign(c)*W.cx,0,-Math.sign(c)*W.cz);
+    const rotation = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),axis);
+    const rose = latheAt([[.032,0],[.032,.004],[.026,.007],[.012,.01],[.011,.03]],0,0,0,16);
+    knobs.push(rose.applyQuaternion(rotation).translate(x,WALK_FLOOR+y,z));
+    knobs.push(new THREE.SphereGeometry(r,14,10).translate(x+.045*axis.x,WALK_FLOOR+y,z+.045*axis.z));
   };
   for (const { side, along, width, height, bays } of ELENA_SIDES) {
     // Positive depth points into the passage, negative into the wall.
@@ -911,7 +929,7 @@ export function buildArchitecture(M: Mats): Architecture {
         face(B.ironG, off - 0.01, off + 0.01, 0.021, 0.047, 1.18, 1.54);
         face(B.ironG, -0.18, 0.18, 0.04, 0.059, 1.35 + off, 1.37 + off);
       }
-      knob(mid - 0.32, side * (WALK_HW + depth - 0.05), y + 0.86, 0.034);
+      knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
       // Terracotta landing, tiled surround and coir inset (IMG_2523).
       box(B.painted, mid - 0.37, mid + 0.37, -0.82, -0.14, y, y + 0.004);
       for (let k = 0; k < 9; k++) {
@@ -938,17 +956,34 @@ export function buildArchitecture(M: Mats): Architecture {
       const end = u + width / 2;
       box(B.timberDark, u + 0.004, end - 0.004, -0.19, -0.16, THRESHOLD + 0.004, height);
       for (const [bottom, upper] of [[0.12, 0.79], [0.9, height - 0.1]]) {
-        // Open moulding rings leave the recessed panel visible inside.
-        for (const [inset, depth] of [[0, 0.134], [0.017, 0.126]]) {
-          const x0 = u + 0.06 + inset, x1 = end - 0.06 - inset;
-          const y0 = bottom + inset, y1 = upper - inset;
-          for (const x of [x0, x1 - 0.017]) box(B.timberDark, x, x + 0.017, -0.16, -depth, y0, y1);
-          for (const y of [y0, y1 - 0.017]) box(B.timberDark, x0 + 0.017, x1 - 0.017, -0.16, -depth, y, y + 0.017);
+        // Mitred bevels catch a thin line of reflected courtyard light (IMG_2691).
+        const ring = (inset: number, d: number) => {
+          const x0 = u+.06+inset, x1 = end-.06-inset, y0 = bottom+inset, y1 = upper-inset;
+          const point = (a: number, y: number): [number,number,number] => {
+            const [x,z] = toWorld(W,a,side*(WALK_HW+d));
+            return [x,WALK_FLOOR+y,z];
+          };
+          const corners = [point(x0,y0),point(x1,y0),point(x1,y1),point(x0,y1)];
+          return side === 1 ? corners.reverse() : corners;
+        };
+        let outer = ring(0,.16);
+        for (const [inset,d] of [[.009,.139],[.015,.139],[.021,.13],[.027,.13],[.04,.15]]) {
+          const inner = ring(inset,d);
+          for (let i=0; i<4; ++i) {
+            const j=(i+1)%4;
+            B.timberDark.quad(outer[i],outer[j],inner[j],inner[i]);
+          }
+          outer = inner;
         }
-        box(B.timber, u + 0.1, end - 0.1, -0.16, -0.144, bottom + 0.04, upper - 0.04);
+        B.timberDark.quad(outer[0],outer[1],outer[2],outer[3]);
       }
     }
-    for (const offset of [-0.055, 0.055]) knob(along + offset, side * (WALK_HW + 0.132), 0.85, 0.03);
+    // Three small paired brass fittings along the meeting stiles in IMG_2691.
+    for (const offset of [-.042,.042]) for (const y of [.24,.85,1.81]) {
+      const [x,z] = toWorld(W,along+offset,side*(WALK_HW+.154));
+      knobs.push(latheAt([[0,0],[.011,.004],[.009,.01],[.009,.049],[.011,.055],[0,.059]],x,WALK_FLOOR+y-.03,z,10));
+    }
+    knob(along + side*(width/2-.042), side*(WALK_HW+.16), .85, .021);
     box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 0, 0.97);
     box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 2.08, 2.65);
     B.painted.horizontal(rectRing(W, win - 0.44, win + 0.44, side * WALK_HW, side * (WALK_HW + 0.17)), WALK_FLOOR + 2.08, false);
@@ -972,6 +1007,11 @@ export function buildArchitecture(M: Mats): Architecture {
   fbox(B.painted, W, h.along - h.width / 2, h.along + h.width / 2, WALK_HW - 0.025, WALK_HW, h.up - h.height / 2, h.up + h.height / 2);
   // IMG_2519, 2520 and 2690 show one pendant beside the pebble mat.
   pendant(B, W, walkway.lantern.along, WALK_CEIL);
+  const [lampX,lampZ] = toWorld(W,walkway.lantern.along,0);
+  const globe = new THREE.Mesh(latheAt([[0,0],[.018,.006],[.03,.021],[.031,.038],[.016,.067],[.014,.082]],
+    lampX,WALK_CEIL-.386,lampZ,16),M.ceramicWhite);
+  globe.name = "elena-unlit-globe";
+  group.add(globe);
   // walkway roof eave toward the lane
   {
     const p = toWorld(W, -0.3, WALK_HW + 0.3);
