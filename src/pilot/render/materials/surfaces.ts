@@ -1,3 +1,4 @@
+import { elenaLight } from "./elena";
 import { limits } from "../../scene/surfaceTable";
 import type { groundUniforms } from "../../scene/b0Ground";
 import { frontageTiles } from "../../areas/MP2/tiles";
@@ -810,28 +811,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float rimAO = 1.0 - 0.34*plan.b*(1.0-rim);
   c *= rimAO;
   s.ao = min(s.ao,rimAO);
-  if (elena) {
-    // Contact shadows beneath the two rows of pots and at the wall returns.
-    float radius = length(vec2(lp.x - 8.25, abs(lp.y) - 1.0));
-    float shade = 0.7 * (1.0 - smoothstep(0.18,0.55,radius));
-    shade += 0.43 * smoothstep(8.4,9.8,lp.x) * smoothstep(0.32,0.93,abs(lp.y));
-    shade += 0.24 * smoothstep(1.42,1.65,abs(lp.y));
-    c *= 1.0 - shade;
-    glaze *= 1.0 - shade;
-  }
-  if (elena && glaze > 0.0) {
-    // Broad reflection of the two bright openings on worn glaze. Project
-    // the reflected eye ray into the passage frame, fading off the jambs.
-    vec3 ray = reflect(normalize(wp - cameraPosition), vec3(0,1,0));
-    vec2 axis = uCoverA[0].zw;
-    float da = dot(ray.xz,axis);
-    float dc = dot(ray.xz,vec2(-axis.y,axis.x));
-    float dist = (da > 0.0 ? 8.8 - lp.x : lp.x) / max(0.01, abs(da));
-    float off = lp.y + dc * dist;
-    float blur = 0.4 + rough * dist;
-    float light = exp(-off*off/(blur*blur)) * (1.0 - smoothstep(1.8,3.0+blur,ray.y*dist));
-    s.emissive += vec3(0.78,0.89,1.02) * light * glaze * smoothstep(0.0,0.75,abs(da)) * smoothstep(0.0,1.0,dist);
-  }
+  ${elenaLight}
   ${frontageTiles}
   s.albedo = c;
   s.rough = clamp(rough, 0.05, 1.0);
