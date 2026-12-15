@@ -1,3 +1,5 @@
+import { limits } from "../../scene/surfaceTable";
+import type { groundUniforms } from "../../scene/b0Ground";
 import { frontageTiles } from "../../areas/MP2/tiles";
 import { cervantes, cervantesGLSL, eva, gl, stoneGLSL } from "./paving";
 import { poolMask } from "../../scene/poolPlan";
@@ -366,18 +368,7 @@ vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
 }
 `;
 
-export interface GroundUniforms {
-  uEva: { value: THREE.Vector4 };
-  uSouth: { value: THREE.Vector4 };
-  uGateway: { value: THREE.Vector4 };
-  uLaneA: { value: THREE.Vector4[] };
-  uLaneB: { value: THREE.Vector4[] };
-  uRectA: { value: THREE.Vector4[] };
-  uRectB: { value: THREE.Vector4[] };
-  uRectC: { value: THREE.Vector4[] };
-  uMatA: { value: THREE.Vector4[] };
-  uDeck: { value: THREE.Vector4 };
-}
+export type GroundUniforms = ReturnType<typeof groundUniforms>;
 
 /**
  * One ground material for the whole site: picks terracotta lane squares, octagon-and-dot glaze, pebble mats,
@@ -389,10 +380,10 @@ export function groundMaterial(u: GroundUniforms): THREE.MeshStandardMaterial {
     physical: true,
     uniforms: { ...u, uPoolPlan: { value: poolMask() } },
     surface: TERRACOTTA_GLSL + cervantesGLSL + stoneGLSL + /* glsl */ `
-uniform vec4 uLaneA[16]; uniform vec4 uLaneB[16];
-uniform vec4 uGateway, uEva, uSouth;
-uniform vec4 uRectA[8]; uniform vec4 uRectB[8]; uniform vec4 uRectC[8];
-uniform vec4 uMatA[4];
+uniform vec4 uLaneA[${limits.segments}]; uniform vec4 uLaneB[${limits.segments}];
+uniform vec4 uGateway, uEva, uSouth, uElenaGrid, uCervantesRise, uMatAcross;
+uniform vec4 uRectA[${limits.rectangles}]; uniform vec4 uRectB[${limits.rectangles}]; uniform vec4 uRectC[${limits.rectangles}];
+uniform vec4 uMatA[${limits.mats}];
 uniform sampler2D uPoolPlan;
 uniform vec4 uDeck;
 
@@ -424,13 +415,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   bool elena = false;
   // One physical paving grid for the northern exterior paths, including
   // the apron and the junction. Rectangle boundaries only select coverage.
-  vec2 laneAxis = normalize(uLaneA[1].zw - uLaneA[1].xy);
-  vec2 delta = p - uLaneA[1].xy;
+  vec2 laneAxis = normalize(uElenaGrid.zw - uElenaGrid.xy);
+  vec2 delta = p - uElenaGrid.xy;
   vec2 grid = vec2(dot(delta,laneAxis), dot(delta,vec2(-laneAxis.y,laneAxis.x)));
   float clayEdge = 10.0;
   float apronEdge = 10.0;
   float best = 9.0;
-  for (int i = 0; i < 16; i++) {
+  for (int i = 0; i < ${limits.segments}; i++) {
     if (uLaneB[i].x <= 0.0) continue;
     vec2 a = uLaneA[i].xy, b = uLaneA[i].zw;
     vec2 ab = b - a; float L = length(ab); vec2 d = ab / L;
@@ -442,7 +433,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     if (m < best) { best = m; hw = uLaneB[i].x; float side = sign(d.x * (p.y - a.y) - d.y * (p.x - a.x)); lp = vec2(dot(p - a, d) + uLaneB[i].z, side * dist); kind = uLaneB[i].w; edgeD = -m; }
   }
   if (best > 0.0) kind = 0.0;
-  for (int i = 0; i < 8; i++) {
+  for (int i = 0; i < ${limits.rectangles}; i++) {
     if (uRectC[i].x <= 0.0) continue;
     vec2 q = p - uRectA[i].xy;
     float a = dot(q, uRectA[i].zw);
@@ -493,8 +484,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if (!middle && plan.g > 0.12 && kind < 0.5) kind = 4.0;
   if (!middle && plan.r > 0.12 && plan.r < 0.45) kind = 5.0;
   if (plan.g > 0.5) kind = 3.0;
-  vec2 riseStart = p-uLaneA[4].xy;
-  vec2 uphill = normalize(uLaneA[4].zw-uLaneA[4].xy);
+  vec2 riseStart = p-uCervantesRise.xy;
+  vec2 uphill = normalize(uCervantesRise.zw-uCervantesRise.xy);
   vec2 verge = vec2(dot(riseStart,uphill),dot(riseStart,vec2(-uphill.y,uphill.x)));
   if(kind==0.0 && verge.x > -0.8 && verge.x < 4.2 && verge.y < -0.7 && verge.y > -3.0) kind=4.0;
   // Same frame as the ramp mesh. Fill the shoulder up to the white return.
@@ -690,12 +681,12 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     rough = 0.97;
     h = n * 0.01 + vnoise2(p * 40.0) * 0.003;
   }
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < ${limits.mats}; i++) {
     if (uMatA[i].z <= 0.0) continue;
     vec2 q = p - uMatA[i].xy;
     float ca = cos(uMatA[i].w), sa = sin(uMatA[i].w);
     vec2 m = vec2(ca * q.x + sa * q.y, -sa * q.x + ca * q.y);
-    vec2 hlf = vec2(uMatA[i].z, i == 0 ? 0.6 : uMatA[i].z * 0.86);
+    vec2 hlf = vec2(uMatA[i].z, uMatAcross[i]);
     if (abs(m.x) < hlf.x && abs(m.y) < hlf.y && wp.y > -0.05) {
       uMatHalf = hlf / min(hlf.x, hlf.y);
       float pr, ph; vec3 pc = pebbles(p, m / min(hlf.x, hlf.y), pr, ph);
