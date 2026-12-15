@@ -199,7 +199,12 @@ const INDIRECT = /* glsl */ `
   // The rear wall is 8.94 m beyond the arch. Fade just behind it.
   float garden = smoothstep(1.9,4.8,west) * (1.0-smoothstep(8.96,9.15,west));
   garden *= (1.0-smoothstep(1.1,1.65,across)) * (1.0-smoothstep(2.4,3.3,vPWorld.y));
-  iblIrradiance += plaster * garden * 16.0;
+  // The exposed upper wall receives more sky than the planted edge.
+  float skyBand = smoothstep(.5,2.6,vPWorld.y);
+  float gardenFill = mix(6.,22.,skyBand) * (1.-.38*smoothstep(.44,1.3,across));
+  iblIrradiance += plaster * garden * gardenFill;
+  float crownLight = smoothstep(2.4,3.6,vPWorld.y) * (1.-smoothstep(3.6,4.0,vPWorld.y));
+  iblIrradiance += vec3(12.,14.,8.) * court * crownLight * (1.-.5*uSkyWarm);
   // Return daylight on the east wall and threshold (IMG_2203). Reduce
   // irradiance deep in the reveals and close to the raised door sills.
   float east = along + uCoverB[0].x;

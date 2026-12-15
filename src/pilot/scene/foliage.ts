@@ -770,6 +770,25 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       place(hedgeS, x + Math.cos(a) * r, y, z + Math.sin(a) * r, range(rng, -1.2, 0.0), a + Math.PI / 2, range(rng, -0.5, 0.5), range(rng, 0.13, 0.18), green(rng, 1));
     }
   };
+  // IMG_2203 shows a forked trunk in the narrow bed opposite the
+  // portal. Its depth is inferred between the hedge and wall. It is
+  // scenery only, with no extra collider or cicada source.
+  const [bedX, bedZ] = toWorld(WALK, -2.93, -0.24);
+  if (!isWalkable(bedX, bedZ, 0.3)) {
+    const branchRng = mulberry32(22031);
+    const fork = toWorld(WALK, -2.93, -0.14);
+    trunk(bedX, 0, bedZ, fork[0], 2.06, fork[1], .124, .096);
+    for (const sign of [-1, 1]) {
+      const elbow = toWorld(WALK, -2.89, sign * .54);
+      trunk(fork[0], 2.06, fork[1], elbow[0], 2.42, elbow[1], .082, .055);
+      for (let i = 0; i < 5; i++) {
+        const [x,z] = toWorld(WALK, range(branchRng,-3.05,-2.32), sign * (.17+i*.31));
+        const y = range(branchRng,2.64,3.28);
+        trunk(elbow[0], 2.42, elbow[1], x, y, z, .04, .012);
+        leafBall(x, y, z, range(branchRng,.32,.59), 210, 2, leafS, .12, undefined, branchRng);
+      }
+    }
+  }
   tree(-149.3, 37.0, 4.6, 2.6, true);
   tree(-147.2, 42.8, 4.2, 2.4, true);
   tree(-168.46, 11.7, 6.0, 3.4, false);
