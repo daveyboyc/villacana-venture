@@ -225,9 +225,7 @@ const INDIRECT = /* glsl */ `
     float upper = smoothstep(2.25,3.65,vPWorld.y)*(1.-smoothstep(5.8,6.8,vPWorld.y));
     float returns = smoothstep(8.8,9.35,east)*(1.-smoothstep(17.6,18.4,east))
       *smoothstep(.85,1.18,across)*(1.-smoothstep(1.85,2.35,across));
-    float farWall = smoothstep(34.9,36.3,east)*(1.-smoothstep(37.,37.8,east))
-      *(1.-smoothstep(2.55,3.1,across));
-    iblIrradiance += upper*laneSky*(returns+farWall)*(18.+20.*max(0.,dot(nWorld,uSunDir)));
+    iblIrradiance += upper*laneSky*returns*(18.+20.*max(0.,dot(nWorld,uSunDir)));
     // The lime wall beyond the east bed faces the lane. Only its exposed
     // upper course receives unobstructed sky (IMG_2203).
     float lime = (1.-smoothstep(.58,1.15,abs(east+10.5)))
@@ -235,6 +233,13 @@ const INDIRECT = /* glsl */ `
       *(1.-smoothstep(3.25,4.1,vPWorld.y));
     iblIrradiance += laneSky*lime*(23.+26.*max(0.,dot(nWorld.xz,axis)));
   #endif
+  // Beyond the two garden courts, the plaster and clay ridge sit above
+  // the shade probes. Include the actual ridge and soffit, not just the
+  // frontage. Taper the fill below the shutters and outside the roof.
+  float farWall = smoothstep(34.9,36.,east)*(1.-smoothstep(38.65,39.25,east))
+    *(1.-smoothstep(2.55,3.1,across))*smoothstep(2.85,4.4,vPWorld.y)
+    *(1.-smoothstep(7.05,7.4,vPWorld.y));
+  iblIrradiance += laneSky*farWall*(24.+27.*max(0.,dot(nWorld,uSunDir)));
   if (inside > 0.) {
     float wallFacing = 1.-abs(nWorld.y);
     float litEnd = smoothstep(3.7,8.9,east);
