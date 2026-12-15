@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#120d0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>Afterlight · Villacana — Calle Elena Pilot</title>
+  <script type="module" crossorigin src="./assets/pilot-7Mfd1Pbd.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/asset-DxTwcHrE.js">
+  <link rel="modulepreload" crossorigin href="./assets/middle_pool-FvTt-7nl.js">
+  <link rel="modulepreload" crossorigin href="./assets/junction_lawns-BcPXuVK7.js">
+  <link rel="stylesheet" crossorigin href="./assets/pilot-DBsCJY4J.css">
+</head>
+<body>
+<canvas id="view" aria-label="First-person golden-hour walk through the Calle Elena covered walkway, the Elena/Cervantes junction, the Calle Miguel arch and the north pool"></canvas>
+
+<div id="loader">
+  <div class="loader-card">
+    <p class="kicker">Afterlight · Villacana</p>
+    <h1>Opening Calle Elena</h1>
+    <div class="bar"><i id="loader-bar"></i></div>
+    <p id="loader-text">Starting</p>
+  </div>
+</div>
+
+<div id="title" hidden>
+  <button id="title-gear" class="gear" title="Camera &amp; light" aria-label="Camera and light">&#9881;</button>
+  <div class="title-card">
+    <p class="kicker">Afterlight · Villacana</p>
+    <h1>Calle Elena Pilot</h1>
+    <p class="sub">A golden-hour walk through the Calle Elena covered walkway, the Elena and Cervantes junction, the Calle Miguel arch and the north pool, Villacana, Estepona.</p>
+    <button id="explore" class="primary">Explore</button>
+    <p class="keys desk">WASD walk · mouse look · Shift hurry · C crouch · F torch · G bounced light · Esc pause</p>
+    <p class="keys touchkeys">Left thumb to walk · drag right side to look</p>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <div class="hud-top">
+    <button id="btn-torch" title="Torch (F)" aria-label="Torch">&#128294;</button>
+    <button id="btn-pause" class="gear" title="Camera &amp; light (Esc)" aria-label="Camera and light">&#9881;</button>
+  </div>
+  <div id="place"></div>
+  <div id="toast"></div>
+  <div id="stick" class="touch-only"><i></i></div>
+  <button id="btn-crouch" class="touch-only round" aria-label="Crouch">C</button>
+  <button id="btn-run" class="touch-only round" aria-label="Hurry">&#187;</button>
+</div>
+
+<aside id="panel" hidden>
+  <header><h2>Camera &amp; light</h2><button id="panel-close" aria-label="Close">&times;</button></header>
+  <section>
+    <label>Exposure <output id="o-exposure"></output><input id="s-exposure" type="range" min="-2" max="2" step="0.05"></label>
+    <label>Bodycam lens <output id="o-bodycam"></output><input id="s-bodycam" type="range" min="0" max="1" step="0.01"></label>
+    <label>Body movement <output id="o-motion"></output><input id="s-motion" type="range" min="0" max="1" step="0.01"></label>
+    <label>Sharpness <output id="o-sharpness"></output><input id="s-sharpness" type="range" min="0" max="1" step="0.01"></label>
+    <div class="seg" id="s-quality" role="radiogroup" aria-label="Quality">
+      <button data-q="performance">Performance</button><button data-q="balanced">Balanced</button><button data-q="high">Native</button><button data-q="ultra">Ultra</button>
+    </div>
+    <label>Time of day
+      <select id="s-time"><option value="golden">Golden hour</option><option value="afternoon">Late afternoon</option><option value="midday">Photo light (midday)</option></select></label>
+  </section>
+  <section class="toggles">
+    <label><input id="t-bounce" type="checkbox"> Bounced light <kbd>G</kbd></label>
+    <label><input id="t-shafts" type="checkbox"> Light shafts</label>
+    <label><input id="t-reflections" type="checkbox"> Reflections</label>
+    <label><input id="t-flashlight" type="checkbox"> Flashlight <kbd>F</kbd></label>
+    <label><input id="t-sound" type="checkbox"> Sound</label>
+    <label><input id="t-grain" type="checkbox"> Film grain</label>
+  </section>
+  <section>
+    <h3>Photo views</h3>
+    <div id="photo-views"></div>
+    <label class="inline"><input id="t-compare" type="checkbox"> Overlay the matching photo</label>
+  </section>
+  <section class="actions"><button id="btn-save" class="primary wide">Save still</button><button id="btn-restart" class="wide">Start over</button><button id="btn-resume" class="wide">Resume</button></section>
+  <p class="foot">Built from registry footprints, the lane centrelines and David's photos. Positions are estimates for a rendering study, not a survey. No people, no residents' names.</p>
+</aside>
+
+<div id="fatal" hidden></div>
+<img id="compare" alt="" hidden>
+</body>
+</html>
