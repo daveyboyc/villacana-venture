@@ -820,10 +820,15 @@ export function buildArchitecture(M: Mats): Architecture {
   fbox(B.stucco, W, ct.a0, ct.a1 + 0.3, ct.hw, ct.hw + 0.3, 0, 3.4);
   // IMG_2202 and IMG_2361: paired iron gates across the private entry.
   const step = gate.opening / 2 + gate.pierWidth / 2;
+  // The centre pier is about 7–8% of the framed opening in both photos.
+  // Keep the registered outside width, measured stops and jambs unchanged.
+  const centreHalf = .075;
+  const outerEdge = step - gate.pierWidth / 2;
+  const leafCentre = (outerEdge + centreHalf) / 2;
   const head = WALK_FLOOR + gate.height;
   const gd0 = ct.a1;
   for (const c of [-step, 0, step]) {
-    const hw = gate.pierWidth / 2;
+    const hw = c === 0 ? centreHalf : gate.pierWidth / 2;
     fbox(B.painted, W, gd0 - 0.13, gd0 + 0.13, c - hw, c + hw, WALK_FLOOR, head);
     fbox(B.painted, W, gd0 - 0.17, gd0 + 0.17, c - hw - 0.04, c + hw + 0.04, head - 0.12, head);
   }
@@ -832,8 +837,8 @@ export function buildArchitecture(M: Mats): Architecture {
   const lintel = new THREE.Shape();
   lintel.moveTo(-ct.hw, head);
   lintel.lineTo(ct.hw, head);
-  for (const c of [ct.hw, step / 2, 0, -step / 2, -ct.hw]) {
-    lintel.lineTo(c, head + gate.headHeight * (Math.abs(c) === step / 2 ? 1 : 0.55));
+  for (const c of [ct.hw, leafCentre, 0, -leafCentre, -ct.hw]) {
+    lintel.lineTo(c, head + gate.headHeight * (Math.abs(c) === leafCentre ? 1 : 0.55));
   }
   lintel.closePath();
   const cap = new THREE.ExtrudeGeometry(lintel, {depth: 0.28, bevelEnabled: false});
@@ -842,24 +847,43 @@ export function buildArchitecture(M: Mats): Architecture {
     new THREE.Vector3(0, 1, 0), new THREE.Vector3(W.ax, 0, W.az)).setPosition(gx, 0, gz));
   archGeoms.push(cap);
   for (const side of [-1, 1]) {
-    const c = side * step / 2;
-    const half = (step - gate.pierWidth) / 2;
+    const c = side * leafCentre;
+    const half = (outerEdge - centreHalf) / 2;
     // IMG_2202: slender pickets behind square perimeter stiles. Keep the
     // private stop intact and let daylight show through the open ironwork.
-    for (let k = -3; k <= 3; k++) {
-      const v = c + k * (half - 0.02) / 3;
-      const r = Math.abs(k) === 3 ? 0.018 : 0.007;
-      fbox(B.ironG, W, gd0 - r, gd0 + r, v - r, v + r, WALK_FLOOR + 0.05, WALK_FLOOR + 2.095);
+    const bar = (offset: number, r: number, low: number, high: number) =>
+      fbox(B.ironB, W, gd0 - r, gd0 + r, c + offset - r, c + offset + r, WALK_FLOOR + low, WALK_FLOOR + high);
+    // IMG_2202 shows two rings interrupting the outer bars and mirrored
+    // scrolls rising from the central bar. All ironwork stays on the leaf.
+    for (const sign of [-1, 1]) {
+      bar(sign*(half-.02), .019, .05, 2.095);
+      const offset = sign*(half-.02)*.63;
+      bar(offset,.011,.05,.998);
+      bar(offset,.011,1.082,2.095);
+      const [x,z] = toWorld(W, gd0, c + offset);
+      const ring = new THREE.TorusGeometry(.045,.010,6,16);
+      ring.rotateY(Math.atan2(-W.cz,W.cx)).translate(x,WALK_FLOOR+1.04,z);
+      IRON_SMOOTH.push(ring);
+      bar(sign*(half-.02)*.31,.009,.05,2.095);
+      for (const up of [-1, 1]) {
+        const points = [[0,0],[.074,.042],[.107,.121],[.081,.153],[.055,.13],
+          [.07,.106],[.089,.12]].map(([u,v]) => {
+            const [px,pz] = toWorld(W,gd0,c+sign*u);
+            return new THREE.Vector3(px,WALK_FLOOR+1.04+up*v,pz);
+          });
+        IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),14,.007,5,false));
+      }
     }
+    bar(0,.010,.05,2.095);
     // A slim lock case and turned hinge pins belong to the leaf, clear of the public route.
     const pivot = c + side * (half - .02), latch = c - side * (half - .055);
-    fbox(B.ironG, W, gd0-.041, gd0+.029, latch-.05, latch+.05, WALK_FLOOR+.89, WALK_FLOOR+1.065);
+    fbox(B.ironB, W, gd0-.041, gd0+.029, latch-.05, latch+.05, WALK_FLOOR+.89, WALK_FLOOR+1.065);
     for (const y of [.17, 1.69]) {
-      fbox(B.ironG, W, gd0-.031, gd0+.031, pivot-.049, pivot+.049, WALK_FLOOR+y, WALK_FLOOR+y+.045);
+      fbox(B.ironB, W, gd0-.031, gd0+.031, pivot-.049, pivot+.049, WALK_FLOOR+y, WALK_FLOOR+y+.045);
       const [px,pz] = toWorld(W,gd0-.028,pivot);
       IRON_SMOOTH.push(latheAt([[0,0],[.014,0],[.014,.081],[.017,.085],[0,.095]],px,WALK_FLOOR+y-.02,pz,10));
     }
-    for (const y of [0.05, 0.95, 1.84, 2.05]) fbox(B.ironG, W, gd0 - 0.034, gd0 + 0.034, c - half, c + half, WALK_FLOOR + y, WALK_FLOOR + y + 0.045);
+    for (const y of [0.05, 2.05]) fbox(B.ironB, W, gd0 - 0.034, gd0 + 0.034, c - half, c + half, WALK_FLOOR + y, WALK_FLOOR + y + 0.045);
   }
   // Planted backdrop beyond the gates
   const gd = WALK_GARDEN;
@@ -913,6 +937,31 @@ export function buildArchitecture(M: Mats): Architecture {
     }
   }
 
+  // IMG_2361: a second double entry behind the first garden wall.
+  // Position estimated from the next registry pinch (station 27.43);
+  // the offset centres the gate between the two existing party walls.
+  // This stays wholly behind the original private stop.
+  {
+    const station = 27.85, offset = -.52;
+    const rear = (m: MeshBuilder, u: number, v: number, r: number, y: number, h: number) =>
+      fbox(m,W,station-r,station+r,offset+u,offset+v,y,h);
+    for (const side of [-1,1]) {
+      const c = side * .575;
+      rear(B.painted, Math.min(.99*side,1.54*side), Math.max(.99*side,1.54*side),.14,0,2.56);
+      for (let i=-3; i<=3; i++) {
+        const at = c + i*.135;
+        rear(B.ironB,at-.013,at+.013,.017,.04,2.30);
+      }
+      for(const y of [.04,2.26]) rear(B.ironB,c-.415,c+.415,.021,y,y+.04);
+      rear(B.painted,c-.50,c+.50,.17,2.60,2.68);
+    }
+    rear(B.painted,-.16,.16,.14,0,2.30);
+    rear(B.painted,-.99,.99,.14,2.30,2.56);
+    rear(B.painted,-1.54,1.54,.15,2.56,2.60);
+    fbox(B.painted,W,station-1.56,station-1.43,offset+.14,offset+1.01,0,1.34);
+    fbox(B.stucco,W,station-1.56,station-.14,offset+1.01,offset+1.14,0,1.34);
+  }
+
   // The passage filter omits the whole of tun-002, including its upper
   // storey. IMG_2202, 2521 and roof view 2361 suggest the tiled opening
   // beyond the intervening private gardens belongs to this second arch.
@@ -952,6 +1001,8 @@ export function buildArchitecture(M: Mats): Architecture {
     B.painted.horizontal(rectRing(F,-.075,0,-half+.11,half-.11),sillY,false);
     eave(B,{p:right,q:left,d:[-F.cx,-F.cz],n:[-F.ax,-F.az],len:width,H:roofY,kind:"back"},1.7);
   }
+  // The visible planted white wall is lower than the second gate.
+  fbox(B.painted,W,gd.a1-.032,gd.a1+.232,-gd.hw,gd.hw,gwH,gwH+.055);
   // platform under the garden floor
   fbox(B.terra, W, gd.a0, gd.a1 + 0.3, -gd.hw, gd.hw, 0, WALK_FLOOR - 0.001);
   fbox(B.painted, W, gd.a1, gd.a1 + 0.2, -gd.hw, gd.hw, WALK_FLOOR, gwH);
