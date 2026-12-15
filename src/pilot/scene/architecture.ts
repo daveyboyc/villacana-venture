@@ -1,3 +1,5 @@
+import { addElenaRepairs } from "./elenaRepairs";
+import { addElenaLaneRepairs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
 import { lime } from "../areas/W2/surfaces";
 import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
@@ -1498,6 +1500,9 @@ export function buildArchitecture(M: Mats): Architecture {
   }
   // deck perimeter: low white wall with hedge on the south and east
   B.painted.obox((DECK.x0 + DECK.x1) / 2, DECK.z1 + 0.1, 1, 0, DECK.x1 - DECK.x0, 0.2, 0, 0.5);
+
+  addElenaRepairs(B);
+  addElenaLaneRepairs(B);
 
   // 5. Meshes.
   const add = (mb: MeshBuilder, mat: THREE.Material, cast = true, name = "") => {
