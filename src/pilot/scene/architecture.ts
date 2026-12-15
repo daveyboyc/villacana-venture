@@ -806,10 +806,20 @@ export function buildArchitecture(M: Mats): Architecture {
   B.painted.horizontal(rectRing(W, 0, wl, -WALK_HW - 0.26, WALK_HW + 0.26), WALK_CEIL, false);
   fbox(B.stucco, W, 0, wl, -WALK_HW - 0.3, WALK_HW + 0.3, WALK_CEIL, top);
   const { risers, rampLength, rampAcross } = walkway.level;
-  // platform under the walkway floor (top face is drawn by the ground mesh)
-  fbox(B.terra, W, risers[2] + 0.04, wl, -WALK_HW, rampAcross[0], 0, WALK_FLOOR - 0.001);
-  fbox(B.terra, W, walkway.level.rampLength, wl, rampAcross[0], WALK_HW, 0, WALK_FLOOR - 0.001);
-  fbox(B.terra, W, WALK_COURT.a0, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw, 0, WALK_FLOOR - 0.001);
+  // world.ts owns the tiled upper faces. A second plain clay surface
+  // 1 mm below could win the depth test at shallow angles on the return.
+  // Keep vertical sides right up to the tile edges, with no duplicate lid.
+  const plinth = (a0:number,a1:number,c0:number,c1:number) => {
+    const corners = rectRing(W,a0,a1,c0,c1);
+    for (let i=0;i<4;i++) {
+      const [x,z] = corners[i], [u,v] = corners[(i+1)%4];
+      B.terra.quad([x,0,z],[x,WALK_FLOOR,z],[u,WALK_FLOOR,v],[u,0,v]);
+    }
+    B.terra.horizontal(corners,0,false);
+  };
+  plinth(risers[2] + 0.04, wl, -WALK_HW, rampAcross[0]);
+  plinth(walkway.level.rampLength, wl, rampAcross[0], WALK_HW);
+  plinth(WALK_COURT.a0, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw);
   // steps: terracotta treads, white nosings and risers
   const rise = WALK_FLOOR / risers.length;
   for (let k = 0; k < 2; k++) {
@@ -1091,7 +1101,7 @@ export function buildArchitecture(M: Mats): Architecture {
   // The visible planted white wall is lower than the second gate.
   fbox(B.painted,W,gd.a1-.032,gd.a1+.232,-gd.hw,gd.hw,gwH,gwH+.055);
   // platform under the garden floor
-  fbox(B.terra, W, gd.a0, gd.a1 + 0.3, -gd.hw, gd.hw, 0, WALK_FLOOR - 0.001);
+  plinth(gd.a0, gd.a1 + 0.3, -gd.hw, gd.hw);
   fbox(B.painted, W, gd.a1, gd.a1 + 0.2, -gd.hw, gd.hw, WALK_FLOOR, gwH);
   climbers.push({ p: toWorld(W, ct.a0 + 0.2, ct.hw), q: toWorld(W, ct.a1 - 0.2, ct.hw), n: [-W.cx, -W.cz], top: 3.4 });
   climbers.push({ p: toWorld(W, ct.a1 - 0.2, -ct.hw), q: toWorld(W, ct.a0 + 0.2, -ct.hw), n: [W.cx, W.cz], top: 3.4 });
