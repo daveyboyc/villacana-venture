@@ -93,9 +93,11 @@ const out = process.env.T2_OUT || "/tmp/pilot-T2";
         }
         if (disposals === 0) throw Error("no disposable resources");
       }
+      const steady = [];
       const matrix = sun.shadow.matrix.clone();
       renderer.info.autoReset = false;
       function capture(id) {
+        const refresh = renderer.shadowMap.needsUpdate;
         renderer.info.reset();
         const t = performance.now();
         window.stepFrame(t);
@@ -114,10 +116,20 @@ const out = process.env.T2_OUT || "/tmp/pilot-T2";
           detail,
           objects: names.length,
           ...renderer.info.memory,
+          refresh,
           calls: renderer.info.render.calls,
           ms,
         });
         shots[id] ??= gl.canvas.toDataURL("image/jpeg", 0.95).split(",")[1];
+        // The accelerated walk batches many steps before each capture. Separate
+        // the first post-transition frame from the cost at the same pose.
+        if (refresh && frames.length > 8) {
+          renderer.info.reset();
+          const start = performance.now();
+          window.stepFrame(start);
+          gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+          steady.push({ id, calls: renderer.info.render.calls, ms: Math.round(performance.now() - start) });
+        }
       }
       let steps = 0,
         error = 0,
@@ -160,7 +172,17 @@ const out = process.env.T2_OUT || "/tmp/pilot-T2";
       }
       store.set("sound", false);
       if (error > 0.012 || (!baseline && outside)) throw Error("floor/shadow " + [error, outside]);
-      return { shots, frames, disposals, outside, error, steps, loopCount, emitters: world.emitters.length };
+      return {
+        shots,
+        frames,
+        steady,
+        disposals,
+        outside,
+        error,
+        steps,
+        loopCount,
+        emitters: world.emitters.length,
+      };
     }, process.argv.includes("--baseline"));
     const { shots, ...report } = result;
     for (const [id, data] of Object.entries(shots))

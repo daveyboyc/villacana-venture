@@ -6,11 +6,11 @@
         1,
         0
       ],
-      "objects": 196,
-      "geometries": 143,
+      "objects": 215,
+      "geometries": 156,
       "textures": 32,
       "calls": 90,
-      "ms": 14684
+      "ms": 19291
     },
     {
       "id": "D2",
@@ -18,11 +18,11 @@
         1,
         0
       ],
-      "objects": 196,
-      "geometries": 146,
+      "objects": 215,
+      "geometries": 159,
       "textures": 34,
       "calls": 108,
-      "ms": 4635
+      "ms": 9857
     },
     {
       "id": "W2",
@@ -30,11 +30,11 @@
         1,
         0
       ],
-      "objects": 196,
-      "geometries": 146,
+      "objects": 215,
+      "geometries": 159,
       "textures": 34,
       "calls": 94,
-      "ms": 3659
+      "ms": 5480
     },
     {
       "id": "D2R",
@@ -42,11 +42,11 @@
         1,
         0
       ],
-      "objects": 196,
-      "geometries": 154,
+      "objects": 215,
+      "geometries": 167,
       "textures": 36,
       "calls": 137,
-      "ms": 9964
+      "ms": 9252
     },
     {
       "id": "W1",
@@ -54,11 +54,11 @@
         1,
         0
       ],
-      "objects": 196,
-      "geometries": 154,
+      "objects": 215,
+      "geometries": 167,
       "textures": 36,
       "calls": 90,
-      "ms": 3695
+      "ms": 5347
     },
     {
       "id": "D2",
@@ -66,11 +66,11 @@
         1,
         0
       ],
-      "objects": 196,
-      "geometries": 154,
+      "objects": 215,
+      "geometries": 167,
       "textures": 36,
       "calls": 108,
-      "ms": 3504
+      "ms": 4536
     },
     {
       "id": "W2",
@@ -78,11 +78,11 @@
         1,
         0
       ],
-      "objects": 196,
-      "geometries": 154,
+      "objects": 215,
+      "geometries": 167,
       "textures": 36,
       "calls": 94,
-      "ms": 3502
+      "ms": 3781
     },
     {
       "id": "D2R",
@@ -90,11 +90,11 @@
         1,
         0
       ],
-      "objects": 196,
-      "geometries": 154,
+      "objects": 215,
+      "geometries": 167,
       "textures": 36,
       "calls": 137,
-      "ms": 5216
+      "ms": 6731
     },
     {
       "id": "W1",
@@ -102,11 +102,11 @@
         1,
         0
       ],
-      "objects": 196,
-      "geometries": 154,
+      "objects": 215,
+      "geometries": 167,
       "textures": 36,
       "calls": 90,
-      "ms": 3709
+      "ms": 3743
     },
     {
       "id": "D2",
@@ -114,11 +114,11 @@
         1,
         0
       ],
-      "objects": 196,
-      "geometries": 154,
+      "objects": 215,
+      "geometries": 167,
       "textures": 36,
       "calls": 108,
-      "ms": 3554
+      "ms": 4322
     },
     {
       "id": "W2",
@@ -126,11 +126,11 @@
         1,
         0
       ],
-      "objects": 196,
-      "geometries": 154,
+      "objects": 215,
+      "geometries": 167,
       "textures": 36,
       "calls": 94,
-      "ms": 3342
+      "ms": 5087
     },
     {
       "id": "D2R",
@@ -138,11 +138,11 @@
         1,
         0
       ],
-      "objects": 196,
-      "geometries": 154,
+      "objects": 215,
+      "geometries": 167,
       "textures": 36,
       "calls": 137,
-      "ms": 6186
+      "ms": 6858
     }
   ],
   "disposals": 0,

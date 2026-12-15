@@ -68,7 +68,7 @@ export const sections: Section[] = [
   {
     id: "MP2",
     bounds: extent(
-      frontage.flatMap(({ a, b, l, r, t, s }) => [gate(a, l), gate(a, r), gate(b, t), gate(b, s)]),
+      frontage.flatMap(({ a, b, l, r, t, s }) => [gate(a, l), gate(a, t), gate(b, r), gate(b, s)]),
       4,
     ),
     joins: ["south"],
