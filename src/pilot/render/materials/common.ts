@@ -187,7 +187,7 @@ const INDIRECT = /* glsl */ `
   // The small open court receives sky light above the arch.
   float court = smoothstep(-1.4,0.8,along-uCoverB[0].x) * (1.0-smoothstep(4.5,6.0,along-uCoverB[0].x));
   court *= 1.0 - smoothstep(1.1,1.5,across);
-  iblIrradiance += vec3(18.4,18.6,15.1) * court * (1.0 - smoothstep(3.5,4.5,vPWorld.y));
+  iblIrradiance += vec3(27.4,27.6,21.1) * court * (1.0 - smoothstep(3.5,4.5,vPWorld.y));
   // IMG_2520. Warm courtyard bounce on the inside of the west arch.
   // Attenuate into the bays and below the sill. Keep the ceiling in shade.
   float west = along - uCoverB[0].x;
@@ -212,7 +212,7 @@ const INDIRECT = /* glsl */ `
   iblIrradiance += plaster*backdrop*29.*smoothstep(2.35,2.95,vPWorld.y)
     *(1.-smoothstep(3.65,4.15,vPWorld.y));
   float crownLight = smoothstep(2.4,3.6,vPWorld.y) * (1.-smoothstep(3.6,4.0,vPWorld.y));
-  iblIrradiance += vec3(12.,14.,8.) * court * crownLight * (1.-.5*uSkyWarm);
+  iblIrradiance += vec3(18.,21.,12.) * court * crownLight * (1.-.5*uSkyWarm);
   // Return daylight on the east wall and threshold (IMG_2203). Reduce
   // irradiance deep in the reveals and close to the raised door sills.
   float opening = smoothstep(-3.85,-3.42,east)*(1.0-smoothstep(0.25,2.6,east));
@@ -240,7 +240,7 @@ const INDIRECT = /* glsl */ `
   float lane = smoothstep(6.,10.,station)*(1.-smoothstep(35.,38.,station))
     *(1.-smoothstep(2.1,2.85,lateral))*(1.-smoothstep(3.5+1.5*facade,5.+1.3*facade,vPWorld.y));
   float liftLane = smoothstep(.12,2.65,vPWorld.y);
-  iblIrradiance += laneSky*lane*(1.-inside)*(4.+liftLane*14.)
+  iblIrradiance += laneSky*lane*(1.-inside)*(6.+liftLane*18.)
     *(.68+.32*max(nWorld.y,abs(dot(nWorld.xz,northAxis))));
   #ifdef ELENA_LIME
     // IMG_2202 / 2361. Above the courtyard the sun reaches the upper
@@ -309,6 +309,12 @@ const INDIRECT = /* glsl */ `
     // Attenuate reflected light as less of the two portals is visible.
     float reveal = smoothstep(1.64,1.88,across)*(1.-smoothstep(2.16,2.58,across));
     iblIrradiance *= 1.-.56*reveal*wallFacing*inside*(1.-litEnd);
+    // IMG_2520. The shutters are recessed behind the white jamb.
+    // Cut the view of the sky smoothly into both openings.
+    float shade = (1.-smoothstep(.39,.46,abs(east-6.55)))
+      *smoothstep(1.65,1.78,across)*(1.-smoothstep(1.94,2.04,across))
+      *smoothstep(1.34,1.43,vPWorld.y)*(1.-smoothstep(2.45,2.50,vPWorld.y));
+    iblIrradiance *= 1.-.73*shade;
     float enamel = 1.-smoothstep(.48,.68,material.roughness);
     float hardware = inside * enamel * (lamp + bays);
     if (hardware > 0.) {
