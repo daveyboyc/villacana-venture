@@ -27,6 +27,9 @@
 11. 63c7e9e repaired the four overhead gaps, portal feet and five wall junctions. The H6 yard is now screened. The independent review found the H7 façade bare and the west opening dark. Walking is 2.1 m/s, half stick 1.05, running 3.8 and crouching 0.75. Footsteps use displacement. All 14 simulated legs passed. Track the return level near Miguel in #450.
 12. 8ea5462 added the H7 shutter, trained the gate climbers, narrowed the centre pier and returned light to the lane and far roof. The same 14 legs matched pass 11.
 
+13. 3e17fa3 angled the H7 shutter blades, rounded the paired gate heads, added the upper lantern and gallery, filled the H6 kerb break and varied the lane paving. B confirmed the new kerb, cane and shutter faces. V scored midday H1 at 7.8, H6 at 7.6 and H7 at 7.2. The standing and low arch views both scored 7.6. Remaining differences include the rear opening, bed edges and the light at the shutters.
+14. c8bcb67 replaced four small pot silhouettes with white-edged beds, retained the front pair and all obstacle centres, curved the H7 cane, shaded the hall shutters and repaired the H12 plaque colours. Compare both low and standing arch poses against IMG_2202. Use both presets and save the full frame manifest with each assessment. Previous passes received only partial dual-light assessment.
+
 ## Provisional photographic fits
 
 The owner authorised estimates from existing photographs. Continue refinement with these values until better evidence is available. No measured survey, parcel update or public access change is implied.
@@ -35,6 +38,9 @@ The owner authorised estimates from existing photographs. Continue refinement wi
 - IMG_2202, 2361 and 2521 inform the court, 6.14 m walls, 6.22 m caps, 0.15 m centre pier and second private gate at station 27.85 m. The association of the distant opening with 6265201UF1366N_part2 is uncertain. Its 36.7 m position, 2.16 m span, 2.17 m spring, 4.22/5.44 m upper sill/head and 6.06/7.02 m eaves/ridge are estimates. Retain #434 vegetation ownership.
 - Lane coordinates below are metres from the pool end, positive offsets west. The one-metre east return at (19.54, −1.50) follows IMG_2200, 2201, 2363 and 2974. Shutter centre (19.695, −1.50) is about 1.14 m from the projected gardenWindow.at (20.70, −2.047), fitted to the current model. Revisit when the traced garden replaces it.
 - Fill the 10 cm jamb at (10.75, +2.45), 4 cm plaque jog at (33.07, +2.20), 44 cm corner at (36.75, −2.48) and 1 cm frontage split at (37, −3.50) using adjoining wall heights and IMG_2363, 2800, 2455 and 2540. H7 at station 29.04 m uses a 1.11 m green grille and 0.88 m louvres estimated from IMG_2461 and 2201. Plant roots, iron spacing, finish and reflected light are inferred.
+
+- H6 kerb taper (18.55, +1.16) to (19.55, +0.819) bridges a 0.89 m gap. The three 0.42 m courses, lime joints and clay wear follow IMG_2974. H7 stem base (28.28, +1.83), branch profile, 44 slats and sill details follow IMG_2461. At H12, IMG_2800 and 2967 show white on navy despite the reversed description in the existing register.
+- IMG_2202 and 2521 support the white-edged beds. Each 0.70 × 0.42 m rim remains inside a 0.45 m obstacle exclusion radius. Root depth, hedge profile and bed length are inferred. IMG_2361 informs the rear leaf finish, arched caps, upper shutter divisions and lamp. The low arch test uses a 0.95 m eye, archStanding uses 1.62 m. Neither is an exact camera registration.
 
 ### Optional survey to refine estimates
 
