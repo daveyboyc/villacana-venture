@@ -30,6 +30,9 @@
 13. 3e17fa3 angled the H7 shutter blades, rounded the paired gate heads, added the upper lantern and gallery, filled the H6 kerb break and varied the lane paving. B confirmed the new kerb, cane and shutter faces. V scored midday H1 at 7.8, H6 at 7.6 and H7 at 7.2. The standing and low arch views both scored 7.6. Remaining differences include the rear opening, bed edges and the light at the shutters.
 14. c8bcb67 replaced four small pot silhouettes with white-edged beds, retained the front pair and all obstacle centres, curved the H7 cane, shaded the hall shutters and repaired the H12 plaque colours. Compare both low and standing arch poses against IMG_2202. Use both presets and save the full frame manifest with each assessment. Previous passes received only partial dual-light assessment.
 
+15. d6f840a restored the H6 lantern and greenery, adjusted light on the palms and hedge bases, and curved the east and west foliage. A identified ten heraldic lions on the doormat surround, superseding the nine floral inserts. The combined design proceeded to pass 16 for visual review.
+16. f1f646e uses a hand-drawn lion facing right from the passage, with ten sky-facing tiles across and eight down each side. Verify against IMG_2523 approaching the door and IMG_2537 looking back from it. Keep the north-west clay backing. Check the H6 lamp bracket, H7 leaves, H12 shadows and both ends of the hall. No changes to walking limits.
+
 ## Provisional photographic fits
 
 The owner authorised estimates from existing photographs. Continue refinement with these values until better evidence is available. No measured survey, parcel update or public access change is implied.
@@ -41,6 +44,8 @@ The owner authorised estimates from existing photographs. Continue refinement wi
 
 - H6 kerb taper (18.55, +1.16) to (19.55, +0.819) bridges a 0.89 m gap. The three 0.42 m courses, lime joints and clay wear follow IMG_2974. H7 stem base (28.28, +1.83), branch profile, 44 slats and sill details follow IMG_2461. At H12, IMG_2800 and 2967 show white on navy despite the reversed description in the existing register.
 - IMG_2202 and 2521 support the white-edged beds. Each 0.70 × 0.42 m rim remains inside a 0.45 m obstacle exclusion radius. Root depth, hedge profile and bed length are inferred. IMG_2361 informs the rear leaf finish, arched caps, upper shutter divisions and lamp. The low arch test uses a 0.95 m eye, archStanding uses 1.62 m. Neither is an exact camera registration.
+
+- H6 lantern station 19.78 m, offset +0.954 m and height 2.04–2.431 m, frosted panes, returned plaster band and thirteen hedge crowns are provisional fits to IMG_2974. The canopy over the west gate uses two inferred boughs near hall stations 10.48 and 11.06 m. IMG_2203 informs the curved east limbs and shoots. The lion tiles are estimated at 70 mm across, 73 mm pitch. Their use on the other cream borders is provisional.
 
 ### Optional survey to refine estimates
 
