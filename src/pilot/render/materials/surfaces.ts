@@ -1150,6 +1150,20 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.albedo = vec3(1.0) * (0.86 + 0.22 * vnoise2(uv * 6.0 + vPSeed * 40.0)) * (1.0 + vein);
   s.rough = uLeafRough;
   s.trans = 0.75;
+  ${key === "fronds" ? `
+  // IMG_2800 / 2967. The fan pleats overlap at the petiole. Keep
+  // their centres deep green and transmit more light at the open tips.
+  vec2 fanAxis = normalize(vec2(19.67,33.76));
+  vec2 fanPos = wp.xz-vec2(-164.75,18.93);
+  float station = dot(fanPos,fanAxis);
+  float side = dot(fanPos,vec2(-fanAxis.y,fanAxis.x));
+  float bed = smoothstep(32.,33.1,station)*(1.-smoothstep(38.65,39.15,station))
+    *smoothstep(.34,.74,side)*(1.-smoothstep(2.35,2.8,side))
+    *(1.-smoothstep(1.9,2.4,wp.y));
+  float tip = smoothstep(.03,.91,uv.y);
+  float folded = abs(dot(wn.xz,fanAxis));
+  s.trans *= mix(1.,(.14+.51*tip)*(.63+.37*folded),bed);
+  s.albedo *= mix(vec3(1.),mix(vec3(.51,.68,.72),vec3(.86,.98,.91),tip),bed);` : ""}
   s.height = vein * 0.0004;
   return s;
 }`,
