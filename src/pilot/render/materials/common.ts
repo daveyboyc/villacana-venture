@@ -219,6 +219,17 @@ const INDIRECT = /* glsl */ `
   // IMG_2520 and 2203. Sky returned by the court walls is much brighter
   // than the floor. The west return is warmer than the open east lane.
   vec3 laneSky = mix(vec3(.94,.98,1.), vec3(1.,.77,.55), uSkyWarm)*uBounce;
+  // IMG_2974 and 2461. Provisional skylight reflected between the
+  // north lane returns. Preserve the shadow under the raised beds.
+  vec2 northAxis = normalize(vec2(19.67,33.76));
+  vec2 lanePos = vPWorld.xz - vec2(-164.75,18.93);
+  float station = dot(lanePos,northAxis);
+  float lateral = abs(dot(lanePos,vec2(-northAxis.y,northAxis.x)));
+  float lane = smoothstep(6.,10.,station)*(1.-smoothstep(35.,38.,station))
+    *(1.-smoothstep(2.1,2.85,lateral))*(1.-smoothstep(3.5,5.,vPWorld.y));
+  float liftLane = smoothstep(.12,2.65,vPWorld.y);
+  iblIrradiance += laneSky*lane*(1.-inside)*(4.+liftLane*14.)
+    *(.68+.32*max(nWorld.y,abs(dot(nWorld.xz,northAxis))));
   #ifdef ELENA_LIME
     // IMG_2202 / 2361. Above the courtyard the sun reaches the upper
     // storey and the two returns. Fade at the eaves and at the garden edge.
