@@ -23,8 +23,9 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
 
   for (const item of inventory.parkedCars.items) {
     if (item.ring !== 1 || ![2, 5, 9, 13].includes(item.bay)) continue;
-    const kit = carParkCar({style: item.style as CarStyle, color: item.color});
+    const kit = carParkCar({style: item.style as CarStyle, color: item.color, modelUrl: ""});
     const parts: THREE.BufferGeometry[] = [];
+    let tyreStart = -1, tyreCount = 0, vertexOffset = 0;
     kit.updateMatrixWorld(true);
     kit.traverse(child => {
       if (!(child instanceof THREE.Mesh)) return;
@@ -33,6 +34,11 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       const geo = child.geometry.index ? child.geometry.toNonIndexed() : child.geometry.clone();
       geo.applyMatrix4(child.matrixWorld);
       const count = geo.getAttribute("position").count;
+      if (child.name.endsWith("-tyres")) {
+        tyreStart = vertexOffset;
+        tyreCount = count;
+      }
+      vertexOffset += count;
       const colors = new THREE.BufferAttribute(new Float32Array(count * 3), 3);
       const surface = new THREE.BufferAttribute(new Float32Array(count * 2), 2);
       for (let i = 0; i < count; i++) {
@@ -55,6 +61,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     const s = 2 + (item.bay + .5) * 2.48;
     const [x,z] = street(s, 4.29);
     const car = new THREE.Mesh(body, finish);
+    car.userData.tyres = { start: tyreStart, count: tyreCount };
     car.name = "D2P-car-" + item.bay;
     car.rotation.y = Math.atan2(road.ax, road.az) + (item.reversed ? Math.PI : 0);
     // Positive local z points south for the nose-in orientation.
