@@ -187,19 +187,28 @@ const INDIRECT = /* glsl */ `
   // The small open court receives sky light above the arch.
   float court = smoothstep(-1.4,0.8,along-uCoverB[0].x) * (1.0-smoothstep(4.5,6.0,along-uCoverB[0].x));
   court *= 1.0 - smoothstep(1.1,1.5,across);
-  iblIrradiance += vec3(12.3,12.65,11.2) * court * (1.0 - smoothstep(3.5,4.5,vPWorld.y));
+  iblIrradiance += vec3(18.4,18.6,15.1) * court * (1.0 - smoothstep(3.5,4.5,vPWorld.y));
   // IMG_2520. Warm courtyard bounce on the inside of the west arch.
   // Attenuate into the bays and below the sill. Keep the ceiling in shade.
   float west = along - uCoverB[0].x;
   float spill = smoothstep(-8.6,-0.35,west) * (1.0-smoothstep(0.0,1.8,west));
   float diffuse = 0.45 + 0.55 * max(0.0, dot(nWorld.xz,axis));
   vec3 plaster = vec3(1.0,0.89,0.71) * uBounce * (1.0-0.45*uSkyWarm);
-  iblIrradiance += plaster * spill * inside * occ * diffuse * (7.0 + 1.8*nWorld.y);
+  iblIrradiance += plaster * spill * inside * occ * diffuse * (10.0 + 1.8*nWorld.y);
   // Daylight visible through the private grille, fading down the planted path.
   // The rear wall is 8.94 m beyond the arch. Fade just behind it.
   float garden = smoothstep(1.9,4.8,west) * (1.0-smoothstep(8.96,9.15,west));
   garden *= (1.0-smoothstep(1.1,1.65,across)) * (1.0-smoothstep(2.4,3.3,vPWorld.y));
   iblIrradiance += plaster * garden * 16.0;
+  // Return daylight on the east wall and threshold (IMG_2203). Reduce
+  // irradiance deep in the reveals and close to the raised door sills.
+  float east = along + uCoverB[0].x;
+  float opening = smoothstep(-3.85,-3.42,east)*(1.0-smoothstep(0.25,2.6,east));
+  opening *= (1.0-smoothstep(1.65,2.5,across))*(1.0-smoothstep(2.5,3.45,vPWorld.y));
+  float sill = smoothstep(1.45,1.64,across)*(1.-smoothstep(.47,.58,vPWorld.y));
+  float fill = 1.0 - 0.7*smoothstep(1.64,2.4,across);
+  iblIrradiance += plaster * (10.0*opening + 4.8*inside*occ*fill) * (1.-.8*sill);
+  iblIrradiance *= 1.-.42*sill*inside;
   pSkyVis = mix( 1.0 - 0.8 * pCov, pSkyVis, pInside );
 #else
   float pSkyVis = 1.0;

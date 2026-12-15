@@ -32,11 +32,11 @@ export const elenaLight = /* glsl */ `
       if (elenaHall) {
         // Narrow sky between the shrubs. A softer, warm band comes from
         // the sunlit plaster flanking it. The wear field breaks up both.
-        float width = 0.56 + rough * 0.55 * max(dist,0.0);
+        float width = 0.40 + rough * 0.39 * max(dist,0.0);
         float sky = exp(-off*off/(width*width)) * (1.0 - smoothstep(1.6,2.9+width,ray.y*dist));
         float sun = 1.0 - 0.55 * uSkyWarm;
         vec3 tint = mix(vec3(0.79,0.92,1.08),vec3(1.0,0.84,0.61),uSkyWarm);
-        float intensity = da > 0.0 ? 4.8 : 1.6;
+        float intensity = da > 0.0 ? 5.1 : 1.85;
         reflection = sun * (vec3(1.0,0.84,0.64) * light * 0.68 + tint * sky * intensity);
       }
       s.emissive += reflection * glaze * smoothstep(0.0,0.75,abs(da)) * smoothstep(0.0,1.0,dist);

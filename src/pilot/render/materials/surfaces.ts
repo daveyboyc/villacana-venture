@@ -142,6 +142,14 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   // crevice: soft occlusion where the wall meets the floor
   float crev = (1.0 - smoothstep(0.0, 0.35, yf)) * vert;
   base *= 1.0 - 0.18 * crev;
+  // IMG_2203. Mask the finite stretch of white render facing the east
+  // portal. Leave the adjacent runs and the backing building alone.
+  vec2 offset = wp.xz - uWalkF.xy;
+  float station = dot(offset,uWalkF.zw);
+  float lateral = dot(offset,vec2(-uWalkF.w,uWalkF.z));
+  float eastWall = (1.0-smoothstep(.03,.08,abs(station+3.406-.009*lateral)))
+    * (1.0-smoothstep(1.8,2.5,abs(lateral))) * vert;
+  base = mix(base,vec3(.88,.86,.79)*(.93+.1*trowel-.26*crev),eastWall);
   s.albedo = base;
   s.ao = 1.0 - 0.45 * crev * crev;
   // hand-rendered lime: big uneven undulations, trowel fans, mid bumps, micro pits; rough matte with smoother trowelled ridges
@@ -151,6 +159,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.rough = clamp(0.97 - 0.16 * stroke - 0.1 * patchy + 0.06 * pits - 0.08 * trowel, 0.55, 1.0);
   s.height = bumps * 0.03 + trowel * 0.026 + stroke * 0.012 + (mid * 0.008) * rMid2 + (fine * 0.0018) * rFine
            + fbm2(q * 18.0) * 0.003 * rMid - pits * 0.0035 - flake * 0.004 - foot * 0.002 * fine * rFine;
+  s.height *= 1.0-.94*eastWall;
   return s;
 }`,
   });
@@ -376,7 +385,12 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   rough = .88;
   h = .002 * max(1.-d*d,0.) * detail;
   vec3 mortar = vec3(.83,.73,.53) * (.88+.24*seed.x);
-  vec3 filtered = mix(vec3(.55,.47,.35),cream,.66*pale*resolved(.105));
+  // Filter the petal arcs separately from the 19 mm individual stones.
+  // From the west return the whole mat is only about 20 pixels deep.
+  float band = min(line,abs(min(margin.x,margin.y)-.033));
+  float blur = clamp(g_fw*.45,.006,.047);
+  float motif = 1.-smoothstep(.005,.021+blur,band);
+  vec3 filtered = mix(vec3(.38,.313,.223),cream,.92*motif*resolved(.36));
   return mix(filtered,mix(mortar,rock,stone),detail);
 }
 vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
@@ -918,8 +932,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec3 c = uTone * (0.75 + 0.35 * grain) * (0.9 + 0.12 * rings);
   float bleach = (1.0 - smoothstep(0.0, 0.5, wp.y)) * 0.25 + smoothstep(0.6, 0.85, fbm2(q * 3.0)) * 0.15;
   c = mix(c, c * 1.6 + 0.04, bleach);
+  // Lower the contrast between stained rails and panels in the hall.
+  vec2 delta = wp.xz - uCoverA[0].xy;
+  float along = dot(delta,uCoverA[0].zw);
+  float across = abs(dot(delta,vec2(-uCoverA[0].w,uCoverA[0].z)));
+  float door = (1.-smoothstep(3.1,3.5,abs(along+1.)))
+    * smoothstep(1.58,1.69,across) * (1.-smoothstep(2.55,2.75,across))
+    * (1.-smoothstep(2.45,2.7,wp.y));
+  c = mix(c, c * .34 + vec3(.036,.012,.005),door);
   s.albedo = c;
-  s.rough = 0.48 + 0.2 * grain;
+  s.rough = 0.48 + 0.2 * grain - .16*door;
   s.height = rings * 0.0004 + grain * 0.0008;
   s.clear = 0.35 * (1.0 - bleach);
   s.ccRough = 0.3;
