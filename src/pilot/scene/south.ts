@@ -1,5 +1,4 @@
 import { rise as poolRise } from "../areas/MP1/grade";
-import sw from "../../../data/middle_pool_steps.json";
 import gate from "../../../data/middle_pool_sw_gateway.json";
 /** Geometry on the level branch from Cervantes to the middle pool.
  * The route, lawns and garden walls share the map's east/south frame.
@@ -230,11 +229,6 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
   });
   // IMG_2333. This is an open street gateway above a split stair/ramp.
   const eva=along(EVA);
-  sw.risers.forEach((s,i)=>{
-    const h=0.5*(i+1)/sw.risers.length;
-    eva(B.painted,s,sw.risers[i+1] ?? sw.end,sw.across[0],sw.across[1],0,h-0.005);
-    eva(B.painted,s-0.015,s+0.04,sw.across[0],sw.across[1],h-0.045,h+0.006);
-  });
   const u=gate.gatewayAlong, w=gate.opening/2, h=0.51+gate.height;
   for(const side of [-1,1]) {
     eva(B.painted,u-0.15,u+0.15,side*w,side*(w+gate.pierWidth),0,h);
