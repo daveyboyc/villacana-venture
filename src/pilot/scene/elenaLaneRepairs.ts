@@ -227,26 +227,50 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
       colours.push(new THREE.Color(.066,.147,.031).multiplyScalar(.58+random()*.83));
     }
   };
-  const cane = [pos(28.28,1.83,0),pos(28.29,1.89,.6),pos(28.36,1.90,1.03),
-    pos(28.24,1.88,1.30),pos(28.32,1.89,1.61),pos(28.15,1.88,1.91),pos(28.08,1.9,2.24)];
-  // IMG_2461. Retain each branch junction while rounding the old fork.
-  const trunk = new THREE.CatmullRomCurve3(cane);
-  const knots = trunk.getPoints(6*(cane.length-1));
-  const girth = (i: number) => (.042-.005*i/6)*(1+.075*Math.sin(i*1.7));
-  for (let i=1;i<knots.length;i++) {
-    stem(knots[i-1],knots[i],girth(i-1),girth(i));
-    if (i%6 === 0 && i<knots.length-1) {
-      const knot = knots[i].clone().addScaledVector(new THREE.Vector3(f.cx,-.55,f.cz),-1.4*girth(i));
-      stem(knots[i],knot,girth(i)*.55,girth(i)*.33);
+  // IMG_2461. The old trunk divides beside the sill. The inner limb
+  // rises close to the reja, the outer one follows the plaster seam.
+  // Provisional fork positions. Share each bark ring across successive
+  // spans so a turn cannot expose the open end of a stem.
+  const bough = (points: THREE.Vector3[], base: number, tip: number) => {
+    const curve = new THREE.CatmullRomCurve3(points);
+    const steps = 6*(points.length-1);
+    const knots = curve.getPoints(steps);
+    const face = new THREE.Vector3(-f.cx,0,-f.cz);
+    const rings = knots.map((p,i) => {
+      const axis = curve.getTangent(i/steps);
+      const e = face.clone().cross(axis).normalize();
+      const w = axis.clone().cross(e);
+      const radius = THREE.MathUtils.lerp(base,tip,i/steps)*(1+.06*Math.cos(1.2*i));
+      return Array.from({length:10},(_,j): V3 => {
+        const a = j*Math.PI/5+.016*i;
+        const r = radius*(1+.09*Math.cos(3*a+.13*i));
+        return p.clone().addScaledVector(e,r*Math.cos(a)).addScaledVector(w,r*Math.sin(a)).toArray();
+      });
+    });
+    for (let i=1;i<rings.length;i++) {
+      const p=rings[i-1], q=rings[i];
+      for (let j=0;j<10;j++) stems.quad(p[j],p[(j+1)%10],q[(j+1)%10],q[j]);
     }
-  }
-  for (const [k,s,h] of [[2,27.95,1.15],[3,28.50,1.55],[4,27.88,1.76],[5,28.43,2.22],[6,27.73,2.46]]) {
-    const end = pos(s,1.81,h);
-    stem(cane[k],end,.021,.008);
+    return knots;
+  };
+  const fork = pos(28.33,1.875,1.015);
+  const main = bough([pos(28.28,1.83,0),pos(28.29,1.87,.48),pos(28.31,1.89,.82),
+    fork,pos(28.43,1.84,1.19),pos(28.47,1.79,1.36),pos(28.46,1.81,1.58),
+    pos(28.41,1.84,1.74),pos(28.34,1.87,1.88)],.064,.026);
+  const limbs = [
+    bough([fork,pos(28.27,1.89,1.14),pos(28.20,1.87,1.23),
+      pos(28.03,1.85,1.26),pos(27.79,1.82,1.39)],.044,.019),
+    bough([main[24],pos(28.49,1.77,1.24),pos(28.53,1.73,1.37)],.022,.006),
+    bough([main[48],pos(28.23,1.86,1.93),pos(28.06,1.85,2.04),
+      pos(27.94,1.82,2.18),pos(27.81,1.81,2.42)],.029,.012),
+    bough([main[43],pos(28.43,1.78,1.96),pos(28.39,1.76,2.11),pos(28.32,1.79,2.32)],.019,.005),
+    bough([main[17],pos(28.33,1.78,.99),pos(28.24,1.77,1.15)],.015,.005)
+  ];
+  for (const limb of limbs) {
     for (let i=0;i<7;i++) {
-      const p = cane[k].clone().lerp(end,.13+.14*i);
-      const offset = new THREE.Vector3((random()-.5)*.32,random()*.26-.07,(random()-.5)*.32);
-      spray(p,p.clone().add(offset).addScaledVector(new THREE.Vector3(f.cx,0,f.cz),-.10));
+      const p = limb[Math.round((limb.length-1)*(.13+.14*i))];
+      const offset = new THREE.Vector3((random()-.5)*.27,random()*.22-.075,(random()-.5)*.27);
+      spray(p,p.clone().add(offset).addScaledVector(new THREE.Vector3(f.cx,0,f.cz),-.105));
     }
   }
   // IMG_2974. A low hedge fills the tapered bed between the last
