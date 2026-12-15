@@ -247,11 +247,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   vec2 grainUV = slat ? vec2(u,wp.y+depth) : vec2(wp.y,u);
   float grain = fbm2(grainUV*vec2(3.,83.)+vPSeed*3.19);
   float edge = 1.-smoothstep(.001,.019,depth);
-  float exposed = slat ? edge : .45;
+  float exposed = slat ? edge : .54;
   // Leave direct sunlight to the renderer. Limit returned lane light
   // in the blade throats and along the two edges touching each stile.
   float nearStile = smoothstep(.145,.174,abs(abs(u)-.22));
-  s.ao = slat ? mix(.28,.76+.24*uBounce,exposed)*(1.-.32*nearStile) : (vPSeed<0. ? .17 : .90);
+  s.ao = slat ? mix(.50,.76+.24*uBounce,exposed)*(1.-.32*nearStile) : (vPSeed<0. ? .50 : .98);
   float worn = exposed*(.43+.45*grain);
   s.albedo = mix(vec3(.10,.061,.040),vec3(.24,.20,.177),worn)*(.83+.38*grain);
   s.rough = .57+.16*grain;
