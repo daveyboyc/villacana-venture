@@ -144,11 +144,15 @@ async function boot(): Promise<void> {
   renderer.shadowMap.needsUpdate = true;
 
   const player = new Player({ walkable: world.walkable, groundY: world.groundY });
+  function updateSections(direct = false) {
+    if (world.sections?.update(player.x, player.z, direct)) renderer.shadowMap.needsUpdate = true;
+  }
   const sound = new Soundscape(world.emitters);
   sound.setEnabled(store.value.sound);
   const hero = coast ?? findHero(params.cam);
   const goHero = (h: HeroCam, light = true) => {
     player.teleport(h.x, h.z, h.yaw, h.pitch, h.y);
+    updateSections(true);
     // photo views carry the light they were composed for (the pool is only sunlit before the sun drops behind the west houses)
     const want = h.time ?? "golden";
     if (light) pipeline.viewEV = h.ev ?? 0;
@@ -497,6 +501,7 @@ async function boot(): Promise<void> {
     inp.lookDX = 0;
     inp.lookDY = 0;
     player.apply(camera, frozen ? 0 : s.motion, t);
+    updateSections();
     sky.follow(camera);
     sound.update(camera.position.x, camera.position.y, camera.position.z, player.yaw, world.coverAt(player.x, player.z), t);
     if (mode === "play" && params.hud) {

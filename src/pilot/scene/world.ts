@@ -1,3 +1,4 @@
+import { groundBounds, streamDetails, surfaces } from "./sections";
 import { buildE1 } from "../areas/E1";
 import { insetGround } from "../areas/E1/ground";
 import { eastWalk } from "../areas/E1/plan";
@@ -38,6 +39,7 @@ import { buildMotes } from "./motes";
 export type Surface = "tile" | "glaze" | "pebble" | "deck" | "rubber";
 
 export interface World {
+  sections?: ReturnType<typeof streamDetails>;
   group: THREE.Group;
   mats: Mats;
   arch: Architecture;
@@ -61,9 +63,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
 
   // Ground: one plane, the shader picks each floor from the lane / rect tables.
   progress(0.05, "Laying the terracotta");
-  const gmat = groundMaterial(groundUniforms([b0]));
-  const ground = new THREE.Mesh(insetGround(), gmat);
-  ground.position.set(-160, 0, 50);
+  const gmat = groundMaterial(groundUniforms(surfaces));
+  const ground = new THREE.Mesh(insetGround(groundBounds), gmat);
   ground.receiveShadow = true;
   ground.name = "ground";
   group.add(ground);
@@ -164,7 +165,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   const arch = buildArchitecture(M);
   arch.signs.push(...streetTiles);
   group.add(arch.group);
-  group.add(buildW2(M,q.foliageDensity));
+  group.add(buildW2(M,q.foliageDensity,false));
   await tick();
 
   progress(0.45, "Filling the pools");
@@ -218,6 +219,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   progress(0.6, "Training the bougainvillea");
   const foliage = buildFoliage(M, arch, q.foliageDensity, (x, z, m) => onPaving(x, z, m), props.balls);
   group.add(foliage.group);
+  const sections = streamDetails(foliage.group, M, q.foliageDensity);
   for (const o of foliage.obstacles) obstacles.push(o);
   await tick();
 
@@ -289,5 +291,5 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   scene.add(group);
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
-  return { group, mats: M, arch, walkable, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  return { group, sections, mats: M, arch, walkable, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
 }

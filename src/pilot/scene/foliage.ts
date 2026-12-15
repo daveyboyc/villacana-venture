@@ -1,4 +1,3 @@
-import { garden } from "../areas/W1/garden";
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import junction from "../../../data/elena_junction_details.json";
 import bedsSouth from "../../../data/elena_south_beds.json";
@@ -250,7 +249,6 @@ export interface PlantBall { x: number; y: number; z: number; r: number; n: numb
 export function buildFoliage(M: Mats, archi: Architecture, density: number, isWalkable: (x: number, z: number, m: number) => boolean, balls: PlantBall[] = []): Foliage {
   const group = new THREE.Group();
   group.name = "foliage";
-  group.add(garden(M, density));
   const rng = mulberry32(20261212);
   const leafS = new Scatter(leafGeo(), M.leaves);
   const hedgeS = new Scatter(leafGeo(0.55), M.leaves);
