@@ -1,6 +1,9 @@
+import * as THREE from "three";
+import type { Mats } from "./materials";
+import { mulberry32 } from "../util/rng";
 import north from "../../../data/elena_north.json";
 import { frameFrom, toWorld, type P2 } from "../util/geom";
-import type { MeshBuilder, V3 } from "../util/mesh";
+import { MeshBuilder, type V3 } from "../util/mesh";
 import type { Builders } from "./architecture";
 
 /**
@@ -126,4 +129,75 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   // The segmented Cervantes wall has a second 1 cm slit at its kink.
   box(B.stucco,36.855,37.165,-3.555,-3.45,-.02,1.855);
   box(B.painted,36.84,37.18,-3.56,-3.445,1.855,1.975);
+}
+
+/** IMG_2461 and IMG_2201. Provisional trained cane rooted beside the
+ * west grille. Offsets stay inside the planting strip. All leaves start
+ * on a twig, with the centre of the shutter deliberately open. */
+export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
+  const { from, to } = north.lane;
+  const f = frameFrom(from as P2, [to[0]-from[0],to[1]-from[1]]);
+  const pos = (s: number, c: number, y: number) => {
+    const [x,z] = toWorld(f,s,c);
+    return new THREE.Vector3(x,y,z);
+  };
+  const random = mulberry32(2461);
+  const stems = new MeshBuilder();
+  const leaves: THREE.Matrix4[] = [];
+  const colours: THREE.Color[] = [];
+  const up = new THREE.Vector3(0,1,0);
+  const stem = (a: THREE.Vector3, b: THREE.Vector3, radius: number, tip: number) => {
+    const axis = b.clone().sub(a).normalize();
+    const e = new THREE.Vector3(-f.cx,0,-f.cz).cross(axis).normalize();
+    const w = axis.clone().cross(e);
+    const ring = (p: THREE.Vector3,r: number,i: number): V3 => {
+      const t=i*Math.PI/3;
+      return p.clone().addScaledVector(e,r*Math.cos(t)).addScaledVector(w,r*Math.sin(t)).toArray();
+    };
+    const p = a.clone().addScaledVector(axis,-radius*.55);
+    const q = b.clone().addScaledVector(axis,tip*.55);
+    for (let i=0;i<6;i++)
+      stems.quad(ring(p,radius,i),ring(p,radius,i+1),ring(q,tip,i+1),ring(q,tip,i));
+  };
+  const spray = (a: THREE.Vector3,b: THREE.Vector3) => {
+    stem(a,b,.007,.002);
+    for (let i=0;i<9;i++) {
+      const p = a.clone().lerp(b,.20+.10*i);
+      const angle = i*2.4+random()*.5;
+      const dir = new THREE.Vector3(Math.cos(angle),random()-.53,Math.sin(angle)).normalize();
+      const rot = new THREE.Quaternion().setFromUnitVectors(up,dir);
+      rot.multiply(new THREE.Quaternion().setFromAxisAngle(up,random()*Math.PI));
+      const size=.061+.047*random();
+      leaves.push(new THREE.Matrix4().compose(p,rot,new THREE.Vector3(size,size,size)));
+      colours.push(new THREE.Color(.032,.078,.019).multiplyScalar(.58+random()*.83));
+    }
+  };
+  const cane = [pos(28.28,1.83,0),pos(28.29,1.89,.6),pos(28.36,1.90,1.03),
+    pos(28.24,1.88,1.30),pos(28.32,1.89,1.61),pos(28.15,1.88,1.91),pos(28.08,1.9,2.24)];
+  for (let i=1;i<cane.length;i++) stem(cane[i-1],cane[i],.047-.005*i,.042-.005*i);
+  for (const [k,s,h] of [[2,27.95,1.15],[3,28.50,1.55],[4,27.88,1.76],[5,28.43,2.22],[6,27.73,2.46]]) {
+    const end = pos(s,1.81,h);
+    stem(cane[k],end,.021,.008);
+    for (let i=0;i<7;i++) {
+      const p = cane[k].clone().lerp(end,.13+.14*i);
+      const offset = new THREE.Vector3((random()-.5)*.32,random()*.26-.07,(random()-.5)*.32);
+      spray(p,p.clone().add(offset).addScaledVector(new THREE.Vector3(f.cx,0,f.cz),-.10));
+    }
+  }
+  const blade = new THREE.BufferGeometry();
+  blade.setAttribute("position",new THREE.Float32BufferAttribute(
+    [0,0,0,-.28,.36,-.075,-.19,.69,-.06,0,1,-.20,.19,.69,-.06,.28,.36,-.075,0,.47,.015],3));
+  blade.setAttribute("uv",new THREE.Float32BufferAttribute(
+    [.5,0,0,.36,.16,.69,.5,1,.84,.69,1,.36,.5,.47],2));
+  blade.setIndex([0,1,6,1,2,6,2,3,6,3,4,6,4,5,6,5,0,6]);
+  blade.computeVertexNormals();
+  const foliage = new THREE.InstancedMesh(blade,M.leaves,leaves.length);
+  leaves.forEach((m,i) => { foliage.setMatrixAt(i,m); foliage.setColorAt(i,colours[i]); });
+  const wood = new THREE.Mesh(stems.build(),M.bark);
+  wood.name = "elena-grille-cane";
+  foliage.name = "elena-grille-leaves";
+  for (const mesh of [wood,foliage]) {
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  }
 }

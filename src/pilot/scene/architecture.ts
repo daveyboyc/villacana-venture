@@ -1,5 +1,5 @@
 import { addElenaRepairs } from "./elenaRepairs";
-import { addElenaLaneRepairs } from "./elenaLaneRepairs";
+import { addElenaGrilleClimber, addElenaLaneRepairs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
 import { lime } from "../areas/W2/surfaces";
 import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
@@ -1554,6 +1554,7 @@ export function buildArchitecture(M: Mats): Architecture {
 
   addElenaRepairs(B);
   addElenaLaneRepairs(B);
+  addElenaGrilleClimber(group, M);
 
   // 5. Meshes.
   const add = (mb: MeshBuilder, mat: THREE.Material, cast = true, name = "") => {
