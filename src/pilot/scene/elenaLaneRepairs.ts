@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { pilotMaterial } from "../render/materials/common";
+import { rectRing } from "./site";
 import type { Mats } from "./materials";
 import { mulberry32 } from "../util/rng";
 import north from "../../../data/elena_north.json";
@@ -8,6 +9,12 @@ import { MeshBuilder, type V3 } from "../util/mesh";
 import type { Builders } from "./architecture";
 
 const grilleStation = 29.04;
+
+// obox has an open base. Close only the visible projection, leaving
+// the supporting wall's top alone at shared heights.
+function underside(m: MeshBuilder, f: Frame, y: number, a: number, b: number, c: number, d: number) {
+  m.horizontal(rectRing(f,a,b,c,d),y,false);
+}
 
 /**
  * Provisional returns between existing wall ends, measured in the pilot
@@ -24,12 +31,23 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
     m.obox(x,z,f.ax,f.az,b-a,d-c,low,high);
   };
 
+  // Split the overhang into disjoint strips around its rectangular seat.
+  type Footprint = [number, number, number, number];
+  const cap = (m: MeshBuilder, low: number, high: number,
+    [a,b,c,d]: Footprint, [u,v,w,r]: Footprint) => {
+    box(m,a,b,c,d,low,high);
+    if (a<u) underside(m,f,low,a,u,c,d);
+    if (v<b) underside(m,f,low,v,b,c,d);
+    if (c<w) underside(m,f,low,u,v,c,w);
+    if (r<d) underside(m,f,low,u,v,r,d);
+  };
+
   // IMG_2200/2201, 2363 and 2974. The east gateway wing ends at offset
   // -1.00, the garden wall starts at -2.00. Retain the photographed dark
   // shutter and grille facing down the lane. Window size comes from the
   // trace, fitted to the shorter space between the built wall ends.
   box(B.stucco,19.46,19.68,-2.15,-.935,-.02,1.89);
-  box(B.painted,19.43,19.71,-2.19,-.915,1.89,1.96);
+  cap(B.painted,1.89,1.96,[19.43,19.71,-2.19,-.915],[19.46,19.68,-2.15,-.935]);
   const { sill, height, width } = north.gardenWindow;
   const left = -1.50-width/2, right = -1.50+width/2;
   const head = sill+height;
@@ -37,9 +55,12 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   for (let i=0; i<24; i++) {
     const y = sill + i*height/24;
     box(B.timberDark,19.713,19.73,left+.025,right-.025,y,y+height/24-.007);
+    if (i>0) underside(B.timberDark,f,y,19.715,19.73,left+.025,right-.025);
   }
   box(B.painted,19.66,19.84,left-.045,right+.045,sill-.075,sill-.021);
-  box(B.terra,19.66,19.855,left-.053,right+.053,sill-.021,sill+.005);
+  underside(B.painted,f,sill-.075,19.68,19.84,left-.045,right+.045);
+  cap(B.terra,sill-.021,sill+.005,[19.66,19.855,left-.053,right+.053],
+    [19.66,19.84,left-.045,right+.045]);
   for (let k=0;k<=6;k++) {
     const c = left + .02 + k*(width-.04)/6;
     box(B.ironG,19.782,19.802,c-.009,c+.009,sill,head);
@@ -63,6 +84,7 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   // a tapered black carriage lamp over the bed. Size, attachment and
   // frosted daylight finish are provisional. No additional light source.
   box(B.painted,19.95,20.431,1.043,1.43,1.679,1.741);
+  underside(B.painted,f,1.679,19.95,20.431,1.043,1.43);
   box(B.ironB,19.73,19.83,1.36,1.406,2.12,2.435);
   box(B.ironB,19.76,19.8,.947,1.377,2.364,2.395);
   const lamp = (m: MeshBuilder, half: number, y: number, rim: number, top: number) =>
@@ -99,7 +121,7 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   // IMG_2363. Stitch the 0.10 m sliver at the west gateway jamb into
   // the house. Stay on the private side of the existing wing.
   box(B.stucco,10.655,10.855,2.38,2.58,-.02,2.01);
-  box(B.painted,10.625,10.885,2.37,2.58,2.01,2.075);
+  cap(B.painted,2.01,2.075,[10.625,10.885,2.37,2.58],[10.655,10.855,2.38,2.58]);
 
   // H7, IMG_2461 and 2201. The camera ray meets the blank west
   // frontage at station 28.99, offset 2.00. The rendered lane wall
@@ -112,9 +134,12 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   bay(B.stucco,-.565,.565,1.925,2.415,1.81,2.565);
   bay(B.painted,-.565,.565,1.925,2.04,.34,1.82);
   bay(B.painted,-.63,.63,1.57,2.02,.055,.37);
-  bay(B.terra,-.657,.657,1.546,2.02,.37,.405);
+  underside(B.painted,f,.055,centre-.63,centre+.63,1.57,2.02);
+  cap(B.terra,.37,.405,[centre-.657,centre+.657,1.546,2.02],[centre-.63,centre+.63,1.57,2.02]);
   bay(B.terra,-.475,.475,1.805,1.95,1.365,1.404);
-  bay(B.painted,-.60,.60,1.79,2.41,2.485,2.585);
+  underside(B.terra,f,1.365,centre-.475,centre+.475,1.805,1.925);
+  underside(B.stucco,f,1.81,centre-.565,centre+.565,2.04,2.415);
+  cap(B.painted,2.485,2.585,[centre-.60,centre+.60,1.79,2.41],[centre-.565,centre+.565,1.925,2.41]);
   for (const y of [.46,1.14,1.98,2.39]) {
     bay(B.ironG,-.557,.557,1.606,1.629,y,y+.018);
     for (const s of [-.548,.548]) bay(B.ironG,s-.01,s+.01,1.615,1.932,y,y+.018);
@@ -185,7 +210,13 @@ function addGrilleShutter(group: THREE.Group, f: Frame): void {
     wood.seed = 0;
     for (const u of [offset-.194,offset+.194])
       board(u,.044,1.853,1.904,1.403,2.43);
-    for (const y of [1.403,1.889,2.377]) board(offset,.35,1.852,1.905,y,y+.052);
+    for (const y of [1.403,1.889,2.377]) {
+      board(offset,.35,1.852,1.905,y,y+.052);
+      // The lowest rail is bedded in the sill. The two higher ones
+      // project from the backing between the inner faces of the stiles.
+      const u = grilleStation+offset;
+      if (y>1.404) underside(wood,f,y,u-.172,u+.172,1.852,1.896);
+    }
     for (let k=0;k<22;k++) {
       wood.seed = 1+k+(offset>0 ? 22 : 0);
       const y=1.456+.039*k+(k>=11?.052:0);
