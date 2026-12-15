@@ -767,7 +767,13 @@ export function buildArchitecture(M: Mats): Architecture {
   archGeoms.push(archWall(W, wl - 0.3, WALK_HW + 0.3, WALK_FLOOR - 0.01, top, 1.15, WALK_FLOOR + 1.42, 0.32));
   // projecting plaster band at the springing of the west arch (IMG_2520), both faces, plus the impost returns
   for (const [a0, a1] of [[wl - 0.36, wl - 0.3], [wl + 0.02, wl + 0.08]] as const) {
-    for (const s of [-1, 1]) fbox(B.painted, W, a0, a1, s * 1.15, s * WALK_HW, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
+    for (const side of [-1, 1]) {
+      // Both impost bands face outwards, including the underside seen looking up.
+      const c0 = side < 0 ? -WALK_HW : 1.15;
+      const c1 = side < 0 ? -1.15 : WALK_HW;
+      fbox(B.painted, W, a0, a1, c0, c1, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
+      B.painted.horizontal(rectRing(W, a0, a1, c0, c1), WALK_FLOOR + 1.37, false);
+    }
   }
   for (const s of [-1, 1]) fbox(B.painted, W, wl - 0.36, wl + 0.08, s * 1.15 - 0.04, s * 1.15 + 0.04, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
   // plaster band at the east portal springing
@@ -785,13 +791,29 @@ export function buildArchitecture(M: Mats): Architecture {
     fbox(B.painted, W, gd0 - 0.13, gd0 + 0.13, c - hw, c + hw, WALK_FLOOR, head);
     fbox(B.painted, W, gd0 - 0.17, gd0 + 0.17, c - hw - 0.04, c + hw + 0.04, head - 0.12, head);
   }
-  fbox(B.painted, W, gd0 - 0.14, gd0 + 0.14, -ct.hw, ct.hw, head, head + gate.headHeight);
+  // IMG_2202 and 2361 show shallow twin rises over the leaves. Preserve
+  // the head clearance and the total estimated envelope of the lintel.
+  const lintel = new THREE.Shape();
+  lintel.moveTo(-ct.hw, head);
+  lintel.lineTo(ct.hw, head);
+  for (const c of [ct.hw, step / 2, 0, -step / 2, -ct.hw]) {
+    lintel.lineTo(c, head + gate.headHeight * (Math.abs(c) === step / 2 ? 1 : 0.55));
+  }
+  lintel.closePath();
+  const cap = new THREE.ExtrudeGeometry(lintel, {depth: 0.28, bevelEnabled: false});
+  const [gx, gz] = toWorld(W, gd0 - 0.14, 0);
+  cap.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(-W.cx, 0, -W.cz),
+    new THREE.Vector3(0, 1, 0), new THREE.Vector3(W.ax, 0, W.az)).setPosition(gx, 0, gz));
+  archGeoms.push(cap);
   for (const side of [-1, 1]) {
     const c = side * step / 2;
     const half = (step - gate.pierWidth) / 2;
-    for (let k = -4; k <= 4; k++) {
-      const v = c + k * (half - 0.02) / 4;
-      fbox(B.ironG, W, gd0 - 0.02, gd0 + 0.02, v - 0.011, v + 0.011, WALK_FLOOR + 0.04, head - 0.08);
+    // IMG_2202: slender pickets behind square perimeter stiles. Keep the
+    // private stop intact and let daylight show through the open ironwork.
+    for (let k = -3; k <= 3; k++) {
+      const v = c + k * (half - 0.02) / 3;
+      const r = Math.abs(k) === 3 ? 0.018 : 0.007;
+      fbox(B.ironG, W, gd0 - r, gd0 + r, v - r, v + r, WALK_FLOOR + 0.05, WALK_FLOOR + 2.095);
     }
     for (const y of [0.05, 0.95, 1.84, 2.05]) fbox(B.ironG, W, gd0 - 0.034, gd0 + 0.034, c - half, c + half, WALK_FLOOR + y, WALK_FLOOR + y + 0.045);
   }
@@ -891,10 +913,18 @@ export function buildArchitecture(M: Mats): Architecture {
       box(B.coir, mid - 0.29, mid + 0.29, -0.81, -0.22, y + 0.004, y + 0.019);
       box(B.painted, lo, lo + 0.022, -0.46, -0.38, 1.16, 1.25);
     }
-    box(B.timberDark, left - 0.1, right + 0.1, -0.25, -0.19, 0, height + 0.08);
+    // IMG_2691: stepped timber casing returns into a white recess.
+    // Keep the two leaves inside the existing cut. Depths are estimates.
+    box(B.timberDark, left - 0.1, right + 0.1, -0.25, -0.19, THRESHOLD, height + 0.08);
+    for (const x of [left - 0.1, right]) {
+      box(B.timberDark, x, x + 0.1, -0.19, -0.135, THRESHOLD, height);
+      box(B.timber, x + 0.016, x + 0.084, -0.135, -0.128, THRESHOLD, height);
+    }
+    box(B.timberDark, left - 0.1, right + 0.1, -0.19, -0.135, height, height + 0.08);
+    box(B.timber, left - 0.084, right + 0.084, -0.135, -0.128, height, height + 0.064);
     for (const u of [left, along]) {
       const end = u + width / 2;
-      box(B.timberDark, u + 0.004, end - 0.004, -0.19, -0.16, 0.02, height);
+      box(B.timberDark, u + 0.004, end - 0.004, -0.19, -0.16, THRESHOLD + 0.004, height);
       for (const [bottom, upper] of [[0.12, 0.79], [0.9, height - 0.1]]) {
         // Open moulding rings leave the recessed panel visible inside.
         for (const [inset, depth] of [[0, 0.134], [0.017, 0.126]]) {
@@ -903,13 +933,15 @@ export function buildArchitecture(M: Mats): Architecture {
           for (const x of [x0, x1 - 0.017]) box(B.timberDark, x, x + 0.017, -0.16, -depth, y0, y1);
           for (const y of [y0, y1 - 0.017]) box(B.timberDark, x0 + 0.017, x1 - 0.017, -0.16, -depth, y, y + 0.017);
         }
-        box(B.timber, u + 0.1, end - 0.1, -0.151, -0.144, bottom + 0.04, upper - 0.04);
+        box(B.timber, u + 0.1, end - 0.1, -0.16, -0.144, bottom + 0.04, upper - 0.04);
       }
     }
     for (const offset of [-0.055, 0.055]) knob(along + offset, side * (WALK_HW + 0.132), 0.85, 0.03);
     box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 0, 0.97);
     box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 2.08, 2.65);
+    B.painted.horizontal(rectRing(W, win - 0.44, win + 0.44, side * WALK_HW, side * (WALK_HW + 0.17)), WALK_FLOOR + 2.08, false);
     box(B.terra, win - 0.46, win + 0.46, -0.25, 0.065, 0.96, 1);
+    B.terra.horizontal(rectRing(W, win - 0.46, win + 0.46, side * WALK_HW, side * (WALK_HW - 0.065)), WALK_FLOOR + 0.96, false);
     box(B.timberDark, win - 0.44, win + 0.44, -0.25, -0.17, 1, 2.08);
     shutter(B, box, win - 0.44, win, 1, 2.08, -0.16);
     shutter(B, box, win, win + 0.44, 1, 2.08, -0.16);
@@ -926,8 +958,8 @@ export function buildArchitecture(M: Mats): Architecture {
   signs.push({ x: sx, z: sz, y: WALK_FLOOR + sign.up, nx: -W.cx, nz: -W.cz, text: sign.text.join(" "), w: sign.width });
   const h = walkway.hatch;
   fbox(B.painted, W, h.along - h.width / 2, h.along + h.width / 2, WALK_HW - 0.025, WALK_HW, h.up - h.height / 2, h.up + h.height / 2);
-  // Two small unlit pendants visible in IMG_3163.
-  for (const a of [walkway.lantern.along, 6.95]) pendant(B,W,a,WALK_CEIL);
+  // IMG_2519, 2520 and 2690 show one pendant beside the pebble mat.
+  pendant(B, W, walkway.lantern.along, WALK_CEIL);
   // walkway roof eave toward the lane
   {
     const p = toWorld(W, -0.3, WALK_HW + 0.3);
