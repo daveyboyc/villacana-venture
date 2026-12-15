@@ -4,7 +4,7 @@ import bedsSouth from "../../../data/elena_south_beds.json";
 import { lawns } from "./south";
 import { onPoolDeck } from "./poolPlan";
 import lawn from "../../../data/junction_lawns.json";
-import { toWorld, toLocal } from "../util/geom";
+import { toWorld, toLocal, type P2 } from "../util/geom";
 import * as THREE from "three";
 import { mulberry32, range, type Rng } from "../util/rng";
 import type { Mats } from "./materials";
@@ -597,6 +597,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // Consume it as before, then retain only the supported W1 replacement.
     const underMusa = s > 29 && s < 29.6 && o < -1.7 && o > -2.1;
     const undo = (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa ? discardPlant() : undefined;
+    // IMG_2203, looking out of the east arch. Only the first bay of the
+    // 17.1 m opposing wall has this view. Keep all neighbouring masses.
+    const [along, across] = toLocal(WALK, ...c.p);
+    const eastWall = Math.hypot(along + 3.384, across - 2.459) < 0.05 &&
+      Math.abs(len - 17.1) < 0.05 && Math.abs(c.top - 1.95) < 0.01;
     const masses = Math.max(1, Math.floor(len / 3.2));
     for (let k = 0; k < masses; k++) {
       if (rng() > 0.8 && c.base === undefined) continue;
@@ -605,6 +610,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const bx = c.p[0] + ux * (c.stemAt ?? s0) + c.n[0] * 0.12;
       const bz = c.p[1] + uz * (c.stemAt ?? s0) + c.n[1] * 0.12;
       if (isWalkable(bx, bz, 0.05)) continue;
+      // Consume the original draws before removing the dense pink filler.
+      const removePink = eastWall && k === 0 ? discardPlant() : undefined;
       const yb = 0;
       // the woody trunk hugs the wall; short canes stay hidden inside the bract masses (no bare sticks poking out)
       trunk(bx - c.n[0] * 0.06, yb, bz - c.n[1] * 0.06, bx - c.n[0] * 0.04, c.top * 0.7, bz - c.n[1] * 0.04, 0.045, 0.028);
@@ -647,7 +654,36 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const wz = c.p[1] + uz * s0 + c.n[1] * 0.035;
         wires.obox(wx, wz, ux, uz, span + 0.4, 0.008, wy - 0.004, wy + 0.004);
       }
+      removePink?.();
       emitters.push({ x: bx, z: bz, kind: "cicada" });
+    }
+    if (eastWall) {
+      // Estimated cane forks against the existing plaster face, in metres
+      // from its north end. The cropped tree in IMG_2203 is not a vine.
+      const shoots = mulberry32(2203);
+      const point = (t: number, h: number): [number, number, number] =>
+        [c.p[0] + ux * t + c.n[0] * 0.084, h, c.p[1] + uz * t + c.n[1] * 0.084];
+      const cane = (path: P2[], radius: number) => {
+        for (let i = 1; i < path.length; i++) {
+          const from = point(...path[i - 1]), to = point(...path[i]);
+          const tip = radius * 0.79;
+          trunk(...from, ...to, radius, tip);
+          radius = tip;
+          if (to[1] < 0.9) continue;
+          const leaves = Math.round(21 * D);
+          for (let j = 0; j < leaves; j++) {
+            const u = range(shoots, 0.25, 1);
+            const [x, y, z] = from.map((v, axis) => v + u * (to[axis] - v));
+            place(leafS, x, y, z, range(shoots, 0.2, 2.9), shoots() * 6.28,
+              shoots() * 6.28, range(shoots, 0.065, 0.13), green(shoots, 1));
+          }
+        }
+      };
+      cane([[1.33,0],[1.26,0.54],[1.46,0.96],[1.23,1.25],[1.05,1.73],[0.65,1.91]], 0.047);
+      cane([[1.46,0.96],[1.79,1.05],[2.02,1.52],[1.91,1.88]], 0.024);
+      cane([[1.26,0.54],[0.93,0.85],[0.89,1.31],[0.52,1.64]], 0.022);
+      cane([[3.32,0],[3.23,0.57],[3.59,0.81],[3.23,1.21],[3.29,1.79]], 0.036);
+      cane([[3.23,1.21],[2.97,1.15],[2.79,1.63],[2.48,1.87]], 0.019);
     }
     undo?.();
   }
