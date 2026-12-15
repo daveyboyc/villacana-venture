@@ -23,7 +23,20 @@
 
 9. c949c29 passed local construction and movement. Both upper façades remain provisional. Pass nine changes only the dark stain on the north-west door and print contrast on its mat. Review H9 against IMG_2537. The visible sill lip extends 16 mm beyond the collision step, as before. Confirm the overhang on location.
 
-### Survey needed before acceptance
+10. 43a0d5f passed the 14-leg replay, with midday H1 at 7.4 and paving at 7.8. The west opening still lacked the upper façade.
+11. 63c7e9e repaired the four overhead gaps, portal feet and five wall junctions. The H6 yard is now screened. The independent review found the H7 façade bare and the west opening dark. Walking is 2.1 m/s, half stick 1.05, running 3.8 and crouching 0.75. Footsteps use displacement. All 14 simulated legs passed. Track the return level near Miguel in #450.
+12. 8ea5462 added the H7 shutter, trained the gate climbers, narrowed the centre pier and returned light to the lane and far roof. The same 14 legs matched pass 11.
+
+## Provisional photographic fits
+
+The owner authorised estimates from existing photographs. Continue refinement with these values until better evidence is available. No measured survey, parcel update or public access change is implied.
+
+- Hall stations 2.12 and 4.78 m on both sides, 0.94 m recesses, 87 mm sills, 0.60 m panel offset, 0.24 m tiles and 0.40 m rise are provisional. IMG_2456 and 2689 support continuous masonry around the portal. The four entrances remain open to their thresholds.
+- IMG_2202, 2361 and 2521 inform the court, 6.14 m walls, 6.22 m caps, 0.15 m centre pier and second private gate at station 27.85 m. The association of the distant opening with 6265201UF1366N_part2 is uncertain. Its 36.7 m position, 2.16 m span, 2.17 m spring, 4.22/5.44 m upper sill/head and 6.06/7.02 m eaves/ridge are estimates. Retain #434 vegetation ownership.
+- Lane coordinates below are metres from the pool end, positive offsets west. The one-metre east return at (19.54, −1.50) follows IMG_2200, 2201, 2363 and 2974. Shutter centre (19.695, −1.50) is about 1.14 m from the projected gardenWindow.at (20.70, −2.047), fitted to the current model. Revisit when the traced garden replaces it.
+- Fill the 10 cm jamb at (10.75, +2.45), 4 cm plaque jog at (33.07, +2.20), 44 cm corner at (36.75, −2.48) and 1 cm frontage split at (37, −3.50) using adjoining wall heights and IMG_2363, 2800, 2455 and 2540. H7 at station 29.04 m uses a 1.11 m green grille and 0.88 m louvres estimated from IMG_2461 and 2201. Plant roots, iron spacing, finish and reflected light are inferred.
+
+### Optional survey to refine estimates
 
 Use the shared covered-hall request in #398. Record the ramp to the pots and back, one wall per direction. Keep both arches, threshold edges, ceiling and mat in overlapping shots. Include the pitch between adjacent grout joints with a ruler and the rise from the finished passage floor to a sill. Measure differing sills separately. Look through each arch. From the public side of the west arch capture both outer posts, centre pier, floor at their bases, lintel, upper openings, roof and tree together from two level positions a known number of tiles apart laterally. Avoid faces, names and private interiors. The reported uncertainty for IMG_2537 is 19 m and even the 3.2 m for IMG_2522 exceeds the 2.66 m separation of the bay centres. Keep the 0.60 m panel offset provisional.
 
