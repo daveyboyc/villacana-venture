@@ -125,23 +125,28 @@ function fanFrondGeo(leaflets = 22, radius = 0.75): THREE.BufferGeometry {
     const a = (k / (leaflets - 1) - 0.5) * Math.PI * 1.25;
     const dx = Math.sin(a);
     const dy = Math.cos(a);
-    const w = 0.028;
+    // IMG_2800: provisional pleat, reach and curling tips. Taper at
+    // the petiole so the straps meet without stacking 22 full widths.
+    const reach = radius * (.94 + .06 * Math.cos(8.4*k));
     const b = pos.length / 3;
-    const droop = (t: number) => -t * t * 0.18 * (0.6 + Math.abs(a));
+    const droop = (t: number) => -t * t * (.14 + .04*Math.sin(4*k)) * (0.6 + Math.abs(a));
     const segs = 4;
     for (let j = 0; j <= segs; j++) {
       const t = j / segs;
-      const r = t * radius;
-      const ww = w * (1 - t * 0.6);
+      const r = t * reach;
+      const ww = [.003,.021,.018,.014,.004][j];
       const cx = dx * r;
       const cy = pet + dy * r;
       const cz = droop(t) + Math.abs(dx) * 0.05 * t;
-      pos.push(cx - dy * ww, cy + dx * ww, cz, cx + dy * ww, cy - dx * ww, cz - 0.01);
-      uv.push(0, t, 1, t);
+      pos.push(cx - dy * ww, cy + dx * ww, cz, cx, cy, cz + ww*.52,
+        cx + dy * ww, cy - dx * ww, cz - ww*.15);
+      uv.push(0, t, .5, t, 1, t);
     }
     for (let j = 0; j < segs; j++) {
-      const i0 = b + j * 2;
-      idx.push(i0, i0 + 1, i0 + 3, i0, i0 + 3, i0 + 2);
+      for (let side = 0; side < 2; side++) {
+        const i0 = b + j * 3 + side;
+        idx.push(i0, i0 + 1, i0 + 4, i0, i0 + 4, i0 + 3);
+      }
     }
   }
   const g = new THREE.BufferGeometry();
@@ -288,12 +293,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
 
   // A closed, mottled interior supports every leaf layer. Never jitter
   // duplicate icosahedron vertices independently: that splits the faces.
+  const ripple = (v: THREE.Vector3, x: number) => .055 * Math.sin(18 * v.x + 13 * v.y + 22 * v.z + x);
   const foliageMass = (x: number, y: number, z: number, r: number, squash: number) => {
     const g = new THREE.IcosahedronGeometry(r, r > 0.3 ? 2 : 1);
     const pos = g.getAttribute("position");
     for (let i = 0; i < pos.count; i++) {
       const v = new THREE.Vector3().fromBufferAttribute(pos, i);
-      const f = 1 + 0.055 * Math.sin(18 * v.x + 13 * v.y + 22 * v.z + x);
+      const f = 1 + ripple(v,x);
       pos.setXYZ(i, v.x * f, v.y * f * squash, v.z * f);
     }
     // Retain smooth radial normals across the shared corners.
@@ -492,8 +498,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const x=-145.1-0.5036*s-1.32, z=52.7-0.864*s+0.77;
     const y=range(planting,0.39,0.7);
     trunk(x,0,z,x,y,z,0.095,0.073);
-    for(let i=0;i<19;i++) place(fanS,x,y,z,-range(planting,0.2,1.32),2.4*i+j,0,
-      range(planting,0.51,0.86),green(planting,2));
+    for(let i=0;i<19;i++) {
+      const tilt = range(planting,0.2,1.32);
+      // The leading fan opens along the kerb, showing the younger
+      // leaves behind. Provisional inclination from IMG_2800.
+      const outer = j === 0 && i === 2;
+      place(fanS,x,y,z,outer ? -.72 : -tilt,2.4*i+j+(outer ? .66 : 0),0,
+        range(planting,0.51,0.86),green(planting,2));
+    }
   }
   for(const side of [-1,1]) for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
     const [x,z]=toWorld(GATE,a,side*0.97);
@@ -555,6 +567,30 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           // rounded shrub with a dark core so it has real mass and self-shadow
           const r = Math.min(0.62, w * 0.5) * range(vr, 0.85, 1.15);
           leafBall(b.x, base + 0.14 + r * 0.75, b.z, r, 560, 0, leafS, 0.095, vr() < 0.35 ? { col: () => new THREE.Color(0.9, 0.86, 0.8), frac: 0.06, sc: flowerS, size: 0.02 } : undefined, vr);
+          if (b.lane === "elena-north" && b.nx < 0 && Math.abs(b.s-29.25) < .1) {
+            // IMG_2461: glossy outer growth on the shrub by the grille.
+            // Provisional blade lengths and spread. Root each spray just
+            // inside the mottled surface, with its own seed for this bed.
+            const shoot = mulberry32(2461);
+            const up = new THREE.Vector3(0,1,0);
+            for (let j=0; j<Math.round(560*Math.sqrt(D)); j++) {
+              const y = range(shoot,-.63,1);
+              const a = shoot()*Math.PI*2;
+              const radial = Math.sqrt(1-y*y);
+              const normal = new THREE.Vector3(radial*Math.cos(a),y,radial*Math.sin(a));
+              const v = normal.clone().multiplyScalar(.94*r);
+              v.multiplyScalar(.94 + ripple(v,b.x));
+              const root = new THREE.Vector3(b.x+v.x,base+.14+r*.75+.85*v.y,b.z+v.z);
+              for (let k=0; k<4; k++) {
+                const angle = a+2.4*k;
+                const dir = normal.clone().add(new THREE.Vector3(.71*Math.cos(angle),
+                  range(shoot,-.28,.68),.71*Math.sin(angle))).normalize();
+                _q.setFromUnitVectors(up,dir).multiply(new THREE.Quaternion().setFromAxisAngle(up,shoot()*Math.PI));
+                _s.setScalar(range(shoot,.082,.132));
+                hedgeS.add(_m.compose(root,_q,_s),green(shoot,1).multiplyScalar(range(shoot,.72,1.62)));
+              }
+            }
+          }
         } else if (pick < 0.72) {
           // rosemary / lavender: upright grey-green needles with violet spikes
           const lav = pick > 0.56;
