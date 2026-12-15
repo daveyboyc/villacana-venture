@@ -222,6 +222,39 @@ function timberBalcony(B: Builders, e: { p: P2; d: P2; n: P2 }, uc: number, y: n
   }
 }
 
+/** Hand-drawn approximation of the cobalt lion and corner flourishes
+ * in IMG_2523 and 2537. The clay insert in the hall is a separate design. */
+function lionGlaze(): THREE.Material {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#eee0c3";
+  g.fillRect(0,0,128,128);
+  g.fillStyle = g.strokeStyle = "#142354";
+  g.lineJoin = g.lineCap = "round";
+  // Upright profile facing right, forked paws and a curled tail.
+  g.fill(new Path2D("M37 91 Q30 78 43 69 L53 63 Q46 48 58 42 L55 31 L67 33 L74 26 L83 31 L96 31 L95 40 L83 44 L84 54 L74 56 Q65 66 67 76 L57 89 L51 99 L59 100 L61 106 L39 106 L44 88 Z"));
+  g.lineWidth = 7;
+  g.stroke(new Path2D("M40 78 C4 67 52 47 30 31 C16 22 11 46 25 43 M68 51 Q81 61 92 53 L104 48 M64 57 Q73 77 87 70 L100 65 M58 79 L72 91 L86 89"));
+  g.lineWidth = 4;
+  g.stroke(new Path2D("M98 51 L102 43 M98 66 L103 70 M81 89 L86 84 M23 39 L28 48"));
+  g.fillStyle = "#ecdfbd";
+  g.fillRect(77,34,4,3);
+  g.translate(64,64);
+  for (let i=0;i<4;i++) {
+    g.rotate(Math.PI/2);
+    g.stroke(new Path2D("M-54 -42 Q-57 -56 -42 -54 M-47 -47 L-44 -44"));
+  }
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  return pilotMaterial({key:"elena-lion",physical:true,params:{map},
+    surface: `PS pilotSurface(vec3 wp,vec2 uv,vec3 wn) {
+      PS s=newPS(); s.rough=.38; s.clear=.46; s.ccRough=.19;
+      s.height=.00025*vnoise(wp*130.); return s;
+    }`});
+}
+
 /** Small wrought-iron pendant shared by the two covered passages. */
 function pendant(B: Builders, f: Frame, a: number, ceiling: number, panes = B.pane): void {
   const base = ceiling - 0.51;
@@ -1067,6 +1100,7 @@ export function buildArchitecture(M: Mats): Architecture {
   const knobs: THREE.BufferGeometry[] = [];
   const grilleRods: THREE.BufferGeometry[] = [];
   const sill = new MeshBuilder();
+  const border = new MeshBuilder();
   const knob = (a: number, c: number, y: number, r: number) => {
     const [x, z] = toWorld(W, a, c);
     // Stepped escutcheon and a short stem set the ball clear of the stile.
@@ -1153,19 +1187,23 @@ export function buildArchitecture(M: Mats): Architecture {
       knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
       // Terracotta landing, tiled surround and coir inset (IMG_2523).
       // In IMG_2537 the opposite rug sits on clay, with a narrow fired
-      // edge. Keep the blue floral border on the near (south) landing.
+      // edge. Keep the blue lion border on the near (south) landing.
       if (northWestBay) {
         box(B.terra,mid-.307,mid+.307,-.82,-.203,y,y+.004);
       } else {
         box(B.painted, mid - 0.37, mid + 0.37, -0.82, -0.14, y, y + 0.004);
-        for (let k = 0; k < 9; k++) {
-          const u = mid - 0.32 + 0.08 * k;
-          box(B.ceramic, u - 0.026, u + 0.026, -0.207, -0.155, y + 0.004, y + 0.006);
-        }
-        for (const sign of [-1, 1]) for (let k = 0; k < 7; k++) {
-          const u = mid + sign * 0.327, d = -0.28 - k * 0.08;
-          box(B.ceramic, u - 0.026, u + 0.026, d, d + 0.05, y + 0.004, y + 0.006);
-        }
+        // Ten tiles across in IMG_2523. Other border pitches and the
+        // corner pattern are provisional. Face the lion towards the door.
+        const tile = (u: number,d: number) => {
+          const c = side*(WALK_HW+d);
+          border.horizontal(rectRing(W,u-.035,u+.035,c-.035,c+.035),
+            WALK_FLOOR+y+.006,true,(x,z)=>{
+              const [a,v] = toLocal(W,x,z);
+              return [.5-side*(a-u)/.07,.5+side*(v-c)/.07];
+            });
+        };
+        for (let k=0;k<10;k++) tile(mid+(k-4.5)*.073,.18);
+        for (const sign of [-1,1]) for (let k=1;k<=8;k++) tile(mid+sign*.3285,.18+k*.073);
       }
       box(B.coir, mid - 0.29, mid + 0.29, -0.81, -0.22, y + 0.004, y + 0.019);
       box(B.painted, lo, lo + 0.022, -0.46, -0.38, 1.16, 1.25);
@@ -1700,6 +1738,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
     group.add(m);
   }
   add(aggregate, M.junctionStone, true, "elena-inserts");
+  add(border,lionGlaze(),false,"elena-lion-border");
   add(B.ceramic, M.ceramicBlue, false, "ceramic");
   add(B.awning, M.awning, true, "awnings");
   add(B.shutterG, M.timberGreen, true, "shutters-green");

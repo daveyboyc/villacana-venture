@@ -1176,24 +1176,6 @@ uniform vec3 uCer;
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   s.albedo = uCer * (0.95 + 0.08 * fbm3(wp * 5.0));
-  ${key === "ceramicBlue" ? `
-  // IMG_2537. Small cobalt four-petal marks on cream tiles. Repeating
-  // the motif on the other surviving borders is a provisional finish.
-  vec2 rel = wp.xz - vec2(${gl(WALK.ox)},${gl(WALK.oz)});
-  vec2 axis = vec2(${gl(WALK.ax)},${gl(WALK.az)});
-  float a = dot(rel,axis);
-  float d = abs(dot(rel,vec2(-axis.y,axis.x)))-${gl(WALK_HW)};
-  if (abs(wp.y-${gl(WALK_FLOOR+THRESHOLD+.006)})<.003 && d>.14 && d<.82 && a>1.6 && a<5.2) {
-    float mid = a<3.45 ? ${gl(ELENA_SIDES[0].bays[0])} : ${gl(ELENA_SIDES[0].bays[1])};
-    vec2 q = vec2(abs(a-mid),d);
-    vec2 p = q.y < .22 ? vec2(mod(q.x+.04,.08)-.04,q.y-.181)
-                       : vec2(q.x-.327,mod(q.y-.215,.08)-.04);
-    vec2 petal = abs(p);
-    float r = length(vec2(max(petal.x,petal.y)-.015,min(petal.x,petal.y)*1.7));
-    float aa = max(.001,.48*pfwidth(p));
-    float glaze = 1.-smoothstep(.009-aa,.012+aa,min(r,length(p)+.004));
-    s.albedo = mix(vec3(.82,.77,.60),vec3(.009,.021,.095),glaze);
-  }` : ""}
   s.rough = 0.3;
   s.clear = 0.9; s.ccRough = 0.08;
   return s;
