@@ -355,6 +355,31 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
       #endif`,
     );
     f = f.replace("#include <lights_fragment_maps>", INDIRECT);
+    // Through a shaded opening the eye adapts to the hall. Integrate a
+    // short, sunlit air column only beyond the nearer exit along each ray.
+    // Uniform across materials, both directions and the full passage width.
+    f = f.replace("#include <opaque_fragment>", `
+      {
+        vec2 hallAxis = uCoverA[0].zw;
+        vec2 viewer = cameraPosition.xz - uCoverA[0].xy;
+        vec2 crossAxis = vec2(-hallAxis.y,hallAxis.x);
+        vec2 aperture = uCoverB[0].xy;
+        float viewerA = dot(viewer,hallAxis);
+        float adapted = (1.-smoothstep(aperture.x-.7,aperture.x+1.4,abs(viewerA)))
+                      * (1.-smoothstep(aperture.y,aperture.y+1.,abs(dot(viewer,crossAxis))))
+                      * (1.-smoothstep(uCoverB[0].z-.25,uCoverB[0].z,cameraPosition.y));
+        if(adapted>0.){
+          vec2 delta = vPWorld.xz-cameraPosition.xz;
+          float travel = dot(delta,hallAxis);
+          float beyond = abs(travel)-max(0.,aperture.x-sign(travel)*viewerA);
+          float lengthAir = max(0.,beyond-1.)*length(delta)/max(.1,abs(travel));
+          float scatter = 1.-exp(-.004*lengthAir);
+          vec3 daylight = mix(vec3(10.,11.,12.),vec3(8.,6.4,4.5),uSkyWarm);
+          outgoingLight = mix(outgoingLight,daylight,adapted*scatter);
+        }
+      }
+      #include <opaque_fragment>`);
+
     f = f.replace(
       "#include <aomap_fragment>",
       `reflectedLight.indirectDiffuse *= ps.ao;

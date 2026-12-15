@@ -10,6 +10,7 @@ const viewport = { width: 360, height: 480 };
 // Distance along the passage, lateral offset, compass yaw, pitch, optional eye height.
 const views = {
   H1: null,
+  H9: null, // IMG_2537 from the opposing recess at its native 62 degrees.
   reverse: [8.65, 0, 60.29, -10],
   threshold: [1.9, 0.36, 301, -19],
   paving: [1.68, 0, 240.29, -54],
@@ -44,7 +45,7 @@ const views = {
           const { WALK } = await import("/src/pilot/scene/site.ts");
           const { toWorld } = await import("/src/pilot/util/geom.ts");
           const { goHero, player, camera, pipeline, scene, store, world } = window.__pilot;
-          const h = findHero("H1");
+          const h = findHero(id === "H9" ? "H9" : "H1");
           camera.fov = h.fov;
           camera.updateProjectionMatrix();
           goHero(h);
