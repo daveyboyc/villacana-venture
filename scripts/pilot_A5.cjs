@@ -32,6 +32,7 @@ const views = [
       const base = process.env.PILOT_BASE || "http://localhost:4731";
       await page.goto(base + "/pilot.html?cam=W1&hud=0&q=performance&t=" + light);
       await page.waitForFunction(() => window.__pilot?.frames > 0, null, { timeout: 240000 });
+      assert.equal(await page.evaluate(() => window.__pilot.store.value.time),light);
       const result = await page.evaluate(async views => {
         const { scene, world, camera, player, pipeline } = window.__pilot;
         const w1 = await import("/src/pilot/areas/W1/plan.ts");
@@ -51,10 +52,14 @@ const views = [
         tiles.onBeforeCompile = (shader,r) => {
           compile(shader,r);
           const marker = "if(porch){";
-          if (!shader.fragmentShader.includes(marker)) throw Error("W2 fixture changed");
+          // Set the base roughness first so it cannot overwrite the worn lip.
+          const rough = "s.rough=.91-.24*clay+.09*mottle;";
+          if (![marker, rough, "PS pilotSurface("].every(token => shader.fragmentShader.split(token).length === 2))
+            throw Error("W2 fixture changed");
           shader.fragmentShader = shader.fragmentShader
             .replace("PS pilotSurface(",clayWearGLSL+"\nPS pilotSurface(")
-            .replace(marker,"if(porch||tread) wearClay(s,wp,edge-joint,fw,.95);\n"+marker);
+            .replace(rough,"")
+            .replace(marker,rough+"\nif(porch||tread) wearClay(s,wp,edge-joint,fw,.95);\n"+marker);
         };
         const replacements = Object.entries({
           "W1-stucco":sign, "W2-lime":porch, "W2-painted":porch,
