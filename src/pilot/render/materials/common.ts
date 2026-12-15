@@ -219,6 +219,14 @@ const INDIRECT = /* glsl */ `
   // IMG_2520 and 2203. Sky returned by the court walls is much brighter
   // than the floor. The west return is warmer than the open east lane.
   vec3 laneSky = mix(vec3(.94,.98,1.), vec3(1.,.77,.55), uSkyWarm)*uBounce;
+  #ifdef ELENA_LIME
+    // The lime wall beyond the east bed faces the lane. Only its exposed
+    // upper course receives unobstructed sky (IMG_2203).
+    float lime = (1.-smoothstep(.58,1.15,abs(east+10.5)))
+      *(1.-smoothstep(2.1,3.4,across))*smoothstep(1.8,2.65,vPWorld.y)
+      *(1.-smoothstep(3.25,4.1,vPWorld.y));
+    iblIrradiance += laneSky*lime*(23.+26.*max(0.,dot(nWorld.xz,axis)));
+  #endif
   if (inside > 0.) {
     float wallFacing = 1.-abs(nWorld.y);
     float litEnd = smoothstep(3.7,8.9,east);
@@ -247,6 +255,20 @@ const INDIRECT = /* glsl */ `
       * smoothstep(2.38,2.45,vPWorld.y)*(1.-smoothstep(3.03,3.05,vPWorld.y));
     float bays = smoothstep(1.59,1.68,across)*(1.-smoothstep(2.48,2.63,vPWorld.y))
       * smoothstep(.48,.58,vPWorld.y)*(1.-smoothstep(5.2,5.5,east));
+    // The passage mask fades before the backs of the deep bays. Treat
+    // their reveal and upward-facing sill as a separate light receiver,
+    // retaining contact shadow where the horizontal tiles meet the door.
+    float recess = smoothstep(1.64,2.38,across)*(1.-smoothstep(2.59,2.78,across))
+      *smoothstep(1.48,1.72,east)*(1.-smoothstep(5.21,5.5,east))
+      *smoothstep(.4,.48,vPWorld.y)*(1.-smoothstep(2.46,2.72,vPWorld.y));
+    float tileReturn = smoothstep(1.56,1.77,across)*max(nWorld.y,0.)
+      *(1.-smoothstep(.49,.6,vPWorld.y))*smoothstep(.41,.48,vPWorld.y)
+      *smoothstep(1.48,1.72,east)*(1.-smoothstep(5.21,5.5,east));
+    float lip = (1.-smoothstep(.025,.068,abs(edge)))*wallFacing
+      *smoothstep(.39,.423,vPWorld.y)*(1.-smoothstep(.487,.51,vPWorld.y))
+      *smoothstep(1.48,1.72,east)*(1.-smoothstep(5.21,5.5,east));
+    iblIrradiance += returnLight*(recess*(5.+7.*wallFacing)*(1.-.55*foot)
+      +tileReturn*(9.-6.*jamb)+lip*13.);
     float enamel = 1.-smoothstep(.48,.68,material.roughness);
     float hardware = inside * enamel * (lamp + bays);
     if (hardware > 0.) {
@@ -256,7 +278,11 @@ const INDIRECT = /* glsl */ `
         vec3 ray = inverseTransformDirection(reflect(-geometryViewDir,geometryNormal),viewMatrix);
         float portal = pow(min(1.,abs(dot(ray.xz,axis))),mix(32.,6.,material.roughness));
         float litPanel = .28+.72*max(0.,1.-abs(ray.y));
-        vec3 sheen = hardware*returnLight*(litPanel*(1.7+3.*lamp)+portal*(12.-8.*depth));
+        // A side-on panel sees the jamb rather than the full portal.
+        float facingEye = abs(dot(geometryNormal,geometryViewDir));
+        float aperture = mix(.045,1.,smoothstep(.23,.78,facingEye));
+        float gloss = litPanel*(1.7+3.*lamp)+portal*(12.-8.*depth);
+        vec3 sheen = hardware*returnLight*gloss*mix(aperture,1.,lamp);
         radiance += sheen;
         #ifdef USE_CLEARCOAT
           clearcoatRadiance += sheen;
@@ -276,7 +302,9 @@ const INDIRECT = /* glsl */ `
     float facing = .44+.56*max(dot(nWorld,uSunDir),0.);
     float canopy = (1.+gaps*2.4)*facing*(.4+.6*lift);
     float upperWall = smoothstep(.76,1.86,vPWorld.y)*(1.-smoothstep(2.,2.4,vPWorld.y));
-    iblIrradiance += laneSky * bed * (9.+canopy*23.+upperWall*15.);
+    // Keep the bright wall behind the comparatively shaded crown.
+    float treeShade = smoothstep(2.,2.62,vPWorld.y);
+    iblIrradiance += laneSky * bed * ((9.+canopy*23.)*(1.-.84*treeShade)+upperWall*15.);
     iblIrradiance *= 1.-.59*bed*(1.-smoothstep(.26,.73,vPWorld.y));
     iblIrradiance += plaster * yard * (3.+canopy*17.);
   }
@@ -393,7 +421,8 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
           material.clearcoat = ps.clear; material.clearcoatRoughness = clamp(sqrt(cr * cr + min(3.0 * var2, 0.25)), 0.03, 1.0); }
       #endif`,
     );
-    f = f.replace("#include <lights_fragment_maps>", INDIRECT);
+    const lime = o.key === "stucco" || o.key === "stuccoWarm";
+    f = f.replace("#include <lights_fragment_maps>", lime ? "#define ELENA_LIME\n" + INDIRECT : INDIRECT);
     // Through a shaded opening the eye adapts to the hall. Integrate a
     // short, sunlit air column only beyond the nearer exit along each ray.
     // Uniform across materials, both directions and the full passage width.
