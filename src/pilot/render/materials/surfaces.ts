@@ -239,7 +239,7 @@ vec3 azulejo(vec2 u, float id){
 }
 // Elena: the 17-cell repeat used by the Inspect model. The two lattice
 // vectors (4,1), (-1,4) leave one square insert per 4x4 clay tile.
-vec3 elenaTile(vec2 p, out float rough, out float h, out float glaze){
+vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze){
   vec2 q = p / 0.06;
   vec2 cell = floor(q);
   float k = mod(cell.x - 4.0 * cell.y + 12.0, 17.0);
@@ -254,10 +254,32 @@ vec3 elenaTile(vec2 p, out float rough, out float h, out float glaze){
   float grout = 1.0 - smoothstep(0.0014 - aa, 0.0023 + aa, joint);
   vec3 clay = mix(vec3(0.24,0.061,0.032),vec3(0.41,0.126,0.063),seed) * (0.78 + 0.42 * wear);
   vec3 col = insertTile ? mix(vec3(0.36,0.38,0.42), azulejo(f,seed),resolved(0.045)) : clay;
+  if (hall) {
+    // IMG_2520: warm fired clay with rubbed edges and assorted cobalt
+    // motifs. Keep the existing repeat independent of the glaze patterns.
+    float grain = (vnoise2(p * 125.0) - 0.5) * resolved(0.018);
+    float lip = 1.0 - smoothstep(0.002,0.008,joint + grain * 0.003);
+    if (insertTile) {
+      vec2 u = abs(f);
+      float border = max(u.x,u.y);
+      float ring = abs(length(f)-0.33);
+      float diamond = abs(u.x + u.y - 0.35);
+      float stripe = abs(abs(u.x-0.09)-0.065);
+      float design = seed < 0.45 ? ring : (seed < 0.76 ? diamond : abs(border-0.37));
+      float band = min(design, max(stripe,u.y-0.18));
+      float ink = 1.0-smoothstep(0.015,0.06,band);
+      vec3 pattern = mix(vec3(.96,.85,.61),vec3(.025,.04,.12),ink);
+      col = mix(vec3(.49,.44,.34),pattern,resolved(.031));
+    } else {
+      col = mix(vec3(.35,.091,.032),vec3(.55,.178,.062),seed);
+      col *= .78 + .44 * wear + .16 * grain;
+      col = mix(col,vec3(.63,.37,.17),lip * (.09 + .18 * wear));
+    }
+  }
   h = (smoothstep(0.0,0.005,joint) * 0.0014 + wear * 0.00065) * resolved(0.014);
   rough = mix(0.19 + 0.14 * wear + 0.05 * seed,0.86,grout);
   glaze = (1.0 - grout) * (0.42 + 0.32 * wear);
-  return mix(col, vec3(0.38,0.31,0.24), grout * resolved(0.018));
+  return mix(col, hall ? vec3(.64,.54,.39) : vec3(0.38,0.31,0.24), grout * resolved(0.018));
 }
 vec3 octagonDot(vec2 p, out float rough, out float h, out float glaze){
   float tsz = 0.24;
@@ -305,6 +327,51 @@ vec3 octagonDot(vec2 p, out float rough, out float h, out float glaze){
   return c;
 }
 vec2 uMatHalf = vec2(1.0);
+// IMG_2520: packed dark ovals in warm lime, with lighter rows outlining
+// the flower and mitred border. Stone sizes and petal arcs are estimates.
+vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
+  vec2 q = m / .019;
+  vec2 cell = floor(q);
+  vec2 id = cell;
+  vec2 delta = vec2(0.);
+  float nearest = 4.;
+  for (int y=-1; y<=1; ++y) for (int x=-1; x<=1; ++x) {
+    vec2 candidate = cell + vec2(float(x),float(y));
+    vec2 d = q - candidate - .25 - .5 * hash22(candidate);
+    float d2 = dot(d,d);
+    if (d2 < nearest) { nearest = d2; id = candidate; delta = d; }
+  }
+  vec2 centre = m - .019 * delta;
+  vec2 margin = halfSize - abs(centre);
+  float radius = length(centre);
+  // Fold the rose into six sectors and follow the nearest circular arc.
+  float theta = atan(centre.y,centre.x + .00001);
+  float angle = floor(theta / 1.04719755) * 1.04719755 + .52359878;
+  vec2 arc = centre - .394 * vec2(cos(angle),sin(angle));
+  float petal = abs(length(arc)-.394);
+  float line = min(abs(radius-.394),radius*.5);
+  vec2 tangent = vec2(-arc.y,arc.x);
+  if (radius < .394) line = min(line,petal);
+  else {
+    tangent = margin.x < margin.y ? vec2(0.,1.) : vec2(1.,0.);
+    line = min(line,abs(margin.x-margin.y));
+  }
+  vec2 seed = hash22(id + 31.);
+  vec2 axis = normalize(tangent + vec2(.00001));
+  axis = normalize(axis + vec2(-axis.y,axis.x)*(seed.x-.5)*.95);
+  vec2 uv = vec2(dot(delta,axis),dot(delta,vec2(-axis.y,axis.x)));
+  float d = length(uv * vec2(1.88,3.75)) + .3*(seed.y-.5);
+  float aa = clamp(g_fw * 1.6 / .019,.09,.92);
+  float stone = 1.0 - smoothstep(.95-aa,.95+aa,d);
+  float pale = 1.0-smoothstep(.006,.018,line);
+  vec3 rock = mix(vec3(.046,.029,.021),vec3(.245,.195,.14),seed.y);
+  rock = mix(rock,vec3(.82,.67,.43),pale);
+  float detail = resolved(.027);
+  rough = .88;
+  h = .002 * max(1.-d*d,0.) * detail;
+  vec3 mortar = vec3(.63,.51,.34) * (.88+.24*seed.x);
+  return mix(vec3(.41,.33,.23),mix(mortar,rock,stone),detail);
+}
 vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
   vec2 q = p / 0.028;
   vec2 i = floor(q);
@@ -409,6 +476,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if (wp.y < 0.05 && plan.r > 0.5) discard;
   float kind = 0.0; vec2 lp = vec2(0.0); float edgeD = 9.0; float hw = 1.0;
   bool elena = false;
+  bool elenaHall = false;
   // One physical paving grid for the northern exterior paths, including
   // the apron and the junction. Rectangle boundaries only select coverage.
   vec2 laneAxis = normalize(uElenaGrid.zw - uElenaGrid.xy);
@@ -442,6 +510,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     }
     if (a >= uRectB[i].x && a <= uRectB[i].y && c >= uRectB[i].z && c <= uRectB[i].w && wp.y > uRectC[i].y - 0.05) {
       elena = uRectC[i].y > 0.3 && uRectC[i].x == 2.0;
+      // Miguel also uses elevated patterned paving. Match the Elena frame only.
+      elenaHall = elena && distance(uRectA[i].xy,vec2(${gl(WALK.ox)},${gl(WALK.oz)})) < 0.01;
       kind = uRectC[i].x; lp = vec2(a, c); edgeD = min(min(a - uRectB[i].x, uRectB[i].y - a), min(c - uRectB[i].z, uRectB[i].w - c)); hw = 2.0;
     }
   }
@@ -622,7 +692,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       h=-.001-.002*slot;
     }
   } else if (kind > 1.5 && kind < 2.5) {
-    if (elena) c = elenaTile(lp, rough, h, glaze);
+    if (elena) c = elenaTile(lp, elenaHall, rough, h, glaze);
     else c = octagonDot(lp, rough, h, glaze);
     if (!elena && edgeD < 0.26 && hw > 1.5) {
       // border: a row of blue-and-white azulejos set in from the wall, a terracotta strip at the wall
@@ -684,6 +754,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     vec2 m = vec2(ca * q.x + sa * q.y, -sa * q.x + ca * q.y);
     vec2 hlf = vec2(uMatA[i].z, uMatAcross[i]);
     if (abs(m.x) < hlf.x && abs(m.y) < hlf.y && wp.y > -0.05) {
+      if (elenaHall) {
+        c = elenaMosaic(m, hlf, rough, h);
+        glaze = 0.0;
+        continue;
+      }
       uMatHalf = hlf / min(hlf.x, hlf.y);
       float pr, ph; vec3 pc = pebbles(p, m / min(hlf.x, hlf.y), pr, ph);
       // a thin terracotta-tile kerb frames the mat
