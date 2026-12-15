@@ -7,7 +7,7 @@ import { poolMask, poolLookup, type PoolPlan } from "../../scene/poolPlan";
 import * as THREE from "three";
 import { pilotMaterial } from "./common";
 import { G } from "../globals";
-import { WALK } from "../../scene/site";
+import { ELENA_SIDES, THRESHOLD, WALK, WALK_FLOOR, WALK_HW } from "../../scene/site";
 
 /** Walkway frame (origin, along) for the stucco's floor-height lookup. */
 const WALK_FRAME = new THREE.Vector4(WALK.ox, WALK.oz, WALK.ax, WALK.az);
@@ -393,7 +393,11 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   float d = length(uv * mix(vec2(1.82,4.45),vec2(2.47,3.06),seed.x)) + .27*(seed.y-.5);
   float aa = clamp(g_fw * 1.35 / pitch,.09,.92);
   float stone = 1.0 - smoothstep(.95-aa,.95+aa,d);
-  float pale = 1.0-smoothstep(.003,.017 + .25*g_fw,line);
+  // Keep the cream perimeter in the individual stones as well as
+  // the distant filtered motif. Use a slightly fuller edge course.
+  float band = min(line,abs(min(margin.x,margin.y)-.033));
+  float pale = 1.0-smoothstep(.005,.017 + .25*g_fw,band);
+  stone = mix(stone,1.-smoothstep(1.12-aa,1.12+aa,d),pale);
   vec3 rock = mix(vec3(.021,.018,.016),vec3(.22,.185,.155),seed.y);
   vec3 cream = vec3(.99,.88,.65);
   rock = mix(rock,cream,pale);
@@ -403,10 +407,9 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   rock += vec3(.41,.43,.45) * pow(crown,7.) * (.3+.7*seed.x);
   rough = mix(.87,.44,stone * crown * detail);
   h = .002 * crown * detail;
-  vec3 mortar = vec3(.71,.63,.47) * (.88+.24*seed.x);
+  vec3 mortar = vec3(.60,.52,.39) * (.88+.24*seed.x);
   // Filter the petal arcs separately from the 17 mm stone spacing.
   // From the west return the whole mat is only about 20 pixels deep.
-  float band = min(line,abs(min(margin.x,margin.y)-.033));
   float blur = clamp(g_fw*.45,.006,.047);
   float motif = 1.-smoothstep(.005,.021+blur,band);
   vec3 filtered = mix(vec3(.38,.313,.223),cream,.92*motif*resolved(.36));
@@ -1398,6 +1401,36 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   c = mix(c, vec3(0.42, 0.33, 0.21), trod * 0.45);
   float fray = smoothstep(0.6, 0.9, vnoise2(q * 45.0)) * smoothstep(0.5, 0.75, fbm2(q * 9.0 + 4.0));
   c = mix(c, c * 0.45, fray * 0.6);
+
+  // IMG_2537 faces north through the western pair of recesses.
+  // Approximate the contrasting woven motifs on the existing insets.
+  vec2 rel = wp.xz - vec2(${gl(WALK.ox)},${gl(WALK.oz)});
+  vec2 axis = vec2(${gl(WALK.ax)},${gl(WALK.az)});
+  float across = dot(rel, vec2(-axis.y,axis.x));
+  float mid = across > 0. ? ${gl(ELENA_SIDES.find(d => d.side > 0)!.bays[1])}
+                          : ${gl(ELENA_SIDES.find(d => d.side < 0)!.bays[1])};
+  vec2 matP = vec2(dot(rel,axis)-mid,abs(across)-${gl(WALK_HW + .515)});
+  float aa = max(pfwidth(matP),.001);
+  if (wn.y > .9 && abs(wp.y - ${gl(WALK_FLOOR + THRESHOLD + .019)}) < .002
+      && max(abs(matP.x),abs(matP.y)) < .30) {
+    vec3 dye = vec3(.22,.027,.021);
+    if (across > 0.) {
+      vec2 a = abs(matP);
+      float diamond = a.x + a.y;
+      float edge = max(a.x,a.y);
+      float braid = abs(mod(diamond+.025,.05)-.025);
+      float thread = min(abs(diamond-.205),abs(edge-.259));
+      float gold = 1.-smoothstep(.007-aa,.012+aa,thread);
+      float ink = 1.-smoothstep(.006-aa,.013+aa,braid);
+      vec3 weave = mix(vec3(.57,.39,.20),vec3(.045,.044,.032),ink);
+      weave = mix(weave,dye,1.-smoothstep(.09-aa,.12+aa,diamond));
+      c = mix(weave,vec3(.87,.65,.32),gold) * (.75 + f);
+    } else {
+      float seal = length(matP + vec2(0.,.13))-.063;
+      float stem = max(abs(matP.x)-.009,matP.y+.13);
+      c = mix(c,dye*(.67+f),1.-smoothstep(-aa,aa,min(seal,stem)));
+    }
+  }
   s.albedo = c;
   s.rough = 0.98;
   s.height = f * 0.004 * (1.0 - 0.6 * trod) - fray * 0.003;

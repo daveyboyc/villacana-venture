@@ -24,7 +24,9 @@ export const elenaLight = /* glsl */ `
       vec2 axis = uCoverA[0].zw;
       float da = dot(ray.xz,axis);
       float dc = dot(ray.xz,vec2(-axis.y,axis.x));
-      float dist = (da > 0.0 ? 8.8 - lp.x : lp.x) / max(0.01, abs(da));
+      // A ray beyond its portal contributes nothing. Negative travel
+      // can otherwise collapse the blur radius to zero in the court.
+      float dist = max(0.0, da > 0.0 ? 8.8 - lp.x : lp.x) / max(0.01, abs(da));
       float off = lp.y + dc * dist;
       float blur = 0.4 + rough * dist;
       float light = exp(-off*off/(blur*blur)) * (1.0 - smoothstep(1.8,3.0+blur,ray.y*dist));
@@ -32,7 +34,7 @@ export const elenaLight = /* glsl */ `
       if (elenaHall) {
         // Narrow sky between the shrubs. A softer, warm band comes from
         // the sunlit plaster flanking it. The wear field breaks up both.
-        float width = 0.31 + min(rough,0.42) * 0.26 * max(dist,0.0);
+        float width = 0.31 + min(rough,0.42) * 0.26 * dist;
         // The pale arch cuts off the blue core above the springing line.
         // Across the opening the cooler sky gives way to sunlit stucco.
         float lateral = off / width;
