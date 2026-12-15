@@ -343,6 +343,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
+  // Short stems from inside the two front court pots to their clipped
+  // crowns. The rear pair carry the taller canopy branches below.
+  for (const [a, c] of [[9.55, -0.91], [10.08, 0.92]]) {
+    const [x, z] = toWorld(WALK, a, c);
+    trunk(x, WALK_FLOOR + 0.28, z, x, WALK_FLOOR + 0.65, z, 0.023, 0.013);
+  }
+
   // IMG_2202 / 2521: long drooping strap leaves behind the south pot.
   const courtRng = mulberry32(2202);
   const [yuccaX, yuccaZ] = toWorld(WALK, 9.66, -0.94);
