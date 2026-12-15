@@ -37,7 +37,7 @@ export function clay(cut: boolean) {
         cut ? 26 : 60,
         `hsl(${14 + rand() * 7} 39% ${48 + rand() * 10}%)`,
       );
-      if (cut) polygon(x, y, 32, 0, (i + j) % 2 ? "#32516a" : "#dfc99f");
+      if (cut) polygon(x, y, 32, 0, (i + j) % 2 ? "#ae7051" : "#c48c61");
     }
   for (let i = 0; i < 150000; i++) {
     g.fillStyle = rand() < 0.5 ? "#ffffff12" : "#411e1615";

@@ -157,11 +157,187 @@ export function buildEva(scene: T.Scene): Omit<World, "arch" | "mats"> {
   // Gate silhouette beyond the closed walking limit.
   for (const side of [-1, 1]) {
     box("pier", -16.35, side * 0.95, 0.37, 2.45, 0.4, -0.15);
-    box("wing", -16.35, side * 2.225, 0.25, side < 0 ? 1.6 : 2.2, 2.15, -0.15);
+    box(
+      "wing",
+      -16.35,
+      side < 0 ? -2.925 : 1.53,
+      0.25,
+      side < 0 ? 1.6 : 2.2,
+      side < 0 ? 3.55 : 0.76,
+      -0.15,
+    );
   }
   box("lintel", -16.35, 0, 0.49, 0.19, 2.5, 2.2);
-  box("return", -14.25, -3.22, 4.2, 1.6, 0.22, -0.15);
+  box("return", -14.25, -4.7, 4.2, 1.6, 0.22, -0.15);
   // Details
+  // IMG_2340: iron leaf folded back, with a pair of plain notice boards.
+  const iron = paint(0x262729),
+    brick = paint(0x985240),
+    soil = paint(0x664930);
+  for (let i = 0; i < 13; i++)
+    box(
+      "gate bar",
+      -16.34 - i * 0.115,
+      0.727,
+      0.022,
+      1.92,
+      0.022,
+      0.025,
+      iron,
+      0.004,
+    );
+  for (const y of [0.09, 1.35, 1.9])
+    box("rail", -17.03, 0.727, 1.43, 0.04, 0.034, y, iron);
+  for (const side of [-1, 1])
+    box("notice", -16.153, side * 0.95, 0.025, 0.37, 0.27, 1.25, stone);
+  function lamp(s: number, d: number) {
+    box("base", s, d, 0.17, 0.3, 0.17, -0.07, iron);
+    box("iron", s, d, 0.075, 2.07, 0.075, 0.2, iron);
+    box("glass", s, d, 0.225, 0.35, 0.225, 2.24, paint(0xfcebc9));
+    for (const a of [-0.113, 0.113])
+      for (const b of [-0.113, 0.113])
+        box("frame", s + a, d + b, 0.021, 0.36, 0.021, 2.23, iron);
+    box("rim", s, d, 0.31, 0.045, 0.31, 2.57, iron);
+    mesh(
+      "cap",
+      new T.ConeGeometry(0.22, 0.2, 4).rotateY(Math.PI / 4),
+      iron,
+      s,
+      grade(s, d) + 2.71,
+      d,
+    );
+  }
+  lamp(-3.4, -1.9);
+  lamp(15.7, 1.02);
+  lamp(1.4, 60);
+  // A continuous clipped core and overlapping crowns, with no detached cards.
+  const foliage = new T.SphereGeometry(1, 10, 8);
+  const greens = [0x506930, 0x496023, 0x637a38, 0x3f602e].map(paint);
+  function crown(
+    s: number,
+    d: number,
+    h: number,
+    w: number,
+    y: number,
+    i: number,
+  ) {
+    const m = mesh("crown", foliage, greens[i % 4], s, y, d);
+    m.scale.set(w, h, w);
+  }
+  function bed(a: number, b: number, d: number, tall: boolean, across = false) {
+    const count = Math.ceil((b - a) / 0.7),
+      step = (b - a) / count;
+    const h = tall ? 0.45 : 0.12;
+    for (let i = 0; i < count; i++) {
+      const u = a + step * (i + 0.5),
+        s = across ? d : u,
+        z = across ? u : d;
+      const part = (
+        name: string,
+        w: number,
+        l: number,
+        height: number,
+        base: number,
+        mat = white,
+        r = 0.025,
+      ) =>
+        box(name, s, z, across ? l : w, height, across ? w : l, base, mat, r);
+      part("planter", step + 0.01, 0.66, h + 0.16, -0.16);
+      part("soil", step, 0.51, 0.035, h - 0.026, soil);
+      part("hedge", step + 0.08, 0.49, 0.73, h - 0.05, greens[1], 0.11);
+      for (let j = 0; j < 3; j++) {
+        const t = ((j - 1) * step) / 3;
+        crown(
+          s + (across ? 0 : t),
+          z + (across ? t : 0),
+          0.24 + 0.065 * Math.sin(i * 13 + j),
+          0.275,
+          grade(s, z) + h + 0.55,
+          i + j,
+        );
+      }
+    }
+  }
+  bed(-15.96, -1.05, 1.34, false);
+  bed(-1.92, -0.68, -1.43, false);
+  bed(2.4, 12.35, -1.02, true);
+  bed(2.4, 14.8, 1.02, true);
+  bed(18.45, 30.6, 1, true);
+  bed(33.25, 41.8, 1, true);
+  bed(22.4, 30.5, -1, true);
+  bed(33.3, 39.5, -1, true);
+  bed(47, 62, 1.05, true, true);
+  bed(62, 71, -1.08, true, true);
+  function tree(s: number, d: number) {
+    const y = grade(s, d);
+    mesh(
+      "trunk",
+      new T.CylinderGeometry(0.075, 0.14, 2.7, 12),
+      soil,
+      s,
+      y + 1.22,
+      d,
+    );
+    crown(s, d, 1.13, 1.33, y + 2.83, 1);
+    for (let i = 0; i < 14; i++)
+      crown(
+        s + 0.88 * Math.sin(i * 2.4),
+        d + 0.88 * Math.cos(i * 2.4),
+        0.68,
+        0.62,
+        y + 2.85 + 0.25 * Math.sin(i),
+        i,
+      );
+  }
+  tree(-2.5, -3.15);
+  tree(2.9, 65);
+  tree(-2.35, 58);
+  // The bench faces northwest. Both slabs share a flat footing.
+  for (const center of [17.57, 31.9]) {
+    box("seat", center, 1.02, 1.49, 0.47, 0.73, -0.07);
+    box("back", center, 1.24, 1.49, 0.7, 0.27, 0.35, white, 0.08);
+    box("crest", center, 1.24, 0.85, 0.26, 0.27, 0.91, white, 0.12);
+    box("glaze", center, 1.1, 0.25, 0.25, 0.025, 0.675, paint(0x356d94));
+    box(
+      "inlay",
+      center,
+      1.08,
+      0.145,
+      0.145,
+      0.022,
+      0.728,
+      paint(0xe9ad47),
+    ).rotation.z = Math.PI / 4;
+  }
+  lamp(32.95, 1.04);
+  box("separator", 16.77, 0, 0.085, 0.022, 1.2, -0.019, stone);
+  box("grate", 17.37, 0.33, 0.38, 0.025, 0.38, -0.021, brick);
+  for (let i = 0; i < 8; i++)
+    box("slot", 17.37, 0.18 + i * 0.042, 0.31, 0.01, 0.018, 0, iron);
+  // IMG_2728/9, brick nosings and a small private garden, no public route.
+  for (let i = 0; i < 3; i++) {
+    box(
+      "tread",
+      31.9,
+      -0.865 - i * 0.32,
+      2.65,
+      0.21 + i * 0.135,
+      0.32,
+      -0.08,
+      stone,
+    );
+    box(
+      "brick",
+      31.9,
+      -0.75 - i * 0.32,
+      2.65,
+      0.055,
+      0.091,
+      0.091 + i * 0.135,
+      brick,
+    );
+  }
+  box("private lawn", 31.9, -2.88, 2.65, 0.47, 2.43, -0.07, greens[2]);
   bindCoastMaterials(group);
   group.add(new T.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
   scene.add(group);

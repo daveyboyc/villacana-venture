@@ -28,10 +28,10 @@ function view(
   };
 }
 export const evaViews = [
-  view("E2", "Eva · east lawn", 2336, -15, 0, 59.6, -11),
-  view("E2A", "Eva · pool gate", 2504, -2.4, 0, 239.6, -12),
-  view("E2B", "Eva · bench", 2727, 20.3, 0, 230, -20),
+  view("E2", "Eva · east lawn", 2336, -11.96, 0, 59.6, -11),
+  view("E2A", "Eva · pool gate", 2504, 0.045, 0, 239.6, -12),
+  view("E2B", "Eva · bench", 2727, 38.4, 0, 235, -20),
   view("E2C", "Teodoro · inland", 2493, 0, 40, 329.6, -15),
-  view("E2D", "Eva · paving", 2732, 17.9, 0, 218, -45),
+  view("E2D", "Eva · paving", 2732, 18.8, 0, 218, -45),
   view("E2E", "Teodoro · gardens", 2235, 0, 78, 329.6, -12),
 ];
