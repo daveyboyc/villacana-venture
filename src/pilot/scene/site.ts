@@ -1,3 +1,4 @@
+import { daliHeight } from "../areas/D2/plan";
 import { westGrade, rise as poolRise } from "../areas/MP1/grade";
 import { height } from "../areas/W2/plan";
 import sw from "../../../data/middle_pool_steps.json";
@@ -177,6 +178,8 @@ export function groundY(x: number, z: number): number {
   if (w1 !== undefined) return w1;
   const w2 = height(x,z);
   if(w2 !== undefined) return w2;
+  const dali = daliHeight(x,z);
+  if (dali !== undefined) return dali;
   const [a, c] = toLocal(WALK, x, z);
   if (a >= 0 && a <= WALK_LEN && Math.abs(c) <= WALK_HW) return walkwayFloorAt(a, c);
   if (inEntrance(a, c)) return WALK_FLOOR + THRESHOLD;

@@ -139,17 +139,17 @@ if (process.env.SWEEP) {
           // Exercise the published spawn before the centred round trips.
           // The previous off-axis W1 camera ran straight into the first grille.
           walk.teleport(player.x, player.z, player.yaw * 180 / Math.PI, 0);
-          for (let i = 0; i < 1330; i++) {
+          for (let i = 0; i < 1550; i++) {
             walk.update(1 / 60, { move: { x: 0, y: 1 }, lookDX: 0, lookDY: 0, run: false, crouch: false }, 0);
           }
           const stop = (walk.x + 194.62) * a - (walk.z - 82.22) * b;
-          if (!(stop >= 2 && stop <= 2.5)) throw Error("W1 spawn blocked or overrun at " + stop);
+          if (!(stop >= -2.05 && stop <= -1.65)) throw Error("W1 spawn blocked or overrun at " + stop);
           let worst = 0;
           for (let repeat = 0; repeat < 3; repeat++) {
             walk.teleport(...pos(32), (yaw * 180) / Math.PI + 180, 0);
             for (const dir of [-1, 1]) {
               walk.yaw = yaw + (dir < 0 ? Math.PI : 0);
-              for (let i = 0; i < 1330; i++) {
+              for (let i = 0; i < 1550; i++) {
                 walk.update(
                   1 / 60,
                   { move: { x: 0, y: 1 }, lookDX: 0, lookDY: 0, run: false, crouch: false },
@@ -159,7 +159,7 @@ if (process.env.SWEEP) {
                 if (dir === 1 && s >= 32) break;
               }
               const s = (walk.x + 194.62) * a - (walk.z - 82.22) * b;
-              if (dir < 0 ? s < 2 || s > 2.5 : s < 31.99) throw Error("blocked or overrun " + s);
+              if (dir < 0 ? s < -2.05 || s > -1.65 : s < 31.99) throw Error("blocked or overrun " + s);
             }
           }
           for (let i = 0; i <= 144; i++)
@@ -174,7 +174,7 @@ if (process.env.SWEEP) {
             }
           if (world.walkable(...pos(22.83, 0.63)) || !world.walkable(...pos(22.83, 0.51)))
             throw Error("south grille clearance");
-          if (worst > 0.012 || world.walkable(...pos(12, 1)) || world.walkable(...pos(1.95)))
+          if (worst > 0.012 || world.walkable(...pos(12, 1)) || !world.walkable(...pos(1.95)) || world.walkable(...pos(-2.2)))
             throw Error("floor or boundary " + worst);
           return {
             stop, worst,
