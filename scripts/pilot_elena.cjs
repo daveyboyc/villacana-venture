@@ -86,6 +86,26 @@ const { chromium } = require("playwright");
         const surface = ray.intersectObject(world.group.getObjectByName("cervantes-upper-lane"))[0];
         return [world.groundY(x,z),surface?.point.y ?? 0];
       }));
+      // Use a level test strip so a changing grade or sliding contact
+      // cannot mask a speed regression. The full passage runs below.
+      const { Player } = await import("/src/pilot/camera/player.ts");
+      const speeds = [];
+      for (const [x,y,run,crouch] of [[0,1,false,false],[1,1,false,false],
+          [0,.5,false,false],[0,1,true,false],[0,1,true,true]]) {
+        const test = new Player({ groundY: () => 0, walkable: () => true });
+        const input = { move: { x, y }, lookDX: 0, lookDY: 0, run, crouch };
+        for (let i = 0; i < 120; i++) test.update(1/60, input, 0);
+        speeds.push(test.speed);
+      }
+      const wallStops = [];
+      for (const hz of [10,30,60,120]) {
+        const test = new Player({ groundY: () => 0, walkable: (_,z) => z >= 0 });
+        let steps = 0;
+        test.onStep = () => steps++;
+        const input = { move: { x: 0, y: 1 }, lookDX: 0, lookDY: 0, run: true, crouch: false };
+        for (let i = 0; i < 10*hz; i++) test.update(1/hz, input, 0);
+        wallStops.push([test.z, test.speed, steps]);
+      }
       const stops = [];
       player.teleport(...at(-1, 0), Math.atan2(WALK.ax, -WALK.az) * 180 / Math.PI, 0);
       for (const y of [1, -1]) {
@@ -96,7 +116,7 @@ const { chromium } = require("playwright");
       }
       const gate = WALK_COURT.a1;
       return {
-        evaSteps, wet, sideSteps, sightline, levels, headroom, entrances, blocked, stops, gate, closed: !world.walkable(...at(gate, 0)),
+        speeds, wallStops, evaSteps, wet, sideSteps, sightline, levels, headroom, entrances, blocked, stops, gate, closed: !world.walkable(...at(gate, 0)),
         ramp: [0.5, 1, 1.25, 1.65].map(a => world.groundY(...at(a, 0.65))),
         steps: [0.25, 0.75, 1.25].map(a => world.groundY(...at(a, -0.65))),
         mat: world.surfaceAt(...at(2.85, 0)),
@@ -104,6 +124,8 @@ const { chromium } = require("playwright");
     });
     assert.deepEqual(errors, []);
     assert.deepEqual(result.blocked, []);
+    [2.1, 2.1, 1.05, 3.8, .75].forEach((v,i) => assert.ok(Math.abs(result.speeds[i]-v)<.001));
+    for (const stop of result.wallStops) assert.deepEqual(stop, [0,0,0]);
     assert.deepEqual(result.evaSteps,[1/6,2/6,0.5]);
     assert.deepEqual(result.wet,[false,false]);
     assert.deepEqual(result.sideSteps,[0,1/6,2/6,0.5]);

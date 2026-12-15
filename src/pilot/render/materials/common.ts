@@ -220,6 +220,14 @@ const INDIRECT = /* glsl */ `
   // than the floor. The west return is warmer than the open east lane.
   vec3 laneSky = mix(vec3(.94,.98,1.), vec3(1.,.77,.55), uSkyWarm)*uBounce;
   #ifdef ELENA_LIME
+    // IMG_2202 / 2361. Above the courtyard the sun reaches the upper
+    // storey and the two returns. Fade at the eaves and at the garden edge.
+    float upper = smoothstep(2.25,3.65,vPWorld.y)*(1.-smoothstep(5.8,6.8,vPWorld.y));
+    float returns = smoothstep(8.8,9.35,east)*(1.-smoothstep(17.6,18.4,east))
+      *smoothstep(.85,1.18,across)*(1.-smoothstep(1.85,2.35,across));
+    float farWall = smoothstep(34.9,36.3,east)*(1.-smoothstep(37.,37.8,east))
+      *(1.-smoothstep(2.55,3.1,across));
+    iblIrradiance += upper*laneSky*(returns+farWall)*(18.+20.*max(0.,dot(nWorld,uSunDir)));
     // The lime wall beyond the east bed faces the lane. Only its exposed
     // upper course receives unobstructed sky (IMG_2203).
     float lime = (1.-smoothstep(.58,1.15,abs(east+10.5)))
