@@ -43,7 +43,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   s.height=clay*(.002+.002*lip-.001*pits)+.0007*fine;
   if(porch){
     s.albedo=porchInsert(s.albedo,t.local,fw);
-  }else if(!tread && abs(uv.y)>${gl(eva.clay.halfBand)} && abs(uv.y)<=1.){
+  }else if(!tread && abs(uv.y)>${gl(eva.clay.halfBand)} && (abs(uv.y)<=1. || (uv.x>=29.54 && uv.x<=30.82 && uv.y< -1.))){
     s.albedo=mix(mortar*(.64+.52*fine),s.albedo,approach);s.height=.002*fine;
   }
   s.ao=1.-.38*smoothstep(.84,1.,abs(uv.y))*(1.-step(1.001,abs(uv.y)));
