@@ -283,7 +283,12 @@ vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze)
     } else {
       col = mix(vec3(.34,.097,.043),vec3(.51,.166,.077),seed);
       col *= .78 + .44 * wear + .16 * grain;
-      col = mix(col,vec3(.63,.37,.17),lip * (.09 + .18 * wear));
+      // A worn bevel catches daylight on the side facing the nearer
+      // opening. Keep the opposite lip in shade and fade at distance.
+      float end = smoothstep(3.4,5.5,p.x);
+      float facing = abs(f.x) > abs(f.y) ? f.x * (2.*end-1.) : 0.;
+      float bevel = lip * resolved(.029) * (.62 + .76*wear);
+      col = mix(col,vec3(.81,.53,.31),bevel * (.29 + .47*facing));
     }
   }
   h = (smoothstep(0.0,0.005,joint) * 0.0014 + wear * 0.00065) * resolved(0.014);
@@ -296,7 +301,14 @@ vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze)
     glaze *= mix(.67,1.22,polish) * smoothstep(.0005,.005,joint);
     rough *= mix(1.13,.84,polish * (1.0-grout));
   }
-  return mix(col, hall ? vec3(.64,.54,.39) : vec3(0.38,0.31,0.24), grout * resolved(0.018));
+  // IMG_2537 and 2203: fine pale joints remain readable across
+  // the hall. Filter their coverage separately from the glaze mask.
+  if (hall) {
+    float seam = 1.-smoothstep(.0015-aa,.0027+aa,joint);
+    vec3 lime = vec3(.81,.70,.55) * (.82+.32*wear);
+    return mix(col,lime,seam * resolved(.029));
+  }
+  return mix(col,vec3(0.38,0.31,0.24),grout * resolved(0.018));
 }
 vec3 octagonDot(vec2 p, out float rough, out float h, out float glaze){
   float tsz = 0.24;
@@ -1415,16 +1427,22 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       && max(abs(matP.x),abs(matP.y)) < .30) {
     vec3 dye = vec3(.22,.027,.021);
     if (across > 0.) {
-      vec2 a = abs(matP);
-      float diamond = a.x + a.y;
-      float edge = max(a.x,a.y);
-      float braid = abs(mod(diamond+.025,.05)-.025);
-      float thread = min(abs(diamond-.205),abs(edge-.259));
-      float gold = 1.-smoothstep(.007-aa,.012+aa,thread);
-      float ink = 1.-smoothstep(.006-aa,.013+aa,braid);
-      vec3 weave = mix(vec3(.57,.39,.20),vec3(.045,.044,.032),ink);
-      weave = mix(weave,dye,1.-smoothstep(.09-aa,.12+aa,diamond));
-      c = mix(weave,vec3(.87,.65,.32),gold) * (.75 + f);
+      // IMG_2537 crop: broken loops and angular marks on alternating
+      // diagonals. Suggest the large printed strokes, not fine text.
+      vec2 diagonal = vec2(matP.x+matP.y,matP.x-matP.y)*.7071;
+      float row = floor(diagonal.y/.147+.5);
+      vec2 mark = mod(diagonal+vec2(.064+.056*row,.0735),vec2(.128,.147)) - vec2(.064,.0735);
+      float roundMark = abs(length(mark*vec2(1.19,.87))-.041);
+      vec2 a = abs(mark);
+      float bars = min(abs(a.x-.038),a.y);
+      float angular = max(bars,max(a.x-.042,a.y-.051));
+      float comb = max(min(abs(mark.x+.036),min(a.y,abs(a.y-.048))),max(a.x-.038,a.y-.05));
+      float indexMark = mod(floor(diagonal.x/.128+.5+.4375*row)+row,3.);
+      float stroke = indexMark<1. ? roundMark : (indexMark<2. ? angular : comb);
+      float ink = 1.-smoothstep(.010-aa,.017+aa,stroke);
+      float worn = clamp(.21+.44*fray+.49*trod-.36*f,.02,.82);
+      vec3 weave = mix(vec3(.63,.342,.142),vec3(.027,.015,.012),ink*(1.-worn));
+      c = weave * (.64 + .74*f + .36*n);
     } else {
       float seal = length(matP + vec2(0.,.13))-.063;
       float stem = max(abs(matP.x)-.009,matP.y+.13);
