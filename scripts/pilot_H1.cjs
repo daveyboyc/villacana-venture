@@ -17,6 +17,7 @@ const views = {
   reverse: [8.65, 0, 60.29, -10],
   threshold: [1.9, 0.36, 301, -19],
   paving: [1.68, 0, 240.29, -54],
+  archStanding: [6, 0, 240.29, 4], // IMG_2202, compare at walking height too.
   arch: [6, 0, 240.29, 4, 0.95],
   ceiling: [1.75, 0, 240.29, 40],
   approach: [-1.35, 0, 240.29, -6],

@@ -203,11 +203,18 @@ const INDIRECT = /* glsl */ `
   float skyBand = smoothstep(.5,2.6,vPWorld.y);
   float gardenFill = mix(6.,22.,skyBand) * (1.-.38*smoothstep(.44,1.3,across));
   iblIrradiance += plaster * garden * gardenFill;
+  // Continue the sky return up the second private wall, where it
+  // protrudes above the foreground grille (IMG_2361).
+  float east = along + uCoverB[0].x;
+  float backdrop = smoothstep(16.9,17.65,east)
+    *(1.-smoothstep(18.4,18.75,east))
+    *(1.-smoothstep(1.05,1.55,across));
+  iblIrradiance += plaster*backdrop*29.*smoothstep(2.35,2.95,vPWorld.y)
+    *(1.-smoothstep(3.65,4.15,vPWorld.y));
   float crownLight = smoothstep(2.4,3.6,vPWorld.y) * (1.-smoothstep(3.6,4.0,vPWorld.y));
   iblIrradiance += vec3(12.,14.,8.) * court * crownLight * (1.-.5*uSkyWarm);
   // Return daylight on the east wall and threshold (IMG_2203). Reduce
   // irradiance deep in the reveals and close to the raised door sills.
-  float east = along + uCoverB[0].x;
   float opening = smoothstep(-3.85,-3.42,east)*(1.0-smoothstep(0.25,2.6,east));
   opening *= (1.0-smoothstep(1.65,2.5,across))*(1.0-smoothstep(2.5,3.45,vPWorld.y));
   float sill = smoothstep(1.45,1.64,across)*(1.-smoothstep(.47,.58,vPWorld.y));
@@ -256,12 +263,12 @@ const INDIRECT = /* glsl */ `
     float litEnd = smoothstep(3.7,8.9,east);
     vec3 returnLight = mix(laneSky, plaster, litEnd);
     float headroom = smoothstep(.0,.57,ceiling);
-    float wallFill = wallFacing * (8.+14.*litEnd) * (.55+.45*headroom);
+    float wallFill = wallFacing * (6.+19.*litEnd) * (.55+.45*headroom);
     // A fan of reflected light runs onto the soffit directly above each
     // mouth, falling off both across the passage and towards the middle.
     float fan = exp(-.45*max(ends,0.)) * (1.-.65*smoothstep(.25,1.65,across));
-    float soffit = max(-nWorld.y,0.) * (3.+20.*fan);
-    iblIrradiance += returnLight * inside * (wallFill + soffit) * (.38+.62*fill) * occ;
+    float soffit = max(-nWorld.y,0.) * (2.+23.*fan);
+    iblIrradiance += returnLight * inside * (wallFill + vec3(1.,.86,.68)*soffit) * (.38+.62*fill) * occ;
 
     // Contact at the two raised thresholds. Derive depth from the wall
     // plane, leaving the central tile field free of wall occlusion.
@@ -293,6 +300,10 @@ const INDIRECT = /* glsl */ `
       *smoothstep(1.48,1.72,east)*(1.-smoothstep(5.21,5.5,east));
     iblIrradiance += returnLight*(recess*(5.+7.*wallFacing)*(1.-.55*foot)
       +tileReturn*(9.-6.*jamb)+lip*13.);
+    // The deeply shaded side reveals frame bright jambs in IMG_2520.
+    // Attenuate reflected light as less of the two portals is visible.
+    float reveal = smoothstep(1.64,1.88,across)*(1.-smoothstep(2.16,2.58,across));
+    iblIrradiance *= 1.-.56*reveal*wallFacing*inside*(1.-litEnd);
     float enamel = 1.-smoothstep(.48,.68,material.roughness);
     float hardware = inside * enamel * (lamp + bays);
     if (hardware > 0.) {
