@@ -500,9 +500,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const corner = frameFrom(to as P2,[to[0]-from[0],to[1]-from[1]]);
   const palms = [
     [1.98, 1.53, .57, .45],
-    [2.43, 1.56, .85, .53],
+    [2.43, 1.56, 1.07, .53],
     [2.85, 1.48, .60, .48],
-    [3.47, 1.57, .78, .57],
+    [3.47, 1.57, .98, .57],
     [4.05, 1.47, .49, .47],
     [4.63, 1.58, .71, .54],
     [5.21, 1.49, .54, .49],
@@ -511,6 +511,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const [x,z] = toWorld(corner,-s,c);
     const y = height + range(planting,-.04,.04);
     trunk(x,0,z,x,y,z,.078,.055);
+    // IMG_2800: two taller crowns clear the hedge. Keep their spread
+    // inside the verge under wind and seat the fans on the stem tops.
+    if (j === 1 || j === 3) {
+      const cap = new THREE.CircleGeometry(.055,7,-Math.PI/2);
+      trunks.push(cap.rotateX(-Math.PI/2).translate(x,y,z));
+    }
     for (let i=0; i<19; i++) {
       // New spears stand upright over the older, outstretched tier.
       const tilt = (i < 6 ? .15 : .66) + planting()*.61;
