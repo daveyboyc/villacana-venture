@@ -366,10 +366,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const fork = WALK_FLOOR + 2.44;
     trunk(x, WALK_FLOOR + 0.25, z, x, fork, z, 0.046, 0.025);
     for (let k = 0; k < 8; k++) {
-      const [tx, tz] = toWorld(WALK, range(courtRng, 10, 12.8), side * range(courtRng, 0.04, 1.0));
-      const ty = range(courtRng, 3.12, 3.54);
+      const [tx, tz] = toWorld(WALK, range(courtRng, 10, 12.8), side * range(courtRng, 0.23, 1.0));
+      const ty = range(courtRng, 3.24, 3.61);
       trunk(x, fork, z, tx, ty, tz, 0.021, 0.006);
-      leafBall(tx, ty, tz, range(courtRng, 0.32, 0.56), 240, 2, leafS, 0.12,
+      leafBall(tx, ty, tz, range(courtRng, 0.24, 0.43), 240, 2, leafS, 0.12,
         { col: () => magenta(courtRng), frac: 0.027, sc: bractS, size: 0.054 }, courtRng);
     }
   }

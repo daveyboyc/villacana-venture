@@ -1322,6 +1322,15 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec3 V = normalize(cameraPosition - wp);
   float f = pow(1.0 - abs(dot(V, wn)), 3.0);
   float seed = fbm3(wp * 30.0);
+  // The single Elena pendant is unlit in IMG_2520. A translucent
+  // neutral pane catches daylight without the shared amber flicker.
+  vec2 rel = wp.xz - uCoverA[0].xy;
+  if (dot(rel,rel) < 6.25 && abs(dot(rel,uCoverA[0].zw)+1.925) < .12) {
+    s.albedo = vec3(.49,.51,.48) * (.7+.45*seed);
+    s.alpha = .23+.40*f+.09*seed;
+    s.rough = .27;
+    return s;
+  }
   s.albedo = vec3(0.9, 0.62, 0.3);
   s.alpha = 0.28 + 0.4 * f + 0.1 * seed;
   s.rough = 0.12;
