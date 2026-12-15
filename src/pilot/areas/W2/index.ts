@@ -11,7 +11,7 @@ import type { Mats } from "../../scene/materials";
 import { MeshBuilder, type V3 } from "../../util/mesh";
 import { axis, end, floor, offset, stations } from "./plan";
 
-export function buildW2(m: Mats, density = 1) {
+export function buildW2(m: Mats, density = 1, includeGarden = true) {
   const group = new THREE.Group();
   group.name = "W2";
   group.position.set(axis.ox, 0, axis.oz);
@@ -265,7 +265,7 @@ export function buildW2(m: Mats, density = 1) {
   tread(28.65, 29.84, 0.918, 1.23, 0.71, 0.725);
   tread(28.65, 29.84, 1.216, 1.96, 0.87, 0.885);
   fittings(m, batch, box);
-  garden(batch, m, density);
+  if (includeGarden) garden(batch, m, density);
   for (const [mat, b] of banks) {
     const mesh = new THREE.Mesh(b.build(), mat);
     mesh.name =
@@ -279,5 +279,35 @@ export function buildW2(m: Mats, density = 1) {
     mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);
   }
+  return group;
+}
+
+// Use the same local frame and seed as the standalone construction fixture.
+export function buildEvaGarden(m: Mats, density: number) {
+  const group = new THREE.Group();
+  group.name = "W2-planting";
+  group.position.set(axis.ox, 0, axis.oz);
+  group.rotation.y = Math.atan2(-axis.az, axis.ax);
+  const banks = new Map<THREE.Material, MeshBuilder>();
+  garden(mat => {
+    if (!banks.has(mat)) banks.set(mat, new MeshBuilder());
+    return banks.get(mat)!;
+  }, m, density);
+  const shared = new Set<THREE.Material>(Object.values(m));
+  const meshes = Array.from(banks, ([mat,b]) => {
+    const mesh = new THREE.Mesh(b.build(), mat);
+    mesh.name = "W2-" + (Object.keys(m).find(k => m[k as keyof Mats] === mat) ?? "leaves");
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+    return mesh;
+  });
+  banks.clear();
+  group.userData.dispose = () => {
+    group.removeFromParent();
+    for (const mesh of meshes) {
+      mesh.geometry.dispose();
+      if (!shared.has(mesh.material)) mesh.material.dispose();
+    }
+  };
   return group;
 }
