@@ -250,11 +250,14 @@ const INDIRECT = /* glsl */ `
   // shaded side of each leaf is the opposing limewashed wall. Estimate
   // the projected area on the back face rather than lifting the soil.
   if (ps.trans > 0.) {
-    float hedge = smoothstep(24.8,27.8,station)*(1.-smoothstep(33.5,35.6,station))
+    // The end fan at (37.73, +1.39) is beyond the white lane return.
+    // Its leaves still receive the open sky of the junction (IMG_2800).
+    float hedge = smoothstep(24.8,27.8,station)*(1.-smoothstep(38.2,39.1,station))
+      *(1.-smoothstep(2.1,2.85,lateral))
       *smoothstep(.18,.84,dot(lanePos,vec2(-northAxis.y,northAxis.x)))
       *(1.-smoothstep(1.6,2.55,vPWorld.y))*smoothstep(.05,.42,vPWorld.y);
     float backSky = .42+.58*abs(dot(nWorld.xz,vec2(-northAxis.y,northAxis.x)));
-    iblIrradiance += laneSky*lane*hedge*ps.trans*(17.+28.*backSky);
+    iblIrradiance += laneSky*hedge*ps.trans*(17.+28.*backSky);
   }
   // The north gateway opens to a sunlit lawn. IMG_2974 shows a
   // brighter strip past the arch than inside the white passage.
