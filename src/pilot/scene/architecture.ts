@@ -929,6 +929,9 @@ export function buildArchitecture(M: Mats): Architecture {
       mesh.castShadow = mesh.receiveShadow = true;
       group.add(mesh);
 
+      // IMG_2537: the north-west grille door is darker than its paired neighbour.
+      const northWestBay = side > 0 && mid === bays[1];
+      const leaf = northWestBay ? B.timberDark : B.timber;
       // Dark stile-and-rail door, green iron grille and brass knob.
       const face: Box6 = (mb, a0, a1, d0, d1, y0, y1) =>
         box(mb, mid + a0, mid + a1, d0 - depth, d1 - depth, y + y0, y + y1);
@@ -936,15 +939,14 @@ export function buildArchitecture(M: Mats): Architecture {
       face(B.timberDark, -0.415, 0.415, -0.016, 0.008, 0.015, 1.99);
       for (const sign of [-1, 1]) {
         face(B.timberDark, sign * 0.438 - 0.023, sign * 0.438 + 0.023, -0.016, 0.036, 0, 2.045);
-        face(B.timber, sign * 0.373 - 0.036, sign * 0.373 + 0.036, 0.007, 0.026, 0.02, 1.98);
+        face(leaf, sign * 0.373 - 0.036, sign * 0.373 + 0.036, 0.007, 0.026, 0.02, 1.98);
       }
-      for (const y0 of [0.02, 0.82, 1.90]) face(B.timber, -0.34, 0.34, 0.007, 0.026, y0, y0 + 0.08);
+      for (const y0 of [0.02, 0.82, 1.90]) face(leaf, -0.34, 0.34, 0.007, 0.026, y0, y0 + 0.08);
       for (let k = 0; k < 6; k++) {
         const u = -0.33 + k * 0.11;
-        // Separate boards stop at each rail. A common wood tone keeps
-        // the central recessed panel legible in the deeper shaded bays.
+        // Separate boards stop at each rail.
         for (const [y0,y1] of [[.10,.82],[.90,1.90]])
-          face(B.timber, u, u + .106, .008, .017, y0, y1);
+          face(leaf, u, u + .106, .008, .017, y0, y1);
       }
       face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
       for (const off of [-0.11, 0, 0.11]) {
@@ -965,7 +967,7 @@ export function buildArchitecture(M: Mats): Architecture {
       // Terracotta landing, tiled surround and coir inset (IMG_2523).
       // In IMG_2537 the opposite rug sits on clay, with a narrow fired
       // edge. Keep the blue floral border on the near (south) landing.
-      if (side > 0 && mid === bays[1]) {
+      if (northWestBay) {
         box(B.terra,mid-.307,mid+.307,-.82,-.203,y,y+.004);
       } else {
         box(B.painted, mid - 0.37, mid + 0.37, -0.82, -0.14, y, y + 0.004);
