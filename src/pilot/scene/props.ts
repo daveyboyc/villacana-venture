@@ -162,14 +162,33 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     const [x, z] = toWorld(WALK, 8.25, c);
     pot(x, WALK_FLOOR, z, true, "none", false, c);
   }
+  // IMG_2202. Short whitewashed beds under the four hedges. Estimated
+  // 0.70 × 0.42 m rims stay inside the existing 0.45 m exclusion circles.
+  const beds = new MeshBuilder(), compost = new MeshBuilder();
   for (const [a, c] of [[9.55, -0.91], [10.08, 0.92], [11.15, -0.93], [11.55, 0.94]]) {
     const [x, z] = toWorld(WALK, a, c);
-    pot(x, WALK_FLOOR, z, false, "none", false, Math.sign(c));
+    const bed = (mesh: MeshBuilder, u: number, v: number, len: number, w: number, low: number, high: number) => {
+      const [px,pz] = toWorld(WALK,a+u,c+v);
+      mesh.obox(px,pz,WALK.ax,WALK.az,len,w,WALK_FLOOR+low,WALK_FLOOR+high);
+    };
+    bed(beds,0,0,.677,.395,0,.255);
+    bed(compost,0,0,.636,.357,.255,.292);
+    for (const sign of [-1,1]) {
+      bed(beds,sign*.33,0,.04,.42,.255,.314);
+      bed(beds,0,sign*.19,.62,.04,.255,.314);
+    }
+    obstacles.push({x,z,r:.25});
+    balls.push({x,y:WALK_FLOOR+.57,z,r:.28,n:180,flower:"none",hall:true});
     // The clipped hedges rise behind the pots toward the private gates.
     for (let i = 0; i < 3; i++) {
       const [bx, bz] = toWorld(WALK, a + 0.24 * i, c);
       balls.push({ x: bx, y: WALK_FLOOR + 0.81 + i * 0.23 + (c > 0 ? 0.12 : 0), z: bz, r: 0.34 + 0.03 * i, n: 235, hall: true });
     }
+  }
+  for (const mesh of [new THREE.Mesh(beds.build(),M.painted),new THREE.Mesh(compost.build(),M.soil)]) {
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.name = "elena-hedge-bed";
+    group.add(mesh);
   }
   for (const [a, c, big] of [[1.78, -MIGUEL_HW + 0.35, true], [1.68, MIGUEL_HW - 0.35, true], [5.6, -MIGUEL_HW + 0.3, false]] as const) {
     const [x, z] = toWorld(MIGUEL, a, c);
