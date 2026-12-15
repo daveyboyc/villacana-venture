@@ -2,9 +2,13 @@
 
 Use one Codex session per worker. Run `python3 scripts/pilot_queue.py status` to check the live queue. No persistent service or GitHub Actions change is required. GitHub must allow atomic pushes and merge commits. Use Git, Python 3.10+ and an authenticated GitHub CLI with repository access.
 
+## Select the next stretch
+
+Follow the [Elena PRD](ELENA_PRD.md) before claiming. The script checks resources and issue priority only. The coordinator must align the eligible queue with the selected stretch before dispatch. If a race assigns another scope, report the claim and pause construction for reconciliation. Never abandon a claim or start a duplicate. Use one owner and one numbered PR for the stretch.
+
 ## Copy into each new session
 
-> Work one eligible issue from daveyboyc/villacana-venture #381. Read AGENTS.md, docs/reviews/pilot/AGENT_QUEUE.md and docs/reviews/pilot/RESORT_PRD.md on the latest pilot/afterlight-villacana. Claim atomically in a fresh worktree. After success, title this chat “#N · Area · Short task” and repeat it in the first update after claiming. If renaming is unavailable, use that heading in updates and the PR. State the main risk and how you’ll check it. Reserve shared files, check photos, map and model, run tests and independent A/B/C reviews, then use the queue to merge only into the pilot when safe. Verify deployment, close and release. Respect holds and never push to main. End with a two-line TL;DR giving status, result, evidence or preview, remaining risk and next step.
+> Work one coordinator-selected eligible issue from daveyboyc/villacana-venture #381. Read AGENTS.md, docs/reviews/pilot/AGENT_QUEUE.md and both docs/reviews/pilot/ELENA_PRD.md and docs/reviews/pilot/RESORT_PRD.md on the latest pilot/afterlight-villacana. Claim atomically in a fresh worktree. After success, title this chat “#N · Area · Short task” and repeat it in the first update after claiming. If renaming is unavailable, use that heading in updates and the PR. State the main risk and how you’ll check it. Reserve shared files, check photos, map and model, run tests and independent A/B reviews, visual review V for visible changes and final C review, then use the queue to merge only into the pilot when safe. Verify deployment, close and release. Respect holds and never push to main. End with a two-line TL;DR giving status, result, evidence or preview, remaining risk and next step.
 
 ## Chat title and handover
 
@@ -64,7 +68,7 @@ Use the actual files needed. If busy, do not edit them. Work on an independent p
 ## Review and merge
 
 1. Follow the PRD for sources, scope, tests and reviewers A and B. Never commit originals. Run the build and placement gate, restore generated files and test adjoining routes. Push the numbered branch and open a playable draft targeting only `pilot/afterlight-villacana`. Keep the marker in history.
-2. Merge the latest pilot into the issue branch when needed. Resolve conflicts, retest, push and mark the PR ready. Wait for the applicable CI checks. Give independent reviewer C the base SHA, head SHA, tree, PR, evidence and test logs. C must record their decision outside the repo. For a pass the exact first line is `SAFE FOR PILOT PR_NUMBER BASE_SHA HEAD_SHA TREE_SHA` with the numeric PR and full hashes substituted. Include the reviewer and evidence below. A hold goes back to the builder. Never author your own approval.
+2. Merge the latest pilot into the issue branch when needed. Resolve conflicts, retest, push and mark the PR ready. Wait for the applicable CI checks. For visible changes, require an independent V pass on the combined candidate under the Elena PRD. C must hold if the visual scorecard is missing, stale or failing. Give independent reviewer C the scorecard or reason it does not apply, base SHA, head SHA, tree, PR, evidence and test logs. C must record their decision outside the repo. For a pass the exact first line is `SAFE FOR PILOT PR_NUMBER BASE_SHA HEAD_SHA TREE_SHA` with the numeric PR and full hashes substituted. Include the reviewer and evidence below. A hold goes back to the builder. Never author your own approval.
 3. Run the following with the reviewed fields and report. This is an actual merge request. The hashes must come from the review. The file is an attestation, not proof of identity.
 
 ```sh
