@@ -1,4 +1,4 @@
-// PILOT_BASE=http://localhost:4811 node scripts/pilot_E1_views.cjs out midday [before|after]
+// PILOT_BASE=http://localhost:4811 node scripts/pilot_E1.cjs out midday [before|after]
 const { chromium } = require("playwright"),
   fs = require("fs");
 (async () => {
@@ -12,7 +12,7 @@ const { chromium } = require("playwright"),
     args: [
       "--no-sandbox",
       "--use-gl=angle",
-      "--use-angle=swiftshader",
+      "--use-angle=gl-egl",
       "--ignore-gpu-blocklist",
       "--enable-gpu",
       "--ozone-platform=headless",
@@ -34,7 +34,7 @@ const { chromium } = require("playwright"),
     });
     await p.goto(
       (process.env.PILOT_BASE || "http://localhost:4811") +
-        "/pilot.html?cam=W1&hud=0&q=performance&t=" +
+        "/pilot.html?cam=E1R&hud=0&q=performance&t=" +
         light,
     );
     await p.waitForFunction(() => window.__pilot?.frames > 0, null, {
