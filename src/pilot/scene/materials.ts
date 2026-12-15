@@ -1,4 +1,5 @@
 import { pilotMaterial } from "../render/materials/common";
+import { poolMask, poolLookup } from "./poolPlan";
 import * as THREE from "three";
 import * as S from "../render/materials/surfaces";
 
@@ -27,7 +28,6 @@ export function makeMats() {
     ceramicWhite: S.ceramic(null, new THREE.Color(0.8, 0.8, 0.76), "ceramicWhite"),
     coping: S.coping(),
     steel: S.steel(),
-    water: S.water(),
     poolTile: S.poolTile(),
     awning: S.awning(),
     lantern: S.lanternGlass(7),
@@ -67,8 +67,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     }),
     lawn: pilotMaterial({
       key: "elena-turf",
+      uniforms: { uPoolPlan: { value: poolMask() } },
       surface: `
+${poolLookup}
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+  // D2's sightline skirts sit 4 cm above the water behind the ground.
+  // Respect the same hole as the ground until #389 trims the skirts.
+  if (abs(wp.y + 0.12) < 0.001 && readPool(wp.xz, wp.z > 82.0).r > 0.5) discard;
   PS s = newPS();
   float grain = vnoise2(wp.xz * 138.);
   float dry = smoothstep(0.36,0.77,fbm2(wp.xz*1.24)+0.15*(grain-0.52));

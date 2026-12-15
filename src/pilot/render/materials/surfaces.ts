@@ -2,7 +2,7 @@ import { limits } from "../../scene/surfaceTable";
 import type { groundUniforms } from "../../scene/b0Ground";
 import { frontageTiles } from "../../areas/MP2/tiles";
 import { cervantes, cervantesGLSL, eva, gl, stoneGLSL } from "./paving";
-import { poolMask } from "../../scene/poolPlan";
+import { poolMask, poolLookup, type PoolPlan } from "../../scene/poolPlan";
 import * as THREE from "three";
 import { pilotMaterial } from "./common";
 import { G } from "../globals";
@@ -384,7 +384,7 @@ uniform vec4 uLaneA[${limits.segments}]; uniform vec4 uLaneB[${limits.segments}]
 uniform vec4 uGateway, uEva, uSouth, uElenaGrid, uCervantesRise, uMatAcross;
 uniform vec4 uRectA[${limits.rectangles}]; uniform vec4 uRectB[${limits.rectangles}]; uniform vec4 uRectC[${limits.rectangles}];
 uniform vec4 uMatA[${limits.mats}];
-uniform sampler2D uPoolPlan;
+${poolLookup}
 uniform vec4 uDeck;
 
 vec3 lawn(vec2 p, out float rough, out float h){
@@ -405,12 +405,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 p = wp.xz;
   g_fw = pfwidth(p);
   bool middle = p.y > 82.0;
-  vec2 local = (p - (middle ? vec2(-141.0,80.0) : vec2(-189.0,8.0))) / 24.0;
-  vec3 plan = vec3(0.0);
-  if (max(abs(local.x-0.5),abs(local.y-0.5)) < 0.5) {
-    plan = texture2D(uPoolPlan,vec2(local.x*0.5+(middle ? 0.5 : 0.0),local.y)).rgb;
-    if (wp.y < 0.05 && plan.r > 0.5) discard;
-  }
+  vec3 plan = readPool(p, middle);
+  if (wp.y < 0.05 && plan.r > 0.5) discard;
   float kind = 0.0; vec2 lp = vec2(0.0); float edgeD = 9.0; float hw = 1.0;
   bool elena = false;
   // One physical paving grid for the northern exterior paths, including
@@ -1086,11 +1082,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
 /** Pool water: layered wind ripples (normals), refracted mosaic floor, depth absorption from the shallow steps to the deep
  * end, and a soft organic caustic shimmer (domain-warped ridged noise, never a cell grid). Fresnel sky and sun glints come
  * from the clear-coat specular on the rippled normal. */
-export function water(): THREE.MeshStandardMaterial {
+export function water({ centre, depths, steps }: PoolPlan): THREE.MeshStandardMaterial {
   return pilotMaterial({
     key: "water",
+    uniforms: {
+      uBasin: { value: new THREE.Vector4(...centre, ...depths) },
+      uFlight: { value: steps ? new THREE.Vector4(...steps.start, ...steps.forward) : new THREE.Vector4() },
+      uBend: { value: new THREE.Vector3(...(steps?.bend ?? [0,0]), steps?.bend ? 2 : steps ? 1 : 0) },
+    },
     physical: true,
     surface: /* glsl */ `
+uniform vec4 uBasin, uFlight;
+uniform vec3 uBend;
 float ridgeN(vec2 p){ return 1.0 - abs(vnoise2(p) * 2.0 - 1.0); }
 float causticOrganic(vec2 p, float t, float fw){
   vec2 w = vec2(fbm2(p * 0.7 + vec2(t * 0.11, 0.0)), fbm2(p * 0.7 + vec2(3.7, t * 0.09))) * 1.6;
@@ -1112,10 +1115,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   h += (vnoise2(p * 9.0 + vec2(t * 0.6, -t * 0.4)) - 0.5) * 0.0028;
   vec3 V = normalize(wp - cameraPosition);
   vec3 R = refract(V, vec3(0.0, 1.0, 0.0), 1.0 / 1.33);
-  bool middle = p.y > 82.0;
-  float dc = length(p - (middle ? vec2(-128.57,91.95) : vec2(-176.66,20.09)));
-  // deep end around the centre of the clover, shallow toward the rim and the north steps
-  float depth = 1.78 - 0.88 * smoothstep(0.5, 5.5, dc);
+  float dc = length(p - uBasin.xy);
+  float depth = mix(uBasin.z, uBasin.w, smoothstep(0.5, 5.5, dc));
   vec2 fp = p + R.xz / max(-R.y, 0.25) * depth;
   float fw = pfwidth(fp);
   Tile tt = tileLattice(fp, vec2(0.05), 0.0);
@@ -1125,12 +1126,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   tile = mix(tile, vec3(0.86, 0.92, 0.92), gr * 0.25);
   // IMG_2195 shows curved treads in the NE lobe. IMG_2204 shows
   // a straight flight across the north pool's narrow western shoulder.
-  vec2 flight = fp - vec2(-179.26,17.59);
-  vec2 bend = fp - vec2(-124.56,89.45);
-  float run = middle ? 2.14-length(bend) : dot(flight,vec2(0.44,0.898));
-  float span = middle ? step(-0.63,bend.x)*step(bend.y,0.17)
-                      : 1.0-smoothstep(0.89,0.92,abs(dot(flight,vec2(0.898,-0.44))));
-  float steps = span * step(-0.12,run) * step(run,1.14);
+  bool curved = uBend.z > 1.5;
+  vec2 flight = fp - uFlight.xy;
+  vec2 bend = fp - uBend.xy;
+  float run = curved ? 2.14-length(bend) : dot(flight,uFlight.zw);
+  float span = curved ? step(-0.63,bend.x)*step(bend.y,0.17)
+                      : 1.0-smoothstep(0.89,0.92,abs(dot(flight,vec2(uFlight.w,-uFlight.z))));
+  float steps = step(0.5,uBend.z) * span * step(-0.12,run) * step(run,1.14);
   float tread = clamp(floor(run / 0.38),0.0,2.0);
   float nose = 1.0 - smoothstep(0.012,0.032+fw,abs(mod(run+0.19,0.38)-0.19));
   tile = mix(tile,vec3(0.56,0.91,0.95)-nose*vec3(0.43,0.42,0.24),steps);
