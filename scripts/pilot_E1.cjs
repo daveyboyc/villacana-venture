@@ -48,16 +48,19 @@ const { chromium } = require("playwright"),
     )
       throw Error("E1 missing from world");
     for (let [id, station, offset, yaw, pitch, h] of [
-      ["approach",89,0,59,-22,0],
-      ["reverse",97,0,239,-20,-.27],
-      ["low",94.8,.35,254,-31,-1.14],
-      ["seat",122,.48,259,-21,-.27],
-      ["join",69,0,59,-25,0],
-      ["lawn",97,.25,39,-12,-.27],
+      ["approach", 89, 0, 59, -22, 0],
+      ["reverse", 97, 0, 239, -20, -0.27],
+      ["low", 94.8, 0.35, 254, -31, -1.14],
+      ["seat", 122, 0.48, 259, -21, -0.27],
+      ["join", 69, 0, 59, -25, 0],
+      ["lawn", 97, 0.25, 39, -12, -0.27],
+      ["down", 120.6, 0.32, 301, -45, -0.27],
+      ["seam", 97.6, 0.38, 246, -21, -1.27],
     ]) {
-      const len=Math.hypot(.859,.512);
-      const x=-194.62+(.859*station+.512*offset)/len;
-      const z=82.22+(-.512*station+.859*offset)/len;
+      if (stage === "before" && ["down", "seam"].includes(id)) continue;
+      const len = Math.hypot(0.859, 0.512);
+      const x = -194.62 + (0.859 * station + 0.512 * offset) / len;
+      const z = 82.22 + (-0.512 * station + 0.859 * offset) / len;
       const bytes = await p.evaluate(
         ([x, z, yaw, pitch, h]) => {
           const p = window.__pilot;
