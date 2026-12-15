@@ -20,6 +20,7 @@ export function addContext(
   const plaster = new THREE.MeshStandardMaterial({ color: 0xf7f1df });
   for (const b of map.buildings) {
     const { x, z } = centroid(b.ring);
+    if (b.id === map.seafront?.restaurant.buildingId) continue; // B3 owns this shell
     if (!b.floors || x < -160 || x > 58 || z < 64 || z > 232) continue;
     const ring = (pts: Vec2[]) => pts.map(([u, v]) => new THREE.Vector2(u, -v));
     const shape = new THREE.Shape(ring(b.ring));
