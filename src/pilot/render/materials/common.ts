@@ -219,6 +219,10 @@ const INDIRECT = /* glsl */ `
   opening *= (1.0-smoothstep(1.65,2.5,across))*(1.0-smoothstep(2.5,3.45,vPWorld.y));
   float sill = smoothstep(1.45,1.64,across)*(1.-smoothstep(.47,.58,vPWorld.y));
   float fill = 1.0 - 0.7*smoothstep(1.64,2.4,across);
+  // Bounce from the white riser onto the adjacent level tiles.
+  float thresholdFloor = smoothstep(1.53,1.7,east)*(1.-smoothstep(5.2,5.37,east))
+    *max(nWorld.y,0.)*(1.-smoothstep(.4,.45,vPWorld.y))*smoothstep(1.28,1.63,across);
+  sill *= 1.-.76*thresholdFloor;
   iblIrradiance += plaster * (10.0*opening + 4.8*inside*occ*fill) * (1.-.8*sill);
   iblIrradiance *= 1.-.26*sill*inside;
   pSkyVis = mix( 1.0 - 0.8 * pCov, pSkyVis, pInside );
@@ -293,6 +297,7 @@ const INDIRECT = /* glsl */ `
     // Contact at the two raised thresholds. Derive depth from the wall
     // plane, leaving the central tile field free of wall occlusion.
     float foot = exp(-13.*max(vPWorld.y-.487,0.))*smoothstep(1.37,1.65,across);
+    foot *= 1.-.72*thresholdFloor;
     float jamb = smoothstep(.75,.94,-edge);
     float seam = exp(-12.*abs(edge))*max(-nWorld.y,0.);
     iblIrradiance *= 1.-inside*(.39*foot+.20*jamb+.27*seam);

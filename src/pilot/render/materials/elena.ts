@@ -6,15 +6,18 @@ export const elenaLight = /* glsl */ `
     float radius = length(vec2(lp.x - 8.25, abs(lp.y) - 1.0));
     float shade = 0.7 * (1.0 - smoothstep(0.18,0.55,radius));
     shade += 0.43 * smoothstep(8.4,9.8,lp.x) * smoothstep(0.32,0.93,abs(lp.y));
-    shade += 0.24 * smoothstep(1.42,1.65,abs(lp.y));
+    // IMG_2537. The low step admits more light than a full-height wall.
+    // The contact term in common.ts already shadows this narrow strip.
+    float landing = elenaHall ? smoothstep(1.51,1.68,lp.x)*(1.-smoothstep(5.22,5.39,lp.x)) : 0.;
+    shade += mix(.24,.065,landing)*smoothstep(1.42,1.65,abs(lp.y));
     if (elenaHall) {
-      // Tight contact cores under the two large pots and four court pots.
+      // Tight contact cores under the two large pots and four beds.
       vec2 pair = lp.y < 0.0 ? vec2(9.55,11.15) : vec2(10.08,11.55);
       vec2 d = abs(pair - lp.x);
-      float small = length(vec2(min(d.x,d.y),abs(lp.y)-0.93));
+      float small = length(max(vec2(min(d.x,d.y),abs(abs(lp.y)-.93))-vec2(.339,.198),vec2(0.)));
       shade += 0.23 * (1.0 - smoothstep(0.135,0.24,radius));
-      shade += 0.46 * (1.0 - smoothstep(0.08,0.29,small));
-      shade += 0.25 * smoothstep(1.57,1.65,abs(lp.y));
+      shade += 0.25 * (1.0 - smoothstep(0.0,0.09,small));
+      shade += mix(.25,.075,landing)*smoothstep(1.57,1.65,abs(lp.y));
       shade = min(0.94,shade);
     }
     c *= 1.0 - shade;
