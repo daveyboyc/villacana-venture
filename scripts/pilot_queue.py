@@ -23,6 +23,7 @@ SCOPE = {
     386: "E1 alberto", 387: "S1 pool-gate", 388: "P2 promenade",
     406: "assembly shadows sound", 408: "W2 pool-gate", 409: "W1 W2 plants",
     402: "joinery", 403: "surfaces paving", 404: "pools",
+    434: "D2P",  # Isolated car park details. Reserve D2 separately before integration.
     410: "mobile", 389: "D2 promenade", 390: "E2 pool-gate",
     391: "S1 S2 D2", 392: "J2 S2 E2", 393: "B3 promenade",
     394: "L3 pools", 395: "M3 pools", 396: "X3 E1 E2 promenade",
