@@ -225,7 +225,19 @@ function pendant(B: Builders, f: Frame, a: number, ceiling: number): void {
   const [x, z] = toWorld(f, a, 0);
   for (const da of [-0.077, 0.077]) for (const c of [-0.077, 0.077])
     fbox(B.ironB, f, a + da - 0.006, a + da + 0.006, c - 0.006, c + 0.006, base, base + 0.245);
-  fbox(B.pane, f, a - 0.074, a + 0.074, -0.074, 0.074, base, base + 0.245);
+  if (f === WALK) {
+    // Four separate upright panes. A transparent lid coplanar with the
+    // turned metal cap exposed its radial triangles at grazing angles.
+    const corners = rectRing(f, a - .074, a + .074, -.074, .074);
+    for (let i = 0; i < corners.length; i++) {
+      const [x0, z0] = corners[i], [x1, z1] = corners[(i + 1) % corners.length];
+      B.pane.quad([x0,base,z0], [x1,base,z1], [x1,base+.244,z1], [x0,base+.244,z0]);
+    }
+    B.ironB.horizontal(rectRing(f, a - .083, a + .083, -.083, .083), base + .244, false);
+    B.ironB.horizontal(rectRing(f, a - .09, a + .09, -.09, .09), base - .012, false);
+  } else {
+    fbox(B.pane, f, a - 0.074, a + 0.074, -0.074, 0.074, base, base + 0.245);
+  }
   fbox(B.ironB, f, a - 0.09, a + 0.09, -0.09, 0.09, base - 0.012, base + 0.01);
   IRON_SMOOTH.push(latheAt([[0,0],[0.134,0],[0.13,0.014],[0.07,0.041],[0.02,0.095],[0.011,0.106],[0.011,0.23],[0.054,0.245],[0.06,0.265]], x, base + 0.245, z));
   IRON_SMOOTH.push(latheAt([[0,0],[0.015,0.012],[0.013,0.032],[0.083,0.06],[0.09,0.068]], x, base - 0.07, z));

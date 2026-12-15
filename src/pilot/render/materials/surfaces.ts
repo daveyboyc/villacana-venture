@@ -361,7 +361,9 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   float theta = atan(centre.y,centre.x + .00001);
   // Each petal lies between arcs from the two adjacent sectors.
   float sector = floor(theta / 1.04719755 + .5) * 1.04719755;
-  float angle = sector + (theta > sector ? 1.04719755 : -1.04719755);
+  // Use the opposite neighbour. Its 60–90 degree separation puts
+  // the second intersection of the arc and radial line inside the rim.
+  float angle = sector + (theta > sector ? -1.04719755 : 1.04719755);
   vec2 arc = centre - .394 * vec2(cos(angle),sin(angle));
   float petal = abs(length(arc)-.394);
   float line = min(abs(radius-.394),radius*.5);
@@ -378,7 +380,7 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   float d = length(uv * vec2(1.88,3.75)) + .3*(seed.y-.5);
   float aa = clamp(g_fw * 1.6 / .019,.09,.92);
   float stone = 1.0 - smoothstep(.95-aa,.95+aa,d);
-  float pale = 1.0-smoothstep(.004,.020 + .25*g_fw,line);
+  float pale = 1.0-smoothstep(.005,.021 + .25*g_fw,line);
   vec3 rock = mix(vec3(.046,.029,.021),vec3(.245,.195,.14),seed.y);
   vec3 cream = vec3(.99,.88,.65);
   rock = mix(rock,cream,pale);
