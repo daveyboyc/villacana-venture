@@ -77,6 +77,7 @@ const views = [
         for (const [row,[id,s,c,yaw,pitch,eye]] of views.entries()) {
           const [x,z] = row < 2 ? w1.point(s,c) : w2.at(s,c);
           player.teleport(x,z,yaw,pitch,world.groundY(x,z)+eye);
+          if (world.sections.update(x,z,true)) pipeline.renderer.shadowMap.needsUpdate = true;
           pipeline.viewEV = 1.15;
           camera.fov = 68;
           camera.updateProjectionMatrix();
