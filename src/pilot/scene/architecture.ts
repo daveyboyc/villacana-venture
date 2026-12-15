@@ -24,6 +24,7 @@ import {
 import type { Mats } from "./materials";
 import { mergeGeoms } from "./foliage";
 import { G } from "../render/globals";
+import { pilotMaterial } from "../render/materials/common";
 
 /** Smooth turned iron parts (lantern caps, finials, chain links) collected while building, merged at the end. */
 let IRON_SMOOTH: THREE.BufferGeometry[] = [];
@@ -220,7 +221,7 @@ function timberBalcony(B: Builders, e: { p: P2; d: P2; n: P2 }, uc: number, y: n
 }
 
 /** Small wrought-iron pendant shared by the two covered passages. */
-function pendant(B: Builders, f: Frame, a: number, ceiling: number): void {
+function pendant(B: Builders, f: Frame, a: number, ceiling: number, panes = B.pane): void {
   const base = ceiling - 0.51;
   const [x, z] = toWorld(f, a, 0);
   for (const da of [-0.077, 0.077]) for (const c of [-0.077, 0.077])
@@ -236,7 +237,7 @@ function pendant(B: Builders, f: Frame, a: number, ceiling: number): void {
     const corners = rectRing(f, a - .074, a + .074, -.074, .074);
     for (let i = 0; i < corners.length; i++) {
       const [x0, z0] = corners[i], [x1, z1] = corners[(i + 1) % corners.length];
-      B.pane.quad([x0,base,z0], [x1,base,z1], [x1,base+.244,z1], [x0,base+.244,z0]);
+      panes.quad([x0,base,z0], [x1,base,z1], [x1,base+.244,z1], [x0,base+.244,z0]);
     }
     B.ironB.horizontal(rectRing(f, a - .083, a + .083, -.083, .083), base + .244, false);
     // IMG_2690: the foot narrows to a turned tip. Close the housing with
@@ -882,6 +883,8 @@ export function buildArchitecture(M: Mats): Architecture {
   // The two paired panels in IMG_2691 sit between separate apartment
   // entrances. IMG_2537 shows the shallow arch and the facing thresholds.
   const knobs: THREE.BufferGeometry[] = [];
+  const grilleRods: THREE.BufferGeometry[] = [];
+  const sill = new MeshBuilder();
   const knob = (a: number, c: number, y: number, r: number) => {
     const [x, z] = toWorld(W, a, c);
     // Stepped escutcheon and a short stem set the ball clear of the stile.
@@ -903,7 +906,7 @@ export function buildArchitecture(M: Mats): Architecture {
       box(B.painted, lo, hi, -BAY_DEPTH - 0.06, 0, -WALK_FLOOR, 2.65);
     }
     // One white edge along the raised terracotta thresholds.
-    box(B.painted, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
+    box(sill, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
     box(B.painted, left - 0.1, right + 0.1, -0.3, 0, height + 0.08, 2.65);
     B.painted.horizontal(rectRing(W, left - 0.1, right + 0.1, side * WALK_HW, side * (WALK_HW + 0.27)), WALK_FLOOR + height + 0.08, false);
     box(B.terra, left - 0.1, right + 0.1, -0.26, -0.025, 0, THRESHOLD);
@@ -945,24 +948,35 @@ export function buildArchitecture(M: Mats): Architecture {
       }
       face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
       for (const off of [-0.11, 0, 0.11]) {
-        face(B.ironG, off - 0.01, off + 0.01, 0.021, 0.047, 1.18, 1.54);
+        // Rounded green bars reflect the opposite wall along their edges.
+        const [vx,vz] = toWorld(W,mid+off,side*(WALK_HW+depth-.034));
+        grilleRods.push(new THREE.CylinderGeometry(.011,.011,.36,10).translate(vx,WALK_FLOOR+y+1.36,vz));
         // Round feet anchor the grille to the door outside the glazing.
         for (const y0 of [1.19,1.53]) {
           const [x,z] = toWorld(W,mid+off,side*(WALK_HW+depth-.023));
           IRON_SMOOTH.push(new THREE.SphereGeometry(.017,10,6).translate(x,WALK_FLOOR+y+y0,z));
         }
-        face(B.ironG, -0.18, 0.18, 0.04, 0.059, 1.35 + off, 1.37 + off);
+        const [hx,hz] = toWorld(W,mid,side*(WALK_HW+depth-.051));
+        const across = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(W.ax,0,W.az));
+        grilleRods.push(new THREE.CylinderGeometry(.01,.01,.36,10)
+          .applyQuaternion(across).translate(hx,WALK_FLOOR+y+1.36+off,hz));
       }
       knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
       // Terracotta landing, tiled surround and coir inset (IMG_2523).
-      box(B.painted, mid - 0.37, mid + 0.37, -0.82, -0.14, y, y + 0.004);
-      for (let k = 0; k < 9; k++) {
-        const u = mid - 0.32 + 0.08 * k;
-        box(B.ceramic, u - 0.026, u + 0.026, -0.207, -0.155, y + 0.004, y + 0.006);
-      }
-      for (const sign of [-1, 1]) for (let k = 0; k < 7; k++) {
-        const u = mid + sign * 0.327, d = -0.28 - k * 0.08;
-        box(B.ceramic, u - 0.026, u + 0.026, d, d + 0.05, y + 0.004, y + 0.006);
+      // In IMG_2537 the opposite rug sits on clay, with a narrow fired
+      // edge. Keep the blue floral border on the near (south) landing.
+      if (side > 0 && mid === bays[1]) {
+        box(B.terra,mid-.307,mid+.307,-.82,-.203,y,y+.004);
+      } else {
+        box(B.painted, mid - 0.37, mid + 0.37, -0.82, -0.14, y, y + 0.004);
+        for (let k = 0; k < 9; k++) {
+          const u = mid - 0.32 + 0.08 * k;
+          box(B.ceramic, u - 0.026, u + 0.026, -0.207, -0.155, y + 0.004, y + 0.006);
+        }
+        for (const sign of [-1, 1]) for (let k = 0; k < 7; k++) {
+          const u = mid + sign * 0.327, d = -0.28 - k * 0.08;
+          box(B.ceramic, u - 0.026, u + 0.026, d, d + 0.05, y + 0.004, y + 0.006);
+        }
       }
       box(B.coir, mid - 0.29, mid + 0.29, -0.81, -0.22, y + 0.004, y + 0.019);
       box(B.painted, lo, lo + 0.022, -0.46, -0.38, 1.16, 1.25);
@@ -1028,6 +1042,10 @@ export function buildArchitecture(M: Mats): Architecture {
       box(B.painted,5.604,5.876,.004,.014,y,y+.019);
     }
   }
+  const grilles = new THREE.Mesh(mergeGeoms(grilleRods),M.ironGreen);
+  grilles.name = "elena-door-grilles";
+  grilles.castShadow = grilles.receiveShadow = true;
+  group.add(grilles);
   const hardware = new THREE.Mesh(mergeGeoms(knobs), M.brass);
   hardware.name = "elena-brass-knobs";
   group.add(hardware);
@@ -1037,7 +1055,8 @@ export function buildArchitecture(M: Mats): Architecture {
   const h = walkway.hatch;
   fbox(B.painted, W, h.along - h.width / 2, h.along + h.width / 2, WALK_HW - 0.025, WALK_HW, h.up - h.height / 2, h.up + h.height / 2);
   // IMG_2519, 2520 and 2690 show one pendant beside the pebble mat.
-  pendant(B, W, walkway.lantern.along, WALK_CEIL);
+  const hallPanes = new MeshBuilder();
+  pendant(B, W, walkway.lantern.along, WALK_CEIL, hallPanes);
   const [lampX,lampZ] = toWorld(W,walkway.lantern.along,0);
   const globe = new THREE.Mesh(latheAt([[0,0],[.018,.006],[.03,.021],[.031,.038],[.016,.067],[.014,.082]],
     lampX,WALK_CEIL-.386,lampZ,16),M.ceramicWhite);
@@ -1407,6 +1426,49 @@ export function buildArchitecture(M: Mats): Architecture {
     m.name = name;
     group.add(m);
   };
+  // IMG_2537: worn whitewash immediately below the clay edge. Rubbing
+  // exposes a few patches of the mortar under the most visited doorway.
+  add(sill, pilotMaterial({
+    key: "elena-sill",
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  vec2 axis = uCoverA[0].zw;
+  vec2 p = wp.xz-uCoverA[0].xy;
+  float wear = vnoise(wp*88.)*.23 + fbm3(wp*vec3(15.,36.,15.));
+  float bay = 1.-smoothstep(.12,.49,abs(dot(p,axis)-.255));
+  float north = step(0.,dot(p,vec2(-axis.y,axis.x)));
+  float chips = smoothstep(.75,.81,wear)*(.1+.9*north*bay);
+  s.albedo = mix(vec3(.94,.92,.88)*(.93+.12*wear),vec3(.38,.28,.21),chips);
+  s.rough = .76;
+  s.height = wear*.001-chips*.002;
+  return s;
+}`
+  }),true,"elena-whitewash");
+
+  // A single unlit glass cage. The two mouths of the passage reflect
+  // from the glass as the viewer turns, with a narrow glint along the seal.
+  add(hallPanes,pilotMaterial({
+    key: "elena-pendant-glass", transparent:true, physical:true,
+    params:{transparent:true,depthWrite:false,side:THREE.DoubleSide},
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  vec3 eye = normalize(cameraPosition-wp);
+  float grazing = pow(1.-min(1.,abs(dot(wn,eye))),3.);
+  vec3 ray = reflect(-eye,wn);
+  float portal = smoothstep(.60,.98,abs(dot(ray.xz,uCoverA[0].zw)));
+  vec2 rim = min(uv,vec2(.148,.244)-uv);
+  float seal = 1.-smoothstep(.003,.012,min(rim.x,rim.y));
+  float dust = fbm3(wp*37.);
+  s.albedo = mix(vec3(.42,.48,.5),vec3(.9,.94,.98),.6*portal+.4*seal);
+  s.alpha = .20+.28*grazing+.12*dust+.19*portal+.16*seal;
+  s.rough = .10+.12*dust;
+  s.clear = .83;
+  s.ccRough = .09;
+  return s;
+}`
+  }),false,"elena-pendant-glass");
   add(evaWalls, lime(), true, "eva-whitewash");
   add(B.stucco, M.stucco, true, "stucco");
   add(B.painted, M.painted, true, "painted");
