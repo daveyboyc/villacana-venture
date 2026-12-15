@@ -281,7 +281,7 @@ vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze)
       vec3 pattern = mix(vec3(1.,.94,.75),vec3(.018,.047,.235),ink);
       col = mix(vec3(.64,.62,.56),pattern,resolved(.044));
     } else {
-      col = mix(vec3(.35,.091,.032),vec3(.55,.178,.062),seed);
+      col = mix(vec3(.34,.097,.043),vec3(.51,.166,.077),seed);
       col *= .78 + .44 * wear + .16 * grain;
       col = mix(col,vec3(.63,.37,.17),lip * (.09 + .18 * wear));
     }
@@ -289,6 +289,13 @@ vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze)
   h = (smoothstep(0.0,0.005,joint) * 0.0014 + wear * 0.00065) * resolved(0.014);
   rough = mix(0.19 + 0.14 * wear + 0.05 * seed,0.86,grout);
   glaze = (1.0 - grout) * (0.42 + 0.32 * wear);
+  if (hall) {
+    // The clay is polished unevenly. Keep the grout dry and leave
+    // subtle changes in the reflected arch across each tile joint.
+    float polish = smoothstep(.16,.84,.65 * wear + .35 * seed);
+    glaze *= mix(.67,1.22,polish) * smoothstep(.0005,.005,joint);
+    rough *= mix(1.13,.84,polish * (1.0-grout));
+  }
   return mix(col, hall ? vec3(.64,.54,.39) : vec3(0.38,0.31,0.24), grout * resolved(0.018));
 }
 vec3 octagonDot(vec2 p, out float rough, out float h, out float glaze){
@@ -340,21 +347,27 @@ vec2 uMatHalf = vec2(1.0);
 // IMG_2520: packed dark ovals in warm lime, with lighter rows outlining
 // the flower and mitred border. Stone sizes and petal arcs are estimates.
 vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
-  vec2 q = m / .019;
+  // Stagger the stone centres off the tile axes. A small warp in
+  // stone space breaks up long rows without distorting the six arcs.
+  const float pitch = .017;
+  const mat2 turn = mat2(.96,.28,-.28,.96);
+  vec2 q = turn * m / pitch;
+  q += .39 * sin(q.yx * .67 + q * .18);
   vec2 cell = floor(q);
   vec2 id = cell;
   vec2 delta = vec2(0.);
   float nearest = 4.;
   for (int y=-1; y<=1; ++y) for (int x=-1; x<=1; ++x) {
     vec2 candidate = cell + vec2(float(x),float(y));
-    vec2 d = q - candidate - .25 - .5 * hash22(candidate);
+    vec2 d = q - candidate - .15 - .7 * hash22(candidate);
     float d2 = dot(d,d);
     if (d2 < nearest) { nearest = d2; id = candidate; delta = d; }
   }
   // Keep the larger motif visible even when the individual stones
   // fall below a pixel along the receding floor.
   float detail = 1.0 - smoothstep(.009,.036,g_fw);
-  vec2 centre = m - .019 * delta * detail;
+  delta = delta * turn;
+  vec2 centre = m - pitch * delta * detail;
   vec2 margin = halfSize - abs(centre);
   float radius = length(centre);
   // Fold the rose into six sectors and follow the nearest circular arc.
@@ -377,17 +390,21 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   vec2 axis = normalize(tangent + vec2(.00001));
   axis = normalize(axis + vec2(-axis.y,axis.x)*(seed.x-.5)*.95);
   vec2 uv = vec2(dot(delta,axis),dot(delta,vec2(-axis.y,axis.x)));
-  float d = length(uv * vec2(1.88,3.75)) + .3*(seed.y-.5);
-  float aa = clamp(g_fw * 1.6 / .019,.09,.92);
+  float d = length(uv * mix(vec2(1.82,4.45),vec2(2.47,3.06),seed.x)) + .27*(seed.y-.5);
+  float aa = clamp(g_fw * 1.35 / pitch,.09,.92);
   float stone = 1.0 - smoothstep(.95-aa,.95+aa,d);
-  float pale = 1.0-smoothstep(.005,.021 + .25*g_fw,line);
-  vec3 rock = mix(vec3(.046,.029,.021),vec3(.245,.195,.14),seed.y);
+  float pale = 1.0-smoothstep(.003,.017 + .25*g_fw,line);
+  vec3 rock = mix(vec3(.021,.018,.016),vec3(.22,.185,.155),seed.y);
   vec3 cream = vec3(.99,.88,.65);
   rock = mix(rock,cream,pale);
-  rough = .88;
-  h = .002 * max(1.-d*d,0.) * detail;
-  vec3 mortar = vec3(.83,.73,.53) * (.88+.24*seed.x);
-  // Filter the petal arcs separately from the 19 mm individual stones.
+  // Rounded dark river stones pick up the bright portal on their
+  // polished tops. Keep those glints off the sand-coloured mortar.
+  float crown = max(1.-d*d,0.);
+  rock += vec3(.41,.43,.45) * pow(crown,7.) * (.3+.7*seed.x);
+  rough = mix(.87,.44,stone * crown * detail);
+  h = .002 * crown * detail;
+  vec3 mortar = vec3(.71,.63,.47) * (.88+.24*seed.x);
+  // Filter the petal arcs separately from the 17 mm stone spacing.
   // From the west return the whole mat is only about 20 pixels deep.
   float band = min(line,abs(min(margin.x,margin.y)-.033));
   float blur = clamp(g_fw*.45,.006,.047);
