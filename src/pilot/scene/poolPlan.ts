@@ -51,7 +51,8 @@ export function poolPlan(spec: Basin) {
 }
 export type PoolPlan = ReturnType<typeof poolPlan>;
 
-// IMG_2204 and IMG_2195. Ladder feet and submerged centres from o2, o3, o28.
+// IMG_2204 and IMG_2195. Ladder anchors from o2, o3, o28.
+// Submerged midpoints retain the pilot estimates.
 // Individually mounted life rings o5, o6, np-life-ring-west, o29 and o30.
 export const north = poolPlan({
   id: "north", centre: [-176.66,20.09], water: northWater, deck: northDeck, depths: [1.78,0.90],
@@ -99,7 +100,7 @@ export function paintPool(ctx: CanvasRenderingContext2D, { deck, water }: PoolPl
   ctx.save();
   const { draw, edge } = brushes(ctx);
   draw(deck,"#00ff00");
-  edge(0.1,"rgba(0,255,115,0.42)");
+  edge(0.08,"rgba(0,255,115,0.29)");
   draw(water,"#ffff00");
   // Leave a narrow margin under the bullnose to hide mask filtering.
   edge(0.055,"#00ff00");

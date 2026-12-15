@@ -722,6 +722,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       c = mix(c, lcol, leafm); rough = mix(rough, 0.85, leafm); glaze *= 1.0 - leafm; h += leafm * 0.0008;
     }
   }
+  // IMG_2713: the pale edge meets broken stone and grass on a curve.
+  // Fade across filtered atlas texels instead of thresholding two bump maps.
+  float seam = smoothstep(0.26,0.5,plan.g) * (1.0-smoothstep(0.5,0.94,plan.g));
+  c = mix(c,vec3(0.72,0.635,0.51),seam);
+  h *= 1.0-seam;
   // The continuous pale apron follows the traced waterline, including
   // the concave corners at the ladder pockets.
   float rim = smoothstep(0.33,0.42,plan.b);
