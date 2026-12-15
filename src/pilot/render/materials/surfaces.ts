@@ -269,8 +269,8 @@ vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze)
       float design = seed < 0.45 ? ring : (seed < 0.76 ? diamond : abs(border-0.37));
       float band = min(design, max(stripe,u.y-0.18));
       float ink = 1.0-smoothstep(0.015,0.06,band);
-      vec3 pattern = mix(vec3(.96,.85,.61),vec3(.025,.04,.12),ink);
-      col = mix(vec3(.49,.44,.34),pattern,resolved(.031));
+      vec3 pattern = mix(vec3(1.,.94,.75),vec3(.018,.047,.235),ink);
+      col = mix(vec3(.64,.62,.56),pattern,resolved(.044));
     } else {
       col = mix(vec3(.35,.091,.032),vec3(.55,.178,.062),seed);
       col *= .78 + .44 * wear + .16 * grain;
@@ -342,12 +342,17 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
     float d2 = dot(d,d);
     if (d2 < nearest) { nearest = d2; id = candidate; delta = d; }
   }
-  vec2 centre = m - .019 * delta;
+  // Keep the larger motif visible even when the individual stones
+  // fall below a pixel along the receding floor.
+  float detail = 1.0 - smoothstep(.009,.036,g_fw);
+  vec2 centre = m - .019 * delta * detail;
   vec2 margin = halfSize - abs(centre);
   float radius = length(centre);
   // Fold the rose into six sectors and follow the nearest circular arc.
   float theta = atan(centre.y,centre.x + .00001);
-  float angle = floor(theta / 1.04719755) * 1.04719755 + .52359878;
+  // Each petal lies between arcs from the two adjacent sectors.
+  float sector = floor(theta / 1.04719755 + .5) * 1.04719755;
+  float angle = sector + (theta > sector ? 1.04719755 : -1.04719755);
   vec2 arc = centre - .394 * vec2(cos(angle),sin(angle));
   float petal = abs(length(arc)-.394);
   float line = min(abs(radius-.394),radius*.5);
@@ -364,14 +369,15 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   float d = length(uv * vec2(1.88,3.75)) + .3*(seed.y-.5);
   float aa = clamp(g_fw * 1.6 / .019,.09,.92);
   float stone = 1.0 - smoothstep(.95-aa,.95+aa,d);
-  float pale = 1.0-smoothstep(.006,.018,line);
+  float pale = 1.0-smoothstep(.004,.020 + .25*g_fw,line);
   vec3 rock = mix(vec3(.046,.029,.021),vec3(.245,.195,.14),seed.y);
-  rock = mix(rock,vec3(.82,.67,.43),pale);
-  float detail = resolved(.027);
+  vec3 cream = vec3(.99,.88,.65);
+  rock = mix(rock,cream,pale);
   rough = .88;
   h = .002 * max(1.-d*d,0.) * detail;
-  vec3 mortar = vec3(.63,.51,.34) * (.88+.24*seed.x);
-  return mix(vec3(.41,.33,.23),mix(mortar,rock,stone),detail);
+  vec3 mortar = vec3(.83,.73,.53) * (.88+.24*seed.x);
+  vec3 filtered = mix(vec3(.55,.47,.35),cream,.66*pale*resolved(.105));
+  return mix(filtered,mix(mortar,rock,stone),detail);
 }
 vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
   vec2 q = p / 0.028;
