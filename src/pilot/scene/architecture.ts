@@ -1220,7 +1220,7 @@ export function buildArchitecture(M: Mats): Architecture {
     B.terra.horizontal(rectRing(W, win - 0.46, win + 0.46, side * WALK_HW, side * (WALK_HW - 0.065)), WALK_FLOOR + 0.96, false);
     box(B.timberDark, win - 0.44, win + 0.44, -0.25, -0.17, 1, 2.08);
     shutter(B, box, win - 0.44, win, 1, 2.08, -0.16, B.timberDark);
-    shutter(B, box, win, win + 0.44, 1, 2.08, -0.16);
+    shutter(B, box, win, win + 0.44, 1, 2.08, -0.16, B.timberDark);
     // IMG_2537 and 2691: a low, nearly square grille near the shutter.
     // Keep the white cover shallow, with dark slots behind the louvres.
     box(B.ironB,5.60,5.88,.001,.004,.196,.426);

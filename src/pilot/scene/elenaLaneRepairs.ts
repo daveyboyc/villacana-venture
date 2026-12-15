@@ -187,12 +187,22 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
       rot.multiply(new THREE.Quaternion().setFromAxisAngle(up,random()*Math.PI));
       const size=.061+.047*random();
       leaves.push(new THREE.Matrix4().compose(p,rot,new THREE.Vector3(size,size,size)));
-      colours.push(new THREE.Color(.032,.078,.019).multiplyScalar(.58+random()*.83));
+      colours.push(new THREE.Color(.066,.147,.031).multiplyScalar(.58+random()*.83));
     }
   };
   const cane = [pos(28.28,1.83,0),pos(28.29,1.89,.6),pos(28.36,1.90,1.03),
     pos(28.24,1.88,1.30),pos(28.32,1.89,1.61),pos(28.15,1.88,1.91),pos(28.08,1.9,2.24)];
-  for (let i=1;i<cane.length;i++) stem(cane[i-1],cane[i],.047-.005*i,.042-.005*i);
+  // IMG_2461. Retain each branch junction while rounding the old fork.
+  const trunk = new THREE.CatmullRomCurve3(cane);
+  const knots = trunk.getPoints(6*(cane.length-1));
+  const girth = (i: number) => (.042-.005*i/6)*(1+.075*Math.sin(i*1.7));
+  for (let i=1;i<knots.length;i++) {
+    stem(knots[i-1],knots[i],girth(i-1),girth(i));
+    if (i%6 === 0 && i<knots.length-1) {
+      const knot = knots[i].clone().addScaledVector(new THREE.Vector3(f.cx,-.55,f.cz),-1.4*girth(i));
+      stem(knots[i],knot,girth(i)*.55,girth(i)*.33);
+    }
+  }
   for (const [k,s,h] of [[2,27.95,1.15],[3,28.50,1.55],[4,27.88,1.76],[5,28.43,2.22],[6,27.73,2.46]]) {
     const end = pos(s,1.81,h);
     stem(cane[k],end,.021,.008);

@@ -705,7 +705,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     // IMG_2974, looking north from H6. Retain three full 420 mm courses
     // across the existing grid. The irregular pale joints and staining
     // are provisional, with a worn band along the middle and east rows.
-    float laneFinish=(1.-smoothstep(.76,1.04,abs(northGrid.y)))
+    float laneFinish=(1.-smoothstep(.78,1.6,abs(northGrid.y)))
         *smoothstep(9.5,10.6,northGrid.x)*(1.-smoothstep(25.2,27.1,northGrid.x));
     if (!west && !upperEva && !branch && laneFinish>0. && wp.y<.05) {
       Tile slab=tileLattice(tileP,vec2(pitch),0.);
