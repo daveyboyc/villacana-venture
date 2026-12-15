@@ -1439,9 +1439,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float comb = max(min(abs(mark.x+.036),min(a.y,abs(a.y-.048))),max(a.x-.038,a.y-.05));
       float indexMark = mod(floor(diagonal.x/.128+.5+.4375*row)+row,3.);
       float stroke = indexMark<1. ? roundMark : (indexMark<2. ? angular : comb);
-      float ink = 1.-smoothstep(.010-aa,.017+aa,stroke);
-      float worn = clamp(.21+.44*fray+.49*trod-.36*f,.02,.82);
-      vec3 weave = mix(vec3(.63,.342,.142),vec3(.027,.015,.012),ink*(1.-worn));
+      // aa is the full longest pixel footprint. The half-width
+      // keeps a dark printed core at the shallow angle across the hall.
+      float ink = 1.-smoothstep(.014-.5*aa,.020+.5*aa,stroke);
+      float worn = clamp(.054+.37*fray+.23*trod-.16*f,.005,.58);
+      vec3 weave = mix(vec3(.63,.342,.142),vec3(.009,.006,.005),ink*(1.-worn));
       c = weave * (.64 + .74*f + .36*n);
     } else {
       float seal = length(matP + vec2(0.,.13))-.063;
