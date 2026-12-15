@@ -13,7 +13,7 @@ import type { Builders } from "./architecture";
  * is closed. Refit these positions if the traced garden wall replaces the
  * current lane generator (its east face is about 1.35 m nearer the path).
  */
-export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberDark"|"ironG"|"terra">): void {
+export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberDark"|"ironG"|"terra"|"ironB"|"ceramic"|"coir">): void {
   const { from, to } = north.lane;
   const f = frameFrom(from as P2, [to[0] - from[0], to[1] - from[1]]);
   const box = (m: MeshBuilder, a: number, b: number, c: number, d: number, low: number, high: number) => {
@@ -55,6 +55,43 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   const span = Math.hypot(run,rise);
   B.painted.obox((start[0]+end[0])/2,(start[1]+end[1])/2,run/span,rise/span,span,.119,0,.202);
   box(B.painted,19.985,20.099,.826,1.11,0,.201);
+
+  // IMG_2974. Turn the impost moulding around the pier and mount
+  // a tapered black carriage lamp over the bed. Size, attachment and
+  // frosted daylight finish are provisional. No additional light source.
+  box(B.painted,19.95,20.431,1.043,1.43,1.679,1.741);
+  box(B.ironB,19.73,19.83,1.36,1.406,2.12,2.435);
+  box(B.ironB,19.76,19.8,.947,1.377,2.364,2.395);
+  const lamp = (m: MeshBuilder, half: number, y: number, rim: number, top: number) =>
+    box(m,19.78-half,19.78+half,.954-rim,.954+rim,y,top);
+  lamp(B.ironB,.081,2.04,.081,2.066);
+  lamp(B.ironB,.129,2.292,.129,2.316);
+  lamp(B.ironB,.032,2.36,.032,2.431);
+  const shade = (m: MeshBuilder, y: number, r: number, h: number, R: number, trim: number) => {
+    const corner = (i: number, radius: number, height: number, inset=0): V3 => {
+      const u = i%4 < 2 ? 1 : -1, v = (i+1)%4 < 2 ? 1 : -1;
+      const [x,z] = toWorld(f,19.78+u*radius-v*inset,.954+v*radius+u*inset);
+      return [x,height,z];
+    };
+    for (let j=0;j<4;j++) {
+      m.quad(corner(j,r,y),corner(j+1,r,y),corner(j+1,R,h),corner(j,R,h));
+      if (trim) {
+        for (const k of [j,j+1]) {
+          const inset = k === j ? trim : -trim;
+          const a=corner(k,r+.002,y), b=corner(k,r+.002,y,inset);
+          const c=corner(k,R+.002,h,inset), d=corner(k,R+.002,h);
+          if (inset>0) B.ironB.quad(a,b,c,d);
+          else B.ironB.quad(b,a,d,c);
+        }
+      }
+    }
+  };
+  shade(B.ceramic,2.065,.072,2.294,.112,.012);
+  shade(B.ironB,2.315,.121,2.369,.03,0);
+  // Soil behind the new kerb follows the same taper as the planting.
+  B.coir.obox((start[0]+end[0])/2+.15*f.cx,(start[1]+end[1])/2+.15*f.cz,
+    run/span,rise/span,span,.18,0,.174);
+  box(B.coir,19.51,19.994,.864,1.34,0,.175);
 
   // IMG_2363. Stitch the 0.10 m sliver at the west gateway jamb into
   // the house. Stay on the private side of the existing wing.
@@ -210,6 +247,18 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
       const p = cane[k].clone().lerp(end,.13+.14*i);
       const offset = new THREE.Vector3((random()-.5)*.32,random()*.26-.07,(random()-.5)*.32);
       spray(p,p.clone().add(offset).addScaledVector(new THREE.Vector3(f.cx,0,f.cz),-.10));
+    }
+  }
+  // IMG_2974. A low hedge fills the tapered bed between the last
+  // planter and the portal. Density and clipped profile provisional.
+  for (let i=0;i<13;i++) {
+    const s=18.65+.10*i, c=Math.max(1.04,1.32-.341*(s-18.55));
+    const root=pos(s,c,.15), fork=pos(s,c,.35+random()*.09);
+    stem(root,fork,.016,.011);
+    for (let j=0;j<11;j++) {
+      const angle=j*2.4+random()*.3;
+      const end=pos(s+.105*Math.cos(angle),c+.15*Math.sin(angle),.43+random()*.21);
+      spray(root.clone().lerp(fork,.35+.065*j),end);
     }
   }
   const blade = new THREE.BufferGeometry();
