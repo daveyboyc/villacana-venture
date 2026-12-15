@@ -220,7 +220,7 @@ const INDIRECT = /* glsl */ `
   float sill = smoothstep(1.45,1.64,across)*(1.-smoothstep(.47,.58,vPWorld.y));
   float fill = 1.0 - 0.7*smoothstep(1.64,2.4,across);
   iblIrradiance += plaster * (10.0*opening + 4.8*inside*occ*fill) * (1.-.8*sill);
-  iblIrradiance *= 1.-.42*sill*inside;
+  iblIrradiance *= 1.-.26*sill*inside;
   pSkyVis = mix( 1.0 - 0.8 * pCov, pSkyVis, pInside );
 
   // IMG_2520 and 2203. Sky returned by the court walls is much brighter
@@ -319,7 +319,7 @@ const INDIRECT = /* glsl */ `
       *smoothstep(.39,.423,vPWorld.y)*(1.-smoothstep(.487,.51,vPWorld.y))
       *smoothstep(1.48,1.72,east)*(1.-smoothstep(5.21,5.5,east));
     iblIrradiance += returnLight*(recess*(5.+7.*wallFacing)*(1.-.55*foot)
-      +tileReturn*(9.-6.*jamb)+lip*13.);
+      +tileReturn*(13.-7.*jamb)+lip*17.);
     // The deeply shaded side reveals frame bright jambs in IMG_2520.
     // Attenuate reflected light as less of the two portals is visible.
     float reveal = smoothstep(1.64,1.88,across)*(1.-smoothstep(2.16,2.58,across));
