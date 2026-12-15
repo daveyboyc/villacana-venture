@@ -385,7 +385,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const courtRng = mulberry32(2202);
   const [yuccaX, yuccaZ] = toWorld(WALK, 9.66, -0.94);
   const crown = WALK_FLOOR + 1.99;
-  trunk(yuccaX, WALK_FLOOR, yuccaZ, yuccaX, crown, yuccaZ, 0.055, 0.034);
+  const [rootX, rootZ] = toWorld(WALK, 9.636, -0.93);
+  trunk(rootX, WALK_FLOOR + 0.28, rootZ, yuccaX, crown, yuccaZ, 0.055, 0.034);
   const strap = new THREE.PlaneGeometry(1, 1, 1, 9);
   const strip = strap.getAttribute("position");
   for (let j = 0; j < strip.count; j++) {
@@ -415,6 +416,29 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       trunk(x, fork, z, tx, ty, tz, 0.021, 0.006);
       leafBall(tx, ty, tz, range(courtRng, 0.24, 0.43), 240, 2, leafS, 0.12,
         { col: () => magenta(courtRng), frac: 0.027, sc: bractS, size: 0.054 }, courtRng);
+    }
+  }
+
+  // IMG_2521, 2202: broken sprays trail from the overhead supports.
+  // No solid canopy across the opening. Keep the clear centreline.
+  const tracery = mulberry32(2521);
+  for (const side of [-1, 1]) {
+    const [x,z] = toWorld(WALK, side < 0 ? 11.15 : 11.55, side * .94);
+    const [ex,ez] = toWorld(WALK, 10.28, side * .51);
+    const ey = WALK_FLOOR + 2.75;
+    trunk(x, WALK_FLOOR + 2.44, z, ex, ey, ez, .018, .009);
+    for (let j = 0; j < 7; j++) {
+      const t = .22 + .13 * j;
+      const base = [x + (ex-x)*t, ey - .31*(1-t), z + (ez-z)*t] as const;
+      const [tx,tz] = toWorld(WALK, range(tracery,9.66,10.6), side * range(tracery,.12,.74));
+      const ty = range(tracery,2.77,3.17);
+      trunk(...base, tx, ty, tz, .008, .002);
+      for (let k = 0; k < 56 * D; k++) {
+        const u = range(tracery,.18,1);
+        place(leafS, base[0]+u*(tx-base[0]), base[1]+u*(ty-base[1]), base[2]+u*(tz-base[2]),
+          range(tracery,.3,2.95), k*2.4, tracery()*6.28, range(tracery,.068,.145),
+          green(tracery,2).multiplyScalar(range(tracery,.7,1.65)));
+      }
     }
   }
 
@@ -457,10 +481,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // 1. Beds: clipped hedges, flowering shrubs, monstera / clivia clumps, fan palms (IMG_2686, 2540, 2973, 2967).
   // The legacy generator shares one random stream across all areas.
   // Consume replaced candidates so W1 cannot reshuffle B0's gardens.
-  const discardPlant = () => checkpoint([
+  const discardPlant = (visualOnly = false) => checkpoint([
     ...[leafS,hedgeS,bigLeafS,bractS,flowerS,fanS,featherS,bladeS,tuftS,petalS,dryS,herbS]
       .flatMap(sc=>[sc.mats,sc.cols]),
-    obstacles,emitters,cores,mounds,trunks,palmTrunks,hedgeCores,wires.idx
+    ...(visualOnly ? [] : [obstacles,emitters]),cores,mounds,trunks,palmTrunks,hedgeCores,wires.idx
   ]);
   const beds = archi.beds;
   let run = 0;
@@ -471,7 +495,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // mound here crosses its rim. Keep consuming the same random sequence.
     const [along,across] = toLocal(SOUTH,b.x,b.z);
     const mouth = along>.7 && along<2.2 && across<0 && across> -1.55;
-    const undo=b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
+    const [station, lateral] = toLocal(WALK, b.x, b.z);
+    const portalBed = b.lane === "elena-north" && Math.abs(station + 2.86) < .12 && Math.abs(lateral) < 2.42;
+    const undo=portalBed ? discardPlant(true) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
     const prev = beds[i - 1];
     const contiguous = prev && prev.lane === b.lane && Math.hypot(prev.x - b.x, prev.z - b.z) < 0.9;
     run = contiguous ? run + 1 : 0;
@@ -586,6 +612,27 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       leafBall(b.x, 0.18, b.z, 0.3, 90, 0, leafS, 0.07);
     }
     undo?.();
+  }
+
+  // IMG_2203 and 2538: the toe is clipped low, exposing the soil
+  // and the slim shrub beside the tree. Stay behind the existing rim.
+  const toe = mulberry32(2538);
+  for (let i = 0; i < 22; i++) {
+    const c = 2.45 - i * .228;
+    const [x,z] = toWorld(WALK, -2.49 + .01*c, c);
+    const h = range(toe,.275,.33);
+    trunk(x,0,z,x,h,z,.022,.012,eastWood);
+    leafBall(x,h,z,.166,91,1,hedgeS,.061,undefined,toe);
+    const [bx,bz] = toWorld(WALK,-3.18 + .01*c,c);
+    trunk(bx,0,bz,bx,.145,bz,.014,.007,eastWood);
+    leafBall(bx,range(toe,.135,.235),bz,.17,48,1,leafS,.081,undefined,toe);
+  }
+  const [sx,sz] = toWorld(WALK,-2.96,.36);
+  for (let j=0; j<5; j++) {
+    const [tx,tz] = toWorld(WALK,range(toe,-3.09,-2.82),.12+j*.114);
+    const y = range(toe,.62,.87);
+    trunk(sx,0,sz,tx,y,tz,.017,.006,eastWood);
+    leafBall(tx,y,tz,range(toe,.139,.21),91,2,leafS,.079,undefined,toe);
   }
 
   // 1b. Blown petals and dry leaves tucked into the wall-floor corners of the walkway and Calle Miguel
@@ -707,17 +754,18 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const shoots = mulberry32(2203);
       const point = (t: number, h: number): [number, number, number] =>
         [c.p[0] + ux * t + c.n[0] * 0.084, h, c.p[1] + uz * t + c.n[1] * 0.084];
-      const cane = (path: P2[], radius: number) => {
+      const cane = (path: P2[], radius: number, pink = false) => {
         for (let i = 1; i < path.length; i++) {
           const from = point(...path[i - 1]), to = point(...path[i]);
           const tip = radius * 0.79;
           trunk(...from, ...to, radius, tip, eastWood);
           radius = tip;
           if (to[1] < 0.9) continue;
-          const leaves = Math.round(39 * D);
+          const leaves = Math.round(59 * D);
           for (let j = 0; j < leaves; j++) {
             const u = range(shoots, 0.25, 1);
             const [x, y, z] = from.map((v, axis) => v + u * (to[axis] - v));
+            if (pink && j % 5 === 0) place(bractS, x, y, z, shoots()*6, shoots()*6, shoots()*6, .062, magenta(shoots));
             place(leafS, x, y, z, range(shoots, 0.2, 2.9), shoots() * 6.28,
               shoots() * 6.28, range(shoots, 0.07, 0.155), green(shoots, 1));
           }
@@ -726,6 +774,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       cane([[1.33,0],[1.26,0.54],[1.46,0.96],[1.23,1.25],[1.05,1.73],[0.65,1.91]], 0.047);
       cane([[1.46,0.96],[1.79,1.05],[2.02,1.52],[1.91,1.88]], 0.024);
       cane([[1.26,0.54],[0.93,0.85],[0.89,1.31],[0.52,1.64]], 0.022);
+      cane([[.65,1.91],[.41,1.88],[.18,1.75],[.16,1.46]], .014, true);
+      cane([[1.05,1.73],[.98,1.87],[1.28,1.92],[1.43,1.72]], .014);
+      cane([[2.02,1.52],[2.24,1.56],[2.42,1.86]], .012);
       cane([[3.32,0],[3.23,0.57],[3.59,0.81],[3.23,1.21],[3.29,1.79]], 0.036);
       cane([[3.23,1.21],[2.97,1.15],[2.79,1.63],[2.48,1.87]], 0.019);
     }
