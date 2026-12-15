@@ -863,10 +863,13 @@ export function buildArchitecture(M: Mats): Architecture {
   const gd = WALK_GARDEN;
   const gwH = WALK_FLOOR + 2.25;
   for (const s of [-1, 1]) {
-    fbox(B.stucco, W, gd.a0, gd.a1 + 0.3, s * gd.hw, s * (gd.hw + 0.3), 0, gwH);
-    fbox(B.painted, W, gd.a0, gd.a1 + 0.3, s * (gd.hw - 0.04), s * (gd.hw + 0.34), gwH, gwH + 0.07);
-    // bed kerbs
-    fbox(B.painted, W, gd.a0 + 0.3, gd.a1 - 0.3, s * gd.path, s * (gd.path + 0.1), WALK_FLOOR, WALK_FLOOR + 0.16);
+    // Keep both box widths positive. Reversing the south wall corners
+    // flips its normals and makes the inside face disappear.
+    const bank = (m: MeshBuilder, a: number, b: number, u: number, v: number, y: number, h: number) =>
+      fbox(m, W, a, b, s > 0 ? u : -v, s > 0 ? v : -u, y, h);
+    bank(B.stucco, gd.a0, gd.a1 + .30, gd.hw, gd.hw + .30, 0, gwH);
+    bank(B.painted, gd.a0, gd.a1 + .30, gd.hw - .04, gd.hw + .34, gwH, gwH + .07);
+    bank(B.painted, gd.a0 + .30, gd.a1 - .30, gd.path, gd.path + .10, WALK_FLOOR, WALK_FLOOR + .16);
     const p = toWorld(W, s > 0 ? gd.a0 + 0.4 : gd.a1 - 0.4, s * gd.hw);
     const q = toWorld(W, s > 0 ? gd.a1 - 0.4 : gd.a0 + 0.4, s * gd.hw);
     climbers.push({ p, q, n: [-W.cx * s, -W.cz * s], top: gwH + 0.05 });
@@ -874,6 +877,78 @@ export function buildArchitecture(M: Mats): Architecture {
       const [bx, bz] = toWorld(W, a, s * (gd.path + gd.hw) / 2 + s * 0.05);
       beds.push({ x: bx, z: bz, nx: W.cx * s, nz: W.cz * s, width: gd.hw - gd.path - 0.12, lane: "garden", s: a });
     }
+  }
+  // IMG_2361 looks down on two-storey party walls flanking the court.
+  // Close the steps between the narrow arch and the wider garden behind
+  // the private gates. Widths use the existing cutouts. Heights, window
+  // stations and parapet thicknesses are provisional.
+  for (const side of [-1, 1]) {
+    const wall = (m: MeshBuilder, a: number, b: number, u: number, v: number, y: number, h: number) =>
+      fbox(m, W, a, b, side > 0 ? u : -v, side > 0 ? v : -u, y, h);
+    wall(B.stucco, ct.a0, ct.a1 + .30, ct.hw, ct.hw + .30, 3.4, 6.14);
+    wall(B.painted, ct.a0, ct.a1 + .32, ct.hw - .025, ct.hw + .32, 6.14, 6.22);
+    wall(B.stucco, ct.a1 + .10, ct.a1 + .30, ct.hw + .30, gd.hw, 0, 6.14);
+    wall(B.painted, ct.a1 + .08, ct.a1 + .32, ct.hw + .32, gd.hw, 6.14, 6.22);
+    wall(B.stucco, gd.a0, gd.a1 + .30, gd.hw, gd.hw + .30, gwH + .07, 6.14);
+    wall(B.painted, gd.a0, gd.a1 + .30, gd.hw - .025, gd.hw + .32, 6.14, 6.22);
+    // Narrow iron guards in front of the dark shutter panels. The ledge
+    // and its underside are both visible when crossing the threshold.
+    const a = ct.a1 - (side > 0 ? .98 : 1.38);
+    const y = side > 0 ? 3.63 : 3.82;
+    wall(B.timberDark, a - .44, a + .44, ct.hw - .055, ct.hw, y, 5.25);
+    for (let k = 0; k < 2; k++) {
+      const left = a - .395 + .405*k;
+      wall(B.shutterG, left, left + .385, ct.hw - .071, ct.hw - .055, y + .04, 5.21);
+    }
+    wall(B.terra, a - .50, a + .50, ct.hw - .20, ct.hw, y - .065, y);
+    B.painted.horizontal(rectRing(W,a - .50,a + .50,side*ct.hw,side*(ct.hw - .20)),y - .065,false);
+    for (let k = -4; k <= 4; k++) {
+      wall(B.ironB, a + k*.11 - .009, a + k*.11 + .009, ct.hw - .168, ct.hw - .15, y, y + .88);
+    }
+    wall(B.ironB, a - .46, a + .46, ct.hw - .18, ct.hw - .14, y + .88, y + .915);
+    for (const end of [a - .46, a + .44]) {
+      wall(B.ironB, end, end + .02, ct.hw - .14, ct.hw, y + .88, y + .915);
+    }
+  }
+
+  // The passage filter omits the whole of tun-002, including its upper
+  // storey. IMG_2202, 2521 and roof view 2361 suggest the tiled opening
+  // beyond the intervening private gardens belongs to this second arch.
+  // Use its actual registry front edge, not the first gate as the datum.
+  // The correspondence, depth of the return, spring and sill are estimates.
+  // This builds only the courtyard end and leaves access rules unchanged.
+  const west = REGISTRY.find(r => r.id === "6265201UF1366N_part2");
+  if (west) {
+    const [left,right] = [...west.ring].sort((p,q) => toLocal(W,...p)[0]-toLocal(W,...q)[0])
+      .slice(0,2).sort((p,q) => toLocal(W,...p)[1]-toLocal(W,...q)[1]);
+    const dx = right[0]-left[0], dz = right[1]-left[1];
+    const width = Math.hypot(dx,dz), half = width/2;
+    const F = frameFrom([(left[0]+right[0])/2,(left[1]+right[1])/2],[dz,-dx]);
+    const box = (m: MeshBuilder, a: number, b: number, u: number, v: number, y: number, h: number) =>
+      fbox(m,F,a,b,u,v,y,h);
+    const spring = 2.17, opening = 1.08, sillY = 4.22, lintelY = 5.44, roofY = 6.06;
+    const depth = 2.2;
+    archGeoms.push(archWall(F,0,half,0,sillY,opening,spring,.32));
+    box(B.stucco,.32,depth,-half,half,spring+opening,roofY);
+    B.soffit.horizontal(rectRing(F,.32,depth,-opening,opening),spring+opening,false);
+    box(B.painted,0,.32,-half,half,lintelY,roofY);
+    box(B.painted,0,.32,-.083,.083,sillY,lintelY);
+    for (const s of [-1,1]) {
+      const jamb = (m: MeshBuilder,a: number,b: number,u: number,v: number,y: number,h: number) =>
+        box(m,a,b,s>0?u:-v,s>0?v:-u,y,h);
+      jamb(B.stucco,.32,depth,opening,half,0,spring+opening);
+      jamb(B.painted,0,.32,half-.16,half,sillY,lintelY);
+      jamb(B.timberDark,.12,.32,.083,half-.16,sillY,lintelY);
+      for (let pane = 0; pane < 3; pane++) {
+        const span = (half-.30)/3;
+        const c = .12 + pane*span;
+        jamb(pane === 1 ? B.glass : B.timber,.10,.12,c,c+span-.035,sillY+.06,lintelY-.065);
+        jamb(B.timberDark,.085,.10,c,c+span-.035,sillY+.67,sillY+.703);
+      }
+    }
+    box(B.terra,-.075,.12,-half+.11,half-.11,sillY,sillY+.045);
+    B.painted.horizontal(rectRing(F,-.075,0,-half+.11,half-.11),sillY,false);
+    eave(B,{p:right,q:left,d:[-F.cx,-F.cz],n:[-F.ax,-F.az],len:width,H:roofY,kind:"back"},1.7);
   }
   // platform under the garden floor
   fbox(B.terra, W, gd.a0, gd.a1 + 0.3, -gd.hw, gd.hw, 0, WALK_FLOOR - 0.001);
