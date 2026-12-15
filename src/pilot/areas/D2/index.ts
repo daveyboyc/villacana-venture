@@ -1,3 +1,4 @@
+import { buildParking } from "../D2P";
 import { mulberry32 } from "../../util/rng";
 import { slab } from "../../util/solid";
 import { clamp } from "../../util/geom";
@@ -93,6 +94,9 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     const y = grade(i);
     block(m.painted, i, i + 1, -2.46, -2.19, 0, y + 0.12);
     block(m.stucco, i, i + 1, -2.65, -2.4, y + 0.1, y + 0.42);
+    // IMG_2269 and 2554 show the chain-link through short hedge gaps.
+    // Retain the supporting plinth and screen beyond the exposed panels.
+    if ((i >= 12 && i < 17) || (i >= 35 && i < 38)) continue;
     block(
       m.foliageCore,
       i,
@@ -333,5 +337,6 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     mesh.castShadow = mat !== asphalt && builder !== tile;
     group.add(mesh);
   }
+  group.add(buildParking(m, group));
   return group;
 }
