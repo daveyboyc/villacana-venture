@@ -326,18 +326,45 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     leafBall(b.x, b.y, b.z, b.r, Math.round(b.n * 1.6), 1, leafS, 0.092, b.flower === "red" ? { col: () => new THREE.Color(0.72, range(rng, 0.01, 0.05), 0.03), frac: 0.14, sc: flowerS, size: 0.032 } : undefined);
   }
 
-  // IMG_2202 / 2521: strap leaves behind the south pot, foliage
-  // overhanging the bright court. Keep the centre clear at eye level.
+  // IMG_2520 and IMG_2690. Break up the clipped outlines with shoots rooted
+  // in the two arch pots. Keep these additions out of the shared garden seed.
+  const shoots = mulberry32(2520);
+  for (const side of [-1, 1]) {
+    const [x, z] = toWorld(WALK, 8.25, side);
+    const fork = WALK_FLOOR + 0.6;
+    trunk(x, WALK_FLOOR + 0.43, z, x, fork, z, 0.034, 0.025);
+    for (let i = 0; i < 7; i++) {
+      const theta = i * 2.4 + side;
+      const r = range(shoots, 0.23, 0.36);
+      const tx = x + r * Math.cos(theta), tz = z + r * Math.sin(theta);
+      const ty = WALK_FLOOR + (side < 0 ? 1.04 : 0.93) + range(shoots, -0.22, 0.24);
+      trunk(x, fork, z, tx, ty, tz, 0.014, 0.005);
+      leafBall(tx, ty, tz, range(shoots, 0.14, 0.21), 52, 1, leafS, 0.085, undefined, shoots);
+    }
+  }
+
+  // IMG_2202 / 2521: long drooping strap leaves behind the south pot.
   const courtRng = mulberry32(2202);
   const [yuccaX, yuccaZ] = toWorld(WALK, 9.66, -0.94);
-  trunk(yuccaX, WALK_FLOOR, yuccaZ, yuccaX, 2.43, yuccaZ, 0.055, 0.034);
+  const crown = WALK_FLOOR + 1.99;
+  trunk(yuccaX, WALK_FLOOR, yuccaZ, yuccaX, crown, yuccaZ, 0.055, 0.034);
   for (let k = 0; k < 58; k++) {
-    const tilt = range(courtRng, 0.18, 1.95);
-    place(bladeS, yuccaX, 2.43, yuccaZ, -tilt, k * 2.4, 0, range(courtRng, 0.48, 0.83), green(courtRng, 2));
+    const tilt = range(courtRng, 1.49, 2.73);
+    place(herbS, yuccaX, crown, yuccaZ, -tilt, k * 2.4, 0, range(courtRng, 0.51, 0.89), green(courtRng, 2));
   }
-  for (let k = 0; k < 16; k++) {
-    const [x, z] = toWorld(WALK, range(courtRng, 10, 12.8), range(courtRng, -1, 1));
-    leafBall(x, range(courtRng, 3.12, 3.54), z, range(courtRng, 0.36, 0.67), 280, 2, leafS, 0.12, undefined, courtRng);
+  // Estimated supports hidden in the rear hedge. Branches span the court
+  // above head height, with small glimpses of blossom through the arch.
+  for (const side of [-1, 1]) {
+    const [x, z] = toWorld(WALK, side < 0 ? 11.15 : 11.55, side * 0.94);
+    const fork = WALK_FLOOR + 2.44;
+    trunk(x, WALK_FLOOR + 0.25, z, x, fork, z, 0.046, 0.025);
+    for (let k = 0; k < 8; k++) {
+      const [tx, tz] = toWorld(WALK, range(courtRng, 10, 12.8), side * range(courtRng, 0.04, 1.0));
+      const ty = range(courtRng, 3.12, 3.54);
+      trunk(x, fork, z, tx, ty, tz, 0.021, 0.006);
+      leafBall(tx, ty, tz, range(courtRng, 0.32, 0.56), 240, 2, leafS, 0.12,
+        { col: () => magenta(courtRng), frac: 0.027, sc: bractS, size: 0.054 }, courtRng);
+    }
   }
 
   // IMG_2800: a continuous fan-palm bed below the corner tile sign.

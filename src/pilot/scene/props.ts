@@ -5,6 +5,7 @@ import { INNER_LENGTH, INNER, RISE, MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import type { PlantBall } from "./foliage";
+import { pilotMaterial } from "../render/materials/common";
 import { ceramic } from "../render/materials/surfaces";
 
 export interface Props {
@@ -99,11 +100,35 @@ export function buildProps(M: Mats, archi: Architecture): Props {
   const smallPot = lathe([[0, 0], [0.11, 0], [0.13, 0.04], [0.16, 0.28], [0.18, 0.31], [0.15, 0.31], [0, 0.29]]);
   const glazedPot = lathe([[0, 0], [0.12, 0], [0.2, 0.12], [0.24, 0.3], [0.2, 0.48], [0.16, 0.52], [0.18, 0.55], [0.14, 0.55], [0, 0.5]]);
   const saucerGeo = lathe([[0, 0], [0.22, 0], [0.27, 0.035], [0.255, 0.04], [0.2, 0.012], [0, 0.012]], 24);
-  const pot = (x: number, y: number, z: number, big: boolean, flower: PlantBall["flower"] = "none", glazed = false) => {
-    const m = new THREE.Mesh(glazed ? glazedPot : big ? potGeo : smallPot, glazed ? M.ceramicBlue : M.pot);
-    m.position.set(x, y + 0.03, z);
+  // IMG_2520, 2519, 2690. The south pot carries the heavier lime bloom.
+  // Last two profile stations form a recessed soil surface inside the lip.
+  const hallPot = lathe([[0,0],[0.17,0],[0.18,0.023],[0.185,0.07],[0.245,0.41],
+    [0.265,0.417],[0.272,0.476],[0.268,0.486],[0.249,0.486],[0.232,0.436],[0,0.436]], 32);
+  const hallClay = pilotMaterial({
+    key: "elena-arch-clay",
+    surface: `PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+      PS s = newPS();
+      float height = wp.y - ${WALK_FLOOR.toFixed(4)};
+      float south = 1.0 - step(0.0, dot(wp.xz - vec2(${WALK.ox},${WALK.oz}), vec2(${WALK.cx},${WALK.cz})));
+      float grain = vnoise(wp * 135.);
+      float patchiness = fbm3(wp * vec3(12.,17.,12.)) + .19*(grain-.5);
+      float lime = smoothstep(.54,.65,patchiness + .075*south - .28*height);
+      vec3 clay = vec3(.30,.086,.041) * (.72 + .42*patchiness + .12*grain);
+      s.albedo = mix(clay, vec3(.65,.53,.41), lime * mix(.15,.87,south));
+      s.albedo *= .51 + .49*smoothstep(.015,.115,height);
+      s.rough = .87;
+      s.height = grain*.001 + lime*.0013;
+      return s;
+    }`,
+  });
+  hallPot.clearGroups();
+  hallPot.addGroup(0, 9 * 32 * 6, 0);
+  hallPot.addGroup(9 * 32 * 6, 32 * 6, 1);
+  const pot = (x: number, y: number, z: number, big: boolean, flower: PlantBall["flower"] = "none", glazed = false, hallSide = 0) => {
+    const m = hallSide && big ? new THREE.Mesh(hallPot, [hallClay, M.soil]) : new THREE.Mesh(glazed ? glazedPot : big ? potGeo : smallPot, glazed ? M.ceramicBlue : M.pot);
+    m.position.set(x, y + (hallSide ? 0.012 * (big ? 1 : 0.7) : 0.03), z);
     // terracotta saucer under every pot, with a dark damp ring
-    const sc = new THREE.Mesh(saucerGeo, M.pot);
+    const sc = new THREE.Mesh(saucerGeo, hallSide ? hallClay : M.pot);
     sc.position.set(x, y, z);
     sc.scale.setScalar(big ? 1.0 : 0.7);
     sc.receiveShadow = true;
@@ -113,16 +138,16 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     m.receiveShadow = true;
     group.add(m);
     const top = big ? 0.5 : glazed ? 0.55 : 0.31;
-    balls.push({ x, y: y + top + (big ? 0.45 : 0.26), z, r: big ? 0.48 : 0.28, n: big ? 520 : 180, flower });
+    balls.push({ x, y: y + top + (hallSide && big ? 0.47 - hallSide * 0.055 : big ? 0.45 : 0.26), z, r: hallSide && big ? 0.46 : big ? 0.48 : 0.28, n: big ? 520 : 180, flower });
     obstacles.push({ x, z, r: big ? 0.38 : 0.25 });
   };
   for (const c of [-1.0, 1.0]) {
     const [x, z] = toWorld(WALK, 8.25, c);
-    pot(x, WALK_FLOOR, z, true);
+    pot(x, WALK_FLOOR, z, true, "none", false, c);
   }
   for (const [a, c] of [[9.55, -0.91], [10.08, 0.92], [11.15, -0.93], [11.55, 0.94]]) {
     const [x, z] = toWorld(WALK, a, c);
-    pot(x, WALK_FLOOR, z, false);
+    pot(x, WALK_FLOOR, z, false, "none", false, Math.sign(c));
     // The clipped hedges rise behind the pots toward the private gates.
     for (let i = 0; i < 3; i++) {
       const [bx, bz] = toWorld(WALK, a + 0.24 * i, c);
