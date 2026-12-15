@@ -860,7 +860,44 @@ export function buildArchitecture(M: Mats): Architecture {
   // court walls and the gates 36 / 34
   const ct = WALK_COURT;
   fbox(B.stucco, W, ct.a0, ct.a1 + 0.3, -ct.hw - 0.3, -ct.hw, 0, 3.4);
-  fbox(B.stucco, W, ct.a0, ct.a1 + 0.3, ct.hw, ct.hw + 0.3, 0, 3.4);
+  // IMG_2202 and 2521 show two blind vaulted recesses before the reja.
+  // Provisional centres and depths. Keep the wall back continuous across
+  // both niches, including below the tiled floor and behind the grille.
+  const courtWall: Box6 = (m, a, b, d0, d1, y0, y1) =>
+    fbox(m, W, a, b, ct.hw - d1, ct.hw - d0, y0, y1);
+  const reveal = .165;
+  courtWall(B.stucco, ct.a0, ct.a1 + .30, -.30, -reveal, 0, 3.4);
+  let jambStart = ct.a0;
+  for (const [mid,half,spring,rise] of [[10.55,.38,2.48,.18], [11.78,.30,2.33,.13]]) {
+    const lo = mid - half, hi = mid + half;
+    courtWall(B.stucco, jambStart, lo, -reveal, 0, 0, 3.4);
+    courtWall(B.terra, lo, hi, -reveal, 0, 0, WALK_FLOOR + .04);
+    const profile = new THREE.Shape();
+    profile.moveTo(-half,spring);
+    profile.quadraticCurveTo(0,spring + 2*rise,half,spring);
+    profile.lineTo(half,3.4);
+    profile.lineTo(-half,3.4);
+    profile.closePath();
+    const vault = new THREE.ExtrudeGeometry(profile,{depth:reveal,bevelEnabled:false,curveSegments:16});
+    const [x,z] = toWorld(W, mid, ct.hw);
+    vault.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(W.ax,0,W.az),
+      new THREE.Vector3(0,1,0), new THREE.Vector3(W.cx,0,W.cz)).setPosition(x,0,z));
+    archGeoms.push(vault);
+    // Narrow ceramic strips on the backs, with individual tile joints.
+    for (let k=0; k<8; k++) {
+      const y = 1.38 + .084*k;
+      courtWall(B.ceramic, mid-.04, mid+.04, -reveal, -reveal+.012, y, y+.081);
+    }
+    jambStart = hi;
+  }
+  courtWall(B.painted, 11.40,12.16,0,.07,2.52,2.63);
+  courtWall(B.painted, 11.36,12.17,0,.10,2.63,2.68);
+  courtWall(B.stucco, jambStart,12.33,-reveal,0,0,3.4);
+  courtWall(B.stucco, 12.71,ct.a1+.30,-reveal,0,0,3.4);
+  courtWall(B.stucco, 12.33,12.71,-reveal,0,0,.82);
+  courtWall(B.stucco, 12.33,12.71,-reveal,0,2.46,3.4);
+  courtWall(B.timberDark,12.33,12.71,-reveal,-.12,.82,2.46);
+  reja(B,courtWall,12.52,.38,.85,2.43,.095);
   // IMG_2202 and IMG_2361: paired iron gates across the private entry.
   const step = gate.opening / 2 + gate.pierWidth / 2;
   // The centre pier is about 7–8% of the framed opening in both photos.
@@ -868,15 +905,18 @@ export function buildArchitecture(M: Mats): Architecture {
   const centreHalf = .075;
   const outerEdge = step - gate.pierWidth / 2;
   const leafCentre = (outerEdge + centreHalf) / 2;
-  const head = WALK_FLOOR + gate.height;
+  // Provisional height from IMG_2202 and 2521. The previous estimate
+  // hid both distant upper windows. Preserve gate footprint and stops.
+  const head = WALK_FLOOR + 2.00;
+  const leafTop = head - WALK_FLOOR - .06;
+  const ringY = leafTop / 2;
   const gd0 = ct.a1;
   for (const c of [-step, 0, step]) {
     const hw = c === 0 ? centreHalf : gate.pierWidth / 2;
     fbox(B.painted, W, gd0 - 0.13, gd0 + 0.13, c - hw, c + hw, WALK_FLOOR, head);
-    fbox(B.painted, W, gd0 - 0.17, gd0 + 0.17, c - hw - 0.04, c + hw + 0.04, head - 0.12, head);
+    fbox(B.painted, W, gd0 - 0.17, gd0 + 0.17, c - hw - 0.04, c + hw + 0.04, head - .055, head);
   }
-  // IMG_2202 and 2361 show shallow twin rises over the leaves. Preserve
-  // the head clearance and the total estimated envelope of the lintel.
+  // IMG_2202 and 2361 show shallow twin rises over the leaves.
   // Both gates have a fine projecting lip following a rounded double
   // wave. Separate the crown and its narrower web so the edge casts shade.
   const pairedCoping = (a: number, c: number, hw: number, peak: number, base: number, rise: number) => {
@@ -905,7 +945,7 @@ export function buildArchitecture(M: Mats): Architecture {
       archGeoms.push(cap);
     }
   };
-  pairedCoping(gd0,0,ct.hw,leafCentre,head,gate.headHeight);
+  pairedCoping(gd0,0,ct.hw,leafCentre,head,.16);
   for (const side of [-1, 1]) {
     const c = side * leafCentre;
     const half = (outerEdge - centreHalf) / 2;
@@ -916,34 +956,34 @@ export function buildArchitecture(M: Mats): Architecture {
     // IMG_2202 shows two rings interrupting the outer bars and mirrored
     // scrolls rising from the central bar. All ironwork stays on the leaf.
     for (const sign of [-1, 1]) {
-      bar(sign*(half-.02), .019, .05, 2.095);
+      bar(sign*(half-.02), .019, .05, leafTop);
       const offset = sign*(half-.02)*.63;
-      bar(offset,.011,.05,.998);
-      bar(offset,.011,1.082,2.095);
+      bar(offset,.011,.05,ringY-.042);
+      bar(offset,.011,ringY+.042,leafTop);
       const [x,z] = toWorld(W, gd0, c + offset);
       const ring = new THREE.TorusGeometry(.045,.010,6,16);
-      ring.rotateY(Math.atan2(-W.cz,W.cx)).translate(x,WALK_FLOOR+1.04,z);
+      ring.rotateY(Math.atan2(-W.cz,W.cx)).translate(x,WALK_FLOOR+ringY,z);
       IRON_SMOOTH.push(ring);
-      bar(sign*(half-.02)*.31,.009,.05,2.095);
+      bar(sign*(half-.02)*.31,.009,.05,leafTop);
       for (const up of [-1, 1]) {
         const points = [[0,0],[.074,.042],[.107,.121],[.081,.153],[.055,.13],
           [.07,.106],[.089,.12]].map(([u,v]) => {
             const [px,pz] = toWorld(W,gd0,c+sign*u);
-            return new THREE.Vector3(px,WALK_FLOOR+1.04+up*v,pz);
+            return new THREE.Vector3(px,WALK_FLOOR+ringY+up*v,pz);
           });
         IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),14,.007,5,false));
       }
     }
-    bar(0,.010,.05,2.095);
+    bar(0,.010,.05,leafTop);
     // A slim lock case and turned hinge pins belong to the leaf, clear of the public route.
     const pivot = c + side * (half - .02), latch = c - side * (half - .055);
-    fbox(B.ironB, W, gd0-.041, gd0+.029, latch-.05, latch+.05, WALK_FLOOR+.89, WALK_FLOOR+1.065);
-    for (const y of [.17, 1.69]) {
+    fbox(B.ironB, W, gd0-.041, gd0+.029, latch-.05, latch+.05, WALK_FLOOR+ringY-.15, WALK_FLOOR+ringY+.025);
+    for (const y of [.17, leafTop-.405]) {
       fbox(B.ironB, W, gd0-.031, gd0+.031, pivot-.049, pivot+.049, WALK_FLOOR+y, WALK_FLOOR+y+.045);
       const [px,pz] = toWorld(W,gd0-.028,pivot);
       IRON_SMOOTH.push(latheAt([[0,0],[.014,0],[.014,.081],[.017,.085],[0,.095]],px,WALK_FLOOR+y-.02,pz,10));
     }
-    for (const y of [0.05, 2.05]) fbox(B.ironB, W, gd0 - 0.034, gd0 + 0.034, c - half, c + half, WALK_FLOOR + y, WALK_FLOOR + y + 0.045);
+    for (const y of [0.05, leafTop-.045]) fbox(B.ironB, W, gd0 - 0.034, gd0 + 0.034, c - half, c + half, WALK_FLOOR + y, WALK_FLOOR + y + 0.045);
   }
   // Planted backdrop beyond the gates
   const gd = WALK_GARDEN;
@@ -1043,7 +1083,8 @@ export function buildArchitecture(M: Mats): Architecture {
     const F = frameFrom([(left[0]+right[0])/2,(left[1]+right[1])/2],[dz,-dx]);
     const box = (m: MeshBuilder, a: number, b: number, u: number, v: number, y: number, h: number) =>
       fbox(m,F,a,b,u,v,y,h);
-    const spring = 2.17, opening = 1.08, sillY = 4.22, lintelY = 5.44, roofY = 6.06;
+    // Provisional shutter height leaves a narrow band under the eaves.
+    const spring = 2.17, opening = 1.08, sillY = 4.22, lintelY = 5.70, roofY = 6.06;
     const depth = 2.2;
     archGeoms.push(archWall(F,0,half,0,sillY,opening,spring,.32));
     box(B.stucco,.32,depth,-half,half,spring+opening,roofY);
@@ -1073,7 +1114,7 @@ export function buildArchitecture(M: Mats): Architecture {
         // The outer leaves are folded dark louvres framing the glazing.
         if (pane === 2) {
           jamb(B.timberDark,.065,.12,c,c+span-.035,sillY+.06,lintelY-.065);
-          for (let k = 0; k < 14; k++) {
+          for (let k = 0; k < 18; k++) {
             const y = sillY+.092+.074*k;
             jamb(B.timber,.043,.065,c+.023,c+span-.058,y,y+.042);
           }
