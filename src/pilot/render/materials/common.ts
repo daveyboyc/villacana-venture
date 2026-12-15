@@ -215,6 +215,46 @@ const INDIRECT = /* glsl */ `
   iblIrradiance += plaster * (10.0*opening + 4.8*inside*occ*fill) * (1.-.8*sill);
   iblIrradiance *= 1.-.42*sill*inside;
   pSkyVis = mix( 1.0 - 0.8 * pCov, pSkyVis, pInside );
+
+  // IMG_2520 and 2203. Sky returned by the court walls is much brighter
+  // than the floor. The west return is warmer than the open east lane.
+  vec3 laneSky = mix(vec3(.94,.98,1.), vec3(1.,.77,.55), uSkyWarm)*uBounce;
+  if (inside > 0.) {
+    float wallFacing = 1.-abs(nWorld.y);
+    float litEnd = smoothstep(3.7,8.9,east);
+    vec3 returnLight = mix(laneSky, plaster, litEnd);
+    float headroom = smoothstep(.0,.57,ceiling);
+    float wallFill = wallFacing * (8.+14.*litEnd) * (.55+.45*headroom);
+    // A fan of reflected light runs onto the soffit directly above each
+    // mouth, falling off both across the passage and towards the middle.
+    float fan = exp(-.45*max(ends,0.)) * (1.-.65*smoothstep(.25,1.65,across));
+    float soffit = max(-nWorld.y,0.) * (3.+20.*fan);
+    iblIrradiance += returnLight * inside * (wallFill + soffit) * (.38+.62*fill) * occ;
+
+    // Contact at the two raised thresholds. Derive depth from the wall
+    // plane, leaving the central tile field free of wall occlusion.
+    float foot = exp(-13.*max(vPWorld.y-.487,0.))*smoothstep(1.37,1.65,across);
+    float jamb = smoothstep(.75,.94,-edge);
+    float seam = exp(-12.*abs(edge))*max(-nWorld.y,0.);
+    iblIrradiance *= 1.-inside*(.39*foot+.20*jamb+.27*seam);
+    // The sky probes sit behind the deep reveals. Return the solid angle
+    // of the lit passage to the specular term on the inward-facing doors.
+    pSkyVis = max(pSkyVis, inside*wallFacing*(.48+.21*fill));
+  }
+  // The upper garden is open to the sky. Modulate the scattered fill
+  // under the crowns in world space so it stays fixed as the camera turns.
+  float bed = smoothstep(-4.12,-3.47,east)*(1.-smoothstep(-2.3,-.6,east));
+  bed *= (1.-smoothstep(1.64,2.45,across))*(1.-smoothstep(3.65,4.35,vPWorld.y));
+  float yard = garden + court*(1.-smoothstep(3.2,4.3,vPWorld.y));
+  if (bed+yard > 0.) {
+    vec2 shadowUV = vPWorld.xz - vPWorld.y*uSunDir.xz/max(.35,uSunDir.y);
+    float gaps = smoothstep(.32,.74,.68*vnoise2(shadowUV*3.)+.32*vnoise2(shadowUV*11.));
+    float lift = smoothstep(.25,2.2,vPWorld.y);
+    float facing = .44+.56*max(dot(nWorld,uSunDir),0.);
+    float canopy = (1.+gaps*2.4)*facing*(.4+.6*lift);
+    iblIrradiance += laneSky * bed * (9.+canopy*23.);
+    iblIrradiance += plaster * yard * (3.+canopy*17.);
+  }
 #else
   float pSkyVis = 1.0;
 #endif
