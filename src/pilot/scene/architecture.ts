@@ -961,8 +961,10 @@ export function buildArchitecture(M: Mats): Architecture {
     const half = (outerEdge - centreHalf) / 2;
     // IMG_2202. Small dark inserts on the white gate heads. Keep them
     // blank and inset the back into the web below the projecting lip.
-    fbox(B.ironB,W,gd0-.151,gd0-.138,c-.074,c+.074,head+.019,head+.089);
-    B.ironB.horizontal(rectRing(W,gd0-.151,gd0-.138,c-.074,c+.074),head+.019,false);
+    // Provisional 85 × 80 mm silhouette. The photo shows near-square tiles.
+    const left = c - .0425, right = c + .0425, bottom = head + .014;
+    fbox(B.ironB,W,gd0-.151,gd0-.138,left,right,bottom,bottom+.08);
+    B.ironB.horizontal(rectRing(W,gd0-.151,gd0-.138,left,right),bottom,false);
     // IMG_2202: slender pickets behind square perimeter stiles. Keep the
     // private stop intact and let daylight show through the open ironwork.
     const bar = (offset: number, r: number, low: number, high: number) =>
