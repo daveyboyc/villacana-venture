@@ -178,14 +178,17 @@ export function addBeach(stage: THREE.Scene, sf: Seafront, seaY: Level) {
       start[0] + ((end[0] - start[0]) * i) / n,
       start[1] + ((end[1] - start[1]) * i) / n,
     ];
+    // At the bend the normals diverge. Carry the backing 28 mm into
+    // the next run so the outside corner cannot expose a sliver of sand.
+    const stop = (i: number) => i + 1 + (s === first && i === n - 1 ? 0.12 : 0);
     for (let i = 0; i < n; i++)
       slab(
         "aisle-support",
         [
           at(s.left, s.endLeft, i),
           at(s.right, s.endRight, i),
-          at(s.right, s.endRight, i + 1),
-          at(s.left, s.endLeft, i + 1),
+          at(s.right, s.endRight, stop(i)),
+          at(s.left, s.endLeft, stop(i)),
         ],
         (x, z) => sand(x, z) + 0.051 - recess(x, z),
         0x665a48,

@@ -88,6 +88,19 @@ const { chromium } = require("playwright");
           );
         check(Math.hypot(r.x - x, r.z - z) > 0.75, "forward", id, r.x, r.z);
       }
+      // Scan every 2 mm across the bend. A coarse stride can jump over
+      // a triangular gap between the differently oriented plank runs.
+      for (let i = -7; i <= 7; i++) {
+        let prev;
+        for (let j = -25; j <= 25; j++) {
+          const x = 36 + (-0.1 * i * 6 + 0.002 * j * 5) / Math.sqrt(61),
+            z = 107 + (0.1 * i * 5 + 0.002 * j * 6) / Math.sqrt(61),
+            y = w.groundY(x, z);
+          check(w.surfaceAt(x, z) === "deck" && w.walkable(x, z), "bend", x, z);
+          if (prev !== undefined) check(Math.abs(y - prev) < 0.03, "bend step", x, z);
+          prev = y;
+        }
+      }
       let maxStep = 0,
         samples = 0;
       const sounds = new Set();
