@@ -1,3 +1,4 @@
+import { southGarden } from "../L3";
 import { addBeach } from "../B3";
 import { addDetails } from "./details";
 import { gate } from "../../../../data/seafront_fence.json";
@@ -109,8 +110,9 @@ export async function buildCoast(
   // Allow for a full grid cell beyond the ramp so no lawn triangle
   // projects through the lowered edge, even on a diagonal.
   const boundary = [...coastalOuterApron!, coastalOuterApron![0]];
+  const south = southGarden(map, inland);
   const lawn = garden(sea.edge, (x, z) => {
-    const h = inland(x, z);
+    const h = south.backing(x, z, inland(x, z));
     if (!pointInRing(x, z, boundary) && distance(boundary, x, z) > 1.6)
       return h;
     return Math.min(h, apronY(x, z) - 0.1);
@@ -154,7 +156,7 @@ export async function buildCoast(
     )[0];
   };
   const groundY = (x: number, z: number) =>
-    groundHit(x, z)?.point.y ?? inland(x, z);
+    south.walk(x, z) ? south.floor(x, z) : groundHit(x, z)?.point.y ?? inland(x, z);
   const surfaceAt: World["surfaceAt"] = (x, z) => {
     if (!beach.walkable(x, z)) return "tile";
     const o = groundHit(x, z)?.object;
@@ -189,7 +191,9 @@ export async function buildCoast(
   surfaces.push(sill);
   group.add(sill);
   const posts = addDetails(group, map, groundY, inland);
+  south.build(group);
   bindCoastMaterials(group);
+  south.basin(group);
   group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 0.9));
   const walkable = (x: number, z: number) => {
     const dx = x - gx,
@@ -199,6 +203,7 @@ export async function buildCoast(
       across < -0.45 && across > -3.8 && Math.abs(dx * ax + dz * az) < 0.75;
     if (
       !insideView &&
+      !south.walk(x, z) &&
       !beach.walkable(x, z) &&
       distance(line, x, z) > sf.paseo.width / 2 - 0.3 &&
       !pointInRing(x, z, coastalOuterApron!) &&

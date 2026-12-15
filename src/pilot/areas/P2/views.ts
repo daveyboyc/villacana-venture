@@ -1,3 +1,4 @@
+import { southViews } from "../L3/views";
 import { beachViews } from "../B3/views";
 import type { HeroCam } from "../../area";
 
@@ -81,4 +82,5 @@ export const coastViews: HeroCam[] = [
     note: "Grate at the lane handoff",
   },
   ...beachViews,
+  ...southViews,
 ];
