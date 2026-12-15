@@ -86,8 +86,9 @@ fs.mkdirSync(out, { recursive: true });
       ["north", 46.1, 0, 333.53, -9, 1.55],
       ["beside", 11.6, .8, 19, -18, 1.45],
       ["tyre", 6, 1.4, 105, -6, .33],
-      ["verge", 10.5, 1.5, 61, -3, .65],
+      ["verge", 11.9, 1.5, 47, -3, .65],
       ["fence", 13, -.95, 211, 1, .82],
+      ["fence-south", 35.5, -.95, 211, 1, .82],
       ["eva", 45, 0, 46, -13, 1.55],
     ];
     for (const [id, ...pose] of poses) {
@@ -103,16 +104,20 @@ fs.mkdirSync(out, { recursive: true });
         renderer.info.autoReset = false;
         p.pipeline.render(p.scene,p.camera,{time:1,dt:1/60});
         gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
-        renderer.info.reset();
-        const start = performance.now();
-        p.pipeline.render(p.scene,p.camera,{ time: 1, dt: 1/60 });
-        gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
-        const ms = Math.round(performance.now() - start);
+        const ms = [];
+        const pixel = new Uint8Array(4);
+        for (let sample = 0; sample < 5; sample++) {
+          renderer.info.reset();
+          const start = performance.now();
+          p.pipeline.render(p.scene,p.camera,{time:1,dt:1/60});
+          gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+          ms.push(Math.round(performance.now() - start));
+        }
         return { ms, calls: renderer.info.render.calls,
           bytes: renderer.domElement.toDataURL("image/jpeg", .92).split(",")[1] };
       }, pose);
       fs.writeFileSync(out + "/" + [stage,light,id].join("-") + ".jpg", Buffer.from(bytes,"base64"));
-      console.log(stage,light,id,calls,ms);
+      console.log({stage, light, id, calls, ms, median: [...ms].sort((a,b) => a-b)[2]});
     }
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
