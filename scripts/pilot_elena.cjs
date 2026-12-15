@@ -18,7 +18,7 @@ const { chromium } = require("playwright");
     const result = await page.evaluate(async () => {
       const { world, player } = window.__pilot;
       const { EVA, INNER, INNER_LENGTH, SIDE_STAIR, LANES, lanePoint, laneLength, RAMP, GATE, MIGUEL, MIGUEL_LEN, WALK, WALK_COURT, WALK_HW, ELENA_SIDES } = await import("/src/pilot/scene/site.ts");
-      const { toWorld, toLocal } = await import("/src/pilot/util/geom.ts");
+      const { toWorld, toLocal, frameFrom } = await import("/src/pilot/util/geom.ts");
       const at = (a, c) => toWorld(WALK, a, c);
       // Raycast the rendered bays, catching a flat registry wall covering
       // a doorway even when collision and ground height are correct.
@@ -106,6 +106,25 @@ const { chromium } = require("playwright");
         for (let i = 0; i < 10*hz; i++) test.update(1/hz, input, 0);
         wallStops.push([test.z, test.speed, steps]);
       }
+      // Check the built surfaces themselves. A closed collision polygon
+      // could otherwise conceal a missing render mesh or reversed faces.
+      const { default: north } = await import("/data/elena_north.json");
+      const { from, to } = north.lane;
+      const axis = frameFrom(from, [to[0]-from[0],to[1]-from[1]]);
+      const joins = [];
+      const capAt = (frame, a, c, top, bottom, material) => {
+        const [x,z] = toWorld(frame,a,c);
+        const ray = new Raycaster(new Vector3(x,top,z),new Vector3(0,-1,0),0,top-bottom);
+        const hit = ray.intersectObject(world.arch.group,true).find(h=>h.object.name===material);
+        if (!hit || (frame === axis && world.walkable(x,z))) blocked.push(["wall join",a,c]);
+        joins.push([a,c,hit?.point.y]);
+      };
+      for (const [a,c] of [[19.54,-1.5],[10.75,2.45],[33.07,2.2],[36.75,-2.48],[37,-3.5]]) {
+        capAt(axis,a,c,2.22,1.7,"painted");
+      }
+      for (const {side,bays} of ELENA_SIDES) for (const mid of bays) {
+        capAt(WALK,mid,side*2.35,5.95,5.5,"stucco");
+      }
       const stops = [];
       player.teleport(...at(-1, 0), Math.atan2(WALK.ax, -WALK.az) * 180 / Math.PI, 0);
       for (const y of [1, -1]) {
@@ -116,7 +135,7 @@ const { chromium } = require("playwright");
       }
       const gate = WALK_COURT.a1;
       return {
-        speeds, wallStops, evaSteps, wet, sideSteps, sightline, levels, headroom, entrances, blocked, stops, gate, closed: !world.walkable(...at(gate, 0)),
+        speeds, wallStops, joins, evaSteps, wet, sideSteps, sightline, levels, headroom, entrances, blocked, stops, gate, closed: !world.walkable(...at(gate, 0)),
         ramp: [0.5, 1, 1.25, 1.65].map(a => world.groundY(...at(a, 0.65))),
         steps: [0.25, 0.75, 1.25].map(a => world.groundY(...at(a, -0.65))),
         mat: world.surfaceAt(...at(2.85, 0)),
