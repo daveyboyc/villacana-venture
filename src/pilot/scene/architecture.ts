@@ -239,13 +239,29 @@ function pendant(B: Builders, f: Frame, a: number, ceiling: number): void {
       B.pane.quad([x0,base,z0], [x1,base,z1], [x1,base+.244,z1], [x0,base+.244,z0]);
     }
     B.ironB.horizontal(rectRing(f, a - .083, a + .083, -.083, .083), base + .244, false);
-    B.ironB.horizontal(rectRing(f, a - .09, a + .09, -.09, .09), base - .012, false);
+    // IMG_2690: the foot narrows to a turned tip. Close the housing with
+    // bevels so its underside catches light even looking straight up.
+    let rim = rectRing(f, a-.09, a+.09, -.09, .09);
+    let y = base-.012;
+    for (const [r, drop] of [[.082,.018],[.074,.018],[.069,.026],[.032,.041],[.023,.041]]) {
+      const next = rectRing(f,a-r,a+r,-r,r);
+      for (let i=0; i<4; ++i) {
+        const j=(i+1)%4;
+        B.ironB.quad([rim[i][0],y,rim[i][1]], [rim[j][0],y,rim[j][1]],
+          [next[j][0],base-drop,next[j][1]], [next[i][0],base-drop,next[i][1]]);
+      }
+      rim=next;
+      y=base-drop;
+    }
+    B.ironB.horizontal(rim,y,false);
   } else {
     fbox(B.pane, f, a - 0.074, a + 0.074, -0.074, 0.074, base, base + 0.245);
   }
   fbox(B.ironB, f, a - 0.09, a + 0.09, -0.09, 0.09, base - 0.012, base + 0.01);
   IRON_SMOOTH.push(latheAt([[0,0],[0.134,0],[0.13,0.014],[0.07,0.041],[0.02,0.095],[0.011,0.106],[0.011,0.23],[0.054,0.245],[0.06,0.265]], x, base + 0.245, z));
-  IRON_SMOOTH.push(latheAt([[0,0],[0.015,0.012],[0.013,0.032],[0.083,0.06],[0.09,0.068]], x, base - 0.07, z));
+  if (f === WALK) {
+    IRON_SMOOTH.push(latheAt([[0,0],[.009,.004],[.013,.011],[.009,.019],[.022,.026],[.022,.031]],x,base-.07,z));
+  } else IRON_SMOOTH.push(latheAt([[0,0],[0.015,0.012],[0.013,0.032],[0.083,0.06],[0.09,0.068]], x, base - 0.07, z));
 }
 
 /** Ajar shutter leaf hinged at u = hinge (opening toward +u when dir = 1), opened by ang radians off the wall. */
@@ -922,11 +938,19 @@ export function buildArchitecture(M: Mats): Architecture {
       for (const y0 of [0.02, 0.82, 1.90]) face(B.timber, -0.34, 0.34, 0.007, 0.026, y0, y0 + 0.08);
       for (let k = 0; k < 6; k++) {
         const u = -0.33 + k * 0.11;
-        face(B.timberDark, u, u + 0.106, 0.008, 0.017, 0.1, 1.9);
+        // Separate boards stop at each rail. A common wood tone keeps
+        // the central recessed panel legible in the deeper shaded bays.
+        for (const [y0,y1] of [[.10,.82],[.90,1.90]])
+          face(B.timber, u, u + .106, .008, .017, y0, y1);
       }
       face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
       for (const off of [-0.11, 0, 0.11]) {
         face(B.ironG, off - 0.01, off + 0.01, 0.021, 0.047, 1.18, 1.54);
+        // Round feet anchor the grille to the door outside the glazing.
+        for (const y0 of [1.19,1.53]) {
+          const [x,z] = toWorld(W,mid+off,side*(WALK_HW+depth-.023));
+          IRON_SMOOTH.push(new THREE.SphereGeometry(.017,10,6).translate(x,WALK_FLOOR+y+y0,z));
+        }
         face(B.ironG, -0.18, 0.18, 0.04, 0.059, 1.35 + off, 1.37 + off);
       }
       knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
@@ -967,15 +991,17 @@ export function buildArchitecture(M: Mats): Architecture {
           return side === 1 ? corners.reverse() : corners;
         };
         let outer = ring(0,.16);
-        for (const [inset,d] of [[.009,.139],[.015,.139],[.021,.13],[.027,.13],[.04,.15]]) {
+        for (const [inset,d] of [[.011,.137],[.019,.137],[.028,.125],[.037,.125],[.052,.153]]) {
           const inner = ring(inset,d);
           for (let i=0; i<4; ++i) {
             const j=(i+1)%4;
-            B.timberDark.quad(outer[i],outer[j],inner[j],inner[i]);
+            // Fine worn ridge bordered by the darker, recessed bead.
+            const wood = inset === .028 || inset === .037 ? B.timber : B.timberDark;
+            wood.quad(outer[i],outer[j],inner[j],inner[i]);
           }
           outer = inner;
         }
-        B.timberDark.quad(outer[0],outer[1],outer[2],outer[3]);
+        B.timber.quad(outer[0],outer[1],outer[2],outer[3],u,bottom);
       }
     }
     // Three small paired brass fittings along the meeting stiles in IMG_2691.
@@ -992,10 +1018,15 @@ export function buildArchitecture(M: Mats): Architecture {
     box(B.timberDark, win - 0.44, win + 0.44, -0.25, -0.17, 1, 2.08);
     shutter(B, box, win - 0.44, win, 1, 2.08, -0.16);
     shutter(B, box, win, win + 0.44, 1, 2.08, -0.16);
-    // Blank resident plaque
-    box(B.ceramic, left - 0.245, left - 0.115, 0, 0.016, 1.53, 1.66);
-    box(B.painted, 5.58, 5.90, 0, 0.012, 0.17, 0.38);
-    for (let k = 0; k < 5; k++) box(B.painted, 5.62, 5.86, 0.012, 0.025, 0.21 + k * 0.03, 0.223 + k * 0.03);
+    // IMG_2537 and 2691: a low, nearly square grille near the shutter.
+    // Keep the white cover shallow, with dark slots behind the louvres.
+    box(B.ironB,5.60,5.88,.001,.004,.196,.426);
+    for (const u of [5.575,5.876]) box(B.painted,u,u+.029,0,.019,.17,.45);
+    for (const y of [.17,.422]) box(B.painted,5.604,5.876,0,.019,y,y+.028);
+    for (let k=0; k<10; k++) {
+      const y=.198+.0224*k;
+      box(B.painted,5.604,5.876,.004,.014,y,y+.019);
+    }
   }
   const hardware = new THREE.Mesh(mergeGeoms(knobs), M.brass);
   hardware.name = "elena-brass-knobs";
