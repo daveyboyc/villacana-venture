@@ -46,6 +46,16 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
     for (const c of [left+.02,right-.02]) box(B.ironG,19.672,19.8,c-.012,c+.012,y,y+.023);
   }
 
+  // IMG_2974, left of the lane as it leaves the arch. A generated
+  // kerb at 19.50–20.10 ended in mid-bed, 0.89 m short of the final
+  // planter. Angle the infill back to that planter and return the other
+  // end into the portal plinth. The exact taper is provisional.
+  const start = toWorld(f,18.55,1.16), end = toWorld(f,19.55,.819);
+  const run = end[0]-start[0], rise = end[1]-start[1];
+  const span = Math.hypot(run,rise);
+  B.painted.obox((start[0]+end[0])/2,(start[1]+end[1])/2,run/span,rise/span,span,.119,0,.202);
+  box(B.painted,19.985,20.099,.826,1.11,0,.201);
+
   // IMG_2363. Stitch the 0.10 m sliver at the west gateway jamb into
   // the house. Stay on the private side of the existing wing.
   box(B.stucco,10.655,10.855,2.38,2.58,-.02,2.01);
@@ -72,7 +82,15 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
       bay(B.timberDark,offset-.175,offset+.175,1.852,1.905,y,y+.052);
     for (let k=0;k<22;k++) {
       const y=1.456+.039*k+(k>=11?.052:0);
-      bay(B.timberDark,offset-.174,offset+.174,1.864,1.899,y,y+.031);
+      // IMG_2461. Tilt the blade up into the reveal, leaving a 5 mm
+      // shadow line between slats. Side ends embed in the vertical rails.
+      const blade = (side: number, rear: number, top: number): V3 => {
+        const [x,z] = toWorld(f,centre+offset+side*.174,1.852+rear*.048);
+        return [x,y+.024*rear+.010*top,z];
+      };
+      B.timberDark.quad(blade(1,0,0),blade(-1,0,0),blade(-1,0,1),blade(1,0,1));
+      B.timberDark.quad(blade(-1,0,1),blade(-1,1,1),blade(1,1,1),blade(1,0,1));
+      B.timberDark.quad(blade(-1,0,0),blade(1,0,0),blade(1,1,0),blade(-1,1,0));
     }
   }
   bay(B.painted,-.60,.60,1.79,2.41,2.485,2.585);
