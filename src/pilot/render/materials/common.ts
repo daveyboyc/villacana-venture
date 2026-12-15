@@ -240,6 +240,29 @@ const INDIRECT = /* glsl */ `
     // The sky probes sit behind the deep reveals. Return the solid angle
     // of the lit passage to the specular term on the inward-facing doors.
     pSkyVis = max(pSkyVis, inside*wallFacing*(.48+.21*fill));
+
+    // A room-sized white reflector is missing from the outdoor cube map.
+    // Restrict this lobe to the pendant and the recessed varnish and iron.
+    float lamp = (1.-smoothstep(.15,.27,length(vec2(east-2.6,across))))
+      * smoothstep(2.38,2.45,vPWorld.y)*(1.-smoothstep(3.03,3.05,vPWorld.y));
+    float bays = smoothstep(1.59,1.68,across)*(1.-smoothstep(2.48,2.63,vPWorld.y))
+      * smoothstep(.48,.58,vPWorld.y)*(1.-smoothstep(5.2,5.5,east));
+    float enamel = 1.-smoothstep(.48,.68,material.roughness);
+    float hardware = inside * enamel * (lamp + bays);
+    if (hardware > 0.) {
+      float depth = smoothstep(1.79,2.55,across);
+      iblIrradiance += returnLight*hardware*(3.+14.*depth+6.*lamp);
+      #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
+        vec3 ray = inverseTransformDirection(reflect(-geometryViewDir,geometryNormal),viewMatrix);
+        float portal = pow(min(1.,abs(dot(ray.xz,axis))),mix(32.,6.,material.roughness));
+        float litPanel = .28+.72*max(0.,1.-abs(ray.y));
+        vec3 sheen = hardware*returnLight*(litPanel*(1.7+3.*lamp)+portal*(12.-8.*depth));
+        radiance += sheen;
+        #ifdef USE_CLEARCOAT
+          clearcoatRadiance += sheen;
+        #endif
+      #endif
+    }
   }
   // The upper garden is open to the sky. Modulate the scattered fill
   // under the crowns in world space so it stays fixed as the camera turns.
@@ -252,8 +275,24 @@ const INDIRECT = /* glsl */ `
     float lift = smoothstep(.25,2.2,vPWorld.y);
     float facing = .44+.56*max(dot(nWorld,uSunDir),0.);
     float canopy = (1.+gaps*2.4)*facing*(.4+.6*lift);
-    iblIrradiance += laneSky * bed * (9.+canopy*23.);
+    float upperWall = smoothstep(.76,1.86,vPWorld.y)*(1.-smoothstep(2.,2.4,vPWorld.y));
+    iblIrradiance += laneSky * bed * (9.+canopy*23.+upperWall*15.);
+    iblIrradiance *= 1.-.59*bed*(1.-smoothstep(.26,.73,vPWorld.y));
     iblIrradiance += plaster * yard * (3.+canopy*17.);
+  }
+  // Saucer and canopy shadow for the pair at the arch and the four
+  // smaller pots on the court edges. Coordinates match scene/props.
+  if (east>7.4 && east<12.4 && across<1.72 && vPWorld.y<2.) {
+    float side = dot(rel,vec2(-axis.y,axis.x));
+    vec2 q = vec2(east,side);
+    float largePot = length(vec2(east-8.25,across-1.));
+    float smallPot = min(min(length(q-vec2(9.55,-.91)),length(q-vec2(10.08,.92))),
+                         min(length(q-vec2(11.15,-.93)),length(q-vec2(11.55,.94))));
+    float radius = min(largePot,smallPot/.7);
+    float contact = (1.-smoothstep(.18,.39,radius))*(1.-smoothstep(.41,.57,vPWorld.y));
+    float lowerLeaves = smoothstep(.72,.99,vPWorld.y)*(1.-smoothstep(1.18,1.73,vPWorld.y));
+    float shade = 1.-smoothstep(.34,.66,min(largePot,smallPot));
+    iblIrradiance *= 1.-.77*contact-.66*shade*lowerLeaves;
   }
 #else
   float pSkyVis = 1.0;
