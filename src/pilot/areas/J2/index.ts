@@ -1,0 +1,354 @@
+import * as THREE from "three";
+import { walls } from "../../../../data/lane_walls.json";
+import map from "../../../../public/map/skeleton.json";
+import {
+  jorgeWallRuns,
+  addJorgeLane,
+  jorgeLane as data,
+} from "../../../jorge-lane";
+import { surfaceTexture } from "../../../materials";
+import { siteYStreet } from "../../../terrain";
+import { bindCoastMaterials } from "../P2/materials";
+import { buildMotes } from "../../scene/motes";
+import { toLocal, type P2 } from "../../util/geom";
+import { at, axis } from "./views";
+import type { World } from "../../scene/world";
+
+const g = data.guillermoPaving;
+const join = g.along - g.half;
+const branches = [50.94, 93.415];
+const local = (x: number, z: number) => toLocal(axis, x, z);
+
+function walkable(x: number, z: number) {
+  const [s, d] = local(x, z);
+  if (
+    Math.abs(s - g.along) < g.half - 0.31 &&
+    d > -g.to + 0.25 &&
+    d < -g.from - 0.25
+  )
+    return true;
+  if (d > -4.75 && d < 0 && branches.some((p) => Math.abs(p - s) < 0.36))
+    return true;
+  const pinch = [data.gateway, data.middle.portal].some(
+    (p) => Math.abs(s - p.along) < 1,
+  );
+  return (
+    s > 0.5 &&
+    s <= g.along &&
+    Math.abs(d) < (pinch ? 0.32 : s < 28 ? 0.67 : 0.52)
+  );
+}
+
+// Read back the half-metre courses of the reference paving. That surface
+// smooths out noise at the bank and stays level across the width.
+function profile(stage: THREE.Scene) {
+  const heights: number[] = [];
+  for (const o of stage.children)
+    if (/^jorge-guillermo-(squares|octagons)$/.test(o.name)) {
+      const p = (o as THREE.Mesh).geometry.getAttribute("position");
+      for (let i = 0; i < p.count; i += 2) {
+        const d = local(p.getX(i), p.getZ(i))[1];
+        heights[Math.round((-d - g.from) * 2)] = p.getY(i);
+      }
+    }
+  const sample = (a: number[], t: number) => {
+    t = THREE.MathUtils.clamp(t, 0, a.length - 1);
+    return THREE.MathUtils.lerp(a[Math.floor(t)], a[Math.ceil(t)], t % 1);
+  };
+  // The reference upper envelope also samples the nearby bank. Fit the
+  // isolated lane to median street samples instead, preserving the .32 lift.
+  const median = (start: number) =>
+    Array.from({ length: 9 }, (_, i) =>
+      siteYStreet(...at(g.along, start + i)),
+    ).sort((a, b) => a - b)[4] + 0.32;
+  const inland = median(-25),
+    foot = median(-3);
+  const north = (d: number) =>
+    THREE.MathUtils.lerp(
+      inland,
+      foot,
+      THREE.MathUtils.clamp((d + 25) / 30, 0, 1),
+    );
+  const correction = (d: number) =>
+    north(d) - sample(heights, (-d - g.from) * 2);
+  for (const o of stage.children) {
+    if (!o.userData.noDrape) continue;
+    if (
+      o instanceof THREE.Mesh &&
+      /^jorge-guillermo-(squares|octagons|planter)$/.test(o.name)
+    ) {
+      const p = o.geometry.getAttribute("position");
+      for (let i = 0; i < p.count; i++) {
+        const d = local(p.getX(i), p.getZ(i))[1];
+        p.setY(i, p.getY(i) + correction(d));
+      }
+      o.geometry.computeVertexNormals();
+    } else {
+      const d = local(o.position.x, o.position.z)[1];
+      o.position.y += correction(d);
+      // The isolated lawn and course surfaces sit below the old draped bases.
+      if (o.name === "jorge-guillermo-yucca") o.position.y -= 0.12;
+      if (o.name === "jorge-guillermo-west-hedge") o.position.y -= 0.07;
+      if (o.name.startsWith("jorge-cover-")) o.position.y = north(d) - 0.017;
+    }
+  }
+  const y = Array.from({ length: Math.ceil(join) + 1 }, (_, s) => {
+    // Keep the two branch mouths level across their width.
+    const station = branches.find((p) => Math.abs(p - s) < 1.7) ?? s;
+    return siteYStreet(...at(station, 0)) + 0.32;
+  });
+  return (s: number, d: number) =>
+    THREE.MathUtils.lerp(
+      sample(y, s),
+      north(d),
+      THREE.MathUtils.smoothstep(s, 130, join),
+    );
+}
+
+// Grid shared by the long paving courses, transverse stubs and lawn backing.
+function sheet(
+  name: string,
+  material: THREE.Material,
+  s0: number,
+  s1: number,
+  d0: number,
+  d1: number,
+  y: (s: number, d: number) => number,
+  offset = 0,
+) {
+  const pos: number[] = [],
+    uv: number[] = [],
+    indices: number[] = [];
+  const step = name === "lawn" ? 1 : 0.1;
+  const n = Math.ceil((s1 - s0) / step),
+    m = Math.ceil((d1 - d0) * 2);
+  for (let i = 0; i <= n; i++)
+    for (let j = 0; j <= m; j++) {
+      const s = Math.min(s0 + i * step, s1),
+        d = Math.min(d0 + j / 2, d1),
+        [x, z] = at(s, d),
+        k = pos.length / 3;
+      pos.push(x, y(s, d) + offset, z);
+      uv.push(s, d);
+      if (i && j) indices.push(k - m - 2, k - m - 1, k, k - m - 2, k, k - 1);
+    }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.name = name;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+function houses(group: THREE.Group, y: (s: number, d: number) => number) {
+  const plaster = new THREE.MeshStandardMaterial({ color: 0xf7f2e7 });
+  // Preserve the three documented solid returns. There is intentionally
+  // no transverse wall at the disputed first patio (s = 111.1).
+  for (const w of walls.filter((w) => w.id.startsWith("jorge-"))) {
+    const [[x, z], [u, v]] = w.points;
+    const box = new THREE.Mesh(
+      new THREE.BoxGeometry(
+        w.thickness,
+        w.height + 0.2,
+        Math.hypot(u - x, v - z),
+      ),
+      plaster,
+    );
+    box.name = w.id;
+    box.rotation.y = Math.atan2(u - x, v - z);
+    box.position.set(
+      (x + u) / 2,
+      y(...local(u, v)) + w.height / 2 - 0.1,
+      (z + v) / 2,
+    );
+    box.castShadow = box.receiveShadow = true;
+    group.add(box);
+  }
+  for (const b of map.buildings) {
+    if (!b.floors) continue;
+    const [s, d] = local(b.ring[0][0], b.ring[0][1]);
+    if (s < -25 || s > 170 || Math.abs(d) > 45) continue;
+    const ring = (r: number[][]) => r.map(([x, z]) => new THREE.Vector2(x, -z));
+    const shape = new THREE.Shape(ring(b.ring));
+    for (const hole of b.holes ?? [])
+      shape.holes.push(new THREE.Path(ring(hole)));
+    const block = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(shape, {
+        depth: map.floorHeight * b.floors + 2,
+        bevelEnabled: false,
+      }).rotateX(-Math.PI / 2),
+      plaster,
+    );
+    block.name = b.id;
+    block.position.y = y(s, d) - 2;
+    block.castShadow = block.receiveShadow = true;
+    group.add(block);
+  }
+}
+
+export function buildJorge(scene: THREE.Scene): Omit<World, "arch" | "mats"> {
+  const stage = new THREE.Scene();
+  stage.userData.decorationClearance = (x: number, z: number, r: number) => {
+    const [s, d] = local(x, z);
+    return (
+      Math.abs(d) > r + 0.69 &&
+      Math.abs(s - g.along) > r + 0.94 &&
+      !(d < 0 && d > -5 - r && branches.some((p) => Math.abs(p - s) < r + 0.59))
+    );
+  };
+  addJorgeLane(stage);
+  const y = profile(stage);
+  const group = new THREE.Group();
+  group.name = "J2";
+  const material = (name: string) =>
+    (stage.getObjectByName("jorge-" + name) as THREE.Mesh)
+      .material as THREE.Material;
+  const tile = material("path"),
+    octagon = material("guillermo-octagons");
+  // A gentle continuous course replaces the step and gap at the west portal.
+  group.add(
+    sheet("flags", material("west-flags"), 0.3, 28, -0.95, 0.95, y),
+    sheet("tiles", tile, 28, join, -0.72, 0.72, y),
+    sheet("edge", material("path-edge"), 28, join, -0.92, 0.92, y, -0.012),
+    sheet(
+      "lawn",
+      new THREE.MeshStandardMaterial({
+        color: 0x96ae62,
+        map: surfaceTexture("turf"),
+      }),
+      -35,
+      180,
+      -65,
+      65,
+      y,
+      -0.055,
+    ),
+  );
+  branches.forEach((p, i) =>
+    group.add(
+      sheet(
+        i ? "Teodoro" : "Silvia",
+        i ? octagon : tile,
+        p - 0.6,
+        p + 0.6,
+        -5,
+        -0.72,
+        y,
+      ),
+    ),
+  );
+  // The reference carries its brick edging straight through the T. Stop it
+  // at both corners so there is no raised line across the walking surface.
+  for (const [a, b] of [
+    [-25, -0.92],
+    [0.92, 5],
+  ])
+    group.add(
+      sheet(
+        "border",
+        material("guillermo-brick-border"),
+        join - 0.12,
+        join,
+        a,
+        b,
+        y,
+        0.005,
+      ),
+    );
+  const wall = data.guillermoPlanter;
+  const end = new THREE.Mesh(
+    new THREE.BoxGeometry(
+      wall.thickness,
+      wall.height + 0.35,
+      wall.from - g.from,
+    ),
+    material("guillermo-planter"),
+  );
+  end.name = "J2 planter return";
+  end.rotation.y = -Math.atan2(axis.az, axis.ax);
+  const [x, z] = at(wall.along, -(wall.from + g.from) / 2);
+  end.position.set(x, y(wall.along, -wall.from) + (wall.height - 0.35) / 2, z);
+  end.castShadow = end.receiveShadow = true;
+  group.add(end);
+  stage.getObjectByName("jorge-sign-letters")?.removeFromParent();
+  const stageWalls = jorgeWallRuns();
+  // Pale mortar at the foot of the planters, stopping at every sill.
+  for (const [a, b] of stageWalls)
+    group.add(
+      sheet("mortar", material("path-edge"), a, b, -1.11, -0.92, y, -0.012),
+    );
+  for (const o of [...stage.children]) {
+    const id = o.name.slice("jorge-".length);
+    // No unattached climbers on plain massing, no plaque lettering or sprites.
+    if (
+      /^(grass-|path|middle-path|west-flags|plaque$|guillermo-brick-border|climber|bougainvillea|.*strelitzia|olive)/.test(
+        id,
+      )
+    )
+      continue;
+    if (!o.userData.noDrape) {
+      const base = o.userData.base as P2 | undefined;
+      if (base) {
+        const [s, d] = local(...base);
+        const onPath = id.startsWith("cover-") && id !== "cover-green";
+        const support =
+          id === "hedge"
+            ? stageWalls.find(([a, b]) => s >= a && s <= b)
+            : undefined;
+        o.position.y +=
+          (support ? y((support[0] + support[1]) / 2, d) : y(s, d)) -
+          (onPath
+            ? 0.32
+            : /^(gateway(?!-hedge)|middle-portal|wall|kerb|west-kerb|hedge)/.test(
+                  id,
+                )
+              ? 0.3
+              : 0.085);
+      } else if (o instanceof THREE.Mesh) {
+        const p = o.geometry.getAttribute("position");
+        for (let i = 0; i < p.count; i++) {
+          const [s, d] = local(p.getX(i), p.getZ(i));
+          p.setY(
+            i,
+            y(s, d) +
+              p.getY(i) -
+              (id === "west-cross-flags"
+                ? 0.38
+                : id === "bed-soil"
+                  ? 0.085
+                  : 0.32),
+          );
+        }
+        o.geometry.computeVertexNormals();
+      }
+    }
+    group.add(o);
+  }
+  const blossoms = group.children.filter(
+    (o) => o.name === "jorge-guillermo-lantana",
+  );
+  for (let i = 0; i < 7 && blossoms.length; i++) {
+    const flower = blossoms[i % blossoms.length].clone();
+    const [x, z] = at(wall.along, -2.45 + i * 1.13);
+    flower.position.set(x, end.position.y + (wall.height + 0.35) / 2 - 0.08, z);
+    group.add(flower);
+  }
+  houses(group, y);
+  bindCoastMaterials(group);
+  group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
+  scene.add(group);
+  return {
+    group,
+    groundY: (x, z) => y(...local(x, z)),
+    walkable,
+    surfaceAt: () => "tile",
+    coverAt: () => 0,
+    airs: [],
+    lights: [],
+    emitters: [],
+    motes: buildMotes([]),
+  };
+}

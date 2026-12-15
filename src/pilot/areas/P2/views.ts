@@ -1,6 +1,7 @@
+import { beachViews } from "../B3/views";
 import type { HeroCam } from "../../area";
 
-export const coastBounds = { x0: -130, x1: 34, z0: 90, z1: 245 };
+export const coastBounds = { x0: -130, x1: 49, z0: 90, z1: 245 };
 export const coastViews: HeroCam[] = [
   {
     id: "P2",
@@ -79,4 +80,5 @@ export const coastViews: HeroCam[] = [
     fov: 62,
     note: "Grate at the lane handoff",
   },
+  ...beachViews,
 ];
