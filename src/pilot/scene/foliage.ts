@@ -428,8 +428,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const fork = WALK_FLOOR + 2.44;
     trunk(x, WALK_FLOOR + 0.25, z, x, fork, z, 0.046, 0.025);
     for (let k = 0; k < 8; k++) {
-      const [tx, tz] = toWorld(WALK, range(courtRng, 10, 12.8), side * range(courtRng, 0.23, 1.0));
-      const ty = range(courtRng, 3.24, 3.61);
+      // IMG_2202: one high bough from each root overlaps above the path.
+      // Provisional reach and height. Keep the same seeded draws for the beds.
+      const leader = k === 0;
+      const station = range(courtRng, 10, 12.8);
+      const across = side * range(courtRng, 0.23, 1.0);
+      const height = range(courtRng, 3.24, 3.61);
+      const [tx, tz] = leader
+        ? toWorld(WALK, side < 0 ? 10.48 : 11.06, side < 0 ? -.17 : .09)
+        : toWorld(WALK, station, across);
+      const ty = leader ? (side < 0 ? 3.5 : 3.38) : height;
       trunk(x, fork, z, tx, ty, tz, 0.021, 0.006);
       leafBall(tx, ty, tz, range(courtRng, 0.24, 0.43), 240, 2, leafS, 0.12,
         { col: () => magenta(courtRng), frac: 0.027, sc: bractS, size: 0.054 }, courtRng);
@@ -437,18 +445,21 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
 
   // IMG_2521, 2202: broken sprays trail from the overhead supports.
-  // No solid canopy across the opening. Keep the clear centreline.
+  // Provisional training: stagger the two canes in depth. Only fine twigs
+  // trail below the crown, leaving daylight above the paired gate.
   const tracery = mulberry32(2521);
   for (const side of [-1, 1]) {
     const [x,z] = toWorld(WALK, side < 0 ? 11.15 : 11.55, side * .94);
-    const [ex,ez] = toWorld(WALK, 10.28, side * .51);
+    const [ex,ez] = toWorld(WALK, side < 0 ? 10.35 : 10.83, side * .17);
     const ey = WALK_FLOOR + 2.75;
     trunk(x, WALK_FLOOR + 2.44, z, ex, ey, ez, .018, .009);
     for (let j = 0; j < 7; j++) {
       const t = .22 + .13 * j;
       const base = [x + (ex-x)*t, ey - .31*(1-t), z + (ez-z)*t] as const;
-      const [tx,tz] = toWorld(WALK, range(tracery,9.66,10.6), side * range(tracery,.12,.74));
-      const ty = range(tracery,2.77,3.17);
+      const reach = side < 0 ? 10.5 : 11;
+      const [tx,tz] = toWorld(WALK, reach + range(tracery,-.32,.32),
+        side * (.64 - .79*t + range(tracery,-.14,.14)));
+      const ty = range(tracery,2.82,3.13);
       trunk(...base, tx, ty, tz, .008, .002);
       for (let k = 0; k < 56 * D; k++) {
         const u = range(tracery,.18,1);
