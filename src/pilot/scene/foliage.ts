@@ -1,10 +1,11 @@
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import junction from "../../../data/elena_junction_details.json";
+import north from "../../../data/elena_north.json";
 import bedsSouth from "../../../data/elena_south_beds.json";
 import { lawns } from "./south";
 import { onPoolDeck } from "./poolPlan";
 import lawn from "../../../data/junction_lawns.json";
-import { toWorld, toLocal, type P2 } from "../util/geom";
+import { frameFrom, toWorld, toLocal, type P2 } from "../util/geom";
 import * as THREE from "three";
 import { mulberry32, range, type Rng } from "../util/rng";
 import { bark } from "../render/materials/surfaces";
@@ -491,20 +492,30 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
-  // IMG_2800: a continuous fan-palm bed below the corner tile sign.
+  // IMG_2800: small, staggered fans in front of the plaque and door.
+  // Provisional distance back from the junction, offset into the bed,
+  // crown height and mature frond scale. Keep the kerb and wall clear.
   const planting = mulberry32(3164);
-  for(let j=0;j<7;j++){
-    const s=1.45+j*0.64;
-    const x=-145.1-0.5036*s-1.32, z=52.7-0.864*s+0.77;
-    const y=range(planting,0.39,0.7);
-    trunk(x,0,z,x,y,z,0.095,0.073);
-    for(let i=0;i<19;i++) {
-      const tilt = range(planting,0.2,1.32);
-      // The leading fan opens along the kerb, showing the younger
-      // leaves behind. Provisional inclination from IMG_2800.
-      const outer = j === 0 && i === 2;
-      place(fanS,x,y,z,outer ? -.72 : -tilt,2.4*i+j+(outer ? .66 : 0),0,
-        range(planting,0.51,0.86),green(planting,2));
+  const {from, to} = north.lane;
+  const corner = frameFrom(to as P2,[to[0]-from[0],to[1]-from[1]]);
+  const palms = [
+    [1.98, 1.53, .57, .45],
+    [2.43, 1.56, .85, .53],
+    [2.85, 1.48, .60, .48],
+    [3.47, 1.57, .78, .57],
+    [4.05, 1.47, .49, .47],
+    [4.63, 1.58, .71, .54],
+    [5.21, 1.49, .54, .49],
+  ];
+  for (const [j,[s,c,height,spread]] of palms.entries()) {
+    const [x,z] = toWorld(corner,-s,c);
+    const y = height + range(planting,-.04,.04);
+    trunk(x,0,z,x,y,z,.078,.055);
+    for (let i=0; i<19; i++) {
+      // New spears stand upright over the older, outstretched tier.
+      const tilt = (i < 6 ? .15 : .66) + planting()*.61;
+      const size = spread * range(planting,.64,1.04);
+      place(fanS,x,y,z,-tilt,2.4*i+j,.19*Math.sin(3*j+i),size,green(planting,2));
     }
   }
   for(const side of [-1,1]) for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
