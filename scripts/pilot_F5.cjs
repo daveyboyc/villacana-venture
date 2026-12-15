@@ -113,7 +113,7 @@ async function probe([id, x0, z0, yaw, frames, minimum]) {
   const stop = [player.x, player.z];
   if (id === "W1") {
     const s = ((player.x + 194.62) * 0.859 - (player.z - 82.22) * 0.512) / k;
-    if (!(s >= 2 && s <= 2.5)) fail("Dali stop", player.x, world.groundY(...stop), player.z, s);
+    if (!(s >= -2.05 && s <= -1.65)) fail("Dali stop", player.x, world.groundY(...stop), player.z, s);
   }
   const reverse = travel(player, 0, -1, frames, minimum - 0.5, "reverse");
   const [at, start, end] =
@@ -190,7 +190,7 @@ async function main() {
     await browser.close();
     const out = fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(), "pilot-F5-"));
     console.log("W1 stills", out);
-    const suites = [["elena"], ["A1"], ["W1_views", out, "midday"], ["W2_route"]];
+    const suites = [["elena"], ["A1"], ["W1_views", out, "midday"], ["W2_route"], ["D2"]];
     if (fs.existsSync("scripts/pilot_T1.cjs") || fs.existsSync("scripts/pilot_T1_render.cjs"))
       suites.push(["T1"], ["T1_render"]);
     else console.log("T1 #405 pending, only W2 capacity checks available");

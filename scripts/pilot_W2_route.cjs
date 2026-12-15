@@ -198,8 +198,11 @@ const assert = require("node:assert/strict");
           trips.push(locate(player.x, player.z)[0]);
         }
       for (const s of [2, 12, 17, 25, 30, 33.4])
-        for (const c of [-1.06, 1.06]) if (world.walkable(...at(s, c))) errors.push(["private", s, c]);
-      if (world.walkable(...at(-0.1))) errors.push(["D2"]);
+        for (const c of [-1.06, 1.06]) {
+          const fork = s === 2 && c > 0;
+          if (world.walkable(...at(s, c)) !== fork) errors.push(["private or fork", s, c]);
+        }
+      if (!world.walkable(...at(-0.1)) || world.walkable(...at(-0.1, 1.2))) errors.push(["D2"]);
       const { buildW2 } = await import("/src/pilot/areas/W2/index.ts");
       const budgets = [];
       for (const density of [0.5, 0.8, 1]) {
