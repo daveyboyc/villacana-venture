@@ -7,6 +7,7 @@ import lawn from "../../../data/junction_lawns.json";
 import { toWorld, toLocal, type P2 } from "../util/geom";
 import * as THREE from "three";
 import { mulberry32, range, type Rng } from "../util/rng";
+import { bark } from "../render/materials/surfaces";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import { MeshBuilder } from "../util/mesh";
@@ -268,6 +269,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const vr = mulberry32(4242);
   const wires = new MeshBuilder();
   const trunks: THREE.BufferGeometry[] = [];
+  const eastWood: THREE.BufferGeometry[] = [];
   const palmTrunks: THREE.BufferGeometry[] = [];
   const hedgeCores: THREE.BufferGeometry[] = [];
   const obstacles: Obstacle[] = [];
@@ -364,7 +366,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       base.lerp(edge.fromBufferAttribute(pos, j + 2), shoots() ** 2);
       const yaw = Math.atan2(base.x - x, base.z - z) + range(shoots, -0.85, 0.85);
       const tilt = Math.PI / 2 - (base.y - centre) * 1.8 + range(shoots, -0.7, 0.7);
+      // IMG_2202: chartreuse sun-facing tips above deep green skirts.
+      const sun = THREE.MathUtils.smoothstep((base.y - centre) / (top - bottom), 0.11, 0.46);
       const tone = green(shoots, 1).multiplyScalar(range(shoots, 0.55, 1.22) + (base.y - centre) * 0.45);
+      tone.multiply(new THREE.Color(0.71 + 1.85 * sun, 0.77 + 1.21 * sun, 0.78 + 0.24 * sun));
       place(leafS, base.x, base.y, base.z, tilt, yaw, shoots() * 6.28, range(shoots, 0.06, 0.13), tone);
     }
   };
@@ -706,15 +711,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         for (let i = 1; i < path.length; i++) {
           const from = point(...path[i - 1]), to = point(...path[i]);
           const tip = radius * 0.79;
-          trunk(...from, ...to, radius, tip);
+          trunk(...from, ...to, radius, tip, eastWood);
           radius = tip;
           if (to[1] < 0.9) continue;
-          const leaves = Math.round(21 * D);
+          const leaves = Math.round(39 * D);
           for (let j = 0; j < leaves; j++) {
             const u = range(shoots, 0.25, 1);
             const [x, y, z] = from.map((v, axis) => v + u * (to[axis] - v));
             place(leafS, x, y, z, range(shoots, 0.2, 2.9), shoots() * 6.28,
-              shoots() * 6.28, range(shoots, 0.065, 0.13), green(shoots, 1));
+              shoots() * 6.28, range(shoots, 0.07, 0.155), green(shoots, 1));
           }
         }
       };
@@ -815,16 +820,45 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const [bedX, bedZ] = toWorld(WALK, -2.93, -0.24);
   if (!isWalkable(bedX, bedZ, 0.3)) {
     const branchRng = mulberry32(22031);
-    const fork = toWorld(WALK, -2.93, -0.14);
-    trunk(bedX, 0, bedZ, fork[0], 2.06, fork[1], .124, .096);
+    // The lower bole flares at the root and bends through a low lateral
+    // scaffold on one side. Keep the crown split above this branch.
+    const wood = (stations: [number, number, number, number][]) => {
+      const curve = new THREE.CatmullRomCurve3(stations.map(([a,c,y]) => {
+        const [x,z] = toWorld(WALK, a, c);
+        return new THREE.Vector3(x, y, z);
+      }));
+      const length = curve.getLength();
+      const segments = stations.length * 3;
+      const sides = 10;
+      const tube = new THREE.TubeGeometry(curve, segments, 1, sides);
+      const pos = tube.getAttribute("position"), normals = tube.getAttribute("normal");
+      const ring = new THREE.Vector3();
+      for (let i = 0; i <= segments; i++) {
+        const u = i / segments;
+        curve.getPointAt(u, ring);
+        const t = curve.getUtoTmapping(u, u * length) * (stations.length - 1);
+        const k = Math.min(stations.length - 2, Math.floor(t));
+        const radius = THREE.MathUtils.lerp(stations[k][3], stations[k + 1][3], t - k);
+        for (let j = 0; j <= sides; j++) {
+          const index = i * (sides + 1) + j;
+          const r = radius * (1 + .075 * Math.sin(6 * Math.PI * j / sides + 3 * u));
+          pos.setXYZ(index, ring.x + r * normals.getX(index), ring.y + r * normals.getY(index),
+            ring.z + r * normals.getZ(index));
+        }
+      }
+      eastWood.push(tube);
+    };
+    wood([[-2.93,-.24,0,.154],[-2.92,-.24,.32,.096],[-2.96,-.18,1.14,.107],
+      [-2.91,-.14,1.98,.117],[-2.94,-.07,2.25,.099],[-2.86,.36,2.56,.051],[-2.84,.58,2.95,.018]]);
+    wood([[-2.91,-.14,1.98,.086],[-2.88,-.44,2.16,.076],
+      [-2.86,-.88,2.24,.061],[-2.89,-1.12,2.39,.038],[-2.82,-1.29,2.74,.012]]);
     for (const sign of [-1, 1]) {
-      const elbow = toWorld(WALK, -2.89, sign * .54);
-      trunk(fork[0], 2.06, fork[1], elbow[0], 2.42, elbow[1], .082, .055);
+      const [ex,ez] = toWorld(WALK, -2.86, sign < 0 ? -.88 : .36);
       for (let i = 0; i < 5; i++) {
-        const [x,z] = toWorld(WALK, range(branchRng,-3.05,-2.32), sign * (.17+i*.31));
-        const y = range(branchRng,2.64,3.28);
-        trunk(elbow[0], 2.42, elbow[1], x, y, z, .04, .012);
-        leafBall(x, y, z, range(branchRng,.32,.59), 210, 2, leafS, .12, undefined, branchRng);
+        const [x,z] = toWorld(WALK, range(branchRng,-3.05,-2.32), sign * (.32+i*.29));
+        const y = range(branchRng,2.74,3.23);
+        trunk(ex, sign < 0 ? 2.24 : 2.56, ez, x, y, z, .035, .009, eastWood);
+        leafBall(x, y, z, range(branchRng,.23,.42), 164, 2, leafS, .135, undefined, branchRng);
       }
     }
   }
@@ -1023,6 +1057,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     group.add(mesh);
   };
   mergeAdd(trunks, M.bark, "trunks");
+  if (eastWood.length) mergeAdd(eastWood, bark(new THREE.Color(.064,.055,.046), "elena-east-bark"), "elena-east-wood");
   mergeAdd(palmTrunks, M.palmBark, "palm-trunks");
   mergeAdd(hedgeCores, M.foliageCore, "hedge-cores");
   mergeAdd(cores, M.foliageCore, "foliage-cores");

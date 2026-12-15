@@ -127,17 +127,22 @@ export function buildProps(M: Mats, archi: Architecture): Props {
       float south = 1.0 - step(0.0, dot(wp.xz - vec2(${WALK.ox},${WALK.oz}), vec2(${WALK.cx},${WALK.cz})));
       float grain = vnoise(wp * 135.);
       float patchiness = fbm3(wp * vec3(12.,17.,12.)) + .19*(grain-.5);
-      float lime = smoothstep(.54,.65,patchiness + .075*south - .28*height);
+      // Dry salt blooms concentrate on the lower south wall of the pot.
+      float lime = smoothstep(.58,.70,patchiness + .054*south - .41*height);
       vec3 clay = vec3(.30,.086,.041) * (.72 + .42*patchiness + .12*grain);
       s.albedo = mix(clay, vec3(.65,.53,.41), lime * mix(.15,.87,south));
-      s.albedo *= .51 + .49*smoothstep(.015,.115,height);
+      float lip = smoothstep(.411,.428,height) - smoothstep(.43,.447,height);
+      float shade = .43 + .57*smoothstep(.025,.135,height);
+      shade *= (1. - .33*lip) * (1. - .30*smoothstep(.37,.49,height));
+      s.albedo *= shade * mix(.76,.54,south);
       s.rough = .87;
       s.height = grain*.001 + lime*.0013;
       return s;
     }`,
   });
   const pot = (x: number, y: number, z: number, big: boolean, flower: PlantBall["flower"] = "none", glazed = false, hallSide = 0) => {
-    const m = hallSide && big ? new THREE.Mesh(hallPot, [hallClay, M.soil]) : new THREE.Mesh(glazed ? glazedPot : big ? potGeo : smallPot, glazed ? M.ceramicBlue : M.pot);
+    const m = hallSide ? new THREE.Mesh(hallPot, [hallClay, M.soil]) : new THREE.Mesh(glazed ? glazedPot : big ? potGeo : smallPot, glazed ? M.ceramicBlue : M.pot);
+    if (hallSide && !big) m.scale.set(.66, .64, .66);
     m.position.set(x, y + (hallSide ? 0.012 * (big ? 1 : 0.7) : 0.03), z);
     // terracotta saucer under every pot, with a dark damp ring
     const sc = new THREE.Mesh(saucerGeo, hallSide ? hallClay : M.pot);
