@@ -58,14 +58,14 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       b = e;
     }
   }
-  function leaf(p: V, a: number, l: number, rise: number, width: number, hue = 0) {
+  function leaf(p: V, a: number, l: number, rise: number, width: number, hue = 0, tint = random) {
     if (l < 0.001) return;
     const x = Math.cos(a),
       z = Math.sin(a);
     const q = p.clone().add(new V(x * l, rise, z * l));
     const mid = p.clone().lerp(q, 0.49);
     mid.y += l * 0.21;
-    skin.seed = hue + random();
+    skin.seed = hue + tint();
     for (const side of [-1, 1]) {
       const wing = mid.clone().add(new V(z * width * side, -width * 0.38, -x * width * side));
       const edge = p
@@ -266,6 +266,22 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       }
     }
   }
+  // IMG_2706: short, uneven curtains behind the roses. Start each
+  // pendant at an existing wall runner. Keep the timber gate clear.
+  const curtains = mulberry32(2706);
+  function pendant(node: V) {
+    let p = node;
+    const n = 3 + Math.floor(curtains() * 5);
+    for (let j = 0; j < n; j++) {
+      const q = p.clone().add(new V(curtains() * 0.13 - 0.065, -0.108, -0.027));
+      stem(p, q, 0.008, 0.006);
+      for (let k = 0; k < 6; k++) {
+        const len = 0.086 + curtains() * 0.105;
+        leaf(q, k * 2.4 + j, len, len * (curtains() - 0.72), len * 0.32, 0, curtains);
+      }
+      p = q;
+    }
+  }
   // Trained climbing stems. Terminal clusters share nodes with the finer twigs.
   function vine(root: V, tip: V, spread: V, colour: number) {
     const join = root.clone().lerp(tip, 0.68);
@@ -307,6 +323,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
         const q = tip.clone().addScaledVector(spread, (i * dir) / 12);
         q.y += 0.13 * Math.sin(i * 0.75) + 0.16 * Math.sin(i * 0.49 + root.x) - 0.095 * random();
         stem(p, q, 0.014);
+        if (q.z > 3 && q.x > 7.45 && q.x < 14.2 && i % 2 === 0) pendant(q);
         for (let k = 0; k < 6; k++) {
           const e = q
             .clone()
@@ -326,14 +343,18 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     [12.35, 3.32, 1],
     [16.63, 4.37, 0],
     [22, 4.33, 1],
-    [27.6, 1.29, 1],
   ])
     vine(
       new V(x, floor(x), c),
       new V(x, floor(x) + 2.06, c - 0.04),
-      new V(x > 27 ? 0.81 : x === 16.63 ? 1.34 : x === 22 ? 1.02 : 1.81, 0, 0),
+      new V(x === 16.63 ? 1.34 : x === 22 ? 1.02 : 1.81, 0, 0),
       f,
     );
+  // The narrow pocket in details.ts tops out at 0.961. Train the cane
+  // back over the plinth before it sends out the first lateral shoots.
+  const porchBend = new V(27.6, 1.19, 1.29);
+  stem(new V(27.6, 0.94, 0.925), porchBend, 0.035, 0.032);
+  vine(porchBend, new V(27.6, floor(27.6) + 2.06, 1.25), new V(0.81, 0, 0), 1);
   vine(new V(28.87, 0.86, -1.22), new V(28.68, 3.68, -1.19), new V(1.49, 0, 0), 1);
   // Train the gate vine above head height and shorten the return at the porch.
   vine(new V(33.73, 0.66, -2.05), new V(34.33, 3.38, -0.89), new V(0, 0, 1.32), 1);

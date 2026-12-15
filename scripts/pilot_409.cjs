@@ -26,6 +26,7 @@ const assert = require("node:assert/strict");
         const bins = new Map();
         const local = v => eva ? [v.x, v.z - offset(v.x)] : station(v.x, v.z);
         const bin = v => Math.floor(local(v)[0] * 10);
+        let pocket = false;
         let triangles = 0, roots = 0, widest = 0, clearance = Infinity;
         const misses = [], point = new Vector3(), nearest = new Vector3();
         function checkClearance(v) {
@@ -43,6 +44,11 @@ const assert = require("node:assert/strict");
             checkClearance(t.a);
             checkClearance(t.b);
             checkClearance(t.c);
+            // Check a bark edge passes through the actual porch soil top.
+            if (eva && t.a.x > 27.25 && t.a.x < 27.94 && t.a.y < 0.961 && t.c.y >= 0.961) {
+              const hit = t.a.clone().lerp(t.c, (0.961 - t.a.y) / (t.c.y - t.a.y));
+              if (hit.z > 0.875 && hit.z < 1.035) pocket = true;
+            }
             if (t.getArea() === 0) continue;
             const ends = [bin(t.a), bin(t.b), bin(t.c)];
             for (let j = Math.min(...ends) - 1; j <= Math.max(...ends) + 1; j++) {
@@ -51,6 +57,7 @@ const assert = require("node:assert/strict");
             }
           }
         }
+        if (eva && !pocket) throw Error("Eva porch cane misses the planter");
         const leaves = group.getObjectByName(eva ? "W2-leaves" : "W1-garden").geometry;
         const seen = new Set();
         for (const i of leaves.index.array) {
