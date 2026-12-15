@@ -1,3 +1,4 @@
+import { checkCapacity, limits } from "../../scene/surfaceTable";
 import * as THREE from "three";
 import { POST_COMMON, makePass, makeRT, runPass } from "./fullscreen";
 
@@ -5,7 +6,7 @@ const SHAFT_FRAG = /* glsl */ `
 #include <packing>
 uniform sampler2D tDepth; uniform sampler2D tShadow; uniform mat4 uInvViewProj; uniform mat4 uShadowMat; uniform vec3 uCam;
 uniform vec3 uSunDir; uniform vec3 uSunColor; uniform float uFrame; uniform float uGain; uniform float uBias; uniform float uHaze;
-uniform vec4 uAirA[4]; uniform vec4 uAirB[4]; uniform float uTime; uniform float uNear; uniform float uFar;
+uniform vec4 uAirA[${limits.air}]; uniform vec4 uAirB[${limits.air}]; uniform float uTime; uniform float uNear; uniform float uFar;
 varying vec2 vUv;
 ${POST_COMMON}
 float sh21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
@@ -24,7 +25,7 @@ float streaks(vec3 p){
 }
 float airDensity(vec3 p){
   float d = 0.0;
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < ${limits.air}; i++) {
     vec2 q = p.xz - uAirA[i].xy;
     float a = dot(q, uAirB[i].xy);
     float c = dot(q, vec2(-uAirB[i].y, uAirB[i].x));
@@ -36,7 +37,7 @@ float airDensity(vec3 p){
 /** Ray span [t0, t1] through the union of the dusty air boxes (t0 > t1 when the ray misses them all). */
 vec2 airSpan(vec3 o, vec3 d){
   float t0 = 1e9, t1 = -1e9;
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < ${limits.air}; i++) {
     if (uAirB[i].z <= 0.0) continue;
     vec2 ax = uAirB[i].xy; vec2 bx = vec2(-ax.y, ax.x);
     vec2 q = o.xz - uAirA[i].xy;
@@ -127,10 +128,11 @@ export class ShaftPass {
   private invVP = new THREE.Matrix4();
 
   constructor(w: number, h: number, steps: number, airs: AirBox[]) {
+    checkCapacity("shaft air boxes", airs.length, limits.air);
     this.rt = makeRT(w, h);
-    const a = [0, 1, 2, 3].map(() => new THREE.Vector4());
-    const b = [0, 1, 2, 3].map(() => new THREE.Vector4());
-    airs.slice(0, 4).forEach((box, i) => {
+    const a = Array.from({ length: limits.air }, () => new THREE.Vector4());
+    const b = Array.from({ length: limits.air }, () => new THREE.Vector4());
+    airs.forEach((box, i) => {
       a[i].set(box.cx, box.cz, box.halfLen, box.halfWidth);
       b[i].set(box.ax, box.az, box.density, box.height);
     });
