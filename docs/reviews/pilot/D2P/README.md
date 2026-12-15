@@ -1,8 +1,8 @@
-# Pintor Dalí car park · initial inventory
+# Pintor Dalí car park · placement inventory and draft checks
 
 [#434](https://github.com/daveyboyc/villacana-venture/issues/434) · D2P · evidence stage · pilot base `0f63780e9d2e501142ca50e52461ab5af826efaa`
 
-The road belongs to [#385](https://github.com/daveyboyc/villacana-venture/issues/385). This inventory compares the reference model against [the proposed road](https://github.com/daveyboyc/villacana-venture/tree/c8160f8600337617f72e0f31861605928b10be04/src/pilot/areas/D2). Recheck the integrated road before placing anything. No placement approval or new scene assets in this first pass.
+The road belongs to [#385](https://github.com/daveyboyc/villacana-venture/issues/385). This inventory compares the reference model against [the proposed road](https://github.com/daveyboyc/villacana-venture/tree/c8160f8600337617f72e0f31861605928b10be04/src/pilot/areas/D2). The host landed in #433 at `03a73cc`. The draft integrates D2P with the host after its ground is built. No placement approval.
 
 ## Cervantes to Eva
 
@@ -27,4 +27,36 @@ The last stripe lands at 44.16 m. The straight shoulder ends at 44 m. Check the 
 - D2 already provides markings, hedge, tree screen and lamps. Compare the mesh and plinth openings in IMG_2269/2270 and foliage in IMG_2987/2988 before adding short exposed fence sections or individual trees. Check for duplicate trunks, lamps and floating bases. Use IMG_3082/3086 for the planted strip and bollards.
 - [#389](https://github.com/daveyboyc/villacana-venture/issues/389) owns the other road sections. Defer placement there until the corresponding bay outlines and levels exist. Preserve the coastal pedestrian gate and check the turning area against IMG_2284/2296/2989.
 - [Photo requests](../../../../data/photo_requests.json) remain open for the northern stretch, north arch step, Eva–Patricia retaining kerb and west patios. [#131](https://github.com/daveyboyc/villacana-venture/issues/131) owns the wider source audit.
-- Next review requires original-image and Inspect comparisons, plan overlays and level checks. Reserve D2 and shared integration files before changing the host. Recheck both directions and the Eva fork with the D2 and F5 runners.
+
+## Draft implementation
+
+The four vehicles use the procedural reference kit with external loading disabled. The full vehicle length including both bumpers is capped at 4.18 m. The centres sit 4.29 m inland. The forward and reverse orientations follow the reference inventory, with the road slope rotated into each vehicle's local frame.
+
+Projected metres in the D2 frame using the reference dimensions, bumper and mirror extents, scale cap and road grade. These calculations need the rendered mesh checks below.
+
+| Bay | Station | Near bumper | Far bumper | Mirror to stripe centre | Floor height |
+|---|---:|---:|---:|---:|---:|
+| 2 | 8.200 | 2.200 | 6.380 | 0.310 | 0.844 |
+| 5 | 15.640 | 2.230 | 6.350 | 0.260 | 0.837 |
+| 9 | 25.560 | 2.200 | 6.380 | 0.316 | 0.828 |
+| 13 | 35.480 | 2.230 | 6.350 | 0.260 | 0.818 |
+
+
+Existing high lanterns, kerbs, tree screen and collision remain with D2. Two estimated hedge gaps expose mesh at stations 12–17 and 35–38 m. The five low globe lights follow the reference stations at 8.75 m inland. Three clumps of folded leaves stand at 6.4, 13.5 and 19.7 m on the grass strip. Their roots sample the actual host lawn. Confirm ground contact, sightlines, shadows and the spacing of the lamp bases in both lighting modes. Keep additional Eva corner fittings and the distant seaward details pending field confirmation.
+
+## Reproduction and remaining gates
+
+Run the following against Vite in a clean checkout. For baseline pictures use the same runner against the unchanged #433 merge at `03a73cc` with `before` in place of `after`.
+
+```sh
+export PILOT_BASE=http://127.0.0.1:4731
+export PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium
+node scripts/pilot_D2P.cjs /tmp/dali midday after
+node scripts/pilot_D2P.cjs /tmp/dali golden after
+node scripts/pilot_F5.cjs
+```
+
+
+The capture script records eight views, five synchronised frame samples per view and draw calls after warm-up. Compare before and after on the same system. Software rendering alone cannot verify mobile performance. The script checks four tyre contacts per car and runs the existing D2 player checks after capture. The F5 suite covers adjacent routes.
+
+A reviewed coverage, layout, host levels and existing filler provisionally. B reviewed source changes. The integrated renders, Inspect with details, frame deltas, route checks and final independent decisions are pending.
