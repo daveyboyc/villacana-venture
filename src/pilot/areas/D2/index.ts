@@ -37,6 +37,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   return s;
 }`,
   });
+  asphalt.name = "asphalt";
   const batches = new Map<THREE.Material, MeshBuilder>();
   function batch(mat: THREE.Material) {
     if (!batches.has(mat)) batches.set(mat, new MeshBuilder());
