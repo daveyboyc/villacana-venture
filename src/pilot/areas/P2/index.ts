@@ -1,3 +1,4 @@
+import { addBeach } from "../B3";
 import { addDetails } from "./details";
 import { gate } from "../../../../data/seafront_fence.json";
 import { addContext } from "./context";
@@ -110,12 +111,14 @@ export async function buildCoast(
   const boundary = [...coastalOuterApron!, coastalOuterApron![0]];
   const lawn = garden(sea.edge, (x, z) => {
     const h = inland(x, z);
-    if (!pointInRing(x, z, boundary) && distance(boundary, x, z) > 1.6) return h;
+    if (!pointInRing(x, z, boundary) && distance(boundary, x, z) > 1.6)
+      return h;
     return Math.min(h, apronY(x, z) - 0.1);
   });
   lawn.name = "paseo-inland-ground";
   stage.add(lawn);
   addContext(stage, map, inland);
+  const beach = addBeach(stage, sf, sea.y);
   const water = new THREE.Mesh(
     new THREE.PlaneGeometry(1200, 1200).rotateX(-Math.PI / 2),
     new THREE.MeshStandardMaterial({ color: 0x328c9c, roughness: 0.34 }),
@@ -142,9 +145,24 @@ export async function buildCoast(
     new THREE.Vector3(),
     new THREE.Vector3(0, -1, 0),
   );
-  const groundY = (x: number, z: number) => {
+  const beachSurfaces = [...surfaces, ...beach.surfaces];
+  const groundHit = (x: number, z: number) => {
     down.ray.origin.set(x, 20, z);
-    return down.intersectObjects(surfaces, false)[0]?.point.y ?? inland(x, z);
+    return down.intersectObjects(
+      beach.walkable(x, z) ? beachSurfaces : surfaces,
+      false,
+    )[0];
+  };
+  const groundY = (x: number, z: number) =>
+    groundHit(x, z)?.point.y ?? inland(x, z);
+  const surfaceAt: World["surfaceAt"] = (x, z) => {
+    if (!beach.walkable(x, z)) return "tile";
+    const o = groundHit(x, z)?.object;
+    if (o?.name === "barraka-beach-sand") return "pebble";
+    return o?.parent?.name === "barraka-boardwalk" ||
+      o?.name.startsWith("aisle-")
+      ? "deck"
+      : "tile";
   };
   const walls = [
     ...coastalWallRings(),
@@ -181,6 +199,7 @@ export async function buildCoast(
       across < -0.45 && across > -3.8 && Math.abs(dx * ax + dz * az) < 0.75;
     if (
       !insideView &&
+      !beach.walkable(x, z) &&
       distance(line, x, z) > sf.paseo.width / 2 - 0.3 &&
       !pointInRing(x, z, coastalOuterApron!) &&
       !pointInRing(x, z, coastalParkingEnd)
@@ -197,7 +216,7 @@ export async function buildCoast(
     group,
     groundY,
     walkable,
-    surfaceAt: () => "tile",
+    surfaceAt,
     coverAt: () => 0,
     airs: [],
     lights: [],
