@@ -944,9 +944,14 @@ export function buildArchitecture(M: Mats): Architecture {
       for (const y0 of [0.02, 0.82, 1.90]) face(leaf, -0.34, 0.34, 0.007, 0.026, y0, y0 + 0.08);
       for (let k = 0; k < 6; k++) {
         const u = -0.33 + k * 0.11;
-        // Separate boards stop at each rail.
-        for (const [y0,y1] of [[.10,.82],[.90,1.90]])
+        // IMG_2537: a negative timber seed carries the inset board height
+        // for the local contact shadow in timber(). Leave the rails unmarked.
+        const priorSeed = leaf.seed;
+        for (const [y0,y1] of [[.10,.82],[.90,1.90]]) {
+          if (northWestBay) leaf.seed = -(y1-y0);
           face(leaf, u, u + .106, .008, .017, y0, y1);
+        }
+        leaf.seed = priorSeed;
       }
       face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
       for (const off of [-0.11, 0, 0.11]) {

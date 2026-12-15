@@ -975,6 +975,17 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     * (1.-smoothstep(2.45,2.7,wp.y));
   c = mix(c, c * .34 + vec3(.036,.012,.005),door);
   s.albedo = c;
+  // Only the north-west Elena inset boards carry a negative height seed.
+  // Metric UVs run from zero on every board. The narrow channels between
+  // boards catch less light than the surrounding stile and rail edges.
+  if (vPSeed < 0.) {
+    float rail = min(uv.y,-vPSeed-uv.y);
+    float joint = min(uv.x,.106-uv.x);
+    float shade = 1.-smoothstep(.004,.030,rail);
+    float bevel = 1.-smoothstep(.001,.009,joint);
+    s.albedo *= .83;
+    s.ao = (1.-.55*shade)*(1.-.37*bevel);
+  }
   s.rough = 0.48 + 0.2 * grain - .16*door;
   s.height = rings * 0.0004 + grain * 0.0008;
   s.clear = 0.35 * (1.0 - bleach);
