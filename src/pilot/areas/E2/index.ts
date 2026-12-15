@@ -314,13 +314,81 @@ export function buildEva(scene: T.Scene): Omit<World, "arch" | "mats"> {
   box("grate", 17.37, 0.33, 0.38, 0.025, 0.38, -0.021, brick);
   for (let i = 0; i < 8; i++)
     box("slot", 17.37, 0.18 + i * 0.042, 0.31, 0.01, 0.018, 0, iron);
+  // IMG_2493–95: dress only the observed stretch of the west wall.
+  // The plaque and the covered passage beyond it are not located well
+  // enough to cut an opening in the registry.
+  sheet(-1.17, -0.6, 27, 39, stone, 0.4);
+  sheet(0.6, 0.94, 31.78, 38.52, stone, 0.4);
+  sheet(30.5, 31.935, -0.72, -0.6, stone, 0.4);
+  sheet(16.77, 18.45, 0.6, 1.12, stone, 0.4);
+  for (const i of [0, 1]) {
+    box(
+      "riser",
+      -0.872 - i * 0.194,
+      37.32,
+      0.49 - i * 0.194,
+      0.19 + i * 0.13,
+      1,
+      -0.07,
+    );
+    box(
+      "nosing",
+      -0.872 - i * 0.194,
+      37.32,
+      0.49 - i * 0.194,
+      0.036,
+      1,
+      0.11 + i * 0.13,
+      brick,
+    );
+  }
+  for (const d of [36.42, 33.84]) {
+    box("tub", -0.89, d, 0.49, 0.39, 0.67, -0.07);
+    box("soil", -0.89, d, 0.38, 0.05, 0.55, 0.28, soil);
+    for (let i = 0; i < 5; i++) {
+      crown(
+        -0.89,
+        d + 0.09 * (i - 2),
+        0.28 + 0.09 * Math.sin(i),
+        0.186,
+        grade(-0.89, d) + 0.48,
+        i,
+      );
+    }
+    box("vine", -0.98, d, 0.052, 2.41, 0.053, 0.32, soil);
+    for (let i = 0; i < 15; i++) {
+      crown(
+        -0.97,
+        d + (0.29 * Math.sin(i) * i) / 15,
+        0.19,
+        0.13 + i * 0.009,
+        grade(-0.98, d) + 0.64 + i * 0.158,
+        i,
+      );
+    }
+  }
+  const shutter = paint(0x653320);
+  box("shutter", -1.09, 31.8, 0.11, 1.32, 0.85, 0.83, shutter);
+  box("sill", -0.93, 31.8, 0.45, 0.084, 1.06, 0.79);
+  box("cap", -0.93, 31.8, 0.45, 0.1, 1.06, 2.14);
+  for (let i = 0; i < 9; i++)
+    box("grille", -0.747, 31.38 + i * 0.105, 0.018, 1.35, 0.018, 0.83, iron);
+  for (const y of [0.91, 1.48, 2.08])
+    box("rail", -0.747, 31.8, 0.02, 0.025, 0.93, y, iron);
+  box("bracket", -0.93, 31.11, 0.48, 0.054, 0.052, 2.08, iron);
+  box("lantern", -0.763, 31.11, 0.168, 0.295, 0.169, 2.08, paint(0xfcebc9));
+  box("shade", -0.763, 31.11, 0.255, 0.062, 0.255, 2.35, iron);
+  box("cover", 0.235, 35.64, 0.53, 0.02, 0.349, -0.017, brick);
+  box("channel", -0.31, 36.64, 0.4, 0.02, 0.127, -0.017, brick);
+  for (let i = 0; i < 11; i++)
+    box("slot", -0.49 + 0.036 * i, 36.64, 0.016, 0.009, 0.105, -0.003, iron);
   // IMG_2728/9, brick nosings and a small private garden, no public route.
   for (let i = 0; i < 3; i++) {
     box(
       "tread",
-      31.9,
+      31.255,
       -0.865 - i * 0.32,
-      2.65,
+      1.36,
       0.21 + i * 0.135,
       0.32,
       -0.08,
@@ -328,15 +396,25 @@ export function buildEva(scene: T.Scene): Omit<World, "arch" | "mats"> {
     );
     box(
       "brick",
-      31.9,
+      31.255,
       -0.75 - i * 0.32,
-      2.65,
+      1.36,
       0.055,
       0.091,
       0.091 + i * 0.135,
       brick,
     );
   }
+  // Private ramp abuts the nosings, terminating at the raised lawn.
+  const ramp = new T.BoxGeometry(1.29, 0.48, 1.065);
+  const p = ramp.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const run = 0.5325 - p.getZ(i);
+    if (p.getY(i) > 0) p.setY(i, (run / 1.065) * 0.4);
+    ramp.attributes.uv.setXY(i, (p.getX(i) + 0.645) / 3.44, run / 3.44);
+  }
+  ramp.computeVertexNormals();
+  mesh("private ramp", ramp, square, 32.58, grade(32.58, -1), -1.1325);
   box("private lawn", 31.9, -2.88, 2.65, 0.47, 2.43, -0.07, greens[2]);
   bindCoastMaterials(group);
   group.add(new T.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
