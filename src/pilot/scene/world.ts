@@ -10,6 +10,7 @@ import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
 import { atGrille, b0Run, w1Walk } from "../areas/W1/plan";
 import { streetTiles } from "../areas/W2/views";
+import { evaSteps, nose } from "../areas/W2/steps";
 import { buildW2 } from "../areas/W2";
 import { access, axis as evaAxis } from "../areas/W2/plan";
 import sw from "../../../data/middle_pool_steps.json";
@@ -139,7 +140,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   upper.quad(miguelMouth(-MIGUEL_HW),miguelMouth(MIGUEL_HW),miguelMouth(MIGUEL_HW,true),miguelMouth(-MIGUEL_HW,true));
   // Southwest approach: IMG_2333 has steps only on the north half.
   strip(EVA,0,sw.end,-0.64,sw.across[0],0,0.5);
-  sw.risers.forEach((a,i) => strip(EVA,a,sw.risers[i+1] ?? sw.end,sw.across[0],sw.across[1],0.5*(i+1)/sw.risers.length));
+  sw.risers.forEach((a,i) => strip(EVA,a+nose,sw.risers[i+1] ?? sw.end,sw.across[0],sw.across[1],0.5*(i+1)/sw.risers.length));
+  group.add(evaSteps(M));
   const inner = LANES.find(l => l.id === "miguel-inner")!;
   for(let i=1;i<inner.pts.length;i++){
     const [x,z]=inner.pts[i-1], [bx,bz]=inner.pts[i];
