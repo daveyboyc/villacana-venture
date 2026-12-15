@@ -425,6 +425,11 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   float blur = clamp(g_fw*.45,.006,.047);
   float motif = 1.-smoothstep(.005,.021+blur,band);
   vec3 filtered = mix(vec3(.38,.313,.223),cream,.92*motif*resolved(.36));
+  // Preserve groups of related stone tones as the individual pebbles
+  // fall below one pixel. Fade each band before it starts shimmering.
+  float grouping = (vnoise2(m*13.)-.5)*(1.-smoothstep(.034,.08,g_fw));
+  grouping += (vnoise2(m*6.)-.5)*(1.-smoothstep(.075,.16,g_fw));
+  filtered *= 1.+.32*grouping;
   return mix(filtered,mix(mortar,rock,stone),detail);
 }
 vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
@@ -976,10 +981,12 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   c = mix(c, c * .34 + vec3(.036,.012,.005),door);
   s.albedo = c;
   // Only the north-west Elena inset boards carry a negative height seed.
-  // Metric UVs run from zero on every board. The narrow channels between
+  // Vertical UVs start at the absolute base height. The channels between
   // boards catch less light than the surrounding stile and rail edges.
   if (vPSeed < 0.) {
-    float rail = min(uv.y,-vPSeed-uv.y);
+    float bottom = ${gl(WALK_FLOOR + THRESHOLD)} + (-vPSeed > .85 ? .90 : .10);
+    float localY = uv.y-bottom;
+    float rail = min(localY,-vPSeed-localY);
     float joint = min(uv.x,.106-uv.x);
     float shade = 1.-smoothstep(.004,.030,rail);
     float bevel = 1.-smoothstep(.001,.009,joint);
