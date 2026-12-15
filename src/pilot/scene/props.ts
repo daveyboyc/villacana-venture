@@ -128,9 +128,9 @@ export function buildProps(M: Mats, archi: Architecture): Props {
       float grain = vnoise(wp * 135.);
       float patchiness = fbm3(wp * vec3(12.,17.,12.)) + .19*(grain-.5);
       // Dry salt blooms concentrate on the lower south wall of the pot.
-      float lime = smoothstep(.58,.70,patchiness + .054*south - .41*height);
-      vec3 clay = vec3(.30,.086,.041) * (.72 + .42*patchiness + .12*grain);
-      s.albedo = mix(clay, vec3(.65,.53,.41), lime * mix(.15,.87,south));
+      float lime = smoothstep(.57,.68,patchiness + .102*south - .25*height);
+      vec3 clay = vec3(.25,.067,.032) * (.65 + .49*patchiness + .19*grain);
+      s.albedo = mix(clay, vec3(.65,.53,.41), lime * mix(.11,.94,south));
       float lip = smoothstep(.411,.428,height) - smoothstep(.43,.447,height);
       float shade = .43 + .57*smoothstep(.025,.135,height);
       shade *= (1. - .33*lip) * (1. - .30*smoothstep(.37,.49,height));

@@ -11,7 +11,7 @@ import { bark } from "../render/materials/surfaces";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import { MeshBuilder } from "../util/mesh";
-import { INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR, WALK_GARDEN } from "./site";
+import { INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR, WALK_GARDEN, WALK_COURT } from "./site";
 
 /** Accumulates instance transforms and colours for one geometry, then emits an InstancedMesh. */
 class Scatter {
@@ -350,7 +350,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const shape = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), a === 8.25 ? 0.72 : 0.51);
     for (let i = 0; i < pos.count; i++) {
       const u = pos.getX(i), v = pos.getY(i), w = pos.getZ(i);
-      const noise = 1 + 0.068 * Math.sin(u * 7 + v * 6 + w * 5 + a * c);
+      // Broader shoulders and irregular new growth on the untrimmed front pair.
+      const ripple = Math.sin(u * 7 + v * 6 + w * 5 + a * c);
+      const noise = a === 8.25
+        ? 1 + 0.095 * ripple + 0.075 * Math.cos(10 * w - 5 * u + c) + 0.08 * v
+        : 1 + 0.047 * ripple;
       const [px, pz] = toWorld(WALK, a + shape(u) * length * noise,
         c + lean * v + shape(w) * width * noise * (0.94 + 0.1 * v));
       pos.setXYZ(i, px, centre + (shape(v) * noise + lean * w * 2) * (top - bottom) / 2, pz);
@@ -369,16 +373,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       // IMG_2202: chartreuse sun-facing tips above deep green skirts.
       const sun = THREE.MathUtils.smoothstep((base.y - centre) / (top - bottom), 0.11, 0.46);
       const tone = green(shoots, 1).multiplyScalar(range(shoots, 0.55, 1.22) + (base.y - centre) * 0.45);
+      // The front pair is under the arch, with only the tips catching skylight.
+      if (a === 8.25) tone.multiplyScalar(0.57 + 0.23 * sun);
       tone.multiply(new THREE.Color(0.71 + 1.85 * sun, 0.77 + 1.21 * sun, 0.78 + 0.24 * sun));
-      place(leafS, base.x, base.y, base.z, tilt, yaw, shoots() * 6.28, range(shoots, 0.06, 0.13), tone);
+      place(leafS, base.x, base.y, base.z, tilt, yaw, shoots() * 6.28, range(shoots, 0.055, i % 9 === 0 ? 0.19 : 0.12), tone);
     }
   };
-  clipped(8.25, -1, 0.49, 1.41, 0.38, 0.39, -0.035, 1300);
-  clipped(8.25,  1, 0.47, 1.22, 0.39, 0.44,  0.049, 1300);
-  clipped(9.55, -0.91, 0.34, 0.94, 0.39, 0.28, -0.02, 800);
-  clipped(10.08, 0.92, 0.35, 1.39, 0.53, 0.34, 0.02, 1250);
-  clipped(11.15, -0.93, 0.35, 0.88, 0.42, 0.26, 0.015, 750);
-  clipped(11.55, 0.94, 0.35, 1.46, 0.54, 0.32, -0.03, 1250);
+  // IMG_2202: provisional crown spans. The box hedges almost meet along
+  // each wall, leaving the central view to the ironwork unobstructed.
+  clipped(8.25, -1, 0.49, 1.36, 0.41, 0.42, -0.065, 1450);
+  clipped(8.25,  1, 0.47, 1.16, 0.42, 0.47,  0.087, 1450);
+  clipped(9.55, -0.91, 0.34, 1.22, 0.72, 0.31, -0.02, 1300);
+  clipped(10.08, 0.92, 0.35, 1.37, 0.73, 0.37, 0.02, 1550);
+  clipped(11.15, -0.93, 0.35, 1.36, 0.73, 0.30, 0.015, 1300);
+  clipped(11.55, 0.94, 0.35, 1.48, 0.68, 0.36, -0.03, 1500);
 
   // IMG_2202 / 2521: slender leaves rise from the existing crown
   // before bending towards the floor. Each strip shares the same root.
@@ -391,16 +399,25 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const strip = strap.getAttribute("position");
   for (let j = 0; j < strip.count; j++) {
     const t = Math.floor(j / 2) / 9;
-    strip.setXYZ(j, strip.getX(j) * 0.03 * (1 - t ** 2),
-      0.31 * t - 1.26 * t * t, 0.43 * (1 - (1 - t) ** 3));
+    strip.setXYZ(j, strip.getX(j) * 0.043 * (1 - t ** 3),
+      0.26 * t - 1.06 * t * t, 0.45 * (1 - (1 - t) ** 2));
   }
   strap.computeVertexNormals();
   const straps = new Scatter(strap, M.fronds);
   const blades = mulberry32(2519);
   for (let k = 0; k < 86; k++) {
-    place(straps, yuccaX, crown, yuccaZ, range(blades, -0.09, 0.14), k * 2.4,
-      range(blades, -0.08, 0.08), range(blades, 0.55, 1.06),
-      green(blades, 2).multiplyScalar(range(blades, 0.72, 1.85)));
+    // New inner blades rise above the fountain of older drooping leaves.
+    const upright = k % 5 === 0;
+    const pitch = upright ? range(blades, -1.65, -1.16) : range(blades, -0.41, 0.18);
+    const yaw = k * 2.4;
+    const roll = range(blades, -0.42, 0.42);
+    const size = upright ? range(blades, 0.39, 0.69) : range(blades, 0.70, 1.14);
+    // Shorten blades facing the south wall, keeping each tip clear of plaster.
+    const across = WALK.cx * Math.sin(yaw) + WALK.cz * Math.cos(yaw);
+    const reach = -across * (0.45 * Math.cos(pitch) - 0.8 * Math.sin(pitch));
+    const clearance = (WALK_COURT.hw - 0.97) / Math.max(0.01, reach);
+    place(straps, yuccaX, crown, yuccaZ, pitch, yaw, roll, Math.min(size, clearance),
+      green(blades, 2).multiplyScalar(range(blades, 0.32, 1.02)));
   }
   // Preserve the existing overhead branch layout.
   for (let k = 0; k < 58 * 5; k++) courtRng();
