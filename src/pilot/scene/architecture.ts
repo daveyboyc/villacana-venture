@@ -325,16 +325,21 @@ function shutter(B: Builders, box: Box6, u0: number, u1: number, y0: number, y1:
 }
 
 /** Projecting window grille (reja) with a cornice and a tile ledge (IMG_2461, IMG_2686). */
-function reja(B: Builders, box: Box6, uc: number, w: number, y0: number, y1: number, depth: number): void {
+function reja(B: Builders, box: Box6, uc: number, w: number, y0: number, y1: number, depth: number, insetMounts = false): void {
   const hw = w / 2 + 0.06;
   const bar = 0.016;
+  // The west court frame is mounted directly in the two plaster cheeks.
+  const seat = insetMounts ? -.005 : .01;
   for (let u = uc - hw + 0.05; u <= uc + hw - 0.04; u += 0.105) box(B.ironG, u - bar / 2, u + bar / 2, depth - bar, depth, y0 - 0.02, y1 + 0.02);
   for (const y of [y0 + 0.05, (y0 + y1) / 2, y1 - 0.05]) {
     box(B.ironG, uc - hw, uc + hw, depth - bar * 1.4, depth + 0.004, y - 0.012, y + 0.012);
-    box(B.ironG, uc - hw - 0.01, uc - hw + 0.01, 0.01, depth, y - 0.01, y + 0.01);
-    box(B.ironG, uc + hw - 0.01, uc + hw + 0.01, 0.01, depth, y - 0.01, y + 0.01);
+    box(B.ironG, uc - hw - 0.01, uc - hw + 0.01, seat, depth, y - 0.01, y + 0.01);
+    box(B.ironG, uc + hw - 0.01, uc + hw + 0.01, seat, depth, y - 0.01, y + 0.01);
   }
-  for (let y = y0 + 0.2; y < y1 - 0.1; y += 0.3) {
+  if (insetMounts) {
+    for (const u of [uc-hw,uc+hw])
+      box(B.ironG,u-.008,u+.008,depth-bar,depth,y0-.02,y1+.02);
+  } else for (let y = y0 + 0.2; y < y1 - 0.1; y += 0.3) {
     box(B.ironG, uc - hw - 0.008, uc - hw + 0.008, 0.02, depth, y - 0.008, y + 0.008);
     box(B.ironG, uc + hw - 0.008, uc + hw + 0.008, 0.02, depth, y - 0.008, y + 0.008);
   }
@@ -897,7 +902,7 @@ export function buildArchitecture(M: Mats): Architecture {
   courtWall(B.stucco, 12.33,12.71,-reveal,0,0,.82);
   courtWall(B.stucco, 12.33,12.71,-reveal,0,2.46,3.4);
   courtWall(B.timberDark,12.33,12.71,-reveal,-.12,.82,2.46);
-  reja(B,courtWall,12.52,.38,.85,2.43,.095);
+  reja(B,courtWall,12.52,.38,.85,2.43,.095,true);
   // IMG_2202 and IMG_2361: paired iron gates across the private entry.
   const step = gate.opening / 2 + gate.pierWidth / 2;
   // The centre pier is about 7–8% of the framed opening in both photos.
