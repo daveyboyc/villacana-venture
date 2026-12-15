@@ -42,3 +42,20 @@ npm run test:layout
 Reviewer A compared the map, photographs, grades and generated views. The initial lamps fell inside parking stalls. The revised feet clear the painted kerb by 6 cm. On `d522d38` the reviewer passed provisional detail and the open turn. The effective fork width grows from 1.45 to 1.83 m across the first 0.56 m. A later finish correction carries the Eva mulch into the crescent. The rounded profile is still an estimate. No second drain was inferred.
 
 Reviewer B found an exposed wedge beneath the road seen from Eva and two bare cuts around the W1 apron. The revised low, reverse and approach views passed the construction retest. B ran an additional 81 pairs of probes straddling the curved collision margin, nine longitudinal rays and both loops. All 1,987 floor samples passed in the isolated test. Repetition in the crowns and distant road scenery remains visible. The local tests used software Chromium. Physical phones and thermal performance remain untested.
+
+## Integrated result
+
+Scene revision `05c091f148b7d8036b3d0e15c721ee244b9a9ec3` includes the ground capacity and middle pool changes on pilot `0f63780e9d2e501142ca50e52461ab5af826efaa`. The dedicated D2 geometry adds no shared ground records. T1 capacity fixtures passed. The production build, placement check, Dalí threshold and Eva source tests passed. The separate layout suite stops at the previously documented 0.16 m Jorge arch result. Assertions after that point are unverified.
+
+The actual pilot world completed both loops in 6,746 updates with one initial spawn, no resets. All 1,906 samples passed within 0.001 mm of player ground. This measures software agreement only. Eight torso rays, fork direction, lateral exclusions and unsteered motion passed. D2 and D2R travel at least 45 m. D2E travels at least 8 m. Run `node scripts/pilot_F5.cjs` on a clean branch to include the adjacent walkthroughs and shader tests. See [PR #433](https://github.com/daveyboyc/villacana-venture/pull/433) for the final tree and decisions.
+
+| Direction | Starting pilot | Midday | Golden hour |
+| --- | --- | --- | --- |
+| south | [Before](views/before-south.jpg) | [Midday](views/after-south.jpg) | [Golden](views/golden-south.jpg) |
+| north | [Before](views/before-north.jpg) | [Midday](views/after-north.jpg) | [Golden](views/golden-north.jpg) |
+| W1 | [Before](views/before-W1.jpg) | [Midday](views/after-W1.jpg) | [Golden](views/golden-W1.jpg) |
+| W2 | [Before](views/before-W2.jpg) | [Midday](views/after-W2.jpg) | [Golden](views/golden-W2.jpg) |
+| fork | [Before](views/before-fork.jpg) | [Midday](views/after-fork.jpg) | [Golden](views/golden-fork.jpg) |
+| inset | [Before](views/before-inset.jpg) | [Midday](views/after-inset.jpg) | [Golden](views/golden-inset.jpg) |
+| return | [Before](views/before-return.jpg) | [Midday](views/after-return.jpg) | [Golden](views/golden-return.jpg) |
+| low | No earlier low view | [Midday](views/after-low.jpg) | [Golden](views/golden-low.jpg) |
