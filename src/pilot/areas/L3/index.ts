@@ -1,0 +1,358 @@
+import { borders } from "./planting";
+import * as T from "three";
+import plan from "../../../../data/south_pool.json";
+import { approach } from "../../../../data/door_sills.json";
+import {
+  approachBase,
+  approachInner,
+  approachSurface,
+} from "../../../door-sills";
+import { photoTexture, surfaceTexture } from "../../../materials";
+import { poolLevelPoint } from "../../../pool-levels";
+import { outlineRing, surfaceGeometry, smoothLine } from "../../../smooth-path";
+import { tallPalm } from "../../../spiky-trees";
+import {
+  addSouthPoolPassage,
+  passageAt,
+  passageLocal,
+  passageRect,
+  SOUTH_POOL_HOST,
+  SOUTH_POOL_PASSAGE,
+  southPoolGroundParts,
+  southPoolUpperParts,
+} from "../../../south-pool-passage";
+import type { Skeleton, Vec2 } from "../../../types";
+import { distToPolyline, pointInPoly } from "../../util/geom";
+import { poolPlan } from "../../scene/poolPlan";
+import { buildPools } from "../../scene/poolKit";
+import { makeMats } from "../../scene/materials";
+
+const { length: L, halfWidth: H } = SOUTH_POOL_PASSAGE;
+const lawns = plan.lawns.map((r) => r.map(poolLevelPoint));
+const paths = plan.paths.map((r) => r.map(poolLevelPoint));
+const walls = plan.walls.map((r) => r.map(poolLevelPoint));
+// The traced end falls inside the deck margin. Terminate the soft return
+// 1.5 m along the same line, retaining the unmeasured west opening.
+walls[1][0] = walls[1][0].map(
+  (v, i) => v + 0.44 * (walls[1][1][i] - v),
+) as Vec2;
+const palm: Vec2 = [-109.4, 173.3];
+type Height = (x: number, z: number) => number;
+
+export function southGarden(map: Skeleton, inland: Height) {
+  const pool = map.pools.find((p) => p.id === "south")!;
+  const south = poolPlan({
+    id: "south",
+    water: pool.ring,
+    deck: pool.deck!,
+    centre: [-89.74, 188.06],
+    depths: [1.7, 0.95],
+    steps: { start: [-86.64, 185.44], forward: [-0.866, 0.5] },
+    ladders: [
+      [
+        [-92.9, 187.84],
+        [-92.37, 187.54],
+        [-92.35, 188.4],
+      ],
+      [
+        [-88.06, 192.92],
+        [-88.16, 192.32],
+        [-87.4, 192.52],
+      ],
+    ],
+    rings: [
+      [-86.3, 183.5],
+      [-86.1, 195.1],
+      [-95, 188.5],
+    ],
+  });
+  const kit = buildPools(makeMats(), [south]);
+  const deckY = inland(...south.centre);
+  const west = approachBase() + approach.rise;
+  const east = inland(...passageAt(L, 0)) + 0.025;
+  const arcade = (s: number) =>
+    s < 0
+      ? approachBase() + approachSurface(-s)
+      : T.MathUtils.lerp(west, east, s / L);
+  const apronEnd = L + 3.2;
+  const apron = (s: number, q: number) =>
+    T.MathUtils.lerp(
+      east,
+      inland(...passageAt(apronEnd, q)) + 0.025,
+      (s - L) / 3.2,
+    );
+  const local = (x: number, z: number) => {
+    const [s, q] = passageLocal(x, z);
+    const norm = approach.outward.reduce((r, v) => r + v * v, 0);
+    return [s / norm, q / norm];
+  };
+  const near = (x: number, z: number) =>
+    x > -128 && x < -69 && z > 160 && z < 221;
+  const host = map.buildings.find((b) => b.id === SOUTH_POOL_HOST)!;
+  const neighbours = map.buildings.filter(
+    (b) => b.floors && b.id !== host.id && b.ring.some(([x, z]) => near(x, z)),
+  );
+  const atPath = (x: number, z: number) =>
+    paths.some((p) => distToPolyline(x, z, p) < plan.pathWidth / 2);
+  function floor(x: number, z: number) {
+    const [s, q] = local(x, z);
+    if (s >= -approach.foot - 0.001 && s <= apronEnd && Math.abs(q) <= 1.25)
+      return s < L ? arcade(s) : apron(s, q);
+    if (south.apron(x, z)) return deckY;
+    return inland(x, z) + (atPath(x, z) ? 0.028 : 0);
+  }
+  function walk(x: number, z: number) {
+    if (!near(x, z)) return false;
+    const [s, q] = local(x, z);
+    if (s >= -approach.foot - 0.001 && s <= apronEnd && Math.abs(q) < 1.5)
+      return (
+        Math.abs(q) <
+        (s < 0 ? approachInner(-s, "right") - 0.2 : s < L ? 0.51 : 0.88)
+      );
+    if (
+      neighbours.some((b) => pointInPoly(x, z, b.ring)) ||
+      pointInPoly(x, z, host.ring)
+    )
+      return false;
+    if (
+      !south.apron(x, z) &&
+      !lawns.some((r) => pointInPoly(x, z, r)) &&
+      !atPath(x, z)
+    )
+      return false;
+    if (
+      south.wet(x, z, 0.17) ||
+      Math.hypot(x - palm[0], z - palm[1]) < 0.52 ||
+      kit.obstacles.some((o) => Math.hypot(x - o.x, z - o.z) < o.r + 0.19)
+    )
+      return false;
+    return !walls.some((line) => distToPolyline(x, z, line) < 0.56);
+  }
+  // Lower only the existing coastal backing under the passage and basin.
+  function backing(x: number, z: number, y: number) {
+    if (!near(x, z)) return y;
+    if (south.apron(x, z, 1.7)) return Math.min(y, deckY - 0.65);
+    const [s, q] = local(x, z);
+    if (s < apronEnd + 1 && s > -12 && Math.abs(q) < 3.5)
+      return Math.min(y, floor(x, z) - 0.24);
+    return y;
+  }
+  function build(group: T.Group) {
+    const stage = new T.Scene();
+    const plaster = new T.MeshStandardMaterial({
+      color: 0xfff9ef,
+      roughness: 0.94,
+    });
+    const flag = new T.MeshStandardMaterial({
+      map: photoTexture("crazy-paving"),
+      roughness: 0.94,
+    });
+    const turf = new T.MeshStandardMaterial({
+      map: surfaceTexture("turf"),
+      color: 0x879d56,
+      roughness: 1,
+    });
+    const add = (name: string, geo: T.BufferGeometry, m: T.Material) => {
+      const mesh = new T.Mesh(geo, m);
+      mesh.name = name;
+      mesh.receiveShadow = true;
+      stage.add(mesh);
+      return mesh;
+    };
+    // Replace just the solid context shell, retaining its registry outline.
+    const solid = group.getObjectByName(host.id)!;
+    solid.removeFromParent();
+    const extrude = (
+      ring: Vec2[],
+      holes: Vec2[][],
+      y: number,
+      h: number,
+      m: T.Material,
+      name: string,
+    ) => {
+      const v = (r: Vec2[]) => r.map(([x, z]) => new T.Vector2(x, -z));
+      const shape = new T.Shape(v(ring));
+      shape.holes = holes.map((r) => new T.Path(v(r)));
+      const geo = new T.ExtrudeGeometry(shape, {
+        depth: h,
+        bevelEnabled: false,
+      })
+        .rotateX(-Math.PI / 2)
+        .translate(0, y, 0);
+      const o = add(name, geo, m);
+      o.castShadow = true;
+      return o;
+    };
+    for (const part of southPoolGroundParts(host, [
+      { ring: host.ring, holes: host.holes ?? [] },
+    ]))
+      extrude(
+        part.ring,
+        part.holes,
+        -1,
+        1 + west + map.floorHeight,
+        plaster,
+        "arcade-ground",
+      );
+    for (const part of southPoolUpperParts(host))
+      extrude(
+        part.ring,
+        part.holes,
+        west + map.floorHeight,
+        map.floorHeight,
+        plaster,
+        "arcade-upper",
+      );
+    stage.userData.layoutOnly = true;
+    addSouthPoolPassage(stage);
+    const arcadeGroup = stage.getObjectByName(SOUTH_POOL_PASSAGE.id)!;
+    arcadeGroup
+      .getObjectByName(SOUTH_POOL_PASSAGE.id + "-apron")!
+      .removeFromParent();
+    arcadeGroup.position.y = Math.min(west, east) - 0.02;
+    // IMG_2978 shows an arched lawn opening above the open iron leaves.
+    const portal = arcadeGroup.getObjectByName(SOUTH_POOL_PASSAGE.id + "-arch-dali")!.clone();
+    const [gx, gz] = passageAt(L - SOUTH_POOL_PASSAGE.arch.thickness, 0);
+    portal.name = "lawn-arch";
+    portal.position.set(gx, east - west, gz);
+    arcadeGroup.add(portal);
+    const ground: Height = (x, z) => {
+      const [s, q] = local(x, z);
+      return s > L ? apron(s, q) : arcade(s);
+    };
+    // Continue the same tile grid into the open court, under the side reveals.
+    const tiles = surfaceGeometry(
+      [
+        [passageRect(0, L, -H, H)],
+        [passageRect(6.8, 13.6, -3.35, -H)],
+        [passageRect(6.8, 13.6, H, 2.35)],
+      ],
+      ground,
+      0,
+      0,
+    );
+    const pos = tiles.getAttribute("position"),
+      uv = tiles.getAttribute("uv");
+    for (let i = 0; i < pos.count; i++) {
+      const [s, q] = local(pos.getX(i), pos.getZ(i));
+      uv.setXY(i, q + H, s);
+    }
+    add(
+      "arcade-tiles",
+      tiles,
+      new T.MeshStandardMaterial({ map: photoTexture("terracotta") }),
+    );
+    add(
+      "gate-apron",
+      surfaceGeometry(
+        [[passageRect(L - 0.008, apronEnd, -1.2, 1.2)]],
+        ground,
+        -0.001,
+        3,
+      ),
+      flag,
+    );
+    const stations = Array.from({ length: 52 }, (_, i) => i * 0.2);
+    const side = (sign: number) =>
+      stations.map((t) => passageAt(-t, sign * approachInner(t, "right")));
+    add(
+      "dali-ramp",
+      surfaceGeometry([[[...side(1), ...side(-1).reverse()]]], ground, 0, 2),
+      flag,
+    );
+    // A single swept, capped section per run, with rounded shoulders.
+    function edge(line: Vec2[], width: number, height: number, base: Height) {
+      const outline = outlineRing(line, width / 2, [true, true]);
+      const v = outline.map(([x, z]) => new T.Vector2(x, -z));
+      const geo = new T.ExtrudeGeometry(new T.Shape(v), {
+        depth: height + 0.23,
+        bevelEnabled: true,
+        bevelSize: 0.024,
+        bevelThickness: 0.024,
+        bevelSegments: 3,
+      }).rotateX(-Math.PI / 2);
+      const pos = geo.getAttribute("position");
+      for (let i = 0; i < pos.count; i++)
+        pos.setY(i, pos.getY(i) + base(pos.getX(i), pos.getZ(i)) - 0.23);
+      geo.computeVertexNormals();
+      add("rounded-return", geo, plaster).castShadow = true;
+    }
+    for (const sign of [-1, 1])
+      edge(
+        stations.map((t) =>
+          passageAt(-t, sign * (approachInner(t, "right") + 0.09)),
+        ),
+        0.15,
+        0.18,
+        ground,
+      );
+    for (const line of walls) edge(smoothLine(line), 0.63, 0.37, inland);
+    for (const line of paths)
+      add(
+        "garden-path",
+        surfaceGeometry([[outlineRing(line, 0.75)]], inland, 0.028, 5),
+        flag,
+      );
+    const lawnY: Height = (x, z) => {
+      const [s, q] = local(x, z);
+      return s >= L - 1 && s < apronEnd && Math.abs(q) < 1.4
+        ? Math.min(inland(x, z), apron(s, q) - 0.025)
+        : inland(x, z);
+    };
+    add(
+      "south-lawn",
+      surfaceGeometry([[lawns[0], south.deck], [lawns[1]]], lawnY, 0, 4),
+      turf,
+    );
+    add(
+      "south-deck",
+      surfaceGeometry([[south.deck, south.water]], () => deckY, 0, 0),
+      new T.MeshStandardMaterial({
+        color: 0xffedd6,
+        map: photoTexture("crazy-paving"),
+      }),
+    );
+    const tree = tallPalm({ height: 8, seed: 2188 });
+    tree.position.set(palm[0], inland(...palm), palm[1]);
+    stage.add(tree);
+    // The overhead shutters and suspended lamps are visible from the ramp
+    // (2283, 2294) and from both covered bays (2979, 2983).
+    const dark = new T.MeshStandardMaterial({ color: 0x302922 });
+    function fitting(
+      s: number,
+      q: number,
+      h: number,
+      width: number,
+      height: number,
+      depth: number,
+      material: T.Material,
+    ) {
+      const [x, z] = passageAt(s, q);
+      const box = add(
+        "arcade-fitting",
+        new T.BoxGeometry(width, height, depth),
+        material,
+      );
+      box.position.set(x, arcade(s) + h, z);
+      box.rotation.y = Math.atan2(-approach.outward[0], -approach.outward[1]);
+      box.castShadow = true;
+    }
+    for (const s of [3.4, 17]) {
+      fitting(s, 0, 2.3, 0.16, 0.22, 0.16, dark);
+      fitting(s, 0, 2.49, 0.028, 0.22, 0.028, dark);
+      fitting(s, 0, 2.4, 0.23, 0.044, 0.23, dark);
+    }
+    fitting(-0.16, 0, 4.23, 3.18, 1.64, 0.24, plaster);
+    for (const q of [-0.98, 0, 0.98])
+      fitting(-0.3, q, 4.23, 0.95, 1.36, 0.09, dark);
+    fitting(-0.3, 0, 3.4, 3.34, 0.1, 0.35, plaster);
+    for (const s of [2.2, 16.3]) fitting(s, 1.02, 1, 0.09, 2, 0.94, dark);
+    borders(stage, walls, inland, arcade);
+    group.add(...stage.children.slice());
+  }
+  function basin(group: T.Group) {
+    kit.group.position.y = deckY;
+    group.add(kit.group);
+  }
+  return { walk, floor, build, basin, backing, south };
+}
