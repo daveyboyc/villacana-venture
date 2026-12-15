@@ -1126,6 +1126,31 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
+  // IMG_2361. Fan a finer climber across the back wall. Root in the
+  // south bed past the path end, then train shoots below the coping.
+  const wallShoot = mulberry32(2361);
+  const onWall = (c: number, y: number, gap = .065): [number,number,number] => {
+    const [x,z] = toWorld(WALK, WALK_GARDEN.a1-gap, c);
+    return [x,WALK_FLOOR+y,z];
+  };
+  const elbow = onWall(-.74,.65);
+  const split = onWall(-.49,1.06);
+  trunk(...onWall(-1.09,0,.20), ...elbow, .026,.018);
+  trunk(...elbow, ...split, .018,.012);
+  for (const c of [-.96,-.69,-.38,-.16,.31,.72,.94]) {
+    const bend = onWall(c*.78-.13, range(wallShoot,1.43,1.89));
+    const tip = onWall(c,range(wallShoot,1.94,2.24),.10);
+    trunk(...split,...bend,.008,.005);
+    trunk(...bend,...tip,.005,.002);
+    for (let i=0;i<42*D;i++) {
+      const t = wallShoot();
+      const x = bend[0]+t*(tip[0]-bend[0]);
+      const y = bend[1]+t*(tip[1]-bend[1]);
+      const z = bend[2]+t*(tip[2]-bend[2]);
+      place(leafS,x,y,z,wallShoot()*3,i*2.4,wallShoot()*6,range(wallShoot,.055,.098),green(wallShoot,1));
+    }
+  }
+
   // 4. Meshes.
   const out = [
     leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
