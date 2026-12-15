@@ -55,3 +55,7 @@ python3 scripts/check_placement_changes.py --base origin/main
 | --- | --- |
 | EVA (0.12, −1.20, 260°, 0°, 0.26) | W2 (30.07, 0, 12°, −4°, 0.17) |
 | W2 (32.5, 0, 285°, −4°, 0.24) | EVA (−0.42, −0.12, 238°, 1°, 0.195) |
+
+### Combined pilot
+
+After #440 and #441, rebuilt `e780620` on `05b29ba` and refreshed the daylight and golden-hour sheets above. The low obliques remain B's original inspection at `b3a07cb`. The Eva source, 720 F2 probes, 735 W2 crossing checks, A1, Elena, build and placement passed again. Layout reproduced the same South Dalí failure. See [PR #442](https://github.com/daveyboyc/villacana-venture/pull/442) for exact head, CI and independent merge decision.
