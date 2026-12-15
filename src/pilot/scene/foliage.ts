@@ -642,6 +642,35 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     undo?.();
   }
 
+  // Shared tapered, curved wood for the east tree and wall climbers.
+  const eastBranch = (stations: [number, number, number, number][]) => {
+    const curve = new THREE.CatmullRomCurve3(stations.map(([a,c,y]) => {
+      const [x,z] = toWorld(WALK, a, c);
+      return new THREE.Vector3(x, y, z);
+    }));
+    const length = curve.getLength();
+    const segments = stations.length * 3;
+    const sides = 10;
+    const tube = new THREE.TubeGeometry(curve, segments, 1, sides);
+    const pos = tube.getAttribute("position"), normals = tube.getAttribute("normal");
+    const ring = new THREE.Vector3();
+    for (let i = 0; i <= segments; i++) {
+      const u = i / segments;
+      curve.getPointAt(u, ring);
+      const t = curve.getUtoTmapping(u, u * length) * (stations.length - 1);
+      const k = Math.min(stations.length - 2, Math.floor(t));
+      const radius = THREE.MathUtils.lerp(stations[k][3], stations[k + 1][3], t - k);
+      for (let j = 0; j <= sides; j++) {
+        const index = i * (sides + 1) + j;
+        const r = radius * (1 + .075 * Math.sin(6 * Math.PI * j / sides + 3 * u));
+        pos.setXYZ(index, ring.x + r * normals.getX(index), ring.y + r * normals.getY(index),
+          ring.z + r * normals.getZ(index));
+      }
+    }
+    eastWood.push(tube);
+    return curve;
+  };
+
   // IMG_2203 and 2538: the toe is clipped low, exposing the soil
   // and the slim shrub beside the tree. Stay behind the existing rim.
   const toe = mulberry32(2538);
@@ -655,12 +684,23 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     trunk(bx,0,bz,bx,.145,bz,.014,.007,eastWood);
     leafBall(bx,range(toe,.135,.235),bz,.17,48,1,leafS,.081,undefined,toe);
   }
+  // IMG_2203: provisional fan of stems with a dense lower skirt, leaving
+  // the bed soil around the tree visible. Separate seeds keep the forks
+  // anchored to the same positions at every leaf density.
+  const shrub = mulberry32(22032);
   const [sx,sz] = toWorld(WALK,-2.96,.36);
-  for (let j=0; j<5; j++) {
-    const [tx,tz] = toWorld(WALK,range(toe,-3.09,-2.82),.12+j*.114);
-    const y = range(toe,.62,.87);
+  for (let j = 0; j < 8; j++) {
+    const a = range(shrub,-3.05,-2.82), c = .045 + j * .084;
+    const [tx,tz] = toWorld(WALK,a,c);
+    const y = range(shrub,.68,.85) - .28 * Math.abs(c - .38);
     trunk(sx,0,sz,tx,y,tz,.017,.006,eastWood);
-    leafBall(tx,y,tz,range(toe,.139,.21),91,2,leafS,.079,undefined,toe);
+    for (let k = 0; k < 3; k++) {
+      const t = .33 + k * .23;
+      const [x,z] = toWorld(WALK,a + range(shrub,-.055,.078),c + range(shrub,-.045,.045));
+      const h = y * t + .105;
+      trunk(sx+(tx-sx)*t,y*t,sz+(tz-sz)*t,x,h,z,.006,.002,eastWood);
+      leafBall(x,h,z,range(shrub,.112,.156),52,k === 2 ? 2 : 1,leafS,.084,undefined,toe);
+    }
   }
 
   // 1b. Blown petals and dry leaves tucked into the wall-floor corners of the walkway and Calle Miguel
@@ -780,22 +820,28 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       // Estimated cane forks against the existing plaster face, in metres
       // from its north end. The cropped tree in IMG_2203 is not a vine.
       const shoots = mulberry32(2203);
-      const point = (t: number, h: number): [number, number, number] =>
-        [c.p[0] + ux * t + c.n[0] * 0.084, h, c.p[1] + uz * t + c.n[1] * 0.084];
+      // Estimated lateral bows stay on the bed side of the wall.
+      const sprigs = mulberry32(22033);
       const cane = (path: P2[], radius: number, pink = false) => {
+        const curve = eastBranch(path.map(([t,h], i) => {
+          const [a,b] = toLocal(WALK, c.p[0] + ux*t + c.n[0]*.094, c.p[1] + uz*t + c.n[1]*.094);
+          return [a,b,h,radius * .77 ** i];
+        }));
         for (let i = 1; i < path.length; i++) {
-          const from = point(...path[i - 1]), to = point(...path[i]);
-          const tip = radius * 0.79;
-          trunk(...from, ...to, radius, tip, eastWood);
-          radius = tip;
-          if (to[1] < 0.9) continue;
-          const leaves = Math.round(59 * D);
-          for (let j = 0; j < leaves; j++) {
-            const u = range(shoots, 0.25, 1);
-            const [x, y, z] = from.map((v, axis) => v + u * (to[axis] - v));
-            if (pink && j % 5 === 0) place(bractS, x, y, z, shoots()*6, shoots()*6, shoots()*6, .062, magenta(shoots));
-            place(leafS, x, y, z, range(shoots, 0.2, 2.9), shoots() * 6.28,
-              shoots() * 6.28, range(shoots, 0.07, 0.155), green(shoots, 1));
+          if (path[i][1] < .9) continue;
+          for (let k = 0; k < 4; k++) {
+            const base = curve.getPoint((i - 1 + (k + .85)/4)/(path.length - 1));
+            const spread = (k % 2 ? -1 : 1) * range(sprigs,.065,.19);
+            const depth = range(sprigs,.032,.125);
+            const tip = base.clone().add(new THREE.Vector3(ux*spread + c.n[0]*depth,
+              range(sprigs,-.14,.09), uz*spread + c.n[1]*depth));
+            trunk(base.x,base.y,base.z,tip.x,tip.y,tip.z,.004,.0015,eastWood);
+            for (let j = 0; j < Math.round(17 * D); j++) {
+              const {x,y,z} = base.clone().lerp(tip,shoots());
+              if (pink && j % 5 === 0) place(bractS,x,y,z,shoots()*6,shoots()*6,shoots()*6,.063,magenta(shoots));
+              place(leafS,x,y,z,range(shoots,.2,2.9),shoots()*6.28,shoots()*6.28,
+                range(shoots,.082,.153),green(shoots,1).multiplyScalar(range(shoots,.4,.95)));
+            }
           }
         }
       };
@@ -807,6 +853,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       cane([[2.02,1.52],[2.24,1.56],[2.42,1.86]], .012);
       cane([[3.32,0],[3.23,0.57],[3.59,0.81],[3.23,1.21],[3.29,1.79]], 0.036);
       cane([[3.23,1.21],[2.97,1.15],[2.79,1.63],[2.48,1.87]], 0.019);
+      cane([[1.91,1.88],[1.65,1.79],[1.56,1.51]], .013);
+      cane([[2.79,1.63],[3.07,1.78],[3.33,1.94],[3.49,1.66]], .016);
+      cane([[3.59,.81],[3.72,1.12],[3.58,1.41],[3.61,1.72]], .018);
     }
     undo?.();
   }
@@ -901,43 +950,27 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const branchRng = mulberry32(22031);
     // The lower bole flares at the root and bends through a low lateral
     // scaffold on one side. Keep the crown split above this branch.
-    const wood = (stations: [number, number, number, number][]) => {
-      const curve = new THREE.CatmullRomCurve3(stations.map(([a,c,y]) => {
-        const [x,z] = toWorld(WALK, a, c);
-        return new THREE.Vector3(x, y, z);
-      }));
-      const length = curve.getLength();
-      const segments = stations.length * 3;
-      const sides = 10;
-      const tube = new THREE.TubeGeometry(curve, segments, 1, sides);
-      const pos = tube.getAttribute("position"), normals = tube.getAttribute("normal");
-      const ring = new THREE.Vector3();
-      for (let i = 0; i <= segments; i++) {
-        const u = i / segments;
-        curve.getPointAt(u, ring);
-        const t = curve.getUtoTmapping(u, u * length) * (stations.length - 1);
-        const k = Math.min(stations.length - 2, Math.floor(t));
-        const radius = THREE.MathUtils.lerp(stations[k][3], stations[k + 1][3], t - k);
-        for (let j = 0; j <= sides; j++) {
-          const index = i * (sides + 1) + j;
-          const r = radius * (1 + .075 * Math.sin(6 * Math.PI * j / sides + 3 * u));
-          pos.setXYZ(index, ring.x + r * normals.getX(index), ring.y + r * normals.getY(index),
-            ring.z + r * normals.getZ(index));
-        }
-      }
-      eastWood.push(tube);
-    };
-    wood([[-2.93,-.24,0,.154],[-2.92,-.24,.32,.096],[-2.96,-.18,1.14,.107],
+    eastBranch([[-2.93,-.24,0,.154],[-2.92,-.24,.32,.096],[-2.96,-.18,1.14,.107],
       [-2.91,-.14,1.98,.117],[-2.94,-.07,2.25,.099],[-2.86,.36,2.56,.051],[-2.84,.58,2.95,.018]]);
-    wood([[-2.91,-.14,1.98,.086],[-2.88,-.44,2.16,.076],
+    eastBranch([[-2.91,-.14,1.98,.086],[-2.88,-.44,2.16,.076],
       [-2.86,-.88,2.24,.061],[-2.89,-1.12,2.39,.038],[-2.82,-1.29,2.74,.012]]);
+    const treeLeaves = mulberry32(22034);
     for (const sign of [-1, 1]) {
-      const [ex,ez] = toWorld(WALK, -2.86, sign < 0 ? -.88 : .36);
+      const baseC = sign < 0 ? -.88 : .36;
+      const baseY = sign < 0 ? 2.24 : 2.56;
       for (let i = 0; i < 5; i++) {
-        const [x,z] = toWorld(WALK, range(branchRng,-3.05,-2.32), sign * (.32+i*.29));
-        const y = range(branchRng,2.74,3.23);
-        trunk(ex, sign < 0 ? 2.24 : 2.56, ez, x, y, z, .035, .009, eastWood);
-        leafBall(x, y, z, range(branchRng,.23,.42), 164, 2, leafS, .135, undefined, branchRng);
+        const a = range(branchRng,-3.05,-2.42), c = sign * (.32+i*.29);
+        const y = range(branchRng,2.71,3.16);
+        const limb = eastBranch([[-2.86,baseC,baseY,.033],
+          [(a-2.86)/2,baseC*.45+c*.55,baseY+(y-baseY)*.37,.021],[a,c,y,.008]]);
+        const [x,z] = toWorld(WALK,a,c);
+        leafBall(x,y,z,range(branchRng,.26,.41),162,1,leafS,.155,undefined,treeLeaves);
+        // Darker lower sprays break up the scalloped canopy silhouette.
+        const fork = limb.getPoint(.64);
+        const [tx,tz] = toWorld(WALK,a+.115,c+sign*.09);
+        const h = Math.max(2.45,y-.28);
+        trunk(fork.x,fork.y,fork.z,tx,h,tz,.014,.003,eastWood);
+        leafBall(tx,h,tz,range(branchRng,.124,.195),59,1,leafS,.14,undefined,treeLeaves);
       }
     }
   }
