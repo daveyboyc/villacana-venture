@@ -244,7 +244,7 @@ export interface Foliage {
   emitters: { x: number; z: number; kind: "cicada" }[];
 }
 
-export interface PlantBall { x: number; y: number; z: number; r: number; n: number; flower?: "red" | "none" }
+export interface PlantBall { x: number; y: number; z: number; r: number; n: number; hall?: boolean; flower?: "red" | "none" }
 
 export function buildFoliage(M: Mats, archi: Architecture, density: number, isWalkable: (x: number, z: number, m: number) => boolean, balls: PlantBall[] = []): Foliage {
   const group = new THREE.Group();
@@ -323,42 +323,81 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
 
   for (const b of balls) {
+    // Keep the legacy random stream for every other planting group.
+    const discard = b.hall ? checkpoint([leafS.mats, leafS.cols, cores]) : undefined;
     leafBall(b.x, b.y, b.z, b.r, Math.round(b.n * 1.6), 1, leafS, 0.092, b.flower === "red" ? { col: () => new THREE.Color(0.72, range(rng, 0.01, 0.05), 0.03), frac: 0.14, sc: flowerS, size: 0.032 } : undefined);
+    discard?.();
   }
 
-  // IMG_2520 and IMG_2690. Break up the clipped outlines with shoots rooted
-  // in the two arch pots. Keep these additions out of the shared garden seed.
+  // IMG_2520, 2519 and 2690: the south shrub is tall and dense, the
+  // north one spreads over its rim. A single pruned envelope per pot
+  // replaces the stack of round lobes. All dimensions are estimates.
   const shoots = mulberry32(2520);
-  for (const side of [-1, 1]) {
-    const [x, z] = toWorld(WALK, 8.25, side);
-    const fork = WALK_FLOOR + 0.6;
-    trunk(x, WALK_FLOOR + 0.43, z, x, fork, z, 0.034, 0.025);
-    for (let i = 0; i < 7; i++) {
-      const theta = i * 2.4 + side;
-      const r = range(shoots, 0.23, 0.36);
-      const tx = x + r * Math.cos(theta), tz = z + r * Math.sin(theta);
-      const ty = WALK_FLOOR + (side < 0 ? 1.04 : 0.93) + range(shoots, -0.22, 0.24);
-      trunk(x, fork, z, tx, ty, tz, 0.014, 0.005);
-      leafBall(tx, ty, tz, range(shoots, 0.14, 0.21), 52, 1, leafS, 0.085, undefined, shoots);
-    }
-  }
-
-  // Short stems from inside the two front court pots to their clipped
-  // crowns. The rear pair carry the taller canopy branches below.
-  for (const [a, c] of [[9.55, -0.91], [10.08, 0.92]]) {
+  const clipped = (a: number, c: number, bottom: number, top: number,
+    length: number, width: number, lean: number, count: number) => {
+    const centre = WALK_FLOOR + (top + bottom) / 2;
     const [x, z] = toWorld(WALK, a, c);
-    trunk(x, WALK_FLOOR + 0.28, z, x, WALK_FLOOR + 0.65, z, 0.023, 0.013);
-  }
+    const fork = WALK_FLOOR + bottom + 0.04;
+    trunk(x, WALK_FLOOR + (a === 8.25 ? 0.43 : 0.28), z, x, fork, z, 0.029, 0.019);
+    for (const side of [-1, 1]) {
+      const [tx, tz] = toWorld(WALK, a + length * side * 0.45, c + width * side * 0.4);
+      trunk(x, fork, z, tx, centre, tz, 0.017, 0.007);
+    }
+    const g = new THREE.IcosahedronGeometry(1, 4);
+    const pos = g.getAttribute("position");
+    const shape = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), a === 8.25 ? 0.72 : 0.51);
+    for (let i = 0; i < pos.count; i++) {
+      const u = pos.getX(i), v = pos.getY(i), w = pos.getZ(i);
+      const noise = 1 + 0.068 * Math.sin(u * 7 + v * 6 + w * 5 + a * c);
+      const [px, pz] = toWorld(WALK, a + shape(u) * length * noise,
+        c + lean * v + shape(w) * width * noise * (0.94 + 0.1 * v));
+      pos.setXYZ(i, px, centre + (shape(v) * noise + lean * w * 2) * (top - bottom) / 2, pz);
+    }
+    g.computeVertexNormals();
+    cores.push(g);
+    // Every leaf starts on a triangle of the woody interior, including
+    // the longer untrimmed shoots along the top and the trailing edges.
+    const base = new THREE.Vector3(), edge = new THREE.Vector3();
+    for (let i = 0; i < count * D; i++) {
+      const j = Math.floor(shoots() * pos.count / 3) * 3;
+      base.fromBufferAttribute(pos, j).lerp(edge.fromBufferAttribute(pos, j + 1), shoots());
+      base.lerp(edge.fromBufferAttribute(pos, j + 2), shoots() ** 2);
+      const yaw = Math.atan2(base.x - x, base.z - z) + range(shoots, -0.85, 0.85);
+      const tilt = Math.PI / 2 - (base.y - centre) * 1.8 + range(shoots, -0.7, 0.7);
+      const tone = green(shoots, 1).multiplyScalar(range(shoots, 0.55, 1.22) + (base.y - centre) * 0.45);
+      place(leafS, base.x, base.y, base.z, tilt, yaw, shoots() * 6.28, range(shoots, 0.06, 0.13), tone);
+    }
+  };
+  clipped(8.25, -1, 0.49, 1.41, 0.38, 0.39, -0.035, 1300);
+  clipped(8.25,  1, 0.47, 1.22, 0.39, 0.44,  0.049, 1300);
+  clipped(9.55, -0.91, 0.34, 0.94, 0.39, 0.28, -0.02, 800);
+  clipped(10.08, 0.92, 0.35, 1.39, 0.53, 0.34, 0.02, 1250);
+  clipped(11.15, -0.93, 0.35, 0.88, 0.42, 0.26, 0.015, 750);
+  clipped(11.55, 0.94, 0.35, 1.46, 0.54, 0.32, -0.03, 1250);
 
-  // IMG_2202 / 2521: long drooping strap leaves behind the south pot.
+  // IMG_2202 / 2521: slender leaves rise from the existing crown
+  // before bending towards the floor. Each strip shares the same root.
   const courtRng = mulberry32(2202);
   const [yuccaX, yuccaZ] = toWorld(WALK, 9.66, -0.94);
   const crown = WALK_FLOOR + 1.99;
   trunk(yuccaX, WALK_FLOOR, yuccaZ, yuccaX, crown, yuccaZ, 0.055, 0.034);
-  for (let k = 0; k < 58; k++) {
-    const tilt = range(courtRng, 1.49, 2.73);
-    place(herbS, yuccaX, crown, yuccaZ, -tilt, k * 2.4, 0, range(courtRng, 0.51, 0.89), green(courtRng, 2));
+  const strap = new THREE.PlaneGeometry(1, 1, 1, 9);
+  const strip = strap.getAttribute("position");
+  for (let j = 0; j < strip.count; j++) {
+    const t = Math.floor(j / 2) / 9;
+    strip.setXYZ(j, strip.getX(j) * 0.03 * (1 - t ** 2),
+      0.31 * t - 1.26 * t * t, 0.43 * (1 - (1 - t) ** 3));
   }
+  strap.computeVertexNormals();
+  const straps = new Scatter(strap, M.fronds);
+  const blades = mulberry32(2519);
+  for (let k = 0; k < 86; k++) {
+    place(straps, yuccaX, crown, yuccaZ, range(blades, -0.09, 0.14), k * 2.4,
+      range(blades, -0.08, 0.08), range(blades, 0.55, 1.06),
+      green(blades, 2).multiplyScalar(range(blades, 0.72, 1.85)));
+  }
+  // Preserve the existing overhead branch layout.
+  for (let k = 0; k < 58 * 5; k++) courtRng();
   // Estimated supports hidden in the rear hedge. Branches span the court
   // above head height, with small glimpses of blossom through the arch.
   for (const side of [-1, 1]) {
@@ -965,7 +1004,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const out = [
     leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
     fanS.build("fan-palms"), featherS.build("feather-palms"), bladeS.build("blades"), tuftS.build("lawn-tufts"),
-    petalS.build("fallen-petals"), dryS.build("dry-leaves"), herbS.build("herbs"),
+    petalS.build("fallen-petals"), dryS.build("dry-leaves"), herbS.build("herbs"), straps.build("elena-straps"),
   ];
   if (wires.vertexCount) {
     const wm = new THREE.Mesh(wires.build(), M.ironBlack);

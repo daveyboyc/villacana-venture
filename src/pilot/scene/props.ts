@@ -150,7 +150,7 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     m.receiveShadow = true;
     group.add(m);
     const top = big ? 0.5 : glazed ? 0.55 : 0.31;
-    balls.push({ x, y: y + top + (hallSide && big ? 0.47 - hallSide * 0.055 : big ? 0.45 : 0.26), z, r: hallSide && big ? 0.46 : big ? 0.48 : 0.28, n: big ? 520 : 180, flower });
+    balls.push({ x, y: y + top + (hallSide && big ? 0.47 - hallSide * 0.055 : big ? 0.45 : 0.26), z, r: hallSide && big ? 0.46 : big ? 0.48 : 0.28, n: big ? 520 : 180, flower, hall: !!hallSide });
     obstacles.push({ x, z, r: big ? 0.38 : 0.25 });
   };
   for (const c of [-1.0, 1.0]) {
@@ -163,7 +163,7 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     // The clipped hedges rise behind the pots toward the private gates.
     for (let i = 0; i < 3; i++) {
       const [bx, bz] = toWorld(WALK, a + 0.24 * i, c);
-      balls.push({ x: bx, y: WALK_FLOOR + 0.81 + i * 0.23 + (c > 0 ? 0.12 : 0), z: bz, r: 0.34 + 0.03 * i, n: 235 });
+      balls.push({ x: bx, y: WALK_FLOOR + 0.81 + i * 0.23 + (c > 0 ? 0.12 : 0), z: bz, r: 0.34 + 0.03 * i, n: 235, hall: true });
     }
   }
   for (const [a, c, big] of [[1.78, -MIGUEL_HW + 0.35, true], [1.68, MIGUEL_HW - 0.35, true], [5.6, -MIGUEL_HW + 0.3, false]] as const) {
