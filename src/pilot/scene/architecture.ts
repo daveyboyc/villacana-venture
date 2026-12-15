@@ -834,18 +834,35 @@ export function buildArchitecture(M: Mats): Architecture {
   }
   // IMG_2202 and 2361 show shallow twin rises over the leaves. Preserve
   // the head clearance and the total estimated envelope of the lintel.
-  const lintel = new THREE.Shape();
-  lintel.moveTo(-ct.hw, head);
-  lintel.lineTo(ct.hw, head);
-  for (const c of [ct.hw, leafCentre, 0, -leafCentre, -ct.hw]) {
-    lintel.lineTo(c, head + gate.headHeight * (Math.abs(c) === leafCentre ? 1 : 0.55));
-  }
-  lintel.closePath();
-  const cap = new THREE.ExtrudeGeometry(lintel, {depth: 0.28, bevelEnabled: false});
-  const [gx, gz] = toWorld(W, gd0 - 0.14, 0);
-  cap.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(-W.cx, 0, -W.cz),
-    new THREE.Vector3(0, 1, 0), new THREE.Vector3(W.ax, 0, W.az)).setPosition(gx, 0, gz));
-  archGeoms.push(cap);
+  // Both gates have a fine projecting lip following a rounded double
+  // wave. Separate the crown and its narrower web so the edge casts shade.
+  const pairedCoping = (a: number, c: number, hw: number, peak: number, base: number, rise: number) => {
+    const profile = (u: number) => {
+      const t = Math.abs(u);
+      const phase = t < peak ? t/peak : 1 + (t-peak)/(hw-peak);
+      return base + rise*(.74-.26*Math.cos(phase*Math.PI));
+    };
+    for (const lip of [false,true]) {
+      const band = new THREE.Shape();
+      const depth = lip ? .36 : .28;
+      band.moveTo(-hw,lip ? profile(-hw)-.044 : base);
+      for (let i = 1; i <= 24; i++) {
+        const u = hw*(i/12-1);
+        band.lineTo(u,lip ? profile(u)-.044 : base);
+      }
+      for (let i = 24; i >= 0; i--) {
+        const u = hw*(i/12-1);
+        band.lineTo(u,profile(u)-(lip ? 0 : .044));
+      }
+      band.closePath();
+      const cap = new THREE.ExtrudeGeometry(band,{depth,bevelEnabled:false});
+      const [gx,gz] = toWorld(W,a-depth/2,c);
+      cap.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(-W.cx,0,-W.cz),
+        new THREE.Vector3(0,1,0),new THREE.Vector3(W.ax,0,W.az)).setPosition(gx,0,gz));
+      archGeoms.push(cap);
+    }
+  };
+  pairedCoping(gd0,0,ct.hw,leafCentre,head,gate.headHeight);
   for (const side of [-1, 1]) {
     const c = side * leafCentre;
     const half = (outerEdge - centreHalf) / 2;
@@ -953,11 +970,17 @@ export function buildArchitecture(M: Mats): Architecture {
         rear(B.ironB,at-.013,at+.013,.017,.04,2.30);
       }
       for(const y of [.04,2.26]) rear(B.ironB,c-.415,c+.415,.021,y,y+.04);
-      rear(B.painted,c-.50,c+.50,.17,2.60,2.68);
+      // Brick-red private leaf glimpsed through the left grille.
+      if (side < 0) {
+        for (let i=0;i<6;i++) {
+          const u = c-.405+i*.135;
+          fbox(B.timber,W,station+.028,station+.075,offset+u,offset+u+.133,0,2.30);
+        }
+      }
     }
     rear(B.painted,-.16,.16,.14,0,2.30);
     rear(B.painted,-.99,.99,.14,2.30,2.56);
-    rear(B.painted,-1.54,1.54,.15,2.56,2.60);
+    pairedCoping(station,offset,1.27,.575,2.56,.16);
     fbox(B.painted,W,station-1.56,station-1.43,offset+.14,offset+1.01,0,1.34);
     fbox(B.stucco,W,station-1.56,station-.14,offset+1.01,offset+1.14,0,1.34);
   }
@@ -983,7 +1006,18 @@ export function buildArchitecture(M: Mats): Architecture {
     box(B.stucco,.32,depth,-half,half,spring+opening,roofY);
     B.soffit.horizontal(rectRing(F,.32,depth,-opening,opening),spring+opening,false);
     box(B.painted,0,.32,-half,half,lintelY,roofY);
-    box(B.painted,0,.32,-.083,.083,sillY,lintelY);
+    box(B.painted,-.035,.32,-.083,.083,sillY,lintelY);
+    box(B.painted,-.055,0,-half,half,lintelY,lintelY+.07);
+    box(B.painted,-.052,0,-half,half,sillY-.10,sillY);
+    // Unlit black wall lantern centred over the far opening (IMG_2361).
+    box(B.ironB,-.065,0,-.054,.054,3.55,3.92);
+    box(B.ironB,-.265,-.065,-.02,.02,3.83,3.87);
+    box(B.pane,-.342,-.158,-.092,.092,3.51,3.83);
+    box(B.ironB,-.38,-.12,-.13,.13,3.83,3.89);
+    box(B.ironB,-.35,-.15,-.10,.10,3.46,3.51);
+    for (const corner of [-.092,.092]) {
+      box(B.ironB,-.353,-.329,corner-.012,corner+.012,3.51,3.83);
+    }
     for (const s of [-1,1]) {
       const jamb = (m: MeshBuilder,a: number,b: number,u: number,v: number,y: number,h: number) =>
         box(m,a,b,s>0?u:-v,s>0?v:-u,y,h);
@@ -993,12 +1027,32 @@ export function buildArchitecture(M: Mats): Architecture {
       for (let pane = 0; pane < 3; pane++) {
         const span = (half-.30)/3;
         const c = .12 + pane*span;
-        jamb(pane === 1 ? B.glass : B.timber,.10,.12,c,c+span-.035,sillY+.06,lintelY-.065);
-        jamb(B.timberDark,.085,.10,c,c+span-.035,sillY+.67,sillY+.703);
+        // The outer leaves are folded dark louvres framing the glazing.
+        if (pane === 2) {
+          jamb(B.timberDark,.065,.12,c,c+span-.035,sillY+.06,lintelY-.065);
+          for (let k = 0; k < 14; k++) {
+            const y = sillY+.092+.074*k;
+            jamb(B.timber,.043,.065,c+.023,c+span-.058,y,y+.042);
+          }
+        } else {
+          jamb(B.glass,.10,.12,c,c+span-.035,sillY+.06,lintelY-.065);
+        }
+        if (pane < 2) jamb(B.timberDark,.085,.10,c,c+span-.035,sillY+.67,sillY+.703);
       }
     }
-    box(B.terra,-.075,.12,-half+.11,half-.11,sillY,sillY+.045);
-    B.painted.horizontal(rectRing(F,-.075,0,-half+.11,half-.11),sillY,false);
+    for (const side of [-1,1]) {
+      const u = side < 0 ? -half+.16 : .083;
+      const v = side < 0 ? -.083 : half-.16;
+      box(B.painted,-.075,.12,u,v,sillY,sillY+.045);
+      B.painted.horizontal(rectRing(F,-.075,0,u,v),sillY,false);
+    }
+    // Half-round terracotta ends at the projecting drip line.
+    for (let i=0; i<16; i++) {
+      const [x,z] = toWorld(F,-.589,(i-7.5)*width/16);
+      const rim = new THREE.TorusGeometry(.074,.012,5,9,Math.PI);
+      rim.rotateY(Math.atan2(-F.cz,F.cx)).translate(x,roofY-.081,z);
+      TILE_MOUTHS.push(rim);
+    }
     eave(B,{p:right,q:left,d:[-F.cx,-F.cz],n:[-F.ax,-F.az],len:width,H:roofY,kind:"back"},1.7);
   }
   // The visible planted white wall is lower than the second gate.
