@@ -242,6 +242,21 @@ const INDIRECT = /* glsl */ `
   float liftLane = smoothstep(.12,2.65,vPWorld.y);
   iblIrradiance += laneSky*lane*(1.-inside)*(6.+liftLane*18.)
     *(.68+.32*max(nWorld.y,abs(dot(nWorld.xz,northAxis))));
+  // IMG_2461 and 2800. A broad source of indirect light on the
+  // shaded side of each leaf is the opposing limewashed wall. Estimate
+  // the projected area on the back face rather than lifting the soil.
+  if (ps.trans > 0.) {
+    float hedge = smoothstep(24.8,27.8,station)*(1.-smoothstep(33.5,35.6,station))
+      *smoothstep(.18,.84,dot(lanePos,vec2(-northAxis.y,northAxis.x)))
+      *(1.-smoothstep(1.6,2.55,vPWorld.y))*smoothstep(.05,.42,vPWorld.y);
+    float backSky = .42+.58*abs(dot(nWorld.xz,vec2(-northAxis.y,northAxis.x)));
+    iblIrradiance += laneSky*lane*hedge*ps.trans*(17.+28.*backSky);
+  }
+  // The north gateway opens to a sunlit lawn. IMG_2974 shows a
+  // brighter strip past the arch than inside the white passage.
+  float lawn = smoothstep(2.8,7.,station)*(1.-smoothstep(9.8,11.2,station))
+    *(1.-smoothstep(1.8,3.7,lateral))*(1.-smoothstep(2.3,4.4,vPWorld.y));
+  iblIrradiance += laneSky*lawn*(8.+17.*max(0.,dot(nWorld,uSunDir)));
   #ifdef ELENA_LIME
     // IMG_2202 / 2361. Above the courtyard the sun reaches the upper
     // storey and the two returns. Fade at the eaves and at the garden edge.
