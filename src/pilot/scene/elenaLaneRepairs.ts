@@ -1,10 +1,13 @@
 import * as THREE from "three";
+import { pilotMaterial } from "../render/materials/common";
 import type { Mats } from "./materials";
 import { mulberry32 } from "../util/rng";
 import north from "../../../data/elena_north.json";
-import { frameFrom, toWorld, type P2 } from "../util/geom";
+import { frameFrom, toWorld, type Frame, type P2 } from "../util/geom";
 import { MeshBuilder, type V3 } from "../util/mesh";
 import type { Builders } from "./architecture";
+
+const grilleStation = 29.04;
 
 /**
  * Provisional returns between existing wall ends, measured in the pilot
@@ -103,7 +106,7 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   // stands forward of the house here. Return the surround to the house
   // above its coping and keep the adjacent bay beyond 30.2 separate.
   // All dimensions and this station are provisional photographic fits.
-  const centre = 29.04;
+  const centre = grilleStation;
   const bay = (m: MeshBuilder, a: number, b: number, front: number, back: number, y: number, top: number) =>
     box(m, centre+a, centre+b, front, back, y, top);
   bay(B.stucco,-.565,.565,1.925,2.415,1.81,2.565);
@@ -111,25 +114,6 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   bay(B.painted,-.63,.63,1.57,2.02,.055,.37);
   bay(B.terra,-.657,.657,1.546,2.02,.37,.405);
   bay(B.terra,-.475,.475,1.805,1.95,1.365,1.404);
-  bay(B.timberDark,-.44,.44,1.896,1.95,1.40,2.425);
-  for (const offset of [-.22,.22]) {
-    for (const u of [offset-.194,offset+.194])
-      bay(B.timberDark,u-.022,u+.022,1.853,1.904,1.403,2.43);
-    for (const y of [1.403,1.889,2.377])
-      bay(B.timberDark,offset-.175,offset+.175,1.852,1.905,y,y+.052);
-    for (let k=0;k<22;k++) {
-      const y=1.456+.039*k+(k>=11?.052:0);
-      // IMG_2461. Tilt the blade up into the reveal, leaving a 5 mm
-      // shadow line between slats. Side ends embed in the vertical rails.
-      const blade = (side: number, rear: number, top: number): V3 => {
-        const [x,z] = toWorld(f,centre+offset+side*.174,1.852+rear*.048);
-        return [x,y+.024*rear+.010*top,z];
-      };
-      B.timberDark.quad(blade(1,0,0),blade(-1,0,0),blade(-1,0,1),blade(1,0,1));
-      B.timberDark.quad(blade(-1,0,1),blade(-1,1,1),blade(1,1,1),blade(1,0,1));
-      B.timberDark.quad(blade(-1,0,0),blade(1,0,0),blade(1,1,0),blade(-1,1,0));
-    }
-  }
   bay(B.painted,-.60,.60,1.79,2.41,2.485,2.585);
   for (const y of [.46,1.14,1.98,2.39]) {
     bay(B.ironG,-.557,.557,1.606,1.629,y,y+.018);
@@ -186,12 +170,77 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   box(B.painted,36.84,37.18,-3.56,-3.445,1.855,1.975);
 }
 
+/** IMG_2461. The two weathered shutters share one local material. The
+ * projecting lips catch diffuse light from the opposite limewashed wall.
+ * Stain, edge bevel and falloff into the recess are provisional. */
+function addGrilleShutter(group: THREE.Group, f: Frame): void {
+  const wood = new MeshBuilder();
+  const board = (u: number, width: number, front: number, back: number, low: number, high: number) => {
+    const [x,z] = toWorld(f,grilleStation+u,(front+back)/2);
+    wood.obox(x,z,f.ax,f.az,width,back-front,low,high);
+  };
+  wood.seed = -1; // recessed backing
+  board(0,.88,1.896,1.95,1.40,2.425);
+  for (const offset of [-.22,.22]) {
+    wood.seed = 0;
+    for (const u of [offset-.194,offset+.194])
+      board(u,.044,1.853,1.904,1.403,2.43);
+    for (const y of [1.403,1.889,2.377]) board(offset,.35,1.852,1.905,y,y+.052);
+    for (let k=0;k<22;k++) {
+      wood.seed = 1+k+(offset>0 ? 22 : 0);
+      const y=1.456+.039*k+(k>=11?.052:0);
+      // Keep the 34 mm rise in each 39 mm pitch. The upper leading
+      // corner is eased within that profile. Ends embed in the stiles.
+      const edge = (side: number, depth: number, h: number): V3 => {
+        const [x,z] = toWorld(f,grilleStation+offset+side*.174,1.852+depth);
+        return [x,y+h,z];
+      };
+      const strip = (d0: number, h0: number, d1: number, h1: number) =>
+        wood.quad(edge(1,d0,h0),edge(-1,d0,h0),edge(-1,d1,h1),edge(1,d1,h1));
+      strip(0,0,0,.007);
+      strip(0,.007,.003,.0115);
+      strip(.003,.0115,.048,.034);
+      strip(.048,.024,0,0);
+    }
+  }
+  const finish = pilotMaterial({
+    key: "elena-grille-shutter",
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  vec2 lane = vec2(${f.ax},${f.az});
+  vec2 p = wp.xz - vec2(${f.ox},${f.oz});
+  float u = dot(p,lane) - ${grilleStation};
+  float depth = dot(p,vec2(-lane.y,lane.x)) - 1.852;
+  bool slat = vPSeed > .5;
+  vec2 grainUV = slat ? vec2(u,wp.y+depth) : vec2(wp.y,u);
+  float grain = fbm2(grainUV*vec2(3.,83.)+vPSeed*3.19);
+  float edge = 1.-smoothstep(.001,.019,depth);
+  float exposed = slat ? edge : .45;
+  // Leave direct sunlight to the renderer. Limit returned lane light
+  // in the blade throats and along the two edges touching each stile.
+  float nearStile = smoothstep(.145,.174,abs(abs(u)-.22));
+  s.ao = slat ? mix(.28,.76+.24*uBounce,exposed)*(1.-.32*nearStile) : (vPSeed<0. ? .17 : .90);
+  float worn = exposed*(.43+.45*grain);
+  s.albedo = mix(vec3(.10,.061,.040),vec3(.24,.20,.177),worn)*(.83+.38*grain);
+  s.rough = .57+.16*grain;
+  s.height = .00045*grain;
+  return s;
+}`
+  });
+  const mesh = new THREE.Mesh(wood.build(),finish);
+  mesh.name = "elena-grille-shutter";
+  mesh.castShadow = mesh.receiveShadow = true;
+  group.add(mesh);
+}
+
 /** IMG_2461 and IMG_2201. Provisional trained cane rooted beside the
  * west grille. Offsets stay inside the planting strip. All leaves start
  * on a twig, with the centre of the shutter deliberately open. */
 export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
   const { from, to } = north.lane;
   const f = frameFrom(from as P2, [to[0]-from[0],to[1]-from[1]]);
+  addGrilleShutter(group,f);
   const pos = (s: number, c: number, y: number) => {
     const [x,z] = toWorld(f,s,c);
     return new THREE.Vector3(x,y,z);
