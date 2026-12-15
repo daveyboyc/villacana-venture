@@ -43,26 +43,28 @@ fs.mkdirSync(out, { recursive: true });
       const parking = host.getObjectByName("D2P");
       if (!!parking !== (stage !== "before")) throw Error("Wrong scene for " + stage);
       if (!parking) return "Baseline";
-      const road = host.children.filter(o => o !== parking);
+      const asphalt = host.getObjectByName("D2-asphalt");
       const bays = [2, 5, 9, 13];
       let worst = 0;
       for (const bay of bays) {
         const mesh = parking.getObjectByName("D2P-car-" + bay);
         const pos = mesh.geometry.getAttribute("position");
         const centre = 2 + (bay + .5) * 2.48;
+        const { start, count } = mesh.userData.tyres;
         const low = new Map();
         for (let i = 0; i < pos.count; i++) {
           const p = mesh.localToWorld(new Vector3().fromBufferAttribute(pos, i));
           const [s, r] = local(p.x, p.z);
           if (Math.abs(s - centre) > 1.19 || r < 2.04 || r > 6.44 || world.walkable(p.x, p.z))
             throw Error("Vehicle outside stall " + [bay, p.x, p.y, p.z, s, r]);
+          if (i < start || i >= start + count) continue;
           const corner = [s < centre, r < 4.29].join();
           if (!low.has(corner) || p.y < low.get(corner).y) low.set(corner, p);
         }
         if (low.size !== 4) throw Error("Missing tyre contacts " + bay);
         for (const p of low.values()) {
           const ray = new Raycaster(p.clone().add(new Vector3(0, .08, 0)), new Vector3(0,-1,0), 0, .16);
-          const hit = ray.intersectObjects(road, false)[0];
+          const hit = ray.intersectObject(asphalt, false)[0];
           if (!hit || Math.abs(hit.point.y - p.y) > .002)
             throw Error("Tyre contact " + [bay, p.x, p.y, p.z, hit?.point.y]);
           worst = Math.max(worst, Math.abs(hit.point.y - p.y));
@@ -84,6 +86,7 @@ fs.mkdirSync(out, { recursive: true });
       ["north", 46.1, 0, 333.53, -9, 1.55],
       ["beside", 11.6, .8, 19, -18, 1.45],
       ["tyre", 6, 1.4, 105, -6, .33],
+      ["verge", 10.5, 1.5, 61, -3, .65],
       ["fence", 13, -.95, 211, 1, .82],
       ["eva", 45, 0, 46, -13, 1.55],
     ];
@@ -98,6 +101,8 @@ fs.mkdirSync(out, { recursive: true });
         p.player.apply(p.camera,0,1);
         p.pipeline.exposure.reset();
         renderer.info.autoReset = false;
+        p.pipeline.render(p.scene,p.camera,{time:1,dt:1/60});
+        gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
         renderer.info.reset();
         const start = performance.now();
         p.pipeline.render(p.scene,p.camera,{ time: 1, dt: 1/60 });
@@ -111,4 +116,8 @@ fs.mkdirSync(out, { recursive: true });
     }
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
-})().catch(e => { console.error(e); process.exitCode = 1; });
+})().then(() => {
+  // Exercise the real player across both openings and back through the Eva fork.
+  if (stage === "after") require("node:child_process").execFileSync(
+    process.execPath, [require.resolve("./pilot_D2.cjs")], { stdio: "inherit" });
+}).catch(e => { console.error(e); process.exitCode = 1; });
