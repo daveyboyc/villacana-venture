@@ -1338,8 +1338,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // growth on independent streams so the existing draw order is stable.
   // Clipped interiors overlap under the fine exterior shoots. Keep
   // the small differences in pruning height along the narrow strip.
-  for (const [i,h] of [.22,.24,.20,.23,.25,.21,.23].entries()) {
-    underplant(-1.15,-1.35+.446*i,.132,.26,h,610,21970+i);
+  // Provisional uneven pruning runs merge under the fine shoots.
+  // Offset both faces slightly at the joins to avoid a row of lobes.
+  for (const [i,[w,width,depth,h]] of [
+    [-1.33,.28,.121,.214],[-.94,.225,.133,.228],[-.55,.30,.141,.239],
+    [-.09,.29,.117,.217],[.32,.23,.129,.215],[.77,.32,.134,.225],[1.27,.32,.120,.205],
+  ].entries()) {
+    underplant(-1.15,w,depth,width,h,610,21970+i);
   }
   const wood = mulberry32(2197), leaves = mulberry32(2799);
   const trainedWood: THREE.BufferGeometry[] = [];
@@ -1381,12 +1386,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       return [a,c,y,r];
     }),trainedWood);
   const arms = [
-    trained([[1.61,-.79,.10,.067],[1.57,-.87,.62,.05],[1.55,-.76,1.07,.056],
+    trained([[1.612,-.787,.085,.092],[1.607,-.796,.138,.085],[1.586,-.814,.235,.062],
+      [1.594,-.846,.36,.057],[1.57,-.87,.62,.05],[1.55,-.76,1.07,.056],
       [1.61,-.89,1.38,.036],[1.64,-1.23,1.57,.021],[1.59,-1.55,1.66,.009]]),
-    trained([[1.63,-.97,.10,.043],[1.65,-1.01,.48,.039],[1.62,-.84,.91,.042],
+    trained([[1.628,-.965,.09,.063],[1.632,-.974,.138,.058],[1.65,-.976,.217,.044],
+      [1.643,-1.002,.33,.041],[1.65,-1.01,.48,.039],[1.62,-.84,.91,.042],
       [1.59,-.62,1.24,.037],[1.64,-.21,1.42,.028],[1.62,.36,1.29,.019],
       [1.66,.85,1.59,.014],[1.61,1.29,1.51,.007]])
   ];
+  // The root flare and short woody shoulders are provisional. Both
+  // ends tuck into solid wood or below the .138 m soil plane.
+  trained([[1.58,-.82,.27,.018],[1.529,-.78,.163,.029],[1.45,-.74,.113,.008]]);
+  trained([[1.59,-.82,.238,.016],[1.627,-.727,.149,.022],[1.66,-.66,.108,.006]]);
+  trained([[1.65,-.986,.231,.012],[1.594,-1.033,.154,.022],[1.519,-1.062,.108,.007]]);
+  trained([[1.65,-.977,.207,.014],[1.701,-.948,.15,.019],[1.744,-.92,.106,.006]]);
   const bunches = mulberry32(21972799);
   for (const [i,arm] of arms.entries()) {
     const shoots = i === 0 ? 11 : 31;
