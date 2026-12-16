@@ -867,7 +867,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   bool foot=verge.x>-.16 && verge.x<3.01 && verge.y> -1.079 && verge.y<.78;
   // The tile apron continues to the planted edge on the east side.
   bool mouth = sg.x>-.35 && sg.x<9.97 && sg.y>-.99 && sg.y<.71;
-  bool entry=verge.x> -2.65 && verge.x<0. && verge.y> -1.08 && verge.y<1.02;
+  // IMG_2196/2327. Wrap the ground around the two rounded step ends,
+  // between the east kerb and the west return, into the .71 m setback.
+  bool stepToe=abs(wp.y)<.001 && verge.x> -2.35 && verge.x< -1.05
+    && verge.y>=1.02 && verge.y<1.30;
+  bool entry=stepToe || (verge.x> -2.65 && verge.x<0. && verge.y> -1.08 && verge.y<1.02);
   if(foot || mouth || entry) kind=1.;
   vec2 evaAxis = uEva.zw;
   vec2 eve = p-uEva.xy;
@@ -933,7 +937,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       tileP=vec2(row,across);
       edgeD=min(min(1.082+verge.y,.793-verge.y),min(verge.x+.008,3.07-verge.x));
       apronEdge=1.;
-    } else if(verge.x<0. && verge.x> -5. && verge.y<1.03 && verge.y> -11.1) {
+    } else if(stepToe || (verge.x<0. && verge.x> -5. && verge.y<1.03 && verge.y> -11.1)) {
       // Same grout lines on both arms. Ease the surveyed angle difference
       // into the lane, preserving its old grid outside the junction.
       vec2 phase=vec2(.725-verge.y,verge.x+.30)/.36;
@@ -1097,6 +1101,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     float margin = west ? ${gl(cervantes.aggregate)} : 0.115;
     float edge = 1.0 - smoothstep(margin - g_fw, margin + 0.005 + g_fw, edgeD);
     float border = edge * smoothstep(-0.01,0.025,apronEdge);
+    // IMG_2196/2287. The last joint is at .725 m across, but cut
+    // cotto continues to the .960 m riser and adjoining planters.
+    // Stop on the existing cross joints, clear of the drain seating.
+    if (abs(wp.y)<.001 && verge.x> -3.20 && verge.x< -.28
+        && verge.y>.52 && (verge.y<1.02 || stepToe)) {
+      float aa=clamp(.5*drainPixel.x,.007,.017);
+      float cut=smoothstep(-3.182-aa,-3.182+aa,verge.x)
+               *(1.-smoothstep(-.30-aa,-.30+aa,verge.x));
+      border*=1.-cut*smoothstep(.52,.61,verge.y);
+    }
     float grit = mix(0.5, vnoise2(p * 165.0),resolved(0.013));
     if(west) {
       float stone=mix(.5,vnoise2(p*96.),resolved(.019));
