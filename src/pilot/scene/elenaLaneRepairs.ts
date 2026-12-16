@@ -4,11 +4,101 @@ import { rectRing } from "./site";
 import type { Mats } from "./materials";
 import { mulberry32 } from "../util/rng";
 import north from "../../../data/elena_north.json";
-import { frameFrom, toWorld, type Frame, type P2 } from "../util/geom";
+import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import { MeshBuilder, type V3 } from "../util/mesh";
 import type { Builders } from "./architecture";
 
 const grilleStation = 29.04;
+
+// IMG_2967, 2800 and 2197. North from the crossing along Elena, west
+// along Cervantes. The lane centrelines differ from square by 0.58°.
+const crossing = frameFrom(north.lane.to as P2,
+  [north.lane.to[0]-north.lane.from[0],north.lane.to[1]-north.lane.from[1]]);
+const skew = .0101;
+const rim = .742;
+const cornerPoint = (n: number,w: number): P2 => toWorld(crossing,-n+skew*w,w);
+
+/** Trim just the two planted corners of the 3.2 m junction apron.
+ * The lane walk limits are 0.70 m on either side of each centreline. */
+export function atElenaCornerBed(x: number,z: number): boolean {
+  if (Math.abs(x-crossing.ox)>2.1 || Math.abs(z-crossing.oz)>2.1) return false;
+  const [s,w] = toLocal(crossing,x,z);
+  const n = -s+skew*w;
+  return n>.705 && n<1.43 && Math.abs(w)>.705 && Math.abs(w)<1.43;
+}
+
+function addCornerBeds(B: Pick<Builders,"painted"|"coir">): void {
+  // Extrude a single non-overlapping outline through each bend. Wrap
+  // the pilot's existing 0.75–0.87 m kerbs rather than laying a face
+  // on them. The resulting 0.144 m thickness is provisional.
+  const solid = (m: MeshBuilder, side: number, height: number, outline: P2[]) => {
+    const ring = outline.map(([n,w]) => cornerPoint(n,side*w));
+    if (side<0) ring.reverse();
+    m.horizontal(ring,height);
+    for (let i=0;i<ring.length;i++) {
+      const [x,z]=ring[i], [u,v]=ring[(i+1)%ring.length];
+      m.quad([x,-.012,z],[u,-.012,v],[u,height,v],[x,height,z]);
+    }
+  };
+  // Fan bed dimensions from elena_north_corner and cervantes_lane_edges.
+  // On the tree side only complete the low return between the kerb ends.
+  for (const side of [1,-1]) {
+    const fan=side>0, n=fan ? 5.91 : 1.67, w=fan ? 7.34 : 1.81;
+    const a=rim, b=.886, soil=b-.006;
+    solid(B.painted,side,fan ? .50 : .208,[[a,a],[n,a],[n,b],[b,b],[b,w],[a,w]]);
+    if (fan) {
+      solid(B.coir,side,.385,[[soil,soil],[n,soil],[n,2.09],[1.93,2.09],[1.93,w],[soil,w]]);
+    } else {
+      solid(B.coir,side,.138,[[soil,soil],[n,soil],[n,w],[soil,w]]);
+    }
+  }
+}
+
+// IMG_2967. A flush red slotted casting set in a grey aggregate band.
+// Provisional 0.16 m grate and 30 mm pitch. The dark seat remains
+// visible down each slot. All geometry is below 7 mm above grade.
+function addCornerDrain(group: THREE.Group): void {
+  const metal = new MeshBuilder();
+  const strip = (a: number,b: number,c: number,d: number,low: number,high: number) => {
+    const [x,z] = toWorld(crossing,-(a+b)/2,(c+d)/2);
+    metal.obox(x,z,crossing.ax,crossing.az,b-a,d-c,low,high);
+  };
+  metal.seed=-1;
+  strip(.768,1.205,-rim,rim,-.006,.0015);
+  metal.seed=0;
+  strip(.9,1.06,-rim,rim,.0015,.003);
+  metal.seed=1;
+  strip(.9,.914,-rim,rim,.003,.006);
+  strip(1.046,1.06,-rim,rim,.003,.006);
+  for (let i=0;i<=49;i++) {
+    const w=(i-24.5)*.03;
+    strip(.914,1.046,Math.max(-rim,w-.008),Math.min(rim,w+.008),.003,.006);
+  }
+  const finish = pilotMaterial({
+    key: "elena-corner-drain",
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  float grit = vnoise2(wp.xz*170.);
+  if (vPSeed < -.5) {
+    s.albedo = vec3(.39,.36,.32)*(.56+.81*grit);
+    s.height = grit*.001;
+  } else if (vPSeed < .5) {
+    s.albedo = vec3(.016,.009,.007);
+    s.ao = .34;
+  } else {
+    s.albedo = vec3(.31,.046,.052)*(.76+.42*grit);
+    s.rough = .57+.17*grit;
+    s.metal = .09;
+  }
+  return s;
+}`
+  });
+  const grate=new THREE.Mesh(metal.build(),finish);
+  grate.name="elena-corner-drain";
+  grate.receiveShadow=true;
+  group.add(grate);
+}
 
 // obox has an open base. Close only the visible projection, leaving
 // the supporting wall's top alone at shared heights.
@@ -181,6 +271,8 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
     }
   }
 
+  addCornerBeds(B);
+
   // IMG_2455 and 2800. Narrow return from the generated low wall into
   // the taller plaque wall. Their ends are 40 mm apart longitudinally.
   box(B.stucco,32.965,33.115,2.045,2.335,-.02,1.84);
@@ -272,6 +364,7 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
   const { from, to } = north.lane;
   const f = frameFrom(from as P2, [to[0]-from[0],to[1]-from[1]]);
   addGrilleShutter(group,f);
+  addCornerDrain(group);
   const pos = (s: number, c: number, y: number) => {
     const [x,z] = toWorld(f,s,c);
     return new THREE.Vector3(x,y,z);
