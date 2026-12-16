@@ -276,16 +276,17 @@ const INDIRECT = /* glsl */ `
       *smoothstep(-1.08,-.83,sideRise)*(1.-smoothstep(.68,.78,sideRise))
       *(1.-smoothstep(.61,.65,vPWorld.y));
     #ifdef ELENA_JAMB
+      // Diffuse return from the approach spans each whole face. Using
+      // direct sun visibility here would invert the canopy's shadow.
       float aboveTread = vPWorld.y - .2*floor(vPWorld.y/.2);
       flight *= smoothstep(.02,.09,sideRise)*smoothstep(.76,.98,-dot(nWorld.xz,climb))
-        *smoothstep(.01,.09,aboveTread)*(1.-smoothstep(.13,.16,aboveTread)*.45);
-      float strength = 7.5;
+        *(.65+.35*smoothstep(0.,.04,aboveTread))*(1.-.25*smoothstep(.12,.16,aboveTread));
+      float strength = 4.;
     #else
-      float strength = 3.2;
+      float strength = 3.2*(1.-clamp(g_sunVis,0.,1.));
       flight *= smoothstep(.74,.97,max(nWorld.y,-dot(nWorld.xz,climb)));
     #endif
-    iblIrradiance += laneSky*flight*strength*(.24+.76*max(uSunDir.y,0.))
-      *(1.-clamp(g_sunVis,0.,1.));
+    iblIrradiance += laneSky*flight*strength*(.24+.76*max(uSunDir.y,0.));
   #endif
   // IMG_2461 and 2800. A broad source of indirect light on the
   // shaded side of each leaf is the opposing limewashed wall. Estimate
