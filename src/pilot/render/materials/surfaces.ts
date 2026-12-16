@@ -946,10 +946,17 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float bars=1.-smoothstep(.007,.017,drainPixel.y);
       float slot=fraction.x*mix(.57,1.-smoothstep(.23,.34,rib),bars);
       float rim=fraction.z-fraction.y;
-      float seam=(1.-smoothstep(.001,.004,abs(fract(verge.y/.465)-.5)*.465))*bars;
-      // Provisional dark, weathered iron. Keep the polished edges subdued.
-      // IMG_2342 suggests brown oxidation on the resolved ribs.
-      vec3 iron=mix(vec3(.098,.077,.064),vec3(.142,.085,.054),bars)*(.73+.45*grit+.48*rim)*(1.-.94*slot)*(1.-.8*seam);
+      // IMG_2196/2287. A warm oxide film crosses the ribs and narrow
+      // rim. Keep the same iron colour when individual holes merge.
+      float oxide=mix(.5,vnoise2(verge*vec2(12.,6.)),resolved(.12));
+      vec3 iron=mix(vec3(.17,.102,.075),vec3(.262,.157,.108),oxide);
+      iron*=.81+.38*grit+.26*rim;
+      iron=mix(iron,vec3(.008,.005,.0035),slot);
+      // Filter the estimated 5 mm panel joints separately from the
+      // 31 mm perforation pitch, including oblique views up the lane.
+      float joint=abs(fract(verge.y/.465)-.5)*.465;
+      float seam=clamp(.5*drainPixel.y+.0025-joint,0.,.005)/drainPixel.y;
+      iron*=1.-.8*min(seam,1.);
       float stud=length(vec2(abs(verge.x)-.061,mod(verge.y+.2325,.465)-.2325));
       iron+=vec3(.16,.135,.1)*(1.-smoothstep(.004,.008,stud))*resolved(.018);
       c=mix(c,iron,channel);
