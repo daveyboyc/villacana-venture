@@ -1,4 +1,4 @@
-import { atElenaCornerBed } from "./elenaLaneRepairs";
+import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
 import { buildE1 } from "../areas/E1";
 import { insetGround } from "../areas/E1/ground";
@@ -212,6 +212,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (ia > INNER_LENGTH-1.39 && ia < INNER_LENGTH-0.78 && Math.abs(ic)>0.8 && Math.abs(ic)<1.8) return false;
     if (ia > -0.78 && ia < 0.1 && Math.abs(ic) > 0.63 && Math.abs(ic) < 1.9) return false;
     const [gateA, gateC] = toLocal(GATE,x,z);
+    if (atGateFrontage(gateA, gateC)) return false;
     if (gateA > -1 && gateA < 0.4 && Math.abs(gateC) > 0.51 && Math.abs(gateC) < 3.9) return false;
     const [ma, mc] = toLocal(MIGUEL,x,z);
     if (Math.abs(ma - MIGUEL_LEN + 0.15) < 0.36 && Math.abs(mc) > 0.9 && Math.abs(mc) < MIGUEL_HW + 0.3) return false;

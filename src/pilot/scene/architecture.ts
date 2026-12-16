@@ -1,5 +1,5 @@
 import { addElenaRepairs } from "./elenaRepairs";
-import { addElenaGrilleClimber, addElenaLaneRepairs } from "./elenaLaneRepairs";
+import { addElenaGrilleClimber, addElenaLaneRepairs, gateTroughs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
 import { lime } from "../areas/W2/surfaces";
 import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
@@ -1656,7 +1656,7 @@ export function buildArchitecture(M: Mats): Architecture {
         B.terra.horizontal(rectRing(GATE,left,right,.22-wall,.24-wall),.60,false);
         B.terra.horizontal(rectRing(GATE,u-.08,left,-wall,.24-wall),.60,false);
         B.terra.horizontal(rectRing(GATE,right,u+w+.08,-wall,.24-wall),.60,false);
-      } else for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
+      } else for(const a of gateTroughs) {
         box(B.painted,a-0.4,a+0.4,0.79,wall,0,0.31);
         box(B.coir,a-0.36,a+0.36,0.84,wall-0.05,0.31,0.32);
       }

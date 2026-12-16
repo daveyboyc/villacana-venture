@@ -45,10 +45,48 @@ const { chromium } = require("playwright");
       const check = (id, p) => {
         if (!world.walkable(...p)) blocked.push([id, ...p]);
       };
+      const kerbs = world.arch.group.getObjectByName("painted");
+      // IMG_2201, 2363 and 2974. A clear centreline alone missed the
+      // duplicated east planters because the gate and street axes diverge.
+      const gatePoint = (a,c) => toWorld(GATE,a,c);
+      for (const mid of [1.3,2.2,4.7,5.6,6.5,7.4]) {
+        for (const a of [mid-.399,mid,mid+.399]) {
+          const [x,z] = gatePoint(a,0);
+          for (const side of [-1,1]) {
+            const dir = new Vector3(side*GATE.cx,0,side*GATE.cz);
+            const ray = new Raycaster(new Vector3(x,.155,z),dir,0,1.5);
+            // The last west return overlaps another painted face.
+            const hits = ray.intersectObject(kerbs,false);
+            const hit = hits[0];
+            if (!hit || (side < 0 ? hit.distance < 1.10 : !hits.some(h=>Math.abs(h.distance-.79)<.002)))
+              blocked.push(["north planter layout",a,side,hit?.distance]);
+            if (hit && world.walkable(...gatePoint(a,side*(hit.distance-.19))))
+              blocked.push(["north wall clearance",a,side]);
+            check("north side lane",gatePoint(a,side*.36));
+          }
+        }
+      }
+      // The lane bends away from the west wall. Keep both off-centre
+      // tracks inside the narrowest part of its existing public boundary.
+      const { Player } = await import("/src/pilot/camera/player.ts");
+      for (const hz of [30,60,120]) for (const run of [false,true]) {
+        for (const dir of [-1,1]) for (const c of [-.56,.36]) {
+          const walker = new Player(world);
+          walker.teleport(...gatePoint(dir>0 ? .82 : 7.9,c),
+            Math.atan2(dir*GATE.ax,-dir*GATE.az)*180/Math.PI,0);
+          let reached=false;
+          for (let t=0;t<5*hz;t++) {
+            walker.update(1/hz,{lookDX:0,lookDY:0,crouch:false,run,move:{x:0,y:1}},0);
+            const [a,lateral]=toLocal(GATE,walker.x,walker.z);
+            if (Math.abs(lateral-c)>.01) break;
+            if (dir>0 ? a>=7.9 : a<=.82) { reached=true; break; }
+          }
+          if (!reached) blocked.push(["north gate approach",dir,c,run,hz]);
+        }
+      }
       // IMG_2800 and IMG_2967. A centreline walk can miss broken low
       // walls. Test the two returns separately and keep both lanes open.
       const crossing = frameFrom([-145.08,52.69], [19.67,33.76]);
-      const kerbs = world.arch.group.getObjectByName("painted");
       const corner = (n,w) => toWorld(crossing,-n+.0101*w,w);
       for (const side of [-1,1]) {
         if (world.walkable(...corner(.93,.81*side))) blocked.push(["inside bed",side]);
@@ -146,7 +184,6 @@ const { chromium } = require("playwright");
       });
       // Use a level test strip so a changing grade or sliding contact
       // cannot mask a speed regression. The full passage runs below.
-      const { Player } = await import("/src/pilot/camera/player.ts");
       const speeds = [];
       for (const [x,y,run,crouch] of [[0,1,false,false],[1,1,false,false],
           [0,.5,false,false],[0,1,true,false],[0,1,true,true]]) {

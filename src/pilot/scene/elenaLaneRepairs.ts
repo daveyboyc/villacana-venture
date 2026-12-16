@@ -10,6 +10,27 @@ import type { Builders } from "./architecture";
 
 const grilleStation = 29.04;
 
+// IMG_2201 and 2974. The troughs are on the west side only. The
+// plaster returns and lane centreline use slightly different axes.
+export const gateTroughs = [1.3, 2.2, 4.7, 5.6, 6.5, 7.4] as const;
+
+/** Clearance from the actual planter, patio and window edges in GATE metres. */
+export function atGateFrontage(a: number, c: number): boolean {
+  if (a < -.1 || a > 8.96 || c < -1.56 || c > 1.57) return false;
+  const touches = (a0: number, a1: number, c0: number, c1: number) => {
+    const da = Math.max(a0-a, 0, a-a1);
+    const dc = Math.max(c0-c, 0, c-c1);
+    return da*da + dc*dc < .20*.20;
+  };
+  if (c < 0) {
+    // East wall with shallow trim and the projecting tiled window sill.
+    return touches(.13,8.75,-1.33,-1.125) || touches(.94,2.17,-1.15,-.91);
+  }
+  for (const t of gateTroughs)
+    if (touches(t-.4,t+.4,.79,1.36)) return true;
+  return false;
+}
+
 // IMG_2967, 2800 and 2197. North from the crossing along Elena, west
 // along Cervantes. The lane centrelines differ from square by 0.58°.
 const crossing = frameFrom(north.lane.to as P2,

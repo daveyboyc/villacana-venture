@@ -4,6 +4,7 @@ import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
 import bedsSouth from "../../../data/elena_south_beds.json";
 import { lawns } from "./south";
+import { gateTroughs } from "./elenaLaneRepairs";
 import { onPoolDeck } from "./poolPlan";
 import garden from "../../../data/cervantes_garden_door.json";
 import lawn from "../../../data/junction_lawns.json";
@@ -551,7 +552,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // Only the west troughs are present (IMG_2201). Consume the original
   // east draws first to preserve the shared planting stream.
   const troughs = (side: number) => {
-    for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
+    for(const a of gateTroughs) {
       const [x,z]=toWorld(GATE,a,side*0.97);
       for(const offset of [-0.23,0,0.23]) for(let i=0;i<32;i++)
         place(bladeS,x+offset*GATE.ax,0.313,z+offset*GATE.az,-range(planting,0.18,1.35),2.4*i,0,
