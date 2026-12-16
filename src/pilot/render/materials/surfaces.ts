@@ -576,6 +576,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 grid = vec2(dot(delta,laneAxis), dot(delta,vec2(-laneAxis.y,laneAxis.x)));
   // Freeze Elena station coordinates before the other lanes choose their grids.
   vec2 northGrid = grid;
+  // Capture the two directional footprints before selecting a lane.
+  vec2 northPixel = max(fwidth(northGrid),vec2(.003));
   float clayEdge = 10.0;
   float apronEdge = 10.0;
   float best = 9.0;
@@ -734,6 +736,31 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       }
     }
     c=terracottaTile(tileP,pitch,0.,rough,h);
+    // IMG_2967 and 2800. Pale, worn mortar at the planter crossing.
+    // Retain the existing clay grid and the separate aggregate border.
+    vec2 corner = northGrid-vec2(length(uElenaGrid.zw-uElenaGrid.xy),0.);
+    float approach = 1.-smoothstep(.55,.86,abs(corner.x));
+    float throat = (1.-smoothstep(.52,.80,abs(corner.y)))
+      *smoothstep(-2.95,-1.82,corner.x)*(1.-smoothstep(.45,.88,corner.x));
+    float cornerFinish = max(approach,throat)*smoothstep(-3.6,-1.5,corner.y)
+      *(1.-smoothstep(4.8,7.25,corner.y));
+    if (cornerFinish>0. && wp.y<.05 && !branch && !west && !upperEva) {
+      Tile slab=tileLattice(tileP,vec2(pitch),0.);
+      // Estimate a 17 mm joint. Integrate each stripe over its own
+      // pixel width so the transverse courses fade without thickening.
+      float fleck=(vnoise2(p*33.)-.5)*resolved(.036);
+      float halfJoint=.0085+.003*fleck;
+      vec2 dist=min(slab.uv,1.-slab.uv)*pitch;
+      vec2 cover=clamp(min(vec2(2.*halfJoint),.5*northPixel+halfJoint-dist)/northPixel,0.,1.);
+      cover=mix(cover,vec2(2.*halfJoint/pitch),smoothstep(.25*pitch,.65*pitch,northPixel));
+      float joint=1.-(1.-cover.x)*(1.-cover.y);
+      float wear=(vnoise2(p*8.5)-.5)*resolved(.14);
+      vec3 mortar=vec3(.51,.454,.386)*(.98+.24*wear+.28*fleck);
+      vec3 fired=c*(1.+.19*wear)+vec3(.018,.019,.016)*smoothstep(-.16,.33,wear);
+      c=mix(c,mix(fired,mortar,joint),cornerFinish);
+      rough=mix(rough,.94,joint*cornerFinish);
+      h-=.0008*joint*cornerFinish*resolved(.027);
+    }
     // IMG_2974, looking north from H6. Retain three full 420 mm courses
     // across the existing grid. The irregular pale joints and staining
     // are provisional, with a worn band along the middle and east rows.
