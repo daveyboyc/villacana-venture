@@ -279,9 +279,12 @@ const INDIRECT = /* glsl */ `
       // Diffuse return from the approach spans each whole face. Using
       // direct sun visibility here would invert the canopy's shadow.
       float aboveTread = vPWorld.y - .2*floor(vPWorld.y/.2);
-      flight *= smoothstep(.02,.09,sideRise)*smoothstep(.76,.98,-dot(nWorld.xz,climb))
-        *(.65+.35*smoothstep(0.,.04,aboveTread))*(1.-.25*smoothstep(.12,.16,aboveTread));
-      float strength = 4.;
+      // At low sun the approach is in shade. Fade the extra return,
+      // keeping contact at both joints and under the 43 mm stone lip.
+      float joint = min(sideRise-.02,.78-sideRise);
+      flight *= smoothstep(0.,.105,joint)*smoothstep(.76,.98,-dot(nWorld.xz,climb))
+        *(.65+.35*smoothstep(0.,.04,aboveTread))*(1.-.48*smoothstep(.105,.157,aboveTread));
+      float strength = 4.*smoothstep(0.,.56,uSunDir.y);
     #else
       float strength = 3.2*(1.-clamp(g_sunVis,0.,1.));
       flight *= smoothstep(.74,.97,max(nWorld.y,-dot(nWorld.xz,climb)));
