@@ -2017,6 +2017,30 @@ export function buildArchitecture(M: Mats): Architecture {
             runK=null;
             return;
           }
+          // IMG_2196/2265. The east kerb dies into the planted corner
+          // before the lamp. Return its low toe inside the rolled bed
+          // rim in buildSouth. The last metre of fall is provisional.
+          if (l.id==="cervantes" && i===1 && side<0 && Math.abs(s1-12.6)<.01 && s0<11.28) {
+            const point=(s:number,off:number,h:number):[number,number,number] =>
+              [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
+            const sections=[
+              [s0,.75,.87,y+.2], [11.28,.75,.87,y+.2], [12.01,.785,.92,.014],
+              [12.29,.86,.95,.014], [12.34,.911,.946,.014]
+            ].map(([s,u,v,h])=>[point(s,u,0),point(s,v,0),point(s,u,h),point(s,v,h)]);
+            const [p,q,r,t]=sections[0];
+            B.painted.quad(q,p,r,t);
+            for (let j=1;j<sections.length;j++) {
+              const [lo,hi,lip,back]=sections[j-1];
+              const [next,far,top,rear]=sections[j];
+              B.painted.quad(lo,next,top,lip);
+              B.painted.quad(far,hi,back,rear);
+              B.painted.quad(back,lip,top,rear);
+            }
+            const [lo,hi,lip,back]=sections[sections.length-1];
+            B.painted.quad(lo,hi,back,lip);
+            runK=null;
+            return;
+          }
           if(l.id === "cervantes" && i === 2) {
             const point=(s:number,off:number,h:number):[number,number,number] =>
               [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
