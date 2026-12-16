@@ -2642,23 +2642,35 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       place(leafS,p.x,p.y,p.z,range(plume,.12,2.36),i*2.4,plume()*6.28,
         range(plume,.052,.082),tone);
     }
-    // Short leafy stems at the soil edge soften the shadow beneath
-    // the plumbago. Keep the rounded stair return open at its foot.
-    const skirt=mulberry32(22872143);
+    // IMG_2196/2287. The tips reach the plaster with only small
+    // glimpses of stems. Group the same sprays on thirteen provisional
+    // forks inside the soil, bending out only above the swept rim.
+    const skirt=mulberry32(22872143), canes=mulberry32(21962328);
     for(let i=0;i<38;i++){
       const a=.783+.835*(i+skirt())/38;
       const reach=.303*THREE.MathUtils.smoothstep(a,1.4,1.61);
-      const [x,z]=toWorld(gardenFrame,a,range(skirt,-.909,-.849));
-      const [u,v]=toWorld(gardenFrame,a+reach+range(skirt,-.07,.117),range(skirt,-.995,-.944));
+      const anchor=.815+.0635*Math.floor(i/3);
+      const inset=-.81-.079*(anchor-.775);
+      const [x,z]=toWorld(gardenFrame,anchor,inset);
+      const [bx,bz]=toWorld(gardenFrame,anchor+.018*Math.sin(31*anchor),inset-.019);
+      const mid=.453+.012*Math.sin(22*anchor);
+      if(i%3===0) trunk(x,.349,z,bx,mid,bz,.009,.006);
+      const tip=a+reach+range(skirt,-.07,.117);
+      const [u,v]=toWorld(gardenFrame,tip,range(skirt,-.968,-.922));
       const y=range(skirt,.524,.736);
-      const mid=.471;
-      trunk(x,.349,z,x,mid,z,.006,.004);
-      trunk(x,mid,z,u,y,v,.004,.002);
+      const lip=-1.04-.18*THREE.MathUtils.smoothstep(a,.82,1.58)
+        +.265*THREE.MathUtils.smoothstep(a+reach,1.40,1.54);
+      const [px,pz]=toWorld(gardenFrame,a+reach+range(canes,-.055,.05),lip+range(canes,.008,.083));
+      const bend=range(canes,.465,.505);
+      trunk(bx,mid,bz,px,bend,pz,.004,.003);
+      trunk(px,bend,pz,u,y,v,.003,.002);
       for(let j=0;j<Math.round(37*D);j++){
         const t=skirt();
         const colour=green(skirt,skirt()<.44 ? 2 : 0).multiplyScalar(range(skirt,.82,1.51));
-        place(hedgeS,x+t*(u-x),mid+t*(y-mid),z+t*(v-z),range(skirt,.31,2.24),j*2.4,
-          skirt()*6,Math.min(.82*(mid+t*(y-mid)-.425),range(skirt,.043,.079)),colour);
+        const f=t<.43 ? t/.43 : (1-t)/.57;
+        const h=bend+f*((t<.43 ? mid : y)-bend);
+        place(hedgeS,px+f*((t<.43 ? bx : u)-px),h,pz+f*((t<.43 ? bz : v)-pz),
+          range(skirt,.31,2.24),j*2.4,skirt()*6,Math.min(.82*(h-.425),range(skirt,.043,.079)),colour);
       }
     }
     // IMG_2540. Fine clipped olive tips on the short return. The

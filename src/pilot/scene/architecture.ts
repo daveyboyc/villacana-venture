@@ -3,7 +3,7 @@ import { addElenaGrilleClimber, addElenaLaneRepairs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
 import { lime } from "../areas/W2/surfaces";
 import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
-import { buildSouth, lawns } from "./south";
+import { buildSouth, gardenRim, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
 import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
 import garden from "../../../data/cervantes_garden_door.json";
@@ -1773,13 +1773,15 @@ export function buildArchitecture(M: Mats): Architecture {
       // IMG_2327. The rolled front and its turn are one sweep in
       // buildSouth. Tuck the planter 3 mm into its inner face below
       // the roll, clear of the tread and the transverse channel.
-      const [end,inside]=toLocal(front,...toWorld(RAMP,0,.92));
-      const side=middle.width/2, turn=lower.width/2+.14, back=-garden.wallThickness/2;
+      const {width,end,far,near,bend,shoulder,start}=gardenRim(front);
+      const side=middle.width/2, turn=bend+width/2, back=-garden.wallThickness/2;
+      const tuck=width/2-.003;
       const point=(a:number,c:number)=>toWorld(front,a,c);
       const outline=[
         point(side,back), point(side,middle.back), point(side,lower.back),
-        point(turn-.003,lower.back), point(turn-.003,inside-.003),
-        point(end,inside-.003), point(end,back),
+        point(bend+tuck,lower.back), point(bend+tuck,near+tuck),
+        point(start,near+tuck), point(shoulder,far+tuck),
+        point(end,far+tuck), point(end,back),
       ];
       // The top tread and door wall already close the first and last
       // sides. Retain white backing behind the open terracotta joints.
@@ -1789,7 +1791,8 @@ export function buildArchitecture(M: Mats): Architecture {
       for(let i=2;i<outline.length-1;i++)
         edge(outline[i],outline[i+1],i===2 ? lower.top-.02 : -.012);
       const soil=height-.06;
-      const fill=[point(turn+.035,face+.105),point(turn+.035,lower.back+.035),
+      // Keep a 35 mm landing for the plaster at the narrow return.
+      const fill=[point(turn+.035,near+width/2+.035),point(turn+.035,lower.back+.035),
         point(jog+.014,lower.back+.035),point(jog+.014,back-.11),
         point(end-.06,back-.11),point(end-.06,face+.105)];
       B.painted.horizontal(outline,height,true,undefined,[fill]);
