@@ -583,13 +583,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const portalBed = b.lane === "elena-north" && Math.abs(station + 2.86) < .12 && Math.abs(lateral) < 2.42;
     const [ga,gc] = toLocal(gardenFrame,b.x,b.z);
     const blueBed = b.lane==="cervantes" && Math.abs(ga-.72)<.10 && Math.abs(gc+.60)<.10;
-    const undo=blueBed ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
+    const trough = b.lane==="cervantes" && Math.abs(ga+1.08)<.10 && Math.abs(gc+.60)<.10;
+    const undo=blueBed || trough ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
       : portalBed ? discardPlant(true) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
     // IMG_2196/2287. The two generic plantings at the garden door
     // straddled the raised planter. Fit the outer clump to the adjoining
     // bed, and the low ground cover to the strip inside the existing
     // kerb. Keep the original scatter, including every random draw.
-    const besideDoor = b.lane==="cervantes" && Math.abs(gc+.60)<.10 && ga> -1.8 && ga< -.97;
+    const besideDoor = b.lane==="cervantes" && Math.abs(gc+.60)<.10 && ga> -1.8 && ga< -1.4;
     const firstLeaf=leafS.mats.length, firstFlower=flowerS.mats.length;
     const firstCore=cores.length, firstMound=mounds.length;
     const prev = beds[i - 1];
@@ -730,11 +731,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       leafBall(b.x, 0.18, b.z, 0.3, 90, 0, leafS, 0.07);
     }
     if (besideDoor) {
-      const low = ga> -1.4;
-      const [x,z] = low ? toWorld(gardenFrame,-1.08,-.956) : toWorld(gardenFrame,-1.88,-.60);
-      const size = low ? .29 : .63;
+      const [x,z] = toWorld(gardenFrame,-1.88,-.60);
+      const size = .63;
       const fit = new THREE.Matrix4().makeScale(size,size,size)
-        .setPosition(x-size*b.x,low ? .088 : .025,z-size*b.z);
+        .setPosition(x-size*b.x,.025,z-size*b.z);
       for (const geo of [...cores.slice(firstCore),...mounds.slice(firstMound)]) geo.applyMatrix4(fit);
       for (const leaf of [...leafS.mats.slice(firstLeaf),...flowerS.mats.slice(firstFlower)]) leaf.premultiply(fit);
     }
@@ -1561,6 +1561,77 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
+  // The narrow trough in front of the right planter has low, sparse
+  // cover. Provisional tufts just above the .20 m lane kerb.
+  {
+    const growth=mulberry32(228719);
+    for (const [s,h] of [[-.756,.205],[-.851,.244],[-1.024,.217],[-1.149,.259],[-1.26,.226]]) {
+      for (let i=0;i<8;i++) {
+        const [x,z]=toWorld(gardenFrame,s+range(growth,-.028,.028),range(growth,-.989,-.901));
+        const [u,v]=toWorld(gardenFrame,s+range(growth,-.045,.045),range(growth,-.988,-.91));
+        const y=h+range(growth,-.028,.014);
+        trunk(x,0,z,u,y,v,.004,.001);
+        for(let j=0;j<Math.round(9*D);j++){
+          const t=range(growth,.61,1);
+          place(leafS,x+(u-x)*t,y*t,z+(v-z)*t,range(growth,.44,1.86),
+            2.4*j,growth()*6,range(growth,.033,.061),green(growth,2));
+        }
+      }
+    }
+  }
+
+  // IMG_2196/2287. A woody leader rises behind the blue shrub,
+  // then trails across the cap. Provisional fork heights, droop
+  // and colour. Keep the opening and its plaster moulding clear.
+  {
+    const twig=mulberry32(21962287), petals=mulberry32(22872197);
+    const joint=(s:number,y:number,out:number) => {
+      const [x,z]=toWorld(gardenFrame,s,-out);
+      return new THREE.Vector3(x,y,z);
+    };
+    const stem=(p:THREE.Vector3,q:THREE.Vector3,r:number,t:number) =>
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,t);
+    const root=joint(1.13,.31,.34), fork=joint(1.19,1.39,.27);
+    const low=joint(1.04,1.67,.236), high=joint(.82,2.08,.268);
+    stem(root,fork,.032,.022);
+    stem(fork,low,.022,.016);
+    stem(low,high,.016,.011);
+    const arms: [THREE.Vector3,P2[]][] = [
+      [high,[[.73,2.39],[.54,2.61],[.31,2.68],[.09,2.63],[-.12,2.73],[-.39,2.67]]],
+      [high,[[.93,2.33],[1.19,2.46],[1.43,2.52],[1.77,2.41]]],
+      [low,[[.81,1.92],[.69,1.86],[.65,1.61]]],
+      [fork,[[1.41,1.63],[1.55,1.84],[1.84,1.98]]],
+    ];
+    for (const [start,arm] of arms) {
+      let p=start;
+      for (const [i,[s,y]] of arm.entries()) {
+        const q=joint(s,y,range(twig,.295,.359));
+        stem(p,q,.011-.0015*i,.009-.0014*i);
+        const n=y>2.3 ? 10 : 4;
+        for(let j=0;j<n;j++) {
+          const knot=p.clone().lerp(q,(j+.5)/n);
+          const tip=joint(s+range(twig,-.018,.098),y+range(twig,-.075,.132),
+            range(twig,.326,.459));
+          stem(knot,tip,.004,.0018);
+          const bud=new THREE.Vector3();
+          for(let k=0;k<Math.round(9*D);k++) {
+            bud.lerpVectors(knot,tip,petals());
+            place(leafS,bud.x,bud.y,bud.z,range(petals,.42,2.41),k*2.4,petals()*6.28,
+              range(petals,.048,.103),green(petals,1));
+          }
+          if(j%4===0) continue;
+          const colour=magenta(petals);
+          for(let k=0;k<Math.round(13*D);k++){
+            bud.lerpVectors(knot,tip,range(petals,.42,1));
+            place(bractS,bud.x,bud.y,bud.z,petals()*6,petals()*6,petals()*6,
+              range(petals,.027,.059),colour.clone().multiplyScalar(range(petals,.65,1.34)));
+          }
+        }
+        p=q;
+      }
+    }
+  }
+
   // IMG_2196/2287. The plumbago left of the door fills the long
   // return under the magenta climber. Provisional uneven pruning,
   // stem spread and scattered pale blue flower heads.
@@ -1571,13 +1642,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const clip = (t: number) => Math.sign(t)*Math.pow(Math.abs(t),.58);
     for (let i=0;i<pos.count;i++) {
       const u=pos.getX(i), v=pos.getY(i), w=pos.getZ(i);
-      const sway=.023*Math.sin(13*u+9*w+8*v);
+      const sway=.014*Math.sin(13*u+9*w+8*v);
       const d=clip(v);
-      const a=1.32+clip(u)*(.565+sway-.072*d*d)+.036*d;
-      const c=-.652+clip(w)*(.358+sway-.074*d*d);
+      // Keep the base within the soil. Reach towards the jamb only
+      // above the lip, with the outer sprays clear of the treads.
+      const flare=THREE.MathUtils.smoothstep(d,-.96,-.08);
+      const a=1.145+.125*flare+clip(u)*(.47+.111*flare+sway-.055*d*d);
+      const c=-.56-.04*flare+clip(w)*(.291+.024*flare+sway-.052*d*d);
       const [x,z]=toWorld(gardenFrame,a,c);
-      const rise=.072*Math.sin(5*u+1.7*w)+.046*Math.cos(8*w-3*u);
-      pos.setXYZ(i,x,.672+.70*d+(.5+.5*d)*rise,z);
+      const rise=.068*Math.sin(5*u+1.7*w)+.044*Math.cos(8*w-3*u);
+      pos.setXYZ(i,x,.86+.545*d+(.5+.5*d)*rise,z);
     }
     bush.computeVertexNormals();
     cores.push(bush);
@@ -1589,11 +1663,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     };
     for(let i=0;i<Math.round(3300*D);i++) {
       sample(plume);
-      if(p.y<.29) continue;
+      if(p.y<.522) continue;
       const light=THREE.MathUtils.smoothstep(p.y,.34,1.4);
       const tone=green(plume,2).multiplyScalar(range(plume,.75,1.46)+light*.69);
       place(leafS,p.x,p.y,p.z,range(plume,.12,2.36),i*2.4,plume()*6.28,
-        range(plume,.054,.109),tone);
+        range(plume,.054,.094),tone);
     }
     // Keep the flowers in loose heads on the lane-facing and upper
     // surfaces. Each stalk starts on a triangle. Its petals and root
