@@ -1477,9 +1477,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const sprigs=mulberry32(22872330), bud=new THREE.Vector3();
     const stem=(a:THREE.Vector3,b:THREE.Vector3,r:number,t:number)=>
       trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,t);
+    const fork:[number,number,number]=[1.848,-1.073,1.288];
     let cane=point(1.88,-1.146,.096);
     for(const [s,o,y,reach] of [[1.831,-1.114,.39,.12],[1.879,-1.096,.75,.25],
-      [1.809,-1.112,1.013,.19],[1.848,-1.073,1.288,.41],
+      [1.809,-1.112,1.013,.19],[...fork,.41],
       [1.761,-1.031,1.552,.17],[1.923,-1.079,1.758,.26]]){
       const joint=point(s,o,y);
       stem(cane,joint,.015,.011);
@@ -1500,6 +1501,33 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         }
       }
     }
+    // IMG_2287 and 2358. A few shoots train over the private side
+    // of the return behind the lamp. The droop is provisional since
+    // IMG_2540 crops the end of this wall. Share the flowering cane.
+    const trail=mulberry32(22872358);
+    const runner=(p:THREE.Vector3,knots:[number,number,number][],radius:number)=>{
+      for(const [s,o,y] of knots){
+        const q=point(s,o,y);
+        stem(p,q,radius,.76*radius);
+        radius*=.76;
+        const count=Math.round(31*D*p.distanceTo(q)/.17);
+        for(let i=0;i<count;i++){
+          const t=(i+trail())/count;
+          bud.lerpVectors(p,q,t);
+          const tint=green(trail,trail()<.3 ? 2 : 0).multiplyScalar(range(trail,.79,1.53));
+          place(leafS,bud.x,bud.y,bud.z,range(trail,.63,2.66),i*2.4,trail()*6,
+            range(trail,.038,.071),tint);
+        }
+        p=q;
+      }
+      return p;
+    };
+    const heel=runner(point(...fork),[[1.687,-1.226,1.372],[1.486,-1.307,1.318],
+      [1.336,-1.38,1.272]],.008);
+    const knot=runner(heel,[[1.183,-1.433,1.287],[1.058,-1.516,1.267]],.005);
+    runner(heel,[[1.282,-1.576,1.286],[1.215,-1.634,1.187],[1.263,-1.628,1.064]],.004);
+    runner(knot,[[.982,-1.607,1.215],[.955,-1.625,1.103]],.004);
+    runner(knot,[[1.024,-1.428,1.359],[.917,-1.368,1.378]],.003);
   }
   for(const ring of lawns) {
     const [a,b,c,d]=ring;
