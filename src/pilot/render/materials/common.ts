@@ -291,6 +291,28 @@ const INDIRECT = /* glsl */ `
     #endif
     iblIrradiance += laneSky*flight*strength*(.24+.76*max(uSunDir.y,0.));
   #endif
+  #if defined( ELENA_JAMB ) || defined( ELENA_RAIL )
+    // IMG_2196/2287. The sunlit landing and white planter faces return
+    // daylight to the garden entrance. Keep the upper boards under the
+    // hood dark and let the return disappear as the sun moves behind it.
+    if (abs(vPWorld.x+153.675) < 1.2 && vPWorld.y > .45 && vPWorld.y < 2.35) {
+      vec2 entry = vPWorld.xz-vec2(-153.675,55.486);
+      vec2 run = vec2(-.85866534,.51253667);
+      vec2 outward = vec2(run.y,-run.x);
+      float span = abs(dot(entry,run));
+      float depth = dot(entry,outward);
+      float daylight = smoothstep(.1,.60,uSunDir.y)*smoothstep(.05,.55,dot(outward,uSunDir.xz));
+      float facing = smoothstep(.35,.95,dot(nWorld.xz,outward));
+      #ifdef ELENA_JAMB
+        float receiver = (1.-smoothstep(.031,.044,abs(depth-.12)))*(1.-smoothstep(.83,1.24,span));
+        float spread = 2.8*(1.-smoothstep(1.82,2.35,vPWorld.y));
+      #else
+        float receiver = (1.-smoothstep(.023,.031,abs(depth-.12)))*(1.-smoothstep(.33,.36,span));
+        float spread = 3.8*(1.-smoothstep(.94,1.269,vPWorld.y));
+      #endif
+      iblIrradiance += laneSky*daylight*facing*receiver*spread*smoothstep(.45,.59,vPWorld.y);
+    }
+  #endif
   // IMG_2461 and 2800. A broad source of indirect light on the
   // shaded side of each leaf is the opposing limewashed wall. Estimate
   // the projected area on the back face rather than lifting the soil.
