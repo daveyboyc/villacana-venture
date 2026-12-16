@@ -307,15 +307,22 @@ const INDIRECT = /* glsl */ `
   #ifdef ELENA_UNDERPLANT
     // IMG_2197/2799. The seven low shrubs opposite Elena sit 1.15 m
     // beyond the crossing (station 39.07). Keep the soil line dark.
-    float strip = abs(station-40.22);
-    if (strip < .24 && lateral < 1.68 && vPWorld.y < .59) {
-      float shoots = (1.-smoothstep(.18,.24,strip))*(1.-smoothstep(1.54,1.68,lateral))
-        *smoothstep(.18,.36,vPWorld.y)*(1.-smoothstep(.52,.59,vPWorld.y));
-      // Provisional diffuse return from the white wall above the bed.
-      // Thin leaves transmit on the reverse face, solid interiors do not.
+    if (station>39.95 && station<40.95 && lateral<2.55 && vPWorld.y<.74) {
+      float west = dot(lanePos,vec2(-northAxis.y,northAxis.x));
+      float south = station-39.07232-.0101*west;
+      float strip = 1.-smoothstep(.18,.24,abs(south-1.15));
+      float shoots = strip*(1.-smoothstep(.52,.59,vPWorld.y));
+      // The adjoining round shrubs sit deeper in the same bed.
+      // Blend across the last 40 cm of each cut, keeping the gap dark.
+      float offset = lateral-(west<0. ? 1.88 : 2.02);
+      float ends = (1.-smoothstep(.28,.44,abs(south-1.40)))
+        *(1.-smoothstep(.34,.53,offset))*(1.-smoothstep(.55,.74,vPWorld.y));
+      float lift = mix(shoots*(4.+3.*ps.trans),ends*(2.6+1.5*ps.trans),
+        smoothstep(1.22,1.62,lateral));
+      // Provisional wall bounce. Backlit tips transmit only part of it.
       float facingWall = .8*dot(nWorld.xz,northAxis)+.6*nWorld.y;
       float diffuse = .32+.68*max(facingWall,-ps.trans*facingWall);
-      iblIrradiance += laneSky*shoots*diffuse*(5.+14.*ps.trans);
+      iblIrradiance += laneSky*lift*diffuse*smoothstep(.18,.36,vPWorld.y);
     }
   #endif
   // The north gateway opens to a sunlit lawn. IMG_2974 shows a
