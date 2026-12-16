@@ -505,6 +505,61 @@ function carriageLantern(B: Builders, box: Box6, uc: number, y: number, out: Lan
   out.push({ x: cx, y: y + 0.14, z: cz, hanging: false });
 }
 
+/** IMG_2800 and 2967. A tapered, unlit lantern borne from below by
+ * a scroll on the Cervantes wall. Dimensions and height provisional. */
+function cornerLantern(B: Builders, e: EdgeInfo, group: THREE.Group, M: Mats, out: LanternSpot[], reach: number): void {
+  const {at, y} = details.lamp;
+  const bottom = y-.12, top = y+.27;
+  const box = edgeBox(e);
+  const point = (u: number, v: number, h: number): [number, number, number] =>
+    [e.p[0]+e.d[0]*(at+u)+e.n[0]*v, h, e.p[1]+e.d[1]*(at+u)+e.n[1]*v];
+  const [x,,z] = point(0,reach,bottom);
+  box(B.ironB,at-.05,at+.05,0,.025,bottom-.32,bottom-.035);
+  box(B.ironB,at-.014,at+.014,.022,reach+.012,bottom-.109,bottom-.085);
+  const scroll = [[.018,-.29],[reach-.16,-.2],[reach-.04,-.13],[reach,-.16],
+    [reach-.025,-.22],[reach-.076,-.2],[reach-.056,-.17]].map(([v,h]) =>
+      new THREE.Vector3(...point(0,v,bottom+h)));
+  IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(scroll),24,.011,6,false));
+  IRON_SMOOTH.push(latheAt([[.016,0],[.025,.015],[.025,.057],[.044,.079]],x,bottom-.104,z));
+  const glass = new MeshBuilder();
+  const square = (r: number,h: number) => [
+    point(-r,reach-r,h),point(r,reach-r,h),point(r,reach+r,h),point(-r,reach+r,h)
+  ];
+  const foot = square(.079,bottom), rim = square(.142,top), roof = square(.167,top+.03);
+  const neck = square(.063,top+.164);
+  for (let i=0;i<4;i++) {
+    const j=(i+1)%4;
+    glass.quad(foot[i],foot[j],rim[j],rim[i]);
+    B.ironB.quad(roof[i],roof[j],neck[j],neck[i]);
+    const bar = new THREE.LineCurve3(new THREE.Vector3(...foot[i]),new THREE.Vector3(...rim[i]));
+    IRON_SMOOTH.push(new THREE.TubeGeometry(bar,1,.012,6,false));
+  }
+  for (const [r,low,high] of [[.092,bottom-.026,bottom],[.17,top,top+.03],[.066,top+.164,top+.195]]) {
+    box(B.ironB,at-r,at+r,reach-r,reach+r,low,high);
+  }
+  IRON_SMOOTH.push(latheAt([[.035,0],[.034,.01],[.013,.026],[0,.04]],x,top+.195,z));
+  const panes = new THREE.Mesh(glass.build(),pilotMaterial({
+    key:"elena-corner-frost",transparent:true,
+    params:{transparent:true,depthWrite:false,side:THREE.DoubleSide},
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  float haze = fbm3(wp*29.);
+  s.albedo = vec3(.61,.65,.63)*(.73+.42*haze);
+  s.alpha = .50+.19*haze;
+  s.rough = .31;
+  return s;
+}`
+  }));
+  panes.name = "elena-corner-frost";
+  panes.receiveShadow = true;
+  const globe = new THREE.Mesh(latheAt([[.021,0],[.021,.055],[.044,.101],[.042,.133],[0,.161]],
+    x,bottom,z,12),M.ceramicWhite);
+  globe.name = "elena-corner-unlit-globe";
+  group.add(panes,globe);
+  out.push({x,y:bottom+.11,z,hanging:false});
+}
+
 /** Detail one lane-facing facade edge: ground-floor grilles and doors, upper shutters and balconies, lanterns. */
 function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[]): void {
   const box = edgeBox(e);
@@ -1463,7 +1518,11 @@ export function buildArchitecture(M: Mats): Architecture {
           box(B.timberDark,u,u+door.width/10-0.003,0,0.046,0,door.height);
         }
         box(B.ironB,mid-0.07,mid-0.035,0.04,0.1,1.07,1.14);
-      } else carriageLantern(B,box,details.lamp.at,details.lamp.y-0.33,lanterns,e);
+      } else {
+        // The corner detail uses the wall centreline plus its half
+        // thickness as the origin of the projecting bracket.
+        cornerLantern(B,e,group,M,lanterns,details.lamp.out+corner.thickness/2);
+      }
       for(const vine of details.climbers.filter(v=>v.segment===i))
         climbers.push({p:at(vine.from),q:at(vine.to),n,top:vine.base+vine.height-0.17,base:vine.base,stemAt:i === 0 ? 0.36 : undefined});
     }
