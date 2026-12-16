@@ -781,7 +781,22 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }),standardWood);
   limb([[0,0,.04,.106],[0,0,.16,.073],[-.014,.013,.39,.057],
     [.018,.016,.67,.061],[.006,-.005,.75,.069],[.022,-.009,.88,.053],
-    [.012,.018,1.07,.066],[-.017,.038,1.45,.022]]);
+    [.012,.018,1.07,.066],[-.017,.038,1.45,.022],[.013,.014,1.83,.009]]);
+  // Keep a compact tuft on each fork and on the central leader. The
+  // clipping envelope below is a guide for tips, not another solid core.
+  const lobes: THREE.BufferGeometry[] = [];
+  const tuft = (dx:number,dz:number,y:number,r:number) => {
+    const geo=new THREE.IcosahedronGeometry(1,1);
+    const pos=geo.getAttribute("position");
+    for(let i=0;i<pos.count;i++) {
+      const x=pos.getX(i), z=pos.getZ(i), h=pos.getY(i);
+      const size=r*(1.+.08*Math.sin(5*x+3*z+12*dx)+.06*Math.cos(6*z-4*h));
+      pos.setXYZ(i,tx+dx+x*size,y+h*size*1.25,tz+dz+z*size);
+    }
+    lobes.push(geo);
+    cores.push(geo);
+  };
+  tuft(.013,.014,1.83,.175);
   const twigs = mulberry32(23422540);
   for (let i=0;i<7;i++) {
     const a = i*2.4, x = Math.sin(a), z = Math.cos(a);
@@ -789,17 +804,18 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const top = range(twigs,1.42,1.68);
     limb([[.014,.01,1.01+i*.018,.033],[x*.148,z*.148,1.18+i*.024,.021],
       [x*.32,z*.32,top,.008]]);
+    tuft(x*.302,z*.302,top+.106,.127+.010*Math.cos(3*a));
   }
-  // Scallop the clipped interior without exposing large flat facets.
-  // Keep common vertices coincident and root the sprays on its faces.
-  const standardCore = new THREE.IcosahedronGeometry(1,5);
-  const shell = standardCore.getAttribute("position");
+  const shell = new THREE.IcosahedronGeometry(1,5).getAttribute("position");
   for (let i=0;i<shell.count;i++) {
     const x=shell.getX(i), y=shell.getY(i), z=shell.getZ(i);
     const r=.475+.024*Math.sin(10*x+4*z)+.017*Math.cos(13*z-7*y)+.03*y;
     shell.setXYZ(i,tx+x*r,1.71+y*r*.91,tz+z*r);
   }
-  cores.push(standardCore);
+  // Root each spray on the nearest real face, including in the clefts.
+  const facet=new THREE.Triangle(), near=new THREE.Vector3(), root=new THREE.Vector3();
+  // Share projected blade area across the extra leaves at higher quality.
+  const bladeScale=Math.min(1,Math.sqrt(.5/D));
   const spray = new THREE.Vector3(), joint = new THREE.Vector3();
   for (let i=0;i<Math.round(650*D);i++) {
     const k=3*Math.floor(twigs()*shell.count/3);
@@ -809,13 +825,24 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const tilt=Math.acos(THREE.MathUtils.clamp((spray.y-1.71)/.48,-1,1));
     const tip=spray.clone().add(new THREE.Vector3(spray.x-tx,spray.y-1.71,spray.z-tz)
       .normalize().multiplyScalar(range(twigs,.044,.103)));
-    trunk(spray.x,spray.y,spray.z,tip.x,tip.y,tip.z,.005,.002,standardWood);
+    let best=Infinity;
+    for(const lobe of lobes) {
+      const pos=lobe.getAttribute("position");
+      for(let n=0;n<pos.count;n+=3) {
+        facet.setFromAttributeAndIndices(pos,n,n+1,n+2).closestPointToPoint(tip,near);
+        const d=near.distanceToSquared(tip);
+        if(d<best) { best=d; root.copy(near); }
+      }
+    }
+    // Short sprays leave small windows between the clipped lobes.
+    tip.sub(root).clampLength(0,.142).add(root);
+    trunk(root.x,root.y,root.z,tip.x,tip.y,tip.z,.0035,.0016,standardWood);
     for(let j=0;j<4;j++) {
-      joint.lerpVectors(spray,tip,(j+1)/4);
+      joint.lerpVectors(root,tip,(j+1)/4);
       const tone=green(twigs,2).multiplyScalar(range(twigs,.61,1.44));
       tone.r*=1.38;
-      place(leafS,joint.x,joint.y,joint.z,tilt+range(twigs,-.85,.85),
-        yaw+range(twigs,-1.1,1.1),twigs()*6.28,range(twigs,.056,.091),tone);
+      place(leafS,joint.x,joint.y,joint.z,tilt*.40+range(twigs,-1.02,1.02),
+        yaw+range(twigs,-1.1,1.1),twigs()*6.28,range(twigs,.056,.091)*bladeScale,tone);
     }
   }
 
