@@ -909,6 +909,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const [along, across] = toLocal(WALK, ...c.p);
     const eastWall = Math.hypot(along + 3.384, across - 2.459) < 0.05 &&
       Math.abs(len - 17.1) < 0.05 && Math.abs(c.top - 1.95) < 0.01;
+    const [start,offset]=toLocal(SOUTH,...c.p);
+    const patio=Math.abs(start-1.205)<.02 && Math.abs(offset+1.261)<.02;
     const masses = Math.max(1, Math.floor(len / 3.2));
     for (let k = 0; k < masses; k++) {
       if (rng() > 0.8 && c.base === undefined) continue;
@@ -948,10 +950,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const z = c.p[1] + uz * (s0 + t + ox) + c.n[1] * (cOut + oz);
           if (y < 0.15) continue;
           if (isWalkable(x, z, -0.05) && y < 2.0) continue;
+          // The generic climber would grow through the lamp. Consume
+          // its usual stream and train this end from the bed below.
+          const trim=patio && toLocal(SOUTH,x,z)[0]<1.99
+            ? checkpoint([leafS.mats,leafS.cols,bractS.mats,bractS.cols]) : undefined;
           if (k < bracts) {
             const col = baseCol.clone().multiplyScalar(range(rng, 0.8, 1.15));
             place(bractS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.045, 0.07), col);
           } else place(leafS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.08, 0.12), green(rng, 1));
+          trim?.();
         }
       }
       // galvanised training wires on the wall behind
@@ -1316,6 +1323,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
   for(const t of junction.cypresses) cypress(t.at[0],t.at[1],t.height);
   for(const bed of bedsSouth.planters) {
+    const replaced=bed.id===junction.lamp.bed ? discardPlant(true) : undefined;
     const offset=(bed.o[0]+bed.o[1])/2;
     hedgeRow(...toWorld(SOUTH,bed.s[0],offset),...toWorld(SOUTH,bed.s[1],offset),bed.planting.height,0.34);
     for(let s=bed.s[0]+0.2;s<bed.s[1];s+=0.37) {
@@ -1325,6 +1333,103 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const height = range(planting,1.14,1.38);
       leafBall(x,mouth ? height-.075 : height,z,mouth ? .159 : .245,126,0,leafS,.068,
         {col:()=>new THREE.Color(0.85,0.15,0.025),frac:0.12,sc:flowerS,size:0.044});
+    }
+    replaced?.();
+  }
+  // IMG_2196, 2287 and reverse IMG_2330. Low strap leaves surround
+  // the lamp. The clipped run starts farther along the patio wall,
+  // as in the two roof views. All taper and stem positions provisional.
+  {
+    const hedge=mulberry32(23302358), tips=mulberry32(23302367);
+    const core=new THREE.BoxGeometry(2,2,2,32,10,4).toNonIndexed();
+    const pos=core.getAttribute("position");
+    for(let i=0;i<pos.count;i++){
+      const u=pos.getX(i), v=pos.getY(i), w=pos.getZ(i);
+      const turn=1-THREE.MathUtils.smoothstep(u,-1,-.72);
+      const tip=THREE.MathUtils.smoothstep(v,.38,1);
+      const s=3.51+1.64*u+turn*.07*w*w-.035*(1-turn)*tip;
+      const crest=1.28-.94*turn+.042*Math.cos(6*s+w)+.026*Math.sin(15*s)-.042*w*w;
+      const y=.097+(crest-.097)*(.5+.5*v);
+      const flare=THREE.MathUtils.smoothstep(y,.16,.39);
+      const ripple=.012*Math.sin(11*s+5*v);
+      const o=-1.125+.072*w+flare*(.041-.014*tip+ripple+w*(.047-.021*tip-.021*turn));
+      const [x,z]=toWorld(SOUTH,s,o);
+      pos.setXYZ(i,x,y,z);
+    }
+    core.computeVertexNormals();
+    cores.push(core);
+    const face=new THREE.Triangle(), n=new THREE.Vector3(), p=new THREE.Vector3();
+    for(let i=0;i<pos.count;i+=3){
+      face.setFromAttributeAndIndices(pos,i,i+1,i+2);
+      face.getNormal(n);
+      const lane=n.x*SOUTH.cx+n.z*SOUTH.cz;
+      const exposure=Math.max(lane,Math.abs(n.x*SOUTH.ax+n.z*SOUTH.az),n.y,0);
+      const count=Math.floor(face.getArea()*exposure*2130*Math.sqrt(D)+hedge());
+      for(let j=0;j<count;j++){
+        p.lerpVectors(face.a,face.b,hedge()).lerp(face.c,1-Math.sqrt(hedge()));
+        const [,o]=toLocal(SOUTH,p.x,p.z);
+        const size=Math.min(range(hedge,.052,.085),.87*(o+1.222),.87*(p.y-.153));
+        if(size<.036) continue;
+        const tint=green(hedge,hedge()<.24 ? 2 : 0)
+          .multiplyScalar(range(hedge,.86,1.53)+.32*p.y);
+        place(hedgeS,p.x,p.y,p.z,range(hedge,.34,2.57),hedge()*6.28,hedge()*6.28,size,tint);
+        if(p.y>1.13 && lane>.2 && tips()<.012) for(let k=0;k<4;k++)
+          place(flowerS,p.x,p.y,p.z,tips()*6,k*2.4,tips()*6,.036,new THREE.Color(.87,.081,.018));
+      }
+    }
+    // Fan out over the rim only after clearing its top. Test every
+    // blade in the same frame as the lamp, allowing for gusts.
+    const basal=mulberry32(23302196), lamp=junction.lamp;
+    const verts=bladeS.geo.getAttribute("position");
+    for(const [s,o,h] of [[1.076,-1.134,.18],[1.19,-1.108,.27],[1.29,-1.148,.14],
+      [1.71,-1.124,.22],[1.832,-1.123,.32],[1.97,-1.095,.21]]){
+      for(let i=0;i<46;i++){
+        const [x,z]=toWorld(SOUTH,s+range(basal,-.036,.036),o+range(basal,-.018,.018));
+        const size=range(basal,.54,1.18)*h;
+        _e.set(-range(basal,.16,1.08),2.4*i,range(basal,-.3,.3),"YXZ");
+        _m.compose(_p.set(x,.104,z),_q.setFromEuler(_e),_s.setScalar(size));
+        let clear=true;
+        for(let k=0;k<verts.count;k++){
+          p.fromBufferAttribute(verts,k).applyMatrix4(_m);
+          const [a,b]=toLocal(SOUTH,p.x,p.z);
+          const gust=.094*size*Math.abs(verts.getY(k));
+          if(b-gust< -1.239 || b+gust>-.856 || Math.hypot(a-lamp.s,b-lamp.o)<.096+gust ||
+            (p.y-gust<.168 && (a-gust<.982 || b-gust< -1.218 || b+gust> -1.032))) { clear=false; break; }
+        }
+        if(clear) bladeS.add(_m,green(basal,2).multiplyScalar(range(basal,.71,1.85)));
+      }
+    }
+    // The light red sprays in IMG_2287 reach back towards the shaft,
+    // leaving a view through to the plaster and the private steps.
+    const point=(s:number,o:number,y:number)=>{
+      const [x,z]=toWorld(SOUTH,s,o);
+      return new THREE.Vector3(x,y,z);
+    };
+    const sprigs=mulberry32(22872330), bud=new THREE.Vector3();
+    const stem=(a:THREE.Vector3,b:THREE.Vector3,r:number,t:number)=>
+      trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,t);
+    let cane=point(1.88,-1.146,.096);
+    for(const [s,o,y,reach] of [[1.831,-1.114,.39,.12],[1.879,-1.096,.75,.25],
+      [1.809,-1.112,1.013,.19],[1.848,-1.073,1.288,.41],
+      [1.761,-1.031,1.552,.17],[1.923,-1.079,1.758,.26]]){
+      const joint=point(s,o,y);
+      stem(cane,joint,.015,.011);
+      cane=joint;
+      for(let i=0;i<4;i++){
+        const a=s-reach*(1-.45*i), b=i===0 ? -.963 : range(sprigs,-1.09,-.976);
+        const tip=point(a,b,y+range(sprigs,-.075,.156));
+        stem(joint,tip,.007,.003);
+        for(let j=0;j<Math.round(48*D);j++){
+          bud.lerpVectors(joint,tip,sprigs());
+          place(leafS,bud.x,bud.y,bud.z,sprigs()*3,2.4*j,sprigs()*6,
+            range(sprigs,.038,.081),green(sprigs).multiplyScalar(range(sprigs,.92,1.64)));
+        }
+        if(i===0 && (y<.4 || y>1.2)) for(let k=0;k<9;k++){
+          bud.lerpVectors(joint,tip,range(sprigs,.70,1));
+          place(flowerS,bud.x,bud.y,bud.z,2.4*k,sprigs()*6,sprigs()*6,
+            range(sprigs,.023,.043),new THREE.Color(.92,range(sprigs,.035,.14),.012));
+        }
+      }
     }
   }
   for(const ring of lawns) {
