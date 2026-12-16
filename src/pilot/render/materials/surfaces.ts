@@ -395,7 +395,8 @@ vec3 terracottaTile(vec2 p, float tsz, float salt, out float rough, out float h)
 // Carry the same clay mask into the reflected light calculation.
 float g_elenaClay = 0.;
 // Sun-bleached cotto, lime joints and dark pinholes at the lawn (IMG_2342).
-vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course, out float rough, out float h) {
+vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course,
+                  float lane, vec2 lanePixel, out float rough, out float h) {
   Tile t=tileLattice(p,vec2(pitch),0.);
   float id=hash21(t.id+4.27);
   vec2 local=t.local+id*19.;
@@ -433,6 +434,22 @@ vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course, 
     clay=mix(clay,mix(clay*(1.+tone),vec3(.70,.49,.34),.43*scuff),flight);
   }
   vec3 lime=vec3(.49,.45,.395)*(.75+.37*wear+.58*grain);
+  // IMG_2330. Dusty red cotto continues across all four columns.
+  // Carry the soft variation through the old apron fade. Keep the
+  // cross joints distinct at grazing angles without widening the grid.
+  if(lane>0.) {
+    float tooth=(vnoise2(local*37.)-.5)*resolved(.06);
+    float pore=smoothstep(.31,.45,tooth+.16*grain);
+    vec3 fired=mix(vec3(.325,.122,.099),vec3(.49,.227,.172),id);
+    fired*=1.+.28*(wear-.49)+.24*tooth+.24*grain-.37*pore-.44*pits;
+    clay=mix(clay,fired,lane);
+    lime=mix(lime,vec3(.164,.139,.121)*(.86+.28*wear+.26*tooth),lane);
+    float width=.0095+.002*tooth;
+    vec2 dist=min(t.uv,1.-t.uv)*pitch;
+    vec2 stripe=clamp(min(vec2(2.*width),.5*lanePixel+width-dist)/lanePixel,0.,1.);
+    stripe=mix(stripe,vec2(2.*width/pitch),smoothstep(.25*pitch,.65*pitch,lanePixel));
+    joint=mix(joint,1.-(1.-stripe.x)*(1.-stripe.y),lane);
+  }
   rough=mix(.73+.15*wear,.95,joint);
   h=(.00032*grain-.0007*pits-.0011*lip-.0016*joint)*resolved(.021);
   return mix(clay*(1.-.23*lip),lime,joint);
@@ -820,6 +837,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 uphill = normalize(uCervantesRise.zw-uCervantesRise.xy);
   vec2 verge = vec2(dot(riseStart,uphill),dot(riseStart,vec2(-uphill.y,uphill.x)));
   // Take derivatives before the paving material branches.
+  vec2 lanePixel=clamp(fwidth(sg),vec2(.0005),vec2(.45));
   vec2 drainPixel=clamp(fwidth(verge),vec2(.0005),vec2(.45));
   if(kind==0.0 && verge.x > -0.8 && verge.x < 4.2 && verge.y < -0.7 && verge.y > -3.0) kind=4.0;
   // Same frame as the ramp mesh. Fill the shoulder up to the white return.
@@ -975,7 +993,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
           *(1.-smoothstep(-.65,-.10,verge.x));
       // The three raised treads are at .20, .40 and .60 m.
       float course=tread ? floor(wp.y*5.+.5) : 0.;
-      vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,flight,course,jr,jh);
+      // Fade in beyond the inspection covers. localFinish already
+      // returns to the original south paving between 6 and 9.96 m.
+      float lane=mouth ? smoothstep(.95,1.45,sg.x)*smoothstep(-.99,-.94,sg.y)
+          *(1.-smoothstep(.66,.71,sg.y)) : 0.;
+      vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,flight,course,lane,lanePixel,jr,jh);
       c=mix(c,jc,localFinish);
       rough=mix(rough,jr,localFinish);
       h=mix(h,jh,localFinish);
