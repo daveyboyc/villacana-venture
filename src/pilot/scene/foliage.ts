@@ -1215,11 +1215,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       Math.abs(len - 17.1) < 0.05 && Math.abs(c.top - 1.95) < 0.01;
     const [start,offset]=toLocal(SOUTH,...c.p);
     const patio=Math.abs(start-1.205)<.02 && Math.abs(offset+1.261)<.02;
+    const [rs,rc]=toLocal(RAMP,...c.p);
+    const lampWall=Math.abs(rs+8.048)<.01 && Math.abs(rc+1.904)<.01 && Math.abs(len-6)<.01;
     const masses = Math.max(1, Math.floor(len / 3.2));
     for (let k = 0; k < masses; k++) {
-      if (rng() > 0.8 && c.base === undefined) continue;
-      const s0 = (k + 0.5) * (len / masses) + (c.base === undefined ? range(rng, -0.6, 0.6) : 0);
-      const span = c.base === undefined ? range(rng, 1.4, 2.6) : len;
+      // The generic draw skips this wall at full density. Use the
+      // performance root then, without drawing offsets or emitting sound.
+      const skip=rng() > 0.8 && c.base === undefined;
+      if (skip && !lampWall) continue;
+      const s0 = skip ? 3.48 : (k + 0.5) * (len / masses) + (c.base === undefined ? range(rng, -0.6, 0.6) : 0);
+      const span = skip ? 0 : c.base === undefined ? range(rng, 1.4, 2.6) : len;
       const bx = c.p[0] + ux * (c.stemAt ?? s0) + c.n[0] * 0.12;
       const bz = c.p[1] + uz * (c.stemAt ?? s0) + c.n[1] * 0.12;
       if (isWalkable(bx, bz, 0.05)) continue;
@@ -1228,7 +1233,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const yb = 0;
       // the woody trunk hugs the wall; short canes stay hidden inside the bract masses (no bare sticks poking out)
       trunk(bx - c.n[0] * 0.06, yb, bz - c.n[1] * 0.06, bx - c.n[0] * 0.04, c.top * 0.7, bz - c.n[1] * 0.04, 0.045, 0.028);
-      for (let w = 0; w < 2; w++) {
+      // Consume the same scatter stream before replacing the canopy.
+      const train=lampWall
+        ? checkpoint([trunks,leafS.mats,leafS.cols,bractS.mats,bractS.cols]) : undefined;
+      for (let w = 0; !skip && w < 2; w++) {
         const off = range(rng, -0.5, 0.5);
         rng();
         trunk(bx - c.n[0] * 0.04, c.top * 0.45, bz - c.n[1] * 0.04, bx + ux * off - c.n[0] * 0.03, c.top - range(rng, 0.3, 0.6), bz + uz * off - c.n[1] * 0.03, 0.018, 0.01);
@@ -1265,6 +1273,55 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           trim?.();
         }
       }
+      if (train) {
+        train();
+        // IMG_2464, 2539 and reverse IMG_2265. A green fan with
+        // scattered warm tips across the wall opposite the garden door.
+        // Keep the old root and wire. Fork spacing and colours estimated.
+        const twig=mulberry32(24642265), tips=mulberry32(25392196);
+        const joint=(a:number,y:number,d:number)=>new THREE.Vector3(
+          bx+ux*a+c.n[0]*(d-.12),y,bz+uz*a+c.n[1]*(d-.12));
+        const stem=(p:THREE.Vector3,q:THREE.Vector3,r:number,t:number)=>
+          trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,t);
+        const fork=joint(0,c.top*.7,.08);
+        const arms: P2[][]=[
+          [[-.17,1.59],[-.42,1.81],[-.79,1.84],[-1.12,2.02]],
+          [[-.32,1.37],[-.55,1.43],[-.81,1.27],[-.94,1.04]],
+          [[.09,1.68],[.34,1.89],[.68,1.97],[.97,1.84],[1.12,1.65]],
+          [[.26,1.42],[.52,1.29],[.67,1.04]],
+          [[-.04,1.21],[.14,1.03],[.12,.87]],
+        ];
+        const bud=new THREE.Vector3();
+        for (const path of arms) {
+          let p=fork;
+          for (const [i,[a,y]] of path.entries()) {
+            const q=joint(a,y,range(twig,.16,.24));
+            stem(p,q,.015-.002*i,.013-.002*i);
+            const count=i===0 ? 4 : 7;
+            for(let j=0;j<count;j++){
+              const base=p.clone().lerp(q,(j+.5)/count);
+              const tip=joint(a+range(twig,-.165,.173),y+range(twig,-.155,.128),
+                range(twig,.25,.46));
+              stem(base,tip,.004,.0017);
+              const bloom=twig()<(y>1.66 ? .42 : .14);
+              const n=Math.round(28*D);
+              for(let k=0;k<n;k++){
+                bud.lerpVectors(base,tip,Math.sqrt((k+tips())/n));
+                const tint=green(tips,tips()<.37 ? 2 : 1).multiplyScalar(range(tips,.72,1.48));
+                place(leafS,bud.x,bud.y,bud.z,range(tips,.38,2.62),k*2.4,tips()*6.28,
+                  range(tips,.058,.11),tint);
+              }
+              if(bloom) for(let k=0;k<Math.round(8*D);k++){
+                bud.lerpVectors(base,tip,range(tips,.72,1));
+                place(bractS,bud.x,bud.y,bud.z,tips()*6,tips()*6,tips()*6,range(tips,.028,.054),
+                  new THREE.Color(range(tips,.65,.94),range(tips,.045,.137),.027));
+              }
+            }
+            p=q;
+          }
+        }
+      }
+      if (skip) continue;
       // galvanised training wires on the wall behind
       for (const wy of [1.2, 2.0, 2.8]) {
         if (c.base !== undefined || wy > c.top - 0.15 || wy < yb + 0.3) continue;
