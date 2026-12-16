@@ -124,9 +124,9 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
   const spur = divisions.regions.find(r=>r.id === "cervantes-lawn-door-path")!;
   B.terra.horizontal(spur.ring as P2[],0.006);
   for (const b of beds.planters) lawnRim(rim,b.ring,b.wall,b.height,true);
-  // IMG_2327. The hedge edge carries on past the channel, turns into
-  // the private garden stair and is level from the drain to the door.
-  const hedgeEdge = [ [5.02,.85], [0,.85], [-1.045,.85], [-1.045,1.17] ];
+  // IMG_2327. Meet the raised garden-door planter at the drain.
+  // The private return beyond it belongs to garden.bed in architecture.
+  const hedgeEdge = [ [5.02,.85], [0,.85] ];
   lawnRim(rim,hedgeEdge.map(([s,c])=>toWorld(RAMP,s,c)),.14,.235,false,true);
   const kerbs = new THREE.Mesh(rim.build(),M.lawnLime);
   kerbs.name = "elena-lawn-lime";
