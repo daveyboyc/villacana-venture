@@ -718,7 +718,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
 
   // Shared tapered, curved wood for the east tree and wall climbers.
-  const eastBranch = (stations: [number, number, number, number][]) => {
+  const eastBranch = (stations: [number, number, number, number][], target = eastWood) => {
     const curve = new THREE.CatmullRomCurve3(stations.map(([a,c,y]) => {
       const [x,z] = toWorld(WALK, a, c);
       return new THREE.Vector3(x, y, z);
@@ -742,7 +742,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           ring.z + r * normals.getZ(index));
       }
     }
-    eastWood.push(tube);
+    target.push(tube);
     return curve;
   };
 
@@ -1292,7 +1292,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // bed frame of addCornerBeds. Append after all existing scatters.
   const underplant = (n: number, w: number, halfN: number, halfW: number,
     height: number, count: number, seed: number) => {
-    const cut = w < 0;
+    const cut = w < 0 || n < 0;
     const soil = cut ? .138 : .385;
     const growth = mulberry32(seed);
     const core = new THREE.IcosahedronGeometry(1,3);
@@ -1336,13 +1336,19 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // hedge and two trunks trained along the white patio wall. Provisional
   // fit in the same skewed crossing frame as the new kerb. Append the
   // growth on independent streams so the existing draw order is stable.
+  // Clipped interiors overlap under the fine exterior shoots. Keep
+  // the small differences in pruning height along the narrow strip.
+  for (const [i,h] of [.22,.24,.20,.23,.25,.21,.23].entries()) {
+    underplant(-1.15,-1.35+.446*i,.132,.26,h,610,21970+i);
+  }
   const wood = mulberry32(2197), leaves = mulberry32(2799);
+  const trainedWood: THREE.BufferGeometry[] = [];
   const bedPoint = (south: number, west: number, height: number) => {
     const [x,z] = toWorld(corner,south+.0101*west,west);
     return new THREE.Vector3(x,height,z);
   };
   const sprig = (a: THREE.Vector3,b: THREE.Vector3,low: boolean) => {
-    trunk(a.x,a.y,a.z,b.x,b.y,b.z,low ? .005 : .009,.002);
+    trunk(a.x,a.y,a.z,b.x,b.y,b.z,low ? .005 : .009,.002,low ? trunks : trainedWood);
     const p = new THREE.Vector3();
     const count = Math.round((low ? 16 : 24)*D);
     for (let i=0;i<count;i++) {
@@ -1351,6 +1357,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const size = low ? range(leaves,.031,.068) : range(leaves,.075,.148);
       const tone = green(leaves,1).multiplyScalar(range(leaves,.54,1.26));
       if (low) tone.multiply(new THREE.Color(1.74,1.11,1.44));
+      else tone.multiply(new THREE.Color(1.48,1.23,1.06));
       place(low ? hedgeS : leafS,p.x,p.y,p.z,tilt,2.4*i,leaves()*6.28,size,tone);
     }
   };
@@ -1372,7 +1379,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const p = bedPoint(d,w,y);
       const [a,c] = toLocal(WALK,p.x,p.z);
       return [a,c,y,r];
-    }));
+    }),trainedWood);
   const arms = [
     trained([[1.61,-.79,.10,.067],[1.57,-.87,.62,.05],[1.55,-.76,1.07,.056],
       [1.61,-.89,1.38,.036],[1.64,-1.23,1.57,.021],[1.59,-1.55,1.66,.009]]),
@@ -1380,6 +1387,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       [1.59,-.62,1.24,.037],[1.64,-.21,1.42,.028],[1.62,.36,1.29,.019],
       [1.66,.85,1.59,.014],[1.61,1.29,1.51,.007]])
   ];
+  const bunches = mulberry32(21972799);
   for (const [i,arm] of arms.entries()) {
     const shoots = i === 0 ? 11 : 31;
     for (let j=0;j<shoots;j++) {
@@ -1390,6 +1398,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       sprig(start,tip,false);
       const branch = start.clone().lerp(tip,.64);
       sprig(branch,bedPoint(s-.0101*w-.12,w+range(wood,-.16,.16),tip.y+.14),false);
+      // IMG_2799: clusters droop from the laterals, with smaller gaps
+      // where the bare forks meet. Grow from the original woody shoot.
+      const sprays = 2 + Math.floor(4*bunches());
+      for (let k=0;k<sprays;k++) {
+        const joint = start.clone().lerp(tip,range(bunches,.22,.98));
+        const end = bedPoint(range(bunches,1.26,1.62),w+range(bunches,-.12,.12),
+          joint.y+range(bunches,-.23,.09));
+        sprig(joint,end,false);
+      }
     }
   }
 
@@ -1417,6 +1434,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
   mergeAdd(trunks, M.bark, "trunks");
   if (eastWood.length) mergeAdd(eastWood, bark(new THREE.Color(.064,.055,.046), "elena-east-bark"), "elena-east-wood");
+  // Provisional grey-brown bark on this pair only (IMG_2197).
+  mergeAdd(trainedWood,bark(new THREE.Color(.31,.245,.18),"cervantes-trained-bark"),"cervantes-trained-wood");
   mergeAdd(palmTrunks, M.palmBark, "palm-trunks");
   mergeAdd(hedgeCores, M.foliageCore, "hedge-cores");
   mergeAdd(cores, M.foliageCore, "foliage-cores");
