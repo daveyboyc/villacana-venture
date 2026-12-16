@@ -1332,6 +1332,67 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   underplant(1.46,1.55,.21,.18,.16,460,29672);
   underplant(1.23,1.91,.19,.22,.19,510,29673);
 
+  // IMG_2197 and 2799. The bed opposite the grate has a low, fine
+  // hedge and two trunks trained along the white patio wall. Provisional
+  // fit in the same skewed crossing frame as the new kerb. Append the
+  // growth on independent streams so the existing draw order is stable.
+  const wood = mulberry32(2197), leaves = mulberry32(2799);
+  const bedPoint = (south: number, west: number, height: number) => {
+    const [x,z] = toWorld(corner,south+.0101*west,west);
+    return new THREE.Vector3(x,height,z);
+  };
+  const sprig = (a: THREE.Vector3,b: THREE.Vector3,low: boolean) => {
+    trunk(a.x,a.y,a.z,b.x,b.y,b.z,low ? .005 : .009,.002);
+    const p = new THREE.Vector3();
+    const count = Math.round((low ? 16 : 24)*D);
+    for (let i=0;i<count;i++) {
+      p.lerpVectors(a,b,.09+.91*(i+1)/count);
+      const tilt = low ? range(leaves,.22,1.44) : range(leaves,1.32,2.68);
+      const size = low ? range(leaves,.031,.068) : range(leaves,.075,.148);
+      const tone = green(leaves,1).multiplyScalar(range(leaves,.54,1.26));
+      if (low) tone.multiply(new THREE.Color(1.74,1.11,1.44));
+      place(low ? hedgeS : leafS,p.x,p.y,p.z,tilt,2.4*i,leaves()*6.28,size,tone);
+    }
+  };
+  for (let i=0;i<28;i++) {
+    const w = -1.53+i*.112;
+    const root = bedPoint(1.15,w,.115);
+    const fork = bedPoint(range(wood,1.10,1.19),w,range(wood,.19,.28));
+    trunk(root.x,root.y,root.z,fork.x,fork.y,fork.z,.014,.009);
+    for (let j=0;j<6;j++) {
+      const tip = bedPoint(range(wood,1.01,1.30),w+range(wood,-.096,.096),
+        range(wood,.34,.43)+.027*Math.cos(i*.45));
+      sprig(fork,tip,true);
+    }
+  }
+  // Paired stems join the spread arms. Use the existing tapered tube
+  // builder, converting crossing positions to its passage coordinates.
+  const trained = (knots: [number,number,number,number][]) =>
+    eastBranch(knots.map(([d,w,y,r]) => {
+      const p = bedPoint(d,w,y);
+      const [a,c] = toLocal(WALK,p.x,p.z);
+      return [a,c,y,r];
+    }));
+  const arms = [
+    trained([[1.61,-.79,.10,.067],[1.57,-.87,.62,.05],[1.55,-.76,1.07,.056],
+      [1.61,-.89,1.38,.036],[1.64,-1.23,1.57,.021],[1.59,-1.55,1.66,.009]]),
+    trained([[1.63,-.97,.10,.043],[1.65,-1.01,.48,.039],[1.62,-.84,.91,.042],
+      [1.59,-.62,1.24,.037],[1.64,-.21,1.42,.028],[1.62,.36,1.29,.019],
+      [1.66,.85,1.59,.014],[1.61,1.29,1.51,.007]])
+  ];
+  for (const [i,arm] of arms.entries()) {
+    const shoots = i === 0 ? 11 : 31;
+    for (let j=0;j<shoots;j++) {
+      const start = arm.getPointAt((i===0 ? .59 : .38)+(i===0 ? .41 : .62)*j/(shoots-1));
+      const [s,w] = toLocal(corner,start.x,start.z);
+      const tip = bedPoint(range(wood,1.38,1.66),w+range(wood,-.13,.13),
+        start.y+range(wood,-.33,.26));
+      sprig(start,tip,false);
+      const branch = start.clone().lerp(tip,.64);
+      sprig(branch,bedPoint(s-.0101*w-.12,w+range(wood,-.16,.16),tip.y+.14),false);
+    }
+  }
+
   // 4. Meshes.
   const out = [
     leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
