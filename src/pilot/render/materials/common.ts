@@ -246,6 +246,23 @@ const INDIRECT = /* glsl */ `
   float liftLane = smoothstep(.12,2.65,vPWorld.y);
   iblIrradiance += laneSky*lane*(1.-inside)*(6.+liftLane*18.)
     *(.68+.32*max(nWorld.y,abs(dot(nWorld.xz,northAxis))));
+  #ifdef ELENA_CROSSING
+    // IMG_2800 and 2967. The north-lane return fades before the
+    // crossing. Estimate the open-sky and plaster contribution on
+    // shaded clay here, retaining contact shade at the white kerbs.
+    vec2 junction = vPWorld.xz-vec2(-145.08,52.69);
+    vec2 street = normalize(vec2(-12.067,7.195));
+    float run = dot(junction,street);
+    float north = dot(junction,vec2(-street.y,street.x));
+    float crossing = smoothstep(-4.,-1.6,run)*(1.-smoothstep(6.8,10.2,run));
+    float road = 1.-smoothstep(.44,.84,abs(north));
+    float mouth = (1.-smoothstep(.44,.8,abs(run)))*smoothstep(-.4,.18,north)
+      *(1.-smoothstep(1.15,1.82,north));
+    float receiver = max(road,mouth)*crossing*smoothstep(.65,.97,nWorld.y)
+      *(1.-smoothstep(.01,.06,abs(vPWorld.y)));
+    float shade = 1.-clamp(g_sunVis,0.,1.);
+    iblIrradiance += laneSky*receiver*shade*(.72+3.8*max(uSunDir.y,0.));
+  #endif
   // IMG_2461 and 2800. A broad source of indirect light on the
   // shaded side of each leaf is the opposing limewashed wall. Estimate
   // the projected area on the back face rather than lifting the soil.
@@ -517,7 +534,8 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
     );
     const lime = o.key === "stucco" || o.key === "stuccoWarm";
     const receiver = lime ? "ELENA_LIME" : o.key === "painted" ? "ELENA_JAMB"
-      : o.key === "terracotta" ? "ELENA_LANDING" : o.key === "timberDark" ? "ELENA_RAIL" : "";
+      : o.key === "terracotta" ? "ELENA_LANDING" : o.key === "timberDark" ? "ELENA_RAIL"
+      : o.key === "ground" || o.key === "elena-corner-drain" ? "ELENA_CROSSING" : "";
     f = f.replace("#include <lights_fragment_maps>", receiver ? `#define ${receiver}\n` + INDIRECT : INDIRECT);
     // Through a shaded opening the eye adapts to the hall. Integrate a
     // short, sunlit air column only beyond the nearer exit along each ray.
