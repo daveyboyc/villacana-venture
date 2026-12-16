@@ -383,14 +383,16 @@ vec3 terracottaTile(vec2 p, float tsz, float salt, out float rough, out float h)
   return c;
 }
 // Sun-bleached cotto, lime joints and dark pinholes at the lawn (IMG_2342).
-vec3 junctionClay(vec2 p, float pitch, float apron, out float rough, out float h) {
+vec3 junctionClay(vec2 p, float pitch, float apron, float flight, out float rough, out float h) {
   Tile t=tileLattice(p,vec2(pitch),0.);
   float id=hash21(t.id+4.27);
   vec2 local=t.local+id*19.;
   float fine=resolved(.018);
   float grain=(vnoise2(local*137.)-.5)*fine;
   float pits=smoothstep(.80,.94,grain+.5);
-  float wear=fbm2(local*9.);
+  // IMG_2286/2540. The rise shows more variation between clay squares
+  // than within each one. Retain pinholes and the existing joint pattern.
+  float wear=mix(fbm2(local*9.),.49,.83*flight);
   // Broad worn faces with broken patches of pale slip, as in IMG_2342.
   float wash=smoothstep(.47,.65,wear+grain*.17);
   float dark=smoothstep(.58,.7,1.-wear+.09*grain);
@@ -845,6 +847,12 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     float localFinish=1.-smoothstep(3.,6.,length(verge));
     if(mouth) localFinish=max(localFinish,1.-smoothstep(6.,9.96,sg.x));
     bool incline=foot && verge.x>=0.;
+    // Limit the finish to the sloping strip and its raised neighbours.
+    // The level paving before the first riser also uses this tile grid.
+    bool onRise=incline && verge.x<3. && verge.y>=-1.075;
+    bool slope=onRise && verge.y<.02 && wn.y>.97 && wn.y<.99;
+    bool tread=onRise && verge.y>=.02 && verge.x>=.4 && wp.y>.19 && wn.y>.999;
+    float flight=(slope || tread) ? 1.-smoothstep(2.68,3.,verge.x) : 0.;
     if(incline) {
       // IMG_2262: two full squares and a cut beside the white divider.
       // The step nosings hide the reset at the start of each new tread.
@@ -940,7 +948,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float jr,jh;
       float gardenApron=(1.-smoothstep(1.55,3.2,length(p-vec2(-152.,58.8))))
           *(1.-smoothstep(-.65,-.10,verge.x));
-      vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,jr,jh);
+      vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,flight,jr,jh);
       c=mix(c,jc,localFinish);
       rough=mix(rough,jr,localFinish);
       h=mix(h,jh,localFinish);
@@ -975,6 +983,25 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     float damp = (1.0 - smoothstep(0.0, 0.16, edgeD)) * smoothstep(0.35, 0.65, fbm2(p * 1.5));
     c *= 1.0 - 0.3 * damp;
     rough -= 0.25 * damp;
+    // IMG_2286 and 2540. The inset square and cut tile sit in a
+    // continuous stone surround behind the physical nosing. End the
+    // third cross strip after one course so the landing remains tiled.
+    if (tread && tileP.x < pitch+.11) {
+      float chip=(vnoise(wp*145.)-.5)*resolved(.014);
+      float gravel=(vnoise(wp*79.)-.5)*resolved(.026);
+      float weather=vnoise(wp*19.)-.5;
+      float tooth=.004*gravel+.003*chip;
+      float side=min(verge.y-.063,.618-verge.y)+tooth;
+      float behind=abs(tileP.x-pitch-.010)-.032+tooth;
+      float sideCover=clamp(.5-side/drainPixel.y,0.,1.);
+      float crossCover=clamp(min(.064,.5*drainPixel.x-behind)/drainPixel.x,0.,1.);
+      float surround=max(sideCover,crossCover)*(1.-smoothstep(pitch+.05,pitch+.11,tileP.x));
+      float contact = 1.-smoothstep(0.,.035,min(verge.y-.02,.78-verge.y));
+      vec3 aggregate=vec3(.51,.46,.38)*(1.+.26*weather+.61*gravel+.54*chip);
+      c=mix(c,aggregate*(1.-.16*contact),surround);
+      h=mix(h,.00036*chip+.00054*gravel,surround);
+      rough=mix(rough,.91,surround);
+    }
     // IMG_2262/2355 show a single iron channel at the stair foot.
     // Keep its frame and slots on the same surface as the sloping paving.
     // IMG_2540. Filter the existing 148 mm frame at grazing angles so
