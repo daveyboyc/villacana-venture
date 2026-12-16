@@ -106,6 +106,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   // Respect the same hole as the ground until #389 trims the skirts.
   if (abs(wp.y + 0.12) < 0.001 && readPool(wp.xz, wp.z > 82.0).r > 0.5) discard;
   PS s = newPS();
+  float pixel = length(fwidth(wp.xz));
   float grain = vnoise2(wp.xz * 138.);
   float dry = smoothstep(0.36,0.77,fbm2(wp.xz*1.24)+0.15*(grain-0.52));
   s.albedo = mix(vec3(0.095,0.175,0.042),vec3(0.30,0.235,0.087),dry)*(0.68+0.58*grain);
@@ -119,6 +120,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     // Keep fine turf relief between the sparse tufts. Warm only the
     // existing dry patches and darken the soil at the standard's foot.
     s.albedo *= 1.+vec3(.072,-.024,.055)*dry;
+    // IMG_2342. Close to the channel, breaks of straw and bare earth
+    // interrupt the green. Filter the cut ends at walking distance.
+    float patchWeight = 1.-smoothstep(1.35,2.95,length(root));
+    if (patchWeight>0.) {
+      float clump = vnoise2(p*9.3+.34);
+      float straw = (vnoise2(p*vec2(41.,69.))-.5)*(1.-smoothstep(.009,.035,pixel));
+      float broken = smoothstep(.29,.72,.34*dry+.54*clump+.42*straw);
+      vec3 stubble = mix(vec3(.10,.081,.045),vec3(.34,.218,.104),clump);
+      vec3 cut = mix(s.albedo,stubble,.19+.57*broken);
+      s.albedo = mix(s.albedo,cut*(1.+.85*straw),patchWeight);
+      s.height += .0021*straw*patchWeight;
+    }
     float contact = 1.-smoothstep(.084,.235,length(root)+.035*(dry-.5));
     s.albedo = mix(s.albedo,vec3(.060,.043,.026),.72*contact);
   }

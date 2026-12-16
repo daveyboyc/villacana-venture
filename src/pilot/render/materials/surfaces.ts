@@ -998,6 +998,20 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float lane=mouth ? smoothstep(.95,1.45,sg.x)*smoothstep(-.99,-.94,sg.y)
           *(1.-smoothstep(.66,.71,sg.y)) : 0.;
       vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,flight,course,lane,lanePixel,jr,jh);
+      // IMG_2342. Irregular darker patches remain near the lawn.
+      // Keep the aggregate border, covers and channel independent.
+      float runoff=smoothstep(-.31,.25,sg.x)*(1.-smoothstep(1.18,2.04,sg.x))
+        *smoothstep(-.72,-.29,sg.y)*(1.-smoothstep(.42,.68,sg.y));
+      if (runoff>0.) {
+        Tile cell=tileLattice(tileP-seedOffset,vec2(pitch),0.);
+        float absorb=hash21(cell.id+vec2(.72,4.15));
+        float stain=vnoise2(p*7.5)+.17*(vnoise2(p*31.)-.5)*resolved(.06);
+        float stainMask=smoothstep(.51,.72,stain+.23*(absorb-.5));
+        float joint=1.-smoothstep(.008,.026,cell.edge);
+        float darken=runoff*max(.39*stainMask+.15*absorb,.35*joint);
+        jc*=1.-darken*vec3(.87,1.,.97);
+        jr*=1.-.13*darken;
+      }
       c=mix(c,jc,localFinish);
       rough=mix(rough,jr,localFinish);
       h=mix(h,jh,localFinish);
