@@ -1494,6 +1494,23 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.albedo = uBark * (0.65 + 0.6 * n);
   s.rough = 0.9;
   s.height = n * 0.006 + f * 0.0015;
+  ${key === "cervantes-trained-bark" ? `
+  // IMG_2342/2540. The lawn standard shares a batch with the trained
+  // pair. Fade the estimated bark grain into the first fork.
+  vec3 stem = wp - vec3(-154.30,0.,59.95);
+  float pixel = max(length(dFdx(wp)),length(dFdy(wp)));
+  float wood = (1.-smoothstep(.112,.161,length(stem.xz)))
+    *smoothstep(.04,.155,wp.y)*(1.-smoothstep(.94,1.17,wp.y));
+  if (wood > 0. && pixel < .024) {
+    float broad = wood*(1.-smoothstep(.009,.024,pixel));
+    float fine = wood*(1.-smoothstep(.0035,.012,pixel));
+    float fibre = vnoise(stem*vec3(58.,8.5,58.));
+    float groove = smoothstep(.56,.78,fibre+.18*(f-.5));
+    float fleck = (f-.5)*broad;
+    s.albedo *= 1.+vec3(.52,.59,.69)*fleck+vec3(.01,.025,.056)*broad
+      -.31*fine*groove;
+    s.height += .00069*fleck-.00064*fine*groove;
+  }` : ""}
   return s;
 }`,
   });
