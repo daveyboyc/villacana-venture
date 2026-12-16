@@ -195,6 +195,8 @@ For the lamp and steps run `VIEWS=fit2539,fit2540,near2540,down2265,gardenLampLo
 
 - IMG_2464 and reverse IMG_2265 support mixed low olive planting beneath the red climber opposite the raised row. Seven generic clumps hid much of the soil and two agaves pierced the rear wall. Keep the wall and the separate low lamp planting. Estimate two irregular crests with dips between them, seven rooted forks and sparse orange-red flowers. Their heights, spread and intervening growth are provisional. Test H3 from the approach and IMG_2265 from the reverse at both light settings.
 
+- IMG_2463 and IMG_2464 show individual leaves in the shadow above the white rim. Estimate a diffuse return from the pale edge on the outer tips, from 0.50 to 1.08 m high over the 2.32 m before the door bed. The extent and intensity are provisional. Fade before the soil and blue sprays, with no added term in direct sun or at the golden preset.
+
 ### Optional survey to refine estimates
 
 Use the shared covered-hall request in #398. Record the ramp to the pots and back, one wall per direction. Keep both arches, threshold edges, ceiling and mat in overlapping shots. Include the pitch between adjacent grout joints with a ruler and the rise from the finished passage floor to a sill. Measure differing sills separately. Look through each arch. From the public side of the west arch capture both outer posts, centre pier, floor at their bases, lintel, upper openings, roof and tree together from two level positions a known number of tiles apart laterally. Avoid faces, names and private interiors. The reported uncertainty for IMG_2537 is 19 m and even the 3.2 m for IMG_2522 exceeds the 2.66 m separation of the bay centres. Keep the 0.60 m panel offset provisional.
