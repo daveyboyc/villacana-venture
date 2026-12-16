@@ -429,19 +429,20 @@ function downpipe(B: Builders, box: Box6, u: number, H: number): void {
   box(B.painted, u + 0.16, u + 0.42, 0, 0.09, 0.55, 0.88);
 }
 
-/** IMG_2196 and 2287, the single registry edge above the stepped garden door. */
-function gardenUpper(p: P2, q: P2): boolean {
-  return Math.hypot(p[0]+154.24,p[1]-50.96) < .001 && Math.hypot(q[0]+157.84,q[1]-53.13) < .001;
+/** The two registry edges seen above the stepped garden door in IMG_2196 and 2287. */
+function gardenUpper(p: P2, q: P2): "loggia" | "casements" | undefined {
+  if (Math.hypot(p[0]+158.36,p[1]-52.25) < .001 && Math.hypot(q[0]+161.82,q[1]-54.33) < .001) return "loggia";
+  if (Math.hypot(p[0]+154.24,p[1]-50.96) < .001 && Math.hypot(q[0]+157.84,q[1]-53.13) < .001) return "casements";
 }
 
 // Recess the pair into 6265201UF1366N_part4. Provisional widths and arch
 // rise from IMG_2196. The climber hides the sills, kept near the old level.
-function gardenCasements(B: Builders, e: Pick<EdgeInfo,"p"|"d"|"n"|"len"|"H">): void {
+function gardenCasements(B: Builders, e: Pick<EdgeInfo,"p"|"d"|"n"|"len"|"H">, loggia: boolean): void {
   const box = edgeBox(e);
   const pt = (u: number, y: number, o = 0): [number,number,number] =>
     [e.p[0]+u*e.d[0]+o*e.n[0], y, e.p[1]+u*e.d[1]+o*e.n[1]];
-  const sill = 3.45, spring = 4.62, rise = .10, back = -.17;
-  const width = .76, right = .98, left = right+width+.18;
+  const sill = loggia ? 3.01 : 3.45, spring = loggia ? 5.035 : 4.62, rise = .10, back = -.17;
+  const width = loggia ? .84 : .76, right = loggia ? .11 : .98, left = right+width+(loggia ? .30 : .18);
   const face = (a: number, b: number, bottomA: number, bottomB = bottomA, top = e.H) => {
     B.stucco.quadUV(pt(b,bottomB),pt(a,bottomA),pt(a,top),pt(b,top),
       [e.len-b,bottomB],[e.len-a,bottomA],[e.len-a,top],[e.len-b,top]);
@@ -471,9 +472,9 @@ function gardenCasements(B: Builders, e: Pick<EdgeInfo,"p"|"d"|"n"|"len"|"H">): 
 
     // The inner leaf of the right opening folds out in both views. Follow
     // IMG_2196 for the closed pair on the left. Each blade slopes outwards.
-    const leaf = .345, lo = sill+.014, hi = spring-.059;
+    const leaf = loggia ? .385 : .345, lo = sill+.014, hi = spring-.059;
     for (const inner of [false,true]) {
-      const angle = inner && a === right ? .96 : 0;
+      const angle = !loggia && inner && a === right ? .96 : 0;
       const c = Math.cos(angle), s = Math.sin(angle);
       const origin = inner ? b-.033-leaf*c : a+.033;
       const depth = -.073+leaf*s;
@@ -491,16 +492,92 @@ function gardenCasements(B: Builders, e: Pick<EdgeInfo,"p"|"d"|"n"|"len"|"H">): 
       bar(0,rail,lo,hi);
       bar(leaf-rail,leaf,lo,hi);
       const mid = (lo+hi)/2;
+      const blades = loggia ? 21 : 11;
       for (const [y,h] of [[lo,lo+.05],[mid-.03,mid+.03],[hi-.05,hi]]) bar(rail,leaf-rail,y,h);
       for (const base of [lo+.05,mid+.03]) {
-        for (let i=0;i<11;i++) {
-          const y = base+.003+i*.041;
+        for (let i=0;i<blades;i++) {
+          const y = base+.003+i*(loggia ? .0425 : .041);
           const u = rail, v = leaf-rail;
           B.timber.quad(panel(v,y,.015),panel(u,y,.015),panel(u,y+.032,-.014),panel(v,y+.032,-.014));
           B.timberDark.quad(panel(u,y,.015),panel(v,y,.015),panel(v,y+.026,-.014),panel(u,y+.026,-.014));
           B.timberDark.quad(panel(u,y+.026,-.014),panel(v,y+.026,-.014),panel(v,y+.032,-.014),panel(u,y+.032,-.014));
         }
       }
+    }
+  }
+}
+
+// IMG_2196 and 2287 face the loggia. IMG_2368 and 2369 show its tile
+// slope and guard from the side. Keep the deck within the two existing
+// returns (1.02 and 1.08 m). The hidden floor and rear pitch are estimates.
+function gardenLoggia(B: Builders, e: EdgeInfo): void {
+  const box = edgeBox(e);
+  const point = (u: number, y: number, o: number): [number,number,number] =>
+    [e.p[0]+u*e.d[0]+o*e.n[0], y, e.p[1]+u*e.d[1]+o*e.n[1]];
+  const block = (m: MeshBuilder,u: number,v: number,i: number,o: number,y: number,h: number) => {
+    box(m,u,v,i,o,y,h);
+    m.quad(point(u,y,i),point(u,y,o),point(v,y,o),point(v,y,i));
+  };
+  const floor = 2.96, beam = 5.16, end = e.len-.095;
+  // The far return is skewed 136 mm over 1.074 m. Trim the deck and
+  // canopy to that line so the back corners close without square wings.
+  const edge = (o: number) => e.len-.126*o;
+  const deck = (m: MeshBuilder, y: number, h: number) => {
+    const rim = (z: number) => [point(0,z,0),point(e.len,z,0),
+      point(edge(.945),z,.945),point(0,z,.945)] as const;
+    const [a,b,c,d] = rim(y), [p,q,r,s] = rim(h);
+    m.quad(a,d,c,b);
+    m.quad(p,q,r,s);
+    m.quad(c,d,s,r);
+    m.quad(d,a,p,s);
+    m.quad(b,c,r,q);
+  };
+  deck(B.painted,floor-.17,floor-.025);
+  deck(B.terra,floor-.025,floor);
+  block(B.timberDark,0,end,.77,.895,beam,beam+.105);
+  block(B.painted,0,end,.79,.946,beam+.105,beam+.21);
+  block(B.painted,0,end,.93,.967,beam+.116,beam+.139);
+  const posts = [.19,1.31,2.52,end-.19];
+  for (const u of posts) {
+    block(B.timber,u-.05,u+.05,.78,.88,floor,beam-.068);
+    for (const [y,w] of [[-.068,.079],[-.043,.114],[-.018,.15]])
+      block(B.timberDark,u-w,u+w,.763,.895,beam+y,beam+Math.min(0,y+.025));
+  }
+  const guard = (u: number,v: number) => {
+    block(B.timber,u,v,.803,.863,floor+.845,floor+.89);
+    block(B.timber,u,v,.807,.859,floor+.055,floor+.09);
+    const count = Math.ceil((v-u)/.115);
+    for (let k=1;k<count;k++) {
+      const x = u+(v-u)*k/count;
+      box(B.timberDark,x-.012,x+.012,.818,.848,floor+.09,floor+.845);
+    }
+  };
+  let start = 0;
+  for (const u of posts) {
+    guard(start,u-.05);
+    start = u+.05;
+  }
+  guard(start,end);
+
+  // Sloped white soffit and rolled clay over a lime-bedded edge.
+  const depth = .99, rearY = e.H-.09, drip = beam+.21;
+  const rear = (u: number) => point(u*e.len/edge(depth),rearY-.085,0);
+  const front = (u: number) => point(u,drip-.085,depth);
+  B.soffit.quad(rear(0),front(0),front(edge(depth)),rear(edge(depth)));
+  for (let i=0;i<17;i++) {
+    const pitch = edge(depth)/17;
+    const profile = (j: number) => .038*(1-Math.cos(j*Math.PI/3));
+    for (let j=0;j<6;j++) {
+      const u = (i+j/6)*pitch, v = (i+(j+1)/6)*pitch;
+      const a = profile(j), b = profile(j+1);
+      const p = point(u*e.len/edge(depth),rearY+a,0), q = point(v*e.len/edge(depth),rearY+b,0);
+      const r = point(v,drip+b,depth), s = point(u,drip+a,depth);
+      B.eaveClay.quad(p,q,r,s);
+      const lipU = point(u,drip+a-.032,depth), lipV = point(v,drip+b-.032,depth);
+      B.eaveClay.quad(lipV,lipU,s,r);
+      B.painted.quad(front(v),front(u),lipU,lipV);
+      if (!i && !j) B.painted.quad(front(u),rear(u),p,s);
+      if (i===16 && j===5) B.painted.quad(rear(v),front(v),r,q);
     }
   }
 }
@@ -861,7 +938,8 @@ export function buildArchitecture(M: Mats): Architecture {
         // wall faces outward along n
         const [chain, cross] = toLocal(evaAxis,(p[0]+q[0])/2,(p[1]+q[1])/2);
         const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
-        if (gardenUpper(p,q)) gardenCasements(B,{p,d,n,len,H});
+        const upper = gardenUpper(p,q);
+        if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
         else finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
@@ -918,7 +996,8 @@ export function buildArchitecture(M: Mats): Architecture {
           /* courtyard holes keep plain walls */
         } else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
-        } else if (len > 0.3) parapet(B, e);
+        } else if (upper === "loggia") gardenLoggia(B, e);
+        else if (len > 0.3) parapet(B, e);
         undo?.();
       }
     }
