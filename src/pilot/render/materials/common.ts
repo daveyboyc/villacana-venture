@@ -301,6 +301,20 @@ const INDIRECT = /* glsl */ `
     float backSky = .42+.58*abs(dot(nWorld.xz,vec2(-northAxis.y,northAxis.x)));
     iblIrradiance += laneSky*hedge*ps.trans*(17.+28.*backSky);
   }
+  #ifdef ELENA_UNDERPLANT
+    // IMG_2197/2799. The seven low shrubs opposite Elena sit 1.15 m
+    // beyond the crossing (station 39.07). Keep the soil line dark.
+    float strip = abs(station-40.22);
+    if (strip < .24 && lateral < 1.68 && vPWorld.y < .59) {
+      float shoots = (1.-smoothstep(.18,.24,strip))*(1.-smoothstep(1.54,1.68,lateral))
+        *smoothstep(.18,.36,vPWorld.y)*(1.-smoothstep(.52,.59,vPWorld.y));
+      // Provisional diffuse return from the white wall above the bed.
+      // Thin leaves transmit on the reverse face, solid interiors do not.
+      float facingWall = .8*dot(nWorld.xz,northAxis)+.6*nWorld.y;
+      float diffuse = .32+.68*max(facingWall,-ps.trans*facingWall);
+      iblIrradiance += laneSky*shoots*diffuse*(5.+14.*ps.trans);
+    }
+  #endif
   // The north gateway opens to a sunlit lawn. IMG_2974 shows a
   // brighter strip past the arch than inside the white passage.
   float lawn = smoothstep(2.8,7.,station)*(1.-smoothstep(9.8,11.2,station))
@@ -560,6 +574,7 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
     const lime = o.key === "stucco" || o.key === "stuccoWarm";
     const receiver = lime ? "ELENA_LIME" : o.key === "painted" ? "ELENA_JAMB"
       : o.key === "terracotta" ? "ELENA_LANDING" : o.key === "timberDark" ? "ELENA_RAIL"
+      : o.key === "leaves" || o.key === "foliagecore" ? "ELENA_UNDERPLANT"
       : o.key === "ground" || o.key === "elena-corner-drain" ? "ELENA_CROSSING" : "";
     const rise = o.key === "painted" || o.key === "ground" || o.key === "elena-aggregate";
     const indirect = (rise ? "#define ELENA_RISE\n" : "") + INDIRECT;
