@@ -1265,6 +1265,47 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
+  // IMG_2800 and 2967. A low, clipped L on the tree side and a few
+  // softer shoots beneath the fans. Provisional spans in the skewed
+  // bed frame of addCornerBeds. Append after all existing scatters.
+  const underplant = (n: number, w: number, halfN: number, halfW: number,
+    height: number, count: number, seed: number) => {
+    const cut = w < 0;
+    const soil = cut ? .138 : .385;
+    const growth = mulberry32(seed);
+    const core = new THREE.IcosahedronGeometry(1,3);
+    const pos = core.getAttribute("position");
+    const round = (v: number) => Math.sign(v)*Math.pow(Math.abs(v),cut ? .47 : .86);
+    const centre = soil + height*.42;
+    for (let i=0;i<pos.count;i++) {
+      const u = pos.getX(i), v = pos.getY(i), t = pos.getZ(i);
+      const irregular = Math.sin(8*u+4*v+12*t+seed);
+      const west = w + halfW*round(t);
+      const [x,z] = toWorld(corner,-n-halfN*round(u)+.0101*west,west);
+      pos.setXYZ(i,x,centre+height*round(v)*(.58+.045*irregular),z);
+    }
+    core.computeVertexNormals();
+    cores.push(core);
+    const p = new THREE.Vector3(), q = new THREE.Vector3();
+    for (let i=0;i<count*D;i++) {
+      // Root each blade on a triangle, including the irregular top.
+      const k = 3*Math.floor(growth()*pos.count/3);
+      p.fromBufferAttribute(pos,k).lerp(q.fromBufferAttribute(pos,k+1),growth());
+      p.lerp(q.fromBufferAttribute(pos,k+2),1-Math.sqrt(growth()));
+      if (p.y < soil+.004) continue;
+      const tip = THREE.MathUtils.smoothstep(p.y,centre,soil+height);
+      const tone = green(growth,1).multiplyScalar(range(growth,.65,1.28)+.46*tip);
+      tone.r *= 1.18+.30*tip;
+      place(hedgeS,p.x,p.y,p.z,range(growth,.25,1.82),i*2.4,growth()*6.28,
+        range(growth,.036,cut ? .063 : .074),tone);
+    }
+  };
+  underplant(1.115,-1.35,.14,.38,.21,1500,28001);
+  underplant(1.395,-1.119,.19,.14,.20,970,28002);
+  underplant(1.17,1.27,.16,.22,.13,400,29671);
+  underplant(1.46,1.55,.21,.18,.16,460,29672);
+  underplant(1.23,1.91,.19,.22,.19,510,29673);
+
   // 4. Meshes.
   const out = [
     leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
