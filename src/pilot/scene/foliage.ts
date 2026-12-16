@@ -1251,7 +1251,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     for(let i=0;i<3800*D;i++) {
       const u=rng(),v=rng();
       const interp=(k:number)=>(1-v)*(a[k]+(b[k]-a[k])*u)+v*(d[k]+(c[k]-d[k])*u);
-      place(tuftS,interp(0),0.098,interp(1),range(rng,-0.38,0.38),rng()*6.28,0,range(rng,0.035,0.076),green(rng,2));
+      const x=interp(0), z=interp(1);
+      const tilt=range(rng,-.38,.38), yaw=rng()*6.28, height=range(rng,.035,.076), colour=green(rng,2);
+      // IMG_2342. Leave the provisional lawn cover bare. Consume each
+      // candidate first so later plantings keep their original scatter.
+      if (Math.hypot(x+154.68,z-61.42)<.445) continue;
+      place(tuftS,x,.098,z,tilt,yaw,0,height,colour);
     }
   }
   // IMG_2545–48: large leaves reaching over the raised walk, and two
