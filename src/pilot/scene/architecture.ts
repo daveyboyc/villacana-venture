@@ -1775,7 +1775,47 @@ export function buildArchitecture(M: Mats): Architecture {
           B.painted.quad([x,y,z],[u,y,v],[u,height,v],[x,height,z]);
         }
       };
-      sides(outline,[upper.top,middle.top-.02,middle.top,lower.top-.02],outline.length-1);
+      sides(outline,[upper.top,middle.top-.02,middle.top,lower.top-.02],4);
+      sides(outline.slice(10),[],outline.length-11);
+
+      // IMG_2327. Roll the exposed lip back into the planter, keeping
+      // the scribed tile line below. The provisional 22 mm roll leaves
+      // room inside the 30 mm turn. Extend the two flat ends up to it.
+      const rim=outline.slice(), roll=.022, plaster=B.painted;
+      const section=(k:number,end?:P2) => {
+        const [x,z]=outline[k], angle=Math.max(0,Math.min(2,k-6))*Math.PI/4;
+        const dx=front.ax*Math.cos(angle)-front.cx*Math.sin(angle);
+        const dz=front.az*Math.cos(angle)-front.cz*Math.sin(angle);
+        const ids:number[]=[];
+        for(let s=-1;s<=5;s++){
+          const t=Math.max(s,0)*Math.PI/10, side=Math.cos(t), up=Math.sin(t);
+          const inset=roll*(1-side), y=s<0 ? -.012 : height-roll*(1-up);
+          const p:P2=[x-dx*inset,z-dz*inset];
+          if(s===5) rim[k]=p;
+          ids.push(plaster.vertex([p[0],y,p[1]],end ? [end[0],0,end[1]] : [dx*side,up,dz*side],k,y));
+        }
+        return ids;
+      };
+      let a=section(5);
+      for(let k=6;k<=9;k++){
+        const b=section(k);
+        for(let n=1;n<a.length;n++){
+          plaster.tri(a[n-1],b[n-1],b[n]);
+          plaster.tri(a[n-1],b[n],a[n]);
+        }
+        a=b;
+      }
+      // Fan each flat return from its upper corner to avoid extra
+      // vertices on the vertical seam against the neighbouring panel.
+      const close=(k:number,next:number,normal:P2) => {
+        const vertex=([x,z]:P2,y:number) => plaster.vertex([x,y,z],[normal[0],0,normal[1]],k,y);
+        const loop=[vertex(outline[next],-.012),...section(k,normal)];
+        const topCorner=vertex(outline[next],height);
+        if(next>k) loop.reverse();
+        for(let i=1;i<loop.length;i++) plaster.tri(topCorner,loop[i-1],loop[i]);
+      };
+      close(5,4,[-front.cx,-front.cz]);
+      close(9,10,[front.ax,front.az]);
 
       // IMG_2196/2287/2327. Provisionally scribe the toe into the
       // round return. The tread and planter already supply both sides
@@ -1800,7 +1840,7 @@ export function buildArchitecture(M: Mats): Architecture {
 
       const fill = [point(east+.10,face+.12),point(jog,face+.12),
         point(jog,back-.09),point(east+.10,back-.09)];
-      B.painted.horizontal(outline,height,true,undefined,[fill]);
+      B.painted.horizontal(rim,height,true,undefined,[fill]);
       const soil=height-.065;
       sides(fill,fill.map(()=>soil),fill.length);
       B.coir.horizontal(fill,soil);
