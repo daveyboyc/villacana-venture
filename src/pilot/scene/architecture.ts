@@ -1744,8 +1744,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
 }`
   }),true,"elena-whitewash");
 
-  // A single unlit glass cage. The two mouths of the passage reflect
-  // from the glass as the viewer turns, with a narrow glint along the seal.
+  // IMG_2520 and 2690: soft warm reflection through dusty glass, with
+  // the dark underside of the hood reflected just below its rim.
   add(hallPanes,pilotMaterial({
     key: "elena-pendant-glass", transparent:true, physical:true,
     params:{transparent:true,depthWrite:false,side:THREE.DoubleSide},
@@ -1753,17 +1753,41 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
   vec3 eye = normalize(cameraPosition-wp);
-  float grazing = pow(1.-min(1.,abs(dot(wn,eye))),3.);
+  float grazing = pow(1.-min(1.,abs(dot(wn,eye))),4.);
   vec3 ray = reflect(-eye,wn);
-  float portal = smoothstep(.60,.98,abs(dot(ray.xz,uCoverA[0].zw)));
+  vec2 axis = uCoverA[0].zw;
+  vec2 lateral = vec2(-axis.y,axis.x);
+  vec2 local = wp.xz-uCoverA[0].xy;
+  float along = dot(ray.xz,axis);
+  float up = max(.001,ray.y);
+
+  // Intersect the reflected ray with the circular iron hood. The same
+  // physical radius and height are used in pendant(). Blur the edge
+  // slightly for the rough, weathered glass.
+  vec2 centre = axis*(${walkway.lantern.along}-uCoverB[0].x);
+  vec2 hoodHit = local-centre + ray.xz*((.245-uv.y)/up);
+  float hood = 1.-smoothstep(.118,.149,length(hoodHit));
+
+  // Compare the apparent portal width and ceiling height along this
+  // direction. Provisional colours approximate limewash and garden sky.
+  float run = uCoverB[0].x-sign(along)*dot(local,axis);
+  float depth = run/max(.001,abs(along));
+  float side = abs(dot(local+ray.xz*depth,lateral));
+  float over = wp.y+ray.y*depth-uCoverB[0].z;
+  float opening = (1.-smoothstep(-.45,.28,over))
+    *(1.-smoothstep(.65,1.12,side/uCoverB[0].y));
+  vec3 sky = mix(vec3(.67,.83,.86),vec3(1.,.79,.48),uSkyWarm);
+  vec3 plaster = mix(vec3(.70,.60,.44),vec3(.97,.91,.72),abs(along));
+  vec3 reflected = mix(plaster,sky,opening);
+
   vec2 rim = min(uv,vec2(.148,.244)-uv);
-  float seal = 1.-smoothstep(.003,.012,min(rim.x,rim.y));
-  float dust = fbm3(wp*37.);
-  s.albedo = mix(vec3(.42,.48,.5),vec3(.9,.94,.98),.6*portal+.4*seal);
-  s.alpha = .20+.28*grazing+.12*dust+.19*portal+.16*seal;
-  s.rough = .10+.12*dust;
-  s.clear = .83;
-  s.ccRough = .09;
+  float seal = 1.-smoothstep(.002,.009,min(rim.x,rim.y));
+  float dust = .58*fbm3(wp*52.)+.42*vnoise(wp*247.);
+  s.albedo = mix(reflected,vec3(.065,.071,.073),.87*hood)*(.64+.64*dust);
+  s.alpha = min(.90,.21+.30*dust+.30*grazing+.20*hood+.10*seal);
+  s.rough = .12+.24*dust;
+  s.clear = .72+.23*seal;
+  s.ccRough = .07+.11*dust;
   return s;
 }`
   }),false,"elena-pendant-glass");
