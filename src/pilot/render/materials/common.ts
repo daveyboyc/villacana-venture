@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { G } from "../globals";
+import steps from "../../../../data/cervantes_elena_steps.json";
 
 /**
  * Shared GLSL for every pilot material: hashes, noise, tile lattice, bump from derivatives, specular AA,
@@ -262,6 +263,29 @@ const INDIRECT = /* glsl */ `
       *(1.-smoothstep(.01,.06,abs(vPWorld.y)));
     float shade = 1.-clamp(g_sunVis,0.,1.);
     iblIrradiance += laneSky*receiver*shade*(.72+3.8*max(uSunDir.y,0.));
+  #endif
+  #ifdef ELENA_RISE
+    // IMG_2540. The white risers face the bright approach. The ramp
+    // and aggregate lips see less of it. Preserve the shadow at each foot.
+    vec2 footPos = vec2(${steps.foot.join(",")});
+    vec2 climb = normalize(vec2(${steps.toward.join(",")}) - footPos);
+    vec2 deltaRise = vPWorld.xz - footPos;
+    float ascent = dot(deltaRise,climb);
+    float sideRise = dot(deltaRise,vec2(-climb.y,climb.x));
+    float flight = smoothstep(-.2,.25,ascent)*(1.-smoothstep(2.35,3.,ascent))
+      *smoothstep(-1.08,-.83,sideRise)*(1.-smoothstep(.68,.78,sideRise))
+      *(1.-smoothstep(.61,.65,vPWorld.y));
+    #ifdef ELENA_JAMB
+      float aboveTread = vPWorld.y - .2*floor(vPWorld.y/.2);
+      flight *= smoothstep(.02,.09,sideRise)*smoothstep(.76,.98,-dot(nWorld.xz,climb))
+        *smoothstep(.01,.09,aboveTread)*(1.-smoothstep(.13,.16,aboveTread)*.45);
+      float strength = 7.5;
+    #else
+      float strength = 3.2;
+      flight *= smoothstep(.74,.97,max(nWorld.y,-dot(nWorld.xz,climb)));
+    #endif
+    iblIrradiance += laneSky*flight*strength*(.24+.76*max(uSunDir.y,0.))
+      *(1.-clamp(g_sunVis,0.,1.));
   #endif
   // IMG_2461 and 2800. A broad source of indirect light on the
   // shaded side of each leaf is the opposing limewashed wall. Estimate
@@ -536,7 +560,9 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
     const receiver = lime ? "ELENA_LIME" : o.key === "painted" ? "ELENA_JAMB"
       : o.key === "terracotta" ? "ELENA_LANDING" : o.key === "timberDark" ? "ELENA_RAIL"
       : o.key === "ground" || o.key === "elena-corner-drain" ? "ELENA_CROSSING" : "";
-    f = f.replace("#include <lights_fragment_maps>", receiver ? `#define ${receiver}\n` + INDIRECT : INDIRECT);
+    const rise = o.key === "painted" || o.key === "ground" || o.key === "elena-aggregate";
+    const indirect = (rise ? "#define ELENA_RISE\n" : "") + INDIRECT;
+    f = f.replace("#include <lights_fragment_maps>", receiver ? `#define ${receiver}\n` + indirect : indirect);
     // Through a shaded opening the eye adapts to the hall. Integrate a
     // short, sunlit air column only beyond the nearer exit along each ray.
     // Uniform across materials, both directions and the full passage width.
