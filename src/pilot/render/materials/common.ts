@@ -396,25 +396,19 @@ const INDIRECT = /* glsl */ `
       float scattered = .35+.65*max(facing,-ps.trans*facing);
       iblIrradiance += laneSky*trough*scattered*ps.trans*(1.2+9.*max(uSunDir.y,0.));
     }
-    // IMG_2265 and 2539. The low clip at the lamp sees sunlit clay
-    // across the foot of the ramp. Along the return the brighter source
-    // is the lawn opposite. Keep the soil dark below both canopies.
+    // IMG_2265 and 2539. The transverse wall shades the short clip.
+    // Fade a small lawn return along the taller, lane-facing hedge.
     if (vPWorld.y < 1.58 && abs(vPWorld.x+150.8)<2.25) {
       vec2 origin = vec2(${southBeds.axis.origin.join(",")});
       vec2 alongBed = normalize(vec2(${southBeds.axis.along.join(",")}));
       vec2 towardsLane = vec2(-alongBed.y,alongBed.x);
       float s = dot(vPWorld.xz-origin,alongBed);
       float side = dot(vPWorld.xz-origin,towardsLane);
-      float lowClip = (1.-smoothstep(.37,.60,abs(s-1.44)))
-        *(1.-smoothstep(.61,.88,abs(side+2.10)))*(1.-smoothstep(.49,.69,vPWorld.y));
-      float hedgeFace = smoothstep(1.77,2.21,s)*(1.-smoothstep(4.44,5.15,s))
+      float hedgeFace = smoothstep(1.87,2.42,s)*(1.-smoothstep(2.68,5.15,s))
         *(1.-smoothstep(.17,.31,abs(side+1.10)))*(1.-smoothstep(1.29,1.58,vPWorld.y));
-      float rampLight = dot(nWorld,vec3(-.42,-.60,-.68));
       float lawnLight = dot(nWorld.xz,towardsLane)*.92-.39*nWorld.y;
-      float clayReturn = lowClip*(.47+.53*max(rampLight,-ps.trans*rampLight));
       float lawnReturn = hedgeFace*(.40+.60*max(lawnLight,-ps.trans*lawnLight));
-      vec3 bounce = vec3(1.52,.91,.68)*clayReturn + vec3(1.10,1.,.77)*lawnReturn;
-      iblIrradiance += laneSky*bounce*(3.2+6.7*ps.trans)
+      iblIrradiance += laneSky*lawnReturn*(.66+1.4*ps.trans)
         *smoothstep(.10,.29,vPWorld.y)*smoothstep(.22,.68,uSunDir.y);
     }
     // IMG_2197/2799. The seven low shrubs opposite Elena sit 1.15 m
