@@ -47,6 +47,7 @@
 27. 6591b05 corrected the reflected winding, joined the foreground hedge, toned down the smaller shoots and added soft reflected light on shaded paving and the drain. All 1,600 core normals now face outwards. Both kerb traces, all 14 movement legs and the 56 steering trials matched pass 25. Keep the junction angle in future tests, including when foliage density changes.
 28. 84d1533 retained the crossing path and raised the two mature crowns. Matched views show the plaque remains readable. The new joint contrast and overlapping fans raised junction2800 from 7.6 to 7.8 in both presets. The midday hall stays at 8.0. Neither the corner nor the adjoining lane has full photographic approval.
 29. f9ec207 closed the opposite 5.10 m wall break and 3.30 m kerb opening identified in reverse frames 010–013. This is the south frontage of Cervantes, directly opposite the drain at the end of north Elena. Do not extend the path through the bed. The public southern Elena lane branches 10 m west. Verify with southBed, southLow, southTurn and southEast at both times and the updated pilot_elena test. Recheck movement from the west as well as the Elena turn.
+30. f7eacd7 tied the rain traces on the repaired south wall to its coping. Pass 29 had repeated sill rectangles at 0.82 m on blank plaster. The hedge gained seven closed interiors, a denser canopy and lighter bark on the trained stems. Five independent collision, movement and wall traces match pass 29. Keep the upper storey out of the wall treatment.
 
 ## Provisional photographic fits
 
@@ -80,6 +81,8 @@ The owner authorised estimates from existing photographs. Continue refinement wi
 
 - IMG_2800 and 2967 support fuller palms up to the lower edge of the sign. The two raised palms now reach 1.881 and 1.915 m at their static tips. The extra 24 older, drooping fronds per mature crown are provisional. Worst-case wind clearance to the planted face of the rim is estimated at 34 mm. The mortar on the existing tile grid has a nominal 17 mm width with local wear, filtered at distance. The photographs give no measured joint width.
 - IMG_2197, 2799 and the public path map support a continuous planted boundary opposite the north Elena mouth. Historical patio estimates differ. Match the neighbouring plaster at 1.90 m south of the lane, with 0.26 m thickness, 1.85 m body and two caps to 1.97 m. The 0.20 m kerb runs 0.75–0.87 m from the lane centre. Soil height is 0.138 m. The new low hedge, trained stems, wall details and local exclusion beyond 0.705 m of the south apron are provisional fits. No change to the eastern pergola or the western south branch.
+
+- The 0.18–0.54 m rain trails under the opposite coping, soil tide, bark colour, evergreen clusters and clipped hedge heights of 0.20–0.25 m over soil are estimates from IMG_2197 and IMG_2799. The extra bark material adds one draw call. Keep the planting within the rim in wind and compare both directions before acceptance.
 
 ### Optional survey to refine estimates
 
