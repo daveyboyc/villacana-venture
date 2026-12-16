@@ -875,6 +875,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if (!middle && plan.g > 0.12 && kind < 0.5) kind = 4.0;
   if (!middle && plan.r > 0.12 && plan.r < 0.45) kind = 5.0;
   if (plan.g > 0.5) kind = 3.0;
+  // IMG_2974 / 2201 / 2363. The arch and paving axes diverge.
+  // Continue the aggregate to the patio wall and opposite troughs
+  // instead of showing mulch. Follow the last planter's angled return.
+  float gateSide=dot(gDelta,vec2(-uGateway.w,uGateway.z));
+  bool gateRun=abs(wp.y)<.001 && garden>=-.14 && garden<8.75 && abs(gateSide)<1.16;
+  if (gateRun && kind==0. && gateSide> -1.151 && gateSide<.791
+      && northGrid.y<max(.75,1.11-.341*(northGrid.x-18.55))) kind=1.;
   vec2 riseStart = p-uCervantesRise.xy;
   vec2 uphill = normalize(uCervantesRise.zw-uCervantesRise.xy);
   vec2 verge = vec2(dot(riseStart,uphill),dot(riseStart,vec2(-uphill.y,uphill.x)));
@@ -1024,6 +1031,15 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float edge=slab.edge+.006*tooth+.004*(vnoise2(tileP*23.)-.5);
       float aa=max(.001,.54*g_fw);
       float mortar=(1.-smoothstep(.009-aa,.013+aa,edge))*resolved(.084);
+      if (gateRun) {
+        // The longitudinal joints remain distinct when the transverse
+        // joints recede. Filter each estimated 22 mm stripe separately.
+        vec2 dist=min(slab.uv,1.-slab.uv)*pitch;
+        float halfJoint=.011+slab.edge-edge;
+        vec2 cover=clamp(min(vec2(2.*halfJoint),.5*northPixel+halfJoint-dist)/northPixel,0.,1.);
+        cover=mix(cover,vec2(2.*halfJoint/pitch),smoothstep(.25*pitch,.65*pitch,northPixel));
+        mortar=mix(mortar,1.-(1.-cover.x)*(1.-cover.y),1.-smoothstep(8.1,8.75,garden));
+      }
       float rim=1.-smoothstep(.011,.024,edge);
       float splash=smoothstep(.46,.60,wear+.15*tooth+.27*grain);
       float damp=smoothstep(.17,.74,seed+.19*smoothstep(-.48,.12,-grid.y));
@@ -1135,6 +1151,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       border*=1.-cut*smoothstep(.52,.61,verge.y);
     }
     float grit = mix(0.5, vnoise2(p * 165.0),resolved(0.013));
+    if (gateRun) {
+      // Flush grey pebble strip. Keep its edge on the third full column
+      // even at grazing angles. Fine stone fades before the binder.
+      float blend=1.-smoothstep(8.1,8.75,garden);
+      float strip=clamp(.5+(abs(northGrid.y)-.63)/northPixel.y,0.,1.);
+      border=mix(border,strip,max(blend,smoothstep(.70,.75,abs(northGrid.y))));
+      float chips=(vnoise2(p*83.)-.5)*resolved(.023);
+      float binder=(vnoise2(p*13.)-.5)*resolved(.14);
+      grit+=blend*(.94*chips+.35*binder);
+    }
     if(west) {
       float stone=mix(.5,vnoise2(p*96.),resolved(.019));
       grit=.62*stone+.38*grit;
