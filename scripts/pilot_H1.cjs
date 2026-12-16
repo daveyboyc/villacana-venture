@@ -7,17 +7,39 @@ const out = process.argv[2] || "/tmp/h1";
 const base = process.env.PILOT_BASE || "http://localhost:4731";
 const quality = process.env.QUALITY || "performance";
 const viewport = { width: 360, height: 480 };
-// Distance along the passage, lateral offset, compass yaw, pitch, optional eye height.
+// Poses use [first coordinate, second coordinate, yaw, pitch, eye height] in metres and degrees.
+// The south reverse poses repeat walk 27 frames 008, 011 and 013. The survey fits supplement
+// the original named cameras, which retain their hero settings.
+const worldViews = {
+  lawnClear: [-151.48664282804893, 61.3392281677004, 264, -11, 1.62],
+  cover2342: [-151.48664282804893, 61.3392281677004, 269, -26, 1.62],
+  garden2196: [-152.2, 59.1, 344, -18, 1.62],
+  gardenCap: [-152.2, 59.1, 338, 0, 1.62],
+  gardenWide: [-151.771, 60.997, 335.95, -2.1, 1.62],
+  gardenFit: [-151.660, 61.321, 336.44, -2.23, 1.62],
+  gardenLow: [-151.952, 56.786, 337, -19, .88],
+  gardenRight: [-151.267, 56.959, 319, -33, 1.62],
+  lawnSign: [-152.2, 59.1, 240, 0, 1.62],
+  gardenLampLow: [-153.15, 58.15, 126, -27, .88],
+  gardenLampSide: [-151.8, 56.7, 205, -23, .88],
+  junction2800: [-142.84216, 51.30642, 259.20592, -19.59359, 1.62],
+  southBed: [-145.71683, 51.59699, 149.77, -16, 1.62],
+  southLow: [-145.71683, 51.59699, 149.77, -8, 0.88],
+  southTurn: [-145.06423, 52.71707, 104.48, -16, 1.62],
+  southEast: [-144.807095, 52.56016, 65.2534, -16, 1.62],
+};
+const rampViews = {
+  near2540: [-4, -.37, 239, -11, 1.62],
+  down2265: [4.24, -.11, 57.61, -13.57, 1.62],
+  fit2539: [-6.02, -.25, 244.41, -10.77, 1.62],
+  fit2540: [-3.92, -.21, 243.25, -13.12, 1.62],
+};
 const views = {
-  H1: null,
-  H2: null, H3: null, H6: null, H7: null, H10: null, H12: null,
-  // Supplemental IMG_2800 pose in world coordinates. Existing H12 stays fixed.
-  junction2800: [-142.84216,51.30642,259.20592,-19.59359,1.62],
-  // Reverse pass 27 frames 008, 011 and 013, stabilised at standing height.
-  southBed: [-145.71683,51.59699,149.77,-16,1.62],
-  southLow: [-145.71683,51.59699,149.77,-8,0.88],
-  southTurn: [-145.06423,52.71707,104.48,-16,1.62],
-  southEast: [-144.807095,52.56016,65.2534,-16,1.62],
+  H1: null, H2: null, H3: null, H6: null, H7: null, H10: null, H11: null, H12: null,
+  H14: null, H21: null, H22: null,
+  ...worldViews,
+  ...rampViews,
+  // Remaining poses are local to WALK.
   westLeft: [7, -.48, 240.29, 0],
   westRight: [7, .48, 240.29, 0],
   H9: null, // IMG_2537 from the opposing recess at its native 62 degrees.
@@ -32,6 +54,7 @@ const views = {
 };
 (async () => {
   fs.mkdirSync(out, { recursive: true });
+  if (fs.existsSync(out + "/frames.json")) throw Error("Choose a new output directory for each completed comparison");
   const browser = await chromium.launch({
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || "/usr/bin/chromium",
     args: ["--no-sandbox", "--enable-unsafe-swiftshader"],
@@ -47,27 +70,28 @@ const views = {
         window.requestAnimationFrame = fn => window.__pilot?.frames && fn.name === "loop" ? 0 : raf(fn);
       });
       await page.goto(base + "/pilot.html?cam=H1&hud=0&q=" + quality + "&t=" + time);
-      await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, { timeout: 240000 });
+      await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, { timeout: Number(process.env.PILOT_READY_TIMEOUT_MS || 240000) });
       for (const id of (process.env.VIEWS || Object.keys(views).join(",")).split(",")) {
         assert(Object.hasOwn(views, id));
-        const { jpeg, ...row } = await page.evaluate(async ({ id, pose }) => {
+        const { jpeg, ...row } = await page.evaluate(async ({ id, pose, near, junction }) => {
           const { findHero } = await import("/src/pilot/area.ts");
           const { G } = await import("/src/pilot/render/globals.ts");
-          const { WALK } = await import("/src/pilot/scene/site.ts");
+          const { WALK, RAMP } = await import("/src/pilot/scene/site.ts");
           const { toWorld } = await import("/src/pilot/util/geom.ts");
           const { goHero, player, camera, pipeline, scene, store, world } = window.__pilot;
-          const junction = id === "junction2800" || id.startsWith("south");
-          const h = findHero(junction ? "H12" : pose ? "H1" : id);
-          camera.fov = id === "junction2800" ? 2 * Math.atan(800 / 1235) * 180 / Math.PI : h.fov;
+          const h = findHero(near ? "H3" : junction ? "H12" : pose ? "H1" : id);
+          if (!h) throw Error("Missing lighting reference for " + id);
+          const fovs = { down2265: 74, gardenFit: 56, junction2800: 2 * Math.atan(800 / 1235) * 180 / Math.PI };
+          camera.fov = fovs[id] ?? (near ? 62 : h.fov);
           camera.updateProjectionMatrix();
           goHero(h);
           if (pose) {
             const [a, c, yaw, pitch, eye = 1.62] = pose;
-            const [x, z] = junction ? [a, c] : toWorld(WALK, a, c);
+            const [x, z] = junction ? [a, c] : toWorld(near ? RAMP : WALK, a, c);
             if (!world.walkable(x, z)) throw Error(id + " outside walkable space");
             player.teleport(x, z, yaw, pitch, world.groundY(x, z) + eye);
           }
-          if (junction && world.sections?.update(player.x,player.z,false)) pipeline.renderer.shadowMap.needsUpdate = true;
+          if ((junction || near) && world.sections?.update(player.x,player.z,false)) pipeline.renderer.shadowMap.needsUpdate = true;
           player.apply(camera, 0, 0);
           scene.children.find(o => o.renderOrder === -1000).position.copy(camera.position);
           G.uTime.value = 5;
@@ -80,7 +104,7 @@ const views = {
             xyz: camera.position.toArray(), yaw: player.yaw * 180 / Math.PI,
             pitch: player.pitch * 180 / Math.PI, fov: camera.fov,
             jpeg: gl.canvas.toDataURL("image/jpeg", 0.94).split(",")[1] };
-        }, { id, pose: views[id] });
+        }, { id, pose: views[id], near: Object.hasOwn(rampViews, id), junction: Object.hasOwn(worldViews, id) });
         assert.equal(row.time, time);
         assert.equal(row.quality, quality);
         assert.deepEqual(errors, []);
@@ -88,11 +112,15 @@ const views = {
         assert(bytes.length > 4000, "empty capture " + id);
         fs.writeFileSync(out + "/" + id + "-" + time + ".jpg", bytes);
         frames.push(row);
+        // Partial manifests are for resuming review only. Write frames.json only after both
+        // presets (or all explicitly requested presets) finish without rendering errors.
+        fs.writeFileSync(out + "/frames.partial.json", JSON.stringify(frames, null, 2) + "\n");
         console.log(id, time);
       }
       await page.close();
     }
     fs.writeFileSync(out + "/frames.json", JSON.stringify({ browser: browser.version(), viewport, frames }, null, 2) + "\n");
+    fs.unlinkSync(out + "/frames.partial.json");
   } finally {
     await browser.close();
   }
