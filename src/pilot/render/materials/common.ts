@@ -366,6 +366,24 @@ const INDIRECT = /* glsl */ `
       vec3 reflected = laneSky*vec3(1.61,.84,.78);
       iblIrradiance += reflected*apron*diffuse*(3.1+5.1*ps.trans)*smoothstep(.22,.68,uSunDir.y);
     }
+    // IMG_2463/2464. Estimate soft return from the white planter lip
+    // on the shaded outer leaves. Fade below the crest and before
+    // the separate corner by the gate. Keep the opaque centre dark.
+    if (ps.trans > 0. && vPWorld.y > .50 && vPWorld.y < 1.08 && uSunDir.y > .32) {
+      vec2 foot = vec2(${steps.foot.join(",")});
+      vec2 up = normalize(vec2(${steps.toward.join(",")}) - foot);
+      vec2 toLane = vec2(up.y,-up.x);
+      vec2 offset = vPWorld.xz-foot;
+      float along = dot(offset,up);
+      float depth = -dot(offset,toLane);
+      float face = smoothstep(-6.88,-6.20,along)*(1.-smoothstep(-5.66,-4.56,along))
+        *smoothstep(.74,.85,depth)*(1.-smoothstep(.92,1.16,depth))
+        *smoothstep(.50,.72,vPWorld.y)*(1.-smoothstep(.82,1.08,vPWorld.y));
+      float facing = .8*dot(nWorld.xz,toLane)-.6*nWorld.y;
+      float diffuse = .32+.68*max(facing,-ps.trans*facing);
+      float shade = (1.-clamp(g_sunVis,0.,1.))*smoothstep(.32,.68,uSunDir.y);
+      iblIrradiance += laneSky*face*diffuse*shade*(3.*ps.trans);
+    }
     // IMG_2539. The clipped corner above the raised planter sees the
     // pale kerb and the lane. Retain deep shade by the wall and soil.
     if (vPWorld.y > .45 && vPWorld.y < 1.43 && abs(vPWorld.x+151.43)<.91) {
