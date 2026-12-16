@@ -199,6 +199,8 @@ For the lamp and steps run `VIEWS=fit2539,fit2540,near2540,down2265,gardenLampLo
 
 - IMG_2464 and the reverse IMG_2265 suggest small changes in light between the shaded leaves on the opposite side. Estimate reflected daylight on the outward tips of the seven low clumps from 0.20 to 1.02 m, feathered before the lamp and the back wall. The intensity and distribution remain provisional. Compare with the unadjusted shadow in both directions.
 
+- IMG_2342 and IMG_2540 show grey-brown variation up the lawn tree from the foot to the fork. Keep the measured position and silhouette. Estimate grain on a 17 by 118 mm scale with smaller weathering marks and under 1 mm added relief. Fade the detail at distance. The bark pattern and dimensions are provisional.
+
 ### Optional survey to refine estimates
 
 Use the shared covered-hall request in #398. Record the ramp to the pots and back, one wall per direction. Keep both arches, threshold edges, ceiling and mat in overlapping shots. Include the pitch between adjacent grout joints with a ruler and the rise from the finished passage floor to a sill. Measure differing sills separately. Look through each arch. From the public side of the west arch capture both outer posts, centre pier, floor at their bases, lintel, upper openings, roof and tree together from two level positions a known number of tiles apart laterally. Avoid faces, names and private interiors. The reported uncertainty for IMG_2537 is 19 m and even the 3.2 m for IMG_2522 exceeds the 2.66 m separation of the bay centres. Keep the 0.60 m panel offset provisional.
