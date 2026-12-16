@@ -393,7 +393,7 @@ vec3 terracottaTile(vec2 p, float tsz, float salt, out float rough, out float h)
   return c;
 }
 // Sun-bleached cotto, lime joints and dark pinholes at the lawn (IMG_2342).
-vec3 junctionClay(vec2 p, float pitch, float apron, float flight, out float rough, out float h) {
+vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course, out float rough, out float h) {
   Tile t=tileLattice(p,vec2(pitch),0.);
   float id=hash21(t.id+4.27);
   vec2 local=t.local+id*19.;
@@ -418,6 +418,18 @@ vec3 junctionClay(vec2 p, float pitch, float apron, float flight, out float roug
   float aa=max(.001,g_fw*.55);
   float joint=(1.-smoothstep(.008-aa,.011+aa,edge))*resolved(.052);
   float lip=1.-smoothstep(.009,.022,edge);
+  // IMG_2286. The tread grid restarts at each nose. Give each inset
+  // its own firing tone and broken pale edges, leaving the landing alone.
+  if(flight>0. && (course==0. || t.id.x==0.)) {
+    float kiln=hash21(t.id+vec2(7.*course+.71,.71));
+    vec2 face=t.local+kiln*13.;
+    float speck=(vnoise2(face*31.)-.5)*resolved(.064);
+    float grit=(vnoise2(face*78.)-.5)*resolved(.026);
+    float scuff=smoothstep(.65,.84,speck+.5+.16*grit)
+               *(1.-smoothstep(.014,.032,edge));
+    vec3 tone=vec3(.12,.17,.20)*(kiln-.5)+.24*speck+.28*grit;
+    clay=mix(clay,mix(clay*(1.+tone),vec3(.70,.49,.34),.43*scuff),flight);
+  }
   vec3 lime=vec3(.49,.45,.395)*(.75+.37*wear+.58*grain);
   rough=mix(.73+.15*wear,.95,joint);
   h=(.00032*grain-.0007*pits-.0011*lip-.0016*joint)*resolved(.021);
@@ -958,7 +970,9 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float jr,jh;
       float gardenApron=(1.-smoothstep(1.55,3.2,length(p-vec2(-152.,58.8))))
           *(1.-smoothstep(-.65,-.10,verge.x));
-      vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,flight,jr,jh);
+      // The three raised treads are at .20, .40 and .60 m.
+      float course=tread ? floor(wp.y*5.+.5) : 0.;
+      vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,flight,course,jr,jh);
       c=mix(c,jc,localFinish);
       rough=mix(rough,jr,localFinish);
       h=mix(h,jh,localFinish);
