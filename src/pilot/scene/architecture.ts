@@ -1532,6 +1532,10 @@ export function buildArchitecture(M: Mats): Architecture {
     fbox(B.painted,front,-garden.wallWidth/2,garden.wallWidth/2,-0.09,0.09,0,garden.wallHeight+garden.rise);
     for (const step of garden.steps) {
       fbox(B.painted,front,-step.width/2,step.width/2,step.front,step.back,0,step.top-0.02);
+      // Shallow mortar beneath the four-millimetre tile joints. Keep
+      // the outer riser and nose clear of the inset bed.
+      fbox(B.painted,front,-step.width/2+.001,step.width/2-.001,
+        step.front+.002,step.back-.001,step.top-.02,step.top-.003);
       for (let j=0;j<6;j++) {
         const a = step.width*(j/6-0.5);
         fbox(B.terra,front,a,a+step.width/6-0.004,step.front,step.back-0.004,step.top-0.02,step.top);
@@ -1612,26 +1616,51 @@ export function buildArchitecture(M: Mats): Architecture {
       const base=garden.rise, head=base+garden.doorHeight;
       const leaf=w-.054, panel=leaf-.077;
       const wood=B.timberDark, seed=wood.seed;
-      fbox(wood,front,-w,w,-.103,-.086,base,head);
-      for(let i=0;i<4;i++){
-        const a=panel*(i*.5-1);
-        wood.seed=.17+i*.23;
-        fbox(wood,front,a+.0015,a+panel*.5-.0015,-.114,-.101,base+.009,head-.084);
+      const p=(a:number,c:number,y:number): [number,number,number] => {
+        const [x,z]=toWorld(front,a,c);
+        return [x,y,z];
+      };
+      const rails=[[base+.009,base+.124],[base+.67,base+.819],[head-.168,head-.079]];
+      fbox(wood,front,-w,w,-.098,-.086,base,head);
+      // Use the inset timber profile from IMG_2537. Map each board to
+      // its 106 mm grain strip and wrap the edges into a backed V joint.
+      for(const [lo,hi] of [[rails[0][1],rails[1][0]],[rails[1][1],rails[2][0]]]){
+        const span=hi-lo, v=WALK_FLOOR+THRESHOLD+.10;
+        wood.seed=-span;
+        for(let i=0;i<4;i++){
+          const a=panel*(i*.5-1), b=a+panel*.5;
+          const grain=(u:number,t:number): [number,number] =>
+            [i%2 ? .106-u : u, v+(i<2 ? t : span-t)];
+          const strip=(x:number,c:number,u:number,x1:number,c1:number,u1:number) =>
+            wood.quadUV(p(x,c,lo),p(x,c,hi),p(x1,c1,hi),p(x1,c1,lo),
+              grain(u,0),grain(u,span),grain(u1,span),grain(u1,0));
+          strip(a,-.098,0,a+.005,-.108,.003);
+          strip(a+.005,-.108,.003,b-.005,-.108,.103);
+          strip(b-.005,-.108,.103,b,-.098,.106);
+        }
       }
       wood.seed=seed;
       for(const sign of [-1,1]){
         const stile=(lo:number,hi:number,c:number,h:number) =>
-          fbox(wood,front,sign>0?lo:-hi,sign>0?hi:-lo,c,-.101,base,h);
+          fbox(wood,front,sign>0?lo:-hi,sign>0?hi:-lo,c,-.097,base,h);
         stile(panel,leaf,-.13,head-.079);
-        stile(leaf+.004,w,-.125,head-.046);
-        stile(leaf+.012,leaf+.027,-.137,head-.061);
+        stile(leaf+.009,w,-.125,head-.046);
+        stile(leaf+.017,leaf+.032,-.142,head-.061);
       }
-      fbox(wood,front,-w,w,-.125,-.101,head-.046,head);
-      fbox(wood,front,-leaf-.027,leaf+.027,-.137,-.101,head-.061,head-.046);
-      wood.horizontal(rectRing(front,-leaf-.027,leaf+.027,-.137,-.103),head-.061,false);
-      for(const [lo,hi] of [[base+.009,base+.124],[base+.67,base+.819],[head-.168,head-.079]]){
-        fbox(wood,front,-panel,panel,-.13,-.112,lo,hi);
-        wood.horizontal(rectRing(front,-panel,panel,-.13,-.114),lo,false);
+      fbox(wood,front,-w,w,-.125,-.097,head-.046,head);
+      fbox(wood,front,-leaf-.032,leaf+.032,-.142,-.097,head-.061,head-.046);
+      wood.horizontal(rectRing(front,-leaf-.032,leaf+.032,-.142,-.098),head-.061,false);
+      // The lock rail casts a narrow shadow into each panel. Run the
+      // grain across the door and ease the two edges towards the inset.
+      for(const [lo,hi] of rails){
+        const course=(y:number,c:number,y1:number,c1:number) =>
+          wood.quadUV(p(-panel,c,y),p(-panel,c1,y1),p(panel,c1,y1),p(panel,c,y),
+            [y,0],[y1,0],[y1,2*panel],[y,2*panel]);
+        course(lo,-.098,lo,-.124);
+        course(lo,-.124,lo+.007,-.130);
+        course(lo+.007,-.130,hi-.007,-.130);
+        course(hi-.007,-.130,hi,-.124);
+        course(hi,-.124,hi,-.098);
       }
 
       // Negative along is the viewer's right. Lever above a round pull.
