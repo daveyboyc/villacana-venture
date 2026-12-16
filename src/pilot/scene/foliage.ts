@@ -1942,6 +1942,35 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         }
       }
     }
+    // IMG_2196/2287. The return hides low growth on the patio side.
+    // Take a lateral over the coping before it bends down beside the
+    // lamp. The hidden bend, twig lengths and depth are provisional.
+    const bend=point(-1.64,.36,3.124), lip=point(-1.48,-.05,3.018);
+    const fork=point(-1.454,-.247,2.862);
+    stem(high,bend,.014,.011);
+    stem(bend,lip,.011,.009);
+    stem(lip,fork,.009,.008);
+    const twigs=mulberry32(21962248);
+    for(const [a,c,y,reach] of [[-1.21,-.246,2.775,.159],[-1.336,-.291,2.563,.142],
+      [-1.634,-.258,2.649,.148],[-1.716,-.274,2.761,.142],
+      [-1.153,-.264,2.647,.114],[-1.544,-.234,2.777,.166]]){
+      const joint=point(a,c,y);
+      stem(fork,joint,.007,.004);
+      for(let j=0;j<7;j++){
+        const angle=2.4*j;
+        const start=fork.clone().lerp(joint,range(twigs,.31,.98));
+        const tip=point(a+reach*Math.cos(angle),c+.038*Math.sin(angle),
+          y+range(twigs,-.107,.073));
+        stem(start,tip,.003,.0015);
+        const count=Math.round(34*D);
+        for(let k=0;k<count;k++){
+          bud.lerpVectors(start,tip,Math.sqrt((k+twigs())/count));
+          const colour=green(twigs,twigs()<.39 ? 2 : 1).multiplyScalar(range(twigs,.73,1.48));
+          place(leafS,bud.x,bud.y,bud.z,range(twigs,.87,2.73),angle+k*2.4,twigs()*6.28,
+            range(twigs,.043,.079),colour);
+        }
+      }
+    }
   }
 
   // IMG_2196/2287. A woody leader rises behind the blue shrub,
