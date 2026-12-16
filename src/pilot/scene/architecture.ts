@@ -1705,6 +1705,9 @@ export function buildArchitecture(M: Mats): Architecture {
           return;
         }
         const ring=[toWorld(front,a0,c1),toWorld(front,a1,c1)];
+        // The riser and the cut clay edge are continuous around each
+        // turn. Keep the caps, back and tiny mortar return hard edged.
+        const curved = new Map<number, [number,number,number]>();
         for(const sign of [1,-1]){
           let edge=sign>0 ? a1 : a0;
           if(sign*edge<=tangent){
@@ -1720,13 +1723,26 @@ export function buildArchitecture(M: Mats): Architecture {
           for(let k=0;k<=16;k++){
             const angle=(sign>0 ? k : 16-k)*Math.PI/32;
             const a=sign*tangent+(edge-sign*tangent)*Math.cos(angle);
+            // Gradient of the local ellipse, including the tile setback.
+            const na=Math.cos(angle)/(edge-sign*tangent), nc=Math.sin(angle)/(c0-centre);
+            const len=Math.hypot(na,nc);
+            curved.set(ring.length,[(front.ax*na+front.cx*nc)/len,0,(front.az*na+front.cz*nc)/len]);
             ring.push(toWorld(front,a,centre+(c0-centre)*Math.sin(angle)));
           }
         }
         m.horizontal(ring,hi);
         ring.forEach(([x,z],i)=>{
-          const [u,v]=ring[(i+1)%ring.length];
-          m.quad([x,lo,z],[u,lo,v],[u,hi,v],[x,hi,z]);
+          const j=(i+1)%ring.length, [u,v]=ring[j];
+          const n0=curved.get(i), n1=curved.get(j);
+          if (!n0 || !n1 || n0[0]*n1[0]+n0[2]*n1[2] > .999999) {
+            m.quad([x,lo,z],[u,lo,v],[u,hi,v],[x,hi,z]);
+            return;
+          }
+          const w=Math.hypot(u-x,v-z);
+          const a=m.vertex([x,lo,z],n0,0,0), b=m.vertex([u,lo,v],n1,w,0);
+          const c=m.vertex([u,hi,v],n1,w,hi-lo), d=m.vertex([x,hi,z],n0,0,hi-lo);
+          m.tri(a,b,c);
+          m.tri(a,c,d);
         });
       };
       piece(B.painted,-step.width/2,step.width/2,step.front,step.back,0,step.top-0.02);
