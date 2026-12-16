@@ -500,20 +500,23 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const corner = frameFrom(to as P2,[to[0]-from[0],to[1]-from[1]]);
   const palms = [
     [1.98, 1.53, .57, .45],
-    [2.43, 1.56, 1.07, .53],
+    [2.43, 1.56, 1.33, .53],
     [2.85, 1.48, .60, .48],
-    [3.47, 1.57, .98, .57],
+    [3.47, 1.57, 1.26, .57],
     [4.05, 1.47, .49, .47],
     [4.63, 1.58, .71, .54],
     [5.21, 1.49, .54, .49],
   ];
+  const matureCrowns: THREE.Vector3[] = [];
   for (const [j,[s,c,height,spread]] of palms.entries()) {
     const [x,z] = toWorld(corner,-s,c);
     const y = height + range(planting,-.04,.04);
     trunk(x,0,z,x,y,z,.078,.055);
     // IMG_2800: two taller crowns clear the hedge. Keep their spread
     // inside the verge under wind and seat the fans on the stem tops.
-    if (j === 1 || j === 3) {
+    const mature = j === 1 || j === 3;
+    if (mature) {
+      matureCrowns.push(new THREE.Vector3(x,y,z));
       const cap = new THREE.CircleGeometry(.055,7,-Math.PI/2);
       trunks.push(cap.rotateX(-Math.PI/2).translate(x,y,z));
     }
@@ -521,7 +524,26 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       // New spears stand upright over the older, outstretched tier.
       const tilt = (i < 6 ? .15 : .66) + planting()*.61;
       const size = spread * range(planting,.64,1.04);
-      place(fanS,x,y,z,-tilt,2.4*i+j,.19*Math.sin(3*j+i),size,green(planting,2));
+      const colour = green(planting,2);
+      if (mature) colour.multiplyScalar(i < 6 ? .71 : .52);
+      place(fanS,x,y,z,-tilt,2.4*i+j,.19*Math.sin(3*j+i),size,colour);
+    }
+  }
+  // IMG_2800 and 2967: older fronds bow out beneath the upright spears.
+  // Provisional spread and shade. Append both skirts in their own
+  // sequence to keep the existing plants and their draw order stable.
+  const skirts = mulberry32(28002967);
+  for (const {x,y,z} of matureCrowns) {
+    const phase = skirts()*Math.PI*2;
+    for (let k=0; k<24; k++) {
+      const age = k/23;
+      const tilt = 1.07 + 1.43*age + range(skirts,-.18,.18);
+      const yaw = phase + 2.4*k + range(skirts,-.24,.24);
+      const roll = range(skirts,-.50,.50);
+      const size = range(skirts,.33,.435);
+      const tone = green(skirts,2).multiplyScalar(range(skirts,.37,.65));
+      tone.r *= 1+.37*age;
+      place(fanS,x,y,z,-tilt,yaw,roll,size,tone);
     }
   }
   for(const side of [-1,1]) for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
