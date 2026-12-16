@@ -1618,6 +1618,38 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       place(tuftS,x,.098,z,tilt,yaw,0,height,colour);
     }
   }
+  // IMG_2342/2539. Small broken crumbs of earth along the three
+  // flared roots and a few uneven fans of cut turf. Positions, blade
+  // lengths and exposed soil heights are provisional.
+  {
+    const sod=mulberry32(23422539);
+    for(let i=0;i<3;i++){
+      const angle=i*2.4; // same bearings as the low limbs of the standard
+      for(let j=0;j<5;j++){
+        const a=angle+range(sod,-.35,.39);
+        const r=.094+.016*j+range(sod,-.007,.007);
+        const crumb=new THREE.IcosahedronGeometry(1,0);
+        crumb.scale(range(sod,.013,.027),range(sod,.007,.014),range(sod,.021,.043));
+        crumb.rotateY(a+range(sod,-.82,.82));
+        crumb.translate(tx+r*Math.sin(a),.095,tz+r*Math.cos(a));
+        mounds.push(crumb);
+      }
+    }
+    for(let i=0;i<37;i++){
+      const a=sod()*Math.PI*2, r=range(sod,.137,.257);
+      const x=tx+r*Math.sin(a), z=tz+r*Math.cos(a);
+      const straw=sod()<.39;
+      const count=Math.floor(range(sod,3,8));
+      for(let j=0;j<count;j++){
+        const tone=straw ? new THREE.Color(.29,.19,.058) : green(sod,2);
+        const size=range(sod,.022,.047);
+        _e.set(range(sod,.43,1.26),a+j*2.4,range(sod,-.21,.21),"YXZ");
+        _p.set(x+range(sod,-.009,.009),.097,z+range(sod,-.009,.009));
+        _s.set(size*range(sod,1.55,2.65),size,size);
+        tuftS.add(_m.compose(_p,_q.setFromEuler(_e),_s),tone.multiplyScalar(range(sod,.61,1.32)));
+      }
+    }
+  }
   // IMG_2545–48: large leaves reaching over the raised walk, and two
   // trailing baskets fixed to the return passage lintel.
   for(const side of [-1,1]) {
