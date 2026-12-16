@@ -1281,7 +1281,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const u = pos.getX(i), v = pos.getY(i), t = pos.getZ(i);
       const irregular = Math.sin(8*u+4*v+12*t+seed);
       const west = w + halfW*round(t);
-      const [x,z] = toWorld(corner,-n-halfN*round(u)+.0101*west,west);
+      // Local +x must follow the positive lane axis. Reversing it
+      // mirrors the solid and culls the crown above the soil.
+      const [x,z] = toWorld(corner,-n+halfN*round(u)+.0101*west,west);
       pos.setXYZ(i,x,centre+height*round(v)*(.58+.045*irregular),z);
     }
     core.computeVertexNormals();
@@ -1292,16 +1294,18 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const k = 3*Math.floor(growth()*pos.count/3);
       p.fromBufferAttribute(pos,k).lerp(q.fromBufferAttribute(pos,k+1),growth());
       p.lerp(q.fromBufferAttribute(pos,k+2),1-Math.sqrt(growth()));
-      if (p.y < soil+.004) continue;
+      // Below the clipped rim, leave only the solid interior.
+      if (p.y < (cut ? .198 : soil+.004)) continue;
       const tip = THREE.MathUtils.smoothstep(p.y,centre,soil+height);
       const tone = green(growth,1).multiplyScalar(range(growth,.65,1.28)+.46*tip);
+      if (!cut) tone.multiplyScalar(.68);
       tone.r *= 1.18+.30*tip;
       place(hedgeS,p.x,p.y,p.z,range(growth,.25,1.82),i*2.4,growth()*6.28,
         range(growth,.036,cut ? .063 : .074),tone);
     }
   };
-  underplant(1.115,-1.35,.14,.38,.21,1500,28001);
-  underplant(1.395,-1.119,.19,.14,.20,970,28002);
+  underplant(1.128,-1.347,.162,.382,.235,2950,28001);
+  underplant(1.380,-1.128,.205,.161,.224,1820,28002);
   underplant(1.17,1.27,.16,.22,.13,400,29671);
   underplant(1.46,1.55,.21,.18,.16,460,29672);
   underplant(1.23,1.91,.19,.22,.19,510,29673);
