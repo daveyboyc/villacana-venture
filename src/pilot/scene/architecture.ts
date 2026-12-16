@@ -1688,7 +1688,9 @@ export function buildArchitecture(M: Mats): Architecture {
     const dz = q[1] - p[1];
     const len = Math.hypot(dx, dz);
     const d: P2 = [dx / len, dz / len];
-    eave(B, { p, q, d, n: [d[1], -d[0]], len, H: mt, kind: "lane" });
+    // The entrance faces back down the Miguel axis. Keep the transverse
+    // vertex order so the slope faces up, with the ridge over the passage.
+    eave(B, { p, q, d, n: [-Mg.ax, -Mg.az], len, H: mt, kind: "lane" });
     const sp = toWorld(Mg, 1.68, MIGUEL_HW - 0.01);
     signs.push({ x: sp[0], y: RISE+1.74, z: sp[1], nx: -Mg.cx, nz: -Mg.cz, text: "CALLE MIGUEL 1 19", w: 1.04 });
     // IMG_2541/2470: paired panelled doors, smaller windows past the doors.
