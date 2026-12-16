@@ -342,11 +342,26 @@ const INDIRECT = /* glsl */ `
     if (radius2 < .74*.74) {
       float radius = length(standard*vec3(1.,1.10,1.));
       float crown = (1.-smoothstep(.61,.74,radius))*smoothstep(-.54,-.23,standard.y);
-      float tipWeight = smoothstep(.38,.56,radius);
+      float tipWeight = smoothstep(.45,.58,radius);
       float facing = dot(nWorld,vec3(.69,-.42,-.59));
       float diffuse = .42+.58*max(facing,-ps.trans*facing);
-      float returnLight = (2.8+3.6*tipWeight+7.*ps.trans)*smoothstep(.22,.68,uSunDir.y);
+      float returnLight = (1.1+3.*tipWeight+(2.3+3.1*tipWeight)*ps.trans)*smoothstep(.22,.68,uSunDir.y);
       iblIrradiance += laneSky*crown*diffuse*returnLight;
+    }
+    // IMG_2540. The tips hanging over the plaque see the light
+    // reflected off the open lawn. Fade into shade at the landing.
+    if (vPWorld.y > 2.4 && vPWorld.y < 4.2 && abs(vPWorld.x+157.) < 3.) {
+      vec2 foot = vec2(${steps.foot.join(",")});
+      vec2 up = normalize(vec2(${steps.toward.join(",")}) - foot);
+      vec2 offset = vPWorld.xz-foot;
+      float along = dot(offset,up);
+      float lawnSide = dot(offset,vec2(up.y,-up.x));
+      float apron = smoothstep(2.7,3.6,along)*(1.-smoothstep(4.22,5.02,along))
+        *smoothstep(.16,.72,lawnSide)*(1.-smoothstep(2.45,3.05,lawnSide))
+        *smoothstep(2.4,2.74,vPWorld.y)*(1.-smoothstep(3.58,4.2,vPWorld.y));
+      float facing = dot(nWorld,vec3(.58,-.76,-.29));
+      float diffuse = .36+.64*max(facing,-ps.trans*facing);
+      iblIrradiance += laneSky*apron*diffuse*(3.2+8.*ps.trans)*smoothstep(.22,.68,uSunDir.y);
     }
     // IMG_2196/2287. The five tufts in the narrow garden trough see
     // the 45 cm limewashed bed behind them and the cheek by the steps.
