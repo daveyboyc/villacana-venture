@@ -128,6 +128,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float col = vnoise2(vec2(q.x * 7.0, vPSeed * 13.0));
   float run = smoothstep(0.55, 0.82, col) * (0.4 + 0.6 * vnoise2(vec2(q.x * 3.0, q.y * 0.4 + 1.0)));
   float sill1 = (1.0 - smoothstep(0.0, 0.9, 0.82 - yf)) * step(yf, 0.82);
+  // IMG_2196/2287. No low sill on the outward garden return behind
+  // the trunk. Fade only this generic trace along the blank plaster.
+  if (sill1 > 0.) {
+    vec2 along = normalize(vec2(4.535,-2.789));
+    vec2 face = vec2(-along.y,along.x);
+    vec2 delta = wp.xz-vec2(-152.6,54.85);
+    float station = dot(delta,along);
+    if (dot(wn.xz,face) > .999 && abs(dot(delta,face)) < .001 && station >= -.001)
+      sill1 *= smoothstep(1.2,1.55,station);
+  }
   float sill2 = (1.0 - smoothstep(0.0, 1.4, 3.5 - yf)) * step(yf, 3.5) * step(1.8, yf);
   float drip = run * max(sill1, sill2) * vert;
   // W1: no hard-edged generic sill marks across a solid patio wall.
