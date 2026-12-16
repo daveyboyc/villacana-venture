@@ -65,6 +65,23 @@ const { chromium } = require("playwright");
         check("Cervantes crossing",corner(offset,i/20));
         if (i>=0) check("Elena crossing",corner(i/20,offset));
       }
+      // IMG_2197 and 2799 show the south frontage continuing across
+      // the end of Elena. The public southern branch lies 10 m west.
+      const cervantes = frameFrom([-145.08,52.69],[.859014,-.511951]);
+      const towardWall = new Vector3(cervantes.cx,0,cervantes.cz);
+      for (let i=-28;i<=28;i++) {
+        const station = i/10;
+        const [x,z] = toWorld(cervantes,station,0);
+        for (const y of [.1,.45,1.35]) {
+          const ray = new Raycaster(new Vector3(x,y,z),towardWall,0,2.35);
+          const hit = ray.intersectObject(world.arch.group,true)[0];
+          if (!hit || (y<.2 && hit.distance>1))
+            blocked.push(["open south frontage",station,y]);
+        }
+        if (Math.abs(i)<=13 && world.walkable(...toWorld(cervantes,station,.84)))
+          blocked.push(["south planter access",station]);
+        for (const offset of [-.68,.68]) check("Cervantes lane",toWorld(cervantes,station,offset));
+      }
       for (const l of LANES) {
         const start = l.id === "cervantes" ? 14 : 0;
         const end = l.id === "cervantes" ? 44 : Math.min(l.walk[1],laneLength(l));

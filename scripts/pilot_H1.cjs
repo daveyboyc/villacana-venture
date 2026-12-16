@@ -13,6 +13,11 @@ const views = {
   H2: null, H3: null, H6: null, H7: null, H10: null, H12: null,
   // Supplemental IMG_2800 pose in world coordinates. Existing H12 stays fixed.
   junction2800: [-142.84216,51.30642,259.20592,-19.59359,1.62],
+  // Reverse pass 27 frames 008, 011 and 013, stabilised at standing height.
+  southBed: [-145.71683,51.59699,149.77,-16,1.62],
+  southLow: [-145.71683,51.59699,149.77,-8,0.88],
+  southTurn: [-145.06423,52.71707,104.48,-16,1.62],
+  southEast: [-144.807095,52.56016,65.2534,-16,1.62],
   westLeft: [7, -.48, 240.29, 0],
   westRight: [7, .48, 240.29, 0],
   H9: null, // IMG_2537 from the opposing recess at its native 62 degrees.
@@ -51,9 +56,9 @@ const views = {
           const { WALK } = await import("/src/pilot/scene/site.ts");
           const { toWorld } = await import("/src/pilot/util/geom.ts");
           const { goHero, player, camera, pipeline, scene, store, world } = window.__pilot;
-          const junction = id === "junction2800";
+          const junction = id === "junction2800" || id.startsWith("south");
           const h = findHero(junction ? "H12" : pose ? "H1" : id);
-          camera.fov = junction ? 2 * Math.atan(800 / 1235) * 180 / Math.PI : h.fov;
+          camera.fov = id === "junction2800" ? 2 * Math.atan(800 / 1235) * 180 / Math.PI : h.fov;
           camera.updateProjectionMatrix();
           goHero(h);
           if (pose) {
