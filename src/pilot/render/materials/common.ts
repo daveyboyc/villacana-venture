@@ -337,12 +337,12 @@ const INDIRECT = /* glsl */ `
       // portal. Its white reveal sees the facing wall across the hall.
       // Provisional diffuse return, fading into the arch and door stops.
       float north = dot(rel,vec2(-axis.y,axis.x));
-      float doorway = smoothstep(4.13,4.37,east)*(1.-smoothstep(5.25,5.97,east))
+      float doorway = smoothstep(3.55,4.49,east)*(1.-smoothstep(5.10,6.06,east))
         *smoothstep(1.54,1.65,north)*(1.-smoothstep(2.58,2.63,north))
         *smoothstep(.40,.49,vPWorld.y)*(1.-smoothstep(2.44,3.02,vPWorld.y));
       float setback = smoothstep(1.66,2.59,north);
       #ifdef ELENA_JAMB
-        float reflected = (20.-12.*setback)*(.58+.42*wallFacing);
+        float reflected = (14.-7.*setback)*(.58+.42*wallFacing);
       #elif defined( ELENA_LANDING )
         float reflected = 5.*max(nWorld.y,0.)*(1.-setback);
       #else
