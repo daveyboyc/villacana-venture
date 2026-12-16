@@ -214,6 +214,8 @@ For the lamp and steps run `VIEWS=fit2539,fit2540,near2540,down2265,gardenLampLo
 
 - IMG_2196, IMG_2286 and IMG_2540 guide the provisional extent of the midday opening. Keep the 3.1 m centre and fade to 7 m, tied to the positions of walls, plants and paving. Exclude sky. Neither the daylight gain nor its extent is a measured exposure. Check the approach and return, especially the upper landing and leaves against the sky.
 
+- IMG_2265 and IMG_2464 suggest uneven low olive planting beneath the tree. IMG_2455 and IMG_2966 partly constrain the wall and opposite palms. Provisionally fit two lower shoulders, a slight dip and 195 mm of overlap with the existing row. The precise height, reach and tip density are estimates. Retain the red tips, soil, lamp, tree and wall.
+
 ### Optional survey to refine estimates
 
 Use the shared covered-hall request in #398. Record the ramp to the pots and back, one wall per direction. Keep both arches, threshold edges, ceiling and mat in overlapping shots. Include the pitch between adjacent grout joints with a ruler and the rise from the finished passage floor to a sill. Measure differing sills separately. Look through each arch. From the public side of the west arch capture both outer posts, centre pier, floor at their bases, lintel, upper openings, roof and tree together from two level positions a known number of tiles apart laterally. Avoid faces, names and private interiors. The reported uncertainty for IMG_2537 is 19 m and even the 3.2 m for IMG_2522 exceeds the 2.66 m separation of the bay centres. Keep the 0.60 m panel offset provisional.
