@@ -245,7 +245,11 @@ For the lamp and steps run `VIEWS=fit2539,fit2540,near2540,down2265,gardenLampLo
 
 - IMG_2201, IMG_2363 and IMG_2974 place the planted troughs along the west side of the north approach. Leave the opposite wall clear, provisionally including the obscured first 2.6 m. Finish the underside of the projecting window sill and its tiled lip using their existing outlines.
 - Allow a provisional 200 mm from the player centre to the west troughs and to the opposite wall, trim and sill. Measure these against the arch alignment because the street centreline diverges from it. Preserve the narrower lane boundary and the private gate stop.
-- IMG_2363 and IMG_2974 suggest a dark closed patio door with a white surround. Use the registered station and estimated 0.90 × 1.80 m opening on the intact east wall. The leaf colour, panels, pull, blank plaque and swept head up to 2.06 m are provisional. Limit their projection to the existing coping. This door gives no public access.
+- IMG_2363 shows two dark timber leaves with a broad white pier under a shared head. IMG_2974 shows the edge and profile. Treat the registered single door as the provisional midpoint and size reference. Estimate two 0.90 × 1.80 m leaves about 1.25 m apart from three paving joints, with roughly 0.2 m uncertainty. Vertical boards, the second pull, blank tablets and the shaped head up to 2.06 m remain provisional. Keep the continuous privacy wall behind both and all detailing within the coping.
+- IMG_2974 and IMG_2363 show a clipped olive hedge beside the grille. Estimate uneven crowns over the six west troughs with a woody climber. The base spread, leaf density and concealed stems are provisional.
+- IMG_2974 and IMG_2456 show a higher lime foot and a narrow stepped band around the north pier. Estimate a 0.94 m foot and one band between 1.68 and 1.74 m. Retain the sign position supported by IMG_2456, IMG_2518 and IMG_2689.
+- IMG_2974 and IMG_2201 show three clay tile columns flanked by flush grey aggregate. Continue the aggregate up to the actual wall and planted returns with provisional 22 mm joints. The east margin varies from about 0.19 to 0.51 m and remains wider than the apparent 0.14–0.15 m near the camera. Retain the mapped wall and floor axes pending a better fit.
+- Close the exposed undersides of the shared wall cap and north patio trim at their modelled outlines. The 30 mm side and 10 mm end projections at the lamp wall are modelling estimates. No wall alignment changes.
 
 ### Optional survey to refine estimates
 

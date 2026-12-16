@@ -103,6 +103,19 @@ const { chromium } = require("playwright");
         check("Cervantes crossing",corner(offset,i/20));
         if (i>=0) check("Elena crossing",corner(i/20,offset));
       }
+      // At the lamp wall the cap projects 30 mm on either side and
+      // 10 mm at the ends. A horizontal ray misses an open underside.
+      const { pts, front } = LANES.find(l=>l.id==="cervantes");
+      const lampRun = frameFrom(pts[1],[pts[2][0]-pts[1][0],pts[2][1]-pts[1][1]]);
+      const soffit = (s,c) => {
+        const [x,z] = toWorld(lampRun,s,c-front);
+        const ray = new Raycaster(new Vector3(x,1.83,z),new Vector3(0,1,0),0,.021);
+        if (!ray.intersectObject(kerbs,false).some(h=>h.face.normal.y<-.99 && Math.abs(h.point.y-1.85)<.0001))
+          blocked.push(["lamp wall underside",s,c]);
+      };
+      for (const s of [6.01,7.5,9,10.5,11.99])
+        for (const c of [.015,-.275]) soffit(s,c);
+      for (const s of [5.995,12.005]) soffit(s,-.13);
       // IMG_2197 and 2799 show the south frontage continuing across
       // the end of Elena. The public southern branch lies 10 m west.
       const cervantes = frameFrom([-145.08,52.69],[.859014,-.511951]);
