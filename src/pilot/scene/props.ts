@@ -79,6 +79,68 @@ function lathe(profile: [number, number][], seg = 18): THREE.BufferGeometry {
   return new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), seg);
 }
 
+// IMG_2342. Provisional midpoint of two roof projections (±0.45 m).
+// One closed casting seated in the turf. Radius and height above grass
+// in millimetres, followed by normal angle from vertical in degrees.
+function lawnCover() {
+  const profile = [
+    [428,-8,180],[430,-6,90],[430,8,90],[425,13,0],
+    [329,13,0],[325,10,-50],[323,4,0],[318,4,0],[315,8,35],[312,9,0],
+    [106,9,0],[102,13,0],[96,13,0],[92,9,0],
+    [69,9,0],[65,13,0],[60,13,0],[56,9,0],
+  ];
+  const b = new MeshBuilder();
+  const count = 64;
+  const bottom = b.vertex([0,-.008,0],[0,-1,0],0,0);
+  const top = b.vertex([0,.009,0],[0,1,0],0,0);
+  let previous: number[] = [];
+  for (const [radius, height, angle] of profile) {
+    const tilt = angle*Math.PI/180;
+    const ring = Array.from({length:count},(_,i)=>{
+      const a = 2*Math.PI*i/count, x = Math.cos(a), z = Math.sin(a);
+      const u = x*radius/1000, v = z*radius/1000;
+      return b.vertex([u,height/1000,v],[x*Math.sin(tilt),Math.cos(tilt),z*Math.sin(tilt)],u,v);
+    });
+    for (let i=0;i<count;i++) {
+      const j = (i+1)%count;
+      if (!previous.length) b.tri(bottom,ring[i],ring[j]);
+      else {
+        b.tri(previous[i],ring[i],ring[j]);
+        b.tri(previous[i],ring[j],previous[j]);
+      }
+    }
+    previous = ring;
+  }
+  for (let i=0;i<count;i++) b.tri(top,previous[(i+1)%count],previous[i]);
+  const iron = pilotMaterial({
+    key: "elena-lawn-cover",
+    surface: `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  float r = length(uv);
+  float aa = clamp(.55*fwidth(r),.001,.012);
+  float collar = smoothstep(.320-aa,.320+aa,r);
+  float joint = 1.-smoothstep(.003,.006+aa,abs(r-.320));
+  float ribs = min(abs(r-.0625),abs(r-.099));
+  float worn = 1.-smoothstep(.003,.005+aa,ribs);
+  float grain = (vnoise2(uv*255.)-.5)*(1.-smoothstep(.002,.008,pfwidth(uv)));
+  float oxide = vnoise2(uv*19.)*.65+vnoise2(uv*72.)*.35;
+  vec3 casting = mix(vec3(.15,.146,.13),vec3(.35,.342,.30),oxide);
+  s.albedo = (casting+.115*collar+.09*worn)*(1.+.55*grain)*(1.-.81*joint);
+  s.albedo *= 1.-.34*smoothstep(.41,.43,r);
+  s.height = .00047*grain+.00035*oxide;
+  s.metal = .42-.31*collar;
+  s.rough = .74+.12*collar-.16*worn;
+  return s;
+}`,
+  });
+  const cover = new THREE.Mesh(b.build(),iron);
+  cover.name = "elena-lawn-cover";
+  cover.position.set(-154.68,.098,61.42);
+  cover.receiveShadow = true;
+  return cover;
+}
+
 export function buildProps(M: Mats, archi: Architecture): Props {
   const group = new THREE.Group();
   group.name = "props";
@@ -221,5 +283,6 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     obstacles.push({ x: x + ux * 0.5, z: z + uz * 0.5, r: 0.35 }, { x: x - ux * 0.5, z: z - uz * 0.5, r: 0.35 });
   }
 
+  group.add(lawnCover());
   return { group, balls, obstacles };
 }
