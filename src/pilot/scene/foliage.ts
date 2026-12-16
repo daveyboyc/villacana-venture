@@ -2760,10 +2760,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // IMG_2196 and 2287. Right of the raised garden door, a clipped
   // yellow-green shrub grows above the existing lower sprays. Heights,
   // taper and sparse copper tips are provisional. Keep its own stream.
+  const eastClip = new THREE.IcosahedronGeometry(1,4);
   {
     const frame = gardenFrame;
     const shoots = mulberry32(21962287), tips=mulberry32(2287591);
-    const bush = new THREE.IcosahedronGeometry(1,4);
+    const bush = eastClip;
     const pos = bush.getAttribute("position");
     const clip = (t: number) => Math.sign(t)*Math.pow(Math.abs(t),.66);
     for (let i=0;i<pos.count;i++) {
@@ -2853,6 +2854,41 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         pose.makeBasis(side,blade,axis.crossVectors(side,blade));
         const size=Math.min(range(tips,.059,.094),.88*(-c-.944));
         hedgeS.add(pose.scale(axis.set(1.18*size,size,size)).setPosition(bud),tint);
+      }
+    }
+  }
+
+  // IMG_2327. The lower olive sprays overlap the foot of the yellow
+  // shrub, with soil still visible beside it in IMG_2196. Append to
+  // preserve the existing leaf IDs. Spread and tint are provisional.
+  {
+    const pos=eastClip.getAttribute("position");
+    const buds=mulberry32(23272287), face=new THREE.Triangle();
+    const bud=new THREE.Vector3(), normal=new THREE.Vector3();
+    const along=new THREE.Vector3(), across=new THREE.Vector3(), axis=new THREE.Vector3();
+    const pose=new THREE.Matrix4();
+    for(let k=0;k<pos.count;k+=3){
+      face.setFromAttributeAndIndices(pos,k,k+1,k+2).getNormal(normal);
+      if(Math.min(face.a.y,face.b.y,face.c.y)>.52) continue;
+      const count=Math.floor(5100*Math.sqrt(D)*face.getArea()+buds());
+      for(let j=0;j<count;j++){
+        bud.lerpVectors(face.a,face.b,buds()).lerp(face.c,1-Math.sqrt(buds()));
+        if(bud.y<.405 || bud.y>.52) continue;
+        const [a,c]=toLocal(gardenFrame,bud.x,bud.z);
+        if(c>-.35) continue;
+        const size=Math.min(range(buds,.049,.086),.78*(bud.y-.388),
+          .8*Math.min(a+1.37,-.63-a,c+.67,-.19-c));
+        if(size<.015) continue;
+        const tone=green(buds,2).multiplyScalar(range(buds,.95,1.65));
+        tone.r*=1.23;
+        tone.b*=.65;
+        along.set(0,1,0).cross(normal).normalize().applyAxisAngle(normal,buds()*6.28)
+          .addScaledVector(normal,range(buds,.33,1.26));
+        along.y+=.41;
+        along.normalize();
+        across.crossVectors(along,normal).normalize().applyAxisAngle(along,range(buds,-.61,.61));
+        pose.makeBasis(across,along,axis.crossVectors(across,along));
+        hedgeS.add(pose.scale(axis.set(size*1.12,size,size)).setPosition(bud),tone);
       }
     }
   }
