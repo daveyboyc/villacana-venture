@@ -145,6 +145,9 @@ The owner authorised estimates from existing photographs. Continue refinement wi
 
 - IMG_2342 and IMG_2540 suggest olive leaves and visible branches in the clipped lawn tree on the approach. Estimate diffuse light from the lane on the foreground crown only, with less light in the centre, to preserve shadows and avoid a flat silhouette. Keep the trunk, crown size, lamp and neighbouring court tree fixed. Check the reflected light at midday and at golden hour.
 
+- IMG_2196 and IMG_2287 show a blank garden return. Provisionally omit runoff from the simulated low sill for 1.20 m from the end, fading back by 1.55 m. Keep the actual wall and its other weathering.
+- IMG_2286 suggests varied firing, pale wear at the edges and sandy clay on the rise and three inset treads. Provisionally estimate 13 and 32 mm grain and 14–32 mm edge wear. Estimate up to 78% less supplemental reflected light on the sloping clay in high sun to preserve the tree shadow. Recheck both times of day against the photos.
+
 ### Optional survey to refine estimates
 
 Use the shared covered-hall request in #398. Record the ramp to the pots and back, one wall per direction. Keep both arches, threshold edges, ceiling and mat in overlapping shots. Include the pitch between adjacent grout joints with a ruler and the rise from the finished passage floor to a sill. Measure differing sills separately. Look through each arch. From the public side of the west arch capture both outer posts, centre pier, floor at their bases, lintel, upper openings, roof and tree together from two level positions a known number of tiles apart laterally. Avoid faces, names and private interiors. The reported uncertainty for IMG_2537 is 19 m and even the 3.2 m for IMG_2522 exceeds the 2.66 m separation of the bay centres. Keep the 0.60 m panel offset provisional.
