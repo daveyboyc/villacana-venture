@@ -628,6 +628,25 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
  #endif`,
       );
 
+    if (o.key === "painted" || o.key === "terracotta") {
+      // IMG_2287. On the private garden steps a normal offset moves
+      // the lantern shadow in opposite directions on tread and riser.
+      // Keep Three's biased depth, but sample one continuous footprint
+      // when both faces see the sun. Retain normal bias at grazing angles.
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <shadowmap_pars_vertex>", "#include <shadowmap_pars_vertex>\nuniform vec3 uSunDir;")
+        .replace("#include <shadowmap_vertex>", `#include <shadowmap_vertex>
+          if (aSeed == -1.) {
+            vPSeed = 0.;
+            #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+              float front = dot(uSunDir.xz,vec2(.51253667,.85866534));
+              float amount = smoothstep(.45,.66,min(front,uSunDir.y));
+              vec2 xy = (directionalShadowMatrix[0]*worldPosition).xy;
+              vDirectionalShadowCoord[0].xy = mix(vDirectionalShadowCoord[0].xy,xy,amount);
+            #endif
+          }`);
+    }
+
     let f = shader.fragmentShader;
     f = f.replace("#include <common>", `#include <common>\n${LIB_GLSL}\n${o.surface}`);
     f = f.replace(

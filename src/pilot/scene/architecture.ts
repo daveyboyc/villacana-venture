@@ -1689,6 +1689,10 @@ export function buildArchitecture(M: Mats): Architecture {
 
     const w = garden.doorWidth/2;
     fbox(B.painted,front,-garden.wallWidth/2,garden.wallWidth/2,-0.09,0.09,0,garden.wallHeight+garden.rise);
+    // Tag only these receivers for the shared shadow projection in
+    // pilotMaterial. The mortar and clay edges meet the painted risers.
+    const paintSeed=B.painted.seed, claySeed=B.terra.seed;
+    B.painted.seed=B.terra.seed=-1;
     for (const step of garden.steps) {
       fbox(B.painted,front,-step.width/2,step.width/2,step.front,step.back,0,step.top-0.02);
       // Shallow mortar beneath the four-millimetre tile joints. Keep
@@ -1700,6 +1704,8 @@ export function buildArchitecture(M: Mats): Architecture {
         fbox(B.terra,front,a,a+step.width/6-0.004,step.front,step.back-0.004,step.top-0.02,step.top);
       }
     }
+    B.painted.seed=paintSeed;
+    B.terra.seed=claySeed;
     // IMG_2196/2287. The white return under the plumbago is almost
     // threshold height. Stop at the drain where the lower ramp rim starts.
     {
