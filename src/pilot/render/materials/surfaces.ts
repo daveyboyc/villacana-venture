@@ -1239,6 +1239,12 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float dirt = fbm3(wp * 4.0);
   s.albedo = vec3(0.025, 0.028, 0.03) + vec3(0.03, 0.025, 0.02) * dirt;
   s.rough = 0.06 + 0.12 * dirt;
+  // IMG_2287. Frosted, unlit panes on the single garden post.
+  vec2 post = wp.xz - vec2(-151.92837,58.49638);
+  if (wp.y > 2.40 && wp.y < 2.74 && dot(post,post) < .033) {
+    s.albedo = vec3(.39,.415,.394) * (.88+.18*dirt);
+    s.rough = .42;
+  }
   s.clear = 1.0; s.ccRough = 0.03;
   return s;
 }`,
