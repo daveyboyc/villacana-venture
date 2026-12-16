@@ -366,6 +366,22 @@ const INDIRECT = /* glsl */ `
       vec3 reflected = laneSky*vec3(1.61,.84,.78);
       iblIrradiance += reflected*apron*diffuse*(3.1+5.1*ps.trans)*smoothstep(.22,.68,uSunDir.y);
     }
+    // IMG_2539. The clipped corner above the raised planter sees the
+    // pale kerb and the lane. Retain deep shade by the wall and soil.
+    if (vPWorld.y > .45 && vPWorld.y < 1.43 && abs(vPWorld.x+151.43)<.91) {
+      vec2 fromDoor = vPWorld.xz-vec2(-153.675,55.486);
+      vec2 jamb = vec2(-.85866534,.51253667);
+      vec2 laneNormal = vec2(jamb.y,-jamb.x);
+      float lateralBed = abs(dot(fromDoor,jamb)+2.074);
+      float towardsRim = dot(fromDoor,laneNormal);
+      float cornerBed = (1.-smoothstep(.43,.60,lateralBed))
+        *smoothstep(.64,.93,towardsRim)*(1.-smoothstep(1.19,1.33,towardsRim))
+        *smoothstep(.45,.64,vPWorld.y)*(1.-smoothstep(1.09,1.43,vPWorld.y));
+      float towardsTile = .84*dot(nWorld.xz,laneNormal)-.54*nWorld.y;
+      float scattered = .46+.54*max(towardsTile,-ps.trans*towardsTile);
+      vec3 fromTile = laneSky*vec3(1.34,.96,.78)*smoothstep(.22,.68,uSunDir.y);
+      iblIrradiance += fromTile*cornerBed*scattered*(4.4+10.*ps.trans);
+    }
     // IMG_2196/2287. The five tufts in the narrow garden trough see
     // the 45 cm limewashed bed behind them and the cheek by the steps.
     if (ps.trans > 0. && vPWorld.y < .31 && abs(vPWorld.x+152.33) < .49) {
