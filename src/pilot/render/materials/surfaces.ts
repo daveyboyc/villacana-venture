@@ -262,6 +262,24 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   }
   PS s = newPS();
   vec2 q = wallUV(wp, wn);
+  // IMG_2196/2327. Unwrap the foot of the riser in metres. Projecting
+  // world coordinates against a rotating normal stretches the plaster
+  // grain hundreds of times over a short curve.
+  bool lowerTurn=false;
+  if (wp.y >= 0. && wp.y < .13001 && abs(wn.y)<.1 && abs(wp.x+153.675)<1.5) {
+    vec2 delta=wp.xz-vec2(-153.675,55.486);
+    vec2 alongDoor=vec2(-.85866534,.51253667);
+    float along=dot(delta,alongDoor), depth=dot(delta,vec2(-alongDoor.y,alongDoor.x));
+    vec2 arc=vec2(abs(along)-.48,-.92-depth);
+    lowerTurn=abs(along)<.601 && depth<-.709 && depth> -1.041
+      && (abs(depth+1.04)<.001 || (abs(abs(along)-.60)<.001 && along*dot(wn.xz,alongDoor)>.59)
+          || (arc.x>=0. && arc.y>=0. && abs(length(arc)-.12)<.001));
+    if(lowerTurn){
+      float u=abs(along);
+      if(arc.x>0.) u=.48+.12*atan(arc.x,max(1e-6,arc.y))+max(0.,-arc.y);
+      q=vec2(sign(along)*u,wp.y);
+    }
+  }
   float n = fbm2(q * 3.0);
   float scuff = smoothstep(0.62, 0.8, fbm2(q * 7.0 + 4.0));
   vec3 c = vec3(0.82, 0.81, 0.78) * (0.95 + 0.07 * n);
@@ -336,15 +354,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float course = floor((depth+1.04)/.33+.5);
       float width = course < .5 ? .60 : .50;
       float above = wp.y-.15*course;
-      bool riser = abs(a) < width+.001 && abs(depth+1.04-.33*course) < .001
-        && above <= .131 && dot(wn.xz,vec2(run.y,-run.x)) > .99;
+      bool riser = lowerTurn || (abs(a) < width+.001 && abs(depth+1.04-.33*course) < .001
+        && above <= .131 && dot(wn.xz,vec2(run.y,-run.x)) > .99);
+      if(lowerTurn) above=wp.y;
       float seat = 0.;
       bool innerSide = a*dot(wn.xz,run) < -.49;
       if (innerSide && abs(a) < .501) seat = .30;
       else if (abs(a) < .601 && (innerSide || abs(depth+.71) < .001)) seat = .15;
       float base = riser ? above : wp.y-seat;
       float under = riser ? 1.-smoothstep(.002,.038,.13-above) : 0.;
-      float corner = riser ? 1.-smoothstep(.006,.058,width-abs(a)) : 0.;
+      float corner = riser && !lowerTurn ? 1.-smoothstep(.006,.058,width-abs(a)) : 0.;
       float speck = vnoise2(q*vec2(19.,56.));
       float age = smoothstep(.27,.73,.52*n+.48*speck);
       float damp = 1.-smoothstep(.009,.055+.052*age,base);
