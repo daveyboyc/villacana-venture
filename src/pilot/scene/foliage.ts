@@ -1455,6 +1455,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     obstacles.push({ x, z, r: 0.3 });
     emitters.push({ x, z, kind: "cicada" });
+    return fork;
   };
   const tallPalm = (x: number, z: number, h: number) => {
     const tx = x + range(rng, -0.4, 0.4), tz = z + range(rng, -0.4, 0.4);
@@ -1534,7 +1535,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tree(-175.35, 7.0, 4.4, 3.0, true);
   // IMG_2286, 2540: only the canopy rises above the CALLE ELENA
   // wall. Provisional garden stem, 1.10 m behind its centreline.
-  tree(-158.37, 62.56, 4.0, 2.2, true, true);
+  const signFork=tree(-158.37, 62.56, 4.0, 2.2, true, true);
   tree(-139.0, 47.0, 5.0, 3.0, false);
   tree(-166.5, 79.7, 4.2, 2.4, true);
   const discardPalm=discardPlant();
@@ -2889,6 +2890,51 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         across.crossVectors(along,normal).normalize().applyAxisAngle(along,range(buds,-.61,.61));
         pose.makeBasis(across,along,axis.crossVectors(across,along));
         hedgeS.add(pose.scale(axis.set(size*1.12,size,size)).setPosition(bud),tone);
+      }
+    }
+  }
+
+  // IMG_2328/2464/2540. Low olive sprays rise over the sign coping,
+  // separate from the wall vine and the pink climber further along.
+  // Provisionally carry them on the pollard fork behind the wall.
+  // Append to the existing batches to keep all earlier instance IDs.
+  if(signFork){
+    const wall=walls.walls.find(w=>w.id===junction.sign.wall)!;
+    const [a,b]=wall.points;
+    const frame=frameFrom(a as P2,[b[0]-a[0],b[1]-a[1]]);
+    const cap=wall.height+.065;
+    const point=(s:number,c:number,y:number)=>{
+      const [x,z]=toWorld(frame,s,c);
+      return new THREE.Vector3(x,cap+y,z);
+    };
+    const limb=(p:THREE.Vector3,q:THREE.Vector3,r:number,t:number)=>
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,t);
+    const hinge=point(.74,.34,.166);
+    limb(signFork,hinge,.047,.029);
+    const shoots=mulberry32(23282464), tips=mulberry32(24642540);
+    const bud=new THREE.Vector3();
+    for(let i=0;i<8;i++){
+      const s=.448+.134*i;
+      const height=.108+.111*Math.sin(i*.44)+range(shoots,-.043,.041);
+      const elbow=point(s,range(shoots,.043,.147),height);
+      limb(hinge,elbow,.016,.007);
+      for(let j=0;j<10;j++){
+        const angle=j*2.4+range(shoots,-.52,.52);
+        const lift=range(shoots,-.11,.191);
+        const end=point(s+.118*Math.sin(angle),-.066+.137*Math.cos(angle),Math.max(.089,height+lift));
+        limb(elbow,end,.004,.0018);
+        const bronze=lift>.058 && shoots()<.21;
+        const count=Math.round(15*D);
+        for(let k=0;k<count;k++){
+          const t=Math.sqrt((k+tips())/count);
+          bud.lerpVectors(elbow,end,t);
+          const tone=green(tips,2).multiplyScalar(range(tips,.75,1.49)*(.74+.53*t));
+          tone.r*=1.48;
+          if(bronze && t>.82) tone.setRGB(.43,.083,.035);
+          const size=Math.min(.84*(bud.y-cap),range(tips,.061,.100)*Math.sqrt(.5/D));
+          place(hedgeS,bud.x,bud.y,bud.z,range(tips,.29,2.22),angle+2.4*k,
+            range(tips,-.9,.9),size,tone);
+        }
       }
     }
   }
