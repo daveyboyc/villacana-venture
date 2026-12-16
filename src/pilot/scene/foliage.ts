@@ -1732,6 +1732,42 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         p=q;
       }
     }
+    // A green fan behind and between the pink tips, with an uneven
+    // lower edge over the coping. Provisional spread from IMG_2196.
+    const fan=mulberry32(228741), foliage=mulberry32(219641);
+    const canes: [THREE.Vector3,P2[]][] = [
+      [high,[[.71,2.27],[.53,2.48],[.29,2.58],[.03,2.63],[-.24,2.57],
+        [-.48,2.55],[-.67,2.61],[-.86,2.49],[-1.03,2.34]]],
+      [high,[[1.02,2.24],[1.29,2.27],[1.53,2.41],[1.84,2.31]]],
+      [low,[[1.22,1.88],[1.44,2.11],[1.78,2.18]]],
+    ];
+    for(const [start,cane] of canes){
+      let p=start;
+      for(const [s,y] of cane){
+        const q=joint(s,y,range(fan,.355,.452));
+        stem(p,q,.009,.006);
+        for(let j=0;j<8;j++){
+          const base=p.clone().lerp(q,(j+.5)/8);
+          const [a]=toLocal(gardenFrame,base.x,base.z);
+          const lift=range(fan,-.132,.205);
+          const tip=joint(a+range(fan,-.094,.094),
+            Math.max(Math.abs(a)<.6 ? 2.56 : 0,base.y+lift),range(fan,.367,.592));
+          stem(base,tip,.004,.0015);
+          const bud=new THREE.Vector3();
+          for(let k=0;k<Math.round(24*D);k++){
+            bud.lerpVectors(base,tip,foliage());
+            place(leafS,bud.x,bud.y,bud.z,range(foliage,.32,2.7),k*2.4,foliage()*6,
+              range(foliage,.046,.091),green(foliage).multiplyScalar(range(foliage,.86,1.72)));
+          }
+          if(fan()<.17) for(let k=0;k<6;k++){
+            bud.lerpVectors(base,tip,range(foliage,.7,1));
+            place(bractS,bud.x,bud.y,bud.z,foliage()*6,foliage()*6,foliage()*6,
+              range(foliage,.026,.051),magenta(foliage));
+          }
+        }
+        p=q;
+      }
+    }
   }
 
   // IMG_2196/2287. The plumbago left of the door fills the long
@@ -1792,7 +1828,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         range(fringe,.023,.045),new THREE.Color(.48,.62,1));
     }
     const bloom=mulberry32(21962327);
-    for(let i=0;i<118;i++) {
+    for(let i=0;i<150;i++) {
       sample(bloom);
       const [a,c]=toLocal(gardenFrame,p.x,p.z);
       if(p.y<.55 || (c>-.77 && p.y<1.25)) continue;
@@ -1802,7 +1838,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const n=3+Math.floor(bloom()*4);
       for(let j=0;j<n;j++){
         const tint=range(bloom,.68,1.25);
-        const blue=new THREE.Color(.38*tint,.56*tint,.98*tint);
+        const blue=new THREE.Color(.49*tint,.63*tint,.99*tint);
         place(flowerS,x,y,z,range(bloom,.15,2.45),j*2.4+i,bloom()*6.28,
           range(bloom,.021,.044),blue);
       }
@@ -1835,29 +1871,34 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const root=new THREE.Vector3(), q=new THREE.Vector3(), out=new THREE.Vector3();
     const side=new THREE.Vector3(), blade=new THREE.Vector3(), across=new THREE.Vector3();
     const pose=new THREE.Matrix4();
-    for (let i=0;i<Math.round(2600*Math.sqrt(D));i++) {
-      const k = 3*Math.floor(shoots()*pos.count/3);
-      root.fromBufferAttribute(pos,k).lerp(q.fromBufferAttribute(pos,k+1),shoots());
-      root.lerp(q.fromBufferAttribute(pos,k+2),1-Math.sqrt(shoots()));
-      if (root.y < .458) continue;
-      const [,c]=toLocal(frame,root.x,root.z);
-      if(c>-.37 && shoots()<.72) continue;
+    // The clipped equator stretches over far more area than the ends.
+    // Sample by area so the middle doesn't expose a dark belt of core.
+    const face=new THREE.Triangle();
+    for(let k=0;k<pos.count;k+=3){
+      face.setFromAttributeAndIndices(pos,k,k+1,k+2);
       out.fromBufferAttribute(normal,k);
-      side.set(0,1,0);
-      if(Math.abs(out.y)>.94) side.set(1,0,0);
-      side.cross(out).normalize().applyAxisAngle(out,shoots()*Math.PI);
-      const tip=THREE.MathUtils.smoothstep(root.y,.79,1.32);
-      const tone=green(shoots,2).multiplyScalar(range(shoots,.91,1.84)+.97*tip);
-      tone.r*=1.24+.32*tip;
-      if (root.y>1.17 && shoots()<.1) tone.setRGB(.68,.155,.041);
-      for(const sign of [-1,1]){
-        blade.copy(side).multiplyScalar(sign).addScaledVector(out,range(shoots,.32,1.04));
-        blade.y+=range(shoots,-.19,.26)+.83*tip;
-        blade.normalize();
-        across.crossVectors(blade,out).normalize().applyAxisAngle(blade,range(shoots,-.52,.52));
-        pose.makeBasis(across,blade,q.crossVectors(across,blade));
-        pose.scale(q.setScalar(range(shoots,.041,.074+.021*tip))).setPosition(root);
-        hedgeS.add(pose,tone.clone().multiplyScalar(range(shoots,.83,1.21)));
+      const towardLane=-out.x*frame.cx-out.z*frame.cz;
+      const exposure=.18+.82*THREE.MathUtils.smoothstep(towardLane,-.45,.68);
+      const pairs=Math.floor(face.getArea()*exposure*2950*Math.sqrt(D)+shoots());
+      for(let i=0;i<pairs;i++){
+        root.lerpVectors(face.a,face.b,shoots()).lerp(face.c,1-Math.sqrt(shoots()));
+        if(root.y < .458) continue;
+        side.set(0,1,0);
+        if(Math.abs(out.y)>.94) side.set(1,0,0);
+        side.cross(out).normalize().applyAxisAngle(out,shoots()*Math.PI);
+        const tip=THREE.MathUtils.smoothstep(root.y+range(shoots,-.108,.108),.68,1.32);
+        const tone=green(shoots,2).multiplyScalar(range(shoots,1.02,1.83)+.84*tip);
+        tone.r*=1.24+.32*tip;
+        if (root.y>1.17 && shoots()<.1) tone.setRGB(.68,.155,.041);
+        for(const sign of [-1,1]){
+          blade.copy(side).multiplyScalar(sign).addScaledVector(out,range(shoots,.32,1.04));
+          blade.y+=range(shoots,-.19,.26)+.83*tip;
+          blade.normalize();
+          across.crossVectors(blade,out).normalize().applyAxisAngle(blade,range(shoots,-.52,.52));
+          pose.makeBasis(across,blade,q.crossVectors(across,blade));
+          pose.scale(q.setScalar(range(shoots,.036,.062+.007*tip))).setPosition(root);
+          hedgeS.add(pose,tone.clone().multiplyScalar(range(shoots,.83,1.21)));
+        }
       }
     }
   }
