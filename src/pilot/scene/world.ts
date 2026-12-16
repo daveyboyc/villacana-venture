@@ -1,3 +1,4 @@
+import { atElenaCornerBed } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
 import { buildE1 } from "../areas/E1";
 import { insetGround } from "../areas/E1/ground";
@@ -179,6 +180,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
 
   const obstacles = [...pool.obstacles, ...props.obstacles];
   const walkable = (x: number, z: number): boolean => {
+    // The shared junction apron overlaps the planted returns at both corners.
+    if (atElenaCornerBed(x, z)) return false;
     // One continuous route across the apron, ramp and arch. Insetting
     // neighbouring rectangles separately leaves invisible gaps at the seams.
     const [a, c] = toLocal(WALK, x, z);

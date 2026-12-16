@@ -45,6 +45,26 @@ const { chromium } = require("playwright");
       const check = (id, p) => {
         if (!world.walkable(...p)) blocked.push([id, ...p]);
       };
+      // IMG_2800 and IMG_2967. A centreline walk can miss broken low
+      // walls. Test the two returns separately and keep both lanes open.
+      const crossing = frameFrom([-145.08,52.69], [19.67,33.76]);
+      const kerbs = world.arch.group.getObjectByName("painted");
+      const corner = (n,w) => toWorld(crossing,-n+.0101*w,w);
+      for (const side of [-1,1]) {
+        if (world.walkable(...corner(.93,.81*side))) blocked.push(["inside bed",side]);
+        for (let deg=25; deg<=65; deg+=2) {
+          const t = deg*Math.PI/180;
+          const [x,z] = corner(Math.cos(t),side*Math.sin(t));
+          const origin = new Vector3(crossing.ox,.10,crossing.oz);
+          const direction = new Vector3(x,.10,z).sub(origin).normalize();
+          const ray = new Raycaster(origin,direction,0,1.95);
+          if (!ray.intersectObject(kerbs,false).length) blocked.push(["open corner",side,deg]);
+        }
+      }
+      for (const offset of [-.68,0,.68]) for (let i=-40; i<=40; i++) {
+        check("Cervantes crossing",corner(offset,i/20));
+        if (i>=0) check("Elena crossing",corner(i/20,offset));
+      }
       for (const l of LANES) {
         const start = l.id === "cervantes" ? 14 : 0;
         const end = l.id === "cervantes" ? 44 : Math.min(l.walk[1],laneLength(l));
