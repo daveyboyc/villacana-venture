@@ -1047,9 +1047,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     return curve;
   };
 
-  // IMG_2342 and 2540: the clipped standard has a sparse lower fork,
-  // uneven olive sprays and a knotted foot in the turf. Provisional
-  // pruning and root detail around the existing lawn and obstacle pin.
+  // IMG_2342 and 2540: a short bare stem under a full, uneven crown,
+  // with a few copper shoots among the dark olive leaves. Provisional
+  // species, pruning and root detail around the existing lawn and obstacle pin.
   const standardWood: THREE.BufferGeometry[] = [];
   const limb = (points: [number,number,number,number][]) =>
     eastBranch(points.map(([dx,dz,y,r]) => {
@@ -1058,7 +1058,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }),standardWood);
   limb([[0,0,.04,.106],[0,0,.16,.073],[-.014,.013,.39,.057],
     [.018,.016,.67,.061],[.006,-.005,.75,.069],[.022,-.009,.88,.053],
-    [.012,.018,1.07,.066],[-.017,.038,1.45,.022],[.013,.014,1.83,.009]]);
+    [.012,.018,1.07,.066],[-.017,.038,1.39,.022],[.013,.014,1.605,.009]]);
   // Keep a compact tuft on each fork and on the central leader. The
   // clipping envelope below is a guide for tips, not another solid core.
   const lobes: THREE.BufferGeometry[] = [];
@@ -1073,21 +1073,27 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     lobes.push(geo);
     cores.push(geo);
   };
-  tuft(.013,.014,1.83,.175);
+  tuft(.013,.014,1.605,.168);
   const twigs = mulberry32(23422540);
   for (let i=0;i<7;i++) {
     const a = i*2.4, x = Math.sin(a), z = Math.cos(a);
     if (i<3) limb([[0,.006,.228,.028],[x*.075,z*.075,.119,.026],[x*.125,z*.125,.067,.009]]);
-    const top = range(twigs,1.42,1.68);
-    limb([[.014,.01,1.01+i*.018,.033],[x*.148,z*.148,1.18+i*.024,.021],
-      [x*.32,z*.32,top,.008]]);
-    tuft(x*.302,z*.302,top+.106,.127+.010*Math.cos(3*a));
+    const top = range(twigs,1.17,1.39);
+    const reach=.321+.029*Math.sin(2*a+.51)-.10*Math.max(0,x*RAMP.cx+z*RAMP.cz-.55);
+    const dx=x*reach+.042, dz=z*reach+.064;
+    limb([[.014,.01,.94+i*.015,.033],[x*.16,z*.16,1.033+i*.016,.021],
+      [dx,dz,top,.008]]);
+    tuft(dx,dz,top+.086,.143+.012*Math.cos(3*a));
   }
+  // The underside is sheared more closely than the domed top.
+  // Carry the longer sprays over the lawn, away from the ramp.
+  const crownY=1.432;
   const shell = new THREE.IcosahedronGeometry(1,5).getAttribute("position");
   for (let i=0;i<shell.count;i++) {
     const x=shell.getX(i), y=shell.getY(i), z=shell.getZ(i);
-    const r=.475+.024*Math.sin(10*x+4*z)+.017*Math.cos(13*z-7*y)+.03*y;
-    shell.setXYZ(i,tx+x*r,1.71+y*r*.91,tz+z*r);
+    const r=.493+.027*Math.sin(10*x+4*z)+.022*Math.cos(13*z-7*y)-.063*y;
+    const rise=Math.max(.459*y,-.28+.067*y);
+    shell.setXYZ(i,tx+.061+x*r,crownY+rise,tz+.088+z*r);
   }
   // Root each spray on the nearest real face, including in the clefts.
   const facet=new THREE.Triangle(), near=new THREE.Vector3(), root=new THREE.Vector3();
@@ -1099,9 +1105,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     spray.fromBufferAttribute(shell,k).lerp(joint.fromBufferAttribute(shell,k+1),twigs());
     spray.lerp(joint.fromBufferAttribute(shell,k+2),1-Math.sqrt(twigs()));
     const yaw=Math.atan2(spray.x-tx,spray.z-tz);
-    const tilt=Math.acos(THREE.MathUtils.clamp((spray.y-1.71)/.48,-1,1));
-    const tip=spray.clone().add(new THREE.Vector3(spray.x-tx,spray.y-1.71,spray.z-tz)
+    const tilt=Math.acos(THREE.MathUtils.clamp((spray.y-crownY)/.48,-1,1));
+    const tip=spray.clone().add(new THREE.Vector3(spray.x-tx,spray.y-crownY,spray.z-tz)
       .normalize().multiplyScalar(range(twigs,.044,.103)));
+    // The path-facing side is pruned closer. Trim the targets before
+    // choosing attachments so the fork and its sprays stay connected.
+    const trim=.60*Math.max(0,(tip.x-tx)*RAMP.cx+(tip.z-tz)*RAMP.cz-.21);
+    tip.x-=trim*RAMP.cx;
+    tip.z-=trim*RAMP.cz;
     let best=Infinity;
     for(const lobe of lobes) {
       const pos=lobe.getAttribute("position");
@@ -1112,14 +1123,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       }
     }
     // Short sprays leave small windows between the clipped lobes.
-    tip.sub(root).clampLength(0,.142).add(root);
+    tip.sub(root).clampLength(0,.196).add(root);
     trunk(root.x,root.y,root.z,tip.x,tip.y,tip.z,.0035,.0016,standardWood);
+    const copper=twigs()<.16;
+    const tint=range(twigs,.68,1.25);
     for(let j=0;j<4;j++) {
-      joint.lerpVectors(root,tip,(j+1)/4);
-      const tone=green(twigs,2).multiplyScalar(range(twigs,.61,1.44));
-      tone.r*=1.38;
-      place(leafS,joint.x,joint.y,joint.z,tilt*.40+range(twigs,-1.02,1.02),
-        yaw+range(twigs,-1.1,1.1),twigs()*6.28,range(twigs,.056,.091)*bladeScale,tone);
+      joint.lerpVectors(root,tip,.37+.21*j);
+      const tone=green(twigs,2).multiplyScalar(tint*(.56+j*.105));
+      tone.r*=1.46;
+      tone.b*=1.64;
+      if(copper && j>=2) tone.setRGB(.225,.063,.037).multiplyScalar(tint);
+      else if(j===3 && twigs()<.21) tone.multiplyScalar(1.64);
+      place(leafS,joint.x,joint.y,joint.z,tilt*.46+range(twigs,-.36,.35),
+        yaw+(j%2 ? 1 : -1)*range(twigs,.45,1.37),range(twigs,-.80,.80),
+        range(twigs,.068,.106)*bladeScale,tone);
     }
   }
 
