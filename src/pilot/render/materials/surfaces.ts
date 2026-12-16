@@ -8,7 +8,7 @@ import { poolMask, poolLookup, type PoolPlan } from "../../scene/poolPlan";
 import * as THREE from "three";
 import { pilotMaterial } from "./common";
 import { G } from "../globals";
-import { ELENA_SIDES, THRESHOLD, WALK, WALK_FLOOR, WALK_HW } from "../../scene/site";
+import { ELENA_SIDES, RAMP, RISERS, THRESHOLD, WALK, WALK_FLOOR, WALK_HW } from "../../scene/site";
 
 /** Walkway frame (origin, along) for the stucco's floor-height lookup. */
 const WALK_FRAME = new THREE.Vector4(WALK.ox, WALK.oz, WALK.ax, WALK.az);
@@ -199,13 +199,51 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   });
 }
 
+// IMG_2286 and 2540. The cream render runs up to the rolled edge of the
+// aggregate tread. Keep the same trowel marks across the two face meshes.
+export const RISE_PLASTER = /* glsl */ `
+PS risePlaster(float across, float above, float course, float fw){
+  PS s = newPS();
+  vec2 p = vec2(across+course*1.73,above);
+  float wash = vnoise2(p*vec2(9.,6.));
+  float strokes = mix(vnoise2(p*vec2(43.,12.)+wash),.5,smoothstep(.009,.026,fw));
+  float detail = 1.-smoothstep(.004,.014,fw);
+  float grit = (vnoise2(p*96.)-.5)*detail;
+  float foot = 1.-smoothstep(0.,.018+.026*wash,above);
+  float crest = smoothstep(.167,.204,above+.015*grit);
+  float scuff = foot*(.15+.24*strokes)+.09*(1.-wash);
+  // A fine irregular split is visible at the lower outside corner.
+  if (course < 1.5 && across > .65) {
+    float line = abs(across-.756+.36*above+.024*(strokes-.5)+.012*grit);
+    scuff += .36*(1.-smoothstep(.0008,.0028+.4*fw,line))*detail
+      *(1.-smoothstep(.08,.136,above));
+  }
+  s.albedo = mix(vec3(.81,.74,.63),vec3(.95,.91,.83),crest);
+  s.albedo *= min(1.05,.93+.14*strokes+.22*grit-scuff);
+  s.rough = .87-.09*crest+.06*scuff;
+  s.height = .0014*wash+.0011*strokes+.0013*grit-.001*scuff;
+  return s;
+}
+`;
+
 /** White painted masonry: kerbs, nosings, planters, copings. */
 export function paintedWhite(): THREE.MeshStandardMaterial {
   const { risers, stepAcross } = walkway.level;
   return pilotMaterial({
     key: "painted",
-    surface: WALL_UV + /* glsl */ `
+    surface: WALL_UV + RISE_PLASTER + /* glsl */ `
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+  float facePixel = max(length(dFdx(wp)),length(dFdy(wp)));
+  vec2 uphill = vec2(${gl(RAMP.ax)},${gl(RAMP.az)});
+  if (wp.y >= 0. && wp.y < .601 && dot(wn.xz,uphill) < -.999) {
+    vec2 delta = wp.xz-vec2(${gl(RAMP.ox)},${gl(RAMP.oz)});
+    float crossStep = dot(delta,vec2(-uphill.y,uphill.x));
+    float course = floor(wp.y*5.);
+    float station = course < .5 ? ${gl(RISERS[0])} : (course < 1.5 ? ${gl(RISERS[1])} : ${gl(RISERS[2])});
+    float above = wp.y-.2*course;
+    if (abs(dot(delta,uphill)-station) < .001 && crossStep > .019 && crossStep < .781 && above < .157)
+      return risePlaster(crossStep,above,course+1.,facePixel);
+  }
   PS s = newPS();
   vec2 q = wallUV(wp, wn);
   float n = fbm2(q * 3.0);

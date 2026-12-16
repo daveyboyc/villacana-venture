@@ -55,7 +55,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     }),
     junctionStone: pilotMaterial({
       key: "elena-aggregate",
-      surface: `
+      surface: S.RISE_PLASTER + `
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   // IMG_2286/2355/2540. Only the three H3 nosings have this worn
@@ -70,18 +70,22 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float top = .2*course+.004-wp.y;
   if (course >= 1. && course <= 3. && top > -.001 && top < .048
       && across > .009 && across < .781 && depth > -.017 && depth < .096) {
+    // Only the upward face exposes the aggregate. The vertical lip
+    // carries the same cream render as the riser directly below it.
+    if (abs(wn.y) < .1) return risePlaster(across,.204-top,course,footprint);
     // Filter the finer grains before they become isolated bright pixels.
     float fleck = (vnoise(wp*490.)-.5)*(1.-smoothstep(.0009,.0027,footprint));
     float chip = (vnoise(wp*145.)-.5)*(1.-smoothstep(.003,.009,footprint));
     float mottling = vnoise(wp*19.);
+    float gravel = (vnoise(wp*79.)-.5)*(1.-smoothstep(.005,.016,footprint));
     float edge = length(vec2(depth+.016,top));
     float wear = (1.-smoothstep(.003,.022,edge))*(.52+.48*mottling);
     float joint = min(across-.01,.78-across);
     float contact = 1.-smoothstep(0.,.035,min(joint,.047-top));
-    s.albedo = vec3(.51,.45,.365)*(.91+.18*mottling+.34*chip+.42*fleck);
+    s.albedo = vec3(.51,.46,.38)*(.87+.26*mottling+.61*gravel+.54*chip+.44*fleck);
     s.albedo *= 1.+.13*wear-.16*contact;
     s.rough = .88-.16*wear;
-    s.height = .00022*fleck+.00036*chip;
+    s.height = .00022*fleck+.00036*chip+.00054*gravel;
     return s;
   }
   float grit = vnoise(wp*410.);
