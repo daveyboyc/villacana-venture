@@ -288,12 +288,9 @@ const INDIRECT = /* glsl */ `
     #else
       float strength = 3.2*(1.-clamp(g_sunVis,0.,1.));
       #ifdef ELENA_CROSSING
-        // IMG_2286: canopy shade on the sloping clay is deeper than
-        // shade on the stone. Use the mesh normal, unaffected by tile relief.
-        float rampY = normalize(vPNormal).y;
-        if (rampY > .97 && rampY < .99 && ascent >= 0. && sideRise < .02) {
-          strength *= 1.-.78*smoothstep(.36,.64,uSunDir.y);
-        }
+        // IMG_2286. The same tree shades the sloping clay and the
+        // horizontal tile insets. Keep the stone and white risers bright.
+        strength *= 1.-.78*g_elenaClay*smoothstep(.36,.64,uSunDir.y);
       #endif
       flight *= smoothstep(.74,.97,max(nWorld.y,-dot(nWorld.xz,climb)));
     #endif

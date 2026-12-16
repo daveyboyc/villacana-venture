@@ -392,6 +392,8 @@ vec3 terracottaTile(vec2 p, float tsz, float salt, out float rough, out float h)
   h = (-grout * 0.0035 + (1.0 - grout) * (0.0012 * pores + 0.0016 * smoothstep(0.0, 0.025, t.edge)) - chip * 0.001) * resolved(0.01);
   return c;
 }
+// Carry the same clay mask into the reflected light calculation.
+float g_elenaClay = 0.;
 // Sun-bleached cotto, lime joints and dark pinholes at the lawn (IMG_2342).
 vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course, out float rough, out float h) {
   Tile t=tileLattice(p,vec2(pitch),0.);
@@ -875,6 +877,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     bool slope=onRise && verge.y<.02 && wn.y>.97 && wn.y<.99;
     bool tread=onRise && verge.y>=.02 && verge.x>=.4 && wp.y>.19 && wn.y>.999;
     float flight=(slope || tread) ? 1.-smoothstep(2.68,3.,verge.x) : 0.;
+    if(slope) g_elenaClay=1.;
     if(incline) {
       // IMG_2262: two full squares and a cut beside the white divider.
       // The step nosings hide the reset at the start of each new tread.
@@ -1020,6 +1023,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float sideCover=clamp(.5-side/drainPixel.y,0.,1.);
       float crossCover=clamp(min(.064,.5*drainPixel.x-behind)/drainPixel.x,0.,1.);
       float surround=max(sideCover,crossCover)*(1.-smoothstep(pitch+.05,pitch+.11,tileP.x));
+      // The first tile ends in the rear aggregate strip.
+      if (tileP.x < pitch) g_elenaClay=1.-surround;
       float contact = 1.-smoothstep(0.,.035,min(verge.y-.02,.78-verge.y));
       vec3 aggregate=vec3(.51,.46,.38)*(1.+.26*weather+.61*gravel+.54*chip);
       c=mix(c,aggregate*(1.-.16*contact),surround);
