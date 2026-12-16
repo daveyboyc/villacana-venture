@@ -1550,7 +1550,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const trail=mulberry32(22872358);
     // Stagger opposite blades at the same node, allowing longer bare
     // intervals along the older wood. The new tips curl a little inwards.
-    const runner=(p:THREE.Vector3,knots:[number,number,number][],radius:number)=>{
+    const runner=(p:THREE.Vector3,knots:[number,number,number][],radius:number,scale=1)=>{
       const axis=new THREE.Vector3(), side=new THREE.Vector3(), blade=new THREE.Vector3();
       const width=new THREE.Vector3(), normal=new THREE.Vector3(), pose=new THREE.Matrix4();
       let phase=trail()*Math.PI;
@@ -1566,7 +1566,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           side.set(0,1,0);
           if(Math.abs(axis.y)>.93) side.set(1,0,0);
           side.cross(axis).normalize().applyAxisAngle(axis,phase);
-          const size=range(trail,.039,.067)*(.83+Math.min(.25,55*radius));
+          const size=scale*range(trail,.039,.067)*(.83+Math.min(.25,55*radius));
           for(const sign of [-1,1]){
             blade.copy(side).multiplyScalar(sign).applyAxisAngle(axis,range(trail,-.35,.35));
             blade.addScaledVector(axis,range(trail,.16,.85));
@@ -1583,12 +1583,27 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       }
       return p;
     };
-    const heel=runner(point(...fork),[[1.687,-1.226,1.372],[1.486,-1.307,1.318],
-      [1.336,-1.38,1.272]],.008);
-    const knot=runner(heel,[[1.183,-1.433,1.287],[1.058,-1.516,1.267]],.0035);
-    runner(heel,[[1.282,-1.576,1.286],[1.215,-1.634,1.187],[1.263,-1.628,1.064]],.003);
-    runner(knot,[[.982,-1.607,1.215],[.965,-1.625,1.142],[1.017,-1.633,1.081]],.002);
-    runner(knot,[[1.047,-1.428,1.343],[1.009,-1.391,1.366]],.0017);
+    // IMG_2539 and 2265. Turn over the short patio return behind
+    // the lamp. Loose tips soften the clipped end, leaving the post
+    // open below the red sprays. Lengths and droop are provisional.
+    const heel=runner(point(...fork),[[1.807,-1.274,1.372],[1.752,-1.483,1.318],
+      [1.672,-1.627,1.263]],.008);
+    const knot=runner(heel,[[1.559,-1.551,1.168],[1.561,-1.464,1.029]],.005);
+    const drop=runner(heel,[[1.713,-1.636,1.093],[1.672,-1.616,.925]],.003);
+    runner(knot,[[1.511,-1.397,.958],[1.423,-1.367,.892]],.003);
+    runner(knot,[[1.559,-1.566,.907],[1.574,-1.533,.734]],.003);
+    // A low lateral on the same cane skirts the pedestal on the
+    // wall side, above the white bed rim and the existing strap leaves.
+    const skirt=runner(point(1.831,-1.114,.39),[[1.697,-1.119,.305],
+      [1.618,-1.235,.352],[1.575,-1.316,.344],[1.479,-1.335,.314]],.006,.68);
+    const end=runner(skirt,[[1.323,-1.29,.289],[1.217,-1.283,.34]],.004);
+    runner(skirt,[[1.409,-1.422,.364],[1.295,-1.478,.298]],.003);
+    runner(skirt,[[1.606,-1.394,.396],[1.571,-1.411,.471]],.003);
+    runner(end,[[1.113,-1.236,.287],[1.067,-1.141,.277]],.003);
+    runner(end,[[1.177,-1.403,.337],[1.119,-1.488,.279]],.003);
+    runner(end,[[1.265,-1.169,.366],[1.319,-1.109,.313]],.003);
+    runner(drop,[[1.686,-1.629,.821],[1.727,-1.606,.666]],.002);
+    runner(drop,[[1.554,-1.54,.793],[1.531,-1.454,.692]],.002);
   }
   for(const ring of lawns) {
     const [a,b,c,d]=ring;
