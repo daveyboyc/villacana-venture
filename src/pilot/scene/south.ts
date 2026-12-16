@@ -199,8 +199,22 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
     for(let i=1;i<wall.points.length;i++) {
       const p=wall.points[i-1], q=wall.points[i], f=frame(p,q);
       const len=span(p,q), half=wall.thickness/2, box=along(f);
-      box(B.painted,0,len,-half,half,0,wall.height);
-      box(B.painted,-0.025,len+0.025,-half-0.03,half+0.03,wall.height,wall.height+0.065);
+      // IMG_2539/2265. The post stands in front of the high wall.
+      // Keep the entire surveyed foot, below the rolled planter rim.
+      // Start the shoulder before the transverse return, without
+      // changing the original reference frame for the climber.
+      const mouth = wall.id === "elena-south-mouth-patio-wall" && i === 1;
+      const shoulder = mouth ? 0.765 : 0;
+      const plinth = mouth ? 0.142 : 0;
+      if (mouth) box(B.painted,0,len,-half,half,0,plinth);
+      box(B.painted,shoulder,len,-half,half,plinth,wall.height);
+      box(B.painted,shoulder-0.025,len+0.025,-half-0.03,half+0.03,wall.height,wall.height+0.065);
+      if (mouth) {
+        // Close the visible underside of the projecting coping.
+        const lip=half+0.03;
+        B.painted.horizontal([toWorld(f,shoulder-.025,-lip),toWorld(f,len+.025,-lip),
+          toWorld(f,len+.025,lip),toWorld(f,shoulder-.025,lip)],wall.height,false);
+      }
       for(const door of wall.doors) {
         const [a] = toLocal(f,door.at[0],door.at[1]);
         if(a>0 && a<len) panel(f,a,door.width,door.height,-half);
