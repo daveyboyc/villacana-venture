@@ -1284,10 +1284,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         edge.cross(normal).normalize().applyAxisAngle(normal,sprouts()*Math.PI);
         const light=THREE.MathUtils.smoothstep(root.y,.58,1.37);
         const join=THREE.MathUtils.smoothstep(s,2.16,3.1);
-        const tone=green(sprouts,sprouts()<.26+.55*join ? 2 : 1)
-          .multiplyScalar((range(sprouts,.86,1.51)+.28*light)*(1+.19*join));
-        tone.r*=1+.32*join;
-        tone.b*=1-.22*join;
+        // IMG_2540. Olive tips show through the low blue sprays well
+        // before the change of clip. Keep cooler foliage at the root.
+        const olive=THREE.MathUtils.smoothstep(s,.31,2.95)*(.36+.64*light);
+        const tone=green(sprouts,sprouts()<.26+.55*olive ? 2 : 1)
+          .multiplyScalar((range(sprouts,.86,1.51)+.28*light)*(1+.19*olive));
+        tone.r*=1+.28*light+.21*olive;
+        tone.b*=1-.14*light-.17*olive;
         for(const sign of [-1,1]){
           blade.copy(edge).multiplyScalar(sign).addScaledVector(normal,range(sprouts,.27,.83));
           blade.y+=range(sprouts,-.21,.16)+.25*light;
@@ -1331,7 +1334,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     landing.computeVertexNormals();
     cores.push(landing);
-    const clip=mulberry32(22862544);
+    const clip=mulberry32(22862544), tips=mulberry32(22862555);
     for(let j=0;j<front.count;j+=3){
       tri.setFromAttributeAndIndices(front,j,j+1,j+2);
       tri.getNormal(normal);
@@ -1355,11 +1358,24 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         side.crossVectors(blade,normal).normalize().applyAxisAngle(blade,range(clip,-.58,.58));
         pose.makeBasis(side,blade,axis.crossVectors(side,blade));
         pose.scale(axis.setScalar(size)).setPosition(root);
-        const tint=green(clip,clip()<.81-.48*round ? 2 : 0);
-        tint.r*=1.32-.25*round;
-        tint.b*=.78+.39*round;
-        const light=THREE.MathUtils.smoothstep(root.y,.84,1.51);
-        hedgeS.add(pose,tint.multiplyScalar(range(clip,.94,1.82)+light*.42));
+        // IMG_2286. Darker low growth and irregularly spaced pale
+        // shoots bridge the clip into the shade under the climber.
+        const light=THREE.MathUtils.smoothstep(root.y,.86,1.45);
+        const shade=THREE.MathUtils.smoothstep(s+.055*Math.sin(18*root.y),4.13,4.97);
+        const tint=green(clip,clip()<.81-.19*round ? 2 : 0);
+        tint.r*=1.31+.19*light-.09*round;
+        tint.b*=.78-.09*light+.12*round;
+        tint.multiplyScalar((range(clip,.94,1.82)+light*.42)*(.80+.20*light)*(1-.35*shade));
+        hedgeS.add(pose,tint);
+        if (lane>.55 && tips()<round*(.13+.32*shade)*light) {
+          // A second short blade shares the rooted node. The same
+          // length bound keeps both blades inside the rim in a gust.
+          blade.applyAxisAngle(normal,range(tips,1.45,3.17));
+          side.crossVectors(blade,normal).normalize();
+          pose.makeBasis(side,blade,axis.crossVectors(side,blade));
+          pose.scale(axis.setScalar(size*range(tips,.72,.98))).setPosition(root);
+          hedgeS.add(pose,tint.multiplyScalar(range(tips,1.15,1.45)));
+        }
       }
     }
   }
