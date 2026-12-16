@@ -571,7 +571,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   ]);
   const gardenFrame = frameFrom(garden.origin as P2,garden.along as P2);
   const beds = archi.beds;
-  let approachBed=false, southApproach=false;
+  let approachBed=false, southApproach=false, southReturn=false;
   let run = 0;
   for (let i = 0; i < beds.length; i++) {
     const b = beds[i];
@@ -596,11 +596,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const [rs,rc]=toLocal(RAMP,b.x,b.z);
     const approach=b.lane==="cervantes" && rs> -7.91 && rs< -4.59 && Math.abs(rc-1.397)<.01;
     if(approach) approachBed=true;
-    // Opposite the raised planter, keep the lamp end and retire
-    // only the seven generic clumps and the wall-piercing agaves.
+    // Keep the lamp end. Both reaches leave their original mounds and
+    // scatter draws in place, including the return towards the tree.
     const opposite=b.lane==="cervantes" && rs> -7.31 && rs< -3.98 && Math.abs(rc+1.403)<.01;
     if(opposite) southApproach=true;
-    const undo=approach || opposite ? checkpoint([cores,leafS.mats,leafS.cols,bigLeafS.mats,bigLeafS.cols,
+    const returning=b.lane==="cervantes" && rs> -8.51 && rs< -7.85 && Math.abs(rc+1.404)<.01;
+    if(returning) southReturn=true;
+    const undo=approach || opposite || returning ? checkpoint([cores,leafS.mats,leafS.cols,bigLeafS.mats,bigLeafS.cols,
       flowerS.mats,flowerS.cols,bladeS.mats,bladeS.cols,herbS.mats,herbS.cols])
       : byLamp ? checkpoint([cores,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
       : blueBed || trough ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
@@ -933,22 +935,26 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
-  if (southApproach) {
+  const growSouth=(returning:boolean)=>{
     // IMG_2464 and the reverse IMG_2265. Mixed olive growth below
     // the red climber, lower and more open next to the lamp. The
     // intervening dips and spread are provisional. Root at grade.
-    const shoot=mulberry32(24642265), leaf=mulberry32(25392464);
-    const row=new THREE.BoxGeometry(2,2,2,30,7,6).toNonIndexed();
+    const leaf=mulberry32(returning ? 22652455 : 25392464);
+    const row=new THREE.BoxGeometry(2,2,2,returning ? 14 : 30,7,6).toNonIndexed();
     const pos=row.getAttribute("position");
     const p=new THREE.Vector3(), q=new THREE.Vector3();
-    const crest=(s:number)=>.438+.43*Math.exp(-(((s+6.07)/.684)**2))
+    // IMG_2265/2455/2966. Two uneven olive shoulders beyond the red
+    // tips. Estimate the dip and overlap at grade under the tree.
+    const crest=(s:number)=>returning
+      ? .387+.475*Math.exp(-(((s+8.49)/.337)**2))+.29*Math.exp(-(((s+7.86)/.265)**2))
+      : .438+.43*Math.exp(-(((s+6.07)/.684)**2))
       +.391*Math.exp(-(((s+4.61)/.505)**2))+.078*Math.sin(5*s-1.58);
     for(let k=0;k<pos.count;k++){
       p.fromBufferAttribute(pos,k);
       q.copy(p).clampScalar(-.62,.62);
       p.sub(q).setLength(.38).add(q);
       const {x:u,y:v,z:w}=p;
-      const s=-5.635+1.96*u;
+      const s=returning ? -8.185+.785*u : -5.635+1.96*u;
       const crown=crest(s)+.041*Math.sin(8*s+3*w)+.019*Math.cos(13*s-7*w);
       const y=-.013+(.5+.5*v)*(crown+.013);
       const c=-1.363+.294*w+.048*Math.sin(4*s+v)+.023*Math.sin(10*s+4*v)-.04*v*v;
@@ -963,7 +969,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     for(let k=0;k<pos.count;k+=3){
       face.setFromAttributeAndIndices(pos,k,k+1,k+2).getNormal(normal);
       const front=normal.x*RAMP.cx+normal.z*RAMP.cz;
-      const rate=1730*Math.max(.125,front,.86*normal.y);
+      // The return is seen end-on from both directions.
+      const end=returning ? Math.abs(normal.x*RAMP.ax+normal.z*RAMP.az) : 0;
+      const rate=1730*Math.max(.125,front,.86*normal.y,.84*end);
       const count=Math.floor(face.getArea()*rate*Math.sqrt(D)+leaf());
       for(let j=0;j<count;j++){
         p.lerpVectors(face.a,face.b,leaf()).lerp(face.c,1-Math.sqrt(leaf()));
@@ -980,7 +988,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         hedgeS.add(pose.scale(axis.set(1.18*size,size,size)).setPosition(p),tone);
       }
     }
+    if(returning) return;
     // Keep small sprays on woody forks above the same soil mounds.
+    const shoot=mulberry32(24642265);
     const sprays=mulberry32(22652464);
     for(const s of [-7.29,-6.14,-5.94,-5.32,-5.11,-4.15,-3.982]){
       const [x,z]=toWorld(RAMP,s,-1.402);
@@ -1004,7 +1014,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         }
       }
     }
-  }
+  };
+  if(southApproach) growSouth(false);
+  if(southReturn) growSouth(true);
 
   // Shared tapered, curved wood for the east tree and wall climbers.
   const eastBranch = (stations: [number, number, number, number][], target = eastWood) => {
