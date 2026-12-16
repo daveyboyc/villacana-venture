@@ -1074,8 +1074,8 @@ export function buildArchitecture(M: Mats): Architecture {
     }
   }
   for (const s of [-1, 1]) fbox(B.painted, W, wl - 0.36, wl + 0.08, s * 1.15 - 0.04, s * 1.15 + 0.04, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
-  // plaster band at the east portal springing
-  for (const s of [-1, 1]) fbox(B.painted, W, -0.36, -0.28, s * (WALK_HW - 0.05), s * (WALK_HW + 0.3), 1.67, 1.75);
+  // The north spring band wraps the arch in addElenaRepairs.
+  fbox(B.painted, W, -.36, -.28, -WALK_HW+.05, -WALK_HW-.3, 1.67, 1.75);
   // court walls and the gates 36 / 34
   const ct = WALK_COURT;
   fbox(B.stucco, W, ct.a0, ct.a1 + 0.3, -ct.hw - 0.3, -ct.hw, 0, 3.4);

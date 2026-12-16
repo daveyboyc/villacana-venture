@@ -221,11 +221,8 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   B.painted.obox((start[0]+end[0])/2,(start[1]+end[1])/2,run/span,rise/span,span,.119,0,.202);
   box(B.painted,19.985,20.099,.826,1.11,0,.201);
 
-  // IMG_2974. Turn the impost moulding around the pier and mount
-  // a tapered black carriage lamp over the bed. Size, attachment and
-  // frosted daylight finish are provisional. No additional light source.
-  box(B.painted,19.95,20.431,1.043,1.43,1.679,1.741);
-  underside(B.painted,f,1.679,19.95,20.431,1.043,1.43);
+  // IMG_2974. Mount the black carriage lamp over the bed. Size,
+  // attachment and frosted daylight finish provisional. No new light.
   box(B.ironB,19.73,19.83,1.36,1.406,2.12,2.435);
   box(B.ironB,19.76,19.8,.947,1.377,2.364,2.395);
   const lamp = (m: MeshBuilder, half: number, y: number, rim: number, top: number) =>

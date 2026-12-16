@@ -33,6 +33,38 @@ export function addElenaRepairs(B: { painted: MeshBuilder; stucco: MeshBuilder }
     // Join the existing 300 mm pier return to the staggered mass faces,
     // which start 0.72–0.96 m back. Stay behind the pier and its arch.
     close(B.stucco, .003, 1.02, shell-.005, WALK_HW+1.005, WALK_CEIL-.005, 5.76);
+    // IMG_2974 and 2456. A higher lime foot and one thin, stepped
+    // impost turn the north pier. Both offsets and heights provisional.
+    if (side > 0) {
+      // Profile rings in WALK coordinates. The shallow jog follows
+      // the outside arris. Keep the opening and the existing sill clear.
+      const cast = (a:number,b:number,c:number,d:number, profile:[number,number][]) => {
+        const ring = (e:number) => [
+          toWorld(WALK,a-e,c-e),toWorld(WALK,b+e,c-e),
+          toWorld(WALK,b+e,d+e),toWorld(WALK,a-.012-e,d+e),
+          toWorld(WALK,a-.012-e,1.622),toWorld(WALK,a-e,1.622),
+        ];
+        let [lo,out] = profile[0];
+        let base = ring(out);
+        if (lo>0) B.painted.horizontal(base,lo,false);
+        for (const [hi,offset] of profile.slice(1)) {
+          const next = ring(offset);
+          for (let i=0;i<base.length;i++) {
+            const j=(i+1)%base.length;
+            const [x,z]=base[i], [u,v]=base[j], [s,t]=next[j], [p,q]=next[i];
+            B.painted.quad([u,lo,v],[x,lo,z],[p,hi,q],[s,hi,t]);
+          }
+          lo=hi;
+          base=next;
+        }
+        B.painted.horizontal(base,lo);
+      };
+      cast(-.309,.035,WALK_HW-.115,shell+.018,
+        [[0,0],[.89,0],[.898,.008],[.918,.008],[.936,-.007]]);
+      cast(-.321,.025,WALK_HW-.086,shell+.011,
+        [[1.681,0],[1.689,0],[1.697,.011],[1.728,.011],[1.734,.005]]);
+      continue;
+    }
     // White pier foot and stepped cap as seen from the ramp (IMG_2689).
     close(B.painted, -.32, .035, WALK_HW-.115, shell+.018, 0, .74);
     close(B.painted, -.33, .048, WALK_HW-.126, shell+.028, .74, .776);
