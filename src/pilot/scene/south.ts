@@ -164,9 +164,11 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
       }
       if(wall.id===west && i===1) {
         const s=detail.sign;
-        s.plaques.forEach((text,k)=>{
+        // IMG_2342 and IMG_2540. From the lawn, the wall axis runs
+        // right to left. The last word sits nearest the ramp.
+        [...s.plaques].reverse().forEach((text,k)=>{
           const [x,z]=toWorld(f,s.from+s.plaqueWidth/2+k*(s.plaqueWidth+s.gap),-half);
-          signs.push({x,z,y:s.y,nx:-f.cx,nz:-f.cz,text,w:s.plaqueWidth});
+          signs.push({x,z,y:s.y,nx:-f.cx,nz:-f.cz,text,w:s.plaqueWidth,h:s.plaqueHeight,darkTiles:true});
         });
       }
     }

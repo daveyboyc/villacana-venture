@@ -15,7 +15,7 @@ export interface Props {
 }
 
 /** Blue-on-white azulejo street plaque drawn on a canvas (no residents' names anywhere). */
-function signTexture(text: string, w: number): THREE.CanvasTexture {
+function signTexture(text: string, w: number, darkTiles = false): THREE.CanvasTexture {
   const cw = 512;
   const ch = Math.max(96, Math.round((cw / w) * 0.22));
   const c = document.createElement("canvas");
@@ -55,8 +55,9 @@ function signTexture(text: string, w: number): THREE.CanvasTexture {
       x += width + 12;
     }
   }
-  if (text === "CALLE DE ELENA" || text === "CALLE MIGUEL 1 19") {
-    // IMG_2800 and IMG_2967 show white capitals on dark tiles at Elena.
+  if (darkTiles || text === "CALLE DE ELENA" || text === "CALLE MIGUEL 1 19") {
+    // IMG_2800 and IMG_2967 at the mouth, IMG_2286 and IMG_2342
+    // at the ramp. Both show light capitals on dark individual tiles.
     const width = cw / text.length;
     g.clearRect(0,0,cw,ch);
     g.font = "bold " + Math.round(ch*0.81) + "px Georgia, serif";
@@ -86,9 +87,9 @@ export function buildProps(M: Mats, archi: Architecture): Props {
 
   // street plaques
   for (const s of archi.signs) {
-    const h = s.text.length <= 3 ? 0.18 : 0.22;
+    const h = s.h ?? (s.text.length <= 3 ? 0.18 : 0.22);
     const g = new THREE.PlaneGeometry(s.w, h);
-    const mat = ceramic(signTexture(s.text, s.w), new THREE.Color(0.8, 0.8, 0.76), "sign-" + s.text.replace(/\s/g, ""));
+    const mat = ceramic(signTexture(s.text, s.w, s.darkTiles), new THREE.Color(0.8, 0.8, 0.76), "sign-" + s.text.replace(/\s/g, ""));
     const m = new THREE.Mesh(g, mat);
     m.position.set(s.x + s.nx * 0.012, s.y, s.z + s.nz * 0.012);
     m.lookAt(s.x + s.nx, s.y, s.z + s.nz);

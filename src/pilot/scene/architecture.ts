@@ -84,7 +84,7 @@ export interface Architecture {
   lanterns: LanternSpot[];
   climbers: ClimberSpot[];
   beds: BedSpot[];
-  signs: { x: number; y: number; z: number; nx: number; nz: number; text: string; w: number }[];
+  signs: { x: number; y: number; z: number; nx: number; nz: number; text: string; w: number; h?: number; darkTiles?: boolean }[];
   /** lamp bulbs inside the lantern cages */
   bulbs: { x: number; y: number; z: number }[];
 }
