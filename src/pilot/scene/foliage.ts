@@ -1610,16 +1610,24 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // cover. Provisional tufts just above the .20 m lane kerb.
   {
     const growth=mulberry32(228719);
-    for (const [s,h] of [[-.756,.205],[-.851,.244],[-1.024,.217],[-1.149,.259],[-1.26,.226]]) {
-      for (let i=0;i<8;i++) {
-        const [x,z]=toWorld(gardenFrame,s+range(growth,-.028,.028),range(growth,-.989,-.901));
-        const [u,v]=toWorld(gardenFrame,s+range(growth,-.045,.045),range(growth,-.988,-.91));
-        const y=h+range(growth,-.028,.014);
-        trunk(x,0,z,u,y,v,.004,.001);
-        for(let j=0;j<Math.round(9*D);j++){
-          const t=range(growth,.61,1);
-          place(leafS,x+(u-x)*t,y*t,z+(v-z)*t,range(growth,.44,1.86),
-            2.4*j,growth()*6,range(growth,.033,.061),green(growth,2));
+    for (const [s,h] of [[-.756,.176],[-.851,.206],[-1.024,.189],[-1.149,.217],[-1.26,.18]]) {
+      for (let i=0;i<9;i++) {
+        const [x,z]=toWorld(gardenFrame,s+range(growth,-.021,.021),range(growth,-.974,-.935));
+        const [u,v]=toWorld(gardenFrame,s+range(growth,-.046,.046),range(growth,-.99,-.91));
+        const y=h+range(growth,-.042,.017);
+        trunk(x,0,z,u,y,v,.0025,.001);
+        // Short, spreading pairs start down at the soil rather than
+        // clustering at the top of an exposed vertical stem.
+        const pairs=Math.round(10*Math.sqrt(D));
+        const yaw=growth()*6.28;
+        for(let j=0;j<pairs;j++){
+          const t=.33+.67*(j+1)/pairs;
+          const size=range(growth,.038,.064);
+          for(const side of [0,Math.PI]){
+            const tone=green(growth,2).multiplyScalar(.89+.69*t);
+            place(leafS,x+(u-x)*t,y*t,z+(v-z)*t,range(growth,.48,1.54),
+              yaw+side+j*1.46,range(growth,-.45,.45),size*(1.23-.42*t),tone);
+          }
         }
       }
     }
@@ -1770,25 +1778,43 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const u=pos.getX(i), v=pos.getY(i), w=pos.getZ(i);
       const wave=.018*Math.sin(7*u+9*w+5*v);
       const taper=1-.24*THREE.MathUtils.smoothstep(v,-.36,.91);
-      const [x,z]=toWorld(frame,-1-.035*v+clip(u)*(.278+wave)*taper,
-        -.43+clip(w)*(.157+wave)*taper);
-      pos.setXYZ(i,x,.824+clip(v)*(.474+wave)-.044*u+.028*w,z);
+      const [x,z]=toWorld(frame,-1-.035*v+clip(u)*(.251+wave)*taper,
+        -.43+clip(w)*(.134+wave)*taper);
+      pos.setXYZ(i,x,.815+clip(v)*(.462+wave)-.044*u+.028*w,z);
     }
     bush.computeVertexNormals();
     cores.push(bush);
-    const root = new THREE.Vector3(), q = new THREE.Vector3();
-    for (let i=0;i<Math.round(1750*D);i++) {
+    // Hide the interior behind overlapping leaf pairs on the exposed
+    // faces. Base each pair on the real triangle and fan it tangentially
+    // with a small outward lift, retaining open soil under the lower rim.
+    const normal=bush.getAttribute("normal");
+    const root=new THREE.Vector3(), q=new THREE.Vector3(), out=new THREE.Vector3();
+    const side=new THREE.Vector3(), blade=new THREE.Vector3(), across=new THREE.Vector3();
+    const pose=new THREE.Matrix4();
+    for (let i=0;i<Math.round(2600*Math.sqrt(D));i++) {
       const k = 3*Math.floor(shoots()*pos.count/3);
       root.fromBufferAttribute(pos,k).lerp(q.fromBufferAttribute(pos,k+1),shoots());
       root.lerp(q.fromBufferAttribute(pos,k+2),1-Math.sqrt(shoots()));
-      if (root.y < .46) continue;
-      const tip = THREE.MathUtils.smoothstep(root.y,.78,1.4);
-      const tone = green(shoots,2).multiplyScalar(range(shoots,1.25,2.08)+1.42*tip);
-      tone.r*=1.55;
-      if (root.y>1.21 && shoots()<.13) tone.setRGB(.68,.155,.041);
-      // Upright fresh tips break up the outline above darker old growth.
-      place(hedgeS,root.x,root.y,root.z,range(shoots,.12,1.66)-.37*tip,
-        i*2.4,range(shoots,-.75,.75),range(shoots,.042,.077+.024*tip),tone);
+      if (root.y < .458) continue;
+      const [,c]=toLocal(frame,root.x,root.z);
+      if(c>-.37 && shoots()<.72) continue;
+      out.fromBufferAttribute(normal,k);
+      side.set(0,1,0);
+      if(Math.abs(out.y)>.94) side.set(1,0,0);
+      side.cross(out).normalize().applyAxisAngle(out,shoots()*Math.PI);
+      const tip=THREE.MathUtils.smoothstep(root.y,.79,1.32);
+      const tone=green(shoots,2).multiplyScalar(range(shoots,.91,1.84)+.97*tip);
+      tone.r*=1.24+.32*tip;
+      if (root.y>1.17 && shoots()<.1) tone.setRGB(.68,.155,.041);
+      for(const sign of [-1,1]){
+        blade.copy(side).multiplyScalar(sign).addScaledVector(out,range(shoots,.32,1.04));
+        blade.y+=range(shoots,-.19,.26)+.83*tip;
+        blade.normalize();
+        across.crossVectors(blade,out).normalize().applyAxisAngle(blade,range(shoots,-.52,.52));
+        pose.makeBasis(across,blade,q.crossVectors(across,blade));
+        pose.scale(q.setScalar(range(shoots,.041,.074+.021*tip))).setPosition(root);
+        hedgeS.add(pose,tone.clone().multiplyScalar(range(shoots,.83,1.21)));
+      }
     }
   }
 
