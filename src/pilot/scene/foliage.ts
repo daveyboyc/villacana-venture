@@ -917,9 +917,17 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           place(leafS,a+t*(u-a),fork+t*(y-fork),b+t*(v-b),
             range(leaves,.2,2.41),j*2.4,leaves()*6,range(leaves,.041,.079),green(leaves,2));
         }
+        // IMG_2463/2464. Provisional open plumbago heads above the clip.
+        // Three outer florets and a raised centre, each on its own fine stem.
         if(i===1 || i===4) for(let j=0;j<4;j++){
-          place(flowerS,u,y,v,rear()*6,j*2.4,rear()*6,range(rear,.014,.024),
-            new THREE.Color(.37,.49,.85));
+          const angle=s*11+i+j*2.0944+range(rear,-.22,.22);
+          const reach=j===3 ? .006 : .030;
+          const rise=range(rear,.022,.038)+(j===3 ? .025 : 0);
+          const along=reach*Math.cos(angle), across=reach*Math.sin(angle)-.014;
+          const dx=along*RAMP.ax+across*RAMP.cx, dz=along*RAMP.az+across*RAMP.cz;
+          trunk(u,y,v,u+dx,y+rise,v+dz,.0016,.001);
+          place(flowerS,u+dx,y+rise,v+dz,Math.atan2(Math.hypot(dx,dz),rise),
+            Math.atan2(dx,dz),0,range(rear,.014,.019),new THREE.Color(.37,.49,.85));
         }
       }
     }
