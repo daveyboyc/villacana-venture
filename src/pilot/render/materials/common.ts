@@ -380,7 +380,7 @@ const INDIRECT = /* glsl */ `
       float towardsTile = .84*dot(nWorld.xz,laneNormal)-.54*nWorld.y;
       float scattered = .46+.54*max(towardsTile,-ps.trans*towardsTile);
       vec3 fromTile = laneSky*vec3(1.34,.96,.78)*smoothstep(.22,.68,uSunDir.y);
-      iblIrradiance += fromTile*cornerBed*scattered*(4.4+10.*ps.trans);
+      iblIrradiance += fromTile*cornerBed*scattered*(ps.trans > 0. ? 1.81+4.1*ps.trans : .88);
     }
     // IMG_2196/2287. The five tufts in the narrow garden trough see
     // the 45 cm limewashed bed behind them and the cheek by the steps.
