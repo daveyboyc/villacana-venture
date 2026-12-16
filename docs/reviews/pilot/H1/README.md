@@ -181,6 +181,10 @@ For the lamp and steps run `VIEWS=fit2539,fit2540,near2540,down2265,gardenLampLo
 
 - In reverse IMG_2265 and the approach in IMG_2539, shaded green tips can be distinguished beneath the lamp. Estimate diffuse light from the pale apron to the low clump and from the lawn to the taller hedge. Fade at the soil, end the effect within 5.15 m of the junction and retain the original golden-hour light at low sun. This provisional estimate affects the foliage material only. No change to exposure or direct shadows.
 
+- IMG_2539 shows the lower olive tips on the raised corner in shade, with open light from the white rim and pale lane. Estimate a diffuse return fading towards the wall and root line. Retain direct shadows.
+- IMG_2342 shows darker, broken tile edges beside the lawn. Estimate a smaller wetted area with sharper edges, three splashes of 9–21 mm radius and deeper colour along the nearest joints. The positions, watering pattern and persistence are provisional.
+- IMG_2328, IMG_2539 and IMG_2540 show distinct coarse patches inside the two covers even from the lamp. Estimate local variation at about 6 cm spacing and a darker strip of binder near the surround. Preserve the two iron rims and keep filtering the fine chips as the view recedes.
+
 ### Optional survey to refine estimates
 
 Use the shared covered-hall request in #398. Record the ramp to the pots and back, one wall per direction. Keep both arches, threshold edges, ceiling and mat in overlapping shots. Include the pitch between adjacent grout joints with a ruler and the rise from the finished passage floor to a sill. Measure differing sills separately. Look through each arch. From the public side of the west arch capture both outer posts, centre pier, floor at their bases, lintel, upper openings, roof and tree together from two level positions a known number of tiles apart laterally. Avoid faces, names and private interiors. The reported uncertainty for IMG_2537 is 19 m and even the 3.2 m for IMG_2522 exceeds the 2.66 m separation of the bay centres. Keep the 0.60 m panel offset provisional.
