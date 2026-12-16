@@ -1694,10 +1694,45 @@ export function buildArchitecture(M: Mats): Architecture {
     const paintSeed=B.painted.seed, claySeed=B.terra.seed;
     B.painted.seed=B.terra.seed=-1;
     for (const step of garden.steps) {
-      fbox(B.painted,front,-step.width/2,step.width/2,step.front,step.back,0,step.top-0.02);
+      // IMG_2196/2287/2327. Only the lowest tread turns at the two
+      // front corners. Cut the same provisional radius through the
+      // riser, inset mortar and first tiles, preserving their setbacks.
+      const radius=step.radius ?? 0, half=step.width/2;
+      const piece=(m:MeshBuilder,a0:number,a1:number,c0:number,c1:number,lo:number,hi:number) => {
+        const tangent=half-radius, centre=step.front+radius;
+        if(!radius || c0>=centre || (a0>=-tangent && a1<=tangent)){
+          fbox(m,front,a0,a1,c0,c1,lo,hi);
+          return;
+        }
+        const ring=[toWorld(front,a0,c1),toWorld(front,a1,c1)];
+        for(const sign of [1,-1]){
+          let edge=sign>0 ? a1 : a0;
+          if(sign*edge<=tangent){
+            ring.push(toWorld(front,edge,c0));
+            continue;
+          }
+          // The last column stops 4 mm short of the west cheek.
+          // Keep the mortar inside that cut, returning at the tangent.
+          if(sign>0 && m===B.painted && lo>0){
+            ring.push(toWorld(front,a1,centre));
+            edge-=.004;
+          }
+          for(let k=0;k<=16;k++){
+            const angle=(sign>0 ? k : 16-k)*Math.PI/32;
+            const a=sign*tangent+(edge-sign*tangent)*Math.cos(angle);
+            ring.push(toWorld(front,a,centre+(c0-centre)*Math.sin(angle)));
+          }
+        }
+        m.horizontal(ring,hi);
+        ring.forEach(([x,z],i)=>{
+          const [u,v]=ring[(i+1)%ring.length];
+          m.quad([x,lo,z],[u,lo,v],[u,hi,v],[x,hi,z]);
+        });
+      };
+      piece(B.painted,-step.width/2,step.width/2,step.front,step.back,0,step.top-0.02);
       // Shallow mortar beneath the four-millimetre tile joints. Keep
       // the outer riser and nose clear of the inset bed.
-      fbox(B.painted,front,-step.width/2+.001,step.width/2-.001,
+      piece(B.painted,-step.width/2+.001,step.width/2-.001,
         step.front+.002,step.back-.001,step.top-.02,step.top-.003);
       // IMG_2327/2540. Two rows of small quarry tiles, provisionally
       // fitted to each tread. Keep the mortar bed under both rows.
@@ -1707,7 +1742,7 @@ export function buildArchitecture(M: Mats): Architecture {
         const c=step.front+row*depth;
         for(let j=0;j<columns;j++) {
           const a=j*pitch-step.width/2;
-          fbox(B.terra,front,a,a+pitch-.004,c,c+depth-.004,step.top-.02,step.top);
+          piece(B.terra,a,a+pitch-.004,c,c+depth-.004,step.top-.02,step.top);
         }
       }
     }
