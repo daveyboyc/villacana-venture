@@ -571,6 +571,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   ]);
   const gardenFrame = frameFrom(garden.origin as P2,garden.along as P2);
   const beds = archi.beds;
+  let approachBed=false;
   let run = 0;
   for (let i = 0; i < beds.length; i++) {
     const b = beds[i];
@@ -589,7 +590,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const lowEnd=Math.abs(across+1.643)<.04;
     const byLamp=b.lane==="cervantes" && Math.abs(along-1.44)<.04 &&
       (lowEnd || Math.abs(across+2.243)<.04);
-    const undo=byLamp ? checkpoint([cores,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
+    // Five existing Cervantes bed centres on the lamp approach.
+    // Keep the soil, litter, obstacles and random draws. The generic
+    // agave here penetrates the half-metre rim and the shrubs overlap.
+    const [rs,rc]=toLocal(RAMP,b.x,b.z);
+    const approach=b.lane==="cervantes" && rs> -6.71 && rs< -4.59 && Math.abs(rc-1.397)<.01;
+    if(approach) approachBed=true;
+    const undo=approach ? checkpoint([cores,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols,bladeS.mats,bladeS.cols])
+      : byLamp ? checkpoint([cores,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
       : blueBed || trough ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
       : portalBed ? discardPlant(true) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
     // IMG_2196/2287. The two generic plantings at the garden door
@@ -841,6 +849,65 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const [,o]=toLocal(SOUTH,bud.x,bud.z);
           const size=Math.min(range(tips,.048,.076),.82*(-1.53-o));
           hedgeS.add(pose.scale(axis.set(1.18*size,size,size)).setPosition(bud),tint);
+        }
+      }
+    }
+  }
+
+  if (approachBed) {
+    // IMG_2463 and IMG_2539. The clipped olive front continues to the
+    // door planting, with a few taller blue sprays behind it. Provisional
+    // shoulders extend past the two end roots to meet the neighbouring tips.
+    const clip=mulberry32(24632539);
+    const row=new THREE.BoxGeometry(2,2,2,22,8,6).toNonIndexed();
+    const pos=row.getAttribute("position");
+    const p=new THREE.Vector3(), q=new THREE.Vector3();
+    for(let k=0;k<pos.count;k++){
+      p.fromBufferAttribute(pos,k);
+      q.copy(p).clampScalar(-.73,.73);
+      p.sub(q).setLength(.27).add(q);
+      const {x:u,y:v,z:w}=p;
+      const crest=1.22-.032*u+.047*Math.sin(6*u+1.8*w)+.026*Math.sin(14*u-3*w);
+      const y=.36+(crest-.36)*(.5+.5*v);
+      const flare=THREE.MathUtils.smoothstep(y,.515,.695);
+      const c=1.172+.202*w+flare*(.043*w-.036+.018*Math.sin(9*u+4*v));
+      const [x,z]=toWorld(RAMP,-5.55+1.285*u,c);
+      pos.setXYZ(k,x,y,z);
+    }
+    row.computeVertexNormals();
+    cores.push(row);
+    const face=new THREE.Triangle(), normal=new THREE.Vector3();
+    for(let k=0;k<pos.count;k+=3){
+      face.setFromAttributeAndIndices(pos,k,k+1,k+2).getNormal(normal);
+      const front=-normal.x*RAMP.cx-normal.z*RAMP.cz;
+      const rate=front<-.6 ? 320 : 1900;
+      const n=Math.floor(rate*face.getArea()*Math.sqrt(D)+clip());
+      for(let j=0;j<n;j++){
+        p.lerpVectors(face.a,face.b,clip()).lerp(face.c,1-Math.sqrt(clip()));
+        if(p.y<.528) continue;
+        const tone=green(clip,2).multiplyScalar(range(clip,.63,1.31)+.26*normal.y);
+        tone.b*=.76;
+        const size=range(clip,.042,.074)*THREE.MathUtils.smoothstep(p.y,.52,.61);
+        place(hedgeS,p.x,p.y,p.z,range(clip,.24,2.58),clip()*6.28,clip()*6.28,size,tone);
+      }
+    }
+    const rear=mulberry32(28002463), leaves=mulberry32(24552463);
+    for(const s of [-6.57,-6.11,-5.82,-5.39,-4.92,-4.54]){
+      const [x,z]=toWorld(RAMP,s,1.56);
+      const [a,b]=toWorld(RAMP,s+.026,1.48);
+      trunk(x,.364,z,a,1.018,b,.016,.009);
+      for(let i=0;i<5;i++){
+        const [u,v]=toWorld(RAMP,s+range(rear,-.145,.114),range(rear,1.34,1.56));
+        const y=range(rear,1.23,1.446);
+        trunk(a,1.018,b,u,y,v,.006,.002);
+        for(let j=0;j<Math.round(31*D);j++){
+          const t=Math.sqrt(leaves());
+          place(leafS,a+t*(u-a),1.018+t*(y-1.018),b+t*(v-b),
+            range(leaves,.2,2.41),j*2.4,leaves()*6,range(leaves,.041,.079),green(leaves,2));
+        }
+        if(i===1 || i===4) for(let j=0;j<4;j++){
+          place(flowerS,u,y,v,rear()*6,j*2.4,rear()*6,range(rear,.014,.024),
+            new THREE.Color(.37,.49,.85));
         }
       }
     }
