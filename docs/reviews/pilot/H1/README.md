@@ -205,6 +205,9 @@ For the lamp and steps run `VIEWS=fit2539,fit2540,near2540,down2265,gardenLampLo
 
 - IMG_2463, IMG_2464 and the palm return in IMG_2800 support a continuous olive row above the right rim. The approaching walk exposed a square end and a loose round shrub before the fans. Provisionally taper the row about 1.08 m farther, lower its shoulder by about 0.19 m and continue the blue growth on three short canes. Leave soil around the bend and keep the separate palm bed and wall fixed.
 
+- IMG_2463 and IMG_2464 show separated pale blue tips. Keep all 18 clusters on the nine existing canes. Provisionally place three outer florets on 30 mm radii around a taller centre, each on its own millimetre-scale stem. The 28–38 mm bloom diameters are estimates. The root of the separate woody climber is unclear, so its position stays fixed.
+- IMG_2539 and IMG_2540 show small dark pores on the clay before the drain. Estimate a 12 mm grain scale and fade it out at a pixel footprint of 20.4 mm. Keep the existing mortar, tile levels, damp edges and cover finish. The grain and filter are provisional. Check the approach in motion for shimmer.
+
 ### Optional survey to refine estimates
 
 Use the shared covered-hall request in #398. Record the ramp to the pots and back, one wall per direction. Keep both arches, threshold edges, ceiling and mat in overlapping shots. Include the pitch between adjacent grout joints with a ruler and the rise from the finished passage floor to a sill. Measure differing sills separately. Look through each arch. From the public side of the west arch capture both outer posts, centre pier, floor at their bases, lintel, upper openings, roof and tree together from two level positions a known number of tiles apart laterally. Avoid faces, names and private interiors. The reported uncertainty for IMG_2537 is 19 m and even the 3.2 m for IMG_2522 exceeds the 2.66 m separation of the bay centres. Keep the 0.60 m panel offset provisional.
