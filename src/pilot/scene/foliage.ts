@@ -1320,20 +1320,30 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
 
   // 3. Trees and palms at the registry prop positions (public/map/skeleton.json props) and backdrop skyline.
-  const tree = (x: number, z: number, h: number, crown: number, pollard: boolean) => {
+  const tree = (x: number, z: number, h: number, crown: number, pollard: boolean, overLane = false) => {
     if (isWalkable(x, z, 0.3)) return;
     // A pollarded fork with wood all the way to each leafy spray.
     // Keep branch positions stable when the quality setting changes.
     const wood = mulberry32(Math.round(x * 1009 + z * 1709));
     const leaves = mulberry32(Math.round(z * 1777 + x * 379));
     const fork = new THREE.Vector3(x + range(wood, -0.14, 0.14), h * 0.49, z + range(wood, -0.14, 0.14));
-    trunk(x, 0, z, fork.x, fork.y, fork.z, 0.16, 0.11);
+    // IMG_2540, 2328 and 2464. The pollard behind the Elena plaques
+    // branches above the coping. Provisional fork and underside clearance.
+    if (overLane) fork.y = 2.69;
+    trunk(x, overLane ? -.02 : 0, z, fork.x, fork.y, fork.z, 0.16, 0.11);
     const limbs = pollard ? 6 : 5;
     for (let k = 0; k <= limbs; k++) {
       const angle = k * 2 * Math.PI / limbs + range(wood, -0.25, 0.25);
       const r = k === limbs ? 0 : crown * range(wood, 0.36, 0.52);
       const end = new THREE.Vector3(x + Math.cos(angle) * r,
         h * (k === limbs ? 0.87 : range(wood, 0.65, 0.78)), z + Math.sin(angle) * r);
+      if (overLane && k < limbs) {
+        const [,c] = toLocal(RAMP,end.x,end.z);
+        const lane = THREE.MathUtils.smoothstep(c,-2.12,-1.34);
+        end.y += lane * (.285 + .033 * Math.sin(3.7 * angle));
+        end.x -= .11 * lane * RAMP.cx;
+        end.z -= .11 * lane * RAMP.cz;
+      }
       trunk(fork.x, fork.y, fork.z, end.x, end.y, end.z, 0.084, 0.043);
       for (let j = 0; j < 6; j++) {
         const yaw = angle + j * 2.4;
@@ -1343,11 +1353,17 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         trunk(end.x, end.y, end.z, tip.x, tip.y, tip.z, 0.034, 0.012);
         const radius = crown * range(wood, 0.14, 0.21);
         // Overlapping inner clusters keep depth even at low leaf density.
-        foliageMass(tip.x, tip.y, tip.z, radius * 0.82, 0.84);
+        // Smaller inner masses expose the fork and fine outer shoots.
+        const fill = overLane && k < limbs ? .68 + .055 * Math.sin(yaw * 3.7) : .82;
+        foliageMass(tip.x, tip.y, tip.z, radius * fill, 0.84);
         for (let m = 0; m < 18; m++) {
           const a = m * 2.4 + yaw, u = (m + 0.5) / 9 - 1;
           const w = Math.sqrt(1 - u * u);
           const twig = new THREE.Vector3(Math.cos(a) * w, u * 0.84, Math.sin(a) * w).multiplyScalar(radius);
+          if (overLane && k < limbs) {
+            twig.multiplyScalar(.93 + .10 * Math.cos(7*a));
+            twig.y += radius * .09;
+          }
           const base = tip.clone().addScaledVector(twig, 0.53);
           const last = tip.clone().add(twig);
           trunk(tip.x, tip.y, tip.z, last.x, last.y, last.z, 0.011, 0.004);
@@ -1440,7 +1456,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tree(-175.35, 7.0, 4.4, 3.0, true);
   // IMG_2286, 2540: only the canopy rises above the CALLE ELENA
   // wall. Provisional garden stem, 1.10 m behind its centreline.
-  tree(-158.37, 62.56, 4.0, 2.2, true);
+  tree(-158.37, 62.56, 4.0, 2.2, true, true);
   tree(-139.0, 47.0, 5.0, 3.0, false);
   tree(-166.5, 79.7, 4.2, 2.4, true);
   const discardPalm=discardPlant();
