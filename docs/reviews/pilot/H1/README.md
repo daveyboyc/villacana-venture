@@ -127,6 +127,10 @@ The owner authorised estimates from existing photographs. Continue refinement wi
 
 - IMG_2358 and IMG_2367 place a spreading yellow-green tree behind the latch-side return seen from IMG_2196 and IMG_2287. Its provisional root is at x −152.79 m, z 54.34 m, with an estimated horizontal uncertainty of at least 0.45 m. The three leaders, open branching, colour and 2.46–3.67 m leaf band are estimates. Keep the separate grill-side tree in the adjacent court unchanged.
 
+- IMG_2286 and IMG_2540 show continuous plaster supporting the treads beside the ramp. Extend the exposed sides through the missing 5 mm to the tiled tops and carry the tops 10 mm farther to the outer plaster edge. The flush finish is provisional. Keep the existing riser stations, cap dimensions, ramp pitch and movement surface.
+- IMG_2196 and IMG_2287 show reddish iron ribs and dark slots beside the garden steps. The weathering, colour mix and joint width at distance are estimates. Preserve the 148 mm frame, 31 mm slot pitch and 465 mm panel intervals.
+- The same views show pale blue flowers across the lower face of the shrub. Twelve loose groups of four to seven florets on rooted stems are a provisional fit to the distribution and tint. Keep clear of the stair and return.
+
 ### Optional survey to refine estimates
 
 Use the shared covered-hall request in #398. Record the ramp to the pots and back, one wall per direction. Keep both arches, threshold edges, ceiling and mat in overlapping shots. Include the pitch between adjacent grout joints with a ruler and the rise from the finished passage floor to a sill. Measure differing sills separately. Look through each arch. From the public side of the west arch capture both outer posts, centre pier, floor at their bases, lintel, upper openings, roof and tree together from two level positions a known number of tiles apart laterally. Avoid faces, names and private interiors. The reported uncertainty for IMG_2537 is 19 m and even the 3.2 m for IMG_2522 exceeds the 2.66 m separation of the bay centres. Keep the 0.60 m panel offset provisional.
