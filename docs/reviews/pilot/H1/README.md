@@ -203,6 +203,8 @@ For the lamp and steps run `VIEWS=fit2539,fit2540,near2540,down2265,gardenLampLo
 
 - IMG_2464 and IMG_2540 suggest a dry, weathered clay approach. No photograph fixes its low-sun reflectance. Provisionally estimate a dry roughness of 0.67 to 0.775 after the common paving adjustment, retaining rougher mortar, the separate damp response and the raised margins. Fade before the channel. Leave the distant landing untouched.
 
+- IMG_2463, IMG_2464 and the palm return in IMG_2800 support a continuous olive row above the right rim. The approaching walk exposed a square end and a loose round shrub before the fans. Provisionally taper the row about 1.08 m farther, lower its shoulder by about 0.19 m and continue the blue growth on three short canes. Leave soil around the bend and keep the separate palm bed and wall fixed.
+
 ### Optional survey to refine estimates
 
 Use the shared covered-hall request in #398. Record the ramp to the pots and back, one wall per direction. Keep both arches, threshold edges, ceiling and mat in overlapping shots. Include the pitch between adjacent grout joints with a ruler and the rise from the finished passage floor to a sill. Measure differing sills separately. Look through each arch. From the public side of the west arch capture both outer posts, centre pier, floor at their bases, lintel, upper openings, roof and tree together from two level positions a known number of tiles apart laterally. Avoid faces, names and private interiors. The reported uncertainty for IMG_2537 is 19 m and even the 3.2 m for IMG_2522 exceeds the 2.66 m separation of the bay centres. Keep the 0.60 m panel offset provisional.
