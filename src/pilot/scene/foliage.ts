@@ -1616,6 +1616,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         if(clear) bladeS.add(_m,green(basal,2).multiplyScalar(range(basal,.71,1.85)));
       }
     }
+    // IMG_2265. A small fan in the mulched pocket outside the plinth.
+    // Provisional roots stay behind the tile line. Pitch the longer
+    // blades out along the wall, above the low end of the kerb.
+    const fan=mulberry32(2265067);
+    for(let i=0;i<24;i++){
+      const [x,z]=toWorld(SOUTH,1.143+range(fan,-.012,.012),-1.541+range(fan,-.012,.012));
+      const lean=range(fan,.19,1.03);
+      place(bladeS,x,-.001,z,-lean,.55+range(fan,-.23,.305),range(fan,-.09,.09),
+        range(fan,.073,.114)+.033*lean,green(fan,2).multiplyScalar(range(fan,.82,1.68)));
+    }
     // The light red sprays in IMG_2287 reach back towards the shaft,
     // leaving a view through to the plaster and the private steps.
     const point=(s:number,o:number,y:number)=>{
