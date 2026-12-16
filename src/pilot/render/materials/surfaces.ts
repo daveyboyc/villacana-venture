@@ -1058,6 +1058,17 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       c=mix(c,vec3(.39,.365,.33)*(.48+1.04*grit),border);
     } else c = mix(c, vec3(0.295,0.282,0.255) * (0.7 + 0.6 * grit),border);
     h = mix(h, (grit - 0.5) * 0.003,border);
+    // IMG_2464/2540. Dry, weathered approach tiles. The roughness
+    // estimate fades out before the channel and across the margins.
+    if (wp.y<.05 && verge.x> -8.8 && verge.x< -2.18 && abs(verge.y)<.95) {
+      float clayWear = smoothstep(-8.8,-6.2,verge.x)*(1.-smoothstep(-3.35,-2.18,verge.x))
+        *(1.-smoothstep(.74,.95,abs(verge.y)));
+      // Let the firing variation converge at joints and in the distance.
+      Tile slab = tileLattice(tileP,vec2(pitch),0.);
+      float detail = resolved(.32)*smoothstep(.004,.016+g_fw,slab.edge);
+      float dry = .75+.105*mix(.5,hash21(slab.id+31.27),detail);
+      rough += clayWear*max(0.,dry-rough);
+    }
     rough = mix(rough - 0.08,0.94,border);
     float damp = (1.0 - smoothstep(0.0, 0.16, edgeD)) * smoothstep(0.35, 0.65, fbm2(p * 1.5));
     c *= 1.0 - 0.3 * damp;
