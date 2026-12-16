@@ -1039,7 +1039,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
         float inside=smoothstep(.015+.56*g_fw,.027+g_fw,face.edge);
         float grain=vnoise2(p*84.)-vnoise2(p*84.+vec2(.81,.67));
         float pit=smoothstep(.20,.40,-grain);
-        jc*=1.+reach*inside*resolved(.034)*(.17*grain-.145*pit);
+        float detail=.17*grain-.145*pit;
+        // Close up, break the dark streaks into separate fired-clay pits.
+        // Estimate a 4 mm opening, centred near each negative noise peak.
+        if (g_fw<.0072) {
+          vec2 cell=p*84.+vec2(.31,.17);
+          vec2 offset=fract(cell)-.5-.20*(hash22(floor(cell))-.5);
+          float blur=clamp(42.*g_fw,.09,.21);
+          float hole=1.-smoothstep(.17-blur,.17+blur,length(offset));
+          float fine=.055*grain-.235*hole*smoothstep(.10,.33,-grain);
+          detail=mix(fine,detail,smoothstep(.0038,.0072,g_fw));
+        }
+        jc*=1.+reach*inside*resolved(.034)*detail;
       }
       c=mix(c,jc,localFinish);
       rough=mix(rough,jr,localFinish);
