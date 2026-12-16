@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { pilotMaterial } from "../render/materials/common";
-import { rectRing } from "./site";
+import { LANES, rectRing } from "./site";
 import type { Mats } from "./materials";
 import { mulberry32 } from "../util/rng";
 import north from "../../../data/elena_north.json";
@@ -18,13 +18,14 @@ const skew = .0101;
 const rim = .742;
 const cornerPoint = (n: number,w: number): P2 => toWorld(crossing,-n+skew*w,w);
 
-/** Trim just the two planted corners of the 3.2 m junction apron.
+/** Trim the two north corners and the south bed from the 3.2 m apron.
  * The lane walk limits are 0.70 m on either side of each centreline. */
 export function atElenaCornerBed(x: number,z: number): boolean {
   if (Math.abs(x-crossing.ox)>2.1 || Math.abs(z-crossing.oz)>2.1) return false;
   const [s,w] = toLocal(crossing,x,z);
   const n = -s+skew*w;
-  return n>.705 && n<1.43 && Math.abs(w)>.705 && Math.abs(w)<1.43;
+  if (Math.abs(w)>=1.43 || Math.abs(n)>=1.43) return false;
+  return n<-.705 || (n>.705 && Math.abs(w)>.705);
 }
 
 function addCornerBeds(B: Pick<Builders,"painted"|"coir">): void {
@@ -52,6 +53,35 @@ function addCornerBeds(B: Pick<Builders,"painted"|"coir">): void {
       solid(B.coir,side,.138,[[soil,soil],[n,soil],[n,w],[soil,w]]);
     }
   }
+}
+
+// IMG_2197 looking east, IMG_2799 looking west. The north lane ends
+// at a planted frontage. Elena south branches about 10 m farther west.
+// Provisional profile matched to the existing ends on segment 1.
+function addOppositeFrontage(B: Pick<Builders,"stucco"|"painted"|"coir">): void {
+  const [,a,b] = LANES.find(l => l.id==="cervantes")!.pts;
+  const f = frameFrom(a,[b[0]-a[0],b[1]-a[1]]);
+  // Westward metres from a. Each span butts against the two existing
+  // end faces, without duplicating them or placing a cap over a cap.
+  const join = (m: MeshBuilder, start: number, end: number, front: number,
+    back: number, low: number, high: number) => {
+    const [p,q,r,s] = rectRing(f,start,end,-back,-front);
+    const at = ([x,z]: P2,y: number): V3 => [x,y,z];
+    m.quad(at(s,low),at(r,low),at(r,high),at(s,high));
+    m.quad(at(q,low),at(p,low),at(p,high),at(q,high));
+    m.horizontal([p,q,r,s],high);
+  };
+  // The generated coping extends 10 mm past each wall end. Turn its
+  // overhanging edges underneath while keeping the ledges at 1.91 m.
+  join(B.stucco,.90,6,1.90,2.16,-.02,1.85);
+  join(B.painted,.91,5.99,1.87,2.19,1.85,1.91);
+  underside(B.painted,f,1.85,.91,5.99,-1.90,-1.87);
+  underside(B.painted,f,1.85,.91,5.99,-2.19,-2.16);
+  join(B.painted,.90,6,1.93,2.13,1.91,1.97);
+  join(B.painted,1.80,5.10,.75,.87,0,.20);
+  // Tuck the soil under both neighbouring shrubs and into the kerb.
+  const [x,z] = toWorld(f,3.45,-1.385);
+  B.coir.obox(x,z,f.ax,f.az,4.55,1.045,-.01,.138);
 }
 
 // IMG_2967. A flush red slotted casting set in a grey aggregate band.
@@ -272,6 +302,7 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   }
 
   addCornerBeds(B);
+  addOppositeFrontage(B);
 
   // IMG_2455 and 2800. Narrow return from the generated low wall into
   // the taller plaque wall. Their ends are 40 mm apart longitudinally.
