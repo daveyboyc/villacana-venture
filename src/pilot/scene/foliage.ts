@@ -2416,10 +2416,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       trunk(p.x,p.y,p.z,x,y,z,.004,.002);
       const n=3+Math.floor(bloom()*4);
       const flowering=c<-.83 && a>.89 && y>.77 && y<1.24 && (a>1.58 || i%2===0);
+      // IMG_2196. Provisional upper buds on two short sprays, with
+      // the clipped return kept olive (IMG_2540). Tint the existing
+      // terminal blades to keep their attachments and fine silhouette.
+      const buds=(Math.abs(a-.85)<.035 && y>1.30 && y<1.40 && c>-.86 && c<-.68)
+        || (Math.abs(a-1.71)<.08 && y>1.37 && c>-.80 && c<-.71);
       for(let j=0;j<n;j++){
         const tint=range(bloom,.68,1.25);
         const colour=flowering ? new THREE.Color(.49*tint,.63*tint,.99*tint)
           : green(tip,2).multiplyScalar(tint);
+        if(buds) colour.setRGB(.42*tint,.56*tint,.95*tint);
         place(flowering ? flowerS : hedgeS,x,y,z,range(bloom,.15,2.45),j*2.4+i,bloom()*6.28,
           range(bloom,.021,.044),colour);
       }
