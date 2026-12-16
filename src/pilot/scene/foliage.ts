@@ -584,15 +584,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const [ga,gc] = toLocal(gardenFrame,b.x,b.z);
     const blueBed = b.lane==="cervantes" && Math.abs(ga-.72)<.10 && Math.abs(gc+.60)<.10;
     const trough = b.lane==="cervantes" && Math.abs(ga+1.08)<.10 && Math.abs(gc+.60)<.10;
-    const undo=blueBed || trough ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
+    // IMG_2539/2265. Keep the soil and consume the generic draws,
+    // but replace the overlapping shrubs in both bays in front of the lamp.
+    const lowEnd=Math.abs(across+1.643)<.04;
+    const byLamp=b.lane==="cervantes" && Math.abs(along-1.44)<.04 &&
+      (lowEnd || Math.abs(across+2.243)<.04);
+    const undo=byLamp ? checkpoint([cores,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
+      : blueBed || trough ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
       : portalBed ? discardPlant(true) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
     // IMG_2196/2287. The two generic plantings at the garden door
     // straddled the raised planter. Fit the outer clump to the adjoining
     // bed, and the low ground cover to the strip inside the existing
     // kerb. Keep the original scatter, including every random draw.
     const besideDoor = b.lane==="cervantes" && Math.abs(gc+.60)<.10 && ga> -1.8 && ga< -1.4;
-    const firstLeaf=leafS.mats.length, firstFlower=flowerS.mats.length;
-    const firstCore=cores.length, firstMound=mounds.length;
+    const restoreCorner=besideDoor ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols]) : undefined;
     const prev = beds[i - 1];
     const contiguous = prev && prev.lane === b.lane && Math.hypot(prev.x - b.x, prev.z - b.z) < 0.9;
     run = contiguous ? run + 1 : 0;
@@ -730,15 +735,115 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       // low mounded ground cover
       leafBall(b.x, 0.18, b.z, 0.3, 90, 0, leafS, 0.07);
     }
-    if (besideDoor) {
-      const [x,z] = toWorld(gardenFrame,-1.88,-.60);
-      const size = .63;
-      const fit = new THREE.Matrix4().makeScale(size,size,size)
-        .setPosition(x-size*b.x,.025,z-size*b.z);
-      for (const geo of [...cores.slice(firstCore),...mounds.slice(firstMound)]) geo.applyMatrix4(fit);
-      for (const leaf of [...leafS.mats.slice(firstLeaf),...flowerS.mats.slice(firstFlower)]) leaf.premultiply(fit);
+    if (restoreCorner) {
+      // IMG_2539/2463. The 500 mm rim behind the low trough belongs
+      // to the raised corner bed. Replace the grade-level scatter after
+      // consuming its random draws. Estimate one metre of clipped olive
+      // growth with a few plumbago tips rising behind it.
+      restoreCorner();
+      const clip=mulberry32(25392463), bloom=mulberry32(24632539);
+      const point=(a:number,c:number,h:number)=>{
+        const [x,z]=toWorld(gardenFrame,a,c);
+        return new THREE.Vector3(x,h,z);
+      };
+      const mass=new THREE.BoxGeometry(2,2,2,12,9,6).toNonIndexed();
+      const pos=mass.getAttribute("position");
+      const corner=new THREE.Vector3(), round=new THREE.Vector3();
+      for(let k=0;k<pos.count;k++){
+        // Round the shoulders, tuck the foot into the soil and let
+        // the lane face spread a little over the top of the rim.
+        corner.fromBufferAttribute(pos,k);
+        round.copy(corner).clampScalar(-.73,.73);
+        corner.sub(round).setLength(.27).add(round);
+        const {x:u,y:v,z:w}=corner;
+        const crest=1.125-.071*u+.029*Math.sin(6*u+2*w)+.015*Math.sin(13*u-4*w);
+        const y=.356+(crest-.356)*(.5+.5*v);
+        const flare=THREE.MathUtils.smoothstep(y,.51,.67);
+        const c=-.872+.153*w+flare*(.061*w-.055+.013*Math.sin(8*u+5*v));
+        const p=point(-2.074+.49*u+.008*Math.sin(5*v+3*w),c,y);
+        pos.setXYZ(k,p.x,p.y,p.z);
+      }
+      mass.computeVertexNormals();
+      cores.push(mass);
+      const face=new THREE.Triangle(), normal=new THREE.Vector3(), bud=new THREE.Vector3();
+      for(let k=0;k<pos.count;k+=3){
+        face.setFromAttributeAndIndices(pos,k,k+1,k+2).getNormal(normal);
+        const front=-(normal.x*gardenFrame.cx+normal.z*gardenFrame.cz);
+        const density=front<-.65 ? 530 : 2450;
+        const count=Math.floor(face.getArea()*density*Math.sqrt(D)+clip());
+        for(let j=0;j<count;j++){
+          bud.lerpVectors(face.a,face.b,clip()).lerp(face.c,1-Math.sqrt(clip()));
+          if(bud.y<.54) continue;
+          const tone=green(clip,1).multiplyScalar(range(clip,.78,1.52)+.43*normal.y);
+          tone.r*=1.45;
+          tone.b*=.78;
+          const size=range(clip,.038,.067)*THREE.MathUtils.smoothstep(bud.y,.53,.613);
+          place(hedgeS,bud.x,bud.y,bud.z,range(clip,.25,2.7),clip()*6.28,clip()*6.28,size,tone);
+        }
+      }
+      for(const a of [-1.76,-1.974,-2.21,-2.406]){
+        const root=point(a,-.473,.369), fork=point(a-.03,-.527,.908);
+        trunk(root.x,root.y,root.z,fork.x,fork.y,fork.z,.014,.008);
+        for(let j=0;j<5;j++){
+          const tip=point(a+range(bloom,-.114,.106),range(bloom,-.639,-.412),range(bloom,1.102,1.316));
+          trunk(fork.x,fork.y,fork.z,tip.x,tip.y,tip.z,.006,.002);
+          for(let k=0;k<40*D;k++){
+            bud.lerpVectors(fork,tip,Math.sqrt(bloom()));
+            place(leafS,bud.x,bud.y,bud.z,range(bloom,.18,2.4),k*2.4,bloom()*6.28,
+              range(bloom,.045,.083),green(bloom,2).multiplyScalar(range(bloom,.73,1.37)));
+          }
+          if(j%2===0) for(let k=0;k<5;k++){
+            bud.lerpVectors(fork,tip,range(bloom,.91,1));
+            place(flowerS,bud.x,bud.y,bud.z,bloom()*3,k*2.4,bloom()*6.28,
+              range(bloom,.016,.026),new THREE.Color(.39,.51,.92));
+          }
+        }
+      }
     }
     undo?.();
+    if (byLamp) {
+      // Provisional low clip. Keep the lamp-side end lower, with
+      // uneven olive tips breaking the ridge above the existing mound.
+      const tips=mulberry32(lowEnd ? 22652539 : 25392265);
+      const bush=new THREE.IcosahedronGeometry(1,3);
+      const pos=bush.getAttribute("position");
+      const clip=(v:number)=>Math.sign(v)*Math.pow(Math.abs(v),.69);
+      for(let k=0;k<pos.count;k++){
+        const u=clip(pos.getX(k)), v=clip(pos.getY(k)), w=clip(pos.getZ(k));
+        const wave=.013*Math.sin(10*w+4*u)+.009*Math.cos(9*u-3*w);
+        const crest=(lowEnd ? .248-.094*w : .435-.047*w)+wave;
+        const offset=lowEnd ? -.122+w*.198 : w*.368;
+        const base=lowEnd ? -.012 : .096;
+        const [x,z]=toWorld(SOUTH,along+u*((lowEnd ? .327 : .389)+wave),across+offset);
+        pos.setXYZ(k,x,base+(.5+.5*v)*(crest-base),z);
+      }
+      bush.computeVertexNormals();
+      cores.push(bush);
+      const face=new THREE.Triangle(), normal=new THREE.Vector3(), bud=new THREE.Vector3();
+      const blade=new THREE.Vector3(), side=new THREE.Vector3(), axis=new THREE.Vector3();
+      const pose=new THREE.Matrix4();
+      for(let k=0;k<pos.count;k+=3){
+        face.setFromAttributeAndIndices(pos,k,k+1,k+2).getNormal(normal);
+        const lane=-normal.x*SOUTH.ax-normal.z*SOUTH.az;
+        const count=Math.floor(2350*Math.sqrt(D)*face.getArea()*Math.max(.12,lane,.88*normal.y)+tips());
+        for(let j=0;j<count;j++){
+          bud.lerpVectors(face.a,face.b,tips()).lerp(face.c,1-Math.sqrt(tips()));
+          if(bud.y<(lowEnd ? .124 : .185)) continue;
+          blade.set(0,1,0);
+          if(Math.abs(normal.y)>.94) blade.set(1,0,0);
+          blade.cross(normal).normalize().applyAxisAngle(normal,tips()*6.28)
+            .addScaledVector(normal,range(tips,.31,1.03)).normalize();
+          side.crossVectors(blade,normal).normalize().applyAxisAngle(blade,range(tips,-.68,.68));
+          pose.makeBasis(side,blade,axis.crossVectors(side,blade));
+          const tint=green(tips,2).multiplyScalar(range(tips,1.05,1.93)+.55*Math.max(0,normal.y));
+          tint.r*=1.38;
+          tint.b*=.71;
+          const [,o]=toLocal(SOUTH,bud.x,bud.z);
+          const size=Math.min(range(tips,.048,.076),.82*(-1.53-o));
+          hedgeS.add(pose.scale(axis.set(1.18*size,size,size)).setPosition(bud),tint);
+        }
+      }
+    }
   }
 
   // Shared tapered, curved wood for the east tree and wall climbers.
