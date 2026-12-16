@@ -116,7 +116,7 @@ function gardenLamp(B: Builders) {
   const loft = (builder: MeshBuilder, profile: P2[], sides = 16, corner: P2 = [0,0]) => {
     // Slender corner bars follow the taper of the four glass panes.
     const rings = profile.map(([y,r]) => Array.from({length:sides}, (_,i) => {
-      const offset = .081 + (y-2.402)*.045/.333;
+      const offset = .081 + (y-2.802)*.045/.333;
       const angle = (i+.5)*2*Math.PI/sides;
       const scale = sides===4 ? Math.SQRT2 : 1;
       const [x,z] = point(r*scale*Math.cos(angle)+corner[0]*offset,
@@ -132,20 +132,22 @@ function gardenLamp(B: Builders) {
     }
     cap(rings.length-1,true);
   };
+  // A lower housing rim at 2.765 m splits the height estimates from
+  // the two garden views. Keep the mapped foot and the glazing taper.
   loft(B.ironG,[[.09,.081],[.149,.081],[.158,.074],[.165,.069],
     [.234,.064],[.25,.072],[.267,.072],[.282,.054],[.421,.047],
-    [.435,.053],[.457,.053],[.473,.037],[2.18,.033],[2.19,.039],
-    [2.21,.039],[2.218,.032],[2.27,.034],[2.29,.055],[2.315,.058],
-    [2.327,.047],[2.341,.05],[2.368,.086]]);
-  loft(B.ironB,[[2.365,.072],[2.377,.098],[2.396,.098],[2.403,.089]],4);
-  loft(B.glass,[[2.402,.081],[2.735,.126]],4);
+    [.435,.053],[.457,.053],[.473,.037],[2.58,.033],[2.59,.039],
+    [2.61,.039],[2.618,.032],[2.67,.034],[2.69,.055],[2.715,.058],
+    [2.727,.047],[2.741,.05],[2.768,.086]]);
+  loft(B.ironB,[[2.765,.072],[2.777,.098],[2.796,.098],[2.803,.089]],4);
+  loft(B.glass,[[2.802,.081],[3.135,.126]],4);
   for(const a of [-1,1]) for(const c of [-1,1]) {
-    loft(B.ironB,[[2.397,.008],[2.74,.009]],4,[a,c]);
+    loft(B.ironB,[[2.797,.008],[3.14,.009]],4,[a,c]);
   }
-  loft(B.ironB,[[2.734,.144],[2.747,.15],[2.759,.15],[2.77,.136],
-    [2.783,.117],[2.86,.035],[2.872,.027]],4);
-  loft(B.ironB,[[2.869,.025],[2.886,.025],[2.893,.013],[2.905,.021],
-    [2.923,.016],[2.945,.003]],12);
+  loft(B.ironB,[[3.134,.144],[3.147,.15],[3.159,.15],[3.17,.136],
+    [3.183,.117],[3.26,.035],[3.272,.027]],4);
+  loft(B.ironB,[[3.269,.025],[3.286,.025],[3.293,.013],[3.305,.021],
+    [3.323,.016],[3.345,.003]],12);
 }
 
 export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Architecture["signs"], vines: Architecture["climbers"]) {

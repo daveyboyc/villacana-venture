@@ -1241,7 +1241,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.rough = 0.06 + 0.12 * dirt;
   // IMG_2287. Frosted, unlit panes on the single garden post.
   vec2 post = wp.xz - vec2(-151.92837,58.49638);
-  if (wp.y > 2.40 && wp.y < 2.74 && dot(post,post) < .033) {
+  if (wp.y > 2.80 && wp.y < 3.14 && dot(post,post) < .033) {
     s.albedo = vec3(.39,.415,.394) * (.88+.18*dirt);
     s.rough = .42;
   }
