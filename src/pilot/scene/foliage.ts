@@ -1505,18 +1505,36 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // of the return behind the lamp. The droop is provisional since
     // IMG_2540 crops the end of this wall. Share the flowering cane.
     const trail=mulberry32(22872358);
+    // Stagger opposite blades at the same node, allowing longer bare
+    // intervals along the older wood. The new tips curl a little inwards.
     const runner=(p:THREE.Vector3,knots:[number,number,number][],radius:number)=>{
+      const axis=new THREE.Vector3(), side=new THREE.Vector3(), blade=new THREE.Vector3();
+      const width=new THREE.Vector3(), normal=new THREE.Vector3(), pose=new THREE.Matrix4();
+      let phase=trail()*Math.PI;
       for(const [s,o,y] of knots){
         const q=point(s,o,y);
         stem(p,q,radius,.76*radius);
         radius*=.76;
-        const count=Math.round(31*D*p.distanceTo(q)/.17);
-        for(let i=0;i<count;i++){
-          const t=(i+trail())/count;
+        axis.subVectors(q,p).normalize();
+        const spacing=.011/(D*p.distanceTo(q));
+        for(let t=spacing*trail();t<1;t+=spacing*range(trail,.49,1.69)){
           bud.lerpVectors(p,q,t);
-          const tint=green(trail,trail()<.3 ? 2 : 0).multiplyScalar(range(trail,.79,1.53));
-          place(leafS,bud.x,bud.y,bud.z,range(trail,.63,2.66),i*2.4,trail()*6,
-            range(trail,.038,.071),tint);
+          phase+=range(trail,.88,2.18);
+          side.set(0,1,0);
+          if(Math.abs(axis.y)>.93) side.set(1,0,0);
+          side.cross(axis).normalize().applyAxisAngle(axis,phase);
+          const size=range(trail,.039,.067)*(.83+Math.min(.25,55*radius));
+          for(const sign of [-1,1]){
+            blade.copy(side).multiplyScalar(sign).applyAxisAngle(axis,range(trail,-.35,.35));
+            blade.addScaledVector(axis,range(trail,.16,.85));
+            blade.y+=range(trail,-.24,.42);
+            blade.normalize();
+            width.crossVectors(blade,axis).normalize().applyAxisAngle(blade,range(trail,-.89,.89));
+            pose.makeBasis(width,blade,normal.crossVectors(width,blade));
+            pose.scale(normal.setScalar(size*range(trail,.72,1.07))).setPosition(bud);
+            const tint=green(trail,trail()<.3 ? 2 : 0).multiplyScalar(range(trail,.79,1.53));
+            leafS.add(pose,tint);
+          }
         }
         p=q;
       }
@@ -1524,10 +1542,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     };
     const heel=runner(point(...fork),[[1.687,-1.226,1.372],[1.486,-1.307,1.318],
       [1.336,-1.38,1.272]],.008);
-    const knot=runner(heel,[[1.183,-1.433,1.287],[1.058,-1.516,1.267]],.005);
-    runner(heel,[[1.282,-1.576,1.286],[1.215,-1.634,1.187],[1.263,-1.628,1.064]],.004);
-    runner(knot,[[.982,-1.607,1.215],[.955,-1.625,1.103]],.004);
-    runner(knot,[[1.024,-1.428,1.359],[.917,-1.368,1.378]],.003);
+    const knot=runner(heel,[[1.183,-1.433,1.287],[1.058,-1.516,1.267]],.0035);
+    runner(heel,[[1.282,-1.576,1.286],[1.215,-1.634,1.187],[1.263,-1.628,1.064]],.003);
+    runner(knot,[[.982,-1.607,1.215],[.965,-1.625,1.142],[1.017,-1.633,1.081]],.002);
+    runner(knot,[[1.047,-1.428,1.343],[1.009,-1.391,1.366]],.0017);
   }
   for(const ring of lawns) {
     const [a,b,c,d]=ring;
