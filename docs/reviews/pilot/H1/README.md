@@ -39,6 +39,8 @@
 19. 05c47a9 recovered the paired upper windows from standing and offset views. IMG_2202 and 2521 support the two blind arches on the right. B held the projecting grille because its supports stopped short of the wall.
 20. 70c92c2 embedded the six mounts and joined the side stiles. 96741ee added two blank dark inserts. B found an open underside above the shutter and at the ledges.
 21. 8a9c402 closed the undersides, left 25 mm clearance to the crown and passed 440 underside probes. Independent checks found no through gaps in 254,400 front and back samples of this wall. The 14 route legs matched pass 18. Retain the closed gates in IMG_2361 and the existing private stops.
+22. 1e86ae1 refines the dark gate inserts, H7 slats and H12 crowns. The 14 route legs match pass 21. All 8,976 shutter rays hit and all 440 west underside samples passed. No static fan vertex in the set of 44,422 was over the walkable surface. The former set had 719 over it. This test excludes wind.
+23. 6f59699 closed H6 and H7 underfaces on projecting bands, caps, sills and shutter parts. Of 44 upward tests, all 40 exposed positions had exactly one downward face and four support points showed no duplicate. The 870 local traversal samples passed. Raised two palms over the hedge and softened recess shadows on the H7 blades.
 
 ## Provisional photographic fits
 
@@ -57,6 +59,12 @@ The owner authorised estimates from existing photographs. Continue refinement wi
 - IMG_2459 informs light scuffs wrapping around 40 mm lips. IMG_2461 informs the curved woody fork and clusters beside the grille. IMG_2800 informs pleats on the fan and light through the leaves at the junction. These are reversible estimates. The missing hedge at the far end of the H6 sightline belongs to the north pool terrace, tracked under #451. Preserve the gateway.
 
 - West court estimates in pass 21 supersede the earlier sightline fit. The near gate iron reaches 1.94 m, head 2.00 m and twin crown 2.16 m above the walk. The two right-hand blind reveals are 0.165 m deep, at stations 10.55 and 11.78 m. The shuttered opening is at 12.52 m. The far window head is now at 5.70 m above datum. These values expose the paired upper windows at standing height while preserving the footprint. The low view is still partially occluded. Compare IMG_2202, 2361 and 2521. No identifying lettering is reproduced.
+
+- IMG_2202 shows nearly square dark tiles. The pass 22 provisional fit is 85 × 80 mm at the same centres, superseding the 148 × 70 mm trial. No names or numbers. The sampled gap to the coping remains at least 18.5 mm.
+- IMG_2461 suggests a worn lip on the H7 louvres. A provisional 3 mm bevel, grain along the blades, muted stain and weaker indirect light in the gaps preserve a 39 mm pitch and 5 mm shadow line. The backing overlaps by 4 mm.
+- IMG_2800 informs the seven shorter H12 crowns. Their estimated stations are 1.98–5.21 m from the junction, with centres 1.47–1.58 m off the axis and tips up to 0.95–1.44 m above the bed. The fixed H12 pose excludes the near bed corner and lamp. Compare the opposite approach before inferring either feature is absent.
+
+- Pass 23 supersedes two provisional H12 heights. Palms two and four rise 0.22 and 0.20 m, respectively, to 1.62 and 1.64 m at the tips to preserve the taller silhouette in IMG_2800. Keep their spread. All 38 petioles meet their capped stems. At the current wind setting, worst-case vertex intervals keep the fans at least 20 mm behind the 0.90 m verge, 50 mm off the kerb and 90 mm from the wall. These are model clearances. The indirect shadow factors at H7 are photographic estimates. Revisit with a comparable exposure.
 
 ### Optional survey to refine estimates
 
