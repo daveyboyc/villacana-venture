@@ -2386,10 +2386,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           skirt()*6,Math.min(.82*(mid+t*(y-mid)-.425),range(skirt,.043,.079)),colour);
       }
     }
-    // Keep the flowers in loose heads on the lane-facing and upper
-    // surfaces. Each stalk starts on a triangle. Its petals and root
-    // stay in the same position at every leaf density.
-    // Pale trailing sprays lean towards the jamb above the cheek.
+    // IMG_2540. Fine clipped olive tips on the short return. The
+    // provisional flowering band faces the door landing (IMG_2196).
+    // Keep the same sequence of draws for each successive stalk.
+    const tip=mulberry32(25402196);
     const fringe=mulberry32(21962286);
     for(let i=0;i<340;i++){
       sample(fringe);
@@ -2403,8 +2403,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         place(hedgeS,p.x+(x-p.x)*t,p.y+(y-p.y)*t,p.z+(z-p.z)*t,
           range(fringe,.27,2.1),j*2.4,fringe()*6,range(fringe,.045,.073),green(fringe,2));
       }
-      if (i%2) for(let j=0;j<5;j++) place(flowerS,x,y,z,fringe()*6,j*2.4,fringe()*6,
-        range(fringe,.023,.045),new THREE.Color(.48,.62,1));
+      if (i%2) for(let j=0;j<5;j++) place(hedgeS,x,y,z,fringe()*6,j*2.4,fringe()*6,
+        range(fringe,.023,.045),green(tip,2));
     }
     const bloom=mulberry32(21962327);
     for(let i=0;i<192;i++) {
@@ -2415,11 +2415,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const y=p.y+range(bloom,.012,.061);
       trunk(p.x,p.y,p.z,x,y,z,.004,.002);
       const n=3+Math.floor(bloom()*4);
+      const flowering=c<-.83 && a>.89 && y>.77 && y<1.24 && (a>1.58 || i%2===0);
       for(let j=0;j<n;j++){
         const tint=range(bloom,.68,1.25);
-        const blue=new THREE.Color(.49*tint,.63*tint,.99*tint);
-        place(flowerS,x,y,z,range(bloom,.15,2.45),j*2.4+i,bloom()*6.28,
-          range(bloom,.021,.044),blue);
+        const colour=flowering ? new THREE.Color(.49*tint,.63*tint,.99*tint)
+          : green(tip,2).multiplyScalar(tint);
+        place(flowering ? flowerS : hedgeS,x,y,z,range(bloom,.15,2.45),j*2.4+i,bloom()*6.28,
+          range(bloom,.021,.044),colour);
       }
     }
     // IMG_2287. Lower sprays bend out towards the lane in loose groups.
