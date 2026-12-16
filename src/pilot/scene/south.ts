@@ -7,6 +7,7 @@ import * as THREE from "three";
 import divisions from "../../../data/frontage_divisions.json";
 import walls from "../../../data/lane_walls.json";
 import detail from "../../../data/elena_junction_details.json";
+import garden from "../../../data/cervantes_garden_door.json";
 import beds from "../../../data/elena_south_beds.json";
 import courtyard from "../../../data/middle_pool_north.json";
 import middle from "../../../data/middle_pool.json";
@@ -38,12 +39,13 @@ function edging(b: MeshBuilder, pts: number[][], width: number, height: number) 
 // IMG_2262/2263/2342. Sweep one whitewashed section around each return.
 // A tangent arc leaves the straight runs on the traced axes. The inside
 // radius stays positive so adjacent sections never cross.
-function lawnRim(b: MeshBuilder, points: number[][], width: number, height: number, closed = false, incline = false) {
+function lawnRim(b: MeshBuilder, points: number[][], width: number, height: number, closed = false, incline = false, minHeight?: number) {
   const half = width / 2, roll = Math.min(0.020, half * 0.68);
   const path = points.map(([x,z]) => new THREE.Vector2(x,z));
   const rings: number[][] = [];
   const section = (p: THREE.Vector2, t: THREE.Vector2, rise = 0) => {
     const ring: number[] = [];
+    if (minHeight !== undefined) rise = Math.max(rise, minHeight - height);
     const vertex = (offset: number, y: number, side: number, up: number) =>
       ring.push(b.vertex([p.x-t.y*offset,y>0 ? y+rise : 0,p.y+t.x*offset],[-t.y*side,up,t.x*side],offset,y));
     vertex(-half,0,-1,0);
@@ -124,10 +126,14 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
   const spur = divisions.regions.find(r=>r.id === "cervantes-lawn-door-path")!;
   B.terra.horizontal(spur.ring as P2[],0.006);
   for (const b of beds.planters) lawnRim(rim,b.ring,b.wall,b.height,true);
-  // IMG_2327. Meet the raised garden-door planter at the drain.
-  // The private return beyond it belongs to garden.bed in architecture.
-  const hedgeEdge = [ [5.02,.85], [0,.85] ];
-  lawnRim(rim,hedgeEdge.map(([s,c])=>toWorld(RAMP,s,c)),.14,.235,false,true);
+  // IMG_2327/2540. Sweep one rolled face past the drain. The level
+  // planter meets the rising rim 0.95 m uphill, then turns at the stair.
+  const door=frameFrom(garden.origin as P2,garden.along as P2);
+  const toe=garden.steps[0];
+  const [bend,stop]=toLocal(RAMP,...toWorld(door,toe.width/2+.07,toe.back));
+  const rimHeight=.235, meet=(garden.bed.height-rimHeight)*RUN/RISE;
+  const hedgeEdge=[[5.02,.85],[meet,.85],[bend,.85],[bend,stop]];
+  lawnRim(rim,hedgeEdge.map(([s,c])=>toWorld(RAMP,s,c)),.14,rimHeight,false,true,garden.bed.height);
   const kerbs = new THREE.Mesh(rim.build(),M.lawnLime);
   kerbs.name = "elena-lawn-lime";
   kerbs.receiveShadow = kerbs.castShadow = true;

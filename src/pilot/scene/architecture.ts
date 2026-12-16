@@ -1547,16 +1547,16 @@ export function buildArchitecture(M: Mats): Architecture {
       const {height,ring}=garden.bed;
       const [lower,middle]=garden.steps;
       const [jog,face]=toLocal(front,ring[0][0],ring[0][1]);
-      const [end,lip]=toLocal(front,...toWorld(RAMP,0,.80));
-      const side=middle.width/2, toe=lower.width/2, back=-garden.wallThickness/2;
+      // IMG_2327. The rolled front and its turn are one sweep in
+      // buildSouth. Tuck the planter 3 mm into its inner face below
+      // the roll, clear of the tread and the transverse channel.
+      const [end,inside]=toLocal(front,...toWorld(RAMP,0,.92));
+      const side=middle.width/2, turn=lower.width/2+.14, back=-garden.wallThickness/2;
       const point=(a:number,c:number)=>toWorld(front,a,c);
-      // Take up the estimated 20 mm clearance against the square bottom
-      // step. Ease the corner back to the trace and lap the kerb by 3 mm.
       const outline=[
         point(side,back), point(side,middle.back), point(side,lower.back),
-        point(toe,lower.back), point(toe,face+.05),
-        point(toe+.006,face+.026), point(jog,face+.009), point(toe+.05,face),
-        point(end-.14,face), point(end-.14,lip), point(end+.003,lip), point(end+.003,back),
+        point(turn-.003,lower.back), point(turn-.003,inside-.003),
+        point(end,inside-.003), point(end,back),
       ];
       // The top tread and door wall already close the first and last
       // sides. Retain white backing behind the open terracotta joints.
@@ -1564,9 +1564,10 @@ export function buildArchitecture(M: Mats): Architecture {
         B.painted.quad([q[0],y,q[1]],[p[0],y,p[1]],[p[0],height,p[1]],[q[0],height,q[1]]);
       edge(outline[1],outline[2],middle.top-.02);
       for(let i=2;i<outline.length-1;i++)
-        edge(outline[i],outline[i+1],i<4 ? lower.top-.02 : -.012);
+        edge(outline[i],outline[i+1],i===2 ? lower.top-.02 : -.012);
       const soil=height-.06;
-      const fill=[point(jog+.014,face+.105),point(jog+.014,back-.11),
+      const fill=[point(turn+.035,face+.105),point(turn+.035,lower.back+.035),
+        point(jog+.014,lower.back+.035),point(jog+.014,back-.11),
         point(end-.06,back-.11),point(end-.06,face+.105)];
       B.painted.horizontal(outline,height,true,undefined,[fill]);
       for(let i=0;i<fill.length;i++) edge(fill[i],fill[(i+1)%fill.length],soil);
