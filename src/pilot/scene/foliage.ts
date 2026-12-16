@@ -580,12 +580,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const mouth = along>.7 && along<2.2 && across<0 && across> -1.55;
     const [station, lateral] = toLocal(WALK, b.x, b.z);
     const portalBed = b.lane === "elena-north" && Math.abs(station + 2.86) < .12 && Math.abs(lateral) < 2.42;
-    const undo=portalBed ? discardPlant(true) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
+    const [ga,gc] = toLocal(gardenFrame,b.x,b.z);
+    const blueBed = b.lane==="cervantes" && Math.abs(ga-.72)<.10 && Math.abs(gc+.60)<.10;
+    const undo=blueBed ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols])
+      : portalBed ? discardPlant(true) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
     // IMG_2196/2287. The two generic plantings at the garden door
     // straddled the raised planter. Fit the outer clump to the adjoining
     // bed, and the low ground cover to the strip inside the existing
     // kerb. Keep the original scatter, including every random draw.
-    const [ga,gc] = toLocal(gardenFrame,b.x,b.z);
     const besideDoor = b.lane==="cervantes" && Math.abs(gc+.60)<.10 && ga> -1.8 && ga< -.97;
     const firstLeaf=leafS.mats.length, firstFlower=flowerS.mats.length;
     const firstCore=cores.length, firstMound=mounds.length;
@@ -1195,11 +1197,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     for (let s = 0.3; s < len - trim; s += 0.6) obstacles.push({ x: x0 + ux * s, z: z0 + uz * s, r: dep * 0.5 + 0.05 });
   };
   for(const [start,end,h] of [[-0.69,0.2,0.96],[0.2,3.1,1.27],[3.1,12,1.54],[12,19,1.42]]) {
+    // Replace just the run beside the private steps. Consume the old
+    // scatter sequence and retain its obstacle pins at the ramp.
+    const replaced = start<0 ? discardPlant(true) : undefined;
     hedgeRow(...toWorld(RAMP,start,1.23),...toWorld(RAMP,end,1.23),h,0.59);
     for(let a=start+0.28;a<end;a+=0.47){
       const [x,z]=toWorld(RAMP,a,1.11);
       leafBall(x,h-0.1,z,0.24,95,0,leafS,0.072,{col:()=>new THREE.Color(0.36,0.45,0.84),frac:0.24,sc:flowerS,size:0.043});
     }
+    replaced?.();
   }
   for (const side of [-1,1]){
     const a = toWorld(GATE,-0.3,side*1.6), b = toWorld(GATE,-3.7,side*1.6);
@@ -1494,6 +1500,61 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const end = bedPoint(range(bunches,1.26,1.62),w+range(bunches,-.12,.12),
           joint.y+range(bunches,-.23,.09));
         sprig(joint,end,false);
+      }
+    }
+  }
+
+  // IMG_2196/2287. The plumbago left of the door fills the long
+  // return under the magenta climber. Provisional uneven pruning,
+  // stem spread and scattered pale blue flower heads.
+  {
+    const plume = mulberry32(22872196);
+    const bush = new THREE.IcosahedronGeometry(1,7);
+    const pos = bush.getAttribute("position");
+    const clip = (t: number) => Math.sign(t)*Math.pow(Math.abs(t),.58);
+    for (let i=0;i<pos.count;i++) {
+      const u=pos.getX(i), v=pos.getY(i), w=pos.getZ(i);
+      const sway=.023*Math.sin(13*u+9*w+8*v);
+      const d=clip(v);
+      const a=1.32+clip(u)*(.565+sway-.072*d*d)+.036*d;
+      const c=-.652+clip(w)*(.358+sway-.074*d*d);
+      const [x,z]=toWorld(gardenFrame,a,c);
+      const rise=.072*Math.sin(5*u+1.7*w)+.046*Math.cos(8*w-3*u);
+      pos.setXYZ(i,x,.672+.70*d+(.5+.5*d)*rise,z);
+    }
+    bush.computeVertexNormals();
+    cores.push(bush);
+    const p=new THREE.Vector3(), q=new THREE.Vector3();
+    const sample = (seed: Rng) => {
+      const k=3*Math.floor(seed()*pos.count/3);
+      p.fromBufferAttribute(pos,k).lerp(q.fromBufferAttribute(pos,k+1),seed());
+      p.lerp(q.fromBufferAttribute(pos,k+2),1-Math.sqrt(seed()));
+    };
+    for(let i=0;i<Math.round(3300*D);i++) {
+      sample(plume);
+      if(p.y<.29) continue;
+      const light=THREE.MathUtils.smoothstep(p.y,.34,1.4);
+      const tone=green(plume,2).multiplyScalar(range(plume,.75,1.46)+light*.69);
+      place(leafS,p.x,p.y,p.z,range(plume,.12,2.36),i*2.4,plume()*6.28,
+        range(plume,.054,.109),tone);
+    }
+    // Keep the flowers in loose heads on the lane-facing and upper
+    // surfaces. Each stalk starts on a triangle. Its petals and root
+    // stay in the same position at every leaf density.
+    const bloom=mulberry32(21962327);
+    for(let i=0;i<118;i++) {
+      sample(bloom);
+      const [a,c]=toLocal(gardenFrame,p.x,p.z);
+      if(p.y<.55 || (c>-.77 && p.y<1.25)) continue;
+      const [x,z]=toWorld(gardenFrame,a+range(bloom,-.024,.024),c-(c<-.77 ? .044 : .016));
+      const y=p.y+range(bloom,.012,.061);
+      trunk(p.x,p.y,p.z,x,y,z,.004,.002);
+      const n=3+Math.floor(bloom()*4);
+      for(let j=0;j<n;j++){
+        const tint=range(bloom,.68,1.25);
+        const blue=new THREE.Color(.38*tint,.56*tint,.98*tint);
+        place(flowerS,x,y,z,range(bloom,.15,2.45),j*2.4+i,bloom()*6.28,
+          range(bloom,.021,.044),blue);
       }
     }
   }
