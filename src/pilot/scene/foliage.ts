@@ -1928,31 +1928,61 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
-  // The narrow trough in front of the right planter has low, sparse
-  // cover. Provisional tufts just above the .20 m lane kerb.
+  // IMG_2539, 2196 and 2287. The narrow trough reads as a low hedge
+  // on approach. Keep it below the planter shoulder and taper the end
+  // beside the lowest step. Height and clipping are provisional.
   {
     const growth=mulberry32(228719), tufts=mulberry32(228759);
-    for (const [s,h] of [[-.756,.176],[-.851,.206],[-1.024,.189],[-1.149,.217],[-1.26,.18]]) {
+    const core=new THREE.IcosahedronGeometry(1,2);
+    const pos=core.getAttribute("position");
+    const clip=(v:number)=>Math.sign(v)*Math.pow(Math.abs(v),.65);
+    for(let i=0;i<pos.count;i++){
+      const a=clip(pos.getX(i)), b=clip(pos.getY(i)), c=clip(pos.getZ(i));
+      const [x,z]=toWorld(gardenFrame,-1.014+.29*a,-.952+.052*c);
+      const h=.348-.045*a+.014*Math.sin(7*a+3*c);
+      pos.setXYZ(i,x,.052+(.5+.5*b)*(h-.052),z);
+    }
+    core.computeVertexNormals();
+    cores.push(core);
+    // Five groups of stems below the clip. Taller shoots break through
+    // at irregular intervals, but the low plaster lip remains visible.
+    for (const [s,h] of [[-.756,.304],[-.851,.337],[-1.024,.356],[-1.149,.378],[-1.26,.37]]) {
       for (let i=0;i<9;i++) {
         const [x,z]=toWorld(gardenFrame,s+range(growth,-.021,.021),range(growth,-.974,-.935));
-        const [u,v]=toWorld(gardenFrame,s+range(growth,-.046,.046),range(growth,-.99,-.91));
-        const y=h+range(growth,-.042,.017);
-        trunk(x,0,z,u,y,v,.0025,.001);
-        // Short, spreading pairs start down at the soil rather than
-        // clustering at the top of an exposed vertical stem.
-        const pairs=Math.round(10*Math.sqrt(D));
-        const yaw=growth()*6.28;
-        for(let j=0;j<pairs;j++){
-          const t=j===pairs-1 ? 1 : .33+.67*(j+range(tufts,.48,1))/pairs;
-          const size=range(growth,.034,.054);
-          for(const side of [0,Math.PI]){
-            const tone=green(growth,2).multiplyScalar((.62+.65*t)*range(tufts,.74,1.23));
-            tone.b*=.72;
-            const azimuth=yaw+side+j*1.46+range(tufts,-.37,.37);
-            place(leafS,x+(u-x)*t,y*t,z+(v-z)*t,range(growth,.37,1.52),
-              azimuth,range(growth,-.68,.68),size*(1.18-.31*t)*range(tufts,.72,1.08),tone);
-          }
-        }
+        const fan=i%3-1;
+        const [u,v]=toWorld(gardenFrame,s+range(growth,-.038,.043),
+          -.948+fan*.047+range(growth,-.013,.013));
+        const y=h+range(growth,-.032,.023)-.022*Math.abs(fan);
+        trunk(x,0,z,u,y,v,.003,.001);
+        for(let j=0;j<3;j++) place(leafS,u,y,v,range(growth,.46,1.37),
+          i*1.84+j*2.14,range(growth,-.49,.49),range(growth,.029,.048),green(growth,2));
+      }
+    }
+    const face=new THREE.Triangle(), bud=new THREE.Vector3(), normal=new THREE.Vector3();
+    const blade=new THREE.Vector3(), side=new THREE.Vector3(), axis=new THREE.Vector3();
+    const pose=new THREE.Matrix4();
+    for(let j=0;j<pos.count;j+=3){
+      face.setFromAttributeAndIndices(pos,j,j+1,j+2).getNormal(normal);
+      const lane=-normal.x*gardenFrame.cx-normal.z*gardenFrame.cz;
+      const along=normal.x*gardenFrame.ax+normal.z*gardenFrame.az;
+      const exposure=Math.max(.09,lane,-along,.87*normal.y);
+      const count=Math.floor(5400*Math.sqrt(D)*face.getArea()*exposure+tufts());
+      for(let i=0;i<count;i++){
+        bud.lerpVectors(face.a,face.b,tufts()).lerp(face.c,1-Math.sqrt(tufts()));
+        if(bud.y<.177) continue;
+        blade.set(0,1,0);
+        if(Math.abs(normal.y)>.95) blade.set(1,0,0);
+        blade.cross(normal).normalize().applyAxisAngle(normal,tufts()*6.28)
+          .addScaledVector(normal,range(tufts,.29,.96)).normalize();
+        side.crossVectors(blade,normal).normalize().applyAxisAngle(blade,range(tufts,-.64,.64));
+        pose.makeBasis(side,blade,axis.crossVectors(side,blade));
+        const [a,c]=toLocal(gardenFrame,bud.x,bud.z);
+        const size=Math.min(range(tufts,.037,.059),.88*(a+1.356),.88*(-.818-c));
+        const tone=green(tufts,2).multiplyScalar(range(tufts,.65,1.31)
+          +.48*THREE.MathUtils.smoothstep(bud.y,.21,.39));
+        tone.r*=1.23;
+        tone.b*=.63;
+        leafS.add(pose.scale(axis.setScalar(size)).setPosition(bud),tone);
       }
     }
   }
