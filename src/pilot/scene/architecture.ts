@@ -1669,7 +1669,11 @@ export function buildArchitecture(M: Mats): Architecture {
       // the intact east wall. Keep all relief within its 25 mm coping.
       const door = north.walls.find(w => w.id === "elena-north-patio-east")!.doors[0];
       const [station] = toLocal(GATE,door.at[0],door.at[1]);
-      const r = door.width/2, h = door.height, halfHead = r+.135;
+      // IMG_2363 shows two leaves about three paving joints apart,
+      // divided by a solid pier. Use the registered point as their
+      // provisional midpoint. Neither leaf opens onto a public route.
+      const offset = .625, r = door.width/2, h = door.height;
+      const jamb = offset+r+.10, halfHead = jamb+.035;
       const point = (a:number,y:number,d:number): [number,number,number] => {
         const [x,z] = toWorld(GATE,station+a,d-1.15);
         return [x,y,z];
@@ -1687,31 +1691,39 @@ export function buildArchitecture(M: Mats): Architecture {
           m.quad(back[i],back[j],front[j],front[i]);
         }
       }
-      relief(B.painted,-r-.093,r+.093,0,1.87,0,.005);
+      relief(B.painted,-jamb,jamb,0,1.87,0,.004);
       B.painted.horizontal(rectRing(GATE,station-halfHead,station+halfHead,-1.15,-1.125),1.87,false);
-      relief(B.ironB,-r,r,0,h,.005,.008);
-      relief(B.timberDark,-r+.008,r-.008,.012,h-.008,.008,.012);
-      for (const [b,t] of [[.135,.56],[.67,h-.115]])
-        relief(B.timberDark,-r+.109,r-.109,b,t,.012,.018,.011);
-      for (const l of [-r-.086,r+.002])
-        relief(B.painted,l,l+.084,0,1.87,.005,.018);
-      // Blank plaque on the near jamb and a compressed iron pull.
-      relief(B.ironB,r+.009,r+.079,1.35,1.46,.018,.021);
-      relief(B.painted,r+.016,r+.072,1.357,1.453,.021,.024);
-      const [x,y,z]=point(-r+.065,.83,.0175);
-      const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(GATE.cx,0,GATE.cz));
-      const pull=new THREE.CylinderGeometry(.026,.016,.013,12);
-      IRON_SMOOTH.push(pull.applyQuaternion(turn).translate(x,y,z));
+      relief(B.painted,-offset+r,offset-r,0,1.87,.004,.022,.003);
+      const turn = new THREE.Quaternion().setFromUnitVectors(
+        new THREE.Vector3(0,1,0),new THREE.Vector3(GATE.cx,0,GATE.cz));
+      for (const side of [-1,1]) {
+        const centre = side*offset, left = centre-r, right = centre+r;
+        relief(B.ironB,left,right,0,h,.004,.006);
+        relief(B.timberDark,left+.008,right-.008,.012,h-.008,.006,.009);
+        const pitch = (door.width-.022)/8;
+        for (let j=0;j<8;j++) {
+          const start = left+.011+j*pitch;
+          relief(B.timberDark,start,start+pitch-.002,.016,h-.012,.009,.012,.002);
+        }
+        const edge = side < 0 ? left-.10 : right;
+        relief(B.painted,edge,edge+.10,0,1.87,.004,.019,.003);
+        // The photos do not resolve the inscriptions. Keep both tablets blank.
+        relief(B.ironB,edge+.011,edge+.089,1.35,1.46,.019,.021);
+        relief(B.painted,edge+.018,edge+.082,1.357,1.453,.021,.024);
+        const [x,y,z] = point(centre+side*(r-.065),.83,.0175);
+        const pull = new THREE.CylinderGeometry(.026,.016,.013,12);
+        IRON_SMOOTH.push(pull.applyQuaternion(turn).translate(x,y,z));
+      }
 
       // Swept white head bears on the continuous coping. Heights estimated.
       const section = (a:number) => {
-        const top=2.025+.035*Math.cos(2*Math.PI*a/halfHead);
+        const top=2.025-.035*Math.cos(2*Math.PI*a/halfHead);
         return [point(a,1.94,.022),point(a,top,.022),point(a,top,-.194),point(a,1.94,-.194)];
       };
       let prev=section(-halfHead);
       B.painted.quad(prev[0],prev[1],prev[2],prev[3]);
-      for(let i=1;i<=24;i++) {
-        const next=section(halfHead*(i/12-1));
+      for(let i=1;i<=40;i++) {
+        const next=section(halfHead*(i/20-1));
         for(let j=0;j<3;j++)
           B.painted.quad(prev[j],next[j],next[j+1],prev[j+1]);
         prev=next;
