@@ -554,8 +554,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
   const standard = lawn.trees[0];
   const [tx,tz] = standard.point;
-  trunk(tx,0,tz,tx,1.55,tz,0.068,0.044);
+  // Preserve the historic scatter sequence outside this lawn.
+  const oldStandard = checkpoint([leafS.mats,leafS.cols,cores]);
   leafBall(tx,1.65,tz,0.65,820,1,leafS,0.08);
+  oldStandard();
   obstacles.push({x:tx,z:tz,r:0.14});
   // 1. Beds: clipped hedges, flowering shrubs, monstera / clivia clumps, fan palms (IMG_2686, 2540, 2973, 2967).
   // The legacy generator shares one random stream across all areas.
@@ -745,6 +747,55 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     target.push(tube);
     return curve;
   };
+
+  // IMG_2342 and 2540: the clipped standard has a sparse lower fork,
+  // uneven olive sprays and a knotted foot in the turf. Provisional
+  // pruning and root detail around the existing lawn and obstacle pin.
+  const standardWood: THREE.BufferGeometry[] = [];
+  const limb = (points: [number,number,number,number][]) =>
+    eastBranch(points.map(([dx,dz,y,r]) => {
+      const [a,c] = toLocal(WALK,tx+dx,tz+dz);
+      return [a,c,y,r];
+    }),standardWood);
+  limb([[0,0,.04,.106],[0,0,.16,.073],[-.014,.013,.39,.057],
+    [.018,.016,.67,.061],[.006,-.005,.75,.069],[.022,-.009,.88,.053],
+    [.012,.018,1.07,.066],[-.017,.038,1.45,.022]]);
+  const twigs = mulberry32(23422540);
+  for (let i=0;i<7;i++) {
+    const a = i*2.4, x = Math.sin(a), z = Math.cos(a);
+    if (i<3) limb([[0,.006,.228,.028],[x*.075,z*.075,.119,.026],[x*.125,z*.125,.067,.009]]);
+    const top = range(twigs,1.42,1.68);
+    limb([[.014,.01,1.01+i*.018,.033],[x*.148,z*.148,1.18+i*.024,.021],
+      [x*.32,z*.32,top,.008]]);
+  }
+  // Scallop the clipped interior without exposing large flat facets.
+  // Keep common vertices coincident and root the sprays on its faces.
+  const standardCore = new THREE.IcosahedronGeometry(1,5);
+  const shell = standardCore.getAttribute("position");
+  for (let i=0;i<shell.count;i++) {
+    const x=shell.getX(i), y=shell.getY(i), z=shell.getZ(i);
+    const r=.475+.024*Math.sin(10*x+4*z)+.017*Math.cos(13*z-7*y)+.03*y;
+    shell.setXYZ(i,tx+x*r,1.71+y*r*.91,tz+z*r);
+  }
+  cores.push(standardCore);
+  const spray = new THREE.Vector3(), joint = new THREE.Vector3();
+  for (let i=0;i<Math.round(650*D);i++) {
+    const k=3*Math.floor(twigs()*shell.count/3);
+    spray.fromBufferAttribute(shell,k).lerp(joint.fromBufferAttribute(shell,k+1),twigs());
+    spray.lerp(joint.fromBufferAttribute(shell,k+2),1-Math.sqrt(twigs()));
+    const yaw=Math.atan2(spray.x-tx,spray.z-tz);
+    const tilt=Math.acos(THREE.MathUtils.clamp((spray.y-1.71)/.48,-1,1));
+    const tip=spray.clone().add(new THREE.Vector3(spray.x-tx,spray.y-1.71,spray.z-tz)
+      .normalize().multiplyScalar(range(twigs,.044,.103)));
+    trunk(spray.x,spray.y,spray.z,tip.x,tip.y,tip.z,.005,.002,standardWood);
+    for(let j=0;j<4;j++) {
+      joint.lerpVectors(spray,tip,(j+1)/4);
+      const tone=green(twigs,2).multiplyScalar(range(twigs,.61,1.44));
+      tone.r*=1.38;
+      place(leafS,joint.x,joint.y,joint.z,tilt+range(twigs,-.85,.85),
+        yaw+range(twigs,-1.1,1.1),twigs()*6.28,range(twigs,.056,.091),tone);
+    }
+  }
 
   // IMG_2203 and 2538: the toe is clipped low, exposing the soil
   // and the slim shrub beside the tree. Stay behind the existing rim.
@@ -1054,7 +1105,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tree(-168.46, 11.7, 6.0, 3.4, false);
   tree(-163.0, 15.9, 5.2, 3.0, false);
   tree(-175.35, 7.0, 4.4, 3.0, true);
-  tree(-157.2, 61.8, 4.0, 2.2, true);
+  // IMG_2286, 2540: only the canopy rises above the CALLE ELENA
+  // wall. Provisional garden stem, 1.10 m behind its centreline.
+  tree(-158.37, 62.56, 4.0, 2.2, true);
   tree(-139.0, 47.0, 5.0, 3.0, false);
   tree(-166.5, 79.7, 4.2, 2.4, true);
   const discardPalm=discardPlant();
@@ -1161,7 +1214,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     hedgeRow(...toWorld(SOUTH,bed.s[0],offset),...toWorld(SOUTH,bed.s[1],offset),bed.planting.height,0.34);
     for(let s=bed.s[0]+0.2;s<bed.s[1];s+=0.37) {
       const [x,z]=toWorld(SOUTH,s,offset);
-      leafBall(x,range(planting,1.14,1.38),z,0.245,126,0,leafS,0.068,
+      // Tuck the tip sprays into the clipped hedge seen beside the lawn.
+      const mouth = bed.id==="elena-south-east-bed-mouth" && s<1.8;
+      const height = range(planting,1.14,1.38);
+      leafBall(x,mouth ? height-.075 : height,z,mouth ? .159 : .245,126,0,leafS,.068,
         {col:()=>new THREE.Color(0.85,0.15,0.025),frac:0.12,sc:flowerS,size:0.044});
     }
   }
@@ -1447,7 +1503,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
   mergeAdd(trunks, M.bark, "trunks");
   if (eastWood.length) mergeAdd(eastWood, bark(new THREE.Color(.064,.055,.046), "elena-east-bark"), "elena-east-wood");
-  // Provisional grey-brown bark on this pair only (IMG_2197).
+  // Provisional grey-brown bark on the pair and lawn standard (IMG_2197, 2342).
+  trainedWood.push(...standardWood);
   mergeAdd(trainedWood,bark(new THREE.Color(.31,.245,.18),"cervantes-trained-bark"),"cervantes-trained-wood");
   mergeAdd(palmTrunks, M.palmBark, "palm-trunks");
   mergeAdd(hedgeCores, M.foliageCore, "hedge-cores");
