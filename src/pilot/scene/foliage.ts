@@ -1297,7 +1297,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         train();
         // IMG_2464, 2539 and reverse IMG_2265. A green fan with
         // scattered warm tips across the wall opposite the garden door.
-        // Keep the old root and wire. Fork spacing and colours estimated.
+        // Keep the old root. Fork spacing and colours estimated.
         const twig=mulberry32(24642265), tips=mulberry32(25392196);
         const joint=(a:number,y:number,d:number)=>new THREE.Vector3(
           bx+ux*a+c.n[0]*(d-.12),y,bz+uz*a+c.n[1]*(d-.12));
@@ -1342,9 +1342,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         }
       }
       if (skip) continue;
-      // galvanised training wires on the wall behind
+      // IMG_2464/2539. The rooted fan by the lamp stands on its own.
+      // Omit the unattached wire there, as at full density.
       for (const wy of [1.2, 2.0, 2.8]) {
-        if (c.base !== undefined || wy > c.top - 0.15 || wy < yb + 0.3) continue;
+        if (lampWall || c.base !== undefined || wy > c.top - 0.15 || wy < yb + 0.3) continue;
         const wx = c.p[0] + ux * s0 + c.n[0] * 0.035;
         const wz = c.p[1] + uz * s0 + c.n[1] * 0.035;
         wires.obox(wx, wz, ux, uz, span + 0.4, 0.008, wy - 0.004, wy + 0.004);
