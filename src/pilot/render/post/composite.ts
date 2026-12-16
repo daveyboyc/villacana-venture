@@ -76,7 +76,7 @@ void main(){
 
 const COMP_FRAG = /* glsl */ `
 uniform sampler2D tHdr; uniform sampler2D tBloom; uniform sampler2D tExp; uniform sampler2D tG;
-uniform vec2 uRes; uniform float uEV; uniform float uBodycam; uniform float uSharp; uniform float uGrain; uniform float uTime;
+uniform vec2 uRes; uniform float uEV; uniform float uCourt; uniform float uBodycam; uniform float uSharp; uniform float uGrain; uniform float uTime;
 uniform float uTone; uniform float uBloomAmt; uniform float uHalo; uniform float uFringe; uniform float uDistort; uniform float uAutoExp;
 uniform vec3 uSunUV; uniform vec3 uSunCol; uniform float uFlare; uniform float uWarm; uniform vec3 uGlare;
 varying vec2 vUv;
@@ -203,6 +203,15 @@ void main(){
     vec3 gf = gc * (exp(-gr * 60.0) * 1.4 + exp(-gr * 13.0) * 0.22 + rays * exp(-gr * 6.5) * (0.35 + 0.65 * exp(-gr * 20.0)));
     col += gf * gate * uGlare.z * e;
   }
+  // optical vignette: smooth cos^4-like falloff, no hard housing edge
+  float vr = r2 * 1.35;
+  float fall = mix(1.0, 1.0 / ((1.0 + vr * 0.55) * (1.0 + vr * 0.55)), 0.6 * uBodycam);
+  // In the open court apply lens falloff to light, before the film
+  // shoulder. Keep dark timber and contact shadows off the daylight lift.
+  if (uCourt > 0.0) {
+    float sunlit = smoothstep(0.035, 0.26, luma(col));
+    col *= mix(1.0, fall, uCourt) * exp2(1.55 * uCourt * sunlit);
+  }
   // white balance cooled at the low end to keep the amber of the sun
   float lm = luma(col);
   vec3 skyIn = col;
@@ -225,10 +234,7 @@ void main(){
     mapped = mix(mapped, sk, skyW);
   }
   vec3 outc = oetf(clamp(mapped, 0.0, 1.0));
-  // optical vignette: smooth cos^4-like falloff, no hard housing edge
-  float vr = r2 * 1.35;
-  float fall = mix(1.0, 1.0 / ((1.0 + vr * 0.55) * (1.0 + vr * 0.55)), 0.6 * uBodycam);
-  outc *= fall;
+  outc *= mix(fall, 1.0, uCourt);
   // grain, animated; dither
   float gn = ign(gl_FragCoord.xy + floor(uTime * 24.0) * 11.3) - 0.5;
   outc += gn * uGrain * (0.35 + 0.65 * (1.0 - lm / (lm + 0.5)));
@@ -296,6 +302,7 @@ export class CompositePass {
       tG: { value: null },
       uRes: { value: new THREE.Vector2(w, h) },
       uEV: { value: 0 },
+      uCourt: { value: 0 },
       uBodycam: { value: 1 },
       uSharp: { value: 0.95 },
       uGrain: { value: LENS.grain },
@@ -351,7 +358,7 @@ export class CompositePass {
     hdr: THREE.Texture,
     bloom: THREE.Texture,
     exposure: THREE.Texture,
-    o: { glare?: THREE.Vector3; gbuf: THREE.Texture; ev: number; bodycam: number; sharp: number; grain: number; time: number; tone: number; auto: boolean; sunUV: THREE.Vector3; sunCol: THREE.Color; flare: number },
+    o: { glare?: THREE.Vector3; gbuf: THREE.Texture; court: number; ev: number; bodycam: number; sharp: number; grain: number; time: number; tone: number; auto: boolean; sunUV: THREE.Vector3; sunCol: THREE.Color; flare: number },
   ): void {
     const u = this.comp.uniforms;
     u.uSunUV.value.copy(o.sunUV);
@@ -363,6 +370,7 @@ export class CompositePass {
     u.tBloom.value = bloom;
     u.tExp.value = exposure;
     u.tG.value = o.gbuf;
+    u.uCourt.value = o.court;
     u.uEV.value = o.ev;
     u.uBodycam.value = o.bodycam;
     u.uSharp.value = o.sharp;
