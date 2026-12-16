@@ -1,5 +1,6 @@
 import { pilotMaterial } from "../render/materials/common";
 import { poolMask, poolLookup } from "./poolPlan";
+import { RAMP, RISERS } from "./site";
 import * as THREE from "three";
 import * as S from "../render/materials/surfaces";
 
@@ -57,6 +58,32 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       surface: `
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
+  // IMG_2286/2355/2540. Only the three H3 nosings have this worn
+  // edge. Keep the two flush lids and the E1 aggregate unchanged.
+  float footprint = max(length(dFdx(wp)),length(dFdy(wp)));
+  vec2 offset = wp.xz - vec2(${RAMP.ox},${RAMP.oz});
+  vec2 axis = vec2(${RAMP.ax},${RAMP.az});
+  float across = dot(offset,vec2(-axis.y,axis.x));
+  float course = floor(wp.y*5.+.5);
+  float station = course < 1.5 ? ${RISERS[0]} : (course < 2.5 ? ${RISERS[1]} : ${RISERS[2]});
+  float depth = dot(offset,axis)-station;
+  float top = .2*course+.004-wp.y;
+  if (course >= 1. && course <= 3. && top > -.001 && top < .048
+      && across > .009 && across < .781 && depth > -.017 && depth < .096) {
+    // Filter the finer grains before they become isolated bright pixels.
+    float fleck = (vnoise(wp*490.)-.5)*(1.-smoothstep(.0009,.0027,footprint));
+    float chip = (vnoise(wp*145.)-.5)*(1.-smoothstep(.003,.009,footprint));
+    float mottling = vnoise(wp*19.);
+    float edge = length(vec2(depth+.016,top));
+    float wear = (1.-smoothstep(.003,.022,edge))*(.52+.48*mottling);
+    float joint = min(across-.01,.78-across);
+    float contact = 1.-smoothstep(0.,.035,min(joint,.047-top));
+    s.albedo = vec3(.51,.45,.365)*(.91+.18*mottling+.34*chip+.42*fleck);
+    s.albedo *= 1.+.13*wear-.16*contact;
+    s.rough = .88-.16*wear;
+    s.height = .00022*fleck+.00036*chip;
+    return s;
+  }
   float grit = vnoise(wp*410.);
   float stone = smoothstep(.20,.66,vnoise(wp*295.));
   s.albedo = mix(vec3(.138,.127,.11),vec3(.66,.64,.58),stone)*(.82+.40*grit);
