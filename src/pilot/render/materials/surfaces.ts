@@ -889,8 +889,12 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   // IMG_2196/2327. Wrap the ground around the two rounded step ends,
   // between the east kerb and the west return, into the .71 m setback.
   bool stepToe=abs(wp.y)<.001 && verge.x> -2.35 && verge.x< -1.05
-    && verge.y>=1.02 && verge.y<1.30;
-  bool entry=stepToe || (verge.x> -2.65 && verge.x<0. && verge.y> -1.08 && verge.y<1.02);
+    && verge.y>=1.02 && verge.y<1.30
+    // End on the joint just beyond the 120 mm round. The east kerb
+    // stops 30 mm short of the riser. Keep soil against its straight side.
+    && (verge.y<1.085 || verge.x> -2.315);
+  bool entry=stepToe || (verge.x> -2.65 && verge.x<0. && verge.y> -1.08 && verge.y<1.02
+    && (verge.x> -2.35 || verge.y<.865 || abs(wp.y)>=.001));
   if(foot || mouth || entry) kind=1.;
   vec2 evaAxis = uEva.zw;
   vec2 eve = p-uEva.xy;
