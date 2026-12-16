@@ -1769,6 +1769,28 @@ export function buildArchitecture(M: Mats): Architecture {
         }
       };
       sides(outline,[upper.top,middle.top-.02,middle.top,lower.top-.02],outline.length-1);
+
+      // IMG_2196/2287/2327. Provisionally scribe the toe into the
+      // round return. The tread and planter already supply both sides
+      // and the back of this 20 mm notch. Add only exposed faces.
+      // Recess the cut by 0.5 mm and tuck it under the existing edge
+      // to avoid a coplanar sliver after world-space float rounding.
+      const toe=-lower.width/2+.0005, top=lower.top-.0005, joint=lower.back-.004;
+      const nose=point(toe,face), corner=outline[8];
+      const left=point(toe,joint), right=point(jog,joint);
+      const lip=(m:MeshBuilder,[x,z]:P2,[u,v]:P2,lo:number,hi:number) =>
+        m.quad([x,lo,z],[u,lo,v],[u,hi,v],[x,hi,z]);
+      B.painted.seed=B.terra.seed=-1;
+      lip(B.painted,nose,corner,-.012,lower.top-.02);
+      lip(B.terra,nose,corner,lower.top-.02,top);
+      B.terra.horizontal([nose,corner,outline[7],outline[6],right,left],top);
+      lip(B.terra,right,left,top-.003,top);
+      // Carry mortar across the tread's 1 mm inset at the rear joint.
+      B.painted.horizontal([point(toe+.001,joint),right,outline[5],
+        point(toe+.001,lower.back)],top-.003);
+      B.painted.seed=paintSeed;
+      B.terra.seed=claySeed;
+
       const fill = [point(east+.10,face+.12),point(jog,face+.12),
         point(jog,back-.09),point(east+.10,back-.09)];
       B.painted.horizontal(outline,height,true,undefined,[fill]);
