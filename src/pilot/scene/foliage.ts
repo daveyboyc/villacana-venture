@@ -1851,6 +1851,71 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
+  // IMG_2358/2367 locate the broad yellow-green crown in the private
+  // patio behind the latch side of the door. IMG_2196/2287 show the
+  // fork through the lower sprays. Root, branching and spread provisional.
+  {
+    const wood=mulberry32(23582367), shoots=mulberry32(21962245);
+    const point=(a:number,c:number,y:number)=>{
+      const [x,z]=toWorld(gardenFrame,a,c);
+      return new THREE.Vector3(x,y,z);
+    };
+    const limb=(knots:[number,number,number,number][])=>{
+      eastBranch(knots.map(([a,c,y,r])=>{
+        const [u,v]=toLocal(WALK,...toWorld(gardenFrame,a,c));
+        return [u,v,y,r];
+      }),trainedWood);
+      const [a,c,y]=knots[knots.length-1];
+      return point(a,c,y);
+    };
+    const stem=(p:THREE.Vector3,q:THREE.Vector3,r:number,t:number)=>
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,t,trainedWood);
+    // Ground here is level zero. The gate's .45 m rise ends before
+    // this strip. Both leaders grow on the patio side of the coping.
+    limb([[-1.35,.53,-.035,.072],[-1.354,.54,.18,.052],[-1.39,.49,.85,.043],
+      [-1.36,.56,1.45,.038],[-1.45,.55,2.12,.045]]);
+    const left=limb([[-1.45,.55,2.12,.036],[-1.33,.56,2.36,.029],[-1.05,.47,2.66,.021]]);
+    const right=limb([[-1.45,.55,2.12,.038],[-1.59,.63,2.43,.03],[-1.82,.65,2.85,.021]]);
+    const high=limb([[-1.45,.55,2.12,.029],[-1.41,.67,2.53,.023],[-1.53,.87,3.08,.016]]);
+    const arms:[THREE.Vector3,number,number,number][]=[
+      [left,-.862,.51,2.72],[left,-.96,.73,2.98],[left,-1.18,.64,3.18],
+      [left,-1.29,.91,2.92],[left,-1.33,.37,3.14],
+      [high,-1.13,1.09,3.22],[high,-1.39,.82,3.435],[high,-1.63,.51,3.43],
+      [high,-1.71,1.10,3.16],[high,-1.89,.81,3.448],
+      [right,-1.66,.56,2.81],[right,-1.93,.42,3.15],[right,-2.18,.59,3.01],
+      [right,-2.12,.88,3.31],[right,-2.02,1.09,2.94],
+      [right,-1.99,.56,2.76],[left,-1.21,.65,2.635],[high,-1.66,.69,3.2],
+      [right,-1.99,.59,3.30],
+    ];
+    const bud=new THREE.Vector3();
+    for(const [base,a,c,y] of arms){
+      const joint=point(a,c,y);
+      stem(base,joint,range(wood,.009,.015),.006);
+      for(let j=0;j<12;j++){
+        const yaw=j*2.4+range(wood,-.44,.44);
+        const span=range(wood,.072,.213);
+        const start=base.clone().lerp(joint,range(wood,.26,.98));
+        const height=y+range(wood,-.12,.186);
+        // Keep all low foliage behind the 2.865 m return even in wind.
+        const depth=Math.max(Math.min(height,start.y)<2.98 ? .444 : .22,c+span*Math.cos(yaw));
+        const tip=point(a+span*Math.sin(yaw),depth,height);
+        stem(start,tip,.004,.002);
+        const sun=THREE.MathUtils.smoothstep(height,2.68,3.49);
+        const count=Math.round(42*D);
+        for(let k=0;k<count;k++){
+          const t=Math.sqrt((k+shoots())/count);
+          bud.lerpVectors(start,tip,t);
+          const fresh=sun*t;
+          const colour=green(shoots,shoots()<.39+.61*fresh ? 2 : 1)
+            .multiplyScalar(range(shoots,.73,1.48)+fresh*1.17);
+          colour.r*=1.05+.51*fresh;
+          place(leafS,bud.x,bud.y,bud.z,range(shoots,.38,2.65)-.29*fresh,
+            yaw+2.4*k,shoots()*6.28,range(shoots,.05,.091),colour);
+        }
+      }
+    }
+  }
+
   // IMG_2196/2287. A woody leader rises behind the blue shrub,
   // then trails across the cap. Provisional fork heights, droop
   // and colour. Keep the opening and its plaster moulding clear.
