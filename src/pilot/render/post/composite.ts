@@ -79,7 +79,19 @@ void main(){
     weight = 0.0;
     if (isSky < 0.5 && dep > 0.0 && dep < 0.99999) {
       vec4 h = uClipToCourt * vec4(vUv * 2.0 - 1.0, dep * 2.0 - 1.0, 1.0);
-      if (h.w > 1e-6) weight = 1.0 - smoothstep(3.1, 7.0, length(h.xz / h.w));
+      if (h.w > 1e-6) {
+        // In the ramp frame the opening reaches the sign wall (+6.8 m)
+        // and the recessed garden facade (+8.6 m across). Keep the
+        // original shoulder on the approach and round the far corners.
+        vec3 site = h.xyz / h.w;
+        vec2 ramp = vec2(-0.85866534, 0.51253667);
+        vec2 lane = vec2(dot(site.xz, ramp), dot(site.xz, vec2(-ramp.y, ramp.x)));
+        // Above the west lawn the sun also reaches the set-back upper
+        // storey, while the lane behind the plaques stays shaded at grade.
+        float west = smoothstep(0.85, 3.25, site.y) * (1.0 - smoothstep(0.5, 4.5, lane.y));
+        vec2 nearest = clamp(lane, vec2(0.0, -2.2), vec2(3.9 + 4.9 * west, 5.65));
+        weight = 1.0 - smoothstep(3.1, 7.0, length(lane - nearest));
+      }
     }
   }
   gl_FragColor = vec4(c, weight);
@@ -222,7 +234,9 @@ void main(){
   float fall = mix(1.0, 1.0 / ((1.0 + vr * 0.55) * (1.0 + vr * 0.55)), 0.6 * uBodycam);
   // In the open court apply lens falloff to light, before the film
   // shoulder. Keep dark timber and contact shadows off the daylight lift.
-  float court = uCourt * (1.0 - skyW) * clamp(hdr.a, 0.0, 1.0);
+  // Provisional clear midday sky exposure is constant along the walk.
+  // Never infer the sky's brightness from the eye or a far-plane position.
+  float court = uCourt * mix(clamp(hdr.a, 0.0, 1.0), 0.82, skyW);
   if (court > 0.0) {
     // Use the meter before the exposure slider, sharpening or bloom.
     // A narrow linear ramp exaggerates wear on clay and stone. Blend
