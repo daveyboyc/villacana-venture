@@ -1882,7 +1882,15 @@ export function buildArchitecture(M: Mats): Architecture {
     }
     RISERS.forEach((s,i)=>{
       const h = RISE*(i+1)/RISERS.length;
-      fbox(B.painted,RAMP,s,RISERS[i+1]??RUN,0.02,0.78,0,h-0.005);
+      // IMG_2286. Meet the tiled top in world.ts exactly. A second top
+      // face here would flicker, and lowering the sides left a daylight slit.
+      const [a,b,c,d] = rectRing(RAMP,s,RISERS[i+1]??RUN,.02,.78);
+      const side = (p:P2,q:P2,base=0) => B.painted.quad(
+        [p[0],base,p[1]], [q[0],base,q[1]], [q[0],h,q[1]], [p[0],h,p[1]], 0, base);
+      side(b,a);
+      side(d,c);
+      side(a,d,RISE*i/RISERS.length);
+      if (i===RISERS.length-1) side(c,b);
       fbox(aggregate,RAMP,s-0.016,s+0.095,0.01,0.78,h-0.043,h+0.004);
     });
   }

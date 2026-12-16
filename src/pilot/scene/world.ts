@@ -124,7 +124,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   const normal: [number,number,number] = [-RAMP.cx,0,-RAMP.cz];
   upper.tri(upper.vertex([x0,0,z0],normal,0,0),upper.vertex([x1,RISE,z1],normal,RUN,RISE),
             upper.vertex([x1,0,z1],normal,RUN,0));
-  RISERS.forEach((a,i) => strip(RAMP, a, RISERS[i+1] ?? RUN, 0.02, 0.77, RISE * (i+1) / RISERS.length));
+  RISERS.forEach((a,i) => strip(RAMP, a, RISERS[i+1] ?? RUN, 0.02, 0.78, RISE * (i+1) / RISERS.length));
   group.add(buildW1(M,gmat));
   group.add(buildD2(M));
   group.add(buildE1(M, gmat));
