@@ -1198,9 +1198,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     for (let s = 0.3; s < len - trim; s += 0.6) obstacles.push({ x: x0 + ux * s, z: z0 + uz * s, r: dep * 0.5 + 0.05 });
   };
   for(const [start,end,h] of [[-0.69,0.2,0.96],[0.2,3.1,1.27],[3.1,12,1.54],[12,19,1.42]]) {
-    // Replace just the run beside the private steps. Consume the old
+    // Replace the two runs beside the private steps. Consume the old
     // scatter sequence and retain its obstacle pins at the ramp.
-    const replaced = start<0 ? discardPlant(true) : undefined;
+    const replaced = start<=.2 ? discardPlant(true) : undefined;
     hedgeRow(...toWorld(RAMP,start,1.23),...toWorld(RAMP,end,1.23),h,0.59);
     for(let a=start+0.28;a<end;a+=0.47){
       const [x,z]=toWorld(RAMP,a,1.11);
@@ -1208,6 +1208,42 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     replaced?.();
   }
+  // IMG_2286/2540. The near run above the drain rises from loose
+  // blue flowers into a trimmed hedge. Roll off the near end and grow
+  // the leaves directly on its faces. All pruning heights provisional.
+  {
+    const fringe=mulberry32(22862540);
+    const core=new THREE.BoxGeometry(2,2,2,27,9,6).toNonIndexed();
+    const pos=core.getAttribute("position");
+    for(let i=0;i<pos.count;i++) {
+      const u=pos.getX(i), v=pos.getY(i), w=pos.getZ(i);
+      const tip=THREE.MathUtils.smoothstep(v,.35,1);
+      const turn=1-THREE.MathUtils.smoothstep(u,-1,-.74);
+      const s=1.63+1.49*u+turn*(.093*w*w+.06*tip);
+      const c=1.284+w*(.235-.042*tip-.046*turn)+.013*Math.sin(9*s+v);
+      const h=1.29-.15*turn+.044*Math.sin(s*5+w)+.024*Math.cos(13*s-w)-.047*w*w;
+      const [x,z]=toWorld(RAMP,s,c);
+      pos.setXYZ(i,x,v===-1 ? -.01 : .24+(h-.24)*(.5+.5*v),z);
+    }
+    core.computeVertexNormals();
+    cores.push(core);
+    const p=new THREE.Vector3(), q=new THREE.Vector3();
+    for(let i=0;i<Math.round(3100*D);i++){
+      const j=3*Math.floor(fringe()*pos.count/3);
+      p.fromBufferAttribute(pos,j).lerp(q.fromBufferAttribute(pos,j+1),fringe());
+      p.lerp(q.fromBufferAttribute(pos,j+2),1-Math.sqrt(fringe()));
+      const [s,c]=toLocal(RAMP,p.x,p.z);
+      if (p.y<Math.min(.87,Math.max(.45,.26+.20*s)) || (c>1.4 && p.y<1.1)) continue;
+      const tone=green(fringe,1).multiplyScalar(range(fringe,.8,1.8));
+      place(hedgeS,p.x,p.y,p.z,range(fringe,.4,2.42),i*2.4,fringe()*6.28,
+        range(fringe,.042,.084),tone);
+      if (p.y>1.01 && c<1.26 && fringe()<.067) {
+        for(let k=0;k<4;k++) place(flowerS,p.x,p.y,p.z,fringe()*6,k*2.4,fringe()*6,
+          range(fringe,.022,.042),new THREE.Color(.35,.48,.91));
+      }
+    }
+  }
+
   for (const side of [-1,1]){
     const a = toWorld(GATE,-0.3,side*1.6), b = toWorld(GATE,-3.7,side*1.6);
     hedgeRow(...a,...b,side > 0 ? 1.1 : 0.74,0.68);
@@ -1521,7 +1557,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const [x,z] = toWorld(face,s,-wall.thickness/2-gap);
       return new THREE.Vector3(x,y,z);
     };
-    const vine = mulberry32(23422286);
+    const vine = mulberry32(23422286), buds=mulberry32(22862342);
     const cane = (p:THREE.Vector3,q:THREE.Vector3,r:number,t:number,n:number) => {
       trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,t);
       const bud = new THREE.Vector3();
@@ -1550,11 +1586,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         cane(p,q,.009-.0014*i,.006-.001*i,i===0 ? 19 : 10);
         const tip=point(s+.04,y+range(vine,-.07,.054),range(vine,.20,.26));
         cane(q,tip,.003,.001,12);
+        // Fans of new growth on the horizontal arms, below the tiles.
+        const sprays=y>1 ? 5 : 3;
+        for (let j=0;j<sprays;j++) {
+          const start=p.clone().lerp(q,(j+.5)/sprays);
+          const [along]=toLocal(face,start.x,start.z);
+          const end=point(along+range(buds,-.035,.075),
+            Math.min(1.51,start.y+range(buds,-.108,.072)),range(buds,.206,.312));
+          cane(start,end,.003,.001,29);
+        }
         p=q;
       }
     }
     // A few leafy basal shoots beside the lawn, well clear of the lid.
-    for(let i=0;i<31;i++) {
+    for(let i=0;i<52;i++) {
       const root=point(range(vine,1.42,1.95),.07,range(vine,.255,.36));
       const tip=point(range(vine,1.16,2.17),range(vine,.24,.56),range(vine,.15,.56));
       cane(root,tip,.007,.002,23);
@@ -1601,6 +1646,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       [high,[[.93,2.33],[1.19,2.46],[1.43,2.52],[1.77,2.41]]],
       [low,[[.81,1.92],[.69,1.86],[.65,1.61]]],
       [fork,[[1.41,1.63],[1.55,1.84],[1.84,1.98]]],
+      // IMG_2196. Provisional trailing sprays flank the left jamb,
+      // with a second airy lateral continuing across the cap.
+      [high,[[.66,2.21],[.565,2.06],[.57,1.90],[.61,1.76]]],
+      [high,[[.76,2.33],[.62,2.51],[.37,2.58],[.06,2.55],[-.28,2.6],[-.63,2.49]]],
+      [low,[[1.32,1.84],[1.55,2.04],[1.71,2.16],[1.96,2.07]]],
     ];
     for (const [start,arm] of arms) {
       let p=start;
@@ -1672,6 +1722,23 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // Keep the flowers in loose heads on the lane-facing and upper
     // surfaces. Each stalk starts on a triangle. Its petals and root
     // stay in the same position at every leaf density.
+    // Pale trailing sprays lean towards the jamb above the cheek.
+    const fringe=mulberry32(21962286);
+    for(let i=0;i<340;i++){
+      sample(fringe);
+      const [a,c]=toLocal(gardenFrame,p.x,p.z);
+      if (p.y<.76 || a>.89 || c>-.51) continue;
+      const [x,z]=toWorld(gardenFrame,Math.max(.592,a-range(fringe,.08,.175)),c-.066);
+      const y=p.y+range(fringe,-.018,.131);
+      trunk(p.x,p.y,p.z,x,y,z,.005,.002);
+      for(let j=0;j<Math.round(15*D);j++) {
+        const t=fringe();
+        place(hedgeS,p.x+(x-p.x)*t,p.y+(y-p.y)*t,p.z+(z-p.z)*t,
+          range(fringe,.27,2.1),j*2.4,fringe()*6,range(fringe,.045,.073),green(fringe,2));
+      }
+      if (i%2) for(let j=0;j<5;j++) place(flowerS,x,y,z,fringe()*6,j*2.4,fringe()*6,
+        range(fringe,.023,.045),new THREE.Color(.48,.62,1));
+    }
     const bloom=mulberry32(21962327);
     for(let i=0;i<118;i++) {
       sample(bloom);
