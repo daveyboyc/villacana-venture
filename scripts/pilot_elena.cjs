@@ -123,6 +123,27 @@ const { chromium } = require("playwright");
         const surface = ray.intersectObject(world.group.getObjectByName("cervantes-upper-lane"))[0];
         return [world.groundY(x,z),surface?.point.y ?? 0];
       }));
+      // Sample between the noses. Floor heights alone cannot catch the
+      // former 5 mm opening under each tile or the 10 mm inset by the kerb.
+      const { RISERS, RISE, RUN } = await import("/src/pilot/scene/site.ts");
+      const treadMesh = world.group.getObjectByName("cervantes-upper-lane");
+      RISERS.forEach((start, i) => {
+        const h = RISE * (i + 1) / RISERS.length;
+        const end = RISERS[i + 1] ?? RUN;
+        for (const fraction of [.25, .5, .85]) {
+          const s = start + (end - start) * fraction;
+          const [x,z] = toWorld(RAMP,s,0);
+          const side = new Raycaster(new Vector3(x,h-.002,z),new Vector3(RAMP.cx,0,RAMP.cz),0,.025);
+          const hit = side.intersectObject(world.arch.group,true)[0];
+          if (hit?.object.name !== "painted" || Math.abs(hit.distance-.02) > .0001)
+            blocked.push(["ramp tread side",i,s,hit?.distance]);
+          const [tx,tz] = toWorld(RAMP,s,.779);
+          const top = new Raycaster(new Vector3(tx,h+.02,tz),new Vector3(0,-1,0),0,.025);
+          const tile = top.intersectObject(treadMesh)[0];
+          if (!tile || Math.abs(tile.point.y-h) > .0001)
+            blocked.push(["ramp tread edge",i,s,tile?.point.y]);
+        }
+      });
       // Use a level test strip so a changing grade or sliding contact
       // cannot mask a speed regression. The full passage runs below.
       const { Player } = await import("/src/pilot/camera/player.ts");
