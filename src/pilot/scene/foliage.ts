@@ -1184,11 +1184,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   agave(-169.4, 12.2, 0.7);
 
   // pool garden: clipped hedges round the lawn and a lawn of tufts outside the deck (IMG_2204)
-  const hedgeRow = (x0: number, z0: number, x1: number, z1: number, h: number, dep: number, trim = 0) => {
+  const hedgeRow = (x0: number, z0: number, x1: number, z1: number, h: number, dep: number, trim = 0, inset = 0) => {
     const len = Math.hypot(x1 - x0, z1 - z0);
     const ux = (x1 - x0) / len;
     const uz = (z1 - z0) / len;
     const g = new THREE.BoxGeometry(len - trim, h - 0.08, dep - 0.1);
+    if(inset>0){
+      // Keep the far end and all collision pins at their original positions.
+      const pos=g.getAttribute("position");
+      for(let i=0;i<pos.count;i++) if(pos.getX(i)<0) pos.setX(i,pos.getX(i)+inset);
+    }
     g.rotateY(-Math.atan2(uz, ux));
     g.translate((x0 + x1 - trim * ux) / 2, (h - 0.08) / 2, (z0 + z1 - trim * uz) / 2);
     cores.push(g);
@@ -1200,7 +1205,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       let y = range(rng, 0.05, h);
       if (face < 0.4) y = h + range(rng, -0.04, 0.02);
       else o = (face < 0.7 ? -0.5 : 0.5) * dep + range(rng, -0.03, 0.03);
+      const clipped=s<inset ? checkpoint([hedgeS.mats,hedgeS.cols]) : undefined;
       place(hedgeS, x0 + ux * s - uz * o, y, z0 + uz * s + ux * o, range(rng, -1.5, 1.5), rng() * 6.3, range(rng, -1, 1), 0.07 * range(rng, 0.8, 1.2), green(rng, 1));
+      clipped?.();
     }
     for (let s = 0.3; s < len - trim; s += 0.6) obstacles.push({ x: x0 + ux * s, z: z0 + uz * s, r: dep * 0.5 + 0.05 });
   };
@@ -1208,10 +1215,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // Replace the two runs beside the private steps. Consume the old
     // scatter sequence and retain its obstacle pins at the ramp.
     const replaced = start<=.2 ? discardPlant(true) : undefined;
-    hedgeRow(...toWorld(RAMP,start,1.23),...toWorld(RAMP,end,1.23),h,0.59);
+    // End the replacement just before the last old spray. Its blades
+    // reach beyond the 5.02 m rim and stay in their original positions.
+    const inset=start===3.1 ? 4.75-start : 0;
+    hedgeRow(...toWorld(RAMP,start,1.23),...toWorld(RAMP,end,1.23),h,0.59,0,inset);
     for(let a=start+0.28;a<end;a+=0.47){
       const [x,z]=toWorld(RAMP,a,1.11);
+      const clipped=a<start+inset ? discardPlant(true) : undefined;
       leafBall(x,h-0.1,z,0.24,95,0,leafS,0.072,{col:()=>new THREE.Color(0.36,0.45,0.84),frac:0.24,sc:flowerS,size:0.043});
+      clipped?.();
     }
     replaced?.();
   }
@@ -1272,8 +1284,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         edge.cross(normal).normalize().applyAxisAngle(normal,sprouts()*Math.PI);
         const light=THREE.MathUtils.smoothstep(root.y,.58,1.37);
         const join=THREE.MathUtils.smoothstep(s,2.16,3.1);
-        const tone=green(sprouts,sprouts()<.26*(1-join) ? 2 : 1)
-          .multiplyScalar((range(sprouts,.86,1.51)+.28*light)*(1-.27*join));
+        const tone=green(sprouts,sprouts()<.26+.55*join ? 2 : 1)
+          .multiplyScalar((range(sprouts,.86,1.51)+.28*light)*(1+.19*join));
+        tone.r*=1+.32*join;
+        tone.b*=1-.22*join;
         for(const sign of [-1,1]){
           blade.copy(edge).multiplyScalar(sign).addScaledVector(normal,range(sprouts,.27,.83));
           blade.y+=range(sprouts,-.21,.16)+.25*light;
@@ -1283,7 +1297,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           pose.makeBasis(side,blade,axis.crossVectors(side,blade));
           // Include the full blade gust envelope at the rim.
           const reach=.89*(c-.921);
-          pose.scale(axis.setScalar(Math.min(reach,range(sprouts,.049,.09)))).setPosition(root);
+          pose.scale(axis.setScalar(Math.min(reach,range(sprouts,.049-.01*join,.09-.025*join)))).setPosition(root);
           hedgeS.add(pose,tone.clone().multiplyScalar(range(sprouts,.79,1.18)));
         }
         if(root.y>1.01 && c<1.26 && flowers()<.031){
@@ -1291,6 +1305,61 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           for(let k=0;k<4;k++) place(flowerS,root.x,root.y,root.z,flowers()*6,k*2.4,
             flowers()*6,range(flowers,.024,.043),blue);
         }
+      }
+    }
+    // IMG_2286 and IMG_2540. A narrower yellow-green clip above the
+    // landing gives way to longer, rounder shoots. Heights, colour
+    // and the change of species are provisional. Stop at the lime rim.
+    const landing=new THREE.BoxGeometry(2,2,2,20,9,5).toNonIndexed();
+    const front=landing.getAttribute("position");
+    for(let i=0;i<front.count;i++){
+      const u=front.getX(i), v=front.getY(i), w=front.getZ(i);
+      const s=4.033+.941*u;
+      const blend=THREE.MathUtils.smoothstep(s,3.10,3.44);
+      const round=THREE.MathUtils.smoothstep(s,3.77,4.38);
+      const arch=round*Math.sin(Math.PI*THREE.MathUtils.clamp((s-3.77)/1.31,0,1));
+      const edge=w*w*THREE.MathUtils.smoothstep(v,.48,1);
+      const h=1.46+blend*(.029+.019*Math.sin(s*9+w)-.043*edge)
+        +arch*(.21-.109*edge+.016*Math.cos(21*s));
+      const y=.588+(h-.588)*(.5+.5*v);
+      const taper=THREE.MathUtils.smoothstep(y,.845,1.22);
+      const width=.245+blend*(.009*Math.sin(s*11+v)-.046*edge)
+        +arch*(.02-.08*v*v);
+      const c=1.23+width*w+blend*(.042-.018*round)*(1-taper);
+      const [x,z]=toWorld(RAMP,s,c);
+      front.setXYZ(i,x,y,z);
+    }
+    landing.computeVertexNormals();
+    cores.push(landing);
+    const clip=mulberry32(22862544);
+    for(let j=0;j<front.count;j+=3){
+      tri.setFromAttributeAndIndices(front,j,j+1,j+2);
+      tri.getNormal(normal);
+      const lane=-normal.x*RAMP.cx-normal.z*RAMP.cz;
+      const exposure=Math.max(0,lane,normal.y*.36);
+      const n=Math.floor(1990*Math.sqrt(D)*tri.getArea()*exposure+clip());
+      for(let i=0;i<n;i++){
+        root.lerpVectors(p,q,clip()).lerp(r,1-Math.sqrt(clip()));
+        const [s,c]=toLocal(RAMP,root.x,root.z);
+        if(root.y<.865) continue;
+        const round=THREE.MathUtils.smoothstep(s,3.82,4.49);
+        const length=range(clip,.042,.067)+round*range(clip,.009,.032);
+        const size=Math.min(length,.88*(5.02-s),.88*(c-.922));
+        if(size<.029) continue;
+        edge.set(0,1,0);
+        if(Math.abs(normal.y)>.94) edge.set(1,0,0);
+        edge.cross(normal).normalize().applyAxisAngle(normal,clip()*6.28);
+        blade.copy(edge).addScaledVector(normal,range(clip,.36,1.12));
+        blade.y+=range(clip,-.17,.56);
+        blade.normalize();
+        side.crossVectors(blade,normal).normalize().applyAxisAngle(blade,range(clip,-.58,.58));
+        pose.makeBasis(side,blade,axis.crossVectors(side,blade));
+        pose.scale(axis.setScalar(size)).setPosition(root);
+        const tint=green(clip,clip()<.81-.48*round ? 2 : 0);
+        tint.r*=1.32-.25*round;
+        tint.b*=.78+.39*round;
+        const light=THREE.MathUtils.smoothstep(root.y,.84,1.51);
+        hedgeS.add(pose,tint.multiplyScalar(range(clip,.94,1.82)+light*.42));
       }
     }
   }
