@@ -131,10 +131,13 @@ void main(){
   // scaled so the corners still sample inside the frame (no clamped smear at the edges)
   vec2 q = p * (1.0 + k * r2) / (1.0 + k);
   vec2 uv = q * 0.5 + 0.5;
-  float e = texture2D(tExp, vec2(0.5)).r * exp2(uEV);
+  float meter = texture2D(tExp, vec2(0.5)).r;
+  float e = meter * exp2(uEV);
   if (uAutoExp < 0.5) e = exp2(uEV) * 1.0;
   // no lateral colour: chromatic fringing put red/orange edges on the lantern irons and the arch, so it is off
-  vec3 col = fetch(uv, e);
+  vec3 raw = texture2D(tHdr, uv).rgb;
+  vec3 blm = texture2D(tBloom, uv).rgb * BLOOM_NORM * e;
+  vec3 col = raw * e + blm * uBloomAmt;
   // sharpen on luminance (CAS-like)
   vec2 t = 1.0 / uRes;
   vec3 n1 = fetch(uv + vec2(t.x, 0.0), e), n2 = fetch(uv - vec2(t.x, 0.0), e), n3 = fetch(uv + vec2(0.0, t.y), e), n4 = fetch(uv - vec2(0.0, t.y), e);
@@ -147,14 +150,13 @@ void main(){
   float ls = clamp(lc + (lc - la) * amt, min(lmin, lc), max(lmax, lc));
   col *= ls / max(lc, 1e-4);
   // veiling glare only from genuine highlights (soft knee), so shade and the air between beams stay clean
-  vec3 blm = texture2D(tBloom, uv).rgb * BLOOM_NORM * e;
   vec3 knee = max(blm - vec3(0.85), vec3(0.0));
   col += knee * uHalo * 9.0;
   col = max(col, vec3(0.0));
   // open sky: no sharpening halo, no bloom veil, no fringing; just the exposed sky radiance plus the sun's own glow
   float skyW = 1.0 - smoothstep(0.0, 0.03, texture2D(tG, uv).b);
   if (skyW > 0.0) {
-    vec3 rawSky = texture2D(tHdr, uv).rgb * e + knee * uHalo * 9.0;
+    vec3 rawSky = raw * e + knee * uHalo * 9.0;
     col = mix(col, rawSky, skyW);
   }
   // sun disc occlusion test on the HDR (the disc is far brighter than anything else), then glow, starburst and ghosts
@@ -209,7 +211,8 @@ void main(){
   // In the open court apply lens falloff to light, before the film
   // shoulder. Keep dark timber and contact shadows off the daylight lift.
   if (uCourt > 0.0) {
-    float sunlit = smoothstep(0.035, 0.26, luma(col));
+    // Use the meter before the exposure slider, sharpening or bloom.
+    float sunlit = smoothstep(0.05, 0.19, luma(raw) * meter);
     col *= mix(1.0, fall, uCourt) * exp2(1.55 * uCourt * sunlit);
   }
   // white balance cooled at the low end to keep the amber of the sun

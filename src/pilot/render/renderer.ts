@@ -263,7 +263,7 @@ export class Pipeline {
     // IMG_2196 / 2286 / 2540. Fade the daylight response over the open
     // Elena junction in metres, independent of view direction and hero ID.
     const eye = this.camera?.position;
-    const court = eye && s.time === "midday" && this.fixedExposure === null
+    const court = eye && s.time === "midday" && s.tone === "filmic" && this.fixedExposure === null
       ? 1 - THREE.MathUtils.smoothstep(Math.hypot(eye.x + 151.8, eye.z - 58.4), 3.1, 7)
       : 0;
     this.comp.finish(r, hdr, this.bloom.output, this.exposure.texture, {
