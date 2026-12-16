@@ -218,6 +218,29 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.rough = 0.72;
   s.height = vnoise2(q * 30.0) * 0.0008 + n * 0.001;
 
+  // IMG_2342. The first lawn returns daylight to the CALLE ELENA
+  // limewash. Select its outward face and short end, not the ramp.
+  if (wp.y > .098 && wp.y < 2.20 && wp.x < -154. && wp.z > 61. && wp.z < 67.) {
+    vec2 wall = vec2(.54593113,.83783005);
+    vec2 face = vec2(wall.y,-wall.x);
+    vec2 offset = wp.xz-vec2(-157.968,61.397);
+    float station = dot(offset,wall);
+    float outwards = dot(offset,face);
+    bool lime = abs(outwards-.125)<.002 && dot(wn.xz,face)>.999;
+    bool endFace = abs(station)<.002 && abs(outwards)<.126 && dot(wn.xz,wall)<-.999;
+    if ((lime && station > -.001 && station < 6.35) || endFace) {
+      // Provisional projected extent of four metres of turf. Let the
+      // indirect term follow the probes, the sun and the bounce control.
+      float h = wp.y-.098;
+      float lawn = (1.-h*inversesqrt(16.+h*h))*smoothstep(0.,.38,h);
+      float open = endFace ? .28 : .64+.36*smoothstep(0.,1.4,station);
+      float fill = lawn*open*(1.-smoothstep(4.3,6.35,station))
+        *(1.-smoothstep(1.78,2.2,wp.y))*uBounce*smoothstep(0.,.61,uSunDir.y);
+      s.ao += .98*fill;
+      s.albedo *= 1.+vec3(.035,.012,-.045)*fill;
+    }
+  }
+
   // IMG_2459. Provisional wear on the three white lips and riser faces.
   // Unfold the 40 mm lip at its arris so a chip wraps over the corner.
   vec2 axis = vec2(${gl(WALK.ax)},${gl(WALK.az)});
