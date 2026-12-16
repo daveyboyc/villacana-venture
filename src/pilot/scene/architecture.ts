@@ -474,7 +474,7 @@ function gardenCasements(B: Builders, e: Pick<EdgeInfo,"p"|"d"|"n"|"len"|"H">, l
     // IMG_2196 for the closed pair on the left. Each blade slopes outwards.
     const leaf = loggia ? .385 : .345, lo = sill+.014, hi = spring-.059;
     for (const inner of [false,true]) {
-      const angle = !loggia && inner && a === right ? .96 : 0;
+      const angle = !loggia && inner && a === right ? 80*Math.PI/180 : 0;
       const c = Math.cos(angle), s = Math.sin(angle);
       const origin = inner ? b-.033-leaf*c : a+.033;
       const depth = -.073+leaf*s;
