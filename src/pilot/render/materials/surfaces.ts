@@ -1,3 +1,4 @@
+import garden from "../../../../data/cervantes_garden_door.json";
 import walkway from "../../../../data/elena_walkway.json";
 import { elenaLight } from "./elena";
 import { limits } from "../../scene/surfaceTable";
@@ -1272,6 +1273,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
 
 /** Terracotta treads (risers and nosings are painted white). */
 export function terracotta(key = "terracotta"): THREE.MeshStandardMaterial {
+  const runs = garden.steps.map(({front,back,width,top}) =>
+    `vec4(${[front,back,width,top].map(gl).join(",")})`);
   return pilotMaterial({
     key,
     surface: TERRACOTTA_GLSL + /* glsl */ `
@@ -1286,6 +1289,36 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if (abs(wn.y) > 0.7 && local.x > 1.5 && local.x < 5.6 && abs(local.y) < 2.85) q = local;
   if (tread) q = local * vec2(0.96,1.0);
   g_fw = pfwidth(q);
+  // IMG_2327/2196. Physical quarry tiles and recessed mortar on the
+  // private steps. Use a single firing tone around each tile's edges.
+  if (vPSeed < 0.) {
+    vec2 d = wp.xz-vec2(${garden.origin.map(gl).join(",")});
+    vec2 along = vec2(${garden.along.map(gl).join(",")});
+    float a = dot(d,along), c = dot(d,vec2(-along.y,along.x));
+    float course = floor(wp.y/${gl(garden.steps[0].top)}+.5);
+    vec4 run = course<1.5 ? ${runs[0]} : (course<2.5 ? ${runs[1]} : ${runs[2]});
+    float depth = run.w-wp.y;
+    bool toe = course==1. && a>=-.651 && a<-.6 && c>=-.801 && c<=-.709;
+    if (depth>=-.001 && depth<=.021 && c>=run.x-.001 && c<=run.y+.001
+        && (abs(a)<=.5*run.z+.001 || toe)) {
+      // Centre the tone changes inside the 4 mm gaps. The scribed
+      // corner continues the first tile of the lower back row.
+      float count = floor(run.z/${gl(garden.tile)}+.5);
+      float column = clamp(floor((a+.5*run.z+.002)*count/run.z),0.,count-1.);
+      float row = step(.5*(run.x+run.y)-.002,c);
+      float kiln = hash21(vec2(column,2.*course+row)+17.32);
+      vec3 body = vec3(a,wp.y,c);
+      float wear = (vnoise(body*26.)-.5)*resolved(.060);
+      float sand = vnoise(body*117.)-.5;
+      float grain = sand*resolved(.016);
+      float pits = smoothstep(.31,.45,sand)*resolved(.016);
+      vec3 red = mix(vec3(.456,.142,.101),vec3(.526,.174,.119),kiln);
+      s.albedo = red*(1.+.085*wear+.10*grain-.14*pits-.09*smoothstep(.003,.020,depth));
+      s.height = .00028*wear+.00018*grain-.00016*pits;
+      s.rough = .84+.06*wear+.05*grain;
+      return s;
+    }
+  }
   s.albedo = terracottaTile(q, 0.24, 3.0, r, h);
   if (tread) s.albedo *= vec3(0.78,0.58,0.54);
   s.rough = r; s.height = h;

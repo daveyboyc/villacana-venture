@@ -706,7 +706,7 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
         .replace("#include <shadowmap_pars_vertex>", "#include <shadowmap_pars_vertex>\nuniform vec3 uSunDir;")
         .replace("#include <shadowmap_vertex>", `#include <shadowmap_vertex>
           if (aSeed == -1.) {
-            vPSeed = 0.;
+            vPSeed = ${o.key === "terracotta" ? "aSeed" : "0."};
             #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
               float front = dot(uSunDir.xz,vec2(.51253667,.85866534));
               float amount = smoothstep(.45,.66,min(front,uSunDir.y));

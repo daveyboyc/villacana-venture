@@ -1699,9 +1699,16 @@ export function buildArchitecture(M: Mats): Architecture {
       // the outer riser and nose clear of the inset bed.
       fbox(B.painted,front,-step.width/2+.001,step.width/2-.001,
         step.front+.002,step.back-.001,step.top-.02,step.top-.003);
-      for (let j=0;j<6;j++) {
-        const a = step.width*(j/6-0.5);
-        fbox(B.terra,front,a,a+step.width/6-0.004,step.front,step.back-0.004,step.top-0.02,step.top);
+      // IMG_2327/2540. Two rows of small quarry tiles, provisionally
+      // fitted to each tread. Keep the mortar bed under both rows.
+      const columns=Math.round(step.width/garden.tile);
+      const pitch=step.width/columns, depth=(step.back-step.front)/2;
+      for(let row=0;row<2;row++) {
+        const c=step.front+row*depth;
+        for(let j=0;j<columns;j++) {
+          const a=j*pitch-step.width/2;
+          fbox(B.terra,front,a,a+pitch-.004,c,c+depth-.004,step.top-.02,step.top);
+        }
       }
     }
     B.painted.seed=paintSeed;
@@ -1784,7 +1791,7 @@ export function buildArchitecture(M: Mats): Architecture {
       lip(B.painted,nose,corner,-.012,lower.top-.02);
       lip(B.terra,nose,corner,lower.top-.02,top);
       B.terra.horizontal([nose,corner,outline[7],outline[6],right,left],top);
-      lip(B.terra,right,left,top-.003,top);
+      lip(B.terra,right,point(-lower.width/2,joint),top-.003,top);
       // Carry mortar across the tread's 1 mm inset at the rear joint.
       B.painted.horizontal([point(toe+.001,joint),right,outline[5],
         point(toe+.001,lower.back)],top-.003);
