@@ -1664,6 +1664,60 @@ export function buildArchitecture(M: Mats): Architecture {
       const [ex,ez] = toWorld(GATE,0.16,side*2.38);
       climbers.push({p:[x,z],q:[ex,ez],n:[-GATE.ax,-GATE.az],top:2.42,base:1.65});
     }
+    {
+      // IMG_2363 / 2974. Project the provisional patio door station onto
+      // the intact east wall. Keep all relief within its 25 mm coping.
+      const door = north.walls.find(w => w.id === "elena-north-patio-east")!.doors[0];
+      const [station] = toLocal(GATE,door.at[0],door.at[1]);
+      const r = door.width/2, h = door.height, halfHead = r+.135;
+      const point = (a:number,y:number,d:number): [number,number,number] => {
+        const [x,z] = toWorld(GATE,station+a,d-1.15);
+        return [x,y,z];
+      };
+      // Seat each piece on the previous face, with no coincident backs.
+      function relief(m:MeshBuilder, l:number, u:number, b:number, t:number, seat:number, face:number, bevel=0) {
+        const ring = (d:number,k:number) => [
+          point(l+k,b+k,d),point(u-k,b+k,d),point(u-k,t-k,d),point(l+k,t-k,d),
+        ];
+        const back = ring(seat,0), front = ring(face,bevel);
+        m.quad(front[0],front[1],front[2],front[3],l,b);
+        for (let i=b===0 ? 1 : 0;i<4;i++) {
+          if (i===2 && t===1.87) continue; // existing cap bearing
+          const j=(i+1)%4;
+          m.quad(back[i],back[j],front[j],front[i]);
+        }
+      }
+      relief(B.painted,-r-.093,r+.093,0,1.87,0,.005);
+      B.painted.horizontal(rectRing(GATE,station-halfHead,station+halfHead,-1.15,-1.125),1.87,false);
+      relief(B.ironB,-r,r,0,h,.005,.008);
+      relief(B.timberDark,-r+.008,r-.008,.012,h-.008,.008,.012);
+      for (const [b,t] of [[.135,.56],[.67,h-.115]])
+        relief(B.timberDark,-r+.109,r-.109,b,t,.012,.018,.011);
+      for (const l of [-r-.086,r+.002])
+        relief(B.painted,l,l+.084,0,1.87,.005,.018);
+      // Blank plaque on the near jamb and a compressed iron pull.
+      relief(B.ironB,r+.009,r+.079,1.35,1.46,.018,.021);
+      relief(B.painted,r+.016,r+.072,1.357,1.453,.021,.024);
+      const [x,y,z]=point(-r+.065,.83,.0175);
+      const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(GATE.cx,0,GATE.cz));
+      const pull=new THREE.CylinderGeometry(.026,.016,.013,12);
+      IRON_SMOOTH.push(pull.applyQuaternion(turn).translate(x,y,z));
+
+      // Swept white head bears on the continuous coping. Heights estimated.
+      const section = (a:number) => {
+        const top=2.025+.035*Math.cos(2*Math.PI*a/halfHead);
+        return [point(a,1.94,.022),point(a,top,.022),point(a,top,-.194),point(a,1.94,-.194)];
+      };
+      let prev=section(-halfHead);
+      B.painted.quad(prev[0],prev[1],prev[2],prev[3]);
+      for(let i=1;i<=24;i++) {
+        const next=section(halfHead*(i/12-1));
+        for(let j=0;j<3;j++)
+          B.painted.quad(prev[j],next[j],next[j+1],prev[j+1]);
+        prev=next;
+      }
+      B.painted.quad(prev[3],prev[2],prev[1],prev[0]);
+    }
     // Street corner from lane_walls and elena_north_corner_details.
     const corner = walls.walls.find(w => w.id === "elena-north-corner-patio-wall")!;
     for (let i=0;i<2;i++) {
