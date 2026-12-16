@@ -59,7 +59,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   // IMG_2286/2355/2540. Only the three H3 nosings have this worn
-  // edge. Keep the two flush lids and the E1 aggregate unchanged.
+  // edge. The two flush lids and E1 aggregate are separate below.
   float footprint = max(length(dFdx(wp)),length(dFdy(wp)));
   vec2 offset = wp.xz - vec2(${RAMP.ox},${RAMP.oz});
   vec2 axis = vec2(${RAMP.ax},${RAMP.az});
@@ -90,6 +90,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   }
   float grit = vnoise(wp*410.);
   float stone = smoothstep(.20,.66,vnoise(wp*295.));
+  // IMG_2328/2539/2540. Filter only the two pebbled lid tops.
+  // The fine grains average .499 and .622 after the stone threshold.
+  // Retain a little larger-scale variation as the fine chips disappear.
+  float bay = min(abs(across+.535),abs(across+.175));
+  if (wn.y>.99 && abs(wp.y-.006)<.0001 && abs(dot(offset,axis)+.84)<.1641 && bay<.1641) {
+    grit = mix(grit,.499,smoothstep(.001,.005,footprint));
+    float chips = (smoothstep(.20,.66,vnoise(wp*102.))-.622)*(1.-smoothstep(.005,.018,footprint));
+    float pebbles = (smoothstep(.20,.66,vnoise(wp*43.))-.622)*(1.-smoothstep(.011,.052,footprint));
+    stone = mix(stone,.622+.53*chips+.24*pebbles,smoothstep(.0015,.008,footprint));
+  }
   s.albedo = mix(vec3(.138,.127,.11),vec3(.66,.64,.58),stone)*(.82+.40*grit);
   s.rough=.94;
   s.height=.001*(grit+stone);
