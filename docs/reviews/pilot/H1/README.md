@@ -170,6 +170,10 @@ The owner authorised estimates from existing photographs. Continue refinement wi
 - IMG_2342 shows uneven dark patches and worn joints on the red tiles beside the channel. Their positions and reflectance are provisional. Fade them over the existing south entrance grid without changing the joints, the drain or any steps.
 - IMG_2328, IMG_2539 and IMG_2540 show two granular covers. Estimate a mix of larger pebbles and fine chips as their image shrinks. Filter only their flush upper surfaces. Keep the original dimensions and dark metal surrounds.
 
+- IMG_2539 and IMG_2265 show the lamp shaft reaching almost to the kerb. Estimate a half-metre high clip in front, tapering to 37 cm behind it. Retain the cane crossing the iron and the footprint of the two clumps.
+- IMG_2463 and IMG_2539 show foliage above the raised corner planter. Estimate an uneven olive crown around 1.1 m above the lane, with scattered blue flower tips reaching 1.32 m. The species, branch paths and density are provisional. Keep the door and its steps clear.
+- IMG_2540 shows richer red clay in front of the paired covers. Estimate a 55% blend towards the adjoining red tile colour, fading across the level approach. Camera exposure and wear are uncertain. Tile joints, slopes and covers retain their positions.
+
 ### Optional survey to refine estimates
 
 Use the shared covered-hall request in #398. Record the ramp to the pots and back, one wall per direction. Keep both arches, threshold edges, ceiling and mat in overlapping shots. Include the pitch between adjacent grout joints with a ruler and the rise from the finished passage floor to a sill. Measure differing sills separately. Look through each arch. From the public side of the west arch capture both outer posts, centre pier, floor at their bases, lintel, upper openings, roof and tree together from two level positions a known number of tiles apart laterally. Avoid faces, names and private interiors. The reported uncertainty for IMG_2537 is 19 m and even the 3.2 m for IMG_2522 exceeds the 2.66 m separation of the bay centres. Keep the 0.60 m panel offset provisional.
