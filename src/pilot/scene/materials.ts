@@ -103,6 +103,31 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if (abs(wp.y + 0.12) < 0.001 && readPool(wp.xz, wp.z > 82.0).r > 0.5) discard;
   PS s = newPS();
   float grain = vnoise2(wp.xz * 138.);
+  // IMG_2342, 2511 and 2286. Lawn 1 is the near side of the door
+  // path. Measure from junction-pollarded-1 along and across its turf.
+  vec2 root = wp.xz-vec2(-154.30,59.95);
+  vec2 p = vec2(dot(root,vec2(.47,.883)),dot(root,vec2(.883,-.47)));
+  float footprint = pfwidth(wp.xz);
+  if (abs(wp.y-.098)<.001 && p.x>-.5 && p.x<9.9 && p.y> -3.6 && p.y<1.6) {
+    // Replace the four noise octaves here with uneven drying and two
+    // crossing directions of short straw. Filter the tips at distance.
+    float verge = vnoise2(p*1.46);
+    float clump = vnoise2(p*8.7);
+    float dry = smoothstep(.28,.69,.57*verge+.43*clump);
+    float detail = 1.-smoothstep(.004,.014,footprint);
+    float blade = vnoise2(p*vec2(42.,169.));
+    float crossBlade = vnoise2(vec2(p.x+p.y,p.y-p.x)*vec2(113.,32.));
+    float tips = mix(blade,crossBlade,smoothstep(.23,.74,clump));
+    float straw = mix(.24,smoothstep(.50,.81,tips),detail);
+    vec3 grass = mix(vec3(.108,.185,.047),vec3(.32,.211,.108),dry);
+    grass = mix(grass,vec3(.56,.436,.218),straw*(.29+.43*dry));
+    float contact = 1.-smoothstep(.084,.235,length(root)+.045*(clump-.5));
+    s.albedo = mix(grass,vec3(.06,.042,.023),.82*contact)
+      *(1.+.68*(grain-.5)*detail+.27*(clump-.5));
+    s.rough = .94;
+    s.height = detail*(.0016*grain+.0013*tips);
+    return s;
+  }
   float dry = smoothstep(0.36,0.77,fbm2(wp.xz*1.24)+0.15*(grain-0.52));
   s.albedo = mix(vec3(0.095,0.175,0.042),vec3(0.30,0.235,0.087),dry)*(0.68+0.58*grain);
   s.rough=0.94;
