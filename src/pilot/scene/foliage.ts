@@ -2115,6 +2115,43 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           range(bloom,.021,.044),blue);
       }
     }
+    // IMG_2287. Lower sprays bend out towards the lane in loose groups.
+    // Provisional head centres (along, height) leave pockets of foliage.
+    // Root each shoot on the actual face, clear of the rounded stair rim.
+    const spray=mulberry32(22872146);
+    const cast=new THREE.Ray(), face=new THREE.Triangle();
+    cast.direction.set(gardenFrame.cx,0,gardenFrame.cz);
+    for(const [a,y] of [[1.84,.60],[1.79,.70],[1.57,.89],[1.41,1.06],[1.32,1.19],
+      [1.24,.994],[1.15,.814],[1.04,1.117],[.96,1.02],[.891,1.093],[.803,.986],[.776,.575]]){
+      const [x,z]=toWorld(gardenFrame,a+range(spray,-.036,.051),-1.12);
+      cast.origin.set(x,y-.052,z);
+      let distance=Infinity;
+      for(let k=0;k<pos.count;k+=3){
+        face.setFromAttributeAndIndices(pos,k,k+1,k+2);
+        if(cast.intersectTriangle(face.a,face.b,face.c,false,q))
+          distance=Math.min(distance,q.distanceTo(cast.origin));
+      }
+      if(!Number.isFinite(distance)) continue;
+      cast.at(distance,p);
+      const [u,v]=toWorld(gardenFrame,a,range(spray,-1.026,-1.011));
+      trunk(p.x,p.y,p.z,u,y,v,.0038,.002);
+      for(let j=0;j<8;j++){
+        const t=(j+spray())*.096;
+        const shade=green(spray,2).multiplyScalar(range(spray,.83,1.38));
+        place(hedgeS,p.x+t*(u-p.x),p.y+t*(y-p.y),p.z+t*(v-p.z),
+          range(spray,.33,2.18),j*2.4,spray()*6,range(spray,.029,.046),shade);
+      }
+      const petals=4+Math.floor(4*spray());
+      for(let j=0;j<petals;j++){
+        const angle=2.4*j, radius=.025*Math.sqrt(j/petals);
+        const [fx,fz]=toWorld(gardenFrame,a+radius*Math.cos(angle),-1.036);
+        const fy=y+radius*Math.sin(angle);
+        trunk(u,y,v,fx,fy,fz,.0016,.001);
+        const tint=range(spray,.89,1.38);
+        place(flowerS,fx,fy,fz,range(spray,.69,1.84),range(spray,-.43,1.44),angle,
+          range(spray,.016,.027),new THREE.Color(.46*tint,.61*tint,1.04*tint));
+      }
+    }
   }
 
   // IMG_2196 and 2287. Right of the raised garden door, a clipped
