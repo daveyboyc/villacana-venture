@@ -327,6 +327,19 @@ const INDIRECT = /* glsl */ `
     iblIrradiance += laneSky*hedge*ps.trans*(17.+28.*backSky);
   }
   #ifdef ELENA_UNDERPLANT
+    // IMG_2342/2540. The clipped lawn crown sees the white return
+    // and clay apron. Estimate less bounce inside than on the sprays.
+    vec3 standard = vPWorld - vec3(-154.30,1.71,59.95);
+    float radius2 = dot(standard,standard);
+    if (radius2 < .74*.74) {
+      float radius = length(standard*vec3(1.,1.10,1.));
+      float crown = (1.-smoothstep(.61,.74,radius))*smoothstep(-.54,-.23,standard.y);
+      float tipWeight = smoothstep(.38,.56,radius);
+      float facing = dot(nWorld,vec3(.69,-.42,-.59));
+      float diffuse = .42+.58*max(facing,-ps.trans*facing);
+      float returnLight = (2.8+3.6*tipWeight+7.*ps.trans)*smoothstep(.22,.68,uSunDir.y);
+      iblIrradiance += laneSky*crown*diffuse*returnLight;
+    }
     // IMG_2196/2287. The five tufts in the narrow garden trough see
     // the 45 cm limewashed bed behind them and the cheek by the steps.
     if (ps.trans > 0. && vPWorld.y < .31 && abs(vPWorld.x+152.33) < .49) {
