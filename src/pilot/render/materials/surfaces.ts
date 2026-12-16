@@ -665,6 +665,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 riseStart = p-uCervantesRise.xy;
   vec2 uphill = normalize(uCervantesRise.zw-uCervantesRise.xy);
   vec2 verge = vec2(dot(riseStart,uphill),dot(riseStart,vec2(-uphill.y,uphill.x)));
+  // Take derivatives before the paving material branches.
+  vec2 drainPixel=clamp(fwidth(verge),vec2(.0005),vec2(.45));
   if(kind==0.0 && verge.x > -0.8 && verge.x < 4.2 && verge.y < -0.7 && verge.y > -3.0) kind=4.0;
   // Same frame as the ramp mesh. Fill the shoulder up to the white return.
   bool foot=verge.x>-.16 && verge.x<3.01 && verge.y> -1.079 && verge.y<.78;
@@ -845,17 +847,28 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     rough -= 0.25 * damp;
     // IMG_2262/2355 show a single iron channel at the stair foot.
     // Keep its frame and slots on the same surface as the sloping paving.
-    if(foot && abs(verge.x)<.074 && verge.y> -1.055 && verge.y<.75) {
+    // IMG_2540. Filter the existing 148 mm frame at grazing angles so
+    // it survives a subpixel projection without widening onto the apron.
+    vec2 halfSpan=vec2(.074,.9025);
+    vec2 reach=.5*drainPixel-abs(verge+vec2(0.,.1525));
+    vec2 cover=clamp(min(2.*halfSpan,reach+halfSpan)/drainPixel,0.,1.);
+    float channel=cover.x*cover.y;
+    if(channel>0.) {
+      // Integrate slot length and both rim strips within the covered width.
+      vec3 widths=vec3(.0525,.0585,.0685);
+      vec3 fraction=clamp(min(2.*widths,reach.x+widths)/drainPixel.x,0.,cover.x)/cover.x;
       float rib=abs(fract(verge.y/.031)-.5);
-      float slot=(1.-smoothstep(.23,.34,rib))*(1.-smoothstep(.048,.057,abs(verge.x)));
-      slot=mix(.42,slot,resolved(.04));
-      float rim=smoothstep(.056,.061,abs(verge.x))*(1.-smoothstep(.065,.072,abs(verge.x)));
-      float seam=1.-smoothstep(.001,.004,abs(fract(verge.y/.465)-.5)*.465);
-      c=vec3(.17,.102,.074)*(.68+.55*grit+.65*rim)*(1.-.94*slot)*(1.-.8*seam);
+      float bars=1.-smoothstep(.007,.017,drainPixel.y);
+      float slot=fraction.x*mix(.57,1.-smoothstep(.23,.34,rib),bars);
+      float rim=fraction.z-fraction.y;
+      float seam=(1.-smoothstep(.001,.004,abs(fract(verge.y/.465)-.5)*.465))*bars;
+      // Provisional dark, weathered iron. Keep the polished edges subdued.
+      vec3 iron=vec3(.098,.077,.064)*(.73+.45*grit+.48*rim)*(1.-.94*slot)*(1.-.8*seam);
       float stud=length(vec2(abs(verge.x)-.061,mod(verge.y+.2325,.465)-.2325));
-      c+=vec3(.16,.135,.1)*(1.-smoothstep(.004,.008,stud))*resolved(.018);
-      rough=.74;
-      h=-.001-.002*slot;
+      iron+=vec3(.16,.135,.1)*(1.-smoothstep(.004,.008,stud))*resolved(.018);
+      c=mix(c,iron,channel);
+      rough=mix(rough,.74,channel);
+      h=mix(h,-.001-.002*slot,channel);
     }
   } else if (kind > 1.5 && kind < 2.5) {
     if (elena) c = elenaTile(lp, elenaHall, rough, h, glaze);
