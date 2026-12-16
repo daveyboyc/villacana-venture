@@ -1,4 +1,5 @@
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
+import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
 import bedsSouth from "../../../data/elena_south_beds.json";
@@ -1506,6 +1507,57 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           joint.y+range(bunches,-.23,.09));
         sprig(joint,end,false);
       }
+    }
+  }
+
+  // IMG_2342, 2286 and 2540. A thin green climber trails beneath
+  // CALLE ELENA, leaving white plaster between its arms. Its root,
+  // fork positions and low shrub spread are provisional.
+  {
+    const wall = walls.walls.find(w=>w.id===junction.sign.wall)!;
+    const [a,b] = wall.points;
+    const face = frameFrom(a as P2,[b[0]-a[0],b[1]-a[1]]);
+    const point = (s:number,y:number,gap:number) => {
+      const [x,z] = toWorld(face,s,-wall.thickness/2-gap);
+      return new THREE.Vector3(x,y,z);
+    };
+    const vine = mulberry32(23422286);
+    const cane = (p:THREE.Vector3,q:THREE.Vector3,r:number,t:number,n:number) => {
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,t);
+      const bud = new THREE.Vector3();
+      for (let j=0;j<Math.round(n*D);j++) {
+        bud.lerpVectors(p,q,vine());
+        const tone=green(vine,1).multiplyScalar(range(vine,.85,1.72));
+        place(leafS,bud.x,bud.y,bud.z,range(vine,.44,2.62),
+          j*2.4,range(vine,-.8,.8),range(vine,.041,.083),tone);
+      }
+    };
+    const foot=point(1.76,.064,.29), elbow=point(1.65,.52,.139);
+    const fork=point(1.71,.93,.115), split=point(1.44,1.34,.136);
+    cane(foot,elbow,.026,.019,8);
+    cane(elbow,fork,.019,.014,16);
+    cane(fork,split,.014,.009,25);
+    const arms: [THREE.Vector3,P2[]][] = [
+      [split,[[1.18,1.42],[.92,1.38],[.66,1.49],[.46,1.51],[.26,1.43]]],
+      [split,[[1.23,1.24],[.95,1.30],[.62,1.25],[.41,1.18],[.22,1.08]]],
+      [fork,[[1.35,.84],[1.12,.87],[.92,.76],[.58,.69]]],
+      [elbow,[[1.42,.62],[1.15,.60],[.94,.52]]],
+    ];
+    for(const [base,arm] of arms) {
+      let p=base;
+      for(const [i,[s,y]] of arm.entries()) {
+        const q=point(s,y,range(vine,.11,.195));
+        cane(p,q,.009-.0014*i,.006-.001*i,i===0 ? 19 : 10);
+        const tip=point(s+.04,y+range(vine,-.07,.054),range(vine,.20,.26));
+        cane(q,tip,.003,.001,12);
+        p=q;
+      }
+    }
+    // A few leafy basal shoots beside the lawn, well clear of the lid.
+    for(let i=0;i<31;i++) {
+      const root=point(range(vine,1.42,1.95),.07,range(vine,.255,.36));
+      const tip=point(range(vine,1.16,2.17),range(vine,.24,.56),range(vine,.15,.56));
+      cane(root,tip,.007,.002,23);
     }
   }
 
