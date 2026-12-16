@@ -93,14 +93,24 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   // IMG_2328/2539/2540. Filter only the two pebbled lid tops.
   // The fine grains average .499 and .622 after the stone threshold.
   // Retain a little larger-scale variation as the fine chips disappear.
+  float lidTone = 1.;
   float bay = min(abs(across+.535),abs(across+.175));
   if (wn.y>.99 && abs(wp.y-.006)<.0001 && abs(dot(offset,axis)+.84)<.1641 && bay<.1641) {
+    // Provisional weathering in the binder. Keep the coarser patches
+    // visible after the individual chips merge, then filter these too.
+    float patchiness = (vnoise(wp*16.)-.5)*(1.-smoothstep(.026,.090,footprint));
+    // Staining inside the iron. Spread the same falloff over a wider
+    // strip at grazing angles, preserving its integrated darkness.
+    float inset = .164-max(bay,abs(dot(offset,axis)+.84));
+    float width = .016+.20*footprint;
+    float stain = (1.-smoothstep(0.,width,inset))*.011/width;
+    lidTone = (.78+.67*patchiness)*(1.-stain);
     grit = mix(grit,.499,smoothstep(.001,.005,footprint));
     float chips = (smoothstep(.20,.66,vnoise(wp*102.))-.622)*(1.-smoothstep(.005,.018,footprint));
-    float pebbles = (smoothstep(.20,.66,vnoise(wp*43.))-.622)*(1.-smoothstep(.011,.052,footprint));
-    stone = mix(stone,.622+.53*chips+.24*pebbles,smoothstep(.0015,.008,footprint));
+    float pebbles = (smoothstep(.20,.66,vnoise(wp*43.))-.622)*(1.-smoothstep(.011,.041,footprint));
+    stone = mix(stone,.622+.35*chips+.56*pebbles,smoothstep(.0015,.008,footprint));
   }
-  s.albedo = mix(vec3(.138,.127,.11),vec3(.66,.64,.58),stone)*(.82+.40*grit);
+  s.albedo = mix(vec3(.138,.127,.11),vec3(.66,.64,.58),stone)*(.82+.40*grit)*lidTone;
   s.rough=.94;
   s.height=.001*(grit+stone);
   return s;
