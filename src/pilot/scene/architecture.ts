@@ -1575,14 +1575,76 @@ export function buildArchitecture(M: Mats): Architecture {
       sides(fill,fill.map(()=>soil),fill.length);
       B.coir.horizontal(fill,soil);
     }
-    for(let k=0;k<9;k++){
-      const a = w*(2*k/9-1);
-      fbox(B.timberDark,front,a,a+2*w/9-0.003,-0.115,-0.086,garden.rise,garden.rise+garden.doorHeight);
+    // IMG_2196/2287. Four inset boards, broad rails and a narrow stepped
+    // lining. The solid leaf behind the seams hides the white garden wall.
+    {
+      const base=garden.rise, head=base+garden.doorHeight;
+      const leaf=w-.054, panel=leaf-.077;
+      const wood=B.timberDark, seed=wood.seed;
+      fbox(wood,front,-w,w,-.103,-.086,base,head);
+      for(let i=0;i<4;i++){
+        const a=panel*(i*.5-1);
+        wood.seed=.17+i*.23;
+        fbox(wood,front,a+.0015,a+panel*.5-.0015,-.114,-.101,base+.009,head-.084);
+      }
+      wood.seed=seed;
+      for(const sign of [-1,1]){
+        const stile=(lo:number,hi:number,c:number,h:number) =>
+          fbox(wood,front,sign>0?lo:-hi,sign>0?hi:-lo,c,-.101,base,h);
+        stile(panel,leaf,-.13,head-.079);
+        stile(leaf+.004,w,-.125,head-.046);
+        stile(leaf+.012,leaf+.027,-.137,head-.061);
+      }
+      fbox(wood,front,-w,w,-.125,-.101,head-.046,head);
+      fbox(wood,front,-leaf-.027,leaf+.027,-.137,-.101,head-.061,head-.046);
+      wood.horizontal(rectRing(front,-leaf-.027,leaf+.027,-.137,-.103),head-.061,false);
+      for(const [lo,hi] of [[base+.009,base+.124],[base+.67,base+.819],[head-.168,head-.079]]){
+        fbox(wood,front,-panel,panel,-.13,-.112,lo,hi);
+        wood.horizontal(rectRing(front,-panel,panel,-.13,-.114),lo,false);
+      }
+
+      // Negative along is the viewer's right. Lever above a round pull.
+      const latch=-leaf+.041, level=base+.81;
+      fbox(B.ironB,front,latch-.017,latch+.017,-.141,-.128,level-.126,level+.058);
+      fbox(B.ironB,front,latch-.009,latch+.009,-.18,-.139,level-.009,level+.009);
+      fbox(B.ironB,front,latch-.012,latch+.079,-.184,-.17,level-.009,level+.009);
+      const [x,z]=toWorld(front,latch+.049,-.129);
+      const axis=new THREE.Vector3(-front.cx,0,-front.cz);
+      const turn=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),axis);
+      const pull=latheAt([[.03,0],[.03,.007],[.014,.014],[.013,.03],
+        [.027,.036],[.032,.053],[.025,.071],[0,.079]],0,0,0,16);
+      IRON_SMOOTH.push(pull.applyQuaternion(turn).translate(x,level-.091,z));
+
+      for(const a of [-w-garden.frame.width,w])
+        fbox(B.painted,front,a,a+garden.frame.width,-.15,.1,0,2.36);
+      fbox(B.painted,front,-w,w,-.15,.1,head,2.36);
+      B.painted.horizontal(rectRing(front,-w,w,-.15,-.125),head,false);
+      // Provisional 55 mm rise. Let the lower course tuck behind the
+      // wider upper course so their slightly different arcs stay closed.
+      const course=(width:number,depth:number,lo:number,hi:number,top:boolean) => {
+        const section=(i:number) => {
+          const a=width*(i/8-1), rise=.0275*(1+Math.cos(Math.PI*a/width));
+          const p=(c:number,y:number): [number,number,number] => {
+            const [x,z]=toWorld(front,a,c);
+            return [x,y+rise,z];
+          };
+          return [p(depth-.06,hi),p(-depth,hi),p(-depth,lo),p(depth-.06,lo)];
+        };
+        let left=section(0);
+        B.painted.quad(left[0],left[1],left[2],left[3]);
+        for(let i=1;i<=16;i++){
+          const right=section(i);
+          for(let j=top?0:1;j<4;j++){
+            const next=(j+1)%4;
+            B.painted.quad(left[j],right[j],right[next],left[next]);
+          }
+          left=right;
+        }
+        B.painted.quad(left[3],left[2],left[1],left[0]);
+      };
+      course(garden.frame.copingHalfWidth-.027,.177,2.30,2.346,false);
+      course(garden.frame.copingHalfWidth,.205,2.34,2.395,true);
     }
-    for (const a of [-w-garden.frame.width,w])
-      fbox(B.painted,front,a,a+garden.frame.width,-0.15,0.1,0,2.36);
-    fbox(B.painted,front,-0.55,0.55,-0.19,0.14,2.35,2.425);
-    fbox(B.ironB,front,0.21,0.27,-0.165,-0.11,1.31,1.37);
     const gardenWall=walls.walls.find(w=>w.id==="cervantes-north-garden-wall-west")!;
     const [end,start]=gardenWall.points as P2[];
     const wallFrame=frameFrom(start,[end[0]-start[0],end[1]-start[1]]);
