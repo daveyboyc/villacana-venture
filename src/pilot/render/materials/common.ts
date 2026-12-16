@@ -332,6 +332,26 @@ const INDIRECT = /* glsl */ `
     // Attenuate reflected light as less of the two portals is visible.
     float reveal = smoothstep(1.64,1.88,across)*(1.-smoothstep(2.16,2.58,across));
     iblIrradiance *= 1.-.56*reveal*wallFacing*inside*(1.-litEnd);
+    #if defined( ELENA_JAMB ) || defined( ELENA_LANDING ) || defined( ELENA_RAIL )
+      // IMG_2537. The north-west bay is centred 4.78 m from the east
+      // portal. Its white reveal sees the facing wall across the hall.
+      // Provisional diffuse return, fading into the arch and door stops.
+      float north = dot(rel,vec2(-axis.y,axis.x));
+      float doorway = smoothstep(4.13,4.37,east)*(1.-smoothstep(5.25,5.97,east))
+        *smoothstep(1.54,1.65,north)*(1.-smoothstep(2.58,2.63,north))
+        *smoothstep(.40,.49,vPWorld.y)*(1.-smoothstep(2.44,3.02,vPWorld.y));
+      float setback = smoothstep(1.66,2.59,north);
+      #ifdef ELENA_JAMB
+        float reflected = (20.-12.*setback)*(.58+.42*wallFacing);
+      #elif defined( ELENA_LANDING )
+        float reflected = 5.*max(nWorld.y,0.)*(1.-setback);
+      #else
+        // Preserve the darker seeded inset boards and catch the edge
+        // of the raised rails without lifting the glazing or the brass.
+        float reflected = vPSeed < 0. ? 0. : 1.7*setback*wallFacing;
+      #endif
+      iblIrradiance += returnLight*doorway*reflected*(1.-.42*foot);
+    #endif
     // IMG_2520. The shutters are recessed behind the white jamb.
     // Cut the view of the sky smoothly into both openings.
     float shade = (1.-smoothstep(.39,.46,abs(east-6.55)))
@@ -496,7 +516,9 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
       #endif`,
     );
     const lime = o.key === "stucco" || o.key === "stuccoWarm";
-    f = f.replace("#include <lights_fragment_maps>", lime ? "#define ELENA_LIME\n" + INDIRECT : INDIRECT);
+    const receiver = lime ? "ELENA_LIME" : o.key === "painted" ? "ELENA_JAMB"
+      : o.key === "terracotta" ? "ELENA_LANDING" : o.key === "timberDark" ? "ELENA_RAIL" : "";
+    f = f.replace("#include <lights_fragment_maps>", receiver ? `#define ${receiver}\n` + INDIRECT : INDIRECT);
     // Through a shaded opening the eye adapts to the hall. Integrate a
     // short, sunlit air column only beyond the nearer exit along each ray.
     // Uniform across materials, both directions and the full passage width.
