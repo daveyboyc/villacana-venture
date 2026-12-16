@@ -1633,6 +1633,9 @@ export function buildArchitecture(M: Mats): Architecture {
       const wall = side > 0 ? 1.36 : 1.15;
       box(B.painted,0.13,8.75,wall,wall+0.18,0,side > 0 ? 2.78 : 1.88);
       box(B.painted,0.13,8.75,wall-0.025,wall+0.205,1.87,1.94);
+      // Continue beneath the projecting trim past the jambs on both walls.
+      for (const edge of [wall-.025,wall+.18])
+        B.painted.horizontal(rectRing(GATE,.13,8.75,side*edge,side*(edge+.025)),1.87,false);
       const u = side > 0 ? 2.55 : 1.02;
       const w = side > 0 ? 1.62 : 1.07;
       box(B.timberDark,u,u+w,wall-0.03,wall,0.62,2.02);
@@ -1692,7 +1695,6 @@ export function buildArchitecture(M: Mats): Architecture {
         }
       }
       relief(B.painted,-jamb,jamb,0,1.87,0,.004);
-      B.painted.horizontal(rectRing(GATE,station-halfHead,station+halfHead,-1.15,-1.125),1.87,false);
       relief(B.painted,-offset+r,offset-r,0,1.87,.004,.022,.003);
       const turn = new THREE.Quaternion().setFromUnitVectors(
         new THREE.Vector3(0,1,0),new THREE.Vector3(GATE.cx,0,GATE.cz));
@@ -2281,6 +2283,13 @@ export function buildArchitecture(M: Mats): Architecture {
             B.stucco.obox(c0, c1, d[0], d[1], s1 - s0, 0.26, -0.02, h);
             B.painted.obox(c0, c1, d[0], d[1], s1 - s0 + 0.02, 0.32, h, h + 0.06);
             B.painted.obox(c0, c1, d[0], d[1], s1 - s0, 0.2, h + 0.06, h + 0.12);
+            // The projecting coping has no bottom in obox. Looking up
+            // at the lamp from the bend exposed a slit along its lip.
+            const frame = frameFrom([c0,c1],d);
+            const half = (s1-s0)/2;
+            const rim = rectRing(frame,-half-.01,half+.01,-.16,.16);
+            const bearing = rectRing(frame,-half,half,-.13,.13);
+            B.painted.horizontal(rim,h,false,undefined,[bearing]);
             undo?.();
             const pA: P2 = [a[0] + d[0] * s0 + n[0] * l.front, a[1] + d[1] * s0 + n[1] * l.front];
             const pB: P2 = [a[0] + d[0] * s1 + n[0] * l.front, a[1] + d[1] * s1 + n[1] * l.front];
