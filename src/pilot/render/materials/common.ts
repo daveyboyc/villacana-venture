@@ -359,8 +359,11 @@ const INDIRECT = /* glsl */ `
       // Keep the low wall climber behind the crown in shade.
       apron *= 1.-smoothstep(1.94,2.16,lawnSide)*(1.-smoothstep(2.80,3.02,vPWorld.y));
       float facing = dot(nWorld,vec3(.58,-.76,-.29));
-      float diffuse = .36+.64*max(facing,-ps.trans*facing);
-      iblIrradiance += laneSky*apron*diffuse*(3.2+8.*ps.trans)*smoothstep(.22,.68,uSunDir.y);
+      // IMG_2539/2540. The leaf undersides face the cream wall and
+      // sunlit clay. Use a broader, warmer return than the overhead sky.
+      float diffuse = .48+.52*max(facing,-ps.trans*facing);
+      vec3 reflected = laneSky*vec3(1.61,.84,.78);
+      iblIrradiance += reflected*apron*diffuse*(3.1+5.1*ps.trans)*smoothstep(.22,.68,uSunDir.y);
     }
     // IMG_2196/2287. The five tufts in the narrow garden trough see
     // the 45 cm limewashed bed behind them and the cheek by the steps.
