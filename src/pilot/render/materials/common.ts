@@ -384,6 +384,25 @@ const INDIRECT = /* glsl */ `
       float shade = (1.-clamp(g_sunVis,0.,1.))*smoothstep(.32,.68,uSunDir.y);
       iblIrradiance += laneSky*face*diffuse*shade*(3.*ps.trans);
     }
+    // IMG_2464/2265. Across the walk, the white rims return
+    // daylight to exposed tips below the wall climber. Fade back
+    // to the shaded bases and before the low cut next to the lamp.
+    if (ps.trans > 0. && vPWorld.y > .20 && vPWorld.y < 1.02 && uSunDir.y > .32) {
+      vec2 foot = vec2(${steps.foot.join(",")});
+      vec2 up = normalize(vec2(${steps.toward.join(",")}) - foot);
+      vec2 toLane = vec2(-up.y,up.x);
+      vec2 offset = vPWorld.xz-foot;
+      float along = dot(offset,up);
+      float depth = -dot(offset,toLane);
+      float front = smoothstep(-7.47,-6.64,along)*(1.-smoothstep(-4.76,-3.97,along))
+        *smoothstep(.88,.99,depth)*(1.-smoothstep(1.12,1.37,depth))
+        *smoothstep(.20,.43,vPWorld.y)*(1.-smoothstep(.79,1.02,vPWorld.y));
+      float facing = .94*dot(nWorld.xz,toLane)-.34*nWorld.y;
+      float diffuse = max(facing,-ps.trans*facing);
+      float tip = smoothstep(.12,.87,vPUv.y);
+      float shade = (1.-clamp(g_sunVis,0.,1.))*smoothstep(.32,.68,uSunDir.y);
+      iblIrradiance += laneSky*front*shade*tip*diffuse*diffuse*(3.6*ps.trans);
+    }
     // IMG_2539. The clipped corner above the raised planter sees the
     // pale kerb and the lane. Retain deep shade by the wall and soil.
     if (vPWorld.y > .45 && vPWorld.y < 1.43 && abs(vPWorld.x+151.43)<.91) {
