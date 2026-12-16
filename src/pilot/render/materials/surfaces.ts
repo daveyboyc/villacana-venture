@@ -148,6 +148,23 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       * (1. - smoothstep(0.,.18 + .36*streak,1.85-wp.y));
     drip = mix(drip,rain,southBed);
   }
+  // IMG_2197/2799. Behind the planted wall two recessed faces have
+  // separate sills. Use their mesh centres and slopes in the west frame.
+  if (ws>54.4 && ws<61.35 && yf>1.85 && yf<3.65 && dot(wn.xz,vec2(westDir.y,-westDir.x))>.98) {
+    bool nearBay=wo<5.65;
+    float dx=ws-(nearBay ? 55.796 : 60.131);
+    float plane=nearBay ? 5.4042-.0063*dx : 5.9044+.0151*dx;
+    float backing=(1.-smoothstep(.01,.04,abs(wo-plane)))
+      * smoothstep(54.4,55.1,ws)*(1.-smoothstep(60.65,61.35,ws))
+      * smoothstep(1.85,2.1,yf)*(1.-smoothstep(3.51,3.65,yf));
+    // Provisional faint runoff under the 1 m ledges only, strongest
+    // near their ends. Keep the blank plaster between openings clear.
+    float below=3.44-wp.y;
+    float edge=1.-smoothstep(.01,.095,abs(abs(dx)-.44));
+    float trace=.10*edge*smoothstep(0.,.025,below)
+      * (1.-smoothstep(.025,.12+.28*mid,below))*(1.-stain);
+    drip=mix(drip,trace,backing);
+  }
   base = mix(base, base * vec3(0.5, 0.43, 0.32), drip * 0.95);
   // patches where the limewash has flaked off: crisp-edged, slightly sunken, greyer render beneath
   float flakeN = fbm2(q * 2.4 + vPSeed * 11.0 + 31.0);
