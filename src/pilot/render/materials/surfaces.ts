@@ -1010,10 +1010,21 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       if (runoff>0.) {
         Tile cell=tileLattice(tileP-seedOffset,vec2(pitch),0.);
         float absorb=hash21(cell.id+vec2(.72,4.15));
-        float stain=vnoise2(p*7.5)+.17*(vnoise2(p*31.)-.5)*resolved(.06);
-        float stainMask=smoothstep(.51,.72,stain+.23*(absorb-.5));
-        float joint=1.-smoothstep(.008,.026,cell.edge);
-        float darken=runoff*max(.39*stainMask+.15*absorb,.35*joint);
+        // IMG_2342. Provisional damp band beside the lawn return,
+        // broken edges and a few splashes towards the grate.
+        vec2 seep=(sg-vec2(.53,.31))/vec2(.97,.68);
+        float reach=1.-smoothstep(.43,1.19,length(seep));
+        float grain=(vnoise2(p*31.)-.5)*resolved(.06);
+        float stain=vnoise2(p*7.5)+.29*grain+.15*(absorb-.5);
+        float aa=min(.28,4.*g_fw);
+        float patchMask=smoothstep(.565-aa,.645+aa,stain)*resolved(.21);
+        float mark=reach*(.52*patchMask+.055*absorb*resolved(.36));
+        float drop=min(length(sg-vec2(.133,.126))-.021,
+          min(length(sg-vec2(.158,.091))-.009,length(sg-vec2(.520,.193))-.013));
+        float splash=(1.-smoothstep(-g_fw,g_fw+.003,drop))*resolved(.023);
+        float joint=1.-smoothstep(.008-g_fw,.018+g_fw,cell.edge+.006*grain);
+        float wear=joint*(.34+.19*reach)*resolved(.046);
+        float darken=runoff*max(max(mark,.50*splash),wear);
         jc*=1.-darken*vec3(.87,1.,.97);
         jr*=1.-.13*darken;
       }
