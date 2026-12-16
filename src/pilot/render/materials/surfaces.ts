@@ -229,8 +229,13 @@ PS risePlaster(float across, float above, float course, float fw){
     scuff += .36*(1.-smoothstep(.0008,.0028+.4*fw,line))*detail
       *(1.-smoothstep(.08,.136,above));
   }
-  s.albedo = mix(vec3(.81,.74,.63),vec3(.95,.91,.83),crest);
-  s.albedo *= min(1.05,.93+.14*strokes+.22*grit-scuff);
+  // IMG_2286/2328. Coarser mineral deposits survive at walking
+  // distance. Keep them continuous on the face and the vertical lip.
+  float deposit = smoothstep(.47,.8,.72*wash+.28*strokes)
+                  *(1.-smoothstep(.025,.085,fw));
+  vec3 render = mix(vec3(.75,.635,.50),vec3(.46,.365,.265),deposit);
+  s.albedo = mix(render,vec3(.94,.88,.76),crest);
+  s.albedo *= max(.18,min(1.07,.84+.32*strokes+.33*grit-scuff));
   s.rough = .87-.09*crest+.06*scuff;
   s.height = .0014*wash+.0011*strokes+.0013*grit-.001*scuff;
   return s;
@@ -397,7 +402,7 @@ vec3 terracottaTile(vec2 p, float tsz, float salt, out float rough, out float h)
 float g_elenaClay = 0.;
 // Sun-bleached cotto, lime joints and dark pinholes at the lawn (IMG_2342).
 vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course,
-                  float lane, vec2 lanePixel, out float rough, out float h) {
+                  float lane, vec2 lanePixel, vec2 risePixel, out float rough, out float h) {
   Tile t=tileLattice(p,vec2(pitch),0.);
   float id=hash21(t.id+4.27);
   vec2 local=t.local+id*19.;
@@ -422,6 +427,8 @@ vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course,
   float aa=max(.001,g_fw*.55);
   float joint=(1.-smoothstep(.008-aa,.011+aa,edge))*resolved(.052);
   float lip=1.-smoothstep(.009,.022,edge);
+  float coverage=joint;
+  vec3 lime=vec3(.49,.45,.395)*(.75+.37*wear+.58*grain);
   // IMG_2286. The tread grid restarts at each nose. Give each inset
   // its own firing tone and broken pale edges, leaving the landing alone.
   if(flight>0. && (course==0. || t.id.x==0.)) {
@@ -432,9 +439,23 @@ vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course,
     float scuff=smoothstep(.65,.84,speck+.5+.16*grit)
                *(1.-smoothstep(.014,.032,edge));
     vec3 tone=vec3(.12,.17,.20)*(kiln-.5)+.24*speck+.28*grit;
-    clay=mix(clay,mix(clay*(1.+tone),vec3(.70,.49,.34),.43*scuff),flight);
+    // IMG_2265/2540. Redder inserts, dusty cuts and pale lime on
+    // the slope. Retain the darker mortar between the raised insets.
+    bool slope=course==0.;
+    vec3 fired=clay*(1.+tone)*(slope ? vec3(.80,.71,.64) : vec3(.73,.57,.48));
+    clay=mix(clay,mix(fired,vec3(.66,.44,.28),.52*scuff),flight);
+
+    // Integrate the existing 19 mm joints separately in each axis.
+    // Foreshortening of the rows must not erase the long seams.
+    vec2 span=risePixel*vec2(slope ? pitch/.41 : 1.,1.);
+    vec2 dist=min(t.uv,1.-t.uv)*pitch;
+    float width=.0095+(t.edge-edge)*resolved(.048);
+    vec2 stripe=clamp(min(vec2(2.*width),.5*span+width-dist)/span,0.,1.);
+    stripe=mix(stripe,vec2(.019/pitch),smoothstep(.25*pitch,.65*pitch,span));
+    coverage=mix(joint,1.-(1.-stripe.x)*(1.-stripe.y),flight);
+    vec3 binder=slope ? vec3(.66,.60,.49) : vec3(.36,.30,.23);
+    lime=mix(lime,binder*(1.+.38*speck+.46*grit+.32*grain),flight);
   }
-  vec3 lime=vec3(.49,.45,.395)*(.75+.37*wear+.58*grain);
   // IMG_2330. Dusty red cotto continues across all four columns.
   // Carry the soft variation through the old apron fade. Keep the
   // cross joints distinct at grazing angles without widening the grid.
@@ -450,10 +471,11 @@ vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course,
     vec2 stripe=clamp(min(vec2(2.*width),.5*lanePixel+width-dist)/lanePixel,0.,1.);
     stripe=mix(stripe,vec2(2.*width/pitch),smoothstep(.25*pitch,.65*pitch,lanePixel));
     joint=mix(joint,1.-(1.-stripe.x)*(1.-stripe.y),lane);
+    coverage=joint;
   }
   rough=mix(.73+.15*wear,.95,joint);
   h=(.00032*grain-.0007*pits-.0011*lip-.0016*joint)*resolved(.021);
-  return mix(clay*(1.-.23*lip),lime,joint);
+  return mix(clay*(1.-.23*lip),lime,coverage);
 }
 vec3 azulejo(vec2 u, float id){
   vec2 a = abs(u);
@@ -1003,7 +1025,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float channel=smoothstep(-2.34,-1.62,verge.x)*(1.-smoothstep(-.32,-.16,verge.x))
         *smoothstep(-1.072,-.79,verge.y)*(1.-smoothstep(.46,.76,verge.y));
       lane=max(lane,.55*channel);
-      vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,flight,course,lane,lanePixel,jr,jh);
+      vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,flight,course,lane,lanePixel,drainPixel,jr,jh);
       // IMG_2342. Irregular darker patches remain near the lawn.
       // Keep the aggregate border, covers and channel independent.
       float runoff=smoothstep(-.31,.25,sg.x)*(1.-smoothstep(1.18,2.04,sg.x))
@@ -1114,6 +1136,10 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       if (tileP.x < pitch) g_elenaClay=1.-surround;
       float contact = 1.-smoothstep(0.,.035,min(verge.y-.02,.78-verge.y));
       vec3 aggregate=vec3(.51,.46,.38)*(1.+.26*weather+.61*gravel+.54*chip);
+      // IMG_2265/2286. Darker aggregate along the planter side.
+      // Blend the first few centimetres into the original stone nose.
+      float exposed=smoothstep(.0,.06,tileP.x)*smoothstep(.57,.69,verge.y);
+      aggregate*=1.-exposed*(.24-.34*weather);
       c=mix(c,aggregate*(1.-.16*contact),surround);
       h=mix(h,.00036*chip+.00054*gravel,surround);
       rough=mix(rough,.91,surround);
