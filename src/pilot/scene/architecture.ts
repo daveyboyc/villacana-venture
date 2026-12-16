@@ -1647,7 +1647,16 @@ export function buildArchitecture(M: Mats): Architecture {
         box(B.ironG,u,u+w,wall-0.22,wall-0.18,y,y+0.028);
         for(const a of [u,u+w]) box(B.ironG,a-0.012,a+0.012,wall-0.2,wall,y,y+0.028);
       }
-      for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
+      // IMG_2201 places the troughs on the west only. Leave the east
+      // patio wall clear to grade (IMG_2363, 2974), closing the exposed
+      // underside of its sill and the tile overhang.
+      if (side < 0) {
+        const left = u-.065, right = u+w+.065;
+        B.painted.horizontal(rectRing(GATE,left,right,-wall,.22-wall),.51,false);
+        B.terra.horizontal(rectRing(GATE,left,right,.22-wall,.24-wall),.60,false);
+        B.terra.horizontal(rectRing(GATE,u-.08,left,-wall,.24-wall),.60,false);
+        B.terra.horizontal(rectRing(GATE,right,u+w+.08,-wall,.24-wall),.60,false);
+      } else for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
         box(B.painted,a-0.4,a+0.4,0.79,wall,0,0.31);
         box(B.coir,a-0.36,a+0.36,0.84,wall-0.05,0.31,0.32);
       }

@@ -548,12 +548,24 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       place(fanS,x,y,z,-tilt,yaw,roll,size,tone);
     }
   }
-  for(const side of [-1,1]) for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
-    const [x,z]=toWorld(GATE,a,side*0.97);
-    for(const offset of [-0.23,0,0.23]) for(let i=0;i<32;i++)
-      place(bladeS,x+offset*GATE.ax,0.313,z+offset*GATE.az,-range(planting,0.18,1.35),2.4*i,0,
-      range(planting,0.25,0.49),green(planting,2).multiplyScalar(i%4 ? 1 : 2.4));
-  }
+  // Only the west troughs are present (IMG_2201). Consume the original
+  // east draws first to preserve the shared planting stream.
+  const troughs = (side: number) => {
+    for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
+      const [x,z]=toWorld(GATE,a,side*0.97);
+      for(const offset of [-0.23,0,0.23]) for(let i=0;i<32;i++)
+        place(bladeS,x+offset*GATE.ax,0.313,z+offset*GATE.az,-range(planting,0.18,1.35),2.4*i,0,
+        range(planting,0.25,0.49),green(planting,2).multiplyScalar(i%4 ? 1 : 2.4));
+    }
+  };
+  const discardEast = checkpoint([bladeS.mats,bladeS.cols]);
+  troughs(-1);
+  // East was the first batch. Restore its instance ID offset before
+  // frond colour hashing so every retained blade keeps its original grain.
+  const offset = new Float32Array(bladeS.geo.getAttribute("position").count);
+  bladeS.geo.setAttribute("aSeed",new THREE.BufferAttribute(offset.fill(bladeS.mats.length),1));
+  discardEast();
+  troughs(1);
   const standard = lawn.trees[0];
   const [tx,tz] = standard.point;
   // Preserve the historic scatter sequence outside this lawn.
