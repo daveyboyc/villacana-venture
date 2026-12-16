@@ -549,24 +549,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       place(fanS,x,y,z,-tilt,yaw,roll,size,tone);
     }
   }
-  // Only the west troughs are present (IMG_2201). Consume the original
-  // east draws first to preserve the shared planting stream.
-  const troughs = (side: number) => {
-    for(const a of gateTroughs) {
-      const [x,z]=toWorld(GATE,a,side*0.97);
-      for(const offset of [-0.23,0,0.23]) for(let i=0;i<32;i++)
-        place(bladeS,x+offset*GATE.ax,0.313,z+offset*GATE.az,-range(planting,0.18,1.35),2.4*i,0,
-        range(planting,0.25,0.49),green(planting,2).multiplyScalar(i%4 ? 1 : 2.4));
-    }
-  };
-  const discardEast = checkpoint([bladeS.mats,bladeS.cols]);
-  troughs(-1);
-  // East was the first batch. Restore its instance ID offset before
-  // frond colour hashing so every retained blade keeps its original grain.
+  // IMG_2363/2974. Neither side carries agaves. The two former rows
+  // led the blade batch, each station with three fans of 32 blades.
+  // Preserve their colour IDs and five planting draws per blade
+  // (tilt, scale, RGB) without allocating the discarded instances.
+  const retired = 2 * gateTroughs.length * 3 * 32;
+  for (let i=0; i<retired*5; i++) planting();
   const offset = new Float32Array(bladeS.geo.getAttribute("position").count);
-  bladeS.geo.setAttribute("aSeed",new THREE.BufferAttribute(offset.fill(bladeS.mats.length),1));
-  discardEast();
-  troughs(1);
+  bladeS.geo.setAttribute("aSeed",new THREE.BufferAttribute(offset.fill(retired),1));
   const standard = lawn.trees[0];
   const [tx,tz] = standard.point;
   // Preserve the historic scatter sequence outside this lawn.
@@ -2950,6 +2940,69 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         }
       }
     }
+  }
+
+  // IMG_2974 and the west strip in IMG_2363. Olive clipping over the
+  // low white rims, with a taller woody climber beside the grille.
+  // Heights and fork placement provisional. Append after all existing
+  // scatter so previous leaf IDs, colours and sway remain unchanged.
+  {
+    const clip = mulberry32(29742363), buds = mulberry32(22012972);
+    const point = (a:number,c:number,y:number) => {
+      const [x,z] = toWorld(GATE,a,c);
+      return new THREE.Vector3(x,y,z);
+    };
+    const crown = (p:THREE.Vector3, radius:number, vine=false) => {
+      const squash = vine ? .98 : .84;
+      foliageMass(p.x,p.y,p.z,radius*.93,squash);
+      const count = Math.round(D*radius*radius*(vine ? 6300 : 8800));
+      const tint = range(clip,.87,1.21);
+      for (let i=0; i<count; i++) {
+        // Spend most leaves on the lane face and the top of the clip.
+        const up = range(buds,vine ? -.96 : -.49,1);
+        const theta = range(buds,-2.7,2.7);
+        const r = radius*range(buds,.84,1.01);
+        const side = Math.sqrt(1-up*up);
+        const da = side*Math.sin(theta), dc = -side*Math.cos(theta);
+        const x = da*GATE.ax+dc*GATE.cx, z = da*GATE.az+dc*GATE.cz;
+        const y = p.y+up*r*squash;
+        const tone = green(buds,vine ? 1 : 2).multiplyScalar(tint*(.91+.42*up));
+        tone.r *= vine ? 1.15 : 1.24;
+        const size = range(buds,.058,.088)*(vine ? 1.3 : 1)*Math.sqrt(.5/D);
+        const [a,c] = toLocal(GATE,p.x+x*r,p.z+z*r);
+        // Include wind in each tip radius. Reserve both tile ends and
+        // keep low leaves upright above the soil.
+        const reach = 1.10*size;
+        if (c-reach<.797 || c+reach>1.355 || (c+reach>1.11 && a+reach>2.46 && a-reach<4.26)) continue;
+        const pitch = Math.min(y<.41 ? 1.58 : Math.PI,Math.acos(up*.85+.15)+range(buds,-.6,.38));
+        place(hedgeS,p.x+x*r,y,p.z+z*r,pitch,
+          Math.atan2(x,z)+range(buds,-.72,.72),range(buds,-.85,.85),size,tone);
+      }
+    };
+    for (const a of gateTroughs) {
+      const height = range(clip,.425,.454);
+      for (const da of [-.275,0,.275]) {
+        // Keep the last shoulder beneath the projecting tile sill clear.
+        const sill = a+da>2.31 && a+da<2.7;
+        const p = point(a+da, sill ? .947 : range(clip,1.017,1.045),height+range(clip,-.009,.009));
+        crown(p,sill ? .116 : range(clip,.149,.164));
+        trunk(p.x,.315,p.z,p.x,p.y,p.z,.019,.01);
+      }
+    }
+    const shoot = (start:THREE.Vector3, a:number,c:number,y:number,r:number) => {
+      const end = point(a,c,y);
+      trunk(start.x,start.y,start.z,end.x,end.y,end.z,r,r*.7);
+      return end;
+    };
+    const root = shoot(point(4.62,1.19,.317),4.54,1.17,.73,.026);
+    const fork = shoot(root,4.72,1.115,1.04,.021);
+    const upper = shoot(fork,4.59,1.16,1.39,.015);
+    crown(shoot(root,4.76,1.047,.775,.011),.153,true);
+    crown(shoot(fork,4.935,1.084,1.18,.012),.14,true);
+    crown(shoot(fork,4.62,1.052,1.18,.012),.16,true);
+    crown(shoot(upper,4.785,1.086,1.405,.009),.135,true);
+    crown(shoot(upper,4.545,1.132,1.59,.011),.125,true);
+    crown(upper,.116,true);
   }
 
   // 4. Meshes.
