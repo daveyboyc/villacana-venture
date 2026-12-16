@@ -2098,6 +2098,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const face=new THREE.Triangle(), bud=new THREE.Vector3(), normal=new THREE.Vector3();
     const blade=new THREE.Vector3(), side=new THREE.Vector3(), axis=new THREE.Vector3();
     const pose=new THREE.Matrix4();
+    const skirt=mulberry32(228764);
     for(let j=0;j<pos.count;j+=3){
       face.setFromAttributeAndIndices(pos,j,j+1,j+2).getNormal(normal);
       const lane=-normal.x*gardenFrame.cx-normal.z*gardenFrame.cz;
@@ -2106,16 +2107,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const count=Math.floor(5400*Math.sqrt(D)*face.getArea()*exposure+tufts());
       for(let i=0;i<count;i++){
         bud.lerpVectors(face.a,face.b,tufts()).lerp(face.c,1-Math.sqrt(tufts()));
-        if(bud.y<.177) continue;
+        // IMG_2196/2539. Carry short shoots down the exposed side
+        // inside the kerb. Preserve the upper clip and its random draws.
+        const low=bud.y<.177;
+        if(low && (bud.y<.074 || lane<.15)) continue;
+        const leaves=low ? skirt : tufts;
         blade.set(0,1,0);
         if(Math.abs(normal.y)>.95) blade.set(1,0,0);
-        blade.cross(normal).normalize().applyAxisAngle(normal,tufts()*6.28)
-          .addScaledVector(normal,range(tufts,.29,.96)).normalize();
-        side.crossVectors(blade,normal).normalize().applyAxisAngle(blade,range(tufts,-.64,.64));
+        blade.cross(normal).normalize().applyAxisAngle(normal,leaves()*6.28)
+          .addScaledVector(normal,range(leaves,.29,.96)).normalize();
+        side.crossVectors(blade,normal).normalize().applyAxisAngle(blade,range(leaves,-.64,.64));
         pose.makeBasis(side,blade,axis.crossVectors(side,blade));
         const [a,c]=toLocal(gardenFrame,bud.x,bud.z);
-        const size=Math.min(range(tufts,.037,.059),.88*(a+1.356),.88*(-.818-c));
-        const tone=green(tufts,2).multiplyScalar(range(tufts,.65,1.31)
+        const size=Math.min(range(leaves,.037,.059),.88*(a+1.356),.88*(-.818-c));
+        const tone=green(leaves,2).multiplyScalar(range(leaves,.65,1.31)
           +.48*THREE.MathUtils.smoothstep(bud.y,.21,.39));
         tone.r*=1.23;
         tone.b*=.63;
