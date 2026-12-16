@@ -1537,6 +1537,44 @@ export function buildArchitecture(M: Mats): Architecture {
         fbox(B.terra,front,a,a+step.width/6-0.004,step.front,step.back-0.004,step.top-0.02,step.top);
       }
     }
+    // IMG_2196/2287. The east bed steps back around the bottom tread.
+    // Snap the millimetre-rounded survey to the actual step and jamb.
+    {
+      const {ring,height} = garden.eastPlanter;
+      const [, , [jog], [,face], [east]] = ring.map(([x,z]) => toLocal(front,x,z));
+      const [lower,middle,upper] = garden.steps;
+      const side = -middle.width/2;
+      const back = -garden.wallThickness/2;
+      const point = (a:number,c:number) => toWorld(front,a,c);
+      // Provisional 120 mm cheek runs to the back of the existing
+      // half-metre parapet. Leave the lower planted kerb in front clear.
+      const cheek = east+.12;
+      const outline = [
+        point(side,back), point(side,upper.front), point(side,middle.back-.004),
+        point(side,lower.back), point(-lower.width/2,lower.back),
+        point(jog,lower.back), point(jog,face+.03),
+        point(jog-.009,face+.009), point(jog-.03,face),
+        point(cheek,face), point(cheek,-1.119), point(east-.018,-1.119),
+        point(east-.018,back), point(-garden.wallWidth/2,back),
+      ];
+      // The door wall closes the last run. Butt against the
+      // tile edges, backing the 4 mm joint and the 20 mm step recess.
+      const sides = (path:P2[],bottom:number[],count:number) => {
+        for(let i=0;i<count;i++) {
+          const [x,z]=path[i], [u,v]=path[(i+1)%path.length];
+          const y=bottom[i] ?? -.012;
+          if(y>=height) continue;
+          B.painted.quad([x,y,z],[u,y,v],[u,height,v],[x,height,z]);
+        }
+      };
+      sides(outline,[upper.top,middle.top-.02,middle.top,lower.top-.02],outline.length-1);
+      const fill = [point(east+.10,face+.12),point(jog,face+.12),
+        point(jog,back-.09),point(east+.10,back-.09)];
+      B.painted.horizontal(outline,height,true,undefined,[fill]);
+      const soil=height-.065;
+      sides(fill,fill.map(()=>soil),fill.length);
+      B.coir.horizontal(fill,soil);
+    }
     for(let k=0;k<9;k++){
       const a = w*(2*k/9-1);
       fbox(B.timberDark,front,a,a+2*w/9-0.003,-0.115,-0.086,garden.rise,garden.rise+garden.doorHeight);
