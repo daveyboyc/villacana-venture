@@ -1916,7 +1916,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // The narrow trough in front of the right planter has low, sparse
   // cover. Provisional tufts just above the .20 m lane kerb.
   {
-    const growth=mulberry32(228719);
+    const growth=mulberry32(228719), tufts=mulberry32(228759);
     for (const [s,h] of [[-.756,.176],[-.851,.206],[-1.024,.189],[-1.149,.217],[-1.26,.18]]) {
       for (let i=0;i<9;i++) {
         const [x,z]=toWorld(gardenFrame,s+range(growth,-.021,.021),range(growth,-.974,-.935));
@@ -1928,12 +1928,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const pairs=Math.round(10*Math.sqrt(D));
         const yaw=growth()*6.28;
         for(let j=0;j<pairs;j++){
-          const t=.33+.67*(j+1)/pairs;
-          const size=range(growth,.038,.064);
+          const t=j===pairs-1 ? 1 : .33+.67*(j+range(tufts,.48,1))/pairs;
+          const size=range(growth,.034,.054);
           for(const side of [0,Math.PI]){
-            const tone=green(growth,2).multiplyScalar(.89+.69*t);
-            place(leafS,x+(u-x)*t,y*t,z+(v-z)*t,range(growth,.48,1.54),
-              yaw+side+j*1.46,range(growth,-.45,.45),size*(1.23-.42*t),tone);
+            const tone=green(growth,2).multiplyScalar((.62+.65*t)*range(tufts,.74,1.23));
+            tone.b*=.72;
+            const azimuth=yaw+side+j*1.46+range(tufts,-.37,.37);
+            place(leafS,x+(u-x)*t,y*t,z+(v-z)*t,range(growth,.37,1.52),
+              azimuth,range(growth,-.68,.68),size*(1.18-.31*t)*range(tufts,.72,1.08),tone);
           }
         }
       }
@@ -2277,7 +2279,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // taper and sparse copper tips are provisional. Keep its own stream.
   {
     const frame = gardenFrame;
-    const shoots = mulberry32(21962287);
+    const shoots = mulberry32(21962287), tips=mulberry32(2287591);
     const bush = new THREE.IcosahedronGeometry(1,4);
     const pos = bush.getAttribute("position");
     const clip = (t: number) => Math.sign(t)*Math.pow(Math.abs(t),.66);
@@ -2313,18 +2315,26 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         side.set(0,1,0);
         if(Math.abs(out.y)>.94) side.set(1,0,0);
         side.cross(out).normalize().applyAxisAngle(out,shoots()*Math.PI);
+        // IMG_2196. Pale tips occur in small sprays over a shaded
+        // olive interior. Vary neighbouring nodes together across each
+        // face, keeping the low leaves smaller inside the planter.
         const tip=THREE.MathUtils.smoothstep(root.y+range(shoots,-.108,.108),.68,1.32);
-        const tone=green(shoots,2).multiplyScalar(range(shoots,1.02,1.83)+.84*tip);
-        tone.r*=1.24+.32*tip;
-        if (root.y>1.17 && shoots()<.1) tone.setRGB(.68,.155,.041);
+        const flush=THREE.MathUtils.smoothstep(.55*out.y+.36*towardLane+range(tips,-.42,.42),-.25,.93);
+        const tone=green(shoots,2).multiplyScalar(range(shoots,.58,1.12)+.72*flush+.19*tip);
+        tone.r*=1.08+.34*flush;
+        tone.b*=.61;
+        if (root.y>1.17 && shoots()<.1) tone.setRGB(.37,.13,.036);
         for(const sign of [-1,1]){
-          blade.copy(side).multiplyScalar(sign).addScaledVector(out,range(shoots,.32,1.04));
-          blade.y+=range(shoots,-.19,.26)+.83*tip;
+          blade.copy(side).multiplyScalar(sign).applyAxisAngle(out,range(tips,-.51,.51))
+            .addScaledVector(out,range(shoots,.26,1.08));
+          blade.y+=range(shoots,-.27,.31)+.54*tip;
           blade.normalize();
-          across.crossVectors(blade,out).normalize().applyAxisAngle(blade,range(shoots,-.52,.52));
+          across.crossVectors(blade,out).normalize().applyAxisAngle(blade,range(shoots,-.78,.78));
           pose.makeBasis(across,blade,q.crossVectors(across,blade));
-          pose.scale(q.setScalar(range(shoots,.036,.062+.007*tip))).setPosition(root);
-          hedgeS.add(pose,tone.clone().multiplyScalar(range(shoots,.83,1.21)));
+          const length=range(shoots,.03,.051+.007*tip)*(.93+.18*flush)
+            *THREE.MathUtils.smoothstep(root.y,.39,.49);
+          pose.scale(q.set(length*range(tips,.68,1.05),length,length)).setPosition(root);
+          hedgeS.add(pose,tone.clone().multiplyScalar(range(shoots,.64,1.26)));
         }
       }
     }
