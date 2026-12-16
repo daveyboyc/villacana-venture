@@ -571,6 +571,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   ]);
   const gardenFrame = frameFrom(garden.origin as P2,garden.along as P2);
   const beds = archi.beds;
+  let lampGroundcover: THREE.BufferGeometry | undefined;
   let approachBed=false, southApproach=false, southReturn=false;
   let run = 0;
   for (let i = 0; i < beds.length; i++) {
@@ -625,6 +626,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const fc = [new THREE.Color(0.85, 0.8, 0.72), new THREE.Color(0.75, 0.22, 0.42), new THREE.Color(0.45, 0.3, 0.75), new THREE.Color(0.9, 0.55, 0.08)][Math.floor(mulberry32(zone * 31 + 7)() * 4)];
       if (w > 0.8 && i % 3 === 1) leafBall(b.x, 0.45, b.z, Math.min(0.5, w * 0.4), 180, 0, leafS, 0.08);
       leafBall(b.x, 0.18, b.z, gr, 150, 0, leafS, 0.07, { col: () => fc.clone().multiplyScalar(range(rng, 0.8, 1.1)), frac: 0.16, sc: flowerS, size: 0.026 });
+      if (b.lane==="cervantes" && Math.abs(rs+3.399)<.01 && Math.abs(rc+1.402)<.01)
+        lampGroundcover=cores[cores.length-1];
     }
     // 3D bed volume: mounded soil, then a self-shadowing shrub, a rosemary / lavender clump or an agave rosette,
     // and fallen bougainvillea petals and dry leaves along the kerb
@@ -2803,6 +2806,40 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           pose.scale(q.set(length*range(tips,.68,1.05),length,length)).setPosition(root);
           hedgeS.add(pose,tone.clone().multiplyScalar(range(shoots,.64,1.26)));
         }
+      }
+    }
+  }
+
+  // IMG_2464 and IMG_2265. A short run of olive tips bridges the
+  // red sprays and the lamp planting. Follow the exposed part of
+  // the existing mound, with provisional blade spread and tint.
+  // Append last to preserve the existing instance-based shader seeds.
+  if (lampGroundcover) {
+    const pos=lampGroundcover.getAttribute("position");
+    const bud=new THREE.Vector3(), normal=new THREE.Vector3(), face=new THREE.Triangle();
+    const blade=new THREE.Vector3(), side=new THREE.Vector3(), axis=new THREE.Vector3();
+    const pose=new THREE.Matrix4();
+    const tips=mulberry32(246422651);
+    for(let k=0;k<pos.count;k+=3){
+      face.setFromAttributeAndIndices(pos,k,k+1,k+2).getNormal(normal);
+      const lane=normal.x*RAMP.cx+normal.z*RAMP.cz;
+      const end=normal.x*RAMP.ax+normal.z*RAMP.az;
+      const count=Math.floor(2380*Math.sqrt(D)*face.getArea()*Math.max(end,lane,normal.y,0)+tips());
+      for(let j=0;j<count;j++){
+        bud.lerpVectors(face.a,face.b,tips()).lerp(face.c,1-Math.sqrt(tips()));
+        const [s,c]=toLocal(RAMP,bud.x,bud.z);
+        if (bud.y<.164 || c< -1.666 || s< -3.627) continue;
+        const tint=green(tips,2).multiplyScalar(range(tips,1.05,1.84)+.39*Math.max(0,normal.y));
+        tint.r*=1.23;
+        tint.b*=.78;
+        blade.set(0,1,0);
+        if(Math.abs(normal.y)>.94) blade.set(1,0,0);
+        blade.cross(normal).normalize().applyAxisAngle(normal,tips()*6.28)
+          .addScaledVector(normal,range(tips,.25,.98)).normalize();
+        side.crossVectors(blade,normal).normalize().applyAxisAngle(blade,range(tips,-.63,.63));
+        pose.makeBasis(side,blade,axis.crossVectors(side,blade));
+        const size=Math.min(range(tips,.059,.094),.88*(-c-.944));
+        hedgeS.add(pose.scale(axis.set(1.18*size,size,size)).setPosition(bud),tint);
       }
     }
   }
