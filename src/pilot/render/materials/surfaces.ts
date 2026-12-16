@@ -863,7 +863,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float rim=fraction.z-fraction.y;
       float seam=(1.-smoothstep(.001,.004,abs(fract(verge.y/.465)-.5)*.465))*bars;
       // Provisional dark, weathered iron. Keep the polished edges subdued.
-      vec3 iron=vec3(.098,.077,.064)*(.73+.45*grit+.48*rim)*(1.-.94*slot)*(1.-.8*seam);
+      // IMG_2342 suggests brown oxidation on the resolved ribs.
+      vec3 iron=mix(vec3(.098,.077,.064),vec3(.142,.085,.054),bars)*(.73+.45*grit+.48*rim)*(1.-.94*slot)*(1.-.8*seam);
       float stud=length(vec2(abs(verge.x)-.061,mod(verge.y+.2325,.465)-.2325));
       iron+=vec3(.16,.135,.1)*(1.-smoothstep(.004,.008,stud))*resolved(.018);
       c=mix(c,iron,channel);
@@ -1601,6 +1602,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float stem = max(abs(matP.x)-.009,matP.y+.13);
       c = mix(c,dye*(.67+f),1.-smoothstep(-aa,aa,min(seal,stem)));
     }
+  }
+  // IMG_2197/2799. Provisional contact shade where the trained pair
+  // intersects the soil at y=.138. Keep it off vertical kerbs and mats.
+  if (wn.y > .9 && abs(wp.y-.138)<.002) {
+    float stemA = 1.-smoothstep(.066,.174,distance(q,vec2(-143.58727,53.67084)));
+    float stemB = 1.-smoothstep(.044,.145,distance(q,vec2(-143.42179,53.60127)));
+    s.ao *= 1.-.25*max(stemA,stemB);
   }
   s.albedo = c;
   s.rough = 0.98;
