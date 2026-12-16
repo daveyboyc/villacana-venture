@@ -568,6 +568,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       .flatMap(sc=>[sc.mats,sc.cols]),
     ...(visualOnly ? [] : [obstacles,emitters]),cores,mounds,trunks,palmTrunks,hedgeCores,wires.idx
   ]);
+  const gardenFrame = frameFrom(garden.origin as P2,garden.along as P2);
   const beds = archi.beds;
   let run = 0;
   for (let i = 0; i < beds.length; i++) {
@@ -580,6 +581,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const [station, lateral] = toLocal(WALK, b.x, b.z);
     const portalBed = b.lane === "elena-north" && Math.abs(station + 2.86) < .12 && Math.abs(lateral) < 2.42;
     const undo=portalBed ? discardPlant(true) : b.lane==="cervantes" && (mouth || replaceBeds(b.x,b.z)) ? discardPlant() : undefined;
+    // IMG_2196/2287. The two generic plantings at the garden door
+    // straddled the raised planter. Fit the outer clump to the adjoining
+    // bed, and the low ground cover to the strip inside the existing
+    // kerb. Keep the original scatter, including every random draw.
+    const [ga,gc] = toLocal(gardenFrame,b.x,b.z);
+    const besideDoor = b.lane==="cervantes" && Math.abs(gc+.60)<.10 && ga> -1.8 && ga< -.97;
+    const firstLeaf=leafS.mats.length, firstFlower=flowerS.mats.length;
+    const firstCore=cores.length, firstMound=mounds.length;
     const prev = beds[i - 1];
     const contiguous = prev && prev.lane === b.lane && Math.hypot(prev.x - b.x, prev.z - b.z) < 0.9;
     run = contiguous ? run + 1 : 0;
@@ -716,6 +725,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     } else {
       // low mounded ground cover
       leafBall(b.x, 0.18, b.z, 0.3, 90, 0, leafS, 0.07);
+    }
+    if (besideDoor) {
+      const low = ga> -1.4;
+      const [x,z] = low ? toWorld(gardenFrame,-1.08,-.956) : toWorld(gardenFrame,-1.88,-.60);
+      const size = low ? .29 : .63;
+      const fit = new THREE.Matrix4().makeScale(size,size,size)
+        .setPosition(x-size*b.x,low ? .088 : .025,z-size*b.z);
+      for (const geo of [...cores.slice(firstCore),...mounds.slice(firstMound)]) geo.applyMatrix4(fit);
+      for (const leaf of [...leafS.mats.slice(firstLeaf),...flowerS.mats.slice(firstFlower)]) leaf.premultiply(fit);
     }
     undo?.();
   }
@@ -1484,16 +1502,18 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // yellow-green shrub grows above the existing lower sprays. Heights,
   // taper and sparse copper tips are provisional. Keep its own stream.
   {
-    const frame = frameFrom(garden.origin as P2,garden.along as P2);
+    const frame = gardenFrame;
     const shoots = mulberry32(21962287);
     const bush = new THREE.IcosahedronGeometry(1,4);
     const pos = bush.getAttribute("position");
-    const clip = (t: number) => Math.sign(t)*Math.pow(Math.abs(t),.48);
+    const clip = (t: number) => Math.sign(t)*Math.pow(Math.abs(t),.66);
     for (let i=0;i<pos.count;i++) {
       const u=pos.getX(i), v=pos.getY(i), w=pos.getZ(i);
-      const wave=.013*Math.sin(9*u+13*w+7*v);
-      const [x,z]=toWorld(frame,-1+clip(u)*(.304+wave),-.43+clip(w)*(.187+wave));
-      pos.setXYZ(i,x,.854+clip(v)*(.496+wave)+.027*u,z);
+      const wave=.018*Math.sin(7*u+9*w+5*v);
+      const taper=1-.24*THREE.MathUtils.smoothstep(v,-.36,.91);
+      const [x,z]=toWorld(frame,-1-.035*v+clip(u)*(.278+wave)*taper,
+        -.43+clip(w)*(.157+wave)*taper);
+      pos.setXYZ(i,x,.824+clip(v)*(.474+wave)-.044*u+.028*w,z);
     }
     bush.computeVertexNormals();
     cores.push(bush);
@@ -1504,11 +1524,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       root.lerp(q.fromBufferAttribute(pos,k+2),1-Math.sqrt(shoots()));
       if (root.y < .46) continue;
       const tip = THREE.MathUtils.smoothstep(root.y,.78,1.4);
-      const tone = green(shoots,2).multiplyScalar(range(shoots,.68,1.46)+.48*tip);
-      tone.r*=1.33;
-      if (root.y>1.28 && shoots()<.08) tone.setRGB(.38,.092,.034);
-      place(hedgeS,root.x,root.y,root.z,range(shoots,.12,1.66),
-        i*2.4,range(shoots,-.75,.75),range(shoots,.033,.065),tone);
+      const tone = green(shoots,2).multiplyScalar(range(shoots,1.25,2.08)+1.42*tip);
+      tone.r*=1.55;
+      if (root.y>1.21 && shoots()<.13) tone.setRGB(.68,.155,.041);
+      // Upright fresh tips break up the outline above darker old growth.
+      place(hedgeS,root.x,root.y,root.z,range(shoots,.12,1.66)-.37*tip,
+        i*2.4,range(shoots,-.75,.75),range(shoots,.042,.077+.024*tip),tone);
     }
   }
 
