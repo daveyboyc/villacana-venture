@@ -247,14 +247,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     s.height += (.0011*(grain-.5) + .0014*(scrape-.5))*detail - .002*chip;
     s.rough = .78 + .12*chip - .09*edge;
   }
-  // IMG_2196 and 2287. Only the low vertical returns between the two
-  // planted beds. Use the existing limewash grain to break the tide line.
-  if (wp.y < .451 && abs(wn.y) < .1 && abs(wp.x+153.675) < 2.2) {
+  // IMG_2196 and 2287. The three private steps and planted returns.
+  if (wp.y < .451 && abs(wp.x+153.675) < 2.2) {
     vec2 entry = wp.xz-vec2(-153.675,55.486);
     vec2 run = vec2(-.85866534,.51253667);
     float a = dot(entry,run);
     float depth = dot(entry,vec2(-run.y,run.x));
-    if (a > -1.36 && a < 1.581 && depth > -1.121 && depth < -.379) {
+    if (abs(wn.y) < .1 && a > -1.36 && a < 1.581 && depth > -1.121 && depth < -.379) {
       // Three 150 mm courses capped with 20 mm clay. The first tread
       // is wider, with a short white cheek at each end of the second.
       float course = floor((depth+1.04)/.33+.5);
@@ -277,6 +276,20 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       s.albedo *= 1.-vec3(.17,.21,.25)*age*(.26+.74*damp);
       s.height += .00038*(speck-.5)*detail;
       s.rough += .075*age;
+    }
+    // Dull earth-coloured mortar 3 mm below the clay. Match the inset
+    // bed and its vertical edges, leaving the painted riser tops white.
+    if (abs(a) < .60 && wp.y > .129 && wn.y > -.1) {
+      float tread = floor(wp.y/.15+.5);
+      float recess = .15*tread-wp.y;
+      float front = -1.04+.33*(tread-1.);
+      float back = min(front+.33,-.09);
+      if (abs(a) < (tread < 1.5 ? .5992 : .4992)
+          && depth > front+.0018 && depth < back-.0008
+          && recess > .0028 && recess < (wn.y > .9 ? .0032 : .0202)) {
+        s.albedo *= vec3(.31,.205,.14);
+        s.rough = .93;
+      }
     }
   }
   return s;
