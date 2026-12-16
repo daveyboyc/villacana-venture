@@ -212,6 +212,8 @@ For the lamp and steps run `VIEWS=fit2539,fit2540,near2540,down2265,gardenLampLo
 
 - IMG_2327 and IMG_2540 show two rows of red quarry tiles per private tread. Use the relative widths in IMG_2196 and IMG_2287 to fit seven tiles across the bottom step and six across each higher step. The 145–171 mm pitches, 4 mm mortar joints, 3 mm recess, matte red finish and slight firing variation are provisional. The corner cut continues the bottom rear tile and ends flush at the rear lip. Preserve the existing step heights and private boundary.
 
+- IMG_2196, IMG_2286 and IMG_2540 guide the provisional extent of the midday opening. Keep the 3.1 m centre and fade to 7 m, tied to the positions of walls, plants and paving. Exclude sky. Neither the daylight gain nor its extent is a measured exposure. Check the approach and return, especially the upper landing and leaves against the sky.
+
 ### Optional survey to refine estimates
 
 Use the shared covered-hall request in #398. Record the ramp to the pots and back, one wall per direction. Keep both arches, threshold edges, ceiling and mat in overlapping shots. Include the pitch between adjacent grout joints with a ruler and the rise from the finished passage floor to a sill. Measure differing sills separately. Look through each arch. From the public side of the west arch capture both outer posts, centre pier, floor at their bases, lintel, upper openings, roof and tree together from two level positions a known number of tiles apart laterally. Avoid faces, names and private interiors. The reported uncertainty for IMG_2537 is 19 m and even the 3.2 m for IMG_2522 exceeds the 2.66 m separation of the bay centres. Keep the 0.60 m panel offset provisional.
