@@ -997,6 +997,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       // returns to the original south paving between 6 and 9.96 m.
       float lane=mouth ? smoothstep(.95,1.45,sg.x)*smoothstep(-.99,-.94,sg.y)
           *(1.-smoothstep(.66,.71,sg.y)) : 0.;
+      // IMG_2539/2540. A deeper red run of clay meets the iron grate.
+      // Follow the same grid; the lighter garden apron continues beside it.
+      float channel=smoothstep(-2.34,-1.62,verge.x)*(1.-smoothstep(-.32,-.16,verge.x))
+        *smoothstep(-1.072,-.79,verge.y)*(1.-smoothstep(.46,.76,verge.y));
+      lane=max(lane,.55*channel);
       vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,flight,course,lane,lanePixel,jr,jh);
       // IMG_2342. Irregular darker patches remain near the lawn.
       // Keep the aggregate border, covers and channel independent.
