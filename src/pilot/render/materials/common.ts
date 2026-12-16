@@ -305,6 +305,20 @@ const INDIRECT = /* glsl */ `
     iblIrradiance += laneSky*hedge*ps.trans*(17.+28.*backSky);
   }
   #ifdef ELENA_UNDERPLANT
+    // IMG_2196/2287. The five tufts in the narrow garden trough see
+    // the 45 cm limewashed bed behind them and the cheek by the steps.
+    if (ps.trans > 0. && vPWorld.y < .31 && abs(vPWorld.x+152.33) < .49) {
+      vec2 entry = vPWorld.xz-vec2(-153.675,55.486);
+      vec2 run = vec2(-.85866534,.51253667);
+      vec2 inward = vec2(-run.y,run.x);
+      float acrossBed = abs(dot(entry,run)+1.);
+      float depth = abs(dot(entry,inward)+.95);
+      float trough = (1.-smoothstep(.345,.38,acrossBed))*(1.-smoothstep(.09,.14,depth))
+        *smoothstep(.035,.155,vPWorld.y)*(1.-smoothstep(.26,.31,vPWorld.y));
+      float facing = dot(nWorld.xz,.75*inward+.27*run)+.60*nWorld.y;
+      float scattered = .35+.65*max(facing,-ps.trans*facing);
+      iblIrradiance += laneSky*trough*scattered*ps.trans*(1.2+9.*max(uSunDir.y,0.));
+    }
     // IMG_2197/2799. The seven low shrubs opposite Elena sit 1.15 m
     // beyond the crossing (station 39.07). Keep the soil line dark.
     if (station>39.95 && station<40.95 && lateral<2.55 && vPWorld.y<.74) {
