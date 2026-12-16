@@ -1815,7 +1815,11 @@ export function buildArchitecture(M: Mats): Architecture {
             const o = l.front + 0.13;
             const c0 = a[0] + d[0] * ((s0 + s1) / 2) + n[0] * o;
             const c1 = a[1] + d[1] * ((s0 + s1) / 2) + n[1] * o;
-            const undo = l.id==="cervantes" && replaceBeds(c0,c1)
+            // IMG_2342/2540. The surveyed west garden wall in buildSouth
+            // already closes the end of this ramp segment. The final
+            // 0.824 m generated return and both caps cross the plaques.
+            const plaqueReturn=i===2 && side<0 && Math.abs(s0-4.2)<.01 && s1===len;
+            const undo = l.id==="cervantes" && (plaqueReturn || replaceBeds(c0,c1))
               ? checkpoint([B.stucco.idx,B.painted.idx]) : undefined;
             const h = 1.85;
             B.stucco.obox(c0, c1, d[0], d[1], s1 - s0, 0.26, -0.02, h);
