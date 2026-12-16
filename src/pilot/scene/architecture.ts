@@ -429,6 +429,82 @@ function downpipe(B: Builders, box: Box6, u: number, H: number): void {
   box(B.painted, u + 0.16, u + 0.42, 0, 0.09, 0.55, 0.88);
 }
 
+/** IMG_2196 and 2287, the single registry edge above the stepped garden door. */
+function gardenUpper(p: P2, q: P2): boolean {
+  return Math.hypot(p[0]+154.24,p[1]-50.96) < .001 && Math.hypot(q[0]+157.84,q[1]-53.13) < .001;
+}
+
+// Recess the pair into 6265201UF1366N_part4. Provisional widths and arch
+// rise from IMG_2196. The climber hides the sills, kept near the old level.
+function gardenCasements(B: Builders, e: Pick<EdgeInfo,"p"|"d"|"n"|"len"|"H">): void {
+  const box = edgeBox(e);
+  const pt = (u: number, y: number, o = 0): [number,number,number] =>
+    [e.p[0]+u*e.d[0]+o*e.n[0], y, e.p[1]+u*e.d[1]+o*e.n[1]];
+  const sill = 3.45, spring = 4.62, rise = .10, back = -.17;
+  const width = .76, right = .98, left = right+width+.18;
+  const face = (a: number, b: number, bottomA: number, bottomB = bottomA, top = e.H) => {
+    B.stucco.quadUV(pt(b,bottomB),pt(a,bottomA),pt(a,top),pt(b,top),
+      [e.len-b,bottomB],[e.len-a,bottomA],[e.len-a,top],[e.len-b,top]);
+  };
+  face(0,e.len,-.02,-.02,sill);
+  face(0,right,sill);
+  face(right+width,left,sill);
+  face(left+width,e.len,sill);
+  for (const a of [right,left]) {
+    const b = a+width;
+    B.stucco.quad(pt(a,sill,back),pt(a,sill),pt(a,spring),pt(a,spring,back));
+    B.stucco.quad(pt(b,sill),pt(b,sill,back),pt(b,spring,back),pt(b,spring));
+    box(B.painted,a,b,back,.018,sill-.036,sill);
+    B.painted.quad(pt(a,sill-.036),pt(a,sill-.036,.018),pt(b,sill-.036,.018),pt(b,sill-.036));
+    const crown = (t: number) => spring+4*rise*t*(1-t);
+    for (let i=0;i<12;i++) {
+      const u = a+width*i/12, v = a+width*(i+1)/12;
+      const y = crown(i/12), z = crown((i+1)/12);
+      face(u,v,y,z);
+      B.stucco.quad(pt(u,y,back),pt(u,y),pt(v,z),pt(v,z,back));
+      B.timberDark.quad(pt(v,spring-.04,back),pt(u,spring-.04,back),pt(u,y,back),pt(v,z,back));
+    }
+    B.glass.quad(pt(b,sill,back),pt(a,sill,back),pt(a,spring-.04,back),pt(b,spring-.04,back));
+    box(B.timberDark,a,b,back,-.08,spring-.055,spring-.024);
+    B.timberDark.quad(pt(a,spring-.055,back),pt(a,spring-.055,-.08),pt(b,spring-.055,-.08),pt(b,spring-.055,back));
+    for (const u of [a,b-.032]) box(B.timberDark,u,u+.032,back,-.08,sill,spring-.055);
+
+    // The inner leaf of the right opening folds out in both views. Follow
+    // IMG_2196 for the closed pair on the left. Each blade slopes outwards.
+    const leaf = .345, lo = sill+.014, hi = spring-.059;
+    for (const inner of [false,true]) {
+      const angle = inner && a === right ? .96 : 0;
+      const c = Math.cos(angle), s = Math.sin(angle);
+      const origin = inner ? b-.033-leaf*c : a+.033;
+      const depth = -.073+leaf*s;
+      const panel = (u: number,y: number,o: number) => pt(origin+u*c+o*s,y,depth-u*s+o*c);
+      const [x,,z] = panel(0,0,0);
+      const wood = edgeBox({p:[x,z],d:[e.d[0]*c-e.n[0]*s,e.d[1]*c-e.n[1]*s],
+        n:[e.n[0]*c+e.d[0]*s,e.n[1]*c+e.d[1]*s]});
+      const hinge = inner ? b-.033 : a+.033;
+      for (const y of [lo+.12,hi-.17]) box(B.ironB,hinge-.011,hinge+.011,-.092,-.052,y,y+.05);
+      const rail = .036;
+      const bar = (u: number,v: number,y: number,h: number) => {
+        wood(B.timber,u,v,-.019,.019,y,h);
+        B.timber.quad(panel(u,y,-.019),panel(u,y,.019),panel(v,y,.019),panel(v,y,-.019));
+      };
+      bar(0,rail,lo,hi);
+      bar(leaf-rail,leaf,lo,hi);
+      const mid = (lo+hi)/2;
+      for (const [y,h] of [[lo,lo+.05],[mid-.03,mid+.03],[hi-.05,hi]]) bar(rail,leaf-rail,y,h);
+      for (const base of [lo+.05,mid+.03]) {
+        for (let i=0;i<11;i++) {
+          const y = base+.003+i*.041;
+          const u = rail, v = leaf-rail;
+          B.timber.quad(panel(v,y,.015),panel(u,y,.015),panel(u,y+.032,-.014),panel(v,y+.032,-.014));
+          B.timberDark.quad(panel(u,y,.015),panel(v,y,.015),panel(v,y+.026,-.014),panel(u,y+.026,-.014));
+          B.timberDark.quad(panel(u,y+.026,-.014),panel(v,y+.026,-.014),panel(v,y+.032,-.014),panel(u,y+.032,-.014));
+        }
+      }
+    }
+  }
+}
+
 /** Side / rear walls that still face open ground: shuttered windows with deep reveals and sills, upper casements. */
 function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
   const box = edgeBox(e);
@@ -461,13 +537,16 @@ function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
       reja(B, box, uc, 0.5, 1.45, 1.95, 0.1);
     }
     if (twoStorey && rng() < 0.85) {
-      windowUnit(B, box, uc, 0.8, 3.55, 4.75);
-      if (rng() < 0.5) {
-        shutter(B, box, uc - 0.98, uc - 0.56, 3.56, 4.74, 0.0, B.shutterG);
-        shutter(B, box, uc + 0.56, uc + 0.98, 3.56, 4.74, 0.0, B.shutterG);
-      } else {
-        shutter(B, box, uc - 0.41, uc - 0.01, 3.56, 4.74, 0.03, B.timber);
-        shutter(B, box, uc + 0.01, uc + 0.41, 3.56, 4.74, 0.03, B.timber);
+      const folded = rng() < 0.5; // Keep the vent and pipe draws stable on the fitted face.
+      if (!gardenUpper(e.p,e.q)) {
+        windowUnit(B, box, uc, 0.8, 3.55, 4.75);
+        if (folded) {
+          shutter(B, box, uc - 0.98, uc - 0.56, 3.56, 4.74, 0.0, B.shutterG);
+          shutter(B, box, uc + 0.56, uc + 0.98, 3.56, 4.74, 0.0, B.shutterG);
+        } else {
+          shutter(B, box, uc - 0.41, uc - 0.01, 3.56, 4.74, 0.03, B.timber);
+          shutter(B, box, uc + 0.01, uc + 0.41, 3.56, 4.74, 0.03, B.timber);
+        }
       }
     }
     if (rng() < 0.3) vent(B, box, uc + 0.9, 0.3);
@@ -782,7 +861,8 @@ export function buildArchitecture(M: Mats): Architecture {
         // wall faces outward along n
         const [chain, cross] = toLocal(evaAxis,(p[0]+q[0])/2,(p[1]+q[1])/2);
         const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
-        finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
+        if (gardenUpper(p,q)) gardenCasements(B,{p,d,n,len,H});
+        else finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
