@@ -356,6 +356,8 @@ const INDIRECT = /* glsl */ `
       float apron = smoothstep(2.7,3.6,along)*(1.-smoothstep(4.22,5.02,along))
         *smoothstep(.16,.72,lawnSide)*(1.-smoothstep(2.45,3.05,lawnSide))
         *smoothstep(2.4,2.74,vPWorld.y)*(1.-smoothstep(3.58,4.2,vPWorld.y));
+      // Keep the low wall climber behind the crown in shade.
+      apron *= 1.-smoothstep(1.94,2.16,lawnSide)*(1.-smoothstep(2.80,3.02,vPWorld.y));
       float facing = dot(nWorld,vec3(.58,-.76,-.29));
       float diffuse = .36+.64*max(facing,-ps.trans*facing);
       iblIrradiance += laneSky*apron*diffuse*(3.2+8.*ps.trans)*smoothstep(.22,.68,uSunDir.y);
