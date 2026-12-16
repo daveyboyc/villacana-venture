@@ -4,6 +4,7 @@ import north from "../../../data/elena_north.json";
 import bedsSouth from "../../../data/elena_south_beds.json";
 import { lawns } from "./south";
 import { onPoolDeck } from "./poolPlan";
+import garden from "../../../data/cervantes_garden_door.json";
 import lawn from "../../../data/junction_lawns.json";
 import { frameFrom, toWorld, toLocal, type P2 } from "../util/geom";
 import * as THREE from "three";
@@ -1476,6 +1477,38 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           joint.y+range(bunches,-.23,.09));
         sprig(joint,end,false);
       }
+    }
+  }
+
+  // IMG_2196 and 2287. Right of the raised garden door, a clipped
+  // yellow-green shrub grows above the existing lower sprays. Heights,
+  // taper and sparse copper tips are provisional. Keep its own stream.
+  {
+    const frame = frameFrom(garden.origin as P2,garden.along as P2);
+    const shoots = mulberry32(21962287);
+    const bush = new THREE.IcosahedronGeometry(1,4);
+    const pos = bush.getAttribute("position");
+    const clip = (t: number) => Math.sign(t)*Math.pow(Math.abs(t),.48);
+    for (let i=0;i<pos.count;i++) {
+      const u=pos.getX(i), v=pos.getY(i), w=pos.getZ(i);
+      const wave=.013*Math.sin(9*u+13*w+7*v);
+      const [x,z]=toWorld(frame,-1+clip(u)*(.304+wave),-.43+clip(w)*(.187+wave));
+      pos.setXYZ(i,x,.854+clip(v)*(.496+wave)+.027*u,z);
+    }
+    bush.computeVertexNormals();
+    cores.push(bush);
+    const root = new THREE.Vector3(), q = new THREE.Vector3();
+    for (let i=0;i<Math.round(1750*D);i++) {
+      const k = 3*Math.floor(shoots()*pos.count/3);
+      root.fromBufferAttribute(pos,k).lerp(q.fromBufferAttribute(pos,k+1),shoots());
+      root.lerp(q.fromBufferAttribute(pos,k+2),1-Math.sqrt(shoots()));
+      if (root.y < .46) continue;
+      const tip = THREE.MathUtils.smoothstep(root.y,.78,1.4);
+      const tone = green(shoots,2).multiplyScalar(range(shoots,.68,1.46)+.48*tip);
+      tone.r*=1.33;
+      if (root.y>1.28 && shoots()<.08) tone.setRGB(.38,.092,.034);
+      place(hedgeS,root.x,root.y,root.z,range(shoots,.12,1.66),
+        i*2.4,range(shoots,-.75,.75),range(shoots,.033,.065),tone);
     }
   }
 
