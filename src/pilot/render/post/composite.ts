@@ -212,7 +212,9 @@ void main(){
   // shoulder. Keep dark timber and contact shadows off the daylight lift.
   if (uCourt > 0.0) {
     // Use the meter before the exposure slider, sharpening or bloom.
-    float sunlit = smoothstep(0.05, 0.19, luma(raw) * meter);
+    // A narrow linear ramp exaggerates wear on clay and stone. Blend
+    // over several exposure stops to retain variation within each tile.
+    float sunlit = smoothstep(-6.35, -2.6, log2(max(luma(raw) * meter, 1e-5)));
     col *= mix(1.0, fall, uCourt) * exp2(1.55 * uCourt * sunlit);
   }
   // white balance cooled at the low end to keep the amber of the sun

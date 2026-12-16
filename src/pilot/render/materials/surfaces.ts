@@ -383,7 +383,7 @@ vec3 terracottaTile(vec2 p, float tsz, float salt, out float rough, out float h)
   return c;
 }
 // Sun-bleached cotto, lime joints and dark pinholes at the lawn (IMG_2342).
-vec3 junctionClay(vec2 p, float pitch, out float rough, out float h) {
+vec3 junctionClay(vec2 p, float pitch, float apron, out float rough, out float h) {
   Tile t=tileLattice(p,vec2(pitch),0.);
   float id=hash21(t.id+4.27);
   vec2 local=t.local+id*19.;
@@ -397,6 +397,11 @@ vec3 junctionClay(vec2 p, float pitch, out float rough, out float h) {
   vec3 clay=mix(vec3(.372,.185,.15),vec3(.56,.288,.202),id);
   clay=mix(clay,vec3(.69,.51,.38),.08+.36*wash);
   clay*=(.8+.4*wear+.18*grain)*(1.-.65*pits-.21*dark);
+  // IMG_2196 / 2287. Light worn faces at the garden steps, with most
+  // colour change between slabs. Keep the relief, grid and joints intact.
+  vec3 biscuit=mix(vec3(.55,.293,.19),vec3(.69,.402,.261),id);
+  biscuit*=.93+.14*wear+.07*grain-.22*pits-.04*dark;
+  clay=mix(clay,mix(biscuit,vec3(.74,.53,.39),.08*wash),apron);
   float edge=t.edge+.003*grain+.004*(vnoise2(p*47.)-.5);
   float aa=max(.001,g_fw*.55);
   float joint=(1.-smoothstep(.008-aa,.011+aa,edge))*resolved(.052);
@@ -933,7 +938,9 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     }
     if(localFinish>0.) {
       float jr,jh;
-      vec3 jc=junctionClay(tileP-seedOffset,pitch,jr,jh);
+      float gardenApron=(1.-smoothstep(1.55,3.2,length(p-vec2(-152.,58.8))))
+          *(1.-smoothstep(-.65,-.10,verge.x));
+      vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,jr,jh);
       c=mix(c,jc,localFinish);
       rough=mix(rough,jr,localFinish);
       h=mix(h,jh,localFinish);
