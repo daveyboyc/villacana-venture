@@ -247,6 +247,38 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     s.height += (.0011*(grain-.5) + .0014*(scrape-.5))*detail - .002*chip;
     s.rough = .78 + .12*chip - .09*edge;
   }
+  // IMG_2196 and 2287. Only the low vertical returns between the two
+  // planted beds. Use the existing limewash grain to break the tide line.
+  if (wp.y < .451 && abs(wn.y) < .1 && abs(wp.x+153.675) < 2.2) {
+    vec2 entry = wp.xz-vec2(-153.675,55.486);
+    vec2 run = vec2(-.85866534,.51253667);
+    float a = dot(entry,run);
+    float depth = dot(entry,vec2(-run.y,run.x));
+    if (a > -1.36 && a < 1.581 && depth > -1.121 && depth < -.379) {
+      // Three 150 mm courses capped with 20 mm clay. The first tread
+      // is wider, with a short white cheek at each end of the second.
+      float course = floor((depth+1.04)/.33+.5);
+      float width = course < .5 ? .60 : .50;
+      float above = wp.y-.15*course;
+      bool riser = abs(a) < width+.001 && abs(depth+1.04-.33*course) < .001
+        && above <= .131 && dot(wn.xz,vec2(run.y,-run.x)) > .99;
+      float seat = 0.;
+      bool innerSide = a*dot(wn.xz,run) < -.49;
+      if (innerSide && abs(a) < .501) seat = .30;
+      else if (abs(a) < .601 && (innerSide || abs(depth+.71) < .001)) seat = .15;
+      float base = riser ? above : wp.y-seat;
+      float under = riser ? 1.-smoothstep(.002,.038,.13-above) : 0.;
+      float corner = riser ? 1.-smoothstep(.006,.058,width-abs(a)) : 0.;
+      float speck = vnoise2(q*vec2(19.,56.));
+      float age = smoothstep(.27,.73,.52*n+.48*speck);
+      float damp = 1.-smoothstep(.009,.055+.052*age,base);
+      float seam = 1.-smoothstep(.002,.034,base);
+      s.albedo *= 1.-.23*seam-.17*under-.11*corner;
+      s.albedo *= 1.-vec3(.17,.21,.25)*age*(.26+.74*damp);
+      s.height += .00038*(speck-.5)*detail;
+      s.rough += .075*age;
+    }
+  }
   return s;
 }`,
   });
