@@ -287,6 +287,14 @@ const INDIRECT = /* glsl */ `
       float strength = 4.*smoothstep(0.,.56,uSunDir.y);
     #else
       float strength = 3.2*(1.-clamp(g_sunVis,0.,1.));
+      #ifdef ELENA_CROSSING
+        // IMG_2286: canopy shade on the sloping clay is deeper than
+        // shade on the stone. Use the mesh normal, unaffected by tile relief.
+        float rampY = normalize(vPNormal).y;
+        if (rampY > .97 && rampY < .99 && ascent >= 0. && sideRise < .02) {
+          strength *= 1.-.78*smoothstep(.36,.64,uSunDir.y);
+        }
+      #endif
       flight *= smoothstep(.74,.97,max(nWorld.y,-dot(nWorld.xz,climb)));
     #endif
     iblIrradiance += laneSky*flight*strength*(.24+.76*max(uSunDir.y,0.));
