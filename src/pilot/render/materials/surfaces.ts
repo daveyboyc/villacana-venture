@@ -87,6 +87,14 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float foot = 1.0 - smoothstep(tideY - tw, tideY + tw, yf);
   float tide = (1.0 - smoothstep(0.0, 0.035 + tw, abs(yf - tideY))) * 0.7;
   if(westWall){ foot*=.15; tide*=.12; }
+  // IMG_2197/2799. The solid wall opposite Elena has no sills. Its
+  // repaired face spans ws 55.19–60.29. Feather onto both neighbours
+  // while leaving the backing building and reverse face untouched.
+  float southBed = vert * (1. - smoothstep(.02,.08,abs(wo-1.90)))
+    * smoothstep(53.9,55.,ws) * (1. - smoothstep(60.4,61.18,ws))
+    * (1. - smoothstep(1.85,1.97,wp.y));
+  foot *= 1. - .68*southBed;
+  tide *= 1. - .72*southBed;
   float footMott = 0.75 + 0.5 * fbm2(q * vec2(4.0, 9.0) + 2.0);
   base = mix(base, base * vec3(0.36, 0.3, 0.22) * footMott, foot * vert);
   base = mix(base, vec3(0.4, 0.3, 0.18), tide * 0.7 * vert);
@@ -132,6 +140,14 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float topRun = smoothstep(0.55, 0.85, vnoise2(vec2(q.x * 5.0, 3.0 + vPSeed * 7.0))) * smoothstep(1.4, 2.6, yf) * (1.0 - smoothstep(2.6, 3.2, yf));
   topRun *= 0.5 + 0.5 * vnoise2(vec2(q.x * 9.0, q.y * 1.2));
   if(!westWall) drip = max(drip, topRun * vert);
+  // Provisional short rain traces under the 1.85 m coping. World
+  // coordinates keep the runoff continuous across the mesh joints.
+  if (southBed > 0.) {
+    float streak = vnoise2(vec2(ws * 6., 3.));
+    float rain = .32 * smoothstep(.4,.85,streak)
+      * (1. - smoothstep(0.,.18 + .36*streak,1.85-wp.y));
+    drip = mix(drip,rain,southBed);
+  }
   base = mix(base, base * vec3(0.5, 0.43, 0.32), drip * 0.95);
   // patches where the limewash has flaked off: crisp-edged, slightly sunken, greyer render beneath
   float flakeN = fbm2(q * 2.4 + vPSeed * 11.0 + 31.0);
