@@ -1220,26 +1220,70 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const tip=THREE.MathUtils.smoothstep(v,.35,1);
       const turn=1-THREE.MathUtils.smoothstep(u,-1,-.74);
       const s=1.63+1.49*u+turn*(.093*w*w+.06*tip);
-      const c=1.284+w*(.235-.042*tip-.046*turn)+.013*Math.sin(9*s+v);
-      const h=1.29-.15*turn+.044*Math.sin(s*5+w)+.024*Math.cos(13*s-w)-.047*w*w;
+      // Blend into the taller clipped run at 3.10 m. Spread the
+      // lower shoots just behind the sloping white rim (IMG_2540).
+      const join=THREE.MathUtils.smoothstep(s,2.02,3.10);
+      const crest=1.29-.15*turn+.044*Math.sin(s*5+w)+.024*Math.cos(13*s-w)-.047*w*w;
+      const h=THREE.MathUtils.lerp(crest,1.46,join);
+      const y=v===-1 ? -.01 : .24+(h-.24)*(.5+.5*v);
+      const rim=THREE.MathUtils.clamp(.235+.2*s,.425,.835);
+      const skirt=1-THREE.MathUtils.smoothstep(y-rim,.03,.35);
+      const trim=1.284+w*(.235-.042*tip-.046*turn)+.013*Math.sin(9*s+v);
+      const face=THREE.MathUtils.lerp(trim,1.23+.245*w,join);
+      const c=THREE.MathUtils.lerp(face,.984+.009*Math.sin(13*s),skirt*Math.max(0,-w));
       const [x,z]=toWorld(RAMP,s,c);
-      pos.setXYZ(i,x,v===-1 ? -.01 : .24+(h-.24)*(.5+.5*v),z);
+      pos.setXYZ(i,x,y,z);
     }
     core.computeVertexNormals();
     cores.push(core);
-    const p=new THREE.Vector3(), q=new THREE.Vector3();
-    for(let i=0;i<Math.round(3100*D);i++){
-      const j=3*Math.floor(fringe()*pos.count/3);
-      p.fromBufferAttribute(pos,j).lerp(q.fromBufferAttribute(pos,j+1),fringe());
-      p.lerp(q.fromBufferAttribute(pos,j+2),1-Math.sqrt(fringe()));
-      const [s,c]=toLocal(RAMP,p.x,p.z);
-      if (p.y<Math.min(.87,Math.max(.45,.26+.20*s)) || (c>1.4 && p.y<1.1)) continue;
-      const tone=green(fringe,1).multiplyScalar(range(fringe,.8,1.8));
-      place(hedgeS,p.x,p.y,p.z,range(fringe,.4,2.42),i*2.4,fringe()*6.28,
-        range(fringe,.042,.084),tone);
-      if (p.y>1.01 && c<1.26 && fringe()<.067) {
-        for(let k=0;k<4;k++) place(flowerS,p.x,p.y,p.z,fringe()*6,k*2.4,fringe()*6,
-          range(fringe,.022,.042),new THREE.Color(.35,.48,.91));
+    // IMG_2286. Expose individual overlapping blades on the outer
+    // face and round end. Uniform sampling over the box facets concentrated
+    // the leaves underneath. Use their actual area and outward normal.
+    const p=new THREE.Vector3(), q=new THREE.Vector3(), r=new THREE.Vector3();
+    const normal=new THREE.Vector3(), blade=new THREE.Vector3(), edge=new THREE.Vector3();
+    const root=new THREE.Vector3(), pose=new THREE.Matrix4();
+    const side=new THREE.Vector3(), axis=new THREE.Vector3();
+    const sprouts=mulberry32(25402286), flowers=mulberry32(22862541);
+    const tri=new THREE.Triangle(p,q,r);
+    for (let j=0;j<pos.count;j+=3) {
+      p.fromBufferAttribute(pos,j);
+      q.fromBufferAttribute(pos,j+1);
+      r.fromBufferAttribute(pos,j+2);
+      tri.getNormal(normal);
+      const lane=-normal.x*RAMP.cx-normal.z*RAMP.cz;
+      const end=-normal.x*RAMP.ax-normal.z*RAMP.az;
+      const exposure=Math.max(.08,lane,end*1.52,normal.y*.55);
+      const count=Math.floor(685*Math.sqrt(D)*tri.getArea()*exposure+fringe());
+      for (let i=0;i<count;i++) {
+        root.lerpVectors(p,q,fringe()).lerp(r,1-Math.sqrt(fringe()));
+        const [s,c]=toLocal(RAMP,root.x,root.z);
+        if (root.y<Math.min(.87,Math.max(.45,.26+.2*s))) continue;
+        // Paired blades fan in the tangent plane. Vary the lift and
+        // roll locally so the clipped outline breaks into soft tips.
+        edge.set(0,1,0);
+        if (Math.abs(normal.y)>.94) edge.set(1,0,0);
+        edge.cross(normal).normalize().applyAxisAngle(normal,sprouts()*Math.PI);
+        const light=THREE.MathUtils.smoothstep(root.y,.58,1.37);
+        const join=THREE.MathUtils.smoothstep(s,2.16,3.1);
+        const tone=green(sprouts,sprouts()<.26*(1-join) ? 2 : 1)
+          .multiplyScalar((range(sprouts,.86,1.51)+.28*light)*(1-.27*join));
+        for(const sign of [-1,1]){
+          blade.copy(edge).multiplyScalar(sign).addScaledVector(normal,range(sprouts,.27,.83));
+          blade.y+=range(sprouts,-.21,.16)+.25*light;
+          blade.normalize();
+          side.crossVectors(blade,normal).normalize()
+            .applyAxisAngle(blade,range(sprouts,-.62,.62));
+          pose.makeBasis(side,blade,axis.crossVectors(side,blade));
+          // Include the full blade gust envelope at the rim.
+          const reach=.89*(c-.921);
+          pose.scale(axis.setScalar(Math.min(reach,range(sprouts,.049,.09)))).setPosition(root);
+          hedgeS.add(pose,tone.clone().multiplyScalar(range(sprouts,.79,1.18)));
+        }
+        if(root.y>1.01 && c<1.26 && flowers()<.031){
+          const blue=new THREE.Color(.35,.48,.91).multiplyScalar(range(flowers,.81,1.13));
+          for(let k=0;k<4;k++) place(flowerS,root.x,root.y,root.z,flowers()*6,k*2.4,
+            flowers()*6,range(flowers,.024,.043),blue);
+        }
       }
     }
   }
