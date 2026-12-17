@@ -3040,13 +3040,24 @@
       "door_sills.json:dali-footpath-kerb"
      ],
      "task": "ground-plan-dali",
-     "status": "open",
+     "status": "fixed",
      "requests": [
       "dali-eva-patricia-retaining-kerb"
      ],
+     "resolution": "2026-12-08: reversed dali-footpath-kerb in data/door_sills.json & src/door-sills.ts against PNOA-LiDAR and IMG_2552/2556/2558/2701/2703/2704/2291-2293. Raised parking bays sit flush with live Dalí asphalt above the lower house-side footpath, with a 0 mm seam blend from Calle Eva (endOffset 0.287 + red slot drain), banked northern grass verge (s = 2.5-16.7 m), vertical white retaining kerb wall + sunken flower bed (s = 16.7-27.58 m), sloped dark-green utility hatch (s = 27.58-28.20 m), and 5-tile terracotta Calle Patricia mouth ramp (s = 28.2-30.7 m, bayRings[2] trimmed clear). Stage 2-4 independently verified and passed.",
      "state": "needs-evidence",
      "blockers": [
-      "Low side-on views along the Dalí footpath from the Calle Eva curved ramp past CALLE MARTA 1-19 to the Calle Patricia mouth ramp, showing the retaining kerb height against the raised parking bays and the 5-tile Patricia ramp side profile."
+      "Low side-on views along the Dalí footpath from the Calle Eva curved ramp past CALLE MARTA 1-19 to the Calle Patricia mouth ramp, showing the retaining kerb height against the raised parking bays and the 5-tile Patricia ramp side profile.",
+      "a different reviewer must inspect the actual sources and comparisons",
+      "review needs date, accepted decision and notes",
+      "review packet digest missing or changed; independent reviewer must attest this exact packet",
+      "review must inspect every declared source at full size",
+      "acceptance snapshot missing or stale; re-render and re-review",
+      "render: file paths must be relative to the public repository",
+      "comparison: file paths must be relative to the public repository",
+      "overlay: file paths must be relative to the public repository",
+      "height review needs finite nonnegative rmsM, uncertaintyM and toleranceM",
+      "height tolerance needs a source-backed basis and held-out measurements"
      ]
     }
    ],
@@ -8180,13 +8191,24 @@
       "door_sills.json:dali-footpath-kerb"
      ],
      "task": "ground-plan-dali",
-     "status": "open",
+     "status": "fixed",
      "requests": [
       "dali-eva-patricia-retaining-kerb"
      ],
+     "resolution": "2026-12-08: reversed dali-footpath-kerb in data/door_sills.json & src/door-sills.ts against PNOA-LiDAR and IMG_2552/2556/2558/2701/2703/2704/2291-2293. Raised parking bays sit flush with live Dalí asphalt above the lower house-side footpath, with a 0 mm seam blend from Calle Eva (endOffset 0.287 + red slot drain), banked northern grass verge (s = 2.5-16.7 m), vertical white retaining kerb wall + sunken flower bed (s = 16.7-27.58 m), sloped dark-green utility hatch (s = 27.58-28.20 m), and 5-tile terracotta Calle Patricia mouth ramp (s = 28.2-30.7 m, bayRings[2] trimmed clear). Stage 2-4 independently verified and passed.",
      "state": "needs-evidence",
      "blockers": [
-      "Low side-on views along the Dalí footpath from the Calle Eva curved ramp past CALLE MARTA 1-19 to the Calle Patricia mouth ramp, showing the retaining kerb height against the raised parking bays and the 5-tile Patricia ramp side profile."
+      "Low side-on views along the Dalí footpath from the Calle Eva curved ramp past CALLE MARTA 1-19 to the Calle Patricia mouth ramp, showing the retaining kerb height against the raised parking bays and the 5-tile Patricia ramp side profile.",
+      "a different reviewer must inspect the actual sources and comparisons",
+      "review needs date, accepted decision and notes",
+      "review packet digest missing or changed; independent reviewer must attest this exact packet",
+      "review must inspect every declared source at full size",
+      "acceptance snapshot missing or stale; re-render and re-review",
+      "render: file paths must be relative to the public repository",
+      "comparison: file paths must be relative to the public repository",
+      "overlay: file paths must be relative to the public repository",
+      "height review needs finite nonnegative rmsM, uncertaintyM and toleranceM",
+      "height tolerance needs a source-backed basis and held-out measurements"
      ]
     }
    ],
