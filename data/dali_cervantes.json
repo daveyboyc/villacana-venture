@@ -513,12 +513,12 @@
           189.65
         ],
         [
-          -152.93,
-          151.36
+          -149.925,
+          157.236
         ],
         [
-          -155.797,
-          152.757
+          -152.792,
+          158.633
         ],
         [
           -136.743,
@@ -544,7 +544,7 @@
         ]
       ]
     ],
-    "bayRingsTrust": "Separate valid outlines preserve all original bay runs; seaward turning area south of z=216.1 has no parking bays (IMG_2281, IMG_2282, IMG_2296, IMG_2989). Legacy ring retained for compatibility."
+    "bayRingsTrust": "Separate valid outlines preserve all original bay runs; seaward turning area south of z=216.1 has no parking bays (IMG_2281, IMG_2282, IMG_2296, IMG_2989), and bayRings[2]'s north edge is trimmed south of the Calle Patricia mouth ramp (IMG_2701, IMG_2293, 5 Dec 2026). Legacy ring retained for compatibility."
   },
   "barriers": [
     {

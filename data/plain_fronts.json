@@ -447,6 +447,71 @@
     "IMG_2296.jpg",
     "IMG_2989.jpg"
    ]
+  },
+  {
+   "id": "dali-north-arch-bay",
+   "box": [
+    -196.0,
+    59.5,
+    -191.5,
+    64.2
+   ],
+   "facing": [
+    -0.89,
+    0.45
+   ],
+   "noPorches": true,
+   "noOpenings": true,
+   "trust": "IMG_2477 and IMG_2478 show the west face of 6265201UF1366N_part2 as a moulded semicircular passage archway with pyramidal finials, upper recessed balcony loggia and barrel-tile eaves; suppress auto-generated generic doors/porches here so our photo-matched passage-archway asset sits cleanly on the face.",
+   "evidence": [
+    "IMG_2477.jpg",
+    "IMG_2478.jpg"
+   ]
+  },
+  {
+   "id": "dali-marta-west-face",
+   "box": [
+    -165.0,
+    130.0,
+    -152.5,
+    150.5
+   ],
+   "facing": [
+    -0.89,
+    0.45
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "IMG_2291, IMG_2292, IMG_2556, IMG_2558, IMG_2701 and IMG_2703 show the west face of 6264401UF1366S_part3 (CALLE MARTA 1-19): moulded passage archway, wrought-iron rejas windows and upper Juliette balconies flush on the white facade with no projecting generic porch roofs overhanging the narrow Dalí footpath.",
+   "evidence": [
+    "IMG_2291.jpg",
+    "IMG_2292.jpg",
+    "IMG_2556.jpg",
+    "IMG_2558.jpg",
+    "IMG_2701.jpg",
+    "IMG_2703.jpg"
+   ]
+  },
+  {
+   "id": "dali-patricia-jorge-west-face",
+   "box": [
+    -148.0,
+    158.0,
+    -132.5,
+    182.0
+   ],
+   "facing": [
+    -0.89,
+    0.45
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "IMG_2293, IMG_2700 and IMG_2699 show the west face of 6264601UF1366S_part1 south of Calle Patricia behind stepped white planter boxes and white garden walls with dark-timber upper verandas and arched shuttered windows, and no generic projecting ground-floor porch roofs.",
+   "evidence": [
+    "IMG_2293.jpg",
+    "IMG_2700.jpg",
+    "IMG_2699.jpg"
+   ]
   }
  ],
  "parapets": [

@@ -1,0 +1,520 @@
+{
+  "id": "dali-frontages",
+  "name": "Calle Pintor Dalí · stepped street-side planter boxes, garden boundary walls and photographed facade features",
+  "area": "dali",
+  "reviewedAt": "2026-12-05",
+  "evidence": [
+    "IMG_2477.jpg",
+    "IMG_2478.jpg",
+    "IMG_2291.jpg",
+    "IMG_2292.jpg",
+    "IMG_2293.jpg",
+    "IMG_2556.jpg",
+    "IMG_2558.jpg",
+    "IMG_2699.jpg",
+    "IMG_2700.jpg",
+    "IMG_2701.jpg",
+    "IMG_2703.jpg",
+    "IMG_2704.jpg"
+  ],
+  "trust": "Photo-supported along the photographed Dalí stretches (north arch IMG_2477-2478, CALLE MARTA 1-19 IMG_2291-2292/2556/2558/2701/2703-2704, Patricia-to-Jorge stepped planter boxes and white garden walls IMG_2293/2699/2700). Unphotographed s=0-75 m northern stretch and W1-W3 patios are intentionally left untouched pending open photo requests.",
+  "planters": [
+    {
+      "id": "dali-patricia-planter-1",
+      "name": "Pintor Dalí · stepped white planter box 1 south of Calle Patricia",
+      "ring": [
+        [-149.09, 158.83],
+        [-147.18, 162.57],
+        [-146.55, 162.25],
+        [-148.46, 158.51]
+      ],
+      "height": 0.42,
+      "evidence": ["IMG_2293.jpg", "IMG_2700.jpg"],
+      "trust": "Raised white plastered kerb planter box at the back of the parking bay immediately south of Calle Patricia (IMG_2293, IMG_2700)."
+    },
+    {
+      "id": "dali-patricia-planter-2",
+      "name": "Pintor Dalí · stepped white planter box 2 south of Calle Patricia",
+      "ring": [
+        [-146.54, 163.82],
+        [-144.63, 167.56],
+        [-144.0, 167.24],
+        [-145.91, 163.5]
+      ],
+      "height": 0.42,
+      "evidence": ["IMG_2700.jpg"],
+      "trust": "Second stepped white plastered planter box along 6264601UF1366S_part1 west parking bays (IMG_2700)."
+    },
+    {
+      "id": "dali-patricia-planter-3",
+      "name": "Pintor Dalí · stepped white planter box 3 south of Calle Patricia",
+      "ring": [
+        [-143.99, 168.8],
+        [-142.17, 172.36],
+        [-141.54, 172.04],
+        [-143.37, 168.48]
+      ],
+      "height": 0.40,
+      "evidence": ["IMG_2700.jpg", "IMG_2699.jpg"],
+      "trust": "Third stepped white plastered planter box stepping down with the road grade along bayRing[2] (IMG_2700, IMG_2699)."
+    },
+    {
+      "id": "dali-patricia-planter-4",
+      "name": "Pintor Dalí · stepped white planter box 4 south of Calle Patricia",
+      "ring": [
+        [-141.53, 173.61],
+        [-139.62, 177.35],
+        [-138.99, 177.03],
+        [-140.91, 173.29]
+      ],
+      "height": 0.38,
+      "evidence": ["IMG_2700.jpg", "IMG_2699.jpg"],
+      "trust": "Fourth stepped white plastered planter box along bayRing[2] between garden doorways (IMG_2700, IMG_2699)."
+    },
+    {
+      "id": "dali-patricia-planter-5",
+      "name": "Pintor Dalí · stepped white planter box 5 north of Calle Jorge",
+      "ring": [
+        [-138.98, 178.6],
+        [-137.07, 182.33],
+        [-136.44, 182.02],
+        [-138.36, 178.28]
+      ],
+      "height": 0.36,
+      "evidence": ["IMG_2699.jpg"],
+      "trust": "Fifth stepped white planter box ending at the north side of the Calle Jorge lawn (IMG_2699)."
+    }
+  ],
+  "walls": [
+    {
+      "id": "dali-patricia-south-corner-return",
+      "name": "Pintor Dalí · south-corner Calle Patricia patio return wall",
+      "points": [
+        [-148.44, 158.27],
+        [-146.79, 157.43]
+      ],
+      "height": 2.05,
+      "thickness": 0.22,
+      "solid": true,
+      "coping": true,
+      "evidence": ["IMG_2293.jpg", "IMG_2700.jpg"],
+      "trust": "White enclosing corner garden wall on the south side of Calle Patricia with overhanging candelabra cactus behind it (IMG_2293)."
+    },
+    {
+      "id": "dali-patricia-garden-wall-1",
+      "name": "Pintor Dalí · white patio garden wall 1 south of Calle Patricia",
+      "points": [
+        [-148.44, 158.27],
+        [-146.41, 162.24]
+      ],
+      "height": 2.05,
+      "thickness": 0.22,
+      "solid": true,
+      "coping": true,
+      "evidence": ["IMG_2293.jpg", "IMG_2700.jpg"],
+      "trust": "White enclosing patio wall behind stepped planter box 1 (IMG_2293, IMG_2700)."
+    },
+    {
+      "id": "dali-patricia-garden-wall-2",
+      "name": "Pintor Dalí · white patio garden wall 2 south of Calle Patricia",
+      "points": [
+        [-145.82, 163.39],
+        [-143.86, 167.22]
+      ],
+      "height": 2.05,
+      "thickness": 0.22,
+      "solid": true,
+      "coping": true,
+      "evidence": ["IMG_2700.jpg"],
+      "trust": "White enclosing patio wall behind stepped planter box 2 between curved-pediment doors (IMG_2700)."
+    },
+    {
+      "id": "dali-patricia-garden-wall-3",
+      "name": "Pintor Dalí · white patio garden wall 3 south of Calle Patricia",
+      "points": [
+        [-143.27, 168.38],
+        [-141.41, 172.03]
+      ],
+      "height": 2.05,
+      "thickness": 0.22,
+      "solid": true,
+      "coping": true,
+      "evidence": ["IMG_2700.jpg", "IMG_2699.jpg"],
+      "trust": "White enclosing patio wall behind stepped planter box 3 (IMG_2700, IMG_2699)."
+    },
+    {
+      "id": "dali-patricia-garden-wall-4",
+      "name": "Pintor Dalí · white patio garden wall 4 south of Calle Patricia",
+      "points": [
+        [-140.81, 173.19],
+        [-138.86, 177.02]
+      ],
+      "height": 2.05,
+      "thickness": 0.22,
+      "solid": true,
+      "coping": true,
+      "evidence": ["IMG_2700.jpg", "IMG_2699.jpg"],
+      "trust": "White enclosing patio wall behind stepped planter box 4 (IMG_2700, IMG_2699)."
+    },
+    {
+      "id": "dali-patricia-garden-wall-5",
+      "name": "Pintor Dalí · white patio garden wall 5 north of Calle Jorge",
+      "points": [
+        [-138.26, 178.17],
+        [-136.31, 182.0]
+      ],
+      "height": 2.05,
+      "thickness": 0.22,
+      "solid": true,
+      "coping": true,
+      "evidence": ["IMG_2699.jpg"],
+      "trust": "White enclosing patio wall behind stepped planter box 5 north of Calle Jorge (IMG_2699)."
+    },
+    {
+      "id": "dali-patricia-south-end-return",
+      "name": "Pintor Dalí · south return wall onto Calle Jorge north lawn",
+      "points": [
+        [-136.31, 182.0],
+        [-133.81, 180.73]
+      ],
+      "height": 1.95,
+      "thickness": 0.22,
+      "solid": true,
+      "coping": true,
+      "evidence": ["IMG_2699.jpg", "IMG_2696.jpg"],
+      "trust": "South return patio wall closing 6264601UF1366S_part1's south bay onto the Calle Jorge lawn (IMG_2699)."
+    },
+    {
+      "id": "dali-patricia-north-corner-wall",
+      "name": "Pintor Dalí · north-corner Calle Patricia patio wall",
+      "points": [
+        [-153.05, 149.75],
+        [-152.38, 151.1],
+        [-150.36, 150.08]
+      ],
+      "height": 1.95,
+      "thickness": 0.22,
+      "solid": true,
+      "coping": true,
+      "evidence": ["IMG_2293.jpg", "IMG_2701.jpg"],
+      "trust": "Curved-coping white patio wall closing the north corner of Calle Patricia behind the mouth ramp (IMG_2293, IMG_2701)."
+    }
+  ],
+  "details": {
+    "archways": [
+      {
+        "id": "dali-north-passage-archway",
+        "name": "Pintor Dalí · northern moulded passage archway portal (6265201UF1366N_part2)",
+        "at": [-193.76, 61.77],
+        "out": [-0.873, 0.487],
+        "modelPath": "/models/facade/passage-archway.glb",
+        "ground": "street",
+        "evidence": ["IMG_2477.jpg", "IMG_2478.jpg", "IMG_3089.jpg"]
+      },
+      {
+        "id": "dali-marta-passage-archway",
+        "name": "Pintor Dalí · CALLE MARTA 1-19 moulded passage archway portal (6264401UF1366S_part1)",
+        "at": [-159.06, 140.40],
+        "out": [-0.861, 0.508],
+        "modelPath": "/models/facade/passage-archway.glb",
+        "ground": "footpath",
+        "evidence": ["IMG_2291.jpg", "IMG_2292.jpg", "IMG_2556.jpg"]
+      }
+    ],
+    "wallDoors": [
+      {
+        "id": "dali-patricia-door-1",
+        "at": [-146.12, 162.81],
+        "out": [-0.890, 0.456],
+        "modelPath": "/models/facade/garden-wall-door.glb",
+        "yOffset": 0.0,
+        "evidence": ["IMG_2293.jpg", "IMG_2700.jpg"]
+      },
+      {
+        "id": "dali-patricia-door-2",
+        "at": [-143.56, 167.80],
+        "out": [-0.891, 0.453],
+        "modelPath": "/models/facade/garden-wall-door.glb",
+        "yOffset": 0.0,
+        "evidence": ["IMG_2700.jpg"]
+      },
+      {
+        "id": "dali-patricia-door-3",
+        "at": [-141.11, 172.61],
+        "out": [-0.888, 0.459],
+        "modelPath": "/models/facade/garden-wall-door.glb",
+        "yOffset": 0.0,
+        "evidence": ["IMG_2700.jpg", "IMG_2699.jpg"]
+      },
+      {
+        "id": "dali-patricia-door-4",
+        "at": [-138.56, 177.59],
+        "out": [-0.887, 0.463],
+        "modelPath": "/models/facade/garden-wall-door.glb",
+        "yOffset": 0.0,
+        "evidence": ["IMG_2699.jpg"]
+      },
+      {
+        "id": "dali-patricia-north-wall-shutter",
+        "at": [-152.72, 150.42],
+        "out": [-0.896, 0.444],
+        "modelPath": "/models/facade/garden-wall-shutter.glb",
+        "yOffset": 0.72,
+        "evidence": ["IMG_2701.jpg", "IMG_2293.jpg"]
+      }
+    ],
+    "facadeFittings": [
+      {
+        "id": "dali-north-reja-1",
+        "at": [-195.86, 58.24],
+        "out": [-0.851, 0.525],
+        "yOffset": 0.92,
+        "modelPath": "/models/facade/window-reja.glb",
+        "evidence": ["IMG_2477.jpg", "IMG_2478.jpg"]
+      },
+      {
+        "id": "dali-north-balcony-1",
+        "at": [-195.86, 58.24],
+        "out": [-0.851, 0.525],
+        "yOffset": 3.0,
+        "modelPath": "/models/iron-balcony.glb",
+        "evidence": ["IMG_2477.jpg"]
+      },
+      {
+        "id": "dali-north-reja-2",
+        "at": [-191.69, 65.33],
+        "out": [-0.859, 0.511],
+        "yOffset": 0.92,
+        "modelPath": "/models/facade/window-reja.glb",
+        "evidence": ["IMG_2477.jpg", "IMG_3089.jpg"]
+      },
+      {
+        "id": "dali-north-balcony-2",
+        "at": [-191.69, 65.33],
+        "out": [-0.859, 0.511],
+        "yOffset": 3.0,
+        "modelPath": "/models/wood-balcony.glb",
+        "evidence": ["IMG_2477.jpg", "IMG_3089.jpg"]
+      },
+      {
+        "id": "dali-north-arched-win-3",
+        "at": [-189.01, 69.19],
+        "out": [-0.864, 0.504],
+        "yOffset": 3.85,
+        "modelPath": "/models/arched-window.glb",
+        "evidence": ["IMG_3089.jpg", "IMG_2471.jpg"]
+      },
+      {
+        "id": "dali-marta-reja-n1",
+        "at": [-163.21, 132.63],
+        "out": [-0.866, 0.499],
+        "yOffset": 0.92,
+        "modelPath": "/models/facade/window-reja.glb",
+        "evidence": ["IMG_2556.jpg", "IMG_2704.jpg"]
+      },
+      {
+        "id": "dali-marta-balcony-n1",
+        "at": [-163.21, 132.63],
+        "out": [-0.866, 0.499],
+        "yOffset": 3.0,
+        "modelPath": "/models/iron-balcony.glb",
+        "evidence": ["IMG_2556.jpg", "IMG_2704.jpg"]
+      },
+      {
+        "id": "dali-marta-reja-n2",
+        "at": [-161.16, 136.84],
+        "out": [-0.861, 0.508],
+        "yOffset": 0.92,
+        "modelPath": "/models/facade/window-reja.glb",
+        "evidence": ["IMG_2291.jpg", "IMG_2292.jpg", "IMG_2556.jpg"]
+      },
+      {
+        "id": "dali-marta-balcony-n2",
+        "at": [-161.16, 136.84],
+        "out": [-0.861, 0.508],
+        "yOffset": 3.0,
+        "modelPath": "/models/iron-balcony.glb",
+        "evidence": ["IMG_2291.jpg", "IMG_2556.jpg"]
+      },
+      {
+        "id": "dali-marta-reja-s1",
+        "at": [-156.93, 143.99],
+        "out": [-0.859, 0.512],
+        "yOffset": 0.92,
+        "modelPath": "/models/facade/window-reja.glb",
+        "evidence": ["IMG_2558.jpg", "IMG_2703.jpg"]
+      },
+      {
+        "id": "dali-marta-veranda-s1",
+        "at": [-156.93, 143.99],
+        "out": [-0.859, 0.512],
+        "yOffset": 3.0,
+        "modelPath": "/models/wood-balcony.glb",
+        "evidence": ["IMG_2558.jpg", "IMG_2703.jpg"]
+      },
+      {
+        "id": "dali-marta-reja-s2",
+        "at": [-154.25, 147.81],
+        "out": [-0.860, 0.510],
+        "yOffset": 0.92,
+        "modelPath": "/models/facade/window-reja.glb",
+        "evidence": ["IMG_2558.jpg", "IMG_2701.jpg"]
+      },
+      {
+        "id": "dali-marta-arched-win-s2",
+        "at": [-154.25, 147.81],
+        "out": [-0.860, 0.510],
+        "yOffset": 3.85,
+        "modelPath": "/models/arched-window.glb",
+        "evidence": ["IMG_2558.jpg", "IMG_2701.jpg"]
+      },
+      {
+        "id": "dali-patricia-upper-veranda-1",
+        "at": [-145.12, 161.68],
+        "out": [-0.857, 0.515],
+        "yOffset": 3.0,
+        "modelPath": "/models/wood-balcony.glb",
+        "evidence": ["IMG_2293.jpg", "IMG_2700.jpg"]
+      },
+      {
+        "id": "dali-patricia-upper-win-2",
+        "at": [-142.34, 166.30],
+        "out": [-0.857, 0.515],
+        "yOffset": 3.9,
+        "modelPath": "/models/shutter-window.glb",
+        "evidence": ["IMG_2700.jpg"]
+      },
+      {
+        "id": "dali-patricia-upper-balcony-3",
+        "at": [-140.10, 170.01],
+        "out": [-0.856, 0.517],
+        "yOffset": 3.0,
+        "modelPath": "/models/iron-balcony.glb",
+        "evidence": ["IMG_2700.jpg", "IMG_2699.jpg"]
+      },
+      {
+        "id": "dali-patricia-upper-veranda-4",
+        "at": [-136.33, 176.30],
+        "out": [-0.858, 0.514],
+        "yOffset": 3.0,
+        "modelPath": "/models/wood-balcony.glb",
+        "evidence": ["IMG_2699.jpg", "IMG_2696.jpg"]
+      }
+    ],
+    "plaques": [
+      {
+        "id": "dali-plaque-calle-marta",
+        "text": "CALLE MARTA 1-19",
+        "at": [-160.12, 138.61],
+        "out": [-0.861, 0.508],
+        "yOffset": 2.45,
+        "tileW": 0.056,
+        "tileH": 0.115,
+        "evidence": ["IMG_2291.jpg", "IMG_2556.jpg"]
+      },
+      {
+        "id": "dali-plaque-calle-patricia",
+        "text": "CALLE PATRICIA",
+        "at": [-151.32, 150.69],
+        "out": [0.450, 0.893],
+        "yOffset": 1.48,
+        "tileW": 0.058,
+        "tileH": 0.120,
+        "evidence": ["IMG_2293.jpg", "IMG_2701.jpg"]
+      }
+    ],
+    "hatches": [
+      {
+        "id": "dali-north-lawn-twin-hatch",
+        "at": [-192.60, 68.50],
+        "out": [-0.859, 0.511],
+        "modelPath": "/models/props/utility-hatch-twin.glb",
+        "surface": "strip",
+        "evidence": ["IMG_2472.jpg", "IMG_3089.jpg"]
+      },
+      {
+        "id": "dali-marta-verge-hatch",
+        "at": [-162.88, 139.03],
+        "out": [-0.893, 0.451],
+        "modelPath": "/models/props/utility-hatch.glb",
+        "materialOverrides": { "hatch-green": "#7b8286" },
+        "surface": "verge",
+        "evidence": ["IMG_2291.jpg", "IMG_2292.jpg"]
+      }
+    ],
+    "pots": [
+      {
+        "id": "dali-north-arch-pot-n",
+        "at": [-194.72, 60.52],
+        "scale": 0.92,
+        "modelPath": "/models/props/terracotta-pot.glb",
+        "ground": "street",
+        "evidence": ["IMG_2477.jpg", "IMG_2478.jpg"]
+      },
+      {
+        "id": "dali-north-arch-pot-s",
+        "at": [-195.50, 63.05],
+        "scale": 0.88,
+        "modelPath": "/models/props/terracotta-pot.glb",
+        "ground": "strip",
+        "evidence": ["IMG_2477.jpg", "IMG_2478.jpg"]
+      },
+      {
+        "id": "dali-marta-arch-pot-n",
+        "at": [-162.42, 140.04],
+        "scale": 0.88,
+        "modelPath": "/models/props/terracotta-pot.glb",
+        "ground": "verge",
+        "evidence": ["IMG_2291.jpg", "IMG_2556.jpg"]
+      },
+      {
+        "id": "dali-marta-arch-pot-s",
+        "at": [-160.80, 143.25],
+        "scale": 0.86,
+        "modelPath": "/models/props/terracotta-pot-banded.glb",
+        "ground": "verge",
+        "evidence": ["IMG_2291.jpg", "IMG_2292.jpg"]
+      }
+    ],
+    "strelitzia": [
+      {
+        "id": "dali-strelitzia-south-1",
+        "at": [-184.50, 84.50],
+        "yaw": 0.4,
+        "scale": 0.95,
+        "evidence": ["IMG_3082.jpg", "IMG_2473.jpg", "IMG_2525.jpg"]
+      },
+      {
+        "id": "dali-strelitzia-south-2",
+        "at": [-181.80, 89.20],
+        "yaw": 1.7,
+        "scale": 0.85,
+        "evidence": ["IMG_2525.jpg", "IMG_2551.jpg"]
+      }
+    ],
+    "candelabra": {
+      "id": "dali-patricia-south-candelabra",
+      "at": [-147.25, 158.45],
+      "height": 4.2,
+      "spread": 2.6,
+      "seed": 2293,
+      "evidence": ["IMG_2293.jpg", "IMG_2700.jpg"]
+    },
+    "sprites": [
+      {
+        "id": "dali-cervantes-north-cycad",
+        "kind": "cycad",
+        "at": [-189.20, 75.10],
+        "scale": 0.95,
+        "evidence": ["IMG_2471.jpg", "IMG_3089.jpg"]
+      },
+      {
+        "id": "dali-cervantes-south-fan-palm",
+        "kind": "fan_palm",
+        "at": [-186.20, 80.80],
+        "scale": 1.10,
+        "evidence": ["IMG_2471.jpg", "IMG_2473.jpg"]
+      }
+    ]
+  }
+}

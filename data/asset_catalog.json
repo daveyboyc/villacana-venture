@@ -653,6 +653,196 @@
         { "id": "bin", "label": "Wooden-slat litter bin", "modelPath": "/models/lawn/bin.glb", "dimensions": { "width": 0.46, "depth": 0.46, "height": 0.76 } },
         { "id": "cover", "label": "Flush service cover", "modelPath": "/models/lawn/cover.glb", "dimensions": { "width": 0.63, "depth": 0.63, "height": 0.02 } }
       ]
+    },
+    {
+      "id": "passage-archway",
+      "revision": 1,
+      "name": "Moulded passage archway portal",
+      "category": "facade",
+      "batch": "2026-12-b2",
+      "description": "Andalusian moulded semicircular passage archway with stepped white plinths, twin pyramidal corner finials, recessed upper balcony loggia, sloped terracotta barrel-tile eaves, and twin matte-black coach wall lanterns.",
+      "modelPath": "/models/facade/passage-archway.glb",
+      "dimensions": { "width": 3.38, "depth": 0.78, "height": 5.48 },
+      "origin": "base-centre on wall face, y=0, +z outward",
+      "mobileFallback": "Simple bounding-volume facade portal stand-in",
+      "evidence": ["IMG_2477.jpg", "IMG_2478.jpg", "IMG_2291.jpg", "IMG_2556.jpg"],
+      "source": {
+        "kind": "procedural-python",
+        "script": "scripts/build_resort_assets.py",
+        "licence": "CC0-1.0 (project original)",
+        "author": "Villacana project"
+      },
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard moulded archway",
+          "modelPath": "/models/facade/passage-archway.glb",
+          "note": "North Dalí passage arch (IMG_2477, IMG_2478) and CALLE MARTA 1-19 portal (IMG_2291, IMG_2556)."
+        }
+      ]
+    },
+    {
+      "id": "garden-wall-door",
+      "revision": 1,
+      "name": "Curved-pediment garden wall door & shutter",
+      "category": "facade",
+      "batch": "2026-12-b2",
+      "description": "Curved-coping white plaster garden wall doorway with recessed vertical-plank dark timber leaf, wrought-iron latch and strap hinges, plus half-height shuttered patio niche variant.",
+      "modelPath": "/models/facade/garden-wall-door.glb",
+      "dimensions": { "width": 1.42, "depth": 0.34, "height": 2.34 },
+      "origin": "base-centre in wall plane, y=0, +z outward",
+      "mobileFallback": "Simple wall door stand-in",
+      "evidence": ["IMG_3082.jpg", "IMG_2555.jpg", "IMG_2558.jpg", "IMG_2700.jpg", "IMG_2701.jpg", "IMG_2293.jpg", "IMG_2280.jpg"],
+      "source": {
+        "kind": "procedural-python",
+        "script": "scripts/build_resort_assets.py",
+        "licence": "CC0-1.0 (project original)",
+        "author": "Villacana project"
+      },
+      "variants": [
+        {
+          "id": "curved-door",
+          "label": "Curved-pediment plank door",
+          "modelPath": "/models/facade/garden-wall-door.glb",
+          "note": "Full-height curved-coping vertical-plank timber garden doorway (IMG_2700, IMG_2555, IMG_2293)."
+        },
+        {
+          "id": "half-shutter",
+          "label": "Half-height louvred wall shutter",
+          "modelPath": "/models/facade/garden-wall-shutter.glb",
+          "dimensions": { "width": 1.06, "depth": 0.32, "height": 1.18 },
+          "note": "Twin-leaf louvred wooden patio wall niche (IMG_2701, IMG_2293)."
+        }
+      ]
+    },
+    {
+      "id": "window-reja",
+      "revision": 1,
+      "name": "Wrought-iron window reja",
+      "category": "facade",
+      "batch": "2026-12-b2",
+      "description": "Protruding Andalusian black wrought-iron window grille with central decorative scroll rings, recessed wooden shutters, projecting terracotta sill, and moulded white cornice hood.",
+      "modelPath": "/models/facade/window-reja.glb",
+      "dimensions": { "width": 1.32, "depth": 0.32, "height": 1.48 },
+      "origin": "bottom-centre on wall face, y=0, +z outward",
+      "mobileFallback": "Simple recessed window stand-in",
+      "evidence": ["IMG_2477.jpg", "IMG_2291.jpg", "IMG_2292.jpg", "IMG_2558.jpg", "IMG_2696.jpg"],
+      "source": {
+        "kind": "procedural-python",
+        "script": "scripts/build_resort_assets.py",
+        "licence": "CC0-1.0 (project original)",
+        "author": "Villacana project"
+      },
+      "variants": [
+        {
+          "id": "black-iron",
+          "label": "Matte-black iron reja",
+          "modelPath": "/models/facade/window-reja.glb",
+          "note": "Standard ground-floor security grille seen along Pintor Dalí and Calle Jorge (IMG_2477, IMG_2291, IMG_2558)."
+        }
+      ]
+    },
+    {
+      "id": "slot-drain",
+      "revision": 1,
+      "name": "Transverse linear slot drain",
+      "category": "props",
+      "batch": "2026-12-b2",
+      "description": "Recessed linear drainage channel with bevelled curb frame, shadowed trench, and 20 slotted grating bars in dark galvanised steel or terracotta-red finish.",
+      "modelPath": "/models/props/slot-drain.glb",
+      "dimensions": { "width": 1.80, "depth": 0.22, "height": 0.035 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Flat recessed strip stand-in",
+      "evidence": ["IMG_2478.jpg", "IMG_2471.jpg", "IMG_2552.jpg", "IMG_2291.jpg", "IMG_2293.jpg", "IMG_2701.jpg"],
+      "source": {
+        "kind": "procedural-python",
+        "script": "scripts/build_resort_assets.py",
+        "licence": "CC0-1.0 (project original)",
+        "author": "Villacana project"
+      },
+      "variants": [
+        {
+          "id": "dark-steel",
+          "label": "Dark steel grating",
+          "modelPath": "/models/props/slot-drain.glb",
+          "note": "Standard threshold and ramp-foot drainage channel (IMG_2478, IMG_2471, IMG_2291, IMG_2701)."
+        },
+        {
+          "id": "terracotta-red",
+          "label": "Terracotta-red grating",
+          "modelPath": "/models/props/slot-drain-red.glb",
+          "note": "Painted terracotta-red transverse drain at the Calle Eva corner ramp (IMG_2552)."
+        }
+      ]
+    },
+    {
+      "id": "utility-hatch",
+      "revision": 1,
+      "name": "Diamond-plate utility hatch",
+      "category": "props",
+      "batch": "2026-12-b2",
+      "description": "Hinged diamond-plate metal service inspection cover in a heavy steel curb frame, available as single dark-green, single galvanised grey, or twin side-by-side covers.",
+      "modelPath": "/models/props/utility-hatch.glb",
+      "dimensions": { "width": 0.66, "depth": 0.56, "height": 0.053 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Flat flush inspection lid stand-in",
+      "evidence": ["IMG_2472.jpg", "IMG_3089.jpg", "IMG_2552.jpg", "IMG_2554.jpg", "IMG_2555.jpg", "IMG_2291.jpg", "IMG_2701.jpg"],
+      "source": {
+        "kind": "procedural-python",
+        "script": "scripts/build_resort_assets.py",
+        "licence": "CC0-1.0 (project original)",
+        "author": "Villacana project"
+      },
+      "variants": [
+        {
+          "id": "dark-green",
+          "label": "Single dark-green hatch",
+          "modelPath": "/models/props/utility-hatch.glb",
+          "note": "Dark bottle-green diamond-plate inspection cover (IMG_2552, IMG_2701)."
+        },
+        {
+          "id": "grey-steel",
+          "label": "Single grey steel hatch",
+          "modelPath": "/models/props/utility-hatch.glb",
+          "materialOverrides": { "hatch-green": "#7b8286" },
+          "note": "Galvanised grey flush lawn service cover (IMG_2555, IMG_2291)."
+        },
+        {
+          "id": "twin-green",
+          "label": "Twin inspection hatch",
+          "modelPath": "/models/props/utility-hatch-twin.glb",
+          "dimensions": { "width": 1.24, "depth": 0.62, "height": 0.053 },
+          "note": "Side-by-side twin hinged service covers on Dalí north raised lawn and Marta verge (IMG_2472, IMG_3089, IMG_2291)."
+        }
+      ]
+    },
+    {
+      "id": "strelitzia-giant",
+      "revision": 1,
+      "name": "Giant bird-of-paradise (Strelitzia nicolai)",
+      "category": "plants",
+      "batch": "2026-12-b2",
+      "description": "Sculptural multi-trunk white bird-of-paradise clump with ringed stems fanning into broad 2D banana-like paddle blades and dark-purple/white crane-bill bracts.",
+      "modelPath": "/models/plants/strelitzia-giant.glb",
+      "mapKind": "bird_of_paradise",
+      "dimensions": { "width": 3.73, "depth": 3.60, "height": 3.16 },
+      "origin": "base-centre, y=0",
+      "mobileFallback": "Crossed photo-referenced atlas card (villacana-vegetation.png)",
+      "evidence": ["IMG_3082.jpg", "IMG_2473.jpg", "IMG_2525.jpg", "IMG_2551.jpg", "IMG_2555.jpg"],
+      "source": {
+        "kind": "procedural-python",
+        "script": "scripts/build_resort_assets.py",
+        "licence": "CC0-1.0 (project original)",
+        "author": "Villacana project"
+      },
+      "variants": [
+        {
+          "id": "mature-clump",
+          "label": "Mature 4-stem fan clump",
+          "modelPath": "/models/plants/strelitzia-giant.glb",
+          "note": "Tall Dalí verge and courtyard Strelitzia nicolai clump (IMG_3082, IMG_2473, IMG_2525, IMG_2551)."
+        }
+      ]
     }
   ]
 }

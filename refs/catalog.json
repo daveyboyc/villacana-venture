@@ -3767,9 +3767,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "parking:Dalí car park",
+   "plain_fronts.json:dali-patricia-jorge-west-face",
    "street:dali",
-   "backdrop.json:aerial-trees",
-   "dali_car_park_details.json:dali-car-park-details"
+   "backdrop.json:aerial-trees"
   ],
   "subject": "Brown chain-link on a concrete plinth, the white curb, and the hedge behind"
  },
@@ -3808,7 +3808,9 @@
    184.2
   ],
   "looksAtBasis": "reviewed",
-  "looksAtFeatures": [],
+  "looksAtFeatures": [
+   "plain_fronts.json:dali-patricia-jorge-west-face"
+  ],
   "subject": "A black lantern and the white house frontage beside the parking bays"
  },
  {
@@ -4316,7 +4318,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "door_sills.json:dali-footpath-kerb"
+   "door_sills.json:dali-footpath-kerb",
+   "plain_fronts.json:dali-marta-west-face"
   ],
   "looksAt": [
    -155.4,
@@ -4324,6 +4327,7 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:dali-marta-west-face",
    "plain_fronts.json:eva-west-south-row",
    "backdrop.json:aerial-trees"
   ]
@@ -4354,7 +4358,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "door_sills.json:dali-footpath-kerb"
+   "door_sills.json:dali-footpath-kerb",
+   "plain_fronts.json:dali-marta-west-face"
   ],
   "looksAt": [
    -157.0,
@@ -4362,6 +4367,7 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:dali-marta-west-face",
    "backdrop.json:aerial-trees"
   ]
  },
@@ -4392,7 +4398,12 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "door_sills.json:dali-footpath-kerb"
+   "dali_frontages.json:dali-patricia-planter-1",
+   "dali_frontages.json:dali-patricia-south-corner-return",
+   "dali_frontages.json:dali-patricia-garden-wall-1",
+   "dali_frontages.json:dali-patricia-north-corner-wall",
+   "door_sills.json:dali-footpath-kerb",
+   "plain_fronts.json:dali-patricia-jorge-west-face"
   ],
   "looksAt": [
    -151.1,
@@ -4401,9 +4412,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "dali_frontages.json:dali-patricia-north-corner-wall",
    "street:eva-west-footpath",
-   "parking:Dalí car park",
-   "street:patricia"
+   "parking:Dalí car park"
   ]
  },
  {
@@ -8024,7 +8035,9 @@
    "altitude": 8.6,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "plain_fronts.json:dali-north-arch-bay"
+  ],
   "looksAt": [
    -194.5,
    64.2
@@ -8032,9 +8045,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "dali_cervantes_threshold.json:dali-lawn-strip-1",
+   "plain_fronts.json:dali-north-arch-bay",
    "backdrop.json:aerial-trees",
-   "dali_cervantes_threshold.json:dali-house-footpath-1",
-   "dali_strip_levels.json:dali-north-lawn-bed"
+   "dali_cervantes_threshold.json:dali-house-footpath-1"
   ],
   "subject": "white house frontage with arched entry on the east side of Dalí"
  },
@@ -8065,7 +8078,9 @@
    "altitude": 9.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "plain_fronts.json:dali-north-arch-bay"
+  ],
   "looksAt": [
    -195.1,
    62.2
@@ -8073,9 +8088,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "dali_cervantes_threshold.json:dali-lawn-strip-1",
+   "plain_fronts.json:dali-north-arch-bay",
    "backdrop.json:aerial-trees",
-   "dali_cervantes_threshold.json:dali-house-footpath-1",
-   "dali_strip_levels.json:dali-north-lawn-bed"
+   "dali_cervantes_threshold.json:dali-house-footpath-1"
   ],
   "subject": "arched white gateway from Dalí footpath"
  },
@@ -10791,17 +10806,20 @@
    "altitude": 8.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "door_sills.json:dali-footpath-kerb",
+   "plain_fronts.json:dali-marta-west-face"
+  ],
   "looksAt": [
    -163.0,
    133.8
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:dali-marta-west-face",
    "street:eva-west-footpath",
    "dali_car_park_details.json:dali-car-park-details",
-   "backdrop.json:aerial-trees",
-   "dali_street.json:dali-house-lanterns"
+   "backdrop.json:aerial-trees"
   ]
  },
  {
@@ -10840,6 +10858,7 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:dali-marta-west-face",
    "backdrop.json:aerial-trees"
   ]
  },
@@ -10871,17 +10890,20 @@
    "altitude": 9.3,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "door_sills.json:dali-footpath-kerb",
+   "plain_fronts.json:dali-marta-west-face"
+  ],
   "looksAt": [
    -156.0,
    147.8
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:dali-marta-west-face",
    "street:eva-west-footpath",
    "backdrop.json:aerial-trees",
-   "dali_street.json:dali-house-lanterns",
-   "dali_car_park_details.json:dali-car-park-details"
+   "dali_street.json:dali-house-lanterns"
   ]
  },
  {
@@ -11071,6 +11093,7 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:dali-patricia-jorge-west-face",
    "backdrop.json:aerial-trees"
   ]
  },
@@ -11107,6 +11130,7 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:dali-patricia-jorge-west-face",
    "backdrop.json:aerial-trees"
   ]
  },
@@ -16285,7 +16309,8 @@
    "jorge_lane.json:jorge-lane-bench",
    "jorge_lane.json:jorge-lane-verge",
    "jorge_lane.json:jorge-lane-west",
-   "jorge_lane.json:jorge-lane-gateway"
+   "jorge_lane.json:jorge-lane-gateway",
+   "dali_frontages.json:dali-patricia-south-end-return"
   ],
   "looksAt": [
    -125.4,
@@ -16417,7 +16442,15 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "dali_car_park_details.json:dali-car-park-details"
+   "dali_car_park_details.json:dali-car-park-details",
+   "dali_frontages.json:dali-patricia-planter-3",
+   "dali_frontages.json:dali-patricia-planter-4",
+   "dali_frontages.json:dali-patricia-planter-5",
+   "dali_frontages.json:dali-patricia-garden-wall-3",
+   "dali_frontages.json:dali-patricia-garden-wall-4",
+   "dali_frontages.json:dali-patricia-garden-wall-5",
+   "dali_frontages.json:dali-patricia-south-end-return",
+   "plain_fronts.json:dali-patricia-jorge-west-face"
   ],
   "looksAt": [
    -139.7,
@@ -16426,8 +16459,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "parking:Dalí car park",
+   "plain_fronts.json:dali-patricia-jorge-west-face",
    "dali_street.json:dali-house-lanterns",
-   "backdrop.json:aerial-trees"
+   "dali_frontages.json:dali-patricia-planter-5"
   ]
  },
  {
@@ -16456,7 +16490,18 @@
    "altitude": 8.5,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "dali_frontages.json:dali-patricia-planter-1",
+   "dali_frontages.json:dali-patricia-planter-2",
+   "dali_frontages.json:dali-patricia-planter-3",
+   "dali_frontages.json:dali-patricia-planter-4",
+   "dali_frontages.json:dali-patricia-south-corner-return",
+   "dali_frontages.json:dali-patricia-garden-wall-1",
+   "dali_frontages.json:dali-patricia-garden-wall-2",
+   "dali_frontages.json:dali-patricia-garden-wall-3",
+   "dali_frontages.json:dali-patricia-garden-wall-4",
+   "plain_fronts.json:dali-patricia-jorge-west-face"
+  ],
   "looksAt": [
    -144.7,
    169.0
@@ -16464,6 +16509,7 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "parking:Dalí car park",
+   "plain_fronts.json:dali-patricia-jorge-west-face",
    "backdrop.json:aerial-trees",
    "dali_street.json:dali-house-lanterns"
   ]
@@ -16496,7 +16542,11 @@
    "altitude": 9.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "dali_frontages.json:dali-patricia-north-corner-wall",
+   "door_sills.json:dali-footpath-kerb",
+   "plain_fronts.json:dali-marta-west-face"
+  ],
   "looksAt": [
    -152.9,
    150.8
@@ -16504,9 +16554,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "plain_fronts.json:dali-marta-west-face",
    "street:eva-west-footpath",
-   "parking:Dalí car park",
-   "dali_street.json:dali-house-lanterns"
+   "dali_frontages.json:dali-patricia-north-corner-wall"
   ]
  },
  {
@@ -16576,7 +16626,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "eva_west_frontages.json:eva-west-frontages"
+   "eva_west_frontages.json:eva-west-frontages",
+   "door_sills.json:dali-footpath-kerb",
+   "plain_fronts.json:dali-marta-west-face"
   ],
   "looksAt": [
    -155.6,
@@ -16584,6 +16636,7 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "plain_fronts.json:dali-marta-west-face",
    "backdrop.json:aerial-trees"
   ]
  },
@@ -16616,7 +16669,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "eva_west_frontages.json:eva-west-frontages"
+   "eva_west_frontages.json:eva-west-frontages",
+   "door_sills.json:dali-footpath-kerb"
   ],
   "looksAt": [
    -166.1,
@@ -23150,10 +23204,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "plain_fronts.json:dali-north-arch-bay",
    "backdrop.json:aerial-trees",
    "dali_cervantes_threshold.json:dali-house-footpath-1",
-   "dali_cervantes_threshold.json:dali-lawn-strip-1",
-   "dali_strip_levels.json:dali-north-lawn-bed"
+   "dali_cervantes_threshold.json:dali-lawn-strip-1"
   ],
   "subject": "lawn strip and footpath north of the apron"
  },

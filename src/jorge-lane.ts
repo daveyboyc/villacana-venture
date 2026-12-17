@@ -659,8 +659,32 @@ export function addJorgeLane(scene: THREE.Scene): void {
     const light = lanternPost({ name: "jorge-lamp" });
     light.position.set(at[0], 0.03, at[1]); light.rotation.y = Math.atan2(line[1][0] - line[0][0], line[1][1] - line[0][1]); light.userData.base = at; scene.add(light);
   }
-  // Planting is Details only and keeps every route clear with its whole footprint.
+  // Planting and lantern CCTV head are Details only and keep every route clear with their whole footprint.
   if (scene.userData.layoutOnly) return;
+  // Single white bullet CCTV camera mounted high on Calle Jorge's west mouth lantern post looking onto Dalí (IMG_2697, IMG_2698, IMG_2280).
+  {
+    const camAt = jorgeSide(west.lamp.along, west.lamp.offset, west.lamp.side).at;
+    if (!inHouse(camAt[0], camAt[1])) {
+      const cctv = new THREE.Group();
+      cctv.name = "jorge-mouth-lantern-cctv";
+      const hoodMat = new THREE.MeshStandardMaterial({ color: "#ecebe6", roughness: 0.45, metalness: 0.1 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: "#1c2024", roughness: 0.35, metalness: 0.45 });
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.16), darkMat);
+      arm.position.set(0, 0, 0.08);
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.046, 0.19, 10), hoodMat);
+      body.rotation.x = Math.PI / 2 + 0.18;
+      body.position.set(0, -0.02, 0.21);
+      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.025, 10), darkMat);
+      lens.rotation.x = Math.PI / 2 + 0.18;
+      lens.position.set(0, -0.036, 0.305);
+      cctv.add(arm, body, lens);
+      cctv.position.set(camAt[0], 2.78, camAt[1]);
+      // Aim SW down Calle Pintor Dalí towards the parking bays
+      cctv.rotation.y = Math.atan2(-0.85, 0.52);
+      cctv.userData.base = camAt;
+      scene.add(cctv);
+    }
+  }
   const guard = scene.userData.decorationClearance as ((x: number, z: number, r: number) => boolean) | undefined;
   const clear = (p: Vec2, r: number) => !guard || guard(p[0], p[1], r);
   const stand = (plant: THREE.Object3D, at: Vec2, yaw: number, y: number, name: string) => {

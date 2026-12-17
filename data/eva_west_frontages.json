@@ -14,7 +14,7 @@
     "IMG_2704.jpg",
     "IMG_2705.jpg"
   ],
-  "trust": "Estimated from ground-level photos IMG_2549, IMG_2551, IMG_2552, IMG_2553, IMG_2555, IMG_2703, IMG_2704 and IMG_2705 along Calle Eva west and the Pintor Dalí corner. All wall/patio coordinates are in eva-lane-west (s, c) run coordinates seated on the lifted siteY + 0.35 m datum; the curved corner footpath interpolates smoothly from siteY + 0.35 m at Eva's mouth to siteY + 0.392 m at door_sills.footpathKerb (s = 2.5), keeping registry buildings, Dalí asphalt/bays and the protected 1.2 m Eva route clear.",
+  "trust": "Estimated from ground-level photos IMG_2549, IMG_2551, IMG_2552, IMG_2553, IMG_2555, IMG_2703, IMG_2704 and IMG_2705 along Calle Eva west and the Pintor Dalí corner. All wall/patio coordinates are in eva-lane-west (s, c) run coordinates seated on the lifted siteY + 0.35 m datum; the curved corner footpath interpolates smoothly from siteY + 0.35 m at Eva's mouth to siteY + 0.287 m at door_sills.footpathKerb (s = 2.5), keeping registry buildings, Dalí asphalt/bays and the protected 1.2 m Eva route clear.",
   "walls": [
     {
       "id": "eva-west-se-wall-dali",
@@ -124,7 +124,7 @@
     "along": [0.4508, 0.8925],
     "toward": [0.8925, -0.4508],
     "startOffset": 0.35,
-    "endOffset": 0.392,
+    "endOffset": 0.287,
     "halfWidth": 1.0,
     "marginWidth": 0.14,
     "kerbWidth": 0.12,

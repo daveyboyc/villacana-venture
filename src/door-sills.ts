@@ -10,6 +10,8 @@ import type { Vec2 } from "./types";
 /** Issue #57: sills, the kerbed Dalí footpath and the south Dalí arch approach (data/door_sills.json).
  * All three are ground-height offsets the player steps over; house floors are untouched. */
 export const doorSills = data;
+/** Visual datums are shared by meshes and the finite player-ground correction. */
+export const ELENA_SURFACE = data.datums.elenaSurface, DALI_SURFACE = data.datums.daliSurface;
 type Sill = (typeof data.sills)[number];
 const kerb = data.footpathKerb, ap = data.approach;
 const dot = (p: Vec2, o: Vec2, u: Vec2) => (p[0] - o[0]) * u[0] + (p[1] - o[1]) * u[1];
@@ -34,38 +36,121 @@ function sillRise(x: number, z: number): number | undefined {
 // ---- Dalí frontage: stations along the kerb (s) and across towards the houses (c).
 const kOrigin = kerb.origin as Vec2, kAlong = kerb.along as Vec2, kToward = kerb.toward as Vec2;
 export const kerbPoint = (s: number, c: number): Vec2 => at(kOrigin, kAlong, s, kToward, c);
+const EVA_PATH_EDGE = 1.59; // eva_west_frontages cornerFootpath.grassStrip.eastAcross at s = 2.5
+const BLEND_END = kerb.taper + 2.0; // s = 4.5: smooth blend from eva-dali-corner-footpath to level Dalí footpath
+const blendWeight = (s: number): number => {
+  const u = Math.max(0, Math.min(1, (s - kerb.taper) / (BLEND_END - kerb.taper)));
+  return u * u * (3 - 2 * u);
+};
+/** Inner west edge of the footpath kerb: 1.59 at s = 2.5 (matching eva-dali-corner-grass) tapering to kerb.pathEdge (1.85) by s = 4.5. */
+const pathEdgeAt = (s: number): number => EVA_PATH_EDGE + (kerb.pathEdge - EVA_PATH_EDGE) * blendWeight(s);
+/** True house-side footpath elevation on the lower plateau (level across c for s >= 4.5). */
+const pathAbsY = (s: number): number => siteY(...kerbPoint(s, 3.0)) + DALI_SURFACE + 0.015;
+/** Smoothly blended footpath elevation: exact 0.000 m match to eva-dali-corner-footpath (siteY + 0.287) at s = 2.5, level pathAbsY(s) for s >= 4.5. */
+const pathY = (s: number, c: number): number => {
+  const w = blendWeight(s);
+  if (w >= 1) return pathAbsY(s);
+  const evaY = siteY(...kerbPoint(s, c)) + DALI_SURFACE + 0.015;
+  return evaY + (pathAbsY(s) - evaY) * w;
+};
+/** Raised parking-bay elevation: flush with live PNOA-LiDAR Dalí road asphalt at c = 0 (naturally +0.14..+0.42 m above the house-side footpath). */
+const parkingAbsY = (s: number): number => siteY(...kerbPoint(s, 0)) + DALI_SURFACE;
+/** Banked northern grass verge elevation: exact 0.000 m match to eva-dali-corner-grass (siteY + 0.275) at s = 2.5, banking down to footpath kerb for s >= 4.5. */
+const lawnY = (s: number, c: number): number => {
+  const edge = pathEdgeAt(s);
+  const f = Math.max(0, Math.min(1, (c - kerb.kerbWidth) / Math.max(0.1, edge - kerb.kerbWidth)));
+  const banked = (parkingAbsY(s) + 0.04) + ((pathAbsY(s) + 0.065) - (parkingAbsY(s) + 0.04)) * f;
+  const w = blendWeight(s);
+  if (w >= 1) return banked;
+  const evaGrass = siteY(...kerbPoint(s, c)) + DALI_SURFACE + 0.003;
+  return evaGrass + (banked - evaGrass) * w;
+};
+const retainEnd = kerb.patriciaRamp ? kerb.patriciaRamp.sFrom - kerb.patriciaRamp.hatchWidth : kerb.length;
+const rampEnd = kerb.patriciaRamp ? kerb.patriciaRamp.sTo : kerb.length;
 /** Inner edge of the raised band: the asphalt kerb, or the path's own edge where cars nose up to it. */
-const bandStart = (s: number) => (s < kerb.pathKerbFrom ? 0 : kerb.pathEdge);
-const bandHeight = (s: number) => kerb.rise * Math.min(1, Math.max(0, s / kerb.taper));
+const bandStart = (s: number) => (s < kerb.pathKerbFrom ? 0 : pathEdgeAt(s));
+/** Landing height south of s = 25.95: level at pathAbsY(s) at s = 25.95 (0 mm seam) & across the drain (c <= 2.45), smoothly blending longitudinally over s = 25.95..28.20 and laterally over c = 2.45..4.85 onto draped road patricia. */
+const patriciaLandingY = (s: number, c: number): number => {
+  const pY = pathAbsY(s);
+  if (c <= 2.45) return pY;
+  const uC = Math.max(0, Math.min(1, (c - 2.45) / (4.85 - 2.45)));
+  const smC = uC * uC * (3 - 2 * uC);
+  const sRamp = kerb.patriciaRamp ? kerb.patriciaRamp.sFrom : kerb.length + 2.25;
+  const uS = Math.max(0, Math.min(1, (s - kerb.length) / Math.max(0.1, sRamp - kerb.length)));
+  const wS = uS * uS * (3 - 2 * uS);
+  const roadY = siteY(...kerbPoint(s, c)) + DALI_SURFACE;
+  return pY + (roadY - pY) * smC * wS;
+};
 function kerbRise(x: number, z: number): number | undefined {
   const s = dot([x, z], kOrigin, kAlong), c = dot([x, z], kOrigin, kToward);
-  if (s < 0 || s > kerb.length || c > kerb.width || c < bandStart(s)) return undefined;
-  const kw = kerb.kerbWidth;
-  const white = (s >= kerb.taper && s <= kerb.pathKerbFrom && c <= kw) ||
-    (s >= kerb.pathKerbFrom - kw && s <= kerb.pathKerbFrom && c >= kw && c <= kerb.pathEdge + kw) ||
-    (s >= kerb.pathKerbFrom && c <= kerb.pathEdge + kw);
-  if (white) return bandHeight(s) + 0.012;
-  if (s >= kerb.lawn.from && s <= kerb.lawn.to && c >= kerb.lawn.across[0] && c <= kerb.lawn.across[1]) return bandHeight(s) - 0.01;
-  if (s >= kerb.drain.along[0] && s <= kerb.drain.along[1] && c >= kerb.drain.across[0] && c <= kerb.drain.across[1]) return bandHeight(s) + 0.006;
-  return bandHeight(s);
+  if (s < kerb.taper || s > rampEnd || c > kerb.width || c < -0.25) return undefined;
+  const base = siteY(x, z) + DALI_SURFACE;
+  const pY = s > kerb.length ? patriciaLandingY(s, c) : pathY(s, c);
+  const aY = parkingAbsY(s);
+  if (kerb.patriciaRamp && s >= kerb.patriciaRamp.sFrom && s <= kerb.patriciaRamp.sTo) {
+    const r = kerb.patriciaRamp;
+    if (c >= r.cFrom && c <= r.cTo) {
+      const f = (c - r.cFrom) / (r.cTo - r.cFrom);
+      return (aY + 0.006) + (pathAbsY(s) - (aY + 0.006)) * f - base;
+    }
+    if (c > r.cTo) return pY - base;
+    return undefined;
+  }
+  if (kerb.patriciaRamp && s >= retainEnd && s < kerb.patriciaRamp.sFrom) {
+    const r = kerb.patriciaRamp;
+    const hc1 = kerb.pathEdge + kerb.kerbWidth;
+    if (c >= 1.15 && c <= hc1) {
+      const f = Math.max(0, Math.min(1, (c - r.cFrom) / (r.cTo - r.cFrom)));
+      return (aY + 0.006) + (pathAbsY(s) - (aY + 0.006)) * f + 0.032 - base;
+    }
+    if (c > hc1) return pY - base;
+    return undefined;
+  }
+  if (s > retainEnd || c < bandStart(s)) return undefined;
+  const kw = kerb.kerbWidth, edge = pathEdgeAt(s);
+  if (s <= kerb.pathKerbFrom && c <= edge) return lawnY(s, c) - base;
+  if (c <= edge + kw) return pY + 0.085 - base;
+  return pY - base;
 }
 export const footpathBandRing: Vec2[] = [
-  kerbPoint(0, 0), kerbPoint(kerb.pathKerbFrom, 0), kerbPoint(kerb.pathKerbFrom, kerb.pathEdge), kerbPoint(kerb.length, kerb.pathEdge),
-  kerbPoint(kerb.length, kerb.width), kerbPoint(0, kerb.width),
+  kerbPoint(0, 0),
+  kerbPoint(kerb.pathKerbFrom, 0),
+  kerbPoint(kerb.pathKerbFrom, kerb.pathEdge),
+  kerbPoint(retainEnd, kerb.pathEdge),
+  ...(kerb.patriciaRamp
+    ? [
+        kerbPoint(retainEnd, 1.15),
+        kerbPoint(kerb.patriciaRamp.sFrom, kerb.patriciaRamp.cFrom),
+        kerbPoint(kerb.patriciaRamp.sTo, kerb.patriciaRamp.cFrom),
+        kerbPoint(kerb.patriciaRamp.sTo, kerb.width),
+      ]
+    : [kerbPoint(kerb.length, kerb.width)]),
+  kerbPoint(0, kerb.width),
 ];
 export const footpathLawnRing: Vec2[] = [
   kerbPoint(kerb.lawn.from, kerb.lawn.across[0]), kerbPoint(kerb.lawn.to, kerb.lawn.across[0]),
-  kerbPoint(kerb.lawn.to, kerb.lawn.across[1]), kerbPoint(kerb.lawn.from, kerb.lawn.across[1]),
+  kerbPoint(kerb.lawn.to, kerb.lawn.across[1]), kerbPoint(kerb.lawn.from, EVA_PATH_EDGE),
 ];
-/** Finite asphalt contact: the unchanged ribbon edge, then the inward-turned path kerb. */
+/** Finite asphalt contact: the unchanged ribbon edge, then the inward-turned path kerb and Patricia ramp head. */
 export const footpathParkingApronRing: Vec2[] = [
-  kerbPoint(kerb.taper, -kerb.parkingApron.overlap), kerbPoint(kerb.length, -kerb.parkingApron.overlap),
-  kerbPoint(kerb.length, kerb.pathEdge), kerbPoint(kerb.pathKerbFrom, kerb.pathEdge),
-  kerbPoint(kerb.pathKerbFrom, 0), kerbPoint(kerb.taper, 0),
+  kerbPoint(kerb.taper, -kerb.parkingApron.overlap),
+  kerbPoint(rampEnd, -kerb.parkingApron.overlap),
+  ...(kerb.patriciaRamp
+    ? [
+        kerbPoint(kerb.patriciaRamp.sTo, kerb.patriciaRamp.cFrom),
+        kerbPoint(kerb.patriciaRamp.sFrom, kerb.patriciaRamp.cFrom),
+        kerbPoint(kerb.patriciaRamp.sFrom, 1.15),
+        kerbPoint(retainEnd, 1.15),
+      ]
+    : []),
+  kerbPoint(retainEnd, kerb.pathEdge),
+  kerbPoint(kerb.pathKerbFrom, kerb.pathEdge),
+  kerbPoint(kerb.pathKerbFrom, 0),
+  kerbPoint(kerb.taper, 0),
 ];
-/** The photographed white kerb: along the asphalt, turned in at the lawn's end, then along the path edge. */
+/** The photographed white kerb: along the asphalt, turned in at the lawn's end, then along the path edge to the hatch. */
 export const footpathKerbLine: Vec2[] = [
-  kerbPoint(kerb.taper, 0), kerbPoint(kerb.pathKerbFrom, 0), kerbPoint(kerb.pathKerbFrom, kerb.pathEdge), kerbPoint(kerb.length, kerb.pathEdge), kerbPoint(kerb.length, kerb.width),
+  kerbPoint(kerb.taper, 0), kerbPoint(kerb.pathKerbFrom, 0), kerbPoint(kerb.pathKerbFrom, kerb.pathEdge), kerbPoint(retainEnd, kerb.pathEdge),
 ];
 export const footpathDrainRing: Vec2[] = [
   kerbPoint(kerb.drain.along[0], kerb.drain.across[0]), kerbPoint(kerb.drain.along[1], kerb.drain.across[0]),
@@ -117,8 +202,6 @@ export const approachRing: Vec2[] = [
 export const approachKerbLines: Vec2[][] = (["left", "right"] as const).map((side) =>
   approachStations.map((t) => approachPoint(t, (side === "right" ? 1 : -1) * (approachInner(t, side) + ap.kerbWidth / 2))));
 
-/** Visual datums are shared by meshes and the finite player-ground correction. */
-export const ELENA_SURFACE = data.datums.elenaSurface, DALI_SURFACE = data.datums.daliSurface;
 const localRings = [...data.sills.map(sillRing), footpathBandRing, footpathParkingApronRing, approachRing];
 const reach = data.datums.fullApron + data.datums.blendApron;
 const points = localRings.flat();
@@ -194,27 +277,190 @@ export function addDoorSills(scene: THREE.Scene): void {
     for (let i = 0; i < 4; i++) {const a = ring[i], b = ring[(i + 1) % 4];sides.push(...face(a, b, ELENA_SURFACE, y - siteY(...a), y - siteY(...b)));}
     scene.add(mesh(treads, s.tread === "red" ? red : white, s.id + "-tread"), mesh(sides, white, s.id + "-riser"));
   }
-  // The kerbed footpath: tiles, the lawn strip, the white kerb and its faces, and the porch drain.
-  const asphalt = new THREE.MeshStandardMaterial({color:"#7f8384",roughness:1,side:THREE.DoubleSide});
-  scene.add(mesh([...sheet(kerbPoint,[kerb.taper,kerb.pathKerbFrom],[-kerb.parkingApron.overlap,0],()=>0,DALI_SURFACE),...sheet(kerbPoint,[kerb.pathKerbFrom,kerb.length],[-kerb.parkingApron.overlap,kerb.pathEdge],()=>0,DALI_SURFACE)],asphalt,kerb.id+"-parking-apron"));
+  // Dalí Eva-to-Patricia frontage (IMG_2556, IMG_2558, IMG_2701, IMG_2703, IMG_2704, IMG_2291-2293):
+  // Smooth s=2.5..4.5 transition from eva-dali-corner-footpath (0 mm seam & kerb alignment),
+  // flush raised parking bays above house-side footpath, banked northern grass verge (s=2.5..16.7),
+  // vertical white retaining kerb wall + sunken narrow border (s=16.7..27.58), sloped dark-green
+  // diamond-plate utility hatch (s=27.58..28.20), exposed-aggregate footpath margins, and the
+  // 5-tile terracotta mouth ramp down into Calle Patricia (s=28.20..30.70, centred on road patricia).
+  const asphalt = new THREE.MeshStandardMaterial({ color: "#7f8384", roughness: 1, side: THREE.DoubleSide });
   const tiles = new THREE.MeshStandardMaterial({ color: "#ffffff", map: surfaceTexture("paving"), roughness: 1, side: THREE.DoubleSide });
   const turf = new THREE.MeshStandardMaterial({ color: "#718658", map: surfaceTexture("turf"), roughness: 1, side: THREE.DoubleSide });
-  const band = (s: number) => bandHeight(s);
-  const L = kerb.lawn, kw = kerb.kerbWidth, path: number[] = [], lawn: number[] = [], stone: number[] = [];
-  path.push(...sheet(kerbPoint, [L.from, L.to], [L.across[1], kerb.width], band, DALI_SURFACE));
-  path.push(...sheet(kerbPoint, [kerb.pathKerbFrom, kerb.length], [kerb.pathEdge + kw, kerb.width], band, DALI_SURFACE));
-  lawn.push(...sheet(kerbPoint, [L.from, L.to], L.across, (s) => band(s) - 0.01, DALI_SURFACE));
-  const kerbTop = (s: number) => band(s) + 0.012;
-  stone.push(...sheet(kerbPoint, [kerb.taper, kerb.pathKerbFrom], [0, kw], kerbTop, DALI_SURFACE));
-  stone.push(...sheet(kerbPoint, [kerb.pathKerbFrom - kw, kerb.pathKerbFrom], [kw, kerb.pathEdge + kw], kerbTop, DALI_SURFACE));
-  stone.push(...sheet(kerbPoint, [kerb.pathKerbFrom, kerb.length], [kerb.pathEdge, kerb.pathEdge + kw], kerbTop, DALI_SURFACE));
-  stone.push(...face(kerbPoint(kerb.taper, 0), kerbPoint(kerb.pathKerbFrom, 0), DALI_SURFACE, kerbTop(kerb.taper), kerbTop(kerb.pathKerbFrom)));
-  stone.push(...face(kerbPoint(kerb.pathKerbFrom, 0), kerbPoint(kerb.pathKerbFrom, kerb.pathEdge), DALI_SURFACE, kerb.rise, kerb.rise));
-  stone.push(...face(kerbPoint(kerb.pathKerbFrom, kerb.pathEdge), kerbPoint(kerb.length, kerb.pathEdge), DALI_SURFACE, kerb.rise, kerb.rise));
-  stone.push(...face(kerbPoint(kerb.length, kerb.pathEdge), kerbPoint(kerb.length, kerb.width), DALI_SURFACE, kerb.rise, kerb.rise));
-  const grate = new THREE.MeshStandardMaterial({ color: "#3b4243", roughness: 0.8 }), drain: number[] = [];
-  drain.push(...sheet(kerbPoint, kerb.drain.along, kerb.drain.across, (s) => band(s) + 0.006, DALI_SURFACE));
-  scene.add(mesh(path, tiles, kerb.id + "-path"), mesh(lawn, turf, kerb.id + "-lawn"), mesh(stone, white, kerb.id + "-kerb"), mesh(drain, grate, kerb.drain.id));
+  const aggregate = new THREE.MeshStandardMaterial({ color: "#8a847a", roughness: 0.98, side: THREE.DoubleSide });
+  const soil = new THREE.MeshStandardMaterial({ color: "#5a4634", roughness: 1, side: THREE.DoubleSide });
+  const grate = new THREE.MeshStandardMaterial({ color: "#3b4243", roughness: 0.8, side: THREE.DoubleSide });
+  const hatchMat = new THREE.MeshStandardMaterial({ color: "#2d4438", roughness: 0.62, metalness: 0.35, side: THREE.DoubleSide });
+
+  const absSheet = (ss: number[], cs: number[], yFn: (s: number, c: number) => number): number[] => {
+    const out: number[] = [], us = dense(ss), vs = dense(cs);
+    for (let i = 1; i < us.length; i++) for (let j = 1; j < vs.length; j++) {
+      const v = (s: number, c: number) => {
+        const p = kerbPoint(s, c);
+        return [p[0], yFn(s, c), p[1]];
+      };
+      quad(out, v(us[i - 1], vs[j - 1]), v(us[i - 1], vs[j]), v(us[i], vs[j]), v(us[i], vs[j - 1]));
+    }
+    return out;
+  };
+  /** Sheet with s-dependent across bounds c0(s)..c1(s), used for the smooth s=2.5..4.5 kerb taper. */
+  const varSheet = (ss: number[], c0Fn: (s: number) => number, c1Fn: (s: number) => number, nC: number, yFn: (s: number, c: number) => number): number[] => {
+    const out: number[] = [], us = dense(ss);
+    for (let i = 1; i < us.length; i++) {
+      const s0 = us[i - 1], s1 = us[i];
+      for (let j = 0; j < nC; j++) {
+        const f0 = j / nC, f1 = (j + 1) / nC;
+        const v = (s: number, f: number) => {
+          const c = c0Fn(s) + (c1Fn(s) - c0Fn(s)) * f;
+          const p = kerbPoint(s, c);
+          return [p[0], yFn(s, c), p[1]];
+        };
+        quad(out, v(s0, f0), v(s0, f1), v(s1, f1), v(s1, f0));
+      }
+    }
+    return out;
+  };
+  const absFace = (s0: number, c0: number, s1: number, c1: number, yBot: (t: number) => number, yTop: (t: number) => number): number[] => {
+    const out: number[] = [];
+    const p0 = kerbPoint(s0, c0), p1 = kerbPoint(s1, c1);
+    const n = Math.max(1, Math.ceil(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / 0.5));
+    for (let k = 0; k < n; k++) {
+      const t0 = k / n, t1 = (k + 1) / n;
+      const a = kerbPoint(s0 + (s1 - s0) * t0, c0 + (c1 - c0) * t0);
+      const b = kerbPoint(s0 + (s1 - s0) * t1, c0 + (c1 - c0) * t1);
+      quad(out, [a[0], yBot(t0), a[1]], [a[0], yTop(t0), a[1]], [b[0], yTop(t1), b[1]], [b[0], yBot(t1), b[1]]);
+    }
+    return out;
+  };
+  const varFace = (ss: number[], cFn: (s: number) => number, yBot: (s: number, c: number) => number, yTop: (s: number, c: number) => number): number[] => {
+    const out: number[] = [], us = dense(ss);
+    for (let i = 1; i < us.length; i++) {
+      const s0 = us[i - 1], s1 = us[i], c0 = cFn(s0), c1 = cFn(s1);
+      const a = kerbPoint(s0, c0), b = kerbPoint(s1, c1);
+      quad(out, [a[0], yBot(s0, c0), a[1]], [a[0], yTop(s0, c0), a[1]], [b[0], yTop(s1, c1), b[1]], [b[0], yBot(s1, c1), b[1]]);
+    }
+    return out;
+  };
+
+  const L = kerb.lawn, kw = kerb.kerbWidth;
+  const retainC0 = 1.48, retainC1 = 1.62;
+  const hc0 = 1.15, hc1 = kerb.pathEdge + kw; // 1.99: zero horizontal gap to footpath margin
+  const roadKerbTopY = (s: number) => {
+    const w = blendWeight(s);
+    const evaTop = siteY(...kerbPoint(s, 0.07)) + DALI_SURFACE + 0.12;
+    const steady = parkingAbsY(s) + 0.075; // matches the s = 16.7 return kerb & retaining wall top cleanly
+    return evaTop + (steady - evaTop) * w;
+  };
+  const pathKerbTopY = (s: number) => {
+    const w = blendWeight(s);
+    const evaTop = siteY(...kerbPoint(s, EVA_PATH_EDGE + kw / 2)) + DALI_SURFACE + 0.12;
+    const steady = pathAbsY(s) + 0.085;
+    return evaTop + (steady - evaTop) * w;
+  };
+  const apronPos: number[] = [], path: number[] = [], margins: number[] = [], lawn: number[] = [], bedPos: number[] = [], stone: number[] = [], drain: number[] = [], hatchPos: number[] = [];
+
+  // 1. Flush raised asphalt parking bays (north kerb edge, full bay depth to retainEnd=27.58, hatch apron, and Patricia ramp head).
+  apronPos.push(
+    ...absSheet([kerb.taper, kerb.pathKerbFrom], [-kerb.parkingApron.overlap, 0], (s) => parkingAbsY(s)),
+    ...absSheet([kerb.pathKerbFrom, retainEnd], [-kerb.parkingApron.overlap, retainC0], (s) => parkingAbsY(s)),
+  );
+  if (kerb.patriciaRamp) {
+    const r = kerb.patriciaRamp;
+    apronPos.push(
+      ...absSheet([retainEnd, r.sFrom], [-kerb.parkingApron.overlap, hc0], (s) => parkingAbsY(s)),
+      ...absSheet([r.sFrom, r.sTo], [-kerb.parkingApron.overlap, r.cFrom], (s) => parkingAbsY(s)),
+    );
+  }
+
+  // 2. Northern banked grass verge (s = 2.5..16.7), matching eva-dali-corner-grass at s = 2.5 and tapering cleanly to pathEdge by s = 4.5.
+  lawn.push(
+    ...varSheet([L.from, BLEND_END, L.to], () => kw, (s) => pathEdgeAt(s), 4, (s, c) => lawnY(s, c)),
+  );
+
+  // 3. Southern sunken narrow flower bed along the foot of the vertical white retaining wall (s = 16.7..27.58, stopping cleanly before the hatch).
+  bedPos.push(...absSheet([kerb.pathKerbFrom, retainEnd], [retainC1, kerb.pathEdge], (s) => pathAbsY(s) + 0.035));
+
+  // 4. Lower house-side terracotta footpath with grey exposed-aggregate borders (s = 2.5..r.sFrom, seamlessly passing east of the hatch).
+  const mW = 0.12;
+  const pathMainEnd = kerb.patriciaRamp ? kerb.patriciaRamp.sFrom : kerb.length;
+  margins.push(
+    ...varSheet([kerb.taper, BLEND_END, pathMainEnd], (s) => pathEdgeAt(s) + kw, (s) => pathEdgeAt(s) + kw + mW, 1, (s, c) => pathY(s, c) - 0.003),
+    ...absSheet([kerb.taper, BLEND_END, kerb.length], [3.38, 3.50], (s, c) => pathY(s, c) - 0.003),
+  );
+  path.push(
+    ...varSheet([kerb.taper, BLEND_END, kerb.length], (s) => pathEdgeAt(s) + kw + mW, () => 3.38, 3, (s, c) => pathY(s, c)),
+    ...absSheet([kerb.taper, BLEND_END, kerb.length], [3.50, kerb.width], (s, c) => pathY(s, c) - 0.002),
+    ...absSheet([kerb.length, pathMainEnd], [kerb.pathEdge + kw + mW, 4.85], (s, c) => patriciaLandingY(s, c)),
+  );
+
+  // 5. White kerbs & retaining wall:
+  // (a) Parking-side asphalt kerb along north grass verge (s = 2.5..16.7, c = 0..kw)
+  stone.push(
+    ...absSheet([kerb.taper, BLEND_END, kerb.pathKerbFrom], [0, kw], (s) => roadKerbTopY(s)),
+    ...varFace([kerb.taper, BLEND_END, kerb.pathKerbFrom], () => 0, (s) => parkingAbsY(s) - 0.04, (s) => roadKerbTopY(s)),
+    // (b) 90-deg inward return kerb at south end of grass verge (s = 16.7, c = 0..retainC1)
+    ...absSheet([kerb.pathKerbFrom - kw, kerb.pathKerbFrom], [0, retainC1], () => parkingAbsY(kerb.pathKerbFrom) + 0.075),
+    ...absFace(kerb.pathKerbFrom, 0, kerb.pathKerbFrom, retainC1, () => pathAbsY(kerb.pathKerbFrom) - 0.04, () => parkingAbsY(kerb.pathKerbFrom) + 0.075),
+    // (c) Vertical white retaining kerb wall holding up the raised parking bays (s = 16.7..27.58, ending cleanly before the hatch)
+    ...absSheet([kerb.pathKerbFrom, retainEnd], [retainC0, retainC1], (s) => parkingAbsY(s) + 0.075),
+    ...absFace(kerb.pathKerbFrom, retainC0, retainEnd, retainC0, (t) => parkingAbsY(kerb.pathKerbFrom + (retainEnd - kerb.pathKerbFrom) * t) - 0.04, (t) => parkingAbsY(kerb.pathKerbFrom + (retainEnd - kerb.pathKerbFrom) * t) + 0.075),
+    ...absFace(kerb.pathKerbFrom, retainC1, retainEnd, retainC1, (t) => pathAbsY(kerb.pathKerbFrom + (retainEnd - kerb.pathKerbFrom) * t) - 0.04, (t) => parkingAbsY(kerb.pathKerbFrom + (retainEnd - kerb.pathKerbFrom) * t) + 0.075),
+    ...absFace(retainEnd, retainC0, retainEnd, retainC1, () => pathAbsY(retainEnd) - 0.04, () => parkingAbsY(retainEnd) + 0.075),
+    // (d) Low continuous white footpath kerb along the east side of the verge/bed (s = 2.5..27.58, tapering smoothly from c=1.59 at s=2.5 to c=1.85 at s=4.5, stopping cleanly before the hatch)
+    ...varSheet([kerb.taper, BLEND_END, retainEnd], (s) => pathEdgeAt(s), (s) => pathEdgeAt(s) + kw, 1, (s) => pathKerbTopY(s)),
+    ...varFace([kerb.taper, BLEND_END, retainEnd], (s) => pathEdgeAt(s), (s, c) => pathY(s, c) - 0.04, (s) => pathKerbTopY(s)),
+    ...varFace([kerb.taper, BLEND_END, retainEnd], (s) => pathEdgeAt(s) + kw, (s, c) => pathY(s, c) - 0.04, (s) => pathKerbTopY(s)),
+    ...absFace(retainEnd, kerb.pathEdge, retainEnd, kerb.pathEdge + kw, () => pathAbsY(retainEnd) - 0.04, () => pathKerbTopY(retainEnd)),
+  );
+
+  // 6. CALLE MARTA 1-19 arch porch threshold drain (IMG_2291, IMG_2292).
+  drain.push(...absSheet(kerb.drain.along, kerb.drain.across, (s, c) => pathY(s, c) + 0.008));
+
+  // 7. Calle Patricia 5-tile terracotta mouth ramp (s = 28.2..30.7, centred on road patricia at s = 29.75), white flank kerbs,
+  //    angled green diamond-plate utility hatch (s = 27.58..28.20, tucked parallel along north ramp kerb) & transverse slot drain (IMG_2701, IMG_2293).
+  if (kerb.patriciaRamp) {
+    const r = kerb.patriciaRamp;
+    const rampY = (s: number, c: number) => {
+      const yHi = parkingAbsY(s) + 0.006;
+      const yLo = pathAbsY(s);
+      const f = Math.max(0, Math.min(1, (c - r.cFrom) / (r.cTo - r.cFrom)));
+      return yHi + (yLo - yHi) * f;
+    };
+    path.push(
+      ...absSheet([r.sFrom + r.kerbWidth, r.sTo - r.kerbWidth], [r.cFrom, r.cTo], (s, c) => rampY(s, c)),
+      ...absSheet([r.sFrom, r.sTo], [r.cTo, 4.85], (s, c) => patriciaLandingY(s, c)),
+    );
+    // North & south ramp flank white kerbs
+    for (const [ks0, ks1] of [[r.sFrom, r.sFrom + r.kerbWidth], [r.sTo - r.kerbWidth, r.sTo]] as const) {
+      stone.push(
+        ...absSheet([ks0, ks1], [r.cFrom, r.cTo], (s, c) => rampY(s, c) + 0.055),
+        ...absFace(ks0, r.cFrom, ks0, r.cTo, () => pathAbsY(ks0) - 0.05, (t) => rampY(ks0, r.cFrom + (r.cTo - r.cFrom) * t) + 0.055),
+        ...absFace(ks1, r.cFrom, ks1, r.cTo, () => pathAbsY(ks1) - 0.05, (t) => rampY(ks1, r.cFrom + (r.cTo - r.cFrom) * t) + 0.055),
+        ...absFace(ks0, r.cTo, ks1, r.cTo, () => Math.min(pathAbsY(ks0), pathAbsY(ks1)) - 0.05, (t) => rampY(ks0 + (ks1 - ks0) * t, r.cTo) + 0.055),
+      );
+    }
+    // Sloped dark-green diamond-plate utility hatch alongside the north kerb (s = 27.58..28.20, parallel & tucked 23 mm under kerb top; IMG_2701, IMG_2293)
+    const hs0 = retainEnd, hs1 = r.sFrom;
+    const hatchY = (s: number, c: number) => rampY(s, c) + 0.032;
+    hatchPos.push(
+      ...absSheet([hs0, hs1], [hc0, hc1], (s, c) => hatchY(s, c)),
+      ...absFace(hs0, hc0, hs0, hc1, () => pathAbsY(hs0) - 0.04, (t) => hatchY(hs0, hc0 + (hc1 - hc0) * t)),
+      ...absFace(hs1, hc0, hs1, hc1, () => pathAbsY(hs1) - 0.04, (t) => hatchY(hs1, hc0 + (hc1 - hc0) * t)),
+      ...absFace(hs0, hc1, hs1, hc1, () => Math.min(pathAbsY(hs0), pathAbsY(hs1)) - 0.04, (t) => hatchY(hs0 + (hs1 - hs0) * t, hc1)),
+    );
+    // Transverse slot drain at the foot of the Calle Patricia ramp (IMG_2701, IMG_2293)
+    drain.push(...absSheet([r.sFrom + r.kerbWidth, r.sTo - r.kerbWidth], r.drainAcross, (s) => pathAbsY(s) + 0.009));
+  }
+
+  scene.add(
+    mesh(apronPos, asphalt, kerb.id + "-parking-apron"),
+    mesh(path, tiles, kerb.id + "-path"),
+    mesh(margins, aggregate, kerb.id + "-margins"),
+    mesh(lawn, turf, kerb.id + "-lawn"),
+    mesh(bedPos, soil, kerb.id + "-sunken-bed"),
+    mesh(stone, white, kerb.id + "-kerb"),
+    mesh(drain, grate, kerb.drain.id),
+    ...(hatchPos.length ? [mesh(hatchPos, hatchMat, "dali-patricia-ramp-hatch")] : []),
+  );
   // The flagstone approach: warm sandstone crazy-paving between bullnose white kerbs, smooth arch sill, and 3-groove concrete foot strip (IMG_2283, IMG_2294, IMG_2984-2986).
   const flag = new THREE.MeshStandardMaterial({
     color: "#e6dcc8",

@@ -454,6 +454,40 @@ function addCornerFootpath(
     solidMesh(sweepRoundedKerb(eastKerbLine, kw, cf.kerbHeight), white, cf.id + "-kerb-east"),
   );
 
+  // Recessed terracotta-red transverse slot drain across the foot of the curved Eva ramp, conforming to the live cross-slope (IMG_2552).
+  {
+    const ds = st[Math.min(11, st.length - 2)];
+    const dsNext = st[Math.min(12, st.length - 1)];
+    const tLen = Math.hypot(dsNext.cx - ds.cx, dsNext.cz - ds.cz) || 1;
+    const tx = (dsNext.cx - ds.cx) / tLen, tz = (dsNext.cz - ds.cz) / tLen;
+    const drainW = (hw - m) * 2 + 0.04;
+    const redMat = new THREE.MeshStandardMaterial({ color: "#9c4334", roughness: 0.78, metalness: 0.15, side: THREE.DoubleSide });
+    const slotDark = new THREE.MeshStandardMaterial({ color: "#231c1a", roughness: 0.9, side: THREE.DoubleSide });
+    const drainPt = (uAcross: number, vAlong: number, lift: number): number[] => {
+      const px = ds.cx + ds.nx * uAcross + tx * vAlong;
+      const pz = ds.cz + ds.nz * uAcross + tz * vAlong;
+      return [px, siteY(px, pz) + ds.y + lift, pz];
+    };
+    const addSlopedQuad = (out: number[], u0: number, u1: number, v0: number, v1: number, lift: number) => {
+      pushQuad(out, drainPt(u0, v0, lift), drainPt(u1, v0, lift), drainPt(u1, v1, lift), drainPt(u0, v1, lift));
+    };
+    const framePos: number[] = [], trenchPos: number[] = [];
+    const nSeg = 8;
+    for (let i = 0; i < nSeg; i++) {
+      const u0 = -drainW / 2 + (drainW * i) / nSeg;
+      const u1 = -drainW / 2 + (drainW * (i + 1)) / nSeg;
+      addSlopedQuad(framePos, u0, u1, -0.10, +0.10, 0.006);
+      if (i > 0 && i < nSeg - 1) addSlopedQuad(trenchPos, u0, u1, -0.06, +0.06, 0.008);
+    }
+    for (let u = -drainW / 2 + 0.08; u < drainW / 2 - 0.05; u += 0.08) {
+      addSlopedQuad(framePos, u - 0.014, u + 0.014, -0.07, +0.07, 0.011);
+    }
+    root.add(
+      solidMesh(framePos, redMat, cf.id + "-red-slot-drain"),
+      solidMesh(trenchPos, slotDark, cf.id + "-red-slot-drain-trench"),
+    );
+  }
+
   // Tapering white-kerbed green grass strip on the Dalí (west) side of the straight leg, meeting door_sills lawn at s = 2.5.
   const gs = cf.grassStrip;
   const NG = 20;

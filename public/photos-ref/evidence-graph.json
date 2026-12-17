@@ -1,14 +1,14 @@
 {
  "version": 1,
- "inputDigest": "b9a896292c1a2fd49dd7361c087aa836dbd4610f93791866e54a085c11c6754a",
+ "inputDigest": "df4e200875f43459c699d551a015d8e7e9a85e33df581c470c1082ebbb3b809d",
  "summary": {
   "unplaced": 4,
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 705,
-  "photosCitedByModel": 303,
-  "modelFeaturesWithPhotoCitations": 420
+  "features": 721,
+  "photosCitedByModel": 309,
+  "modelFeaturesWithPhotoCitations": 436
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -5616,6 +5616,132 @@
    ]
   },
   {
+   "id": "dali_frontages.json:dali-patricia-planter-1",
+   "name": "Pintor Dalí · stepped white planter box 1 south of Calle Patricia",
+   "kind": "reference feature",
+   "source": "Raised white plastered kerb planter box at the back of the parking bay immediately south of Calle Patricia (IMG_2293, IMG_2700).",
+   "evidence": [
+    "IMG_2293.jpg",
+    "IMG_2700.jpg"
+   ]
+  },
+  {
+   "id": "dali_frontages.json:dali-patricia-planter-2",
+   "name": "Pintor Dalí · stepped white planter box 2 south of Calle Patricia",
+   "kind": "reference feature",
+   "source": "Second stepped white plastered planter box along 6264601UF1366S_part1 west parking bays (IMG_2700).",
+   "evidence": [
+    "IMG_2700.jpg"
+   ]
+  },
+  {
+   "id": "dali_frontages.json:dali-patricia-planter-3",
+   "name": "Pintor Dalí · stepped white planter box 3 south of Calle Patricia",
+   "kind": "reference feature",
+   "source": "Third stepped white plastered planter box stepping down with the road grade along bayRing[2] (IMG_2700, IMG_2699).",
+   "evidence": [
+    "IMG_2700.jpg",
+    "IMG_2699.jpg"
+   ]
+  },
+  {
+   "id": "dali_frontages.json:dali-patricia-planter-4",
+   "name": "Pintor Dalí · stepped white planter box 4 south of Calle Patricia",
+   "kind": "reference feature",
+   "source": "Fourth stepped white plastered planter box along bayRing[2] between garden doorways (IMG_2700, IMG_2699).",
+   "evidence": [
+    "IMG_2700.jpg",
+    "IMG_2699.jpg"
+   ]
+  },
+  {
+   "id": "dali_frontages.json:dali-patricia-planter-5",
+   "name": "Pintor Dalí · stepped white planter box 5 north of Calle Jorge",
+   "kind": "reference feature",
+   "source": "Fifth stepped white planter box ending at the north side of the Calle Jorge lawn (IMG_2699).",
+   "evidence": [
+    "IMG_2699.jpg"
+   ]
+  },
+  {
+   "id": "dali_frontages.json:dali-patricia-south-corner-return",
+   "name": "Pintor Dalí · south-corner Calle Patricia patio return wall",
+   "kind": "reference feature",
+   "source": "White enclosing corner garden wall on the south side of Calle Patricia with overhanging candelabra cactus behind it (IMG_2293).",
+   "evidence": [
+    "IMG_2293.jpg",
+    "IMG_2700.jpg"
+   ]
+  },
+  {
+   "id": "dali_frontages.json:dali-patricia-garden-wall-1",
+   "name": "Pintor Dalí · white patio garden wall 1 south of Calle Patricia",
+   "kind": "reference feature",
+   "source": "White enclosing patio wall behind stepped planter box 1 (IMG_2293, IMG_2700).",
+   "evidence": [
+    "IMG_2293.jpg",
+    "IMG_2700.jpg"
+   ]
+  },
+  {
+   "id": "dali_frontages.json:dali-patricia-garden-wall-2",
+   "name": "Pintor Dalí · white patio garden wall 2 south of Calle Patricia",
+   "kind": "reference feature",
+   "source": "White enclosing patio wall behind stepped planter box 2 between curved-pediment doors (IMG_2700).",
+   "evidence": [
+    "IMG_2700.jpg"
+   ]
+  },
+  {
+   "id": "dali_frontages.json:dali-patricia-garden-wall-3",
+   "name": "Pintor Dalí · white patio garden wall 3 south of Calle Patricia",
+   "kind": "reference feature",
+   "source": "White enclosing patio wall behind stepped planter box 3 (IMG_2700, IMG_2699).",
+   "evidence": [
+    "IMG_2700.jpg",
+    "IMG_2699.jpg"
+   ]
+  },
+  {
+   "id": "dali_frontages.json:dali-patricia-garden-wall-4",
+   "name": "Pintor Dalí · white patio garden wall 4 south of Calle Patricia",
+   "kind": "reference feature",
+   "source": "White enclosing patio wall behind stepped planter box 4 (IMG_2700, IMG_2699).",
+   "evidence": [
+    "IMG_2700.jpg",
+    "IMG_2699.jpg"
+   ]
+  },
+  {
+   "id": "dali_frontages.json:dali-patricia-garden-wall-5",
+   "name": "Pintor Dalí · white patio garden wall 5 north of Calle Jorge",
+   "kind": "reference feature",
+   "source": "White enclosing patio wall behind stepped planter box 5 north of Calle Jorge (IMG_2699).",
+   "evidence": [
+    "IMG_2699.jpg"
+   ]
+  },
+  {
+   "id": "dali_frontages.json:dali-patricia-south-end-return",
+   "name": "Pintor Dalí · south return wall onto Calle Jorge north lawn",
+   "kind": "reference feature",
+   "source": "South return patio wall closing 6264601UF1366S_part1's south bay onto the Calle Jorge lawn (IMG_2699).",
+   "evidence": [
+    "IMG_2699.jpg",
+    "IMG_2696.jpg"
+   ]
+  },
+  {
+   "id": "dali_frontages.json:dali-patricia-north-corner-wall",
+   "name": "Pintor Dalí · north-corner Calle Patricia patio wall",
+   "kind": "reference feature",
+   "source": "Curved-coping white patio wall closing the north corner of Calle Patricia behind the mouth ramp (IMG_2293, IMG_2701).",
+   "evidence": [
+    "IMG_2293.jpg",
+    "IMG_2701.jpg"
+   ]
+  },
+  {
    "id": "door_sills.json:elena-lawn-door-sill",
    "name": "Elena south · sill at the door at the end of the lawn path",
    "kind": "reference feature",
@@ -5644,7 +5770,12 @@
    "evidence": [
     "IMG_2291.jpg",
     "IMG_2292.jpg",
-    "IMG_2293.jpg"
+    "IMG_2293.jpg",
+    "IMG_2556.jpg",
+    "IMG_2558.jpg",
+    "IMG_2701.jpg",
+    "IMG_2703.jpg",
+    "IMG_2704.jpg"
    ]
   },
   {
@@ -6336,6 +6467,41 @@
     "IMG_2295.jpg",
     "IMG_2296.jpg",
     "IMG_2989.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:dali-north-arch-bay",
+   "name": "dali north arch bay",
+   "kind": "reference feature",
+   "source": "IMG_2477 and IMG_2478 show the west face of 6265201UF1366N_part2 as a moulded semicircular passage archway with pyramidal finials, upper recessed balcony loggia and barrel-tile eaves; suppress auto-generated generic doors/porches here so our photo-matched passage-archway asset sits cleanly on the face.",
+   "evidence": [
+    "IMG_2477.jpg",
+    "IMG_2478.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:dali-marta-west-face",
+   "name": "dali marta west face",
+   "kind": "reference feature",
+   "source": "IMG_2291, IMG_2292, IMG_2556, IMG_2558, IMG_2701 and IMG_2703 show the west face of 6264401UF1366S_part3 (CALLE MARTA 1-19): moulded passage archway, wrought-iron rejas windows and upper Juliette balconies flush on the white facade with no projecting generic porch roofs overhanging the narrow Dalí footpath.",
+   "evidence": [
+    "IMG_2291.jpg",
+    "IMG_2292.jpg",
+    "IMG_2556.jpg",
+    "IMG_2558.jpg",
+    "IMG_2701.jpg",
+    "IMG_2703.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:dali-patricia-jorge-west-face",
+   "name": "dali patricia jorge west face",
+   "kind": "reference feature",
+   "source": "IMG_2293, IMG_2700 and IMG_2699 show the west face of 6264601UF1366S_part1 south of Calle Patricia behind stepped white planter boxes and white garden walls with dark-timber upper verandas and arched shuttered windows, and no generic projecting ground-floor porch roofs.",
+   "evidence": [
+    "IMG_2293.jpg",
+    "IMG_2700.jpg",
+    "IMG_2699.jpg"
    ]
   },
   {
@@ -16025,6 +16191,12 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2291.jpg",
+   "to": "plain_fronts.json:dali-marta-west-face",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2292.jpg",
    "to": "street:eva-west-footpath",
    "relation": "camera-nearby",
@@ -16066,6 +16238,12 @@
   {
    "from": "photo:IMG_2292.jpg",
    "to": "door_sills.json:dali-footpath-kerb",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2292.jpg",
+   "to": "plain_fronts.json:dali-marta-west-face",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -16116,7 +16294,37 @@
   },
   {
    "from": "photo:IMG_2293.jpg",
+   "to": "dali_frontages.json:dali-patricia-planter-1",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2293.jpg",
+   "to": "dali_frontages.json:dali-patricia-south-corner-return",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2293.jpg",
+   "to": "dali_frontages.json:dali-patricia-garden-wall-1",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2293.jpg",
+   "to": "dali_frontages.json:dali-patricia-north-corner-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2293.jpg",
    "to": "door_sills.json:dali-footpath-kerb",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2293.jpg",
+   "to": "plain_fronts.json:dali-patricia-jorge-west-face",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -19924,6 +20132,12 @@
    "angleOffset": 20.2
   },
   {
+   "from": "photo:IMG_2477.jpg",
+   "to": "plain_fronts.json:dali-north-arch-bay",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2478.jpg",
    "to": "parking:Dalí car park",
    "relation": "camera-nearby",
@@ -19955,6 +20169,12 @@
    "relation": "possibly-in-view",
    "distance": 30.0,
    "angleOffset": 13.4
+  },
+  {
+   "from": "photo:IMG_2478.jpg",
+   "to": "plain_fronts.json:dali-north-arch-bay",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2480.jpg",
@@ -21802,6 +22022,18 @@
    "angleOffset": 12.1
   },
   {
+   "from": "photo:IMG_2556.jpg",
+   "to": "door_sills.json:dali-footpath-kerb",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2556.jpg",
+   "to": "plain_fronts.json:dali-marta-west-face",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2557.jpg",
    "to": "street:eva-west-footpath",
    "relation": "camera-nearby",
@@ -21864,6 +22096,18 @@
    "relation": "possibly-in-view",
    "distance": 42.2,
    "angleOffset": 34.3
+  },
+  {
+   "from": "photo:IMG_2558.jpg",
+   "to": "door_sills.json:dali-footpath-kerb",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2558.jpg",
+   "to": "plain_fronts.json:dali-marta-west-face",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2559.jpg",
@@ -25507,6 +25751,12 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2696.jpg",
+   "to": "dali_frontages.json:dali-patricia-south-end-return",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2697.jpg",
    "to": "parking:Dalí car park",
    "relation": "camera-nearby",
@@ -25664,6 +25914,54 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2699.jpg",
+   "to": "dali_frontages.json:dali-patricia-planter-3",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2699.jpg",
+   "to": "dali_frontages.json:dali-patricia-planter-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2699.jpg",
+   "to": "dali_frontages.json:dali-patricia-planter-5",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2699.jpg",
+   "to": "dali_frontages.json:dali-patricia-garden-wall-3",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2699.jpg",
+   "to": "dali_frontages.json:dali-patricia-garden-wall-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2699.jpg",
+   "to": "dali_frontages.json:dali-patricia-garden-wall-5",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2699.jpg",
+   "to": "dali_frontages.json:dali-patricia-south-end-return",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2699.jpg",
+   "to": "plain_fronts.json:dali-patricia-jorge-west-face",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2700.jpg",
    "to": "parking:Dalí car park",
    "relation": "camera-nearby",
@@ -25688,6 +25986,66 @@
    "relation": "possibly-in-view",
    "distance": 37.6,
    "angleOffset": 20.0
+  },
+  {
+   "from": "photo:IMG_2700.jpg",
+   "to": "dali_frontages.json:dali-patricia-planter-1",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2700.jpg",
+   "to": "dali_frontages.json:dali-patricia-planter-2",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2700.jpg",
+   "to": "dali_frontages.json:dali-patricia-planter-3",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2700.jpg",
+   "to": "dali_frontages.json:dali-patricia-planter-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2700.jpg",
+   "to": "dali_frontages.json:dali-patricia-south-corner-return",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2700.jpg",
+   "to": "dali_frontages.json:dali-patricia-garden-wall-1",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2700.jpg",
+   "to": "dali_frontages.json:dali-patricia-garden-wall-2",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2700.jpg",
+   "to": "dali_frontages.json:dali-patricia-garden-wall-3",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2700.jpg",
+   "to": "dali_frontages.json:dali-patricia-garden-wall-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2700.jpg",
+   "to": "plain_fronts.json:dali-patricia-jorge-west-face",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2701.jpg",
@@ -25726,6 +26084,24 @@
    "relation": "possibly-in-view",
    "distance": 31.0,
    "angleOffset": 24.5
+  },
+  {
+   "from": "photo:IMG_2701.jpg",
+   "to": "dali_frontages.json:dali-patricia-north-corner-wall",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2701.jpg",
+   "to": "door_sills.json:dali-footpath-kerb",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2701.jpg",
+   "to": "plain_fronts.json:dali-marta-west-face",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2702.jpg",
@@ -25805,6 +26181,18 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2703.jpg",
+   "to": "door_sills.json:dali-footpath-kerb",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2703.jpg",
+   "to": "plain_fronts.json:dali-marta-west-face",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2704.jpg",
    "to": "street:eva-west-footpath",
    "relation": "camera-nearby",
@@ -25839,6 +26227,12 @@
   {
    "from": "photo:IMG_2704.jpg",
    "to": "eva_west_frontages.json:eva-west-frontages",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2704.jpg",
+   "to": "door_sills.json:dali-footpath-kerb",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
