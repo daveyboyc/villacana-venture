@@ -454,14 +454,18 @@
       "area": "elena",
       "task": "elena-north-corner",
       "status": "open",
-      "requests": [],
+      "requests": [
+        "elena-north-tree-bed-2-south-face"
+      ],
       "id": "elena-north-tree-bed-2-south-face",
       "kind": "placement",
-      "description": "Structure review of the Elena north corner (18 November 2026): in IMG_2800 and IMG_2799 the kerb corner of the hedged tree bed east of the mouth lines up with the corner bed's Cervantes face (about 0.9 m north of the Cervantes axis); the model has its south face about 0.6 m further north (1.5 m). Not moved: an existing feature outside this task, from rough fits only.",
+      "description": "Structure review of the Elena north corner (18 November 2026): in IMG_2800 and IMG_2799 the kerb corner of the hedged tree bed east of the mouth lines up with the corner bed's Cervantes face (about 0.9 m north of the Cervantes axis); the model has its south face about 0.6 m further north (1.5 m). Not moved: an existing feature outside this task, from rough fits only. 18 December 2026: rechecked at full size. On IMG_2800 the corner bed's Cervantes foot, extended through its outer corner at the drain, continues through the hedged bed's near kerb corner. The model south edge is Cervantes offset -1.50 m and cervantes-elena-corner-bed's face is -0.95 m, about 0.55 m. Left unmoved: IMG_2360 is the only solved camera that frames the ring, and the ring falls on bougainvillea and the parapet rather than the kerb; the Esri aerial (0.24 m/px) shows canopy only (aerialSharp false). The east end of the south face and an absolute position are not measurable without guessing. See docs/reviews/elena-north-tree-bed-2-south-face.",
       "sources": [
         "IMG_2800.jpg",
         "IMG_2799.jpg",
-        "IMG_2197.jpg"
+        "IMG_2197.jpg",
+        "IMG_2360.jpg",
+        "map:ground"
       ],
       "features": [
         "elena_north.json:elena-north-tree-bed-2"
