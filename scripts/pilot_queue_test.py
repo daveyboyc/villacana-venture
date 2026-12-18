@@ -150,6 +150,17 @@ class QueueTest(unittest.TestCase):
         for n in (423, 424):
             self.assertEqual(eligible(q.SCOPE[n].split()), [401])
 
+    def test_dali_parking_details(self):
+        rows = {n: issue() for n in (385, 389, 434)}
+        rows[434]["labels"] = [{"name": "P2"}]
+        road = {"385": {"resources": q.SCOPE[385].split()}}
+        # The detail inventory can start alongside the road, but cannot take its files.
+        self.assertEqual(list(q.choose(rows, {}, road)), [(434, ["D2P"])])
+        self.assertEqual(list(q.choose(rows, {}, road, ["D2"])), [])
+        details = {"434": {"resources": ["D2P"]}}
+        self.assertEqual([n for n, _ in q.choose(rows, {}, details)], [385, 389])
+        self.assertEqual(list(q.choose(rows, {}, {**road, **details})), [])
+
     def test_scope(self):
         for path in ["src/app.ts", "index.html", "src/pilot/scene/world.ts", "src/pilot/areas/W2/index.ts",
                      "public/pilot/areas/W2/tiles.png", "scripts/pilot_elena.cjs"]:
