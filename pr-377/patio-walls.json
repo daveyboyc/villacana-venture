@@ -6,7 +6,7 @@
     "kerb": 10,
     "enclosure": 23,
     "gap": 29,
-    "context": 104
+    "context": 112
   },
   "records": [
     {
@@ -7154,6 +7154,224 @@
       "confidence": "photographed",
       "placement": "unreviewed",
       "basis": "Model group context, not a traced wall axis or quantity. Low white patio dividing wall between the seaward bays of 6263501UF1366S_part1, level-topped ~15 cm above the front patio walls (IMG_2298, IMG_2299, Esri aerial).",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "dali_frontages.json:dali-patricia-south-corner-return",
+      "name": "Pintor Dalí · south-corner Calle Patricia patio return wall",
+      "kind": "context",
+      "points": [
+        [
+          -148.44,
+          158.27
+        ],
+        [
+          -146.79,
+          157.43
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "dali"
+      ],
+      "evidence": [
+        "IMG_2293.jpg",
+        "IMG_2700.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. White corner patio return wall on the south side of Calle Patricia (IMG_2293, IMG_2700); ~0.5-1 m aerial precision awaiting solved Dalí ground cameras.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "dali_frontages.json:dali-patricia-garden-wall-1",
+      "name": "Pintor Dalí · white patio garden wall 1 south of Calle Patricia",
+      "kind": "context",
+      "points": [
+        [
+          -148.44,
+          158.27
+        ],
+        [
+          -146.41,
+          162.24
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "dali"
+      ],
+      "evidence": [
+        "IMG_2293.jpg",
+        "IMG_2700.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. White enclosing patio wall behind planter box 1 (IMG_2293, IMG_2700); ~0.5-1 m aerial precision awaiting solved Dalí ground cameras.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "dali_frontages.json:dali-patricia-garden-wall-2",
+      "name": "Pintor Dalí · white patio garden wall 2 south of Calle Patricia",
+      "kind": "context",
+      "points": [
+        [
+          -145.82,
+          163.39
+        ],
+        [
+          -143.86,
+          167.22
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "dali"
+      ],
+      "evidence": [
+        "IMG_2700.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. White enclosing patio wall behind planter box 2 between curved-pediment doors (IMG_2700); ~0.5-1 m aerial precision.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "dali_frontages.json:dali-patricia-garden-wall-3",
+      "name": "Pintor Dalí · white patio garden wall 3 south of Calle Patricia",
+      "kind": "context",
+      "points": [
+        [
+          -143.27,
+          168.38
+        ],
+        [
+          -141.41,
+          172.03
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "dali"
+      ],
+      "evidence": [
+        "IMG_2700.jpg",
+        "IMG_2699.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. White enclosing patio wall behind planter box 3 (IMG_2700, IMG_2699); ~0.5-1 m aerial precision.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "dali_frontages.json:dali-patricia-garden-wall-4",
+      "name": "Pintor Dalí · white patio garden wall 4 south of Calle Patricia",
+      "kind": "context",
+      "points": [
+        [
+          -140.81,
+          173.19
+        ],
+        [
+          -138.86,
+          177.02
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "dali"
+      ],
+      "evidence": [
+        "IMG_2700.jpg",
+        "IMG_2699.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. White enclosing patio wall behind planter box 4 (IMG_2700, IMG_2699); ~0.5-1 m aerial precision.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "dali_frontages.json:dali-patricia-garden-wall-5",
+      "name": "Pintor Dalí · white patio garden wall 5 north of Calle Jorge",
+      "kind": "context",
+      "points": [
+        [
+          -138.26,
+          178.17
+        ],
+        [
+          -136.31,
+          182.0
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "dali"
+      ],
+      "evidence": [
+        "IMG_2699.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. White enclosing patio wall behind planter box 5 north of Calle Jorge (IMG_2699); ~0.5-1 m aerial precision.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "dali_frontages.json:dali-patricia-south-end-return",
+      "name": "Pintor Dalí · south return wall onto Calle Jorge north lawn",
+      "kind": "context",
+      "points": [
+        [
+          -136.31,
+          182.0
+        ],
+        [
+          -133.81,
+          180.73
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "dali"
+      ],
+      "evidence": [
+        "IMG_2699.jpg",
+        "IMG_2696.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. South return patio wall closing 6264601UF1366S_part1 onto the Calle Jorge north lawn (IMG_2699, IMG_2696); ~0.5-1 m aerial precision.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "dali_frontages.json:dali-patricia-north-corner-wall",
+      "name": "Pintor Dalí · north-corner Calle Patricia patio wall",
+      "kind": "context",
+      "points": [
+        [
+          -153.05,
+          149.75
+        ],
+        [
+          -152.38,
+          151.1
+        ],
+        [
+          -150.36,
+          150.08
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "dali"
+      ],
+      "evidence": [
+        "IMG_2293.jpg",
+        "IMG_2701.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. White corner patio wall closing the north side of Calle Patricia behind the mouth ramp (IMG_2293, IMG_2701); ~0.5-1 m aerial precision.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
