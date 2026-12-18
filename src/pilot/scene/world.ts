@@ -1,3 +1,4 @@
+import { atElenaCornerBed } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
 import { buildE1 } from "../areas/E1";
 import { insetGround } from "../areas/E1/ground";
@@ -123,7 +124,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   const normal: [number,number,number] = [-RAMP.cx,0,-RAMP.cz];
   upper.tri(upper.vertex([x0,0,z0],normal,0,0),upper.vertex([x1,RISE,z1],normal,RUN,RISE),
             upper.vertex([x1,0,z1],normal,RUN,0));
-  RISERS.forEach((a,i) => strip(RAMP, a, RISERS[i+1] ?? RUN, 0.02, 0.77, RISE * (i+1) / RISERS.length));
+  RISERS.forEach((a,i) => strip(RAMP, a, RISERS[i+1] ?? RUN, 0.02, 0.78, RISE * (i+1) / RISERS.length));
   group.add(buildW1(M,gmat));
   group.add(buildD2(M));
   group.add(buildE1(M, gmat));
@@ -179,6 +180,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
 
   const obstacles = [...pool.obstacles, ...props.obstacles];
   const walkable = (x: number, z: number): boolean => {
+    // The shared junction apron overlaps the planted returns at both corners.
+    if (atElenaCornerBed(x, z)) return false;
     // One continuous route across the apron, ramp and arch. Insetting
     // neighbouring rectangles separately leaves invisible gaps at the seams.
     const [a, c] = toLocal(WALK, x, z);

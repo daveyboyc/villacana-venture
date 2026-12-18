@@ -7,6 +7,7 @@ import * as THREE from "three";
 import divisions from "../../../data/frontage_divisions.json";
 import walls from "../../../data/lane_walls.json";
 import detail from "../../../data/elena_junction_details.json";
+import garden from "../../../data/cervantes_garden_door.json";
 import beds from "../../../data/elena_south_beds.json";
 import courtyard from "../../../data/middle_pool_north.json";
 import middle from "../../../data/middle_pool.json";
@@ -38,12 +39,13 @@ function edging(b: MeshBuilder, pts: number[][], width: number, height: number) 
 // IMG_2262/2263/2342. Sweep one whitewashed section around each return.
 // A tangent arc leaves the straight runs on the traced axes. The inside
 // radius stays positive so adjacent sections never cross.
-function lawnRim(b: MeshBuilder, points: number[][], width: number, height: number, closed = false, incline = false) {
+function lawnRim(b: MeshBuilder, points: number[][], width: number, height: number, closed = false, incline = false, minHeight?: number) {
   const half = width / 2, roll = Math.min(0.020, half * 0.68);
   const path = points.map(([x,z]) => new THREE.Vector2(x,z));
   const rings: number[][] = [];
   const section = (p: THREE.Vector2, t: THREE.Vector2, rise = 0) => {
     const ring: number[] = [];
+    if (minHeight !== undefined) rise = Math.max(rise, minHeight - height);
     const vertex = (offset: number, y: number, side: number, up: number) =>
       ring.push(b.vertex([p.x-t.y*offset,y>0 ? y+rise : 0,p.y+t.x*offset],[-t.y*side,up,t.x*side],offset,y));
     vertex(-half,0,-1,0);
@@ -106,6 +108,48 @@ function lawnRim(b: MeshBuilder, points: number[][], width: number, height: numb
   }
 }
 
+// IMG_2196, 2287 and 2330. Keep the traced lamp centre. A narrow
+// cast pedestal carries the tapered four-pane lantern above the hedge.
+function gardenLamp(B: Builders) {
+  const {s,o} = detail.lamp;
+  const point = (a: number, c: number) => toWorld(SOUTH,s+a,o+c);
+  const loft = (builder: MeshBuilder, profile: P2[], sides = 16, corner: P2 = [0,0]) => {
+    // Slender corner bars follow the taper of the four glass panes.
+    const rings = profile.map(([y,r]) => Array.from({length:sides}, (_,i) => {
+      const offset = .081 + (y-2.802)*.045/.333;
+      const angle = (i+.5)*2*Math.PI/sides;
+      const scale = sides===4 ? Math.SQRT2 : 1;
+      const [x,z] = point(r*scale*Math.cos(angle)+corner[0]*offset,
+                          r*scale*Math.sin(angle)+corner[1]*offset);
+      return [x,y,z] as [number,number,number];
+    }));
+    const cap = (j: number, up: boolean) =>
+      builder.horizontal(rings[j].map(([x,,z])=>[x,z]),profile[j][0],up);
+    cap(0,false);
+    for(let j=1;j<rings.length;j++) for(let i=0;i<sides;i++) {
+      const next=(i+1)%sides;
+      builder.quad(rings[j-1][i],rings[j][i],rings[j][next],rings[j-1][next]);
+    }
+    cap(rings.length-1,true);
+  };
+  // A lower housing rim at 2.765 m splits the height estimates from
+  // the two garden views. Keep the mapped foot and the glazing taper.
+  loft(B.ironG,[[.09,.081],[.149,.081],[.158,.074],[.165,.069],
+    [.234,.064],[.25,.072],[.267,.072],[.282,.054],[.421,.047],
+    [.435,.053],[.457,.053],[.473,.037],[2.58,.033],[2.59,.039],
+    [2.61,.039],[2.618,.032],[2.67,.034],[2.69,.055],[2.715,.058],
+    [2.727,.047],[2.741,.05],[2.768,.086]]);
+  loft(B.ironB,[[2.765,.072],[2.777,.098],[2.796,.098],[2.803,.089]],4);
+  loft(B.glass,[[2.802,.081],[3.135,.126]],4);
+  for(const a of [-1,1]) for(const c of [-1,1]) {
+    loft(B.ironB,[[2.797,.008],[3.14,.009]],4,[a,c]);
+  }
+  loft(B.ironB,[[3.134,.144],[3.147,.15],[3.159,.15],[3.17,.136],
+    [3.183,.117],[3.26,.035],[3.272,.027]],4);
+  loft(B.ironB,[[3.269,.025],[3.286,.025],[3.293,.013],[3.305,.021],
+    [3.323,.016],[3.345,.003]],12);
+}
+
 export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Architecture["signs"], vines: Architecture["climbers"]) {
   const turf = new MeshBuilder();
   for (const ring of lawns) turf.horizontal(ring,0.098);
@@ -124,10 +168,14 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
   const spur = divisions.regions.find(r=>r.id === "cervantes-lawn-door-path")!;
   B.terra.horizontal(spur.ring as P2[],0.006);
   for (const b of beds.planters) lawnRim(rim,b.ring,b.wall,b.height,true);
-  // IMG_2327. The hedge edge carries on past the channel, turns into
-  // the private garden stair and is level from the drain to the door.
-  const hedgeEdge = [ [5.02,.85], [0,.85], [-1.045,.85], [-1.045,1.17] ];
-  lawnRim(rim,hedgeEdge.map(([s,c])=>toWorld(RAMP,s,c)),.14,.235,false,true);
+  // IMG_2327/2540. Sweep one rolled face past the drain. The level
+  // planter meets the rising rim 0.95 m uphill, then turns at the stair.
+  const door=frameFrom(garden.origin as P2,garden.along as P2);
+  const toe=garden.steps[0];
+  const [bend,stop]=toLocal(RAMP,...toWorld(door,toe.width/2+.07,toe.back));
+  const rimHeight=.235, meet=(garden.bed.height-rimHeight)*RUN/RISE;
+  const hedgeEdge=[[5.02,.85],[meet,.85],[bend,.85],[bend,stop]];
+  lawnRim(rim,hedgeEdge.map(([s,c])=>toWorld(RAMP,s,c)),.14,rimHeight,false,true,garden.bed.height);
   const kerbs = new THREE.Mesh(rim.build(),M.lawnLime);
   kerbs.name = "elena-lawn-lime";
   kerbs.receiveShadow = kerbs.castShadow = true;
@@ -151,8 +199,22 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
     for(let i=1;i<wall.points.length;i++) {
       const p=wall.points[i-1], q=wall.points[i], f=frame(p,q);
       const len=span(p,q), half=wall.thickness/2, box=along(f);
-      box(B.painted,0,len,-half,half,0,wall.height);
-      box(B.painted,-0.025,len+0.025,-half-0.03,half+0.03,wall.height,wall.height+0.065);
+      // IMG_2539/2265. The post stands in front of the high wall.
+      // Keep the entire surveyed foot, below the rolled planter rim.
+      // Start the shoulder before the transverse return, without
+      // changing the original reference frame for the climber.
+      const mouth = wall.id === "elena-south-mouth-patio-wall" && i === 1;
+      const shoulder = mouth ? 0.765 : 0;
+      const plinth = mouth ? 0.142 : 0;
+      if (mouth) box(B.painted,0,len,-half,half,0,plinth);
+      box(B.painted,shoulder,len,-half,half,plinth,wall.height);
+      box(B.painted,shoulder-0.025,len+0.025,-half-0.03,half+0.03,wall.height,wall.height+0.065);
+      if (mouth) {
+        // Close the visible underside of the projecting coping.
+        const lip=half+0.03;
+        B.painted.horizontal([toWorld(f,shoulder-.025,-lip),toWorld(f,len+.025,-lip),
+          toWorld(f,len+.025,lip),toWorld(f,shoulder-.025,lip)],wall.height,false);
+      }
       for(const door of wall.doors) {
         const [a] = toLocal(f,door.at[0],door.at[1]);
         if(a>0 && a<len) panel(f,a,door.width,door.height,-half);
@@ -164,9 +226,11 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
       }
       if(wall.id===west && i===1) {
         const s=detail.sign;
-        s.plaques.forEach((text,k)=>{
+        // IMG_2342 and IMG_2540. From the lawn, the wall axis runs
+        // right to left. The last word sits nearest the ramp.
+        [...s.plaques].reverse().forEach((text,k)=>{
           const [x,z]=toWorld(f,s.from+s.plaqueWidth/2+k*(s.plaqueWidth+s.gap),-half);
-          signs.push({x,z,y:s.y,nx:-f.cx,nz:-f.cz,text,w:s.plaqueWidth});
+          signs.push({x,z,y:s.y,nx:-f.cx,nz:-f.cz,text,w:s.plaqueWidth,h:s.plaqueHeight,darkTiles:true});
         });
       }
     }
@@ -176,14 +240,10 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
     const box=along(frame(facade.face[0],facade.face[1]));
     for(const b of facade.boxes) box(B.painted,b.along[0],b.along[1],-b.out[1],-b.out[0],b.y[0],b.y[1]);
   }
-  const [lx,lz]=toWorld(SOUTH,detail.lamp.s,detail.lamp.o);
-  for (const [w,y0,y1] of [[0.14,0,0.24],[0.063,0.24,2.11],[0.22,2.11,2.16],[0.28,2.45,2.49],[0.2,2.49,2.55],[0.08,2.55,2.61]])
-    B.ironB.obox(lx,lz,SOUTH.ax,SOUTH.az,w,w,y0,y1);
-  B.lantern.obox(lx,lz,SOUTH.ax,SOUTH.az,0.17,0.17,2.16,2.45);
-  for(const a of [-0.09,0.09]) for(const b of [-0.09,0.09]) {
-    const [x,z]=toWorld(SOUTH,detail.lamp.s+a,detail.lamp.o+b);
-    B.ironB.obox(x,z,SOUTH.ax,SOUTH.az,0.015,0.015,2.16,2.46);
-  }
+  // Low planting exposes the soil between the two rolled kerbs.
+  const mouth=beds.planters.find(b=>b.id==="elena-south-east-bed-mouth")!;
+  B.coir.horizontal(mouth.ring as P2[],.108);
+  gardenLamp(B);
 
   // IMG_2331/2332/2681. A shallow curved canopy over the open entrance.
   const {wall,pergola,steps}=courtyard;

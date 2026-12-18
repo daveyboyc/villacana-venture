@@ -76,7 +76,7 @@ void main(){
 
 const COMP_FRAG = /* glsl */ `
 uniform sampler2D tHdr; uniform sampler2D tBloom; uniform sampler2D tExp; uniform sampler2D tG;
-uniform vec2 uRes; uniform float uEV; uniform float uBodycam; uniform float uSharp; uniform float uGrain; uniform float uTime;
+uniform vec2 uRes; uniform float uEV; uniform float uCourt; uniform float uBodycam; uniform float uSharp; uniform float uGrain; uniform float uTime;
 uniform float uTone; uniform float uBloomAmt; uniform float uHalo; uniform float uFringe; uniform float uDistort; uniform float uAutoExp;
 uniform vec3 uSunUV; uniform vec3 uSunCol; uniform float uFlare; uniform float uWarm; uniform vec3 uGlare;
 varying vec2 vUv;
@@ -131,10 +131,13 @@ void main(){
   // scaled so the corners still sample inside the frame (no clamped smear at the edges)
   vec2 q = p * (1.0 + k * r2) / (1.0 + k);
   vec2 uv = q * 0.5 + 0.5;
-  float e = texture2D(tExp, vec2(0.5)).r * exp2(uEV);
+  float meter = texture2D(tExp, vec2(0.5)).r;
+  float e = meter * exp2(uEV);
   if (uAutoExp < 0.5) e = exp2(uEV) * 1.0;
   // no lateral colour: chromatic fringing put red/orange edges on the lantern irons and the arch, so it is off
-  vec3 col = fetch(uv, e);
+  vec3 raw = texture2D(tHdr, uv).rgb;
+  vec3 blm = texture2D(tBloom, uv).rgb * BLOOM_NORM * e;
+  vec3 col = raw * e + blm * uBloomAmt;
   // sharpen on luminance (CAS-like)
   vec2 t = 1.0 / uRes;
   vec3 n1 = fetch(uv + vec2(t.x, 0.0), e), n2 = fetch(uv - vec2(t.x, 0.0), e), n3 = fetch(uv + vec2(0.0, t.y), e), n4 = fetch(uv - vec2(0.0, t.y), e);
@@ -147,14 +150,13 @@ void main(){
   float ls = clamp(lc + (lc - la) * amt, min(lmin, lc), max(lmax, lc));
   col *= ls / max(lc, 1e-4);
   // veiling glare only from genuine highlights (soft knee), so shade and the air between beams stay clean
-  vec3 blm = texture2D(tBloom, uv).rgb * BLOOM_NORM * e;
   vec3 knee = max(blm - vec3(0.85), vec3(0.0));
   col += knee * uHalo * 9.0;
   col = max(col, vec3(0.0));
   // open sky: no sharpening halo, no bloom veil, no fringing; just the exposed sky radiance plus the sun's own glow
   float skyW = 1.0 - smoothstep(0.0, 0.03, texture2D(tG, uv).b);
   if (skyW > 0.0) {
-    vec3 rawSky = texture2D(tHdr, uv).rgb * e + knee * uHalo * 9.0;
+    vec3 rawSky = raw * e + knee * uHalo * 9.0;
     col = mix(col, rawSky, skyW);
   }
   // sun disc occlusion test on the HDR (the disc is far brighter than anything else), then glow, starburst and ghosts
@@ -203,6 +205,18 @@ void main(){
     vec3 gf = gc * (exp(-gr * 60.0) * 1.4 + exp(-gr * 13.0) * 0.22 + rays * exp(-gr * 6.5) * (0.35 + 0.65 * exp(-gr * 20.0)));
     col += gf * gate * uGlare.z * e;
   }
+  // optical vignette: smooth cos^4-like falloff, no hard housing edge
+  float vr = r2 * 1.35;
+  float fall = mix(1.0, 1.0 / ((1.0 + vr * 0.55) * (1.0 + vr * 0.55)), 0.6 * uBodycam);
+  // In the open court apply lens falloff to light, before the film
+  // shoulder. Keep dark timber and contact shadows off the daylight lift.
+  if (uCourt > 0.0) {
+    // Use the meter before the exposure slider, sharpening or bloom.
+    // A narrow linear ramp exaggerates wear on clay and stone. Blend
+    // over several exposure stops to retain variation within each tile.
+    float sunlit = smoothstep(-6.35, -2.6, log2(max(luma(raw) * meter, 1e-5)));
+    col *= mix(1.0, fall, uCourt) * exp2(1.55 * uCourt * sunlit);
+  }
   // white balance cooled at the low end to keep the amber of the sun
   float lm = luma(col);
   vec3 skyIn = col;
@@ -225,10 +239,7 @@ void main(){
     mapped = mix(mapped, sk, skyW);
   }
   vec3 outc = oetf(clamp(mapped, 0.0, 1.0));
-  // optical vignette: smooth cos^4-like falloff, no hard housing edge
-  float vr = r2 * 1.35;
-  float fall = mix(1.0, 1.0 / ((1.0 + vr * 0.55) * (1.0 + vr * 0.55)), 0.6 * uBodycam);
-  outc *= fall;
+  outc *= mix(fall, 1.0, uCourt);
   // grain, animated; dither
   float gn = ign(gl_FragCoord.xy + floor(uTime * 24.0) * 11.3) - 0.5;
   outc += gn * uGrain * (0.35 + 0.65 * (1.0 - lm / (lm + 0.5)));
@@ -296,6 +307,7 @@ export class CompositePass {
       tG: { value: null },
       uRes: { value: new THREE.Vector2(w, h) },
       uEV: { value: 0 },
+      uCourt: { value: 0 },
       uBodycam: { value: 1 },
       uSharp: { value: 0.95 },
       uGrain: { value: LENS.grain },
@@ -351,7 +363,7 @@ export class CompositePass {
     hdr: THREE.Texture,
     bloom: THREE.Texture,
     exposure: THREE.Texture,
-    o: { glare?: THREE.Vector3; gbuf: THREE.Texture; ev: number; bodycam: number; sharp: number; grain: number; time: number; tone: number; auto: boolean; sunUV: THREE.Vector3; sunCol: THREE.Color; flare: number },
+    o: { glare?: THREE.Vector3; gbuf: THREE.Texture; court: number; ev: number; bodycam: number; sharp: number; grain: number; time: number; tone: number; auto: boolean; sunUV: THREE.Vector3; sunCol: THREE.Color; flare: number },
   ): void {
     const u = this.comp.uniforms;
     u.uSunUV.value.copy(o.sunUV);
@@ -363,6 +375,7 @@ export class CompositePass {
     u.tBloom.value = bloom;
     u.tExp.value = exposure;
     u.tG.value = o.gbuf;
+    u.uCourt.value = o.court;
     u.uEV.value = o.ev;
     u.uBodycam.value = o.bodycam;
     u.uSharp.value = o.sharp;

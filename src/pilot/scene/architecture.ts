@@ -1,3 +1,5 @@
+import { addElenaRepairs } from "./elenaRepairs";
+import { addElenaGrilleClimber, addElenaLaneRepairs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
 import { lime } from "../areas/W2/surfaces";
 import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
@@ -24,6 +26,7 @@ import {
 import type { Mats } from "./materials";
 import { mergeGeoms } from "./foliage";
 import { G } from "../render/globals";
+import { pilotMaterial } from "../render/materials/common";
 
 /** Smooth turned iron parts (lantern caps, finials, chain links) collected while building, merged at the end. */
 let IRON_SMOOTH: THREE.BufferGeometry[] = [];
@@ -81,7 +84,7 @@ export interface Architecture {
   lanterns: LanternSpot[];
   climbers: ClimberSpot[];
   beds: BedSpot[];
-  signs: { x: number; y: number; z: number; nx: number; nz: number; text: string; w: number }[];
+  signs: { x: number; y: number; z: number; nx: number; nz: number; text: string; w: number; h?: number; darkTiles?: boolean }[];
   /** lamp bulbs inside the lantern cages */
   bulbs: { x: number; y: number; z: number }[];
 }
@@ -219,16 +222,82 @@ function timberBalcony(B: Builders, e: { p: P2; d: P2; n: P2 }, uc: number, y: n
   }
 }
 
+/** Hand-drawn approximation of the cobalt lion and corner flourishes
+ * in IMG_2523 and 2537. The clay insert in the hall is a separate design. */
+function lionGlaze(): THREE.Material {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#eee0c3";
+  g.fillRect(0,0,128,128);
+  g.fillStyle = g.strokeStyle = "#142354";
+  g.lineJoin = g.lineCap = "round";
+  // Upright profile facing right, forked paws and a curled tail.
+  g.fill(new Path2D("M37 91 Q30 78 43 69 L53 63 Q46 48 58 42 L55 31 L67 33 L74 26 L83 31 L96 31 L95 40 L83 44 L84 54 L74 56 Q65 66 67 76 L57 89 L51 99 L59 100 L61 106 L39 106 L44 88 Z"));
+  g.lineWidth = 7;
+  g.stroke(new Path2D("M40 78 C4 67 52 47 30 31 C16 22 11 46 25 43 M68 51 Q81 61 92 53 L104 48 M64 57 Q73 77 87 70 L100 65 M58 79 L72 91 L86 89"));
+  g.lineWidth = 4;
+  g.stroke(new Path2D("M98 51 L102 43 M98 66 L103 70 M81 89 L86 84 M23 39 L28 48"));
+  g.fillStyle = "#ecdfbd";
+  g.fillRect(77,34,4,3);
+  g.translate(64,64);
+  for (let i=0;i<4;i++) {
+    g.rotate(Math.PI/2);
+    g.stroke(new Path2D("M-54 -42 Q-57 -56 -42 -54 M-47 -47 L-44 -44"));
+  }
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  return pilotMaterial({key:"elena-lion",physical:true,params:{map},
+    surface: `PS pilotSurface(vec3 wp,vec2 uv,vec3 wn) {
+      PS s=newPS(); s.rough=.38; s.clear=.46; s.ccRough=.19;
+      s.height=.00025*vnoise(wp*130.); return s;
+    }`});
+}
+
 /** Small wrought-iron pendant shared by the two covered passages. */
-function pendant(B: Builders, f: Frame, a: number, ceiling: number): void {
+function pendant(B: Builders, f: Frame, a: number, ceiling: number, panes = B.pane): void {
   const base = ceiling - 0.51;
   const [x, z] = toWorld(f, a, 0);
   for (const da of [-0.077, 0.077]) for (const c of [-0.077, 0.077])
     fbox(B.ironB, f, a + da - 0.006, a + da + 0.006, c - 0.006, c + 0.006, base, base + 0.245);
-  fbox(B.pane, f, a - 0.074, a + 0.074, -0.074, 0.074, base, base + 0.245);
+  if (f === WALK) {
+    // IMG_2690: turned rim and socket visible through the unlit glass.
+    IRON_SMOOTH.push(latheAt([[0,0],[.017,0],[.019,.007],[.017,.012],[.021,.032],[.021,.043]], x, base+.202,z));
+    for (const [h,r] of [[.252,.132],[.28,.084],[.345,.019]]) {
+      IRON_SMOOTH.push(new THREE.TorusGeometry(r,.004,6,24).rotateX(Math.PI/2).translate(x,base+h,z));
+    }
+    // Four separate upright panes. A transparent lid coplanar with the
+    // turned metal cap exposed its radial triangles at grazing angles.
+    const corners = rectRing(f, a - .074, a + .074, -.074, .074);
+    for (let i = 0; i < corners.length; i++) {
+      const [x0, z0] = corners[i], [x1, z1] = corners[(i + 1) % corners.length];
+      panes.quad([x0,base,z0], [x1,base,z1], [x1,base+.244,z1], [x0,base+.244,z0]);
+    }
+    B.ironB.horizontal(rectRing(f, a - .083, a + .083, -.083, .083), base + .244, false);
+    // IMG_2690: the foot narrows to a turned tip. Close the housing with
+    // bevels so its underside catches light even looking straight up.
+    let rim = rectRing(f, a-.09, a+.09, -.09, .09);
+    let y = base-.012;
+    for (const [r, drop] of [[.082,.018],[.074,.018],[.069,.026],[.032,.041],[.023,.041]]) {
+      const next = rectRing(f,a-r,a+r,-r,r);
+      for (let i=0; i<4; ++i) {
+        const j=(i+1)%4;
+        B.ironB.quad([rim[i][0],y,rim[i][1]], [rim[j][0],y,rim[j][1]],
+          [next[j][0],base-drop,next[j][1]], [next[i][0],base-drop,next[i][1]]);
+      }
+      rim=next;
+      y=base-drop;
+    }
+    B.ironB.horizontal(rim,y,false);
+  } else {
+    fbox(B.pane, f, a - 0.074, a + 0.074, -0.074, 0.074, base, base + 0.245);
+  }
   fbox(B.ironB, f, a - 0.09, a + 0.09, -0.09, 0.09, base - 0.012, base + 0.01);
   IRON_SMOOTH.push(latheAt([[0,0],[0.134,0],[0.13,0.014],[0.07,0.041],[0.02,0.095],[0.011,0.106],[0.011,0.23],[0.054,0.245],[0.06,0.265]], x, base + 0.245, z));
-  IRON_SMOOTH.push(latheAt([[0,0],[0.015,0.012],[0.013,0.032],[0.083,0.06],[0.09,0.068]], x, base - 0.07, z));
+  if (f === WALK) {
+    IRON_SMOOTH.push(latheAt([[0,0],[.009,.004],[.013,.011],[.009,.019],[.022,.026],[.022,.031]],x,base-.07,z));
+  } else IRON_SMOOTH.push(latheAt([[0,0],[0.015,0.012],[0.013,0.032],[0.083,0.06],[0.09,0.068]], x, base - 0.07, z));
 }
 
 /** Ajar shutter leaf hinged at u = hinge (opening toward +u when dir = 1), opened by ang radians off the wall. */
@@ -256,16 +325,21 @@ function shutter(B: Builders, box: Box6, u0: number, u1: number, y0: number, y1:
 }
 
 /** Projecting window grille (reja) with a cornice and a tile ledge (IMG_2461, IMG_2686). */
-function reja(B: Builders, box: Box6, uc: number, w: number, y0: number, y1: number, depth: number): void {
+function reja(B: Builders, box: Box6, uc: number, w: number, y0: number, y1: number, depth: number, insetMounts = false): void {
   const hw = w / 2 + 0.06;
   const bar = 0.016;
+  // The west court frame is mounted directly in the two plaster cheeks.
+  const seat = insetMounts ? -.005 : .01;
   for (let u = uc - hw + 0.05; u <= uc + hw - 0.04; u += 0.105) box(B.ironG, u - bar / 2, u + bar / 2, depth - bar, depth, y0 - 0.02, y1 + 0.02);
   for (const y of [y0 + 0.05, (y0 + y1) / 2, y1 - 0.05]) {
     box(B.ironG, uc - hw, uc + hw, depth - bar * 1.4, depth + 0.004, y - 0.012, y + 0.012);
-    box(B.ironG, uc - hw - 0.01, uc - hw + 0.01, 0.01, depth, y - 0.01, y + 0.01);
-    box(B.ironG, uc + hw - 0.01, uc + hw + 0.01, 0.01, depth, y - 0.01, y + 0.01);
+    box(B.ironG, uc - hw - 0.01, uc - hw + 0.01, seat, depth, y - 0.01, y + 0.01);
+    box(B.ironG, uc + hw - 0.01, uc + hw + 0.01, seat, depth, y - 0.01, y + 0.01);
   }
-  for (let y = y0 + 0.2; y < y1 - 0.1; y += 0.3) {
+  if (insetMounts) {
+    for (const u of [uc-hw,uc+hw])
+      box(B.ironG,u-.008,u+.008,depth-bar,depth,y0-.02,y1+.02);
+  } else for (let y = y0 + 0.2; y < y1 - 0.1; y += 0.3) {
     box(B.ironG, uc - hw - 0.008, uc - hw + 0.008, 0.02, depth, y - 0.008, y + 0.008);
     box(B.ironG, uc + hw - 0.008, uc + hw + 0.008, 0.02, depth, y - 0.008, y + 0.008);
   }
@@ -355,6 +429,159 @@ function downpipe(B: Builders, box: Box6, u: number, H: number): void {
   box(B.painted, u + 0.16, u + 0.42, 0, 0.09, 0.55, 0.88);
 }
 
+/** The two registry edges seen above the stepped garden door in IMG_2196 and 2287. */
+function gardenUpper(p: P2, q: P2): "loggia" | "casements" | undefined {
+  if (Math.hypot(p[0]+158.36,p[1]-52.25) < .001 && Math.hypot(q[0]+161.82,q[1]-54.33) < .001) return "loggia";
+  if (Math.hypot(p[0]+154.24,p[1]-50.96) < .001 && Math.hypot(q[0]+157.84,q[1]-53.13) < .001) return "casements";
+}
+
+// Recess the pair into 6265201UF1366N_part4. Provisional widths and arch
+// rise from IMG_2196. The climber hides the sills, kept near the old level.
+function gardenCasements(B: Builders, e: Pick<EdgeInfo,"p"|"d"|"n"|"len"|"H">, loggia: boolean): void {
+  const box = edgeBox(e);
+  const pt = (u: number, y: number, o = 0): [number,number,number] =>
+    [e.p[0]+u*e.d[0]+o*e.n[0], y, e.p[1]+u*e.d[1]+o*e.n[1]];
+  const sill = loggia ? 3.01 : 3.45, spring = loggia ? 5.035 : 4.62, rise = .10, back = -.17;
+  const width = loggia ? .84 : .76, right = loggia ? .11 : .98, left = right+width+(loggia ? .30 : .18);
+  const face = (a: number, b: number, bottomA: number, bottomB = bottomA, top = e.H) => {
+    B.stucco.quadUV(pt(b,bottomB),pt(a,bottomA),pt(a,top),pt(b,top),
+      [e.len-b,bottomB],[e.len-a,bottomA],[e.len-a,top],[e.len-b,top]);
+  };
+  face(0,e.len,-.02,-.02,sill);
+  face(0,right,sill);
+  face(right+width,left,sill);
+  face(left+width,e.len,sill);
+  for (const a of [right,left]) {
+    const b = a+width;
+    B.stucco.quad(pt(a,sill,back),pt(a,sill),pt(a,spring),pt(a,spring,back));
+    B.stucco.quad(pt(b,sill),pt(b,sill,back),pt(b,spring,back),pt(b,spring));
+    box(B.painted,a,b,back,.018,sill-.036,sill);
+    B.painted.quad(pt(a,sill-.036),pt(a,sill-.036,.018),pt(b,sill-.036,.018),pt(b,sill-.036));
+    const crown = (t: number) => spring+4*rise*t*(1-t);
+    for (let i=0;i<12;i++) {
+      const u = a+width*i/12, v = a+width*(i+1)/12;
+      const y = crown(i/12), z = crown((i+1)/12);
+      face(u,v,y,z);
+      B.stucco.quad(pt(u,y,back),pt(u,y),pt(v,z),pt(v,z,back));
+      B.timberDark.quad(pt(v,spring-.04,back),pt(u,spring-.04,back),pt(u,y,back),pt(v,z,back));
+    }
+    B.glass.quad(pt(b,sill,back),pt(a,sill,back),pt(a,spring-.04,back),pt(b,spring-.04,back));
+    box(B.timberDark,a,b,back,-.08,spring-.055,spring-.024);
+    B.timberDark.quad(pt(a,spring-.055,back),pt(a,spring-.055,-.08),pt(b,spring-.055,-.08),pt(b,spring-.055,back));
+    for (const u of [a,b-.032]) box(B.timberDark,u,u+.032,back,-.08,sill,spring-.055);
+
+    // The inner leaf of the right opening folds out in both views. Follow
+    // IMG_2196 for the closed pair on the left. Each blade slopes outwards.
+    const leaf = loggia ? .385 : .345, lo = sill+.014, hi = spring-.059;
+    for (const inner of [false,true]) {
+      const angle = !loggia && inner && a === right ? 80*Math.PI/180 : 0;
+      const c = Math.cos(angle), s = Math.sin(angle);
+      const origin = inner ? b-.033-leaf*c : a+.033;
+      const depth = -.073+leaf*s;
+      const panel = (u: number,y: number,o: number) => pt(origin+u*c+o*s,y,depth-u*s+o*c);
+      const [x,,z] = panel(0,0,0);
+      const wood = edgeBox({p:[x,z],d:[e.d[0]*c-e.n[0]*s,e.d[1]*c-e.n[1]*s],
+        n:[e.n[0]*c+e.d[0]*s,e.n[1]*c+e.d[1]*s]});
+      const hinge = inner ? b-.033 : a+.033;
+      for (const y of [lo+.12,hi-.17]) box(B.ironB,hinge-.011,hinge+.011,-.092,-.052,y,y+.05);
+      const rail = .036;
+      const bar = (u: number,v: number,y: number,h: number) => {
+        wood(B.timber,u,v,-.019,.019,y,h);
+        B.timber.quad(panel(u,y,-.019),panel(u,y,.019),panel(v,y,.019),panel(v,y,-.019));
+      };
+      bar(0,rail,lo,hi);
+      bar(leaf-rail,leaf,lo,hi);
+      const mid = (lo+hi)/2;
+      const blades = loggia ? 21 : 11;
+      for (const [y,h] of [[lo,lo+.05],[mid-.03,mid+.03],[hi-.05,hi]]) bar(rail,leaf-rail,y,h);
+      for (const base of [lo+.05,mid+.03]) {
+        for (let i=0;i<blades;i++) {
+          const y = base+.003+i*(loggia ? .0425 : .041);
+          const u = rail, v = leaf-rail;
+          B.timber.quad(panel(v,y,.015),panel(u,y,.015),panel(u,y+.032,-.014),panel(v,y+.032,-.014));
+          B.timberDark.quad(panel(u,y,.015),panel(v,y,.015),panel(v,y+.026,-.014),panel(u,y+.026,-.014));
+          B.timberDark.quad(panel(u,y+.026,-.014),panel(v,y+.026,-.014),panel(v,y+.032,-.014),panel(u,y+.032,-.014));
+        }
+      }
+    }
+  }
+}
+
+// IMG_2196 and 2287 face the loggia. IMG_2368 and 2369 show its tile
+// slope and guard from the side. Keep the deck within the two existing
+// returns (1.02 and 1.08 m). The hidden floor and rear pitch are estimates.
+function gardenLoggia(B: Builders, e: EdgeInfo): void {
+  const box = edgeBox(e);
+  const point = (u: number, y: number, o: number): [number,number,number] =>
+    [e.p[0]+u*e.d[0]+o*e.n[0], y, e.p[1]+u*e.d[1]+o*e.n[1]];
+  const block = (m: MeshBuilder,u: number,v: number,i: number,o: number,y: number,h: number) => {
+    box(m,u,v,i,o,y,h);
+    m.quad(point(u,y,i),point(u,y,o),point(v,y,o),point(v,y,i));
+  };
+  const floor = 2.96, beam = 5.16, end = e.len-.095;
+  // The far return is skewed 136 mm over 1.074 m. Trim the deck and
+  // canopy to that line so the back corners close without square wings.
+  const edge = (o: number) => e.len-.126*o;
+  const deck = (m: MeshBuilder, y: number, h: number) => {
+    const rim = (z: number) => [point(0,z,0),point(e.len,z,0),
+      point(edge(.945),z,.945),point(0,z,.945)] as const;
+    const [a,b,c,d] = rim(y), [p,q,r,s] = rim(h);
+    m.quad(a,d,c,b);
+    m.quad(p,q,r,s);
+    m.quad(c,d,s,r);
+    m.quad(d,a,p,s);
+    m.quad(b,c,r,q);
+  };
+  deck(B.painted,floor-.17,floor-.025);
+  deck(B.terra,floor-.025,floor);
+  block(B.timberDark,0,end,.77,.895,beam,beam+.105);
+  block(B.painted,0,end,.79,.946,beam+.105,beam+.21);
+  block(B.painted,0,end,.93,.967,beam+.116,beam+.139);
+  const posts = [.19,1.31,2.52,end-.19];
+  for (const u of posts) {
+    block(B.timber,u-.05,u+.05,.78,.88,floor,beam-.068);
+    for (const [y,w] of [[-.068,.079],[-.043,.114],[-.018,.15]])
+      block(B.timberDark,u-w,u+w,.763,.895,beam+y,beam+Math.min(0,y+.025));
+  }
+  const guard = (u: number,v: number) => {
+    block(B.timber,u,v,.803,.863,floor+.845,floor+.89);
+    block(B.timber,u,v,.807,.859,floor+.055,floor+.09);
+    const count = Math.ceil((v-u)/.115);
+    for (let k=1;k<count;k++) {
+      const x = u+(v-u)*k/count;
+      box(B.timberDark,x-.012,x+.012,.818,.848,floor+.09,floor+.845);
+    }
+  };
+  let start = 0;
+  for (const u of posts) {
+    guard(start,u-.05);
+    start = u+.05;
+  }
+  guard(start,end);
+
+  // Sloped white soffit and rolled clay over a lime-bedded edge.
+  const depth = .99, rearY = e.H-.09, drip = beam+.21;
+  const rear = (u: number) => point(u*e.len/edge(depth),rearY-.085,0);
+  const front = (u: number) => point(u,drip-.085,depth);
+  B.soffit.quad(rear(0),front(0),front(edge(depth)),rear(edge(depth)));
+  for (let i=0;i<17;i++) {
+    const pitch = edge(depth)/17;
+    const profile = (j: number) => .038*(1-Math.cos(j*Math.PI/3));
+    for (let j=0;j<6;j++) {
+      const u = (i+j/6)*pitch, v = (i+(j+1)/6)*pitch;
+      const a = profile(j), b = profile(j+1);
+      const p = point(u*e.len/edge(depth),rearY+a,0), q = point(v*e.len/edge(depth),rearY+b,0);
+      const r = point(v,drip+b,depth), s = point(u,drip+a,depth);
+      B.eaveClay.quad(p,q,r,s);
+      const lipU = point(u,drip+a-.032,depth), lipV = point(v,drip+b-.032,depth);
+      B.eaveClay.quad(lipV,lipU,s,r);
+      B.painted.quad(front(v),front(u),lipU,lipV);
+      if (!i && !j) B.painted.quad(front(u),rear(u),p,s);
+      if (i===16 && j===5) B.painted.quad(rear(v),front(v),r,q);
+    }
+  }
+}
+
 /** Side / rear walls that still face open ground: shuttered windows with deep reveals and sills, upper casements. */
 function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
   const box = edgeBox(e);
@@ -387,13 +614,16 @@ function detailBack(B: Builders, e: EdgeInfo, rng: Rng): void {
       reja(B, box, uc, 0.5, 1.45, 1.95, 0.1);
     }
     if (twoStorey && rng() < 0.85) {
-      windowUnit(B, box, uc, 0.8, 3.55, 4.75);
-      if (rng() < 0.5) {
-        shutter(B, box, uc - 0.98, uc - 0.56, 3.56, 4.74, 0.0, B.shutterG);
-        shutter(B, box, uc + 0.56, uc + 0.98, 3.56, 4.74, 0.0, B.shutterG);
-      } else {
-        shutter(B, box, uc - 0.41, uc - 0.01, 3.56, 4.74, 0.03, B.timber);
-        shutter(B, box, uc + 0.01, uc + 0.41, 3.56, 4.74, 0.03, B.timber);
+      const folded = rng() < 0.5; // Keep the vent and pipe draws stable on the fitted face.
+      if (!gardenUpper(e.p,e.q)) {
+        windowUnit(B, box, uc, 0.8, 3.55, 4.75);
+        if (folded) {
+          shutter(B, box, uc - 0.98, uc - 0.56, 3.56, 4.74, 0.0, B.shutterG);
+          shutter(B, box, uc + 0.56, uc + 0.98, 3.56, 4.74, 0.0, B.shutterG);
+        } else {
+          shutter(B, box, uc - 0.41, uc - 0.01, 3.56, 4.74, 0.03, B.timber);
+          shutter(B, box, uc + 0.01, uc + 0.41, 3.56, 4.74, 0.03, B.timber);
+        }
       }
     }
     if (rng() < 0.3) vent(B, box, uc + 0.9, 0.3);
@@ -429,6 +659,61 @@ function carriageLantern(B: Builders, box: Box6, uc: number, y: number, out: Lan
   const cx = e.p[0] + e.d[0] * uc + e.n[0] * 0.24;
   const cz = e.p[1] + e.d[1] * uc + e.n[1] * 0.24;
   out.push({ x: cx, y: y + 0.14, z: cz, hanging: false });
+}
+
+/** IMG_2800 and 2967. A tapered, unlit lantern borne from below by
+ * a scroll on the Cervantes wall. Dimensions and height provisional. */
+function cornerLantern(B: Builders, e: EdgeInfo, group: THREE.Group, M: Mats, out: LanternSpot[], reach: number): void {
+  const {at, y} = details.lamp;
+  const bottom = y-.12, top = y+.27;
+  const box = edgeBox(e);
+  const point = (u: number, v: number, h: number): [number, number, number] =>
+    [e.p[0]+e.d[0]*(at+u)+e.n[0]*v, h, e.p[1]+e.d[1]*(at+u)+e.n[1]*v];
+  const [x,,z] = point(0,reach,bottom);
+  box(B.ironB,at-.05,at+.05,0,.025,bottom-.32,bottom-.035);
+  box(B.ironB,at-.014,at+.014,.022,reach+.012,bottom-.109,bottom-.085);
+  const scroll = [[.018,-.29],[reach-.16,-.2],[reach-.04,-.13],[reach,-.16],
+    [reach-.025,-.22],[reach-.076,-.2],[reach-.056,-.17]].map(([v,h]) =>
+      new THREE.Vector3(...point(0,v,bottom+h)));
+  IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(scroll),24,.011,6,false));
+  IRON_SMOOTH.push(latheAt([[.016,0],[.025,.015],[.025,.057],[.044,.079]],x,bottom-.104,z));
+  const glass = new MeshBuilder();
+  const square = (r: number,h: number) => [
+    point(-r,reach-r,h),point(r,reach-r,h),point(r,reach+r,h),point(-r,reach+r,h)
+  ];
+  const foot = square(.079,bottom), rim = square(.142,top), roof = square(.167,top+.03);
+  const neck = square(.063,top+.164);
+  for (let i=0;i<4;i++) {
+    const j=(i+1)%4;
+    glass.quad(foot[i],foot[j],rim[j],rim[i]);
+    B.ironB.quad(roof[i],roof[j],neck[j],neck[i]);
+    const bar = new THREE.LineCurve3(new THREE.Vector3(...foot[i]),new THREE.Vector3(...rim[i]));
+    IRON_SMOOTH.push(new THREE.TubeGeometry(bar,1,.012,6,false));
+  }
+  for (const [r,low,high] of [[.092,bottom-.026,bottom],[.17,top,top+.03],[.066,top+.164,top+.195]]) {
+    box(B.ironB,at-r,at+r,reach-r,reach+r,low,high);
+  }
+  IRON_SMOOTH.push(latheAt([[.035,0],[.034,.01],[.013,.026],[0,.04]],x,top+.195,z));
+  const panes = new THREE.Mesh(glass.build(),pilotMaterial({
+    key:"elena-corner-frost",transparent:true,
+    params:{transparent:true,depthWrite:false,side:THREE.DoubleSide},
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  float haze = fbm3(wp*29.);
+  s.albedo = vec3(.61,.65,.63)*(.73+.42*haze);
+  s.alpha = .50+.19*haze;
+  s.rough = .31;
+  return s;
+}`
+  }));
+  panes.name = "elena-corner-frost";
+  panes.receiveShadow = true;
+  const globe = new THREE.Mesh(latheAt([[.021,0],[.021,.055],[.044,.101],[.042,.133],[0,.161]],
+    x,bottom,z,12),M.ceramicWhite);
+  globe.name = "elena-corner-unlit-globe";
+  group.add(panes,globe);
+  out.push({x,y:bottom+.11,z,hanging:false});
 }
 
 /** Detail one lane-facing facade edge: ground-floor grilles and doors, upper shutters and balconies, lanterns. */
@@ -653,7 +938,9 @@ export function buildArchitecture(M: Mats): Architecture {
         // wall faces outward along n
         const [chain, cross] = toLocal(evaAxis,(p[0]+q[0])/2,(p[1]+q[1])/2);
         const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
-        finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
+        const upper = gardenUpper(p,q);
+        if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
+        else finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
@@ -709,7 +996,8 @@ export function buildArchitecture(M: Mats): Architecture {
           /* courtyard holes keep plain walls */
         } else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
-        } else if (len > 0.3) parapet(B, e);
+        } else if (upper === "loggia") gardenLoggia(B, e);
+        else if (len > 0.3) parapet(B, e);
         undo?.();
       }
     }
@@ -737,10 +1025,20 @@ export function buildArchitecture(M: Mats): Architecture {
   B.painted.horizontal(rectRing(W, 0, wl, -WALK_HW - 0.26, WALK_HW + 0.26), WALK_CEIL, false);
   fbox(B.stucco, W, 0, wl, -WALK_HW - 0.3, WALK_HW + 0.3, WALK_CEIL, top);
   const { risers, rampLength, rampAcross } = walkway.level;
-  // platform under the walkway floor (top face is drawn by the ground mesh)
-  fbox(B.terra, W, risers[2] + 0.04, wl, -WALK_HW, rampAcross[0], 0, WALK_FLOOR - 0.001);
-  fbox(B.terra, W, walkway.level.rampLength, wl, rampAcross[0], WALK_HW, 0, WALK_FLOOR - 0.001);
-  fbox(B.terra, W, WALK_COURT.a0, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw, 0, WALK_FLOOR - 0.001);
+  // world.ts owns the tiled upper faces. A second plain clay surface
+  // 1 mm below could win the depth test at shallow angles on the return.
+  // Keep vertical sides right up to the tile edges, with no duplicate lid.
+  const plinth = (a0:number,a1:number,c0:number,c1:number) => {
+    const corners = rectRing(W,a0,a1,c0,c1);
+    for (let i=0;i<4;i++) {
+      const [x,z] = corners[i], [u,v] = corners[(i+1)%4];
+      B.terra.quad([x,0,z],[x,WALK_FLOOR,z],[u,WALK_FLOOR,v],[u,0,v]);
+    }
+    B.terra.horizontal(corners,0,false);
+  };
+  plinth(risers[2] + 0.04, wl, -WALK_HW, rampAcross[0]);
+  plinth(walkway.level.rampLength, wl, rampAcross[0], WALK_HW);
+  plinth(WALK_COURT.a0, WALK_COURT.a1, -WALK_COURT.hw, WALK_COURT.hw);
   // steps: terracotta treads, white nosings and risers
   const rise = WALK_FLOOR / risers.length;
   for (let k = 0; k < 2; k++) {
@@ -767,7 +1065,13 @@ export function buildArchitecture(M: Mats): Architecture {
   archGeoms.push(archWall(W, wl - 0.3, WALK_HW + 0.3, WALK_FLOOR - 0.01, top, 1.15, WALK_FLOOR + 1.42, 0.32));
   // projecting plaster band at the springing of the west arch (IMG_2520), both faces, plus the impost returns
   for (const [a0, a1] of [[wl - 0.36, wl - 0.3], [wl + 0.02, wl + 0.08]] as const) {
-    for (const s of [-1, 1]) fbox(B.painted, W, a0, a1, s * 1.15, s * WALK_HW, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
+    for (const side of [-1, 1]) {
+      // Both impost bands face outwards, including the underside seen looking up.
+      const c0 = side < 0 ? -WALK_HW : 1.15;
+      const c1 = side < 0 ? -1.15 : WALK_HW;
+      fbox(B.painted, W, a0, a1, c0, c1, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
+      B.painted.horizontal(rectRing(W, a0, a1, c0, c1), WALK_FLOOR + 1.37, false);
+    }
   }
   for (const s of [-1, 1]) fbox(B.painted, W, wl - 0.36, wl + 0.08, s * 1.15 - 0.04, s * 1.15 + 0.04, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
   // plaster band at the east portal springing
@@ -775,34 +1079,153 @@ export function buildArchitecture(M: Mats): Architecture {
   // court walls and the gates 36 / 34
   const ct = WALK_COURT;
   fbox(B.stucco, W, ct.a0, ct.a1 + 0.3, -ct.hw - 0.3, -ct.hw, 0, 3.4);
-  fbox(B.stucco, W, ct.a0, ct.a1 + 0.3, ct.hw, ct.hw + 0.3, 0, 3.4);
+  // IMG_2202 and 2521 show two blind vaulted recesses before the reja.
+  // Provisional centres and depths. Keep the wall back continuous across
+  // both niches, including below the tiled floor and behind the grille.
+  const courtWall: Box6 = (m, a, b, d0, d1, y0, y1) => {
+    // Keep the projecting ledges clear of the gate crown. The standard
+    // obox leaves the underside open. Here it is visible looking up.
+    const end = d1 > 0 ? Math.min(b,ct.a1-.205) : b;
+    fbox(m, W, a, end, ct.hw - d1, ct.hw - d0, y0, y1);
+    if (y0 > 0) m.horizontal(rectRing(W,a,end,ct.hw-d1,ct.hw-d0),y0,false);
+  };
+  const reveal = .165;
+  courtWall(B.stucco, ct.a0, ct.a1 + .30, -.30, -reveal, 0, 3.4);
+  let jambStart = ct.a0;
+  for (const [mid,half,spring,rise] of [[10.55,.38,2.48,.18], [11.78,.30,2.33,.13]]) {
+    const lo = mid - half, hi = mid + half;
+    courtWall(B.stucco, jambStart, lo, -reveal, 0, 0, 3.4);
+    courtWall(B.terra, lo, hi, -reveal, 0, 0, WALK_FLOOR + .04);
+    const profile = new THREE.Shape();
+    profile.moveTo(-half,spring);
+    profile.quadraticCurveTo(0,spring + 2*rise,half,spring);
+    profile.lineTo(half,3.4);
+    profile.lineTo(-half,3.4);
+    profile.closePath();
+    const vault = new THREE.ExtrudeGeometry(profile,{depth:reveal,bevelEnabled:false,curveSegments:16});
+    const [x,z] = toWorld(W, mid, ct.hw);
+    vault.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(W.ax,0,W.az),
+      new THREE.Vector3(0,1,0), new THREE.Vector3(W.cx,0,W.cz)).setPosition(x,0,z));
+    archGeoms.push(vault);
+    // Narrow ceramic strips on the backs, with individual tile joints.
+    for (let k=0; k<8; k++) {
+      const y = 1.38 + .084*k;
+      courtWall(B.ceramic, mid-.04, mid+.04, -reveal, -reveal+.012, y, y+.081);
+    }
+    jambStart = hi;
+  }
+  courtWall(B.painted, 11.40,12.16,0,.07,2.52,2.63);
+  courtWall(B.painted, 11.36,12.17,0,.10,2.63,2.68);
+  courtWall(B.stucco, jambStart,12.33,-reveal,0,0,3.4);
+  courtWall(B.stucco, 12.71,ct.a1+.30,-reveal,0,0,3.4);
+  courtWall(B.stucco, 12.33,12.71,-reveal,0,0,.82);
+  courtWall(B.stucco, 12.33,12.71,-reveal,0,2.46,3.4);
+  courtWall(B.timberDark,12.33,12.71,-reveal,-.12,.82,2.46);
+  reja(B,courtWall,12.52,.38,.85,2.43,.095,true);
   // IMG_2202 and IMG_2361: paired iron gates across the private entry.
   const step = gate.opening / 2 + gate.pierWidth / 2;
-  const head = WALK_FLOOR + gate.height;
+  // The centre pier is about 7–8% of the framed opening in both photos.
+  // Keep the registered outside width, measured stops and jambs unchanged.
+  const centreHalf = .075;
+  const outerEdge = step - gate.pierWidth / 2;
+  const leafCentre = (outerEdge + centreHalf) / 2;
+  // Provisional height from IMG_2202 and 2521. The previous estimate
+  // hid both distant upper windows. Preserve gate footprint and stops.
+  const head = WALK_FLOOR + 2.00;
+  const leafTop = head - WALK_FLOOR - .06;
+  const ringY = leafTop / 2;
   const gd0 = ct.a1;
   for (const c of [-step, 0, step]) {
-    const hw = gate.pierWidth / 2;
+    const hw = c === 0 ? centreHalf : gate.pierWidth / 2;
     fbox(B.painted, W, gd0 - 0.13, gd0 + 0.13, c - hw, c + hw, WALK_FLOOR, head);
-    fbox(B.painted, W, gd0 - 0.17, gd0 + 0.17, c - hw - 0.04, c + hw + 0.04, head - 0.12, head);
+    fbox(B.painted, W, gd0 - 0.17, gd0 + 0.17, c - hw - 0.04, c + hw + 0.04, head - .055, head);
   }
-  fbox(B.painted, W, gd0 - 0.14, gd0 + 0.14, -ct.hw, ct.hw, head, head + gate.headHeight);
-  for (const side of [-1, 1]) {
-    const c = side * step / 2;
-    const half = (step - gate.pierWidth) / 2;
-    for (let k = -4; k <= 4; k++) {
-      const v = c + k * (half - 0.02) / 4;
-      fbox(B.ironG, W, gd0 - 0.02, gd0 + 0.02, v - 0.011, v + 0.011, WALK_FLOOR + 0.04, head - 0.08);
+  // IMG_2202 and 2361 show shallow twin rises over the leaves.
+  // Both gates have a fine projecting lip following a rounded double
+  // wave. Separate the crown and its narrower web so the edge casts shade.
+  const pairedCoping = (a: number, c: number, hw: number, peak: number, base: number, rise: number) => {
+    const profile = (u: number) => {
+      const t = Math.abs(u);
+      const phase = t < peak ? t/peak : 1 + (t-peak)/(hw-peak);
+      return base + rise*(.74-.26*Math.cos(phase*Math.PI));
+    };
+    for (const lip of [false,true]) {
+      const band = new THREE.Shape();
+      const depth = lip ? .36 : .28;
+      band.moveTo(-hw,lip ? profile(-hw)-.044 : base);
+      for (let i = 1; i <= 24; i++) {
+        const u = hw*(i/12-1);
+        band.lineTo(u,lip ? profile(u)-.044 : base);
+      }
+      for (let i = 24; i >= 0; i--) {
+        const u = hw*(i/12-1);
+        band.lineTo(u,profile(u)-(lip ? 0 : .044));
+      }
+      band.closePath();
+      const cap = new THREE.ExtrudeGeometry(band,{depth,bevelEnabled:false});
+      const [gx,gz] = toWorld(W,a-depth/2,c);
+      cap.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(-W.cx,0,-W.cz),
+        new THREE.Vector3(0,1,0),new THREE.Vector3(W.ax,0,W.az)).setPosition(gx,0,gz));
+      archGeoms.push(cap);
     }
-    for (const y of [0.05, 0.95, 1.84, 2.05]) fbox(B.ironG, W, gd0 - 0.034, gd0 + 0.034, c - half, c + half, WALK_FLOOR + y, WALK_FLOOR + y + 0.045);
+  };
+  pairedCoping(gd0,0,ct.hw,leafCentre,head,.16);
+  for (const side of [-1, 1]) {
+    const c = side * leafCentre;
+    const half = (outerEdge - centreHalf) / 2;
+    // IMG_2202. Small dark inserts on the white gate heads. Keep them
+    // blank and inset the back into the web below the projecting lip.
+    // Provisional 85 × 80 mm silhouette. The photo shows near-square tiles.
+    const left = c - .0425, right = c + .0425, bottom = head + .014;
+    fbox(B.ironB,W,gd0-.151,gd0-.138,left,right,bottom,bottom+.08);
+    B.ironB.horizontal(rectRing(W,gd0-.151,gd0-.138,left,right),bottom,false);
+    // IMG_2202: slender pickets behind square perimeter stiles. Keep the
+    // private stop intact and let daylight show through the open ironwork.
+    const bar = (offset: number, r: number, low: number, high: number) =>
+      fbox(B.ironB, W, gd0 - r, gd0 + r, c + offset - r, c + offset + r, WALK_FLOOR + low, WALK_FLOOR + high);
+    // IMG_2202 shows two rings interrupting the outer bars and mirrored
+    // scrolls rising from the central bar. All ironwork stays on the leaf.
+    for (const sign of [-1, 1]) {
+      bar(sign*(half-.02), .019, .05, leafTop);
+      const offset = sign*(half-.02)*.63;
+      bar(offset,.011,.05,ringY-.042);
+      bar(offset,.011,ringY+.042,leafTop);
+      const [x,z] = toWorld(W, gd0, c + offset);
+      const ring = new THREE.TorusGeometry(.045,.010,6,16);
+      ring.rotateY(Math.atan2(-W.cz,W.cx)).translate(x,WALK_FLOOR+ringY,z);
+      IRON_SMOOTH.push(ring);
+      bar(sign*(half-.02)*.31,.009,.05,leafTop);
+      for (const up of [-1, 1]) {
+        const points = [[0,0],[.074,.042],[.107,.121],[.081,.153],[.055,.13],
+          [.07,.106],[.089,.12]].map(([u,v]) => {
+            const [px,pz] = toWorld(W,gd0,c+sign*u);
+            return new THREE.Vector3(px,WALK_FLOOR+ringY+up*v,pz);
+          });
+        IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),14,.007,5,false));
+      }
+    }
+    bar(0,.010,.05,leafTop);
+    // A slim lock case and turned hinge pins belong to the leaf, clear of the public route.
+    const pivot = c + side * (half - .02), latch = c - side * (half - .055);
+    fbox(B.ironB, W, gd0-.041, gd0+.029, latch-.05, latch+.05, WALK_FLOOR+ringY-.15, WALK_FLOOR+ringY+.025);
+    for (const y of [.17, leafTop-.405]) {
+      fbox(B.ironB, W, gd0-.031, gd0+.031, pivot-.049, pivot+.049, WALK_FLOOR+y, WALK_FLOOR+y+.045);
+      const [px,pz] = toWorld(W,gd0-.028,pivot);
+      IRON_SMOOTH.push(latheAt([[0,0],[.014,0],[.014,.081],[.017,.085],[0,.095]],px,WALK_FLOOR+y-.02,pz,10));
+    }
+    for (const y of [0.05, leafTop-.045]) fbox(B.ironB, W, gd0 - 0.034, gd0 + 0.034, c - half, c + half, WALK_FLOOR + y, WALK_FLOOR + y + 0.045);
   }
   // Planted backdrop beyond the gates
   const gd = WALK_GARDEN;
   const gwH = WALK_FLOOR + 2.25;
   for (const s of [-1, 1]) {
-    fbox(B.stucco, W, gd.a0, gd.a1 + 0.3, s * gd.hw, s * (gd.hw + 0.3), 0, gwH);
-    fbox(B.painted, W, gd.a0, gd.a1 + 0.3, s * (gd.hw - 0.04), s * (gd.hw + 0.34), gwH, gwH + 0.07);
-    // bed kerbs
-    fbox(B.painted, W, gd.a0 + 0.3, gd.a1 - 0.3, s * gd.path, s * (gd.path + 0.1), WALK_FLOOR, WALK_FLOOR + 0.16);
+    // Keep both box widths positive. Reversing the south wall corners
+    // flips its normals and makes the inside face disappear.
+    const bank = (m: MeshBuilder, a: number, b: number, u: number, v: number, y: number, h: number) =>
+      fbox(m, W, a, b, s > 0 ? u : -v, s > 0 ? v : -u, y, h);
+    bank(B.stucco, gd.a0, gd.a1 + .30, gd.hw, gd.hw + .30, 0, gwH);
+    bank(B.painted, gd.a0, gd.a1 + .30, gd.hw - .04, gd.hw + .34, gwH, gwH + .07);
+    bank(B.painted, gd.a0 + .30, gd.a1 - .30, gd.path, gd.path + .10, WALK_FLOOR, WALK_FLOOR + .16);
     const p = toWorld(W, s > 0 ? gd.a0 + 0.4 : gd.a1 - 0.4, s * gd.hw);
     const q = toWorld(W, s > 0 ? gd.a1 - 0.4 : gd.a0 + 0.4, s * gd.hw);
     climbers.push({ p, q, n: [-W.cx * s, -W.cz * s], top: gwH + 0.05 });
@@ -811,17 +1234,162 @@ export function buildArchitecture(M: Mats): Architecture {
       beds.push({ x: bx, z: bz, nx: W.cx * s, nz: W.cz * s, width: gd.hw - gd.path - 0.12, lane: "garden", s: a });
     }
   }
+  // IMG_2361 looks down on two-storey party walls flanking the court.
+  // Close the steps between the narrow arch and the wider garden behind
+  // the private gates. Widths use the existing cutouts. Heights, window
+  // stations and parapet thicknesses are provisional.
+  for (const side of [-1, 1]) {
+    const wall = (m: MeshBuilder, a: number, b: number, u: number, v: number, y: number, h: number) =>
+      fbox(m, W, a, b, side > 0 ? u : -v, side > 0 ? v : -u, y, h);
+    wall(B.stucco, ct.a0, ct.a1 + .30, ct.hw, ct.hw + .30, 3.4, 6.14);
+    wall(B.painted, ct.a0, ct.a1 + .32, ct.hw - .025, ct.hw + .32, 6.14, 6.22);
+    wall(B.stucco, ct.a1 + .10, ct.a1 + .30, ct.hw + .30, gd.hw, 0, 6.14);
+    wall(B.painted, ct.a1 + .08, ct.a1 + .32, ct.hw + .32, gd.hw, 6.14, 6.22);
+    wall(B.stucco, gd.a0, gd.a1 + .30, gd.hw, gd.hw + .30, gwH + .07, 6.14);
+    wall(B.painted, gd.a0, gd.a1 + .30, gd.hw - .025, gd.hw + .32, 6.14, 6.22);
+    // Narrow iron guards in front of the dark shutter panels. The ledge
+    // and its underside are both visible when crossing the threshold.
+    const a = ct.a1 - (side > 0 ? .98 : 1.38);
+    const y = side > 0 ? 3.63 : 3.82;
+    wall(B.timberDark, a - .44, a + .44, ct.hw - .055, ct.hw, y, 5.25);
+    for (let k = 0; k < 2; k++) {
+      const left = a - .395 + .405*k;
+      wall(B.shutterG, left, left + .385, ct.hw - .071, ct.hw - .055, y + .04, 5.21);
+    }
+    wall(B.terra, a - .50, a + .50, ct.hw - .20, ct.hw, y - .065, y);
+    B.painted.horizontal(rectRing(W,a - .50,a + .50,side*ct.hw,side*(ct.hw - .20)),y - .065,false);
+    for (let k = -4; k <= 4; k++) {
+      wall(B.ironB, a + k*.11 - .009, a + k*.11 + .009, ct.hw - .168, ct.hw - .15, y, y + .88);
+    }
+    wall(B.ironB, a - .46, a + .46, ct.hw - .18, ct.hw - .14, y + .88, y + .915);
+    for (const end of [a - .46, a + .44]) {
+      wall(B.ironB, end, end + .02, ct.hw - .14, ct.hw, y + .88, y + .915);
+    }
+  }
+
+  // IMG_2361: a second double entry behind the first garden wall.
+  // Position estimated from the next registry pinch (station 27.43);
+  // the offset centres the gate between the two existing party walls.
+  // This stays wholly behind the original private stop.
+  {
+    const station = 27.85, offset = -.52;
+    const rear = (m: MeshBuilder, u: number, v: number, r: number, y: number, h: number) =>
+      fbox(m,W,station-r,station+r,offset+u,offset+v,y,h);
+    for (const side of [-1,1]) {
+      const c = side * .575;
+      rear(B.painted, Math.min(.99*side,1.54*side), Math.max(.99*side,1.54*side),.14,0,2.56);
+      for (let i=-3; i<=3; i++) {
+        const at = c + i*.135;
+        rear(B.ironB,at-.013,at+.013,.017,.04,2.30);
+      }
+      for(const y of [.04,2.26]) rear(B.ironB,c-.415,c+.415,.021,y,y+.04);
+      // Brick-red private leaf glimpsed through the left grille.
+      if (side < 0) {
+        for (let i=0;i<6;i++) {
+          const u = c-.405+i*.135;
+          fbox(B.timber,W,station+.028,station+.075,offset+u,offset+u+.133,0,2.30);
+        }
+      }
+    }
+    rear(B.painted,-.16,.16,.14,0,2.30);
+    rear(B.painted,-.99,.99,.14,2.30,2.56);
+    pairedCoping(station,offset,1.27,.575,2.56,.16);
+    fbox(B.painted,W,station-1.56,station-1.43,offset+.14,offset+1.01,0,1.34);
+    fbox(B.stucco,W,station-1.56,station-.14,offset+1.01,offset+1.14,0,1.34);
+  }
+
+  // The passage filter omits the whole of tun-002, including its upper
+  // storey. IMG_2202, 2521 and roof view 2361 suggest the tiled opening
+  // beyond the intervening private gardens belongs to this second arch.
+  // Use its actual registry front edge, not the first gate as the datum.
+  // The correspondence, depth of the return, spring and sill are estimates.
+  // This builds only the courtyard end and leaves access rules unchanged.
+  const west = REGISTRY.find(r => r.id === "6265201UF1366N_part2");
+  if (west) {
+    const [left,right] = [...west.ring].sort((p,q) => toLocal(W,...p)[0]-toLocal(W,...q)[0])
+      .slice(0,2).sort((p,q) => toLocal(W,...p)[1]-toLocal(W,...q)[1]);
+    const dx = right[0]-left[0], dz = right[1]-left[1];
+    const width = Math.hypot(dx,dz), half = width/2;
+    const F = frameFrom([(left[0]+right[0])/2,(left[1]+right[1])/2],[dz,-dx]);
+    const box = (m: MeshBuilder, a: number, b: number, u: number, v: number, y: number, h: number) =>
+      fbox(m,F,a,b,u,v,y,h);
+    // Provisional shutter height leaves a narrow band under the eaves.
+    const spring = 2.17, opening = 1.08, sillY = 4.22, lintelY = 5.70, roofY = 6.06;
+    const depth = 2.2;
+    archGeoms.push(archWall(F,0,half,0,sillY,opening,spring,.32));
+    box(B.stucco,.32,depth,-half,half,spring+opening,roofY);
+    B.soffit.horizontal(rectRing(F,.32,depth,-opening,opening),spring+opening,false);
+    box(B.painted,0,.32,-half,half,lintelY,roofY);
+    box(B.painted,-.035,.32,-.083,.083,sillY,lintelY);
+    box(B.painted,-.055,0,-half,half,lintelY,lintelY+.07);
+    box(B.painted,-.052,0,-half,half,sillY-.10,sillY);
+    // Unlit black wall lantern centred over the far opening (IMG_2361).
+    box(B.ironB,-.065,0,-.054,.054,3.55,3.92);
+    box(B.ironB,-.265,-.065,-.02,.02,3.83,3.87);
+    box(B.pane,-.342,-.158,-.092,.092,3.51,3.83);
+    box(B.ironB,-.38,-.12,-.13,.13,3.83,3.89);
+    box(B.ironB,-.35,-.15,-.10,.10,3.46,3.51);
+    for (const corner of [-.092,.092]) {
+      box(B.ironB,-.353,-.329,corner-.012,corner+.012,3.51,3.83);
+    }
+    for (const s of [-1,1]) {
+      const jamb = (m: MeshBuilder,a: number,b: number,u: number,v: number,y: number,h: number) =>
+        box(m,a,b,s>0?u:-v,s>0?v:-u,y,h);
+      jamb(B.stucco,.32,depth,opening,half,0,spring+opening);
+      jamb(B.painted,0,.32,half-.16,half,sillY,lintelY);
+      jamb(B.timberDark,.12,.32,.083,half-.16,sillY,lintelY);
+      for (let pane = 0; pane < 3; pane++) {
+        const span = (half-.30)/3;
+        const c = .12 + pane*span;
+        // The outer leaves are folded dark louvres framing the glazing.
+        if (pane === 2) {
+          jamb(B.timberDark,.065,.12,c,c+span-.035,sillY+.06,lintelY-.065);
+          for (let k = 0; k < 18; k++) {
+            const y = sillY+.092+.074*k;
+            jamb(B.timber,.043,.065,c+.023,c+span-.058,y,y+.042);
+          }
+        } else {
+          jamb(B.glass,.10,.12,c,c+span-.035,sillY+.06,lintelY-.065);
+        }
+        if (pane < 2) jamb(B.timberDark,.085,.10,c,c+span-.035,sillY+.67,sillY+.703);
+      }
+    }
+    for (const side of [-1,1]) {
+      const u = side < 0 ? -half+.16 : .083;
+      const v = side < 0 ? -.083 : half-.16;
+      box(B.painted,-.075,.12,u,v,sillY,sillY+.045);
+      B.painted.horizontal(rectRing(F,-.075,0,u,v),sillY,false);
+    }
+    // Half-round terracotta ends at the projecting drip line.
+    for (let i=0; i<16; i++) {
+      const [x,z] = toWorld(F,-.589,(i-7.5)*width/16);
+      const rim = new THREE.TorusGeometry(.074,.012,5,9,Math.PI);
+      rim.rotateY(Math.atan2(-F.cz,F.cx)).translate(x,roofY-.081,z);
+      TILE_MOUTHS.push(rim);
+    }
+    eave(B,{p:right,q:left,d:[-F.cx,-F.cz],n:[-F.ax,-F.az],len:width,H:roofY,kind:"back"},1.7);
+  }
+  // The visible planted white wall is lower than the second gate.
+  fbox(B.painted,W,gd.a1-.032,gd.a1+.232,-gd.hw,gd.hw,gwH,gwH+.055);
   // platform under the garden floor
-  fbox(B.terra, W, gd.a0, gd.a1 + 0.3, -gd.hw, gd.hw, 0, WALK_FLOOR - 0.001);
+  plinth(gd.a0, gd.a1 + 0.3, -gd.hw, gd.hw);
   fbox(B.painted, W, gd.a1, gd.a1 + 0.2, -gd.hw, gd.hw, WALK_FLOOR, gwH);
   climbers.push({ p: toWorld(W, ct.a0 + 0.2, ct.hw), q: toWorld(W, ct.a1 - 0.2, ct.hw), n: [-W.cx, -W.cz], top: 3.4 });
   climbers.push({ p: toWorld(W, ct.a1 - 0.2, -ct.hw), q: toWorld(W, ct.a0 + 0.2, -ct.hw), n: [W.cx, W.cz], top: 3.4 });
   // The two paired panels in IMG_2691 sit between separate apartment
   // entrances. IMG_2537 shows the shallow arch and the facing thresholds.
   const knobs: THREE.BufferGeometry[] = [];
+  const grilleRods: THREE.BufferGeometry[] = [];
+  const sill = new MeshBuilder();
+  const border = new MeshBuilder();
   const knob = (a: number, c: number, y: number, r: number) => {
     const [x, z] = toWorld(W, a, c);
-    knobs.push(new THREE.SphereGeometry(r, 14, 10).translate(x, WALK_FLOOR + y, z));
+    // Stepped escutcheon and a short stem set the ball clear of the stile.
+    const axis = new THREE.Vector3(-Math.sign(c)*W.cx,0,-Math.sign(c)*W.cz);
+    const rotation = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),axis);
+    const rose = latheAt([[.032,0],[.032,.004],[.026,.007],[.012,.01],[.011,.03]],0,0,0,16);
+    knobs.push(rose.applyQuaternion(rotation).translate(x,WALK_FLOOR+y,z));
+    knobs.push(new THREE.SphereGeometry(r,14,10).translate(x+.045*axis.x,WALK_FLOOR+y,z+.045*axis.z));
   };
   for (const { side, along, width, height, bays } of ELENA_SIDES) {
     // Positive depth points into the passage, negative into the wall.
@@ -835,7 +1403,7 @@ export function buildArchitecture(M: Mats): Architecture {
       box(B.painted, lo, hi, -BAY_DEPTH - 0.06, 0, -WALK_FLOOR, 2.65);
     }
     // One white edge along the raised terracotta thresholds.
-    box(B.painted, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
+    box(sill, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
     box(B.painted, left - 0.1, right + 0.1, -0.3, 0, height + 0.08, 2.65);
     B.painted.horizontal(rectRing(W, left - 0.1, right + 0.1, side * WALK_HW, side * (WALK_HW + 0.27)), WALK_FLOOR + height + 0.08, false);
     box(B.terra, left - 0.1, right + 0.1, -0.26, -0.025, 0, THRESHOLD);
@@ -858,6 +1426,9 @@ export function buildArchitecture(M: Mats): Architecture {
       mesh.castShadow = mesh.receiveShadow = true;
       group.add(mesh);
 
+      // IMG_2537: the north-west grille door is darker than its paired neighbour.
+      const northWestBay = side > 0 && mid === bays[1];
+      const leaf = northWestBay ? B.timberDark : B.timber;
       // Dark stile-and-rail door, green iron grille and brass knob.
       const face: Box6 = (mb, a0, a1, d0, d1, y0, y1) =>
         box(mb, mid + a0, mid + a1, d0 - depth, d1 - depth, y + y0, y + y1);
@@ -865,59 +1436,124 @@ export function buildArchitecture(M: Mats): Architecture {
       face(B.timberDark, -0.415, 0.415, -0.016, 0.008, 0.015, 1.99);
       for (const sign of [-1, 1]) {
         face(B.timberDark, sign * 0.438 - 0.023, sign * 0.438 + 0.023, -0.016, 0.036, 0, 2.045);
-        face(B.timber, sign * 0.373 - 0.036, sign * 0.373 + 0.036, 0.007, 0.026, 0.02, 1.98);
+        face(leaf, sign * 0.373 - 0.036, sign * 0.373 + 0.036, 0.007, 0.026, 0.02, 1.98);
       }
-      for (const y0 of [0.02, 0.82, 1.90]) face(B.timber, -0.34, 0.34, 0.007, 0.026, y0, y0 + 0.08);
+      for (const y0 of [0.02, 0.82, 1.90]) face(leaf, -0.34, 0.34, 0.007, 0.026, y0, y0 + 0.08);
       for (let k = 0; k < 6; k++) {
         const u = -0.33 + k * 0.11;
-        face(B.timberDark, u, u + 0.106, 0.008, 0.017, 0.1, 1.9);
+        // IMG_2537: a negative timber seed carries the inset board height
+        // for the local contact shadow in timber(). Leave the rails unmarked.
+        const priorSeed = leaf.seed;
+        for (const [y0,y1] of [[.10,.82],[.90,1.90]]) {
+          if (northWestBay) leaf.seed = -(y1-y0);
+          face(leaf, u, u + .106, .008, .017, y0, y1);
+        }
+        leaf.seed = priorSeed;
       }
       face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
       for (const off of [-0.11, 0, 0.11]) {
-        face(B.ironG, off - 0.01, off + 0.01, 0.021, 0.047, 1.18, 1.54);
-        face(B.ironG, -0.18, 0.18, 0.04, 0.059, 1.35 + off, 1.37 + off);
+        // Rounded green bars reflect the opposite wall along their edges.
+        const [vx,vz] = toWorld(W,mid+off,side*(WALK_HW+depth-.034));
+        grilleRods.push(new THREE.CylinderGeometry(.011,.011,.36,10).translate(vx,WALK_FLOOR+y+1.36,vz));
+        // Round feet anchor the grille to the door outside the glazing.
+        for (const y0 of [1.19,1.53]) {
+          const [x,z] = toWorld(W,mid+off,side*(WALK_HW+depth-.023));
+          IRON_SMOOTH.push(new THREE.SphereGeometry(.017,10,6).translate(x,WALK_FLOOR+y+y0,z));
+        }
+        const [hx,hz] = toWorld(W,mid,side*(WALK_HW+depth-.051));
+        const across = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(W.ax,0,W.az));
+        grilleRods.push(new THREE.CylinderGeometry(.01,.01,.36,10)
+          .applyQuaternion(across).translate(hx,WALK_FLOOR+y+1.36+off,hz));
       }
-      knob(mid - 0.32, side * (WALK_HW + depth - 0.05), y + 0.86, 0.034);
+      knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
       // Terracotta landing, tiled surround and coir inset (IMG_2523).
-      box(B.painted, mid - 0.37, mid + 0.37, -0.82, -0.14, y, y + 0.004);
-      for (let k = 0; k < 9; k++) {
-        const u = mid - 0.32 + 0.08 * k;
-        box(B.ceramic, u - 0.026, u + 0.026, -0.207, -0.155, y + 0.004, y + 0.006);
-      }
-      for (const sign of [-1, 1]) for (let k = 0; k < 7; k++) {
-        const u = mid + sign * 0.327, d = -0.28 - k * 0.08;
-        box(B.ceramic, u - 0.026, u + 0.026, d, d + 0.05, y + 0.004, y + 0.006);
+      // In IMG_2537 the opposite rug sits on clay, with a narrow fired
+      // edge. Keep the blue lion border on the near (south) landing.
+      if (northWestBay) {
+        box(B.terra,mid-.307,mid+.307,-.82,-.203,y,y+.004);
+      } else {
+        box(B.painted, mid - 0.37, mid + 0.37, -0.82, -0.14, y, y + 0.004);
+        // Ten tiles across in IMG_2523. Other border pitches and the
+        // corner pattern are provisional. Face the lion towards the door.
+        const tile = (u: number,d: number) => {
+          const c = side*(WALK_HW+d);
+          border.horizontal(rectRing(W,u-.035,u+.035,c-.035,c+.035),
+            WALK_FLOOR+y+.006,true,(x,z)=>{
+              const [a,v] = toLocal(W,x,z);
+              return [.5-side*(a-u)/.07,.5+side*(v-c)/.07];
+            });
+        };
+        for (let k=0;k<10;k++) tile(mid+(k-4.5)*.073,.18);
+        for (const sign of [-1,1]) for (let k=1;k<=8;k++) tile(mid+sign*.3285,.18+k*.073);
       }
       box(B.coir, mid - 0.29, mid + 0.29, -0.81, -0.22, y + 0.004, y + 0.019);
       box(B.painted, lo, lo + 0.022, -0.46, -0.38, 1.16, 1.25);
     }
-    box(B.timberDark, left - 0.1, right + 0.1, -0.25, -0.19, 0, height + 0.08);
+    // IMG_2691: stepped timber casing returns into a white recess.
+    // Keep the two leaves inside the existing cut. Depths are estimates.
+    box(B.timberDark, left - 0.1, right + 0.1, -0.25, -0.19, THRESHOLD, height + 0.08);
+    for (const x of [left - 0.1, right]) {
+      box(B.timberDark, x, x + 0.1, -0.19, -0.135, THRESHOLD, height);
+      box(B.timber, x + 0.016, x + 0.084, -0.135, -0.128, THRESHOLD, height);
+    }
+    box(B.timberDark, left - 0.1, right + 0.1, -0.19, -0.135, height, height + 0.08);
+    box(B.timber, left - 0.084, right + 0.084, -0.135, -0.128, height, height + 0.064);
     for (const u of [left, along]) {
       const end = u + width / 2;
-      box(B.timberDark, u + 0.004, end - 0.004, -0.19, -0.16, 0.02, height);
+      box(B.timberDark, u + 0.004, end - 0.004, -0.19, -0.16, THRESHOLD + 0.004, height);
       for (const [bottom, upper] of [[0.12, 0.79], [0.9, height - 0.1]]) {
-        // Open moulding rings leave the recessed panel visible inside.
-        for (const [inset, depth] of [[0, 0.134], [0.017, 0.126]]) {
-          const x0 = u + 0.06 + inset, x1 = end - 0.06 - inset;
-          const y0 = bottom + inset, y1 = upper - inset;
-          for (const x of [x0, x1 - 0.017]) box(B.timberDark, x, x + 0.017, -0.16, -depth, y0, y1);
-          for (const y of [y0, y1 - 0.017]) box(B.timberDark, x0 + 0.017, x1 - 0.017, -0.16, -depth, y, y + 0.017);
+        // Mitred bevels catch a thin line of reflected courtyard light (IMG_2691).
+        const ring = (inset: number, d: number) => {
+          const x0 = u+.06+inset, x1 = end-.06-inset, y0 = bottom+inset, y1 = upper-inset;
+          const point = (a: number, y: number): [number,number,number] => {
+            const [x,z] = toWorld(W,a,side*(WALK_HW+d));
+            return [x,WALK_FLOOR+y,z];
+          };
+          const corners = [point(x0,y0),point(x1,y0),point(x1,y1),point(x0,y1)];
+          return side === 1 ? corners.reverse() : corners;
+        };
+        let outer = ring(0,.16);
+        for (const [inset,d] of [[.011,.137],[.019,.137],[.028,.125],[.037,.125],[.052,.153]]) {
+          const inner = ring(inset,d);
+          for (let i=0; i<4; ++i) {
+            const j=(i+1)%4;
+            // Fine worn ridge bordered by the darker, recessed bead.
+            const wood = inset === .028 || inset === .037 ? B.timber : B.timberDark;
+            wood.quad(outer[i],outer[j],inner[j],inner[i]);
+          }
+          outer = inner;
         }
-        box(B.timber, u + 0.1, end - 0.1, -0.151, -0.144, bottom + 0.04, upper - 0.04);
+        B.timber.quad(outer[0],outer[1],outer[2],outer[3],u,bottom);
       }
     }
-    for (const offset of [-0.055, 0.055]) knob(along + offset, side * (WALK_HW + 0.132), 0.85, 0.03);
+    // Three small paired brass fittings along the meeting stiles in IMG_2691.
+    for (const offset of [-.042,.042]) for (const y of [.24,.85,1.81]) {
+      const [x,z] = toWorld(W,along+offset,side*(WALK_HW+.154));
+      knobs.push(latheAt([[0,0],[.011,.004],[.009,.01],[.009,.049],[.011,.055],[0,.059]],x,WALK_FLOOR+y-.03,z,10));
+    }
+    knob(along + side*(width/2-.042), side*(WALK_HW+.16), .85, .021);
     box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 0, 0.97);
     box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 2.08, 2.65);
+    B.painted.horizontal(rectRing(W, win - 0.44, win + 0.44, side * WALK_HW, side * (WALK_HW + 0.17)), WALK_FLOOR + 2.08, false);
     box(B.terra, win - 0.46, win + 0.46, -0.25, 0.065, 0.96, 1);
+    B.terra.horizontal(rectRing(W, win - 0.46, win + 0.46, side * WALK_HW, side * (WALK_HW - 0.065)), WALK_FLOOR + 0.96, false);
     box(B.timberDark, win - 0.44, win + 0.44, -0.25, -0.17, 1, 2.08);
-    shutter(B, box, win - 0.44, win, 1, 2.08, -0.16);
-    shutter(B, box, win, win + 0.44, 1, 2.08, -0.16);
-    // Blank resident plaque
-    box(B.ceramic, left - 0.245, left - 0.115, 0, 0.016, 1.53, 1.66);
-    box(B.painted, 5.58, 5.90, 0, 0.012, 0.17, 0.38);
-    for (let k = 0; k < 5; k++) box(B.painted, 5.62, 5.86, 0.012, 0.025, 0.21 + k * 0.03, 0.223 + k * 0.03);
+    shutter(B, box, win - 0.44, win, 1, 2.08, -0.16, B.timberDark);
+    shutter(B, box, win, win + 0.44, 1, 2.08, -0.16, B.timberDark);
+    // IMG_2537 and 2691: a low, nearly square grille near the shutter.
+    // Keep the white cover shallow, with dark slots behind the louvres.
+    box(B.ironB,5.60,5.88,.001,.004,.196,.426);
+    for (const u of [5.575,5.876]) box(B.painted,u,u+.029,0,.019,.17,.45);
+    for (const y of [.17,.422]) box(B.painted,5.604,5.876,0,.019,y,y+.028);
+    for (let k=0; k<10; k++) {
+      const y=.198+.0224*k;
+      box(B.painted,5.604,5.876,.004,.014,y,y+.019);
+    }
   }
+  const grilles = new THREE.Mesh(mergeGeoms(grilleRods),M.ironGreen);
+  grilles.name = "elena-door-grilles";
+  grilles.castShadow = grilles.receiveShadow = true;
+  group.add(grilles);
   const hardware = new THREE.Mesh(mergeGeoms(knobs), M.brass);
   hardware.name = "elena-brass-knobs";
   group.add(hardware);
@@ -926,8 +1562,14 @@ export function buildArchitecture(M: Mats): Architecture {
   signs.push({ x: sx, z: sz, y: WALK_FLOOR + sign.up, nx: -W.cx, nz: -W.cz, text: sign.text.join(" "), w: sign.width });
   const h = walkway.hatch;
   fbox(B.painted, W, h.along - h.width / 2, h.along + h.width / 2, WALK_HW - 0.025, WALK_HW, h.up - h.height / 2, h.up + h.height / 2);
-  // Two small unlit pendants visible in IMG_3163.
-  for (const a of [walkway.lantern.along, 6.95]) pendant(B,W,a,WALK_CEIL);
+  // IMG_2519, 2520 and 2690 show one pendant beside the pebble mat.
+  const hallPanes = new MeshBuilder();
+  pendant(B, W, walkway.lantern.along, WALK_CEIL, hallPanes);
+  const [lampX,lampZ] = toWorld(W,walkway.lantern.along,0);
+  const globe = new THREE.Mesh(latheAt([[0,0],[.018,.006],[.03,.021],[.031,.038],[.016,.067],[.014,.082]],
+    lampX,WALK_CEIL-.386,lampZ,16),M.ceramicWhite);
+  globe.name = "elena-unlit-globe";
+  group.add(globe);
   // walkway roof eave toward the lane
   {
     const p = toWorld(W, -0.3, WALK_HW + 0.3);
@@ -1035,7 +1677,11 @@ export function buildArchitecture(M: Mats): Architecture {
           box(B.timberDark,u,u+door.width/10-0.003,0,0.046,0,door.height);
         }
         box(B.ironB,mid-0.07,mid-0.035,0.04,0.1,1.07,1.14);
-      } else carriageLantern(B,box,details.lamp.at,details.lamp.y-0.33,lanterns,e);
+      } else {
+        // The corner detail uses the wall centreline plus its half
+        // thickness as the origin of the projecting bracket.
+        cornerLantern(B,e,group,M,lanterns,details.lamp.out+corner.thickness/2);
+      }
       for(const vine of details.climbers.filter(v=>v.segment===i))
         climbers.push({p:at(vine.from),q:at(vine.to),n,top:vine.base+vine.height-0.17,base:vine.base,stemAt:i === 0 ? 0.36 : undefined});
     }
@@ -1043,21 +1689,188 @@ export function buildArchitecture(M: Mats): Architecture {
 
     const w = garden.doorWidth/2;
     fbox(B.painted,front,-garden.wallWidth/2,garden.wallWidth/2,-0.09,0.09,0,garden.wallHeight+garden.rise);
+    // Tag only these receivers for the shared shadow projection in
+    // pilotMaterial. The mortar and clay edges meet the painted risers.
+    const paintSeed=B.painted.seed, claySeed=B.terra.seed;
+    B.painted.seed=B.terra.seed=-1;
     for (const step of garden.steps) {
       fbox(B.painted,front,-step.width/2,step.width/2,step.front,step.back,0,step.top-0.02);
+      // Shallow mortar beneath the four-millimetre tile joints. Keep
+      // the outer riser and nose clear of the inset bed.
+      fbox(B.painted,front,-step.width/2+.001,step.width/2-.001,
+        step.front+.002,step.back-.001,step.top-.02,step.top-.003);
       for (let j=0;j<6;j++) {
         const a = step.width*(j/6-0.5);
         fbox(B.terra,front,a,a+step.width/6-0.004,step.front,step.back-0.004,step.top-0.02,step.top);
       }
     }
-    for(let k=0;k<9;k++){
-      const a = w*(2*k/9-1);
-      fbox(B.timberDark,front,a,a+2*w/9-0.003,-0.115,-0.086,garden.rise,garden.rise+garden.doorHeight);
+    B.painted.seed=paintSeed;
+    B.terra.seed=claySeed;
+    // IMG_2196/2287. The white return under the plumbago is almost
+    // threshold height. Stop at the drain where the lower ramp rim starts.
+    {
+      const {height,ring}=garden.bed;
+      const [lower,middle]=garden.steps;
+      const [jog,face]=toLocal(front,ring[0][0],ring[0][1]);
+      // IMG_2327. The rolled front and its turn are one sweep in
+      // buildSouth. Tuck the planter 3 mm into its inner face below
+      // the roll, clear of the tread and the transverse channel.
+      const [end,inside]=toLocal(front,...toWorld(RAMP,0,.92));
+      const side=middle.width/2, turn=lower.width/2+.14, back=-garden.wallThickness/2;
+      const point=(a:number,c:number)=>toWorld(front,a,c);
+      const outline=[
+        point(side,back), point(side,middle.back), point(side,lower.back),
+        point(turn-.003,lower.back), point(turn-.003,inside-.003),
+        point(end,inside-.003), point(end,back),
+      ];
+      // The top tread and door wall already close the first and last
+      // sides. Retain white backing behind the open terracotta joints.
+      const edge=(p:P2,q:P2,y:number) =>
+        B.painted.quad([q[0],y,q[1]],[p[0],y,p[1]],[p[0],height,p[1]],[q[0],height,q[1]]);
+      edge(outline[1],outline[2],middle.top-.02);
+      for(let i=2;i<outline.length-1;i++)
+        edge(outline[i],outline[i+1],i===2 ? lower.top-.02 : -.012);
+      const soil=height-.06;
+      const fill=[point(turn+.035,face+.105),point(turn+.035,lower.back+.035),
+        point(jog+.014,lower.back+.035),point(jog+.014,back-.11),
+        point(end-.06,back-.11),point(end-.06,face+.105)];
+      B.painted.horizontal(outline,height,true,undefined,[fill]);
+      for(let i=0;i<fill.length;i++) edge(fill[i],fill[(i+1)%fill.length],soil);
+      B.coir.horizontal(fill,soil);
     }
-    for (const a of [-w-garden.frame.width,w])
-      fbox(B.painted,front,a,a+garden.frame.width,-0.15,0.1,0,2.36);
-    fbox(B.painted,front,-0.55,0.55,-0.19,0.14,2.35,2.425);
-    fbox(B.ironB,front,0.21,0.27,-0.165,-0.11,1.31,1.37);
+    // IMG_2196/2287. The east bed steps back around the bottom tread.
+    // Snap the millimetre-rounded survey to the actual step and jamb.
+    {
+      const {ring,height} = garden.eastPlanter;
+      const [, , [jog], [,face], [east]] = ring.map(([x,z]) => toLocal(front,x,z));
+      const [lower,middle,upper] = garden.steps;
+      const side = -middle.width/2;
+      const back = -garden.wallThickness/2;
+      const point = (a:number,c:number) => toWorld(front,a,c);
+      // Provisional 120 mm cheek runs to the back of the existing
+      // half-metre parapet. Leave the lower planted kerb in front clear.
+      const cheek = east+.12;
+      const outline = [
+        point(side,back), point(side,upper.front), point(side,middle.back-.004),
+        point(side,lower.back), point(-lower.width/2,lower.back),
+        point(jog,lower.back), point(jog,face+.03),
+        point(jog-.009,face+.009), point(jog-.03,face),
+        point(cheek,face), point(cheek,-1.119), point(east-.018,-1.119),
+        point(east-.018,back), point(-garden.wallWidth/2,back),
+      ];
+      // The door wall closes the last run. Butt against the
+      // tile edges, backing the 4 mm joint and the 20 mm step recess.
+      const sides = (path:P2[],bottom:number[],count:number) => {
+        for(let i=0;i<count;i++) {
+          const [x,z]=path[i], [u,v]=path[(i+1)%path.length];
+          const y=bottom[i] ?? -.012;
+          if(y>=height) continue;
+          B.painted.quad([x,y,z],[u,y,v],[u,height,v],[x,height,z]);
+        }
+      };
+      sides(outline,[upper.top,middle.top-.02,middle.top,lower.top-.02],outline.length-1);
+      const fill = [point(east+.10,face+.12),point(jog,face+.12),
+        point(jog,back-.09),point(east+.10,back-.09)];
+      B.painted.horizontal(outline,height,true,undefined,[fill]);
+      const soil=height-.065;
+      sides(fill,fill.map(()=>soil),fill.length);
+      B.coir.horizontal(fill,soil);
+    }
+    // IMG_2196/2287. Four inset boards, broad rails and a narrow stepped
+    // lining. The solid leaf behind the seams hides the white garden wall.
+    {
+      const base=garden.rise, head=base+garden.doorHeight;
+      const leaf=w-.054, panel=leaf-.077;
+      const wood=B.timberDark, seed=wood.seed;
+      const p=(a:number,c:number,y:number): [number,number,number] => {
+        const [x,z]=toWorld(front,a,c);
+        return [x,y,z];
+      };
+      const rails=[[base+.009,base+.124],[base+.67,base+.819],[head-.168,head-.079]];
+      fbox(wood,front,-w,w,-.098,-.086,base,head);
+      // Use the inset timber profile from IMG_2537. Map each board to
+      // its 106 mm grain strip and wrap the edges into a backed V joint.
+      for(const [lo,hi] of [[rails[0][1],rails[1][0]],[rails[1][1],rails[2][0]]]){
+        const span=hi-lo, v=WALK_FLOOR+THRESHOLD+.10;
+        wood.seed=-span;
+        for(let i=0;i<4;i++){
+          const a=panel*(i*.5-1), b=a+panel*.5;
+          const grain=(u:number,t:number): [number,number] =>
+            [i%2 ? .106-u : u, v+(i<2 ? t : span-t)];
+          const strip=(x:number,c:number,u:number,x1:number,c1:number,u1:number) =>
+            wood.quadUV(p(x,c,lo),p(x,c,hi),p(x1,c1,hi),p(x1,c1,lo),
+              grain(u,0),grain(u,span),grain(u1,span),grain(u1,0));
+          strip(a,-.098,0,a+.005,-.108,.003);
+          strip(a+.005,-.108,.003,b-.005,-.108,.103);
+          strip(b-.005,-.108,.103,b,-.098,.106);
+        }
+      }
+      wood.seed=seed;
+      for(const sign of [-1,1]){
+        const stile=(lo:number,hi:number,c:number,h:number) =>
+          fbox(wood,front,sign>0?lo:-hi,sign>0?hi:-lo,c,-.097,base,h);
+        stile(panel,leaf,-.13,head-.079);
+        stile(leaf+.009,w,-.125,head-.046);
+        stile(leaf+.017,leaf+.032,-.142,head-.061);
+      }
+      fbox(wood,front,-w,w,-.125,-.097,head-.046,head);
+      fbox(wood,front,-leaf-.032,leaf+.032,-.142,-.097,head-.061,head-.046);
+      wood.horizontal(rectRing(front,-leaf-.032,leaf+.032,-.142,-.098),head-.061,false);
+      // The lock rail casts a narrow shadow into each panel. Run the
+      // grain across the door and ease the two edges towards the inset.
+      for(const [lo,hi] of rails){
+        const course=(y:number,c:number,y1:number,c1:number) =>
+          wood.quadUV(p(-panel,c,y),p(-panel,c1,y1),p(panel,c1,y1),p(panel,c,y),
+            [y,0],[y1,0],[y1,2*panel],[y,2*panel]);
+        course(lo,-.098,lo,-.124);
+        course(lo,-.124,lo+.007,-.130);
+        course(lo+.007,-.130,hi-.007,-.130);
+        course(hi-.007,-.130,hi,-.124);
+        course(hi,-.124,hi,-.098);
+      }
+
+      // Negative along is the viewer's right. Lever above a round pull.
+      const latch=-leaf+.041, level=base+.81;
+      fbox(B.ironB,front,latch-.017,latch+.017,-.141,-.128,level-.126,level+.058);
+      fbox(B.ironB,front,latch-.009,latch+.009,-.18,-.139,level-.009,level+.009);
+      fbox(B.ironB,front,latch-.012,latch+.079,-.184,-.17,level-.009,level+.009);
+      const [x,z]=toWorld(front,latch+.049,-.129);
+      const axis=new THREE.Vector3(-front.cx,0,-front.cz);
+      const turn=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),axis);
+      const pull=latheAt([[.03,0],[.03,.007],[.014,.014],[.013,.03],
+        [.027,.036],[.032,.053],[.025,.071],[0,.079]],0,0,0,16);
+      IRON_SMOOTH.push(pull.applyQuaternion(turn).translate(x,level-.091,z));
+
+      for(const a of [-w-garden.frame.width,w])
+        fbox(B.painted,front,a,a+garden.frame.width,-.15,.1,0,2.36);
+      fbox(B.painted,front,-w,w,-.15,.1,head,2.36);
+      B.painted.horizontal(rectRing(front,-w,w,-.15,-.125),head,false);
+      // Provisional 55 mm rise. Let the lower course tuck behind the
+      // wider upper course so their slightly different arcs stay closed.
+      const course=(width:number,depth:number,lo:number,hi:number,top:boolean) => {
+        const section=(i:number) => {
+          const a=width*(i/8-1), rise=.0275*(1+Math.cos(Math.PI*a/width));
+          const p=(c:number,y:number): [number,number,number] => {
+            const [x,z]=toWorld(front,a,c);
+            return [x,y+rise,z];
+          };
+          return [p(depth-.06,hi),p(-depth,hi),p(-depth,lo),p(depth-.06,lo)];
+        };
+        let left=section(0);
+        B.painted.quad(left[0],left[1],left[2],left[3]);
+        for(let i=1;i<=16;i++){
+          const right=section(i);
+          for(let j=top?0:1;j<4;j++){
+            const next=(j+1)%4;
+            B.painted.quad(left[j],right[j],right[next],left[next]);
+          }
+          left=right;
+        }
+        B.painted.quad(left[3],left[2],left[1],left[0]);
+      };
+      course(garden.frame.copingHalfWidth-.027,.177,2.30,2.346,false);
+      course(garden.frame.copingHalfWidth,.205,2.34,2.395,true);
+    }
     const gardenWall=walls.walls.find(w=>w.id==="cervantes-north-garden-wall-west")!;
     const [end,start]=gardenWall.points as P2[];
     const wallFrame=frameFrom(start,[end[0]-start[0],end[1]-start[1]]);
@@ -1075,7 +1888,15 @@ export function buildArchitecture(M: Mats): Architecture {
     }
     RISERS.forEach((s,i)=>{
       const h = RISE*(i+1)/RISERS.length;
-      fbox(B.painted,RAMP,s,RISERS[i+1]??RUN,0.02,0.78,0,h-0.005);
+      // IMG_2286. Meet the tiled top in world.ts exactly. A second top
+      // face here would flicker, and lowering the sides left a daylight slit.
+      const [a,b,c,d] = rectRing(RAMP,s,RISERS[i+1]??RUN,.02,.78);
+      const side = (p:P2,q:P2,base=0) => B.painted.quad(
+        [p[0],base,p[1]], [q[0],base,q[1]], [q[0],h,q[1]], [p[0],h,p[1]], 0, base);
+      side(b,a);
+      side(d,c);
+      side(a,d,RISE*i/RISERS.length);
+      if (i===RISERS.length-1) side(c,b);
       fbox(aggregate,RAMP,s-0.016,s+0.095,0.01,0.78,h-0.043,h+0.004);
     });
   }
@@ -1101,7 +1922,9 @@ export function buildArchitecture(M: Mats): Architecture {
     const dz = q[1] - p[1];
     const len = Math.hypot(dx, dz);
     const d: P2 = [dx / len, dz / len];
-    eave(B, { p, q, d, n: [d[1], -d[0]], len, H: mt, kind: "lane" });
+    // The entrance faces back down the Miguel axis. Keep the transverse
+    // vertex order so the slope faces up, with the ridge over the passage.
+    eave(B, { p, q, d, n: [-Mg.ax, -Mg.az], len, H: mt, kind: "lane" });
     const sp = toWorld(Mg, 1.68, MIGUEL_HW - 0.01);
     signs.push({ x: sp[0], y: RISE+1.74, z: sp[1], nx: -Mg.cx, nz: -Mg.cz, text: "CALLE MIGUEL 1 19", w: 1.04 });
     // IMG_2541/2470: paired panelled doors, smaller windows past the doors.
@@ -1200,6 +2023,30 @@ export function buildArchitecture(M: Mats): Architecture {
             runK=null;
             return;
           }
+          // IMG_2196/2265. The east kerb dies into the planted corner
+          // before the lamp. Return its low toe inside the rolled bed
+          // rim in buildSouth. The last metre of fall is provisional.
+          if (l.id==="cervantes" && i===1 && side<0 && Math.abs(s1-12.6)<.01 && s0<11.28) {
+            const point=(s:number,off:number,h:number):[number,number,number] =>
+              [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
+            const sections=[
+              [s0,.75,.87,y+.2], [11.28,.75,.87,y+.2], [12.01,.785,.92,.014],
+              [12.29,.86,.95,.014], [12.34,.911,.946,.014]
+            ].map(([s,u,v,h])=>[point(s,u,0),point(s,v,0),point(s,u,h),point(s,v,h)]);
+            const [p,q,r,t]=sections[0];
+            B.painted.quad(q,p,r,t);
+            for (let j=1;j<sections.length;j++) {
+              const [lo,hi,lip,back]=sections[j-1];
+              const [next,far,top,rear]=sections[j];
+              B.painted.quad(lo,next,top,lip);
+              B.painted.quad(far,hi,back,rear);
+              B.painted.quad(back,lip,top,rear);
+            }
+            const [lo,hi,lip,back]=sections[sections.length-1];
+            B.painted.quad(lo,hi,back,lip);
+            runK=null;
+            return;
+          }
           if(l.id === "cervantes" && i === 2) {
             const point=(s:number,off:number,h:number):[number,number,number] =>
               [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
@@ -1226,7 +2073,11 @@ export function buildArchitecture(M: Mats): Architecture {
             const o = l.front + 0.13;
             const c0 = a[0] + d[0] * ((s0 + s1) / 2) + n[0] * o;
             const c1 = a[1] + d[1] * ((s0 + s1) / 2) + n[1] * o;
-            const undo = l.id==="cervantes" && replaceBeds(c0,c1)
+            // IMG_2342/2540. The surveyed west garden wall in buildSouth
+            // already closes the end of this ramp segment. The final
+            // 0.824 m generated return and both caps cross the plaques.
+            const plaqueReturn=i===2 && side<0 && Math.abs(s0-4.2)<.01 && s1===len;
+            const undo = l.id==="cervantes" && (plaqueReturn || replaceBeds(c0,c1))
               ? checkpoint([B.stucco.idx,B.painted.idx]) : undefined;
             const h = 1.85;
             B.stucco.obox(c0, c1, d[0], d[1], s1 - s0, 0.26, -0.02, h);
@@ -1283,6 +2134,10 @@ export function buildArchitecture(M: Mats): Architecture {
   // deck perimeter: low white wall with hedge on the south and east
   B.painted.obox((DECK.x0 + DECK.x1) / 2, DECK.z1 + 0.1, 1, 0, DECK.x1 - DECK.x0, 0.2, 0, 0.5);
 
+  addElenaRepairs(B);
+  addElenaLaneRepairs(B);
+  addElenaGrilleClimber(group, M);
+
   // 5. Meshes.
   const add = (mb: MeshBuilder, mat: THREE.Material, cast = true, name = "") => {
     if (!mb.vertexCount) return;
@@ -1292,6 +2147,73 @@ export function buildArchitecture(M: Mats): Architecture {
     m.name = name;
     group.add(m);
   };
+  // IMG_2537: worn whitewash immediately below the clay edge. Rubbing
+  // exposes a few patches of the mortar under the most visited doorway.
+  add(sill, pilotMaterial({
+    key: "elena-sill",
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  vec2 axis = uCoverA[0].zw;
+  vec2 p = wp.xz-uCoverA[0].xy;
+  float wear = vnoise(wp*88.)*.23 + fbm3(wp*vec3(15.,36.,15.));
+  float bay = 1.-smoothstep(.12,.49,abs(dot(p,axis)-.255));
+  float north = step(0.,dot(p,vec2(-axis.y,axis.x)));
+  float chips = smoothstep(.75,.81,wear)*(.1+.9*north*bay);
+  s.albedo = mix(vec3(.94,.92,.88)*(.93+.12*wear),vec3(.38,.28,.21),chips);
+  s.rough = .76;
+  s.height = wear*.001-chips*.002;
+  return s;
+}`
+  }),true,"elena-whitewash");
+
+  // IMG_2520 and 2690: soft warm reflection through dusty glass, with
+  // the dark underside of the hood reflected just below its rim.
+  add(hallPanes,pilotMaterial({
+    key: "elena-pendant-glass", transparent:true, physical:true,
+    params:{transparent:true,depthWrite:false,side:THREE.DoubleSide},
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  vec3 eye = normalize(cameraPosition-wp);
+  float grazing = pow(1.-min(1.,abs(dot(wn,eye))),4.);
+  vec3 ray = reflect(-eye,wn);
+  vec2 axis = uCoverA[0].zw;
+  vec2 lateral = vec2(-axis.y,axis.x);
+  vec2 local = wp.xz-uCoverA[0].xy;
+  float along = dot(ray.xz,axis);
+  float up = max(.001,ray.y);
+
+  // Intersect the reflected ray with the circular iron hood. The same
+  // physical radius and height are used in pendant(). Blur the edge
+  // slightly for the rough, weathered glass.
+  vec2 centre = axis*(${walkway.lantern.along}-uCoverB[0].x);
+  vec2 hoodHit = local-centre + ray.xz*((.245-uv.y)/up);
+  float hood = 1.-smoothstep(.118,.149,length(hoodHit));
+
+  // Compare the apparent portal width and ceiling height along this
+  // direction. Provisional colours approximate limewash and garden sky.
+  float run = uCoverB[0].x-sign(along)*dot(local,axis);
+  float depth = run/max(.001,abs(along));
+  float side = abs(dot(local+ray.xz*depth,lateral));
+  float over = wp.y+ray.y*depth-uCoverB[0].z;
+  float opening = (1.-smoothstep(-.45,.28,over))
+    *(1.-smoothstep(.65,1.12,side/uCoverB[0].y));
+  vec3 sky = mix(vec3(.67,.83,.86),vec3(1.,.79,.48),uSkyWarm);
+  vec3 plaster = mix(vec3(.70,.60,.44),vec3(.97,.91,.72),abs(along));
+  vec3 reflected = mix(plaster,sky,opening);
+
+  vec2 rim = min(uv,vec2(.148,.244)-uv);
+  float seal = 1.-smoothstep(.002,.009,min(rim.x,rim.y));
+  float dust = .58*fbm3(wp*52.)+.42*vnoise(wp*247.);
+  s.albedo = mix(reflected,vec3(.065,.071,.073),.87*hood)*(.64+.64*dust);
+  s.alpha = min(.90,.21+.30*dust+.30*grazing+.20*hood+.10*seal);
+  s.rough = .12+.24*dust;
+  s.clear = .72+.23*seal;
+  s.ccRough = .07+.11*dust;
+  return s;
+}`
+  }),false,"elena-pendant-glass");
   add(evaWalls, lime(), true, "eva-whitewash");
   add(B.stucco, M.stucco, true, "stucco");
   add(B.painted, M.painted, true, "painted");
@@ -1330,6 +2252,7 @@ export function buildArchitecture(M: Mats): Architecture {
     group.add(m);
   }
   add(aggregate, M.junctionStone, true, "elena-inserts");
+  add(border,lionGlaze(),false,"elena-lion-border");
   add(B.ceramic, M.ceramicBlue, false, "ceramic");
   add(B.awning, M.awning, true, "awnings");
   add(B.shutterG, M.timberGreen, true, "shutters-green");

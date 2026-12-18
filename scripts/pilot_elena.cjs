@@ -18,7 +18,7 @@ const { chromium } = require("playwright");
     const result = await page.evaluate(async () => {
       const { world, player } = window.__pilot;
       const { EVA, INNER, INNER_LENGTH, SIDE_STAIR, LANES, lanePoint, laneLength, RAMP, GATE, MIGUEL, MIGUEL_LEN, WALK, WALK_COURT, WALK_HW, ELENA_SIDES } = await import("/src/pilot/scene/site.ts");
-      const { toWorld, toLocal } = await import("/src/pilot/util/geom.ts");
+      const { toWorld, toLocal, frameFrom } = await import("/src/pilot/util/geom.ts");
       const at = (a, c) => toWorld(WALK, a, c);
       // Raycast the rendered bays, catching a flat registry wall covering
       // a doorway even when collision and ground height are correct.
@@ -45,6 +45,43 @@ const { chromium } = require("playwright");
       const check = (id, p) => {
         if (!world.walkable(...p)) blocked.push([id, ...p]);
       };
+      // IMG_2800 and IMG_2967. A centreline walk can miss broken low
+      // walls. Test the two returns separately and keep both lanes open.
+      const crossing = frameFrom([-145.08,52.69], [19.67,33.76]);
+      const kerbs = world.arch.group.getObjectByName("painted");
+      const corner = (n,w) => toWorld(crossing,-n+.0101*w,w);
+      for (const side of [-1,1]) {
+        if (world.walkable(...corner(.93,.81*side))) blocked.push(["inside bed",side]);
+        for (let deg=25; deg<=65; deg+=2) {
+          const t = deg*Math.PI/180;
+          const [x,z] = corner(Math.cos(t),side*Math.sin(t));
+          const origin = new Vector3(crossing.ox,.10,crossing.oz);
+          const direction = new Vector3(x,.10,z).sub(origin).normalize();
+          const ray = new Raycaster(origin,direction,0,1.95);
+          if (!ray.intersectObject(kerbs,false).length) blocked.push(["open corner",side,deg]);
+        }
+      }
+      for (const offset of [-.68,0,.68]) for (let i=-40; i<=40; i++) {
+        check("Cervantes crossing",corner(offset,i/20));
+        if (i>=0) check("Elena crossing",corner(i/20,offset));
+      }
+      // IMG_2197 and 2799 show the south frontage continuing across
+      // the end of Elena. The public southern branch lies 10 m west.
+      const cervantes = frameFrom([-145.08,52.69],[.859014,-.511951]);
+      const towardWall = new Vector3(cervantes.cx,0,cervantes.cz);
+      for (let i=-28;i<=28;i++) {
+        const station = i/10;
+        const [x,z] = toWorld(cervantes,station,0);
+        for (const y of [.1,.45,1.35]) {
+          const ray = new Raycaster(new Vector3(x,y,z),towardWall,0,2.35);
+          const hit = ray.intersectObject(world.arch.group,true)[0];
+          if (!hit || (y<.2 && hit.distance>1))
+            blocked.push(["open south frontage",station,y]);
+        }
+        if (Math.abs(i)<=13 && world.walkable(...toWorld(cervantes,station,.84)))
+          blocked.push(["south planter access",station]);
+        for (const offset of [-.68,.68]) check("Cervantes lane",toWorld(cervantes,station,offset));
+      }
       for (const l of LANES) {
         const start = l.id === "cervantes" ? 14 : 0;
         const end = l.id === "cervantes" ? 44 : Math.min(l.walk[1],laneLength(l));
@@ -86,6 +123,66 @@ const { chromium } = require("playwright");
         const surface = ray.intersectObject(world.group.getObjectByName("cervantes-upper-lane"))[0];
         return [world.groundY(x,z),surface?.point.y ?? 0];
       }));
+      // Sample between the noses. Floor heights alone cannot catch the
+      // former 5 mm opening under each tile or the 10 mm inset by the kerb.
+      const { RISERS, RISE, RUN } = await import("/src/pilot/scene/site.ts");
+      const treadMesh = world.group.getObjectByName("cervantes-upper-lane");
+      RISERS.forEach((start, i) => {
+        const h = RISE * (i + 1) / RISERS.length;
+        const end = RISERS[i + 1] ?? RUN;
+        for (const fraction of [.25, .5, .85]) {
+          const s = start + (end - start) * fraction;
+          const [x,z] = toWorld(RAMP,s,0);
+          const side = new Raycaster(new Vector3(x,h-.002,z),new Vector3(RAMP.cx,0,RAMP.cz),0,.025);
+          const hit = side.intersectObject(world.arch.group,true)[0];
+          if (hit?.object.name !== "painted" || Math.abs(hit.distance-.02) > .0001)
+            blocked.push(["ramp tread side",i,s,hit?.distance]);
+          const [tx,tz] = toWorld(RAMP,s,.779);
+          const top = new Raycaster(new Vector3(tx,h+.02,tz),new Vector3(0,-1,0),0,.025);
+          const tile = top.intersectObject(treadMesh)[0];
+          if (!tile || Math.abs(tile.point.y-h) > .0001)
+            blocked.push(["ramp tread edge",i,s,tile?.point.y]);
+        }
+      });
+      // Use a level test strip so a changing grade or sliding contact
+      // cannot mask a speed regression. The full passage runs below.
+      const { Player } = await import("/src/pilot/camera/player.ts");
+      const speeds = [];
+      for (const [x,y,run,crouch] of [[0,1,false,false],[1,1,false,false],
+          [0,.5,false,false],[0,1,true,false],[0,1,true,true]]) {
+        const test = new Player({ groundY: () => 0, walkable: () => true });
+        const input = { move: { x, y }, lookDX: 0, lookDY: 0, run, crouch };
+        for (let i = 0; i < 120; i++) test.update(1/60, input, 0);
+        speeds.push(test.speed);
+      }
+      const wallStops = [];
+      for (const hz of [10,30,60,120]) {
+        const test = new Player({ groundY: () => 0, walkable: (_,z) => z >= 0 });
+        let steps = 0;
+        test.onStep = () => steps++;
+        const input = { move: { x: 0, y: 1 }, lookDX: 0, lookDY: 0, run: true, crouch: false };
+        for (let i = 0; i < 10*hz; i++) test.update(1/hz, input, 0);
+        wallStops.push([test.z, test.speed, steps]);
+      }
+      // Check the built surfaces themselves. A closed collision polygon
+      // could otherwise conceal a missing render mesh or reversed faces.
+      const { default: north } = await import("/data/elena_north.json");
+      const { from, to } = north.lane;
+      const axis = frameFrom(from, [to[0]-from[0],to[1]-from[1]]);
+      const joins = [];
+      const capAt = (frame, a, c, top, bottom, material) => {
+        const [x,z] = toWorld(frame,a,c);
+        const ray = new Raycaster(new Vector3(x,top,z),new Vector3(0,-1,0),0,top-bottom);
+        const hit = ray.intersectObject(world.arch.group,true).find(h=>h.object.name===material);
+        if (!hit || (frame === axis && world.walkable(x,z))) blocked.push(["wall join",a,c]);
+        joins.push([a,c,hit?.point.y]);
+      };
+      for (const [a,c] of [[19.54,-1.5],[10.75,2.45],[33.07,2.2],[36.75,-2.48],[37,-3.5]]) {
+        capAt(axis,a,c,2.22,1.7,"painted");
+      }
+      for (const {side,bays} of ELENA_SIDES) for (const mid of bays) {
+        capAt(WALK,mid,side*2.35,5.95,5.5,"stucco");
+      }
       const stops = [];
       player.teleport(...at(-1, 0), Math.atan2(WALK.ax, -WALK.az) * 180 / Math.PI, 0);
       for (const y of [1, -1]) {
@@ -96,7 +193,7 @@ const { chromium } = require("playwright");
       }
       const gate = WALK_COURT.a1;
       return {
-        evaSteps, wet, sideSteps, sightline, levels, headroom, entrances, blocked, stops, gate, closed: !world.walkable(...at(gate, 0)),
+        speeds, wallStops, joins, evaSteps, wet, sideSteps, sightline, levels, headroom, entrances, blocked, stops, gate, closed: !world.walkable(...at(gate, 0)),
         ramp: [0.5, 1, 1.25, 1.65].map(a => world.groundY(...at(a, 0.65))),
         steps: [0.25, 0.75, 1.25].map(a => world.groundY(...at(a, -0.65))),
         mat: world.surfaceAt(...at(2.85, 0)),
@@ -104,6 +201,8 @@ const { chromium } = require("playwright");
     });
     assert.deepEqual(errors, []);
     assert.deepEqual(result.blocked, []);
+    [2.1, 2.1, 1.05, 3.8, .75].forEach((v,i) => assert.ok(Math.abs(result.speeds[i]-v)<.001));
+    for (const stop of result.wallStops) assert.deepEqual(stop, [0,0,0]);
     assert.deepEqual(result.evaSteps,[1/6,2/6,0.5]);
     assert.deepEqual(result.wet,[false,false]);
     assert.deepEqual(result.sideSteps,[0,1/6,2/6,0.5]);

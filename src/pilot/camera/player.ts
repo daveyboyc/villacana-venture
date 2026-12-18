@@ -1,5 +1,10 @@
 import * as THREE from "three";
 
+// Metres per second at full keyboard or stick input.
+const WALK_SPEED = 2.1;
+const RUN_SPEED = 3.8;
+const CROUCH_SPEED = 0.75;
+
 export interface PlayerEnv {
   walkable: (x: number, z: number) => boolean;
   groundY: (x: number, z: number) => number;
@@ -49,7 +54,7 @@ export class Player {
     this.yawVel = this.yawVel * 0.85 + (inp.lookDX / Math.max(dt, 1e-3)) * 0.15;
     const crouchTarget = inp.crouch ? 1 : 0;
     this.crouchT += (crouchTarget - this.crouchT) * Math.min(1, dt * 8);
-    const maxSpeed = inp.crouch ? 0.75 : inp.run ? 2.7 : 1.4;
+    const maxSpeed = inp.crouch ? CROUCH_SPEED : inp.run ? RUN_SPEED : WALK_SPEED;
     const fx = Math.sin(this.yaw);
     const fz = -Math.cos(this.yaw);
     const rx = Math.cos(this.yaw);
@@ -66,6 +71,7 @@ export class Player {
     const acc = ml > 0.01 ? 7 : 9;
     this.vx += (tvx - this.vx) * Math.min(1, dt * acc);
     this.vz += (tvz - this.vz) * Math.min(1, dt * acc);
+    const startX = this.x, startZ = this.z;
     // sub-stepped collision with wall sliding
     const steps = Math.max(1, Math.ceil((Math.hypot(this.vx, this.vz) * dt) / 0.08));
     for (let i = 0; i < steps; i++) {
@@ -87,7 +93,9 @@ export class Player {
         this.vz *= 0.2;
       }
     }
-    this.speed = Math.hypot(this.vx, this.vz);
+    // Residual velocity against a wall must not trigger footsteps or camera bob.
+    const travelled = Math.hypot(this.x - startX, this.z - startZ);
+    this.speed = dt > 0 ? travelled / dt : 0;
     // stepped floor (walkway risers): ease toward the ground, dip a little on each step change
     const g = this.env.groundY(this.x, this.z);
     if (Math.abs(g - this.lastGround) > 0.05) this.dip = Math.min(0.05, this.dip + 0.025);
@@ -95,7 +103,7 @@ export class Player {
     this.y += (g - this.y) * Math.min(1, dt * 10);
     this.dip *= Math.exp(-dt * 7);
     const prev = this.phase;
-    this.phase += this.speed * dt * (inp.run ? 2.15 : 2.6);
+    this.phase += travelled * (inp.run ? 2.15 : 2.6);
     if (Math.floor(prev / Math.PI) !== Math.floor(this.phase / Math.PI) && this.speed > 0.3) this.onStep?.(this.speed);
     void motion;
   }
@@ -104,7 +112,7 @@ export class Player {
   apply(cam: THREE.PerspectiveCamera, motion: number, time: number): void {
     const eyeH = this.eye - (this.eye - 1.05) * this.crouchT;
     const m = motion;
-    const amp = Math.min(1, this.speed / 2.7);
+    const amp = Math.min(1, this.speed / RUN_SPEED);
     const bob = Math.abs(Math.sin(this.phase)) * (0.022 + 0.03 * amp) * m * Math.min(1, this.speed / 0.6);
     const sway = Math.sin(this.phase) * 0.012 * m * Math.min(1, this.speed / 0.6);
     const breathe = Math.sin(time * 1.6) * 0.004 * m;

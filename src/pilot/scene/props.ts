@@ -5,6 +5,7 @@ import { INNER_LENGTH, INNER, RISE, MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import type { PlantBall } from "./foliage";
+import { pilotMaterial } from "../render/materials/common";
 import { ceramic } from "../render/materials/surfaces";
 
 export interface Props {
@@ -14,7 +15,7 @@ export interface Props {
 }
 
 /** Blue-on-white azulejo street plaque drawn on a canvas (no residents' names anywhere). */
-function signTexture(text: string, w: number): THREE.CanvasTexture {
+function signTexture(text: string, w: number, darkTiles = false): THREE.CanvasTexture {
   const cw = 512;
   const ch = Math.max(96, Math.round((cw / w) * 0.22));
   const c = document.createElement("canvas");
@@ -54,16 +55,17 @@ function signTexture(text: string, w: number): THREE.CanvasTexture {
       x += width + 12;
     }
   }
-  if (text === "CALLE DE ELENA" || text === "CALLE MIGUEL 1 19") {
-    const dark = text.includes("MIGUEL");
+  if (darkTiles || text === "CALLE DE ELENA" || text === "CALLE MIGUEL 1 19") {
+    // IMG_2800 and IMG_2967 at the mouth, IMG_2286 and IMG_2342
+    // at the ramp. Both show light capitals on dark individual tiles.
     const width = cw / text.length;
     g.clearRect(0,0,cw,ch);
     g.font = "bold " + Math.round(ch*0.81) + "px Georgia, serif";
     [...text].forEach((letter,i)=>{
       if (letter === " ") return;
-      g.fillStyle = dark ? "#181923" : "#fffced";
+      g.fillStyle = "#181923";
       g.fillRect(i*width+1,0,width-2,ch);
-      g.fillStyle = dark ? "#fffced" : "#171827";
+      g.fillStyle = "#fffced";
       g.fillText(letter,(i+0.5)*width,ch*0.54,width-5);
     });
   }
@@ -77,6 +79,68 @@ function lathe(profile: [number, number][], seg = 18): THREE.BufferGeometry {
   return new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), seg);
 }
 
+// IMG_2342. Provisional midpoint of two roof projections (±0.45 m).
+// One closed casting seated in the turf. Radius and height above grass
+// in millimetres, followed by normal angle from vertical in degrees.
+function lawnCover() {
+  const profile = [
+    [428,-8,180],[430,-6,90],[430,8,90],[425,13,0],
+    [329,13,0],[325,10,-50],[323,4,0],[318,4,0],[315,8,35],[312,9,0],
+    [106,9,0],[102,13,0],[96,13,0],[92,9,0],
+    [69,9,0],[65,13,0],[60,13,0],[56,9,0],
+  ];
+  const b = new MeshBuilder();
+  const count = 64;
+  const bottom = b.vertex([0,-.008,0],[0,-1,0],0,0);
+  const top = b.vertex([0,.009,0],[0,1,0],0,0);
+  let previous: number[] = [];
+  for (const [radius, height, angle] of profile) {
+    const tilt = angle*Math.PI/180;
+    const ring = Array.from({length:count},(_,i)=>{
+      const a = 2*Math.PI*i/count, x = Math.cos(a), z = Math.sin(a);
+      const u = x*radius/1000, v = z*radius/1000;
+      return b.vertex([u,height/1000,v],[x*Math.sin(tilt),Math.cos(tilt),z*Math.sin(tilt)],u,v);
+    });
+    for (let i=0;i<count;i++) {
+      const j = (i+1)%count;
+      if (!previous.length) b.tri(bottom,ring[i],ring[j]);
+      else {
+        b.tri(previous[i],ring[i],ring[j]);
+        b.tri(previous[i],ring[j],previous[j]);
+      }
+    }
+    previous = ring;
+  }
+  for (let i=0;i<count;i++) b.tri(top,previous[(i+1)%count],previous[i]);
+  const iron = pilotMaterial({
+    key: "elena-lawn-cover",
+    surface: `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  float r = length(uv);
+  float aa = clamp(.55*fwidth(r),.001,.012);
+  float collar = smoothstep(.320-aa,.320+aa,r);
+  float joint = 1.-smoothstep(.003,.006+aa,abs(r-.320));
+  float ribs = min(abs(r-.0625),abs(r-.099));
+  float worn = 1.-smoothstep(.003,.005+aa,ribs);
+  float grain = (vnoise2(uv*255.)-.5)*(1.-smoothstep(.002,.008,pfwidth(uv)));
+  float oxide = vnoise2(uv*19.)*.65+vnoise2(uv*72.)*.35;
+  vec3 casting = mix(vec3(.15,.146,.13),vec3(.35,.342,.30),oxide);
+  s.albedo = (casting+.115*collar+.09*worn)*(1.+.55*grain)*(1.-.81*joint);
+  s.albedo *= 1.-.34*smoothstep(.41,.43,r);
+  s.height = .00047*grain+.00035*oxide;
+  s.metal = .42-.31*collar;
+  s.rough = .74+.12*collar-.16*worn;
+  return s;
+}`,
+  });
+  const cover = new THREE.Mesh(b.build(),iron);
+  cover.name = "elena-lawn-cover";
+  cover.position.set(-154.68,.098,61.42);
+  cover.receiveShadow = true;
+  return cover;
+}
+
 export function buildProps(M: Mats, archi: Architecture): Props {
   const group = new THREE.Group();
   group.name = "props";
@@ -85,9 +149,9 @@ export function buildProps(M: Mats, archi: Architecture): Props {
 
   // street plaques
   for (const s of archi.signs) {
-    const h = s.text.length <= 3 ? 0.18 : 0.22;
+    const h = s.h ?? (s.text.length <= 3 ? 0.18 : 0.22);
     const g = new THREE.PlaneGeometry(s.w, h);
-    const mat = ceramic(signTexture(s.text, s.w), new THREE.Color(0.8, 0.8, 0.76), "sign-" + s.text.replace(/\s/g, ""));
+    const mat = ceramic(signTexture(s.text, s.w, s.darkTiles), new THREE.Color(0.8, 0.8, 0.76), "sign-" + s.text.replace(/\s/g, ""));
     const m = new THREE.Mesh(g, mat);
     m.position.set(s.x + s.nx * 0.012, s.y, s.z + s.nz * 0.012);
     m.lookAt(s.x + s.nx, s.y, s.z + s.nz);
@@ -99,11 +163,52 @@ export function buildProps(M: Mats, archi: Architecture): Props {
   const smallPot = lathe([[0, 0], [0.11, 0], [0.13, 0.04], [0.16, 0.28], [0.18, 0.31], [0.15, 0.31], [0, 0.29]]);
   const glazedPot = lathe([[0, 0], [0.12, 0], [0.2, 0.12], [0.24, 0.3], [0.2, 0.48], [0.16, 0.52], [0.18, 0.55], [0.14, 0.55], [0, 0.5]]);
   const saucerGeo = lathe([[0, 0], [0.22, 0], [0.27, 0.035], [0.255, 0.04], [0.2, 0.012], [0, 0.012]], 24);
-  const pot = (x: number, y: number, z: number, big: boolean, flower: PlantBall["flower"] = "none", glazed = false) => {
-    const m = new THREE.Mesh(glazed ? glazedPot : big ? potGeo : smallPot, glazed ? M.ceramicBlue : M.pot);
-    m.position.set(x, y + 0.03, z);
+  // IMG_2520, 2519, 2690. The south pot carries the heavier lime bloom.
+  // Last two profile stations form a recessed soil surface inside the lip.
+  const hallProfile: [number, number][] = [[0,0],[0.17,0],[0.18,0.023],[0.185,0.07],[0.245,0.41],
+    [0.265,0.417],[0.272,0.476],[0.268,0.486],[0.249,0.486],[0.232,0.436],[0,0.436]];
+  const hallPot = lathe(hallProfile, 32);
+  // LatheGeometry stores a full profile per wedge. Collect the last quad
+  // of every wedge into a single soil draw, preserving triangle winding.
+  const indices = hallPot.getIndex()!.array;
+  const stride = (hallProfile.length - 1) * 6;
+  const clay: number[] = [], soil: number[] = [];
+  for (let i = 0; i < indices.length; i += stride) {
+    const end = i + stride;
+    clay.push(...indices.subarray(i, end - 6));
+    soil.push(...indices.subarray(end - 6, end));
+  }
+  hallPot.setIndex(clay.concat(soil));
+  hallPot.clearGroups();
+  hallPot.addGroup(0, clay.length, 0);
+  hallPot.addGroup(clay.length, soil.length, 1);
+  const hallClay = pilotMaterial({
+    key: "elena-arch-clay",
+    surface: `PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+      PS s = newPS();
+      float height = wp.y - ${WALK_FLOOR.toFixed(4)};
+      float south = 1.0 - step(0.0, dot(wp.xz - vec2(${WALK.ox},${WALK.oz}), vec2(${WALK.cx},${WALK.cz})));
+      float grain = vnoise(wp * 135.);
+      float patchiness = fbm3(wp * vec3(12.,17.,12.)) + .19*(grain-.5);
+      // Dry salt blooms concentrate on the lower south wall of the pot.
+      float lime = smoothstep(.57,.68,patchiness + .102*south - .25*height);
+      vec3 clay = vec3(.25,.067,.032) * (.65 + .49*patchiness + .19*grain);
+      s.albedo = mix(clay, vec3(.65,.53,.41), lime * mix(.11,.94,south));
+      float lip = smoothstep(.411,.428,height) - smoothstep(.43,.447,height);
+      float shade = .43 + .57*smoothstep(.025,.135,height);
+      shade *= (1. - .33*lip) * (1. - .30*smoothstep(.37,.49,height));
+      s.albedo *= shade * mix(.76,.54,south);
+      s.rough = .87;
+      s.height = grain*.001 + lime*.0013;
+      return s;
+    }`,
+  });
+  const pot = (x: number, y: number, z: number, big: boolean, flower: PlantBall["flower"] = "none", glazed = false, hallSide = 0) => {
+    const m = hallSide ? new THREE.Mesh(hallPot, [hallClay, M.soil]) : new THREE.Mesh(glazed ? glazedPot : big ? potGeo : smallPot, glazed ? M.ceramicBlue : M.pot);
+    if (hallSide && !big) m.scale.set(.66, .64, .66);
+    m.position.set(x, y + (hallSide ? 0.012 * (big ? 1 : 0.7) : 0.03), z);
     // terracotta saucer under every pot, with a dark damp ring
-    const sc = new THREE.Mesh(saucerGeo, M.pot);
+    const sc = new THREE.Mesh(saucerGeo, hallSide ? hallClay : M.pot);
     sc.position.set(x, y, z);
     sc.scale.setScalar(big ? 1.0 : 0.7);
     sc.receiveShadow = true;
@@ -113,21 +218,40 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     m.receiveShadow = true;
     group.add(m);
     const top = big ? 0.5 : glazed ? 0.55 : 0.31;
-    balls.push({ x, y: y + top + (big ? 0.45 : 0.26), z, r: big ? 0.48 : 0.28, n: big ? 520 : 180, flower });
+    balls.push({ x, y: y + top + (hallSide && big ? 0.47 - hallSide * 0.055 : big ? 0.45 : 0.26), z, r: hallSide && big ? 0.46 : big ? 0.48 : 0.28, n: big ? 520 : 180, flower, hall: !!hallSide });
     obstacles.push({ x, z, r: big ? 0.38 : 0.25 });
   };
   for (const c of [-1.0, 1.0]) {
     const [x, z] = toWorld(WALK, 8.25, c);
-    pot(x, WALK_FLOOR, z, true);
+    pot(x, WALK_FLOOR, z, true, "none", false, c);
   }
+  // IMG_2202. Short whitewashed beds under the four hedges. Estimated
+  // 0.70 × 0.42 m rims stay inside the existing 0.45 m exclusion circles.
+  const beds = new MeshBuilder(), compost = new MeshBuilder();
   for (const [a, c] of [[9.55, -0.91], [10.08, 0.92], [11.15, -0.93], [11.55, 0.94]]) {
     const [x, z] = toWorld(WALK, a, c);
-    pot(x, WALK_FLOOR, z, false);
+    const bed = (mesh: MeshBuilder, u: number, v: number, len: number, w: number, low: number, high: number) => {
+      const [px,pz] = toWorld(WALK,a+u,c+v);
+      mesh.obox(px,pz,WALK.ax,WALK.az,len,w,WALK_FLOOR+low,WALK_FLOOR+high);
+    };
+    bed(beds,0,0,.677,.395,0,.255);
+    bed(compost,0,0,.636,.357,.255,.292);
+    for (const sign of [-1,1]) {
+      bed(beds,sign*.33,0,.04,.42,.255,.314);
+      bed(beds,0,sign*.19,.62,.04,.255,.314);
+    }
+    obstacles.push({x,z,r:.25});
+    balls.push({x,y:WALK_FLOOR+.57,z,r:.28,n:180,flower:"none",hall:true});
     // The clipped hedges rise behind the pots toward the private gates.
     for (let i = 0; i < 3; i++) {
       const [bx, bz] = toWorld(WALK, a + 0.24 * i, c);
-      balls.push({ x: bx, y: WALK_FLOOR + 0.81 + i * 0.23 + (c > 0 ? 0.12 : 0), z: bz, r: 0.34 + 0.03 * i, n: 235 });
+      balls.push({ x: bx, y: WALK_FLOOR + 0.81 + i * 0.23 + (c > 0 ? 0.12 : 0), z: bz, r: 0.34 + 0.03 * i, n: 235, hall: true });
     }
+  }
+  for (const mesh of [new THREE.Mesh(beds.build(),M.painted),new THREE.Mesh(compost.build(),M.soil)]) {
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.name = "elena-hedge-bed";
+    group.add(mesh);
   }
   for (const [a, c, big] of [[1.78, -MIGUEL_HW + 0.35, true], [1.68, MIGUEL_HW - 0.35, true], [5.6, -MIGUEL_HW + 0.3, false]] as const) {
     const [x, z] = toWorld(MIGUEL, a, c);
@@ -159,5 +283,6 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     obstacles.push({ x: x + ux * 0.5, z: z + uz * 0.5, r: 0.35 }, { x: x - ux * 0.5, z: z - uz * 0.5, r: 0.35 });
   }
 
+  group.add(lawnCover());
   return { group, balls, obstacles };
 }

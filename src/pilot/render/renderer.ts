@@ -260,7 +260,14 @@ export class Pipeline {
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion);
       if (toP.dot(fwd) > 0 && Math.abs(gp.x) < 0.95 && Math.abs(gp.y) < 0.95) this.glareV.set(gp.x * 0.5 + 0.5, gp.y * 0.5 + 0.5, this.glareAmt);
     }
+    // IMG_2196 / 2286 / 2540. Fade the daylight response over the open
+    // Elena junction in metres, independent of view direction and hero ID.
+    const eye = this.camera?.position;
+    const court = eye && s.time === "midday" && s.tone === "filmic" && this.fixedExposure === null
+      ? 1 - THREE.MathUtils.smoothstep(Math.hypot(eye.x + 151.8, eye.z - 58.4), 3.1, 7)
+      : 0;
     this.comp.finish(r, hdr, this.bloom.output, this.exposure.texture, {
+      court,
       glare: this.glareV,
       gbuf: this.sceneRT.textures[1],
       sunUV: this.sunUV,
