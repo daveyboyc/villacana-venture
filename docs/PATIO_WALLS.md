@@ -63,3 +63,34 @@ the endpoints and openings are established, author height, thickness and a
 local floor/top datum in the wall source and render a solid wall. The guides do
 not create walls, change collision, flatten the ground or certify placement.
 They remain hidden in Walk and photo-camera renders.
+
+## Candidate-wall audit (`scripts/audit_wall_candidates.py`)
+
+To find where walls are still missing across the resort or in a single area, run:
+
+```bash
+python3 scripts/audit_wall_candidates.py              # prioritized resort summary
+python3 scripts/audit_wall_candidates.py --area elena # filter to one canonical area
+python3 scripts/audit_wall_candidates.py --md -       # Markdown checklist
+python3 scripts/audit_wall_candidates.py --json -     # machine-readable JSON
+```
+
+(Also available as `npm run audit:walls`.)
+
+The script is read-only and scans three candidate classes against the current
+model, cross-referenced with solved cameras (`data/photo_poses.json`), photo
+coverage (`data/photo_coverage.json`), pinned photos (`public/reference-index.json`),
+and open photo requests (`data/photo_requests.json`):
+
+1. **Untraced zero-storey registry enclosures** (excluding edges flush with solid
+   houses or already covered by explicit traced walls/kerbs).
+2. **Open lane setbacks** where a solid house sits 1.5–12 m back from a mapped
+   street edge with no traced wall, lawn, planter, patio, enclosure, or
+   cross-street between them.
+3. **Recorded wall/patio gaps** from `public/confidence.json` (excluding
+   `accepted` gaps).
+
+Each candidate is grouped by canonical area and classified as
+`ready_to_measure`, `ready_for_estimate`, or `needs_photos`. This is a planning
+and triage tool; it does not author geometry or grant placement approval.
+

@@ -16,8 +16,11 @@ off each stage in Inspect (Layout) against the full-size photos before the next:
    cannot fix; one camera position fixes direction, not depth. Request missing
    ground-level viewpoints (`data/photo_requests.json`) before building.
 2. **Layout.** House fronts, pool rings, paths (centreline and width), walls and
-   boundaries with their openings, patio and lawn outlines. Measure them through
-   solved cameras on known planes and against the aerial.
+   boundaries with their openings, patio and lawn outlines. Run
+   `python3 scripts/audit_wall_candidates.py [--area <id>]` to list untraced
+   zero-storey enclosures, open lane setbacks and recorded wall/patio gaps
+   before tracing. Measure them through solved cameras on known planes and
+   against the aerial.
 3. **Levels.** Floors, steps, ramps and stairs, checked against the laser survey
    (`scripts/lidar_check.py`) and `data/levels_survey.json`.
 4. **Generated filler.** Switch off generated hedges, awnings, balconies, garden
@@ -159,6 +162,11 @@ from the photos; see `docs/LEVELS.md` and check with `scripts/check_levels.py`.
   seen, located, fixed or measured from what the solved cameras can see, and the map's **Photo coverage**
   layer shows it with the photo requests. Use it to list an area's photo coverage (stage 1) and re-run it
   after solving a camera. It says what the photos could support, not what is measured.
+- Candidate-wall audit (`docs/PATIO_WALLS.md`): run `python3 scripts/audit_wall_candidates.py [--area <id>]`
+  (or `npm run audit:walls`, with `--md` / `--json` for checklists) to find untraced zero-storey registry
+  enclosures, open lane setbacks with no traced wall/lawn/planter, and recorded wall/patio gaps, ranked by
+  area and readiness (`ready_to_measure`, `ready_for_estimate`, `needs_photos`). Read-only triage tool,
+  not placement approval.
 - Ground levels, street slopes and roof heights can be measured against the national
   laser survey (`scripts/lidar_check.py`, docs/reviews/lidar-levels). Check a level or
   height change there before building it.

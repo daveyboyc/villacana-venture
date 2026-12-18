@@ -42,6 +42,12 @@ and small details, and the result has to be visible in Layout and with Show deta
 - **The build queue.** `data/build_queue.json` lists the tasks; `refs/QUEUE.md`
   shows them by priority; `refs/issues/<task>.md` is a ready-to-file issue body
   for each open task.
+- **Candidate-wall audit.** `python3 scripts/audit_wall_candidates.py [--area <id>]`
+  (or `npm run audit:walls`) scans untraced zero-storey enclosures, open lane
+  setbacks (house fronts set back from mapped streets with no traced wall, lawn
+  or planter), and recorded wall/patio gaps, cross-referenced against solved
+  cameras, photo coverage and open photo requests. Use it before tracing walls
+  in an area; see `docs/PATIO_WALLS.md`.
 
 ## Photo inventory before a geometry task
 
