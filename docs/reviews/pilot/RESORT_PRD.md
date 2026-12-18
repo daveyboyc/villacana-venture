@@ -1,6 +1,8 @@
 # Villacana photorealistic walkthrough · Whole-resort PRD
 
-Proposed scope and release requirements · 14 December 2026 · Pilot baseline `d0edf5a` · [Assignment queue](area-queue.csv) · [Existing views and controls](../../PILOT.md)
+**Read [One continuous walk from Calle Elena to Barraka](ELENA_PRD.md) first.** It governs dispatch order, inference, visual rework and acceptance. The package inventory below remains the engineering reference.
+
+Original scope and release requirements · 14 December 2026 · Pilot baseline `d0edf5a` · [Assignment queue](area-queue.csv) · [Existing views and controls](../../PILOT.md)
 
 ## What a visitor should be able to do
 
@@ -33,7 +35,9 @@ Snapshot of 646 records in `public/photo-map.json`. For each area ID count photo
 
 The CSV gives each package a starting set of source files under `data/` (append `.json`), bounded work and indexed photo leads. The citation count is the number of distinct IMG identifiers found in those files and in the photo map. Some are context or conflicting evidence. Screen each for subject, date, direction and occlusion. Recompute when the baseline changes. Check `public/photo-loop.json`, `public/reference-index.json`, outstanding photo requests and relevant open PRs before claiming work. Pin source revisions and keep unmerged alternatives separate.
 
-## Parallel assignments
+## Original package inventory
+
+The waves below describe the original decomposition only. Assign specialists to the same connected stretch under the Elena PRD.
 
 **Wave 0 — establish the controls.** One integrator owns shared code. A separate B0 reviewer reproduces H1–H20 at midday and golden hour, records baseline performance and compares the Elena junction and north deck with measured evidence. Mark all uncertain joins, especially Miguel to Eva. Publish the exact boundary points before builders work on adjoining surfaces. Evidence teams can begin immediately.
 
@@ -60,7 +64,7 @@ R4 starts an inventory in wave 0 using `public/map/skeleton.json` and `public/pa
 
 ## Working in parallel without overwriting another area
 
-Start each new #381 assignment with the [agent queue](AGENT_QUEUE.md). Its live claims and dependencies take precedence over the suggested waves. Reserve shared paths before editing. Each worker owns one numbered branch and worktree through independent review, serial merge into the pilot, deployment verification and release.
+Start each new #381 assignment with the [agent queue](AGENT_QUEUE.md). Respect existing claims and dependencies. Check Elena reachability before dispatch. Reserve shared paths before editing. Each worker owns one numbered branch and worktree through independent review, serial merge into the pilot, deployment verification and release.
 
 After a successful claim, follow the [chat title and handover format](AGENT_QUEUE.md#chat-title-and-handover). Use `#N · Area · Short task` across the worker chat, updates and PR. State the main risk and its check up front. End the final reply with a two-line TL;DR covering the result, verification and remaining risk or next step.
 
@@ -112,11 +116,11 @@ Block acceptance on wrong connections, levels, occluded doorways, floating folia
 
 ## Final merge decision
 
-The builder owns the review cycle. Reviewer A checks accuracy and reviewer B checks construction, including exposed ends and undersides, paving seams, foliage support and a downward sweep. After corrections, delegate to a **fresh reviewer C** who did not build the candidate. Supply both PR and evidence links. No duplicate coordinator review is needed for unchanged work.
+The builder owns the review cycle. Reviewer A checks accuracy and reviewer B checks construction, including exposed ends and undersides, paving seams, foliage support and a downward sweep. Obtain an independent visual scorecard from reviewer V under the Elena PRD for every visible change. After corrections and a visual pass, delegate to a **fresh reviewer C** who did not build the candidate. Supply both PR and evidence links. No duplicate coordinator review is needed for unchanged work.
 
 1. Fetch the current remote pilot base and record its SHA, all input heads, candidate SHA and tested tree. Use an isolated worktree. For related PRs, the designated integrator reconciles them on an authorised integration branch, keeps both evidence directories and submits one PR to the pilot. Never merge the separate drafts on top of that result.
 2. Review the exact candidate against the base. Check the allowlist, shared camera list, shaders, generator ordering, imports, ground heights, joins and collision rules. Even automatically combined files can shadow a symbol or duplicate a helper. Test direct camera starts without steering, reverse travel, lateral crossings and rendered floor continuity. Verify the publication checks below. Reuse evidence only for the same tree and test environment.
-3. Return **SAFE FOR PILOT** or **HOLD** with the SHAs, checks, blockers, reproductions and owners. Record photographic acceptance separately. A technical pass permits provisional pilot work with stated visual gaps. It cannot certify surveyed placement or count an unfinished link as walkable. Send failures to the builder for correction and independent retest.
+3. Return **SAFE FOR PILOT** or **HOLD** with the SHAs, checks, blockers, reproductions and owners. Record photographic acceptance separately. Keep visually incomplete work in draft. A technical pass alone cannot authorise a visible change. It cannot certify surveyed placement or count an unfinished link as walkable. Send failures to the builder for correction and independent retest.
 4. Only an authorised integration operator may merge. Wait for the candidate's required CI and recheck the remote base and head immediately before merging. Process one merge at a time. If either changed, test the new result and obtain a renewed decision. Confirm the resulting tree and the live pilot preview. Escalate only unresolved conflicts, failed checks or decisions that change scope.
 
 ### W1 and W2 handoff
