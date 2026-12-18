@@ -1,0 +1,433 @@
+import * as T from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import map from "../../../../public/map/skeleton.json";
+import { surfaceTexture } from "../../../materials";
+import { bindCoastMaterials } from "../P2/materials";
+import { buildMotes } from "../../scene/motes";
+import type { World } from "../../scene/world";
+import { axis, local } from "./views";
+import { clay } from "./materials";
+
+// Smoothed terrain samples. Keep the entire T level, then ease into the J2 datum.
+const ease = T.MathUtils.smoothstep;
+function grade(s: number, d: number) {
+  return (
+    -0.14 +
+    0.2 * (1 - ease(s, -9, -1)) +
+    0.23 * ease(s, 38, 53) +
+    (-0.08 * ease(d, 1, 6) +
+      0.1 * ease(d, 32, 55) -
+      0.09 * ease(d, 56, 69) +
+      0.174 * ease(d, 70, 79.2)) *
+      (1 - ease(Math.abs(s), 1, 8))
+  );
+}
+function walkable(x: number, z: number) {
+  const [s, d] = local(x, z);
+  return (
+    (s > -16.1 && s < 52 && Math.abs(d) < (s < 0 ? 0.56 : 0.36)) ||
+    (d > 0 && d < 79 && Math.abs(s) < 0.34)
+  );
+}
+export function buildEva(scene: T.Scene): Omit<World, "arch" | "mats"> {
+  const group = new T.Group();
+  group.name = "E2";
+  group.position.set(axis.ox, 0, axis.oz);
+  group.rotation.y = -Math.atan2(axis.az, axis.ax);
+  function mesh(
+    name: string,
+    geo: T.BufferGeometry,
+    mat: T.Material,
+    x = 0,
+    y = 0,
+    z = 0,
+  ) {
+    const m = new T.Mesh(geo, mat);
+    m.name = name;
+    m.position.set(x, y, z);
+    m.receiveShadow = true;
+    m.castShadow = name !== "course";
+    group.add(m);
+    return m;
+  }
+  const paint = (color: number) => new T.MeshStandardMaterial({ color });
+  const stone = paint(0xb6ab98),
+    white = paint(0xf9f6ef),
+    square = clay(false),
+    oct = clay(true);
+  function sheet(
+    a: number,
+    b: number,
+    c: number,
+    e: number,
+    mat: T.Material,
+    pitch: number,
+    offset = 0,
+    step = 0.25,
+  ) {
+    const n = Math.ceil((b - a) / step),
+      m = Math.ceil((e - c) / step);
+    const geo = new T.PlaneGeometry(b - a, e - c, n, m)
+      .rotateX(-Math.PI / 2)
+      .translate((a + b) / 2, 0, (c + e) / 2);
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const s = a + ((b - a) * (i % (n + 1))) / n,
+        d = c + ((e - c) * Math.floor(i / (n + 1))) / m;
+      p.setX(i, s);
+      p.setZ(i, d);
+      p.setY(i, grade(s, d) + offset);
+      geo.attributes.uv.setXY(
+        i,
+        (s + (pitch === 0.4 ? 0.2 : 0)) / pitch / 8,
+        (d - (pitch === 0.4 ? 1 : 0)) / pitch / 8 +
+          (mat === oct || a === 2.15 ? 1 / 16 : 0),
+      );
+    }
+    geo.computeVertexNormals();
+    mesh(offset ? "ground" : "course", geo, mat);
+  }
+  sheet(
+    -56,
+    92,
+    -46,
+    116,
+    new T.MeshStandardMaterial({
+      map: surfaceTexture("turf"),
+      color: 0x91a75d,
+    }),
+    0.65,
+    -0.025,
+    1,
+  );
+  // Each strip ends on the same section as its neighbour, with one UV origin.
+  sheet(-17, 2.15, -0.86, 0.86, square, 0.43);
+  for (const d of [-1, 0.86]) sheet(-17, 2.15, d, d + 0.14, stone, 0.43);
+  sheet(-12.29, -11.43, -4.45, -1, square, 0.43);
+  sheet(2.15, 16.77, -0.645, 0.645, square, 0.43);
+  sheet(16.77, 52.25, -0.6, 0.6, oct, 0.24);
+  sheet(-0.6, 0.6, 1, 46.2, square, 0.4);
+  sheet(-0.6, 0.6, 46.2, 79.2, oct, 0.24);
+  // Retain registry footprints and holes. Avoid generic garden/gate generation.
+  for (const b of map.buildings) {
+    const ring = (r: number[][]) =>
+      r.map(([x, z]) => {
+        const [s, d] = local(x, z);
+        return new T.Vector2(s, -d);
+      });
+    const pts = ring(b.ring);
+    if (
+      !b.floors ||
+      !pts.some((p) => p.x > -35 && p.x < 80 && p.y < 25 && p.y > -100)
+    )
+      continue;
+    const shape = new T.Shape(pts);
+    for (const h of b.holes ?? []) shape.holes.push(new T.Path(ring(h)));
+    mesh(
+      b.id,
+      new T.ExtrudeGeometry(shape, {
+        depth: 3 * b.floors + 1,
+        bevelEnabled: false,
+      }).rotateX(-Math.PI / 2),
+      white,
+      0,
+      -1,
+    );
+  }
+  function box(
+    name: string,
+    s: number,
+    d: number,
+    w: number,
+    h: number,
+    l: number,
+    base: number,
+    mat = white,
+    r = 0.025,
+  ) {
+    return mesh(
+      name,
+      new RoundedBoxGeometry(w, h, l, 2, r),
+      mat,
+      s,
+      grade(s, d) + base + h / 2,
+      d,
+    );
+  }
+  // Gate silhouette beyond the closed walking limit.
+  for (const side of [-1, 1]) {
+    box("pier", -16.35, side * 0.95, 0.37, 2.45, 0.4, -0.15);
+    box(
+      "wing",
+      -16.35,
+      side < 0 ? -2.925 : 1.53,
+      0.25,
+      side < 0 ? 1.6 : 2.2,
+      side < 0 ? 3.55 : 0.76,
+      -0.15,
+    );
+  }
+  box("lintel", -16.35, 0, 0.49, 0.19, 2.5, 2.2);
+  box("return", -14.25, -4.7, 4.2, 1.6, 0.22, -0.15);
+  // Details
+  // IMG_2340: iron leaf folded back, with a pair of plain notice boards.
+  const iron = paint(0x262729),
+    brick = paint(0x985240),
+    soil = paint(0x664930);
+  for (let i = 0; i < 13; i++)
+    box(
+      "gate bar",
+      -16.34 - i * 0.115,
+      0.727,
+      0.022,
+      1.92,
+      0.022,
+      0.025,
+      iron,
+      0.004,
+    );
+  for (const y of [0.09, 1.35, 1.9])
+    box("rail", -17.03, 0.727, 1.43, 0.04, 0.034, y, iron);
+  for (const side of [-1, 1])
+    box("notice", -16.153, side * 0.95, 0.025, 0.37, 0.27, 1.25, stone);
+  function lamp(s: number, d: number) {
+    box("base", s, d, 0.17, 0.3, 0.17, -0.07, iron);
+    box("iron", s, d, 0.075, 2.07, 0.075, 0.2, iron);
+    box("glass", s, d, 0.225, 0.35, 0.225, 2.24, paint(0xfcebc9));
+    for (const a of [-0.113, 0.113])
+      for (const b of [-0.113, 0.113])
+        box("frame", s + a, d + b, 0.021, 0.36, 0.021, 2.23, iron);
+    box("rim", s, d, 0.31, 0.045, 0.31, 2.57, iron);
+    mesh(
+      "cap",
+      new T.ConeGeometry(0.22, 0.2, 4).rotateY(Math.PI / 4),
+      iron,
+      s,
+      grade(s, d) + 2.71,
+      d,
+    );
+  }
+  lamp(-3.4, -1.9);
+  lamp(15.7, 1.02);
+  lamp(1.4, 60);
+  // A continuous clipped core and overlapping crowns, with no detached cards.
+  const foliage = new T.SphereGeometry(1, 10, 8);
+  const greens = [0x506930, 0x496023, 0x637a38, 0x3f602e].map(paint);
+  function crown(
+    s: number,
+    d: number,
+    h: number,
+    w: number,
+    y: number,
+    i: number,
+  ) {
+    const m = mesh("crown", foliage, greens[i % 4], s, y, d);
+    m.scale.set(w, h, w);
+  }
+  function bed(a: number, b: number, d: number, tall: boolean, across = false) {
+    const count = Math.ceil((b - a) / 0.7),
+      step = (b - a) / count;
+    const h = tall ? 0.45 : 0.12;
+    for (let i = 0; i < count; i++) {
+      const u = a + step * (i + 0.5),
+        s = across ? d : u,
+        z = across ? u : d;
+      const part = (
+        name: string,
+        w: number,
+        l: number,
+        height: number,
+        base: number,
+        mat = white,
+        r = 0.025,
+      ) =>
+        box(name, s, z, across ? l : w, height, across ? w : l, base, mat, r);
+      part("planter", step + 0.01, 0.66, h + 0.16, -0.16);
+      part("soil", step, 0.51, 0.035, h - 0.026, soil);
+      part("hedge", step + 0.08, 0.49, 0.73, h - 0.05, greens[1], 0.11);
+      for (let j = 0; j < 3; j++) {
+        const t = ((j - 1) * step) / 3;
+        crown(
+          s + (across ? 0 : t),
+          z + (across ? t : 0),
+          0.24 + 0.065 * Math.sin(i * 13 + j),
+          0.275,
+          grade(s, z) + h + 0.55,
+          i + j,
+        );
+      }
+    }
+  }
+  bed(-15.96, -1.05, 1.34, false);
+  bed(-1.92, -0.68, -1.43, false);
+  bed(2.4, 12.35, -1.02, true);
+  bed(2.4, 14.8, 1.02, true);
+  bed(18.45, 30.6, 1, true);
+  bed(33.25, 41.8, 1, true);
+  bed(22.4, 30.5, -1, true);
+  bed(33.3, 39.5, -1, true);
+  bed(47, 62, 1.05, true, true);
+  bed(62, 71, -1.08, true, true);
+  function tree(s: number, d: number) {
+    const y = grade(s, d);
+    mesh(
+      "trunk",
+      new T.CylinderGeometry(0.075, 0.14, 2.7, 12),
+      soil,
+      s,
+      y + 1.22,
+      d,
+    );
+    crown(s, d, 1.13, 1.33, y + 2.83, 1);
+    for (let i = 0; i < 14; i++)
+      crown(
+        s + 0.88 * Math.sin(i * 2.4),
+        d + 0.88 * Math.cos(i * 2.4),
+        0.68,
+        0.62,
+        y + 2.85 + 0.25 * Math.sin(i),
+        i,
+      );
+  }
+  tree(-2.5, -3.15);
+  tree(2.9, 65);
+  tree(-2.35, 58);
+  // The bench faces northwest. Both slabs share a flat footing.
+  for (const center of [17.57, 31.9]) {
+    box("seat", center, 1.02, 1.49, 0.47, 0.73, -0.07);
+    box("back", center, 1.24, 1.49, 0.7, 0.27, 0.35, white, 0.08);
+    box("crest", center, 1.24, 0.85, 0.26, 0.27, 0.91, white, 0.12);
+    box("glaze", center, 1.1, 0.25, 0.25, 0.025, 0.675, paint(0x356d94));
+    box(
+      "inlay",
+      center,
+      1.08,
+      0.145,
+      0.145,
+      0.022,
+      0.728,
+      paint(0xe9ad47),
+    ).rotation.z = Math.PI / 4;
+  }
+  lamp(32.95, 1.04);
+  box("separator", 16.77, 0, 0.085, 0.022, 1.2, -0.019, stone);
+  box("grate", 17.37, 0.33, 0.38, 0.025, 0.38, -0.021, brick);
+  for (let i = 0; i < 8; i++)
+    box("slot", 17.37, 0.18 + i * 0.042, 0.31, 0.01, 0.018, 0, iron);
+  // IMG_2493–95: dress only the observed stretch of the west wall.
+  // The plaque and the covered passage beyond it are not located well
+  // enough to cut an opening in the registry.
+  sheet(-1.17, -0.6, 27, 39, stone, 0.4);
+  sheet(0.6, 0.94, 31.78, 38.52, stone, 0.4);
+  sheet(30.5, 31.935, -0.72, -0.6, stone, 0.4);
+  sheet(16.77, 18.45, 0.6, 1.12, stone, 0.4);
+  for (const i of [0, 1]) {
+    box(
+      "riser",
+      -0.872 - i * 0.194,
+      37.32,
+      0.49 - i * 0.194,
+      0.19 + i * 0.13,
+      1,
+      -0.07,
+    );
+    box(
+      "nosing",
+      -0.872 - i * 0.194,
+      37.32,
+      0.49 - i * 0.194,
+      0.036,
+      1,
+      0.11 + i * 0.13,
+      brick,
+    );
+  }
+  for (const d of [36.42, 33.84]) {
+    box("tub", -0.89, d, 0.49, 0.39, 0.67, -0.07);
+    box("soil", -0.89, d, 0.38, 0.05, 0.55, 0.28, soil);
+    for (let i = 0; i < 5; i++) {
+      crown(
+        -0.89,
+        d + 0.09 * (i - 2),
+        0.28 + 0.09 * Math.sin(i),
+        0.186,
+        grade(-0.89, d) + 0.48,
+        i,
+      );
+    }
+    box("vine", -0.98, d, 0.052, 2.41, 0.053, 0.32, soil);
+    for (let i = 0; i < 15; i++) {
+      crown(
+        -0.97,
+        d + (0.29 * Math.sin(i) * i) / 15,
+        0.19,
+        0.13 + i * 0.009,
+        grade(-0.98, d) + 0.64 + i * 0.158,
+        i,
+      );
+    }
+  }
+  const shutter = paint(0x653320);
+  box("shutter", -1.09, 31.8, 0.11, 1.32, 0.85, 0.83, shutter);
+  box("sill", -0.93, 31.8, 0.45, 0.084, 1.06, 0.79);
+  box("cap", -0.93, 31.8, 0.45, 0.1, 1.06, 2.14);
+  for (let i = 0; i < 9; i++)
+    box("grille", -0.747, 31.38 + i * 0.105, 0.018, 1.35, 0.018, 0.83, iron);
+  for (const y of [0.91, 1.48, 2.08])
+    box("rail", -0.747, 31.8, 0.02, 0.025, 0.93, y, iron);
+  box("bracket", -0.93, 31.11, 0.48, 0.054, 0.052, 2.08, iron);
+  box("lantern", -0.763, 31.11, 0.168, 0.295, 0.169, 2.08, paint(0xfcebc9));
+  box("shade", -0.763, 31.11, 0.255, 0.062, 0.255, 2.35, iron);
+  box("cover", 0.235, 35.64, 0.53, 0.02, 0.349, -0.017, brick);
+  box("channel", -0.31, 36.64, 0.4, 0.02, 0.127, -0.017, brick);
+  for (let i = 0; i < 11; i++)
+    box("slot", -0.49 + 0.036 * i, 36.64, 0.016, 0.009, 0.105, -0.003, iron);
+  // IMG_2728/9, brick nosings and a small private garden, no public route.
+  for (let i = 0; i < 3; i++) {
+    box(
+      "tread",
+      31.255,
+      -0.865 - i * 0.32,
+      1.36,
+      0.21 + i * 0.135,
+      0.32,
+      -0.08,
+      stone,
+    );
+    box(
+      "brick",
+      31.255,
+      -0.75 - i * 0.32,
+      1.36,
+      0.055,
+      0.091,
+      0.091 + i * 0.135,
+      brick,
+    );
+  }
+  // Private ramp abuts the nosings, terminating at the raised lawn.
+  const ramp = new T.BoxGeometry(1.29, 0.48, 1.065);
+  const p = ramp.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const run = 0.5325 - p.getZ(i);
+    if (p.getY(i) > 0) p.setY(i, (run / 1.065) * 0.4);
+    ramp.attributes.uv.setXY(i, (p.getX(i) + 0.645) / 3.44, run / 3.44);
+  }
+  ramp.computeVertexNormals();
+  mesh("private ramp", ramp, square, 32.58, grade(32.58, -1), -1.1325);
+  box("private lawn", 31.9, -2.88, 2.65, 0.47, 2.43, -0.07, greens[2]);
+  bindCoastMaterials(group);
+  group.add(new T.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
+  scene.add(group);
+  return {
+    group,
+    groundY: (x, z) => grade(...local(x, z)),
+    walkable,
+    surfaceAt: () => "tile",
+    coverAt: () => 0,
+    airs: [],
+    lights: [],
+    emitters: [],
+    motes: buildMotes([]),
+  };
+}

@@ -1,0 +1,758 @@
+import * as THREE from "three";
+import { G } from "../globals";
+import southBeds from "../../../../data/elena_south_beds.json";
+import steps from "../../../../data/cervantes_elena_steps.json";
+
+/**
+ * Shared GLSL for every pilot material: hashes, noise, tile lattice, bump from derivatives, specular AA,
+ * probe GI, oct-encoded G-buffer output. Material chunks implement `PS pilotSurface(vec3 wp, vec2 uv, vec3 wn)`.
+ */
+export const LIB_GLSL = /* glsl */ `
+layout(location = 1) out highp vec4 gNormal;
+varying vec3 vPWorld;
+varying vec3 vPNormal;
+varying vec2 vPUv;
+varying float vPSway;
+varying float vPSeed;
+uniform float uTime;
+uniform vec3 uSunDir;
+uniform vec3 uSunColor;
+uniform float uBounce;
+uniform float uProbeOn;
+uniform sampler3D uProbeA;
+uniform sampler3D uProbeB;
+uniform sampler3D uProbeC;
+uniform sampler3D uProbeD;
+uniform vec3 uProbeOrigin;
+uniform vec3 uProbeSize;
+uniform float uFlash;
+uniform vec4 uCoverA[4];
+uniform vec4 uCoverB[4];
+uniform vec3 uGroundBounce;
+uniform float uSkyWarm;
+float g_sunVis = 1.0;
+/** 0 in the open, rising to 1 deep inside a covered passage (walkway, Calle Miguel). */
+float pilotCover(vec3 wp){
+  float cov = 0.0;
+  for (int i = 0; i < 4; i++) {
+    vec2 q = wp.xz - uCoverA[i].xy;
+    float a = dot(q, uCoverA[i].zw);
+    float c = dot(q, vec2(-uCoverA[i].w, uCoverA[i].z));
+    float inside = step(abs(a), uCoverB[i].x) * step(abs(c), uCoverB[i].y + 0.05) * step(wp.y, uCoverB[i].z + 0.05);
+    cov = max(cov, inside * smoothstep(0.0, uCoverB[i].w, uCoverB[i].x - abs(a)));
+  }
+  return cov;
+}
+
+struct PS {
+  vec3 albedo;
+  float alpha;
+  float rough;
+  float metal;
+  float height;
+  float bump;
+  float ao;
+  vec3 emissive;
+  float clear;
+  float ccRough;
+  float trans;
+};
+PS newPS() { PS s; s.albedo = vec3(0.5); s.alpha = 1.0; s.rough = 0.8; s.metal = 0.0; s.height = 0.0; s.bump = 1.0; s.ao = 1.0; s.emissive = vec3(0.0); s.clear = 0.0; s.ccRough = 0.2; s.trans = 0.0; return s; }
+
+float hash11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }
+float hash21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+float hash31(vec3 p3){ p3 = fract(p3 * 0.1031); p3 += dot(p3, p3.zyx + 31.32); return fract((p3.x + p3.y) * p3.z); }
+vec2 hash22(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.xx + p3.yz) * p3.zy); }
+float vnoise(vec3 p){
+  vec3 i = floor(p); vec3 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  float a = hash31(i), b = hash31(i + vec3(1,0,0)), c = hash31(i + vec3(0,1,0)), d = hash31(i + vec3(1,1,0));
+  float e = hash31(i + vec3(0,0,1)), g = hash31(i + vec3(1,0,1)), h = hash31(i + vec3(0,1,1)), k = hash31(i + vec3(1,1,1));
+  return mix(mix(mix(a, b, f.x), mix(c, d, f.x), f.y), mix(mix(e, g, f.x), mix(h, k, f.x), f.y), f.z);
+}
+float vnoise2(vec2 p){
+  vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash21(i), hash21(i + vec2(1,0)), f.x), mix(hash21(i + vec2(0,1)), hash21(i + vec2(1,1)), f.x), f.y);
+}
+float fbm3(vec3 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * vnoise(p); p = p * 2.03 + 11.7; a *= 0.5; } return s; }
+float fbm2(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * vnoise2(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
+float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+float pfwidth(vec2 p){ return max(length(dFdx(p)), length(dFdy(p))); }
+float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+
+/** Rounded-rectangle tile lattice. Returns id in .zw, local 0..1 uv in .xy; d = distance to nearest joint in metres. */
+struct Tile { vec2 id; vec2 uv; float edge; vec2 local; };
+Tile tileLattice(vec2 p, vec2 size, float rowOffset){
+  Tile t;
+  vec2 q = p / size;
+  float row = floor(q.y);
+  q.x += rowOffset * mod(row, 2.0);
+  t.id = vec2(floor(q.x), row);
+  t.uv = fract(q);
+  vec2 dm = min(t.uv, 1.0 - t.uv) * size;
+  t.edge = min(dm.x, dm.y);
+  t.local = (t.uv - 0.5) * size;
+  return t;
+}
+
+vec3 pilotBump(vec3 N, float h, float s){
+  vec3 sx = dFdx(-vViewPosition);
+  vec3 sy = dFdy(-vViewPosition);
+  float dhx = dFdx(h) * s;
+  float dhy = dFdy(h) * s;
+  vec3 R1 = cross(sy, N);
+  vec3 R2 = cross(N, sx);
+  float det = dot(sx, R1);
+  vec3 grad = sign(det) * (dhx * R1 + dhy * R2);
+  return normalize(abs(det) * N - grad);
+}
+
+vec2 octEnc(vec3 n){
+  n /= (abs(n.x) + abs(n.y) + abs(n.z));
+  vec2 e = n.z >= 0.0 ? n.xy : (1.0 - abs(n.yx)) * vec2(n.x >= 0.0 ? 1.0 : -1.0, n.y >= 0.0 ? 1.0 : -1.0);
+  return e;
+}
+
+vec3 pilotProbe(vec3 wp, vec3 nW, out float skyVis, out float inside){
+  vec3 p = wp + nW * 0.55;
+  vec3 uvw = (p - uProbeOrigin) / uProbeSize;
+  vec3 m = min(uvw, 1.0 - uvw);
+  inside = smoothstep(0.0, 0.03, min(min(m.x, m.y), m.z)) * uProbeOn;
+  vec3 c = clamp(uvw, 0.0, 1.0);
+  vec4 A = texture(uProbeA, c);
+  vec3 B = texture(uProbeB, c).rgb;
+  vec3 C = texture(uProbeC, c).rgb;
+  vec3 D = texture(uProbeD, c).rgb;
+  skyVis = A.a;
+  vec3 E = A.rgb + (2.0 / 3.0) * (B * nW.x + C * nW.y + D * nW.z);
+  return max(E, vec3(0.0)) * 3.14159265;
+}
+`;
+
+const VERT_PARS = /* glsl */ `
+varying vec3 vPWorld;
+varying vec3 vPNormal;
+varying vec2 vPUv;
+varying float vPSway;
+varying float vPSeed;
+attribute float aSeed;
+uniform float uTime;
+uniform float uWind;
+`;
+
+const INDIRECT = /* glsl */ `
+#if defined( RE_IndirectDiffuse )
+  vec3 pEnv = vec3(0.0);
+  #if defined( USE_ENVMAP ) && defined( STANDARD ) && defined( ENVMAP_TYPE_CUBE_UV )
+    pEnv = getIBLIrradiance( geometryNormal );
+  #endif
+  vec3 nWorld = inverseTransformDirection( geometryNormal, viewMatrix );
+  float pSkyVis = 1.0; float pInside = 0.0;
+  vec3 pIrr = pilotProbe( vPWorld, nWorld, pSkyVis, pInside );
+  vec3 flatAmb = pEnv * 0.35;
+  float pCov = pilotCover( vPWorld );
+  // open-air shade is filled by the blue sky (cool), covered passages much less
+  vec3 pEnvD = pEnv * 0.55 * ( 1.0 - 0.8 * pCov );
+  // true golden hour: the open shade is filled warm-brown (sunlit walls and terracotta) with a hint of sky blue
+  pEnvD = mix( pEnvD, vec3( dot( pEnvD, vec3( 0.333 ) ) ) * vec3( 1.22, 0.96, 0.74 ), uSkyWarm * 0.7 );
+  // warm bounce off the sunlit terracotta: from below in the open, weaker and floor-led inside the passages
+  vec3 pBounce = uGroundBounce * uBounce * ( ( 0.3 - 0.25 * nWorld.y ) * ( 1.0 - 0.6 * pCov ) + pCov * ( 0.2 - 0.14 * nWorld.y ) );
+  iblIrradiance += mix( pEnvD + pBounce, mix( flatAmb, pIrr, uBounce ), pInside );
+  // White walls across the narrow W1 bed return light into deep shade.
+  vec2 wAxis=normalize(vec2(.859,-.512));
+  vec2 wRel=vPWorld.xz-vec2(-194.62,82.22);
+  float ws=dot(wRel,wAxis);
+  float wo=abs(dot(wRel,vec2(-wAxis.y,wAxis.x)));
+  float wSky=smoothstep(5.,12.,ws)*(1.-smoothstep(24.,29.,ws));
+  wSky*= (1.-smoothstep(1.9,3.,wo))*(1.-smoothstep(2.6,5.4,vPWorld.y));
+  iblIrradiance+=vec3(2.9,2.86,2.70)*wSky*uBounce*(1.-.5*uSkyWarm);
+  // W2: broad skylight reflected by the white garden walls. Fade before B0.
+  vec2 evaRel = vPWorld.xz - vec2(-167.692,120.859);
+  float evaS = dot(evaRel,vec2(.855634,-.517582));
+  float evaC = dot(evaRel,vec2(.517582,.855634));
+  float evaFill = smoothstep(-1.,2.,evaS)*(1.-smoothstep(33.8,35.3,evaS));
+  evaFill *= 1.-smoothstep(3.7,5.,abs(evaC));
+  iblIrradiance += vec3(1.,.985,.954)*evaFill*(.65+.35*nWorld.y)
+    * (1.35+2.9*max(uSunDir.y,0.))*uBounce;
+  // Diffuse daylight from both mouths of Elena. The baked probes do not
+  // account for the white plaster ceiling or the reflected courtyard light.
+  vec2 rel = vPWorld.xz - uCoverA[0].xy;
+  vec2 axis = uCoverA[0].zw;
+  float along = dot(rel, axis);
+  float across = abs(dot(rel, vec2(-axis.y,axis.x)));
+  float ends = uCoverB[0].x - abs(along);
+  float edge = uCoverB[0].y - across;
+  float ceiling = uCoverB[0].z - vPWorld.y;
+  float inside = smoothstep(-1.18,-0.06,edge) * smoothstep(-0.1,0.0,ceiling) * smoothstep(-0.2,0.5,ends);
+  float falloff = 0.55 + 1.2 * exp(-max(ends,0.0)*0.52);
+  float occ = 1.0 - 0.26 * exp(-abs(edge)*6.0) - 0.18 * exp(-abs(ceiling)*7.0);
+  iblIrradiance += vec3(1.0,0.97,0.92) * inside * occ * falloff * 2.5;
+  // The small open court receives sky light above the arch.
+  float court = smoothstep(-1.4,0.8,along-uCoverB[0].x) * (1.0-smoothstep(4.5,6.0,along-uCoverB[0].x));
+  court *= 1.0 - smoothstep(1.1,1.5,across);
+  iblIrradiance += vec3(27.4,27.6,21.1) * court * (1.0 - smoothstep(3.5,4.5,vPWorld.y));
+  // IMG_2520. Warm courtyard bounce on the inside of the west arch.
+  // Attenuate into the bays and below the sill. Keep the ceiling in shade.
+  float west = along - uCoverB[0].x;
+  float spill = smoothstep(-8.6,-0.35,west) * (1.0-smoothstep(0.0,1.8,west));
+  float diffuse = 0.45 + 0.55 * max(0.0, dot(nWorld.xz,axis));
+  vec3 plaster = vec3(1.0,0.89,0.71) * uBounce * (1.0-0.45*uSkyWarm);
+  iblIrradiance += plaster * spill * inside * occ * diffuse * (10.0 + 1.8*nWorld.y);
+  // Daylight visible through the private grille, fading down the planted path.
+  // The rear wall is 8.94 m beyond the arch. Fade just behind it.
+  float garden = smoothstep(1.9,4.8,west) * (1.0-smoothstep(8.96,9.15,west));
+  garden *= (1.0-smoothstep(1.1,1.65,across)) * (1.0-smoothstep(2.4,3.3,vPWorld.y));
+  // The exposed upper wall receives more sky than the planted edge.
+  float skyBand = smoothstep(.5,2.6,vPWorld.y);
+  float gardenFill = mix(6.,22.,skyBand) * (1.-.38*smoothstep(.44,1.3,across));
+  iblIrradiance += plaster * garden * gardenFill;
+  // Continue the sky return up the second private wall, where it
+  // protrudes above the foreground grille (IMG_2361).
+  float east = along + uCoverB[0].x;
+  float backdrop = smoothstep(16.9,17.65,east)
+    *(1.-smoothstep(18.4,18.75,east))
+    *(1.-smoothstep(1.05,1.55,across));
+  iblIrradiance += plaster*backdrop*29.*smoothstep(2.35,2.95,vPWorld.y)
+    *(1.-smoothstep(3.65,4.15,vPWorld.y));
+  float crownLight = smoothstep(2.4,3.6,vPWorld.y) * (1.-smoothstep(3.6,4.0,vPWorld.y));
+  iblIrradiance += vec3(18.,21.,12.) * court * crownLight * (1.-.5*uSkyWarm);
+  // Return daylight on the east wall and threshold (IMG_2203). Reduce
+  // irradiance deep in the reveals and close to the raised door sills.
+  float opening = smoothstep(-3.85,-3.42,east)*(1.0-smoothstep(0.25,2.6,east));
+  opening *= (1.0-smoothstep(1.65,2.5,across))*(1.0-smoothstep(2.5,3.45,vPWorld.y));
+  float sill = smoothstep(1.45,1.64,across)*(1.-smoothstep(.47,.58,vPWorld.y));
+  float fill = 1.0 - 0.7*smoothstep(1.64,2.4,across);
+  // Bounce from the white riser onto the adjacent level tiles.
+  float thresholdFloor = smoothstep(1.53,1.7,east)*(1.-smoothstep(5.2,5.37,east))
+    *max(nWorld.y,0.)*(1.-smoothstep(.4,.45,vPWorld.y))*smoothstep(1.28,1.63,across);
+  sill *= 1.-.76*thresholdFloor;
+  iblIrradiance += plaster * (10.0*opening + 4.8*inside*occ*fill) * (1.-.8*sill);
+  iblIrradiance *= 1.-.26*sill*inside;
+  pSkyVis = mix( 1.0 - 0.8 * pCov, pSkyVis, pInside );
+
+  // IMG_2520 and 2203. Sky returned by the court walls is much brighter
+  // than the floor. The west return is warmer than the open east lane.
+  vec3 laneSky = mix(vec3(.94,.98,1.), vec3(1.,.77,.55), uSkyWarm)*uBounce;
+  // IMG_2974 and 2461. Provisional skylight reflected between the
+  // north lane returns. Preserve the shadow under the raised beds.
+  vec2 northAxis = normalize(vec2(19.67,33.76));
+  vec2 lanePos = vPWorld.xz - vec2(-164.75,18.93);
+  float station = dot(lanePos,northAxis);
+  float lateral = abs(dot(lanePos,vec2(-northAxis.y,northAxis.x)));
+  // IMG_2455 and 2966. Return sky up the two-storey plaque frontage
+  // without brightening the shaded underside of the projecting eaves.
+  float facade = smoothstep(25.,29.,station)*(1.-smoothstep(34.,36.,station))
+    *smoothstep(.45,1.2,dot(lanePos,vec2(-northAxis.y,northAxis.x)))
+    *(1.-smoothstep(.05,.8,-nWorld.y));
+  float lane = smoothstep(6.,10.,station)*(1.-smoothstep(35.,38.,station))
+    *(1.-smoothstep(2.1,2.85,lateral))*(1.-smoothstep(3.5+1.5*facade,5.+1.3*facade,vPWorld.y));
+  float liftLane = smoothstep(.12,2.65,vPWorld.y);
+  iblIrradiance += laneSky*lane*(1.-inside)*(6.+liftLane*18.)
+    *(.68+.32*max(nWorld.y,abs(dot(nWorld.xz,northAxis))));
+  #ifdef ELENA_CROSSING
+    // IMG_2800 and 2967. The north-lane return fades before the
+    // crossing. Estimate the open-sky and plaster contribution on
+    // shaded clay here, retaining contact shade at the white kerbs.
+    vec2 junction = vPWorld.xz-vec2(-145.08,52.69);
+    vec2 street = normalize(vec2(-12.067,7.195));
+    float run = dot(junction,street);
+    float north = dot(junction,vec2(-street.y,street.x));
+    float crossing = smoothstep(-4.,-1.6,run)*(1.-smoothstep(6.8,10.2,run));
+    float road = 1.-smoothstep(.44,.84,abs(north));
+    float mouth = (1.-smoothstep(.44,.8,abs(run)))*smoothstep(-.4,.18,north)
+      *(1.-smoothstep(1.15,1.82,north));
+    float receiver = max(road,mouth)*crossing*smoothstep(.65,.97,nWorld.y)
+      *(1.-smoothstep(.01,.06,abs(vPWorld.y)));
+    float shade = 1.-clamp(g_sunVis,0.,1.);
+    iblIrradiance += laneSky*receiver*shade*(.72+3.8*max(uSunDir.y,0.));
+  #endif
+  #ifdef ELENA_RISE
+    // IMG_2540. The white risers face the bright approach. The ramp
+    // and aggregate lips see less of it. Preserve the shadow at each foot.
+    vec2 footPos = vec2(${steps.foot.join(",")});
+    vec2 climb = normalize(vec2(${steps.toward.join(",")}) - footPos);
+    vec2 deltaRise = vPWorld.xz - footPos;
+    float ascent = dot(deltaRise,climb);
+    float sideRise = dot(deltaRise,vec2(-climb.y,climb.x));
+    float flight = smoothstep(-.2,.25,ascent)*(1.-smoothstep(2.35,3.,ascent))
+      *smoothstep(-1.08,-.83,sideRise)*(1.-smoothstep(.68,.78,sideRise))
+      *(1.-smoothstep(.61,.65,vPWorld.y));
+    #ifdef ELENA_JAMB
+      // Diffuse return from the approach spans each whole face. Using
+      // direct sun visibility here would invert the canopy's shadow.
+      float aboveTread = vPWorld.y - .2*floor(vPWorld.y/.2);
+      // At low sun the approach is in shade. Fade the extra return,
+      // keeping contact at both joints and under the 43 mm stone lip.
+      float joint = min(sideRise-.02,.78-sideRise);
+      flight *= smoothstep(0.,.105,joint)*smoothstep(.76,.98,-dot(nWorld.xz,climb))
+        *(.65+.35*smoothstep(0.,.04,aboveTread))*(1.-.48*smoothstep(.105,.157,aboveTread));
+      float strength = 4.*smoothstep(0.,.56,uSunDir.y);
+    #else
+      float strength = 3.2*(1.-clamp(g_sunVis,0.,1.));
+      #ifdef ELENA_CROSSING
+        // IMG_2286. The same tree shades the sloping clay and the
+        // horizontal tile insets. Keep the stone and white risers bright.
+        strength *= 1.-.78*g_elenaClay*smoothstep(.36,.64,uSunDir.y);
+      #endif
+      flight *= smoothstep(.74,.97,max(nWorld.y,-dot(nWorld.xz,climb)));
+    #endif
+    iblIrradiance += laneSky*flight*strength*(.24+.76*max(uSunDir.y,0.));
+  #endif
+  #if defined( ELENA_JAMB ) || defined( ELENA_RAIL )
+    // IMG_2196/2287. The sunlit landing and white planter faces return
+    // daylight to the garden entrance. Keep the upper boards under the
+    // hood dark and let the return disappear as the sun moves behind it.
+    if (abs(vPWorld.x+153.675) < 1.2 && vPWorld.y > .45 && vPWorld.y < 2.35) {
+      vec2 entry = vPWorld.xz-vec2(-153.675,55.486);
+      vec2 run = vec2(-.85866534,.51253667);
+      vec2 outward = vec2(run.y,-run.x);
+      float span = abs(dot(entry,run));
+      float depth = dot(entry,outward);
+      float daylight = smoothstep(.1,.60,uSunDir.y)*smoothstep(.05,.55,dot(outward,uSunDir.xz));
+      float facing = smoothstep(.35,.95,dot(nWorld.xz,outward));
+      #ifdef ELENA_JAMB
+        float receiver = (1.-smoothstep(.031,.044,abs(depth-.12)))*(1.-smoothstep(.83,1.24,span));
+        float spread = 2.8*(1.-smoothstep(1.82,2.35,vPWorld.y));
+      #else
+        float receiver = (1.-smoothstep(.023,.031,abs(depth-.12)))*(1.-smoothstep(.33,.36,span));
+        float spread = 3.8*(1.-smoothstep(.94,1.269,vPWorld.y));
+      #endif
+      iblIrradiance += laneSky*daylight*facing*receiver*spread*smoothstep(.45,.59,vPWorld.y);
+    }
+  #endif
+  // IMG_2461 and 2800. A broad source of indirect light on the
+  // shaded side of each leaf is the opposing limewashed wall. Estimate
+  // the projected area on the back face rather than lifting the soil.
+  if (ps.trans > 0.) {
+    // The end fan at (37.73, +1.39) is beyond the white lane return.
+    // Its leaves still receive the open sky of the junction (IMG_2800).
+    float hedge = smoothstep(24.8,27.8,station)*(1.-smoothstep(38.2,39.1,station))
+      *(1.-smoothstep(2.1,2.85,lateral))
+      *smoothstep(.18,.84,dot(lanePos,vec2(-northAxis.y,northAxis.x)))
+      *(1.-smoothstep(1.6,2.55,vPWorld.y))*smoothstep(.05,.42,vPWorld.y);
+    float backSky = .42+.58*abs(dot(nWorld.xz,vec2(-northAxis.y,northAxis.x)));
+    iblIrradiance += laneSky*hedge*ps.trans*(17.+28.*backSky);
+  }
+  #ifdef ELENA_UNDERPLANT
+    // IMG_2342/2540. The clipped lawn crown sees the white return
+    // and clay apron. Estimate less bounce inside than on the sprays.
+    vec3 standard = vPWorld - vec3(-154.30,1.71,59.95);
+    float radius2 = dot(standard,standard);
+    if (radius2 < .74*.74) {
+      float radius = length(standard*vec3(1.,1.10,1.));
+      float crown = (1.-smoothstep(.61,.74,radius))*smoothstep(-.54,-.23,standard.y);
+      float tipWeight = smoothstep(.45,.58,radius);
+      float facing = dot(nWorld,vec3(.69,-.42,-.59));
+      float diffuse = .42+.58*max(facing,-ps.trans*facing);
+      float returnLight = (1.1+3.*tipWeight+(2.3+3.1*tipWeight)*ps.trans)*smoothstep(.22,.68,uSunDir.y);
+      iblIrradiance += laneSky*crown*diffuse*returnLight;
+    }
+    // IMG_2540. The tips hanging over the plaque see the light
+    // reflected off the open lawn. Fade into shade at the landing.
+    if (vPWorld.y > 2.4 && vPWorld.y < 4.2 && abs(vPWorld.x+157.) < 3.) {
+      vec2 foot = vec2(${steps.foot.join(",")});
+      vec2 up = normalize(vec2(${steps.toward.join(",")}) - foot);
+      vec2 offset = vPWorld.xz-foot;
+      float along = dot(offset,up);
+      float lawnSide = dot(offset,vec2(up.y,-up.x));
+      float apron = smoothstep(2.7,3.6,along)*(1.-smoothstep(4.22,5.02,along))
+        *smoothstep(.16,.72,lawnSide)*(1.-smoothstep(2.45,3.05,lawnSide))
+        *smoothstep(2.4,2.74,vPWorld.y)*(1.-smoothstep(3.58,4.2,vPWorld.y));
+      // Keep the low wall climber behind the crown in shade.
+      apron *= 1.-smoothstep(1.94,2.16,lawnSide)*(1.-smoothstep(2.80,3.02,vPWorld.y));
+      float facing = dot(nWorld,vec3(.58,-.76,-.29));
+      // IMG_2539/2540. The leaf undersides face the cream wall and
+      // sunlit clay. Use a broader, warmer return than the overhead sky.
+      float diffuse = .48+.52*max(facing,-ps.trans*facing);
+      vec3 reflected = laneSky*vec3(1.61,.84,.78);
+      iblIrradiance += reflected*apron*diffuse*(3.1+5.1*ps.trans)*smoothstep(.22,.68,uSunDir.y);
+    }
+    // IMG_2539. The clipped corner above the raised planter sees the
+    // pale kerb and the lane. Retain deep shade by the wall and soil.
+    if (vPWorld.y > .45 && vPWorld.y < 1.43 && abs(vPWorld.x+151.43)<.91) {
+      vec2 fromDoor = vPWorld.xz-vec2(-153.675,55.486);
+      vec2 jamb = vec2(-.85866534,.51253667);
+      vec2 laneNormal = vec2(jamb.y,-jamb.x);
+      float lateralBed = abs(dot(fromDoor,jamb)+2.074);
+      float towardsRim = dot(fromDoor,laneNormal);
+      float cornerBed = (1.-smoothstep(.43,.60,lateralBed))
+        *smoothstep(.64,.93,towardsRim)*(1.-smoothstep(1.19,1.33,towardsRim))
+        *smoothstep(.45,.64,vPWorld.y)*(1.-smoothstep(1.09,1.43,vPWorld.y));
+      float towardsTile = .84*dot(nWorld.xz,laneNormal)-.54*nWorld.y;
+      float scattered = .46+.54*max(towardsTile,-ps.trans*towardsTile);
+      vec3 fromTile = laneSky*vec3(1.34,.96,.78)*smoothstep(.22,.68,uSunDir.y);
+      iblIrradiance += fromTile*cornerBed*scattered*(ps.trans > 0. ? 1.81+4.1*ps.trans : .88);
+    }
+    // IMG_2196/2287. The five tufts in the narrow garden trough see
+    // the 45 cm limewashed bed behind them and the cheek by the steps.
+    if (ps.trans > 0. && vPWorld.y < .31 && abs(vPWorld.x+152.33) < .49) {
+      vec2 entry = vPWorld.xz-vec2(-153.675,55.486);
+      vec2 run = vec2(-.85866534,.51253667);
+      vec2 inward = vec2(-run.y,run.x);
+      float acrossBed = abs(dot(entry,run)+1.);
+      float depth = abs(dot(entry,inward)+.95);
+      float trough = (1.-smoothstep(.345,.38,acrossBed))*(1.-smoothstep(.09,.14,depth))
+        *smoothstep(.035,.155,vPWorld.y)*(1.-smoothstep(.26,.31,vPWorld.y));
+      float facing = dot(nWorld.xz,.75*inward+.27*run)+.60*nWorld.y;
+      float scattered = .35+.65*max(facing,-ps.trans*facing);
+      iblIrradiance += laneSky*trough*scattered*ps.trans*(1.2+9.*max(uSunDir.y,0.));
+    }
+    // IMG_2265 and 2539. The transverse wall shades the short clip.
+    // Fade a small lawn return along the taller, lane-facing hedge.
+    if (vPWorld.y < 1.58 && abs(vPWorld.x+150.8)<2.25) {
+      vec2 origin = vec2(${southBeds.axis.origin.join(",")});
+      vec2 alongBed = normalize(vec2(${southBeds.axis.along.join(",")}));
+      vec2 towardsLane = vec2(-alongBed.y,alongBed.x);
+      float s = dot(vPWorld.xz-origin,alongBed);
+      float side = dot(vPWorld.xz-origin,towardsLane);
+      float hedgeFace = smoothstep(1.87,2.42,s)*(1.-smoothstep(2.68,5.15,s))
+        *(1.-smoothstep(.17,.31,abs(side+1.10)))*(1.-smoothstep(1.29,1.58,vPWorld.y));
+      float lawnLight = dot(nWorld.xz,towardsLane)*.92-.39*nWorld.y;
+      float lawnReturn = hedgeFace*(.40+.60*max(lawnLight,-ps.trans*lawnLight));
+      iblIrradiance += laneSky*lawnReturn*(.66+1.4*ps.trans)
+        *smoothstep(.10,.29,vPWorld.y)*smoothstep(.22,.68,uSunDir.y);
+    }
+    // IMG_2197/2799. The seven low shrubs opposite Elena sit 1.15 m
+    // beyond the crossing (station 39.07). Keep the soil line dark.
+    if (station>39.95 && station<40.95 && lateral<2.55 && vPWorld.y<.74) {
+      float west = dot(lanePos,vec2(-northAxis.y,northAxis.x));
+      float south = station-39.07232-.0101*west;
+      float strip = 1.-smoothstep(.18,.24,abs(south-1.15));
+      float shoots = strip*(1.-smoothstep(.52,.59,vPWorld.y));
+      // The adjoining round shrubs sit deeper in the same bed.
+      // Blend across the last 40 cm of each cut, keeping the gap dark.
+      float offset = lateral-(west<0. ? 1.88 : 2.02);
+      float ends = (1.-smoothstep(.28,.44,abs(south-1.40)))
+        *(1.-smoothstep(.34,.53,offset))*(1.-smoothstep(.55,.74,vPWorld.y));
+      float lift = mix(shoots*(4.+3.*ps.trans),ends*(2.6+1.5*ps.trans),
+        smoothstep(1.22,1.62,lateral));
+      // Provisional wall bounce. Backlit tips transmit only part of it.
+      float facingWall = .8*dot(nWorld.xz,northAxis)+.6*nWorld.y;
+      float diffuse = .32+.68*max(facingWall,-ps.trans*facingWall);
+      iblIrradiance += laneSky*lift*diffuse*smoothstep(.18,.36,vPWorld.y);
+    }
+  #endif
+  // The north gateway opens to a sunlit lawn. IMG_2974 shows a
+  // brighter strip past the arch than inside the white passage.
+  float lawn = smoothstep(2.8,7.,station)*(1.-smoothstep(9.8,11.2,station))
+    *(1.-smoothstep(1.8,3.7,lateral))*(1.-smoothstep(2.3,4.4,vPWorld.y));
+  iblIrradiance += laneSky*lawn*(8.+17.*max(0.,dot(nWorld,uSunDir)));
+  #ifdef ELENA_LIME
+    // IMG_2202 / 2361. Above the courtyard the sun reaches the upper
+    // storey and the two returns. Fade at the eaves and at the garden edge.
+    float upper = smoothstep(2.25,3.65,vPWorld.y)*(1.-smoothstep(5.8,6.8,vPWorld.y));
+    float returns = smoothstep(8.8,9.35,east)*(1.-smoothstep(17.6,18.4,east))
+      *smoothstep(.85,1.18,across)*(1.-smoothstep(1.85,2.35,across));
+    iblIrradiance += upper*laneSky*returns*(18.+20.*max(0.,dot(nWorld,uSunDir)));
+    // The lime wall beyond the east bed faces the lane. Only its exposed
+    // upper course receives unobstructed sky (IMG_2203).
+    float lime = (1.-smoothstep(.58,1.15,abs(east+10.5)))
+      *(1.-smoothstep(2.1,3.4,across))*smoothstep(1.8,2.65,vPWorld.y)
+      *(1.-smoothstep(3.25,4.1,vPWorld.y));
+    iblIrradiance += laneSky*lime*(23.+26.*max(0.,dot(nWorld.xz,axis)));
+  #endif
+  // Beyond the two garden courts, the plaster and clay ridge sit above
+  // the shade probes. Include the actual ridge and soffit, not just the
+  // frontage. Taper the fill below the shutters and outside the roof.
+  float farWall = smoothstep(34.9,36.,east)*(1.-smoothstep(38.65,39.25,east))
+    *(1.-smoothstep(2.55,3.1,across))*smoothstep(2.85,4.4,vPWorld.y)
+    *(1.-smoothstep(7.05,7.4,vPWorld.y));
+  iblIrradiance += laneSky*farWall*(24.+27.*max(0.,dot(nWorld,uSunDir)));
+  if (inside > 0.) {
+    float wallFacing = 1.-abs(nWorld.y);
+    float litEnd = smoothstep(3.7,8.9,east);
+    vec3 returnLight = mix(laneSky, plaster, litEnd);
+    float headroom = smoothstep(.0,.57,ceiling);
+    float wallFill = wallFacing * (6.+19.*litEnd) * (.55+.45*headroom);
+    // A fan of reflected light runs onto the soffit directly above each
+    // mouth, falling off both across the passage and towards the middle.
+    float fan = exp(-.45*max(ends,0.)) * (1.-.65*smoothstep(.25,1.65,across));
+    float soffit = max(-nWorld.y,0.) * (2.+23.*fan);
+    iblIrradiance += returnLight * inside * (wallFill + vec3(1.,.86,.68)*soffit) * (.38+.62*fill) * occ;
+
+    // Contact at the two raised thresholds. Derive depth from the wall
+    // plane, leaving the central tile field free of wall occlusion.
+    float foot = exp(-13.*max(vPWorld.y-.487,0.))*smoothstep(1.37,1.65,across);
+    foot *= 1.-.72*thresholdFloor;
+    float jamb = smoothstep(.75,.94,-edge);
+    float seam = exp(-12.*abs(edge))*max(-nWorld.y,0.);
+    iblIrradiance *= 1.-inside*(.39*foot+.20*jamb+.27*seam);
+    // The sky probes sit behind the deep reveals. Return the solid angle
+    // of the lit passage to the specular term on the inward-facing doors.
+    pSkyVis = max(pSkyVis, inside*wallFacing*(.48+.21*fill));
+
+    // A room-sized white reflector is missing from the outdoor cube map.
+    // Restrict this lobe to the pendant and the recessed varnish and iron.
+    float lamp = (1.-smoothstep(.15,.27,length(vec2(east-2.6,across))))
+      * smoothstep(2.38,2.45,vPWorld.y)*(1.-smoothstep(3.03,3.05,vPWorld.y));
+    float bays = smoothstep(1.59,1.68,across)*(1.-smoothstep(2.48,2.63,vPWorld.y))
+      * smoothstep(.48,.58,vPWorld.y)*(1.-smoothstep(5.2,5.5,east));
+    // The passage mask fades before the backs of the deep bays. Treat
+    // their reveal and upward-facing sill as a separate light receiver,
+    // retaining contact shadow where the horizontal tiles meet the door.
+    float recess = smoothstep(1.64,2.38,across)*(1.-smoothstep(2.59,2.78,across))
+      *smoothstep(1.48,1.72,east)*(1.-smoothstep(5.21,5.5,east))
+      *smoothstep(.4,.48,vPWorld.y)*(1.-smoothstep(2.46,2.72,vPWorld.y));
+    float tileReturn = smoothstep(1.56,1.77,across)*max(nWorld.y,0.)
+      *(1.-smoothstep(.49,.6,vPWorld.y))*smoothstep(.41,.48,vPWorld.y)
+      *smoothstep(1.48,1.72,east)*(1.-smoothstep(5.21,5.5,east));
+    float lip = (1.-smoothstep(.025,.068,abs(edge)))*wallFacing
+      *smoothstep(.39,.423,vPWorld.y)*(1.-smoothstep(.487,.51,vPWorld.y))
+      *smoothstep(1.48,1.72,east)*(1.-smoothstep(5.21,5.5,east));
+    iblIrradiance += returnLight*(recess*(5.+7.*wallFacing)*(1.-.55*foot)
+      +tileReturn*(13.-7.*jamb)+lip*17.);
+    // The deeply shaded side reveals frame bright jambs in IMG_2520.
+    // Attenuate reflected light as less of the two portals is visible.
+    float reveal = smoothstep(1.64,1.88,across)*(1.-smoothstep(2.16,2.58,across));
+    iblIrradiance *= 1.-.56*reveal*wallFacing*inside*(1.-litEnd);
+    #if defined( ELENA_JAMB ) || defined( ELENA_LANDING ) || defined( ELENA_RAIL )
+      // IMG_2537. The north-west bay is centred 4.78 m from the east
+      // portal. Its white reveal sees the facing wall across the hall.
+      // Provisional diffuse return, fading into the arch and door stops.
+      float north = dot(rel,vec2(-axis.y,axis.x));
+      float doorway = smoothstep(3.55,4.49,east)*(1.-smoothstep(5.10,6.06,east))
+        *smoothstep(1.54,1.65,north)*(1.-smoothstep(2.58,2.63,north))
+        *smoothstep(.40,.49,vPWorld.y)*(1.-smoothstep(2.44,3.02,vPWorld.y));
+      float setback = smoothstep(1.66,2.59,north);
+      #ifdef ELENA_JAMB
+        float reflected = (14.-7.*setback)*(.58+.42*wallFacing);
+      #elif defined( ELENA_LANDING )
+        float reflected = 5.*max(nWorld.y,0.)*(1.-setback);
+      #else
+        // Preserve the darker seeded inset boards and catch the edge
+        // of the raised rails without lifting the glazing or the brass.
+        float reflected = vPSeed < 0. ? 0. : 1.7*setback*wallFacing;
+      #endif
+      iblIrradiance += returnLight*doorway*reflected*(1.-.42*foot);
+    #endif
+    // IMG_2520. The shutters are recessed behind the white jamb.
+    // Cut the view of the sky smoothly into both openings.
+    float shade = (1.-smoothstep(.39,.46,abs(east-6.55)))
+      *smoothstep(1.65,1.78,across)*(1.-smoothstep(1.94,2.04,across))
+      *smoothstep(1.34,1.43,vPWorld.y)*(1.-smoothstep(2.45,2.50,vPWorld.y));
+    iblIrradiance *= 1.-.73*shade;
+    float enamel = 1.-smoothstep(.48,.68,material.roughness);
+    float hardware = inside * enamel * (lamp + bays);
+    if (hardware > 0.) {
+      float depth = smoothstep(1.79,2.55,across);
+      iblIrradiance += returnLight*hardware*(3.+14.*depth+6.*lamp);
+      #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
+        vec3 ray = inverseTransformDirection(reflect(-geometryViewDir,geometryNormal),viewMatrix);
+        float portal = pow(min(1.,abs(dot(ray.xz,axis))),mix(32.,6.,material.roughness));
+        float litPanel = .28+.72*max(0.,1.-abs(ray.y));
+        // A side-on panel sees the jamb rather than the full portal.
+        float facingEye = abs(dot(geometryNormal,geometryViewDir));
+        float aperture = mix(.045,1.,smoothstep(.23,.78,facingEye));
+        float gloss = litPanel*(1.7+3.*lamp)+portal*(12.-8.*depth);
+        vec3 sheen = hardware*returnLight*gloss*mix(aperture,1.,lamp);
+        radiance += sheen;
+        #ifdef USE_CLEARCOAT
+          clearcoatRadiance += sheen;
+        #endif
+      #endif
+    }
+  }
+  // The upper garden is open to the sky. Modulate the scattered fill
+  // under the crowns in world space so it stays fixed as the camera turns.
+  float bed = smoothstep(-4.12,-3.47,east)*(1.-smoothstep(-2.3,-.6,east));
+  bed *= (1.-smoothstep(1.64,2.45,across))*(1.-smoothstep(3.65,4.35,vPWorld.y));
+  float yard = garden + court*(1.-smoothstep(3.2,4.3,vPWorld.y));
+  if (bed+yard > 0.) {
+    vec2 shadowUV = vPWorld.xz - vPWorld.y*uSunDir.xz/max(.35,uSunDir.y);
+    float gaps = smoothstep(.32,.74,.68*vnoise2(shadowUV*3.)+.32*vnoise2(shadowUV*11.));
+    float lift = smoothstep(.25,2.2,vPWorld.y);
+    float facing = .44+.56*max(dot(nWorld,uSunDir),0.);
+    float canopy = (1.+gaps*2.4)*facing*(.4+.6*lift);
+    float upperWall = smoothstep(.76,1.86,vPWorld.y)*(1.-smoothstep(2.,2.4,vPWorld.y));
+    // Keep the bright wall behind the comparatively shaded crown.
+    float treeShade = smoothstep(2.,2.62,vPWorld.y);
+    iblIrradiance += laneSky * bed * ((9.+canopy*23.)*(1.-.84*treeShade)+upperWall*15.);
+    iblIrradiance *= 1.-.59*bed*(1.-smoothstep(.26,.73,vPWorld.y));
+    iblIrradiance += plaster * yard * (3.+canopy*17.);
+  }
+  // Saucer and canopy shadow for the pair at the arch and the four
+  // white beds on the court edges. Coordinates match scene/props.
+  if (east>7.4 && east<12.4 && across<1.72 && vPWorld.y<2.) {
+    float side = dot(rel,vec2(-axis.y,axis.x));
+    vec2 q = vec2(east,side);
+    float largePot = length(vec2(east-8.25,across-1.));
+    // Distance to the rectangular plinth, including the four corners.
+    // The two rows are staggered. Select the nearer row by side.
+    vec2 plinth = vec2(.339,.198);
+    vec2 front = side<0. ? vec2(9.55,-.91) : vec2(10.08,.92);
+    vec2 rear = side<0. ? vec2(11.15,-.93) : vec2(11.55,.94);
+    float distBed = min(length(max(abs(q-front)-plinth,vec2(0.))),
+                        length(max(abs(q-rear)-plinth,vec2(0.))));
+    float contact = max(1.-smoothstep(.18,.39,largePot),1.-smoothstep(0.,.135,distBed))
+      *(1.-smoothstep(.41,.56,vPWorld.y));
+    float lowerLeaves = smoothstep(.72,.99,vPWorld.y)*(1.-smoothstep(1.18,1.73,vPWorld.y));
+    float shade = 1.-smoothstep(.34,.66,min(largePot,distBed+.22));
+    iblIrradiance *= 1.-.77*contact-.66*shade*lowerLeaves;
+  }
+#else
+  float pSkyVis = 1.0;
+#endif
+#if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
+  float specOcc = mix( 1.0, smoothstep( 0.05, 0.6, pSkyVis ), 0.92 );
+  radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ) * specOcc;
+  #ifdef USE_CLEARCOAT
+    clearcoatRadiance += getIBLRadiance( geometryViewDir, geometryClearcoatNormal, material.clearcoatRoughness ) * specOcc;
+  #endif
+#endif
+`;
+
+export interface MaterialOpts {
+  /** GLSL defining PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) (plus any helpers and uniforms) */
+  surface: string;
+  physical?: boolean;
+  params?: THREE.MeshStandardMaterialParameters & THREE.MeshPhysicalMaterialParameters;
+  uniforms?: Record<string, THREE.IUniform>;
+  /** extra vertex code run after begin_vertex (may modify `transformed`) */
+  vertexBegin?: string;
+  vertexPars?: string;
+  key: string;
+  /** write alpha 0 into the G-buffer so blending leaves it untouched */
+  transparent?: boolean;
+  translucency?: boolean;
+  /** discard below this alpha (cut-out leaves, grilles) */
+  alphaTest?: number;
+}
+
+/** Build a MeshStandard/Physical material patched with the pilot chunks. */
+export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
+  const base = { color: 0xffffff, roughness: 1, metalness: 0, ...(o.params ?? {}) };
+  const m = o.physical ? new THREE.MeshPhysicalMaterial({ ...base, clearcoat: 1 }) : new THREE.MeshStandardMaterial(base);
+  m.shadowSide = THREE.DoubleSide;
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = G.uTime;
+    shader.uniforms.uWind = G.uWind;
+    shader.uniforms.uSunDir = G.uSunDir;
+    shader.uniforms.uSunColor = G.uSunColor;
+    shader.uniforms.uBounce = G.uBounce;
+    shader.uniforms.uProbeOn = G.uProbeOn;
+    shader.uniforms.uProbeA = G.uProbeA;
+    shader.uniforms.uProbeB = G.uProbeB;
+    shader.uniforms.uProbeC = G.uProbeC;
+    shader.uniforms.uProbeD = G.uProbeD;
+    shader.uniforms.uProbeOrigin = G.uProbeOrigin;
+    shader.uniforms.uProbeSize = G.uProbeSize;
+    shader.uniforms.uPcss = G.uPcss;
+    shader.uniforms.uFlash = G.uFlash;
+    shader.uniforms.uCoverA = G.uCoverA;
+    shader.uniforms.uCoverB = G.uCoverB;
+    shader.uniforms.uGroundBounce = G.uGroundBounce;
+    shader.uniforms.uSkyWarm = G.uSkyWarm;
+    if (o.uniforms) for (const k of Object.keys(o.uniforms)) shader.uniforms[k] = o.uniforms[k];
+
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", `#include <common>\n${VERT_PARS}\n${o.vertexPars ?? ""}`)
+      .replace("#include <begin_vertex>", `#include <begin_vertex>\n${o.vertexBegin ?? "vPSway = 0.0;"}`)
+      .replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>
+ { vec4 pw = vec4(transformed, 1.0); vec3 pn = objectNormal;
+   #ifdef USE_INSTANCING
+     pw = instanceMatrix * pw; pn = mat3(instanceMatrix) * pn;
+   #endif
+   vPWorld = (modelMatrix * pw).xyz; vPNormal = normalize(mat3(modelMatrix) * pn); }
+ vPUv = uv; vPSeed = aSeed;
+ #ifdef USE_INSTANCING
+   vPSeed = fract(float(gl_InstanceID) * 0.6180339 + aSeed);
+ #endif`,
+      );
+
+    if (o.key === "painted" || o.key === "terracotta") {
+      // IMG_2287. On the private garden steps a normal offset moves
+      // the lantern shadow in opposite directions on tread and riser.
+      // Keep Three's biased depth, but sample one continuous footprint
+      // when both faces see the sun. Retain normal bias at grazing angles.
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <shadowmap_pars_vertex>", "#include <shadowmap_pars_vertex>\nuniform vec3 uSunDir;")
+        .replace("#include <shadowmap_vertex>", `#include <shadowmap_vertex>
+          if (aSeed == -1.) {
+            vPSeed = 0.;
+            #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+              float front = dot(uSunDir.xz,vec2(.51253667,.85866534));
+              float amount = smoothstep(.45,.66,min(front,uSunDir.y));
+              vec2 xy = (directionalShadowMatrix[0]*worldPosition).xy;
+              vDirectionalShadowCoord[0].xy = mix(vDirectionalShadowCoord[0].xy,xy,amount);
+            #endif
+          }`);
+    }
+
+    let f = shader.fragmentShader;
+    f = f.replace("#include <common>", `#include <common>\n${LIB_GLSL}\n${o.surface}`);
+    f = f.replace(
+      "#include <map_fragment>",
+      `PS ps = pilotSurface(vPWorld, vPUv, normalize(vPNormal));
+       #ifdef USE_MAP
+         { vec4 mc = texture2D(map, vMapUv); ps.albedo = mix(ps.albedo, mc.rgb, mc.a); }
+       #endif
+       diffuseColor.rgb = ps.albedo; diffuseColor.a *= ps.alpha;
+       ${o.alphaTest ? `if (diffuseColor.a < ${o.alphaTest.toFixed(3)}) discard;` : ""}`,
+    );
+    f = f.replace("#include <roughnessmap_fragment>", "float roughnessFactor = ps.rough;");
+    f = f.replace("#include <metalnessmap_fragment>", "float metalnessFactor = ps.metal;");
+    f = f.replace("#include <normal_fragment_maps>", "normal = pilotBump( normal, ps.height, ps.bump );");
+    f = f.replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += ps.emissive;");
+    f = f.replace(
+      "#include <lights_physical_fragment>",
+      `#include <lights_physical_fragment>
+      { vec3 dn = dFdx(normal); vec3 dm = dFdy(normal); float var = 0.25 * (dot(dn, dn) + dot(dm, dm));
+        material.roughness = clamp(sqrt(material.roughness * material.roughness + min(2.0 * var, 0.18)), 0.04, 1.0); }
+      #ifdef USE_CLEARCOAT
+        { vec3 dn2 = dFdx(normal); vec3 dm2 = dFdy(normal); float var2 = 0.25 * (dot(dn2, dn2) + dot(dm2, dm2));
+          float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
+          float cr = ps.ccRough + 0.08 * pow(1.0 - nv, 4.0);
+          material.clearcoat = ps.clear; material.clearcoatRoughness = clamp(sqrt(cr * cr + min(3.0 * var2, 0.25)), 0.03, 1.0); }
+      #endif`,
+    );
+    const lime = o.key === "stucco" || o.key === "stuccoWarm";
+    const receiver = lime ? "ELENA_LIME" : o.key === "painted" ? "ELENA_JAMB"
+      : o.key === "terracotta" ? "ELENA_LANDING" : o.key === "timberDark" ? "ELENA_RAIL"
+      : o.key === "leaves" || o.key === "foliagecore" ? "ELENA_UNDERPLANT"
+      : o.key === "ground" || o.key === "elena-corner-drain" ? "ELENA_CROSSING" : "";
+    const rise = o.key === "painted" || o.key === "ground" || o.key === "elena-aggregate";
+    const indirect = (rise ? "#define ELENA_RISE\n" : "") + INDIRECT;
+    f = f.replace("#include <lights_fragment_maps>", receiver ? `#define ${receiver}\n` + indirect : indirect);
+    // Through a shaded opening the eye adapts to the hall. Integrate a
+    // short, sunlit air column only beyond the nearer exit along each ray.
+    // Uniform across materials, both directions and the full passage width.
+    f = f.replace("#include <opaque_fragment>", `
+      {
+        vec2 hallAxis = uCoverA[0].zw;
+        vec2 viewer = cameraPosition.xz - uCoverA[0].xy;
+        vec2 crossAxis = vec2(-hallAxis.y,hallAxis.x);
+        vec2 aperture = uCoverB[0].xy;
+        float viewerA = dot(viewer,hallAxis);
+        float adapted = (1.-smoothstep(aperture.x-.7,aperture.x+1.4,abs(viewerA)))
+                      * (1.-smoothstep(aperture.y,aperture.y+1.,abs(dot(viewer,crossAxis))))
+                      * (1.-smoothstep(uCoverB[0].z-.25,uCoverB[0].z,cameraPosition.y));
+        if(adapted>0.){
+          vec2 delta = vPWorld.xz-cameraPosition.xz;
+          float travel = dot(delta,hallAxis);
+          float beyond = abs(travel)-max(0.,aperture.x-sign(travel)*viewerA);
+          float lengthAir = max(0.,beyond-1.)*length(delta)/max(.1,abs(travel));
+          float scatter = 1.-exp(-.004*lengthAir);
+          vec3 daylight = mix(vec3(10.,11.,12.),vec3(8.,6.4,4.5),uSkyWarm);
+          outgoingLight = mix(outgoingLight,daylight,adapted*scatter);
+        }
+      }
+      #include <opaque_fragment>`);
+
+    f = f.replace(
+      "#include <aomap_fragment>",
+      `reflectedLight.indirectDiffuse *= ps.ao;
+       reflectedLight.indirectSpecular *= mix(1.0, ps.ao, 0.6);
+       ${o.translucency ? "reflectedLight.indirectSpecular *= 0.3; reflectedLight.directSpecular *= 0.45;" : ""}
+       ${o.translucency ? "{ vec3 sunV = normalize((viewMatrix * vec4(uSunDir, 0.0)).xyz); float back = max(dot(-normalize(vViewPosition), sunV), 0.0); float thru = ps.trans * (0.15 + 0.85 * pow(back, 4.0)) * g_sunVis; vec3 tc = diffuseColor.rgb * diffuseColor.rgb * 2.2; reflectedLight.directDiffuse += tc * uSunColor * 0.75 * thru; }" : ""}`,
+    );
+    f = f.replace(
+      "#include <dithering_fragment>",
+      `#include <dithering_fragment>
+       gNormal = vec4(octEnc(normal), material.roughness${o.translucency || o.key === "foliagecore" ? " + 2.0" : ""}, ${o.transparent ? "0.0" : "g_sunVis"});`,
+    );
+    shader.fragmentShader = f;
+  };
+  m.customProgramCacheKey = () => o.key;
+  return m;
+}
