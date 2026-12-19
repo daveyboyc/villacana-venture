@@ -61,6 +61,7 @@ function setView(view: View, history = true): void {
       const camera = url.searchParams.get("camera");
       scene.searchParams.set("camera", camera === "first" || camera === "third" ? camera : "first");
       scene.searchParams.set("weapon", "shotgun");
+      if (url.searchParams.get("mode") === "notes") scene.searchParams.set("mode", "notes");
       // Draw distance for small pieces (src/detail-distance.ts): ?lod=0 off, ?lod=1.5 further.
       const lod = url.searchParams.get("lod");
       if (lod) scene.searchParams.set("lod", lod);
@@ -139,6 +140,11 @@ window.addEventListener("message", event => {
   }
   if(event.data?.type==='villacana-camera'&&['first','third'].includes(event.data.mode)){
     const url=new URL(location.href);url.searchParams.set('camera',event.data.mode);window.history.replaceState(null,'',url);
+  }
+  if(event.data?.type==='villacana-play-tool'&&['shotgun','notes'].includes(event.data.mode)){
+    const url=new URL(location.href);
+    if(event.data.mode==='notes')url.searchParams.set('mode','notes');else url.searchParams.delete('mode');
+    window.history.replaceState(null,'',url);
   }
   if (event.data?.type === "villacana-map") {
     setView("map");
