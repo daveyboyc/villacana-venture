@@ -6,6 +6,8 @@ import {groundElenaWall} from "./elena-wall-ground";
 import { pointInRing } from "./geom";
 import { plasterMaterial, surfaceTexture } from "./materials";
 import { addSprites, type SpritePlacement } from "./sprites";
+import { looseShrub, magnoliaTree } from "./clipped-plants";
+import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
 /** Calle Elena north, traced from the 14 October roof photos (data/elena_north.json). */
@@ -190,6 +192,7 @@ export function addElenaNorth(scene: THREE.Scene): void {
 
 /** Painted plants for the Details view, inside the beds and over the gateway. */
 function addElenaNorthPlanting(scene: THREE.Scene, west: Vec2[], east: Vec2[]): void {
+  if (scene.userData.layoutOnly) return;
   const [la, lb] = [layout.lane.from, layout.lane.to] as Vec2[];
   const length = Math.hypot(lb[0] - la[0], lb[1] - la[1]), u: Vec2 = [(lb[0] - la[0]) / length, (lb[1] - la[1]) / length], n: Vec2 = [u[1], -u[0]];
   const lane = (s: number, o: number, y = 0, scale = 1): SpritePlacement => ({ x: la[0] + u[0] * s + n[0] * o, y, z: la[1] + u[1] * s + n[1] * o, scale });
@@ -197,6 +200,8 @@ function addElenaNorthPlanting(scene: THREE.Scene, west: Vec2[], east: Vec2[]): 
     const s = bed.ring.map(([x, z]) => (x - la[0]) * u[0] + (z - la[1]) * u[1]), o = bed.ring.map(([x, z]) => (x - la[0]) * n[0] + (z - la[1]) * n[1]);
     return { s0: Math.min(...s), s1: Math.max(...s), o0: Math.min(...o), o1: Math.max(...o) };
   };
+  const guard = scene.userData.decorationClearance as ((x: number, z: number, radius: number) => boolean) | undefined;
+  const clear = (x: number, z: number, r: number) => !guard || guard(x, z, r);
   const magnolia: SpritePlacement[] = [], pollarded: SpritePlacement[] = [], strap: SpritePlacement[] = [], shrubs: SpritePlacement[] = [];
   for (const bed of elenaNorthBeds) {
     const { s0, s1, o0, o1 } = span(bed), y = bed.kerb - 0.04;
@@ -207,6 +212,34 @@ function addElenaNorthPlanting(scene: THREE.Scene, west: Vec2[], east: Vec2[]): 
       pollarded.push(lane((s0 + s1) / 2, (o0 + o1) / 2, y, 0.8));
       // Spider-plant-like strap leaves fill the hedged beds (IMG_2201).
       for (let s = s0 + 0.75; s < s1 - 0.6; s += 0.6) for (const o of [o0 + 0.75, o1 - 0.75]) strap.push(lane(s, o, y, 1.1));
+    } else if (bed.planting === "magnolia-tree") {
+      // Mature magnolia over lantana (IMG_2514, IMG_2197, IMG_2198, IMG_2455). Trunk stays at the bed
+      // centre: no solved camera fixes a finer offset. Crown radius 4.3 m reaches the patio wall 4.2 m west.
+      const cx = bed.ring.reduce((s, p) => s + p[0], 0) / bed.ring.length;
+      const cz = bed.ring.reduce((s, p) => s + p[1], 0) / bed.ring.length;
+      const wall: Vec2 = [-148.49, 51.32], reach: [number, number] = [wall[0] - cx, wall[1] - cz];
+      if (clear(cx, cz, 0.3)) {
+        const tree = magnoliaTree({ trunk: 2.6, crown: 8.6, crownHeight: 4.2, seed: 2455, reach });
+        tree.position.set(cx, siteY(cx, cz) + y, cz);
+        tree.name = bed.id + "-magnolia";
+        tree.traverse((o) => { o.userData.noDrape = true; });
+        scene.add(tree);
+      }
+      // IMG_2514 shows soil and scattered lantana under the trunk, not a filled carpet.
+      let seed = 2514;
+      for (const [s, o] of [[s0 + 0.9, o0 + 0.85], [s1 - 0.9, o0 + 0.9], [(s0 + s1) / 2, o1 - 0.85], [s0 + 1.15, (o0 + o1) / 2], [s1 - 1.05, (o0 + o1) / 2 + 0.1]] as [number, number][]) {
+        const p = lane(s, o, y);
+        if (Math.hypot(p.x - cx, p.z - cz) < 0.45 || !clear(p.x, p.z, 0.38)) { seed++; continue; }
+        const shrub = looseShrub({
+          width: 0.78, depth: 0.66, height: 0.42 + (seed % 3) * 0.05, seed: seed++,
+          leaf: "small", leafSize: [0.06, 0.04], greens: ["#3f5a30", "#4c6a37", "#5d7a42"], stems: 5,
+          flowers: { count: 48, colour: seed % 2 ? "#e8652e" : "#f2c230" },
+        });
+        shrub.position.set(p.x, siteY(p.x, p.z) + y, p.z);
+        shrub.name = bed.id + "-lantana";
+        shrub.traverse((o) => { o.userData.noDrape = true; });
+        scene.add(shrub);
+      }
     }
     else for (let s = s0 + 0.8; s < s1 - 0.4; s += 1.6) shrubs.push(lane(s, (o0 + o1) / 2 - 0.1, y, 0.6));
   }

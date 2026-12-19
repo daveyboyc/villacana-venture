@@ -181,6 +181,58 @@ export function roundClippedTree(o: { trunk: number; crown: number; crownHeight:
 }
 
 /**
+ * Mature southern magnolia in the hedged bed east of the Elena north mouth (IMG_2514, IMG_2198, IMG_2455):
+ * grey trunk, dense glossy crown, rusty seed cones, and limbs reaching toward `reach` (map xz).
+ * Crown radius is `crown / 2`; the canopy is meant to overhang the lane and the CALLE DE ELENA wall.
+ * Leaf count is capped so Show details stays usable on a phone.
+ */
+export function magnoliaTree(o: { trunk: number; crown: number; crownHeight: number; seed: number; reach?: [number, number] }): THREE.Group {
+  const rng = seeded(o.seed), f = new Foliage(rng);
+  const bark = new THREE.MeshStandardMaterial({ color: "#6a675c", roughness: 0.92 });
+  const lean = new THREE.Vector3((rng() - 0.5) * 0.08, 1, (rng() - 0.5) * 0.08).normalize();
+  const trunkH = o.trunk + 0.35;
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, trunkH, 10), bark);
+  trunk.position.copy(lean.clone().multiplyScalar(trunkH / 2));
+  trunk.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), lean);
+  trunk.castShadow = true; f.add(trunk);
+  const fork = lean.clone().multiplyScalar(o.trunk);
+  const reach = o.reach ?? [-1, 0], rl = Math.hypot(reach[0], reach[1]) || 1;
+  const rx = reach[0] / rl, rz = reach[1] / rl;
+  for (let i = 0; i < 6; i++) {
+    const towardWall = i === 0;
+    const a = towardWall ? Math.atan2(rz, rx) : (i * Math.PI * 2) / 6 + rng() * 0.4;
+    const len = towardWall ? o.crown * 0.46 : 0.7 + rng() * 0.45;
+    const tip = fork.clone().add(new THREE.Vector3(Math.cos(a) * len, 0.55 + rng() * 0.4, Math.sin(a) * len));
+    const l = tip.distanceTo(fork), b = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.065, l, 6), bark);
+    b.position.copy(fork.clone().add(tip).multiplyScalar(0.5));
+    b.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tip.clone().sub(fork).normalize());
+    b.castShadow = true; f.add(b);
+  }
+  const crownCentre = fork.clone();
+  crownCentre.x += rx * o.crown * 0.1; crownCentre.z += rz * o.crown * 0.1;
+  // Interior close to the photographed canopy shade, so gaps between leaves stay green.
+  const { mesh, surface } = hull(o.crown / 2, o.crownHeight, o.crown / 2, 2.15, rng, "#3a4a32", 0.08);
+  mesh.position.copy(crownCentre).setY(o.trunk - o.crownHeight * 0.06); f.add(mesh);
+  // Photo greens: canopy shade about #515c41 / #4a5533; undersides a little rustier.
+  const greens = ["#3d4a32", "#4a5533", "#515c41", "#5a6644", "#2f3a28", "#6a5a38"];
+  const area = Math.PI * o.crown * (o.crownHeight + o.crown / 2);
+  for (let i = 0, n = Math.min(7200, Math.round(area * 95)); i < n; i++) {
+    const [u, v] = sampleUV(rng, -0.7), { q, n: nn } = surface(u, v, 1.0 + rng() * 0.08);
+    q.add(mesh.position);
+    nn.add(new THREE.Vector3((rng() - 0.5) * 0.85, (rng() - 0.1) * 0.7, (rng() - 0.5) * 0.85)).normalize();
+    const k = 0.85 + rng() * 0.45;
+    f.leaf("glossy", q, nn, [0.22 * k, 0.1 * k], tone(greens[Math.floor(rng() * greens.length)], rng, 0.1));
+  }
+  const cones = ["#8a5a2b", "#a0703a", "#6f4a26", "#9a6840"];
+  for (let i = 0; i < 36; i++) {
+    const [u, v] = sampleUV(rng, 0.0), { q, n: nn } = surface(u, v, 1.05);
+    q.add(mesh.position);
+    f.leaf("petal", q, nn, [0.09, 0.05], cones[Math.floor(rng() * cones.length)]);
+  }
+  return f.build("magnolia-tree");
+}
+
+/**
  * Shrubs and climbers grown up against a wall: leaves in a shallow layer over the face with a ragged top,
  * and white star flowers (jasmine), or bracts in `flowerColour` (bougainvillea). x along the wall, z out from it (0 at the wall), y up.
  */

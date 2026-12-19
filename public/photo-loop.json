@@ -1335,10 +1335,10 @@
    "id": "elena",
    "name": "Calle Elena",
    "counts": {
-    "ready": 10,
+    "ready": 9,
     "needs-evidence": 1,
     "needs-source-access": 0,
-    "awaiting-review": 1,
+    "awaiting-review": 2,
     "accepted": 0
    },
    "discrepancies": [
@@ -1602,7 +1602,7 @@
      "area": "elena",
      "kind": "completeness",
      "task": "elena-north-corner",
-     "status": "open",
+     "status": "fixed",
      "requests": [],
      "description": "The magnolia with seed cones whose crown shows over the CALLE DE ELENA wall (IMG_2455, IMG_2965) stands in the hedged tree bed east of the Elena north mouth (bearing about 283 degrees from IMG_2455's fitted camera, against 289 for elena-north-tree-bed-2), above its lantana; its limbs reach west over the wall and it is most likely the dark canopy over the corner pocket on the aerial. The model has a pollarded tree there. A tree first placed inside the corner patio was removed in the detail review: the house's south gallery shows clear above the wall where it stood.",
      "sources": [
@@ -1613,8 +1613,23 @@
      "features": [
       "elena_north.json:elena-north-tree-bed-2"
      ],
-     "state": "ready",
-     "blockers": []
+     "resolution": "19 Dec 2026: elena-north-tree-bed-2 planting changed from pollarded to a mature magnolia over scattered lantana (IMG_2514, IMG_2197, IMG_2198, IMG_2455, IMG_2965). Ring unchanged. Trunk stays at the bed centre; exact offset is not measurable without a solved camera (evidence request elena-north-tree-bed-2-magnolia-trunk). Crown width 8.6 m is estimated so limbs reach the patio wall 4.2 m west. Pin renders of the cited photos stand in walls or miss the photographed station, so they are not-comparable. Independent appearance review is still required before closure. See docs/reviews/elena-north-tree-bed-2-magnolia.",
+     "state": "awaiting-review",
+     "blockers": [
+      "a different reviewer must inspect the actual sources and comparisons",
+      "review needs date, accepted decision and notes",
+      "review packet digest missing or changed; independent reviewer must attest this exact packet",
+      "review must inspect every declared source at full size",
+      "acceptance snapshot missing or stale; re-render and re-review",
+      "render: file paths must be relative to the public repository",
+      "comparison: file paths must be relative to the public repository",
+      "overlay: file paths must be relative to the public repository",
+      "placement requires two solved photo cameras, or one solved camera plus the aerial",
+      "elena_north.json:elena-north-tree-bed-2: current placement approval is required",
+      "elena_north.json:elena-north-tree-bed-2: no placement review IDs",
+      "elena_north.json:elena-north-tree-bed-2: placement tolerance exceeds 0.3 m or is absent",
+      "all appearance checklist items must pass in Inspect Details"
+     ]
     }
    ],
    "requests": [
@@ -1633,6 +1648,24 @@
       "IMG_2360.jpg",
       "IMG_2799.jpg",
       "IMG_2800.jpg",
+      "map:ground"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "elena-north-tree-bed-2-magnolia-trunk",
+     "area": "elena",
+     "kind": "photo",
+     "ask": "A ground photo that can be solved, showing the magnolia trunk in the hedged bed east of the Elena north mouth (elena-north-tree-bed-2) together with the bed kerb and a registry house corner or the CALLE DE ELENA wall. Stand in the mouth or on the lane beside the bed, about (-146.2, 51.4), and face the trunk so the kerb corners are in frame. A roof shot will not do: the trunk is under the canopy.",
+     "why": "IMG_2514 shows the trunk inside the hedged bed, but the camera is not solved, and the aerial shows only canopy. The trunk is left at the bed centre, the same station as the former pollarded tree. A solved view is needed before moving it.",
+     "features": [
+      "elena_north.json:elena-north-tree-bed-2"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2197.jpg",
+      "IMG_2198.jpg",
+      "IMG_2514.jpg",
       "map:ground"
      ],
      "state": "open"
@@ -7168,10 +7201,10 @@
    "id": "whole-resort",
    "name": "The whole resort",
    "counts": {
-    "ready": 22,
+    "ready": 21,
     "needs-evidence": 17,
     "needs-source-access": 0,
-    "awaiting-review": 5,
+    "awaiting-review": 6,
     "accepted": 0
    },
    "discrepancies": [
@@ -7802,7 +7835,7 @@
      "area": "elena",
      "kind": "completeness",
      "task": "elena-north-corner",
-     "status": "open",
+     "status": "fixed",
      "requests": [],
      "description": "The magnolia with seed cones whose crown shows over the CALLE DE ELENA wall (IMG_2455, IMG_2965) stands in the hedged tree bed east of the Elena north mouth (bearing about 283 degrees from IMG_2455's fitted camera, against 289 for elena-north-tree-bed-2), above its lantana; its limbs reach west over the wall and it is most likely the dark canopy over the corner pocket on the aerial. The model has a pollarded tree there. A tree first placed inside the corner patio was removed in the detail review: the house's south gallery shows clear above the wall where it stood.",
      "sources": [
@@ -7813,8 +7846,23 @@
      "features": [
       "elena_north.json:elena-north-tree-bed-2"
      ],
-     "state": "ready",
-     "blockers": []
+     "resolution": "19 Dec 2026: elena-north-tree-bed-2 planting changed from pollarded to a mature magnolia over scattered lantana (IMG_2514, IMG_2197, IMG_2198, IMG_2455, IMG_2965). Ring unchanged. Trunk stays at the bed centre; exact offset is not measurable without a solved camera (evidence request elena-north-tree-bed-2-magnolia-trunk). Crown width 8.6 m is estimated so limbs reach the patio wall 4.2 m west. Pin renders of the cited photos stand in walls or miss the photographed station, so they are not-comparable. Independent appearance review is still required before closure. See docs/reviews/elena-north-tree-bed-2-magnolia.",
+     "state": "awaiting-review",
+     "blockers": [
+      "a different reviewer must inspect the actual sources and comparisons",
+      "review needs date, accepted decision and notes",
+      "review packet digest missing or changed; independent reviewer must attest this exact packet",
+      "review must inspect every declared source at full size",
+      "acceptance snapshot missing or stale; re-render and re-review",
+      "render: file paths must be relative to the public repository",
+      "comparison: file paths must be relative to the public repository",
+      "overlay: file paths must be relative to the public repository",
+      "placement requires two solved photo cameras, or one solved camera plus the aerial",
+      "elena_north.json:elena-north-tree-bed-2: current placement approval is required",
+      "elena_north.json:elena-north-tree-bed-2: no placement review IDs",
+      "elena_north.json:elena-north-tree-bed-2: placement tolerance exceeds 0.3 m or is absent",
+      "all appearance checklist items must pass in Inspect Details"
+     ]
     },
     {
      "id": "picasso-car-park-long-wall-missing",
@@ -8526,6 +8574,24 @@
       "IMG_2360.jpg",
       "IMG_2799.jpg",
       "IMG_2800.jpg",
+      "map:ground"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "elena-north-tree-bed-2-magnolia-trunk",
+     "area": "elena",
+     "kind": "photo",
+     "ask": "A ground photo that can be solved, showing the magnolia trunk in the hedged bed east of the Elena north mouth (elena-north-tree-bed-2) together with the bed kerb and a registry house corner or the CALLE DE ELENA wall. Stand in the mouth or on the lane beside the bed, about (-146.2, 51.4), and face the trunk so the kerb corners are in frame. A roof shot will not do: the trunk is under the canopy.",
+     "why": "IMG_2514 shows the trunk inside the hedged bed, but the camera is not solved, and the aerial shows only canopy. The trunk is left at the bed centre, the same station as the former pollarded tree. A solved view is needed before moving it.",
+     "features": [
+      "elena_north.json:elena-north-tree-bed-2"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2197.jpg",
+      "IMG_2198.jpg",
+      "IMG_2514.jpg",
       "map:ground"
      ],
      "state": "open"

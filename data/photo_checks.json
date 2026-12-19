@@ -2241,6 +2241,61 @@
    "result": "differs",
    "followUp": "picasso-bin-store-service-road",
    "notes": "From the corrected pin in the middle of the yard (moved 0.5 m off the container row after independent review; the first after render stood in line with the row and had a container blocking the view): the container row recedes along the left wall at an angle and the far wall's centre is near mid-frame, as in the photo; the grey plinth band on all three faces, the warm terrazzo floor and drain, the black lantern on its scrolled bracket high on the right-hand wall near the far end, and the bougainvillea over the left wall's top agree. The photo may show a fifth container across the far wall (open question; the model keeps Dave's four). The floor is drawn at the doorway's sill (picasso-bin-yard-floor-level). The far wall stands about 8.8 m from the camera in the model against about 7 m in the photo, so the containers and lantern sit further away (discrepancy picasso-bin-yard-far-wall, photo request picasso-bin-store-front). A photographic diagnostic, not placement approval."
+  },
+  {
+   "task": "elena-north-corner",
+   "checked": "2026-12-19",
+   "by": "Grok",
+   "feature": "elena_north.json:elena-north-tree-bed-2",
+   "photo": "IMG_2514.jpg",
+   "before": "docs/reviews/elena-north-tree-bed-2-magnolia/before/IMG_2514-details.png",
+   "render": "docs/reviews/elena-north-tree-bed-2-magnolia/after/IMG_2514-details.png",
+   "result": "not-comparable",
+   "notes": "The photo shows the hedged bed, grey magnolia trunk and crown from the mouth. The unsolved pin stands inside a wall, so the render is a blank plaster face. Inspect details from the bed and the Cervantes mouth show the magnolia and lantana; those views are not this photo's camera. Not placement approval."
+  },
+  {
+   "task": "elena-north-corner",
+   "checked": "2026-12-19",
+   "by": "Grok",
+   "feature": "elena_north.json:elena-north-tree-bed-2",
+   "photo": "IMG_2198.jpg",
+   "before": "docs/reviews/elena-north-tree-bed-2-magnolia/before/IMG_2198-details.png",
+   "render": "docs/reviews/elena-north-tree-bed-2-magnolia/after/IMG_2198-details.png",
+   "result": "not-comparable",
+   "notes": "The photo looks along the lane at the spreading magnolia, hedge and lantana. The pin stands against the bed, so the before render is a pollard trunk and the after render is the magnolia trunk and crown underside. The photographed station and heading are not reproduced. Not placement approval."
+  },
+  {
+   "task": "elena-north-corner",
+   "checked": "2026-12-19",
+   "by": "Grok",
+   "feature": "elena_north.json:elena-north-tree-bed-2",
+   "photo": "IMG_2197.jpg",
+   "before": "docs/reviews/elena-north-tree-bed-2-magnolia/before/IMG_2197-details.png",
+   "render": "docs/reviews/elena-north-tree-bed-2-magnolia/after/IMG_2197-details.png",
+   "result": "not-comparable",
+   "notes": "The photo looks along Elena north with lantana and magnolia canopy on the left. The pin stands inside a wall, so both renders are a blank plaster face. Not placement approval."
+  },
+  {
+   "task": "elena-north-corner",
+   "checked": "2026-12-19",
+   "by": "Grok",
+   "feature": "elena_north.json:elena-north-tree-bed-2",
+   "photo": "IMG_2455.jpg",
+   "before": "docs/reviews/elena-north-tree-bed-2-magnolia/before/IMG_2455-details.png",
+   "render": "docs/reviews/elena-north-tree-bed-2-magnolia/after/IMG_2455-details.png",
+   "result": "not-comparable",
+   "notes": "The photo shows the magnolia crown and seed cones over the CALLE DE ELENA wall, with lantana in the Cervantes-side bed. The fitted pin stands on Cervantes looking at the corner bed; the after render is under the new crown. The photographed station is not reproduced. Not placement approval."
+  },
+  {
+   "task": "elena-north-corner",
+   "checked": "2026-12-19",
+   "by": "Grok",
+   "feature": "elena_north.json:elena-north-tree-bed-2",
+   "photo": "IMG_2965.jpg",
+   "before": "docs/reviews/elena-north-tree-bed-2-magnolia/before/IMG_2965-details.png",
+   "render": "docs/reviews/elena-north-tree-bed-2-magnolia/after/IMG_2965-details.png",
+   "result": "not-comparable",
+   "notes": "The photo looks west along Cervantes toward the mouth, with the magnolia crown over the wall. The pin stands inside a structure, so the render looks through a doorway at bougainvillea. The after render adds crown leaves at the top of that frame. Not placement approval."
   }
  ],
  "legacyUnchecked": [

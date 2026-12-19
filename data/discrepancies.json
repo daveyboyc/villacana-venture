@@ -492,7 +492,7 @@
       "area": "elena",
       "kind": "completeness",
       "task": "elena-north-corner",
-      "status": "open",
+      "status": "fixed",
       "requests": [],
       "description": "The magnolia with seed cones whose crown shows over the CALLE DE ELENA wall (IMG_2455, IMG_2965) stands in the hedged tree bed east of the Elena north mouth (bearing about 283 degrees from IMG_2455's fitted camera, against 289 for elena-north-tree-bed-2), above its lantana; its limbs reach west over the wall and it is most likely the dark canopy over the corner pocket on the aerial. The model has a pollarded tree there. A tree first placed inside the corner patio was removed in the detail review: the house's south gallery shows clear above the wall where it stood.",
       "sources": [
@@ -502,7 +502,8 @@
       ],
       "features": [
         "elena_north.json:elena-north-tree-bed-2"
-      ]
+      ],
+      "resolution": "19 Dec 2026: elena-north-tree-bed-2 planting changed from pollarded to a mature magnolia over scattered lantana (IMG_2514, IMG_2197, IMG_2198, IMG_2455, IMG_2965). Ring unchanged. Trunk stays at the bed centre; exact offset is not measurable without a solved camera (evidence request elena-north-tree-bed-2-magnolia-trunk). Crown width 8.6 m is estimated so limbs reach the patio wall 4.2 m west. Pin renders of the cited photos stand in walls or miss the photographed station, so they are not-comparable. Independent appearance review is still required before closure. See docs/reviews/elena-north-tree-bed-2-magnolia."
     },
     {
       "id": "picasso-car-park-long-wall-missing",
