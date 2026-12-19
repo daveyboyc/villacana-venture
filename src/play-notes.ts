@@ -8,15 +8,19 @@ import {
   type HighlightTool,
 } from "./play-notes-canvas";
 import {
+  bootstrapRelayFromUrl,
   buildAgentPrompt,
   deleteNoteLocal,
+  effectiveSyncMode,
+  isDirectConfigured,
   isGitHubConfigured,
+  isRelayConfigured,
   listNotesLocal,
-  loadGitHubConfig,
   makeNoteId,
   saveGitHubConfig,
   saveNoteLocal,
   testGitHubConnection,
+  testRelayConnection,
   uploadNoteToGitHub,
   type GitHubSyncConfig,
   type HighlightShape,
@@ -227,7 +231,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   let currentSnapshot: PlayNotesContextSnapshot | null = null;
   let raycastTargets: THREE.Object3D[] | null = null;
   let notes: StoredPlayNote[] = [];
-  let config: GitHubSyncConfig = loadGitHubConfig();
+  let config: GitHubSyncConfig = bootstrapRelayFromUrl();
   let toastTimer: number | null = null;
   let lastAreaUpdate = 0;
 
@@ -328,7 +332,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       </header>
       <nav class="pn-tabs" role="tablist">
         <button id="pn-tab-notes" type="button" role="tab" aria-selected="true">Saved Notes</button>
-        <button id="pn-tab-github" type="button" role="tab" aria-selected="false">GitHub Sync</button>
+        <button id="pn-tab-github" type="button" role="tab" aria-selected="false">Auto-Sync</button>
       </nav>
       <section id="pn-panel-notes" class="pn-panel">
         <div class="pn-panel-toolbar">
@@ -338,43 +342,70 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
         <div id="pn-notes-list" class="pn-notes-list"></div>
       </section>
       <section id="pn-panel-github" class="pn-panel" hidden>
-        <form id="pn-gh-form" class="pn-gh-form">
+        <form id="pn-relay-form" class="pn-gh-form">
           <p class="pn-gh-help">
-            Notes autosave to a folder in GitHub as <code>annotated.png</code>, <code>clean.png</code>,
-            <code>note.json</code>, and <code>README.md</code>.
-            Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained GitHub token</a>
-            scoped to this repo with <strong>Contents: Read and write</strong>. Stored only in this browser.
+            <strong>Automatic push to GitHub (recommended — no token in browser):</strong>
+            Deploy <code>integrations/play-notes-relay/relay.ts</code> free on
+            <a href="https://dash.deno.com" target="_blank" rel="noopener">Deno Deploy</a>
+            and paste its URL once. Every saved note then pushes straight into
+            <code>feedback/play-notes/</code>.
           </p>
           <label>
-            <span>Repository (owner / repo)</span>
-            <div class="pn-gh-row">
-              <input id="pn-gh-owner" name="owner" type="text" required placeholder="daveyboyc" />
-              <input id="pn-gh-repo" name="repo" type="text" required placeholder="villacana-venture" />
-            </div>
+            <span>Deno Deploy Relay URL</span>
+            <input id="pn-relay-url" name="relayUrl" type="url" inputmode="url" placeholder="https://villacana-play-notes.deno.dev" />
           </label>
-          <div class="pn-gh-row">
-            <label>
-              <span>Branch</span>
-              <input id="pn-gh-branch" name="branch" type="text" required placeholder="main" />
-            </label>
-            <label>
-              <span>Folder path</span>
-              <input id="pn-gh-folder" name="folder" type="text" required placeholder="feedback/play-notes" />
-            </label>
-          </div>
           <label>
-            <span>GitHub token (fine-grained PAT)</span>
+            <span>Passcode (only if PLAY_NOTES_PASSCODE is set on Deno)</span>
             <div class="pn-gh-token-row">
-              <input id="pn-gh-token" name="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" />
-              <button id="pn-gh-toggle-token" type="button">Show</button>
+              <input id="pn-relay-passcode" name="passcode" type="password" autocomplete="off" spellcheck="false" placeholder="Optional short PIN / passphrase" />
+              <button id="pn-relay-toggle-pass" type="button">Show</button>
             </div>
           </label>
           <div class="pn-gh-actions">
-            <button id="pn-gh-save" type="submit" class="pn-primary">Save &amp; Test</button>
-            <button id="pn-gh-clear-token" type="button">Clear token</button>
+            <button id="pn-relay-save" type="submit" class="pn-primary">Connect &amp; Test</button>
+            <button id="pn-relay-clear" type="button">Clear</button>
           </div>
-          <p id="pn-gh-status" class="pn-gh-status" role="status"></p>
+          <p id="pn-relay-status" class="pn-gh-status" role="status"></p>
         </form>
+        <details id="pn-direct-details" class="pn-advanced">
+          <summary>Advanced: Direct GitHub PAT (without relay)</summary>
+          <form id="pn-gh-form" class="pn-gh-form">
+            <p class="pn-gh-help">
+              Alternative if you don't use a relay: paste a
+              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained GitHub token</a>
+              scoped to this repo with <strong>Contents: Read and write</strong>. Stored only in this browser.
+            </p>
+            <label>
+              <span>Repository (owner / repo)</span>
+              <div class="pn-gh-row">
+                <input id="pn-gh-owner" name="owner" type="text" required placeholder="daveyboyc" />
+                <input id="pn-gh-repo" name="repo" type="text" required placeholder="villacana-venture" />
+              </div>
+            </label>
+            <div class="pn-gh-row">
+              <label>
+                <span>Branch</span>
+                <input id="pn-gh-branch" name="branch" type="text" required placeholder="main" />
+              </label>
+              <label>
+                <span>Folder path</span>
+                <input id="pn-gh-folder" name="folder" type="text" required placeholder="feedback/play-notes" />
+              </label>
+            </div>
+            <label>
+              <span>GitHub token (fine-grained PAT)</span>
+              <div class="pn-gh-token-row">
+                <input id="pn-gh-token" name="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" />
+                <button id="pn-gh-toggle-token" type="button">Show</button>
+              </div>
+            </label>
+            <div class="pn-gh-actions">
+              <button id="pn-gh-save" type="submit" class="pn-primary">Save &amp; Test</button>
+              <button id="pn-gh-clear-token" type="button">Clear token</button>
+            </div>
+            <p id="pn-gh-status" class="pn-gh-status" role="status"></p>
+          </form>
+        </details>
       </section>
     </div>
   `;
@@ -413,6 +444,14 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   const syncAllBtn = q<HTMLButtonElement>(drawer, "#pn-sync-all");
   const copyPromptBtn = q<HTMLButtonElement>(drawer, "#pn-copy-prompt");
   const drawerSubtitleEl = q(drawer, "#pn-drawer-subtitle");
+
+  const relayForm = q<HTMLFormElement>(drawer, "#pn-relay-form");
+  const relayUrlInput = q<HTMLInputElement>(drawer, "#pn-relay-url");
+  const relayPasscodeInput = q<HTMLInputElement>(drawer, "#pn-relay-passcode");
+  const relayTogglePassBtn = q<HTMLButtonElement>(drawer, "#pn-relay-toggle-pass");
+  const relayClearBtn = q<HTMLButtonElement>(drawer, "#pn-relay-clear");
+  const relayStatusEl = q(drawer, "#pn-relay-status");
+  const directDetailsEl = q<HTMLDetailsElement>(drawer, "#pn-direct-details");
 
   const ghForm = q<HTMLFormElement>(drawer, "#pn-gh-form");
   const ghOwnerInput = q<HTMLInputElement>(drawer, "#pn-gh-owner");
@@ -475,9 +514,13 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       ? "synced"
       : "local";
     syncDotEl.dataset.state = state;
-    drawerSubtitleEl.textContent = isGitHubConfigured(config)
-      ? `Syncing to ${config.owner}/${config.repo} (${config.branch}) · ${config.folder}`
-      : "Autosaving locally · connect GitHub to commit to repo";
+    const activeMode = effectiveSyncMode(config);
+    drawerSubtitleEl.textContent =
+      activeMode === "relay"
+        ? `Auto-pushing via relay → ${config.folder}/`
+        : activeMode === "direct"
+        ? `Syncing directly to ${config.owner}/${config.repo} (${config.branch}) · ${config.folder}`
+        : "Autosaving locally · connect Deno Deploy relay to auto-push";
     const pendingCount = notes.filter((n) => n.syncState === "local" || n.syncState === "error").length;
     syncAllBtn.textContent = pendingCount ? `Sync pending (${pendingCount})` : "All synced";
     syncAllBtn.disabled = pendingCount === 0 || !isGitHubConfigured(config);
@@ -539,17 +582,28 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   }
 
   function populateGithubForm(): void {
+    relayUrlInput.value = config.relayUrl;
+    relayPasscodeInput.value = config.passcode;
+    if (isRelayConfigured(config)) {
+      relayStatusEl.dataset.kind = "ok";
+      relayStatusEl.textContent = `Relay connected: ${config.relayUrl} → ${config.folder}/`;
+    } else {
+      relayStatusEl.dataset.kind = "info";
+      relayStatusEl.textContent = "Paste your Deno Deploy relay URL above to auto-push every note to GitHub.";
+    }
+
     ghOwnerInput.value = config.owner;
     ghRepoInput.value = config.repo;
     ghBranchInput.value = config.branch;
     ghFolderInput.value = config.folder;
     ghTokenInput.value = config.token;
-    if (isGitHubConfigured(config)) {
+    if (isDirectConfigured(config)) {
       ghStatusEl.dataset.kind = "ok";
-      ghStatusEl.textContent = `Configured for ${config.owner}/${config.repo} (${config.branch}) → ${config.folder}/`;
+      ghStatusEl.textContent = `Direct PAT configured for ${config.owner}/${config.repo} (${config.branch}) → ${config.folder}/`;
+      if (!isRelayConfigured(config)) directDetailsEl.open = true;
     } else {
       ghStatusEl.dataset.kind = "info";
-      ghStatusEl.textContent = "Not connected yet — notes autosave locally until a token is added.";
+      ghStatusEl.textContent = "Optional fallback — only needed if not using the Deno Deploy relay.";
     }
   }
 
@@ -992,6 +1046,70 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     { signal }
   );
 
+  relayTogglePassBtn.addEventListener(
+    "click",
+    () => {
+      const showing = relayPasscodeInput.type === "text";
+      relayPasscodeInput.type = showing ? "password" : "text";
+      relayTogglePassBtn.textContent = showing ? "Show" : "Hide";
+    },
+    { signal }
+  );
+
+  relayClearBtn.addEventListener(
+    "click",
+    () => {
+      relayUrlInput.value = "";
+      relayPasscodeInput.value = "";
+      config = saveGitHubConfig({
+        ...config,
+        relayUrl: "",
+        passcode: "",
+        mode: isDirectConfigured(config) ? "direct" : "relay",
+      });
+      populateGithubForm();
+      refreshBadges();
+    },
+    { signal }
+  );
+
+  relayForm.addEventListener(
+    "submit",
+    async (e) => {
+      e.preventDefault();
+      config = saveGitHubConfig({
+        ...config,
+        mode: "relay",
+        relayUrl: relayUrlInput.value,
+        passcode: relayPasscodeInput.value,
+      });
+      refreshBadges();
+      relayStatusEl.dataset.kind = "info";
+      relayStatusEl.textContent = "Testing Deno Deploy relay…";
+      const result = await testRelayConnection(config);
+      if (result.ok) {
+        config = saveGitHubConfig({
+          ...config,
+          owner: result.owner,
+          repo: result.repo,
+          branch: result.branch,
+          folder: result.folder,
+        });
+        relayStatusEl.dataset.kind = "ok";
+        relayStatusEl.textContent = `Connected ✓ (${result.owner}/${result.repo}@${result.branch} → ${result.folder}/, HEAD ${result.headSha.slice(0, 7)})`;
+        refreshBadges();
+        const pending = notes.filter((n) => n.syncState === "local" || n.syncState === "error").length;
+        if (pending > 0) {
+          void syncAllPending();
+        }
+      } else {
+        relayStatusEl.dataset.kind = "error";
+        relayStatusEl.textContent = result.error;
+      }
+    },
+    { signal }
+  );
+
   ghToggleTokenBtn.addEventListener(
     "click",
     () => {
@@ -1006,7 +1124,11 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     "click",
     () => {
       ghTokenInput.value = "";
-      config = saveGitHubConfig({ ...config, token: "" });
+      config = saveGitHubConfig({
+        ...config,
+        token: "",
+        mode: isRelayConfigured(config) ? "relay" : "direct",
+      });
       populateGithubForm();
       refreshBadges();
     },
@@ -1018,6 +1140,8 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     async (e) => {
       e.preventDefault();
       config = saveGitHubConfig({
+        ...config,
+        mode: "direct",
         owner: ghOwnerInput.value,
         repo: ghRepoInput.value,
         branch: ghBranchInput.value,
@@ -1085,12 +1209,15 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     { signal }
   );
 
-  // Hydrate previously autosaved notes from IndexedDB.
+  // Hydrate previously autosaved notes from IndexedDB and auto-push any pending ones if connected.
   void listNotesLocal().then((saved) => {
     if (disposed) return;
     // Any note left in "syncing" from a closed tab returns to "local" so it can be retried.
     notes = saved.map((n) => (n.syncState === "syncing" ? { ...n, syncState: "local" } : n));
     renderNotesList();
+    if (isGitHubConfigured(config) && notes.some((n) => n.syncState === "local")) {
+      void syncAllPending();
+    }
   });
 
   function updateHudReadout(): void {

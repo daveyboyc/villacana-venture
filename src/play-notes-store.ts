@@ -1,10 +1,13 @@
 /**
- * Persistent storage and GitHub folder sync for Play mode annotation notes.
+ * Persistent storage and automatic GitHub folder sync for Play mode notes.
  *
  * Every capture autosaves immediately to IndexedDB so nothing is lost on flaky
- * connections or mobile browsers, then commits atomically via the GitHub Git
- * Data API into `<folder>/<note-id>/` (annotated.png, clean.png, note.json,
- * README.md) so agents can pull and act on the note directly from the repo.
+ * connections or mobile browsers, then pushes automatically to
+ * `feedback/play-notes/<note-id>/` (annotated.png, clean.png, note.json,
+ * README.md) via either:
+ *   1. The free Deno Deploy relay (`integrations/play-notes-relay/relay.ts`) —
+ *      zero GitHub tokens in any browser; works automatically across devices.
+ *   2. Direct GitHub Git Data API fallback (optional fine-grained PAT).
  */
 
 export type HighlightShape =
@@ -63,6 +66,7 @@ export type PlayNoteMetadata = {
 };
 
 export type SyncState = "local" | "syncing" | "synced" | "error";
+export type SyncMode = "relay" | "direct";
 
 export type StoredPlayNote = {
   id: string;
@@ -77,6 +81,9 @@ export type StoredPlayNote = {
 };
 
 export type GitHubSyncConfig = {
+  mode: SyncMode;
+  relayUrl: string;
+  passcode: string;
   owner: string;
   repo: string;
   branch: string;
@@ -84,7 +91,14 @@ export type GitHubSyncConfig = {
   token: string;
 };
 
+const BUILD_RELAY_URL = String(
+  (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_PLAY_NOTES_RELAY_URL ?? ""
+).trim();
+
 export const DEFAULT_GITHUB_CONFIG: GitHubSyncConfig = {
+  mode: "relay",
+  relayUrl: BUILD_RELAY_URL,
+  passcode: "",
   owner: "daveyboyc",
   repo: "villacana-venture",
   branch: "main",
@@ -104,30 +118,59 @@ export function normalizeFolder(folder: string): string {
   return cleaned || DEFAULT_GITHUB_CONFIG.folder;
 }
 
+export function normalizeRelayUrl(url: string): string {
+  const trimmed = url.trim().replace(/\/+$/, "");
+  if (!trimmed) return "";
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+    return parsed.origin + parsed.pathname.replace(/\/+$/, "");
+  } catch {
+    return "";
+  }
+}
+
 export function loadGitHubConfig(): GitHubSyncConfig {
   try {
     const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_GITHUB_CONFIG };
+    if (!raw) return { ...DEFAULT_GITHUB_CONFIG, relayUrl: normalizeRelayUrl(BUILD_RELAY_URL) };
     const parsed = JSON.parse(raw) as Partial<GitHubSyncConfig>;
+    const savedRelay = normalizeRelayUrl(parsed.relayUrl ?? "");
+    const relayUrl = savedRelay || normalizeRelayUrl(BUILD_RELAY_URL);
+    const token = (parsed.token ?? "").trim();
+    const mode: SyncMode =
+      parsed.mode === "direct" || parsed.mode === "relay"
+        ? parsed.mode
+        : !relayUrl && token
+        ? "direct"
+        : "relay";
     return {
+      mode,
+      relayUrl,
+      passcode: (parsed.passcode ?? "").trim(),
       owner: (parsed.owner ?? DEFAULT_GITHUB_CONFIG.owner).trim() || DEFAULT_GITHUB_CONFIG.owner,
       repo: (parsed.repo ?? DEFAULT_GITHUB_CONFIG.repo).trim() || DEFAULT_GITHUB_CONFIG.repo,
       branch: (parsed.branch ?? DEFAULT_GITHUB_CONFIG.branch).trim() || DEFAULT_GITHUB_CONFIG.branch,
       folder: normalizeFolder(parsed.folder ?? DEFAULT_GITHUB_CONFIG.folder),
-      token: (parsed.token ?? "").trim(),
+      token,
     };
   } catch {
-    return { ...DEFAULT_GITHUB_CONFIG };
+    return { ...DEFAULT_GITHUB_CONFIG, relayUrl: normalizeRelayUrl(BUILD_RELAY_URL) };
   }
 }
 
-export function saveGitHubConfig(config: GitHubSyncConfig): GitHubSyncConfig {
+export function saveGitHubConfig(config: Partial<GitHubSyncConfig>): GitHubSyncConfig {
+  const current = loadGitHubConfig();
+  const merged = { ...current, ...config };
   const clean: GitHubSyncConfig = {
-    owner: config.owner.trim() || DEFAULT_GITHUB_CONFIG.owner,
-    repo: config.repo.trim() || DEFAULT_GITHUB_CONFIG.repo,
-    branch: config.branch.trim() || DEFAULT_GITHUB_CONFIG.branch,
-    folder: normalizeFolder(config.folder),
-    token: config.token.trim(),
+    mode: merged.mode === "direct" ? "direct" : "relay",
+    relayUrl: normalizeRelayUrl(merged.relayUrl ?? ""),
+    passcode: (merged.passcode ?? "").trim(),
+    owner: (merged.owner ?? DEFAULT_GITHUB_CONFIG.owner).trim() || DEFAULT_GITHUB_CONFIG.owner,
+    repo: (merged.repo ?? DEFAULT_GITHUB_CONFIG.repo).trim() || DEFAULT_GITHUB_CONFIG.repo,
+    branch: (merged.branch ?? DEFAULT_GITHUB_CONFIG.branch).trim() || DEFAULT_GITHUB_CONFIG.branch,
+    folder: normalizeFolder(merged.folder ?? DEFAULT_GITHUB_CONFIG.folder),
+    token: (merged.token ?? "").trim(),
   };
   try {
     localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(clean));
@@ -137,8 +180,70 @@ export function saveGitHubConfig(config: GitHubSyncConfig): GitHubSyncConfig {
   return clean;
 }
 
-export function isGitHubConfigured(config: GitHubSyncConfig): boolean {
+/**
+ * Allows one-click per-device relay onboarding via `?relay=https://...`
+ * (and optional `&passcode=...`), saving to localStorage and cleaning the URL.
+ */
+export function bootstrapRelayFromUrl(): GitHubSyncConfig {
+  let config = loadGitHubConfig();
+  try {
+    const url = new URL(window.location.href);
+    const relayParam = url.searchParams.get("relay");
+    const passcodeParam = url.searchParams.get("passcode");
+    let changed = false;
+    if (relayParam) {
+      const normalized = normalizeRelayUrl(relayParam);
+      if (normalized) {
+        config = saveGitHubConfig({
+          ...config,
+          mode: "relay",
+          relayUrl: normalized,
+          ...(passcodeParam !== null ? { passcode: passcodeParam.trim() } : {}),
+        });
+        changed = true;
+      }
+      url.searchParams.delete("relay");
+    }
+    if (passcodeParam !== null) {
+      if (!changed) {
+        config = saveGitHubConfig({ ...config, passcode: passcodeParam.trim() });
+        changed = true;
+      }
+      url.searchParams.delete("passcode");
+    }
+    if (changed) {
+      window.history.replaceState(null, "", url);
+    }
+  } catch {
+    // Ignore invalid URL environments.
+  }
+  return config;
+}
+
+export function isRelayConfigured(config: GitHubSyncConfig): boolean {
+  return Boolean(normalizeRelayUrl(config.relayUrl));
+}
+
+export function isDirectConfigured(config: GitHubSyncConfig): boolean {
   return Boolean(config.owner && config.repo && config.branch && config.token);
+}
+
+export function isGitHubConfigured(config: GitHubSyncConfig): boolean {
+  if (config.mode === "relay") {
+    return isRelayConfigured(config) || isDirectConfigured(config);
+  }
+  return isDirectConfigured(config) || isRelayConfigured(config);
+}
+
+export function effectiveSyncMode(config: GitHubSyncConfig): SyncMode | null {
+  if (config.mode === "relay") {
+    if (isRelayConfigured(config)) return "relay";
+    if (isDirectConfigured(config)) return "direct";
+    return null;
+  }
+  if (isDirectConfigured(config)) return "direct";
+  if (isRelayConfigured(config)) return "relay";
+  return null;
 }
 
 export function makeNoteId(areaId: string, now = new Date()): string {
@@ -327,11 +432,53 @@ async function ghRequest<T>({ config, path, method = "GET", body, fetchImpl = fe
   return { status: res.status, data: data as T };
 }
 
+export async function testRelayConnection(
+  config: GitHubSyncConfig,
+  fetchImpl: typeof fetch = fetch
+): Promise<
+  | { ok: true; headSha: string; owner: string; repo: string; branch: string; folder: string; requiresPasscode: boolean }
+  | { ok: false; error: string }
+> {
+  const relayUrl = normalizeRelayUrl(config.relayUrl);
+  if (!relayUrl) {
+    return { ok: false, error: "Enter your Deno Deploy relay URL (e.g. https://villacana-play-notes.deno.dev)." };
+  }
+  try {
+    const headers: Record<string, string> = {};
+    if (config.passcode) headers["X-Play-Notes-Passcode"] = config.passcode;
+    const res = await fetchImpl(`${relayUrl}/health?check=1`, { headers });
+    const data = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      error?: string;
+      headSha?: string;
+      owner?: string;
+      repo?: string;
+      branch?: string;
+      folder?: string;
+      requiresPasscode?: boolean;
+    };
+    if (!res.ok || !data.ok) {
+      return { ok: false, error: data.error || `Relay returned HTTP ${res.status}` };
+    }
+    return {
+      ok: true,
+      headSha: data.headSha || "",
+      owner: data.owner || config.owner,
+      repo: data.repo || config.repo,
+      branch: data.branch || config.branch,
+      folder: data.folder || config.folder,
+      requiresPasscode: Boolean(data.requiresPasscode),
+    };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
 export async function testGitHubConnection(
   config: GitHubSyncConfig,
   fetchImpl: typeof fetch = fetch
 ): Promise<{ ok: true; headSha: string; canPush: boolean } | { ok: false; error: string }> {
-  if (!isGitHubConfigured(config)) {
+  if (!isDirectConfigured(config)) {
     return { ok: false, error: "Enter owner, repo, branch, and a GitHub token." };
   }
   try {
@@ -366,10 +513,157 @@ export type UploadResult = {
 
 let uploadChain: Promise<unknown> = Promise.resolve();
 
+async function runRelayUpload(
+  note: StoredPlayNote,
+  config: GitHubSyncConfig,
+  fetchImpl: typeof fetch
+): Promise<UploadResult> {
+  const relayUrl = normalizeRelayUrl(config.relayUrl);
+  if (!relayUrl) throw new Error("Relay URL is not configured.");
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (config.passcode) headers["X-Play-Notes-Passcode"] = config.passcode;
+
+  const res = await fetchImpl(`${relayUrl}/api/notes`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      id: note.id,
+      meta: note.meta,
+      annotatedBase64: stripDataUrlBase64(note.annotatedDataUrl),
+      cleanBase64: stripDataUrlBase64(note.cleanDataUrl),
+      readme: buildNoteReadme(note.meta),
+    }),
+  });
+  const data = (await res.json().catch(() => ({}))) as {
+    ok?: boolean;
+    error?: string;
+    githubPath?: string;
+    githubUrl?: string;
+    commitSha?: string;
+  };
+  if (!res.ok || !data.ok || !data.githubPath || !data.githubUrl || !data.commitSha) {
+    throw new Error(data.error || `Relay HTTP ${res.status}`);
+  }
+  return {
+    githubPath: data.githubPath,
+    githubUrl: data.githubUrl,
+    commitSha: data.commitSha,
+  };
+}
+
+async function runDirectGitHubUpload(
+  note: StoredPlayNote,
+  config: GitHubSyncConfig,
+  fetchImpl: typeof fetch
+): Promise<UploadResult> {
+  if (!isDirectConfigured(config)) {
+    throw new Error("GitHub sync is not configured (missing relay URL or token).");
+  }
+  const folder = normalizeFolder(config.folder);
+  const dirPath = `${folder}/${note.id}`;
+  const noteJson = JSON.stringify(note.meta, null, 2) + "\n";
+  const readmeMd = buildNoteReadme(note.meta);
+  const annotatedB64 = stripDataUrlBase64(note.annotatedDataUrl);
+  const cleanB64 = stripDataUrlBase64(note.cleanDataUrl);
+
+  const [annotatedBlob, cleanBlob, noteBlob, readmeBlob] = await Promise.all([
+    ghRequest<{ sha: string }>({
+      config,
+      path: "/git/blobs",
+      method: "POST",
+      body: { content: annotatedB64, encoding: "base64" },
+      fetchImpl,
+    }),
+    ghRequest<{ sha: string }>({
+      config,
+      path: "/git/blobs",
+      method: "POST",
+      body: { content: cleanB64, encoding: "base64" },
+      fetchImpl,
+    }),
+    ghRequest<{ sha: string }>({
+      config,
+      path: "/git/blobs",
+      method: "POST",
+      body: { content: noteJson, encoding: "utf-8" },
+      fetchImpl,
+    }),
+    ghRequest<{ sha: string }>({
+      config,
+      path: "/git/blobs",
+      method: "POST",
+      body: { content: readmeMd, encoding: "utf-8" },
+      fetchImpl,
+    }),
+  ]);
+
+  const shortComment = note.meta.comment.replace(/\s+/g, " ").trim().slice(0, 68) || "visual feedback";
+  const commitMessage = `play-note(${note.meta.area.id}): ${shortComment}`;
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const ref = await ghRequest<{ object: { sha: string } }>({
+      config,
+      path: `/git/ref/heads/${encodeURIComponent(config.branch)}`,
+      fetchImpl,
+    });
+    const headSha = ref.data.object.sha;
+    const headCommit = await ghRequest<{ tree: { sha: string } }>({
+      config,
+      path: `/git/commits/${headSha}`,
+      fetchImpl,
+    });
+    const tree = await ghRequest<{ sha: string }>({
+      config,
+      path: "/git/trees",
+      method: "POST",
+      body: {
+        base_tree: headCommit.data.tree.sha,
+        tree: [
+          { path: `${dirPath}/annotated.png`, mode: "100644", type: "blob", sha: annotatedBlob.data.sha },
+          { path: `${dirPath}/clean.png`, mode: "100644", type: "blob", sha: cleanBlob.data.sha },
+          { path: `${dirPath}/note.json`, mode: "100644", type: "blob", sha: noteBlob.data.sha },
+          { path: `${dirPath}/README.md`, mode: "100644", type: "blob", sha: readmeBlob.data.sha },
+        ],
+      },
+      fetchImpl,
+    });
+    const commit = await ghRequest<{ sha: string }>({
+      config,
+      path: "/git/commits",
+      method: "POST",
+      body: {
+        message: commitMessage,
+        tree: tree.data.sha,
+        parents: [headSha],
+      },
+      fetchImpl,
+    });
+    try {
+      await ghRequest<{ object: { sha: string } }>({
+        config,
+        path: `/git/refs/heads/${encodeURIComponent(config.branch)}`,
+        method: "PATCH",
+        body: { sha: commit.data.sha, force: false },
+        fetchImpl,
+      });
+      return {
+        githubPath: dirPath,
+        githubUrl: `https://github.com/${config.owner}/${config.repo}/tree/${encodeURIComponent(config.branch)}/${dirPath}`,
+        commitSha: commit.data.sha,
+      };
+    } catch (err) {
+      const status = (err as { status?: number }).status;
+      if (status === 422 && attempt < 2) continue;
+      throw err;
+    }
+  }
+  throw new Error("GitHub branch updated concurrently; retry sync.");
+}
+
 /**
  * Commits annotated.png, clean.png, note.json and README.md into
- * `<folder>/<note.id>/` in a single atomic GitHub commit via the Git Data API.
- * Uploads are serialized so rapid back-to-back saves never race on HEAD.
+ * `<folder>/<note.id>/` atomically via the configured Deno Deploy relay
+ * (default) or direct GitHub Git Data API. Serialized so rapid saves never race.
  */
 export function uploadNoteToGitHub(
   note: StoredPlayNote,
@@ -377,109 +671,14 @@ export function uploadNoteToGitHub(
   fetchImpl: typeof fetch = fetch
 ): Promise<UploadResult> {
   const run = async (): Promise<UploadResult> => {
-    if (!isGitHubConfigured(config)) {
-      throw new Error("GitHub sync is not configured (missing token).");
+    const mode = effectiveSyncMode(config);
+    if (!mode) {
+      throw new Error("Auto-sync is not connected yet (add Deno Deploy relay URL or GitHub token).");
     }
-    const folder = normalizeFolder(config.folder);
-    const dirPath = `${folder}/${note.id}`;
-    const noteJson = JSON.stringify(note.meta, null, 2) + "\n";
-    const readmeMd = buildNoteReadme(note.meta);
-    const annotatedB64 = stripDataUrlBase64(note.annotatedDataUrl);
-    const cleanB64 = stripDataUrlBase64(note.cleanDataUrl);
-
-    // Create the 4 immutable blobs once; retries only need to rebase the tree/commit onto latest HEAD.
-    const [annotatedBlob, cleanBlob, noteBlob, readmeBlob] = await Promise.all([
-      ghRequest<{ sha: string }>({
-        config,
-        path: "/git/blobs",
-        method: "POST",
-        body: { content: annotatedB64, encoding: "base64" },
-        fetchImpl,
-      }),
-      ghRequest<{ sha: string }>({
-        config,
-        path: "/git/blobs",
-        method: "POST",
-        body: { content: cleanB64, encoding: "base64" },
-        fetchImpl,
-      }),
-      ghRequest<{ sha: string }>({
-        config,
-        path: "/git/blobs",
-        method: "POST",
-        body: { content: noteJson, encoding: "utf-8" },
-        fetchImpl,
-      }),
-      ghRequest<{ sha: string }>({
-        config,
-        path: "/git/blobs",
-        method: "POST",
-        body: { content: readmeMd, encoding: "utf-8" },
-        fetchImpl,
-      }),
-    ]);
-
-    const shortComment = note.meta.comment.replace(/\s+/g, " ").trim().slice(0, 68) || "visual feedback";
-    const commitMessage = `play-note(${note.meta.area.id}): ${shortComment}`;
-
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const ref = await ghRequest<{ object: { sha: string } }>({
-        config,
-        path: `/git/ref/heads/${encodeURIComponent(config.branch)}`,
-        fetchImpl,
-      });
-      const headSha = ref.data.object.sha;
-      const headCommit = await ghRequest<{ tree: { sha: string } }>({
-        config,
-        path: `/git/commits/${headSha}`,
-        fetchImpl,
-      });
-      const tree = await ghRequest<{ sha: string }>({
-        config,
-        path: "/git/trees",
-        method: "POST",
-        body: {
-          base_tree: headCommit.data.tree.sha,
-          tree: [
-            { path: `${dirPath}/annotated.png`, mode: "100644", type: "blob", sha: annotatedBlob.data.sha },
-            { path: `${dirPath}/clean.png`, mode: "100644", type: "blob", sha: cleanBlob.data.sha },
-            { path: `${dirPath}/note.json`, mode: "100644", type: "blob", sha: noteBlob.data.sha },
-            { path: `${dirPath}/README.md`, mode: "100644", type: "blob", sha: readmeBlob.data.sha },
-          ],
-        },
-        fetchImpl,
-      });
-      const commit = await ghRequest<{ sha: string }>({
-        config,
-        path: "/git/commits",
-        method: "POST",
-        body: {
-          message: commitMessage,
-          tree: tree.data.sha,
-          parents: [headSha],
-        },
-        fetchImpl,
-      });
-      try {
-        await ghRequest<{ object: { sha: string } }>({
-          config,
-          path: `/git/refs/heads/${encodeURIComponent(config.branch)}`,
-          method: "PATCH",
-          body: { sha: commit.data.sha, force: false },
-          fetchImpl,
-        });
-        return {
-          githubPath: dirPath,
-          githubUrl: `https://github.com/${config.owner}/${config.repo}/tree/${encodeURIComponent(config.branch)}/${dirPath}`,
-          commitSha: commit.data.sha,
-        };
-      } catch (err) {
-        const status = (err as { status?: number }).status;
-        if (status === 422 && attempt < 2) continue;
-        throw err;
-      }
+    if (mode === "relay") {
+      return runRelayUpload(note, config, fetchImpl);
     }
-    throw new Error("GitHub branch updated concurrently; retry sync.");
+    return runDirectGitHubUpload(note, config, fetchImpl);
   };
 
   const next = uploadChain.then(run, run);

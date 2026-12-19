@@ -62,6 +62,12 @@ function setView(view: View, history = true): void {
       scene.searchParams.set("camera", camera === "first" || camera === "third" ? camera : "first");
       scene.searchParams.set("weapon", "shotgun");
       if (url.searchParams.get("mode") === "notes") scene.searchParams.set("mode", "notes");
+      if (url.searchParams.get("relay")) scene.searchParams.set("relay", url.searchParams.get("relay")!);
+      if (url.searchParams.has("passcode")) {
+        scene.searchParams.set("passcode", url.searchParams.get("passcode")!);
+        url.searchParams.delete("passcode");
+        window.history.replaceState(null, "", url);
+      }
       // Draw distance for small pieces (src/detail-distance.ts): ?lod=0 off, ?lod=1.5 further.
       const lod = url.searchParams.get("lod");
       if (lod) scene.searchParams.set("lod", lod);

@@ -322,9 +322,12 @@ function assertNoOverlaps(entries) {
     await checkNotesHudLayout(frame, frameBox, "portrait-390x844", 44);
     console.log("Portrait notes HUD OK");
 
-    // Configure GitHub token inside mobile drawer; verify 16px input font-size and stacked single-column layout.
+    // Check primary Deno Deploy relay inputs + advanced direct PAT fallback inside mobile drawer (16px font-size + stacked layout).
     await frame.locator("#pn-open-drawer").tap();
     await frame.locator("#pn-tab-github").tap();
+    const relayFontPx = await frame.locator("#pn-relay-url").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    assert.ok(relayFontPx >= 16, `Expected #pn-relay-url font-size >= 16px on mobile to prevent iOS zoom, got ${relayFontPx}px`);
+    await frame.locator("#pn-direct-details > summary").tap();
     const ghFontPx = await frame.locator("#pn-gh-token").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     assert.ok(ghFontPx >= 16, `Expected #pn-gh-token font-size >= 16px on mobile to prevent iOS zoom, got ${ghFontPx}px`);
     const ownerBox = await frame.locator("#pn-gh-owner").boundingBox();
@@ -335,7 +338,7 @@ function assertNoOverlaps(entries) {
     await frame.locator("#pn-gh-save").tap();
     await frame.locator("#pn-gh-status[data-kind=ok]").waitFor();
     await frame.locator("#pn-drawer-close").tap();
-    console.log("Mobile GitHub sync config OK");
+    console.log("Mobile Auto-Sync + direct PAT fallback config OK");
 
     // Capture screenshot in portrait via tap on #pn-capture.
     await frame.locator("#pn-capture").tap();

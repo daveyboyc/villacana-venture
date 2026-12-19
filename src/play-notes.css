@@ -744,6 +744,25 @@ button.pn-primary {
   color: #ffa596;
 }
 
+.pn-advanced {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #35433f;
+}
+
+.pn-advanced > summary {
+  cursor: pointer;
+  font: 700 12px ui-monospace, monospace;
+  color: #b7c2b0;
+  padding: 6px 0;
+  user-select: none;
+}
+
+.pn-advanced[open] > summary {
+  color: #ffd183;
+  margin-bottom: 10px;
+}
+
 /* Coarse-pointer / touch devices: hide keyboard shortcut badge */
 @media (pointer: coarse) {
   #shotgun-hud #pn-capture small {
@@ -758,7 +777,7 @@ button.pn-primary {
     line-height: 1.35;
   }
 
-  #pn-gh-form input {
+  .pn-gh-form input {
     font-size: 16px;
     min-height: 44px;
   }
