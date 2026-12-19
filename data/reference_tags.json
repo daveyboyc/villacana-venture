@@ -231,12 +231,13 @@
    "layout",
    "planting"
   ],
-  "title": "Calle Elena north: lane with low white bed walls and pollarded trees",
+  "title": "Calle Elena north: lane with low white bed walls and a spreading magnolia",
   "looksAt": [
    -144.9,
    49.2
   ],
-  "subject": "The second hedged bed"
+  "subject": "The second hedged bed",
+  "note": "19 December 2026: the near tree on the right has a grey trunk and a dense spreading crown, not a pollarded head. IMG_2514 shows the same trunk in this bed with lantana below."
  },
  "IMG_2199.jpg": {
   "shows": [
@@ -3840,10 +3841,11 @@
    "levels"
   ],
   "looksAt": [
-   -147.0,
-   46.0
+   -144.9,
+   49.2
   ],
-  "subject": "First hedged bed and drain grating at the foot of Elena north"
+  "subject": "Hedged tree bed east of the Elena north mouth, with the drain grating",
+  "note": "Looks north from the mouth. The bed on the right is elena-north-tree-bed-2: clipped hedge, scattered lantana, and a grey magnolia trunk rising into a dense crown. Not a pollarded tree."
  },
  "IMG_2515.jpg": {
   "title": "Elena north lane: tiled path between hedged beds towards the arched gateway",

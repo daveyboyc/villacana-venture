@@ -61,6 +61,9 @@ for w in d['walls']:
 for bed in d['beds']:
  assert 0<bed['kerb']<=.45
  for p in sample(bed['ring'],True):clear_of_everything(p,0,bed['id'])
+bed2=next(b for b in d['beds'] if b['id']=='elena-north-tree-bed-2')
+assert bed2['planting']=='magnolia-tree', 'tree bed 2 holds the photographed magnolia, not a pollarded tree'
+assert bed2['ring']==[[-146.59,48.63],[-145.21,51.0],[-143.12,49.79],[-144.51,47.41]], 'tree bed 2 ring stays until a solved ground view'
 for box in d['planters']:
  assert .3<=box['height']<=1 and box['evidence'] and all(p in photos for p in box['evidence'])
  for p in sample(box['ring'],True):clear_of_everything(p,0,box['id'])
