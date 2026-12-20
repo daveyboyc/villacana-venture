@@ -2067,9 +2067,73 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
+  // IMG_3170, from the lawn. Keep the two runs of collision pins,
+  // scatter order and leaf IDs. The tall clipped west hedge sits in the
+  // curved white planter. Opposite, the low shrubs expose the wall vine.
+  const gateTrim = mulberry32(31702363);
+  const gateExtras: [THREE.Matrix4,THREE.Color][] = [];
   for (const side of [-1,1]){
     const a = toWorld(GATE,-0.3,side*1.6), b = toWorld(GATE,-3.7,side*1.6);
-    hedgeRow(...a,...b,side > 0 ? 1.1 : 0.74,0.68);
+    const west=side>0, first=hedgeS.mats.length;
+    hedgeRow(...a,...b,west ? 1.1 : 0.74,0.68);
+    cores.pop()?.dispose();
+    const body=new THREE.BoxGeometry(2,2,2,32,7,8).toNonIndexed();
+    const pos=body.getAttribute("position");
+    for (let j=0;j<pos.count;j++) {
+      const u=pos.getX(j), v=pos.getY(j), w=pos.getZ(j);
+      const t=.5+.5*v;
+      const roll=THREE.MathUtils.smoothstep(u,.76,1);
+      const width=west ? .159+.056*THREE.MathUtils.smoothstep(t,.03,.21) :
+        .182+.021*Math.cos(14*u)-.082*v*v;
+      const radius=width*(1-.19*t**7);
+      const d=(west ? .375-.156*THREE.MathUtils.smoothstep(t,.07,.27) : .36)*(1-u)/2+1.8*(1+u)
+        +roll*radius*Math.sqrt(Math.max(0,1-w*w));
+      const top=west ? 1.63-.087*d-.061*w*w+.042*Math.sin(5*d+w)-.09*roll :
+        .135+.40*Math.exp(-((d-.68)**2)/.32)+.053*Math.sin(8*d)+.026*Math.cos(17*d+w);
+      const y=THREE.MathUtils.lerp(west ? .448 : -.009,top,t);
+      const [x,z]=toWorld(GATE,-d,1.60*side-w*radius+.008*Math.sin(11*d+v));
+      pos.setXYZ(j,x,y,z);
+    }
+    body.computeVertexNormals();
+    cores.push(body);
+    const tri=new THREE.Triangle(), normal=new THREE.Vector3(), start=new THREE.Vector3();
+    const blade=new THREE.Vector3(), edge=new THREE.Vector3(), up=new THREE.Vector3(0,1,0);
+    let slot=first;
+    for (let i=0;i<pos.count;i+=3) {
+      tri.a.fromBufferAttribute(pos,i);
+      tri.b.fromBufferAttribute(pos,i+1);
+      tri.c.fromBufferAttribute(pos,i+2);
+      tri.getNormal(normal);
+      if (normal.y<-.6) continue;
+      const inward=-side*(normal.x*GATE.cx+normal.z*GATE.cz);
+      const weight=Math.max(.35,inward,normal.y*.81);
+      const n=Math.floor(575*Math.sqrt(D)*weight*tri.getArea()+gateTrim());
+      for (let j=0;j<n;j++) {
+        start.lerpVectors(tri.a,tri.b,gateTrim()).lerp(tri.c,1-Math.sqrt(gateTrim()));
+        if (start.y<(west ? .568 : .039)) continue;
+        const [s,c]=toLocal(GATE,start.x,start.z);
+        if (s>-.32) continue;
+        edge.copy(Math.abs(normal.y)>.95 ? new THREE.Vector3(1,0,0) : up)
+          .cross(normal).normalize().applyAxisAngle(normal,gateTrim()*Math.PI*2);
+        blade.copy(edge).addScaledVector(normal,range(gateTrim,.44,1.41));
+        blade.y+=range(gateTrim,-.48,.21);
+        blade.normalize();
+        edge.crossVectors(blade,normal).normalize().applyAxisAngle(blade,range(gateTrim,-.58,.58));
+        // The gate-side recess is protected by the existing wall guard.
+        // Elsewhere keep every wind tip within the original hedge pins.
+        const along=Math.min(3.6,Math.max(.6,Math.round(-s/.6)*.6));
+        const free=s>-.87 ? .12 : .389-Math.hypot(s+along,c-1.60*side);
+        const size=Math.min(range(gateTrim,.053,.091),free/1.10,(start.y-(west ? .508 : 0))/1.10);
+        const m=new THREE.Matrix4().makeBasis(edge,blade,edge.clone().cross(blade))
+          .scale(new THREE.Vector3(size,size,size)).setPosition(start);
+        const col=green(gateTrim,gateTrim()<.36 ? 2 : 1).multiplyScalar(range(gateTrim,.68,1.49));
+        col.r*=1.21;
+        if (slot<hedgeS.mats.length) {
+          hedgeS.mats[slot]=m;
+          hedgeS.cols[slot++]=col;
+        } else gateExtras.push([m,col]);
+      }
+    }
   }
   hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7);
   hedgeRow(DECK.x0 + 0.5, DECK.z0 + 0.8, DECK.x0 + 0.5, DECK.z1 - 2.6, 0.95, 0.7);
@@ -3340,6 +3404,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   fillGate();
 
   // 4. Meshes.
+  for(const [m,col] of gateExtras) hedgeS.add(m,col);
   const out = [
     leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
     fanS.build("fan-palms"), featherS.build("feather-palms"), bladeS.build("blades"), tuftS.build("lawn-tufts"),
