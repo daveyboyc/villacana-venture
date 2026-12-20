@@ -1056,6 +1056,9 @@ export function buildArchitecture(M: Mats): Architecture {
     const p01 = toWorld(W, 0, c1);
     const p10 = toWorld(W, rampLength, c0);
     const p11 = toWorld(W, rampLength, c1);
+    // Close the 5 mm leading edge of the mat against the lane.
+    B.rubber.quad([p00[0], 0, p00[1]], [p01[0], 0, p01[1]],
+      [p01[0], 0.005, p01[1]], [p00[0], 0.005, p00[1]]);
     B.rubber.quad([p00[0], 0.005, p00[1]], [p01[0], 0.005, p01[1]], [p11[0], WALK_FLOOR, p11[1]], [p10[0], WALK_FLOOR, p10[1]]);
     B.painted.quad([p00[0], 0, p00[1]], [p10[0], 0, p10[1]], [p10[0], WALK_FLOOR, p10[1]], [p00[0], 0.005, p00[1]]);
   }
