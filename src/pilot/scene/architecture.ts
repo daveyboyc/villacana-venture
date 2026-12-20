@@ -1067,19 +1067,31 @@ export function buildArchitecture(M: Mats): Architecture {
   archGeoms.push(archWall(W, -0.3, WALK_HW + 0.3, 0, top, WALK_HW - 0.05, 1.72, 0.3));
   archGeoms.push(archWall(W, wl - 0.3, WALK_HW + 0.3, WALK_FLOOR - 0.01, top, 1.15, WALK_FLOOR + 1.42, 0.32));
   const paintedArches = new Set(archGeoms);
-  // projecting plaster band at the springing of the west arch (IMG_2520), both faces, plus the impost returns
-  for (const [a0, a1] of [[wl - 0.36, wl - 0.3], [wl + 0.02, wl + 0.08]] as const) {
-    for (const side of [-1, 1]) {
-      // Both impost bands face outwards, including the underside seen looking up.
-      const c0 = side < 0 ? -WALK_HW : 1.15;
-      const c1 = side < 0 ? -1.15 : WALK_HW;
-      fbox(B.painted, W, a0, a1, c0, c1, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
-      B.painted.horizontal(rectRing(W, a0, a1, c0, c1), WALK_FLOOR + 1.37, false);
+  // IMG_2520 and 2202. One closed plaster band around each west
+  // jamb, including the underside visible from the pots. Wind the
+  // outline counterclockwise in WALK and bury the ends 4 mm.
+  const band = (outline:P2[],y:number) => {
+    const ring = outline.map(([a,c])=>toWorld(W,a,c));
+    B.painted.horizontal(ring,y,false);
+    B.painted.horizontal(ring,y+.08);
+    for(let i=0;i<ring.length;i++){
+      const [x,z]=ring[i], [u,v]=ring[(i+1)%ring.length];
+      B.painted.quad([u,y,v],[x,y,z],[x,y+.08,z],[u,y+.08,v]);
     }
+  };
+  for (const side of [-1,1]) {
+    const outer = WALK_HW+.004, rear = WALK_COURT.hw+.004;
+    const profile:P2[] = [
+      [wl-.36,1.11],[wl+.08,1.11],[wl+.08,rear],[wl+.016,rear],
+      [wl+.016,1.154],[wl-.296,1.154],[wl-.296,outer],[wl-.36,outer],
+    ];
+    if (side<0) profile.reverse();
+    band(profile.map(([a,c])=>[a,c*side]),WALK_FLOOR+1.37);
   }
-  for (const s of [-1, 1]) fbox(B.painted, W, wl - 0.36, wl + 0.08, s * 1.15 - 0.04, s * 1.15 + 0.04, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
-  // The north spring band wraps the arch in addElenaRepairs.
-  fbox(B.painted, W, -.36, -.28, -WALK_HW+.05, -WALK_HW-.3, 1.67, 1.75);
+  // The north spring band wraps the arch in addElenaRepairs. On the
+  // south, taper the hidden end slightly to clear both pier faces.
+  band([[-.36,-WALK_HW-.3],[-.28,-WALK_HW-.296],
+    [-.28,-WALK_HW+.046],[-.36,-WALK_HW+.05]],1.67);
   // court walls and the gates 36 / 34
   const ct = WALK_COURT;
   fbox(B.stucco, W, ct.a0, ct.a1 + 0.3, -ct.hw - 0.3, -ct.hw, 0, 3.4);

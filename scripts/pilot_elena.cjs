@@ -59,6 +59,24 @@ const { chromium } = require("playwright");
         if (!world.walkable(...p)) blocked.push([id, ...p]);
       };
       const kerbs = world.arch.group.getObjectByName("painted");
+      // Look straight up at the two narrow returns above the pots.
+      // A horizontal wall probe misses an open underside at the spring.
+      const trimUnder = (a,c,y) => {
+        const [x,z] = at(a,c);
+        const ray = new Raycaster(new Vector3(x,y-.02,z),new Vector3(0,1,0),0,.021);
+        if (!ray.intersectObject(kerbs,false).some(h=>h.face.normal.y<-.999 && Math.abs(h.point.y-y)<.0001))
+          blocked.push(["arch trim underside",a,c,y]);
+      };
+      for (const side of [-1,1]) for (const a of [8.695,8.755,8.91,9.065,9.125])
+        for (const c of [1.115,1.145]) trimUnder(a,c*side,1.77);
+      // The south band on the lane side must face the approaching walker.
+      for (const c of [-1.61,-1.635,-1.82]) {
+        trimUnder(-.34,c,1.67);
+        const [x,z] = at(-.39,c);
+        const ray = new Raycaster(new Vector3(x,1.71,z),forward,0,.031);
+        if (!ray.intersectObject(kerbs,false).some(h=>h.face.normal.dot(forward)<-.999 && Math.abs(h.distance-.03)<.0001))
+          blocked.push(["arch trim front",c]);
+      }
       // IMG_2201, 2363 and 2974. A clear centreline alone missed the
       // duplicated east planters because the gate and street axes diverge.
       const gatePoint = (a,c) => toWorld(GATE,a,c);
