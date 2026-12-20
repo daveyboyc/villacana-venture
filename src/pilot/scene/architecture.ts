@@ -1468,7 +1468,9 @@ export function buildArchitecture(M: Mats): Architecture {
         face(B.timberDark, sign * 0.438 - 0.023, sign * 0.438 + 0.023, -0.016, 0.036, 0, 2.045);
         face(leaf, sign * 0.373 - 0.036, sign * 0.373 + 0.036, 0.007, 0.026, 0.02, 1.98);
       }
-      for (const y0 of [0.02, 0.82, 1.90]) face(leaf, -0.34, 0.34, 0.007, 0.026, y0, y0 + 0.08);
+      // Meet the stiles without doubling their front faces.
+      const rail = .337;
+      for (const y0 of [0.02, 0.82, 1.90]) face(leaf, -rail, rail, 0.007, 0.026, y0, y0 + 0.08);
       for (let k = 0; k < 6; k++) {
         const u = -0.33 + k * 0.11;
         // IMG_2537: a negative timber seed carries the inset board height
@@ -1486,10 +1488,35 @@ export function buildArchitecture(M: Mats): Architecture {
       // The NW rods are almost black here, like their rounded feet.
       const grilleY = northWestBay ? 1.52 : 1.36;
       const bars = northWestBay ? IRON_SMOOTH : grilleRods;
+      // IMG_2537 and 2692. Return the projecting rails and glass to
+      // the inset boards. Provisional thicknesses match the door faces.
+      const under = (mb:MeshBuilder,a:number,b:number,back:number,front:number,h:number) => {
+        const c0=side*(WALK_HW+depth-front), c1=side*(WALK_HW+depth-back);
+        mb.horizontal(rectRing(W,mid+a,mid+b,Math.min(c0,c1),Math.max(c0,c1)),
+          WALK_FLOOR+y+h,false);
+      };
+      under(B.timberDark,-.415,.415,-.015,.008,.015);
+      under(leaf,-.409,.409,.008,.026,.02);
+      for (const h of [.82,1.90]) {
+        under(leaf,-rail,rail,.017,.026,h);
+        // Continue into the five joints and the two outer gaps.
+        under(leaf,-rail,-.33,.008,.017,h);
+        under(leaf,.326,rail,.008,.017,h);
+        for (let i=1;i<6;i++) {
+          const edge = -.33+i*.11;
+          under(leaf,edge-.004,edge,.008,.017,h);
+        }
+      }
       if (northWestBay) {
         face(B.ironB, -.096, .096, .016, .019, grilleY-.1, grilleY+.1);
         face(B.glass, -.089, .089, .019, .021, grilleY-.093, grilleY+.093);
-      } else face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
+        under(B.glass,-.089,.089,.019,.021,grilleY-.093);
+        under(B.ironB,-.096,.096,.017,.019,grilleY-.1);
+        under(B.ironB,-.004,0,.016,.017,grilleY-.1);
+      } else {
+        face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
+        under(B.glass,-.117,.117,.017,.02,1.23);
+      }
       const rod = northWestBay ? .008 : .011;
       const span = northWestBay ? .276 : .36;
       for (const off of northWestBay ? [-.044, .044] : [-0.11, 0, 0.11]) {
