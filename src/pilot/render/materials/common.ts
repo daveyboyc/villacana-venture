@@ -248,6 +248,22 @@ const INDIRECT = /* glsl */ `
   float liftLane = smoothstep(.12,2.65,vPWorld.y);
   iblIrradiance += laneSky*lane*(1.-inside)*(6.+liftLane*18.)
     *(.68+.32*max(nWorld.y,abs(dot(nWorld.xz,northAxis))));
+  #if defined(ELENA_LIME) || defined(ELENA_JAMB) || defined(ELENA_SHUTTER)
+    // IMG_2461. Light returned from the opposite white wall reaches
+    // the plaster behind the reja and the outer edges of the slats.
+    // Keep the underside of the sill and deep shutter gaps in shade.
+    if (station>27.1 && station<31. && vPWorld.y<3.75) {
+      vec2 westAxis = vec2(-northAxis.y,northAxis.x);
+      float bay = (1.-smoothstep(.62,1.92,abs(station-29.04)))
+        *(1.-smoothstep(.25,.59,abs(dot(lanePos,westAxis)-1.94)))
+        *smoothstep(.32,1.49,vPWorld.y)*(1.-smoothstep(2.46,3.75,vPWorld.y));
+      float faceLight = max(0.,.84*dot(nWorld.xz,-westAxis)+.54*nWorld.y);
+      #ifdef ELENA_SHUTTER
+        faceLight *= vPSeed<0. ? .1 : ps.ao;
+      #endif
+      iblIrradiance += laneSky*bay*faceLight*(6.+38.*smoothstep(.15,.71,uSunDir.y));
+    }
+  #endif
   #ifdef ELENA_CROSSING
     // IMG_2800 and 2967. The north-lane return fades before the
     // crossing. Estimate the open-sky and plaster contribution on
@@ -754,7 +770,8 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
       #endif`,
     );
     const lime = o.key === "stucco" || o.key === "stuccoWarm";
-    const receiver = lime ? "ELENA_LIME" : o.key === "painted" ? "ELENA_JAMB"
+    const receiver = o.key === "elena-grille-shutter" ? "ELENA_SHUTTER"
+      : lime ? "ELENA_LIME" : o.key === "painted" ? "ELENA_JAMB"
       : o.key === "terracotta" ? "ELENA_LANDING" : o.key === "timberDark" ? "ELENA_RAIL"
       : o.key === "leaves" || o.key === "foliagecore" ? "ELENA_UNDERPLANT"
       : o.key === "ground" || o.key === "elena-corner-drain" ? "ELENA_CROSSING" : "";
