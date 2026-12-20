@@ -2199,6 +2199,72 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7);
   hedgeRow(DECK.x0 + 0.5, DECK.z0 + 0.8, DECK.x0 + 0.5, DECK.z1 - 2.6, 0.95, 0.7);
   hedgeRow(DECK.x0 + 1.2, DECK.z0 + 0.5, DECK.x1 - 3.0, DECK.z0 + 0.5, 0.8, 0.6);
+  // IMG_3170 / 2974. A leaning yucca within the flower border frames
+  // the gate. Estimated trunk path in GATE metres, forks and leaf spans.
+  // Keep the low bole outside the walk. Only the high forks reach over it.
+  {
+    const point = (a:number,c:number,y:number) => {
+      const [x,z] = toWorld(GATE,a,c);
+      return new THREE.Vector3(x,y,z);
+    };
+    const bole = (axis:THREE.Vector3[],radii:number[],sides:number) => {
+      const path = new THREE.CatmullRomCurve3(axis);
+      const steps = 6*(axis.length-1);
+      const positions:number[] = [], indices:number[] = [];
+      for (let j=0;j<=steps;j++) {
+        const p=path.getPoint(j/steps);
+        const k=Math.min(axis.length-2,Math.floor(j/6));
+        const radius=THREE.MathUtils.lerp(radii[k],radii[k+1],j/6-k);
+        for (let i=0;i<sides;i++) {
+          const a=i*2*Math.PI/sides;
+          const ridges = .032*Math.sin(5*a+j*.113)+.022*Math.cos(9*a-j*.12);
+          const r=radius*(1+ridges+.031*Math.sin(2.44*j+2*a));
+          positions.push(p.x+r*Math.cos(a),p.y+(j===0 || j===steps ? 0 : .008*Math.sin(3*a+j)),p.z+r*Math.sin(a));
+          if (j===steps) continue;
+          const b=j*sides+i, c=j*sides+(i+1)%sides;
+          indices.push(b,b+sides,c,c,b+sides,c+sides);
+        }
+      }
+      // Close the cut ends, including the collars buried in the fork.
+      const last=steps*sides, foot=last+sides;
+      positions.push(...axis[0].toArray(),...axis[axis.length-1].toArray());
+      for(let i=0;i<sides;i++){
+        const next=(i+1)%sides;
+        indices.push(foot,i,next,foot+1,last+next,last+i);
+      }
+      const bark=new THREE.BufferGeometry();
+      bark.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+      bark.setIndex(indices);
+      bark.computeVertexNormals();
+      trunks.push(bark);
+    };
+    const fork=point(-6.022,1.554,2.236), split=point(-5.93,1.078,2.84);
+    const low=point(-5.75,.55,3.5), high=point(-5.88,.046,4.39);
+    const side=point(-5.49,1.26,3.946);
+    bole([point(-7.567,1.724,-.051),point(-7.28,1.66,.60),point(-6.78,1.619,1.25),
+      point(-6.36,1.58,1.75),fork,split,low],[.202,.177,.161,.146,.142,.123,.109],20);
+    bole([split,point(-5.993,.71,3.491),high],[.086,.072,.054],12);
+    bole([fork,point(-5.711,1.624,2.903),point(-5.638,1.463,3.268),side],[.107,.092,.074,.056],12);
+    // Append to the hall yucca batch after its existing leaves. Old
+    // ochre straps fold down through the lower tiers of greener spears.
+    const flush=mulberry32(31702974);
+    const crown=(p:THREE.Vector3,n:number,reach:number) => {
+      const phase=flush()*6.28;
+      for(let i=0;i<n;i++){
+        const age=i/(n-1);
+        const pitch=-2.49+2.69*age+range(flush,-.17,.17);
+        const yaw=phase+2.4*i+range(flush,-.146,.146);
+        const size=reach*range(flush,.69,1)*(1-.35*(1-age)**4);
+        const tone=green(flush,2).multiplyScalar(range(flush,.71,1.32)*(1-.57*age));
+        tone.r *= 1.13+.89*age**6;
+        tone.b *= .78;
+        place(straps,p.x,p.y,p.z,pitch,yaw,range(flush,-.36,.36),size,tone);
+      }
+    };
+    crown(low,104,1.175);
+    crown(high,87,1.034);
+    crown(side,78,.96);
+  }
   {
     const n = Math.round(9000 * D);
     for (let k = 0; k < n; k++) {
