@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "id": "2026-12-19T19-20-30Z_elena-north_f070",
+  "createdAt": "2026-12-19T19:20:30.879Z",
+  "status": "open",
+  "comment": "This just looks like floating objects? should have solid corners",
+  "area": {
+    "id": "elena-north",
+    "name": "Calle Elena · north",
+    "distanceM": 17.8
+  },
+  "camera": {
+    "position": [
+      -155.556,
+      2.33,
+      34.203
+    ],
+    "lookAt": [
+      -155.029,
+      2.253,
+      35.053
+    ],
+    "direction": [
+      0.5247,
+      -0.0763,
+      0.8479
+    ],
+    "yawDeg": 211.8,
+    "pitchDeg": 30.2,
+    "fov": 70,
+    "view": "first"
+  },
+  "player": {
+    "position": [
+      -155.556,
+      0.73,
+      34.203
+    ]
+  },
+  "viewport": {
+    "width": 1265,
+    "height": 652,
+    "devicePixelRatio": 2,
+    "mobile": false
+  },
+  "highlights": [
+    {
+      "kind": "box",
+      "x": 0.5665801274536075,
+      "y": 0.21656514830508475,
+      "w": 0.386312156662424,
+      "h": 0.7538996292372881
+    }
+  ],
+  "raycast": {
+    "hits": [
+      {
+        "point": [
+          -156.009,
+          1.169,
+          40.997
+        ],
+        "distance": 6.91,
+        "meshName": "walkway-wall-kerb",
+        "groupPath": [
+          "elena-walkway-details",
+          "walkway-wall-kerb"
+        ]
+      },
+      {
+        "point": [
+          -154.662,
+          2.659,
+          40.571
+        ],
+        "distance": 6.44,
+        "meshName": "building:6265201UF1366N_part4",
+        "groupPath": [
+          "building:6265201UF1366N_part4"
+        ]
+      },
+      {
+        "point": [
+          -155.095,
+          0.685,
+          37.896
+        ],
+        "distance": 4.07,
+        "meshName": "unnamed-mesh",
+        "groupPath": []
+      },
+      {
+        "point": [
+          -157.196,
+          2.645,
+          41.843
+        ],
+        "distance": 7.82,
+        "meshName": "building:6265201UF1366N_part4",
+        "groupPath": [
+          "building:6265201UF1366N_part4"
+        ]
+      },
+      {
+        "point": [
+          -156.439,
+          1.009,
+          37.945
+        ],
+        "distance": 4.07,
+        "meshName": "walkway-ramp",
+        "groupPath": [
+          "elena-walkway-details",
+          "walkway-ramp"
+        ]
+      }
+    ],
+    "worldBounds": {
+      "min": [
+        -157.196,
+        0.685,
+        37.896
+      ],
+      "max": [
+        -154.662,
+        2.659,
+        41.843
+      ]
+    },
+    "meshNames": [
+      "walkway-wall-kerb",
+      "building:6265201UF1366N_part4",
+      "unnamed-mesh",
+      "walkway-ramp"
+    ]
+  },
+  "links": {
+    "inspectUrl": "https://daveyboyc.github.io/villacana-venture/pr-458/?view=overview&at=-155.56,34.20&look=-156.01,41.00&details=1",
+    "playUrl": "https://daveyboyc.github.io/villacana-venture/pr-458/?view=fps&mode=notes"
+  },
+  "files": {
+    "annotated": "annotated.png",
+    "clean": "clean.png",
+    "note": "note.json",
+    "readme": "README.md"
+  }
+}
