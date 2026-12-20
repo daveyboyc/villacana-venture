@@ -1052,8 +1052,26 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float stain=damp*(.24+.76*splash)*(1.-.64*rim);
       vec3 fired=mix(vec3(.385,.174,.14),vec3(.54,.272,.194),hash21(slab.id+5.2));
       fired*=.78+.40*wear+.15*grain-.43*pitting;
-      fired*=1.-.56*stain-.19*rim;
       vec3 joint=vec3(.61,.568,.493)*(.85+.28*wear+.42*tooth);
+      // IMG_2974 and reverse IMG_3172. Provisional drying marks follow
+      // the east side across joints. The gate and west edge are drier.
+      if (gateRun) {
+        float reach=smoothstep(-.14,.20,garden)*(1.-smoothstep(8.05,8.75,garden))
+          *(1.-smoothstep(.65,.74,abs(northGrid.y)));
+        float drift=vnoise2(northGrid*vec2(1.3,2.6)+3.1)-.5;
+        float grit=(vnoise2(northGrid*37.)-.5)*resolved(.052);
+        float path=(1.-smoothstep(-.23,.24,northGrid.y+.34*drift))
+          *smoothstep(2.15,5.3,garden+1.25*drift);
+        float retained=.47+(wear-.47)*(.25+.75*resolved(.10))
+          +.16*grit+.13*grain+.16*drift+.12*(seed-.5);
+        vec2 poolOffset=slab.uv-.5+vec2(.36*(seed-.5),.44*drift);
+        float broken=smoothstep(.39,.59,retained+.045*path-.29*dot(poolOffset,poolOffset));
+        float trace=(.13+.87*path)*(.09+.91*broken)*(1.-.71*rim);
+        stain=mix(stain,trace,reach);
+        joint*=1.+reach*(.34*grit+.17*drift-.13-.16*path);
+        fired*=1.+reach*(.12*grit-.23*smoothstep(.32,.49,grit));
+      }
+      fired*=1.-.56*stain-.19*rim;
       c=mix(c,mix(fired,joint,mortar),laneFinish);
       rough=mix(rough,mix(.83-.19*stain,.98,mortar),laneFinish);
       float relief=.00076*grain-.0006*pitting-.0012*rim-.0024*mortar;
