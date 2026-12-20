@@ -50,7 +50,7 @@ const fs=require('node:fs');
     await touch('touchStart',[[1,x,y]]);await touch('touchMove',[[1,x,y-32]]);
     await touch('touchStart',[[1,x,y-32],[2,275,350]]);await touch('touchMove',[[1,x,y-32],[2,300,350]]);
     await page.waitForFunction(y=>Math.abs(Number(document.querySelector('#resort-scene').contentDocument.querySelector('#scene').dataset.yaw)-y)>.05,yaw);
-    await touch('touchEnd',[[1,x,y-32]]);
+    await touch('touchEnd',[[2,300,350]]);
     await touch('touchStart',[[1,x,y-32],[3,fx,fy]]);
     await page.waitForFunction(()=>document.querySelector('#resort-scene').contentDocument.querySelector('#shotgun-hud').dataset.shots==='1');
     assert.ok(Number((await canvas.getAttribute('data-move')).split(',')[1])>.5,'Fire cancelled joystick');
