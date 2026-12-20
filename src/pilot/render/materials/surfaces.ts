@@ -1385,7 +1385,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       vec2 hallAxis = uRectA[0].zw;
       float along = dot(hall,hallAxis);
       float lateral = abs(dot(hall,vec2(-hallAxis.y,hallAxis.x)));
-      float pier = .17-length(max(vec2(-.32-along,1.535-lateral),vec2(0.)));
+      // The binder follows straight cuts at the projecting corners.
+      float pier = .17-max(-.32-along,1.535-lateral);
       float tip = min(northGrid.y-.63,lateral-1.65);
       float reach = max(max(pier,tip),along+.22);
       float aa = clamp(.5*max(northPixel.x,northPixel.y),.003,.028);
