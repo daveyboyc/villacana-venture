@@ -3015,7 +3015,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
 
   // IMG_2974 and the west strip in IMG_2363. Olive clipping over the
-  // low white rims, with a taller woody climber beside the grille.
+  // low white rims, with a taller woody shrub beside the grille.
   // Heights and fork placement provisional. Append after all existing
   // scatter so previous leaf IDs, colours and sway remain unchanged.
   {
@@ -3024,28 +3024,39 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const [x,z] = toWorld(GATE,a,c);
       return new THREE.Vector3(x,y,z);
     };
-    const crown = (p:THREE.Vector3, radius:number, vine=false) => {
-      const squash = vine ? .98 : .84;
+    // Allow for the tile projections of both west grilles.
+    const atSill = (a:number,r:number) =>
+      (a+r>2.45 && a-r<4.27) || (a+r>6.31 && a-r<8.11);
+    const crown = (p:THREE.Vector3, radius:number) => {
+      const squash = .84;
       foliageMass(p.x,p.y,p.z,radius*.93,squash);
-      const count = Math.round(D*radius*radius*(vine ? 6300 : 8800));
+      const count = Math.round(D*radius*radius*8800);
       const tint = range(clip,.87,1.21);
       for (let i=0; i<count; i++) {
         // Spend most leaves on the lane face and the top of the clip.
-        const up = range(buds,vine ? -.96 : -.49,1);
+        const up = range(buds,-.49,1);
         const theta = range(buds,-2.7,2.7);
-        const r = radius*range(buds,.84,1.01);
+        const r = radius*range(buds,.786,.817);
         const side = Math.sqrt(1-up*up);
         const da = side*Math.sin(theta), dc = -side*Math.cos(theta);
         const x = da*GATE.ax+dc*GATE.cx, z = da*GATE.az+dc*GATE.cz;
         const y = p.y+up*r*squash;
-        const tone = green(buds,vine ? 1 : 2).multiplyScalar(tint*(.91+.42*up));
-        tone.r *= vine ? 1.15 : 1.24;
-        const size = range(buds,.058,.088)*(vine ? 1.3 : 1)*Math.sqrt(.5/D);
+        const tone = green(buds,2).multiplyScalar(tint*(.91+.42*up));
+        tone.r *= 1.24;
+        const size = range(buds,.058,.088)*Math.sqrt(.5/D);
         const [a,c] = toLocal(GATE,p.x+x*r,p.z+z*r);
         // Include wind in each tip radius. Reserve both tile ends and
         // keep low leaves upright above the soil.
         const reach = 1.10*size;
-        if (c-reach<.797 || c+reach>1.355 || (c+reach>1.11 && a+reach>2.46 && a-reach<4.26)) continue;
+        if (c+reach>1.355 || (c+reach>1.11 && atSill(a,reach))) continue;
+        if (c-reach<.797) {
+          // Turn the lane-facing leaves along the rim so they overlap
+          // the clipped interior without protruding from the planter.
+          const yaw = Math.atan2(GATE.ax,GATE.az)+(buds()<.5 ? 0 : Math.PI);
+          place(hedgeS,p.x+x*r,y,p.z+z*r,range(buds,.3,1.52),yaw,
+            range(buds,-.15,.15),Math.min(size,(c-.798)*1.8),tone);
+          continue;
+        }
         const pitch = Math.min(y<.41 ? 1.58 : Math.PI,Math.acos(up*.85+.15)+range(buds,-.6,.38));
         place(hedgeS,p.x+x*r,y,p.z+z*r,pitch,
           Math.atan2(x,z)+range(buds,-.72,.72),range(buds,-.85,.85),size,tone);
@@ -3055,26 +3066,59 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const height = range(clip,.425,.454);
       for (const da of [-.275,0,.275]) {
         // Keep the last shoulder beneath the projecting tile sill clear.
-        const sill = a+da>2.31 && a+da<2.7;
-        const p = point(a+da, sill ? .947 : range(clip,1.017,1.045),height+range(clip,-.009,.009));
-        crown(p,sill ? .116 : range(clip,.149,.164));
+        const sill = atSill(a+da,.175);
+        const p = point(a+da, sill ? .956 : range(clip,1.017,1.045),height+range(clip,-.009,.009));
+        crown(p,sill ? .15 : range(clip,.149,.164));
         trunk(p.x,.315,p.z,p.x,p.y,p.z,.019,.01);
       }
     }
-    const shoot = (start:THREE.Vector3, a:number,c:number,y:number,r:number) => {
-      const end = point(a,c,y);
-      trunk(start.x,start.y,start.z,end.x,end.y,end.z,r,r*.7);
-      return end;
+    // IMG_3172/3171. Keep the pale fork exposed between the low
+    // dark leaves and the taller canopy of broad leaf whorls.
+    const fork = (p:THREE.Vector3, a:number,c:number,y:number,r:number) => {
+      const q = point(a,c,y);
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,r*.72);
+      return q;
     };
-    const root = shoot(point(4.62,1.19,.317),4.54,1.17,.73,.026);
-    const fork = shoot(root,4.72,1.115,1.04,.021);
-    const upper = shoot(fork,4.59,1.16,1.39,.015);
-    crown(shoot(root,4.76,1.047,.775,.011),.153,true);
-    crown(shoot(fork,4.935,1.084,1.18,.012),.14,true);
-    crown(shoot(fork,4.62,1.052,1.18,.012),.16,true);
-    crown(shoot(upper,4.785,1.086,1.405,.009),.135,true);
-    crown(shoot(upper,4.545,1.132,1.59,.011),.125,true);
-    crown(upper,.116,true);
+    const wood = mulberry32(31722974), flush = mulberry32(31712363);
+    const spray = (p:THREE.Vector3, a:number,c:number,y:number, length:number) => {
+      const q = fork(p,a,c,y,.014);
+      for (let k=0; k<10; k++) {
+        const bud = p.clone().lerp(q,range(wood,.44,1));
+        const [s,d] = toLocal(GATE,bud.x,bud.z);
+        const angle = k*2.4+range(wood,-.4,.4);
+        const tip = fork(bud,s+Math.cos(angle)*length,
+          THREE.MathUtils.clamp(d+Math.sin(angle)*.096,.973,1.159),
+          bud.y+range(wood,-.09,.155),.004);
+        const fresh = tip.y>1.41 && flush()<.33;
+        const scale = range(flush,.109,.151)*(fresh ? .82 : 1);
+        const tint = range(flush,.69,1.22);
+        const count = 7+Math.round(2*D);
+        for (let j=0; j<count; j++) {
+          const yaw = angle+(j+range(flush,-.17,.17))*Math.PI*2/count;
+          const tone = fresh ? green(flush,2).multiplyScalar(1.63)
+            : new THREE.Color(.039,.095,.058);
+          tone.multiplyScalar(tint*range(flush,.78,1.25));
+          const pitch = range(flush,1.05,2.07)-(fresh ? .54 : 0);
+          place(bigLeafS,tip.x,tip.y,tip.z,pitch,yaw,range(flush,-.19,.19),
+            scale*range(flush,.81,1),tone);
+        }
+      }
+    };
+    const root = fork(point(4.88,1.152,.316),4.88,1.152,.62,.047);
+    const joint = fork(root,4.97,1.106,.96,.037);
+    const elbow = fork(joint,4.81,1.162,1.132,.028);
+    const leader = fork(elbow,4.86,1.131,1.428,.022);
+    const side = fork(joint,5.19,1.161,1.156,.025);
+    const high = fork(side,5.28,1.102,1.425,.019);
+    spray(root,4.644,1.079,.774,.134);
+    spray(joint,4.746,1.06,.871,.121);
+    spray(elbow,4.584,1.096,1.321,.134);
+    spray(leader,4.682,1.109,1.676,.134);
+    spray(leader,5.065,1.026,1.54,.143);
+    spray(high,5.162,1.086,1.717,.132);
+    spray(high,5.448,1.039,1.529,.135);
+    spray(side,5.416,1.064,1.234,.127);
+    spray(side,5.104,1.022,1.273,.141);
   }
 
   // 4. Meshes.
