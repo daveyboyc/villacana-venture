@@ -126,19 +126,19 @@ function fanFrondGeo(leaflets = 22, radius = 0.75): THREE.BufferGeometry {
   uv.push(0.45, 0, 0.55, 0, 0.55, 0.3, 0.45, 0.3);
   idx.push(pb, pb + 1, pb + 2, pb, pb + 2, pb + 3);
   for (let k = 0; k < leaflets; k++) {
-    const a = (k / (leaflets - 1) - 0.5) * Math.PI * 1.25;
+    const a = (k / (leaflets - 1) - 0.5) * Math.PI * .892;
     const dx = Math.sin(a);
     const dy = Math.cos(a);
     // IMG_2800: provisional pleat, reach and curling tips. Taper at
     // the petiole so the straps meet without stacking 22 full widths.
-    const reach = radius * (.94 + .06 * Math.cos(8.4*k));
+    const reach = radius * (.94 + .06 * Math.cos(8.4*k) - .08*Math.abs(dx));
     const b = pos.length / 3;
     const droop = (t: number) => -t * t * (.14 + .04*Math.sin(4*k)) * (0.6 + Math.abs(a));
     const segs = 4;
     for (let j = 0; j <= segs; j++) {
       const t = j / segs;
       const r = t * reach;
-      const ww = [.003,.021,.018,.014,.004][j];
+      const ww = [.002,.010,.021,.023,.002][j];
       const cx = dx * r;
       const cy = pet + dy * r;
       const cz = droop(t) + Math.abs(dx) * 0.05 * t;
@@ -543,53 +543,59 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const {from, to} = north.lane;
   const corner = frameFrom(to as P2,[to[0]-from[0],to[1]-from[1]]);
   const palms = [
-    [1.98, 1.53, .57, .45],
-    [2.43, 1.56, 1.33, .53],
-    [2.85, 1.48, .60, .48],
-    [3.47, 1.57, 1.26, .57],
-    [4.05, 1.47, .49, .47],
-    [4.63, 1.58, .71, .54],
-    [5.21, 1.49, .54, .49],
+    [1.98, 1.54, .815, .48],
+    [2.43, 1.53, 1.196, .53],
+    [2.85, 1.48, .866, .47],
+    [3.47, 1.53, 1.157, .56],
+    [4.05, 1.47, .782, .46],
+    [4.63, 1.52, .916, .49],
+    [5.21, 1.49, .765, .45],
   ];
+  const shoot = (s:number,c:number,y:number) => {
+    const [x,z] = toWorld(corner,-s,c);
+    trunk(x,.359,z,x,y,z,.056,.039);
+    const cap = new THREE.CircleGeometry(.039,7,-Math.PI/2);
+    trunks.push(cap.rotateX(-Math.PI/2).translate(x,y,z));
+    return new THREE.Vector3(x,y,z);
+  };
   const matureCrowns: THREE.Vector3[] = [];
   for (const [j,[s,c,height,spread]] of palms.entries()) {
-    const [x,z] = toWorld(corner,-s,c);
-    const y = height + range(planting,-.04,.04);
-    trunk(x,0,z,x,y,z,.078,.055);
-    // IMG_2800: two taller crowns clear the hedge. Keep their spread
-    // inside the verge under wind and seat the fans on the stem tops.
-    const mature = j === 1 || j === 3;
-    if (mature) {
-      matureCrowns.push(new THREE.Vector3(x,y,z));
-      const cap = new THREE.CircleGeometry(.055,7,-Math.PI/2);
-      trunks.push(cap.rotateX(-Math.PI/2).translate(x,y,z));
-    }
+    const crown = shoot(s,c,height+range(planting,-.04,.04));
+    const {x,y,z} = crown;
+    const mature = j===1 || j===3;
+    if (mature) matureCrowns.push(crown);
     for (let i=0; i<19; i++) {
-      // New spears stand upright over the older, outstretched tier.
-      const tilt = (i < 6 ? .15 : .66) + planting()*.61;
-      const size = spread * range(planting,.64,1.04);
-      const colour = green(planting,2);
-      if (mature) colour.multiplyScalar(i < 6 ? .71 : .52);
-      place(fanS,x,y,z,-tilt,2.4*i+j,.19*Math.sin(3*j+i),size,colour);
+      const tilt = .08+.081*i+range(planting,-.12,.12);
+      const size = spread*range(planting,.74,1.03)*(mature ? 1-.195*Math.sin(tilt)**2 : 1);
+      const colour = green(planting,2).multiplyScalar((mature ? .535 : .445)-i*.011);
+      colour.r *= 1.28;
+      colour.b *= 1.21;
+      // Reallocate the lowest fans to side shoots after the same draws.
+      if (!mature && i>=13) continue;
+      place(fanS,x,y,z,-tilt,2.4*i+j,.53*Math.sin(3*j+i),size,colour);
     }
   }
-  // IMG_2800 and 2967: older fronds bow out beneath the upright spears.
-  // Provisional spread and shade. Append both skirts in their own
-  // sequence to keep the existing plants and their draw order stable.
+  // IMG_2800 and 2967. Three provisional low offshoots fill the
+  // bend. Vary the opening angles from new spears to drooping leaves.
   const skirts = mulberry32(28002967);
-  for (const {x,y,z} of matureCrowns) {
+  const tier = (crown:THREE.Vector3,count:number,base:number,arc:number,spread:number) => {
     const phase = skirts()*Math.PI*2;
-    for (let k=0; k<24; k++) {
-      const age = k/23;
-      const tilt = 1.07 + 1.43*age + range(skirts,-.18,.18);
-      const yaw = phase + 2.4*k + range(skirts,-.24,.24);
-      const roll = range(skirts,-.50,.50);
-      const size = range(skirts,.33,.435);
-      const tone = green(skirts,2).multiplyScalar(range(skirts,.37,.65));
-      tone.r *= 1+.37*age;
-      place(fanS,x,y,z,-tilt,yaw,roll,size,tone);
+    for (let k=0; k<count; k++) {
+      const age = k/(count-1);
+      const tilt = base+arc*age+range(skirts,-.13,.13);
+      const yaw = phase+2.4*k+range(skirts,-.24,.24);
+      const roll = range(skirts,-.64,.64);
+      const size = spread*range(skirts,.78,1);
+      const tone = green(skirts,2).multiplyScalar(range(skirts,.218,.381));
+      tone.r *= 1.17+.43*age;
+      tone.b *= 1.22;
+      place(fanS,crown.x,crown.y,crown.z,-tilt,yaw,roll,size,tone);
     }
-  }
+  };
+  for (const crown of matureCrowns) tier(crown,15,1.38,1.13,.417);
+  tier(shoot(1.424,1.454,.888),16,.18,1.617,.416);
+  tier(shoot(1.476,1.876,.998),16,.09,1.90,.452);
+  tier(shoot(1.421,2.329,.774),16,.20,1.394,.354);
   // IMG_2363/2974. Neither side carries agaves. The two former rows
   // led the blade batch, each station with three fans of 32 blades.
   // Preserve their colour IDs and five planting draws per blade
@@ -818,7 +824,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const sprout = (k:number) => {
         const [p,q] = branches[k%branches.length];
         bud.lerpVectors(p,q,range(flush,.13,1));
-        const tone = green(flush,bud.y>.715 ? 2 : 1).multiplyScalar(range(flush,.69,1.31));
+        const tone = green(flush,bud.y>.715 ? 2 : 1).multiplyScalar(range(flush,.24,.48));
         tone.r*=1.43;
         return tone;
       };
@@ -2591,9 +2597,40 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
   underplant(1.128,-1.347,.162,.382,.235,2950,28001);
   underplant(1.380,-1.128,.205,.161,.224,1820,28002);
+  // The three provisional clumps under the fans are loose sprays
+  // emerging from the soil. Retain their original instance ranges.
+  const oldFloor = checkpoint([cores,hedgeS.mats,hedgeS.cols]);
+  const firstFloor = hedgeS.mats.length;
   underplant(1.17,1.27,.16,.22,.13,400,29671);
   underplant(1.46,1.55,.21,.18,.16,460,29672);
   underplant(1.23,1.91,.19,.22,.19,510,29673);
+  const floorCount = hedgeS.mats.length-firstFloor;
+  oldFloor();
+  {
+    const leaf = mulberry32(29672800);
+    const stems:[THREE.Vector3,THREE.Vector3][]=[];
+    const point = (s:number,c:number,y:number) => {
+      const [x,z] = toWorld(corner,-s,c);
+      return new THREE.Vector3(x,y,z);
+    };
+    for(const [s,c] of [[1.162,1.22],[1.607,1.162],[1.127,1.64],[1.248,2.117],[1.393,2.57]]){
+      const start=point(s,c,.369);
+      for(let k=0;k<12;k++){
+        const yaw=leaf()*6.28;
+        const tip=point(s+.109*Math.cos(yaw),c+.119*Math.sin(yaw),range(leaf,.457,.662));
+        trunk(start.x,start.y,start.z,tip.x,tip.y,tip.z,.004,.001);
+        stems.push([start,tip]);
+      }
+    }
+    const p=new THREE.Vector3();
+    for(let i=0;i<floorCount;i++){
+      const [root,tip]=stems[i%stems.length];
+      p.lerpVectors(root,tip,range(leaf,.46,1));
+      const tone=green(leaf,1).multiplyScalar(range(leaf,.32,.74));
+      tone.r*=1.36;
+      place(hedgeS,p.x,p.y,p.z,range(leaf,.39,1.84),i*2.4,leaf()*6.28,range(leaf,.046,.091),tone);
+    }
+  }
 
   // IMG_2197 and 2799. The bed opposite the grate has a low, fine
   // hedge and two trunks trained along the white patio wall. Provisional
