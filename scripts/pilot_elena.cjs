@@ -59,6 +59,23 @@ const { chromium } = require("playwright");
         if (!world.walkable(...p)) blocked.push([id, ...p]);
       };
       const kerbs = world.arch.group.getObjectByName("painted");
+      // IMG_2203, 2538: the east crown leaves plaster below the
+      // 3.05 m ceiling. Check the opening and the reveal separately.
+      for (const c of [-1.18,-.63,0,.63,1.18]) {
+        const [x,z] = at(-.15,c);
+        const ray = new Raycaster(new Vector3(x,2,z),new Vector3(0,1,0),0,1.2);
+        const hit = ray.intersectObject(world.arch.group,true)[0];
+        if (!hit || hit.face.normal.y>-.5 || hit.point.y<2.36 || hit.point.y>3.01)
+          blocked.push(["east arch crown",c,hit?.point.y]);
+      }
+      const outward = forward.clone().negate();
+      for (const c of [-.62,0,.62]) {
+        const [x,z] = at(.05,c);
+        const ray = new Raycaster(new Vector3(x,3.02,z),outward,0,.051);
+        const hit = ray.intersectObject(world.arch.group,true)[0];
+        if (!hit || Math.abs(hit.distance-.05)>.0001 || hit.face.normal.dot(forward)<.999)
+          blocked.push(["plaster above east arch",c]);
+      }
       // Look straight up at the two narrow returns above the pots.
       // A horizontal wall probe misses an open underside at the spring.
       const trimUnder = (a,c,y) => {

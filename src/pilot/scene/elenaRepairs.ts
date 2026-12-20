@@ -2,6 +2,11 @@ import type { MeshBuilder } from "../util/mesh";
 import { toWorld } from "../util/geom";
 import { BAY_DEPTH, BAY_WIDTH, ELENA_SIDES, WALK, WALK_CEIL, WALK_HW, rectRing } from "./site";
 
+// IMG_2203, 2538 and 2456 show plaster between the east crown and
+// ceiling. Provisional 120 mm web. Scale the opening and lining together
+// above their existing spring, keeping the walking width unchanged.
+export const ELENA_EAST_RISE_SCALE = (WALK_CEIL - .12 - 1.72) / (WALK_HW - .05);
+
 /**
  * Close the voids between the registry cutouts and the hall shell.
  * All dimensions are provisional returns on existing walls. No change to
@@ -68,7 +73,7 @@ export function addElenaRepairs(B: { painted: MeshBuilder; stucco: MeshBuilder }
       // atWalkPier at eye level. Bury the feathered end in the arch wall.
       type Point = [number,number,number];
       const section = (k:number): Point[] => {
-        // Match archWall's 56 chords over the semicircle.
+        // Match archWall's 56 chords over the half ellipse.
         const angle = Math.max(0,k)*Math.PI/56;
         const fade = Math.max(0,k-6)/10;
         const front = -.308 + .033*fade;
@@ -78,7 +83,7 @@ export function addElenaRepairs(B: { painted: MeshBuilder; stucco: MeshBuilder }
         return [[front,inner],[rear,inner],[rear,edge],[front-.019,edge],
                 [front-.019,1.648],[front,1.648]].map(([a,r]):Point => {
           const [x,z] = toWorld(WALK,a,r*Math.cos(angle));
-          return [x,k<0 ? .910 : 1.72+r*Math.sin(angle),z];
+          return [x,k<0 ? .910 : 1.72+r*ELENA_EAST_RISE_SCALE*Math.sin(angle),z];
         });
       };
       let last = section(-1);

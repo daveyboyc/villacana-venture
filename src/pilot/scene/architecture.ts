@@ -1,4 +1,4 @@
-import { addElenaRepairs } from "./elenaRepairs";
+import { addElenaRepairs, ELENA_EAST_RISE_SCALE } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs, gateTroughs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
 import { lime } from "../areas/W2/surfaces";
@@ -829,13 +829,13 @@ function eave(B: Builders, e: EdgeInfo, depth = 1.0): void {
   }
 }
 
-/** Wall with a round-arched opening, extruded thick along the frame axis starting at along = a. */
-export function archWall(f: Frame, a: number, halfW: number, y0: number, y1: number, open: number, spring: number, thick: number): THREE.BufferGeometry {
+/** Wall with an arched opening (semicircular by default), extruded thick along the frame axis starting at along = a. */
+export function archWall(f: Frame, a: number, halfW: number, y0: number, y1: number, open: number, spring: number, thick: number, rise = open): THREE.BufferGeometry {
   const s = new THREE.Shape();
   s.moveTo(-halfW, y0);
   s.lineTo(-open, y0);
   s.lineTo(-open, spring);
-  s.absarc(0, spring, open, Math.PI, 0, true);
+  s.absellipse(0, spring, open, rise, Math.PI, 0, true);
   s.lineTo(open, y0);
   s.lineTo(halfW, y0);
   s.lineTo(halfW, y1);
@@ -1064,7 +1064,8 @@ export function buildArchitecture(M: Mats): Architecture {
   }
   // east portal arch and the facade over it, west arch to the court
   const archGeoms: THREE.BufferGeometry[] = [];
-  archGeoms.push(archWall(W, -0.3, WALK_HW + 0.3, 0, top, WALK_HW - 0.05, 1.72, 0.3));
+  const eastHalf = WALK_HW - .05;
+  archGeoms.push(archWall(W, -.3, WALK_HW + .3, 0, top, eastHalf, 1.72, .3, eastHalf * ELENA_EAST_RISE_SCALE));
   archGeoms.push(archWall(W, wl - 0.3, WALK_HW + 0.3, WALK_FLOOR - 0.01, top, 1.15, WALK_FLOOR + 1.42, 0.32));
   const paintedArches = new Set(archGeoms);
   // IMG_2520 and 2202. One closed plaster band around each west
