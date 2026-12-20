@@ -882,6 +882,12 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   bool gateRun=abs(wp.y)<.001 && garden>=-.14 && garden<8.75 && abs(gateSide)<1.16;
   if (gateRun && kind==0. && gateSide> -1.151 && gateSide<.791
       && northGrid.y<max(.75,1.11-.341*(northGrid.x-18.55))) kind=1.;
+  // IMG_2974. The planter ends at station 20.099. Continue the
+  // flush pebble strip around its foot to the angled apron, leaving
+  // both the bed behind the return and the tiled apron untouched.
+  if (kind==0. && abs(wp.y)<.001 && apronEdge>0.
+      && northGrid.x>=20.099 && northGrid.x<20.30
+      && northGrid.y>=.75 && northGrid.y<1.11) kind=1.;
   vec2 riseStart = p-uCervantesRise.xy;
   vec2 uphill = normalize(uCervantesRise.zw-uCervantesRise.xy);
   vec2 verge = vec2(dot(riseStart,uphill),dot(riseStart,vec2(-uphill.y,uphill.x)));
