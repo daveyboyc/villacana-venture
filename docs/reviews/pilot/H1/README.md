@@ -282,7 +282,7 @@ Replay the H1, reverse, threshold, paving, low arch, ceiling and two approach vi
 
 - IMG_3171 looks towards the hall. On the gate side of the shared pier the leaf has lighter fluting. The second has a darker frame and a cross rail. Ten light boards, seven dark boards per panel, the 47 mm curved rise behind the jamb and all moulding depths are provisional. The plaster backing, closed thresholds, pulls and blank plaques remain in place. IMG_3172 supports the direction of view.
 - At H10 the dark rectangle 820 mm above grade was a generic stain for a window sill. No sill is visible on the piers in IMG_2974 or IMG_3170. The gate head, coping and both returns now share the painted finish of the adjoining walls.
-- IMG_2974 shows an open path. The extent of low-sun reflected light is an estimate. The trial extends its fade from 4.2 m to 13 m over the approach, outside the iron leaves. Check the lawn end from H10 at golden hour and the hall exit at midday. No change to exposure, path geometry or access. Distant planting and the red covers remain unresolved. IMG_3165–3167 show another entrance.
+- IMG_2974 shows an open path. The extent of low-sun reflected light is an estimate. At low sun the approach now fades from station 0.81 to 7 m. The additional return starts clear of the 0.80 m radius at the pool link and excludes the deck. Check the lawn end from H10 at golden hour and the hall exit at midday. No change to exposure, path geometry or access. Distant planting and the red covers remain unresolved. IMG_3165–3167 show another entrance.
 
 #### West grille planting and clay · provisional
 

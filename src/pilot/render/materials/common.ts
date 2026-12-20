@@ -475,7 +475,10 @@ const INDIRECT = /* glsl */ `
   // the open end, keeping the jambs and photo light unchanged.
   float lowSun = 1.-smoothstep(.14,.48,uSunDir.y);
   float lawnSpread = lowSun*(1.-smoothstep(1.,7.,station));
-  float lawn = smoothstep(2.8-8.8*lowSun,7.,station)*(1.-smoothstep(9.8,11.2,station))
+  // The pool link ends at station .80, including the radius of
+  // its paving. Keep this return strictly on the Elena approach.
+  float lawn = smoothstep(.81,2.8,station)*smoothstep(2.8-8.8*lowSun,7.,station)
+    *(1.-smoothstep(9.8,11.2,station))
     *(1.-smoothstep(1.8,3.7+2.4*lawnSpread,lateral))*(1.-smoothstep(2.3,4.4,vPWorld.y));
   iblIrradiance += laneSky*lawn*(8.+17.*max(0.,dot(nWorld,uSunDir)));
   #ifdef ELENA_LIME
