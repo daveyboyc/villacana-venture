@@ -391,3 +391,9 @@ Use IMG_3171 and IMG_3172 for the contrasting pair of tablets on the entry besid
 IMG_2456, IMG_2458, IMG_2203 and IMG_2538 show bare ground behind a low clipped edge. The 43 mm central edging, bevel, ends, shrub heights and branch positions are estimates. Retain the existing footprint and ground. Check the view over the bed on the steps, standing in the hall and moving along the lane.
 
 Compare the south plaster band from above and below against IMG_2456. The amount of shadow at its contact with the pier is provisional. At H8 check the recessed house downpipe in both lights against the adjoining wall. The extent of reflected gate light is estimated. Cross-check the near plaster from the lawn with IMG_3170.
+
+### Door undersides and east trunk · provisional
+
+Check the four single grille doors from a crouch on the raised thresholds. Use IMG_2537 for the dark north-west door and IMG_2692 for the neighbouring woodwork. The hidden depths of the timber joints, iron rim and glazing are inferred from the exposed edges. Check the top and middle rails at an angle to the casing as well as head on.
+
+IMG_2456 and IMG_2458 show a flared tree foot, pruning marks and a change of contour below the fork. The shape and surface relief are estimates. Compare the tree from the hall and from the shallow steps under both lighting presets.
