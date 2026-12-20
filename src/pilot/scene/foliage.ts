@@ -3111,7 +3111,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const [s,d] = toLocal(GATE,bud.x,bud.z);
         const angle = k*2.4+range(wood,-.4,.4);
         const tip = fork(bud,s+Math.cos(angle)*length,
-          THREE.MathUtils.clamp(d+Math.sin(angle)*.096,.973,1.159),
+          THREE.MathUtils.clamp(d+Math.sin(angle)*.096,.948,atSill(s,.32) ? .961 : 1.159),
           bud.y+range(wood,-.09,.155),.004);
         const fresh = tip.y>1.41 && flush()<.33;
         const scale = range(flush,.109,.151)*(fresh ? .82 : 1);
@@ -3128,21 +3128,24 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         }
       }
     };
-    const root = fork(point(4.88,1.152,.316),4.88,1.152,.62,.047);
-    const joint = fork(root,4.97,1.106,.96,.037);
-    const elbow = fork(joint,4.81,1.162,1.132,.028);
-    const leader = fork(elbow,4.86,1.131,1.428,.022);
-    const side = fork(joint,5.19,1.161,1.156,.025);
-    const high = fork(side,5.28,1.102,1.425,.019);
-    spray(root,4.644,1.079,.774,.134);
-    spray(joint,4.746,1.06,.871,.121);
-    spray(elbow,4.584,1.096,1.321,.134);
-    spray(leader,4.682,1.109,1.676,.134);
-    spray(leader,5.065,1.026,1.54,.143);
-    spray(high,5.162,1.086,1.717,.132);
-    spray(high,5.448,1.039,1.529,.135);
-    spray(side,5.416,1.064,1.234,.127);
-    spray(side,5.104,1.022,1.273,.141);
+    // IMG_3171 and IMG_3172. The fork leans towards the hall
+    // grille from the adjoining trough. Keep the tall tips on the
+    // lane side of the projecting sill, inside the planting strip.
+    const root = fork(point(5.773,1.144,.316),5.773,1.144,.64,.047);
+    const joint = fork(root,6.045,.942,.918,.037);
+    const elbow = fork(joint,5.893,1.104,1.18,.028);
+    const leader = fork(elbow,5.985,1.077,1.57,.022);
+    const side = fork(joint,6.264,.96,1.21,.025);
+    const high = fork(side,6.372,.951,1.568,.019);
+    spray(root,5.59,1.079,.844,.134);
+    spray(joint,5.648,1.04,.939,.121);
+    spray(elbow,5.664,1.096,1.369,.134);
+    spray(leader,5.728,1.109,1.765,.134);
+    spray(leader,6.111,1.026,1.685,.143);
+    spray(high,6.243,.954,1.831,.132);
+    spray(high,6.521,.958,1.725,.135);
+    spray(side,6.495,.948,1.324,.127);
+    spray(side,6.124,1.022,1.323,.141);
   }
 
   // 4. Meshes.
