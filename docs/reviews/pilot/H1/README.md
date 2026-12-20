@@ -359,3 +359,9 @@ At the gate, compare IMG_2974 from the hall and IMG_3170 in reverse. Broader han
 IMG_3170 shows pale streaks along the leaning trunk, irregular grey seams in the warm limestone and a continuous skirt of small pink flowers. Retain the measured walking space. Exact bark grain, reflected light, mineral veins and the 22 planting centres are estimated. The weathering fades within 4.25 m of the gate. The tree appears further right and slimmer in the comparison and the flowers do not reach the lower right corner of that view. Do not fill the clear path to force a photographic match.
 
 The IMG_2537 diagnostic camera projects the centre of the grille about 14 pixels too low at 360 × 480 with the earlier fit. The provisional centre height of 1.52 m above the sill gives a projected row of 82, near the observed 81–82. Use dark iron at this door. The opposite mat is outside the diagnostic framing. Compare the original H9 as well and retain uncertainty in the depth and the phone pose.
+
+### Return toward the tree · provisional
+
+Use IMG_2203 for the eastward return from the hall, supported by IMG_2538 and IMG_2456. IMG_2690 looks west. A semicircle with a 1.60 m radius over the 1.72 m spring would rise through the 3.05 m ceiling. Instead fit an elliptical rise of 1.21 m, leaving an estimated 120 mm white strip above the opening. The spring, occupied width and wall station stay fixed. Check both sides of the lining as well as the view beneath the pendant. The street tree, plaque and threshold should be visible in that order from high to low.
+
+On the west view compare IMG_2520, IMG_2690 and IMG_2457. Keep the existing pebble inset footprint and surround it with a plain clay course. The narrow cuts, mineral wear and raised collars on the two pots are provisional. Compare the less worn right pot and the pale broken curl on the left from both sides. Verify shadows and movement in both lighting presets.
