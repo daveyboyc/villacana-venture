@@ -275,7 +275,9 @@ const INDIRECT = /* glsl */ `
         *smoothstep(.32,1.49,vPWorld.y)*(1.-smoothstep(2.46,3.75,vPWorld.y));
       float faceLight = max(0.,.84*dot(nWorld.xz,-westAxis)+.54*nWorld.y);
       #ifdef ELENA_SHUTTER
-        faceLight *= vPSeed == -1. ? .1 : ps.ao;
+        // The backing marker interpolates between vertices. Separate it from
+        // the tile markers (-2 and -3) and the nonnegative blade seeds.
+        faceLight *= abs(vPSeed+1.) < .5 ? .1 : ps.ao;
       #endif
       iblIrradiance += laneSky*bay*faceLight*(6.+38.*smoothstep(.15,.71,uSunDir.y));
     }
