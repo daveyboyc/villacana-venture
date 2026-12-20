@@ -35,6 +35,19 @@ const { chromium } = require("playwright");
         });
       }
       const blocked = [];
+      // The rubber ramp starts 5 mm above grade. A downward floor
+      // probe still passes when its narrow leading face is missing.
+      const mat = world.arch.group.getObjectByName("rubber");
+      const forward = new Vector3(WALK.ax,0,WALK.az);
+      for (const c of [.125,.36,.82,1.24,WALK_HW-.005]) {
+        const [x,z] = at(-.03,c);
+        for (const y of [.0005,.0025,.0045]) {
+          const ray = new Raycaster(new Vector3(x,y,z),forward,0,.031);
+          const hit = mat && ray.intersectObject(mat,false)[0];
+          if (!hit || Math.abs(hit.distance-.03)>.0001 || hit.face.normal.dot(forward)>-.999)
+            blocked.push(["ramp leading face",c,y,hit?.distance]);
+        }
+      }
       for (const c of [-0.6, 0.6, 0]) {
         for (let i = -11; i <= (c === 0 ? 125 : 70); i++) {
           if (!world.walkable(...at(i / 10, c))) blocked.push([i / 10, c]);
