@@ -2498,6 +2498,32 @@ export function buildArchitecture(M: Mats): Architecture {
             runK=null;
             return;
           }
+          // IMG_2456/2458, 2203 and 2538. A low white edging sits
+          // below the clipped foliage opposite the east hall. Provisional
+          // height and falls. Keep the old footprint and both end profiles.
+          if (l.id==="elena-north" && side<0 && Math.abs(s0-19.5)<.01 && s1>24.25) {
+            const point=(s:number,off:number,h:number):[number,number,number] =>
+              [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
+            const rim = [
+              [s0,.2,0],[19.68,.2,0],[19.88,.043,.011],
+              [24.03,.043,.011],[24.25,.2,0],[s1,.2,0]
+            ].map(([s,h,bevel])=>[
+              point(s,.75,0),point(s,.75,h-bevel),point(s,.765,h),point(s,.87,h),point(s,.87,0)
+            ]);
+            for (let j=1;j<rim.length;j++) {
+              const left=rim[j-1], right=rim[j];
+              for (let k=0;k<4;k++)
+                B.painted.quad(left[k],right[k],right[k+1],left[k+1]);
+            }
+            const start=rim[0], end=rim[rim.length-1];
+            const near=point(s0,.765,0), far=point(s1,.765,0);
+            B.painted.quad(start[4],near,start[2],start[3]);
+            B.painted.quad(near,start[0],start[1],start[2]);
+            B.painted.quad(end[0],far,end[2],end[1]);
+            B.painted.quad(far,end[4],end[3],end[2]);
+            runK=null;
+            return;
+          }
           // IMG_2196/2265. The east kerb dies into the planted corner
           // before the lamp. Return its low toe inside the rolled bed
           // rim in buildSouth. The last metre of fall is provisional.
