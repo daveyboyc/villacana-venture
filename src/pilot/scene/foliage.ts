@@ -708,7 +708,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const gr = Math.min(0.42, w * 0.55);
       const fc = [new THREE.Color(0.85, 0.8, 0.72), new THREE.Color(0.75, 0.22, 0.42), new THREE.Color(0.45, 0.3, 0.75), new THREE.Color(0.9, 0.55, 0.08)][Math.floor(mulberry32(zone * 31 + 7)() * 4)];
       if (w > 0.8 && i % 3 === 1) leafBall(b.x, 0.45, b.z, Math.min(0.5, w * 0.4), 180, 0, leafS, 0.08);
-      leafBall(b.x, 0.18, b.z, gr, 150, 0, leafS, 0.07, { col: () => fc.clone().multiplyScalar(range(rng, 0.8, 1.1)), frac: 0.16, sc: flowerS, size: 0.026 });
+      // IMG_2459 shows bare plaster at the south foot of the east stair.
+      // Set this single clump back onto the adjacent mound (provisional).
+      const pier = b.lane === "elena-north" && Math.abs(station) < .05 && Math.abs(lateral + 1.92) < .025;
+      const [x, z] = pier ? toWorld(WALK, -.12, -2.46) : [b.x, b.z];
+      leafBall(x, 0.18, z, gr, 150, 0, leafS, 0.07, { col: () => fc.clone().multiplyScalar(range(rng, 0.8, 1.1)), frac: 0.16, sc: flowerS, size: 0.026 });
       if (b.lane==="cervantes" && Math.abs(rs+3.399)<.01 && Math.abs(rc+1.402)<.01)
         lampGroundcover=cores[cores.length-1];
     }

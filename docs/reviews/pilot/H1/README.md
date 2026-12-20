@@ -421,3 +421,7 @@ IMG_3170 shows the light and dark sides of the leaning trunk. At a low sun angle
 IMG_2521 shows small leaves grouped at the ends of woody shoots in the terracotta pots. Check the inferred leaf fans against IMG_2520 at H1 and from both sides beneath the arch. The branch lengths and density are estimates.
 
 IMG_3170 shows the leaning trunk, lawn and rounded planter in daylight. Low-sun bounce on the trunk, west turf and outer plaster is estimated. Compare the light at H8 and H10, at each cover and on foot from H1. The H8 preset has a different sun angle. Check for a bright strip or abrupt darkening at the edge of the lawn. The shaded homes and private patio require a wider review under #451.
+
+### South foot of the east stair · provisional
+
+IMG_2459 shows bare plaster above the first tread. One groundcover clump crossed the plaster and was visible from inside the hall. Its new position on the adjacent mound is estimated. Inspect the junction from the centre of the hall, low over the tread and looking back from the lane. Keep both the stairs and ramp clear in motion.
