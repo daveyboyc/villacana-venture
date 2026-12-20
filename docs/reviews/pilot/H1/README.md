@@ -353,3 +353,9 @@ At the gate, compare IMG_2974 from the hall and IMG_3170 in reverse. Broader han
 - IMG_2537 shows the small water hatch below the shutter. Two banks of twelve slats per leaf, sill projection of 19 mm, hatch size of 356 × 260 mm and grille mount sizes are provisional. The hatch has hinges and a lock. Its stamped lettering remains unresolved. The four grille rods sit on the door with their own round mounts.
 - A 720 × 600 mm clay backing holds a 600 × 540 mm coir mat and thirty patterned tiles. The motif is estimated from IMG_2523. Check the return edge, fibre scale and shade in both lights. The other three mat footprints stay fixed.
 - In IMG_2800 and IMG_2967 the sign bed shows dark overlapping palms low over the rim. The blade widths, droop and size of the side shoots are estimates. Check the lower edge and sign legibility on approach and from the junction.
+
+### Reverse gate foreground and H9 grille · provisional
+
+IMG_3170 shows pale streaks along the leaning trunk, irregular grey seams in the warm limestone and a continuous skirt of small pink flowers. Retain the measured walking space. Exact bark grain, reflected light, mineral veins and the 22 planting centres are estimated. The weathering fades within 4.25 m of the gate. The tree appears further right and slimmer in the comparison and the flowers do not reach the lower right corner of that view. Do not fill the clear path to force a photographic match.
+
+The IMG_2537 diagnostic camera projects the centre of the grille about 14 pixels too low at 360 × 480 with the earlier fit. The provisional centre height of 1.52 m above the sill gives a projected row of 82, near the observed 81–82. Use dark iron at this door. The opposite mat is outside the diagnostic framing. Compare the original H9 as well and retain uncertainty in the depth and the phone pose.
