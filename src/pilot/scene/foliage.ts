@@ -1431,6 +1431,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const firstLeaf = leafS.mats.length, firstSpray = bractS.mats.length;
       const undoGate = gate
         ? checkpoint([trunks,leafS.mats,leafS.cols,bractS.mats,bractS.cols]) : undefined;
+      // The two west runs flanking the green reja, measured from the junction.
+      const [cs,co] = toLocal(corner,...c.p);
+      const tallWest = Math.abs(cs+15.20)<.06 && Math.abs(len-4.664)<.02;
+      const clipWest = (tallWest || (Math.abs(cs+10.57)<.05 && Math.abs(len-4.5)<.01)) && co>1.8 && co<2.3 && c.base===undefined
+        ? checkpoint([trunks,leafS.mats,leafS.cols,bractS.mats,bractS.cols]) : undefined;
       const yb = 0;
       // the woody trunk hugs the wall; short canes stay hidden inside the bract masses (no bare sticks poking out)
       trunk(bx - c.n[0] * 0.06, yb, bz - c.n[1] * 0.06, bx - c.n[0] * 0.04, c.top * 0.7, bz - c.n[1] * 0.04, 0.045, 0.028);
@@ -1472,6 +1477,47 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
             place(bractS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.045, 0.07), col);
           } else place(leafS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.08, 0.12), green(rng, 1));
           trim?.();
+        }
+      }
+      if (clipWest) {
+        // IMG_2455 and 2800. The flowers below the corner are short
+        // sprays among dark leaves. Train them along rooted branches.
+        // Reuse the exact two scatter ranges, including the wind IDs.
+        const leaves=leafS.mats.length-firstLeaf, flowers=bractS.mats.length-firstSpray;
+        clipWest();
+        const twig=mulberry32(tallWest ? 24612455 : 24552800);
+        const node=(u:number,h:number,d:number)=>new THREE.Vector3(
+          c.p[0]+ux*u+c.n[0]*d,h,c.p[1]+uz*u+c.n[1]*d);
+        const branch=(p:THREE.Vector3,q:THREE.Vector3,r:number)=>
+          trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,.56*r);
+        const foot=node(s0,-.01,.103),fork=node(s0,.91,.142);
+        branch(foot,fork,.033);
+        const tips:[THREE.Vector3,THREE.Vector3][]=[];
+        for (const [du,height] of [[-.64,1.86],[-.44,1.52],[-.13,2.08],[.23,1.75],[.39,2.03],[.74,1.74]]) {
+          const level=height+(tallWest ? .93+.42*du : 0);
+          const elbow=node(s0+du*.38,level*.79,.175);
+          branch(fork,elbow,.014);
+          const reach=node(s0+du,level,range(twig,.19,.27));
+          branch(elbow,reach,.009);
+          for(let j=0;j<12;j++){
+            const bud=elbow.clone().lerp(reach,.08+j/12);
+            const tip=bud.clone().addScaledVector(new THREE.Vector3(ux,0,uz),range(twig,-.18,.18))
+              .addScaledVector(new THREE.Vector3(c.n[0],0,c.n[1]),range(twig,.015,.16));
+            tip.y+=range(twig,-.205,.12);
+            branch(bud,tip,.0035);
+            tips.push([bud,tip]);
+          }
+        }
+        const p=new THREE.Vector3();
+        for(let i=0;i<leaves+flowers;i++){
+          const flower=i>=leaves;
+          const [a,b]=tips[i%tips.length];
+          p.lerpVectors(a,b,range(twig,flower ? .71 : .06,1));
+          const col=flower ? magenta(twig).multiplyScalar(range(twig,.36,.83))
+            : green(twig,1).multiplyScalar(range(twig,.66,1.04));
+          if(flower) col.g*=.60;
+          place(flower ? bractS : leafS,p.x,p.y,p.z,twig()*6.28,twig()*6.28,twig()*6.28,
+            flower ? range(twig,.022,.044) : range(twig,.082,.124),col);
         }
       }
       if (undoGate) {
@@ -1531,7 +1577,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       // IMG_2464/2539. The rooted fan by the lamp stands on its own.
       // Omit the unattached wire there, as at full density.
       for (const wy of [1.2, 2.0, 2.8]) {
-        if (lampWall || c.base !== undefined || wy > c.top - 0.15 || wy < yb + 0.3) continue;
+        if (lampWall || clipWest || c.base !== undefined || wy > c.top - 0.15 || wy < yb + 0.3) continue;
         const wx = c.p[0] + ux * s0 + c.n[0] * 0.035;
         const wz = c.p[1] + uz * s0 + c.n[1] * 0.035;
         wires.obox(wx, wz, ux, uz, span + 0.4, 0.008, wy - 0.004, wy + 0.004);
