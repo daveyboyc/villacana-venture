@@ -251,36 +251,79 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   B.painted.obox((start[0]+end[0])/2,(start[1]+end[1])/2,run/span,rise/span,span,.119,0,.202);
   box(B.painted,19.985,20.099,.826,1.11,0,.201);
 
-  // IMG_2974. Mount the black carriage lamp over the bed. Size,
-  // attachment and frosted daylight finish provisional. No new light.
-  box(B.ironB,19.73,19.83,1.36,1.406,2.12,2.435);
-  box(B.ironB,19.76,19.8,.947,1.377,2.364,2.395);
-  const lamp = (m: MeshBuilder, half: number, y: number, rim: number, top: number) =>
-    box(m,19.78-half,19.78+half,.954-rim,.954+rim,y,top);
-  lamp(B.ironB,.081,2.04,.081,2.066);
-  lamp(B.ironB,.129,2.292,.129,2.316);
-  lamp(B.ironB,.032,2.36,.032,2.431);
-  const shade = (m: MeshBuilder, y: number, r: number, h: number, R: number, trim: number) => {
-    const corner = (i: number, radius: number, height: number, inset=0): V3 => {
-      const u = i%4 < 2 ? 1 : -1, v = (i+1)%4 < 2 ? 1 : -1;
-      const [x,z] = toWorld(f,19.78+u*radius-v*inset,.954+v*radius+u*inset);
-      return [x,height,z];
+  // IMG_2974 and reverse IMG_3172. Unlit carriage lantern on the
+  // north face of the portal pier. All bracket dimensions provisional.
+  {
+    const s=19.952, o=.954, iron=B.ironB;
+    const point = (a:number,c:number,y:number): V3 => {
+      const [x,z]=toWorld(f,s+a,c);
+      return [x,y,z];
     };
-    for (let j=0;j<4;j++) {
-      m.quad(corner(j,r,y),corner(j+1,r,y),corner(j+1,R,h),corner(j,R,h));
-      if (trim) {
-        for (const k of [j,j+1]) {
-          const inset = k === j ? trim : -trim;
-          const a=corner(k,r+.002,y), b=corner(k,r+.002,y,inset);
-          const c=corner(k,R+.002,h,inset), d=corner(k,R+.002,h);
-          if (inset>0) B.ironB.quad(a,b,c,d);
-          else B.ironB.quad(b,a,d,c);
-        }
+    const solid = (a:number,b:number,c:number,d:number,y:number,h:number) => {
+      box(iron,s+a,s+b,c,d,y,h);
+      underside(iron,f,y,s+a,s+b,c,d);
+    };
+    // Plate overlaps the pier face at station 19.98. A lower arm
+    // seats the lamp and the ends of the wrought scroll behind it.
+    solid(.002,.045,1.253,1.349,1.807,2.035);
+    solid(-.014,.014,.913,1.318,1.973,1.993);
+    const join = (m:MeshBuilder,lo:V3[],hi:V3[]) => {
+      for (let i=0;i<lo.length;i++) {
+        const j=(i+1)%lo.length;
+        m.quad(lo[i],lo[j],hi[j],hi[i]);
       }
+    };
+    // Sweep a square iron bar around the two curls, sealing both ends.
+    const curve = new THREE.CatmullRomCurve3([
+      [.958,1.928],[.961,1.916],[.947,1.912],[.929,1.925],[.933,1.955],
+      [.956,1.974],[.996,1.963],[1.108,1.856],[1.198,1.82],[1.26,1.841],
+      [1.282,1.907],[1.248,1.969],[1.199,1.973],[1.167,1.937],[1.181,1.899],
+      [1.212,1.894],[1.226,1.915],[1.215,1.928],[1.205,1.921],
+    ].map(([c,y])=>new THREE.Vector3(0,y,c)));
+    const section = (t:number) => {
+      const p=curve.getPoint(t), n=curve.getTangent(t);
+      const side = (a:number,b:number) => point(a,p.z-b*n.y,p.y+b*n.z);
+      return [side(-.006,-.005),side(.006,-.005),side(.006,.005),side(-.006,.005)];
+    };
+    let prev=section(0);
+    iron.quad(prev[3],prev[2],prev[1],prev[0]);
+    for(let i=1;i<=54;i++){
+      const next=section(i/54);
+      join(iron,prev,next);
+      prev=next;
     }
-  };
-  shade(B.ceramic,2.065,.072,2.294,.112,.012);
-  shade(B.ironB,2.315,.121,2.369,.03,0);
+    iron.quad(prev[0],prev[1],prev[2],prev[3]);
+
+    // Tapered frosted panes with full-depth corner straps, stepped
+    // eaves and a hipped lid. End the tapers inside the metal seats.
+    const square = (r:number,y:number,a=0,c=o): V3[] =>
+      [point(a+r,c+r,y),point(a+r,c-r,y),point(a-r,c-r,y),point(a-r,c+r,y)];
+    solid(-.074,.074,o-.074,o+.074,2.054,2.072);
+    join(B.ceramic,square(.063,2.07),square(.107,2.304));
+    for (const i of [-1,1]) for (const j of [-1,1])
+      join(iron,square(.007,2.069,.062*i,o+.062*j),square(.007,2.305,.106*i,o+.106*j));
+    solid(-.118,.118,o-.118,o+.118,2.302,2.315);
+    solid(-.128,.128,o-.128,o+.128,2.314,2.329);
+    join(iron,square(.114,2.327),square(.077,2.418));
+    solid(-.079,.079,o-.079,o+.079,2.416,2.423);
+
+    // Turned socket and finial. The first ring sits in solid metal.
+    const turned = (profile:number[][]) => {
+      const ring = ([r,y]:number[])=>Array.from({length:10},(_,k)=>{
+        const t=k*Math.PI/5;
+        return point(r*Math.cos(t),o-r*Math.sin(t),y);
+      });
+      let base=ring(profile[0]);
+      for (const step of profile.slice(1)) {
+        const next=ring(step);
+        join(iron,base,next);
+        base=next;
+      }
+      iron.horizontal(base.map(([x,,z])=>[x,z]),base[0][1]);
+    };
+    turned([[.013,1.99],[.022,2.001],[.014,2.008],[.016,2.036],[.03,2.049],[.03,2.057]]);
+    turned([[.024,2.42],[.024,2.435],[.034,2.442],[.034,2.451],[.016,2.463],[.009,2.482]]);
+  }
   // Soil behind the new kerb follows the same taper as the planting.
   B.coir.obox((start[0]+end[0])/2+.15*f.cx,(start[1]+end[1])/2+.15*f.cz,
     run/span,rise/span,span,.18,0,.174);
