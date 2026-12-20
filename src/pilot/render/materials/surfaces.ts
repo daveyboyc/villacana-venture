@@ -1682,12 +1682,27 @@ export function rubberRamp(): THREE.MeshStandardMaterial {
     surface: /* glsl */ `
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
-  vec2 f = fract(wp.xz / 0.03) - 0.5;
-  float stud = smoothstep(0.32, 0.22, length(f));
-  float dust = fbm2(wp.xz * 6.0);
-  s.albedo = mix(vec3(0.5, 0.045, 0.03), vec3(0.45, 0.2, 0.15), (1.0 - stud) * dust * 0.35);
-  s.rough = 0.8 - stud * 0.15;
-  s.height = stud * 0.0025;
+  // IMG_2459 and 2518. Rows follow the incline, with a slightly
+  // burnished crown and a dusty red web between the studs. Estimated
+  // pitch and sheet joins. Keep the vertical leading lip solid.
+  vec2 rel = wp.xz - vec2(${gl(WALK.ox)},${gl(WALK.oz)});
+  vec2 axis = vec2(${gl(WALK.ax)},${gl(WALK.az)});
+  vec2 p = vec2(dot(rel,axis),dot(rel,vec2(-axis.y,axis.x))-${gl(walkway.level.rampAcross[0])});
+  vec2 sheet = p/vec2(${gl(walkway.level.rampLength)},${gl(WALK_HW-walkway.level.rampAcross[0])});
+  vec2 grid = sheet*vec2(60.,54.);
+  float fw = max(length(dFdx(grid)),length(dFdy(grid)));
+  float fade = (1.-smoothstep(.22,.76,fw))*smoothstep(.4,.9,wn.y);
+  float radius = length(fract(grid)-.5);
+  float rim = .06+min(.19,.38*fw);
+  float stud = 1.-smoothstep(.33-rim,.33+rim,radius);
+  vec2 cut = abs(fract(sheet*vec2(4.,3.)+.5)-.5)*vec2(15.,18.);
+  float joint = (1.-smoothstep(.04,.105+.4*fw,min(cut.x,cut.y)))*fade;
+  float dust = fbm2(p*6.);
+  float wear = (dust-.46)*.48+.1*(vnoise2(p*24.)-.5);
+  float top = mix(.34,stud,fade);
+  s.albedo = mix(vec3(.217,.061,.060),vec3(.32,.094,.098),top)*(1.+wear-.26*joint);
+  s.rough = .87-.2*top;
+  s.height = (.00185*stud-.00058*radius)*fade-.00065*joint;
   return s;
 }`,
   });
