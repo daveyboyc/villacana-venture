@@ -3051,49 +3051,49 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // Allow for the tile projections of both west grilles.
     const atSill = (a:number,r:number) =>
       (a+r>2.45 && a-r<4.27) || (a+r>6.31 && a-r<8.11);
-    const crown = (p:THREE.Vector3, radius:number) => {
-      const squash = .84;
-      foliageMass(p.x,p.y,p.z,radius*.93,squash);
-      const count = Math.round(D*radius*radius*8800);
-      const tint = range(clip,.87,1.21);
-      for (let i=0; i<count; i++) {
-        // Spend most leaves on the lane face and the top of the clip.
-        const up = range(buds,-.49,1);
-        const theta = range(buds,-2.7,2.7);
-        const r = radius*range(buds,.786,.817);
-        const side = Math.sqrt(1-up*up);
-        const da = side*Math.sin(theta), dc = -side*Math.cos(theta);
-        const x = da*GATE.ax+dc*GATE.cx, z = da*GATE.az+dc*GATE.cz;
-        const y = p.y+up*r*squash;
-        const tone = green(buds,2).multiplyScalar(tint*(.91+.42*up));
-        tone.r *= 1.24;
-        const size = range(buds,.058,.088)*Math.sqrt(.5/D);
-        const [a,c] = toLocal(GATE,p.x+x*r,p.z+z*r);
-        // Include wind in each tip radius. Reserve both tile ends and
-        // keep low leaves upright above the soil.
-        const reach = 1.10*size;
-        if (c+reach>1.355 || (c+reach>1.11 && atSill(a,reach))) continue;
-        if (c-reach<.797) {
-          // Turn the lane-facing leaves along the rim so they overlap
-          // the clipped interior without protruding from the planter.
-          const yaw = Math.atan2(GATE.ax,GATE.az)+(buds()<.5 ? 0 : Math.PI);
-          place(hedgeS,p.x+x*r,y,p.z+z*r,range(buds,.3,1.52),yaw,
-            range(buds,-.15,.15),Math.min(size,(c-.798)*1.8),tone);
-          continue;
-        }
-        const pitch = Math.min(y<.41 ? 1.58 : Math.PI,Math.acos(up*.85+.15)+range(buds,-.6,.38));
-        place(hedgeS,p.x+x*r,y,p.z+z*r,pitch,
-          Math.atan2(x,z)+range(buds,-.72,.72),range(buds,-.85,.85),size,tone);
-      }
-    };
+    // IMG_3172/3171. Overlap sprays on rooted twigs across the
+    // planter joints. Estimate a slightly higher shoulder by the arch
+    // and a lower, mixed fringe below the woody fork.
+    const bud = new THREE.Vector3();
+    const count = Math.round(6+7*D);
     for (const a of gateTroughs) {
-      const height = range(clip,.425,.454);
-      for (const da of [-.275,0,.275]) {
-        // Keep the last shoulder beneath the projecting tile sill clear.
-        const sill = atSill(a+da,.175);
-        const p = point(a+da, sill ? .956 : range(clip,1.017,1.045),height+range(clip,-.009,.009));
-        crown(p,sill ? .15 : range(clip,.149,.164));
-        trunk(p.x,.315,p.z,p.x,p.y,p.z,.019,.01);
+      const top = a>6 ? .713 : a<3 ? .69 : .644;
+      for (const da of [-.30,0,.30]) {
+        const middle = a+da;
+        const depth = atSill(middle,.32) ? .968 : 1.015;
+        const root = point(middle,depth,.316);
+        const base = point(middle,depth,range(clip,.363,.384));
+        const stem = point(middle+range(clip,-.033,.033),depth,range(clip,.495,.527));
+        trunk(root.x,root.y,root.z,base.x,base.y,base.z,.015,.012);
+        trunk(base.x,base.y,base.z,stem.x,stem.y,stem.z,.012,.007);
+        const tint = range(clip,.83,1.27);
+        const height = top+range(clip,-.018,.023)+(middle>7.59 ? .084 : 0);
+        // Low margin, sheltered soil behind, middle growth and upright tips.
+        for (const [y,d,age] of [[.342,.906,0],[.384,1.198,0],[.45,.93,1],
+          [.508,.958,1],[.581,.929,1],[height,.975,2]]) {
+          const joint = y<.48 ? base : stem;
+          for (const offset of [-.154,-.052,.052,.154]) {
+            const s = middle+offset+range(clip,-.022,.022);
+            const tip = point(s,d+range(clip,-.014,.014),y+range(clip,-1,1)*(age ? .031 : .008));
+            trunk(joint.x,joint.y,joint.z,tip.x,tip.y,tip.z,.0045,.0017);
+            const start = buds()*Math.PI*2;
+            for (let j=0; j<count; j++) {
+              bud.lerpVectors(joint,tip,range(buds,.59,1));
+              const [u,c] = toLocal(GATE,bud.x,bud.z);
+              // Leave space for the full wind displacement. Keep the
+              // rear tips below the shelf, taller ones in front of it.
+              const inside = atSill(u,.17);
+              const back = inside ? (d>1.1 ? .498-bud.y : 1.111-c) : 1.34-c;
+              const gap = .89*Math.min(c-.797,back);
+              const size = range(buds,.095,.133)*Math.pow(.5/D,.27);
+              const tone = green(buds,2).multiplyScalar(tint*(.77+.21*age)*range(buds,.78,1.33));
+              tone.r *= 1.27;
+              const pitch = age ? range(buds,.61,1.98)-.14*age : range(buds,.62,1.69);
+              place(hedgeS,bud.x,bud.y,bud.z,pitch,start+j*2.4,range(buds,-.44,.44),
+                Math.min(size,gap,(bud.y-.322)*(age ? 2.35 : 4.45)),tone);
+            }
+          }
+        }
       }
     }
     // IMG_3172/3171. Keep the pale fork exposed between the low
