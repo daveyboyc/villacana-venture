@@ -490,13 +490,30 @@ const INDIRECT = /* glsl */ `
   // fade over the approach at low sun. Widen the penumbra towards
   // the open end, keeping the jambs and photo light unchanged.
   float lowSun = 1.-smoothstep(.14,.48,uSunDir.y);
-  float lawnSpread = lowSun*(1.-smoothstep(1.,7.,station));
-  // The pool link ends at station .80, including the radius of
-  // its paving. Keep this return strictly on the Elena approach.
-  float lawn = smoothstep(.81,2.8,station)*smoothstep(2.8-8.8*lowSun,7.,station)
-    *(1.-smoothstep(9.8,11.2,station))
-    *(1.-smoothstep(1.8,3.7+2.4*lawnSpread,lateral))*(1.-smoothstep(2.3,4.4,vPWorld.y));
-  iblIrradiance += laneSky*lawn*(8.+17.*max(0.,dot(nWorld,uSunDir)));
+  // IMG_3170. The reverse view shows a continuous band of open sky
+  // along the approach from the grass to the gate.
+  // Broaden the lateral fade as the path leaves the two white piers.
+  float oldSpread = lowSun*(1.-smoothstep(1.,7.,station));
+  float oldLawn = smoothstep(.81,2.8,station)*smoothstep(2.8-8.8*lowSun,7.,station)
+    *(1.-smoothstep(9.8,11.2,station))*(1.-smoothstep(1.8,3.7+2.4*oldSpread,lateral))
+    *(1.-smoothstep(2.3,4.4,vPWorld.y));
+  // Keep the full deck envelope and its westward return unchanged.
+  float approachMix = smoothstep(-168.25,-166.95,vPWorld.x);
+  float openEnd = 1.-smoothstep(6.4,12.3,station);
+  // The pool link ends at station .80 including its rounded tip.
+  float gateBand = smoothstep(.81,3.35,station)*(1.-smoothstep(10.15,12.9,station));
+  float lawn = gateBand*smoothstep(1.15-6.2*lowSun,7.6,station)
+    *(1.-smoothstep(1.56,3.7+2.4*openEnd,lateral))*(1.-smoothstep(2.3,4.4,vPWorld.y));
+  float facingSun=max(0.,dot(nWorld,uSunDir));
+  iblIrradiance += laneSky*mix(oldLawn*(8.+17.*facingSun),lawn*(7.3+14.*facingSun),approachMix);
+  #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+    // Sky on the outer faces beside the gate. Preserve ground contact,
+    // the covered passage, the aperture and the undersides of ledges.
+    float flank = approachMix*gateBand*smoothstep(1.65,3.10,lateral)
+      *(1.-smoothstep(3.60,6.10,lateral))*(1.-inside);
+    flank *= smoothstep(.05,.62,vPWorld.y)*(1.-smoothstep(3.55,5.10,vPWorld.y));
+    iblIrradiance += laneSky*flank*(1.-abs(nWorld.y))*(7.5-3.1*lowSun);
+  #endif
   #ifdef ELENA_LIME
     // IMG_2202 / 2361. Above the courtyard the sun reaches the upper
     // storey and the two returns. Fade at the eaves and at the garden edge.
