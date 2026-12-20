@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "id": "2026-12-19T19-20-47Z_elena-north_xs6b",
+  "createdAt": "2026-12-19T19:20:47.647Z",
+  "status": "open",
+  "comment": "missing planters and plants",
+  "area": {
+    "id": "elena-north",
+    "name": "Calle Elena · north",
+    "distanceM": 17.8
+  },
+  "camera": {
+    "position": [
+      -153.854,
+      2.333,
+      37.157
+    ],
+    "lookAt": [
+      -153.328,
+      2.257,
+      38.008
+    ],
+    "direction": [
+      0.5247,
+      -0.0763,
+      0.8479
+    ],
+    "yawDeg": 211.8,
+    "pitchDeg": 30.2,
+    "fov": 70,
+    "view": "first"
+  },
+  "player": {
+    "position": [
+      -153.854,
+      0.733,
+      37.157
+    ]
+  },
+  "viewport": {
+    "width": 1265,
+    "height": 652,
+    "devicePixelRatio": 2,
+    "mobile": false
+  },
+  "highlights": [
+    {
+      "kind": "box",
+      "x": 0.5268422573189523,
+      "y": 0.3646186440677966,
+      "w": 0.36484449320024115,
+      "h": 0.5219941737288136
+    }
+  ],
+  "raycast": {
+    "hits": [
+      {
+        "point": [
+          -153.706,
+          1.239,
+          42.092
+        ],
+        "distance": 5.06,
+        "meshName": "building:6265201UF1366N_part4",
+        "groupPath": [
+          "building:6265201UF1366N_part4"
+        ]
+      },
+      {
+        "point": [
+          -151.644,
+          1.724,
+          46.07
+        ],
+        "distance": 9.2,
+        "meshName": "building:6265201UF1366N_part4",
+        "groupPath": [
+          "building:6265201UF1366N_part4"
+        ]
+      },
+      {
+        "point": [
+          -152.968,
+          0.715,
+          40.862
+        ],
+        "distance": 4.14,
+        "meshName": "unnamed-mesh",
+        "groupPath": []
+      },
+      {
+        "point": [
+          -154.368,
+          2.122,
+          41.038
+        ],
+        "distance": 3.92,
+        "meshName": "building:6265201UF1366N_part4",
+        "groupPath": [
+          "building:6265201UF1366N_part4"
+        ]
+      },
+      {
+        "point": [
+          -154.483,
+          0.849,
+          41.447
+        ],
+        "distance": 4.58,
+        "meshName": "unnamed-mesh",
+        "groupPath": []
+      }
+    ],
+    "worldBounds": {
+      "min": [
+        -154.483,
+        0.715,
+        40.862
+      ],
+      "max": [
+        -151.644,
+        2.122,
+        46.07
+      ]
+    },
+    "meshNames": [
+      "building:6265201UF1366N_part4",
+      "unnamed-mesh"
+    ]
+  },
+  "links": {
+    "inspectUrl": "https://daveyboyc.github.io/villacana-venture/pr-458/?view=overview&at=-153.85,37.16&look=-153.71,42.09&details=1",
+    "playUrl": "https://daveyboyc.github.io/villacana-venture/pr-458/?view=fps&mode=notes"
+  },
+  "files": {
+    "annotated": "annotated.png",
+    "clean": "clean.png",
+    "note": "note.json",
+    "readme": "README.md"
+  }
+}
