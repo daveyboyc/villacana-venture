@@ -365,3 +365,11 @@ The IMG_2537 diagnostic camera projects the centre of the grille about 14 pixels
 Use IMG_2203 for the eastward return from the hall, supported by IMG_2538 and IMG_2456. IMG_2690 looks west. A semicircle with a 1.60 m radius over the 1.72 m spring would rise through the 3.05 m ceiling. Instead fit an elliptical rise of 1.21 m, leaving an estimated 120 mm white strip above the opening. The spring, occupied width and wall station stay fixed. Check both sides of the lining as well as the view beneath the pendant. The street tree, plaque and threshold should be visible in that order from high to low.
 
 On the west view compare IMG_2520, IMG_2690 and IMG_2457. Keep the existing pebble inset footprint and surround it with a plain clay course. The narrow cuts, mineral wear and raised collars on the two pots are provisional. Compare the less worn right pot and the pale broken curl on the left from both sides. Verify shadows and movement in both lighting presets.
+
+### Stair return, street tree and gate shadow · provisional
+
+IMG_2459 and IMG_2538 show a return above the second tread. The clay ledge is modelled as an estimated 180 mm recess behind the existing south face, from 0.50 to 1.49 m along the hall. It sits over filled plaster. The step lips, ramp and collision boundary remain fixed.
+
+The fork and irregular spaces between the new shoots in IMG_2458 and IMG_2538 inform the east tree. Keep the root fixed. Branch cuts, twig angles and the placement of the two climbers visible in IMG_2203 are estimates. Inspect the crown through the east arch and from the foot of the ramp.
+
+In the opposite direction check the gate from the garden and at H8. At H8 the earlier gate lighting cast a bright oval across both walls of a recessed corner. Limit the added light to the plaster at the gate and preserve the earlier lighting behind that corner. The extent of reflected light is provisional.
