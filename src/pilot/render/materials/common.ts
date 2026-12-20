@@ -732,6 +732,20 @@ const INDIRECT = /* glsl */ `
       #endif
     }
   #endif
+  #ifdef ELENA_JAMB
+    // IMG_2456. The south impost projects 60 mm from the painted
+    // face. Shade the underside and the joint immediately below it.
+    // Keep the narrow relief fixed to the pier as the viewer turns.
+    if (east > -.37 && east < -.28 && vPWorld.y < 1.68) {
+      float south = dot(rel,vec2(axis.y,-axis.x));
+      float pier = smoothstep(1.59,1.61,south)*(1.-smoothstep(1.94,1.96,south));
+      float below = 1.67-vPWorld.y;
+      float joint = (1.-smoothstep(.0,.074,below))*smoothstep(-.01,.0,below);
+      float face = 1.-smoothstep(.003,.018,abs(east+.30));
+      float lip = max(-nWorld.y,0.)*(1.-smoothstep(.001,.006,abs(below)));
+      iblIrradiance *= 1.-pier*max(.29*joint*face,.39*lip);
+    }
+  #endif
   // Saucer and canopy shadow for the pair at the arch and the four
   // white beds on the court edges. Coordinates match scene/props.
   if (east>7.4 && east<12.4 && across<1.72 && vPWorld.y<2.) {
