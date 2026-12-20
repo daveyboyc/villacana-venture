@@ -341,30 +341,75 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     discard?.();
   }
 
-  // IMG_2520, 2519 and 2690: the south shrub is tall and dense, the
-  // north one spreads over its rim. A single pruned envelope per pot
-  // replaces the stack of round lobes. All dimensions are estimates.
+  // IMG_2520, 2519 and 2690. The south shrub rises towards the
+  // passage. The north pot shows a more open fan of wood below a
+  // long outward shoot. Forks, spread and heights are provisional.
   const shoots = mulberry32(2520);
+  const potted = (c:number) => {
+    const south = c<0;
+    const wood = mulberry32(south ? 25202519 : 26902520);
+    const point = (u:number,v:number,y:number) => {
+      const [x,z] = toWorld(WALK,8.25+u,c+v);
+      return new THREE.Vector3(x,WALK_FLOOR+y,z);
+    };
+    const grow = (p:THREE.Vector3,q:THREE.Vector3,r:number) => {
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,r*.58);
+      return q;
+    };
+    // Each stem enters the soil inside the terracotta lip.
+    const tips: [THREE.Vector3,THREE.Vector3][] = [];
+    const arms = south
+      ? [[-.16,-.26,.89],[.14,-.198,1.156],[-.11,-.11,1.13],[.16,.054,1.24],
+         [-.08,.18,1.29],[.127,.242,1.096],[-.155,.236,.86],[-.109,-.064,.733]]
+      : [[.13,-.26,1.018],[-.146,-.277,.855],[.056,-.105,1.092],[-.16,-.074,.941],
+         [.144,.036,1.035],[.03,.146,1.068],[-.073,.317,1.187],[.123,.297,.842]];
+    for (const [u,v,h] of arms) {
+      const foot = point(.31*u,.34*v,.425);
+      const elbow = grow(foot,point(.59*u,.59*v,.52+(h-.72)*.355),range(wood,.012,.022));
+      const arm = grow(elbow,point(u,v,h),.011);
+      for (let j=0;j<7;j++) {
+        const angle = j*2.4+wood(), rise = range(wood,-.18,.153);
+        const base = elbow.clone().lerp(arm,range(wood,.26,.97));
+        const end = point(u+.096*Math.cos(angle),v+.114*Math.sin(angle),Math.max(.662,h+rise));
+        tips.push([base,grow(base,end,.0045)]);
+      }
+    }
+    // Match the eleven draws of a clipped leaf so every later hedge
+    // keeps the same twig placement, colour and wind index.
+    const bud = new THREE.Vector3(), root = point(0,0,0);
+    for (let i=0;i<1450*D;i++) {
+      const [a,b] = tips[Math.floor(shoots()*tips.length)];
+      bud.lerpVectors(a,b,.14+.86*Math.max(shoots(),shoots()));
+      const yaw = Math.atan2(bud.x-root.x,bud.z-root.z)+range(shoots,-1.22,1.22);
+      const sun = THREE.MathUtils.smoothstep(bud.y-WALK_FLOOR,south ? .89 : .84,south ? 1.32 : 1.142);
+      const tilt = range(shoots,.85,2.58)-.45*sun;
+      const tone = green(shoots,1).multiplyScalar(range(shoots,.35,.71)+sun*.24);
+      tone.r *= 1.32+1.24*sun;
+      tone.b *= .91;
+      place(leafS,bud.x,bud.y,bud.z,tilt,yaw,range(shoots,-1.19,1.19),
+        range(shoots,.102,.174),tone);
+    }
+  };
+  potted(-1);
+  potted(1);
+
   const clipped = (a: number, c: number, bottom: number, top: number,
     length: number, width: number, lean: number, count: number) => {
     const centre = WALK_FLOOR + (top + bottom) / 2;
     const [x, z] = toWorld(WALK, a, c);
     const fork = WALK_FLOOR + bottom + 0.04;
-    trunk(x, WALK_FLOOR + (a === 8.25 ? 0.43 : 0.28), z, x, fork, z, 0.029, 0.019);
+    trunk(x, WALK_FLOOR + 0.28, z, x, fork, z, 0.029, 0.019);
     for (const side of [-1, 1]) {
       const [tx, tz] = toWorld(WALK, a + length * side * 0.45, c + width * side * 0.4);
       trunk(x, fork, z, tx, centre, tz, 0.017, 0.007);
     }
     const g = new THREE.IcosahedronGeometry(1, 4);
     const pos = g.getAttribute("position");
-    const shape = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), a === 8.25 ? 0.72 : 0.51);
+    const shape = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), 0.51);
     for (let i = 0; i < pos.count; i++) {
       const u = pos.getX(i), v = pos.getY(i), w = pos.getZ(i);
-      // Broader shoulders and irregular new growth on the untrimmed front pair.
       const ripple = Math.sin(u * 7 + v * 6 + w * 5 + a * c);
-      const noise = a === 8.25
-        ? 1 + 0.095 * ripple + 0.075 * Math.cos(10 * w - 5 * u + c) + 0.08 * v
-        : 1 + 0.047 * ripple;
+      const noise = 1 + 0.047 * ripple;
       const [px, pz] = toWorld(WALK, a + shape(u) * length * noise,
         c + lean * v + shape(w) * width * noise * (0.94 + 0.1 * v));
       pos.setXYZ(i, px, centre + (shape(v) * noise + lean * w * 2) * (top - bottom) / 2, pz);
@@ -383,16 +428,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       // IMG_2202: chartreuse sun-facing tips above deep green skirts.
       const sun = THREE.MathUtils.smoothstep((base.y - centre) / (top - bottom), 0.11, 0.46);
       const tone = green(shoots, 1).multiplyScalar(range(shoots, 0.55, 1.22) + (base.y - centre) * 0.45);
-      // The front pair is under the arch, with only the tips catching skylight.
-      if (a === 8.25) tone.multiplyScalar(0.57 + 0.23 * sun);
       tone.multiply(new THREE.Color(0.71 + 1.85 * sun, 0.77 + 1.21 * sun, 0.78 + 0.24 * sun));
       place(leafS, base.x, base.y, base.z, tilt, yaw, shoots() * 6.28, range(shoots, 0.055, i % 9 === 0 ? 0.19 : 0.12), tone);
     }
   };
   // IMG_2202: provisional crown spans. The box hedges almost meet along
   // each wall, leaving the central view to the ironwork unobstructed.
-  clipped(8.25, -1, 0.49, 1.36, 0.41, 0.42, -0.065, 1450);
-  clipped(8.25,  1, 0.47, 1.16, 0.42, 0.47,  0.087, 1450);
   clipped(9.55, -0.91, 0.34, 1.22, 0.72, 0.31, -0.02, 1300);
   clipped(10.08, 0.92, 0.35, 1.37, 0.73, 0.37, 0.02, 1550);
   clipped(11.15, -0.93, 0.35, 1.36, 0.73, 0.30, 0.015, 1300);
