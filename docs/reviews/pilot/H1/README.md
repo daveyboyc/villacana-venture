@@ -1,8 +1,8 @@
 # #449 · Calle Elena · Restore the covered hall
 
-[Draft #453](https://github.com/daveyboyc/villacana-venture/pull/453) · [H1 midday](https://daveyboyc.github.io/villacana-venture/pr-453/pilot.html?cam=H1&t=midday) · [Golden](https://daveyboyc.github.io/villacana-venture/pr-453/pilot.html?cam=H1&t=golden) · [Baseline](https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html?cam=H1&t=midday)
+[Merged #453](https://github.com/daveyboyc/villacana-venture/pull/453) · [Pilot H1 midday](https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html?cam=H1&t=midday) · [Pilot golden hour](https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html?cam=H1&t=golden)
 
-**Visual hold.** The integration owner is the coordinator on pilot/issue-449 at marker ded3bf2398246b9d1ae813e858ceecf116f1a4a5, from pilot eec3440cc018e4eb49afe6cd481422bee76d49b9. Preserve the reservation and the separate #434 claim. Check the latest review on #453 before resuming. No placement or route certification.
+**Visual hold.** The integration owner is the coordinator on pilot/issue-449 at marker ded3bf2398246b9d1ae813e858ceecf116f1a4a5, from pilot eec3440cc018e4eb49afe6cd481422bee76d49b9. Preserve the reservation and the separate #434 claim. PR #453 merged as 8e2f9b6. The current trial incorporates the coordinator requirements from 3882769. The pilot links above show the baseline. The newer changes still need combined review.
 
 ## Evidence boundary
 
@@ -243,13 +243,16 @@ For the lamp and steps run `VIEWS=fit2539,fit2540,near2540,down2265,gardenLampLo
 - Follow the existing 120 mm turn of the bottom step when laying out the plaster grain, continuing the fine limewash from the straight face as in IMG_2196 and IMG_2327.
 - IMG_2196 and IMG_2327 show soil beside the lowest riser. Stop the clay on the first complete joint past the rounded end and at the back of the low kerb. The precise limits at 1.085 m and 0.865 m across the ramp are provisional.
 
-- IMG_2201, IMG_2363 and IMG_2974 place the planted troughs along the west side of the north approach. Leave the opposite wall clear, provisionally including the obscured first 2.6 m. Finish the underside of the projecting window sill and its tiled lip using their existing outlines.
-- Allow a provisional 200 mm from the player centre to the west troughs and to the opposite wall, trim and sill. Measure these against the arch alignment because the street centreline diverges from it. Preserve the narrower lane boundary and the private gate stop.
-- IMG_2363 shows two dark timber leaves with a broad white pier under a shared head. IMG_2974 shows the edge and profile. Treat the registered single door as the provisional midpoint and size reference. Estimate two 0.90 × 1.80 m leaves about 1.25 m apart from three paving joints, with roughly 0.2 m uncertainty. Vertical boards, the second pull, blank tablets and the shaped head up to 2.06 m remain provisional. Keep the continuous privacy wall behind both and all detailing within the coping.
+- IMG_2201, IMG_2363 and IMG_2974 support the planted troughs and barred window on the west. The overhead view shows an unbroken inner wall beside the gate on the east. Retain the separate transverse window. The hidden wall ends and the underside of the western sill follow the existing profiles provisionally.
+- Allow a provisional 200 mm from the player centre to the west troughs, east wall and both hall pier feet. Follow the arch and the widest mouldings, including the small jog on the north face. Keep the existing private stop and narrower street limits.
+- IMG_2363 and IMG_2974 put the shared pier about 10.35 and 10.5 tile pitches from the gate respectively. Estimate 4.4 m ±0.35 m for this view, with 1.25 m between the two dark leaves. Keep the original survey and its 0.90 × 1.80 m size estimate. The vertical boards, second pull, blank tablets and white head to 2.06 m remain provisional. Both doors stay closed against a continuous wall.
 - IMG_2974 and IMG_2363 show a clipped olive hedge beside the grille. Estimate uneven crowns over the six west troughs with a woody climber. The base spread, leaf density and concealed stems are provisional.
 - IMG_2974 and IMG_2456 show a higher lime foot and a narrow stepped band around the north pier. Estimate a 0.94 m foot and one band between 1.68 and 1.74 m. Retain the sign position supported by IMG_2456, IMG_2518 and IMG_2689.
 - IMG_2974 and IMG_2201 show three clay tile columns flanked by flush grey aggregate. Continue the aggregate up to the actual wall and planted returns with provisional 22 mm joints. The east margin varies from about 0.19 to 0.51 m and remains wider than the apparent 0.14–0.15 m near the camera. Retain the mapped wall and floor axes pending a better fit.
 - Close the exposed undersides of the shared wall cap and north patio trim at their modelled outlines. The 30 mm side and 10 mm end projections at the lamp wall are modelling estimates. No wall alignment changes.
+
+- IMG_2363 and IMG_2974 show a vine trailing over the coping, with a smaller spray on the opposite return. The woody connections, violet tip density and reach are estimates.
+- IMG_2974 and IMG_3170 support two open iron leaves and a nearly straight lintel below a curved white coping. Estimate the rail spacing, ring details and hinge depths provisionally. Keep the existing public approach and gate stop.
 
 ### Optional survey to refine estimates
 

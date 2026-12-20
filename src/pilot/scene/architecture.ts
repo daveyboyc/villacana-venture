@@ -1582,15 +1582,16 @@ export function buildArchitecture(M: Mats): Architecture {
   }
 
   {
-    // IMG_3164–67 and 3170. The iron leaves stand open on the lawn side.
+    // IMG_2974 and 2363. The iron leaves stand open on the lawn side.
     const gateSpec = north.gateway;
     const hw = gateSpec.opening[1];
     const half = gateSpec.thickness / 2;
     const head = new THREE.Shape();
     head.moveTo(-hw - 0.16, 0);
     head.lineTo(-hw, 0);
-    head.lineTo(-hw, gateSpec.archCrown);
-    head.lineTo(hw, gateSpec.archCrown);
+    const lintel = gateSpec.archCrown+.033; // Leave full clearance below the iron header.
+    head.lineTo(-hw, lintel);
+    head.lineTo(hw, lintel);
     head.lineTo(hw, 0);
     head.lineTo(hw + 0.16, 0);
     head.lineTo(hw + 0.16, gateSpec.top - 0.13);
@@ -1615,8 +1616,8 @@ export function buildArchitecture(M: Mats): Architecture {
       return g.rotateY(Math.atan2(GATE.ax,GATE.az)).translate(x,0,z);
     };
     archGeoms.push(mergeGeoms([moulding(.98,.21,0,.085), moulding(.94,.178,.059,.063)]));
-    fbox(B.ironB,GATE,-.141,-.1,-hw,hw,gateSpec.archCrown-.033,gateSpec.archCrown+.002);
-    B.ironB.horizontal(rectRing(GATE,-.141,-.1,-hw,hw),gateSpec.archCrown-.033,false);
+    fbox(B.ironB,GATE,-.141,.01,-hw,hw,gateSpec.archCrown,lintel+.002);
+    B.ironB.horizontal(rectRing(GATE,-.141,.01,-hw,hw),gateSpec.archCrown,false);
     // Flush burgundy inspection lids on the lawn side (IMG_3167).
     for (const [a,c,size] of [[-1.75,0.28,0.38],[-2.15,0.28,0.38],[-2.9,-0.55,0.32]]) {
       const r = size/2;
@@ -1634,7 +1635,7 @@ export function buildArchitecture(M: Mats): Architecture {
       // IMG_2974 shows both leaves open. Use the closed half in the
       // reverse view IMG_3170 for bar count, rail spacing and roundels.
       // The pitch and shallow swing into the lawn remain provisional.
-      const origin = toWorld(GATE,-.915,side*(hw-.043));
+      const origin = toWorld(GATE,-.915,side*(hw-.022));
       const leaf = frameFrom(origin,[GATE.ax+side*.039*GATE.cx,GATE.az+side*.039*GATE.cz]);
       const rail = (lo:number,hi:number,r:number,y:number,h:number) => {
         fbox(B.ironB,leaf,lo,hi,-r,r,y,h);
@@ -1648,12 +1649,12 @@ export function buildArchitecture(M: Mats): Architecture {
       for (let i=1;i<=5;i++) {
         const a = .015+pitch*i;
         if (i===1 || i===5) {
-          rail(a-.007,a+.007,.007,.074,mid-.041);
-          rail(a-.007,a+.007,.007,mid+.041,2.096);
+          rail(a-.007,a+.007,.0055,.074,mid-.041);
+          rail(a-.007,a+.007,.0055,mid+.041,2.096);
           const [x,z] = toWorld(leaf,a,0);
           IRON_SMOOTH.push(new THREE.TorusGeometry(.041,.007,6,16)
             .rotateY(-Math.atan2(leaf.az,leaf.ax)).translate(x,mid,z));
-        } else rail(a-.006,a+.006,.006,.074,2.096);
+        } else rail(a-.006,a+.006,.005,.074,2.096);
       }
       // Four fine diagonals connect the centre rod to its neighbours.
       for (const x of [-1,1]) for (const y of [-1,1]) {
@@ -1662,10 +1663,10 @@ export function buildArchitecture(M: Mats): Architecture {
           .rotateZ(Math.atan2(-x*pitch,y*.21)).rotateY(-Math.atan2(leaf.az,leaf.ax))
           .translate(px,mid+y*.105,pz));
       }
-      box(B.ironB,-.14,-.101,hw-.026,hw+.002,0,gateSpec.archCrown-.03);
+      box(B.ironB,-.14,-.101,hw-.026,hw+.002,0,gateSpec.archCrown+.003);
       for(const y of [.23,1.54]) {
-        box(B.ironB,-.221,-.112,hw-.06,hw+.04,y,y+.07);
-        B.ironB.horizontal(rectRing(GATE,-.221,-.112,side*(hw-.06),side*(hw+.04)),y,false);
+        box(B.ironB,-.22,-.112,hw-.037,hw+.04,y,y+.07);
+        B.ironB.horizontal(rectRing(GATE,-.22,-.112,side*(hw-.037),side*(hw+.04)),y,false);
       }
       // Deep barred returns, tiled sills and white troughs.
       const wall = side > 0 ? 1.36 : 1.15;
