@@ -40,7 +40,7 @@ The source checks are `python3 scripts/check_elena_walkway.py` and `python3 scri
 | [Cervantes rise](http://localhost:4731/pilot.html?cam=H11&t=midday) | IMG_2286, IMG_2355 | Drain, three right-hand steps and left ramp |
 | [Miguel passage](http://localhost:4731/pilot.html?cam=H4&t=midday) | IMG_2541, IMG_2470 | Flat ceiling, paired doors, bench, inner arch |
 | [Inner lane](http://localhost:4731/pilot.html?cam=H13&t=midday) | IMG_2544 | Look southeast through the arch. H5 looks back. |
-| [North pool gate](http://localhost:4731/pilot.html?cam=H10&t=midday) | IMG_3164–67, IMG_3170 | Open iron leaves, terracotta sills and irregular stone path. Turn left onto the open pool deck. |
+| [North pool gate](http://localhost:4731/pilot.html?cam=H10&t=midday) | IMG_2974, IMG_3170 | Look down the lane through both open iron leaves. Use the reverse photograph for the ironwork and the stone path at the lawn edge. |
 
 The opening uses the intersection of the lane and gateway in `data/elena_north.json`. Its span and crown are estimates. The photographed metalwork and planters are fitted by eye. The garden path follows the pilot centreline and its bend towards the pool, with approximate lawn margins. The corner uses `data/lane_walls.json` and `data/elena_north_corner_details.json`.
 
