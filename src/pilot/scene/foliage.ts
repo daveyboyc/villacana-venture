@@ -1422,7 +1422,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const limb = grow(start,point(range(sprout,-.552,-.419),c,y),.008);
         for (let k=0;k<8;k++) {
           const t = k*2.4+sprout();
-          const end = point(range(sprout,-.714,-.388),c+range(sprout,.117,.298)*Math.cos(t),
+          const end = point(range(sprout,-.674,-.388),c+range(sprout,.117,.298)*Math.cos(t),
             y+range(sprout,.156,.373)*Math.sin(t));
           const base = start.clone().lerp(limb,range(sprout,.74,1));
           reverseGate.push([base,grow(base,end,.004)]);

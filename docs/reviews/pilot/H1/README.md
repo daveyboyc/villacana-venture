@@ -321,3 +321,10 @@ IMG_2455 and IMG_2800 suggest short flower clusters and overlapping low fans at 
 ### Gate from the lawn · provisional planting
 
 IMG_3170 shows a curved white planter on the right of the return view, low growth under the wider climber opposite and modest flowering spurs over the arch. IMG_2974 shows the approach from the hall. Both gate leaves remain open. The narrow return is an estimate within the six original hedge collision circles. At a width of 0.488 m and height of 0.506 m it is narrower than the photographic silhouette. The recess behind the planter, rounded end, coir level, clipping heights, branch spread and reflected light on the stepped lamp pier are provisional. The side steps, large tree, ground flowers and distant homes in the reverse view still need review. No public route, deck or terrain change.
+
+### Covered hall checks · provisional
+
+- The red mat seen in IMG_2459 and IMG_2518 meets the lane with a closed 5 mm front face. The existing upper surface and height transition are unchanged. Inspect from both sides at low height.
+- IMG_2520 and IMG_2202 suggest a stronger return from the sunlit court onto the clay and facing plaster. The daylight mask, reach and colour are estimates. The two front pots have distinct woody crowns based on IMG_2520, 2519 and 2690. Exact branches, pruning, heights and colours are inferred. Keep H1 locked and compare from the arch itself.
+- For the supplemental IMG_2520 comparison only, estimate a WALK station of 0.532 m, offset −0.164 m, yaw 242.68°, pitch −15.39°, eye 1.455 m above the local tread and 64.75° vertical field. The floor mosaic, shutter and arch corners cannot all be aligned precisely in this fit.
+- Retain both west flower sprays at the grille across presets. If a procedural draw omitted a spray, the fallback uses its estimated Performance root. On the reverse gate fork, keep the growing tips back from the lawn by an additional 40 mm at their longest reach. The precaution includes leaf motion at higher densities.
