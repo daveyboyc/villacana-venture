@@ -583,6 +583,45 @@ vec3 azulejo(vec2 u, float id){
   c = mix(c, vec3(0.62, 0.42, 0.12), smoothstep(0.07, 0.03, r) * step(0.5, id));
   return c;
 }
+// IMG_2457 resolves a striped shield within the cobalt circle, with
+// four ornaments. Dimensions are estimates in fractions of a 60 mm tile.
+float hallInk(vec2 u, bool assorted, float seed){
+  vec2 a = abs(u);
+  float r = length(u);
+  float big = max(a.x,a.y), small = min(a.x,a.y);
+  float d;
+  if (!assorted) {
+    // Round the foot of the shield. Alternate the line direction by
+    // turning whole inserts as seen across the field in IMG_2537/2521.
+    float shield = max(u.y-.183,length(vec2(u.x,min(0.,u.y+.055)))-.174);
+    float bars = abs(abs((u.x-u.y)*.707)-.085)-.043;
+    d = min(abs(shield)-.017,max(shield,bars));
+    d = min(d,abs(r-.408)-.026);
+    vec2 bud = vec2(small,big-.296);
+    d = min(d,min(abs(bud.y)+.52*bud.x-.068,bud.x+.55*abs(bud.y)-.066));
+    d = min(d,length(a-.391)-.022);
+  } else if (seed < .34) {
+    // Vertical grille with a dotted edge, IMG_2690.
+    d = max(abs(a.x-.084)-.031,a.y-.234);
+    d = min(d,max(abs(a.x-.184)-.018,a.y-.249));
+    d = min(d,length(vec2(big-.342,mod(small+.058,.116)-.058))-.039);
+  } else if (seed < .7) {
+    // Blue trefoil inside a diamond.
+    d = abs((a.x+a.y)-.405)*.707-.019;
+    d = min(d,abs(a.x-.124)+.76*abs(u.y-.017)-.089);
+    d = min(d,a.x+.44*abs(u.y-.152)-.074);
+    d = min(d,max(a.x-.034,abs(u.y+.108)-.133));
+  } else {
+    // The small boat is only a silhouette in IMG_2520.
+    d = max(a.x-.27-.7*(u.y+.17),abs(u.y+.166)-.051);
+    d = min(d,max(abs(u.x+.015)-.019,abs(u.y-.097)-.235));
+    d = min(d,max(max(.046-u.x,-.075-u.y),u.x+.58*u.y-.217));
+    d = min(d,max(max(u.x+.064,-.065-u.y),-u.x+.52*u.y-.194));
+    d = min(d,max(abs(u.y+.301)-.023,a.x-.358));
+  }
+  float aa = .009 + .5*g_fw/.06;
+  return 1.-smoothstep(-aa,aa,d);
+}
 // Elena: the 17-cell repeat used by the Inspect model. The two lattice
 // vectors (4,1), (-1,4) leave one square insert per 4x4 clay tile.
 vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze){
@@ -636,16 +675,33 @@ vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze)
     float grain = (vnoise2(p * 125.0) - 0.5) * resolved(0.018);
     float lip = 1.0 - smoothstep(0.002,0.008,joint + grain * 0.003);
     if (insertTile) {
-      vec2 u = abs(f);
-      float border = max(u.x,u.y);
-      float ring = abs(length(f)-0.33);
-      float diamond = abs(u.x + u.y - 0.35);
-      float stripe = abs(abs(u.x-0.09)-0.065);
-      float design = seed < 0.45 ? ring : (seed < 0.76 ? diamond : abs(border-0.37));
-      float band = min(design, max(stripe,u.y-0.18));
-      float ink = 1.0-smoothstep(0.015,0.06,band);
-      vec3 pattern = mix(vec3(1.,.94,.75),vec3(.018,.047,.235),ink);
-      col = mix(vec3(.64,.62,.56),pattern,resolved(.044));
+      if (p.x >= ${gl(walkway.frame.length)}) {
+        // Preserve the existing court beyond the west arch.
+        vec2 u = abs(f);
+        float border = max(u.x,u.y);
+        float ring = abs(length(f)-0.33);
+        float diamond = abs(u.x + u.y - 0.35);
+        float stripe = abs(abs(u.x-0.09)-0.065);
+        float design = seed < 0.45 ? ring : (seed < 0.76 ? diamond : abs(border-0.37));
+        float band = min(design, max(stripe,u.y-0.18));
+        float ink = 1.0-smoothstep(0.015,0.06,band);
+        vec3 pattern = mix(vec3(1.,.94,.75),vec3(.018,.047,.235),ink);
+        col = mix(vec3(.64,.62,.56),pattern,resolved(.044));
+      } else {
+        float detail = resolved(.044);
+        col = vec3(.64,.62,.56);
+        if (detail > 0.) {
+          // IMG_2520 and 2690 show a mix immediately before the mosaic.
+          // Provisional extent and orientation. Keep the original repeat,
+          // clay course and joint coverage, including beyond the west arch.
+          bool mixed = cell.x >= 22. && cell.x < 38. && abs(cell.y) < 19.;
+          vec2 u = mixed || seed < .55 ? f.yx : vec2(f.x,-f.y);
+          float ink = hallInk(u,mixed,seed);
+          float rub = smoothstep(.55,.81,wear + .35*grain);
+          vec3 pattern = mix(vec3(.94,.88,.73),vec3(.012,.026,.107),ink*(1.-.29*rub));
+          col = mix(col,pattern,detail);
+        }
+      }
     } else {
       col = mix(vec3(.34,.097,.043),vec3(.51,.166,.077),seed);
       col *= .78 + .44 * wear + .16 * grain;
