@@ -1490,27 +1490,35 @@ export function buildArchitecture(M: Mats): Architecture {
           .applyQuaternion(across).translate(hx,WALK_FLOOR+y+1.36+off,hz));
       }
       knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
-      // Terracotta landing, tiled surround and coir inset (IMG_2523).
-      // In IMG_2537 the opposite rug sits on clay, with a narrow fired
-      // edge. Keep the blue lion border on the near (south) landing.
+      // IMG_2537. A slim patterned inset surrounds the far mat on clay.
+      // Provisional 60 mm pitch and shared lion design there. Retain
+      // the ten larger tiles across the near landing in IMG_2523.
+      const tile = (u: number,d: number,size: number) => {
+        const c = side*(WALK_HW+d), h = size/2;
+        const ring = rectRing(W,u-h,u+h,c-h,c+h);
+        // Return the exposed 2 mm tile edges to the clay bed.
+        if (northWestBay) for (let k=0;k<4;k++) {
+          const [x,z] = ring[k], [u1,v1] = ring[(k+1)%4];
+          const low = WALK_FLOOR+y+.004, high = low+.002;
+          B.terra.quad([x,low,z],[x,high,z],[u1,high,v1],[u1,low,v1]);
+        }
+        border.horizontal(ring,
+          WALK_FLOOR+y+.006,true,(x,z)=>{
+            const [a,v] = toLocal(W,x,z);
+            return [.5-side*(a-u)/size,.5+side*(v-c)/size];
+          });
+      };
       if (northWestBay) {
-        box(B.terra,mid-.307,mid+.307,-.82,-.203,y,y+.004);
+        box(B.terra,mid-.36,mid+.36,-.76,-.16,y,y+.004);
+        for (let k=0;k<12;k++) tile(mid+(k-5.5)*.06,.19,.057);
+        for (const sign of [-1,1]) for (let k=1;k<=9;k++) tile(mid+sign*.33,.19+k*.06,.057);
+        box(B.coir,mid-.30,mid+.30,-.76,-.22,y+.004,y+.019);
       } else {
         box(B.painted, mid - 0.37, mid + 0.37, -0.82, -0.14, y, y + 0.004);
-        // Ten tiles across in IMG_2523. Other border pitches and the
-        // corner pattern are provisional. Face the lion towards the door.
-        const tile = (u: number,d: number) => {
-          const c = side*(WALK_HW+d);
-          border.horizontal(rectRing(W,u-.035,u+.035,c-.035,c+.035),
-            WALK_FLOOR+y+.006,true,(x,z)=>{
-              const [a,v] = toLocal(W,x,z);
-              return [.5-side*(a-u)/.07,.5+side*(v-c)/.07];
-            });
-        };
-        for (let k=0;k<10;k++) tile(mid+(k-4.5)*.073,.18);
-        for (const sign of [-1,1]) for (let k=1;k<=8;k++) tile(mid+sign*.3285,.18+k*.073);
+        for (let k=0;k<10;k++) tile(mid+(k-4.5)*.073,.18,.07);
+        for (const sign of [-1,1]) for (let k=1;k<=8;k++) tile(mid+sign*.3285,.18+k*.073,.07);
+        box(B.coir, mid - 0.29, mid + 0.29, -0.81, -0.22, y + 0.004, y + 0.019);
       }
-      box(B.coir, mid - 0.29, mid + 0.29, -0.81, -0.22, y + 0.004, y + 0.019);
       box(B.painted, lo, lo + 0.022, -0.46, -0.38, 1.16, 1.25);
     }
     // IMG_2691: stepped timber casing returns into a white recess.

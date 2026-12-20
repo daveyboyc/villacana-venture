@@ -2164,30 +2164,35 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float across = dot(rel, vec2(-axis.y,axis.x));
   float mid = across > 0. ? ${gl(ELENA_SIDES.find(d => d.side > 0)!.bays[1])}
                           : ${gl(ELENA_SIDES.find(d => d.side < 0)!.bays[1])};
-  vec2 matP = vec2(dot(rel,axis)-mid,abs(across)-${gl(WALK_HW + .515)});
+  float depth = across > 0. ? ${gl(WALK_HW + .49)} : ${gl(WALK_HW + .515)};
+  vec2 matP = vec2(dot(rel,axis)-mid,abs(across)-depth);
   float aa = max(pfwidth(matP),.001);
   if (wn.y > .9 && abs(wp.y - ${gl(WALK_FLOOR + THRESHOLD + .019)}) < .002
-      && max(abs(matP.x),abs(matP.y)) < .30) {
+      && max(abs(matP.x),abs(matP.y)) < .301) {
     vec3 dye = vec3(.22,.027,.021);
     if (across > 0.) {
       // IMG_2537 crop: broken loops and angular marks on alternating
       // diagonals. Suggest the large printed strokes, not fine text.
-      vec2 diagonal = vec2(matP.x+matP.y,matP.x-matP.y)*.7071;
+      vec2 diagonal = vec2(matP.y-matP.x,matP.x+matP.y)*.7071-vec2(.083,.028);
       float row = floor(diagonal.y/.147+.5);
-      vec2 mark = mod(diagonal+vec2(.064+.056*row,.0735),vec2(.128,.147)) - vec2(.064,.0735);
+      vec2 mark = mod(diagonal+vec2(.07+.056*row,.0735),vec2(.14,.147)) - vec2(.07,.0735);
       float roundMark = abs(length(mark*vec2(1.19,.87))-.041);
       vec2 a = abs(mark);
       float bars = min(abs(a.x-.038),a.y);
       float angular = max(bars,max(a.x-.042,a.y-.051));
       float comb = max(min(abs(mark.x+.036),min(a.y,abs(a.y-.048))),max(a.x-.038,a.y-.05));
-      float indexMark = mod(floor(diagonal.x/.128+.5+.4375*row)+row,3.);
+      float indexMark = mod(floor(diagonal.x/.14+.5+.4*row)+row,3.);
       float stroke = indexMark<1. ? roundMark : (indexMark<2. ? angular : comb);
       // aa is the full longest pixel footprint. The half-width
       // keeps a dark printed core at the shallow angle across the hall.
       float ink = 1.-smoothstep(.014-.5*aa,.020+.5*aa,stroke);
       float worn = clamp(.054+.37*fray+.23*trod-.16*f,.005,.58);
-      vec3 weave = mix(vec3(.63,.342,.142),vec3(.009,.006,.005),ink*(1.-worn));
-      c = weave * (.64 + .74*f + .36*n);
+      // Filter the individual fibres once several tufts share a pixel.
+      // Keep the printed shapes distinct on the shaded threshold.
+      float fine = 1.-smoothstep(.004,.019,aa);
+      vec3 weave = mix(vec3(.414,.213,.101),vec3(.007,.004,.003),ink*(1.-worn));
+      c = weave * (.62 + .64*mix(.25,f,fine) + .36*n);
+      s.bump = .22+.78*fine;
     } else {
       float seal = length(matP + vec2(0.,.13))-.063;
       float stem = max(abs(matP.x)-.009,matP.y+.13);
