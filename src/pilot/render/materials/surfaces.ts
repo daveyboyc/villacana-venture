@@ -692,12 +692,12 @@ vec3 octagonDot(vec2 p, out float rough, out float h, out float glaze){
   return c;
 }
 vec2 uMatHalf = vec2(1.0);
-// IMG_2520: packed dark ovals in warm lime, with lighter rows outlining
+// IMG_2457 and 2520: packed dark ovals in warm lime, with lighter rows outlining
 // the flower and mitred border. Stone sizes and petal arcs are estimates.
 vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   // Stagger the stone centres off the tile axes. A small warp in
-  // stone space breaks up long rows without distorting the six arcs.
-  const float pitch = .017;
+  // stone space breaks up long rows without distorting the arcs.
+  const float pitch = .0195;
   const mat2 turn = mat2(.96,.28,-.28,.96);
   vec2 q = turn * m / pitch;
   q += .39 * sin(q.yx * .67 + q * .18);
@@ -707,7 +707,7 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   float nearest = 4.;
   for (int y=-1; y<=1; ++y) for (int x=-1; x<=1; ++x) {
     vec2 candidate = cell + vec2(float(x),float(y));
-    vec2 d = q - candidate - .15 - .7 * hash22(candidate);
+    vec2 d = q - candidate - .245 - .51 * hash22(candidate);
     float d2 = dot(d,d);
     if (d2 < nearest) { nearest = d2; id = candidate; delta = d; }
   }
@@ -718,55 +718,68 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   vec2 centre = m - pitch * delta * detail;
   vec2 margin = halfSize - abs(centre);
   float radius = length(centre);
-  // Fold the rose into six sectors and follow the nearest circular arc.
-  float theta = atan(centre.y,centre.x + .00001);
-  // Each petal lies between arcs from the two adjacent sectors.
-  float sector = floor(theta / 1.04719755 + .5) * 1.04719755;
-  // Use the opposite neighbour. Its 60–90 degree separation puts
-  // the second intersection of the arc and radial line inside the rim.
-  float angle = sector + (theta > sector ? -1.04719755 : 1.04719755);
-  vec2 arc = centre - .394 * vec2(cos(angle),sin(angle));
-  float petal = abs(length(arc)-.394);
-  float line = min(abs(radius-.394),radius*.5);
-  vec2 tangent = vec2(-arc.y,arc.x);
-  if (radius < .394) line = min(line,petal);
-  else {
-    tangent = margin.x < margin.y ? vec2(0.,1.) : vec2(1.,0.);
-    line = min(line,abs(margin.x-margin.y));
+  // IMG_2457 and 2520. Fold the eight tips onto the tile axes
+  // and their diagonals. The pale courses separate slowly at the
+  // central stone, then turn back towards each tip at the rim.
+  const float sector = .78539816;
+  const float rim = .393;
+  float theta = radius < .0001 ? 0. : atan(centre.y,centre.x);
+  float angle = theta-sector*floor(theta/sector+.5);
+  float t = min(radius/rim,1.);
+  float bend = sector*t*t;
+  float petal = radius*abs(abs(angle)-.5*(sector-bend));
+  float ring = abs(radius-rim);
+  float edge = min(margin.x,margin.y);
+  float frame = abs(edge-.112);
+  float line = min(ring,frame);
+  // The border stones turn at mitred corners. The inner field
+  // follows the changing direction of the petals, even in dark rows.
+  vec2 radial = centre/max(.0001,radius);
+  vec2 circum = vec2(-radial.y,radial.x);
+  vec2 tangent = margin.x < margin.y ? vec2(0.,1.) : vec2(1.,0.);
+  if (radius < rim) {
+    line = min(line,petal);
+    tangent = radial-sign(angle)*bend*circum;
+  } else {
+    line = min(line,.7071*abs(margin.x-margin.y));
   }
+  if (ring < .014) tangent = circum;
   vec2 seed = hash22(id + 31.);
   vec2 axis = normalize(tangent + vec2(.00001));
-  axis = normalize(axis + vec2(-axis.y,axis.x)*(seed.x-.5)*.95);
+  axis = normalize(axis + vec2(-axis.y,axis.x)*(seed.x-.5)*.72);
   vec2 uv = vec2(dot(delta,axis),dot(delta,vec2(-axis.y,axis.x)));
-  float d = length(uv * mix(vec2(1.82,4.45),vec2(2.47,3.06),seed.x)) + .27*(seed.y-.5);
+  float d = length(uv * mix(vec2(1.58,4.65),vec2(1.96,3.48),seed.x)) + .27*(seed.y-.5);
   float aa = clamp(g_fw * 1.35 / pitch,.09,.92);
   float stone = 1.0 - smoothstep(.95-aa,.95+aa,d);
   // Keep the cream perimeter in the individual stones as well as
   // the distant filtered motif. Use a slightly fuller edge course.
-  float band = min(line,abs(min(margin.x,margin.y)-.033));
-  float pale = 1.0-smoothstep(.005,.017 + .25*g_fw,band);
+  float band = min(line,abs(edge-.011));
+  float pale = 1.0-smoothstep(.002,.011 + .18*g_fw,band);
   stone = mix(stone,1.-smoothstep(1.12-aa,1.12+aa,d),pale);
-  vec3 rock = mix(vec3(.021,.018,.016),vec3(.22,.185,.155),seed.y);
+  vec3 rock = mix(vec3(.021,.018,.016),vec3(.147,.132,.119),seed.y);
   vec3 cream = vec3(.99,.88,.65);
   rock = mix(rock,cream,pale);
   // Rounded dark river stones pick up the bright portal on their
   // polished tops. Keep those glints off the sand-coloured mortar.
   float crown = max(1.-d*d,0.);
-  rock += vec3(.41,.43,.45) * pow(crown,7.) * (.3+.7*seed.x);
+  rock += vec3(.24,.245,.25) * pow(crown,7.) * (.3+.7*seed.x);
   rough = mix(.87,.44,stone * crown * detail);
   h = .002 * crown * detail;
-  vec3 mortar = vec3(.60,.52,.39) * (.88+.24*seed.x);
-  // Filter the petal arcs separately from the 17 mm stone spacing.
+  vec3 mortar = vec3(.56,.505,.414) * (.88+.24*seed.x);
+  // Filter the petal arcs separately from the provisional stone spacing.
   // From the west return the whole mat is only about 20 pixels deep.
   float blur = clamp(g_fw*.45,.006,.047);
-  float motif = 1.-smoothstep(.005,.021+blur,band);
-  vec3 filtered = mix(vec3(.38,.313,.223),cream,.92*motif*resolved(.36));
+  float motif = 1.-smoothstep(.002,.014+blur,band);
+  vec3 filtered = mix(vec3(.315,.285,.232),cream,.59*motif*resolved(.36));
   // Preserve groups of related stone tones as the individual pebbles
   // fall below one pixel. Fade each band before it starts shimmering.
   float grouping = (vnoise2(m*13.)-.5)*(1.-smoothstep(.034,.08,g_fw));
   grouping += (vnoise2(m*6.)-.5)*(1.-smoothstep(.075,.16,g_fw));
   filtered *= 1.+.32*grouping;
-  return mix(filtered,mix(mortar,rock,stone),detail);
+  // One larger, smoothly rounded stone at the centre of the flower.
+  float boss = 1.-smoothstep(.011,.019+blur,length(m));
+  vec3 field = mix(filtered,mix(mortar,rock,stone),detail);
+  return mix(field,cream,boss*resolved(.23));
 }
 vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
   vec2 q = p / 0.028;
