@@ -71847,7 +71847,7 @@
      "id": "picasso_car_park.json:picasso-car-park-wall",
      "name": "Long white wall between the car park and Calle Pintor Picasso",
      "verification": "unreviewed",
-     "photoVerification": "unchecked",
+     "photoVerification": "not-comparable",
      "placement": {
       "status": "unreviewed",
       "scope": "placement only",
@@ -71928,6 +71928,15 @@
     }
    ],
    "checks": [
+    {
+     "task": "ground-plan-picasso",
+     "feature": "picasso_car_park.json:picasso-car-park-wall",
+     "photo": "IMG_3124.jpg",
+     "checked": "2026-12-20",
+     "by": "loop-agent",
+     "result": "not-comparable",
+     "notes": "The photo shows the south end of the long wall at the white utility building, with the service road continuing beside it. data/photo_poses.json has no camera for IMG_3124, so no render from that camera was made. The south-east corner of the current ring meets the wall end on the aerial overlay."
+    },
     {
      "task": "picasso-bin-store-service-road",
      "checked": "2026-11-26",
@@ -72039,7 +72048,7 @@
      "id": "picasso_car_park.json:picasso-car-park-wall",
      "name": "Long white wall between the car park and Calle Pintor Picasso",
      "verification": "unreviewed",
-     "photoVerification": "unchecked",
+     "photoVerification": "not-comparable",
      "placement": {
       "status": "unreviewed",
       "scope": "placement only",
@@ -72070,7 +72079,19 @@
      }
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "task": "ground-plan-picasso",
+     "feature": "picasso_car_park.json:picasso-car-park-wall",
+     "photo": "IMG_3125.jpg",
+     "render": "docs/reviews/ground-plan-picasso/IMG_3125-after.png",
+     "before": "docs/reviews/ground-plan-picasso/IMG_3125-before.png",
+     "checked": "2026-12-20",
+     "by": "loop-agent",
+     "result": "not-comparable",
+     "notes": "The photo looks north along the long white wall from the service road, with the cypress hedge on the right and the car park behind the wall. The unsolved starting pose looks down a different stretch of road and does not show that wall, so the east-edge placement cannot be compared through this camera. Aerial overlays and Inspect views are in docs/reviews/ground-plan-picasso/."
+    }
+   ]
   },
   {
    "id": "IMG_3126.jpg",
@@ -72345,7 +72366,7 @@
      "id": "picasso_car_park.json:picasso-car-park-wall",
      "name": "Long white wall between the car park and Calle Pintor Picasso",
      "verification": "unreviewed",
-     "photoVerification": "unchecked",
+     "photoVerification": "not-comparable",
      "placement": {
       "status": "unreviewed",
       "scope": "placement only",
@@ -72376,7 +72397,19 @@
      }
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "task": "ground-plan-picasso",
+     "feature": "picasso_car_park.json:picasso-car-park-wall",
+     "photo": "IMG_3129.jpg",
+     "render": "docs/reviews/ground-plan-picasso/IMG_3129-after.png",
+     "before": "docs/reviews/ground-plan-picasso/IMG_3129-before.png",
+     "checked": "2026-12-20",
+     "by": "loop-agent",
+     "result": "not-comparable",
+     "notes": "The photo looks north along the service road with the long wall on the left and the cypress hedge on the right. The unsolved starting pose does not reproduce that view of the wall, so the car-park outline cannot be measured from this camera. The finding stays open until a camera is solved."
+    }
+   ]
   },
   {
    "id": "IMG_3130.jpg",

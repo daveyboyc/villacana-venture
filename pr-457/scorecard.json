@@ -2020,7 +2020,7 @@
     "checks": {
      "matches": 5,
      "differs": 18,
-     "not-comparable": 0
+     "not-comparable": 3
     },
     "camerasSolved": 0,
     "stationsHolding": [],
@@ -2137,12 +2137,12 @@
     "Facades: 0 of 274 kit parts traced from photos.",
     "How sure: 0 photographed, 42 estimated, 3 inferred, 8 known gaps.",
     "Placement: 0 of 45 features verified, 19 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 14 still open; 12 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 14 still open; 13 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 5,
-     "needs-evidence": 9,
+     "ready": 4,
+     "needs-evidence": 10,
      "needs-source-access": 0,
      "awaiting-review": 0,
      "accepted": 0
@@ -2177,6 +2177,26 @@
       ],
       "status": "open",
       "sources": [
+       "map:ground"
+      ],
+      "state": "open"
+     },
+     {
+      "id": "picasso-car-park-ring-east-edge-measure",
+      "area": "picasso",
+      "kind": "measurement",
+      "ask": "Solve at least one camera that sees the long wall and the car-park asphalt against it (IMG_3125 or IMG_3129 from the road, or the inner-face views in picasso-car-park-wall-inner-face), then measure the outline's east edge against that wall and the aerial to 0.3 m rms, with held-out stations reported.",
+      "why": "The original overrun of mainParkingRing onto the service road is gone: the east edge now follows the wall inner face on the aerial to about 0.2 m. No Picasso camera is solved, so the 0.3 m measured-approval rule cannot close picasso-car-park-ring-over-road.",
+      "photoRequest": "picasso-car-park-wall-inner-face",
+      "features": [
+       "parking:Picasso car park"
+      ],
+      "tasks": [],
+      "status": "open",
+      "sources": [
+       "IMG_3124.jpg",
+       "IMG_3125.jpg",
+       "IMG_3129.jpg",
        "map:ground"
       ],
       "state": "open"
@@ -3936,7 +3956,7 @@
     "checks": {
      "matches": 60,
      "differs": 67,
-     "not-comparable": 72
+     "not-comparable": 75
     },
     "camerasSolved": 8,
     "stationsHolding": [
@@ -4283,12 +4303,12 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 129 photographed, 289 estimated, 67 inferred, 50 known gaps.",
     "Placement: 0 of 721 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 44 still open; 71 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 44 still open; 72 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 21,
-     "needs-evidence": 17,
+     "ready": 20,
+     "needs-evidence": 18,
      "needs-source-access": 0,
      "awaiting-review": 6,
      "accepted": 0
@@ -4422,6 +4442,26 @@
       ],
       "status": "open",
       "sources": [
+       "map:ground"
+      ],
+      "state": "open"
+     },
+     {
+      "id": "picasso-car-park-ring-east-edge-measure",
+      "area": "picasso",
+      "kind": "measurement",
+      "ask": "Solve at least one camera that sees the long wall and the car-park asphalt against it (IMG_3125 or IMG_3129 from the road, or the inner-face views in picasso-car-park-wall-inner-face), then measure the outline's east edge against that wall and the aerial to 0.3 m rms, with held-out stations reported.",
+      "why": "The original overrun of mainParkingRing onto the service road is gone: the east edge now follows the wall inner face on the aerial to about 0.2 m. No Picasso camera is solved, so the 0.3 m measured-approval rule cannot close picasso-car-park-ring-over-road.",
+      "photoRequest": "picasso-car-park-wall-inner-face",
+      "features": [
+       "parking:Picasso car park"
+      ],
+      "tasks": [],
+      "status": "open",
+      "sources": [
+       "IMG_3124.jpg",
+       "IMG_3125.jpg",
+       "IMG_3129.jpg",
        "map:ground"
       ],
       "state": "open"
