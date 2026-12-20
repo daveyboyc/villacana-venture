@@ -1218,6 +1218,67 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     drift(MIGUEL, 1.0, MIGUEL_LEN - 0.3, MIGUEL_HW, RISE, 3);
   }
 
+  // IMG_2363/2974. The right-hand vine trails onto the curved coping.
+  // Estimate its stem paths and the smaller spray over the west return.
+  // Retain the two existing instance ranges, including their seed order.
+  const trainGate = (side:number, leaves:number, sprays:number) => {
+    const east = side < 0;
+    const cane = mulberry32(east ? 2363 : 2974), tips = mulberry32(east ? 29742363 : 23632974);
+    const point = (a:number,c:number,y:number) => {
+      const [x,z] = toWorld(GATE,a,side*c);
+      return new THREE.Vector3(x,y,z);
+    };
+    const shoots: [THREE.Vector3,THREE.Vector3,boolean][] = [];
+    const grow = (p:THREE.Vector3, q:THREE.Vector3, radius:number, count=0) => {
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,radius,radius*.72);
+      for (let j=0; j<count; j++) {
+        const base = p.clone().lerp(q,(j+range(cane,.34,.99))/count);
+        const [a,d] = toLocal(GATE,base.x,base.z);
+        const depth = a+range(cane,-.035,.115), across = d*side+range(cane,-.125,.125);
+        const end = point(!east && across>1.222 ? Math.min(depth,.007) : depth,
+          across,base.y+range(cane,-.08,.166));
+        trunk(base.x,base.y,base.z,end.x,end.y,end.z,.0034,.0014);
+        shoots.push([base,end,cane()<.37]);
+      }
+      return q;
+    };
+    const c = east ? 1.58 : 1.19;
+    const root = grow(point(.193,c,0),point(.21,c-.047,1.14),.021);
+    const fork = grow(root,point(.206,c+.029,2.13),.015);
+    if (east) {
+      const top = grow(fork,point(.13,1.18,2.62),.011,9);
+      grow(fork,point(.27,2.06,2.39),.009,10);
+      grow(top,point(.342,1.115,2.28),.007,6);
+      const crest = grow(top,point(.07,.62,2.78),.008,10);
+      grow(crest,point(.096,-.11,2.812),.005,7);
+      grow(crest,point(.12,.86,2.93),.005,5);
+    } else {
+      const top = grow(fork,point(.009,1.174,2.64),.01,11);
+      grow(top,point(.18,1.136,2.97),.008,9);
+      grow(top,point(-.041,1.84,2.82),.008,12);
+      grow(top,point(.201,1.076,2.47),.006,7);
+    }
+    const bud = new THREE.Vector3();
+    for (let i=0; i<leaves; i++) {
+      const [base,end] = shoots[i%shoots.length];
+      bud.lerpVectors(base,end,tips());
+      const tone = green(tips,i%5 ? 1 : 2).multiplyScalar(range(tips,.62,1.28));
+      place(leafS,bud.x,bud.y,bud.z,range(tips,.34,2.72),i*2.4,tips()*6.28,
+        range(tips,.059,.108),tone);
+    }
+    for (let i=0; i<sprays; i++) {
+      const [base,end,bloom] = shoots[i%shoots.length];
+      // Small green clusters along the wood. Colour opens at select tips.
+      const purple = bloom && tips()<.63;
+      bud.lerpVectors(base,end,range(tips,purple ? .73 : .13,1));
+      const tone = purple
+        ? new THREE.Color(range(tips,.26,.55),range(tips,.012,.04),range(tips,.17,.38))
+        : green(tips,1).multiplyScalar(range(tips,.44,1));
+      place(bractS,bud.x,bud.y,bud.z,tips()*6,tips()*6,tips()*6,
+        range(tips,.018,purple ? .04 : .031),tone);
+    }
+  };
+
   // 2. Bougainvillea over walls: woody trunks plus cascading bract and leaf masses on the wall face and coping.
   for (const c of archi.climbers) {
     const dx = c.q[0] - c.p[0];
@@ -1253,6 +1314,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       if (isWalkable(bx, bz, 0.05)) continue;
       // Consume the original draws before removing the dense pink filler.
       const removePink = eastWall && k === 0 ? discardPlant() : undefined;
+      // Only the two short returns flanking this arch. Preserve the
+      // generic draw stream before replacing its unattached scatter.
+      const gate = c.top===2.42 && c.base===1.65 && Math.abs(toLocal(GATE,...c.p)[0]-.16)<.001;
+      const firstLeaf = leafS.mats.length, firstSpray = bractS.mats.length;
+      const undoGate = gate
+        ? checkpoint([trunks,leafS.mats,leafS.cols,bractS.mats,bractS.cols]) : undefined;
       const yb = 0;
       // the woody trunk hugs the wall; short canes stay hidden inside the bract masses (no bare sticks poking out)
       trunk(bx - c.n[0] * 0.06, yb, bz - c.n[1] * 0.06, bx - c.n[0] * 0.04, c.top * 0.7, bz - c.n[1] * 0.04, 0.045, 0.028);
@@ -1295,6 +1362,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           } else place(leafS, x, y, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.08, 0.12), green(rng, 1));
           trim?.();
         }
+      }
+      if (undoGate) {
+        const leaves = leafS.mats.length-firstLeaf, sprays = bractS.mats.length-firstSpray;
+        undoGate();
+        trainGate(Math.sign(toLocal(GATE,...c.p)[1]),leaves,sprays);
       }
       if (train) {
         train();
