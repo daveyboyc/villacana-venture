@@ -675,8 +675,8 @@ vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze)
     float grain = (vnoise2(p * 125.0) - 0.5) * resolved(0.018);
     float lip = 1.0 - smoothstep(0.002,0.008,joint + grain * 0.003);
     if (insertTile) {
-      if (p.x >= ${gl(walkway.frame.length)}) {
-        // Preserve the existing court beyond the west arch.
+      if (cell.x >= floor(${gl(walkway.frame.length)}/.06)) {
+        // Keep the tile spanning the west threshold entirely in the court pattern.
         vec2 u = abs(f);
         float border = max(u.x,u.y);
         float ring = abs(length(f)-0.33);
