@@ -534,6 +534,13 @@ const INDIRECT = /* glsl */ `
   float lawn = gateBand*smoothstep(1.15-6.2*lowSun,7.6,station)
     *(1.-smoothstep(1.56,3.7+2.4*openEnd,lateral))*(1.-smoothstep(2.3,4.4,vPWorld.y));
   float facingSun=max(0.,dot(nWorld,uSunDir));
+  #ifdef ELENA_BARK
+    // IMG_3170. Only the leaning yucca has negative radial UVs. At
+    // low sun the light reflected by horizontal lawn and stone is
+    // limited by grazing incidence there, even on a sun-facing bole.
+    // Provisional transition to the existing high-sky approximation.
+    if (vPUv.x < -1.5) facingSun *= mix(1.,max(0.,uSunDir.y),lowSun);
+  #endif
   iblIrradiance += laneSky*mix(oldLawn*(8.+17.*facingSun),lawn*(7.3+14.*facingSun),approachMix);
   #if defined(ELENA_LIME) || defined(ELENA_JAMB)
     // Sky on the outer faces beside the gate. Preserve ground contact,

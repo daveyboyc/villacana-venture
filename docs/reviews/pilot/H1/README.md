@@ -411,3 +411,7 @@ Judge timber grain and iron wear from the floor and both jambs. The colour, grai
 ### West arch at low sun · provisional
 
 Inspect the inward-facing plaster from the pots, from a crouch and from the middle of the covered hall. The low sun lines up with the passage and projects the foliage pattern at a grazing angle. The mean share of open sky and the reach of the correction along the side returns are estimates. Check for bands and a sharp edge to the light in motion. Compare the unaltered high-sun response with IMG_2520 and IMG_2202.
+
+### Leaning trunk at the gate · provisional
+
+IMG_3170 shows the light and dark sides of the leaning trunk. At a low sun angle the horizontal lawn intercepts less direct light. Limit the corresponding directional reflection on the trunk. Check the result from H8, H10 and the reverse camera on the lawn. The strength and transition of this reflection are estimates. Keep the lawn, pool and painted wall unchanged.
