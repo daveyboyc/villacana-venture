@@ -1447,6 +1447,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
 
   // 2. Bougainvillea over walls: woody trunks plus cascading bract and leaf masses on the wall face and coping.
+  const skippedWest: (()=>void)[] = [];
   for (const c of archi.climbers) {
     const dx = c.q[0] - c.p[0];
     const dz = c.q[1] - c.p[1];
@@ -1468,13 +1469,19 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const patio=Math.abs(start-1.205)<.02 && Math.abs(offset+1.261)<.02;
     const [rs,rc]=toLocal(RAMP,...c.p);
     const lampWall=Math.abs(rs+8.048)<.01 && Math.abs(rc+1.904)<.01 && Math.abs(len-6)<.01;
+    // The two west runs flanking the green reja, measured from the junction.
+    const [cs,co] = toLocal(corner,...c.p);
+    const tallWest = Math.abs(cs+15.20)<.06 && Math.abs(len-4.664)<.02;
+    const west = (tallWest || (Math.abs(cs+10.57)<.05 && Math.abs(len-4.5)<.01)) && co>1.8 && co<2.3 && c.base===undefined;
     const masses = Math.max(1, Math.floor(len / 3.2));
     for (let k = 0; k < masses; k++) {
-      // The generic draw skips this wall at full density. Use the
-      // performance root then, without drawing offsets or emitting sound.
+      // The generic draw can skip either photographed west vine or
+      // the lamp wall. Reuse the provisional performance roots (metres
+      // along each run) without drawing offsets or emitting sound.
       const skip=rng() > 0.8 && c.base === undefined;
-      if (skip && !lampWall) continue;
-      const s0 = skip ? 3.48 : (k + 0.5) * (len / masses) + (c.base === undefined ? range(rng, -0.6, 0.6) : 0);
+      if (skip && !lampWall && !west) continue;
+      const fallback = west ? (tallWest ? 2.649977 : 2.820190) : 3.48;
+      const s0 = skip ? fallback : (k + 0.5) * (len / masses) + (c.base === undefined ? range(rng, -0.6, 0.6) : 0);
       const span = skip ? 0 : c.base === undefined ? range(rng, 1.4, 2.6) : len;
       const bx = c.p[0] + ux * (c.stemAt ?? s0) + c.n[0] * 0.12;
       const bz = c.p[1] + uz * (c.stemAt ?? s0) + c.n[1] * 0.12;
@@ -1487,11 +1494,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const firstLeaf = leafS.mats.length, firstSpray = bractS.mats.length;
       const undoGate = gate
         ? checkpoint([trunks,leafS.mats,leafS.cols,bractS.mats,bractS.cols]) : undefined;
-      // The two west runs flanking the green reja, measured from the junction.
-      const [cs,co] = toLocal(corner,...c.p);
-      const tallWest = Math.abs(cs+15.20)<.06 && Math.abs(len-4.664)<.02;
-      const clipWest = (tallWest || (Math.abs(cs+10.57)<.05 && Math.abs(len-4.5)<.01)) && co>1.8 && co<2.3 && c.base===undefined
-        ? checkpoint([trunks,leafS.mats,leafS.cols,bractS.mats,bractS.cols]) : undefined;
+      const clipWest = west ? checkpoint([trunks,leafS.mats,leafS.cols,bractS.mats,bractS.cols]) : undefined;
       const yb = 0;
       // the woody trunk hugs the wall; short canes stay hidden inside the bract masses (no bare sticks poking out)
       trunk(bx - c.n[0] * 0.06, yb, bz - c.n[1] * 0.06, bx - c.n[0] * 0.04, c.top * 0.7, bz - c.n[1] * 0.04, 0.045, 0.028);
@@ -1538,8 +1541,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       if (clipWest) {
         // IMG_2455 and 2800. The flowers below the corner are short
         // sprays among dark leaves. Train them along rooted branches.
-        // Reuse the exact two scatter ranges, including the wind IDs.
-        const leaves=leafS.mats.length-firstLeaf, flowers=bractS.mats.length-firstSpray;
+        // Reuse both existing ranges. If absent, append the performance
+        // counts last to avoid shifting other plants' wind IDs.
+        const leaves = skip ? (tallWest ? 910 : 1036) : leafS.mats.length-firstLeaf;
+        const flowers = skip ? (tallWest ? 1329 : 1464) : bractS.mats.length-firstSpray;
         clipWest();
         const twig=mulberry32(tallWest ? 24612455 : 24552800);
         const node=(u:number,h:number,d:number)=>new THREE.Vector3(
@@ -1564,17 +1569,21 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
             tips.push([bud,tip]);
           }
         }
-        const p=new THREE.Vector3();
-        for(let i=0;i<leaves+flowers;i++){
-          const flower=i>=leaves;
-          const [a,b]=tips[i%tips.length];
-          p.lerpVectors(a,b,range(twig,flower ? .71 : .06,1));
-          const col=flower ? magenta(twig).multiplyScalar(range(twig,.36,.83))
-            : green(twig,1).multiplyScalar(range(twig,.66,1.04));
-          if(flower) col.g*=.60;
-          place(flower ? bractS : leafS,p.x,p.y,p.z,twig()*6.28,twig()*6.28,twig()*6.28,
-            flower ? range(twig,.022,.044) : range(twig,.082,.124),col);
-        }
+        const scatter = () => {
+          const p=new THREE.Vector3();
+          for(let i=0;i<leaves+flowers;i++){
+            const flower=i>=leaves;
+            const [a,b]=tips[i%tips.length];
+            p.lerpVectors(a,b,range(twig,flower ? .71 : .06,1));
+            const col=flower ? magenta(twig).multiplyScalar(range(twig,.36,.83))
+              : green(twig,1).multiplyScalar(range(twig,.66,1.04));
+            if(flower) col.g*=.60;
+            place(flower ? bractS : leafS,p.x,p.y,p.z,twig()*6.28,twig()*6.28,twig()*6.28,
+              flower ? range(twig,.022,.044) : range(twig,.082,.124),col);
+          }
+        };
+        if (skip) skippedWest.push(scatter);
+        else scatter();
       }
       if (undoGate) {
         const leaves = leafS.mats.length-firstLeaf, sprays = bractS.mats.length-firstSpray;
@@ -3402,6 +3411,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
 
   fillGate();
+  for (const scatter of skippedWest) scatter();
 
   // 4. Meshes.
   for(const [m,col] of gateExtras) hedgeS.add(m,col);
