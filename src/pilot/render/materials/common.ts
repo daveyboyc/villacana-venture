@@ -509,6 +509,13 @@ const INDIRECT = /* glsl */ `
     *(1.-smoothstep(2.3,4.4,vPWorld.y));
   // Keep the full deck envelope and its westward return unchanged.
   float approachMix = smoothstep(-168.25,-166.95,vPWorld.x);
+  // IMG_3170. The left gate pier meets a recessed house corner.
+  // Keep the extra courtyard return off the two walls behind that
+  // corner. The low plaster in front still faces the sunlit paving.
+  float offsetFromGate = dot(lanePos,vec2(-northAxis.y,northAxis.x));
+  float outsidePier = 1.-smoothstep(-3.75,-3.43,offsetFromGate);
+  float behindPier = smoothstep(10.83,10.97,station);
+  approachMix *= 1.-outsidePier*behindPier;
   float openEnd = 1.-smoothstep(6.4,12.3,station);
   // The pool link ends at station .80 including its rounded tip.
   float gateBand = smoothstep(.81,3.35,station)*(1.-smoothstep(10.15,12.9,station));
