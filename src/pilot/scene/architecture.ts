@@ -1466,19 +1466,27 @@ export function buildArchitecture(M: Mats): Architecture {
         }
         leaf.seed = priorSeed;
       }
-      face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
-      for (const off of [-0.11, 0, 0.11]) {
+      // IMG_2537 shows two rods each way on a smaller, dark-rimmed light.
+      // Keep the other three doors unchanged. All offsets are provisional.
+      if (northWestBay) {
+        face(B.ironB, -.096, .096, .016, .019, 1.26, 1.46);
+        face(B.glass, -.089, .089, .019, .021, 1.267, 1.453);
+      } else face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
+      const rod = northWestBay ? .008 : .011;
+      const span = northWestBay ? .276 : .36;
+      for (const off of northWestBay ? [-.044, .044] : [-0.11, 0, 0.11]) {
         // Rounded green bars reflect the opposite wall along their edges.
-        const [vx,vz] = toWorld(W,mid+off,side*(WALK_HW+depth-.034));
-        grilleRods.push(new THREE.CylinderGeometry(.011,.011,.36,10).translate(vx,WALK_FLOOR+y+1.36,vz));
+        const [vx,vz] = toWorld(W,mid+off,side*(WALK_HW+depth-(northWestBay ? .03 : .034)));
+        grilleRods.push(new THREE.CylinderGeometry(rod,rod,span,10).translate(vx,WALK_FLOOR+y+1.36,vz));
         // Round feet anchor the grille to the door outside the glazing.
-        for (const y0 of [1.19,1.53]) {
+        for (const y0 of northWestBay ? [1.234,1.486] : [1.19,1.53]) {
           const [x,z] = toWorld(W,mid+off,side*(WALK_HW+depth-.023));
           IRON_SMOOTH.push(new THREE.SphereGeometry(.017,10,6).translate(x,WALK_FLOOR+y+y0,z));
         }
-        const [hx,hz] = toWorld(W,mid,side*(WALK_HW+depth-.051));
+        const [hx,hz] = toWorld(W,mid,side*(WALK_HW+depth-(northWestBay ? .044 : .051)));
         const across = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(W.ax,0,W.az));
-        grilleRods.push(new THREE.CylinderGeometry(.01,.01,.36,10)
+        const cross = northWestBay ? .008 : .01;
+        grilleRods.push(new THREE.CylinderGeometry(cross,cross,span,10)
           .applyQuaternion(across).translate(hx,WALK_FLOOR+y+1.36+off,hz));
       }
       knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
@@ -1551,12 +1559,55 @@ export function buildArchitecture(M: Mats): Architecture {
     box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 0, 0.97);
     box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 2.08, 2.65);
     B.painted.horizontal(rectRing(W, win - 0.44, win + 0.44, side * WALK_HW, side * (WALK_HW + 0.17)), WALK_FLOOR + 2.08, false);
-    box(B.terra, win - 0.46, win + 0.46, -0.25, 0.065, 0.96, 1);
-    B.terra.horizontal(rectRing(W, win - 0.46, win + 0.46, side * WALK_HW, side * (WALK_HW - 0.065)), WALK_FLOOR + 0.96, false);
+    const lip = side > 0 ? .019 : .065;
+    box(B.terra, win - 0.46, win + 0.46, -0.25, lip, 0.96, 1);
+    B.terra.horizontal(rectRing(W, win - 0.46, win + 0.46, side * WALK_HW, side * (WALK_HW - lip)), WALK_FLOOR + 0.96, false);
     box(B.timberDark, win - 0.44, win + 0.44, -0.25, -0.17, 1, 2.08);
+    if (side > 0) {
+      // IMG_2537, north wall. Provisional joinery inside the existing
+      // reveal. Two fields per leaf and a solid back behind the slots.
+      const closed: Box6 = (mb, a0, a1, d0, d1, y0, y1) => {
+        box(mb,a0,a1,d0,d1,y0,y1);
+        mb.horizontal(rectRing(W,a0,a1,WALK_HW-d1,WALK_HW-d0),WALK_FLOOR+y0,false);
+      };
+      for (const u of [win-.438,win+.002]) {
+        const l = u+.068, r = u+.368;
+        for (const a of [u,r]) closed(B.timberDark,a,a+.068,-.17,-.11,1,2.08);
+        for (const [bottom,top] of [[1,1.095],[1.51,1.58],[1.995,2.08]]) {
+          closed(B.timberDark,l,r,-.17,-.11,bottom,top);
+        }
+        // Ends mortised into both stiles. Sweep the closed section up
+        // and in so the slats catch light above and shade the next row.
+        const point = (a: number,y: number,d: number): [number,number,number] => {
+          const [x,z] = toWorld(W,a,WALK_HW+d);
+          return [x,WALK_FLOOR+y,z];
+        };
+        for (const base of [1.095,1.58]) for (let k=0;k<12;k++) {
+          const y = base+.006+k*.034;
+          const outline = [[y,.118],[y+.01,.118],[y+.029,.154],[y+.019,.154]];
+          for (let j=0;j<4;j++) {
+            const [h0,d0] = outline[j], [h1,d1] = outline[(j+1)%4];
+            B.timberDark.quad(point(l,h0,d0),point(l,h1,d1),point(r,h1,d1),point(r,h0,d0),y,l);
+          }
+        }
+      }
+      // The panel below the shutter in IMG_2537 is a water hatch,
+      // with a recessed lid, left hinges and a small right-hand lock.
+      // Increasing WALK station runs to the viewer's left from H9.
+      const hatch = 6.17;
+      const panel: Box6 = (mb,a,b,d,e,y,z) => closed(mb,hatch+a,hatch+b,d,e,y,z);
+      panel(B.ironB,-.178,.178,0,.003,.13,.39);
+      for (const a of [-.178,.166]) panel(B.painted,a,a+.012,.003,.015,.13,.39);
+      for (const y of [.13,.378]) panel(B.painted,-.166,.166,.003,.015,y,y+.012);
+      panel(B.painted,-.162,.162,.003,.009,.146,.374);
+      panel(B.painted,-.111,.111,.009,.016,.151,.369);
+      for (const y of [.166,.326]) panel(B.painted,.153,.174,.009,.019,y,y+.032);
+      panel(B.ironB,-.147,-.132,.009,.014,.253,.267);
+      continue;
+    }
     shutter(B, box, win - 0.44, win, 1, 2.08, -0.16, B.timberDark);
     shutter(B, box, win, win + 0.44, 1, 2.08, -0.16, B.timberDark);
-    // IMG_2537 and 2691: a low, nearly square grille near the shutter.
+    // South wall, provisional low grille near the shutter.
     // Keep the white cover shallow, with dark slots behind the louvres.
     box(B.ironB,5.60,5.88,.001,.004,.196,.426);
     for (const u of [5.575,5.876]) box(B.painted,u,u+.029,0,.019,.17,.45);
