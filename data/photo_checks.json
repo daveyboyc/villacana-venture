@@ -1,6 +1,37 @@
 {
  "about": "Render-versus-photo checks: the structured modern record of comparisons with cited photos; earlier manual reviews can also exist in task documentation and committed render pairs. A 'cites' edge in refs/graph.json only says an author used a photo; a check says someone rendered the game from that photo's camera (scripts/shoot_views.cjs --task=<id> --as=after) and compared the two. Each check: task (data/build_queue.json id), feature (evidence-graph feature id), photo, render (committed after-render, usually docs/reviews/<task>/<photo>-after.png), before (optional), checked (date), by, result matches | differs | not-comparable, notes, and for differs a followUp task id that is not done. A photo used for a check needs a reviewed looksAt in data/reference_tags.json so the render faces the photo's subject. build_references.py --check fails when a done task has a photo without a check, unless the task is in legacyUnchecked; that list may only shrink.",
- "checks": [
+  "checks": [
+    {
+      "task": "ground-plan-picasso",
+      "feature": "picasso_car_park.json:picasso-car-park-wall",
+      "photo": "IMG_3125.jpg",
+      "render": "docs/reviews/ground-plan-picasso/IMG_3125-after.png",
+      "before": "docs/reviews/ground-plan-picasso/IMG_3125-before.png",
+      "checked": "2026-12-20",
+      "by": "loop-agent",
+      "result": "not-comparable",
+      "notes": "The photo looks north along the long white wall from the service road, with the cypress hedge on the right and the car park behind the wall. The unsolved starting pose looks down a different stretch of road and does not show that wall, so the east-edge placement cannot be compared through this camera. Aerial overlays and Inspect views are in docs/reviews/ground-plan-picasso/."
+    },
+    {
+      "task": "ground-plan-picasso",
+      "feature": "picasso_car_park.json:picasso-car-park-wall",
+      "photo": "IMG_3129.jpg",
+      "render": "docs/reviews/ground-plan-picasso/IMG_3129-after.png",
+      "before": "docs/reviews/ground-plan-picasso/IMG_3129-before.png",
+      "checked": "2026-12-20",
+      "by": "loop-agent",
+      "result": "not-comparable",
+      "notes": "The photo looks north along the service road with the long wall on the left and the cypress hedge on the right. The unsolved starting pose does not reproduce that view of the wall, so the car-park outline cannot be measured from this camera. The finding stays open until a camera is solved."
+    },
+    {
+      "task": "ground-plan-picasso",
+      "feature": "picasso_car_park.json:picasso-car-park-wall",
+      "photo": "IMG_3124.jpg",
+      "checked": "2026-12-20",
+      "by": "loop-agent",
+      "result": "not-comparable",
+      "notes": "The photo shows the south end of the long wall at the white utility building, with the service road continuing beside it. data/photo_poses.json has no camera for IMG_3124, so no render from that camera was made. The south-east corner of the current ring meets the wall end on the aerial overlay."
+    },
     {
       "task": "calle-loira",
       "feature": "loira_boundary.json:loira-resort-wall",

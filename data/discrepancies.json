@@ -533,17 +533,21 @@
       "kind": "placement",
       "task": "ground-plan-picasso",
       "status": "open",
-      "requests": [],
       "description": "The car park outline (street_layout.json mainParkingRing) runs its east edge over the service road and the hotel garden: at the north end it lies about 11 m east of the long wall that bounds the car park, closing to about 3 m at z=0. Its east edge should follow the wall line (see picasso-car-park-long-wall-missing), with the road outside it.",
       "sources": [
         "IMG_3125.jpg",
         "IMG_3129.jpg",
+        "IMG_3124.jpg",
         "map:ground"
       ],
       "features": [
         "parking:Picasso car park"
       ],
-      "note": "24 Nov 2026: east edge moved onto the wall's inner face as an estimate. Stays open until measured."
+      "requests": [
+        "picasso-car-park-wall-inner-face",
+        "picasso-car-park-ring-east-edge-measure"
+      ],
+      "note": "24 Nov 2026: east edge moved onto the wall's inner face as an estimate. Stays open until measured. 20 Dec 2026: remeasured against the georeferenced aerial and Inspect. Current east edge is ring points (-89.95, -65.17) to (-35.81, 23.96), 0.13 m west of the long wall centreline (inner face). At z -60/-45/-30/-15/0/10 the original ring sat 11.23/9.43/7.63/5.84/4.04/3.62 m east of the wall; the current edge sits 0.15 m west of it. The service road and hotel garden are outside the outline (docs/reviews/ground-plan-picasso/). Bay stripes stay inside the ring. No Picasso camera is solved, so this remains an aerial estimate, not 0.3 m measured placement. scripts/check_picasso_car_park_ring.py keeps the east edge on the wall."
     },
     {
       "id": "picasso-car-park-centre-row-rotated",
