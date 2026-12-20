@@ -2580,6 +2580,38 @@ export function buildArchitecture(M: Mats): Architecture {
             runK=null;
             return;
           }
+          // IMG_3173, 2517 and 2688. A rounded low bed end meets the
+          // south pier. Provisional dimensions bridge the offset between
+          // the lane and the plinth without moving the lane edge.
+          if (l.id==="elena-north" && side>0 && Math.abs(s0-23.7)<.01 && s1>s0+1) {
+            const point=(s:number,off:number,h:number):[number,number,number] =>
+              [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
+            const profile=(s:number,h:number,roll:number) => [
+              point(s,.75,0),point(s,.75,h-roll),point(s,.762,h-.3*roll),
+              point(s,.79,h),point(s,.87,h),point(s,.87,0)
+            ];
+            const tip=profile(s0,.095,.04), neck=profile(s0+.12,.095,.04);
+            const full=profile(s0+.74,.2,0), end=profile(s1,.2,0);
+            for (const [left,right] of [[tip,neck],[neck,full],[full,end]]) {
+              for (let j=0;j<5;j++) {
+                if (left===tip && j===4) continue; // open into return
+                B.painted.quad(left[j],left[j+1],right[j+1],right[j]);
+              }
+            }
+            B.painted.quad(tip[0],tip[5],tip[4],tip[1]);
+            B.painted.quad(tip[1],tip[4],tip[3],tip[2]);
+            B.painted.quad(end[0],end[1],end[4],end[5]);
+            // Bury the rear by 6 mm in the plinth. Share the front
+            // vertices with the rim so there are no coincident faces.
+            const p=point(s0,1.108,0),q=point(s0,1.108,.095);
+            const r=point(s0+.12,1.108,0),t=point(s0+.12,1.108,.095);
+            B.painted.quad(tip[5],p,q,tip[4]);
+            B.painted.quad(tip[4],q,t,neck[4]);
+            B.painted.quad(neck[4],t,r,neck[5]);
+            B.painted.quad(q,p,r,t);
+            runK=null;
+            return;
+          }
           // IMG_2456/2458, 2203 and 2538. A low white edging sits
           // below the clipped foliage opposite the east hall. Provisional
           // height and falls. Keep the old footprint and both end profiles.

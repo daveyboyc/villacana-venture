@@ -425,3 +425,5 @@ IMG_3170 shows the leaning trunk, lawn and rounded planter in daylight. Low-sun 
 ### South foot of the east stair · provisional
 
 IMG_2459 shows bare plaster above the first tread. One groundcover clump crossed the plaster and was visible from inside the hall. Its new position on the adjacent mound is estimated. Inspect the junction from the centre of the hall, low over the tread and looking back from the lane. Keep both the stairs and ramp clear in motion.
+
+IMG_3173 shows the rounded white end of the bed just beside the plinth. IMG_2517 and IMG_2688 show the approach along the lane. The 95 mm height, 120 mm depth and return across the 232 mm soil gap are provisional. Compare the toe from the lane and along the first tread. Check that the kerb meets the pier without advancing into the public lane. The narrow grey margin in the photograph remains a separate finish discrepancy.
