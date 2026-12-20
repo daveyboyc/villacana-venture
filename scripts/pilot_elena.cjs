@@ -66,6 +66,27 @@ const { chromium } = require("playwright");
           }
         }
       }
+      // IMG_2363. A continuous east wall faces the barred west
+      // window. Check both the exposed privacy wall and the west sill.
+      for (const a of [1.05,1.55,2.04,2.9,5.86,7.3]) {
+        const [x,z] = gatePoint(a,0);
+        for (const y of [.53,1.18,1.76]) {
+          const ray = new Raycaster(new Vector3(x,y,z),new Vector3(-GATE.cx,0,-GATE.cz),0,1.2);
+          const hit = ray.intersectObject(world.arch.group,true)[0];
+          if (!hit || Math.abs(hit.distance-1.15)>.002)
+            blocked.push(["east privacy wall",a,y,hit?.distance]);
+        }
+      }
+      for (const a of [2.52,3.36,4.20]) {
+        const [x,z] = gatePoint(a,1.22);
+        const ray = new Raycaster(new Vector3(x,.48,z),new Vector3(0,1,0),0,.04);
+        if (!ray.intersectObject(kerbs,false).some(h=>Math.abs(h.point.y-.51)<.0001))
+          blocked.push(["west sill underside",a]);
+      }
+      for (const side of [-1,1]) for (const a of [-.29,-.14,0]) {
+        check("clear of pier",at(a,side*1.32));
+        if (world.walkable(...at(a,side*1.35))) blocked.push(["pier clearance",a,side]);
+      }
       // The lane bends away from the west wall. Keep both off-centre
       // tracks inside the narrowest part of its existing public boundary.
       const { Player } = await import("/src/pilot/camera/player.ts");
