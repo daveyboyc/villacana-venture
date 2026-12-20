@@ -386,8 +386,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const tone = green(shoots,1).multiplyScalar(range(shoots,.35,.71)+sun*.24);
       tone.r *= 1.32+1.24*sun;
       tone.b *= .91;
+      // A unit blade can sway by up to .06*sqrt(2.36) at full wind.
+      // Leave 5 mm inside the .58 m exclusion around each pot.
+      const reach = (.575-Math.hypot(bud.x-root.x,bud.z-root.z))/1.094;
       place(leafS,bud.x,bud.y,bud.z,tilt,yaw,range(shoots,-1.19,1.19),
-        range(shoots,.102,.174),tone);
+        Math.min(range(shoots,.102,.174),reach),tone);
     }
   };
   potted(-1);
