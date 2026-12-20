@@ -623,6 +623,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const zone = Math.floor(b.s / 6.5) + (b.nx > 0 ? 100 : 0);
     const zr = mulberry32(zone * 7919 + b.lane.length * 31)();
     const w = b.width;
+    // IMG_2461. Replace only the four overlapping clumps beside the
+    // west grille. Consume their old shared draws and keep each batch's
+    // instance range, including small tips and the low blade cluster.
+    const grille = b.lane==="elena-north" && b.nx<0 && b.s>28 && b.s<30;
+    const firstLeaf = leafS.mats.length, firstTip = flowerS.mats.length, firstBlade = bladeS.mats.length;
+    const trimGrille = grille ? checkpoint([cores,leafS.mats,leafS.cols,flowerS.mats,
+      flowerS.cols,bladeS.mats,bladeS.cols]) : undefined;
+    let outer = 0;
     // every bed gets a lit carpet of groundcover (lantana / gazania / sedum) so no bed reads as a black hole
     {
       const gr = Math.min(0.42, w * 0.55);
@@ -648,30 +656,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           // rounded shrub with a dark core so it has real mass and self-shadow
           const r = Math.min(0.62, w * 0.5) * range(vr, 0.85, 1.15);
           leafBall(b.x, base + 0.14 + r * 0.75, b.z, r, 560, 0, leafS, 0.095, vr() < 0.35 ? { col: () => new THREE.Color(0.9, 0.86, 0.8), frac: 0.06, sc: flowerS, size: 0.02 } : undefined, vr);
-          if (b.lane === "elena-north" && b.nx < 0 && Math.abs(b.s-29.25) < .1) {
-            // IMG_2461: glossy outer growth on the shrub by the grille.
-            // Provisional blade lengths and spread. Root each spray just
-            // inside the mottled surface, with its own seed for this bed.
-            const shoot = mulberry32(2461);
-            const up = new THREE.Vector3(0,1,0);
-            for (let j=0; j<Math.round(560*Math.sqrt(D)); j++) {
-              const y = range(shoot,-.63,1);
-              const a = shoot()*Math.PI*2;
-              const radial = Math.sqrt(1-y*y);
-              const normal = new THREE.Vector3(radial*Math.cos(a),y,radial*Math.sin(a));
-              const v = normal.clone().multiplyScalar(.94*r);
-              v.multiplyScalar(.94 + ripple(v,b.x));
-              const root = new THREE.Vector3(b.x+v.x,base+.14+r*.75+.85*v.y,b.z+v.z);
-              for (let k=0; k<4; k++) {
-                const angle = a+2.4*k;
-                const dir = normal.clone().add(new THREE.Vector3(.71*Math.cos(angle),
-                  range(shoot,-.28,.68),.71*Math.sin(angle))).normalize();
-                _q.setFromUnitVectors(up,dir).multiply(new THREE.Quaternion().setFromAxisAngle(up,shoot()*Math.PI));
-                _s.setScalar(range(shoot,.082,.132));
-                hedgeS.add(_m.compose(root,_q,_s),green(shoot,1).multiplyScalar(range(shoot,.72,1.62)));
-              }
-            }
-          }
+          if (grille && Math.abs(b.s-29.25)<.1) outer = 4*Math.round(560*Math.sqrt(D));
         } else if (pick < 0.72) {
           // rosemary / lavender: upright grey-green needles with violet spikes
           const lav = pick > 0.56;
@@ -755,6 +740,57 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     } else {
       // low mounded ground cover
       leafBall(b.x, 0.18, b.z, 0.3, 90, 0, leafS, 0.07);
+    }
+    if (trimGrille) {
+      const leaves = leafS.mats.length-firstLeaf, tips = flowerS.mats.length-firstTip;
+      const blades = bladeS.mats.length-firstBlade;
+      trimGrille();
+      // Estimate an uneven shoulder over the sill and lower woody
+      // growth below the trained cane. Leave daylight around its fork.
+      const seed = 2461+Math.round(b.s*100);
+      const wood = mulberry32(seed), flush = mulberry32(seed+3172);
+      const point = (along:number,across:number,y:number) => new THREE.Vector3(
+        b.x+b.nz*along+b.nx*(across-1.45),y,b.z-b.nx*along+b.nz*(across-1.45));
+      const grow = (p:THREE.Vector3,q:THREE.Vector3,r:number,t:number) => {
+        trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,t);
+        return q;
+      };
+      const crown = outer ? .738 : b.s>29 ? .623 : b.s<28.4 ? .527 : .397;
+      const root = point(0,1.275,0);
+      const joint = grow(root,point(.018,1.275,crown*.46),.023,.015);
+      const branches: [THREE.Vector3,THREE.Vector3][] = [];
+      const count = outer ? 8 : 4;
+      for (let k=0; k<count; k++) {
+        const angle = k*2.4+.5;
+        const arm = grow(joint,point(.177*Math.cos(angle),1.247+.101*Math.sin(angle),
+          crown*range(wood,.61,.86)),.011,.006);
+        for (let j=0; j<(outer ? 5 : 4); j++) {
+          const t = angle+range(wood,-1.08,1.08);
+          const h = j===0 ? range(wood,.282,.365) : crown*range(wood,.76,1.04);
+          const end = point(range(wood,.226,.344)*Math.cos(t),
+            1.232+range(wood,.112,.169)*Math.sin(t),h);
+          branches.push([arm,grow(arm,end,.004,.0015)]);
+        }
+      }
+      const bud = new THREE.Vector3();
+      for (const [sc,n] of [[leafS,leaves],[hedgeS,outer],[flowerS,tips]] as const) {
+        for (let k=0; k<n; k++) {
+          const [arm,end] = branches[k%branches.length];
+          const tip = sc===flowerS;
+          bud.lerpVectors(arm,end,range(flush,tip ? .85 : .14,1));
+          const fresh = bud.y>crown*.85 && flush()<.36;
+          const tone = green(flush,fresh ? 2 : 1).multiplyScalar(range(flush,.63,1.31));
+          tone.r *= 1.57;
+          tone.b *= .82;
+          const size = tip ? .021 : range(flush,.063,.113);
+          place(sc,bud.x,bud.y,bud.z,range(flush,.34,2.22),k*2.4,range(flush,-.93,.93),size,tone);
+        }
+      }
+      for (let k=0; k<blades; k++) {
+        const tone = green(flush,2).multiplyScalar(range(flush,.88,1.67));
+        tone.r *= 1.48;
+        place(bladeS,root.x,.198,root.z,-range(flush,.27,.94),k*2.4,0,range(flush,.165,.238),tone);
+      }
     }
     if (restoreCorner) {
       // IMG_2539/2463. The 500 mm rim behind the low trough belongs
