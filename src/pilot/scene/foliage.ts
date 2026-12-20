@@ -138,7 +138,7 @@ function fanFrondGeo(leaflets = 22, radius = 0.75): THREE.BufferGeometry {
     for (let j = 0; j <= segs; j++) {
       const t = j / segs;
       const r = t * reach;
-      const ww = [.002,.010,.021,.023,.002][j];
+      const ww = [.002,.011,.025,.026,.002][j];
       const cx = dx * r;
       const cy = pet + dy * r;
       const cz = droop(t) + Math.abs(dx) * 0.05 * t;
@@ -597,10 +597,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       place(fanS,crown.x,crown.y,crown.z,-tilt,yaw,roll,size,tone);
     }
   };
-  for (const crown of matureCrowns) tier(crown,15,1.38,1.13,.417);
-  tier(shoot(1.424,1.454,.888),16,.18,1.617,.416);
-  tier(shoot(1.476,1.876,.998),16,.09,1.90,.452);
-  tier(shoot(1.421,2.329,.774),16,.20,1.394,.354);
+  for (const crown of matureCrowns) tier(crown,15,1.53,1.12,.471);
+  tier(shoot(1.424,1.454,.836),16,.27,1.93,.442);
+  tier(shoot(1.476,1.876,.923),16,.15,2.04,.475);
+  tier(shoot(1.421,2.329,.769),16,.20,1.77,.397);
   // IMG_2363/2974. Neither side carries agaves. The two former rows
   // led the blade batch, each station with three fans of 32 blades.
   // Preserve their colour IDs and five planting draws per blade
