@@ -595,6 +595,36 @@ vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze)
   vec2 f = (fract(q) + offset) / size - 0.5;
   float joint = (0.5 - max(abs(f.x), abs(f.y))) * size * 0.06;
   float seed = hash21(cell - offset);
+  // IMG_2520, 2690 and 2457. A plain course frames the mosaic.
+  // Provisional cuts fit the existing pebble footprint, with outer
+  // joints on the 60 mm grid so no blue insert is cut in half.
+  if (hall) {
+    vec2 lo = vec2(${gl(walkway.pebbleMat.along[0])},${gl(walkway.pebbleMat.across[0])});
+    vec2 hi = vec2(${gl(walkway.pebbleMat.along[1])},${gl(walkway.pebbleMat.across[1])});
+    vec2 outerLo = floor(lo/.06-vec2(2.,2.5))*.06;
+    vec2 outerHi = ceil(hi/.06+vec2(2.,2.5))*.06;
+    vec2 outside = max(lo-p,p-hi);
+    if (max(outside.x,outside.y) >= 0. && all(greaterThanEqual(p,outerLo)) && all(lessThanEqual(p,outerHi))) {
+      // Three full tiles, one narrow slip, then four along or
+      // three across. The clay course turns through solid corners.
+      vec2 pitch = (hi-lo)/vec2(7.+1./3.,6.25);
+      vec2 start = lo + 3.*pitch;
+      vec2 endCut = hi - vec2(4.,3.)*pitch;
+      vec2 first = mix(lo,endCut,step(endCut,p));
+      vec2 a = first + floor((p-first)/pitch)*pitch;
+      vec2 b = a+pitch;
+      vec2 slip = step(start,p)*(1.-step(endCut,p));
+      a = mix(mix(a,start,slip),outerLo,1.-step(lo,p));
+      b = mix(mix(b,endCut,slip),lo,1.-step(lo,p));
+      a = mix(a,hi,step(hi,p));
+      b = mix(b,outerHi,step(hi,p));
+      vec2 edge = min(p-a,b-p);
+      joint = min(edge.x,edge.y);
+      f = (p-a)/(b-a)-.5;
+      seed = hash21(floor((a+b)*50.));
+      insertTile = false;
+    }
+  }
   float wear = fbm2(p * 8.0 + seed * 5.0);
   float aa = max(g_fw * 0.55, 0.0006);
   float grout = 1.0 - smoothstep(0.0014 - aa, 0.0023 + aa, joint);
