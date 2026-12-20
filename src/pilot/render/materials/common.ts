@@ -630,6 +630,31 @@ const INDIRECT = /* glsl */ `
     iblIrradiance *= 1.-.59*bed*(1.-smoothstep(.26,.73,vPWorld.y));
     iblIrradiance += plaster * yard * (3.+canopy*17.);
   }
+  #if defined(ELENA_CROSSING) || defined(ELENA_LIME) || defined(ELENA_JAMB)
+    // IMG_2520 and 2202. The narrow open court returns more daylight
+    // than the recessed sill and the arch facing into the covered hall.
+    // Provisional reach from the west opening. Keep the dark iron and
+    // the existing canopy variation, contact shadows and tile reflection.
+    if (west > -2.15 && west < 9.30 && across < 1.90 && vPWorld.y < 3.55) {
+      float highSun = uBounce*smoothstep(.28,.66,uSunDir.y);
+      #ifdef ELENA_CROSSING
+        // Pale sky cools the fired clay through the opening between
+        // the pots. Fade before the garden beyond the private gate.
+        float paving = (1.-smoothstep(.006,.035,abs(vPWorld.y-.40)))
+          *smoothstep(.74,.96,nWorld.y)*(1.-smoothstep(.30,.99,across));
+        float reach = smoothstep(-2.15,.25,west)*(1.-smoothstep(2.55,4.05,west));
+        iblIrradiance *= 1.+vec3(.56,.96,1.18)*paving*reach*highSun;
+      #else
+        float openWall = smoothstep(.51,1.48,vPWorld.y)
+          *(1.-smoothstep(2.62,3.55,vPWorld.y))*(1.-smoothstep(1.62,1.90,across));
+        float sideLight = smoothstep(.0,1.45,west)*(1.-smoothstep(3.6,4.4,west));
+        float rearLight = smoothstep(7.40,8.85,west)*(1.-smoothstep(9.02,9.30,west));
+        float frame = (1.-smoothstep(.22,.47,abs(west+.22)))*max(0.,-dot(nWorld.xz,axis));
+        float daylight = (.33*sideLight+.69*rearLight)*(1.-abs(nWorld.y));
+        iblIrradiance *= 1.+highSun*openWall*(daylight-.24*frame);
+      #endif
+    }
+  #endif
   // Saucer and canopy shadow for the pair at the arch and the four
   // white beds on the court edges. Coordinates match scene/props.
   if (east>7.4 && east<12.4 && across<1.72 && vPWorld.y<2.) {
