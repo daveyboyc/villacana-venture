@@ -379,3 +379,9 @@ In the opposite direction check the gate from the garden and at H8. At H8 the ea
 - IMG_2537 and IMG_2692 show a dark glazed tile, casing beads and dark fittings on the sides of the entry. Keep the plaque blank. Its height and finish, the function of the dark fitting and the amount of reflected daylight on the wall and shutter are provisional. Compare the full H1 view with the side wall at H9.
 - IMG_2457 shows a striped shield set inside a cobalt ring with four ornaments. Vary its orientation among the existing inserts. The nearer approach in IMG_2690 and IMG_2520 includes other designs. Verify that the pattern fades without sparkling as the viewer moves.
 - IMG_2459 and IMG_2518 show a dusty wine-red ramp in the shade. Fit the bumps to the incline, with a provisional pitch of about 28 mm and a relief of about 2 mm. The sheet divisions are estimates. Keep the vertical rubber edge solid. Inspect at ground level and walk in both directions before judging colour and wear.
+
+### Gate garden at eye level · provisional
+
+IMG_3170 shows a dry lawn adjoining the broken stone and sunlit pink clusters over darker green leaves. The patches and scale of straw, petal colours and secondary flower positions are estimated. Retain walking clearance and the surveyed path even where the photo shows more foreground flowers. Check for shimmer at walking speed. Check the shadow side of the tree in IMG_2974 as well as the longitudinal bark visible in reverse. Daylight returned from the garden and paving is an estimate.
+
+Use IMG_3171 and IMG_3172 for the contrasting pair of tablets on the entry beside the dark patio door. Leave the faces blank. Height, width and thickness are estimates. Inspect from the gate and from beside the jamb.
