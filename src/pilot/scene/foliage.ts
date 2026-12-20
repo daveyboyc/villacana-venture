@@ -3562,6 +3562,66 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   fillGate();
   for (const scatter of skippedWest) scatter();
 
+  // IMG_3170. Provisional low pink border under the leaning tree.
+  // Append to the broad leaf and flower batches after all existing IDs.
+  const gateBorder = () => {
+    const wood = mulberry32(3170755), tips = mulberry32(3170756);
+    const point = (d:number,c:number,y:number) => {
+      const [x,z] = toWorld(GATE,-d,c);
+      return new THREE.Vector3(x,y,z);
+    };
+    const shoot = (p:THREE.Vector3,q:THREE.Vector3,r:number) => {
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,r*.43);
+      return q;
+    };
+    // Distance from gate into lawn, offset and height. Keep a hollow around
+    // the trunk as it leans from 7.55 towards 7.28 at low level.
+    const clumps = [
+      [5.76,1.55,.248],[5.96,1.59,.338],[6.20,1.56,.293],
+      [6.44,1.608,.326],[6.68,1.592,.263],[6.942,1.57,.316],
+      [5.90,1.816,.308],[6.18,1.828,.341],[6.47,1.86,.351],
+      [6.73,1.817,.412],[6.917,1.786,.369],[7.20,2.102,.316],
+      [7.887,1.58,.268],[8.288,1.719,.304]
+    ];
+    const bud = new THREE.Vector3();
+    for (const [d,c,h] of clumps) {
+      const behind = d>7.8, wrap = d>=7 && !behind;
+      const fork = shoot(point(d,c,-.009),point(d,c,h*.36),.008);
+      const phase = wood()*Math.PI*2;
+      const bright = wood()>.45;
+      for (let i=0;i<10;i++) {
+        const angle = phase+i*2.4;
+        const reach = range(wood,.093,.165);
+        const a = d+reach*Math.cos(angle);
+        const s = d<7 ? Math.min(6.964,a) : behind ? Math.max(7.872,a) : a;
+        const side = Math.max(wrap ? 2.041 : 1.211+.038*s,c+reach*Math.sin(angle));
+        const high = i%3!==0;
+        const y = h*range(wood,high ? .80 : .21,high ? 1.08 : .66);
+        const end = shoot(fork,point(s,side,y),.0036);
+        for (let k=0;k<9;k++) {
+          bud.lerpVectors(fork,end,range(tips,.12,.99));
+          const [u,v] = toLocal(GATE,bud.x,bud.z);
+          // Reserve 255 mm around the lower trunk. Shorten blades
+          // near the paving, stem or ends, including their sway.
+          const trunkGap = d<7 ? 7.025+u : behind ? -u-7.805 : v-1.975;
+          const room = Math.min(v-1.15+.038*u,-u-5.55,8.54+u,bud.y,trunkGap);
+          const tint = green(tips,1).multiplyScalar(range(tips,.63,1.32));
+          tint.r *= 1.28;
+          tint.b *= .89;
+          place(bigLeafS,bud.x,bud.y,bud.z,range(tips,.51,2.13),angle+k*2.4,
+            range(tips,-.65,.65),Math.min(.86*room,range(tips,.063,.104)),tint);
+        }
+        if (high && tips()<(bright ? .94 : .49)) {
+          const col = (bright ? new THREE.Color(.84,.136,.395) : new THREE.Color(.59,.052,.24))
+            .multiplyScalar(range(tips,.67,1.19));
+          place(flowerS,end.x,end.y,end.z,range(tips,.21,1.28),Math.PI+range(tips,-1.6,1.6),
+            range(tips,-.46,.46),range(tips,.016,.028),col);
+        }
+      }
+    }
+  };
+  gateBorder();
+
   // 4. Meshes.
   for(const [m,col] of gateExtras) hedgeS.add(m,col);
   const out = [
