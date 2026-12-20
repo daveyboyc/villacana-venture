@@ -334,3 +334,9 @@ IMG_3170 shows a curved white planter on the right of the return view, low growt
 - IMG_2461 shows a warm olive hedge, scattered pale leaves and lighter timber between dark green rails. Keep the leaf bases attached, soften the blue cast of the near bed and let the gaps between shutter blades receive reflected light. The timber response is provisional. Review from below as well as from the front.
 - IMG_2800 and IMG_2967 show overlapping fans below the sign. The number, height and position of shoots at the corner are estimates. Inspect the full return and both sides of the drain with the sun low.
 - Keep the hall shrubs within 575 mm of their root centres including tip movement. The red ramp now has an explicit leading face check. In the original geometry all 15 low probes missed. The new face must be within 0.1 mm of the starting station at every sample.
+
+### Immediate reverse gate foreground · provisional
+
+IMG_3170 and IMG_3169 show a leaning trunk with multiple spiky crowns and a low border of pink flowers. IMG_2363 and the reverse projection into IMG_2974 constrain the group. Estimate the principal stem base at GATE (−7.55, 1.72) m with uncertainty around 0.7 m along and 0.25 m across. Keep the low shaft and flower sprays farther back than a literal tracing of the photograph. The provisional photo fit would put some foliage on the public path. Recheck the upper blades from the hall and from the low drain camera.
+
+Continue the broken limestone finish to the foot of the rounded planter, with a provisional band of dusty shading at the base. The exposed edge, shadow width, stem taper, number and colour of blooms and relative heights of the three crowns remain estimates. Preserve the original ground height, walking limits and deck. The missing side stair and the homes on the far side are unresolved.

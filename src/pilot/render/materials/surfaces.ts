@@ -954,6 +954,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   // Continue the aggregate to the patio wall and opposite troughs
   // instead of showing mulch. Follow the last planter's angled return.
   float gateSide=dot(gDelta,vec2(-uGateway.w,uGateway.z));
+  // IMG_3170. Fit the last pieces of stone against the rounded white
+  // planter instead of leaving a straight strip of lawn at its foot.
+  // This is a finish on the flat gate approach only.
+  float planterToe=1.;
+  if (garden<-.14 && garden> -4.26 && gateSide>.76 && gateSide<2.18 &&
+      abs(wp.y)<.001 && kind>=4. && p.x>uDeck.y) {
+    float end=max(0.,-garden-3.60);
+    float radial=length(vec2(end,gateSide-1.60))-.244;
+    planterToe=max(radial,garden+.30);
+    float width=1.53+.09*smoothstep(3.4,3.82,-garden)-.43*smoothstep(3.89,4.24,-garden);
+    if (gateSide<width) kind=5.;
+  }
   bool gateRun=abs(wp.y)<.001 && garden>=-.14 && garden<8.75 && abs(gateSide)<1.16;
   if (gateRun && kind==0. && gateSide> -1.151 && gateSide<.791
       && northGrid.y<max(.75,1.11-.341*(northGrid.x-18.55))) kind=1.;
@@ -1444,6 +1456,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       vec3 lcol = mix(vec3(0.33, 0.2, 0.07), vec3(0.45, 0.32, 0.12), hash11(hl * 7.0));
       c = mix(c, lcol, leafm); rough = mix(rough, 0.85, leafm); glaze *= 1.0 - leafm; h += leafm * 0.0008;
     }
+  }
+  if (planterToe<.32) {
+    // Broad occlusion under the hedge, then a narrow line where plaster
+    // meets the bedding. Break the dusty edge at the limestone joints.
+    float toe=max(0.,planterToe);
+    float dust=(1.-smoothstep(.012,.093,toe))*(.32+.41*vnoise2(p*19.));
+    float shade=1.-smoothstep(.015,.32,toe);
+    s.ao*=1.-.36*shade-.28*(1.-smoothstep(.004,.047,toe));
+    c*=1.-dust*vec3(.23,.25,.29);
+    rough=mix(rough,.98,dust);
   }
   // IMG_2713: the pale edge meets broken stone and grass on a curve.
   // Fade across filtered atlas texels instead of thresholding two bump maps.
