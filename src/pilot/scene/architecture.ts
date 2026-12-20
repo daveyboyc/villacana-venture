@@ -16,7 +16,7 @@ import * as THREE from "three";
 import polygonClipping, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import { REGISTRY } from "../data/registry";
 import { BOUNDS } from "../area";
-import { MeshBuilder } from "../util/mesh";
+import { MeshBuilder, normal } from "../util/mesh";
 import { mulberry32, hashString, type Rng } from "../util/rng";
 import { pointInPoly, signedArea, frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import {
@@ -2586,21 +2586,33 @@ export function buildArchitecture(M: Mats): Architecture {
           if (l.id==="elena-north" && side>0 && Math.abs(s0-23.7)<.01 && s1>s0+1) {
             const point=(s:number,off:number,h:number):[number,number,number] =>
               [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
-            const profile=(s:number,h:number,roll:number) => [
-              point(s,.75,0),point(s,.75,h-roll),point(s,.762,h-.3*roll),
-              point(s,.79,h),point(s,.87,h),point(s,.87,0)
+            const rounded=(s:number) => [
+              point(s,.75,0),point(s,.75,.055),point(s,.762,.083),
+              point(s,.79,.095),point(s,.87,.095),point(s,.87,0)
             ];
-            const tip=profile(s0,.095,.04), neck=profile(s0+.12,.095,.04);
-            const full=profile(s0+.74,.2,0), end=profile(s1,.2,0);
-            for (const [left,right] of [[tip,neck],[neck,full],[full,end]]) {
-              for (let j=0;j<5;j++) {
-                if (left===tip && j===4) continue; // open into return
-                B.painted.quad(left[j],left[j+1],right[j+1],right[j]);
-              }
-            }
+            const square=(s:number) => [
+              point(s,.75,0),point(s,.75,.2),point(s,.87,.2),point(s,.87,0)
+            ];
+            const tip=rounded(s0), neck=rounded(s0+.12);
+            const full=square(s0+.74), end=square(s1);
+            for(let j=0;j<4;j++) // leave the back open into the return
+              B.painted.quad(tip[j],tip[j+1],neck[j+1],neck[j]);
             B.painted.quad(tip[0],tip[5],tip[4],tip[1]);
             B.painted.quad(tip[1],tip[4],tip[3],tip[2]);
-            B.painted.quad(end[0],end[1],end[4],end[5]);
+            // Both shoulder facets taper to the same square corner.
+            // Give each triangle its own normal as the roll dies away.
+            B.painted.quad(neck[0],neck[1],full[1],full[0]);
+            for(const j of [1,2]) {
+              const u=neck[j], v=neck[j+1], apex=full[1];
+              const face=normal(u,v,apex);
+              const width=Math.hypot(v[0]-u[0],v[1]-u[1],v[2]-u[2]);
+              B.painted.tri(B.painted.vertex(u,face,0,0),B.painted.vertex(v,face,width,0),
+                B.painted.vertex(apex,face,0,.62));
+            }
+            B.painted.quad(neck[3],neck[4],full[2],full[1]);
+            B.painted.quad(neck[4],neck[5],full[3],full[2]);
+            for(let j=0;j<3;j++) B.painted.quad(full[j],full[j+1],end[j+1],end[j]);
+            B.painted.quad(end[0],end[1],end[2],end[3]);
             // Bury the rear by 6 mm in the plinth. Share the front
             // vertices with the rim so there are no coincident faces.
             const p=point(s0,1.108,0),q=point(s0,1.108,.095);
