@@ -1972,6 +1972,25 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     s.albedo = vec3(.354,.273,.228)*max(.23,.72+.56*n+relief);
     s.height += coarse*(.0014*(f-.5)-.0025*crack)+.0012*fine*chip;
   }` : ""}
+  ${key === "elena-east-bark" ? `
+  // IMG_2458. Only the pollard's bole carries negative radial UVs.
+  // Fade the estimated pale scales and old pruning scars at the fork.
+  float pixel = max(length(dFdx(wp)),length(dFdy(wp)));
+  if (uv.x < -1.5 && wp.y < 2.12) {
+    float wood = smoothstep(.01,.19,wp.y)*(1.-smoothstep(1.75,2.12,wp.y));
+    vec3 grain = vec3(uv.x+2.,wp.y,uv.y);
+    float coarse = 1.-smoothstep(.023,.061,pixel);
+    float fine = 1.-smoothstep(.006,.024,pixel);
+    float scale = vnoise(grain*vec3(28.,17.,28.))-.5;
+    float fleck = vnoise(grain*vec3(96.,68.,96.))-.5;
+    float y = wp.y+.019*scale+.045*uv.y;
+    float collar = length(vec2(uv.y-.038,(y-1.26)*.73));
+    float cut = min(abs(y-.46),min(abs(y-.79),abs(collar-.059)));
+    float scar = (1.-smoothstep(.004,.019+.45*pixel,cut))*.016/(.016+pixel);
+    float grainValue = coarse*(1.24*scale+.72*(f-.5)-1.03*scar) + fine*1.48*fleck;
+    s.albedo *= mix(vec3(1.),vec3(1.14,1.17,1.19)*clamp(1.+grainValue,.32,1.96),wood);
+    s.height += wood*(coarse*(.0027*scale-.0036*scar)+.002*fine*fleck);
+  }` : ""}
   ${key === "elena-fork-bark" ? `
   // IMG_2461. The grille trunk shares its batch with the short hedge
   // at the gate. Restrict the provisional grey flakes to the trunk.

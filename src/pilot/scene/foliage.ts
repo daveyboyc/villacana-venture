@@ -1910,10 +1910,29 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       end.setIndex(indices);
       end.computeVertexNormals();
       eastWood.push(end);
-      return {limb,steps};
+      return {limb,steps,tube};
     };
-    bough([[-2.93,-.24,0,.154],[-2.92,-.24,.32,.096],[-2.96,-.18,1.14,.107],
+    const {tube: bole} = bough([[-2.93,-.24,0,.154],[-2.92,-.24,.32,.096],[-2.96,-.18,1.14,.107],
       [-2.91,-.14,1.98,.117],[-2.94,-.07,2.25,.099],[-2.86,.36,2.56,.051],[-2.84,.58,2.95,.018]]);
+    // IMG_2456, 2458. Provisional root flare, slight sweep and a
+    // swollen pruning collar. Retain the root ring and upper scaffold.
+    const p = bole.getAttribute("position"), normal = bole.getAttribute("normal");
+    const grain = bole.getAttribute("uv");
+    for (let i = 0; i < p.count; i++) {
+      const h = p.getY(i), nx = normal.getX(i), nz = normal.getZ(i);
+      const side = nx*WALK.cx+nz*WALK.cz;
+      const face = nx*WALK.ax+nz*WALK.az;
+      // Continuous radial coordinates across the duplicated tube seam.
+      grain.setXY(i,-2+.112*face,.112*side);
+      if (h <= .01 || h >= 1.95) continue;
+      const swell = (y: number, spread: number) =>
+        1-THREE.MathUtils.smoothstep(Math.abs(h-y),0,spread);
+      const sweep = .025*swell(.68,.66) - .017*swell(1.42,.49);
+      const relief = .021*swell(.11,.21) + .009*swell(.79,.17)
+        + (.009+.021*Math.max(0,face+.35*side))*swell(1.26,.24)
+        + .012*swell(1.80,.15);
+      p.setXYZ(i,p.getX(i)+nx*relief+WALK.cx*sweep,h,p.getZ(i)+nz*relief+WALK.cz*sweep);
+    }
     bough([[-2.91,-.14,1.98,.101],[-2.88,-.49,2.21,.09],
       [-2.86,-.88,2.33,.084],[-2.81,-1.04,2.31,.067]]);
     bough([[-2.86,-.88,2.33,.058],[-2.77,-.86,2.41,.055],[-2.69,-.94,2.42,.044]]);
