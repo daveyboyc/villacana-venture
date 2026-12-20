@@ -630,6 +630,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const firstLeaf = leafS.mats.length, firstTip = flowerS.mats.length, firstBlade = bladeS.mats.length;
     const trimGrille = grille ? checkpoint([cores,leafS.mats,leafS.cols,flowerS.mats,
       flowerS.cols,bladeS.mats,bladeS.cols]) : undefined;
+    const trimFans = b.lane==="elena-north" && b.nx<0 && b.s>33.2 && b.s<37.3
+      ? checkpoint([cores,leafS.mats,leafS.cols]) : undefined;
+    let herbStart = 0, herbEnd = 0;
     let outer = 0;
     // every bed gets a lit carpet of groundcover (lantana / gazania / sedum) so no bed reads as a black hole
     {
@@ -659,6 +662,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           if (grille && Math.abs(b.s-29.25)<.1) outer = 4*Math.round(560*Math.sqrt(D));
         } else if (pick < 0.72) {
           // rosemary / lavender: upright grey-green needles with violet spikes
+          herbStart = flowerS.mats.length;
           const lav = pick > 0.56;
           const n = Math.round(120 * D);
           for (let k = 0; k < n; k++) {
@@ -669,6 +673,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
             place(herbS, x, base + 0.1, z, range(vr, -0.35, 0.35) + (rr > 0.2 ? 0.2 : 0), vr() * 6.3, range(vr, -0.3, 0.3), hgt, col);
             if (lav && vr() < 0.45) place(flowerS, x + range(vr, -0.03, 0.03), base + 0.1 + hgt * 0.95, z + range(vr, -0.03, 0.03), vr() * 6, vr() * 6, vr() * 6, 0.022, new THREE.Color(range(vr, 0.32, 0.42), range(vr, 0.2, 0.26), range(vr, 0.62, 0.78)));
           }
+          herbEnd = flowerS.mats.length;
         } else {
           // agave rosette: thick blue-grey blades fanning out from the soil
           const n = 16;
@@ -740,6 +745,52 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     } else {
       // low mounded ground cover
       leafBall(b.x, 0.18, b.z, 0.3, 90, 0, leafS, 0.07);
+    }
+    if (trimFans) {
+      const leaves = leafS.mats.length-firstLeaf;
+      trimFans();
+      // IMG_2455/2800. Show the low fans through a broken skirt of
+      // olive growth. Provisional height and reach over the raised soil.
+      // The shared bed draws (including blades and herb tips) stay put.
+      const seed = 24552800+Math.round(b.s*100);
+      const wood = mulberry32(seed), flush = mulberry32(seed+1);
+      const point = (a:number,c:number,y:number) => new THREE.Vector3(
+        b.x+b.nz*a+b.nx*(c-1.45),y,b.z-b.nx*a+b.nz*(c-1.45));
+      const grow = (p:THREE.Vector3,q:THREE.Vector3,r:number,t:number) => {
+        trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,t);
+        return q;
+      };
+      const joint = grow(point(range(wood,-.13,.13),1.27,.361),point(-.01,1.25,range(wood,.43,.483)),.013,.009);
+      const branches: [THREE.Vector3,THREE.Vector3][] = [];
+      const spread = b.s>35 && b.s<35.5 ? .62 : .376;
+      for (let k=0; k<6; k++) {
+        const a = spread*((k+wood())/3-1), c = range(wood,1.072,1.33);
+        const arm = grow(joint,point(.59*a,c,range(wood,.474,.612)),.008,.005);
+        for (let j=0;j<3;j++) {
+          const offset = range(wood,1.071,1.210)+.116*j;
+          const crest = .719+.074*Math.sin(4*(b.s+a))+.038*j-(k%3===0 && !j ? .147 : 0);
+          const tip = point(a+range(wood,-.106,.106),offset,crest+range(wood,-.08,.074));
+          branches.push([arm,grow(arm,tip,.005,.0018)]);
+        }
+      }
+      const bud = new THREE.Vector3();
+      const sprout = (k:number) => {
+        const [p,q] = branches[k%branches.length];
+        bud.lerpVectors(p,q,range(flush,.13,1));
+        const tone = green(flush,bud.y>.715 ? 2 : 1).multiplyScalar(range(flush,.69,1.31));
+        tone.r*=1.43;
+        return tone;
+      };
+      for (let k=0;k<leaves;k++) {
+        const tone = sprout(k);
+        place(leafS,bud.x,bud.y,bud.z,range(flush,.48,2.48),k*2.4,range(flush,-.87,.87),
+          range(flush,.093,.159),tone);
+      }
+      for (let k=firstTip;k<flowerS.mats.length;k++) {
+        if (k>=herbStart && k<herbEnd) continue;
+        flowerS.cols[k] = sprout(k-firstTip);
+        flowerS.mats[k].setPosition(bud);
+      }
     }
     if (trimGrille) {
       const leaves = leafS.mats.length-firstLeaf, tips = flowerS.mats.length-firstTip;
