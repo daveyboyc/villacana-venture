@@ -61,7 +61,7 @@ The owner authorised estimates from existing photographs. Continue refinement wi
 - H6 kerb taper (18.55, +1.16) to (19.55, +0.819) bridges a 0.89 m gap. The three 0.42 m courses, lime joints and clay wear follow IMG_2974. H7 stem base (28.28, +1.83), branch profile, 44 slats and sill details follow IMG_2461. At H12, IMG_2800 and 2967 show white on navy despite the reversed description in the existing register.
 - IMG_2202 and 2521 support the white-edged beds. Each 0.70 × 0.42 m rim remains inside a 0.45 m obstacle exclusion radius. Root depth, hedge profile and bed length are inferred. IMG_2361 informs the rear leaf finish, arched caps, upper shutter divisions and lamp. The low arch test uses a 0.95 m eye, archStanding uses 1.62 m. Neither is an exact camera registration.
 
-- H6 lantern station 19.78 m, offset +0.954 m and height 2.04–2.431 m, frosted panes, returned plaster band and thirteen hedge crowns are provisional fits to IMG_2974. The canopy over the west gate uses two inferred boughs near hall stations 10.48 and 11.06 m. IMG_2203 informs the curved east limbs and shoots. The lion tiles are estimated at 70 mm across, 73 mm pitch. Their use on the other cream borders is provisional.
+- H6 lantern station 19.952 m, offset +0.954 m and height 1.81–2.482 m, frosted panes, returned plaster band and thirteen hedge crowns are provisional fits to IMG_2974. The canopy over the west gate uses two inferred boughs near hall stations 10.48 and 11.06 m. IMG_2203 informs the curved east limbs and shoots. The lion tiles are estimated at 70 mm across, 73 mm pitch. Their use on the other cream borders is provisional.
 
 - IMG_2459 informs light scuffs wrapping around 40 mm lips. IMG_2461 informs the curved woody fork and clusters beside the grille. IMG_2800 informs pleats on the fan and light through the leaves at the junction. These are reversible estimates. The missing hedge at the far end of the H6 sightline belongs to the north pool terrace, tracked under #451. Preserve the gateway.
 
@@ -253,6 +253,11 @@ For the lamp and steps run `VIEWS=fit2539,fit2540,near2540,down2265,gardenLampLo
 
 - IMG_2363 and IMG_2974 show a vine trailing over the coping, with a smaller spray on the opposite return. The woody connections, violet tip density and reach are estimates.
 - IMG_2974 shows both leaves open. Use the partly closed gate in IMG_3170 to estimate the iron details and nearly straight lintel below the curved white coping. Estimate the rail spacing, ring details and hinge depths provisionally. Keep the existing public approach and gate stop. Round the provisional 200 mm clearance around both free ends so an oblique approach from the lawn also clears the iron.
+
+- IMG_3171 and IMG_3172 show a tall barred shutter next to the lamp as well as growth in front of the farther window in IMG_2974. Retain the farther bay and estimate the near grille from 6.40 to 8.02 m along the gate axis, with a shutter head at 2.61 m. The paired rails, slat pitch, sill depth, two clipped crowns and pale fork with broad rosettes remain provisional. Neither window adds an opening through the wall.
+- The reverse view in IMG_3172 shows a lower bracket and two curls beneath the lantern. Estimate the taper and metal profiles and seat the mounting plate against the solid arch return.
+- The grey aggregate in IMG_2974 returns around the last low planter to the paving of the hall. Estimate its extent from the modelled end at north lane station 20.099 to the apron. No grade or access changes.
+- IMG_3170 shows a fork against the lawn side of the gate. Fit a provisional cane to the arc of the existing coping with leaf tips above it. Retain the opposite branch and a partly open view of the sky.
 
 ### Optional survey to refine estimates
 

@@ -1232,50 +1232,74 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const grow = (p:THREE.Vector3, q:THREE.Vector3, radius:number, count=0) => {
       trunk(p.x,p.y,p.z,q.x,q.y,q.z,radius,radius*.72);
       for (let j=0; j<count; j++) {
-        const base = p.clone().lerp(q,(j+range(cane,.34,.99))/count);
+        const base = p.clone().lerp(q,(j+range(cane,.27,.99))/count);
         const [a,d] = toLocal(GATE,base.x,base.z);
-        const depth = a+range(cane,-.035,.115), across = d*side+range(cane,-.125,.125);
-        const end = point(!east && across>1.222 ? Math.min(depth,.007) : depth,
-          across,base.y+range(cane,-.08,.166));
+        const spread = d*side+range(cane,-.133,.133);
+        const across = !east && base.y<2.64 ? Math.max(1.158,spread) : spread;
+        const crest = d*side<1.03;
+        const depth = a+range(cane,-.095,.095);
+        const end = point(!east && across>1.19 ? Math.min(depth,-.03) : depth,
+          across,base.y+(crest ? range(cane,.108,.205) : range(cane,-.113,.154)));
         trunk(base.x,base.y,base.z,end.x,end.y,end.z,.0034,.0014);
-        shoots.push([base,end,cane()<.37]);
+        shoots.push([base,end,cane()<.4 && end.y>2.25]);
       }
       return q;
     };
-    const c = east ? 1.58 : 1.19;
-    const root = grow(point(.193,c,0),point(.21,c-.047,1.14),.021);
-    const fork = grow(root,point(.206,c+.029,2.13),.015);
+    // IMG_3170. The woody fork hugs the reverse plaster face. Sweep
+    // back towards the street only above the return cap.
     if (east) {
-      const top = grow(fork,point(.13,1.18,2.62),.011,9);
-      grow(fork,point(.27,2.06,2.39),.009,10);
-      grow(top,point(.342,1.115,2.28),.007,6);
-      const crest = grow(top,point(.07,.62,2.78),.008,10);
-      grow(crest,point(.096,-.11,2.812),.005,7);
-      grow(crest,point(.12,.86,2.93),.005,5);
+      const foot = grow(point(-.19,1.74,0),point(-.192,1.795,.52),.032);
+      const joint = grow(foot,point(-.203,1.65,1.07),.025);
+      const arm = grow(joint,point(-.201,1.32,1.32),.017);
+      const near = grow(arm,point(-.223,1.22,1.87),.013);
+      const outer = grow(near,point(-.11,1.31,2.285),.011);
+      const fork = grow(joint,point(-.207,1.914,1.56),.016);
+      const high = grow(fork,point(-.205,1.745,2.285),.013);
+      grow(high,point(.05,1.376,2.37),.009,8);
+      grow(high,point(.13,2.153,2.28),.008,7);
+      const top = grow(outer,point(.064,1.128,2.62),.01,6);
+      const wing = grow(top,point(.241,1.462,2.435),.008,6);
+      grow(wing,point(.277,1.124,2.205),.006,7);
+      grow(top,point(-.021,1.345,2.788),.007,5);
+      // Follow the quadratic coping. The cane rests on the crown and
+      // lifts into short flowering spurs, leaving the west lip visible.
+      let lead = top;
+      for (const c of [.932,.745,.556,.367,.178,-.011,-.20]) {
+        const y = north.gateway.top+.08-.145*(c/.98)**2;
+        lead = grow(lead,point(.187+.012*Math.sin(c*6),c,y+.009),.009,3);
+        if (c===.745) grow(lead,point(-.04,.572,2.873),.004,3);
+      }
     } else {
-      const top = grow(fork,point(.009,1.174,2.64),.01,11);
-      grow(top,point(.18,1.136,2.97),.008,9);
-      grow(top,point(-.041,1.84,2.82),.008,12);
-      grow(top,point(.201,1.076,2.47),.006,7);
+      const foot = grow(point(-.191,1.43,0),point(-.192,1.356,.72),.023);
+      const elbow = grow(foot,point(-.193,1.536,1.53),.018);
+      const fork = grow(elbow,point(-.22,1.295,2.231),.013);
+      const top = grow(fork,point(.005,1.16,2.555),.011,8);
+      grow(top,point(.091,1.167,2.353),.008,5);
+      grow(top,point(.015,1.576,2.734),.009,6);
+      grow(top,point(.104,.909,2.682),.007,9);
+      grow(fork,point(-.122,1.77,2.448),.008,6);
+      grow(fork,point(.025,1.181,2.289),.007,6);
     }
     const bud = new THREE.Vector3();
     for (let i=0; i<leaves; i++) {
       const [base,end] = shoots[i%shoots.length];
-      bud.lerpVectors(base,end,tips());
+      bud.lerpVectors(base,end,range(tips,.086,1));
       const tone = green(tips,i%5 ? 1 : 2).multiplyScalar(range(tips,.62,1.28));
-      place(leafS,bud.x,bud.y,bud.z,range(tips,.34,2.72),i*2.4,tips()*6.28,
-        range(tips,.059,.108),tone);
+      const high = Math.abs(toLocal(GATE,bud.x,bud.z)[1])<1.06;
+      const pitch = high ? range(tips,.21,1.32) : range(tips,.36,2.6);
+      place(leafS,bud.x,bud.y,bud.z,pitch,i*2.4,range(tips,-.39,.39),
+        range(tips,.078,east ? .139 : .125),tone);
     }
     for (let i=0; i<sprays; i++) {
       const [base,end,bloom] = shoots[i%shoots.length];
       // Small green clusters along the wood. Colour opens at select tips.
       const purple = bloom && tips()<.63;
-      bud.lerpVectors(base,end,range(tips,purple ? .73 : .13,1));
+      bud.lerpVectors(base,end,range(tips,purple ? .73 : .5,1));
       const tone = purple
         ? new THREE.Color(range(tips,.26,.55),range(tips,.012,.04),range(tips,.17,.38))
         : green(tips,1).multiplyScalar(range(tips,.44,1));
       place(bractS,bud.x,bud.y,bud.z,tips()*6,tips()*6,tips()*6,
-        range(tips,.018,purple ? .04 : .031),tone);
+        range(tips,.021,purple ? .046 : .037),tone);
     }
   };
 
