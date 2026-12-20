@@ -1406,7 +1406,29 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     // lippage, raking-light pores and a soft tumbled surface
     h = (-grout * 0.005 - pit * 0.0012) * resolved(0.01) + fbm2(p * 6.0 + id) * 0.0022 + (id2 - 0.5) * 0.0015 * (1.0 - grout) + vnoise2(p * 90.0) * 0.0004 * resolved(0.015);
   } else if (kind > 4.5) {
-    c = brokenStone(p, g_fw, rough, h);
+    // IMG_3170. Broken bedding, cooler seams and fine grey veins stop
+    // at the gate approach. Stone courses and wear are provisional.
+    float apron = smoothstep(.14,.46,-garden)*(1.-smoothstep(3.54,4.25,-garden))
+      *(1.-smoothstep(1.35,1.9,abs(gateSide)))*smoothstep(uDeck.y,uDeck.y+.5,p.x);
+    vec2 slab = p;
+    if (apron>0. && abs(wp.y)<.001) {
+      vec2 chips = vec2(vnoise2(p*31.),vnoise2(p*33.+11.))-.5;
+      slab += apron*(.013*chips*resolved(.035)+.016*(vec2(vnoise2(p*6.),vnoise2(p*7.))-.5));
+    }
+    c = brokenStone(slab, g_fw, rough, h);
+    if (apron>0. && abs(wp.y)<.001) {
+      vec2 course = vec2(.87*p.x+.49*p.y,.87*p.y-.49*p.x);
+      float fines = (vnoise2(p*84.)-.5)*resolved(.022);
+      float fleck = (vnoise2(p*44.)-.5)*resolved(.043);
+      float cloud = vnoise2(course*vec2(4.,11.))-.5;
+      float fault = abs(vnoise2(course*vec2(3.,8.2)+.27*fleck)-.52);
+      float strand = (1.-smoothstep(.008,.034+g_fw*3.,fault))*resolved(.039);
+      float scuff = smoothstep(.41,.72,vnoise2(p*4.7+1.3));
+      float stain = .24*cloud + .29*fleck + .34*fines - .43*strand*scuff;
+      vec3 mineral = mix(c,vec3(.68,.57,.50),.21)*vec3(.99,1.01,1.08);
+      c = mix(c,mineral*(1.+stain),apron);
+      h += apron*(.0017*fleck+.00085*fines-.0019*strand*scuff);
+    }
   } else if (kind > 3.5) {
     c = lawn(p, rough, h);
   } else {
