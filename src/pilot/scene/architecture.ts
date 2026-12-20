@@ -1630,7 +1630,7 @@ export function buildArchitecture(M: Mats): Architecture {
     // Estimated positions in GATE. Keep the old ground plane and the
     // original iron batch. All metal sits within 5 mm of grade.
     const lidSeed = B.ironB.seed;
-    for (const [a,c,rim,size] of [[-3.20,-.91,.018,.68],[-6.68,-1.28,.043,.62]]) {
+    for (const [a,c,rim,size] of [[-3.20,-.73,.018,.68],[-6.68,-.86,.043,.62]]) {
       const r=size/2, inner=r-rim;
       fbox(B.ironB,GATE,a-r,a+r,c-r,c+r,-.004,.002);
       B.ironB.seed=-3170;
@@ -1642,13 +1642,13 @@ export function buildArchitecture(M: Mats): Architecture {
       }
     }
     // The slots expose the dark seat, never the lawn under it.
-    fbox(B.ironB,GATE,-3.45,-3.19,-.57,-.33,-.004,.002);
+    fbox(B.ironB,GATE,-3.45,-3.19,-.34,-.10,-.004,.002);
     B.ironB.seed=-3171;
-    for (const c of [-.57,-.344])
+    for (const c of [-.34,-.114])
       fbox(B.ironB,GATE,-3.45,-3.19,c,c+.014,.002,.005);
     for (let j=0;j<9;j++) {
       const u=-3.45+.03*j;
-      fbox(B.ironB,GATE,u,u+.02,-.556,-.344,.002,.005);
+      fbox(B.ironB,GATE,u,u+.02,-.326,-.114,.002,.005);
     }
     B.ironB.seed=lidSeed;
     for (const point of gateSpec.points) {
