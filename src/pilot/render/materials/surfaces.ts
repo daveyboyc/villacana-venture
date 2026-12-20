@@ -350,12 +350,50 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     }
   }
 
-  // IMG_2459. Provisional wear on the three white lips and riser faces.
-  // Unfold the 40 mm lip at its arris so a chip wraps over the corner.
   vec2 axis = vec2(${gl(WALK.ax)},${gl(WALK.az)});
   vec2 rel = wp.xz - vec2(${gl(WALK.ox)},${gl(WALK.oz)});
   float along = dot(rel,axis);
   float across = dot(rel,vec2(-axis.y,axis.x));
+  // IMG_2974, 2456. The north pier shields the backing wall. Return
+  // daylight to the narrow street face and leave the reveal in shade.
+  // Follow the existing stepped cast and curved lining in elenaRepairs.
+  if (along>-.345 && along<.36 && across>1. && across<1.977 && wp.y<2.96) {
+    float front = -dot(wn.xz,axis);
+    float inner = -dot(wn.xz,vec2(-axis.y,axis.x));
+    float fade = 1.-smoothstep(2.34,2.96,wp.y);
+    float radius = length(vec2(across,max(0.,wp.y-1.72)));
+    if (along>.016 && abs(across-1.65)<.001 && inner>.999) {
+      // Provisional occlusion behind the 70 mm return. The higher
+      // plinth projects another 45 mm over the existing floor shade.
+      float recess = 1.-smoothstep(.02,.36,along);
+      s.ao *= 1.-fade*recess*mix(.34,.62,smoothstep(.37,.61,wp.y));
+    } else if (along<.044 && radius>1.526
+        && (wp.y>.203 || across<1.82 || (abs(along+.321)<.001 && front>.999))) {
+      // At grade select the outer face of the foot past the planter
+      // joint, leaving the adjoining 201 mm kerb alone.
+      float sky = uBounce*(.15+.85*smoothstep(.12,.63,uSunDir.y));
+      float street = smoothstep(.66,.98,front);
+      float reveal = max(0.,inner);
+      float ledge = smoothstep(.60,.98,wn.y);
+      // The 53 mm impost and lower plaster bead catch light only
+      // along the lip. Feather contact shade down the receiving face.
+      float below = 1.681-wp.y;
+      float bead = .89-wp.y;
+      float shade = (below>0. ? .60*exp(-below/.037) : 0.)
+                  + (bead>0. ? .30*exp(-bead/.018) : 0.);
+      float lip = smoothstep(1.685,1.699,wp.y)*(1.-smoothstep(1.729,1.735,wp.y))
+                + smoothstep(.890,.898,wp.y)*(1.-smoothstep(.919,.935,wp.y));
+      float low = smoothstep(.03,.20,wp.y)*(1.-smoothstep(.39,.59,wp.y));
+      float light = sky*(1.65*street+.48*ledge+.30*lip+.42*low*reveal);
+      float soffit = max(-wn.y,0.);
+      float contact = max(shade,.52*soffit);
+      s.ao *= mix(1.,(1.+light-.10*reveal)*(1.-contact),fade);
+      s.albedo *= 1.-vec3(.07,.045,.008)*reveal*fade;
+    }
+  }
+
+  // IMG_2459. Provisional wear on the three white lips and riser faces.
+  // Unfold the 40 mm lip at its arris so a chip wraps over the corner.
   float pitch = ${gl(risers[1]-risers[0])};
   float rise = ${gl(WALK_FLOOR/risers.length)};
   float indexStep = floor((along - ${gl(risers[0])}) / pitch + .5);
