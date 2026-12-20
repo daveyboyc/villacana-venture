@@ -1867,31 +1867,71 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const [bedX, bedZ] = toWorld(WALK, -2.93, -0.24);
   if (!isWalkable(bedX, bedZ, 0.3)) {
     const branchRng = mulberry32(22031);
-    // The lower bole flares at the root and bends through a low lateral
-    // scaffold on one side. Keep the crown split above this branch.
-    eastBranch([[-2.93,-.24,0,.154],[-2.92,-.24,.32,.096],[-2.96,-.18,1.14,.107],
+    // IMG_2458 and 2538. Retain the planted bole. Short pollarded
+    // stubs sit beside much thinner regrowth. Cuts, heights and spread
+    // are provisional. Give each pruning cut its own flat end grain.
+    type Knot = [number,number,number,number];
+    const bough = (path:Knot[]) => {
+      const limb = eastBranch(path);
+      const tube = eastWood[eastWood.length-1] as THREE.TubeGeometry;
+      const {radialSegments:n,tubularSegments:steps} = tube.parameters;
+      const pos = tube.getAttribute("position"), rim = pos.count-n-1;
+      const end = new THREE.BufferGeometry();
+      const indices:number[] = [];
+      for(let k=1;k<n-1;k++) indices.push(0,k+1,k);
+      end.setFromPoints(Array.from({length:n},(_,i)=>new THREE.Vector3().fromBufferAttribute(pos,rim+i)));
+      end.setIndex(indices);
+      end.computeVertexNormals();
+      eastWood.push(end);
+      return {limb,steps};
+    };
+    bough([[-2.93,-.24,0,.154],[-2.92,-.24,.32,.096],[-2.96,-.18,1.14,.107],
       [-2.91,-.14,1.98,.117],[-2.94,-.07,2.25,.099],[-2.86,.36,2.56,.051],[-2.84,.58,2.95,.018]]);
-    eastBranch([[-2.91,-.14,1.98,.086],[-2.88,-.44,2.16,.076],
-      [-2.86,-.88,2.24,.061],[-2.89,-1.12,2.39,.038],[-2.82,-1.29,2.74,.012]]);
+    bough([[-2.91,-.14,1.98,.101],[-2.88,-.49,2.21,.09],
+      [-2.86,-.88,2.33,.084],[-2.81,-1.04,2.31,.067]]);
+    bough([[-2.86,-.88,2.33,.058],[-2.77,-.86,2.41,.055],[-2.69,-.94,2.42,.044]]);
+    bough([[-2.94,-.07,2.25,.086],[-2.92,-.14,2.58,.07],[-2.98,-.11,2.95,.046]]);
+    bough([[-2.86,.36,2.56,.063],[-2.86,.65,2.66,.059],[-2.88,.91,2.86,.043]]);
     const treeLeaves = mulberry32(22034);
-    for (const sign of [-1, 1]) {
-      const baseC = sign < 0 ? -.88 : .36;
-      const baseY = sign < 0 ? 2.24 : 2.56;
-      for (let i = 0; i < 5; i++) {
-        const a = range(branchRng,-3.05,-2.42), c = sign * (.32+i*.29);
-        const y = range(branchRng,2.71,3.16);
-        const limb = eastBranch([[-2.86,baseC,baseY,.033],
-          [(a-2.86)/2,baseC*.45+c*.55,baseY+(y-baseY)*.37,.021],[a,c,y,.008]]);
-        const [x,z] = toWorld(WALK,a,c);
-        leafBall(x,y,z,range(branchRng,.26,.41),162,1,leafS,.155,undefined,treeLeaves);
-        // Darker lower sprays break up the scalloped canopy silhouette.
-        const fork = limb.getPoint(.64);
-        const [tx,tz] = toWorld(WALK,a+.115,c+sign*.09);
-        const h = Math.max(2.45,y-.28);
-        trunk(fork.x,fork.y,fork.z,tx,h,tz,.014,.003,eastWood);
-        leafBall(tx,h,tz,range(branchRng,.124,.195),59,1,leafS,.14,undefined,treeLeaves);
+    // IMG_2203. Broad olive leaves hang in small fans above clear
+    // windows through the fork. Keep the outgoing instance indices
+    // unchanged at every quality setting, with no solid fill.
+    const bud = new THREE.Vector3();
+    const reach = (from:Knot, elbow:Knot, tip:Knot) => {
+      const {limb,steps} = bough([from,elbow,tip]);
+      const shoots: [THREE.Vector3,THREE.Vector3][] = [];
+      for (let j=0;j<11;j++) {
+        // Paired shoots originate at actual rings along the branch.
+        const base = limb.getPointAt(1-Math.floor((10-j)/2)/steps);
+        const yaw = j*2.4+branchRng(), spread = range(branchRng,.083,.235);
+        const end = base.clone().add(new THREE.Vector3(spread*Math.sin(yaw),
+          range(branchRng,-.08,.20),spread*Math.cos(yaw)));
+        trunk(base.x,base.y,base.z,end.x,end.y,end.z,.009,.003,eastWood);
+        shoots.push([base,end]);
       }
-    }
+      const leaves = Math.round(162*D)+Math.round(59*D);
+      for (let i=0;i<leaves;i++) {
+        const [a,b] = shoots[i%shoots.length];
+        bud.lerpVectors(a,b,range(treeLeaves,.56,1));
+        const yaw = Math.atan2(b.x-a.x,b.z-a.z)+2.4*Math.floor(i/shoots.length);
+        const lift = THREE.MathUtils.smoothstep(bud.y,2.58,3.32);
+        const tone = green(treeLeaves,1).multiplyScalar(range(treeLeaves,.24,.55)+.19*lift);
+        tone.r *= 1.1;
+        tone.b *= 1.94;
+        place(leafS,bud.x,bud.y,bud.z,range(treeLeaves,.9,2.67),yaw,
+          range(treeLeaves,-.72,.72),range(treeLeaves,.13,.222),tone);
+      }
+    };
+    reach([-2.88,-.49,2.21,.053],[-2.91,-.77,2.77,.039],[-2.85,-1.42,2.95,.014]);
+    reach([-2.92,-.14,2.58,.062],[-2.89,-.55,2.95,.05],[-2.94,-.92,3.35,.023]);
+    reach([-2.89,-.55,2.95,.032],[-2.73,-.93,2.87,.024],[-2.52,-1.1,3.17,.012]);
+    reach([-2.92,-.14,2.58,.041],[-2.72,-.41,3.1,.031],[-2.53,-.54,3.28,.009]);
+    reach([-2.98,-.11,2.95,.038],[-3.02,.09,3.17,.022],[-2.87,-.16,3.48,.01]);
+    reach([-2.94,-.07,2.25,.044],[-2.66,.11,2.97,.034],[-2.63,.29,3.25,.011]);
+    reach([-2.86,.36,2.56,.042],[-2.76,.53,3.06,.026],[-2.65,.68,3.35,.01]);
+    reach([-2.86,.65,2.66,.033],[-2.93,.85,3.02,.02],[-2.84,1.08,3.19,.007]);
+    reach([-2.88,.91,2.86,.036],[-2.83,1.18,2.79,.023],[-2.8,1.61,2.78,.009]);
+    reach([-2.88,.91,2.86,.034],[-2.62,1.19,3.12,.019],[-2.45,1.4,3.35,.009]);
   }
   tree(-149.3, 37.0, 4.6, 2.6, true);
   tree(-147.2, 42.8, 4.2, 2.4, true);
