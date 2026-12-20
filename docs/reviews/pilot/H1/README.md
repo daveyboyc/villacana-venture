@@ -373,3 +373,9 @@ IMG_2459 and IMG_2538 show a return above the second tread. The clay ledge is mo
 The fork and irregular spaces between the new shoots in IMG_2458 and IMG_2538 inform the east tree. Keep the root fixed. Branch cuts, twig angles and the placement of the two climbers visible in IMG_2203 are estimates. Inspect the crown through the east arch and from the foot of the ramp.
 
 In the opposite direction check the gate from the garden and at H8. At H8 the earlier gate lighting cast a bright oval across both walls of a recessed corner. Limit the added light to the plaster at the gate and preserve the earlier lighting behind that corner. The extent of reflected light is provisional.
+
+### North landing and studded ramp · provisional
+
+- IMG_2537 and IMG_2692 show a dark glazed tile, casing beads and dark fittings on the sides of the entry. Keep the plaque blank. Its height and finish, the function of the dark fitting and the amount of reflected daylight on the wall and shutter are provisional. Compare the full H1 view with the side wall at H9.
+- IMG_2457 shows a striped shield set inside a cobalt ring with four ornaments. Vary its orientation among the existing inserts. The nearer approach in IMG_2690 and IMG_2520 includes other designs. Verify that the pattern fades without sparkling as the viewer moves.
+- IMG_2459 and IMG_2518 show a dusty wine-red ramp in the shade. Fit the bumps to the incline, with a provisional pitch of about 28 mm and a relief of about 2 mm. The sheet divisions are estimates. Keep the vertical rubber edge solid. Inspect at ground level and walk in both directions before judging colour and wear.
