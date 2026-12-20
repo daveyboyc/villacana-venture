@@ -59751,7 +59751,7 @@
    "kind": "model-feature",
    "name": "Long white wall between the car park and Calle Pintor Picasso",
    "verification": "unreviewed",
-   "photoVerification": "unchecked",
+   "photoVerification": "not-comparable",
    "placement": {
     "status": "unreviewed",
     "scope": "placement only",
@@ -107147,7 +107147,7 @@
       "modelDigest": "6207d87f31a5a592cbb3ca1767ffb8100181d6502d585a3ea5f5789f35539695",
       "contextDigest": "6841e122de2ccad832877221e0366c209f160cad03597916f69b7138078a2a7a"
      },
-     "photoVerification": "unchecked"
+     "photoVerification": "not-comparable"
     }
    ]
   },
@@ -125866,6 +125866,27 @@
    "evidenceKind": "photo"
   },
   {
+   "id": "evidence-request:picasso-car-park-ring-east-edge-measure",
+   "area": "picasso",
+   "kind": "evidence-request",
+   "ask": "Solve at least one camera that sees the long wall and the car-park asphalt against it (IMG_3125 or IMG_3129 from the road, or the inner-face views in picasso-car-park-wall-inner-face), then measure the outline's east edge against that wall and the aerial to 0.3 m rms, with held-out stations reported.",
+   "why": "The original overrun of mainParkingRing onto the service road is gone: the east edge now follows the wall inner face on the aerial to about 0.2 m. No Picasso camera is solved, so the 0.3 m measured-approval rule cannot close picasso-car-park-ring-over-road.",
+   "photoRequest": "picasso-car-park-wall-inner-face",
+   "features": [
+    "parking:Picasso car park"
+   ],
+   "tasks": [],
+   "status": "open",
+   "sources": [
+    "IMG_3124.jpg",
+    "IMG_3125.jpg",
+    "IMG_3129.jpg",
+    "map:ground"
+   ],
+   "state": "open",
+   "evidenceKind": "measurement"
+  },
+  {
    "id": "evidence-request:picasso-car-park-wall-inner-face",
    "area": "picasso",
    "kind": "evidence-request",
@@ -127634,19 +127655,26 @@
    "kind": "model-discrepancy",
    "task": "ground-plan-picasso",
    "status": "open",
-   "requests": [],
    "description": "The car park outline (street_layout.json mainParkingRing) runs its east edge over the service road and the hotel garden: at the north end it lies about 11 m east of the long wall that bounds the car park, closing to about 3 m at z=0. Its east edge should follow the wall line (see picasso-car-park-long-wall-missing), with the road outside it.",
    "sources": [
     "IMG_3125.jpg",
     "IMG_3129.jpg",
+    "IMG_3124.jpg",
     "map:ground"
    ],
    "features": [
     "parking:Picasso car park"
    ],
-   "note": "24 Nov 2026: east edge moved onto the wall's inner face as an estimate. Stays open until measured.",
-   "state": "ready",
-   "blockers": [],
+   "requests": [
+    "picasso-car-park-wall-inner-face",
+    "picasso-car-park-ring-east-edge-measure"
+   ],
+   "note": "24 Nov 2026: east edge moved onto the wall's inner face as an estimate. Stays open until measured. 20 Dec 2026: remeasured against the georeferenced aerial and Inspect. Current east edge is ring points (-89.95, -65.17) to (-35.81, 23.96), 0.13 m west of the long wall centreline (inner face). At z -60/-45/-30/-15/0/10 the original ring sat 11.23/9.43/7.63/5.84/4.04/3.62 m east of the wall; the current edge sits 0.15 m west of it. The service road and hotel garden are outside the outline (docs/reviews/ground-plan-picasso/). Bay stripes stay inside the ring. No Picasso camera is solved, so this remains an aerial estimate, not 0.3 m measured placement. scripts/check_picasso_car_park_ring.py keeps the east edge on the wall.",
+   "state": "needs-evidence",
+   "blockers": [
+    "From the central aisle, 8-10 m back from the long white wall, photograph its inner (car-park) face square-on with a person or car for scale; then one along it from each end, showing any kerb or footway at its foot.",
+    "Solve at least one camera that sees the long wall and the car-park asphalt against it (IMG_3125 or IMG_3129 from the road, or the inner-face views in picasso-car-park-wall-inner-face), then measure the outline's east edge against that wall and the aerial to 0.3 m rms, with held-out stations reported."
+   ],
    "discrepancyKind": "placement"
   },
   {
@@ -151370,6 +151398,35 @@
    "from": "model:steps:middle-pool-sw-steps",
    "to": "area:middle-pool",
    "relation": "in-area"
+  },
+  {
+   "from": "model:picasso_car_park.json:picasso-car-park-wall",
+   "to": "ref:IMG_3125.jpg",
+   "relation": "checked-against",
+   "scope": "photographic diagnostic, not placement approval",
+   "result": "not-comparable",
+   "task": "ground-plan-picasso",
+   "checked": "2026-12-20",
+   "render": "docs/reviews/ground-plan-picasso/IMG_3125-after.png"
+  },
+  {
+   "from": "model:picasso_car_park.json:picasso-car-park-wall",
+   "to": "ref:IMG_3129.jpg",
+   "relation": "checked-against",
+   "scope": "photographic diagnostic, not placement approval",
+   "result": "not-comparable",
+   "task": "ground-plan-picasso",
+   "checked": "2026-12-20",
+   "render": "docs/reviews/ground-plan-picasso/IMG_3129-after.png"
+  },
+  {
+   "from": "model:picasso_car_park.json:picasso-car-park-wall",
+   "to": "ref:IMG_3124.jpg",
+   "relation": "checked-against",
+   "scope": "photographic diagnostic, not placement approval",
+   "result": "not-comparable",
+   "task": "ground-plan-picasso",
+   "checked": "2026-12-20"
   },
   {
    "from": "model:loira_boundary.json:loira-resort-wall",
@@ -191421,6 +191478,41 @@
    "relation": "supplies-evidence"
   },
   {
+   "from": "evidence-request:picasso-car-park-ring-east-edge-measure",
+   "to": "area:picasso",
+   "relation": "in-area"
+  },
+  {
+   "from": "evidence-request:picasso-car-park-ring-east-edge-measure",
+   "to": "photo-request:picasso-car-park-wall-inner-face",
+   "relation": "requests-photo"
+  },
+  {
+   "from": "evidence-request:picasso-car-park-ring-east-edge-measure",
+   "to": "model:parking:Picasso car park",
+   "relation": "needed-for"
+  },
+  {
+   "from": "ref:IMG_3124.jpg",
+   "to": "evidence-request:picasso-car-park-ring-east-edge-measure",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_3125.jpg",
+   "to": "evidence-request:picasso-car-park-ring-east-edge-measure",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_3129.jpg",
+   "to": "evidence-request:picasso-car-park-ring-east-edge-measure",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "map:ground",
+   "to": "evidence-request:picasso-car-park-ring-east-edge-measure",
+   "relation": "supplies-evidence"
+  },
+  {
    "from": "evidence-request:picasso-car-park-wall-inner-face",
    "to": "area:picasso",
    "relation": "in-area"
@@ -193762,6 +193854,11 @@
   },
   {
    "from": "discrepancy:picasso-car-park-ring-over-road",
+   "to": "ref:IMG_3124.jpg",
+   "relation": "observed-in"
+  },
+  {
+   "from": "discrepancy:picasso-car-park-ring-over-road",
    "to": "map:ground",
    "relation": "observed-in"
   },
@@ -193769,6 +193866,16 @@
    "from": "model:parking:Picasso car park",
    "to": "discrepancy:picasso-car-park-ring-over-road",
    "relation": "has-discrepancy"
+  },
+  {
+   "from": "discrepancy:picasso-car-park-ring-over-road",
+   "to": "evidence-request:picasso-car-park-wall-inner-face",
+   "relation": "needs-evidence"
+  },
+  {
+   "from": "discrepancy:picasso-car-park-ring-over-road",
+   "to": "evidence-request:picasso-car-park-ring-east-edge-measure",
+   "relation": "needs-evidence"
   },
   {
    "from": "discrepancy:picasso-car-park-centre-row-rotated",
