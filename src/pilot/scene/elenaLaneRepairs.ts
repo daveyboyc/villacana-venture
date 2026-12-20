@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { bark } from "../render/materials/surfaces";
 import { pilotMaterial } from "../render/materials/common";
 import { LANES, WALK_HW, rectRing } from "./site";
 import type { Mats } from "./materials";
@@ -588,7 +589,7 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
       rot.multiply(new THREE.Quaternion().setFromAxisAngle(up,random()*Math.PI));
       const size=cane ? .072+.057*random() : .061+.047*random();
       leaves.push(new THREE.Matrix4().compose(p,rot,new THREE.Vector3(size,size,size)));
-      colours.push((cane ? new THREE.Color(.027,.056,.036) : new THREE.Color(.066,.147,.031)).multiplyScalar(.58+random()*.83));
+      colours.push((cane ? new THREE.Color(.046,.064,.031) : new THREE.Color(.066,.147,.031)).multiplyScalar(.58+random()*.83));
     }
   };
   // IMG_2461. The old trunk divides beside the sill. The inner limb
@@ -627,29 +628,29 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
     }
     return knots;
   };
-  const fork = pos(28.33,1.875,1.015);
-  const main = bough([pos(28.28,1.83,-.012),pos(28.29,1.87,.48),pos(28.31,1.89,.82),
-    fork,pos(28.43,1.84,1.19),pos(28.47,1.79,1.36),pos(28.46,1.81,1.58),
+  const fork = pos(28.264,1.861,.961);
+  const main = bough([pos(28.205,1.83,-.012),pos(28.173,1.865,.445),pos(28.249,1.84,.755),
+    fork,pos(28.398,1.84,1.176),pos(28.47,1.79,1.36),pos(28.46,1.81,1.58),
     pos(28.41,1.84,1.74),pos(28.34,1.87,1.88)],.064,.026);
   const limbs = [
-    bough([fork,pos(28.27,1.89,1.14),pos(28.20,1.87,1.23),
-      pos(28.03,1.85,1.26),pos(27.79,1.82,1.39)],.044,.019),
+    bough([fork,pos(28.168,1.86,1.034),pos(28.13,1.87,1.163),
+      pos(27.96,1.85,1.22),pos(27.648,1.82,1.407)],.044,.019),
     bough([main[24],pos(28.413,1.78,1.239),pos(28.352,1.73,1.368)],.022,.006),
-    bough([main[48],pos(28.23,1.86,1.93),pos(28.06,1.85,2.04),
-      pos(27.94,1.82,2.18),pos(27.81,1.81,2.42)],.029,.012),
+    bough([main[48],pos(28.23,1.86,1.93),pos(28.028,1.85,2.04),
+      pos(27.94,1.82,2.18),pos(27.71,1.81,2.42)],.029,.012),
     bough([main[43],pos(28.43,1.78,1.96),pos(28.39,1.76,2.11),pos(28.32,1.79,2.32)],.019,.005),
-    bough([main[17],pos(28.33,1.78,.99),pos(28.24,1.77,1.15)],.015,.005)
+    bough([main[17],pos(28.253,1.78,1.04),pos(28.148,1.77,1.181)],.015,.005)
   ];
   // IMG_2461. The dark leaf clusters hang outside the outermost
   // ironwork. Give each shoot room for the leaf length and sway.
   const train = (p:THREE.Vector3,offset:THREE.Vector3) => {
     const q=p.clone().add(offset);
     const [s,c]=toLocal(f,q.x,q.z);
-    spray(p,pos(Math.min(s,28.297),Math.min(c,1.759),q.y),true);
+    spray(p,pos(Math.min(s,28.31-.035*Math.sin(7*q.y)**2),Math.min(c,1.759),q.y),true);
   };
   for (const limb of limbs) {
     for (let i=0;i<7;i++) {
-      const p = limb[Math.round((limb.length-1)*(.13+.14*i))];
+      const p = limb[Math.round((limb.length-1)*(.46+.089*i))];
       const offset = new THREE.Vector3((random()-.5)*.27,random()*.22-.075,(random()-.5)*.27);
       train(p,offset.addScaledVector(new THREE.Vector3(f.cx,0,f.cz),-.105));
     }
@@ -667,8 +668,9 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
     }
   }
   // Append after the other hedge to preserve its scatter and leaf IDs.
-  for (const i of [12,15,17,20,22,24,28,32,37,41,45,48]) {
-    const p=main[i];
+  // Leave the crooked lower fork visible between the drooping tips.
+  for (const p of [main[13],main[16],main[36],main[47],limbs[0][16],limbs[0][21],
+      limbs[0][24],limbs[1][12],limbs[2][14],limbs[2][22],limbs[3][14],limbs[4][10]]) {
     for (const dz of [-.085,.093])
       train(p,new THREE.Vector3(.17*(random()-.5),.24*random()-.113,dz));
   }
@@ -681,7 +683,7 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
   blade.computeVertexNormals();
   const foliage = new THREE.InstancedMesh(blade,M.leaves,leaves.length);
   leaves.forEach((m,i) => { foliage.setMatrixAt(i,m); foliage.setColorAt(i,colours[i]); });
-  const wood = new THREE.Mesh(stems.build(),M.bark);
+  const wood = new THREE.Mesh(stems.build(),bark(new THREE.Color(.2,.15,.11),"elena-fork-bark"));
   wood.name = "elena-grille-cane";
   foliage.name = "elena-grille-leaves";
   for (const mesh of [wood,foliage]) {

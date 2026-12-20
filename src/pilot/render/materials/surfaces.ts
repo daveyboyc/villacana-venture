@@ -1732,6 +1732,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.albedo = uBark * (0.65 + 0.6 * n);
   s.rough = 0.9;
   s.height = n * 0.006 + f * 0.0015;
+  ${key === "elena-fork-bark" ? `
+  // IMG_2461. The grille trunk shares its batch with the short hedge
+  // at the gate. Restrict the provisional grey flakes to the trunk.
+  float px = max(length(dFdx(wp)),length(dFdy(wp)));
+  float mask = smoothstep(38.,40.,wp.z)*(1.-smoothstep(.008,.023,px));
+  if (mask > 0.) {
+    float scale = vnoise(wp*vec3(48.,19.,48.));
+    float split = smoothstep(.56,.79,scale+.33*(f-.5));
+    float fleck = smoothstep(.48,.78,vnoise(wp*96.))*(1.-smoothstep(.004,.011,px));
+    s.albedo *= 1.+mask*(vec3(.19,.26,.33)+1.25*fleck-.63*split);
+    s.height += mask*(.0012*fleck-.0016*split);
+  }` : ""}
   ${key === "cervantes-trained-bark" ? `
   // IMG_2342/2540. The lawn standard shares a batch with the trained
   // pair. Fade the estimated bark grain into the first fork.

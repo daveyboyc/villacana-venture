@@ -311,3 +311,9 @@ IMG_3167 shows a different pool entrance about 36 m away. For the path immediate
 | Framed cover | −6.68 ± 0.60 | −0.86 ± 0.25 | 0.62 m square |
 
 The lane and gate axes differ slightly. Projecting the three positions back to lane coordinates gives offsets of about −0.85, −0.40 and −1.11 m. The slot frame meets the eastern lid at its lane-facing edge. The metal is recessed into the existing plane with a maximum projection of 5 mm. Colour, key slots, checker pitch and bar spacing are inferred. Replace these estimates if measured references become available. No change to the ground shader, path network, lawn margins, deck or collision surfaces. The distant view through the gate still requires separate review.
+
+### Provisional H7 to H12 planting and planter details
+
+IMG_2461 shows a bent, branched trunk with pale flakes and dark leaves, a low olive hedge under the grille and an exposed sill. The trunk centreline, bark relief, leaf colours and gaps between the shoots are estimates. Check the profile from both directions and below the shutter. The estimate leaves the brick edge and iron rails clear.
+
+IMG_2455 and IMG_2800 suggest short flower clusters and overlapping low fans at the crossing. Two west sprays follow woody branches. The low leaves reach down towards the soil in place of the dark round cores below the fans. IMG_2967 and IMG_2197 inform the chalky finish, split and wear near the foot of the planters and the nearby drain. Local colour, weathering and light return are provisional. Keep the original path, wall footprint and crossing clear.
