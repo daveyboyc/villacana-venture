@@ -97,7 +97,11 @@ function addCornerBeds(B: Pick<Builders,"painted"|"coir">): void {
   for (const side of [1,-1]) {
     const fan=side>0, n=fan ? 5.91 : 1.67, w=fan ? 7.34 : 1.81;
     const a=rim, b=.886, soil=b-.006;
+    // Identify only these two corner returns in paintedWhite.
+    const seed = B.painted.seed;
+    B.painted.seed = fan ? 2800 : 2197;
     solid(B.painted,side,fan ? .50 : .208,[[a,a],[n,a],[n,b],[b,b],[b,w],[a,w]]);
+    B.painted.seed = seed;
     if (fan) {
       solid(B.coir,side,.385,[[soil,soil],[n,soil],[n,2.09],[1.93,2.09],[1.93,w],[soil,w]]);
     } else {
@@ -160,17 +164,36 @@ function addCornerDrain(group: THREE.Group): void {
     surface: /* glsl */ `
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
-  float grit = vnoise2(wp.xz*170.);
+  vec2 axis = normalize(vec2(19.67,33.76));
+  vec2 rel = wp.xz-vec2(-145.08,52.69);
+  float along = dot(rel,vec2(-axis.y,axis.x));
+  float across = -dot(rel,axis);
+  float span = length(vec2(dFdx(along),dFdy(along)));
+  float pixel = max(length(dFdx(wp.xz)),length(dFdy(wp.xz)));
+  float grit = (vnoise2(wp.xz*155.)-.5)*(1.-smoothstep(.003,.009,pixel));
+  float chip = (vnoise2(wp.xz*62.)-.5)*(1.-smoothstep(.008,.021,pixel));
   if (vPSeed < -.5) {
-    s.albedo = vec3(.39,.36,.32)*(.56+.81*grit);
-    s.height = grit*.001;
-  } else if (vPSeed < .5) {
-    s.albedo = vec3(.016,.009,.007);
-    s.ao = .34;
+    // Pale exposed chips and a narrow dirt line against the iron.
+    float dirt = 1.-smoothstep(.080,.099,abs(across-.98));
+    s.albedo = vec3(.40,.377,.341)*(.97+1.02*grit+.79*chip)*(1.-.28*dirt);
+    s.height = grit*.0011+chip*.0015;
+    s.rough = .91;
   } else {
-    s.albedo = vec3(.31,.046,.052)*(.76+.42*grit);
-    s.rough = .57+.17*grit;
-    s.metal = .09;
+    // IMG_2967. Weathered oxide-red ribs over a darker seat. When
+    // individual bars are unresolved, blend both towards their 16:14
+    // area average. The longitudinal rails remain continuous.
+    float rust = vnoise2(wp.xz*16.);
+    float ribs = 1.-smoothstep(.009,.022,span);
+    float rail = smoothstep(.063,.069,abs(across-.98));
+    float cover = mix(16./30.,step(.5,vPSeed),max(ribs,rail));
+    vec3 red = vec3(.41,.091,.087)*(.88+.25*rust+.26*grit);
+    s.albedo = mix(vec3(.019,.009,.007),red,cover);
+    float sky = uBounce*smoothstep(.12,.63,uSunDir.y);
+    // Keep the indirect term weighted by the brighter ribs at distance.
+    float reflected = cover/(cover+.058*(1.-cover));
+    s.ao = mix(.34,1.+1.4*sky,reflected);
+    s.rough = mix(.88,.66,cover)+.09*chip;
+    s.metal = .07*cover;
   }
   return s;
 }`

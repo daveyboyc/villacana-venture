@@ -290,6 +290,43 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.rough = 0.72;
   s.height = vnoise2(q * 30.0) * 0.0008 + n * 0.001;
 
+  // IMG_2800, 2967 and reverse IMG_2197. Both corner rims see the
+  // open crossing after the lane's plaster return falls away. Match
+  // the actual bed frame and fade back into the narrow shaded arms.
+  if (abs(vPSeed-2800.)<.01 || abs(vPSeed-2197.)<.01) {
+    bool fan = vPSeed>2500.;
+    vec2 axis = normalize(vec2(19.67,33.76));
+    vec2 rel = wp.xz-vec2(-145.08,52.69);
+    float west = dot(rel,vec2(-axis.y,axis.x));
+    float north = -dot(rel,axis)+.0101*west;
+    vec2 arm = vec2(north,abs(west))-.742;
+    // Roll off as the normal north-lane fill resumes (stations 38–35).
+    float lane = smoothstep(.36,3.36,arm.x);
+    float open = (1.-lane)/(1.+2.6*lane)*(1.-smoothstep(1.45,5.6,arm.y));
+    if (!fan) open = 1.-smoothstep(.10,.90,max(arm.x,arm.y));
+    float height = fan ? .50 : .208;
+    float top = max(0.,wn.y);
+    float outside = 1.-smoothstep(.005,.12,min(arm.x,arm.y));
+    float sky = mix(.14+.86*outside,.36,top)*open;
+    float midday = smoothstep(.12,.63,uSunDir.y);
+    float fill = uBounce*sky*(.21+4.39*midday)*smoothstep(.002,.095,wp.y);
+    s.ao += fill;
+    // Soft lime arris, irregular splash line and the fine split visible
+    // on the Elena face below the palms. Sizes and wear provisional.
+    float roll = 1.-smoothstep(0.,.024,top>.5 ? min(arm.x,arm.y) : height-wp.y);
+    float grain = (vnoise2(q*59.)-.5)*(1.-smoothstep(.006,.017,facePixel));
+    float wash = vnoise2(q*9.);
+    float mark = 1.-smoothstep(.007,.044+.042*wash+.015*grain,wp.y);
+    float crack = arm.x-.64-.026*wp.y-.018*(wash-.5)-.007*grain;
+    float width = max(.002,facePixel);
+    float split = clamp(min(.0025,.5*width+.00125-abs(crack))/width,0.,1.);
+    split *= fan && arm.y<.004 ? 1.-smoothstep(.45,.5,wp.y) : 0.;
+    s.albedo *= (1.+.064*roll+.10*grain+.065*(wash-.5)-.49*split)
+      *(1.-vec3(.14,.21,.29)*mark);
+    s.height += .0014*grain+.0012*wash-.0012*split;
+    s.rough = .83+.08*grain;
+  }
+
   // IMG_2342. The first lawn returns daylight to the CALLE ELENA
   // limewash. Select its outward face and short end, not the ramp.
   if (wp.y > .098 && wp.y < 2.20 && wp.x < -154. && wp.z > 61. && wp.z < 67.) {
