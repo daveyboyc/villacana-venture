@@ -245,7 +245,13 @@ const INDIRECT = /* glsl */ `
       vec2 fromPath = vec2(northAxis.y,-northAxis.x);
       float openFace = max(0.,.81*dot(nWorld.xz,fromPath)-.58*nWorld.y);
       float reach = smoothstep(.08,.63,vPWorld.y)*(1.-smoothstep(2.3,3.8,vPWorld.y));
-      iblIrradiance += laneSky*reach*(.55+.45*openFace)*(1.5+6.8*smoothstep(.15,.69,uSunDir.y));
+      // IMG_2974 and IMG_3170. The trunk and branches face open lawn
+      // on one side and the shaded entrance on the other. Keep the
+      // low sun response while turning the midday fill toward the path.
+      float highSky = smoothstep(.15,.69,uSunDir.y);
+      float fromLawn = max(0.,-dot(nWorld.xz,northAxis));
+      float reflected = mix(.55+.45*openFace,.37+.71*openFace+.20*fromLawn,highSky);
+      iblIrradiance += laneSky*reach*reflected*(1.5+6.8*highSky);
     }
   #endif
   // IMG_2455 and 2966. Return sky up the two-storey plaque frontage
