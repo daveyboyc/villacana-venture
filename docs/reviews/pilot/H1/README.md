@@ -340,3 +340,9 @@ IMG_3170 shows a curved white planter on the right of the return view, low growt
 IMG_3170 and IMG_3169 show a leaning trunk with multiple spiky crowns and a low border of pink flowers. IMG_2363 and the reverse projection into IMG_2974 constrain the group. Estimate the principal stem base at GATE (−7.55, 1.72) m with uncertainty around 0.7 m along and 0.25 m across. Keep the low shaft and flower sprays farther back than a literal tracing of the photograph. The provisional photo fit would put some foliage on the public path. Recheck the upper blades from the hall and from the low drain camera.
 
 Continue the broken limestone finish to the foot of the rounded planter, with a provisional band of dusty shading at the base. The exposed edge, shadow width, stem taper, number and colour of blooms and relative heights of the three crowns remain estimates. Preserve the original ground height, walking limits and deck. The missing side stair and the homes on the far side are unresolved.
+
+### Arch closures and reverse light · provisional
+
+The west bands in IMG_2520 and IMG_2202 wrap around the jambs. Model each as one solid with its underside exposed at 1.37 m above the paving. The east band opposite the lamp projects 60 mm onto the lane. Its 4 mm rear taper and the buried ends of the west bands are construction estimates. Test from below on both sides and across the hall. The covered door openings and the two public portals retain their original widths.
+
+At the gate, compare IMG_2974 from the hall and IMG_3170 in reverse. Broader hanging leaves stay on the existing stems. Light from the open lawn reaches the flanking walls, with a gradual transition to shade. Its extent and strength remain estimates. The earlier lighting is preserved over the full deck envelope and link. In the hall, denser olive centres behind the lit shoots are provisional. Check the visible stems, soil, pot rims and clearance in both directions.
