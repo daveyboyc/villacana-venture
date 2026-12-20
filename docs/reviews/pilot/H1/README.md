@@ -252,7 +252,7 @@ For the lamp and steps run `VIEWS=fit2539,fit2540,near2540,down2265,gardenLampLo
 - Close the exposed undersides of the shared wall cap and north patio trim at their modelled outlines. The 30 mm side and 10 mm end projections at the lamp wall are modelling estimates. No wall alignment changes.
 
 - IMG_2363 and IMG_2974 show a vine trailing over the coping, with a smaller spray on the opposite return. The woody connections, violet tip density and reach are estimates.
-- IMG_2974 and IMG_3170 support two open iron leaves and a nearly straight lintel below a curved white coping. Estimate the rail spacing, ring details and hinge depths provisionally. Keep the existing public approach and gate stop.
+- IMG_2974 shows both leaves open. Use the partly closed gate in IMG_3170 to estimate the iron details and nearly straight lintel below the curved white coping. Estimate the rail spacing, ring details and hinge depths provisionally. Keep the existing public approach and gate stop. Round the provisional 200 mm clearance around both free ends so an oblique approach from the lawn also clears the iron.
 
 ### Optional survey to refine estimates
 

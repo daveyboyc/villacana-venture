@@ -66,6 +66,16 @@ const { chromium } = require("playwright");
           }
         }
       }
+      // The fixed gate stop ends at a=-1. A diagonal approach from the
+      // lawn can still clip a free stile unless the margin wraps its end.
+      for (const side of [-1,1]) {
+        check("clear gate throat",gatePoint(-.92,side*.509));
+        for (let angle=0;angle<=90;angle+=5) {
+          const t=angle*Math.PI/180;
+          const p=gatePoint(-.915-.199*Math.cos(t),side*(.714-.199*Math.sin(t)));
+          if (world.walkable(...p)) blocked.push(["open gate tip",side,angle]);
+        }
+      }
       // IMG_2363. A continuous east wall faces the barred west
       // window. Check both the exposed privacy wall and the west sill.
       for (const a of [1.05,1.55,2.04,2.9,5.86,7.3]) {

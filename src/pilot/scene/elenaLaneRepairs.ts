@@ -14,14 +14,21 @@ const grilleStation = 29.04;
 // plaster returns and lane centreline use slightly different axes.
 export const gateTroughs = [1.3, 2.2, 4.7, 5.6, 6.5, 7.4] as const;
 
-/** Clearance from the actual planter, patio and window edges in GATE metres. */
+/** Clearance from open leaves, planters and the patio wall in GATE metres. */
 export function atGateFrontage(a: number, c: number): boolean {
-  if (a < -.1 || a > 8.96 || c < -1.56 || c > 1.57) return false;
+  if (a < -1.116 || a > 8.96 || c < -1.56 || c > 1.57) return false;
   const touches = (a0: number, a1: number, c0: number, c1: number) => {
     const da = Math.max(a0-a, 0, a-a1);
     const dc = Math.max(c0-c, 0, c-c1);
     return da*da + dc*dc < .20*.20;
   };
+  // The lawn-side ends of the open leaves sit only 85 mm inside
+  // the throat stop. Round the 200 mm guard around both free stiles
+  // and rail ends (GATE plan bounds rounded out to the millimetre).
+  if (a < -.1) {
+    const side = c < 0 ? -1 : 1;
+    return touches(-.916,-.885,side*.729-.016,side*.729+.016);
+  }
   if (c < 0) {
     // East privacy wall with shallow trim.
     return touches(.13,8.75,-1.33,-1.125);
