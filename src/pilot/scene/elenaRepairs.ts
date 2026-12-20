@@ -63,6 +63,45 @@ export function addElenaRepairs(B: { painted: MeshBuilder; stucco: MeshBuilder }
         [[0,0],[.89,0],[.898,.008],[.918,.008],[.936,-.007]]);
       cast(-.321,.025,WALK_HW-.086,shell+.011,
         [[1.681,0],[1.689,0],[1.697,.011],[1.728,.011],[1.734,.005]]);
+      // IMG_2974, 2456. The stepped lime return continues from the foot
+      // around the lamp-side spring. Provisional 20 mm lining, inside
+      // atWalkPier at eye level. Bury the feathered end in the arch wall.
+      type Point = [number,number,number];
+      const section = (k:number): Point[] => {
+        // Match archWall's 56 chords over the semicircle.
+        const angle = Math.max(0,k)*Math.PI/56;
+        const fade = Math.max(0,k-6)/10;
+        const front = -.308 + .033*fade;
+        const rear = .018 - .033*fade;
+        const inner = WALK_HW-.070 + .033*fade;
+        const edge = WALK_HW+.076;
+        return [[front,inner],[rear,inner],[rear,edge],[front-.019,edge],
+                [front-.019,1.648],[front,1.648]].map(([a,r]):Point => {
+          const [x,z] = toWorld(WALK,a,r*Math.cos(angle));
+          return [x,k<0 ? .910 : 1.72+r*Math.sin(angle),z];
+        });
+      };
+      let last = section(-1);
+      const cap = (ring:Point[], bottom:boolean) => {
+        const [a,b,c,d,e,f] = ring;
+        if (bottom) {
+          B.painted.quad(a,b,c,f);
+          B.painted.quad(f,c,d,e);
+        } else {
+          B.painted.quad(f,c,b,a);
+          B.painted.quad(e,d,c,f);
+        }
+      };
+      cap(last,true);
+      for (let k=0;k<=16;k++) {
+        const ring = section(k);
+        for (let i=0;i<ring.length;i++) {
+          const j=(i+1)%ring.length;
+          B.painted.quad(last[j],last[i],ring[i],ring[j]);
+        }
+        last = ring;
+      }
+      cap(last,false);
       continue;
     }
     // White pier foot and stepped cap as seen from the ramp (IMG_2689).
