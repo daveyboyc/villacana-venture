@@ -806,20 +806,29 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,t);
         return q;
       };
-      const crown = outer ? .738 : b.s>29 ? .623 : b.s<28.4 ? .527 : .397;
+      // IMG_2461. Lean the clipped crown towards the cane and carry a
+      // low branch along the foot of the sill. Provisional spread.
+      const crown = outer ? .612 : b.s>29 ? .521 : b.s<28.4 ? .653 : .417;
       const root = point(0,1.275,0);
       const joint = grow(root,point(.018,1.275,crown*.46),.023,.015);
       const branches: [THREE.Vector3,THREE.Vector3][] = [];
       const count = outer ? 8 : 4;
       for (let k=0; k<count; k++) {
         const angle = k*2.4+.5;
-        const arm = grow(joint,point(.177*Math.cos(angle),1.247+.101*Math.sin(angle),
-          crown*range(wood,.61,.86)),.011,.006);
+        const skirt = outer && k===1;
+        const lean = outer ? -.186 : b.s<28.4 ? -.066 : 0;
+        const arm = grow(joint,point(skirt ? -.425 : lean+.186*Math.cos(angle),
+          1.234+.095*Math.sin(angle),skirt ? .329 : crown*range(wood,.69,.89)),.011,.006);
         for (let j=0; j<(outer ? 5 : 4); j++) {
           const t = angle+range(wood,-1.08,1.08);
-          const h = j===0 ? range(wood,.282,.365) : crown*range(wood,.76,1.04);
-          const end = point(range(wood,.226,.344)*Math.cos(t),
-            1.232+range(wood,.112,.169)*Math.sin(t),h);
+          const h = skirt ? range(wood,.261,.408)
+            : j===0 ? range(wood,.26,.345) : crown*range(wood,.79,1.04);
+          const side = skirt ? -.54-j*.078 : lean+range(wood,.26,.383)*Math.cos(t);
+          const depth = 1.222+range(wood,.105,.156)*Math.sin(t);
+          // A few hanging sprays close the opening over the soil.
+          const end = outer && !skirt && !j
+            ? point(-.398+.061*k,1.077+.021*Math.sin(t),h-.068)
+            : point(side,depth,h);
           branches.push([arm,grow(arm,end,.004,.0015)]);
         }
       }
@@ -829,17 +838,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const [arm,end] = branches[k%branches.length];
           const tip = sc===flowerS;
           bud.lerpVectors(arm,end,range(flush,tip ? .85 : .14,1));
-          const fresh = bud.y>crown*.85 && flush()<.36;
-          const tone = green(flush,fresh ? 2 : 1).multiplyScalar(range(flush,.63,1.31));
-          tone.r *= 1.57;
-          tone.b *= .82;
-          const size = tip ? .021 : range(flush,.063,.113);
+          // Dark olive interiors with scattered pale new tips.
+          const fresh = bud.y>crown*.82 && flush()<.15;
+          const tone = (fresh ? new THREE.Color(.122,.179,.086)
+            : new THREE.Color(.039,.077,.053)).multiplyScalar(range(flush,.60,1.46));
+          const size = tip ? .021 : outer ? range(flush,.053,.101) : range(flush,.069,.123);
           place(sc,bud.x,bud.y,bud.z,range(flush,.34,2.22),k*2.4,range(flush,-.93,.93),size,tone);
         }
       }
       for (let k=0; k<blades; k++) {
-        const tone = green(flush,2).multiplyScalar(range(flush,.88,1.67));
-        tone.r *= 1.48;
+        const tone = new THREE.Color(.072,.138,.079).multiplyScalar(range(flush,.78,1.43));
         place(bladeS,root.x,.198,root.z,-range(flush,.27,.94),k*2.4,0,range(flush,.165,.238),tone);
       }
     }
