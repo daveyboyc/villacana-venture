@@ -1468,26 +1468,30 @@ export function buildArchitecture(M: Mats): Architecture {
       }
       // IMG_2537 shows two rods each way on a smaller, dark-rimmed light.
       // Keep the other three doors unchanged. All offsets are provisional.
+      // Estimate the centre above the threshold from the knob and arch.
+      // The NW rods are almost black here, like their rounded feet.
+      const grilleY = northWestBay ? 1.52 : 1.36;
+      const bars = northWestBay ? IRON_SMOOTH : grilleRods;
       if (northWestBay) {
-        face(B.ironB, -.096, .096, .016, .019, 1.26, 1.46);
-        face(B.glass, -.089, .089, .019, .021, 1.267, 1.453);
+        face(B.ironB, -.096, .096, .016, .019, grilleY-.1, grilleY+.1);
+        face(B.glass, -.089, .089, .019, .021, grilleY-.093, grilleY+.093);
       } else face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
       const rod = northWestBay ? .008 : .011;
       const span = northWestBay ? .276 : .36;
       for (const off of northWestBay ? [-.044, .044] : [-0.11, 0, 0.11]) {
-        // Rounded green bars reflect the opposite wall along their edges.
+        // Rounded bars reflect the opposite wall along their edges.
         const [vx,vz] = toWorld(W,mid+off,side*(WALK_HW+depth-(northWestBay ? .03 : .034)));
-        grilleRods.push(new THREE.CylinderGeometry(rod,rod,span,10).translate(vx,WALK_FLOOR+y+1.36,vz));
+        bars.push(new THREE.CylinderGeometry(rod,rod,span,10).translate(vx,WALK_FLOOR+y+grilleY,vz));
         // Round feet anchor the grille to the door outside the glazing.
-        for (const y0 of northWestBay ? [1.234,1.486] : [1.19,1.53]) {
+        for (const y0 of northWestBay ? [grilleY-.126,grilleY+.126] : [1.19,1.53]) {
           const [x,z] = toWorld(W,mid+off,side*(WALK_HW+depth-.023));
           IRON_SMOOTH.push(new THREE.SphereGeometry(.017,10,6).translate(x,WALK_FLOOR+y+y0,z));
         }
         const [hx,hz] = toWorld(W,mid,side*(WALK_HW+depth-(northWestBay ? .044 : .051)));
         const across = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(W.ax,0,W.az));
         const cross = northWestBay ? .008 : .01;
-        grilleRods.push(new THREE.CylinderGeometry(cross,cross,span,10)
-          .applyQuaternion(across).translate(hx,WALK_FLOOR+y+1.36+off,hz));
+        bars.push(new THREE.CylinderGeometry(cross,cross,span,10)
+          .applyQuaternion(across).translate(hx,WALK_FLOOR+y+grilleY+off,hz));
       }
       knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
       // IMG_2537. A slim patterned inset surrounds the far mat on clay.
