@@ -1,4 +1,4 @@
-import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
+import { atElenaCornerBed, atGateFrontage, atWalkPier } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
 import { buildE1 } from "../areas/E1";
 import { insetGround } from "../areas/E1/ground";
@@ -185,6 +185,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     // One continuous route across the apron, ramp and arch. Insetting
     // neighbouring rectangles separately leaves invisible gaps at the seams.
     const [a, c] = toLocal(WALK, x, z);
+    if (atWalkPier(a, c)) return false;
     if (a >= WALK_COURT.a1 - 0.34 && a <= WALK_GARDEN.a1 && Math.abs(c) < WALK_GARDEN.hw) return false;
     const width = a > WALK_LEN - 0.55 ? 1.15 : WALK_HW;
     let ok = a >= -1.38 && a < WALK_COURT.a1 - 0.34 && Math.abs(c) < width - 0.22;

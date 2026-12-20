@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { pilotMaterial } from "../render/materials/common";
-import { LANES, rectRing } from "./site";
+import { LANES, WALK_HW, rectRing } from "./site";
 import type { Mats } from "./materials";
 import { mulberry32 } from "../util/rng";
 import north from "../../../data/elena_north.json";
@@ -29,6 +29,29 @@ export function atGateFrontage(a: number, c: number): boolean {
   for (const t of gateTroughs)
     if (touches(t-.4,t+.4,.79,1.36)) return true;
   return false;
+}
+
+/** Provisional 200 mm player clearance from the WALK portal mouldings.
+ * Follow the widest foot and spring rings in addElenaRepairs and the
+ * south spring band in buildArchitecture, with rounded corner clearance. */
+export function atWalkPier(a: number, c: number): boolean {
+  const offset = Math.abs(c);
+  if (a < -.56 || a > .25 || offset < WALK_HW-.326 || offset > WALK_HW+.53) return false;
+  const touches = (front: number, back: number, inner: number, outer: number) => {
+    const da = Math.max(front-a, 0, a-back);
+    const dc = Math.max(inner-offset, 0, offset-outer);
+    return da*da + dc*dc < .20*.20;
+  };
+  const shell = WALK_HW+.30;
+  if (c < 0) {
+    return touches(-.33,.048,WALK_HW-.126,shell+.028)
+        || touches(-.36,-.28,WALK_HW-.05,shell);
+  }
+  // The front edge of each north ring steps out 12 mm at c=1.622.
+  return touches(-.317,.043,WALK_HW-.123,shell+.026)
+      || touches(-.329,-.317,1.622,shell+.026)
+      || touches(-.332,.036,WALK_HW-.097,shell+.022)
+      || touches(-.344,-.332,1.622,shell+.022);
 }
 
 // IMG_2967, 2800 and 2197. North from the crossing along Elena, west
