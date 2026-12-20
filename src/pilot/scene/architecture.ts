@@ -1063,6 +1063,7 @@ export function buildArchitecture(M: Mats): Architecture {
   const archGeoms: THREE.BufferGeometry[] = [];
   archGeoms.push(archWall(W, -0.3, WALK_HW + 0.3, 0, top, WALK_HW - 0.05, 1.72, 0.3));
   archGeoms.push(archWall(W, wl - 0.3, WALK_HW + 0.3, WALK_FLOOR - 0.01, top, 1.15, WALK_FLOOR + 1.42, 0.32));
+  const paintedArches = new Set(archGeoms);
   // projecting plaster band at the springing of the west arch (IMG_2520), both faces, plus the impost returns
   for (const [a0, a1] of [[wl - 0.36, wl - 0.3], [wl + 0.02, wl + 0.08]] as const) {
     for (const side of [-1, 1]) {
@@ -1600,6 +1601,10 @@ export function buildArchitecture(M: Mats): Architecture {
     gateHead.rotateY(Math.atan2(GATE.ax,GATE.az));
     const [gx,gz] = toWorld(GATE,-half,0);
     gateHead.translate(gx,0,gz);
+    // IMG_2974 and 3170. Continuous whitewash across the gate and
+    // both returns. The generic stucco adds a sill stain at .82 m
+    // where this wall has no window.
+    paintedArches.add(gateHead);
     archGeoms.push(gateHead);
     // IMG_2974 and 3170. The white coping sweeps above a straight
     // lintel. Nest the second step inside the existing roof outline.
@@ -1615,7 +1620,9 @@ export function buildArchitecture(M: Mats): Architecture {
       const [x,z] = toWorld(GATE,-d,0);
       return g.rotateY(Math.atan2(GATE.ax,GATE.az)).translate(x,0,z);
     };
-    archGeoms.push(mergeGeoms([moulding(.98,.21,0,.085), moulding(.94,.178,.059,.063)]));
+    const coping = mergeGeoms([moulding(.98,.21,0,.085), moulding(.94,.178,.059,.063)]);
+    paintedArches.add(coping);
+    archGeoms.push(coping);
     fbox(B.ironB,GATE,-.141,.01,-hw,hw,gateSpec.archCrown,lintel+.002);
     B.ironB.horizontal(rectRing(GATE,-.141,.01,-hw,hw),gateSpec.archCrown,false);
     // Flush burgundy inspection lids on the lawn side (IMG_3167).
@@ -1628,7 +1635,7 @@ export function buildArchitecture(M: Mats): Architecture {
     for (const point of gateSpec.points) {
       const edge = toLocal(GATE,point[0],point[1])[1], side = Math.sign(edge);
       const box: Box6 = (m,a,b,c,d,y,h) => fbox(m,GATE,a,b,Math.min(c*side,d*side),Math.max(c*side,d*side),y,h);
-      box(B.stucco,-half,half,hw+0.16,Math.abs(edge),0,gateSpec.height);
+      box(B.painted,-half,half,hw+0.16,Math.abs(edge),0,gateSpec.height);
       box(B.painted,-half-0.025,half+0.025,hw+0.14,Math.abs(edge),1.99,2.06);
       for (const a of [-half-.025,half])
         B.painted.horizontal(rectRing(GATE,a,a+.025,side*(hw+.14),edge),1.99,false);
@@ -2570,8 +2577,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   add(B.coir, M.coir, false, "doormats");
   add(B.hose, M.hose, true, "hose");
   add(B.rubber, M.rubber, false, "rubber");
-  for (const [index, g] of archGeoms.entries()) {
-    const m = new THREE.Mesh(g, index < 2 ? M.painted : M.stucco);
+  for (const g of archGeoms) {
+    const m = new THREE.Mesh(g, paintedArches.has(g) ? M.painted : M.stucco);
     m.castShadow = true;
     m.receiveShadow = true;
     group.add(m);
