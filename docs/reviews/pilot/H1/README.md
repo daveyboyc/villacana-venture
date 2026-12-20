@@ -346,3 +346,10 @@ Continue the broken limestone finish to the foot of the rounded planter, with a 
 The west bands in IMG_2520 and IMG_2202 wrap around the jambs. Model each as one solid with its underside exposed at 1.37 m above the paving. The east band opposite the lamp projects 60 mm onto the lane. Its 4 mm rear taper and the buried ends of the west bands are construction estimates. Test from below on both sides and across the hall. The covered door openings and the two public portals retain their original widths.
 
 At the gate, compare IMG_2974 from the hall and IMG_3170 in reverse. Broader hanging leaves stay on the existing stems. Light from the open lawn reaches the flanking walls, with a gradual transition to shade. Its extent and strength remain estimates. The earlier lighting is preserved over the full deck envelope and link. In the hall, denser olive centres behind the lit shoots are provisional. Check the visible stems, soil, pot rims and clearance in both directions.
+
+### Hall paving, opposite door and sign bed · provisional
+
+- IMG_2457 and IMG_2520 both show eight curved petals in the hall inset. Follow the stone courses into the pale centre, with wider borders meeting on the diagonal. Stone sizes, mortar colour and the centre profile are estimated. Compare the motif walking towards the light and returning to the ramp.
+- IMG_2537 shows the small water hatch below the shutter. Two banks of twelve slats per leaf, sill projection of 19 mm, hatch size of 356 × 260 mm and grille mount sizes are provisional. The hatch has hinges and a lock. Its stamped lettering remains unresolved. The four grille rods sit on the door with their own round mounts.
+- A 720 × 600 mm clay backing holds a 600 × 540 mm coir mat and thirty patterned tiles. The motif is estimated from IMG_2523. Check the return edge, fibre scale and shade in both lights. The other three mat footprints stay fixed.
+- In IMG_2800 and IMG_2967 the sign bed shows dark overlapping palms low over the rim. The blade widths, droop and size of the side shoots are estimates. Check the lower edge and sign legibility on approach and from the junction.
