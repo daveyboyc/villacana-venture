@@ -346,14 +346,32 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   bay(B.painted,-.565,.565,1.925,2.04,.34,1.82);
   bay(B.painted,-.63,.63,1.57,2.02,.055,.37);
   underside(B.painted,f,.055,centre-.63,centre+.63,1.57,2.02);
-  cap(B.terra,.37,.405,[centre-.657,centre+.657,1.546,2.02],[centre-.63,centre+.63,1.57,2.02]);
-  bay(B.terra,-.475,.475,1.805,1.95,1.365,1.404);
+  // IMG_2461 and 2460. Keep the two clay beds and their exposed
+  // undersides. Their red faces share the local shutter batch below.
+  underside(B.terra,f,.37,centre-.657,centre-.63,1.546,2.02);
+  underside(B.terra,f,.37,centre+.63,centre+.657,1.546,2.02);
+  underside(B.terra,f,.37,centre-.63,centre+.63,1.546,1.57);
+  // A continuous limewashed plinth steps out to the weathered bead.
+  // Seat the returns in the sill and solid plaster, clear of the cane.
+  bay(B.painted,-.563,.563,1.882,1.925,.404,.832);
+  cap(B.stucco,.832,.853,[centre-.564,centre+.564,1.858,1.925],
+    [centre-.563,centre+.563,1.882,1.925]);
+  // Shallow white reveals ahead of the louvres, retaining the
+  // established shutter plane, 44 slat profiles and through gaps.
+  for(const a of [-.474,.438])
+    bay(B.painted,a,a+.036,1.822,1.929,1.403,2.486);
+  bay(B.painted,-.438,.438,1.823,1.927,2.429,2.487);
+  underside(B.painted,f,2.429,centre-.438,centre+.438,1.823,1.925);
   underside(B.terra,f,1.365,centre-.475,centre+.475,1.805,1.925);
   underside(B.stucco,f,1.81,centre-.565,centre+.565,2.04,2.415);
   cap(B.painted,2.485,2.585,[centre-.60,centre+.60,1.79,2.41],[centre-.565,centre+.565,1.925,2.41]);
   for (const y of [.46,1.14,1.98,2.39]) {
     bay(B.ironG,-.557,.557,1.606,1.629,y,y+.018);
-    for (const s of [-.548,.548]) bay(B.ironG,s-.01,s+.01,1.615,1.932,y,y+.018);
+    underside(B.ironG,f,y,centre-.557,centre+.557,1.606,1.629);
+    for (const s of [-.548,.548]) {
+      bay(B.ironG,s-.01,s+.01,1.615,1.932,y,y+.018);
+      underside(B.ironG,f,y,centre+s-.01,centre+s+.01,1.629,1.925);
+    }
   }
   // A square wrought bar makes two turns above and below its forged
   // eye. The eye and bars share the existing green iron batch.
@@ -373,6 +391,8 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
       for (let i=0;i<steps;i++) for (let j=0;j<4;j++)
         B.ironG.quad(corner(i,j),corner(i+1,j),corner(i+1,j+1),corner(i,j+1));
     };
+    const halfBar=.013*Math.SQRT1_2;
+    B.ironG.horizontal(rectRing(f,centre+u-halfBar,centre+u+halfBar,1.608-halfBar,1.608+halfBar),2.409);
     if (!eye) { bar(.40,2.409); continue; }
     bar(.40,1.526);
     bar(1.654,2.409);
@@ -418,6 +438,12 @@ function addGrilleShutter(group: THREE.Group, f: Frame): void {
     const [x,z] = toWorld(f,grilleStation+u,(front+back)/2);
     wood.obox(x,z,f.ax,f.az,width,back-front,low,high);
   };
+  // Original ledge envelopes. The shutter is not instanced, so each
+  // negative seed reaches its own local finish without remapping.
+  wood.seed = -3;
+  board(0,1.314,1.546,2.02,.37,.405);
+  wood.seed = -2;
+  board(0,.95,1.805,1.95,1.365,1.404);
   wood.seed = -1; // recessed backing
   board(0,.88,1.896,1.95,1.40,2.425);
   for (const offset of [-.22,.22]) {
@@ -457,6 +483,25 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   vec2 p = wp.xz - vec2(${f.ox},${f.oz});
   float u = dot(p,lane) - ${grilleStation};
   float depth = dot(p,vec2(-lane.y,lane.x)) - 1.852;
+  float span=max(fwidth(u),.001);
+  if (vPSeed < -1.5) {
+    // IMG_2461. Estimate seven and five cut clay tiles. Carry the
+    // same fine joints down the red edge, filtered at grazing angles.
+    bool lower=vPSeed < -2.5;
+    float halfWidth=lower?.657:.475;
+    float pitch=2.*halfWidth/(lower?7.:5.);
+    float tile=(u+halfWidth)/pitch;
+    float gap=abs(fract(tile+.5)-.5)*pitch;
+    float joint=clamp((.002-gap)/span+.5,0.,1.)-clamp((-.002-gap)/span+.5,0.,1.);
+    joint*=1.-smoothstep(halfWidth-.008,halfWidth-.003,abs(u));
+    float kiln=hash11(floor(tile)+vPSeed*7.);
+    float wear=vnoise(wp*27.)-.5;
+    s.albedo=mix(vec3(.254,.062,.039),vec3(.35,.105,.068),kiln)*(.98+.29*wear);
+    s.albedo=mix(s.albedo,vec3(.21,.137,.103),joint);
+    s.rough=.78+.12*wear;
+    s.height=.00023*wear-.00052*joint;
+    return s;
+  }
   bool slat = vPSeed > .5;
   vec2 grainUV = slat ? vec2(u,wp.y+depth) : vec2(wp.y,u);
   float grain = fbm2(grainUV*vec2(3.,83.)+vPSeed*3.19);
@@ -468,6 +513,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   s.ao = slat ? mix(.50,.76+.24*uBounce,exposed)*(1.-.32*nearStile) : (vPSeed<0. ? .50 : .98);
   float worn = exposed*(.43+.45*grain);
   s.albedo = mix(vec3(.10,.061,.040),vec3(.24,.20,.177),worn)*(.83+.38*grain);
+  s.albedo=mix(s.albedo,vec3(dot(s.albedo,vec3(.2126,.7152,.0722))),.23);
   s.rough = .57+.16*grain;
   s.height = .00045*grain;
   return s;
