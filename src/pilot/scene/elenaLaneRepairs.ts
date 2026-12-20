@@ -23,8 +23,8 @@ export function atGateFrontage(a: number, c: number): boolean {
     return da*da + dc*dc < .20*.20;
   };
   if (c < 0) {
-    // East wall with shallow trim and the projecting tiled window sill.
-    return touches(.13,8.75,-1.33,-1.125) || touches(.94,2.17,-1.15,-.91);
+    // East privacy wall with shallow trim.
+    return touches(.13,8.75,-1.33,-1.125);
   }
   for (const t of gateTroughs)
     if (touches(t-.4,t+.4,.79,1.36)) return true;

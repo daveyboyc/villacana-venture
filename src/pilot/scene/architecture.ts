@@ -1636,32 +1636,32 @@ export function buildArchitecture(M: Mats): Architecture {
       // Continue beneath the projecting trim past the jambs on both walls.
       for (const edge of [wall-.025,wall+.18])
         B.painted.horizontal(rectRing(GATE,.13,8.75,side*edge,side*(edge+.025)),1.87,false);
-      const u = side > 0 ? 2.55 : 1.02;
-      const w = side > 0 ? 1.62 : 1.07;
-      box(B.timberDark,u,u+w,wall-0.03,wall,0.62,2.02);
-      for(let j=0;j<28;j++) box(B.timber,u,u+w,wall-0.045,wall-0.03,0.63+j*0.049,0.67+j*0.049);
-      box(B.painted,u-0.065,u+w+0.065,wall-0.22,wall,0.51,0.6);
-      box(B.terra,u-0.08,u+w+0.08,wall-0.24,wall,0.6,0.635);
-      for(let j=0;j<=12;j++){
-        const a = u+w*j/12;
-        box(B.ironG,a-0.011,a+0.011,wall-0.212,wall-0.19,0.63,2.07);
-      }
-      for(const y of [0.7,1.46,2.04]) {
-        box(B.ironG,u,u+w,wall-0.22,wall-0.18,y,y+0.028);
-        for(const a of [u,u+w]) box(B.ironG,a-0.012,a+0.012,wall-0.2,wall,y,y+0.028);
-      }
-      // IMG_2201 places the troughs on the west only. Leave the east
-      // patio wall clear to grade (IMG_2363, 2974), closing the exposed
-      // underside of its sill and the tile overhang.
-      if (side < 0) {
+      // IMG_2363 shows uninterrupted plaster on the patio side.
+      // The barred window and troughs belong to the opposite wall.
+      if (side > 0) {
+        const u = 2.55, w = 1.62;
+        box(B.timberDark,u,u+w,wall-0.03,wall,0.62,2.02);
+        for(let j=0;j<28;j++) box(B.timber,u,u+w,wall-0.045,wall-0.03,0.63+j*0.049,0.67+j*0.049);
+        box(B.painted,u-0.065,u+w+0.065,wall-0.22,wall,0.51,0.6);
+        box(B.terra,u-0.08,u+w+0.08,wall-0.24,wall,0.6,0.635);
+        for(let j=0;j<=12;j++){
+          const a = u+w*j/12;
+          box(B.ironG,a-0.011,a+0.011,wall-0.212,wall-0.19,0.63,2.07);
+        }
+        for(const y of [0.7,1.46,2.04]) {
+          box(B.ironG,u,u+w,wall-0.22,wall-0.18,y,y+0.028);
+          for(const a of [u,u+w]) box(B.ironG,a-0.012,a+0.012,wall-0.2,wall,y,y+0.028);
+        }
+        for(const a of gateTroughs) {
+          box(B.painted,a-0.4,a+0.4,0.79,wall,0,0.31);
+          box(B.coir,a-0.36,a+0.36,0.84,wall-0.05,0.31,0.32);
+        }
+        // Close the bottom of the sill and the exposed tile overhang.
         const left = u-.065, right = u+w+.065;
-        B.painted.horizontal(rectRing(GATE,left,right,-wall,.22-wall),.51,false);
-        B.terra.horizontal(rectRing(GATE,left,right,.22-wall,.24-wall),.60,false);
-        B.terra.horizontal(rectRing(GATE,u-.08,left,-wall,.24-wall),.60,false);
-        B.terra.horizontal(rectRing(GATE,right,u+w+.08,-wall,.24-wall),.60,false);
-      } else for(const a of gateTroughs) {
-        box(B.painted,a-0.4,a+0.4,0.79,wall,0,0.31);
-        box(B.coir,a-0.36,a+0.36,0.84,wall-0.05,0.31,0.32);
+        B.painted.horizontal(rectRing(GATE,left,right,wall-.22,wall),.51,false);
+        B.terra.horizontal(rectRing(GATE,left,right,wall-.24,wall-.22),.60,false);
+        for (const [lo,hi] of [[u-.08,left],[right,u+w+.08]])
+          B.terra.horizontal(rectRing(GATE,lo,hi,wall-.24,wall),.60,false);
       }
       const [x,z] = toWorld(GATE,0.16,side*1.01);
       const [ex,ez] = toWorld(GATE,0.16,side*2.38);
@@ -1671,10 +1671,10 @@ export function buildArchitecture(M: Mats): Architecture {
       // IMG_2363 / 2974. Project the provisional patio door station onto
       // the intact east wall. Keep all relief within its 25 mm coping.
       const door = north.walls.find(w => w.id === "elena-north-patio-east")!.doors[0];
-      const [station] = toLocal(GATE,door.at[0],door.at[1]);
-      // IMG_2363 shows two leaves about three paving joints apart,
-      // divided by a solid pier. Use the registered point as their
-      // provisional midpoint. Neither leaf opens onto a public route.
+      // IMG_2363 and IMG_2974 put the pier about 10.4 tile pitches
+      // from the threshold. Retain the recorded leaf size and estimate
+      // the pair midpoint in the render only. Both stay private.
+      const station = 4.4;
       const offset = .625, r = door.width/2, h = door.height;
       const jamb = offset+r+.10, halfHead = jamb+.035;
       const point = (a:number,y:number,d:number): [number,number,number] => {
