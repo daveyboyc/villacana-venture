@@ -165,8 +165,10 @@ export function buildProps(M: Mats, archi: Architecture): Props {
   const saucerGeo = lathe([[0, 0], [0.22, 0], [0.27, 0.035], [0.255, 0.04], [0.2, 0.012], [0, 0.012]], 24);
   // IMG_2520, 2519, 2690. The south pot carries the heavier lime bloom.
   // Last two profile stations form a recessed soil surface inside the lip.
-  const hallProfile: [number, number][] = [[0,0],[0.17,0],[0.18,0.023],[0.185,0.07],[0.245,0.41],
-    [0.265,0.417],[0.272,0.476],[0.268,0.486],[0.249,0.486],[0.232,0.436],[0,0.436]];
+  // Provisional stepped collar and rolled bead below the worn top edge.
+  const hallProfile: [number, number][] = [[0,0],[0.17,0],[0.18,0.023],[0.185,0.07],
+    [0.236,0.36],[0.237,0.368],[0.25,0.372],[0.257,0.448],[0.258,0.453],
+    [0.27,0.456],[0.272,0.475],[0.268,0.486],[0.249,0.486],[0.232,0.436],[0,0.436]];
   const hallPot = lathe(hallProfile, 32);
   // LatheGeometry stores a full profile per wedge. Collect the last quad
   // of every wedge into a single soil draw, preserving triangle winding.
@@ -187,19 +189,32 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     surface: `PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       PS s = newPS();
       float height = wp.y - ${WALK_FLOOR.toFixed(4)};
-      float south = 1.0 - step(0.0, dot(wp.xz - vec2(${WALK.ox},${WALK.oz}), vec2(${WALK.cx},${WALK.cz})));
+      vec2 delta = wp.xz - vec2(${WALK.ox},${WALK.oz});
+      float across = dot(delta, vec2(${WALK.cx},${WALK.cz}));
       float grain = vnoise(wp * 135.);
-      float patchiness = fbm3(wp * vec3(12.,17.,12.)) + .19*(grain-.5);
-      // Dry salt blooms concentrate on the lower south wall of the pot.
-      float lime = smoothstep(.57,.68,patchiness + .102*south - .25*height);
-      vec3 clay = vec3(.25,.067,.032) * (.65 + .49*patchiness + .19*grain);
-      s.albedo = mix(clay, vec3(.65,.53,.41), lime * mix(.11,.94,south));
-      float lip = smoothstep(.411,.428,height) - smoothstep(.43,.447,height);
-      float shade = .43 + .57*smoothstep(.025,.135,height);
-      shade *= (1. - .33*lip) * (1. - .30*smoothstep(.37,.49,height));
-      s.albedo *= shade * mix(.76,.54,south);
+      float patchiness = fbm3(wp * vec3(16.,23.,16.)) + .17*(grain-.5);
+      // IMG_2520/2690 show the same broken curl of pale deposits and a
+      // detached fleck. Provisional extents in metres on the south pot.
+      float lime = 0.;
+      if(across < 0.){
+        float front = 8.25 - dot(delta, vec2(${WALK.ax},${WALK.az}));
+        vec2 p = vec2(across + 1., height);
+        float ring = abs(length((p - vec2(.008,.217)) * vec2(.71,1.)) - .058);
+        float crust = .19*(1. - smoothstep(.012,.059,ring));
+        crust += .18*(1. - smoothstep(.015,.092,length(p - vec2(.106,.277))));
+        crust += .35*(1. - smoothstep(.009,.028,length(p - vec2(.12,.412))));
+        crust += .17*(1. - smoothstep(.083,.139,height));
+        lime = smoothstep(.56,.72,patchiness + crust*smoothstep(.015,.15,front))
+             * smoothstep(.041,.066,height) * (1. - smoothstep(.43,.47,height));
+      }
+      vec3 clay = vec3(.142,.038,.017) * (.64 + .52*patchiness + .19*grain);
+      float collar = smoothstep(.361,.38,height) - smoothstep(.383,.396,height);
+      float bead = smoothstep(.448,.466,height) - smoothstep(.47,.482,height);
+      float shade = .61 + .39*smoothstep(.022,.11,height);
+      shade *= (1. - .32*collar) * (1. - .41*bead) * (1. - .22*smoothstep(.39,.49,height));
+      s.albedo = mix(clay * (across < 0. ? .60 : .79), vec3(.31,.237,.166), lime) * shade;
       s.rough = .87;
-      s.height = grain*.001 + lime*.0013;
+      s.height = grain*.0007 + lime*.0013;
       return s;
     }`,
   });
