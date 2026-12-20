@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { bark } from "../render/materials/surfaces";
 import { pilotMaterial } from "../render/materials/common";
-import { LANES, WALK_HW, rectRing } from "./site";
+import { GATE, LANES, WALK_HW, rectRing } from "./site";
 import type { Mats } from "./materials";
 import { mulberry32 } from "../util/rng";
 import north from "../../../data/elena_north.json";
@@ -78,6 +78,43 @@ export function atElenaCornerBed(x: number,z: number): boolean {
   const n = -s+skew*w;
   if (Math.abs(w)>=1.43 || Math.abs(n)>=1.43) return false;
   return n<-.705 || (n>.705 && Math.abs(w)>.705);
+}
+
+// IMG_3170. The hedge on the right looking back from the lawn sits
+// in a white trough. Provisional profile inside the six hedge pins.
+function addGateBed(B: Pick<Builders,"painted"|"coir">): void {
+  const nose = -3.6, centre = 1.6, steps = 32;
+  // Square back at -.300, half-round lawn end and eased plaster lip.
+  // Carry the inner return down to the exact edge of the soil.
+  const profile: P2[] = [
+    [.244,-.012],[.244,.494],[.2424,.500],[.238,.5044],
+    [.232,.506],[.191,.506],[.18534,.50366],[.183,.498],[.183,.465]
+  ];
+  const outline = (r:number): P2[] => {
+    const back = -.544+r;
+    const ring: P2[] = [toWorld(GATE,back,centre-r)];
+    for (let i=0; i<=steps; i++) {
+      const t = i*Math.PI/steps;
+      ring.push(toWorld(GATE,nose-r*Math.sin(t),centre-r*Math.cos(t)));
+    }
+    ring.push(toWorld(GATE,back,centre+r));
+    return ring;
+  };
+  const shell = B.painted;
+  const rings = profile.map(([r])=>outline(r));
+  shell.horizontal(rings[0],profile[0][1],false);
+  // Use the chord normal for each narrow facet. Rotating it across a
+  // face stretches the painted material's world-space plaster grain.
+  const point = (k:number,i:number): V3 => {
+    const [x,z] = rings[k][i];
+    return [x,profile[k][1],z];
+  };
+  for (let i=0; i<rings[0].length; i++) {
+    const j = (i+1)%rings[0].length;
+    for (let k=1; k<profile.length; k++)
+      shell.quad(point(k-1,i),point(k-1,j),point(k,j),point(k,i));
+  }
+  B.coir.horizontal(rings[rings.length-1],profile[profile.length-1][1]);
 }
 
 function addCornerBeds(B: Pick<Builders,"painted"|"coir">): void {
@@ -436,6 +473,7 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
     }
   }
 
+  addGateBed(B);
   addCornerBeds(B);
   addOppositeFrontage(B);
 
