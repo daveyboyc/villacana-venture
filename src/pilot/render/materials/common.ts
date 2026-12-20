@@ -521,6 +521,12 @@ const INDIRECT = /* glsl */ `
   float offsetFromGate = dot(lanePos,vec2(-northAxis.y,northAxis.x));
   float outsidePier = 1.-smoothstep(-3.75,-3.43,offsetFromGate);
   float behindPier = smoothstep(10.83,10.97,station);
+  #ifdef ELENA_JAMB
+    // The recessed house downpipe projects through the wall fade.
+    // Shade it with the wall, clear of the gate wing and utility box.
+    float pipeBand = 1.-smoothstep(.13,.15,abs(offsetFromGate+4.03));
+    behindPier = max(behindPier,pipeBand*smoothstep(10.64,10.78,station));
+  #endif
   approachMix *= 1.-outsidePier*behindPier;
   float openEnd = 1.-smoothstep(6.4,12.3,station);
   // The pool link ends at station .80 including its rounded tip.
