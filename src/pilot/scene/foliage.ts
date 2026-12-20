@@ -1298,28 +1298,50 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // IMG_2203, 2456 and 2538. Low clipped edging with a clear strip
   // of soil to the wall planting. Heights and pruning are provisional.
   const toe = mulberry32(2538), edging = mulberry32(2456);
-  const clippedToe = (c: number, front: boolean, cut: number) => {
-    const a = front ? -2.522 + range(edging,-.01,.01) : -3.195;
+  // IMG_2458. The low rows are interwoven across the gaps between
+  // plants. Provisional lateral spread and mottled olive tips.
+  const edgeStems = mulberry32(24581), edgeTips = mulberry32(24582);
+  const clippedToe = (station: number, front: boolean, cut: number) => {
+    const c = station + range(edgeStems,-.026,.026);
+    const a = front ? -2.522 + range(edging,-.01,.01)
+      : (Math.abs(c) < .62 ? -3.207 : -3.155) + range(edgeStems,-.009,.011);
     const [x,z] = toWorld(WALK,a + .009*c,c);
     const h = front ? range(toe,.158,.177) : range(toe,.135,.235);
-    trunk(x,0,z,x,h*cut,z,.012,.006,eastWood);
+    const height = front ? h*cut : .053 + .086*cut;
+    trunk(x,0,z,x,height,z,.012,.006,eastWood);
     const sc = front ? hedgeS : leafS, start = sc.mats.length;
-    // Compress the original shell and the sockets together, keeping
-    // the leaf counts (and subsequent wind IDs) at every density.
-    const width = front ? .83 : .51;
-    const leafScale = new THREE.Vector3();
+    // Retain the original leaf counts and subsequent wind IDs.
+    const width = front ? .58 : .40, span = front ? .89 : .84;
     leafBall(x,h,z,front ? range(edging,.146,.162) : .17,front ? 91 : 48,1,sc,.048,undefined,toe);
-    cores[cores.length-1].translate(-x,0,-z).scale(width,cut,width).translate(x,0,z);
+    const angle = Math.atan2(WALK.az,WALK.ax);
+    cores[cores.length-1].translate(-x,-h,-z).rotateY(angle)
+      .scale(width,front ? cut*.87 : .34,span).rotateY(-angle).translate(x,height,z);
+    const shoots: THREE.Line3[] = [];
+    for (const side of [-1,1]) {
+      const base = new THREE.Vector3(x,height*range(edgeStems,.54,.81),z);
+      const reach = Math.min(range(edgeStems,.131,.178),2.48-side*c);
+      const at = (d: number, r: number, y: number) => new THREE.Vector3(
+        x+d*WALK.ax+side*r*WALK.cx,y,z+d*WALK.az+side*r*WALK.cz);
+      const elbow = at(front ? .058+side*.015 : side*.023,reach*.53,
+        height*range(edgeStems,1.02,1.35));
+      const end = at(front ? .046 : side*.017,reach,height*range(edgeStems,1.14,1.52));
+      for (const segment of [new THREE.Line3(base,elbow),new THREE.Line3(elbow,end)]) {
+        const {start:u,end:v} = segment;
+        trunk(u.x,u.y,u.z,v.x,v.y,v.z,u===base ? .005 : .003,u===base ? .003 : .0013,eastWood);
+        shoots.push(segment);
+      }
+    }
+    const bud = new THREE.Vector3();
     for (let j = start; j < sc.mats.length; j++) {
-      const p = sc.mats[j].elements;
-      const top = THREE.MathUtils.smoothstep(p[13],.13,.27);
-      p[12] = x + (p[12]-x)*width;
-      p[13] *= cut;
-      p[14] = z + (p[14]-z)*width;
-      const scale = Math.min(1,p[13]/(.053*1.25));
-      if (scale < 1) sc.mats[j].scale(leafScale.setScalar(scale));
-      sc.cols[j].multiplyScalar(.57 + .69*top);
-      sc.cols[j].r *= 1.24 + .51*top;
+      const m = sc.mats[j], k = j-start;
+      if (k%9 === 8) bud.set(x,height*range(edgeTips,.76,1),z);
+      else shoots[k%4].at(range(edgeTips,.08,1),bud);
+      m.setPosition(bud);
+      const scale = Math.min(front ? 1.03 : 1.20,bud.y/.066);
+      m.scale(bud.setScalar(scale));
+      const top = THREE.MathUtils.smoothstep(m.elements[13],height*.65,height*1.28);
+      sc.cols[j].multiplyScalar(.57 + .82*top);
+      sc.cols[j].r *= 1.21 + .55*top;
     }
   };
   for (let i = 0; i < 22; i++) {

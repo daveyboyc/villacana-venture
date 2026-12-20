@@ -399,3 +399,5 @@ Check the four single grille doors from a crouch on the raised thresholds. Use I
 IMG_2456 and IMG_2458 show a flared tree foot, pruning marks and a change of contour below the fork. The shape and surface relief are estimates. Compare the tree from the hall and from the shallow steps under both lighting presets.
 
 Check the dry grass from both covers and across the garden towards the gate. In IMG_3170 the fringe has short, broken tufts. The grain, the proportion of dry grass and its falloff before the lawn are provisional. Inspect at both speeds for streaks and shimmer.
+
+IMG_2458 shows clipped growth continuing across the east bed. Lateral shoots and individual clump widths are inferred. Inspect from the hall and the lane for open soil at the tree foot, continuous growth at the rear and clearance below moving leaves. The stems must remain rooted without protruding through the edging.
