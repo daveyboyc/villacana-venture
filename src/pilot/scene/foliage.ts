@@ -3651,6 +3651,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       [5.864,1.464,.164],[6.15,1.486,.19],[6.36,1.51,.226],
       [6.636,1.49,.195],[6.87,1.504,.258]
     ];
+    // IMG_3170. Provisional longer tips on the low outer sprays.
+    // Carry a few across the short gap before the bole. Keep their
+    // leaves attached and shorten the blades against the paving edge.
+    const flush = mulberry32(3170180);
     const bud = new THREE.Vector3();
     for (const [d,c,h] of clumps) {
       const behind = d>7.8, wrap = d>=7 && !behind;
@@ -3659,19 +3663,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const bright = wood()>.45;
       for (let i=0;i<10;i++) {
         const angle = phase+i*2.4;
-        const reach = range(wood,.093,.165);
+        const trail = d<7 && c<1.68 && i%3===1;
+        const reach = range(wood,.093,.165) + (trail ? .079 : 0);
         const a = d+reach*Math.cos(angle);
-        const s = d<7 ? Math.min(6.964,a) : behind ? Math.max(7.872,a) : a;
-        const side = Math.max(wrap ? 2.041 : 1.211+.038*s,c+reach*Math.sin(angle));
+        const s = d<7 ? Math.min(trail ? 7.012 : 6.964,a) : behind ? Math.max(7.872,a) : a;
+        const side = Math.max(wrap ? 2.041 : 1.211+.038*s,s>6.964 && trail ? 1.477 : c+reach*Math.sin(angle));
         const high = i%3!==0;
-        const y = h*range(wood,high ? .84 : .34,high ? 1.09 : .71);
+        const y = h*range(wood,high ? .84 : .34,high ? 1.09 : .71) + (high ? .031 : 0);
         const end = shoot(fork,point(s,side,y),.0036);
         for (let k=0;k<9;k++) {
-          bud.lerpVectors(fork,end,range(tips,.19,high ? .86 : .99));
+          bud.lerpVectors(fork,end,range(tips,.19,high ? .79 : .99));
           const [u,v] = toLocal(GATE,bud.x,bud.z);
           // Reserve 255 mm around the lower trunk. Shorten blades
           // near the paving, stem or ends, including their sway.
-          const trunkGap = d<7 ? 7.025+u : behind ? -u-7.805 : v-1.975;
+          const trunkGap = d<7 ? Math.hypot(7.28+u,Math.max(0,1.66-v))-.255 : behind ? -u-7.805 : v-1.975;
           const room = Math.min(v-1.15+.038*u,-u-5.12,8.54+u,bud.y,trunkGap);
           const tint = green(tips,1).multiplyScalar(range(tips,1.04,2.02));
           tint.r *= 1.58;
@@ -3682,10 +3687,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         // Let the pink flowers rise above the darker foliage on
         // the upper shoots. Leave irregular gaps between clusters.
         if (high && tips()<(bright ? .97 : .64)) {
-          const col = (bright ? new THREE.Color(.98,.46,.81) : new THREE.Color(.96,.198,.664))
+          const col = (bright ? new THREE.Color(1.63,.61,1.32) : new THREE.Color(1.41,.30,1.13))
             .multiplyScalar(range(tips,.86,1.02));
-          place(flowerS,end.x,end.y,end.z,range(tips,.27,1.072),Math.PI+range(tips,-.84,1.234),
-            range(tips,-.46,.46),range(tips,.026,.041),col);
+          place(flowerS,end.x,end.y,end.z,range(tips,.44,.98),Math.PI+range(tips,-.71,.93),
+            range(tips,-.46,.46),range(tips,.034,.048),col);
+          // Keep each smaller floret on the stalk below the head.
+          if (trail && flush()>.29) {
+            bud.lerpVectors(fork,end,range(flush,.68,.83));
+            place(flowerS,bud.x,bud.y,bud.z,range(flush,.21,.73),angle,.35,
+              range(flush,.022,.034),col.clone().multiplyScalar(.87));
+          }
         }
       }
     }
