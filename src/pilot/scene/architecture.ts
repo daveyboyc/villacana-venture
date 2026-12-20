@@ -1975,9 +1975,18 @@ export function buildArchitecture(M: Mats): Architecture {
         }
         const edge = side < 0 ? left-.10 : right;
         relief(B.painted,edge,edge+.10,0,1.87,.004,.019,.003);
-        // The photos do not resolve the inscriptions. Keep both tablets blank.
-        relief(B.ironB,edge+.011,edge+.089,1.35,1.46,.019,.021);
-        relief(B.painted,edge+.018,edge+.082,1.357,1.453,.021,.024);
+        if (light) {
+          relief(B.ironB,edge+.011,edge+.089,1.35,1.46,.019,.021);
+          relief(B.painted,edge+.018,edge+.082,1.357,1.453,.021,.024);
+        } else {
+          // IMG_2974 and 3171–72. A dark tablet above a wider, pale
+          // framed tablet on the plaster beyond the hall-side jamb.
+          // Keep both blank. Spacing and sizes are provisional.
+          const centre = jamb+.15;
+          relief(B.ironB,centre-.074,centre+.074,1.536,1.684,-.001,.010,.002);
+          relief(B.ironB,centre-.106,centre+.106,1.304,1.416,-.001,.008,.002);
+          relief(B.painted,centre-.094,centre+.094,1.316,1.404,.008,.011,.001);
+        }
         const [x,y,z] = point(centre+side*(r-.065),.83,.0175);
         const pull = new THREE.CylinderGeometry(.026,.016,.013,12);
         IRON_SMOOTH.push(pull.applyQuaternion(turn).translate(x,y,z));
