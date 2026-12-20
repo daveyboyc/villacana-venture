@@ -397,3 +397,5 @@ Compare the south plaster band from above and below against IMG_2456. The amount
 Check the four single grille doors from a crouch on the raised thresholds. Use IMG_2537 for the dark north-west door and IMG_2692 for the neighbouring woodwork. The hidden depths of the timber joints, iron rim and glazing are inferred from the exposed edges. Check the top and middle rails at an angle to the casing as well as head on.
 
 IMG_2456 and IMG_2458 show a flared tree foot, pruning marks and a change of contour below the fork. The shape and surface relief are estimates. Compare the tree from the hall and from the shallow steps under both lighting presets.
+
+Check the dry grass from both covers and across the garden towards the gate. In IMG_3170 the fringe has short, broken tufts. The grain, the proportion of dry grass and its falloff before the lawn are provisional. Inspect at both speeds for streaks and shimmer.
