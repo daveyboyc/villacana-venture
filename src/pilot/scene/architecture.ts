@@ -27,6 +27,7 @@ import type { Mats } from "./materials";
 import { mergeGeoms } from "./foliage";
 import { G } from "../render/globals";
 import { pilotMaterial } from "../render/materials/common";
+import { ceramic } from "../render/materials/surfaces";
 
 /** Smooth turned iron parts (lantern caps, finials, chain links) collected while building, merged at the end. */
 let IRON_SMOOTH: THREE.BufferGeometry[] = [];
@@ -1506,7 +1507,51 @@ export function buildArchitecture(M: Mats): Architecture {
         bars.push(new THREE.CylinderGeometry(cross,cross,span,10)
           .applyQuaternion(across).translate(hx,WALK_FLOOR+y+grilleY+off,hz));
       }
-      knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
+      if (northWestBay) {
+        // IMG_2537. The glazed tile sits on the plaster above the crown.
+        // Leave the face blank. Dimensions and colour are provisional.
+        const tile = new THREE.Shape();
+        tile.moveTo(-.065,-.073).lineTo(.065,-.073).lineTo(.065,.073).lineTo(-.065,.073).closePath();
+        const plaque = new THREE.Mesh(new THREE.ExtrudeGeometry(tile, {
+          depth:.009, bevelThickness:.002, bevelSize:.002, bevelSegments:1,
+        }), ceramic(null,new THREE.Color(.012,.019,.038),"elenaBlankTile"));
+        const [px,pz] = toWorld(W,mid,WALK_HW-.009);
+        plaque.name = "elena-blank-tile";
+        plaque.position.set(px,WALK_FLOOR+2.325,pz);
+        plaque.rotation.y = Math.atan2(-W.az,W.ax);
+        plaque.receiveShadow = true;
+        group.add(plaque);
+
+        // IMG_2537 and 2692. Two narrow timber beads turn the corners
+        // of the frame. Return both edges into the existing timber.
+        const casing = (w:number,d:number) => {
+          const point = (u:number,h:number): [number,number,number] => {
+            const [x,z] = toWorld(W,mid+u,WALK_HW+depth-d);
+            return [x,WALK_FLOOR+y+h,z];
+          };
+          const top = 1.976+(w-.406);
+          return [point(-w,0),point(-w,top),point(w,top),point(w,0)];
+        };
+        let inner = casing(.406,.007);
+        for (const [w,d] of [[.41,.044],[.417,.044],[.421,.038],[.439,.038],
+                              [.443,.045],[.449,.045],[.452,.035],[.457,-.016]]) {
+          const outer = casing(w,d);
+          for (let j=0;j<3;j++) leaf.quad(inner[j],outer[j],outer[j+1],inner[j+1],w,0);
+          inner = outer;
+        }
+        // A dark rectangular fitting on the knob side of the reveal.
+        face(B.ironB,-half,-.431,.034,.078,1.49,1.61);
+        B.ironB.horizontal(rectRing(W,lo,mid-.431,WALK_HW+depth-.078,WALK_HW+depth-.034),
+          WALK_FLOOR+y+1.49,false);
+        // A small polished knob on a darker stepped backplate.
+        const [x,z] = toWorld(W,mid-.32,WALK_HW+depth-.024);
+        const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),
+          new THREE.Vector3(-W.cx,0,-W.cz));
+        const fitting = (profile:[number,number][]) =>
+          latheAt(profile,0,0,0,14).applyQuaternion(turn).translate(x,WALK_FLOOR+y+.86,z);
+        IRON_SMOOTH.push(fitting([[.035,0],[.035,.005],[.031,.01],[.03,.017],[.016,.025],[0,.025]]));
+        knobs.push(fitting([[.011,.021],[.012,.032],[.023,.037],[.025,.047],[.022,.054],[.018,.058],[0,.059]]));
+      } else knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
       // IMG_2537. A slim patterned inset surrounds the far mat on clay.
       // Provisional 60 mm pitch and shared lion design there. Retain
       // the ten larger tiles across the near landing in IMG_2523.
