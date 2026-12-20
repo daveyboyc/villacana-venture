@@ -1074,6 +1074,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if (kind==0. && abs(wp.y)<.001 && apronEdge>0.
       && northGrid.x>=20.099 && northGrid.x<20.30
       && northGrid.y>=.75 && northGrid.y<1.11) kind=1.;
+  // IMG_3173 and 2517. Continue the flush binder to the south
+  // kerb end, stopping under the lip and clear of the planted bed.
+  if (kind==0. && abs(wp.y)<.001 && apronEdge>0.
+      && northGrid.x>23.56 && northGrid.x<23.702
+      && northGrid.y>=.75 && northGrid.y<1.108) kind=1.;
   vec2 riseStart = p-uCervantesRise.xy;
   vec2 uphill = normalize(uCervantesRise.zw-uCervantesRise.xy);
   vec2 verge = vec2(dot(riseStart,uphill),dot(riseStart,vec2(-uphill.y,uphill.x)));
@@ -1370,6 +1375,24 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float chips=(vnoise2(p*83.)-.5)*resolved(.023);
       float binder=(vnoise2(p*13.)-.5)*resolved(.14);
       grit+=blend*(.94*chips+.35*binder);
+    }
+    // IMG_3173, 2517 and 2459. The grey stone continues across the
+    // apron. Follow the actual stair toe and both projecting plinths
+    // rather than widening the strip over the cut clay. Widths estimated.
+    if (abs(wp.y)<.001 && northGrid.x>20.099 && northGrid.x<23.702
+        && northGrid.y>.56 && northGrid.y<1.44) {
+      vec2 hall = p-uRectA[0].xy;
+      vec2 hallAxis = uRectA[0].zw;
+      float along = dot(hall,hallAxis);
+      float lateral = abs(dot(hall,vec2(-hallAxis.y,hallAxis.x)));
+      float pier = .17-length(max(vec2(-.32-along,1.535-lateral),vec2(0.)));
+      float tip = min(northGrid.y-.63,lateral-1.65);
+      float reach = max(max(pier,tip),along+.22);
+      float aa = clamp(.5*max(northPixel.x,northPixel.y),.003,.028);
+      border = max(border,smoothstep(-aa,aa,reach));
+      float fade = smoothstep(20.099,20.23,northGrid.x)*(1.-smoothstep(23.58,23.70,northGrid.x));
+      grit += fade*(.76*(vnoise2(p*83.)-.5)*resolved(.023)
+                  + .30*(vnoise2(p*13.)-.5)*resolved(.14));
     }
     if(west) {
       float stone=mix(.5,vnoise2(p*96.),resolved(.019));
