@@ -359,13 +359,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // Each stem enters the soil inside the terracotta lip.
     const tips: [THREE.Vector3,THREE.Vector3][] = [];
     const arms = south
-      ? [[-.105,-.271,1.18],[.13,-.20,.915],[-.126,-.10,1.217],[.15,.006,1.05],
-         [-.093,.204,1.26],[.117,.275,.982],[-.142,.163,.81],[-.103,-.113,.769]]
+      ? [[-.105,-.271,1.18],[.13,-.20,.976],[-.126,-.10,1.248],[.15,.006,1.116],
+         [-.093,.186,1.275],[.117,.275,.982],[-.142,.163,.81],[-.103,-.113,.769]]
       : [[.121,-.234,1.076],[-.125,-.262,.88],[.05,-.098,.822],[-.13,-.095,1.129],
-         [.14,.055,1.114],[-.104,.15,1.152],[-.060,.296,1.187],[.084,.24,.866]];
+         [.14,.044,1.165],[-.104,.15,1.198],[-.060,.296,1.187],[.084,.24,.866]];
     for (const [u,v,h] of arms) {
       const foot = point(.31*u,.34*v,.425);
-      const elbow = grow(foot,point(.59*u,.59*v,.52+(h-.72)*.355),range(wood,.012,.022));
+      const elbow = grow(foot,point(.59*u,.59*v,.52+(h-.72)*.355),range(wood,.014,.024));
       const arm = grow(elbow,point(u,v,h),.011);
       for (let j=0;j<7;j++) {
         // The lower side shoots cross between the upright leaders, filling
@@ -379,20 +379,37 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // Match the eleven draws of a clipped leaf so every later hedge
     // keeps the same twig placement, colour and wind index.
     const bud = new THREE.Vector3(), root = point(0,0,0);
+    // IMG_2521. Small fans of new growth on the tips, looser single
+    // leaves along the wood. Keep the larger shaded blades inside.
+    // Provisional node spacing, growth angles and size variation.
+    let fan = tips[0], node = 0, facing = 0;
     for (let i=0;i<1450*D;i++) {
-      const [a,b] = tips[Math.floor(shoots()*tips.length)];
-      bud.lerpVectors(a,b,.15+.85*(.83*shoots()+.17*shoots()));
-      const yaw = Math.atan2(bud.x-root.x,bud.z-root.z)+range(shoots,-1.22,1.22);
+      const branch = tips[Math.floor(shoots()*tips.length)];
+      const t = shoots(), s = shoots(), turn = range(shoots,-1.22,1.22);
+      const rank = i%9;
+      const spray = rank < 4;
+      if (rank === 0) {
+        fan = branch;
+        node = .48+.48*t;
+        facing = Math.atan2(fan[1].x-root.x,fan[1].z-root.z)+turn;
+      }
+      const [a,b] = spray ? fan : branch;
+      bud.lerpVectors(a,b,spray ? node+.038*(s-.5) : .15+.85*(.83*t+.17*s));
+      const yaw = spray ? facing+rank*1.72+.32*turn
+        : Math.atan2(bud.x-root.x,bud.z-root.z)+turn;
       const sun = THREE.MathUtils.smoothstep(bud.y-WALK_FLOOR,south ? .89 : .84,south ? 1.32 : 1.142);
-      const tilt = range(shoots,.58,2.68)-.32*sun;
+      const tilt = spray ? range(shoots,1.17,1.97)-.67*sun+.092*rank
+        : range(shoots,.58,2.68)-.32*sun;
       const tone = green(shoots,1).multiplyScalar(range(shoots,.34,.69)+sun*.15);
-      tone.r *= 1.36+.54*sun;
+      if (spray) tone.multiplyScalar(.93+.27*sun);
+      tone.r *= 1.36+.49*sun;
       tone.b *= .91;
       // A unit blade can sway by up to .06*sqrt(2.36) at full wind.
       // Leave 5 mm inside the .58 m exclusion and above the .498 m lip.
       const reach = (.575-Math.hypot(bud.x-root.x,bud.z-root.z))/1.094;
       place(leafS,bud.x,bud.y,bud.z,tilt,yaw,range(shoots,-1.19,1.19),
-        Math.min(range(shoots,.144,.194),reach,(bud.y-WALK_FLOOR-.503)/1.094),tone);
+        Math.min(spray ? range(shoots,.117,.179) : range(shoots,.155,.193),
+          reach,(bud.y-WALK_FLOOR-.503)/1.094),tone);
     }
   };
   potted(-1);

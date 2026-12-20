@@ -535,6 +535,26 @@ const INDIRECT = /* glsl */ `
   float gateBand = smoothstep(.81,3.35,station)*(1.-smoothstep(10.15,12.9,station));
   float lawn = gateBand*smoothstep(1.15-6.2*lowSun,7.6,station)
     *(1.-smoothstep(1.56,3.7+2.4*openEnd,lateral))*(1.-smoothstep(2.3,4.4,vPWorld.y));
+  // IMG_3170. The outer side of the white bed faces turf, away
+  // from the pale stone. At grazing incidence the west lawn returns
+  // less light than the open path. Provisional ground cosine and
+  // spread of scattered skylight. Preserve the high-sky response.
+  #if defined(ELENA_CROSSING) && defined(ELENA_RISE)
+    // Ground only. Leave the 1.11 m stone half-width, widened nose,
+    // pool link with its stone margin, and gate threshold untouched.
+    float stoneEdge = 1.11+.43*smoothstep(5.15,6.5,station);
+    float westTurf = smoothstep(stoneEdge,2.85,offsetFromGate)
+      *smoothstep(1.17,3.1,station)*(1.-smoothstep(9.25,10.42,station));
+    lawn *= 1.-westTurf*lowSun*(1.-max(0.,uSunDir.y));
+  #elif defined(ELENA_JAMB)
+    // addGateBed spans stations 6.94 to 10.50. Wrap the return
+    // around its rounded toe, keeping the path-facing side bright.
+    float gateBed = smoothstep(6.84,6.94,station)*(1.-smoothstep(10.50,10.61,station))
+      *smoothstep(1.14,1.20,offsetFromGate)*(1.-smoothstep(1.85,1.95,offsetFromGate))
+      *(1.-smoothstep(.50,.56,vPWorld.y));
+    float outerFace = max(0.,dot(vPNormal.xz,vec2(-.88253,.47025)));
+    lawn *= 1.-gateBed*outerFace*lowSun*(1.-max(0.,uSunDir.y));
+  #endif
   float facingSun=max(0.,dot(nWorld,uSunDir));
   #ifdef ELENA_BARK
     // IMG_3170. Only the leaning yucca has negative radial UVs. At

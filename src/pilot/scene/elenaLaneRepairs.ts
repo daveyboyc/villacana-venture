@@ -418,7 +418,7 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   cap(B.stucco,.832,.853,[centre-.564,centre+.564,1.858,1.925],
     [centre-.563,centre+.563,1.882,1.925]);
   // Shallow white reveals ahead of the louvres, retaining the
-  // established shutter plane, 44 slat profiles and through gaps.
+  // established shutter frame and the backed gaps between the slats.
   for(const a of [-.474,.438])
     bay(B.painted,a,a+.036,1.822,1.929,1.403,2.486);
   bay(B.painted,-.438,.438,1.823,1.927,2.429,2.487);
@@ -519,21 +519,24 @@ function addGrilleShutter(group: THREE.Group, f: Frame): void {
       const u = grilleStation+offset;
       if (y>1.404) underside(wood,f,y,u-.172,u+.172,1.852,1.896);
     }
-    for (let k=0;k<22;k++) {
-      wood.seed = 1+k+(offset>0 ? 22 : 0);
-      const y=1.456+.039*k+(k>=11?.052:0);
-      // Keep the 34 mm rise in each 39 mm pitch. The upper leading
-      // corner is eased within that profile. Ends embed in the stiles.
+    // IMG_2461. About fifteen blades below the middle rail. Estimate
+    // the same rhythm above it. Start each bank 4.5 mm above its rail
+    // so the first blade never shares a face with the rail below.
+    for (const bank of [0,1]) for (let k=0;k<15;k++) {
+      wood.seed = 1+k+15*bank+(offset>0 ? 30 : 0);
+      const y=1.4595+.486*bank+.0287*k;
+      // Set the eased lip 6 mm behind the stiles. The ends embed
+      // 2 mm in the stiles and the heel 4 mm in the opaque backing.
       const edge = (side: number, depth: number, h: number): V3 => {
-        const [x,z] = toWorld(f,grilleStation+offset+side*.174,1.852+depth);
+        const [x,z] = toWorld(f,grilleStation+offset+side*.174,1.859+depth);
         return [x,y+h,z];
       };
       const strip = (d0: number, h0: number, d1: number, h1: number) =>
         wood.quad(edge(1,d0,h0),edge(-1,d0,h0),edge(-1,d1,h1),edge(1,d1,h1));
-      strip(0,0,0,.007);
-      strip(0,.007,.003,.0115);
-      strip(.003,.0115,.048,.034);
-      strip(.048,.024,0,0);
+      strip(0,0,0,.005);
+      strip(0,.005,.0025,.0075);
+      strip(.0025,.0075,.041,.025);
+      strip(.041,.0175,0,0);
     }
   }
   const finish = pilotMaterial({
