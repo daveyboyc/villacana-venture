@@ -1845,7 +1845,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     return s;
   }` : ""}
   float n = fbm3(wp * 7.0);
-  float chip = smoothstep(0.68, 0.74, fbm3(wp * 23.0 + 3.0));
+  float wear = fbm3(wp * 23.0 + 3.0);
+  // IMG_2522, 2537, 2692. Only the small Elena grille rods carry
+  // this UV marker. Provisional rubbed green paint and dull bare metal.
+  if (uv.x < -511.5) {
+    float scuff = smoothstep(.61,.83,wear);
+    vec3 paint = mix(uIron,vec3(.026,.056,.045),.46);
+    s.albedo = mix(paint*(.76+.51*n),vec3(.062,.065,.054),.52*scuff);
+    s.rough = .53+.16*scuff;
+    s.height = .00018*n-.00009*scuff;
+    return s;
+  }
+  float chip = smoothstep(0.68, 0.74, wear);
   vec3 c = uIron * (0.8 + 0.4 * n);
   c = mix(c, vec3(0.16, 0.07, 0.035), chip);
   s.albedo = c;

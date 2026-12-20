@@ -1519,10 +1519,17 @@ export function buildArchitecture(M: Mats): Architecture {
       }
       const rod = northWestBay ? .008 : .011;
       const span = northWestBay ? .276 : .36;
+      // Tag just these rods in their shared iron batches. The rounded
+      // feet, knobs, lights and other railings keep their usual finish.
+      const addRod = (bar: THREE.CylinderGeometry) => {
+        const uv = bar.getAttribute("uv");
+        for (let i=0;i<uv.count;i++) uv.setX(i,-512);
+        bars.push(bar);
+      };
       for (const off of northWestBay ? [-.044, .044] : [-0.11, 0, 0.11]) {
         // Rounded bars reflect the opposite wall along their edges.
         const [vx,vz] = toWorld(W,mid+off,side*(WALK_HW+depth-(northWestBay ? .03 : .034)));
-        bars.push(new THREE.CylinderGeometry(rod,rod,span,10).translate(vx,WALK_FLOOR+y+grilleY,vz));
+        addRod(new THREE.CylinderGeometry(rod,rod,span,10).translate(vx,WALK_FLOOR+y+grilleY,vz));
         // Round feet anchor the grille to the door outside the glazing.
         for (const y0 of northWestBay ? [grilleY-.126,grilleY+.126] : [1.19,1.53]) {
           const [x,z] = toWorld(W,mid+off,side*(WALK_HW+depth-.023));
@@ -1531,7 +1538,7 @@ export function buildArchitecture(M: Mats): Architecture {
         const [hx,hz] = toWorld(W,mid,side*(WALK_HW+depth-(northWestBay ? .044 : .051)));
         const across = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(W.ax,0,W.az));
         const cross = northWestBay ? .008 : .01;
-        bars.push(new THREE.CylinderGeometry(cross,cross,span,10)
+        addRod(new THREE.CylinderGeometry(cross,cross,span,10)
           .applyQuaternion(across).translate(hx,WALK_FLOOR+y+grilleY+off,hz));
       }
       if (northWestBay) {
