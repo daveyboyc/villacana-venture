@@ -1295,35 +1295,62 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
-  // IMG_2203 and 2538: the toe is clipped low, exposing the soil
-  // and the slim shrub beside the tree. Stay behind the existing rim.
-  const toe = mulberry32(2538);
+  // IMG_2203, 2456 and 2538. Low clipped edging with a clear strip
+  // of soil to the wall planting. Heights and pruning are provisional.
+  const toe = mulberry32(2538), edging = mulberry32(2456);
+  const clippedToe = (c: number, front: boolean, cut: number) => {
+    const a = front ? -2.522 + range(edging,-.01,.01) : -3.195;
+    const [x,z] = toWorld(WALK,a + .009*c,c);
+    const h = front ? range(toe,.158,.177) : range(toe,.135,.235);
+    trunk(x,0,z,x,h*cut,z,.012,.006,eastWood);
+    const sc = front ? hedgeS : leafS, start = sc.mats.length;
+    // Compress the original shell and the sockets together, keeping
+    // the leaf counts (and subsequent wind IDs) at every density.
+    const width = front ? .83 : .51;
+    const leafScale = new THREE.Vector3();
+    leafBall(x,h,z,front ? range(edging,.146,.162) : .17,front ? 91 : 48,1,sc,.048,undefined,toe);
+    cores[cores.length-1].translate(-x,0,-z).scale(width,cut,width).translate(x,0,z);
+    for (let j = start; j < sc.mats.length; j++) {
+      const p = sc.mats[j].elements;
+      const top = THREE.MathUtils.smoothstep(p[13],.13,.27);
+      p[12] = x + (p[12]-x)*width;
+      p[13] *= cut;
+      p[14] = z + (p[14]-z)*width;
+      const scale = Math.min(1,p[13]/(.053*1.25));
+      if (scale < 1) sc.mats[j].scale(leafScale.setScalar(scale));
+      sc.cols[j].multiplyScalar(.57 + .69*top);
+      sc.cols[j].r *= 1.24 + .51*top;
+    }
+  };
   for (let i = 0; i < 22; i++) {
-    const c = 2.45 - i * .228;
-    const [x,z] = toWorld(WALK, -2.49 + .01*c, c);
-    const h = range(toe,.275,.33);
-    trunk(x,0,z,x,h,z,.022,.012,eastWood);
-    leafBall(x,h,z,.166,91,1,hedgeS,.061,undefined,toe);
-    const [bx,bz] = toWorld(WALK,-3.18 + .01*c,c);
-    trunk(bx,0,bz,bx,.145,bz,.014,.007,eastWood);
-    leafBall(bx,range(toe,.135,.235),bz,.17,48,1,leafS,.081,undefined,toe);
+    const c = 2.39 - i * .226 + range(edging,-.016,.016);
+    const shoulder = THREE.MathUtils.smoothstep(Math.abs(c),.54,1.64);
+    clippedToe(c,true,range(edging,.15,.34)+.42*shoulder);
+    clippedToe(c,false,range(edging,.28,.62));
   }
-  // IMG_2203: provisional fan of stems with a dense lower skirt, leaving
-  // the bed soil around the tree visible. Separate seeds keep the forks
-  // anchored to the same positions at every leaf density.
-  const shrub = mulberry32(22032);
-  const [sx,sz] = toWorld(WALK,-2.96,.36);
-  for (let j = 0; j < 8; j++) {
-    const a = range(shrub,-3.05,-2.82), c = .045 + j * .084;
+
+  // Several bare forks are visible beneath the open spray beside the
+  // pollard. Keep their structure independent of the leaf density.
+  const shrub = mulberry32(22032), buds = mulberry32(25381);
+  const bud = new THREE.Vector3();
+  for (const [a,c,y] of [[-2.85,.086,.63],[-2.90,.31,.94],[-2.81,.48,.74],[-2.96,.71,.68]]) {
+    const [sx,sz] = toWorld(WALK,range(shrub,-2.955,-2.84),.36 + (c-.36)*.36);
     const [tx,tz] = toWorld(WALK,a,c);
-    const y = range(shrub,.68,.85) - .28 * Math.abs(c - .38);
-    trunk(sx,0,sz,tx,y,tz,.017,.006,eastWood);
-    for (let k = 0; k < 3; k++) {
-      const t = .33 + k * .23;
-      const [x,z] = toWorld(WALK,a + range(shrub,-.055,.078),c + range(shrub,-.045,.045));
-      const h = y * t + .105;
-      trunk(sx+(tx-sx)*t,y*t,sz+(tz-sz)*t,x,h,z,.006,.002,eastWood);
-      leafBall(x,h,z,range(shrub,.112,.156),52,k === 2 ? 2 : 1,leafS,.084,undefined,toe);
+    trunk(sx,0,sz,tx,y,tz,.014,.003,eastWood);
+    for (let k = 0; k < 6; k++) {
+      const t = .38 + k*.101;
+      const start = new THREE.Vector3(sx+(tx-sx)*t,y*t,sz+(tz-sz)*t);
+      const da = range(shrub,-.115,.095);
+      const dc = (k%2 ? -1 : 1)*range(shrub,.085,.19);
+      const tip = start.clone().add(new THREE.Vector3(da*WALK.ax+dc*WALK.cx,range(shrub,.075,.185),da*WALK.az+dc*WALK.cz));
+      trunk(start.x,start.y,start.z,tip.x,tip.y,tip.z,.004,.0015,eastWood);
+      for (let i = 0; i < Math.round(52*D); i++) {
+        bud.lerpVectors(start,tip,range(buds,.17,1));
+        const tone = green(buds,2).multiplyScalar(range(buds,.53,1.14));
+        tone.b *= 1.29;
+        place(leafS,bud.x,bud.y,bud.z,range(buds,.35,2.18),i*2.4 + k,
+          range(buds,-.65,.65),range(buds,.046,.093),tone);
+      }
     }
   }
 
