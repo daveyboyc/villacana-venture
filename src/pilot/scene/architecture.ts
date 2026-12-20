@@ -1417,7 +1417,19 @@ export function buildArchitecture(M: Mats): Architecture {
     const start = bays[0] - half, endBay = bays[1] + half;
     for (const [lo, hi] of [[0, start], [bays[0] + half, left - 0.1], [right + 0.1, bays[1] - half],
         [endBay, win - 0.44], [win + 0.44, wl]]) {
-      box(B.painted, lo, hi, -BAY_DEPTH - 0.06, 0, -WALK_FLOOR, 2.65);
+      if (side < 0 && lo === 0) {
+        // IMG_2459, 2203 and 2538. The first tread runs up to the solid
+        // pier. Above the second a white cheek carries a plain clay strip
+        // flush with the hall floor. Recess into the plaster, keeping the
+        // stair width, wall backing and entrance jamb. Dimensions provisional.
+        const pier = risers[1], jamb = hi-.16, inset = .18;
+        const back = -BAY_DEPTH-.06;
+        box(B.painted, lo, pier, back, 0, -WALK_FLOOR, 2.65);
+        box(B.painted, pier, jamb, back, -inset, -WALK_FLOOR, 2.65);
+        box(B.painted, jamb, hi, back, 0, -WALK_FLOOR, 2.65);
+        box(B.painted, pier, jamb, -inset, 0, -WALK_FLOOR, -.008);
+        box(B.terra, pier, jamb, -inset, 0, -.008, 0);
+      } else box(B.painted, lo, hi, -BAY_DEPTH - 0.06, 0, -WALK_FLOOR, 2.65);
     }
     // One white edge along the raised terracotta thresholds.
     box(sill, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
