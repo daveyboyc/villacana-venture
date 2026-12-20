@@ -1642,13 +1642,13 @@ export function buildArchitecture(M: Mats): Architecture {
       }
     }
     // The slots expose the dark seat, never the lawn under it.
-    fbox(B.ironB,GATE,-3.45,-3.19,-.34,-.10,-.004,.002);
+    fbox(B.ironB,GATE,-3.45,-3.19,-.39,-.15,-.004,.002);
     B.ironB.seed=-3171;
-    for (const c of [-.34,-.114])
+    for (const c of [-.39,-.164])
       fbox(B.ironB,GATE,-3.45,-3.19,c,c+.014,.002,.005);
     for (let j=0;j<9;j++) {
       const u=-3.45+.03*j;
-      fbox(B.ironB,GATE,u,u+.02,-.326,-.114,.002,.005);
+      fbox(B.ironB,GATE,u,u+.02,-.376,-.164,.002,.005);
     }
     B.ironB.seed=lidSeed;
     for (const point of gateSpec.points) {

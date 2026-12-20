@@ -307,7 +307,7 @@ IMG_3167 shows a different pool entrance about 36 m away. For the path immediate
 | Fixture | Distance | Offset | Estimated size |
 | --- | ---: | ---: | --- |
 | Checker cover | −3.20 ± 0.45 | −0.73 ± 0.20 | 0.68 m square |
-| Grille beside cover | −3.32 | −0.22 | 0.26 × 0.24 m |
+| Grille beside cover | −3.32 | −0.27 | 0.26 × 0.24 m |
 | Framed cover | −6.68 ± 0.60 | −0.86 ± 0.25 | 0.62 m square |
 
-The lane and gate axes differ slightly. Projecting the three positions back to lane coordinates gives offsets of about −0.85, −0.35 and −1.11 m. The metal is recessed into the existing plane with a maximum projection of 5 mm. Colour, key slots, checker pitch and bar spacing are inferred. Replace these estimates if measured references become available. No change to the ground shader, path network, lawn margins, deck or collision surfaces. The distant view through the gate still requires separate review.
+The lane and gate axes differ slightly. Projecting the three positions back to lane coordinates gives offsets of about −0.85, −0.40 and −1.11 m. The slot frame meets the eastern lid at its lane-facing edge. The metal is recessed into the existing plane with a maximum projection of 5 mm. Colour, key slots, checker pitch and bar spacing are inferred. Replace these estimates if measured references become available. No change to the ground shader, path network, lawn margins, deck or collision surfaces. The distant view through the gate still requires separate review.
