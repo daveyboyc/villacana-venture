@@ -1517,6 +1517,34 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     }
   } else if (kind > 3.5) {
     c = lawn(p, rough, h);
+    // IMG_3170. Short, sun-bleached grass on the gate approach only.
+    // Provisional clump scales. Keep the pool link, deck and all
+    // stone edges on their existing surfaces.
+    if (abs(wp.y)<.001 && garden<-.18 && garden> -8.43 && abs(gateSide)<2.75) {
+      float verge = smoothstep(.18,.86,-garden)*(1.-smoothstep(7.46,8.43,-garden))
+        *(1.-smoothstep(1.98,2.75,abs(gateSide)))*smoothstep(2.45,3.30,northGrid.x)
+        *smoothstep(uDeck.y+.35,uDeck.y+1.,p.x);
+      // The receding view resolves much more across the lane than
+      // along it. Filter both axes before revealing the finer blades.
+      vec2 field = northGrid;
+      float coarse = (vnoise2(field*vec2(7.,12.))-.5)*resolved(.17);
+      float stalk = (vnoise2(field*vec2(9.,36.)+.28*coarse)-.5)
+        *(1.-smoothstep(.54,1.30,max(9.*northPixel.x,36.*northPixel.y)));
+      float tuft = (vnoise2(field*vec2(33.,79.)-.34*stalk)-.5)
+        *(1.-smoothstep(.51,1.21,max(33.*northPixel.x,79.*northPixel.y)));
+      float blade = (vnoise2(p*vec2(149.,86.))-.5)*resolved(.014);
+      float straw = clamp(.33+.46*coarse+.56*tuft,.04,.69);
+      vec3 turf = mix(c*vec3(1.03,.99,1.24),vec3(.26,.244,.146),straw);
+      turf *= max(.34,1.02+.57*coarse+1.33*stalk+.87*tuft+.67*blade);
+      // Dust and exposed roots break up the lawn side of the joint.
+      float wear = mix(.5,vnoise2(field*vec2(7.,29.)+1.9),
+        1.-smoothstep(.65,1.30,max(7.*northPixel.x,29.*northPixel.y)));
+      float joint = clayEdge-.36;
+      float edge = 1.-smoothstep(.002,.024+.116*wear,northPixel.y*.18+joint-.057*stalk);
+      turf = mix(turf,vec3(.269,.194,.123)*(.95+.91*stalk+.55*tuft),.85*edge);
+      c = mix(c,turf,verge);
+      h += verge*(.004*coarse+.006*stalk+.004*tuft+.002*blade-.003*edge);
+    }
   } else {
     float n = fbm2(p * 3.5);
     // bark-mulched bed with low green moss and fallen leaves, never a black void
