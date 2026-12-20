@@ -576,6 +576,17 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   float worn = exposed*(.43+.45*grain);
   s.albedo = mix(vec3(.10,.061,.040),vec3(.24,.20,.177),worn)*(.83+.38*grain);
   s.albedo=mix(s.albedo,vec3(dot(s.albedo,vec3(.2126,.7152,.0722))),.23);
+  // IMG_2461. A cooler return from the open lane reaches the timber
+  // between the projecting blades. The slat lips already receive a
+  // stronger return than the backing. Keep the relief at the stiles.
+  float sky = uBounce*smoothstep(.19,.64,uSunDir.y)
+    *(.77+.23*smoothstep(1.44,2.28,wp.y));
+  bool backing = vPSeed < -.5;
+  float recess = backing ? 1. : (slat ? 1.-edge : .18);
+  // Provisional faded stain in diffuse daylight. The shared bay
+  // lighting also reads ao on the slats, so limit the leading edge.
+  s.albedo *= 1.+sky*(vec3(.16,.32,.55)+vec3(.40,.48,.61)*recess);
+  s.ao *= 1.+sky*(backing ? .95 : .17+.38*recess);
   s.rough = .57+.16*grain;
   s.height = .00045*grain;
   return s;
