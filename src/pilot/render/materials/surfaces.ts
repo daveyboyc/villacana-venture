@@ -1389,8 +1389,10 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float tip = min(northGrid.y-.63,lateral-1.65);
       float reach = max(max(pier,tip),along+.22);
       float aa = clamp(.5*max(northPixel.x,northPixel.y),.003,.028);
-      border = max(border,smoothstep(-aa,aa,reach));
-      float fade = smoothstep(20.099,20.23,northGrid.x)*(1.-smoothstep(23.58,23.70,northGrid.x));
+      // Ease both the edge filter and the grain into the lane margin
+      // beyond the cut tiles. Keep the full width against the plinth.
+      float fade = smoothstep(20.099,20.23,northGrid.x)*(1.-smoothstep(23.62,23.702,northGrid.x));
+      border = mix(border,max(border,smoothstep(-aa,aa,reach)),fade);
       grit += fade*(.76*(vnoise2(p*83.)-.5)*resolved(.023)
                   + .30*(vnoise2(p*13.)-.5)*resolved(.14));
     }
