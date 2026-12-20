@@ -359,18 +359,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // Each stem enters the soil inside the terracotta lip.
     const tips: [THREE.Vector3,THREE.Vector3][] = [];
     const arms = south
-      ? [[-.16,-.26,.89],[.14,-.198,1.156],[-.11,-.11,1.13],[.16,.054,1.24],
-         [-.08,.18,1.29],[.127,.242,1.096],[-.155,.236,.86],[-.109,-.064,.733]]
-      : [[.13,-.26,1.018],[-.146,-.277,.855],[.056,-.105,1.092],[-.16,-.074,.941],
-         [.144,.036,1.035],[.03,.146,1.068],[-.073,.317,1.187],[.123,.297,.842]];
+      ? [[-.105,-.271,1.18],[.13,-.20,.915],[-.126,-.10,1.217],[.15,.006,1.05],
+         [-.093,.204,1.26],[.117,.275,.982],[-.142,.163,.81],[-.103,-.113,.769]]
+      : [[.121,-.234,1.076],[-.125,-.262,.88],[.05,-.098,.822],[-.13,-.095,1.129],
+         [.14,.055,1.114],[-.104,.15,1.152],[-.060,.296,1.187],[.084,.24,.866]];
     for (const [u,v,h] of arms) {
       const foot = point(.31*u,.34*v,.425);
       const elbow = grow(foot,point(.59*u,.59*v,.52+(h-.72)*.355),range(wood,.012,.022));
       const arm = grow(elbow,point(u,v,h),.011);
       for (let j=0;j<7;j++) {
-        const angle = j*2.4+wood(), rise = range(wood,-.18,.153);
-        const base = elbow.clone().lerp(arm,range(wood,.26,.97));
-        const end = point(u+.096*Math.cos(angle),v+.114*Math.sin(angle),Math.max(.662,h+rise));
+        // The lower side shoots cross between the upright leaders, filling
+        // the shoulders without covering the fan of wood at the north lip.
+        const angle = j*2.4+wood(), rise = range(wood,-.11,.12);
+        const base = elbow.clone().lerp(arm,range(wood,.10,.72));
+        const end = point(u+.096*Math.cos(angle),v+.135*Math.sin(angle),Math.max(.709,h+rise));
         tips.push([base,grow(base,end,.0045)]);
       }
     }
@@ -379,18 +381,18 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const bud = new THREE.Vector3(), root = point(0,0,0);
     for (let i=0;i<1450*D;i++) {
       const [a,b] = tips[Math.floor(shoots()*tips.length)];
-      bud.lerpVectors(a,b,.14+.86*Math.max(shoots(),shoots()));
+      bud.lerpVectors(a,b,.15+.85*(.83*shoots()+.17*shoots()));
       const yaw = Math.atan2(bud.x-root.x,bud.z-root.z)+range(shoots,-1.22,1.22);
       const sun = THREE.MathUtils.smoothstep(bud.y-WALK_FLOOR,south ? .89 : .84,south ? 1.32 : 1.142);
-      const tilt = range(shoots,.85,2.58)-.45*sun;
-      const tone = green(shoots,1).multiplyScalar(range(shoots,.35,.71)+sun*.24);
-      tone.r *= 1.32+1.24*sun;
+      const tilt = range(shoots,.58,2.68)-.32*sun;
+      const tone = green(shoots,1).multiplyScalar(range(shoots,.34,.69)+sun*.15);
+      tone.r *= 1.36+.54*sun;
       tone.b *= .91;
       // A unit blade can sway by up to .06*sqrt(2.36) at full wind.
-      // Leave 5 mm inside the .58 m exclusion around each pot.
+      // Leave 5 mm inside the .58 m exclusion and above the .498 m lip.
       const reach = (.575-Math.hypot(bud.x-root.x,bud.z-root.z))/1.094;
       place(leafS,bud.x,bud.y,bud.z,tilt,yaw,range(shoots,-1.19,1.19),
-        Math.min(range(shoots,.102,.174),reach),tone);
+        Math.min(range(shoots,.144,.194),reach,(bud.y-WALK_FLOOR-.503)/1.094),tone);
     }
   };
   potted(-1);
