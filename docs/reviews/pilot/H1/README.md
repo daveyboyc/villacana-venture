@@ -401,3 +401,9 @@ IMG_2456 and IMG_2458 show a flared tree foot, pruning marks and a change of con
 Check the dry grass from both covers and across the garden towards the gate. In IMG_3170 the fringe has short, broken tufts. The grain, the proportion of dry grass and its falloff before the lawn are provisional. Inspect at both speeds for streaks and shimmer.
 
 IMG_2458 shows clipped growth continuing across the east bed. Lateral shoots and individual clump widths are inferred. Inspect from the hall and the lane for open soil at the tree foot, continuous growth at the rear and clearance below moving leaves. The stems must remain rooted without protruding through the edging.
+
+### Grille paint and southwest door · provisional
+
+Use IMG_2537 for the darker north-west door. IMG_2522, IMG_2692 and IMG_2813 appear to show the same lighter door with two flat green bars each way. The knob and threshold pattern suggest the south-west position. Treat the location, mitre, 15 mm bar stock, four welded crossings and support depths as estimates. Keep the two eastern grille patterns provisional. Do not assume that repeated views of a single door identify every door.
+
+Judge timber grain and iron wear from the floor and both jambs. The colour, grain direction and edge wear are inferred from the closest views. Verify that the bars sit on the leaf without bright orange marks, the glazing is enclosed and the unlettered plaques stay blank.

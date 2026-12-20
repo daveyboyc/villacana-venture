@@ -1487,9 +1487,10 @@ export function buildArchitecture(M: Mats): Architecture {
       }
       leaf.seed = priorSeed;
       // IMG_2537 shows two rods each way on a smaller, dark-rimmed light.
-      // Keep the other three doors unchanged. All offsets are provisional.
+      // Keep the two eastern doors unchanged. All offsets are provisional.
       // Estimate the centre above the threshold from the knob and arch.
       // The NW rods are almost black here, like their rounded feet.
+      const southWestBay = side < 0 && mid === bays[1];
       const grilleY = northWestBay ? 1.52 : 1.36;
       const bars = northWestBay ? IRON_SMOOTH : grilleRods;
       // IMG_2537 and 2692. Return the projecting rails and glass to
@@ -1519,6 +1520,24 @@ export function buildArchitecture(M: Mats): Architecture {
         under(B.glass,-.089,.089,.019,.021,grilleY-.093);
         under(B.ironB,-.096,.096,.017,.019,grilleY-.1);
         under(B.ironB,-.004,0,.016,.017,grilleY-.1);
+      } else if (southWestBay) {
+        // IMG_2522, 2692 and 2813. Provisional mitred timber lip.
+        // Positive local z faces the hall on this side.
+        const ring = (w:number,d:number) => [[-w,-w],[w,-w],[w,w],[-w,w]].map(([u,v]) => {
+          const [x,z] = toWorld(W,mid+u,-WALK_HW-depth+d);
+          return [x,WALK_FLOOR+y+grilleY+v,z] as [number,number,number];
+        });
+        let last = ring(.095,.008);
+        for (const [w,d] of [[.095,.027],[.091,.031],[.058,.022],[.056,.019]]) {
+          const next = ring(w,d);
+          for (let i=0;i<4;i++) {
+            const j=(i+1)%4;
+            leaf.quad(last[i],last[j],next[j],next[i]);
+          }
+          last = next;
+        }
+        face(B.glass,-.057,.057,.008,.020,grilleY-.057,grilleY+.057);
+        under(B.glass,-.057,.057,.017,.020,grilleY-.057);
       } else {
         face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
         under(B.glass,-.117,.117,.017,.02,1.23);
@@ -1527,12 +1546,35 @@ export function buildArchitecture(M: Mats): Architecture {
       const span = northWestBay ? .276 : .36;
       // Tag just these rods in their shared iron batches. The rounded
       // feet, knobs, lights and other railings keep their usual finish.
-      const addRod = (bar: THREE.CylinderGeometry) => {
+      const addRod = (bar: THREE.BufferGeometry) => {
         const uv = bar.getAttribute("uv");
         for (let i=0;i<uv.count;i++) uv.setX(i,-512);
         bars.push(bar);
       };
-      for (const off of northWestBay ? [-.044, .044] : [-0.11, 0, 0.11]) {
+      if (southWestBay) {
+        // One continuous welded face at the four crossings. Provisional
+        // 15 mm stock with softened edges and short returns into timber.
+        const [x,z] = toWorld(W,mid,-WALK_HW-depth);
+        const basis = new THREE.Matrix4().makeBasis(new THREE.Vector3(W.ax,0,W.az),
+          new THREE.Vector3(0,1,0),new THREE.Vector3(W.cx,0,W.cz))
+          .setPosition(x,WALK_FLOOR+y+grilleY,z);
+        const r=.045, a=r-.0068, b=r+.0068, tip=.1343;
+        const rim: THREE.Vector2[] = [];
+        for (let i=0;i<4;i++) {
+          for (const [u,v] of [[-b,-b],[-b,-tip],[-a,-tip],[-a,-b],[a,-b],[a,-tip],[b,-tip]]) {
+            rim.push(new THREE.Vector2(u,v).rotateAround(new THREE.Vector2(),i*Math.PI/2));
+          }
+        }
+        const shape = new THREE.Shape(rim);
+        shape.holes.push(new THREE.Path().moveTo(-a,-a).lineTo(-a,a).lineTo(a,a).lineTo(a,-a).closePath());
+        addRod(new THREE.ExtrudeGeometry(shape,{depth:.0136,bevelSize:.0007,bevelThickness:.0007,
+          bevelSegments:1}).translate(0,0,.0357).applyMatrix4(basis));
+        for (const u of [-r,r]) for (const v of [-.127,.127]) {
+          for (const [dx,dy] of [[u,v],[v,u]]) {
+            addRod(new THREE.BoxGeometry(.012,.012,.02).translate(dx,dy,.026).applyMatrix4(basis));
+          }
+        }
+      } else for (const off of northWestBay ? [-.044, .044] : [-0.11, 0, 0.11]) {
         // Rounded bars reflect the opposite wall along their edges.
         const [vx,vz] = toWorld(W,mid+off,side*(WALK_HW+depth-(northWestBay ? .03 : .034)));
         addRod(new THREE.CylinderGeometry(rod,rod,span,10).translate(vx,WALK_FLOOR+y+grilleY,vz));
