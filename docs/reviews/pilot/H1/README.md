@@ -328,3 +328,9 @@ IMG_3170 shows a curved white planter on the right of the return view, low growt
 - IMG_2520 and IMG_2202 suggest a stronger return from the sunlit court onto the clay and facing plaster. The daylight mask, reach and colour are estimates. The two front pots have distinct woody crowns based on IMG_2520, 2519 and 2690. Exact branches, pruning, heights and colours are inferred. Keep H1 locked and compare from the arch itself.
 - For the supplemental IMG_2520 comparison only, estimate a WALK station of 0.532 m, offset −0.164 m, yaw 242.68°, pitch −15.39°, eye 1.455 m above the local tread and 64.75° vertical field. The floor mosaic, shutter and arch corners cannot all be aligned precisely in this fit.
 - Retain both west flower sprays at the grille across presets. If a procedural draw omitted a spray, the fallback uses its estimated Performance root. On the reverse gate fork, keep the growing tips back from the lawn by an additional 40 mm at their longest reach. The precaution includes leaf motion at higher densities.
+
+### Repeat checks beside the grille and crossing
+
+- IMG_2461 shows a warm olive hedge, scattered pale leaves and lighter timber between dark green rails. Keep the leaf bases attached, soften the blue cast of the near bed and let the gaps between shutter blades receive reflected light. The timber response is provisional. Review from below as well as from the front.
+- IMG_2800 and IMG_2967 show overlapping fans below the sign. The number, height and position of shoots at the corner are estimates. Inspect the full return and both sides of the drain with the sun low.
+- Keep the hall shrubs within 575 mm of their root centres including tip movement. The red ramp now has an explicit leading face check. In the original geometry all 15 low probes missed. The new face must be within 0.1 mm of the starting station at every sample.
