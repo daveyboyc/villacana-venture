@@ -509,17 +509,17 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
     for (let i=0;i<6;i++)
       stems.quad(ring(p,radius,i),ring(p,radius,i+1),ring(q,tip,i+1),ring(q,tip,i));
   };
-  const spray = (a: THREE.Vector3,b: THREE.Vector3) => {
+  const spray = (a: THREE.Vector3,b: THREE.Vector3, cane=false) => {
     stem(a,b,.007,.002);
     for (let i=0;i<9;i++) {
       const p = a.clone().lerp(b,.20+.10*i);
       const angle = i*2.4+random()*.5;
-      const dir = new THREE.Vector3(Math.cos(angle),random()-.53,Math.sin(angle)).normalize();
+      const dir = new THREE.Vector3(Math.cos(angle),random()-(cane ? .87 : .53),Math.sin(angle)).normalize();
       const rot = new THREE.Quaternion().setFromUnitVectors(up,dir);
       rot.multiply(new THREE.Quaternion().setFromAxisAngle(up,random()*Math.PI));
-      const size=.061+.047*random();
+      const size=cane ? .072+.057*random() : .061+.047*random();
       leaves.push(new THREE.Matrix4().compose(p,rot,new THREE.Vector3(size,size,size)));
-      colours.push(new THREE.Color(.066,.147,.031).multiplyScalar(.58+random()*.83));
+      colours.push((cane ? new THREE.Color(.027,.056,.036) : new THREE.Color(.066,.147,.031)).multiplyScalar(.58+random()*.83));
     }
   };
   // IMG_2461. The old trunk divides beside the sill. The inner limb
@@ -546,26 +546,43 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
       const p=rings[i-1], q=rings[i];
       for (let j=0;j<10;j++) stems.quad(p[j],p[(j+1)%10],q[(j+1)%10],q[j]);
     }
+    // Close the pruned ends and the root with the actual end rings.
+    for (const end of [0,steps]) {
+      const axis = curve.getTangent(end/steps).multiplyScalar(end ? 1 : -1).toArray();
+      const mid = stems.vertex(knots[end].toArray(),axis,0,0);
+      const rim = rings[end].map(v=>stems.vertex(v,axis,v[0],v[2]));
+      for (let j=0;j<10;j++) {
+        const k = (j+1)%10;
+        stems.tri(mid,rim[end ? j : k],rim[end ? k : j]);
+      }
+    }
     return knots;
   };
   const fork = pos(28.33,1.875,1.015);
-  const main = bough([pos(28.28,1.83,0),pos(28.29,1.87,.48),pos(28.31,1.89,.82),
+  const main = bough([pos(28.28,1.83,-.012),pos(28.29,1.87,.48),pos(28.31,1.89,.82),
     fork,pos(28.43,1.84,1.19),pos(28.47,1.79,1.36),pos(28.46,1.81,1.58),
     pos(28.41,1.84,1.74),pos(28.34,1.87,1.88)],.064,.026);
   const limbs = [
     bough([fork,pos(28.27,1.89,1.14),pos(28.20,1.87,1.23),
       pos(28.03,1.85,1.26),pos(27.79,1.82,1.39)],.044,.019),
-    bough([main[24],pos(28.49,1.77,1.24),pos(28.53,1.73,1.37)],.022,.006),
+    bough([main[24],pos(28.413,1.78,1.239),pos(28.352,1.73,1.368)],.022,.006),
     bough([main[48],pos(28.23,1.86,1.93),pos(28.06,1.85,2.04),
       pos(27.94,1.82,2.18),pos(27.81,1.81,2.42)],.029,.012),
     bough([main[43],pos(28.43,1.78,1.96),pos(28.39,1.76,2.11),pos(28.32,1.79,2.32)],.019,.005),
     bough([main[17],pos(28.33,1.78,.99),pos(28.24,1.77,1.15)],.015,.005)
   ];
+  // IMG_2461. The dark leaf clusters hang outside the outermost
+  // ironwork. Give each shoot room for the leaf length and sway.
+  const train = (p:THREE.Vector3,offset:THREE.Vector3) => {
+    const q=p.clone().add(offset);
+    const [s,c]=toLocal(f,q.x,q.z);
+    spray(p,pos(Math.min(s,28.297),Math.min(c,1.759),q.y),true);
+  };
   for (const limb of limbs) {
     for (let i=0;i<7;i++) {
       const p = limb[Math.round((limb.length-1)*(.13+.14*i))];
       const offset = new THREE.Vector3((random()-.5)*.27,random()*.22-.075,(random()-.5)*.27);
-      spray(p,p.clone().add(offset).addScaledVector(new THREE.Vector3(f.cx,0,f.cz),-.105));
+      train(p,offset.addScaledVector(new THREE.Vector3(f.cx,0,f.cz),-.105));
     }
   }
   // IMG_2974. A low hedge fills the tapered bed between the last
@@ -579,6 +596,12 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
       const end=pos(s+.105*Math.cos(angle),c+.15*Math.sin(angle),.43+random()*.21);
       spray(root.clone().lerp(fork,.35+.065*j),end);
     }
+  }
+  // Append after the other hedge to preserve its scatter and leaf IDs.
+  for (const i of [12,15,17,20,22,24,28,32,37,41,45,48]) {
+    const p=main[i];
+    for (const dz of [-.085,.093])
+      train(p,new THREE.Vector3(.17*(random()-.5),.24*random()-.113,dz));
   }
   const blade = new THREE.BufferGeometry();
   blade.setAttribute("position",new THREE.Float32BufferAttribute(
