@@ -1678,29 +1678,59 @@ export function buildArchitecture(M: Mats): Architecture {
       // IMG_2363 shows uninterrupted plaster on the patio side.
       // The barred window and troughs belong to the opposite wall.
       if (side > 0) {
-        const u = 2.55, w = 1.62;
-        box(B.timberDark,u,u+w,wall-0.03,wall,0.62,2.02);
-        for(let j=0;j<28;j++) box(B.timber,u,u+w,wall-0.045,wall-0.03,0.63+j*0.049,0.67+j*0.049);
-        box(B.painted,u-0.065,u+w+0.065,wall-0.22,wall,0.51,0.6);
-        box(B.terra,u-0.08,u+w+0.08,wall-0.24,wall,0.6,0.635);
-        for(let j=0;j<=12;j++){
-          const a = u+w*j/12;
-          box(B.ironG,a-0.011,a+0.011,wall-0.212,wall-0.19,0.63,2.07);
-        }
-        for(const y of [0.7,1.46,2.04]) {
-          box(B.ironG,u,u+w,wall-0.22,wall-0.18,y,y+0.028);
-          for(const a of [u,u+w]) box(B.ironG,a-0.012,a+0.012,wall-0.2,wall,y,y+0.028);
-        }
+        // IMG_2974 and the reverse IMG_3172. The grille beside the
+        // lantern is taller than the shutter seen beyond the woody fork.
+        // Keep an intact wall behind each closed pair of wooden shutters.
+        const windowBay = (u:number, head:number, nearPier:boolean) => {
+          const w = 1.62, end = u+w;
+          const underside = (m:MeshBuilder,l:number,r:number,front:number,back:number,y:number) =>
+            m.horizontal(rectRing(GATE,l,r,front,back),y,false);
+          box(B.timberDark,u,end,wall-.03,wall,.62,head);
+          const rows = Math.round((head-.65)/.049);
+          const pitch = (head-.65)/rows;
+          for (let j=0;j<rows;j++) {
+            const y = .635+j*pitch;
+            box(B.timber,u,end,wall-.045,wall-.03,y,y+pitch-.009);
+            underside(B.timber,u,end,wall-.045,wall-.03,y);
+          }
+          if (nearPier) {
+            for (const a of [u+.027,u+w/2,end-.027])
+              box(B.timberDark,a-.026,a+.026,wall-.052,wall-.045,.635,head);
+          }
+          const left = u-.065, right = end+.065;
+          box(B.painted,left,right,wall-.22,wall,.51,.60);
+          box(B.terra,u-.08,end+.08,wall-.24,wall,.60,.635);
+          underside(B.painted,left,right,wall-.22,wall,.51);
+          underside(B.terra,left,right,wall-.24,wall-.22,.60);
+          for (const [lo,hi] of [[u-.08,left],[right,end+.08]])
+            underside(B.terra,lo,hi,wall-.24,wall,.60);
+
+          // Paired light cross rails and thin pickets return into both
+          // cheeks. The estimated depth stays behind the planter lip.
+          const bars = nearPier ? 16 : 12, radius = nearPier ? .008 : .011;
+          const iron = nearPier ? B.ironB : B.ironG;
+          const top = head+.05;
+          for(let j=0;j<=bars;j++){
+            const a = u+w*j/bars;
+            box(iron,a-radius,a+radius,wall-.212,wall-.19,.63,top);
+          }
+          const levels = nearPier ? [.68,1.22,1.295,1.96,2.035,top-.035] : [.7,1.46,2.04];
+          const thickness = nearPier ? .014 : .028;
+          for (const y of levels) {
+            box(iron,u,end,wall-.22,wall-.185,y,y+thickness);
+            underside(iron,u,end,wall-.22,wall-.185,y);
+            for (const a of [u,end]) {
+              box(iron,a-.01,a+.01,wall-.185,wall,y,y+thickness);
+              underside(iron,a-.01,a+.01,wall-.185,wall,y);
+            }
+          }
+        };
+        windowBay(2.55,2.02,false);
+        windowBay(6.40,2.61,true);
         for(const a of gateTroughs) {
           box(B.painted,a-0.4,a+0.4,0.79,wall,0,0.31);
           box(B.coir,a-0.36,a+0.36,0.84,wall-0.05,0.31,0.32);
         }
-        // Close the bottom of the sill and the exposed tile overhang.
-        const left = u-.065, right = u+w+.065;
-        B.painted.horizontal(rectRing(GATE,left,right,wall-.22,wall),.51,false);
-        B.terra.horizontal(rectRing(GATE,left,right,wall-.24,wall-.22),.60,false);
-        for (const [lo,hi] of [[u-.08,left],[right,u+w+.08]])
-          B.terra.horizontal(rectRing(GATE,lo,hi,wall-.24,wall),.60,false);
       }
       const [x,z] = toWorld(GATE,0.16,side*1.01);
       const [ex,ez] = toWorld(GATE,0.16,side*2.38);

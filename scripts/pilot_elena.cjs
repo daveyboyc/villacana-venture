@@ -87,7 +87,7 @@ const { chromium } = require("playwright");
             blocked.push(["east privacy wall",a,y,hit?.distance]);
         }
       }
-      for (const a of [2.52,3.36,4.20]) {
+      for (const a of [2.52,3.36,4.20,6.37,7.21,8.05]) {
         const [x,z] = gatePoint(a,1.22);
         const ray = new Raycaster(new Vector3(x,.48,z),new Vector3(0,1,0),0,.04);
         if (!ray.intersectObject(kerbs,false).some(h=>Math.abs(h.point.y-.51)<.0001))
