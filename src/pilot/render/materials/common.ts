@@ -697,6 +697,21 @@ const INDIRECT = /* glsl */ `
   if (bed+yard > 0.) {
     vec2 shadowUV = vPWorld.xz - vPWorld.y*uSunDir.xz/max(.35,uSunDir.y);
     float gaps = smoothstep(.32,.74,.68*vnoise2(shadowUV*3.)+.32*vnoise2(shadowUV*11.));
+    #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+      // At grazing incidence the canopy lookup stretches into bands on
+      // the side returns of the west arch. Blend towards their estimated
+      // average sky fraction as the low sun lines up with the passage.
+      if (lowSun > 0. && west > -.5 && west < 1.6 && across < 1.38) {
+        vec2 crossHall = vec2(-axis.y,axis.x);
+        float parallel = 1.-smoothstep(.03,.23,abs(dot(uSunDir.xz,crossHall)));
+        float inward = -dot(vPNormal.xz,crossHall)*sign(dot(rel,crossHall));
+        float cheek = smoothstep(.34,.72,inward)*smoothstep(.62,.99,across)
+          *(1.-smoothstep(1.23,1.38,across))*smoothstep(-.5,-.29,west)
+          *(1.-smoothstep(.95,1.6,west))*smoothstep(.98,1.68,vPWorld.y)
+          *(1.-smoothstep(3.15,3.4,vPWorld.y));
+        gaps = mix(gaps,.38,.86*lowSun*parallel*cheek);
+      }
+    #endif
     float lift = smoothstep(.25,2.2,vPWorld.y);
     float facing = .44+.56*max(dot(nWorld,uSunDir),0.);
     float canopy = (1.+gaps*2.4)*facing*(.4+.6*lift);

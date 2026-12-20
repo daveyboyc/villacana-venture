@@ -407,3 +407,7 @@ IMG_2458 shows clipped growth continuing across the east bed. Lateral shoots and
 Use IMG_2537 for the darker north-west door. IMG_2522, IMG_2692 and IMG_2813 appear to show the same lighter door with two flat green bars each way. The knob and threshold pattern suggest the south-west position. Treat the location, mitre, 15 mm bar stock, four welded crossings and support depths as estimates. Keep the two eastern grille patterns provisional. Do not assume that repeated views of a single door identify every door.
 
 Judge timber grain and iron wear from the floor and both jambs. The colour, grain direction and edge wear are inferred from the closest views. Verify that the bars sit on the leaf without bright orange marks, the glazing is enclosed and the unlettered plaques stay blank.
+
+### West arch at low sun · provisional
+
+Inspect the inward-facing plaster from the pots, from a crouch and from the middle of the covered hall. The low sun lines up with the passage and projects the foliage pattern at a grazing angle. The mean share of open sky and the reach of the correction along the side returns are estimates. Check for bands and a sharp edge to the light in motion. Compare the unaltered high-sun response with IMG_2520 and IMG_2202.
