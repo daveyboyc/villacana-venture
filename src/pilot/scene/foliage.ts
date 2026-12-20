@@ -1313,6 +1313,24 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     drift(MIGUEL, 1.0, MIGUEL_LEN - 0.3, MIGUEL_HW, RISE, 3);
   }
 
+  // IMG_3170. The reverse fork carries broad dark leaves, with an
+  // open notch above the split and a longer spray drooping left.
+  // Reach, density and tone are provisional. Append last so the
+  // existing batches retain their per-instance shader seeds.
+  const reverseGate: [THREE.Vector3,THREE.Vector3][] = [];
+  const fillGate = () => {
+    if (!reverseGate.length) return;
+    const flush = mulberry32(31702974), bud = new THREE.Vector3();
+    for (let k=0;k<Math.round(1888*D);k++) {
+      const [p,q] = reverseGate[k%reverseGate.length];
+      bud.lerpVectors(p,q,range(flush,.06,1));
+      const tone = green(flush,1).multiplyScalar(range(flush,.55,1.34));
+      tone.r *= 1.53;
+      tone.b *= 1.44;
+      place(leafS,bud.x,bud.y,bud.z,range(flush,.6,2.94),k*2.4,range(flush,-.77,.77),
+        range(flush,.104,.183),tone);
+    }
+  };
   // IMG_2363/2974. The right-hand vine trails onto the curved coping.
   // Estimate its stem paths and the smaller spray over the west return.
   // Retain the two existing instance ranges, including their seed order.
@@ -1329,12 +1347,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       for (let j=0; j<count; j++) {
         const base = p.clone().lerp(q,(j+range(cane,.27,.99))/count);
         const [a,d] = toLocal(GATE,base.x,base.z);
-        const spread = d*side+range(cane,-.133,.133);
-        const across = !east && base.y<2.64 ? Math.max(1.158,spread) : spread;
-        const crest = d*side<1.03;
-        const depth = a+range(cane,-.095,.095);
-        const end = point(!east && across>1.19 ? Math.min(depth,-.03) : depth,
-          across,base.y+(crest ? range(cane,.108,.205) : range(cane,-.113,.154)));
+        // IMG_3170/2363. Let the tips trail sideways over the white
+        // cap, with a few dropping down the street face. Estimate
+        // the reach and the breaks between clusters from the photos.
+        const hanging = a>.301;
+        const crest = d*side<1.048;
+        const spread = d*side+range(cane,crest ? -.185 : -.121,.132);
+        const across = !east && base.y<2.64 && !crest ? Math.max(1.159,spread) : spread;
+        const depth = a+range(cane,-.087,.104);
+        const height = hanging ? base.y-range(cane,.05,.151)
+          : crest ? Math.max(north.gateway.top+.155-.145*(across/.98)**2,
+            base.y+range(cane,.036,.104)+.065*Math.sin(8*d)**4)
+          : base.y+range(cane,-.108,.143);
+        const end = point(hanging ? range(cane,.32,.383)
+          : !east && across>1.19 ? Math.min(depth,-.03) : depth,across,height);
         trunk(base.x,base.y,base.z,end.x,end.y,end.z,.0034,.0014);
         shoots.push([base,end,cane()<.4 && end.y>2.25]);
       }
@@ -1347,22 +1373,41 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const joint = grow(foot,point(-.203,1.65,1.07),.025);
       const arm = grow(joint,point(-.201,1.32,1.32),.017);
       const near = grow(arm,point(-.223,1.22,1.87),.013);
-      const outer = grow(near,point(-.11,1.31,2.285),.011);
+      const outer = grow(near,point(-.152,1.31,2.285),.011);
       const fork = grow(joint,point(-.207,1.914,1.56),.016);
       const high = grow(fork,point(-.205,1.745,2.285),.013);
+      const sprout = mulberry32(31702363);
+      const spray = (start:THREE.Vector3,c:number,y:number) => {
+        const limb = grow(start,point(range(sprout,-.552,-.419),c,y),.008);
+        for (let k=0;k<8;k++) {
+          const t = k*2.4+sprout();
+          const end = point(range(sprout,-.714,-.388),c+range(sprout,.117,.298)*Math.cos(t),
+            y+range(sprout,.156,.373)*Math.sin(t));
+          const base = start.clone().lerp(limb,range(sprout,.74,1));
+          reverseGate.push([base,grow(base,end,.004)]);
+        }
+      };
+      spray(arm,1.513,1.528);
+      spray(near,1.35,1.908);
+      spray(outer,1.469,2.26);
+      spray(high,1.946,2.143);
+      spray(fork,1.871,1.744);
+      spray(fork,2.307,1.452);
+      spray(fork,2.507,1.981);
+      spray(joint,2.135,1.135);
       grow(high,point(.05,1.376,2.37),.009,8);
       grow(high,point(.13,2.153,2.28),.008,7);
       const top = grow(outer,point(.064,1.128,2.62),.01,6);
       const wing = grow(top,point(.241,1.462,2.435),.008,6);
       grow(wing,point(.277,1.124,2.205),.006,7);
-      grow(top,point(-.021,1.345,2.788),.007,5);
+      grow(top,point(-.021,1.345,2.712),.007,5);
       // Follow the quadratic coping. The cane rests on the crown and
       // lifts into short flowering spurs, leaving the west lip visible.
       let lead = top;
       for (const c of [.932,.745,.556,.367,.178,-.011,-.20]) {
         const y = north.gateway.top+.08-.145*(c/.98)**2;
         lead = grow(lead,point(.187+.012*Math.sin(c*6),c,y+.009),.009,3);
-        if (c===.745) grow(lead,point(-.04,.572,2.873),.004,3);
+        if (c===.745) grow(lead,point(.383,.619,2.629),.004,3);
       }
     } else {
       const foot = grow(point(-.191,1.43,0),point(-.192,1.356,.72),.023);
@@ -1370,31 +1415,34 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const fork = grow(elbow,point(-.22,1.295,2.231),.013);
       const top = grow(fork,point(.005,1.16,2.555),.011,8);
       grow(top,point(.091,1.167,2.353),.008,5);
-      grow(top,point(.015,1.576,2.734),.009,6);
-      grow(top,point(.104,.909,2.682),.007,9);
+      grow(top,point(.015,1.576,2.68),.009,6);
+      const runner = grow(top,point(.176,.924,2.516),.007,2);
+      const middle = grow(runner,point(.197,.705,2.567),.006,3);
+      grow(middle,point(.337,.34,2.65),.005,2);
       grow(fork,point(-.122,1.77,2.448),.008,6);
       grow(fork,point(.025,1.181,2.289),.007,6);
     }
     const bud = new THREE.Vector3();
     for (let i=0; i<leaves; i++) {
       const [base,end] = shoots[i%shoots.length];
-      bud.lerpVectors(base,end,range(tips,.086,1));
+      bud.lerpVectors(base,end,range(tips,.195,1));
       const tone = green(tips,i%5 ? 1 : 2).multiplyScalar(range(tips,.62,1.28));
-      const high = Math.abs(toLocal(GATE,bud.x,bud.z)[1])<1.06;
-      const pitch = high ? range(tips,.21,1.32) : range(tips,.36,2.6);
+      const [a,c] = toLocal(GATE,bud.x,bud.z);
+      const high = Math.abs(c)<1.106 && a<.329;
+      const pitch = high ? range(tips,.66,1.257) : range(tips,.45,2.67);
       place(leafS,bud.x,bud.y,bud.z,pitch,i*2.4,range(tips,-.39,.39),
-        range(tips,.078,east ? .139 : .125),tone);
+        range(tips,.059,high ? .105 : .128),tone);
     }
     for (let i=0; i<sprays; i++) {
       const [base,end,bloom] = shoots[i%shoots.length];
       // Small green clusters along the wood. Colour opens at select tips.
-      const purple = bloom && tips()<.63;
-      bud.lerpVectors(base,end,range(tips,purple ? .73 : .5,1));
+      const purple = bloom && tips()<(east ? .67 : .48);
+      bud.lerpVectors(base,end,range(tips,purple ? .78 : .68,1));
       const tone = purple
         ? new THREE.Color(range(tips,.26,.55),range(tips,.012,.04),range(tips,.17,.38))
         : green(tips,1).multiplyScalar(range(tips,.44,1));
       place(bractS,bud.x,bud.y,bud.z,tips()*6,tips()*6,tips()*6,
-        range(tips,.021,purple ? .046 : .037),tone);
+        range(tips,.021,purple ? .043 : .05),tone);
     }
   };
 
@@ -3288,6 +3336,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     spray(side,6.495,.948,1.324,.127);
     spray(side,6.124,1.022,1.323,.141);
   }
+
+  fillGate();
 
   // 4. Meshes.
   const out = [
