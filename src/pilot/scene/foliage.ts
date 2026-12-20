@@ -1375,14 +1375,21 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const fillGate = () => {
     if (!reverseGate.length) return;
     const flush = mulberry32(31702974), bud = new THREE.Vector3();
+    const facing = Math.atan2(-GATE.ax,-GATE.az);
     for (let k=0;k<Math.round(1888*D);k++) {
       const [p,q] = reverseGate[k%reverseGate.length];
       bud.lerpVectors(p,q,range(flush,.06,1));
-      const tone = green(flush,1).multiplyScalar(range(flush,.55,1.34));
-      tone.r *= 1.53;
-      tone.b *= 1.44;
-      place(leafS,bud.x,bud.y,bud.z,range(flush,.6,2.94),k*2.4,range(flush,-.77,.77),
-        range(flush,.104,.183),tone);
+      // IMG_3170. Broader leaves on the reverse side of the wall.
+      // Let the outer blades hang over the fork, clear of the iron.
+      const [a,c] = toLocal(GATE,bud.x,bud.z);
+      const free = Math.min(.79+a,-.18-a,-c-.97);
+      const size = Math.min(range(flush,.145,.218),.83*free);
+      const tone = (flush()<.17 ? new THREE.Color(.103,.154,.052)
+        : new THREE.Color(.05,.079,.039)).multiplyScalar(range(flush,.62,1.44));
+      const yaw = facing+range(flush,-1.3,1.3);
+      _e.set(range(flush,.92,2.97),yaw,range(flush,-1.06,1.06),"YXZ");
+      _s.set(size*range(flush,1.46,1.87),size,size);
+      leafS.add(_m.compose(bud,_q.setFromEuler(_e),_s),tone);
     }
   };
   // IMG_2363/2974. The right-hand vine trails onto the curved coping.
@@ -1423,32 +1430,34 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // IMG_3170. The woody fork hugs the reverse plaster face. Sweep
     // back towards the street only above the return cap.
     if (east) {
-      const foot = grow(point(-.19,1.74,0),point(-.192,1.795,.52),.032);
-      const joint = grow(foot,point(-.203,1.65,1.07),.025);
-      const arm = grow(joint,point(-.201,1.32,1.32),.017);
+      const foot = grow(point(-.198,1.74,0),point(-.202,1.81,.52),.043);
+      const joint = grow(foot,point(-.216,1.762,.937),.031);
+      const arm = grow(joint,point(-.213,1.32,1.32),.021);
       const near = grow(arm,point(-.223,1.22,1.87),.013);
       const outer = grow(near,point(-.152,1.31,2.285),.011);
-      const fork = grow(joint,point(-.207,1.914,1.56),.016);
+      const fork = grow(joint,point(-.224,1.914,1.56),.022);
       const high = grow(fork,point(-.205,1.745,2.285),.013);
       const sprout = mulberry32(31702363);
+      // Staggered boughs off the same cane. Keep the existing eight
+      // sprays, spreading the upper two across the top of the return.
       const spray = (start:THREE.Vector3,c:number,y:number) => {
-        const limb = grow(start,point(range(sprout,-.552,-.419),c,y),.008);
+        const limb = grow(start,point(range(sprout,-.509,-.431),c,y),.011);
         for (let k=0;k<8;k++) {
           const t = k*2.4+sprout();
-          const end = point(range(sprout,-.674,-.388),c+range(sprout,.117,.298)*Math.cos(t),
-            y+range(sprout,.156,.373)*Math.sin(t));
-          const base = start.clone().lerp(limb,range(sprout,.74,1));
-          reverseGate.push([base,grow(base,end,.004)]);
+          const end = point(range(sprout,-.611,-.376),Math.max(1.089,c+range(sprout,.184,.342)*Math.cos(t)),
+            y+range(sprout,.174,.331)*Math.sin(t));
+          const base = start.clone().lerp(limb,range(sprout,.71,1));
+          reverseGate.push([base,grow(base,end,.005)]);
         }
       };
-      spray(arm,1.513,1.528);
-      spray(near,1.35,1.908);
-      spray(outer,1.469,2.26);
-      spray(high,1.946,2.143);
-      spray(fork,1.871,1.744);
-      spray(fork,2.307,1.452);
-      spray(fork,2.507,1.981);
-      spray(joint,2.135,1.135);
+      spray(arm,1.41,1.597);
+      spray(near,1.306,1.911);
+      spray(outer,1.772,2.134);
+      spray(high,2.254,2.112);
+      spray(fork,1.858,1.711);
+      spray(fork,2.276,1.473);
+      spray(fork,2.649,1.884);
+      spray(joint,2.115,1.034);
       grow(high,point(.05,1.376,2.37),.009,8);
       grow(high,point(.13,2.153,2.28),.008,7);
       const top = grow(outer,point(.064,1.128,2.62),.01,6);
