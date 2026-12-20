@@ -238,6 +238,16 @@ const INDIRECT = /* glsl */ `
   vec2 lanePos = vPWorld.xz - vec2(-164.75,18.93);
   float station = dot(lanePos,northAxis);
   float lateral = abs(dot(lanePos,vec2(-northAxis.y,northAxis.x)));
+  #ifdef ELENA_BARK
+    // IMG_3170. The pale flagstones return light to the trunk on the
+    // flower side. The provisional fill falls off at soil and crown.
+    if (vPUv.x < -1.5) {
+      vec2 fromPath = vec2(northAxis.y,-northAxis.x);
+      float openFace = max(0.,.81*dot(nWorld.xz,fromPath)-.58*nWorld.y);
+      float reach = smoothstep(.08,.63,vPWorld.y)*(1.-smoothstep(2.3,3.8,vPWorld.y));
+      iblIrradiance += laneSky*reach*(.55+.45*openFace)*(1.5+6.8*smoothstep(.15,.69,uSunDir.y));
+    }
+  #endif
   // IMG_2455 and 2966. Return sky up the two-storey plaque frontage
   // without brightening the shaded underside of the projecting eaves.
   float facade = smoothstep(25.,29.,station)*(1.-smoothstep(34.,36.,station))
@@ -812,7 +822,8 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
       #endif`,
     );
     const lime = o.key === "stucco" || o.key === "stuccoWarm";
-    const receiver = o.key === "elena-grille-shutter" ? "ELENA_SHUTTER"
+    const receiver = o.key === "bark" ? "ELENA_BARK"
+      : o.key === "elena-grille-shutter" ? "ELENA_SHUTTER"
       : lime ? "ELENA_LIME" : o.key === "painted" ? "ELENA_JAMB"
       : o.key === "terracotta" ? "ELENA_LANDING" : o.key === "timberDark" ? "ELENA_RAIL"
       : o.key === "leaves" || o.key === "foliagecore" ? "ELENA_UNDERPLANT"

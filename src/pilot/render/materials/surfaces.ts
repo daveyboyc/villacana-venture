@@ -1805,6 +1805,22 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.albedo = uBark * (0.65 + 0.6 * n);
   s.rough = 0.9;
   s.height = n * 0.006 + f * 0.0015;
+  ${key === "bark" ? `
+  // IMG_3170. Provisional ashy bark split along the stem with short,
+  // pale scales. Only the leaning gate yucca has negative radial UVs.
+  float pixel = max(length(dFdx(wp)),length(dFdy(wp)));
+  if (uv.x < -1.5) {
+    vec3 grain = vec3(uv.x+2.,wp.y,uv.y);
+    float coarse = 1.-smoothstep(.013,.036,pixel);
+    float fine = 1.-smoothstep(.005,.015,pixel);
+    float fibre = vnoise(grain*vec3(36.,5.7,36.));
+    float crack = smoothstep(.54,.77,fibre+.2*(f-.5));
+    float scales = vnoise(grain*vec3(83.,45.,83.));
+    float chip = smoothstep(.46,.79,scales);
+    float relief = coarse*(.13-.56*crack+.57*(f-.5))+fine*(.68*chip-.23);
+    s.albedo = vec3(.354,.273,.228)*max(.23,.72+.56*n+relief);
+    s.height += coarse*(.0014*(f-.5)-.0025*crack)+.0012*fine*chip;
+  }` : ""}
   ${key === "elena-fork-bark" ? `
   // IMG_2461. The grille trunk shares its batch with the short hedge
   // at the gate. Restrict the provisional grey flakes to the trunk.

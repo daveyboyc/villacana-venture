@@ -2221,7 +2221,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const bole = (axis:THREE.Vector3[],radii:number[],sides:number) => {
       const path = new THREE.CatmullRomCurve3(axis);
       const steps = 6*(axis.length-1);
-      const positions:number[] = [], indices:number[] = [];
+      const positions:number[] = [], indices:number[] = [], uv:number[] = [];
+      // IMG_3170. Carry the radial section up the leaning axis, so
+      // longitudinal cracks meet around the back without a UV seam.
+      // Reserve U below -1.5 for this tree in the shared bark material.
+      const grainRadius = (radii[0]+radii[radii.length-1])*.5;
       for (let j=0;j<=steps;j++) {
         const p=path.getPoint(j/steps);
         const k=Math.min(axis.length-2,Math.floor(j/6));
@@ -2230,6 +2234,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const a=i*2*Math.PI/sides;
           const ridges = .032*Math.sin(5*a+j*.113)+.022*Math.cos(9*a-j*.12);
           const r=radius*(1+ridges+.031*Math.sin(2.44*j+2*a));
+          uv.push(-2+grainRadius*Math.cos(a),grainRadius*Math.sin(a));
           positions.push(p.x+r*Math.cos(a),p.y+(j===0 || j===steps ? 0 : .008*Math.sin(3*a+j)),p.z+r*Math.sin(a));
           if (j===steps) continue;
           const b=j*sides+i, c=j*sides+(i+1)%sides;
@@ -2245,6 +2250,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       }
       const bark=new THREE.BufferGeometry();
       bark.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+      uv.push(-2,0,-2,0);
+      bark.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
       bark.setIndex(indices);
       bark.computeVertexNormals();
       trunks.push(bark);
