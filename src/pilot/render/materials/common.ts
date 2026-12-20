@@ -599,11 +599,14 @@ const INDIRECT = /* glsl */ `
     // Attenuate reflected light as less of the two portals is visible.
     float reveal = smoothstep(1.64,1.88,across)*(1.-smoothstep(2.16,2.58,across));
     iblIrradiance *= 1.-.56*reveal*wallFacing*inside*(1.-litEnd);
+    #if defined(ELENA_JAMB) || defined(ELENA_LANDING) || defined(ELENA_RAIL) || defined(ELENA_FITTING)
+      float north = dot(rel,vec2(-axis.y,axis.x));
+      float highSun = uBounce*smoothstep(.28,.66,uSunDir.y);
+    #endif
     #if defined( ELENA_JAMB ) || defined( ELENA_LANDING ) || defined( ELENA_RAIL )
       // IMG_2537. The north-west bay is centred 4.78 m from the east
       // portal. Its white reveal sees the facing wall across the hall.
       // Provisional diffuse return, fading into the arch and door stops.
-      float north = dot(rel,vec2(-axis.y,axis.x));
       float doorway = smoothstep(3.55,4.49,east)*(1.-smoothstep(5.10,6.06,east))
         *smoothstep(1.54,1.65,north)*(1.-smoothstep(2.58,2.63,north))
         *smoothstep(.40,.49,vPWorld.y)*(1.-smoothstep(2.44,3.02,vPWorld.y));
@@ -625,8 +628,36 @@ const INDIRECT = /* glsl */ `
       *smoothstep(1.65,1.78,across)*(1.-smoothstep(1.94,2.04,across))
       *smoothstep(1.34,1.43,vPWorld.y)*(1.-smoothstep(2.45,2.50,vPWorld.y));
     iblIrradiance *= 1.-.73*shade;
+    #ifdef ELENA_JAMB
+      // IMG_2537. The north jamb, hatch and shutter surround see the
+      // opposite white wall. Return a broad strip of high daylight,
+      // tapering into the reveal and leaving the floor and soffit dark.
+      float frontage = smoothstep(3.99,4.69,east)*(1.-smoothstep(6.73,7.68,east))
+        *smoothstep(1.56,1.63,north)*(1.-smoothstep(1.68,2.35,north))
+        *smoothstep(.43,.91,vPWorld.y)*(1.-smoothstep(2.54,3.04,vPWorld.y));
+      float inward = max(0.,dot(nWorld.xz,vec2(axis.y,-axis.x)));
+      iblIrradiance *= 1.+highSun*frontage*(.56*wallFacing+1.69*inward);
+    #elif defined(ELENA_RAIL)
+      // Light reaches the shutter fronts more easily than the deep
+      // gaps behind them. Keep the shadow on downward-facing edges.
+      float shutter = (1.-smoothstep(.439,.47,abs(east-6.55)))
+        *smoothstep(1.68,1.76,north)*(1.-smoothstep(1.78,1.84,north))
+        *smoothstep(1.38,1.44,vPWorld.y)*(1.-smoothstep(2.44,2.50,vPWorld.y));
+      float exposed = smoothstep(-.75,.15,nWorld.y);
+      iblIrradiance *= 1.+highSun*shutter*(1.18+2.10*exposed);
+    #elif defined(ELENA_FITTING)
+      // The small high grille and knob reflect the sides of a deep
+      // recess. Bound this provisional sky loss to the rear fittings.
+      float fitting = (1.-smoothstep(.39,.47,abs(east-4.78)))
+        *smoothstep(2.30,2.48,north)*(1.-smoothstep(2.59,2.62,north))
+        *smoothstep(.95,1.12,vPWorld.y)*(1.-smoothstep(2.22,2.45,vPWorld.y));
+      pSkyVis *= 1.-.55*highSun*fitting;
+    #endif
     float enamel = 1.-smoothstep(.48,.68,material.roughness);
     float hardware = inside * enamel * (lamp + bays);
+    #ifdef ELENA_FITTING
+      hardware *= 1.-.75*highSun*fitting;
+    #endif
     if (hardware > 0.) {
       float depth = smoothstep(1.79,2.55,across);
       iblIrradiance += returnLight*hardware*(3.+14.*depth+6.*lamp);
@@ -830,6 +861,7 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
     );
     const lime = o.key === "stucco" || o.key === "stuccoWarm";
     const receiver = o.key === "bark" ? "ELENA_BARK"
+      : o.key === "brass" || o.key === "ironBlack" || o.key === "glass" ? "ELENA_FITTING"
       : o.key === "elena-grille-shutter" ? "ELENA_SHUTTER"
       : lime ? "ELENA_LIME" : o.key === "painted" ? "ELENA_JAMB"
       : o.key === "terracotta" ? "ELENA_LANDING" : o.key === "timberDark" ? "ELENA_RAIL"
