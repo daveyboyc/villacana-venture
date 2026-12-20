@@ -55,7 +55,7 @@ export const HEROES: HeroCam[] = [
   { id: "H7", label: "Grille", photo: "IMG_2461", x: -149.75, z: 43.65, yaw: 238, pitch: -2, fov: 62, note: "Green twisted-iron grille and shutters at hand distance" },
   { id: "H8", label: "North pool", photo: "IMG_2204", x: -183.1, z: 24.6, yaw: 78, pitch: -7, fov: 62, sunEl: 15, sunAz: 215, warm: 0.28, ev: -0.1, note: "North pool from the west deck: open water, stone coping and sunlit houses beyond" },
   { id: "H9", label: "Elena doorways", photo: "IMG_2537", x: -158.10, z: 42.68, yaw: 330.29, pitch: -13, fov: 62, shafts: 0.32, ev: 0.45, note: "Across the hallway from one recessed entrance to its opposite" },
-  { id: "H10", label: "Pool garden gate", photo: "IMG_3165", x: -157.55, z: 31.29, yaw: 330, pitch: -7, fov: 62, ev: 0.3, note: "Open iron gates from Calle Elena onto the stone path" },
+  { id: "H10", label: "Pool garden gate", photo: "IMG_2974", x: -157.55, z: 31.29, yaw: 330, pitch: -7, fov: 62, ev: 0.3, note: "Open iron gates from Calle Elena onto the stone path. IMG_2974 looks down the lane. IMG_3170 shows the ironwork from the lawn." },
   { id: "H11", label: "Cervantes steps", photo: "IMG_2286", x: -151.8, z: 56.7, yaw: 239, pitch: -11, fov: 62, ev: 0.25, note: "Three risers and the ramp towards Miguel" },
   { id: "H12", label: "Elena corner", photo: "IMG_2800", x: -145.35, z: 52.76, yaw: 308, pitch: -4, fov: 62, ev: 0.3, note: "Fan palms and street tiles at the turn into Elena" },
   { id: "H13", label: "Miguel inner lane", photo: "IMG_2544", x: -168.75, z: 74.6, yaw: 155, pitch: -6, fov: 62, ev: 0.25, note: "From the passage towards the inner lane" },
