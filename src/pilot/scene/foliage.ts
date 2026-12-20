@@ -1714,45 +1714,50 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       emitters.push({ x: bx, z: bz, kind: "cicada" });
     }
     if (eastWall) {
-      // Estimated cane forks against the existing plaster face, in metres
-      // from its north end. The cropped tree in IMG_2203 is not a vine.
+      // IMG_2458, 2203 and 2538. Provisional cane stations from the north
+      // end. The left fork stays bare below the coping. Darker, broader
+      // leaves hang from the right-hand loops. Keep the same 30 leafy
+      // intervals (three with bracts) so downstream instance IDs stay put.
       const shoots = mulberry32(2203);
-      // Estimated lateral bows stay on the bed side of the wall.
       const sprigs = mulberry32(22033);
-      const cane = (path: P2[], radius: number, pink = false) => {
+      const facing = Math.atan2(c.n[0],c.n[1]);
+      const cane = (path: P2[], radius: number, first: number, pink = false) => {
         const curve = eastBranch(path.map(([t,h], i) => {
           const [a,b] = toLocal(WALK, c.p[0] + ux*t + c.n[0]*.094, c.p[1] + uz*t + c.n[1]*.094);
-          return [a,b,h,radius * .77 ** i];
+          return [a,b,h,radius * .79 ** i];
         }));
-        for (let i = 1; i < path.length; i++) {
-          if (path[i][1] < .9) continue;
+        const right = path[0][0] > 2.5;
+        for (let i = first; i < path.length; i++) {
           for (let k = 0; k < 4; k++) {
             const base = curve.getPoint((i - 1 + (k + .85)/4)/(path.length - 1));
-            const spread = (k % 2 ? -1 : 1) * range(sprigs,.065,.19);
-            const depth = range(sprigs,.032,.125);
+            const spread = (k % 2 ? -1 : 1) * range(sprigs,.041,.133);
+            const depth = range(sprigs,.014,.06);
             const tip = base.clone().add(new THREE.Vector3(ux*spread + c.n[0]*depth,
-              range(sprigs,-.14,.09), uz*spread + c.n[1]*depth));
-            trunk(base.x,base.y,base.z,tip.x,tip.y,tip.z,.004,.0015,eastWood);
+              range(sprigs,-.17,.08), uz*spread + c.n[1]*depth));
+            trunk(base.x,base.y,base.z,tip.x,tip.y,tip.z,.005,.0018,eastWood);
             for (let j = 0; j < Math.round(17 * D); j++) {
               const {x,y,z} = base.clone().lerp(tip,shoots());
-              if (pink && j % 5 === 0) place(bractS,x,y,z,shoots()*6,shoots()*6,shoots()*6,.063,magenta(shoots));
-              place(leafS,x,y,z,range(shoots,.2,2.9),shoots()*6.28,shoots()*6.28,
-                range(shoots,.082,.153),green(shoots,1).multiplyScalar(range(shoots,.4,.95)));
+              if (pink && j % 5 === 0) place(bractS,x,y,z,shoots()*6,shoots()*6,shoots()*6,.051,magenta(shoots));
+              const droop = j % 3 ? 2.68 : .42;
+              place(leafS,x,y,z,droop + range(shoots,-.24,.24),facing + range(shoots,-.42,.42),
+                range(shoots,-1.18,1.18),range(shoots,.094,right ? .188 : .158),
+                green(shoots,1).multiplyScalar(range(shoots,.21,right ? .57 : .76)));
             }
           }
         }
       };
-      cane([[1.33,0],[1.26,0.54],[1.46,0.96],[1.23,1.25],[1.05,1.73],[0.65,1.91]], 0.047);
-      cane([[1.46,0.96],[1.79,1.05],[2.02,1.52],[1.91,1.88]], 0.024);
-      cane([[1.26,0.54],[0.93,0.85],[0.89,1.31],[0.52,1.64]], 0.022);
-      cane([[.65,1.91],[.41,1.88],[.18,1.75],[.16,1.46]], .014, true);
-      cane([[1.05,1.73],[.98,1.87],[1.28,1.92],[1.43,1.72]], .014);
-      cane([[2.02,1.52],[2.24,1.56],[2.42,1.86]], .012);
-      cane([[3.32,0],[3.23,0.57],[3.59,0.81],[3.23,1.21],[3.29,1.79]], 0.036);
-      cane([[3.23,1.21],[2.97,1.15],[2.79,1.63],[2.48,1.87]], 0.019);
-      cane([[1.91,1.88],[1.65,1.79],[1.56,1.51]], .013);
-      cane([[2.79,1.63],[3.07,1.78],[3.33,1.94],[3.49,1.66]], .016);
-      cane([[3.59,.81],[3.72,1.12],[3.58,1.41],[3.61,1.72]], .018);
+      cane([[1.04,-.025],[1.13,.45],[1.27,.9],[1.5,1.12],[1.79,1.16],[2,1.46],[1.96,1.94]],.056,5);
+      cane([[1.27,.9],[1.12,1.32],[.86,1.69],[.53,1.92]],.035,3);
+      cane([[1.13,.45],[.86,.69],[.84,1.12],[.89,1.56],[.68,1.91]],.027,4);
+      cane([[.53,1.92],[.43,2.02],[.31,1.95],[.25,1.72]],.018,1,true);
+      cane([[1.79,1.16],[1.58,1.32],[1.46,1.57],[1.32,2.06]],.019,2);
+      cane([[1.96,1.94],[2.18,2.02],[2.21,1.7],[2.13,1.46]],.015,1);
+      cane([[3.23,-.025],[3.36,.33],[3.64,.48],[3.71,.84],[3.69,1.37],[3.71,1.78],[3.71,2.05]],.044,3);
+      cane([[3.64,.48],[3.51,.69],[3.25,.76],[3.18,1.17],[3.2,1.58],[3.14,1.87]],.024,3);
+      cane([[3.25,.76],[3.49,1.03],[3.67,1.37],[3.71,1.78]],.019,2);
+      cane([[3.71,1.78],[3.47,1.88],[3.24,1.96],[3.03,1.84]],.022,1);
+      cane([[3.69,1.37],[3.55,1.58],[3.37,1.4],[3.45,1.12]],.016,1);
+      cane([[3.71,1.78],[3.6,1.94],[3.71,1.97],[3.69,1.82]],.016,1);
     }
     undo?.();
   }
