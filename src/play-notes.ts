@@ -344,20 +344,18 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       <section id="pn-panel-github" class="pn-panel" hidden>
         <form id="pn-relay-form" class="pn-gh-form">
           <p class="pn-gh-help">
-            <strong>Automatic push to GitHub (recommended — no token in browser):</strong>
-            Deploy <code>integrations/play-notes-relay/relay.ts</code> free on
-            <a href="https://dash.deno.com" target="_blank" rel="noopener">Deno Deploy</a>
-            and paste its URL once. Every saved note then pushes straight into
-            <code>feedback/play-notes/</code>.
+            Open your private Play Notes link once per device. Each save then publishes
+            both screenshots and your comment to the public GitHub repository under
+            <code>play-notes → feedback/play-notes/</code>.
           </p>
           <label>
-            <span>Deno Deploy Relay URL</span>
+            <span>Relay URL</span>
             <input id="pn-relay-url" name="relayUrl" type="url" inputmode="url" placeholder="https://villacana-play-notes.deno.dev" />
           </label>
           <label>
-            <span>Passcode (only if PLAY_NOTES_PASSCODE is set on Deno)</span>
+            <span>Device pairing key</span>
             <div class="pn-gh-token-row">
-              <input id="pn-relay-passcode" name="passcode" type="password" autocomplete="off" spellcheck="false" placeholder="Optional short PIN / passphrase" />
+              <input id="pn-relay-passcode" name="passcode" type="password" autocomplete="off" spellcheck="false" placeholder="Use your private link" />
               <button id="pn-relay-toggle-pass" type="button">Show</button>
             </div>
           </label>
@@ -520,7 +518,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
         ? `Auto-pushing via relay → ${config.folder}/`
         : activeMode === "direct"
         ? `Syncing directly to ${config.owner}/${config.repo} (${config.branch}) · ${config.folder}`
-        : "Autosaving locally · connect Deno Deploy relay to auto-push";
+        : "Autosaving locally · open your private link to sync";
     const pendingCount = notes.filter((n) => n.syncState === "local" || n.syncState === "error").length;
     syncAllBtn.textContent = pendingCount ? `Sync pending (${pendingCount})` : "All synced";
     syncAllBtn.disabled = pendingCount === 0 || !isGitHubConfigured(config);
@@ -589,7 +587,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       relayStatusEl.textContent = `Relay connected: ${config.relayUrl} → ${config.folder}/`;
     } else {
       relayStatusEl.dataset.kind = "info";
-      relayStatusEl.textContent = "Paste your Deno Deploy relay URL above to auto-push every note to GitHub.";
+      relayStatusEl.textContent = "Open your private Play Notes link to connect this browser.";
     }
 
     ghOwnerInput.value = config.owner;
@@ -603,7 +601,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       if (!isRelayConfigured(config)) directDetailsEl.open = true;
     } else {
       ghStatusEl.dataset.kind = "info";
-      ghStatusEl.textContent = "Optional fallback — only needed if not using the Deno Deploy relay.";
+      ghStatusEl.textContent = "Optional fallback — only needed if not using the relay.";
     }
   }
 
@@ -706,10 +704,20 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     notifyBusy();
   }
 
+  // The renderer has already scheduled the next frame. Read its WebGL buffer
+  // in the same animation frame, before the browser discards it at composite.
   function startCapture(): void {
     if (!enabled || disposed || overlayOpen) return;
     if (drawerOpen) closeDrawer();
     resetInput();
+    overlayOpen = true;
+    notifyBusy();
+    requestAnimationFrame(() => {
+      if (!disposed && overlayOpen) finishCapture();
+    });
+  }
+
+  function finishCapture(): void {
     const snap = captureSnapshot();
     currentSnapshot = snap;
     overlayOpen = true;
@@ -724,6 +732,15 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     notifyBusy();
   }
 
+  const inFlight = new Set<string>();
+  let retryTimer: number | undefined;
+  let retryDelay = 15000;
+  function retryPending() {
+    if (!disposed && isGitHubConfigured(config) && notes.some(n => n.syncState === "error" || n.syncState === "local")) {
+      void syncAllPending();
+    }
+  }
+
   async function syncSingleNote(noteId: string, showToastOnDone = false): Promise<void> {
     const idx = notes.findIndex((n) => n.id === noteId);
     if (idx < 0) return;
@@ -736,6 +753,8 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       }
       return;
     }
+    if (inFlight.has(noteId) || notes[idx].syncState === "synced") return;
+    inFlight.add(noteId);
     const target: StoredPlayNote = { ...notes[idx], syncState: "syncing", syncError: undefined };
     notes[idx] = target;
     await saveNoteLocal(target);
@@ -752,7 +771,9 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
         commitSha: result.commitSha,
       };
       const latestIdx = notes.findIndex((n) => n.id === noteId);
-      if (latestIdx >= 0) notes[latestIdx] = updated;
+      if (latestIdx < 0) return;
+      retryDelay = 15000;
+      notes[latestIdx] = updated;
       await saveNoteLocal(updated);
       renderNotesList();
       if (showToastOnDone) {
@@ -769,7 +790,15 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
         syncError: message,
       };
       const latestIdx = notes.findIndex((n) => n.id === noteId);
-      if (latestIdx >= 0) notes[latestIdx] = failed;
+      if (latestIdx < 0) return;
+      if (!disposed && retryTimer === undefined) {
+        retryTimer = window.setTimeout(() => {
+          retryTimer = undefined;
+          retryPending();
+        }, retryDelay);
+        retryDelay = Math.min(300000, retryDelay * 2);
+      }
+      notes[latestIdx] = failed;
       await saveNoteLocal(failed);
       renderNotesList();
       if (showToastOnDone) {
@@ -778,6 +807,8 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
           onClick: () => openDrawer("github"),
         });
       }
+    } finally {
+      inFlight.delete(noteId);
     }
   }
 
@@ -1085,7 +1116,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       });
       refreshBadges();
       relayStatusEl.dataset.kind = "info";
-      relayStatusEl.textContent = "Testing Deno Deploy relay…";
+      relayStatusEl.textContent = "Testing relay…";
       const result = await testRelayConnection(config);
       if (result.ok) {
         config = saveGitHubConfig({
@@ -1209,15 +1240,14 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     { signal }
   );
 
+  window.addEventListener("online", retryPending, { signal });
   // Hydrate previously autosaved notes from IndexedDB and auto-push any pending ones if connected.
   void listNotesLocal().then((saved) => {
     if (disposed) return;
     // Any note left in "syncing" from a closed tab returns to "local" so it can be retried.
     notes = saved.map((n) => (n.syncState === "syncing" ? { ...n, syncState: "local" } : n));
     renderNotesList();
-    if (isGitHubConfigured(config) && notes.some((n) => n.syncState === "local")) {
-      void syncAllPending();
-    }
+    retryPending();
   });
 
   function updateHudReadout(): void {
@@ -1251,6 +1281,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     dispose() {
       if (disposed) return;
       disposed = true;
+      window.clearTimeout(retryTimer);
       if (toastTimer !== null) window.clearTimeout(toastTimer);
       abort.abort();
       highlightCanvas.dispose();

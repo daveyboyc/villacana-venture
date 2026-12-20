@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import './shotgun.css';
 import { asset } from './asset';
+import { inspectionTargets, type InspectionTarget } from './inspection-targets';
 import { createShotgunAudio } from './shotgun-audio';
 import { ShotgunCycle, SHOTGUN_CAPACITY } from './shotgun-cycle';
 import { createPlayNotes, type PlayNotesContextSnapshot } from './play-notes';
@@ -20,12 +21,16 @@ type Options={scene:THREE.Scene;camera:THREE.PerspectiveCamera;canvas:HTMLCanvas
   centre:{x:number;z:number};groundY:(x:number,z:number)=>number;ignoreObject:THREE.Object3D;
   available:()=>boolean;resetInput:()=>void;resetPlayer:()=>void;
   cameraMode?:()=>'first'|'third';setCameraMode?:(mode:'first'|'third')=>void;
-  initialTool?:PlayToolMode;
-  onToolChange?:(mode:PlayToolMode)=>void;
-  captureSnapshot?:()=>PlayNotesContextSnapshot;
-  currentArea?:()=>{id:string;name:string;distanceM:number;x:number;z:number}};
+};
 
-export function createShotgun({scene,camera,canvas,centre,groundY,ignoreObject,available,resetInput,resetPlayer,cameraMode,setCameraMode,initialTool,onToolChange,captureSnapshot,currentArea}:Options){
+export function createShotgun({scene,camera,canvas,centre,groundY,ignoreObject,available,resetInput,resetPlayer,cameraMode,setCameraMode}:Options){
+  const initialTool=new URLSearchParams(location.search).get('mode');
+  const onToolChange=(mode:PlayToolMode)=>{
+    const url=new URL(location.href);
+    if(mode==='notes')url.searchParams.set('mode','notes');else url.searchParams.delete('mode');
+    history.replaceState(null,'',url);
+    if(parent!==window)parent.postMessage({type:'villacana-play-tool',mode},location.origin);
+  };
   const abort=new AbortController(),signal=abort.signal;
   const hud=document.createElement('section');hud.id='shotgun-hud';hud.dataset.shots='0';hud.dataset.hits='0';
   hud.innerHTML=`
@@ -75,28 +80,50 @@ export function createShotgun({scene,camera,canvas,centre,groundY,ignoreObject,a
   const impacts=new THREE.Points(impactGeometry,impactMaterial);impacts.userData.dynamic=true;impacts.frustumCulled=false;group.add(impacts);
   const ray=new THREE.Raycaster();ray.far=60;
 
-  const fallbackSnapshot=():PlayNotesContextSnapshot=>{
-    const dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
-    const look=camera.position.clone().addScaledVector(dir,10);
+  let areas:InspectionTarget[]=[];
+  void fetch(asset('/map/skeleton.json'),{signal}).then(r=>r.json()).then(data=>{
+    areas=inspectionTargets(data);
+  }).catch(()=>{ /* Keep whole-resort coordinates when the map is unavailable. */ });
+  const nearestAreaAt=(x:number,z:number)=>{
+    let best:{id:string;name:string;distanceM:number}={id:'whole-resort',name:'Whole resort',distanceM:0};
+    let bestDist=Infinity;
+    for(const t of areas){
+      if(t.id==='whole-resort'||!t.points.length)continue;
+      let d=Infinity;
+      for(const [px,pz] of t.points){const h=Math.hypot(px-x,pz-z);if(h<d)d=h;}
+      if(d<bestDist){bestDist=d;best={id:t.id,name:t.name,distanceM:Number(d.toFixed(1))};}
+    }
+    return best;
+  };
+  // The avatar mesh is lowered by 10 cm in Player.update. The first-person
+  // camera is 1.6 m above ground and can move while the avatar is hidden.
+  const playerPoint=()=>getCamera()==='first'
+    ? camera.position.clone().sub(new THREE.Vector3(0,1.6,0))
+    : ignoreObject.position.clone().add(new THREE.Vector3(0,.1,0));
+  const currentArea=()=>{
+    const {x,z}=playerPoint();
+    return {...nearestAreaAt(x,z),x,z};
+  };
+  const captureSnapshot=():PlayNotesContextSnapshot=>{
+    const dir=camera.getWorldDirection(new THREE.Vector3());
+    const player=playerPoint();
+    const look=getCamera()==='first'?camera.position.clone().add(dir):player.clone().add(new THREE.Vector3(0,1.3,0));
     return {
       cleanDataUrl:canvas.toDataURL('image/png'),
-      imageWidth:canvas.width||window.innerWidth,
-      imageHeight:canvas.height||window.innerHeight,
-      cameraPosition:[camera.position.x,camera.position.y,camera.position.z],
-      cameraQuaternion:[camera.quaternion.x,camera.quaternion.y,camera.quaternion.z,camera.quaternion.w],
-      cameraLookAt:[look.x,look.y,look.z],
-      cameraDirection:[dir.x,dir.y,dir.z],
-      cameraFov:camera.fov,
-      cameraAspect:camera.aspect||1,
-      yawDeg:0,pitchDeg:0,view:getCamera(),
-      playerPosition:[camera.position.x,camera.position.y,camera.position.z],
-      area:{id:'whole-resort',name:'Whole resort',distanceM:0},
+      imageWidth:canvas.width,imageHeight:canvas.height,
+      cameraPosition:camera.position.toArray(),
+      cameraQuaternion:camera.quaternion.toArray(),
+      cameraLookAt:look.toArray(),cameraDirection:dir.toArray(),
+      cameraFov:camera.fov,cameraAspect:camera.aspect,
+      yawDeg:(Math.atan2(-dir.x,-dir.z)*180/Math.PI+360)%360,
+      pitchDeg:Math.asin(-dir.y)*180/Math.PI,view:getCamera(),
+      playerPosition:player.toArray(),
+      area:nearestAreaAt(player.x,player.z),
     };
   };
   const playNotes=createPlayNotes({
     scene,camera,canvas,hud,ignoreObject,ignoreGroup:group,
-    captureSnapshot:captureSnapshot??fallbackSnapshot,
-    currentArea:currentArea??(()=>({id:'whole-resort',name:'Whole resort',distanceM:0,x:camera.position.x,z:camera.position.z})),
+    captureSnapshot,currentArea,
     resetInput,
     onBusyChange:()=>sync(),
   });
@@ -140,7 +167,7 @@ export function createShotgun({scene,camera,canvas,centre,groundY,ignoreObject,a
       hitTime=0;impactTime=0;impactGeometry.setDrawRange(0,0);
     }
     playNotes.setEnabled(next==='notes');
-    onToolChange?.(next);
+    onToolChange(next);
     sync();
   };
   const togglePlayTool=()=>setPlayTool(isNotesMode()?'shotgun':'notes');

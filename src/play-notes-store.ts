@@ -5,7 +5,7 @@
  * connections or mobile browsers, then pushes automatically to
  * `feedback/play-notes/<note-id>/` (annotated.png, clean.png, note.json,
  * README.md) via either:
- *   1. The free Deno Deploy relay (`integrations/play-notes-relay/relay.ts`) —
+ *   1. The free relay (`integrations/play-notes-relay/relay.ts`) —
  *      zero GitHub tokens in any browser; works automatically across devices.
  *   2. Direct GitHub Git Data API fallback (optional fine-grained PAT).
  */
@@ -136,7 +136,7 @@ export function loadGitHubConfig(): GitHubSyncConfig {
     if (!raw) return { ...DEFAULT_GITHUB_CONFIG, relayUrl: normalizeRelayUrl(BUILD_RELAY_URL) };
     const parsed = JSON.parse(raw) as Partial<GitHubSyncConfig>;
     const savedRelay = normalizeRelayUrl(parsed.relayUrl ?? "");
-    const relayUrl = savedRelay || normalizeRelayUrl(BUILD_RELAY_URL);
+    const relayUrl = normalizeRelayUrl(BUILD_RELAY_URL) || savedRelay;
     const token = (parsed.token ?? "").trim();
     const mode: SyncMode =
       parsed.mode === "direct" || parsed.mode === "relay"
@@ -147,7 +147,7 @@ export function loadGitHubConfig(): GitHubSyncConfig {
     return {
       mode,
       relayUrl,
-      passcode: (parsed.passcode ?? "").trim(),
+      passcode: relayUrl === savedRelay ? (parsed.passcode ?? "").trim() : "",
       owner: (parsed.owner ?? DEFAULT_GITHUB_CONFIG.owner).trim() || DEFAULT_GITHUB_CONFIG.owner,
       repo: (parsed.repo ?? DEFAULT_GITHUB_CONFIG.repo).trim() || DEFAULT_GITHUB_CONFIG.repo,
       branch: (parsed.branch ?? DEFAULT_GITHUB_CONFIG.branch).trim() || DEFAULT_GITHUB_CONFIG.branch,
@@ -180,48 +180,25 @@ export function saveGitHubConfig(config: Partial<GitHubSyncConfig>): GitHubSyncC
   return clean;
 }
 
-/**
- * Allows one-click per-device relay onboarding via `?relay=https://...`
- * (and optional `&passcode=...`), saving to localStorage and cleaning the URL.
- */
+// Pair before analytics starts. A link can only authorize the built-in endpoint.
+// Never send a saved credential or the pending queue to a URL supplied by a link.
 export function bootstrapRelayFromUrl(): GitHubSyncConfig {
-  let config = loadGitHubConfig();
-  try {
-    const url = new URL(window.location.href);
-    const relayParam = url.searchParams.get("relay");
-    const passcodeParam = url.searchParams.get("passcode");
-    let changed = false;
-    if (relayParam) {
-      const normalized = normalizeRelayUrl(relayParam);
-      if (normalized) {
-        config = saveGitHubConfig({
-          ...config,
-          mode: "relay",
-          relayUrl: normalized,
-          ...(passcodeParam !== null ? { passcode: passcodeParam.trim() } : {}),
-        });
-        changed = true;
-      }
-      url.searchParams.delete("relay");
-    }
-    if (passcodeParam !== null) {
-      if (!changed) {
-        config = saveGitHubConfig({ ...config, passcode: passcodeParam.trim() });
-        changed = true;
-      }
-      url.searchParams.delete("passcode");
-    }
-    if (changed) {
-      window.history.replaceState(null, "", url);
-    }
-  } catch {
-    // Ignore invalid URL environments.
+  const url = new URL(window.location.href);
+  const key = new URLSearchParams(url.hash.slice(1)).get("notesKey");
+  if (key) url.hash = "";
+  if (key || url.searchParams.has("passcode") || url.searchParams.has("relay")) {
+    url.searchParams.delete("passcode");
+    url.searchParams.delete("relay");
+    window.history.replaceState(null, "", url);
   }
-  return config;
+  if (key && /^[a-f0-9]{64}$/.test(key) && BUILD_RELAY_URL) {
+    return saveGitHubConfig({ ...DEFAULT_GITHUB_CONFIG, passcode: key });
+  }
+  return loadGitHubConfig();
 }
 
 export function isRelayConfigured(config: GitHubSyncConfig): boolean {
-  return Boolean(normalizeRelayUrl(config.relayUrl));
+  return Boolean(normalizeRelayUrl(config.relayUrl) && config.passcode);
 }
 
 export function isDirectConfigured(config: GitHubSyncConfig): boolean {
@@ -441,12 +418,12 @@ export async function testRelayConnection(
 > {
   const relayUrl = normalizeRelayUrl(config.relayUrl);
   if (!relayUrl) {
-    return { ok: false, error: "Enter your Deno Deploy relay URL (e.g. https://villacana-play-notes.deno.dev)." };
+    return { ok: false, error: "Enter your relay URL (e.g. https://villacana-play-notes.deno.dev)." };
   }
   try {
     const headers: Record<string, string> = {};
     if (config.passcode) headers["X-Play-Notes-Passcode"] = config.passcode;
-    const res = await fetchImpl(`${relayUrl}/health?check=1`, { headers });
+    const res = await fetchImpl(`${relayUrl}/health?check=1`, { headers, redirect: "error", signal: AbortSignal.timeout(15000) });
     const data = (await res.json().catch(() => ({}))) as {
       ok?: boolean;
       error?: string;
@@ -523,8 +500,11 @@ async function runRelayUpload(
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (config.passcode) headers["X-Play-Notes-Passcode"] = config.passcode;
 
-  const res = await fetchImpl(`${relayUrl}/api/notes`, {
+  const endpoint = `${relayUrl}/api/notes?id=${encodeURIComponent(note.id)}`;
+  let res = await fetchImpl(endpoint, {
     method: "POST",
+    redirect: "error",
+    signal: AbortSignal.timeout(90000),
     headers,
     body: JSON.stringify({
       id: note.id,
@@ -534,6 +514,13 @@ async function runRelayUpload(
       readme: buildNoteReadme(note.meta),
     }),
   });
+  // The hosted queue keeps the payload until the Mac confirms the commit.
+  // Only a GitHub receipt counts as synced. Keep the IndexedDB copy throughout.
+  for (let attempt = 0; res.status === 202 && attempt < 10; attempt++) {
+    await new Promise(resolve => setTimeout(resolve, 3000));
+    res = await fetchImpl(endpoint, { headers, redirect: "error", signal: AbortSignal.timeout(15000) });
+  }
+  if (res.status === 202) throw new Error("Queued for GitHub. Waiting for the Mac to finish syncing.");
   const data = (await res.json().catch(() => ({}))) as {
     ok?: boolean;
     error?: string;
@@ -662,7 +649,7 @@ async function runDirectGitHubUpload(
 
 /**
  * Commits annotated.png, clean.png, note.json and README.md into
- * `<folder>/<note.id>/` atomically via the configured Deno Deploy relay
+ * `<folder>/<note.id>/` atomically via the configured relay
  * (default) or direct GitHub Git Data API. Serialized so rapid saves never race.
  */
 export function uploadNoteToGitHub(
@@ -673,7 +660,7 @@ export function uploadNoteToGitHub(
   const run = async (): Promise<UploadResult> => {
     const mode = effectiveSyncMode(config);
     if (!mode) {
-      throw new Error("Auto-sync is not connected yet (add Deno Deploy relay URL or GitHub token).");
+      throw new Error("Auto-sync is not connected yet (add relay URL or GitHub token).");
     }
     if (mode === "relay") {
       return runRelayUpload(note, config, fetchImpl);

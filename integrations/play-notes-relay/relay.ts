@@ -21,7 +21,7 @@ const DEFAULT_OWNER = "daveyboyc";
 const DEFAULT_REPO = "villacana-venture";
 const DEFAULT_BRANCH = "main";
 const DEFAULT_FOLDER = "feedback/play-notes";
-const MAX_IMAGE_BASE64_LEN = 8_000_000; // ~6 MB PNG
+const MAX_IMAGE_BASE64_LEN = 12_000_000; // ~9 MB PNG
 const MAX_COMMENT_LEN = 4_000;
 const SAFE_ID_RE = /^[a-zA-Z0-9._-]{4,100}$/;
 
@@ -419,6 +419,13 @@ export function createRelayHandler(
           },
           fetchImpl,
         });
+        // A lost receipt can deliver an already committed note again.
+        if (tree.sha === headCommit.tree.sha) {
+          return jsonResponse({
+            ok: true, id, githubPath: dirPath, commitSha: headSha,
+            githubUrl: `https://github.com/${owner}/${repo}/tree/${encodeURIComponent(branch)}/${dirPath}`,
+          }, 200, cors);
+        }
         const commit = await ghRequest<{ sha: string }>({
           owner,
           repo,
@@ -455,7 +462,7 @@ export function createRelayHandler(
           );
         } catch (err) {
           const status = (err as { status?: number }).status;
-          if (status === 422 && attempt < 2) continue;
+          if ((status === 409 || status === 422) && attempt < 2) continue;
           throw err;
         }
       }

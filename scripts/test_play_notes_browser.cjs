@@ -105,13 +105,13 @@ const ts = require("typescript");
     page.setDefaultTimeout(120000);
     page.on("pageerror", (e) => errors.push(e.message));
 
-    // 1) Verify canonical app routing forwards ?mode=notes&relay=... into Play iframe and strips passcode from top URL.
+    // 1) Verify canonical app routing strips untrusted relay and passcode before loading Play.
     await page.goto(`${url}/?view=fps&mode=notes&relay=${encodeURIComponent(relayUrl)}&passcode=pin-42`);
     const iframeSrc = new URL(await page.locator("#resort-scene").getAttribute("src"));
     assert.equal(iframeSrc.searchParams.get("weapon"), "shotgun");
     assert.equal(iframeSrc.searchParams.get("mode"), "notes");
-    assert.equal(iframeSrc.searchParams.get("relay"), relayUrl);
-    assert.equal(iframeSrc.searchParams.get("passcode"), "pin-42");
+    assert.equal(iframeSrc.searchParams.has("relay"), false);
+    assert.equal(iframeSrc.searchParams.has("passcode"), false);
     assert.equal(new URL(page.url()).searchParams.has("passcode"), false, "Expected passcode scrubbed from top URL");
 
     // 2) Load real 3D Play scene on desktop with zero GitHub token in browser — only the Deno Deploy relay!

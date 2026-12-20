@@ -769,18 +769,6 @@ async function boot(): Promise<void> {
   const cameraBlockers:THREE.Object3D[]=[];
   scene.traverse(o=>{if((o as THREE.Mesh).isMesh&&(o.userData.structural||/^(T01-|T02-|T03-|T04-)/.test(o.name)))cameraBlockers.push(o);});
   const walkCameraRay=new THREE.Raycaster(),walkCameraDirection=new THREE.Vector3();
-  const nearestAreaAt=(x:number,z:number)=>{
-    let best:{id:string;name:string;distanceM:number}={id:'whole-resort',name:'Whole resort',distanceM:0};
-    let bestDist=Infinity;
-    for(const t of targets){
-      if(t.id==='whole-resort'||!t.points.length)continue;
-      let d=Infinity;
-      for(const [px,pz] of t.points){const h=Math.hypot(px-x,pz-z);if(h<d)d=h;}
-      if(d<bestDist){bestDist=d;best={id:t.id,name:t.name,distanceM:Number(d.toFixed(1))};}
-    }
-    return best;
-  };
-  const initialPlayTool=pageQuery.get("mode")==="notes"?"notes":"shotgun";
   const shotgun=shotgunMode ? createShotgun({scene,camera,canvas,ignoreObject:player.group,
     centre:centroid(shown[0].ring),groundY:liveGroundY,
     available:()=>!overview&&!references.active()&&canvas.dataset.ready==='true'&&(!embedded||parent.document.body.dataset.appView!=='map'),
@@ -788,37 +776,6 @@ async function boot(): Promise<void> {
     resetPlayer:()=>{player.place(spawn[0],spawn[1],0);player.y=world.groundHeight?.(player.x,player.z)??0;camYaw=Math.atan2(start.x-spawn[0],-(start.z-spawn[1]));pitch=.45;},
     cameraMode:()=>walkingView==='third'?'third':'first',
     setCameraMode:(mode)=>chooseView(mode),
-    initialTool:initialPlayTool,
-    onToolChange:(mode)=>{
-      const url=new URL(location.href);
-      if(mode==='notes')url.searchParams.set('mode','notes');else url.searchParams.delete('mode');
-      history.replaceState(null,'',url);
-      if(embedded)parent.postMessage({type:'villacana-play-tool',mode},location.origin);
-    },
-    currentArea:()=>({...nearestAreaAt(player.x,player.z),x:player.x,z:player.z}),
-    captureSnapshot:()=>{
-      finish.render();
-      const dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
-      const area=nearestAreaAt(player.x,player.z);
-      const yawDeg=(((-camYaw*180/Math.PI)%360)+360)%360;
-      const pitchDeg=(pitch*180)/Math.PI;
-      return {
-        cleanDataUrl:canvas.toDataURL('image/png'),
-        imageWidth:canvas.width||innerWidth,
-        imageHeight:canvas.height||innerHeight,
-        cameraPosition:[Number(camera.position.x.toFixed(3)),Number(camera.position.y.toFixed(3)),Number(camera.position.z.toFixed(3))],
-        cameraQuaternion:[camera.quaternion.x,camera.quaternion.y,camera.quaternion.z,camera.quaternion.w],
-        cameraLookAt:[Number(target.x.toFixed(3)),Number(target.y.toFixed(3)),Number(target.z.toFixed(3))],
-        cameraDirection:[Number(dir.x.toFixed(4)),Number(dir.y.toFixed(4)),Number(dir.z.toFixed(4))],
-        cameraFov:camera.fov,
-        cameraAspect:camera.aspect,
-        yawDeg,
-        pitchDeg,
-        view:walkingView==='third'?'third':'first',
-        playerPosition:[Number(player.x.toFixed(3)),Number(player.y.toFixed(3)),Number(player.z.toFixed(3))],
-        area,
-      };
-    },
   }):null;
 
   if(batching)batchStatic(scene,64,drawDistance);
