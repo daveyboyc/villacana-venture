@@ -1751,12 +1751,13 @@ export function buildArchitecture(M: Mats): Architecture {
         return [x,y,z];
       };
       // Seat each piece on the previous face, with no coincident backs.
-      function relief(m:MeshBuilder, l:number, u:number, b:number, t:number, seat:number, face:number, bevel=0) {
+      function relief(m:MeshBuilder, l:number, u:number, b:number, t:number, seat:number, face:number, bevel=0, grain=0, rise=0) {
         const ring = (d:number,k:number) => [
-          point(l+k,b+k,d),point(u-k,b+k,d),point(u-k,t-k,d),point(l+k,t-k,d),
+          point(l+k,b===0 ? b : b+k,d),point(u-k,b===0 ? b : b+k,d),
+          point(u-k,t===1.87 ? t : t+rise-k,d),point(l+k,t===1.87 ? t : t-k,d),
         ];
         const back = ring(seat,0), front = ring(face,bevel);
-        m.quad(front[0],front[1],front[2],front[3],l,b);
+        m.quad(front[0],front[1],front[2],front[3],l+grain,b);
         for (let i=b===0 ? 1 : 0;i<4;i++) {
           if (i===2 && t===1.87) continue; // existing cap bearing
           const j=(i+1)%4;
@@ -1770,11 +1771,45 @@ export function buildArchitecture(M: Mats): Architecture {
       for (const side of [-1,1]) {
         const centre = side*offset, left = centre-r, right = centre+r;
         relief(B.ironB,left,right,0,h,.004,.006);
-        relief(B.timberDark,left+.008,right-.008,.012,h-.008,.006,.009);
-        const pitch = (door.width-.022)/8;
-        for (let j=0;j<8;j++) {
-          const start = left+.011+j*pitch;
-          relief(B.timberDark,start,start+pitch-.002,.016,h-.012,.009,.012,.002);
+        // IMG_3171 looks towards the hall. The nearer leaf has lighter
+        // vertical boards. A second, recessed leaf has dark stiles and
+        // a cross rail. Moulding widths and the segmental rise are estimates.
+        const light = side < 0, frame = light ? .018 : .031;
+        const lo=left+frame+.007, hi=right-frame-.007, top=h-frame-.007;
+        relief(B.timberDark,left+.002,left+frame,.004,h-.002,.006,.018,.003);
+        relief(B.timberDark,right-frame,right-.002,.004,h-.002,.006,.018,.003);
+        relief(B.timberDark,left+frame+.001,right-frame-.001,h-frame,h-.002,.006,.018,.003);
+        if (light) {
+          relief(B.timberDark,lo,hi,.012,top,.006,.008);
+          const pitch=(hi-lo)/10;
+          for (let j=0;j<10;j++) {
+            const start=lo+j*pitch;
+            relief(B.timber,start+.001,start+pitch-.001,.014,top-.002,.008,.012,.0025,.317*j);
+          }
+        } else {
+          const l=lo+.081, u=hi-.081, pitch=(u-l)/7;
+          for (const a of [lo,u+.001])
+            relief(B.timberDark,a,a+.080,.012,top,.006,.015,.005);
+          for (const [b,t] of [[.012,.098],[.669,.782]])
+            relief(B.timberDark,l,u,b,t,.006,.016,.005);
+          const arch = (j:number) => h-.166+.047*(1-(2*j/7-1)**2);
+          // One continuous head rail with a splayed lower edge. Each
+          // panel board is cut to meet the same chord of the arch.
+          const end = (j:number) => {
+            const a=l+j*pitch, y=arch(j);
+            return [point(a,y,.006),point(a,y+.008,.016),point(a,top,.016),point(a,top,.006)];
+          };
+          let prev=end(0);
+          B.timberDark.quad(prev[0],prev[1],prev[2],prev[3]);
+          for (let j=0;j<7;j++) {
+            const a=l+j*pitch, b=a+pitch, next=end(j+1);
+            for (let k=0;k<3;k++)
+              B.timberDark.quad(prev[k],next[k],next[k+1],prev[k+1],a,prev[k][1]);
+            prev=next;
+            relief(B.timberDark,a+.001,b-.001,.100,.667,.006,.010,.002,.23*j);
+            relief(B.timberDark,a+.001,b-.001,.784,arch(j)-.002,.006,.010,.002,.23*j,arch(j+1)-arch(j));
+          }
+          B.timberDark.quad(prev[3],prev[2],prev[1],prev[0]);
         }
         const edge = side < 0 ? left-.10 : right;
         relief(B.painted,edge,edge+.10,0,1.87,.004,.019,.003);
