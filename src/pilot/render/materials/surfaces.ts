@@ -1562,6 +1562,21 @@ export function iron(colour: THREE.Color, key: string): THREE.MeshStandardMateri
 uniform vec3 uIron;
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
+  ${key === "ironBlack" ? `
+  // IMG_3170. Only the two covers and grate use these seeds. Filter the
+  // raised checker pattern before it falls below a pixel in the lane.
+  if (vPSeed < -3169.5) {
+    vec2 d = vec2(uv.x+uv.y,uv.x-uv.y)*31.;
+    float px = max(fwidth(d.x),fwidth(d.y));
+    vec2 cell = abs(fract(d)-.5);
+    float rib = (1.-smoothstep(.12,.21,min(cell.x,cell.y))) * (1.-smoothstep(.32,.95,px));
+    float patina = vnoise2(uv*83.);
+    vec3 casting = vPSeed < -3170.5 ? vec3(.18,.23,.26) : vec3(.082,.091,.097);
+    s.albedo = casting*(.78+.46*patina+.17*rib);
+    s.height = .00062*rib+.00016*patina;
+    s.rough = .76-.15*rib;
+    return s;
+  }` : ""}
   float n = fbm3(wp * 7.0);
   float chip = smoothstep(0.68, 0.74, fbm3(wp * 23.0 + 3.0));
   vec3 c = uIron * (0.8 + 0.4 * n);

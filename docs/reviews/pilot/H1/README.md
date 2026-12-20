@@ -282,13 +282,13 @@ Replay the H1, reverse, threshold, paving, low arch, ceiling and two approach vi
 
 - IMG_3171 looks towards the hall. On the gate side of the shared pier the leaf has lighter fluting. The second has a darker frame and a cross rail. Ten light boards, seven dark boards per panel, the 47 mm curved rise behind the jamb and all moulding depths are provisional. The plaster backing, closed thresholds, pulls and blank plaques remain in place. IMG_3172 supports the direction of view.
 - At H10 the dark rectangle 820 mm above grade was a generic stain for a window sill. No sill is visible on the piers in IMG_2974 or IMG_3170. The gate head, coping and both returns now share the painted finish of the adjoining walls.
-- IMG_2974 shows an open path. The extent of low-sun reflected light is an estimate. At low sun the approach now fades from station 0.81 to 7 m. The additional return starts clear of the 0.80 m radius at the pool link and excludes the deck. Check the lawn end from H10 at golden hour and the hall exit at midday. No change to exposure, path geometry or access. Distant planting and the red covers remain unresolved. IMG_3165–3167 show another entrance.
+- IMG_2974 shows an open path. The extent of low-sun reflected light is an estimate. At low sun the approach now fades from station 0.81 to 7 m. The additional return starts clear of the 0.80 m radius at the pool link and excludes the deck. Check the lawn end from H10 at golden hour and the hall exit at midday. No change to exposure, path geometry or access. The distant planting remains unresolved. See the corrected cover evidence below. IMG_3165–3167 show another entrance.
 
 #### West grille planting and clay · provisional
 
 IMG_3172 looks back towards the hall. Its visible fork, also checked against IMG_3171 and IMG_2974, sits nearer the tall grille than the first estimate. The revised root is in the trough at 5.6 m, offset 173 mm towards the hall. The junction is estimated at 6.045 m from the gate and 918 mm above ground. This improves the reverse projection while retaining the traced planting strip. The horizontal match remains approximate. The crown is about 2 m tall. Clipped growth ranges from about 0.78 to 0.90 m, tapering at each sill. The white rims and access limits have not moved.
 
-At 380 mm inspection height, round cores had shown below the crowns. All 18 have been replaced by shoots. In a projected geometry check the leaf share in rows 320–392 at 360 × 480 rose from 28% to 88%. This is a coverage estimate. Review the rendered colour and the cost of approximately 20,350 additional triangles at performance density on hardware. Across densities 0.3, 0.5, 0.8 and 1 the combined branch and leaf bounds, including wind, clear the lane and both shelf edges. Nineteen roots meet soil.
+At 380 mm inspection height, round cores had shown below the crowns. All 18 have been replaced by shoots. In a projected geometry check the leaf share in rows 320–392 at 360 × 480 rose from 28% to 88%. This is a coverage estimate. Review the rendered colour and the cost of approximately 20,350 additional triangles compared with the preceding round cores at performance density on hardware. Across densities 0.3, 0.5, 0.8 and 1 the combined branch and leaf bounds, including wind, clear the lane and both shelf edges. Nineteen roots meet soil.
 
 Darker patches in IMG_3172 run mainly along the eastern courses. The wetness pattern and its fade into drier tiles at the opening are provisional. There is no change to the tile grid, covers or physical surface. Check the two directions and the near edge of the hall apron for a transition.
 
@@ -297,3 +297,17 @@ Darker patches in IMG_3172 run mainly along the eastern courses. The wetness pat
 - Retain the named H7 camera. IMG_2461 is lower and oblique, so a secondary comparison uses a provisional 1.260 m eye height and 85° vertical field. The iron has eleven bars and five eyes. The low projecting bead, pale reveals and the dark clay ledges follow IMG_2461 and IMG_2460. Their depths and seven lower and five upper tile cuts are estimates. The full backing and shutter gaps remain. The estimated return of light from the opposite wall is confined to this west bay.
 - At the cane side, leave the sill and iron clear. Train the shoots towards the lane inside the planted strip. The fork and the dark drooping leaf clusters are inferred from IMG_2461. Close both ends of the woody spans. Individual leaf lengths of 72–129 mm and crown heights are provisional. The low bed has separate branches in place of eleven round cores. It retains its instance counts.
 - Compare H7 from both cheeks at low eye height as well as the new photo angle. The low-sun gate change was narrowed after review of the pool link. H10 now cites the down-lane IMG_2974, with IMG_3170 as the reverse view. No view positions or public access changed.
+
+#### Lamp pier and lawn-side gateway fittings · provisional
+
+IMG_2974 shows the narrow return continuing from the foot around the spring. IMG_2456 supplies the oblique context. The stepped return is estimated from these two views. Keep the floor, lamp mount, existing wall and collision guard fixed. Check both jambs on a diagonal from the lane and from inside the hall.
+
+IMG_3167 shows a different pool entrance about 36 m away. For the path immediately visible through H10 use IMG_3170 and the overhead IMG_2363 instead. Check IMG_2974 looking out from the hall. The fitted reverse camera and tile counts support the following estimates in GATE metres, with negative distance extending onto the lawn and negative offsets towards the east.
+
+| Fixture | Distance | Offset | Estimated size |
+| --- | ---: | ---: | --- |
+| Checker cover | −3.20 ± 0.45 | −0.91 ± 0.20 | 0.68 m square |
+| Grille beside cover | −3.32 | −0.45 | 0.26 × 0.24 m |
+| Framed cover | −6.68 ± 0.60 | −1.28 ± 0.25 | 0.62 m square |
+
+The metal is recessed into the existing plane with a maximum projection of 5 mm. Colour, key slots, checker pitch and bar spacing are inferred. Replace these estimates if measured references become available. No change to the ground shader, path network, lawn margins, deck or collision surfaces. The distant view through the gate still requires separate review.

@@ -1625,13 +1625,32 @@ export function buildArchitecture(M: Mats): Architecture {
     archGeoms.push(coping);
     fbox(B.ironB,GATE,-.141,.01,-hw,hw,gateSpec.archCrown,lintel+.002);
     B.ironB.horizontal(rectRing(GATE,-.141,.01,-hw,hw),gateSpec.archCrown,false);
-    // Flush burgundy inspection lids on the lawn side (IMG_3167).
-    for (const [a,c,size] of [[-1.75,0.28,0.38],[-2.15,0.28,0.38],[-2.9,-0.55,0.32]]) {
-      const r = size/2;
-      fbox(B.ironB,GATE,a-r,a+r,c-r,c+r,0,0.004);
-      fbox(B.rubber,GATE,a-r+0.011,a+r-0.011,c-r+0.011,c+r-0.011,0.004,0.007);
-      fbox(B.ironB,GATE,a-0.016,a+0.016,c-0.04,c+0.04,0.007,0.009);
+    // IMG_3170, checked against IMG_2363. Two dark covers interrupt
+    // the east grass edge, with a short grate next to the nearer one.
+    // Estimated positions in GATE. Keep the old ground plane and the
+    // original iron batch. All metal sits within 5 mm of grade.
+    const lidSeed = B.ironB.seed;
+    for (const [a,c,rim,size] of [[-3.20,-.91,.018,.68],[-6.68,-1.28,.043,.62]]) {
+      const r=size/2, inner=r-rim;
+      fbox(B.ironB,GATE,a-r,a+r,c-r,c+r,-.004,.002);
+      B.ironB.seed=-3170;
+      fbox(B.ironB,GATE,a-inner,a+inner,c-inner,c+inner,.002,.004);
+      B.ironB.seed=lidSeed;
+      for (const sign of [-1,1]) {
+        const u=a+sign*(inner-.045);
+        fbox(B.ironB,GATE,u-.018,u+.018,c-.006,c+.006,.004,.005);
+      }
     }
+    // The slots expose the dark seat, never the lawn under it.
+    fbox(B.ironB,GATE,-3.45,-3.19,-.57,-.33,-.004,.002);
+    B.ironB.seed=-3171;
+    for (const c of [-.57,-.344])
+      fbox(B.ironB,GATE,-3.45,-3.19,c,c+.014,.002,.005);
+    for (let j=0;j<9;j++) {
+      const u=-3.45+.03*j;
+      fbox(B.ironB,GATE,u,u+.02,-.556,-.344,.002,.005);
+    }
+    B.ironB.seed=lidSeed;
     for (const point of gateSpec.points) {
       const edge = toLocal(GATE,point[0],point[1])[1], side = Math.sign(edge);
       const box: Box6 = (m,a,b,c,d,y,h) => fbox(m,GATE,a,b,Math.min(c*side,d*side),Math.max(c*side,d*side),y,h);
