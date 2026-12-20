@@ -1464,24 +1464,28 @@ export function buildArchitecture(M: Mats): Architecture {
         box(mb, mid + a0, mid + a1, d0 - depth, d1 - depth, y + y0, y + y1);
       face(B.timberDark, -half, half, -0.07, -0.015, 0, 2.14);
       face(B.timberDark, -0.415, 0.415, -0.016, 0.008, 0.015, 1.99);
+      // IMG_2692 and 2537. Timber marks distinguish vertical stiles (2),
+      // horizontal rails (3) and the six boards (4–9) on these leaves.
+      const priorSeed = leaf.seed;
       for (const sign of [-1, 1]) {
         face(B.timberDark, sign * 0.438 - 0.023, sign * 0.438 + 0.023, -0.016, 0.036, 0, 2.045);
+        leaf.seed = 2;
         face(leaf, sign * 0.373 - 0.036, sign * 0.373 + 0.036, 0.007, 0.026, 0.02, 1.98);
+        leaf.seed = priorSeed;
       }
       // Meet the stiles without doubling their front faces.
       const rail = .337;
+      leaf.seed = 3;
       for (const y0 of [0.02, 0.82, 1.90]) face(leaf, -rail, rail, 0.007, 0.026, y0, y0 + 0.08);
       for (let k = 0; k < 6; k++) {
         const u = -0.33 + k * 0.11;
-        // IMG_2537: a negative timber seed carries the inset board height
-        // for the local contact shadow in timber(). Leave the rails unmarked.
-        const priorSeed = leaf.seed;
+        // Keep negative panel seeds for the NW bay's existing sky return.
+        leaf.seed = (northWestBay ? -1 : 1) * (4+k);
         for (const [y0,y1] of [[.10,.82],[.90,1.90]]) {
-          if (northWestBay) leaf.seed = -(y1-y0);
           face(leaf, u, u + .106, .008, .017, y0, y1);
         }
-        leaf.seed = priorSeed;
       }
+      leaf.seed = priorSeed;
       // IMG_2537 shows two rods each way on a smaller, dark-rimmed light.
       // Keep the other three doors unchanged. All offsets are provisional.
       // Estimate the centre above the threshold from the knob and arch.
@@ -1496,6 +1500,7 @@ export function buildArchitecture(M: Mats): Architecture {
           WALK_FLOOR+y+h,false);
       };
       under(B.timberDark,-.415,.415,-.015,.008,.015);
+      leaf.seed = 3;
       under(leaf,-.409,.409,.008,.026,.02);
       for (const h of [.82,1.90]) {
         under(leaf,-rail,rail,.017,.026,h);
@@ -1507,6 +1512,7 @@ export function buildArchitecture(M: Mats): Architecture {
           under(leaf,edge-.004,edge,.008,.017,h);
         }
       }
+      leaf.seed = priorSeed;
       if (northWestBay) {
         face(B.ironB, -.096, .096, .016, .019, grilleY-.1, grilleY+.1);
         face(B.glass, -.089, .089, .019, .021, grilleY-.093, grilleY+.093);

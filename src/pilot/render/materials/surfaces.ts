@@ -1783,6 +1783,43 @@ export function timber(tone = new THREE.Color(0.28, 0.14, 0.07), key = "timber")
 uniform vec3 uTone;
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
+  // IMG_2692 and 2537. Cut the four grille leaves along the grain.
+  // The joints use face UVs, but each length of wood has its own figure.
+  float piece = abs(vPSeed);
+  if (piece > 1.5 && piece < 9.5) {
+    bool panel = piece > 3.5;
+    vec2 axis = uCoverA[0].zw;
+    vec2 offset = wp.xz - uCoverA[0].xy;
+    float side = dot(offset,vec2(-axis.y,axis.x));
+    float run = dot(offset,axis);
+    vec2 cut = vec2(run,wp.y);
+    if (piece > 2.5 && !panel) cut = cut.yx;
+    float px = pfwidth(cut);
+    cut.x += .32*side;
+    cut += vec2(1.23,.47)*piece;
+    float curl = vnoise2(cut*vec2(12.,2.8))-.5;
+    cut.x += .012*curl;
+    float grain = vnoise2(cut*vec2(88.,4.5))-.5;
+    float pores = (vnoise2(cut*vec2(420.,28.))-.5)*(1.-smoothstep(.0008,.003,px));
+    float figure = .32*curl + .36*grain*(1.-smoothstep(.004,.015,px)) + .43*pores;
+    // Provisional chestnut stain, darker in the inset and less polished
+    // close to the threshold. Keep the deeper tone on the NW leaf.
+    float foot = 1.-smoothstep(.02,.30,wp.y-${gl(WALK_FLOOR + THRESHOLD)});
+    vec3 stain = uTone*vec3(.31,.245,.205) + vec3(.017,.005,.002);
+    s.albedo = stain*(1.+figure+.045*foot);
+    s.rough = .46-.14*figure+.07*foot;
+    s.clear = .21-.08*foot;
+    s.ccRough = .34;
+    s.height = .00030*figure;
+    if (panel) {
+      float y = wp.y-${gl(WALK_FLOOR + THRESHOLD)};
+      float end = y < .86 ? min(y-.10,.82-y) : min(y-.90,1.90-y);
+      float edge = min(uv.x,.106-uv.x);
+      s.ao = mix(.45,1.,smoothstep(.004,.030,end))*mix(.63,1.,smoothstep(.001,.009,edge));
+      s.albedo *= .83;
+    }
+    return s;
+  }
   vec2 q = uv;
   float grain = fbm2(vec2(q.x * 60.0, q.y * 2.5) + vPSeed * 31.0);
   float rings = sin(q.x * 140.0 + grain * 9.0) * 0.5 + 0.5;
@@ -1798,7 +1835,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     * (1.-smoothstep(2.45,2.7,wp.y));
   c = mix(c, c * .34 + vec3(.036,.012,.005),door);
   s.albedo = c;
-  // Only the north-west Elena inset boards carry a negative height seed.
+  // The garden door still encodes its inset board heights as negative seeds.
   // Vertical UVs start at the absolute base height. The channels between
   // boards catch less light than the surrounding stile and rail edges.
   if (vPSeed < 0.) {
