@@ -28,6 +28,15 @@ const worldViews = {
   southTurn: [-145.06423, 52.71707, 104.48, -16, 1.62],
   southEast: [-144.807095, 52.56016, 65.2534, -16, 1.62],
 };
+// GATE local metres, negative along the path towards the pool.
+// IMG_3169 and 3170 inform the reverse views. These are estimated
+// walking positions under the ordinary H1 sun, not solved photo poses.
+const gateViews = {
+  forkReturn: [-10.3, 0, 151, -8, 1.62],
+  coverFar: [-8.4, -.28, 133, -38, 1.62],
+  coverNear: [-4.8, .24, 130, -34, .88],
+  flowerLow: [-4.1, -.15, 292, -14, .65],
+};
 const rampViews = {
   near2540: [-4, -.37, 239, -11, 1.62],
   down2265: [4.24, -.11, 57.61, -13.57, 1.62],
@@ -37,6 +46,7 @@ const rampViews = {
 const views = {
   H1: null, H2: null, H3: null, H6: null, H7: null, H8: null, H10: null, H11: null, H12: null,
   H14: null, H21: null, H22: null,
+  ...gateViews,
   ...worldViews,
   ...rampViews,
   // Remaining poses are local to WALK.
@@ -75,10 +85,10 @@ const views = {
       await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, { timeout: Number(process.env.PILOT_READY_TIMEOUT_MS || 240000) });
       for (const id of (process.env.VIEWS || Object.keys(views).join(",")).split(",")) {
         assert(Object.hasOwn(views, id));
-        const { jpeg, ...row } = await page.evaluate(async ({ id, pose, near, junction }) => {
+        const { jpeg, ...row } = await page.evaluate(async ({ id, pose, gate, near, junction }) => {
           const { findHero } = await import("/src/pilot/area.ts");
           const { G } = await import("/src/pilot/render/globals.ts");
-          const { WALK, RAMP } = await import("/src/pilot/scene/site.ts");
+          const { WALK, RAMP, GATE } = await import("/src/pilot/scene/site.ts");
           const { toWorld } = await import("/src/pilot/util/geom.ts");
           const { goHero, player, camera, pipeline, scene, store, world } = window.__pilot;
           const h = findHero(near ? "H3" : junction ? "H12" : pose ? "H1" : id);
@@ -89,11 +99,11 @@ const views = {
           goHero(h);
           if (pose) {
             const [a, c, yaw, pitch, eye = 1.62] = pose;
-            const [x, z] = junction ? [a, c] : toWorld(near ? RAMP : WALK, a, c);
+            const [x, z] = junction ? [a, c] : toWorld(gate ? GATE : near ? RAMP : WALK, a, c);
             if (!world.walkable(x, z)) throw Error(id + " outside walkable space");
             player.teleport(x, z, yaw, pitch, world.groundY(x, z) + eye);
           }
-          if ((junction || near) && world.sections?.update(player.x,player.z,false)) pipeline.renderer.shadowMap.needsUpdate = true;
+          if ((junction || near || gate) && world.sections?.update(player.x,player.z,false)) pipeline.renderer.shadowMap.needsUpdate = true;
           player.apply(camera, 0, 0);
           scene.children.find(o => o.renderOrder === -1000).position.copy(camera.position);
           G.uTime.value = 5;
@@ -106,7 +116,7 @@ const views = {
             xyz: camera.position.toArray(), yaw: player.yaw * 180 / Math.PI,
             pitch: player.pitch * 180 / Math.PI, fov: camera.fov,
             jpeg: gl.canvas.toDataURL("image/jpeg", 0.94).split(",")[1] };
-        }, { id, pose: views[id], near: Object.hasOwn(rampViews, id), junction: Object.hasOwn(worldViews, id) });
+        }, { id, pose: views[id], gate: Object.hasOwn(gateViews, id), near: Object.hasOwn(rampViews, id), junction: Object.hasOwn(worldViews, id) });
         assert.equal(row.time, time);
         assert.equal(row.quality, quality);
         assert.deepEqual(errors, []);

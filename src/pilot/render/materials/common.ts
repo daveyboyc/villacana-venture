@@ -575,6 +575,30 @@ const INDIRECT = /* glsl */ `
     if (vPUv.x < -1.5) facingSun *= mix(1.,max(0.,uSunDir.y),lowSun);
   #endif
   iblIrradiance += laneSky*mix(oldLawn*(8.+17.*facingSun),lawn*(7.3+14.*facingSun),approachMix);
+  #if defined(ELENA_LIME) || defined(ELENA_JAMB) || defined(ELENA_FITTING) || (defined(ELENA_CROSSING) && defined(ELENA_RISE))
+    // IMG_3169, 3170 and 2205. Approximate the sky opening over the
+    // fork as an 8 m radius source above the garden. The shaded stone
+    // and inward-facing plaster see the same opening. Its projected
+    // area falls with distance and vanishes on the backs of the walls.
+    if (station > -22. && station < 10.6 && lateral < 11.5) {
+      vec3 toSky = vec3(-165.,10.,16.)-vPWorld;
+      float d2 = dot(toSky,toSky);
+      float skyArea = 64./(64.+d2);
+      float cosine = max(0.,dot(nWorld,toSky)*inversesqrt(max(.01,d2)));
+      #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+        // Leave the recessed base, soffits and rear returns in shade.
+        float receiver = smoothstep(-22.,-18.,station)*(1.-smoothstep(7.,10.6,station))
+          *(1.-smoothstep(8.8,11.5,lateral))*smoothstep(.06,1.2,vPWorld.y)
+          *(1.-smoothstep(.15,.65,abs(nWorld.y)));
+      #else
+        // Continue across the flush covers and the pool link, clear
+        // of the deck. Give way to the existing gate return uphill.
+        float receiver = smoothstep(-10.,-4.,station)*(1.-smoothstep(.8,6.4,station))
+          *(1.-smoothstep(3.5,8.,lateral))*approachMix*(1.-smoothstep(.006,.04,abs(vPWorld.y)));
+      #endif
+      iblIrradiance += laneSky*receiver*cosine*skyArea*(2.+2.5*lowSun);
+    }
+  #endif
   #if defined(ELENA_LIME) || defined(ELENA_JAMB)
     // Sky on the outer faces beside the gate. Preserve ground contact,
     // the covered passage, the aperture and the undersides of ledges.

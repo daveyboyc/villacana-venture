@@ -1638,6 +1638,17 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       c = mix(c, lcol, leafm); rough = mix(rough, 0.85, leafm); glaze *= 1.0 - leafm; h += leafm * 0.0008;
     }
   }
+  // IMG_3169 and 3170. Occlude indirect light beneath the leaning yucca
+  // and the two runs of flowers in gateBorder. Estimated contact radii
+  // in GATE metres, continuous across the lawn and broken stone.
+  if (abs(wp.y)<.001 && kind>3.5 && garden< -4.8 && garden> -8.9 && gateSide>1. && gateSide<2.45) {
+    vec2 q=vec2(-garden,gateSide);
+    float foot=length(q-vec2(7.55,1.72));
+    float row=length(q-vec2(clamp(q.x,5.36,6.94),1.66));
+    float rear=length(q-vec2(clamp(q.x,7.89,8.29),1.66));
+    float flowers=1.-smoothstep(.10,.49,min(row,rear));
+    s.ao*=1.-max(.43*flowers,.66*(1.-smoothstep(.20,.52,foot)));
+  }
   if (planterToe<.32) {
     // Broad occlusion under the hedge, then a narrow line where plaster
     // meets the bedding. Break the dusty edge at the limestone joints.
