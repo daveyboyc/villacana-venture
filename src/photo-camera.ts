@@ -1,5 +1,7 @@
 import * as THREE from "three";
 import poseData from "../data/photo_poses.json";
+import { batchStatic } from "./static-batch";
+import { createDetailDistance, type DetailDistance } from "./detail-distance";
 import { asset } from "./asset";
 import type { Skeleton, Vec2 } from "./types";
 
@@ -17,6 +19,7 @@ type RoamCamera = {
 };
 type RoamHost = Window & { readRoamCamera?: () => RoamCamera | undefined };
 let comparing = false;
+let distance: DetailDistance | undefined;
 let modelFloor: ((x: number, z: number) => number) | undefined;
 
 function comparisonCamera() {
@@ -32,6 +35,7 @@ function comparisonCamera() {
       const { x, z, yaw, pitch, roll, eye, fov } = pose;
       camera.position.set(x, modelFloor(x,z) + eye, z);
       camera.rotation.set(pitch, -yaw, roll, "YXZ");
+      distance?.update(camera,true,performance.now()/1000);
       camera.fov = fov;
       camera.updateProjectionMatrix();
       canvas.dataset.roamPose = [x,z,yaw,pitch].map(v => v.toFixed(5)).join(",");
@@ -97,6 +101,13 @@ export function exportModel(scene: THREE.Scene, skeleton: Skeleton, groundY: (x:
   // construction. A live comparison needs that function, never the export grid.
   if (comparing) {
     modelFloor = standY;
+    // The photo path normally keeps every source mesh for export. Roam instead
+    // uses the same batching and distance limits as Play, including detail groups.
+    for (const group of scene.children) {
+      if (group instanceof THREE.Scene && !group.userData.alwaysDraw) batchStatic(group,64,true);
+    }
+    batchStatic(scene,64,true);
+    distance = createDetailDistance(scene);
     return;
   }
   const meshes = new Map<string, THREE.Object3D>();

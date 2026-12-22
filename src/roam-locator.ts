@@ -187,7 +187,7 @@ function selectMode(on:boolean) {
     modelFrame.id = "model-scene";
     modelFrame.title = "Villacana 3D model";
     modelFrame.tabIndex = -1;
-    modelFrame.src = asset("/slice.html") + "?view=overview&embedded=1&details=1&compare=roam";
+    modelFrame.src = asset("/slice.html") + "?view=overview&embedded=1&details=1&ao=0&compare=roam";
     frame.before(modelFrame);
     modelFrame.addEventListener("load", () => {
       modelFrame?.contentDocument?.querySelector("#scene")?.addEventListener("webglcontextlost", failModel);

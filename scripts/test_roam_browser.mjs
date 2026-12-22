@@ -22,7 +22,7 @@ try {
     localStorage.setItem("villacana-pilot-settings-v2",JSON.stringify({quality:"performance"}));
   });
   if (!live) await page.route("**/pr-377/pilot.html*",route => route.fulfill({contentType:"text/html",
-    body:`<canvas id="view"></canvas><script>
+    body:`<style>:root{color-scheme:dark}</style><canvas id="view"></canvas><script>
       const player={x:-181.5,z:25.3,yaw:1.2,pitch:-.2,teleport(x,z,y,p) {
         Object.assign(this,{x,z,yaw:y*Math.PI/180,pitch:p*Math.PI/180});
       }};
@@ -70,6 +70,10 @@ try {
   });
   await synced();
   assert.deepEqual(await read(),before);
+  assert.ok(await page.evaluate(()=>{
+    const frame=document.querySelector("#pilot");
+    return getComputedStyle(frame).colorScheme === getComputedStyle(frame.contentDocument.documentElement).colorScheme;
+  }),"mismatched iframe colour scheme can obscure the model");
   assert.equal(new URL(page.url()).searchParams.get("mode"),"model");
   console.log("3D model aligned",before);
   if (live) await page.screenshot({path:"layout-checks.local/roam-model.png"});
