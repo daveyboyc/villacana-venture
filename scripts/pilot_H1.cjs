@@ -35,7 +35,7 @@ const rampViews = {
   fit2540: [-3.92, -.21, 243.25, -13.12, 1.62],
 };
 const views = {
-  H1: null, H2: null, H3: null, H6: null, H7: null, H10: null, H11: null, H12: null,
+  H1: null, H2: null, H3: null, H6: null, H7: null, H8: null, H10: null, H11: null, H12: null,
   H14: null, H21: null, H22: null,
   ...worldViews,
   ...rampViews,
@@ -57,7 +57,9 @@ const views = {
   if (fs.existsSync(out + "/frames.json")) throw Error("Choose a new output directory for each completed comparison");
   const browser = await chromium.launch({
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || "/usr/bin/chromium",
-    args: ["--no-sandbox", "--enable-unsafe-swiftshader"],
+    args: process.env.MESA === "1"
+      ? ["--use-gl=angle", "--use-angle=gl-egl", "--ignore-gpu-blocklist", "--disable-software-rasterizer"]
+      : ["--no-sandbox", "--enable-unsafe-swiftshader"],
   });
   const frames = [], errors = [];
   try {

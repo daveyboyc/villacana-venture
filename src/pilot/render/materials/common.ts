@@ -531,8 +531,19 @@ const INDIRECT = /* glsl */ `
   #endif
   approachMix *= 1.-outsidePier*behindPier;
   float openEnd = 1.-smoothstep(6.4,12.3,station);
-  // The pool link ends at station .80 including its rounded tip.
-  float gateBand = smoothstep(.81,3.35,station)*(1.-smoothstep(10.15,12.9,station));
+  // IMG_3170. The stone and flush iron covers share the lawn's shade.
+  // At grazing sun, spread the estimated floor return across the fork
+  // to the start of the open-end taper. Keep the pool link clear to .80 m.
+  float gateReach = 3.35;
+  #if defined(ELENA_CROSSING) && defined(ELENA_RISE)
+    gateReach = mix(3.35,6.4,lowSun);
+  #elif defined(ELENA_FITTING)
+    // The outer cover and its unpatterned rim sit within 5 mm of grade
+    // at station 4.20, offset -1.11. The other cover is past 6.4 m.
+    if (abs(vPWorld.y)<.006 && abs(station-4.20)<.35 && abs(offsetFromGate+1.11)<.35)
+      gateReach = mix(3.35,6.4,lowSun);
+  #endif
+  float gateBand = smoothstep(.81,gateReach,station)*(1.-smoothstep(10.15,12.9,station));
   float lawn = gateBand*smoothstep(1.15-6.2*lowSun,7.6,station)
     *(1.-smoothstep(1.56,3.7+2.4*openEnd,lateral))*(1.-smoothstep(2.3,4.4,vPWorld.y));
   // IMG_3170. The outer side of the white bed faces turf, away
