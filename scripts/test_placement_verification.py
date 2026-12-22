@@ -11,7 +11,7 @@ from unittest.mock import patch
 import build_references as refs
 from placement_verification import (evaluate, model_inventory, source_snapshot, packet_digest,
                                      file_hash, photo_summary, FRAME, photo_report_id)
-from check_placement_changes import change_errors
+from check_placement_changes import change_errors, geometry_path
 
 
 class PlacementPolicy(unittest.TestCase):
@@ -37,6 +37,13 @@ class PlacementPolicy(unittest.TestCase):
         self.tasks=[{'id':'fix','kind':'layout','status':'in-progress','features':['sample.json:object'],'photos':['P1.jpg','P2.jpg']},
                     {'id':'follow-up','kind':'layout','status':'open','photos':[]}]
         self.inventory=model_inventory(self.root,self.models)
+
+    def test_roam_locator_only_reads_model(self):
+        self.assertFalse(geometry_path('src/roam-locator.ts'))
+        for path in ('src/slice.ts','src/pilot/scene/world.ts','public/map/skeleton.json','data/lane_walls.json'):
+            self.assertTrue(geometry_path(path))
+        (self.root/'src/roam-locator.ts').write_text('// UI fixture')
+        self.assertEqual(self.inventory, model_inventory(self.root,self.models))
 
     def write(self,path,value):
         (self.root/path).write_text(json.dumps(value))
