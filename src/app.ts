@@ -1,4 +1,5 @@
 import "./app.css";
+import starts from "./roam-starts.json";
 import "./blueprint";
 import { detectDeviceType, initAnalytics, trackEvent } from "./analytics";
 import { asset } from "./asset";
@@ -20,6 +21,21 @@ let currentView: View | null = null;
 let frameRotation = 26;
 void fetch(asset("/map/skeleton.json")).then(r=>r.json()).then(s=>{frameRotation=s.viewRotation;});
 
+function updateRoamLink(url: URL) {
+  const area = url.searchParams.get("area");
+  let start = starts.find(s => s.area === area);
+  const point = url.searchParams.get("inspect")?.split(",").map(Number);
+  if (!area && point && point.length >= 2) {
+    const [x,z] = point;
+    const distance = (s: typeof starts[number]) => Math.hypot(x-s.x,z-s.z);
+    const nearest = starts.reduce((a,b) => distance(a) < distance(b) ? a : b);
+    if (distance(nearest) < 30) start = nearest;
+  }
+  const link = document.querySelector<HTMLAnchorElement>("#view-roam")!;
+  link.href = start ? "./roam.html?cam=" + start.cam : "./roam.html";
+  link.title = "Explore " + (start ?? starts[0]).name + " in Afterlight";
+}
+
 function setView(view: View, history = true): void {
   const url = new URL(location.href); url.searchParams.set("view", view);
   if (history) window.history.pushState(null, "", url);
@@ -31,6 +47,7 @@ function setView(view: View, history = true): void {
       photo: url.searchParams.get("photo"),
     });
   }
+  updateRoamLink(url);
   currentView = view;
   frame.contentWindow?.postMessage({type:"villacana-controls-reset"},location.origin);
   document.body.dataset.appView = view;
@@ -58,6 +75,9 @@ function setView(view: View, history = true): void {
     if(view==="overview"&&phone&&!url.searchParams.has("details"))scene.searchParams.set("details","1");
     // Preserve old bookmarked scene focus/coordinates when opening the canonical app.
     for (const key of ["details", "at", "look", "study", "place", "camera", "area", "scorecard", "wallGuides", "wall"]) if (url.searchParams.has(key)) scene.searchParams.set(key, url.searchParams.get(key)!);
+    if (view === "overview" && url.searchParams.has("inspect") && !url.searchParams.has("area")) {
+      scene.searchParams.set("inspect", url.searchParams.get("inspect")!);
+    }
     if (view === "fps") {
       for (const key of ["photo", "at", "look", "study", "place", "scorecard", "area"]) scene.searchParams.delete(key);
       scene.searchParams.set("pool", "north,middle,south,main");
@@ -70,7 +90,7 @@ function setView(view: View, history = true): void {
       if (lod) scene.searchParams.set("lod", lod);
       scene.searchParams.set("details", "1");
     }
-    if (selectedPoint && view === "overview" && !url.searchParams.has("area")) {
+    if (selectedPoint && view === "overview" && !url.searchParams.has("area") && !scene.searchParams.has("inspect")) {
       const r = frameRotation * Math.PI / 180, [x, z] = selectedPoint;
       const turned = `${(x * Math.cos(r) - z * Math.sin(r)).toFixed(2)},${(x * Math.sin(r) + z * Math.cos(r)).toFixed(2)}`;
       scene.searchParams.set("focus", turned);
@@ -110,6 +130,7 @@ window.addEventListener("reference-selected", ((event: CustomEvent<{ id: string;
 window.addEventListener("patio-wall-inspect", ((event: CustomEvent<{point:number[];id:string}>) => {
   selectedPoint = event.detail.point;
   const url = new URL(location.href);
+  url.searchParams.delete("inspect");
   url.searchParams.set("wallGuides", "1");url.searchParams.set("wall",event.detail.id);
   for (const key of ["photo", "area", "at", "look", "study", "place", "camera"]) url.searchParams.delete(key);
   url.searchParams.set("details", "0");
@@ -117,7 +138,7 @@ window.addEventListener("patio-wall-inspect", ((event: CustomEvent<{point:number
   setView("overview");
 }) as EventListener);
 window.addEventListener("reference-view", ((event: CustomEvent<View>) => {
-  if(event.detail==='overview'){const url=new URL(location.href);url.searchParams.delete('area');window.history.replaceState(null,'',url);}
+  if(event.detail==='overview'){const url=new URL(location.href);url.searchParams.delete('inspect');url.searchParams.delete('area');window.history.replaceState(null,'',url);}
   setView(event.detail);
 }) as EventListener);
 window.addEventListener("message", event => {
@@ -128,7 +149,12 @@ window.addEventListener("message", event => {
     history.replaceState(null,'',url);
   }
   if(event.data?.type==='villacana-inspect-area' && typeof event.data.area==='string'){
-    const url=new URL(location.href);url.searchParams.set('area',event.data.area);url.searchParams.set('view','overview');window.history.replaceState(null,'',url);
+    const url = new URL(location.href);
+    url.searchParams.set("area",event.data.area);
+    url.searchParams.delete("inspect");
+    updateRoamLink(url);
+    url.searchParams.set("view","overview");
+    window.history.replaceState(null,"",url);
     if (currentView !== null && currentView !== "overview") {
       trackEvent("view_switched", {
         from_view: currentView,

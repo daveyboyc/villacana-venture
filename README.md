@@ -35,6 +35,12 @@ originals stay in the scene hidden, so names and clicks still find them. Anythin
 that moves or shows and hides is marked `userData.dynamic` and left as it is. Photo
 renders and exports are not merged; `?batch=0` turns merging off to compare.
 
+## Afterlight Roam
+
+Choose [Afterlight Roam](https://daveyboyc.github.io/villacana-venture/roam.html) beside Play to explore the pilot. Pick a starting point, move with WASD or the touch stick, and use **Inspect here** to compare the same spot on the main model. The locator uses the resort map. Outside the shared GitHub Pages origin it shows the starting point only. The pilot preview requires a network connection.
+
+Run `npm run audit:roam` with Playwright Chromium installed for a read-only patrol. See the [patrol guide and swarm PRD](docs/AFTERLIGHT_PATROL_PRD.md) for coverage, screenshots, limits and the shared-model plan.
+
 ## Play the north pool
 
 [Play the shotgun test](https://daveyboyc.github.io/villacana-venture/?view=fps)
