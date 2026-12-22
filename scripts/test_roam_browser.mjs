@@ -7,11 +7,11 @@ const server = await preview({preview:{host:"127.0.0.1",port:0,strictPort:false}
 const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
   args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 try {
-  const page = await browser.newPage({viewport:{width:320,height:568}});
+  const page = await browser.newPage({deviceScaleFactor:process.env.LIVE_PILOT ? .6 : 1,viewport:{width:320,height:568}});
   const local = "http://127.0.0.1:"+server.httpServer.address().port;
   const base = "https://daveyboyc.github.io/villacana-venture/pr-test/";
   const errors = [];
-  page.on("pageerror", e => errors.push(e.message));
+  page.on("pageerror", e => { console.error(e.message); errors.push(e.message); });
   page.setDefaultTimeout(180000);
   await page.route(base+"**", async route => {
     const response = await page.request.get(route.request().url().replace(base,local+"/"));
@@ -22,7 +22,20 @@ try {
     localStorage.setItem("villacana-pilot-settings-v2",JSON.stringify({quality:"performance"}));
   });
   if (!live) await page.route("**/pr-377/pilot.html*",route => route.fulfill({contentType:"text/html",
-    body:'<canvas id="view"></canvas><script>window.__pilot={player:{x:-181.5,z:25.3,yaw:0}}</script>'}));
+    body:`<canvas id="view"></canvas><script>
+      const player={x:-181.5,z:25.3,yaw:1.2,pitch:-.2,teleport(x,z,y,p) {
+        Object.assign(this,{x,z,yaw:y*Math.PI/180,pitch:p*Math.PI/180});
+      }};
+      window.__pilot={player,world:{groundY:()=>3,walkable:x=>x<0},
+        camera:{position:{y:4.6},rotation:{z:0},fov:62},pipeline:{render(){return true}}};
+      window.onkeydown=e=>{if(e.code==="KeyW") player.x+=.5};
+    </script>`}));
+  if (!live) await page.route("**/slice.html?*compare=roam*",route => route.fulfill({contentType:"text/html",
+    body:`<canvas id="scene" data-ready="true"></canvas><script>
+      setInterval(()=>{const {x,z,yaw,pitch}=parent.readRoamCamera();
+        document.querySelector("canvas").dataset.roamPose=[x,z,yaw,pitch].join(",");
+      },20);
+    </script>`}));
   await page.goto(base+"?view=map&area=north-pool");
   const roam = page.locator("#view-roam");
   await page.waitForFunction(()=>document.querySelector("#view-roam").href.endsWith("cam=H8"));
@@ -39,6 +52,43 @@ try {
   mkdirSync("layout-checks.local",{recursive:true});
   if (live) await page.waitForFunction(()=>document.querySelector("iframe").contentWindow.__pilot?.frames>1);
   await page.screenshot({path:live?"layout-checks.local/roam-live.png":"layout-checks.local/roam.png"});
+  console.log("Afterlight ready");
+  assert.equal(await page.locator("#model-scene").count(),0);
+  const read = () => page.evaluate(()=> {
+    const {x,z,yaw,pitch} = window.readRoamCamera();
+    return [x,z,yaw,pitch];
+  });
+  const before = await read();
+  await page.evaluate(()=>window.original = document.querySelector("#pilot").contentWindow.__pilot.player);
+  await page.locator("#model").click();
+  const synced = () => page.waitForFunction(()=>{
+    const scene = document.querySelector("#model-scene")?.contentDocument?.querySelector("#scene");
+    const pose = scene?.dataset.roamPose?.split(",").map(Number);
+    const {x,z,yaw,pitch} = window.readRoamCamera();
+    const view = document.querySelector("#pilot").contentDocument.querySelector("#view");
+    return pose && [x,z,yaw,pitch].every((v,i)=>Math.abs(v-pose[i])<.0001) && getComputedStyle(view).opacity==="0";
+  });
+  await synced();
+  assert.deepEqual(await read(),before);
+  assert.equal(new URL(page.url()).searchParams.get("mode"),"model");
+  console.log("3D model aligned",before);
+  if (live) await page.screenshot({path:"layout-checks.local/roam-model.png"});
+  await page.keyboard.down("w");
+  await page.waitForFunction(([x,z])=>Math.hypot(window.original.x-x,window.original.z-z)>.01,before);
+  await page.keyboard.up("w");
+  await synced();
+  await page.keyboard.press("v");
+  await page.waitForFunction(()=>document.querySelector("#model-scene").hidden);
+  assert.ok(await page.evaluate(()=>window.original===document.querySelector("#pilot").contentWindow.__pilot.player));
+  assert.ok(!new URL(page.url()).searchParams.has("mode"));
+  if (!live) {
+    assert.ok(await page.evaluate(()=>document.querySelector("#pilot").contentWindow.__pilot.pipeline.render()));
+    await page.keyboard.press("v");
+    await synced();
+    await page.locator("#afterlight").click();
+    assert.ok(await page.locator("#model-scene").isHidden());
+  }
+  console.log("Returned to same player");
   await page.locator("#toggle").click();
   assert.ok(await page.locator("figure").isHidden());
   if (!live) {
@@ -52,16 +102,32 @@ try {
   await page.locator("#inspect").click();
   await page.waitForFunction(()=>document.querySelector("#resort-scene")?.src.includes("inspect="));
   assert.equal(new URL(await page.locator("#resort-scene").getAttribute("src")).searchParams.get("inspect"),coords);
-  assert.match(await roam.getAttribute("href"),/cam=H8$/);
+  const returnUrl = new URL(await roam.evaluate(a=>a.href));
+  assert.equal(returnUrl.searchParams.get("cam"),live ? "H8" : "H1");
+  const [rx,rz,heading,tilt] = returnUrl.searchParams.get("pose").split(",").map(Number);
+  const [x,z,,,bearing] = coords.split(",").map(Number);
+  assert.deepEqual([rx,rz,heading],[x,z,-bearing]);
+  if (!live) {
+    await roam.click();
+    await page.waitForFunction(()=>document.querySelector("#inspect").textContent==="Inspect here");
+    const [px,pz,yaw,pitch] = await read();
+    assert.deepEqual([px,pz],[rx,rz]);
+    assert.ok(Math.abs(yaw*180/Math.PI-heading)<.001 && Math.abs(pitch*180/Math.PI-tilt)<.001);
+    await page.goto(base+"roam.html?cam=H8&pose=12,4,0,0");
+    await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("outside"));
+    assert.equal((await read())[0],-181.5);
+  }
   if (live) {
     await page.frameLocator("#resort-scene").locator('#scene[data-ready="true"]').waitFor();
     const centre = await page.frameLocator("#resort-scene").locator("#overview-controls").getAttribute("data-centre");
-    const [x,z] = coords.split(",").map(Number);
+    await roam.dispatchEvent("pointerdown");
+    const pose = new URL(await roam.evaluate(a=>a.href)).searchParams.get("pose").split(",").map(Number);
+    assert.ok(Math.abs(pose[2]-heading)<.02);
     const [cx,cz] = centre.split(",").map(Number);
     assert.ok(Math.hypot(x-cx,z-cz)<.1,centre+" vs "+coords);
   }
   assert.deepEqual(errors,[]);
-  console.log("PASS main nav, Afterlight start, live map, toggle, return to Inspect",coords);
+  console.log("PASS main nav, map, two-way switch, movement and Inspect handoff",coords);
 } finally {
   await browser.close();
   server.httpServer.close();

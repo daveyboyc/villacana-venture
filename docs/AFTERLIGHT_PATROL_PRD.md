@@ -2,11 +2,17 @@
 
 **Goal** — Let a visitor explore Villacana, point to a problem at ground level, and reopen that spot on the 3D model. Give builders a short, reproducible list of problems before changing a wall, level or prop.
 
-## First release
+## Same-place comparison
 
-Use **Afterlight Roam** beside Play. A matching Inspect area selects a pilot camera. Otherwise start at Calle Elena. The selector offers 12 starts. Changing it loads a new scene. A camera jump says nothing about whether two areas are connected. The arrow opens the standalone pilot.
+Use **Afterlight Roam** beside Play. A matching Inspect area selects a pilot camera. Otherwise start at Calle Elena. The selector offers 15 starts. Changing it loads a new scene. A camera jump says nothing about whether two areas are connected. The arrow opens the standalone pilot.
 
-The north-up locator draws the current model’s buildings, courtyards, lanes, pool rings and sea from `public/map/skeleton.json`. One square spans 60 m. Use the shared metre frame, east positive x and south positive z, with no display rotation. On the shared Pages origin the player arrow tracks the pilot. **Inspect here** opens the 3D model at those coordinates. On a different origin show a stationary dot and **Inspect start**. A browser cannot read the other origin’s live pose. Keep coordinates separate from floor heights. The pilot sets Elena to zero and the main model has its own terrain.
+Press **V** or tap **3D model** and **Afterlight** to compare a place at eye level. [Start at North pool in model view](https://daveyboyc.github.io/villacana-venture/roam.html?cam=H8&mode=model). Move in either view. The first switch loads the detailed Inspect renderer. Subsequent switches keep both scenes in memory and pause the inactive renderer. Use **V** while the pointer is locked.
+
+The player, touch stick, audio and collision belong to Afterlight throughout. The model reads that player's x, z, heading, pitch, roll, field of view and eye height above local ground. Each renderer supplies its own floor height. A wall may obstruct the model camera where the pilot permits movement. Record the location and verify it against photos before changing either world. A 3D model view cannot validate model collision.
+
+Use **Inspect here** to orbit the same point overhead. Return with **Afterlight Roam** to resume at the orbit centre and heading. Near a different start the link can select another pilot scene. A non-walkable point falls back to a named start with a notice. For reproductions use `roam.html?cam=H8&mode=model&pose=-183.1,24.6,78,-7`. Pose fields are east and south in metres, clockwise heading from north and upward pitch in degrees.
+
+The north-up locator draws the current model’s buildings, courtyards, lanes, pool rings and sea from `public/map/skeleton.json`. One square spans 60 m. Use the shared metre frame, east positive x and south positive z, with no display rotation. On the shared Pages origin the player arrow tracks the pilot. **Inspect here** opens the 3D model at those coordinates. Vite proxies the published pilot during development and local preview. On an unrelated origin show a stationary dot and **Inspect start**. A browser cannot read the other origin’s live pose. Keep coordinates separate from floor heights. The pilot sets Elena to zero and the main model has its own terrain.
 
 The [standalone pilot](https://github.com/daveyboyc/villacana-venture/pull/377) is still under review. Keep its development branch, Play Notes, Walk, saved settings and evidence graph independent. The preview will disappear when #377 closes. Before closing it, publish an approved version to a stable same-origin path, switch both the page and patrol URL, and rerun the round trip. If the pilot is unavailable, visitors must still be able to open Inspect.
 
@@ -16,23 +22,28 @@ After `npm ci` and `npx playwright install chromium`, use these commands from th
 
 | Command | Purpose |
 | --- | --- |
-| `npm run audit:roam` | Test the published pilot in a private browser tab |
+| `npm run audit:roam` | Test Elena in a private browser tab |
+| `npm run audit:resort` | Run all four scenes in sequence, including Elena’s wall and support checks |
 | `npm run audit:roam -- http://127.0.0.1:4732/pilot.html` | Test a running pilot checkout on port 4732 |
 | `node scripts/test_roam_patrol.mjs` | Exercise synthetic traps, escapes, openings, wall profiles and prop contact |
 | `npm run build && node scripts/test_roam_browser.mjs` | Check navigation and coordinate handoff offline against a simulated pilot |
 | `LIVE_PILOT=1 node scripts/test_roam_browser.mjs` | Use the published pilot and verify the actual Inspect camera after building |
 
-Read `layout-checks.local/patrol/report.json` and the referenced JPEGs. The report records the source, loaded entry script, per-trial path, headings, travel distance, visited one-metre cells, checks and observations. Resolve each `inspect` link against the main app root. The screenshot camera uses the nearest sampled route point. Check its distance and possible obstructions. A missing asset or broken adapter should fail the run. Observations alone do not fail a build or send reports to GitHub.
+Read `layout-checks.local/patrol/report.json` for Elena or `layout-checks.local/resort/report.json` for the four scene reports and their JPEGs. Null counts mean that check did not run. The report records the source, loaded entry script, per-trial path, headings, travel distance, visited one-metre cells, checks and observations. Resolve each `inspect` or `compare` link against the main app root to review a finding overhead or swap views from the patrol camera. The screenshot camera uses the nearest sampled route point. Check its distance and possible obstructions. A missing asset or broken adapter should fail the run. Observations alone do not fail a build or send reports to GitHub.
 
 | Check | Implemented scope | Limit |
 | --- | --- | --- |
-| Movement | Eight independent starts in the Elena scene, 56 decisions each. The pilot player takes 34 fixed steps at 60 Hz per heading. Prefer unexplored cells. Test all eight compass directions after progress falls below 8 cm. | A blocked spawn is separate from a failed escape. Free roaming can miss narrow traps and unreachable roads. Summed distance includes repeats. |
+| Movement | Eight Elena starts, two in Eva, two in Jorge and three on the coast. Up to 56 decisions per start. The pilot player takes 34 fixed steps at 60 Hz per heading. Prefer unexplored cells. Test all eight compass directions after progress falls below 8 cm. | A blocked spawn is separate from a failed escape. Free roaming can miss narrow traps and unreachable roads. Summed distance includes repeats. |
 | Walls | Compare the four Elena walls and west Cervantes garden wall in `data/lane_walls.json` with visible masonry. Cast both ways every 25 cm within 60 cm of the line, skipping door spans and tips. Review two consecutive misses. | Single-height sampling misses small cracks. Offsets and material naming can produce false alarms. The Elena south lamp plinth from pilot `scene/south.ts` is reported separately when low rays confirm the expected profile. |
 | Support | Cast down at five points beneath individual floor props in the pilot’s props group, including pots and the bench. Flag clearance above 8 cm on every ray. Missing support within 3 m has a null clearance. | Excludes merged beds, signs, very thin pieces, trees and other batches. Add support types before testing furniture on platforms. |
 
 ## Next releases
 
 ### 1. Share the model area by area
+
+1. Publish the approved pilot at a stable address. Replace the temporary same-origin frame hooks in `src/roam-locator.ts` and `src/photo-camera.ts` with a shared camera and explicit renderer lifecycle. Keep the current same-position browser test as a regression check.
+2. Pilot one shared block at Calle Elena. Build both displays from the same measured floors, walls, doorways and collision surfaces. Keep the Afterlight atmosphere as a lighting and material option on those surfaces. Record before and after views from identical cameras.
+3. Expand only after both displays agree on the block and its boundary. Test traversal in both directions, review the model with references and check frame time and memory on a phone. Replace each duplicate block as it passes. Retire the second renderer when a single scene can switch appearance without swapping geometry.
 
 Start at H1, the covered hall. Follow Elena to the north gate, then Cervantes, Dalí, Eva and the middle pool. Track the south pool, promenade and Barraka as separate starts until a continuous return is demonstrated. Align with [the pilot route plan](https://github.com/daveyboyc/villacana-venture/blob/pilot/afterlight-villacana/docs/reviews/pilot/ELENA_PRD.md) and [path inventory](../public/path-network.json).
 

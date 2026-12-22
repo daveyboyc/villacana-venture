@@ -124,7 +124,7 @@ export function supportCheck(T, props, surfaces) {
   return {checked,findings};
 }
 
-export function patrol(T,api,starts,walls) {
+function geometryChecks(T,api,walls) {
   const {world} = api;
   world.group.updateWorldMatrix(true,true);
   const props = world.group.getObjectByName("props");
@@ -137,16 +137,27 @@ export function patrol(T,api,starts,walls) {
         m.material === ground?.material) floors.push(m);
   });
   if (!props || !ground || !masonry.length || !floors.length) throw Error("Missing pilot geometry. Check the scene adapter.");
-  const movement = explore(api,starts);
   const gaps = wallsCheck(T,masonry,walls,world.groundY);
   const floating = supportCheck(T,props,floors);
   if (!gaps.samples || !floating.checked) throw Error("No wall or prop coverage");
-  const findings = [...movement.findings,...gaps.findings,...floating.findings];
+  return {wallSamples:gaps.samples,props:floating.checked,findings:[...gaps.findings,...floating.findings]};
+}
+
+export function patrol(T,api,starts,walls) {
+  const movement = explore(api,starts);
+  // Only Elena has surveyed wall runs and a supported prop/floor adapter.
+  const geometry = walls ? geometryChecks(T,api,walls) : {wallSamples:null,props:null,findings:[]};
+  const findings = [...movement.findings,...geometry.findings];
   for (const f of findings) {
     f.inspect = "./?view=overview&inspect=" + [f.x,f.z,18,65].join(",");
     const nearest = movement.routes.flatMap(r => r.path.map((p,step) => ({cam:r.cam,step,d:distance(f,p)})))
       .sort((a,b) => a.d-b.d)[0];
     f.nearest = {...nearest,d:round(nearest.d)};
+    const view = movement.routes.find(r => r.cam === nearest.cam).path[nearest.step];
+    const yaw = round(Math.atan2(f.x-view.x,view.z-f.z)*180/Math.PI);
+    f.camera = {...view,yaw,pitch:-18};
+    f.compare = "./roam.html?cam=" + nearest.cam + "&mode=model";
+    if (api.world.walkable(view.x,view.z)) f.compare += "&pose=" + [view.x,view.z,yaw,-18].join(",");
   }
-  return {...movement,wallSamples:gaps.samples,props:floating.checked,findings};
+  return {...movement,...geometry,findings};
 }
