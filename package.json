@@ -13,6 +13,7 @@
     "prebuild": "python3 scripts/assign_photo_map.py && python3 scripts/build_references.py --check && python3 scripts/build_photo_map.py && python3 scripts/build_patio_walls.py",
     "audit:walls": "python3 scripts/audit_wall_candidates.py",
     "test:layout": "node scripts/test_layout_browser.cjs",
+    "audit:resort": "node scripts/run_roam_patrol.mjs --all",
     "audit:roam": "node scripts/run_roam_patrol.mjs"
   },
   "dependencies": {

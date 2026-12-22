@@ -21,19 +21,40 @@ let currentView: View | null = null;
 let frameRotation = 26;
 void fetch(asset("/map/skeleton.json")).then(r=>r.json()).then(s=>{frameRotation=s.viewRotation;});
 
-function updateRoamLink(url: URL) {
+const roamLink = document.querySelector<HTMLAnchorElement>("#view-roam")!;
+function updateRoamLink(url: URL, live = false) {
   const area = url.searchParams.get("area");
   let start = starts.find(s => s.area === area);
-  const point = url.searchParams.get("inspect")?.split(",").map(Number);
-  if (!area && point && point.length >= 2) {
+  const inspect = url.searchParams.get("inspect")?.split(",").map(Number);
+  const scene = live && currentView === "overview" ? frame.contentDocument : null;
+  const camera = scene?.querySelector<HTMLElement>('#scene[data-camera-view="overview"]')?.dataset;
+  const centre = camera && scene?.querySelector<HTMLElement>("#overview-controls")?.dataset.centre;
+  const point = centre ? centre.split(",").map(Number) : !area ? inspect : undefined;
+  let pose = "";
+  if (point && point.length >= 2 && point.every(Number.isFinite)) {
     const [x,z] = point;
     const distance = (s: typeof starts[number]) => Math.hypot(x-s.x,z-s.z);
     const nearest = starts.reduce((a,b) => distance(a) < distance(b) ? a : b);
-    if (distance(nearest) < 30) start = nearest;
+    // Keep the same pilot scene on a round trip. Panning away can select a new scene.
+    const source = starts.find(s => s.cam === url.searchParams.get("roam"));
+    const returning = source && inspect && Math.hypot(x-inspect[0],z-inspect[1]) < 2;
+    if (returning) start = source;
+    else if (distance(nearest) < 30) start = nearest;
+    if (url.searchParams.get("view") === "overview" && (returning || distance(nearest) < 30)) {
+      const yaw = camera?.yaw ? Number(camera.yaw)*180/Math.PI : -(inspect?.[4] ?? 0);
+      const tilt = returning ? Number(url.searchParams.get("tilt")) : 0;
+      if (Number.isFinite(yaw) && Number.isFinite(tilt)) {
+        pose = "&pose=" + [x,z,(yaw%360).toFixed(3),tilt].join(",");
+      }
+    }
   }
-  const link = document.querySelector<HTMLAnchorElement>("#view-roam")!;
-  link.href = start ? "./roam.html?cam=" + start.cam : "./roam.html";
-  link.title = "Explore " + (start ?? starts[0]).name + " in Afterlight";
+  roamLink.href = start ? "./roam.html?cam=" + start.cam + pose : "./roam.html";
+  roamLink.title = "Explore " + (start ?? starts[0]).name + " in Afterlight";
+}
+
+// Sample the current orbit centre and bearing at activation, including open-in-new-tab.
+for (const event of ["pointerdown","contextmenu","click"]) {
+  roamLink.addEventListener(event, () => updateRoamLink(new URL(location.href),true));
 }
 
 function setView(view: View, history = true): void {
@@ -152,6 +173,8 @@ window.addEventListener("message", event => {
     const url = new URL(location.href);
     url.searchParams.set("area",event.data.area);
     url.searchParams.delete("inspect");
+    url.searchParams.delete("roam");
+    url.searchParams.delete("tilt");
     updateRoamLink(url);
     url.searchParams.set("view","overview");
     window.history.replaceState(null,"",url);

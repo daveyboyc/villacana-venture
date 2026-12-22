@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import * as T from "three";
-import { explore, wallsCheck, supportCheck } from "./roam_patrol.mjs";
+import { explore, wallsCheck, supportCheck, patrol } from "./roam_patrol.mjs";
 
 class Walker {
   constructor(env) { this.env = env; }
@@ -17,6 +17,16 @@ assert.equal(trial((x,z) => x===0 && z===0).findings[0].kind,"stuck");
 const corridor = trial((x,z) => Math.abs(x)<.1 && Math.abs(z)<3);
 assert.deepEqual(corridor.findings,[]);
 assert.ok(corridor.cells >= 5 && corridor.routes[0].distance>30);
+
+// A movement-only scene reports unscanned geometry, and its link opens
+// the matching camera instead of teleporting into a blocked start.
+const movement = walkable => patrol(T,{player:new Walker(),world:{walkable}},[{cam:"J2",x:1,z:2}],null);
+const blocked = movement(()=>false);
+assert.equal(blocked.props,null);
+assert.equal(blocked.wallSamples,null);
+assert.equal(blocked.findings[0].compare,"./roam.html?cam=J2&mode=model");
+const trapped = movement((x,z)=>x===1 && z===2);
+assert.equal(trapped.findings[0].compare,"./roam.html?cam=J2&mode=model&pose=1,2,0,-18");
 
 function box(x,y,z,w,h,d) {
   const mesh = new T.Mesh(new T.BoxGeometry(w,h,d));

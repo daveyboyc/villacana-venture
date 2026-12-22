@@ -37,9 +37,9 @@ renders and exports are not merged; `?batch=0` turns merging off to compare.
 
 ## Afterlight Roam
 
-Choose [Afterlight Roam](https://daveyboyc.github.io/villacana-venture/roam.html) beside Play to explore the pilot. Pick a starting point, move with WASD or the touch stick, and use **Inspect here** to compare the same spot on the main model. The locator uses the resort map. Outside the shared GitHub Pages origin it shows the starting point only. The pilot preview requires a network connection.
+Choose [Afterlight Roam](https://daveyboyc.github.io/villacana-venture/roam.html?cam=H8) beside Play. Press **V** or tap **Afterlight** and **3D model** to swap views without moving. Both use the pilot’s controls and collision. Walk with WASD or the touch stick. Use **Inspect here** for the overhead model and **Afterlight Roam** to return to a walkable point. The pilot needs a network connection. The live switch works on the shared GitHub Pages origin and through Vite locally.
 
-Run `npm run audit:roam` with Playwright Chromium installed for a read-only patrol. See the [patrol guide and swarm PRD](docs/AFTERLIGHT_PATROL_PRD.md) for coverage, screenshots, limits and the shared-model plan.
+Run `npm run audit:resort` with Playwright Chromium installed to check all four pilot scenes or `npm run audit:roam` for Elena alone. See the [patrol guide and swarm PRD](docs/AFTERLIGHT_PATROL_PRD.md) for coverage, screenshots, limits and the shared-model plan.
 
 ## Play the north pool
 
