@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Afterlight Roam · Villacana</title>
+  <title>Afterlight &amp; 3D model · Villacana</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/roam--IJdqyaW.js"></script>
+  <script type="module" crossorigin src="./assets/roam-vZWCAPQY.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="./assets/asset-DmZE65Zp.js">
-  <link rel="modulepreload" crossorigin href="./assets/roam-starts-D1Z1UEbx.js">
-  <link rel="stylesheet" crossorigin href="./assets/roam-BXYll4xa.css">
+  <link rel="modulepreload" crossorigin href="./assets/roam-starts-CQE-_U0o.js">
+  <link rel="stylesheet" crossorigin href="./assets/roam-DuTmkNEo.css">
 </head>
 <body>
   <nav aria-label="Afterlight Roam">
     <a href="./" class="home" aria-label="Back to Villacana">← <span>Villacana</span></a>
-    <strong>Afterlight Roam</strong>
+    <div class="switch" role="group" aria-label="Scene">
+      <button id="afterlight" aria-pressed="true" aria-keyshortcuts="V" title="Show Afterlight (V)">Afterlight</button>
+      <button id="model" aria-pressed="false" aria-keyshortcuts="V" title="See the main 3D model from this position (V)">3D model</button>
+    </div>
+    <kbd title="Press V to switch views">V</kbd>
     <select id="start" aria-label="Jump to a starting point"></select>
     <button id="toggle" aria-pressed="true" aria-controls="locator">Map</button>
     <a id="inspect">Inspect start</a>
@@ -25,11 +29,12 @@
     </a>
   </nav>
   <main>
-    <iframe title="Afterlight pilot" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+    <iframe id="pilot" title="Afterlight pilot and movement controls" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
     <figure id="locator">
       <canvas width="360" height="360" aria-label="North-up resort map"></canvas>
       <figcaption>Start point</figcaption>
     </figure>
+    <div id="status" hidden role="status"></div>
     <p id="error" hidden role="alert">The Afterlight preview is unavailable. <a href="./?view=overview">Return to Inspect</a></p>
   </main>
 </body>
