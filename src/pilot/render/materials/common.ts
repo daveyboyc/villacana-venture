@@ -262,6 +262,13 @@ const INDIRECT = /* glsl */ `
   float lane = smoothstep(6.,10.,station)*(1.-smoothstep(35.,38.,station))
     *(1.-smoothstep(2.1,2.85,lateral))*(1.-smoothstep(3.5+1.5*facade,5.+1.3*facade,vPWorld.y));
   float liftLane = smoothstep(.12,2.65,vPWorld.y);
+  #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+    // IMG_3169, 3170. The gate hides the lane's white walls from
+    // its own outer face. Keep the lane return on the inside only.
+    float gardenFace = smoothstep(.35,.90,-dot(vPNormal.xz,northAxis))
+      *smoothstep(7.8,9.9,station)*(1.-smoothstep(11.,11.8,station));
+    lane *= 1.-.91*gardenFace;
+  #endif
   iblIrradiance += laneSky*lane*(1.-inside)*(6.+liftLane*18.)
     *(.68+.32*max(nWorld.y,abs(dot(nWorld.xz,northAxis))));
   #if defined(ELENA_LIME) || defined(ELENA_JAMB) || defined(ELENA_SHUTTER)
@@ -574,29 +581,43 @@ const INDIRECT = /* glsl */ `
     // Provisional transition to the existing high-sky approximation.
     if (vPUv.x < -1.5) facingSun *= mix(1.,max(0.,uSunDir.y),lowSun);
   #endif
+  #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+    // The outward face sees a strip of stone and the larger opening
+    // below. Do not count the full gateway return a second time.
+    lawn *= 1.-.68*gardenFace;
+  #endif
   iblIrradiance += laneSky*mix(oldLawn*(8.+17.*facingSun),lawn*(7.3+14.*facingSun),approachMix);
   #if defined(ELENA_LIME) || defined(ELENA_JAMB) || defined(ELENA_FITTING) || (defined(ELENA_CROSSING) && defined(ELENA_RISE))
-    // IMG_3169, 3170 and 2205. Approximate the sky opening over the
-    // fork as an 8 m radius source above the garden. The shaded stone
-    // and inward-facing plaster see the same opening. Its projected
-    // area falls with distance and vanishes on the backs of the walls.
-    if (station > -22. && station < 10.6 && lateral < 11.5) {
-      vec3 toSky = vec3(-165.,10.,16.)-vPWorld;
+    // IMG_3169, 3170 and 2205. The opening spans the whole garden
+    // between the facing walls at stations -19 and +11. Approximate
+    // its projected area from the nearest part of a broad sky strip
+    // above the fork and lawn. Dimensions and radiance are estimates.
+    if (station > -23. && station < 13. && offsetFromGate > -13. && offsetFromGate < 30.) {
+      vec2 westAxis = vec2(-northAxis.y,northAxis.x);
+      float strip = clamp(offsetFromGate,1.5,18.);
+      vec2 toOpening = northAxis*(-4.-station)+westAxis*(strip-offsetFromGate);
+      vec3 toSky = vec3(toOpening.x,10.-vPWorld.y,toOpening.y);
       float d2 = dot(toSky,toSky);
-      float skyArea = 64./(64.+d2);
+      float skyArea = 169./(169.+d2);
       float cosine = max(0.,dot(nWorld,toSky)*inversesqrt(max(.01,d2)));
       #if defined(ELENA_LIME) || defined(ELENA_JAMB)
-        // Leave the recessed base, soffits and rear returns in shade.
-        float receiver = smoothstep(-22.,-18.,station)*(1.-smoothstep(7.,10.6,station))
-          *(1.-smoothstep(8.8,11.5,lateral))*smoothstep(.06,1.2,vPWorld.y)
-          *(1.-smoothstep(.15,.65,abs(nWorld.y)));
+        // Keep the sky off soffits, rear walls and the sheltered foot.
+        // Use the geometric normal for coverage, the relief for shading.
+        float receiver = smoothstep(-23.,-19.6,station)*(1.-smoothstep(11.25,13.,station))
+          *smoothstep(-13.,-9.,offsetFromGate)*(1.-smoothstep(24.,30.,offsetFromGate))
+          *smoothstep(.04,.98,vPWorld.y)*(1.-smoothstep(.12,.6,abs(vPNormal.y)));
+        // The pump casing and low deck wall share the painted finish.
+        vec2 offDeck = abs(vPWorld.xz-vec2(-176.65,20.1))-vec2(8.35,9.50);
+        receiver *= smoothstep(.01,1.,max(offDeck.x,offDeck.y));
+        float strength = 14.+4.*lowSun;
       #else
-        // Continue across the flush covers and the pool link, clear
-        // of the deck. Give way to the existing gate return uphill.
-        float receiver = smoothstep(-10.,-4.,station)*(1.-smoothstep(.8,6.4,station))
-          *(1.-smoothstep(3.5,8.,lateral))*approachMix*(1.-smoothstep(.006,.04,abs(vPWorld.y)));
+        // Cover both arms of the fork and the flush iron. The deck
+        // ends at x=-168.30. Fade before it and the gate threshold.
+        float receiver = smoothstep(-17.,-10.,station)*(1.-smoothstep(2.5,9.,station))
+          *(1.-smoothstep(5.5,8.5,lateral))*approachMix*(1.-smoothstep(.006,.04,abs(vPWorld.y)));
+        float strength = 2.6+1.6*lowSun;
       #endif
-      iblIrradiance += laneSky*receiver*cosine*skyArea*(2.+2.5*lowSun);
+      iblIrradiance += laneSky*receiver*cosine*skyArea*strength;
     }
   #endif
   #if defined(ELENA_LIME) || defined(ELENA_JAMB)
