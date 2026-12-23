@@ -133,8 +133,8 @@ function locate() {
   const resume = p ? "&roam=" + encodeURIComponent(select.value) + "&tilt=" + (p.pitch*degrees).toFixed(3) : "";
   inspect.href = "./?view=overview&inspect=" + coords.join(",") + resume;
   const label = p ? "Inspect here" : "Inspect start";
-  if (inspect.textContent !== label) {
-    inspect.textContent = label;
+  if (inspect.title !== label) {
+    inspect.title = label;
     caption.textContent = p ? "Live · 60 m" : "Start point";
   }
   if (!locator.hidden) draw?.(x,z,p?.yaw);
