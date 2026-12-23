@@ -150,3 +150,9 @@ Round six removed the triangular wedge above the striped bay. NP2 rose to 6.8 in
 * For extra inspection only, use the NP2 standing location with an elevated eye at 5.60 m. The west view uses yaw 323 and pitch −12. The striped bay uses yaw 343 and pitch −13. These are diagnostic perspectives, not solved survey stations or new public cameras.
 
 Check the tree and active claims before resuming. Keep #466 separate. Compare the registered house rows and terrain against a ground-level angle before changing the common elevation offset. The roof station alone does not resolve that discrepancy. Keep the photographic hold until the exact candidate and the full route pass independent review.
+
+### Eighth round · one striped shade
+
+The seventh round scored 7.0 at NP4 and 6.8 at NP2 in both lights. The oblique reached 7.2 at midday and 7.0 at golden hour. The elevated check confirmed the table and chair behind the hedge but revealed a second striped canopy under the narrow iron balcony. The white apron and recessed opening can be seen in IMG_2204 x470–612 and IMG_2206 x1202–1355. The stripe belongs to the neighbouring wide bay alone.
+
+At part5 edge 37 retain all seeded draws, discard the generic ground treatment and add a closed shuttered opening with white jambs and an arched head under the iron balcony. Four leaves, 100 mm arch rise and stepped projection depths are provisional. The solid private wall and registered shade remain. Compare westElevated and shadeElevated at both times, then westPanDetail, NP2, NP4, westLow and westOblique at walking level or below. Retest the continuous route. Keep the hold for the shared elevation uncertainty, unresolved visual scores, uncut motion and external checks described above.

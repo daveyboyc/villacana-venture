@@ -975,6 +975,44 @@ function westIronBay(e:Pick<EdgeInfo,"p"|"q">) {
   return e.p[0]===-189.03 && e.p[1]===12.63 && e.q[0]===-191.57 && e.q[1]===14.07;
 }
 
+// IMG_2204 x470–612 and IMG_2206 x1202–1355, facade_kit part5
+// edge 37. Centre the closed lower shutters under the existing ironwork.
+// The four leaves, head rise and projection depth are estimates.
+function westIronGround(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
+  const floor=westPatioY, crown=2.91, half=.715, outer=.935;
+  const point=(u:number,d:number,y:number):[number,number,number]=>
+    [e.p[0]+e.d[0]*(mid+u)+e.n[0]*d,y,e.p[1]+e.d[1]*(mid+u)+e.n[1]*d];
+  const seed=B.timberDark.seed;
+  B.timberDark.seed=11;
+  box(B.timberDark,mid-half,mid+half,-.006,.028,floor,crown);
+  B.timberDark.seed=10;
+  for(let i=0;i<4;i++) {
+    const u=mid-half+i*half/2;
+    shutter(B,box,u+.004,u+half/2-.004,floor+.018,crown-.004,.026,B.timberDark);
+    box(B.timberDark,u+.004,u+half/2-.004,.059,.069,floor+.86,floor+.917);
+  }
+  B.timberDark.seed=seed;
+  for(const sign of [-1,1]) {
+    const a=mid+sign*half, b=mid+sign*outer;
+    box(B.painted,Math.min(a,b),Math.max(a,b),-.006,.345,floor,3);
+  }
+  const arc=(u:number)=>crown-.10*(u/half)**2;
+  for(let i=0;i<16;i++) {
+    const a=half*(i/8-1), b=half*((i+1)/8-1);
+    const va=arc(a), vb=arc(b);
+    B.painted.quad(point(b,.345,vb),point(a,.345,va),point(a,.345,3),point(b,.345,3));
+    B.painted.quad(point(b,.345,vb),point(b,0,vb),point(a,0,va),point(a,.345,va));
+  }
+  // Close the overhang below the existing joists and step its front
+  // fascia beyond their tips. The private wall behind remains intact.
+  const band=(w:number,d:number,y:number,top:number)=>{
+    box(B.painted,mid-w,mid+w,0,d,y,top);
+    B.painted.quad(point(-w,0,y),point(-w,d,y),point(w,d,y),point(w,0,y));
+  };
+  band(1.04,.915,3,3.105);
+  band(1.165,1.018,3.105,3.18);
+}
+
 function westStairFinish(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
   if(!westIronBay(e)) return;
   const sill=3.4, head=5.45;
@@ -1243,7 +1281,8 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     const north = greyShadeHost(e);
     const upperBase = b===0 && north ? 3.62 : 3.4;
     const annexe = westAnnexe(e);
-    const undoGround = ((north && b===0) || annexe)
+    const ironGround = e.kind==="pool" && westIronBay(e);
+    const undoGround = ((north && b===0) || annexe || ironGround)
       ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),STAINS,IRON_SMOOTH]) : undefined;
     const r = rng();
     if (r < 0.42) {
@@ -1270,7 +1309,8 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     }
     if (undoGround) {
       undoGround();
-      if (annexe) annexeShutters(B,e,box);
+      if (ironGround) westIronGround(B,e,box,uc);
+      else if (annexe) annexeShutters(B,e,box);
       else diningScreen(B,e,box);
     }
     const undoUpper = north || annexe ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),STAINS,IRON_SMOOTH]) : undefined;
