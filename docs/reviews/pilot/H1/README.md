@@ -513,3 +513,17 @@ sill and drip clear the 3.478 m cassette by 32 mm. Width, centreline and
 head stay unchanged. The generated climber on this wall is suppressed
 while the third measured root remains unresolved. Check both ends of the
 cassette from northRow and confirm heights from an oblique photograph.
+
+### Pollard and retractable shade
+
+The standing northRow comparison exposed a leafy crown where IMG_2205 at
+x 507 and IMG_2204 at x 1185 show a bare fork. The original position
+(−175.35,7.0) and 25° turn are retained. The photos share an elevated
+station, so the recorded 1–2 m depth uncertainty remains. A found that
+the nearest branch projects 1.959 m from the facade. At the model's
+full 2.40 m extension the cloth crosses the tree. Use a provisional
+1.85 m extension, maintaining the cassette and pitch, with the 8 mm
+front bar lip about 101 mm short of the nearest branch. Compare the
+front edge and attached arm from both sides and repeat after resolving
+the private terrace datum. Replace the provisional extension from a
+side-on photo including the base of the tree and the mechanism.

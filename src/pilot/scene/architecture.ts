@@ -743,20 +743,25 @@ function northPoolShade(B: Builders): MeshBuilder {
   const box = edgeBox({p:a as P2, d, n});
   // Sampled at wall midpoint + 0.5 m out in the master model.
   // siteY + raisedTerraceGroundOffset = 1.22 m, North Pool datum 0.82 m.
-  const low = 1.22 - .82 + shade.height, high = low + shade.drop;
+  // o12 is only 2.313 m from this wall. The nearest branch projects
+  // 1.959 m, leaving 101 mm at the front bar with the shade retracted.
+  // Keep the cassette fixed and follow the model's fabric pitch.
+  const extension = Math.min(1.85,shade.depth);
+  const high = 1.22 - .82 + shade.height + shade.drop;
+  const low = high - shade.drop * extension / shade.depth;
   const fabric = new MeshBuilder();
   const point = (u:number, out:number, y:number): [number,number,number] =>
     [a[0]+d[0]*u+n[0]*out, y, a[1]+d[1]*u+n[1]*out];
-  const l = point(0,shade.depth,low), r = point(width,shade.depth,low);
+  const l = point(0,extension,low), r = point(width,extension,low);
   fabric.quad(l,r,point(width,0,high),point(0,0,high));
-  fabric.quad(point(0,shade.depth,low-.22),point(width,shade.depth,low-.22),r,l);
+  fabric.quad(point(0,extension,low-.22),point(width,extension,low-.22),r,l);
   // The 60 × 80 mm front bar matches Inspect. Rear cassette and
   // folding arm thicknesses are provisional, seated into the wall.
   box(B.painted,0,width,-.018,.065,high-.055,high+.028);
-  box(B.painted,0,width,shade.depth-.072,shade.depth+.008,low-.04,low+.02);
+  box(B.painted,0,width,extension-.072,extension+.008,low-.04,low+.02);
   for (const u of [.06,width-.06]) {
     box(B.ironB,u-.014,u+.014,-.01,.046,low-.04,high);
-    box(B.ironB,u-.014,u+.014,.045,shade.depth-.06,low-.035,low-.008);
+    box(B.ironB,u-.014,u+.014,.045,extension-.06,low-.035,low-.008);
   }
   return fabric;
 }
