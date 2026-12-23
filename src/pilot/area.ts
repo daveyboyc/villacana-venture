@@ -81,6 +81,12 @@ export const HEROES: HeroCam[] = [
   { id: "MP1R", label: "West planter return", photo: "IMG_2331", x: -142.64, z: 90.2, yaw: 70, pitch: -19, fov: 62, time: "midday", note: "Reverse check looking down towards the middle pool" },
   { id: "MP2", label: "South gate gardens", photo: "IMG_2334", x: gateX, z: gateZ, yaw: 148.56, pitch: -12, fov: 62, y: 1.62, time: "midday", note: "Estimated sightline along the three planted borders" },
   { id: "MP2R", label: "Garden lane return", photo: "IMG_2334", x: returnX, z: returnZ, yaw: 329, pitch: -11, fov: 62, y: 1.62, time: "midday", note: "Reverse check from the provisional Silvia approach" },
+  // Walking-height checks on the tourist circuit. The named photos
+  // identify the subject from a higher station, not these viewpoints.
+  { id: "NP1", label: "North patios", photo: "IMG_2205", x: -173.77, y: 1.62, z: 14.33, yaw: 350, pitch: 4, fov: 62, ev: .3, note: "From the pool apron towards the pollard and the three private patios" },
+  { id: "NP2", label: "West terrace", photo: "IMG_2204", x: -182.98, y: 1.62, z: 21.72, yaw: 343, pitch: 6, fov: 62, ev: .3, note: "From the return circuit towards the striped shade and raised garden" },
+  { id: "NP3", label: "Patio alley", photo: "IMG_2204", x: -173.77, y: 1.62, z: 14.33, yaw: 316, pitch: 5, fov: 62, ev: .3, note: "Left from the pollard towards the parasol and alley mouth" },
+  { id: "NP4", label: "West garden stair", photo: "IMG_2204", x: -182.98, y: 1.62, z: 21.72, yaw: 302, pitch: -2, fov: 62, ev: .3, note: "The tiled private stair from the public apron" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {

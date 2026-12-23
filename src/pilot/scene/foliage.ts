@@ -1618,17 +1618,25 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const joint = node(.102*Math.sin(9*f),y,.425+.028*Math.sin(19*f));
         cane(previous,joint,.037-.027*f);
         previous = joint;
+        // Uneven sprays on a woody leader rather than paired horizontal
+        // tiers. Keep the lower growth narrow between the two canopies.
+        // The upper crown approaches the recorded 2.4 m spread.
         for (const side of [-1,1]) {
-          const width = side<0 ? .52 : .68;
-          const elbow = node(side*range(wood,.1,width*.68),y+.028,.49);
+          const fan = THREE.MathUtils.smoothstep(y,3.69,4.15);
+          const limit = (side<0 ? .52 : .58);
+          const width = THREE.MathUtils.lerp(limit,plant.spread*.5-.11,fan);
+          const lift = range(wood,-.12,.18);
+          const elbow = node(side*range(wood,.04,width*.57),y+lift,.49);
           cane(joint,elbow,.012);
-          for(let n=0;n<6;n++) {
-            const tip = node(side*range(wood,.10,width),y+range(wood,-.095,.10),range(wood,.51,.72));
+          const bloom = y>3.7 ? .63 : .23;
+          for(let n=0;n<7;n++) {
+            const dy = Math.min(.14+fan*.15,plant.height-y-.03);
+            const tip = node(side*range(wood,.02,width),y+range(wood,-.21,dy),range(wood,.49,.80));
             cane(elbow,tip,.005);
-            const flowering = wood()<.42;
-            for(let j=0;j<Math.ceil(11*D);j++) {
-              const v = elbow.clone().lerp(tip,foliage());
-              place(leafS,v.x,v.y,v.z,foliage()*6,j*2.4,foliage()*6,range(foliage,.068,.127),green(foliage,1));
+            const flowering = wood()<bloom;
+            for(let j=0;j<Math.ceil(14*D);j++) {
+              const v = (j%4===0 ? joint.clone().lerp(elbow,foliage()) : elbow.clone().lerp(tip,foliage()));
+              place(leafS,v.x,v.y,v.z,foliage()*6,j*2.4,foliage()*6,range(foliage,.082,.152),green(foliage,1));
               if (flowering && j%2===0) {
                 v.lerp(tip,range(foliage,.72,.97));
                 place(bractS,v.x,v.y,v.z,foliage()*6,j*2.4,foliage()*6,range(foliage,.041,.069),magenta(foliage));

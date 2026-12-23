@@ -20,7 +20,10 @@ const worldViews = {
   // Standing checks from the actual North Pool circuit (frames 29, 34, 27 at 1 fps).
   showerPair: [-181.05, 18.59, 33, -5, 1.62],
   northRow: [-173.77, 14.33, 350, 4, 1.62],
+  // Left pan from the same standing mark includes the alley canopy and outboard shutter bank.
+  northPier: [-173.77, 14.33, 316, 5, 1.62],
   westReturn: [-182.98, 21.72, 343, 6, 1.62],
+  westSteps: [-182.98, 21.72, 302, -2, 1.62],
   gateReturn: [-170.05, 20.85, 124, -9, 1.62],
   lawnClear: [-151.48664282804893, 61.3392281677004, 264, -11, 1.62],
   cover2342: [-151.48664282804893, 61.3392281677004, 269, -26, 1.62],

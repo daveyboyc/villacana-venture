@@ -796,6 +796,56 @@ function blueFront(B: Builders, e: EdgeInfo) {
   }
 }
 
+// IMG_2204 x835–922. Keep Inspect's endpoint, span, depth, spring and
+// post centres. Pilot ground is at zero below both feet. The 74 mm
+// section is provisional (90 mm enters the north terrace end by 5 mm).
+function northAlleyCanopy(B: Builders) {
+  const a = poolFronts.arches.find(f=>f.id==="np-alley-arch")!;
+  const [x,z] = a.from, [bx,bz] = a.to;
+  const span = Math.hypot(bx-x,bz-z), half = span/2, depth = a.depth/2;
+  const dx = (bx-x)/span, dz = (bz-z)/span;
+  const radius = (half*half+a.rise*a.rise)/(2*a.rise);
+  const crown = (u:number) => a.height+a.rise-radius+Math.sqrt(radius*radius-u*u);
+  // Scribe the rear corner to the measured registry return from
+  // (-181.78,8.14) to (-184.11,4.20), leaving a 2 mm horizontal joint.
+  const slope = (dx*(-184.11-bx)+dz*(4.20-bz))/(-dz*(-184.11-bx)+dx*(4.20-bz));
+  const back = (u:number) => Math.max(-depth,(u-half+.002)/slope);
+  const p = (u:number,v:number,y:number):[number,number,number] =>
+    [x+dx*(u+half)-dz*v,y,z+dz*(u+half)+dx*v];
+  // White curved sheet, estimated 40 mm thick. Close the fascia,
+  // soffit and ends. Cut post heads to bear against the lower curve.
+  const m = B.painted;
+  const section = (u:number) => [
+    p(u,back(u),crown(u)),p(u,depth,crown(u)),
+    p(u,depth,crown(u)-.04),p(u,back(u),crown(u)-.04),
+  ];
+  const stations = Array.from({length:33},(_,i)=>span*i/32-half);
+  stations.push(half-.002-depth*slope);
+  stations.sort((a,b)=>a-b);
+  let left = section(-half);
+  m.quad(left[3],left[2],left[1],left[0]);
+  for (const u of stations.slice(1)) {
+    const right = section(u);
+    for (let j=0;j<4;j++) {
+      const k=(j+1)%4;
+      m.quad(left[j],left[k],right[k],right[j]);
+    }
+    left=right;
+  }
+  m.quad(left[0],left[1],left[2],left[3]);
+  for (const side of [-1,1]) {
+    const mid=side*(half-.05), h=.037;
+    const ring=[[-h,-h],[-h,h],[h,h],[h,-h]];
+    const foot=ring.map(([u,v])=>p(mid+u,v,-.03));
+    const head=ring.map(([u,v])=>p(mid+u,v,crown(mid+u)-.035));
+    for (let j=0;j<4;j++) {
+      const k=(j+1)%4;
+      m.quad(foot[j],foot[k],head[k],head[j]);
+    }
+    m.quad(head[0],head[1],head[2],head[3]);
+  }
+}
+
 function northPoolShade(B: Builders, blue = false): MeshBuilder {
   const id = blue ? "np-awning-blue-stripes" : "np-awning-grey";
   const shade = poolFronts.awnings.find(a => a.id === id)!;
@@ -3004,6 +3054,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
 }`
   }),false,"elena-pendant-glass");
   add(evaWalls, lime(), true, "eva-whitewash");
+  northAlleyCanopy(B);
   add(northPatios(B), northPatioStone(), true, "north-pool-north-patios");
   // In the original model the stripe repeat is 1.2 m per four pairs.
   // Use fabric UVs to carry the stripes round the valance fold.
