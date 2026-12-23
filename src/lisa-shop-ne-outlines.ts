@@ -2,7 +2,8 @@ import * as THREE from "three";
 import data from "../data/lisa_shop_ne_outlines.json";
 import { centroid } from "./geom";
 import { plasterMaterial, surfaceTexture } from "./materials";
-import { refine, siteY } from "./terrain";
+import { drapedSurface, polylineRibbon as ribbon, shapeOf } from "./mesh-kit";
+import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
 /**
@@ -58,65 +59,6 @@ export function lisaShopNeRoadPolylines(): { points: Vec2[]; width: number }[] {
     ...data.roads.map((r) => ({ points: r.points as Vec2[], width: r.width })),
     ...data.walkways.map((w) => ({ points: w.points as Vec2[], width: w.width })),
   ];
-}
-
-function shapeOf(ring: Vec2[], holes?: Vec2[][]): THREE.Shape {
-  const shape = new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
-  if (holes) {
-    for (const h of holes) {
-      shape.holes.push(new THREE.Path(h.map(([x, z]) => new THREE.Vector2(x, -z))));
-    }
-  }
-  return shape;
-}
-
-/**
- * Flat horizontal polygon mesh with world-metre UVs, refined using `siteY` directly so `terrain.ts`
- * clips every surface along the exact 2 m survey grid diagonals, then shifted cleanly by `lift`.
- */
-function drapedSurface(
-  ring: Vec2[],
-  lift: number,
-  material: THREE.Material,
-  name: string,
-): THREE.Mesh {
-  const raw = new THREE.ShapeGeometry(shapeOf(ring));
-  raw.rotateX(-Math.PI / 2);
-  const pos = raw.getAttribute("position");
-  const uvs = new Float32Array(pos.count * 2);
-  for (let i = 0; i < pos.count; i++) {
-    uvs[i * 2] = pos.getX(i);
-    uvs[i * 2 + 1] = pos.getZ(i);
-  }
-  raw.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
-  const geo = refine(raw, siteY, new THREE.Matrix4());
-  if (geo !== raw) raw.dispose();
-  const mesh = new THREE.Mesh(geo, material);
-  mesh.position.y = lift;
-  mesh.name = name;
-  mesh.receiveShadow = true;
-  mesh.userData.noDrape = true;
-  mesh.userData.structural = true;
-  return mesh;
-}
-
-/** Ribbon polygon of `width` metres along a polyline. */
-function ribbon(points: Vec2[], width: number): Vec2[] {
-  const half = width / 2;
-  const left: Vec2[] = [];
-  const right: Vec2[] = [];
-  for (let i = 0; i < points.length; i++) {
-    const prev = points[Math.max(0, i - 1)];
-    const next = points[Math.min(points.length - 1, i + 1)];
-    const dx = next[0] - prev[0];
-    const dz = next[1] - prev[1];
-    const len = Math.hypot(dx, dz) || 1;
-    const nx = (-dz / len) * half;
-    const nz = (dx / len) * half;
-    left.push([points[i][0] + nx, points[i][1] + nz]);
-    right.push([points[i][0] - nx, points[i][1] - nz]);
-  }
-  return [...left, ...right.reverse()];
 }
 
 /** Post-to-post slim tennis court perimeter fence (~3 m spans) following `siteY`. */

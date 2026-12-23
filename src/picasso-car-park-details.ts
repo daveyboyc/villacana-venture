@@ -4,7 +4,7 @@ import data from "../data/picasso_car_park_details.json";
 import { barrierBollard } from "./car-park-barrier";
 import { carParkCar, type CarStyle } from "./car-park-cars";
 import { seeded } from "./clipped-plants";
-import { plasterMaterial } from "./materials";
+import { canvasTexture, plasterMaterial } from "./materials";
 import { picassoWestLawnSections } from "./picasso-west-lawn";
 import { tallPalm } from "./spiky-trees";
 import { addSprites, type SpriteKind, type SpritePlacement } from "./sprites";
@@ -45,17 +45,6 @@ function allRowFrames(): Record<RowId, RowFrame> {
     centreEast: rowFrame(carPark.centreRow.points as Vec2[], "east"),
     south: rowFrame(carPark.southRow.points as Vec2[], carPark.southRow.nose),
   };
-}
-
-function canvasTexture(w: number, h: number, paint: (g: CanvasRenderingContext2D) => void): THREE.CanvasTexture {
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
-  paint(c.getContext("2d")!);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  return t;
 }
 
 /** International blue-and-white accessible parking symbol (asphalt decal and upright sign face). */

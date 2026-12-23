@@ -3,6 +3,7 @@ import data from "../data/picasso_front_patios.json";
 import { clippedHedge, fanPalm, looseShrub, roundClippedTree, wallClimber } from "./clipped-plants";
 import { pointInRing } from "./geom";
 import { photoTexture, plasterMaterial, surfaceTexture } from "./materials";
+import { segmentStrip } from "./mesh-kit";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
@@ -120,17 +121,7 @@ function patioWallSegments(p: PatioSpec): WallSeg[] {
 }
 
 /** Footprint ring of a wall segment for collision and map rendering. */
-function wallRing(seg: WallSeg): Vec2[] {
-  const dx = seg.b[0] - seg.a[0], dz = seg.b[1] - seg.a[1];
-  const len = Math.hypot(dx, dz) || 1;
-  const nx = (-dz / len) * (seg.thickness / 2), nz = (dx / len) * (seg.thickness / 2);
-  return [
-    [seg.a[0] + nx, seg.a[1] + nz],
-    [seg.b[0] + nx, seg.b[1] + nz],
-    [seg.b[0] - nx, seg.b[1] - nz],
-    [seg.a[0] - nx, seg.a[1] - nz],
-  ];
-}
+const wallRing = (seg: WallSeg): Vec2[] => segmentStrip(seg.a, seg.b, seg.thickness);
 
 /** Solid wall and bench-pier footprints for collision (gate openings stay open). */
 export function picassoFrontPatioRings(): Vec2[][] {

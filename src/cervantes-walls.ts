@@ -19,7 +19,7 @@ export const cervantesPatioWallRings=():Vec2[][]=>barrierRings(cervantesPatioWal
 /** Ground levels follow the checked ramp; geometry and collision use the same lines. */
 export function addCervantesPatioWalls(scene:THREE.Scene,reference:BoundaryReference):void {
   const road=reference.roads.find(r=>r.id==="cervantes");if(!road)return;
-  const plaster=plasterMaterial("#fffdf5");plaster.side=THREE.DoubleSide;
+  const plaster=plasterMaterial("#fffdf5",THREE.DoubleSide);
   for(const wall of cervantesPatioWalls) for(let i=0;i<wall.points.length-1;i++) {
     const a=wall.points[i],b=wall.points[i+1],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
     const cuts=Math.max(1,Math.ceil(length)); // Preserve the ramp's slope under the wall.

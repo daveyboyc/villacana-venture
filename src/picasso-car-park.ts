@@ -2,6 +2,7 @@ import * as THREE from "three";
 import data from "../data/picasso_car_park.json";
 import { barrierBollard, carParkBarrier, BARRIER_POST_RADIUS, CABINET, CABINET_RADIUS } from "./car-park-barrier";
 import { plasterMaterial } from "./materials";
+import { segmentStrip as strip } from "./mesh-kit";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
@@ -18,12 +19,6 @@ const gatehouse = data.gatehouse as unknown as { id: string; ring: Vec2[]; heigh
 /** The car-park and road paving is drawn this far above the terrain (boundaries.ts); kerb and wall heights are measured from it. */
 const PAVING = 0.27;
 const wallPoints = wall.points as Vec2[];
-
-function strip(a: Vec2, b: Vec2, thickness: number): Vec2[] {
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-  const nx = (b[1] - a[1]) / length * thickness / 2, nz = -(b[0] - a[0]) / length * thickness / 2;
-  return [[a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [b[0] - nx, b[1] - nz], [a[0] - nx, a[1] - nz]];
-}
 
 function circle(radius: number, steps = 48, centre: Vec2 = island.centre as Vec2): Vec2[] {
   return Array.from({ length: steps }, (_, i) => {
