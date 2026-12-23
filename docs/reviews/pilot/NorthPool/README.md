@@ -84,3 +84,11 @@ a warm margin and several rows of small openings. The second trial replaces
 the single slots with an estimated 24 × 9 mm grid and filters distant slots.
 The roughly 50 mm warm shoulder and mineral pattern remain provisional.
 Recheck from pumpHatch, gateReturn and a low oblique before approval.
+
+### Drainage under oblique light
+
+Retest c88934bd showed that averaging both axes together erased all visible
+bars in pumpHatch at x 30–252 and y 245–375. Filter rows and bars separately
+with their projected pixel sizes. Preserve the average open fraction at
+distance and reduce contrast in the pale stone. Compare against the first
+two trials under both lights. No change to location, outer profile or grade.

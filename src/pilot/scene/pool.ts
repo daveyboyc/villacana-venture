@@ -83,8 +83,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   // fraction once individual slots become smaller than a pixel.
   float gap = abs(fract(along/.024)-.5)*.024;
   float row = abs(fract((rim-.008)/.009)-.5)*.009;
-  float hole = (1.-smoothstep(.007,.010,gap))*(1.-smoothstep(.001,.003,row));
-  float slot = mix(hole,.315,smoothstep(.0015,.006,px));
+  // At an oblique angle the rows can merge while the long bars are
+  // still distinct. Integrate each axis independently, including corners.
+  vec2 footprint = max(abs(dFdx(q)),abs(dFdy(q)));
+  vec2 axes = edge.x<edge.y ? footprint.yx : footprint;
+  float bars = mix(1.-smoothstep(.007,.010,gap),.7083,smoothstep(.005,.014,axes.x));
+  float rows = mix(1.-smoothstep(.001,.003,row),.4444,smoothstep(.0018,.005,axes.y));
+  float slot = bars*rows;
   slot *= smoothstep(.005,.009,rim)*(1.-smoothstep(.067,.071,rim));
   float seam = 1.-smoothstep(.0015,.0015+px,abs(rim-.077));
   float grit = vnoise2(q*140.);
@@ -93,7 +98,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 strata = vec2(q.x+.4*q.y,q.y-.4*q.x);
   float band = fbm2(strata*vec2(5.,16.)+.8*fbm2(q*7.));
   float vein = 1.-smoothstep(.006,.025+px,abs(band-.49));
-  vec3 stone = mix(vec3(.34,.31,.29),vec3(.79,.77,.71),smoothstep(.28,.73,band));
+  vec3 stone = mix(vec3(.46,.42,.39),vec3(.77,.75,.72),smoothstep(.18,.80,band));
   stone = mix(stone,vec3(.84,.81,.75),.65*vein);
   stone = mix(vec3(.68,.56,.40),stone,smoothstep(.125,.132,rim+.009*grit));
   s.albedo = mix(vec3(.84,.83,.77),stone,smoothstep(.076,.079,rim))
