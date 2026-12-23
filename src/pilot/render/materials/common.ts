@@ -630,6 +630,12 @@ const INDIRECT = /* glsl */ `
       cosine = mix(cosine,.34+.66*max(facing,-ps.trans*facing),canopy);
       strength *= reach*(1.+1.8*canopy);
     #endif
+    #ifdef ELENA_LIME
+      // Occlude the estimated sky strip only on the cassette host.
+      // The lower hemisphere and direct PCSS shadows stay independent.
+      float blockedSky = greySkyBlocked(vPWorld,vPNormal);
+      strength *= 1.-blockedSky;
+    #endif
     iblIrradiance += laneSky*courtMask*cosine*skyArea*strength;
     // IMG_2204/2205, 3169/3170. The strip centre recedes behind the
     // patio leaves. Even there the upper hemisphere sees a broad arc
@@ -647,6 +653,10 @@ const INDIRECT = /* glsl */ `
       // The clipped hedge core represents many leaf orientations.
       // Keep the soil line and the self-shadow on downward leaves.
       diffuseArc += smoothstep(.01,.31,vPWorld.y)*(.72+.56*horizon);
+    #endif
+    #ifdef ELENA_LIME
+      // The broad return includes both sky and reflected wall light.
+      diffuseArc *= 1.-.5*blockedSky;
     #endif
     vec3 returnTint = mix(vec3(1.,.95,.83),vec3(1.,.91,.80),lowSun);
     iblIrradiance += returnTint*uBounce*band*diffuseArc*(2.45+1.45*lowSun);

@@ -28,6 +28,13 @@ vec2 wallUV(vec3 wp, vec3 wn){ return abs(wn.y) > 0.7 ? wp.xz : vec2(dot(wp.xz, 
 /** Lime-washed stucco: multi-scale trowel relief, tonal blotches, rising damp at the foot, drip stains under sills,
  * crevice darkening where the wall meets the floor. All detail is filtered against the pixel footprint. */
 export function stucco(tint = new THREE.Color(1, 1, 1), key = "stucco"): THREE.MeshStandardMaterial {
+  // Follow northPoolShade in scene/architecture.ts, including the partial
+  // extension for o12 and the 220 mm valance. Heights use pool datum.
+  const grey = northFrontages.awnings.find(a => a.id === "np-awning-grey")!;
+  const [a,b] = grey.wall;
+  const reach = Math.min(1.85,grey.depth);
+  const top = 1.22 - .82 + grey.height + grey.drop;
+  const lip = top - grey.drop * reach / grey.depth;
   return pilotMaterial({
     key,
     uniforms: { uTint: { value: tint }, uWalkF: { value: WALK_FRAME }, uStains: G.uStains },
@@ -35,6 +42,43 @@ export function stucco(tint = new THREE.Color(1, 1, 1), key = "stucco"): THREE.M
 uniform vec3 uTint;
 uniform vec4 uWalkF;
 uniform vec4 uStains[24];
+// Project an edge of the canopy onto the unit hemisphere about a
+// wall fragment. Local axes are along the wall, up and out to the lawn.
+float projectedEdge(vec3 a,vec3 b){
+  vec3 axis = cross(a,b);
+  float len = length(axis);
+  return axis.z * atan(len,dot(a,b)) / max(len,1.0e-7);
+}
+float greySkyBlocked(vec3 wp,vec3 wn){
+  const vec2 start = vec2(${a.map(gl).join(",")});
+  const vec2 endPt = vec2(${b.map(gl).join(",")});
+  const float top = ${gl(top)}, lip = ${gl(lip)}, reach = ${gl(reach)};
+  if(wp.y >= top || wp.y < 0.) return 0.;
+  vec2 along = normalize(endPt-start);
+  vec2 front = vec2(-along.y,along.x);
+  vec2 delta = wp.xz-start;
+  float x = dot(delta,along), width = length(endPt-start);
+  if(abs(dot(delta,front))>.015 || dot(wn.xz,front)<.999) return 0.;
+  // Clip the sloping sheet to the upper hemisphere. Below the lip,
+  // include the vertical return down to the horizon or valance bottom.
+  float depth = reach * min(1.,(top-wp.y)/(top-lip));
+  float h = top-wp.y, rim = max(0.,lip-.22-wp.y);
+  vec3 l = vec3(-x,h,0.), r = vec3(width-x,h,0.);
+  vec3 ll = vec3(-x,max(0.,lip-wp.y),depth), rr = vec3(width-x,ll.y,depth);
+  vec3 bl = vec3(-x,rim,depth), br = vec3(width-x,rim,depth);
+  float integral = projectedEdge(l,r)+projectedEdge(r,rr)+projectedEdge(rr,br)
+    + projectedEdge(br,bl)+projectedEdge(bl,ll)+projectedEdge(ll,l);
+  // The upper half of the wall-facing hemisphere integrates to pi/2.
+  // The spherical polygon sum is twice the projected solid angle.
+  return clamp(abs(integral)/3.14159265,0.,1.);
+}
+// Three registry faces of 6265401UF1366N_part3 across the lawn.
+// Reject returns and the reverse side so the lane keeps its own finish.
+bool poolEastFace(vec2 p,vec2 n,vec2 a,vec2 b){
+  vec2 d = normalize(b-a), front = vec2(d.y,-d.x);
+  float u = dot(p-a,d);
+  return dot(n,front)>.999 && abs(dot(p-a,front))<.012 && u>=-.001 && u<=length(b-a)+.001;
+}
 float stuccoFloor(vec3 wp){
   // the walkway, its court and the garden passage stand on a 0.4 m platform; everything else on the street
   vec2 q = wp.xz - uWalkF.xy;
@@ -169,6 +213,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if(!westWall) drip = max(drip, topRun * vert);
   // Neither generic sill height follows the stepped pool frontage.
   drip *= 1.-poolFront;
+  // IMG_3169/3170. The opposite white walls have no continuous row
+  // of runoff marks at 0.82 or 3.50 m. Retain measured fixing stains.
+  if (wp.x> -161. && wp.x< -151. && wp.z>8. && wp.z<24. && wn.x<-.8 &&
+      (poolEastFace(wp.xz,wn.xz,vec2(-156.05,16.44),vec2(-160.67,8.75)) ||
+       poolEastFace(wp.xz,wn.xz,vec2(-154.74,20.31),vec2(-156.79,16.88)) ||
+       poolEastFace(wp.xz,wn.xz,vec2(-151.61,23.59),vec2(-153.87,19.79))))
+    drip = 0.;
   // Provisional short rain traces under the 1.85 m coping. World
   // coordinates keep the runoff continuous across the mesh joints.
   if (southBed > 0.) {
