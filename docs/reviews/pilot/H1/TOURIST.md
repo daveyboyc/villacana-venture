@@ -44,3 +44,21 @@ The original draft at 96f4b139 and the revised shader (common.ts blob 31d6a445) 
 The change spreads the low-sun reflected light over a longer stretch of the approach, including the flush outer cover. Direct-light visibility remains low on the measured patches. Exposure still adapts to the changed image. Compare frames 18, 21 and 23 outbound and 33, 37 and 39 on return. The temporal flags at E4.25 (22) and E6.75 (39) occur in both builds. Retest those positions at full rate.
 
 Independent photo review found the stone seams, iron covers and transition from clay still visible. IMG_2974 and IMG_3170 support the material sequence. IMG_2204 gives context for the pool from a different height and direction. The gate remains bright on return and the distant homes remain dark. H8 has its own sun settings. Neither the five control views in two lights nor the local route clears the full visual review, wider route, physical-device or publication holds.
+
+## North Pool survey from the Elena gate
+
+The default `ROUTE=fork` retains the short diagnostic and its original turns. Use the same runner against both revisions, with fresh directories. For the longer walk set `ROUTE=north`. Use `SLOW=1` to limit stick input to half speed. `OFFSET` moves the lane and lawn approach only. The narrow apron uses the same centreline in all runs.
+
+```sh
+ROUTE=north FPS=2 LIGHT=golden REVISION=$(git rev-parse HEAD) node scripts/pilot_tourist.cjs ../north-golden
+ROUTE=north FPS=2 LIGHT=midday REVISION=$(git rev-parse HEAD) node scripts/pilot_tourist.cjs ../north-midday
+ROUTE=north SLOW=1 OFFSET=-0.15 node scripts/pilot_tourist.cjs ../north-slow --movement-only
+```
+
+From the rounded pool-link end (−168.60, 19.70), follow the public lawn south of the pump to (−171.65, 20.95), circle clockwise, retrace counterclockwise and return through the gate. The visitor strafes to keep the pool in view. The straight sightline encounters the pump collision radius before the apron, so following that line on foot is inappropriate. IMG_2205 shows the pump and lawn from above. IMG_2204 supports the surrounding deck outline. Both views are elevated. The precise walking line is a diagnostic choice. There is no inferred new pavement, private passage or collision change.
+
+At each physics tick test the actual player against the pilot walkable map, the registry water outline plus 0.38 m and, during the circuits, the 240-point traced apron. The trace records target index, leg, ground height, apron membership and accumulated distance ending on deck. This last estimate includes the crossing tick when entering and excludes it when leaving. The test cannot establish the position of an unmodelled object.
+
+The rendered meter records link0.00 through link6.75 every 0.25 m from (−164.75, 18.93) towards (−168.60, 19.70) and beyond, using visible points within 0.22 m either side. See run.json for model centre positions and summary.json for the most populated frame per bin. Missing samples mean insufficient visible floor. Surface labels estimate the rounded stone end from a 1.16 m radius and use the traced apron for deck. The roughly 0.8 m intervening grass is provisional. Bins can mix surfaces near a seam. Check original frames before attributing a change to lighting. Repeat on receipt of a measured tip-to-apron section and low side photos of the pump.
+
+Movement-only browser regression on 2b303346 at 60 Hz reached both circuits and returned to H1 without snags. Centre 142.38 m in 79.47 s including 82.84 m on deck, slow 140.87 m in 144.47 s including 81.55 m on deck, −0.25 m offset 143.36 m and +0.25 m offset 141.54 m. These totals include both directions. They do not measure unique mapped metres or confer visual acceptance. A trial line inside the southern life ring stalled at (−178.40, 24.35). The tested route goes around its outer side within the apron.

@@ -38,14 +38,21 @@ test("H1 round trip at five offsets, capture cadence independence and a forced s
           pipeline:{renderer:{shadowMap:{}}}};
       };
     });
-    async function walk(offset, fps, blocked=false) {
+    async function walk(offset, fps, blocked=false, route="fork", slow=false) {
       await page.evaluate(b=>window.freshWalk(b),blocked);
-      await page.evaluate(touristRoute,{offset,fps});
+      await page.evaluate(touristRoute,{offset,fps,route,slow});
       return page.evaluate(()=>{
         const frames = [];
         do { frames.push(window.__tourist.next()); } while (!frames.at(-1).done);
         return frames;
       });
+    }
+    for (const [offset,slow] of [[0,false],[-.25,false],[.25,false],[0,true]]) {
+      const frames=await walk(offset,2,false,"north",slow);
+      const end=frames.at(-1);
+      console.log(offset,slow,end.time,end.playerXZ,end.distance,end.deckMetres,end.target,end.snags);
+      assert.deepEqual(end.snags,[]);
+      assert.ok(end.deckMetres>60);
     }
     for (const offset of [0,-.15,.15,-.25,.25]) {
       const frames = await walk(offset,4);

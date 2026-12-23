@@ -9,6 +9,7 @@ const { touristRoute } = require("./pilot_tourist_route.cjs");
 // presumed projected point (which might be a tree or a completely different floor).
 async function installMeter() {
   const { makePass, makeRT, runPass } = await import("/src/pilot/render/post/fullscreen.ts");
+  const { north } = await import("/src/pilot/scene/poolPlan.ts");
   const { G } = await import("/src/pilot/render/globals.ts");
   const { scene, world, camera, pipeline, store } = window.__pilot;
   const { renderer, sceneRT, width, height } = pipeline;
@@ -37,6 +38,13 @@ async function installMeter() {
     normalMap: { value: sceneRT.textures[1] }, iris: { value: null },
     invProjection: { value: camera.projectionMatrixInverse }, worldMatrix: { value: camera.matrixWorld },
   });
+  // Project the depth-buffer samples onto the model pool-link from the fork.
+  // Same origin as the lane meter, rotated into the westward sightline.
+  const length = Math.hypot(3.85,.77);
+  const ux = -3.85/length, uz = .77/length;
+  const laneLength = Math.hypot(19.67,33.76);
+  const a = (ux*19.67+uz*33.76)/laneLength;
+  const b = (-ux*33.76+uz*19.67)/laneLength;
   const median = xs => xs.sort((a,b) => a-b)[Math.floor(xs.length/2)];
   window.__meter = row => {
     G.uTime.value = row.time;
@@ -51,17 +59,23 @@ async function installMeter() {
     if (gl.isContextLost() || gl.getError() || !(pixels[0] > 0)) throw Error("Ground meter read failed");
     row.exposure = pixels[0];
     const bins = new Map();
+    function sample(id, i) {
+      if (!bins.has(id)) bins.set(id, { light: [], sun: [] });
+      const bin = bins.get(id);
+      bin.light.push(pixels[i+2]);
+      bin.sun.push(pixels[i+3]);
+    }
     for (let i = 4; i < pixels.length; i += 4) {
       const s = pixels[i], c = pixels[i+1];
+      const d = a*s+b*c;
+      if (d >= -.125 && d <= 6.875 && Math.abs(a*c-b*s) <= .22)
+        sample("link"+(Math.round(d*4)/4).toFixed(2), i);
       if (s < .875 || s > 8.125 || Math.abs(c) > 1.36) continue;
       const lid = Math.abs(s-4.20)<.18 && Math.abs(c+1.113)<.18 ? "far"
         : Math.abs(s-7.674)<.12 && Math.abs(c+.851)<.12 ? "near" : null;
       if (!lid && (Math.abs(c) < .1 || Math.abs(c) > .55)) continue;
       const id = lid || (c < 0 ? "E" : "W") + (Math.round(s*4)/4).toFixed(2);
-      if (!bins.has(id)) bins.set(id, { light: [], sun: [] });
-      const bin = bins.get(id);
-      bin.light.push(pixels[i+2]);
-      bin.sun.push(pixels[i+3]);
+      sample(id, i);
     }
     row.patches = {};
     for (const [id, b] of bins) {
@@ -70,7 +84,12 @@ async function installMeter() {
     }
     return gl.canvas.toDataURL("image/jpeg", .94).split(",")[1];
   };
-  return { width, height, fov: camera.fov, sun: G.uSunDir.value.toArray(), quality: store.value.quality };
+  const link = Array.from({length:28}, (_,i) => {
+    const d=i/4, x=-164.75+d*ux, z=18.93+d*uz;
+    return {id:"link"+d.toFixed(2), x,z, walkable:world.walkable(x,z),
+      surface:north.apron(x,z) ? "deck" : d <= length+1.16 ? "stone" : "turf"};
+  });
+  return { link, width, height, fov: camera.fov, sun: G.uSunDir.value.toArray(), quality: store.value.quality };
 }
 
 // Flag changes on the same patch under steady shadow. A flag is a review
@@ -110,7 +129,14 @@ function aggregate(samples) {
   for (const side of ["E","W"]) {
     const xs = samples.filter(s => s.side===side).sort((a,b)=>a.ratio-b.ratio);
     const i = Math.floor(xs.length/2);
-    const median = xs.length ? (xs[i].ratio + xs[xs.length-1-i].ratio)/2 : null;
+    // Project the depth-buffer samples onto the model pool-link from the fork.
+  // Same origin as the lane meter, rotated into the westward sightline.
+  const length = Math.hypot(3.85,.77);
+  const ux = -3.85/length, uz = .77/length;
+  const laneLength = Math.hypot(19.67,33.76);
+  const a = (ux*19.67+uz*33.76)/laneLength;
+  const b = (-ux*33.76+uz*19.67)/laneLength;
+  const median = xs.length ? (xs[i].ratio + xs[xs.length-1-i].ratio)/2 : null;
     bySide[side] = { count:xs.length, median, firstFlag:xs.filter(x=>x.ratio>=4).sort((a,b)=>a.frame-b.frame)[0]?.frame ?? null };
   }
   return {bySide, samples};
@@ -122,12 +148,22 @@ function summarize(frames, rendered) {
   const failures = [];
   if (!end.done || end.snags.length || homeError>.1 || Math.max(...frames.map(f=>f.station))<10.5)
     failures.push("Incomplete walk");
+  if (end.deckMetres !== undefined && (end.deckMetres < 60 ||
+      !["clockwise","counterclockwise"].every(leg=>frames.some(f=>f.leg===leg && f.onDeck))))
+    failures.push("Missing North Pool circuit");
   const fork = rendered ? forkReview(frames) : null;
   if (rendered) {
     for (const id of ["near","far","E2.00","W2.00"])
       if (!frames.some(f=>f.patches[id])) failures.push("Missing ground coverage " + id);
   }
-  return {frames:frames.length, metres:end.distance, homeError, failures, fork, flags:review(frames)};
+  const link = rendered ? Array.from({length:28}, (_,i) => {
+    const id="link"+(i/4).toFixed(2);
+    const seen = frames.filter(f=>f.patches[id]);
+    const best = seen.sort((a,b)=>b.patches[id].n-a.patches[id].n)[0];
+    return {id, samples:seen.length, bestFrame:best?.frame, ...best?.patches[id]};
+  }) : null;
+  return {frames:frames.length, metres:end.distance, deckMetres:end.deckMetres, homeError,
+    failures, fork, link, flags:review(frames)};
 }
 
 // Compare only identical captures. Never pair frames by index alone.
@@ -167,7 +203,8 @@ async function run() {
   const base = process.env.PILOT_BASE || "http://localhost:4731";
   const time = process.env.LIGHT || "golden";
   if (!["midday","golden"].includes(time)) throw Error("Invalid LIGHT");
-  const settings = { fps: Number(process.env.FPS || 4), offset: Number(process.env.OFFSET || 0) };
+  const settings = { route:process.env.ROUTE || "fork", slow:process.env.SLOW === "1",
+    fps: Number(process.env.FPS || 4), offset: Number(process.env.OFFSET || 0) };
   const movementOnly = process.argv.includes("--movement-only");
   const browser = await chromium.launch({
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || "/usr/bin/chromium",
