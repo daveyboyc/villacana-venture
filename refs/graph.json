@@ -58010,7 +58010,8 @@
     "scope": "placement only",
     "blockers": [
      "open discrepancy photo-discrepancy:06e6a5e24465d688",
-     "open discrepancy photo-discrepancy:a8b13c9a85961a47"
+     "open discrepancy photo-discrepancy:a8b13c9a85961a47",
+     "open model-loop discrepancy main-pool-enrique-landing-rail"
     ],
     "reviewIds": [],
     "reportIds": [
@@ -128071,6 +128072,60 @@
     "height tolerance needs a source-backed basis and held-out measurements"
    ],
    "discrepancyKind": "height"
+  },
+  {
+   "id": "discrepancy:dali-jorge-arcade-corner-height",
+   "area": "south-pool",
+   "kind": "model-discrepancy",
+   "description": "The Jorge arcade tile at the Dalí arch uses the outdoor height at its left corner. Numerically the local station falls just below zero. At the centre the visible floor is about 89 mm below the passage datum. Review the corner and both transitions against the flush photographed entrance. Roam follows the exterior paving and retains the continuous arcade datum.",
+   "sources": [
+    "IMG_2984.jpg",
+    "IMG_2283.jpg"
+   ],
+   "features": [
+    "south_pool_passage.json:south-pool-dali-passage"
+   ],
+   "task": "south-pool-dali-passage",
+   "status": "open",
+   "requests": [],
+   "state": "ready",
+   "blockers": [],
+   "discrepancyKind": "height"
+  },
+  {
+   "id": "discrepancy:main-pool-enrique-landing-rail",
+   "area": "main-pool",
+   "kind": "model-discrepancy",
+   "description": "The generated terrace rail crosses the provisional top of the Enrique stair at about (-35.0, 97.5). The shared patrol stops from both sides while the lower stairs pass. Check the photographed turn and landing against the terrace edge before changing a railing or stair. The photos do not establish its exact position.",
+   "sources": [
+    "IMG_2776.jpg",
+    "IMG_2777.jpg"
+   ],
+   "features": [
+    "main_pool_lawn.json:enrique-step-finish"
+   ],
+   "task": "main-pool-lawn-ground",
+   "status": "open",
+   "requests": [],
+   "state": "ready",
+   "blockers": [],
+   "discrepancyKind": "placement"
+  },
+  {
+   "id": "discrepancy:middle-pool-o46-base",
+   "area": "middle-pool",
+   "kind": "model-discrepancy",
+   "description": "At map point (-135.07, 80.95) the o46 parasol base inherits the nearby house datum. A centre ray measured 0.345 m above terrain and 0.285 m above Roam standing height. Four surrounding rays found no support. The ground map locates the site only. Check the prop placement and the intended support against the original pool references before moving it.",
+   "sources": [
+    "map:ground"
+   ],
+   "features": [],
+   "task": "middle-pool-photo-details",
+   "status": "open",
+   "requests": [],
+   "state": "ready",
+   "blockers": [],
+   "discrepancyKind": "height"
   }
  ],
  "edges": [
@@ -194496,6 +194551,86 @@
    "from": "discrepancy:dali-eva-patricia-footpath-inverted",
    "to": "evidence-request:dali-eva-patricia-retaining-kerb",
    "relation": "needs-evidence"
+  },
+  {
+   "from": "discrepancy:dali-jorge-arcade-corner-height",
+   "to": "area:south-pool",
+   "relation": "in-area"
+  },
+  {
+   "from": "discrepancy:dali-jorge-arcade-corner-height",
+   "to": "standard:villacana-evidence-v1",
+   "relation": "judged-against"
+  },
+  {
+   "from": "discrepancy:dali-jorge-arcade-corner-height",
+   "to": "task:south-pool-dali-passage",
+   "relation": "follow-up"
+  },
+  {
+   "from": "discrepancy:dali-jorge-arcade-corner-height",
+   "to": "ref:IMG_2984.jpg",
+   "relation": "observed-in"
+  },
+  {
+   "from": "discrepancy:dali-jorge-arcade-corner-height",
+   "to": "ref:IMG_2283.jpg",
+   "relation": "observed-in"
+  },
+  {
+   "from": "model:south_pool_passage.json:south-pool-dali-passage",
+   "to": "discrepancy:dali-jorge-arcade-corner-height",
+   "relation": "has-discrepancy"
+  },
+  {
+   "from": "discrepancy:main-pool-enrique-landing-rail",
+   "to": "area:main-pool",
+   "relation": "in-area"
+  },
+  {
+   "from": "discrepancy:main-pool-enrique-landing-rail",
+   "to": "standard:villacana-evidence-v1",
+   "relation": "judged-against"
+  },
+  {
+   "from": "discrepancy:main-pool-enrique-landing-rail",
+   "to": "task:main-pool-lawn-ground",
+   "relation": "follow-up"
+  },
+  {
+   "from": "discrepancy:main-pool-enrique-landing-rail",
+   "to": "ref:IMG_2776.jpg",
+   "relation": "observed-in"
+  },
+  {
+   "from": "discrepancy:main-pool-enrique-landing-rail",
+   "to": "ref:IMG_2777.jpg",
+   "relation": "observed-in"
+  },
+  {
+   "from": "model:main_pool_lawn.json:enrique-step-finish",
+   "to": "discrepancy:main-pool-enrique-landing-rail",
+   "relation": "has-discrepancy"
+  },
+  {
+   "from": "discrepancy:middle-pool-o46-base",
+   "to": "area:middle-pool",
+   "relation": "in-area"
+  },
+  {
+   "from": "discrepancy:middle-pool-o46-base",
+   "to": "standard:villacana-evidence-v1",
+   "relation": "judged-against"
+  },
+  {
+   "from": "discrepancy:middle-pool-o46-base",
+   "to": "task:middle-pool-photo-details",
+   "relation": "follow-up"
+  },
+  {
+   "from": "discrepancy:middle-pool-o46-base",
+   "to": "map:ground",
+   "relation": "observed-in"
   }
  ]
 }

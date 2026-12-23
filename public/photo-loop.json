@@ -536,13 +536,29 @@
    "id": "middle-pool",
    "name": "Middle pool",
    "counts": {
-    "ready": 0,
+    "ready": 1,
     "needs-evidence": 0,
     "needs-source-access": 0,
     "awaiting-review": 0,
     "accepted": 0
    },
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "id": "middle-pool-o46-base",
+     "area": "middle-pool",
+     "kind": "height",
+     "description": "At map point (-135.07, 80.95) the o46 parasol base inherits the nearby house datum. A centre ray measured 0.345 m above terrain and 0.285 m above Roam standing height. Four surrounding rays found no support. The ground map locates the site only. Check the prop placement and the intended support against the original pool references before moving it.",
+     "sources": [
+      "map:ground"
+     ],
+     "features": [],
+     "task": "middle-pool-photo-details",
+     "status": "open",
+     "requests": [],
+     "state": "ready",
+     "blockers": []
+    }
+   ],
    "requests": [],
    "cameras": [
     {
@@ -795,13 +811,32 @@
    "id": "south-pool",
    "name": "South pool",
    "counts": {
-    "ready": 0,
+    "ready": 1,
     "needs-evidence": 0,
     "needs-source-access": 0,
     "awaiting-review": 0,
     "accepted": 0
    },
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "id": "dali-jorge-arcade-corner-height",
+     "area": "south-pool",
+     "kind": "height",
+     "description": "The Jorge arcade tile at the Dalí arch uses the outdoor height at its left corner. Numerically the local station falls just below zero. At the centre the visible floor is about 89 mm below the passage datum. Review the corner and both transitions against the flush photographed entrance. Roam follows the exterior paving and retains the continuous arcade datum.",
+     "sources": [
+      "IMG_2984.jpg",
+      "IMG_2283.jpg"
+     ],
+     "features": [
+      "south_pool_passage.json:south-pool-dali-passage"
+     ],
+     "task": "south-pool-dali-passage",
+     "status": "open",
+     "requests": [],
+     "state": "ready",
+     "blockers": []
+    }
+   ],
    "requests": [
     {
      "id": "photo-south-lane-walk",
@@ -971,13 +1006,32 @@
    "id": "main-pool",
    "name": "Main pool",
    "counts": {
-    "ready": 0,
+    "ready": 1,
     "needs-evidence": 0,
     "needs-source-access": 0,
     "awaiting-review": 0,
     "accepted": 0
    },
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "id": "main-pool-enrique-landing-rail",
+     "area": "main-pool",
+     "kind": "placement",
+     "description": "The generated terrace rail crosses the provisional top of the Enrique stair at about (-35.0, 97.5). The shared patrol stops from both sides while the lower stairs pass. Check the photographed turn and landing against the terrace edge before changing a railing or stair. The photos do not establish its exact position.",
+     "sources": [
+      "IMG_2776.jpg",
+      "IMG_2777.jpg"
+     ],
+     "features": [
+      "main_pool_lawn.json:enrique-step-finish"
+     ],
+     "task": "main-pool-lawn-ground",
+     "status": "open",
+     "requests": [],
+     "state": "ready",
+     "blockers": []
+    }
+   ],
    "requests": [
     {
      "id": "photo-guillermo-lawn-edge",
@@ -7195,7 +7249,7 @@
    "id": "whole-resort",
    "name": "The whole resort",
    "counts": {
-    "ready": 21,
+    "ready": 24,
     "needs-evidence": 18,
     "needs-source-access": 0,
     "awaiting-review": 5,
@@ -8275,6 +8329,57 @@
       "height review needs finite nonnegative rmsM, uncertaintyM and toleranceM",
       "height tolerance needs a source-backed basis and held-out measurements"
      ]
+    },
+    {
+     "id": "dali-jorge-arcade-corner-height",
+     "area": "south-pool",
+     "kind": "height",
+     "description": "The Jorge arcade tile at the Dalí arch uses the outdoor height at its left corner. Numerically the local station falls just below zero. At the centre the visible floor is about 89 mm below the passage datum. Review the corner and both transitions against the flush photographed entrance. Roam follows the exterior paving and retains the continuous arcade datum.",
+     "sources": [
+      "IMG_2984.jpg",
+      "IMG_2283.jpg"
+     ],
+     "features": [
+      "south_pool_passage.json:south-pool-dali-passage"
+     ],
+     "task": "south-pool-dali-passage",
+     "status": "open",
+     "requests": [],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "main-pool-enrique-landing-rail",
+     "area": "main-pool",
+     "kind": "placement",
+     "description": "The generated terrace rail crosses the provisional top of the Enrique stair at about (-35.0, 97.5). The shared patrol stops from both sides while the lower stairs pass. Check the photographed turn and landing against the terrace edge before changing a railing or stair. The photos do not establish its exact position.",
+     "sources": [
+      "IMG_2776.jpg",
+      "IMG_2777.jpg"
+     ],
+     "features": [
+      "main_pool_lawn.json:enrique-step-finish"
+     ],
+     "task": "main-pool-lawn-ground",
+     "status": "open",
+     "requests": [],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "middle-pool-o46-base",
+     "area": "middle-pool",
+     "kind": "height",
+     "description": "At map point (-135.07, 80.95) the o46 parasol base inherits the nearby house datum. A centre ray measured 0.345 m above terrain and 0.285 m above Roam standing height. Four surrounding rays found no support. The ground map locates the site only. Check the prop placement and the intended support against the original pool references before moving it.",
+     "sources": [
+      "map:ground"
+     ],
+     "features": [],
+     "task": "middle-pool-photo-details",
+     "status": "open",
+     "requests": [],
+     "state": "ready",
+     "blockers": []
     }
    ],
    "requests": [

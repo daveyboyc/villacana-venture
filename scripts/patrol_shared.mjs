@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { preview } from "vite";
+import { patrolManifest, writeReview } from "./patrol_report.mjs";
 import { extendedGuides } from "./patrol_routes.mjs";
 
 // Independent points on published paving. Compare Roam's contact query
@@ -297,24 +298,29 @@ export function patrolShared({starts,guides,walls,controls=[],stations=[]}, api 
 
 async function run() {
   const input = sharedInputs();
+  const prior = process.argv.find(arg=>arg.startsWith("--baseline="))?.slice(11);
+  const baseline = prior ? JSON.parse(readFileSync(prior,"utf8")) : undefined;
   const server = await preview({preview:{host:"127.0.0.1",port:0,strictPort:false},logLevel:"error"});
   let browser;
   try {
     browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
       args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
     const page = await browser.newPage({viewport:{width:640,height:400},deviceScaleFactor:.6});
+    const manifest = patrolManifest(input,browser.version());
     const errors = [];
     page.on("pageerror",e=>errors.push(e.message));
     const source = "roam.html?cam=H1&qa=1";
     await page.goto("http://127.0.0.1:"+server.httpServer.address().port+"/"+source,
       {waitUntil:"domcontentloaded",timeout:300000});
-    await page.waitForFunction(()=>!!window.roamQA,null,{timeout:300000});
+    await page.waitForFunction(()=>!!window.roamQA,null,{timeout:300000})
+      .catch(e=>{throw new Error(errors.join("\n")||e.message)});
     const report = await page.evaluate(patrolShared,input);
     if (!report.wallSamples || !report.props) throw Error("Incomplete wall or support coverage");
-    const build = await page.evaluate(()=>document.querySelector("script[type=module][src*=roam]")?.src);
+    const build = manifest.entry[0].src;
+    const record = {source,build,manifest,errors,...report};
     const out = "layout-checks.local/shared";
     mkdirSync(out,{recursive:true});
-    writeFileSync(out+"/report.json",JSON.stringify({source,build,errors,...report},null,2)+"\n");
+    writeFileSync(out+"/report.json",JSON.stringify(record,null,2)+"\n");
     console.log(report.spawnChecks.filter(s=>s.walkable).length+"/"+report.spawnChecks.length,
       "walkable starts,",report.cells,"free-roam cells,",
       report.traversals.filter(t=>t.complete).length+"/"+report.traversals.length,"guide runs completed,",
@@ -330,6 +336,9 @@ async function run() {
     console.log("Guide obstructions require review. Provisional paths do not establish public access.");
     console.log(out+"/report.json");
     if (errors.length) throw Error(errors.join("\n"));
+    writeReview(record,out+"/index.html",baseline);
+    console.log(out+"/index.html");
+    if (process.argv.includes("--strict") && report.findings.length) process.exitCode = 1;
   } finally {
     await browser?.close();
     server.httpServer.closeAllConnections?.();

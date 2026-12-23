@@ -32,24 +32,27 @@ ready: 4, needs-evidence: 4, needs-source-access: 0, awaiting-review: 2, accepte
 
 ## Middle pool
 
-ready: 0, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepted: 0
+ready: 1, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepted: 0
 
+- **ready** `middle-pool-o46-base`: At map point (-135.07, 80.95) the o46 parasol base inherits the nearby house datum. A centre ray measured 0.345 m above terrain and 0.285 m above Roam standing height. Four surrounding rays found no support. The ground map locates the site only. Check the prop placement and the intended support against the original pool references before moving it.
 - Ready task: `ground-plan-middle-pool` — Middle pool: smooth paths, patios and green spaces with their edges and boundaries
 - Ready task: `middle-pool-west-path-material` — Middle pool west: distinguish the crazy-paved pool path from the tiled Elena approach
 - Ready task: `path-network-inventory-middle-pool` — Middle pool: full-source path, tunnel and boundary inventory
 
 ## South pool
 
-ready: 0, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepted: 0
+ready: 1, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepted: 0
 
+- **ready** `dali-jorge-arcade-corner-height`: The Jorge arcade tile at the Dalí arch uses the outdoor height at its left corner. Numerically the local station falls just below zero. At the centre the visible floor is about 89 mm below the passage datum. Review the corner and both transitions against the flush photographed entrance. Roam follows the exterior paving and retains the continuous arcade datum.
 - **photo open** `photo-south-lane-walk`: Walk the lane from the middle pool's south gate to the south pool: one photo at every step, ramp or drain, pointing along the lane. Why: levels item south-lawn-over-paseo: whether the south pool sits lower
 - Ready task: `ground-plan-south-pool` — South pool: smooth paths, patios and green spaces with their edges and boundaries
 - Ready task: `path-network-inventory-south-pool` — South pool: full-source path, tunnel and boundary inventory
 
 ## Main pool
 
-ready: 0, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepted: 0
+ready: 1, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepted: 0
 
+- **ready** `main-pool-enrique-landing-rail`: The generated terrace rail crosses the provisional top of the Enrique stair at about (-35.0, 97.5). The shared patrol stops from both sides while the lower stairs pass. Check the photographed turn and landing against the terrace edge before changing a railing or stair. The photos do not establish its exact position.
 - **photo received** `photo-guillermo-lawn-edge`: Side-on at the big-pool lawn's edge beside Calle Guillermo, near the kiosk: the wall between the lane and the lawn, with the lane edge in frame. Why: the lane may be mapped up to 1 m too far east (docs/reviews/beach-gate-verge)
 - **photo received** `photo-beach-gateway`: From the paseo, the arched beach gateway square-on; then the wall that runs down the ramp beside it. Why: task beach-gate-verge: the gateway's position, opening and wall heights are by eye
 - **photo open** `photo-guillermo-foot-closure`: At the very end of Calle Guillermo: one photo along the lane to where it meets the seafront wall, one turning left down the inner tiled path towards the gate, and one of the wall there from the lane side. Why: Dave (13 Nov): the slope down has no opening and the only way out is the gate. The lane now ends inside the wall and the inner path is drawn from IMG_2600/2601; where the lane stops, how the path turns and how far it falls are by eye
@@ -228,7 +231,7 @@ ready: 0, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepte
 
 ## The whole resort
 
-ready: 21, needs-evidence: 18, needs-source-access: 0, awaiting-review: 5, accepted: 0
+ready: 24, needs-evidence: 18, needs-source-access: 0, awaiting-review: 5, accepted: 0
 
 - **needs-evidence** `loira-outer-frontage`: The outside face of the resort wall, the opposite frontage and the western continuation are only partly visible. The width, opening station and wall foot cannot be fixed from the current unsolved cameras.
 - **awaiting-review** `north-deck-shape`: Compare the current water/construction/deck edges separately, including the squared deck tongue east of the steps. The approved loop PRD records this difference; measure the current model before correcting it.
@@ -274,6 +277,9 @@ ready: 21, needs-evidence: 18, needs-source-access: 0, awaiting-review: 5, accep
 - **ready** `picasso-bin-yard-floor-level`: The bin yard's terrazzo floor (Show details, picasso-bin-store-finish) is drawn level with the car-park doorway's sill, or on the car-park paving where that is higher, while the terrain inside the walls lies 0.1-0.8 m lower (lowest at the south-east, by the street door), so the floor floats over the ground there; and the street door's foot, on the road, is about 0.55 m below that floor. IMG_3124 and IMG_3123 show a short concrete ramp up from the road to the street door, and IMG_3101 shows the door's sill at the yard floor, so the floor's level, the road at the door and the ramp do not agree in the model.
 - **awaiting-review** `barraka-boat-search-browser-test`: The Continuous evidence loop browser test (scripts/test_photo_map_browser.cjs) asserted that searching 'Barraka beach boat' returned exactly ['IMG_2223.jpg', 'IMG_2346.jpg', 'IMG_2347.jpg']. After commit a78bbf86 tagged IMG_3051.jpg ('Beach and a stranded boat over the picket rail', area barraka-beach), IMG_3051.jpg legitimately matched that search as well; PR #284 (1393d119) relaxed scripts/test_reference_index.py for IMG_3051.jpg but missed scripts/test_photo_map_browser.cjs.
 - **needs-evidence** `dali-eva-patricia-footpath-inverted`: data/door_sills.json (dali-footpath-kerb) currently lifts the Dalí house-side footpath +0.12 m ABOVE the parking asphalt, whereas PNOA-LiDAR (+0.20..+0.34 m) and full-size photos (IMG_2552, IMG_2556, IMG_2558, IMG_2701, IMG_2703, IMG_2704, IMG_2291-2293) prove the parking asphalt sits 0.25-0.35 m HIGHER than the footpath, with a curved ramp down from Calle Eva, a steeply banked grass verge transitioning to a vertical white retaining kerb wall along the parking bays, and a 5-tile terracotta ramp down into Calle Patricia.
+- **ready** `dali-jorge-arcade-corner-height`: The Jorge arcade tile at the Dalí arch uses the outdoor height at its left corner. Numerically the local station falls just below zero. At the centre the visible floor is about 89 mm below the passage datum. Review the corner and both transitions against the flush photographed entrance. Roam follows the exterior paving and retains the continuous arcade datum.
+- **ready** `main-pool-enrique-landing-rail`: The generated terrace rail crosses the provisional top of the Enrique stair at about (-35.0, 97.5). The shared patrol stops from both sides while the lower stairs pass. Check the photographed turn and landing against the terrace edge before changing a railing or stair. The photos do not establish its exact position.
+- **ready** `middle-pool-o46-base`: At map point (-135.07, 80.95) the o46 parasol base inherits the nearby house datum. A centre ray measured 0.345 m above terrain and 0.285 m above Roam standing height. Four surrounding rays found no support. The ground map locates the site only. Check the prop placement and the intended support against the original pool references before moving it.
 - **photo open** `loira-outside-wall`: From the Calle Loira and Pintor Dalí bend, photograph east along the resort wall with both road edges in frame. From outside the Juan Gris grille, photograph the wall square-on with the wall foot and top, then turn to photograph the opposite frontage and grass edge. Why: Locate the wall ends, road-side grass and openings, and obtain a registered view of the wall and the opposite frontage.
 - **photo open** `north-west-stair-views`: Side-on photo from the lawn path of the northwest tiled stair and curved wall, plus a view from the top looking down, showing the floor joins and stair ends. Why: Resolve the stair/terrace position and height transition without guessing concealed limits.
 - **map open** `north-pool-ground-boundaries`: A dated, scaled plan or clear aerial showing ground-wall corners and the Isabel-side access edges. Where roofs or vegetation hide the ground, we need ground-level photos instead. Why: Existing aerials and elevated photos do not establish every concealed patio boundary or access width. This flags those limits only; visible pool and facade work can continue.

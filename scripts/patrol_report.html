@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Villacana · Patrol review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#163d36;background:#f8f6ef;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:40px 5vw}
+header,section,footer{border-top:1px solid #cad4c9;padding:22px 0}
+header{border-top:4px solid}
+small,dt{display:block;color:#586b61;font-weight:650;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,p,dl,dd{margin:0 0 10px}
+h1{font:normal clamp(38px,6vw,64px)/1.1 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:22px;letter-spacing:-.025em}
+dl{display:flex;gap:8px 30px;flex-wrap:wrap}
+dd{font-size:28px;font-weight:650;line-height:1.25;margin:3px 0 0}
+button,select,a{font:inherit;font-size:14px;font-weight:600;color:inherit;text-decoration:none;cursor:pointer;border:1px solid #b9c9bb;background:#fffdf8;padding:10px 12px;border-radius:8px;min-height:42px;display:inline-block}
+button:hover,a:hover{border-color:#173d34}
+:focus-visible{outline:3px solid #dd943a;outline-offset:2px}
+select{display:block;width:100%;text-overflow:ellipsis;margin:4px 0 16px}
+a.primary,#play{color:white;background:#17493e;border-color:transparent}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.split{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);gap:32px}
+#map{display:block;width:100%;background:#e7ebdc;border-radius:16px}
+.track{display:flex;align-items:center;gap:10px;margin-top:12px}
+input{width:100%;flex:1;min-width:0;accent-color:#aa4825}
+#reading,output,td{font-variant-numeric:tabular-nums}
+#reading,footer,#source{font-size:13px;color:#54655d;overflow-wrap:anywhere}
+#status{font-weight:bold}
+.warn{color:#9c3d20}
+.item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:14px 16px;border-left:4px solid #c4582c;background:#fffdf9}
+.item p{margin:0;font-size:14px}
+details{margin:12px 0}
+summary{font-weight:600;cursor:pointer;padding:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:8px 5px;border-bottom:1px solid #dae0d6}
+th:first-child,td:first-child{text-align:left}
+@media(max-width:745px){main{padding:22px 16px}.split{grid-template-columns:100%;gap:18px}dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}dd{font-size:24px}th,td{font-size:12px}}
+</style>
+<main>
+<header><small>Villacana &nbsp; / &nbsp; Afterlight Roam</small>
+<h1>Patrol review</h1>
+<p id="summary"></p><dl id="stats"></dl></header>
+<section id="replay" class="split">
+<div>
+<svg id="map" role="img" aria-label="North-up resort plan showing the recorded route, current position and any blocked end">
+<path id="buildings" fill="#cebfaa" fill-rule="evenodd" stroke="#b6a58d" stroke-width=".1"></path>
+<path id="pools" fill="#68bdca"></path>
+<path id="nearby" fill="none" stroke="#82a58e" stroke-width=".35" opacity=".6" stroke-linecap="round"></path>
+<path id="trail" fill="none" stroke="#49837a" stroke-linejoin="round" stroke-linecap="round"></path>
+<path id="travel" fill="none" stroke="#a84322" stroke-linejoin="round" stroke-linecap="round"></path>
+<circle id="stop" fill="#b33515" stroke="#fff"></circle>
+<circle id="marker" fill="#173d34" stroke="#fff"></circle>
+</svg>
+<div class="track"><button id="play">Replay</button><input aria-label="Position along trace" type="range" min="0" value="0" id="seek"><output id="metres"></output></div>
+</div>
+<div><small>Route replay &nbsp; / &nbsp; North up</small>
+<h2 id="heading"></h2>
+<label for="area">Area</label><select id="area"></select>
+<label for="pick">Guide or start</label><select id="pick"></select>
+<button id="reverse">Reverse direction</button>
+<p id="status" aria-live="polite"></p><p id="reading"></p>
+<p>Drag along the trace, then open the selected spot in the live resort.</p>
+<div class="links"><a id="gold" class="primary">Afterlight</a><a id="day">3D model</a><a id="above">3D map</a></div>
+<p id="source"></p></div>
+</section>
+<section><small>Review queue</small><h2 id="count"></h2><div id="issues"></div><div id="history"></div><details id="notes"><summary>Open model discrepancies</summary></details></section>
+<section><small>Coverage</small><h2>Routes in both directions</h2>
+<table><thead><tr><th>Area</th><th>Completed runs</th><th>Metres</th></tr></thead><tbody id="areas"></tbody></table>
+<p>Distances include reverse and repeat travel. Each guide follows a provisional route without resetting at intermediate points. A blocked guide warrants inspection and does not by itself prove a player is trapped.</p>
+<details open><summary>Dalí ground checks</summary><p id="rise"></p>
+<table><thead><tr><th>Surface</th><th>Station (m)</th><th>Difference (mm)</th></tr></thead><tbody id="levels"></tbody></table></details>
+<details><summary>Wall faces and supports</summary><p id="surfaces"></p>
+<table><thead><tr><th>Object</th><th>Base clearance (mm)</th></tr></thead><tbody id="supports"></tbody></table></details></section>
+<footer id="build"></footer>
+</main>
+<script type="application/json" id="data"><!--PATROL--></script>
+<script>
+const $=id=>document.getElementById(id);
+const {report:r,review,buildings,pools,notes}=JSON.parse($('data').textContent);
+const root='https://daveyboyc.github.io/villacana-venture/';
+const runs=r.traversals,pass=a=>a.filter(t=>t.complete).length;
+const length=a=>a.reduce((s,t)=>s+t.distance,0);
+const areas=[...new Set(runs.map(t=>t.area))];
+const name=id=>({'main-pool-enrique-steps':"Enrique’s upper landing",'main-pool-enrique-lower':"Enrique’s lower stairs",'o46':'Middle pool parasol' }[id]||id.replace(/^path-route:/,'').replace(/-/g,' ').replace(/dali/gi,'Dalí').replace(/^./,s=>s.toUpperCase()));
+function node(target,tag,text,cls=''){
+  const n=document.createElement(tag);n.textContent=text;n.className=cls;target.append(n);return n;
+}
+function row(id,...cells){const tr=node($(id),'tr','');for(const cell of cells)node(tr,'td',cell)}
+function link(el,path){const url=new URL(path,root);if(url.href.startsWith(root))el.href=url.href;el.target='_blank';el.rel='noopener'}
+$('summary').textContent=areas.length+' areas · '+(runs.length/2)+' guides · '+Math.round(length(runs)+length(r.routes)).toLocaleString('en')+' m travelled including repeat passes';
+for(const [title,value] of [['Clear starts',r.spawnChecks.filter(s=>s.walkable).length+'/'+r.spawnChecks.length],['Guide runs',pass(runs)+'/'+runs.length],['Wall rays',r.faceRays.toLocaleString('en')],['Supports',r.props]]){
+  const item=node($('stats'),'div','');node(item,'dt',title);node(item,'dd',value);
+}
+const path=points=>'M'+points.map(p=>p.join(',')).join('L');
+$('buildings').setAttribute('d',buildings.map(rings=>rings.map(points=>path(points)+'Z').join('')).join(''));
+$('pools').setAttribute('d',pools.map(points=>path(points)+'Z').join(''));
+$('nearby').setAttribute('d',runs.filter(t=>!t.reverse).map(t=>path(t.path.map(p=>[p.x,p.z]))).join(''));
+let trace,points,distances,timer;
+function pause(){clearInterval(timer);timer=undefined;$('play').textContent='Replay'}
+function draw(){
+  const i=+$('seek').value,p=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)];
+  const yaw=+(Math.atan2(b[0]-a[0],a[1]-b[1])*180/Math.PI).toFixed(3);
+  $('travel').setAttribute('d',path(points.slice(0,i+1)));
+  $('marker').setAttribute('cx',p[0]);$('marker').setAttribute('cy',p[1]);
+  $('metres').textContent=distances[i].toFixed(1)+' m';
+  const y=trace.path[i].y;
+  $('reading').textContent=p.join(', ')+' m'+(Number.isFinite(y)?' · Ground '+y.toFixed(3)+' m':'');
+  const d=s=>Math.hypot(s.x-p[0],s.z-p[1]);
+  const start=r.spawnChecks.reduce((u,v)=>d(u)<d(v)?u:v);
+  const url='roam.html?cam='+(trace.cam||start.cam)+'&pose='+[...p,yaw,-12].join(',');
+  link($('gold'),url);link($('day'),url+'&mode=model');
+  link($('above'),'?view=overview&inspect='+[...p,24,65,-yaw].join(','));
+}
+function choose(t){
+  pause();trace=t;points=t.path.map(p=>[p.x,p.z]);distances=[0];
+  for(let i=1;i<points.length;i++)distances.push(distances[i-1]+Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));
+  $('seek').max=points.length-1;$('seek').value=0;
+  const xs=points.map(p=>p[0]),zs=points.map(p=>p[1]);
+  const left=Math.min(...xs),top=Math.min(...zs),w=Math.max(...xs)-left,h=Math.max(...zs)-top;
+  const size=Math.max(w,h)*1.18+14;
+  $('map').setAttribute('viewBox',[left+(w-size)/2,top+(h-size)/2,size,size].join(' '));
+  $('trail').setAttribute('d',path(points));
+  for(const id of ['trail','travel'])$(id).setAttribute('stroke-width',size*.011);
+  for(const id of ['marker','stop']){$(id).setAttribute('stroke-width',size*.004);$(id).setAttribute('r',size*(id==='stop'?.023:.014))}
+  $('stop').setAttribute('cx',points.at(-1)[0]);$('stop').setAttribute('cy',points.at(-1)[1]);
+  $('stop').style.display=t.complete===false?'block':'none';
+  $('heading').textContent=name(t.area||'Free roam');
+  $('reverse').hidden=!!t.cam;
+  $('reverse').textContent=t.reverse?'Show forward run':'Show reverse run';
+  $('status').className=t.complete===false?'warn':'';
+  $('status').textContent=(t.cam?'Exploration':(t.reverse?'Reverse':'Forward')+(t.complete?' completed':' stopped'))+' · '+t.distance.toFixed(1)+' m';
+  $('source').textContent=t.source||'Exploration from '+t.cam;
+  draw();
+}
+function load(area,target){
+  $('area').value=area;$('pick').replaceChildren();
+  const items=area==='free'?r.routes:runs.filter(t=>t.area===area&&!t.reverse);
+  for(const t of items)$('pick').add(new Option(t.cam||name(t.guide),t.cam||t.guide));
+  if(target)$('pick').value=target.cam||target.guide;
+  $('pick').onchange=()=>choose(items[$('pick').selectedIndex]);
+  choose(target||items[0]);
+}
+for(const area of areas){
+  $('area').add(new Option(name(area),area));const group=runs.filter(t=>t.area===area);
+  row('areas',name(area),pass(group)+' / '+group.length,length(group).toFixed(1));
+}
+$('area').add(new Option('Free roam','free'));
+$('area').onchange=()=>load($('area').value);
+$('reverse').onclick=()=>choose(runs.find(t=>t.guide===trace.guide&&t.reverse!==trace.reverse));
+$('seek').oninput=()=>{pause();draw()};
+$('play').onclick=()=>{
+  if(timer){pause();return}
+  if(+$('seek').value===points.length-1)$('seek').value=0;
+  $('play').textContent='Pause';
+  timer=setInterval(()=>{const i=+$('seek').value;$('seek').value=i+Math.ceil(points.length/250);draw();if(+$('seek').value===points.length-1)pause()},50);
+};
+$('count').textContent=review.groups.length?review.groups.length+(review.groups.length===1?' location to inspect':' locations to inspect'):'No findings in the samples';
+for(const g of review.groups){
+  const f=g.first,item=node($('issues'),'div','','item'),desc=node(item,'div','');
+  node(desc,'small',g.owner+' · '+g.status);
+  node(desc,'strong',name(f.guide||f.feature||f.cam)+' · '+(f.kind==="floating-prop"?"Check support":name(f.kind)));
+  node(desc,'p',[f.x,f.z].join(', ')+' m · '+(f.clearance!==undefined?Math.round(f.clearance*1000)+' mm above standing ground':g.observations.length+' observation'+(g.observations.length===1?'':'s')));
+  const links=node(item,'div','','links');
+  const t=runs.find(t=>t.guide===f.guide&&t.reverse===f.reverse);
+  if(t)node(links,'button',t.reverse?'Reverse trace':'Forward trace').onclick=()=>{load(t.area,t);$('seek').value=points.length-1;draw();$('replay').scrollIntoView()};
+  if(f.compare?.includes('pose='))link(node(links,'a','Approach'),f.compare);
+  link(node(links,'a','3D map'),f.inspect);
+}
+if(review.baseline)node($('history'),'p','Compared with '+review.baseline.slice(0,18)+'. A new observation may reflect expanded coverage.');
+$('notes').hidden=!notes.length;
+for(const note of notes)node($('notes'),'p',note);
+for(const old of review.previous)node($('history'),'p',name(old.feature)+' · '+old.status);
+$('rise').textContent='The six-metre slope rises '+(r.rise*1000).toFixed(1)+' mm. The surveyed range is 50–120 mm. Differences below compare camera ground with downward rays at the exterior surfaces.';
+for(const c of r.contacts)row('levels',name(c.surface.replace(/^dali-(footpath-kerb|south-arch-approach)-/,'')),c.station.toFixed(2),(1000*c.delta).toFixed(0));
+$('surfaces').textContent=r.wallSamples+' wall stations at three heights on both sides in Elena, Cervantes and Dalí. Door spans and tips are excluded. '+r.props+' selected bases checked against standing height with an 80 mm threshold. Unmatched objects excluded from the count · '+(r.omittedSupports.join(', ')||'none')+'.';
+for(const f of r.supports)row('supports',f.feature,Math.round(f.clearance*1000));
+$('build').textContent=r.manifest?('Build '+r.manifest.commit.slice(0,10)+(r.manifest.dirty?' with local changes':'')+' · Chromium '+r.manifest.browser+' · '+r.manifest.generated+' · '+r.manifest.entry.map(e=>e.src).join(' / ')):'Local patrol';
+load('dali',runs.find(t=>t.guide==='dali-south-arch-approach'&&!t.reverse));
+</script>
+</html>

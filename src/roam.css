@@ -55,3 +55,6 @@ figcaption { font-size:12px; text-align:center; padding:4px 0; font-variant-nume
   #hint, #status { font-size:11px; }
 }
 @media(max-height:470px) { figure { top:8px; width:76px; } figcaption { display:none; } }
+
+#copy-spot { display:grid; place-items:center; width:44px; padding:0; }
+@media(max-width:380px) { .tools button { padding:0 8px; } .tools { gap:4px; } }

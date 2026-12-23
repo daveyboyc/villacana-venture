@@ -249,7 +249,7 @@ graph LR
 | `jorge_lane.json:jorge-lane-lawn-palm` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `main_pool.json:clubhouse-front` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `main_pool_lawn.json:enrique-shop-front` | disputed | differs | open discrepancy photo-discrepancy:22a1de7708736762 |
-| `main_pool_lawn.json:enrique-step-finish` | disputed | differs | open discrepancy photo-discrepancy:06e6a5e24465d688; open discrepancy photo-discrepancy:a8b13c9a85961a47 |
+| `main_pool_lawn.json:enrique-step-finish` | disputed | differs | open discrepancy photo-discrepancy:06e6a5e24465d688; open discrepancy photo-discrepancy:a8b13c9a85961a47; open model-loop discrepancy main-pool-enrique-landing-rail |
 | `main_pool_lawn.json:lawn-bollards-bins` | disputed | differs | open discrepancy photo-discrepancy:58d14a627ceb2ff9 |
 | `main_pool_lawn.json:lawn-kiosk-plain` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `main_pool_lawn.json:lawn-sea-hedge` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |

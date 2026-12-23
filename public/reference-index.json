@@ -56934,7 +56934,8 @@
       "scope": "placement only",
       "blockers": [
        "open discrepancy photo-discrepancy:06e6a5e24465d688",
-       "open discrepancy photo-discrepancy:a8b13c9a85961a47"
+       "open discrepancy photo-discrepancy:a8b13c9a85961a47",
+       "open model-loop discrepancy main-pool-enrique-landing-rail"
       ],
       "reviewIds": [],
       "reportIds": [
@@ -57056,7 +57057,8 @@
       "scope": "placement only",
       "blockers": [
        "open discrepancy photo-discrepancy:06e6a5e24465d688",
-       "open discrepancy photo-discrepancy:a8b13c9a85961a47"
+       "open discrepancy photo-discrepancy:a8b13c9a85961a47",
+       "open model-loop discrepancy main-pool-enrique-landing-rail"
       ],
       "reviewIds": [],
       "reportIds": [

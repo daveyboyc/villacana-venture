@@ -24,6 +24,7 @@ const controls = document.querySelector<HTMLElement>("#controls")!;
 const stick = document.querySelector<HTMLElement>("#stick")!;
 const knob = stick.querySelector("i")!;
 const sound = document.querySelector<HTMLButtonElement>("#sound")!;
+const copySpot = document.querySelector<HTMLButtonElement>("#copy-spot")!;
 const hint = document.querySelector<HTMLElement>("#hint")!;
 
 toggle.onclick = () => {
@@ -227,6 +228,7 @@ function connectRoam(world:CameraSurface, skeleton:Skeleton) {
     ...skeleton.props.filter(p=>/palm|tree|pollard/.test(p.kind)).map(p=>({x:p.x,z:p.z,kind:"cicada"})),
   ]);
   sound.disabled = false;
+  copySpot.disabled = false;
   message("");
   place(new URL(location.href).searchParams.get("pose"));
   window.setInterval(locate,180);
@@ -241,6 +243,24 @@ function choose() {
   if (surface) place();
   else syncView();
 }
+
+// Capture on click. The address bar can still hold the original start pose.
+// Construct a fresh URL so QA switches and unrelated parameters stay local.
+copySpot.onclick = async () => {
+  if (!pose) return;
+  const url = new URL(location.pathname,location.origin);
+  const {x,z,yaw,pitch} = pose;
+  url.searchParams.set("cam",start.cam);
+  if (!golden) url.searchParams.set("mode","model");
+  url.searchParams.set("pose",[x,z,yaw*degrees%360,pitch*degrees].join(","));
+  try {
+    await navigator.clipboard.writeText(url.href);
+    message("Link to this spot copied",2200);
+  } catch {
+    window.prompt("Copy the link to this spot",url.href);
+  }
+  controls.focus({preventScroll:true});
+};
 
 select.onchange = choose;
 document.querySelector<HTMLButtonElement>("#reset")!.onclick = choose;

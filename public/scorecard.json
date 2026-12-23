@@ -531,11 +531,11 @@
     "Facades: 0 of 40 kit parts traced from photos.",
     "How sure: 9 photographed, 15 estimated, 2 inferred, 1 known gap.",
     "Placement: 0 of 26 features verified, 5 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 0 still open; 0 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 1 still open; 0 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 0,
+     "ready": 1,
      "needs-evidence": 0,
      "needs-source-access": 0,
      "awaiting-review": 0,
@@ -625,11 +625,11 @@
     "Facades: 0 of 27 kit parts traced from photos.",
     "How sure: 0 photographed, 2 estimated, 0 inferred.",
     "Placement: 0 of 2 features verified.",
-    "Model loop: 0 tracked findings accepted, 0 still open; 1 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 1 still open; 1 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 0,
+     "ready": 1,
      "needs-evidence": 0,
      "needs-source-access": 0,
      "awaiting-review": 0,
@@ -832,11 +832,11 @@
     "Facades: 0 of 32 kit parts traced from photos.",
     "How sure: 2 photographed, 22 estimated, 1 inferred, 3 known gaps.",
     "Placement: 0 of 25 features verified, 19 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 0 still open; 8 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 1 still open; 8 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 0,
+     "ready": 1,
      "needs-evidence": 0,
      "needs-source-access": 0,
      "awaiting-review": 0,
@@ -4285,11 +4285,11 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 129 photographed, 289 estimated, 67 inferred, 50 known gaps.",
     "Placement: 0 of 721 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 44 still open; 71 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 47 still open; 71 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 21,
+     "ready": 24,
      "needs-evidence": 18,
      "needs-source-access": 0,
      "awaiting-review": 5,

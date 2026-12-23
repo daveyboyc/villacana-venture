@@ -24,6 +24,9 @@ try {
   page.setDefaultTimeout(300000);
   const out = "layout-checks.local/shared/";
   mkdirSync(out,{recursive:true});
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,"clipboard",{value:{writeText:async text=>{window.copiedSpot=text;}}});
+  });
   await page.goto(base+"?view=map&area=elena-north");
   const roam = page.locator("#view-roam");
   await page.waitForFunction(()=>document.querySelector("#view-roam").href.endsWith("cam=H1"));
@@ -55,6 +58,10 @@ try {
   await page.waitForFunction(x=>window.readRoamCamera().x < x-.05,initial[0]);
   await page.keyboard.up("w");
   const moved = await pose();
+  await page.locator("#copy-spot").click();
+  const copied = new URL(await page.evaluate(()=>window.copiedSpot));
+  assert.equal(copied.searchParams.get("mode"),"model");
+  assert.deepEqual(copied.searchParams.get("pose").split(",").map(Number).slice(0,2),moved.slice(0,2));
   await page.locator("#afterlight").click();
   await ready("afterlight");
   assert.deepEqual((await pose()).slice(0,4),moved.slice(0,4));
@@ -78,6 +85,8 @@ try {
   for (const width of [320,390,561,760,901,960]) {
     await page.setViewportSize({width,height:680});
     assert.ok(await page.locator("nav").evaluate(el=>el.scrollWidth<=el.clientWidth),"nav overflow at "+width);
+    assert.ok(await page.locator(".tools").evaluate(el=>el.getBoundingClientRect().left >
+      document.querySelector("#locator").getBoundingClientRect().right),"Map overlaps tools at "+width);
     for (const name of ["3D map","Game"]) {
       await page.getByRole("link",{name,exact:true}).click({trial:true});
     }

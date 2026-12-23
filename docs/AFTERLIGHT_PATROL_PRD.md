@@ -14,15 +14,33 @@ Move with WASD or the stick, drag or use arrow keys to look, hold Shift to run, 
 * `src/roam-camera.ts` queries the model’s registry ground parts, holes, wall and barrier factories through the existing Solids resolver. It keeps passage floors open. The two lighting settings share one camera clearance query. Roam uses a 26 cm radius, 8 cm maximum substeps, 45 cm maximum rise or drop, no swimming and a closed coastal gate. Walk and Play are unchanged. Keep the set of outline factories aligned with `src/slice.ts` when new features land.
 * The arrow opens the [independent pilot](https://github.com/daveyboyc/villacana-venture/pull/377). Only that link and the legacy audits depend on its preview. The soundscape comes from pilot revision `3882769`. The pilot’s H4 is inside registry part 6265801UF1366N_part5 on main. The camera now stands at the nearest point on the mapped Cervantes centreline. The Miguel passage remains unplaced (`path-tunnel:miguel-source`). No wall or building has been moved.
 
+## Phase 4 · Check the approaches and the Dalí ground
+
+Roam indexes the actual Dalí paving triangles before batching. The camera and patrol read the same heights in both lights. The index covers the parking apron, grassy bank, lower footpath, kerbs, Patricia ramp, flagstones and grooved threshold. The road and apron overlap along a narrow strip where the higher surface wins. The six-metre slope runs from station 3.7 to 9.7. Measuring to the asphalt a metre beyond the toe wrongly included more terrain. Inside the Jorge passage, the existing walking datum continues. A separate discrepancy tracks one twisted interior tile corner.
+
+The route scout checks every intermediate vertex on both passes, including loops, without a reset. Each trace records the actual steps, height, distance and last point reached. Failed directions retain their own approaches. Five negative controls verify water stays inaccessible, including the toddler pool. The test does not change access or grant permission to pass a private gate.
+
+## Phase 5 · Eva, walls and supports
+
+The expanded guides include Eva’s lane, east and west approaches and west footpath. Each wall ray is limited to its named segment group and stops at the centre plane. A single intact face cannot hide a missing back. The sample heights follow the same terrain datum as the wall builder. Measure support on the active transformed instance, including detail groups outside the camera’s current view. Explicitly list catalogue entries missing from the built scene. A raised bed, intentional route clearance or mobile proxy can explain an apparent discrepancy.
+
+## Phase 6 · Replay and retest
+
+Use the chain button in Roam to copy the current position, heading, tilt, start and light. The link returns at standing height. It omits QA parameters. No issues or screenshots are sent.
+
+Open `layout-checks.local/shared/index.html` after a patrol. Choose an area and a guide or free start. Use Replay or drag the slider. The reverse button loads the separately measured reverse trace. Select a finding to inspect its coordinates or replay the approach. The live links use the published resort, which can change after a recorded run.
+
+Save the JSON before testing a repair. Run `npm run audit:shared -- --baseline=/path/to/previous.json` to compare, or `npm run report:shared -- current.json previous.json review.html` to rebuild a review from saved files in the matching checkout. The manifest records the built JS files, their hashes, Git revision, input digest, browser and capture settings. Findings within 50 cm are grouped by detector, feature and segment. All observations are retained. A prior failed guide is marked as passed on retest only if the same direction completed and went within 15 cm of the earlier stop. Other missing findings remain unverified. Retest does not close an issue or approve placement. Use `--strict` on the audit to fail when observations remain. Browser errors and missing required probes always fail.
+
 ### Run the patrol
 
 Install with `npm ci` and `npx playwright install chromium`, then run `npm run build`. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed Chromium.
 
 | Command | Purpose |
 | --- | --- |
-| `npm run audit:shared` | Probe the built scene and write `layout-checks.local/shared/report.json` |
+| `npm run audit:shared` | Write `report.json` and an offline `index.html` replay in `layout-checks.local/shared/` |
 | `npm run test:roam` | Capture both lighting settings, walk, switch, reset, change starts, check mobile widths and return to Inspect |
-| `node scripts/test_shared_patrol.mjs` | Exercise traps, corner shuffling, one-way obstructions, a blocked gate, wall breaks and prop reports |
+|  `npm run test:patrol` | Exercise traps, corner shuffling, one-way obstructions, a blocked gate, wall breaks and prop reports |
 | `npm run audit:roam` and `npm run audit:resort` | Legacy comparisons against the published pilot, Elena alone or all four pilot scenes |
 
 The private patrol page enables `?qa=1` to query the same movement function as the player, without moving the visitor. Resolve each finding’s `compare` and `inspect` links relative to the app root. Review observations before acting. A failed probe or missing adapter should fail the run. No issue is posted automatically.
@@ -30,13 +48,13 @@ The private patrol page enables `?qa=1` to query the same movement function as t
 | Check | Coverage | Limits |
 | --- | --- | --- |
 | Exploration | All named starts, 20 decisions each. Probe all eight headings using actual wall sliding, then follow an open heading for six 12 cm strides. | Short trials can miss rare traps. Distances include repeated ground. |
-| Routes | Elena north and south clearance guides, open north gateway, covered passage and garden approach. Test each both ways with no intermediate reset. Separately check the public gate and two closed private thresholds. | The clearance guides are provisional. A route between arbitrary starts has not been proved. |
-| Walls | Compare the four Elena runs in `data/lane_walls.json` against named wall faces and camera clearance every 25 cm, skipping tips and door spans. Flag adjacent misses. | Single-height tests miss small cracks. Main has no exception for the standalone pilot’s low lamp plinth. |
-| Support | Check the two transformed pot bases in the passage and the clipped trees and cypresses at Elena junction against standing height. Flag clearance above 8 cm. | Limited to these props. Check raised beds, supports and photos before moving a prop. |
+| Routes | 38 two-way guides across Elena, Cervantes, Dalí, Eva and four pool areas. Check the open gate, two closed thresholds and five water controls separately. | The clearance guides are provisional. A route between arbitrary starts has not been proved. |
+| Walls | Check the ten Elena, Cervantes and Dalí walls in `data/lane_walls.json` every 25 cm from each side at three heights. Flag consecutive misses. | Excludes tips and known door spans. Small or isolated defects can escape detection. |
+| Support | Check the passage pots, junction trees, cypresses, pool pump boxes and freestanding parasols against standing height. Flag clearance above 8 cm. | Confirm the actual support by independent rays. The mobile lounger proxy has no legs. Suspended and wall-mounted objects require different checks. |
 
 ### Extend the patrol
 
-Extend wall and support probes to the next area only after checking its openings and support types. Expand along Cervantes, Dalí, Eva and the pool approaches. Keep guide failures separate from confirmed traps. Compare the same camera under both lights and verify any proposed physical change in Inspect with Layout and Show details. Check mobile frame time and memory on a physical device before claiming a performance target.
+Extend wall and support probes to the next area only after checking its openings and support types. Keep guide failures separate from confirmed traps. Compare the same camera under both lights and verify any proposed physical change in Inspect with Layout and Show details. Check mobile frame time and memory on a physical device before claiming a performance target.
 
 ### Assign independent patrols
 
