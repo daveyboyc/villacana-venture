@@ -506,3 +506,10 @@ the grey shade. Resolve the opening before growing stems there.
 · [Golden pairs](golden-pairs.jpg). Each pair reads previous then trial.
 The input hashes and unresolved defects are listed in the review. These
 scores precede the turf, trunk, hatch, awning and climber corrections.
+
+A found the initial grey cassette intersecting a generated sill. The first
+upper opening on the host now starts at an estimated 3.62 m. Its 110 mm
+sill and drip clear the 3.478 m cassette by 32 mm. Width, centreline and
+head stay unchanged. The generated climber on this wall is suppressed
+while the third measured root remains unresolved. Check both ends of the
+cassette from northRow and confirm heights from an oblique photograph.

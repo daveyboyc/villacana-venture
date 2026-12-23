@@ -1595,7 +1595,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const underMusa = s > 29 && s < 29.6 && o < -1.7 && o > -2.1;
     // Consume the generic draw on this face only, then train the two vines.
     const blueBay = c.p[0]===-184.28 && c.p[1]===9.32 && c.q[0]===-187.71 && c.q[1]===11.38;
-    const undo = blueBay || (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa ? discardPlant() : undefined;
+    // The grey cassette and window block the generic vine. Keep its
+    // random sequence but defer the third root pending a measured bay.
+    const undo = c.shadeHost || blueBay || (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa ? discardPlant() : undefined;
     // IMG_2203, looking out of the east arch. Only the first bay of the
     // 17.1 m opposing wall has this view. Keep all neighbouring masses.
     const [along, across] = toLocal(WALK, ...c.p);

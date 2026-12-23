@@ -68,6 +68,7 @@ export interface ClimberSpot {
   top: number;
   base?: number;
   stemAt?: number;
+  shadeHost?: boolean;
 }
 
 export interface BedSpot {
@@ -725,6 +726,12 @@ const poolNoPorches = plainFronts.fronts.filter(f => f.noPorches && [
   "north-pool-north-row-recess", "north-pool-north-row-return", "north-pool-parasol-house",
 ].includes(f.id));
 
+// The existing registry edge runs east to west. Only its first bay
+// overlaps the cassette. Keep this predicate shared with the climber guard.
+function greyShadeHost({p,q}: EdgeInfo) {
+  return p[0]===-174.06 && p[1]===3.53 && q[0]===-181.78 && q[1]===8.14;
+}
+
 function northPoolShade(B: Builders): MeshBuilder {
   // The blue and white model fittings intersect existing pilot balconies
   // at their recorded elevations. Defer both until those levels agree.
@@ -767,6 +774,9 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
   const twoStorey = e.H > 4.5;
   for (let b = 0; b < bays; b++) {
     const uc = step * (b + 0.5);
+    // Allow for the 110 mm sill and drip above the 3.478 m cassette.
+    // Preserve the opening centreline, width and head (IMG_2205).
+    const upperBase = b===0 && greyShadeHost(e) ? 3.62 : 3.4;
     const r = rng();
     if (r < 0.42) {
       windowUnit(B, box, uc, 0.95, 0.85, 1.95);
@@ -785,7 +795,7 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     // Keep every RNG draw so later windows, lamps and planting stay fixed.
     if (e.kind === "pool" && r < 0.78 && rng() < 0.6 && !noPorch) awningOver(B, e, uc - Math.min(1.0, step * 0.42), uc + Math.min(1.0, step * 0.42), 2.45, 1.15);
     if (twoStorey && e.kind === "pool" && rng() < 0.5) {
-      if (noPorch) windowUnit(B, box, uc, .85, 3.4, 5.45);
+      if (noPorch) windowUnit(B, box, uc, .85, upperBase, 5.45);
       else timberBalcony(B, e, uc, 3.3, Math.min(1.9, step * 0.8));
     } else if (twoStorey) {
       const r2 = rng();
@@ -797,7 +807,7 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
         shutterAjar(B, e, uc - 0.58, 0.46, 3.55, 4.85, Math.PI - a1, 1);
         shutterAjar(B, e, uc + 0.58, 0.46, 3.55, 4.85, a2, 1);
       } else if (r2 < 0.75) {
-        if (noPorch) windowUnit(B, box, uc, .85, 3.4, 5.45);
+        if (noPorch) windowUnit(B, box, uc, .85, upperBase, 5.45);
         else balcony(B, box, uc, 3.3);
       } else if (r2 < 0.85) {
         windowUnit(B, box, uc, 0.9, 3.55, 4.85);
@@ -1034,7 +1044,7 @@ export function buildArchitecture(M: Mats): Architecture {
         if (kind === "lane" || kind === "pool") {
           const rng = mulberry32(hashString(p[0].toFixed(2) + "," + p[1].toFixed(2)));
           detailFacade(B, e, rng, lanterns);
-          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2) });
+          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), shadeHost: greyShadeHost(e) });
         }
         if (i < 0 || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
