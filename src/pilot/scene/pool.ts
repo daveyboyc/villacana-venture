@@ -79,16 +79,27 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float rim = min(edge.x,edge.y);
   float along = edge.x<edge.y ? q.y : q.x;
   float px = max(.0001,length(fwidth(q)));
-  float groove = abs(fract(along/.026)-.5)*.026;
-  float slot = (1.-smoothstep(.003,.003+px,groove))*(1.-smoothstep(.004,.024,px));
-  slot *= smoothstep(.012,.016,rim)*(1.-smoothstep(.055,.06,rim));
-  float seam = 1.-smoothstep(.002,.002+px,abs(rim-.077));
+  // IMG_3169. Small transverse slots run in rows. Average the void
+  // fraction once individual slots become smaller than a pixel.
+  float gap = abs(fract(along/.024)-.5)*.024;
+  float row = abs(fract((rim-.008)/.009)-.5)*.009;
+  float hole = (1.-smoothstep(.007,.010,gap))*(1.-smoothstep(.001,.003,row));
+  float slot = mix(hole,.315,smoothstep(.0015,.006,px));
+  slot *= smoothstep(.005,.009,rim)*(1.-smoothstep(.067,.071,rim));
+  float seam = 1.-smoothstep(.0015,.0015+px,abs(rim-.077));
   float grit = vnoise2(q*140.);
-  vec3 stone = mix(vec3(.36,.29,.2),vec3(.77,.68,.51),fbm2(q*5.));
-  s.albedo = mix(vec3(.81,.79,.72),stone,smoothstep(.076,.079,rim))
-    *(.88+.22*grit)*(1.-.79*slot)*(1.-.87*seam);
+  // Pale mortar border around a single piece of banded stone. The
+  // grain direction and mineral colours are estimated from the corner.
+  vec2 strata = vec2(q.x+.4*q.y,q.y-.4*q.x);
+  float band = fbm2(strata*vec2(5.,16.)+.8*fbm2(q*7.));
+  float vein = 1.-smoothstep(.006,.025+px,abs(band-.49));
+  vec3 stone = mix(vec3(.34,.31,.29),vec3(.79,.77,.71),smoothstep(.28,.73,band));
+  stone = mix(stone,vec3(.84,.81,.75),.65*vein);
+  stone = mix(vec3(.68,.56,.40),stone,smoothstep(.125,.132,rim+.009*grit));
+  s.albedo = mix(vec3(.84,.83,.77),stone,smoothstep(.076,.079,rim))
+    *(.91+.17*grit)*(1.-.88*slot)*(1.-.76*seam);
   s.rough = .83;
-  s.height = .001*grit-.004*slot-.003*seam;
+  s.height = .0007*grit-.002*slot-.002*seam+.0006*vein;
   return s;
 }`,
   });

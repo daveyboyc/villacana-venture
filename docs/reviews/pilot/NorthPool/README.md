@@ -75,3 +75,12 @@ from #460. Camera presets use their own sun. Free poses inherit H1. Inspect
 the hatch edge for z-fighting, look down at both shower bases and run
 ROUTE=north for the complete return. The trial does not establish placement
 approval, device performance or photographic acceptance.
+
+### Hatch retest
+
+V held the uniform centre in the first combined midday pumpHatch frame at
+x 30–330, y 165–374. IMG_3169 lower right shows a pale banded stone,
+a warm margin and several rows of small openings. The second trial replaces
+the single slots with an estimated 24 × 9 mm grid and filters distant slots.
+The roughly 50 mm warm shoulder and mineral pattern remain provisional.
+Recheck from pumpHatch, gateReturn and a low oblique before approval.
