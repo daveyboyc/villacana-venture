@@ -159,6 +159,49 @@ function edgeBox(e: { p: P2; d: P2; n: P2 }): Box6 {
   };
 }
 
+// IMG_2204 and IMG_2206. Follow build_north_pool_kit.py's ribbed
+// tank profile, merging the ribs and lids into the closed silhouette.
+function northRoofTanks(B: Builders) {
+  const fixture = poolFronts.roofFixtures.find(f => f.id === "np-nw-roof-water-tanks")!;
+  const [x,z] = fixture.at;
+  const turn = fixture.turn * Math.PI / 180;
+  const c = Math.cos(turn), s = Math.sin(turn);
+  const datum = fixture.height + .963 - .82; // siteY at the fixture minus North Pool datum
+  // Provisional skirt between the local roof (6.19193) and the registered stand.
+  B.painted.obox(x,z,c,-s,1.98,.96,6.19,datum+.14);
+  const profile: [number,number][] = [
+    [.41,.14],[.43,.16],[.43,.432],[.442,.432],[.442,.468],[.43,.468],
+    [.43,.832],[.442,.832],[.442,.868],[.43,.868],[.43,1.12],
+    [.36,1.19],[.18,1.24],[.16,1.24],[.15,1.29],
+  ];
+  const point = (u:number,d:number) => new THREE.Vector3(x+c*u+s*d,datum+.30,z-s*u+c*d);
+  const count = 18;
+  for (const u of [-.48,.48]) {
+    const centre = point(u,0);
+    const body = latheAt(profile,centre.x,datum,centre.z,count);
+    const {position:p,normal:n,uv} = body.attributes;
+    const start = B.painted.vertexCount;
+    for (let i=0;i<p.count;i++)
+      B.painted.vertex([p.getX(i),p.getY(i),p.getZ(i)], [n.getX(i),n.getY(i),n.getZ(i)], uv.getX(i),uv.getY(i));
+    const index = body.index!;
+    for (let i=0;i<index.count;i+=3)
+      B.painted.tri(start+index.getX(i),start+index.getX(i+1),start+index.getX(i+2));
+    body.dispose();
+    for (const [r,h,up] of [[.41,.14,false],[.15,1.29,true]] as const) {
+      const rim = Array.from({length:count},(_,i):P2 => {
+        const t = 2*Math.PI*i/count;
+        return [centre.x+r*Math.sin(t),centre.z+r*Math.cos(t)];
+      });
+      B.painted.horizontal(rim,datum+h,up);
+    }
+  }
+  const pipe = [point(-.48,.42), point(-.48,.50), point(.48,.50), point(.48,.42)];
+  for (const elbow of pipe.slice(1,3))
+    IRON_SMOOTH.push(new THREE.SphereGeometry(.022,8,6).translate(elbow.x,elbow.y,elbow.z));
+  for (let i=1;i<pipe.length;i++)
+    IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.LineCurve3(pipe[i-1],pipe[i]),1,.022,8,false));
+}
+
 export interface Builders {
   /** plain fired clay (no tile grout): the continuous drip course of tile ends along every eave */
   eaveClay: MeshBuilder;
@@ -3491,6 +3534,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
 }`
   }),false,"elena-pendant-glass");
   add(evaWalls, lime(), true, "eva-whitewash");
+  northRoofTanks(B);
   northAlleyCanopy(B);
   add(northPatios(B), northPatioStone(), true, "north-pool-north-patios");
   // In the original model the stripe repeat is 1.2 m per four pairs.
