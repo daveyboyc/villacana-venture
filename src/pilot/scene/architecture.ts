@@ -770,6 +770,11 @@ function annexeShutters(B: Builders, e: EdgeInfo, box: Box6) {
   const half = .6, light = .495, outside = .58;
   const pt = (u:number, d:number, y:number):[number,number,number]=>
     [e.p[0]+u*e.d[0]+d*e.n[0],y,e.p[1]+u*e.d[1]+d*e.n[1]];
+  // obox omits the bottom. Close just the exposed faces above these
+  // shutters, with the normal facing down into the terrace.
+  const underside = (a:number,b:number,back:number,lip:number,y:number) =>
+    B.painted.quad(pt(a,back,y),pt(a,lip,y),pt(b,lip,y),pt(b,back,y));
+  underside(e.len/2-.85,e.len/2+.85,0,.55,3.20);
   for(const along of [.4,2.3]) {
     const mid = Math.min(Math.max(along,half),e.len-half);
     box(B.timberDark,mid-light,mid+light,-.006,.028,floor,top);
@@ -791,6 +796,7 @@ function annexeShutters(B: Builders, e: EdgeInfo, box: Box6) {
       B.painted.quad(pt(b,.11,vb),pt(b,0,vb),pt(a,0,va),pt(a,.11,va));
     }
     box(B.painted,mid-outside,mid+outside,-.006,.145,top+.075,top+.115);
+    underside(mid-outside,mid+outside,.11,.145,top+.075);
   }
 }
 
