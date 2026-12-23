@@ -6,7 +6,7 @@ import { limits } from "../../scene/surfaceTable";
 import type { groundUniforms } from "../../scene/b0Ground";
 import { frontageTiles } from "../../areas/MP2/tiles";
 import { cervantes, cervantesGLSL, eva, gl, stoneGLSL } from "./paving";
-import { poolMask, poolLookup, type PoolPlan } from "../../scene/poolPlan";
+import { north, poolMask, poolLookup, type PoolPlan } from "../../scene/poolPlan";
 import * as THREE from "three";
 import { pilotMaterial } from "./common";
 import { G } from "../globals";
@@ -970,6 +970,8 @@ export type GroundUniforms = ReturnType<typeof groundUniforms>;
  */
 export function groundMaterial(u: GroundUniforms): THREE.MeshStandardMaterial {
   const hatch = northFrontages.hatches.find(h => h.id === "np-east-deck-hatch")!;
+  const ladderFeet = north.ladders!.flatMap(([a,b])=>[a,b]);
+  const sockets = ladderFeet.map(p => `vec2(${p.map(gl).join(",")})`).join(",");
   const angle = THREE.MathUtils.degToRad(hatch.turn);
   return pilotMaterial({
     key: "ground",
@@ -1000,6 +1002,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   vec2 p = wp.xz;
   g_fw = pfwidth(p);
+  vec2 tuftPixel = max(abs(dFdx(p)),abs(dFdy(p)));
   bool middle = p.y > 82.0;
   vec3 plan = readPool(p, middle);
   if (wp.y < 0.05 && plan.r > 0.5) discard;
@@ -1532,25 +1535,65 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       }
     }
   } else if (kind > 2.5 && kind < 3.5) {
-    // large-format tumbled travertine (60 x 40 cm, staggered): per-slab tone, banded veins, pores, crisp dark joints
-    Tile t = tileLattice(p, vec2(0.6, 0.4), 0.5);
-    float id = hash21(t.id + 4.0);
-    float id2 = hash21(t.id + 19.0);
-    float band = fbm2(vec2(p.x * 1.2 + id * 9.0, p.y * 7.0 + id2 * 5.0));
-    float vein = smoothstep(0.035, 0.0, abs(band - 0.5));
-    vec3 warm = mix(vec3(0.86, 0.76, 0.6), vec3(0.93, 0.86, 0.72), id);
-    c = warm * (0.9 + 0.16 * id2) * (0.92 + 0.14 * fbm2(p * 2.5 + id * 5.0));
-    c = mix(c, vec3(0.74, 0.62, 0.46), vein * 0.35 * resolved(0.03));
-    float pit = smoothstep(0.72, 0.8, vnoise2(p * 38.0 + id * 3.0)) * resolved(0.025);
-    c *= 1.0 - pit * 0.22;
-    float edgeDirt = 1.0 - smoothstep(0.0, 0.05, t.edge);
-    c *= 1.0 - 0.1 * edgeDirt;
-    float gw = max(g_fw, 0.001);
-    float grout = (1.0 - smoothstep(0.003 - gw * 0.5, 0.0065 + gw, t.edge)) * mix(0.45, 1.0, resolved(0.01));
-    c = mix(c, vec3(0.36, 0.31, 0.25), grout);
-    rough = mix(0.7 - 0.12 * id, 0.95, grout);
-    // lippage, raking-light pores and a soft tumbled surface
-    h = (-grout * 0.005 - pit * 0.0012) * resolved(0.01) + fbm2(p * 6.0 + id) * 0.0022 + (id2 - 0.5) * 0.0015 * (1.0 - grout) + vnoise2(p * 90.0) * 0.0004 * resolved(0.015);
+    // IMG_2204/2205. A broad buff apron with thin, irregular joints.
+    // Retain the legacy stagger as a provisional module. Bleaching and
+    // splash deposits span slabs, with only occasional dark open seams.
+    if (!middle && plan.g > .5) {
+      vec2 q = p-vec2(-176.66,20.09);
+      Tile slab = tileLattice(p,vec2(.6,.4),.5);
+      float stone = hash21(slab.id+17.);
+      float cloud = fbm2(mat2(1.2,.37,-.5,1.8)*q);
+      float wash = fbm2(mat2(4.,-1.,3.,7.)*q+1.4*cloud);
+      float mineral = (vnoise2(q*36.+wash)-.5)*resolved(.032);
+      float grain = (vnoise2(q*94.+cloud)-.5)*resolved(.014);
+      float stain = smoothstep(.46,.83,.57*cloud+.43*wash+.30*mineral+.15*grain);
+      float pit = smoothstep(.23,.48,mineral+.47*grain);
+      // Filter narrow mortar to its average coverage at grazing angles.
+      float px = max(.001,g_fw);
+      float joint = (1.-smoothstep(.0004,.0016+.63*px,slab.edge))*min(1.,.003/px);
+      float openJoint = smoothstep(.50,.79,wash+.22*mineral);
+      c = mix(vec3(.88,.79,.645),vec3(.646,.501,.338),stain);
+      c *= .94+.05*stone+.065*cloud+.098*mineral+.117*grain-.19*pit;
+      // Occasional long, fine course lines are legible across the bay
+      // in IMG_2205. Estimated pitch follows alternate legacy rows.
+      float line = abs(mod(p.y+.40,.80)-.40);
+      float seam = (1.-smoothstep(.0008,.002+.60*px,line))*min(1.,.006/px);
+      joint = max(joint,seam);
+      c *= 1.-joint*(.25+.37*openJoint);
+      // Estimated loss of diffuse sky at the ladder flanges and beneath
+      // the recessed toe on o4. Direct shadows still use the shadow map.
+      vec2 sockets[4] = vec2[4](${sockets});
+      float radius = 1.;
+      for (int i=0;i<4;i++) radius = min(radius,length(p-sockets[i]));
+      vec2 localPump = p-vec2(-171.28,19.6);
+      float turn = radians(40.1);
+      vec2 axis = vec2(cos(turn),sin(turn));
+      vec2 box = abs(mat2(axis,vec2(-axis.y,axis.x))*localPump)-vec2(.535,.435);
+      float toe = length(max(box,vec2(0.)));
+      s.ao *= (.61+.39*smoothstep(.064,.109,radius))*(.34+.66*smoothstep(0.,.14,toe));
+      rough = .65+.15*stain+.08*pit+.04*joint;
+      h = .0015*wash+.00055*grain+.0008*mineral-.0011*pit-.0013*joint;
+    } else {
+      // large-format tumbled travertine (60 x 40 cm, staggered): per-slab tone, banded veins, pores, crisp dark joints
+      Tile t = tileLattice(p, vec2(0.6, 0.4), 0.5);
+      float id = hash21(t.id + 4.0);
+      float id2 = hash21(t.id + 19.0);
+      float band = fbm2(vec2(p.x * 1.2 + id * 9.0, p.y * 7.0 + id2 * 5.0));
+      float vein = smoothstep(0.035, 0.0, abs(band - 0.5));
+      vec3 warm = mix(vec3(0.86, 0.76, 0.6), vec3(0.93, 0.86, 0.72), id);
+      c = warm * (0.9 + 0.16 * id2) * (0.92 + 0.14 * fbm2(p * 2.5 + id * 5.0));
+      c = mix(c, vec3(0.74, 0.62, 0.46), vein * 0.35 * resolved(0.03));
+      float pit = smoothstep(0.72, 0.8, vnoise2(p * 38.0 + id * 3.0)) * resolved(0.025);
+      c *= 1.0 - pit * 0.22;
+      float edgeDirt = 1.0 - smoothstep(0.0, 0.05, t.edge);
+      c *= 1.0 - 0.1 * edgeDirt;
+      float gw = max(g_fw, 0.001);
+      float grout = (1.0 - smoothstep(0.003 - gw * 0.5, 0.0065 + gw, t.edge)) * mix(0.45, 1.0, resolved(0.01));
+      c = mix(c, vec3(0.36, 0.31, 0.25), grout);
+      rough = mix(0.7 - 0.12 * id, 0.95, grout);
+      // lippage, raking-light pores and a soft tumbled surface
+      h = (-grout * 0.005 - pit * 0.0012) * resolved(0.01) + fbm2(p * 6.0 + id) * 0.0022 + (id2 - 0.5) * 0.0015 * (1.0 - grout) + vnoise2(p * 90.0) * 0.0004 * resolved(0.015);
+    }
   } else if (kind > 4.5) {
     // IMG_3170. Broken bedding, cooler seams and fine grey veins stop
     // at the gate approach. Stone courses and wear are provisional.
@@ -1615,6 +1658,19 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       vec3 turf = mix(vec3(.096,.182,.053),vec3(.316,.278,.125),straw);
       turf = mix(turf,vec3(.271,.201,.119),.72*wear);
       turf *= max(.35,1.+.22*clump+.58*shoot+.76*tip+.86*fibre);
+      // IMG_3169. Short interleaved straw around the eastern hatch.
+      // Use projected blade spacing across each axis so angled views
+      // retain fine detail along the nearer axis without distance crawl.
+      float pump = 1.-smoothstep(1.6,3.4,length(field));
+      float across = (vnoise2(mat2(103.,26.,-38.,48.)*field+shoot)-.5)
+        *(1.-smoothstep(.54,1.1,max(103.*tuftPixel.x+38.*tuftPixel.y,26.*tuftPixel.x+48.*tuftPixel.y)));
+      float along = (vnoise2(mat2(42.,-59.,27.,115.)*field+shoot)-.5)
+        *(1.-smoothstep(.54,1.1,max(42.*tuftPixel.x+27.*tuftPixel.y,59.*tuftPixel.x+115.*tuftPixel.y)));
+      float stems = .64*across+.56*along;
+      vec3 cut = mix(vec3(.138,.184,.075),vec3(.335,.29,.148),
+        clamp(.15+straw+.51*stems+.42*wear,0.,1.));
+      cut *= max(.29,1.+.16*clump+.27*shoot+.52*tip+.65*fibre+1.06*stems);
+      turf = mix(turf,cut,pump);
       c = mix(c,turf,gardenTurf);
       h = mix(h,.002+.003*clump+.003*shoot+.002*tip-.002*wear,gardenTurf);
     }

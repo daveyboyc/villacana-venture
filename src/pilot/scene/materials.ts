@@ -131,8 +131,14 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
 ${poolLookup}
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   // D2's sightline skirts sit 4 cm above the water behind the ground.
-  // Respect the same hole as the ground until #389 trims the skirts.
-  if (abs(wp.y + 0.12) < 0.001 && readPool(wp.xz, wp.z > 82.0).r > 0.5) discard;
+  // The red mask stops short of the wall to support the bullnose at
+  // grade. Below it that 27.5 mm overlap leaves grass inside the basin.
+  // Cut the hidden turf back under the North rim only.
+  if (abs(wp.y + 0.12) < 0.001) {
+    bool middle = wp.z > 82.;
+    vec3 plan = readPool(wp.xz, middle);
+    if (plan.r > .5 || (!middle && plan.b > .33)) discard;
+  }
   PS s = newPS();
   float pixel = length(fwidth(wp.xz));
   float grain = vnoise2(wp.xz * 138.);

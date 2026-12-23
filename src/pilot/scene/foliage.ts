@@ -2687,7 +2687,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const rz = range(rng, -0.3, 0.3), size = range(rng, 0.06, 0.11);
       const dx = x + 169.65, dz = z - 18.10;
       if (Math.abs(c*dx - s*dz) < .59 + .06 && Math.abs(s*dx + c*dz) < .42 + .06) continue;
-      place(tuftS, x, 0, z, rx, ry, rz, size, g);
+      // IMG_3169. Close-cut turf around the pump and hatch. Keep all
+      // roots and the scatter sequence, tapering back to the older lawn.
+      const cut = THREE.MathUtils.smoothstep(Math.hypot(x+169,z-20),1.6,3.4);
+      place(tuftS, x, 0, z, rx, ry, rz, size*(.36+.64*cut), g);
     }
   }
 
