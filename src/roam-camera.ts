@@ -1,3 +1,5 @@
+import * as THREE from "three";
+import sills from "../data/door_sills.json";
 import type { Skeleton } from "./types";
 import { silviaGroundParts, silviaWallRings } from "./silvia-map";
 import { cervantesEastSouthRings } from "./cervantes-east-south-patios";
@@ -71,6 +73,59 @@ function cameraObstacles(s: Skeleton) {
   const ceilings = Object.fromEntries(buildings.flatMap((b,i)=>b.id === POOL_TERRACE_ID ? [[i,-.5]] : []));
   const holes = Object.fromEntries(buildings.map((b,i)=>[i,b.holes]));
   return new GatedSolids(new Solids(rings,ceilings,holes),()=>false);
+}
+
+// Before static batching, index only the built Dalí walking surfaces. Their
+// triangulated crowns, asphalt and terrain clamps aren't in the analytical
+// ground approximation. Retain the existing floor on either side (including
+// the Jorge arcade) and never treat nearby props, roofs or verticals as paving.
+export function daliContact(scene: THREE.Scene, fallback: (x:number,z:number) => number) {
+  const k = sills.footpathKerb;
+  const names = new Set([
+    ...["parking-apron", "path", "margins", "lawn", "sunken-bed", "kerb"].map(part => k.id+"-"+part),
+    k.drain.id, "dali-patricia-ramp-hatch",
+    ...["flagstones", "grooved-strip", "grooves", "kerbs"].map(part => sills.approach.id+"-"+part),
+  ]);
+  type Facet = { a: THREE.Vector3; b: THREE.Vector3; c: THREE.Vector3; levels: THREE.Vector3; apron: boolean };
+  const cells = new Map<string, Facet[]>();
+  scene.traverse(mesh => {
+    if (!(mesh instanceof THREE.Mesh) || !names.has(mesh.name)) return;
+    const apron = mesh.name === k.id+"-parking-apron";
+    mesh.updateWorldMatrix(true, false);
+    const { index, attributes: { position } } = mesh.geometry;
+    const point = (i:number) => new THREE.Vector3()
+      .fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(mesh.matrixWorld);
+    for (let i = 0; i < (index?.count ?? position.count); i += 3) {
+      const a = point(i), b = point(i+1), c = point(i+2);
+      if (Math.abs((b.x-a.x)*(c.z-a.z) - (b.z-a.z)*(c.x-a.x)) < 1e-8) continue;
+      const facet = { a, b, c, apron, levels: new THREE.Vector3(a.y, b.y, c.y) };
+      a.y = b.y = c.y = 0;
+      for (let x = Math.floor(Math.min(a.x,b.x,c.x)); x <= Math.max(a.x,b.x,c.x); x++) {
+        for (let z = Math.floor(Math.min(a.z,b.z,c.z)); z <= Math.max(a.z,b.z,c.z); z++) {
+          const key = x + "," + z;
+          if (!cells.has(key)) cells.set(key, []);
+          cells.get(key)!.push(facet);
+        }
+      }
+    }
+  });
+  const p = new THREE.Vector3(), weights = new THREE.Vector3();
+  return (x:number,z:number) => {
+    const cell = cells.get(Math.floor(x) + "," + Math.floor(z));
+    if (!cell) return fallback(x,z);
+    p.set(x,0,z);
+    let y = -Infinity;
+    for (const {a,b,c,levels,apron} of cell) {
+      if (!THREE.Triangle.getBarycoord(p,a,b,c,weights)) continue;
+      // Include vertices rounded to Float32 at shared edges.
+      if (Math.min(weights.x,weights.y,weights.z) < -1e-4) continue;
+      y = Math.max(y, weights.dot(levels));
+      // The apron overlaps the road by 20 cm. Keep the higher asphalt
+      // where the road-side terrain would otherwise protrude through it.
+      if (apron && (x-k.origin[0])*k.toward[0] + (z-k.origin[1])*k.toward[1] < 0) y = Math.max(y, fallback(x,z));
+    }
+    return y === -Infinity ? fallback(x,z) : y;
+  };
 }
 
 export function cameraSurface(s: Skeleton, groundY: (x:number,z:number)=>number) {
