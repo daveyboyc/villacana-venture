@@ -2,7 +2,7 @@ import * as THREE from "three";
 import poseData from "../data/photo_poses.json";
 import { batchStatic } from "./static-batch";
 import { createDetailDistance, type DetailDistance } from "./detail-distance";
-import { cameraSurface, type RoamHost } from "./roam-camera";
+import { cameraSurface, daliContact, type RoamHost } from "./roam-camera";
 import { createRoamAtmosphere } from "./roam-atmosphere";
 import { laneWalls } from "./lane-walls";
 import { siteY } from "./terrain";
@@ -102,13 +102,13 @@ export function exportModel(scene: THREE.Scene, skeleton: Skeleton, groundY: (x:
   // The existing camera setup hands us the exact standing surface after scene
   // construction. A live comparison needs that function, never the export grid.
   if (comparing) {
-    modelFloor = standY;
+    modelFloor = daliContact(scene,standY);
     const host = parent as RoamHost;
-    const surface = cameraSurface(skeleton,standY);
+    const surface = cameraSurface(skeleton,modelFloor);
     lighting = createRoamAtmosphere(scene);
     host.connectRoam(surface,skeleton);
     if (new URLSearchParams(host.location.search).get("qa")==="1") {
-      Object.assign(host,{roamQA:{...surface,...patrolProbes(scene,standY,skeleton)}});
+      Object.assign(host,{roamQA:{...surface,...patrolProbes(scene,modelFloor,skeleton)}});
     }
     // The photo path normally keeps every source mesh for export. Roam instead
     // uses the same batching and distance limits as Play, including detail groups.

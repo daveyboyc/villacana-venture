@@ -145,8 +145,8 @@ const path = require("node:path");
         zoom: 0,
         interact: false,
       };
-    let segments = 0;
-    const walk = (points) => {
+    let segments = 0, daliContactChecks;
+    const walk = (points, movementWorld = world) => {
       player.place(...points[0], 0);
       for (let i = 1; i < points.length; i++) {
         const end = points[i];
@@ -158,7 +158,7 @@ const path = require("node:path");
           player.update(
             1 / 120,
             { ...input, moveZ: 1 },
-            world,
+            movementWorld,
             Math.atan2(end[0] - player.x, -(end[1] - player.z)),
           );
         if (frames >= 10000)
@@ -502,31 +502,45 @@ const path = require("node:path");
     // rise by the surveyed amounts, and their visible tops follow the player ground.
     {
       const d = sills.doorSills, scene = new THREE.Scene(); sills.addDoorSills(scene); scene.updateMatrixWorld(true);
-      const ray = new THREE.Raycaster(), top = (p, part) => { ray.set(new THREE.Vector3(p[0], 9, p[1]), new THREE.Vector3(0, -1, 0)); const hit = ray.intersectObjects(scene.children).find(h => h.object.name.endsWith(part)); if (!hit) throw Error("No visible " + part + " at " + p); return hit.point.y - world.groundHeight(...p); };
+      // Roam adds contact with the existing Dalí surfaces before batching. Keep
+      // the base World unchanged and exercise both ground queries independently.
+      const { daliContact } = await import("/src/roam-camera.ts");
+      const contact = daliContact(scene,world.groundHeight);
+      const roamWorld = {...world,groundHeight:contact};
+      const ray = new THREE.Raycaster(), top = (p, part) => { ray.set(new THREE.Vector3(p[0], 9, p[1]), new THREE.Vector3(0, -1, 0)); const hit = ray.intersectObjects(scene.children).find(h => h.object.name.endsWith(part)); if (!hit) throw Error("No visible " + part + " at " + p); return hit.point.y - contact(...p); };
       const near = (p, o, b) => [p[0] + o[0] * b, p[1] + o[1] * b];
       for (const sill of d.sills) {
         const mid = near(sill.door, sill.outward, sill.depth / 2), front = near(sill.door, sill.outward, sill.depth + 0.03), out = near(sill.door, sill.outward, sill.depth + 0.6);
-        if (Math.abs(world.groundHeight(...mid) - world.groundHeight(...front) - sill.rise) > .015) throw Error("Sill " + sill.id + " is not one riser above the ground in front");
+        if (contact(...mid) !== world.groundHeight(...mid)) throw Error("Roam changed unrelated sill "+sill.id);
+        if (Math.abs(contact(...mid) - contact(...front) - sill.rise) > .015) throw Error("Sill " + sill.id + " is not one riser above the ground in front");
         if (Math.abs(top(mid, "-tread")) > .01) throw Error("Sill " + sill.id + " visible tread disagrees with player ground");
         walk([out, near(sill.door, sill.outward, 0.05), out]);
       }
       const k = d.footpathKerb, band = (p) => sills.kerbPoint(...p);
       for (const [sa, ca] of [[10, 2.6], [20, 3.0]]) {
         const on = band([sa, ca]), off = band([sa, sa < k.pathKerbFrom ? -0.8 : k.pathEdge - 0.8]);
-        // Measured above the local ground, which may fall across the 3.4 m between the two points.
-        if (Math.abs(world.groundHeight(...on) - siteY(...on) - world.groundHeight(...off) + siteY(...off) - k.rise) > .01) throw Error("Dalí footpath is not a kerb above the asphalt at " + sa);
-        walk([off, on, off]);
+        // levels_survey.json, dali-eva-patricia-parking-drop supersedes the old
+        // raised kerb. Between the verge and houses the path is level and lower.
+        const expected = siteY(...band([sa,3])) + d.datums.daliSurface + .015;
+        const road = band([sa,-.02]);
+        for (const ground of [world.groundHeight,contact]) {
+          for (const c of [2.6,3]) {
+            const height = ground(...band([sa,c]));
+            if (Math.abs(height-expected) > .01 || height >= ground(...road)) throw Error("Dalí lower footpath level at "+sa+","+c);
+          }
+        }
+        walk([off, on, off],roamWorld);
       }
       // #342 handed footpathKerb s 0-2.5 to the curved Eva–Dalí corner footpath, so s = 1.25 is sampled on its tiles.
       const corner = new THREE.Scene(); (await import("/src/eva-west-frontages.ts")).addEvaWestFrontages(corner); corner.updateMatrixWorld(true);
-      const cornerTop = (p) => { ray.set(new THREE.Vector3(p[0], 9, p[1]), new THREE.Vector3(0, -1, 0)); const hit = ray.intersectObjects(corner.children, true).find(h => h.object.name === "eva-dali-corner-footpath-paving"); if (!hit) throw Error("No visible corner footpath paving at " + p); return hit.point.y - world.groundHeight(...p); };
+      const cornerTop = (p) => { ray.set(new THREE.Vector3(p[0], 9, p[1]), new THREE.Vector3(0, -1, 0)); const hit = ray.intersectObjects(corner.children, true).find(h => h.object.name === "eva-dali-corner-footpath-paving"); if (!hit) throw Error("No visible corner footpath paving at " + p); return hit.point.y - contact(...p); };
       const visible = [cornerTop(band([1.25, 2.5])), ...[[10, 3.0], [22, 3.0]].map(([sa, ca]) => top(band([sa, ca]), "-path"))];
       if (visible.some(delta=>Math.abs(delta)>.01)) throw Error("Dalí footpath tiles do not follow its player ground");
-      const a = d.approach, arch = sills.approachPoint(0.6, 0), foot = sills.approachPoint(a.foot + 1, 0);
-      const rise = world.groundHeight(...arch) - world.groundHeight(...foot);
-      // data/levels_survey.json dali-south-approach: the laser survey reads about 0.06-0.08 m (first read by eye as 0.15-0.35 m).
-      if (rise < 0.05 || rise > 0.12) throw Error("South Dalí approach rise " + rise.toFixed(2) + " m is outside the survey");
-      // The arch plane itself intersects the unchanged solid registry facade.
+      const a = d.approach, foot = sills.approachPoint(a.foot + 1, 0);
+      // Survey dali-south-approach covers the 6 m slope only. The arch sill,
+      // grooved toe and metre of asphalt beyond it are checked separately.
+      const rise = contact(...sills.approachPoint(a.level,0))-contact(...sills.approachPoint(a.slope,0));
+      if (a.slope-a.level < 5 || a.slope-a.level > 6 || rise < .05 || rise > .12) throw Error("South Dalí approach outside survey: "+rise+" m");
       // Check continuity at every reachable player centre, including the whole exterior landing.
       let continuousSamples=0,firstReachable=Infinity;
       const reachable=point=>{const hit=world.solids.resolve(...point,.42);return Math.hypot(hit.x-point[0],hit.z-point[1])<.001;};
@@ -534,16 +548,19 @@ const path = require("node:path");
         const p=sills.approachPoint(t,0),q=sills.approachPoint(t+.05,0);
         if(!reachable(p)||!reachable(q))continue;
         firstReachable=Math.min(firstReachable,t);continuousSamples++;
-        if(Math.abs(world.groundHeight(...p)-world.groundHeight(...q))>.03)throw Error("South Dalí approach has a reachable step at "+t.toFixed(2));
+        if(Math.abs(contact(...p)-contact(...q))>.03)throw Error("South Dalí approach has a reachable step at "+t.toFixed(2));
       }
       if(continuousSamples<100||firstReachable>a.level)throw Error("South Dalí landing is not reachable up to the facade collision stop");
-      const slope = [0.5, 3, 5.8].map(t => top(sills.approachPoint(t, 0), "-flagstones"));
+      const slope = [0.5, 3, a.level, 5.8, 6.49, a.slope-.01].map(t => top(sills.approachPoint(t, 0), "-flagstones"));
       if (slope.some(delta=>Math.abs(delta)>.01)) throw Error("South Dalí flagstones do not follow the player ground");
-      walk([foot, sills.approachPoint(0.6, 0), foot]);
+      for(const t of [.01,.05,.37,a.slope+.01,a.foot-.01]) {
+        if(Math.abs(top(sills.approachPoint(t,0),"-grooved-strip"))>.001) throw Error("Dalí threshold contact failed at "+t);
+      }
+      walk([foot, sills.approachPoint(0.6, 0), foot],roamWorld);
       // Absolute contact: a settled player's actual shoe soles must touch the visible mesh.
       const standOn=(point,label,into=scene)=>{
         player.place(...point,0);
-        for(let i=0;i<180;i++)player.update(1/120,input,world,0);
+        for(let i=0;i<180;i++)player.update(1/120,input,roamWorld,0);
         if(Math.hypot(player.x-point[0],player.z-point[1])>.02)throw Error(label+": contact sample is obstructed");
         player.group.updateMatrixWorld(true);
         const feet=[];
@@ -554,8 +571,8 @@ const path = require("node:path");
       };
       for(const sill of d.sills)standOn(near(sill.door,sill.outward,sill.depth/2),sill.id);
       standOn(sills.kerbPoint(1.25,2.5),"Dalí frontage 1.25,2.5 (corner footpath, #342)",corner);
-      for(const [st,c] of [[10,3],[10,1],[10,.07],[20,3],[20,1],[20,k.pathEdge+k.kerbWidth/2]])standOn(sills.kerbPoint(st,c),"Dalí frontage "+st+","+c);
-      for(const t of [.6,1,3,5.8,6.2,6.49])standOn(sills.approachPoint(t,0),"Approach "+t);
+      for(const [st,c] of [[10,3],[10,1],[10,.07],[20,3],[20,1],[25,1],[25,1.83],[20,k.pathEdge+k.kerbWidth/2]])standOn(sills.kerbPoint(st,c),"Dalí frontage "+st+","+c);
+      for(const t of [.01,.6,1,3,5.8,6.2,6.49,10,a.foot-.01])standOn(sills.approachPoint(t,0),"Approach "+t);
       const kerbContacts={left:0,right:0};
       for(const t of [1,3,5.8])for(const sign of [-1,1]){
         const side=sign>0?"right":"left",point=sills.approachPoint(t,sign*(sills.approachInner(t,side)+a.kerbWidth/2));
@@ -563,28 +580,45 @@ const path = require("node:path");
         else if(Math.abs(top(point,"-kerbs"))>.015)throw Error("Approach kerb beside solid facade has mismatched visible height");
       }
       if(!kerbContacts.left||!kerbContacts.right)throw Error("No reachable shoe-sole check on both approach side kerbs");
-      if(Math.abs(world.groundHeight(...sills.approachPoint(a.foot-.01,0))-world.groundHeight(...sills.approachPoint(a.foot+.01,0)))>.005)throw Error("Invisible approach toe step");
-      // The arch opens into the Calle de Jorge arcade (data/south_pool_passage.json): walking in from the landing the player
-      // is not stopped at the facade, and the tiled floor carries on flush from the landing (IMG_2984, IMG_2295, IMG_2983).
+      // The asphalt itself stays continuous. Only the visible 12 mm lift and
+      // 4 mm concrete finish may stand proud at the end of the grooved strip.
+      const toe=sills.approachPoint(a.foot-.01,0), outside=sills.approachPoint(a.foot+.01,0);
+      if(Math.abs(world.groundHeight(...toe)-world.groundHeight(...outside))>.005 || contact(...outside)!==world.groundHeight(...outside)
+        || Math.abs(contact(...toe)-contact(...outside)-.016)>.005)throw Error("Invisible approach toe step");
+      // Check movement across the arch into Calle de Jorge (IMG_2984,
+      // IMG_2295, IMG_2983). This tests the analytical passage floor only.
+      // Its independently rendered corner heights still need a geometry review.
       player.place(...sills.approachPoint(1.2,0),0);
-      const yaw=Math.atan2(-a.outward[0],a.outward[1]),landing=sills.approachBase()+a.rise+sills.DALI_SURFACE;
-      let lastGround=world.groundHeight(player.x,player.z);
+      const yaw=Math.atan2(-a.outward[0],a.outward[1]),landing=contact(...sills.approachPoint(.05,0));
+      let lastGround=contact(player.x,player.z);
       for(let i=0;i<90;i++){
         const expected=[player.x+Math.sin(yaw)*4.7/120,player.z-Math.cos(yaw)*4.7/120];
-        player.update(1/120,{...input,moveZ:1},world,yaw);
+        player.update(1/120,{...input,moveZ:1},roamWorld,yaw);
         if(Math.hypot(player.x-expected[0],player.z-expected[1])>.001)throw Error("Approach is blocked before the open arcade");
-        const g=world.groundHeight(player.x,player.z);
+        const g=contact(player.x,player.z);
         if(Math.abs(g-lastGround)>.03)throw Error("Step walking from the approach landing into the arcade");
         lastGround=g;
       }
-      if(Math.abs(world.groundHeight(...sills.approachPoint(0.05,0))-landing)>.015)throw Error("Approach landing is not at its surveyed rise");
-      if(Math.abs(world.groundHeight(...jorge.passageAt(1.5,0))-landing)>.05)throw Error("Arcade floor is not flush with the approach landing");
+      // The landing stays on the 80 mm design profile except where the
+      // live terrain + 12 mm paving stands higher. The sill adds 4 mm.
+      for (const t of [.05,.6,3,a.level]) {
+        const p=sills.approachPoint(t,0);
+        const profile=Math.max(sills.approachBase()+a.rise,siteY(...p)+.012)+sills.DALI_SURFACE+(t<.38?.004:0);
+        if(Math.abs(contact(...p)-profile)>.015)throw Error("Dalí landing profile mismatch at "+t);
+      }
+      daliContactChecks={
+        slopeRun:a.slope-a.level,rise,continuousSamples,kerbContacts,
+        maxFlagstoneError:Math.max(...slope.map(Math.abs)),
+        toeLip:contact(...toe)-contact(...outside),
+        mouthStep:landing-contact(...jorge.passageAt(.05,0)),
+      };
+      if(Math.abs(contact(...jorge.passageAt(1.5,0))-landing)>.05)throw Error("Arcade floor is not flush with the approach landing");
       // Inspect old-road/new-apron asphalt contact, then apron/kerb contact on the shared outline.
       const asphaltScene=new THREE.Scene();addBoundaryReference(asphaltScene,s.boundaryReference);drapeScene(asphaltScene,buildings);sills.addDoorSills(asphaltScene);asphaltScene.updateMatrixWorld(true);
       for(const st of [5,10,20,25])for(const c of [-.22,-.18,-.07,-.03]){
         const point=sills.kerbPoint(st,c);ray.set(new THREE.Vector3(point[0],9,point[1]),new THREE.Vector3(0,-1,0));
         const hit=ray.intersectObjects(asphaltScene.children,true)[0];
-        if(!hit||Math.abs(hit.point.y-world.groundHeight(...point))>.015)throw Error("Dalí road/apron asphalt contact differs at "+st+","+c+": "+hit?.point.y+" vs "+world.groundHeight(...point));
+        if(!hit||Math.abs(hit.point.y-contact(...point))>.015)throw Error("Dalí road/apron asphalt contact differs at "+st+","+c+": "+hit?.point.y+" vs "+contact(...point));
       }
       for(const st of [5,10,20,25]){
         const edge=st<k.pathKerbFrom?0:k.pathEdge;
@@ -783,6 +817,7 @@ const path = require("node:path");
       routes: routes.length,
       bothDirections: true,
       segments,
+      daliContactChecks,
       closedGateBlocks: true,
       openGatePasses: true,
       levelBuildingKeepsGroups: true,
