@@ -683,8 +683,13 @@ const INDIRECT = /* glsl */ `
       // The stucco already includes crevice occlusion and splash wear.
       float wall = vertical*mix(.28+.72*smoothstep(.015,.55,vPWorld.y),
         .46+.54*smoothstep(.015,.23,vPWorld.y),openSky);
-      vec2 offDeck = abs(vPWorld.xz-vec2(-176.65,20.1))-vec2(8.35,9.50);
-      float house = smoothstep(.01,1.,max(offDeck.x,offDeck.y));
+      // Clip the empty NW corner of the deck lighting mask. In the
+      // direction of the west terrace the traced apron ends at 6.04 m,
+      // and the retaining face begins beyond 9.73 m (IMG_2204).
+      vec2 fromDeck = vPWorld.xz-vec2(-176.65,20.1);
+      vec2 offDeck = abs(fromDeck)-vec2(8.35,9.50);
+      float west = dot(fromDeck,vec2(-.54,-.84))-8.35;
+      float house = smoothstep(.01,1.,max(west,max(offDeck.x,offDeck.y)));
       strength = mix(reach*strength,wall*(14.+4.*lowSun),house);
     #else
       // Shared diffuse term on grass, stone, iron, coping and basin.
