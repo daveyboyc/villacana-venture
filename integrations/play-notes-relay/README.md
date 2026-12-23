@@ -1,33 +1,37 @@
-# Play Notes sync
+# Play Notes on Cloudflare Workers Free
 
-The deployed Cloudflare Worker accepts paired uploads from Pages. Each browser opens
-a private link once with a random 32-byte hex key in the notesKey URL fragment.
-The app removes the fragment before starting analytics. Keep this link private.
-Anyone who has it can submit screenshots and text for publication. No GitHub
-credential goes to Cloudflare or the paired browser.
+Open the private link once on each browser. The pairing secret is in the notesKey
+fragment and is removed before analytics starts. Keep it private. Anyone who has
+it can publish notes. The public [agent inbox](https://github.com/daveyboyc/villacana-venture/tree/play-notes/feedback/play-notes)
+is on the play-notes branch. No agent, browser or desktop process needs to be
+running once Cloudflare has accepted an upload.
 
-Save writes IndexedDB, then sends the note to the Worker. A 202 response means
-queued. KV holds the body while D1 indexes the ID. The logged-in Mac polls every
-10 seconds, leases a job for two minutes and uses its local gh login to create
-one atomic commit on play-notes. The Worker deletes the KV copy after confirmation.
-A GitHub receipt is required before Play displays success. If the Mac sleeps,
-success can take longer. Reopening Play retries interrupted and failed saves.
-Clearing local data before upload can lose unsent notes. Removing a local note
-does not retract an upload.
+1. Save writes IndexedDB and posts the capture to the Worker. The Worker stores
+   the request in KV and creates a D1 row keyed by note ID. HTTP 202 means queued.
+2. The same request starts the GitHub upload via waitUntil. The private GitHub
+   App mints a short-lived installation token restricted to villacana-venture.
+   The relay creates the four blobs and advances play-notes without force.
+3. D1 stores the commit receipt before the KV payload is deleted. Only a GitHub
+   receipt counts as synced. A minute cron reclaims one stalled upload after
+   its two-minute lease expires. Duplicate IDs return the original receipt.
+   Replaying identical content after a lost acknowledgement creates no new commit.
+4. If a device is offline before the Worker receives a note, reopen Play online
+   to retry. Local deletion does not retract an upload. Requests are capped at
+   24 MB total and 9 MB per PNG. Free service quotas apply.
 
-## Reinstall
+## Deployment and recovery
 
-1. Deploy queue.js as a module Worker with D1 binding DB initialized from
-   schema.sql and KV binding PAYLOADS. Set independent random hex secrets
-   PAIRING and CONSUMER (32 bytes each). Keep secrets out of Git and build variables.
-2. Set the public PLAY_NOTES_RELAY_URL repository variable before building.
-   The consumer pins the Worker URL. Keep it in sync when moving deployments.
-3. Create the play-notes branch from main once. With Node 22.18+ and gh
-   signed into GitHub, run bash install-mac.sh with the CONSUMER key on stdin
-   from a protected file. Rerun after changing relay.ts or consume.mjs.
-4. Inspect commits.log and errors.log under ~/Library/Application Support/VillacanaPlayNotes.
-   To stop, run `launchctl bootout gui/$UID/io.github.daveyboyc.villacana-play-notes`
-   and remove the corresponding LaunchAgents plist to disable login startup.
-
-Hosted requests are capped at 24 MB total and 9 MB per PNG. Quota or connectivity
-errors retain the local copy. Keep the Mac signed in to drain pending uploads.
+- Bundle from the repo root with
+  `node_modules/.bin/esbuild integrations/play-notes-relay/queue.js --bundle --format=esm --minify --outfile=/tmp/villacana-worker.mjs`.
+  Deploy as the module Worker villacana-play-notes. Preserve existing secrets,
+  the DB D1 binding (schema.sql), the PAYLOADS KV binding and the minute cron.
+- Install the private Villacana Play Notes DC GitHub App on this repository only
+  with Contents read/write. Store APP_ID and APP_KEY (base64 PKCS#8 DER) as
+  Worker secrets. Rotate via GitHub App settings and update the Worker before
+  retiring the previous key. Never put either key in Vite or source control.
+- PAIRING is an independent random 32-byte lowercase hex Worker secret.
+  Rotating it requires a new private pairing link for each browser.
+  PLAY_NOTES_RELAY_URL is the public repository variable used in Pages builds.
+- The paired Auto-Sync connection test verifies App access and reads the branch
+  head. Check D1 for rows with NULL receipt and Worker logs for errors. Leave
+  pending payloads intact during incident recovery. No Mac service is needed.
