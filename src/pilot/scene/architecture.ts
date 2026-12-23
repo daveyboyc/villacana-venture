@@ -807,9 +807,20 @@ function annexeShutters(B: Builders, e: EdgeInfo, box: Box6) {
 // The clipping union combines part1 and part5. Restore the upper wall of
 // part5 only where the four traced annexe edges survive clipping intact.
 // Neither the ground footprint nor the collision surface changes.
-const galleryWall = REGISTRY.find(b => b.id==="6165501UF1366N_part5")!.ring.slice(38,42);
+const westRow = REGISTRY.find(b => b.id==="6165501UF1366N_part5")!.ring;
+const galleryWall = westRow.slice(38,42);
 const annexeFront = REGISTRY.find(b => b.id==="6165501UF1366N_part1")!.ring.slice(3);
 const sameCorner = (a:P2,b:P2) => a[0]===b[0] && a[1]===b[1];
+
+// IMG_2204 x551–819, IMG_2206 x1304–1599 and the flat roof recorded
+// above the blue shade in north_pool_frontages.json. The generated
+// gable on the alley return crossed the face of the shutter parapet.
+// Carry the existing coping around edges 32–36 to the iron balcony.
+function westParapet(e:EdgeInfo) {
+  for(let i=32;i<=36;i++)
+    if(sameCorner(e.p,westRow[i]) && sameCorner(e.q,westRow[i+1])) return true;
+  return false;
+}
 
 // Align the provisional landing with the adjacent iron balcony sill.
 // Both roof photographs show a common vertical offset across the row.
@@ -1552,7 +1563,7 @@ export function buildArchitecture(M: Mats): Architecture {
         }
         if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
-        } else if (greyShadeHost(e) || blueBay(e) || westIronBay(e)) parapet(B,e);
+        } else if (greyShadeHost(e) || westParapet(e) || westIronBay(e)) parapet(B,e);
         else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
         } else if (upper === "loggia") gardenLoggia(B, e);

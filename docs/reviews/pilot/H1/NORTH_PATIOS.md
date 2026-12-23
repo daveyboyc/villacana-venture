@@ -132,3 +132,11 @@ V held the fourth trial. The overhang reads correctly, but the flowering return 
 * Filter the short lawn texture with the projected footprint. Estimate low-sun reflected light on the upper courtyard timber only, weighting vertical surfaces facing the courtyard. Preserve direct light, exposure, plaster, the pool and the shadowed soffit. No golden photograph is available at these eye positions.
 
 The four earlier passes used paired control and candidate renders. The fourth paired circuit used #466 225aaf27, both lighting presets, and one sample per second before the southern tip correction. It is motion evidence for that version only. Repeat an uncut visual walk on the exact review candidate before considering the photographic gate. Both the physical handset review and independent final review remain outstanding.
+
+### Sixth round · striped bay parapet and flowering tips
+
+The fifth paired review scored NP4 7.0, NP2 6.4 and westPanDetail 6.6 in both presets. WestOblique scored 7.2 midday and 7.0 golden. The awning growth connected and the upper timber became legible at golden hour. V still saw an unsupported triangular eave above NP2 and hard clumps below the gallery.
+
+The source is the generated pitched eave at edge 32, overlapping the end of the neighbouring frontage. IMG_2204 x551–819, IMG_2206 x1304–1599 and the explicit flat roof entry in data/north_pool_frontages.json support continuing the existing parapet along edges 32–36. Do not infer the roof on the opposite gate from these views. The plumbago interior now has a smaller radius. Short stalks carry pale petals outside the leaf mass. Cluster sizes, colours and growth are provisional.
+
+Retain the HOLD. Both photos share a station, and the measured elevation offset is common to adjacent houses. A low oblique showing the upper and lower openings, corner returns, gallery deck and stair together would constrain depth and alignment. Recheck the continuous route and the unchanged #410 and #461 dependencies at the exact paired revision. Keep the slope, boundary, evidence registry and private access unchanged.

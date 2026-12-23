@@ -4336,7 +4336,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // leafy bank at the base of the vine. Estimate interlocking lobes
     // within the strip between the chair backs and the gallery knees.
     // Each stem runs from the soil through the core to the outer tips.
-    const plumbago=mulberry32(22060960);
+    const plumbago=mulberry32(22060960), petals=mulberry32(22060961);
     const base=branch(.54,-.025,.59);
     const white=new THREE.Color(.93,.92,.92);
     for(const [u,h,d,r] of [
@@ -4346,7 +4346,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       [.39,1.57,.63,.188],[.56,1.79,.55,.142]
     ]){
       const centre=cane(base,branch(u,h,d),.012+.018*r);
-      foliageMass(centre.x,centre.y,centre.z,r,.97);
+      foliageMass(centre.x,centre.y,centre.z,r*.78,.93);
       for(let i=0;i<18;i++){
         const a=i*2.4+h*7, y=range(plumbago,-.6,1);
         const spread=r*Math.sqrt(1-y*y)*range(plumbago,1.04,1.38);
@@ -4354,6 +4354,22 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const bloom=h>.55 && plumbago()<(h>1?.48:.21);
         twig(centre,end,yaw+a,range(plumbago,.48,1.54),
           bloom ? (plumbago()<.35 ? white : blue) : undefined);
+        // The earlier heads were hidden inside the clipping mass.
+        // Place a few five-petal florets at the tips of small stalks.
+        // Keep each cluster inside the terminal leaf's swept radius.
+        if (bloom && y>-.35) {
+          const axis=end.clone().sub(centre).normalize();
+          for(let k=0;k<3;k++) {
+            const az=a+k*2.094;
+            const head=end.clone().addScaledVector(axis,.028);
+            head.x+=.021*Math.cos(az);
+            head.z+=.021*Math.sin(az);
+            head.y+=range(petals,-.012,.012);
+            cane(end,head,.0018);
+            place(flowerS,head.x,head.y,head.z,range(petals,.62,1.63),
+              az,range(petals,-.55,.55),range(petals,.022,.037),petals()<.46 ? white : blue);
+          }
+        }
       }
     }
 
