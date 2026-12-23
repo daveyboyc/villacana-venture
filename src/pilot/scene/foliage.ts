@@ -3996,6 +3996,79 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
   gateBorder();
 
+  // IMG_2206 x800–1050 and IMG_2204 x405–825. Young olive tips
+  // rise unevenly out of the existing clipped bank. Leave the flight
+  // open and put taller stems only at the two recorded oleanders.
+  // Append the extra leaves here so earlier plants keep their IDs.
+  {
+    const wood=mulberry32(220654), leaves=mulberry32(220454);
+    const shoot=(p:THREE.Vector3,q:THREE.Vector3,r:number) => {
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,r*.50);
+      return q;
+    };
+    const bud=new THREE.Vector3();
+    const spray=(p:THREE.Vector3,q:THREE.Vector3,bloom=false) => {
+      shoot(p,q,.004);
+      const angle=leaves()*Math.PI*2;
+      const nodes=Math.ceil(5*Math.sqrt(D));
+      for(let i=0;i<nodes;i++) {
+        bud.lerpVectors(p,q,(i+.55)/nodes);
+        for(let k=0;k<3;k++) {
+          const tint=green(leaves,2).multiplyScalar(range(leaves,.86,1.48));
+          tint.r*=1.18;
+          place(leafS,bud.x,bud.y,bud.z,range(leaves,.51,1.83),
+            angle+2.094*k+1.04*i,range(leaves,-.54,.54),range(leaves,.075,.138),tint);
+        }
+      }
+      if(bloom) {
+        const red=new THREE.Color(.85,.046,.068);
+        for(let i=0;i<4;i++) {
+          bud.lerpVectors(p,q,1.-.053*i);
+          place(flowerS,bud.x,bud.y,bud.z,range(leaves,.4,1.6),angle+2.4*i,.18,
+            range(leaves,.023,.035),red.clone().multiplyScalar(range(leaves,.81,1.25)));
+        }
+      }
+    };
+    const {inset,height=.9}=westPlanting;
+    for (const i of westPlanting.edges) {
+      const {len,point}=westEdges[i];
+      // The branches emerge from the opaque hedge core. Keep the
+      // raised cheek and handrail ends free of even the outer tips.
+      const end=len-(i===2 ? .70 : i===8 ? 1.06 : .18);
+      for(let s=i===4 ? .70 : .25;s<end;s+=range(wood,.12,.28)) {
+        const [x,z]=point(s,inset+range(wood,-.16,.16));
+        const p=new THREE.Vector3(x,westPatioY+height-.17,z);
+        const lift=(i===2 && s>.52 ? .31 : .15)*wood();
+        const q=shoot(p,p.clone().add(new THREE.Vector3(.03,.16+lift,.01)),.009);
+        for(let j=0;j<6;j++) {
+          const a=j*2.4+s;
+          spray(q,q.clone().add(new THREE.Vector3(.13*Math.cos(a),range(wood,.04,.19),.13*Math.sin(a))));
+        }
+      }
+    }
+    for(const shrub of poolFronts.shrubs) {
+      if(shrub.kind!=="oleander") continue;
+      const [x,z]=shrub.at, size=shrub.scale!;
+      const root=new THREE.Vector3(x,westPatioY-.02,z);
+      // The photo establishes taller flowering crowns, not individual
+      // branch lengths. Scale the estimated spread with the source.
+      for(let j=0;j<11;j++) {
+        const a=j*2.4;
+        const w=size*range(wood,.06,.36);
+        const joint=shoot(root,new THREE.Vector3(x+w*Math.cos(a),
+          westPatioY+size*range(wood,.89,1.33),z+w*Math.sin(a)),.017);
+        foliageMass(joint.x,joint.y,joint.z,.16*size,1.15);
+        for(let k=0;k<12;k++) {
+          const t=a+k*2.4;
+          const r=size*range(wood,.09,.27);
+          const tip=joint.clone().add(new THREE.Vector3(r*Math.cos(t),
+            size*range(wood,.05,.30),r*Math.sin(t)));
+          spray(joint,tip,wood()<.14);
+        }
+      }
+    }
+  }
+
   // 4. Meshes.
   for(const [m,col] of gateExtras) hedgeS.add(m,col);
   const out = [

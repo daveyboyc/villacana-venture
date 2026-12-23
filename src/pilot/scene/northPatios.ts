@@ -67,7 +67,10 @@ function westTerrace(B: Builders, paving:MeshBuilder) {
       const d = i*stair.tread, y = i*step;
       const last = i===stair.risers-1;
       slab(B.terra,0,width,d,last ? d+.04 : run,y,y+step-(last ? .004 : 0));
-      const n = Math.round(width/step);
+      // IMG_2206 x1050–1128. Preserve the existing step and width. The
+      // warm leading edge fills the top fifth of each course above
+      // roughly square blue and cream tiles. Both sizes are estimates.
+      const n = Math.round(width/(step*.80));
       paving.quadUV(at(0,d-.002,y),at(width,d-.002,y),at(width,d-.002,y+step),at(0,d-.002,y+step),
         [0,0],[n,0],[n,1],[0,1]);
     }
@@ -76,7 +79,12 @@ function westTerrace(B: Builders, paving:MeshBuilder) {
     const yAt=(d:number)=>step+.9+(rise-step)*(d-start)/(finish-start);
     for(const d of [start,run/2,finish]){
       const base=step*Math.min(stair.risers,1+Math.floor(d/stair.tread));
+      // The photographed rail has a plain return. Estimate narrow
+      // fixing shoes and a collar beneath each joint, all on the tread.
       slab(B.ironB,u-.02,u+.02,d-.02,d+.02,base-.004,yAt(d));
+      slab(B.ironB,u-.049,u+.049,d-.05,d+.05,base-.003,base+.012);
+      slab(B.ironB,u-.031,u+.031,d-.031,d+.031,base+.011,base+.037);
+      slab(B.ironB,u-.025,u+.025,d-.025,d+.025,yAt(d)-.067,yAt(d)-.036);
     }
     const rail = B.ironB, r=.0225;
     const section=(d:number)=>[at(u-r,d,yAt(d)-r),at(u+r,d,yAt(d)-r),
@@ -140,17 +148,31 @@ export function northPatioStone() {
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
   s.albedo = brokenStone(wp.xz, length(fwidth(wp.xz)), s.rough, s.height);
-  // Only the six vertical riser faces have tile UVs. Match the
-  // red ground, blue diamonds and cream dots in Inspect's riserTiles.
-  vec2 p=abs(fract(uv)-.5);
-  float w=clamp(length(fwidth(uv))*.42,.01,.4);
+  // Only the six vertical riser faces have tile UVs. IMG_2204 and
+  // 2206 show a fine blue/cream lattice under each terracotta edge.
+  // Filter it towards its mean beyond the pool to avoid sparkling.
+  vec2 tile=uv*vec2(1.,1.25);
+  vec2 p=abs(fract(tile)-.5);
+  vec2 pixel=fwidth(tile);
   if(abs(wn.y)<.5) {
-    float blue=1.-smoothstep(.406-w,.406+w,p.x+p.y);
-    float dots=min(length(p)-.11,length(.5-p)-.14);
-    float seam=.5-max(p.x,p.y);
-    s.albedo=mix(vec3(.392,.038,.024),vec3(.019,.070,.254),blue);
-    s.albedo=mix(s.albedo,vec3(.863,.791,.645),1.-smoothstep(-w,w,min(dots,seam-.014)));
-    s.rough=.55;
+    float w=clamp(.48*length(pixel),.008,.42);
+    float lattice=abs(p.x+p.y-.5);
+    float line=1.-smoothstep(.10-w,.10+w,lattice);
+    float dotMask=1.-smoothstep(.12-w,.12+w,length(p));
+    float grout=1.-smoothstep(.018-w,.018+w,.5-max(p.x,p.y));
+    vec3 glaze=mix(vec3(.035,.083,.188),vec3(.71,.651,.537),max(line,dotMask));
+    glaze=mix(glaze,vec3(.37,.32,.26),grout);
+    glaze=mix(glaze,vec3(.308,.313,.327),smoothstep(.22,.60,length(pixel)));
+    // Shaded joint below a worn clay edge, both integrated over
+    // the pixel footprint even at a grazing viewing angle.
+    float f=max(.008,pixel.y);
+    float edge=clamp(.5+(tile.y-1.)/f,0.,1.);
+    float shadow=clamp(.5+(tile.y-.925)/f,0.,1.)-edge;
+    float wear=clamp(.5+(tile.y-1.19)/f,0.,1.);
+    vec3 clay=mix(vec3(.40,.133,.092),vec3(.54,.196,.12),
+      hash21(vec2(floor(tile.x*.5),floor(wp.y*6.-uv.y+.5))));
+    s.albedo=glaze*(1.-edge-.53*shadow)+clay*edge+vec3(.22,.16,.115)*wear;
+    s.rough=mix(.53,.81,edge);
     s.height=0.;
   }
   return s;

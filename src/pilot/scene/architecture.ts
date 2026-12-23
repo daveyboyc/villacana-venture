@@ -1,4 +1,4 @@
-import { northPatios, northPatioStone, westPatioY } from "./northPatios";
+import { northPatios, northPatioStone, northPatioY, westPatioY } from "./northPatios";
 import { addElenaRepairs, ELENA_EAST_RISE_SCALE } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs, gateTroughs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
@@ -879,6 +879,64 @@ function northPoolShade(B: Builders, blue = false): MeshBuilder {
   return fabric;
 }
 
+// IMG_2205 x463–555 and IMG_2204 x1140–1232. A dark vertical
+// surface behind folded wood is visible either side of the pollard.
+// Use the existing cassette centre and a fraction of its span. Keep
+// the wall intact and the backing opaque until a second station can
+// distinguish shutter, glazing and the depth of the shaded bay.
+function diningScreen(B: Builders, e: EdgeInfo, box: Box6) {
+  const [a,b] = poolFronts.awnings.find(f=>f.id==="np-awning-grey")!.wall;
+  const u = ((a[0]+b[0])*.5-e.p[0])*e.d[0] + ((a[1]+b[1])*.5-e.p[1])*e.d[1];
+  const half = Math.hypot(a[0]-b[0],a[1]-b[1])*.30;
+  const base = northPatioY, top = base+2.21;
+  box(B.glass,u-half,u+half,-.01,.012,base,top);
+  box(B.timberDark,u-.028,u+.028,.008,.052,base,top);
+  box(B.timberDark,u-half,u+half,.008,.05,base,base+.095);
+  box(B.timberDark,u-half,u+half,.008,.05,top-.074,top);
+  box(B.painted,u-half-.08,u+half+.08,-.008,.135,base,base+.031);
+  box(B.painted,u-half-.08,u+half+.08,-.008,.118,top,top+.093);
+  for (const side of [-1,1]) {
+    const jamb = u+side*half;
+    box(B.timberDark,jamb-.04,jamb+.04,-.008,.077,base+.03,top);
+    const leaf = jamb+side*.23;
+    box(B.timberDark,leaf-.184,leaf+.184,-.008,.023,base+.05,top-.02);
+    shutter(B,box,leaf-.184,leaf+.184,base+.05,top-.02,.022);
+    for (const y of [base+.26,top-.26])
+      box(B.ironB,jamb-.054,jamb+.054,.036,.086,y,y+.047);
+  }
+}
+
+// IMG_2205 x250–393. Three projecting courses below the open bank
+// and a separate tapered cap above it. Include the undersides visible
+// from the apron. Keep the low edge clear of the parasol behind its hem.
+function parasolTrim(B: Builders, e: EdgeInfo, u: number, sill: number, head: number) {
+  const moulding = (profile: [number,number,number][]) => {
+    const rings = profile.map(([y,half,depth])=>{
+      const pt = (s:number,d:number): [number,number,number] =>
+        [e.p[0]+e.d[0]*(u+s)+e.n[0]*d,y,e.p[1]+e.d[1]*(u+s)+e.n[1]*d];
+      return [pt(half,depth),pt(-half,depth),pt(-half,-.008),pt(half,-.008)] as const;
+    });
+    const paint = B.painted;
+    const [a,b,c,d] = rings[0];
+    paint.quad(d,c,b,a);
+    for(let i=1;i<rings.length;i++) {
+      const low=rings[i-1], high=rings[i];
+      for(let j=0;j<3;j++) paint.quad(low[j],low[j+1],high[j+1],high[j]);
+    }
+    paint.quad(...rings[rings.length-1]);
+  };
+  moulding([
+    [sill-.45,1.18,.29],[sill-.405,1.18,.29],[sill-.37,1.105,.18],
+    [sill-.27,1.105,.18],[sill-.24,1.18,.295],[sill-.19,1.18,.295],
+    [sill-.16,1.105,.18],[sill-.095,1.105,.18],[sill-.035,1.21,.335],
+    [sill+.009,1.21,.335],
+  ]);
+  moulding([
+    [head+.17,.59,.108],[head+.29,.59,.108],[head+.34,.71,.285],
+    [head+.39,.71,.285],[head+.42,.60,.165],[head+.60,.43,.085],
+  ]);
+}
+
 /** Detail one lane-facing facade edge: ground-floor grilles and doors, upper shutters and balconies, lanterns. */
 function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[]): void {
   const box = edgeBox(e);
@@ -896,6 +954,8 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     // existing outer centres and the random stream for later facades.
     const north = greyShadeHost(e);
     const upperBase = b===0 && north ? 3.62 : 3.4;
+    const undoGround = north && b===0
+      ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),STAINS,IRON_SMOOTH]) : undefined;
     const r = rng();
     if (r < 0.42) {
       windowUnit(B, box, uc, 0.95, 0.85, 1.95);
@@ -913,6 +973,10 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     }
     // Keep every RNG draw so later windows, lamps and planting stay fixed.
     if (e.kind === "pool" && r < 0.78 && rng() < 0.6 && !noPorch) awningOver(B, e, uc - Math.min(1.0, step * 0.42), uc + Math.min(1.0, step * 0.42), 2.45, 1.15);
+    if (undoGround) {
+      undoGround();
+      diningScreen(B,e,box);
+    }
     const undoUpper = north ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),STAINS,IRON_SMOOTH]) : undefined;
     if (twoStorey && e.kind === "pool" && rng() < 0.5) {
       if (noPorch) windowUnit(B, box, uc, .85, upperBase, 5.45);
@@ -957,11 +1021,7 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
           shutter(B,box,Math.min(a,c),Math.max(a,c),upperBase,top,.012,B.timberDark);
         }
       }
-      if (b===2) {
-        box(B.painted,uc-1.19,uc+1.19,0,.31,upperBase-.09,upperBase+.012);
-        box(B.stucco,uc-1.11,uc+1.11,0,.24,upperBase-.43,upperBase-.09);
-        for (const dy of [.26,.45]) box(B.painted,uc-1.16,uc+1.16,0,.28,upperBase-dy,upperBase-dy+.052);
-      }
+      if (b===2) parasolTrim(B,e,uc,upperBase,top);
     }
     if (b % 3 === 1 && rng() < 0.7) carriageLantern(B, box, Math.min(L - 0.3, uc + step * 0.5), 2.25, lanterns, e);
   }

@@ -76,6 +76,24 @@ const views = {
   approach: [-1.35, 0, 240.29, -6],
   return: [10.2, 0, 60.29, -5],
 };
+// NORTH_SWEEP=1 adds two fixed-foot pans to the selected stills. These are
+// sparse wind samples, not frame-rate or continuous movement evidence.
+// Each pan gets its own exposure reset at the first mark only.
+const sweeps = {};
+if (process.env.NORTH_SWEEP === "1") {
+  for (const [name, from, to] of [
+    ["north", worldViews.northPier, worldViews.northRow],
+    ["west", worldViews.westReturn, worldViews.westSteps],
+  ]) {
+    assert.deepEqual(from.slice(0, 2), to.slice(0, 2));
+    for (let i = 0; i <= 16; i++) {
+      const id = name + "Pan" + String(i).padStart(2, "0");
+      const u = (1 - Math.cos(Math.PI * i / 16)) / 2;
+      const pose = from.map((v, k) => v + u * (to[k] - v));
+      sweeps[id] = { pose, index: i };
+    }
+  }
+}
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   if (fs.existsSync(out + "/frames.json")) throw Error("Choose a new output directory for each completed comparison");
@@ -97,9 +115,13 @@ const views = {
       });
       await page.goto(base + "/pilot.html?cam=H1&hud=0&q=" + quality + "&t=" + time);
       await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, { timeout: Number(process.env.PILOT_READY_TIMEOUT_MS || 240000) });
-      for (const id of (process.env.VIEWS || Object.keys(views).join(",")).split(",")) {
-        assert(Object.hasOwn(views, id));
-        const { jpeg, ...row } = await page.evaluate(async ({ id, pose, gate, near, junction }) => {
+      const stills = (process.env.VIEWS ?? Object.keys(views).join(",")).split(",").filter(Boolean);
+      const selected = [...stills, ...Object.keys(sweeps)];
+      assert(selected.length, "No views selected");
+      for (const id of selected) {
+        const pan = sweeps[id];
+        assert(pan || Object.hasOwn(views, id));
+        const { jpeg, ...row } = await page.evaluate(async ({ id, pose, gate, near, junction, index }) => {
           const { findHero } = await import("/src/pilot/area.ts");
           const { G } = await import("/src/pilot/render/globals.ts");
           const { WALK, RAMP, GATE } = await import("/src/pilot/scene/site.ts");
@@ -110,7 +132,7 @@ const views = {
           const fovs = { down2265: 74, gardenFit: 56, junction2800: 2 * Math.atan(800 / 1235) * 180 / Math.PI };
           camera.fov = fovs[id] ?? (near ? 62 : h.fov);
           camera.updateProjectionMatrix();
-          goHero(h);
+          if (!index) goHero(h);
           if (pose) {
             const [a, c, yaw, pitch, eye = 1.62] = pose;
             const [x, z] = junction ? [a, c] : toWorld(gate ? GATE : near ? RAMP : WALK, a, c);
@@ -120,17 +142,18 @@ const views = {
           if ((junction || near || gate) && world.sections?.update(player.x,player.z,false)) pipeline.renderer.shadowMap.needsUpdate = true;
           player.apply(camera, 0, 0);
           scene.children.find(o => o.renderOrder === -1000).position.copy(camera.position);
-          G.uTime.value = 5;
-          pipeline.exposure.reset();
+          const seconds = 5 + (index ?? 0) * .5;
+          G.uTime.value = seconds;
+          if (!index) pipeline.exposure.reset();
           const gl = pipeline.renderer.getContext();
-          pipeline.render(scene, camera, { time: 5, dt: 1 / 60 });
+          pipeline.render(scene, camera, { time: seconds, dt: index ? .5 : 1 / 60 });
           gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
           if (gl.isContextLost()) throw Error("WebGL context lost");
-          return { id, time: store.value.time, quality: store.value.quality,
+          return { id, ...(index === undefined ? {} : { seconds, wind: G.uWind.value }), time: store.value.time, quality: store.value.quality,
             xyz: camera.position.toArray(), yaw: player.yaw * 180 / Math.PI,
             pitch: player.pitch * 180 / Math.PI, fov: camera.fov,
             jpeg: gl.canvas.toDataURL("image/jpeg", 0.94).split(",")[1] };
-        }, { id, pose: views[id], gate: Object.hasOwn(gateViews, id), near: Object.hasOwn(rampViews, id), junction: Object.hasOwn(worldViews, id) });
+        }, { id, pose: pan?.pose ?? views[id], index: pan?.index, gate: Object.hasOwn(gateViews, id), near: Object.hasOwn(rampViews, id), junction: !!pan || Object.hasOwn(worldViews, id) });
         assert.equal(row.time, time);
         assert.equal(row.quality, quality);
         assert.deepEqual(errors, []);
