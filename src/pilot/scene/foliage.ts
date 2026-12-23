@@ -2083,7 +2083,39 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tree(-147.2, 42.8, 4.2, 2.4, true);
   tree(-168.46, 11.7, 6.0, 3.4, false);
   tree(-163.0, 15.9, 5.2, 3.0, false);
-  tree(-175.35, 7.0, 4.4, 3.0, true);
+  // IMG_2204/2205, o12. Use the axes and radii of build_gnarled_pollard
+  // in scripts/build_north_pool_kit.py. Keep the recorded foot and 25°
+  // turn. The grey shade must remain retracted clear of these forks.
+  {
+    const x = -175.35, z = 7, yaw = 25*Math.PI/180;
+    const point = (u:number,y:number,v:number) => new THREE.Vector3(
+      x + u*Math.cos(yaw) + v*Math.sin(yaw), y, z - u*Math.sin(yaw) + v*Math.cos(yaw));
+    const limb = (axis:[number,number,number,number][]) => {
+      const path = axis.map(([u,y,v]) => point(u,y,v));
+      for (let i=1; i<path.length; i++) {
+        const p = path[i-1], q = path[i], r = axis[i][3];
+        trunk(p.x,p.y,p.z,q.x,q.y,q.z,axis[i-1][3],r);
+        trunks.push(new THREE.SphereGeometry(r,10,8).translate(q.x,q.y,q.z));
+      }
+    };
+    limb([[0,-.06,0,.24],[.03,.35,.02,.18],[.06,.8,.04,.16],[.04,1.25,.02,.15],[.02,1.65,0,.17]]);
+    limb([[.02,1.55,0,.14],[-.16,1.95,.04,.125],[-.36,2.4,.08,.11],[-.54,2.85,.1,.12],[-.62,3.05,.11,.135]]);
+    limb([[-.30,2.25,.06,.085],[-.48,2.48,-.10,.075],[-.62,2.68,-.18,.09]]);
+    limb([[.02,1.55,0,.145],[.18,2,-.02,.13],[.32,2.5,-.05,.115],[.45,2.98,-.04,.125],[.54,3.28,-.02,.14]]);
+    limb([[.28,2.38,-.04,.09],[.18,2.75,.14,.08],[.14,3.02,.22,.095]]);
+    // Sparse new shoots on the three live cuts, with no leafy crown.
+    const buds = mulberry32(122205);
+    for (const [u,y,v,r] of [[-.62,3.05,.11,.135],[.54,3.28,-.02,.14],[.14,3.02,.22,.095]]) {
+      const p = point(u,y,v);
+      for (let j=0; j<16; j++) {
+        const a = j*2.4;
+        place(leafS,p.x+r*.68*Math.cos(a),p.y+r*.68,p.z+r*.68*Math.sin(a),
+          range(buds,.2,1.4),a,0,range(buds,.07,.14),green(buds,2));
+      }
+    }
+    obstacles.push({ x, z, r:.3 });
+    emitters.push({ x, z, kind:"cicada" });
+  }
   // IMG_2286, 2540: only the canopy rises above the CALLE ELENA
   // wall. Provisional garden stem, 1.10 m behind its centreline.
   const signFork=tree(-158.37, 62.56, 4.0, 2.2, true, true);
