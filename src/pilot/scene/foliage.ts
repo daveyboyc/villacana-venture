@@ -1847,7 +1847,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // IMG_2540, 2328 and 2464. The pollard behind the Elena plaques
     // branches above the coping. Provisional fork and underside clearance.
     if (overLane) fork.y = 2.69;
-    trunk(x, overLane ? -.02 : 0, z, fork.x, fork.y, fork.z, 0.16, 0.11);
+    trunk(x, overLane || northLawnTree ? -.02 : 0, z, fork.x, fork.y, fork.z, 0.16, 0.11);
     const limbs = pollard ? 6 : 5;
     for (let k = 0; k <= limbs; k++) {
       const angle = k * 2 * Math.PI / limbs + range(wood, -0.25, 0.25);
