@@ -1,3 +1,5 @@
+import terraces from "../../../../data/raised_terraces.json";
+import gardenPlan from "../../../../data/ground_plan_north_pool.json";
 import northFrontages from "../../../../data/north_pool_frontages.json";
 import garden from "../../../../data/cervantes_garden_door.json";
 import walkway from "../../../../data/elena_walkway.json";
@@ -11,6 +13,31 @@ import * as THREE from "three";
 import { pilotMaterial } from "./common";
 import { G } from "../globals";
 import { ELENA_SIDES, RAMP, RISERS, THRESHOLD, WALK, WALK_FLOOR, WALK_HW } from "../../scene/site";
+
+// IMG_2206, x810–1210. Broken limestone meets the retaining wall and
+// the bottom riser. The pool mask ends at x=-189, before the stair.
+// Join the two registered curves at grade without rescaling the pool
+// atlas. Both runs decrease in z and overlap the existing stone band.
+function westPavingEdge(points: number[][]) {
+  return points.slice(1).reduce((previous, [x,z], i) => {
+    const [a,b] = points[i];
+    return `(${previous} + ${gl(+(x-a).toFixed(4))} * westRamp(${gl(b)},${gl(z)},p.y))`;
+  },gl(points[0][0]));
+}
+const westFace = terraces.terraces.find(t => t.id === "north-pool-west-terrace")!.outline.slice(0,10);
+const pathPlan = gardenPlan.surfaces.find(s => s.id === "north-pool-lawn-path")!;
+const westPath = pathPlan.lines![0].slice(7,17);
+// Offset each wall segment along its outward normal, joining adjacent
+// lines at their intersection. Compute once, outside the fragment loop.
+const normals = westFace.slice(1).map(([x,z],i)=>{
+  const dx=x-westFace[i][0], dz=z-westFace[i][1], len=Math.hypot(dx,dz);
+  return [-dz/len,dx/len];
+});
+const westVerge = westFace.map(([x,z],i)=>{
+  const [a,b]=normals[Math.max(0,i-1)], [c,d]=normals[Math.min(i,normals.length-1)];
+  const r=pathPlan.width!/(1+a*c+b*d);
+  return [x+r*(a+c),z+r*(b+d)];
+});
 
 /** Walkway frame (origin, along) for the stucco's floor-height lookup. */
 const WALK_FRAME = new THREE.Vector4(WALK.ox, WALK.oz, WALK.ax, WALK.az);
@@ -985,6 +1012,9 @@ uniform vec4 uMatA[${limits.mats}];
 ${poolLookup}
 uniform vec4 uDeck;
 
+float westRamp(float startZ, float endZ, float z){
+  return clamp((startZ-z)/(startZ-endZ),0.,1.);
+}
 vec3 lawn(vec2 p, out float rough, out float h){
   float n = fbm2(p * 0.8);
   float blades = mix(0.3, vnoise2(p * vec2(160.0, 40.0)) * vnoise2(p * vec2(40.0, 170.0)), resolved(0.02));
@@ -1085,6 +1115,34 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   }
   if (!middle && plan.g > 0.12 && kind < 0.5) kind = 4.0;
   if (!middle && plan.r > 0.12 && plan.r < 0.45) kind = 5.0;
+  float westDistance = 10.;
+  float westWear = 0.;
+  // IMG_2206. Retain the recorded 1.30 m path width perpendicular
+  // to the wall. Blend its grass edge back to the atlas at both ends.
+  // Only the local finish is estimated, never the navigation surface.
+  if (p.x < -179. && p.x > -191. && p.y >= 11.25 && p.y <= 24.6 && abs(wp.y)<.001) {
+    float wallX = ${westPavingEdge(westFace)};
+    float pathX = ${westPavingEdge(westPath)};
+    float vergeX = ${westPavingEdge(westVerge)};
+    float blend = smoothstep(11.25,14.5,p.y)*(1.-smoothstep(21.6,24.6,p.y));
+    float limit = mix(pathX+1.2,vergeX,blend);
+    // Scatter only the outer edge. Keep stone continuous at the riser.
+    float nick = .054*(vnoise2(p*8.)-.5)+.023*(vnoise2(p*25.)-.5);
+    limit += nick*blend;
+    westDistance = p.x-limit;
+    westWear = 1.-smoothstep(.53,.64,limit-pathX);
+    if (p.x >= wallX-.04 && (p.x <= pathX || kind == 5.)) {
+      kind = p.x <= limit ? 5. : 4.;
+    }
+  }
+  // The stone curves back into the southbound trace at the last
+  // measured wall corner. Keep the untraced garden beyond it open.
+  // Round the end of the infill rather than cutting it off square.
+  if (p.y>24.6 && p.y<26.24 && p.x> -190.49 && p.x< -186.65 && abs(wp.y)<.001) {
+    float along = clamp((p.x+190.45)/3.05,0.,1.);
+    float curve = 24.6+1.52*sqrt(max(0.,along*(2.-along)));
+    if (p.y<=curve) kind=5.;
+  }
   if (plan.g > 0.5) kind = 3.0;
   // IMG_2974 / 2201 / 2363. The arch and paving axes diverge.
   // Continue the aggregate to the patio wall and opposite troughs
@@ -1671,6 +1729,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
         clamp(.15+straw+.51*stems+.42*wear,0.,1.));
       cut *= max(.29,1.+.16*clump+.27*shoot+.52*tip+.65*fibre+1.06*stems);
       turf = mix(turf,cut,pump);
+      // Pale, threadbare tufts meet the limestone. Estimated wear
+      // remains within a hand span and breaks up in sheltered patches.
+      float foot = westWear*(1.-smoothstep(.015,.16+.11*clump,abs(westDistance)));
+      turf = mix(turf,vec3(.345,.278,.141)*(.91+.47*shoot+.32*tip),
+        foot*smoothstep(.17,.72,dry+.39*clump+.15*shoot));
       c = mix(c,turf,gardenTurf);
       h = mix(h,.002+.003*clump+.003*shoot+.002*tip-.002*wear,gardenTurf);
     }
@@ -2003,6 +2066,12 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     * (1.-smoothstep(2.45,2.7,wp.y));
   c = mix(c, c * .34 + vec3(.036,.012,.005),door);
   s.albedo = c;
+  // IMG_2206. Dark stained west shutters and the shadowed recess
+  // glimpsed through each louvre. Preserve the other timber finishes.
+  if (vPSeed>9.5 && vPSeed<11.5) {
+    s.albedo *= vec3(.48,.42,.44);
+    if (vPSeed>10.5) s.ao=.36;
+  }
   // The garden door still encodes its inset board heights as negative seeds.
   // Vertical UVs start at the absolute base height. The channels between
   // boards catch less light than the surrounding stile and rail edges.

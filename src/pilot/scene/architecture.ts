@@ -752,10 +752,7 @@ function westLozenge(e: EdgeInfo, u:number, y:number, out:number) {
   }
 }
 
-// IMG_2204/2206. The pilot combines the annexe and the upper storey.
-// Dress only the two existing 850 mm lights above the private stair.
-// The northern neighbour carries the segmental head and ironwork.
-// Retain the present roof, floor, supports and closed wall in both bays.
+// IMG_2204/2206. Keep both closed ground lights on part1 edge 4.
 function westAnnexe(e: EdgeInfo) {
   return e.p[0]===-191.19 && e.p[1]===14.76 && e.q[0]===-193.54 && e.q[1]===16.05;
 }
@@ -774,10 +771,14 @@ function annexeShutters(B: Builders, e: EdgeInfo, box: Box6) {
   // shutters, with the normal facing down into the terrace.
   const underside = (a:number,b:number,back:number,lip:number,y:number) =>
     B.painted.quad(pt(a,back,y),pt(a,lip,y),pt(b,lip,y),pt(b,back,y));
-  underside(e.len/2-.85,e.len/2+.85,0,.55,3.20);
+
+  // The recessed backing is darker than the projecting timber leaves.
+  const originalSeed=B.timberDark.seed;
   for(const along of [.4,2.3]) {
     const mid = Math.min(Math.max(along,half),e.len-half);
+    B.timberDark.seed=11;
     box(B.timberDark,mid-light,mid+light,-.006,.028,floor,top);
+    B.timberDark.seed=10;
     for(const side of [-1,1]) {
       const u=mid+side*light*.5;
       shutter(B,box,u-light*.5+.004,u+light*.5-.004,floor+.024,top-.018,.026,B.timberDark);
@@ -787,7 +788,7 @@ function annexeShutters(B: Builders, e: EdgeInfo, box: Box6) {
     }
     box(B.painted,mid-outside,mid+outside,-.006,.132,floor,floor+.025);
     // A segmental mask covers the shutter corners. The pilot has
-    // 2.20 m to the underside of its upper balcony at the inner jambs.
+    // 2.26 m to the underside of its upper balcony at the inner jambs.
     const arc=(u:number)=>top-.105*((u-mid)/light)**2;
     for(let i=0;i<16;i++) {
       const a=mid-light+i*light/8, b=a+light/8;
@@ -798,26 +799,174 @@ function annexeShutters(B: Builders, e: EdgeInfo, box: Box6) {
     box(B.painted,mid-outside,mid+outside,-.006,.145,top+.075,top+.115);
     underside(mid-outside,mid+outside,.11,.145,top+.075);
   }
+  B.timberDark.seed=originalSeed;
+}
+
+// The clipping union combines part1 and part5. Restore the upper wall of
+// part5 only where the four traced annexe edges survive clipping intact.
+// Neither the ground footprint nor the collision surface changes.
+const galleryWall = REGISTRY.find(b => b.id==="6165501UF1366N_part5")!.ring.slice(38,42);
+const annexeFront = REGISTRY.find(b => b.id==="6165501UF1366N_part1")!.ring.slice(3);
+const sameCorner = (a:P2,b:P2) => a[0]===b[0] && a[1]===b[1];
+
+// Align the provisional landing with the adjacent iron balcony sill.
+// Both roof photographs show a common vertical offset across the row.
+const gallerySoffit = 3.26;
+function westGallery(B:Builders, H:number) {
+  const bottom=gallerySoffit, floor=bottom+.14;
+  const frame = (p:P2,q:P2) => {
+    const len=Math.hypot(q[0]-p[0],q[1]-p[1]);
+    const d:P2=[(q[0]-p[0])/len,(q[1]-p[1])/len];
+    const n:P2=[d[1],-d[0]];
+    return {p,q,d,n,len,H,kind:"pool" as const};
+  };
+  const [right,p,q,left]=galleryWall;
+  for (const e of [frame(right,p),frame(p,q),frame(q,left)]) {
+    B.stucco.quad([e.q[0],bottom,e.q[1]],[e.p[0],bottom,e.p[1]],
+      [e.p[0],H,e.p[1]],[e.q[0],H,e.q[1]]);
+    parapet(B,e);
+  }
+  const e=frame(p,q), box=edgeBox(e);
+  const xy=(u:number,v:number):P2=>[p[0]+u*e.d[0]+v*e.n[0],p[1]+u*e.d[1]+v*e.n[1]];
+  const pt=(u:number,v:number,y:number):[number,number,number]=>{
+    const [x,z]=xy(u,v);
+    return [x,y,z];
+  };
+  const underside=(m:MeshBuilder,a:number,b:number,c:number,d:number,y:number)=>
+    m.quad(pt(a,c,y),pt(a,d,y),pt(b,d,y),pt(b,c,y));
+  // Carry the soffit to both returns, including the shallow overhang
+  // beyond part1. The rail follows the straight edge in IMG_2206.
+  const deck=[right,p,q,left,xy(4.18,1.94),xy(.045,1.94)];
+  B.painted.horizontal(deck,bottom,false);
+  B.terra.horizontal(deck,floor);
+  for(let i=3;i<deck.length;i++) {
+    const [x,z]=deck[i], [u,v]=deck[(i+1)%deck.length];
+    B.painted.quad([x,bottom,z],[u,bottom,v],[u,floor,v],[x,floor,z]);
+  }
+  // IMG_2204 x277 and x438. The projecting annexe leaves little
+  // depth for the knees. Seat one on the outer jamb and the other
+  // on the next wall segment. Their rake and section are provisional.
+  const knee=(wall:EdgeInfo,foot:number,head:number,seat:number,lip:number)=>{
+    const ring=(u:number,y:number,back:number,out:number)=>
+      [[u-.036,back],[u+.036,back],[u+.036,out],[u-.036,out]].map(([s,d]):[number,number,number]=>
+        [wall.p[0]+s*wall.d[0]+d*wall.n[0],y,wall.p[1]+s*wall.d[1]+d*wall.n[1]]);
+    const base=ring(foot,bottom-.72,seat+.021,seat+.067);
+    const cap=ring(head,bottom,lip-.021,lip);
+    const wood=B.timberDark;
+    const footPad=ring(foot,bottom-.774,seat,seat+.067);
+    edgeBox(wall)(wood,foot-.036,foot+.036,seat,seat+.067,bottom-.774,bottom-.72);
+    wood.quad(footPad[0],footPad[3],footPad[2],footPad[1]);
+    wood.quad(base[0],base[3],base[2],base[1]);
+    wood.quad(cap[0],cap[1],cap[2],cap[3]);
+    for(let i=0;i<4;i++) {
+      const j=(i+1)%4;
+      wood.quad(base[i],base[j],cap[j],cap[i]);
+    }
+  };
+  knee(frame(annexeFront[1],annexeFront[2]),.0625,.306,.11,.173);
+  knee(frame(annexeFront[2],annexeFront[3]),1.24,1.046,0,.203);
+  // IMG_2206. A thin red nosing sits above the white fascia.
+  box(B.eaveClay,.045,4.18,1.936,1.965,floor-.024,floor+.021);
+  underside(B.eaveClay,.045,4.18,1.936,1.965,floor-.024);
+  // facade_kit.json, part5 edge 39. Set the two dark louvred
+  // openings on the registered centres behind the timber gallery.
+  for(const mid of [1,2.8]) {
+    const top=floor+2.04;
+    box(B.timberDark,mid-.47,mid+.47,-.003,.027,floor,top);
+    for(const side of [-1,1]) {
+      const u=mid+.235*side;
+      shutter(B,box,u-.231,u+.231,floor+.015,top-.012,.026,B.timberDark);
+      box(B.timberDark,u-.23,u+.23,.059,.072,floor+.86,floor+.919);
+      const jamb=mid+side*.5;
+      box(B.painted,jamb-.03,jamb+.03,0,.081,floor,top+.06);
+    }
+    box(B.painted,mid-.47,mid+.47,0,.081,top,top+.06);
+    underside(B.painted,mid-.47,mid+.47,.027,.081,top);
+  }
+  // IMG_2204 x274/351/426. The upright count and two runs of
+  // balusters are visible. Depth, section and slope are estimates.
+  const posts=[.30,2,3.81], front=1.82;
+  const beam=floor+2.08, roofBack=floor+2.70, roofFront=floor+2.22, depth=2.06;
+  const height=(v:number)=>roofBack+(roofFront-roofBack)*v/depth;
+  const low=floor+.055, high=floor+.83;
+  for(const u of posts)
+    box(B.timberDark,u-.053,u+.053,front-.053,front+.053,floor,beam);
+  const rail=(a:number,b:number,c:number,d:number)=>{
+    for(const y of [low,high]) {
+      box(B.timberDark,a,b,c,d,y,y+.053);
+      underside(B.timberDark,a,b,c,d,y);
+    }
+    for(let i=1;i<=9;i++) {
+      const u=d-c>b-a ? (a+b)/2 : a+(b-a)*i/10;
+      const v=d-c>b-a ? c+(d-c)*i/10 : (c+d)/2;
+      box(B.timberDark,u-.019,u+.019,v-.019,v+.019,low+.053,high);
+    }
+  };
+  for(let i=1;i<posts.length;i++)
+    rail(posts[i-1]+.053,posts[i]-.053,front-.032,front+.032);
+  for(const u of [posts[0],posts[2]]) rail(u-.032,u+.032,0,front-.053);
+  const a=.18,b=3.96;
+  // At eye height the exposed underside dominates. Carry the roof pitch
+  // through both verges, the leading beam seat and the timber rafters.
+  const under=(v:number)=>height(v)-.08;
+  const pitched=(m:MeshBuilder,x:number,z:number,back:number,lip:number,
+      top:(v:number)=>number,base:(v:number)=>number)=>{
+    const corners=[[x,back],[z,back],[z,lip],[x,lip]];
+    const t=corners.map(([u,v])=>pt(u,v,top(v)));
+    const l=corners.map(([u,v])=>pt(u,v,base(v)));
+    if(m===B.roof) B.roof.quad(t[0],t[1],t[2],t[3]);
+    // Timber is bedded against the soffit, without a coplanar top.
+    const finish=m===B.roof ? B.painted : m;
+    finish.quad(l[0],l[3],l[2],l[1]);
+    for(let i=0;i<4;i++) {
+      const j=(i+1)%4;
+      finish.quad(l[i],l[j],t[j],t[i]);
+    }
+  };
+  pitched(B.roof,a,b,0,depth,height,under);
+  pitched(B.timberDark,a,b,front-.07,front+.07,under,()=>beam);
+  for(let i=0;i<7;i++) {
+    const u=posts[0]+(posts[2]-posts[0])*i/6;
+    const base=(v:number)=>under(v)-.082;
+    pitched(B.timber,u-.043,u+.043,0,front-.07,under,base);
+    pitched(B.timber,u-.043,u+.043,front+.07,depth-.018,under,base);
+  }
+  // IMG_2204. Eighteen hollow clay rolls at the 210 mm roof repeat.
+  // Sweep the inner surface back up the pitch and close each cut lip.
+  for(let i=0;i<18;i++) {
+    const mid=a+(i+.5)*.21;
+    const lip=depth+.096+.008*Math.sin(4.1*i);
+    const tile=(k:number,v:number,wall=0)=>{
+      const t=Math.PI*k/8;
+      return pt(mid-(.098-wall)*Math.cos(t),v,height(v)-.012+(.089-wall)*Math.sin(t));
+    };
+    for(let k=0;k<8;k++) {
+      const l=tile(k,lip),r=tile(k+1,lip);
+      const li=tile(k,lip,.021),ri=tile(k+1,lip,.021);
+      const back=depth-.25;
+      B.eaveClay.quad(tile(k,back),tile(k+1,back),r,l);
+      B.eaveClay.quad(li,ri,tile(k+1,back,.021),tile(k,back,.021));
+      B.eaveClay.quad(l,r,ri,li);
+      B.eaveClay.quad(tile(k,back,.021),tile(k+1,back,.021),tile(k+1,back),tile(k,back));
+    }
+    for(const k of [0,8]) {
+      const edge=tile(k,lip),inner=tile(k,lip,.021);
+      const end=tile(k,depth),inside=tile(k,depth,.021);
+      if(k===0) B.eaveClay.quad(end,edge,inner,inside);
+      else B.eaveClay.quad(inside,inner,edge,end);
+    }
+  }
 }
 
 function westStairFinish(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
   const iron = e.p[0]===-189.03 && e.p[1]===12.63 && e.q[0]===-191.57 && e.q[1]===14.07;
-  const wood = westAnnexe(e);
-  if(!iron && !wood) return;
+  if(!iron) return;
   const sill=3.4, head=5.45;
   box(B.timberDark,mid-.424,mid+.424,.016,.039,sill,head);
   for(const side of [-1,1]) {
     const u=mid+side*.212;
     shutter(B,box,u-.206,u+.206,sill+.008,head-.006,.038,B.timberDark);
     box(B.timberDark,u-.204,u+.204,.071,.081,sill+1.29,sill+1.35);
-  }
-  if(wood) {
-    // Capping and edge stain over the existing guard and slab.
-    box(B.timberDark,mid-.863,mid+.863,.488,.554,4.211,4.279);
-    box(B.timberDark,mid-.85,mid+.85,.536,.563,3.261,3.302);
-    for(const d of [-.85,.85])
-      box(B.timberDark,mid+d-.021,mid+d+.021,0,.488,4.211,4.279);
-    return;
   }
   // A shallow applied arch masks the top corners of the shutter.
   // Stop short of the soffit. The full hood conflicts with this roof.
@@ -1081,7 +1230,7 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
       if (annexe) annexeShutters(B,e,box);
       else diningScreen(B,e,box);
     }
-    const undoUpper = north ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),STAINS,IRON_SMOOTH]) : undefined;
+    const undoUpper = north || annexe ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),STAINS,IRON_SMOOTH]) : undefined;
     if (twoStorey && e.kind === "pool" && rng() < 0.5) {
       if (noPorch) windowUnit(B, box, uc, .85, upperBase, 5.45);
       else timberBalcony(B, e, uc, 3.3, Math.min(1.9, step * 0.8));
@@ -1292,8 +1441,15 @@ export function buildArchitecture(M: Mats): Architecture {
       const want = i === 0 ? area > 0 : area < 0;
       return want ? ring : ring.slice().reverse();
     });
+    const outerRing=rings[0];
+    const start=outerRing.findIndex(p=>sameCorner(p,galleryWall[0]));
+    const gallery=start>=0 && [...annexeFront,galleryWall[3]].every((p,i)=>
+      sameCorner(p,outerRing[(start+i)%outerRing.length]));
+    if(gallery) westGallery(B,H);
     for (const ring of rings) {
       for (let i = 0; i < ring.length; i++) {
+        const belowGallery=gallery && ring===outerRing && (i-start+ring.length)%ring.length<annexeFront.length;
+        const wallTop=belowGallery ? gallerySoffit : H;
         const p = ring[i];
         const q = ring[(i + 1) % ring.length];
         const dx = q[0] - p[0];
@@ -1307,7 +1463,7 @@ export function buildArchitecture(M: Mats): Architecture {
         const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
         const upper = gardenUpper(p,q);
         if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
-        else finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
+        else finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], wallTop, p[1]], [q[0], wallTop, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
@@ -1362,7 +1518,7 @@ export function buildArchitecture(M: Mats): Architecture {
           detailFacade(B, e, rng, lanterns);
           if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), shadeHost: greyShadeHost(e) });
         }
-        if (i < 0 || ring !== rings[0]) {
+        if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
         } else if (greyShadeHost(e) || blueBay(e)) parapet(B,e);
         else if (pitched || kind === "lane" || kind === "pool") {
@@ -1381,7 +1537,9 @@ export function buildArchitecture(M: Mats): Architecture {
     }
     // roof cap
     try {
-      B.painted.horizontal(rings[0], H, true, undefined, rings.slice(1));
+      const cap=gallery ? galleryWall.slice(0,3)
+        .concat([...outerRing.slice(start), ...outerRing.slice(0,start)].slice(annexeFront.length)) : outerRing;
+      B.painted.horizontal(cap, H, true, undefined, rings.slice(1));
     } catch {
       /* degenerate */
     }

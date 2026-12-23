@@ -2571,6 +2571,57 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const oldNorthRow = discardPlant();
   hedgeRow(DECK.x0 + 1.2, DECK.z0 + 0.5, DECK.x1 - 3.0, DECK.z0 + 0.5, 0.8, 0.6);
   oldNorthRow();
+  // IMG_2206 x800–1050 and IMG_2204 x405–825. The west bank is
+  // clipped in separate bushes. Shape both the casting mass and leaf
+  // envelope together, leaving the measured breaks beside the steps.
+  // Estimated lobes are broadest on the oleander side of the flight.
+  const westBank = (edge:number, start:number, end:number) => {
+    const {point,rise,dx,dz}=westEdges[edge];
+    const {inset,depth=.7,height=.9}=westPlanting;
+    const width=end-start;
+    const phase=2.31*edge;
+    const crown=(s:number) => {
+      const u=s+phase;
+      return height + .047*Math.sin(4.1*u) + .039*Math.sin(7.6*u+phase)
+        + .024*Math.sin(15.1*u) + (edge>=4 ? .047 : 0);
+    };
+    // Local z is positive towards the pool. Roll the top over the face
+    // and pull the roots back behind the coping, with isolated sprays
+    // reaching over the lip. Preserve the patio-side planting limit.
+    const front=(s:number,t:number) => depth*.41
+      + Math.sin(Math.PI*t)*(.072+.044*Math.sin(5.1*s+phase)+.021*Math.cos(12*s+3*t))
+      - .072*t**6;
+    const core=new THREE.BoxGeometry(width,1,1,Math.ceil(width/.14),5,4);
+    const pos=core.getAttribute("position");
+    for(let i=0;i<pos.count;i++){
+      const s=pos.getX(i)+width/2+start, t=pos.getY(i)+.5, side=pos.getZ(i)*2;
+      const reach=side>0 ? front(s,t) : depth*.41-.039*t**5;
+      pos.setY(i,t*(crown(s)-.044-.072*side**4));
+      pos.setZ(i,side*reach);
+    }
+    core.computeVertexNormals();
+    core.rotateY(-Math.atan2(dz,dx));
+    const [x,z]=point((start+end)/2,inset);
+    cores.push(core.translate(x,rise,z));
+    // Keep the previous leaf count and wind IDs. Vary the tint by bush
+    // rather than tinting every blade independently. Lower shoots stay
+    // dark in the core, while the top growth catches the open sky.
+    const leaves=mulberry32(2206000+edge);
+    for(let k=0;k<width*650*D;k++) {
+      const s=range(leaves,start,end), side=leaves();
+      const top=side<.32, t=top ? 1 : range(leaves,.14,.98);
+      const d=top ? range(leaves,-1,1) : side<.86 ? 1 : -1;
+      const u=d*(d>0 ? front(s,t) : depth*.41-.039*t**5);
+      const [x,z]=point(s,inset-u-range(leaves,-.012,.049));
+      const h=t*(crown(s)-.072*d**4)+range(leaves,-.032,.021);
+      const flush=.5+.30*Math.sin(3.8*s+phase)+.20*Math.sin(10.9*s+phase);
+      const tone=green(leaves,leaves()<.13+.52*flush ? 2 : 1);
+      tone.r*=1.23+.32*flush;
+      tone.g*=.68+.21*flush;
+      tone.multiplyScalar((.54+.68*t)*(.68+.69*flush));
+      place(hedgeS,x,rise+h,z,leaves()*6,k*2.4,leaves()*6,range(leaves,.064,.110),tone);
+    }
+  };
   for (const [hedge,edges] of [[patioHedge,northEdges],[westPlanting,westEdges]] as const) {
     const west = edges===westEdges;
     const shoots = mulberry32(west ? 22062204 : 22052204);
@@ -2583,6 +2634,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const start = a+(west && edge===4 ? .48 : a>0 ? .12 : edge===0 ? .15 : -.08);
         const end = b-(west ? edge===2 ? .48 : edge===8 ? .84 : -.08
           : b<len || edge===1 ? .12 : edge===6 ? .15 : -.08);
+        if(west) { westBank(edge,start,end); continue; }
         const [x,z] = point((start+end)/2,inset);
         const core = new THREE.BoxGeometry(end-start,height-.075,depth-.12);
         core.rotateY(-Math.atan2(dz,dx));
@@ -4153,6 +4205,123 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const y=h+range(tip,.08,.23);
           spray(q,stem(range(tip,.43,.55),range(tip,-.21,.21),y));
         }
+      }
+    }
+  }
+
+  // IMG_2204 x405–825 and IMG_2206 x800–1050. Sparse, weighted
+  // shoots interrupt the line of the cap. Each forks from the planted
+  // core and bends outside the lip before dropping over the plaster.
+  // Keep this extra growth after the older batches to preserve wind IDs.
+  {
+    const rng=mulberry32(22060409), blades=mulberry32(22060410);
+    const at=(edge:number,s:number,d:number,h:number) => {
+      const [x,z]=westEdges[edge].point(s,d);
+      return new THREE.Vector3(x,westPatioY+h,z);
+    };
+    const cane=(a:THREE.Vector3,b:THREE.Vector3,r:number) => {
+      trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,r*.65);
+      return b;
+    };
+    const red=new THREE.Color(.75,.031,.038);
+    const blue=new THREE.Color(.51,.57,.96);
+    // Pin the leaf bases and flower centres to the actual twig.
+    const twig=(a:THREE.Vector3,b:THREE.Vector3,yaw:number,tilt:number,bloom?:THREE.Color) => {
+      cane(a,b,.0045);
+      const nodes=Math.ceil(5*Math.sqrt(D)), node=new THREE.Vector3();
+      const tint=green(blades,blades()<.55 ? 2 : 1).multiplyScalar(range(blades,.79,1.46));
+      tint.r*=1.31;
+      tint.g*=.77;
+      for(let i=0;i<nodes;i++){
+        node.lerpVectors(a,b,(i+.7)/nodes);
+        for(const side of [-1,1])
+          place(hedgeS,node.x,node.y,node.z,tilt+range(blades,-.46,.46),
+            yaw+side*range(blades,.31,1.22),range(blades,-.55,.55),range(blades,.068,.099),
+            tint.clone().multiplyScalar(range(blades,.83,1.32)));
+        if(bloom && i>=nodes-3)
+          place(flowerS,node.x,node.y,node.z,range(blades,.64,1.66),
+            yaw+range(blades,-1.3,1.3),i*1.4,range(blades,.025,.046),bloom);
+      }
+    };
+    // Keep most of the coping exposed (IMG_2204). Several low shoots
+    // share one pocket, with only the heaviest stems hanging below it.
+    // [edge, distance along that face, height of terminal above cap].
+    for(const [i,s,tip] of [
+      [0,.49,.07],[0,.65,.04],[1,1.52,.10],[2,.44,.012],[2,.66,.07],
+      [4,.95,.083],[5,.18,.05],[5,.41,.094],[6,.89,.047],[6,1.05,-.019],
+      [6,1.23,.055],[7,1.73,.10],[7,1.96,.041],[8,.38,.135]
+    ]) {
+      const {dx,dz}=westEdges[i];
+      const yaw=Math.atan2(-dz,dx);
+      const root=at(i,s,.43,range(rng,.27,.51));
+      const joint=cane(root,at(i,s,.075,range(rng,.213,.285)),.011);
+      const drift=range(rng,-.074,.074);
+      const elbow=cane(joint,at(i,s+drift,-.104,.182),.008);
+      for(const side of [-1,0,1]){
+        const u=s+drift+side*range(rng,.062,.126);
+        const h=.06+tip+(side===0 ? 0 : range(rng,.015,.074));
+        twig(elbow,at(i,u,-.15,h),yaw+side*.75,range(rng,1.43,2.46)+(.075-tip)*4);
+      }
+    }
+
+    // IMG_2206 x1125–1200. Reinforce the first registered oleander
+    // beside the flight. Unequal woody leaders carry olive whorls and
+    // scattered red umbels above the clipped bank. The height and lean
+    // are estimated from the lower shutters, not a second viewpoint.
+    const oleander=poolFronts.shrubs.find(s=>s.id==="np-terrace-oleander-1")!;
+    const [ox,oz]=oleander.at;
+    const bush=mulberry32(22061125);
+    const root=new THREE.Vector3(ox,westPatioY-.02,oz);
+    for(let i=0;i<11;i++){
+      const az=i*2.4;
+      const radius=range(bush,.10,.355), h=range(bush,1.31,1.87);
+      const node=(r:number,y:number)=>new THREE.Vector3(ox+r*Math.cos(az),westPatioY+y,oz+r*Math.sin(az));
+      const knee=cane(root,node(radius*.45,.79),.023);
+      const joint=cane(knee,node(radius,h-.30),.015);
+      const top=cane(joint,node(radius*.91,h),.009);
+      for(let j=0;j<12;j++){
+        const p=joint.clone().lerp(top,j/11);
+        const angle=az+j*2.4;
+        const reach=range(bush,.10,.207);
+        const q=p.clone().add(new THREE.Vector3(reach*Math.cos(angle),
+          range(bush,.033,.208),reach*Math.sin(angle)));
+        twig(p,q,Math.PI/2-angle,range(bush,.46,1.53),j>5 && bush()<.26 ? red : undefined);
+      }
+    }
+
+    // IMG_2206 x960–1100. A pale blue flowering climber grows up the
+    // return to the left of the gallery, then trains under the soffit.
+    // Estimate its extent within the 2.26 m clearance below the deck.
+    const wall=westEdges[16], yaw=Math.atan2(wall.dz,-wall.dx);
+    const branch=(s:number,h:number,d=.32)=>at(16,wall.len+s,d,h);
+    // Branches emerge at unequal heights and fork towards the sky.
+    // Keep the outer shoots within the checked envelope of the return.
+    let axis=branch(.37,-.02);
+    const spray=mulberry32(22060438);
+    for(let i=1;i<=11;i++){
+      const h=1.91*(i+range(spray,-.23,.16))/11;
+      const last=axis;
+      axis=cane(last,branch(.37+.063*Math.sin(i*1.6),h),.026-.0014*i);
+      for(let j=0;j<5;j++){
+        const a=(i*5+j)*2.4, spread=range(spray,.68,1.);
+        const bud=last.clone().lerp(axis,range(spray,.08,.97));
+        const u=.37+.215*spread*Math.cos(a), d=.39+.133*spread*Math.sin(a);
+        const y=Math.min(1.95,bud.y-westPatioY+range(spray,.06,.26));
+        const fork=branch(u,y,d);
+        twig(bud,fork,yaw+a,.81);
+        for(const side of [-1,1]){
+          const end=branch(u+side*range(spray,.036,.084),
+            Math.min(2.04,y+range(spray,-.075,.174)),d+range(spray,-.035,.047));
+          twig(fork,end,yaw+a+side*.83,range(spray,.48,1.88),i>3 && spray()<.44 ? blue : undefined);
+        }
+      }
+    }
+    for(let i=1;i<=9;i++){
+      const s=.37-.16*i;
+      axis=cane(axis,branch(s,2.025+.024*Math.sin(i)),.011);
+      for(let j=0;j<5;j++){
+        const end=branch(s+range(rng,-.11,.08),range(rng,1.78,2.04),range(rng,.285,.47));
+        twig(axis,end,yaw+range(rng,-1.51,1.51),2.16,rng()<.24 ? blue : undefined);
       }
     }
   }

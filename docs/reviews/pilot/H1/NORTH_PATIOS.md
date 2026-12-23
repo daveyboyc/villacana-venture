@@ -92,3 +92,33 @@ Independent construction review traced 9,350 upward rays inside the slab and 812
 The hashes under pass 12 describe the isolated local underside comparison. The #460 draft advanced with the [independently checked western light mask](https://github.com/daveyboyc/villacana-venture/issues/449#issuecomment-8009053611) while those checks ran. The same three faces are now on top of 83d41a09 at 7d77a2cd. Use this revision for reproducing the current runtime. The earlier local build that began during work on the soffit is excluded from comparisons.
 
 For the next combined check overlay **both** src/pilot/scene/pool.ts and src/pilot/scene/poolKit.ts from [#466 at a48e430e](https://github.com/daveyboyc/villacana-venture/issues/451#issuecomment-8009320837). This supersedes the single-file instructions for earlier trials. The result is local ad32946a, tree 1a6e005419bfb0199d381642e6acd0dfb7391bed. Compare NP2 and H17 for wall contact, NP4 for the arch and shutter feet, the low ladder bays for water and hardware, and H10 on the return. Any later deck changes require a new comparison. Both claims and all outstanding approvals remain open.
+
+## West terrace gallery and stair · four review rounds after 31321130
+
+**Photographic HOLD.** Work under #449 only. The paired stage uses pool.ts and poolKit.ts from #466 (a48e430e for the control and rounds 1–2, 225aaf27 in rounds 3–4). They do not belong in this patch. The worktrees started from 5f211425 on main, with the pilot revisions loaded separately for comparison. No collision, public access, camera or survey file changes.
+
+### Evidence and limitations
+
+* IMG_2204 x254–440 and IMG_2206 x1014–1187 show two upper shutter bays, three posts, a timber guard, two knees and a shallow clay canopy. Part1 edge 4 defines the two lower fronts. The union extrusion had buried part5 edge 39. Step back the visible upper wall using its registered returns 38 and 40. Keep both kit centres (1.0 and 2.8 m). The upper cap follows the recessed wall. Only the western annexe loses its generic balcony.
+* A projected the first gallery to y437 versus about 395 at the middle post in 2206. The adjacent iron balcony also projects to y442 versus about 401. Both photographs share a station. Their common offset cannot establish independent depth. Use a provisional 60 mm rise to align the floor with the neighbouring shutter sill at 3.40 m. Do not raise this gallery alone by a metre. The soffit is 3.26 m, with 110 mm over the lower crowns. The 1.94 m projection, 5.62/6.10 m canopy heights, 18 tile ends, seven rafters, knee rake and finish colours remain estimates.
+* IMG_2206 x1040–1120 locates the square table, chair and folded white parasol. Keep the recorded parasol and bistro anchors. Shift the small table 200 mm poolward to clear shutter trim. Place the western dining set 860 mm along and 200 mm out from its model anchor to keep chairs inside the return. Its projected centre remains too far right (x979 versus the photographed group at x900–959). Chair spacing, folds and furniture dimensions are provisional.
+* The clipped bank spans about 15 m. The blue flowering return, red oleander and irregular sprays follow IMG_2206 x800–1200. Their extent, stem geometry and colours are estimates. Keep the stair open. The climbing stem belongs on the positive terrace side of edge 16.
+* At the stair the surface atlas ends before the retaining face. IMG_2206 shows limestone meeting the bottom riser with grass beyond. Follow the surveyed face with the recorded 1.30 m path width measured perpendicular to each straight run. Only the local finish changes. The joins towards the existing atlas, 40 mm wall tuck and worn verge are estimates.
+
+### Review history and retest
+
+1. First comparison against 31321130. V scored NP4 7/6/6/6/6. The full paving infill looked like an apron. B found three inward-facing gallery slab edges. The roof read as a thin sheet.
+2. Closed the fascia, added the clay nosing and hollow tile returns, varied the planting and restored the narrower path. V scored NP4 8/7/6/6/7. B and A identified the flowering climber inside the house. Fix the setback before judging the planting.
+3. Reversed the setback, grouped hanging sprays, added an oleander crown, shutter stain, knee supports and verge wear. Applied the 60 mm relative height correction. Retest against both photo references and the current paired head. The single-station roof views cannot certify eye-level appearance. V scored NP4 8/7/6/6/7 and noted horizontal rungs on the climber.
+4. Branch from uneven positions along the main stem and fork the flowering tips. Fade grass wear outside the stone boundary and turn the provisional southern end back towards the path. A 15,201-section check found a 97 mm notch at the tip. The follow-up widens only the clipping limit by 250 mm to give at least 105 mm overlap. There is no independent survey of the southwest return. Do not infer a new gate or wall there.
+
+Repeat NP4, NP2, NP3, NP1, H17, gateReturn, H8 and H10 in midday and golden. Additional world poses use the junction camera settings from scripts/pilot_H1.cjs. Coordinates are x, z, yaw, pitch and eye height.
+
+| Pose | Coordinates |
+|---|---|
+| westPanDetail | −182.98, 21.72, 319, 5, 1.62 |
+| westOblique | −184.50, 19.85, 298, 8, 1.62 |
+| westLow | −184.50, 19.85, 298, 0, 0.75 |
+| westSouth | −184.12, 22.70, 249, −3, 1.62 |
+
+Check each launch in both presets. In the close view check the feet, overhead faces and planted return. In the reverse view check the southern join. Use the two full standing pans and uncut public walk for release review. Paired stills and deterministic CPU movement do not certify a continuous rendered walk or a phone. Keep the draft open until independent A/B/V, #410, placement, CI and the queue's integration review pass.

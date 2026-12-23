@@ -1,3 +1,4 @@
+import fronts from "../../../data/north_pool_frontages.json";
 import terraces from "../../../data/raised_terraces.json";
 import type { P2 } from "../util/geom";
 import { MeshBuilder, type V3 } from "../util/mesh";
@@ -98,6 +99,7 @@ function westTerrace(B: Builders, paving:MeshBuilder) {
     }
   }
   paving.horizontal(ring,westPatioY);
+  furnishWest(B,westPatioY,paving);
 }
 
 export function northPatios(B: Builders) {
@@ -154,7 +156,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   vec2 tile=uv*vec2(1.,1.25);
   vec2 p=abs(fract(tile)-.5);
   vec2 pixel=fwidth(tile);
-  if(abs(wn.y)<.5) {
+  // Only the folded canopy is above the highest landing in this batch.
+  // Warm unbleached cloth, with a darker valley down each pleat.
+  if(wp.y>1.5) {
+    vec2 radial=wp.xz-vec2(-191.7,15.9);
+    float fold=dot(normalize(radial),normalize(wn.xz));
+    float weave=vnoise2(vec2(wp.y,length(radial))*142.);
+    s.albedo=vec3(.79,.72,.61)*(.63+.37*smoothstep(.36,.93,fold))*(.95+.09*weave);
+    s.rough=.91;
+    s.height=.00035*weave;
+  } else if(abs(wn.y)<.5) {
     float w=clamp(.48*length(pixel),.008,.42);
     float lattice=abs(p.x+p.y-.5);
     float line=1.-smoothstep(.10-w,.10+w,lattice);
@@ -178,4 +189,93 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   return s;
 }`,
   });
+}
+
+// IMG_2204 / 2206 share a station. Use the recorded turns, the Inspect
+// furniture dimensions and the pilot landing datum. Offsets within the
+// private patio and the cloth folds are provisional.
+function furnishWest(B: Builders, floor: number, cloth: MeshBuilder) {
+  const white = B.painted;
+  function setting(id:string) {
+    const {at,turn=0} = fronts.furniture.find(f=>f.id===id)!;
+    const angle=turn*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
+    // x along the frontage, z towards the pool.
+    function post(x:number,z:number,w:number,d:number,y:number,h:number) {
+      const cx=at[0]+c*x+s*z, cz=at[1]-s*x+c*z;
+      white.obox(cx,cz,c,-s,w,d,floor+y,floor+h);
+      // obox omits the underside. The eye on the apron is just 0.62 m
+      // above this terrace, so the underside of the table is visible.
+      if(y>0) {
+        const corner=(u:number,v:number):V3=>
+          [cx+(u*c*w+v*s*d)/2,floor+y,cz+(v*c*d-u*s*w)/2];
+        white.quad(corner(-1,-1),corner(1,-1),corner(1,1),corner(-1,1));
+      }
+    }
+    function table(x:number,z:number,w:number,d:number) {
+      for (const side of [-1,1]) {
+        for (const end of [-1,1])
+          post(x+side*(w/2-.048),z+end*(d/2-.048),.041,.041,0,.728);
+        post(x,z+side*(d/2-.048),w-.112,.032,.667,.725);
+        post(x+side*(w/2-.048),z,.032,d-.112,.667,.725);
+      }
+      // Powder-coated edge around narrow open joints.
+      const n=8, step=(w-.06)/n;
+      for (const side of [-1,1]) {
+        post(x+side*(w/2-.015),z,.03,d,.725,.755);
+        post(x,z+side*(d/2-.015),w-.06,.03,.725,.755);
+      }
+      for (let i=0;i<n;i++) post(x+(i-3.5)*step,z,step-.004,d-.06,.726,.754);
+    }
+    function chair(x:number,z:number,side:number,across=false) {
+      const rail=(u:number,v:number,w:number,d:number,y:number,h:number)=>
+        across ? post(x+v*side,z+u,d,w,y,h) : post(x+u,z+v*side,w,d,y,h);
+      for(const end of [-1,1]) {
+        rail(end*.205,-.2,.03,.03,0,.42);
+        rail(end*.205,.20,.03,.03,0,.865);
+      }
+      rail(0,0,.46,.46,.42,.455);
+      for(let i=0;i<5;i++) {
+        const y=.485+i*.08;
+        rail(0,.20,.397,.022,y,y+.057);
+      }
+    }
+    return {table,chair};
+  }
+
+  // IMG_2206 x1040–1120. A single back shows between the small table
+  // and the shutters. Bring the table forward to leave its chair clear
+  // of the trim. The folded parasol retains the evidence anchor.
+  const near=setting("nw-terrace-table");
+  near.table(0,.2,.70,.70);
+  near.chair(0,-.42,-1);
+  const [x,z]=fronts.furniture.find(f=>f.id==="nw-terrace-folded-parasol")!.at;
+  white.obox(x,z,1,0,.43,.43,floor,floor+.075);
+  white.obox(x,z,1,0,.042,.042,floor+.075,floor+2.54);
+  white.obox(x,z,1,0,.076,.076,floor+2.51,floor+2.56);
+  // Eight pleats flare from the crown to alternating hem lengths.
+  const crease=(i:number,y:number,r:number):V3=>{
+    const t=i*Math.PI/8;
+    return [x+r*Math.cos(t),floor+y,z+r*Math.sin(t)];
+  };
+  const hem=(i:number)=>crease(i,i%2 ? 1.17 : 1.08,i%2 ? .117 : .169);
+  const shoulder=(i:number)=>crease(i,2.2,i%2 ? .054 : .080);
+  const crown=(i:number)=>crease(i,2.52,.032);
+  for(let i=0;i<16;i++) {
+    // The raised hem exposes the lower folds toward the pole.
+    cloth.quad(hem(i),hem(i+1),crease(i+1,1.26,.020),crease(i,1.26,.020));
+    cloth.quad(hem(i),shoulder(i),shoulder(i+1),hem(i+1));
+    cloth.quad(shoulder(i),crown(i),crown(i+1),shoulder(i+1));
+  }
+
+  // IMG_2204 x150–220. The cast centre at the untraced end would put
+  // two chairs through the return. Set the whole group inside the wall.
+  const dining=setting("nw-terrace-dining");
+  dining.table(.86,.20,1,.9);
+  for (const side of [-1,1])
+    for (const offset of [-.25,.25]) dining.chair(.86+offset,.20+side*.75,side);
+
+  // IMG_2204 x700–750, beneath the striped shade.
+  const bistro=setting("nw-terrace-bistro");
+  bistro.table(0,0,.7,.7);
+  for (const side of [-1,1]) bistro.chair(.62*side,0,side,true);
 }
