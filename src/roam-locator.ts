@@ -121,8 +121,11 @@ function locate() {
   const coords = [x.toFixed(6),z.toFixed(6),28,65,heading.toFixed(3)];
   const resume = pose ? "&roam=" + start.cam + "&tilt=" + (pose.pitch*degrees).toFixed(3) : "";
   inspect.href = "./?view=overview&inspect=" + coords.join(",") + resume;
-  inspect.textContent = pose ? "Inspect here" : "Inspect start";
-  caption.textContent = pose ? "Live · 60 m" : "Start point";
+  const label = pose ? "Inspect here" : "Inspect start";
+  if (inspect.title !== label) {
+    inspect.title = label;
+    caption.textContent = pose ? "Live · 60 m" : "Start point";
+  }
   if (!locator.hidden) draw?.(x,z,pose?.yaw);
 }
 

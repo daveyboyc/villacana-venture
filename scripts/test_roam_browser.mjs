@@ -75,9 +75,12 @@ try {
   assert.deepEqual((await pose()).slice(0,2),[-153.55,58.01]);
   assert.ok(await page.evaluate(()=>window.originalCanvas===document.querySelector("#resort").contentDocument.querySelector("#scene")));
   console.log("Movement, look, sound, reset and start changes passed");
-  for (const width of [320,390,760]) {
+  for (const width of [320,390,561,760,901,960]) {
     await page.setViewportSize({width,height:680});
     assert.ok(await page.locator("nav").evaluate(el=>el.scrollWidth<=el.clientWidth),"nav overflow at "+width);
+    for (const name of ["3D map","Game"]) {
+      await page.getByRole("link",{name,exact:true}).click({trial:true});
+    }
   }
   await page.locator("#toggle").click();
   assert.ok(await page.locator("figure").isHidden());
@@ -95,6 +98,15 @@ try {
   const [rx,rz,heading,pitch] = url.searchParams.get("pose").split(",").map(Number);
   assert.deepEqual([rx,rz,pitch],[x,z,-7]);
   assert.ok(Math.abs(heading+bearing)<.02);
+  await roam.click();
+  await ready("afterlight");
+  const resumed = await pose();
+  assert.deepEqual(resumed.slice(0,2),[rx,rz]);
+  assert.ok(Math.abs(resumed[2]*180/Math.PI-heading)<.001 && Math.abs(resumed[3]*180/Math.PI-pitch)<.001);
+  await page.getByRole("link",{name:"Game",exact:true}).click();
+  await page.waitForURL(base+"?view=fps");
+  await page.waitForFunction(()=>document.querySelector("#resort-scene")?.src.includes("camera=first"));
+  assert.equal(await page.locator("#view-fps").getAttribute("aria-pressed"),"true");
   assert.deepEqual(errors,[]);
   console.log("PASS single model, both lights, movement, narrow screens and Inspect return",coords);
 } finally {
