@@ -109,9 +109,12 @@ try {
     await page.waitForURL("**/roam.html?cam=H1");
     await page.waitForFunction(()=>document.querySelector("#inspect").href.includes("-181.50"));
   }
-  const coords = new URL(await page.locator("#inspect").evaluate(a=>a.href)).searchParams.get("inspect");
+  const beforeMap = await read();
   await page.locator("#inspect").click();
   await page.waitForFunction(()=>document.querySelector("#resort-scene")?.src.includes("inspect="));
+  const coords = new URL(page.url()).searchParams.get("inspect");
+  const [mx,mz] = coords.split(",").map(Number);
+  assert.ok(Math.hypot(mx-beforeMap[0],mz-beforeMap[1])<.02);
   assert.equal(new URL(await page.locator("#resort-scene").getAttribute("src")).searchParams.get("inspect"),coords);
   const returnUrl = new URL(await roam.evaluate(a=>a.href));
   assert.equal(returnUrl.searchParams.get("cam"),live ? "H8" : "H1");
@@ -151,6 +154,14 @@ try {
     return Math.hypot(p.x-x,p.z-z)>.05;
   },[sx,sz]);
   await page.keyboard.up("w");
+  // Wait for the pilot's walking inertia to settle before measuring the transfer.
+  let previous = await read();
+  for (let i=0; i<30; i++) {
+    await page.waitForTimeout(100);
+    const next = await read();
+    if (Math.hypot(next[0]-previous[0],next[1]-previous[1])<.00001) break;
+    previous = next;
+  }
   const [gx,gz,yaw] = await read();
   const scene = page.frameLocator("#resort-scene");
   await page.getByRole("link",{name:"Game",exact:true}).click();
@@ -168,5 +179,5 @@ try {
   console.log("PASS main nav, map, two-way switch, movement and Inspect handoff",coords);
 } finally {
   await browser.close();
-  server.httpServer.close();
+  await server.close();
 }
