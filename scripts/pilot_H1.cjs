@@ -11,6 +11,13 @@ const viewport = { width: 360, height: 480 };
 // The south reverse poses repeat walk 27 frames 008, 011 and 013. The survey fits supplement
 // the original named cameras, which retain their hero settings.
 const worldViews = {
+  // North Pool. IMG_2205 pump and turf, IMG_2204 ladders, IMG_3169 gate.
+  // Diagnostic poses at walking height and low down, not solved camera matches.
+  pumpHatch: [-168.45, 18.95, 305, -42, 1.35],
+  deckLow: [-169.12, 20.48, 285, -12, .45],
+  ladderEast: [-171.76, 16.25, 201, -32, .88],
+  ladderSouth: [-179.35, 24.04, 60, -26, .80],
+  gateReturn: [-170.05, 20.85, 124, -9, 1.62],
   lawnClear: [-151.48664282804893, 61.3392281677004, 264, -11, 1.62],
   cover2342: [-151.48664282804893, 61.3392281677004, 269, -26, 1.62],
   garden2196: [-152.2, 59.1, 344, -18, 1.62],
@@ -45,7 +52,7 @@ const rampViews = {
 };
 const views = {
   H1: null, H2: null, H3: null, H6: null, H7: null, H8: null, H10: null, H11: null, H12: null,
-  H14: null, H21: null, H22: null,
+  H14: null, H17: null, H21: null, H22: null,
   ...gateViews,
   ...worldViews,
   ...rampViews,
