@@ -1834,7 +1834,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
 
   // 3. Trees and palms at the registry prop positions (public/map/skeleton.json props) and backdrop skyline.
   const tree = (x: number, z: number, h: number, crown: number, pollard: boolean, overLane = false) => {
-    if (isWalkable(x, z, 0.3)) return;
+    // IMG_2205 and data/objects.json o9. The walking rectangle includes
+    // the north lawn. Only this registered trunk clears the broad guard
+    // here, outside the apron. The fork starts at 2.94 m above the lawn.
+    const northLawnTree = x === -168.46 && z === 11.7 && !onPoolDeck(x,z);
+    if (!northLawnTree && isWalkable(x, z, 0.3)) return;
     // A pollarded fork with wood all the way to each leafy spray.
     // Keep branch positions stable when the quality setting changes.
     const wood = mulberry32(Math.round(x * 1009 + z * 1709));
@@ -2066,8 +2070,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     obstacles.push({ x, z, r: 0.4 });
   };
-  // short feather palms on the pool lawn, framing the deck (IMG_2204)
+  // One feathery tree at o9, no second palm beside it. Consume the
+  // old palm's random draws so southern planting stays in place.
+  const discardNorthPalm = discardPlant();
   tallPalm(-169.9, 11.6, 5.4);
+  discardNorthPalm();
   tallPalm(-169.7, 28.4, 4.3);
   strelitzia(-178.87, 26.5, 2.4);
   strelitzia(-178.15, 26.19, 2.1);
@@ -2418,13 +2425,21 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     crown(side,78,.96);
   }
   {
+    // IMG_2205 and IMG_3169. The east inspection frame is separate
+    // from the two path covers. Invert the model's 20° yaw and allow
+    // 6 cm of clearance for the tips of leaning blades.
+    const angle = 20 * Math.PI / 180, c = Math.cos(angle), s = Math.sin(angle);
     const n = Math.round(9000 * D);
     for (let k = 0; k < n; k++) {
       const x = range(rng, DECK.x0 + 0.9, DECK.x1 - 0.3);
       const z = range(rng, DECK.z0 + 0.9, DECK.z1 - 1.0);
       if (onPoolDeck(x,z)) continue;
       const g = new THREE.Color(range(rng, 0.05, 0.1), range(rng, 0.12, 0.2), range(rng, 0.025, 0.045));
-      place(tuftS, x, 0, z, range(rng, -0.35, 0.35), rng() * 6.3, range(rng, -0.3, 0.3), range(rng, 0.06, 0.11), g);
+      const rx = range(rng, -0.35, 0.35), ry = rng() * 6.3;
+      const rz = range(rng, -0.3, 0.3), size = range(rng, 0.06, 0.11);
+      const dx = x + 169.65, dz = z - 18.10;
+      if (Math.abs(c*dx - s*dz) < .59 + .06 && Math.abs(s*dx + c*dz) < .42 + .06) continue;
+      place(tuftS, x, 0, z, rx, ry, rz, size, g);
     }
   }
 
