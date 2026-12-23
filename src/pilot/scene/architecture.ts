@@ -195,9 +195,9 @@ function northRoofTanks(B: Builders) {
       B.painted.horizontal(rim,datum+h,up);
     }
   }
-  const pipe = [point(-.48,.42), point(-.48,.50), point(.48,.50), point(.48,.42)];
+  const pipe = [point(-.48,.41), point(-.48,.50), point(.48,.50), point(.48,.41)];
   for (const elbow of pipe.slice(1,3))
-    IRON_SMOOTH.push(new THREE.SphereGeometry(.022,8,6).translate(elbow.x,elbow.y,elbow.z));
+    IRON_SMOOTH.push(new THREE.SphereGeometry(.025,8,6).translate(elbow.x,elbow.y,elbow.z));
   for (let i=1;i<pipe.length;i++)
     IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.LineCurve3(pipe[i-1],pipe[i]),1,.022,8,false));
 }
