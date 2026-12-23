@@ -1208,7 +1208,7 @@ function northPoolShade(B: Builders, blue = false): MeshBuilder {
 // IMG_2205 x455–534. Closed shutters with the slats turned down
 // towards the patio. Keep both banks within the old 35 mm frame depth.
 // Short ends seat 4 mm into each stile. The tilt and pitch are estimates.
-function patioLeaf(B: Builders, e: EdgeInfo, box: Box6, a:number, b:number,
+function patioLeaf(e: EdgeInfo, box: Box6, a:number, b:number,
                    base:number, top:number, depth:number, wood:MeshBuilder) {
   for(const u of [a,b-.05])
     box(wood,u,u+.05,depth,depth+.035,base,top);
@@ -1257,7 +1257,7 @@ function diningScreen(B: Builders, e: EdgeInfo, box: Box6) {
     box(B.timberDark,inner-.009,inner+.009,.037,.048,base+.095,top-.074);
     const leaf = jamb+side*.23;
     box(B.timberDark,leaf-.184,leaf+.184,-.008,.023,base+.05,top-.02);
-    patioLeaf(B,e,box,leaf-.184,leaf+.184,base+.05,top-.02,.022,B.timber);
+    patioLeaf(e,box,leaf-.184,leaf+.184,base+.05,top-.02,.022,B.timber);
     for (const y of [base+.26,top-.26])
       box(B.ironB,jamb-.054,jamb+.054,.036,.086,y,y+.047);
   }
@@ -1378,7 +1378,7 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
         if (b===0) {
           for (const leaf of [0,1]) {
             const a=uc+side*(leaf*half/2+.006), c=uc+side*((leaf+1)*half/2-.006);
-            patioLeaf(B,e,box,Math.min(a,c),Math.max(a,c),upperBase+.012,top-.005,.026,B.timberDark);
+            patioLeaf(e,box,Math.min(a,c),Math.max(a,c),upperBase+.012,top-.005,.026,B.timberDark);
           }
           const jamb=uc+side*half;
           box(B.timberDark,Math.min(uc,jamb),Math.max(uc,jamb),.056,.071,upperBase+.58,upperBase+.64);
