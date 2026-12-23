@@ -156,3 +156,49 @@ Check the tree and active claims before resuming. Keep #466 separate. Compare th
 The seventh round scored 7.0 at NP4 and 6.8 at NP2 in both lights. The oblique reached 7.2 at midday and 7.0 at golden hour. The elevated check confirmed the table and chair behind the hedge but revealed a second striped canopy under the narrow iron balcony. The white apron and recessed opening can be seen in IMG_2204 x470–612 and IMG_2206 x1202–1355. The stripe belongs to the neighbouring wide bay alone.
 
 At part5 edge 37 retain all seeded draws, discard the generic ground treatment and add a closed shuttered opening with white jambs and an arched head under the iron balcony. Four leaves, 100 mm arch rise and stepped projection depths are provisional. The solid private wall and registered shade remain. Compare westElevated and shadeElevated at both times, then westPanDetail, NP2, NP4, westLow and westOblique at walking level or below. Retest the continuous route. Keep the hold for the shared elevation uncertainty, unresolved visual scores, uncut motion and external checks described above.
+
+## North Pool after the western apron · paired tests 17–20
+
+The numbers below refer to the [pass 16 review](https://github.com/daveyboyc/villacana-venture/issues/451#issuecomment-8010607560) and its follow-ups. Parallel reviews use different numbering. Always check revisions. Keep #460 separate from #466. Local tests overlay pool.ts and poolKit.ts from 225aaf27.
+
+* 17 compares 20308abf with da1d815c. The triangular wedge disappears from the roofline above NP2. The joint now follows the flat roof identified in IMG_2204 and IMG_2206.
+* 18 adds the terrace treatment at 96aba732. Seated furniture remains behind the hedge in standing views.
+* 19 isolates the northern leaves, bounced light and west wall correction on 96aba732. The paired captures at 2d4f8f39 precede removal of an unused helper argument. These changes were then replayed over 3487f084, preserving the single western striped shade.
+* 20 tests 4fb77739 with the pump changes. Paired e591ad3d includes the two tanks and elbow adjustment. The elevated west and shade checks both use the NP2 station at 5.60 m as described above. They provide diagnostic views only.
+### North dining bay · follow-up to 96aba732
+
+IMG_2205 x455–534 shows four shutter leaves above the pollard. The dark field below the grey cassette at x463–555 is still obscured. Keep its opaque backing, the camera registration and the closed private threshold. Narrow stepped beads inside the existing jambs are provisional. Their estimated 24 mm and 18 mm face widths leave the reveal inside the jamb depth. The four upper and two lower shutter frames retain their 35 mm depth and original outlines. Model the estimated timber slats at 55 mm nominal pitch, with a 22 mm outward fall over each blade and 4 mm seating into each stile. That yields 20 slats per upper leaf and 37 per lower leaf. IMG_2205 supports the bank and rail pattern, but the angle, joinery and shaded opening depth still need a second station.
+
+IMG_2205 x245–560 shows the parasol, single white chair, pollard and six-seat setting on the northern terrace. Reduce indirect light at their existing footprints only on the 0.40 m stone floor. Contact strength, the 84 mm falloff at the feet and the 190–380 mm root band are estimates. The 32 chair and table feet transformed back to the props.ts coordinates within 1e−12 m in a double-precision rotation check. The shader changes no light settings or placements.
+
+Compare NP1 and NP3 in both presets and in the north standing pan. Look for uneven shimmer on the upper leaves, contact under the white seats, a distinct trunk foot and deep shade behind the pollard. Check that the upper leaves remain separately legible. The image evidence does not resolve a door, interior or access.
+
+## Northern upper shutters and the shaded dining screen
+
+The two exposed shutter banks in IMG_2205 are above the pollard and the parasol. The screen at the dining table is darker. These are daylight references taken from the roof and give no calibrated value for evening light. Pass 16 at NP1 lost almost all separation between the upper shutter and the backing under the cassette in golden hour. At NP3 the open leaves beside the upper glazing also lost detail.
+
+For this trial use the same provisional low-sun courtyard return as the western upper woodwork, restricted to outward-facing dark timber on edge 38 of 6266601UF1366N_part4. The endpoints (−174.06, 3.53) and (−181.78, 8.14) follow greyShadeHost in architecture.ts. The two upper banks span elevations 3.40–4.86 m and project at most 71 mm. Weight is full through 80 mm from that plane and fades to zero by 140 mm. Fade out at each end over 240 mm, less than the nearest outer leaf clearance of 309 mm. Fade out vertically below 3.40 m and above 4.86 m, reaching zero at 3.20 and 5.10 m. This leaves the lower folded leaves, screen, glazing, tree, plaster, and western materials unchanged.
+
+Estimate the opposite wall return at 3.8 times the existing courtyard tint and bounce control, weighted by the horizontal outward cosine, the existing low-sun transition and the western sun visibility and underside factors. Directly lit faces receive only a quarter of the supplement. No new sun, exposure control, texture or shadow sample. This is an irradiance approximation. A matched ground exposure at low sun or measured diffuse lighting could replace it.
+
+### Repeat checks
+
+Use Performance 360 × 480. Mean decoded JPEG grey of the following rectangles in extra16, measured from the upper left with exclusive end coordinates, should be compared with the isolated 96aba732 reference and candidate. The lower backing may also change with concurrent detail work. Recheck the metered H17 view.
+
+| Pose and area | Rectangle | Golden | Midday |
+|---|---|---:|---:|
+| NP1 upper right leaves | 192,140–216,172 | 20.24 | 48.23 |
+| NP3 outer left leaf | 132,154–138,187 | 20.28 | 58.83 |
+| NP1 lower backing | 136,235–149,280 | 19.98 | 19.08 |
+
+Keep the shutter divisions discernible. Keep the lower screen darker and check the upper leaves against the open glazing in the pan. Noon illumination should be stable for unchanged geometry. A regional lift alone cannot certify photographic fidelity or alignment. The lighting edit passed the whitespace check. Independent review and shader execution are separate.
+
+### Western plaster and roof
+
+At westSouth, rays from (−184.12, 3.05, 22.70) with headings 230°, 240° and 250° all reached the same plane on 6165501UF1366N_part2 edge 10. The horizontal starts of the vertical brown bars matched the two generic drip bands. Suppress the two generic bands on this front face alone. Leave marks associated with individual fittings, surface grain and ground damp. The correction concerns the rendering of blank plaster and does not establish the actual level of weathering.
+
+IMG_2204 x620–699 and IMG_2206 x1404–1505 show the pair of white crowns. Use np-nw-roof-water-tanks from data/north_pool_frontages.json and the profile of build_roof_water_tanks in scripts/build_north_pool_kit.py. The registered centre is (−186.8, 9.4) at 30°. The 1.98 × 0.96 m base carries both tanks at ±0.48 m. The 6.35 m offset plus 0.963 m terrain minus the 0.82 m datum places the base at 6.493 m. Nine samples found the pilot roof at 6.19193 m. A provisional support extends down to 6.190 m to meet that roof. The 8-sided pipe has a 22 mm radius, with estimated 25 mm elbow covers and stub ends at 410 mm. Body, ribs and caps share a continuous 18-sided profile for the pilot.
+
+At the solved roof station both cap centres project roughly 40–50 pixels right and below the IMG_2204 reference, comparable to the parapet discrepancy. Keep the registered coordinates and replace provisional support depth with a measured roof section when available. Confirm with an independent ground-level oblique of the gallery, parapet and shaded northern opening. Do not infer a change in elevation or access from two photographs sharing a station.
+
+Acceptance remains open. Check the return at frame 68, the narrow ladder at 34, the western skyline at 46 and the full north and west pans on the actual candidate. Physical devices, display-rate motion, the inherited layout and placement findings, photographic approval and final integration review are still required.
