@@ -172,12 +172,13 @@ export function exportModel(scene: THREE.Scene, skeleton: Skeleton, groundY: (x:
 // source objects but leave their transforms and geometry available to rays.
 function elenaProbes(scene: THREE.Scene, floor:(x:number,z:number)=>number, skeleton:Skeleton) {
   const names = new Set(laneWalls.filter(w=>w.area==="elena").map(w=>w.id));
-  const masonry: THREE.Mesh[] = [];
+  const masonry: THREE.Mesh[] = [], paving: THREE.Mesh[] = [];
   const props: THREE.Object3D[] = [];
   const pots = skeleton.props.filter(p=>p.kind==="plant_pot" && p.id.startsWith("calle-elena-"));
   scene.updateMatrixWorld(true);
   scene.traverseVisible(o=>{
     if (o instanceof THREE.Mesh && names.has(o.name)) masonry.push(o);
+    if (o instanceof THREE.Mesh && /^dali-(footpath-kerb|south-arch-approach)-/.test(o.name)) paving.push(o);
     if (o.parent?.name === "elena-junction-details" &&
         (o.userData.visibleRadius || o.name.startsWith("elena-south-cypress-"))) props.push(o);
   });
@@ -185,6 +186,11 @@ function elenaProbes(scene: THREE.Scene, floor:(x:number,z:number)=>number, skel
   const ray = new THREE.Raycaster();
   ray.far = 1.2;
   return {
+    pavingHit(x:number,z:number,feature:string) {
+      const down = new THREE.Raycaster(new THREE.Vector3(x,9,z),new THREE.Vector3(0,-1,0));
+      const hit = down.intersectObjects(paving,false).find(h=>h.object.name.startsWith(feature+"-"));
+      return hit && {name:hit.object.name,y:hit.point.y};
+    },
     wallHit(x:number,z:number,nx:number,nz:number,height:number) {
       return [-1,1].some(side=>{
         ray.ray.origin.set(x+.6*side*nx,floor(x,z)+height,z+.6*side*nz);

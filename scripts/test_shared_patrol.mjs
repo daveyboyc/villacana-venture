@@ -55,10 +55,32 @@ wall.doors.push({at:[2.5,0],width:1});
 assert.deepEqual(scan(x=>x<2 || x>3),[]);
 
 const inputs = sharedInputs();
-const report = patrolShared(inputs,free);
+const rampFloor = (x,z)=>inputs.stations.some(p=>p.limit==="top" && p.at[0]===x && p.at[1]===z) ? .071 : 0;
+const paved = {...free,groundY:rampFloor,pavingHit:(x,z)=>({name:"paving",y:rampFloor(x,z)})};
+const report = patrolShared(inputs,paved);
+assert.equal(report.contacts.length,12);
+assert.equal(report.rise,.071);
+assert.ok(!report.findings.some(f=>f.kind==="floor-mismatch" || f.kind==="slope-outside-survey"));
+const pavingOnly = {...local,stations:inputs.stations};
+const wrong = patrolShared(pavingOnly,{...paved,groundY:()=>0});
+assert.equal(wrong.findings.filter(f=>f.kind==="floor-mismatch").length,1);
+assert.ok(wrong.findings.some(f=>f.kind==="slope-outside-survey"));
+assert.throws(()=>patrolShared(pavingOnly,{...paved,pavingHit:()=>undefined}),/Missing contact/);
 assert.equal(report.spawnChecks.length,inputs.starts.length);
 assert.equal(report.routes.length,inputs.starts.length);
-assert.equal(report.traversals.length,10);
+assert.equal(report.traversals.length,inputs.guides.length*2);
+for (const area of ["elena","dali","cervantes","north-pool","middle-pool","south-pool","main-pool"]) {
+  const runs = report.traversals.filter(t=>t.area===area);
+  assert.ok(runs.length>=2 && runs.every(t=>t.source && t.vertices>=2 && t.path.every(p=>Number.isFinite(p.y))),area);
+}
+assert.equal(report.findings.filter(f=>f.kind==="water-access").length,5);
+const loop = {id:"loop",axis:[[0,0],[2,0],[0,0]]};
+assert.ok(patrolShared({...empty,guides:[loop]}, {...free,step:(x,z)=>({x,z})})
+  .traversals.every(t=>!t.complete && t.vertices===1));
+assert.throws(()=>patrolShared({...empty,guides:[{id:"bad",axis:[[0,0]]}]},free),/Invalid patrol axis/);
+const raised = patrolShared({...empty,guides:[guide]},{...free,groundY:x=>x>1?.18:0});
+assert.deepEqual(raised.traversals.map(t=>t.maxStep),[.18,.18]);
+assert.throws(()=>patrolShared({...empty,guides:[guide]},{...free,groundY:x=>x>1?NaN:0}),/Non-finite/);
 const gate = report.thresholds.find(t=>t.feature==="elena-north-gateway");
 assert.ok(Math.hypot(gate.x+159.29062,gate.z-28.30004)<.001 && gate.expected);
 const closed = patrolShared({...local,controls:inputs.controls},{...free,walkable:()=>false});

@@ -3,6 +3,22 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { preview } from "vite";
+import { extendedGuides } from "./patrol_routes.mjs";
+
+// Independent points on published paving. Compare Roam's contact query
+// with a real downward mesh hit, including the six-metre surveyed ramp.
+export function daliStations({approach:a,footpathKerb:k}) {
+  const offset = ([x,z],[u,v],t)=>[x+u*t,z+v*t];
+  const ramp = k.patriciaRamp;
+  return [
+    ...[.6,3,a.level,5.8,a.slope,10].map(t=>({
+      feature:a.id,station:t,at:offset(a.arch,a.outward,t),
+      limit:t===a.level?"top":t===a.slope?"foot":undefined,
+    })),
+    ...[[10,3],[20,3],[25,3],[20,1],[25,1],[(ramp.sFrom+ramp.sTo)/2,(ramp.cFrom+ramp.cTo)/2]]
+      .map(([s,c])=>({feature:k.id,station:s,across:c,at:offset(offset(k.origin,k.along,s),k.toward,c)})),
+  ];
+}
 
 export function sharedInputs() {
   const read = file => JSON.parse(readFileSync(file,"utf8"));
@@ -32,12 +48,37 @@ export function sharedInputs() {
     {feature:gate.id,at:between(gate.points[0],gate.points[1],.5),expected:false},
     {feature:"elena-north-garden-wall",at:gardenPath.to,expected:false},
   ];
-  return {starts,guides,walls,controls};
+  // Water remains out of bounds in Roam. Verify the test point is inside
+  // each real ring before treating a blocked move there as a passing control.
+  const {pools} = read("public/map/skeleton.json");
+  for (const id of ["north","middle","south","main","toddler"]) {
+    const ring = pools.find(pool=>pool.id===id)?.ring;
+    if (!ring?.length) throw Error("Missing pool "+id);
+    const [x,z] = ring.reduce(([u,v],[a,b])=>[u+a/ring.length,v+b/ring.length],[0,0]);
+    let inside = false;
+    for (let i=0,j=ring.length-1;i<ring.length;j=i++) {
+      const [a,b] = ring[i], [c,d] = ring[j];
+      if ((b>z)!==(d>z) && x < a+(z-b)*(c-a)/(d-b)) inside = !inside;
+    }
+    if (!inside) throw Error("Review water control for "+id);
+    controls.push({feature:id+"-pool-water",at:[x,z],expected:false,kind:"water"});
+  }
+  for (const guide of guides) {
+    guide.area = "elena";
+    guide.source = guide.id.startsWith("path-route:") ? "public/path-network.json" :
+      guide.id===gate.passageId ? "data/elena_gated_entry.json" : "data/elena_north.json";
+  }
+  guides.push(...extendedGuides());
+  for (const area of ["cervantes","dali","north-pool","middle-pool","south-pool","main-pool"]) {
+    if (!guides.some(g=>g.area===area)) throw Error("Missing patrol guides for "+area);
+  }
+  if (new Set(guides.map(g=>g.id)).size!==guides.length) throw Error("Duplicate patrol guide");
+  return {starts,guides,walls,controls,stations:daliStations(read("data/door_sills.json"))};
 }
 
 // Self-contained so Playwright can run all probes in one page.evaluate call.
 // step() uses the exact Roam controller without moving the visitor's camera.
-export function patrolShared({starts,guides,walls,controls=[]}, api = window.roamQA) {
+export function patrolShared({starts,guides,walls,controls=[],stations=[]}, api = window.roamQA) {
 
   const round = n => Math.round(n*1000)/1000;
   const pos = ({x,z}) => ({x:round(x),z:round(z)});
@@ -55,11 +96,29 @@ export function patrolShared({starts,guides,walls,controls=[]}, api = window.roa
     return {cam,x,z,walkable,y:ground({x,z})};
   });
 
-  const thresholds = controls.map(({feature,at:[x,z],expected}) => {
+  const thresholds = controls.map(({feature,at:[x,z],expected,kind}) => {
     const walkable = api.walkable(x,z);
-    if (walkable!==expected) findings.push({kind:expected?"blocked-gate":"open-private-threshold",feature,...pos({x,z})});
+    if (walkable!==expected) findings.push({kind:expected?"blocked-gate":kind==="water"?"water-access":"open-private-threshold",feature,...pos({x,z})});
     return {feature,x,z,expected,walkable};
   });
+
+  const contacts = stations.map(({at:[x,z],...station})=>{
+    const y = api.groundY(x,z), hit = api.pavingHit(x,z,station.feature);
+    if (!Number.isFinite(y) || !Number.isFinite(hit?.y)) {
+      throw Error("Missing contact sample at "+station.feature+" "+station.station);
+    }
+    const delta = y-hit.y;
+    const reading = {...station,x,z,y:round(y),surface:hit.name,meshY:round(hit.y),delta:round(delta)};
+    if (Math.abs(delta)>.01) findings.push({kind:"floor-mismatch",...reading});
+    return reading;
+  });
+  let rise = null;
+  if (contacts.length) {
+    const top = contacts.find(p=>p.limit==="top"), foot = contacts.find(p=>p.limit==="foot");
+    if (!top || !foot) throw Error("Missing ramp endpoints");
+    rise = round(top.y-foot.y);
+    if (rise<.05 || rise>.12) findings.push({kind:"slope-outside-survey",...top,rise});
+  }
 
   const stride = .12;
   let steps = 0;
@@ -129,12 +188,20 @@ export function patrolShared({starts,guides,walls,controls=[]}, api = window.roa
   // both ways, with no reset at intermediate vertices. A miss is not a trap.
   const traversals = [];
   for (const guide of guides) for (const reverse of [false,true]) {
+    if (guide.axis.length<2 || guide.axis.some(p=>p.length!==2 || !p.every(Number.isFinite))) {
+      throw Error("Invalid patrol axis "+guide.id);
+    }
     const points = guide.axis.map(([x,z]) => ({x,z}));
     if (reverse) points.reverse();
     let p = points[0];
-    const run = {guide:guide.id,reverse,path:[pos(p)],distance:0,complete:false};
+    // Record the standing surface along the actual trace, including ramps
+    // and stair landings. A stalled loop must not pass by ending at its start.
+    let previousY = ground(p);
+    const run = {guide:guide.id,area:guide.area,source:guide.source,reverse,
+      path:[{...pos(p),y:previousY}],distance:0,complete:false,vertices:0,maxStep:0};
     traversals.push(run);
-    if (open(p)) for (const target of points.slice(1)) {
+    if (open(p)) run.vertices++;
+    if (run.vertices) for (const target of points.slice(1)) {
       const count = Math.ceil(dist(p,target)/stride);
       for (let i=0;i<count+3;i++) {
         const d = dist(p,target);
@@ -143,14 +210,23 @@ export function patrolShared({starts,guides,walls,controls=[]}, api = window.roa
         const next = step(p,(target.x-p.x)*scale,(target.z-p.z)*scale);
         if (dist(next,target)>=d-.001) break;
         run.distance += dist(p,next);
-        run.path.push(pos(next));
+        const y = ground(next);
+        run.maxStep = Math.max(run.maxStep,round(Math.abs(y-previousY)));
+        previousY = y;
+        run.path.push({...pos(next),y});
         p = next;
+        if (!open(p)) {
+          findings.push({kind:"invalid-landing",guide:guide.id,reverse,...pos(p)});
+          break;
+        }
       }
-      if (dist(p,target)>.01) break;
+      if (dist(p,target)>.01 || !open(p)) break;
+      run.vertices++;
     }
     run.distance = round(run.distance);
-    run.complete = dist(p,points.at(-1))<=.01;
-    if (!run.complete) findings.push({kind:"guide-obstruction",guide:guide.id,reverse,...pos(p)});
+    run.complete = run.vertices===points.length && run.distance>0;
+    if (!run.complete) findings.push({kind:"guide-obstruction",guide:guide.id,area:guide.area,
+      reverse,target:points[run.vertices],...pos(p)});
   }
 
   // Skip tips and door jambs. Consecutive misses distinguish a span from an
@@ -189,7 +265,7 @@ export function patrolShared({starts,guides,walls,controls=[]}, api = window.roa
   const candidates = [...routes,...traversals].flatMap(r=>r.path);
   for (const f of findings) {
     f.inspect = "./?view=overview&inspect="+[f.x,f.z,18,65].join(",");
-    const cam = f.cam ?? starts.reduce((a,b) => dist(a,f)<dist(b,f)?a:b).cam;
+    const cam = f.cam ?? (starts.length ? starts.reduce((a,b) => dist(a,f)<dist(b,f)?a:b).cam : "H1");
     f.compare = "./roam.html?cam="+cam+"&mode=model";
     // Use a reachable approach with room to see the feature, never the wall itself.
     if (f.kind==="blocked-start") continue;
@@ -199,7 +275,7 @@ export function patrolShared({starts,guides,walls,controls=[]}, api = window.roa
     const yaw = round(Math.atan2(f.x-view.x,view.z-f.z)*180/Math.PI);
     f.compare += "&pose="+[view.x,view.z,yaw,-18].join(",");
   }
-  return {spawnChecks,thresholds,routes,traversals,steps,stride,cells:visited.size,wallSamples,skippedDoors,
+  return {spawnChecks,thresholds,contacts,rise,routes,traversals,steps,stride,cells:visited.size,wallSamples,skippedDoors,
     props:support?.checked??null,findings};
 }
 
@@ -227,8 +303,14 @@ async function run() {
       "walkable starts,",report.cells,"free-roam cells,",
       report.traversals.filter(t=>t.complete).length+"/"+report.traversals.length,"guide runs completed,",
       report.wallSamples,"wall samples,",report.props??"unscanned","props,",report.findings.length,"observations");
+    console.log(report.contacts.length,"Dalí contacts, ramp rise",report.rise,"m");
     for (const f of report.findings) console.log(f.kind,f.cam??f.guide??f.feature,f.x,f.z,f.compare);
-    console.log("All starts for movement. Elena only for guides, walls and props. Centreline guides are unreviewed.");
+    for (const area of new Set(report.traversals.map(t=>t.area))) {
+      const runs = report.traversals.filter(t=>t.area===area);
+      console.log(area,runs.filter(t=>t.complete).length+"/"+runs.length,
+        runs.reduce((sum,t)=>sum+t.distance,0).toFixed(1)+" m including reverse passes");
+    }
+    console.log("Guide obstructions require review. Provisional paths do not establish public access.");
     console.log(out+"/report.json");
     if (errors.length) throw Error(errors.join("\n"));
   } finally {
