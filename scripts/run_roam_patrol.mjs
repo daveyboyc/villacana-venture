@@ -6,7 +6,8 @@ const json = path => JSON.parse(readFileSync(path,"utf8"));
 const all = process.argv.includes("--all");
 const url = new URL(process.argv.slice(2).find(a => a !== "--all") || "https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html");
 url.search = "?cam=H1&t=midday&hud=0&q=performance";
-const starts = json("src/roam-starts.json");
+// Some pilot-only passages do not exist on the main model. Preserve their original cameras here.
+const starts = json("src/roam-starts.json").map(({pilot,...s})=>({...s,...pilot}));
 const scenes = {Elena:/^(H\d+|D2)$/,Eva:/^E2/,Jorge:/^J2/,Coast:/^(L3|P2|B3)/};
 if (starts.some(s => Object.values(scenes).filter(re => re.test(s.cam)).length !== 1)) {
   throw Error("Each start needs one pilot scene");

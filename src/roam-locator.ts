@@ -2,33 +2,34 @@ import "./roam.css";
 import { asset } from "./asset";
 import starts from "./roam-starts.json";
 import type { Skeleton, Vec2 } from "./types";
+import { Soundscape } from "./roam-sound";
+import { centroid } from "./geom";
+import type { CameraSurface, RoamHost, RoamPose } from "./roam-camera";
 
-// The pilot has its own release cycle. Keep both renderers out of each other's bundles.
 const pilot = new URL("https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html");
-// Vite's development proxy keeps the pilot in the same origin as the model.
-if (import.meta.env.DEV || ["localhost","127.0.0.1"].includes(location.hostname)) {
-  pilot.href = new URL(pilot.pathname, location.origin).href;
-}
 const params = new URLSearchParams(location.search);
 const cam = params.get("cam");
-const start = starts.find(s => s.cam === cam) ?? starts[0];
+let start = starts.find(s => s.cam === cam) ?? starts[0];
 const select = document.querySelector("select")!;
 for (const s of starts) select.add(new Option(s.name, s.cam));
 select.value = start.cam;
-select.onchange = () => location.assign("./roam.html?cam=" + select.value + (wantModel ? "&mode=model" : ""));
-pilot.searchParams.set("cam", start.cam);
 const frame = document.querySelector("iframe")!;
 const inspect = document.querySelector<HTMLAnchorElement>("#inspect")!;
 const locator = document.querySelector("figure")!;
 const caption = document.querySelector("figcaption")!;
 const toggle = document.querySelector<HTMLButtonElement>("#toggle")!;
 const ctx = document.querySelector("canvas")!.getContext("2d")!;
-document.querySelector<HTMLAnchorElement>("#direct")!.href = pilot.href;
+const direct = document.querySelector<HTMLAnchorElement>("#direct")!;
+const controls = document.querySelector<HTMLElement>("#controls")!;
+const stick = document.querySelector<HTMLElement>("#stick")!;
+const knob = stick.querySelector("i")!;
+const sound = document.querySelector<HTMLButtonElement>("#sound")!;
+const hint = document.querySelector<HTMLElement>("#hint")!;
 
 toggle.onclick = () => {
   locator.hidden = !locator.hidden;
   toggle.setAttribute("aria-pressed", String(!locator.hidden));
-  frame.focus();
+  controls.focus();
 };
 
 function path(points: Vec2[]) {
@@ -89,26 +90,23 @@ function atlas(s: Skeleton) {
   };
 }
 
-type Pose = { x: number; z: number; yaw: number; pitch: number };
-type Pilot = {
-  player: Pose & { teleport(x:number, z:number, bearing:number, pitch:number): void };
-  camera: { position: {y:number}; rotation: {z:number}; fov:number };
-  world: { walkable(x:number,z:number): boolean; groundY(x:number,z:number): number };
-  pipeline: { render(...args:unknown[]): void };
-};
-
 const afterlight = document.querySelector<HTMLButtonElement>("#afterlight")!;
 const model = document.querySelector<HTMLButtonElement>("#model")!;
 const status = document.querySelector<HTMLElement>("#status")!;
 const error = document.querySelector<HTMLElement>("#error")!;
 const degrees = 180/Math.PI;
-let wantModel = params.get("mode") === "model";
-let api: Pilot | undefined;
-let modelFrame: HTMLIFrameElement | undefined;
+let golden = params.get("mode") !== "model";
+let surface: CameraSurface | undefined;
+let pose: RoamPose | undefined;
+let audio: Soundscape | undefined;
 let draw: ReturnType<typeof atlas> | undefined;
 let messageTimer = 0;
-let modelTimer = 0;
-let restoreRender: (() => void) | undefined;
+let distance = 0;
+let last = 0;
+let crouched = false;
+const keys = new Set<string>();
+const stickInput = {x:0,y:0};
+let looking: number | undefined, walking: number | undefined;
 
 function message(text:string, duration = 0) {
   clearTimeout(messageTimer);
@@ -117,170 +115,208 @@ function message(text:string, duration = 0) {
   if (duration) messageTimer = window.setTimeout(() => status.hidden = true, duration);
 }
 
-function readRoamCamera() {
-  if (!api) return;
-  const { player, camera, world } = api;
-  const { x, z, yaw, pitch } = player;
-  const eye = camera.position.y - world.groundY(x,z);
-  return { x, z, yaw, pitch, roll:camera.rotation.z, eye:Math.max(.9,Math.min(1.9,eye)), fov:camera.fov };
-}
-Object.assign(window, {readRoamCamera});
-
 function locate() {
-  const p = api?.player, {x,z} = p ?? start;
-  const heading = p ? -(p.yaw*degrees % 360) : 0;
-  const coords = [x.toFixed(2),z.toFixed(2),28,65,heading.toFixed(3)];
-  const resume = p ? "&roam=" + encodeURIComponent(select.value) + "&tilt=" + (p.pitch*degrees).toFixed(3) : "";
+  const {x,z} = pose ?? start;
+  const heading = pose ? -(pose.yaw*degrees % 360) : 0;
+  const coords = [x.toFixed(6),z.toFixed(6),28,65,heading.toFixed(3)];
+  const resume = pose ? "&roam=" + start.cam + "&tilt=" + (pose.pitch*degrees).toFixed(3) : "";
   inspect.href = "./?view=overview&inspect=" + coords.join(",") + resume;
-  const label = p ? "Inspect here" : "Inspect start";
-  if (inspect.textContent !== label) {
-    inspect.textContent = label;
-    caption.textContent = p ? "Live · 60 m" : "Start point";
-  }
-  if (!locator.hidden) draw?.(x,z,p?.yaw);
-}
-inspect.addEventListener("click", locate);
-locate();
-void fetch(asset("/map/skeleton.json")).then(r => r.json()).then(s => {
-  draw = atlas(s);
-  locate();
-}).catch(() => { locator.hidden = toggle.hidden = true; });
-
-// Keep one input surface, one soundscape and one player. Only the canvas underneath
-// the pilot HUD changes. The scene setup and all controls stay alive between flips.
-function pausePilotPaint(pilot:Pilot) {
-  if (restoreRender) return;
-  const {pipeline} = pilot;
-  const render = pipeline.render;
-  pipeline.render = () => {};
-  restoreRender = () => { pipeline.render = render; };
+  inspect.textContent = pose ? "Inspect here" : "Inspect start";
+  caption.textContent = pose ? "Live · 60 m" : "Start point";
+  if (!locator.hidden) draw?.(x,z,pose?.yaw);
 }
 
-function restorePilot() {
-  restoreRender?.();
-  restoreRender = undefined;
-  frame.contentDocument?.getElementById("model-overlay")?.remove();
-  if (modelFrame) {
-    modelFrame.hidden = true;
-    // Wait for a fresh frame after moving in Afterlight.
-    modelFrame.contentDocument?.querySelector("#scene")?.removeAttribute("data-roam-pose");
-  }
-}
-
-function selectMode(on:boolean) {
-  wantModel = on;
-  model.setAttribute("aria-pressed",String(on));
-  afterlight.setAttribute("aria-pressed",String(!on));
+function syncView() {
+  if (pose) pose.golden = golden;
+  model.setAttribute("aria-pressed",String(!golden));
+  afterlight.setAttribute("aria-pressed",String(golden));
   const url = new URL(location.href);
-  if (on) url.searchParams.set("mode","model");
+  if (!golden) url.searchParams.set("mode","model");
   else url.searchParams.delete("mode");
+  if (url.searchParams.get("cam") !== start.cam) {
+    url.searchParams.set("cam",start.cam);
+    url.searchParams.delete("pose");
+  }
+  pilot.searchParams.set("cam",start.cam);
+  direct.href = pilot.href;
   if (url.href !== location.href) history.replaceState(null,"",url);
-  // The embedded Inspect renderer already pauses its loop while its host shows the map.
-  document.body.dataset.appView = on ? "overview" : "map";
-  clearTimeout(modelTimer);
-  message("");
-  if (!on) { restorePilot(); return; }
-  if (!api) { message("Waiting for Afterlight…"); return; }
-  pausePilotPaint(api);
-  if (!modelFrame) {
-    modelFrame = document.createElement("iframe");
-    modelFrame.id = "model-scene";
-    modelFrame.title = "Villacana 3D model";
-    modelFrame.tabIndex = -1;
-    modelFrame.src = asset("/slice.html") + "?view=overview&embedded=1&details=1&ao=0&compare=roam";
-    frame.before(modelFrame);
-    modelFrame.addEventListener("load", () => {
-      modelFrame?.contentDocument?.querySelector("#scene")?.addEventListener("webglcontextlost", failModel);
-    });
+  locate();
+  controls.focus({preventScroll:true});
+}
+
+function resetInput() {
+  keys.clear();
+  looking = walking = undefined;
+  stickInput.x = stickInput.y = 0;
+  knob.style.transform = "";
+  last = 0;
+}
+
+function place(request:string|null = null) {
+  if (!surface) return;
+  let {x,z,yaw,pitch,fov} = start;
+  const values = request?.split(",").map(v => v.trim() ? Number(v) : NaN);
+  if (values && values.length === 4 && values.every(Number.isFinite) && Math.abs(values[2]) <= 360 &&
+      Math.abs(values[3]) <= 78 && surface.walkable(values[0],values[1])) {
+    [x,z,yaw,pitch] = values;
+  } else if (request) {
+    message("That point is blocked. Starting at " + start.name + ".",5000);
   }
-  modelFrame.hidden = false;
-  message("Loading the 3D model…");
-  modelTimer = window.setTimeout(failModel, 180000);
-  checkModel();
+  if (!surface.walkable(x,z)) {
+    message("This start is blocked. Returning to Calle Elena.",5000);
+    start = starts[0];
+    select.value = start.cam;
+    ({x,z,yaw,pitch,fov} = start);
+    if (!surface.walkable(x,z)) { fail(); return; }
+  }
+  resetInput();
+  distance = 0;
+  crouched = false;
+  pose = {x,z,yaw:yaw/degrees,pitch:pitch/degrees,fov,eye:1.62,golden};
+  syncView();
 }
 
-function checkModel() {
-  const doc = frame.contentDocument;
-  if (!wantModel || !api || !modelFrame || !doc || doc.getElementById("model-overlay")) return;
-  const canvas = modelFrame.contentDocument?.querySelector<HTMLElement>("#scene");
-  if (!canvas?.dataset.roamPose || canvas.dataset.ready !== "true") return;
-  clearTimeout(modelTimer);
-  const style = doc.createElement("style");
-  style.id = "model-overlay";
-  style.textContent = "html,body{background:transparent!important} #view{opacity:0} #btn-torch,#btn-save,#compare{display:none!important}";
-  doc.head.append(style);
+function look(dx:number,dy:number) {
+  if (!pose) return;
+  pose.yaw += dx;
+  pose.pitch = Math.max(-1.35, Math.min(1.35,pose.pitch-dy));
+  hint.hidden = true;
+}
+
+function readRoamCamera() {
+  if (!pose || !surface) return;
+  const now = performance.now()/1000;
+  const dt = last ? Math.min(.1,now-last) : 0;
+  last = now;
+  const axis = (positive:string,negative:string) => Number(keys.has(positive))-Number(keys.has(negative));
+  const turn = axis("ArrowRight","ArrowLeft"), tilt = axis("ArrowDown","ArrowUp");
+  if (turn || tilt) look(turn*dt*1.6,tilt*dt);
+  const u = axis("KeyD","KeyA")+stickInput.x, v = axis("KeyW","KeyS")+stickInput.y;
+  const speed = crouched ? .75 : keys.has("ShiftLeft") || keys.has("ShiftRight") ? 3.8 : 2.1;
+  const stride = dt*speed/Math.max(1,Math.hypot(u,v));
+  const {x,z,yaw} = pose;
+  const floor = surface.groundY(x,z);
+  if (u || v) {
+    const c = Math.cos(yaw), s = Math.sin(yaw);
+    const next = surface.step(x,z,(u*c+v*s)*stride,(u*s-v*c)*stride);
+    pose.x = next.x;
+    pose.z = next.z;
+    distance += Math.hypot(next.x-x,next.z-z);
+    hint.hidden = true;
+  }
+  const y = surface.groundY(pose.x,pose.z);
+  pose.eye += floor-y;
+  pose.eye += ((crouched ? 1.05 : 1.62)-pose.eye)*Math.min(1,dt*10);
+  if (audio?.ctx && audio.ctx.state === "running") {
+    const covered = surface.roof(pose.x,pose.z);
+    if (distance >= .85) audio.step(covered ? "glaze" : "tile",speed,crouched);
+    audio.update(pose.x,y+pose.eye,pose.z,yaw,Number(covered),now);
+  }
+  if (distance >= .85) distance %= .85;
+  return pose;
+}
+
+function connectRoam(world:CameraSurface, skeleton:Skeleton) {
+  surface = world;
+  draw = atlas(skeleton);
+  audio = new Soundscape([
+    ...skeleton.pools.map(p=>({...centroid(p.ring),kind:"pool"})),
+    ...skeleton.props.filter(p=>/palm|tree|pollard/.test(p.kind)).map(p=>({x:p.x,z:p.z,kind:"cicada"})),
+  ]);
+  sound.disabled = false;
+  message("");
+  place(new URL(location.href).searchParams.get("pose"));
+  window.setInterval(locate,180);
+}
+Object.assign(window,{readRoamCamera,connectRoam} satisfies Pick<RoamHost,"readRoamCamera"|"connectRoam">);
+
+function choose() {
+  start = starts.find(s=>s.cam===select.value) ?? start;
+  const url = new URL(location.href);
+  url.searchParams.delete("pose");
+  history.replaceState(null,"",url);
+  if (surface) place();
+  else syncView();
+}
+
+select.onchange = choose;
+document.querySelector<HTMLButtonElement>("#reset")!.onclick = choose;
+model.onclick = () => { golden = false; syncView(); };
+afterlight.onclick = () => { golden = true; syncView(); };
+inspect.addEventListener("click",locate);
+sound.disabled = true;
+sound.onclick = () => {
+  if (!audio) return;
+  const on = sound.getAttribute("aria-pressed") !== "true";
+  audio.setEnabled(on);
+  if (on) audio.start();
+  sound.setAttribute("aria-pressed",String(on));
+  controls.focus();
+};
+
+window.addEventListener("keydown", e=>{
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target === select) return;
+  if (!e.repeat && e.code==="KeyV") { golden = !golden; syncView(); }
+  if (!e.repeat && e.code==="KeyR") choose();
+  if (!e.repeat && e.code==="KeyC") crouched = !crouched;
+  if (e.code.startsWith("Arrow")) e.preventDefault();
+  keys.add(e.code);
+});
+window.addEventListener("keyup",e=>keys.delete(e.code));
+window.addEventListener("blur",resetInput);
+document.addEventListener("visibilitychange",()=>{
+  resetInput();
+  if (document.hidden) void audio?.ctx?.suspend();
+  else if (sound.getAttribute("aria-pressed")==="true") void audio?.ctx?.resume();
+});
+
+let lastX = 0, lastY = 0;
+function moveStick(e:PointerEvent) {
+  const box = stick.getBoundingClientRect();
+  const x = e.clientX-box.left-box.width/2, y = e.clientY-box.top-box.height/2;
+  const radius = box.width*.33;
+  const d = Math.max(radius,Math.hypot(x,y));
+  stickInput.x = x/d; stickInput.y = -y/d;
+  knob.style.transform = 'translate('+x/d*radius+'px,'+y/d*radius+'px)';
+}
+controls.onpointerdown = e=>{
+  if (e.button!==0) return;
+  controls.focus();
+  if (stick.contains(e.target as Node) && walking===undefined) {
+    walking = e.pointerId;
+    moveStick(e);
+  } else if (looking===undefined) {
+    looking = e.pointerId;
+    lastX = e.clientX; lastY = e.clientY;
+  } else return;
+  controls.setPointerCapture(e.pointerId);
+};
+controls.onpointermove = e=>{
+  if (e.pointerId === walking) moveStick(e);
+  if (e.pointerId === looking) {
+    look((e.clientX-lastX)*.004,(e.clientY-lastY)*.004);
+    lastX = e.clientX; lastY = e.clientY;
+  }
+};
+controls.addEventListener("lostpointercapture",e=>{
+  if (e.pointerId === looking) looking = undefined;
+  if (e.pointerId === walking) {
+    walking = undefined;
+    stickInput.x = stickInput.y = 0;
+    knob.style.transform = "";
+  }
+});
+
+function fail() {
+  error.hidden = false;
   message("");
 }
-
-function failModel() {
-  selectMode(false);
-  modelFrame?.remove();
-  modelFrame = undefined;
-  message("The 3D model couldn’t load. Afterlight is still available.",6000);
-}
-
-function switchTo(on:boolean) {
-  frame.contentDocument?.querySelector<HTMLElement>("#panel:not([hidden]) #panel-close")?.click();
-  if (on !== wantModel) selectMode(on);
-  frame.focus();
-}
-function shortcut(event:KeyboardEvent) {
-  if (event.code !== "KeyV" || event.repeat || event.altKey || event.ctrlKey || event.metaKey ||
-      (event.target as HTMLElement)?.closest?.("input,select,textarea,[contenteditable]")) return;
-  event.preventDefault();
-  switchTo(!wantModel);
-}
-model.onclick = () => switchTo(true);
-afterlight.onclick = () => switchTo(false);
-window.addEventListener("keydown",shortcut);
-
-// Restore a point selected in Inspect only if this pilot scene permits standing
-// there. This avoids starting in walls, pools and unbuilt parts of the resort.
-function resume(pilot: Pilot) {
-  const request = params.get("pose");
-  params.delete("pose");
-  if (!request) return;
-  const values = request.split(",").map(v => v.trim() ? Number(v) : NaN);
-  const [x,z,heading,pitch] = values;
-  if (values.length === 4 && values.every(Number.isFinite) && Math.abs(x)<400 && Math.abs(z)<400 &&
-      Math.abs(heading)<=360 && Math.abs(pitch)<=78 && pilot.world.walkable(x,z)) {
-    pilot.player.teleport(x,z,heading,pitch);
-  } else {
-    message("That point is outside the walkable area. Starting at " + start.name + ".",6500);
-  }
-}
-
-function attachPilot() {
-  const doc = frame.contentDocument;
-  if (!doc || doc.URL === "about:blank" || doc.readyState !== "complete") return;
-  error.hidden = !!doc.querySelector("#view") && !doc.querySelector("#fatal:not([hidden])");
-  const win = frame.contentWindow as (Window & {__pilot?: Pilot});
-  const current = win.__pilot;
-  if (current === api) return;
-  restorePilot();
-  api = current;
-  if (!api) return;
-  win.addEventListener("keydown",shortcut);
-  win.addEventListener("keydown", event => {
-    if (wantModel && ["KeyF","KeyG","KeyP"].includes(event.code)) event.stopImmediatePropagation();
-  },true);
-  const activeCam = new URL(win.location.href).searchParams.get("cam");
-  if (starts.some(s => s.cam === activeCam)) select.value = activeCam!;
-  if (wantModel) selectMode(true);
-  resume(api);
-  frame.focus();
-}
-
-if (pilot.origin === location.origin) {
-  selectMode(wantModel);
-  window.setInterval(() => {
-    attachPilot();
-    checkModel();
-    locate();
-  },150);
-} else {
-  // No cross-origin pose access. Keep the existing standalone and Inspect links.
-  document.querySelector<HTMLElement>(".switch")!.hidden = true;
-  document.querySelector("kbd")!.hidden = true;
-}
-frame.src = pilot.href;
+frame.addEventListener("load",()=>{
+  const win = frame.contentWindow;
+  win?.addEventListener("error",fail);
+  frame.contentDocument?.querySelector("#scene")?.addEventListener("webglcontextlost",fail);
+});
+window.setTimeout(()=>{ if (!surface) fail(); },180000);
+syncView();
+message("Loading Villacana…");
+frame.src = asset("/slice.html") + "?view=overview&embedded=1&details=1&ao=0&compare=roam";

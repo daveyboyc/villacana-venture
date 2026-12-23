@@ -9,28 +9,36 @@
 <body>
   <nav aria-label="Afterlight Roam">
     <a href="./" class="home" aria-label="Back to Villacana">← <span>Villacana</span></a>
-    <div class="switch" role="group" aria-label="Scene">
-      <button id="afterlight" aria-pressed="true" aria-keyshortcuts="V" title="Show Afterlight (V)">Afterlight</button>
-      <button id="model" aria-pressed="false" aria-keyshortcuts="V" title="See the main 3D model from this position (V)">3D model</button>
+    <div class="switch" role="group" aria-label="Scene lighting">
+      <button id="afterlight" aria-pressed="true" aria-keyshortcuts="V" title="Afterlight golden hour (V)">Afterlight</button>
+      <button id="model" aria-pressed="false" aria-keyshortcuts="V" title="Original model daylight (V)">3D model</button>
     </div>
     <kbd title="Press V to switch views">V</kbd>
     <select id="start" aria-label="Jump to a starting point"></select>
     <button id="toggle" aria-pressed="true" aria-controls="locator">Map</button>
     <a id="inspect">Inspect start</a>
-    <a id="direct" title="Open the standalone pilot" aria-label="Open the standalone pilot">
+    <a id="direct" title="Open the original pilot preview" aria-label="Open the original pilot preview">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M13 4h7v7m0-7L9 15M10 5H4v15h15v-6"/>
       </svg>
     </a>
   </nav>
   <main>
-    <iframe id="pilot" title="Afterlight pilot and movement controls" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+    <iframe id="resort" title="Villacana 3D scene" tabindex="-1"></iframe>
+    <div id="controls" tabindex="0" aria-label="Explore Villacana. Drag to look, use WASD or the thumbstick to move, V to switch lighting.">
+      <div id="stick" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="tools">
+      <button id="sound" aria-pressed="false" title="Toggle the Afterlight soundscape">Sound</button>
+      <button id="reset" title="Return to your starting point (R)">Reset</button>
+    </div>
+    <div id="hint"><span class="desktop">WASD to move · Drag to look · Shift to run</span><span class="touch">Stick to move · Drag to look</span></div>
     <figure id="locator">
       <canvas width="360" height="360" aria-label="North-up resort map"></canvas>
       <figcaption>Start point</figcaption>
     </figure>
     <div id="status" hidden role="status"></div>
-    <p id="error" hidden role="alert">The Afterlight preview is unavailable. <a href="./?view=overview">Return to Inspect</a></p>
+    <p id="error" hidden role="alert">The 3D model couldn’t load. <a href="">Try again</a> or <a href="./?view=overview">Return to Inspect</a></p>
   </main>
   <script type="module" src="/src/roam-locator.ts"></script>
 </body>

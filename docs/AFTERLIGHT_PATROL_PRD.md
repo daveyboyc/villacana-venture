@@ -2,54 +2,43 @@
 
 **Goal** — Let a visitor explore Villacana, point to a problem at ground level, and reopen that spot on the 3D model. Give builders a short, reproducible list of problems before changing a wall, level or prop.
 
-## Same-place comparison
+## Phase 3 · One model, two lighting settings
 
-Use **Afterlight Roam** beside Play. A matching Inspect area selects a pilot camera. Otherwise start at Calle Elena. The selector offers 15 starts. Changing it loads a new scene. A camera jump says nothing about whether two areas are connected. The arrow opens the standalone pilot.
+[Start at Calle Elena](https://daveyboyc.github.io/villacana-venture/roam.html?cam=H1). The covered hall is H1. H11 faces the Cervantes steps and H14 looks down Elena south. All 15 starts use the same detailed Inspect model. Choosing another start moves the camera without loading another world. **V** or the two lighting buttons change the light and sky without replacing a canvas, pose or obstacle. Switch **Sound** on to hear the pilot’s procedural ambience, including passage reverb, birds, cicadas, breeze, footsteps and nearby pools.
 
-Press **V** or tap **3D model** and **Afterlight** to compare a place at eye level. [Start at North pool in model view](https://daveyboyc.github.io/villacana-venture/roam.html?cam=H8&mode=model). Move in either view. The first switch loads the detailed Inspect renderer. Subsequent switches keep both scenes in memory and pause the inactive renderer. Use **V** while the pointer is locked.
+Move with WASD or the stick, drag or use arrow keys to look, hold Shift to run, press C for crouch and R to return to the selected start. The locator spans 60 m, north up. **Inspect here** opens the overhead model with the current position and heading. The **Afterlight Roam** link there reads the orbit centre. Invalid or blocked points fall back to the selected start. Reproduce a pose with `roam.html?cam=H1&mode=model&pose=-155.33,38.82,240.29,-10`. Coordinates are east and south in metres, followed by clockwise heading from north and upward pitch in degrees.
 
-The player, touch stick, audio and collision belong to Afterlight throughout. The model reads that player's x, z, heading, pitch, roll, field of view and eye height above local ground. Each renderer supplies its own floor height. A wall may obstruct the model camera where the pilot permits movement. Record the location and verify it against photos before changing either world. A 3D model view cannot validate model collision.
+### What is shared
 
-Use **Inspect here** to orbit the same point overhead. Return with **Afterlight Roam** to resume at the orbit centre and heading. Near a different start the link can select another pilot scene. A non-walkable point falls back to a named start with a notice. For reproductions use `roam.html?cam=H8&mode=model&pose=-183.1,24.6,78,-7`. Pose fields are east and south in metres, clockwise heading from north and upward pitch in degrees.
+* `src/roam-locator.ts` owns input, camera pose and the locator. One local `slice.html` uses the existing detailed scene and its exact standing-height callback. `src/photo-camera.ts` applies that pose, batching and Play’s distance limits. `src/roam-atmosphere.ts` adapts the pilot’s golden sky, 241° sun at 7.5° elevation, haze, warm bounce and cool sky fill. This first lighting pass leaves the pilot’s custom post-processing and torch in the standalone preview.
+* `src/roam-camera.ts` queries the model’s registry ground parts, holes, wall and barrier factories through the existing Solids resolver. It keeps passage floors open. The two lighting settings share one camera clearance query. Roam uses a 26 cm radius, 8 cm maximum substeps, 45 cm maximum rise or drop, no swimming and a closed coastal gate. Walk and Play are unchanged. Keep the set of outline factories aligned with `src/slice.ts` when new features land.
+* The arrow opens the [independent pilot](https://github.com/daveyboyc/villacana-venture/pull/377). Only that link and the legacy audits depend on its preview. The soundscape comes from pilot revision `3882769`. The pilot’s H4 is inside registry part 6265801UF1366N_part5 on main. The camera now stands at the nearest point on the mapped Cervantes centreline. The Miguel passage remains unplaced (`path-tunnel:miguel-source`). No wall or building has been moved.
 
-The north-up locator draws the current model’s buildings, courtyards, lanes, pool rings and sea from `public/map/skeleton.json`. One square spans 60 m. Use the shared metre frame, east positive x and south positive z, with no display rotation. On the shared Pages origin the player arrow tracks the pilot. **Inspect here** opens the 3D model at those coordinates. Vite proxies the published pilot during development and local preview. On an unrelated origin show a stationary dot and **Inspect start**. A browser cannot read the other origin’s live pose. Keep coordinates separate from floor heights. The pilot sets Elena to zero and the main model has its own terrain.
+### Run the patrol
 
-The [standalone pilot](https://github.com/daveyboyc/villacana-venture/pull/377) is still under review. Keep its development branch, Play Notes, Walk, saved settings and evidence graph independent. The preview will disappear when #377 closes. Before closing it, publish an approved version to a stable same-origin path, switch both the page and patrol URL, and rerun the round trip. If the pilot is unavailable, visitors must still be able to open Inspect.
-
-### Run a patrol
-
-After `npm ci` and `npx playwright install chromium`, use these commands from the main checkout. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed Chromium.
+Install with `npm ci` and `npx playwright install chromium`, then run `npm run build`. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed Chromium.
 
 | Command | Purpose |
 | --- | --- |
-| `npm run audit:roam` | Test Elena in a private browser tab |
-| `npm run audit:resort` | Run all four scenes in sequence, including Elena’s wall and support checks |
-| `npm run audit:roam -- http://127.0.0.1:4732/pilot.html` | Test a running pilot checkout on port 4732 |
-| `node scripts/test_roam_patrol.mjs` | Exercise synthetic traps, escapes, openings, wall profiles and prop contact |
-| `npm run build && node scripts/test_roam_browser.mjs` | Check navigation and coordinate handoff offline against a simulated pilot |
-| `LIVE_PILOT=1 node scripts/test_roam_browser.mjs` | Use the published pilot and verify the actual Inspect camera after building |
+| `npm run audit:shared` | Probe the built scene and write `layout-checks.local/shared/report.json` |
+| `npm run test:roam` | Capture both lighting settings, walk, switch, reset, change starts, check mobile widths and return to Inspect |
+| `node scripts/test_shared_patrol.mjs` | Exercise traps, corner shuffling, one-way obstructions, a blocked gate, wall breaks and prop reports |
+| `npm run audit:roam` and `npm run audit:resort` | Legacy comparisons against the published pilot, Elena alone or all four pilot scenes |
 
-Read `layout-checks.local/patrol/report.json` for Elena or `layout-checks.local/resort/report.json` for the four scene reports and their JPEGs. Null counts mean that check did not run. The report records the source, loaded entry script, per-trial path, headings, travel distance, visited one-metre cells, checks and observations. Resolve each `inspect` or `compare` link against the main app root to review a finding overhead or swap views from the patrol camera. The screenshot camera uses the nearest sampled route point. Check its distance and possible obstructions. A missing asset or broken adapter should fail the run. Observations alone do not fail a build or send reports to GitHub.
+The private patrol page enables `?qa=1` to query the same movement function as the player, without moving the visitor. Resolve each finding’s `compare` and `inspect` links relative to the app root. Review observations before acting. A failed probe or missing adapter should fail the run. No issue is posted automatically.
 
-| Check | Implemented scope | Limit |
+| Check | Coverage | Limits |
 | --- | --- | --- |
-| Movement | Eight Elena starts, two in Eva, two in Jorge and three on the coast. Up to 56 decisions per start. The pilot player takes 34 fixed steps at 60 Hz per heading. Prefer unexplored cells. Test all eight compass directions after progress falls below 8 cm. | A blocked spawn is separate from a failed escape. Free roaming can miss narrow traps and unreachable roads. Summed distance includes repeats. |
-| Walls | Compare the four Elena walls and west Cervantes garden wall in `data/lane_walls.json` with visible masonry. Cast both ways every 25 cm within 60 cm of the line, skipping door spans and tips. Review two consecutive misses. | Single-height sampling misses small cracks. Offsets and material naming can produce false alarms. The Elena south lamp plinth from pilot `scene/south.ts` is reported separately when low rays confirm the expected profile. |
-| Support | Cast down at five points beneath individual floor props in the pilot’s props group, including pots and the bench. Flag clearance above 8 cm on every ray. Missing support within 3 m has a null clearance. | Excludes merged beds, signs, very thin pieces, trees and other batches. Add support types before testing furniture on platforms. |
+| Exploration | All named starts, 20 decisions each. Probe all eight headings using actual wall sliding, then follow an open heading for six 12 cm strides. | Short trials can miss rare traps. Distances include repeated ground. |
+| Routes | Elena north and south clearance guides, open north gateway, covered passage and garden approach. Test each both ways with no intermediate reset. Separately check the public gate and two closed private thresholds. | The clearance guides are provisional. A route between arbitrary starts has not been proved. |
+| Walls | Compare the four Elena runs in `data/lane_walls.json` against named wall faces and camera clearance every 25 cm, skipping tips and door spans. Flag adjacent misses. | Single-height tests miss small cracks. Main has no exception for the standalone pilot’s low lamp plinth. |
+| Support | Check the two transformed pot bases in the passage and the clipped trees and cypresses at Elena junction against standing height. Flag clearance above 8 cm. | Limited to these props. Check raised beds, supports and photos before moving a prop. |
 
-## Next releases
+### Extend the patrol
 
-### 1. Share the model area by area
+Extend wall and support probes to the next area only after checking its openings and support types. Expand along Cervantes, Dalí, Eva and the pool approaches. Keep guide failures separate from confirmed traps. Compare the same camera under both lights and verify any proposed physical change in Inspect with Layout and Show details. Check mobile frame time and memory on a physical device before claiming a performance target.
 
-1. Publish the approved pilot at a stable address. Replace the temporary same-origin frame hooks in `src/roam-locator.ts` and `src/photo-camera.ts` with a shared camera and explicit renderer lifecycle. Keep the current same-position browser test as a regression check.
-2. Pilot one shared block at Calle Elena. Build both displays from the same measured floors, walls, doorways and collision surfaces. Keep the Afterlight atmosphere as a lighting and material option on those surfaces. Record before and after views from identical cameras.
-3. Expand only after both displays agree on the block and its boundary. Test traversal in both directions, review the model with references and check frame time and memory on a phone. Replace each duplicate block as it passes. Retire the second renderer when a single scene can switch appearance without swapping geometry.
-
-Start at H1, the covered hall. Follow Elena to the north gate, then Cervantes, Dalí, Eva and the middle pool. Track the south pool, promenade and Barraka as separate starts until a continuous return is demonstrated. Align with [the pilot route plan](https://github.com/daveyboyc/villacana-venture/blob/pilot/afterlight-villacana/docs/reviews/pilot/ELENA_PRD.md) and [path inventory](../public/path-network.json).
-
-Give each span one owner and one set of model IDs for outlines, openings, levels, support surfaces and evidence. Compare the main and pilot versions before replacing any local approximation. Record discrepancies in metres and preserve disputed spans. Generate visual geometry and collision from the same accepted outline. Let each renderer own lighting, foliage density and camera effects. Verify Layout, Show details and the same pose in the pilot. Leave a span provisional if no photo resolves it.
-
-### 2. Assign independent patrols
+### Assign independent patrols
 
 | Agent | Input and job | Required output |
 | --- | --- | --- |
@@ -62,7 +51,7 @@ Give each span one owner and one set of model IDs for outlines, openings, levels
 
 Begin with two browser workers, one GPU-heavy capture at a time. Shard across machines before increasing concurrency. Cancel stale jobs when either build changes. Retry infrastructure failures once. Never count a crashed or skipped job as coverage. Keep movement and rendering off the visitor’s device.
 
-### 3. Triage, repair and release
+### Triage, repair and release
 
 1. Group by detector, area, feature and position within 0.5 m. Preserve independent viewpoints and the worst clearance. Prioritise trapped players or missing floors, then open boundaries, then visual defects. Keep intentional gates, water edges, private thresholds and raised beds as negative tests.
 2. Each issue needs the pinned build, input replay, location, heading, observed and expected behaviour, source or missing evidence, screenshot, owner and retest. Add reviewed findings to the existing discrepancy workflow. Never auto-fill walls, move geometry, publish screenshots or close issues from a score alone.

@@ -39,10 +39,11 @@ class PlacementPolicy(unittest.TestCase):
         self.inventory=model_inventory(self.root,self.models)
 
     def test_roam_locator_only_reads_model(self):
-        self.assertFalse(geometry_path('src/roam-locator.ts'))
-        for path in ('src/slice.ts','src/pilot/scene/world.ts','public/map/skeleton.json','data/lane_walls.json'):
+        for name in ('roam-locator','roam-camera','roam-sound','roam-atmosphere'):
+            self.assertFalse(geometry_path(f'src/{name}.ts'))
+            (self.root/f'src/{name}.ts').write_text('// presentation fixture')
+        for path in ('src/slice.ts','src/geom.ts','src/look.ts','src/lane-walls.ts','src/elena-north.ts','src/pilot/scene/world.ts','public/map/skeleton.json','data/lane_walls.json'):
             self.assertTrue(geometry_path(path))
-        (self.root/'src/roam-locator.ts').write_text('// UI fixture')
         self.assertEqual(self.inventory, model_inventory(self.root,self.models))
 
     def write(self,path,value):
