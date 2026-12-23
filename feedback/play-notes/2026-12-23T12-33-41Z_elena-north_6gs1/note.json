@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "id": "2026-12-23T12-33-41Z_elena-north_6gs1",
+  "createdAt": "2026-12-23T12:33:41.687Z",
+  "status": "open",
+  "comment": "Cloud sync test only. No model change requested. Verifying the agent inbox with the Mac uploader stopped.",
+  "area": {
+    "id": "elena-north",
+    "name": "Calle Elena · north",
+    "distanceM": 10.6
+  },
+  "camera": {
+    "position": [
+      -157.44931091575233,
+      2.333513706151116,
+      26.601373132906176
+    ],
+    "lookAt": [
+      -157.35507683174785,
+      2.152786869719955,
+      27.580381686497727
+    ],
+    "direction": [
+      0.09423408400449285,
+      -0.18072683643116105,
+      0.97900855359155
+    ],
+    "yawDeg": 185.5,
+    "pitchDeg": 10.4,
+    "fov": 70,
+    "view": "first"
+  },
+  "player": {
+    "position": [
+      -157.44931091575233,
+      0.7335137061511161,
+      26.601373132906176
+    ]
+  },
+  "viewport": {
+    "width": 1143,
+    "height": 652,
+    "devicePixelRatio": 2,
+    "mobile": false
+  },
+  "highlights": [
+    {
+      "kind": "box",
+      "x": 0.33177187597313046,
+      "y": 0.17796610169491525,
+      "w": 0.2040007710900545,
+      "h": 0.15677966101694915
+    }
+  ],
+  "raycast": {
+    "hits": [
+      {
+        "point": [
+          -157.326,
+          2.406,
+          27.083
+        ],
+        "distance": 0.5,
+        "meshName": "elena-north-gateway",
+        "groupPath": [
+          "elena-north-gateway"
+        ]
+      },
+      {
+        "point": [
+          -157.277,
+          2.427,
+          27.057
+        ],
+        "distance": 0.5,
+        "meshName": "elena-north-gateway",
+        "groupPath": [
+          "elena-north-gateway"
+        ]
+      },
+      {
+        "point": [
+          -157.275,
+          2.379,
+          27.056
+        ],
+        "distance": 0.49,
+        "meshName": "elena-north-gateway",
+        "groupPath": [
+          "elena-north-gateway"
+        ]
+      },
+      {
+        "point": [
+          -157.382,
+          2.436,
+          27.113
+        ],
+        "distance": 0.53,
+        "meshName": "elena-north-gateway",
+        "groupPath": [
+          "elena-north-gateway"
+        ]
+      },
+      {
+        "point": [
+          -157.381,
+          2.384,
+          27.113
+        ],
+        "distance": 0.52,
+        "meshName": "elena-north-gateway",
+        "groupPath": [
+          "elena-north-gateway"
+        ]
+      }
+    ],
+    "worldBounds": {
+      "min": [
+        -157.382,
+        2.379,
+        27.056
+      ],
+      "max": [
+        -157.275,
+        2.436,
+        27.113
+      ]
+    },
+    "meshNames": [
+      "elena-north-gateway"
+    ]
+  },
+  "links": {
+    "inspectUrl": "https://daveyboyc.github.io/villacana-venture/?view=overview&at=-157.45,26.60&look=-157.33,27.08&details=1",
+    "playUrl": "https://daveyboyc.github.io/villacana-venture/?view=fps&mode=notes"
+  },
+  "files": {
+    "annotated": "annotated.png",
+    "clean": "clean.png",
+    "note": "note.json",
+    "readme": "README.md"
+  }
+}
