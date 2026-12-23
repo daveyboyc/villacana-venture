@@ -47,11 +47,18 @@ try {
   await page.waitForURL("**/roam.html?cam=H8");
   assert.equal(await page.locator("#start").inputValue(),"H8");
   assert.ok((await page.locator("iframe").getAttribute("src")).endsWith("/pr-377/pilot.html?cam=H8"));
-  await page.waitForFunction(()=>document.querySelector("#inspect").textContent==="Inspect here");
+  await page.waitForFunction(()=>window.readRoamCamera());
   await page.waitForFunction(()=>document.querySelector("canvas").getContext("2d").getImageData(180,180,1,1).data[3]===255);
   mkdirSync("layout-checks.local",{recursive:true});
   if (live) await page.waitForFunction(()=>document.querySelector("iframe").contentWindow.__pilot?.frames>1);
   await page.screenshot({path:live?"layout-checks.local/roam-live.png":"layout-checks.local/roam.png"});
+  for (const width of [320,390,561,901,960]) {
+    await page.setViewportSize({width,height:568});
+    assert.ok(await page.locator("nav").evaluate(el=>el.scrollWidth<=el.clientWidth),"Roam overflow at "+width);
+    for (const name of ["3D map","Game"]) {
+      await page.getByRole("link",{name,exact:true}).click({trial:true});
+    }
+  }
   console.log("Afterlight ready");
   assert.equal(await page.locator("#model-scene").count(),0);
   const read = () => page.evaluate(()=> {
@@ -113,13 +120,17 @@ try {
   assert.deepEqual([rx,rz,heading],[x,z,-bearing]);
   if (!live) {
     await roam.click();
-    await page.waitForFunction(()=>document.querySelector("#inspect").textContent==="Inspect here");
+    await page.waitForFunction(()=>window.readRoamCamera());
     const [px,pz,yaw,pitch] = await read();
     assert.deepEqual([px,pz],[rx,rz]);
     assert.ok(Math.abs(yaw*180/Math.PI-heading)<.001 && Math.abs(pitch*180/Math.PI-tilt)<.001);
     await page.goto(base+"roam.html?cam=H8&pose=12,4,0,0");
     await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("outside"));
     assert.equal((await read())[0],-181.5);
+    await page.getByRole("link",{name:"Game",exact:true}).click();
+    await page.waitForURL(base+"?view=fps");
+    await page.waitForFunction(()=>document.querySelector("#resort-scene")?.src.includes("camera=first"));
+    assert.equal(await page.locator("#view-fps").getAttribute("aria-pressed"),"true");
   }
   if (live) {
     await page.frameLocator("#resort-scene").locator('#scene[data-ready="true"]').waitFor();
