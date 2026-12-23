@@ -129,14 +129,7 @@ function aggregate(samples) {
   for (const side of ["E","W"]) {
     const xs = samples.filter(s => s.side===side).sort((a,b)=>a.ratio-b.ratio);
     const i = Math.floor(xs.length/2);
-    // Project the depth-buffer samples onto the model pool-link from the fork.
-  // Same origin as the lane meter, rotated into the westward sightline.
-  const length = Math.hypot(3.85,.77);
-  const ux = -3.85/length, uz = .77/length;
-  const laneLength = Math.hypot(19.67,33.76);
-  const a = (ux*19.67+uz*33.76)/laneLength;
-  const b = (-ux*33.76+uz*19.67)/laneLength;
-  const median = xs.length ? (xs[i].ratio + xs[xs.length-1-i].ratio)/2 : null;
+    const median = xs.length ? (xs[i].ratio + xs[xs.length-1-i].ratio)/2 : null;
     bySide[side] = { count:xs.length, median, firstFlag:xs.filter(x=>x.ratio>=4).sort((a,b)=>a.frame-b.frame)[0]?.frame ?? null };
   }
   return {bySide, samples};
@@ -162,6 +155,10 @@ function summarize(frames, rendered) {
     const best = seen.sort((a,b)=>b.patches[id].n-a.patches[id].n)[0];
     return {id, samples:seen.length, bestFrame:best?.frame, ...best?.patches[id]};
   }) : null;
+  if (end.deckMetres !== undefined && link) {
+    const missing = link.filter(bin=>!bin.samples).map(bin=>bin.id);
+    if (missing.length) failures.push("Missing North Pool ground coverage " + missing.join(", "));
+  }
   return {frames:frames.length, metres:end.distance, deckMetres:end.deckMetres, homeError,
     failures, fork, link, flags:review(frames)};
 }

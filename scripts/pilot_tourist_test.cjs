@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { chromium } = require("playwright");
 const { touristRoute } = require("./pilot_tourist_route.cjs");
-const { review } = require("./pilot_tourist.cjs");
+const { review, summarize } = require("./pilot_tourist.cjs");
 
 test("the meter separates suspected flashes, actual shadow edges and missing samples", () => {
   const row = (frame, hdr, sun, n=100) => ({frame, snags: [], patches: {W2: {hdr,sun,n}}});
@@ -50,9 +50,18 @@ test("H1 round trip at five offsets, capture cadence independence and a forced s
     for (const [offset,slow] of [[0,false],[-.25,false],[.25,false],[0,true]]) {
       const frames=await walk(offset,2,false,"north",slow);
       const end=frames.at(-1);
-      console.log(offset,slow,end.time,end.playerXZ,end.distance,end.deckMetres,end.target,end.snags);
-      assert.deepEqual(end.snags,[]);
-      assert.ok(end.deckMetres>60);
+      assert.deepEqual(summarize(frames,false).failures,[]);
+      assert.deepEqual([...new Set(frames.map(f=>f.leg))],
+        ["outbound","clockwise","counterclockwise","return"]);
+      assert.ok(end.deckMetres>80 && end.distance>140);
+      assert.ok(end.time > (slow ? 130 : 70));
+      if (!slow && offset===0) {
+        const replay=await walk(offset,6,false,"north");
+        assert.deepEqual(replay.flatMap(f=>f.inputs),frames.flatMap(f=>f.inputs));
+        assert.deepEqual(replay.at(-1).playerXZ,end.playerXZ);
+        assert.ok(summarize(frames.map(f=>({...f,patches:{}})),true)
+          .failures.some(f=>f.includes("link6.75")));
+      }
     }
     for (const offset of [0,-.15,.15,-.25,.25]) {
       const frames = await walk(offset,4);
