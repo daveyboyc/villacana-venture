@@ -180,7 +180,11 @@ float patioSkyBlocked(vec3 wp,vec3 wn){
   float offset = dot(delta,front);
   // Include the raised blue jambs. Clip the sheet to the forward
   // hemisphere of the receiver. Keep the neighbouring returns clear.
-  if(offset<-.015 || offset>(west ? .23 : .015) || dot(wn.xz,front)<.999) return 0.;
+  // The dining head and sill stand 118 and 135 mm off the grey wall.
+  // Include their painted lips only across the screen and its 80 mm ends.
+  bool dining = abs(x-.5*width) <= .30*width+.081;
+  float limit = west ? .23 : (dining ? .140 : .015);
+  if(offset<-.015 || offset>limit || dot(wn.xz,front)<.999) return 0.;
   float top = west ? ${blue.top} : ${grey.top};
   float lip = west ? ${blue.lip} : ${grey.lip};
   float reach = west ? ${blue.reach} : ${grey.reach};
