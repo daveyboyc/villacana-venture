@@ -2140,11 +2140,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tree(-163.0, 15.9, 5.2, 3.0, false);
   // IMG_2204/2205, o12. Use the axes and radii of build_gnarled_pollard
   // in scripts/build_north_pool_kit.py. Keep the recorded foot and 25°
-  // turn. The grey shade must remain retracted clear of these forks.
+  // turn. Match the master onTerrace datum for wood and buds together.
+  // The grey shade must remain retracted clear of these forks.
   {
     const x = -175.35, z = 7, yaw = 25*Math.PI/180;
     const point = (u:number,y:number,v:number) => new THREE.Vector3(
-      x + u*Math.cos(yaw) + v*Math.sin(yaw), y, z - u*Math.sin(yaw) + v*Math.cos(yaw));
+      x + u*Math.cos(yaw) + v*Math.sin(yaw), northPatioY+y, z - u*Math.sin(yaw) + v*Math.cos(yaw));
     // IMG_2205 x465–534. Retain the five kit axes and fit twisted
     // fluting and old pruning scars inside the recorded radial envelope.
     // One continuous skin per limb avoids spherical pads at every bend.

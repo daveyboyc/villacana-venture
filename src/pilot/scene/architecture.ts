@@ -756,9 +756,13 @@ function westLozenge(e: EdgeInfo, u:number, y:number, out:number) {
 // Dress only the two existing 850 mm lights above the private stair.
 // The northern neighbour carries the segmental head and ironwork.
 // Retain the present roof, floor, supports and closed wall in both bays.
+function westAnnexe(e: EdgeInfo) {
+  return e.p[0]===-191.19 && e.p[1]===14.76 && e.q[0]===-193.54 && e.q[1]===16.05;
+}
+
 function westStairFinish(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
   const iron = e.p[0]===-189.03 && e.p[1]===12.63 && e.q[0]===-191.57 && e.q[1]===14.07;
-  const wood = e.p[0]===-191.19 && e.p[1]===14.76 && e.q[0]===-193.54 && e.q[1]===16.05;
+  const wood = westAnnexe(e);
   if(!iron && !wood) return;
   const sill=3.4, head=5.45;
   box(B.timberDark,mid-.424,mid+.424,.016,.039,sill,head);
@@ -1024,7 +1028,13 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
       reja(B, box, uc, 0.6, 1.25, 1.85, 0.12);
     }
     // Keep every RNG draw so later windows, lamps and planting stay fixed.
-    if (e.kind === "pool" && r < 0.78 && rng() < 0.6 && !noPorch) awningOver(B, e, uc - Math.min(1.0, step * 0.42), uc + Math.min(1.0, step * 0.42), 2.45, 1.15);
+    // IMG_2204 and 2206 place the blue shade on the separate registered
+    // bay. The generated duplicate stood 813 mm above the landing.
+    // Consume the normal draw before excluding this one frontage.
+    if (e.kind === "pool" && r < 0.78 && rng() < 0.6 && !noPorch && !westAnnexe(e)) {
+      const radius = Math.min(1, step * .42);
+      awningOver(B, e, uc-radius, uc+radius, 2.45, 1.15);
+    }
     if (undoGround) {
       undoGround();
       diningScreen(B,e,box);
