@@ -3,6 +3,8 @@ import { MeshBuilder, type V3 } from "../util/mesh";
 import type { P2 } from "../util/geom";
 import { POOL_WATER_Y } from "./site";
 import type { PoolPlan } from "./poolPlan";
+import { G } from "../render/globals";
+import { pilotMaterial } from "../render/materials/common";
 import { water } from "../render/materials/surfaces";
 import type { Mats } from "./materials";
 import { mergeGeoms } from "./foliage";
@@ -49,56 +51,136 @@ function basin(group: THREE.Group, plan: PoolPlan, M: Mats) {
   }
 }
 
-export function buildPools(M: Mats, plans: PoolPlan[]): PoolBuild {
+// IMG_2204 and 2205. Narrow dark garden reflections separate the pale
+// deck and sky on the stainless rails. Use the north shower kit's steel
+// (#e6eaec in linear light, 0.88 metallic). The finish and sky opening
+// are estimates. Retain the normal sun response, including its shadows.
+export function northSteel() {
+  const steel = pilotMaterial({
+    key: "north-pool-steel",
+    uniforms: { uCourtSkyGain: G.uSkyGain, uCourtSun: G.uSunIntensity },
+    surface: /* glsl */ `
+uniform float uCourtSkyGain;
+uniform float uCourtSun;
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  s.albedo = vec3(.791,.823,.839);
+  s.metal = .88;
+  s.rough = .25+.06*vnoise(wp*40.);
+  // Dark contact under the rolled edge and at the post seat.
+  s.ao = .52+.48*smoothstep(.001,.012,abs(wp.y));
+  return s;
+}`,
+  });
+  // The environment cube contains sky and a constant ground colour.
+  // Estimate reflected local radiance before the standard GGX integration.
+  const compile = steel.onBeforeCompile;
+  steel.onBeforeCompile = function(shader, renderer) {
+    compile.call(this,shader,renderer);
+    shader.fragmentShader = shader.fragmentShader.replace("#include <lights_fragment_end>", /* glsl */ `
+#if defined(USE_ENVMAP) && defined(RE_IndirectSpecular)
+  {
+    vec3 r = inverseTransformDirection(reflect(-geometryViewDir,geometryNormal),viewMatrix);
+    float blur = .5*material.roughness;
+    // Looking down from the pool edge, the cream apron gives way to
+    // darker water toward the centre. Keep the transition broad.
+    vec2 inward = normalize(vec2(-176.66,20.09)-vPWorld.xz);
+    float basin = smoothstep(.06,.67,dot(inward,r.xz));
+    vec3 deck = vec3(.62,.54,.43)*(.87+uSunColor*uCourtSun*max(0.,uSunDir.y)*RECIPROCAL_PI);
+    vec3 ground = mix(deck,vec3(.18,.48,.56),basin);
+    // Approximate 6 m eaves across a 13 m opening, with hedge below.
+    float eave = (6.-vPWorld.y)/13.;
+    float plaster = smoothstep(.11-blur,.11+blur,r.y);
+    vec3 bank = mix(vec3(.08,.11,.065),vec3(1.65,1.56,1.40),plaster);
+    vec3 court = mix(ground,bank,smoothstep(-.08-blur,-.08+blur,r.y));
+    float sky = smoothstep(eave-blur,eave+blur,r.y);
+    float dry = smoothstep(-.16,-.02,vPWorld.y);
+    radiance = mix(radiance,mix(court,radiance*uCourtSkyGain,sky),dry*uBounce);
+  }
+#endif
+#include <lights_fragment_end>`);
+  };
+  return steel;
+}
+
+export function buildPools(M: Mats, plans: PoolPlan[], northFinish = M.steel): PoolBuild {
   const group = new THREE.Group();
   group.name = "pool-gardens";
   const obstacles: PoolBuild["obstacles"] = [];
   for (const plan of plans) basin(group,plan,M);
 
-  const steel: THREE.BufferGeometry[] = [];
-  const pipe = (points: V3[], radius = 0.022) => {
+  const steel: THREE.BufferGeometry[] = [], court: THREE.BufferGeometry[] = [];
+  const fittings = (plan: PoolPlan) => plan.id === "north" ? court : steel;
+  const pipe = (parts: THREE.BufferGeometry[], points: V3[], radius = 0.022) => {
     const curve = new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
-    steel.push(new THREE.TubeGeometry(curve,points.length*7,radius,10,false));
+    const tube = new THREE.TubeGeometry(curve,points.length*7,radius,10,false);
+    parts.push(tube);
+    return tube;
   };
-  const foot = (x: number,z: number) => {
-    steel.push(new THREE.CylinderGeometry(0.055,0.07,0.028,16).translate(x,0.014,z));
+  const foot = (parts: THREE.BufferGeometry[], x: number,z: number) => {
+    if (parts === court) {
+      // Provisional rolled socket inside the original 70 mm radius
+      // and 28 mm height. The central opening seats around the tube.
+      const section = [[.07,0],[.07,.003],[.068,.006],[.066,.007],
+        [.063,.013],[.056,.024],[.05,.027],[.032,.027],[.028,.028],[.018,.028]];
+      parts.push(new THREE.LatheGeometry(section.map(([r,y])=>new THREE.Vector2(r,y)),24).translate(x,0,z));
+      return;
+    }
+    parts.push(new THREE.CylinderGeometry(0.055,0.07,0.028,16).translate(x,0.014,z));
   };
   // data/objects.json o2, o3 and o28. The anchors are on land, the
   // submerged runs fall inboard. Interpolate both sides from the pair.
-  function ladder(a: P2, b: P2, base: P2) {
+  function ladder(parts: THREE.BufferGeometry[], a: P2, b: P2, base: P2) {
     const [mx,mz] = base;
     const dx = b[0]-a[0], dz = b[1]-a[1];
     const width = Math.hypot(dx,dz);
+    let rings: THREE.Vector3[] = [];
     for (const sign of [-1,1]) {
       const [x,z] = sign < 0 ? a : b;
       const fx = mx+dx*sign/2, fz = mz+dz*sign/2;
-      foot(x,z);
-      pipe([[x,0,z],[x,0.59,z],[(x+fx)/2,0.79,(z+fz)/2],[fx,0.56,fz],[fx,-0.96,fz]]);
+      foot(parts,x,z);
+      const tube = pipe(parts,[[x,0,z],[x,0.59,z],[(x+fx)/2,0.79,(z+fz)/2],[fx,0.56,fz],[fx,-0.96,fz]]);
+      // Both rails are translates. Sample the first at TubeGeometry's
+      // actual ring centres so the bowed shaft meets each tread.
+      if (parts === court && sign < 0)
+        rings = tube.parameters.path.getSpacedPoints(tube.parameters.tubularSegments);
       obstacles.push({x,z,r:0.09});
     }
-    for (const y of [-0.12,-0.44,-0.76]) {
-      steel.push(new THREE.BoxGeometry(width,0.028,0.1).rotateY(-Math.atan2(dz,dx)).translate(mx,y,mz));
+    // North kit ladder.glb. Restore the three underwater tread levels
+    // while retaining the existing deck sockets and shaft endpoints.
+    const treads = parts === court ? [-.22,-.48,-.74] : [-.12,-.44,-.76];
+    for (const y of treads) {
+      let x = mx, z = mz;
+      if (parts === court) {
+        const i = rings.findIndex(p => p.y <= y);
+        const p = rings[i-1], q = rings[i];
+        const centre = p.clone().lerp(q,(y-p.y)/(q.y-p.y));
+        x = centre.x+dx/2;
+        z = centre.z+dz/2;
+      }
+      parts.push(new THREE.BoxGeometry(width,0.028,0.1).rotateY(-Math.atan2(dz,dx)).translate(x,y,z));
     }
   }
   for (const plan of plans) {
-    for (const args of plan.ladders ?? []) ladder(...args);
+    for (const args of plan.ladders ?? []) ladder(fittings(plan),...args);
   }
 
-  for (const { steps } of plans) {
+  for (const plan of plans) {
+    const { steps } = plan;
     if (!steps) continue;
     const { start: [x,z], forward: [ux,uz] } = steps;
     for (const side of [-0.35,0.35]) {
       const at = (s: number,y: number): V3 => [x+s*ux-side*uz,y,z+s*uz+side*ux];
       const start = at(-0.35,0);
-      foot(start[0],start[2]);
-      pipe([start,at(-0.35,0.68),at(-0.21,0.86),at(0.12,0.8),at(0.95,0.39),at(1.11,0.21),at(1.11,-0.74)]);
+      foot(fittings(plan),start[0],start[2]);
+      pipe(fittings(plan),[start,at(-0.35,0.68),at(-0.21,0.86),at(0.12,0.8),at(0.95,0.39),at(1.11,0.21),at(1.11,-0.74)]);
       obstacles.push({x:start[0],z:start[2],r:0.08});
     }
   }
 
   for (const [x,z] of plans.flatMap(p => p.showers ?? [])) {
-    foot(x,z);
-    pipe([[x,0,z],[x,1.8,z],[x-0.03,1.99,z],[x-0.19,2.13,z],[x-0.33,2.13,z],[x-0.36,2.09,z]],0.024);
+    foot(steel,x,z);
+    pipe(steel,[[x,0,z],[x,1.8,z],[x-0.03,1.99,z],[x-0.19,2.13,z],[x-0.33,2.13,z],[x-0.36,2.09,z]],0.024);
     steel.push(new THREE.CylinderGeometry(0.031,0.068,0.046,20).translate(x-0.36,2.07,z));
     steel.push(new THREE.CylinderGeometry(0.027,0.03,0.07,16).rotateZ(Math.PI/2).translate(x-0.041,1.04,z));
     obstacles.push({x,z,r:0.07});
@@ -130,12 +212,13 @@ export function buildPools(M: Mats, plans: PoolPlan[]): PoolBuild {
   }
 
   const orange: THREE.BufferGeometry[] = [], wraps: THREE.BufferGeometry[] = [];
-  for (const { centre, rings } of plans) for (const [x,z] of rings ?? []) {
+  for (const plan of plans) for (const [x,z] of plan.rings ?? []) {
+    const { centre } = plan, parts = fittings(plan);
     const angle = Math.atan2(centre[0]-x,centre[1]-z);
-    foot(x,z);
-    steel.push(new THREE.CylinderGeometry(0.025,0.031,1.23,12).translate(x,0.615,z));
+    foot(parts,x,z);
+    parts.push(new THREE.CylinderGeometry(0.025,0.031,1.23,12).translate(x,0.615,z));
     const mount = (g: THREE.BufferGeometry) => g.translate(0,0,0.104).rotateY(angle).translate(x,0.92,z);
-    steel.push(new THREE.BoxGeometry(0.042,0.04,0.21).rotateY(angle).translate(x+0.08*Math.sin(angle),1.135,z+0.08*Math.cos(angle)));
+    parts.push(new THREE.BoxGeometry(0.042,0.04,0.21).rotateY(angle).translate(x+0.08*Math.sin(angle),1.135,z+0.08*Math.cos(angle)));
     orange.push(mount(new THREE.TorusGeometry(0.287,0.064,14,56)));
     for(let k=0;k<4;k++) {
       wraps.push(mount(new THREE.TorusGeometry(0.287,0.066,14,6,0.32).rotateZ(k*Math.PI/2-0.16)));
@@ -143,7 +226,7 @@ export function buildPools(M: Mats, plans: PoolPlan[]): PoolBuild {
     }
     obstacles.push({x,z,r:0.13});
   }
-  for (const [parts,mat] of [[steel,M.steel],[orange,M.lifeRing],[wraps,M.lifeRingWhite]] as const) {
+  for (const [parts,mat] of [[steel,M.steel],[court,northFinish],[orange,M.lifeRing],[wraps,M.lifeRingWhite]] as const) {
     if (!parts.length) continue;
     const mesh = new THREE.Mesh(mergeGeoms(parts),mat);
     mesh.castShadow = mesh.receiveShadow = true;

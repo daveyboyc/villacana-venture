@@ -5,29 +5,45 @@ import * as THREE from "three";
 import { MeshBuilder } from "../util/mesh";
 import type { Mats } from "./materials";
 import { middle, north } from "./poolPlan";
-import { buildPools, type PoolBuild } from "./poolKit";
+import { buildPools, northSteel, type PoolBuild } from "./poolKit";
 
 export function buildPool(M: Mats): PoolBuild {
-  const { group, obstacles } = buildPools(M, [north, middle]);
-  northFittings({group, obstacles}, M);
+  const finish = northSteel();
+  const { group, obstacles } = buildPools(M, [north, middle], finish);
+  northFittings({group, obstacles}, M, finish);
 
-  // Pump enclosure o4. Footprint and turn fitted jointly to IMG_2204/2205.
-  const casing = new MeshBuilder(), vent = new MeshBuilder();
-  casing.box(-0.55,0,-0.45,0.55,0.51,0.45);
-  casing.box(-0.575,0.51,-0.475,0.575,0.57,0.475);
-  for(const side of [-1,1]) {
-    const x=side*0.265;
-    vent.box(x-0.235,0.048,0.45,x+0.235,0.477,0.454);
-    for(let k=0;k<10;k++) casing.box(x-0.228,0.062+0.04*k,0.454,x+0.228,0.09+0.04*k,0.472);
-    vent.box(x-0.02,0.38,0.471,x+0.02,0.42,0.485);
+  // o4 has its own fit in objects.json. Keep its 1.10 × .90 m envelope,
+  // rotation and .57 m top even though the generic kit is a different size.
+  const casing = new MeshBuilder();
+  // IMG_2204/2205 show one wide field of louvres on the +Z face only.
+  // The recessed toe, stepped lid and blade section are provisional.
+  casing.box(-.535,0,-.435,.535,.046,.435);
+  casing.box(-.55,.046,-.45,.55,.51,.402);
+  casing.box(-.55,.046,.402,.55,.14,.45);
+  casing.box(-.55,.482,.402,.55,.51,.45);
+  for (const x of [-.55,.48]) casing.box(x,.14,.402,x+.07,.482,.45);
+  casing.box(-.575,.51,-.475,.575,.555,.475);
+  casing.box(-.56,.555,-.46,.56,.57,.46);
+
+  // Nine tilted blades as in build_north_pool_kit.py. Seat the ends
+  // in the side jambs. Leave a narrow air space ahead of the backing.
+  const c = Math.cos(.42), s = Math.sin(.42);
+  for (let i=0;i<9;i++) {
+    const centre = .159+.038*i;
+    const edge = (x:number): [number,number,number][] =>
+      [[-.007,-.021],[-.007,.021],[.007,.021],[.007,-.021]].map(([y,z]) =>
+        [x,centre+c*y-s*z,.4275+s*y+c*z]);
+    const left=edge(-.481), right=edge(.481);
+    for (let j=0;j<4;j++) {
+      const next=(j+1)%4;
+      casing.quad(left[j],right[j],right[next],left[next]);
+    }
   }
-  for (const [mb,mat] of [[casing,M.painted],[vent,M.ironBlack]] as const) {
-    const mesh = new THREE.Mesh(mb.build(),mat);
-    mesh.position.set(-171.28,0,19.6);
-    mesh.rotation.y = 40.1*Math.PI/180;
-    mesh.castShadow = mesh.receiveShadow = true;
-    group.add(mesh);
-  }
+  const housing = new THREE.Mesh(casing.build(), M.painted);
+  housing.position.set(-171.28,0,19.6);
+  housing.rotation.y = THREE.MathUtils.degToRad(40.1);
+  housing.castShadow = housing.receiveShadow = true;
+  group.add(housing);
   obstacles.push({x:-171.28,z:19.6,r:0.72});
   return { group, obstacles };
 }
@@ -35,7 +51,7 @@ export function buildPool(M: Mats): PoolBuild {
 // Reuse the Inspect anchors and +Z swan neck in build_north_pool_kit.py.
 // IMG_2204/2205 share one elevated station. The eastern post conflicts
 // with o4, so leave it out until the two bases can be separated.
-function northFittings(pool: PoolBuild, M: Mats) {
+function northFittings(pool: PoolBuild, M: Mats, metal: THREE.MeshStandardMaterial) {
   const steel: THREE.BufferGeometry[] = [], nozzles: THREE.BufferGeometry[] = [];
   const cylinder = (r: number, base: number, top: number, z = 0) =>
     new THREE.CylinderGeometry(r,r,top-base,16).translate(0,(base+top)/2,z);
@@ -49,7 +65,7 @@ function northFittings(pool: PoolBuild, M: Mats) {
     cylinder(.011,.31,.36,.13));
   nozzles.push(cylinder(.052,1.895,1.901,.38));
   const post = new THREE.Group();
-  for (const [parts,mat] of [[steel,M.steel],[nozzles,M.ironBlack]] as const) {
+  for (const [parts,mat] of [[steel,metal],[nozzles,M.ironBlack]] as const) {
     const mesh = new THREE.Mesh(mergeGeoms(parts),mat);
     mesh.castShadow = mesh.receiveShadow = true;
     post.add(mesh);
@@ -77,22 +93,25 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 q = (uv-.5)*vec2(${w},${d});
   vec2 edge = vec2(${w},${d})*.5-abs(q);
   float rim = min(edge.x,edge.y);
-  float along = edge.x<edge.y ? q.y : q.x;
+  // The short end strip continues through both corners in IMG_3169.
+  bool endStrip = edge.x < .076;
+  float along = endStrip ? q.y : q.x;
+  float across = endStrip ? edge.x : edge.y;
   float px = max(.0001,length(fwidth(q)));
   // IMG_3169. Small transverse slots run in rows. Average the void
   // fraction once individual slots become smaller than a pixel.
   float gap = abs(fract(along/.024)-.5)*.024;
-  float row = abs(fract((rim-.008)/.009)-.5)*.009;
+  float row = abs(fract((across-.008)/.009)-.5)*.009;
   // At an oblique angle the rows can merge while the long bars are
   // still distinct. Integrate each axis independently, including corners.
   vec2 footprint = max(abs(dFdx(q)),abs(dFdy(q)));
-  vec2 axes = edge.x<edge.y ? footprint.yx : footprint;
+  vec2 axes = endStrip ? footprint.yx : footprint;
   float bars = mix(1.-smoothstep(.007,.010,gap),.7083,smoothstep(.005,.014,axes.x));
   float rows = mix(1.-smoothstep(.001,.003,row),.4444,smoothstep(.0018,.005,axes.y));
   float slot = bars*rows;
-  slot *= smoothstep(.005,.009,rim)*(1.-smoothstep(.067,.071,rim));
+  slot *= smoothstep(.005,.009,rim)*(1.-smoothstep(.067,.071,across));
   float seam = 1.-smoothstep(.0015,.0015+px,abs(rim-.077));
-  float grit = vnoise2(q*140.);
+  float grit = mix(vnoise2(q*140.),.5,smoothstep(.003,.012,px));
   // Pale mortar border around a single piece of banded stone. The
   // grain direction and mineral colours are estimated from the corner.
   vec2 strata = vec2(q.x+.4*q.y,q.y-.4*q.x);
@@ -100,7 +119,10 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float vein = 1.-smoothstep(.006,.025+px,abs(band-.49));
   vec3 stone = mix(vec3(.46,.42,.39),vec3(.77,.75,.72),smoothstep(.18,.80,band));
   stone = mix(stone,vec3(.84,.81,.75),.65*vein);
-  stone = mix(vec3(.68,.56,.40),stone,smoothstep(.125,.132,rim+.009*grit));
+  float chips = vnoise2(strata*vec2(39.,75.)+band*2.);
+  float calcite = smoothstep(.58,.79,chips+.13*grit);
+  stone = mix(stone,vec3(.90,.86,.79),.45*calcite*(1.-smoothstep(.009,.027,px)));
+  stone = mix(vec3(.68,.56,.40)*(.85+.3*chips),stone,smoothstep(.125,.132,rim+.009*grit));
   s.albedo = mix(vec3(.84,.83,.77),stone,smoothstep(.076,.079,rim))
     *(.91+.17*grit)*(1.-.88*slot)*(1.-.76*seam);
   s.rough = .83;

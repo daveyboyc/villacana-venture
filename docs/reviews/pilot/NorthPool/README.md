@@ -92,3 +92,32 @@ bars in pumpHatch at x 30–252 and y 245–375. Filter rows and bars separately
 with their projected pixel sizes. Preserve the average open fraction at
 distance and reduce contrast in the pale stone. Compare against the first
 two trials under both lights. No change to location, outer profile or grade.
+
+### Pump and metalwork retest
+
+A compared IMG_2204 (x1234–1351, y780–853) and IMG_2205 (x591–688,
+y754–831). Both show one broad, pale recessed vent below a stepped lid.
+Retain o4 at (−171.28,19.60), turn 40.1°, 1.10 × .90 m body and .57 m
+height. The master kit suggests nine horizontal blades. The .96 × .342 m
+opening, blade section, pitch and toe are provisional. B measured all
+18 blade ends seated 1 mm into the sides, with 3.47 mm rear clearance.
+No second vent, divider or handles are established by the photos. The
+hatch retains its position. Continue its short grille ends through both
+corners and break up the warm margin as in IMG_3169.
+
+B found a gap of at least 3.9 mm at the upper east tread. Restore
+ladder.glb tread centres at −.22, −.48 and −.74 m, following the actual
+tube rings at each level. All twelve ends now intersect their rails.
+Tread tops lie 46, 306 and 566 mm below water. Northern socket profiles
+and the reflected sky, building and deck bands on the steel are visual
+estimates. Confirm with side views and measured socket sections. The
+western ring foot remains on turf pending a survey. Neither the water
+ring nor collision changes. The separate North finish adds one batch
+and the rolled sockets add 3,312 triangles. Check cost on #410 devices.
+
+V held both lights at local pair 76ce9d97 (draft #460 at 83d41a09 plus
+these two pool sources). Compare ladderSouth x80–228 y170–420 for a
+faceted return and grass showing inside the blue band. Inspect the
+deck grout, shadow under o4 and grass along the hatch. The shared
+ground and context materials belong to #449. Repeat the paired walk
+before integration. The fitting close-ups do not approve the whole scene.
