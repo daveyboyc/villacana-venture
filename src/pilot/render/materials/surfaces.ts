@@ -1,3 +1,4 @@
+import northFrontages from "../../../../data/north_pool_frontages.json";
 import garden from "../../../../data/cervantes_garden_door.json";
 import walkway from "../../../../data/elena_walkway.json";
 import { elenaLight } from "./elena";
@@ -937,6 +938,8 @@ export type GroundUniforms = ReturnType<typeof groundUniforms>;
  * travertine deck or bed soil from the lane / rect tables, so there are no overlapping coplanar floors.
  */
 export function groundMaterial(u: GroundUniforms): THREE.MeshStandardMaterial {
+  const hatch = northFrontages.hatches.find(h => h.id === "np-east-deck-hatch")!;
+  const angle = THREE.MathUtils.degToRad(hatch.turn);
   return pilotMaterial({
     key: "ground",
     physical: true,
@@ -1543,6 +1546,36 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     }
   } else if (kind > 3.5) {
     c = lawn(p, rough, h);
+    // IMG_3169 and 2205. The same short lawn surrounds the pump and
+    // continues towards the yucca. Blend across the old deck rectangle.
+    // Avoid the generic orthogonal blade grid and straight mowing stripes.
+    vec2 lawnOffset = abs(p-vec2(-169.,20.));
+    float gardenTurf = (1.-smoothstep(10.,14.,lawnOffset.x))*(1.-smoothstep(8.,11.,lawnOffset.y));
+    if (gardenTurf>0. && abs(wp.y)<.001) {
+      // Rotate the scales independently. Attenuate fine detail in distant
+      // or grazing views using the ground footprint computed before branching.
+      vec2 field = p-vec2(-169.,20.);
+      float dry = fbm2(field*1.36+5.);
+      float clump = (vnoise2(mat2(5.,-4.,3.,6.)*field+dry)-.5)
+        *(1.-smoothstep(.06,.15,g_fw));
+      float shoot = (vnoise2(mat2(19.,12.,-14.,29.)*field+clump)-.5)
+        *(1.-smoothstep(.014,.034,g_fw));
+      float tip = (vnoise2(mat2(44.,-38.,51.,36.)*field+shoot)-.5)
+        *(1.-smoothstep(.006,.016,g_fw));
+      // Inverse of the recorded hatch plan rotation. The width of the
+      // trampled fringe (roughly 4–13 cm) is provisional, as is the straw.
+      vec2 q = p-vec2(${hatch.at.map(gl).join(",")});
+      vec2 cs = vec2(${gl(Math.cos(angle))},${gl(Math.sin(angle))});
+      vec2 d = abs(mat2(cs,vec2(-cs.y,cs.x))*q)-.5*vec2(${hatch.size.map(gl).join(",")});
+      float border = min(length(max(d,vec2(0.))),max(0.,clayEdge-.36));
+      float wear = 1.-smoothstep(.005,.09+.09*clump+.05*shoot,border);
+      float straw = smoothstep(.20,.83,dry+.33*clump+.24*shoot+.12*tip);
+      vec3 turf = mix(vec3(.088,.169,.048),vec3(.316,.278,.125),straw);
+      turf = mix(turf,vec3(.271,.201,.119),.72*wear);
+      turf *= max(.35,1.+.37*clump+.86*shoot+.94*tip);
+      c = mix(c,turf,gardenTurf);
+      h = mix(h,.002+.003*clump+.003*shoot+.002*tip-.002*wear,gardenTurf);
+    }
     // IMG_3170. Short, sun-bleached grass on the gate approach only.
     // Provisional clump scales. Keep the pool link, deck and all
     // stone edges on their existing surfaces.
