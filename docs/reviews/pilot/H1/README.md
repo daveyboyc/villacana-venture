@@ -441,3 +441,56 @@ In scripts/pilot_H1.cjs use forkReturn, coverFar, coverNear and flowerLow under 
 At 5525c51 the first opening estimate left the far wall almost black at H10 and a conspicuously bright gate when looking back. The photographed shaded plaster in IMG_3168, 3169 and 2205 remains distinct from shutters and foliage. Widen the estimated opening to a strip along the garden. In lane metres the strip runs west from 1.5 to 18 at station −4 and an estimated height of 10 m. The effective radius of 13 m is a rendering approximation of the gap between the facing homes. Recalibrate the extent and strength from exposures looking both ways when available.
 
 Reduce the double contribution from the lane and the lawn on the outward gate face. The deck, pump housing and low deck wall are excluded from the new light. Inspect shaded return walls, the downpipe and a possible bright band at the edge of the lawn, especially in H8 midday and on foot looking out through the gate at low sun. Retain recess contrast, readable iron and the change from deep to open shade.
+
+### Public approach to North Pool · joint review with #451
+
+Start at H1 and use the [tourist](TOURIST.md) with ROUTE=north. The first
+crossing of the apron was (−170.452,20.728) after steering south of the pump.
+The direct continuation of the pool-link meets the pump clearance. The
+rounded paving tip and intervening grass are provisional, not a missing
+paved corridor. See [#466](https://github.com/daveyboyc/villacana-venture/pull/466)
+for the separate pool fittings, survey, measured conflicts and photo requests.
+
+Compare 2b303346 with lighting trial 34bec2bf under the same ordinary H1
+sun in [the 44 cm central strip](pool-link.csv). A top-down depth pass
+sampled 31 bins at 0.25 m intervals per light. These are uncalibrated
+linear medians before exposure. The deck coordinate is on the same
+sightline, not an instruction to walk through the pump.
+
+| Distance from fork | Estimated surface | Golden before → after | Midday before → after |
+|---|---|---|---|
+| 3.50 m | Stone | .100 → .430 | 1.215 → 1.419 |
+| 5.50 m | Turf | .039 → .165 | .462 → .540 |
+| 6.25 m | Apron | .178 → .837 | 2.240 → 2.646 |
+
+This trial shares projected sky area across the ground, plaster foot,
+trees, foliage, deck, coping and basin. The strip height (10 m), effective
+radius (13 m), plant scattering and falloff remain rendering estimates.
+Use calibrated exposures towards both facades to refit. H8 golden retains
+its own sun. The first matched H10 golden band at x 145–245, y 208–230
+rose from 19.3 to 28.9 grey. H8 lower 180 rows rose from 44.6 to 50.2
+while the facing homes fell from 111.9 to 100.1. JPEG means do not
+measure scene light. V holds both at 6 for lighting.
+
+The second material pass uses IMG_3169 and 2205 to replace straight lawn
+stripes with filtered patches, blades and dry tips. Straw fraction, three
+clump scales and 4–13 cm wear beside the hatch are provisional. Retest the
+low edge, notch visible on gateReturn and darkness of grass against coping.
+The master o9 tree returns at (−168.46,11.70), clear of the apron. The
+first fork at 2.94 m, spread and pruning are estimates. A supports replacing
+the nearby unsupported palm. B found 4.23 mm of exposed trunk rim in
+the first trial, now buried with a 20 mm root extension.
+
+IMG_2204 and 2205 support the north row shade and plain openings. The grey
+cloth reuses np-awning-grey with an estimated 0.40 m local floor, 2.50 m
+front, 3.45 m wall rail and 2.40 m projection. Replace these from measured
+patio levels and a side view of the mechanism. Blue and white shade heights
+conflict with 3.30 m pilot balconies. Hold them until that bay and its
+slab are reconciled. No change to the private landings or D2.
+
+The corrected low ladderSouth camera uses the tested deck waypoint
+(−179.96,25.58). The earlier (−179.35,24.04) was outside walkable space.
+Use showerPair, northRow and westReturn for additional standing checks of
+the swan necks, shade, and western garden. The tourist looks down on the
+deck and can crop the tops of fittings. All three supplemental cameras
+are diagnostic, with H1 lighting and a 65° vertical field of view.
