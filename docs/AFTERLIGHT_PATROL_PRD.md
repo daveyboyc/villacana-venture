@@ -6,7 +6,7 @@
 
 [Start at Calle Elena](https://daveyboyc.github.io/villacana-venture/roam.html?cam=H1). The covered hall is H1. H11 faces the Cervantes steps and H14 looks down Elena south. All 15 starts use the same detailed Inspect model. Choosing another start moves the camera without loading another world. **V** or the two lighting buttons change the light and sky without replacing a canvas, pose or obstacle. Switch **Sound** on to hear the pilot’s procedural ambience, including passage reverb, birds, cicadas, breeze, footsteps and nearby pools.
 
-Move with WASD or the stick, drag or use arrow keys to look, hold Shift to run, press C for crouch and R to return to the selected start. The locator spans 60 m, north up. **Inspect here** opens the overhead model with the current position and heading. The **Afterlight Roam** link there reads the orbit centre. Invalid or blocked points fall back to the selected start. Reproduce a pose with `roam.html?cam=H1&mode=model&pose=-155.33,38.82,240.29,-10`. Coordinates are east and south in metres, followed by clockwise heading from north and upward pitch in degrees.
+Move with WASD or the stick, drag or use arrow keys to look, hold Shift to run, press C for crouch and R to return to the selected start. The locator spans 60 m, north up. **Mini map** toggles the locator. **Game** opens first-person Play. **3D map** opens the overhead model with the current position and heading. The **Afterlight Roam** link there reads the orbit centre. Invalid or blocked points fall back to the selected start. Reproduce a pose with `roam.html?cam=H1&mode=model&pose=-155.33,38.82,240.29,-10`. Coordinates are east and south in metres, followed by clockwise heading from north and upward pitch in degrees.
 
 ### What is shared
 
