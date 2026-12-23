@@ -1569,10 +1569,14 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       vec2 d = abs(mat2(cs,vec2(-cs.y,cs.x))*q)-.5*vec2(${hatch.size.map(gl).join(",")});
       float border = min(length(max(d,vec2(0.))),max(0.,clayEdge-.36));
       float wear = 1.-smoothstep(.005,.09+.09*clump+.05*shoot,border);
-      float straw = smoothstep(.20,.83,dry+.33*clump+.24*shoot+.12*tip);
-      vec3 turf = mix(vec3(.088,.169,.048),vec3(.316,.278,.125),straw);
+      // Keep the straw in small groups. The photographed garden has
+      // blades interleaved with dry tips rather than broad bare patches.
+      float straw = .56*smoothstep(.29,.82,dry+.16*clump+.31*shoot+.22*tip);
+      float fibre = (vnoise2(mat2(109.,-52.,33.,76.)*field+tip)-.5)
+        *(1.-smoothstep(.003,.009,g_fw));
+      vec3 turf = mix(vec3(.096,.182,.053),vec3(.316,.278,.125),straw);
       turf = mix(turf,vec3(.271,.201,.119),.72*wear);
-      turf *= max(.35,1.+.37*clump+.86*shoot+.94*tip);
+      turf *= max(.35,1.+.22*clump+.58*shoot+.76*tip+.86*fibre);
       c = mix(c,turf,gardenTurf);
       h = mix(h,.002+.003*clump+.003*shoot+.002*tip-.002*wear,gardenTurf);
     }
