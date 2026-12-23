@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "id": "2026-12-23T12-22-14Z_elena-north_9v5v",
+  "createdAt": "2026-12-23T12:22:14.433Z",
+  "status": "open",
+  "comment": "this needs to be an enclosed patio space, where the windows are needs large double doors from the ground.",
+  "area": {
+    "id": "elena-north",
+    "name": "Calle Elena · north",
+    "distanceM": 6.7
+  },
+  "camera": {
+    "position": [
+      -160.01610939849436,
+      2.3620290128779615,
+      23.626416221396454
+    ],
+    "lookAt": [
+      -160.2444235711232,
+      2.4042113031468975,
+      24.599089492831666
+    ],
+    "direction": [
+      -0.22831417262883225,
+      0.04218229026893589,
+      0.9726732714352129
+    ],
+    "yawDeg": 166.8,
+    "pitchDeg": -2.4,
+    "fov": 70,
+    "view": "first"
+  },
+  "player": {
+    "position": [
+      -160.01610939849436,
+      0.7620290128779614,
+      23.626416221396454
+    ]
+  },
+  "viewport": {
+    "width": 1143,
+    "height": 652,
+    "devicePixelRatio": 2,
+    "mobile": false
+  },
+  "highlights": [
+    {
+      "kind": "box",
+      "x": 0.442696539918739,
+      "y": 0.280223781779661,
+      "w": 0.4946346451132168,
+      "h": 0.6115201271186441
+    }
+  ],
+  "raycast": {
+    "hits": [
+      {
+        "point": [
+          -167.313,
+          1.528,
+          32.924
+        ],
+        "distance": 11.85,
+        "meshName": "building:6265201UF1366N_part3",
+        "groupPath": [
+          "building:6265201UF1366N_part3"
+        ]
+      },
+      {
+        "point": [
+          -162.64,
+          3.285,
+          29.959
+        ],
+        "distance": 6.92,
+        "meshName": "building:6265201UF1366N_part3",
+        "groupPath": [
+          "building:6265201UF1366N_part3"
+        ]
+      },
+      {
+        "point": [
+          -162.007,
+          0.872,
+          28.47
+        ],
+        "distance": 5.44,
+        "meshName": "unnamed-mesh",
+        "groupPath": []
+      },
+      {
+        "point": [
+          -177.113,
+          4.738,
+          37.499
+        ],
+        "distance": 22.15,
+        "meshName": "building:6265201UF1366N_part3",
+        "groupPath": [
+          "building:6265201UF1366N_part3"
+        ]
+      },
+      {
+        "point": [
+          -163.289,
+          1.388,
+          26.33
+        ],
+        "distance": 4.36,
+        "meshName": "unnamed-mesh",
+        "groupPath": []
+      }
+    ],
+    "worldBounds": {
+      "min": [
+        -177.113,
+        0.872,
+        26.33
+      ],
+      "max": [
+        -162.007,
+        4.738,
+        37.499
+      ]
+    },
+    "meshNames": [
+      "building:6265201UF1366N_part3",
+      "unnamed-mesh"
+    ]
+  },
+  "links": {
+    "inspectUrl": "https://daveyboyc.github.io/villacana-venture/?view=overview&at=-160.02,23.63&look=-167.31,32.92&details=1",
+    "playUrl": "https://daveyboyc.github.io/villacana-venture/?view=fps&mode=notes"
+  },
+  "files": {
+    "annotated": "annotated.png",
+    "clean": "clean.png",
+    "note": "note.json",
+    "readme": "README.md"
+  }
+}
