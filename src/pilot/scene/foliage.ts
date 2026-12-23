@@ -1,4 +1,4 @@
-import { northEdges, northPatioY, planting as patioHedge } from "./northPatios";
+import { westEdges, westPlanting, westPatioY, northEdges, northPatioY, planting as patioHedge } from "./northPatios";
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
@@ -1879,7 +1879,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     if (blueBay) {
       // IMG_2204 x585–670 and 770–850. Train the two existing stems
       // around the blue shade, then fan the flowering crowns over it.
-      // Along the 4 m wall the shade spans .314–3.696, y 3.08–3.65.
+      // Along the 4 m wall the shade spans .314–3.696, y 3.03–3.60.
       for (const side of [1,-1]) {
         const westEnd = side < 0;
         const id = westEnd ? "np-bougainvillea-1" : "np-bougainvillea-2";
@@ -1890,24 +1890,30 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           x + ux*side*inward + c.n[0]*out, y, z + uz*side*inward + c.n[1]*out);
         const stem = (p:THREE.Vector3,q:THREE.Vector3,r:number) =>
           trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,.78*r);
-        let cane = node(0,-.025,.108);
+        let cane = node(0,westPatioY-.04,.108);
         // The bank hides the low stems in the photo. Their shape and
         // lower leaves are provisional. Leave the centre shutters clear.
         const count = 22;
         for (let i=0; i<count; i++) {
           const y = .58 + (plant.height-.72)*i/(count-1);
+          if (y < westPatioY+.32) continue;
           const neck = y>2.67 && y<3.98;
           const seat = neck ? (westEnd ? .024 : -.114) : .095+.05*Math.sin(i*.81);
           const joint = node(seat,y,.12+.02*Math.cos(i));
           stem(cane,joint,.038-.025*i/count);
           cane = joint;
           if (neck) continue;
-          const width = y>3.98 ? (westEnd ? .83 : .66) : .52;
-          const elbow = node(range(wood,.08,width*.7),y+.05,.28);
+          // The upper crowns fan out above the bar (IMG_2204).
+          // Outboard tips clear the plaster and the rail. Restrict
+          // the inner joints to the uncovered strip beside each jamb.
+          const crown = y>3.98;
+          const width = crown ? (westEnd ? .98 : .85) : .52;
+          const elbow = node(range(wood,.08,width*.67),y+.05,crown ? .35 : .28);
           stem(joint,elbow,.011);
           const pink = y>(westEnd ? 3.9 : 3.1) || (y>1.7 && wood()<.19);
-          for (let k=0; k<14; k++) {
-            const tip = node(range(wood,.03,width),y+range(wood,-.17,.14),range(wood,.32,.67));
+          for (let k=0; k<(crown ? 28 : 14); k++) {
+            const tip = node(range(wood,.03,width),y+range(wood,-.17,crown ? .23 : .14),
+              crown ? range(wood,.46,.82) : range(wood,.32,.67));
             stem(elbow,tip,.004);
             for (let j=0; j<Math.ceil(10*D); j++) {
               const p = elbow.clone().lerp(tip,sprig());
@@ -1940,7 +1946,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // IMG_2540, 2328 and 2464. The pollard behind the Elena plaques
     // branches above the coping. Provisional fork and underside clearance.
     if (overLane) fork.y = 2.69;
-    trunk(x, overLane || northLawnTree || (x===-193.2 && z===20.6) ? -.02 : 0, z, fork.x, fork.y, fork.z, 0.16, 0.11);
+    const soil = x===-193.2 && z===20.6 ? westPatioY-.04 : overLane || northLawnTree ? -.02 : 0;
+    trunk(x, soil, z, fork.x, fork.y, fork.z, 0.16, 0.11);
     const limbs = pollard ? 6 : 5;
     for (let k = 0; k <= limbs; k++) {
       const angle = k * 2 * Math.PI / limbs + range(wood, -0.25, 0.25);
@@ -2173,8 +2180,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   cypress(-187.5, 22.0, 9);
   cypress(-187.0, 18.0, 8.5);
   removeWestTrees();
-  // np-nw-terrace-tree, data/objects.json. Extend the stem to pilot
-  // soil while the terrace floor is under review. Crown size estimated
+  // np-nw-terrace-tree, data/objects.json. The existing crown remains
+  // fixed while the bole now meets its raised floor. Crown size estimated
   // against the upper storey. The trunk is outside the walking garden.
   tree(-193.2,20.6,5.7,3.6,false);
   for (const [x, z, h] of [[-133.5, 56.0, 8], [-178.0, 86.0, 9.5], [-160.5, 70.5, 8]] as const) cypress(x, z, h);
@@ -2217,7 +2224,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   strelitzia(-178.15, 26.19, 2.1);
   strelitzia(-172.2, 28.4);
   agave(-178.0, 28.1, 0.75);
+  // This old procedural agave straddles the traced coping.
+  const oldAgave = discardPlant();
   agave(-183.1, 12.5, 0.9);
+  oldAgave();
   agave(-169.4, 12.2, 0.7);
 
   // pool garden: clipped hedges round the lawn and a lawn of tufts outside the deck (IMG_2204)
@@ -2486,22 +2496,26 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
   hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7);
+  const oldWestRow = discardPlant();
   hedgeRow(DECK.x0 + 0.5, DECK.z0 + 0.8, DECK.x0 + 0.5, DECK.z1 - 2.6, 0.95, 0.7);
+  oldWestRow();
   // Consume the old straight hedge sequence, removing its pins as well.
   // The replacement follows the private plinth beyond the walk boundary.
   const oldNorthRow = discardPlant();
   hedgeRow(DECK.x0 + 1.2, DECK.z0 + 0.5, DECK.x1 - 3.0, DECK.z0 + 0.5, 0.8, 0.6);
   oldNorthRow();
-  {
-    const shoots = mulberry32(22052204);
-    const {inset,depth=.7,height=.9} = patioHedge;
-    for (const edge of patioHedge.edges) {
-      const {solid,len,dx,dz,rise,point} = northEdges[edge];
+  for (const [hedge,edges] of [[patioHedge,northEdges],[westPlanting,westEdges]] as const) {
+    const west = edges===westEdges;
+    const shoots = mulberry32(west ? 22062204 : 22052204);
+    const {inset,depth=.7,height=.9} = hedge;
+    for (const edge of hedge.edges) {
+      const {solid,len,dx,dz,rise,point} = edges[edge];
       for (const [a,b] of solid) {
         // Stop short of the cheeks, allow for the leaf span and overlap
         // adjacent runs around bends without overhanging the terrace ends.
-        const start = a+(a>0 ? .12 : edge===0 ? .15 : -.08);
-        const end = b-(b<len ? .12 : edge===6 ? .15 : -.08);
+        const start = a+(west && edge===4 ? .48 : a>0 ? .12 : edge===0 ? .15 : -.08);
+        const end = b-(west ? edge===2 ? .48 : edge===8 ? .84 : -.08
+          : b<len || edge===1 ? .12 : edge===6 ? .15 : -.08);
         const [x,z] = point((start+end)/2,inset);
         const core = new THREE.BoxGeometry(end-start,height-.075,depth-.12);
         core.rotateY(-Math.atan2(dz,dx));

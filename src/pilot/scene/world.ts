@@ -1,3 +1,4 @@
+import { westOutline } from "./northPatios";
 import { atElenaCornerBed, atGateFrontage, atWalkPier } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
 import { buildE1 } from "../areas/E1";
@@ -207,6 +208,10 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
     ok = eastWalk(x,z) || daliWalk(x,z) || frontageWalk(x,z) || (access(x,z) ?? ok);
     if (atGrille(x,z) || (!ok && !w1Walk(x,z))) return false;
+    // The north-west raised terrace clips only the corner of the
+    // accessible garden. Respect its visible plinth and private floor.
+    if (x < -181 && z > 9 && z < 25.3 &&
+        (pointInPoly(x,z,westOutline) || distToPolyline(x,z,westOutline)<.25)) return false;
     if (z>89 && z<101 && x<-134 && x>-140 &&
         (pointInPoly(x,z,westPlanter) || distToPolyline(x,z,westPlanter)<0.22)) return false;
     const [ia,ic] = toLocal(INNER,x,z);

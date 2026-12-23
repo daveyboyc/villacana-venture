@@ -149,7 +149,7 @@ function patioFurniture(M: Mats, group: THREE.Group) {
   const place = (id:string, b:MeshBuilder, material=M.painted) => {
     const item=poolFronts.furniture.find(f=>f.id===id)!;
     const mesh=new THREE.Mesh(b.build(),material);
-    mesh.name=id;
+    mesh.name=id+(material===M.painted ? "" : "-canopy");
     mesh.rotation.y=(item.turn??0)*Math.PI/180;
     mesh.position.set(item.at[0],northPatioY,item.at[1]);
     mesh.castShadow=mesh.receiveShadow=true;
@@ -160,7 +160,7 @@ function patioFurniture(M: Mats, group: THREE.Group) {
     const back=z+side*.21;
     for(const u of [x-.21,x+.21]) {
       for(const v of [back,z-side*.21])
-        b.box(u-.015,0,v-.015,u+.015,v===back?.85:arms?.62:.42,v+.015);
+        b.box(u-.015,0,v-.015,u+.015,v===back ? .85 : arms ? .62 : .42,v+.015);
       if(arms) b.box(u-.02,.62,z-.23,u+.02,.66,z+.23);
     }
     b.box(x-.23,.42,z-.23,x+.23,.46,z+.23);
@@ -179,6 +179,33 @@ function patioFurniture(M: Mats, group: THREE.Group) {
   chair(single,0,0,1,true);
   place("np-patio-dining-a",dining);
   place("np-patio-armchair",single);
+  // IMG_2205 x245–370. The Inspect pole is 0.92 m from the wall.
+  // Limit the half-span to 0.79 m so the back hem clears the render
+  // and the sill above. The pole and turn retain the evidence anchor.
+  const mast = new MeshBuilder(), fabric = new MeshBuilder();
+  mast.box(-.21,0,-.21,.21,.08,.21);
+  mast.box(-.023,.08,-.023,.023,2.76,.023);
+  mast.box(-.045,2.76,-.045,.045,2.81,.045);
+  const r=.79;
+  for(let i=0;i<4;i++){
+    const a=i*Math.PI/2, x=Math.cos(a), z=Math.sin(a);
+    const point=(u:number,y:number,d:number):[number,number,number] =>
+      [u*x-d*z,y,u*z+d*x];
+    fabric.quad(point(-r,2.33,r),point(r,2.33,r),point(.03,2.77,.03),point(-.03,2.77,.03));
+    fabric.quad(point(-r,2.24,r),point(r,2.24,r),point(r,2.33,r),point(-r,2.33,r));
+  }
+  place("np-patio-parasol",mast);
+  const canvas=pilotMaterial({
+    key:"np-patio-canvas",params:{side:THREE.DoubleSide},
+    surface:`
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  s.albedo = vec3(.337,.366,.397)*(.93+.14*fbm2(uv*6.));
+  s.rough = .91;
+  return s;
+}`,
+  });
+  place("np-patio-parasol",fabric,canvas);
 }
 
 export function buildProps(M: Mats, archi: Architecture): Props {

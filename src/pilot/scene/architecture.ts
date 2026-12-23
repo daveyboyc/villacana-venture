@@ -1,4 +1,4 @@
-import { northPatios, northPatioStone } from "./northPatios";
+import { northPatios, northPatioStone, westPatioY } from "./northPatios";
 import { addElenaRepairs, ELENA_EAST_RISE_SCALE } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs, gateTroughs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
@@ -748,10 +748,9 @@ function blueFront(B: Builders, e: EdgeInfo) {
   const mid = e.len/2, half = e.len*75/328;
   const point = (u:number, out:number, y:number): [number,number,number] =>
     [e.p[0]+e.d[0]*u+e.n[0]*out, y, e.p[1]+e.d[1]*u+e.n[1]*out];
-  // As in Inspect, floorY at the cassette midpoint + 0.5 m out is
-  // 0.87 + 1.00 m. Subtract the 0.82 m North Pool datum. This locates
-  // the fitting only. The hidden floor connection remains unresolved.
-  const base = .87 + 1 - .82;
+  // Keep the shutter feet on the transferred private floor. Use the
+  // local rise for the entire fitting, including its shade and rail.
+  const base = westPatioY;
   const high = base+aw.height+aw.drop;
   const sill = high+.17, head = Math.min(e.H-.35,5.54);
   for(const [bottom,top] of [[base,high-.44],[sill,head]]) {
@@ -811,7 +810,7 @@ function northPoolShade(B: Builders, blue = false): MeshBuilder {
   // 1.959 m, leaving 101 mm at the front bar with the shade retracted.
   // Keep the cassette fixed and follow the model's fabric pitch.
   const extension = blue ? shade.depth : Math.min(1.85,shade.depth);
-  const high = (blue ? .87+1 : 1.22) - .82 + shade.height + shade.drop;
+  const high = (blue ? westPatioY : 1.22 - .82) + shade.height + shade.drop;
   const low = high - shade.drop * extension / shade.depth;
   const fabric = new MeshBuilder();
   const point = (u:number, out:number, y:number): [number,number,number] =>
@@ -843,9 +842,10 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
   const twoStorey = e.H > 4.5;
   for (let b = 0; b < bays; b++) {
     const uc = step * (b + 0.5);
-    // Allow for the 110 mm sill and drip above the 3.478 m cassette.
-    // Preserve the opening centreline, width and head (IMG_2205).
-    const upperBase = b===0 && greyShadeHost(e) ? 3.62 : 3.4;
+    // IMG_2205. The vine climbs the solid pier at x415. Keep the
+    // existing outer centres and the random stream for later facades.
+    const north = greyShadeHost(e);
+    const upperBase = b===0 && north ? 3.62 : 3.4;
     const r = rng();
     if (r < 0.42) {
       windowUnit(B, box, uc, 0.95, 0.85, 1.95);
@@ -863,6 +863,7 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     }
     // Keep every RNG draw so later windows, lamps and planting stay fixed.
     if (e.kind === "pool" && r < 0.78 && rng() < 0.6 && !noPorch) awningOver(B, e, uc - Math.min(1.0, step * 0.42), uc + Math.min(1.0, step * 0.42), 2.45, 1.15);
+    const undoUpper = north ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),STAINS,IRON_SMOOTH]) : undefined;
     if (twoStorey && e.kind === "pool" && rng() < 0.5) {
       if (noPorch) windowUnit(B, box, uc, .85, upperBase, 5.45);
       else timberBalcony(B, e, uc, 3.3, Math.min(1.9, step * 0.8));
@@ -884,21 +885,29 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
         shutter(B, box, uc + 0.01, uc + 0.46, 3.56, 4.84, 0.06);
       }
     }
-    if (twoStorey && greyShadeHost(e)) {
-      // IMG_2205 x272–535. Preserve both existing bay centres, widths
-      // and heads. Dark folding leaves close above the grey awning,
-      // while the parasol bay has open shutters and a stepped white sill.
+    undoUpper?.();
+    if (twoStorey && north && b!==1) {
+      // The closed bank covers about 78 px of this 355 px frontage.
+      // Retain the lower sill clearance above the cassette. Shutter
+      // rails and moulding profile are provisional, not new access.
+      const half = b===0 ? L*39/355 : .75;
+      const top = upperBase+1.24;
+      windowUnit(B,box,uc,half*2,upperBase,top);
       for (const side of [-1,1]) {
-        const outer = uc+side*.55;
-        const end = outer+side*(b===0 ? .405 : .32);
-        shutter(B,box,Math.min(outer,end),Math.max(outer,end),upperBase+.012,5.44,-.003,B.timberDark);
         if (b===0) {
-          const inner = uc+side*.007, jamb = uc+side*.427;
-          shutter(B,box,Math.min(inner,jamb),Math.max(inner,jamb),upperBase+.012,5.44,.026,B.timberDark);
-          box(B.timberDark,Math.min(inner,jamb),Math.max(inner,jamb),.056,.071,4.475,4.54);
+          for (const leaf of [0,1]) {
+            const a=uc+side*(leaf*half/2+.006), c=uc+side*((leaf+1)*half/2-.006);
+            shutter(B,box,Math.min(a,c),Math.max(a,c),upperBase+.012,top-.005,.026,B.timberDark);
+          }
+          const jamb=uc+side*half;
+          box(B.timberDark,Math.min(uc,jamb),Math.max(uc,jamb),.056,.071,upperBase+.58,upperBase+.64);
+        } else {
+          const a=uc+side*(half+.12), c=a+side*.32;
+          box(B.timberDark,Math.min(a,c),Math.max(a,c),-.005,.012,upperBase,top);
+          shutter(B,box,Math.min(a,c),Math.max(a,c),upperBase,top,.012,B.timberDark);
         }
       }
-      if (b===1) {
+      if (b===2) {
         box(B.painted,uc-1.19,uc+1.19,0,.31,upperBase-.09,upperBase+.012);
         box(B.stucco,uc-1.11,uc+1.11,0,.24,upperBase-.43,upperBase-.09);
         for (const dy of [.26,.45]) box(B.painted,uc-1.16,uc+1.16,0,.28,upperBase-dy,upperBase-dy+.052);
