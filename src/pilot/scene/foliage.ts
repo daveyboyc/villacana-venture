@@ -1910,7 +1910,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const y = .58 + (plant.height-.72)*i/(count-1);
           if (y < westPatioY+.32) continue;
           const neck = y>2.67 && y<3.98;
-          const seat = neck ? (westEnd ? .024 : -.114) : .095+.05*Math.sin(i*.81);
+          const seat = neck ? (westEnd ? .024 : -.114)+.018*Math.sin(i*1.44) : .095+.05*Math.sin(i*.81);
           const joint = node(seat,y,.12+.02*Math.cos(i));
           stem(cane,joint,.038-.025*i/count);
           cane = joint;
@@ -4162,13 +4162,17 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         // The pass 8 west pan showed a stripe of plaster below high
         // shoots. Distribute half of each spray down its own cane. The
         // shaded leaves bridge the clipped core and the sunlit tips.
+        // IMG_2204 x670–755. The growth below the shade dips between
+        // two bushes. Keep the recorded core and shorten only new wood.
+        const gap=i===6 ? len-s : i===7 ? s : 2;
+        const growth=.27+.73*THREE.MathUtils.smoothstep(gap,.17,.98);
         const lift=(i===2 && s>.52 ? .26 : .15)*wood();
-        const q=shoot(p,p.clone().add(new THREE.Vector3(.03,.16+lift,.01)),.009);
+        const q=shoot(p,p.clone().add(new THREE.Vector3(.03,(.16+lift)*growth,.01)),.009);
         for(let j=0;j<6;j++) {
           const a=j*2.4+s, low=j%2===0;
           const base=low ? p.clone().lerp(q,.26+.1*j) : q;
           const tip=base.clone().add(new THREE.Vector3(.13*Math.cos(a),
-            range(wood,.04,.19)+(low ? .06 : 0),.13*Math.sin(a)));
+            (range(wood,.04,.19)+(low ? .06 : 0))*growth,.13*Math.sin(a)));
           spray(base,tip,false,low ? .66 : .93);
         }
       }
@@ -4340,18 +4344,21 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const base=branch(.54,-.025,.59);
     const white=new THREE.Color(.93,.92,.92);
     for(const [u,h,d,r] of [
-      [.31,.26,.62,.19],[.67,.33,.71,.22],[.86,.49,.56,.16],
-      [.35,.64,.71,.22],[.65,.77,.55,.18],[.82,.98,.69,.174],
-      [.45,1.03,.69,.23],[.23,1.27,.57,.15],[.67,1.35,.64,.205],
-      [.39,1.57,.63,.188],[.56,1.79,.55,.142]
+      [.31,.21,.67,.174],[.73,.31,.71,.22],[.95,.47,.56,.16],
+      [.44,.52,.71,.215],[.88,.72,.58,.18],[.69,.91,.66,.199],
+      [.35,.87,.67,.199],[.19,1.13,.63,.169],[.45,1.23,.64,.196],
+      [.66,1.49,.66,.187],[.78,1.71,.59,.141],[.31,1.75,.61,.167]
     ]){
       const centre=cane(base,branch(u,h,d),.012+.018*r);
-      foliageMass(centre.x,centre.y,centre.z,r*.78,.93);
-      for(let i=0;i<18;i++){
+      // Asymmetric fans on oblique and upright stems avoid a column
+      // of spherical clips. Each outer floret faces away from its cane.
+      foliageMass(centre.x,centre.y,centre.z,r*.72,1.23);
+      const lean=range(plumbago,-.087,.085);
+      for(let i=0;i<17;i++){
         const a=i*2.4+h*7, y=range(plumbago,-.6,1);
         const spread=r*Math.sqrt(1-y*y)*range(plumbago,1.04,1.38);
-        const end=branch(u+spread*Math.cos(a),h+r*y*1.24,d+spread*Math.sin(a));
-        const bloom=h>.55 && plumbago()<(h>1?.48:.21);
+        const end=branch(u+spread*Math.cos(a)+lean*y,h+r*y*1.38,d+spread*Math.sin(a));
+        const bloom=h>.36 && plumbago()<(h>1?.64:.29);
         twig(centre,end,yaw+a,range(plumbago,.48,1.54),
           bloom ? (plumbago()<.35 ? white : blue) : undefined);
         // The earlier heads were hidden inside the clipping mass.
@@ -4359,15 +4366,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         // Keep each cluster inside the terminal leaf's swept radius.
         if (bloom && y>-.35) {
           const axis=end.clone().sub(centre).normalize();
-          for(let k=0;k<3;k++) {
-            const az=a+k*2.094;
-            const head=end.clone().addScaledVector(axis,.028);
+          const size=petals()<.42 ? 4 : 2;
+          for(let k=0;k<size;k++) {
+            const az=a+k*2.4;
+            const head=end.clone().addScaledVector(axis,range(petals,.024,.041));
             head.x+=.021*Math.cos(az);
             head.z+=.021*Math.sin(az);
             head.y+=range(petals,-.012,.012);
             cane(end,head,.0018);
             place(flowerS,head.x,head.y,head.z,range(petals,.62,1.63),
-              az,range(petals,-.55,.55),range(petals,.022,.037),petals()<.46 ? white : blue);
+              az,range(petals,-.55,.55),range(petals,.028,.042),petals()<.49 ? white : blue);
           }
         }
       }
@@ -4378,21 +4386,36 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // The green shoots link the lower leaves to the magenta crowns.
     const tie=mulberry32(22040670);
     for(const {joint,side,node} of shadeShoots){
-      const across=joint.y>3.81;
+      const across=joint.y>3.81, below=joint.y<2.87;
       const seat=side<0 ? .024 : -.114;
       const fork=cane(joint,node(seat,joint.y+.063,.28),.013);
-      for(let k=0;k<10;k++){
+      // The striped fabric reaches 3.63 m at the cassette. Fold new
+      // foliage over the rail-free side margins at the shoulders,
+      // leaving the narrow supports intact only at fabric height.
+      if(across || below){
+        const axis=cane(fork,node(.16,joint.y+.034,.47),.009);
+        const radius=across ? .134 : .107;
+        foliageMass(axis.x,axis.y,axis.z,radius,.92);
+        for(let i=0;i<19;i++){
+          const a=i*2.4;
+          const tip=node(.21+.162*Math.cos(a),joint.y+range(tie,-.034,.144),.52+.172*Math.sin(a));
+          twig(axis,tip,a,range(tie,.5,1.79));
+        }
+      }
+      for(let k=0;k<12;k++){
         const rise=range(tie,-.052,.207);
-        const inset=across ? range(tie,.064,.42) : seat+range(tie,-.032,.022);
+        const inset=across || below ? range(tie,.064,.42) : seat+range(tie,-.032,.022);
         const tip=node(inset,joint.y+rise,range(tie,.35,.62));
         cane(fork,tip,.005);
         const n=Math.ceil(8*Math.sqrt(D));
-        const pink=(across || joint.y>3.46) && tie()<.58;
+        const pink=(across || joint.y>3.46 || below) && tie()<(across ? .72 : .28);
         const angle=k*2.4;
         for(let j=0;j<n;j++){
           const bud=fork.clone().lerp(tip,(j+.72)/n);
           place(hedgeS,bud.x,bud.y,bud.z,range(blades,.48,1.91),angle+2.4*j,
             range(blades,-.63,.63),range(blades,.058,.088),green(blades,1));
+          if(j%2===0) place(hedgeS,bud.x,bud.y,bud.z,range(blades,.9,2.19),angle+2.4*j+Math.PI,
+            range(blades,-.55,.55),range(blades,.059,.087),green(blades,2));
           if(pink && j>=n-3)
             place(bractS,bud.x,bud.y,bud.z,blades()*6,angle+2.4*j,blades()*6,
               range(blades,.04,.059),magenta(blades));

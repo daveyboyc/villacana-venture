@@ -143,13 +143,50 @@ export function northPatios(B: Builders) {
   return paving;
 }
 
+// Project the furniture onto its own landing. The table and chair
+// blocks share their dimensions and rotations with the model below.
+const nearTable = [0,.2,.70,.70] as const;
+const westDining = [.86,.20,1,.9] as const;
+const shadeTable = [0,0,.7,.7] as const;
+function settingContact(id:string,table:readonly number[],chairs:number[][]) {
+  const {at,turn=0}=fronts.furniture.find(f=>f.id===id)!;
+  const spans=id==="nw-terrace-bistro" ? ".2,.205" : ".205,.2";
+  const theta=turn*Math.PI/180, c=Math.cos(theta), s=Math.sin(theta);
+  const [x,z,w,d]=table;
+  return `{
+    vec2 q=mat2(${c},${s},${-s},${c})*(wp.xz-vec2(${at.join(",")}));
+    if(dot(q,q)<6.25){
+      contact*=footprint(q-vec2(${x},${z}),vec2(${w/2-.048},${d/2-.048}),.0205,.755);
+      ${chairs.map(([u,v])=>`contact*=footprint(q-vec2(${u},${v}),vec2(${spans}),.015,.455);`).join("\n")}
+    }
+  }`;
+}
+
 export function northPatioStone() {
   return pilotMaterial({
     key:"north-patio-stone",
     surface: stoneGLSL + /* glsl */ `
+// Soft sky loss under the top and a short, stronger contact at each
+// leg. Only modulate diffuse bounce and reflections. Direct shadows
+// remain the responsibility of the light's shadow map.
+float footprint(vec2 q,vec2 span,float radius,float height){
+  vec2 leg=abs(q)-span;
+  float foot=length(max(abs(leg)-radius,vec2(0.)));
+  float edge=length(max(leg,vec2(0.)));
+  float shade=1.-smoothstep(.0,.52*height,edge);
+  return (1.-.31*shade)*(.38+.62*smoothstep(.0,.084,foot));
+}
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
   s.albedo = brokenStone(wp.xz, length(fwidth(wp.xz)), s.rough, s.height);
+  if(wn.y>.99 && abs(wp.y-${westPatioY.toFixed(3)})<.001) {
+    float contact=1.;
+    ${settingContact("nw-terrace-table",nearTable,[[0,-.42]])}
+    ${settingContact("nw-terrace-dining",westDining,[[.61,-.55],[1.11,-.55],[.61,.95],[1.11,.95]])}
+    ${settingContact("nw-terrace-bistro",shadeTable,[[-.62,0],[.62,0]])}
+    float base=length(max(abs(wp.xz-vec2(-191.7,15.9))-.215,vec2(0.)));
+    s.ao*=contact*(.40+.60*smoothstep(.0,.084,base));
+  }
   // Only the six vertical riser faces have tile UVs. IMG_2204 and
   // 2206 show a fine blue/cream lattice under each terracotta edge.
   // Filter it towards its mean beyond the pool to avoid sparkling.
@@ -246,7 +283,7 @@ function furnishWest(B: Builders, floor: number, cloth: MeshBuilder) {
   // and the shutters. Bring the table forward to leave its chair clear
   // of the trim. The folded parasol retains the evidence anchor.
   const near=setting("nw-terrace-table");
-  near.table(0,.2,.70,.70);
+  near.table(...nearTable);
   near.chair(0,-.42,-1);
   const [x,z]=fronts.furniture.find(f=>f.id==="nw-terrace-folded-parasol")!.at;
   white.obox(x,z,1,0,.43,.43,floor,floor+.075);
@@ -270,12 +307,12 @@ function furnishWest(B: Builders, floor: number, cloth: MeshBuilder) {
   // IMG_2204 x150–220. The cast centre at the untraced end would put
   // two chairs through the return. Set the whole group inside the wall.
   const dining=setting("nw-terrace-dining");
-  dining.table(.86,.20,1,.9);
+  dining.table(...westDining);
   for (const side of [-1,1])
     for (const offset of [-.25,.25]) dining.chair(.86+offset,.20+side*.75,side);
 
   // IMG_2204 x700–750, beneath the striped shade.
   const bistro=setting("nw-terrace-bistro");
-  bistro.table(0,0,.7,.7);
+  bistro.table(...shadeTable);
   for (const side of [-1,1]) bistro.chair(.62*side,0,side,true);
 }

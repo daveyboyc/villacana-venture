@@ -655,6 +655,26 @@ const INDIRECT = /* glsl */ `
     lawn *= 1.-.68*gardenFace;
   #endif
   iblIrradiance += laneSky*mix(oldLawn*(8.+17.*facingSun),lawn*(7.3+14.*facingSun),approachMix);
+  #if defined(ELENA_LIME) || defined(ELENA_JAMB) || defined(ELENA_RAIL)
+    // Project the short gallery overhang onto the outward hemisphere
+    // below the balcony. Use the stepped annexe's actual front edge
+    // and interpolate the projected depth between the two slab ends.
+    if (vPWorld.x< -190. && vPWorld.x> -195. && vPWorld.z>14. && vPWorld.z<18. &&
+        vPWorld.y>=1. && vPWorld.y<3.26) {
+      vec2 axis=normalize(vec2(-2.35,1.29));
+      vec2 normalOut=vec2(axis.y,-axis.x);
+      vec2 pos=vPWorld.xz-vec2(-191.19,14.76);
+      float u=dot(pos,axis), v=dot(pos,normalOut);
+      float h=3.26-vPWorld.y, d=mix(.16966,.25885,clamp((u+.03352)/4.13403,0.,1.))-max(0.,v);
+      if(v>=-.01 && d>0. && dot(normalOut,vPNormal.xz)>.98){
+        vec3 a=vec3(-.03352-u,h,0.),b=vec3(4.10051-u,h,0.);
+        vec3 c=vec3(b.x,h,d),e=vec3(a.x,h,d);
+        float sky=abs(projectedEdge(a,b)+projectedEdge(b,c)
+          +projectedEdge(c,e)+projectedEdge(e,a))/3.14159265;
+        ps.ao *= 1.-.56*min(1.,sky);
+      }
+    }
+  #endif
   #ifdef ELENA_RAIL
     // The upper shutters still see the courtyard above the hedge.
     // Estimate the low-sun reflection from the opposing white wall,
@@ -1094,7 +1114,7 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
     }
 
     const lime = o.key === "stucco" || o.key === "stuccoWarm";
-    const shade = lime || o.key === "painted" ? PATIO_SHADE : "";
+    const shade = lime || o.key === "painted" || o.key === "timberDark" ? PATIO_SHADE : "";
     let f = shader.fragmentShader;
     f = f.replace("#include <common>", `#include <common>\n${LIB_GLSL}\n${shade}\n${o.surface}`);
     f = f.replace(

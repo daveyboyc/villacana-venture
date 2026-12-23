@@ -140,3 +140,13 @@ The fifth paired review scored NP4 7.0, NP2 6.4 and westPanDetail 6.6 in both pr
 The source is the generated pitched eave at edge 32, overlapping the end of the neighbouring frontage. IMG_2204 x551–819, IMG_2206 x1304–1599 and the explicit flat roof entry in data/north_pool_frontages.json support continuing the existing parapet along edges 32–36. Do not infer the roof on the opposite gate from these views. The plumbago interior now has a smaller radius. Short stalks carry pale petals outside the leaf mass. Cluster sizes, colours and growth are provisional.
 
 Retain the HOLD. Both photos share a station, and the measured elevation offset is common to adjacent houses. A low oblique showing the upper and lower openings, corner returns, gallery deck and stair together would constrain depth and alignment. Recheck the continuous route and the unchanged #410 and #461 dependencies at the exact paired revision. Keep the slope, boundary, evidence registry and private access unchanged.
+
+### Seventh round · terrace contact and sightlines
+
+Round six removed the triangular wedge above the striped bay. NP2 rose to 6.8 in both lights. NP4 remained at 7.0 and westOblique 7.2/7.0. The stronger upper form did not eliminate weak contact, sparse planting and indistinct low-level lawn grain.
+
+* Model the soft loss of bounced light under table tops and near the chair feet, parasol foot and shallow gallery projection. These are local estimates. They do not replace direct shadows. Preserve the 1.30 m stair path and 1.32 m stair opening.
+* The flowering return has asymmetric sprays. The blue shade retains its support locations and striped cloth. Shorten the youngest shoots only. From NP2, the sightline to the bistro table crosses the planted edge at y1.729 m and the chair at y1.817 m. The registered hedge reaches about 1.95 m. The elevated IMG_2204 view does not justify cutting a hole at standing height.
+* For extra inspection only, use the NP2 standing location with an elevated eye at 5.60 m. The west view uses yaw 323 and pitch −12. The striped bay uses yaw 343 and pitch −13. These are diagnostic perspectives, not solved survey stations or new public cameras.
+
+Check the tree and active claims before resuming. Keep #466 separate. Compare the registered house rows and terrain against a ground-level angle before changing the common elevation offset. The roof station alone does not resolve that discrepancy. Keep the photographic hold until the exact candidate and the full route pass independent review.
