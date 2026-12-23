@@ -24,11 +24,14 @@ paseo-details paseo-house-clearance paseo-retaining-wall paseo-retrace-line
 cervantes-door-steps cervantes-steps-treads door-sills elena-east-patios junction-lawns
 raised-terraces seaward-lanes-paving south-pool-seaward-level north-pool-west-frontage
 north-pool-alignment-audit unified-reference-map'''.split())
-# photo-camera.ts only places the camera for ?photocam= and reads the scene; it builds no geometry.
+# photo-camera.ts handles camera poses and reads the existing scene for QA and exports.
 # Play controls, transient practice targets and screenshot overlays do not
 # build resort features. Keep slice.ts and all resort renderers fingerprinted.
-# The Roam locator reads poses and paints a 2D navigation overlay only.
-UI_MODULES = {'roam-locator.ts', 'shotgun.ts', 'play-notes.ts', 'play-notes-store.ts', 'play-notes-canvas.ts',
+# Roam reads existing rings for camera clearance and changes the sky, lighting
+# and audio. The ring factories, geometry, terrain, scene and base lights remain
+# fingerprinted. No placement data belongs in these presentation modules.
+UI_MODULES = {'roam-locator.ts', 'roam-camera.ts', 'roam-sound.ts', 'roam-atmosphere.ts',
+              'shotgun.ts', 'play-notes.ts', 'play-notes-store.ts', 'play-notes-canvas.ts',
               'app.ts', 'photo-library.ts', 'references.ts', 'asset.ts', 'photo-camera.ts', 'scorecard.ts', 'confidence.ts'}
 WORKFLOW_DATA = {'areas.json', 'build_queue.json', 'photo_checks.json', 'photo_positions.json',
                  'photo_annotations.json', 'reference_tags.json', 'placement_reviews.json', 'photo_poses.json',

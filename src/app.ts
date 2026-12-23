@@ -29,13 +29,17 @@ function updateRoamLink(url: URL, live = false) {
   const scene = live && currentView === "overview" ? frame.contentDocument : null;
   const camera = scene?.querySelector<HTMLElement>('#scene[data-camera-view="overview"]')?.dataset;
   const centre = camera && scene?.querySelector<HTMLElement>("#overview-controls")?.dataset.centre;
-  const point = centre ? centre.split(",").map(Number) : !area ? inspect : undefined;
+  const livePoint = centre ? centre.split(",").map(Number) : undefined;
+  // The orbit UI reports centimetres. Preserve the initial precise coordinates
+  // on a round trip so rounding cannot put a camera beside a wall inside it.
+  const unchanged = livePoint && inspect && livePoint.every((v,i)=>v===Number(inspect[i]?.toFixed(2)));
+  const point = unchanged ? inspect : livePoint ?? (!area ? inspect : undefined);
   let pose = "";
   if (point && point.length >= 2 && point.every(Number.isFinite)) {
     const [x,z] = point;
     const distance = (s: typeof starts[number]) => Math.hypot(x-s.x,z-s.z);
     const nearest = starts.reduce((a,b) => distance(a) < distance(b) ? a : b);
-    // Keep the same pilot scene on a round trip. Panning away can select a new scene.
+    // Keep the selected reset point on a round trip. Panning away can select a nearer start.
     const source = starts.find(s => s.cam === url.searchParams.get("roam"));
     const returning = source && inspect && Math.hypot(x-inspect[0],z-inspect[1]) < 2;
     if (returning) start = source;

@@ -37,9 +37,9 @@ renders and exports are not merged; `?batch=0` turns merging off to compare.
 
 ## Afterlight Roam
 
-Choose [Afterlight Roam](https://daveyboyc.github.io/villacana-venture/roam.html?cam=H8) beside Play. Press **V** or tap **Afterlight** and **3D model** to swap views without moving. Both use the pilot’s controls and collision. Walk with WASD or the touch stick. Use **Inspect here** for the overhead model and **Afterlight Roam** to return to a walkable point. The pilot needs a network connection. The live switch works on the shared GitHub Pages origin and through Vite locally.
+Open [Calle Elena](https://daveyboyc.github.io/villacana-venture/roam.html?cam=H1) or choose **Afterlight Roam** beside Play. Press **V** or tap **Afterlight** and **3D model** to switch between golden hour and daylight on the same detailed resort. All 15 starts use one scene. Move with WASD or the thumbstick, drag to look, hold Shift to run, press C to crouch and R to reset. **Sound** enables the pilot’s ambient audio. **Mini map** toggles the locator. **Game** opens first-person Play. **3D map** opens the overhead model.
 
-Run `npm run audit:resort` with Playwright Chromium installed to check all four pilot scenes or `npm run audit:roam` for Elena alone. See the [patrol guide and swarm PRD](docs/AFTERLIGHT_PATROL_PRD.md) for coverage, screenshots, limits and the shared-model plan.
+After `npm run build`, run `npm run audit:shared` with Playwright Chromium installed. See the [patrol guide and swarm PRD](docs/AFTERLIGHT_PATROL_PRD.md) for scope, replay links and the original standalone pilot checks.
 
 ## Play the north pool
 

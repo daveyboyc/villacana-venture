@@ -1,149 +1,115 @@
 import { chromium } from "playwright";
 import { preview } from "vite";
 import assert from "node:assert/strict";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
+
+// Fail if a future renderer adds a wall source unseen by the free camera.
+const model = readFileSync("src/slice.ts","utf8");
+const camera = readFileSync("src/roam-camera.ts","utf8");
+const factories = model.slice(model.indexOf("const fenceRings ="),model.indexOf("const start = centroid(pool.ring)"));
+const rings = [...new Set(factories.match(/\b\w+(?:Rings|GroundParts)(?=\()/g))];
+assert.ok(rings.length>35);
+for (const name of rings) assert.ok(camera.includes(name+"("),"Missing camera source "+name);
 
 const server = await preview({preview:{host:"127.0.0.1",port:0,strictPort:false},logLevel:"error"});
 const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
   args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 try {
-  const page = await browser.newPage({deviceScaleFactor:process.env.LIVE_PILOT ? .6 : 1,viewport:{width:320,height:568}});
-  const local = "http://127.0.0.1:"+server.httpServer.address().port;
-  const base = "https://daveyboyc.github.io/villacana-venture/pr-test/";
+  const base = "http://127.0.0.1:"+server.httpServer.address().port+"/";
+  const page = await browser.newPage({viewport:{width:900,height:544},deviceScaleFactor:.85});
   const errors = [];
-  page.on("pageerror", e => { console.error(e.message); errors.push(e.message); });
-  page.setDefaultTimeout(180000);
-  await page.route(base+"**", async route => {
-    const response = await page.request.get(route.request().url().replace(base,local+"/"));
-    await route.fulfill({response});
-  });
-  const live = !!process.env.LIVE_PILOT;
-  if (live) await page.addInitScript(() => {
-    localStorage.setItem("villacana-pilot-settings-v2",JSON.stringify({quality:"performance"}));
-  });
-  if (!live) await page.route("**/pr-377/pilot.html*",route => route.fulfill({contentType:"text/html",
-    body:`<style>:root{color-scheme:dark}</style><canvas id="view"></canvas><script>
-      const player={x:-181.5,z:25.3,yaw:1.2,pitch:-.2,teleport(x,z,y,p) {
-        Object.assign(this,{x,z,yaw:y*Math.PI/180,pitch:p*Math.PI/180});
-      }};
-      window.__pilot={player,world:{groundY:()=>3,walkable:x=>x<0},
-        camera:{position:{y:4.6},rotation:{z:0},fov:62},pipeline:{render(){return true}}};
-      window.onkeydown=e=>{if(e.code==="KeyW") player.x+=.5};
-    </script>`}));
-  if (!live) await page.route("**/slice.html?*compare=roam*",route => route.fulfill({contentType:"text/html",
-    body:`<canvas id="scene" data-ready="true"></canvas><script>
-      setInterval(()=>{const {x,z,yaw,pitch}=parent.readRoamCamera();
-        document.querySelector("canvas").dataset.roamPose=[x,z,yaw,pitch].join(",");
-      },20);
-    </script>`}));
-  await page.goto(base+"?view=map&area=north-pool");
+  page.on("pageerror",e=>{console.error(e.message);errors.push(e.message);});
+  page.on("console",m=>{if (m.type()==="error" && m.text().includes("Shader")) errors.push(m.text());});
+  await page.route("**/pr-377/**",r=>{ errors.push("Roam tried to load a pilot resource");return r.abort(); });
+  page.setDefaultTimeout(300000);
+  const out = "layout-checks.local/shared/";
+  mkdirSync(out,{recursive:true});
+  await page.goto(base+"?view=map&area=elena-north");
   const roam = page.locator("#view-roam");
-  await page.waitForFunction(()=>document.querySelector("#view-roam").href.endsWith("cam=H8"));
-  for (const width of [320,390,960]) {
-    await page.setViewportSize({width,height:568});
-    assert.ok(await page.locator("#app-nav").evaluate(el=>el.scrollWidth<=el.clientWidth),"nav overflow at "+width);
-  }
+  await page.waitForFunction(()=>document.querySelector("#view-roam").href.endsWith("cam=H1"));
   await roam.click();
-  await page.waitForURL("**/roam.html?cam=H8");
-  assert.equal(await page.locator("#start").inputValue(),"H8");
-  assert.ok((await page.locator("iframe").getAttribute("src")).endsWith("/pr-377/pilot.html?cam=H8"));
-  await page.waitForFunction(()=>window.readRoamCamera());
-  await page.waitForFunction(()=>document.querySelector("canvas").getContext("2d").getImageData(180,180,1,1).data[3]===255);
-  mkdirSync("layout-checks.local",{recursive:true});
-  if (live) await page.waitForFunction(()=>document.querySelector("iframe").contentWindow.__pilot?.frames>1);
-  await page.screenshot({path:live?"layout-checks.local/roam-live.png":"layout-checks.local/roam.png"});
-  for (const width of [320,390,561,901,960]) {
-    await page.setViewportSize({width,height:568});
-    assert.ok(await page.locator("nav").evaluate(el=>el.scrollWidth<=el.clientWidth),"Roam overflow at "+width);
+  await page.waitForURL("**/roam.html?cam=H1");
+  const ready = light=>page.waitForFunction(light=>{
+    const state = document.querySelector("#resort")?.contentDocument?.querySelector("#scene")?.dataset;
+    return state?.ready==="true" && state?.roamPose && state.light===light;
+  },light);
+  const pose = ()=>page.evaluate(()=>{
+    const {x,z,yaw,pitch,eye} = window.readRoamCamera();
+    return [x,z,yaw,pitch,eye];
+  });
+  await ready("afterlight");
+  assert.equal(await page.locator("iframe").count(),1);
+  assert.ok(await page.evaluate(()=>!window.roamQA));
+  const initial = await pose();
+  assert.deepEqual(initial.slice(0,2),[-155.33,38.82]);
+  await page.evaluate(()=>window.originalCanvas=document.querySelector("#resort").contentDocument.querySelector("#scene"));
+  console.log("Loaded shared Calle Elena",initial);
+  await page.screenshot({path:out+"afterlight.png"});
+  await page.keyboard.press("v");
+  await ready("daylight");
+  assert.deepEqual(await pose(),initial);
+  assert.equal(new URL(page.url()).searchParams.get("mode"),"model");
+  await page.screenshot({path:out+"model.png"});
+  console.log("Captured both lights");
+  await page.keyboard.down("w");
+  await page.waitForFunction(x=>window.readRoamCamera().x < x-.05,initial[0]);
+  await page.keyboard.up("w");
+  const moved = await pose();
+  await page.locator("#afterlight").click();
+  await ready("afterlight");
+  assert.deepEqual((await pose()).slice(0,4),moved.slice(0,4));
+  assert.equal(new URL(page.url()).searchParams.get("mode"),null);
+  await page.mouse.move(464,225);
+  await page.mouse.down();
+  await page.mouse.move(510,279);
+  await page.mouse.up();
+  assert.notEqual((await pose())[2],moved[2]);
+  await page.locator("#sound").click();
+  assert.equal(await page.locator("#sound").getAttribute("aria-pressed"),"true");
+  await page.locator("#sound").click();
+  await page.locator("#reset").click();
+  assert.deepEqual(await pose(),initial);
+  await page.selectOption("#start","H4");
+  assert.deepEqual((await pose()).slice(0,2),[-171.328,68.334]);
+  await page.selectOption("#start","H14");
+  assert.deepEqual((await pose()).slice(0,2),[-153.55,58.01]);
+  assert.ok(await page.evaluate(()=>window.originalCanvas===document.querySelector("#resort").contentDocument.querySelector("#scene")));
+  console.log("Movement, look, sound, reset and start changes passed");
+  for (const width of [320,390,561,760,901,960]) {
+    await page.setViewportSize({width,height:680});
+    assert.ok(await page.locator("nav").evaluate(el=>el.scrollWidth<=el.clientWidth),"nav overflow at "+width);
     for (const name of ["3D map","Game"]) {
       await page.getByRole("link",{name,exact:true}).click({trial:true});
     }
   }
-  console.log("Afterlight ready");
-  assert.equal(await page.locator("#model-scene").count(),0);
-  const read = () => page.evaluate(()=> {
-    const {x,z,yaw,pitch} = window.readRoamCamera();
-    return [x,z,yaw,pitch];
-  });
-  const before = await read();
-  await page.evaluate(()=>window.original = document.querySelector("#pilot").contentWindow.__pilot.player);
-  await page.locator("#model").click();
-  const synced = () => page.waitForFunction(()=>{
-    const scene = document.querySelector("#model-scene")?.contentDocument?.querySelector("#scene");
-    const pose = scene?.dataset.roamPose?.split(",").map(Number);
-    const {x,z,yaw,pitch} = window.readRoamCamera();
-    const view = document.querySelector("#pilot").contentDocument.querySelector("#view");
-    return pose && [x,z,yaw,pitch].every((v,i)=>Math.abs(v-pose[i])<.0001) && getComputedStyle(view).opacity==="0";
-  });
-  await synced();
-  assert.deepEqual(await read(),before);
-  assert.ok(await page.evaluate(()=>{
-    const frame=document.querySelector("#pilot");
-    return getComputedStyle(frame).colorScheme === getComputedStyle(frame.contentDocument.documentElement).colorScheme;
-  }),"mismatched iframe colour scheme can obscure the model");
-  assert.equal(new URL(page.url()).searchParams.get("mode"),"model");
-  console.log("3D model aligned",before);
-  if (live) await page.screenshot({path:"layout-checks.local/roam-model.png"});
-  await page.keyboard.down("w");
-  await page.waitForFunction(([x,z])=>Math.hypot(window.original.x-x,window.original.z-z)>.01,before);
-  await page.keyboard.up("w");
-  await synced();
-  await page.keyboard.press("v");
-  await page.waitForFunction(()=>document.querySelector("#model-scene").hidden);
-  assert.ok(await page.evaluate(()=>window.original===document.querySelector("#pilot").contentWindow.__pilot.player));
-  assert.ok(!new URL(page.url()).searchParams.has("mode"));
-  if (!live) {
-    assert.ok(await page.evaluate(()=>document.querySelector("#pilot").contentWindow.__pilot.pipeline.render()));
-    await page.keyboard.press("v");
-    await synced();
-    await page.locator("#afterlight").click();
-    assert.ok(await page.locator("#model-scene").isHidden());
-  }
-  console.log("Returned to same player");
   await page.locator("#toggle").click();
   assert.ok(await page.locator("figure").isHidden());
-  if (!live) {
-    await page.setViewportSize({width:320,height:568});
-    assert.ok(await page.locator("nav").evaluate(el=>el.scrollWidth<=el.clientWidth));
-    await page.selectOption("select","H1");
-    await page.waitForURL("**/roam.html?cam=H1");
-    await page.waitForFunction(()=>document.querySelector("#inspect").href.includes("-181.50"));
-  }
-  const coords = new URL(await page.locator("#inspect").evaluate(a=>a.href)).searchParams.get("inspect");
+  const coords = new URL(await page.locator("#inspect").evaluate(el=>el.href)).searchParams.get("inspect");
   await page.locator("#inspect").click();
   await page.waitForFunction(()=>document.querySelector("#resort-scene")?.src.includes("inspect="));
-  assert.equal(new URL(await page.locator("#resort-scene").getAttribute("src")).searchParams.get("inspect"),coords);
-  const returnUrl = new URL(await roam.evaluate(a=>a.href));
-  assert.equal(returnUrl.searchParams.get("cam"),live ? "H8" : "H1");
-  const [rx,rz,heading,tilt] = returnUrl.searchParams.get("pose").split(",").map(Number);
+  const scene = page.frameLocator("#resort-scene");
+  await scene.locator('#scene[data-ready="true"]').waitFor();
   const [x,z,,,bearing] = coords.split(",").map(Number);
-  assert.deepEqual([rx,rz,heading],[x,z,-bearing]);
-  if (!live) {
-    await roam.click();
-    await page.waitForFunction(()=>window.readRoamCamera());
-    const [px,pz,yaw,pitch] = await read();
-    assert.deepEqual([px,pz],[rx,rz]);
-    assert.ok(Math.abs(yaw*180/Math.PI-heading)<.001 && Math.abs(pitch*180/Math.PI-tilt)<.001);
-    await page.goto(base+"roam.html?cam=H8&pose=12,4,0,0");
-    await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("outside"));
-    assert.equal((await read())[0],-181.5);
-    await page.getByRole("link",{name:"Game",exact:true}).click();
-    await page.waitForURL(base+"?view=fps");
-    await page.waitForFunction(()=>document.querySelector("#resort-scene")?.src.includes("camera=first"));
-    assert.equal(await page.locator("#view-fps").getAttribute("aria-pressed"),"true");
-  }
-  if (live) {
-    await page.frameLocator("#resort-scene").locator('#scene[data-ready="true"]').waitFor();
-    const centre = await page.frameLocator("#resort-scene").locator("#overview-controls").getAttribute("data-centre");
-    await roam.dispatchEvent("pointerdown");
-    const pose = new URL(await roam.evaluate(a=>a.href)).searchParams.get("pose").split(",").map(Number);
-    assert.ok(Math.abs(pose[2]-heading)<.02);
-    const [cx,cz] = centre.split(",").map(Number);
-    assert.ok(Math.hypot(x-cx,z-cz)<.1,centre+" vs "+coords);
-  }
+  const [cx,cz] = (await scene.locator("#overview-controls").getAttribute("data-centre")).split(",").map(Number);
+  assert.ok(Math.hypot(x-cx,z-cz)<.1);
+  await roam.dispatchEvent("pointerdown");
+  const url = new URL(await roam.evaluate(el=>el.href));
+  assert.equal(url.searchParams.get("cam"),"H14");
+  const [rx,rz,heading,pitch] = url.searchParams.get("pose").split(",").map(Number);
+  assert.deepEqual([rx,rz,pitch],[x,z,-7]);
+  assert.ok(Math.abs(heading+bearing)<.02);
+  await roam.click();
+  await ready("afterlight");
+  const resumed = await pose();
+  assert.deepEqual(resumed.slice(0,2),[rx,rz]);
+  assert.ok(Math.abs(resumed[2]*180/Math.PI-heading)<.001 && Math.abs(resumed[3]*180/Math.PI-pitch)<.001);
+  await page.getByRole("link",{name:"Game",exact:true}).click();
+  await page.waitForURL(base+"?view=fps");
+  await page.waitForFunction(()=>document.querySelector("#resort-scene")?.src.includes("camera=first"));
+  assert.equal(await page.locator("#view-fps").getAttribute("aria-pressed"),"true");
   assert.deepEqual(errors,[]);
-  console.log("PASS main nav, map, two-way switch, movement and Inspect handoff",coords);
+  console.log("PASS single model, both lights, movement, narrow screens and Inspect return",coords);
 } finally {
   await browser.close();
-  server.httpServer.close();
+  await server.close();
 }

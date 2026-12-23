@@ -1,23 +1,8 @@
-import { Agent } from "node:https";
-import { defineConfig, type ProxyOptions } from "vite";
-
-// Serve the published pilot alongside the model during local comparisons.
-// Keep the origin fixed and never forward development credentials to Pages.
-const proxy: Record<string, ProxyOptions> = {
-  "/villacana-venture/pr-377/": {
-    target: "https://daveyboyc.github.io",
-    changeOrigin: true,
-    agent: new Agent({ proxyEnv: process.env }),
-    bypass(req) {
-      delete req.headers.authorization;
-      delete req.headers.cookie;
-    },
-  },
-};
+import { defineConfig } from "vite";
 
 export default defineConfig({
   base: "./",
   build: { rollupOptions: { input: ["index.html", "blueprint.html", "slice.html", "roam.html", "photos.html", "silvia-ramp.html"] } },
-  server: { port: 4731, host: "0.0.0.0", strictPort: true, proxy },
-  preview: { port: 4731, host: "0.0.0.0", strictPort: true, proxy },
+  server: { port: 4731, host: "0.0.0.0", strictPort: true },
+  preview: { port: 4731, host: "0.0.0.0", strictPort: true },
 });
