@@ -655,6 +655,18 @@ const INDIRECT = /* glsl */ `
     lawn *= 1.-.68*gardenFace;
   #endif
   iblIrradiance += laneSky*mix(oldLawn*(8.+17.*facingSun),lawn*(7.3+14.*facingSun),approachMix);
+  #ifdef ELENA_RAIL
+    // The upper shutters still see the courtyard above the hedge.
+    // Estimate the low-sun reflection from the opposing white wall,
+    // leaving downward faces and the deep soffit in shadow.
+    if (lowSun>0. && vPWorld.x< -182. && vPWorld.z<19.) {
+      float bank = smoothstep(-196.,-194.,vPWorld.x)*(1.-smoothstep(-184.,-182.,vPWorld.x))
+        *smoothstep(8.,10.,vPWorld.z)*(1.-smoothstep(17.,19.,vPWorld.z))
+        *smoothstep(1.1,3.55,vPWorld.y)*(1.-smoothstep(5.7,6.1,vPWorld.y));
+      float receiver = max(0.,dot(nWorld.xz,vec2(.6,.8)))*smoothstep(-.4,.2,nWorld.y);
+      iblIrradiance += laneSky*bank*lowSun*receiver*(1.-.75*g_sunVis)*3.8;
+    }
+  #endif
   // IMG_3169, 3170 and 2205. One estimated sky strip spans the lawn,
   // pool and facing homes. Bound the opening by the courtyard rather
   // than the walking rectangle, which cuts the path before the apron.

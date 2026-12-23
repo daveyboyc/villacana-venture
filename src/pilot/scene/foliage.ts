@@ -1583,6 +1583,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
 
   // 2. Bougainvillea over walls: woody trunks plus cascading bract and leaf masses on the wall face and coping.
   const skippedWest: (()=>void)[] = [];
+  // Collect the narrow side growth here, but append its leaves after
+  // the existing vegetation to preserve instance and wind ordering.
+  const shadeShoots:{joint:THREE.Vector3,side:number,
+    node:(inward:number,y:number,out:number)=>THREE.Vector3}[]=[];
   for (const c of archi.climbers) {
     const dx = c.q[0] - c.p[0];
     const dz = c.q[1] - c.p[1];
@@ -1910,7 +1914,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const joint = node(seat,y,.12+.02*Math.cos(i));
           stem(cane,joint,.038-.025*i/count);
           cane = joint;
-          if (neck) continue;
+          if (neck) {
+            shadeShoots.push({joint,side,node});
+            continue;
+          }
           // The upper crowns fan out above the bar (IMG_2204).
           // Outboard tips clear the plaster and the rail. Restrict
           // the inner joints to the uncovered strip beside each jamb.
@@ -4322,6 +4329,58 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       for(let j=0;j<5;j++){
         const end=branch(s+range(rng,-.11,.08),range(rng,1.78,2.04),range(rng,.285,.47));
         twig(axis,end,yaw+range(rng,-1.51,1.51),2.16,rng()<.24 ? blue : undefined);
+      }
+    }
+
+    // IMG_2206 x960–1030. The blue-white flowers sit on a broad
+    // leafy bank at the base of the vine. Estimate interlocking lobes
+    // within the strip between the chair backs and the gallery knees.
+    // Each stem runs from the soil through the core to the outer tips.
+    const plumbago=mulberry32(22060960);
+    const base=branch(.54,-.025,.59);
+    const white=new THREE.Color(.93,.92,.92);
+    for(const [u,h,d,r] of [
+      [.31,.26,.62,.19],[.67,.33,.71,.22],[.86,.49,.56,.16],
+      [.35,.64,.71,.22],[.65,.77,.55,.18],[.82,.98,.69,.174],
+      [.45,1.03,.69,.23],[.23,1.27,.57,.15],[.67,1.35,.64,.205],
+      [.39,1.57,.63,.188],[.56,1.79,.55,.142]
+    ]){
+      const centre=cane(base,branch(u,h,d),.012+.018*r);
+      foliageMass(centre.x,centre.y,centre.z,r,.97);
+      for(let i=0;i<18;i++){
+        const a=i*2.4+h*7, y=range(plumbago,-.6,1);
+        const spread=r*Math.sqrt(1-y*y)*range(plumbago,1.04,1.38);
+        const end=branch(u+spread*Math.cos(a),h+r*y*1.24,d+spread*Math.sin(a));
+        const bloom=h>.55 && plumbago()<(h>1?.48:.21);
+        twig(centre,end,yaw+a,range(plumbago,.48,1.54),
+          bloom ? (plumbago()<.35 ? white : blue) : undefined);
+      }
+    }
+
+    // IMG_2204 x585–670 and x770–850. Keep growth up both sides
+    // of the blue fabric narrow. Only the higher forks lean over it.
+    // The green shoots link the lower leaves to the magenta crowns.
+    const tie=mulberry32(22040670);
+    for(const {joint,side,node} of shadeShoots){
+      const across=joint.y>3.81;
+      const seat=side<0 ? .024 : -.114;
+      const fork=cane(joint,node(seat,joint.y+.063,.28),.013);
+      for(let k=0;k<10;k++){
+        const rise=range(tie,-.052,.207);
+        const inset=across ? range(tie,.064,.42) : seat+range(tie,-.032,.022);
+        const tip=node(inset,joint.y+rise,range(tie,.35,.62));
+        cane(fork,tip,.005);
+        const n=Math.ceil(8*Math.sqrt(D));
+        const pink=(across || joint.y>3.46) && tie()<.58;
+        const angle=k*2.4;
+        for(let j=0;j<n;j++){
+          const bud=fork.clone().lerp(tip,(j+.72)/n);
+          place(hedgeS,bud.x,bud.y,bud.z,range(blades,.48,1.91),angle+2.4*j,
+            range(blades,-.63,.63),range(blades,.058,.088),green(blades,1));
+          if(pink && j>=n-3)
+            place(bractS,bud.x,bud.y,bud.z,blades()*6,angle+2.4*j,blades()*6,
+              range(blades,.04,.059),magenta(blades));
+        }
       }
     }
   }

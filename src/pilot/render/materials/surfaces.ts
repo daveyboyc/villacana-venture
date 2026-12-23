@@ -1729,6 +1729,15 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
         clamp(.15+straw+.51*stems+.42*wear,0.,1.));
       cut *= max(.29,1.+.16*clump+.27*shoot+.52*tip+.65*fibre+1.06*stems);
       turf = mix(turf,cut,pump);
+      // IMG_2206. Resolve short crossed tufts on the western crescent.
+      // Retain broad colour variation at grazing angles.
+      if(westTurf>0.) {
+        float blade = (vnoise2(mat2(17.,-6.,7.,23.)*field+clump)-.5)
+          *(1.-smoothstep(.49,1.11,max(17.*tuftPixel.x+7.*tuftPixel.y,6.*tuftPixel.x+23.*tuftPixel.y)));
+        float tuft = (vnoise2(mat2(9.,13.,-11.,7.)*field+.31*blade)-.5)
+          *(1.-smoothstep(.50,1.10,max(9.*tuftPixel.x+11.*tuftPixel.y,13.*tuftPixel.x+7.*tuftPixel.y)));
+        turf *= max(.45,1.+westTurf*(.66*blade+.53*tuft+.67*stems));
+      }
       // Pale, threadbare tufts meet the limestone. Estimated wear
       // remains within a hand span and breaks up in sheltered patches.
       float foot = westWear*(1.-smoothstep(.015,.16+.11*clump,abs(westDistance)));

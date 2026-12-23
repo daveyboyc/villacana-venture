@@ -198,7 +198,7 @@ function awningOver(B: Builders, e: { p: P2; d: P2; n: P2 }, u0: number, u1: num
 }
 
 /** Timber balcony with dark iron railings under a terracotta pantile canopy on timber brackets (IMG_2204). */
-function timberBalcony(B: Builders, e: { p: P2; d: P2; n: P2 }, uc: number, y: number, w: number): void {
+function timberBalcony(B: Builders, e: EdgeInfo, uc: number, y: number, w: number): void {
   const box = edgeBox(e);
   const hw = w / 2;
   windowUnit(B, box, uc, 0.85, y + 0.1, y + 2.15);
@@ -210,6 +210,8 @@ function timberBalcony(B: Builders, e: { p: P2; d: P2; n: P2 }, uc: number, y: n
     box(B.timber, uc + s * hw - 0.035, uc + s * hw + 0.035, 0.0, 0.95, y + 0.95, y + 1.0);
     for (let o = 0.08; o < 0.9; o += 0.12) box(B.ironB, uc + s * hw - 0.009, uc + s * hw + 0.009, o - 0.009, o + 0.009, y, y + 0.95);
   }
+  // IMG_2204 x488–590. The iron balcony has a bare plaster hood.
+  if (westIronBay(e)) return;
   // pantile canopy
   const P = (u: number, o: number): [number, number] => [e.p[0] + e.d[0] * u + e.n[0] * o, e.p[1] + e.d[1] * u + e.n[1] * o];
   const yt = y + 2.55;
@@ -958,9 +960,12 @@ function westGallery(B:Builders, H:number) {
   }
 }
 
+function westIronBay(e:Pick<EdgeInfo,"p"|"q">) {
+  return e.p[0]===-189.03 && e.p[1]===12.63 && e.q[0]===-191.57 && e.q[1]===14.07;
+}
+
 function westStairFinish(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
-  const iron = e.p[0]===-189.03 && e.p[1]===12.63 && e.q[0]===-191.57 && e.q[1]===14.07;
-  if(!iron) return;
+  if(!westIronBay(e)) return;
   const sill=3.4, head=5.45;
   box(B.timberDark,mid-.424,mid+.424,.016,.039,sill,head);
   for(const side of [-1,1]) {
@@ -969,7 +974,6 @@ function westStairFinish(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
     box(B.timberDark,u-.204,u+.204,.071,.081,sill+1.29,sill+1.35);
   }
   // A shallow applied arch masks the top corners of the shutter.
-  // Stop short of the soffit. The full hood conflicts with this roof.
   const point=(u:number,y:number,d:number):[number,number,number]=>
     [e.p[0]+e.d[0]*(mid+u)+e.n[0]*d,y,e.p[1]+e.d[1]*(mid+u)+e.n[1]*d];
   const arc=(u:number)=>head-.092*(u/.425)**2;
@@ -979,7 +983,24 @@ function westStairFinish(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
     B.painted.quad(point(b,vb,.17),point(a,va,.17),point(a,head,.17),point(b,head,.17));
     B.painted.quad(point(b,vb,.17),point(b,vb,0),point(a,va,0),point(a,va,.17));
   }
-  box(B.painted,mid-.60,mid+.60,0,.242,head+.105,head+.156);
+  // IMG_2206 x1260–1321. Step the two projecting plaster bands
+  // off the existing window head. The tapered shoulder is estimated.
+  const course=(w:number,d:number,low:number,high:number)=>{
+    box(B.painted,mid-w,mid+w,0,d,low,high);
+    B.painted.quad(point(-w,low,0),point(-w,low,d),point(w,low,d),point(w,low,0));
+  };
+  course(.61,.25,head+.17,head+.228);
+  course(.533,.182,head+.228,head+.352);
+  course(.688,.32,head+.352,head+.422);
+  const shoulder=(w:number,d:number,y:number)=>
+    [point(-w,y,0),point(w,y,0),point(w,y,d),point(-w,y,d)];
+  const bottom=shoulder(.56,.226,head+.422);
+  const top=shoulder(.406,.136,head+.623);
+  for(let i=1;i<4;i++){
+    const j=(i+1)%4;
+    B.painted.quad(bottom[i],bottom[j],top[j],top[i]);
+  }
+  B.painted.quad(top[0],top[1],top[2],top[3]);
   box(B.painted,mid-.95,mid+.95,.938,.982,3.18,3.276);
   for(let j=1;j<=13;j+=2) westLozenge(e,mid-.91+j*.12,3.755,.91);
 }
@@ -1011,19 +1032,30 @@ function blueFront(B: Builders, e: EdgeInfo) {
     // crown rise, louvre sizes and reveal depths are cosmetic estimates.
     const w = half+.21;
     const arc = (u:number) => top+.095*(1-((u-mid)/w)**2);
+    // IMG_2204 x665–779. The upper moulding throws a deep shadow
+    // over the round head. Preserve the shallower head under canvas.
+    const lip=bottom===sill ? .32 : .21;
+    const rise=bottom===sill ? .224 : .20;
     for(let i=0;i<16;i++){
       const a = mid-w+i*w/8, b = a+w/8;
       const va = arc(a), vb = arc(b);
       const p = B.painted;
       p.quad(point(b,.16,vb),point(a,.16,va),point(a,.16,va+.15),point(b,.16,vb+.15));
       p.quad(point(b,.16,vb),point(b,0,vb),point(a,0,va),point(a,.16,va));
-      p.quad(point(b,.21,vb+.15),point(a,.21,va+.15),point(a,.21,va+.20),point(b,.21,vb+.20));
-      p.quad(point(b,.21,vb+.20),point(a,.21,va+.20),point(a,0,va+.20),point(b,0,vb+.20));
-      p.quad(point(b,.21,vb+.15),point(b,.16,vb+.15),point(a,.16,va+.15),point(a,.21,va+.15));
+      p.quad(point(b,lip,vb+.15),point(a,lip,va+.15),point(a,lip,va+rise),point(b,lip,vb+rise));
+      p.quad(point(b,lip,vb+rise),point(a,lip,va+rise),point(a,0,va+rise),point(b,0,vb+rise));
+      p.quad(point(b,lip,vb+.15),point(b,.16,vb+.15),point(a,.16,va+.15),point(a,lip,va+.15));
     }
     for(const s of [-1,1]){
       const u=mid+s*w;
-      box(B.painted,u-.006,u+.006,0,.21,top,top+.2);
+      if (bottom===sill) {
+        const end=(depth:number,y0:number,y1:number)=>{
+          const [a,b]=s>0 ? [0,depth] : [depth,0];
+          B.painted.quad(point(u,a,y0),point(u,b,y0),point(u,b,y1),point(u,a,y1));
+        };
+        end(.16,top,top+.15);
+        end(lip,top+.15,top+rise);
+      } else box(B.painted,u-.006,u+.006,0,.21,top,top+.2);
     }
   }
   box(B.painted,mid-half-.26,mid+half+.26,-.01,.275,sill-.1,sill);
@@ -1520,7 +1552,7 @@ export function buildArchitecture(M: Mats): Architecture {
         }
         if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
-        } else if (greyShadeHost(e) || blueBay(e)) parapet(B,e);
+        } else if (greyShadeHost(e) || blueBay(e) || westIronBay(e)) parapet(B,e);
         else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
         } else if (upper === "loggia") gardenLoggia(B, e);

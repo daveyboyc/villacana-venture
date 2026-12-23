@@ -122,3 +122,13 @@ Repeat NP4, NP2, NP3, NP1, H17, gateReturn, H8 and H10 in midday and golden. Add
 | westSouth | −184.12, 22.70, 249, −3, 1.62 |
 
 Check each launch in both presets. In the close view check the feet, overhead faces and planted return. In the reverse view check the southern join. Use the two full standing pans and uncut public walk for release review. Paired stills and deterministic CPU movement do not certify a continuous rendered walk or a phone. Keep the draft open until independent A/B/V, #410, placement, CI and the queue's integration review pass.
+
+### Fifth round · adjacent trim, plumbago and light
+
+V held the fourth trial. The overhang reads correctly, but the flowering return was too thin, the projecting white hood over the iron balcony was missing and the timber turned almost black in golden light. Keep the photographed absence of a tiled canopy on the iron bay, distinct from the timber gallery.
+
+* Use a stepped white hood at the iron balcony and a 320 mm projected upper moulding on the striped bay. The depth and 74 mm lip are estimates from IMG_2204 and IMG_2206. Leave adjoining roof runs and the lower shutter seeds in place.
+* The blue-white flowering shrub, irregular lobes, undergrowth and growth beside the awning are provisional. B found more than 140 mm clearance from chair footprints, 265 mm from brackets and 32 mm lateral margin at the shade. Independent geometry review identified a missing endpoint in the timber balcony parameter type. The corrected helper receives the complete existing EdgeInfo.
+* Filter the short lawn texture with the projected footprint. Estimate low-sun reflected light on the upper courtyard timber only, weighting vertical surfaces facing the courtyard. Preserve direct light, exposure, plaster, the pool and the shadowed soffit. No golden photograph is available at these eye positions.
+
+The four earlier passes used paired control and candidate renders. The fourth paired circuit used #466 225aaf27, both lighting presets, and one sample per second before the southern tip correction. It is motion evidence for that version only. Repeat an uncut visual walk on the exact review candidate before considering the photographic gate. Both the physical handset review and independent final review remain outstanding.
