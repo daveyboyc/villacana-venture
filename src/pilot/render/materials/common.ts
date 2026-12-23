@@ -587,39 +587,48 @@ const INDIRECT = /* glsl */ `
     lawn *= 1.-.68*gardenFace;
   #endif
   iblIrradiance += laneSky*mix(oldLawn*(8.+17.*facingSun),lawn*(7.3+14.*facingSun),approachMix);
-  #if defined(ELENA_LIME) || defined(ELENA_JAMB) || defined(ELENA_FITTING) || (defined(ELENA_CROSSING) && defined(ELENA_RISE))
-    // IMG_3169, 3170 and 2205. The opening spans the whole garden
-    // between the facing walls at stations -19 and +11. Approximate
-    // its projected area from the nearest part of a broad sky strip
-    // above the fork and lawn. Dimensions and radiance are estimates.
-    if (station > -23. && station < 13. && offsetFromGate > -13. && offsetFromGate < 30.) {
-      vec2 westAxis = vec2(-northAxis.y,northAxis.x);
-      float strip = clamp(offsetFromGate,1.5,18.);
-      vec2 toOpening = northAxis*(-4.-station)+westAxis*(strip-offsetFromGate);
-      vec3 toSky = vec3(toOpening.x,10.-vPWorld.y,toOpening.y);
-      float d2 = dot(toSky,toSky);
-      float skyArea = 169./(169.+d2);
-      float cosine = max(0.,dot(nWorld,toSky)*inversesqrt(max(.01,d2)));
-      #if defined(ELENA_LIME) || defined(ELENA_JAMB)
-        // Keep the sky off soffits, rear walls and the sheltered foot.
-        // Use the geometric normal for coverage, the relief for shading.
-        float receiver = smoothstep(-23.,-19.6,station)*(1.-smoothstep(11.25,13.,station))
-          *smoothstep(-13.,-9.,offsetFromGate)*(1.-smoothstep(24.,30.,offsetFromGate))
-          *smoothstep(.04,.98,vPWorld.y)*(1.-smoothstep(.12,.6,abs(vPNormal.y)));
-        // The pump casing and low deck wall share the painted finish.
-        vec2 offDeck = abs(vPWorld.xz-vec2(-176.65,20.1))-vec2(8.35,9.50);
-        receiver *= smoothstep(.01,1.,max(offDeck.x,offDeck.y));
-        float strength = 14.+4.*lowSun;
-      #else
-        // Cover both arms of the fork and the flush iron. The deck
-        // ends at x=-168.30. Fade before it and the gate threshold.
-        float receiver = smoothstep(-17.,-10.,station)*(1.-smoothstep(2.5,9.,station))
-          *(1.-smoothstep(5.5,8.5,lateral))*approachMix*(1.-smoothstep(.006,.04,abs(vPWorld.y)));
-        float strength = 2.6+1.6*lowSun;
+  // IMG_3169, 3170 and 2205. One estimated sky strip spans the lawn,
+  // pool and facing homes. Bound the opening by the courtyard rather
+  // than the walking rectangle, which cuts the path before the apron.
+  if (station > -23. && station < 13. && offsetFromGate > -13. && offsetFromGate < 30.) {
+    vec2 westAxis = vec2(-northAxis.y,northAxis.x);
+    float strip = clamp(offsetFromGate,1.5,18.);
+    vec2 toOpening = northAxis*(-4.-station)+westAxis*(strip-offsetFromGate);
+    vec3 toSky = vec3(toOpening.x,10.-vPWorld.y,toOpening.y);
+    float d2 = dot(toSky,toSky);
+    float skyArea = 169./(169.+d2);
+    float facing = dot(nWorld,toSky)*inversesqrt(max(.01,d2));
+    float cosine = max(0.,facing);
+    float courtMask = smoothstep(-23.,-19.6,station)*(1.-smoothstep(11.25,13.,station))
+      *smoothstep(-13.,-9.,offsetFromGate)*(1.-smoothstep(24.,30.,offsetFromGate));
+    // The gate remains sheltered. Ease the transition toward the south
+    // end of the basin, away from the narrow approach between the piers.
+    float poolSide = smoothstep(3.,9.,offsetFromGate);
+    float openSky = 1.-smoothstep(2.5+4.*poolSide,9.+3.*poolSide,station);
+    float reach = openSky*(1.-smoothstep(3.,6.,vPWorld.y));
+    float strength = 2.6+1.6*lowSun;
+    #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+      // Keep the upper plaster and reverse gate. Below the sill retain
+      // contact at grade but let scattered light reach the lower wall.
+      float vertical = 1.-smoothstep(.12,.6,abs(vPNormal.y));
+      float wall = vertical*(.28+.72*smoothstep(.015,.55,vPWorld.y));
+      vec2 offDeck = abs(vPWorld.xz-vec2(-176.65,20.1))-vec2(8.35,9.50);
+      float house = smoothstep(.01,1.,max(offDeck.x,offDeck.y));
+      strength = mix(reach*strength,wall*(14.+4.*lowSun),house);
+    #else
+      // Shared diffuse term on grass, stone, iron, coping and basin.
+      // Leaves scatter through both faces. Hedge cores and trunks see
+      // the broad sky even when their normal misses the strip centre.
+      float scattered = ps.trans;
+      #if defined(ELENA_UNDERPLANT) || defined(ELENA_BARK)
+        scattered = max(scattered,.55);
       #endif
-      iblIrradiance += laneSky*receiver*cosine*skyArea*strength;
-    }
-  #endif
+      float canopy = smoothstep(.015,.32,vPWorld.y)*scattered;
+      cosine = mix(cosine,.34+.66*max(facing,-ps.trans*facing),canopy);
+      strength *= reach*(1.+1.8*canopy);
+    #endif
+    iblIrradiance += laneSky*courtMask*cosine*skyArea*strength;
+  }
   #if defined(ELENA_LIME) || defined(ELENA_JAMB)
     // Sky on the outer faces beside the gate. Preserve ground contact,
     // the covered passage, the aperture and the undersides of ledges.
