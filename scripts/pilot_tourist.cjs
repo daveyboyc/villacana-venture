@@ -218,7 +218,7 @@ async function run() {
       window.requestAnimationFrame = fn => window.__pilot?.frames && fn.name === "loop" ? 0 : raf(fn);
     });
     await page.goto(base + "/pilot.html?cam=H1&hud=0&q=performance&t=" + time);
-    await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, {timeout:240000});
+    await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, {timeout:Number(process.env.PILOT_READY_TIMEOUT_MS || 240000)});
     await page.evaluate(touristRoute, settings);
     const render = movementOnly ? null : await page.evaluate(installMeter);
     const meta = {base, time, settings, render, browser:browser.version(),
