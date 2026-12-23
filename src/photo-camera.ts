@@ -5,6 +5,7 @@ import { createDetailDistance, type DetailDistance } from "./detail-distance";
 import { cameraSurface, type RoamHost } from "./roam-camera";
 import { createRoamAtmosphere } from "./roam-atmosphere";
 import { laneWalls } from "./lane-walls";
+import { siteY } from "./terrain";
 import { asset } from "./asset";
 import type { Skeleton, Vec2 } from "./types";
 
@@ -107,7 +108,7 @@ export function exportModel(scene: THREE.Scene, skeleton: Skeleton, groundY: (x:
     lighting = createRoamAtmosphere(scene);
     host.connectRoam(surface,skeleton);
     if (new URLSearchParams(host.location.search).get("qa")==="1") {
-      Object.assign(host,{roamQA:{...surface,...elenaProbes(scene,standY,skeleton)}});
+      Object.assign(host,{roamQA:{...surface,...patrolProbes(scene,standY,skeleton)}});
     }
     // The photo path normally keeps every source mesh for export. Roam instead
     // uses the same batching and distance limits as Play, including detail groups.
@@ -170,64 +171,78 @@ export function exportModel(scene: THREE.Scene, skeleton: Skeleton, groundY: (x:
 
 // Capture only the named wall faces before batching. Merged meshes hide the
 // source objects but leave their transforms and geometry available to rays.
-function elenaProbes(scene: THREE.Scene, floor:(x:number,z:number)=>number, skeleton:Skeleton) {
-  const names = new Set(laneWalls.filter(w=>w.area==="elena").map(w=>w.id));
-  const masonry: THREE.Mesh[] = [], paving: THREE.Mesh[] = [];
+function patrolProbes(scene: THREE.Scene, floor:(x:number,z:number)=>number, skeleton:Skeleton) {
+  const spans = laneWalls.filter(w=>["elena","cervantes","dali"].includes(w.area));
+  const masonry = new Map<string,THREE.Mesh[]>(spans.map(w=>[w.id,[]]));
+  const paving: THREE.Mesh[] = [];
   const props: THREE.Object3D[] = [];
-  const pots = skeleton.props.filter(p=>p.kind==="plant_pot" && p.id.startsWith("calle-elena-"));
+  // Only freestanding objects with a modelled base. Ladder rails, hanging
+  // rings and the legless mobile lounger proxy cannot use this contact test.
+  const catalogue = new Map([
+    ["prop:plant_pot","plant_pot"],["prop:parasol","parasol"],["pool-fitting:pump-box","pump_box"],
+  ]);
+  const expected = skeleton.props.filter(p=>[...catalogue.values()].includes(p.kind));
   scene.updateMatrixWorld(true);
   scene.traverseVisible(o=>{
-    if (o instanceof THREE.Mesh && names.has(o.name)) masonry.push(o);
+    if (o instanceof THREE.Mesh) masonry.get(o.name)?.push(o);
     if (o instanceof THREE.Mesh && /^dali-(footpath-kerb|south-arch-approach)-/.test(o.name)) paving.push(o);
     if (o.parent?.name === "elena-junction-details" &&
         (o.userData.visibleRadius || o.name.startsWith("elena-south-cypress-"))) props.push(o);
   });
-  if (!masonry.length) throw Error("No Elena wall faces in detailed scene");
+  for (const [name,meshes] of masonry) if (!meshes.length) throw Error("Missing wall meshes for "+name);
   const ray = new THREE.Raycaster();
-  ray.far = 1.2;
+  // Stop at the centre plane so a surviving rear face cannot hide a missing front.
+  ray.far = .6;
   return {
     pavingHit(x:number,z:number,feature:string) {
       const down = new THREE.Raycaster(new THREE.Vector3(x,9,z),new THREE.Vector3(0,-1,0));
       const hit = down.intersectObjects(paving,false).find(h=>h.object.name.startsWith(feature+"-"));
       return hit && {name:hit.object.name,y:hit.point.y};
     },
-    wallHit(x:number,z:number,nx:number,nz:number,height:number) {
-      return [-1,1].some(side=>{
-        ray.ray.origin.set(x+.6*side*nx,floor(x,z)+height,z+.6*side*nz);
-        ray.ray.direction.set(-nx*side,0,-nz*side);
-        return ray.intersectObjects(masonry,false).length>0;
-      });
+    wallHit(x:number,z:number,nx:number,nz:number,height:number,id:string,side:number) {
+      const meshes = masonry.get(id);
+      if (!meshes) throw Error("No wall probe for "+id);
+      ray.ray.origin.set(x+.6*side*nx,siteY(x,z)+height,z+.6*side*nz);
+      ray.ray.direction.set(-nx*side,0,-nz*side);
+      return ray.intersectObjects(meshes,false).length>0;
     },
     supportChecks() {
       const bases = props.map(prop=>{
         const {x,z} = prop.getWorldPosition(new THREE.Vector3());
         return {feature:prop.name,x,z,y:new THREE.Box3().setFromObject(prop,true).min.y};
       });
-      // A catalog pot can have multiple mesh parts, or a single mobile proxy.
-      // Find the lowest transformed part at each mapped pot, never the batch centre.
-      const low = new Map<string, number>();
-      const matrix = new THREE.Matrix4(), box = new THREE.Box3();
-      scene.traverseVisible(o=>{
-        if (!(o instanceof THREE.InstancedMesh) || o.name!=="prop:plant_pot") return;
+      const low = new Map<string,number>();
+      const matrix = new THREE.Matrix4(), box = new THREE.Box3(), centre = new THREE.Vector3();
+      // Distance culling can hide whole detail groups. Inspect their active
+      // instances in the scene graph even when the camera is on another lane.
+      scene.traverse(o=>{
+        const kind = catalogue.get(o.name);
+        if (!(o instanceof THREE.InstancedMesh) || !kind) return;
         if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        o.updateWorldMatrix(true,false);
         for (let i=0;i<o.count;i++) {
           o.getMatrixAt(i,matrix);
           matrix.premultiply(o.matrixWorld);
-          const pot = pots.find(p=>Math.hypot(matrix.elements[12]-p.x,matrix.elements[14]-p.z)<.05);
-          if (!pot) continue;
           box.copy(o.geometry.boundingBox!).applyMatrix4(matrix);
-          low.set(pot.id,Math.min(box.min.y,low.get(pot.id) ?? Infinity));
+          box.getCenter(centre);
+          const at = expected.find(p=>p.kind===kind && Math.hypot(centre.x-p.x,centre.z-p.z)<.45);
+          if (!at) continue;
+          low.set(at.id,Math.min(box.min.y,low.get(at.id) ?? Infinity));
         }
       });
-      if (!props.length || !pots.length || low.size!==pots.length) throw Error("Incomplete Elena support probes");
-      for (const {id,x,z} of pots) bases.push({feature:id,x,z,y:low.get(id)!});
+      const omitted = expected.filter(p=>!low.has(p.id)).map(p=>p.id);
+      if (props.length<5 || !expected.some(p=>p.kind==="plant_pot") ||
+          expected.some(p=>p.kind==="plant_pot" && !low.has(p.id))) throw Error("Incomplete Elena support probes");
+      for (const {id,x,z} of expected) if (low.has(id)) bases.push({feature:id,x,z,y:low.get(id)!});
+      const readings = [];
       const findings = [];
       for (const {feature,x,z,y} of bases) {
         const clearance = y-floor(x,z);
         if (!Number.isFinite(clearance)) throw Error("Missing support height for "+feature);
+        readings.push({feature,x,z,y,clearance});
         if (clearance > .08) findings.push({kind:"floating-prop",feature,x,z,clearance});
       }
-      return {checked:bases.length,findings};
+      return {checked:bases.length,readings,omitted,findings};
     },
   };
 }

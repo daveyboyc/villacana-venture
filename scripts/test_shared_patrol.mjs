@@ -48,7 +48,11 @@ const wall = {id:"elena-south-mouth-patio-wall",height:1.1,points:[[0,0],[5,0]],
 const scan = (wallHit,walkable=()=>false) =>
   patrolShared({...empty,walls:[wall],starts:[start]},{...free,wallHit,walkable})
     .findings.filter(f=>f.feature===wall.id);
-assert.deepEqual(scan(x=>x>.765).map(f=>[f.kind,f.span]),[["wall-gap",.75]]);
+const missing = scan(x=>x>.765);
+assert.equal(missing.length,6);
+assert.ok(missing.every(f=>f.kind==="wall-gap" && f.span===.75));
+const rear = scan((x,z,nx,nz,h,id,side)=>side===1 || h>.2 || id!==wall.id || x>.765);
+assert.deepEqual(rear.map(f=>[f.side,f.height,f.span]),[[-1,.15,.75]]);
 assert.deepEqual(scan(()=>true,x=>x>2 && x<3).map(f=>f.kind),["wall-passable"]);
 assert.deepEqual(scan(x=>x>.25),[]);
 wall.doors.push({at:[2.5,0],width:1});
@@ -94,6 +98,8 @@ assert.equal(floating.findings[0].kind,"floating-prop");
 assert.match(floating.findings[0].compare,/mode=model&pose=/);
 assert.ok(report.traversals.every(t=>t.complete));
 assert.ok(report.wallSamples>0 && report.skippedDoors>0);
+assert.equal(report.faceRays,report.wallSamples*6);
+assert.deepEqual(new Set(report.wallCoverage.map(w=>w.area)),new Set(["elena","cervantes","dali"]));
 assert.equal(report.findings.filter(f=>f.kind==="open-private-threshold").length,2);
 assert.throws(()=>patrolShared(local,{...free,groundY:()=>NaN}),/Non-finite floor/);
 console.log("PASS shared Roam starts, escapes, directional traversal, thresholds, walls and prop links");

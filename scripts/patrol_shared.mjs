@@ -25,7 +25,7 @@ export function sharedInputs() {
   const starts = read("src/roam-starts.json");
   const guides = read("public/path-network.json").records
     .filter(r => ["path-route:elena-north","path-route:elena-south"].includes(r.id));
-  const walls = read("data/lane_walls.json").walls.filter(w => w.area === "elena");
+  const walls = read("data/lane_walls.json").walls.filter(w => ["elena","cervantes","dali"].includes(w.area));
   if (!["H1","H11","H14"].every(cam => starts.some(s => s.cam === cam)) ||
       guides.length !== 2 || !walls.length) throw Error("Missing Calle Elena patrol references");
   // Same open passage and private thresholds as the Elena source checks.
@@ -116,7 +116,7 @@ export function patrolShared({starts,guides,walls,controls=[],stations=[]}, api 
   if (contacts.length) {
     const top = contacts.find(p=>p.limit==="top"), foot = contacts.find(p=>p.limit==="foot");
     if (!top || !foot) throw Error("Missing ramp endpoints");
-    rise = round(top.y-foot.y);
+    rise = Math.round((api.groundY(top.x,top.z)-api.groundY(foot.x,foot.z))*1e5)/1e5;
     if (rise<.05 || rise>.12) findings.push({kind:"slope-outside-survey",...top,rise});
   }
 
@@ -231,32 +231,44 @@ export function patrolShared({starts,guides,walls,controls=[],stations=[]}, api 
 
   // Skip tips and door jambs. Consecutive misses distinguish a span from an
   // isolated ray grazing a seam. Collision and visible masonry are independent.
-  let wallSamples = 0, skippedDoors = 0;
+  let wallSamples = 0, faceRays = 0, skippedDoors = 0;
+  const wallCoverage = [];
   for (const wall of walls) for (let i=1;i<wall.points.length;i++) {
     const [ax,az] = wall.points[i-1], [bx,bz] = wall.points[i];
     const length = Math.hypot(bx-ax,bz-az), nx = (bz-az)/length, nz = (ax-bx)/length;
-    const height = Math.min(.8,wall.height*.55);
-    const gaps = {"wall-gap":[],"wall-passable":[]};
-    function flush(kind) {
-      const gap = gaps[kind];
-      if (gap.length>=2) findings.push({kind,feature:wall.id,segment:i-1,span:gap.length*.25,
-        ...pos(gap[Math.floor(gap.length/2)]),height,evidence:wall.evidence});
+    const top = wall.height+(wall.raise??0);
+    const heights = [.15,Math.min(1.5,top*.6),top-.1];
+    const section = {feature:wall.id,area:wall.area,segment:i-1,samples:0,heights,skipped:0};
+    wallCoverage.push(section);
+    const probes = heights.flatMap(height=>[-1,1].map(side=>({height,side})));
+    // Track consecutive misses per side AND height. Alternating isolated
+    // misses are not a continuous gap. Never merge over doors or corners.
+    const checks = [...probes.map(probe=>({...probe,kind:"wall-gap",gap:[]})),
+      {kind:"wall-passable",gap:[]}];
+    function flush({kind,gap,height,side}) {
+      if (gap.length>=2) findings.push({kind,feature:wall.id,area:wall.area,segment:i-1,span:gap.length*.25,
+        ...pos(gap[Math.floor(gap.length/2)]),height,side,evidence:wall.evidence});
       gap.length = 0;
     }
     for (let d=.2;d<length-.2;d+=.25) {
       const p = {x:ax-nz*d,z:az+nx*d};
       if (wall.doors.some(({at,width}) => Math.hypot(at[0]-p.x,at[1]-p.z)<width/2+.25)) {
         skippedDoors++;
-        flush("wall-gap"); flush("wall-passable");
+        section.skipped++;
+        checks.forEach(flush);
         continue;
       }
       wallSamples++;
-      if (!api.wallHit(p.x,p.z,nx,nz,height)) gaps["wall-gap"].push(p);
-      else flush("wall-gap");
-      if (open(p)) gaps["wall-passable"].push(p);
-      else flush("wall-passable");
+      section.samples++;
+      faceRays+=probes.length;
+      for (const check of checks) {
+        const ok = check.kind==="wall-passable" ? !open(p) :
+          api.wallHit(p.x,p.z,nx,nz,check.height,wall.id,check.side);
+        if (!ok) check.gap.push(p);
+        else flush(check);
+      }
     }
-    flush("wall-gap"); flush("wall-passable");
+    checks.forEach(flush);
   }
 
   const support = api.supportChecks?.();
@@ -269,14 +281,18 @@ export function patrolShared({starts,guides,walls,controls=[],stations=[]}, api 
     f.compare = "./roam.html?cam="+cam+"&mode=model";
     // Use a reachable approach with room to see the feature, never the wall itself.
     if (f.kind==="blocked-start") continue;
-    const view = candidates.filter(p => dist(p,f)>=1 && dist(p,f)<8)
-      .sort((a,b)=>dist(a,f)-dist(b,f)).find(open);
+    const trace = traversals.find(t=>t.guide===f.guide && t.reverse===f.reverse);
+    // A nearby point on the opposite flight can be behind a railing. Replay
+    // from the observed side of a failed guide, even on a short approach.
+    const view = trace ? ([...trace.path].reverse().find(p=>dist(p,f)>=1 && open(p)) ??
+        trace.path.find(p=>dist(p,f)>.05 && open(p))) :
+      candidates.filter(p=>dist(p,f)>=1 && dist(p,f)<8).sort((a,b)=>dist(a,f)-dist(b,f)).find(open);
     if (!view) continue;
     const yaw = round(Math.atan2(f.x-view.x,view.z-f.z)*180/Math.PI);
     f.compare += "&pose="+[view.x,view.z,yaw,-18].join(",");
   }
-  return {spawnChecks,thresholds,contacts,rise,routes,traversals,steps,stride,cells:visited.size,wallSamples,skippedDoors,
-    props:support?.checked??null,findings};
+  return {spawnChecks,thresholds,contacts,rise,routes,traversals,steps,stride,cells:visited.size,wallSamples,faceRays,wallCoverage,skippedDoors,
+    props:support?.checked??null,supports:support?.readings,omittedSupports:support?.omitted,findings};
 }
 
 async function run() {
@@ -302,7 +318,8 @@ async function run() {
     console.log(report.spawnChecks.filter(s=>s.walkable).length+"/"+report.spawnChecks.length,
       "walkable starts,",report.cells,"free-roam cells,",
       report.traversals.filter(t=>t.complete).length+"/"+report.traversals.length,"guide runs completed,",
-      report.wallSamples,"wall samples,",report.props??"unscanned","props,",report.findings.length,"observations");
+      report.wallSamples,"wall stations,",report.faceRays,"rays,",report.props??"unscanned","props,",report.findings.length,"observations");
+    if (report.omittedSupports?.length) console.log("Unmatched supports",report.omittedSupports);
     console.log(report.contacts.length,"Dalí contacts, ramp rise",report.rise,"m");
     for (const f of report.findings) console.log(f.kind,f.cam??f.guide??f.feature,f.x,f.z,f.compare);
     for (const area of new Set(report.traversals.map(t=>t.area))) {
@@ -315,6 +332,7 @@ async function run() {
     if (errors.length) throw Error(errors.join("\n"));
   } finally {
     await browser?.close();
+    server.httpServer.closeAllConnections?.();
     await server.close();
   }
 }
