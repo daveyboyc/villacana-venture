@@ -10,7 +10,8 @@ import garden from "../../../data/cervantes_garden_door.json";
 import lawn from "../../../data/junction_lawns.json";
 import { frameFrom, toWorld, toLocal, type P2 } from "../util/geom";
 import * as THREE from "three";
-import { mulberry32, range, type Rng } from "../util/rng";
+import poolFronts from "../../../data/north_pool_frontages.json";
+import { hashString, mulberry32, range, type Rng } from "../util/rng";
 import { bark } from "../render/materials/surfaces";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
@@ -1592,7 +1593,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // The generic over-wall mass at s=29.3 hides the Miguel fruit.
     // Consume it as before, then retain only the supported W1 replacement.
     const underMusa = s > 29 && s < 29.6 && o < -1.7 && o > -2.1;
-    const undo = (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa ? discardPlant() : undefined;
+    // Consume the generic draw on this face only, then train the two vines.
+    const blueBay = c.p[0]===-184.28 && c.p[1]===9.32 && c.q[0]===-187.71 && c.q[1]===11.38;
+    const undo = blueBay || (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa ? discardPlant() : undefined;
     // IMG_2203, looking out of the east arch. Only the first bay of the
     // 17.1 m opposing wall has this view. Keep all neighbouring masses.
     const [along, across] = toLocal(WALK, ...c.p);
@@ -1830,6 +1833,54 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       cane([[3.71,1.78],[3.6,1.94],[3.71,1.97],[3.69,1.82]],.016,1);
     }
     undo?.();
+    if (blueBay) {
+      // IMG_2204. Two separate roots at the ends of the wall. The lower
+      // stretches are estimates. Keep the shoots inside the projecting
+      // return and short of the balcony, clear of the central opening.
+      for (const side of [1,-1]) {
+        const westEnd = side < 0;
+        const id = westEnd ? "np-bougainvillea-1" : "np-bougainvillea-2";
+        const plant = poolFronts.climbers.find(p => p.id === id)!;
+        const [x,z] = plant.at;
+        const wood = mulberry32(hashString(id)), sprig = mulberry32(hashString(id+"-leaves"));
+        const node = (inward:number, y:number, out:number) => new THREE.Vector3(
+          x + ux*side*inward + c.n[0]*out, y, z + uz*side*inward + c.n[1]*out);
+        const stem = (p:THREE.Vector3,q:THREE.Vector3,r:number) =>
+          trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,.78*r);
+        const start = plant.from ?? 1;
+        let cane = node(0,-.025,.108);
+        if (westEnd) {
+          const knee = node(.06,.85,.09), bend = node(.032,1.96,.15);
+          stem(cane,knee,.051);
+          stem(knee,bend,.043);
+          cane = bend;
+        }
+        const count = westEnd ? 10 : 15;
+        for (let i=0; i<count; i++) {
+          const y = start + (plant.height-start-.18)*i/(count-1);
+          const joint = node(.105+.07*Math.sin(i*.81),y,.12+.02*Math.cos(i));
+          stem(cane,joint,.035-.022*i/count);
+          cane = joint;
+          const elbow = node(range(wood,.08,.33),y+.05,.24);
+          stem(joint,elbow,.011);
+          const pink = i>count*.37 && wood()<.72;
+          for (let k=0; k<8; k++) {
+            const tip = node(range(wood,.06,.49),y+range(wood,-.17,.14),range(wood,.31,.54));
+            stem(elbow,tip,.004);
+            for (let j=0; j<Math.ceil(10*D); j++) {
+              const p = elbow.clone().lerp(tip,sprig());
+              place(leafS,p.x,p.y,p.z,sprig()*6,sprig()*6,sprig()*6,
+                range(sprig,.075,.124),green(sprig,1));
+              if (pink && j%2===0) {
+                const b = elbow.clone().lerp(tip,range(sprig,.72,1));
+                place(bractS,b.x,b.y,b.z,sprig()*6,sprig()*6,sprig()*6,
+                  range(sprig,.044,.061),magenta(sprig));
+              }
+            }
+          }
+        }
+      }
+    }
   }
 
   // 3. Trees and palms at the registry prop positions (public/map/skeleton.json props) and backdrop skyline.
