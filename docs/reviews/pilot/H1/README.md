@@ -494,3 +494,15 @@ Use showerPair, northRow and westReturn for additional standing checks of
 the swan necks, shade, and western garden. The tourist looks down on the
 deck and can crop the tops of fittings. All three supplemental cameras
 are diagnostic, with H1 lighting and a 65° vertical field of view.
+
+The north wall climbers reuse np-bougainvillea-1 and -2 on the ends of
+the same four-metre wall. IMG_2204 shows colour from 3.1 to 4.9 m on the
+west and from about 1 to 4.6 m on the alley end. The 49 cm inward spread
+plus leaf tips, branch lengths and 25 mm root burial are provisional.
+The third anchor falls below a projecting window sill at 3.35 m beside
+the grey shade. Resolve the opening before growing stems there.
+
+[First combined review](NORTH_POOL_REVIEW.md) · [Midday pairs](midday-pairs.jpg)
+· [Golden pairs](golden-pairs.jpg). Each pair reads previous then trial.
+The input hashes and unresolved defects are listed in the review. These
+scores precede the turf, trunk, hatch, awning and climber corrections.
