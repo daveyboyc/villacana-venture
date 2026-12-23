@@ -760,6 +760,40 @@ function westAnnexe(e: EdgeInfo) {
   return e.p[0]===-191.19 && e.p[1]===14.76 && e.q[0]===-193.54 && e.q[1]===16.05;
 }
 
+// IMG_2204 and 2206. Use the traced centres from facade_kit.json,
+// 6165501UF1366N_part1 edge 4, with the same 1.20 m wall clamp as
+// Inspect. Fold the trim inside each span. A full kit surround would
+// overhang both corners and its crown would enter the upper slab.
+// The closed timber and shallow head sit on the intact registry wall.
+function annexeShutters(B: Builders, e: EdgeInfo, box: Box6) {
+  const floor = westPatioY, top = floor+2.035;
+  const half = .6, light = .495, outside = .58;
+  const pt = (u:number, d:number, y:number):[number,number,number]=>
+    [e.p[0]+u*e.d[0]+d*e.n[0],y,e.p[1]+u*e.d[1]+d*e.n[1]];
+  for(const along of [.4,2.3]) {
+    const mid = Math.min(Math.max(along,half),e.len-half);
+    box(B.timberDark,mid-light,mid+light,-.006,.028,floor,top);
+    for(const side of [-1,1]) {
+      const u=mid+side*light*.5;
+      shutter(B,box,u-light*.5+.004,u+light*.5-.004,floor+.024,top-.018,.026,B.timberDark);
+      box(B.timberDark,u-.242,u+.242,.058,.069,floor+.87,floor+.928);
+      const jamb=mid+side*(light+outside)*.5;
+      box(B.painted,jamb-.0425,jamb+.0425,-.006,.11,floor,top+.075);
+    }
+    box(B.painted,mid-outside,mid+outside,-.006,.132,floor,floor+.025);
+    // A segmental mask covers the shutter corners. The pilot has
+    // 2.20 m to the underside of its upper balcony at the inner jambs.
+    const arc=(u:number)=>top-.105*((u-mid)/light)**2;
+    for(let i=0;i<16;i++) {
+      const a=mid-light+i*light/8, b=a+light/8;
+      const va=arc(a), vb=arc(b);
+      B.painted.quad(pt(b,.11,vb),pt(a,.11,va),pt(a,.11,top+.075),pt(b,.11,top+.075));
+      B.painted.quad(pt(b,.11,vb),pt(b,0,vb),pt(a,0,va),pt(a,.11,va));
+    }
+    box(B.painted,mid-outside,mid+outside,-.006,.145,top+.075,top+.115);
+  }
+}
+
 function westStairFinish(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
   const iron = e.p[0]===-189.03 && e.p[1]===12.63 && e.q[0]===-191.57 && e.q[1]===14.07;
   const wood = westAnnexe(e);
@@ -1010,7 +1044,8 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     // existing outer centres and the random stream for later facades.
     const north = greyShadeHost(e);
     const upperBase = b===0 && north ? 3.62 : 3.4;
-    const undoGround = north && b===0
+    const annexe = westAnnexe(e);
+    const undoGround = ((north && b===0) || annexe)
       ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),STAINS,IRON_SMOOTH]) : undefined;
     const r = rng();
     if (r < 0.42) {
@@ -1031,13 +1066,14 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
     // IMG_2204 and 2206 place the blue shade on the separate registered
     // bay. The generated duplicate stood 813 mm above the landing.
     // Consume the normal draw before excluding this one frontage.
-    if (e.kind === "pool" && r < 0.78 && rng() < 0.6 && !noPorch && !westAnnexe(e)) {
+    if (e.kind === "pool" && r < 0.78 && rng() < 0.6 && !noPorch && !annexe) {
       const radius = Math.min(1, step * .42);
       awningOver(B, e, uc-radius, uc+radius, 2.45, 1.15);
     }
     if (undoGround) {
       undoGround();
-      diningScreen(B,e,box);
+      if (annexe) annexeShutters(B,e,box);
+      else diningScreen(B,e,box);
     }
     const undoUpper = north ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),STAINS,IRON_SMOOTH]) : undefined;
     if (twoStorey && e.kind === "pool" && rng() < 0.5) {
