@@ -1,3 +1,4 @@
+import { northEdges, northPatioY, planting as patioHedge } from "./northPatios";
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
@@ -1595,8 +1596,48 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const underMusa = s > 29 && s < 29.6 && o < -1.7 && o > -2.1;
     // Consume the generic draw on this face only, then train the two vines.
     const blueBay = c.p[0]===-184.28 && c.p[1]===9.32 && c.q[0]===-187.71 && c.q[1]===11.38;
-    // The grey cassette and window block the generic vine. Keep its
-    // random sequence but defer the third root pending a measured bay.
+    // The grey cassette and window block the generic vine. Preserve
+    // its random sequence and train the recorded root on the pier.
+    if (c.shadeHost) {
+      // IMG_2204/2205, np-bougainvillea-3. Keep the woody stem against
+      // the wall behind the chair, then spread between shade and sill.
+      const plant = poolFronts.climbers.find(p=>p.id==="np-bougainvillea-3")!;
+      const [x,z] = plant.at;
+      const node = (u:number,y:number,v:number) => new THREE.Vector3(
+        x+ux*u+c.n[0]*v,y,z+uz*u+c.n[1]*v);
+      const cane = (a:THREE.Vector3,b:THREE.Vector3,r:number) =>
+        trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,.8*r);
+      const wood = mulberry32(42205), foliage = mulberry32(42204);
+      let previous = node(0,northPatioY-.05,.08);
+      const knee = node(-.04,1.04,.41);
+      cane(previous,knee,.039);
+      previous = knee;
+      const start = plant.from!, segments = 19;
+      for(let i=0;i<=segments;i++) {
+        const f = i/segments, y = start+f*(plant.height-start-.19);
+        const joint = node(.102*Math.sin(9*f),y,.425+.028*Math.sin(19*f));
+        cane(previous,joint,.037-.027*f);
+        previous = joint;
+        for (const side of [-1,1]) {
+          const width = side<0 ? .52 : .68;
+          const elbow = node(side*range(wood,.1,width*.68),y+.028,.49);
+          cane(joint,elbow,.012);
+          for(let n=0;n<6;n++) {
+            const tip = node(side*range(wood,.10,width),y+range(wood,-.095,.10),range(wood,.51,.72));
+            cane(elbow,tip,.005);
+            const flowering = wood()<.42;
+            for(let j=0;j<Math.ceil(11*D);j++) {
+              const v = elbow.clone().lerp(tip,foliage());
+              place(leafS,v.x,v.y,v.z,foliage()*6,j*2.4,foliage()*6,range(foliage,.068,.127),green(foliage,1));
+              if (flowering && j%2===0) {
+                v.lerp(tip,range(foliage,.72,.97));
+                place(bractS,v.x,v.y,v.z,foliage()*6,j*2.4,foliage()*6,range(foliage,.041,.069),magenta(foliage));
+              }
+            }
+          }
+        }
+      }
+    }
     const undo = c.shadeHost || blueBay || (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa ? discardPlant() : undefined;
     // IMG_2203, looking out of the east arch. Only the first bay of the
     // 17.1 m opposing wall has this view. Keep all neighbouring masses.
@@ -1836,9 +1877,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     undo?.();
     if (blueBay) {
-      // IMG_2204. Two separate roots at the ends of the wall. The lower
-      // stretches are estimates. Keep the shoots inside the projecting
-      // return and short of the balcony, clear of the central opening.
+      // IMG_2204 x585–670 and 770–850. Train the two existing stems
+      // around the blue shade, then fan the flowering crowns over it.
+      // Along the 4 m wall the shade spans .314–3.696, y 3.08–3.65.
       for (const side of [1,-1]) {
         const westEnd = side < 0;
         const id = westEnd ? "np-bougainvillea-1" : "np-bougainvillea-2";
@@ -1849,25 +1890,24 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           x + ux*side*inward + c.n[0]*out, y, z + uz*side*inward + c.n[1]*out);
         const stem = (p:THREE.Vector3,q:THREE.Vector3,r:number) =>
           trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,.78*r);
-        const start = plant.from ?? 1;
         let cane = node(0,-.025,.108);
-        if (westEnd) {
-          const knee = node(.06,.85,.09), bend = node(.032,1.96,.15);
-          stem(cane,knee,.051);
-          stem(knee,bend,.043);
-          cane = bend;
-        }
-        const count = westEnd ? 10 : 15;
+        // The bank hides the low stems in the photo. Their shape and
+        // lower leaves are provisional. Leave the centre shutters clear.
+        const count = 22;
         for (let i=0; i<count; i++) {
-          const y = start + (plant.height-start-.18)*i/(count-1);
-          const joint = node(.105+.07*Math.sin(i*.81),y,.12+.02*Math.cos(i));
-          stem(cane,joint,.035-.022*i/count);
+          const y = .58 + (plant.height-.72)*i/(count-1);
+          const neck = y>2.67 && y<3.98;
+          const seat = neck ? (westEnd ? .024 : -.114) : .095+.05*Math.sin(i*.81);
+          const joint = node(seat,y,.12+.02*Math.cos(i));
+          stem(cane,joint,.038-.025*i/count);
           cane = joint;
-          const elbow = node(range(wood,.08,.33),y+.05,.24);
+          if (neck) continue;
+          const width = y>3.98 ? (westEnd ? .83 : .66) : .52;
+          const elbow = node(range(wood,.08,width*.7),y+.05,.28);
           stem(joint,elbow,.011);
-          const pink = i>count*.37 && wood()<.72;
-          for (let k=0; k<8; k++) {
-            const tip = node(range(wood,.06,.49),y+range(wood,-.17,.14),range(wood,.31,.54));
+          const pink = y>(westEnd ? 3.9 : 3.1) || (y>1.7 && wood()<.19);
+          for (let k=0; k<14; k++) {
+            const tip = node(range(wood,.03,width),y+range(wood,-.17,.14),range(wood,.32,.67));
             stem(elbow,tip,.004);
             for (let j=0; j<Math.ceil(10*D); j++) {
               const p = elbow.clone().lerp(tip,sprig());
@@ -1900,7 +1940,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // IMG_2540, 2328 and 2464. The pollard behind the Elena plaques
     // branches above the coping. Provisional fork and underside clearance.
     if (overLane) fork.y = 2.69;
-    trunk(x, overLane || northLawnTree ? -.02 : 0, z, fork.x, fork.y, fork.z, 0.16, 0.11);
+    trunk(x, overLane || northLawnTree || (x===-193.2 && z===20.6) ? -.02 : 0, z, fork.x, fork.y, fork.z, 0.16, 0.11);
     const limbs = pollard ? 6 : 5;
     for (let k = 0; k <= limbs; k++) {
       const angle = k * 2 * Math.PI / limbs + range(wood, -0.25, 0.25);
@@ -2124,8 +2164,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const discardPalm=discardPlant();
   tallPalm(-188.4,75.6,9); // superseded by the low fan palm in IMG_3088
   discardPalm();
-  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12], [-190.0, 12.0, 10]] as const) tallPalm(x, z, h);
-  for (const [x, z, h] of [[-187.5, 22.0, 9], [-187.0, 18.0, 8.5], [-133.5, 56.0, 8], [-178.0, 86.0, 9.5], [-160.5, 70.5, 8]] as const) cypress(x, z, h);
+  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12]] as const) tallPalm(x, z, h);
+  // IMG_2204/2206 show a spreading crown over the dining table. The
+  // procedural palm emerged through the roof and the two cypresses cut
+  // across the lawn. Preserve their random draws for adjacent gardens.
+  const removeWestTrees = discardPlant();
+  tallPalm(-190.0, 12.0, 10);
+  cypress(-187.5, 22.0, 9);
+  cypress(-187.0, 18.0, 8.5);
+  removeWestTrees();
+  // np-nw-terrace-tree, data/objects.json. Extend the stem to pilot
+  // soil while the terrace floor is under review. Crown size estimated
+  // against the upper storey. The trunk is outside the walking garden.
+  tree(-193.2,20.6,5.7,3.6,false);
+  for (const [x, z, h] of [[-133.5, 56.0, 8], [-178.0, 86.0, 9.5], [-160.5, 70.5, 8]] as const) cypress(x, z, h);
   // bird of paradise and yucca by the pool
   const agave = (x: number, z: number, s: number) => {
     const n = 34;
@@ -2435,7 +2487,37 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
   hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7);
   hedgeRow(DECK.x0 + 0.5, DECK.z0 + 0.8, DECK.x0 + 0.5, DECK.z1 - 2.6, 0.95, 0.7);
+  // Consume the old straight hedge sequence, removing its pins as well.
+  // The replacement follows the private plinth beyond the walk boundary.
+  const oldNorthRow = discardPlant();
   hedgeRow(DECK.x0 + 1.2, DECK.z0 + 0.5, DECK.x1 - 3.0, DECK.z0 + 0.5, 0.8, 0.6);
+  oldNorthRow();
+  {
+    const shoots = mulberry32(22052204);
+    const {inset,depth=.7,height=.9} = patioHedge;
+    for (const edge of patioHedge.edges) {
+      const {solid,len,dx,dz,rise,point} = northEdges[edge];
+      for (const [a,b] of solid) {
+        // Stop short of the cheeks, allow for the leaf span and overlap
+        // adjacent runs around bends without overhanging the terrace ends.
+        const start = a+(a>0 ? .12 : edge===0 ? .15 : -.08);
+        const end = b-(b<len ? .12 : edge===6 ? .15 : -.08);
+        const [x,z] = point((start+end)/2,inset);
+        const core = new THREE.BoxGeometry(end-start,height-.075,depth-.12);
+        core.rotateY(-Math.atan2(dz,dx));
+        cores.push(core.translate(x,rise+(height-.075)/2,z));
+        for(let k=0;k<(end-start)*650*D;k++) {
+          const s = range(shoots,start,end), side = shoots();
+          const top = height+.025*Math.sin(s*6)+.013*Math.sin(s*11);
+          const y = side<.38 ? top+range(shoots,-.036,.02) : range(shoots,.09,top);
+          const offset = side<.38 ? range(shoots,-.5,.5) : side<.82 ? -.46 : .46;
+          const [u,v] = point(s,inset+depth*offset+range(shoots,-.025,.025));
+          const tint = green(shoots,shoots()<.22 ? 2 : 1).multiplyScalar(.64+.52*y);
+          place(hedgeS,u,rise+y,v,shoots()*6,k*2.4,shoots()*6,range(shoots,.052,.092),tint);
+        }
+      }
+    }
+  }
   // IMG_3170 / 2974. A leaning yucca within the flower border frames
   // the gate. Estimated trunk path in GATE metres, forks and leaf spans.
   // Keep the low bole outside the walk. Only the high forks reach over it.

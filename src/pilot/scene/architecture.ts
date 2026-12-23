@@ -1,3 +1,4 @@
+import { northPatios, northPatioStone } from "./northPatios";
 import { addElenaRepairs, ELENA_EAST_RISE_SCALE } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs, gateTroughs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
@@ -732,22 +733,85 @@ function greyShadeHost({p,q}: EdgeInfo) {
   return p[0]===-174.06 && p[1]===3.53 && q[0]===-181.78 && q[1]===8.14;
 }
 
-function northPoolShade(B: Builders): MeshBuilder {
-  // The blue and white model fittings intersect existing pilot balconies
-  // at their recorded elevations. Defer both until those levels agree.
-  const shade = poolFronts.awnings.find(a => a.id === "np-awning-grey")!;
+// IMG_2204 x631–795, IMG_2206 right edge. This registry face carries
+// a shallow iron guard, four upper shutters and a retractable shade.
+// The tiled timber balcony belongs two houses further west.
+function blueBay(e: EdgeInfo) {
+  return e.p[0]===-184.28 && e.p[1]===9.32 && e.q[0]===-187.71 && e.q[1]===11.38;
+}
+
+function blueFront(B: Builders, e: EdgeInfo) {
+  const aw = poolFronts.awnings.find(a => a.id === "np-awning-blue-stripes")!;
+  const box = edgeBox(e);
+  // Retain the generated centreline and the registry wall behind the
+  // closed shutters. The photographed upper bank spans 75 of 164 px.
+  const mid = e.len/2, half = e.len*75/328;
+  const point = (u:number, out:number, y:number): [number,number,number] =>
+    [e.p[0]+e.d[0]*u+e.n[0]*out, y, e.p[1]+e.d[1]*u+e.n[1]*out];
+  // As in Inspect, floorY at the cassette midpoint + 0.5 m out is
+  // 0.87 + 1.00 m. Subtract the 0.82 m North Pool datum. This locates
+  // the fitting only. The hidden floor connection remains unresolved.
+  const base = .87 + 1 - .82;
+  const high = base+aw.height+aw.drop;
+  const sill = high+.17, head = Math.min(e.H-.35,5.54);
+  for(const [bottom,top] of [[base,high-.44],[sill,head]]) {
+    box(B.timberDark,mid-half,mid+half,-.01,.024,bottom,top+.105);
+    for(let i=0;i<4;i++) {
+      const u = mid-half+i*half/2;
+      shutter(B,box,u+.005,u+half/2-.005,bottom,top,.022);
+    }
+    for(const s of [-1,1]){
+      const u = mid+s*(half+.105);
+      box(B.painted,u-.105,u+.105,-.01,.155,bottom,top+.12);
+    }
+    // Shallow segmental plaster head. The projecting lip, 95 mm
+    // crown rise, louvre sizes and reveal depths are cosmetic estimates.
+    const w = half+.21;
+    const arc = (u:number) => top+.095*(1-((u-mid)/w)**2);
+    for(let i=0;i<16;i++){
+      const a = mid-w+i*w/8, b = a+w/8;
+      const va = arc(a), vb = arc(b);
+      const p = B.painted;
+      p.quad(point(b,.16,vb),point(a,.16,va),point(a,.16,va+.15),point(b,.16,vb+.15));
+      p.quad(point(b,.16,vb),point(b,0,vb),point(a,0,va),point(a,.16,va));
+      p.quad(point(b,.21,vb+.15),point(a,.21,va+.15),point(a,.21,va+.20),point(b,.21,vb+.20));
+      p.quad(point(b,.21,vb+.20),point(a,.21,va+.20),point(a,0,va+.20),point(b,0,vb+.20));
+      p.quad(point(b,.21,vb+.15),point(b,.16,vb+.15),point(a,.16,va+.15),point(a,.21,va+.15));
+    }
+    for(const s of [-1,1]){
+      const u=mid+s*w;
+      box(B.painted,u-.006,u+.006,0,.21,top,top+.2);
+    }
+  }
+  box(B.painted,mid-half-.26,mid+half+.26,-.01,.275,sill-.1,sill);
+  for(const y of [sill+.06,sill+.76]){
+    box(B.ironB,mid-half-.08,mid+half+.08,.215,.242,y,y+.026);
+    for(const s of [-1,1]){
+      const u=mid+s*(half+.07);
+      box(B.ironB,u-.012,u+.012,.14,.24,y,y+.026);
+    }
+  }
+  for(let i=-8;i<=8;i++){
+    const u=mid+i*half/8;
+    box(B.ironB,u-.009,u+.009,.219,.237,sill,sill+.78);
+  }
+}
+
+function northPoolShade(B: Builders, blue = false): MeshBuilder {
+  const id = blue ? "np-awning-blue-stripes" : "np-awning-grey";
+  const shade = poolFronts.awnings.find(a => a.id === id)!;
   const [a,b] = shade.wall;
   const width = Math.hypot(b[0]-a[0], b[1]-a[1]);
   const d: P2 = [(b[0]-a[0])/width, (b[1]-a[1])/width];
   const n = shade.out as P2;
   const box = edgeBox({p:a as P2, d, n});
-  // Sampled at wall midpoint + 0.5 m out in the master model.
+  // Grey fitting sampled at wall midpoint + 0.5 m out in the master model.
   // siteY + raisedTerraceGroundOffset = 1.22 m, North Pool datum 0.82 m.
   // o12 is only 2.313 m from this wall. The nearest branch projects
   // 1.959 m, leaving 101 mm at the front bar with the shade retracted.
   // Keep the cassette fixed and follow the model's fabric pitch.
-  const extension = Math.min(1.85,shade.depth);
-  const high = 1.22 - .82 + shade.height + shade.drop;
+  const extension = blue ? shade.depth : Math.min(1.85,shade.depth);
+  const high = (blue ? .87+1 : 1.22) - .82 + shade.height + shade.drop;
   const low = high - shade.drop * extension / shade.depth;
   const fabric = new MeshBuilder();
   const point = (u:number, out:number, y:number): [number,number,number] =>
@@ -818,6 +882,26 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
         windowUnit(B, box, uc, 0.9, 3.55, 4.85);
         shutter(B, box, uc - 0.46, uc - 0.01, 3.56, 4.84, 0.06);
         shutter(B, box, uc + 0.01, uc + 0.46, 3.56, 4.84, 0.06);
+      }
+    }
+    if (twoStorey && greyShadeHost(e)) {
+      // IMG_2205 x272–535. Preserve both existing bay centres, widths
+      // and heads. Dark folding leaves close above the grey awning,
+      // while the parasol bay has open shutters and a stepped white sill.
+      for (const side of [-1,1]) {
+        const outer = uc+side*.55;
+        const end = outer+side*(b===0 ? .405 : .32);
+        shutter(B,box,Math.min(outer,end),Math.max(outer,end),upperBase+.012,5.44,-.003,B.timberDark);
+        if (b===0) {
+          const inner = uc+side*.007, jamb = uc+side*.427;
+          shutter(B,box,Math.min(inner,jamb),Math.max(inner,jamb),upperBase+.012,5.44,.026,B.timberDark);
+          box(B.timberDark,Math.min(inner,jamb),Math.max(inner,jamb),.056,.071,4.475,4.54);
+        }
+      }
+      if (b===1) {
+        box(B.painted,uc-1.19,uc+1.19,0,.31,upperBase-.09,upperBase+.012);
+        box(B.stucco,uc-1.11,uc+1.11,0,.24,upperBase-.43,upperBase-.09);
+        for (const dy of [.26,.45]) box(B.painted,uc-1.16,uc+1.16,0,.28,upperBase-dy,upperBase-dy+.052);
       }
     }
     if (b % 3 === 1 && rng() < 0.7) carriageLantern(B, box, Math.min(L - 0.3, uc + step * 0.5), 2.25, lanterns, e);
@@ -1046,14 +1130,18 @@ export function buildArchitecture(M: Mats): Architecture {
           for (const r of RECTS) if (inRect(r, ox, oz, 0.6)) open = false;
           if (open) detailBack(B, e, mulberry32(hashString("b" + p[0].toFixed(2) + "," + p[1].toFixed(2))));
         }
-        if (kind === "lane" || kind === "pool") {
+        if (blueBay(e)) {
+          blueFront(B,e);
+          climbers.push({p,q,n,top:Math.min(H,3.2)});
+        } else if (kind === "lane" || kind === "pool") {
           const rng = mulberry32(hashString(p[0].toFixed(2) + "," + p[1].toFixed(2)));
           detailFacade(B, e, rng, lanterns);
           if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), shadeHost: greyShadeHost(e) });
         }
         if (i < 0 || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
-        } else if (pitched || kind === "lane" || kind === "pool") {
+        } else if (greyShadeHost(e) || blueBay(e)) parapet(B,e);
+        else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
         } else if (upper === "loggia") gardenLoggia(B, e);
         else if (len > 0.3) parapet(B, e);
@@ -2907,6 +2995,23 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
 }`
   }),false,"elena-pendant-glass");
   add(evaWalls, lime(), true, "eva-whitewash");
+  add(northPatios(B), northPatioStone(), true, "north-pool-north-patios");
+  // In the original model the stripe repeat is 1.2 m per four pairs.
+  // Use fabric UVs to carry the stripes round the valance fold.
+  add(northPoolShade(B,true), pilotMaterial({
+    key:"np-awning-blue-stripes",
+    params:{side:THREE.DoubleSide},
+    surface:`
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  float t = uv.x/.30;
+  float w = clamp(fwidth(t),.015,.5);
+  float stripe = smoothstep(.25-w,.25+w,abs(fract(t)-.5));
+  s.albedo = mix(vec3(.014,.076,.262),vec3(.905,.88,.807),stripe)*(.93+.14*fbm2(uv*4.));
+  s.rough = .85;
+  return s;
+}`,
+  }), true, "np-awning-blue-stripes");
   add(northPoolShade(B), pilotMaterial({
     key:"np-awning-grey",
     params:{side:THREE.DoubleSide},

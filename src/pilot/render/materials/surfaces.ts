@@ -89,6 +89,21 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float foot = 1.0 - smoothstep(tideY - tw, tideY + tw, yf);
   float tide = (1.0 - smoothstep(0.0, 0.035 + tw, abs(yf - tideY))) * 0.7;
   if(westWall){ foot*=.15; tide*=.12; }
+  // IMG_2204/2205. The grey and striped shades anchor the same line
+  // of limewashed homes about 18 m from the fork, along the gate axis.
+  // Include stepped returns and the western patios. The splash, crevice
+  // and measured fixing traces remain independent of generic weathering.
+  vec2 poolAxis = normalize(vec2(19.67,33.76));
+  vec2 fromFork = wp.xz-vec2(-164.75,18.93);
+  float alongPool = dot(fromFork,poolAxis);
+  float crossPool = dot(fromFork,vec2(-poolAxis.y,poolAxis.x));
+  float poolFront = smoothstep(-24.,-21.,alongPool)*(1.-smoothstep(-13.,-9.,alongPool))
+    * smoothstep(-8.,-4.,crossPool)*(1.-smoothstep(22.,26.,crossPool));
+  float poolWest = smoothstep(18.,21.,crossPool)*(1.-smoothstep(25.,28.,crossPool))
+    * smoothstep(-21.,-17.,alongPool)*(1.-smoothstep(3.,7.,alongPool));
+  poolFront = max(poolFront,poolWest);
+  foot *= 1.-.73*poolFront;
+  tide *= 1.-.79*poolFront;
   // IMG_2197/2799. The solid wall opposite Elena has no sills. Its
   // repaired face spans ws 55.19–60.29. Feather onto both neighbours
   // while leaving the backing building and reverse face untouched.
@@ -152,6 +167,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float topRun = smoothstep(0.55, 0.85, vnoise2(vec2(q.x * 5.0, 3.0 + vPSeed * 7.0))) * smoothstep(1.4, 2.6, yf) * (1.0 - smoothstep(2.6, 3.2, yf));
   topRun *= 0.5 + 0.5 * vnoise2(vec2(q.x * 9.0, q.y * 1.2));
   if(!westWall) drip = max(drip, topRun * vert);
+  // Neither generic sill height follows the stepped pool frontage.
+  drip *= 1.-poolFront;
   // Provisional short rain traces under the 1.85 m coping. World
   // coordinates keep the runoff continuous across the mesh joints.
   if (southBed > 0.) {

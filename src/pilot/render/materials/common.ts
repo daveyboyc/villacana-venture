@@ -611,7 +611,10 @@ const INDIRECT = /* glsl */ `
       // Keep the upper plaster and reverse gate. Below the sill retain
       // contact at grade but let scattered light reach the lower wall.
       float vertical = 1.-smoothstep(.12,.6,abs(vPNormal.y));
-      float wall = vertical*(.28+.72*smoothstep(.015,.55,vPWorld.y));
+      // Narrow the light loss to the contact zone on the pool side.
+      // The stucco already includes crevice occlusion and splash wear.
+      float wall = vertical*mix(.28+.72*smoothstep(.015,.55,vPWorld.y),
+        .46+.54*smoothstep(.015,.23,vPWorld.y),openSky);
       vec2 offDeck = abs(vPWorld.xz-vec2(-176.65,20.1))-vec2(8.35,9.50);
       float house = smoothstep(.01,1.,max(offDeck.x,offDeck.y));
       strength = mix(reach*strength,wall*(14.+4.*lowSun),house);
@@ -628,6 +631,25 @@ const INDIRECT = /* glsl */ `
       strength *= reach*(1.+1.8*canopy);
     #endif
     iblIrradiance += laneSky*courtMask*cosine*skyArea*strength;
+    // IMG_2204/2205, 3169/3170. The strip centre recedes behind the
+    // patio leaves. Even there the upper hemisphere sees a broad arc
+    // of sky and the opposite limewashed front. Approximate that second
+    // diffuse source by a horizontal band fading towards the piers.
+    // Weight it towards receivers in shadow, preserving the sun gradient.
+    float shaded = 1.-clamp(g_sunVis,0.,1.);
+    float band = courtMask*reach*(.16+.84*shaded);
+    float horizon = max(0.,.5+.5*nWorld.y);
+    float diffuseArc = horizon*(.62+.38*cosine);
+    #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+      // Restrict the return to lower outward faces. Retain dark soffits.
+      diffuseArc *= vertical*smoothstep(.01,.22,vPWorld.y)*max(0.,facing);
+    #elif defined(ELENA_UNDERPLANT)
+      // The clipped hedge core represents many leaf orientations.
+      // Keep the soil line and the self-shadow on downward leaves.
+      diffuseArc += smoothstep(.01,.31,vPWorld.y)*(.72+.56*horizon);
+    #endif
+    vec3 returnTint = mix(vec3(1.,.95,.83),vec3(1.,.91,.80),lowSun);
+    iblIrradiance += returnTint*uBounce*band*diffuseArc*(2.45+1.45*lowSun);
   }
   #if defined(ELENA_LIME) || defined(ELENA_JAMB)
     // Sky on the outer faces beside the gate. Preserve ground contact,

@@ -1,3 +1,5 @@
+import poolFronts from "../../../data/north_pool_frontages.json";
+import { northPatioY } from "./northPatios";
 import * as THREE from "three";
 import { MeshBuilder } from "../util/mesh";
 import { toWorld } from "../util/geom";
@@ -139,6 +141,44 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   cover.position.set(-154.68,.098,61.42);
   cover.receiveShadow = true;
   return cover;
+}
+
+// IMG_2204/2205. The registry fixes the wall and Inspect supplies the
+// turn and floor. Depth within the private garden remains provisional.
+function patioFurniture(M: Mats, group: THREE.Group) {
+  const place = (id:string, b:MeshBuilder, material=M.painted) => {
+    const item=poolFronts.furniture.find(f=>f.id===id)!;
+    const mesh=new THREE.Mesh(b.build(),material);
+    mesh.name=id;
+    mesh.rotation.y=(item.turn??0)*Math.PI/180;
+    mesh.position.set(item.at[0],northPatioY,item.at[1]);
+    mesh.castShadow=mesh.receiveShadow=true;
+    group.add(mesh);
+  };
+  // Inspect dimensions, with open slatted backs and tubular-width rails.
+  function chair(b:MeshBuilder,x:number,z:number,side:number,arms=false) {
+    const back=z+side*.21;
+    for(const u of [x-.21,x+.21]) {
+      for(const v of [back,z-side*.21])
+        b.box(u-.015,0,v-.015,u+.015,v===back?.85:arms?.62:.42,v+.015);
+      if(arms) b.box(u-.02,.62,z-.23,u+.02,.66,z+.23);
+    }
+    b.box(x-.23,.42,z-.23,x+.23,.46,z+.23);
+    for(let j=0;j<4;j++) {
+      const y=.515+.097*j;
+      b.box(x-.225,y,back-.016,x+.225,y+.072,back+.016);
+    }
+  }
+  const dining=new MeshBuilder(), single=new MeshBuilder();
+  dining.box(-.90,.725,-.45,.90,.755,.45);
+  for(const side of [-1,1]) {
+    for(const x of [-.84,.84])
+      dining.box(x-.02,0,side*.39-.02,x+.02,.725,side*.39+.02);
+    for(const x of [-.55,0,.55]) chair(dining,x,side*.75,side);
+  }
+  chair(single,0,0,1,true);
+  place("np-patio-dining-a",dining);
+  place("np-patio-armchair",single);
 }
 
 export function buildProps(M: Mats, archi: Architecture): Props {
@@ -298,6 +338,7 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     obstacles.push({ x: x + ux * 0.5, z: z + uz * 0.5, r: 0.35 }, { x: x - ux * 0.5, z: z - uz * 0.5, r: 0.35 });
   }
 
+  patioFurniture(M,group);
   group.add(lawnCover());
   return { group, balls, obstacles };
 }
