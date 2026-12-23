@@ -1,4 +1,5 @@
 import frontage from "../../../data/north_pool_frontages.json";
+import { G } from "../render/globals";
 import { pilotMaterial } from "../render/materials/common";
 import { mergeGeoms } from "./foliage";
 import * as THREE from "three";
@@ -39,7 +40,49 @@ export function buildPool(M: Mats): PoolBuild {
       casing.quad(left[j],right[j],right[next],left[next]);
     }
   }
-  const housing = new THREE.Mesh(casing.build(), M.painted);
+  // IMG_2204/2205. This low freestanding casing sees the open court
+  // and pale deck. Jamb shading restricts the secondary return to
+  // outward walls. Use the ordinary courtyard receiver here.
+  // Film roughness, fine stipple and splash mark height are estimates.
+  const enamel = pilotMaterial({
+    key: "north-pump",
+    uniforms: { uApronSun: G.uSunIntensity },
+    surface: /* glsl */ `
+uniform float uApronSun;
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  float px = length(fwidth(wp));
+  float grain = (vnoise(wp*145.)-.5)*(1.-smoothstep(.003,.011,px));
+  float wash = fbm3(wp*8.);
+  float toe = 1.-smoothstep(.015,.086,wp.y+.022*(wash-.5));
+  s.albedo = mix(vec3(.85,.838,.81),vec3(.58,.53,.45),toe)
+    * (.969+.059*wash+.055*grain);
+  s.rough = .41+.13*wash+.08*grain+.14*toe;
+  s.height = .00012*grain;
+  s.ao = .57+.43*smoothstep(.0,.058,wp.y);
+  return s;
+}`,
+  });
+  // The near ground here is cream stone instead of the generic clay.
+  // Estimate the projected lower hemisphere covered by the apron,
+  // allowing for the grass beyond it and shade beneath the housing.
+  // The constant diffuse sky term is provisional. Retain the shared
+  // shadows, visibility at the toe and the bounce switch.
+  const compile = enamel.onBeforeCompile;
+  enamel.onBeforeCompile = function(shader, renderer) {
+    compile.call(this,shader,renderer);
+    shader.fragmentShader = shader.fragmentShader.replace("#include <lights_fragment_end>", /* glsl */ `
+    {
+      vec3 n = inverseTransformDirection(geometryNormal,viewMatrix);
+      float coverage = mix(.73,.45,smoothstep(.04,.57,vPWorld.y));
+      float lower = .5*(1.-n.y)*coverage;
+      vec3 incident = vec3(2.45,2.55,2.75)+.64*uSunColor*uApronSun*max(0.,uSunDir.y);
+      vec3 stone = vec3(.81,.73,.60)*incident;
+      iblIrradiance += uBounce*lower*max(vec3(0.),stone-.6*uGroundBounce);
+    }
+    #include <lights_fragment_end>`);
+  };
+  const housing = new THREE.Mesh(casing.build(), enamel);
   housing.position.set(-171.28,0,19.6);
   housing.rotation.y = THREE.MathUtils.degToRad(40.1);
   housing.castShadow = housing.receiveShadow = true;

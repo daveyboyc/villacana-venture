@@ -121,3 +121,28 @@ faceted return and grass showing inside the blue band. Inspect the
 deck grout, shadow under o4 and grass along the hatch. The shared
 ground and context materials belong to #449. Repeat the paired walk
 before integration. The fitting close-ups do not approve the whole scene.
+
+### Freestanding pump in shade
+
+The paired H1 walk on 4b29c470 (31321130 plus both pool files at
+a48e430e) showed a slate-coloured box in golden frames 14–16 and 59–62.
+The shared painted plaster shader treats the casing as a doorway jamb,
+limiting its secondary diffuse return. IMG_2204/2205 show a pale finish
+in sun. A close golden-hour view is unavailable.
+
+Compare the ordinary open-court receiver at trial 60aafea8 with the local
+apron estimate at 7a35dff5. Both retain all anchors, geometry and lights.
+For the latter, approximate cream stone across 45–73% of the projected
+lower hemisphere, with a 64% sunlight contribution and an estimated
+diffuse sky term. Subtract the corresponding clay return. This affects
+only o4 and follows normal orientation, solar elevation, sun colour
+and the bounce switch. The estimates are provisional, including enamel
+roughness and the splash mark near the foot.
+
+A and V preferred the stone return. At deckLow, x322–345 y152–202,
+midday 8-bit luma changed from 39.7 through 45.7 to 66.5. Golden changed
+from 48.8 through 72.0 to 79.4. Auto exposure also shifted in the golden
+view. The slats retain separation but lose some contrast. Check their
+recesses and the plinth against future scaled, exposure-matched obliques
+at both times before calibrating this material. Keep the gate and H17
+as controls. No claim of measured reflectance or photographic approval.
