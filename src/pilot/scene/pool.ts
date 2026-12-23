@@ -1,3 +1,6 @@
+import frontage from "../../../data/north_pool_frontages.json";
+import { pilotMaterial } from "../render/materials/common";
+import { mergeGeoms } from "./foliage";
 import * as THREE from "three";
 import { MeshBuilder } from "../util/mesh";
 import type { Mats } from "./materials";
@@ -6,6 +9,7 @@ import { buildPools, type PoolBuild } from "./poolKit";
 
 export function buildPool(M: Mats): PoolBuild {
   const { group, obstacles } = buildPools(M, [north, middle]);
+  northFittings({group, obstacles}, M);
 
   // Pump enclosure o4. Footprint and turn fitted jointly to IMG_2204/2205.
   const casing = new MeshBuilder(), vent = new MeshBuilder();
@@ -26,4 +30,72 @@ export function buildPool(M: Mats): PoolBuild {
   }
   obstacles.push({x:-171.28,z:19.6,r:0.72});
   return { group, obstacles };
+}
+
+// Reuse the Inspect anchors and +Z swan neck in build_north_pool_kit.py.
+// IMG_2204/2205 share one elevated station. The eastern post conflicts
+// with o4, so leave it out until the two bases can be separated.
+function northFittings(pool: PoolBuild, M: Mats) {
+  const steel: THREE.BufferGeometry[] = [], nozzles: THREE.BufferGeometry[] = [];
+  const cylinder = (r: number, base: number, top: number, z = 0) =>
+    new THREE.CylinderGeometry(r,r,top-base,16).translate(0,(base+top)/2,z);
+  steel.push(cylinder(.085,0,.018), cylinder(.024,.015,2.02),
+    cylinder(.032,1.04,1.12), cylinder(.024,1.97,2.02,.38));
+  const arch = new THREE.TorusGeometry(.19,.024,10,28,Math.PI);
+  steel.push(arch.rotateY(Math.PI/2).translate(0,2.02,.19),
+    new THREE.CylinderGeometry(.026,.058,.08,20).translate(0,1.94,.38),
+    new THREE.CylinderGeometry(.018,.018,.07,12).rotateX(Math.PI/2).translate(0,1.08,.05),
+    new THREE.CylinderGeometry(.012,.012,.12,10).rotateX(Math.PI/2).translate(0,.36,.07),
+    cylinder(.011,.31,.36,.13));
+  nozzles.push(cylinder(.052,1.895,1.901,.38));
+  const post = new THREE.Group();
+  for (const [parts,mat] of [[steel,M.steel],[nozzles,M.ironBlack]] as const) {
+    const mesh = new THREE.Mesh(mergeGeoms(parts),mat);
+    mesh.castShadow = mesh.receiveShadow = true;
+    post.add(mesh);
+  }
+  for (const shower of frontage.showers.filter(s=>s.id.startsWith("np-shower-north-"))) {
+    const [x,z] = shower.at;
+    const fixture = post.clone();
+    fixture.name = shower.id;
+    fixture.position.set(x,0,z);
+    fixture.rotation.y = THREE.MathUtils.degToRad(shower.turn);
+    pool.group.add(fixture);
+    pool.obstacles.push({x,z,r:.085});
+  }
+
+  // IMG_3169 and 2205. Keep the two lane covers separate. Apply the
+  // stone and drainage band as a decal across the uncertain turf joint.
+  const hatch = frontage.hatches.find(h=>h.id==="np-east-deck-hatch")!;
+  const [w,d] = hatch.size;
+  const finish = pilotMaterial({
+    key: "north-hatch",
+    params: {polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-2},
+    surface: `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+  PS s = newPS();
+  vec2 q = (uv-.5)*vec2(${w},${d});
+  vec2 edge = vec2(${w},${d})*.5-abs(q);
+  float rim = min(edge.x,edge.y);
+  float along = edge.x<edge.y ? q.y : q.x;
+  float px = max(.0001,length(fwidth(q)));
+  float groove = abs(fract(along/.026)-.5)*.026;
+  float slot = (1.-smoothstep(.003,.003+px,groove))*(1.-smoothstep(.004,.024,px));
+  slot *= smoothstep(.012,.016,rim)*(1.-smoothstep(.055,.06,rim));
+  float seam = 1.-smoothstep(.002,.002+px,abs(rim-.077));
+  float grit = vnoise2(q*140.);
+  vec3 stone = mix(vec3(.36,.29,.2),vec3(.77,.68,.51),fbm2(q*5.));
+  s.albedo = mix(vec3(.81,.79,.72),stone,smoothstep(.076,.079,rim))
+    *(.88+.22*grit)*(1.-.79*slot)*(1.-.87*seam);
+  s.rough = .83;
+  s.height = .001*grit-.004*slot-.003*seam;
+  return s;
+}`,
+  });
+  const inlay = new THREE.Mesh(new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2),finish);
+  inlay.name = hatch.id;
+  inlay.rotation.y = THREE.MathUtils.degToRad(hatch.turn);
+  inlay.position.set(hatch.at[0],0,hatch.at[1]);
+  inlay.receiveShadow = true;
+  pool.group.add(inlay);
 }
