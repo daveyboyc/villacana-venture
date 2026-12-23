@@ -1582,6 +1582,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     // Avoid the generic orthogonal blade grid and straight mowing stripes.
     vec2 lawnOffset = abs(p-vec2(-169.,20.));
     float gardenTurf = (1.-smoothstep(10.,14.,lawnOffset.x))*(1.-smoothstep(8.,11.,lawnOffset.y));
+    // IMG_2204 and 2206. Continue the same mixed straw and short
+    // turf around the western crescent. The old falloff left straight
+    // mowing stripes across its narrow strip. This only shades existing
+    // lawn pixels. Keep the floor, mulch and path boundaries unchanged.
+    float westTurf = smoothstep(-191.,-188.,p.x)*(1.-smoothstep(-180.,-178.,p.x))
+      *smoothstep(9.,12.,p.y)*(1.-smoothstep(26.,28.,p.y));
+    gardenTurf = max(gardenTurf,westTurf);
     if (gardenTurf>0. && abs(wp.y)<.001) {
       // Rotate the scales independently. Attenuate fine detail in distant
       // or grazing views using the ground footprint computed before branching.

@@ -740,6 +740,57 @@ function blueBay(e: EdgeInfo) {
   return e.p[0]===-184.28 && e.p[1]===9.32 && e.q[0]===-187.71 && e.q[1]===11.38;
 }
 
+// IMG_2204 x490–580 and x690–760. Small lozenges wrap alternate
+// pickets. Keep the existing uprights, spacing and mounting depth.
+function westLozenge(e: EdgeInfo, u:number, y:number, out:number) {
+  const pt = (du:number,dy:number)=>new THREE.Vector3(
+    e.p[0]+e.d[0]*(u+du)+e.n[0]*out,y+dy,e.p[1]+e.d[1]*(u+du)+e.n[1]*out);
+  for(const side of [-1,1]) {
+    const bend=pt(.049*side,0);
+    const stock=new THREE.CatmullRomCurve3([pt(0,-.094),bend,pt(0,.094)]);
+    IRON_SMOOTH.push(new THREE.TubeGeometry(stock,2,.008,6,false));
+  }
+}
+
+// IMG_2204/2206. The pilot combines the annexe and the upper storey.
+// Dress only the two existing 850 mm lights above the private stair.
+// The northern neighbour carries the segmental head and ironwork.
+// Retain the present roof, floor, supports and closed wall in both bays.
+function westStairFinish(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
+  const iron = e.p[0]===-189.03 && e.p[1]===12.63 && e.q[0]===-191.57 && e.q[1]===14.07;
+  const wood = e.p[0]===-191.19 && e.p[1]===14.76 && e.q[0]===-193.54 && e.q[1]===16.05;
+  if(!iron && !wood) return;
+  const sill=3.4, head=5.45;
+  box(B.timberDark,mid-.424,mid+.424,.016,.039,sill,head);
+  for(const side of [-1,1]) {
+    const u=mid+side*.212;
+    shutter(B,box,u-.206,u+.206,sill+.008,head-.006,.038,B.timberDark);
+    box(B.timberDark,u-.204,u+.204,.071,.081,sill+1.29,sill+1.35);
+  }
+  if(wood) {
+    // Capping and edge stain over the existing guard and slab.
+    box(B.timberDark,mid-.863,mid+.863,.488,.554,4.211,4.279);
+    box(B.timberDark,mid-.85,mid+.85,.536,.563,3.261,3.302);
+    for(const d of [-.85,.85])
+      box(B.timberDark,mid+d-.021,mid+d+.021,0,.488,4.211,4.279);
+    return;
+  }
+  // A shallow applied arch masks the top corners of the shutter.
+  // Stop short of the soffit. The full hood conflicts with this roof.
+  const point=(u:number,y:number,d:number):[number,number,number]=>
+    [e.p[0]+e.d[0]*(mid+u)+e.n[0]*d,y,e.p[1]+e.d[1]*(mid+u)+e.n[1]*d];
+  const arc=(u:number)=>head-.092*(u/.425)**2;
+  for(let i=0;i<13;i++) {
+    const a=.85*(i/13-.5), b=.85*((i+1)/13-.5);
+    const va=arc(a), vb=arc(b);
+    B.painted.quad(point(b,vb,.17),point(a,va,.17),point(a,head,.17),point(b,head,.17));
+    B.painted.quad(point(b,vb,.17),point(b,vb,0),point(a,va,0),point(a,va,.17));
+  }
+  box(B.painted,mid-.60,mid+.60,0,.242,head+.105,head+.156);
+  box(B.painted,mid-.95,mid+.95,.938,.982,3.18,3.276);
+  for(let j=1;j<=13;j+=2) westLozenge(e,mid-.91+j*.12,3.755,.91);
+}
+
 function blueFront(B: Builders, e: EdgeInfo) {
   const aw = poolFronts.awnings.find(a => a.id === "np-awning-blue-stripes")!;
   const box = edgeBox(e);
@@ -793,6 +844,7 @@ function blueFront(B: Builders, e: EdgeInfo) {
   for(let i=-8;i<=8;i++){
     const u=mid+i*half/8;
     box(B.ironB,u-.009,u+.009,.219,.237,sill,sill+.78);
+    if(i%2===0 && Math.abs(i)<8) westLozenge(e,u,sill+.39,.228);
   }
 }
 
@@ -1023,6 +1075,7 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
       }
       if (b===2) parasolTrim(B,e,uc,upperBase,top);
     }
+    if (twoStorey && e.kind==="pool") westStairFinish(B,e,box,uc);
     if (b % 3 === 1 && rng() < 0.7) carriageLantern(B, box, Math.min(L - 0.3, uc + step * 0.5), 2.25, lanterns, e);
   }
   // downpipes at the ends of longer fronts

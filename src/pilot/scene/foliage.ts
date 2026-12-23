@@ -2145,15 +2145,73 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const x = -175.35, z = 7, yaw = 25*Math.PI/180;
     const point = (u:number,y:number,v:number) => new THREE.Vector3(
       x + u*Math.cos(yaw) + v*Math.sin(yaw), y, z - u*Math.sin(yaw) + v*Math.cos(yaw));
-    const limb = (axis:[number,number,number,number][]) => {
+    // IMG_2205 x465–534. Retain the five kit axes and fit twisted
+    // fluting and old pruning scars inside the recorded radial envelope.
+    // One continuous skin per limb avoids spherical pads at every bend.
+    const limb = (axis:[number,number,number,number][], fork=false) => {
       const path = axis.map(([u,y,v]) => point(u,y,v));
-      for (let i=1; i<path.length; i++) {
-        const p = path[i-1], q = path[i], r = axis[i][3];
-        trunk(p.x,p.y,p.z,q.x,q.y,q.z,axis[i-1][3],r);
-        trunks.push(new THREE.SphereGeometry(r,10,8).translate(q.x,q.y,q.z));
+      const last = path.length-1, sides = 24;
+      const verts:THREE.Vector3[] = [], indices:number[] = [];
+      const radial = new THREE.Vector3(), up = new THREE.Vector3(0,1,0);
+      const ring = (c:THREE.Vector3,tangent:THREE.Vector3,r:number,t:number,tip=false) => {
+        const zAxis=new THREE.Vector3(1,0,0).cross(tangent).normalize();
+        const xAxis=tangent.clone().cross(zAxis);
+        const base=verts.length;
+        for(let j=0;j<sides;j++) {
+          const a=2*Math.PI*j/sides, q=a+.24*t+.09*Math.sin(3*t);
+          radial.copy(xAxis).multiplyScalar(Math.cos(a)).addScaledVector(zAxis,Math.sin(a));
+          const groove=Math.pow(.5+.5*Math.cos(7*q+Math.sin(3*a)),4);
+          const knot=Math.hypot(2.65*Math.sin(.5*(a-1.25-.42*Math.sin(t))),4.3*(t-last*.62));
+          const dimple=.16*(1.-THREE.MathUtils.smoothstep(knot,.05,.59));
+          const ridge=.037*Math.sin(3*q)+.023*Math.sin(5*q+.8);
+          const radius=tip ? r : r*(.935+ridge-.128*groove-dimple);
+          verts.push(c.clone().addScaledVector(radial,radius));
+          if(!base) continue;
+          const b=base+j, n=base+(j+1)%sides;
+          indices.push(b-sides,b,n,b-sides,n,n-sides);
+        }
+      };
+      for(let i=0;i<=last*6;i++) {
+        const t=i/6, k=Math.min(last-1,Math.floor(t));
+        const centre=path[k].clone().lerp(path[k+1],t-k);
+        const normal=path[k+1].clone().sub(path[k]).normalize();
+        // Blend the section normal across each joint. Horizontal at the
+        // last knuckle so the existing upper shoots stay embedded.
+        if(i===last*6) normal.copy(up);
+        else if(k>0 && i%6===0) normal.add(path[k].clone().sub(path[k-1]).normalize()).normalize();
+        const radius=THREE.MathUtils.lerp(axis[k][3],axis[k+1][3],t-k);
+        ring(centre,normal,radius,t);
       }
+      const p=path[last], r=axis[last][3];
+      // Model the two secondary stubs and the two main cuts as broad
+      // healed collars with a small inset core of exposed wood.
+      const rim=(height:number,radius:number) =>
+        ring(p.clone().addScaledVector(up,height*r),up,radius*r,last+height,true);
+      if(fork) {
+        rim(.45,.835);
+        rim(.86,.49);
+      } else {
+        rim(.38,.90);
+        rim(.70,.71);
+        rim(.77,.59);
+        rim(.69,.49);
+      }
+      const skin = new THREE.BufferGeometry().setFromPoints(verts);
+      skin.setIndex(indices);
+      skin.computeVertexNormals();
+      trunks.push(skin);
+      const cap=(points:THREE.Vector3[],base:boolean) => {
+        const g=new THREE.BufferGeometry().setFromPoints(points);
+        const fan:number[]=[];
+        for(let j=1;j<sides-1;j++) fan.push(0,base ? j : j+1,base ? j+1 : j);
+        g.setIndex(fan);
+        g.computeVertexNormals();
+        return g;
+      };
+      trunks.push(cap(verts.slice(0,sides),true));
+      (fork ? trunks : standardWood).push(cap(verts.slice(-sides),false));
     };
-    limb([[0,-.06,0,.24],[.03,.35,.02,.18],[.06,.8,.04,.16],[.04,1.25,.02,.15],[.02,1.65,0,.17]]);
+    limb([[0,-.06,0,.24],[.03,.35,.02,.18],[.06,.8,.04,.16],[.04,1.25,.02,.15],[.02,1.65,0,.17]],true);
     limb([[.02,1.55,0,.14],[-.16,1.95,.04,.125],[-.36,2.4,.08,.11],[-.54,2.85,.1,.12],[-.62,3.05,.11,.135]]);
     limb([[-.30,2.25,.06,.085],[-.48,2.48,-.10,.075],[-.62,2.68,-.18,.09]]);
     limb([[.02,1.55,0,.145],[.18,2,-.02,.13],[.32,2.5,-.05,.115],[.45,2.98,-.04,.125],[.54,3.28,-.02,.14]]);
@@ -4007,14 +4065,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       return q;
     };
     const bud=new THREE.Vector3();
-    const spray=(p:THREE.Vector3,q:THREE.Vector3,bloom=false) => {
+    const spray=(p:THREE.Vector3,q:THREE.Vector3,bloom=false,light=1) => {
       shoot(p,q,.004);
       const angle=leaves()*Math.PI*2;
       const nodes=Math.ceil(5*Math.sqrt(D));
       for(let i=0;i<nodes;i++) {
         bud.lerpVectors(p,q,(i+.55)/nodes);
         for(let k=0;k<3;k++) {
-          const tint=green(leaves,2).multiplyScalar(range(leaves,.86,1.48));
+          const tint=green(leaves,2).multiplyScalar(light*range(leaves,.86,1.48));
           tint.r*=1.18;
           place(leafS,bud.x,bud.y,bud.z,range(leaves,.51,1.83),
             angle+2.094*k+1.04*i,range(leaves,-.54,.54),range(leaves,.075,.138),tint);
@@ -4038,11 +4096,17 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       for(let s=i===4 ? .70 : .25;s<end;s+=range(wood,.12,.28)) {
         const [x,z]=point(s,inset+range(wood,-.16,.16));
         const p=new THREE.Vector3(x,westPatioY+height-.17,z);
-        const lift=(i===2 && s>.52 ? .31 : .15)*wood();
+        // The pass 8 west pan showed a stripe of plaster below high
+        // shoots. Distribute half of each spray down its own cane. The
+        // shaded leaves bridge the clipped core and the sunlit tips.
+        const lift=(i===2 && s>.52 ? .26 : .15)*wood();
         const q=shoot(p,p.clone().add(new THREE.Vector3(.03,.16+lift,.01)),.009);
         for(let j=0;j<6;j++) {
-          const a=j*2.4+s;
-          spray(q,q.clone().add(new THREE.Vector3(.13*Math.cos(a),range(wood,.04,.19),.13*Math.sin(a))));
+          const a=j*2.4+s, low=j%2===0;
+          const base=low ? p.clone().lerp(q,.26+.1*j) : q;
+          const tip=base.clone().add(new THREE.Vector3(.13*Math.cos(a),
+            range(wood,.04,.19)+(low ? .06 : 0),.13*Math.sin(a)));
+          spray(base,tip,false,low ? .66 : .93);
         }
       }
     }
@@ -4064,6 +4128,26 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const tip=joint.clone().add(new THREE.Vector3(r*Math.cos(t),
             size*range(wood,.05,.30),r*Math.sin(t)));
           spray(joint,tip,wood()<.14);
+        }
+      }
+    }
+    // IMG_2206 x1010–1060. The clipped bank rounds off just beside
+    // the cheek. Fill the exposed ends from within each existing core,
+    // keeping even the outer leaves behind the white cap.
+    for(const edge of [2,4]) {
+      const {point,len}=westEdges[edge];
+      const tip=mulberry32(220600+edge);
+      const stem=(d:number,c:number,y:number) => {
+        const [x,z]=point(edge===2 ? len-d : d,inset+c);
+        return new THREE.Vector3(x,westPatioY+y,z);
+      };
+      for(let i=0;i<15;i++) {
+        const a=i*2.4;
+        const h=.20+.046*i;
+        const q=shoot(stem(.62,0,h-.09),stem(.50,.14*Math.sin(a),h+.052),.008);
+        for(let j=0;j<6;j++) {
+          const y=h+range(tip,.08,.23);
+          spray(q,stem(range(tip,.43,.55),range(tip,-.21,.21),y));
         }
       }
     }
