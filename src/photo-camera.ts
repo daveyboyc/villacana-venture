@@ -52,7 +52,7 @@ function comparisonCamera() {
 export function photoCamera() {
   const query = new URLSearchParams(location.search), id = query.get("photocam");
   if (!id && query.get("compare") === "roam" && window.frameElement &&
-      typeof (parent as RoamHost).connectRoam === "function") {
+      typeof (parent as RoamHost).readRoamCamera === "function") {
     return comparisonCamera();
   }
   if (!id) return null;
@@ -103,11 +103,13 @@ export function exportModel(scene: THREE.Scene, skeleton: Skeleton, groundY: (x:
   if (comparing) {
     modelFloor = standY;
     const host = parent as RoamHost;
-    const surface = cameraSurface(skeleton,standY);
-    lighting = createRoamAtmosphere(scene);
-    host.connectRoam(surface,skeleton);
-    if (new URLSearchParams(host.location.search).get("qa")==="1") {
-      Object.assign(host,{roamQA:{...surface,...elenaProbes(scene,standY,skeleton)}});
+    if (typeof host.connectRoam === "function") {
+      const surface = cameraSurface(skeleton,standY);
+      lighting = createRoamAtmosphere(scene);
+      host.connectRoam(surface,skeleton);
+      if (new URLSearchParams(host.location.search).get("qa")==="1") {
+        Object.assign(host,{roamQA:{...surface,...elenaProbes(scene,standY,skeleton)}});
+      }
     }
     // The photo path normally keeps every source mesh for export. Roam instead
     // uses the same batching and distance limits as Play, including detail groups.

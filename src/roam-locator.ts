@@ -1,7 +1,8 @@
+import { setupLocator } from "./roam-navigation";
 import "./roam.css";
 import { asset } from "./asset";
 import starts from "./roam-starts.json";
-import type { Skeleton, Vec2 } from "./types";
+import type { Skeleton } from "./types";
 import { Soundscape } from "./roam-sound";
 import { centroid } from "./geom";
 import type { CameraSurface, RoamHost, RoamPose } from "./roam-camera";
@@ -14,81 +15,12 @@ const select = document.querySelector("select")!;
 for (const s of starts) select.add(new Option(s.name, s.cam));
 select.value = start.cam;
 const frame = document.querySelector("iframe")!;
-const inspect = document.querySelector<HTMLAnchorElement>("#inspect")!;
-const locator = document.querySelector("figure")!;
-const caption = document.querySelector("figcaption")!;
-const toggle = document.querySelector<HTMLButtonElement>("#toggle")!;
-const ctx = document.querySelector("canvas")!.getContext("2d")!;
 const direct = document.querySelector<HTMLAnchorElement>("#direct")!;
 const controls = document.querySelector<HTMLElement>("#controls")!;
 const stick = document.querySelector<HTMLElement>("#stick")!;
 const knob = stick.querySelector("i")!;
 const sound = document.querySelector<HTMLButtonElement>("#sound")!;
 const hint = document.querySelector<HTMLElement>("#hint")!;
-
-toggle.onclick = () => {
-  locator.hidden = !locator.hidden;
-  toggle.setAttribute("aria-pressed", String(!locator.hidden));
-  controls.focus();
-};
-
-function path(points: Vec2[]) {
-  const p = new Path2D();
-  for (const [x,z] of points) p.lineTo(x,z);
-  return p;
-}
-
-// Both scenes author x east, z south in metres. The display rotation of Map & photos
-// is deliberately absent here. Trace the current model once, then pan the paths.
-function atlas(s: Skeleton) {
-  const houses = new Path2D(), pools = new Path2D(), paths = new Path2D();
-  for (const b of s.buildings) {
-    if (!b.floors || b.passage) continue;
-    houses.addPath(path(b.ring));
-    for (const hole of b.holes ?? []) houses.addPath(path(hole));
-  }
-  for (const pool of s.pools) pools.addPath(path(pool.ring));
-  for (const road of s.boundaryReference?.roads ?? []) paths.addPath(path(road.points));
-  if (s.seafront) paths.addPath(path(s.seafront.paseo.points));
-  const sea = path(s.seafront?.sea.ring ?? []);
-  return (x: number, z: number, yaw?: number) => {
-    ctx.fillStyle = "#d4dfbf";
-    ctx.fillRect(0,0,360,360);
-    ctx.save();
-    ctx.translate(180,180);
-    ctx.scale(6,6);
-    ctx.translate(-x,-z);
-    ctx.fillStyle = "#76bbce";
-    ctx.fill(sea);
-    ctx.fill(pools);
-    ctx.strokeStyle = "#fffdf7";
-    ctx.lineWidth = 1.8;
-    ctx.stroke(paths);
-    ctx.fillStyle = "#c0ac90";
-    ctx.fill(houses,"evenodd");
-    ctx.strokeStyle = "#8a755c";
-    ctx.lineWidth = .15;
-    ctx.stroke(houses);
-    ctx.restore();
-    ctx.fillStyle = "#244438";
-    ctx.font = "bold 28px system-ui";
-    ctx.fillText("N",14,34);
-    ctx.save();
-    ctx.translate(180,180);
-    ctx.beginPath();
-    if (yaw === undefined) ctx.arc(0,0,13,0,Math.PI*2);
-    else {
-      ctx.rotate(yaw);
-      ctx.moveTo(0,-22); ctx.lineTo(16,16); ctx.lineTo(0,10); ctx.lineTo(-16,16); ctx.closePath();
-    }
-    ctx.fillStyle = "#b63419";
-    ctx.fill();
-    ctx.strokeStyle = "white";
-    ctx.lineWidth = 4;
-    ctx.stroke();
-    ctx.restore();
-  };
-}
 
 const afterlight = document.querySelector<HTMLButtonElement>("#afterlight")!;
 const model = document.querySelector<HTMLButtonElement>("#model")!;
@@ -99,7 +31,7 @@ let golden = params.get("mode") !== "model";
 let surface: CameraSurface | undefined;
 let pose: RoamPose | undefined;
 let audio: Soundscape | undefined;
-let draw: ReturnType<typeof atlas> | undefined;
+const {locate,load} = setupLocator(controls,()=>({start,pose}));
 let messageTimer = 0;
 let distance = 0;
 let last = 0;
@@ -113,20 +45,6 @@ function message(text:string, duration = 0) {
   status.textContent = text;
   status.hidden = !text;
   if (duration) messageTimer = window.setTimeout(() => status.hidden = true, duration);
-}
-
-function locate() {
-  const {x,z} = pose ?? start;
-  const heading = pose ? -(pose.yaw*degrees % 360) : 0;
-  const coords = [x.toFixed(6),z.toFixed(6),28,65,heading.toFixed(3)];
-  const resume = pose ? "&roam=" + start.cam + "&tilt=" + (pose.pitch*degrees).toFixed(3) : "";
-  inspect.href = "./?view=overview&inspect=" + coords.join(",") + resume;
-  const label = pose ? "Inspect here" : "Inspect start";
-  if (inspect.title !== label) {
-    inspect.title = label;
-    caption.textContent = pose ? "Live · 60 m" : "Start point";
-  }
-  if (!locator.hidden) draw?.(x,z,pose?.yaw);
 }
 
 function syncView() {
@@ -221,7 +139,7 @@ function readRoamCamera() {
 
 function connectRoam(world:CameraSurface, skeleton:Skeleton) {
   surface = world;
-  draw = atlas(skeleton);
+  load(skeleton);
   audio = new Soundscape([
     ...skeleton.pools.map(p=>({...centroid(p.ring),kind:"pool"})),
     ...skeleton.props.filter(p=>/palm|tree|pollard/.test(p.kind)).map(p=>({x:p.x,z:p.z,kind:"cicada"})),
@@ -246,7 +164,6 @@ select.onchange = choose;
 document.querySelector<HTMLButtonElement>("#reset")!.onclick = choose;
 model.onclick = () => { golden = false; syncView(); };
 afterlight.onclick = () => { golden = true; syncView(); };
-inspect.addEventListener("click",locate);
 sound.disabled = true;
 sound.onclick = () => {
   if (!audio) return;

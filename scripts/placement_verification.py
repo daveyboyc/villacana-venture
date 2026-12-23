@@ -30,7 +30,7 @@ north-pool-alignment-audit unified-reference-map'''.split())
 # Roam reads existing rings for camera clearance and changes the sky, lighting
 # and audio. The ring factories, geometry, terrain, scene and base lights remain
 # fingerprinted. No placement data belongs in these presentation modules.
-UI_MODULES = {'roam-locator.ts', 'roam-camera.ts', 'roam-sound.ts', 'roam-atmosphere.ts',
+UI_MODULES = {'afterlight.ts', 'roam-navigation.ts', 'roam-locator.ts', 'roam-camera.ts', 'roam-sound.ts', 'roam-atmosphere.ts',
               'shotgun.ts', 'play-notes.ts', 'play-notes-store.ts', 'play-notes-canvas.ts',
               'app.ts', 'photo-library.ts', 'references.ts', 'asset.ts', 'photo-camera.ts', 'scorecard.ts', 'confidence.ts'}
 WORKFLOW_DATA = {'areas.json', 'build_queue.json', 'photo_checks.json', 'photo_positions.json',

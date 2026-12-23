@@ -61,8 +61,15 @@ for (const event of ["pointerdown","contextmenu","click"]) {
   roamLink.addEventListener(event, () => updateRoamLink(new URL(location.href),true));
 }
 
+function mapPoint(x:number,z:number) {
+  const r = frameRotation * Math.PI / 180;
+  return [x*Math.cos(r)-z*Math.sin(r), x*Math.sin(r)+z*Math.cos(r)].join(",");
+}
+
 function setView(view: View, history = true): void {
   const url = new URL(location.href); url.searchParams.set("view", view);
+  if (view !== "fps") url.searchParams.delete("roamPose");
+  if (view === "overview") url.searchParams.set("details", "1");
   if (history) window.history.pushState(null, "", url);
   if (currentView !== null && currentView !== view) {
     trackEvent("view_switched", {
@@ -96,8 +103,6 @@ function setView(view: View, history = true): void {
     scene.searchParams.set("embedded", "1");
     if(url.searchParams.has("photo"))scene.searchParams.set("photo",url.searchParams.get("photo")!);
     scene.searchParams.set("view", view === "overview" ? "overview" : "walk");
-    const phone=navigator.maxTouchPoints>0&&matchMedia("(max-width:900px), (max-height:500px)").matches;
-    if(view==="overview"&&phone&&!url.searchParams.has("details"))scene.searchParams.set("details","1");
     // Preserve old bookmarked scene focus/coordinates when opening the canonical app.
     for (const key of ["details", "at", "look", "study", "place", "camera", "area", "scorecard", "wallGuides", "wall"]) if (url.searchParams.has(key)) scene.searchParams.set(key, url.searchParams.get(key)!);
     if (view === "overview" && url.searchParams.has("inspect") && !url.searchParams.has("area")) {
@@ -106,6 +111,15 @@ function setView(view: View, history = true): void {
     if (view === "fps") {
       for (const key of ["photo", "at", "look", "study", "place", "scorecard", "area"]) scene.searchParams.delete(key);
       scene.searchParams.set("pool", "north,middle,south,main");
+      // Game accepts at/look in the map's rotated frame. Roam uses east/south metres.
+      const pose = url.searchParams.get("roamPose")?.split(",").map(v=>v.trim()?Number(v):NaN);
+      if (pose?.length===3 && pose.every(Number.isFinite)) {
+        const [x,z,yaw] = pose;
+        if (Math.abs(x)<400 && Math.abs(z)<400 && Math.abs(yaw)<=2*Math.PI) {
+          scene.searchParams.set("at", mapPoint(x,z));
+          scene.searchParams.set("look", mapPoint(x+Math.sin(yaw),z-Math.cos(yaw)));
+        }
+      }
       const camera = url.searchParams.get("camera");
       scene.searchParams.set("camera", camera === "first" || camera === "third" ? camera : "first");
       scene.searchParams.set("weapon", "shotgun");
@@ -116,9 +130,7 @@ function setView(view: View, history = true): void {
       scene.searchParams.set("details", "1");
     }
     if (selectedPoint && view === "overview" && !url.searchParams.has("area") && !scene.searchParams.has("inspect")) {
-      const r = frameRotation * Math.PI / 180, [x, z] = selectedPoint;
-      const turned = `${(x * Math.cos(r) - z * Math.sin(r)).toFixed(2)},${(x * Math.sin(r) + z * Math.cos(r)).toFixed(2)}`;
-      scene.searchParams.set("focus", turned);
+      scene.searchParams.set("focus", mapPoint(selectedPoint[0],selectedPoint[1]));
     }
 
     if (frame.src !== scene.href) frame.src = scene.href;
@@ -158,7 +170,6 @@ window.addEventListener("patio-wall-inspect", ((event: CustomEvent<{point:number
   url.searchParams.delete("inspect");
   url.searchParams.set("wallGuides", "1");url.searchParams.set("wall",event.detail.id);
   for (const key of ["photo", "area", "at", "look", "study", "place", "camera"]) url.searchParams.delete(key);
-  url.searchParams.set("details", "0");
   window.history.replaceState(null, "", url);
   setView("overview");
 }) as EventListener);
