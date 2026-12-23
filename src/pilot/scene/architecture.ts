@@ -7,6 +7,8 @@ import { buildSouth, gardenRim, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
 import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
 import garden from "../../../data/cervantes_garden_door.json";
+import poolFronts from "../../../data/north_pool_frontages.json";
+import plainFronts from "../../../data/plain_fronts.json";
 import north from "../../../data/elena_north.json";
 import walls from "../../../data/lane_walls.json";
 import details from "../../../data/elena_north_corner_details.json";
@@ -717,11 +719,49 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   out.push({x,y:bottom+.11,z,hanging:false});
 }
 
+// IMG_2204/2205 show windows without projecting porches on these three
+// faces. Use the same midpoint and outward-normal test as Inspect.
+const poolNoPorches = plainFronts.fronts.filter(f => f.noPorches && [
+  "north-pool-north-row-recess", "north-pool-north-row-return", "north-pool-parasol-house",
+].includes(f.id));
+
+function northPoolShade(B: Builders): MeshBuilder {
+  // The blue and white model fittings intersect existing pilot balconies
+  // at their recorded elevations. Defer both until those levels agree.
+  const shade = poolFronts.awnings.find(a => a.id === "np-awning-grey")!;
+  const [a,b] = shade.wall;
+  const width = Math.hypot(b[0]-a[0], b[1]-a[1]);
+  const d: P2 = [(b[0]-a[0])/width, (b[1]-a[1])/width];
+  const n = shade.out as P2;
+  const box = edgeBox({p:a as P2, d, n});
+  // Sampled at wall midpoint + 0.5 m out in the master model.
+  // siteY + raisedTerraceGroundOffset = 1.22 m, North Pool datum 0.82 m.
+  const low = 1.22 - .82 + shade.height, high = low + shade.drop;
+  const fabric = new MeshBuilder();
+  const point = (u:number, out:number, y:number): [number,number,number] =>
+    [a[0]+d[0]*u+n[0]*out, y, a[1]+d[1]*u+n[1]*out];
+  const l = point(0,shade.depth,low), r = point(width,shade.depth,low);
+  fabric.quad(l,r,point(width,0,high),point(0,0,high));
+  fabric.quad(point(0,shade.depth,low-.22),point(width,shade.depth,low-.22),r,l);
+  // The 60 × 80 mm front bar matches Inspect. Rear cassette and
+  // folding arm thicknesses are provisional, seated into the wall.
+  box(B.painted,0,width,-.018,.065,high-.055,high+.028);
+  box(B.painted,0,width,shade.depth-.072,shade.depth+.008,low-.04,low+.02);
+  for (const u of [.06,width-.06]) {
+    box(B.ironB,u-.014,u+.014,-.01,.046,low-.04,high);
+    box(B.ironB,u-.014,u+.014,.045,shade.depth-.06,low-.035,low-.008);
+  }
+  return fabric;
+}
+
 /** Detail one lane-facing facade edge: ground-floor grilles and doors, upper shutters and balconies, lanterns. */
 function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[]): void {
   const box = edgeBox(e);
   const L = e.len;
   if (L < 1.4) return;
+  const mx = (e.p[0]+e.q[0])/2, mz = (e.p[1]+e.q[1])/2;
+  const noPorch = poolNoPorches.some(({box:[x0,z0,x1,z1], facing}) =>
+    mx >= x0 && mx <= x1 && mz >= z0 && mz <= z1 && facing[0]*e.n[0]+facing[1]*e.n[1] > .5);
   const bays = Math.max(1, Math.floor((L - 0.6) / 2.5));
   const step = L / bays;
   const twoStorey = e.H > 4.5;
@@ -742,9 +782,11 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
       windowUnit(B, box, uc, 0.6, 1.25, 1.85);
       reja(B, box, uc, 0.6, 1.25, 1.85, 0.12);
     }
-    if (e.kind === "pool" && r < 0.78 && rng() < 0.6) awningOver(B, e, uc - Math.min(1.0, step * 0.42), uc + Math.min(1.0, step * 0.42), 2.45, 1.15);
+    // Keep every RNG draw so later windows, lamps and planting stay fixed.
+    if (e.kind === "pool" && r < 0.78 && rng() < 0.6 && !noPorch) awningOver(B, e, uc - Math.min(1.0, step * 0.42), uc + Math.min(1.0, step * 0.42), 2.45, 1.15);
     if (twoStorey && e.kind === "pool" && rng() < 0.5) {
-      timberBalcony(B, e, uc, 3.3, Math.min(1.9, step * 0.8));
+      if (noPorch) windowUnit(B, box, uc, .85, 3.4, 5.45);
+      else timberBalcony(B, e, uc, 3.3, Math.min(1.9, step * 0.8));
     } else if (twoStorey) {
       const r2 = rng();
       if (r2 < 0.55) {
@@ -755,7 +797,8 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
         shutterAjar(B, e, uc - 0.58, 0.46, 3.55, 4.85, Math.PI - a1, 1);
         shutterAjar(B, e, uc + 0.58, 0.46, 3.55, 4.85, a2, 1);
       } else if (r2 < 0.75) {
-        balcony(B, box, uc, 3.3);
+        if (noPorch) windowUnit(B, box, uc, .85, 3.4, 5.45);
+        else balcony(B, box, uc, 3.3);
       } else if (r2 < 0.85) {
         windowUnit(B, box, uc, 0.9, 3.55, 4.85);
         shutter(B, box, uc - 0.46, uc - 0.01, 3.56, 4.84, 0.06);
@@ -2849,6 +2892,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
 }`
   }),false,"elena-pendant-glass");
   add(evaWalls, lime(), true, "eva-whitewash");
+  add(northPoolShade(B), pilotMaterial({
+    key:"np-awning-grey",
+    params:{side:THREE.DoubleSide},
+    surface:`
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  // Linear reflectance of the model's #8e8e8a fabric.
+  s.albedo = vec3(.270,.270,.254)*(.92+.16*fbm2(uv*4.));
+  s.rough = .85;
+  return s;
+}`,
+  }), true, "np-awning-grey");
   add(B.stucco, M.stucco, true, "stucco");
   add(B.painted, M.painted, true, "painted");
   add(B.glass, M.glass, false, "glass");
