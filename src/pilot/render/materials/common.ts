@@ -1,4 +1,7 @@
 import * as THREE from "three";
+import poolFronts from "../../../../data/north_pool_frontages.json";
+import terraces from "../../../../data/raised_terraces.json";
+import { gl } from "./paving";
 import { G } from "../globals";
 import southBeds from "../../../../data/elena_south_beds.json";
 import steps from "../../../../data/cervantes_elena_steps.json";
@@ -137,6 +140,67 @@ varying float vPSeed;
 attribute float aSeed;
 uniform float uTime;
 uniform float uWind;
+`;
+
+// Follow scene/architecture.ts northPoolShade in pool metres. Reuse the
+// same polygon integral for both cassettes and their 220 mm valances.
+function patioShade(west: boolean) {
+  const id = west ? "np-awning-blue-stripes" : "np-awning-grey";
+  const awning = poolFronts.awnings.find(a => a.id === id)!;
+  const floor = terraces.terraces.find(t => t.id ===
+    (west ? "north-pool-west-terrace" : "north-pool-north-patios"))!.rise;
+  const [a,b] = west ? [...awning.wall].reverse() : awning.wall;
+  const dx = b[0]-a[0], dz = b[1]-a[1], width = Math.hypot(dx,dz);
+  const top = floor + awning.height + awning.drop;
+  const reach = west ? awning.depth : Math.min(1.85,awning.depth);
+  const lip = top - awning.drop * reach / awning.depth;
+  return { start: `vec2(${a.map(gl).join(",")})`, along: `vec2(${gl(dx/width)},${gl(dz/width)})`,
+    width:gl(width), top:gl(top), reach:gl(reach), lip:gl(lip) };
+}
+const blue = patioShade(true), grey = patioShade(false);
+const PATIO_SHADE = /* glsl */ `
+// Project an edge of the canopy onto the unit hemisphere about a
+// wall fragment. Local axes are along the wall, up and out to the lawn.
+float projectedEdge(vec3 a,vec3 b){
+  vec3 axis = cross(a,b);
+  float len = length(axis);
+  return axis.z * atan(len,dot(a,b)) / max(len,1.0e-7);
+}
+float patioSkyBlocked(vec3 wp,vec3 wn){
+  // IMG_2204 and 2205. The two wall runs are parallel but the blue
+  // cassette is recorded right to left. Use its patio-facing normal.
+  if(wp.z>12. || wp.z<3. || wp.x< -188. || wp.x> -174. ||
+     wp.y<0. || wp.y>3.61) return 0.;
+  bool west = wp.x < -182.;
+  vec2 start = west ? ${blue.start} : ${grey.start};
+  vec2 along = west ? ${blue.along} : ${grey.along};
+  vec2 front = vec2(-along.y,along.x);
+  vec2 delta = wp.xz-start;
+  float x = dot(delta,along), width = west ? ${blue.width} : ${grey.width};
+  float offset = dot(delta,front);
+  // Include the raised blue jambs. Clip the sheet to the forward
+  // hemisphere of the receiver. Keep the neighbouring returns clear.
+  if(offset<-.015 || offset>(west ? .23 : .015) || dot(wn.xz,front)<.999) return 0.;
+  float top = west ? ${blue.top} : ${grey.top};
+  float lip = west ? ${blue.lip} : ${grey.lip};
+  float reach = west ? ${blue.reach} : ${grey.reach};
+  float outFromWall = max(0.,offset);
+  top -= outFromWall*(top-lip)/reach;
+  reach -= outFromWall;
+  if(wp.y>=top) return 0.;
+  // Clip the sloping sheet to the upper hemisphere. Below the lip,
+  // include the vertical return down to the horizon or valance bottom.
+  float depth = reach * min(1.,(top-wp.y)/(top-lip));
+  float h = top-wp.y, rim = max(0.,lip-.22-wp.y);
+  vec3 l = vec3(-x,h,0.), r = vec3(width-x,h,0.);
+  vec3 ll = vec3(-x,max(0.,lip-wp.y),depth), rr = vec3(width-x,ll.y,depth);
+  vec3 bl = vec3(-x,rim,depth), br = vec3(width-x,rim,depth);
+  float integral = projectedEdge(l,r)+projectedEdge(r,rr)+projectedEdge(rr,br)
+    + projectedEdge(br,bl)+projectedEdge(bl,ll)+projectedEdge(ll,l);
+  // The upper half of the wall-facing hemisphere integrates to pi/2.
+  // The spherical polygon sum is twice the projected solid angle.
+  return clamp(abs(integral)/3.14159265,0.,1.);
+}
 `;
 
 const INDIRECT = /* glsl */ `
@@ -630,11 +694,20 @@ const INDIRECT = /* glsl */ `
       cosine = mix(cosine,.34+.66*max(facing,-ps.trans*facing),canopy);
       strength *= reach*(1.+1.8*canopy);
     #endif
-    #ifdef ELENA_LIME
-      // Occlude the estimated sky strip only on the cassette host.
-      // The lower hemisphere and direct PCSS shadows stay independent.
-      float blockedSky = greySkyBlocked(vPWorld,vPNormal);
-      strength *= 1.-blockedSky;
+    #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+      // The west and north faces see the opposite two-storey roofline
+      // across the court. An infinite facing wall of height h above the
+      // receiver intercepts h/sqrt(h*h+d*d) of the upper diffuse field.
+      // Provisional 6 m eaves, 30 m span. Keep the reflected wall term
+      // below, without also counting the same horizon as open sky.
+      vec2 bank = 1.-smoothstep(vec2(-185.,10.),vec2(-181.,12.),vPWorld.xz);
+      float terrace = max(bank.x,bank.y)*smoothstep(-196.,-194.,vPWorld.x)
+        *(1.-smoothstep(-166.,-164.,vPWorld.x))*(1.-smoothstep(24.6,25.,vPWorld.z))
+        *smoothstep(1.,3.,vPWorld.z);
+      float h = max(0.,6.-vPWorld.y);
+      float skyline = terrace*h*inversesqrt(900.+h*h);
+      float blockedSky = patioSkyBlocked(vPWorld,vPNormal);
+      strength *= (1.-blockedSky)*(1.-skyline);
     #endif
     iblIrradiance += laneSky*courtMask*cosine*skyArea*strength;
     // IMG_2204/2205, 3169/3170. The strip centre recedes behind the
@@ -654,9 +727,9 @@ const INDIRECT = /* glsl */ `
       // Keep the soil line and the self-shadow on downward leaves.
       diffuseArc += smoothstep(.01,.31,vPWorld.y)*(.72+.56*horizon);
     #endif
-    #ifdef ELENA_LIME
-      // The broad return includes both sky and reflected wall light.
-      diffuseArc *= 1.-.5*blockedSky;
+    #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+      // Only the upper half of the broad return sees the sky.
+      diffuseArc *= .5+.5*(1.-blockedSky)*(1.-skyline);
     #endif
     vec3 returnTint = mix(vec3(1.,.95,.83),vec3(1.,.91,.80),lowSun);
     iblIrradiance += returnTint*uBounce*band*diffuseArc*(2.45+1.45*lowSun);
@@ -999,8 +1072,10 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
           }`);
     }
 
+    const lime = o.key === "stucco" || o.key === "stuccoWarm";
+    const shade = lime || o.key === "painted" ? PATIO_SHADE : "";
     let f = shader.fragmentShader;
-    f = f.replace("#include <common>", `#include <common>\n${LIB_GLSL}\n${o.surface}`);
+    f = f.replace("#include <common>", `#include <common>\n${LIB_GLSL}\n${shade}\n${o.surface}`);
     f = f.replace(
       "#include <map_fragment>",
       `PS ps = pilotSurface(vPWorld, vPUv, normalize(vPNormal));
@@ -1026,7 +1101,6 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
           material.clearcoat = ps.clear; material.clearcoatRoughness = clamp(sqrt(cr * cr + min(3.0 * var2, 0.25)), 0.03, 1.0); }
       #endif`,
     );
-    const lime = o.key === "stucco" || o.key === "stuccoWarm";
     const receiver = o.key === "bark" ? "ELENA_BARK"
       : o.key === "brass" || o.key === "ironBlack" || o.key === "glass" ? "ELENA_FITTING"
       : o.key === "elena-grille-shutter" ? "ELENA_SHUTTER"
