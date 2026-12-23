@@ -235,6 +235,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       * (1.-smoothstep(.025,.12+.28*mid,below))*(1.-stain);
     drip=mix(drip,trace,backing);
   }
+  // North Pool westSouth. The generic two sill levels start bands
+  // across blank limewash on 6165501UF1366N_part2 edge 10. Keep the
+  // positioned uStains above, the surface grain and the damp at grade.
+  if (drip > 0. && poolEastFace(wp.xz,wn.xz,vec2(-194.47,24.95),vec2(-189.97,32.55)))
+    drip = 0.;
   base = mix(base, base * vec3(0.5, 0.43, 0.32), drip * 0.95);
   // patches where the limewash has flaked off: crisp-edged, slightly sunken, greyer render beneath
   float flakeN = fbm2(q * 2.4 + vPSeed * 11.0 + 31.0);

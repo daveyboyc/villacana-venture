@@ -686,6 +686,23 @@ const INDIRECT = /* glsl */ `
       float receiver = max(0.,dot(nWorld.xz,vec2(.6,.8)))*smoothstep(-.4,.2,nWorld.y);
       iblIrradiance += laneSky*bank*lowSun*receiver*(1.-.75*g_sunVis)*3.8;
     }
+    // IMG_2205. Both upper banks on greyShadeHost see the opposite
+    // limewash above the parasol and cassette. The dining screen below
+    // them stays in deep shade. Restrict the estimated low-sun return
+    // to the shallow timber relief on registry edge 38.
+    if (lowSun>0. && vPWorld.y>3.2 && vPWorld.y<5.1 &&
+        vPWorld.x> -182. && vPWorld.x< -173.) {
+      vec2 edge = vec2(-7.72,4.61);
+      vec2 axis = normalize(edge);
+      vec2 outward = vec2(axis.y,-axis.x);
+      vec2 pos = vPWorld.xz-vec2(-174.06,3.53);
+      float along = dot(pos,axis);
+      float bank = smoothstep(0.,.24,along)*smoothstep(0.,.24,length(edge)-along)
+        *(1.-smoothstep(.08,.14,abs(dot(pos,outward))))
+        *smoothstep(3.2,3.4,vPWorld.y)*(1.-smoothstep(4.86,5.1,vPWorld.y));
+      float receiver = max(0.,dot(nWorld.xz,outward))*smoothstep(-.4,.2,nWorld.y);
+      iblIrradiance += laneSky*bank*lowSun*receiver*(1.-.75*g_sunVis)*3.8;
+    }
   #endif
   // IMG_3169, 3170 and 2205. One estimated sky strip spans the lawn,
   // pool and facing homes. Bound the opening by the courtyard rather

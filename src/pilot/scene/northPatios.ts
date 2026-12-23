@@ -162,6 +162,17 @@ function settingContact(id:string,table:readonly number[],chairs:number[][]) {
   }`;
 }
 
+// IMG_2205 x245–560. Mirror the local frames and foot positions in
+// props.ts patioFurniture. Leave the shaded passage and lower treads alone.
+function northContact(id:string, body:string) {
+  const {at,turn=0}=fronts.furniture.find(f=>f.id===id)!;
+  const angle=turn*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
+  return `{
+    vec2 q=mat2(${c},${s},${-s},${c})*(wp.xz-vec2(${at.join(",")}));
+    ${body}
+  }`;
+}
+
 export function northPatioStone() {
   return pilotMaterial({
     key:"north-patio-stone",
@@ -179,6 +190,24 @@ float footprint(vec2 q,vec2 span,float radius,float height){
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
   s.albedo = brokenStone(wp.xz, length(fwidth(wp.xz)), s.rough, s.height);
+  if(wn.y>.99 && abs(wp.y-${northPatioY.toFixed(3)})<.001) {
+    float root=length(wp.xz-vec2(-175.35,7.));
+    float contact=.38+.62*smoothstep(.19,.38,root);
+    ${northContact("np-patio-parasol",`
+      float edge=length(max(abs(q)-.21,vec2(0.)));
+      contact*=.40+.60*smoothstep(.0,.084,edge);`)}
+    ${northContact("np-patio-armchair",`
+      contact*=footprint(q,vec2(.21),.015,.46);`)}
+    ${northContact("np-patio-dining-a",`
+      if(dot(q,q)<3.24) {
+        contact*=footprint(q,vec2(.84,.39),.02,.755);
+        // Symmetric rows, three seats per side at 0.55 m centres.
+        vec2 seat=abs(q)-vec2(.0,.75);
+        contact*=footprint(seat,vec2(.21),.015,.46);
+        contact*=footprint(seat-vec2(.55,0.),vec2(.21),.015,.46);
+      }`)}
+    s.ao*=contact;
+  }
   if(wn.y>.99 && abs(wp.y-${westPatioY.toFixed(3)})<.001) {
     float contact=1.;
     ${settingContact("nw-terrace-table",nearTable,[[0,-.42]])}
