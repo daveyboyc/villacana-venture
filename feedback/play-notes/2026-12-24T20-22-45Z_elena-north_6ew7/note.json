@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "id": "2026-12-24T20-22-45Z_elena-north_6ew7",
+  "createdAt": "2026-12-24T20:22:45.733Z",
+  "status": "open",
+  "comment": "why is the top of the entrance floating?",
+  "area": {
+    "id": "elena-north",
+    "name": "Calle Elena · north",
+    "distanceM": 18.4
+  },
+  "camera": {
+    "position": [
+      -155.28485865554373,
+      2.3332320996060574,
+      34.68078063286107
+    ],
+    "lookAt": [
+      -155.29492817198692,
+      2.2288487340464367,
+      35.675266790549074
+    ],
+    "direction": [
+      -0.010069516443198503,
+      -0.10438336555962074,
+      0.9944861576880026
+    ],
+    "yawDeg": 179.4,
+    "pitchDeg": 6,
+    "fov": 70,
+    "view": "first"
+  },
+  "player": {
+    "position": [
+      -155.28485865554373,
+      0.7332320996060573,
+      34.68078063286107
+    ]
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 652,
+    "devicePixelRatio": 2,
+    "mobile": false
+  },
+  "highlights": [
+    {
+      "kind": "box",
+      "x": 0.35804829110758,
+      "y": 0.09994703389830509,
+      "w": 0.3925832744821092,
+      "h": 0.8519465042372881
+    }
+  ],
+  "raycast": {
+    "hits": [
+      {
+        "point": [
+          -156.494,
+          1.379,
+          41.398
+        ],
+        "distance": 6.89,
+        "meshName": "south-double-door",
+        "groupPath": [
+          "elena-walkway-details",
+          "south-double-door"
+        ]
+      },
+      {
+        "point": [
+          -154.541,
+          3.261,
+          40.763
+        ],
+        "distance": 6.2,
+        "meshName": "building:6265201UF1366N_part4",
+        "groupPath": [
+          "building:6265201UF1366N_part4"
+        ]
+      },
+      {
+        "point": [
+          -154.813,
+          0.694,
+          38.285
+        ],
+        "distance": 3.99,
+        "meshName": "unnamed-mesh",
+        "groupPath": []
+      },
+      {
+        "point": [
+          -156.609,
+          2.762,
+          37.474
+        ],
+        "distance": 3.12,
+        "meshName": "building:6265201UF1366N_part3",
+        "groupPath": [
+          "building:6265201UF1366N_part3"
+        ]
+      },
+      {
+        "point": [
+          -157.033,
+          0.746,
+          38.148
+        ],
+        "distance": 4.2,
+        "meshName": "unnamed-mesh",
+        "groupPath": []
+      }
+    ],
+    "worldBounds": {
+      "min": [
+        -157.033,
+        0.694,
+        37.474
+      ],
+      "max": [
+        -154.541,
+        3.261,
+        41.398
+      ]
+    },
+    "meshNames": [
+      "south-double-door",
+      "building:6265201UF1366N_part4",
+      "unnamed-mesh",
+      "building:6265201UF1366N_part3"
+    ]
+  },
+  "links": {
+    "inspectUrl": "https://daveyboyc.github.io/villacana-venture/?view=overview&at=-155.28,34.68&look=-156.49,41.40&details=1",
+    "playUrl": "https://daveyboyc.github.io/villacana-venture/?view=fps&mode=notes"
+  },
+  "files": {
+    "annotated": "annotated.png",
+    "clean": "clean.png",
+    "note": "note.json",
+    "readme": "README.md"
+  }
+}
