@@ -64,7 +64,7 @@ export function addPicassoWestLawn(scene: THREE.Scene): void {
   group.name = data.id;
   group.userData.noDrape = true;
   group.userData.structural = true;
-  const white = plasterMaterial("#f4f1e8");
+  const white = plasterMaterial("#f4f1e8", THREE.DoubleSide);
   const turf = new THREE.MeshStandardMaterial({ color: "#6d8a48", map: surfaceTexture("turf"), roughness: 1, side: THREE.DoubleSide });
   const coping = data.wall.coping;
   for (const row of picassoWestLawnSections()) {
@@ -96,7 +96,6 @@ export function addPicassoWestLawn(scene: THREE.Scene): void {
       }
       geometry.computeVertexNormals();
       const mesh = new THREE.Mesh(geometry, material);
-      (mesh.material as THREE.Material).side = THREE.DoubleSide;
       mesh.name = `${data.id}-${part}`;
       mesh.castShadow = part !== "grass";
       mesh.receiveShadow = true;

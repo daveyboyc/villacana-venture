@@ -174,7 +174,7 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
   // The registry block over the walkway is lifted 2.6 m (src/slice.ts PASSAGE_HEADROOM) at its own terrain level.
   const soffit = 2.6 + siteY(c.x, c.z) - siteY(O[0], O[1]);
 
-  const white = plasterMaterial("#f6f3e9"); white.side = THREE.DoubleSide;
+  const white = plasterMaterial("#f6f3e9", THREE.DoubleSide);
   const standard = (map: THREE.Texture, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
     new THREE.MeshStandardMaterial({ map, roughness: 0.92, side: THREE.DoubleSide, ...extra });
   const mesh = (geo: THREE.BufferGeometry, mat: THREE.Material, name: string, shadows = true) => {

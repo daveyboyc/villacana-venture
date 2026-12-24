@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pintor Dalí street dressing: plinth and curb on the mapped fence, hedge and lanterns off the routes."""
+from scene_source import scene_has
 import json, math
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -114,7 +115,7 @@ assert 'if (scene.userData.layoutOnly) return' in src
 assert 'if (!clear) return' in src
 assert 'daliDressedFence' in src
 assert 'stopBeforeLastSegments' in bounds or 'plinthHeight' in bounds
-assert 'addDaliStreet' in (ROOT/'src/slice.ts').read_text()
+assert scene_has('addDaliStreet(scene)')
 assert 'new THREE.Sprite' not in src
 print(f"Dalí street: plinth {f['plinthHeight']} m and curb on {len(dressed)-1} fence runs, "
       f"hedge {pieces} pieces clear, {len(lamps)} lanterns clear of roads and houses")

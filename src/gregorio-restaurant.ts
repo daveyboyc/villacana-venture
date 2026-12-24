@@ -1,7 +1,8 @@
 import * as THREE from "three";
 import data from "../data/gregorio_restaurant.json";
 import { centroid } from "./geom";
-import { photoMetres, photoTexture, plasterMaterial } from "./materials";
+import { photoMetres, photoTexture, plasterMaterial, standardMaterial } from "./materials";
+import { hash2d as hash, shapeOf } from "./mesh-kit";
 import { addSprites, type SpritePlacement } from "./sprites";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
@@ -35,15 +36,6 @@ function buildingFrame() {
   };
   return { origin, frontWidth, ux, uz, vx, vz, yaw, toWorld, toUV };
 }
-
-function shapeOf(ring: Vec2[]): THREE.Shape {
-  return new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
-}
-
-const hash = (a: number, b: number) => {
-  const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
-  return v - Math.floor(v);
-};
 
 /** Warm irregular Andalusian fieldstone cladding (site_banner.jpg, site_secundaria.jpg). */
 function fieldstoneTexture(): THREE.CanvasTexture {
@@ -291,13 +283,13 @@ export function addGregorioRestaurant(scene: THREE.Scene): void {
   const stoneWallMat = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.94 });
   const brickTex = brickTexture();
   const brickMat = new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.9 });
-  const brickCapMat = new THREE.MeshStandardMaterial({ color: data.colors.brickCap, roughness: 0.86 });
-  const flatRoofMat = new THREE.MeshStandardMaterial({ color: data.colors.flatRoof, roughness: 0.94 });
-  const awningMat = new THREE.MeshStandardMaterial({ color: data.colors.awning, roughness: 0.85 });
+  const brickCapMat = standardMaterial({ color: data.colors.brickCap, roughness: 0.86 });
+  const flatRoofMat = standardMaterial({ color: data.colors.flatRoof, roughness: 0.94 });
+  const awningMat = standardMaterial({ color: data.colors.awning, roughness: 0.85 });
   const balustradeMat = plasterMaterial(data.colors.balustrade);
-  const frameMat = new THREE.MeshStandardMaterial({ color: data.colors.frame, roughness: 0.65 });
-  const glassMat = new THREE.MeshStandardMaterial({ color: data.colors.glass, roughness: 0.14, metalness: 0.35 });
-  const rampMat = new THREE.MeshStandardMaterial({ color: data.colors.ramp, roughness: 0.92 });
+  const frameMat = standardMaterial({ color: data.colors.frame, roughness: 0.65 });
+  const glassMat = standardMaterial({ color: data.colors.glass, roughness: 0.14, metalness: 0.35 });
+  const rampMat = standardMaterial({ color: data.colors.ramp, roughness: 0.92 });
   const terraceTileMat = new THREE.MeshStandardMaterial({ map: terraceTileTexture(), roughness: 0.88 });
 
   const tileMap = photoTexture("roof-tiles").clone();
@@ -394,7 +386,7 @@ export function addGregorioRestaurant(scene: THREE.Scene): void {
   // RESTAURANTE GREGORIO sign band on SE (+Z) and NE (+X) turret faces, matching band on SW/NW.
   const signTex = signBandTexture(data.turret.signText);
   const signMat = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.55 });
-  const signBackMat = new THREE.MeshStandardMaterial({ color: data.colors.signBg, roughness: 0.65 });
+  const signBackMat = standardMaterial({ color: data.colors.signBg, roughness: 0.65 });
   const sbH = data.turret.signBandHeight;
   const sbY = data.turret.eaveHeight - sbH / 2 - 0.04;
   // SE front sign (+Z face)
@@ -574,7 +566,7 @@ export function addGregorioRestaurant(scene: THREE.Scene): void {
   const p1Center = centroid(outbuildingRing);
   const p1DatumY = siteY(p1Center.x, p1Center.z) + 0.22;
   const outWallMat = plasterMaterial(data.colors.outbuildingWall);
-  const outRoofMat = new THREE.MeshStandardMaterial({ color: data.colors.outbuildingRoof, roughness: 0.94 });
+  const outRoofMat = standardMaterial({ color: data.colors.outbuildingRoof, roughness: 0.94 });
   const p1TotalH = data.outbuilding.height + data.outbuilding.foundationDepth;
   const p1Geo = new THREE.ExtrudeGeometry(shapeOf(outbuildingRing), { depth: p1TotalH, bevelEnabled: false });
   p1Geo.rotateX(-Math.PI / 2);
@@ -595,8 +587,8 @@ export function addGregorioRestaurant(scene: THREE.Scene): void {
   // 5. Show details only: pier lanterns, terrace dining sets, low flowering beds & front palms.
   if (scene.userData.layoutOnly) return;
 
-  const ironMat = new THREE.MeshStandardMaterial({ color: "#252422", roughness: 0.55 });
-  const lampGlassMat = new THREE.MeshStandardMaterial({ color: "#f6ecd2", roughness: 0.3 });
+  const ironMat = standardMaterial({ color: "#252422", roughness: 0.55 });
+  const lampGlassMat = standardMaterial({ color: "#f6ecd2", roughness: 0.3 });
   for (const [pu, pv] of pierPositions) {
     const lg = new THREE.Group();
     lg.name = "gregorio-pier-lantern";
@@ -609,9 +601,9 @@ export function addGregorioRestaurant(scene: THREE.Scene): void {
   }
 
   // Outdoor terrace dining tables and tan chairs (site_terraza.jpg, aerial_raw.png).
-  const tableMat = new THREE.MeshStandardMaterial({ color: data.colors.table, roughness: 0.72 });
-  const chairMat = new THREE.MeshStandardMaterial({ color: data.colors.chair, roughness: 0.78 });
-  const legMat = new THREE.MeshStandardMaterial({ color: "#706b64", roughness: 0.5, metalness: 0.35 });
+  const tableMat = standardMaterial({ color: data.colors.table, roughness: 0.72 });
+  const chairMat = standardMaterial({ color: data.colors.chair, roughness: 0.78 });
+  const legMat = standardMaterial({ color: "#706b64", roughness: 0.5, metalness: 0.35 });
   for (const [tu, tv] of data.details.tables as Vec2[]) {
     const tg = new THREE.Group();
     tg.name = "gregorio-terrace-table";
@@ -633,11 +625,11 @@ export function addGregorioRestaurant(scene: THREE.Scene): void {
   }
 
   // Low rock-bordered shrub/flower beds along the outside foot of the SE terrace balustrade.
-  const foliageMat = new THREE.MeshStandardMaterial({ color: "#3d6634", roughness: 0.92 });
-  const foliageLightMat = new THREE.MeshStandardMaterial({ color: "#4f7c40", roughness: 0.9 });
-  const rockMat = new THREE.MeshStandardMaterial({ color: "#bdb29d", roughness: 0.94 });
-  const bloomYellowMat = new THREE.MeshStandardMaterial({ color: "#e5b832", roughness: 0.85 });
-  const bloomRedMat = new THREE.MeshStandardMaterial({ color: "#c43838", roughness: 0.85 });
+  const foliageMat = standardMaterial({ color: "#3d6634", roughness: 0.92 });
+  const foliageLightMat = standardMaterial({ color: "#4f7c40", roughness: 0.9 });
+  const rockMat = standardMaterial({ color: "#bdb29d", roughness: 0.94 });
+  const bloomYellowMat = standardMaterial({ color: "#e5b832", roughness: 0.85 });
+  const bloomRedMat = standardMaterial({ color: "#c43838", roughness: 0.85 });
   const shrubGeo = new THREE.DodecahedronGeometry(0.36, 1);
   const rockGeo = new THREE.DodecahedronGeometry(0.16, 0);
   const bloomGeo = new THREE.DodecahedronGeometry(0.11, 0);

@@ -2,6 +2,7 @@ import * as THREE from "three";
 import data from "../data/lane_walls.json";
 import { groundElenaWall } from "./elena-wall-ground";
 import { plasterMaterial } from "./materials";
+import { segmentStrip as strip } from "./mesh-kit";
 import type { Vec2 } from "./types";
 
 /** Garden and patio walls along Calle Elena and Calle Jorge (data/lane_walls.json). Structure, so they show in
@@ -11,11 +12,6 @@ export type LaneWall = { id: string; name: string; area: string; points: Vec2[];
 export const laneWalls: LaneWall[] = data.walls.map((w) => ({ ...w, points: w.points as Vec2[], doors: w.doors.map((d) => ({ ...d, at: d.at as Vec2 })) }));
 
 const COPING = 0.05, FOOT = 0.08, DOOR_INSET = 0.04;
-
-function strip(a: Vec2, b: Vec2, thickness: number): Vec2[] {
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = ((b[1] - a[1]) / l) * thickness / 2, nz = (-(b[0] - a[0]) / l) * thickness / 2;
-  return [[a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [b[0] - nx, b[1] - nz], [a[0] - nx, a[1] - nz]];
-}
 
 /** Where each door sits on its wall: the segment, and the distances along it of the door's two jambs. */
 export function laneWallDoorSpans(w: LaneWall): { door: LaneWallDoor; segment: number; from: number; to: number; offset: number }[] {

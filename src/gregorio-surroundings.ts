@@ -3,15 +3,12 @@ import data from "../data/gregorio_surroundings.json";
 import { barrierRings } from "./boundaries";
 import { carParkBarrier } from "./car-park-barrier";
 import { photoMetres, photoTexture, plasterMaterial, surfaceTexture } from "./materials";
+import { drapedSurface, hash2d as hash, polylineRibbon as ribbon } from "./mesh-kit";
 import { addSprites, type SpriteKind, type SpritePlacement } from "./sprites";
-import { refine, siteY } from "./terrain";
+import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
 const ROAD = data.roadClearance;
-const hash = (a: number, b: number) => {
-  const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
-  return v - Math.floor(v);
-};
 
 /** Collision rings for the stone retaining walls, entrance pier, NE forecourt wall and monument sign. */
 export function gregorioSurroundingsRings(): Vec2[][] {
@@ -182,40 +179,6 @@ function camperArrowTexture(): THREE.CanvasTexture {
 }
 
 /** Create a flat horizontal polygon mesh with world-metre UVs, refined cleanly over `heightAt(x, z)`. */
-function drapedSurface(ring: Vec2[], heightAt: (x: number, z: number) => number, material: THREE.Material, name: string): THREE.Mesh {
-  const shape = new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
-  const raw = new THREE.ShapeGeometry(shape);
-  raw.rotateX(-Math.PI / 2);
-  const pos = raw.getAttribute("position");
-  const uvs = new Float32Array(pos.count * 2);
-  for (let i = 0; i < pos.count; i++) {
-    uvs[i * 2] = pos.getX(i);
-    uvs[i * 2 + 1] = pos.getZ(i);
-  }
-  raw.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
-  const geo = refine(raw, heightAt, new THREE.Matrix4());
-  if (geo !== raw) raw.dispose();
-  const mesh = new THREE.Mesh(geo, material);
-  mesh.name = name;
-  mesh.receiveShadow = true;
-  mesh.userData.noDrape = true;
-  mesh.userData.structural = true;
-  return mesh;
-}
-
-/** Ribbon polygon of `width` metres along a polyline. */
-function ribbon(points: Vec2[], width: number): Vec2[] {
-  const half = width / 2, left: Vec2[] = [], right: Vec2[] = [];
-  for (let i = 0; i < points.length; i++) {
-    const prev = points[Math.max(0, i - 1)], next = points[Math.min(points.length - 1, i + 1)];
-    const dx = next[0] - prev[0], dz = next[1] - prev[1], len = Math.hypot(dx, dz) || 1;
-    const nx = -dz / len * half, nz = dx / len * half;
-    left.push([points[i][0] + nx, points[i][1] + nz]);
-    right.push([points[i][0] - nx, points[i][1] - nz]);
-  }
-  return [...left, ...right.reverse()];
-}
-
 /** Retaining wall run following polyline `points`, extending `depthBelow` into the ground and topped
  *  with a red-brick soldier-course coping at `topY(index)`. */
 function addRetainingWall(

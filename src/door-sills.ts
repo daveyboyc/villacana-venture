@@ -269,8 +269,7 @@ function face(a: Vec2, b: Vec2, datum: number, ha: number, hb: number): number[]
 }
 
 export function addDoorSills(scene: THREE.Scene): void {
-  const white = plasterMaterial("#fffdf3"), red = new THREE.MeshStandardMaterial({ color: "#a75d43", map: surfaceTexture("paving"), roughness: 1 });
-  red.side = white.side = THREE.DoubleSide;
+  const white = plasterMaterial("#fffdf3", THREE.DoubleSide), red = new THREE.MeshStandardMaterial({ color: "#a75d43", map: surfaceTexture("paving"), roughness: 1, side: THREE.DoubleSide });
   for (const s of data.sills) {
     const ring = sillRing(s), y = sillTop(s), top = (a: Vec2) => lift(a, ELENA_SURFACE, y - siteY(...a)), treads: number[] = [], sides: number[] = [];
     quad(treads, top(ring[0]), top(ring[3]), top(ring[2]), top(ring[1]));

@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import entry from "../data/elena_gated_entry.json";
 import { plasterMaterial } from "./materials";
+import { segmentStrip as strip } from "./mesh-kit";
 import { addSprites } from "./sprites";
 import type { Vec2 } from "./types";
 
@@ -10,11 +11,6 @@ const [a,b] = entry.points as Vec2[];
 const length = Math.hypot(b[0]-a[0],b[1]-a[1]);
 const along: Vec2 = [(b[0]-a[0])/length,(b[1]-a[1])/length];
 const at = (offset:number):Vec2 => [(a[0]+b[0])/2+along[0]*offset,(a[1]+b[1])/2+along[1]*offset];
-function strip(p:Vec2,q:Vec2,width:number):Vec2[] {
- const dx=(q[1]-p[1])/Math.hypot(q[0]-p[0],q[1]-p[1])*width/2;
- const dz=-(q[0]-p[0])/Math.hypot(q[0]-p[0],q[1]-p[1])*width/2;
- return [[p[0]+dx,p[1]+dz],[q[0]+dx,q[1]+dz],[q[0]-dx,q[1]-dz],[p[0]-dx,p[1]-dz]];
-}
 /** The closed private gates are solid; no wall crosses the covered passage. */
 export const elenaEntryRings = ():Vec2[][] => [strip(a,b,entry.thickness)];
 export function addElenaGatedEntry(scene:THREE.Scene):void {

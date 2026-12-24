@@ -1,4 +1,5 @@
 """Calle Eva lane dressing: evidence, widths, registry fronts, gateway, pools, asphalt and wiring (not a survey)."""
+from scene_source import scene_has
 import json, math
 from pathlib import Path
 from check_map import inside
@@ -108,7 +109,7 @@ for c in (-d['bandHalf'] - d['margin'], d['bandHalf'] + d['margin']):
 src = (ROOT / 'src/eva-lane.ts').read_text()
 assert 'clippedHedge(' in src and 'wallClimber(' in src and 'userData.footprint' in src
 assert 'if (scene.userData.layoutOnly) return;' in src and 'decorationClearance' in src and 'refine(geometry, siteY' in src
-assert 'addEvaLane(scene)' in (ROOT / 'src/slice.ts').read_text() and 'suppressInEvaLane(skeleton)' in (ROOT / 'src/slice.ts').read_text()
+assert scene_has('addEvaLane(scene)', 'suppress: suppressInEvaLane')
 assert 'flatMap(outsideEvaLane)' in (ROOT / 'src/boundaries.ts').read_text()
 assert 'evaLaneSurfaces()' in (ROOT / 'src/blueprint.ts').read_text()
 assert eva['width'] == 1.2, 'The mapped Eva route width is unchanged by this dressing'

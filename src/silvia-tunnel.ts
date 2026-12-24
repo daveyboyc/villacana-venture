@@ -36,7 +36,7 @@ function woodTexture(){return texture((g,n)=>{g.fillStyle='#775a40';g.fillRect(0
 
 export function createSilviaTunnel(details=true,gardenClearance?:(x:number,z:number,r:number)=>boolean){
  const root=new THREE.Group();root.name=data.id;root.userData.noDrape=true;root.userData.sourceFrame=data.frame;
- const plaster=plasterMaterial('#f4f2e9');plaster.bumpScale=.006;
+ const plaster=plasterMaterial('#f4f2e9');
  const trim=new THREE.MeshStandardMaterial({color:'#f8f5e9',roughness:.88});
  const wood=new THREE.MeshStandardMaterial({color:'#d2bfa1',map:woodTexture(),roughness:.83});
  const dark=new THREE.MeshStandardMaterial({color:'#22282a',roughness:.7});

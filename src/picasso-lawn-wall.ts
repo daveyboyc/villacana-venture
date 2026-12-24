@@ -2,17 +2,12 @@ import * as THREE from "three";
 import data from "../data/picasso_lawn_wall.json";
 import { clippedHedge } from "./clipped-plants";
 import { plasterMaterial } from "./materials";
+import { segmentStrip as strip } from "./mesh-kit";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
 /** The thin white wall on the Calle Pintor Picasso side of the big-pool lawn. It runs from the pool building to the coastal path. */
 const points = data.points as Vec2[];
-
-function strip(a: Vec2, b: Vec2, thickness: number): Vec2[] {
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-  const nx = (b[1] - a[1]) / length * thickness / 2, nz = -(b[0] - a[0]) / length * thickness / 2;
-  return [[a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [b[0] - nx, b[1] - nz], [a[0] - nx, a[1] - nz]];
-}
 
 export function picassoLawnWallRings(): Vec2[][] {
   return points.slice(1).map((b, i) => strip(points[i], b, data.thickness));

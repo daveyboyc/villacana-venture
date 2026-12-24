@@ -1,16 +1,4 @@
-import type { Road, Vec2 } from "./types";
-
-export function project(
-  lat: number,
-  lon: number,
-  origin: { lat: number; lon: number },
-): { x: number; z: number } {
-  const radius = 6_378_137;
-  const x =
-    ((lon - origin.lon) * Math.PI) / 180 * radius * Math.cos((origin.lat * Math.PI) / 180);
-  const z = -(((lat - origin.lat) * Math.PI) / 180) * radius;
-  return { x, z };
-}
+import type { Vec2 } from "./types";
 
 export function centroid(ring: Vec2[]): { x: number; z: number } {
   let x = 0;
@@ -197,48 +185,6 @@ export class CoastField {
     const signedDot = (x - cx) * normal[0] + (z - cz) * normal[1];
     return { signed: signedDot >= 0 ? best : -best, normal };
   }
-}
-
-export type StreetHit = {
-  name: string;
-  kind: string;
-  distance: number;
-  point: Vec2;
-  tangent: Vec2;
-  width: number;
-};
-
-export function nearestStreet(x: number, z: number, roads: Road[]): StreetHit | null {
-  let best: StreetHit | null = null;
-  for (const road of roads) {
-    const pts = road.points;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const hit = closestOnSegment(x, z, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]);
-      if (!best || hit.d < best.distance) {
-        const dx = pts[i + 1][0] - pts[i][0];
-        const dz = pts[i + 1][1] - pts[i][1];
-        const length = Math.hypot(dx, dz) || 1;
-        best = {
-          name: road.name,
-          kind: road.kind,
-          distance: hit.d,
-          point: [hit.x, hit.z],
-          tangent: [dx / length, dz / length],
-          width: road.width,
-        };
-      }
-    }
-  }
-  return best;
-}
-
-export function streetLabel(hit: StreetHit | null): string {
-  if (!hit || hit.distance > 22) return "Villacana";
-  if (hit.name) return hit.name;
-  if (hit.kind === "footway" || hit.kind === "path" || hit.kind === "steps") return "Footpath";
-  if (hit.kind === "track") return "Track";
-  if (hit.kind === "pedestrian") return "Walkway";
-  return "Lane";
 }
 
 export function inAnyPool(x: number, z: number, pools: Vec2[][]): boolean {
