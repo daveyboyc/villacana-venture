@@ -93,7 +93,8 @@ shared values in its file and any same-file feature it names, with the base bran
 
 A pool or house correction (`pool_ring_corrections.json`, `registry_corrections.json`) passes with the
 measured outline it corrects. A pool's `deck` in `skeleton.json` does not: a rebuild that changes a deck
-needs its own declared review, because the deck is a second outline that the ring's points do not measure.
+needs its own declared review, because the deck is a second outline that the ring's points do not measure. The same goes for
+the `openPatio` a rebuild writes for a part-roofed house.
 
 For a new feature, a `NOTE` lists the fields its approval does not cover, such as height.
 Features without a record of their own (all of `jorge_lane.json` and
