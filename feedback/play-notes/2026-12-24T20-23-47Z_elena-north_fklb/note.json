@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "id": "2026-12-24T20-23-47Z_elena-north_fklb",
+  "createdAt": "2026-12-24T20:23:47.338Z",
+  "status": "open",
+  "comment": "none of this matches the afterlight version. why? they should both reference each other, the afterlight version should be final while game and 3d model the baseline (like a clay model version)",
+  "area": {
+    "id": "elena-north",
+    "name": "Calle Elena · north",
+    "distanceM": 18.6
+  },
+  "camera": {
+    "position": [
+      -155.194622165508,
+      2.33419991997741,
+      34.83998222295409
+    ],
+    "lookAt": [
+      -155.2046916819512,
+      2.2298165544177895,
+      35.83446838064209
+    ],
+    "direction": [
+      -0.010069516443198503,
+      -0.10438336555962074,
+      0.9944861576880026
+    ],
+    "yawDeg": 179.4,
+    "pitchDeg": 6,
+    "fov": 70,
+    "view": "first"
+  },
+  "player": {
+    "position": [
+      -155.194622165508,
+      0.7341999199774101,
+      34.83998222295409
+    ]
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 652,
+    "devicePixelRatio": 2,
+    "mobile": false
+  },
+  "highlights": [
+    {
+      "kind": "box",
+      "x": 0.308118029808145,
+      "y": 0.2928959216101695,
+      "w": 0.5572697997587099,
+      "h": 0.5536811440677967
+    }
+  ],
+  "raycast": {
+    "hits": [
+      {
+        "point": [
+          -156.806,
+          1.167,
+          40.524
+        ],
+        "distance": 6.02,
+        "meshName": "walkway-floor",
+        "groupPath": [
+          "elena-walkway-details",
+          "walkway-floor"
+        ]
+      },
+      {
+        "point": [
+          -154.22,
+          2.278,
+          41.273
+        ],
+        "distance": 6.51,
+        "meshName": "building:6265201UF1366N_part4",
+        "groupPath": [
+          "building:6265201UF1366N_part4"
+        ]
+      },
+      {
+        "point": [
+          -154.566,
+          0.711,
+          38.815
+        ],
+        "distance": 4.34,
+        "meshName": "unnamed-mesh",
+        "groupPath": []
+      },
+      {
+        "point": [
+          -156.825,
+          2.314,
+          37.132
+        ],
+        "distance": 2.81,
+        "meshName": "building:6265201UF1366N_part3",
+        "groupPath": [
+          "building:6265201UF1366N_part3"
+        ]
+      },
+      {
+        "point": [
+          -156.856,
+          1.41,
+          37.082
+        ],
+        "distance": 2.94,
+        "meshName": "building:6265201UF1366N_part3",
+        "groupPath": [
+          "building:6265201UF1366N_part3"
+        ]
+      }
+    ],
+    "worldBounds": {
+      "min": [
+        -156.856,
+        0.711,
+        37.082
+      ],
+      "max": [
+        -154.22,
+        2.314,
+        41.273
+      ]
+    },
+    "meshNames": [
+      "walkway-floor",
+      "building:6265201UF1366N_part4",
+      "unnamed-mesh",
+      "building:6265201UF1366N_part3"
+    ]
+  },
+  "links": {
+    "inspectUrl": "https://daveyboyc.github.io/villacana-venture/?view=overview&at=-155.19,34.84&look=-156.81,40.52&details=1",
+    "playUrl": "https://daveyboyc.github.io/villacana-venture/?view=fps&mode=notes"
+  },
+  "files": {
+    "annotated": "annotated.png",
+    "clean": "clean.png",
+    "note": "note.json",
+    "readme": "README.md"
+  }
+}
