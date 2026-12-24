@@ -93,25 +93,11 @@
     48.4
    ]
   },
-  "surface-clash | cervantes | cervantes-junction-east-planter  x  cervantes-junction-east-planter-kerb": {
-   "amount": 0.19,
-   "at": [
-    -152.9,
-    55.1
-   ]
-  },
-  "surface-clash | cervantes | cervantes-junction-north-bed  x  cervantes-junction-north-bed-kerb": {
-   "amount": 0.31,
-   "at": [
-    -154.4,
-    56.1
-   ]
-  },
   "surface-clash | cervantes | cervantes-junction-north-bed  x  cervantes-north-bed-west-soil < cervantes-lane-edges": {
    "amount": 0.06,
    "at": [
     -156.4,
-    58.1
+    57.9
    ]
   },
   "surface-clash | cervantes | cervantes-parking-crossing < dali-strip-levels  x  unnamed BufferGeometry 858a88": {
@@ -959,41 +945,6 @@
    "at": [
     -89.4,
     190.6
-   ]
-  },
-  "wall-floating | cervantes | cervantes_east_south_patios.json:cervantes-east-south-wall": {
-   "amount": 8.23,
-   "at": [
-    -142.1,
-    52.5
-   ]
-  },
-  "wall-floating | cervantes | cervantes_north_patios.json:cervantes-north-partition-east": {
-   "amount": 3.5,
-   "at": [
-    -152.3,
-    54.4
-   ]
-  },
-  "wall-floating | cervantes | cervantes_north_patios.json:cervantes-north-partition-middle": {
-   "amount": 4.4,
-   "at": [
-    -157.4,
-    57.7
-   ]
-  },
-  "wall-floating | cervantes | cervantes_north_patios.json:cervantes-north-partition-west": {
-   "amount": 3.55,
-   "at": [
-    -163.1,
-    60.8
-   ]
-  },
-  "wall-floating | cervantes | cervantes_patio_walls.json:cervantes-patio-south-1": {
-   "amount": 0.99,
-   "at": [
-    -184.2,
-    77.0
    ]
   },
   "wall-gap | cervantes | cervantes_east_south_patios.json:cervantes-east-south-wall start": {
