@@ -61,8 +61,14 @@ for (const event of ["pointerdown","contextmenu","click"]) {
   roamLink.addEventListener(event, () => updateRoamLink(new URL(location.href),true));
 }
 
+function mapPoint(x:number,z:number) {
+  const r = frameRotation * Math.PI / 180;
+  return [x*Math.cos(r)-z*Math.sin(r), x*Math.sin(r)+z*Math.cos(r)].join(",");
+}
+
 function setView(view: View, history = true): void {
   const url = new URL(location.href); url.searchParams.set("view", view);
+  if (view !== "fps") url.searchParams.delete("roamPose");
   if (history) window.history.pushState(null, "", url);
   if (currentView !== null && currentView !== view) {
     trackEvent("view_switched", {
@@ -106,6 +112,15 @@ function setView(view: View, history = true): void {
     if (view === "fps") {
       for (const key of ["photo", "at", "look", "study", "place", "scorecard", "area"]) scene.searchParams.delete(key);
       scene.searchParams.set("pool", "north,middle,south,main");
+      // Game accepts at/look in the map's rotated frame. Roam uses east/south metres.
+      const pose = url.searchParams.get("roamPose")?.split(",").map(v=>v.trim()?Number(v):NaN);
+      if (pose?.length===3 && pose.every(Number.isFinite)) {
+        const [x,z,yaw] = pose;
+        if (Math.abs(x)<400 && Math.abs(z)<400 && Math.abs(yaw)<=2*Math.PI) {
+          scene.searchParams.set("at", mapPoint(x,z));
+          scene.searchParams.set("look", mapPoint(x+Math.sin(yaw),z-Math.cos(yaw)));
+        }
+      }
       const camera = url.searchParams.get("camera");
       scene.searchParams.set("camera", camera === "first" || camera === "third" ? camera : "first");
       scene.searchParams.set("weapon", "shotgun");
@@ -116,9 +131,7 @@ function setView(view: View, history = true): void {
       scene.searchParams.set("details", "1");
     }
     if (selectedPoint && view === "overview" && !url.searchParams.has("area") && !scene.searchParams.has("inspect")) {
-      const r = frameRotation * Math.PI / 180, [x, z] = selectedPoint;
-      const turned = `${(x * Math.cos(r) - z * Math.sin(r)).toFixed(2)},${(x * Math.sin(r) + z * Math.cos(r)).toFixed(2)}`;
-      scene.searchParams.set("focus", turned);
+      scene.searchParams.set("focus", mapPoint(selectedPoint[0],selectedPoint[1]));
     }
 
     // The finish changes in place, so on its own it is no reason to load the model again.
