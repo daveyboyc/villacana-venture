@@ -120,7 +120,7 @@ graph LR
   A --> F10["Elena south · sill at the second door, north along the same wall · unreviewed"]
   F10 --> PIMG_2261_jpg(["IMG_2261"])
   F10 --> PIMG_2330_jpg(["IMG_2330"])
-  A --> F11["Elena east patios · white wall behind the plumbago bed on Cervantes · unreviewed"]
+  A --> F11["Elena east patios · white wall behind the plumbago bed on Cervantes · disputed"]
   F11 --> PIMG_2197_jpg(["IMG_2197"])
   F11 --> PIMG_2356_jpg(["IMG_2356"])
   A --> F12["Elena east patios · dividing wall between the Cervantes patio and the pergola patio · unreviewed"]
@@ -341,7 +341,7 @@ graph LR
 | `cervantes_garden_door.json:cervantes-junction-east-planter` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `cervantes_garden_door.json:cervantes-junction-north-patio` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `door_sills.json:elena-bed-door-sill` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
-| `elena_east_patios.json:elena-east-patios-cervantes-wall` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `elena_east_patios.json:elena-east-patios-cervantes-wall` | disputed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy cervantes-north-side-east-of-elena-missing |
 | `elena_east_patios.json:elena-east-patios-divider-south` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `elena_east_patios.json:elena-east-patios-pergola` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `elena_east_patios.json:elena-east-patios-west-wall` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |

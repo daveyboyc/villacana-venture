@@ -5896,7 +5896,7 @@
   "id": "IMG_2356.jpg",
   "kind": "phone-photo",
   "path": "public/photos-ref/IMG_2356.jpg",
-  "title": "Cervantes east of Elena: lane beside a plumbago hedge",
+  "title": "Cervantes west of the Elena mouth: lane beside the raised plumbago bed",
   "shows": [
    "cervantes"
   ],
@@ -5906,7 +5906,7 @@
    "layout",
    "planting"
   ],
-  "note": "26 October recheck: low rendered plumbago-bed edge is distinct from taller screened enclosure behind it. The source supports a local frontage, not all hidden wall heights. looksAt is approximate existing-model context only, not registered subject placement.",
+  "note": "Corrected 24 December 2026: this is the bed west of the mouth (cervantes-elena-corner-bed), not one east of it. Past its kerb end come the mouth, the clipped hedge of elena-north-tree-bed-2 and the lantana beyond, in the same order as IMG_2513 and IMG_2197. looksAt is approximate.",
   "observation": "Looking north-east along Cervantes east of the Elena junction: a square-tiled lane with a low white kerb wall, a tall plumbago and shrub hedge on the left, patches of sun through trees.",
   "taken": "2026-10-14",
   "originalUrl": "https://drive.google.com/file/d/1LXG5DLGjL6Mt4AXG10HTYHp7-YQZnALg/view?usp=drivesdk",
@@ -5923,17 +5923,18 @@
    "elena_east_patios.json:elena-east-patios-cervantes-wall"
   ],
   "looksAt": [
-   -141.0,
-   47.95
+   -149.0,
+   54.0
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
-   "elena_east_patios.json:elena-east-patios-cervantes-wall",
+   "cervantes_patio_walls.json:cervantes-patio-north-east",
+   "cervantes_lane_edges.json:cervantes-elena-corner-bed",
    "backdrop.json:aerial-trees",
-   "cervantes_east_hedge.json:cervantes-east-plumbago-kerb",
    "street:cervantes"
   ],
-  "subject": "Plumbago bed edge and screened patio boundary on Cervantes east of Elena"
+  "subject": "Raised plumbago bed on Cervantes just west of the Elena north mouth, looking east across the mouth",
+  "headingOff": 72
  },
  {
   "id": "IMG_2358.jpg",
@@ -7045,7 +7046,7 @@
   "id": "IMG_2454.jpg",
   "kind": "phone-photo",
   "path": "public/photos-ref/IMG_2454.jpg",
-  "title": "Cervantes east of Elena: tiled lane with white-kerbed hedge bed on the north side",
+  "title": "Cervantes east of Elena: tiled lane with low-kerbed planting on the north side",
   "shows": [
    "cervantes"
   ],
@@ -7056,7 +7057,7 @@
    "planting",
    "materials"
   ],
-  "note": "The kerb with hedge matches the cervantes-east-north-bed description (IMG_2356) but extends at least 15 m east of Elena here, longer than the 8 m bed modelled. Pin is +-2.8 m; looksAt copied from the IMG_2356 convention, approximate.",
+  "note": "Corrected 24 December 2026: the low kerb is the one round elena-north-tree-bed-2 carrying on past its clipped hedge to a cut end, not the taller plumbago kerb of IMG_2356. Pin is +-2.8 m; looksAt is approximate.",
   "observation": null,
   "taken": "2026-10-26",
   "originalUrl": "https://drive.google.com/file/d/1DiOFLGzYnBjeccBSv0YaqX4f09PngW8s/view?usp=drivesdk",
@@ -7080,7 +7081,7 @@
    "cervantes_east_hedge.json:cervantes-east-plumbago-kerb",
    "street:cervantes"
   ],
-  "subject": "White-kerbed hedge bed on the north side east of Elena"
+  "subject": "Low-kerbed planting on the north side east of Elena"
  },
  {
   "id": "IMG_2455.jpg",
