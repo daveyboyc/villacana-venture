@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');const assert=require('node:assert/strict');
 (async()=>{
  const {createServer}=await import('vite');const server=await createServer({cacheDir:`node_modules/.vite-elena-${process.pid}`,server:{host:'127.0.0.1',port:0,strictPort:false},logLevel:'error'});await server.listen();
- const browser=await chromium.launch({args:['--no-sandbox']});
+ const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
  try{
   const page=await browser.newPage();await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/?view=map`);await page.waitForSelector('[data-elena-paving]');
   const threeUrl='/'+require('node:path').relative(process.cwd(),server.config.cacheDir).replaceAll('\\','/')+'/deps/three.js';
