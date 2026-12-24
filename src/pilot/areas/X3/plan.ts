@@ -135,9 +135,17 @@ export interface ParkedCarSpec {
   seed: number;
 }
 
-const WALL_ANGLE = Math.atan2(WALL_FRAME.az, WALL_FRAME.ax);
 const WEST_CAR_ANGLE = Math.atan2(-WEST_LAWN_FRAME.cz, -WEST_LAWN_FRAME.cx); // facing east into car park
 const SOUTH_CAR_ANGLE = Math.atan2(-WALL_FRAME.az, -WALL_FRAME.ax); // nose north-west into car park
+
+// Centre-row frame matching data/picasso_car_park.json centreRow spine
+const [cr0, cr1] = carPark.centreRow.points as [P2, P2];
+const CENTRE_ROW_FRAME: Frame = frameFrom(cr0, [cr1[0] - cr0[0], cr1[1] - cr0[1]]);
+const CENTRE_CAR_ANGLE = Math.atan2(CENTRE_ROW_FRAME.az, CENTRE_ROW_FRAME.ax);
+
+// South accessible bays / plaza frame matching data/picasso_car_park.json southRow
+const [sr0, sr1] = carPark.southRow.points as [P2, P2];
+const SOUTH_ROW_FRAME: Frame = frameFrom(sr0, [sr1[0] - sr0[0], sr1[1] - sr0[1]]);
 
 /**
  * Parked Mediterranean vehicles in photographed & aerial-estimated bay groups.
@@ -172,16 +180,16 @@ export const PARKED_CARS: ParkedCarSpec[] = [
       seed: 0.31 + i * 0.27,
     };
   }),
-  // Centre row (nose-to-nose, parallel to east wall), leaving aisles and palm pits clear
-  ...([-94, -84, -71, -58, -46, -34] as const).map((s, i) => {
+  // Centre row (nose-to-nose, aligned strictly to centreFrame bays at across = +-2.4 m, skipping palm pits)
+  ...([7, 17, 29, 41, 53, 63] as const).map((s, i) => {
     const eastSide = i % 2 === 0;
-    const [x, z] = servicePt(s, eastSide ? -10.8 : -15.6);
+    const [x, z] = toWorld(CENTRE_ROW_FRAME, s, eastSide ? -2.4 : 2.4);
     return {
       id: `centre-${i}`,
       x,
       z,
-      angle: WALL_ANGLE + (eastSide ? Math.PI / 2 : -Math.PI / 2),
-      length: 4.25,
+      angle: CENTRE_CAR_ANGLE + (eastSide ? Math.PI / 2 : -Math.PI / 2),
+      length: 4.2,
       width: 1.78,
       height: 1.45 + (i % 2) * 0.12,
       seed: 0.08 + i * 0.17,
@@ -215,12 +223,12 @@ export const CENTRE_PALM_PITS: P2[] = carParkDetails.centreRowPalms.items.map(
   (item) => item.at as P2,
 );
 
-// Bin yard solid exclusion footprint (data/picasso_service_frontage.json)
+// Bin yard solid exclusion footprint strictly flush with the long wall roadFace (never protruding into the street)
 const BIN_YARD_RING: P2[] = [
   [-36.86, 27.53],
   [-44.13, 15.56],
-  [-39.8, 12.9],
-  [-32.5, 24.9],
+  [-41.78, 14.14],
+  [-34.3, 25.97],
 ];
 
 // Gatehouse solid exclusion footprint (data/picasso_car_park.json)
@@ -271,20 +279,31 @@ export function inX3Zone(x: number, z: number): boolean {
 
 /**
  * Height override delegated from E1/plan.ts -> site.ts groundY().
- * Raises kerbed west footways (+0.12 m) and southern formal-garden plaza smoothly.
+ * Raises kerbed west footways (+0.12 m) and the southern formal-garden plaza (+0.28 m over 2 azulejo risers).
  */
 export function x3Height(x: number, z: number): number | undefined {
   if (!inX3Zone(x, z)) return undefined;
   let y = x3Y(x, z);
-  // Raised kerbed west footway along service frontage (s = 0..27, e = 0.05..1.65)
+  // Raised kerbed west footway along service frontage including recess and wider south apron
   const [ss, se] = serviceLocal(x, z);
-  if (ss >= -1.0 && ss <= 28.0 && se >= 0.0 && se <= 1.55) {
-    y += 0.12;
+  if (ss >= -0.8 && ss <= 27.0) {
+    const innerE = ss >= 2.0 && ss <= 10.2 ? -2.4 : 0.0;
+    const outerE = ss >= 14.0 ? 2.6 : 1.65;
+    if (se >= innerE && se <= outerE) {
+      y += 0.12 * clamp((27.0 - ss) / 2.2, 0, 1);
+    }
   }
   // Raised kerbed west footway along beach lane
   const [bs, be] = beachLocal(x, z);
   if (bs >= 0.0 && bs <= BEACH_LANE_LENGTH && be >= -2.95 && be <= -1.65) {
     y += 0.12;
+  }
+  // Southern formal-garden plaza raised +0.28 m above south bays over the 2 azulejo risers / kerb ramp
+  if (pointInPoly(x, z, SOUTH_PLAZA_RING)) {
+    const [, sc] = toLocal(SOUTH_ROW_FRAME, x, z);
+    if (sc >= 1.95) {
+      y += 0.28 * clamp((sc - 1.95) / 1.35, 0, 1);
+    }
   }
   return y;
 }

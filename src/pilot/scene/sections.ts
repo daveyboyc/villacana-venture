@@ -76,8 +76,8 @@ export const sections: Section[] = [
 ];
 export const receivers = union(sections.map((s) => s.bounds));
 // Preserve the former plane as a minimum horizon, including the east and
-// north strips beyond BACKDROP and the X3 Picasso corridor that appear on direct starts.
-const horizon = { x0: -245, x1: 60, z0: -105, z1: 145 };
+// north strips beyond BACKDROP that can still appear in direct camera starts.
+const horizon = { x0: -245, x1: -75, z0: -35, z1: 135 };
 export const groundBounds = union([
   horizon,
   BACKDROP,

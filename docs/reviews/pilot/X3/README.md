@@ -19,12 +19,12 @@ Extends the shared `buildWorld` (`B0` / `E1`) continuous walkthrough east from t
 | North entrance gatehouse & barriers | `(-100.40, -66.20)` | `+1.392` | `+0.852` | Dual red-white barriers, plinth, gatehouse (`IMG_3131`, Google Street View Oct 2024 © Google). |
 | Long east wall (N → S) | `(-91.4,-67.8) → (-35.7,23.9)` | `+1.24 → -0.44` | `+0.70 → -0.98` | Level top `y_MP = +2.57` (`y_B0 = +2.03`), height `1.33 → 3.01 m` (`IMG_3125`, `3129`). |
 | Service road: bin door → substation | `(-33.03,22.28) → (-26,34)` | `-0.64 → -0.84` | `-1.18 → -1.38` | Flat `+0.12 m` west concrete footway, sliding green door, Ormazabal substation (`IMG_3123`, `3124`, `3105`). |
-| Forecourt: white tower & 90 MILES | `(-16.4,54.7)` / `(-2.0,63.0)` | `-0.63` / `-1.27` | `-1.17` / `-1.81` | Tapered white tower (`top y_B0 = +9.06 m`, 3 slits + TV aerial), 90 MILES block (`IMG_3118`, `3119`). |
+| Forecourt: white tower & 90 MILES | `(-16.4,54.7)` / `(-11.0,65.0)` | `-0.63` / `-0.93` | `-1.17` / `-1.47` | Tapered white tower (`top y_B0 = +9.06 m`, 3 slits + TV aerial), 90 MILES block (`IMG_3118`, `3119`). |
 | **P2–X3** (`Beach lane mouth`) | `(27.15, 95.75)` / `(26.90, 96.25)` | `-2.000` | `-2.540` | Transverse drain grate, blue-white bollard, east red-coped terrace & cantilevered eaves (`IMG_2613`, `3067`). |
 
 ## Frozen Camera Views (`X3A`–`X3L`)
 
-All views share the main `buildWorld` scene (no reloads), 62° vertical FOV, and 1.55 m eye height (except low seam check `X3L` at 0.38 m). Dynamic local shadow fitting in `src/pilot/main.ts` activates `X3_SHADOW_BOUNDS` only when `player.x > -100`, keeping B0/Elena shadows identical to baseline.
+All views share the main `buildWorld` scene (no reloads), 62° vertical FOV, and 1.55 m eye height (except low seam check `X3L` at 0.38 m). Dynamic local shadow fitting in `src/pilot/main.ts` switches to `X3_SHADOW_BOUNDS` with hysteresis (`player.x > -95 || player.z < -25`, returning below `x < -103 && z > -15`) while keeping `sections.ts` `horizon` and `receivers` untouched so B0/Elena shadows remain bit-for-bit identical to baseline.
 
 | Cam | Subject | World `(x, z)` m | Yaw° / Pitch° | Reference Photo(s) |
 |---|---|---:|---:|---|
@@ -38,7 +38,7 @@ All views share the main `buildWorld` scene (no reloads), 62° vertical FOV, and
 | `X3H` | Bin door, recess & substation | `(-25.0, 32.5)` | `308° / -8°` | `IMG_3124`, `3123` |
 | `X3I` | Service road SE toward sea | `(-31.5, 26.5)` | `145° / -6°` | `IMG_3105`, `3106` |
 | `X3J` | Forecourt, white tower & 90 MILES | `(4.5, 70.5)` | `315° / -5°` | `IMG_3118`, `3119` |
-| `X3K` | Beach lane mouth looking NNW | `(28.2, 96.4)` | `322° / -10°` | `IMG_2613`, `3067` |
+| `X3K` | Beach lane mouth looking NNW | `(29.0, 97.6)` | `314° / -10°` | `IMG_2613`, `3067` |
 | `X3L` | Low oblique E1–X3 seam (`s123`) | `(-89.8, 19.7)` | `59° / -24°` | `IMG_2444` (construction check) |
 
 ## Provisional Estimates, Confidence & Open Evidence Gaps

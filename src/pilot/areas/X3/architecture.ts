@@ -7,6 +7,7 @@ import forecourt from "../../../../data/picasso_forecourt.json";
 import beachLane from "../../../../data/picasso_beach_lane.json";
 import lawnWall from "../../../../data/picasso_lawn_wall.json";
 import frontPatios from "../../../../data/picasso_front_patios.json";
+import cervantesEastDetails from "../../../../data/cervantes_east_details.json";
 import skeleton from "../../../../public/map/skeleton.json";
 import { REGISTRY } from "../../data/registry";
 import {
@@ -608,7 +609,7 @@ function buildLongCarParkWall(mats: X3Mats, batch: (m: Material) => MeshBuilder)
   const tz = WALL_FRAME.az;
   const nx = -WALL_FRAME.cx; // +e road side
   const nz = -WALL_FRAME.cz;
-  for (const s of [-18.0, -14.5, -11.0, -7.5, -4.0]) {
+  for (const s of [-2.5, -3.25, -4.0, -4.75, -5.5]) {
     const [wx, wz] = servicePt(s, thick * 0.5);
     const g = x3Y(wx, wz);
     const y0 = g + 0.16;
@@ -748,7 +749,7 @@ function buildNorthEntrance(mats: X3Mats, batch: (m: Material) => MeshBuilder): 
     copingCap(plaster, a, b, w.thickness + 0.06, ga + w.heights[0], gb + w.heights[1], 0.07);
   }
 
-  // Whitewashed street-name plinth at (-116.38, -59.44): 1.6 x 1.15 x 0.35 m, BLANK plaque
+  // Whitewashed street-name plinth at (-116.38, -59.44): 1.35 x 0.95 x 0.35 m (data/picasso_entrance_details.json), BLANK plaque
   {
     const [px, pz] = entranceDetails.plinth.at as P2;
     const [fnx, fnz] = entranceDetails.plinth.face as P2;
@@ -758,9 +759,9 @@ function buildNorthEntrance(mats: X3Mats, batch: (m: Material) => MeshBuilder): 
     const tx = -nz;
     const tz = nx;
     const g = x3Y(px, pz);
-    const w = 1.6;
-    const h = 1.15;
-    const d = 0.35;
+    const w = entranceDetails.plinth.width; // 1.35 m
+    const h = entranceDetails.plinth.height; // 0.95 m
+    const d = entranceDetails.plinth.depth; // 0.35 m
     orientedSolid(plaster, px, pz, tx, tz, w, d, g - 0.3, g + h, g);
     // Chamfered plaster cap
     orientedSolid(plaster, px, pz, tx, tz, w + 0.08, d + 0.08, g + h, g + h + 0.06, g);
@@ -775,10 +776,61 @@ function buildNorthEntrance(mats: X3Mats, batch: (m: Material) => MeshBuilder): 
       tz,
       nx,
       nz,
-      g + h - 0.28,
-      1.26,
-      0.26,
+      g + h - 0.22,
+      1.1,
+      0.22,
       0.025,
+    );
+  }
+
+  // Whitewashed notice pillar at narrow entry planter's south end (-111.3, -62.75, data/picasso_entrance_details.json), strictly BLANK plaques
+  {
+    const pil = entranceDetails.pillar;
+    const [px, pz] = pil.at as P2;
+    const [fnx, fnz] = pil.face as P2;
+    const fl = Math.hypot(fnx, fnz) || 1;
+    const nx = fnx / fl;
+    const nz = fnz / fl;
+    const tx = -nz;
+    const tz = nx;
+    const gBase = x3Y(px, pz) + 0.22; // seated on narrow entry planter soil
+    const size = pil.size; // 0.45 m
+    const h = pil.height; // 1.70 m
+    orientedSolid(plaster, px, pz, tx, tz, size, size, gBase - 0.5, gBase + h, gBase);
+    // Overhanging white plaster cap
+    orientedSolid(plaster, px, pz, tx, tz, size + 0.08, size + 0.08, gBase + h, gBase + h + 0.06, gBase);
+    // Strictly BLANK upper white notice sheet + lower blank blue plate facing the entry lane
+    const faceX = px + nx * (size * 0.5);
+    const faceZ = pz + nz * (size * 0.5);
+    addBlankPlaque(
+      mats.base.ironBlack,
+      mats.base.ceramicWhite,
+      batch,
+      faceX,
+      faceZ,
+      tx,
+      tz,
+      nx,
+      nz,
+      gBase + h * 0.68,
+      size * 0.72,
+      0.24,
+      0.02,
+    );
+    addBlankPlaque(
+      mats.base.ceramicWhite,
+      mats.disabledBlue,
+      batch,
+      faceX,
+      faceZ,
+      tx,
+      tz,
+      nx,
+      nz,
+      gBase + h * 0.48,
+      size * 0.66,
+      0.14,
+      0.02,
     );
   }
 
@@ -1141,7 +1193,7 @@ function buildBinStore(mats: X3Mats, batch: (m: Material) => MeshBuilder): void 
       );
     }
 
-    // Street-corner fittings: switch box, lamp housing & two vertical white conduit pipes (IMG_3124)
+    // Street-corner fittings: switch box & lamp housing (IMG_3124; conduits sit in inner recess corner recPts[0], ramp owned by ground.ts)
     const pSwitch = along(roadA, roadB, 1.9);
     orientedSolid(
       painted,
@@ -1165,23 +1217,6 @@ function buildBinStore(mats: X3Mats, batch: (m: Material) => MeshBuilder): void 
       roadY + 2.38,
       roadY + 2.52,
     );
-    for (const cOff of [-0.08, 0.04]) {
-      const cx = roadB[0] + ux * cOff + roadNx * (thick * 0.5 + 0.035);
-      const cz = roadB[1] + uz * cOff + roadNz * (thick * 0.5 + 0.035);
-      rod(painted, v3(cx, roadY - 0.1, cz), v3(cx, topY - 0.06, cz), 0.022, 0.022, 8);
-    }
-
-    // Short concrete service ramp NW along long wall up to street door sill
-    const rampA: P2 = [
-      roadA[0] - ux * 2.1 + roadNx * (thick * 0.5 + 0.45),
-      roadA[1] - uz * 2.1 + roadNz * (thick * 0.5 + 0.45),
-    ];
-    const rampB: P2 = [
-      roadA[0] + ux * 0.1 + roadNx * (thick * 0.5 + 0.45),
-      roadA[1] + uz * 0.1 + roadNz * (thick * 0.5 + 0.45),
-    ];
-    const gRampA = x3Y(rampA[0], rampA[1]);
-    wallBlock(concrete, rampA, rampB, 0.85, gRampA - 0.25, gRampA + 0.02, roadY - 0.25, roadY + 0.22);
   }
 
   // White extension wall SW toward formal garden with mounted terracotta wall flowerpots (IMG_3099)
@@ -1270,10 +1305,12 @@ function buildUtilityRow(mats: X3Mats, batch: (m: Material) => MeshBuilder): voi
     wallBlock(plaster, ta, tb, 0.42, gA - 0.3, gA + hTrough, gB - 0.3, gB + hTrough, Math.min(gA, gB));
     // Rounded/beveled projecting lip coping along top edge
     copingCap(plaster, ta, tb, 0.5, gA + hTrough, gB + hTrough, 0.07);
-    // Vertical white conduit on recess wall
-    const cx = a[0] + ux * 1.4 + nx * 0.16;
-    const cz = a[1] + uz * 1.4 + nz * 0.16;
-    rod(painted, v3(cx, gA - 0.1, cz), v3(cx, recTop - 0.05, cz), 0.022, 0.022, 8);
+    // Two parallel vertical white conduit pipes tucked into inner recess corner recPts[0] ([-36.62, 27.39], IMG_3124)
+    for (const nOff of [0.16, 0.22]) {
+      const cx = a[0] + ux * 0.155 + nx * nOff;
+      const cz = a[1] + uz * 0.155 + nz * nOff;
+      rod(painted, v3(cx, gA - 0.1, cz), v3(cx, recTop - 0.04, cz), 0.02, 0.02, 8);
+    }
   }
 
   // Ormazabal electrical substation (top = toB0(1.95)) with brown-tiled cap, maroon louvered doors & arched wire trellis
@@ -1611,36 +1648,6 @@ function buildHotelComplex(mats: X3Mats, batch: (m: Material) => MeshBuilder): v
           yMid + vOff + 0.038,
         );
       }
-    }
-
-    // Two white corrugated utility sheds tucked against the lower-wing SW wall (IMG_3105)
-    for (const tShed of [11.5, 20.0]) {
-      const sx = wa[0] + ux * tShed + nx * 0.92;
-      const sz = wa[1] + uz * tShed + nz * 0.92;
-      const gS = x3Y(sx, sz);
-      const sw = 2.9;
-      const sd = 1.65;
-      const sh = 2.15;
-      orientedSolid(plaster, sx, sz, ux, uz, sw, sd, gS - 0.3, gS + sh, gS);
-      // Sloped corrugated roof ribs
-      for (let r = -4; r <= 4; r++) {
-        const rOff = r * (sw / 9);
-        const ra: P2 = [sx + ux * rOff - nx * (sd * 0.52), sz + uz * rOff - nz * (sd * 0.52)];
-        const rb: P2 = [sx + ux * rOff + nx * (sd * 0.58), sz + uz * rOff + nz * (sd * 0.58)];
-        wallBlock(steel, ra, rb, 0.14, gS + sh + 0.12, gS + sh + 0.18, gS + sh - 0.04, gS + sh + 0.02);
-      }
-      // Closed dark service door
-      orientedSolid(
-        timberDark,
-        sx + nx * (sd * 0.5 + 0.02),
-        sz + nz * (sd * 0.5 + 0.02),
-        ux,
-        uz,
-        0.95,
-        0.04,
-        gS + 0.02,
-        gS + 1.9,
-      );
     }
   }
 
@@ -2014,7 +2021,6 @@ function buildForecourtLandmarks(mats: X3Mats, batch: (m: Material) => MeshBuild
 function buildBeachLaneArchitecture(mats: X3Mats, batch: (m: Material) => MeshBuilder): void {
   const plaster = batch(mats.plaster);
   const terracotta = batch(mats.base.terracotta);
-  const roof = batch(mats.base.roof);
   const concrete = batch(mats.concrete);
   const sandstone = batch(mats.sandstone);
   const ironGreen = batch(mats.base.ironGreen);
@@ -2046,7 +2052,8 @@ function buildBeachLaneArchitecture(mats: X3Mats, batch: (m: Material) => MeshBu
     const tGround = minGroundOf(ring);
     extrudePoly(concrete, concrete, ring, tGround - 0.3, tGround + 0.14);
 
-    // Long white building behind the terrace (registry 6465801UF1366N_part3, h = 3.6 m)
+    // Long white building behind the terrace (registry 6465801UF1366N_part3, h = 3.6 m):
+    // flat white slab roof continuous with cantilevered eaves and clean blank white wall (IMG_2613)
     const host = (skeleton.buildings as unknown as SkelBuilding[]).find((b) => b.id === "6465801UF1366N_part3");
     const backA = ring[3]; // (13.18, 73.74)
     const backB = ring[4]; // (30.52, 93.74)
@@ -2055,11 +2062,9 @@ function buildBeachLaneArchitecture(mats: X3Mats, batch: (m: Material) => MeshBu
 
     if (host) {
       const hMin = minGroundOf(host.ring);
-      extrudePoly(plaster, roof, host.ring, hMin - 0.35, hostRoofY, [], hMin);
-      addTerracottaRoof(roof, terracotta, host.ring, hostRoofY);
+      extrudePoly(plaster, plaster, host.ring, hMin - 0.35, hostRoofY, [], hMin);
     }
 
-    // Recessed shuttered windows along the terrace building wall facing SW into the lane
     const bdx = backB[0] - backA[0];
     const bdz = backB[1] - backA[1];
     const bLen = Math.hypot(bdx, bdz);
@@ -2068,11 +2073,6 @@ function buildBeachLaneArchitecture(mats: X3Mats, batch: (m: Material) => MeshBu
     // Outward SW normal toward beach lane: (-buz, bux)
     const bnx = -buz;
     const bnz = bux;
-    for (let t = 2.6; t < bLen - 2.0; t += 4.6) {
-      const wx = backA[0] + bux * t;
-      const wz = backA[1] + buz * t;
-      addShutteredWindow(mats, batch, wx, wz, bux, buz, bnx, bnz, x3Y(wx, wz) + 1.05, 1.35, 1.35, true);
-    }
 
     // Deep cantilevered white roof eaves (projection 1.8 m) + rhythmic chunky cantilevered concrete beams every 2.6 m (IMG_2613)
     const eavesProj = 1.8;
@@ -2290,11 +2290,21 @@ function buildResidencesOfficeAndPatios(mats: X3Mats, batch: (m: Material) => Me
     const gMin = minGroundOf(ring);
     const gCenter = x3Y(cx, cz);
     const isHighRise = b.floors >= 5;
+    const isCommunityOffice = b.id === "6364501UF1366S_part5";
+    const isCervantesSouthGable = b.id === "6365201UF1366N_part2";
     const h = isHighRise ? clamp(b.floors, 5, 11) * 3.05 : b.floors === 1 ? 3.25 : 6.15;
     const topY = gCenter + h;
     const wallMat = isHighRise ? stuccoWarm : plaster;
 
-    extrudePoly(wallMat, isHighRise ? concrete : roof, ring, gMin - 0.45, topY, b.holes ?? [], gMin);
+    extrudePoly(
+      wallMat,
+      isHighRise ? concrete : isCommunityOffice ? plaster : roof,
+      ring,
+      gMin - 0.45,
+      topY,
+      b.holes ?? [],
+      gMin,
+    );
 
     if (isHighRise) {
       // Multi-storey apartment block north of Calle Bolivia (6366901UF1366N_part1, IMG_3129): parapet + recessed window bands
@@ -2342,11 +2352,26 @@ function buildResidencesOfficeAndPatios(mats: X3Mats, batch: (m: Material) => Me
         }
       }
     } else {
-      addTerracottaRoof(roof, terracotta, ring, topY, b.holes ?? []);
+      const cw = orientRing(ring, true);
+      if (isCommunityOffice) {
+        // Flat white parapet roof matching IMG_3098 (no terracotta pitched roof or eaves)
+        for (let i = 0; i < cw.length; i++) {
+          const a = cw[i];
+          const c = cw[(i + 1) % cw.length];
+          wallBlock(plaster, a, c, 0.28, topY - 0.05, topY + 0.32);
+          copingCap(plaster, a, c, 0.34, topY + 0.32, topY + 0.32, 0.07);
+        }
+      } else {
+        addTerracottaRoof(roof, terracotta, ring, topY, b.holes ?? []);
+      }
 
       // Add shuttered windows & occasional blank plaques on prominent street-facing facades
-      const cw = orientRing(ring, true);
       for (let i = 0; i < cw.length; i++) {
+        // Suppress generic shuttered windows on Community Office porch edge (4->5) and blank 90 MILES SE face (19->20, IMG_3118)
+        if (isCommunityOffice && (i === 4 || i === 19)) continue;
+        // Suppress generic brown shutters & stray blank frame on Cervantes south gable visible in X3B / IMG_3202
+        if (isCervantesSouthGable && (i === 0 || i === 6)) continue;
+
         const a = cw[i];
         const c = cw[(i + 1) % cw.length];
         const dx = c[0] - a[0];
@@ -2391,6 +2416,148 @@ function buildResidencesOfficeAndPatios(mats: X3Mats, batch: (m: Material) => Me
             0.18,
             0.025,
           );
+        }
+      }
+
+      // Photographed Cervantes east south gable wall on 6365201UF1366N_part2 (IMG_3202, IMG_2444, data/cervantes_east_details.json):
+      // recessed dark arched window with black iron grille bars, flush white meter cupboard & vertical white downpipe
+      if (isCervantesSouthGable) {
+        const sg = cervantesEastDetails.southGableWall;
+        const [ax, az] = sg.wallStart as P2;
+        const [bx, bz] = sg.wallEnd as P2;
+        const dx = bx - ax;
+        const dz = bz - az;
+        const len = Math.hypot(dx, dz) || 1;
+        const tx = dx / len;
+        const tz = dz / len;
+        // Outward NNW normal pointing into Calle Miguel de Cervantes
+        const nx = dz / len;
+        const nz = -dx / len;
+        const ironBlack = batch(mats.base.ironBlack);
+        const painted = batch(mats.base.painted);
+        const steel = batch(mats.base.steel);
+
+        // 1. Recessed dark arched window with white arched drip surround, sill & projecting black iron grille
+        const win = sg.window;
+        const wx = lerp(ax, bx, win.t);
+        const wz = lerp(az, bz, win.t);
+        const wG = x3Y(wx, wz);
+        const hw = win.width * 0.5;
+        const ySill = wG + win.sillHeight;
+        const ySpring = wG + win.springHeight;
+        const archRise = win.archTopHeight - win.springHeight;
+        const strips = 10;
+        for (let s = 0; s < strips; s++) {
+          const t0 = -hw + (win.width * s) / strips;
+          const t1 = -hw + (win.width * (s + 1)) / strips;
+          const tm = (t0 + t1) * 0.5;
+          const sw = t1 - t0 + 0.004;
+          const u = tm / hw;
+          const archY = ySpring + archRise * Math.sqrt(Math.max(0, 1 - u * u));
+          orientedSolid(
+            glass,
+            wx + tx * tm + nx * 0.015,
+            wz + tz * tm + nz * 0.015,
+            tx,
+            tz,
+            sw,
+            0.03,
+            ySill + 0.01,
+            archY,
+          );
+          const outerHw = hw + 0.07;
+          const outerU = tm / outerHw;
+          const outerArchY = ySpring + (archRise + 0.08) * Math.sqrt(Math.max(0, 1 - outerU * outerU));
+          orientedSolid(
+            plaster,
+            wx + tx * tm + nx * 0.025,
+            wz + tz * tm + nz * 0.025,
+            tx,
+            tz,
+            sw + 0.012,
+            0.05,
+            archY,
+            outerArchY,
+          );
+        }
+        // White plaster sill ledge
+        orientedSolid(plaster, wx + nx * 0.045, wz + nz * 0.045, tx, tz, win.width + 0.14, 0.09, ySill - 0.05, ySill + 0.01);
+        // Projecting black iron bar grille (vertical + horizontal bars + wall mounting lugs)
+        const barOut = win.grilleDepth;
+        const grilleTop = ySpring + 0.04;
+        for (let v = 0; v < win.verticalBars; v++) {
+          const uOff = lerp(-hw, hw, v / (win.verticalBars - 1));
+          const vx = wx + tx * uOff + nx * barOut;
+          const vz = wz + tz * uOff + nz * barOut;
+          rod(ironBlack, v3(vx, ySill + 0.01, vz), v3(vx, grilleTop, vz), 0.01, 0.01, 6);
+        }
+        for (let hb = 0; hb < win.horizontalBars; hb++) {
+          const hy = lerp(ySill + 0.06, grilleTop - 0.06, hb / (win.horizontalBars - 1));
+          rod(
+            ironBlack,
+            v3(wx - tx * (hw + 0.015) + nx * barOut, hy, wz - tz * (hw + 0.015) + nz * barOut),
+            v3(wx + tx * (hw + 0.015) + nx * barOut, hy, wz + tz * (hw + 0.015) + nz * barOut),
+            0.011,
+            0.011,
+            6,
+          );
+        }
+        for (const side of [-1, 1]) {
+          for (const ly of [ySill + 0.12, grilleTop - 0.1]) {
+            const lx0 = wx + tx * (side * hw);
+            const lz0 = wz + tz * (side * hw);
+            rod(ironBlack, v3(lx0, ly, lz0), v3(lx0 + nx * barOut, ly, lz0 + nz * barOut), 0.009, 0.009, 5);
+          }
+        }
+
+        // 2. Flush white meter cupboard near the NE corner (IMG_3202 left foreground)
+        {
+          const mx = lerp(ax, bx, 0.91);
+          const mz = lerp(az, bz, 0.91);
+          const mG = x3Y(mx, mz);
+          const y0 = mG + 0.44;
+          const y1 = mG + 1.04;
+          // Outer flush white surround frame
+          orientedSolid(painted, mx + nx * 0.011, mz + nz * 0.011, tx, tz, 0.44, 0.022, y0 - 0.01, y1 + 0.01);
+          // Fine recessed shadow groove around door leaf
+          orientedSolid(ironBlack, mx + nx * 0.014, mz + nz * 0.014, tx, tz, 0.38, 0.024, y0 + 0.025, y1 - 0.025);
+          // Flush white inner cupboard door leaf
+          orientedSolid(painted, mx + nx * 0.018, mz + nz * 0.018, tx, tz, 0.35, 0.028, y0 + 0.038, y1 - 0.038);
+          // Small steel latch / keyhole plate
+          orientedSolid(
+            steel,
+            mx - tx * 0.12 + nx * 0.033,
+            mz - tz * 0.12 + nz * 0.033,
+            tx,
+            tz,
+            0.03,
+            0.01,
+            (y0 + y1) * 0.5 - 0.028,
+            (y0 + y1) * 0.5 + 0.028,
+          );
+        }
+
+        // 3. Vertical white rainwater downpipe (IMG_2444 right foreground)
+        {
+          const dp = sg.downpipe;
+          const dpx = lerp(ax, bx, dp.t) + nx * dp.offsetFromWall;
+          const dpz = lerp(az, bz, dp.t) + nz * dp.offsetFromWall;
+          const dpG = x3Y(dpx, dpz);
+          rod(painted, v3(dpx, dpG + dp.bottomHeight, dpz), v3(dpx, dpG + dp.topHeight, dpz), dp.radius, dp.radius, 10);
+          // Eaves hopper collar at top
+          rod(
+            painted,
+            v3(dpx, dpG + dp.topHeight - 0.1, dpz),
+            v3(dpx, dpG + dp.topHeight + 0.02, dpz),
+            dp.radius * 1.15,
+            dp.radius * 1.55,
+            10,
+          );
+          // Pipe-clip rings
+          for (const frac of [0.14, 0.52, 0.88]) {
+            const cy = dpG + lerp(dp.bottomHeight, dp.topHeight, frac);
+            rod(painted, v3(dpx, cy - 0.015, dpz), v3(dpx, cy + 0.015, dpz), dp.radius * 1.18, dp.radius * 1.18, 10);
+          }
         }
       }
     }

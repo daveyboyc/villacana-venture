@@ -6,7 +6,7 @@ import entranceDetails from "../../../../data/picasso_entrance_details.json";
 import forecourt from "../../../../data/picasso_forecourt.json";
 import formalGarden from "../../../../data/picasso_formal_garden.json";
 import serviceFrontage from "../../../../data/picasso_service_frontage.json";
-import { lerp, type P2 } from "../../util/geom";
+import { frameFrom, lerp, toWorld, type P2 } from "../../util/geom";
 import type { MeshBuilder, V3 } from "../../util/mesh";
 import { plantSprays } from "../../util/planting";
 import { mulberry32, range, type Rng } from "../../util/rng";
@@ -18,6 +18,7 @@ import {
   CENTRE_PALM_PITS,
   ISLAND_CENTRE,
   PARKED_CARS,
+  PICASSO_ACCESS_PTS,
   servicePt,
   westLawnPt,
   x3Y,
@@ -25,6 +26,34 @@ import {
 } from "./plan";
 
 const v3 = (x: number, y: number, z: number): Vector3 => new Vector3(x, y, z);
+
+/** Nearest point on a 2D polyline to `(x, z)`. */
+function nearestOnPolyline(x: number, z: number, pts: readonly P2[]): P2 {
+  let best: P2 = pts[0];
+  let bestD2 = Infinity;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [ax, az] = pts[i];
+    const [bx, bz] = pts[i + 1];
+    const dx = bx - ax;
+    const dz = bz - az;
+    const len2 = dx * dx + dz * dz;
+    const t = len2 > 1e-9 ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / len2)) : 0;
+    const px = ax + dx * t;
+    const pz = az + dz * t;
+    const d2 = (x - px) * (x - px) + (z - pz) * (z - pz);
+    if (d2 < bestD2) {
+      bestD2 = d2;
+      best = [px, pz];
+    }
+  }
+  return best;
+}
+
+/** Raised west-lawn surface height matching `ground.ts` (`x3Y(pathC) - 0.03`). */
+function westLawnY(x: number, z: number): number {
+  const [px, pz] = nearestOnPolyline(x, z, PICASSO_ACCESS_PTS);
+  return x3Y(px, pz) - 0.03;
+}
 
 /**
  * Oriented 6-face box in a right-handed horizontal frame:
@@ -141,8 +170,9 @@ function buildTallPalm(
   z: number,
   height: number,
   frondCount = 18,
+  baseY?: number,
 ): void {
-  const groundY = x3Y(x, z);
+  const groundY = baseY ?? x3Y(x, z);
   const leanAng = rng() * Math.PI * 2;
   const leanMag = range(rng, 0.18, 0.52);
   const segs = 11;
@@ -352,15 +382,16 @@ function buildBirdOfParadise(
   x: number,
   z: number,
   scale: number,
+  bedLift = 0,
 ): void {
-  const groundY = x3Y(x, z);
-  const rootBase = v3(x, groundY - 0.14, z);
+  const bedY = x3Y(x, z) + bedLift;
+  const rootBase = v3(x, bedY - 0.14, z);
   const count = 13;
   for (let i = 0; i < count; i++) {
     const a = (i / count) * Math.PI * 2 + range(rng, -0.18, 0.18);
     const spread = range(rng, 0.25, 0.78) * scale;
     const stalkH = range(rng, 0.85, 1.48) * scale;
-    const stalkTop = v3(x + Math.cos(a) * spread, groundY + stalkH, z + Math.sin(a) * spread);
+    const stalkTop = v3(x + Math.cos(a) * spread, bedY + stalkH, z + Math.sin(a) * spread);
     rod(stemGreen, rootBase, stalkTop, 0.022 * scale, 0.012 * scale, 4);
     addLeafBlade(
       leaf,
@@ -391,6 +422,7 @@ function buildClippedHedgeRun(
   bedLift = 0,
   seedMin = 0.14,
   seedMax = 0.38,
+  yFn: (x: number, z: number) => number = x3Y,
 ): void {
   const segCount = closed ? pts.length : pts.length - 1;
   const coreW = width * 0.76;
@@ -417,8 +449,8 @@ function buildClippedHedgeRun(
       const p0z = a[1] + dz * t0;
       const p1x = a[0] + dx * t1;
       const p1z = a[1] + dz * t1;
-      const y0Base = x3Y(p0x, p0z);
-      const y1Base = x3Y(p1x, p1z);
+      const y0Base = yFn(p0x, p0z);
+      const y1Base = yFn(p1x, p1z);
       const hw = coreW * 0.5;
       const bot: [V3, V3, V3, V3] = [
         [p0x - vx * hw, y0Base - 0.12, p0z - vz * hw],
@@ -442,12 +474,12 @@ function buildClippedHedgeRun(
       const t = (k + 0.5) / count;
       const wx = a[0] + dx * t + (rng() - 0.5) * 0.06;
       const wz = a[1] + dz * t + (rng() - 0.5) * 0.06;
-      const gY = x3Y(wx, wz);
+      const gY = yFn(wx, wz);
       const bY = gY + bedLift;
 
-      // Vertical woody stem anchored deep inside soil up to top of hedge
+      // Vertical woody stem anchored inside soil up into the hedge core (never protruding above foliage)
       const stemBase = v3(wx, gY - 0.12, wz);
-      const stemTop = v3(wx, bY + height * range(rng, 0.88, 1.02), wz);
+      const stemTop = v3(wx, bY + height * range(rng, 0.78, 0.88), wz);
       rod(bark, stemBase, stemTop, 0.018, 0.008, 4);
 
       // Crown tuft
@@ -455,9 +487,9 @@ function buildClippedHedgeRun(
         bark,
         leaf,
         rng,
-        stemTop.clone().add(v3(0, -0.08, 0)),
+        stemTop.clone(),
         v3((rng() - 0.5) * 0.4, 0.92, (rng() - 0.5) * 0.4).normalize(),
-        0.14,
+        0.1,
         0.22,
         0.12,
         5,
@@ -504,8 +536,9 @@ function buildBroadleafTree(
   seedMax: number,
   trunkR = 0.24,
   leaderCount = 5,
+  baseY?: number,
 ): void {
-  const groundY = x3Y(x, z);
+  const groundY = baseY ?? x3Y(x, z);
   const crotchH = height * range(rng, 0.34, 0.42);
   const root = v3(x, groundY - 0.18, z);
   const midTrunk = v3(
@@ -563,9 +596,69 @@ function buildBroadleafTree(
   }
 }
 
+/** Smooth multi-segment curved branch/trunk chain using tapered cylindrical segments. */
+function addCurvedLimb(
+  bark: MeshBuilder,
+  pts: readonly Vector3[],
+  radii: readonly number[],
+  sides: number,
+): void {
+  for (let i = 0; i + 1 < pts.length; i++) {
+    rod(bark, pts[i], pts[i + 1], radii[i], radii[i + 1], sides);
+  }
+}
+
+/** Rounded knobby pollard burl head with woody callus lobules and upright pruned twig knuckles. */
+function addPollardBurl(
+  bark: MeshBuilder,
+  rng: Rng,
+  neck: Vector3,
+  axis: Vector3,
+  neckR: number,
+  burlR: number,
+  shootCount: number,
+): void {
+  const dir = axis.clone().normalize();
+  const p0 = neck.clone();
+  const p1 = neck.clone().addScaledVector(dir, 0.11);
+  const p2 = neck.clone().addScaledVector(dir, 0.24);
+  const p3 = neck.clone().addScaledVector(dir, 0.34);
+  const p4 = neck.clone().addScaledVector(dir, 0.4);
+  // Bulbous multi-ring rounded pollard club head (10-sided)
+  rod(bark, p0, p1, neckR, burlR * 0.94, 10);
+  rod(bark, p1, p2, burlR * 0.94, burlR * 1.06, 10);
+  rod(bark, p2, p3, burlR * 1.06, burlR * 0.82, 10);
+  rod(bark, p3, p4, burlR * 0.82, burlR * 0.36, 10);
+
+  // 4 eccentric knobby callus lobules around the burl shoulder for organic gnarled silhouette
+  for (let l = 0; l < 4; l++) {
+    const a = (l / 4) * Math.PI * 2 + range(rng, -0.3, 0.3);
+    const lobBase = p2.clone().add(v3(Math.cos(a) * burlR * 0.35, -0.02, Math.sin(a) * burlR * 0.35));
+    const lobMid = lobBase.clone().add(v3(Math.cos(a) * burlR * 0.58, range(rng, 0.02, 0.08), Math.sin(a) * burlR * 0.58));
+    const lobTip = lobMid.clone().add(v3(Math.cos(a) * burlR * 0.22, 0.04, Math.sin(a) * burlR * 0.22));
+    rod(bark, lobBase, lobMid, burlR * 0.46, burlR * 0.42, 8);
+    rod(bark, lobMid, lobTip, burlR * 0.42, burlR * 0.18, 8);
+  }
+
+  // Short upright 2-segment pruned winter twig knuckles sprouting from the burl crown (IMG_3202)
+  for (let s = 0; s < shootCount; s++) {
+    const a = (s / shootCount) * Math.PI * 2 + range(rng, -0.35, 0.35);
+    const rOff = burlR * range(rng, 0.28, 0.65);
+    const sRoot = p3.clone().add(v3(Math.cos(a) * rOff, range(rng, -0.04, 0.03), Math.sin(a) * rOff));
+    const sLen = range(rng, 0.2, 0.36);
+    const out = range(rng, 0.06, 0.15);
+    const sMid = sRoot.clone().add(v3(Math.cos(a) * out * 0.72, sLen * 0.52, Math.sin(a) * out * 0.72));
+    const sTip = sMid.clone().add(v3(Math.cos(a) * out * 0.28, sLen * 0.48, Math.sin(a) * out * 0.28));
+    const rBase = range(rng, 0.026, 0.036);
+    rod(bark, sRoot, sMid, rBase, rBase * 0.66, 8);
+    rod(bark, sMid, sTip, rBase * 0.66, rBase * 0.34, 6);
+  }
+}
+
 /**
  * Iconic Cervantes east mouth bare-forked pollarded tree (`IMG_3202`):
- * h = 4.4 m gnarled rough dark bark trunk with 4 thick forked pollard stubs and gnarled knuckles.
+ * 12-sided subtly curved, organically flared gnarly trunk with root buttresses,
+ * multi-segment bent boughs, rounded knobby pollard burls, and upright winter twig knuckles.
  */
 function buildCervantesPollardedTree(
   bark: MeshBuilder,
@@ -574,39 +667,87 @@ function buildCervantesPollardedTree(
   z: number,
 ): void {
   const groundY = x3Y(x, z);
-  const root = v3(x, groundY - 0.18, z);
-  const bend1 = v3(x + 0.08, groundY + 1.15, z - 0.05);
-  const crotch = v3(x - 0.04, groundY + 2.32, z + 0.04);
+  const pt = (dx: number, dy: number, dz: number): Vector3 => v3(x + dx, groundY + dy, z + dz);
 
-  rod(bark, root, bend1, 0.25, 0.21, 9);
-  rod(bark, bend1, crotch, 0.21, 0.19, 9);
-  // Gnarled crotch boss
-  rod(bark, crotch.clone().add(v3(0, -0.14, 0)), crotch.clone().add(v3(0, 0.14, 0)), 0.21, 0.23, 8);
+  // 1. Subtly curved, organically flared 12-sided gnarly trunk
+  const trunkPts = [
+    pt(0.0, -0.18, 0.0),
+    pt(0.015, 0.18, -0.01),
+    pt(0.045, 0.68, -0.028),
+    pt(0.055, 1.24, -0.018),
+    pt(0.018, 1.76, 0.016),
+    pt(-0.022, 2.16, 0.028),
+  ];
+  const trunkRadii = [0.295, 0.232, 0.204, 0.196, 0.208, 0.236];
+  addCurvedLimb(bark, trunkPts, trunkRadii, 12);
 
-  // 4 thick forked pollard stubs with gnarled terminal knuckles (exact bare silhouette in IMG_3202)
-  const stubAngles = [0.25, 1.85, 3.35, 4.95];
-  const stubHeights = [4.35, 3.92, 4.18, 3.74];
-  for (let i = 0; i < 4; i++) {
-    const a = stubAngles[i];
-    const spread = 0.62 + rng() * 0.22;
-    const mid = crotch
-      .clone()
-      .add(v3(Math.cos(a) * spread * 0.55, (stubHeights[i] - 2.32) * 0.55, Math.sin(a) * spread * 0.55));
-    const knuckle = v3(x + Math.cos(a) * spread, groundY + stubHeights[i] - 0.28, z + Math.sin(a) * spread);
-    rod(bark, crotch, mid, 0.14, 0.115, 8);
-    rod(bark, mid, knuckle, 0.115, 0.095, 7);
-
-    // Gnarled pollard knuckle swelling
-    const kTop = knuckle.clone().add(v3(Math.cos(a) * 0.06, 0.22, Math.sin(a) * 0.06));
-    rod(bark, knuckle, kTop, 0.125, 0.105, 7);
-
-    // 2 short forked winter stubs emerging from each gnarled knuckle
-    for (const sgn of [-1, 1] as const) {
-      const fa = a + sgn * 0.52;
-      const tip = kTop.clone().add(v3(Math.cos(fa) * 0.34, 0.32 + rng() * 0.18, Math.sin(fa) * 0.34));
-      rod(bark, kTop, tip, 0.068, 0.032, 6);
-    }
+  // Fluted root-flare buttresses gripping the lawn cleanly
+  for (let r = 0; r < 5; r++) {
+    const a = (r / 5) * Math.PI * 2 + range(rng, -0.22, 0.22);
+    const rBot = pt(Math.cos(a) * 0.24, -0.16, Math.sin(a) * 0.24);
+    const rMid = pt(Math.cos(a) * 0.17, 0.12, Math.sin(a) * 0.17);
+    const rTop = pt(Math.cos(a) * 0.09, 0.44, Math.sin(a) * 0.09);
+    rod(bark, rBot, rMid, 0.105, 0.082, 8);
+    rod(bark, rMid, rTop, 0.082, 0.036, 8);
   }
+
+  // Gnarled crotch boss + small healed side knot seen in IMG_3202
+  const crotch = trunkPts[trunkPts.length - 1];
+  rod(bark, crotch.clone().add(v3(0, -0.14, 0)), crotch.clone().add(v3(0, 0.16, 0)), 0.228, 0.21, 12);
+  rod(bark, pt(-0.1, 1.88, 0.06), pt(-0.24, 1.98, 0.11), 0.078, 0.054, 8);
+  rod(bark, pt(-0.24, 1.98, 0.11), pt(-0.28, 2.02, 0.12), 0.054, 0.026, 8);
+
+  // 2. Multi-segment bent primary & secondary pollard boughs (10-sided)
+  // Arm 1: tall dominant right-leaning upright bough (h ~ 4.35 m)
+  const arm1 = [
+    crotch.clone().add(v3(0.04, -0.02, -0.02)),
+    pt(0.22, 2.66, -0.14),
+    pt(0.39, 3.18, -0.26),
+    pt(0.46, 3.66, -0.33),
+    pt(0.45, 4.02, -0.34),
+  ];
+  addCurvedLimb(bark, arm1, [0.155, 0.138, 0.122, 0.114, 0.122], 10);
+  addPollardBurl(bark, rng, arm1[4], v3(0.06, 1.0, -0.05), 0.122, 0.175, 5);
+
+  // Arm 2: tall left-centre curving upright bough (h ~ 4.25 m)
+  const arm2 = [
+    crotch.clone().add(v3(-0.04, -0.02, 0.02)),
+    pt(-0.24, 2.62, 0.14),
+    pt(-0.38, 3.16, 0.25),
+    pt(-0.44, 3.64, 0.3),
+    pt(-0.41, 3.96, 0.29),
+  ];
+  addCurvedLimb(bark, arm2, [0.15, 0.132, 0.118, 0.11, 0.118], 10);
+  addPollardBurl(bark, rng, arm2[4], v3(-0.08, 1.0, 0.06), 0.118, 0.17, 5);
+
+  // Arm 3: lower sweeping outer-left elbow bough branching off Arm 2 (IMG_3202 left silhouette)
+  const arm3 = [
+    arm2[1].clone(),
+    pt(-0.56, 2.78, 0.34),
+    pt(-0.79, 3.06, 0.47),
+    pt(-0.84, 3.44, 0.49),
+  ];
+  addCurvedLimb(bark, arm3, [0.115, 0.098, 0.09, 0.096], 10);
+  addPollardBurl(bark, rng, arm3[3], v3(-0.18, 0.98, 0.12), 0.096, 0.145, 4);
+
+  // Arm 4: high outer-right forked arm branching off Arm 1 (IMG_3202 right twin head)
+  const arm4 = [
+    arm1[2].clone(),
+    pt(0.62, 3.36, -0.18),
+    pt(0.77, 3.64, -0.1),
+  ];
+  addCurvedLimb(bark, arm4, [0.108, 0.092, 0.098], 10);
+  addPollardBurl(bark, rng, arm4[2], v3(0.28, 0.95, 0.14), 0.098, 0.148, 4);
+
+  // Arm 5: back-depth curving bough for full 3D silhouette from all angles
+  const arm5 = [
+    crotch.clone().add(v3(-0.02, 0.02, -0.04)),
+    pt(-0.08, 2.74, -0.34),
+    pt(-0.14, 3.28, -0.56),
+    pt(-0.12, 3.7, -0.62),
+  ];
+  addCurvedLimb(bark, arm5, [0.128, 0.11, 0.098, 0.104], 10);
+  addPollardBurl(bark, rng, arm5[3], v3(-0.04, 0.98, -0.18), 0.104, 0.15, 4);
 }
 
 /**
@@ -677,9 +818,11 @@ function buildNorfolkPine(
 
 /**
  * Tapered Mediterranean cypress spire rooted `-0.18 m` into soil (`IMG_3125`, `3129`).
+ * Built from a dense dark-green tapered foliage core cloaked in overlapping cypress leaf plumes
+ * with zero exposed bark sticks poking above the hedge crown.
  */
 function buildCypressSpire(
-  bark: MeshBuilder,
+  core: MeshBuilder,
   leaf: MeshBuilder,
   rng: Rng,
   x: number,
@@ -688,35 +831,51 @@ function buildCypressSpire(
   radius: number,
 ): void {
   const groundY = x3Y(x, z);
-  const base = v3(x, groundY - 0.18, z);
-  const tip = v3(x + range(rng, -0.06, 0.06), groundY + height, z + range(rng, -0.06, 0.06));
-  rod(bark, base, tip, 0.09, 0.02, 5);
+  const leanX = range(rng, -0.05, 0.05);
+  const leanZ = range(rng, -0.05, 0.05);
 
-  const tiers = 7;
+  // Tapered dark-green foliage core volume (never exposes a bare pole above the crown)
+  const coreFracs = [0.0, 0.22, 0.46, 0.68, 0.84, 0.93];
+  const coreRadii = [0.64, 0.72, 0.64, 0.48, 0.26, 0.07];
+  let prev = v3(x, groundY - 0.18, z);
+  for (let i = 1; i < coreFracs.length; i++) {
+    const f = coreFracs[i];
+    const next = v3(x + leanX * f, groundY + height * f, z + leanZ * f);
+    rod(core, prev, next, radius * coreRadii[i - 1], radius * coreRadii[i], 7);
+    prev = next;
+  }
+
+  // Dense multi-tier upright & gently splayed cypress foliage sprays cloaking the full spire
+  const tiers = 9;
   for (let t = 0; t < tiers; t++) {
-    const frac = 0.12 + (t / (tiers - 1)) * 0.84;
+    const frac = 0.1 + (t / (tiers - 1)) * 0.84;
     const wy = groundY + height * frac;
-    const env = Math.sin(Math.min(1, frac * 1.05) * Math.PI) * 0.65 + (1 - frac) * 0.55;
-    const rTier = radius * Math.max(0.22, env);
-    const branches = t < 5 ? 4 : 3;
-    for (let k = 0; k < branches; k++) {
-      const a = t * 1.15 + (k / branches) * Math.PI * 2 + range(rng, -0.25, 0.25);
-      const anchor = v3(x, wy, z);
-      const dir = v3(Math.cos(a) * rTier, 0.38 + rng() * 0.25, Math.sin(a) * rTier).normalize();
-      addFoliageTuft(
-        bark,
-        leaf,
-        rng,
-        anchor,
-        dir,
-        rTier * 0.85,
-        0.48,
-        0.24,
-        5,
-        0.08,
-        0.32,
-      );
+    const cx = x + leanX * frac;
+    const cz = z + leanZ * frac;
+    const env = Math.sin(Math.min(1, frac * 1.04) * Math.PI) * 0.64 + (1 - frac) * 0.48;
+    const rTier = radius * Math.max(0.16, env);
+    const sprays = t < 6 ? 6 : 5;
+    for (let k = 0; k < sprays; k++) {
+      const a = t * 1.18 + (k / sprays) * Math.PI * 2 + range(rng, -0.22, 0.22);
+      const anchor = v3(cx + Math.cos(a) * rTier * 0.52, wy, cz + Math.sin(a) * rTier * 0.52);
+      for (let b = 0; b < 3; b++) {
+        const ba = a + (b - 1) * 0.42 + range(rng, -0.15, 0.15);
+        const bLen = lerp(0.54, 0.34, frac) * range(rng, 0.84, 1.18);
+        const bWid = lerp(0.24, 0.16, frac) * range(rng, 0.85, 1.15);
+        const rise = bLen * range(rng, 0.58, 0.92);
+        const sag = bLen * range(rng, 0.08, 0.22);
+        addLeafBlade(leaf, anchor, ba, bLen, bWid, rise, sag, range(rng, 0.08, 0.34));
+      }
     }
+  }
+
+  // Soft flame-shaped cypress foliage apex plume (pure foliage, zero bare twigs)
+  const apexBase = v3(x + leanX * 0.92, groundY + height * 0.9, z + leanZ * 0.92);
+  for (let p = 0; p < 8; p++) {
+    const a = p * 2.39996 + rng() * 0.35;
+    const root = apexBase.clone().add(v3(Math.cos(a) * 0.06, range(rng, -0.06, 0.14), Math.sin(a) * 0.06));
+    const len = range(rng, 0.34, 0.52);
+    addLeafBlade(leaf, root, a, len, range(rng, 0.15, 0.22), len * range(rng, 0.78, 1.05), len * 0.12, range(rng, 0.1, 0.34));
   }
 }
 
@@ -805,6 +964,7 @@ function buildBarrier(
   batch: (mat: Material) => MeshBuilder,
   pivot: P2,
   restPost: P2,
+  raisedAngleDeg = 0,
 ): void {
   const white = batch(mats.base.painted);
   const red = batch(mats.base.lifeRing);
@@ -835,17 +995,46 @@ function buildBarrier(
     8,
   );
 
-  // Red-and-white striped boom arm resting cleanly at h = 0.95 m
+  // Red-and-white striped boom arm: closed horizontally at h = 0.95 m or raised upward at `raisedAngleDeg`
   const vx = -uz;
   const vz = ux;
   const armOffset = 0.21;
   const armStart = v3(pivot[0] + vx * armOffset + ux * 0.05, pivY + 0.95, pivot[1] + vz * armOffset + uz * 0.05);
   const armEnd = v3(restPost[0] + vx * armOffset - ux * 0.02, restY + 0.95, restPost[1] + vz * armOffset - uz * 0.02);
   const armLen = armStart.distanceTo(armEnd);
-  const armCx = (armStart.x + armEnd.x) * 0.5;
-  const armCz = (armStart.z + armEnd.z) * 0.5;
-  const armY = (armStart.y + armEnd.y) * 0.5;
-  obox6(stripe, armCx, armCz, ux, uz, -armLen * 0.5, armLen * 0.5, -0.024, 0.024, armY - 0.045, armY + 0.045);
+  if (raisedAngleDeg > 0) {
+    const hubX = pivot[0] + vx * armOffset;
+    const hubY = pivY + 0.95;
+    const hubZ = pivot[1] + vz * armOffset;
+    const rad = (raisedAngleDeg * Math.PI) / 180;
+    const cosA = Math.cos(rad);
+    const sinA = Math.sin(rad);
+    const armPt = (a: number, h: number, s: number): V3 => [
+      hubX + ux * (a * cosA - h * sinA) + vx * s,
+      hubY + a * sinA + h * cosA,
+      hubZ + uz * (a * cosA - h * sinA) + vz * s,
+    ];
+    frustum(
+      stripe,
+      [
+        armPt(-0.04, -0.045, -0.024),
+        armPt(armLen, -0.045, -0.024),
+        armPt(armLen, -0.045, 0.024),
+        armPt(-0.04, -0.045, 0.024),
+      ],
+      [
+        armPt(-0.04, 0.045, -0.024),
+        armPt(armLen, 0.045, -0.024),
+        armPt(armLen, 0.045, 0.024),
+        armPt(-0.04, 0.045, 0.024),
+      ],
+    );
+  } else {
+    const armCx = (armStart.x + armEnd.x) * 0.5;
+    const armCz = (armStart.z + armEnd.z) * 0.5;
+    const armY = (armStart.y + armEnd.y) * 0.5;
+    obox6(stripe, armCx, armCz, ux, uz, -armLen * 0.5, armLen * 0.5, -0.024, 0.024, armY - 0.045, armY + 0.045);
+  }
 
   // Red steel square rest post with bolted steel baseplate, V-cradle fork & black photocell box
   const rx = restPost[0] + vx * armOffset;
@@ -1092,7 +1281,7 @@ function buildWheeledBin(
     [pt(-hw + 0.02, height - 0.16, -hd + 0.02), pt(hw - 0.02, height - 0.16, -hd + 0.02), pt(hw - 0.02, height - 0.16, hd - 0.02), pt(-hw + 0.02, height - 0.16, hd - 0.02)],
   );
   // Moulded upper collar rim & slightly domed hinged lid
-  obox6(body, x, z, ux, uz, -hw - 0.02, hw + 0.02, -hd - 0.02, hd + 0.02, height - 0.16, height - 0.08);
+  obox6(body, x, z, ux, uz, -hw - 0.02, hw + 0.02, -hd - 0.02, hd + 0.02, baseY + height - 0.16, baseY + height - 0.08);
   frustum(
     body,
     [pt(-hw, height - 0.08, -hd), pt(hw, height - 0.08, -hd), pt(hw, height - 0.08, hd), pt(-hw, height - 0.08, hd)],
@@ -1109,7 +1298,7 @@ function buildWheeledBin(
       6,
     );
   }
-  obox6(dark, x, z, ux, uz, -hw * 0.6, hw * 0.6, hd + 0.01, hd + 0.05, height - 0.14, height - 0.1);
+  obox6(dark, x, z, ux, uz, -hw * 0.6, hw * 0.6, hd + 0.01, hd + 0.05, baseY + height - 0.14, baseY + height - 0.1);
 }
 
 /**
@@ -1449,8 +1638,9 @@ export function buildX3PlantingAndProps(
     // West-strip trees along the raised picasso-access west lawn (picasso_car_park_details.json)
     for (const item of carParkDetails.westStripTrees.items) {
       const [tx, tz] = item.at as P2;
+      const lawnY = westLawnY(tx, tz);
       if (item.kind === "palm") {
-        buildTallPalm(palmBark, stemGreen, leaf, rng, tx, tz, 9.4 * item.scale, 16);
+        buildTallPalm(palmBark, stemGreen, leaf, rng, tx, tz, 9.4 * item.scale, 16, lawnY);
       } else {
         buildBroadleafTree(
           bark,
@@ -1464,11 +1654,12 @@ export function buildX3PlantingAndProps(
           0.64,
           0.19,
           4,
+          lawnY,
         );
       }
     }
 
-    // Clipped low hedges along the picasso-access west lawn (clear of Cervantes gap s = 74.5..78.5)
+    // Clipped low hedges along the raised picasso-access west lawn (clear of Cervantes gap s = 74.5..78.5)
     for (const [s0, s1] of [
       [10, 24],
       [32, 46],
@@ -1484,9 +1675,10 @@ export function buildX3PlantingAndProps(
         0.55,
         0.65,
         false,
-        0.04,
+        0.0,
         0.16,
         0.38,
+        westLawnY,
       );
     }
   }
@@ -1537,14 +1729,14 @@ export function buildX3PlantingAndProps(
         );
       }
 
-      // Layered tapered cypress spires rooted along the hedge line
+      // Layered tapered cypress spires rooted along the hedge line (lush foliage, zero bare sticks)
       const step = 1.85;
       const count = Math.max(1, Math.round(span / step));
       for (let i = 0; i < count; i++) {
         const s = lerp(sStart + 0.7, sEnd - 0.7, count > 1 ? i / (count - 1) : 0.5);
         const [cx, cz] = servicePt(s, hedgeE + range(rng, -0.18, 0.18));
         const h = range(rng, 4.5, 6.0);
-        buildCypressSpire(bark, leaf, rng, cx, cz, h, range(rng, 0.72, 0.94));
+        buildCypressSpire(core, leaf, rng, cx, cz, h, range(rng, 0.72, 0.94));
       }
     };
 
@@ -1602,7 +1794,7 @@ export function buildX3PlantingAndProps(
 
     // Tall Washingtonia palms rising behind the long white car-park wall (IMG_3124/3125/3129)
     const [gpX, gpZ] = [-100.4, -70.6];
-    buildTallPalm(palmBark, stemGreen, leaf, rng, gpX, gpZ, 11.2, 18);
+    buildTallPalm(palmBark, stemGreen, leaf, rng, gpX, gpZ, 11.2, 18, x3Y(gpX, gpZ) + 0.195);
     const [bwp1X, bwp1Z] = servicePt(2.6, -5.6);
     const [bwp2X, bwp2Z] = servicePt(8.2, -4.4);
     buildTallPalm(palmBark, stemGreen, leaf, rng, bwp1X, bwp1Z, 11.8, 18);
@@ -1701,7 +1893,8 @@ export function buildX3PlantingAndProps(
     const [yucX, yucZ] = formalGarden.parterre.nwCorner.yuccaAt as P2;
     buildYucca(bark, leaf, rng, yucX, yucZ, 0.72);
 
-    // Curving clipped boxwood border hedge framing the south-end fan-palm beds (IMG_3098/3194)
+    // Curving clipped boxwood border hedge framing the south-end fan-palm beds (+0.18 m soil beds, IMG_3098/3194)
+    const southBedLift = 0.18;
     buildClippedHedgeRun(
       core,
       bark,
@@ -1716,28 +1909,28 @@ export function buildX3PlantingAndProps(
       0.58,
       0.64,
       false,
-      0.0,
+      southBedLift,
       0.14,
       0.38,
     );
 
-    // South-end bed planting: fan palms, bird-of-paradise, tall palms & iconic 13.5 m Norfolk Island Pine
+    // South-end bed planting: fan palms, bird-of-paradise, tall palms (+0.18 m soil beds) & 13.5 m Norfolk Island Pine
     for (const p of carParkDetails.southEnd.plants) {
       const [px, pz] = p.at as P2;
       if (p.kind === "norfolk_pine") {
         buildNorfolkPine(bark, leaf, rng, px, pz, 13.5);
       } else if (p.kind === "fan_palm") {
-        buildFanPalm(palmBark, stemGreen, leaf, rng, px, pz, p.scale);
+        buildFanPalm(palmBark, stemGreen, leaf, rng, px, pz, p.scale, southBedLift);
       } else if (p.kind === "bird_of_paradise") {
-        buildBirdOfParadise(stemGreen, leaf, rng, px, pz, p.scale);
+        buildBirdOfParadise(stemGreen, leaf, rng, px, pz, p.scale, southBedLift);
       } else {
-        buildTallPalm(palmBark, stemGreen, leaf, rng, px, pz, 9.2 * p.scale, 16);
+        buildTallPalm(palmBark, stemGreen, leaf, rng, px, pz, 9.2 * p.scale, 16, x3Y(px, pz) + southBedLift);
       }
     }
 
     // Extra yucca rosettes in south-end beds
-    buildYucca(bark, leaf, rng, -52.6, 34.8, 0.85);
-    buildYucca(bark, leaf, rng, -47.2, 32.4, 0.78);
+    buildYucca(bark, leaf, rng, -52.6, 34.8, 0.85, 0.08);
+    buildYucca(bark, leaf, rng, -47.2, 32.4, 0.78, southBedLift);
 
     // Courtyard shade tree, tall office palm & 4 fan palms along pool building north wall
     const ct = formalGarden.courtyard;
@@ -1867,25 +2060,23 @@ export function buildX3PlantingAndProps(
       0.34,
     );
 
-    // Flowering shrub in low white planter under fire-hose box (IMG_3099/3100)
+    // Flowering shrub rooted in the low white planter box built by architecture.ts (IMG_3099/3100)
     const pl = serviceFrontage.binStoreDetails.front.planter;
-    const [plx, plz] = binWallPt(pl.t, 0.38);
-    const plY = x3Y(plx, plz);
-    obox6(batch(mats.plaster), plx, plz, bfUx, bfUz, -pl.length * 0.5, pl.length * 0.5, -pl.depth * 0.5, pl.depth * 0.5, plY - 0.08, plY + pl.height);
-    plants.shrub(v3(plx, plY + pl.height - 0.12, plz), 9.1, pl.plantHeight, 0.42, 1.24);
+    const [plx, plz] = binWallPt(pl.t, 0.375);
+    plants.shrub(v3(plx, wallBaseY + 0.42, plz), 9.1, pl.plantHeight, 0.42, 1.24);
   }
 
   // =========================================================================
   // 5. STREET FURNITURE & VEHICLES
   // =========================================================================
   {
-    // 5a. North entrance entry & exit barriers + bollard + plinth lantern (IMG_3131)
+    // 5a. North entrance entry barrier (closed at h = 0.95 m) & exit barrier (raised open at 68 deg) + bollard + plinth lantern (IMG_3131)
     const [entryB, exitB] = carPark.barriers;
-    buildBarrier(mats, batch, entryB.pivot as P2, entryB.restPost as P2);
+    buildBarrier(mats, batch, entryB.pivot as P2, entryB.restPost as P2, 0);
     if (entryB.bollard) {
       buildRedWhiteBollard(mats, batch, entryB.bollard[0], entryB.bollard[1], 0.87);
     }
-    buildBarrier(mats, batch, exitB.pivot as P2, exitB.restPost as P2);
+    buildBarrier(mats, batch, exitB.pivot as P2, exitB.restPost as P2, 68);
 
     const [plLanX, plLanZ] = entranceDetails.lantern.at as P2;
     buildLanternPost(mats, batch, plLanX, plLanZ, 3.55, 0.05);
@@ -1903,17 +2094,32 @@ export function buildX3PlantingAndProps(
       );
     }
 
-    // North entrance gatehouse island & narrow planter planting (IMG_3131)
+    // North entrance gatehouse island (+0.195 m lawn) & narrow entry planter (+0.22 m soil) planting (IMG_3131)
+    const gatehouseLawnLift = 0.195;
+    const entryPlanterLift = 0.22;
     for (const ep of entranceDetails.planting) {
       const [ex, ez] = ep.at as P2;
       if (ep.kind === "bird_of_paradise") {
-        buildBirdOfParadise(stemGreen, leaf, rng, ex, ez, ep.scale);
+        buildBirdOfParadise(stemGreen, leaf, rng, ex, ez, ep.scale, gatehouseLawnLift);
       } else if (ep.kind === "cycad") {
-        buildFanPalm(palmBark, stemGreen, leaf, rng, ex, ez, ep.scale * 0.65);
+        buildFanPalm(palmBark, stemGreen, leaf, rng, ex, ez, ep.scale * 0.65, gatehouseLawnLift);
       } else if (ep.kind === "feathery_tree") {
-        buildBroadleafTree(bark, leaf, rng, ex, ez, 5.4 * ep.scale, 2.3 * ep.scale, 0.32, 0.68, 0.17, 4);
+        buildBroadleafTree(
+          bark,
+          leaf,
+          rng,
+          ex,
+          ez,
+          5.4 * ep.scale,
+          2.3 * ep.scale,
+          0.32,
+          0.68,
+          0.17,
+          4,
+          x3Y(ex, ez) + gatehouseLawnLift,
+        );
       } else if (ep.kind === "bougainvillea") {
-        plants.shrub(v3(ex, x3Y(ex, ez) - 0.1, ez), ex, 1.2 * ep.scale, 0.85 * ep.scale, 1.28);
+        plants.shrub(v3(ex, x3Y(ex, ez) + entryPlanterLift - 0.04, ez), ex, 1.2 * ep.scale, 0.85 * ep.scale, 1.28);
       }
     }
 
@@ -1923,10 +2129,14 @@ export function buildX3PlantingAndProps(
     }
 
     // 5c. South bays & formal garden furniture (IMG_3097, 3098, 3184)
-    // Blue wheelchair parking sign on steel post (-54.2, 26.8), facing NW into car park
-    buildWheelchairSign(mats, batch, -54.2, 26.8, -0.52, -0.85);
-    // Red-and-white striped bollard (-50.2, 27.9)
-    buildRedWhiteBollard(mats, batch, -50.2, 27.9, 0.87);
+    const [sr0, sr1] = carPark.southRow.points as [P2, P2];
+    const southFrame = frameFrom(sr0, [sr1[0] - sr0[0], sr1[1] - sr0[1]]);
+    // Blue wheelchair sign on steel post at east/left edge of accessible bay (s = 6.35, c = 2.05), facing NNW into car park
+    const [wcX, wcZ] = toWorld(southFrame, 6.35, 2.05);
+    buildWheelchairSign(mats, batch, wcX, wcZ, -southFrame.cx, -southFrame.cz);
+    // Red-and-white striped bollard at west/right edge past kerb ramp (s = 1.45, c = 2.05)
+    const [bolX, bolZ] = toWorld(southFrame, 1.45, 2.05);
+    buildRedWhiteBollard(mats, batch, bolX, bolZ, 0.87);
     // Timber-and-iron park bench at formalGarden benchAt (-42.2, 39.8), facing WSW toward office walk
     const [benchX, benchZ] = formalGarden.parterre.nwCorner.benchAt as P2;
     buildParkBench(mats, batch, benchX, benchZ, -0.85, 0.52);

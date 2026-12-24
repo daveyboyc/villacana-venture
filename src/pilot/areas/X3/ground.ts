@@ -591,6 +591,10 @@ export function buildX3Ground(
     const cervHalfW = (s: number): number =>
       s <= 134 ? 0.95 : lerp(0.95, 1.95, smooth(134, 140.5, s));
 
+    // Lift Cervantes octagon paving +0.006 m above MAIN_PARKING_RING asphalt (s = 135..140.5) & Picasso path (+0.003),
+    // ramping smoothly from 0 at the E1 s = 123 seam so E1 meets X3 flush.
+    const paveLift = (s: number): number => lerp(0.0, 0.006, smooth(123.0, 124.2, s));
+
     const cervV = (s: number, o: number, dy = 0): V3 => {
       const [x, z] = cervantesPt(s, o);
       return [x, x3Y(x, z) + dy, z];
@@ -605,38 +609,55 @@ export function buildX3Ground(
       const s1 = lerp(sStart, sEnd, (i + 1) / nSeg);
       const w0 = cervHalfW(s0);
       const w1 = cervHalfW(s1);
+      const ly0 = paveLift(s0);
+      const ly1 = paveLift(s1);
       // Left half (-w..0) and right half (0..+w) so centreline follows x3Y cleanly.
-      upQuad(tileMesh, cervV(s0, -w0), cervV(s0, 0), cervV(s1, 0), cervV(s1, -w1));
-      upQuad(tileMesh, cervV(s0, 0), cervV(s0, w0), cervV(s1, w1), cervV(s1, 0));
+      upQuad(tileMesh, cervV(s0, -w0, ly0), cervV(s0, 0, ly0), cervV(s1, 0, ly1), cervV(s1, -w1, ly1));
+      upQuad(tileMesh, cervV(s0, 0, ly0), cervV(s0, w0, ly0), cervV(s1, w1, ly1), cervV(s1, 0, ly1));
       // Closed side skirts under the paving edges.
-      const l0 = cervV(s0, -w0);
-      const l1 = cervV(s1, -w1);
-      const r0 = cervV(s0, w0);
-      const r1 = cervV(s1, w1);
+      const l0 = cervV(s0, -w0, ly0);
+      const l1 = cervV(s1, -w1, ly1);
+      const r0 = cervV(s0, w0, ly0);
+      const r1 = cervV(s1, w1, ly1);
       tileMesh.quad([l1[0], l1[1] - 0.16, l1[2]], [l0[0], l0[1] - 0.16, l0[2]], l0, l1);
       tileMesh.quad([r0[0], r0[1] - 0.16, r0[2]], [r1[0], r1[1] - 0.16, r1[2]], r1, r0);
     }
-
-    // Transverse cobbled/aggregate pebble bands at s = 132.5 and s = 135.5 (IMG_3202).
-    for (const bs of [132.5, 135.5]) {
-      const hw = cervHalfW(bs);
-      upSlab(
-        stoneMesh,
-        [
-          cervV(bs - 0.12, -hw, 0.006),
-          cervV(bs - 0.12, hw, 0.006),
-          cervV(bs + 0.12, hw, 0.006),
-          cervV(bs + 0.12, -hw, 0.006),
-        ],
-        0.04,
-      );
+    // Closed east threshold cap at s = 140.5 down into the car-park asphalt.
+    {
+      const wEnd = cervHalfW(sEnd);
+      const lyEnd = paveLift(sEnd);
+      const eL = cervV(sEnd, -wEnd, lyEnd);
+      const eR = cervV(sEnd, wEnd, lyEnd);
+      tileMesh.quad([eR[0], eR[1] - 0.08, eR[2]], [eL[0], eL[1] - 0.08, eL[2]], eL, eR);
     }
 
-    // Three flush rectangular inspection hatches (iron frame + concrete lid, IMG_3202).
-    const hatches: { s: number; o: number; ls: number; lo: number }[] = [
-      { s: 126.8, o: 0.32, ls: 0.44, lo: 0.36 },
-      { s: 130.6, o: -0.28, ls: 0.48, lo: 0.38 },
-      { s: 133.6, o: 0.22, ls: 0.44, lo: 0.36 },
+    // Two full-width dark cobbled pebble bands at s = 134.15 (lane mouth) and s = 135.85 (across junction) (IMG_3202, data/cervantes_east_details.json).
+    const pebbleBands: { s0: number; s1: number; o0: number; o1: number; segs: number }[] = [
+      { s0: 134.02, s1: 134.28, o0: -0.95, o1: 0.95, segs: 2 },
+      { s0: 135.7, s1: 136.0, o0: -2.0, o1: 1.8, segs: 4 },
+    ];
+    for (const band of pebbleBands) {
+      for (let k = 0; k < band.segs; k++) {
+        const oa = lerp(band.o0, band.o1, k / band.segs);
+        const ob = lerp(band.o0, band.o1, (k + 1) / band.segs);
+        upSlab(
+          stoneMesh,
+          [
+            cervV(band.s0, oa, 0.011),
+            cervV(band.s0, ob, 0.011),
+            cervV(band.s1, ob, 0.011),
+            cervV(band.s1, oa, 0.011),
+          ],
+          0.04,
+        );
+      }
+    }
+
+    // Paired rectangular cast-iron & concrete inspection covers at s = 135.25 + lane iron cover at s = 132.4 (IMG_3202, data/cervantes_east_details.json).
+    const hatches: { s: number; o: number; ls: number; lo: number; kind: "iron" | "concrete" }[] = [
+      { s: 135.25, o: 0.28, ls: 0.65, lo: 0.42, kind: "iron" },
+      { s: 135.25, o: -0.35, ls: 0.56, lo: 0.34, kind: "concrete" },
+      { s: 132.4, o: -0.15, ls: 0.38, lo: 0.38, kind: "iron" },
     ];
     for (const h of hatches) {
       const hs = h.ls * 0.5;
@@ -644,48 +665,64 @@ export function buildX3Ground(
       upSlab(
         ironMesh,
         [
-          cervV(h.s - hs, h.o - ho, 0.008),
-          cervV(h.s - hs, h.o + ho, 0.008),
-          cervV(h.s + hs, h.o + ho, 0.008),
-          cervV(h.s + hs, h.o - ho, 0.008),
+          cervV(h.s - hs, h.o - ho, 0.012),
+          cervV(h.s - hs, h.o + ho, 0.012),
+          cervV(h.s + hs, h.o + ho, 0.012),
+          cervV(h.s + hs, h.o - ho, 0.012),
         ],
         0.03,
       );
       const is = hs - 0.035;
       const io = ho - 0.035;
+      const lidMesh = h.kind === "concrete" ? concMesh : ironMesh;
+      const lidLift = h.kind === "concrete" ? 0.015 : 0.014;
       upSlab(
-        concMesh,
+        lidMesh,
         [
-          cervV(h.s - is, h.o - io, 0.011),
-          cervV(h.s - is, h.o + io, 0.011),
-          cervV(h.s + is, h.o + io, 0.011),
-          cervV(h.s + is, h.o - io, 0.011),
+          cervV(h.s - is, h.o - io, lidLift),
+          cervV(h.s - is, h.o + io, lidLift),
+          cervV(h.s + is, h.o + io, lidLift),
+          cervV(h.s + is, h.o - io, lidLift),
         ],
         0.025,
       );
     }
 
-    // Raised north & south lawn verges with whitewashed low kerbs framing the Cervantes mouth (IMG_3202, IMG_2444).
-    const vergeS0 = 123.0;
-    const vergeS1 = 134.2;
-    const vSteps = 14;
-    for (const side of [-1, 1] as const) {
-      for (let i = 0; i < vSteps; i++) {
-        const s0 = lerp(vergeS0, vergeS1, i / vSteps);
-        const s1 = lerp(vergeS0, vergeS1, (i + 1) / vSteps);
-        const inner = side * 1.09;
-        const outer = side * 3.6;
-        upQuad(lawnMesh, cervV(s0, inner, 0.07), cervV(s0, outer, 0.07), cervV(s1, outer, 0.07), cervV(s1, inner, 0.07));
+    // Flush north junction lawn extending north to o = -11.45 (IMG_3202, data/cervantes_east_structure.json).
+    // No south raised lawn/kerb (octagon paving meets 6365201UF1366N_part2 directly) and no white kerb along Cervantes s = 123..134.
+    const emitFlushLawnRect = (sA: number, sB: number, oA: number, oB: number, ns: number, no: number) => {
+      for (let i = 0; i < ns; i++) {
+        const s0 = lerp(sA, sB, i / ns);
+        const s1 = lerp(sA, sB, (i + 1) / ns);
+        for (let j = 0; j < no; j++) {
+          const o0 = lerp(oA, oB, j / no);
+          const o1 = lerp(oA, oB, (j + 1) / no);
+          upQuad(
+            lawnMesh,
+            cervV(s0, o0, 0.004),
+            cervV(s0, o1, 0.004),
+            cervV(s1, o1, 0.004),
+            cervV(s1, o0, 0.004),
+          );
+        }
       }
-      // Whitewashed low kerb along the lane edge and returning along the Calle de Picasso face.
-      const kerbPts: P2[] = [];
-      for (let i = 0; i <= vSteps; i++) {
-        kerbPts.push(cervantesPt(lerp(vergeS0, vergeS1, i / vSteps), side * 1.02));
-      }
-      kerbPts.push(cervantesPt(vergeS1, side * 3.55));
-      buildKerb(plasterMesh, kerbPts, 0.14, 0.11, 0.14, x3Y, false, 0.8);
+    };
+    // West pocket south of 6266801UF1366N_part7 (o = -4.85..-0.95) and main junction lawn to o = -11.45 under trees & bird-of-paradise.
+    emitFlushLawnRect(123.0, 125.95, -4.85, -0.95, 4, 4);
+    emitFlushLawnRect(125.95, 134.48, -11.45, -0.95, 10, 10);
 
-      // Flanking kerb cheeks east of Calle de Picasso framing the car-park opening.
+    // Low white kerb ONLY along the right/east north-lawn return beside Calle de Picasso (IMG_3202).
+    {
+      const returnPts: P2[] = [];
+      const kSteps = 12;
+      for (let i = 0; i <= kSteps; i++) {
+        returnPts.push(cervantesPt(134.41, lerp(-1.02, -11.45, i / kSteps)));
+      }
+      buildKerb(plasterMesh, returnPts, 0.14, 0.09, 0.14, x3Y, false, 0.9);
+    }
+
+    // Flanking kerb cheeks east of Calle de Picasso framing the car-park opening (s = 136.8..139.9, clear of 6365201UF1366N_part2).
+    for (const side of [-1, 1] as const) {
       const cheekPts: P2[] = [];
       for (let i = 0; i <= 4; i++) {
         const s = lerp(136.8, 139.9, i / 4);
@@ -718,27 +755,57 @@ export function buildX3Ground(
       plasterMesh,
     );
 
-    // Two inferred white-riser step + tiled ramp flights from data/picasso_path_steps.json.
+    // Two inferred white-riser step + tiled ramp flights from data/picasso_path_steps.json,
+    // with picasso-path-cervantes-steps grounded cleanly to the Cervantes/Picasso intersection and closed side cheeks.
     for (const flight of pathSteps.flights) {
       const foot = flight.foot as P2;
       const toward = flight.toward as P2;
       const frame = frameFrom(foot, [toward[0] - foot[0], toward[1] - foot[1]]);
+      const isCervantesFlight = flight.id === "picasso-path-cervantes-steps";
+      const alongStart = isCervantesFlight ? -0.65 : 0.0;
+      const risers = isCervantesFlight ? [-0.55, 0.45, 1.45] : flight.risers;
+      const [lowX, lowZ] = toWorld(frame, alongStart, 0);
       const [topX, topZ] = toWorld(frame, flight.end, 0);
-      const yFoot = x3Y(foot[0], foot[1]);
-      const yTop = x3Y(topX, topZ);
-      const totalRise = Math.max(0.24, yTop - yFoot);
-      const baseY = Math.min(yFoot, yTop) - 0.18;
-      const [c0, c1] = flight.across as [number, number];
+      const yLow = x3Y(lowX, lowZ);
+      const yHigh = x3Y(topX, topZ);
+      const totalRise = Math.max(0.05, yHigh - yLow);
+      const baseY = Math.min(yLow, yHigh) - 0.25;
+      const c0 = -0.95;
+      const c1 = flight.across[1];
 
       const fV = (along: number, across: number, y: number): V3 => {
         const [x, z] = toWorld(frame, along, across);
         return [x, y, z];
       };
 
-      // Step half: white risers, aggregate nosings, tiled treads.
-      flight.risers.forEach((rStart, i) => {
-        const rEnd = i + 1 < flight.risers.length ? flight.risers[i + 1] : flight.end;
-        const treadTop = yFoot + (totalRise * (i + 1)) / flight.risers.length + 0.018;
+      // Flush bottom threshold apron connecting alongStart to the first riser cleanly at the intersection level.
+      if (risers[0] > alongStart + 0.02) {
+        const apronTop = yLow + 0.006;
+        upSlab(
+          tileMesh,
+          [fV(alongStart, c0, apronTop), fV(alongStart, c1, apronTop), fV(risers[0], c1, apronTop), fV(risers[0], c0, apronTop)],
+          0.032,
+          apronTop - 0.032,
+        );
+        upSlab(
+          paintedMesh,
+          [
+            fV(alongStart, c0, apronTop - 0.032),
+            fV(alongStart, c1, apronTop - 0.032),
+            fV(risers[0], c1, apronTop - 0.032),
+            fV(risers[0], c0, apronTop - 0.032),
+          ],
+          0.1,
+          baseY,
+        );
+      }
+
+      // Step half: white risers grounded to baseY, aggregate nosings, tiled treads landing flush at yHigh.
+      risers.forEach((rStart, i) => {
+        const rEnd = i + 1 < risers.length ? risers[i + 1] : flight.end;
+        const [ex, ez] = toWorld(frame, rEnd, (c0 + c1) * 0.5);
+        const linearTop = yLow + (totalRise * (i + 1)) / risers.length + 0.008;
+        const treadTop = i + 1 === risers.length ? yHigh + 0.008 : Math.max(linearTop, x3Y(ex, ez) + 0.008);
         const riserTop = treadTop - 0.032;
         upSlab(
           paintedMesh,
@@ -763,14 +830,21 @@ export function buildX3Ground(
         }
       });
 
-      // Parallel tiled ramp on the other half of the footpath.
+      // Parallel tiled ramp on the east half of the footpath meeting both ends flush without floating drops.
       const rampC0 = c1;
       const rampC1 = 0.95;
-      const rampSteps = 6;
-      const rampY = (along: number) => yFoot + totalRise * clamp(along / flight.end, 0, 1) + 0.016;
+      const rampSteps = 8;
+      const spanLen = Math.max(0.1, flight.end - alongStart);
+      const rampY = (along: number) => {
+        const u = clamp((along - alongStart) / spanLen, 0, 1);
+        const [rx, rz] = toWorld(frame, along, (rampC0 + rampC1) * 0.5);
+        const lin = lerp(yLow, yHigh, u);
+        if (u <= 0.001 || u >= 0.999) return lin + 0.006;
+        return Math.max(lin, x3Y(rx, rz)) + 0.008;
+      };
       for (let k = 0; k < rampSteps; k++) {
-        const a0 = lerp(-0.15, flight.end + 0.15, k / rampSteps);
-        const a1 = lerp(-0.15, flight.end + 0.15, (k + 1) / rampSteps);
+        const a0 = lerp(alongStart, flight.end, k / rampSteps);
+        const a1 = lerp(alongStart, flight.end, (k + 1) / rampSteps);
         const y0 = rampY(a0);
         const y1 = rampY(a1);
         upSlab(
@@ -789,6 +863,19 @@ export function buildX3Ground(
           0.1,
           baseY,
         );
+
+        // Closed whitewashed outer side cheeks along both footpath edges sealing the flight solidly into the ground.
+        for (const [ch0, ch1] of [
+          [-1.03, -0.95],
+          [0.95, 1.03],
+        ] as const) {
+          upSlab(
+            plasterMesh,
+            [fV(a0, ch0, y0 + 0.03), fV(a0, ch1, y0 + 0.03), fV(a1, ch1, y1 + 0.03), fV(a1, ch0, y1 + 0.03)],
+            0.12,
+            baseY,
+          );
+        }
       }
     }
 
@@ -972,26 +1059,46 @@ export function buildX3Ground(
       drapedStrip(stripeMesh, southFrame, sc - 0.30, sc - 0.22, cc - 0.02, cc + 0.30, 0.1, 0.2, borderY);
     }
 
-    // Concrete kerb ramp between the two accessible bays climbing up toward the office plaza (IMG_3097, 3098, 3189).
+    // Concrete kerb ramp between the two accessible bays climbing up cleanly to Step 2 (+0.28 m) at the office plaza (IMG_3097, 3098, 3189).
     {
-      const rampPts = (s: number, c: number, dy: number): V3 => {
-        const [x, z] = toWorld(southFrame, s, c);
-        return [x, x3Y(x, z) + dy, z];
-      };
-      const rS0 = 2.45;
-      const rS1 = 3.95;
+      const rS0 = 2.452;
+      const rS1 = 3.948;
       const rC0 = 1.95;
       const rC1 = 3.25;
+      const curveAt = (s: number): number => -0.32 * Math.sin(clamp((s - 1.5) / 7.0, 0, 1) * Math.PI);
+      const rampEndpoints = (s: number) => {
+        const [fx, fz] = toWorld(southFrame, s, rC0);
+        const yFoot = x3Y(fx, fz) + 0.008;
+        const c1 = 2.38 + curveAt(s);
+        const c3 = Math.max(c1 + 0.92, 3.28);
+        const [x1, z1] = toWorld(southFrame, s, c1);
+        const [x3, z3] = toWorld(southFrame, s, c3);
+        const yTop = Math.max(x3Y(x1, z1) + 0.28, x3Y(x3, z3) + 0.16);
+        return { yFoot, yTop };
+      };
+      const end0 = rampEndpoints(rS0);
+      const end1 = rampEndpoints(rS1);
+      const rampBase = Math.min(end0.yFoot, end1.yFoot) - 0.14;
+      const rampV = (s: number, c: number, t: number, end: { yFoot: number; yTop: number }): V3 => {
+        const [x, z] = toWorld(southFrame, s, c);
+        return [x, lerp(end.yFoot, end.yTop, t), z];
+      };
       const rSegs = 4;
       for (let k = 0; k < rSegs; k++) {
-        const ca = lerp(rC0, rC1, k / rSegs);
-        const cb = lerp(rC0, rC1, (k + 1) / rSegs);
-        const dya = lerp(0.008, 0.18, k / rSegs);
-        const dyb = lerp(0.008, 0.18, (k + 1) / rSegs);
+        const ta = k / rSegs;
+        const tb = (k + 1) / rSegs;
+        const ca = lerp(rC0, rC1, ta);
+        const cb = lerp(rC0, rC1, tb);
         upSlab(
           concMesh,
-          [rampPts(rS0, ca, dya), rampPts(rS0, cb, dyb), rampPts(rS1, cb, dyb), rampPts(rS1, ca, dya)],
+          [
+            rampV(rS0, ca, ta, end0),
+            rampV(rS0, cb, tb, end0),
+            rampV(rS1, cb, tb, end1),
+            rampV(rS1, ca, ta, end1),
+          ],
           0.14,
+          rampBase,
         );
       }
     }
@@ -1000,9 +1107,10 @@ export function buildX3Ground(
     {
       const [bf0, bf1] = serviceFrontage.binYard.front as [P2, P2];
       const bfFrame = frameFrom(bf0, [bf1[0] - bf0[0], bf1[1] - bf0[1]]);
-      // In bfFrame: along = from south corner toward north corner; across = (-az, ax) = SW (into car park!).
-      drapedStrip(stripeMesh, bfFrame, 5.2, 7.3, 2.25, 2.35, 1.0, 0.1, stripeY);
-      drapedStrip(stripeMesh, bfFrame, 7.25, 7.35, 1.9, 2.75, 0.1, 0.5, stripeY);
+      // In bfFrame: along = from south corner toward north corner (NW); +across = (-az, ax) = NE (into bin yard),
+      // so -across points SW out into the car park in front of the bin-store motorbike sign (IMG_3099).
+      drapedStrip(stripeMesh, bfFrame, 5.2, 7.3, -2.35, -2.25, 1.0, 0.1, stripeY);
+      drapedStrip(stripeMesh, bfFrame, 7.25, 7.35, -2.75, -1.9, 0.1, 0.5, stripeY);
     }
 
     // Circular palm island whitewashed kerb ring (r = 5.3 m, h = 0.18 m, w = 0.24 m, 36 segs) + inner soil bed (IMG_3100).
@@ -1108,100 +1216,141 @@ export function buildX3Ground(
     const stoneMesh = batch(mats.base.coping);
     const waterMesh = batch(mats.base.poolTile);
 
-    // Two curved/stepped risers with blue-and-white azulejo ceramic tile bands & terracotta treads.
+    // Two curved/stepped risers with blue-and-white azulejo ceramic tile bands & terracotta treads,
+    // split cleanly around the concrete kerb ramp (s = 2.45..3.95) with closed side return cheeks.
     const [sr0, sr1] = carPark.southRow.points as [P2, P2];
     const southFrame = frameFrom(sr0, [sr1[0] - sr0[0], sr1[1] - sr0[1]]);
     const stepNormal: V3 = [-southFrame.cx, 0, -southFrame.cz]; // NNW facing the car park
 
     const stepS0 = -1.2;
+    const rampS0 = 2.45;
+    const rampS1 = 3.95;
     const stepS1 = 13.4;
-    const stepSegs = 28;
     const curveAt = (s: number): number => {
       // Gentle outward curve across the central entrance span (s = 1.5..8.5).
       const u = clamp((s - 1.5) / 7.0, 0, 1);
       return -0.32 * Math.sin(u * Math.PI);
     };
+    const stepGeomAt = (s: number) => {
+      const c1 = 2.38 + curveAt(s);
+      const c2 = c1 + 0.44;
+      const c3 = Math.max(c2 + 0.48, 3.28);
+      const [x1, z1] = toWorld(southFrame, s, c1);
+      const [x2, z2] = toWorld(southFrame, s, c2);
+      const [x3, z3] = toWorld(southFrame, s, c3);
+      const y0 = x3Y(x1, z1);
+      const y2 = Math.max(y0 + 0.28, x3Y(x3, z3) + 0.16);
+      const y1 = (y0 + y2) * 0.5;
+      return { c1, c2, c3, x1, z1, x2, z2, x3, z3, y0, y1, y2 };
+    };
 
-    for (let i = 0; i < stepSegs; i++) {
-      const sa = lerp(stepS0, stepS1, i / stepSegs);
-      const sb = lerp(stepS0, stepS1, (i + 1) / stepSegs);
-      const ca1 = 2.38 + curveAt(sa);
-      const cb1 = 2.38 + curveAt(sb);
-      const ca2 = ca1 + 0.44;
-      const cb2 = cb1 + 0.44;
-      const ca3 = ca2 + 0.48;
-      const cb3 = cb2 + 0.48;
+    const stepSpans: [number, number, number][] = [
+      [stepS0, rampS0, 8],
+      [rampS1, stepS1, 20],
+    ];
+    for (const [spanA, spanB, segs] of stepSpans) {
+      for (let i = 0; i < segs; i++) {
+        const sa = lerp(spanA, spanB, i / segs);
+        const sb = lerp(spanA, spanB, (i + 1) / segs);
+        const a = stepGeomAt(sa);
+        const b = stepGeomAt(sb);
 
-      const [x1a, z1a] = toWorld(southFrame, sa, ca1);
-      const [x1b, z1b] = toWorld(southFrame, sb, cb1);
-      const [x2a, z2a] = toWorld(southFrame, sa, ca2);
-      const [x2b, z2b] = toWorld(southFrame, sb, cb2);
-      const [x3a, z3a] = toWorld(southFrame, sa, ca3);
-      const [x3b, z3b] = toWorld(southFrame, sb, cb3);
+        // Riser 1 azulejo tile band (uv.y = 0..0.154 -> 1 full row of cobalt-white triangles!).
+        facedQuadUV(
+          azulejoMesh,
+          [a.x1, a.y0 - 0.02, a.z1],
+          [b.x1, b.y0 - 0.02, b.z1],
+          [b.x1, b.y1 - 0.025, b.z1],
+          [a.x1, a.y1 - 0.025, a.z1],
+          [sa, 0],
+          [sb, 0],
+          [sb, 0.154],
+          [sa, 0.154],
+          stepNormal,
+        );
+        // Tread 1 terracotta slab with 2 cm nosing overhang.
+        const [n1a, nz1a] = toWorld(southFrame, sa, a.c1 - 0.02);
+        const [n1b, nz1b] = toWorld(southFrame, sb, b.c1 - 0.02);
+        upSlab(
+          terraMesh,
+          [
+            [n1a, a.y1, nz1a],
+            [a.x2, a.y1, a.z2],
+            [b.x2, b.y1, b.z2],
+            [n1b, b.y1, nz1b],
+          ],
+          0.032,
+        );
 
-      const y0a = x3Y(x1a, z1a);
-      const y0b = x3Y(x1b, z1b);
-      const y2a = Math.max(y0a + 0.28, x3Y(x3a, z3a) + 0.16);
-      const y2b = Math.max(y0b + 0.28, x3Y(x3b, z3b) + 0.16);
-      const y1a = (y0a + y2a) * 0.5;
-      const y1b = (y0b + y2b) * 0.5;
+        // Riser 2 azulejo tile band.
+        facedQuadUV(
+          azulejoMesh,
+          [a.x2, a.y1, a.z2],
+          [b.x2, b.y1, b.z2],
+          [b.x2, b.y2 - 0.025, b.z2],
+          [a.x2, a.y2 - 0.025, a.z2],
+          [sa, 0],
+          [sb, 0],
+          [sb, 0.154],
+          [sa, 0.154],
+          stepNormal,
+        );
+        // Tread 2 terracotta slab landing cleanly on the office plaza.
+        const [n2a, nz2a] = toWorld(southFrame, sa, a.c2 - 0.02);
+        const [n2b, nz2b] = toWorld(southFrame, sb, b.c2 - 0.02);
+        upSlab(
+          terraMesh,
+          [
+            [n2a, a.y2, nz2a],
+            [a.x3, a.y2, a.z3],
+            [b.x3, b.y2, b.z3],
+            [n2b, b.y2, nz2b],
+          ],
+          0.035,
+        );
+      }
 
-      // Riser 1 azulejo tile band (uv.y = 0..0.154 -> 1 full row of cobalt-white triangles!).
-      facedQuadUV(
-        azulejoMesh,
-        [x1a, y0a - 0.02, z1a],
-        [x1b, y0b - 0.02, z1b],
-        [x1b, y1b - 0.025, z1b],
-        [x1a, y1a - 0.025, z1a],
-        [sa, 0],
-        [sb, 0],
-        [sb, 0.154],
-        [sa, 0.154],
-        stepNormal,
-      );
-      // Tread 1 terracotta slab with 2 cm nosing overhang.
-      const [n1a, nz1a] = toWorld(southFrame, sa, ca1 - 0.02);
-      const [n1b, nz1b] = toWorld(southFrame, sb, cb1 - 0.02);
-      upSlab(
-        terraMesh,
-        [
-          [n1a, y1a, nz1a],
-          [x2a, y1a, z2a],
-          [x2b, y1b, z2b],
-          [n1b, y1b, nz1b],
-        ],
-        0.032,
-      );
-
-      // Riser 2 azulejo tile band.
-      facedQuadUV(
-        azulejoMesh,
-        [x2a, y1a, z2a],
-        [x2b, y1b, z2b],
-        [x2b, y2b - 0.025, z2b],
-        [x2a, y2a - 0.025, z2a],
-        [sa, 0],
-        [sb, 0],
-        [sb, 0.154],
-        [sa, 0.154],
-        stepNormal,
-      );
-      // Tread 2 terracotta slab landing cleanly on the office plaza.
-      const [n2a, nz2a] = toWorld(southFrame, sa, ca2 - 0.02);
-      const [n2b, nz2b] = toWorld(southFrame, sb, cb2 - 0.02);
-      upSlab(
-        terraMesh,
-        [
-          [n2a, y2a, nz2a],
-          [x3a, y2a, z3a],
-          [x3b, y2b, z3b],
-          [n2b, y2b, nz2b],
-        ],
-        0.035,
-      );
+      // Closed whitewashed side return cheeks sealing both ends of each step span (s = -1.2, 2.45, 3.95, 13.4).
+      for (const [cSa, cSb] of [
+        [spanA, spanA + 0.06],
+        [spanB - 0.06, spanB],
+      ] as const) {
+        const gA = stepGeomAt(cSa);
+        const gB = stepGeomAt(cSb);
+        const cheekBase = Math.min(gA.y0, gB.y0) - 0.14;
+        const pt = (s: number, c: number, y: number): V3 => {
+          const [x, z] = toWorld(southFrame, s, c);
+          return [x, y, z];
+        };
+        // Step 1 cheek return (recessed 4 mm behind azulejo riser face to prevent Z-fighting).
+        upSlab(
+          plasterMesh,
+          [
+            pt(cSa, gA.c1 + 0.004, gA.y1 - 0.025),
+            pt(cSa, gA.c2 + 0.004, gA.y1 - 0.025),
+            pt(cSb, gB.c2 + 0.004, gB.y1 - 0.025),
+            pt(cSb, gB.c1 + 0.004, gB.y1 - 0.025),
+          ],
+          0.12,
+          cheekBase,
+        );
+        // Step 2 cheek return.
+        upSlab(
+          plasterMesh,
+          [
+            pt(cSa, gA.c2 + 0.004, gA.y2 - 0.025),
+            pt(cSa, gA.c3, gA.y2 - 0.025),
+            pt(cSb, gB.c3, gB.y2 - 0.025),
+            pt(cSb, gB.c2 + 0.004, gB.y2 - 0.025),
+          ],
+          0.14,
+          cheekBase,
+        );
+      }
     }
 
-    // Terracotta office plaza and formal garden courtyard (trimmed behind Step 2 so south bays & azulejo steps stay crisp).
+    // Terracotta office plaza and formal garden courtyard: trimmed edge-to-edge along courtyardRing's NW boundary
+    // so plazaRing and courtyardRing have zero overlap / zero Z-fighting and share the exact +0.02 m datum seam.
     const parterreCorners = formalGarden.parterre.corners as P2[];
     const courtyardRing = groundPlanOutline("picasso-formal-garden-courtyard");
     const [p0s] = toLocal(southFrame, SOUTH_PLAZA_RING[0][0], SOUTH_PLAZA_RING[0][1]);
@@ -1209,18 +1358,25 @@ export function buildX3Ground(
     const plazaRing: P2[] = [
       toWorld(southFrame, p0s, 3.25),
       toWorld(southFrame, p1s, 3.25),
-      ...SOUTH_PLAZA_RING.slice(2),
+      courtyardRing[1],
+      courtyardRing[0],
+      courtyardRing[10],
+      courtyardRing[9],
+      SOUTH_PLAZA_RING[3],
+      SOUTH_PLAZA_RING[4],
     ];
     const plazaY = (x: number, z: number): number => {
       const [ps, pc] = toLocal(southFrame, x, z);
-      const lift =
-        ps >= stepS0 - 0.5 && ps <= stepS1 + 0.5
-          ? lerp(0.16, 0.02, smooth(3.25, 7.0, pc))
-          : 0.02;
-      return x3Y(x, z) + lift;
+      const baseY = x3Y(x, z);
+      if (ps >= stepS0 - 0.5 && ps <= stepS1 + 0.5 && pc < 5.65) {
+        const g = stepGeomAt(clamp(ps, stepS0, stepS1));
+        const edgeLift = Math.max(0.02, g.y2 - x3Y(g.x3, g.z3));
+        return baseY + lerp(edgeLift, 0.02, smooth(3.25, 5.65, pc));
+      }
+      return baseY + 0.02;
     };
     drapedPolygon(terraMesh, plazaRing, 1.8, plazaY);
-    drapedPolygon(terraMesh, courtyardRing, 1.8, (x, z) => x3Y(x, z) + 0.018, [parterreCorners]);
+    drapedPolygon(terraMesh, courtyardRing, 1.8, (x, z) => x3Y(x, z) + 0.02, [parterreCorners]);
 
     // Low whitewashed kerbs enclosing the two curved fan-palm beds at the south car-park edge.
     const westBedPts: P2[] = [
@@ -1392,21 +1548,21 @@ export function buildX3Ground(
       );
     }
 
-    // Beach lane underlay (fills wider north lane apron under the 3.4 m carriageway).
-    drapedPolygon(concMesh, groundPlanOutline("picasso-beach-lane-concrete"), 1.6, (x, z) => x3Y(x, z) - 0.004);
+    // Beach lane underlay (fills wider north lane margins under the 3.4 m carriageway, below forecourt -0.004 m).
+    drapedPolygon(concMesh, groundPlanOutline("picasso-beach-lane-concrete"), 1.6, (x, z) => x3Y(x, z) - 0.008);
 
-    // Beach lane 3.4 m carriageway (mats.laneConcrete) with UVs [s, east] so central utility trench runs dead-centre!
-    // Remember in BEACH_LANE_FRAME: across = -east, so east = -c.
+    // Beach lane 3.4 m carriageway (mats.laneConcrete) starting cleanly at s = 0.0 lifted +0.004 m over forecourt asphalt,
+    // with UVs [s, east] so central utility trench runs dead-centre (in BEACH_LANE_FRAME: across = -east, so east = -c).
     drapedStrip(
       laneConcMesh,
       BEACH_LANE_FRAME,
-      -0.5,
+      0.0,
       BEACH_LANE_LENGTH,
       -1.7,
       1.7,
       1.0,
       0.85,
-      x3Y,
+      (x, z) => x3Y(x, z) + 0.004,
       (s, c) => [s, -c],
     );
 
@@ -1476,12 +1632,12 @@ export function buildX3Ground(
       buildDrainGrate(gs, -gc, beachLane.mouth.grate.length, beachLane.mouth.grate.width, 20);
     }
 
-    // Pinkish-red terracotta Paseo join apron (s = 34.5..40 m, stepped slightly below lane concrete under the grate).
+    // Pinkish-red terracotta Paseo join apron (s = 34.5..40 m, stepped below lane concrete to BEACH_LANE_LENGTH, flush beyond).
     drapedStrip(
       terraMesh,
       BEACH_LANE_FRAME,
       34.5,
-      35.15,
+      BEACH_LANE_LENGTH,
       -5.5,
       6.5,
       0.65,
@@ -1492,7 +1648,7 @@ export function buildX3Ground(
     drapedStrip(
       terraMesh,
       BEACH_LANE_FRAME,
-      35.15,
+      BEACH_LANE_LENGTH,
       40.0,
       -5.5,
       6.5,
@@ -1504,34 +1660,152 @@ export function buildX3Ground(
   }
 
   // =========================================================================
-  // 6. Outer terrain skirt (X3_BOUNDS, -0.08 m below x3Y)
+  // 6. Clipped terrain skirt (east/north of E1 & B0 hole, -0.08 m below x3Y)
   // =========================================================================
   {
     const base = batch(terrain);
-    const step = 3.0;
-    const nx = Math.max(1, Math.ceil((X3_BOUNDS.x1 - X3_BOUNDS.x0) / step));
-    const nz = Math.max(1, Math.ceil((X3_BOUNDS.z1 - X3_BOUNDS.z0) / step));
-    const xs = Array.from({ length: nx + 1 }, (_, i) => lerp(X3_BOUNDS.x0, X3_BOUNDS.x1, i / nx));
-    const zs = Array.from({ length: nz + 1 }, (_, j) => lerp(X3_BOUNDS.z0, X3_BOUNDS.z1, j / nz));
-    const ys: number[][] = zs.map((z) => xs.map((x) => x3Y(x, z) - 0.08));
+    const skirtY = (x: number, z: number): number => x3Y(x, z) - 0.08;
+    const p123N = cervantesPt(123, -6);
+    const p123S = cervantesPt(123, 3);
 
-    for (let j = 0; j < nz; j++) {
-      const z0 = zs[j];
-      const z1 = zs[j + 1];
-      for (let i = 0; i < nx; i++) {
-        const x0 = xs[i];
-        const x1 = xs[i + 1];
-        upQuadUV(
+    // Clipped polygon restricted strictly to X3 east/north of E1 (never s < 123, never overlapping B0 y = 0).
+    const skirtRing: P2[] = [
+      p123N,
+      [-118, -34.5],
+      [X3_BOUNDS.x0, X3_BOUNDS.z0],
+      [X3_BOUNDS.x1, X3_BOUNDS.z0],
+      [X3_BOUNDS.x1, X3_BOUNDS.z1],
+      [-84, X3_BOUNDS.z1],
+      [-84, 34],
+      p123S,
+    ];
+    drapedPolygon(base, skirtRing, 3.0, skirtY);
+
+    // Helper: vertical closing curtain along a boundary polyline connecting `skirtY` to adjacent surface `adjY`.
+    // Outward normal `(-dz, +dx)` points from X3 toward B0/E1; splits cleanly at any height crossing so
+    // the visible cliff always faces the viewer and never pokes above either surface.
+    const emitClosingRim = (
+      pts: P2[],
+      step: number,
+      adjY: (x: number, z: number) => number,
+    ): void => {
+      const sampled = samplePolyline(pts, step, false);
+      const emitPiece = (
+        a: P2,
+        b: P2,
+        sa: number,
+        sb: number,
+        ya: number,
+        yb: number,
+        ta: number,
+        tb: number,
+        outN: V3,
+      ) => {
+        const hiA = Math.max(ya, ta);
+        const hiB = Math.max(yb, tb);
+        const loA = Math.min(ya, ta) - 0.04;
+        const loB = Math.min(yb, tb) - 0.04;
+        const skirtHigher = ya + yb >= ta + tb;
+        const desiredN: V3 = skirtHigher ? outN : [-outN[0], 0, -outN[2]];
+        facedQuadUV(
           base,
-          [x0, ys[j + 1][i], z1],
-          [x1, ys[j + 1][i + 1], z1],
-          [x1, ys[j][i + 1], z0],
-          [x0, ys[j][i], z0],
-          [x0, z1],
-          [x1, z1],
-          [x1, z0],
-          [x0, z0],
+          [a[0], loA, a[1]],
+          [b[0], loB, b[1]],
+          [b[0], hiB, b[1]],
+          [a[0], hiA, a[1]],
+          [sa, loA],
+          [sb, loB],
+          [sb, hiB],
+          [sa, hiA],
+          desiredN,
         );
+      };
+      for (let i = 0; i + 1 < sampled.length; i++) {
+        const a = sampled[i].p;
+        const b = sampled[i + 1].p;
+        const sa = sampled[i].s;
+        const sb = sampled[i + 1].s;
+        const dx = b[0] - a[0];
+        const dz = b[1] - a[1];
+        const len = Math.hypot(dx, dz);
+        if (len < 1e-5) continue;
+        const outN: V3 = [-dz / len, 0, dx / len];
+        const ya = skirtY(a[0], a[1]);
+        const yb = skirtY(b[0], b[1]);
+        const ta = adjY(a[0], a[1]);
+        const tb = adjY(b[0], b[1]);
+        const da = ya - ta;
+        const db = yb - tb;
+        if (da * db < -1e-6) {
+          const u = -da / (db - da);
+          const mid: P2 = [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+          const sm = lerp(sa, sb, u);
+          const ym = lerp(ya, yb, u);
+          emitPiece(a, mid, sa, sm, ya, ym, ta, ym, outN);
+          emitPiece(mid, b, sm, sb, ym, yb, ym, tb, outN);
+        } else {
+          emitPiece(a, b, sa, sb, ya, yb, ta, tb, outN);
+        }
+      }
+    };
+
+    // Vertical closing rim skirts where X3 meets B0's y = 0 ground plane.
+    emitClosingRim([[-118, -34.5], p123N], 1.0, () => 0);
+    emitClosingRim([p123S, [-84, 34], [-84, X3_BOUNDS.z1]], 1.0, () => 0);
+
+    // Flush vertical seam edge at Cervantes s = 123 (o = -6..3) matching E1's terrain base profile.
+    const e1LowerBase = -0.27 - 0.014;
+    const e1SeamOffsets = [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3];
+    const e1SeamPts: P2[] = e1SeamOffsets.map((o) => cervantesPt(123, o));
+    const e1BaseY = (o: number): number => {
+      if (o <= -5) return lerp(0, e1LowerBase, clamp(o + 6, 0, 1));
+      if (o >= 2) return lerp(e1LowerBase, 0, clamp(o - 2, 0, 1));
+      return e1LowerBase;
+    };
+    for (let i = 0; i + 1 < e1SeamOffsets.length; i++) {
+      const o0 = e1SeamOffsets[i];
+      const o1 = e1SeamOffsets[i + 1];
+      const a = e1SeamPts[i];
+      const b = e1SeamPts[i + 1];
+      const dx = b[0] - a[0];
+      const dz = b[1] - a[1];
+      const len = Math.hypot(dx, dz);
+      if (len < 1e-5) continue;
+      const outN: V3 = [-dz / len, 0, dx / len]; // points -along (west toward E1)
+      const ya = skirtY(a[0], a[1]);
+      const yb = skirtY(b[0], b[1]);
+      const ta = e1BaseY(o0);
+      const tb = e1BaseY(o1);
+      const da = ya - ta;
+      const db = yb - tb;
+      const pushSeam = (p0: P2, p1: P2, u0: number, u1: number, y0: number, y1: number, t0: number, t1: number) => {
+        const hi0 = Math.max(y0, t0);
+        const hi1 = Math.max(y1, t1);
+        const lo0 = Math.min(y0, t0) - 0.04;
+        const lo1 = Math.min(y1, t1) - 0.04;
+        const desiredN: V3 = y0 + y1 >= t0 + t1 ? outN : [-outN[0], 0, -outN[2]];
+        facedQuadUV(
+          base,
+          [p0[0], lo0, p0[1]],
+          [p1[0], lo1, p1[1]],
+          [p1[0], hi1, p1[1]],
+          [p0[0], hi0, p0[1]],
+          [u0, lo0],
+          [u1, lo1],
+          [u1, hi1],
+          [u0, hi0],
+          desiredN,
+        );
+      };
+      if (da * db < -1e-6) {
+        const u = -da / (db - da);
+        const mid: P2 = [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+        const om = lerp(o0, o1, u);
+        const ym = lerp(ya, yb, u);
+        pushSeam(a, mid, o0, om, ya, ym, ta, ym);
+        pushSeam(mid, b, om, o1, ym, yb, ym, tb);
+      } else {
+        pushSeam(a, b, o0, o1, ya, yb, ta, tb);
       }
     }
   }

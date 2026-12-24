@@ -165,7 +165,13 @@ async function boot(): Promise<void> {
 
   const player = new Player({ walkable: world.walkable, groundY: world.groundY });
   function updateSections(direct = false) {
-    const wantX3 = !eva && !jorge && !coast && player.x > -100;
+    const wantX3 =
+      !eva &&
+      !jorge &&
+      !coast &&
+      (inX3Shadow
+        ? player.x > -103 || player.z < -15
+        : player.x > -95 || player.z < -25);
     if (wantX3 !== inX3Shadow) {
       inX3Shadow = wantX3;
       fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, shadowBounds());
