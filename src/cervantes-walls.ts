@@ -3,6 +3,7 @@ import layout from "../data/cervantes_patio_walls.json";
 import east from "../data/cervantes_east_hedge.json";
 import { closestOnSegment } from "./geom";
 import { barrierRings, roadHeight } from "./boundaries";
+import { WALL_FOOT } from "./wall-foot";
 import { plasterMaterial } from "./materials";
 import type { Boundary, BoundaryReference, Vec2 } from "./types";
 
@@ -19,7 +20,7 @@ export const cervantesPatioWallRings=():Vec2[][]=>barrierRings(cervantesPatioWal
 /** Ground levels follow the checked ramp; geometry and collision use the same lines. */
 export function addCervantesPatioWalls(scene:THREE.Scene,reference:BoundaryReference):void {
   const road=reference.roads.find(r=>r.id==="cervantes");if(!road)return;
-  const plaster=plasterMaterial("#fffdf5");plaster.side=THREE.DoubleSide;
+  const plaster=plasterMaterial("#fffdf5",THREE.DoubleSide);
   for(const wall of cervantesPatioWalls) for(let i=0;i<wall.points.length-1;i++) {
     const a=wall.points[i],b=wall.points[i+1],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
     const cuts=Math.max(1,Math.ceil(length)); // Preserve the ramp's slope under the wall.
@@ -32,7 +33,7 @@ export function addCervantesPatioWalls(scene:THREE.Scene,reference:BoundaryRefer
       // stored 0.27 road height; adding the raw 0.27 drew every wall 0.21 m too tall (17 Nov 2026).
       const lane=(x:number,z:number)=>roadHeight(road,x,z).height-0.27+0.06;
       const topA=lane(ax,az)+wall.height,topB=lane(bx,bz)+wall.height;
-      const bottomA=Math.min(0,topA-wall.height),bottomB=Math.min(0,topB-wall.height);
+      const bottomA=Math.min(0,topA-wall.height)-WALL_FOOT,bottomB=Math.min(0,topB-wall.height)-WALL_FOOT;
       quad([ax+nx,bottomA,az+nz],[bx+nx,bottomB,bz+nz],[bx+nx,topB,bz+nz],[ax+nx,topA,az+nz]);
       quad([bx-nx,bottomB,bz-nz],[ax-nx,bottomA,az-nz],[ax-nx,topA,az-nz],[bx-nx,topB,bz-nz]);
       quad([ax+nx,topA,az+nz],[bx+nx,topB,bz+nz],[bx-nx,topB,bz-nz],[ax-nx,topA,az-nz]);

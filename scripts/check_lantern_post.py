@@ -11,7 +11,7 @@ for part in ('"post"', '"frame"', '"roof"', '"lamp"', '"glass"'):
 assert 'kit ??= build()' in asset, 'geometry and materials must be built once and shared'
 height = float(re.search(r'LANTERN_HEIGHT = ([\d.]+)', asset).group(1)); radius = float(re.search(r'LANTERN_RADIUS = ([\d.]+)', asset).group(1))
 assert 3.5 <= height <= 4.0 and 0.18 <= radius <= 0.3
-users = {'src/jorge-lane.ts': 'jorge-lamp', 'src/eva-lane.ts': 'lamp.id', 'src/eva-walled-lawn.ts': '-lantern', 'src/dali-street.ts': 'street.lanterns.id', 'src/slice.ts': 'lamp_post'}
+users = {'src/jorge-lane.ts': 'jorge-lamp', 'src/eva-lane.ts': 'lamp.id', 'src/eva-walled-lawn.ts': '-lantern', 'src/dali-street.ts': 'street.lanterns.id', 'src/slice-buildings.ts': 'lamp_post'}
 for path, marker in users.items():
     src = (ROOT / path).read_text()
     assert 'lanternPost(' in src and marker in src, f'{path} does not use the lantern post'

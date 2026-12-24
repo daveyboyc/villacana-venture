@@ -1,9 +1,10 @@
 import * as THREE from "three";
 import data from "../data/lisa_shop_details.json";
 import { centroid } from "./geom";
-import { plasterMaterial, surfaceTexture } from "./materials";
+import { plasterMaterial, surfaceTexture, standardMaterial } from "./materials";
+import { drapedSurface, hash2d as hash, shapeOf } from "./mesh-kit";
 import { addSprites, type SpriteKind, type SpritePlacement } from "./sprites";
-import { refine, siteY } from "./terrain";
+import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
 /**
@@ -21,42 +22,6 @@ const ZONE_LIFT = 0.22;
 const PATH_LIFT = 0.244;
 const LAWN_LIFT = 0.5;
 const BUILDING_FOUNDATION = 2.0;
-
-const hash = (a: number, b: number) => {
-  const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
-  return v - Math.floor(v);
-};
-
-function shapeOf(ring: Vec2[]): THREE.Shape {
-  return new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
-}
-
-/** Exact 2 m survey-grid terrain draping using `siteY` directly so `terrain.ts` clips identically. */
-function drapedSurface(
-  ring: Vec2[],
-  lift: number,
-  material: THREE.Material,
-  name: string,
-): THREE.Mesh {
-  const raw = new THREE.ShapeGeometry(shapeOf(ring));
-  raw.rotateX(-Math.PI / 2);
-  const pos = raw.getAttribute("position");
-  const uvs = new Float32Array(pos.count * 2);
-  for (let i = 0; i < pos.count; i++) {
-    uvs[i * 2] = pos.getX(i);
-    uvs[i * 2 + 1] = pos.getZ(i);
-  }
-  raw.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
-  const geo = refine(raw, siteY, new THREE.Matrix4());
-  if (geo !== raw) raw.dispose();
-  const mesh = new THREE.Mesh(geo, material);
-  mesh.position.y = lift;
-  mesh.name = name;
-  mesh.receiveShadow = true;
-  mesh.userData.noDrape = true;
-  mesh.userData.structural = true;
-  return mesh;
-}
 
 /** Local frame helper: +u runs SW -> NE along the front of 6268806; +v points SE toward Calle Bolivia. */
 function localFrame() {
@@ -449,14 +414,14 @@ export function addLisaShopStructure(scene: THREE.Scene): void {
   const datumY = buildingDatumY();
 
   const wallMat = plasterMaterial(b.wallColor);
-  const roofMat = new THREE.MeshStandardMaterial({ color: b.roofColor, roughness: 0.9 });
+  const roofMat = standardMaterial({ color: b.roofColor, roughness: 0.9 });
   const copingMat = plasterMaterial(b.copingColor);
   const sidewalkMat = new THREE.MeshStandardMaterial({ map: terracottaSidewalkTexture(), roughness: 0.9 });
   const diamondMat = new THREE.MeshStandardMaterial({ map: terracottaDiamondTexture(), roughness: 0.86 });
   const lawnMat = new THREE.MeshStandardMaterial({ color: "#6e8e54", map: surfaceTexture("turf"), roughness: 0.95 });
-  const apronMat = new THREE.MeshStandardMaterial({ color: "#cbc3b6", roughness: 0.92 });
-  const bayMat = new THREE.MeshStandardMaterial({ color: "#9c9890", roughness: 0.94 });
-  const guardrailMat = new THREE.MeshStandardMaterial({ color: "#234632", roughness: 0.55, metalness: 0.35 });
+  const apronMat = standardMaterial({ color: "#cbc3b6", roughness: 0.92 });
+  const bayMat = standardMaterial({ color: "#9c9890", roughness: 0.94 });
+  const guardrailMat = standardMaterial({ color: "#234632", roughness: 0.55, metalness: 0.35 });
   const outlineMat = new THREE.LineBasicMaterial({ color: "#686258", transparent: true, opacity: 0.5 });
 
   // 1. Building main volumes (parts 1-4 on exact Catastro footprints, unified 6.0 m roof on parts 2 & 4).
@@ -544,8 +509,8 @@ export function addLisaShopStructure(scene: THREE.Scene): void {
 
   // 3. Rooftop mechanical / solar rack on part4 (visible in Apple Maps 3D).
   const [rx, rz] = frame.uv(16.8, -7.2);
-  const mechMat = new THREE.MeshStandardMaterial({ color: "#767b82", roughness: 0.65, metalness: 0.25 });
-  const solarMat = new THREE.MeshStandardMaterial({ color: "#2d3d52", roughness: 0.35, metalness: 0.35 });
+  const mechMat = standardMaterial({ color: "#767b82", roughness: 0.65, metalness: 0.25 });
+  const solarMat = standardMaterial({ color: "#2d3d52", roughness: 0.35, metalness: 0.35 });
   const mechUnit = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.7, 1.8), mechMat);
   mechUnit.position.set(rx, datumY + b.part4.height + 0.35, rz);
   mechUnit.rotation.y = frame.yaw;
@@ -674,7 +639,7 @@ export function addLisaShopStructure(scene: THREE.Scene): void {
   const ndz = npB[1] - npA[1];
   const nLen = Math.hypot(ndx, ndz);
   const nYaw = Math.atan2(-ndz, ndx);
-  const postMat = new THREE.MeshStandardMaterial({ color: "#1f422b", roughness: 0.65, metalness: 0.35 });
+  const postMat = standardMaterial({ color: "#1f422b", roughness: 0.65, metalness: 0.35 });
   const netMat = new THREE.MeshStandardMaterial({
     color: "#1b1d1e",
     roughness: 0.9,
@@ -682,7 +647,7 @@ export function addLisaShopStructure(scene: THREE.Scene): void {
     opacity: 0.55,
     side: THREE.DoubleSide,
   });
-  const tapeMat = new THREE.MeshStandardMaterial({ color: "#f6f5f0", roughness: 0.6 });
+  const tapeMat = standardMaterial({ color: "#f6f5f0", roughness: 0.6 });
 
   for (const [idx, pt] of [npA, npB].entries()) {
     const py = siteY(pt[0], pt[1]) + 0.26;
@@ -737,21 +702,21 @@ export function addLisaShopDetails(parent: THREE.Object3D): void {
     u <= 10.93 ? (u / 10.946) * 0.109 : -0.134 + ((u - 10.922) / (21.911 - 10.922)) * 0.134;
 
   const wallMat = plasterMaterial(b.wallColor);
-  const glassMat = new THREE.MeshStandardMaterial({ color: "#22303c", roughness: 0.22, metalness: 0.35 });
-  const frameMat = new THREE.MeshStandardMaterial({ color: "#f2efe8", roughness: 0.78 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: "#1d2023", roughness: 0.5, metalness: 0.55 });
-  const woodMat = new THREE.MeshStandardMaterial({ color: "#7a4428", roughness: 0.82 });
-  const tanDoorMat = new THREE.MeshStandardMaterial({ color: "#9c7c52", roughness: 0.78 });
-  const darkDoorMat = new THREE.MeshStandardMaterial({ color: "#3d271c", roughness: 0.82 });
-  const whiteMat = new THREE.MeshStandardMaterial({ color: "#f4f2ec", roughness: 0.75 });
-  const steelMat = new THREE.MeshStandardMaterial({ color: "#b6bcc2", roughness: 0.35, metalness: 0.75 });
+  const glassMat = standardMaterial({ color: "#22303c", roughness: 0.22, metalness: 0.35 });
+  const frameMat = standardMaterial({ color: "#f2efe8", roughness: 0.78 });
+  const ironMat = standardMaterial({ color: "#1d2023", roughness: 0.5, metalness: 0.55 });
+  const woodMat = standardMaterial({ color: "#7a4428", roughness: 0.82 });
+  const tanDoorMat = standardMaterial({ color: "#9c7c52", roughness: 0.78 });
+  const darkDoorMat = standardMaterial({ color: "#3d271c", roughness: 0.82 });
+  const whiteMat = standardMaterial({ color: "#f4f2ec", roughness: 0.75 });
+  const steelMat = standardMaterial({ color: "#b6bcc2", roughness: 0.35, metalness: 0.75 });
   const warmGlowMat = new THREE.MeshStandardMaterial({
     color: "#fff3d6",
     emissive: "#ffe4a8",
     emissiveIntensity: 0.25,
     roughness: 0.4,
   });
-  const awningTopMat = new THREE.MeshStandardMaterial({ color: "#f3f2ed", roughness: 0.85, side: THREE.DoubleSide });
+  const awningTopMat = standardMaterial({ color: "#f3f2ed", roughness: 0.85, side: THREE.DoubleSide });
   const awningValanceMat = new THREE.MeshStandardMaterial({ map: whiteAwningValanceTexture(), roughness: 0.7 });
   const fruitWinMat = new THREE.MeshStandardMaterial({ map: blueFruitHeartWindowTexture(), roughness: 0.45 });
   const cokePosterMat = new THREE.MeshStandardMaterial({ map: cocaColaPosterTexture(), roughness: 0.45 });
@@ -1047,8 +1012,8 @@ export function addLisaShopDetails(parent: THREE.Object3D): void {
   group.add(bench);
 
   // 7. Parked cars in Calle de la Luz diagonal bays beside the tennis court (Apple Maps 3D).
-  const wheelMat = new THREE.MeshStandardMaterial({ color: "#1d1f21", roughness: 0.9 });
-  const cabinGlassMat = new THREE.MeshStandardMaterial({ color: "#2d3c47", roughness: 0.25, metalness: 0.3 });
+  const wheelMat = standardMaterial({ color: "#1d1f21", roughness: 0.9 });
+  const cabinGlassMat = standardMaterial({ color: "#2d3c47", roughness: 0.25, metalness: 0.3 });
   for (let i = 0; i < data.parkedCars.length; i++) {
     const c = data.parkedCars[i];
     const [carX, carZ] = c.at as Vec2;
@@ -1056,7 +1021,7 @@ export function addLisaShopDetails(parent: THREE.Object3D): void {
     const car = new THREE.Group();
     car.position.set(carX, carY, carZ);
     car.rotation.y = (c.yawDeg * Math.PI) / 180;
-    const bodyMat = new THREE.MeshStandardMaterial({ color: c.color, roughness: 0.45, metalness: 0.25 });
+    const bodyMat = standardMaterial({ color: c.color, roughness: 0.45, metalness: 0.25 });
     const chassis = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.68, 1.72), bodyMat);
     chassis.position.y = 0.52;
     chassis.castShadow = chassis.receiveShadow = true;
@@ -1109,7 +1074,7 @@ export function addLisaShopDetails(parent: THREE.Object3D): void {
     pole.position.set(px, py + 1.18, pz);
     pole.castShadow = true;
     group.add(pole);
-    const canopyMat = new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.85, side: THREE.DoubleSide });
+    const canopyMat = standardMaterial({ color: p.color, roughness: 0.85, side: THREE.DoubleSide });
     const canopy = new THREE.Mesh(new THREE.ConeGeometry(1.55, 0.48, 8), canopyMat);
     canopy.position.set(px, py + 2.32, pz);
     canopy.castShadow = canopy.receiveShadow = true;

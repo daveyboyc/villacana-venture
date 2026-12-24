@@ -74,7 +74,8 @@ export function addCervantesGardenDoor(scene: THREE.Scene,ref: BoundaryReference
   surface(gardenPatioRing,datum,red,data.patio.id);
   // Low white-walled beds either side of the flight; no invented full patio enclosure.
   const bed=(ring:Vec2[],height:number,id:string,from:number,to:number)=>{
-    surface(ring,base+height,soil,id);
+    const soilTop=base+height-.03; // Just under the kerb top, as in the other lane beds.
+    surface(ring,soilTop,soil,id);
     for(let i=0;i<ring.length;i++){
       const a=ring[i],b=ring[(i+1)%ring.length],p=[(a[0]+b[0])/2,(a[1]+b[1])/2];
       const bottom=Math.min(siteY(...a),siteY(...b))+referenceGroundHeight(ref,...a),top=base+height;
@@ -84,7 +85,7 @@ export function addCervantesGardenDoor(scene: THREE.Scene,ref: BoundaryReference
     }
     // Clipped planting is optional; addSprites applies the shared footprint guard.
     const before=scene.children.length,a=gardenPoint(from,-.55),b=gardenPoint(to,-.55);
-    addSprites(scene,"hedge",[.12,.38,.64,.9].map(t=>({x:a[0]+(b[0]-a[0])*t,z:a[1]+(b[1]-a[1])*t,y:base+height,scale:.45})));
+    addSprites(scene,"hedge",[.12,.38,.64,.9].map(t=>({x:a[0]+(b[0]-a[0])*t,z:a[1]+(b[1]-a[1])*t,y:soilTop,scale:.45})));
     for(const child of scene.children.slice(before))child.userData.noDrape=true;
   };
   bed(gardenBedRing,data.bed.height,data.bed.id,.6,3.0);

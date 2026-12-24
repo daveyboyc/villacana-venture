@@ -1,4 +1,5 @@
 """Calle de Jorge 39–67: the passage axis opens both faces of its host and stays off the pool."""
+from scene_source import scene_has
 import json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,8 +33,8 @@ for s in (i / 5 for i in range(int((-over) * 5), int((L + over) * 5))):
             if b['floors'] > 0 and b['id'] != host['id']:
                 assert not inside(*at(s, q), b['ring']), f"passage enters {b['id']} at s={s}"
 src = (ROOT / 'src/south-pool-passage.ts').read_text()
-assert 'addSouthPoolPassage(scene)' in (ROOT / 'src/slice.ts').read_text()
-assert 'southPoolGroundParts' in (ROOT / 'src/slice.ts').read_text()
+assert scene_has('addSouthPoolPassage(scene)')
+assert scene_has('southPoolGroundParts')
 assert 'inSouthPoolPassage' in (ROOT / 'src/facade-kit.ts').read_text()
 assert 'data-passage-id' in (ROOT / 'src/blueprint.ts').read_text()
 assert 'if (scene.userData.layoutOnly) return;' in src

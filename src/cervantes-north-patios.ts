@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import data from "../data/cervantes_north_patios.json";
 import { barrierRings, roadHeight } from "./boundaries";
+import { WALL_FOOT } from "./wall-foot";
 import { closestOnSegment } from "./geom";
 import { plasterMaterial } from "./materials";
 import { addSprites, type SpriteKind } from "./sprites";
@@ -19,8 +20,10 @@ export function addCervantesNorthPatios(scene:THREE.Scene, reference:BoundaryRef
   const cuts=Math.ceil(length/.5);
   for(let j=0;j<cuts;j++) {
    const t=(j+.5)/cuts,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;
-   const mesh=new THREE.Mesh(new THREE.BoxGeometry(length/cuts+.005,w.height,w.thickness),material);
-   mesh.position.set(x,roadHeight(road,x,z).height+w.height/2,z);
+   // Top stays measured from the lane; the foot runs down into the lower patio ground.
+   const top=roadHeight(road,x,z).height+w.height;
+   const mesh=new THREE.Mesh(new THREE.BoxGeometry(length/cuts+.005,top+WALL_FOOT,w.thickness),material);
+   mesh.position.set(x,(top-WALL_FOOT)/2,z);
    mesh.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);
    mesh.name=w.id;mesh.castShadow=mesh.receiveShadow=true;scene.add(mesh);
   }

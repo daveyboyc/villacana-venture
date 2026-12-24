@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { plasterMaterial } from "./materials";
+import { segmentStrip as strip } from "./mesh-kit";
 import { poolLevelPoint } from "./pool-levels";
 import data from "../data/seafront_fence.json";
 import type { Vec2 } from "./types";
@@ -13,11 +14,6 @@ const pieces = [data.wall, data.rampWall, data.stub, data.railing].map((f) => ({
 const gateAt = poolLevelPoint(data.gate.at), gateAlong = (() => { const [x, z] = poolLevelPoint(data.gate.along); const n = Math.hypot(x, z); return [x / n, z / n] as Vec2; })();
 /** The beach gateway in world metres: its centre and the direction along the boundary (the sea is to the right of it). */
 export const beachGate = { at: gateAt, along: gateAlong };
-
-function strip(a: Vec2, b: Vec2, thickness: number): Vec2[] {
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (b[1] - a[1]) / length * thickness / 2, nz = -(b[0] - a[0]) / length * thickness / 2;
-  return [[a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [b[0] - nx, b[1] - nz], [a[0] - nx, a[1] - nz]];
-}
 
 /** Solid footprints: the walls, the railings and the gateway's two piers. The opening stays open. */
 export function seafrontFenceRings(): Vec2[][] {

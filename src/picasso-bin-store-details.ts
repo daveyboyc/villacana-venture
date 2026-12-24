@@ -3,7 +3,7 @@ import carPark from "../data/picasso_car_park.json";
 import data from "../data/picasso_service_frontage.json";
 import { clippedHedge, looseShrub, wallClimber } from "./clipped-plants";
 import { lanternPost } from "./lantern-post";
-import { plasterMaterial } from "./materials";
+import { canvasTexture, plasterMaterial } from "./materials";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
@@ -35,12 +35,6 @@ function faceTurn(obj: THREE.Object3D, normal: Vec2): Vec2 {
   const z = new THREE.Vector3(normal[0], 0, normal[1]).normalize(), y = new THREE.Vector3(0, 1, 0), x = new THREE.Vector3().crossVectors(y, z);
   obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
   return [x.x, x.z];
-}
-
-function canvasTexture(w: number, h: number, paint: (g: CanvasRenderingContext2D, W: number, H: number) => void): THREE.CanvasTexture {
-  const c = document.createElement("canvas"); c.width = w; c.height = h; paint(c.getContext("2d")!, w, h);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-  return t;
 }
 
 /** The painted faces, drawn at the photographed proportions. */

@@ -1,4 +1,5 @@
 """Eva corner geometry, shared gateway, evidence and protected routes (not a survey)."""
+from scene_source import scene_has
 import json, math
 from pathlib import Path
 from check_map import inside
@@ -27,5 +28,5 @@ source=(ROOT/'src/eva-walled-lawn.ts').read_text()
 assert 'evaWallRings()[0]' in source and 'if(scene.userData.layoutOnly)return;' in source
 assert 'new THREE.PlaneGeometry(length,data.espalier.height)' in source and 'addSprites' not in source
 assert 'decorationClearance' in source and 'clear(p,length/2)' in source
-assert 'evaWallRings' in (ROOT/'src/blueprint.ts').read_text() and '...evaWallRings()' in (ROOT/'src/slice.ts').read_text()
+assert 'evaWallRings' in (ROOT/'src/blueprint.ts').read_text() and scene_has('solidRings: () => evaWallRings()')
 print('Eva walled lawn: evidence, bounded return, shared map/mesh/collision, route clearance and Details-only flat espalier PASS')

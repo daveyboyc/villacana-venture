@@ -106,7 +106,7 @@ export function accessWallRings():Vec2[][] {
  * survey has no drop at all.
  */
 export function addPoolAccess(scene:THREE.Scene,open:(x:number,z:number)=>boolean=()=>false,site?:{street:(x:number,z:number)=>number;lowered:(x:number,z:number)=>number}):void {
-  const stone=plasterMaterial("#fff7e7");stone.side=THREE.DoubleSide;
+  const stone=plasterMaterial("#fff7e7",THREE.DoubleSide);
   const tile=new THREE.MeshStandardMaterial({color:"#ffffff",map:surfaceTexture("paving"),roughness:0.9,side:THREE.DoubleSide});
   // Retain the elevated streets beside the lowered pool and lawn.
   for(const ring of [lowerPoolRing,...lowerPoolHoles]) for(let i=0;i<ring.length;i++) {

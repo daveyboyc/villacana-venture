@@ -38,7 +38,7 @@ export function onLoweredLane(roads: Road[], x: number, z: number): boolean {
  * another lowered lane, or level with this one, is left open.
  */
 export function addLoweredLanes(scene: THREE.Scene, reference: BoundaryReference, beside: (x: number, z: number) => number): void {
-  const roads = loweredRoads(reference), white = plasterMaterial("#f4f0e5"), positions: number[] = [];
+  const roads = loweredRoads(reference), white = plasterMaterial("#f4f0e5", THREE.DoubleSide), positions: number[] = [];
   const quad = (a: Vec2, b: Vec2, ay0: number, ay1: number, by0: number, by1: number) =>
     positions.push(a[0], ay0, a[1], b[0], by0, b[1], a[0], ay1, a[1], a[0], ay1, a[1], b[0], by0, b[1], b[0], by1, b[1]);
   for (const road of roads) {
@@ -77,7 +77,6 @@ export function addLoweredLanes(scene: THREE.Scene, reference: BoundaryReference
   for (let v = 0; v < at.count; v++) uvs.push(at.getX(v) + at.getZ(v), at.getY(v));
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geometry.computeVertexNormals();
-  white.side = THREE.DoubleSide;
   const walls = new THREE.Mesh(geometry, white);
   walls.castShadow = walls.receiveShadow = true;
   walls.name = "lowered-lane-walls";

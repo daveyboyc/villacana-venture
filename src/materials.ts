@@ -62,8 +62,47 @@ export function surfaceTexture(kind:"plaster"|"paving"|"mosaic"|"turf"):THREE.Te
   }
   const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.setScalar(kind==="plaster"?1:1/1.6);texture.anisotropy=4;cache.set(kind,texture);return texture;
 }
-export function plasterMaterial(color="#f7f7ee"):THREE.MeshStandardMaterial {
-  return new THREE.MeshStandardMaterial({color,map:photoTexture("plaster"),normalMap:photoTexture("plaster",true),normalScale:new THREE.Vector2(.6,.6),roughness:.95});
+/** One shared material per colour and side. Never change a returned material (ask for the side you need, or clone it): every wall of that colour would change. */
+const plasterCache=new Map<string,THREE.MeshStandardMaterial>();
+export function plasterMaterial(color="#f7f7ee",side:THREE.Side=THREE.FrontSide):THREE.MeshStandardMaterial {
+  const key=`${color}|${side}`;const saved=plasterCache.get(key);if(saved)return saved;
+  const mat=new THREE.MeshStandardMaterial({color,map:photoTexture("plaster"),normalMap:photoTexture("plaster",true),normalScale:new THREE.Vector2(.6,.6),roughness:.95,side});
+  plasterCache.set(key,mat);return mat;
+}
+
+export type StandardMaterialSpec={
+  color:THREE.ColorRepresentation;
+  roughness?:number;
+  metalness?:number;
+  side?:THREE.Side;
+  flatShading?:boolean;
+  polygonOffset?:boolean;
+  polygonOffsetFactor?:number;
+  polygonOffsetUnits?:number;
+};
+const standardCache=new Map<string,THREE.MeshStandardMaterial>();
+/** Shared cache for static solid-colour MeshStandardMaterial instances. Do not mutate returned materials. */
+export function standardMaterial(spec:StandardMaterialSpec):THREE.MeshStandardMaterial {
+  const key=[String(spec.color),spec.roughness??1,spec.metalness??0,spec.side??THREE.FrontSide,spec.flatShading?1:0,spec.polygonOffset?`${spec.polygonOffsetFactor??0},${spec.polygonOffsetUnits??0}`:""].join("|");
+  const saved=standardCache.get(key);if(saved)return saved;
+  const mat=new THREE.MeshStandardMaterial(spec);standardCache.set(key,mat);return mat;
+}
+
+export type CanvasTextureOptions={repeat?:boolean;anisotropy?:number;colorSpace?:THREE.ColorSpace};
+/** Build a CanvasTexture drawn by `paint`, defaulting to sRGB colour space. */
+export function canvasTexture(
+  width:number,
+  height:number,
+  paint:(ctx:CanvasRenderingContext2D,width:number,height:number)=>void,
+  options:CanvasTextureOptions={},
+):THREE.CanvasTexture {
+  const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext("2d");if(ctx)paint(ctx,width,height);
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=options.colorSpace??THREE.SRGBColorSpace;
+  if(options.repeat)texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+  texture.anisotropy=options.anisotropy??4;
+  return texture;
 }
 
 export type GroundDetail={mask:HTMLCanvasElement;slabs:HTMLCanvasElement;turn:number};

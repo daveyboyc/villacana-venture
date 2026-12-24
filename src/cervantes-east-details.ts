@@ -3,7 +3,7 @@ import data from "../data/cervantes_east_details.json";
 import { candelabraCactus } from "./candelabra-cactus";
 import { seeded } from "./clipped-plants";
 import { lanternPost } from "./lantern-post";
-import { plasterMaterial } from "./materials";
+import { canvasTexture, plasterMaterial } from "./materials";
 import { picassoWestLawnSections } from "./picasso-west-lawn";
 import { addSprites, type SpriteKind, type SpritePlacement } from "./sprites";
 import { siteY } from "./terrain";
@@ -33,24 +33,6 @@ function groundAt(s: number, o: number): number {
   return siteY(x, z) + DATUM;
 }
 
-function canvasTexture(
-  w: number,
-  h: number,
-  paint: (g: CanvasRenderingContext2D) => void,
-  repeat = false,
-): THREE.CanvasTexture {
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
-  const ctx = c.getContext("2d");
-  if (ctx) paint(ctx);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  return t;
-}
-
 /** Dark-grey and pale river pebbles set in pale mortar for the junction paving bands (IMG_3202). */
 function pebbleBandTexture(): THREE.CanvasTexture {
   return canvasTexture(
@@ -77,7 +59,7 @@ function pebbleBandTexture(): THREE.CanvasTexture {
         g.restore();
       }
     },
-    true,
+    { repeat: true },
   );
 }
 

@@ -27,7 +27,7 @@
         "data/north_west_canopies.json"
       ],
       "src": [
-        "src/world.ts",
+        "src/slice-ground.ts",
         "src/water.ts",
         "src/raised-terraces.ts",
         "src/north-pool-gardens.ts",
@@ -88,7 +88,7 @@
       ],
       "src": [
         "src/middle-pool.ts",
-        "src/world.ts",
+        "src/slice-ground.ts",
         "src/water.ts",
         "src/middle-pool-south-gate.ts",
         "src/middle-pool-north.ts",
@@ -777,7 +777,7 @@
         "data/levels_survey.json"
       ],
       "src": [
-        "src/world.ts",
+        "src/slice-ground.ts",
         "src/terrain.ts",
         "src/lantern-post.ts"
       ],

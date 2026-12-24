@@ -5,6 +5,7 @@ Checks evidence and honest limits, that the walls continue the existing garden w
 and close on the registry face, keep every lane clear, stay off houses and pools,
 and that map, mesh and collision consume the same records.
 """
+from scene_source import scene_excludes, scene_has
 import json, math
 from pathlib import Path
 from check_map import inside
@@ -90,9 +91,9 @@ for r in s['boundaryReference']['roads']:
     assert not any(inside(*p,review) for p in sample(r['points'],.25)),r['id']
 
 # Map, mesh and collision consume the same records; the photo map cites them.
-slice_ts=(ROOT/'src/slice.ts').read_text();blueprint=(ROOT/'src/blueprint.ts').read_text()
-assert 'elenaEastPatioRings()' in slice_ts and 'addElenaEastPatios(scene)' in slice_ts
-assert slice_ts.count('!inElenaEastPatios(')>=3 and blueprint.count('!inElenaEastPatios(')>=2
+blueprint=(ROOT/'src/blueprint.ts').read_text()
+assert scene_has('elenaEastPatioRings()','addElenaEastPatios(scene)')
+assert scene_excludes('inElenaEastPatios') and blueprint.count('!inElenaEastPatios(')>=2
 assert 'elenaEastPatioWalls' in blueprint and 'elenaEastPergola' in blueprint
 assert 'elena_east_patios.json' in (ROOT/'scripts/assign_photo_map.py').read_text()
 assert 'elena-east-patios' in (ROOT/'scripts/test_layout_browser.cjs').read_text()
