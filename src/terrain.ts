@@ -346,8 +346,8 @@ export function drapeScene(scene: THREE.Scene, buildings: { ring: Vec2[] }[]): v
     // Ground the survey bends under it: corners of its footprint at different heights.
     const corners = [siteY(box.min.x, box.min.z), siteY(box.max.x, box.min.z), siteY(box.min.x, box.max.z), siteY(box.max.x, box.max.z), siteY(mid.x, mid.z)];
     const uneven = Math.max(...corners) - Math.min(...corners) > 0.05 && baseAt(mid.x, mid.z) === siteY(mid.x, mid.z);
-    if (mesh.isMesh && (Math.max(size.x, size.z) > 45 || uneven)) {
-      // Long, or on sloping ground away from a house: bend it over the ground.
+    if (mesh.isMesh && (Math.max(size.x, size.z) > 45 || uneven || object.userData.followGround)) {
+      // Long, on sloping ground away from a house, or a lane beside houses that must meet its neighbour: bend it over the ground.
       const old = mesh.geometry;
       // The lawn and the street sheet meet on the lowered edge: each is draped on its own side.
       const side = object.userData.siteSide === "lowered" ? siteYLowered : object.userData.siteSide === "street" ? siteYStreet : siteY;

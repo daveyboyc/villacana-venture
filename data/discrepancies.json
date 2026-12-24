@@ -970,14 +970,17 @@
       "area": "elena",
       "kind": "height",
       "task": "elena-north-corner",
-      "status": "open",
+      "status": "fixed",
       "requests": [],
       "description": "At the Elena north mouth a slab of lane tiles stands proud of the Cervantes paving with a visible pale edge. IMG_2514 and IMG_2197 show the tiles, the aggregate margin and the red drain grating flush with each other. Found by the independent verifier of the bed 2 magnolia, 24 December 2026.",
       "sources": [
         "IMG_2514.jpg",
         "IMG_2197.jpg"
       ],
-      "features": []
+      "features": [
+        "elena_lane_paving.json:elena-north-three-column"
+      ],
+      "resolution": "24 December 2026: the Elena north paving ran on to the middle of Cervantes, lying over its tiles, and sat as one level 39 m slab at its midpoint's height. It now stops at the Cervantes tile edge and bends over the surveyed ground like Cervantes, leaving about 2 cm between the two tiled surfaces. The grey aggregate strip and red drain grating across the mouth are still not modelled."
     },
     {
       "id": "elena-north-beds-order-and-planting",

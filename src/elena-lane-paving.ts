@@ -6,6 +6,16 @@ import type {Vec2} from './types';
 
 type Lane = {id?:string;points:Vec2[];width:number};
 export const elenaPavingFor=(road:Pick<Lane,'id'>)=>data.features.find(f=>f.roadId===road.id);
+/** The mapped Elena north centreline runs to the middle of Cervantes, whose own tiles carry on past the mouth
+ * (IMG_2513, IMG_2800). Elena's paving stops at the Cervantes tile edge, plus `past` metres. */
+export function elenaPavedLine(road:Lane,cervantes:Lane|undefined,past=0):Vec2[]{
+ if(road.id!=='elena-north'||!cervantes)return road.points;
+ const n=road.points.length,a=road.points[n-2],end=road.points[n-1],l=Math.hypot(end[0]-a[0],end[1]-a[1]);
+ const from=(d:number):number=>{const x=end[0]-(end[0]-a[0])/l*d,z=end[1]-(end[1]-a[1])/l*d;
+  return Math.min(...cervantes.points.slice(1).map((q,i)=>closestOnSegment(x,z,...cervantes.points[i],...q).d));};
+ let short=0;while(short<l&&from(short)<cervantes.width/2+past)short+=.005;
+ return [...road.points.slice(0,-1),[end[0]-(end[0]-a[0])/l*short,end[1]-(end[1]-a[1])/l*short]];
+}
 let texture:THREE.CanvasTexture|undefined;
 /** Crop a three-by-three repeat from the original plain square swatch. No indoor inserts. */
 export function elenaPavingTexture():THREE.CanvasTexture {

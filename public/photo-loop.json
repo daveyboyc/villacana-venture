@@ -1334,11 +1334,11 @@
    "id": "elena",
    "name": "Calle Elena",
    "counts": {
-    "ready": 11,
+    "ready": 10,
     "needs-evidence": 1,
     "needs-source-access": 0,
-    "awaiting-review": 2,
-    "accepted": 1
+    "awaiting-review": 4,
+    "accepted": 0
    },
    "discrepancies": [
     {
@@ -1734,24 +1734,40 @@
       },
       "packetDigest": "ffabc9999332905d921e769f52a56cfe1e4fef7e82112a3b6819521d125d07c5"
      },
-     "state": "accepted",
-     "blockers": []
+     "state": "awaiting-review",
+     "blockers": [
+      "acceptance snapshot missing or stale; re-render and re-review"
+     ]
     },
     {
      "id": "elena-north-mouth-raised-tiles",
      "area": "elena",
      "kind": "height",
      "task": "elena-north-corner",
-     "status": "open",
+     "status": "fixed",
      "requests": [],
      "description": "At the Elena north mouth a slab of lane tiles stands proud of the Cervantes paving with a visible pale edge. IMG_2514 and IMG_2197 show the tiles, the aggregate margin and the red drain grating flush with each other. Found by the independent verifier of the bed 2 magnolia, 24 December 2026.",
      "sources": [
       "IMG_2514.jpg",
       "IMG_2197.jpg"
      ],
-     "features": [],
-     "state": "ready",
-     "blockers": []
+     "features": [
+      "elena_lane_paving.json:elena-north-three-column"
+     ],
+     "resolution": "24 December 2026: the Elena north paving ran on to the middle of Cervantes, lying over its tiles, and sat as one level 39 m slab at its midpoint's height. It now stops at the Cervantes tile edge and bends over the surveyed ground like Cervantes, leaving about 2 cm between the two tiled surfaces. The grey aggregate strip and red drain grating across the mouth are still not modelled.",
+     "state": "awaiting-review",
+     "blockers": [
+      "a different reviewer must inspect the actual sources and comparisons",
+      "review needs date, accepted decision and notes",
+      "review packet digest missing or changed; independent reviewer must attest this exact packet",
+      "review must inspect every declared source at full size",
+      "acceptance snapshot missing or stale; re-render and re-review",
+      "render: file paths must be relative to the public repository",
+      "comparison: file paths must be relative to the public repository",
+      "overlay: file paths must be relative to the public repository",
+      "height review needs finite nonnegative rmsM, uncertaintyM and toleranceM",
+      "height tolerance needs a source-backed basis and held-out measurements"
+     ]
     },
     {
      "id": "elena-north-beds-order-and-planting",
@@ -7383,11 +7399,11 @@
    "id": "whole-resort",
    "name": "The whole resort",
    "counts": {
-    "ready": 23,
+    "ready": 22,
     "needs-evidence": 18,
     "needs-source-access": 0,
-    "awaiting-review": 6,
-    "accepted": 1
+    "awaiting-review": 8,
+    "accepted": 0
    },
    "discrepancies": [
     {
@@ -8583,8 +8599,10 @@
       },
       "packetDigest": "ffabc9999332905d921e769f52a56cfe1e4fef7e82112a3b6819521d125d07c5"
      },
-     "state": "accepted",
-     "blockers": []
+     "state": "awaiting-review",
+     "blockers": [
+      "acceptance snapshot missing or stale; re-render and re-review"
+     ]
     },
     {
      "id": "cervantes-floating-hedge-east-of-elena",
@@ -8607,16 +8625,30 @@
      "area": "elena",
      "kind": "height",
      "task": "elena-north-corner",
-     "status": "open",
+     "status": "fixed",
      "requests": [],
      "description": "At the Elena north mouth a slab of lane tiles stands proud of the Cervantes paving with a visible pale edge. IMG_2514 and IMG_2197 show the tiles, the aggregate margin and the red drain grating flush with each other. Found by the independent verifier of the bed 2 magnolia, 24 December 2026.",
      "sources": [
       "IMG_2514.jpg",
       "IMG_2197.jpg"
      ],
-     "features": [],
-     "state": "ready",
-     "blockers": []
+     "features": [
+      "elena_lane_paving.json:elena-north-three-column"
+     ],
+     "resolution": "24 December 2026: the Elena north paving ran on to the middle of Cervantes, lying over its tiles, and sat as one level 39 m slab at its midpoint's height. It now stops at the Cervantes tile edge and bends over the surveyed ground like Cervantes, leaving about 2 cm between the two tiled surfaces. The grey aggregate strip and red drain grating across the mouth are still not modelled.",
+     "state": "awaiting-review",
+     "blockers": [
+      "a different reviewer must inspect the actual sources and comparisons",
+      "review needs date, accepted decision and notes",
+      "review packet digest missing or changed; independent reviewer must attest this exact packet",
+      "review must inspect every declared source at full size",
+      "acceptance snapshot missing or stale; re-render and re-review",
+      "render: file paths must be relative to the public repository",
+      "comparison: file paths must be relative to the public repository",
+      "overlay: file paths must be relative to the public repository",
+      "height review needs finite nonnegative rmsM, uncertaintyM and toleranceM",
+      "height tolerance needs a source-backed basis and held-out measurements"
+     ]
     },
     {
      "id": "elena-north-beds-order-and-planting",
