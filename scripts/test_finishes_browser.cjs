@@ -18,11 +18,12 @@ const assert = require('node:assert/strict');
     const pose = f => f.evaluate(() => { const d = document.querySelector('#overview-controls').dataset; return [...d.centre.split(','), d.distance, d.pitch, d.bearing].map(Number); });
     // The model's own shape and light, which no finish may leave changed.
     const model = f => f.evaluate(() => {
-      const s = window.villacanaScene; let meshes = 0, sum = 0; const coated = [];
+      const s = window.villacanaScene; let meshes = 0, sum = 0, water = 0; const coated = [];
       s.traverse(o => { if (!o.isMesh || o.name === 'afterlight-sky' || o.name === 'afterlight-leaves') return; meshes++; const p = o.geometry.attributes.position; if (p) sum += p.count;
+        for (const m of [o.material].flat()) if (m.uniforms?.uShade && m.depthWrite) water++;
         for (const m of [o.material].flat()) if (m.customProgramCacheKey().match(/^afterlight\|/)) coated.push(m.type); });
       const sun = s.children.find(o => o.isDirectionalLight);
-      return { meshes, sum, coated: coated.length, sun: sun.intensity, colour: sun.color.getHexString(), environment: s.environmentIntensity };
+      return { meshes, sum, coated: coated.length, water, sun: sun.intensity, colour: sun.color.getHexString(), environment: s.environmentIntensity };
     });
     const base = `http://127.0.0.1:${server.httpServer.address().port}`;
 
@@ -50,7 +51,9 @@ const assert = require('node:assert/strict');
     await press(page, 'afterlight');
     await ready('afterlight');
     assert.match(page.url(), /finish=afterlight/);
-    assert((await model(page)).coated > 0, 'Afterlight covers the model');
+    const lit = await model(page);
+    assert(lit.coated > 0, 'Afterlight covers the model');
+    assert(lit.water > 0, 'the pools get the Afterlight water');
     await press(page, 'details');
     await ready('none');
     assert.deepEqual(await model(page), plain, 'switching off leaves the model and its light as they were');
