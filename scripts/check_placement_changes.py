@@ -29,10 +29,12 @@ def looks_accepted(id, graph):
 
 def outline(state):
     geometry=(state or {}).get('geometry',{})
-    points=[tuple(p) for p in geometry.get('ring') or geometry.get('points') or []]
-    beside={p:[] for p in points}
-    pairs=list(zip(points,points[1:]))+([(points[-1],points[0])] if geometry.get('ring') else [])
-    for a,b in pairs:beside[a].append(b);beside[b].append(a)
+    beside={}
+    for kind in ('ring','points'):  # a gated entry has both: its enclosure and its gate line
+        points=[(kind,*p) for p in geometry.get(kind) or []]
+        for p in points:beside.setdefault(p,[])
+        pairs=list(zip(points,points[1:]))+([(points[-1],points[0])] if kind=='ring' and points else [])
+        for a,b in pairs:beside[a].append(b);beside[b].append(a)
     return beside
 
 
@@ -42,7 +44,7 @@ def unmeasured(old, new, measured):
     before,after=outline(old),outline(new);done={tuple(p) for p in measured}
     need=[p for p,near in after.items() if p not in before or len(near)<len(before[p])
           or any(n in before and n not in before[p] for n in near)]
-    return [list(p) for p in need if p not in done]
+    return [list(p[1:]) for p in need if p[1:] not in done]
 
 
 def fields_changed(old, new):
@@ -63,7 +65,12 @@ def review_notes(before, after, changed):
     renderers=[p for p in changed if p.startswith('src/') and geometry_path(p)]
     notes=[f'{id}: fields changed: '+', '.join(fields_changed(old[id],s) or ['shared values'])
            for id,s in sorted(new.items()) if 'record' in s and 'record' in old.get(id,{}) and s['featureDigest']!=old[id]['featureDigest']]
+    notes += [f'{id}: new feature. An approval covers its outline; check its other fields against the photos: '+', '.join(sorted(k.lstrip('~') for k in s['record'] if k not in OUTLINE_FIELDS|{'id'}))
+              for id,s in sorted(new.items()) if 'record' in s and id not in old]
     if renderers:notes.append('Renderer code changed; feature data cannot show whether it moved anything. Compare before/after renders: '+', '.join(renderers))
+    files=before.get('modelFiles',{}),after.get('modelFiles',{})
+    loose=[p for p in sorted(set(files[0])|set(files[1])) if files[0].get(p)!=files[1].get(p)]
+    if loose:notes.append('Model inputs changed: '+', '.join(loose))
     if 'data/photo_poses.json' in changed:notes.append('Camera solutions changed in this PR. Check they were not refitted to suit a measurement made here.')
     return notes
 
@@ -139,7 +146,8 @@ def change_errors(before, after, changed):
     if loose:
         previous={n['id']:n for n in before.get('nodes',[])}
         declared={id for n in after['nodes'] if n.get('kind')=='build-task' and n!=previous.get(n['id']) for id in n.get('placement',{}).get('features',[]) if id in nodes}
-        if not declared or any(nodes[id]['placement'].get('status')!='verified' for id in declared):
+        # A measured approval covers one outline, so it cannot stand for terrain or the rest of the skeleton.
+        if not declared or any(nodes[id]['placement'].get('status')!='verified' or nodes[id]['placement'].get('method')=='measured' for id in declared):
             errors.append(', '.join(loose)+': geometry inputs changed without declared affected features and a current independent placement review.')
     return errors
 

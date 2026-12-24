@@ -195,7 +195,7 @@ def model_files(root):
 def registry_remainder(root):
     """The skeleton without the outlines its listed features carry, so an approved house cannot excuse the rest."""
     skeleton = json.loads((root/'public/map/skeleton.json').read_text())
-    carried = {'buildings': {'ring'}, 'pools': {'ring', 'centre'}, 'streets': {'points', 'width'}}
+    carried = {'buildings': {'ring'}, 'pools': {'ring'}}  # street features read boundaryReference.roads, not `streets`
     return short(geometry_data({k: [{a: b for a, b in item.items() if a not in carried[k]} for item in v] if k in carried else v
                                 for k, v in skeleton.items()}))
 
@@ -305,6 +305,11 @@ def cast_pixel(pose, size, pixel, plane_y):
     return [pose['x']+d[0]*t, pose['z']+d[2]*t]
 
 
+def corners(state):
+    geometry = state.get('geometry', {})
+    return [*(geometry.get('ring') or []), *(geometry.get('points') or [])]
+
+
 def camera_snapshot(root, ids):
     path = root/'data/photo_poses.json'
     photos = json.loads(path.read_text())['photos'] if path.is_file() else {}
@@ -368,7 +373,7 @@ def measured_review_errors(review, feature, inventory, catalog, tasks, root, all
             solved[id] = solution['pose']
     bounds = json.loads((root/'public/map/ground.json').read_text())
     width, height = jpeg_size(root/'public/map/ground.jpg')
-    residuals, seen, sightings, taken = {'changed': [], 'held-out': []}, set(), {}, []
+    residuals, seen, sightings, taken, misses = {'changed': [], 'held-out': []}, set(), {}, [], {}
     for p in points:
         source, pixel, model, use = p.get('source'), p.get('sourcePixel'), p.get('modelPoint'), p.get('use')
         label = f'point {p.get("id")}'
@@ -387,12 +392,13 @@ def measured_review_errors(review, feature, inventory, catalog, tasks, root, all
             except ValueError as e: errors.append(f'{label}: {e}'); continue
         target = p.get('modelFeature', review['feature'])
         if use == 'changed' and not require(target == review['feature'], label+': changed points must lie on the reviewed feature'): continue
-        geometry = all_models.get(target, {}).get('geometry', {})
         # A point along an edge could slide to hide a miss, so every point is a corner or end.
-        if not require(any(math.dist(model, v) < .002 for v in geometry.get('ring') or geometry.get('points') or []), label+': modelPoint is not a corner or end of its feature'): continue
+        if not require(any(math.dist(model, v) < .002 for v in corners(all_models.get(target, {}))), label+': modelPoint is not a corner or end of its feature'): continue
         residuals[use].append(math.dist(found, model))
         taken.append((use, source, pixel, model))
-        if use == 'changed': sightings.setdefault(tuple(model), []).append((source, p.get('planeY')))
+        if use == 'changed':
+            sightings.setdefault(tuple(model), []).append((source, p.get('planeY')))
+            misses.setdefault(tuple(model), []).append(math.dist(found, model))
     for corner, seen_by in sorted(sightings.items()):
         # The same corner, on the same plane, from two places: neither the plane nor the depth is free to fit.
         stations = [solved[s] for s, _ in seen_by if s in solved]
@@ -400,11 +406,11 @@ def measured_review_errors(review, feature, inventory, catalog, tasks, root, all
         require(apart or stations and any(s == 'map:ground' for s, _ in seen_by), f'changed corner {list(corner)} needs two solved cameras at least 1 m apart, or one solved camera plus the aerial')
         planes = [y for s, y in seen_by if s in solved]
         require(max(planes, default=0)-min(planes, default=0) < .01, f'changed corner {list(corner)} is measured on different planes')
-    for i, (use, source, pixel, model) in enumerate(taken):
-        if use == 'held-out' and any(u == 'changed' and math.dist(model, m) < MIN_HELD_OUT_M or j != i and s == source and math.dist(pixel, px) < MIN_HELD_OUT_PX
-                                     for j, (u, s, px, m) in enumerate(taken)):
-            errors.append('held-out points must be independent: a different place and pixel from every other point')
-            break
+        # Judged corner by corner, so good corners cannot average away a bad one.
+        miss = math.sqrt(sum(v*v for v in misses[corner])/len(misses[corner]))
+        require(miss <= MEASURED_RMS_M, f'changed corner {list(corner)} misses by {miss:.2f} m rms, over {MEASURED_RMS_M} m')
+    require(all(s != t or math.dist(p, q) >= MIN_HELD_OUT_PX for (_, s, p, _), (_, t, q, _) in itertools.combinations(taken, 2)), 'points must be independent: pixels in one source must be at least 5 px apart')
+    require(all(u == 'changed' or math.dist(m, n) >= MIN_HELD_OUT_M for u, _, _, m in taken for w, _, _, n in taken if w == 'changed'), 'held-out points must be independent: at least 0.5 m from every changed corner')
     require(len(residuals['held-out']) >= 2, 'at least two held-out points required')
     stated, rms = review.get('residuals') or {}, None
     for use, prefix in (('changed', ''), ('held-out', 'heldOut')):
@@ -554,7 +560,7 @@ def validate_review(review, feature, inventory, catalog, tasks, root, all_models
     measurements = review.get('measurements', [])
     require(isinstance(measurements,list) and bool(measurements), 'feature placement measurements required')
     if not isinstance(measurements,list):measurements=[]
-    points=inventory.get('geometry',{}).get('ring') or inventory.get('geometry',{}).get('points') or []
+    points=corners(inventory)
     covered=set()
     for measurement in measurements:
         if not isinstance(measurement,dict):
@@ -661,6 +667,11 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
             problems.append(f'placement report {id}: identified sources required')
         follow = task_by.get(report.get('followUp'))
         resolution = valid.get(report.get('resolutionReview'))
+        if resolution and resolution.get('method') == 'measured':
+            measured = {tuple(p['modelPoint']) for p in resolution['points'] if p.get('use') == 'changed'}
+            if not set(report.get('sources', [])) <= set(resolution['sources']) or not {tuple(p) for p in corners(inventory[resolution['feature']])} <= measured:
+                problems.append(f'placement report {id}: a measured review resolves it only by measuring every corner and inspecting the report\'s own sources')
+                resolution = None
         resolved = report.get('status') == 'resolved' and resolution and resolution['feature'] == feature and id in resolution.get('resolves', [])
         if report.get('status') not in ('open','resolved'):
             problems.append(f'placement report {id}: status must be open or resolved')
@@ -692,6 +703,7 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
             if all(r.get('method')=='measured' for r in candidates):
                 states[id]['method']='measured'
                 states[id]['uninspected']=sorted(set(feature['photos'])-{s for r in candidates for s in r['sources']})
+                states[id]['unmeasuredCorners']=len({tuple(p) for p in corners(inventory[id])}-{tuple(p['modelPoint']) for r in candidates for p in r['points'] if p.get('use')=='changed'})
                 states[id]['measuredPoints']=[p['modelPoint'] for r in candidates for p in r['points'] if p.get('use')=='changed']
             states[id]['maxRegistrationErrorM']=max(r['maxRegistrationErrorM'] for r in candidates)
             states[id]['toleranceM'] = min(r['toleranceM'] for r in candidates)

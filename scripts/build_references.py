@@ -539,7 +539,7 @@ def main():
     edges+=[{'from':'task:'+t['id'],'to':p if p.startswith('ref:') else 'ref:'+p,'relation':'builds-from'} for t in queue for p in t['photos']]
     edges+=[{'from':'task:'+t['id'],'to':'task:'+d,'relation':'depends-on'} for t in queue for d in t.get('dependsOn',[])]
     for review in reviews:
-        if not isinstance(review,dict) or not review.get('id') or review.get('feature') not in placements:continue
+        if not isinstance(review,dict) or not review.get('id') or not isinstance(review.get('feature'),str) or review['feature'] not in placements:continue
         id='placement-review:'+review['id']
         nodes.append({'id':id,'kind':'placement-review','feature':review['feature'],'task':review.get('task'),'recordPath':'data/placement_reviews.json',
                       **{k:review.get(k) for k in ('author','checked','frame','snapshot','toleranceM','limitations','sourceAssessments','overlay','comparison','render','registration','measurements','reviewer','supersedes','resolves')},**{k:review[k] for k in ('method','sources','points','residuals') if k in review}})

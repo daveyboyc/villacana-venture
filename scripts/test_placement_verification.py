@@ -275,6 +275,8 @@ class PlacementPolicy(unittest.TestCase):
         self.assertTrue(change_errors(before,after,['data/sample.json']))
         after['nodes'].append({'id':'task:fix','kind':'build-task','placement':{'features':['sample.json:f']}})
         self.assertEqual(change_errors(before,after,['data/sample.json']),[])
+        after['nodes'][0]['placement']['method']='measured'
+        self.assertTrue(change_errors(before,after,['data/sample.json']))
 
     def test_ci_looks_change_needs_accepted_appearance_review(self):
         look=lambda state,kind='appearance':{'id':'discrepancy:x','kind':'model-discrepancy','discrepancyKind':kind,'state':state,'features':['sample.json:f']}
@@ -304,6 +306,10 @@ class PlacementPolicy(unittest.TestCase):
         self.assertEqual(missing(moved,[[0,0],[0,4]]),2)                 # measuring the unmoved corners proves nothing
         self.assertEqual(missing([[0,0],[4,0],[0,4]],[]),2)              # deleting a corner joins two others
         self.assertEqual(missing([[0,0],[4,4],[4,0],[0,4]],[]),4)        # same corners, different shape
+        # A feature can have an enclosure and a separate gate line; both count.
+        before,after=self.graph({'ring':'a'},ring=square),self.graph({'ring':'b'},files='g',ring=square,status='verified',placement={'method':'measured','measuredPoints':[]})
+        before['modelState']['sample.json:f']['geometry']['points']=[[1,1],[2,1]];after['modelState']['sample.json:f']['geometry']['points']=[[1,1],[7,1]]
+        self.assertEqual(len(change_errors(before,after,['data/sample.json'])),1)
 
     def test_ci_measured_approval_covers_the_outline_only(self):
         ring,new=[[0,0],[4,0],[4,4]],[[0,0],[5,0],[4,4]]
@@ -333,6 +339,17 @@ class PlacementPolicy(unittest.TestCase):
         self.assertEqual(remainder(lambda v:v['buildings'][0].update(ring=[[0,0],[2,0],[1,1]])),same)
         self.assertNotEqual(remainder(lambda v:v.update(gardenWalls=[])),same)
         self.assertNotEqual(remainder(lambda v:v['buildings'][0].update(floors=9)),same)
+        base['streets']=[{'id':'s','width':2,'points':[[0,0],[1,0]]}];streets=remainder(lambda v:None)
+        self.assertNotEqual(remainder(lambda v:v['streets'][0].update(points=[[9,9],[1,0]])),streets)
+
+    def test_new_feature_lists_what_its_approval_does_not_cover(self):
+        after=self.graph({'ring':'a','height':'9'});before={**self.graph(),'modelState':{}}
+        self.assertTrue(any('new feature' in n and 'height' in n for n in review_notes(before,after,['data/sample.json'])))
+
+    def test_measured_review_resolves_a_report_only_with_its_own_sources(self):
+        report={**self.report(),'status':'resolved','resolutionReview':'measured-one'};r=self.measured();r['resolves']=['wrong-place'];self.sign(r)
+        state,errors=self.run_policy([r],[report]);self.assertEqual((state['status'],errors),('verified',[]))
+        state,errors=self.run_policy([r],[{**report,'sources':['EXTRA.jpg']}]);self.assertEqual(state['status'],'disputed');self.assertTrue(errors)
 
     def test_model_order_and_looks_marking(self):
         self.write('data/sample.json',{'beds':[{'id':'b','planting':'ivy'},{'id':'a','planting':{'height':6}}]})
@@ -420,6 +437,8 @@ class PlacementPolicy(unittest.TestCase):
         case('points must be a list',lambda r:r['points'].append('text'))
         case('points must be a list',lambda r:r.update(points='text'))
         case('malformed',lambda r:r['points'][0].update(planeY=10**400))
+        case('misses by',lambda r:r['points'][0].update(sourcePixel=[r['points'][0]['sourcePixel'][0]+60,r['points'][0]['sourcePixel'][1]]))
+        case('at least 5 px apart',lambda r:r['points'].append({**r['points'][0],'id':'again','sourcePixel':[r['points'][0]['sourcePixel'][0]+1e-6,r['points'][0]['sourcePixel'][1]]}))
         case('its own id',lambda r:[p.update(id='one') for p in r['points']])
         case('four different files',lambda r:r.update(overlay=r['comparison']))
         case('review date',lambda r:r['reviewer'].update(reviewedAt='9999-99-99'))

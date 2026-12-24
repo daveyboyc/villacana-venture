@@ -62,7 +62,10 @@ python3 scripts/placement_packet.py measured <feature ID> --task <task> --camera
   needs `planeY`, the known height it is measured on, and `planeBasis`. A held-out point
   may name another `modelFeature`.
 - **Every changed corner is seen twice**, on the same plane: by two cameras standing at
-  least 1 m apart, or by one camera and the aerial.
+  least 1 m apart, or by one camera and the aerial. Each corner must be within 0.3 m rms
+  by itself, and pixels in one photo at least 5 px apart, so good corners cannot hide a bad one.
+- It resolves a placement report only if it measures every corner and inspects that
+  report's own sources.
 - The validator casts each pixel through the solved camera (or the aerial's bounds) and
   works out the residuals itself; the stated `residuals` must agree to 5 mm.
 - Held-out points must be at least 0.5 m from changed corners and miss by no more than
@@ -85,8 +88,9 @@ shared values in its file and any same-file feature it names, with the base bran
 | Its outline or any other field, or it is new | A current placement approval. A measured approval covers `ring` and `points` only, and must measure every corner that moved or was re-joined. A height, opening or shared value changed with it still fails. |
 | It was removed | A reviewed retirement record. |
 | Records were reordered or moved between lists | Not accepted: some renderers read lists by position. Add new records at the end. |
-| A model input no listed feature owns, such as `terrain.json` | A task added or changed in the PR that declares the affected features, each with a current approval. |
+| A model input no listed feature owns, such as `terrain.json` | A task added or changed in the PR that declares the affected features, each with a current approval. A measured approval does not count here: it covers one outline. |
 
+For a new feature, a `NOTE` lists the fields its approval does not cover, such as height.
 Features without a record of their own (all of `jorge_lane.json` and
 `elena_junction_details.json`, for example) are still judged on their whole file.
 
