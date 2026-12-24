@@ -35,38 +35,31 @@ else
 fi
 
 cd "$WORKDIR/site"
-touch .nojekyll
 
-if [[ -z "$TARGET_SUBDIR" ]]; then
-  for path in ./* ./.[!.]* ./..?*; do
-    base="$(basename "$path")"
-    [[ -e "$path" ]] || continue
-    [[ "$base" == ".git" || "$base" == ".nojekyll" ]] && continue
-    if [[ "$base" == pr-* ]]; then
-      continue
-    fi
-    rm -rf "$path"
-  done
-  dest="."
-else
-  rm -rf "$TARGET_SUBDIR"
-  mkdir -p "$TARGET_SUBDIR"
-  touch "$TARGET_SUBDIR/.nojekyll"
-  dest="$TARGET_SUBDIR"
-fi
-
-cp -a "$REPO_ROOT/$DIST_DIR"/. "$dest/"
-
-git add -A
-if git diff --staged --quiet; then
-  echo "No gh-pages changes to publish."
-  exit 0
-fi
+put_build() {
+  touch .nojekyll
+  local dest path base
+  if [[ -z "$TARGET_SUBDIR" ]]; then
+    for path in ./* ./.[!.]* ./..?*; do
+      base="$(basename "$path")"
+      [[ -e "$path" ]] || continue
+      [[ "$base" == ".git" || "$base" == ".nojekyll" ]] && continue
+      if [[ "$base" == pr-* ]]; then
+        continue
+      fi
+      rm -rf "$path"
+    done
+    dest="."
+  else
+    rm -rf "$TARGET_SUBDIR"
+    mkdir -p "$TARGET_SUBDIR"
+    touch "$TARGET_SUBDIR/.nojekyll"
+    dest="$TARGET_SUBDIR"
+  fi
+  cp -a "$REPO_ROOT/$DIST_DIR"/. "$dest/"
+}
 
 label="${TARGET_SUBDIR:-production}"
 sha="${GITHUB_SHA:-unknown}"
-git -c user.name="github-actions[bot]" \
-  -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-  commit -m "Deploy ${label} (${sha:0:7})"
-
-git push origin "HEAD:${BRANCH}"
+source "$REPO_ROOT/scripts/gh_pages_push.sh"
+publish_gh_pages "$BRANCH" "Deploy ${label} (${sha:0:7})" put_build
