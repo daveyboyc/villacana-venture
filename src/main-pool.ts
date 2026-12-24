@@ -9,8 +9,7 @@ import { boxAwning } from "./main-pool-lawn";
 
 /** The two tall white triangular walls that stand above the restaurant roof. */
 export function addRoofFins(scene: THREE.Scene): void {
-  const angle = 26 * Math.PI / 180, white = plasterMaterial("#fffdf5");
-  white.side = THREE.DoubleSide;
+  const angle = 26 * Math.PI / 180, white = plasterMaterial("#fffdf5", THREE.DoubleSide);
   const turn = ([x, z]: number[]): Vec2 => [x * Math.cos(angle) + z * Math.sin(angle), -x * Math.sin(angle) + z * Math.cos(angle)];
   for (const fin of layout.roofFins.fins) {
     const line = fin.line.map(turn);

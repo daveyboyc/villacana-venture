@@ -1,12 +1,12 @@
 import * as THREE from "three";
 import { clamp, dampAngle, inAnyPool, rotationYFromYaw, yawFromDirection, type CoastField, type Solids } from "./geom";
-import type { InputState, MapData } from "./types";
+import type { Bounds, InputState } from "./types";
 
 export type MoveWorld = {
   solids: Solids;
   coast: CoastField;
   pools: [number, number][][];
-  bounds: MapData["bounds"];
+  bounds: Bounds;
   /** How far below the ground the player stands in a pool. Defaults to ankle-deep. */
   poolFloor?: number | ((x:number,z:number)=>number);
   groundHeight?: (x: number, z: number) => number;

@@ -5,6 +5,7 @@ Photo evidence and trust, the floor height against the levels survey, walkable s
 lanes and the inside of houses, house edges that really follow a registry front, and
 that the terrace is wired into the game, the map and the browser test.
 """
+from scene_source import scene_has
 import json
 import math
 from pathlib import Path
@@ -146,8 +147,8 @@ assert 'uncertain' in middle['middle-pool-curved-hedge-patio']['trust'].lower(),
 assert middle['middle-pool-oleander-bed']['floor'] == 'soil', 'Oleander bed must not become an invented paved patio'
 
 # Wired into the game, the map and the browser test.
-src = {f: (ROOT / f).read_text() for f in ('src/slice.ts', 'src/blueprint.ts', 'scripts/test_layout_browser.cjs')}
-assert 'raisedTerraceGroundOffset(x,z)' in src['src/slice.ts'] and 'raisedTerraceRings()' in src['src/slice.ts'] and 'addRaisedTerraces(scene)' in src['src/slice.ts'], 'slice.ts does not use the terrace ground, rings and meshes'
+src = {f: (ROOT / f).read_text() for f in ('src/blueprint.ts', 'scripts/test_layout_browser.cjs')}
+assert scene_has('raisedTerraceGroundOffset(x,z)', 'raisedTerraceRings()', 'addRaisedTerraces(scene)'), 'slice.ts does not use the terrace ground, rings and meshes'
 assert 'raisedTerraceBlueprint()' in src['src/blueprint.ts'], 'blueprint.ts does not draw the terraces'
 assert 'raisedTerraceGroundOffset(x, z)' in src['scripts/test_layout_browser.cjs'] and '...raisedTerraceRings()' in src['scripts/test_layout_browser.cjs'], 'browser test world lacks the terraces'
 print(f"Raised terraces: {len(ids)} terrace(s), floors within the survey, stairs walkable, clear of pools, lanes and houses PASS")

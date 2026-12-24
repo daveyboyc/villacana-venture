@@ -12,7 +12,7 @@ Three different things draw the ground, and each leaves its own kind of roughnes
    and blob where the aerial is ambiguous (shadows, planting, roofs), and nothing marks where a patio
    ends, where a lawn has a kerb, or which wall holds a terrace.
 2. **Polyline ribbons** for traced paths (the main-pool lawn paths until now, the Jorge path, Eva and
-   Elena paving strips, `roadStrip` for lanes in `src/world.ts`). A ribbon of straight segments kinks
+   Elena paving strips, `roadStrip` for lanes in the since-removed `src/world.ts`). A ribbon of straight segments kinks
    at every traced point, pinches at bends, and branches sit on top of each other as rectangles with
    square ends.
 3. **Per-feature modules** for walls, patios and planters (`raised-terraces`, `cervantes-*-patios`,

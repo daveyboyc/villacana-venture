@@ -2,7 +2,8 @@ import * as THREE from "three";
 import data from "../data/eva_west_frontages.json";
 import evaData from "../data/eva_lane.json";
 import { looseShrub, wallClimber } from "./clipped-plants";
-import { plasterMaterial, surfaceTexture } from "./materials";
+import { plasterMaterial, surfaceTexture, standardMaterial } from "./materials";
+import { segmentStrip as wallRing } from "./mesh-kit";
 import { addSprites } from "./sprites";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
@@ -61,17 +62,6 @@ class WestAxis {
 const westRun = evaData.runs.find((r) => r.id === "eva-lane-west")!;
 const axis = new WestAxis(westRun.axis);
 const { u: AXIS_U, r: AXIS_R } = axis.frame();
-
-function wallRing(a: Vec2, b: Vec2, thickness: number): Vec2[] {
-  const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz) || 1;
-  const nx = (-dz / len) * (thickness / 2), nz = (dx / len) * (thickness / 2);
-  return [
-    [a[0] + nx, a[1] + nz],
-    [b[0] + nx, b[1] + nz],
-    [b[0] - nx, b[1] - nz],
-    [a[0] - nx, a[1] - nz],
-  ];
-}
 
 /** Solid collision footprints for the Eva west structural garden walls. */
 export function evaWestFrontageRings(): Vec2[][] {
@@ -366,8 +356,8 @@ function addCornerFootpath(
   turfMat: THREE.Material,
 ): void {
   const cf = data.cornerFootpath;
-  const aggregateMat = new THREE.MeshStandardMaterial({ color: "#8a847a", roughness: 0.98, side: THREE.DoubleSide });
-  const soilMat = new THREE.MeshStandardMaterial({ color: "#5a4634", roughness: 1, side: THREE.DoubleSide });
+  const aggregateMat = standardMaterial({ color: "#8a847a", roughness: 0.98, side: THREE.DoubleSide });
+  const soilMat = standardMaterial({ color: "#5a4634", roughness: 1, side: THREE.DoubleSide });
 
   const elev = cornerLine.elev;
   const liftWorld = (x: number, z: number, yOff: number): number[] => [x, siteY(x, z) + yOff, z];
@@ -461,8 +451,8 @@ function addCornerFootpath(
     const tLen = Math.hypot(dsNext.cx - ds.cx, dsNext.cz - ds.cz) || 1;
     const tx = (dsNext.cx - ds.cx) / tLen, tz = (dsNext.cz - ds.cz) / tLen;
     const drainW = (hw - m) * 2 + 0.04;
-    const redMat = new THREE.MeshStandardMaterial({ color: "#9c4334", roughness: 0.78, metalness: 0.15, side: THREE.DoubleSide });
-    const slotDark = new THREE.MeshStandardMaterial({ color: "#231c1a", roughness: 0.9, side: THREE.DoubleSide });
+    const redMat = standardMaterial({ color: "#9c4334", roughness: 0.78, metalness: 0.15, side: THREE.DoubleSide });
+    const slotDark = standardMaterial({ color: "#231c1a", roughness: 0.9, side: THREE.DoubleSide });
     const drainPt = (uAcross: number, vAlong: number, lift: number): number[] => {
       const px = ds.cx + ds.nx * uAcross + tx * vAlong;
       const pz = ds.cz + ds.nz * uAcross + tz * vAlong;
@@ -557,10 +547,9 @@ export function addEvaWestFrontages(scene: THREE.Scene): void {
   root.userData.noDrape = true;
   root.userData.structural = true;
 
-  const white = plasterMaterial("#f7f4ec");
-  white.side = THREE.DoubleSide;
-  const timber = new THREE.MeshStandardMaterial({ color: "#5d3b26", roughness: 0.88 });
-  const iron = new THREE.MeshStandardMaterial({ color: "#2b2e30", roughness: 0.5, metalness: 0.55 });
+  const white = plasterMaterial("#f7f4ec", THREE.DoubleSide);
+  const timber = standardMaterial({ color: "#5d3b26", roughness: 0.88 });
+  const iron = standardMaterial({ color: "#2b2e30", roughness: 0.5, metalness: 0.55 });
   const pavingMat = new THREE.MeshStandardMaterial({ color: "#ffffff", map: surfaceTexture("paving"), roughness: 0.92, side: THREE.DoubleSide });
   const turfMat = new THREE.MeshStandardMaterial({ color: "#6d8a48", map: surfaceTexture("turf"), roughness: 1, side: THREE.DoubleSide });
   const copingH = 0.07;
@@ -683,8 +672,8 @@ function letterTilesTexture(text: string, aspect: number): THREE.CanvasTexture {
 /** Short green bollard with flanged collar and bright yellow domed top (IMG_2551, IMG_2553). */
 function buildGreenYellowBollard(height: number, radius: number): THREE.Group {
   const g = new THREE.Group();
-  const green = new THREE.MeshStandardMaterial({ color: "#2d5a42", roughness: 0.72, metalness: 0.15 });
-  const yellow = new THREE.MeshStandardMaterial({ color: "#e5b828", roughness: 0.55 });
+  const green = standardMaterial({ color: "#2d5a42", roughness: 0.72, metalness: 0.15 });
+  const yellow = standardMaterial({ color: "#e5b828", roughness: 0.55 });
   const baseH = 0.05;
   const bodyH = height * 0.62;
   const topH = height - baseH - bodyH - radius * 0.75;
@@ -712,9 +701,9 @@ function buildGreenYellowBollard(height: number, radius: number): THREE.Group {
 /** Flush dark-grey metal inspection hatch set into the lawn (IMG_2552, IMG_2555). */
 function buildInspectionHatch(length: number, width: number): THREE.Group {
   const g = new THREE.Group();
-  const frameMat = new THREE.MeshStandardMaterial({ color: "#3b4043", roughness: 0.75, metalness: 0.4 });
-  const lidMat = new THREE.MeshStandardMaterial({ color: "#555a5e", roughness: 0.68, metalness: 0.45 });
-  const keyMat = new THREE.MeshStandardMaterial({ color: "#1d2022", roughness: 0.85 });
+  const frameMat = standardMaterial({ color: "#3b4043", roughness: 0.75, metalness: 0.4 });
+  const lidMat = standardMaterial({ color: "#555a5e", roughness: 0.68, metalness: 0.45 });
+  const keyMat = standardMaterial({ color: "#1d2022", roughness: 0.85 });
 
   const frame = new THREE.Mesh(new THREE.BoxGeometry(length, 0.025, width), frameMat);
   frame.position.y = 0.012;
@@ -739,8 +728,8 @@ function buildInspectionHatch(length: number, width: number): THREE.Group {
 /** Compact white bullet CCTV camera head mounted under the Eva corner lantern (IMG_2552). */
 function buildLanternCctv(): THREE.Group {
   const g = new THREE.Group();
-  const white = new THREE.MeshStandardMaterial({ color: "#ecebe6", roughness: 0.42 });
-  const dark = new THREE.MeshStandardMaterial({ color: "#191c1f", roughness: 0.25, metalness: 0.4 });
+  const white = standardMaterial({ color: "#ecebe6", roughness: 0.42 });
+  const dark = standardMaterial({ color: "#191c1f", roughness: 0.25, metalness: 0.4 });
   const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.045, 10), dark);
   const arm = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.032, 0.14), white);
   arm.position.set(0, 0, 0.07);
@@ -761,7 +750,7 @@ function buildLanternCctv(): THREE.Group {
 /** Narrow columnar Mediterranean cypress behind the SE rose bed (IMG_2553). */
 function buildCypress(height: number, radius: number, seed: number): THREE.Group {
   const g = new THREE.Group();
-  const trunkMat = new THREE.MeshStandardMaterial({ color: "#4e3e30", roughness: 0.95 });
+  const trunkMat = standardMaterial({ color: "#4e3e30", roughness: 0.95 });
   const greens = ["#243a22", "#2d4729", "#1d311c"];
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.14, radius * 0.22, height * 0.35, 7), trunkMat);
   trunk.position.y = height * 0.175;
@@ -772,7 +761,7 @@ function buildCypress(height: number, radius: number, seed: number): THREE.Group
     const t = i / (layers - 1);
     const r = radius * (1.0 - t * 0.72) * (0.94 + ((seed * 17 + i * 13) % 9) * 0.015);
     const h = height * (0.28 - t * 0.05);
-    const mat = new THREE.MeshStandardMaterial({ color: greens[i % greens.length], roughness: 0.92 });
+    const mat = standardMaterial({ color: greens[i % greens.length], roughness: 0.92 });
     const cone = new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), mat);
     cone.position.set(
       (((seed + i * 7) % 5) - 2) * 0.015,
@@ -798,8 +787,8 @@ function normalOf(dir: string): Vec2 {
 /** Potted terracotta planter with dark soil and small Mediterranean shrub. */
 function buildTerracottaPlanter(seed: number): THREE.Group {
   const g = new THREE.Group();
-  const clay = new THREE.MeshStandardMaterial({ color: "#b55d3c", roughness: 0.85 });
-  const soil = new THREE.MeshStandardMaterial({ color: "#4a3828", roughness: 1 });
+  const clay = standardMaterial({ color: "#b55d3c", roughness: 0.85 });
+  const soil = standardMaterial({ color: "#4a3828", roughness: 1 });
   const potH = 0.42;
   const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.16, potH, 12), clay);
   pot.position.y = potH / 2;
@@ -833,9 +822,9 @@ function buildTerracottaPlanter(seed: number): THREE.Group {
 /** Compact white/wrought-iron patio bistro table with two chairs. */
 function buildPatioTableSet(): THREE.Group {
   const g = new THREE.Group();
-  const frame = new THREE.MeshStandardMaterial({ color: "#e8e4da", roughness: 0.65, metalness: 0.15 });
-  const topMat = new THREE.MeshStandardMaterial({ color: "#f3efe6", roughness: 0.75 });
-  const cushion = new THREE.MeshStandardMaterial({ color: "#c97a57", roughness: 0.92 });
+  const frame = standardMaterial({ color: "#e8e4da", roughness: 0.65, metalness: 0.15 });
+  const topMat = standardMaterial({ color: "#f3efe6", roughness: 0.75 });
+  const cushion = standardMaterial({ color: "#c97a57", roughness: 0.92 });
 
   const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.04, 16), topMat);
   tableTop.position.y = 0.72;
