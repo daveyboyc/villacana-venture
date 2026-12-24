@@ -66,6 +66,13 @@ class ModelLoop(unittest.TestCase):
                                    nodes, edges, errors, photos or [])
         return report['areas'][0], nodes, edges, errors
 
+    def test_citation_digest_does_not_stale_a_review(self):
+        take = lambda: model_loop.snapshot(self.root, self.item, {e['id']: e for e in self.catalog}, self.inventory, self.standard)
+        before = take(); self.inventory['f']['recordDigest'] = 'citations and notes'
+        self.assertEqual(take(), before)
+        self.inventory['f']['modelDigest'] = 'moved'
+        self.assertNotEqual(take(), before)
+
     def test_missing_map_blocks_only_its_finding(self):
         self.item['requests'] = ['r']
         area, _, _, errors = self.build([self.request])

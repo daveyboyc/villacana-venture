@@ -87,7 +87,8 @@ shared values in its file and any same-file feature it names, with the base bran
 | Nothing in the feature; a neighbour or shared renderer code changed | Nothing. The check prints a `NOTE` naming the renderer files: feature data cannot show whether code moved something, so the reviewer compares before/after renders. |
 | Only its looks (`planting`, `species`, `material`, `colour`, `color`, `flowerColour`, when the value is a plain word; a `planting` object also holds heights and positions) | An `appearance` record in `data/discrepancies.json` whose independent review is `accepted` (`docs/ACCEPTANCE_STANDARD.md`). |
 | Its outline or any other field, or it is new | A current placement approval. A measured approval covers `ring` and `points` only, and must measure every corner that moved or was re-joined. A height, opening or shared value changed with it still fails. |
-| It was removed | A reviewed retirement record. |
+| It was removed | Not accepted. Keep the record and mark it `retired`. |
+| It was marked `retired` and nothing else about it changed | A `retired.review` by a second agent, below. |
 | Records were reordered or moved between lists | Not accepted: some renderers read lists by position. Add new records at the end. |
 | A model input no listed feature owns, such as `terrain.json` | A task added or changed in the PR that declares the affected features, each with a current approval. A measured approval does not count here: it covers one outline. |
 
@@ -99,6 +100,27 @@ the `openPatio` a rebuild writes for a part-roofed house.
 For a new feature, a `NOTE` lists the fields its approval does not cover, such as height.
 Features without a record of their own (all of `jorge_lane.json` and
 `elena_junction_details.json`, for example) are still judged on their whole file.
+
+### Retiring a feature that is not there
+
+When photos show that a modelled feature is a duplicate, or never stood there, keep its record as a
+tombstone and stop drawing it:
+
+```json
+"retired": {
+  "date": "2026-12-24", "author": "builder-id", "why": "What the photos show instead.",
+  "by": ["file.json:feature-that-shows-the-real-thing"],
+  "review": {"reviewer": "a-different-agent", "decision": "approved", "date": "2026-12-24",
+             "sourcesInspected": ["every photo the feature cites"], "snapshot": "retirement_snapshot(record)",
+             "findings": {"path": "docs/reviews/<task>/findings.md", "sha256": "..."}}
+}
+```
+
+`retirement_snapshot` in `scripts/placement_verification.py` binds the review to the record as it stood.
+The renderer, the map and collision must all skip it; the check cannot see that, so the reviewer looks in
+Inspect. Its citations and notes must be the ones already on the base branch, and a reviewed retirement
+cannot be rewritten. The features named in `by` must still stand. An open report about where the feature
+stands does not stop a retirement, so the reviewer reads it first. A missing photo is not a reason to retire something: the reviewer needs evidence that it is not there.
 
 `NOTE` lines list the fields that changed. They are for the reviewer and are never an approval.
 
@@ -225,6 +247,5 @@ branch protection or authenticated reviewer approval.
 Fingerprints deliberately invalidate reviews conservatively after shared renderer
 changes. Pure UI modules and descriptive/citation-only JSON edits are exempt.
 For helper changes without directly identifiable model changes, declare affected
-features and review them in the new renderer context. Deletions currently fail
-closed: reviewed retirement/tombstone support must be added before removing model
-features. Do not bypass the gate by deleting reports or loosening the policy.
+features and review them in the new renderer context. Deleting a feature's
+record always fails; retire it instead. Do not bypass the gate by deleting reports or loosening the policy.
