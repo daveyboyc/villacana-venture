@@ -1,4 +1,5 @@
 """Calle Jorge: bench, walls, kerb, beds, plants and plaques stay off the walking line; covers stay in the tiles; cross-paths, lawns and beds stay out of houses."""
+from scene_source import scene_has
 import json, math
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -234,8 +235,8 @@ for p in fittings:
     assert not housed(p), p
 assert off_path(fittings[1]) > lane['boundary']['offset'] + 0.4
 src = (ROOT / 'src/jorge-lane.ts').read_text()
-for f_ in ('src/slice.ts', 'src/facade-kit.ts'):
-    assert 'inJorgePlainWall' in (ROOT / f_).read_text(), f_ + ' still puts generic openings on the plain walls'
+assert scene_has('inJorgePlainWall('), 'the scene still puts generic openings on the plain walls'
+assert 'inJorgePlainWall' in (ROOT / 'src/facade-kit.ts').read_text(), 'src/facade-kit.ts still puts generic openings on the plain walls'
 for name in ('grass(', 'jorge-west-flags', 'jorge-west-kerb', 'jorge-west-tree', 'jorge-guillermo-planter', 'jorge-gateway', 'jorge-middle-path', 'jorge-middle-portal', 'jorge-west-cross-flags', 'jorge-small-tree', 'jorge-bougainvillea', 'jorge-border-shrub', 'jorge-guillermo-west-wall', 'jorge-guillermo-patio-wall', 'jorge-guillermo-west-planter', 'inJorgePlainWall', 'jorge-guillermo-octagons', 'seawardPavingCanvas', 'crazy-paving', 'dragonTree(', 'tallPalm(', 'guillermoPlanterTop', 'jorge-cross-path', 'jorge-threshold', 'jorge-wall-niche', 'jorge-kerb', 'jorge-bed-kerb', 'jorge-climber', 'jorge-plaque-hedge', 'jorge-olive', 'jorgeWallRuns', 'inJorgePlainFront', 'jorge-hedge', 'jorge-path', 'jorge-yucca', 'jorge-cactus', 'jorge-plaque', 'SANEA', 'SHOWN.from', 'if (scene.userData.layoutOnly) return;', 'decorationClearance', 'clippedHedge('):
     assert name in src, name
 print(f'Calle Jorge: flagged west entrance {west["from"]}-{west["to"]} m, Guillermo planter, 1 photographed bench and {len(aerial)} from the aerial, dressing {shown["from"]}-{shown["to"]} m only, {len(cross["lines"])} cross-paths, {len(lane["beds"])} beds, kerbed garden lawn, {len(gaps)} wall gaps, planting in Details behind the route guard, {len(covers)} covers, dragon tree, cactus, plaques and lamp PASS')

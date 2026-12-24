@@ -5,6 +5,7 @@ The parapet height comes from the door proportion in IMG_2618. The 2014-15 laser
 survey's lower roof figure is recorded and not used to squash the clerestory.
 Stations are estimates along the faces; this check does not grant placement approval.
 """
+from scene_source import scene_has
 import json
 import math
 from pathlib import Path
@@ -70,12 +71,11 @@ for at in d["seating"]["alongNw"]:
 assert 1.2 <= d["awning"]["depth"] <= 1.6, "awning must stay short of the paseo, which is about 1.9 m from the wall at the closest point"
 assert 0 < d["roof"]["neReturn"] < 4
 
-src = (ROOT / "src/slice.ts").read_text()
-assert "barrakaWallHeight" in src and "BARRAKA_BUILDING" in src
-assert "b.id === BARRAKA_BUILDING ? barrakaWallHeight" in src
-assert "barrakaLowerHead" in src and "skirt" in src, "the white mass is only the upper storey"
-assert "BARRAKA_BUILDING) mesh.userData.noDrape = true" in src, "Barraka is already at beach height and must not be dropped by the survey grid"
-assert "b.id !== skeleton.seafront?.restaurant.buildingId" in src, "generic shutters and porches stay off Barraka"
+assert scene_has("barrakaWallHeight", "BARRAKA_BUILDING")
+assert scene_has("b.id === BARRAKA_BUILDING ? barrakaWallHeight")
+assert scene_has("barrakaLowerHead", "skirt"), "the white mass is only the upper storey"
+assert scene_has("BARRAKA_BUILDING) mesh.userData.noDrape = true"), "Barraka is already at beach height and must not be dropped by the survey grid"
+assert scene_has("b.id !== skeleton.seafront?.restaurant.buildingId"), "generic shutters and porches stay off Barraka"
 facade = (ROOT / "src/barraka-facade.ts").read_text()
 assert facade.count("layoutOnly") == 1 and facade.index("barraka-lower-floor") < facade.index("layoutOnly"), "Layout keeps the glazed lower storey; only the chairs wait for Show details"
 assert "noDrape = true" in facade, "the openings stay at the beach height with the walls"

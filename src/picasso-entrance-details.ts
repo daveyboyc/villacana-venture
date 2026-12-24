@@ -3,7 +3,7 @@ import data from "../data/picasso_entrance_details.json";
 import carPark from "../data/picasso_car_park.json";
 import { clippedHedge, wallClimber } from "./clipped-plants";
 import { lanternPost, LANTERN_RADIUS } from "./lantern-post";
-import { plasterMaterial } from "./materials";
+import { canvasTexture, plasterMaterial } from "./materials";
 import { addSprites, SPRITE_SIZE, type SpriteKind } from "./sprites";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
@@ -21,12 +21,6 @@ type Guard = (x: number, z: number, radius: number) => boolean;
 /** Paving and the island stand above the terrain as the ground plan draws them (data/ground_plan_picasso.json). */
 const ASPHALT = 0.27, WEST_LAWN = 0.24, ISLAND = 0.42, LAWN_BED = 0.43, PLANTER = 0.53;
 const house = carPark.gatehouse.ring as Vec2[];
-
-function canvasTexture(w: number, h: number, paint: (g: CanvasRenderingContext2D) => void): THREE.CanvasTexture {
-  const c = document.createElement("canvas"); c.width = w; c.height = h; paint(c.getContext("2d")!);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-  return t;
-}
 
 /** The painted faces of the signs: a road sign's symbol, the beach arrow, the community board and the plinth's tiles. */
 function signFace(kind: string, text = ""): THREE.CanvasTexture {

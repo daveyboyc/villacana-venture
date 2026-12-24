@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import data from "../data/eva_lane.json";
 import { pointInRing } from "./geom";
-import { surfaceTexture } from "./materials";
+import { canvasTexture as sharedCanvasTexture, surfaceTexture } from "./materials";
 import { addSprites, type SpriteKind } from "./sprites";
 import { refine, siteY } from "./terrain";
 import { clippedHedge, looseShrub, wallClimber } from "./clipped-plants";
@@ -178,12 +178,8 @@ export function suppressInEvaLane<T extends { gardenWalls: Vec2[]; gardenGates: 
 }
 
 // ---- Materials: drawn here, no photo pixels are copied.
-function canvasTexture(draw: (g: CanvasRenderingContext2D, size: number) => void, size = 512): THREE.CanvasTexture {
-  const c = document.createElement("canvas"); c.width = c.height = size;
-  draw(c.getContext("2d")!, size);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
-  return t;
-}
+const canvasTexture = (draw: (g: CanvasRenderingContext2D, size: number) => void, size = 512): THREE.CanvasTexture =>
+  sharedCanvasTexture(size, size, (g, s) => draw(g, s), { repeat: true, anisotropy: 8 });
 const hash = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
 /** Four by four big terracotta squares with pale grey joints; one repeat is one band width. */
 function tileTexture(): THREE.CanvasTexture {

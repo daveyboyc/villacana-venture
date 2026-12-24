@@ -7,6 +7,7 @@ Checks: each bed's world ring is its lane-frame rectangle; it keeps off the lane
 house fronts and clear of the walls, the existing kerb walls and the other beds; sizes are sane; it has photos and a
 confidence level; and the renderer, collision, details step, map and feature inventory are wired.
 """
+from scene_source import scene_has
 import json
 import math
 from pathlib import Path
@@ -98,8 +99,7 @@ assert abs(west[3] - (local(kerb['points'][0])[1] - kerb['thickness'] / 2)) < 0.
 assert kerb['height'] <= 0.2 and next(b for b in data['planters'] if b['id'] == 'cervantes-north-bed-west')['height'] <= kerb['height'], 'west bed must sit at grade behind the low kerb'
 assert abs(west[2] - (local(north['points'][0])[1] + north['thickness'] / 2)) < 0.02, 'west bed does not reach the garden wall'
 
-src = (ROOT / 'src/slice.ts').read_text()
-assert 'addCervantesLaneEdges(scene)' in src and 'cervantesLaneEdgeRings()' in src and 'addCervantesLaneEdgePlanting(into,keep)' in src, 'slice.ts: beds not drawn, solid or planted'
+assert scene_has('addCervantesLaneEdges(scene)', 'cervantesLaneEdgeRings()', 'addCervantesLaneEdgePlanting(into,keep)'), 'slice.ts: beds not drawn, solid or planted'
 assert 'cervantesLaneEdges' in (ROOT / 'src/blueprint.ts').read_text(), 'blueprint.ts: beds not on the map'
 assert 'cervantes_lane_edges.json' in (ROOT / 'scripts/assign_photo_map.py').read_text(), 'beds not in the feature inventory'
 assert 'decorationClearance' in (ROOT / 'src/cervantes-lane-edges.ts').read_text(), 'planting does not use the route-clearance guard'

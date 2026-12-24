@@ -1,4 +1,5 @@
 """Calle Alberto 22-40 porch: evidence, the registry recess it fills, routes and wiring (not a survey)."""
+from scene_source import scene_has
 import json, math
 from pathlib import Path
 from check_map import inside
@@ -31,6 +32,6 @@ assert d['ramp']['along'][1] <= d['platform']['along'][0] + 1e-6, 'ramp and step
 assert d['route']['trust'] == 'inferred' and any(min(seg(d['route']['points'][1], h[i], h[(i + 1) % len(h)]) for i in range(len(h))) < .05 for h in host.get('holes', [])), 'route must end on the registry courtyard'
 src = (ROOT / 'src/alberto-passage.ts').read_text()
 assert 'if (scene.userData.layoutOnly) return;' in src and 'decorationClearance' in src
-assert 'addAlbertoPassage(scene)' in (ROOT / 'src/slice.ts').read_text() and 'inAlbertoPorch(' in (ROOT / 'src/slice.ts').read_text() and 'inAlbertoPorch(' in (ROOT / 'src/facade-kit.ts').read_text()
+assert scene_has('addAlbertoPassage(scene)', 'inAlbertoPorch(') and 'inAlbertoPorch(' in (ROOT / 'src/facade-kit.ts').read_text()
 assert 'data-alberto-id' in (ROOT / 'src/blueprint.ts').read_text()
 print('Calle Alberto 22-40 porch: photographed, fills the registry recess of', host['id'], '; clear of streets; inferred route ends on the courtyard; wired into scene, map, shutters and kit PASS')

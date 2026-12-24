@@ -2,6 +2,7 @@ import * as THREE from "three";
 import data from "../data/picasso_forecourt.json";
 import skeleton from "../public/map/skeleton.json";
 import { plasterMaterial } from "./materials";
+import { segmentStrip as strip } from "./mesh-kit";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
@@ -15,12 +16,6 @@ const PAVING = 0.27;
 const upper = data.ninetyMiles, wall = data.gardenWall;
 const upperRing = upper.ring as Vec2[];
 const wallLine = wall.points as Vec2[];
-
-function strip(a: Vec2, b: Vec2, thickness: number): Vec2[] {
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-  const nx = (b[1] - a[1]) / length * thickness / 2, nz = -(b[0] - a[0]) / length * thickness / 2;
-  return [[a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [b[0] - nx, b[1] - nz], [a[0] - nx, a[1] - nz]];
-}
 
 /** The pool building's roof as the model draws it: ground at its centroid plus its registry storeys. */
 function hostRoof(): number {

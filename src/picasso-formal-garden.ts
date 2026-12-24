@@ -283,8 +283,7 @@ export function addPicassoFormalGardenStructure(scene: THREE.Scene): void {
   root.userData.noDrape = true;
 
   const f = parterreFrame();
-  const white = plasterMaterial("#f4f1e8");
-  white.side = THREE.DoubleSide;
+  const white = plasterMaterial("#f4f1e8", THREE.DoubleSide);
 
   // Low white rendered perimeter kerb around the 4 parterre corners
   const kerb = buildStripMesh(

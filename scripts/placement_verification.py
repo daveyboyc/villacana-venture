@@ -289,9 +289,10 @@ def model_inventory(root, models):
                 inputs[path] = renderers[path]
         else:
             # Registry geometry and built-in features are represented in the semantic model.
-            role = {'building':'slice.ts', 'pool':'water.ts', 'street':'boundaries.ts'}.get(model.get('kind'))
-            if role and 'src/'+role in renderers:
-                inputs['src/'+role] = renderers['src/'+role]
+            roles = {'building':('slice.ts', 'slice-buildings.ts'), 'pool':('water.ts',), 'street':('boundaries.ts',)}.get(model.get('kind'), ())
+            for role in roles:
+                if 'src/'+role in renderers:
+                    inputs['src/'+role] = renderers['src/'+role]
         inventory[model['id']] = {'modelDigest': digest({'model': geometry_data(model), 'inputs': inputs}),
                                   'contextDigest': context, 'inputs': inputs, **own[model['id']], 'geometry': {k:model[k] for k in ('ring','points') if k in model}}
     return inventory
