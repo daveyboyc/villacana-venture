@@ -15,7 +15,17 @@ void main(){
     c *= mix(1.0, mix(texture2D(tAO, vUv).r, 1.0, clamp(g.a, 0.0, 1.0) * 0.8), uAO);
   }
   // pool water: the buildings and trees around it, where the ray found them (finish-reflect.ts)
-  vec4 seen = texture2D(tReflect, vUv);
+  vec4 seen = vec4(0.0);
+  if (g.b > 0.01 && g.b < 0.03) {
+    vec2 px = 1.3 / vec2(textureSize(tReflect, 0));
+    for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
+      vec4 s = texture2D(tReflect, vUv + vec2(float(x), float(y)) * px);
+      seen += vec4(s.rgb * s.a, s.a) * exp(-0.4 * float(x * x + y * y));
+    }
+    seen /= 5.9;
+    seen.rgb /= max(seen.a, 1e-4);
+    seen.a = min(seen.a, 1.0);
+  }
   c = c * (1.0 - seen.a) + seen.rgb * seen.a;
   // one broken pixel would otherwise be smeared by the bloom into a white disc
   if (!(dot(c, vec3(1.0)) < 3.0e4) || any(isnan(c))) c = vec3(0.0);
@@ -129,9 +139,9 @@ void main(){
   vec3 skyIn = col;
   // split tone (same for every view): cool, deep shadows; warm golden highlights
   float scene = 1.0 - skyW;
-  vec3 shadeTint = mix(vec3(0.88, 0.96, 1.1), vec3(1.12, 0.95, 0.84), WARM);
+  vec3 shadeTint = vec3(0.97, 1.0, 1.04);
   col *= mix(vec3(1.0), mix(shadeTint, vec3(1.0), smoothstep(0.0, mix(0.18, 0.3, WARM), lm)), scene);
-  col *= mix(vec3(1.0), mix(vec3(1.0), mix(vec3(1.08, 1.0, 0.86), vec3(1.16, 0.99, 0.76), WARM), smoothstep(0.25, 2.2, lm)), scene);
+  col *= mix(vec3(1.0), mix(vec3(1.0), vec3(1.05, 1.0, 0.92), smoothstep(0.25, 2.2, lm)), scene);
   vec3 mapped = filmic(col);
   // the open sky is tone-mapped hue-preserving (no AgX hue skew, no grade tint), so amber stays amber and azure stays azure
   if (skyW > 0.0) {
@@ -191,7 +201,7 @@ export class CompositePass {
     this.fxaa = makePass(FXAA_FRAG, { tSrc: { value: null }, uRes: { value: new THREE.Vector2(w, h) } });
     this.comp = makePass(COMP_FRAG, {
       tHdr: { value: null }, tBloom: { value: null }, tExp: { value: null }, tG: { value: null },
-      uRes: { value: new THREE.Vector2(w, h) }, uEV: { value: 0.3 }, uVignette: { value: 0.35 }, uSharp: { value: 0.95 },
+      uRes: { value: new THREE.Vector2(w, h) }, uEV: { value: 0.3 }, uVignette: { value: 0.2 }, uSharp: { value: 0.95 },
       uBloomAmt: { value: 0.04 }, uHalo: { value: 0.032 },
       uSunUV: { value: new THREE.Vector3() }, uSunCol: { value: new THREE.Color() },
     });

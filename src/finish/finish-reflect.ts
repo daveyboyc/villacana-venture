@@ -18,10 +18,10 @@ void main(){
   if (g.b < 0.01 || g.b > 0.03 || g.a < 0.99) return;
   vec3 P = placeAt(vUv), N = octDec(g.xy), V = normalize(P), R = reflect(V, N);
   if (R.z > 0.2) return;
-  float jit = ign(gl_FragCoord.xy), dist = 0.0, before = 0.0, stepL = max(0.12, -P.z * 0.008);
-  for (int i = 0; i < 36; i++) {
-    dist += stepL * (0.6 + jit * 0.8);
-    stepL *= 1.13;
+  float dist = 0.0, before = 0.0, stepL = max(0.12, -P.z * 0.008);
+  for (int i = 0; i < 44; i++) {
+    dist += stepL * 1.0;
+    stepL *= 1.1;
     vec3 Q = P + R * dist;
     vec2 uv = onScreen(Q);
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0 || Q.z > -0.05) return;
@@ -30,7 +30,7 @@ void main(){
       float lo = before, hi = dist;
       for (int k = 0; k < 4; k++) { float mid = 0.5 * (lo + hi); vec3 M = P + R * mid; if (placeAt(onScreen(M)).z - M.z > 0.0) hi = mid; else lo = mid; }
       vec2 hit = onScreen(P + R * hi), edge = min(hit, 1.0 - hit);
-      float f = min((0.02 + 0.98 * pow(1.0 - clamp(dot(-V, N), 0.0, 1.0), 5.0)) * 1.6, 0.9);
+      float f = min(0.02 + 0.98 * pow(1.0 - clamp(dot(-V, N), 0.0, 1.0), 5.0), 0.42);
       gl_FragColor = vec4(min(texture2D(tColor, hit).rgb, vec3(24.0)), f * smoothstep(0.0, 0.08, min(edge.x, edge.y)) * (1.0 - smoothstep(20.0, 60.0, hi)));
       return;
     }

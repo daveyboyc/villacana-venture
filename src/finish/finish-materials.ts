@@ -33,6 +33,16 @@ export class Coat {
     });
   }
 
+  /** Covers only what has arrived since: a late plant without its coat would not be drawn at all. */
+  arrivals(scene: THREE.Scene): void {
+    scene.traverse((o) => {
+      const material = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+      if (!material) return;
+      if (!Array.isArray(material)) { if (!this.tags.has(material)) this.coat(material, o); return; }
+      for (const m of material) if (!this.tags.has(m)) this.coat(m, o);
+    });
+  }
+
   remove(): void {
     for (const undo of this.undo.values()) undo();
     this.undo.clear(); this.tags.clear();
@@ -100,6 +110,8 @@ const INDIRECT = /* glsl */ `
     iblIrradiance += getIBLIrradiance( geometryNormal ) * 0.55;
   #endif
   iblIrradiance += uGroundBounce * ( 0.3 - 0.25 * inverseTransformDirection( geometryNormal, viewMatrix ).y );
+  // Shade keeps a surface's own colour: cream decks and olive lawns must not turn slate and teal under the blue sky.
+  iblIrradiance = mix( iblIrradiance, dot( iblIrradiance, vec3( 0.2126, 0.7152, 0.0722 ) ) * vec3( 1.05, 1.0, 0.92 ), 0.8 ) * 1.6;
 #endif
 #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
   radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );
@@ -121,8 +133,8 @@ export const surfaceTag = (m: THREE.Material, o: THREE.Object3D): string => {
   if (isPoolWater(m)) return `${PLAIN}:water`;
   if (m instanceof THREE.MeshBasicMaterial && !m.transparent && m.map === surfaceTexture("mosaic")) return `${PLAIN}:basin`;
   if (!(m instanceof THREE.MeshStandardMaterial) || m.transparent) return PLAIN;
-  if (o.userData.spriteKind === "grass") return PLAIN;
   if (o.userData.afterlightLeaves) return `${PLAIN}:grown`;
+  if (o.userData.spriteKind === "grass") return `${PLAIN}:tuft`;
   if (o.userData.spriteKind || /leaves|leaf|frond|foliage/.test(`${o.name} ${m.name}`) || /^(hedge|broadleaf|feathery|pollard(-light)?$|sprout|strelitzia(-light)?$|yucca$|pine-needles|norfolk(-light)?$|eucalyptus(-light)?$)/.test(m.name)) return `${PLAIN}:leaf`;
   const picture = (m.map?.image as { src?: string } | undefined)?.src ?? "";
   if (picture.includes("/terracotta")) return `${PLAIN}:clay`;
@@ -169,7 +181,7 @@ void limewash(vec3 wp, vec3 wn, inout vec3 c, inout float rough, inout float h){
   // The photographed walls are clean and white: relief only, no stains, wear or tint (Dave, 2026-12-24).
   c *= 0.98 + 0.04 * big;
   rough = clamp(0.97 - 0.16 * stroke - 0.08 * trowel + 0.06 * pits, 0.55, 1.0);
-  h += 0.4 * (fbmSeen(q * 2.2 + 13.0, fw * 2.2) * 0.03 + trowel * 0.026 + stroke * 0.008) + fine * vnoise2(q * 48.0) * 0.0005 - pits * 0.0008;
+  h += 0.25 * (fbmSeen(q * 2.2 + 13.0, fw * 2.2) * 0.03 + trowel * 0.026 + stroke * 0.008) - pits * 0.0004;
 }
 void roofClay(vec3 wp, inout vec3 c, inout float rough){
   float tone = fbm2(wp.xz * 5.0 + wp.y * 3.0), lichen = smoothstep(0.52, 0.72, fbm2(wp.xz * 2.2 + wp.y));
@@ -184,10 +196,18 @@ const APPLY: Record<string, string> = {
   // the ground's own mask says which part of it is terracotta, and which pool deck
   ground: "firedClay(turned, surfaces.g, diffuseColor.rgb, roughnessFactor, relief); roughnessFactor = mix(roughnessFactor, 0.62 + 0.25 * vnoise2(m * 3.0), surfaces.r);",
   lime: "limewash(wp, wn, diffuseColor.rgb, roughnessFactor, relief);",
+  // tufts take the lawn's light, or they glow against it
+  tuft: "diffuseColor.rgb *= vec3(0.42, 0.4, 0.42); normal = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);",
   roof: "roofClay(wp, diffuseColor.rgb, roughnessFactor);",
   leaf: "float green = smoothstep(1.0, 1.25, diffuseColor.g / max(max(diffuseColor.r, diffuseColor.b), 1e-3)); diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(0.78, 0.86, 0.8), vec3(1.2, 1.12, 0.9), vnoise2(wp.xz * 2.7 + wp.y * 1.9)), green);",
 };
 APPLY.grown = APPLY.leaf;
+// White walls stay white: clean, faintly cool shade and creamy sun, as photographed (IMG_2204, IMG_2330).
+const WHITE = /* glsl */ `
+  const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+  reflectedLight.indirectDiffuse = mix(reflectedLight.indirectDiffuse, dot(reflectedLight.indirectDiffuse, LUMA) * vec3(0.97, 1.0, 1.05), 0.9) * 1.05;
+  reflectedLight.directDiffuse = mix(reflectedLight.directDiffuse, dot(reflectedLight.directDiffuse, LUMA) * vec3(1.06, 1.0, 0.88), 0.65);
+`;
 // Sunlight coming through a leaf from behind (the pilot's thin-leaf translucency).
 const THROUGH = /* glsl */ `
 #if NUM_DIR_LIGHTS > 0
@@ -211,12 +231,13 @@ export const afterlightPatch = (m: THREE.Material, tag: string = PLAIN): Patch |
     if (surface) {
       s.fragmentShader = s.fragmentShader
         .replace("void main() {", `${SURFACE}\nvoid main() {`)
-        .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${WORLD}\n${APPLY[surface]}\n${leafy || surface === "roof" ? "" : "normal = reliefNormal(normal, relief);"}`);
+        .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${WORLD}\n${APPLY[surface]}\n${leafy || surface === "roof" || surface === "tuft" ? "" : "normal = reliefNormal(normal, relief);"}`);
       if (surface === "leaf") {
         s.vertexShader = s.vertexShader.replace("void main() {", "attribute float aCard;\nvarying float vCard;\nvoid main() {\n  vCard = aCard;");
         s.fragmentShader = s.fragmentShader.replace("void main() {", "varying float vCard;\nvoid main() {\n  if (length(vViewPosition) < vCard) discard;");
       }
       if (leafy) s.fragmentShader = s.fragmentShader.replace("#include <lights_fragment_end>", `#include <lights_fragment_end>\n${THROUGH}`);
+      if (surface === "lime") s.fragmentShader = s.fragmentShader.replace("#include <lights_fragment_end>", `#include <lights_fragment_end>\n${WHITE}`);
       // grown leaves carry the rounded normal of the plant they sit on, whichever side is seen
       if (surface === "grown") s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_begin>", "#include <normal_fragment_begin>\nnormal *= faceDirection;");
     }

@@ -65,7 +65,7 @@ void main(){
   vec2 p = vWorld.xz;
   float w = pixelMetres(p);
   vec3 v = normalize(vWorld - cameraPosition);
-  float h = ripple(p, t, w), e = 0.03;
+  float h = ripple(p, t, w), e = max(0.03, w);
   vec3 n = normalize(vec3(-(ripple(p + vec2(e, 0.0), t, w) - h) / e * 1.6, 1.0, -(ripple(p + vec2(0.0, e), t, w) - h) / e * 1.6));
   // look through the surface to the floor
   float depth = mix(0.35, 1.5, shade);
@@ -77,15 +77,15 @@ void main(){
   // the sky on the ripples: amber low down, blue overhead
   vec3 back = reflect(v, n);
   float f = 0.02 + 0.98 * pow(1.0 - clamp(dot(-v, n), 0.0, 1.0), 5.0);
-  vec3 sky = mix(vec3(1.0, 0.62, 0.32), vec3(0.3, 0.42, 0.72), smoothstep(0.05, 0.55, max(back.y, 0.0))) * 1.5;
-  f = min(f * 1.6, 0.9);
+  vec3 sky = mix(vec3(1.0, 0.74, 0.5), vec3(0.3, 0.45, 0.75), smoothstep(0.02, 0.4, max(back.y, 0.0))) * 1.5;
+  f = min(f, 0.42); // the photos show floor and steps through the reflections (IMG_2195)
   colour = mix(colour, sky, f);
   colour += SUN * lit * pow(max(dot(back, TO_SUN), 0.0), 900.0) * 14.0;
   // crisp sparkles on the crests
   float spark = smoothstep(0.6, 0.7, vnoise2(p * 6.0 + vec2(t * 0.7, -t * 0.5)) * vnoise2(p * 9.5 - vec2(t * 0.4, t * 0.6)))
     * smoothstep(0.66, 0.8, vnoise2(p * 17.0 + vec2(-t * 0.9, t * 0.8))) * (1.0 - smoothstep(0.03, 0.09, w));
   colour += SUN * lit * spark * 0.8;
-  gl_FragColor = vec4(colour, mix(mix(0.55, 0.8, shade), 1.0, f));
+  gl_FragColor = vec4(colour, mix(mix(0.5, 0.75, shade), 1.0, f));
   gNormal = vec4(octWater(normalize(mat3(viewMatrix) * n)), 0.02, 1.0);
 }`;
 
