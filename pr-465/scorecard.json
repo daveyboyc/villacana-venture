@@ -1170,7 +1170,7 @@
    "placement": {
     "features": 53,
     "verified": 0,
-    "disputed": 12
+    "disputed": 13
    },
    "discrepancies": [
     {
@@ -1213,14 +1213,14 @@
     "Facades: 0 of 71 kit parts traced from photos.",
     "How sure: 24 photographed, 25 estimated, 3 inferred, 5 known gaps.",
     "Placement: 0 of 53 features verified, 4 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 12 still open; 8 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 15 still open; 9 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 10,
+     "ready": 11,
      "needs-evidence": 1,
      "needs-source-access": 0,
-     "awaiting-review": 1,
+     "awaiting-review": 3,
      "accepted": 0
     },
     "requests": [
@@ -1239,6 +1239,23 @@
        "IMG_2360.jpg",
        "IMG_2799.jpg",
        "IMG_2800.jpg",
+       "map:ground"
+      ],
+      "state": "open"
+     },
+     {
+      "id": "elena-north-tree-bed-2-magnolia-trunk",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "A ground photo that can be solved, showing the magnolia trunk in the hedged bed east of the Elena north mouth (elena-north-tree-bed-2) together with the bed kerb and a registry house corner or the CALLE DE ELENA wall. Stand in the mouth or on the lane beside the bed, about (-146.2, 51.4), and face the trunk so the kerb corners are in frame. A roof shot will not do: the trunk is under the canopy.",
+      "why": "IMG_2514 shows the trunk inside the hedged bed, but the camera is not solved, and the aerial shows only canopy. The trunk is left at the bed centre, the same station as the former pollarded tree. A solved view is needed before moving it.",
+      "features": [
+       "elena_north.json:elena-north-tree-bed-2"
+      ],
+      "status": "open",
+      "sources": [
+       "IMG_2197.jpg",
+       "IMG_2514.jpg",
        "map:ground"
       ],
       "state": "open"
@@ -1563,11 +1580,11 @@
     "Facades: 0 of 147 kit parts traced from photos.",
     "How sure: 18 photographed, 41 estimated, 2 inferred, 7 known gaps.",
     "Placement: 0 of 61 features verified, 2 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 3 still open; 4 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 4 still open; 4 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 2,
+     "ready": 3,
      "needs-evidence": 0,
      "needs-source-access": 0,
      "awaiting-review": 1,
@@ -3966,7 +3983,7 @@
    "placement": {
     "features": 721,
     "verified": 0,
-    "disputed": 76
+    "disputed": 77
    },
    "discrepancies": [
     {
@@ -4263,7 +4280,7 @@
     }
    ],
    "tasks": {
-    "open": 59,
+    "open": 58,
     "inProgress": 65,
     "titles": [
      "North pool: resolve concealed ground edges, lane widths and remaining roof projections",
@@ -4285,14 +4302,14 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 129 photographed, 289 estimated, 67 inferred, 50 known gaps.",
     "Placement: 0 of 721 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 44 still open; 71 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 48 still open; 72 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 21,
+     "ready": 23,
      "needs-evidence": 18,
      "needs-source-access": 0,
-     "awaiting-review": 5,
+     "awaiting-review": 7,
      "accepted": 0
     },
     "requests": [
@@ -4598,6 +4615,23 @@
        "IMG_2360.jpg",
        "IMG_2799.jpg",
        "IMG_2800.jpg",
+       "map:ground"
+      ],
+      "state": "open"
+     },
+     {
+      "id": "elena-north-tree-bed-2-magnolia-trunk",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "A ground photo that can be solved, showing the magnolia trunk in the hedged bed east of the Elena north mouth (elena-north-tree-bed-2) together with the bed kerb and a registry house corner or the CALLE DE ELENA wall. Stand in the mouth or on the lane beside the bed, about (-146.2, 51.4), and face the trunk so the kerb corners are in frame. A roof shot will not do: the trunk is under the canopy.",
+      "why": "IMG_2514 shows the trunk inside the hedged bed, but the camera is not solved, and the aerial shows only canopy. The trunk is left at the bed centre, the same station as the former pollarded tree. A solved view is needed before moving it.",
+      "features": [
+       "elena_north.json:elena-north-tree-bed-2"
+      ],
+      "status": "open",
+      "sources": [
+       "IMG_2197.jpg",
+       "IMG_2514.jpg",
        "map:ground"
       ],
       "state": "open"
@@ -5344,7 +5378,7 @@
       "state": "open"
      }
     ],
-    "readyTasks": 44
+    "readyTasks": 43
    },
    "light": {
     "colour": "red",
