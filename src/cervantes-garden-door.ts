@@ -74,7 +74,7 @@ export function addCervantesGardenDoor(scene: THREE.Scene,ref: BoundaryReference
   surface(gardenPatioRing,datum,red,data.patio.id);
   // Low white-walled beds either side of the flight; no invented full patio enclosure.
   const bed=(ring:Vec2[],height:number,id:string,from:number,to:number)=>{
-    const soilTop=base+height-.03; // Just under the kerb top, as in the other lane beds.
+    const soilTop=base+height-.045; // Just under the kerb top, as in the other lane beds.
     surface(ring,soilTop,soil,id);
     for(let i=0;i<ring.length;i++){
       const a=ring[i],b=ring[(i+1)%ring.length],p=[(a[0]+b[0])/2,(a[1]+b[1])/2];

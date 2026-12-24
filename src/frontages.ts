@@ -1,5 +1,6 @@
 import {inDaliThreshold} from "./dali-threshold";
 import * as THREE from "three";
+import { groundElenaWall } from "./elena-wall-ground";
 import divisions from "../data/frontage_divisions.json";
 import { pointInRing } from "./geom";
 import { plasterMaterial, surfaceTexture } from "./materials";
@@ -29,6 +30,6 @@ export function addFrontageDivisions(scene:THREE.Scene):void {
   for(const border of frontageBorders) for(let i=0;i<border.points.length-1;i++) {
     const [ax,az]=border.points[i],[bx,bz]=border.points[i+1],length=Math.hypot(bx-ax,bz-az);
     const curb=new THREE.Mesh(new THREE.BoxGeometry(length,border.height,border.width),stone);
-    curb.position.set((ax+bx)/2,border.height/2,(az+bz)/2);curb.rotation.y=-Math.atan2(bz-az,bx-ax);curb.receiveShadow=curb.castShadow=true;scene.add(curb);
+    curb.position.set((ax+bx)/2,border.height/2,(az+bz)/2);curb.rotation.y=-Math.atan2(bz-az,bx-ax);curb.receiveShadow=curb.castShadow=true;scene.add(groundElenaWall(curb)); // Bends with the ground, as the lawn beside it does.
   }
 }
