@@ -23,7 +23,42 @@
     "IMG_2356.jpg",
     "IMG_2360.jpg"
    ],
-   "trust": "Ground photo supports low white kerb beneath tall blue-flowering plumbago on the north side; roof photo supports lane context only. Short 8 m extent, alignment, 0.38 m height and thickness estimated against checked lane/aerial/registry; GPS camera pin uncertain by 4.5 m. End points deliberately bounded rather than a traced property boundary."
+   "trust": "Ground photo supports low white kerb beneath tall blue-flowering plumbago on the north side; roof photo supports lane context only. Short 8 m extent, alignment, 0.38 m height and thickness estimated against checked lane/aerial/registry; GPS camera pin uncertain by 4.5 m. End points deliberately bounded rather than a traced property boundary.",
+   "retired": {
+    "date": "2026-12-24",
+    "author": "claude-zone-a-builder",
+    "why": "IMG_2356 was taken on Cervantes west of the Elena north mouth, looking east across it. It shows the raised plumbago bed that is modelled there as cervantes-elena-corner-bed, not a bed east of the mouth. IMG_2797, 2798 and 2197 show lantana growing from the ground and a tiled path to a door in this stretch, with no tall kerb and no plumbago. Kept as a tombstone; not drawn and not solid.",
+    "by": [
+     "cervantes_lane_edges.json:cervantes-elena-corner-bed"
+    ],
+    "review": {
+     "reviewer": "claude-zone-a-verifier-hedge",
+     "decision": "approved",
+     "date": "2026-12-24",
+     "sourcesInspected": [
+      "IMG_2356.jpg",
+      "IMG_2360.jpg",
+      "IMG_2197.jpg",
+      "IMG_2265.jpg",
+      "IMG_2453.jpg",
+      "IMG_2454.jpg",
+      "IMG_2455.jpg",
+      "IMG_2462.jpg",
+      "IMG_2463.jpg",
+      "IMG_2512.jpg",
+      "IMG_2513.jpg",
+      "IMG_2795.jpg",
+      "IMG_2797.jpg",
+      "IMG_2798.jpg",
+      "IMG_2799.jpg"
+     ],
+     "snapshot": "24e3e6685f30ac60acd463b4a905e6648554d50bfb62cef015468d88deeb94b6",
+     "findings": {
+      "path": "docs/reviews/cervantes-east-hedge-retirement/findings.md",
+      "sha256": "061c59701d3af20406a58dede9151306344e74aa7355ea9137d0dc544271a698"
+     }
+    }
+   }
   }
  ],
  "planting": {

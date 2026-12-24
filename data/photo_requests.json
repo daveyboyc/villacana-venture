@@ -1326,6 +1326,42 @@
       "why": "W1-W3 are currently inferred from Esri/Apple aerials and PNOA-LiDAR shows the house floor +0.25-0.33 m above the sloping parking apron"
     },
     {
+      "id": "cervantes-brown-door-east-of-elena",
+      "area": "cervantes",
+      "at": [
+        -137.7,
+        49.2
+      ],
+      "look": [
+        -139.0,
+        46.9
+      ],
+      "priority": 1,
+      "radius": 3,
+      "since": "2026-12-24",
+      "status": "open",
+      "ask": "Stand against the south side of Cervantes, opposite the brown door with the curved white cap, about 10 m east of Calle de Elena. Face the door square on, with the tiled path, the whole door, the corner of the house on its right and the ground in frame.",
+      "why": "The model has a solid wall where the photos show a door and a path; no photo shows them square on, so their position and width cannot be measured"
+    },
+    {
+      "id": "cervantes-kerb-end-east-of-elena",
+      "area": "cervantes",
+      "at": [
+        -139.3,
+        50.2
+      ],
+      "look": [
+        -140.6,
+        48.0
+      ],
+      "priority": 1,
+      "radius": 3,
+      "since": "2026-12-24",
+      "status": "open",
+      "ask": "Stand against the south side of Cervantes, about 8 m east of Calle de Elena, opposite the place where the low kerb stops. Face it square on, with the cut end of the kerb, the manhole cover behind it and the full height of the lantana bush in frame.",
+      "why": "The hedge modelled here was a duplicate and has been removed; this view would fix the kerb end and the lantana that really stand there"
+    },
+    {
       "id": "cervantes-east-south-wall-joint",
       "area": "cervantes",
       "at": [

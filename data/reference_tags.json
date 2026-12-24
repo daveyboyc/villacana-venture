@@ -2357,6 +2357,7 @@
   "subject": "The steps beside the Cervantes ramp"
  },
  "IMG_2356.jpg": {
+  "title": "Cervantes west of the Elena mouth: lane beside the raised plumbago bed",
   "shows": [
    "cervantes"
   ],
@@ -2365,12 +2366,12 @@
    "layout",
    "planting"
   ],
-  "note": "26 October recheck: low rendered plumbago-bed edge is distinct from taller screened enclosure behind it. The source supports a local frontage, not all hidden wall heights. looksAt is approximate existing-model context only, not registered subject placement.",
+  "note": "Corrected 24 December 2026: this is the bed west of the mouth (cervantes-elena-corner-bed), not one east of it. Past its kerb end come the mouth, the clipped hedge of elena-north-tree-bed-2 and the lantana beyond, in the same order as IMG_2513 and IMG_2197. looksAt is approximate.",
   "looksAt": [
-   -141.0,
-   47.95
+   -149.0,
+   54.0
   ],
-  "subject": "Plumbago bed edge and screened patio boundary on Cervantes east of Elena"
+  "subject": "Raised plumbago bed on Cervantes just west of the Elena north mouth, looking east across the mouth"
  },
  "IMG_2358.jpg": {
   "shows": [
@@ -3030,7 +3031,7 @@
   "note": "The distant steps are probably the Elena junction steps about 25 m away, but that is read by eye from a very small area of the photo. looksAt estimated 25 m along heading 254."
  },
  "IMG_2454.jpg": {
-  "title": "Cervantes east of Elena: tiled lane with white-kerbed hedge bed on the north side",
+  "title": "Cervantes east of Elena: tiled lane with low-kerbed planting on the north side",
   "shows": [
    "cervantes"
   ],
@@ -3044,8 +3045,8 @@
    -141.0,
    47.9
   ],
-  "subject": "White-kerbed hedge bed on the north side east of Elena",
-  "note": "The kerb with hedge matches the cervantes-east-north-bed description (IMG_2356) but extends at least 15 m east of Elena here, longer than the 8 m bed modelled. Pin is +-2.8 m; looksAt copied from the IMG_2356 convention, approximate."
+  "subject": "Low-kerbed planting on the north side east of Elena",
+  "note": "Corrected 24 December 2026: the low kerb is the one round elena-north-tree-bed-2 carrying on past its clipped hedge to a cut end, not the taller plumbago kerb of IMG_2356. Pin is +-2.8 m; looksAt is approximate."
  },
  "IMG_2455.jpg": {
   "title": "Cervantes at Elena: raised white bed with palms, 'CALLE DE ELENA' sign and brown door",

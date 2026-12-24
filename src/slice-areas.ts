@@ -2,7 +2,6 @@ import * as THREE from "three";
 import { addAlbertoPassage } from "./alberto-passage";
 import { addBoundaryReference, barrierRings } from "./boundaries";
 import { addCervantesEastDetails } from "./cervantes-east-details";
-import { addCervantesEastHedge } from "./cervantes-east-hedge";
 import { addCervantesEastSouthPatios, cervantesEastSouthRings, inCervantesEastSouthPatios } from "./cervantes-east-south-patios";
 import { addCervantesEastStructure, cervantesEastStructureRings } from "./cervantes-east-structure";
 import { addCervantesGardenDoor, gardenDoorRings, gardenGroundOffset } from "./cervantes-garden-door";
@@ -152,12 +151,6 @@ export const AREA_MODULES: readonly AreaModule[] = [
     solidRings: () => cervantesPatioWallRings(),
     excludesGeneratedWalls: inCervantesWallReview,
     excludesGeneratedGates: inCervantesWallReview,
-  },
-  {
-    id: "cervantes-east-hedge",
-    addStructure: ({ scene, skeleton }) => {
-      if (skeleton.boundaryReference) addCervantesEastHedge(scene, skeleton.boundaryReference);
-    },
   },
   {
     id: "ramp-steps",
