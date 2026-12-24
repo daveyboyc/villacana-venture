@@ -43,7 +43,8 @@ def snapshot(root, item, catalog, inventory, standard):
     return {
         'standard': digest(standard),
         'criterion': digest({k: item.get(k) for k in ('id', 'area', 'kind', 'description', 'sources', 'features', 'task', 'requests')}),
-        'models': {f: inventory[f] for f in item['features']},
+        # recordDigest covers citations and notes for retirement; editing those does not change how the feature looks.
+        'models': {f: {k: v for k, v in inventory[f].items() if k != 'recordDigest'} for f in item['features']},
         'sources': {s: source_snapshot(root, s, catalog) for s in item['sources']},
         'cameras': digest({s: poses.get(s) for s in item['sources'] if s in poses}),
     }
