@@ -21981,6 +21981,9 @@
    },
    "basis": "5ddbe196502aba71",
    "featureDigest": "5d94211d4962ca478447c272f66c1e1bfef200e529e5289b8e03f919ad6e7cef",
+   "retirement": [
+    "needs a review by a second agent"
+   ],
    "geometry": {
     "points": [
      [

@@ -22,6 +22,11 @@ def looks_only(old, new):
     return bool(changed) and changed<={'~'+k for k in LOOKS_FIELDS} and old['basis']==new['basis'] and old.get('geometry')==new.get('geometry')
 
 
+def retired_only(old, new):
+    """The feature is marked retired and nothing else about it, or about what positions it, changed."""
+    return fields_changed(old,new)==['retired'] and 'retirement' in new and old['basis']==new['basis'] and old.get('geometry')==new.get('geometry')
+
+
 def looks_accepted(id, graph):
     return any(n.get('kind')=='model-discrepancy' and n.get('discrepancyKind')=='appearance' and n.get('state')=='accepted'
                and id in n.get('features',[]) for n in graph['nodes'])
@@ -67,6 +72,8 @@ def review_notes(before, after, changed):
            for id,s in sorted(new.items()) if 'record' in s and 'record' in old.get(id,{}) and s['featureDigest']!=old[id]['featureDigest']]
     notes += [f'{id}: new feature. An approval covers its outline; check its other fields against the photos: '+', '.join(sorted(k.lstrip('~') for k in s['record'] if k not in OUTLINE_FIELDS|{'id'}))
               for id,s in sorted(new.items()) if 'record' in s and id not in old]
+    notes += [f'{id}: retired. Check in Inspect that nothing draws it any more, and that no other code or data still relies on it'
+              for id,s in sorted(new.items()) if 'retirement' in s and 'retirement' not in old.get(id,{})]
     if renderers:notes.append('Renderer code changed; feature data cannot show whether it moved anything. Compare before/after renders: '+', '.join(renderers))
     files=before.get('modelFiles',{}),after.get('modelFiles',{})
     loose=[p for p in sorted(set(files[0])|set(files[1])) if files[0].get(p)!=files[1].get(p)]
@@ -124,6 +131,10 @@ def change_errors(before, after, changed):
         if id in old and looks_only(old[id],new[id]):
             if not looks_accepted(id,after):
                 errors.append(f'{id}: changed appearance has no accepted independent side-by-side review (data/discrepancies.json, kind appearance)')
+            continue
+        if id in old and retired_only(old[id],new[id]):
+            if new[id]['retirement']!='reviewed':
+                errors += [f'{id}: retirement {e}' for e in new[id]['retirement']]
             continue
         placement=nodes.get(id,{}).get('placement',{})
         if placement.get('status')!='verified':

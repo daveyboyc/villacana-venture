@@ -10,7 +10,7 @@ import zlib
 from pathlib import Path
 from unittest.mock import patch
 import build_references as refs
-from placement_verification import (evaluate, model_inventory, source_snapshot, packet_digest,
+from placement_verification import (evaluate, model_inventory, source_snapshot, packet_digest, retirement_snapshot,
                                      file_hash, photo_summary, FRAME, photo_report_id, camera_snapshot, cast_pixel, measured_sources, model_files, model_order)
 from check_placement_changes import change_errors, geometry_path, review_notes
 
@@ -362,6 +362,29 @@ class PlacementPolicy(unittest.TestCase):
         gate=lambda moved:change_errors(graph(one,False),graph(two,moved),['data/pool_ring_corrections.json'])
         self.assertEqual(gate(True),[])
         self.assertTrue(gate(False))
+
+    def test_reviewed_retirement(self):
+        wall={'id':'dup','points':[[0,0],[4,0]],'height':1,'evidence':['P1.jpg']}
+        def state(value,ids=('dup','real')):
+            self.write('data/sample.json',{'walls':[value,{'id':'real','points':[[9,9],[8,9]]}]})
+            return model_inventory(self.root,[{'id':'sample.json:'+i,'kind':'reference feature','points':[[0,0],[4,0]]} for i in ids])['sample.json:dup']
+        def tomb(edit=lambda r:None,base=wall):
+            r={'date':'2026-12-24','author':'builder','why':'Same planter as real.','by':['sample.json:real'],
+               'review':{'reviewer':'verifier','decision':'approved','date':'2026-12-24','sourcesInspected':['P1.jpg'],'snapshot':retirement_snapshot(wall),'findings':self.artifact('independent.md')}}
+            edit(r);return state({**base,'retired':r})
+        def gate(new,old=None):
+            graph=lambda s:{'modelFiles':{},'modelOrder':{},'modelState':{'sample.json:dup':s},'nodes':[],'edges':[]}
+            return change_errors(graph(old or state(wall)),graph(new),['data/sample.json'])
+        self.assertEqual(gate(tomb()),[])
+        for needle,edit in (('second agent',lambda r:r.pop('review')),('different from its author',lambda r:r['review'].update(reviewer=' Builder')),
+                ('every photo',lambda r:r['review'].update(sourcesInspected=[])),('must name',lambda r:r.update(by=['sample.json:dup'])),
+                ('must name',lambda r:r.update(by=['sample.json:ghost'])),('dated approval',lambda r:r['review'].update(decision='rejected')),
+                ('findings changed',lambda r:r['review']['findings'].update(sha256='0')),('findings file',lambda r:r['review'].pop('findings')),
+                ('a reason',lambda r:r.update(why=' ')),('changed after',lambda r:r['review'].update(snapshot='0'))):
+            with self.subTest(needle):self.assertTrue(any(needle in e for e in gate(tomb(edit))),gate(tomb(edit)))
+        self.assertTrue(any('no fresh verified' in e for e in gate(tomb(base={**wall,'height':9}))))       # another edit rides along
+        self.assertTrue(any('no fresh verified' in e for e in gate(state(wall),tomb())))                    # bringing it back
+        self.assertTrue(gate({**state(wall),'featureDigest':'x','record':{**state(wall)['record'],'retired':'y'}}))
 
     def test_new_feature_lists_what_its_approval_does_not_cover(self):
         after=self.graph({'ring':'a','height':'9'});before={**self.graph(),'modelState':{}}
