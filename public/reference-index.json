@@ -3157,7 +3157,6 @@
      "elena_north.json:elena-north-garden-wall",
      "elena_north.json:elena-north-window-return",
      "elena_north.json:elena-north-tree-bed-1",
-     "elena_north.json:elena-north-tree-bed-2",
      "elena_north.json:elena-north-garden-door-path",
      "elena_east_patios.json:elena-east-patios-pergola"
     ],
@@ -27437,6 +27436,7 @@
      }
     ],
     "citedBy": [
+     "elena_north.json:elena-north-tree-bed-2",
      "lane_walls.json:elena-north-corner-patio-wall",
      "elena_north_corner_details.json:climbers",
      "elena_north_corner_details.json:lamp",
@@ -33370,6 +33370,7 @@
      }
     ],
     "citedBy": [
+     "elena_north.json:elena-north-tree-bed-2",
      "lane_walls.json:elena-north-corner-patio-wall",
      "cervantes_lane_edges.json:cervantes-elena-corner-bed",
      "elena_north_corner.json:elena-north-corner-bed"
@@ -60818,6 +60819,7 @@
      }
     ],
     "citedBy": [
+     "elena_north.json:elena-north-tree-bed-2",
      "lane_walls.json:elena-north-corner-patio-wall",
      "elena_north_corner_details.json:climbers",
      "elena_north_corner_details.json:lamp",
