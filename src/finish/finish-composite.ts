@@ -1,9 +1,10 @@
 import * as THREE from "three";
+import { WARM } from "./finish-sky";
 import { POST_COMMON, makePass, makeRT, runPass } from "./finish-fullscreen";
 
 // From the Afterlight pilot, render/post/composite.ts (3882769), without its art-directed views.
 const MERGE_FRAG = /* glsl */ `
-uniform sampler2D tColor; uniform sampler2D tG; uniform sampler2D tAO; uniform float uAO;
+uniform sampler2D tColor; uniform sampler2D tG; uniform sampler2D tAO; uniform float uAO; uniform sampler2D tReflect;
 varying vec2 vUv;
 void main(){
   vec3 c = texture2D(tColor, vUv).rgb;
@@ -13,6 +14,9 @@ void main(){
     // sunlit pixels keep their direct light; occlusion bites into the shade
     c *= mix(1.0, mix(texture2D(tAO, vUv).r, 1.0, clamp(g.a, 0.0, 1.0) * 0.8), uAO);
   }
+  // pool water: the buildings and trees around it, where the ray found them (finish-reflect.ts)
+  vec4 seen = texture2D(tReflect, vUv);
+  c = c * (1.0 - seen.a) + seen.rgb * seen.a;
   // one broken pixel would otherwise be smeared by the bloom into a white disc
   if (!(dot(c, vec3(1.0)) < 3.0e4) || any(isnan(c))) c = vec3(0.0);
   gl_FragColor = vec4(max(c, vec3(0.0)), 1.0);
@@ -46,6 +50,7 @@ vec3 filmic(vec3 color){
 }
 vec3 oetf(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.0), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
 // the bloom pyramid sums five levels (about 3.7x the image): normalise it so glow is energy-conserving
+const float WARM = ${WARM.toFixed(2)};
 const float BLOOM_NORM = 1.0 / 3.7;
 vec3 fetch(vec2 uv, float e){
   vec3 c = texture2D(tHdr, uv).rgb;
@@ -124,9 +129,9 @@ void main(){
   vec3 skyIn = col;
   // split tone (same for every view): cool, deep shadows; warm golden highlights
   float scene = 1.0 - skyW;
-  vec3 shadeTint = vec3(0.88, 0.96, 1.1);
-  col *= mix(vec3(1.0), mix(shadeTint, vec3(1.0), smoothstep(0.0, 0.18, lm)), scene);
-  col *= mix(vec3(1.0), mix(vec3(1.0), vec3(1.08, 1.0, 0.86), smoothstep(0.25, 2.2, lm)), scene);
+  vec3 shadeTint = mix(vec3(0.88, 0.96, 1.1), vec3(1.12, 0.95, 0.84), WARM);
+  col *= mix(vec3(1.0), mix(shadeTint, vec3(1.0), smoothstep(0.0, mix(0.18, 0.3, WARM), lm)), scene);
+  col *= mix(vec3(1.0), mix(vec3(1.0), mix(vec3(1.08, 1.0, 0.86), vec3(1.16, 0.99, 0.76), WARM), smoothstep(0.25, 2.2, lm)), scene);
   vec3 mapped = filmic(col);
   // the open sky is tone-mapped hue-preserving (no AgX hue skew, no grade tint), so amber stays amber and azure stays azure
   if (skyW > 0.0) {
@@ -176,7 +181,7 @@ void main(){
 export class CompositePass {
   merged: THREE.WebGLRenderTarget;
   private ldr: THREE.WebGLRenderTarget;
-  private merge = makePass(MERGE_FRAG, { tColor: { value: null }, tG: { value: null }, tAO: { value: null }, uAO: { value: 1 } });
+  private merge = makePass(MERGE_FRAG, { tColor: { value: null }, tG: { value: null }, tAO: { value: null }, uAO: { value: 1 }, tReflect: { value: null } });
   private comp: THREE.ShaderMaterial;
   private fxaa: THREE.ShaderMaterial;
 
@@ -199,9 +204,9 @@ export class CompositePass {
     this.fxaa.uniforms.uRes.value.set(w, h);
   }
 
-  mergeInputs(r: THREE.WebGLRenderer, colour: THREE.Texture, g: THREE.Texture, ao: THREE.Texture | null): void {
+  mergeInputs(r: THREE.WebGLRenderer, colour: THREE.Texture, g: THREE.Texture, ao: THREE.Texture | null, reflected: THREE.Texture): void {
     const u = this.merge.uniforms;
-    u.tColor.value = colour; u.tG.value = g; u.tAO.value = ao; u.uAO.value = ao ? 1 : 0;
+    u.tColor.value = colour; u.tG.value = g; u.tAO.value = ao; u.uAO.value = ao ? 1 : 0; u.tReflect.value = reflected;
     runPass(r, this.merge, this.merged);
   }
 

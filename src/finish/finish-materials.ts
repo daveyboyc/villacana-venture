@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { surfaceTexture } from "../materials";
+import { NOISE, isPoolWater, waterPatch } from "./finish-water";
 import { GROUND_BOUNCE } from "./finish-sky";
 
 /**
@@ -50,7 +52,10 @@ export class Coat {
     m.onBeforeCompile = (shader, renderer) => { compile.call(m, shader, renderer); patch(shader as unknown as Shader); };
     m.customProgramCacheKey = () => `${tag}|${m.transparent}|${base}`;
     m.needsUpdate = true;
+    // Reflections start from the water, not from the floor under it.
+    const depthWrite = m.depthWrite; if (isPoolWater(m)) m.depthWrite = true;
     this.undo.set(m, () => {
+      m.depthWrite = depthWrite;
       if (own.compile) m.onBeforeCompile = compile; else delete (m as Partial<THREE.Material>).onBeforeCompile;
       if (own.key) m.customProgramCacheKey = key; else delete (m as Partial<THREE.Material>).customProgramCacheKey;
       m.needsUpdate = true;
@@ -113,7 +118,10 @@ vec2 octEnc(vec3 n){
  * plant kind, or (for painted masonry) a plain matt white. Anything else keeps its own look.
  */
 export const surfaceTag = (m: THREE.Material, o: THREE.Object3D): string => {
+  if (isPoolWater(m)) return `${PLAIN}:water`;
+  if (m instanceof THREE.MeshBasicMaterial && !m.transparent && m.map === surfaceTexture("mosaic")) return `${PLAIN}:basin`;
   if (!(m instanceof THREE.MeshStandardMaterial) || m.transparent) return PLAIN;
+  if (o.userData.spriteKind === "grass") return PLAIN;
   if (o.userData.afterlightLeaves) return `${PLAIN}:grown`;
   if (o.userData.spriteKind || /leaves|leaf|frond|foliage/.test(`${o.name} ${m.name}`) || /^(hedge|broadleaf|feathery|pollard(-light)?$|sprout|strelitzia(-light)?$|yucca$|pine-needles|norfolk(-light)?$|eucalyptus(-light)?$)/.test(m.name)) return `${PLAIN}:leaf`;
   const picture = (m.map?.image as { src?: string } | undefined)?.src ?? "";
@@ -130,20 +138,7 @@ export const surfaceTag = (m: THREE.Material, o: THREE.Object3D): string => {
 // whole material placed by hand. Here each works on the colour the model already has, so tints read from the
 // photos stay, and tile joints follow the paving picture. Left out: stains and damp the pilot painted at
 // particular walls, because this model has no record of them.
-const SURFACE = /* glsl */ `
-float hash21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
-float vnoise2(vec2 p){
-  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x), mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y);
-}
-float fbm2(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * vnoise2(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
-// the same, leaving out each octave as it gets finer than the screen can show (w = pixels, in p's units)
-float fbmSeen(vec2 p, float w){
-  float s = 0.0, a = 0.5;
-  for (int i = 0; i < 4; i++) { s += a * mix(vnoise2(p), 0.5, smoothstep(0.12, 0.4, w)); p = p * 2.03 + 7.1; w *= 2.03; a *= 0.5; }
-  return s;
-}
-float pixelMetres(vec2 p){ return max(length(dFdx(p)), length(dFdy(p))); }
+const SURFACE = /* glsl */ `${NOISE}
 vec3 reliefNormal(vec3 n, float h){
   vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, n), r2 = cross(n, sx);
   float det = dot(sx, r1);
@@ -168,13 +163,11 @@ void limewash(vec3 wp, vec3 wn, inout vec3 c, inout float rough, inout float h){
   float wall = step(abs(wn.y), 0.7);
   vec2 q = wall > 0.5 ? vec2(dot(wp.xz, normalize(vec2(-wn.z, wn.x) + 1e-5)), wp.y) : wp.xz;
   float fw = pixelMetres(q), fine = 1.0 - smoothstep(0.003, 0.01, fw);
-  float big = fbm2(q * 0.33 + 5.0), blot = fbm2(q * 0.9 + 3.7), trowel = fbmSeen(vec2(q.x * 1.7 + sin(q.y * 2.1 + q.x * 0.7) * 0.35, q.y * 2.6 + sin(q.x * 1.9) * 0.3) + 2.0, fw * 2.6);
+  float big = fbm2(q * 0.33 + 5.0), trowel = fbmSeen(vec2(q.x * 1.7 + sin(q.y * 2.1 + q.x * 0.7) * 0.35, q.y * 2.6 + sin(q.x * 1.9) * 0.3) + 2.0, fw * 2.6);
   float stroke = smoothstep(0.35, 0.75, fbmSeen(vec2(q.x * 3.2 + q.y * 1.1, q.y * 5.5 - q.x * 0.8) + 9.0, fw * 5.5));
-  float fresh = smoothstep(0.5, 0.56, fbm2(q * 0.21 + 1.7)), pits = smoothstep(0.78, 0.9, vnoise2(q * 55.0 + 7.0)) * fine;
-  c *= 0.93 + 0.12 * big;
-  c = mix(c, c * vec3(0.94, 0.91, 0.86), smoothstep(0.42, 0.72, blot) * 0.7);
-  c *= 1.0 + 0.04 * fresh;
-  c *= 1.0 - 0.1 * pits;
+  float pits = smoothstep(0.78, 0.9, vnoise2(q * 55.0 + 7.0)) * fine;
+  // The photographed walls are clean and white: relief only, no stains, wear or tint (Dave, 2026-12-24).
+  c *= 0.98 + 0.04 * big;
   rough = clamp(0.97 - 0.16 * stroke - 0.08 * trowel + 0.06 * pits, 0.55, 1.0);
   h += 0.4 * (fbmSeen(q * 2.2 + 13.0, fw * 2.2) * 0.03 + trowel * 0.026 + stroke * 0.008) + fine * vnoise2(q * 48.0) * 0.0005 - pits * 0.0008;
 }
@@ -205,10 +198,13 @@ const THROUGH = /* glsl */ `
 /** Lights a material as Afterlight does, and writes the normal, roughness and sun visibility its passes read. */
 export const afterlightPatch = (m: THREE.Material, tag: string = PLAIN): Patch | null => {
   if ((m as THREE.ShaderMaterial).fragmentShader?.includes("gNormal")) return null;
+  if (tag === `${PLAIN}:water`) return waterPatch;
   if (!(m instanceof THREE.MeshStandardMaterial)) {
     // Unlit pieces and water. Blended pieces write nothing, so what lies behind them keeps its values.
     const g = m.transparent ? "vec4(0.0)" : "vec4(0.0, 0.0, 1.0, 0.0)";
-    return (s) => { s.fragmentShader = atEnd(OUT + s.fragmentShader, `gNormal = ${g};`); };
+    // Pool tiles are unlit in the model: dim them to evening shade.
+    const dim = tag === `${PLAIN}:basin` ? "gl_FragColor.rgb *= vec3(0.42, 0.44, 0.48);" : "";
+    return (s) => { s.fragmentShader = atEnd(OUT + s.fragmentShader, `${dim} gNormal = ${g};`); };
   }
   const surface = tag.split(":")[1], leafy = surface === "leaf" || surface === "grown";
   return (s) => {
