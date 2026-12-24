@@ -170,7 +170,7 @@
       "id": "cervantes-east-north-bed",
       "area": "cervantes",
       "type": "raised-bed",
-      "from": "Cervantes east of Elena",
+      "from": "Cervantes just west of the Elena north mouth",
       "rise": [
         0.3,
         0.45
@@ -182,7 +182,7 @@
       ],
       "model": "built",
       "task": "cervantes-east-hedge",
-      "note": "White retaining wall with a plumbago hedge on top, north side east of Elena, at least 8 m, ending in a small rounded post. Water standing at its foot suggests a very flat lane. Built as the bounded 8 m white kerb with plumbago in PR #68 (data/cervantes_east_hedge.json)."
+      "note": "White retaining wall with a plumbago hedge on top, north side just west of the Elena mouth, ending in a small rounded post at the mouth. Water standing at its foot suggests a very flat lane. Corrected 24 December 2026: first read as east of Elena and built there in PR #68; it is the bed modelled as cervantes-elena-corner-bed (data/cervantes_lane_edges.json)."
     },
     {
       "id": "cervantes-upper-lane",
