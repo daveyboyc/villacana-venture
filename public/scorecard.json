@@ -1580,7 +1580,7 @@
     "Facades: 0 of 147 kit parts traced from photos.",
     "How sure: 18 photographed, 41 estimated, 2 inferred, 7 known gaps.",
     "Placement: 0 of 61 features verified, 2 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 4 still open; 4 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 4 still open; 7 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -1646,13 +1646,52 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-cervantes-east-south-wall-joint",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "On Cervantes just east of the Elena mouth, stand on the north side and face the south side square-on where the low planting wall ends and the tall white patio wall with the brown curved-coping door begins. Keep the feet of both walls and the door in frame. Then one from 4 m further east looking back at the same joint.",
+      "why": "wall-gap at (-142.6, 52.5): cervantes-patio-south-3 and cervantes-east-south-wall stop 0.36 m apart. No solved camera is accurate enough to show whether they meet, turn a corner or leave an opening.",
+      "photoRequest": "cervantes-east-south-wall-joint",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-cervantes-north-partitions-feet",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "From an upper window or terrace of the Cervantes north houses above the patios (between Elena and the Dali side), look down at where each white partition wall meets the house: one photo of the east partition by the Elena corner, one of the west partition about 12 m along. Keep two house corners and the wall foot in frame.",
+      "why": "wall-gap at (-154.1, 51.5) and (-164.8, 57.9): the east and west partitions stop 0.33 m and 0.34 m short of the house. Their record says the ends were stopped before junctions the roof photos hide.",
+      "photoRequest": "cervantes-north-partitions-feet",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-cervantes-south-wall-ends",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "On Cervantes, stand on the north side and face the south side square-on at the west end of the low white wall in front of the houses, with the house corner and the wall foot in frame. Do the same about 14 m further west, near (-177.5, 73.0), where the next low wall ends.",
+      "why": "wall-gap at (-165.7, 66.0) and (-177.5, 73.0): cervantes-patio-south-2-west and cervantes-patio-south-1 stop 0.12 m short of what they run towards, and discrepancy cervantes-kerb-walls-height doubts their 0.65 m height.",
+      "photoRequest": "cervantes-south-wall-ends",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 3
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 2 spots",
+    "headline": "Photos needed: 5 spots",
     "requests": [
      {
       "id": "cervantes-east-from-elena",
@@ -1683,6 +1722,54 @@
       "ask": "Stand on the drain at the foot of the Cervantes ramp and steps, at the Elena junction. (1) Face straight across the lane towards the near Elena lawn's corner, so the lawn kerb, the drain's south end, the ramp and the steps' white side are all in one frame. (2) Turn to face along Cervantes up the ramp, with the CALLE ELENA corner and the houses on both sides in view. (3) One more facing the brown garden door with its three red steps.",
       "why": "elena-lawn-north-edge and cervantes-elena-steps-position: no ground camera at the junction is solved; these views have enough fixed corners (the CALLE ELENA wall corner, the patio wall door, the house fronts) to solve one and fix where the lawn's north kerb and the drain really are.",
       "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "cervantes-east-south-wall-joint",
+      "at": [
+       -144.0,
+       50.6
+      ],
+      "look": [
+       -142.6,
+       52.5
+      ],
+      "ask": "On Cervantes just east of the Elena mouth, stand on the north side and face the south side square-on where the low planting wall ends and the tall white patio wall with the brown curved-coping door begins. Keep the feet of both walls and the door in frame. Then one from 4 m further east looking back at the same joint.",
+      "why": "wall-gap at (-142.6, 52.5): cervantes-patio-south-3 and cervantes-east-south-wall stop 0.36 m apart. No solved camera is accurate enough to show whether they meet, turn a corner or leave an opening.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "cervantes-north-partitions-feet",
+      "at": [
+       -156.0,
+       49.5
+      ],
+      "look": [
+       -154.1,
+       51.5
+      ],
+      "ask": "From an upper window or terrace of the Cervantes north houses above the patios (between Elena and the Dali side), look down at where each white partition wall meets the house: one photo of the east partition by the Elena corner, one of the west partition about 12 m along. Keep two house corners and the wall foot in frame.",
+      "why": "wall-gap at (-154.1, 51.5) and (-164.8, 57.9): the east and west partitions stop 0.33 m and 0.34 m short of the house. Their record says the ends were stopped before junctions the roof photos hide.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "cervantes-south-wall-ends",
+      "at": [
+       -168.5,
+       64.5
+      ],
+      "look": [
+       -165.7,
+       66.0
+      ],
+      "ask": "On Cervantes, stand on the north side and face the south side square-on at the west end of the low white wall in front of the houses, with the house corner and the wall foot in frame. Do the same about 14 m further west, near (-177.5, 73.0), where the next low wall ends.",
+      "why": "wall-gap at (-165.7, 66.0) and (-177.5, 73.0): cervantes-patio-south-2-west and cervantes-patio-south-1 stop 0.12 m short of what they run towards, and discrepancy cervantes-kerb-walls-height doubts their 0.65 m height.",
+      "priority": 2,
       "state": "open",
       "photos": []
      },
@@ -4302,7 +4389,7 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 129 photographed, 289 estimated, 67 inferred, 50 known gaps.",
     "Placement: 0 of 721 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 48 still open; 72 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 48 still open; 75 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -5376,13 +5463,52 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-cervantes-east-south-wall-joint",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "On Cervantes just east of the Elena mouth, stand on the north side and face the south side square-on where the low planting wall ends and the tall white patio wall with the brown curved-coping door begins. Keep the feet of both walls and the door in frame. Then one from 4 m further east looking back at the same joint.",
+      "why": "wall-gap at (-142.6, 52.5): cervantes-patio-south-3 and cervantes-east-south-wall stop 0.36 m apart. No solved camera is accurate enough to show whether they meet, turn a corner or leave an opening.",
+      "photoRequest": "cervantes-east-south-wall-joint",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-cervantes-north-partitions-feet",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "From an upper window or terrace of the Cervantes north houses above the patios (between Elena and the Dali side), look down at where each white partition wall meets the house: one photo of the east partition by the Elena corner, one of the west partition about 12 m along. Keep two house corners and the wall foot in frame.",
+      "why": "wall-gap at (-154.1, 51.5) and (-164.8, 57.9): the east and west partitions stop 0.33 m and 0.34 m short of the house. Their record says the ends were stopped before junctions the roof photos hide.",
+      "photoRequest": "cervantes-north-partitions-feet",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-cervantes-south-wall-ends",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "On Cervantes, stand on the north side and face the south side square-on at the west end of the low white wall in front of the houses, with the house corner and the wall foot in frame. Do the same about 14 m further west, near (-177.5, 73.0), where the next low wall ends.",
+      "why": "wall-gap at (-165.7, 66.0) and (-177.5, 73.0): cervantes-patio-south-2-west and cervantes-patio-south-1 stop 0.12 m short of what they run towards, and discrepancy cervantes-kerb-walls-height doubts their 0.65 m height.",
+      "photoRequest": "cervantes-south-wall-ends",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 43
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 58 spots",
+    "headline": "Photos needed: 61 spots",
     "requests": [
      {
       "id": "alberto",
@@ -5716,6 +5842,54 @@
       ],
       "ask": "Step into the CALLE ALBERTO 22 40 porch off Calle Eva east (IMG_2792) and photograph the way the passage turns, then one photo along it, and one from where it comes out (the inner courtyard, if that is where it goes).",
       "why": "Only the porch is photographed; the passage beyond it is not built (gap:calle-alberto-22-40-tunnel)",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "cervantes-east-south-wall-joint",
+      "at": [
+       -144.0,
+       50.6
+      ],
+      "look": [
+       -142.6,
+       52.5
+      ],
+      "ask": "On Cervantes just east of the Elena mouth, stand on the north side and face the south side square-on where the low planting wall ends and the tall white patio wall with the brown curved-coping door begins. Keep the feet of both walls and the door in frame. Then one from 4 m further east looking back at the same joint.",
+      "why": "wall-gap at (-142.6, 52.5): cervantes-patio-south-3 and cervantes-east-south-wall stop 0.36 m apart. No solved camera is accurate enough to show whether they meet, turn a corner or leave an opening.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "cervantes-north-partitions-feet",
+      "at": [
+       -156.0,
+       49.5
+      ],
+      "look": [
+       -154.1,
+       51.5
+      ],
+      "ask": "From an upper window or terrace of the Cervantes north houses above the patios (between Elena and the Dali side), look down at where each white partition wall meets the house: one photo of the east partition by the Elena corner, one of the west partition about 12 m along. Keep two house corners and the wall foot in frame.",
+      "why": "wall-gap at (-154.1, 51.5) and (-164.8, 57.9): the east and west partitions stop 0.33 m and 0.34 m short of the house. Their record says the ends were stopped before junctions the roof photos hide.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "cervantes-south-wall-ends",
+      "at": [
+       -168.5,
+       64.5
+      ],
+      "look": [
+       -165.7,
+       66.0
+      ],
+      "ask": "On Cervantes, stand on the north side and face the south side square-on at the west end of the low white wall in front of the houses, with the house corner and the wall foot in frame. Do the same about 14 m further west, near (-177.5, 73.0), where the next low wall ends.",
+      "why": "wall-gap at (-165.7, 66.0) and (-177.5, 73.0): cervantes-patio-south-2-west and cervantes-patio-south-1 stop 0.12 m short of what they run towards, and discrepancy cervantes-kerb-walls-height doubts their 0.65 m height.",
       "priority": 2,
       "state": "open",
       "photos": []
