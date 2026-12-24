@@ -28,7 +28,7 @@ const fs=require('node:fs');
  await page.locator('#wall-guides-toggle').click();await page.waitForFunction(()=>window.villacanaScene.getObjectByName('patio-wall-guides').visible);
  await page.setViewportSize({width:390,height:844});
  const box=await page.locator('#wall-guides-toggle').boundingBox();assert(box.x>=0&&box.x+box.width<=390);await page.screenshot({path:'layout-checks.local/wall-guides-mobile.png'});
- await page.setViewportSize({width:1200,height:850});await page.locator('#layout-details').click();
+ await page.setViewportSize({width:1200,height:850});await page.locator('#finish-switch [data-finish="details"]').click();
  await page.waitForFunction(()=>window.villacanaScene?.getObjectByName('patio-wall-guides')?.userData.ready);await page.waitForSelector('#scene[data-ready="true"]');
  assert.match(page.url(),/details=1/);assert.equal(await page.locator('#wall-guides-toggle').getAttribute('aria-pressed'),'true');
  await page.screenshot({path:'layout-checks.local/wall-guides-details.png'});
