@@ -189,15 +189,43 @@ def model_files(root):
     """Per-file digests of the model inputs, so an edit no feature accounts for is still caught."""
     paths = [p for p in (root/'data').glob('*.json') if p.name not in WORKFLOW_DATA] + list((root/'public/map').glob('*.json'))
     return {**{p.relative_to(root).as_posix(): short(geometry_data(json.loads(p.read_text()))) for p in sorted(paths)},
-            'public/map/skeleton.json': registry_remainder(root)}
+            'public/map/skeleton.json': registry_remainder(root), **correction_entries(root)}
 
 
 def registry_remainder(root):
     """The skeleton without the outlines its listed features carry, so an approved house cannot excuse the rest."""
     skeleton = json.loads((root/'public/map/skeleton.json').read_text())
-    carried = {'buildings': {'ring'}, 'pools': {'ring'}}  # street features read boundaryReference.roads, not `streets`
-    return short(geometry_data({k: [{a: b for a, b in item.items() if a not in carried[k]} for item in v] if k in carried else v
-                                for k, v in skeleton.items()}))
+    strip = lambda items, fields: [{a: b for a, b in item.items() if a not in fields} for item in items]
+    for key in ('buildings', 'pools'):
+        if key in skeleton: skeleton[key] = strip(skeleton[key], {'ring'})
+    # Street features read boundaryReference.roads. The copy in `streets` is excused only while it agrees with its road.
+    line = {'points', 'width'}
+    roads = {road['id']: road for road in skeleton.get('boundaryReference', {}).get('roads', [])}
+    if roads:
+        skeleton['boundaryReference'] = {**skeleton['boundaryReference'], 'roads': strip(roads.values(), line)}
+        skeleton['streets'] = [strip([s], line)[0] if s['id'] in roads and all(s.get(k) == roads[s['id']].get(k) for k in line) else s
+                               for s in skeleton.get('streets', [])]
+    return short(geometry_data(skeleton))
+
+
+# Files that hold the measured corrections build_skeleton.py applies to registry outlines, and what they correct.
+CORRECTIONS = {'pool_ring_corrections.json': 'pool', 'registry_corrections.json': 'building'}
+
+
+def correction_entries(root):
+    """Digest each correction by the feature it belongs to, `file#feature id`, and the rest of the file on its own."""
+    out = {}
+    for name, kind in CORRECTIONS.items():
+        if not (root/'data'/name).is_file(): continue
+        entries, rest = {}, {}
+        for key, value in json.loads((root/'data'/name).read_text()).items():
+            if isinstance(value, list) and all(isinstance(v, dict) and 'id' in v for v in value):
+                rest[key] = []
+                for item in value: entries.setdefault(item['id'], []).append([key, item])
+            else: rest[key] = value
+        out['data/'+name] = short(geometry_data(rest))
+        out.update({f'data/{name}#{kind}:{id}': short(geometry_data(value)) for id, value in sorted(entries.items())})
+    return out
 
 
 def model_order(root, models):
@@ -409,7 +437,10 @@ def measured_review_errors(review, feature, inventory, catalog, tasks, root, all
         # Judged corner by corner, so good corners cannot average away a bad one.
         miss = math.sqrt(sum(v*v for v in misses[corner])/len(misses[corner]))
         require(miss <= MEASURED_RMS_M, f'changed corner {list(corner)} misses by {miss:.2f} m rms, over {MEASURED_RMS_M} m')
-    require(all(s != t or math.dist(p, q) >= MIN_HELD_OUT_PX for (_, s, p, _), (_, t, q, _) in itertools.combinations(taken, 2)), 'points must be independent: pixels in one source must be at least 5 px apart')
+    # Two different corners may be closer than that: a narrow bed is about one aerial pixel wide.
+    require(all(s != t or math.dist(p, q) >= MIN_HELD_OUT_PX or u == w == 'changed' and m != n
+                for (u, s, p, m), (w, t, q, n) in itertools.combinations(taken, 2)),
+            'points must be independent: held-out pixels, and repeat pixels of one corner, must be at least 5 px apart in a source')
     require(all(u == 'changed' or math.dist(m, n) >= MIN_HELD_OUT_M for u, _, _, m in taken for w, _, _, n in taken if w == 'changed'), 'held-out points must be independent: at least 0.5 m from every changed corner')
     require(len(residuals['held-out']) >= 2, 'at least two held-out points required')
     stated, rms = review.get('residuals') or {}, None

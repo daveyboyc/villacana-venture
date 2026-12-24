@@ -341,6 +341,27 @@ class PlacementPolicy(unittest.TestCase):
         self.assertNotEqual(remainder(lambda v:v['buildings'][0].update(floors=9)),same)
         base['streets']=[{'id':'s','width':2,'points':[[0,0],[1,0]]}];streets=remainder(lambda v:None)
         self.assertNotEqual(remainder(lambda v:v['streets'][0].update(points=[[9,9],[1,0]])),streets)
+        base['boundaryReference']={'roads':[copy.deepcopy(base['streets'][0])]};roads=remainder(lambda v:None)
+        def move(v,*lists):
+            for items in lists:items(v)[0].update(points=[[9,9],[1,0]])
+        street,road=lambda v:v['streets'],lambda v:v['boundaryReference']['roads']
+        self.assertEqual(remainder(lambda v:move(v,street,road)),roads)  # a listed street, judged as its own feature
+        self.assertNotEqual(remainder(lambda v:move(v,street)),roads)
+        self.assertNotEqual(remainder(lambda v:move(v,road)),roads)
+
+    def test_correction_counts_only_with_the_outline_it_corrects(self):
+        self.write('public/map/skeleton.json',{'buildings':[]})
+        def files(points,about='x'):
+            self.write('data/pool_ring_corrections.json',{'scale':about,'pools':[{'id':'north','with':points},{'id':'south','with':[[0,0]]}]});return model_files(self.root)
+        one,two=files([[0,0]]),files([[1,1]])
+        self.assertEqual([k for k in one if one[k]!=two[k]],['data/pool_ring_corrections.json#pool:north'])
+        self.assertNotEqual(files([[0,0]],'y')['data/pool_ring_corrections.json'],one['data/pool_ring_corrections.json'])
+        def graph(files,moved):
+            g=self.graph({'ring':'b' if moved else 'a'},files='g',ring=[[0,0],[4,0],[4,5 if moved else 4],[0,4]],status='verified',placement={'method':'measured','measuredPoints':[[4,5]]})
+            g=json.loads(json.dumps(g).replace('sample.json:f','pool:north'));g['modelFiles']=files;return g
+        gate=lambda moved:change_errors(graph(one,False),graph(two,moved),['data/pool_ring_corrections.json'])
+        self.assertEqual(gate(True),[])
+        self.assertTrue(gate(False))
 
     def test_new_feature_lists_what_its_approval_does_not_cover(self):
         after=self.graph({'ring':'a','height':'9'});before={**self.graph(),'modelState':{}}

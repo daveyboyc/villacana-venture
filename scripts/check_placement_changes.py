@@ -142,7 +142,9 @@ def change_errors(before, after, changed):
     owners={id.split(':')[0] for id in affected}
     files=set(before['modelFiles'])|set(after['modelFiles'])
     loose=[p for p in sorted(files) if before['modelFiles'].get(p)!=after['modelFiles'].get(p)
-           and Path(p).name not in owners]
+           and Path(p).name not in owners
+           # A correction belongs to the outline it corrects, which is judged above when it moves with it.
+           and not (p.partition('#')[2] in affected&set(old) and outline(old[p.partition('#')[2]])!=outline(new[p.partition('#')[2]]))]
     if loose:
         previous={n['id']:n for n in before.get('nodes',[])}
         declared={id for n in after['nodes'] if n.get('kind')=='build-task' and n!=previous.get(n['id']) for id in n.get('placement',{}).get('features',[]) if id in nodes}

@@ -63,7 +63,8 @@ python3 scripts/placement_packet.py measured <feature ID> --task <task> --camera
   may name another `modelFeature`.
 - **Every changed corner is seen twice**, on the same plane: by two cameras standing at
   least 1 m apart, or by one camera and the aerial. Each corner must be within 0.3 m rms
-  by itself, and pixels in one photo at least 5 px apart, so good corners cannot hide a bad one.
+  by itself, so good corners cannot hide a bad one. Held-out pixels, and repeat pixels of one
+  corner, are at least 5 px apart in a source; two different corners may be closer.
 - It resolves a placement report only if it measures every corner and inspects that
   report's own sources.
 - The validator casts each pixel through the solved camera (or the aerial's bounds) and
@@ -89,6 +90,10 @@ shared values in its file and any same-file feature it names, with the base bran
 | It was removed | A reviewed retirement record. |
 | Records were reordered or moved between lists | Not accepted: some renderers read lists by position. Add new records at the end. |
 | A model input no listed feature owns, such as `terrain.json` | A task added or changed in the PR that declares the affected features, each with a current approval. A measured approval does not count here: it covers one outline. |
+
+A pool or house correction (`pool_ring_corrections.json`, `registry_corrections.json`) passes with the
+measured outline it corrects. A pool's `deck` in `skeleton.json` does not: a rebuild that changes a deck
+needs its own declared review, because the deck is a second outline that the ring's points do not measure.
 
 For a new feature, a `NOTE` lists the fields its approval does not cover, such as height.
 Features without a record of their own (all of `jorge_lane.json` and

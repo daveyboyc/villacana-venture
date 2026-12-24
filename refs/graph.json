@@ -109,9 +109,9 @@
   "data/picasso_west_lawn.json": "0b551295323e442f",
   "data/plain_fronts.json": "02400a01c6acf713",
   "data/pool_decks.json": "40ef39fcf2aaa86c",
-  "data/pool_ring_corrections.json": "4803335082569b79",
+  "data/pool_ring_corrections.json": "33f95b0793c60bfb",
   "data/raised_terraces.json": "5db1c7018410b664",
-  "data/registry_corrections.json": "f3deb664ee9ef52f",
+  "data/registry_corrections.json": "e67d891c1219df8b",
   "data/restaurant_anchor_contract.json": "47b8a662a369aa6f",
   "data/restaurant_asset_manifest.json": "d26ca120bf9a04f5",
   "data/restaurant_interiors.json": "30847a4e289d903c",
@@ -128,8 +128,13 @@
   "public/map/ground.json": "58ded495c245be43",
   "public/map/lawns-traced.json": "5cf552c7a81319d8",
   "public/map/pools-traced.json": "ba6733af1fcad61b",
-  "public/map/skeleton.json": "39e386399de6f64b",
-  "public/map/villacana.json": "099b907f4fe1678e"
+  "public/map/skeleton.json": "720bc25d8a408b81",
+  "public/map/villacana.json": "099b907f4fe1678e",
+  "data/pool_ring_corrections.json#pool:north": "a2b65fea090489ee",
+  "data/registry_corrections.json#building:6364401UF1366S_part7": "42485486c7579227",
+  "data/registry_corrections.json#building:6465801UF1366N_part2": "00d4de36a109dedb",
+  "data/registry_corrections.json#building:6465801UF1366N_part5": "c831a919a146766e",
+  "data/registry_corrections.json#building:6465801UF1366N_part6": "084360486d6c7c1d"
  },
  "modelOrder": {
   "alberto_passage.json": {},
