@@ -11,6 +11,7 @@ export const cervantesPatioWalls=[...layout.walls,...east.walls].filter(w=>!(w a
 export const cervantesWallOpenings=layout.openings.map(o=>({...o,ring:o.ring as Vec2[]}));
 export function inCervantesWallReview(x:number,z:number):boolean {
   const [a,b]=layout.review.points;
+  // The kerb on this line is retired, but the photos show planting and a door path here, so generated walls stay off it.
   const [c,d]=east.walls[0].points;
   return closestOnSegment(x,z,a[0],a[1],b[0],b[1]).d<=layout.review.width/2 || closestOnSegment(x,z,c[0],c[1],d[0],d[1]).d<1.3;
 }
