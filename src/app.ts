@@ -177,7 +177,7 @@ window.addEventListener("message", event => {
   }
   if(event.data?.type==='villacana-finish'){
     const url=new URL(location.href),{finish,details,inspect}=event.data;
-    if(finish==='clay'||finish==='afterlight')url.searchParams.set('finish',finish);else url.searchParams.delete('finish');
+    if(finish==='afterlight')url.searchParams.set('finish',finish);else url.searchParams.delete('finish');
     if(typeof details==='boolean'&&typeof inspect==='string'){
       url.searchParams.set('details',details?'1':'0');url.searchParams.set('inspect',inspect);
       for(const key of ['area','photo','at','look','place'])url.searchParams.delete(key);

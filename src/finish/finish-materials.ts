@@ -50,19 +50,6 @@ export class Coat {
   }
 }
 
-/** One matt colour, no pattern or relief: only shape, level and shadow are left to judge. Cut-outs and water keep their form. */
-export const clayPatch = (m: THREE.Material): Patch | null => !(m instanceof THREE.MeshStandardMaterial) ? null : (s) => {
-  s.fragmentShader = s.fragmentShader
-    .replace("#include <normal_fragment_maps>", "")
-    .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance = vec3(0.0);")
-    .replace("#include <lights_physical_fragment>", `
-      // A little tone by the way a face points, so two walls meeting in the shade still read as a corner.
-      vec3 clayFace = inverseTransformDirection(normal, viewMatrix);
-      diffuseColor.rgb = vec3(0.42, 0.395, 0.365) * (0.92 + 0.08 * clayFace.y + 0.09 * dot(clayFace.xz, vec2(0.8, 0.6)));
-      roughnessFactor = 1.0; metalnessFactor = 0.0;
-      #include <lights_physical_fragment>`);
-};
-
 /** Depth range (m), metres per texel, sun width, search radius (texels) of the sun's shadow. */
 export const SHADOW_SHAPE = { value: new THREE.Vector4(419, 0.02, 2 * Math.tan(THREE.MathUtils.degToRad(0.265)), 14) };
 

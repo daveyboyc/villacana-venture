@@ -30,7 +30,7 @@ north-pool-alignment-audit unified-reference-map'''.split())
 # Roam reads existing rings for camera clearance and changes the sky, lighting
 # and audio. The ring factories, geometry, terrain, scene and base lights remain
 # fingerprinted. No placement data belongs in these presentation modules.
-# The finish-* modules (Clay and Afterlight, docs/FINISHES.md) change only how materials
+# The finish-* modules (the Afterlight look, docs/FINISHES.md) change only how materials
 # compile and what light falls on them. Dave agreed to list them on 2026-12-24.
 UI_MODULES = {'roam-locator.ts', 'roam-camera.ts', 'roam-sound.ts', 'roam-atmosphere.ts',
               'shotgun.ts', 'play-notes.ts', 'play-notes-store.ts', 'play-notes-canvas.ts',

@@ -1,4 +1,4 @@
-// The Clay / Details / Afterlight switch in Inspect. Run after `npm run build`.
+// The Layout / Details / Afterlight switch in Inspect. Run after `npm run build`.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 (async () => {
@@ -19,27 +19,26 @@ const assert = require('node:assert/strict');
     const model = f => f.evaluate(() => {
       const s = window.villacanaScene; let meshes = 0, sum = 0; const coated = [];
       s.traverse(o => { if (!o.isMesh || o.name === 'afterlight-sky') return; meshes++; const p = o.geometry.attributes.position; if (p) sum += p.count;
-        for (const m of [o.material].flat()) if (m.customProgramCacheKey().match(/^(clay|afterlight)\|/)) coated.push(m.type); });
+        for (const m of [o.material].flat()) if (m.customProgramCacheKey().match(/^afterlight\|/)) coated.push(m.type); });
       const sun = s.children.find(o => o.isDirectionalLight);
       return { meshes, sum, coated: coated.length, sun: sun.intensity, colour: sun.color.getHexString(), environment: s.environmentIntensity };
     });
     const base = `http://127.0.0.1:${server.httpServer.address().port}`;
 
-    // Without ?finish= nothing is touched, and Clay goes on and off in place on Layout.
-    await page.goto(`${base}/slice.html?view=overview&pool=north&details=0&finish=clay&debugScene=1&inspect=-176,20,40,40,30`);
     const ready = w => page.waitForFunction(x => { const d = document.querySelector('#scene').dataset; return d.ready === 'true' && d.finish === x; }, w);
-    await ready('clay');
-    const clay = await model(page);
-    assert(clay.coated > 0, 'Clay covers the model');
-    assert.equal(await page.getByRole('button', { name: 'Clay' }).getAttribute('aria-pressed'), 'true');
 
-    // In the app: Clay to Details keeps the view, and the address follows.
-    await page.goto(`${base}/?view=overview&details=0&finish=clay&inspect=-176,20,40,40,30`);
-    let f = await shows('clay');
+    // In the app: Layout to Details keeps the view, and the address follows.
+    await page.goto(`${base}/?view=overview&details=0&inspect=-176,20,40,40,30`);
+    let f = await shows('none');
+    const pressed = g => g.evaluate(() => document.querySelector('#finish-switch [aria-pressed="true"]').dataset.finish);
+    assert.equal(await pressed(f), 'layout');
+    assert.equal(await f.evaluate(() => getComputedStyle(document.querySelector('#layout-details')).display), 'none', 'one control, not two');
     const before = await pose(f);
     await press(f, 'details');
-    await page.waitForURL(u => u.searchParams.get('details') === '1' && !u.searchParams.has('finish'));
+    await page.waitForURL(u => u.searchParams.get('details') === '1');
+    await f.waitForFunction(() => document.body?.dataset.details === '1').catch(() => {});
     f = await shows('none');
+    assert.equal(await pressed(f), 'details');
     (await pose(f)).forEach((v, i) => assert(Math.abs(v - before[i]) < 0.6, `view kept: ${v} against ${before[i]}`));
 
     // Details to Afterlight and back, in place, leaving the model as it was.
@@ -56,6 +55,6 @@ const assert = require('node:assert/strict');
     assert.deepEqual(await model(page), plain, 'switching off leaves the model and its light as they were');
     assert(!page.url().includes('finish='));
     assert.deepEqual(errors, []);
-    console.log('Finishes: Clay, Details and Afterlight switch, view kept, model restored PASS');
+    console.log('Finishes: Layout, Details and Afterlight switch, view kept, model restored PASS');
   } finally { await browser.close(); await server.httpServer.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

@@ -135,4 +135,4 @@ by default; a steps entry with `"steps": {"form": "curved", "length": ..., "wall
 lays treads that follow the wall's curve, centred on the wall point nearest `wallAt` (the middle
 pool's steps, IMG_2195).
 
-Inspect can also show the model as plain clay or in golden-hour light: see [FINISHES.md](FINISHES.md).
+Inspect can also show the detailed model in golden-hour light: see [FINISHES.md](FINISHES.md).

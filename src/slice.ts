@@ -891,7 +891,7 @@ async function boot(): Promise<void> {
     if (document.visibilityState === "hidden") stroll.flush("hidden", overview);
   });
   window.addEventListener("pagehide", () => stroll.flush("pagehide", overview));
-  // Clay / Details / Afterlight: looks over the finished scene; no geometry is read or changed.
+  // Layout / Details / Afterlight: the switch, and a look over the finished scene; no geometry is read or changed.
   finishSwitch(scene);
   const scorecard=areaScorecard(scene,liveGroundY,(id)=>stroll.visitArea(id));
   const gateButton=document.querySelector<HTMLButtonElement>("#gate-control")!;
