@@ -47,7 +47,7 @@ try {
   await page.waitForURL("**/roam.html?cam=H8");
   assert.equal(await page.locator("#start").inputValue(),"H8");
   assert.ok((await page.locator("iframe").getAttribute("src")).endsWith("/pr-377/pilot.html?cam=H8"));
-  await page.waitForFunction(()=>window.readRoamCamera());
+  await page.waitForFunction(()=>window.readRoamCamera?.());
   await page.waitForFunction(()=>document.querySelector("canvas").getContext("2d").getImageData(180,180,1,1).data[3]===255);
   mkdirSync("layout-checks.local",{recursive:true});
   if (live) await page.waitForFunction(()=>document.querySelector("iframe").contentWindow.__pilot?.frames>1);
@@ -123,7 +123,7 @@ try {
   assert.deepEqual([rx,rz,heading],[x,z,-bearing]);
   if (!live) {
     await roam.click();
-    await page.waitForFunction(()=>window.readRoamCamera());
+    await page.waitForFunction(()=>window.readRoamCamera?.());
     const [px,pz,yaw,pitch] = await read();
     assert.deepEqual([px,pz],[rx,rz]);
     assert.ok(Math.abs(yaw*180/Math.PI-heading)<.001 && Math.abs(pitch*180/Math.PI-tilt)<.001);
@@ -145,7 +145,7 @@ try {
   }
   if (live) {
     await roam.click();
-    await page.waitForFunction(()=>window.readRoamCamera());
+    await page.waitForFunction(()=>window.readRoamCamera?.());
   }
   const [sx,sz] = await read();
   await page.keyboard.down("w");
