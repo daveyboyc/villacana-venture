@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import data from "../data/cervantes_garden_door.json";
+import laneEdges from "../data/cervantes_lane_edges.json";
 import { pointInRing } from "./geom";
 import { referenceGroundHeight } from "./boundaries";
 import { plasterMaterial, surfaceTexture } from "./materials";
@@ -18,6 +19,16 @@ export const gardenDoorLeaf = rectangle(-data.doorWidth/2,-.02,data.doorWidth/2,
 export const gardenPatioRing = data.patio.ring as Vec2[], gardenBedRing = data.bed.ring as Vec2[], gardenPlanterRing = data.eastPlanter.ring as Vec2[];
 export const gardenDoorRings = (): Vec2[][] => [gardenWallRing,gardenBedRing,gardenPlanterRing];
 const baseY = (ref: BoundaryReference): number => {const p = gardenPoint(0,data.steps[0].front);return siteY(...p)+referenceGroundHeight(ref,...p);};
+
+/** The west tip of the garden-door bed lies over the end of the lane bed, which has its own soil: stop this bed's there. */
+const laneBedEnd = laneEdges.planters.find(p=>p.id==="cervantes-north-bed-west")!.ring.slice(1,3) as Vec2[];
+function beyondLaneBed(ring: Vec2[]): Vec2[] {
+  const [a,b]=laneBedEnd,east=(p:Vec2)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]),sign=Math.sign(east(gardenPoint(0,0)));
+  return ring.flatMap((p,i)=>{
+    const q=ring[(i+1)%ring.length],dp=sign*east(p),dq=sign*east(q),t=dp/(dp-dq);
+    return [...(dp>=0?[p]:[]),...(dp>=0!==dq>=0?[[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t] as Vec2]:[])];
+  });
+}
 
 /** Private patio and treads share a level datum; the closed door remains solid. */
 export function gardenGroundOffset(x: number,z: number,ref?: BoundaryReference): number {
@@ -74,8 +85,8 @@ export function addCervantesGardenDoor(scene: THREE.Scene,ref: BoundaryReference
   surface(gardenPatioRing,datum,red,data.patio.id);
   // Low white-walled beds either side of the flight; no invented full patio enclosure.
   const bed=(ring:Vec2[],height:number,id:string,from:number,to:number)=>{
-    const soilTop=base+height-.045; // Just under the kerb top, as in the other lane beds.
-    surface(ring,soilTop,soil,id);
+    const soilTop=base+height-.03; // Just under the kerb top, as in the other lane beds.
+    surface(beyondLaneBed(ring),soilTop,soil,id);
     for(let i=0;i<ring.length;i++){
       const a=ring[i],b=ring[(i+1)%ring.length],p=[(a[0]+b[0])/2,(a[1]+b[1])/2];
       const bottom=Math.min(siteY(...a),siteY(...b))+referenceGroundHeight(ref,...a),top=base+height;

@@ -297,15 +297,17 @@ export function addDaliStripLevels(scene: THREE.Scene): void {
         const pz = CROSS_WEST[1] + CROSS_UZ * d + CROSS_RZ * a;
         return [px, yFn(px, pz) + lift, pz];
       };
-      for (let i = 0; i < nA; i++) {
+      // Two rows along the ramp, so a cover over the ramp's foot bends where the ramp does.
+      const dm = (d0 + d1) / 2;
+      for (const [e0, e1] of [[d0, dm], [dm, d1]]) for (let i = 0; i < nA; i++) {
         const fa0 = a0 + (a1 - a0) * (i / nA), fa1 = a0 + (a1 - a0) * ((i + 1) / nA);
-        const p0 = pt(d0, fa0), p1 = pt(d1, fa0), p2 = pt(d1, fa1), p3 = pt(d0, fa1);
+        const p0 = pt(e0, fa0), p1 = pt(e1, fa0), p2 = pt(e1, fa1), p3 = pt(e0, fa1);
         out.push(...p0, ...p1, ...p2, ...p0, ...p2, ...p3);
       }
     };
     const slotPos: number[] = [], redMidPos: number[] = [], redSidePos: number[] = [];
-    addSlopedRect(slotPos, CROSS_D1 - 0.09, CROSS_D1 + 0.09, -0.99, +0.99, 6, crossingSurface, 0.018);
-    addSlopedRect(redMidPos, 8.25 - 0.16, 8.25 + 0.16, -0.12 - 0.16, -0.12 + 0.16, 2, crossingSurface, 0.009);
+    addSlopedRect(slotPos, CROSS_D1 - 0.09, CROSS_D1 + 0.09, -0.99, +0.99, 6, crossingSurface, 0.022);
+    addSlopedRect(redMidPos, 8.25 - 0.16, 8.25 + 0.16, -0.12 - 0.16, -0.12 + 0.16, 2, crossingSurface, 0.014);
     addSlopedRect(redSidePos, 10.14 - 0.11, 10.14 + 0.11, -1.12 - 0.14, -1.12 + 0.14, 2, pathLevel, 0.009);
     group.add(
       solid(slotPos, drainSteel, "dali-cervantes-apron-slot-drain"),
