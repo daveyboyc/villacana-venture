@@ -6,6 +6,8 @@ import {groundElenaWall} from "./elena-wall-ground";
 import { pointInRing } from "./geom";
 import { plasterMaterial, surfaceTexture } from "./materials";
 import { addSprites, type SpritePlacement } from "./sprites";
+import { magnoliaTree, roseBush } from "./clipped-plants";
+import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
 /** Calle Elena north, traced from the 14 October roof photos (data/elena_north.json). */
@@ -190,6 +192,7 @@ export function addElenaNorth(scene: THREE.Scene): void {
 
 /** Painted plants for the Details view, inside the beds and over the gateway. */
 function addElenaNorthPlanting(scene: THREE.Scene, west: Vec2[], east: Vec2[]): void {
+  if (scene.userData.layoutOnly) return;
   const [la, lb] = [layout.lane.from, layout.lane.to] as Vec2[];
   const length = Math.hypot(lb[0] - la[0], lb[1] - la[1]), u: Vec2 = [(lb[0] - la[0]) / length, (lb[1] - la[1]) / length], n: Vec2 = [u[1], -u[0]];
   const lane = (s: number, o: number, y = 0, scale = 1): SpritePlacement => ({ x: la[0] + u[0] * s + n[0] * o, y, z: la[1] + u[1] * s + n[1] * o, scale });
@@ -197,6 +200,8 @@ function addElenaNorthPlanting(scene: THREE.Scene, west: Vec2[], east: Vec2[]): 
     const s = bed.ring.map(([x, z]) => (x - la[0]) * u[0] + (z - la[1]) * u[1]), o = bed.ring.map(([x, z]) => (x - la[0]) * n[0] + (z - la[1]) * n[1]);
     return { s0: Math.min(...s), s1: Math.max(...s), o0: Math.min(...o), o1: Math.max(...o) };
   };
+  const guard = scene.userData.decorationClearance as ((x: number, z: number, radius: number) => boolean) | undefined;
+  const clear = (x: number, z: number, r: number) => !guard || guard(x, z, r);
   const magnolia: SpritePlacement[] = [], pollarded: SpritePlacement[] = [], strap: SpritePlacement[] = [], shrubs: SpritePlacement[] = [];
   for (const bed of elenaNorthBeds) {
     const { s0, s1, o0, o1 } = span(bed), y = bed.kerb - 0.04;
@@ -207,6 +212,24 @@ function addElenaNorthPlanting(scene: THREE.Scene, west: Vec2[], east: Vec2[]): 
       pollarded.push(lane((s0 + s1) / 2, (o0 + o1) / 2, y, 0.8));
       // Spider-plant-like strap leaves fill the hedged beds (IMG_2201).
       for (let s = s0 + 0.75; s < s1 - 0.6; s += 0.6) for (const o of [o0 + 0.75, o1 - 0.75]) strap.push(lane(s, o, y, 1.1));
+    } else if (bed.planting === "magnolia-tree") {
+      // One magnolia over leggy roses in bare soil (IMG_2514, IMG_2197). The trunk stays at the bed centre: no solved
+      // camera fixes a finer offset. The spread keeps the crown off Cervantes, where the photos show open sky.
+      const cx = bed.ring.reduce((s, p) => s + p[0], 0) / bed.ring.length;
+      const cz = bed.ring.reduce((s, p) => s + p[1], 0) / bed.ring.length;
+      const stand = (plant: THREE.Object3D, x: number, z: number, name: string) => {
+        plant.position.set(x, siteY(x, z) + y, z);
+        plant.name = `${bed.id}-${name}`;
+        plant.traverse((o) => { o.userData.noDrape = true; });
+        scene.add(plant);
+      };
+      if (clear(cx, cz, 0.3)) stand(magnoliaTree({ trunk: 2.3, spread: 4.8, crownHeight: 2.7, seed: 2455 }), cx, cz, "magnolia");
+      // Inside the clipped hedge, clear of the trunk: [along, across] as fractions of the open soil.
+      const inS = (k: number) => s0 + 0.75 + k * (s1 - s0 - 1.5), inO = (k: number) => o0 + 0.75 + k * (o1 - o0 - 1.5);
+      ([[0.02, 0.1, 0.55], [0.1, 0.72, 0.85], [0.3, 0.98, 0.7], [0.45, 0.08, 0.5], [0.72, 0.9, 0.95], [0.9, 0.2, 0.6], [0.98, 0.65, 0.75]] as const).forEach(([a, b, height], i) => {
+        const p = lane(inS(a), inO(b), y);
+        if (Math.hypot(p.x - cx, p.z - cz) > 0.45 && clear(p.x, p.z, 0.2)) stand(roseBush({ height, canes: 3 + i % 3, seed: 2514 + i }), p.x, p.z, `rose-${i + 1}`);
+      });
     }
     else for (let s = s0 + 0.8; s < s1 - 0.4; s += 1.6) shrubs.push(lane(s, (o0 + o1) / 2 - 0.1, y, 0.6));
   }

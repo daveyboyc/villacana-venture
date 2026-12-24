@@ -180,6 +180,90 @@ export function roundClippedTree(o: { trunk: number; crown: number; crownHeight:
   return f.build("round-clipped-tree");
 }
 
+/** A bar between two points, thinner at `to`. */
+function limb(from: THREE.Vector3, to: THREE.Vector3, r0: number, r1: number, material: THREE.Material): THREE.Mesh {
+  const d = to.clone().sub(from), mesh = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, d.length(), 7), material);
+  mesh.position.copy(from).addScaledVector(d, 0.5);
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  mesh.castShadow = mesh.receiveShadow = true;
+  return mesh;
+}
+
+/**
+ * Mature southern magnolia (IMG_2514, IMG_2197, IMG_2455): a smooth pale trunk forking into crooked limbs that
+ * show under the leaves, and an uneven crown of leaf clusters with gaps between them. Glossy dark green leaves
+ * with rusty undersides, and upright seed cones. `spread` is the finished width, leaves included.
+ */
+export function magnoliaTree(o: { trunk: number; spread: number; crownHeight: number; seed: number }): THREE.Group {
+  const rng = seeded(o.seed), f = new Foliage(rng);
+  const bark = new THREE.MeshStandardMaterial({ color: "#a59c8d", roughness: 0.9 });
+  const fork = new THREE.Vector3(0.05, o.trunk, -0.04);
+  f.add(limb(new THREE.Vector3(), fork, 0.14, 0.11, bark));
+  f.add(limb(new THREE.Vector3(0, -0.02, 0), new THREE.Vector3(0.004, 0.12, 0), 0.2, 0.14, bark));
+  const greens = ["#2c4426", "#35502c", "#3f5d33", "#4a683a", "#2a3d26"], rust = ["#7a4f2c", "#8a5c34", "#6b4728"];
+  const cone = new THREE.MeshStandardMaterial({ color: "#b0662f", roughness: 0.85 });
+  // Clusters stand round the fork in three uneven tiers; the widest is the lowest but one.
+  const tiers = [{ n: 5, out: 0.66, up: 0.3, r: 0.64 }, { n: 6, out: 0.66, up: 0.47, r: 0.74 }, { n: 4, out: 0.34, up: 0.76, r: 0.7 }];
+  const reach = o.spread / 2, clusters: { c: THREE.Vector3; r: number }[] = [];
+  tiers.forEach((t, k) => {
+    for (let i = 0; i < t.n; i++) {
+      const r = t.r * (0.86 + rng() * 0.28), a = (i + k * 0.45 + (rng() - 0.5) * 0.45) * Math.PI * 2 / t.n;
+      const out = Math.min(t.out * reach * (0.85 + rng() * 0.3), reach - r * 1.12);
+      clusters.push({ c: new THREE.Vector3(fork.x + Math.cos(a) * out, o.trunk + t.up * o.crownHeight + (rng() - 0.5) * 0.25, fork.z + Math.sin(a) * out), r });
+    }
+  });
+  clusters.push({ c: new THREE.Vector3(fork.x, o.trunk + o.crownHeight * 0.55, fork.z), r: 0.75 });
+  // Five main limbs, each bent once, feeding the clusters nearest their ends.
+  const elbows = Array.from({ length: 5 }, (_, i) => {
+    const a = (i + rng() * 0.4) * Math.PI * 2 / 5, out = reach * (0.34 + rng() * 0.12);
+    return new THREE.Vector3(fork.x + Math.cos(a) * out, o.trunk + 0.22 + rng() * 0.2, fork.z + Math.sin(a) * out);
+  });
+  for (const e of elbows) f.add(limb(fork, e, 0.1, 0.07, bark));
+  let cones = 0;
+  for (const { c, r } of clusters) {
+    const elbow = elbows.reduce((best, e) => e.distanceTo(c) < best.distanceTo(c) ? e : best);
+    f.add(limb(elbow, c, 0.045, 0.022, bark));
+    // A small dark core stops daylight showing through the middle of a cluster; the leaves stand well outside it.
+    const flat = r * 1.5, { mesh, surface } = hull(r * 0.6, flat * 0.62, r * 0.6, 2, rng, "#1d2c1a", 0.12);
+    mesh.position.copy(c); mesh.position.y -= flat * 0.31; f.add(mesh);
+    for (let i = 0, n = Math.round(4 * Math.PI * r * r * 75); i < n; i++) {
+      const [u, v] = sampleUV(rng, -1), out = 1.1 + rng() * 0.6, { q, n: nn } = surface(u, v, 1);
+      const at = new THREE.Vector3(q.x, q.y - flat * 0.31, q.z).multiplyScalar(out).add(c);
+      // Leaves stand out from the twig ends in whorls, so they are tipped well away from the surface.
+      nn.add(new THREE.Vector3((rng() - 0.5) * 1.7, rng() * 0.7, (rng() - 0.5) * 1.7)).normalize();
+      const k = 0.8 + rng() * 0.45, brown = rng() < (v < 0 ? 0.14 : 0.04);
+      f.leaf("glossy", at, nn, [0.2 * k, 0.1 * k], tone((brown ? rust : greens)[Math.floor(rng() * (brown ? rust : greens).length)], rng, 0.08));
+    }
+    if (cones < 10 && rng() < 0.75) {
+      const a = rng() * Math.PI * 2, m = new THREE.Mesh(new THREE.SphereGeometry(0.045, 7, 6), cone);
+      m.scale.y = 1.7; m.position.set(c.x + Math.cos(a) * r * 0.85, c.y + r * 0.45, c.z + Math.sin(a) * r * 0.85);
+      m.castShadow = true; f.add(m); cones++;
+    }
+  }
+  return f.build("magnolia-tree");
+}
+
+/** A leggy rose bush after pruning (IMG_2514, IMG_2200): a few upright canes with sparse leaflets and no flowers. */
+export function roseBush(o: { height: number; canes: number; seed: number }): THREE.Group {
+  const rng = seeded(o.seed), f = new Foliage(rng);
+  const wood = new THREE.MeshStandardMaterial({ color: "#6d6a45", roughness: 0.95 });
+  const greens = ["#4d6b3c", "#5f7d47", "#7a9150", "#46603c", "#8a7a48"];
+  for (let i = 0; i < o.canes; i++) {
+    const a = (i + rng() * 0.6) * Math.PI * 2 / o.canes, h = o.height * (i ? 0.55 + rng() * 0.35 : 1);
+    const foot = new THREE.Vector3(Math.cos(a) * 0.03, 0, Math.sin(a) * 0.03), top = new THREE.Vector3(Math.cos(a) * (0.08 + rng() * 0.12), h, Math.sin(a) * (0.08 + rng() * 0.12));
+    f.add(limb(foot, top, 0.011, 0.005, wood));
+    for (let t = 0.28; t < 1.02; t += 0.05 / h) {
+      if (rng() < 0.25) continue;
+      const b = rng() * Math.PI * 2, stalk = foot.clone().lerp(top, Math.min(1, t));
+      for (let k = 1; k <= 3; k++) {
+        const at = stalk.clone().add(new THREE.Vector3(Math.cos(b) * 0.035 * k, 0.012 * k, Math.sin(b) * 0.035 * k));
+        f.leaf("small", at, new THREE.Vector3((rng() - 0.5) * 0.9, 1, (rng() - 0.5) * 0.9), [0.075, 0.055], tone(greens[Math.floor(rng() * greens.length)], rng, 0.1));
+      }
+    }
+  }
+  return f.build("rose-bush");
+}
+
 /**
  * Shrubs and climbers grown up against a wall: leaves in a shallow layer over the face with a ragged top,
  * and white star flowers (jasmine), or bracts in `flowerColour` (bougainvillea). x along the wall, z out from it (0 at the wall), y up.

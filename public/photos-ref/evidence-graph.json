@@ -2523,7 +2523,9 @@
    "evidence": [
     "IMG_2197.jpg",
     "IMG_2198.jpg",
-    "IMG_2200.jpg"
+    "IMG_2514.jpg",
+    "IMG_2455.jpg",
+    "IMG_2965.jpg"
    ]
   },
   {
@@ -12389,12 +12391,6 @@
   },
   {
    "from": "photo:IMG_2200.jpg",
-   "to": "elena_north.json:elena-north-tree-bed-2",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2200.jpg",
    "to": "elena_north.json:elena-north-garden-door-path",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -19396,6 +19392,12 @@
   },
   {
    "from": "photo:IMG_2455.jpg",
+   "to": "elena_north.json:elena-north-tree-bed-2",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2455.jpg",
    "to": "lane_walls.json:elena-north-corner-patio-wall",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -21127,6 +21129,12 @@
    "relation": "possibly-in-view",
    "distance": 38.0,
    "angleOffset": 9.5
+  },
+  {
+   "from": "photo:IMG_2514.jpg",
+   "to": "elena_north.json:elena-north-tree-bed-2",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2514.jpg",
@@ -28742,6 +28750,12 @@
    "relation": "possibly-in-view",
    "distance": 40.5,
    "angleOffset": 2.6
+  },
+  {
+   "from": "photo:IMG_2965.jpg",
+   "to": "elena_north.json:elena-north-tree-bed-2",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2965.jpg",
