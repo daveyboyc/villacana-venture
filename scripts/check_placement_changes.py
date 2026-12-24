@@ -4,7 +4,7 @@ import argparse
 import json
 import subprocess
 from pathlib import Path
-from placement_verification import UI_MODULES, WORKFLOW_DATA
+from placement_verification import LOOKS_FIELDS, OUTLINE_FIELDS, UI_MODULES, WORKFLOW_DATA
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -14,6 +14,65 @@ def geometry_path(path):
     return (path.startswith('src/') and p.suffix=='.ts' and p.name not in UI_MODULES or
             path.startswith('data/') and p.suffix=='.json' and p.name not in WORKFLOW_DATA or
             path.startswith('public/map/') and p.suffix=='.json')
+
+
+def looks_only(old, new):
+    """Only appearance fields of the feature's own record differ; its outline and basis are identical."""
+    changed={k for k in set(old['record'])|set(new['record']) if old['record'].get(k)!=new['record'].get(k)}
+    return bool(changed) and changed<={'~'+k for k in LOOKS_FIELDS} and old['basis']==new['basis'] and old.get('geometry')==new.get('geometry')
+
+
+def looks_accepted(id, graph):
+    return any(n.get('kind')=='model-discrepancy' and n.get('discrepancyKind')=='appearance' and n.get('state')=='accepted'
+               and id in n.get('features',[]) for n in graph['nodes'])
+
+
+def outline(state):
+    geometry=(state or {}).get('geometry',{})
+    beside={}
+    for kind in ('ring','points'):  # a gated entry has both: its enclosure and its gate line
+        points=[(kind,*p) for p in geometry.get(kind) or []]
+        for p in points:beside.setdefault(p,[])
+        pairs=list(zip(points,points[1:]))+([(points[-1],points[0])] if kind=='ring' and points else [])
+        for a,b in pairs:beside[a].append(b);beside[b].append(a)
+    return beside
+
+
+def unmeasured(old, new, measured):
+    """Corners that need a measurement and have none: new or moved ones, and any corner whose own edges were
+    re-joined or lost. A corner that stayed put beside a moved one is not re-measured."""
+    before,after=outline(old),outline(new);done={tuple(p) for p in measured}
+    need=[p for p,near in after.items() if p not in before or len(near)<len(before[p])
+          or any(n in before and n not in before[p] for n in near)]
+    return [list(p[1:]) for p in need if p[1:] not in done]
+
+
+def fields_changed(old, new):
+    return sorted(k.lstrip('~') for k in set(old['record'])|set(new['record']) if old['record'].get(k)!=new['record'].get(k))
+
+
+def reordered(old, new):
+    """Lists some renderers read by position: surviving records must keep their order, with additions at the end."""
+    for path in set(old)|set(new):
+        was,now=old.get(path,[]),new.get(path,[])
+        if now[:len(was)]!=was:return True
+    return False
+
+
+def review_notes(before, after, changed):
+    """What the gate does not judge, for the reviewer to look at. Never an approval."""
+    old,new=before.get('modelState',{}),after.get('modelState',{})
+    renderers=[p for p in changed if p.startswith('src/') and geometry_path(p)]
+    notes=[f'{id}: fields changed: '+', '.join(fields_changed(old[id],s) or ['shared values'])
+           for id,s in sorted(new.items()) if 'record' in s and 'record' in old.get(id,{}) and s['featureDigest']!=old[id]['featureDigest']]
+    notes += [f'{id}: new feature. An approval covers its outline; check its other fields against the photos: '+', '.join(sorted(k.lstrip('~') for k in s['record'] if k not in OUTLINE_FIELDS|{'id'}))
+              for id,s in sorted(new.items()) if 'record' in s and id not in old]
+    if renderers:notes.append('Renderer code changed; feature data cannot show whether it moved anything. Compare before/after renders: '+', '.join(renderers))
+    files=before.get('modelFiles',{}),after.get('modelFiles',{})
+    loose=[p for p in sorted(set(files[0])|set(files[1])) if files[0].get(p)!=files[1].get(p)]
+    if loose:notes.append('Model inputs changed: '+', '.join(loose))
+    if 'data/photo_poses.json' in changed:notes.append('Camera solutions changed in this PR. Check they were not refitted to suit a measurement made here.')
+    return notes
 
 
 def change_errors(before, after, changed):
@@ -57,20 +116,41 @@ def change_errors(before, after, changed):
     old,new=before['modelState'],after['modelState']
     removed=set(old)-set(new)
     errors += [f'{id}: removal requires a reviewed retirement record; keep a graph tombstone until that evidence is recorded' for id in sorted(removed)]
-    affected={id for id,state in new.items() if id not in old or state['modelDigest']!=old[id]['modelDigest']}
+    if not all('featureDigest' in state for state in [*old.values(),*new.values()]) or any(k not in g for k in ('modelFiles','modelOrder') for g in (before,after)):
+        return errors+['Graph has no per-feature fingerprints; regenerate references, and merge the policy migration before geometry changes.']
     nodes={n['featureId']:n for n in after['nodes'] if n.get('kind')=='model-feature'}
-    # A shared entry/helper edit can affect placement even if feature data stayed identical.
-    if not affected and not removed and not any(p.startswith('src/') for p in geometry) and not any(state['contextDigest']!=old.get(id,{}).get('contextDigest') for id,state in new.items()):
-        return errors  # Names, citations and trust notes alone do not move a feature.
-    if not affected:
-        tasks=[n for n in after['nodes'] if n.get('kind')=='build-task' and n.get('placement',{}).get('features')]
-        affected={id for t in tasks for id in t['placement']['features'] if id in nodes and nodes[id]['placement']['contextDigest']!=old.get(id,{}).get('contextDigest')}
-        if not affected:
-            errors.append('Renderer/geometry inputs changed without declared affected features and a current independent placement review.')
+    affected={id for id,state in new.items() if id not in old or state['featureDigest']!=old[id]['featureDigest']}
     for id in sorted(affected):
-        node=nodes.get(id,{})
-        if node.get('placement',{}).get('status')!='verified':
+        if id in old and looks_only(old[id],new[id]):
+            if not looks_accepted(id,after):
+                errors.append(f'{id}: changed appearance has no accepted independent side-by-side review (data/discrepancies.json, kind appearance)')
+            continue
+        placement=nodes.get(id,{}).get('placement',{})
+        if placement.get('status')!='verified':
             errors.append(f'{id}: changed geometry has no fresh verified placement packet')
+        elif placement.get('method')=='measured':
+            errors += [f'{id}: changed corner {p} has no measurement' for p in unmeasured(old.get(id),new[id],placement.get('measuredPoints',[]))]
+            errors += [f'{id}: the measured approval did not inspect cited photo {p}' for p in placement.get('uninspected',[])]
+            if id in old:
+                other=[k for k in fields_changed(old[id],new[id]) if k not in OUTLINE_FIELDS]
+                if old[id]['basis']!=new[id]['basis']:other.append('shared values')
+                if other:errors.append(f'{id}: a measured approval covers the outline only, not: '+', '.join(other))
+    for name in sorted(set(before['modelOrder'])&set(after['modelOrder'])):
+        if reordered(before['modelOrder'][name],after['modelOrder'][name]):
+            errors.append(f'{name}: existing records were reordered or moved between lists, which can move them; keep their order and add new ones at the end')
+    # Model inputs that no listed feature accounts for (terrain, shared layouts) still need a declared review.
+    owners={id.split(':')[0] for id in affected}
+    files=set(before['modelFiles'])|set(after['modelFiles'])
+    loose=[p for p in sorted(files) if before['modelFiles'].get(p)!=after['modelFiles'].get(p)
+           and Path(p).name not in owners
+           # A correction belongs to the outline it corrects, which is judged above when it moves with it.
+           and not (p.partition('#')[2] in affected&set(old) and outline(old[p.partition('#')[2]])!=outline(new[p.partition('#')[2]]))]
+    if loose:
+        previous={n['id']:n for n in before.get('nodes',[])}
+        declared={id for n in after['nodes'] if n.get('kind')=='build-task' and n!=previous.get(n['id']) for id in n.get('placement',{}).get('features',[]) if id in nodes}
+        # A measured approval covers one outline, so it cannot stand for terrain or the rest of the skeleton.
+        if not declared or any(nodes[id]['placement'].get('status')!='verified' or nodes[id]['placement'].get('method')=='measured' for id in declared):
+            errors.append(', '.join(loose)+': geometry inputs changed without declared affected features and a current independent placement review.')
     return errors
 
 
@@ -80,6 +160,7 @@ def main():
     after=json.loads((ROOT/'refs/graph.json').read_text())
     changed=subprocess.check_output(['git','diff','--name-only',args.base,'--'],cwd=ROOT,text=True).splitlines()
     errors=change_errors(before,after,changed)
+    for note in review_notes(before,after,changed):print('NOTE:',note)
     for error in errors:print('FAIL:',error)
     print('Placement change gate:', 'FAIL' if errors else 'PASS (no unapproved geometry changes)')
     raise SystemExit(bool(errors))

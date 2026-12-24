@@ -516,8 +516,7 @@
      "title": "Photo-to-model loop: close the north-pool discrepancies with measured fixes",
      "priority": 1,
      "dependencies": [
-      "loop-discrepancies",
-      "loop-measured-approval"
+      "loop-discrepancies"
      ],
      "requests": []
     },
@@ -12696,13 +12695,6 @@
      "requests": []
     },
     {
-     "id": "loop-measured-approval",
-     "title": "Photo-to-model loop: placement gate accepts measured, agent-reviewed changes",
-     "priority": 1,
-     "dependencies": [],
-     "requests": []
-    },
-    {
      "id": "main-pool-gate-corner",
      "title": "Main pool lawn's sea corner: inner path, gate surround and kiosk ground from new photos",
      "priority": 1,
@@ -13010,8 +13002,7 @@
      "title": "Photo-to-model loop: close the north-pool discrepancies with measured fixes",
      "priority": 1,
      "dependencies": [
-      "loop-discrepancies",
-      "loop-measured-approval"
+      "loop-discrepancies"
      ],
      "requests": []
     },
@@ -13030,7 +13021,6 @@
      "priority": 1,
      "dependencies": [
       "loop-discrepancies",
-      "loop-measured-approval",
       "loop-north-pool-fixes",
       "loop-camera-solving"
      ],

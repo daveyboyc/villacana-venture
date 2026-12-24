@@ -91,6 +91,8 @@ def review_errors(root, item, catalog, inventory, standard, features):
             placement = features.get(fid, {}).get('placement', {})
             if placement.get('status') != 'verified':
                 errors.append(f'{fid}: current placement approval is required')
+            if placement.get('unmeasuredCorners') or placement.get('uninspected'):
+                errors.append(f'{fid}: the measured approval covers only part of the outline or its photos')
             if not placement.get('reviewIds'):
                 errors.append(f'{fid}: no placement review IDs')
         # Existing policy can allow a larger declared tolerance. That does not pass this standard.
