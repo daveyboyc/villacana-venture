@@ -32,8 +32,10 @@ function comparisonCamera() {
       const pose = (parent as RoamHost).readRoamCamera?.();
       if (!pose || !modelFloor) return;
       const { x, z, yaw, pitch, eye, fov, golden } = pose;
-      lighting?.(golden);
       canvas.dataset.light = golden ? "afterlight" : "daylight";
+      // finish-switch.ts draws Afterlight in full once the model is ready. Until then, or if this browser
+      // cannot run it, the simple sunset stands in. Wait for its first frame: both hook the same render.
+      if (canvas.dataset.finish) lighting?.(golden && canvas.dataset.finish !== "afterlight");
       camera.position.set(x, modelFloor(x,z) + eye, z);
       camera.rotation.set(pitch, -yaw, 0, "YXZ");
       distance?.update(camera,true,performance.now()/1000);

@@ -37,7 +37,7 @@ renders and exports are not merged; `?batch=0` turns merging off to compare.
 
 ## Afterlight Roam
 
-Open [Calle Elena](https://daveyboyc.github.io/villacana-venture/roam.html?cam=H1) or choose **Afterlight Roam** beside Play. This opens the original Afterlight pilot with its audio and settings. Press **V** to compare the detailed 3D model from the same position. **Game** starts first-person Play where you are standing. **3D map** opens the detailed overhead model. The shared lighting experiment remains available at `shared.html`.
+Open [Calle Elena](https://daveyboyc.github.io/villacana-venture/roam.html?cam=H1) or choose **Afterlight Roam** beside Play. Each start uses whichever build is more complete, set by `world` in `src/roam-starts.json`: `"map"` opens the detailed 3D map in Afterlight’s light (`shared.html`), otherwise the original Afterlight pilot opens. When the 3D map overtakes the pilot in an area, add `"world": "map"` there. Press **V** to compare with the daylight 3D model from the same position. **Game** starts first-person Play where you are standing. **3D map** opens the detailed overhead model.
 
 After `npm run build`, run `npm run audit:shared` with Playwright Chromium installed. See the [patrol guide and swarm PRD](docs/AFTERLIGHT_PATROL_PRD.md) for scope, replay links and the original standalone pilot checks.
 

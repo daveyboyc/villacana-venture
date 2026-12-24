@@ -31,7 +31,7 @@ try {
   await page.waitForURL("**/shared.html?cam=H1");
   const ready = light=>page.waitForFunction(light=>{
     const state = document.querySelector("#resort")?.contentDocument?.querySelector("#scene")?.dataset;
-    return state?.ready==="true" && state?.roamPose && state.light===light;
+    return state?.ready==="true" && state?.roamPose && state.light===light && state.finish===(light==="afterlight" ? light : "none");
   },light);
   const pose = ()=>page.evaluate(()=>{
     const {x,z,yaw,pitch,eye} = window.readRoamCamera();
@@ -69,8 +69,8 @@ try {
   await page.locator("#sound").click();
   await page.locator("#reset").click();
   assert.deepEqual(await pose(),initial);
-  await page.selectOption("#start","H4");
-  assert.deepEqual((await pose()).slice(0,2),[-171.328,68.334]);
+  await page.selectOption("#start","J2");
+  assert.deepEqual((await pose()).slice(0,2),[-37.16,135.38]);
   await page.selectOption("#start","H14");
   assert.deepEqual((await pose()).slice(0,2),[-153.55,58.01]);
   assert.ok(await page.evaluate(()=>window.originalCanvas===document.querySelector("#resort").contentDocument.querySelector("#scene")));
@@ -122,7 +122,14 @@ try {
   assert.ok(Math.hypot(gx-px,gz-pz)<.001,"Game starts where Roam stopped");
   assert.ok(Math.abs(Math.sin((Number(await game.getAttribute("data-yaw"))-yaw)/2))<.001);
   console.log("Game position and heading matched",px,pz,yaw);
+  // Areas marked "map" leave roam.html for this page without loading the pilot; the others go back to it.
+  await page.goto(base+"roam.html?cam=E2A");
+  await page.waitForURL("**/shared.html?cam=E2A");
   assert.deepEqual(errors,[]);
+  await page.unroute("**/pr-377/**");
+  await page.route("**/pr-377/**",r=>r.fulfill({contentType:"text/html",body:"<canvas id=view></canvas>"}));
+  await page.selectOption("#start","H8");
+  await page.waitForURL("**/roam.html?cam=H8");
   console.log("PASS single model, both lights, movement, narrow screens and Inspect return",coords);
 } finally {
   await browser.close();

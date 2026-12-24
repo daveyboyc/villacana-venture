@@ -24,7 +24,7 @@ lens distortion, grain, and its own scenery and materials. The sun is 16 degrees
 pilot's 7.5, because Inspect looks down on roofs and ground that a lower sun barely lights.
 
 Phones render fewer pixels and no occlusion pass. If a browser cannot run Afterlight, the button is
-disabled and Details stays. Play, Roam and exports are unaffected.
+disabled and Details stays. Afterlight Roam uses it too, at the starts drawn from the 3D map (`shared.html`). Play and exports are unaffected.
 
 `node scripts/test_finishes_browser.cjs` (after `npm run build`) checks the switch. Afterlight is a way of
 looking at the model, not evidence: it is not placement approval.

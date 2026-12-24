@@ -32,7 +32,7 @@ try {
     </script>`}));
   if (!live) await page.route("**/slice.html?*compare=roam*",route => route.fulfill({contentType:"text/html",
     body:`<canvas id="scene" data-ready="true"></canvas><script>
-      setInterval(()=>{const {x,z,yaw,pitch}=parent.readRoamCamera();
+      setInterval(()=>{const p=parent.readRoamCamera();if(!p)return;const {x,z,yaw,pitch}=p;
         document.querySelector("canvas").dataset.roamPose=[x,z,yaw,pitch].join(",");
       },20);
     </script>`}));
@@ -105,8 +105,8 @@ try {
   if (!live) {
     await page.setViewportSize({width:320,height:568});
     assert.ok(await page.locator("nav").evaluate(el=>el.scrollWidth<=el.clientWidth));
-    await page.selectOption("select","H1");
-    await page.waitForURL("**/roam.html?cam=H1");
+    await page.selectOption("select","H4");
+    await page.waitForURL("**/roam.html?cam=H4");
     await page.waitForFunction(()=>document.querySelector("#inspect").href.includes("-181.50"));
   }
   const beforeMap = await read();
@@ -117,7 +117,7 @@ try {
   assert.ok(Math.hypot(mx-beforeMap[0],mz-beforeMap[1])<.02);
   assert.equal(new URL(await page.locator("#resort-scene").getAttribute("src")).searchParams.get("inspect"),coords);
   const returnUrl = new URL(await roam.evaluate(a=>a.href));
-  assert.equal(returnUrl.searchParams.get("cam"),live ? "H8" : "H1");
+  assert.equal(returnUrl.searchParams.get("cam"),live ? "H8" : "H4");
   const [rx,rz,heading,tilt] = returnUrl.searchParams.get("pose").split(",").map(Number);
   const [x,z,,,bearing] = coords.split(",").map(Number);
   assert.deepEqual([rx,rz,heading],[x,z,-bearing]);

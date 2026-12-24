@@ -13,6 +13,13 @@ const params = new URLSearchParams(location.search);
 const cam = params.get("cam");
 const start = starts.find(s => s.cam === cam) ?? starts[0];
 const select = document.querySelector("select")!;
+// "world" says which build is more complete at a start: "map" is the detailed 3D map in Afterlight's
+// light (shared.html), otherwise the original pilot. Change it in roam-starts.json.
+const onMap = start.world === "map";
+if (onMap) {
+  params.set("cam", start.cam);
+  location.replace("./shared.html?" + params);
+}
 for (const s of starts) select.add(new Option(s.name, s.cam));
 select.value = start.cam;
 select.onchange = () => location.assign("./roam.html?cam=" + select.value + (wantModel ? "&mode=model" : ""));
@@ -189,7 +196,9 @@ function attachPilot() {
   frame.focus();
 }
 
-if (pilot.origin === location.origin) {
+if (onMap) {
+  // Leaving for shared.html. Do not load the pilot behind it.
+} else if (pilot.origin === location.origin) {
   selectMode(wantModel);
   window.setInterval(() => {
     attachPilot();
@@ -201,4 +210,4 @@ if (pilot.origin === location.origin) {
   document.querySelector<HTMLElement>(".switch")!.hidden = true;
   document.querySelector("kbd")!.hidden = true;
 }
-frame.src = pilot.href;
+if (!onMap) frame.src = pilot.href;
