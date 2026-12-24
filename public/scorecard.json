@@ -1213,11 +1213,11 @@
     "Facades: 0 of 71 kit parts traced from photos.",
     "How sure: 24 photographed, 25 estimated, 3 inferred, 5 known gaps.",
     "Placement: 0 of 53 features verified, 4 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 15 still open; 9 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 16 still open; 9 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 11,
+     "ready": 12,
      "needs-evidence": 1,
      "needs-source-access": 0,
      "awaiting-review": 3,
@@ -1580,17 +1580,35 @@
     "Facades: 0 of 147 kit parts traced from photos.",
     "How sure: 18 photographed, 41 estimated, 2 inferred, 7 known gaps.",
     "Placement: 0 of 61 features verified, 2 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 4 still open; 7 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 6 still open; 9 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 3,
-     "needs-evidence": 0,
+     "ready": 4,
+     "needs-evidence": 1,
      "needs-source-access": 0,
      "awaiting-review": 1,
      "accepted": 0
     },
     "requests": [
+     {
+      "id": "cervantes-garden-door-bed-soil",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "See the photo request of the same name: a look down into the bed west of the arched garden door's steps, showing its soil and how it joins the long lane bed.",
+      "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review; the hedge hides the soil level and how the beds join.",
+      "features": [
+       "cervantes_garden_door.json:cervantes-garden-door",
+       "cervantes_lane_edges.json:cervantes-north-bed-west"
+      ],
+      "status": "open",
+      "sources": [
+       "IMG_2286.jpg",
+       "IMG_2327.jpg",
+       "IMG_2328.jpg"
+      ],
+      "state": "open"
+     },
      {
       "id": "photo-cervantes-east-from-elena",
       "area": "cervantes",
@@ -1685,13 +1703,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-cervantes-garden-door-bed-soil",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "At the Cervantes/Elena junction, stand on the ramp by the arched garden door and look steeply down into the planted bed just west of its steps, parting the hedge if you can: the soil, and whether a wall or step divides it from the long bed that runs west along the lane. Then one from the west end looking back along both beds, with the kerb tops in frame.",
+      "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review: the second opened a hole. The hedge hides the soil level and how the two beds join.",
+      "photoRequest": "cervantes-garden-door-bed-soil",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 3
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 5 spots",
+    "headline": "Photos needed: 6 spots",
     "requests": [
      {
       "id": "cervantes-east-from-elena",
@@ -1737,6 +1768,22 @@
       ],
       "ask": "On Cervantes just east of the Elena mouth, stand on the north side and face the south side square-on where the low planting wall ends and the tall white patio wall with the brown curved-coping door begins. Keep the feet of both walls and the door in frame. Then one from 4 m further east looking back at the same joint.",
       "why": "wall-gap at (-142.6, 52.5): cervantes-patio-south-3 and cervantes-east-south-wall stop 0.36 m apart. No solved camera is accurate enough to show whether they meet, turn a corner or leave an opening.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "cervantes-garden-door-bed-soil",
+      "at": [
+       -155.0,
+       58.6
+      ],
+      "look": [
+       -155.2,
+       57.2
+      ],
+      "ask": "At the Cervantes/Elena junction, stand on the ramp by the arched garden door and look steeply down into the planted bed just west of its steps, parting the hedge if you can: the soil, and whether a wall or step divides it from the long bed that runs west along the lane. Then one from the west end looking back along both beds, with the kerb tops in frame.",
+      "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review: the second opened a hole. The hedge hides the soil level and how the two beds join.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -4389,12 +4436,12 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 129 photographed, 289 estimated, 67 inferred, 50 known gaps.",
     "Placement: 0 of 721 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 48 still open; 75 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 51 still open; 77 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 23,
-     "needs-evidence": 18,
+     "ready": 25,
+     "needs-evidence": 19,
      "needs-source-access": 0,
      "awaiting-review": 7,
      "accepted": 0
@@ -4720,6 +4767,24 @@
        "IMG_2197.jpg",
        "IMG_2514.jpg",
        "map:ground"
+      ],
+      "state": "open"
+     },
+     {
+      "id": "cervantes-garden-door-bed-soil",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "See the photo request of the same name: a look down into the bed west of the arched garden door's steps, showing its soil and how it joins the long lane bed.",
+      "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review; the hedge hides the soil level and how the beds join.",
+      "features": [
+       "cervantes_garden_door.json:cervantes-garden-door",
+       "cervantes_lane_edges.json:cervantes-north-bed-west"
+      ],
+      "status": "open",
+      "sources": [
+       "IMG_2286.jpg",
+       "IMG_2327.jpg",
+       "IMG_2328.jpg"
       ],
       "state": "open"
      },
@@ -5502,13 +5567,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-cervantes-garden-door-bed-soil",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "At the Cervantes/Elena junction, stand on the ramp by the arched garden door and look steeply down into the planted bed just west of its steps, parting the hedge if you can: the soil, and whether a wall or step divides it from the long bed that runs west along the lane. Then one from the west end looking back along both beds, with the kerb tops in frame.",
+      "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review: the second opened a hole. The hedge hides the soil level and how the two beds join.",
+      "photoRequest": "cervantes-garden-door-bed-soil",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 43
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 61 spots",
+    "headline": "Photos needed: 62 spots",
     "requests": [
      {
       "id": "alberto",
@@ -5858,6 +5936,22 @@
       ],
       "ask": "On Cervantes just east of the Elena mouth, stand on the north side and face the south side square-on where the low planting wall ends and the tall white patio wall with the brown curved-coping door begins. Keep the feet of both walls and the door in frame. Then one from 4 m further east looking back at the same joint.",
       "why": "wall-gap at (-142.6, 52.5): cervantes-patio-south-3 and cervantes-east-south-wall stop 0.36 m apart. No solved camera is accurate enough to show whether they meet, turn a corner or leave an opening.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "cervantes-garden-door-bed-soil",
+      "at": [
+       -155.0,
+       58.6
+      ],
+      "look": [
+       -155.2,
+       57.2
+      ],
+      "ask": "At the Cervantes/Elena junction, stand on the ramp by the arched garden door and look steeply down into the planted bed just west of its steps, parting the hedge if you can: the soil, and whether a wall or step divides it from the long bed that runs west along the lane. Then one from the west end looking back along both beds, with the kerb tops in frame.",
+      "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review: the second opened a hole. The hedge hides the soil level and how the two beds join.",
       "priority": 2,
       "state": "open",
       "photos": []

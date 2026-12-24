@@ -1378,6 +1378,24 @@
       "radius": 6,
       "since": "2026-12-24",
       "status": "open"
+    },
+    {
+      "id": "cervantes-garden-door-bed-soil",
+      "area": "cervantes",
+      "at": [
+        -155.0,
+        58.6
+      ],
+      "look": [
+        -155.2,
+        57.2
+      ],
+      "ask": "At the Cervantes/Elena junction, stand on the ramp by the arched garden door and look steeply down into the planted bed just west of its steps, parting the hedge if you can: the soil, and whether a wall or step divides it from the long bed that runs west along the lane. Then one from the west end looking back along both beds, with the kerb tops in frame.",
+      "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review: the second opened a hole. The hedge hides the soil level and how the two beds join.",
+      "priority": 2,
+      "radius": 6,
+      "since": "2026-12-24",
+      "status": "open"
     }
   ]
 }
