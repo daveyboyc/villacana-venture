@@ -1,0 +1,1113 @@
+{
+ "about": "Structural faults the model had when scripts/geometry_check.py was added (24 December 2026). They are known problems, not accepted ones: fix them and run --update, which only ever lowers this list. 'accepted' is for something the check misreads: give key, reason, author and a different reviewer who looked at it in Inspect. See docs/GEOMETRY_CHECK.md.",
+ "accepted": [],
+ "scene": {
+  "path-step | dali | path-route:dali-shared-footpath": {
+   "amount": 1,
+   "at": [
+    -193.5,
+    61.3
+   ]
+  },
+  "path-step | middle-pool | path-route:eva": {
+   "amount": 1,
+   "at": [
+    -129.7,
+    100.6
+   ]
+  },
+  "path-step | north-lanes | path-route:isabel": {
+   "amount": 1,
+   "at": [
+    -137.9,
+    -7.8
+   ]
+  },
+  "path-step | seaward-lanes | path-route:guillermo": {
+   "amount": 2,
+   "at": [
+    -33.4,
+    104.5
+   ]
+  },
+  "path-step | seaward-lanes | path-route:jorge": {
+   "amount": 1,
+   "at": [
+    -21.6,
+    126.4
+   ]
+  },
+  "surface-clash | barraka-beach | Mediterranean  x  ground sheet": {
+   "amount": 6.75,
+   "at": [
+    153.1,
+    87.6
+   ]
+  },
+  "surface-clash | barraka-beach | barraka-beach-sand  x  barraka-deck < barraka-deck": {
+   "amount": 0.25,
+   "at": [
+    40.6,
+    119.9
+   ]
+  },
+  "surface-clash | barraka-beach | barraka-beach-sand  x  ground sheet": {
+   "amount": 91.12,
+   "at": [
+    153.9,
+    9.6
+   ]
+  },
+  "surface-clash | barraka-beach | barraka-boardwalk  x  ground sheet": {
+   "amount": 0.12,
+   "at": [
+    31.4,
+    101.6
+   ]
+  },
+  "surface-clash | barraka-beach | barraka-deck < barraka-deck  x  ground sheet": {
+   "amount": 2.94,
+   "at": [
+    36.4,
+    114.6
+   ]
+  },
+  "surface-clash | barraka-beach | barraka-front-verge < beach-verge  x  ground sheet": {
+   "amount": 6.0,
+   "at": [
+    20.6,
+    111.9
+   ]
+  },
+  "surface-clash | cervantes | cervantes-east-north-garden-wall-door < cervantes-east-structure  x  cervantes-east-north-garden-wall-door-surround < cervantes-east-structure": {
+   "amount": 0.06,
+   "at": [
+    -107.6,
+    25.1
+   ]
+  },
+  "surface-clash | cervantes | cervantes-east-south-pergola-cane  x  cervantes-east-south-pergola-rafter": {
+   "amount": 0.38,
+   "at": [
+    -134.4,
+    48.4
+   ]
+  },
+  "surface-clash | cervantes | cervantes-junction-east-planter  x  cervantes-junction-east-planter-kerb": {
+   "amount": 0.19,
+   "at": [
+    -152.9,
+    55.1
+   ]
+  },
+  "surface-clash | cervantes | cervantes-junction-north-bed  x  cervantes-junction-north-bed-kerb": {
+   "amount": 0.31,
+   "at": [
+    -154.4,
+    56.1
+   ]
+  },
+  "surface-clash | cervantes | cervantes-junction-north-bed  x  cervantes-north-bed-west-soil < cervantes-lane-edges": {
+   "amount": 0.06,
+   "at": [
+    -156.4,
+    58.1
+   ]
+  },
+  "surface-clash | cervantes | cervantes-parking-crossing < dali-strip-levels  x  unnamed BufferGeometry 858a88": {
+   "amount": 0.62,
+   "at": [
+    -187.6,
+    78.4
+   ]
+  },
+  "surface-clash | cervantes | dali-lawn-strip-2 < dali-strip-levels  x  dali-strip-levels-south-kerb < dali-strip-levels": {
+   "amount": 0.19,
+   "at": [
+    -185.4,
+    78.4
+   ]
+  },
+  "surface-clash | cervantes | dali-lawn-strip-2 < dali-strip-levels  x  unnamed BufferGeometry 858a88": {
+   "amount": 0.06,
+   "at": [
+    -188.1,
+    79.9
+   ]
+  },
+  "surface-clash | dali | calle-tamesis < loira-north-outlines  x  unnamed BufferGeometry 7f8384": {
+   "amount": 2.06,
+   "at": [
+    -235.1,
+    -3.9
+   ]
+  },
+  "surface-clash | dali | dali-lawn-strip-1 < dali-strip-levels  x  dali-strip-levels-north-kerb < dali-strip-levels": {
+   "amount": 0.12,
+   "at": [
+    -194.1,
+    63.9
+   ]
+  },
+  "surface-clash | dali | dali-lawn-strip-1 < dali-strip-levels  x  dali-strip-levels-north-tile-edge < dali-strip-levels": {
+   "amount": 0.19,
+   "at": [
+    -192.9,
+    70.4
+   ]
+  },
+  "surface-clash | dali | dali-lawn-strip-1 < dali-strip-levels  x  unnamed BufferGeometry 858a88": {
+   "amount": 0.25,
+   "at": [
+    -191.9,
+    70.9
+   ]
+  },
+  "surface-clash | dali | dali-lawn-strip-2 < dali-strip-levels  x  dali-strip-levels-south-kerb < dali-strip-levels": {
+   "amount": 0.25,
+   "at": [
+    -184.1,
+    80.9
+   ]
+  },
+  "surface-clash | dali | dali-lawn-strip-2 < dali-strip-levels  x  unnamed BufferGeometry 858a88": {
+   "amount": 0.19,
+   "at": [
+    -187.9,
+    80.9
+   ]
+  },
+  "surface-clash | dali | dali-lawn-strip-2 < dali-strip-levels  x  unnamed BufferGeometry fffdf3+texture": {
+   "amount": 0.06,
+   "at": [
+    -186.4,
+    84.1
+   ]
+  },
+  "surface-clash | dali | dali-north-arch-slot-drain < dali-street-scene  x  dali-nw-corner-footpath < dali-street-scene": {
+   "amount": 0.12,
+   "at": [
+    -194.6,
+    60.6
+   ]
+  },
+  "surface-clash | dali | dali-patricia-planter-1 < dali-frontages  x  dali-patricia-planter-1-soil < dali-patricia-planter-1 < dali-frontages": {
+   "amount": 1.94,
+   "at": [
+    -148.9,
+    158.9
+   ]
+  },
+  "surface-clash | dali | dali-patricia-planter-2 < dali-frontages  x  dali-patricia-planter-2-soil < dali-patricia-planter-2 < dali-frontages": {
+   "amount": 1.94,
+   "at": [
+    -146.4,
+    163.9
+   ]
+  },
+  "surface-clash | dali | dali-patricia-planter-3 < dali-frontages  x  dali-patricia-planter-3-soil < dali-patricia-planter-3 < dali-frontages": {
+   "amount": 1.69,
+   "at": [
+    -143.6,
+    168.9
+   ]
+  },
+  "surface-clash | dali | dali-patricia-planter-4 < dali-frontages  x  dali-patricia-planter-4-soil < dali-patricia-planter-4 < dali-frontages": {
+   "amount": 2.0,
+   "at": [
+    -141.1,
+    173.6
+   ]
+  },
+  "surface-clash | dali | dali-patricia-planter-5 < dali-frontages  x  dali-patricia-planter-5-soil < dali-patricia-planter-5 < dali-frontages": {
+   "amount": 1.75,
+   "at": [
+    -138.6,
+    178.6
+   ]
+  },
+  "surface-clash | dali | dali-south-arch-approach-grooved-strip  x  dali-south-arch-approach-grooves": {
+   "amount": 0.06,
+   "at": [
+    -122.6,
+    217.9
+   ]
+  },
+  "surface-clash | dali | eva-dali-corner-footpath-red-slot-drain < eva-west-frontages  x  eva-dali-corner-footpath-red-slot-drain-trench < eva-west-frontages": {
+   "amount": 0.19,
+   "at": [
+    -169.1,
+    121.9
+   ]
+  },
+  "surface-clash | dali | unnamed BufferGeometry 7f8384  x  unnamed BufferGeometry 858a88": {
+   "amount": 43.31,
+   "at": [
+    -200.1,
+    64.1
+   ]
+  },
+  "surface-clash | dali | unnamed BufferGeometry 7f8384  x  unnamed BufferGeometry ffffff+texture": {
+   "amount": 0.38,
+   "at": [
+    -138.6,
+    193.6
+   ]
+  },
+  "surface-clash | elena | cervantes-elena-lawn-2  x  unnamed BoxGeometry fffdf3+texture": {
+   "amount": 0.06,
+   "at": [
+    -145.4,
+    72.9
+   ]
+  },
+  "surface-clash | elena | elena-north-planter-west  x  elena-north-planter-west": {
+   "amount": 0.5,
+   "at": [
+    -159.4,
+    29.6
+   ]
+  },
+  "surface-clash | elena | elena-south-three-column  x  unnamed BufferGeometry ffffff+texture": {
+   "amount": 0.56,
+   "at": [
+    -153.1,
+    57.6
+   ]
+  },
+  "surface-clash | elena | unnamed BoxGeometry 9ca3a1  x  unnamed BufferGeometry 41494a": {
+   "amount": 0.06,
+   "at": [
+    -154.1,
+    58.1
+   ]
+  },
+  "surface-clash | eva | dali-footpath-kerb-margins  x  unnamed ShapeGeometry ffffff+texture": {
+   "amount": 0.19,
+   "at": [
+    -158.4,
+    142.4
+   ]
+  },
+  "surface-clash | eva | dali-footpath-kerb-path  x  unnamed ShapeGeometry f4f0e5": {
+   "amount": 0.06,
+   "at": [
+    -151.9,
+    153.1
+   ]
+  },
+  "surface-clash | eva | eva-lane-west-paving < eva-lane  x  eva-west-slot-drain < eva-lane": {
+   "amount": 0.19,
+   "at": [
+    -167.6,
+    120.1
+   ]
+  },
+  "surface-clash | eva | unnamed BufferGeometry ffffff+texture  x  unnamed BufferGeometry ffffff+texture": {
+   "amount": 0.75,
+   "at": [
+    -100.1,
+    74.4
+   ]
+  },
+  "surface-clash | main-pool | building:6364501UF1366S_part4  x  ground sheet": {
+   "amount": 0.75,
+   "at": [
+    -29.9,
+    82.1
+   ]
+  },
+  "surface-clash | main-pool | building:6364501UF1366S_part4  x  unnamed BoxGeometry fffdf5+texture": {
+   "amount": 0.06,
+   "at": [
+    -30.6,
+    83.9
+   ]
+  },
+  "surface-clash | main-pool | ground sheet  x  unnamed BoxGeometry fffdf5+texture": {
+   "amount": 0.06,
+   "at": [
+    -30.9,
+    84.4
+   ]
+  },
+  "surface-clash | middle-pool | elena-south-three-column  x  unnamed BufferGeometry ffffff+texture": {
+   "amount": 0.5,
+   "at": [
+    -133.6,
+    98.6
+   ]
+  },
+  "surface-clash | middle-pool | ground sheet  x  middle-pool-south-gate < middle-pool-south-gate": {
+   "amount": 0.06,
+   "at": [
+    -128.4,
+    104.1
+   ]
+  },
+  "surface-clash | middle-pool | ground sheet  x  pool-deck-edge-middle": {
+   "amount": 0.06,
+   "at": [
+    -135.6,
+    90.4
+   ]
+  },
+  "surface-clash | middle-pool | middle-pool-curved-hedge-patio-end  x  middle-pool-curved-hedge-patio-floor": {
+   "amount": 1.12,
+   "at": [
+    -121.9,
+    78.4
+   ]
+  },
+  "surface-clash | middle-pool | middle-pool-north-terrace-end  x  middle-pool-north-terrace-floor": {
+   "amount": 1.69,
+   "at": [
+    -127.9,
+    80.4
+   ]
+  },
+  "surface-clash | middle-pool | middle-pool-oleander-bed-end  x  middle-pool-oleander-bed-floor": {
+   "amount": 0.88,
+   "at": [
+    -131.1,
+    101.9
+   ]
+  },
+  "surface-clash | none | building:6465551UF1366N_part1  x  ground sheet": {
+   "amount": 0.06,
+   "at": [
+    31.6,
+    23.9
+   ]
+  },
+  "surface-clash | none | building:6466348UF1366N_part1  x  ground sheet": {
+   "amount": 0.31,
+   "at": [
+    -22.9,
+    -76.4
+   ]
+  },
+  "surface-clash | none | building:6466350UF1366N_part1  x  ground sheet": {
+   "amount": 0.31,
+   "at": [
+    -28.4,
+    -89.4
+   ]
+  },
+  "surface-clash | none | calle-fragata < lisa-shop-ne-outlines  x  hotel-east-access-road < lisa-shop-ne-outlines": {
+   "amount": 9.94,
+   "at": [
+    -70.1,
+    -117.9
+   ]
+  },
+  "surface-clash | none | camper-park-central-track < loira-north-outlines  x  gregorio-driveway-forecourt < gregorio-surroundings": {
+   "amount": 1.62,
+   "at": [
+    -150.9,
+    -85.6
+   ]
+  },
+  "surface-clash | none | camper-park-pitch-line-8 < loira-north-outlines  x  outline-camper-east-seam < loira-north-outlines": {
+   "amount": 0.06,
+   "at": [
+    -178.6,
+    -123.4
+   ]
+  },
+  "surface-clash | none | gregorio-architecture < gregorio-restaurant  x  gregorio-roof-skirt < gregorio-architecture < gregorio-restaurant": {
+   "amount": 1.0,
+   "at": [
+    -145.1,
+    -99.9
+   ]
+  },
+  "surface-clash | none | gregorio-driveway-forecourt < gregorio-surroundings  x  gregorio-terrace-ramp < gregorio-architecture < gregorio-restaurant": {
+   "amount": 0.19,
+   "at": [
+    -135.9,
+    -80.4
+   ]
+  },
+  "surface-clash | none | gregorio-main-body < gregorio-restaurant  x  gregorio-roof-skirt < gregorio-architecture < gregorio-restaurant": {
+   "amount": 0.31,
+   "at": [
+    -143.1,
+    -102.9
+   ]
+  },
+  "surface-clash | none | macd-tennis-court < lisa-shop-ne-outlines  x  macd-tennis-court-inner < lisa-shop-ne-outlines": {
+   "amount": 336.88,
+   "at": [
+    -92.4,
+    -125.1
+   ]
+  },
+  "surface-clash | none | macd-tennis-court-fence-rail < lisa-shop-ne-outlines  x  tennis-north-cypress-hedge-0-1 < lisa-shop-structure": {
+   "amount": 0.06,
+   "at": [
+    -114.4,
+    -116.1
+   ]
+  },
+  "surface-clash | none | macd-tennis-court-inner < lisa-shop-ne-outlines  x  macd-tennis-court-line-1 < lisa-shop-ne-outlines": {
+   "amount": 2.12,
+   "at": [
+    -93.9,
+    -123.1
+   ]
+  },
+  "surface-clash | none | macd-tennis-court-inner < lisa-shop-ne-outlines  x  macd-tennis-court-line-10 < lisa-shop-ne-outlines": {
+   "amount": 0.62,
+   "at": [
+    -103.6,
+    -118.4
+   ]
+  },
+  "surface-clash | none | macd-tennis-court-inner < lisa-shop-ne-outlines  x  macd-tennis-court-line-2 < lisa-shop-ne-outlines": {
+   "amount": 2.12,
+   "at": [
+    -87.9,
+    -113.9
+   ]
+  },
+  "surface-clash | none | macd-tennis-court-inner < lisa-shop-ne-outlines  x  macd-tennis-court-line-3 < lisa-shop-ne-outlines": {
+   "amount": 2.12,
+   "at": [
+    -92.4,
+    -122.4
+   ]
+  },
+  "surface-clash | none | macd-tennis-court-inner < lisa-shop-ne-outlines  x  macd-tennis-court-line-4 < lisa-shop-ne-outlines": {
+   "amount": 2.12,
+   "at": [
+    -88.6,
+    -115.1
+   ]
+  },
+  "surface-clash | none | macd-tennis-court-inner < lisa-shop-ne-outlines  x  macd-tennis-court-line-5 < lisa-shop-ne-outlines": {
+   "amount": 0.88,
+   "at": [
+    -113.4,
+    -111.6
+   ]
+  },
+  "surface-clash | none | macd-tennis-court-inner < lisa-shop-ne-outlines  x  macd-tennis-court-line-6 < lisa-shop-ne-outlines": {
+   "amount": 1.06,
+   "at": [
+    -92.9,
+    -123.6
+   ]
+  },
+  "surface-clash | none | macd-tennis-court-inner < lisa-shop-ne-outlines  x  macd-tennis-court-line-7 < lisa-shop-ne-outlines": {
+   "amount": 0.75,
+   "at": [
+    -108.1,
+    -113.4
+   ]
+  },
+  "surface-clash | none | macd-tennis-court-inner < lisa-shop-ne-outlines  x  macd-tennis-court-line-8 < lisa-shop-ne-outlines": {
+   "amount": 0.56,
+   "at": [
+    -96.4,
+    -118.6
+   ]
+  },
+  "surface-clash | none | macd-tennis-court-inner < lisa-shop-ne-outlines  x  macd-tennis-court-line-9 < lisa-shop-ne-outlines": {
+   "amount": 1.25,
+   "at": [
+    -95.4,
+    -116.1
+   ]
+  },
+  "surface-clash | north-lanes | calle-nilo < loira-north-outlines  x  unnamed BufferGeometry 7f8384": {
+   "amount": 13.31,
+   "at": [
+    -200.1,
+    -26.6
+   ]
+  },
+  "surface-clash | north-lanes | calle-tamesis < loira-north-outlines  x  unnamed BufferGeometry 7f8384": {
+   "amount": 4.62,
+   "at": [
+    -236.1,
+    -6.1
+   ]
+  },
+  "surface-clash | north-lanes | gregorio-driveway-forecourt < gregorio-surroundings  x  unnamed BufferGeometry 7f8384": {
+   "amount": 2.69,
+   "at": [
+    -116.4,
+    -72.1
+   ]
+  },
+  "surface-clash | north-lanes | ground sheet  x  unnamed ShapeGeometry ffffff+texture": {
+   "amount": 0.69,
+   "at": [
+    -141.9,
+    -5.9
+   ]
+  },
+  "surface-clash | north-lanes | lisa-shop-bolivia-sidewalk < lisa-shop-structure  x  lisa-shop-entry-walk < lisa-shop-structure": {
+   "amount": 0.06,
+   "at": [
+    -93.6,
+    -86.6
+   ]
+  },
+  "surface-clash | north-lanes | lisa-shop-forecourt < lisa-shop-ne-outlines  x  lisa-shop-west-lawn-wall-3 < lisa-shop-structure": {
+   "amount": 0.06,
+   "at": [
+    -95.6,
+    -85.6
+   ]
+  },
+  "surface-clash | north-lanes | north-pool-north-patios-end  x  north-pool-north-patios-floor": {
+   "amount": 1.62,
+   "at": [
+    -165.6,
+    1.6
+   ]
+  },
+  "surface-clash | north-lanes | unnamed BufferGeometry 7f8384  x  unnamed BufferGeometry ffffff+texture": {
+   "amount": 3.62,
+   "at": [
+    -158.9,
+    -43.4
+   ]
+  },
+  "surface-clash | north-pool | north-pool-west-stair-tread-6  x  north-pool-west-terrace-floor": {
+   "amount": 0.12,
+   "at": [
+    -190.6,
+    17.1
+   ]
+  },
+  "surface-clash | north-pool | north-pool-west-terrace-end  x  north-pool-west-terrace-floor": {
+   "amount": 2.94,
+   "at": [
+    -194.6,
+    16.9
+   ]
+  },
+  "surface-clash | north-pool | unnamed BufferGeometry ece1c8  x  unnamed BufferGeometry f1e8d4": {
+   "amount": 0.25,
+   "at": [
+    -174.4,
+    20.1
+   ]
+  },
+  "surface-clash | paseo | barraka-beach-sand  x  ground sheet": {
+   "amount": 4.94,
+   "at": [
+    143.4,
+    -27.9
+   ]
+  },
+  "surface-clash | paseo | barraka-front-verge < beach-verge  x  ground sheet": {
+   "amount": 2.44,
+   "at": [
+    9.1,
+    124.1
+   ]
+  },
+  "surface-clash | paseo | building:6465545UF1366N_part1  x  ground sheet": {
+   "amount": 0.75,
+   "at": [
+    62.9,
+    37.1
+   ]
+  },
+  "surface-clash | paseo | building:6465546UF1366N_part1  x  ground sheet": {
+   "amount": 0.12,
+   "at": [
+    53.4,
+    24.9
+   ]
+  },
+  "surface-clash | paseo | building:6465801UF1366N_part2  x  ground sheet": {
+   "amount": 1.44,
+   "at": [
+    18.1,
+    80.9
+   ]
+  },
+  "surface-clash | paseo | dali-coastal-outer-apron  x  dali-south-seaward-lawn < dali-coastal-patios": {
+   "amount": 0.06,
+   "at": [
+    -111.9,
+    229.4
+   ]
+  },
+  "surface-clash | paseo | ground sheet  x  paseo-stamped-walk": {
+   "amount": 18.88,
+   "at": [
+    72.9,
+    54.6
+   ]
+  },
+  "surface-clash | paseo | ground sheet  x  seafront-fence": {
+   "amount": 0.06,
+   "at": [
+    -9.4,
+    137.9
+   ]
+  },
+  "surface-clash | paseo | lawn-flagstone-apron < ground-plan  x  lawn-inner-path < ground-plan": {
+   "amount": 0.25,
+   "at": [
+    -7.1,
+    134.1
+   ]
+  },
+  "surface-clash | paseo | lawn-flagstone-apron < ground-plan  x  lawn-pink-paths < ground-plan": {
+   "amount": 0.19,
+   "at": [
+    -6.1,
+    132.6
+   ]
+  },
+  "surface-clash | picasso | building:6465301UF1366N_part1  x  ground sheet": {
+   "amount": 5.88,
+   "at": [
+    -10.6,
+    -2.6
+   ]
+  },
+  "surface-clash | picasso | building:6465301UF1366N_part3  x  ground sheet": {
+   "amount": 10.62,
+   "at": [
+    -20.9,
+    13.9
+   ]
+  },
+  "surface-clash | picasso | cervantes-east-junction-lawn-0 < cervantes-east-structure  x  picasso-patio-m5-lawn < picasso-front-patios": {
+   "amount": 1.31,
+   "at": [
+    -87.6,
+    5.1
+   ]
+  },
+  "surface-clash | picasso | cervantes-east-junction-lawn-0 < cervantes-east-structure  x  picasso-patio-m5-walk < picasso-front-patios": {
+   "amount": 0.5,
+   "at": [
+    -86.9,
+    4.9
+   ]
+  },
+  "surface-clash | picasso | cervantes-east-junction-lawn-0 < cervantes-east-structure  x  picasso-patio-m5-walk-strip < picasso-front-patios": {
+   "amount": 0.06,
+   "at": [
+    -85.9,
+    4.9
+   ]
+  },
+  "surface-clash | picasso | lisa-shop-access-ramp < lisa-shop-structure  x  lisa-shop-entrance-landing < lisa-shop-structure": {
+   "amount": 0.06,
+   "at": [
+    -86.6,
+    -94.4
+   ]
+  },
+  "surface-clash | picasso | picasso-formal-garden-fountain < picasso-formal-garden  x  picasso-fountain-pedestal < picasso-formal-garden-fountain < picasso-formal-garden": {
+   "amount": 0.25,
+   "at": [
+    -36.9,
+    37.1
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-m1-threshold < picasso-front-patios  x  picasso-patio-m1-walk < picasso-front-patios": {
+   "amount": 0.12,
+   "at": [
+    -95.9,
+    -14.9
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-m1-walk < picasso-front-patios  x  picasso-patio-m1-walk-strip < picasso-front-patios": {
+   "amount": 1.88,
+   "at": [
+    -96.1,
+    -14.4
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-m3-threshold < picasso-front-patios  x  picasso-patio-m3-walk < picasso-front-patios": {
+   "amount": 0.19,
+   "at": [
+    -91.4,
+    -7.4
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-m3-walk < picasso-front-patios  x  picasso-patio-m3-walk-strip < picasso-front-patios": {
+   "amount": 0.88,
+   "at": [
+    -91.4,
+    -7.1
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-m5-threshold < picasso-front-patios  x  picasso-patio-m5-walk < picasso-front-patios": {
+   "amount": 0.12,
+   "at": [
+    -84.6,
+    3.9
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-m5-walk < picasso-front-patios  x  picasso-patio-m5-walk-strip < picasso-front-patios": {
+   "amount": 1.38,
+   "at": [
+    -86.4,
+    5.1
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-n0b-threshold < picasso-front-patios  x  picasso-patio-n0b-walk < picasso-front-patios": {
+   "amount": 0.19,
+   "at": [
+    -116.1,
+    -48.9
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-n0b-walk < picasso-front-patios  x  picasso-patio-n0b-walk-strip < picasso-front-patios": {
+   "amount": 0.81,
+   "at": [
+    -116.1,
+    -48.4
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-n1-threshold < picasso-front-patios  x  picasso-patio-n1-walk < picasso-front-patios": {
+   "amount": 0.12,
+   "at": [
+    -115.1,
+    -47.1
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-n1-walk < picasso-front-patios  x  picasso-patio-n1-walk-strip < picasso-front-patios": {
+   "amount": 0.88,
+   "at": [
+    -115.4,
+    -46.6
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-n2-threshold < picasso-front-patios  x  picasso-patio-n2-walk < picasso-front-patios": {
+   "amount": 0.12,
+   "at": [
+    -111.6,
+    -41.4
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-n2-walk < picasso-front-patios  x  picasso-patio-n2-walk-strip < picasso-front-patios": {
+   "amount": 1.06,
+   "at": [
+    -111.9,
+    -40.9
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-n3-threshold < picasso-front-patios  x  picasso-patio-n3-walk < picasso-front-patios": {
+   "amount": 0.12,
+   "at": [
+    -105.4,
+    -30.9
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-n3-walk < picasso-front-patios  x  picasso-patio-n3-walk-strip < picasso-front-patios": {
+   "amount": 0.88,
+   "at": [
+    -105.9,
+    -30.6
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-s2-threshold < picasso-front-patios  x  picasso-patio-s2-walk < picasso-front-patios": {
+   "amount": 0.12,
+   "at": [
+    -72.6,
+    24.1
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-s2-threshold < picasso-front-patios  x  unnamed BufferGeometry f4f0e5": {
+   "amount": 0.06,
+   "at": [
+    -72.1,
+    24.9
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-s2-walk < picasso-front-patios  x  picasso-patio-s2-walk-strip < picasso-front-patios": {
+   "amount": 0.81,
+   "at": [
+    -72.9,
+    24.6
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-s3-threshold < picasso-front-patios  x  picasso-patio-s3-walk < picasso-front-patios": {
+   "amount": 0.12,
+   "at": [
+    -69.1,
+    29.9
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-s3-walk < picasso-front-patios  x  picasso-patio-s3-walk-strip < picasso-front-patios": {
+   "amount": 0.62,
+   "at": [
+    -69.1,
+    30.4
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-s4-threshold < picasso-front-patios  x  picasso-patio-s4-walk < picasso-front-patios": {
+   "amount": 0.12,
+   "at": [
+    -65.4,
+    36.1
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-s4-walk < picasso-front-patios  x  picasso-patio-s4-walk-strip < picasso-front-patios": {
+   "amount": 0.62,
+   "at": [
+    -65.6,
+    36.1
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-s5-threshold < picasso-front-patios  x  picasso-patio-s5-walk < picasso-front-patios": {
+   "amount": 0.12,
+   "at": [
+    -62.1,
+    41.6
+   ]
+  },
+  "surface-clash | picasso | picasso-patio-s5-walk < picasso-front-patios  x  picasso-patio-s5-walk-strip < picasso-front-patios": {
+   "amount": 0.88,
+   "at": [
+    -62.6,
+    41.9
+   ]
+  },
+  "surface-clash | picasso | picasso-west-lawn-grass < picasso-west-lawn  x  unnamed BufferGeometry f4f0e5": {
+   "amount": 1.25,
+   "at": [
+    -92.6,
+    -13.1
+   ]
+  },
+  "surface-clash | picasso | unnamed BufferGeometry 969995  x  unnamed BufferGeometry f4f0e5": {
+   "amount": 0.06,
+   "at": [
+    -75.4,
+    11.9
+   ]
+  },
+  "surface-clash | picasso | unnamed BufferGeometry f4f0e5  x  unnamed BufferGeometry ffffff+texture": {
+   "amount": 0.12,
+   "at": [
+    -102.9,
+    -26.9
+   ]
+  },
+  "surface-clash | seaward-lanes | T05-patterned-floor < silvia-tunnel-study  x  silvia-street-connection": {
+   "amount": 0.25,
+   "at": [
+    -121.4,
+    116.6
+   ]
+  },
+  "surface-clash | seaward-lanes | jorge-cross-path  x  jorge-cross-path-edge": {
+   "amount": 0.06,
+   "at": [
+    -36.4,
+    140.6
+   ]
+  },
+  "surface-clash | seaward-lanes | jorge-lamp-frame < jorge-lamp  x  jorge-lamp-roof < jorge-lamp": {
+   "amount": 0.12,
+   "at": [
+    -28.4,
+    116.4
+   ]
+  },
+  "surface-clash | seaward-lanes | jorge-middle-path  x  unnamed ShapeGeometry f4f0e5": {
+   "amount": 0.06,
+   "at": [
+    -95.1,
+    168.4
+   ]
+  },
+  "surface-clash | seaward-lanes | south-lane-right-far-grille < south-lane-right-far-grille  x  south-lane-right-far-grille < south-lane-right-far-grille": {
+   "amount": 0.06,
+   "at": [
+    -123.1,
+    113.6
+   ]
+  },
+  "surface-clash | seaward-lanes | unnamed BufferGeometry ffffff+texture  x  unnamed BufferGeometry ffffff+texture": {
+   "amount": 1.38,
+   "at": [
+    -79.4,
+    109.9
+   ]
+  },
+  "surface-clash | south-pool | ground sheet  x  south-pool-dali-passage-floor": {
+   "amount": 0.62,
+   "at": [
+    -107.1,
+    207.6
+   ]
+  },
+  "surface-clash | south-pool | unnamed BufferGeometry e3d5b8  x  unnamed BufferGeometry ece1c8": {
+   "amount": 0.06,
+   "at": [
+    -92.1,
+    187.4
+   ]
+  },
+  "surface-clash | south-pool | unnamed BufferGeometry e3d5b8  x  unnamed BufferGeometry f1e8d4": {
+   "amount": 0.06,
+   "at": [
+    -89.4,
+    190.6
+   ]
+  },
+  "wall-floating | cervantes | cervantes_east_south_patios.json:cervantes-east-south-wall": {
+   "amount": 8.23,
+   "at": [
+    -142.1,
+    52.5
+   ]
+  },
+  "wall-floating | cervantes | cervantes_north_patios.json:cervantes-north-partition-east": {
+   "amount": 3.5,
+   "at": [
+    -152.3,
+    54.4
+   ]
+  },
+  "wall-floating | cervantes | cervantes_north_patios.json:cervantes-north-partition-middle": {
+   "amount": 4.4,
+   "at": [
+    -157.4,
+    57.7
+   ]
+  },
+  "wall-floating | cervantes | cervantes_north_patios.json:cervantes-north-partition-west": {
+   "amount": 3.55,
+   "at": [
+    -163.1,
+    60.8
+   ]
+  },
+  "wall-floating | cervantes | cervantes_patio_walls.json:cervantes-patio-south-1": {
+   "amount": 0.99,
+   "at": [
+    -184.2,
+    77.0
+   ]
+  },
+  "wall-gap | cervantes | cervantes_east_south_patios.json:cervantes-east-south-wall start": {
+   "amount": 0.36,
+   "at": [
+    -142.4,
+    52.7
+   ]
+  },
+  "wall-gap | cervantes | cervantes_north_patios.json:cervantes-north-partition-east end": {
+   "amount": 0.33,
+   "at": [
+    -154.1,
+    51.5
+   ]
+  },
+  "wall-gap | cervantes | cervantes_north_patios.json:cervantes-north-partition-west end": {
+   "amount": 0.34,
+   "at": [
+    -164.8,
+    57.9
+   ]
+  },
+  "wall-gap | cervantes | cervantes_patio_walls.json:cervantes-patio-south-1 end": {
+   "amount": 0.12,
+   "at": [
+    -177.5,
+    73.0
+   ]
+  },
+  "wall-gap | cervantes | cervantes_patio_walls.json:cervantes-patio-south-2-west start": {
+   "amount": 0.12,
+   "at": [
+    -165.7,
+    66.0
+   ]
+  },
+  "wall-gap | cervantes | cervantes_patio_walls.json:cervantes-patio-south-3 end": {
+   "amount": 0.36,
+   "at": [
+    -142.9,
+    52.4
+   ]
+  },
+  "wall-gap | cervantes | lane_walls.json:elena-north-corner-patio-wall end": {
+   "amount": 0.24,
+   "at": [
+    -152.6,
+    54.9
+   ]
+  },
+  "wall-gap | dali | lane_walls.json:dali-north-patio-wall-2 end": {
+   "amount": 0.46,
+   "at": [
+    -198.8,
+    51.4
+   ]
+  },
+  "wall-gap | north-lanes | lane_walls.json:juan-gris-east-hedge end": {
+   "amount": 0.24,
+   "at": [
+    -124.1,
+    -58.1
+   ]
+  },
+  "wall-gap | north-lanes | lane_walls.json:juan-gris-east-hedge start": {
+   "amount": 0.26,
+   "at": [
+    -126.7,
+    -56.5
+   ]
+  },
+  "wall-gap | north-lanes | lane_walls.json:juan-gris-east-screen end": {
+   "amount": 0.26,
+   "at": [
+    -129.7,
+    -54.8
+   ]
+  },
+  "wall-gap | north-lanes | lane_walls.json:juan-gris-grille-patio-wall end": {
+   "amount": 0.22,
+   "at": [
+    -179.1,
+    -23.1
+   ]
+  },
+  "wall-gap | north-lanes | lane_walls.json:juan-gris-grille-patio-wall start": {
+   "amount": 0.44,
+   "at": [
+    -190.0,
+    -16.4
+   ]
+  },
+  "wall-gap | north-lanes | lane_walls.json:juan-gris-mid-west-wall start": {
+   "amount": 0.22,
+   "at": [
+    -178.8,
+    -23.3
+   ]
+  },
+  "wall-gap | north-lanes | lane_walls.json:juan-gris-west-patio-wall end": {
+   "amount": 0.39,
+   "at": [
+    -192.7,
+    -14.9
+   ]
+  }
+ },
+ "source": {
+  "check_barraka_frontage.py": "AssertionError: rope posts keep to the paving edge, not 3.30 m",
+  "check_lane_walls.py": "AssertionError: juan-gris-middle-bed: coping crosses Juan Gris paving",
+  "check_map.py": "FAIL buildings: expected 230 from the registry, found 234 / 97 objects checked, 1 problem",
+  "check_picasso_beach_lane.py": "AssertionError: lane details are Show-details only",
+  "check_picasso_front_patios.py": "AssertionError: expected 15 patios, got 17",
+  "check_picasso_service_frontage.py": "AssertionError: bin store details are Show-details only"
+ }
+}
