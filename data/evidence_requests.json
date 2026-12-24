@@ -312,6 +312,22 @@
         "IMG_2360.jpg",
         "map:ground"
       ]
+    },
+    {
+      "id": "elena-north-tree-bed-2-magnolia-trunk",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "A ground photo that can be solved, showing the magnolia trunk in the hedged bed east of the Elena north mouth (elena-north-tree-bed-2) together with the bed kerb and a registry house corner or the CALLE DE ELENA wall. Stand in the mouth or on the lane beside the bed, about (-146.2, 51.4), and face the trunk so the kerb corners are in frame. A roof shot will not do: the trunk is under the canopy.",
+      "why": "IMG_2514 shows the trunk inside the hedged bed, but the camera is not solved, and the aerial shows only canopy. The trunk is left at the bed centre, the same station as the former pollarded tree. A solved view is needed before moving it.",
+      "features": [
+        "elena_north.json:elena-north-tree-bed-2"
+      ],
+      "status": "open",
+      "sources": [
+        "IMG_2514.jpg",
+        "IMG_2197.jpg",
+        "map:ground"
+      ]
     }
   ]
 }
