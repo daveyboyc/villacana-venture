@@ -47,10 +47,39 @@ and prop positions, is approved without a human reviewer when all of these hold:
    `data/placement_reviews.json` with `reviewer.kind: "agent"`, the residuals and the
    artifacts it looked at. The making agent never approves its own change.
 
-Until `scripts/placement_verification.py` accepts these records (task
-`loop-measured-approval`), the gate stays red for such changes; agents still make
-measured corrections that meet the three conditions, and say so in the PR. Hidden
-boundaries, heights and anything no source shows remain outside this approval.
+Hidden boundaries, heights and anything no source shows remain outside this approval.
+
+Record it as a review with `"method": "measured"`:
+
+```bash
+python3 scripts/placement_packet.py measured <feature ID> --task <task> --cameras ELENA-ROOF-2026-11-17.jpg [IMG_2358.jpg] [--aerial]
+```
+
+- Each entry in `points` has an `id`, `use` (`changed` or `held-out`), `source`,
+  `sourcePixel`, the `modelPoint` it should match (on the feature's outline) and an
+  `identification`. A camera point also needs `planeY`, the known height it is
+  measured on, and `planeBasis`. A held-out point may name another `modelFeature`.
+- The validator casts every pixel through the solved camera (or the aerial's bounds)
+  and works out the residuals itself. The stated `residuals` must agree to 5 mm.
+- A camera counts only if its solution has a held-out check (`rmsCheckM`). Two cameras
+  must stand at least 1 m apart: one position fixes direction, not depth.
+- The approval goes stale when the feature, a cited source or a camera solution
+  changes, not when unrelated code does.
+
+## What the PR check asks for
+
+`scripts/check_placement_changes.py` compares each feature's own record, plus the
+shared values in its file and any same-file feature it names, with the base branch.
+
+| What changed | What it needs |
+| --- | --- |
+| Nothing in the feature; a neighbour or shared renderer code changed | Nothing. The check prints a `NOTE` naming the renderer files: feature data cannot show whether code moved something, so the reviewer compares before/after renders. |
+| Only its looks (`planting`, `species`, `material`, `colour`, `color`, `flowerColour`) | An `appearance` record in `data/discrepancies.json` whose independent review is `accepted` (`docs/ACCEPTANCE_STANDARD.md`). |
+| Its outline or any other field, or it is new | A current placement approval. A measured approval must have a point on, or on an edge meeting, every outline point that moved. |
+| It was removed | A reviewed retirement record. |
+| A model input no listed feature owns, such as `terrain.json` | A task declaring the affected features, each with a current approval. |
+
+`NOTE` lines list the fields that changed. They are for the reviewer and are never an approval.
 
 ## Before changing geometry
 

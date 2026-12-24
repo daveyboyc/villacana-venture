@@ -2,6 +2,7 @@
 """Adversarial fixtures for graph promotion; fixture approvals are never real reviews."""
 import copy
 import json
+import math
 import struct
 import tempfile
 import unittest
@@ -10,8 +11,8 @@ from pathlib import Path
 from unittest.mock import patch
 import build_references as refs
 from placement_verification import (evaluate, model_inventory, source_snapshot, packet_digest,
-                                     file_hash, photo_summary, FRAME, photo_report_id)
-from check_placement_changes import change_errors, geometry_path
+                                     file_hash, photo_summary, FRAME, photo_report_id, camera_snapshot, cast_pixel)
+from check_placement_changes import change_errors, geometry_path, review_notes
 
 
 class PlacementPolicy(unittest.TestCase):
@@ -244,19 +245,156 @@ class PlacementPolicy(unittest.TestCase):
         errors=[];refs.graph_integrity([{'id':'a'},{'id':'a'}],[{'from':'a','to':'missing','relation':'test'}],errors)
         self.assertEqual(len(errors),2)
 
+    def graph(self,record='same',status='unreviewed',basis='b',ring=None,placement=None,files='f',nodes=()):
+        state={'featureDigest':f'{record}{basis}{ring}','record':record if isinstance(record,dict) else {'size':record},'basis':basis,
+               'contextDigest':files,'geometry':{'ring':ring} if ring else {}}
+        return {'modelFiles':{'data/sample.json':files},'modelState':{'sample.json:f':state},
+                'nodes':[{'id':'model:f','kind':'model-feature','featureId':'sample.json:f','placement':{'status':status,**(placement or {})}},*nodes]}
+
     def test_ci_rejects_unapproved_geometry_but_allows_tooling(self):
-        before={'modelState':{'f':{'modelDigest':'old','contextDigest':'old'}}}
-        after={'modelState':{'f':{'modelDigest':'new','contextDigest':'new'}},'nodes':[{'id':'model:f','kind':'model-feature','featureId':'f','placement':{'status':'disputed'}}]}
+        before=self.graph('old');after=self.graph('new',files='g',status='disputed')
         self.assertTrue(change_errors(before,after,['data/sample.json']))
         self.assertEqual(change_errors(before,after,['scripts/build_references.py']),[])
-        after['nodes'][0]['placement']['status']='verified';self.assertEqual(change_errors(before,after,['data/sample.json']),[])
+        after=self.graph('new',files='g',status='verified');self.assertEqual(change_errors(before,after,['data/sample.json']),[])
 
-    def test_ci_shared_helper_needs_declared_current_review(self):
-        before={'modelState':{'f':{'modelDigest':'same','contextDigest':'old'}}}
-        after={'modelState':{'f':{'modelDigest':'same','contextDigest':'new'}},'nodes':[{'id':'model:f','kind':'model-feature','featureId':'f','placement':{'status':'verified','contextDigest':'new'}}]}
-        self.assertTrue(change_errors(before,after,['src/helper.ts']))
-        after['nodes'].append({'id':'task:fix','kind':'build-task','placement':{'features':['f']}})
+    def test_ci_needs_fingerprints_and_rejects_new_or_removed_features(self):
+        before=self.graph();old=copy.deepcopy(before);del old['modelFiles']
+        self.assertTrue(change_errors(old,before,['data/sample.json']))
+        empty={**before,'modelState':{},'modelFiles':{}}
+        self.assertTrue(change_errors(empty,before,['data/sample.json']))
+        self.assertTrue(change_errors(before,empty,['data/sample.json']))
+
+    def test_ci_renderer_only_edit_is_noted_not_flagged(self):
+        before,after=self.graph(),self.graph()
+        after['modelState']['sample.json:f']['contextDigest']='new renderer'
         self.assertEqual(change_errors(before,after,['src/helper.ts']),[])
+        self.assertIn('src/helper.ts',review_notes(before,after,['src/helper.ts'])[-1])
+
+    def test_ci_unlisted_geometry_input_needs_declared_current_review(self):
+        before,after=self.graph(status='verified'),self.graph(files='terrain moved',status='verified')
+        self.assertTrue(change_errors(before,after,['data/sample.json']))
+        after['nodes'].append({'id':'task:fix','kind':'build-task','placement':{'features':['sample.json:f']}})
+        self.assertEqual(change_errors(before,after,['data/sample.json']),[])
+
+    def test_ci_looks_change_needs_accepted_appearance_review(self):
+        look=lambda state,kind='appearance':{'id':'discrepancy:x','kind':'model-discrepancy','discrepancyKind':kind,'state':state,'features':['sample.json:f']}
+        before=self.graph({'planting':'a','size':'1'})
+        change=lambda record,**k:change_errors(before,self.graph(record,files='g',**k),['data/sample.json'])
+        planted={'planting':'b','size':'1'}
+        self.assertTrue(change(planted))
+        self.assertTrue(change(planted,nodes=[look('awaiting-review')]))
+        self.assertTrue(change(planted,nodes=[look('accepted','completeness')]))
+        self.assertEqual(change(planted,nodes=[look('accepted')]),[])
+        # A looks review never covers a size, outline or shared-frame change made alongside it.
+        self.assertTrue(change({'planting':'b','size':'2'},nodes=[look('accepted')]))
+        self.assertTrue(change(planted,basis='moved',nodes=[look('accepted')]))
+        self.assertTrue(change(planted,ring=[[0,0],[1,0],[1,1]],nodes=[look('accepted')]))
+
+    def test_ci_measured_approval_must_cover_each_moved_point(self):
+        before=self.graph('old',ring=[[0,0],[4,0],[4,4],[0,4]]);ring=[[0,0],[5,0],[5,5],[0,4]]
+        after=lambda points:self.graph('new',files='g',ring=ring,status='verified',placement={'method':'measured','measuredPoints':points})
+        self.assertEqual(len(change_errors(before,after([[0,2]]),['data/sample.json'])),2)
+        self.assertEqual(len(change_errors(before,after([[2,0]]),['data/sample.json'])),1)
+        self.assertEqual(change_errors(before,after([[5,2]]),['data/sample.json']),[])
+
+    def inventory_for(self,value,ids):
+        self.write('data/sample.json',value)
+        return model_inventory(self.root,[{'id':'sample.json:'+i,'kind':'reference feature'} for i in ids])
+
+    def test_neighbour_edit_does_not_move_a_feature_but_shared_and_linked_edits_do(self):
+        base={'lane':{'from':[0,0]},'beds':[{'id':'a','kerb':1},{'id':'b','kerb':1},{'id':'c','on':'b','parts':[{'id':'d','at':1}]}]}
+        ids=['a','b','c','d'];old=self.inventory_for(base,ids)
+        def moved(edit):
+            value=copy.deepcopy(base);edit(value);new=self.inventory_for(value,ids)
+            return ''.join(i for i in ids if new['sample.json:'+i]['featureDigest']!=old['sample.json:'+i]['featureDigest'])
+        self.assertEqual(moved(lambda v:v['beds'][0].update(kerb=2)),'a')
+        self.assertEqual(moved(lambda v:v['beds'][1].update(kerb=2)),'bcd')      # c stands on b; d is part of c
+        self.assertEqual(moved(lambda v:v['beds'][2].update(tilt=2)),'cd')
+        self.assertEqual(moved(lambda v:v['lane'].update({'from':[1,0]})),'abcd')
+        self.assertEqual(moved(lambda v:v['beds'][0].update(note='words')),'')
+        self.assertEqual(moved(lambda v:v['beds'].append({'id':'a','kerb':1})),'abcd')  # ambiguous: whole file
+
+    def cameras(self):
+        """Two synthetic solved cameras at (0,-10) and (10,-10), 10 m up, looking down and seaward."""
+        pose=lambda x:{'x':x,'y':10,'z':-10,'yaw':180,'pitch':-35,'roll':0,'f':1000}
+        self.write('data/photo_poses.json',{'photos':{n:{'image':[1600,1200],'solved':{'pose':pose(x),'rmsCheckM':.2}} for n,x in (('P1.jpg',0),('P2.jpg',10))}})
+        return {n:pose(x) for n,x in (('P1.jpg',0),('P2.jpg',10))}
+
+    def pixel(self,pose,target):
+        """Invert cast_pixel numerically, so the fixture does not restate the projection."""
+        u,v=800.0,600.0
+        for _ in range(40):
+            p=cast_pixel(pose,[1600,1200],[u,v],0);du=cast_pixel(pose,[1600,1200],[u+1,v],0);dv=cast_pixel(pose,[1600,1200],[u,v+1],0)
+            a,b,c,d=du[0]-p[0],dv[0]-p[0],du[1]-p[1],dv[1]-p[1];ex,ez=target[0]-p[0],target[1]-p[1];det=a*d-b*c
+            u+=(d*ex-b*ez)/det;v+=(a*ez-c*ex)/det
+        return [u,v]
+
+    def measured(self,off=(.1,0),sources=('P1.jpg','P2.jpg')):
+        poses=self.cameras();model=[5,5];points=[]
+        def add(id,source,use,at,feature):
+            found=[at[0]+off[0],at[1]+off[1]]
+            points.append({'id':id,'use':use,'source':source,'sourcePixel':found if source=='map:ground' else self.pixel(poses[source],found),
+                           'modelPoint':at,'modelFeature':feature,'identification':'Fixture '+id,'planeY':0,'planeBasis':'Fixture deck'})
+        for source in sources:add('move-'+source,source,'changed',model,'sample.json:object')
+        for i,at in enumerate(([5,8],[9,8])):add(f'held-{i}',sources[0],'held-out',at,'building:validation')
+        size=math.hypot(*off);required={'P1.jpg','P2.jpg'}|set(sources)
+        r={'id':'measured-one','feature':'sample.json:object','task':'fix','method':'measured','author':'fixture-builder','checked':'2026-12-24','frame':FRAME,
+           'toleranceM':.3,'limitations':'Synthetic test only.','points':points,'residuals':{'rmsM':size,'worstM':size,'heldOutRmsM':size,'heldOutWorstM':size},
+           'snapshot':{'feature':self.inventory['sample.json:object']['featureDigest'],'sources':source_snapshot(self.root,required,{s['id']:s for s in self.catalog}),
+                       'cameras':camera_snapshot(self.root,set(sources)-{'map:ground'})},
+           'overlay':self.artifact('overlay.svg'),'comparison':self.artifact('comparison.md'),'render':self.artifact('render.png'),'resolves':[],'supersedes':[],
+           'reviewer':{'id':'fixture-independent','kind':'agent','decision':'approved','reviewedAt':'2026-12-24','sourcesInspected':sorted(required),'evidence':self.artifact('independent.md')}}
+        return self.sign(r)
+
+    def sign(self,r):
+        r['reviewer']['packetDigest']=packet_digest(r);return r
+
+    def test_measured_approval_accepts_two_cameras_or_one_and_the_aerial(self):
+        for sources in (('P1.jpg','P2.jpg'),('P1.jpg','map:ground')):
+            state,errors=self.run_policy([self.measured(sources=sources)])
+            self.assertEqual(errors,[]);self.assertEqual((state['status'],state['method']),('verified','measured'))
+            self.assertAlmostEqual(state['maxRegistrationErrorM'],.1,places=6)
+
+    def test_measured_approval_rejections(self):
+        def case(needle,edit=lambda r:None,sign=True,**k):
+            r=self.measured(**k);edit(r)
+            if sign:self.sign(r)
+            with self.subTest(needle):self.assert_rejected(r,needle)
+        case('different from author',lambda r:r['reviewer'].update(id=' Fixture-BUILDER '))
+        case('exact packet bytes',lambda r:r.update(limitations='edited later'),sign=False)
+        case('every required source',lambda r:r['reviewer'].update(sourcesInspected=['P1.jpg']))
+        case('two solved cameras',sources=('P1.jpg',))
+        case('two solved cameras',sources=('map:ground',))
+        case('exceed 0.3 m rms',off=(.4,0))
+        case('does not match the recomputed',lambda r:r['residuals'].update(rmsM=.01),off=(.4,0))
+        case('held-out points required',lambda r:r['points'].pop())
+        case('must be independent',lambda r:r['points'][-1].update(sourcePixel=r['points'][0]['sourcePixel']))
+        case('not on the outline',lambda r:r['points'][0].update(modelPoint=[6,6]))
+        case('must lie on the reviewed feature',lambda r:r['points'][0].update(modelFeature='building:validation'))
+        case('known plane height',lambda r:r['points'][0].pop('planeY'))
+        case('tolerance is 0.3',lambda r:r.update(toleranceM=2))
+        case('stale feature',lambda r:r['snapshot'].update(feature='older'))
+
+    def test_measured_approval_needs_checked_cameras_at_different_places(self):
+        for change,needle in ((lambda p:p['P2.jpg']['solved'].update(rmsCheckM=None),'held-out check'),
+                              (lambda p:p['P2.jpg'].pop('solved'),'held-out check'),
+                              (lambda p:p['P2.jpg']['solved']['pose'].update(x=.5),'at least 1 m apart')):
+            r=self.measured();poses=json.loads((self.root/'data/photo_poses.json').read_text());change(poses['photos']);self.write('data/photo_poses.json',poses)
+            r['snapshot']['cameras']=camera_snapshot(self.root,{'P1.jpg','P2.jpg'});self.assert_rejected(self.sign(r),needle)
+
+    def test_measured_approval_goes_stale_with_its_feature_not_with_other_renderers(self):
+        r=self.measured();(self.root/'src/other.ts').write_text('// unrelated');self.inventory=model_inventory(self.root,self.models)
+        self.assertEqual(self.run_policy([r])[0]['status'],'verified')
+        self.write('data/sample.json',{'id':'object','point':[5,6]});self.inventory=model_inventory(self.root,self.models)
+        self.assertEqual(self.run_policy([r])[0]['status'],'stale')
+
+    def test_cast_pixel_agrees_with_photo_pose(self):
+        try:import photo_pose
+        except ImportError:self.skipTest('photo_pose needs numpy')
+        pose={'x':-156.4,'y':8.78,'z':51.5,'yaw':173.1,'pitch':-24.3,'roll':1.97,'f':1165.9}
+        x,z=cast_pixel(pose,[1200,1600],[430,1310],.4)
+        uv,_=photo_pose.project(pose,[1200,1600],[[x,.4,z]])
+        self.assertAlmostEqual(uv[0][0],430,places=5);self.assertAlmostEqual(uv[0][1],1310,places=5)
 
     def test_ci_keeps_history_even_without_geometry_edits(self):
         report={'id':'report:r','kind':'placement-discrepancy','feature':'f'}

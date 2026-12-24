@@ -353,7 +353,6 @@ ready: 21, needs-evidence: 18, needs-source-access: 0, awaiting-review: 5, accep
 - Ready task: `elena-register-tunnel-portals` — Elena: register both portals and reconcile second tunnel candidate
 - Ready task: `elena-south-terminal-identify` — Elena south: identify terminal frame and adjoining wall/door connections
 - Ready task: `loop-discrepancies` — Photo-to-model loop: discrepancy records, pixel-to-map projection and the first north-pool comparison
-- Ready task: `loop-measured-approval` — Photo-to-model loop: placement gate accepts measured, agent-reviewed changes
 - Ready task: `main-pool-gate-corner` — Main pool lawn's sea corner: inner path, gate surround and kiosk ground from new photos
 - Ready task: `main-pool-seafront-edge-measure` — Big-pool sea corner: solve the gate-corner photo cameras and measure the gate, railing, paseo edges and lawn edge
 - Ready task: `north-pool-unresolved-plan` — North pool: resolve concealed ground edges, lane widths and remaining roof projections

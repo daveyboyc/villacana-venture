@@ -7171,7 +7171,9 @@
         ]
       ],
       "closed": false,
-      "areas": [],
+      "areas": [
+        "dali"
+      ],
       "evidence": [
         "IMG_2293.jpg",
         "IMG_2700.jpg"
@@ -7196,7 +7198,9 @@
         ]
       ],
       "closed": false,
-      "areas": [],
+      "areas": [
+        "dali"
+      ],
       "evidence": [
         "IMG_2293.jpg",
         "IMG_2700.jpg"
@@ -7221,7 +7225,9 @@
         ]
       ],
       "closed": false,
-      "areas": [],
+      "areas": [
+        "dali"
+      ],
       "evidence": [
         "IMG_2700.jpg"
       ],
@@ -7245,7 +7251,9 @@
         ]
       ],
       "closed": false,
-      "areas": [],
+      "areas": [
+        "dali"
+      ],
       "evidence": [
         "IMG_2700.jpg",
         "IMG_2699.jpg"
@@ -7270,7 +7278,9 @@
         ]
       ],
       "closed": false,
-      "areas": [],
+      "areas": [
+        "dali"
+      ],
       "evidence": [
         "IMG_2700.jpg",
         "IMG_2699.jpg"
@@ -7295,7 +7305,9 @@
         ]
       ],
       "closed": false,
-      "areas": [],
+      "areas": [
+        "dali"
+      ],
       "evidence": [
         "IMG_2699.jpg"
       ],
@@ -7319,7 +7331,9 @@
         ]
       ],
       "closed": false,
-      "areas": [],
+      "areas": [
+        "dali"
+      ],
       "evidence": [
         "IMG_2699.jpg",
         "IMG_2696.jpg"
@@ -7348,7 +7362,9 @@
         ]
       ],
       "closed": false,
-      "areas": [],
+      "areas": [
+        "dali"
+      ],
       "evidence": [
         "IMG_2293.jpg",
         "IMG_2701.jpg"
