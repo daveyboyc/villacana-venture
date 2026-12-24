@@ -41,12 +41,13 @@ north-pool-alignment-audit unified-reference-map'''.split())
 UI_MODULES = {'roam-locator.ts', 'roam-camera.ts', 'roam-sound.ts', 'roam-atmosphere.ts',
               'shotgun.ts', 'play-notes.ts', 'play-notes-store.ts', 'play-notes-canvas.ts',
               'finish-afterlight.ts', 'finish-ao.ts', 'finish-bloom.ts', 'finish-composite.ts',
-              'finish-exposure.ts', 'finish-fullscreen.ts', 'finish-materials.ts', 'finish-sky.ts',
+              'finish-exposure.ts', 'finish-fullscreen.ts', 'finish-leaves.ts', 'finish-materials.ts', 'finish-sky.ts',
               'finish-switch.ts',
               'app.ts', 'photo-library.ts', 'references.ts', 'asset.ts', 'photo-camera.ts', 'scorecard.ts', 'confidence.ts'}
 WORKFLOW_DATA = {'areas.json', 'build_queue.json', 'photo_checks.json', 'photo_positions.json',
                  'photo_annotations.json', 'reference_tags.json', 'placement_reviews.json', 'photo_poses.json',
-                 'confidence.json', 'acceptance_standard.json', 'discrepancies.json', 'evidence_requests.json'}
+                 'confidence.json', 'acceptance_standard.json', 'discrepancies.json', 'evidence_requests.json',
+                 'geometry_baseline.json'}
 
 
 def digest(value):

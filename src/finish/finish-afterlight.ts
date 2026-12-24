@@ -3,7 +3,8 @@ import { AOPass } from "./finish-ao";
 import { BloomPass } from "./finish-bloom";
 import { CompositePass } from "./finish-composite";
 import { ExposurePass } from "./finish-exposure";
-import { Coat, SHADOW_SHAPE, afterlightPatch } from "./finish-materials";
+import { Coat, SHADOW_SHAPE, afterlightPatch, surfaceTag } from "./finish-materials";
+import { GrownLeaves } from "./finish-leaves";
 import { GoldenSky, SUN_COLOUR, SUN_DIRECTION, SUN_INTENSITY } from "./finish-sky";
 
 /** False when the browser cannot draw to half-float targets. */
@@ -15,8 +16,9 @@ export const canAfterlight = (r: THREE.WebGLRenderer): boolean => r.extensions.h
  * at a time and puts its sun, sky and light back, so the daylight model is unchanged underneath.
  */
 export class Afterlight {
-  private coat = new Coat("afterlight", afterlightPatch);
+  private coat = new Coat(surfaceTag, afterlightPatch);
   private sky: GoldenSky;
+  private leaves: GrownLeaves;
   private target!: THREE.WebGLRenderTarget;
   private ao: AOPass | null = null;
   private bloom!: BloomPass;
@@ -34,6 +36,8 @@ export class Afterlight {
     this.sky = new GoldenSky(renderer);
     this.sky.dome.visible = false;
     scene.add(this.sky.dome);
+    this.leaves = new GrownLeaves(phone);
+    scene.add(this.leaves.group);
   }
 
   private fit(): void {
@@ -59,7 +63,8 @@ export class Afterlight {
   render(camera: THREE.PerspectiveCamera, draw: THREE.WebGLRenderer["render"]): void {
     const { renderer, scene, sun, fill } = this, shadow = sun.shadow, box = shadow.camera;
     this.fit();
-    if (this.frame++ % 10 === 0) this.coat.apply(scene);
+    if (this.frame++ % 10 === 0) { this.leaves.gather(scene); this.coat.apply(scene); }
+    this.leaves.follow(camera);
     const daylight = {
       position: sun.position.clone(), target: sun.target.position.clone(), colour: sun.color.clone(), power: sun.intensity,
       bias: shadow.bias, normalBias: shadow.normalBias, span: box.right, near: box.near, far: box.far,
@@ -79,6 +84,7 @@ export class Afterlight {
     scene.fog = null; scene.background = null; scene.environment = this.sky.environment; scene.environmentIntensity = 1;
     if (dome) dome.visible = false;
     this.sky.dome.visible = true;
+    this.leaves.group.visible = true;
     this.sky.follow(camera);
     this.sky.exposure.value = this.exposure.texture;
     try {
@@ -107,6 +113,7 @@ export class Afterlight {
       scene.fog = daylight.fog; scene.background = daylight.background; scene.environment = daylight.environment; scene.environmentIntensity = daylight.strength;
       if (dome) dome.visible = domeShown;
       this.sky.dome.visible = false;
+      this.leaves.group.visible = false;
     }
   }
 

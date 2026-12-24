@@ -172,6 +172,9 @@ from the photos; see `docs/LEVELS.md` and check with `scripts/check_levels.py`.
   seen, located, fixed or measured from what the solved cameras can see, and the map's **Photo coverage**
   layer shows it with the photo requests. Use it to list an area's photo coverage (stage 1) and re-run it
   after solving a camera. It says what the photos could support, not what is measured.
+- Geometry check (`docs/GEOMETRY_CHECK.md`): `python3 scripts/geometry_check.py [--area <id>]` finds clashing surfaces,
+  floating, missing or gapped walls, walls on paths and steps in paths, and runs every `scripts/check_*.py`. CI fails on any
+  fault that is new or worse than `data/geometry_baseline.json`. After a fix run it with `--update`; never raise the baseline.
 - Candidate-wall audit (`docs/PATIO_WALLS.md`): run `python3 scripts/audit_wall_candidates.py [--area <id>]`
   (or `npm run audit:walls`, with `--md` / `--json` for checklists) to find untraced zero-storey registry
   enclosures, open lane setbacks with no traced wall/lawn/planter, and recorded wall/patio gaps, ranked by
