@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
   const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   try {
     const page = await browser.newPage({ viewport: { width: 640, height: 480 } });
+    const grown = () => page.evaluate(() => { let n = 0, shown = true; window.villacanaScene.traverse(o => { if (o.name === 'afterlight-leaves') { if (o.isMesh) n += o.count; else shown = o.visible; } }); return { n, shown }; });
     page.setDefaultTimeout(240000);
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -18,7 +19,7 @@ const assert = require('node:assert/strict');
     // The model's own shape and light, which no finish may leave changed.
     const model = f => f.evaluate(() => {
       const s = window.villacanaScene; let meshes = 0, sum = 0; const coated = [];
-      s.traverse(o => { if (!o.isMesh || o.name === 'afterlight-sky') return; meshes++; const p = o.geometry.attributes.position; if (p) sum += p.count;
+      s.traverse(o => { if (!o.isMesh || o.name === 'afterlight-sky' || o.name === 'afterlight-leaves') return; meshes++; const p = o.geometry.attributes.position; if (p) sum += p.count;
         for (const m of [o.material].flat()) if (m.customProgramCacheKey().match(/^afterlight\|/)) coated.push(m.type); });
       const sun = s.children.find(o => o.isDirectionalLight);
       return { meshes, sum, coated: coated.length, sun: sun.intensity, colour: sun.color.getHexString(), environment: s.environmentIntensity };
@@ -55,6 +56,16 @@ const assert = require('node:assert/strict');
     assert.deepEqual(await model(page), plain, 'switching off leaves the model and its light as they were');
     assert(!page.url().includes('finish='));
     assert.deepEqual(errors, []);
-    console.log('Finishes: Layout, Details and Afterlight switch, view kept, model restored PASS');
+    // Wide enough for the plant models: leaves grow on them in Afterlight only.
+    await page.setViewportSize({ width: 920, height: 520 });
+    await page.goto(`${base}/slice.html?view=overview&pool=north&details=1&finish=afterlight&debugScene=1&inspect=-165,19,10,20,240`);
+    await ready('afterlight');
+    await page.waitForFunction(() => { let n = 0; window.villacanaScene.traverse(o => { if (o.name === 'afterlight-leaves' && o.isMesh) n += o.count; }); return n > 0; });
+    await press(page, 'details');
+    await ready('none');
+    assert.equal((await grown()).shown, false, 'the added leaves belong to Afterlight only');
+    assert.equal((await model(page)).coated, 0);
+    assert.deepEqual(errors, []);
+    console.log('Finishes: Layout, Details and Afterlight switch, view kept, model restored, leaves grown and put away PASS');
   } finally { await browser.close(); await server.httpServer.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
