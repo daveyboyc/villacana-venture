@@ -1337,8 +1337,8 @@
     "ready": 11,
     "needs-evidence": 1,
     "needs-source-access": 0,
-    "awaiting-review": 2,
-    "accepted": 1
+    "awaiting-review": 3,
+    "accepted": 0
    },
    "discrepancies": [
     {
@@ -1734,8 +1734,10 @@
       },
       "packetDigest": "ffabc9999332905d921e769f52a56cfe1e4fef7e82112a3b6819521d125d07c5"
      },
-     "state": "accepted",
-     "blockers": []
+     "state": "awaiting-review",
+     "blockers": [
+      "acceptance snapshot missing or stale; re-render and re-review"
+     ]
     },
     {
      "id": "elena-north-mouth-raised-tiles",
@@ -7386,8 +7388,8 @@
     "ready": 23,
     "needs-evidence": 18,
     "needs-source-access": 0,
-    "awaiting-review": 6,
-    "accepted": 1
+    "awaiting-review": 7,
+    "accepted": 0
    },
    "discrepancies": [
     {
@@ -8583,8 +8585,10 @@
       },
       "packetDigest": "ffabc9999332905d921e769f52a56cfe1e4fef7e82112a3b6819521d125d07c5"
      },
-     "state": "accepted",
-     "blockers": []
+     "state": "awaiting-review",
+     "blockers": [
+      "acceptance snapshot missing or stale; re-render and re-review"
+     ]
     },
     {
      "id": "cervantes-floating-hedge-east-of-elena",
