@@ -136532,10 +136532,8 @@
     },
     "packetDigest": "ffabc9999332905d921e769f52a56cfe1e4fef7e82112a3b6819521d125d07c5"
    },
-   "state": "awaiting-review",
-   "blockers": [
-    "acceptance snapshot missing or stale; re-render and re-review"
-   ],
+   "state": "accepted",
+   "blockers": [],
    "discrepancyKind": "appearance"
   },
   {
@@ -203201,6 +203199,12 @@
    "from": "discrepancy:elena-north-tree-bed-2-magnolia-look",
    "to": "loop-review:elena-north-tree-bed-2-magnolia-look:3d6f55108c1b05d0",
    "relation": "reviewed-by"
+  },
+  {
+   "from": "discrepancy:elena-north-tree-bed-2-magnolia-look",
+   "to": "loop-review:elena-north-tree-bed-2-magnolia-look:3d6f55108c1b05d0",
+   "relation": "accepted-by",
+   "scope": "this tracked discrepancy only"
   },
   {
    "from": "discrepancy:cervantes-floating-hedge-east-of-elena",
