@@ -182,8 +182,11 @@ def feature_states(root, models, data_files):
                 record = record_digests(records[key])
                 basis = short([shared, drawn, {k: geometry_data(records[k]) for k in sorted(linked)}])
         states[model['id']] = {'record': record, 'basis': basis, 'featureDigest': digest([record, basis, {k: v for k, v in outline.items() if k in OUTLINE_FIELDS}])}
-        if name in data_files and split[name][1].get(key) == 1 and 'retired' in split[name][0][key]:
-            states[model['id']]['retirement'] = retirement_errors(root, model['id'], split[name][0][key], {m['id'] for m in models}) or 'reviewed'
+        if name in data_files and counts.get(key) == 1: states[model['id']]['recordDigest'] = retirement_snapshot(records[key])
+    single = {f'{name}:{key}': records[key] for name, (records, counts, _, _) in split.items() for key in records if counts[key] == 1}
+    standing = {m['id'] for m in models} - {id for id, record in single.items() if 'retired' in record}
+    for id in states:
+        if 'retired' in single.get(id, {}): states[id]['retirement'] = retirement_errors(root, id, single[id], standing) or 'reviewed'
     return states
 
 
@@ -192,7 +195,7 @@ def retirement_snapshot(record):
     return digest({k: v for k, v in record.items() if k != 'retired'})
 
 
-def retirement_errors(root, id, record, known):
+def retirement_errors(root, id, record, standing):
     """Why a `retired` record does not count as an independently reviewed retirement; empty when it does."""
     retired, errors = record['retired'], []
     if not isinstance(retired, dict) or not isinstance(retired.get('review'), dict): return ['needs a review by a second agent']
@@ -200,11 +203,12 @@ def retirement_errors(root, id, record, known):
     text = lambda value: value.strip().casefold() if isinstance(value, str) else ''
     if not text(retired.get('why')) or not real_date(retired.get('date')): errors.append('needs a reason and a date')
     by = retired.get('by')
-    if not isinstance(by, list) or not by or any(not isinstance(b, str) or b == id or b not in known for b in by): errors.append('must name the features that show what the photos really show')
+    if not isinstance(by, list) or not by or any(not isinstance(b, str) or b not in standing for b in by): errors.append('must name features, not retired themselves, that show what the photos really show')
     if not text(retired.get('author')) or not text(review.get('reviewer')) or text(retired.get('author')) == text(review.get('reviewer')): errors.append('needs a reviewer different from its author')
     if review.get('decision') != 'approved' or not real_date(review.get('date')): errors.append('needs a dated approval')
     inspected = review.get('sourcesInspected')
-    if not isinstance(inspected, list) or not record.get('evidence') or any(p not in inspected for p in record['evidence']): errors.append('the reviewer must inspect every photo the feature cites')
+    if not record.get('evidence'): errors.append('needs the feature to cite photos: with none, nothing shows it is not there')
+    elif not isinstance(inspected, list) or any(p not in inspected for p in record['evidence']): errors.append('the reviewer must inspect every photo the feature cites')
     if review.get('snapshot') != retirement_snapshot(record): errors.append('the feature changed after its retirement was reviewed')
     try:
         found = review.get('findings')

@@ -384,6 +384,15 @@ class PlacementPolicy(unittest.TestCase):
             with self.subTest(needle):self.assertTrue(any(needle in e for e in gate(tomb(edit))),gate(tomb(edit)))
         self.assertTrue(any('no fresh verified' in e for e in gate(tomb(base={**wall,'height':9}))))       # another edit rides along
         self.assertTrue(any('no fresh verified' in e for e in gate(state(wall),tomb())))                    # bringing it back
+        self.assertTrue(gate(tomb(base={**wall,'evidence':['P1.jpg','P2.jpg']})))                             # citations edited alongside
+        slim={**wall,'evidence':['P1.jpg']};full=state({**wall,'evidence':['P1.jpg','P2.jpg']})
+        self.assertTrue(gate(tomb(lambda r:r['review'].update(snapshot=retirement_snapshot(slim)),slim),full))  # a citation dropped first
+        self.assertTrue(gate(tomb(lambda r:r.update(why='Another story.')),tomb()))                          # rewriting a reviewed one
+        self.assertEqual(gate(tomb(),tomb(lambda r:r.pop('review'))),[])                                     # reviewing an old tombstone
+        both={'walls':[{**wall,'retired':{'by':['sample.json:real']}},{'id':'real','points':[[9,9],[8,9]],'retired':{'by':['sample.json:dup']}}]}
+        self.write('data/sample.json',both);models=[{'id':'sample.json:'+i,'kind':'reference feature','points':[[0,0],[4,0]]} for i in ('dup','real')]
+        both['walls'][0]['retired']={'date':'2026-12-24','author':'b','why':'x','by':['sample.json:real'],'review':{}};self.write('data/sample.json',both)
+        self.assertTrue(any('not retired themselves' in e for e in model_inventory(self.root,models)['sample.json:dup']['retirement']))
         self.assertTrue(gate({**state(wall),'featureDigest':'x','record':{**state(wall)['record'],'retired':'y'}}))
 
     def test_new_feature_lists_what_its_approval_does_not_cover(self):

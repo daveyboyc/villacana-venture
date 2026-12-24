@@ -118,7 +118,9 @@ tombstone and stop drawing it:
 
 `retirement_snapshot` in `scripts/placement_verification.py` binds the review to the record as it stood.
 The renderer, the map and collision must all skip it; the check cannot see that, so the reviewer looks in
-Inspect. A missing photo is not a reason to retire something: the reviewer needs evidence that it is not there.
+Inspect. Its citations and notes must be the ones already on the base branch, and a reviewed retirement
+cannot be rewritten. The features named in `by` must still stand. An open report about where the feature
+stands does not stop a retirement, so the reviewer reads it first. A missing photo is not a reason to retire something: the reviewer needs evidence that it is not there.
 
 `NOTE` lines list the fields that changed. They are for the reviewer and are never an approval.
 

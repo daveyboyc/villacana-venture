@@ -23,8 +23,8 @@ def looks_only(old, new):
 
 
 def retired_only(old, new):
-    """The feature is marked retired and nothing else about it, or about what positions it, changed."""
-    return fields_changed(old,new)==['retired'] and 'retirement' in new and old['basis']==new['basis'] and old.get('geometry')==new.get('geometry')
+    """The feature is marked retired and nothing else about it, its citations or what positions it changed."""
+    return fields_changed(old,new)==['retired'] and 'retirement' in new and old.get('retirement')!='reviewed' and 'recordDigest' in old and old['recordDigest']==new.get('recordDigest') and old['basis']==new['basis'] and old.get('geometry')==new.get('geometry')
 
 
 def looks_accepted(id, graph):
