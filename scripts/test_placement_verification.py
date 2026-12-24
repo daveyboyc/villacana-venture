@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 import build_references as refs
 from placement_verification import (evaluate, model_inventory, source_snapshot, packet_digest,
-                                     file_hash, photo_summary, FRAME, photo_report_id, camera_snapshot, cast_pixel)
+                                     file_hash, photo_summary, FRAME, photo_report_id, camera_snapshot, cast_pixel, measured_sources, model_files, model_order)
 from check_placement_changes import change_errors, geometry_path, review_notes
 
 
@@ -245,10 +245,10 @@ class PlacementPolicy(unittest.TestCase):
         errors=[];refs.graph_integrity([{'id':'a'},{'id':'a'}],[{'from':'a','to':'missing','relation':'test'}],errors)
         self.assertEqual(len(errors),2)
 
-    def graph(self,record='same',status='unreviewed',basis='b',ring=None,placement=None,files='f',nodes=()):
+    def graph(self,record='same',status='unreviewed',basis='b',ring=None,placement=None,files='f',nodes=(),order=('f',)):
         state={'featureDigest':f'{record}{basis}{ring}','record':record if isinstance(record,dict) else {'size':record},'basis':basis,
                'contextDigest':files,'geometry':{'ring':ring} if ring else {}}
-        return {'modelFiles':{'data/sample.json':files},'modelState':{'sample.json:f':state},
+        return {'modelFiles':{'data/sample.json':files},'modelOrder':{'sample.json':{'/beds':list(order)}},'modelState':{'sample.json:f':state},
                 'nodes':[{'id':'model:f','kind':'model-feature','featureId':'sample.json:f','placement':{'status':status,**(placement or {})}},*nodes]}
 
     def test_ci_rejects_unapproved_geometry_but_allows_tooling(self):
@@ -278,24 +278,68 @@ class PlacementPolicy(unittest.TestCase):
 
     def test_ci_looks_change_needs_accepted_appearance_review(self):
         look=lambda state,kind='appearance':{'id':'discrepancy:x','kind':'model-discrepancy','discrepancyKind':kind,'state':state,'features':['sample.json:f']}
-        before=self.graph({'planting':'a','size':'1'})
+        before=self.graph({'~planting':'a','size':'1'})
         change=lambda record,**k:change_errors(before,self.graph(record,files='g',**k),['data/sample.json'])
-        planted={'planting':'b','size':'1'}
+        planted={'~planting':'b','size':'1'}
         self.assertTrue(change(planted))
         self.assertTrue(change(planted,nodes=[look('awaiting-review')]))
         self.assertTrue(change(planted,nodes=[look('accepted','completeness')]))
         self.assertEqual(change(planted,nodes=[look('accepted')]),[])
+        # A planting object also holds heights and runs, so it is not marked as a look.
+        self.assertTrue(change({'planting':'b','size':'1'},nodes=[look('accepted')]))
         # A looks review never covers a size, outline or shared-frame change made alongside it.
-        self.assertTrue(change({'planting':'b','size':'2'},nodes=[look('accepted')]))
+        self.assertTrue(change({'~planting':'b','size':'2'},nodes=[look('accepted')]))
         self.assertTrue(change(planted,basis='moved',nodes=[look('accepted')]))
         self.assertTrue(change(planted,ring=[[0,0],[1,0],[1,1]],nodes=[look('accepted')]))
 
-    def test_ci_measured_approval_must_cover_each_moved_point(self):
-        before=self.graph('old',ring=[[0,0],[4,0],[4,4],[0,4]]);ring=[[0,0],[5,0],[5,5],[0,4]]
-        after=lambda points:self.graph('new',files='g',ring=ring,status='verified',placement={'method':'measured','measuredPoints':points})
-        self.assertEqual(len(change_errors(before,after([[0,2]]),['data/sample.json'])),2)
-        self.assertEqual(len(change_errors(before,after([[2,0]]),['data/sample.json'])),1)
-        self.assertEqual(change_errors(before,after([[5,2]]),['data/sample.json']),[])
+    def test_ci_measured_approval_must_cover_each_changed_corner(self):
+        square=[[0,0],[4,0],[4,4],[0,4]]
+        def missing(ring,points,old=square):
+            before=self.graph({'ring':'old'},ring=old)
+            after=self.graph({'ring':'new'},files='g',ring=ring,status='verified',placement={'method':'measured','measuredPoints':points})
+            return len(change_errors(before,after,['data/sample.json']))
+        moved=[[0,0],[5,0],[5,5],[0,4]]
+        self.assertEqual(missing(moved,[[5,0],[5,5]]),0)
+        self.assertEqual(missing(moved,[[5,0]]),1)
+        self.assertEqual(missing(moved,[[0,0],[0,4]]),2)                 # measuring the unmoved corners proves nothing
+        self.assertEqual(missing([[0,0],[4,0],[0,4]],[]),2)              # deleting a corner joins two others
+        self.assertEqual(missing([[0,0],[4,4],[4,0],[0,4]],[]),4)        # same corners, different shape
+
+    def test_ci_measured_approval_covers_the_outline_only(self):
+        ring,new=[[0,0],[4,0],[4,4]],[[0,0],[5,0],[4,4]]
+        before=self.graph({'ring':'a','height':'1'},ring=ring)
+        after=lambda record,basis='b',**k:self.graph(record,files='g',ring=new,basis=basis,status='verified',placement={'method':'measured','measuredPoints':[[5,0]],**k})
+        check=lambda g:change_errors(before,g,['data/sample.json'])
+        self.assertEqual(check(after({'ring':'b','height':'1'})),[])
+        self.assertIn('height',check(after({'ring':'b','height':'9'}))[0])
+        self.assertIn('door',check(after({'ring':'b','height':'1','door':'9'}))[0])
+        self.assertIn('shared values',check(after({'ring':'b','height':'1'},basis='moved'))[0])
+        self.assertIn('P9.jpg',check(after({'ring':'b','height':'1'},uninspected=['P9.jpg']))[0])
+
+    def test_ci_reordering_records_fails_even_beside_an_approval(self):
+        before=self.graph('old',order='abc')
+        run=lambda order:change_errors(before,self.graph('new',files='g',status='verified',order=order),['data/sample.json'])
+        self.assertEqual(run('abc'),[]);self.assertEqual(run('abcd'),[])
+        for order in ('acb','dabc','ab'):self.assertTrue(run(order))
+
+    def test_workflow_records_are_not_geometry(self):
+        for name in ('photo_requests','photo_coverage','levels_survey','path_network'):self.assertFalse(geometry_path(f'data/{name}.json'))
+
+    def test_approved_house_does_not_excuse_the_rest_of_the_skeleton(self):
+        base={'origin':{'lat':0,'lon':0},'buildings':[{'id':'h','floors':2,'ring':[[0,0],[1,0],[1,1]]}],'gardenWalls':[[0,0]]}
+        def remainder(edit):
+            value=copy.deepcopy(base);edit(value);self.write('public/map/skeleton.json',value);return model_files(self.root)['public/map/skeleton.json']
+        same=remainder(lambda v:None)
+        self.assertEqual(remainder(lambda v:v['buildings'][0].update(ring=[[0,0],[2,0],[1,1]])),same)
+        self.assertNotEqual(remainder(lambda v:v.update(gardenWalls=[])),same)
+        self.assertNotEqual(remainder(lambda v:v['buildings'][0].update(floors=9)),same)
+
+    def test_model_order_and_looks_marking(self):
+        self.write('data/sample.json',{'beds':[{'id':'b','planting':'ivy'},{'id':'a','planting':{'height':6}}]})
+        models=[{'id':'sample.json:a','kind':'x'},{'id':'sample.json:b','kind':'x'}]
+        self.assertEqual(model_order(self.root,models),{'sample.json':{'/beds':['b','a']}})
+        found=model_inventory(self.root,models)
+        self.assertIn('~planting',found['sample.json:b']['record']);self.assertIn('planting',found['sample.json:a']['record'])
 
     def inventory_for(self,value,ids):
         self.write('data/sample.json',value)
@@ -339,8 +383,8 @@ class PlacementPolicy(unittest.TestCase):
         for i,at in enumerate(([5,8],[9,8])):add(f'held-{i}',sources[0],'held-out',at,'building:validation')
         size=math.hypot(*off);required={'P1.jpg','P2.jpg'}|set(sources)
         r={'id':'measured-one','feature':'sample.json:object','task':'fix','method':'measured','author':'fixture-builder','checked':'2026-12-24','frame':FRAME,
-           'toleranceM':.3,'limitations':'Synthetic test only.','points':points,'residuals':{'rmsM':size,'worstM':size,'heldOutRmsM':size,'heldOutWorstM':size},
-           'snapshot':{'feature':self.inventory['sample.json:object']['featureDigest'],'sources':source_snapshot(self.root,required,{s['id']:s for s in self.catalog}),
+           'toleranceM':.3,'limitations':'Synthetic test only.','sources':sorted(required),'points':points,'residuals':{'rmsM':size,'worstM':size,'heldOutRmsM':size,'heldOutWorstM':size},
+           'snapshot':{'feature':self.inventory['sample.json:object']['featureDigest'],'sources':measured_sources(self.root,required,{s['id']:s for s in self.catalog}),
                        'cameras':camera_snapshot(self.root,set(sources)-{'map:ground'})},
            'overlay':self.artifact('overlay.svg'),'comparison':self.artifact('comparison.md'),'render':self.artifact('render.png'),'resolves':[],'supersedes':[],
            'reviewer':{'id':'fixture-independent','kind':'agent','decision':'approved','reviewedAt':'2026-12-24','sourcesInspected':sorted(required),'evidence':self.artifact('independent.md')}}
@@ -369,7 +413,17 @@ class PlacementPolicy(unittest.TestCase):
         case('does not match the recomputed',lambda r:r['residuals'].update(rmsM=.01),off=(.4,0))
         case('held-out points required',lambda r:r['points'].pop())
         case('must be independent',lambda r:r['points'][-1].update(sourcePixel=r['points'][0]['sourcePixel']))
-        case('not on the outline',lambda r:r['points'][0].update(modelPoint=[6,6]))
+        case('not a corner',lambda r:r['points'][0].update(modelPoint=[6,6]))
+        case('must be independent',lambda r:r['points'][-1].update(sourcePixel=[r['points'][-2]['sourcePixel'][0]+1e-6,r['points'][-2]['sourcePixel'][1]]))
+        case('must be independent',lambda r:r['points'][-1].update(modelPoint=[5,5],modelFeature='sample.json:object'))
+        case('different planes',lambda r:r['points'][0].update(planeY=1))
+        case('points must be a list',lambda r:r['points'].append('text'))
+        case('points must be a list',lambda r:r.update(points='text'))
+        case('malformed',lambda r:r['points'][0].update(planeY=10**400))
+        case('its own id',lambda r:[p.update(id='one') for p in r['points']])
+        case('four different files',lambda r:r.update(overlay=r['comparison']))
+        case('review date',lambda r:r['reviewer'].update(reviewedAt='9999-99-99'))
+        case('sources must list',lambda r:r.update(sources=['P1.jpg']))
         case('must lie on the reviewed feature',lambda r:r['points'][0].update(modelFeature='building:validation'))
         case('known plane height',lambda r:r['points'][0].pop('planeY'))
         case('tolerance is 0.3',lambda r:r.update(toleranceM=2))
@@ -377,6 +431,8 @@ class PlacementPolicy(unittest.TestCase):
 
     def test_measured_approval_needs_checked_cameras_at_different_places(self):
         for change,needle in ((lambda p:p['P2.jpg']['solved'].update(rmsCheckM=None),'held-out check'),
+                              (lambda p:p['P2.jpg']['solved'].update(rmsCheckM=25),'held-out check'),
+                              (lambda p:p['P2.jpg']['solved'].update(rmsCheckM=-1),'held-out check'),
                               (lambda p:p['P2.jpg'].pop('solved'),'held-out check'),
                               (lambda p:p['P2.jpg']['solved']['pose'].update(x=.5),'at least 1 m apart')):
             r=self.measured();poses=json.loads((self.root/'data/photo_poses.json').read_text());change(poses['photos']);self.write('data/photo_poses.json',poses)
@@ -385,6 +441,9 @@ class PlacementPolicy(unittest.TestCase):
     def test_measured_approval_goes_stale_with_its_feature_not_with_other_renderers(self):
         r=self.measured();(self.root/'src/other.ts').write_text('// unrelated');self.inventory=model_inventory(self.root,self.models)
         self.assertEqual(self.run_policy([r])[0]['status'],'verified')
+        # A later note on a cited photo, or a new citation on the feature, leaves the measurement standing.
+        self.catalog[0]['note']='added later';self.features[0]['photos']=['EXTRA.jpg','P1.jpg','P2.jpg']
+        state,errors=self.run_policy([r]);self.assertEqual((state['status'],state['uninspected'],errors),('verified',['EXTRA.jpg'],[]))
         self.write('data/sample.json',{'id':'object','point':[5,6]});self.inventory=model_inventory(self.root,self.models)
         self.assertEqual(self.run_policy([r])[0]['status'],'stale')
 

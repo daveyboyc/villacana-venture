@@ -5,6 +5,7 @@ held-out validation points and a second reviewer's attestation. Open reports win
 Photo diagnostics remain separate and cannot grant placement verification.
 """
 from __future__ import annotations
+import datetime
 import hashlib
 import itertools
 import json
@@ -18,6 +19,13 @@ MAX_TOLERANCE_M = 2.0
 # Dave's measured approval (2026-11-01, docs/PLACEMENT_VERIFICATION.md).
 MEASURED_RMS_M = 0.3
 MIN_STATION_SPACING_M = 1.0
+# Held-out points and camera checks are reported, not fitted, but ones this far out contradict the claim.
+MAX_HELD_OUT_RMS_M = 0.6
+MAX_CAMERA_CHECK_M = 1.5
+MIN_HELD_OUT_PX = 5
+MIN_HELD_OUT_M = 0.5
+# Fields the measured approval covers. Heights, widths, openings and everything else need their own evidence.
+OUTLINE_FIELDS = frozenset({'ring', 'points'})
 # Fields that change how a feature looks, not where it stands. PHOTO_LOOP_PRD step 4: these are
 # proved by a second agent's side-by-side judgement instead of a placement measurement.
 LOOKS_FIELDS = frozenset({'planting', 'species', 'material', 'colour', 'color', 'flowerColour'})
@@ -47,7 +55,9 @@ UI_MODULES = {'roam-locator.ts', 'roam-camera.ts', 'roam-sound.ts', 'roam-atmosp
 WORKFLOW_DATA = {'areas.json', 'build_queue.json', 'photo_checks.json', 'photo_positions.json',
                  'photo_annotations.json', 'reference_tags.json', 'placement_reviews.json', 'photo_poses.json',
                  'confidence.json', 'acceptance_standard.json', 'discrepancies.json', 'evidence_requests.json',
-                 'geometry_baseline.json'}
+                 'geometry_baseline.json',
+                 # Requests, coverage grades and surveys: shown or checked, never drawn.
+                 'photo_requests.json', 'photo_coverage.json', 'levels_survey.json', 'path_network.json'}
 
 
 def digest(value):
@@ -95,8 +105,12 @@ def short(value):
 
 
 def split_records(value, ids):
-    """Take the feature records out of a data file: ({id: record}, {id: count}, everything they share)."""
-    records, counts = {}, {}
+    """Take the feature records out of a data file.
+
+    Returns {id: record}, {id: count}, everything they share, and the order of ids in each list
+    (renderers read some lists by position, so a reorder can move things).
+    """
+    records, counts, order = {}, {}, {}
     def note(id, record):
         counts[id] = counts.get(id, 0) + 1
         records[id] = record
@@ -108,18 +122,24 @@ def split_records(value, ids):
             for v in item.values(): inside(v, owner)
         elif isinstance(item, list):
             for v in item: inside(v, owner)
-    def strip(item):
+    def strip(item, path=''):
         if isinstance(item, dict):
             if isinstance(item.get('id'), str) and item['id'] in ids:
                 note(item['id'], item)
+                order.setdefault(path, []).append(item['id'])
                 inside(item, item)
                 return None
-            return {k: strip(v) for k, v in item.items()}
+            return {k: strip(v, f'{path}/{k}') for k, v in item.items()}
         if isinstance(item, list):
-            return [v for v in map(strip, item) if v is not None]
+            return [v for v in (strip(v, path) for v in item) if v is not None]
         return item
     shared = strip(value)
-    return records, counts, shared
+    return records, counts, shared, order
+
+
+def record_digests(record):
+    """Per-field digests. Only a plain word can be a look: a `planting` object also holds heights and positions."""
+    return {('~' if k in LOOKS_FIELDS and isinstance(v, str) else '')+k: short(v) for k, v in geometry_data(record).items()}
 
 
 def mentioned(value, ids):
@@ -141,14 +161,15 @@ def feature_states(root, models, data_files):
         if name in data_files: by_file.setdefault(name, set()).add(key)
     split = {}
     for name, ids in by_file.items():
-        records, counts, shared = split_records(json.loads(data_files[name].read_text()), ids)
+        records, counts, shared, _ = split_records(json.loads(data_files[name].read_text()), ids)
         lost = {k: records[k] for k in records if counts[k] != 1}
         split[name] = (records, counts, short([geometry_data(shared), geometry_data(lost)]), ids)
     for model in models:
         name, _, key = model['id'].partition(':')
         outline = {k: v for k, v in geometry_data(model).items() if k not in LOOKS_FIELDS}
+        drawn = {k: v for k, v in outline.items() if k not in OUTLINE_FIELDS}
         if name not in data_files:
-            record, basis = {k: short(v) for k, v in outline.items()}, ''
+            record, basis = {k: short(v) for k, v in {**outline, 'name': model.get('name')}.items()}, ''  # slice.ts finds a road by name
         else:
             records, counts, shared, ids = split[name]
             if counts.get(key) != 1:
@@ -158,16 +179,34 @@ def feature_states(root, models, data_files):
                 while queue:
                     for other in mentioned(records[queue.pop()], ids) - linked - {key}:
                         linked.add(other); queue.append(other)
-                record = {k: short(v) for k, v in geometry_data(records[key]).items()}
-                basis = short([shared, outline, {k: geometry_data(records[k]) for k in sorted(linked)}])
-        states[model['id']] = {'record': record, 'basis': basis, 'featureDigest': digest([record, basis])}
+                record = record_digests(records[key])
+                basis = short([shared, drawn, {k: geometry_data(records[k]) for k in sorted(linked)}])
+        states[model['id']] = {'record': record, 'basis': basis, 'featureDigest': digest([record, basis, {k: v for k, v in outline.items() if k in OUTLINE_FIELDS}])}
     return states
 
 
 def model_files(root):
     """Per-file digests of the model inputs, so an edit no feature accounts for is still caught."""
     paths = [p for p in (root/'data').glob('*.json') if p.name not in WORKFLOW_DATA] + list((root/'public/map').glob('*.json'))
-    return {p.relative_to(root).as_posix(): short(geometry_data(json.loads(p.read_text()))) for p in sorted(paths)}
+    return {**{p.relative_to(root).as_posix(): short(geometry_data(json.loads(p.read_text()))) for p in sorted(paths)},
+            'public/map/skeleton.json': registry_remainder(root)}
+
+
+def registry_remainder(root):
+    """The skeleton without the outlines its listed features carry, so an approved house cannot excuse the rest."""
+    skeleton = json.loads((root/'public/map/skeleton.json').read_text())
+    carried = {'buildings': {'ring'}, 'pools': {'ring', 'centre'}, 'streets': {'points', 'width'}}
+    return short(geometry_data({k: [{a: b for a, b in item.items() if a not in carried[k]} for item in v] if k in carried else v
+                                for k, v in skeleton.items()}))
+
+
+def model_order(root, models):
+    """{file: {list path: [feature ids in order]}}"""
+    ids = {}
+    for model in models:
+        name, _, key = model['id'].partition(':')
+        if name.endswith('.json') and name not in WORKFLOW_DATA and (root/'data'/name).is_file(): ids.setdefault(name, set()).add(key)
+    return {name: split_records(json.loads((root/'data'/name).read_text()), keys)[3] for name, keys in sorted(ids.items())}
 
 
 def model_inventory(root, models):
@@ -266,23 +305,20 @@ def cast_pixel(pose, size, pixel, plane_y):
     return [pose['x']+d[0]*t, pose['z']+d[2]*t]
 
 
-def edges(geometry):
-    points = geometry.get('ring') or geometry.get('points') or []
-    if len(points) == 1: return [(points[0], points[0])]
-    pairs = list(zip(points, points[1:]))
-    return pairs+[(points[-1], points[0])] if geometry.get('ring') and points else pairs
-
-
-def off_edge(p, a, b):
-    dx, dz = b[0]-a[0], b[1]-a[1]
-    t = max(0, min(1, ((p[0]-a[0])*dx+(p[1]-a[1])*dz)/((dx*dx+dz*dz) or 1)))
-    return math.dist(p, [a[0]+dx*t, a[1]+dz*t])
-
-
 def camera_snapshot(root, ids):
     path = root/'data/photo_poses.json'
     photos = json.loads(path.read_text())['photos'] if path.is_file() else {}
+    # Bytes and camera solutions only: a new note or another feature citing the photo changes no measurement.
     return {id: digest([photos.get(id, {}).get('image'), photos.get(id, {}).get('solved')]) for id in sorted(ids)}
+
+
+def measured_sources(root, ids, catalog):
+    return {id: {k: v for k, v in s.items() if k != 'metadata'} for id, s in source_snapshot(root, ids, catalog).items()}
+
+
+def real_date(value):
+    try: return isinstance(value, str) and datetime.date.fromisoformat(value).isoformat() == value and value <= (datetime.date.today()+datetime.timedelta(days=1)).isoformat()
+    except ValueError: return False
 
 
 def measured_review_errors(review, feature, inventory, catalog, tasks, root, all_models):
@@ -297,36 +333,42 @@ def measured_review_errors(review, feature, inventory, catalog, tasks, root, all
     def artifact(item, description):
         try: require(file_hash(safe_file(root, (item or {}).get('path'))) == item.get('sha256'), description+' bytes changed')
         except (ValueError, OSError, AttributeError) as e: errors.append(f'{description}: {e}')
-    dated = lambda v: isinstance(v, str) and bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}', v))
     require(review.get('task') in tasks, 'unknown review task')
     require(review.get('frame') == FRAME, 'common metre frame required')
     require(bool(review.get('author')) and bool(review.get('limitations')), 'author and measurement limitations required')
-    require(dated(review.get('checked')), 'review date required')
+    require(real_date(review.get('checked')), 'review date required')
     require(review.get('toleranceM') == MEASURED_RMS_M, f'measured approval tolerance is {MEASURED_RMS_M} m')
     for name in ('supersedes', 'resolves'):
         items = review.get(name, [])
         require(isinstance(items, list) and all(isinstance(i, str) and i for i in items) and len(items) == len(set(items)), name+' must be a list of unique record IDs')
-    points = [p for p in review.get('points', []) if isinstance(p, dict)]
-    used = {p.get('source') for p in points}
-    if not require(points and used <= set(catalog) | {'map:ground'}, 'measured points from identified sources required'):
+    points = review.get('points')
+    if not require(isinstance(points, list) and points and all(isinstance(p, dict) and isinstance(p.get('source'), str) for p in points), 'points must be a list of measurements with sources'):
         return errors, None
-    required = set(feature['photos']) | used
+    used = {p['source'] for p in points}
+    listed = review.get('sources')
+    if not require(isinstance(listed, list) and all(isinstance(s, str) for s in listed) and used <= set(listed) <= set(catalog) | {'map:ground'}, 'sources must list every identified source the review relied on or inspected'):
+        return errors, None
+    required = set(listed)
+    names = [p.get('id') for p in points]
+    require(len(set(map(str, names))) == len(names), 'every point needs its own id')
     cameras = used-{'map:ground'}
     try:
-        require(review.get('snapshot') == {'feature': inventory['featureDigest'], 'sources': source_snapshot(root, required, catalog), 'cameras': camera_snapshot(root, cameras)},
+        require(review.get('snapshot') == {'feature': inventory['featureDigest'], 'sources': measured_sources(root, required, catalog), 'cameras': camera_snapshot(root, cameras)},
                 'stale feature, source or camera snapshot')
     except (ValueError, OSError) as e: errors.append(str(e))
     for name, description in (('overlay', 'labelled map overlay'), ('comparison', 'source/render comparison'), ('render', 'current model render')):
         artifact(review.get(name), description)
+    shas = [(review.get(n) or {}).get('sha256') for n in ('overlay', 'comparison', 'render')]+[((review.get('reviewer') or {}).get('evidence') or {}).get('sha256')]
+    require(len(set(shas)) == len(shas), 'overlay, comparison, render and review record must be four different files')
     poses = json.loads((root/'data/photo_poses.json').read_text())['photos'] if cameras else {}
     solved = {}
     for id in sorted(cameras):
         solution = poses.get(id, {}).get('solved') or {}
-        if require(solution.get('pose') and finite(solution.get('rmsCheckM')), f'{id}: needs a solved camera with a held-out check'):
+        if require(solution.get('pose') and finite(solution.get('rmsCheckM')) and 0 <= solution['rmsCheckM'] <= MAX_CAMERA_CHECK_M, f'{id}: needs a solved camera with a held-out check within {MAX_CAMERA_CHECK_M} m'):
             solved[id] = solution['pose']
     bounds = json.loads((root/'public/map/ground.json').read_text())
     width, height = jpeg_size(root/'public/map/ground.jpg')
-    residuals, seen, basis = {'changed': [], 'held-out': []}, set(), set()
+    residuals, seen, sightings, taken = {'changed': [], 'held-out': []}, set(), {}, []
     for p in points:
         source, pixel, model, use = p.get('source'), p.get('sourcePixel'), p.get('modelPoint'), p.get('use')
         label = f'point {p.get("id")}'
@@ -345,12 +387,24 @@ def measured_review_errors(review, feature, inventory, catalog, tasks, root, all
             except ValueError as e: errors.append(f'{label}: {e}'); continue
         target = p.get('modelFeature', review['feature'])
         if use == 'changed' and not require(target == review['feature'], label+': changed points must lie on the reviewed feature'): continue
-        if not require(any(off_edge(model, a, b) < .002 for a, b in edges(all_models.get(target, {}).get('geometry', {}))), label+': modelPoint is not on the outline of its feature'): continue
+        geometry = all_models.get(target, {}).get('geometry', {})
+        # A point along an edge could slide to hide a miss, so every point is a corner or end.
+        if not require(any(math.dist(model, v) < .002 for v in geometry.get('ring') or geometry.get('points') or []), label+': modelPoint is not a corner or end of its feature'): continue
         residuals[use].append(math.dist(found, model))
-        if use == 'changed': basis.add(source)
-    stations = [solved[id] for id in basis if id in solved]
-    apart = any(math.dist([a['x'], a['z']], [b['x'], b['z']]) >= MIN_STATION_SPACING_M for a, b in itertools.combinations(stations, 2))
-    require(apart or stations and 'map:ground' in basis, 'changed points need two solved cameras at least 1 m apart, or one solved camera plus the aerial')
+        taken.append((use, source, pixel, model))
+        if use == 'changed': sightings.setdefault(tuple(model), []).append((source, p.get('planeY')))
+    for corner, seen_by in sorted(sightings.items()):
+        # The same corner, on the same plane, from two places: neither the plane nor the depth is free to fit.
+        stations = [solved[s] for s, _ in seen_by if s in solved]
+        apart = any(math.dist([a['x'], a['z']], [b['x'], b['z']]) >= MIN_STATION_SPACING_M for a, b in itertools.combinations(stations, 2))
+        require(apart or stations and any(s == 'map:ground' for s, _ in seen_by), f'changed corner {list(corner)} needs two solved cameras at least 1 m apart, or one solved camera plus the aerial')
+        planes = [y for s, y in seen_by if s in solved]
+        require(max(planes, default=0)-min(planes, default=0) < .01, f'changed corner {list(corner)} is measured on different planes')
+    for i, (use, source, pixel, model) in enumerate(taken):
+        if use == 'held-out' and any(u == 'changed' and math.dist(model, m) < MIN_HELD_OUT_M or j != i and s == source and math.dist(pixel, px) < MIN_HELD_OUT_PX
+                                     for j, (u, s, px, m) in enumerate(taken)):
+            errors.append('held-out points must be independent: a different place and pixel from every other point')
+            break
     require(len(residuals['held-out']) >= 2, 'at least two held-out points required')
     stated, rms = review.get('residuals') or {}, None
     for use, prefix in (('changed', ''), ('held-out', 'heldOut')):
@@ -361,12 +415,13 @@ def measured_review_errors(review, feature, inventory, catalog, tasks, root, all
             name = prefix+key[0].upper()+key[1:] if prefix else key
             require(finite(stated.get(name)) and abs(stated[name]-value) <= .005, f'stated {name} does not match the recomputed {value:.3f} m')
         if use == 'changed': rms = now['rmsM']
+        else: require(now['rmsM'] <= MAX_HELD_OUT_RMS_M, f'held-out points miss by {now["rmsM"]:.2f} m rms, which contradicts the measurement')
     require(rms is not None and rms <= MEASURED_RMS_M, f'changed points exceed {MEASURED_RMS_M} m rms')
     reviewer = review.get('reviewer') if isinstance(review.get('reviewer'), dict) else {}
     name = lambda v: str(v or '').strip().casefold()
     require(name(reviewer.get('id')) and name(reviewer.get('id')) != name(review.get('author')), 'reviewer must be different from author')
     require(reviewer.get('kind') in ('agent', 'human') and reviewer.get('decision') == 'approved', 'independent approval required')
-    require(dated(reviewer.get('reviewedAt')) and reviewer['reviewedAt'] >= str(review.get('checked', '')), 'independent review date must be on or after the measurement date')
+    require(real_date(reviewer.get('reviewedAt')) and reviewer['reviewedAt'] >= str(review.get('checked', '')), 'independent review date must be on or after the measurement date')
     require(reviewer.get('packetDigest') == packet_digest(review), 'reviewer must approve these exact packet bytes')
     require(set(reviewer.get('sourcesInspected', [])) == required, 'reviewer must attest inspecting every required source')
     artifact(reviewer.get('evidence'), 'independent review record')
@@ -564,10 +619,10 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
         if not isinstance(id,str) or not id or id in ids:
             problems.append('placement reviews need unique non-empty IDs');continue
         ids.add(id)
-        if feature not in feature_by:
+        if not isinstance(feature,str) or feature not in feature_by:
             problems.append(f'placement review {id}: unknown feature {feature}');continue
         try:errors, max_error = validate_review(r,feature_by[feature],inventory[feature],sources,task_by,root,inventory)
-        except (TypeError,KeyError,ValueError,AttributeError) as error:errors,max_error=['malformed placement packet: '+str(error)],None
+        except (TypeError,KeyError,ValueError,AttributeError,ArithmeticError,OSError) as error:errors,max_error=['malformed placement packet: '+str(error)],None
         review_errors[id] = errors
         if not errors:
             valid[id] = {**r, 'maxRegistrationErrorM':max_error}
@@ -636,6 +691,7 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
         if candidates:
             if all(r.get('method')=='measured' for r in candidates):
                 states[id]['method']='measured'
+                states[id]['uninspected']=sorted(set(feature['photos'])-{s for r in candidates for s in r['sources']})
                 states[id]['measuredPoints']=[p['modelPoint'] for r in candidates for p in r['points'] if p.get('use')=='changed']
             states[id]['maxRegistrationErrorM']=max(r['maxRegistrationErrorM'] for r in candidates)
             states[id]['toleranceM'] = min(r['toleranceM'] for r in candidates)

@@ -55,16 +55,23 @@ Record it as a review with `"method": "measured"`:
 python3 scripts/placement_packet.py measured <feature ID> --task <task> --cameras ELENA-ROOF-2026-11-17.jpg [IMG_2358.jpg] [--aerial]
 ```
 
-- Each entry in `points` has an `id`, `use` (`changed` or `held-out`), `source`,
-  `sourcePixel`, the `modelPoint` it should match (on the feature's outline) and an
-  `identification`. A camera point also needs `planeY`, the known height it is
-  measured on, and `planeBasis`. A held-out point may name another `modelFeature`.
-- The validator casts every pixel through the solved camera (or the aerial's bounds)
-  and works out the residuals itself. The stated `residuals` must agree to 5 mm.
-- A camera counts only if its solution has a held-out check (`rmsCheckM`). Two cameras
-  must stand at least 1 m apart: one position fixes direction, not depth.
-- The approval goes stale when the feature, a cited source or a camera solution
-  changes, not when unrelated code does.
+- `sources` lists every photo used or inspected, including all the feature cites.
+- Each entry in `points` has its own `id`, a `use` (`changed` or `held-out`), `source`,
+  `sourcePixel`, `identification` and `modelPoint`: a corner or end of the feature, never
+  a point part-way along an edge, which could slide to hide a miss. A camera point also
+  needs `planeY`, the known height it is measured on, and `planeBasis`. A held-out point
+  may name another `modelFeature`.
+- **Every changed corner is seen twice**, on the same plane: by two cameras standing at
+  least 1 m apart, or by one camera and the aerial.
+- The validator casts each pixel through the solved camera (or the aerial's bounds) and
+  works out the residuals itself; the stated `residuals` must agree to 5 mm.
+- Held-out points must be at least 0.5 m from changed corners and miss by no more than
+  0.6 m rms. A camera's own held-out check (`rmsCheckM`) must be within 1.5 m.
+- The approval goes stale when the feature, a source's pixels or a camera solution
+  changes, not when a note, another feature or unrelated code does.
+
+Arithmetic cannot tell that a pixel shows the claimed corner, that `planeY` is right or
+that a camera was solved fairly. The reviewer opens the photos and checks those.
 
 ## What the PR check asks for
 
@@ -74,10 +81,14 @@ shared values in its file and any same-file feature it names, with the base bran
 | What changed | What it needs |
 | --- | --- |
 | Nothing in the feature; a neighbour or shared renderer code changed | Nothing. The check prints a `NOTE` naming the renderer files: feature data cannot show whether code moved something, so the reviewer compares before/after renders. |
-| Only its looks (`planting`, `species`, `material`, `colour`, `color`, `flowerColour`) | An `appearance` record in `data/discrepancies.json` whose independent review is `accepted` (`docs/ACCEPTANCE_STANDARD.md`). |
-| Its outline or any other field, or it is new | A current placement approval. A measured approval must have a point on, or on an edge meeting, every outline point that moved. |
+| Only its looks (`planting`, `species`, `material`, `colour`, `color`, `flowerColour`, when the value is a plain word; a `planting` object also holds heights and positions) | An `appearance` record in `data/discrepancies.json` whose independent review is `accepted` (`docs/ACCEPTANCE_STANDARD.md`). |
+| Its outline or any other field, or it is new | A current placement approval. A measured approval covers `ring` and `points` only, and must measure every corner that moved or was re-joined. A height, opening or shared value changed with it still fails. |
 | It was removed | A reviewed retirement record. |
-| A model input no listed feature owns, such as `terrain.json` | A task declaring the affected features, each with a current approval. |
+| Records were reordered or moved between lists | Not accepted: some renderers read lists by position. Add new records at the end. |
+| A model input no listed feature owns, such as `terrain.json` | A task added or changed in the PR that declares the affected features, each with a current approval. |
+
+Features without a record of their own (all of `jorge_lane.json` and
+`elena_junction_details.json`, for example) are still judged on their whole file.
 
 `NOTE` lines list the fields that changed. They are for the reviewer and are never an approval.
 

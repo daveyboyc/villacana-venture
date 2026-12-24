@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 from build_references import build, model_features, ROOT
-from placement_verification import FRAME, MEASURED_RMS_M, camera_snapshot, model_inventory, source_snapshot, packet_digest
+from placement_verification import FRAME, MEASURED_RMS_M, camera_snapshot, measured_sources, model_inventory, source_snapshot, packet_digest
 
 
 def main():
@@ -31,8 +31,8 @@ def main():
         cameras=set(args.cameras);required=set(feature['photos'])|cameras|({'map:ground'} if args.aerial else set())
         blank=lambda source,use:{'id':'','use':use,'source':source,'sourcePixel':None,'modelPoint':None,'identification':'',**({} if source=='map:ground' else {'planeY':None,'planeBasis':''})}
         used=sorted(cameras)+(['map:ground'] if args.aerial else [])
-        print(json.dumps({'id':'REPLACE_WITH_UNIQUE_REVIEW_ID','feature':feature['id'],'task':args.task,'method':'measured','author':'','checked':'','frame':FRAME,'toleranceM':MEASURED_RMS_M,'limitations':'',
-            'snapshot':{'feature':state['featureDigest'],'sources':source_snapshot(ROOT,required,{e['id']:e for e in catalog}),'cameras':camera_snapshot(ROOT,cameras)},
+        print(json.dumps({'id':'REPLACE_WITH_UNIQUE_REVIEW_ID','feature':feature['id'],'task':args.task,'method':'measured','author':'','checked':'','frame':FRAME,'toleranceM':MEASURED_RMS_M,'limitations':'','sources':sorted(required),
+            'snapshot':{'feature':state['featureDigest'],'sources':measured_sources(ROOT,required,{e['id']:e for e in catalog}),'cameras':camera_snapshot(ROOT,cameras)},
             'points':[blank(s,'changed') for s in used]+[blank(used[0],'held-out') for _ in range(2)],
             'residuals':{'rmsM':None,'worstM':None,'heldOutRmsM':None,'heldOutWorstM':None},
             'overlay':{'path':'','sha256':''},'comparison':{'path':'','sha256':''},'render':{'path':'','sha256':''},'resolves':[],'supersedes':[],
