@@ -1334,11 +1334,11 @@
    "id": "elena",
    "name": "Calle Elena",
    "counts": {
-    "ready": 10,
+    "ready": 11,
     "needs-evidence": 1,
     "needs-source-access": 0,
-    "awaiting-review": 1,
-    "accepted": 0
+    "awaiting-review": 2,
+    "accepted": 1
    },
    "discrepancies": [
     {
@@ -1601,7 +1601,7 @@
      "area": "elena",
      "kind": "completeness",
      "task": "elena-north-corner",
-     "status": "open",
+     "status": "fixed",
      "requests": [],
      "description": "The magnolia with seed cones whose crown shows over the CALLE DE ELENA wall (IMG_2455, IMG_2965) stands in the hedged tree bed east of the Elena north mouth (bearing about 283 degrees from IMG_2455's fitted camera, against 289 for elena-north-tree-bed-2), above its lantana; its limbs reach west over the wall and it is most likely the dark canopy over the corner pocket on the aerial. The model has a pollarded tree there. A tree first placed inside the corner patio was removed in the detail review: the house's south gallery shows clear above the wall where it stood.",
      "sources": [
@@ -1611,6 +1611,162 @@
      ],
      "features": [
       "elena_north.json:elena-north-tree-bed-2"
+     ],
+     "resolution": "24 December 2026: the pollarded tree is replaced by a magnolia over leggy roses. The bed ring is unchanged. The trunk stays at the bed centre because no solved camera sees it (evidence request elena-north-tree-bed-2-magnolia-trunk), so placement is not approved. The look is judged separately in elena-north-tree-bed-2-magnolia-look. Two details in the description above are wrong: the bed holds roses, not lantana, and the limbs stand in front of the wall, not over it.",
+     "state": "awaiting-review",
+     "blockers": [
+      "a different reviewer must inspect the actual sources and comparisons",
+      "review needs date, accepted decision and notes",
+      "review packet digest missing or changed; independent reviewer must attest this exact packet",
+      "review must inspect every declared source at full size",
+      "acceptance snapshot missing or stale; re-render and re-review",
+      "render: file paths must be relative to the public repository",
+      "comparison: file paths must be relative to the public repository",
+      "overlay: file paths must be relative to the public repository",
+      "placement requires two solved photo cameras, or one solved camera plus the aerial",
+      "elena_north.json:elena-north-tree-bed-2: current placement approval is required",
+      "elena_north.json:elena-north-tree-bed-2: no placement review IDs",
+      "elena_north.json:elena-north-tree-bed-2: placement tolerance exceeds 0.3 m or is absent",
+      "all appearance checklist items must pass in Inspect Details"
+     ]
+    },
+    {
+     "id": "elena-north-tree-bed-2-magnolia-look",
+     "area": "elena",
+     "kind": "appearance",
+     "task": "elena-north-corner",
+     "status": "fixed",
+     "requests": [],
+     "description": "Look of the planting in the hedged bed east of the Elena north mouth: one mature magnolia with a smooth pale trunk, limbs showing under an uneven crown of glossy dark leaves with rusty undersides and seed cones, over leggy roses in mostly bare soil. The model had a pollarded tree and strap-leaved plants. Position, crown size and height are not covered.",
+     "sources": [
+      "IMG_2514.jpg",
+      "IMG_2197.jpg",
+      "IMG_2455.jpg",
+      "IMG_2965.jpg",
+      "map:ground"
+     ],
+     "features": [
+      "elena_north.json:elena-north-tree-bed-2"
+     ],
+     "review": {
+      "author": "claude-zone-a-builder",
+      "reviewer": "claude-zone-a-verifier",
+      "kind": "agent",
+      "date": "2026-12-24",
+      "decision": "accepted",
+      "notes": "Look only: accepted in round two after round one was rejected. Own renders in Inspect Layout, Details and Afterlight against the full-size photos. Magnolia with visible limbs, dark glossy leaves and seed cones over leggy roses in bare soil; crown 4.7 x 4.8 m with leaves, clear of walls, roofs and the bed 1 tree; Layout pixel-identical in two views. Not checked: trunk position, crown size and height (estimates, no solved camera), the exact IMG_2514 view, phones, performance, production build and browser tests. See docs/reviews/elena-north-tree-bed-2-magnolia/verifier-findings.md.",
+      "sourcesInspected": [
+       "IMG_2514.jpg",
+       "IMG_2197.jpg",
+       "IMG_2455.jpg",
+       "IMG_2965.jpg",
+       "map:ground"
+      ],
+      "checklist": {
+       "presence": true,
+       "shape": true,
+       "materials": true,
+       "visible-details": true
+      },
+      "render": {
+       "path": "docs/reviews/elena-north-tree-bed-2-magnolia/verifier-render-details.jpg",
+       "sha256": "e66f961010830a3dab480f3d5a175a341be874cf7cf2c1377bcf448e9efa918e"
+      },
+      "comparison": {
+       "path": "docs/reviews/elena-north-tree-bed-2-magnolia/verifier-comparison.jpg",
+       "sha256": "7d145d6a884ed784b05d17e1fd2d3e6d8a5f3797ac4f24384e3d18bbb27af8ba"
+      },
+      "overlay": {
+       "path": "docs/reviews/elena-north-tree-bed-2-magnolia/verifier-overlay.jpg",
+       "sha256": "a946402f029a4159ab79ec56d19f8731f713df4971d8754befa63a0b50a623a1"
+      },
+      "snapshot": {
+       "standard": "e3fb07417b3402e066b24a2c1411a1bde235d365c4f9c2bd58e214ed7736712d",
+       "criterion": "a5c18aa6fe10814e9ea3089aa420014d251772a88eaa4201a73106824ff65a4b",
+       "models": {
+        "elena_north.json:elena-north-tree-bed-2": {
+         "modelDigest": "ac53313d05b64d71cc03c4d0fd7396df8bfdd923ff1491b10bbf0a79c5f29f22",
+         "contextDigest": "bc55d0231de6b279e03a5e6b80d2568de472ae50e0e117851c0fc9c6c2226b93",
+         "inputs": {
+          "data/elena_north.json": "880ef2da7908da1af99de96bb661825522e7c8ca77ee5ce98119b5302f48c9bb",
+          "src/blueprint.ts": "f7c8e51330e72cdc0a57221b7b2b2f1ddbaec25b7c25093b042c70e79594da70",
+          "src/elena-north.ts": "ddc56b128c39b2b8029106ae97650c9bc385146fc248f04a56e0cd688b61956b"
+         },
+         "record": {
+          "id": "2078f7b3915a607d",
+          "ring": "3761de6321e650ef",
+          "kerb": "221764976efe0413",
+          "~planting": "c103247f1c37da96",
+          "hedgeBorder": "bffb16d6fe1445f0"
+         },
+         "basis": "3232309b527f9ea5",
+         "featureDigest": "414108bc129627a1b5aef234be4521ddf545e2d6352f20800764c0622d210eeb",
+         "geometry": {
+          "ring": [
+           [
+            -146.59,
+            48.63
+           ],
+           [
+            -145.21,
+            51.0
+           ],
+           [
+            -143.12,
+            49.79
+           ],
+           [
+            -144.51,
+            47.41
+           ]
+          ]
+         }
+        }
+       },
+       "sources": {
+        "IMG_2514.jpg": "aa76aa4baf1cb33eb6396dc9d2ab57596d6883778935e0db56cc6c8219f123b1",
+        "IMG_2197.jpg": "ecbda642fb4610791be154bb1713b74e6b4bcc1e0f01949c50712b1420958ca6",
+        "IMG_2455.jpg": "8df46fe64934593ff1c9ed59d19678d683b6cc97d7b27327c9879b57cf211dc9",
+        "IMG_2965.jpg": "8f54c3ed7f5fd0f067ab16c80726f2b021495e25cf9a7350d592cd98fcceb2a0",
+        "map:ground": "7584b1015742d678404c3002bb6daaee045772e8a587ebbfa60b97cf3d65ff50"
+       },
+       "cameras": "c68c3054614152ad8a462518d5c38ab353bcef137ebfcff81f913ccecd59a5be"
+      },
+      "packetDigest": "ffabc9999332905d921e769f52a56cfe1e4fef7e82112a3b6819521d125d07c5"
+     },
+     "state": "accepted",
+     "blockers": []
+    },
+    {
+     "id": "elena-north-mouth-raised-tiles",
+     "area": "elena",
+     "kind": "height",
+     "task": "elena-north-corner",
+     "status": "open",
+     "requests": [],
+     "description": "At the Elena north mouth a slab of lane tiles stands proud of the Cervantes paving with a visible pale edge. IMG_2514 and IMG_2197 show the tiles, the aggregate margin and the red drain grating flush with each other. Found by the independent verifier of the bed 2 magnolia, 24 December 2026.",
+     "sources": [
+      "IMG_2514.jpg",
+      "IMG_2197.jpg"
+     ],
+     "features": [],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "elena-north-beds-order-and-planting",
+     "area": "elena",
+     "kind": "completeness",
+     "task": "elena-north-corner",
+     "status": "open",
+     "requests": [],
+     "description": "IMG_2198 and IMG_2200 show magnolias in the beds north of elena-north-tree-bed-2, where the model has a pollarded tree in elena-north-tree-bed-1. The order also seems to differ: a bed of strap-leaved plants next to bed 2, then another hedged bed. Compare the beds with the photos before replanting them. Found by the independent verifier of the bed 2 magnolia, 24 December 2026.",
+     "sources": [
+      "IMG_2198.jpg",
+      "IMG_2200.jpg"
+     ],
+     "features": [
+      "elena_north.json:elena-north-tree-bed-1"
      ],
      "state": "ready",
      "blockers": []
@@ -1632,6 +1788,23 @@
       "IMG_2360.jpg",
       "IMG_2799.jpg",
       "IMG_2800.jpg",
+      "map:ground"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "elena-north-tree-bed-2-magnolia-trunk",
+     "area": "elena",
+     "kind": "photo",
+     "ask": "A ground photo that can be solved, showing the magnolia trunk in the hedged bed east of the Elena north mouth (elena-north-tree-bed-2) together with the bed kerb and a registry house corner or the CALLE DE ELENA wall. Stand in the mouth or on the lane beside the bed, about (-146.2, 51.4), and face the trunk so the kerb corners are in frame. A roof shot will not do: the trunk is under the canopy.",
+     "why": "IMG_2514 shows the trunk inside the hedged bed, but the camera is not solved, and the aerial shows only canopy. The trunk is left at the bed centre, the same station as the former pollarded tree. A solved view is needed before moving it.",
+     "features": [
+      "elena_north.json:elena-north-tree-bed-2"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2197.jpg",
+      "IMG_2514.jpg",
       "map:ground"
      ],
      "state": "open"
@@ -2381,7 +2554,7 @@
    "id": "cervantes",
    "name": "Calle Miguel de Cervantes",
    "counts": {
-    "ready": 2,
+    "ready": 3,
     "needs-evidence": 0,
     "needs-source-access": 0,
     "awaiting-review": 1,
@@ -2488,6 +2661,22 @@
      "features": [
       "cervantes_garden_door.json:cervantes-garden-door"
      ],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "cervantes-floating-hedge-east-of-elena",
+     "area": "cervantes",
+     "kind": "appearance",
+     "task": "cervantes-lane-edges",
+     "status": "open",
+     "requests": [],
+     "description": "In Details a smooth green sausage-shaped hedge hangs in the air against the garden wall on the north side of Cervantes, just east of the Elena north mouth. IMG_2197 shows a leafy lantana bush there, growing from the ground behind the kerb. Found by the independent verifier of the bed 2 magnolia, 24 December 2026. Likely cause: this hedge was built from IMG_2356, whose GPS lies west of the mouth and which seems to look east across it, so it shows the plumbago bed already modelled on the west side. To be confirmed by a verifier before the hedge and its kerb are removed.",
+     "sources": [
+      "IMG_2197.jpg",
+      "IMG_2356.jpg"
+     ],
+     "features": [],
      "state": "ready",
      "blockers": []
     }
@@ -7194,11 +7383,11 @@
    "id": "whole-resort",
    "name": "The whole resort",
    "counts": {
-    "ready": 21,
+    "ready": 23,
     "needs-evidence": 18,
     "needs-source-access": 0,
-    "awaiting-review": 5,
-    "accepted": 0
+    "awaiting-review": 6,
+    "accepted": 1
    },
    "discrepancies": [
     {
@@ -7828,7 +8017,7 @@
      "area": "elena",
      "kind": "completeness",
      "task": "elena-north-corner",
-     "status": "open",
+     "status": "fixed",
      "requests": [],
      "description": "The magnolia with seed cones whose crown shows over the CALLE DE ELENA wall (IMG_2455, IMG_2965) stands in the hedged tree bed east of the Elena north mouth (bearing about 283 degrees from IMG_2455's fitted camera, against 289 for elena-north-tree-bed-2), above its lantana; its limbs reach west over the wall and it is most likely the dark canopy over the corner pocket on the aerial. The model has a pollarded tree there. A tree first placed inside the corner patio was removed in the detail review: the house's south gallery shows clear above the wall where it stood.",
      "sources": [
@@ -7839,8 +8028,23 @@
      "features": [
       "elena_north.json:elena-north-tree-bed-2"
      ],
-     "state": "ready",
-     "blockers": []
+     "resolution": "24 December 2026: the pollarded tree is replaced by a magnolia over leggy roses. The bed ring is unchanged. The trunk stays at the bed centre because no solved camera sees it (evidence request elena-north-tree-bed-2-magnolia-trunk), so placement is not approved. The look is judged separately in elena-north-tree-bed-2-magnolia-look. Two details in the description above are wrong: the bed holds roses, not lantana, and the limbs stand in front of the wall, not over it.",
+     "state": "awaiting-review",
+     "blockers": [
+      "a different reviewer must inspect the actual sources and comparisons",
+      "review needs date, accepted decision and notes",
+      "review packet digest missing or changed; independent reviewer must attest this exact packet",
+      "review must inspect every declared source at full size",
+      "acceptance snapshot missing or stale; re-render and re-review",
+      "render: file paths must be relative to the public repository",
+      "comparison: file paths must be relative to the public repository",
+      "overlay: file paths must be relative to the public repository",
+      "placement requires two solved photo cameras, or one solved camera plus the aerial",
+      "elena_north.json:elena-north-tree-bed-2: current placement approval is required",
+      "elena_north.json:elena-north-tree-bed-2: no placement review IDs",
+      "elena_north.json:elena-north-tree-bed-2: placement tolerance exceeds 0.3 m or is absent",
+      "all appearance checklist items must pass in Inspect Details"
+     ]
     },
     {
      "id": "picasso-car-park-long-wall-missing",
@@ -8274,6 +8478,163 @@
       "height review needs finite nonnegative rmsM, uncertaintyM and toleranceM",
       "height tolerance needs a source-backed basis and held-out measurements"
      ]
+    },
+    {
+     "id": "elena-north-tree-bed-2-magnolia-look",
+     "area": "elena",
+     "kind": "appearance",
+     "task": "elena-north-corner",
+     "status": "fixed",
+     "requests": [],
+     "description": "Look of the planting in the hedged bed east of the Elena north mouth: one mature magnolia with a smooth pale trunk, limbs showing under an uneven crown of glossy dark leaves with rusty undersides and seed cones, over leggy roses in mostly bare soil. The model had a pollarded tree and strap-leaved plants. Position, crown size and height are not covered.",
+     "sources": [
+      "IMG_2514.jpg",
+      "IMG_2197.jpg",
+      "IMG_2455.jpg",
+      "IMG_2965.jpg",
+      "map:ground"
+     ],
+     "features": [
+      "elena_north.json:elena-north-tree-bed-2"
+     ],
+     "review": {
+      "author": "claude-zone-a-builder",
+      "reviewer": "claude-zone-a-verifier",
+      "kind": "agent",
+      "date": "2026-12-24",
+      "decision": "accepted",
+      "notes": "Look only: accepted in round two after round one was rejected. Own renders in Inspect Layout, Details and Afterlight against the full-size photos. Magnolia with visible limbs, dark glossy leaves and seed cones over leggy roses in bare soil; crown 4.7 x 4.8 m with leaves, clear of walls, roofs and the bed 1 tree; Layout pixel-identical in two views. Not checked: trunk position, crown size and height (estimates, no solved camera), the exact IMG_2514 view, phones, performance, production build and browser tests. See docs/reviews/elena-north-tree-bed-2-magnolia/verifier-findings.md.",
+      "sourcesInspected": [
+       "IMG_2514.jpg",
+       "IMG_2197.jpg",
+       "IMG_2455.jpg",
+       "IMG_2965.jpg",
+       "map:ground"
+      ],
+      "checklist": {
+       "presence": true,
+       "shape": true,
+       "materials": true,
+       "visible-details": true
+      },
+      "render": {
+       "path": "docs/reviews/elena-north-tree-bed-2-magnolia/verifier-render-details.jpg",
+       "sha256": "e66f961010830a3dab480f3d5a175a341be874cf7cf2c1377bcf448e9efa918e"
+      },
+      "comparison": {
+       "path": "docs/reviews/elena-north-tree-bed-2-magnolia/verifier-comparison.jpg",
+       "sha256": "7d145d6a884ed784b05d17e1fd2d3e6d8a5f3797ac4f24384e3d18bbb27af8ba"
+      },
+      "overlay": {
+       "path": "docs/reviews/elena-north-tree-bed-2-magnolia/verifier-overlay.jpg",
+       "sha256": "a946402f029a4159ab79ec56d19f8731f713df4971d8754befa63a0b50a623a1"
+      },
+      "snapshot": {
+       "standard": "e3fb07417b3402e066b24a2c1411a1bde235d365c4f9c2bd58e214ed7736712d",
+       "criterion": "a5c18aa6fe10814e9ea3089aa420014d251772a88eaa4201a73106824ff65a4b",
+       "models": {
+        "elena_north.json:elena-north-tree-bed-2": {
+         "modelDigest": "ac53313d05b64d71cc03c4d0fd7396df8bfdd923ff1491b10bbf0a79c5f29f22",
+         "contextDigest": "bc55d0231de6b279e03a5e6b80d2568de472ae50e0e117851c0fc9c6c2226b93",
+         "inputs": {
+          "data/elena_north.json": "880ef2da7908da1af99de96bb661825522e7c8ca77ee5ce98119b5302f48c9bb",
+          "src/blueprint.ts": "f7c8e51330e72cdc0a57221b7b2b2f1ddbaec25b7c25093b042c70e79594da70",
+          "src/elena-north.ts": "ddc56b128c39b2b8029106ae97650c9bc385146fc248f04a56e0cd688b61956b"
+         },
+         "record": {
+          "id": "2078f7b3915a607d",
+          "ring": "3761de6321e650ef",
+          "kerb": "221764976efe0413",
+          "~planting": "c103247f1c37da96",
+          "hedgeBorder": "bffb16d6fe1445f0"
+         },
+         "basis": "3232309b527f9ea5",
+         "featureDigest": "414108bc129627a1b5aef234be4521ddf545e2d6352f20800764c0622d210eeb",
+         "geometry": {
+          "ring": [
+           [
+            -146.59,
+            48.63
+           ],
+           [
+            -145.21,
+            51.0
+           ],
+           [
+            -143.12,
+            49.79
+           ],
+           [
+            -144.51,
+            47.41
+           ]
+          ]
+         }
+        }
+       },
+       "sources": {
+        "IMG_2514.jpg": "aa76aa4baf1cb33eb6396dc9d2ab57596d6883778935e0db56cc6c8219f123b1",
+        "IMG_2197.jpg": "ecbda642fb4610791be154bb1713b74e6b4bcc1e0f01949c50712b1420958ca6",
+        "IMG_2455.jpg": "8df46fe64934593ff1c9ed59d19678d683b6cc97d7b27327c9879b57cf211dc9",
+        "IMG_2965.jpg": "8f54c3ed7f5fd0f067ab16c80726f2b021495e25cf9a7350d592cd98fcceb2a0",
+        "map:ground": "7584b1015742d678404c3002bb6daaee045772e8a587ebbfa60b97cf3d65ff50"
+       },
+       "cameras": "c68c3054614152ad8a462518d5c38ab353bcef137ebfcff81f913ccecd59a5be"
+      },
+      "packetDigest": "ffabc9999332905d921e769f52a56cfe1e4fef7e82112a3b6819521d125d07c5"
+     },
+     "state": "accepted",
+     "blockers": []
+    },
+    {
+     "id": "cervantes-floating-hedge-east-of-elena",
+     "area": "cervantes",
+     "kind": "appearance",
+     "task": "cervantes-lane-edges",
+     "status": "open",
+     "requests": [],
+     "description": "In Details a smooth green sausage-shaped hedge hangs in the air against the garden wall on the north side of Cervantes, just east of the Elena north mouth. IMG_2197 shows a leafy lantana bush there, growing from the ground behind the kerb. Found by the independent verifier of the bed 2 magnolia, 24 December 2026. Likely cause: this hedge was built from IMG_2356, whose GPS lies west of the mouth and which seems to look east across it, so it shows the plumbago bed already modelled on the west side. To be confirmed by a verifier before the hedge and its kerb are removed.",
+     "sources": [
+      "IMG_2197.jpg",
+      "IMG_2356.jpg"
+     ],
+     "features": [],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "elena-north-mouth-raised-tiles",
+     "area": "elena",
+     "kind": "height",
+     "task": "elena-north-corner",
+     "status": "open",
+     "requests": [],
+     "description": "At the Elena north mouth a slab of lane tiles stands proud of the Cervantes paving with a visible pale edge. IMG_2514 and IMG_2197 show the tiles, the aggregate margin and the red drain grating flush with each other. Found by the independent verifier of the bed 2 magnolia, 24 December 2026.",
+     "sources": [
+      "IMG_2514.jpg",
+      "IMG_2197.jpg"
+     ],
+     "features": [],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "elena-north-beds-order-and-planting",
+     "area": "elena",
+     "kind": "completeness",
+     "task": "elena-north-corner",
+     "status": "open",
+     "requests": [],
+     "description": "IMG_2198 and IMG_2200 show magnolias in the beds north of elena-north-tree-bed-2, where the model has a pollarded tree in elena-north-tree-bed-1. The order also seems to differ: a bed of strap-leaved plants next to bed 2, then another hedged bed. Compare the beds with the photos before replanting them. Found by the independent verifier of the bed 2 magnolia, 24 December 2026.",
+     "sources": [
+      "IMG_2198.jpg",
+      "IMG_2200.jpg"
+     ],
+     "features": [
+      "elena_north.json:elena-north-tree-bed-1"
+     ],
+     "state": "ready",
+     "blockers": []
     }
    ],
    "requests": [
@@ -8579,6 +8940,23 @@
       "IMG_2360.jpg",
       "IMG_2799.jpg",
       "IMG_2800.jpg",
+      "map:ground"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "elena-north-tree-bed-2-magnolia-trunk",
+     "area": "elena",
+     "kind": "photo",
+     "ask": "A ground photo that can be solved, showing the magnolia trunk in the hedged bed east of the Elena north mouth (elena-north-tree-bed-2) together with the bed kerb and a registry house corner or the CALLE DE ELENA wall. Stand in the mouth or on the lane beside the bed, about (-146.2, 51.4), and face the trunk so the kerb corners are in frame. A roof shot will not do: the trunk is under the canopy.",
+     "why": "IMG_2514 shows the trunk inside the hedged bed, but the camera is not solved, and the aerial shows only canopy. The trunk is left at the bed centre, the same station as the former pollarded tree. A solved view is needed before moving it.",
+     "features": [
+      "elena_north.json:elena-north-tree-bed-2"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2197.jpg",
+      "IMG_2514.jpg",
       "map:ground"
      ],
      "state": "open"

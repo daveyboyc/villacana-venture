@@ -779,7 +779,7 @@
   "id": "IMG_2198.jpg",
   "kind": "phone-photo",
   "path": "public/photos-ref/IMG_2198.jpg",
-  "title": "Calle Elena north: lane with low white bed walls and pollarded trees",
+  "title": "Calle Elena north: lane with low white bed walls and a spreading magnolia",
   "shows": [
    "elena"
   ],
@@ -789,7 +789,7 @@
    "layout",
    "planting"
   ],
-  "note": null,
+  "note": "19 December 2026: the near tree on the right has a grey trunk and a dense spreading crown, not a pollarded head. It stands in the beds north of elena-north-tree-bed-2, not in that bed (corrected 24 December 2026).",
   "observation": null,
   "taken": "2026-10-11",
   "originalUrl": "https://drive.google.com/file/d/19MigiuysD1PW3FugkIwcI1cGpd-pHbsd/view?usp=drivesdk",
@@ -898,7 +898,6 @@
    "elena_north.json:elena-north-garden-wall",
    "elena_north.json:elena-north-window-return",
    "elena_north.json:elena-north-tree-bed-1",
-   "elena_north.json:elena-north-tree-bed-2",
    "elena_north.json:elena-north-garden-door-path",
    "elena_east_patios.json:elena-east-patios-pergola"
   ],
@@ -7113,6 +7112,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "elena_north.json:elena-north-tree-bed-2",
    "lane_walls.json:elena-north-corner-patio-wall",
    "elena_north_corner_details.json:climbers",
    "elena_north_corner_details.json:lamp",
@@ -9466,7 +9466,7 @@
    "planting",
    "levels"
   ],
-  "note": null,
+  "note": "Looks north from the mouth. The bed on the right is elena-north-tree-bed-2: clipped hedge, leggy roses in bare soil with drip lines, and a smooth pale magnolia trunk. Not a pollarded tree.",
   "observation": null,
   "taken": "2026-10-26",
   "originalUrl": "https://drive.google.com/file/d/1o4oiQbzSpK9y2h1XfcWObKfl24lFEDIk/view?usp=drivesdk",
@@ -9479,22 +9479,23 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "elena_north.json:elena-north-tree-bed-2",
    "lane_walls.json:elena-north-corner-patio-wall",
    "cervantes_lane_edges.json:cervantes-elena-corner-bed",
    "elena_north_corner.json:elena-north-corner-bed"
   ],
   "looksAt": [
-   -147.0,
-   46.0
+   -144.9,
+   49.2
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
-   "elena_north.json:elena-north-tree-bed-1",
+   "elena_north.json:elena-north-tree-bed-2",
    "backdrop.json:aerial-trees",
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north"
   ],
-  "subject": "First hedged bed and drain grating at the foot of Elena north"
+  "subject": "Hedged tree bed east of the Elena north mouth, with the drain grating"
  },
  {
   "id": "IMG_2515.jpg",
@@ -20010,6 +20011,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "elena_north.json:elena-north-tree-bed-2",
    "lane_walls.json:elena-north-corner-patio-wall",
    "elena_north_corner_details.json:climbers",
    "elena_north_corner_details.json:lamp",
