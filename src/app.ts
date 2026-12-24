@@ -29,13 +29,17 @@ function updateRoamLink(url: URL, live = false) {
   const scene = live && currentView === "overview" ? frame.contentDocument : null;
   const camera = scene?.querySelector<HTMLElement>('#scene[data-camera-view="overview"]')?.dataset;
   const centre = camera && scene?.querySelector<HTMLElement>("#overview-controls")?.dataset.centre;
-  const point = centre ? centre.split(",").map(Number) : !area ? inspect : undefined;
+  const livePoint = centre ? centre.split(",").map(Number) : undefined;
+  // The orbit UI reports centimetres. Preserve the initial precise coordinates
+  // on a round trip so rounding cannot put a camera beside a wall inside it.
+  const unchanged = livePoint && inspect && livePoint.every((v,i)=>v===Number(inspect[i]?.toFixed(2)));
+  const point = unchanged ? inspect : livePoint ?? (!area ? inspect : undefined);
   let pose = "";
   if (point && point.length >= 2 && point.every(Number.isFinite)) {
     const [x,z] = point;
     const distance = (s: typeof starts[number]) => Math.hypot(x-s.x,z-s.z);
     const nearest = starts.reduce((a,b) => distance(a) < distance(b) ? a : b);
-    // Keep the same pilot scene on a round trip. Panning away can select a new scene.
+    // Keep the selected reset point on a round trip. Panning away can select a nearer start.
     const source = starts.find(s => s.cam === url.searchParams.get("roam"));
     const returning = source && inspect && Math.hypot(x-inspect[0],z-inspect[1]) < 2;
     if (returning) start = source;
@@ -57,8 +61,14 @@ for (const event of ["pointerdown","contextmenu","click"]) {
   roamLink.addEventListener(event, () => updateRoamLink(new URL(location.href),true));
 }
 
+function mapPoint(x:number,z:number) {
+  const r = frameRotation * Math.PI / 180;
+  return [x*Math.cos(r)-z*Math.sin(r), x*Math.sin(r)+z*Math.cos(r)].join(",");
+}
+
 function setView(view: View, history = true): void {
   const url = new URL(location.href); url.searchParams.set("view", view);
+  if (view !== "fps") url.searchParams.delete("roamPose");
   if (history) window.history.pushState(null, "", url);
   if (currentView !== null && currentView !== view) {
     trackEvent("view_switched", {
@@ -95,13 +105,22 @@ function setView(view: View, history = true): void {
     const phone=navigator.maxTouchPoints>0&&matchMedia("(max-width:900px), (max-height:500px)").matches;
     if(view==="overview"&&phone&&!url.searchParams.has("details"))scene.searchParams.set("details","1");
     // Preserve old bookmarked scene focus/coordinates when opening the canonical app.
-    for (const key of ["details", "at", "look", "study", "place", "camera", "area", "scorecard", "wallGuides", "wall"]) if (url.searchParams.has(key)) scene.searchParams.set(key, url.searchParams.get(key)!);
+    for (const key of ["details", "at", "look", "study", "place", "camera", "area", "scorecard", "wallGuides", "wall", "finish"]) if (url.searchParams.has(key)) scene.searchParams.set(key, url.searchParams.get(key)!);
     if (view === "overview" && url.searchParams.has("inspect") && !url.searchParams.has("area")) {
       scene.searchParams.set("inspect", url.searchParams.get("inspect")!);
     }
     if (view === "fps") {
       for (const key of ["photo", "at", "look", "study", "place", "scorecard", "area"]) scene.searchParams.delete(key);
       scene.searchParams.set("pool", "north,middle,south,main");
+      // Game accepts at/look in the map's rotated frame. Roam uses east/south metres.
+      const pose = url.searchParams.get("roamPose")?.split(",").map(v=>v.trim()?Number(v):NaN);
+      if (pose?.length===3 && pose.every(Number.isFinite)) {
+        const [x,z,yaw] = pose;
+        if (Math.abs(x)<400 && Math.abs(z)<400 && Math.abs(yaw)<=2*Math.PI) {
+          scene.searchParams.set("at", mapPoint(x,z));
+          scene.searchParams.set("look", mapPoint(x+Math.sin(yaw),z-Math.cos(yaw)));
+        }
+      }
       const camera = url.searchParams.get("camera");
       scene.searchParams.set("camera", camera === "first" || camera === "third" ? camera : "first");
       scene.searchParams.set("weapon", "shotgun");
@@ -112,12 +131,12 @@ function setView(view: View, history = true): void {
       scene.searchParams.set("details", "1");
     }
     if (selectedPoint && view === "overview" && !url.searchParams.has("area") && !scene.searchParams.has("inspect")) {
-      const r = frameRotation * Math.PI / 180, [x, z] = selectedPoint;
-      const turned = `${(x * Math.cos(r) - z * Math.sin(r)).toFixed(2)},${(x * Math.sin(r) + z * Math.cos(r)).toFixed(2)}`;
-      scene.searchParams.set("focus", turned);
+      scene.searchParams.set("focus", mapPoint(selectedPoint[0],selectedPoint[1]));
     }
 
-    if (frame.src !== scene.href) frame.src = scene.href;
+    // The finish changes in place, so on its own it is no reason to load the model again.
+    const model = (href: string) => { if (!href) return ""; const u = new URL(href); u.searchParams.delete("finish"); return u.href; };
+    if (model(frame.src) !== model(scene.href)) frame.src = scene.href;
     document.querySelectorAll<HTMLDialogElement>("dialog[open]").forEach(d => d.close());
   }
   window.dispatchEvent(new Event("resize"));
@@ -168,6 +187,16 @@ window.addEventListener("message", event => {
     const url=new URL(location.href);url.searchParams.set('wallGuides',event.data.on?'1':'0');
     if(typeof event.data.wall==='string'&&event.data.wall)url.searchParams.set('wall',event.data.wall);else url.searchParams.delete('wall');
     history.replaceState(null,'',url);
+  }
+  if(event.data?.type==='villacana-finish'){
+    const url=new URL(location.href),{finish,details,inspect}=event.data;
+    if(finish==='afterlight')url.searchParams.set('finish',finish);else url.searchParams.delete('finish');
+    if(typeof details==='boolean'&&typeof inspect==='string'){
+      url.searchParams.set('details',details?'1':'0');url.searchParams.set('inspect',inspect);
+      for(const key of ['area','photo','at','look','place'])url.searchParams.delete(key);
+      window.history.replaceState(null,'',url);
+      setView('overview',false);
+    }else window.history.replaceState(null,'',url);
   }
   if(event.data?.type==='villacana-inspect-area' && typeof event.data.area==='string'){
     const url = new URL(location.href);

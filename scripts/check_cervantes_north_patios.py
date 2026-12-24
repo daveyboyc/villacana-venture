@@ -1,4 +1,5 @@
 """Verify only visible fragments, evidence, registry/route separation and shared consumers."""
+from scene_source import scene_has
 import json, math
 from pathlib import Path
 from check_map import inside
@@ -19,6 +20,6 @@ for w in d['walls']:
   assert not any(inside(*p,pool['ring']) for pool in s['pools'])
 for p in d['planting']:
  assert not any(inside(*p['at'],b['ring']) for b in s['buildings'])
-assert 'cervantesNorthPartitionRings()' in (ROOT/'src/slice.ts').read_text()
+assert scene_has('cervantesNorthPartitionRings()')
 assert 'cervantesNorthPartitions' in (ROOT/'src/blueprint.ts').read_text()
 print('Cervantes north partial partitions: evidence, honest limits, route clearances, unchanged registry and shared map/collision PASS')

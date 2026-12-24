@@ -11,8 +11,11 @@
     "preview": "vite preview --host 0.0.0.0 --port 4731",
     "photos:assign": "python3 scripts/assign_photo_map.py",
     "prebuild": "python3 scripts/assign_photo_map.py && python3 scripts/build_references.py --check && python3 scripts/build_photo_map.py && python3 scripts/build_patio_walls.py",
+    "check:geometry": "python3 scripts/geometry_check.py",
     "audit:walls": "python3 scripts/audit_wall_candidates.py",
     "test:layout": "node scripts/test_layout_browser.cjs",
+    "audit:shared": "node scripts/patrol_shared.mjs",
+    "test:roam": "node scripts/test_roam_browser.mjs",
     "audit:resort": "node scripts/run_roam_patrol.mjs --all",
     "audit:roam": "node scripts/run_roam_patrol.mjs"
   },

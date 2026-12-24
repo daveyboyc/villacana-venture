@@ -37,6 +37,7 @@ import { mapLabels, referenceEditor } from "./references";
 import { addRestaurantInteriors, restaurantFixtureRings, restaurantGroundParts, restaurantInView, restaurantWalkOffset } from "./restaurant-interiors";
 import { propRadius, protectedRoutes, routeClearance } from "./route-clearance";
 import { areaScorecard } from "./scorecard";
+import { finishSwitch } from "./finish/finish-switch";
 import { addSeafrontOutlines } from "./seafront";
 import { addSeafrontFence, seafrontFenceRings } from "./seafront-fence";
 import { addSeaside, makeSeaside, type Seaside } from "./seaside";
@@ -846,6 +847,8 @@ async function boot(): Promise<void> {
     if (document.visibilityState === "hidden") stroll.flush("hidden", overview);
   });
   window.addEventListener("pagehide", () => stroll.flush("pagehide", overview));
+  // Layout / Details / Afterlight: the switch, and a look over the finished scene; no geometry is read or changed.
+  finishSwitch(scene);
   const scorecard = areaScorecard(scene, liveGroundY, (id) => stroll.visitArea(id));
   const gateButton = document.querySelector<HTMLButtonElement>("#gate-control")!;
   gateButton.addEventListener("click", () => {

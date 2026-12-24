@@ -62,6 +62,7 @@ export function surfaceTexture(kind:"plaster"|"paving"|"mosaic"|"turf"):THREE.Te
   }
   const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.setScalar(kind==="plaster"?1:1/1.6);texture.anisotropy=4;cache.set(kind,texture);return texture;
 }
+/** One shared material per colour and side. Never change a returned material (ask for the side you need, or clone it): every wall of that colour would change. */
 const plasterCache=new Map<string,THREE.MeshStandardMaterial>();
 export function plasterMaterial(color="#f7f7ee",side:THREE.Side=THREE.FrontSide):THREE.MeshStandardMaterial {
   const key=`${color}|${side}`;const saved=plasterCache.get(key);if(saved)return saved;

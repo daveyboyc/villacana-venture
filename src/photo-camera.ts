@@ -2,6 +2,9 @@ import * as THREE from "three";
 import poseData from "../data/photo_poses.json";
 import { batchStatic } from "./static-batch";
 import { createDetailDistance, type DetailDistance } from "./detail-distance";
+import { cameraSurface, daliContact, type RoamHost } from "./roam-camera";
+import { createRoamAtmosphere } from "./roam-atmosphere";
+import { laneWalls } from "./lane-walls";
 import { asset } from "./asset";
 import type { Skeleton, Vec2 } from "./types";
 
@@ -12,12 +15,8 @@ type PoseRecord = { image: [number, number]; initial: PhotoPose; solved?: { pose
 const records = (poseData as unknown as { photos: Record<string, PoseRecord> }).photos;
 const rad = (degrees: number) => (degrees * Math.PI) / 180;
 
-/** A same-origin Roam host supplies the player camera. Heights are relative to
- * the floor because the two renderers use different vertical datums. */
-type RoamCamera = {
-  x: number; z: number; yaw: number; pitch: number; roll: number; eye: number; fov: number;
-};
-type RoamHost = Window & { readRoamCamera?: () => RoamCamera | undefined };
+// Roam owns its controls. Inspect owns the only scene, including the standing surface.
+let lighting: ReturnType<typeof createRoamAtmosphere> | undefined;
 let comparing = false;
 let distance: DetailDistance | undefined;
 let modelFloor: ((x: number, z: number) => number) | undefined;
@@ -32,9 +31,13 @@ function comparisonCamera() {
     apply(camera: THREE.PerspectiveCamera) {
       const pose = (parent as RoamHost).readRoamCamera?.();
       if (!pose || !modelFloor) return;
-      const { x, z, yaw, pitch, roll, eye, fov } = pose;
+      const { x, z, yaw, pitch, eye, fov, golden } = pose;
+      canvas.dataset.light = golden ? "afterlight" : "daylight";
+      // finish-switch.ts draws Afterlight in full once the model is ready. Until then, or if this browser
+      // cannot run it, the simple sunset stands in. Wait for its first frame: both hook the same render.
+      if (canvas.dataset.finish) lighting?.(golden && canvas.dataset.finish !== "afterlight");
       camera.position.set(x, modelFloor(x,z) + eye, z);
-      camera.rotation.set(pitch, -yaw, roll, "YXZ");
+      camera.rotation.set(pitch, -yaw, 0, "YXZ");
       distance?.update(camera,true,performance.now()/1000);
       camera.fov = fov;
       camera.updateProjectionMatrix();
@@ -100,7 +103,16 @@ export function exportModel(scene: THREE.Scene, skeleton: Skeleton, groundY: (x:
   // The existing camera setup hands us the exact standing surface after scene
   // construction. A live comparison needs that function, never the export grid.
   if (comparing) {
-    modelFloor = standY;
+    modelFloor = daliContact(scene,standY);
+    const host = parent as RoamHost;
+    if (typeof host.connectRoam === "function") {
+      const surface = cameraSurface(skeleton,modelFloor);
+      lighting = createRoamAtmosphere(scene);
+      host.connectRoam(surface,skeleton);
+      if (new URLSearchParams(host.location.search).get("qa")==="1") {
+        Object.assign(host,{roamQA:{...surface,...elenaProbes(scene,modelFloor,skeleton)}});
+      }
+    }
     // The photo path normally keeps every source mesh for export. Roam instead
     // uses the same batching and distance limits as Play, including detail groups.
     for (const group of scene.children) {
@@ -158,4 +170,62 @@ export function exportModel(scene: THREE.Scene, skeleton: Skeleton, groundY: (x:
   }));
   (window as unknown as { villacanaModel: unknown }).villacanaModel = { frame: "scene metres, +x east, +z south, y up", buildings, pools, ground,
     features: [...features].map(([id, segments]) => ({ id, segments })), roads };
+}
+
+// Capture only the named wall faces before batching. Merged meshes hide the
+// source objects but leave their transforms and geometry available to rays.
+function elenaProbes(scene: THREE.Scene, floor:(x:number,z:number)=>number, skeleton:Skeleton) {
+  const names = new Set(laneWalls.filter(w=>w.area==="elena").map(w=>w.id));
+  const masonry: THREE.Mesh[] = [];
+  const props: THREE.Object3D[] = [];
+  const pots = skeleton.props.filter(p=>p.kind==="plant_pot" && p.id.startsWith("calle-elena-"));
+  scene.updateMatrixWorld(true);
+  scene.traverseVisible(o=>{
+    if (o instanceof THREE.Mesh && names.has(o.name)) masonry.push(o);
+    if (o.parent?.name === "elena-junction-details" &&
+        (o.userData.visibleRadius || o.name.startsWith("elena-south-cypress-"))) props.push(o);
+  });
+  if (!masonry.length) throw Error("No Elena wall faces in detailed scene");
+  const ray = new THREE.Raycaster();
+  ray.far = 1.2;
+  return {
+    wallHit(x:number,z:number,nx:number,nz:number,height:number) {
+      return [-1,1].some(side=>{
+        ray.ray.origin.set(x+.6*side*nx,floor(x,z)+height,z+.6*side*nz);
+        ray.ray.direction.set(-nx*side,0,-nz*side);
+        return ray.intersectObjects(masonry,false).length>0;
+      });
+    },
+    supportChecks() {
+      const bases = props.map(prop=>{
+        const {x,z} = prop.getWorldPosition(new THREE.Vector3());
+        return {feature:prop.name,x,z,y:new THREE.Box3().setFromObject(prop,true).min.y};
+      });
+      // A catalog pot can have multiple mesh parts, or a single mobile proxy.
+      // Find the lowest transformed part at each mapped pot, never the batch centre.
+      const low = new Map<string, number>();
+      const matrix = new THREE.Matrix4(), box = new THREE.Box3();
+      scene.traverseVisible(o=>{
+        if (!(o instanceof THREE.InstancedMesh) || o.name!=="prop:plant_pot") return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        for (let i=0;i<o.count;i++) {
+          o.getMatrixAt(i,matrix);
+          matrix.premultiply(o.matrixWorld);
+          const pot = pots.find(p=>Math.hypot(matrix.elements[12]-p.x,matrix.elements[14]-p.z)<.05);
+          if (!pot) continue;
+          box.copy(o.geometry.boundingBox!).applyMatrix4(matrix);
+          low.set(pot.id,Math.min(box.min.y,low.get(pot.id) ?? Infinity));
+        }
+      });
+      if (!props.length || !pots.length || low.size!==pots.length) throw Error("Incomplete Elena support probes");
+      for (const {id,x,z} of pots) bases.push({feature:id,x,z,y:low.get(id)!});
+      const findings = [];
+      for (const {feature,x,z,y} of bases) {
+        const clearance = y-floor(x,z);
+        if (!Number.isFinite(clearance)) throw Error("Missing support height for "+feature);
+        if (clearance > .08) findings.push({kind:"floating-prop",feature,x,z,clearance});
+      }
+      return {checked:bases.length,findings};
+    },
+  };
 }

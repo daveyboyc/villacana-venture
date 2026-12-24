@@ -33,6 +33,16 @@ Detail goes only on structure that has passed its review. Read
 detail sitting on wrong structure. The aim stays an Inspect view close to the
 photos: pools, materials and surfaces, facades, planting and small built details.
 
+**Builder and verifier pairs (Dave, 2026-12-24).** The 3D map is the reference for
+Afterlight, so improve it zone by zone, starting with Zone A: Elena, middle pool and
+south pool. One agent builds a small fix; a second, which starts fresh and does not edit
+the model, makes its own renders and compares them with the full-size photos before
+reading the builder's notes. After two failed rounds, park the fix with a specific photo
+request. Accuracy is judged in Inspect (Layout, then Details); the last look is Inspect's
+**Afterlight** view, for lighting, gaps and floating objects. Walk stays out of scope. Add
+Zones B (north pool, north lanes) and C (Dalí, Cervantes) only after reviewing what
+Zone A's verifier caught, and run at most three pairs at once.
+
 Read `docs/LAYOUT_ACCURACY.md` for the current layout view, sources and remaining
 uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
 
@@ -162,6 +172,9 @@ from the photos; see `docs/LEVELS.md` and check with `scripts/check_levels.py`.
   seen, located, fixed or measured from what the solved cameras can see, and the map's **Photo coverage**
   layer shows it with the photo requests. Use it to list an area's photo coverage (stage 1) and re-run it
   after solving a camera. It says what the photos could support, not what is measured.
+- Geometry check (`docs/GEOMETRY_CHECK.md`): `python3 scripts/geometry_check.py [--area <id>]` finds clashing surfaces,
+  floating, missing or gapped walls, walls on paths and steps in paths, and runs every `scripts/check_*.py`. CI fails on any
+  fault that is new or worse than `data/geometry_baseline.json`. After a fix run it with `--update`; never raise the baseline.
 - Candidate-wall audit (`docs/PATIO_WALLS.md`): run `python3 scripts/audit_wall_candidates.py [--area <id>]`
   (or `npm run audit:walls`, with `--md` / `--json` for checklists) to find untraced zero-storey registry
   enclosures, open lane setbacks with no traced wall/lawn/planter, and recorded wall/patio gaps, ranked by

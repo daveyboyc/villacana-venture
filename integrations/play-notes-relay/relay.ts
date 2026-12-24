@@ -325,6 +325,12 @@ export function createRelayHandler(
     if (!payload.meta || typeof payload.meta !== "object") {
       return jsonResponse({ ok: false, error: "Missing note metadata." }, 400, cors);
     }
+    const expected = url.searchParams.get("id");
+    if (expected !== null && (id !== expected || payload.meta.id !== id ||
+        !payload.annotatedBase64?.startsWith("iVBORw0KGgo") ||
+        !payload.cleanBase64?.startsWith("iVBORw0KGgo"))) {
+      return jsonResponse({ ok: false, error: "Mismatched note or invalid PNG." }, 400, cors);
+    }
     const comment = typeof payload.meta.comment === "string" ? payload.meta.comment.trim() : "";
     if (!comment || comment.length > MAX_COMMENT_LEN) {
       return jsonResponse({ ok: false, error: "Comment is required (max 4000 chars)." }, 400, cors);

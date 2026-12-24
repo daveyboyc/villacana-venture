@@ -514,13 +514,13 @@ async function runRelayUpload(
       readme: buildNoteReadme(note.meta),
     }),
   });
-  // The hosted queue keeps the payload until the Mac confirms the commit.
+  // The hosted queue keeps the payload until GitHub confirms the commit.
   // Only a GitHub receipt counts as synced. Keep the IndexedDB copy throughout.
   for (let attempt = 0; res.status === 202 && attempt < 10; attempt++) {
     await new Promise(resolve => setTimeout(resolve, 3000));
     res = await fetchImpl(endpoint, { headers, redirect: "error", signal: AbortSignal.timeout(15000) });
   }
-  if (res.status === 202) throw new Error("Queued for GitHub. Waiting for the Mac to finish syncing.");
+  if (res.status === 202) throw new Error("Queued for GitHub. The cloud relay will retry automatically.");
   const data = (await res.json().catch(() => ({}))) as {
     ok?: boolean;
     error?: string;

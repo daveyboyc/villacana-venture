@@ -32,7 +32,7 @@ try {
     </script>`}));
   if (!live) await page.route("**/slice.html?*compare=roam*",route => route.fulfill({contentType:"text/html",
     body:`<canvas id="scene" data-ready="true"></canvas><script>
-      setInterval(()=>{const {x,z,yaw,pitch}=parent.readRoamCamera();
+      setInterval(()=>{const p=parent.readRoamCamera();if(!p)return;const {x,z,yaw,pitch}=p;
         document.querySelector("canvas").dataset.roamPose=[x,z,yaw,pitch].join(",");
       },20);
     </script>`}));
@@ -47,11 +47,18 @@ try {
   await page.waitForURL("**/roam.html?cam=H8");
   assert.equal(await page.locator("#start").inputValue(),"H8");
   assert.ok((await page.locator("iframe").getAttribute("src")).endsWith("/pr-377/pilot.html?cam=H8"));
-  await page.waitForFunction(()=>document.querySelector("#inspect").textContent==="Inspect here");
+  await page.waitForFunction(()=>window.readRoamCamera?.());
   await page.waitForFunction(()=>document.querySelector("canvas").getContext("2d").getImageData(180,180,1,1).data[3]===255);
   mkdirSync("layout-checks.local",{recursive:true});
   if (live) await page.waitForFunction(()=>document.querySelector("iframe").contentWindow.__pilot?.frames>1);
   await page.screenshot({path:live?"layout-checks.local/roam-live.png":"layout-checks.local/roam.png"});
+  for (const width of [320,390,561,901,960]) {
+    await page.setViewportSize({width,height:568});
+    assert.ok(await page.locator("nav").evaluate(el=>el.scrollWidth<=el.clientWidth),"Roam overflow at "+width);
+    for (const name of ["3D map","Game"]) {
+      await page.getByRole("link",{name,exact:true}).click({trial:true});
+    }
+  }
   console.log("Afterlight ready");
   assert.equal(await page.locator("#model-scene").count(),0);
   const read = () => page.evaluate(()=> {
@@ -98,22 +105,25 @@ try {
   if (!live) {
     await page.setViewportSize({width:320,height:568});
     assert.ok(await page.locator("nav").evaluate(el=>el.scrollWidth<=el.clientWidth));
-    await page.selectOption("select","H1");
-    await page.waitForURL("**/roam.html?cam=H1");
+    await page.selectOption("select","H4");
+    await page.waitForURL("**/roam.html?cam=H4");
     await page.waitForFunction(()=>document.querySelector("#inspect").href.includes("-181.50"));
   }
-  const coords = new URL(await page.locator("#inspect").evaluate(a=>a.href)).searchParams.get("inspect");
+  const beforeMap = await read();
   await page.locator("#inspect").click();
   await page.waitForFunction(()=>document.querySelector("#resort-scene")?.src.includes("inspect="));
+  const coords = new URL(page.url()).searchParams.get("inspect");
+  const [mx,mz] = coords.split(",").map(Number);
+  assert.ok(Math.hypot(mx-beforeMap[0],mz-beforeMap[1])<.02);
   assert.equal(new URL(await page.locator("#resort-scene").getAttribute("src")).searchParams.get("inspect"),coords);
   const returnUrl = new URL(await roam.evaluate(a=>a.href));
-  assert.equal(returnUrl.searchParams.get("cam"),live ? "H8" : "H1");
+  assert.equal(returnUrl.searchParams.get("cam"),live ? "H8" : "H4");
   const [rx,rz,heading,tilt] = returnUrl.searchParams.get("pose").split(",").map(Number);
   const [x,z,,,bearing] = coords.split(",").map(Number);
   assert.deepEqual([rx,rz,heading],[x,z,-bearing]);
   if (!live) {
     await roam.click();
-    await page.waitForFunction(()=>document.querySelector("#inspect").textContent==="Inspect here");
+    await page.waitForFunction(()=>window.readRoamCamera?.());
     const [px,pz,yaw,pitch] = await read();
     assert.deepEqual([px,pz],[rx,rz]);
     assert.ok(Math.abs(yaw*180/Math.PI-heading)<.001 && Math.abs(pitch*180/Math.PI-tilt)<.001);
@@ -123,6 +133,9 @@ try {
   }
   if (live) {
     await page.frameLocator("#resort-scene").locator('#scene[data-ready="true"]').waitFor();
+    const scene = page.frameLocator("#resort-scene");
+    assert.equal(await scene.locator("#layout-details:visible").count(),0);
+    assert.equal(await scene.locator("#scene").getAttribute("data-details"),"done");
     const centre = await page.frameLocator("#resort-scene").locator("#overview-controls").getAttribute("data-centre");
     await roam.dispatchEvent("pointerdown");
     const pose = new URL(await roam.evaluate(a=>a.href)).searchParams.get("pose").split(",").map(Number);
@@ -130,9 +143,41 @@ try {
     const [cx,cz] = centre.split(",").map(Number);
     assert.ok(Math.hypot(x-cx,z-cz)<.1,centre+" vs "+coords);
   }
+  if (live) {
+    await roam.click();
+    await page.waitForFunction(()=>window.readRoamCamera?.());
+  }
+  const [sx,sz] = await read();
+  await page.keyboard.down("w");
+  await page.waitForFunction(([x,z])=>{
+    const p=window.readRoamCamera();
+    return Math.hypot(p.x-x,p.z-z)>.05;
+  },[sx,sz]);
+  await page.keyboard.up("w");
+  // Wait for the pilot's walking inertia to settle before measuring the transfer.
+  let previous = await read();
+  for (let i=0; i<30; i++) {
+    await page.waitForTimeout(100);
+    const next = await read();
+    if (Math.hypot(next[0]-previous[0],next[1]-previous[1])<.00001) break;
+    previous = next;
+  }
+  const [gx,gz,yaw] = await read();
+  const scene = page.frameLocator("#resort-scene");
+  await page.getByRole("link",{name:"Game",exact:true}).click();
+  await page.waitForURL(base+"?view=fps&roamPose=*");
+  await page.waitForFunction(()=>document.querySelector("#resort-scene")?.src.includes("camera=first"));
+  assert.equal(await page.locator("#view-fps").getAttribute("aria-pressed"),"true");
+  const game = scene.locator('#scene[data-ready="true"]');
+  await game.waitFor();
+  const [px,pz] = (await game.getAttribute("data-player")).split(",").map(Number);
+  assert.ok(Math.hypot(gx-px,gz-pz)<.001,"Game starts where Roam stopped");
+  assert.ok(Math.abs(Math.sin((Number(await game.getAttribute("data-yaw"))-yaw)/2))<.001);
+  console.log("Game position and heading matched",px,pz,yaw);
   assert.deepEqual(errors,[]);
+
   console.log("PASS main nav, map, two-way switch, movement and Inspect handoff",coords);
 } finally {
   await browser.close();
-  server.httpServer.close();
+  await server.close();
 }

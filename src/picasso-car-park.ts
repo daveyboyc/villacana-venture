@@ -58,7 +58,7 @@ export function addPicassoCarPark(scene: THREE.Scene): void {
   group.name = data.id;
   group.userData.noDrape = true;
   group.userData.structural = true;
-  const white = plasterMaterial("#f4f1e8");
+  const white = plasterMaterial("#f4f1e8", THREE.DoubleSide);
   // The wall's foot follows the ground, sampled every metre, while its top is level (laser survey):
   // about 1.4 m high at the uphill north end and 3.1 m at the seaward south end.
   wallPoints.slice(1).forEach((b, i) => {
@@ -88,7 +88,6 @@ export function addPicassoCarPark(scene: THREE.Scene): void {
     geometry.setIndex(index);
     geometry.computeVertexNormals();
     const mesh = new THREE.Mesh(geometry, white);
-    (mesh.material as THREE.Material).side = THREE.DoubleSide;
     mesh.name = wall.id;
     mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);

@@ -9,6 +9,7 @@ house; its back stands against the patio wall, which continues the registry hous
 garden-door wall; the Cervantes arm meets it at the corner and the old 0.65 m kerb wall it replaces is gone; both have
 photos and a confidence level; and the renderer, collision and feature inventory are wired.
 """
+from scene_source import scene_has
 import json
 import math
 from pathlib import Path
@@ -106,7 +107,7 @@ for c in det['climbers']:
 for key in ('climbers', 'lamp', 'sign'):
     assert confidence.get('elena_north_corner_details.json:' + key, {}).get('level'), f'{key}: confidence level'
 assert all(p in photos for p in det['evidence'])
-assert 'addElenaNorthCornerDetails(into,keep)' in (ROOT / 'src/slice.ts').read_text(), 'details not drawn'
+assert scene_has('addElenaNorthCornerDetails(into,keep)'), 'details not drawn'
 # Detail review D1: no tree inside the patio (the gallery shows clear above the wall); the magnolia stands in tree bed 2.
 assert not any(o['id'].startswith('elena-north-corner') for o in load('data/objects.json')), 'no tree in the corner patio'
 print(f'Elena north corner: raised bed {s1 - s0:.1f} m up the mouth, {o1 - o0:.2f} m deep against the patio wall '
