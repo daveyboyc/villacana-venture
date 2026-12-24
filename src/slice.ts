@@ -113,6 +113,7 @@ import { exportModel, photoCamera } from "./photo-camera";
 import { setupLook } from "./look";
 import { addFacadeKit, facadeKitWalls } from "./facade-kit";
 import { areaScorecard } from "./scorecard";
+import { finishSwitch } from "./finish/finish-switch";
 import { detectDeviceType, initAnalytics, trackEvent } from "./analytics";
 
 initAnalytics();
@@ -890,6 +891,8 @@ async function boot(): Promise<void> {
     if (document.visibilityState === "hidden") stroll.flush("hidden", overview);
   });
   window.addEventListener("pagehide", () => stroll.flush("pagehide", overview));
+  // Layout / Details / Afterlight: the switch, and a look over the finished scene; no geometry is read or changed.
+  finishSwitch(scene);
   const scorecard=areaScorecard(scene,liveGroundY,(id)=>stroll.visitArea(id));
   const gateButton=document.querySelector<HTMLButtonElement>("#gate-control")!;
   gateButton.addEventListener("click",()=>{gate.setOpen(!gate.open);gateButton.textContent=gate.open?"Close coastal gate":"Open coastal gate";});

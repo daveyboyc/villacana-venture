@@ -46,6 +46,15 @@ class PlacementPolicy(unittest.TestCase):
             self.assertTrue(geometry_path(path))
         self.assertEqual(self.inventory, model_inventory(self.root,self.models))
 
+    def test_finishes_only_restyle_model(self):
+        finishes=sorted((Path(__file__).resolve().parents[1]/'src/finish').glob('*.ts'))
+        self.assertTrue(finishes)
+        (self.root/'src/finish').mkdir()
+        for path in finishes:
+            self.assertFalse(geometry_path(f'src/finish/{path.name}'),path.name)
+            (self.root/'src/finish'/path.name).write_text('// presentation fixture')
+        self.assertEqual(self.inventory, model_inventory(self.root,self.models))
+
     def write(self,path,value):
         (self.root/path).write_text(json.dumps(value))
 

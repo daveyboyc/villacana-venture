@@ -69,7 +69,6 @@ function mapPoint(x:number,z:number) {
 function setView(view: View, history = true): void {
   const url = new URL(location.href); url.searchParams.set("view", view);
   if (view !== "fps") url.searchParams.delete("roamPose");
-  if (view === "overview") url.searchParams.set("details", "1");
   if (history) window.history.pushState(null, "", url);
   if (currentView !== null && currentView !== view) {
     trackEvent("view_switched", {
@@ -103,8 +102,10 @@ function setView(view: View, history = true): void {
     scene.searchParams.set("embedded", "1");
     if(url.searchParams.has("photo"))scene.searchParams.set("photo",url.searchParams.get("photo")!);
     scene.searchParams.set("view", view === "overview" ? "overview" : "walk");
+    const phone=navigator.maxTouchPoints>0&&matchMedia("(max-width:900px), (max-height:500px)").matches;
+    if(view==="overview"&&phone&&!url.searchParams.has("details"))scene.searchParams.set("details","1");
     // Preserve old bookmarked scene focus/coordinates when opening the canonical app.
-    for (const key of ["details", "at", "look", "study", "place", "camera", "area", "scorecard", "wallGuides", "wall"]) if (url.searchParams.has(key)) scene.searchParams.set(key, url.searchParams.get(key)!);
+    for (const key of ["details", "at", "look", "study", "place", "camera", "area", "scorecard", "wallGuides", "wall", "finish"]) if (url.searchParams.has(key)) scene.searchParams.set(key, url.searchParams.get(key)!);
     if (view === "overview" && url.searchParams.has("inspect") && !url.searchParams.has("area")) {
       scene.searchParams.set("inspect", url.searchParams.get("inspect")!);
     }
@@ -133,7 +134,9 @@ function setView(view: View, history = true): void {
       scene.searchParams.set("focus", mapPoint(selectedPoint[0],selectedPoint[1]));
     }
 
-    if (frame.src !== scene.href) frame.src = scene.href;
+    // The finish changes in place, so on its own it is no reason to load the model again.
+    const model = (href: string) => { if (!href) return ""; const u = new URL(href); u.searchParams.delete("finish"); return u.href; };
+    if (model(frame.src) !== model(scene.href)) frame.src = scene.href;
     document.querySelectorAll<HTMLDialogElement>("dialog[open]").forEach(d => d.close());
   }
   window.dispatchEvent(new Event("resize"));
@@ -170,6 +173,7 @@ window.addEventListener("patio-wall-inspect", ((event: CustomEvent<{point:number
   url.searchParams.delete("inspect");
   url.searchParams.set("wallGuides", "1");url.searchParams.set("wall",event.detail.id);
   for (const key of ["photo", "area", "at", "look", "study", "place", "camera"]) url.searchParams.delete(key);
+  url.searchParams.set("details", "0");
   window.history.replaceState(null, "", url);
   setView("overview");
 }) as EventListener);
@@ -183,6 +187,16 @@ window.addEventListener("message", event => {
     const url=new URL(location.href);url.searchParams.set('wallGuides',event.data.on?'1':'0');
     if(typeof event.data.wall==='string'&&event.data.wall)url.searchParams.set('wall',event.data.wall);else url.searchParams.delete('wall');
     history.replaceState(null,'',url);
+  }
+  if(event.data?.type==='villacana-finish'){
+    const url=new URL(location.href),{finish,details,inspect}=event.data;
+    if(finish==='afterlight')url.searchParams.set('finish',finish);else url.searchParams.delete('finish');
+    if(typeof details==='boolean'&&typeof inspect==='string'){
+      url.searchParams.set('details',details?'1':'0');url.searchParams.set('inspect',inspect);
+      for(const key of ['area','photo','at','look','place'])url.searchParams.delete(key);
+      window.history.replaceState(null,'',url);
+      setView('overview',false);
+    }else window.history.replaceState(null,'',url);
   }
   if(event.data?.type==='villacana-inspect-area' && typeof event.data.area==='string'){
     const url = new URL(location.href);

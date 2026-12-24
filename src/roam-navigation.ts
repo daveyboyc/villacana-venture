@@ -83,7 +83,7 @@ export function setupLocator(focus:HTMLElement, current:()=>{start:typeof starts
     const resume = pose ? "&roam=" + start.cam + "&tilt=" + (pose.pitch*degrees).toFixed(3) : "";
     const yaw = pose ? pose.yaw % (2*Math.PI) : start.yaw/degrees;
     game.href = "./?view=fps&roamPose=" + [x,z,yaw].join(",");
-    inspect.href = "./?view=overview&inspect=" + coords.join(",") + resume;
+    inspect.href = "./?view=overview&details=1&inspect=" + coords.join(",") + resume;
     const label = pose ? "Inspect here" : "Inspect start";
     if (inspect.title !== label) {
       inspect.title = label;
