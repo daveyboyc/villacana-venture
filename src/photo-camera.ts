@@ -32,8 +32,10 @@ function comparisonCamera() {
       const pose = (parent as RoamHost).readRoamCamera?.();
       if (!pose || !modelFloor) return;
       const { x, z, yaw, pitch, eye, fov, golden } = pose;
-      lighting?.(golden);
       canvas.dataset.light = golden ? "afterlight" : "daylight";
+      // finish-switch.ts draws Afterlight in full once the model is ready. Until then, or if this browser
+      // cannot run it, the simple sunset stands in. Wait for its first frame: both hook the same render.
+      if (canvas.dataset.finish) lighting?.(golden && canvas.dataset.finish !== "afterlight");
       camera.position.set(x, modelFloor(x,z) + eye, z);
       camera.rotation.set(pitch, -yaw, 0, "YXZ");
       distance?.update(camera,true,performance.now()/1000);
@@ -52,7 +54,7 @@ function comparisonCamera() {
 export function photoCamera() {
   const query = new URLSearchParams(location.search), id = query.get("photocam");
   if (!id && query.get("compare") === "roam" && window.frameElement &&
-      typeof (parent as RoamHost).connectRoam === "function") {
+      typeof (parent as RoamHost).readRoamCamera === "function") {
     return comparisonCamera();
   }
   if (!id) return null;
@@ -103,11 +105,13 @@ export function exportModel(scene: THREE.Scene, skeleton: Skeleton, groundY: (x:
   if (comparing) {
     modelFloor = daliContact(scene,standY);
     const host = parent as RoamHost;
-    const surface = cameraSurface(skeleton,modelFloor);
-    lighting = createRoamAtmosphere(scene);
-    host.connectRoam(surface,skeleton);
-    if (new URLSearchParams(host.location.search).get("qa")==="1") {
-      Object.assign(host,{roamQA:{...surface,...elenaProbes(scene,modelFloor,skeleton)}});
+    if (typeof host.connectRoam === "function") {
+      const surface = cameraSurface(skeleton,modelFloor);
+      lighting = createRoamAtmosphere(scene);
+      host.connectRoam(surface,skeleton);
+      if (new URLSearchParams(host.location.search).get("qa")==="1") {
+        Object.assign(host,{roamQA:{...surface,...elenaProbes(scene,modelFloor,skeleton)}});
+      }
     }
     // The photo path normally keeps every source mesh for export. Roam instead
     // uses the same batching and distance limits as Play, including detail groups.

@@ -42,7 +42,7 @@ Not brought over: stains and damp the pilot painted on particular walls (this mo
 its hand-placed planting, and leaves on tall pines and eucalyptus. Garden walls keep the shapes they have.
 
 Phones get the surfaces but not the added leaves, because they draw plants as flat pictures. Phones render fewer pixels and no occlusion pass. If a browser cannot run Afterlight, the button is
-disabled and Details stays. Play, Roam and exports are unaffected.
+disabled and Details stays. Afterlight Roam uses it too, at the starts drawn from the 3D map (`shared.html`). Play and exports are unaffected.
 
 `node scripts/test_finishes_browser.cjs` (after `npm run build`) checks the switch. Afterlight is a way of
 looking at the model, not evidence: it is not placement approval.

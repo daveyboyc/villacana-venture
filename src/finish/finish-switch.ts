@@ -12,8 +12,10 @@ const read = (value: string | null): Finish => (value === "afterlight" ? value :
 
 export function finishSwitch(scene: THREE.Scene): void {
   const query = new URLSearchParams(location.search), canvas = document.querySelector<HTMLCanvasElement>("#scene");
-  // Play, Roam's comparison and the exports keep their own look.
-  if (!canvas || query.get("weapon") === "shotgun" || query.has("compare") || query.has("export")) return;
+  // Roam on the 3D map (shared.html) has its own buttons and says which light it wants on the canvas.
+  const roam = query.get("compare") === "roam" && parent !== window && "connectRoam" in parent;
+  // Play, the pilot's comparison and the exports keep their own look.
+  if (!canvas || query.get("weapon") === "shotgun" || (query.has("compare") && !roam) || query.has("export")) return;
   const detailed = document.body.dataset.details === "1", phone = matchMedia("(max-width:900px), (max-height:500px)").matches;
   // Afterlight stands on the detailed model; on Layout the link opens plain Layout.
   let wanted = detailed ? read(query.get("finish")) : null, shown: Finish = null, failed = false;
@@ -91,7 +93,8 @@ export function finishSwitch(scene: THREE.Scene): void {
 
   /** Settles which finish this frame has. Waits for the details, so the batches they are merged into stay whole. */
   function settle(r: THREE.WebGLRenderer): void {
-    bar.hidden = canvas!.dataset.cameraView !== undefined && canvas!.dataset.cameraView !== "overview";
+    if (roam) wanted = canvas!.dataset.light === "afterlight" ? "afterlight" : null;
+    bar.hidden = roam || canvas!.dataset.cameraView !== undefined && canvas!.dataset.cameraView !== "overview";
     document.body.classList.toggle("finish-switch-on", !bar.hidden);
     const next = canvas!.dataset.ready === "true" && !failed ? wanted : null;
     if (next === "afterlight" && !golden) void loadAfterlight(r);

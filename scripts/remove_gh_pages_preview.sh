@@ -9,6 +9,7 @@ if [[ ! "$TARGET_SUBDIR" =~ ^pr-[0-9]+$ ]]; then
 fi
 
 BRANCH="gh-pages"
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WORKDIR="$(mktemp -d)"
 trap 'rm -rf "$WORKDIR"' EXIT
 
@@ -30,14 +31,7 @@ if [[ ! -d "$TARGET_SUBDIR" ]]; then
   exit 0
 fi
 
-rm -rf "$TARGET_SUBDIR"
-git add -A
-if git diff --staged --quiet; then
-  exit 0
-fi
+remove_preview() { rm -rf "$TARGET_SUBDIR"; }
 
-git -c user.name="github-actions[bot]" \
-  -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-  commit -m "Remove preview ${TARGET_SUBDIR}"
-
-git push origin "HEAD:${BRANCH}"
+source "$REPO_ROOT/scripts/gh_pages_push.sh"
+publish_gh_pages "$BRANCH" "Remove preview ${TARGET_SUBDIR}" remove_preview
