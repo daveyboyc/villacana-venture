@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { GROUND_BOUNCE } from "./finish-sky";
+import { GROUND_BOUNCE, SUN_COLOUR, SUN_DIRECTION, SUN_INTENSITY } from "./finish-sky";
 
 /**
  * Puts a finish over the materials a scene already has, and takes it off again. The model's own
@@ -113,6 +113,8 @@ vec2 octEnc(vec3 n){
  * plant kind, or (for painted masonry) a plain matt white. Anything else keeps its own look.
  */
 export const surfaceTag = (m: THREE.Material, o: THREE.Object3D): string => {
+  if (m instanceof THREE.ShaderMaterial && m.uniforms.uShade && m.uniforms.uDeep) return `${PLAIN}:water`;
+  if (m instanceof THREE.MeshBasicMaterial && ((m.map?.image as { src?: string } | undefined)?.src ?? "").includes("/mosaic")) return `${PLAIN}:basin`;
   if (!(m instanceof THREE.MeshStandardMaterial) || m.transparent) return PLAIN;
   if (o.userData.afterlightLeaves) return `${PLAIN}:grown`;
   if (o.userData.spriteKind || /leaves|leaf|frond|foliage/.test(`${o.name} ${m.name}`) || /^(hedge|broadleaf|feathery|pollard(-light)?$|sprout|strelitzia(-light)?$|yucca$|pine-needles|norfolk(-light)?$|eucalyptus(-light)?$)/.test(m.name)) return `${PLAIN}:leaf`;
@@ -202,13 +204,65 @@ const THROUGH = /* glsl */ `
 #endif
 `;
 
+// The pilot's pool water (surfaces.ts `water`): wind ripples, wandering caustics, a reflection of the low sky
+// and the sunlit house fronts, and sun glints. Colour, depth and outline stay the model's own.
+const WATER_NOISE = /* glsl */ `
+float hash21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+float vnoise2(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x), mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+float fbm2(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * vnoise2(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
+float ripple(vec2 p, float t){
+  return sin(dot(p, vec2(0.9, 0.45)) * 1.7 + t * 0.9) * 0.004 + (fbm2(p * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02
+    + (fbm2(p * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
+}
+float ridge(vec2 p){ return 1.0 - abs(vnoise2(p) * 2.0 - 1.0); }
+float caustic(vec2 p, float t){
+  vec2 w = vec2(fbm2(p * 0.7 + vec2(t * 0.11, 0.0)), fbm2(p * 0.7 + vec2(3.7, t * 0.09))) * 1.6;
+  return pow(ridge(p * 1.1 + w + t * 0.05), 5.0) * 0.65 + pow(ridge(p * 2.3 - w * 0.8 + 5.1 - t * 0.07), 6.0) * 0.35;
+}
+`;
+const WATER = /* glsl */ `
+  float fw = max(length(dFdx(p)), length(dFdy(p))), near = 1.0 - smoothstep(0.012, 0.06, fw);
+  float h0 = ripple(p, uTime);
+  vec3 wave = normalize(vec3(-(ripple(p + vec2(0.03, 0.0), uTime) - h0) / 0.03 * 2.2 * mix(0.1, 1.0, near), 1.0, -(ripple(p + vec2(0.0, 0.03), uTime) - h0) / 0.03 * 2.2 * mix(0.1, 1.0, near)));
+  vec3 bent = refract(-v, vec3(0.0, 1.0, 0.0), 1.0 / 1.33);
+  vec2 floorAt = p + bent.xz / max(-bent.y, 0.25) * mix(0.3, 1.1, depth);
+  float light = caustic(floorAt * 1.6, uTime) * (1.0 - smoothstep(0.03, 0.2, fw * 1.6));
+  // red goes first with depth, then green
+  vec3 body = mix(uShallow, uDeep, depth) * mix(vec3(0.62, 0.8, 0.85), vec3(0.12, 0.42, 0.62), depth) * (0.6 + 0.6 * light);
+  float F = 0.02 + 0.98 * pow(1.0 - clamp(dot(v, wave), 0.0, 1.0), 5.0);
+  vec3 back = reflect(-v, wave);
+  float up = max(back.y, 0.0), around = atan(back.z, back.x);
+  // fronts seen with the sun behind the viewer are lit; those against it are in blue shade
+  float lit = smoothstep(0.3, -0.5, dot(normalize(SUN_FROM.xz), normalize(back.xz)));
+  vec3 sky = mix(mix(vec3(1.0, 0.66, 0.4), vec3(0.78, 0.8, 0.82), lit), vec3(0.3, 0.42, 0.72), smoothstep(0.03, 0.4, up)) * 0.8;
+  vec3 fronts = mix(vec3(0.4, 0.46, 0.58), vec3(0.95, 0.86, 0.74), lit) * (0.82 + 0.18 * vnoise2(vec2(around * 14.0, 0.0)));
+  body = body * (1.0 - 0.6 * F) + mix(sky, fronts, 1.0 - smoothstep(0.15, 0.2, up)) * SUN_POWER * 0.1 * F;
+  float crest = vnoise2(p * 6.0 + vec2(uTime * 0.7, -uTime * 0.5)) * vnoise2(p * 9.5 - vec2(uTime * 0.4, uTime * 0.6));
+  float spark = smoothstep(0.6, 0.7, crest) * smoothstep(0.66, 0.8, vnoise2(p * 17.0 + vec2(-uTime * 0.9, uTime * 0.8))) * (1.0 - smoothstep(0.03, 0.09, fw));
+  float graze = 1.0 - abs(v.y), sunward = 0.6 + 0.4 * max(dot(normalize(SUN_FROM.xz), normalize(-v.xz)), 0.0);
+  body += SUN_LIGHT * vec3(1.0, 0.72, 0.36) * spark * (0.5 + 2.2 * graze * graze) * 0.8 * sunward;
+  gl_FragColor = vec4(body, clamp(mix(0.72, 0.94, depth) + F, 0.0, 1.0));
+`;
+const glsl = (v: THREE.Vector3 | THREE.Color): string => `vec3(${v.toArray().slice(0, 3).map((n) => n.toFixed(5)).join(", ")})`;
+const waterPatch: Patch = (s) => {
+  s.fragmentShader = atEnd(OUT + s.fragmentShader
+    .replace("void main() {", `#define SUN_LIGHT ${glsl(SUN_COLOUR.clone().multiplyScalar(SUN_INTENSITY))}\n#define SUN_POWER ${SUN_INTENSITY.toFixed(3)}\n#define SUN_FROM ${glsl(SUN_DIRECTION)}\n${WATER_NOISE}\nvoid main() {`)
+    .replace("#include <tonemapping_fragment>", `${WATER}\n#include <tonemapping_fragment>`), "gNormal = vec4(0.0);");
+};
+
 /** Lights a material as Afterlight does, and writes the normal, roughness and sun visibility its passes read. */
 export const afterlightPatch = (m: THREE.Material, tag: string = PLAIN): Patch | null => {
   if ((m as THREE.ShaderMaterial).fragmentShader?.includes("gNormal")) return null;
+  if (tag === `${PLAIN}:water`) return waterPatch;
   if (!(m instanceof THREE.MeshStandardMaterial)) {
     // Unlit pieces and water. Blended pieces write nothing, so what lies behind them keeps its values.
     const g = m.transparent ? "vec4(0.0)" : "vec4(0.0, 0.0, 1.0, 0.0)";
-    return (s) => { s.fragmentShader = atEnd(OUT + s.fragmentShader, `gNormal = ${g};`); };
+    // Pool tiles are drawn unlit in their daylight colour: bring them down to this light.
+    const dusk = tag === `${PLAIN}:basin` ? "gl_FragColor.rgb *= vec3(0.5, 0.52, 0.56); " : "";
+    return (s) => { s.fragmentShader = atEnd(OUT + s.fragmentShader, `${dusk}gNormal = ${g};`); };
   }
   const surface = tag.split(":")[1], leafy = surface === "leaf" || surface === "grown";
   return (s) => {

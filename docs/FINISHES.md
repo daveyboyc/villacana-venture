@@ -32,6 +32,9 @@ picture, plant kind, or plain matt white) and adds the pilot's version on top of
   lined up with the joints in the paving picture. On mapped ground it follows the ground's own mask.
 - **Plaster and white masonry**: uneven limewash and shallow trowel marks. Marks finer than a pixel are left out.
 - **Clay roofs**: tone and lichen.
+- **Pool water**: the pilot's ripples, moving light on the floor, low sky and house fronts mirrored in it, and sun
+  glints. Depth, colour and outline are the model's; the unlit pool tiles are dimmed to match. The mirrored fronts are
+  a general warm band, not the actual houses, and no shadows fall on the water.
 - **Leaves**: varied greens, and low sun shining through them.
 
 `finish-leaves.ts` also covers the nearest modelled hedges, broadleaf, spreading and pollarded trees in small
