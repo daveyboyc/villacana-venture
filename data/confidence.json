@@ -535,6 +535,10 @@
       "level": "photographed",
       "why": "Six-riser flight, walls and terrace clear in three photos; plan position about 1.5 m."
     },
+    "raised_terraces.json:north-pool-gateway-patio": {"level": "estimated", "why": "The hedge, low wall, steps and paved floor are plain in IMG_3170, IMG_3169 and IMG_2207. No camera there is solved: the wall line is good to about 0.5 m, the steps to about 0.5 m, the floor height to about 0.1 m; the west end is not traced."},
+    "raised_terraces.json:north-pool-gateway-planter": {"level": "estimated", "why": "The curved planter and tall hedge fill the middle of IMG_3170. Its plan is read through an unsolved fit (about 0.5 m) and joined to the modelled gateway wing; the back is hidden."},
+    "ground_plan_north_pool.json:elena-gateway-approach-paving": {"level": "estimated", "why": "Crazy paving up to the gate is plain in IMG_3170; the line and width are the mapped lane's, about 1 m east of where the photo reads."},
+    "ground_plan_north_pool.json:north-pool-patio-front-paving": {"level": "estimated", "why": "Crazy paving at the wall foot and steps is plain in IMG_3169 and IMG_3170; its edges are read through unsolved fits (about 0.5 m)."},
     "raised_terraces.json:north-pool-north-patios": {
       "level": "photographed",
       "why": "Re-traced 2026-11-15 through the solved IMG_2205 camera (IMG_2204 cross-check): plinth wall foot and its three white-step openings, continuous clipped hedges, patios running back to the house walls. Depth along the view is good to about 0.5-0.8 m; the step up to the porch fronts and the east end are estimated."

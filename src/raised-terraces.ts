@@ -24,7 +24,7 @@ export type RaisedTerrace = {
   id: string; name: string; area: string; survey?: string; walkable: boolean;
   base: Vec2; rise: number; floor: string; face: TerraceFace;
   outline: Vec2[]; edges: { kind: EdgeKind; finish?: "render" | "sandstone"; note?: string; building?: string }[];
-  openings: TerraceOpening[]; walks?: Vec2[][]; planting?: { edges: number[]; inset: number; kind: string; form?: "sprites" | "clipped"; height?: number; depth?: number };
+  openings: TerraceOpening[]; walks?: Vec2[][]; planting?: { edges: number[]; inset: number; kind: string; form?: "sprites" | "clipped"; height?: number; depth?: number; mass?: boolean };
   evidence: string[]; trust: string;
 };
 
@@ -173,6 +173,7 @@ export function addRaisedTerraces(scene: THREE.Scene): void {
   const soil = new THREE.MeshStandardMaterial({ color: "#827357", roughness: 1 });
   const terracotta = new THREE.MeshStandardMaterial({ color: "#c27a5a", map: surfaceTexture("paving"), roughness: 1 });
   const iron = new THREE.MeshStandardMaterial({ color: "#23282a", roughness: 0.6, metalness: 0.3 });
+  const hedgeMass = new THREE.MeshStandardMaterial({ color: "#3d5c32", roughness: 0.9 });
   const add = (mesh: THREE.Mesh, name: string) => { mesh.name = name; mesh.userData.noDrape = true; mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh); return mesh; };
   /** A box lying along a plan direction, from y0 to y1. */
   const box = (centre: Vec2, dir: Vec2, length: number, depth: number, y0: number, y1: number, material: THREE.Material | THREE.Material[], name: string) => {
@@ -247,7 +248,9 @@ export function addRaisedTerraces(scene: THREE.Scene): void {
       // A continuous clipped hedge behind the face, broken only at its openings (Details only). The planted
       // edges are joined into one line set `inset` inside the face, resampled every 0.3 m, and overlapping
       // pieces about 1 m long are laid along it, so the row runs unbroken round the face's bends.
-      if (!scene.userData.layoutOnly) {
+      // `mass` keeps the hedge in Layout too, as plain blocks, where it encloses the patio.
+      const plain = Boolean(scene.userData.layoutOnly);
+      if (!plain || t.planting.mass) {
         const height = t.planting.height ?? 0.9, depth = t.planting.depth ?? 0.7, inset = t.planting.inset;
         const order = [...t.planting.edges].sort((a, b) => a - b), chains: number[][] = [];
         for (const i of order) { const c = chains[chains.length - 1]; if (c && c[c.length - 1] === i - 1) c.push(i); else chains.push([i]); }
@@ -280,7 +283,7 @@ export function addRaisedTerraces(scene: THREE.Scene): void {
             for (let k = 0; k < run.length - 1; k += 2) {
               const a = run[k], b = run[Math.min(run.length - 1, k + 3)], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
               if (len < 0.2) continue;
-              const h = clippedHedge({ length: len + 0.3, depth, height, seed: seed++, clip: 6, greens: ["#2f4a28", "#3d5c32", "#4c6b3c"] });
+              const h = plain ? new THREE.Mesh(new THREE.BoxGeometry(depth, height, len + 0.3).translate(0, height / 2, 0), hedgeMass) : clippedHedge({ length: len + 0.3, depth, height, seed: seed++, clip: 6, greens: ["#2f4a28", "#3d5c32", "#4c6b3c"] });
               h.position.set((a[0] + b[0]) / 2, floor, (a[1] + b[1]) / 2); h.rotation.y = Math.atan2(b[0] - a[0], b[1] - a[1]);
               h.name = `${t.id}-hedge`; h.userData.noDrape = true; scene.add(h);
             }

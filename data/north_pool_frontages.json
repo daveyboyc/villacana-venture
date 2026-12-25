@@ -118,30 +118,9 @@
    "height": 2.0,
    "size": 1.1
   },
-  {
-   "id": "station-folded-parasol",
-   "kind": "wrapped-parasol",
-   "at": [-165.69, 23.42],
-   "turn": 20,
-   "note": "Tall white-wrapped folded parasol on a square cream stone base on the patio right in front of the yucca (IMG_2205 x 1088, IMG_2207); previously read from IMG_2205 alone as a white post.",
-   "evidence": ["IMG_2205.jpg", "IMG_2207.jpg"]
-  },
-  {
-   "id": "station-chiminea",
-   "kind": "chiminea",
-   "at": [-165.1, 24.1],
-   "note": "Small terracotta chiminea/brazier standing on the crazy-paved patio beside the wrapped parasol (IMG_2207).",
-   "evidence": ["IMG_2207.jpg"]
-  },
-  {
-   "id": "station-patio-dining",
-   "kind": "dining-set",
-   "seats": 4,
-   "at": [-164.6, 25.0],
-   "turn": 30,
-   "note": "Patio dining table with white chairs under the eaves of the station block (IMG_2207); position estimated from IMG_2207.",
-   "evidence": ["IMG_2207.jpg"]
-  }
+  {"id": "station-folded-parasol", "kind": "wrapped-parasol", "at": [-167.02, 27.51], "turn": 20, "note": "Tall white-wrapped folded parasol on a square cream stone base, on the raised patio just behind the hedge (IMG_2207, IMG_2205; its top shows over the hedge in IMG_3169 and IMG_3167). Moved 4.3 m on 25 December 2026: its base in IMG_2207, cast through a fit to the solved station camera, is on the patio, and IMG_3169's sight line passes within about 0.3 m.", "evidence": ["IMG_2205.jpg", "IMG_2207.jpg", "IMG_3169.jpg", "IMG_3167.jpg"]},
+  {"id": "station-chiminea", "kind": "chiminea", "at": [-166.29, 27.53], "note": "Small terracotta chiminea on the crazy-paved patio beside the wrapped parasol, against the hedge (IMG_2207). Moved with the parasol on 25 December 2026, cast through the same fit.", "evidence": ["IMG_2207.jpg"]},
+  {"id": "station-patio-dining", "kind": "dining-set", "seats": 4, "at": [-165.36, 28.83], "turn": 30, "note": "Patio dining table with white chairs on the raised patio, lengthwise along the house (IMG_2207). Moved with the parasol on 25 December 2026; the near end and chairs are cast through the same fit, the far end is hidden.", "evidence": ["IMG_2207.jpg"]}
  ],
  "awnings": [
   {
@@ -283,7 +262,8 @@
    "box": [-163.6, 11.5, -160.4, 16.5],
    "note": "IMG_2205 (x 900-1100, y 600-660) shows open crazy paving here along Calle Isabel up to the iron gate, with the feathery tree's trunk and the yucca: the generated low wall, its hedge and white arched gate are left out.",
    "evidence": ["IMG_2205.jpg"]
-  }
+  },
+  {"id": "elena-gateway-lawn", "box": [-159.4, 19.8, -158.0, 26.3], "note": "IMG_3169 and IMG_3170 show open lawn from the path across to the brown garden door here, with only a bollard and two covers on it: the generated low wall and gate are left out.", "evidence": ["IMG_3169.jpg", "IMG_3170.jpg"]}
  ],
  "showers": [
   {
@@ -366,12 +346,7 @@
    "note": "Dark mushroom-top garden bollard light on the south-west lawn behind the hibiscus hedge (IMG_2208).",
    "evidence": ["IMG_2208.jpg"]
   },
-  {
-   "id": "np-bollard-east",
-   "at": [-162.8, 23.6],
-   "note": "Dark mushroom-top garden bollard light on the east lawn beside Calle Isabel (IMG_2207).",
-   "evidence": ["IMG_2207.jpg"]
-  }
+  {"id": "np-bollard-east", "at": [-161.35, 22.45], "note": "Garden bollard light on the lawn just east of the path to the Elena gateway (IMG_2207, IMG_3169, IMG_3170). Moved 25 December 2026: it reads at about (-162.1, 22.9), which is on the mapped lane, so it stands at the paving's east edge.", "evidence": ["IMG_2207.jpg", "IMG_3169.jpg", "IMG_3170.jpg"]}
  ],
  "shrubs": [
   {

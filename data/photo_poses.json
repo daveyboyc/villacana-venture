@@ -5043,6 +5043,40 @@
     0.15
    ],
    "heightPriorBasis": "eye 1.6 m over the lawn and deck, 0.02-0.1 m in the laser survey"
+  },
+  "IMG_3169.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "initial": {
+    "x": -170.339,
+    "y": 2.7,
+    "z": 14.568,
+    "yaw": 151.769,
+    "pitch": -15.946,
+    "roll": 0.871,
+    "f": 1293.444
+   },
+   "initialBasis": "Fitted by hand on 25 December 2026, not solved with this tool: pixels of the lawn hatch, two inspection covers and the bollard, whose places were cast through the solved IMG_2205 station camera, and the registry seam between the two house bays. Residuals about 5-15 px (about 0.1-0.4 m). The ground points are not registry features, so this is a starting pose, not a solved camera.",
+   "points": []
+  },
+  "IMG_3170.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "initial": {
+    "x": -164.45,
+    "y": 1.909,
+    "z": 20.872,
+    "yaw": 156.804,
+    "pitch": -19.018,
+    "roll": -1.058,
+    "f": 1293.444
+   },
+   "initialBasis": "Fitted by hand together with IMG_3169 on 25 December 2026, not solved with this tool: shared inspection covers, the gate's left jamb, the timber door and the house corner. Residuals mostly 5-20 px, but the arched door's sill and spring miss by 30-45 px, so positions read through it are good to about 0.5 m.",
+   "points": []
   }
  }
 }
