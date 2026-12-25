@@ -15813,7 +15813,8 @@
   "looksAtFeatures": [
    "elena_lane_paving.json:elena-south-three-column",
    "street:elena-south",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "middle_pool_north.json:middle-pool-north-pergola"
   ],
   "subject": "west iron gate in the white wall between the Elena lane and the pool lawn"
  },
@@ -17142,7 +17143,8 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "raised_terraces.json:middle-pool-north-terrace"
+   "raised_terraces.json:middle-pool-north-terrace",
+   "middle_pool_north.json:middle-pool-north-pergola"
   ]
  },
  {

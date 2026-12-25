@@ -1,34 +1,7 @@
 {
  "checkedAt": "2026-10-15",
  "review": {
-  "rings": [
-   [
-    [
-     -144,
-     81
-    ],
-    [
-     -134.7,
-     81
-    ],
-    [
-     -134.7,
-     85.3
-    ],
-    [
-     -137.7,
-     91.2
-    ],
-    [
-     -144,
-     91.2
-    ],
-    [
-     -144,
-     87.8
-    ]
-   ]
-  ]
+  "rings": [[[-144.2, 80], [-134.7, 80], [-134.7, 85.3], [-137.0, 91.2], [-144.2, 91.2], [-144.2, 87.8]]]
  },
  "cap": {
   "id": "middle-pool-north-planter-cap",
@@ -76,12 +49,12 @@
   "name": "Middle pool · bounded garden wall with brown door",
   "points": [
    [
-    -143.15,
-    86.35
+    -143.65,
+    84.65
    ],
    [
-    -139.6,
-    84.19
+    -140.1,
+    82.49
    ]
   ],
   "height": 2.0,
@@ -102,12 +75,12 @@
   "name": "Middle pool · open north-west pergola entrance",
   "points": [
    [
-    -139.6,
-    84.19
+    -140.1,
+    82.49
    ],
    [
-    -137.7,
-    83.01
+    -138.2,
+    81.31
    ]
   ],
   "width": 0.16,
@@ -117,7 +90,7 @@
    "IMG_2332.jpg",
    "IMG_2195.jpg"
   ],
-  "trust": "Open pale shallow curved pergola header with slender dark posts at the north-west lane bend. Shape supported by ground photos; 2.23 m span, 0.7 m depth and height estimated. No closed gate leaf or unobserved continuation added. Moved 1.6 m north-west on 25 December 2026 from the aerial and IMG_2331/IMG_2714 (docs/MIDDLE_POOL_RAISED_PATIOS.md), good to about 0.7 m."
+  "trust": "Open pale shallow curved pergola header with slender dark posts at the north-west lane bend. Shape supported by ground photos; 2.23 m span, 0.7 m depth and height estimated. No closed gate leaf or unobserved continuation added. Moved 3 m north-west on 25 December 2026 from the aerial and IMG_2331/IMG_2714 (docs/MIDDLE_POOL_RAISED_PATIOS.md), good to about 0.7 m."
  },
  "steps": {
   "id": "middle-pool-north-white-steps",

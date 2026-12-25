@@ -215,12 +215,16 @@
           57.81
         ],
         [
-          -139.95,
-          79.98
+          -141.24,
+          77.9
         ],
         [
-          -138.65,
-          83.6
+          -139.15,
+          81.9
+        ],
+        [
+          -138.05,
+          84.9
         ],
         [
           -137.2,
@@ -240,7 +244,7 @@
         ]
       ],
       "surface": "terracotta",
-      "trust": "Google standard map, satellite imagery and walking-route cross-check, 12 October 2026; local alignment and widths approximate (roughly 1–2 m reference precision). From the north-west pool gate to the planter the line was moved up to 1.6 m on 25 December 2026, from the forked paths and triangular lawn on the aerial (registered to the pool) and IMG_2331 and IMG_2714; good to about 0.7 m"
+      "trust": "Google standard map, satellite imagery and walking-route cross-check, 12 October 2026; local alignment and widths approximate (roughly 1–2 m reference precision). From the north-west pool gate to the planter the line was moved up to 3 m on 25 December 2026, from the forked paths and triangular lawn on the aerial (registered to the pool) and IMG_2331 and IMG_2714; good to about 0.7 m"
     },
     {
       "id": "isabel",

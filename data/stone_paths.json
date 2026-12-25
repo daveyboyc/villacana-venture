@@ -1,14 +1,15 @@
 {
- "about": "Stretches of a mapped lane paved in irregular stone (crazy paving) where the rest of that lane has terracotta tiles. `from` and `to` are metres along the lane's centreline in data/street_layout.json. The lane's line, width and level are unchanged. Used by src/stone-paths.ts for the 3D paving, the ground under it and the map.",
+ "about": "Stretches of a mapped lane paved in irregular stone (crazy paving) where the rest of that lane has terracotta tiles. `from` and `to` are metres along the lane's centreline in data/street_layout.json. `verge` is an outline paved in the same stone beside the stretch, where the real path is wider than the mapped lane. Used by src/stone-paths.ts for the 3D paving, the ground under it and the map.",
  "stretches": [
   {
    "id": "middle-pool-west-stone-path",
    "name": "Middle pool · stone path from the north-west gate along the planter",
    "road": "elena-south",
-   "from": 29.92,
-   "to": 46.42,
+   "from": 28.14,
+   "to": 46.41,
+   "verge": [[-139.76, 82.13], [-138.66, 85.13], [-137.83, 87.19], [-137.49, 88.85], [-137.91, 88.91], [-138.24, 87.32], [-139.07, 85.29], [-140.17, 82.28]],
    "evidence": ["IMG_2331.jpg", "IMG_2332.jpg", "IMG_2713.jpg"],
-   "trust": "Irregular stone runs from the open leaf of the north-west pergola gate (IMG_2331) past the drain cover and along the planter (IMG_2332, IMG_2713); terracotta tiles show beyond the gate. The change is put at the pergola line, good to about 0.5 m. In the photos the stone widens and forks round a triangular lawn inside the gate; that is not drawn yet."
+   "trust": "Irregular stone runs from the open leaf of the north-west pergola gate (IMG_2331) past the drain cover and along the planter (IMG_2332, IMG_2713); terracotta tiles show beyond the gate. The change is put at the pergola line, good to about 0.7 m. The path is about 1.7 m wide here on the aerial and runs up to the hedge wall (IMG_2331, IMG_2332), drawn as the verge. The cross path that closes the triangular lawn inside the gate (IMG_2714) is not drawn yet."
   },
   {
    "id": "middle-pool-south-stone-path",
