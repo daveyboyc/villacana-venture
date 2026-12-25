@@ -43,12 +43,21 @@ IMG_3169 and IMG_3170 were fitted by hand; neither camera is solved. The fits mi
 |---|---|
 | Wall line, about 6.1 m out from the house | 0.3 to 0.5 m |
 | Steps and planter outline | 0.5 m |
-| Patio floor, 0.52 m above the path | 0.1 m. The photos look nearer 0.4 to 0.45 m; the laser survey reads ground up to 1.29 m there, and the floor has to clear it |
+| Patio floor, 0.45 m above the path in three risers of 0.15 m | 0.1 m |
 | Step opening 1.14 m wide | The photo reads 0.7 to 1.0 m; 1.14 m is the least the terrace check allows |
 | Doors, along the front (centres 2.2 and 6.45 m) | 0.3 m |
 | Doors, 2.05 m high | 0.2 m, by eye; their feet are hidden |
 | First-floor windows | 0.2 to 0.3 m along; height is the facade kit's |
 | Hedge height and depth | 0.2 m, by eye |
+
+## Ground under the patio
+
+The laser survey reads the raised patio as ground (1.1 to 1.3 m) and the path in front at 0.72 to 0.77 m, and the 2 m grid
+smears that step across the foot of the steps. `data/terrain.json` was rebuilt under the patio only, by
+`scripts/lidar_check.py grid --box -171 17 -161 33`: the ground there is now path level (0.74 to 0.82 m; the tool takes the
+north pool deck's 0.82 m), and the patio stands on it. At the foot the paving runs within 5 cm of level over 1.2 m. The box stops short of
+Calle Elena behind the gateway, and of the garden west of the patio, where the survey's 1.2 m is about the patio's own level.
+A full rebuild of the grid would not keep those two limits.
 
 ## Left out, or not settled
 
