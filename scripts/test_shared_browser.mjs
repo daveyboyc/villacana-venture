@@ -20,14 +20,14 @@ try {
   const errors = [];
   page.on("pageerror",e=>{console.error(e.message);errors.push(e.message);});
   page.on("console",m=>{if (m.type()==="error" && m.text().includes("Shader")) errors.push(m.text());});
-  await page.route("**/pilot.html*",r=>{ errors.push("Roam tried to load a pilot resource");return r.abort(); });
+  await page.route(/\/(pilot\.html|afterlight)(\?|$)/,r=>{ errors.push("Roam tried to load a pilot resource");return r.abort(); });
   page.setDefaultTimeout(300000);
   const out = "layout-checks.local/shared/";
   mkdirSync(out,{recursive:true});
   await page.goto(base+"?view=map&area=elena-north");
   const roam = page.locator("#view-roam");
   await page.waitForFunction(()=>document.querySelector("#view-roam").href.endsWith("cam=H1"));
-  await page.goto((await roam.evaluate(el=>el.href)).replace("roam.html","shared.html"));
+  await page.goto((await roam.evaluate(el=>el.href)).replace("/afterlight","/shared.html"));
   await page.waitForURL("**/shared.html?cam=H1");
   const ready = light=>page.waitForFunction(light=>{
     const state = document.querySelector("#resort")?.contentDocument?.querySelector("#scene")?.dataset;
@@ -100,7 +100,7 @@ try {
   const [rx,rz,heading,pitch] = url.searchParams.get("pose").split(",").map(Number);
   assert.deepEqual([rx,rz,pitch],[x,z,-7]);
   assert.ok(Math.abs(heading+bearing)<.02);
-  await page.goto((await roam.evaluate(el=>el.href)).replace("roam.html","shared.html"));
+  await page.goto((await roam.evaluate(el=>el.href)).replace("/afterlight","/shared.html"));
   await ready("afterlight");
   const resumed = await pose();
   assert.deepEqual(resumed.slice(0,2),[rx,rz]);
@@ -111,22 +111,12 @@ try {
     return Math.hypot(p.x-x,p.z-z)>.05;
   },[rx,rz]);
   await page.keyboard.up("w");
-  const [gx,gz,yaw] = await pose();
-  await page.getByRole("link",{name:"Game",exact:true}).click();
-  await page.waitForURL(base+"?view=fps&roamPose=*");
-  await page.waitForFunction(()=>document.querySelector("#resort-scene")?.src.includes("camera=first"));
-  assert.equal(await page.locator("#view-fps").getAttribute("aria-pressed"),"true");
-  const game = scene.locator('#scene[data-ready="true"]');
-  await game.waitFor();
-  const [px,pz] = (await game.getAttribute("data-player")).split(",").map(Number);
-  assert.ok(Math.hypot(gx-px,gz-pz)<.001,"Game starts where Roam stopped");
-  assert.ok(Math.abs(Math.sin((Number(await game.getAttribute("data-yaw"))-yaw)/2))<.001);
-  console.log("Game position and heading matched",px,pz,yaw);
+  assert.equal(await page.getByRole("link",{name:"Game",exact:true}).count(),0);
   // With "compare", areas marked "map" leave roam.html for this page without loading the pilot; the others go back to it.
   await page.goto(base+"roam.html?cam=E2A&compare=1");
   await page.waitForURL("**/shared.html?cam=E2A");
   assert.deepEqual(errors,[]);
-  await page.unroute("**/pilot.html*");
+  await page.unroute(/\/(pilot\.html|afterlight)(\?|$)/);
   await page.route("**/pilot.html*",r=>r.fulfill({contentType:"text/html",body:"<canvas id=view></canvas>"}));
   await page.selectOption("#start","H8");
   await page.waitForURL("**/roam.html?cam=H8&compare=1");

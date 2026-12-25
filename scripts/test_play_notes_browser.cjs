@@ -105,36 +105,21 @@ const ts = require("typescript");
     page.setDefaultTimeout(120000);
     page.on("pageerror", (e) => errors.push(e.message));
 
-    // 1) Verify canonical app routing strips untrusted relay and passcode before loading Play.
-    await page.goto(`${url}/?view=fps&mode=notes&relay=${encodeURIComponent(relayUrl)}&passcode=pin-42`);
+    // 1) An old link to the game opens Inspect and keeps an untrusted relay and passcode out of the address.
+    await page.goto(`${url}/?view=fps&mode=notes&roamPose=1,2,3&relay=${encodeURIComponent(relayUrl)}&passcode=pin-42`);
     const iframeSrc = new URL(await page.locator("#resort-scene").getAttribute("src"));
-    assert.equal(iframeSrc.searchParams.get("weapon"), "shotgun");
-    assert.equal(iframeSrc.searchParams.get("mode"), "notes");
-    assert.equal(iframeSrc.searchParams.has("relay"), false);
-    assert.equal(iframeSrc.searchParams.has("passcode"), false);
-    assert.equal(new URL(page.url()).searchParams.has("passcode"), false, "Expected passcode scrubbed from top URL");
+    assert.equal(iframeSrc.searchParams.get("view"), "overview");
+    for (const params of [iframeSrc.searchParams, new URL(page.url()).searchParams]) {
+      for (const key of ["weapon", "mode", "roamPose", "relay", "passcode"]) assert.equal(params.has(key), false, key);
+    }
+    assert.equal(await page.locator("#view-fps").count(), 0);
+    assert.equal(await page.locator("#view-overview").getAttribute("aria-pressed"), "true");
 
-    // 2) Load real 3D Play scene on desktop with zero GitHub token in browser — only the Deno Deploy relay!
-    await page.goto(url + "/slice.html?pool=north&view=walk&camera=first&weapon=shotgun&details=0");
-    const hud = page.locator("#shotgun-hud");
+    // 2) Base in Inspect, with no GitHub token in the browser: only the relay.
+    await page.goto(url + "/slice.html?view=overview&details=0&inspect=-150,60,30,50,0");
     await page.locator("#scene[data-ready=true]").waitFor();
-    await page.locator("#sg-start").click();
-    assert.equal(await hud.getAttribute("data-play-tool"), "shotgun");
-    assert.equal(await page.locator("#sg-weapon").isVisible(), true);
-
-    // Toggle to Notes mode via HUD button: gun disappears, Notes HUD appears.
-    await page.locator("#sg-mode").click();
-    assert.equal(await hud.getAttribute("data-play-tool"), "notes");
-    assert.equal(await page.locator("#sg-weapon").isVisible(), false);
-    assert.equal(await page.locator("#sg-fire").isVisible(), false);
-    assert.equal(await page.locator("#sg-crosshair").isVisible(), false);
     assert.equal(await page.locator("#pn-capture").isVisible(), true);
     assert.equal(await page.locator("#pn-open-drawer").isVisible(), true);
-    assert.equal(new URL(page.url()).searchParams.get("mode"), "notes");
-
-    // Firing key must do nothing in Notes mode.
-    await page.keyboard.press("KeyF");
-    assert.equal(await hud.getAttribute("data-shots"), "0");
 
     // Connect Deno Deploy relay inside Auto-Sync tab (zero GitHub token in browser!).
     await page.locator("#pn-open-drawer").click();
@@ -146,8 +131,8 @@ const ts = require("typescript");
     assert.match(await page.locator("#pn-relay-status").textContent(), /Connected ✓/);
     await page.locator("#pn-drawer-close").click();
 
-    // Capture screenshot with C hotkey, draw a Box highlight, toggle to Draw and add a freehand highlight.
-    await page.keyboard.press("KeyC");
+    // Capture screenshot with the N key, draw a Box highlight, toggle to Draw and add a freehand highlight.
+    await page.keyboard.press("KeyN");
     const overlay = page.locator("#play-notes-overlay");
     await overlay.waitFor({ state: "visible" });
 
@@ -181,7 +166,7 @@ const ts = require("typescript");
     await page.locator("#pn-comment").fill(commentText);
     await page.locator("#pn-comment").press("Enter");
 
-    // Overlay closes immediately so user returns to walking.
+    // Overlay closes immediately so the user can carry on.
     await overlay.waitFor({ state: "hidden" });
 
     // Wait for real relay -> mocked GitHub commit to complete.
@@ -210,7 +195,13 @@ const ts = require("typescript");
     assert.ok(meta.player.position.length === 3);
     assert.ok(meta.area.id && meta.area.name);
     assert.ok(meta.raycast.hits.length > 0, "Expected 3D raycast hits under highlighted area");
-    assert.ok(meta.links.inspectUrl.includes("?view=overview"));
+    assert.equal(meta.source, "base");
+    assert.match(meta.build, /^[0-9a-f]{7}$/);
+    assert.equal(meta.camera.view, "overview");
+    const spot = new URL(meta.links.openUrl);
+    assert.equal(spot.pathname, "/base");
+    const [x, z, distance, tilt] = spot.searchParams.get("inspect").split(",").map(Number);
+    assert.ok(Math.hypot(x + 150, z - 60) < 0.1 && Math.abs(distance - 30) < 0.5 && Math.abs(tilt - 50) < 0.5, spot.href);
 
     const annotatedEntry = lastTree.tree.find((e) => e.path.endsWith("/annotated.png"));
     const annotatedBlob = blobs.get(annotatedEntry.sha);
@@ -225,13 +216,8 @@ const ts = require("typescript");
     assert.ok(ghHref.startsWith("https://github.com/daveyboyc/villacana-venture/tree/main/feedback/play-notes/"));
     await page.locator("#pn-drawer-close").click();
 
-    // Verify switching back to Shotgun via N key restores weapon HUD.
-    await page.keyboard.press("KeyN");
-    assert.equal(await hud.getAttribute("data-play-tool"), "shotgun");
-    assert.equal(await page.locator("#sg-weapon").isVisible(), true);
-
     assert.deepEqual(errors, []);
-    console.log("Desktop Play Notes mode (Deno relay E2E + box + freehand + raycast + Enter autosave) passed.");
+    console.log("Desktop notes in Base (Deno relay E2E + box + freehand + raycast + Enter autosave) passed.");
   } finally {
     await browser.close();
     await server.close();

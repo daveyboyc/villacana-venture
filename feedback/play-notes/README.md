@@ -1,6 +1,6 @@
-# Play Mode Feedback Notes
+# Feedback notes
 
-The [play-notes branch](https://github.com/daveyboyc/villacana-venture/tree/play-notes/feedback/play-notes) stores screenshots and notes autosaved from Villacana's **Play → Notes** mode (`?view=fps&mode=notes`).
+The [play-notes branch](https://github.com/daveyboyc/villacana-venture/tree/play-notes/feedback/play-notes) stores screenshots and notes autosaved by the **Note** button in Afterlight and Base. `source` in `note.json` says which view a note is about, and `build` which commit; notes from before 25 December 2026 have neither and were taken in the old Play mode, which showed the Base model.
 
 Each subfolder (`<timestamp>_<area>_<rand>/`) contains:
 

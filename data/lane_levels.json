@@ -1,0 +1,15 @@
+{
+ "about": "Areas where lanes are drawn at their surveyed level. Elsewhere src/boundaries.ts still draws them 0.27 m over the ground (open discrepancy paths-drawn-above-ground), with kerbs, walls and gates in many files set to that height. Inside an area's ring the drawn lane is lowered by `drop` metres; over `blend` metres outside it the drop fades to nothing, so a lane slopes into its neighbour without a step. Add an area only after moving whatever stands on its lanes. Used by src/lane-level.ts.",
+ "areas": [
+  {
+   "id": "middle-pool-lanes",
+   "name": "Middle pool · paths level with the pool deck",
+   "area": "middle-pool",
+   "drop": 0.21,
+   "blend": 2.2,
+   "ring": [[-140.5, 85.2], [-115.0, 83.0], [-113.5, 95.0], [-127.0, 104.5], [-136.9, 103.5], [-138.9, 100.1], [-141.0, 92.0]],
+   "evidence": ["IMG_2713.jpg", "IMG_2332.jpg"],
+   "trust": "The path beside the pool runs level with the deck edge or a few centimetres under it (IMG_2713, IMG_2332). Drawn 0.06 m over the laser-surveyed ground, the height the rest of the model uses for paving. The ring's edges are where the change is blended out, not photographed boundaries."
+  }
+ ]
+}

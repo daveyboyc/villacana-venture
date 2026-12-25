@@ -8,7 +8,8 @@ raised-terrace geometry, blueprint, collision and Details planting.
   independently of the floor. The east end stops before the photographed grass
   opening. The image does not establish stairs through that opening.
 - IMG_2246/2247 show the narrow oleander bed beside crazy paving and terracotta
-  paving. Its soil/kerb top is +0.2 m (survey 0.1–0.3 m). Only the visible side
+  paving. It stands on the upper level, north-west of the lane, from the west planter
+  to the gate (IMG_2333, 2711, 2712, 2245). Its soil/kerb top is +0.2 m over that ground (survey 0.1–0.3 m). Only the visible side
   gets a coped white face; the remaining cut ends are plain estimated floor ends.
 - IMG_2341 supplies a short curving hedge-patio face: +0.2 m floor and +0.4 m
   wall. Its camera pin is ±47 m and does not locate the subject. A short
@@ -16,8 +17,9 @@ raised-terrace geometry, blueprint, collision and Details planting.
   the north-row house fronts and the aerial path/lawn band, not a surveyed trace.
 
 North patio position follows the aerial gap between the unchanged north-row
-registry front and the middle-pool deck; southwest bed follows the triangular
-planted area south of Calle Eva and west of Calle Silvia. The photographed
+registry front and the middle-pool deck. The southwest bed stood in the triangular
+planted area south of Calle Eva until 25 December 2026, on the wrong side of the lane
+and at pool level; the photos put it above the steps, on the other side. The photographed
 kerb is kept off the protected tiled paths. The existing west planter, gateways,
 terrain, registry buildings and pool footprint remain separate. No hidden
 enclosing walls, doors, stairs or access permissions are inferred. All private
@@ -37,3 +39,32 @@ Independent review checked the full-size source photos, private contact sheets,
 the georeferenced aerial and paired renders in `docs/reviews/issue-55/`. It
 accepted these bounded fragments, including the central grass opening and
 separate floor/wall heights. Placement and hidden extents remain estimates.
+
+## Ground under these beds (25 December 2026)
+
+The laser survey reads raised beds and patios as ground. The terrain generator used to hold the
+ground under every raised terrace near a pool at deck level, so its rise was not counted twice. At
+the middle pool that dug a pit up to 0.7 m deep beside the south-west steps and a 0.3 m trough at
+the north patios. A terrace marked `"ground": "survey"` in `data/raised_terraces.json` keeps the
+surveyed ground, and its floor stands just over it. Rebuild only this area with
+`python3 scripts/lidar_check.py grid --box -146 70 -112 114`; a full rebuild also moves other areas.
+
+`middle-pool-sw-hedge-bed` is the low white wall and tall hedge along the south-east side of the
+ramp (IMG_2333, 2711, 2712). The west planter has one level top about 0.6 m over the path, its rounded north end included
+(0.54-0.62 m through the solved cameras of IMG_2245 and IMG_2711, both loose).
+
+Each flight in `data/terrain.json` also shapes the ground beside it. Both flights here pulled it down
+up to 5 m to each side, 0.4-0.5 m under the survey beside the oleander bed. A flight's own
+`"ground": {"halfWidth", "blend"}` now limits that to the steps and ramp. The north-west steps start
+at the pool path, not 1.65 m behind it, and `middle-pool-nw-hedge-bed` is the white wall and hedge
+from them to the pergola gate (IMG_2332, 2331, 2713).
+
+Paths around this pool are drawn at their surveyed level, about level with the pool deck (IMG_2713,
+IMG_2332), since `data/lane_levels.json` lowers the lane paving by 0.21 m here and blends it back over
+2.2 m at the gates. Elsewhere lanes are still drawn 0.27 m over the ground (`src/boundaries.ts`), with
+kerbs, walls and gates set to that height: `paths-drawn-above-ground` stays open for the other areas.
+
+Still open: the drawn ground is up to about 0.3 m under the survey within 1-2 m of these walls, where
+a 2 m grid smooths the drop, and 0.4 m on the south-west ramp, which fits the 1.4 m position question
+(`middle-pool-sw-steps-position`). IMG_2714 shows the north patio wall tapering out toward the gate;
+the model stops it square.
