@@ -4,14 +4,14 @@ import argparse
 import json
 import subprocess
 from pathlib import Path
-from placement_verification import LOOKS_FIELDS, OUTLINE_FIELDS, WORKFLOW_DATA, renderer_path
+from placement_verification import LOOKS_FIELDS, OUTLINE_FIELDS, UI_MODULES, WORKFLOW_DATA
 
 ROOT=Path(__file__).resolve().parents[1]
 
 
 def geometry_path(path):
     p=Path(path)
-    return (renderer_path(path) or
+    return (path.startswith('src/') and p.suffix=='.ts' and p.name not in UI_MODULES or
             path.startswith('data/') and p.suffix=='.json' and p.name not in WORKFLOW_DATA or
             path.startswith('public/map/') and p.suffix=='.json')
 
