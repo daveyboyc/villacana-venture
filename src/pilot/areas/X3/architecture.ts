@@ -2427,8 +2427,8 @@ function buildHotelComplex(
     {
       const rux = WALL_FRAME.ax;
       const ruz = WALL_FRAME.az;
-      addWheeledDumpster(mats, batch, -11.0, 48.0, rux, ruz, 1.38, 1.04, 1.34);
-      addWheeledDumpster(mats, batch, -9.7, 49.4, rux, ruz, 1.38, 1.04, 1.34);
+      addWheeledDumpster(mats, batch, -10.1, 49.2, rux, ruz, 1.38, 1.04, 1.34);
+      addWheeledDumpster(mats, batch, -9.1, 50.6, rux, ruz, 1.38, 1.04, 1.34);
     }
   }
 

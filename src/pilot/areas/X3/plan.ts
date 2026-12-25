@@ -406,11 +406,21 @@ export function x3Walk(x: number, z: number): boolean {
     if (Math.hypot(x - px, z - pz) < 0.85) return false;
   }
 
-  // Bin yard, gatehouse, formal parterre bed, parked cars, beach-lane bollard
+  // Bin yard, gatehouse, formal parterre bed, parked cars, X3I service dumpsters, beach-lane bollard
   if (pointInPoly(x, z, BIN_YARD_RING)) return false;
   if (pointInPoly(x, z, GATEHOUSE_RING)) return false;
   if (pointInPoly(x, z, PARTERRE_RING)) return false;
   if (inParkedCar(x, z)) return false;
+  for (const [dx0, dz0] of [
+    [-10.1, 49.2],
+    [-9.1, 50.6],
+  ] as P2[]) {
+    const rx = x - dx0;
+    const rz = z - dz0;
+    const along = rx * WALL_FRAME.ax + rz * WALL_FRAME.az;
+    const across = -rx * WALL_FRAME.az + rz * WALL_FRAME.ax;
+    if (Math.abs(along) < 0.78 + 0.28 && Math.abs(across) < 0.56 + 0.28) return false;
+  }
   if (Math.hypot(x - BEACH_BOLLARD[0], z - BEACH_BOLLARD[1]) < 0.48) return false;
 
   return true;

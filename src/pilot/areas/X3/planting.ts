@@ -662,18 +662,23 @@ function buildCurvedClippedHedge(
   }
 
   if (!closed) {
-    // Seal start (-T) & end (+T) caps
+    // Seal start (-T) & end (+T) caps with outward normals
     const yBot0 = gYs[0] - 0.14;
     const yTop0 = gYs[0] + bedLift + coreH;
-    core.quad(offPt(0, hw, yBot0), offPt(0, -hw, yBot0), offPt(0, -(hw - bevelIn), yTop0), offPt(0, hw - bevelIn, yTop0));
+    core.quad(
+      offPt(0, -hw, yBot0),
+      offPt(0, hw, yBot0),
+      offPt(0, hw - bevelIn, yTop0),
+      offPt(0, -(hw - bevelIn), yTop0),
+    );
     const last = n - 1;
     const yBotE = gYs[last] - 0.14;
     const yTopE = gYs[last] + bedLift + coreH;
     core.quad(
-      offPt(last, -hw, yBotE),
       offPt(last, hw, yBotE),
-      offPt(last, hw - bevelIn, yTopE),
+      offPt(last, -hw, yBotE),
       offPt(last, -(hw - bevelIn), yTopE),
+      offPt(last, hw - bevelIn, yTopE),
     );
   }
 
