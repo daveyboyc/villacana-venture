@@ -58,6 +58,13 @@ WORKFLOW_DATA = {'areas.json', 'build_queue.json', 'photo_checks.json', 'photo_p
                  'geometry_baseline.json',
                  # Requests, coverage grades and surveys: shown or checked, never drawn.
                  'photo_requests.json', 'photo_coverage.json', 'levels_survey.json', 'path_network.json'}
+# The original Afterlight (pilot.html) draws its own scene from the model's data and helpers. No model page
+# imports it, so its code cannot move a placed feature. scripts/test_placement_verification.py checks that.
+STANDALONE_PREFIXES = ('src/pilot/',)
+
+
+def renderer_path(path):
+    return path.startswith('src/') and path.endswith('.ts') and Path(path).name not in UI_MODULES and not path.startswith(STANDALONE_PREFIXES)
 
 
 def digest(value):
@@ -271,7 +278,7 @@ def model_order(root, models):
 
 def model_inventory(root, models):
     """Per-feature input digests plus a conservative shared renderer context digest."""
-    renderers = {p.relative_to(root).as_posix(): file_hash(p) for p in sorted((root/'src').rglob('*.ts')) if p.name not in UI_MODULES}
+    renderers = {p.relative_to(root).as_posix(): file_hash(p) for p in sorted((root/'src').rglob('*.ts')) if renderer_path(p.relative_to(root).as_posix())}
     data_files = {p.name: p for p in (root/'data').glob('*.json') if p.name not in WORKFLOW_DATA}
     context = digest({'renderers': renderers, 'data':{name:digest(geometry_data(json.loads(path.read_text()))) for name,path in sorted(data_files.items())},
                       'frame': json.loads((root/'public/map/skeleton.json').read_text())['origin'], 'groundFrame': file_hash(root/'public/map/ground.json')})

@@ -3,6 +3,7 @@
 import copy
 import json
 import math
+import re
 import struct
 import tempfile
 import unittest
@@ -540,6 +541,15 @@ class PlacementPolicy(unittest.TestCase):
         self.assertTrue(change_errors(before,after,['data/placement_reviews.json']))
         after=copy.deepcopy(before);after['nodes'][0]['status']='resolved'
         self.assertEqual(change_errors(before,after,['data/placement_reviews.json']),[])
+
+
+    def test_afterlight_exemption_holds_only_while_no_model_page_imports_it(self):
+        self.assertFalse(geometry_path('src/pilot/scene/architecture.ts'))
+        self.assertTrue(geometry_path('src/terrain.ts'))
+        source=Path(__file__).resolve().parents[1]/'src'
+        users=[p.name for p in source.rglob('*.ts') if 'pilot' not in p.relative_to(source).parts[:1]
+               and re.search(r"""(from|import)\s*\(?\s*['"][^'"]*/pilot/""",p.read_text())]
+        self.assertEqual(users,[])
 
 
 if __name__=='__main__':unittest.main()
