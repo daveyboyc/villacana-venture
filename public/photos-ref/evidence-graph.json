@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 723,
-  "photosCitedByModel": 312,
-  "modelFeaturesWithPhotoCitations": 438
+  "features": 725,
+  "photosCitedByModel": 313,
+  "modelFeaturesWithPhotoCitations": 440
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -6048,6 +6048,32 @@
    "kind": "reference feature",
    "source": "Inferred from the aerial only: a pale line about 0.7 m wide runs from the deck's east corner north-east across the lawn to the Picasso-side wall. No ground photo shows it; what it is (a path, stepping stones, a service trench) and where it ends at the wall are unknown (photo request lawn-east-path).",
    "evidence": []
+  },
+  {
+   "id": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "name": "Middle pool: lawn between the stone paths and the deck",
+   "kind": "reference feature",
+   "source": "Grass fills everything between the stone paths and the deck: the triangle inside the gate, the thin strip beside the deck and the lawn on the north-east side. The paths' edges bound it.",
+   "evidence": [
+    "IMG_2331.jpg",
+    "IMG_2714.jpg",
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg"
+   ]
+  },
+  {
+   "id": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "name": "Middle pool: stone path along the north side, and its fork at the north-west gate",
+   "kind": "reference feature",
+   "source": "Irregular stone about 1.1 m wide curving from the north-west gate along the low white wall and the hedge to the east gate (IMG_2505, IMG_2679, IMG_2341), and the narrower cross path past the deck that closes the triangular lawn (IMG_2331, IMG_2714; about 0.95 m wide there). Both ends run onto the lanes.",
+   "evidence": [
+    "IMG_2331.jpg",
+    "IMG_2714.jpg",
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg"
+   ]
   },
   {
    "id": "ground_plan_north_lanes.json:juan-gris-paving",
@@ -17250,6 +17276,18 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2331.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2331.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2332.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
@@ -17706,6 +17744,18 @@
   {
    "from": "photo:IMG_2341.jpg",
    "to": "raised_terraces.json:middle-pool-curved-hedge-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2341.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2341.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -20981,6 +21031,18 @@
    "relation": "possibly-in-view",
    "distance": 44.2,
    "angleOffset": 15.2
+  },
+  {
+   "from": "photo:IMG_2505.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2505.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2506.jpg",
@@ -25378,6 +25440,18 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2679.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2679.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2680.jpg",
    "to": "building:6265801UF1366N_part1",
    "relation": "possibly-in-view",
@@ -26557,6 +26631,18 @@
   {
    "from": "photo:IMG_2714.jpg",
    "to": "raised_terraces.json:middle-pool-north-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2714.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2714.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },

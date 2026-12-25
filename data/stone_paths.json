@@ -7,9 +7,9 @@
    "road": "elena-south",
    "from": 28.14,
    "to": 46.41,
-   "verge": [[-139.76, 82.13], [-138.66, 85.13], [-137.83, 87.19], [-137.49, 88.85], [-137.91, 88.91], [-138.24, 87.32], [-139.07, 85.29], [-140.17, 82.28]],
+   "verge": [[-139.76, 82.13], [-138.66, 85.13], [-137.83, 87.19], [-137.56, 88.45], [-137.98, 88.51], [-138.24, 87.32], [-139.07, 85.29], [-140.17, 82.28]],
    "evidence": ["IMG_2331.jpg", "IMG_2332.jpg", "IMG_2713.jpg"],
-   "trust": "Irregular stone runs from the open leaf of the north-west pergola gate (IMG_2331) past the drain cover and along the planter (IMG_2332, IMG_2713); terracotta tiles show beyond the gate. The change is put at the pergola line, good to about 0.7 m. The path is about 1.7 m wide here on the aerial and runs up to the hedge wall (IMG_2331, IMG_2332), drawn as the verge. The cross path that closes the triangular lawn inside the gate (IMG_2714) is not drawn yet."
+   "trust": "Irregular stone runs from the open leaf of the north-west pergola gate (IMG_2331) past the drain cover and along the planter (IMG_2332, IMG_2713); terracotta tiles show beyond the gate. The change is put at the pergola line, good to about 0.7 m. The path is about 1.7 m wide here on the aerial and runs up to the hedge wall (IMG_2331, IMG_2332), drawn as the verge. The cross path and the path along the north side are in data/ground_plan_middle_pool.json."
   },
   {
    "id": "middle-pool-south-stone-path",

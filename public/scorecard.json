@@ -487,7 +487,7 @@
     "generated": 40
    },
    "placement": {
-    "features": 28,
+    "features": 30,
     "verified": 0,
     "disputed": 6
    },
@@ -524,7 +524,7 @@
    },
    "confidence": {
     "photographed": 12,
-    "estimated": 14,
+    "estimated": 16,
     "inferred": 2,
     "registry": 0,
     "gaps": 1
@@ -534,9 +534,9 @@
     "Footprints: 96% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 42, 35 placed; 3 cameras solved, 2 stations holding.",
     "Facades: 0 of 40 kit parts traced from photos.",
-    "How sure: 12 photographed, 14 estimated, 2 inferred, 1 known gap.",
-    "Placement: 0 of 28 features verified, 5 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 2 still open; 0 evidence requests. This is not whole-area acceptance."
+    "How sure: 12 photographed, 16 estimated, 2 inferred, 1 known gap.",
+    "Placement: 0 of 30 features verified, 5 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 2 still open; 2 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -546,13 +546,73 @@
      "awaiting-review": 0,
      "accepted": 0
     },
-    "requests": [],
+    "requests": [
+     {
+      "id": "photo-middle-pool-nw-gate-square",
+      "area": "middle-pool",
+      "kind": "photo",
+      "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
+      "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
+      "photoRequest": "middle-pool-nw-gate-square",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-middle-pool-north-path-ends",
+      "area": "middle-pool",
+      "kind": "photo",
+      "ask": "From just inside the middle pool's east gate, look west along the stone path with the hedge and the end of the low white wall in frame. Then one over the hedge near the wall's east end, showing what is behind it.",
+      "why": "The hedge's end by the east gate is hidden, and it is unclear whether there is a small curved patio or only lawn behind the hedge.",
+      "photoRequest": "middle-pool-north-path-ends",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     }
+    ],
     "readyTasks": 2
    },
    "light": {
-    "colour": "amber",
-    "headline": "Photos in: 8 build tasks open, 5 open discrepancies",
-    "requests": []
+    "colour": "red",
+    "headline": "Photos needed: 2 spots",
+    "requests": [
+     {
+      "id": "middle-pool-north-path-ends",
+      "at": [
+       -119.6,
+       84.6
+      ],
+      "look": [
+       -128.0,
+       83.4
+      ],
+      "ask": "From just inside the middle pool's east gate, look west along the stone path with the hedge and the end of the low white wall in frame. Then one over the hedge near the wall's east end, showing what is behind it.",
+      "why": "The hedge's end by the east gate is hidden, and it is unclear whether there is a small curved patio or only lawn behind the hedge.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "middle-pool-nw-gate-square",
+      "at": [
+       -140.4,
+       79.6
+      ],
+      "look": [
+       -137.2,
+       87.0
+      ],
+      "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
+      "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     }
+    ]
    }
   },
   {
@@ -4186,7 +4246,7 @@
     "generated": 2452
    },
    "placement": {
-    "features": 723,
+    "features": 725,
     "verified": 0,
     "disputed": 83
    },
@@ -4495,7 +4555,7 @@
    },
    "confidence": {
     "photographed": 132,
-    "estimated": 288,
+    "estimated": 290,
     "inferred": 67,
     "registry": 236,
     "gaps": 51
@@ -4505,9 +4565,9 @@
     "Footprints: 82% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 662, 642 placed; 10 cameras solved, 4 stations holding.",
     "Facades: 30 of 2482 kit parts traced from photos.",
-    "How sure: 132 photographed, 288 estimated, 67 inferred, 51 known gaps.",
-    "Placement: 0 of 723 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 55 still open; 79 evidence requests. This is not whole-area acceptance."
+    "How sure: 132 photographed, 290 estimated, 67 inferred, 51 known gaps.",
+    "Placement: 0 of 725 features verified, 73 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 55 still open; 81 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -5677,13 +5737,39 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-middle-pool-nw-gate-square",
+      "area": "middle-pool",
+      "kind": "photo",
+      "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
+      "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
+      "photoRequest": "middle-pool-nw-gate-square",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-middle-pool-north-path-ends",
+      "area": "middle-pool",
+      "kind": "photo",
+      "ask": "From just inside the middle pool's east gate, look west along the stone path with the hedge and the end of the low white wall in frame. Then one over the hedge near the wall's east end, showing what is behind it.",
+      "why": "The hedge's end by the east gate is hidden, and it is unclear whether there is a small curved patio or only lawn behind the hedge.",
+      "photoRequest": "middle-pool-north-path-ends",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 42
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 64 spots",
+    "headline": "Photos needed: 66 spots",
     "requests": [
      {
       "id": "alberto",
@@ -6369,6 +6455,38 @@
       ],
       "ask": "From the Calle Loira and Pintor Dalí bend, photograph east along the resort wall with both road edges in frame. From outside the Juan Gris grille, photograph the wall square-on with the wall foot and top, then turn to photograph the opposite frontage and grass edge.",
       "why": "Locate the wall ends, road-side grass and openings, and obtain a registered view of the wall and the opposite frontage.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "middle-pool-north-path-ends",
+      "at": [
+       -119.6,
+       84.6
+      ],
+      "look": [
+       -128.0,
+       83.4
+      ],
+      "ask": "From just inside the middle pool's east gate, look west along the stone path with the hedge and the end of the low white wall in frame. Then one over the hedge near the wall's east end, showing what is behind it.",
+      "why": "The hedge's end by the east gate is hidden, and it is unclear whether there is a small curved patio or only lawn behind the hedge.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "middle-pool-nw-gate-square",
+      "at": [
+       -140.4,
+       79.6
+      ],
+      "look": [
+       -137.2,
+       87.0
+      ],
+      "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
+      "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
       "priority": 2,
       "state": "open",
       "photos": []

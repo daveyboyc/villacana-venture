@@ -65,7 +65,8 @@ about 1.5 m too far from it. Evidence: the forked paths and triangular lawn on t
 its water lies on the registry pool; a joint camera fit of IMG_2331 and IMG_2714 on the pool deck edge; the raw 1 m
 laser survey, which falls smoothly from 0.69 m at the gate to 0.11 m by the planter on the new line. Good to about
 0.7 m, so this is not a measured placement. A photo from just outside the gate looking in would tighten it.
-Open: the north hedge should run unbroken to the gate (IMG_2714); a small grass wedge shows between the planter end and
+The north hedge now runs unbroken from the gate to the wall, and on from the wall to the east gate
+(`data/ground_plan_middle_pool.json`, with the triangular lawn and the stone path). Open: a small grass wedge shows between the planter end and
 the steps; faint dark hatching shows close up on the path at the foot of the steps (nothing overlaps there; cause not found).
 
 The paths and step treads are irregular stone (`data/stone_paths.json`): stretches of `elena-south` and

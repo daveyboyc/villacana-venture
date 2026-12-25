@@ -1,0 +1,247 @@
+{
+ "about": "Ground plan for the middle pool (docs/SMOOTH_PATHS.md, drawn by src/ground-plan.ts, checked by scripts/check_ground_plan.py): the stone path along the pool's north side, the cross path that closes the triangular lawn inside the north-west gate, and the lawn they run through. World metres: x east, z south, the frame of public/map/skeleton.json.",
+ "area": "middle-pool",
+ "trust": "The triangular lawn's corners were fitted from IMG_2331 and IMG_2714 on the pool deck's edge, and agree within about 0.3 m with each other and with the aerial (shifted 1.1, -1.1 m so its water lies on the registry pool). The path east of it is read off the same shifted aerial, about 0.5 m, and its shape and hedge from IMG_2505 and IMG_2679.",
+ "surfaces": [
+  {
+   "id": "middle-pool-north-lawn",
+   "name": "Middle pool: lawn between the stone paths and the deck",
+   "kind": "green",
+   "finish": "lawn",
+   "outline": [
+    [
+     -138.4,
+     82.7
+    ],
+    [
+     -136.5,
+     83.0
+    ],
+    [
+     -134.9,
+     84.2
+    ],
+    [
+     -132.6,
+     84.95
+    ],
+    [
+     -129.9,
+     83.9
+    ],
+    [
+     -126.3,
+     82.3
+    ],
+    [
+     -122.0,
+     82.7
+    ],
+    [
+     -118.6,
+     84.3
+    ],
+    [
+     -117.6,
+     86.6
+    ],
+    [
+     -120.2,
+     88.6
+    ],
+    [
+     -123.0,
+     86.6
+    ],
+    [
+     -125.0,
+     86.4
+    ],
+    [
+     -129.5,
+     86.6
+    ],
+    [
+     -133.0,
+     88.8
+    ],
+    [
+     -134.8,
+     91.0
+    ],
+    [
+     -136.9,
+     91.0
+    ],
+    [
+     -137.0,
+     88.6
+    ],
+    [
+     -137.6,
+     86.4
+    ]
+   ],
+   "corners": 0.1,
+   "cut": [
+    "deck:middle"
+   ],
+   "note": "Grass fills everything between the stone paths and the deck: the triangle inside the gate, the thin strip beside the deck and the lawn on the north-east side. The paths' edges bound it.",
+   "evidence": [
+    "IMG_2331.jpg",
+    "IMG_2714.jpg",
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg"
+   ],
+   "edges": [],
+   "traced": "map:ground"
+  },
+  {
+   "id": "middle-pool-north-path",
+   "name": "Middle pool: stone path along the north side, and its fork at the north-west gate",
+   "kind": "path",
+   "finish": "pool-stone",
+   "width": 1.1,
+   "lines": [
+    [
+     [
+      -138.75,
+      82.35
+     ],
+     [
+      -136.85,
+      83.55
+     ],
+     [
+      -135.2,
+      84.7
+     ],
+     [
+      -133.9,
+      85.3
+     ],
+     [
+      -132.5,
+      85.55
+     ],
+     [
+      -131.0,
+      85.1
+     ],
+     [
+      -129.65,
+      84.5
+     ],
+     [
+      -127.9,
+      83.6
+     ],
+     [
+      -126.05,
+      82.95
+     ],
+     [
+      -124.0,
+      82.95
+     ],
+     [
+      -122.0,
+      83.3
+     ],
+     [
+      -120.3,
+      84.0
+     ],
+     [
+      -118.3,
+      85.0
+     ]
+    ],
+    [
+     [
+      -136.95,
+      88.5
+     ],
+     [
+      -136.2,
+      88.1
+     ],
+     [
+      -135.1,
+      87.5
+     ],
+     [
+      -134.1,
+      86.85
+     ],
+     [
+      -133.2,
+      86.05
+     ],
+     [
+      -132.4,
+      85.55
+     ]
+    ]
+   ],
+   "ends": [
+    [
+     "square",
+     "square"
+    ],
+    [
+     "square",
+     "square"
+    ]
+   ],
+   "joins": 0.4,
+   "above": [
+    "middle-pool-north-lawn"
+   ],
+   "note": "Irregular stone about 1.1 m wide curving from the north-west gate along the low white wall and the hedge to the east gate (IMG_2505, IMG_2679, IMG_2341), and the narrower cross path past the deck that closes the triangular lawn (IMG_2331, IMG_2714; about 0.95 m wide there). Both ends run onto the lanes.",
+   "evidence": [
+    "IMG_2331.jpg",
+    "IMG_2714.jpg",
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg"
+   ],
+   "traced": "map:ground",
+   "edges": [
+    {
+     "kind": "hedge",
+     "side": "left",
+     "span": [
+      1.3,
+      2.5
+     ],
+     "height": 1.1,
+     "width": 0.7,
+     "note": "The clipped hedge runs unbroken from the gate post to where the low white wall begins (IMG_2714, IMG_2331). Height and depth by eye.",
+     "evidence": [
+      "IMG_2714.jpg",
+      "IMG_2331.jpg"
+     ],
+     "line": 0
+    },
+    {
+     "kind": "hedge",
+     "side": "left",
+     "span": [
+      14.2,
+      20.9
+     ],
+     "height": 0.85,
+     "width": 0.9,
+     "note": "Clipped hedge standing against the path from the end of the low white wall to the east gate (IMG_2505, IMG_2679). Height and depth by eye; its last part by the gate is hidden in both photos.",
+     "evidence": [
+      "IMG_2505.jpg",
+      "IMG_2679.jpg"
+     ],
+     "line": 0
+    }
+   ]
+  }
+ ]
+}
