@@ -2427,8 +2427,8 @@ function buildHotelComplex(
     {
       const rux = WALL_FRAME.ax;
       const ruz = WALL_FRAME.az;
-      addWheeledDumpster(mats, batch, -11.4, 48.4, rux, ruz, 1.38, 1.04, 1.34);
-      addWheeledDumpster(mats, batch, -10.1, 49.8, rux, ruz, 1.38, 1.04, 1.34);
+      addWheeledDumpster(mats, batch, -11.0, 48.0, rux, ruz, 1.38, 1.04, 1.34);
+      addWheeledDumpster(mats, batch, -9.7, 49.4, rux, ruz, 1.38, 1.04, 1.34);
     }
   }
 
@@ -3135,7 +3135,7 @@ function buildResidencesOfficeAndPatios(
   const ironBlack = batch(mats.base.ironBlack);
   const ironGreen = batch(mats.base.ironGreen);
   const steel = batch(mats.base.steel);
-  const grass = batch(mats.base.grass);
+  const grass = batch(mats.base.lawn);
 
   // 8A. Extrude registry buildings from public/map/skeleton.json in X3 zone (including NW X3C villas, skipping REGISTRY)
   const skelBuildings = skeleton.buildings as unknown as SkelBuilding[];
