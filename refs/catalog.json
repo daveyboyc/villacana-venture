@@ -2534,7 +2534,8 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "middle_pool.json:middle-pool-west-planter"
+   "middle_pool.json:middle-pool-west-planter",
+   "raised_terraces.json:middle-pool-oleander-bed"
   ],
   "looksAt": [
    -125.4,
@@ -4982,7 +4983,8 @@
   "citedBy": [
    "middle_pool.json:middle-pool-west-planter",
    "middle_pool_north.json:middle-pool-north-planter-cap",
-   "middle_pool_north.json:middle-pool-north-white-steps"
+   "middle_pool_north.json:middle-pool-north-white-steps",
+   "raised_terraces.json:middle-pool-nw-hedge-bed"
   ],
   "looksAt": [
    -133.0,
@@ -5031,7 +5033,8 @@
    "middle_pool_north.json:middle-pool-north-planter-cap",
    "middle_pool_north.json:middle-pool-north-door-wall",
    "middle_pool_north.json:middle-pool-north-pergola",
-   "middle_pool_north.json:middle-pool-north-white-steps"
+   "middle_pool_north.json:middle-pool-north-white-steps",
+   "raised_terraces.json:middle-pool-nw-hedge-bed"
   ],
   "looksAt": [
    -136.0,
@@ -5075,6 +5078,8 @@
   "citedBy": [
    "middle_pool_sw_gateway.json:middle-pool-sw-gateway",
    "middle_pool.json:middle-pool-west-planter",
+   "raised_terraces.json:middle-pool-oleander-bed",
+   "raised_terraces.json:middle-pool-sw-hedge-bed",
    "steps:middle-pool-sw-steps"
   ],
   "looksAt": [
@@ -5085,8 +5090,8 @@
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
    "plain_fronts.json:eva-west-south-row",
-   "street:eva",
-   "raised_terraces.json:middle-pool-oleander-bed"
+   "raised_terraces.json:middle-pool-sw-hedge-bed",
+   "street:eva"
   ]
  },
  {
@@ -16926,10 +16931,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "raised_terraces.json:middle-pool-oleander-bed",
    "backdrop.json:aerial-trees",
    "middle_pool.json:middle-pool-west-planter",
-   "street:eva",
-   "steps:middle-pool-sw-steps"
+   "street:eva"
   ]
  },
  {
@@ -16960,7 +16965,10 @@
    "altitude": 5.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "raised_terraces.json:middle-pool-oleander-bed",
+   "raised_terraces.json:middle-pool-sw-hedge-bed"
+  ],
   "looksAt": [
    -134.4,
    96.8
@@ -16999,7 +17007,10 @@
    "altitude": 6.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "raised_terraces.json:middle-pool-oleander-bed",
+   "raised_terraces.json:middle-pool-sw-hedge-bed"
+  ],
   "looksAt": [
    -131.7,
    96.1
@@ -17041,7 +17052,8 @@
   },
   "citedBy": [
    "middle_pool.json:middle-pool-west-path-drain",
-   "middle_pool.json:middle-pool-west-deck-cap"
+   "middle_pool.json:middle-pool-west-deck-cap",
+   "raised_terraces.json:middle-pool-nw-hedge-bed"
   ],
   "looksAt": [
    -136.0,
