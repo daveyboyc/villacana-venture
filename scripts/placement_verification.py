@@ -47,7 +47,7 @@ north-pool-alignment-audit unified-reference-map'''.split())
 # The finish-* modules (the Afterlight look, docs/FINISHES.md) change only how materials
 # compile and what light falls on them. Dave agreed to list them on 2026-12-24.
 UI_MODULES = {'afterlight.ts', 'roam-navigation.ts', 'roam-locator.ts', 'roam-camera.ts', 'roam-sound.ts', 'roam-atmosphere.ts',
-              'shotgun.ts', 'play-notes.ts', 'play-notes-store.ts', 'play-notes-canvas.ts',
+              'notes-tool.ts', 'play-notes.ts', 'play-notes-store.ts', 'play-notes-canvas.ts',
               'finish-afterlight.ts', 'finish-ao.ts', 'finish-bloom.ts', 'finish-composite.ts',
               'finish-exposure.ts', 'finish-fullscreen.ts', 'finish-leaves.ts', 'finish-materials.ts', 'finish-reflect.ts', 'finish-sky.ts',
               'finish-switch.ts', 'finish-water.ts',

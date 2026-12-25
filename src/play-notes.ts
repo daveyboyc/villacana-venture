@@ -30,6 +30,7 @@ import {
 } from "./play-notes-store";
 
 export type PlayNotesContextSnapshot = {
+  source: "afterlight" | "base";
   cleanDataUrl: string;
   imageWidth: number;
   imageHeight: number;
@@ -41,20 +42,17 @@ export type PlayNotesContextSnapshot = {
   cameraAspect: number;
   yawDeg: number;
   pitchDeg: number;
-  view: "first" | "third";
+  view: "first" | "third" | "overview";
   playerPosition: [number, number, number];
   area: { id: string; name: string; distanceM: number };
+  links: { openUrl: string; inspectUrl: string };
 };
 
 export type PlayNotesOptions = {
   scene: THREE.Scene;
-  camera: THREE.PerspectiveCamera;
-  canvas: HTMLCanvasElement;
   hud: HTMLElement;
   ignoreObject: THREE.Object3D;
-  ignoreGroup?: THREE.Object3D;
   captureSnapshot: () => PlayNotesContextSnapshot;
-  currentArea: () => { id: string; name: string; distanceM: number; x: number; z: number };
   resetInput: () => void;
   onBusyChange?: (busy: boolean) => void;
 };
@@ -65,7 +63,6 @@ export type PlayNotesController = {
   isBusy: () => boolean;
   capture: () => void;
   openDrawer: (tab?: "notes" | "github") => void;
-  updateHudReadout: () => void;
   dispose: () => void;
 };
 
@@ -103,14 +100,13 @@ function isTouchInput(): boolean {
 
 function collectRaycastTargets(
   scene: THREE.Scene,
-  ignoreObject: THREE.Object3D,
-  ignoreGroup?: THREE.Object3D
+  ignoreObject: THREE.Object3D
 ): THREE.Object3D[] {
   const list: THREE.Object3D[] = [];
   scene.traverse((o) => {
-    if (!(o instanceof THREE.Mesh) || o.userData.batch || o.userData.fpsTarget) return;
+    if (!(o instanceof THREE.Mesh) || o.userData.batch) return;
     for (let p: THREE.Object3D | null = o; p; p = p.parent) {
-      if (p === ignoreObject || (ignoreGroup && p === ignoreGroup)) return;
+      if (p === ignoreObject) return;
     }
     list.push(o);
   });
@@ -221,7 +217,7 @@ function triggerDownload(filename: string, href: string): void {
 export function createPlayNotes(options: PlayNotesOptions): PlayNotesController {
   const abort = new AbortController();
   const signal = abort.signal;
-  const { scene, hud, ignoreObject, ignoreGroup, captureSnapshot, currentArea, resetInput, onBusyChange } = options;
+  const { scene, hud, ignoreObject, captureSnapshot, resetInput, onBusyChange } = options;
 
   let enabled = false;
   let disposed = false;
@@ -229,31 +225,22 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   let drawerOpen = false;
   let drawerTab: "notes" | "github" = "notes";
   let currentSnapshot: PlayNotesContextSnapshot | null = null;
-  let raycastTargets: THREE.Object3D[] | null = null;
   let notes: StoredPlayNote[] = [];
   let config: GitHubSyncConfig = bootstrapRelayFromUrl();
   let toastTimer: number | null = null;
-  let lastAreaUpdate = 0;
 
-  // --- HUD Controls (only visible when Play is in Notes mode) ---
+  // --- The Note button and the count of saved notes ---
   const hudLayer = document.createElement("div");
   hudLayer.id = "play-notes-hud";
   hudLayer.hidden = true;
   hudLayer.innerHTML = `
-    <div id="pn-area-chip" aria-live="polite">
-      <span id="pn-area-name">Locating…</span>
-      <small id="pn-area-coords">0.0, 0.0</small>
-    </div>
-    <div class="pn-hud-actions">
-      <button id="pn-open-drawer" type="button" aria-label="Open saved notes and GitHub sync">
-        <span class="pn-sync-dot" data-state="local" aria-hidden="true"></span>
-        <span>Notes (<b id="pn-count">0</b>)</span>
-      </button>
-    </div>
-    <button id="pn-capture" type="button" aria-label="Capture screenshot to highlight and annotate (C)">
-      <span class="pn-capture-ring" aria-hidden="true"></span>
-      <span>SNAP</span>
-      <small>C</small>
+    <button id="pn-capture" type="button" aria-label="Take a picture and add a note (N)" title="Take a picture and add a note (N)">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>
+      <span>Note</span>
+    </button>
+    <button id="pn-open-drawer" type="button" aria-label="Open saved notes">
+      <span class="pn-sync-dot" data-state="local" aria-hidden="true"></span>
+      <span><b id="pn-count">0</b> saved</span>
     </button>
   `;
   hud.append(hudLayer);
@@ -284,6 +271,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
         <button id="pn-tool-freehand" type="button" aria-pressed="false" title="Freehand draw (D)">Draw</button>
       </div>
       <div class="pn-bar-right">
+        <button id="pn-picture" type="button" title="Save the picture to this device, without a note">Save picture</button>
         <button id="pn-undo" type="button" disabled title="Undo last highlight">Undo</button>
         <button id="pn-clear" type="button" disabled title="Clear all highlights">Clear</button>
         <button id="pn-cancel" type="button" title="Cancel capture (Esc)">Cancel</button>
@@ -318,17 +306,17 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   drawer.id = "play-notes-drawer";
   drawer.setAttribute("role", "dialog");
   drawer.setAttribute("aria-modal", "true");
-  drawer.setAttribute("aria-label", "Saved play notes and GitHub sync");
+  drawer.setAttribute("aria-label", "Saved notes and GitHub sync");
   drawer.hidden = true;
   drawer.innerHTML = `
     <div class="pn-drawer-backdrop" data-close="1"></div>
     <div class="pn-drawer-panel">
       <header class="pn-drawer-head">
         <div>
-          <h2>Play Notes</h2>
+          <h2>Notes</h2>
           <small id="pn-drawer-subtitle">Autosaves locally &amp; pushes to GitHub</small>
         </div>
-        <button id="pn-drawer-close" type="button" aria-label="Close Play Notes">Close</button>
+        <button id="pn-drawer-close" type="button" aria-label="Close notes">Close</button>
       </header>
       <nav class="pn-tabs" role="tablist">
         <button id="pn-tab-notes" type="button" role="tab" aria-selected="true">Saved Notes</button>
@@ -344,7 +332,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       <section id="pn-panel-github" class="pn-panel" hidden>
         <form id="pn-relay-form" class="pn-gh-form">
           <p class="pn-gh-help">
-            Open your private Play Notes link once per device. Each save then publishes
+            Open your private notes link once per device. Each save then publishes
             both screenshots and your comment to the public GitHub repository under
             <code>play-notes → feedback/play-notes/</code>.
           </p>
@@ -416,8 +404,6 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   const openDrawerBtn = q<HTMLButtonElement>(hudLayer, "#pn-open-drawer");
   const countEl = q(hudLayer, "#pn-count");
   const syncDotEl = q(hudLayer, ".pn-sync-dot");
-  const areaNameEl = q(hudLayer, "#pn-area-name");
-  const areaCoordsEl = q(hudLayer, "#pn-area-coords");
 
   const annotCanvas = q<HTMLCanvasElement>(overlay, "#pn-canvas");
   const captureAreaEl = q(overlay, "#pn-capture-area");
@@ -587,7 +573,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       relayStatusEl.textContent = `Relay connected: ${config.relayUrl} → ${config.folder}/`;
     } else {
       relayStatusEl.dataset.kind = "info";
-      relayStatusEl.textContent = "Open your private Play Notes link to connect this browser.";
+      relayStatusEl.textContent = "Open your private notes link to connect this browser.";
     }
 
     ghOwnerInput.value = config.owner;
@@ -851,7 +837,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     const now = new Date();
     const id = makeNoteId(snap.area.id, now);
 
-    // Close overlay right away so Dave can keep walking immediately.
+    // Close overlay right away so walking can continue.
     closeOverlay();
     savingCapture = false;
 
@@ -863,17 +849,9 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     );
 
     try {
-      raycastTargets ??= collectRaycastTargets(scene, ignoreObject, ignoreGroup);
+      const raycastTargets = collectRaycastTargets(scene, ignoreObject);
       scene.updateMatrixWorld(true);
       const raycast = raycastHighlights(snap, shapes, raycastTargets);
-      const focusPt = raycast.hits[0]?.point ?? snap.cameraLookAt;
-      const baseOrigin =
-        window.location.origin && window.location.origin !== "null"
-          ? `${window.location.origin}${window.location.pathname.replace(/\/slice\.html$/, "/")}`
-          : "./";
-      const inspectUrl = `${baseOrigin}?view=overview&at=${snap.playerPosition[0].toFixed(2)},${snap.playerPosition[2].toFixed(2)}&look=${focusPt[0].toFixed(2)},${focusPt[2].toFixed(2)}&details=1`;
-      const playUrl = `${baseOrigin}?view=fps&mode=notes`;
-
       const meta: PlayNoteMetadata = {
         version: 1,
         id,
@@ -899,7 +877,9 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
         },
         highlights: shapes,
         raycast,
-        links: { inspectUrl, playUrl },
+        source: snap.source,
+        build: __BUILD__,
+        links: snap.links,
         files: {
           annotated: "annotated.png",
           clean: "clean.png",
@@ -1001,6 +981,10 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     highlightCanvas.clear();
   }, { signal });
   cancelBtn.addEventListener("click", () => closeOverlay(), { signal });
+  q(overlay, "#pn-picture").addEventListener("click", () => {
+    if (!currentSnapshot) return;
+    triggerDownload(`villacana-${makeNoteId(currentSnapshot.area.id)}.png`, currentSnapshot.cleanDataUrl);
+  }, { signal });
   skipHighlightBtn.addEventListener("click", () => openComposer(true), { signal });
   saveBtn.addEventListener("click", () => void commitCurrentCapture(), { signal });
 
@@ -1231,7 +1215,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
         return;
       }
       if (enabled && !inField && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        if (e.code === "KeyC") {
+        if (e.code === "KeyN") {
           e.preventDefault();
           startCapture();
         }
@@ -1250,16 +1234,6 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     retryPending();
   });
 
-  function updateHudReadout(): void {
-    if (!enabled || disposed || overlayOpen) return;
-    const now = performance.now();
-    if (now - lastAreaUpdate < 300) return;
-    lastAreaUpdate = now;
-    const area = currentArea();
-    areaNameEl.textContent = area.name;
-    areaCoordsEl.textContent = `${area.x.toFixed(1)}, ${area.z.toFixed(1)}`;
-  }
-
   return {
     setEnabled(next) {
       enabled = next;
@@ -1268,8 +1242,6 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
         if (overlayOpen) closeOverlay();
         if (drawerOpen) closeDrawer();
       } else {
-        lastAreaUpdate = 0;
-        updateHudReadout();
         refreshBadges();
       }
     },
@@ -1277,7 +1249,6 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     isBusy,
     capture: startCapture,
     openDrawer,
-    updateHudReadout,
     dispose() {
       if (disposed) return;
       disposed = true;

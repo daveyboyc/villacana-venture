@@ -190,61 +190,21 @@ function assertNoOverlaps(entries) {
       await touch("touchEnd", []);
     }
 
-    async function checkTopBarLayout(frame, frameBox, mode, minTapH) {
-      const brand = await frame.locator(".sg-top > span").boundingBox();
-      const selectors =
-        mode === "shotgun"
-          ? ["#sg-mode", "#sg-camera", "#sg-mute", "#sg-pause"]
-          : ["#sg-mode", "#sg-camera", "#sg-pause"];
-      const entries = [["brand", brand]];
-      assertInsideFrame(`${mode} .sg-top brand`, brand, frameBox);
-      for (const sel of selectors) {
-        const box = await frame.locator(sel).boundingBox();
-        assertInsideFrame(`${mode} ${sel}`, box, frameBox);
-        assert.ok(
-          box.height >= minTapH - 1,
-          `${mode} ${sel} tap target height ${box.height}px < ${minTapH}px`
-        );
-        entries.push([sel, box]);
-      }
-      assertNoOverlaps(entries);
-    }
-
     async function checkNotesHudLayout(frame, frameBox, label, minTapH) {
-      await checkTopBarLayout(frame, frameBox, "notes", minTapH);
-      const hudIds = ["#pn-area-chip", "#pn-open-drawer", "#pn-capture", "#walk-pad", "#jump"];
+      const hudIds = ["#pn-open-drawer", "#pn-capture", "#overview-controls"];
       const entries = [];
       for (const sel of hudIds) {
         const box = await frame.locator(sel).boundingBox();
         assertInsideFrame(`${label} ${sel}`, box, frameBox);
         entries.push([sel, box]);
       }
-      const topBarBox = await frame.locator(".sg-top").boundingBox();
-      entries.push([".sg-top", topBarBox]);
       assertNoOverlaps(entries);
-
-      // Verify #gate-control also fits with zero overlaps when unhidden near the coastal gate.
-      const gateBox = await frame.locator("#gate-control").evaluate((el) => {
-        const wasHidden = el.hidden;
-        el.hidden = false;
-        const r = el.getBoundingClientRect();
-        el.hidden = wasHidden;
-        return { x: r.x, y: r.y, width: r.width, height: r.height };
-      });
-      const gatePageBox = {
-        x: frameBox.x + gateBox.x,
-        y: frameBox.y + gateBox.y,
-        width: gateBox.width,
-        height: gateBox.height,
-      };
-      assertInsideFrame(`${label} #gate-control`, gatePageBox, frameBox);
-      assertNoOverlaps([...entries, ["#gate-control", gatePageBox]]);
 
       // Tap target check on Notes HUD buttons.
       const drawerBtn = await frame.locator("#pn-open-drawer").boundingBox();
       const captureBtn = await frame.locator("#pn-capture").boundingBox();
       assert.ok(drawerBtn.height >= minTapH - 1, `${label} #pn-open-drawer height ${drawerBtn.height}px < ${minTapH}px`);
-      assert.ok(captureBtn.height >= 70 && captureBtn.width >= 70, `${label} #pn-capture size too small`);
+      assert.ok(captureBtn.height >= 60 && captureBtn.width >= 60, `${label} #pn-capture size too small`);
     }
 
     function assertValidCommit(record, expectedComment) {
@@ -285,38 +245,16 @@ function assertNoOverlaps(entries) {
     }
 
     // ==================== PORTRAIT (390x844) ====================
-    await page.goto(url + "/?view=fps");
+    await page.goto(url + "/base?view=overview&inspect=-150,60,30,50,0");
     const frame = page.frameLocator("#resort-scene");
-    const hud = frame.locator("#shotgun-hud");
     await frame.locator("#scene[data-ready=true]").waitFor();
     console.log("Mobile scene ready");
     page.setDefaultTimeout(45000);
-    await frame.locator("#sg-start").tap();
-    assert.equal(await hud.getAttribute("data-play-tool"), "shotgun");
-    assert.equal(await frame.locator("#sg-weapon").isVisible(), true);
-
     let frameBox = await page.locator("#resort-scene").boundingBox();
     assert.ok(frameBox && frameBox.width === 390, `Expected 390px iframe width, got ${JSON.stringify(frameBox)}`);
 
-    // Check .sg-top in Shotgun mode at 390x844 (4 buttons + brand must fit without overflow/overlap).
-    await checkTopBarLayout(frame, frameBox, "shotgun", 44);
-    console.log("Portrait shotgun top bar OK");
-
-    // Switch into Notes mode via tap (#sg-mode): shotgun HUD hidden, Notes HUD visible.
-    await frame.locator("#sg-mode").tap();
-    assert.equal(await hud.getAttribute("data-play-tool"), "notes");
-    assert.equal(await frame.locator("#sg-weapon").isVisible(), false);
-    assert.equal(await frame.locator("#sg-fire").isVisible(), false);
-    assert.equal(await frame.locator("#sg-reload").isVisible(), false);
-    assert.equal(await frame.locator("#sg-crosshair").isVisible(), false);
-    assert.equal(await frame.locator(".sg-bottom").isVisible(), false);
-    assert.equal(await frame.locator("#sg-mute").isVisible(), false);
     assert.equal(await frame.locator("#pn-capture").isVisible(), true);
     assert.equal(await frame.locator("#pn-open-drawer").isVisible(), true);
-    assert.equal(await frame.locator("#pn-area-chip").isVisible(), true);
-
-    // Hotkey badge <small>C</small> must be hidden on coarse-pointer touch devices.
-    assert.equal(await frame.locator("#pn-capture small").isVisible(), false, "Keyboard shortcut badge C should be hidden on touch devices");
 
     // Check all Notes HUD elements in portrait 390x844.
     await checkNotesHudLayout(frame, frameBox, "portrait-390x844", 44);
@@ -348,7 +286,7 @@ function assertNoOverlaps(entries) {
 
     // Verify portrait overlay toolbar buttons fit within 390px with >=44px tap targets and no overlap.
     const toolBtnEntries = [];
-    for (const sel of ["#pn-tool-box", "#pn-tool-freehand", "#pn-undo", "#pn-clear", "#pn-cancel"]) {
+    for (const sel of ["#pn-tool-box", "#pn-tool-freehand", "#pn-picture", "#pn-undo", "#pn-clear", "#pn-cancel"]) {
       const b = await frame.locator(sel).boundingBox();
       assertInsideFrame(`portrait overlay ${sel}`, b, frameBox);
       assert.ok(b.height >= 44 - 1, `portrait overlay ${sel} height ${b.height}px < 44px`);
@@ -438,13 +376,6 @@ function assertNoOverlaps(entries) {
     // Verify all Notes HUD elements in landscape 844x390 fit inside viewport with zero overlaps.
     await checkNotesHudLayout(frame, frameBox, "landscape-844x390", 40);
 
-    // Also briefly check Shotgun top bar in landscape doesn't overflow/overlap, then return to Notes.
-    await frame.locator("#sg-mode").tap();
-    assert.equal(await hud.getAttribute("data-play-tool"), "shotgun");
-    await checkTopBarLayout(frame, frameBox, "shotgun", 40);
-    await frame.locator("#sg-mode").tap();
-    assert.equal(await hud.getAttribute("data-play-tool"), "notes");
-
     // Capture a second note in landscape, draw Box + Freehand via touch, and submit via Enter key.
     await frame.locator("#pn-capture").tap();
     await overlay.waitFor({ state: "visible" });
@@ -455,7 +386,7 @@ function assertNoOverlaps(entries) {
 
     // Verify single-row landscape toolbar buttons stay aligned on one row and inside viewport.
     const lsToolBoxes = [];
-    for (const sel of ["#pn-tool-box", "#pn-tool-freehand", "#pn-undo", "#pn-clear", "#pn-cancel"]) {
+    for (const sel of ["#pn-tool-box", "#pn-tool-freehand", "#pn-picture", "#pn-undo", "#pn-clear", "#pn-cancel"]) {
       const b = await frame.locator(sel).boundingBox();
       assertInsideFrame(`landscape overlay ${sel}`, b, frameBox);
       assert.ok(b.height >= 40 - 1, `landscape overlay ${sel} height ${b.height}px < 40px`);
@@ -517,7 +448,7 @@ function assertNoOverlaps(entries) {
     console.log("Landscape 844x390 capture + box/draw + Enter GitHub commit verified:", landscapeMeta.id);
 
     assert.deepEqual(errors, [], `Unexpected pageerror(s): ${errors.join("; ")}`);
-    console.log("Mobile Play Notes mode (portrait 390x844 + landscape 844x390 + touch box/draw + GitHub sync) passed.");
+    console.log("Mobile notes in Base (portrait 390x844 + landscape 844x390 + touch box/draw + GitHub sync) passed.");
   } finally {
     await browser.close();
     await server.close();

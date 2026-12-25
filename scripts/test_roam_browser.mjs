@@ -170,18 +170,8 @@ try {
     if (Math.hypot(next[0]-previous[0],next[1]-previous[1])<.00001) break;
     previous = next;
   }
-  const [gx,gz,yaw] = await read();
   const scene = page.frameLocator("#resort-scene");
-  await page.getByRole("link",{name:"Game",exact:true}).click();
-  await page.waitForURL(base+"?view=fps&roamPose=*");
-  await page.waitForFunction(()=>document.querySelector("#resort-scene")?.src.includes("camera=first"));
-  assert.equal(await page.locator("#view-fps").getAttribute("aria-pressed"),"true");
-  const game = scene.locator('#scene[data-ready="true"]');
-  await game.waitFor();
-  const [px,pz] = (await game.getAttribute("data-player")).split(",").map(Number);
-  assert.ok(Math.hypot(gx-px,gz-pz)<.001,"Game starts where Roam stopped");
-  assert.ok(Math.abs(Math.sin((Number(await game.getAttribute("data-yaw"))-yaw)/2))<.001);
-  console.log("Game position and heading matched",px,pz,yaw);
+  assert.equal(await page.getByRole("link",{name:"Game",exact:true}).count(),0);
   assert.deepEqual(errors,[]);
 
   console.log("PASS main nav, map, two-way switch, movement and Inspect handoff",coords);
