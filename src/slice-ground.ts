@@ -1,3 +1,4 @@
+import { nearStonePath } from "./stone-paths";
 import * as THREE from "three";
 import { asset } from "./asset";
 import { inResortBlock } from "./backdrop";
@@ -106,6 +107,14 @@ export async function addGround(opts: GroundBuildOptions): Promise<DetailBuild |
   paintGroundPlan(pctx, (x, z) => [(x - (centre.x - span)) / (span * 2) * size, (z - (centre.z - span)) / (span * 2) * size], { ...skeleton.cover.classes, lawn: skeleton.cover.classes.lawn, deck: skeleton.cover.classes.deck });
   // Paint short blades all over the lawn so it reads as grass right to its edges.
   const painted = pctx.getImageData(0, 0, size, size).data;
+  // Beside a stone stretch of a lane the mapped ground is stone too, not the lane's terracotta (data/stone_paths.json).
+  const classRgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)), tileRgb = classRgb(skeleton.cover.classes.paving), stoneRgb = classRgb(skeleton.cover.classes.path);
+  const byStone = nearStonePath(skeleton.boundaryReference?.roads ?? [], 1.3);
+  for (let k = 0; k < painted.length; k += 4) {
+    if (painted[k] !== tileRgb[0] || painted[k + 1] !== tileRgb[1] || painted[k + 2] !== tileRgb[2]) continue;
+    const at = k / 4, x = centre.x - span + ((at % size) + 0.5) / size * span * 2, z = centre.z - span + (Math.floor(at / size) + 0.5) / size * span * 2;
+    if (byStone(x, z)) { painted[k] = stoneRgb[0]; painted[k + 1] = stoneRgb[1]; painted[k + 2] = stoneRgb[2]; }
+  }
   // Keep classification pixels intact, but make the rendered turf less saturated.
   const turf = new ImageData(new Uint8ClampedArray(painted), size, size);
   const lawnColour = skeleton.cover.classes.lawn, lr = parseInt(lawnColour.slice(1, 3), 16), lg = parseInt(lawnColour.slice(3, 5), 16), lb = parseInt(lawnColour.slice(5, 7), 16);

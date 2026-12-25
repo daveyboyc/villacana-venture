@@ -63,13 +63,13 @@
     90.67
    ]
   ],
-  "height": 0.8,
+  "height": 0.65,
   "wall": 0.18,
   "evidence": [
    "IMG_2331.jpg",
    "IMG_2332.jpg"
   ],
-  "trust": "Short rounded termination adjoining the existing planter north edge. Curvature and rendered wall are photo-supported; radius about 0.6 m and the exact 0.5 m north extension are estimated against the aerial path band. Original west planter footprint retained."
+  "trust": "Rounded north end of the west planter, drawn as one wall with it at the same level top (IMG_2713, IMG_2332: full height to its end). The lower white face seen beside it in IMG_2245 is the side of the steps. Radius about 0.6 m and the 0.5 m extension are estimated."
  },
  "wall": {
   "id": "middle-pool-north-door-wall",
@@ -122,31 +122,24 @@
  "steps": {
   "id": "middle-pool-north-white-steps",
   "name": "Middle pool · north planter side steps",
-  "foot": [
-   -138.65,
-   88.72
-  ],
-  "toward": [
-   -142.9,
-   90.3
-  ],
+  "foot": [-138.55, 89.19],
+  "toward": [-140.918846, 90.261714],
   "width": 0.82,
   "count": 3,
   "evidence": [
    "IMG_2331.jpg",
    "IMG_2332.jpg"
   ],
-  "trust": "Three white-nosed steps climb through the existing continuous west-side terrain rise (survey middle-pool-nw-rise: 0.3-0.55 m). Foot and upper lane are 0 and 0.5 m; tread heights derive from siteY at those endpoints, never a second added plateau. Riser positions and 0.82 m width estimated from the photos within the approximate aerial path alignment; flight extended to the existing upper lane rather than inventing a new level.",
+  "trust": "Three stone treads with white sides climb straight from the pool path, right beside the rounded end of the west planter (IMG_2331, IMG_2332, IMG_2713). Until 25 December 2026 they stood 1.65 m back from the path on a raised landing no photo shows. The laser survey rises from about 0.3 m on the path to 0.84 m within 2.6 m along this line. Position (about 0.5 m), 0.45 m treads and 0.82 m width are estimated. Drawn risers are about 0.16 m, as in the photos (about 0.15 m).",
   "road": "elena-south",
   "across": [
    -0.41,
    0.41
   ],
-  "risers": [
-   1.65,
-   2.45,
-   3.25
-  ],
-  "end": 4.534192320579266
+  "risers": [0.05, 0.5, 0.95],
+  "landing": "ground",
+  "treads": "stone",
+    "ground": {"halfWidth": 0.5, "blend": 0.8},
+  "end": 2.6000004364445704
  }
 }

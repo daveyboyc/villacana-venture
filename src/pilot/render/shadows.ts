@@ -3,12 +3,15 @@ import { G } from "./globals";
 import type { BOUNDS } from "../area";
 import { receivers, groundBounds, sections } from "../scene/sections";
 
-/** Replace three's getShadow with a PCSS: blocker search, penumbra from the solar disc, rotated Vogel PCF. */
+/**
+ * Replace three's getShadow with a PCSS: blocker search, penumbra from the solar disc, rotated Vogel PCF.
+ * Materials that define PILOT_STANDARD (areas/P2/materials.ts) lack the pilot's shader globals and keep three's own.
+ */
 export function installPCSS(): void {
   const chunk = THREE.ShaderChunk.shadowmap_pars_fragment;
   if (chunk.includes("PILOT_PCSS")) return;
   const pcss = /* glsl */ `
-// PILOT_PCSS
+#ifndef PILOT_STANDARD // PILOT_PCSS
 uniform vec4 uPcss; // x: depth range (m), y: metres per texel, z: tan(sun half angle)*2, w: search radius (texels)
 float pilotIGN(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
 float getShadow( sampler2D shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
@@ -50,8 +53,13 @@ float getShadow( sampler2D shadowMap, vec2 shadowMapSize, float shadowIntensity,
   g_sunVis = lit;
   return mix(1.0, lit, shadowIntensity);
 }
-float getShadowOrig(`;
-  THREE.ShaderChunk.shadowmap_pars_fragment = chunk.replace("float getShadow(", pcss);
+#else
+float getShadow(`;
+  // close the branch after three's own function, which ends at the first line holding only a brace
+  const start = chunk.indexOf("float getShadow(");
+  const end = chunk.indexOf("\n\t}", start) + 3;
+  THREE.ShaderChunk.shadowmap_pars_fragment =
+    chunk.slice(0, start) + pcss + chunk.slice(start + "float getShadow(".length, end) + "\n#endif\n" + chunk.slice(end);
 }
 
 export interface ShadowFit {

@@ -1,6 +1,6 @@
 # PRD: North Pool FPS Test
 
-**Status:** First playable shotgun prototype implemented; full acceptance criteria remain open.
+**Status:** Retired. Dave asked for the gun and Play to be removed on 25 December 2026; the notes tool it carried is now in Afterlight and Base (README, Notes). Kept as a record only.
 **Requested by:** Dave, 16 November 2026.  
 **Repository:** `daveyboyc/villacana-venture`.  
 **Baseline inspected:** `ffcd84dfc07bdc62490517676779f7a05fdd1e25`.

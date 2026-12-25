@@ -252,9 +252,9 @@ function porchTiles(width: number, depth: number): THREE.MeshStandardMaterial {
 /**
  * Front porches on walls that face open ground: a clay-tiled
  * lean-to roof, and on two-storey houses a balcony: wooden under that roof,
- * or a plain wrought-iron one.
+ * or a plain wrought-iron one. `dress` limits which houses get them; `buildings` still says what is in the way.
  */
-export function addPorches(scene: THREE.Scene, buildings: SkeletonBuilding[], floorHeight: number): void {
+export function addPorches(scene: THREE.Scene, buildings: SkeletonBuilding[], floorHeight: number, dress = buildings): void {
   const protectedRoutesForPorches = (scene.userData.protectedRoutes ?? []) as ProtectedRoute[];
   const houses = buildings.filter((b) => b.floors > 0);
   const blocked = (x: number, z: number) => houses.some((o) => pointInRing(x, z, o.ring));
@@ -265,8 +265,8 @@ export function addPorches(scene: THREE.Scene, buildings: SkeletonBuilding[], fl
   const WIDTH = 3.4;
   const DEPTH = 1.5;
 
-  for (const b of houses) {
-    if (PLAIN_LAWN_BUILDINGS.has(b.id)) continue; // the plain kiosk on the main-pool lawn
+  for (const b of dress) {
+    if (b.floors <= 0 || PLAIN_LAWN_BUILDINGS.has(b.id)) continue; // the plain kiosk on the main-pool lawn
     const ring = b.ring;
     for (let i = 0; i < ring.length; i++) {
       const [ax, az] = ring[i];

@@ -181,8 +181,32 @@ export class Soundscape {
       this.loop(this.pink, rate).connect(wash).connect(level)
         .connect(this.panner(x, 0, 250, 85, 0.35)).connect(this.outside);
     }
-    // cicadas: noise at 4-7 kHz amplitude-modulated by fast pulse trains, swelling in and out, in trees and palms
-    const picks = this.birds;
+    this.trees(this.birds);
+    // pool: gurgle and lap near the coping
+    {
+      const src = this.loop(this.noise, 0.5);
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = 600;
+      bp.Q.value = 3;
+      this.poolGain = ctx.createGain();
+      this.poolGain.gain.value = 0.0;
+      const lfo = ctx.createOscillator();
+      lfo.frequency.value = 0.6;
+      const lg = ctx.createGain();
+      lg.gain.value = 300;
+      lfo.connect(lg).connect(bp.frequency);
+      lfo.start();
+      this.poolPanner = this.panner(0, 0, 0, 4.5, 1.1);
+      src.connect(bp).connect(this.poolGain).connect(this.poolPanner).connect(this.dry);
+    }
+    this.whistle = ctx.createPeriodicWave([0, 0, 0, 0], [0, 1, 0.085, 0.025]);
+    this.nextSong = ctx.currentTime + 0.65;
+  }
+
+  /** Cicadas: noise at 4-7 kHz amplitude-modulated by fast pulse trains, swelling in and out, in trees and palms. */
+  private trees(picks: Emitter[]): void {
+    const ctx = this.ctx!;
     const chosen: Emitter[] = [];
     for (const e of picks) if (chosen.every((c) => Math.hypot(c.x - e.x, c.z - e.z) > 12)) chosen.push(e);
     for (const e of chosen.slice(0, 7)) {
@@ -208,26 +232,14 @@ export class Soundscape {
       p.connect(this.wetIn);
       this.cicadas.push({ g: swell, p, x: e.x, z: e.z });
     }
-    // pool: gurgle and lap near the coping
-    {
-      const src = this.loop(this.noise, 0.5);
-      const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.frequency.value = 600;
-      bp.Q.value = 3;
-      this.poolGain = ctx.createGain();
-      this.poolGain.gain.value = 0.0;
-      const lfo = ctx.createOscillator();
-      lfo.frequency.value = 0.6;
-      const lg = ctx.createGain();
-      lg.gain.value = 300;
-      lfo.connect(lg).connect(bp.frequency);
-      lfo.start();
-      this.poolPanner = this.panner(0, 0, 0, 4.5, 1.1);
-      src.connect(bp).connect(this.poolGain).connect(this.poolPanner).connect(this.dry);
-    }
-    this.whistle = ctx.createPeriodicWave([0, 0, 0, 0], [0, 1, 0.085, 0.025]);
-    this.nextSong = ctx.currentTime + 0.65;
+  }
+
+  /** Another build has loaded: its trees and pools join the ones already heard. */
+  add(emitters: Emitter[]): void {
+    const birds = emitters.filter(e => e.kind === "cicada");
+    this.birds.push(...birds);
+    this.pools.push(...emitters.filter(e => e.kind === "pool"));
+    if (this.ctx) this.trees(birds);
   }
 
   /** A mellow fluted call and a higher answering trill. Place each phrase

@@ -1,10 +1,11 @@
+import { laneDrop, laneDropNear } from "./lane-level";
 import * as THREE from "three";
 import data from "../data/terrain.json";
 import mainPool from "../data/main_pool.json";
 import { centroid, clamp, closestOnSegment, pointInRing } from "./geom";
 import type { Vec2 } from "./types";
 
-type Ramp = { foot: number[]; toward: number[]; start: number; run: number; halfWidth: number; behind: number; base: number; rise: number };
+type Ramp = { foot: number[]; toward: number[]; start: number; run: number; halfWidth: number; behind: number; blend?: number; base: number; rise: number };
 type Step = { id: string; lines: number[][][] };
 type Grid = { x0: number; z0: number; step: number; nx: number; nz: number; fade: number[]; ramps: Ramp[]; steps?: Step[]; cm: number[][] };
 const grid = data as unknown as Grid;
@@ -100,6 +101,8 @@ const curved = ramps.map((r) => {
   for (const a of ends) for (const c of [-half, half]) { xs.push(r.foot[0] + r.up[0] * a + side[0] * c); zs.push(r.foot[1] + r.up[1] * a + side[1] * c); }
   return { minX: Math.min(...xs), maxX: Math.max(...xs), minZ: Math.min(...zs), maxZ: Math.max(...zs) };
 });
+/** The boxes of flights with a narrow side blend: ground there needs finer triangles than elsewhere to follow it. */
+const narrow = curved.filter((_, k) => ramps[k].blend !== undefined);
 if (stepBox) curved.push(stepBox);
 /** Whether siteY is flat on the survey's triangles over this box. */
 function facetted(minX: number, maxX: number, minZ: number, maxZ: number): boolean {
@@ -136,7 +139,7 @@ function siteOn(x: number, z: number, sunk: boolean): number {
   let y = surveyed(x, z, sunk);
   for (const r of ramps) {
     const dx = x - r.foot[0], dz = z - r.foot[1], along = dx * r.up[0] + dz * r.up[1], across = Math.abs(dz * r.up[0] - dx * r.up[1]);
-    const below = Math.max(-1 - along, 0) / r.behind, beyond = Math.max(along - (r.run + 1.5), 0) / RAMP_BLEND, aside = Math.max(across - r.halfWidth, 0) / RAMP_BLEND;
+    const below = Math.max(-1 - along, 0) / r.behind, beyond = Math.max(along - (r.run + 1.5), 0) / RAMP_BLEND, aside = Math.max(across - r.halfWidth, 0) / (r.blend ?? RAMP_BLEND);
     const weight = (1 - clamp(Math.max(below, beyond), 0, 1)) * (1 - clamp(aside, 0, 1));
     if (weight > 0) y += (r.base + r.rise * clamp((along - r.start) / (r.run - r.start), 0, 1) - y) * weight;
   }
@@ -210,7 +213,9 @@ export function refine(geometry: THREE.BufferGeometry, heightAt: (x: number, z: 
     // How far the ground at each edge's middle bends away from the straight edge.
     const bend = Math.max(Math.abs(ab.h - (a.h + b.h) / 2), Math.abs(bc.h - (b.h + c.h) / 2), Math.abs(ca.h - (c.h + a.h) / 2));
     const longest = Math.max(Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]), Math.hypot(b.p[0] - c.p[0], b.p[2] - c.p[2]), Math.hypot(c.p[0] - a.p[0], c.p[2] - a.p[2]));
-    if (depth && longest > 1.5 && (bend > 0.008 || uneven && longest > 4)) { emit(a, ab, ca, depth - 1); emit(ab, b, bc, depth - 1); emit(ca, bc, c, depth - 1); emit(ab, bc, ca, depth - 1); return; }
+    const x = (a.w[0] + b.w[0] + c.w[0]) / 3, z = (a.w[1] + b.w[1] + c.w[1]) / 3;
+    const finest = narrow.some((q) => x >= q.minX && x <= q.maxX && z >= q.minZ && z <= q.maxZ) ? 0.5 : 1.5;
+    if (depth && longest > finest && (bend > 0.008 || uneven && longest > 4)) { emit(a, ab, ca, depth - 1); emit(ab, b, bc, depth - 1); emit(ca, bc, c, depth - 1); emit(ab, bc, ca, depth - 1); return; }
     for (const q of [a, b, c]) { if (q.h) lifted = true; outP.push(q.p[0], q.p[1] + q.h, q.p[2]); outU.push(...q.u); }
   };
   /** Keep the part of a convex polygon where side(w) >= 0, side being linear in world x, z. */
@@ -345,13 +350,15 @@ export function drapeScene(scene: THREE.Scene, buildings: { ring: Vec2[] }[]): v
     const mesh = object as THREE.Mesh;
     // Ground the survey bends under it: corners of its footprint at different heights.
     const corners = [siteY(box.min.x, box.min.z), siteY(box.max.x, box.min.z), siteY(box.min.x, box.max.z), siteY(box.max.x, box.max.z), siteY(mid.x, mid.z)];
+    // Lane paving in an area where lanes are drawn at their surveyed level (data/lane_levels.json).
+    const lowered = !!object.userData.pavingSurface && laneDropNear(box.min.x, box.min.z, box.max.x, box.max.z);
     const uneven = Math.max(...corners) - Math.min(...corners) > 0.05 && baseAt(mid.x, mid.z) === siteY(mid.x, mid.z);
-    if (mesh.isMesh && (Math.max(size.x, size.z) > 45 || uneven || object.userData.followGround)) {
+    if (mesh.isMesh && (Math.max(size.x, size.z) > 45 || uneven || lowered || object.userData.followGround)) {
       // Long, on sloping ground away from a house, or a lane beside houses that must meet its neighbour: bend it over the ground.
       const old = mesh.geometry;
       // The lawn and the street sheet meet on the lowered edge: each is draped on its own side.
       const side = object.userData.siteSide === "lowered" ? siteYLowered : object.userData.siteSide === "street" ? siteYStreet : siteY;
-      mesh.geometry = refine(old, side, mesh.matrixWorld);
+      mesh.geometry = refine(old, lowered ? (x, z) => side(x, z) - laneDrop(x, z) : side, mesh.matrixWorld);
       if (mesh.geometry !== old) old.dispose();
       continue;
     }

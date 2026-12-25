@@ -5,7 +5,7 @@ import middlePool from "../data/middle_pool_steps.json";
 import middlePoolNorth from "../data/middle_pool_north.json";
 import picassoPath from "../data/picasso_path_steps.json";
 import { roadHeight } from "./boundaries";
-import { surfaceTexture, plasterMaterial } from "./materials";
+import { photoTexture, surfaceTexture, plasterMaterial } from "./materials";
 import { siteY } from "./terrain";
 import type { BoundaryReference, Vec2 } from "./types";
 
@@ -50,7 +50,14 @@ export function stepsGroundOffset(x: number, z: number): number {
 
 export function addRampSteps(scene: THREE.Scene, reference: BoundaryReference): void {
   const tread = new THREE.MeshStandardMaterial({ color: "#ffffff", map: surfaceTexture("paving"), roughness: 1 });
+  const stone = new THREE.MeshStandardMaterial({ color: "#ffffff", map: photoTexture("crazy-paving"), roughness: 1 });
   const riser = plasterMaterial("#f6f2e8");
+  /** Box tops in metres, so stone is the same size on every tread and on the paths they meet. */
+  const metreTop = (geometry: THREE.BoxGeometry, width: number, run: number, from: number) => {
+    const uv = geometry.getAttribute("uv");
+    for (let i = 8; i < 12; i++) uv.setXY(i, uv.getX(i) * width, uv.getY(i) * run - from);
+    return geometry;
+  };
   const TREAD_LIFT = 0.015;
   const RAMP_LIFT = 0.014;
   const FOOT_SKIRT = 0.12;
@@ -58,26 +65,46 @@ export function addRampSteps(scene: THREE.Scene, reference: BoundaryReference): 
     const { steps, foot, up, side } = f;
     const road = reference.roads.find((r) => r.id === steps.road);
     if (!road) continue;
-    const totalRise = rise(f);
     const base = roadHeight(road, ...foot).height + siteY(...foot);
-    const bottom = base - FOOT_SKIRT;
+    // Lanes are drawn above their ground (roadHeight), open ground is not: a flight that ends on open ground
+    // instead of a lane ("landing": "ground") finishes level with it.
+    const top = [foot[0] + up[0] * steps.end, foot[1] + up[1] * steps.end] as const;
+    const onGround = (steps as { landing?: string }).landing === "ground";
+    const totalRise = (onGround ? siteY(...top) : roadHeight(road, ...top).height + siteY(...top)) - base;
+    const bottom = (onGround ? siteY(...foot) : base) - FOOT_SKIRT;
     const width = steps.across[1] - steps.across[0], mid = (steps.across[0] + steps.across[1]) / 2;
     const yaw = Math.atan2(up[0], up[1]);
+    const step = (steps as { treads?: string }).treads === "stone" ? stone : tread;
+    if (onGround) {
+      // Beside the lane, not on it: paving at the lane's height closes the strip between its edge and the first riser.
+      const from = -0.6, to = steps.risers[0], sill = base - 0.02, at = (from + to) / 2;
+      const block = new THREE.Mesh(metreTop(new THREE.BoxGeometry(width, sill - bottom, to - from), width, to - from, from), [riser, riser, step, riser, riser, riser]);
+      block.position.set(foot[0] + up[0] * at + side[0] * mid, (sill + bottom) / 2, foot[1] + up[1] * at + side[1] * mid);
+      block.rotation.y = yaw;
+      block.receiveShadow = block.userData.noDrape = block.userData.structural = true;
+      block.name = steps.id;
+      scene.add(block);
+    }
+    // A landing slab of stone, then the lane's own tiles again ("landingSlab", metres).
+    const slab = (steps as { landingSlab?: number }).landingSlab;
     steps.risers.forEach((start, i) => {
       // Non-overlapping step blocks rooted below the road datum so side faces never z-fight and treads clear terrain triangles.
       const stop = i < steps.risers.length - 1 ? steps.risers[i + 1] : steps.end;
-      const run = stop - start;
       const top = base + (totalRise * (i + 1)) / steps.risers.length + TREAD_LIFT;
       const height = top - bottom;
-      const block = new THREE.Mesh(new THREE.BoxGeometry(width, height, run), [riser, riser, tread, riser, riser, riser]);
-      const at = start + run / 2;
-      block.position.set(foot[0] + up[0] * at + side[0] * mid, bottom + height / 2, foot[1] + up[1] * at + side[1] * mid);
-      block.rotation.y = yaw;
-      block.castShadow = block.receiveShadow = true;
-      block.userData.noDrape = true;
-      block.userData.structural = true;
-      block.name = steps.id;
-      scene.add(block);
+      const parts = slab && i === steps.risers.length - 1 ? [[start, start + slab, step], [start + slab, stop, tread]] as const : [[start, stop, step]] as const;
+      for (const [a, b, finish] of parts) {
+        const geometry = new THREE.BoxGeometry(width, height, b - a);
+        const block = new THREE.Mesh(finish === stone ? metreTop(geometry, width, b - a, a) : geometry, [riser, riser, finish, riser, riser, riser]);
+        const at = (a + b) / 2;
+        block.position.set(foot[0] + up[0] * at + side[0] * mid, bottom + height / 2, foot[1] + up[1] * at + side[1] * mid);
+        block.rotation.y = yaw;
+        block.castShadow = block.receiveShadow = true;
+        block.userData.noDrape = true;
+        block.userData.structural = true;
+        block.name = steps.id;
+        scene.add(block);
+      }
     });
     // Half-width step flights sit beside a smooth terracotta ramp: cap the ramp half cleanly above the draped road/terrain.
     if (steps.across[0] * steps.across[1] >= 0) {

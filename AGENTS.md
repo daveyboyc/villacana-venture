@@ -53,6 +53,12 @@ levels and positions stay in the model's `data/` files and follow the placement 
 white, as photographed. Inspect's **Afterlight** view stays the last look at the model. Visitors are not sent to
 the shared page (`shared.html`).
 
+**Two links (Dave, 2026-12-25).** Give people `/afterlight` (the walkthrough) and `/base` (the 3D model), which are
+`pilot.html` and `index.html` under permanent names. A `pr-<number>/` link is only for checking unfinished work: say so when you share one.
+
+**How work is picked, claimed and handed over** is in `docs/WORKFLOW.md`; what is happening now is in `docs/STATUS.md`.
+Read both before starting, and update the status in the same PR as the work.
+
 Read `docs/LAYOUT_ACCURACY.md` for the current layout view, sources and remaining
 uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
 

@@ -243,36 +243,8 @@
   "surface-clash | middle-pool | ground sheet  x  middle-pool-south-gate < middle-pool-south-gate": {
    "amount": 0.06,
    "at": [
-    -128.4,
-    104.1
-   ]
-  },
-  "surface-clash | middle-pool | ground sheet  x  pool-deck-edge-middle": {
-   "amount": 0.06,
-   "at": [
-    -135.6,
-    90.4
-   ]
-  },
-  "surface-clash | middle-pool | middle-pool-curved-hedge-patio-end  x  middle-pool-curved-hedge-patio-floor": {
-   "amount": 1.12,
-   "at": [
-    -121.9,
-    78.4
-   ]
-  },
-  "surface-clash | middle-pool | middle-pool-north-terrace-end  x  middle-pool-north-terrace-floor": {
-   "amount": 1.69,
-   "at": [
-    -127.9,
-    80.4
-   ]
-  },
-  "surface-clash | middle-pool | middle-pool-oleander-bed-end  x  middle-pool-oleander-bed-floor": {
-   "amount": 0.88,
-   "at": [
-    -131.1,
-    101.9
+    -128.6,
+    103.9
    ]
   },
   "surface-clash | none | building:6465551UF1366N_part1  x  ground sheet": {
@@ -464,13 +436,6 @@
     -85.6
    ]
   },
-  "surface-clash | north-lanes | north-pool-north-patios-end  x  north-pool-north-patios-floor": {
-   "amount": 1.62,
-   "at": [
-    -165.6,
-    1.6
-   ]
-  },
   "surface-clash | north-lanes | unnamed BufferGeometry 7f8384  x  unnamed BufferGeometry ffffff+texture": {
    "amount": 3.62,
    "at": [
@@ -483,13 +448,6 @@
    "at": [
     -190.6,
     17.1
-   ]
-  },
-  "surface-clash | north-pool | north-pool-west-terrace-end  x  north-pool-west-terrace-floor": {
-   "amount": 2.94,
-   "at": [
-    -194.6,
-    16.9
    ]
   },
   "surface-clash | north-pool | unnamed BufferGeometry ece1c8  x  unnamed BufferGeometry f1e8d4": {

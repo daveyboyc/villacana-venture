@@ -15,6 +15,14 @@ import { LANES, laneProject, inRect, RECTS, DECK } from "./scene/site";
 import { bounds as evaBounds, evaViews } from "./areas/E2/views";
 import { bounds as jorgeBounds, jorgeViews } from "./areas/J2/views";
 import { coastBounds, coastViews } from "./areas/P2/views";
+import { mountNotes } from "../notes-tool";
+import type { PlayNotesController } from "../play-notes";
+import { bootstrapRelayFromUrl } from "../play-notes-store";
+import { afterlightHref, baseHref, markPreview, readPose } from "../site-links";
+import { MAIN_PARKING_RING, NORTH_ENTRANCE_RING, X3_SHADOW_BOUNDS, serviceLocal } from "./areas/X3/plan";
+import { findX3View, x3Views } from "./areas/X3/views";
+import { pointInPoly } from "./util/geom";
+import { crossing, onJoin, throughGate, type RegionId } from "./joins";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -37,6 +45,12 @@ function placeName(x: number, z: number): string {
   if (inRect(RECTS[3], x, z)) return "Calle Miguel · covered passage";
   if (x > -139 && x < -118 && z > 85.2) return "Middle pool";
   if (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) return "North pool";
+  if (x > 2 && z > 68) return "Picasso beach lane · provisional";
+  if (pointInPoly(x, z, MAIN_PARKING_RING) || pointInPoly(x, z, NORTH_ENTRANCE_RING)) {
+    return "Main car park · provisional";
+  }
+  if (x > -92 && serviceLocal(x, z)[1] > 0.2) return "Calle Pintor Picasso · provisional";
+  if (x > -88 && z > -65 && z < 52) return "Calle de Picasso · provisional";
   let best = "";
   let bd = 9;
   for (const l of LANES) {
@@ -49,14 +63,23 @@ function placeName(x: number, z: number): string {
   return best;
 }
 
+/** The four builds that make up the resort (joins.ts says where they meet). */
+const REGIONS: Record<RegionId, { views: HeroCam[]; bounds?: typeof evaBounds; name: string; place?: string; restart: string }> = {
+  elena: { views: [...HEROES, ...x3Views], name: "Calle Elena", restart: "Back at the walkway steps" },
+  eva: { views: evaViews, bounds: evaBounds, name: "Eva and Teodoro", place: "Eva · Teodoro · provisional", restart: "Back at the Eva lawn" },
+  jorge: { views: jorgeViews, bounds: jorgeBounds, name: "Calle Jorge", place: "Jorge · provisional", restart: "Back at the Jorge bench" },
+  coast: { views: coastViews, bounds: coastBounds, name: "the Paseo", place: "Paseo · provisional", restart: "Back at the Dalí gate" },
+};
+type Build = Omit<World, "arch" | "mats">;
+
 async function boot(): Promise<void> {
+  bootstrapRelayFromUrl();
+  markPreview();
   const params = readParams();
-  const coast = coastViews.find(h => h.id === params.cam?.toUpperCase());
-  const eva = evaViews.find(h => h.id === params.cam?.toUpperCase());
-  const jorge = jorgeViews.find(h => h.id === params.cam?.toUpperCase());
-  const START = eva ? evaViews[0] : jorge ? jorgeViews[0] : coast ? coastViews[0] : HEROES[0];
-  // P2 and J2 use standard Three materials, without the pilot-only shader hooks.
-  if (!eva && !coast && !jorge) installPCSS();
+  const wanted = params.cam?.toUpperCase();
+  let region = (["eva", "jorge", "coast"] as const).find((id) => REGIONS[id].views.some((h) => h.id === wanted)) ?? "elena" as RegionId;
+  const start = () => REGIONS[region].views[0];
+  installPCSS();
   {
     const q = new URLSearchParams(location.search);
     if (q.get("el")) SUN_OVERRIDE.el = Number(q.get("el"));
@@ -99,9 +122,15 @@ async function boot(): Promise<void> {
   torch.target.position.set(0, -0.3, -4);
   camera.add(torch, torch.target);
 
-  let heroShafts = START.shafts ?? 1;
-  pipeline.viewEV = START.ev ?? 0;
+  let heroShafts = start().shafts ?? 1;
+  let inX3Shadow = false;
+  pipeline.viewEV = start().ev ?? 0;
   let skyState: SkyState = applyLook(store.value.time);
+  const shadowBounds = () => REGIONS[region].bounds ?? (inX3Shadow ? X3_SHADOW_BOUNDS : undefined);
+  const refitShadow = (): void => {
+    fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, shadowBounds());
+    renderer.shadowMap.needsUpdate = true;
+  };
   const applyTime = (): void => {
     skyState = applyLook(store.value.time);
     sun.color.copy(skyState.colour);
@@ -109,8 +138,7 @@ async function boot(): Promise<void> {
     pipeline.sunColor.copy(skyState.colour).multiplyScalar(G.uSunIntensity.value / 7);
     pipeline.shaftGain = (store.value.time === "golden" ? 3.45 : 1.0) * heroShafts;
     pipeline.flare = store.value.time === "midday" ? 0.5 : 1;
-    fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, eva ? evaBounds : jorge ? jorgeBounds : coast && coastBounds);
-    renderer.shadowMap.needsUpdate = true;
+    refitShadow();
     sky.refreshEnvironment(scene);
     // warm bounce off the sunlit terracotta, scaled by the light hitting the ground
     const se = Math.max(0.1, Math.sin((skyState.sun.elevation * Math.PI) / 180));
@@ -132,32 +160,55 @@ async function boot(): Promise<void> {
   refit();
   applyTime();
 
-  setLoader(0.15, eva ? "Building Eva and Teodoro" : jorge ? "Building Calle Jorge" : coast ? "Building the Paseo" : "Building Calle Elena");
+  setLoader(0.15, "Building " + REGIONS[region].name);
   await frameWait();
-  // Decode the single photographed plant alongside world construction.
-  const banana = eva || jorge || coast ? null : miguelBanana().catch((error) => {
-    console.warn("Miguel banana unavailable", error);
-    return null;
-  });
-  const world: Omit<World, "arch" | "mats"> = eva
-    ? (await import("./areas/E2")).buildEva(scene)
-    : jorge
-    ? (await import("./areas/J2")).buildJorge(scene)
-    : coast
-    ? await (await import("./areas/P2")).buildCoast(scene)
-    : await buildWorld(scene, (p, t) => setLoader(0.15 + 0.7 * p, t), q);
-  const plant = await banana;
-  if (plant) world.group.getObjectByName("W1")?.add(plant);
+  const buildElena = async (): Promise<Build> => {
+    // Decode the single photographed plant alongside world construction.
+    const banana = miguelBanana().catch((error) => {
+      console.warn("Miguel banana unavailable", error);
+      return null;
+    });
+    const built = await buildWorld(scene, (p, t) => setLoader(0.15 + 0.7 * p, t), PRESETS[store.value.quality]);
+    const plant = await banana;
+    if (plant) built.group.getObjectByName("W1")?.add(plant);
+    return built;
+  };
+  const builders: Record<RegionId, () => Promise<Build>> = {
+    elena: buildElena,
+    eva: async () => (await import("./areas/E2")).buildEva(scene),
+    jorge: async () => (await import("./areas/J2")).buildJorge(scene),
+    coast: async () => (await import("./areas/P2")).buildCoast(scene),
+  };
+  /** Each build is made once, on the first visit, and widened along its joins to the others. */
+  const builds: Partial<Record<RegionId, Build>> = {};
+  const load = async (id: RegionId): Promise<Build> => {
+    const known = builds[id];
+    if (known) return known;
+    const built = await builders[id]();
+    const own = built.walkable;
+    built.walkable = (x, z) => own(x, z) || onJoin(id, x, z);
+    return (builds[id] = built);
+  };
+  let world = await load(region);
   pipeline.setAirBoxes(world.airs);
   renderer.shadowMap.needsUpdate = true;
 
-  const player = new Player({ walkable: world.walkable, groundY: world.groundY });
+  const player = new Player({ walkable: (x, z) => world.walkable(x, z), groundY: (x, z) => world.groundY(x, z) });
   function updateSections(direct = false) {
+    const wantX3 =
+      region === "elena" &&
+      (inX3Shadow
+        ? player.x > -103 || player.z < -15
+        : player.x > -95 || player.z < -25);
+    if (wantX3 !== inX3Shadow) {
+      inX3Shadow = wantX3;
+      refitShadow();
+    }
     if (world.sections?.update(player.x, player.z, direct)) renderer.shadowMap.needsUpdate = true;
   }
   const sound = new Soundscape(world.emitters);
   sound.setEnabled(store.value.sound);
-  const hero = eva ?? jorge ?? coast ?? findHero(params.cam);
+  let hero: HeroCam | null = REGIONS[region].bounds ? REGIONS[region].views.find((h) => h.id === wanted)! : findHero(params.cam) ?? findX3View(params.cam) ?? null;
   const goHero = (h: HeroCam, light = true) => {
     player.teleport(h.x, h.z, h.yaw, h.pitch, h.y);
     updateSections(true);
@@ -195,7 +246,20 @@ async function boot(): Promise<void> {
     const img = $<HTMLImageElement>("compare");
     img.src = "photos-ref/" + h.photo + ".jpg";
   };
-  goHero(hero ?? START, !!hero);
+  goHero(hero ?? start(), !!hero);
+  // Arriving from Base at a particular spot: stand there if this scene has ground there, else stay at the view.
+  const pose = readPose(location.search);
+  const posed = !!pose && world.walkable(pose[0], pose[1]);
+  if (posed) {
+    player.teleport(...pose);
+    pipeline.glareWorld = null;
+    pipeline.glareAmt = 0;
+    updateSections(true);
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(".to-base")) {
+    const aim = () => { link.href = baseHref(player, hero?.id ?? null); };
+    for (const event of ["pointerdown", "contextmenu", "focus", "click"]) link.addEventListener(event, aim);
+  }
   player.apply(camera, 0, 0);
 
   setLoader(0.92, "Compiling shaders");
@@ -229,14 +293,17 @@ async function boot(): Promise<void> {
     clearTimeout((showToast as unknown as { h: number }).h);
     (showToast as unknown as { h: number }).h = window.setTimeout(() => el.classList.remove("show"), 1800);
   };
+  let notes: PlayNotesController | undefined;
   const setMode = (m: Mode) => {
     mode = m;
+    notes?.setEnabled(m === "play" && params.hud);
     title.hidden = m !== "title";
     hud.hidden = m === "title" || !params.hud;
     panel.hidden = m !== "pause";
     if (m !== "play" && document.pointerLockElement) document.exitPointerLock();
   };
   setMode(mode);
+  if (pose && !posed) showToast("You can't stand at that spot in Afterlight yet");
 
   // Camera links skip Explore. Unlock Web Audio on the first play gesture
   // and allow the same gestures to resume a context suspended by mobile OSes.
@@ -270,18 +337,19 @@ async function boot(): Promise<void> {
     lock();
   });
   $("btn-restart").addEventListener("click", () => {
-    goHero(START);
+    goHero(start());
     setMode("play");
     lock();
-    showToast(eva ? "Back at the Eva lawn" : jorge ? "Back at the Jorge bench" : coast ? "Back at the Dalí gate" : "Back at the walkway steps");
+    showToast(REGIONS[region].restart);
   });
   document.addEventListener("pointerlockchange", () => {
-    if (!document.pointerLockElement && mode === "play" && !IS_TOUCH) setMode("pause");
+    if (!document.pointerLockElement && mode === "play" && !IS_TOUCH && !notes?.isBusy()) setMode("pause");
   });
   canvas.addEventListener("click", () => {
     if (mode === "play" && !document.pointerLockElement) lock();
   });
   window.addEventListener("keydown", (e) => {
+    if (notes?.isBusy()) return;
     if (!e.repeat) unlockSound();
     keys.add(e.code);
     if (e.code === "Escape") {
@@ -440,21 +508,16 @@ async function boot(): Promise<void> {
     }
   });
   const pv = $("photo-views");
-  for (const h of [...HEROES, ...coastViews, ...jorgeViews, ...evaViews]) {
+  for (const h of [...HEROES, ...x3Views, ...coastViews, ...jorgeViews, ...evaViews]) {
     const b = document.createElement("button");
     b.innerHTML = "<b>" + h.id + "</b>" + h.label;
     b.title = h.note + " (" + h.photo + ")";
     b.addEventListener("click", () => {
-      // Until D2 connects the areas, switch scenes only by explicit camera selection.
-      if (evaViews.includes(h) !== !!eva || coastViews.includes(h) !== !!coast || jorgeViews.includes(h) !== !!jorge) {
-        const url = new URL(location.href);
-        url.searchParams.set("cam", h.id);
-        location.assign(url);
-        return;
-      }
-      goHero(h);
       setMode("play");
       lock();
+      const owner = (Object.keys(REGIONS) as RegionId[]).find((id) => REGIONS[id].views.includes(h))!;
+      if (owner === region) goHero(h);
+      else void enter(owner, () => goHero(h));
     });
     pv.appendChild(b);
   }
@@ -473,7 +536,92 @@ async function boot(): Promise<void> {
     showToast("Still saved");
   };
   $("btn-save").addEventListener("click", saveStill);
+  if (params.hud) {
+    notes = mountNotes({
+      source: "afterlight",
+      scene,
+      camera,
+      canvas,
+      ignoreObject: sky.dome,
+      standing: () => ({ position: [player.x, player.y, player.z], view: "first" }),
+      links: () => ({
+        openUrl: new URL(afterlightHref(player, hero?.id ?? null), location.href).href,
+        inspectUrl: new URL(baseHref(player, hero?.id ?? null), location.href).href,
+      }),
+      resetInput: () => {
+        keys.clear();
+        dragging = false;
+        stick.id = look.id = -1;
+        stick.x = stick.y = 0;
+      },
+      draw: () => pipeline.render(scene, camera, { time: performance.now() / 1000, dt: 1 / 60 }),
+      // Give the mouse back while a note is being marked and written.
+      onBusyChange: (busy) => { if (busy && document.pointerLockElement) document.exitPointerLock(); },
+    });
+    notes.setEnabled(mode === "play");
+  }
   window.addEventListener("resize", refit);
+
+  // ---------- walking from one build to the next ----------
+  const veil = $("veil");
+  let moving = false;
+  let veilAt = 0;
+  const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+  /** Fade out, do something out of sight, fade back in. The walk stands still meanwhile. */
+  const behindVeil = async (label: string, work: () => Promise<void> | void): Promise<void> => {
+    if (moving) return;
+    moving = true;
+    veilAt = performance.now();
+    veil.textContent = label;
+    veil.classList.add("on");
+    try {
+      await pause(200);
+      await work();
+    } finally {
+      moving = false;
+      veil.classList.remove("on");
+    }
+  };
+  const enter = (to: RegionId, place: () => void, fail?: () => void): Promise<void> =>
+    behindVeil(builds[to] ? "" : "Opening " + REGIONS[to].name, async () => {
+      let next: Build;
+      try {
+        const first = !builds[to];
+        next = await load(to);
+        if (first) sound.add(next.emitters);
+      } catch (error) {
+        console.warn("Could not open " + to, error);
+        fail?.();
+        showToast("Could not open " + REGIONS[to].name + ". Check your connection");
+        return;
+      }
+      scene.remove(world.group);
+      scene.add(next.group);
+      world = next;
+      region = to;
+      hero = start(); // links and notes made here reopen this build
+      inX3Shadow = false;
+      pipeline.glareWorld = null;
+      pipeline.glareAmt = 0;
+      pipeline.setAirBoxes(world.airs);
+      refitShadow();
+      place();
+      updateSections(true);
+      player.apply(camera, 0, 0);
+      await renderer.compileAsync(scene, camera);
+      renderer.shadowMap.needsUpdate = true;
+    });
+  const face = (x: number, z: number) => player.teleport(x, z, (player.yaw * 180) / Math.PI, (player.pitch * 180) / Math.PI);
+  const walkOver = (): void => {
+    if (moving) return;
+    const step = crossing(region, player.x, player.z);
+    if (step) {
+      void enter(step.to, () => face(...step.spot), () => face(...step.back));
+      return;
+    }
+    const out = throughGate(region, player.x, player.z, player.yaw);
+    if (out) void behindVeil("", () => face(...out));
+  };
 
   // ---------- loop ----------
   let last = performance.now();
@@ -483,23 +631,36 @@ async function boot(): Promise<void> {
   let fpsN = 0;
   let lastPlace = "";
   let placeT = 0;
-  const api = { camera, pipeline, scene, store, world, player, frames: 0, fps: 0, openPanel, goHero };
+  const api = {
+    camera, pipeline, scene, store, player, frames: 0, fps: 0, openPanel, goHero,
+    get world() { return world; },
+    get region() { return region; },
+    get moving() { return moving; },
+    builds: () => builds,
+  };
   (window as unknown as { __pilot: unknown }).__pilot = api;
   const loop = (now: number): void => {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
+    if (moving && veil.classList.contains("on") && now - veilAt > 200) {
+      requestAnimationFrame(loop);
+      return;
+    }
     const t = now / 1000;
     G.uTime.value = t;
     const s = store.value;
     G.uBounce.value += ((s.bounce ? 1 : 0) - G.uBounce.value) * Math.min(1, dt * 6);
     torch.intensity = s.flashlight ? 14 : 0;
-    if (mode === "play" && !frozen) {
+    if (moving) {
+      player.speed = 0;
+    } else if (mode === "play" && !frozen) {
       const k = (c: string) => (keys.has(c) ? 1 : 0);
       inp.move.set(k("KeyD") - k("KeyA") + stick.x, k("KeyW") + k("ArrowUp") - k("KeyS") - k("ArrowDown") - stick.y);
       inp.lookDX += (k("ArrowRight") - k("ArrowLeft")) * dt * 1.8;
       inp.run = keys.has("ShiftLeft") || keys.has("ShiftRight") || touchRun || Math.hypot(stick.x, stick.y) > 0.95;
       inp.crouch = crouchToggle;
       player.update(dt, inp, s.motion);
+      walkOver();
     } else if (mode === "title") {
       inp.lookDX = Math.sin(t * 0.15) * 0.0006;
       inp.lookDY = 0;
@@ -513,7 +674,7 @@ async function boot(): Promise<void> {
     sky.follow(camera);
     sound.update(camera.position.x, camera.position.y, camera.position.z, player.yaw, world.coverAt(player.x, player.z), t);
     if (mode === "play" && params.hud) {
-      const pn = eva ? "Eva · Teodoro · provisional" : jorge ? "Jorge · provisional" : coast ? "Paseo · provisional" : placeName(player.x, player.z);
+      const pn = REGIONS[region].place ?? placeName(player.x, player.z);
       if (pn !== lastPlace) {
         lastPlace = pn;
         placeT = t;

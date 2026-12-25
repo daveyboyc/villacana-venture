@@ -1,5 +1,5 @@
 /**
- * Persistent storage and automatic GitHub folder sync for Play mode notes.
+ * Persistent storage and automatic GitHub folder sync for notes taken in Afterlight and Base.
  *
  * Every capture autosaves immediately to IndexedDB so nothing is lost on flaky
  * connections or mobile browsers, then pushes automatically to
@@ -35,7 +35,7 @@ export type PlayNoteMetadata = {
     yawDeg: number;
     pitchDeg: number;
     fov: number;
-    view: "first" | "third";
+    view: "first" | "third" | "overview";
   };
   player: { position: [number, number, number] };
   viewport: {
@@ -53,9 +53,14 @@ export type PlayNoteMetadata = {
     } | null;
     meshNames: string[];
   };
+  /** Which view the note is about, and the commit it was built from. Missing from notes taken before 25 December 2026. */
+  source?: "afterlight" | "base";
+  build?: string;
   links: {
+    /** The same spot in Base. */
     inspectUrl: string;
-    playUrl: string;
+    /** The view the note was taken in, at the same spot. */
+    openUrl?: string;
   };
   files: {
     annotated: "annotated.png";
@@ -317,7 +322,7 @@ function fmtVec(v: [number, number, number]): string {
 
 export function buildNoteReadme(meta: PlayNoteMetadata): string {
   const lines: string[] = [
-    `# Play Note: ${meta.area.name} (\`${meta.id}\`)`,
+    `# Note: ${meta.area.name} (\`${meta.id}\`)`,
     "",
     `> ${meta.comment.replace(/\n/g, "\n> ")}`,
     "",
@@ -326,9 +331,10 @@ export function buildNoteReadme(meta: PlayNoteMetadata): string {
     "## Context for agents",
     "",
     `- **Captured:** ${meta.createdAt}`,
+    ...(meta.source ? [`- **Seen in:** ${meta.source === "afterlight" ? "Afterlight" : "Base (3D model)"}, build \`${meta.build ?? "unknown"}\``] : []),
     `- **Area:** \`${meta.area.id}\` (${meta.area.name}, ${meta.area.distanceM.toFixed(1)} m from anchor)`,
-    `- **Player position (x, y, z):** \`${fmtVec(meta.player.position)}\``,
-    `- **Camera position (x, y, z):** \`${fmtVec(meta.camera.position)}\` (${meta.camera.view}-person, FOV ${meta.camera.fov}°, yaw ${meta.camera.yawDeg.toFixed(1)}°, pitch ${meta.camera.pitchDeg.toFixed(1)}°)`,
+    `- **Spot (x, y, z):** \`${fmtVec(meta.player.position)}\``,
+    `- **Camera position (x, y, z):** \`${fmtVec(meta.camera.position)}\` (${meta.camera.view === "overview" ? "overview" : meta.camera.view + "-person"}, FOV ${meta.camera.fov}°, yaw ${meta.camera.yawDeg.toFixed(1)}°, pitch ${meta.camera.pitchDeg.toFixed(1)}°)`,
     `- **Camera look target:** \`${fmtVec(meta.camera.lookAt)}\``,
     `- **Highlights:** ${meta.highlights.length} (${meta.highlights.map((h) => h.kind).join(", ") || "none"})`,
   ];
@@ -343,7 +349,8 @@ export function buildNoteReadme(meta: PlayNoteMetadata): string {
     );
   }
   lines.push(
-    `- **Inspect link:** ${meta.links.inspectUrl}`,
+    ...(meta.links.openUrl ? [`- **Open where it was taken:** ${meta.links.openUrl}`] : []),
+    `- **Same spot in Base:** ${meta.links.inspectUrl}`,
     `- **Files:** [annotated.png](./annotated.png) · [clean.png](./clean.png) · [note.json](./note.json)`,
     ""
   );
@@ -352,11 +359,11 @@ export function buildNoteReadme(meta: PlayNoteMetadata): string {
 
 export function buildAgentPrompt(notes: StoredPlayNote[]): string {
   const lines = [
-    "Review these Play mode feedback notes from Villacana and fix the highlighted model issues:",
+    "Review these feedback notes from Villacana and fix the highlighted model issues:",
     "",
   ];
   for (const n of notes) {
-    lines.push(`- **${n.meta.area.name}** (\`${n.githubPath ?? n.id}\`): ${n.meta.comment}`);
+    lines.push(`- **${n.meta.area.name}**${n.meta.source ? ", seen in " + n.meta.source : ""} (\`${n.githubPath ?? n.id}\`): ${n.meta.comment}`);
     lines.push(
       `  - Camera: ${fmtVec(n.meta.camera.position)} → ${fmtVec(n.meta.camera.lookAt)} | Meshes: ${n.meta.raycast.meshNames.slice(0, 6).join(", ") || "none"}`
     );

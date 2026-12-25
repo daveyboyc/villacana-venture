@@ -106,8 +106,6 @@ body[data-app-view="map"]>.reference-tools {right:378px;bottom:68px;}
  #path-network p {margin:6px 0;}#network-results {max-height:18dvh;}
 }
 
-body[data-app-view="fps"]>.reference-tools,body[data-app-view="fps"]>.reference-layer {display:none;}
-
 #patio-walls {position:fixed;top:110px;right:10px;bottom:70px;width:348px;z-index:8;background:#fffdf8;color:#26352e;border:1px solid #c9bfae;border-radius:12px;padding:12px;box-sizing:border-box;overflow:auto;font:13px system-ui;}
 #patio-walls header {display:flex;justify-content:space-between;align-items:center;}
 #patio-walls h2 {margin:0;} #patio-walls p {line-height:1.45;}

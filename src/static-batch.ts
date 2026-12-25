@@ -18,7 +18,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
  * when the batch is made. ShaderMaterials (the pool water) are merged only with meshes that use
  * that very material.
  *
- * `tiered` (Play mode's draw distance, src/detail-distance.ts) also keeps pieces of different
+ * `tiered` (photo cameras' draw distance, src/detail-distance.ts) also keeps pieces of different
  * sizes apart, small ones in smaller squares, and records each batch's largest piece in
  * `userData.pieceRadius`, so a batch of small things can be left out of the draw far away.
  */

@@ -2,6 +2,8 @@ import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import map from "../../../../public/map/skeleton.json";
 import { surfaceTexture } from "../../../materials";
+import type { Skeleton } from "../../../types";
+import { dressHouses } from "../P2/houses";
 import { bindCoastMaterials } from "../P2/materials";
 import { buildMotes } from "../../scene/motes";
 import type { World } from "../../scene/world";
@@ -29,7 +31,9 @@ function walkable(x: number, z: number) {
     (d > 0 && d < 79 && Math.abs(s) < 0.34)
   );
 }
-export function buildEva(scene: T.Scene): Omit<World, "arch" | "mats"> {
+export async function buildEva(
+  scene: T.Scene,
+): Promise<Omit<World, "arch" | "mats">> {
   const group = new T.Group();
   group.name = "E2";
   group.position.set(axis.ox, 0, axis.oz);
@@ -416,6 +420,13 @@ export function buildEva(scene: T.Scene): Omit<World, "arch" | "mats"> {
   ramp.computeVertexNormals();
   mesh("private ramp", ramp, square, 32.58, grade(32.58, -1), -1.1325);
   box("private lawn", 31.9, -2.88, 2.65, 0.47, 2.43, -0.07, greens[2]);
+  const plan = map as unknown as Skeleton;
+  await dressHouses(
+    group,
+    plan,
+    plan.buildings.filter((b) => group.getObjectByName(b.id)),
+    () => 0, // each block starts 1 m below its floor
+  );
   bindCoastMaterials(group);
   group.add(new T.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
   scene.add(group);

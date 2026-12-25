@@ -203,7 +203,7 @@ export function addRaisedTerraces(scene: THREE.Scene): void {
         if (edge.kind === "face") {
           box(mid, e.u, b - a, th, bottom, wallTop, material, t.id + "-face");
           box(along(e.a, e.u, (a + b) / 2, e.n, th / 2 - cap.overhang / 2), e.u, b - a + 0.02, th + cap.overhang, wallTop, wallTop + cap.height, coping, t.id + "-coping");
-        } else box(mid, e.u, b - a, th, bottom, floor - 0.005, material, t.id + "-end");
+        } else box(mid, e.u, b - a, th, bottom, floor - 0.02, material, t.id + "-end");
       }
     });
     for (const f of terraceStairs(t)) {

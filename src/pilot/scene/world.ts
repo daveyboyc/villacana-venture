@@ -6,6 +6,7 @@ import { eastWalk } from "../areas/E1/plan";
 import { buildD2 } from "../areas/D2";
 import { daliWalk } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
+import { buildPatios, onNorthPath } from "../areas/MP1/patios";
 import { frontageWalk, local as frontageLocal } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
@@ -129,6 +130,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildD2(M));
   group.add(buildE1(M, gmat));
   group.add(buildMP2(M,q.foliageDensity));
+  group.add(buildPatios(M));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south
   // edge of Cervantes. The old rectangular overlap was only 1 mm deep.
@@ -199,6 +201,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (!ok && x > -137.65 && x < -119.7 && z > 85.8 && z < 99.3) {
       ok = onPoolDeck(x,z) || (x > -137.58 + Math.max(0,z-89.43)*0.45 && x < -121 && z > 86.3 && z < 98);
     }
+    if (onNorthPath(x,z)) ok = true;
     const [stair, offset] = toLocal(SIDE_STAIR,x,z);
     if (stair >= -0.56 && stair < landingEnd - 0.22 && Math.abs(offset) < 0.31) ok = true;
     const [eva,side] = toLocal(EVA,x,z);
