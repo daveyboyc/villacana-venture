@@ -46,9 +46,22 @@ IMG_3169 and IMG_3170 were fitted by hand; neither camera is solved. The fits mi
 | Patio floor, 0.45 m above the path in three risers of 0.15 m | 0.1 m |
 | Step opening 1.14 m wide | The photo reads 0.7 to 1.0 m; 1.14 m is the least the terrace check allows |
 | Doors, along the front (centres 2.2 and 6.45 m) | 0.3 m |
-| Doors, 2.05 m high | 0.2 m, by eye; their feet are hidden |
+| Second opening's steps: two stone treads 0.3 m deep, then the floor's edge | The count could be one more; depth 0.1 m, by eye |
+| Step up to the first doors, 0.15 m | 0.05 m, by eye |
+| Doors, 1.9 m (first) and 2.05 m high | 0.2 m, by eye; their feet are hidden |
 | First-floor windows | 0.2 to 0.3 m along; height is the facade kit's |
 | Hedge height and depth | 0.2 m, by eye |
+
+## Second round
+
+After an independent look at the first build: the second opening got its stone steps; the old lawn hedge now ends clear of the white
+wall; a generated curved wall behind the hedge (none in IMG_2208) was switched off; the planter and long wall are drawn as one
+smooth plastered curve, the planter turning in beside the steps and a rounded pier west of them (IMG_3170); the gate path was
+lowered to the level of the paving beside it (`data/lane_levels.json` `elena-gateway-approach`), so the two read as one surface;
+the table is the long one in IMG_2207; the first doors stand on a white step with a dark red tread (IMG_3170).
+
+Afterlight has no raised patio yet, so it leaves out the paving at the patio's foot (`src/pilot/scene/poolPlan.ts`).
+`compare-afterlight.jpg` shows that front in Afterlight: before this work, after the first round, and now. `compare-west.jpg` shows the second opening and west end.
 
 ## Ground under the patio
 
@@ -61,9 +74,10 @@ A full rebuild of the grid would not keep those two limits.
 
 ## Left out, or not settled
 
-- The second opening's stone steps: the gap in the hedge is there, with one plain step up at its back.
-- The patio's west end, in front of the wooden-balcony bay, is open; the hedge and wall go on there untraced.
+- The patio's west end, in front of the wooden-balcony bay, is open. IMG_2208 shows the hedge going on to the gap path, but
+  no photo shows how the paving and low wall end there (photo request `north-pool-gateway-patio-west`).
 - The doors are drawn on the wall's face. The photos show them set deep into it; the wall is not cut.
+- The wooden-balcony bay's balcony, arched openings and second parasol.
 - The moulded band and window hood on the first bay, and the planted bed round the yucca.
 - The gateway: the photos show green iron gates, and the fits put the opening about 1 to 1.5 m west of the modelled one. It was not moved.
 - The yucca stands in front of IMG_3170's starting camera in the model, and hides the steps from there with details on.

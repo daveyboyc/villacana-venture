@@ -19,6 +19,10 @@ Updated 25 December 2026. The coordinator is not scheduled yet.
 2. Note 3, the enclosed patio: trial run in progress on `claude/elena-raised-patio`. #499 held only its photo notes.
 3. The rest of the Elena inventory.
 
+## Answered by Dave
+
+- 25 December: a PR may merge with only the placement check red, under the limits in AGENTS.md (Merging).
+
 ## Notes
 
 | # | Note | Said | State |
@@ -39,8 +43,6 @@ Updated 25 December 2026. The coordinator is not scheduled yet.
 
 ## For Dave
 
-- AGENTS.md says a red placement check does not hold up a merge, and also that any failed check does. The stricter rule is
-  being followed, so shape changes with only estimated positions cannot merge.
 - Pull requests nobody has touched for over two weeks, to close or revive: #108, #169, #184, #302, #322, #358, #366, #368,
   #371, #376.
 - 65 tasks in `data/build_queue.json` say "in progress". Those with no open branch or pull request should go back to open.

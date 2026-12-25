@@ -32,8 +32,8 @@ A run starts with nothing but the repository. Chat history is not a record; the 
    generator) has one editor at a time: check no open pull request touches the same file.
 7. **Verify** with a fresh agent. A rejection goes back to the builder once more. After a second rejection, park the
    piece with a specific request in `data/photo_requests.json`.
-8. **Close the run.** Merge only if every check passes. A red check is never merged past: if only the placement check
-   fails, leave the pull request open and list it under **For Dave**. Update STATUS.md in the same pull request as the work. Leave before and
+8. **Close the run.** Merge only if every check passes, or if only the placement check is red and the limits under
+   **Merging** in AGENTS.md are met. Never merge past any other red check. Update STATUS.md in the same pull request as the work. Leave before and
    after pictures, beside the photo, in `docs/reviews/<piece>/`. Add an entry to RUN_LOG.md, failed runs included.
 
 A run that finds nothing to do ends without a commit.
