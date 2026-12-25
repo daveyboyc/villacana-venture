@@ -191,7 +191,7 @@ function assertNoOverlaps(entries) {
     }
 
     async function checkNotesHudLayout(frame, frameBox, label, minTapH) {
-      const hudIds = ["#pn-open-drawer", "#pn-capture", "#overview-controls"];
+      const hudIds = ["#pn-open-drawer", "#pn-capture", "#inspection-jump"];
       const entries = [];
       for (const sel of hudIds) {
         const box = await frame.locator(sel).boundingBox();
