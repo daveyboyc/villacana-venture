@@ -295,7 +295,7 @@
       "id": "middle-pool-sw-steps-position",
       "area": "middle-pool",
       "kind": "placement",
-      "description": "25 December 2026: through the solved camera of IMG_2245 the foot of the wall right of the south-west steps falls near (-133.0, 99.3), about 1.4 m east-south-east of where the model's planter corner stands (-134.3, 98.8). The steps, ramp, gate and the two beds beside them share that frame, whose own position was estimated to about 1 m. One low-angle view fixes direction better than distance (0.7 m by 0.5 m on the camera), and IMG_2711 is loose along the lane, so nothing was moved. Levels are not affected. Solve IMG_2333 and IMG_2712 together with these two before shifting the group.",
+      "description": "25 December 2026: through the solved camera of IMG_2245 the foot of the wall right of the south-west steps falls near (-133.0, 99.3), about 1.4 m east-south-east of where the model's planter corner stands (-134.3, 98.8). The steps, ramp, gate and the two beds beside them share that frame, whose own position was estimated to about 1 m. One low-angle view fixes direction better than distance (0.7 m by 0.5 m on the camera), and IMG_2711 is loose along the lane, so nothing was moved. The laser survey agrees: on the modelled ramp it reads up to 0.4 m higher, as if the climb began about 1 m nearer the pool. Solve IMG_2333 and IMG_2712 together with these two before shifting the group.",
       "sources": [
         "IMG_2245.jpg",
         "IMG_2711.jpg",

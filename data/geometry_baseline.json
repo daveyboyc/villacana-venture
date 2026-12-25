@@ -247,13 +247,6 @@
     103.9
    ]
   },
-  "surface-clash | middle-pool | ground sheet  x  pool-deck-edge-middle": {
-   "amount": 0.06,
-   "at": [
-    -135.6,
-    90.4
-   ]
-  },
   "surface-clash | middle-pool | middle-pool-curved-hedge-patio-end  x  middle-pool-curved-hedge-patio-floor": {
    "amount": 0.44,
    "at": [
@@ -264,8 +257,8 @@
   "surface-clash | middle-pool | middle-pool-oleander-bed-end  x  middle-pool-oleander-bed-floor": {
    "amount": 0.19,
    "at": [
-    -139.1,
-    100.4
+    -137.6,
+    99.4
    ]
   },
   "surface-clash | none | building:6465551UF1366N_part1  x  ground sheet": {

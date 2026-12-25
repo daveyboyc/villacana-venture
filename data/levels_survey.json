@@ -359,14 +359,8 @@
       "model": "built",
       "task": "middle-pool-north-entrance",
       "compare": {
-        "low": [
-          -137.6,
-          89.6
-        ],
-        "high": [
-          -142.9,
-          90.3
-        ]
+        "low": [-138.2, 88.0],
+        "high": [-140.6, 90.7]
       },
       "note": "Read by Claude on 15 October after Dave pointed out the missing slopes. IMG_2332: looking north-north-west along the path between the raised planter and the pool fence, the paving rises at the planter's north end to a pergola gate and a white garden wall with a brown door; a white riser face shows under the upper paving. IMG_2331 (pin +-17 m), looking south-east down the north-west path, shows two or three white-nosed steps climbing to the right at the same corner. So the ground behind the planter is the upper (Dalí-side) level. The terrain now rises behind the planter (data/terrain.json), but the steps and the pergola gate are not built. Issue 48 source pass adds three white steps using the shared ramp-steps mechanism, following the existing 0-to-0.5 m terrain rise with tread-minus-siteY offsets only; no extra plateau. Pergola and short brown-door wall added as bounded fragments. Flight alignment and tread spacing remain estimates; final browser and image review pending."
     },
@@ -404,7 +398,7 @@
       "type": "raised-bed",
       "rise": [
         0.5,
-        0.65
+        0.7
       ],
       "confidence": "medium",
       "photos": [
@@ -413,7 +407,7 @@
         "IMG_2192.jpg"
       ],
       "model": "built",
-      "note": "A planter, not a change of ground level: its top is 0.54-0.62 m over the deck, measured 25 December 2026 through the solved cameras of IMG_2245 and IMG_2711 (0.8 m was read by eye before), a lower stepped section of about 0.4 m at its north end, and a 0.15-0.2 m plinth step at its foot (IMG_2192)."
+      "note": "A planter, not a change of ground level: its level top is about 0.65 m over the deck (0.54-0.62 m, read 25 December 2026 through the solved cameras of IMG_2245 and IMG_2711, both loose; 0.8 m by eye before); the lower white piece at its north end is the side of the steps, and a 0.15-0.2 m plinth step at its foot (IMG_2192)."
     },
     {
       "id": "middle-pool-north-terrace",
@@ -477,6 +471,25 @@
       "model": "built",
       "task": "middle-pool-raised-patios",
       "note": "Low white wall with a tall hedge along the south-east side of the ramp: about knee height at the foot, its level top meeting the ramp near the top step. The laser survey reads the garden behind at 0.6-0.75 m."
+    },
+    {
+      "id": "middle-pool-nw-hedge-bed",
+      "area": "middle-pool",
+      "type": "raised-bed",
+      "from": "the pool path",
+      "rise": [
+        0.35,
+        0.6
+      ],
+      "confidence": "medium",
+      "photos": [
+        "IMG_2332.jpg",
+        "IMG_2331.jpg",
+        "IMG_2713.jpg"
+      ],
+      "model": "built",
+      "task": "middle-pool-raised-patios",
+      "note": "A low white wall with a clipped hedge runs from the north-west steps to the pergola gate and holds the upper ground: about 0.5 m over the path at the steps, less at the gate as the path climbs (IMG_2332, IMG_2331). The laser survey reads 0.86-0.89 m behind it and 0.3-0.45 m on the path."
     },
     {
       "id": "north-pool-west-stair",

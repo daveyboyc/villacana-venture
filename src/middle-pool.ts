@@ -1,9 +1,10 @@
-import { addMiddlePoolNorth, inMiddlePoolNorthReview, middlePoolNorthRings } from "./middle-pool-north";
+import { addMiddlePoolNorth, inMiddlePoolNorthReview, middlePoolNorth, middlePoolNorthRings } from "./middle-pool-north";
 import * as THREE from "three";
 import layout from "../data/middle_pool.json";
 import { pointInRing } from "./geom";
 import { plasterMaterial, surfaceTexture } from "./materials";
 import { addSprites, type SpritePlacement } from "./sprites";
+import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 import { gateScrollwork, poolShower, roundPathDrain, poolAccessCap } from "./pool-detail-assets";
 import { DECK_TOP } from "./pool-deck";
@@ -224,27 +225,34 @@ function inset(ring: Vec2[], d: number): Vec2[] {
 
 /** Height of the clipped hedge above the planter soil (IMG_2332: roughly as tall again as the wall). */
 const HEDGE = 0.75;
+/** How far the planter walls run below the pool deck, so no gap shows where the path dips. */
+const PLANTER_FOOT = 0.15;
+/** The planter with its rounded north end, as one outline. */
+const planterOutline = (): Vec2[] => [...middlePoolPlanter.ring, ...(middlePoolNorth.cap.ring as Vec2[]).slice(1, -1).reverse()];
 
 const flat = (ring: Vec2[]) => new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
 
 /** The raised white planter: rendered walls on its outline, soil inside, a clipped hedge on top in Details. */
 function addPlanter(scene: THREE.Scene, plaster: THREE.Material): void {
-  const p = middlePoolPlanter, inner = inset(p.ring, p.wall);
-  const shell = new THREE.Shape(p.ring.map(([x, z]) => new THREE.Vector2(x, -z)));
+  const p = middlePoolPlanter, ring = planterOutline(), inner = inset(ring, p.wall);
+  // The top is level over the pool deck while the paths at its foot climb, so nothing here is draped.
+  const shell = new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
   shell.holes.push(new THREE.Path(inner.map(([x, z]) => new THREE.Vector2(x, -z))));
-  const walls = new THREE.Mesh(new THREE.ExtrudeGeometry(shell, { depth: p.height, bevelEnabled: false }).rotateX(-Math.PI / 2), plaster);
+  const walls = new THREE.Mesh(new THREE.ExtrudeGeometry(shell, { depth: p.height + PLANTER_FOOT, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, -PLANTER_FOOT, 0), plaster);
   const soil = new THREE.Mesh(new THREE.ShapeGeometry(flat(inner)).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#5a4433", roughness: 1 }));
   soil.position.y = p.height - 0.08;
   walls.castShadow = walls.receiveShadow = soil.receiveShadow = true;
   walls.name = soil.name = p.id;
+  walls.userData.noDrape = soil.userData.noDrape = true;
   scene.add(walls, soil);
   if (scene.userData.layoutOnly) return;
   // Dense clipped hedge standing about 0.75 m above the wall (IMG_2332, IMG_2341).
-  const hedge = new THREE.Mesh(new THREE.ExtrudeGeometry(flat(inset(p.ring, p.wall + 0.06)), { depth: HEDGE, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.1, bevelSegments: 2 }).rotateX(-Math.PI / 2),
+  const hedge = new THREE.Mesh(new THREE.ExtrudeGeometry(flat(inset(ring, p.wall + 0.06)), { depth: HEDGE, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.1, bevelSegments: 2 }).rotateX(-Math.PI / 2),
     new THREE.MeshStandardMaterial({ color: "#5b8a45", map: surfaceTexture("turf"), roughness: 1 }));
   hedge.position.y = p.height - 0.08;
   hedge.castShadow = hedge.receiveShadow = true;
   hedge.name = p.id + "-hedge";
+  hedge.userData.noDrape = true;
   scene.add(hedge);
 }
 
@@ -252,7 +260,11 @@ function addPlanter(scene: THREE.Scene, plaster: THREE.Material): void {
 function addMiddlePoolPlanting(scene: THREE.Scene): void {
   // Red hibiscus along the middle of the long leg, between the path face and the back of the bed.
   const p = middlePoolPlanter, [f0, f1] = p.face, back = p.ring[p.ring.length - 1], half: Vec2 = [(back[0] - f0[0]) / 2, (back[1] - f0[1]) / 2], flowers: SpritePlacement[] = [];
-  for (let t = 0.06; t < 0.97; t += 0.15) flowers.push({ x: f0[0] + (f1[0] - f0[0]) * t + half[0], y: p.height - 0.08 + HEDGE - 0.4, z: f0[1] + (f1[1] - f0[1]) * t + half[1], scale: 0.55 });
+  for (let t = 0.06; t < 0.97; t += 0.15) {
+    const x = f0[0] + (f1[0] - f0[0]) * t + half[0], z = f0[1] + (f1[1] - f0[1]) * t + half[1];
+    // Sprites are lifted by the ground under them; the hedge top is level.
+    flowers.push({ x, y: p.height - 0.08 + HEDGE - 0.4 - siteY(x, z), z, scale: 0.55 });
+  }
   addSprites(scene, "hibiscus_hedge", flowers);
   const { at } = middleGatewayFrame(), [lo, hi] = gateway.opening;
   // Outside: clipped hedge and courtyard bougainvillea (IMG_2340, photo 12).

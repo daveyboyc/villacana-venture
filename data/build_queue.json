@@ -614,6 +614,8 @@
       "features": [
         "raised_terraces.json:middle-pool-oleander-bed",
         "raised_terraces.json:middle-pool-sw-hedge-bed",
+        "raised_terraces.json:middle-pool-nw-hedge-bed",
+        "middle_pool_north.json:middle-pool-north-white-steps",
         "raised_terraces.json:middle-pool-north-terrace",
         "raised_terraces.json:middle-pool-curved-hedge-patio",
         "middle_pool.json:middle-pool-west-planter",

@@ -4,7 +4,7 @@ import mainPool from "../data/main_pool.json";
 import { centroid, clamp, closestOnSegment, pointInRing } from "./geom";
 import type { Vec2 } from "./types";
 
-type Ramp = { foot: number[]; toward: number[]; start: number; run: number; halfWidth: number; behind: number; base: number; rise: number };
+type Ramp = { foot: number[]; toward: number[]; start: number; run: number; halfWidth: number; behind: number; blend?: number; base: number; rise: number };
 type Step = { id: string; lines: number[][][] };
 type Grid = { x0: number; z0: number; step: number; nx: number; nz: number; fade: number[]; ramps: Ramp[]; steps?: Step[]; cm: number[][] };
 const grid = data as unknown as Grid;
@@ -136,7 +136,7 @@ function siteOn(x: number, z: number, sunk: boolean): number {
   let y = surveyed(x, z, sunk);
   for (const r of ramps) {
     const dx = x - r.foot[0], dz = z - r.foot[1], along = dx * r.up[0] + dz * r.up[1], across = Math.abs(dz * r.up[0] - dx * r.up[1]);
-    const below = Math.max(-1 - along, 0) / r.behind, beyond = Math.max(along - (r.run + 1.5), 0) / RAMP_BLEND, aside = Math.max(across - r.halfWidth, 0) / RAMP_BLEND;
+    const below = Math.max(-1 - along, 0) / r.behind, beyond = Math.max(along - (r.run + 1.5), 0) / RAMP_BLEND, aside = Math.max(across - r.halfWidth, 0) / (r.blend ?? RAMP_BLEND);
     const weight = (1 - clamp(Math.max(below, beyond), 0, 1)) * (1 - clamp(aside, 0, 1));
     if (weight > 0) y += (r.base + r.rise * clamp((along - r.start) / (r.run - r.start), 0, 1) - y) * weight;
   }

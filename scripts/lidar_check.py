@@ -549,8 +549,10 @@ def grid(step=2.0, extent=(-270.0, -160.0, 130.0, 270.0), box=None):
                 behind = min(behind, max(0.5, float(-ahead[near].max()) - 1.25))
         # The Cervantes flights share the lane with a ramp as wide as the lane; the courtyard flights are
         # narrow (the south-west one with a 1.5-2 m terracotta ramp beside it), so the ground beside them stays the survey's.
-        half = 3.0 if flight['road'] == 'cervantes' else 2.0
-        ramps.append({'id': flight['id'], 'foot': foot, 'toward': flight['toward'], 'start': start, 'run': round(flight['end'], 3), 'halfWidth': half, 'behind': round(behind, 2),
+        # A flight's own "ground" (halfWidth, blend) narrows that further where the ground beside it stands higher.
+        own = flight.get('ground', {})
+        half = own.get('halfWidth', 3.0 if flight['road'] == 'cervantes' else 2.0)
+        ramps.append({'id': flight['id'], 'foot': foot, 'toward': flight['toward'], 'start': start, 'run': round(flight['end'], 3), 'halfWidth': half, 'behind': round(behind, 2), **({'blend': own['blend']} if 'blend' in own else {}),
                       'base': round(float(ground.at(*compare['low'])) - datum, 3), 'rise': round(rise, 2), 'photoRise': [low, high], 'surveyRise': round(survey_rise, 2),
                       'from': 'survey' if rise == survey_rise else 'photos (the survey reads less; open in data/levels_survey.json)',
                       **({'unphotographed': 'no photo shows this flight; photoRise is the range in data/picasso_path_steps.json'} if 'survey' in flight else {})})
@@ -568,6 +570,8 @@ def grid(step=2.0, extent=(-270.0, -160.0, 130.0, 270.0), box=None):
         old = json.loads((ROOT / 'data/terrain.json').read_text())
         assert (old['x0'], old['z0'], old['step'], old['nx'], old['nz']) == (out['x0'], out['z0'], out['step'], out['nx'], out['nz']), 'the saved grid has another layout'
         inside = (gx[::k, ::k] >= box[0]) & (gx[::k, ::k] <= box[2]) & (gz[::k, ::k] >= box[1]) & (gz[::k, ::k] <= box[3])
+        fresh = {r['id']: r for r in ramps if box[0] <= r['foot'][0] <= box[2] and box[1] <= r['foot'][1] <= box[3]}
+        old['ramps'] = [fresh.get(r['id'], r) for r in old['ramps']]
         coarse = np.where(inside, coarse, np.asarray(old['cm'], float) / 100)
         out = {key: value for key, value in old.items() if key != 'cm'}
     rows = ['[' + ','.join(str(int(round(v * 100))) for v in row) + ']' for row in coarse]
