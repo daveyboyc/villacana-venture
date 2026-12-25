@@ -5,8 +5,8 @@
     "wall": 45,
     "kerb": 10,
     "enclosure": 23,
-    "gap": 29,
-    "context": 117
+    "gap": 30,
+    "context": 120
   },
   "records": [
     {
@@ -8221,6 +8221,78 @@
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
+      "id": "north_pool_frontages.json:gateway-patio-climber",
+      "name": "gateway patio climber",
+      "kind": "context",
+      "points": [
+        [
+          -162.01,
+          29.55
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "north-lanes",
+        "north-pool"
+      ],
+      "evidence": [
+        "IMG_3170.jpg",
+        "IMG_3167.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. The climber is clear in IMG_3170 and IMG_3167; spread and height by eye, drawn leafier than the bare winter plant.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "north_pool_frontages.json:gateway-patio-door-east",
+      "name": "gateway patio door east",
+      "kind": "context",
+      "points": [
+        [
+          -163.49,
+          30.49
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "north-lanes"
+      ],
+      "evidence": [
+        "IMG_3170.jpg",
+        "IMG_3167.jpg",
+        "IMG_3169.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Arched glazed doors with shutters are plain in IMG_3170 and IMG_3167, partly behind the yucca and hedge; position good to about 0.3 m, height by eye. The deep recess is not cut.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "north_pool_frontages.json:gateway-patio-door-west",
+      "name": "gateway patio door west",
+      "kind": "context",
+      "points": [
+        [
+          -167.08,
+          32.76
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "north-lanes",
+        "north-pool"
+      ],
+      "evidence": [
+        "IMG_3169.jpg",
+        "IMG_3167.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Louvred arched doors, moulding and lanterns are clear in IMG_3169 and IMG_3167; position good to about 0.3 m, height by eye, its foot hidden by the hedge.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
       "id": "north_pool_frontages.json:west-patio-gate-1",
       "name": "west patio gate 1",
       "kind": "context",
@@ -9611,6 +9683,26 @@
       "confidence": "gap",
       "placement": "unreviewed",
       "basis": "Inside, the green sliding door stands under a white arched head with a moulded edge, and a small dark motor or lock box sits on the floor beside it (IMG_3101). The yard walls are built level-topped with a flat lintel, and the arch is structure, so it is left for the yard's structural revision with photo request picasso-bin-store-front; the box is a small fitting not built.",
+      "levelState": "Evidence required before tracing or levelling."
+    },
+    {
+      "id": "gap:gateway-patio-second-steps",
+      "name": "Second stepped opening of the raised patio",
+      "kind": "gap",
+      "points": [
+        [
+          -170.71,
+          28.42
+        ]
+      ],
+      "areas": [],
+      "evidence": [
+        "IMG_3167.jpg",
+        "IMG_2207.jpg"
+      ],
+      "confidence": "gap",
+      "placement": "unreviewed",
+      "basis": "Two or three stone steps between the hedges. The opening is built with one plain step up at its back; the steps are left out because their number and depth are not clear. The patio's west end, in front of the wooden-balcony bay, is open: the hedge and low wall go on there but are not traced.",
       "levelState": "Evidence required before tracing or levelling."
     }
   ]

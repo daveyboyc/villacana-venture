@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 727,
+  "features": 731,
   "photosCitedByModel": 314,
-  "modelFeaturesWithPhotoCitations": 442
+  "modelFeaturesWithPhotoCitations": 446
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -25694,7 +25694,11 @@
    ],
    "citedBy": [
     "raised_terraces.json:north-pool-gateway-patio",
-    "north_pool_frontages.json:station-folded-parasol"
+    "plain_fronts.json:elena-gateway-bay",
+    "north_pool_frontages.json:station-folded-parasol",
+    "north_pool_frontages.json:gateway-patio-climber",
+    "north_pool_frontages.json:gateway-patio-door-east",
+    "north_pool_frontages.json:gateway-patio-door-west"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -25773,7 +25777,10 @@
     "ground_plan_north_pool.json:north-pool-lawn",
     "ground_plan_north_pool.json:elena-gateway-approach-paving",
     "ground_plan_north_pool.json:north-pool-patio-front-paving",
+    "plain_fronts.json:elena-gateway-bay",
     "north_pool_frontages.json:station-folded-parasol",
+    "north_pool_frontages.json:gateway-patio-door-east",
+    "north_pool_frontages.json:gateway-patio-door-west",
     "north_pool_frontages.json:np-bollard-east"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
@@ -25828,6 +25835,8 @@
     "raised_terraces.json:north-pool-gateway-planter",
     "ground_plan_north_pool.json:elena-gateway-approach-paving",
     "ground_plan_north_pool.json:north-pool-patio-front-paving",
+    "north_pool_frontages.json:gateway-patio-climber",
+    "north_pool_frontages.json:gateway-patio-door-east",
     "north_pool_frontages.json:np-bollard-east"
    ],
    "geometryReview": "No recorded photo-to-model comparison",

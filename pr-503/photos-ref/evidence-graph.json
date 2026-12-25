@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 727,
+  "features": 731,
   "photosCitedByModel": 314,
-  "modelFeaturesWithPhotoCitations": 442
+  "modelFeaturesWithPhotoCitations": 446
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -6335,7 +6335,7 @@
    "id": "plain_fronts.json:north-pool-station-near",
    "name": "north pool station near",
    "kind": "reference feature",
-   "source": "Next to the station the faces in view are plain white: the white parapet block at the left of IMG_2206, the parapet at the right of IMG_2207 and the tiled roof edge below the camera (IMG_2207, IMG_2208). No windows, doors or shutters show on them; the generated shutter window that filled the left of the IMG_2206 view is left off.",
+   "source": "Next to the station the faces in view are plain white: the white parapet block at the left of IMG_2206, the parapet at the right of IMG_2207 and the tiled roof edge below the camera (IMG_2207, IMG_2208). No windows, doors or shutters show on them; the generated shutter window that filled the left of the IMG_2206 view is left off. 25 December 2026: the box ends at x -168, so it no longer covers the bay west of the Elena gateway: IMG_3169 and IMG_3167 show a wide arched door and paired arched windows there.",
    "evidence": [
     "IMG_2206.jpg",
     "IMG_2207.jpg",
@@ -6579,6 +6579,16 @@
    ]
   },
   {
+   "id": "plain_fronts.json:elena-gateway-bay",
+   "name": "elena gateway bay",
+   "kind": "reference feature",
+   "source": "IMG_3167 and IMG_3169 show the bay beside the gateway from across the pool: an arched first-floor window over a moulded band, with no balcony or porch roof. The generated wooden balcony there is left off. The openings are the traced ones in data/facade_kit.json and the doors in data/north_pool_frontages.json.",
+   "evidence": [
+    "IMG_3167.jpg",
+    "IMG_3169.jpg"
+   ]
+  },
+  {
    "id": "plain_fronts.json:north-pool-gated-patio-walls",
    "name": "north pool gated patio walls",
    "kind": "reference feature",
@@ -6789,6 +6799,37 @@
    "evidence": [
     "IMG_2206.jpg",
     "IMG_2208.jpg"
+   ]
+  },
+  {
+   "id": "north_pool_frontages.json:gateway-patio-climber",
+   "name": "gateway patio climber",
+   "kind": "reference feature",
+   "source": "Old woody climber with a few magenta bracts trained up the wall left of the arched doors beside the gateway (IMG_3170, IMG_3167, IMG_3169); mostly bare in winter. Spread and height by eye.",
+   "evidence": [
+    "IMG_3170.jpg",
+    "IMG_3167.jpg"
+   ]
+  },
+  {
+   "id": "north_pool_frontages.json:gateway-patio-door-east",
+   "name": "gateway patio door east",
+   "kind": "reference feature",
+   "source": "Wide arched double doors in the bay beside the gateway, standing on the patio floor: glazed brown leaves set back in the wall behind folded louvred shutters (IMG_3170, IMG_3167). Position and width read 1.3-3.05 m and 3.3 m along the front in two unsolved fits; height estimated at 2.05 m.",
+   "evidence": [
+    "IMG_3170.jpg",
+    "IMG_3167.jpg",
+    "IMG_3169.jpg"
+   ]
+  },
+  {
+   "id": "north_pool_frontages.json:gateway-patio-door-west",
+   "name": "gateway patio door west",
+   "kind": "reference feature",
+   "source": "Wide arched double doors with brown louvred shutters under a curved white moulding, a white lantern each side, in the second bay from the gateway below the paired arched windows (IMG_3169, IMG_3167). Position and width read through two unsolved fits that agree to about 0.2 m; height estimated at 2.05 m.",
+   "evidence": [
+    "IMG_3169.jpg",
+    "IMG_3167.jpg"
    ]
   },
   {
@@ -32910,7 +32951,31 @@
   },
   {
    "from": "photo:IMG_3167.jpg",
+   "to": "plain_fronts.json:elena-gateway-bay",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3167.jpg",
    "to": "north_pool_frontages.json:station-folded-parasol",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3167.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3167.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-door-east",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3167.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-door-west",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -32987,7 +33052,25 @@
   },
   {
    "from": "photo:IMG_3169.jpg",
+   "to": "plain_fronts.json:elena-gateway-bay",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3169.jpg",
    "to": "north_pool_frontages.json:station-folded-parasol",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3169.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-door-east",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3169.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-door-west",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -33051,6 +33134,18 @@
   {
    "from": "photo:IMG_3170.jpg",
    "to": "ground_plan_north_pool.json:north-pool-patio-front-paving",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3170.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3170.jpg",
+   "to": "north_pool_frontages.json:gateway-patio-door-east",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
