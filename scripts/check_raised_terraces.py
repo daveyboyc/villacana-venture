@@ -133,7 +133,7 @@ for t in d['terraces']:
 # Issue 55: independent wall/floor levels and explicitly bounded private fragments.
 middle = {t['id']: t for t in d['terraces'] if t['area'] == 'middle-pool'}
 expected = {
-    'middle-pool-north-terrace': (0.45, 0.8, {'IMG_2193.jpg', 'IMG_2194.jpg'}),
+    'middle-pool-north-terrace': (0.6, 0.8, {'IMG_2193.jpg', 'IMG_2194.jpg', 'IMG_2714.jpg'}),
     'middle-pool-oleander-bed': (0.2, 0.2, {'IMG_2246.jpg', 'IMG_2247.jpg'}),
     'middle-pool-curved-hedge-patio': (0.2, 0.4, {'IMG_2341.jpg'}),
 }

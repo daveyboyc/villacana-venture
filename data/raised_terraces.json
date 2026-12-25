@@ -300,26 +300,82 @@
     "area": "middle-pool",
     "survey": "middle-pool-north-terrace",
     "walkable": false,
-    "base": [-130.0, 83.6],
-    "rise": 0.45,
+    "base": [-130.0, 84.4],
+    "rise": 0.6,
     "floor": "crazy-paving",
     "face": {"finish": "render", "thickness": 0.18, "height": 0.8, "coping": {"height": 0.035, "overhang": 0.015}},
     "outline": [
-     [-134.0, 83.0],
-     [-126.3, 82.1],
-     [-126.55, 80.2],
-     [-134.25, 81.1]
+     [
+      -136.5,
+      83.0
+     ],
+     [
+      -134.9,
+      84.2
+     ],
+     [
+      -132.6,
+      84.95
+     ],
+     [
+      -129.9,
+      83.9
+     ],
+     [
+      -126.3,
+      82.3
+     ],
+     [
+      -126.55,
+      80.2
+     ],
+     [
+      -134.25,
+      81.1
+     ],
+     [
+      -136.0,
+      81.9
+     ]
     ],
     "edges": [
-     {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"},
-     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
-     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
-     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}
+     {
+      "kind": "face",
+      "note": "Photo-supported visible face; curvature and exact extent estimated"
+     },
+     {
+      "kind": "face",
+      "note": "Photo-supported visible face; curvature and exact extent estimated"
+     },
+     {
+      "kind": "face",
+      "note": "Photo-supported visible face; curvature and exact extent estimated"
+     },
+     {
+      "kind": "face",
+      "note": "Photo-supported visible face; curvature and exact extent estimated"
+     },
+     {
+      "kind": "end",
+      "note": "Untraced floor cut end, not a photographed enclosing wall"
+     },
+     {
+      "kind": "end",
+      "note": "Untraced floor cut end, not a photographed enclosing wall"
+     },
+     {
+      "kind": "end",
+      "note": "Untraced floor cut end, not a photographed enclosing wall"
+     },
+     {
+      "kind": "end",
+      "note": "Untraced floor cut end, not a photographed enclosing wall"
+     }
     ],
     "openings": [],
-    "planting": {"edges": [0], "inset": 0.55, "kind": "hedge"},
-    "evidence": ["IMG_2193.jpg", "IMG_2194.jpg"],
-    "trust": "Photo-supported: north patio behind a white rendered face and clipped hedge, with umbrella and north-row houses behind; the white face stops west of the grass opening visible in IMG_2194. Estimated: +0.45 m floor within low-confidence survey 0.3-0.6 m, independent 0.8 m wall top, 7.75 m visible face and bounded 1.9 m floor depth, approximately +-2 m placement against the aerial north courtyard gap and registry front. Ends/back are plain untraced floor cuts, not claimed enclosure walls; no stair or private gate is inferred.",
+    "planting": {"edges": [0, 1, 2, 3], "inset": 0.55, "kind": "hedge"},
+    "evidence": ["IMG_2193.jpg", "IMG_2194.jpg", "IMG_2714.jpg", "IMG_2331.jpg"],
+    "trust": "Line moved up to 2 m toward the pool and on to the gate on 25 December 2026: IMG_2714 shows the wall starting flush beside the gate and curving along the path, and the aerial, registered to the pool, shows that path; good to about 0.8 m. Photo-supported: north patio behind a white rendered face and clipped hedge, with umbrella and north-row houses behind; the white face stops west of the grass opening visible in IMG_2194. Estimated: +0.6 m floor (top of the low-confidence survey 0.3-0.6 m; the laser survey reads 0.6 m behind the west end), 0.8 m wall top, 7.75 m visible face and bounded 1.9 m floor depth, approximately +-2 m placement against the aerial north courtyard gap and registry front. Ends/back are plain untraced floor cuts, not claimed enclosure walls; no stair or private gate is inferred.",
     "ground": "survey"
    },
   {
@@ -419,8 +475,8 @@
     "survey": "middle-pool-nw-hedge-bed",
     "walkable": false,
     "base": [
-     -138.25,
-     87.2
+     -138.6,
+     86.6
     ],
     "rise": 0.4,
     "floor": "soil",
@@ -433,7 +489,7 @@
       "overhang": 0.015
      }
     },
-    "outline": [[-138.0, 85.2], [-138.7, 88.6], [-139.65, 88.95], [-138.85, 85.55]],
+    "outline": [[-139.2, 84.9], [-138.25, 87.95], [-139.2, 88.3], [-140.05, 85.25]],
     "edges": [
      {
       "kind": "face",

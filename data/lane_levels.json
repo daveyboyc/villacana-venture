@@ -7,7 +7,7 @@
    "area": "middle-pool",
    "drop": 0.21,
    "blend": 2.2,
-   "ring": [[-140.5, 85.2], [-115.0, 83.0], [-113.5, 95.0], [-127.0, 104.5], [-136.9, 103.5], [-138.9, 100.1], [-141.0, 92.0]],
+   "ring": [[-140.9, 83.6], [-137.0, 81.2], [-115.0, 81.4], [-113.5, 95.0], [-127.0, 104.5], [-136.9, 103.5], [-138.9, 100.1], [-141.0, 92.0]],
    "evidence": ["IMG_2713.jpg", "IMG_2332.jpg"],
    "trust": "The path beside the pool runs level with the deck edge or a few centimetres under it (IMG_2713, IMG_2332). Drawn 0.06 m over the laser-surveyed ground, the height the rest of the model uses for paving. The ring's edges are where the change is blended out, not photographed boundaries."
   }
