@@ -1,13 +1,13 @@
 {
  "version": 1,
- "inputDigest": "df4e200875f43459c699d551a015d8e7e9a85e33df581c470c1082ebbb3b809d",
+ "inputDigest": "8a7b1286692a00d2fae1fbd1356f97de953a6f2d07b99956a74cbf7b94cbc362",
  "summary": {
   "unplaced": 4,
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
   "features": 731,
-  "photosCitedByModel": 314,
+  "photosCitedByModel": 315,
   "modelFeaturesWithPhotoCitations": 446
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
@@ -4823,7 +4823,9 @@
    "source": "authored photo/levels interpretation",
    "evidence": [
     "IMG_2193.jpg",
-    "IMG_2194.jpg"
+    "IMG_2194.jpg",
+    "IMG_2714.jpg",
+    "IMG_2331.jpg"
    ]
   },
   {
@@ -6758,7 +6760,7 @@
    "id": "north_pool_frontages.json:station-patio-dining",
    "name": "station patio dining",
    "kind": "reference feature",
-   "source": "Patio dining table with white chairs on the raised patio, lengthwise along the house (IMG_2207). Moved with the parasol on 25 December 2026; the near end and chairs are cast through the same fit, the far end is hidden.",
+   "source": "Long patio dining table with white chairs along both sides, on the raised patio, lengthwise along the house (IMG_2207 shows three chairs in a row on the pool side). Moved with the parasol on 25 December 2026; the near end and chairs are cast through the same fit, the far end is hidden.",
    "evidence": [
     "IMG_2207.jpg"
    ]
@@ -6815,7 +6817,7 @@
    "id": "north_pool_frontages.json:gateway-patio-door-east",
    "name": "gateway patio door east",
    "kind": "reference feature",
-   "source": "Wide arched double doors in the bay beside the gateway, standing on the patio floor: glazed brown leaves set back in the wall behind folded louvred shutters (IMG_3170, IMG_3167). Position and width read 1.3-3.05 m and 3.3 m along the front in two unsolved fits; height estimated at 2.05 m.",
+   "source": "Wide arched double doors in the bay beside the gateway, standing on the patio floor: glazed brown leaves set back in the wall behind folded louvred shutters (IMG_3170, IMG_3167). Position and width read 1.3-3.05 m and 3.3 m along the front in two unsolved fits; one step up from the patio, a white riser under a dark red tread (IMG_3170); step 0.15 m and door 1.9 m high, both by eye.",
    "evidence": [
     "IMG_3170.jpg",
     "IMG_3167.jpg",
@@ -17310,7 +17312,7 @@
    "from": "photo:IMG_2331.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
-   "gap": 0
+   "gap": 0.4
   },
   {
    "from": "photo:IMG_2331.jpg",
@@ -17341,6 +17343,12 @@
   {
    "from": "photo:IMG_2331.jpg",
    "to": "middle_pool_north.json:middle-pool-north-white-steps",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2331.jpg",
+   "to": "raised_terraces.json:middle-pool-north-terrace",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -17752,7 +17760,7 @@
    "from": "photo:IMG_2341.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
-   "gap": 18.7
+   "gap": 19.1
   },
   {
    "from": "photo:IMG_2341.jpg",
@@ -21093,7 +21101,7 @@
    "from": "photo:IMG_2506.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
-   "gap": 1.2
+   "gap": 1.3
   },
   {
    "from": "photo:IMG_2506.jpg",
@@ -25530,7 +25538,7 @@
    "from": "photo:IMG_2682.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
-   "gap": 0.1
+   "gap": 0.4
   },
   {
    "from": "photo:IMG_2682.jpg",
@@ -26652,7 +26660,7 @@
    "from": "photo:IMG_2714.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
-   "gap": 1.7
+   "gap": 1.3
   },
   {
    "from": "photo:IMG_2714.jpg",
@@ -26662,10 +26670,16 @@
    "angleOffset": 20.1
   },
   {
+   "from": "photo:IMG_2714.jpg",
+   "to": "raised_terraces.json:middle-pool-north-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2715.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
-   "gap": 1.2
+   "gap": 1.4
   },
   {
    "from": "photo:IMG_2715.jpg",

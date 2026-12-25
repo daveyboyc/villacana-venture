@@ -5,7 +5,7 @@
     "wall": 45,
     "kerb": 10,
     "enclosure": 23,
-    "gap": 30,
+    "gap": 32,
     "context": 120
   },
   "records": [
@@ -3843,8 +3843,12 @@
       "kind": "context",
       "points": [
         [
-          -138.19,
-          90.17
+          -137.54,
+          90.1
+        ],
+        [
+          -137.35,
+          91.9
         ],
         [
           -134.3,
@@ -3863,8 +3867,12 @@
           98.5
         ],
         [
-          -139.29,
-          90.67
+          -138.55,
+          92.3
+        ],
+        [
+          -138.64,
+          90.6
         ]
       ],
       "closed": true,
@@ -3914,12 +3922,12 @@
       "kind": "context",
       "points": [
         [
-          -141.75,
-          87.1
+          -143.65,
+          84.65
         ],
         [
-          -138.2,
-          84.94
+          -140.1,
+          82.49
         ]
       ],
       "closed": false,
@@ -5119,12 +5127,24 @@
       "kind": "context",
       "points": [
         [
-          -134.0,
+          -136.5,
           83.0
         ],
         [
+          -134.9,
+          84.2
+        ],
+        [
+          -132.6,
+          84.95
+        ],
+        [
+          -129.9,
+          83.9
+        ],
+        [
           -126.3,
-          82.1
+          82.3
         ],
         [
           -126.55,
@@ -5133,6 +5153,10 @@
         [
           -134.25,
           81.1
+        ],
+        [
+          -136.0,
+          81.9
         ]
       ],
       "closed": true,
@@ -5141,11 +5165,13 @@
       ],
       "evidence": [
         "IMG_2193.jpg",
-        "IMG_2194.jpg"
+        "IMG_2194.jpg",
+        "IMG_2714.jpg",
+        "IMG_2331.jpg"
       ],
       "confidence": "estimated",
       "placement": "unreviewed",
-      "basis": "Model group context, not a traced wall axis or quantity. Built from 2 photos; no reviewer has yet said it is clearly photographed. authored photo/levels interpretation",
+      "basis": "Model group context, not a traced wall axis or quantity. Built from 4 photos; no reviewer has yet said it is clearly photographed. authored photo/levels interpretation",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -5275,20 +5301,36 @@
       "kind": "context",
       "points": [
         [
-          -138.0,
-          85.2
+          -139.79,
+          83.16
         ],
         [
-          -138.7,
-          88.6
+          -139.02,
+          85.27
         ],
         [
-          -139.65,
-          88.95
+          -138.2,
+          87.3
         ],
         [
-          -138.85,
-          85.55
+          -137.98,
+          88.34
+        ],
+        [
+          -138.91,
+          88.52
+        ],
+        [
+          -139.1,
+          87.58
+        ],
+        [
+          -139.91,
+          85.61
+        ],
+        [
+          -140.69,
+          83.49
         ]
       ],
       "closed": true,
@@ -5315,28 +5357,88 @@
           25.54
         ],
         [
-          -164.51,
+          -164.15,
+          25.04
+        ],
+        [
+          -164.35,
+          24.98
+        ],
+        [
+          -164.54,
+          24.91
+        ],
+        [
+          -164.75,
           24.87
         ],
         [
-          -165.3,
-          24.85
+          -164.92,
+          24.86
         ],
         [
-          -166.47,
-          25.21
+          -165.09,
+          24.87
+        ],
+        [
+          -165.27,
+          24.9
+        ],
+        [
+          -165.45,
+          24.93
+        ],
+        [
+          -165.64,
+          24.97
+        ],
+        [
+          -165.85,
+          25.02
+        ],
+        [
+          -166.06,
+          25.08
+        ],
+        [
+          -166.26,
+          25.15
+        ],
+        [
+          -166.46,
+          25.23
+        ],
+        [
+          -166.64,
+          25.32
+        ],
+        [
+          -166.82,
+          25.41
+        ],
+        [
+          -166.99,
+          25.52
+        ],
+        [
+          -167.16,
+          25.62
+        ],
+        [
+          -167.33,
+          25.72
         ],
         [
           -170.59,
           27.76
         ],
         [
-          -169.95,
-          28.77
+          -170.23,
+          28.33
         ],
         [
-          -170.67,
-          29.23
+          -170.95,
+          28.79
         ],
         [
           -171.31,
@@ -5375,8 +5477,8 @@
           27.0
         ],
         [
-          -163.55,
-          26.5
+          -163.58,
+          26.48
         ]
       ],
       "closed": true,
@@ -5405,28 +5507,132 @@
           28.74
         ],
         [
+          -160.5,
+          28.59
+        ],
+        [
+          -160.58,
+          28.44
+        ],
+        [
+          -160.66,
+          28.29
+        ],
+        [
+          -160.74,
+          28.15
+        ],
+        [
+          -160.82,
+          28.0
+        ],
+        [
           -160.9,
           27.85
+        ],
+        [
+          -160.98,
+          27.7
+        ],
+        [
+          -161.05,
+          27.56
+        ],
+        [
+          -161.12,
+          27.41
+        ],
+        [
+          -161.2,
+          27.27
+        ],
+        [
+          -161.28,
+          27.13
         ],
         [
           -161.36,
           26.99
         ],
         [
+          -161.45,
+          26.85
+        ],
+        [
+          -161.54,
+          26.71
+        ],
+        [
+          -161.64,
+          26.57
+        ],
+        [
+          -161.74,
+          26.44
+        ],
+        [
+          -161.85,
+          26.31
+        ],
+        [
           -161.95,
           26.2
         ],
         [
-          -162.55,
-          25.74
+          -162.09,
+          26.07
         ],
         [
-          -163.12,
-          25.54
+          -162.23,
+          25.95
         ],
         [
-          -163.55,
-          26.5
+          -162.37,
+          25.84
+        ],
+        [
+          -162.5,
+          25.76
+        ],
+        [
+          -162.67,
+          25.67
+        ],
+        [
+          -162.83,
+          25.62
+        ],
+        [
+          -162.96,
+          25.63
+        ],
+        [
+          -163.07,
+          25.68
+        ],
+        [
+          -163.18,
+          25.75
+        ],
+        [
+          -163.27,
+          25.86
+        ],
+        [
+          -163.34,
+          25.98
+        ],
+        [
+          -163.41,
+          26.12
+        ],
+        [
+          -163.47,
+          26.26
+        ],
+        [
+          -163.58,
+          26.48
         ],
         [
           -162.9,
@@ -7907,60 +8113,208 @@
           28.83
         ],
         [
-          -171.34,
-          28.35
+          -171.31,
+          28.33
         ],
         [
-          -170.7,
-          29.19
+          -170.97,
+          28.76
         ],
         [
-          -169.98,
-          28.73
+          -170.25,
+          28.31
         ],
         [
-          -170.5,
-          27.82
+          -170.49,
+          27.81
         ],
         [
-          -166.41,
-          25.3
+          -167.33,
+          25.8
         ],
         [
-          -165.28,
-          24.97
+          -167.16,
+          25.7
         ],
         [
-          -164.46,
+          -166.99,
+          25.59
+        ],
+        [
+          -166.82,
+          25.49
+        ],
+        [
+          -166.64,
+          25.4
+        ],
+        [
+          -166.46,
+          25.31
+        ],
+        [
+          -166.26,
+          25.23
+        ],
+        [
+          -166.06,
+          25.16
+        ],
+        [
+          -165.85,
+          25.1
+        ],
+        [
+          -165.64,
+          25.05
+        ],
+        [
+          -165.45,
+          25.01
+        ],
+        [
+          -165.27,
+          24.98
+        ],
+        [
+          -165.09,
+          24.95
+        ],
+        [
+          -164.92,
+          24.94
+        ],
+        [
+          -164.75,
+          24.95
+        ],
+        [
+          -164.54,
           24.99
         ],
         [
-          -163.17,
-          25.62
+          -164.35,
+          25.06
         ],
         [
-          -162.5,
-          25.85
+          -164.15,
+          25.12
         ],
         [
-          -161.88,
-          26.3
+          -164.17,
+          25.09
         ],
         [
-          -161.28,
-          27.04
+          -163.14,
+          25.59
         ],
         [
-          -160.85,
-          27.9
+          -163.0,
+          25.75
         ],
         [
-          -160.4,
-          28.62
+          -162.89,
+          25.68
         ],
         [
-          -160.06,
-          28.17
+          -162.73,
+          25.73
+        ],
+        [
+          -162.56,
+          25.82
+        ],
+        [
+          -162.43,
+          25.91
+        ],
+        [
+          -162.29,
+          26.01
+        ],
+        [
+          -162.15,
+          26.13
+        ],
+        [
+          -162.01,
+          26.26
+        ],
+        [
+          -161.91,
+          26.37
+        ],
+        [
+          -161.8,
+          26.5
+        ],
+        [
+          -161.7,
+          26.63
+        ],
+        [
+          -161.6,
+          26.77
+        ],
+        [
+          -161.51,
+          26.91
+        ],
+        [
+          -161.42,
+          27.05
+        ],
+        [
+          -161.34,
+          27.19
+        ],
+        [
+          -161.26,
+          27.33
+        ],
+        [
+          -161.18,
+          27.47
+        ],
+        [
+          -161.11,
+          27.62
+        ],
+        [
+          -161.04,
+          27.77
+        ],
+        [
+          -160.96,
+          27.91
+        ],
+        [
+          -160.88,
+          28.06
+        ],
+        [
+          -160.8,
+          28.21
+        ],
+        [
+          -160.72,
+          28.35
+        ],
+        [
+          -160.64,
+          28.5
+        ],
+        [
+          -160.56,
+          28.65
+        ],
+        [
+          -160.45,
+          28.75
+        ],
+        [
+          -159.95,
+          28.36
         ],
         [
           -161.74,
@@ -9687,7 +10041,7 @@
     },
     {
       "id": "gap:gateway-patio-second-steps",
-      "name": "Second stepped opening of the raised patio",
+      "name": "Second stepped opening and west end of the raised patio",
       "kind": "gap",
       "points": [
         [
@@ -9698,11 +10052,51 @@
       "areas": [],
       "evidence": [
         "IMG_3167.jpg",
-        "IMG_2207.jpg"
+        "IMG_2207.jpg",
+        "IMG_2208.jpg"
       ],
       "confidence": "gap",
       "placement": "unreviewed",
-      "basis": "Two or three stone steps between the hedges. The opening is built with one plain step up at its back; the steps are left out because their number and depth are not clear. The patio's west end, in front of the wooden-balcony bay, is open: the hedge and low wall go on there but are not traced.",
+      "basis": "Built with two stone treads and the floor's edge; IMG_3167 and IMG_2207 show at least two, but not clearly how many or how deep. The patio's west end, in front of the wooden-balcony bay, is left open: the hedge goes on to the gap path (IMG_2208), but whether the paving and low wall do is not seen.",
+      "levelState": "Evidence required before tracing or levelling."
+    },
+    {
+      "id": "gap:gateway-patio-door-recess",
+      "name": "Depth of the arched doorways on the raised patio",
+      "kind": "gap",
+      "points": [
+        [
+          -165.35,
+          31.66
+        ]
+      ],
+      "areas": [],
+      "evidence": [
+        "IMG_3170.jpg",
+        "IMG_3167.jpg"
+      ],
+      "confidence": "gap",
+      "placement": "unreviewed",
+      "basis": "Both pairs of doors stand deep in the wall, the first with a thick arched soffit. The model draws them on the wall's face.",
+      "levelState": "Evidence required before tracing or levelling."
+    },
+    {
+      "id": "gap:gateway-patio-balcony-bay",
+      "name": "Wooden-balcony bay west of the raised patio",
+      "kind": "gap",
+      "points": [
+        [
+          -171.5,
+          34.4
+        ]
+      ],
+      "areas": [],
+      "evidence": [
+        "IMG_3167.jpg"
+      ],
+      "confidence": "gap",
+      "placement": "unreviewed",
+      "basis": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; only the plain one-storey block is modelled.",
       "levelState": "Evidence required before tracing or levelling."
     }
   ]

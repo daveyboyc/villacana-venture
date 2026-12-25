@@ -343,6 +343,19 @@
      "features": [],
      "tasks": [],
      "state": "open"
+    },
+    {
+     "id": "photo-north-pool-gateway-patio-west",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "North pool, on the lawn in front of the hedges west of the Elena gateway: stand by the pool side of the grass and look at the house (south). One photo of the second gap in the hedge with its steps in the middle, one a few steps to the right showing where the white wall and hedge end, and one through the gap at the foot of the arched doors. Stand something of known height, such as a water bottle, on the bottom step.",
+     "why": "The raised patio beside the gateway is built, but no photo shows how many steps this second opening has or how deep they are, how the patio ends on the west, or the foot of the doors.",
+     "photoRequest": "north-pool-gateway-patio-west",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
     }
    ],
    "cameras": [
@@ -10232,6 +10245,19 @@
      "ask": "At the Cervantes/Elena junction, stand on the ramp by the arched garden door and look steeply down into the planted bed just west of its steps, parting the hedge if you can: the soil, and whether a wall or step divides it from the long bed that runs west along the lane. Then one from the west end looking back along both beds, with the kerb tops in frame.",
      "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review: the second opened a hole. The hedge hides the soil level and how the two beds join.",
      "photoRequest": "cervantes-garden-door-bed-soil",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-north-pool-gateway-patio-west",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "North pool, on the lawn in front of the hedges west of the Elena gateway: stand by the pool side of the grass and look at the house (south). One photo of the second gap in the hedge with its steps in the middle, one a few steps to the right showing where the white wall and hedge end, and one through the gap at the foot of the arched doors. Stand something of known height, such as a water bottle, on the bottom step.",
+     "why": "The raised patio beside the gateway is built, but no photo shows how many steps this second opening has or how deep they are, how the patio ends on the west, or the foot of the doors.",
+     "photoRequest": "north-pool-gateway-patio-west",
      "status": "open",
      "sources": [],
      "features": [],
