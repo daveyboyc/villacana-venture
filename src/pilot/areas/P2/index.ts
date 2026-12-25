@@ -3,6 +3,7 @@ import { addBeach } from "../B3";
 import { addDetails } from "./details";
 import { gate } from "../../../../data/seafront_fence.json";
 import { addContext } from "./context";
+import { dressHouses } from "./houses";
 import { bindCoastMaterials } from "./materials";
 import * as THREE from "three";
 import { asset } from "../../../asset";
@@ -25,7 +26,7 @@ import {
 import { addSeaside, makeSeaside } from "../../../seaside";
 import { surfaceGeometry } from "../../../smooth-path";
 import { siteY } from "../../../terrain";
-import type { Skeleton, Vec2 } from "../../../types";
+import type { Skeleton, Vec2, SkeletonBuilding } from "../../../types";
 import { buildMotes } from "../../scene/motes";
 import type { World } from "../../scene/world";
 
@@ -192,6 +193,13 @@ export async function buildCoast(
   group.add(sill);
   const posts = addDetails(group, map, groundY, inland);
   south.build(group);
+  const block = (b: SkeletonBuilding) => group.getObjectByName(b.id);
+  await dressHouses(
+    group,
+    map,
+    map.buildings.filter((b) => b.id === south.host.id || block(b)),
+    (b) => (b.id === south.host.id ? south.host.floor : block(b)!.position.y + 2),
+  );
   bindCoastMaterials(group);
   south.basin(group);
   group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 0.9));

@@ -171,9 +171,9 @@ async function boot(): Promise<void> {
     return null;
   });
   const world: Omit<World, "arch" | "mats"> = eva
-    ? (await import("./areas/E2")).buildEva(scene)
+    ? await (await import("./areas/E2")).buildEva(scene)
     : jorge
-    ? (await import("./areas/J2")).buildJorge(scene)
+    ? await (await import("./areas/J2")).buildJorge(scene)
     : coast
     ? await (await import("./areas/P2")).buildCoast(scene)
     : await buildWorld(scene, (p, t) => setLoader(0.15 + 0.7 * p, t), q);
