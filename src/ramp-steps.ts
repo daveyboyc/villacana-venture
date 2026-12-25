@@ -58,8 +58,11 @@ export function addRampSteps(scene: THREE.Scene, reference: BoundaryReference): 
     const { steps, foot, up, side } = f;
     const road = reference.roads.find((r) => r.id === steps.road);
     if (!road) continue;
-    const totalRise = rise(f);
     const base = roadHeight(road, ...foot).height + siteY(...foot);
+    // Lanes are drawn above their ground (roadHeight), open ground is not: a flight that ends on open ground
+    // instead of a lane ("landing": "ground") finishes level with it.
+    const top = [foot[0] + up[0] * steps.end, foot[1] + up[1] * steps.end] as const;
+    const totalRise = (steps as { landing?: string }).landing === "ground" ? siteY(...top) - base : rise(f);
     const bottom = base - FOOT_SKIRT;
     const width = steps.across[1] - steps.across[0], mid = (steps.across[0] + steps.across[1]) / 2;
     const yaw = Math.atan2(up[0], up[1]);

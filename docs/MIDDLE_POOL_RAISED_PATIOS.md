@@ -50,7 +50,7 @@ surveyed ground, and its floor stands just over it. Rebuild only this area with
 `python3 scripts/lidar_check.py grid --box -146 70 -112 114`; a full rebuild also moves other areas.
 
 `middle-pool-sw-hedge-bed` is the low white wall and tall hedge along the south-east side of the
-ramp (IMG_2333, 2711, 2712). The west planter has one level top about 0.65 m over the pool deck, its rounded north end included
+ramp (IMG_2333, 2711, 2712). The west planter has one level top about 0.6 m over the path, its rounded north end included
 (0.54-0.62 m through the solved cameras of IMG_2245 and IMG_2711, both loose).
 
 Each flight in `data/terrain.json` also shapes the ground beside it. Both flights here pulled it down
@@ -58,6 +58,11 @@ up to 5 m to each side, 0.4-0.5 m under the survey beside the oleander bed. A fl
 `"ground": {"halfWidth", "blend"}` now limits that to the steps and ramp. The north-west steps start
 at the pool path, not 1.65 m behind it, and `middle-pool-nw-hedge-bed` is the white wall and hedge
 from them to the pergola gate (IMG_2332, 2331, 2713).
+
+Paths are drawn 0.27-0.29 m over their surveyed ground across the resort (`src/boundaries.ts`), while
+lawns, patios and pool decks lie on it. So the planter top is 0.9 m over the datum, and the
+north-west steps (`"landing": "ground"`) finish level with the patio with low 0.09 m risers. Open as
+`paths-drawn-above-ground`; closing it touches every lane and needs its own task.
 
 Still open: the drawn ground is up to about 0.3 m under the survey within 1-2 m of these walls, where
 a 2 m grid smooths the drop, and 0.4 m on the south-west ramp, which fits the 1.4 m position question

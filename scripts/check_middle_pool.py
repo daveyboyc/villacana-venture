@@ -69,7 +69,7 @@ for sign in g['signs']:assert lo-g['pier']['width']-.6<=sign['along']<=lo and .6
 # Walking through: a player-sized circle fits through the opening along the lane.
 assert (hi-lo)/2-PLAYER>=.2,'Too little room either side of a player in the opening'
 
-# Planter: a raised bed beside the path, solid, its level top about 0.65 m over the pool deck.
+# Planter: a raised bed beside the path, solid, its level top about 0.6 m over the drawn path (0.9 m over the datum).
 assert .6<=pl['height']<=1.0 and .12<=pl['wall']<=.3
 for p in sample(pl['ring'],True):clear_of_everything(p,0,pl['id'])
 assert all(any(math.dist(f,r)<.01 for r in pl['ring']) for f in pl['face']),'Planter face is not on its outline'

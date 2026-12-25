@@ -100,6 +100,8 @@ const curved = ramps.map((r) => {
   for (const a of ends) for (const c of [-half, half]) { xs.push(r.foot[0] + r.up[0] * a + side[0] * c); zs.push(r.foot[1] + r.up[1] * a + side[1] * c); }
   return { minX: Math.min(...xs), maxX: Math.max(...xs), minZ: Math.min(...zs), maxZ: Math.max(...zs) };
 });
+/** The boxes of flights with a narrow side blend: ground there needs finer triangles than elsewhere to follow it. */
+const narrow = curved.filter((_, k) => ramps[k].blend !== undefined);
 if (stepBox) curved.push(stepBox);
 /** Whether siteY is flat on the survey's triangles over this box. */
 function facetted(minX: number, maxX: number, minZ: number, maxZ: number): boolean {
@@ -210,7 +212,9 @@ export function refine(geometry: THREE.BufferGeometry, heightAt: (x: number, z: 
     // How far the ground at each edge's middle bends away from the straight edge.
     const bend = Math.max(Math.abs(ab.h - (a.h + b.h) / 2), Math.abs(bc.h - (b.h + c.h) / 2), Math.abs(ca.h - (c.h + a.h) / 2));
     const longest = Math.max(Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]), Math.hypot(b.p[0] - c.p[0], b.p[2] - c.p[2]), Math.hypot(c.p[0] - a.p[0], c.p[2] - a.p[2]));
-    if (depth && longest > 1.5 && (bend > 0.008 || uneven && longest > 4)) { emit(a, ab, ca, depth - 1); emit(ab, b, bc, depth - 1); emit(ca, bc, c, depth - 1); emit(ab, bc, ca, depth - 1); return; }
+    const x = (a.w[0] + b.w[0] + c.w[0]) / 3, z = (a.w[1] + b.w[1] + c.w[1]) / 3;
+    const finest = narrow.some((q) => x >= q.minX && x <= q.maxX && z >= q.minZ && z <= q.maxZ) ? 0.5 : 1.5;
+    if (depth && longest > finest && (bend > 0.008 || uneven && longest > 4)) { emit(a, ab, ca, depth - 1); emit(ab, b, bc, depth - 1); emit(ca, bc, c, depth - 1); emit(ab, bc, ca, depth - 1); return; }
     for (const q of [a, b, c]) { if (q.h) lifted = true; outP.push(q.p[0], q.p[1] + q.h, q.p[2]); outU.push(...q.u); }
   };
   /** Keep the part of a convex polygon where side(w) >= 0, side being linear in world x, z. */

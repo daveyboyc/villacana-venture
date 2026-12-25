@@ -391,9 +391,9 @@
     "survey": "middle-pool-sw-hedge-bed",
     "walkable": false,
     "base": [-135.06, 100.78],
-    "rise": 0.52,
+    "rise": 0.55,
     "floor": "soil",
-    "face": {"finish": "render", "thickness": 0.18, "height": 0.52, "coping": {"height": 0.035, "overhang": 0.015}},
+    "face": {"finish": "render", "thickness": 0.18, "height": 0.55, "coping": {"height": 0.035, "overhang": 0.015}},
     "outline": [
      [-134.84, 101.14],
      [-136.76, 102.31],
@@ -422,12 +422,12 @@
      -138.25,
      87.2
     ],
-    "rise": 0.36,
+    "rise": 0.5,
     "floor": "soil",
     "face": {
      "finish": "render",
      "thickness": 0.18,
-     "height": 0.36,
+     "height": 0.5,
      "coping": {
       "height": 0.035,
       "overhang": 0.015
