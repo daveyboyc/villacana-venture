@@ -63,7 +63,7 @@ import { asset } from "./asset";
 import { patioWalls as patioWallInventory } from "./patio-walls";
 import { pathNetwork } from "./path-network";
 import {elenaPavingFor,elenaGridLines,tiledRoads} from "./elena-lane-paving";
-import {stoneLines,stoneStretches} from "./stone-paths";
+import {stoneLines,stoneStretches,stoneVerges} from "./stone-paths";
 import { photoLibrary } from "./photo-library";
 import kinds from "../data/kinds.json";
 import {accessSection,lowerPoolRing,poolAccess} from "./pool-levels";
@@ -478,6 +478,7 @@ async function boot(): Promise<void> {
           const title=el("title",{});title.textContent="Three straight tile columns; existing model width and row origin remain estimated.";joint.append(title);streets.append(joint);
         }
       }
+      if(road)for(const outline of stoneVerges(road))streets.append(el("path",{d:"M"+outline.map(p=>p.join(" ")).join("L")+"Z",fill:"#c9bfa9"}));
       if(road)for(const [k,line] of stoneLines(road).entries()){
         const stretch=stoneStretches.filter(s=>s.road===road.id)[k];
         const node=el("path",{d:"M"+line.map(p=>p.join(" ")).join("L"),fill:"none",stroke:"#c9bfa9","stroke-width":road.width+.12,"stroke-linejoin":"round","data-stone-path":stretch.id});

@@ -137,11 +137,12 @@ sw = flights['middle-pool-sw-steps']
 assert abs(site_y(flight['toward']) - site_y(flight['foot']) - sw['rise']) < 0.01, 'Ground does not climb at the middle pool steps'
 photos = {p['file']: p for p in json.loads((ROOT / 'public/photos-ref/manifest.json').read_text())}
 assert abs(site_y([photos['IMG_2248.jpg']['x'], photos['IMG_2248.jpg']['z']]) - sw['base'] - sw['rise']) < 0.05, 'IMG_2248 looks along the upper lane, above the steps'
-# Elena south runs from the Cervantes junction to the middle pool gate without a step (photos read it level;
-# the survey has it falling about 0.35 m over 15 m, too gentle to see; its steepest metre, just inside the
-# gate, falls 5.2 cm and was hidden by the north-west steps' wide blend until that was narrowed).
-es = list(along(roads['elena-south']['points'][1:], 1.0))
-assert all(abs(site_y(q) - site_y(p)) <= 0.06 for p, q in zip(es, es[1:]) if not (near_flight(p) or near_flight(q))), 'Elena south has a step'
+# Elena south runs level from the Cervantes junction to the middle pool gate, then falls to the pool: the path
+# climbs to the gate in IMG_2332 and the laser survey reads 0.69 m at the gate, 0.36 m half-way and 0.11 m by
+# the planter (raw 1 m survey, 25 December 2026, when the gate end of the lane was moved to where it lies).
+es = list(along(roads['elena-south']['points'], 1.0))
+inside_gate = lambda p: p[1] > 83.6
+assert all(abs(site_y(q) - site_y(p)) <= (0.15 if inside_gate(q) else 0.06) for p, q in zip(es, es[1:]) if not (near_flight(p) or near_flight(q))), 'Elena south has a step'
 # Calle de Picasso, the footpath behind the car park's west bays, lies on three level stretches joined by two
 # flights the survey shows and no photo does (data/picasso_path_steps.json): each climbs the survey's rise,
 # every tread stays above the ramp beside it, and the path is level for 4-6 m either side.

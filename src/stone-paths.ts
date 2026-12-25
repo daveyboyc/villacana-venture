@@ -25,6 +25,10 @@ function between(points: Vec2[], from: number, to: number): Vec2[] {
 export const stoneLines = (road: Lane): Vec2[][] =>
   stoneStretches.filter((s) => s.road === road.id).map((s) => between(road.points, s.from, s.to));
 
+/** Outlines beside a lane's stone stretches that are paved with them. */
+export const stoneVerges = (road: Lane): Vec2[][] =>
+  stoneStretches.filter((s) => s.road === road.id).flatMap((s) => ("verge" in s ? [s.verge as Vec2[]] : []));
+
 /** What is left of a lane's own tiles. `points` is the line actually drawn, which may start part-way along the lane. */
 export function tiledLines(road: Lane, points: Vec2[] = road.points): Vec2[][] {
   const stretches = stoneStretches.filter((s) => s.road === road.id).sort((a, b) => a.from - b.from);

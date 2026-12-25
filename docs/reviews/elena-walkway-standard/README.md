@@ -139,9 +139,19 @@ assumed. The packet is kept as a record only. The kerbs are estimates.
 **After the second check.** The verifier found a slit under the walls beside the lane arch, a flickering white band where
 the ceiling's end met the arch wall, and kerbs missing from Layout. All three are fixed. The two houses' lane walls beside
 the arch also hung 0.3 to 0.5 m over the lane, which Dave's notes 1 and 5 show; they now reach the ground. Their outlines,
-floor levels and roofs are unchanged. The rest of those houses' lane walls (north of about 7 m) were left alone.
+floor levels and roofs are unchanged. The rest of those houses'
+lane walls was left alone and still hangs: about 0.3 m on the north house from 6.8 to 11.4 m, and about 0.4 m on the south
+house from 6.6 to 11.2 m, the south one in plain view (discrepancy `elena-lane-house-walls-hang`).
 `after-note-1`, `2`, `5` and `6` are taken from the notes' own viewpoints. `after-foot-*` and `after-top-*` are close-ups of
 the lane arch from the north (`n`) and south (`s`); `after-westfoot-*` show the west arch.
 
 **Records from before.** `data/photo_checks.json` still holds November's checks of the older build. They do not describe
 this one. No new check or approval has been written here: that is for the verifier.
+
+## Third independent check: approved for appearance and structure
+
+Commit 68264a15. The verifier made its own renders, then compared them with IMG_2804, 2805, 2806, 2687, 2688 and 2974 (lane),
+and in earlier rounds 2202, 2520, 2521, 2690, 2811 and 2812 (court) and the interior set. All three second-round faults are
+fixed, the two house walls beside the arch are right, and Dave's notes 1 and 5 are answered. Note 6 is partly answered.
+**This is not placement approval**: positions stay estimated, and the placement check stays red. Later commits changed records
+and merged main only.

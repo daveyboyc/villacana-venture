@@ -24,7 +24,9 @@ about 4 % out. The registry strip itself is 1 to 1.5 m uncertain. This is not a 
 
 Everything is structure, shown in Layout, unless marked "Details".
 
-| Part | Status |
+"Measured" below means shape and size relative to the walkway itself, not position on the map.
+
+| Part | Status (relative to the walkway) |
 | --- | --- |
 | Plaster walls 2.80 m apart inside the 3.2 to 3.4 m registry strip | measured |
 | Three steps, side ledges, red studded ramp | measured; rise kept at 0.40 m (photos 0.43 m) |
@@ -39,7 +41,7 @@ Everything is structure, shown in Layout, unless marked "Details".
 | Street sign, blank house-name tiles, hatches, floor covers | measured |
 | Lantern, door mats, switches, vents, warning triangle, pot foliage (Details) | measured; mat patterns simplified |
 | White kerbs with returned ends, soil beyond the west arch, and hedges (Details) | estimated; the 1.2 m gap between the north beds could be 0.8 to 1.8 m |
-| Slim dracaena in the south bed (Details; `ownModel` in `data/objects.json`) | measured |
+| Slim dracaena in the south bed (Details; `ownModel` in `data/objects.json`) | estimated; so are the two pots under the west arch |
 
 The neighbouring houses `part3` and `part4` have holes drawn in their walkway walls for the bays and windows
 (`openElenaWalkwayWalls`). Their footprints, roofs and collision do not change. Nothing in the walkway is solid.

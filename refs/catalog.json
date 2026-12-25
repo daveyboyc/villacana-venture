@@ -5000,6 +5000,7 @@
    "middle_pool.json:middle-pool-west-planter",
    "middle_pool_north.json:middle-pool-north-planter-cap",
    "middle_pool_north.json:middle-pool-north-white-steps",
+   "raised_terraces.json:middle-pool-north-terrace",
    "raised_terraces.json:middle-pool-nw-hedge-bed"
   ],
   "looksAt": [
@@ -15804,10 +15805,8 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
-   "backdrop.json:aerial-trees",
    "raised_terraces.json:middle-pool-north-terrace",
-   "middle_pool_north.json:middle-pool-north-pergola",
-   "elena_lane_paving.json:elena-south-three-column"
+   "backdrop.json:aerial-trees"
   ]
  },
  {
@@ -15848,7 +15847,8 @@
   "looksAtFeatures": [
    "elena_lane_paving.json:elena-south-three-column",
    "street:elena-south",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "middle_pool_north.json:middle-pool-north-pergola"
   ],
   "subject": "west iron gate in the white wall between the Elena lane and the pool lawn"
  },
@@ -17132,15 +17132,17 @@
    "altitude": 6.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "raised_terraces.json:middle-pool-north-terrace"
+  ],
   "looksAt": [
    -134.6,
    81.8
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
-   "backdrop.json:aerial-trees",
-   "raised_terraces.json:middle-pool-north-terrace"
+   "raised_terraces.json:middle-pool-north-terrace",
+   "backdrop.json:aerial-trees"
   ]
  },
  {
@@ -17180,8 +17182,7 @@
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
    "raised_terraces.json:middle-pool-north-terrace",
-   "elena_lane_paving.json:elena-south-three-column",
-   "street:elena-south"
+   "middle_pool_north.json:middle-pool-north-pergola"
   ]
  },
  {

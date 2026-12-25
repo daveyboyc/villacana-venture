@@ -1150,7 +1150,7 @@
       "task": "elena-tunnel-structure-correction",
       "status": "open",
       "requests": [],
-      "description": "Covered walkway ceiling. The photos put it 2.48 to 2.50 m above the raised floor (joint solution of ten photos, and a second set of picks by the verifier, both scaled so that the double doors are 2.06 m high). The model has 2.27 m, because the storey above starts 2.6 m over the ground. Arch crowns, bay heads, vents and the lantern are therefore about 0.2 m lower than photographed. Raising the ceiling changes the storey above, so it was not done. A tape measure from floor to ceiling, or of one door, would settle the scale.",
+      "description": "Covered walkway ceiling. The photos put it 2.48 to 2.50 m above the raised floor (joint solution of ten photos, and a second set of picks by the verifier, both scaled so that the double doors are 2.06 m high). The model has 2.27 m, because the storey above starts 2.6 m over the ground. Arch crowns, bay heads, vents and the lantern are therefore about 0.2 m lower than photographed. Raising the ceiling changes the storey above, so it was not done. A tape measure from floor to ceiling, or of one door, would settle the scale. Photo request elena-walkway-east-bays asks for it.",
       "sources": [
         "IMG_2255.jpg",
         "IMG_2519.jpg",
@@ -1179,6 +1179,40 @@
       "features": [
         "elena_gated_entry.json:elena-gated-entry"
       ]
+    },
+    {
+      "id": "elena-lane-house-walls-hang",
+      "area": "elena",
+      "kind": "height",
+      "task": "elena-tunnel-structure-correction",
+      "status": "open",
+      "requests": [],
+      "description": "Lane walls of the houses on either side of the covered walkway's lane arch stop above the paving. The walkway rebuild carried them down to the ground beside the arch only. Beyond that, part3 (north) still hangs about 0.3 m from 6.8 to 11.4 m from the arch centre, mostly hidden by hedges, and part4 (south) about 0.4 m from 6.6 to 11.2 m, in plain view with paving running under it. The photos show both walls running down behind planted beds. Fix the south stretch with the planting beside the entrance.",
+      "sources": [
+        "IMG_2804.jpg",
+        "IMG_2805.jpg",
+        "IMG_2687.jpg",
+        "IMG_2688.jpg"
+      ],
+      "features": [
+        "building:6265201UF1366N_part3",
+        "building:6265201UF1366N_part4"
+      ]
+    },
+    {
+      "id": "elena-bed-opposite-walkway-planting",
+      "area": "elena",
+      "kind": "appearance",
+      "task": "elena-tunnel-structure-correction",
+      "status": "open",
+      "requests": [],
+      "description": "The bed across the lane from the covered walkway's street arch. The model has round orange trees and small grass tufts; IMG_2456, 2804 and 2805 show a pollarded magnolia, a clipped hedge along the kerb and trained bougainvillea on the wall behind. Outside the walkway rebuild itself.",
+      "sources": [
+        "IMG_2456.jpg",
+        "IMG_2804.jpg",
+        "IMG_2805.jpg"
+      ],
+      "features": []
     }
   ]
 }
