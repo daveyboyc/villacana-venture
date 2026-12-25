@@ -13,16 +13,21 @@ const params = new URLSearchParams(location.search);
 const cam = params.get("cam");
 const start = starts.find(s => s.cam === cam) ?? starts[0];
 const select = document.querySelector("select")!;
-// "world" says which build is more complete at a start: "map" is the detailed 3D map in Afterlight's
-// light (shared.html), otherwise the original pilot. Change it in roam-starts.json.
-const onMap = start.world === "map";
-if (onMap) {
+// Afterlight is the original build (Dave, 2026-12-25), so this page goes straight to it. "compare" keeps the
+// old page with the 3D model beside it, for developers only; there, "world": "map" starts open shared.html.
+const compare = params.has("compare");
+const onMap = compare && start.world === "map";
+if (!compare) {
+  pilot.searchParams.set("cam", start.cam);
+  location.replace(pilot.href);
+} else if (onMap) {
+  params.delete("compare");
   params.set("cam", start.cam);
   location.replace("./shared.html?" + params);
 }
 for (const s of starts) select.add(new Option(s.name, s.cam));
 select.value = start.cam;
-select.onchange = () => location.assign("./roam.html?cam=" + select.value + (wantModel ? "&mode=model" : ""));
+select.onchange = () => location.assign("./roam.html?cam=" + select.value + "&compare=1" + (wantModel ? "&mode=model" : ""));
 pilot.searchParams.set("cam", start.cam);
 const frame = document.querySelector("iframe")!;
 document.querySelector<HTMLAnchorElement>("#direct")!.href = pilot.href;
@@ -198,7 +203,7 @@ function attachPilot() {
 
 if (onMap) {
   // Leaving for shared.html. Do not load the pilot behind it.
-} else if (pilot.origin === location.origin) {
+} else if (compare && pilot.origin === location.origin) {
   selectMode(wantModel);
   window.setInterval(() => {
     attachPilot();
@@ -210,4 +215,4 @@ if (onMap) {
   document.querySelector<HTMLElement>(".switch")!.hidden = true;
   document.querySelector("kbd")!.hidden = true;
 }
-if (!onMap) frame.src = pilot.href;
+if (compare && !onMap) frame.src = pilot.href;

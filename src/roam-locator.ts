@@ -163,7 +163,7 @@ function choose() {
 select.onchange = () => {
   // Starts where the original Afterlight is more complete open there.
   if (starts.find(s=>s.cam===select.value)?.world === "map") choose();
-  else location.assign("./roam.html?cam=" + select.value + (golden ? "" : "&mode=model"));
+  else location.assign("./roam.html?cam=" + select.value + "&compare=1" + (golden ? "" : "&mode=model"));
 };
 document.querySelector<HTMLButtonElement>("#reset")!.onclick = choose;
 model.onclick = () => { golden = false; syncView(); };
