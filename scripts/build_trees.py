@@ -11,7 +11,8 @@ The trees the north-pool photos show over the roofs and in the courtyard (IMG_22
 - eucalyptus: a tall pale trunk forking into an open, ragged crown of hanging grey-green leaves
   (the tall trees over the west wall in IMG_2206);
 - broadleaf: a rounded garden tree (the generic `tree` kind);
-- spreading tree: a short trunk under long level limbs and a layered, feathery crown (left of IMG_2204);
+- spreading tree: a slim trunk clear to about half height, under an airy rounded crown of drooping
+  feathery leaves (IMG_2205, IMG_2206);
 - pollarded tree: a knobbly trunk with a knuckle of short shoots, each ending in a dense clump
   (the small tree by the path, right of IMG_2204);
 - a simple palm for distant use (the near palm is build_plants.py's).
@@ -43,8 +44,10 @@ kit.COLOURS.update({  # sRGB, read off the photos' trees in shade and sun
     'broadleaf': ('#36522e', 0.85),
     'broadleaf-light': ('#4f6c3c', 0.85),
     'tree-bark': ('#5a4838', 0.95),
-    'feathery': ('#4b6a3a', 0.85),         # layered fine-leaved crown, IMG_2204 left
-    'feathery-light': ('#6b8a4b', 0.85),
+    'feathery': ('#4a6336', 0.85),         # the shaded heart of each spray, IMG_2204 left
+    # Named so Afterlight keeps these leaves near the camera instead of growing its own over them.
+    'jacaranda-frond': ('#5f7a3a', 0.8),   # drooping feathery leaves, IMG_2205, IMG_2206
+    'jacaranda-frond-light': ('#86994c', 0.8),
     'pollard': ('#45663a', 0.85),
     'pollard-light': ('#6a8c4a', 0.85),
     'pollard-bark': ('#77675a', 0.95),
@@ -200,23 +203,59 @@ def broadleaf(p, height=6.2, width=5.2, far=False):
     leaves(p, ('broadleaf', 'broadleaf-light', 'broadleaf-light'), surface, 90, (0.16, 0.1))
 
 
-def spreading_tree(p, height=5.4, width=5.6):
-    """Short trunk, four long nearly level limbs, a layered crown of fine leaves (left of IMG_2204)."""
+def frond(p, kind, base, direction, length, droop, pairs=5):
+    """One feathery leaf: pairs of narrow leaflets along a midrib that arches over and hangs."""
     rng = p.rng
-    fork = (0, 0, 1.7)
-    p.tube('tree-bark', (0, 0, 0), fork, 0.22, 0.17, sides=8, rings=3)
-    for k in range(4):
-        a = 2 * math.pi * k / 4 + rng.uniform(-0.35, 0.35)
-        elbow = (math.cos(a) * 0.9, math.sin(a) * 0.9, 2.8)
-        tip = (math.cos(a) * width * 0.4, math.sin(a) * width * 0.4, rng.uniform(3.3, 3.9))
-        limb(p, 'tree-bark', fork, elbow, 0.13, 0.09)
-        limb(p, 'tree-bark', elbow, tip, 0.09, 0.04)
-        for layer, (reach, z, r) in enumerate(((0.55, 3.6, 0.3), (0.85, 3.9, 0.26), (0.4, 4.6, 0.28))):
-            c = (math.cos(a + 0.4 * layer) * width * 0.5 * reach, math.sin(a + 0.4 * layer) * width * 0.5 * reach, z + rng.uniform(-0.2, 0.3))
-            surface = blob(p, 'feathery', c, (width * r, width * r * 0.9, 0.42), rows=4, cols=9, lumpiness=0.18, flat_bottom=0.5)
-            leaves(p, ('feathery', 'feathery-light'), surface, 75, (0.12, 0.05), top_bias=0.4)
-    surface = blob(p, 'feathery', (0, 0, height - 0.45), (width * 0.24, width * 0.24, 0.45), rows=4, cols=9, flat_bottom=0.5)
-    leaves(p, ('feathery', 'feathery-light'), surface, 80, (0.12, 0.05), top_bias=0.4)
+    b = p.bm(kind)
+    d = unit(direction)
+    side = unit((-d[1], d[0], 0.0)) if abs(d[2]) < 0.98 else (1.0, 0.0, 0.0)
+    prev = base
+    for k in range(1, pairs + 1):
+        t = k / pairs
+        point = add(add(base, d, length * t), (0, 0, -1), droop * length * t * t)
+        along = unit(add(point, prev, -1))
+        span = length * 0.3 * 0.85 * math.sin(math.pi * (0.2 + 0.7 * t)) * rng.uniform(0.85, 1.15)
+        for sign in (1, -1):
+            tip = add(add(add(prev, side, sign * span), along, span * 0.55), (0, 0, -1), span * 0.25)
+            b.faces.new([b.verts.new(q) for q in (prev, point, tip)])
+        prev = point
+
+
+def spreading_tree(p, height=5.4, width=5.6):
+    """A slim, slightly crooked trunk clear to about 2.6 m, limbs rising and arching out, and one airy
+    rounded crown of drooping feathery leaves (the lawn tree in IMG_2205, the patio tree in IMG_2206).
+    Through IMG_2205's solved camera the lawn tree is about 5.1 m tall and 4.7 m across."""
+    rng = p.rng
+    bend, fork = (0.07, -0.05, 1.3), (-0.06, 0.05, 2.6)
+    p.tube('tree-bark', (0, 0, 0), bend, 0.125, 0.095, sides=8, rings=2)
+    p.tube('tree-bark', bend, fork, 0.095, 0.085, sides=8, rings=2)
+    centre, radii = (0, 0, 3.7), (width * 0.365, width * 0.365, 1.35)
+
+    def spray(at, out, r, count):
+        """The leaves at a branch end: a small dark heart, and fronds arching out of it all round."""
+        blob(p, 'feathery', at, (r * 0.6, r * 0.6, r * 0.36), rows=4, cols=6, lumpiness=0.4)
+        for _ in range(count):
+            a = rng.uniform(0, 2 * math.pi)
+            d = unit((math.cos(a) + out[0] * 0.8, math.sin(a) + out[1] * 0.8, rng.uniform(-0.2, 1.0)))
+            start = add(at, (d[0], d[1], d[2] * 0.6), r * rng.uniform(0.1, 0.9))
+            frond(p, rng.choice(('jacaranda-frond', 'jacaranda-frond', 'jacaranda-frond-light')), start, d,
+                  rng.uniform(0.42, 0.68), rng.uniform(0.45, 1.0))
+
+    limbs = 5
+    for k in range(limbs):
+        a = 2 * math.pi * k / limbs + rng.uniform(-0.3, 0.3)
+        elbow = (fork[0] + math.cos(a) * 0.55, fork[1] + math.sin(a) * 0.55, rng.uniform(3.05, 3.3))
+        limb(p, 'tree-bark', fork, elbow, 0.075, 0.055)
+        for j, (turn, up) in enumerate(((-0.42, 0.12), (0.3, 0.42), (0.0, 0.95))):
+            b, v = a + turn + rng.uniform(-0.12, 0.12), up + rng.uniform(-0.08, 0.08)
+            reach = rng.uniform(0.8, 0.97)
+            out = (math.cos(b) * math.cos(v), math.sin(b) * math.cos(v), math.sin(v))
+            tip = tuple(centre[i] + out[i] * radii[i] * reach for i in range(3))
+            limb(p, 'tree-bark', elbow, tip, 0.04, 0.014, sides=4)
+            spray(tip, out, rng.uniform(0.38, 0.5), 25)
+            if j < 2:  # a second spray part-way in, so the crown is not hollow from below
+                spray(add(tuple((elbow[i] + tip[i]) / 2 for i in range(3)), (0, 0, 0.3)), out, 0.36, 12)
+    spray((0.1, 0, centre[2] + radii[2] * 0.95), (0, 0, 1), 0.46, 28)
 
 
 def pollarded_tree(p, height=4.2, width=2.6):

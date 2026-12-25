@@ -467,7 +467,7 @@ export function addProps(
         // Shown on the master map; not yet built in 3D.
         break;
       default:
-        if (p.kind in SPRITE_SIZE) (sprites[p.kind as SpriteKind] ??= []).push({ x: p.x, z: p.z, ...(p.onTerrace ? { y: raisedTerraceGroundOffset(p.x, p.z) } : {}), ...(p.turn !== undefined ? { yaw: (p.turn * Math.PI) / 180 } : {}), ...(p.canopyOverhangs ? { clearance: trunkClearance } : {}) });
+        if (p.kind in SPRITE_SIZE) (sprites[p.kind as SpriteKind] ??= []).push({ x: p.x, z: p.z, ...(p.onTerrace ? { y: raisedTerraceGroundOffset(p.x, p.z) } : {}), ...(p.lean ? { lean: p.lean } : {}), ...(p.turn !== undefined ? { yaw: (p.turn * Math.PI) / 180 } : {}), ...(p.canopyOverhangs ? { clearance: trunkClearance } : {}) });
     }
   }
   for (const [kind, places] of Object.entries(fittings)) addPoolFittings(scene, kind as PoolFitting, places, steel);
