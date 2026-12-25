@@ -24,14 +24,15 @@ A run starts with nothing but the repository. Chat history is not a record; the 
    AGENTS.md, and fix those that fail. Leave other sessions' pull requests to them.
 4. **Pick one piece**, in this order: a note from Dave about an area in progress, then a fault in an area in progress, then
    the next item in the first unfinished area of the ELENA_STANDARD.md table. Skip any area another open pull request or
-   active branch is changing. If three pieces are already open, start nothing.
+   active branch is changing. One piece a run. If this workflow already has a piece open, finish that instead.
 5. **Claim it** with a draft pull request before building. Its description names the area, the features and the photos.
    If two claims overlap, the lower number keeps the piece.
 6. **Build**, in the order ELENA_STANDARD.md gives. Shared code (`src/slice.ts`, `src/pilot/main.ts`, the terrain
    generator) has one editor at a time: check no open pull request touches the same file.
 7. **Verify** with a fresh agent. A rejection goes back to the builder once more. After a second rejection, park the
    piece with a specific request in `data/photo_requests.json`.
-8. **Close the run.** Merge if the rule allows. Update STATUS.md in the same pull request as the work. Leave before and
+8. **Close the run.** Merge only if every check passes. A red check is never merged past: if only the placement check
+   fails, leave the pull request open and list it under **For Dave**. Update STATUS.md in the same pull request as the work. Leave before and
    after pictures, beside the photo, in `docs/reviews/<piece>/`.
 
 A run that finds nothing to do ends without a commit.

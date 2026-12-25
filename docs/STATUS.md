@@ -1,7 +1,7 @@
 # Status
 
 Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the table in [ELENA_STANDARD.md](ELENA_STANDARD.md).
-Updated 25 December 2026.
+Updated 25 December 2026. The coordinator is not scheduled yet.
 
 ## Being worked on
 

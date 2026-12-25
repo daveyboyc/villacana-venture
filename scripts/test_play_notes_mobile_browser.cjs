@@ -245,7 +245,7 @@ function assertNoOverlaps(entries) {
     }
 
     // ==================== PORTRAIT (390x844) ====================
-    await page.goto(url + "/base?view=overview&inspect=-150,60,30,50,0");
+    await page.goto(url + "/base?view=overview&details=0&inspect=-150,60,30,50,0");
     const frame = page.frameLocator("#resort-scene");
     await frame.locator("#scene[data-ready=true]").waitFor();
     console.log("Mobile scene ready");
