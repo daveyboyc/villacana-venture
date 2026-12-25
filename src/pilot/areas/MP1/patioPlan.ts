@@ -6,7 +6,7 @@ export default {
   "id": "middle-pool-north-stone-path",
   "name": "Middle pool · stone path along the north hedge",
   "confidence": "estimated",
-  "points": [[-136.8, 85.3], [-134.6, 84.9], [-132.0, 84.4], [-129.0, 83.85], [-126.4, 83.5], [-123.5, 83.75], [-120.6, 84.3], [-118.3, 84.85]],
+  "points": [[-138.0, 85.3], [-134.6, 84.9], [-132.0, 84.4], [-129.0, 83.85], [-126.4, 83.5], [-123.5, 83.75], [-120.6, 84.3], [-118.3, 84.85]],
   "width": 1.6,
   "evidence": ["IMG_2341.jpg", "IMG_2505.jpg", "IMG_2679.jpg", "/map/ground.jpg"],
   "trust": "Photographed: irregular stone curving between the pool lawn and the hedge with its low white wall, joining the lanes at both gates. Line and width estimated from the aerial and the photos (about 0.5 m)."

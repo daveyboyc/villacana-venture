@@ -2005,7 +2005,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // IMG_2245: the model's o31–33 pins fall on or beside the path.
   // Keep the clumps in the adjacent bed, clear of the walking surface.
   for(const [x,z] of [[-138.53,90.98],[-138.0,92.04],[-137.45,93.42]]) strelitzia(x,z,2.6);
-  hedgeRow(-138.64,90.42,-134.84,98.71,1.44,0.8);
+  hedgeRow(-137.88,92.2,-134.84,98.71,1.44,0.8);
   for(let k=0;k<32;k++) {
     const t=k/32;
     const x=-138.39+t*3.68, z=90.36+t*8.22;
@@ -2763,6 +2763,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
 
   // Middle pool front patios (areas/MP1/patioPlan.ts). Last, so earlier planting keeps its random draws.
+  hedgeRow(-138.08,90.62,-137.92,92.25,1.44,0.8); // the west planter hedge, north of its bend
   for (const h of patioHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
   for (const t of patioTrees) featheryTree(...t.at, t.height, t.crown, t.lean);
 
