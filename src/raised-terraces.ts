@@ -1,5 +1,6 @@
 import {crazyPavingTexture} from "./north-pool-gardens";
 import * as THREE from "three";
+import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import data from "../data/raised_terraces.json";
 import { closestOnSegment, pointInRing } from "./geom";
 import { plasterMaterial, surfaceTexture } from "./materials";
@@ -17,13 +18,15 @@ import type { Vec2 } from "./types";
  */
 
 export type EdgeKind = "face" | "house" | "end";
-export type TerraceStair = { risers: number; tread: number; direction: "in" | "out"; riserFinish?: string; treadFinish?: string; handrail?: "left" | "right" | "both" | "none"; cheeks?: boolean; nosing?: boolean };
+export type TerraceStair = { risers: number; tread: number; direction: "in" | "out"; riserFinish?: string; treadFinish?: string; handrail?: "left" | "right" | "both" | "none"; cheeks?: boolean | "right"; nosing?: boolean };
 export type TerraceOpening = { id: string; edge: number; at: number; width: number; stair?: TerraceStair };
-export type TerraceFace = { finish: "render" | "sandstone"; thickness: number; height?: number; coping: { height: number; overhang: number } };
+export type TerraceFace = { finish: "render" | "sandstone"; thickness: number; height?: number; coping: { height: number; overhang: number }; smooth?: boolean };
 export type RaisedTerrace = {
   id: string; name: string; area: string; survey?: string; walkable: boolean;
   base: Vec2; rise: number; floor: string; face: TerraceFace;
-  outline: Vec2[]; edges: { kind: EdgeKind; finish?: "render" | "sandstone"; note?: string; building?: string }[];
+  outline: Vec2[]; edges: { kind: EdgeKind; finish?: "render" | "sandstone"; note?: string; building?: string; open?: boolean }[];
+  /** Plain stone treads up to an edge too narrow for a walker's opening: solid, drawn from the ground at their foot to the floor. */
+  insetSteps?: { edge: number; risers: number; tread: number }[];
   openings: TerraceOpening[]; walks?: Vec2[][]; planting?: { edges: number[]; inset: number; kind: string; form?: "sprites" | "clipped"; height?: number; depth?: number; mass?: boolean };
   evidence: string[]; trust: string;
 };
@@ -71,7 +74,8 @@ const rect = (f: Frame, s0: number, s1: number, c0: number, c1: number): Vec2[] 
 export const stairRing = (f: Frame): Vec2[] => rect(f, 0, f.run, -f.width / 2, f.width / 2);
 /** The low sides beside a cut-back flight, so the treads are not open to the floor above them. */
 const cheekRings = (t: RaisedTerrace, f: Frame): Vec2[][] =>
-  (f.stair.cheeks ?? f.stair.direction === "in") ? [rect(f, 0, f.run, -f.width / 2 - t.face.thickness, -f.width / 2), rect(f, 0, f.run, f.width / 2, f.width / 2 + t.face.thickness)] : [];
+  [-1, 1].filter((side) => f.stair.cheeks === "right" ? side > 0 : f.stair.cheeks ?? f.stair.direction === "in")
+    .map((side) => side < 0 ? rect(f, 0, f.run, -f.width / 2 - t.face.thickness, -f.width / 2) : rect(f, 0, f.run, f.width / 2, f.width / 2 + t.face.thickness));
 
 const stairCache = new Map<RaisedTerrace, (Frame & { opening: TerraceOpening })[]>();
 /** Every stair of a terrace, in its own frame. */
@@ -101,8 +105,15 @@ export function floorRing(t: RaisedTerrace): Vec2[] {
   return ring;
 }
 
-/** Solid stretches of an edge: the whole edge, less its openings. */
+/** The plan of the plain stone treads in front of an edge (`insetSteps`), and their foot. */
+function insetStepPlan(t: RaisedTerrace, s: { edge: number; risers: number; tread: number }) {
+  const e = terraceEdge(t, s.edge), run = (s.risers - 1) * s.tread;
+  return { e, run, foot: along(e.a, e.u, e.length / 2, e.n, -run), ring: [along(e.a, e.u, 0, e.n, -run), along(e.a, e.u, e.length, e.n, -run), e.b, e.a] };
+}
+
+/** Solid stretches of an edge: the whole edge, less its openings. An `open` edge lies along a neighbour's wall and has none of its own. */
 function solidParts(t: RaisedTerrace, i: number): [number, number][] {
+  if (t.edges[i].open) return [];
   const e = terraceEdge(t, i), cuts = t.openings.filter((o) => o.edge === i).map((o) => [o.at, o.at + o.width]).sort((a, b) => a[0] - b[0]);
   const parts: [number, number][] = [];
   let from = 0;
@@ -151,7 +162,44 @@ export function raisedTerraceRings(): Vec2[][] {
   return raisedTerraces.flatMap((t) => [
     ...t.edges.flatMap((edge, i) => edge.kind === "house" ? [] : solidParts(t, i).map(([a, b]) => edgeStrip(t, i, a, b))),
     ...terraceStairs(t).flatMap((f) => cheekRings(t, f)),
+    ...(t.insetSteps ?? []).map((s) => insetStepPlan(t, s).ring),
   ]);
+}
+
+/** A run of face edges as one line, broken at openings and at edges that are not faces. */
+function faceRuns(t: RaisedTerrace): Vec2[][] {
+  const runs: Vec2[][] = [];
+  let joined = false;
+  t.edges.forEach((edge, i) => {
+    if (edge.kind !== "face") { joined = false; return; }
+    const e = terraceEdge(t, i), parts = solidParts(t, i);
+    if (!parts.length) joined = false;
+    for (const [a, b] of parts) {
+      if (!(joined && a < 0.02)) runs.push([along(e.a, e.u, a)]);
+      runs[runs.length - 1].push(along(e.a, e.u, b));
+      joined = b > e.length - 0.02;
+    }
+  });
+  return runs;
+}
+
+/** A line moved `d` along its normal on the side `sign`, mitred at its bends. */
+function moved(line: Vec2[], d: number, sign: number): Vec2[] {
+  const normals = line.slice(1).map((q, i): Vec2 => { const [x, z] = sub(q, line[i]), l = Math.hypot(x, z) || 1; return [-z / l * sign, x / l * sign]; });
+  return line.map((p, i) => {
+    const a = normals[Math.max(0, i - 1)], b = normals[Math.min(normals.length - 1, i)], m: Vec2 = [a[0] + b[0], a[1] + b[1]], k = d * 2 / Math.max(m[0] ** 2 + m[1] ** 2, 0.8);
+    return [p[0] + m[0] * k, p[1] + m[1] * k];
+  });
+}
+
+/** Rounded plaster: a plan shape drawn as one smooth body from y0 to y1, its top edge rounded over `ROUND`. */
+const ROUND = 0.03;
+function plasterBody(plan: Vec2[], y0: number, y1: number, material: THREE.Material): THREE.Mesh {
+  const shape = new THREE.Shape(plan.map(([x, z]) => new THREE.Vector2(x, -z)));
+  const solid = new THREE.ExtrudeGeometry(shape, { depth: y1 - y0 - 2 * ROUND, bevelEnabled: true, bevelSize: ROUND, bevelThickness: ROUND, bevelSegments: 3 });
+  const mesh = new THREE.Mesh(toCreasedNormals(solid.rotateX(-Math.PI / 2), 0.7), material);
+  mesh.position.y = y0 + ROUND;
+  return mesh;
 }
 
 /** Red and blue patterned riser tiles (IMG_2204, IMG_2206). */
@@ -193,7 +241,7 @@ export function addRaisedTerraces(scene: THREE.Scene): void {
     top.position.y = floor; top.userData.referenceSurface = true; top.castShadow = false;
     // Retaining faces with a coping; untraced ends as plain faces.
     t.edges.forEach((edge, i) => {
-      if (edge.kind === "house") return;
+      if (edge.kind === "house" || (edge.kind === "face" && t.face.smooth)) return;
       const e = terraceEdge(t, i), material = (edge.finish ?? t.face.finish) === "sandstone" ? sandstone : white;
       const joined = (j: number) => t.edges[(j + t.edges.length) % t.edges.length].kind !== "house";
       for (const [d0, d1] of solidParts(t, i)) {
@@ -207,6 +255,26 @@ export function addRaisedTerraces(scene: THREE.Scene): void {
         } else box(mid, e.u, b - a, th, bottom, floor - 0.02, material, t.id + "-end");
       }
     });
+    // `smooth`: each run of faces is one plastered wall with a rounded top, without a joint at its bends.
+    if (t.face.smooth) for (const run of faceRuns(t)) {
+      const sign = area2(t.outline) > 0 ? 1 : -1, ends = run.map((p) => [...p] as Vec2), last = ends.length - 1;
+      const trim = (p: Vec2, q: Vec2): Vec2 => { const [x, z] = sub(q, p), l = Math.hypot(x, z) || 1; return [p[0] + x / l * ROUND, p[1] + z / l * ROUND]; };
+      [ends[0], ends[last]] = [trim(run[0], run[1]), trim(run[last], run[last - 1])];
+      const bottom = Math.min(...moved(run, -0.3, sign).map((p) => siteY(...p))) + GROUND - 0.08;
+      add(plasterBody([...moved(ends, ROUND, sign), ...moved(ends, th - ROUND, sign).reverse()], bottom, wallTop + cap.height, white), t.id + "-face");
+    }
+    // Plain stone treads with white risers, each stone's dark edge standing a little proud.
+    for (const s of t.insetSteps ?? []) {
+      const { e, run, foot } = insetStepPlan(t, s), ground = siteY(...foot) + GROUND, rise = (floor - ground) / s.risers, slab = 0.045;
+      const edgeStone = new THREE.MeshStandardMaterial({ color: "#6f6557", roughness: 1 }), stone = [edgeStone, edgeStone, paving, edgeStone, edgeStone, edgeStone];
+      for (let i = 0; i < s.risers; i++) {
+        const front = -run + i * s.tread, back = Math.max(0.05, front + 0.05), y = i === s.risers - 1 ? floor + 0.004 : ground + rise * (i + 1), name = `${t.id}-inset-tread-${i + 1}`;
+        const width = e.length - 0.02, at = (d: number) => along(e.a, e.u, e.length / 2, e.n, d);
+        if (i < s.risers - 1) box(at((front + back) / 2), e.u, width, back - front, ground - 0.15, y - slab, white, name);
+        const nose = front - 0.025, end = i === s.risers - 1 ? 0.3 : back;
+        box(at((nose + end) / 2), e.u, width, end - nose, y - slab, y, stone, name);
+      }
+    }
     for (const f of terraceStairs(t)) {
       const s = f.stair, name = f.opening.id, tiles = riserTiles();
       tiles.repeat.set(Math.max(1, Math.round(f.width / f.riser)), 1);
@@ -222,7 +290,12 @@ export function addRaisedTerraces(scene: THREE.Scene): void {
         if (s.nosing) box(along(f.foot, f.up, s0 + 0.025), f.right, f.width, 0.055, f.base + GROUND + f.riser * (i + 1) - 0.018, f.base + GROUND + f.riser * (i + 1) + 0.006, white, name + "-white-nosing-" + (i + 1));
       }
       // The cheeks beside a cut-back flight rise to the floor with the coping, like the faces either side.
-      for (const ring of cheekRings(t, f)) {
+      // On a smooth wall the cheek is its rounded end: a pier with a half-round front, standing just proud of the bottom riser.
+      if (t.face.smooth) for (const side of s.cheeks === "right" ? [1] : [-1, 1]) {
+        const r = 0.14, centre = side * (f.width / 2 + r), plan = [...Array(13).keys()].map((k) => { const a = Math.PI * k / 12; return along(f.foot, f.up, r - 0.06 - Math.sin(a) * (r - ROUND), f.right, centre - Math.cos(a) * (r - ROUND)); });
+        plan.push(along(f.foot, f.up, f.run + 0.05, f.right, centre + r - ROUND), along(f.foot, f.up, f.run + 0.05, f.right, centre - r + ROUND));
+        add(plasterBody(plan, f.base + GROUND - 0.1, wallTop + cap.height, white), name + "-pier");
+      } else for (const ring of cheekRings(t, f)) {
         const c: Vec2 = [(ring[0][0] + ring[2][0]) / 2, (ring[0][1] + ring[2][1]) / 2];
         box(c, f.up, f.run, th, f.base + GROUND - 0.05, floor, white, name + "-cheek");
         box(c, f.up, f.run + 0.02, th + cap.overhang, floor, floor + cap.height, coping, name + "-cheek");
@@ -330,6 +403,11 @@ export function raisedTerraceBlueprint(): { id: string; points: Vec2[]; closed: 
       for (const ring of cheekRings(t, f)) out.push({ id: f.opening.id + "-cheek", points: ring, closed: true, fill: "#fffdf5", stroke: "none", title });
       const side = f.stair.handrail === "left" ? -1 : 1;
       if (f.stair.handrail && f.stair.handrail !== "none") out.push({ id: f.opening.id + "-handrail", points: [along(f.foot, f.up, 0.12, f.right, side * (f.width / 2 - 0.08)), along(f.foot, f.up, f.run + 0.35, f.right, side * (f.width / 2 - 0.08))], closed: false, stroke: "#23282a", width: 0.05, title: "Iron handrail" });
+    }
+    for (const s of t.insetSteps ?? []) {
+      const p = insetStepPlan(t, s), title = `${t.name}: ${s.risers - 1} stone treads up to the floor, ${s.tread} m deep (estimated)`;
+      out.push({ id: t.id + "-inset-steps", points: p.ring, closed: true, fill: "#b8a98c", stroke: "none", title });
+      for (let i = 0; i < s.risers; i++) out.push({ id: t.id + "-inset-riser", points: [along(p.e.a, p.e.u, 0, p.e.n, i * s.tread - p.run), along(p.e.a, p.e.u, p.e.length, p.e.n, i * s.tread - p.run)], closed: false, stroke: "#6f6557", width: 0.05, title });
     }
     return out;
   });

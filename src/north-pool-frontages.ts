@@ -21,7 +21,7 @@ type Awning = { id: string; wall: number[][]; out: number[]; height: number; dep
 type Climber = { id: string; at: number[]; height: number; spread: number; from?: number };
 type Gate = { id: string; at: number[]; along: number[]; width: number; height: number; wall: number; rise: number; colour: string };
 type Arch = { id: string; from: number[]; to: number[]; height: number; rise: number; depth: number; style?: "arch" | "canopy" };
-type FrontDoor = { id: string; at: number[]; out: number[]; width: number; height: number; rise: number; leaves: "glazed" | "louvred"; surround?: number; hood?: number; lanterns?: number[] };
+type FrontDoor = { id: string; at: number[]; out: number[]; width: number; height: number; rise: number; leaves: "glazed" | "louvred"; step?: number; surround?: number; hood?: number; lanterns?: number[] };
 type Shower = { id: string; at: number[]; turn?: number };
 type RoofFixture = { id: string; kind: string; at: number[]; height: number; turn?: number };
 type Hatch = { id: string; at: number[]; size: number[]; turn?: number };
@@ -181,7 +181,7 @@ function archedFront(width: number, height: number, rise: number, depth: number)
 function doorGroup(d: FrontDoor, name: string): THREE.Group {
   const g = new THREE.Group(); g.name = name; g.userData.noDrape = true;
   // The drawn floor lies 0.06 m over floorY, as raised terraces and the open ground are drawn.
-  g.position.set(d.at[0], floorY(d.at[0] + d.out[0] * 0.4, d.at[1] + d.out[1] * 0.4) + 0.06, d.at[1]);
+  g.position.set(d.at[0], floorY(d.at[0] + d.out[0] * 0.4, d.at[1] + d.out[1] * 0.4) + 0.06 + (d.step ?? 0), d.at[1]);
   g.rotation.y = Math.atan2(d.out[0], d.out[1]);
   return g;
 }
@@ -199,6 +199,11 @@ function addFrontDoors(scene: THREE.Scene, plaster: THREE.Material): void {
     const back = new THREE.Mesh(archedFront(d.width, d.height, d.rise, 0.105), timber);
     add(rim); add(back);
     // Each leaf: louvres in two panels, or a pane, below the arch.
+    if (d.step) { // a white riser under a dark red tread, up from the patio (IMG_3170)
+      const wide = d.width + 2 * border;
+      add(box(wide, d.step - 0.03, 0.34, plaster, 0, -0.03 - (d.step - 0.03) / 2, 0.17));
+      add(box(wide + 0.02, 0.03, 0.37, new THREE.MeshStandardMaterial({ color: "#6e2f28", roughness: 0.7 }), 0, -0.015, 0.18));
+    }
     const slats: THREE.Matrix4[] = [];
     for (const side of [-1, 1]) {
       const x = side * leaf / 2, w = leaf - 0.16;
