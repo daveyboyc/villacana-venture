@@ -63,8 +63,7 @@ export const SPRITE_SIZE: Record<SpriteKind, { w: number; h: number; shadow: boo
 
 /** `clearance`: the radius the route-clearance guard checks, when it is the trunk rather than the whole sprite (a canopy that overhangs a route). */
 /** `yaw`: radians about the vertical, for a plant built to face one way (the banana's photographed side); others turn at random. */
-/** `lean`: metres the plant leans east and south for each metre it rises, about its foot. */
-export type SpritePlacement = { x: number; y?: number; z: number; scale?: number; clearance?: number; yaw?: number; lean?: [number, number] };
+export type SpritePlacement = { x: number; y?: number; z: number; scale?: number; clearance?: number; yaw?: number };
 
 /** How a set is drawn: `far` uses the lighter distant models, unshadowed and hazed instead of fogged. */
 export type SpriteOptions = { far?: boolean };
@@ -87,14 +86,12 @@ export function addSprites(scene: THREE.Scene, kind: SpriteKind, places: SpriteP
   if(kind in ATLAS_CELLS) atlasFor(kind).then(texture=>{if(texture){material.map=texture;material.needsUpdate=true;}});
   const mesh = new THREE.InstancedMesh(geometry, material, places.length);
   const m = new THREE.Matrix4();
-  const foot = new THREE.Matrix4(), shear = new THREE.Matrix4();
   const q = new THREE.Quaternion();
   const up = new THREE.Vector3(0, 1, 0);
   places.forEach((p, i) => {
     const s = p.scale ?? 1;
     q.setFromAxisAngle(up, p.yaw ?? rand(p.x * 3.3, p.z * 1.9) * Math.PI);
     m.compose(new THREE.Vector3(p.x, p.y ?? 0, p.z), q, new THREE.Vector3(s, s, s));
-    if (p.lean) m.premultiply(foot.makeTranslation(-p.x, -(p.y ?? 0), -p.z)).premultiply(shear.set(1, p.lean[0], 0, 0, 0, 1, 0, 0, 0, p.lean[1], 1, 0, 0, 0, 0, 1)).premultiply(foot.makeTranslation(p.x, p.y ?? 0, p.z));
     mesh.setMatrixAt(i, m);
   });
   mesh.userData.spriteKind=kind;mesh.userData.spriteWidth=w;

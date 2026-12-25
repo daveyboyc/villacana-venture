@@ -105,9 +105,8 @@
     "z": 20.6,
     "evidence": "photo:IMG_2204.jpg, IMG_2206.jpg (solved station camera)",
     "onTerrace": true,
-    "lean": [-0.15, 0.26],
     "canopyOverhangs": true,
-    "note": "Added 2026-12-03: large spreading feathery tree overhanging the north-west raised terrace dining table (IMG_2204 far left, IMG_2206 centre); trunk base cast onto the 1.93 m terrace floor. Lean added 2026-12-25: the trunk rises to the left in both IMG_2204 and IMG_2206; direction read from the solved cameras, amount by eye."
+    "note": "Added 2026-12-03: large spreading feathery tree overhanging the north-west raised terrace dining table (IMG_2204 far left, IMG_2206 centre); trunk base cast onto the 1.93 m terrace floor."
   },
   {
     "id": "o13",

@@ -451,10 +451,10 @@
     },
     {
       "id": "spreading-tree",
-      "revision": 2,
+      "revision": 1,
       "name": "Spreading tree (Jacaranda)",
       "category": "trees",
-      "description": "Slim-trunked tree with an airy rounded crown of drooping feathery leaves, seen across pool courtyards and Dalí.",
+      "description": "Wide airy feathery canopy tree seen across pool courtyards and Dalí.",
       "modelPath": "/models/trees/spreading-tree.glb",
       "mapKind": "feathery_tree",
       "dimensions": { "width": 5.6, "depth": 5.6, "height": 5.4 },
