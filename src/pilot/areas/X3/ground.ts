@@ -44,6 +44,7 @@ import {
   WEST_LAWN_FRAME,
   X3_BOUNDS,
   beachPt,
+  serviceLocal,
   servicePt,
   westLawnPt,
   x3Y,
@@ -729,7 +730,7 @@ export function buildX3Ground(
     const pebbleBands: { s0: number; s1: number; o0: number; o1: number; segs: number }[] = [
       { s0: 134.02, s1: 134.28, o0: -0.95, o1: 0.95, segs: 2 },
       { s0: 135.7, s1: 136.0, o0: -2.0, o1: 1.8, segs: 4 },
-      { s0: 134.32, s1: 134.58, o0: -7.2, o1: -0.75, segs: 8 },
+      { s0: 134.32, s1: 134.58, o0: -11.45, o1: -0.75, segs: 12 },
     ];
     for (const band of pebbleBands) {
       for (let k = 0; k < band.segs; k++) {
@@ -830,15 +831,17 @@ export function buildX3Ground(
       plasterMesh,
     );
 
-    // Two inferred white-riser step + tiled ramp flights from data/picasso_path_steps.json,
-    // with picasso-path-cervantes-steps grounded cleanly to the Cervantes/Picasso intersection and closed side cheeks.
+    // Upper inferred white-riser step + tiled ramp flight from data/picasso_path_steps.json.
+    // Skip picasso-path-cervantes-steps: IMG_3202 proves the Cervantes/Picasso junction and north path edge
+    // are continuous flush terracotta octagon paving bordered by the flush pebble band and lawn (no stepped wedges
+    // and no stray proud white kerb bars sticking out across the junction paving).
     for (const flight of pathSteps.flights) {
+      if (flight.id === "picasso-path-cervantes-steps") continue;
       const foot = flight.foot as P2;
       const toward = flight.toward as P2;
       const frame = frameFrom(foot, [toward[0] - foot[0], toward[1] - foot[1]]);
-      const isCervantesFlight = flight.id === "picasso-path-cervantes-steps";
-      const alongStart = isCervantesFlight ? -0.65 : 0.0;
-      const risers = isCervantesFlight ? [-0.55, 0.45, 1.45] : flight.risers;
+      const alongStart = 0.0;
+      const risers = flight.risers;
       const [lowX, lowZ] = toWorld(frame, alongStart, 0);
       const [topX, topZ] = toWorld(frame, flight.end, 0);
       const yLow = x3Y(lowX, lowZ);
@@ -853,7 +856,7 @@ export function buildX3Ground(
         return [x, y, z];
       };
 
-      // Flush bottom threshold apron connecting alongStart to the first riser cleanly at the intersection level.
+      // Flush bottom threshold apron connecting alongStart to the first riser cleanly.
       if (risers[0] > alongStart + 0.02) {
         const apronTop = yLow + 0.006;
         upSlab(
@@ -938,19 +941,6 @@ export function buildX3Ground(
           0.1,
           baseY,
         );
-
-        // Closed whitewashed outer side cheeks along both footpath edges sealing the flight solidly into the ground.
-        for (const [ch0, ch1] of [
-          [-1.03, -0.95],
-          [0.95, 1.03],
-        ] as const) {
-          upSlab(
-            plasterMesh,
-            [fV(a0, ch0, y0 + 0.03), fV(a0, ch1, y0 + 0.03), fV(a1, ch1, y1 + 0.03), fV(a1, ch0, y1 + 0.03)],
-            0.12,
-            baseY,
-          );
-        }
       }
     }
 
@@ -1031,6 +1021,35 @@ export function buildX3Ground(
     const northBrickMesh = batch(mats.base.terracotta);
     drapedPolygon(northBrickMesh, northBrickPath, 1.5, (x, z) => x3Y(x, z) + 0.012);
     polygonEdgeSkirt(northBrickMesh, northBrickPath, 1.5, (x, z) => x3Y(x, z) + 0.012, 0.45);
+
+    // Warm red-brick soldier-course curb edging along the asphalt edge in front of the CALLE DE PICASSO plinth (IMG_3131):
+    // 0.18 m wide, +0.03 m proud of asphalt, grounded cleanly on a continuous mortar haunch.
+    {
+      const brickCurbPts: P2[] = [northBrickPath[1], northBrickPath[2], northBrickPath[3]];
+      const mortarMesh = batch(mats.concrete);
+      const soldierMesh = batch(mats.base.pot);
+      buildKerb(mortarMesh, brickCurbPts, 0.18, 0.018, 0.22, x3Y, false, 0.8);
+      const halfW = 0.09;
+      const pitch = 0.11;
+      const brickLen = 0.094;
+      for (let seg = 0; seg + 1 < brickCurbPts.length; seg++) {
+        const a = brickCurbPts[seg];
+        const b = brickCurbPts[seg + 1];
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (len < 0.05) continue;
+        const segFrame = frameFrom(a, [b[0] - a[0], b[1] - a[1]]);
+        const count = Math.max(1, Math.floor(len / pitch));
+        for (let k = 0; k < count; k++) {
+          const s0 = (k + 0.5) * (len / count) - brickLen * 0.5;
+          const s1 = s0 + brickLen;
+          const bV = (s: number, c: number): V3 => {
+            const [x, z] = toWorld(segFrame, s, c);
+            return [x, x3Y(x, z) + 0.03, z];
+          };
+          upSlab(soldierMesh, [bV(s0, -halfW), bV(s0, halfW), bV(s1, halfW), bV(s1, -halfW)], 0.06);
+        }
+      }
+    }
   }
 
   // =========================================================================
@@ -1131,12 +1150,61 @@ export function buildX3Ground(
       drapedStrip(stripeMesh, southFrame, sc - halfSq - bw, sc + halfSq + bw, cc + halfSq, cc + halfSq + bw, halfSq, 0.1, borderY);
       drapedStrip(stripeMesh, southFrame, sc - halfSq - bw, sc - halfSq, cc - halfSq, cc + halfSq, 0.1, halfSq, borderY);
       drapedStrip(stripeMesh, southFrame, sc + halfSq, sc + halfSq + bw, cc - halfSq, cc + halfSq, 0.1, halfSq, borderY);
-      // Stylized white wheelchair pictogram (backrest, seat, footrest, wheel ring).
-      drapedStrip(stripeMesh, southFrame, sc - 0.14, sc - 0.06, cc - 0.34, cc + 0.12, 0.1, 0.25, borderY);
-      drapedStrip(stripeMesh, southFrame, sc - 0.14, sc + 0.26, cc + 0.04, cc + 0.12, 0.25, 0.1, borderY);
-      drapedStrip(stripeMesh, southFrame, sc + 0.18, sc + 0.26, cc + 0.04, cc + 0.32, 0.1, 0.2, borderY);
-      drapedStrip(stripeMesh, southFrame, sc - 0.30, sc + 0.04, cc + 0.22, cc + 0.30, 0.2, 0.1, borderY);
-      drapedStrip(stripeMesh, southFrame, sc - 0.30, sc - 0.22, cc - 0.02, cc + 0.30, 0.1, 0.2, borderY);
+      // Upright right-facing white wheelchair pictogram matching IMG_3098 as seen from X3E (yaw 168°):
+      // In southFrame viewed from X3E, +rx (right) = -along and +ry (up toward steps) = +across.
+      const wPt = (rx: number, ry: number): V3 => {
+        const [x, z] = toWorld(southFrame, sc - rx, cc + ry);
+        return [x, borderY(x, z), z];
+      };
+      const wRect = (rx0: number, rx1: number, ry0: number, ry1: number) => {
+        upQuad(stripeMesh, wPt(rx0, ry0), wPt(rx1, ry0), wPt(rx1, ry1), wPt(rx0, ry1));
+      };
+      // Head disc at top-left of torso.
+      {
+        const hx = -0.10;
+        const hy = 0.34;
+        const hr = 0.075;
+        const hSegs = 8;
+        const hc = wPt(hx, hy);
+        for (let k = 0; k < hSegs; k++) {
+          const a0 = (k / hSegs) * Math.PI * 2;
+          const a1 = ((k + 1) / hSegs) * Math.PI * 2;
+          const p0 = wPt(hx + Math.cos(a0) * hr, hy + Math.sin(a0) * hr);
+          const p1 = wPt(hx + Math.cos(a1) * hr, hy + Math.sin(a1) * hr);
+          upTriUV(stripeMesh, hc, p0, p1, [hc[0], hc[2]], [p0[0], p0[2]], [p1[0], p1[2]]);
+        }
+      }
+      // Torso / backrest, armrest, seat, sloped lower leg, and foot.
+      wRect(-0.14, -0.055, -0.04, 0.23);
+      wRect(-0.08, 0.16, 0.07, 0.145);
+      wRect(-0.14, 0.21, -0.06, 0.02);
+      upQuad(stripeMesh, wPt(0.14, -0.02), wPt(0.22, -0.02), wPt(0.34, -0.34), wPt(0.26, -0.34));
+      wRect(0.26, 0.40, -0.34, -0.265);
+      // Circular wheel arc around lower-left (115° -> 348° in upright pictogram space).
+      {
+        const wx = -0.10;
+        const wy = -0.17;
+        const rIn = 0.14;
+        const rOut = 0.22;
+        const aStart = (115 * Math.PI) / 180;
+        const aEnd = (348 * Math.PI) / 180;
+        const wSegs = 12;
+        for (let k = 0; k < wSegs; k++) {
+          const a0 = lerp(aStart, aEnd, k / wSegs);
+          const a1 = lerp(aStart, aEnd, (k + 1) / wSegs);
+          const c0 = Math.cos(a0);
+          const s0 = Math.sin(a0);
+          const c1 = Math.cos(a1);
+          const s1 = Math.sin(a1);
+          upQuad(
+            stripeMesh,
+            wPt(wx + c0 * rIn, wy + s0 * rIn),
+            wPt(wx + c0 * rOut, wy + s0 * rOut),
+            wPt(wx + c1 * rOut, wy + s1 * rOut),
+            wPt(wx + c1 * rIn, wy + s1 * rIn),
+          );
+        }
+      }
     }
 
     // Concrete kerb ramp between the two accessible bays climbing up cleanly to Step 2 (+0.28 m) at the office plaza (IMG_3097, 3098, 3189).
@@ -1558,6 +1626,7 @@ export function buildX3Ground(
     const laneConcMesh = batch(mats.laneConcrete);
     const stoneMesh = batch(mats.base.junctionStone);
     const ironMesh = batch(mats.base.ironBlack);
+    const grateMesh = batch(mats.castIronGrate);
     const terraMesh = batch(mats.base.terracotta);
 
     // Subdivided 6.4 m wide asphalt carriageway along BOLIVIA_PTS + PICASSO_ROAD_PTS to (3.5, 70.0).
@@ -1585,25 +1654,126 @@ export function buildX3Ground(
     drapedPolygon(asphaltMesh, forecourt, 2.0, (x, z) => x3Y(x, z) - 0.004);
     polygonEdgeSkirt(asphaltMesh, forecourt, 2.0, (x, z) => x3Y(x, z) - 0.004, 0.45);
 
-    // Raised west concrete footway (+0.12 m above road with closed stone kerb face) from bin store (s = 0) to s = 27.
+    // Widened west forecourt asphalt apron tucked cleanly up to the tower and 90 MILES stepped wall foot (IMG_3118),
+    // capping elevation against the adjacent road datum so DEM spikes behind the wall never poke through in X3J.
+    {
+      const westForecourtApron: P2[] = [
+        [-18.0, 47.0],
+        [-13.8, 57.5],
+        [-8.0, 64.4],
+        [-4.7, 68.8],
+        [-0.7, 72.5],
+        [2.0, 73.2],
+        [3.6, 70.6],
+        [-2.5, 66.8],
+        [-8.0, 60.5],
+        [-14.5, 47.8],
+      ];
+      const forecourtApronY = (x: number, z: number): number => {
+        const [ss] = serviceLocal(x, z);
+        const [rx, rz] = servicePt(clamp(ss, 24, 68), 7.2);
+        return Math.min(x3Y(x, z), x3Y(rx, rz) + 0.08) - 0.007;
+      };
+      drapedPolygon(asphaltMesh, westForecourtApron, 1.5, forecourtApronY);
+      polygonEdgeSkirt(asphaltMesh, westForecourtApron, 1.5, forecourtApronY, 0.55);
+    }
+
+    // Raised west concrete footway (+0.12 m above road with closed stone kerb face) from bin store (s = 0)
+    // extended smoothly past the utility row and 3-slit tower (s = 24.2..49.05) to the 90 MILES wall foot (IMG_3105, 3118).
     const servicePav = groundPlanOutline("picasso-service-pavement");
     drapedPolygon(concMesh, servicePav, 1.2, (x, z) => x3Y(x, z) + 0.12);
     polygonEdgeSkirt(concMesh, servicePav, 1.2, (x, z) => x3Y(x, z) + 0.12, 0.48);
     // Stone kerb along the road-facing edge (points 12 -> 13 -> 14 -> 0 in ground_plan_picasso.json).
     const serviceKerbPts: P2[] = [servicePav[0], servicePav[14], servicePav[13], servicePav[12]];
     buildKerb(stoneMesh, serviceKerbPts, 0.14, 0.125, 0.45, x3Y, false, 0.8);
-    // Taper extension from s = 24.2 to s = 27.0 so footway meets the forecourt smoothly.
     {
-      const footPts = (s: number, e: number, dy: number): V3 => {
-        const [x, z] = servicePt(s, e);
-        return [x, x3Y(x, z) + dy, z];
-      };
-      upSlab(
-        concMesh,
-        [footPts(24.2, -1.5, 0.12), footPts(24.2, 3.6, 0.12), footPts(27.0, 3.8, 0.02), footPts(27.0, -1.2, 0.02)],
-        0.48,
-      );
-      buildKerb(stoneMesh, [servicePt(24.2, 3.6), servicePt(27.0, 3.8)], 0.14, 0.08, 0.45, x3Y, false, 0.8);
+      // Smooth kerbed concrete footway continuation from s = 24.2 past the 3-slit tower (s = 36.3) to 90 MILES corner (s = 49.05).
+      // Transverse elevation is taken from the smooth road-side kerb line so DEM mounds under the tower never bulge through.
+      const fwKnots: [number, number, number, number][] = [
+        [24.2, 3.60, -1.70, 0.12],
+        [27.5, 3.85, -1.80, 0.085],
+        [33.0, 3.95, -1.20, 0.08],
+        [36.3, 4.00, -0.50, 0.08],
+        [42.5, 3.85, 0.80, 0.08],
+        [46.1, 3.80, 1.60, 0.08],
+        [49.05, 4.30, 2.50, 0.07],
+      ];
+      const extKerbPts: P2[] = [];
+      for (let i = 0; i + 1 < fwKnots.length; i++) {
+        const [sA, eKA, eBA, lA] = fwKnots[i];
+        const [sB, eKB, eBB, lB] = fwKnots[i + 1];
+        const segs = Math.max(2, Math.ceil((sB - sA) / 1.4));
+        for (let k = 0; k < segs; k++) {
+          const t0 = k / segs;
+          const t1 = (k + 1) / segs;
+          const s0 = lerp(sA, sB, t0);
+          const s1 = lerp(sA, sB, t1);
+          const ek0 = lerp(eKA, eKB, t0);
+          const ek1 = lerp(eKA, eKB, t1);
+          const eb0 = lerp(eBA, eBB, t0);
+          const eb1 = lerp(eBA, eBB, t1);
+          const y0 = x3Y(...servicePt(s0, ek0)) + lerp(lA, lB, t0);
+          const y1 = x3Y(...servicePt(s1, ek1)) + lerp(lA, lB, t1);
+          const [kx0, kz0] = servicePt(s0, ek0);
+          const [kx1, kz1] = servicePt(s1, ek1);
+          const [bx0, bz0] = servicePt(s0, eb0);
+          const [bx1, bz1] = servicePt(s1, eb1);
+          if (i === 0 && k === 0) extKerbPts.push([kx0, kz0]);
+          extKerbPts.push([kx1, kz1]);
+          upSlab(
+            concMesh,
+            [
+              [bx0, y0, bz0],
+              [kx0, y0, kz0],
+              [kx1, y1, kz1],
+              [bx1, y1, bz1],
+            ],
+            0.52,
+          );
+        }
+      }
+      buildKerb(stoneMesh, extKerbPts, 0.14, 0.09, 0.48, x3Y, false, 0.8);
+
+      // Narrow kerbed concrete apron along the 90 MILES stepped perimeter wall connecting to the beach-lane west footway (IMG_3118).
+      const wallFootPts: P2[] = [
+        [-7.33, 64.06],
+        [-4.2, 68.4],
+        [-0.2, 72.1],
+        [1.36, 72.03],
+      ];
+      const wallKerbPts: P2[] = [];
+      for (let i = 0; i + 1 < wallFootPts.length; i++) {
+        const a = wallFootPts[i];
+        const b = wallFootPts[i + 1];
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (len < 0.05) continue;
+        const wf = frameFrom(a, [b[0] - a[0], b[1] - a[1]]);
+        // In wf (SE along wall), -across points NE out into the forecourt; +across tucks SW under the wall.
+        const segs = Math.max(2, Math.ceil(len / 1.4));
+        for (let k = 0; k < segs; k++) {
+          const s0 = lerp(0, len, k / segs);
+          const s1 = lerp(0, len, (k + 1) / segs);
+          const [kx0, kz0] = toWorld(wf, s0, -0.78);
+          const [kx1, kz1] = toWorld(wf, s1, -0.78);
+          const [bx0, bz0] = toWorld(wf, s0, 0.30);
+          const [bx1, bz1] = toWorld(wf, s1, 0.30);
+          const y0 = x3Y(kx0, kz0) + 0.06;
+          const y1 = x3Y(kx1, kz1) + 0.06;
+          if (k === 0) wallKerbPts.push([kx0, kz0]);
+          wallKerbPts.push([kx1, kz1]);
+          upSlab(
+            concMesh,
+            [
+              [bx0, y0, bz0],
+              [kx0, y0, kz0],
+              [kx1, y1, kz1],
+              [bx1, y1, bz1],
+            ],
+            0.52,
+          );
+        }
+      }
+      buildKerb(stoneMesh, wallKerbPts, 0.14, 0.07, 0.48, x3Y, false, 0.8);
     }
 
     // Sloped concrete ramp down from the bin store green sliding door (IMG_3124).
@@ -1658,7 +1828,7 @@ export function buildX3Ground(
 
     // 1.3 m raised kerbed west concrete footway along beach lane (east = -2.95..-1.65, +0.12 m kerb, IMG_2613, 3067).
     {
-      const fwEnd = BEACH_LANE_LENGTH - 0.8;
+      const fwEnd = BEACH_LANE_LENGTH - 0.55;
       const fwSteps = Math.ceil(fwEnd / 1.0);
       const bV = (s: number, east: number, dy: number): V3 => {
         const [x, z] = beachPt(s, east);
@@ -1677,8 +1847,8 @@ export function buildX3Ground(
       buildKerb(stoneMesh, [beachPt(0, -1.65), beachPt(fwEnd, -1.65)], 0.14, 0.125, 0.45, x3Y, false, 1.0);
     }
 
-    // Two transverse cast-iron drain grates (slatted ribs): mid-lane (s = 16 m) & Paseo mouth ((27.15, 95.75)).
-    const buildDrainGrate = (sCenter: number, eCenter: number, lengthAcross: number, widthAlong: number, ribs: number) => {
+    // Two transverse slotted cast-iron drainage channels (mats.castIronGrate): mid-lane (s = 16 m) & Paseo mouth (IMG_2613).
+    const buildDrainGrate = (sCenter: number, eCenter: number, lengthAcross: number, widthAlong: number) => {
       const halfL = lengthAcross * 0.5;
       const halfW = widthAlong * 0.5;
       const e0 = eCenter - halfL;
@@ -1689,50 +1859,60 @@ export function buildX3Ground(
         const [x, z] = beachPt(s, e);
         return [x, x3Y(x, z) + dy, z];
       };
-      // Perimeter cast-iron frame rails.
-      const fw = 0.04;
-      upSlab(ironMesh, [gV(s0, e1, 0.012), gV(s0, e0, 0.012), gV(s0 + fw, e0, 0.012), gV(s0 + fw, e1, 0.012)], 0.04);
-      upSlab(ironMesh, [gV(s1 - fw, e1, 0.012), gV(s1 - fw, e0, 0.012), gV(s1, e0, 0.012), gV(s1, e1, 0.012)], 0.04);
-      upSlab(ironMesh, [gV(s0, e0 + fw, 0.012), gV(s0, e0, 0.012), gV(s1, e0, 0.012), gV(s1, e0 + fw, 0.012)], 0.04);
-      upSlab(ironMesh, [gV(s0, e1, 0.012), gV(s0, e1 - fw, 0.012), gV(s1, e1 - fw, 0.012), gV(s1, e1, 0.012)], 0.04);
-      // Slatted cast-iron ribs across the grate opening.
-      const barHalf = 0.018;
-      for (let i = 0; i < ribs; i++) {
-        const ec = lerp(e0 + fw + 0.04, e1 - fw - 0.04, (i + 0.5) / ribs);
-        upSlab(
-          ironMesh,
-          [
-            gV(s0 + fw, ec + barHalf, 0.016),
-            gV(s0 + fw, ec - barHalf, 0.016),
-            gV(s1 - fw, ec - barHalf, 0.016),
-            gV(s1 - fw, ec + barHalf, 0.016),
-          ],
-          0.035,
+      const fw = 0.035;
+      const panels = Math.max(4, Math.round(lengthAcross / 0.5));
+      // Perimeter cast-iron frame rails & recessed dark channel trough sealing beneath the slotted panels.
+      upSlab(ironMesh, [gV(s0, e1, 0.008), gV(s0, e0, 0.008), gV(s1, e0, 0.008), gV(s1, e1, 0.008)], 0.045);
+      upSlab(ironMesh, [gV(s0, e1, 0.015), gV(s0, e0, 0.015), gV(s0 + fw, e0, 0.015), gV(s0 + fw, e1, 0.015)], 0.04);
+      upSlab(ironMesh, [gV(s1 - fw, e1, 0.015), gV(s1 - fw, e0, 0.015), gV(s1, e0, 0.015), gV(s1, e1, 0.015)], 0.04);
+      upSlab(ironMesh, [gV(s0, e0 + fw, 0.015), gV(s0, e0, 0.015), gV(s1, e0, 0.015), gV(s1, e0 + fw, 0.015)], 0.04);
+      upSlab(ironMesh, [gV(s0, e1, 0.015), gV(s0, e1 - fw, 0.015), gV(s1, e1 - fw, 0.015), gV(s1, e1, 0.015)], 0.04);
+      // Slotted cast-iron drainage panels (0.5 m square panels via mats.castIronGrate uv * vec2(2.0, 2.0)).
+      const ge0 = e0 + fw;
+      const ge1 = e1 - fw;
+      const gs0 = s0 + fw;
+      const gs1 = s1 - fw;
+      for (let i = 0; i < panels; i++) {
+        const ea = lerp(ge0, ge1, i / panels);
+        const eb = lerp(ge0, ge1, (i + 1) / panels);
+        const ua = (i / panels) * lengthAcross;
+        const ub = ((i + 1) / panels) * lengthAcross;
+        upQuadUV(
+          grateMesh,
+          gV(gs0, ea, 0.016),
+          gV(gs0, eb, 0.016),
+          gV(gs1, eb, 0.016),
+          gV(gs1, ea, 0.016),
+          [ua, 0.0],
+          [ub, 0.0],
+          [ub, 0.5],
+          [ua, 0.5],
         );
       }
     };
 
     // Mid-lane grate at s = 16 m.
-    buildDrainGrate(16.0, 0.0, 3.3, 0.38, 16);
+    buildDrainGrate(16.0, 0.0, 3.3, 0.38);
 
     // Paseo mouth grate at (27.15, 95.75), 4.0 x 0.45 m (IMG_2613, 3067).
     {
       const [gx, gz] = beachLane.mouth.grate.centre as P2;
       const [gs, gc] = toLocal(BEACH_LANE_FRAME, gx, gz);
-      buildDrainGrate(gs, -gc, beachLane.mouth.grate.length, beachLane.mouth.grate.width, 20);
+      buildDrainGrate(gs, -gc, beachLane.mouth.grate.length, beachLane.mouth.grate.width);
     }
 
-    // Pinkish-red terracotta Paseo join apron (s = 34.5..40 m, stepped below lane concrete to BEACH_LANE_LENGTH, flush beyond).
+    // Pinkish-red terracotta Paseo join apron: trimmed cleanly south of the mouth grate with a -0.020 m recessed
+    // under-lip (strictly below lane concrete & beachLaneConc) so zero orange sliver pokes through in X3K (IMG_2613).
     drapedStrip(
       terraMesh,
       BEACH_LANE_FRAME,
-      34.5,
+      34.95,
       BEACH_LANE_LENGTH,
       -5.5,
       6.5,
-      0.65,
-      1.5,
-      (x, z) => x3Y(x, z) - 0.002,
+      0.55,
+      0.85,
+      (x, z) => x3Y(x, z) - 0.020,
       (_s, _c, x, z) => [x, z],
     );
     drapedStrip(
@@ -1742,16 +1922,16 @@ export function buildX3Ground(
       40.0,
       -5.5,
       6.5,
-      1.0,
-      1.5,
-      (x, z) => x3Y(x, z) + 0.004,
+      0.85,
+      0.85,
+      (x, z) => x3Y(x, z) + 0.003,
       (_s, _c, x, z) => [x, z],
     );
     polygonEdgeSkirt(
       terraMesh,
-      [beachPt(34.5, 5.5), beachPt(34.5, -6.5), beachPt(40.0, -6.5), beachPt(40.0, 5.5)],
+      [beachPt(34.95, 5.5), beachPt(34.95, -6.5), beachPt(40.0, -6.5), beachPt(40.0, 5.5)],
       1.5,
-      (x, z) => x3Y(x, z) - 0.002,
+      (x, z) => x3Y(x, z) - 0.020,
       0.45,
     );
   }
@@ -1779,7 +1959,9 @@ export function buildX3Ground(
     ];
 
     // Drop skirt to x3Y - 0.35 everywhere inside or within 4 m of ANY road, car park, forecourt, beach lane,
-    // footway or plaza; blend smoothly over 4..8 m to -0.12 on the NW X3C backdrop and -0.10 on outer unpaved verges.
+    // footway or plaza; strictly -0.45 m (and capped to road datum) across the X3I west service frontage and
+    // X3J west forecourt so DEM spikes behind the tower / 90 MILES wall never poke through; blend smoothly
+    // over 4..8 m to -0.12 on the NW X3C backdrop and -0.10 on outer unpaved verges.
     const skirtY = (x: number, z: number): number => {
       let dPaved = Math.min(
         Math.max(0, distToPolyline(x, z, roadPts) - 3.2),
@@ -1795,8 +1977,30 @@ export function buildX3Ground(
       }
       const nwBlend = smooth(-112, -118, x) * smooth(-32, -38, z);
       const outerDrop = lerp(0.10, 0.12, nwBlend);
-      const drop = dPaved <= 4.0 ? 0.35 : lerp(0.35, outerDrop, smooth(4.0, 8.0, dPaved));
-      return x3Y(x, z) - drop;
+      let drop = dPaved <= 4.0 ? 0.35 : lerp(0.35, outerDrop, smooth(4.0, 8.0, dPaved));
+      let baseY = x3Y(x, z);
+
+      // Strictly -0.45 m drop across X3J west forecourt (x in [-15..12], z in [45..78])
+      // and X3I west/right service frontage under the 3-slit tower (serviceLocal s in [20..78], e in [-4..8]).
+      const [ss, se] = serviceLocal(x, z);
+      const inX3JWest = x >= -15 && x <= 12 && z >= 45 && z <= 78;
+      const inX3IWest = ss >= 20 && ss <= 78 && se >= -4 && se <= 8;
+      if (inX3JWest || inX3IWest) {
+        drop = Math.max(drop, 0.45);
+        if (inX3IWest || se <= 9.5) {
+          const [rx, rz] = servicePt(clamp(ss, 20, 74), 7.5);
+          baseY = Math.min(baseY, x3Y(rx, rz));
+        }
+      }
+
+      let y = baseY - drop;
+      // Keep south Paseo edge strictly below -2.0 m (and below -2.65 m at the beach-lane mouth) so the sea vista stays clear.
+      if (z >= 100 && x >= 10) {
+        y = Math.min(y, -2.65);
+      } else if (z >= 102.5 && x >= -60) {
+        y = Math.min(y, -2.05);
+      }
+      return y;
     };
 
     const p123N = cervantesPt(123, -6);
@@ -1947,6 +2151,42 @@ export function buildX3Ground(
         pushSeam(mid, b, om, o1, ym, yb, ym, tb);
       } else {
         pushSeam(a, b, o0, o1, ya, yb, ta, tb);
+      }
+    }
+  }
+
+  // =========================================================================
+  // 7. Sparkling Mediterranean Sea Horizon Backdrop (IMG_3105, X3I)
+  // =========================================================================
+  {
+    const seaMesh = batch(mats.sea);
+    const x0 = -120;
+    const x1 = 220;
+    const z0 = 106;
+    const z1 = 330;
+    const y0 = -2.6;
+    const y1 = 1.2;
+    const nx = 12;
+    const nz = 8;
+    for (let ix = 0; ix < nx; ix++) {
+      const xa = lerp(x0, x1, ix / nx);
+      const xb = lerp(x0, x1, (ix + 1) / nx);
+      for (let iz = 0; iz < nz; iz++) {
+        const za = lerp(z0, z1, iz / nz);
+        const zb = lerp(z0, z1, (iz + 1) / nz);
+        const ya = lerp(y0, y1, iz / nz);
+        const yb = lerp(y0, y1, (iz + 1) / nz);
+        upQuadUV(
+          seaMesh,
+          [xa, ya, za],
+          [xb, ya, za],
+          [xb, yb, zb],
+          [xa, yb, zb],
+          [xa, za],
+          [xb, za],
+          [xb, zb],
+          [xa, zb],
+        );
       }
     }
   }

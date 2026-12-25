@@ -15,7 +15,13 @@ import { LANES, laneProject, inRect, RECTS, DECK } from "./scene/site";
 import { bounds as evaBounds, evaViews } from "./areas/E2/views";
 import { bounds as jorgeBounds, jorgeViews } from "./areas/J2/views";
 import { coastBounds, coastViews } from "./areas/P2/views";
-import { MAIN_PARKING_RING, NORTH_ENTRANCE_RING, X3_SHADOW_BOUNDS, serviceLocal } from "./areas/X3/plan";
+import {
+  MAIN_PARKING_RING,
+  NORTH_ENTRANCE_RING,
+  X3_CARPARK_SHADOW,
+  X3_SOUTH_SHADOW,
+  serviceLocal,
+} from "./areas/X3/plan";
 import { findX3View, x3Views } from "./areas/X3/views";
 import { pointInPoly } from "./util/geom";
 
@@ -109,12 +115,25 @@ async function boot(): Promise<void> {
   camera.add(torch, torch.target);
 
   let heroShafts = START.shafts ?? 1;
-  let inX3Shadow = false;
+  let heroWarm = START.warm ?? 0;
+  let x3ShadowZone: 0 | 1 | 2 = 0;
   pipeline.viewEV = START.ev ?? 0;
   let skyState: SkyState = applyLook(store.value.time);
   const shadowBounds = () =>
-    eva ? evaBounds : jorge ? jorgeBounds : coast ? coastBounds : inX3Shadow ? X3_SHADOW_BOUNDS : undefined;
+    eva
+      ? evaBounds
+      : jorge
+      ? jorgeBounds
+      : coast
+      ? coastBounds
+      : x3ShadowZone === 1
+      ? X3_CARPARK_SHADOW
+      : x3ShadowZone === 2
+      ? X3_SOUTH_SHADOW
+      : undefined;
+  const wantSkyWarm = () => (x3ShadowZone > 0 && store.value.time === "golden" ? 0.85 : heroWarm);
   const applyTime = (): void => {
+    G.uSkyWarm.value = wantSkyWarm();
     skyState = applyLook(store.value.time);
     sun.color.copy(skyState.colour);
     sun.intensity = G.uSunIntensity.value;
@@ -165,17 +184,31 @@ async function boot(): Promise<void> {
 
   const player = new Player({ walkable: world.walkable, groundY: world.groundY });
   function updateSections(direct = false) {
-    const wantX3 =
+    const inX3 =
       !eva &&
       !jorge &&
       !coast &&
-      (inX3Shadow
+      (x3ShadowZone > 0
         ? player.x > -103 || player.z < -15
         : player.x > -95 || player.z < -25);
-    if (wantX3 !== inX3Shadow) {
-      inX3Shadow = wantX3;
-      fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, shadowBounds());
-      renderer.shadowMap.needsUpdate = true;
+    const wantZone: 0 | 1 | 2 = !inX3
+      ? 0
+      : x3ShadowZone === 2
+      ? player.z > 22 && player.x > -48
+        ? 2
+        : 1
+      : player.z > 28 && player.x > -42
+      ? 2
+      : 1;
+    if (wantZone !== x3ShadowZone) {
+      const prevInX3 = x3ShadowZone > 0;
+      x3ShadowZone = wantZone;
+      if (prevInX3 !== (wantZone > 0) && G.uSkyWarm.value !== wantSkyWarm()) {
+        applyTime();
+      } else {
+        fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, shadowBounds());
+        renderer.shadowMap.needsUpdate = true;
+      }
     }
     if (world.sections?.update(player.x, player.z, direct)) renderer.shadowMap.needsUpdate = true;
   }
@@ -190,7 +223,8 @@ async function boot(): Promise<void> {
     if (light) pipeline.viewEV = h.ev ?? 0;
     const el = h.sunEl ?? NaN;
     const az = h.sunAz ?? NaN;
-    const warm = light ? h.warm ?? 0 : G.uSkyWarm.value;
+    if (light) heroWarm = h.warm ?? 0;
+    const warm = light ? wantSkyWarm() : G.uSkyWarm.value;
     const sunChanged = !(Object.is(HERO_SUN.el, el) && Object.is(HERO_SUN.az, az)) || warm !== G.uSkyWarm.value;
     G.uSkyWarm.value = warm;
     if (light) {

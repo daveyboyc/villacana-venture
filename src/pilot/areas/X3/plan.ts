@@ -32,6 +32,12 @@ export const X3_BOUNDS = { x0: -125, x1: 36, z0: -86, z1: 103 };
 /** Shadow box used when the player is east of Cervantes s~105 so B0/Elena shadows never dilute. */
 export const X3_SHADOW_BOUNDS = { x0: -124, x1: 34, z0: -84, z1: 102 };
 
+/** Tighter northern/car-park X3 shadow box (Cervantes east, Main Car Park, north entrance, upper Picasso). */
+export const X3_CARPARK_SHADOW = { x0: -124, x1: -14, z0: -84, z1: 52 };
+
+/** Tighter southern X3 shadow box (lower Calle Pintor Picasso, bin store, substation, tower, forecourt, beach lane). */
+export const X3_SOUTH_SHADOW = { x0: -56, x1: 36, z0: 4, z1: 104 };
+
 // Long car-park wall frame: origin at south end (-35.7, 23.9), +s south-east along wall line.
 // In frameFrom, +across is (-az, ax) = SW (car-park side), so +east (road side) is -across.
 const [wallN, wallS] = carPark.wall.points as [P2, P2];
@@ -370,9 +376,9 @@ export function x3Walk(x: number, z: number): boolean {
     ok = true;
   }
 
-  // 6. Picasso beach lane roadway + west footway stopping cleanly at Paseo mouth grate
+  // 6. Picasso beach lane roadway + west footway stopping cleanly at Paseo mouth grate & apron
   const [bs, be] = beachLocal(x, z);
-  if (!ok && bs >= -1.5 && bs <= BEACH_LANE_LENGTH + 1.2 && be >= -2.7 && be <= 1.45) {
+  if (!ok && bs >= -1.5 && bs <= BEACH_LANE_LENGTH + 2.5 && be >= -2.7 && be <= 1.65) {
     ok = true;
   }
 
@@ -400,11 +406,21 @@ export function x3Walk(x: number, z: number): boolean {
     if (Math.hypot(x - px, z - pz) < 0.85) return false;
   }
 
-  // Bin yard, gatehouse, formal parterre bed, parked cars, beach-lane bollard
+  // Bin yard, gatehouse, formal parterre bed, parked cars, X3I service dumpsters, beach-lane bollard
   if (pointInPoly(x, z, BIN_YARD_RING)) return false;
   if (pointInPoly(x, z, GATEHOUSE_RING)) return false;
   if (pointInPoly(x, z, PARTERRE_RING)) return false;
   if (inParkedCar(x, z)) return false;
+  for (const [dx0, dz0] of [
+    [-10.1, 49.2],
+    [-9.1, 50.6],
+  ] as P2[]) {
+    const rx = x - dx0;
+    const rz = z - dz0;
+    const along = rx * WALL_FRAME.ax + rz * WALL_FRAME.az;
+    const across = -rx * WALL_FRAME.az + rz * WALL_FRAME.ax;
+    if (Math.abs(along) < 0.78 + 0.28 && Math.abs(across) < 0.56 + 0.28) return false;
+  }
   if (Math.hypot(x - BEACH_BOLLARD[0], z - BEACH_BOLLARD[1]) < 0.48) return false;
 
   return true;
