@@ -63,7 +63,7 @@ export function addRampSteps(scene: THREE.Scene, reference: BoundaryReference): 
     // instead of a lane ("landing": "ground") finishes level with it.
     const top = [foot[0] + up[0] * steps.end, foot[1] + up[1] * steps.end] as const;
     const onGround = (steps as { landing?: string }).landing === "ground";
-    const totalRise = onGround ? siteY(...top) - base : rise(f);
+    const totalRise = (onGround ? siteY(...top) : roadHeight(road, ...top).height + siteY(...top)) - base;
     const bottom = (onGround ? siteY(...foot) : base) - FOOT_SKIRT;
     const width = steps.across[1] - steps.across[0], mid = (steps.across[0] + steps.across[1]) / 2;
     const yaw = Math.atan2(up[0], up[1]);

@@ -1,3 +1,4 @@
+import { laneDrop } from "./lane-level";
 import streetDressing from "../data/dali_street.json";
 import daliFrontagesData from "../data/dali_frontages.json";
 import {outsideLanePaving} from "./middle-pool-lane-frontages";
@@ -34,7 +35,8 @@ export function roadHeight(road: BoundaryReference["roads"][number], x: number, 
       height = (road.heights?.[i] ?? 0.27) * (1 - t) + (road.heights?.[i + 1] ?? 0.27) * t;
     }
   }
-  return { height, distance };
+  // Lanes with their own heights keep them; the rest follow data/lane_levels.json, as the drawn paving does.
+  return { height: road.heights ? height : height - laneDrop(x, z), distance };
 }
 
 export function referenceGroundHeight(reference: BoundaryReference, x: number, z: number): number {
