@@ -59,10 +59,10 @@ up to 5 m to each side, 0.4-0.5 m under the survey beside the oleander bed. A fl
 at the pool path, not 1.65 m behind it, and `middle-pool-nw-hedge-bed` is the white wall and hedge
 from them to the pergola gate (IMG_2332, 2331, 2713).
 
-Paths are drawn 0.27-0.29 m over their surveyed ground across the resort (`src/boundaries.ts`), while
-lawns, patios and pool decks lie on it. So the planter top is 0.9 m over the datum, and the
-north-west steps (`"landing": "ground"`) finish level with the patio with low 0.09 m risers. Open as
-`paths-drawn-above-ground`; closing it touches every lane and needs its own task.
+Paths around this pool are drawn at their surveyed level, about level with the pool deck (IMG_2713,
+IMG_2332), since `data/lane_levels.json` lowers the lane paving by 0.21 m here and blends it back over
+2.2 m at the gates. Elsewhere lanes are still drawn 0.27 m over the ground (`src/boundaries.ts`), with
+kerbs, walls and gates set to that height: `paths-drawn-above-ground` stays open for the other areas.
 
 Still open: the drawn ground is up to about 0.3 m under the survey within 1-2 m of these walls, where
 a 2 m grid smooths the drop, and 0.4 m on the south-west ramp, which fits the 1.4 m position question
