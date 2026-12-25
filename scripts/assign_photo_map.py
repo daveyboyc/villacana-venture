@@ -439,7 +439,7 @@ def features(s):
         add('plain_fronts.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['trust'],evidence=f['evidence'],points=[f['from'],f['to']])
     # Front gardens and facade details across the north pool (data/north_pool_frontages.json, src/north-pool-frontages.ts).
     fr=json.loads((ROOT/'data/north_pool_frontages.json').read_text())
-    for f in fr['furniture']+fr['climbers']:
+    for f in fr['furniture']+fr['climbers']+fr['frontDoors']:
         add('north_pool_frontages.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['note'],evidence=f['evidence'],points=[f['at']])
     for f in fr['awnings']:
         add('north_pool_frontages.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['note'],evidence=f['evidence'],points=f['wall'])

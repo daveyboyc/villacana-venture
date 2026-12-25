@@ -1312,9 +1312,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "ground_plan_north_pool.json:north-pool-patio-front-paving",
    "ground_plan_north_pool.json:north-pool-lawn",
    "backdrop.json:aerial-trees",
-   "pool_decks.json:north-deck"
+   "raised_terraces.json:north-pool-gateway-patio"
   ],
   "subject": "The north pool garden below the roof",
   "headingOff": 60
@@ -1369,7 +1370,8 @@
   "looksAtFeatures": [
    "ground_plan_north_pool.json:north-pool-lawn",
    "backdrop.json:aerial-trees",
-   "pool_decks.json:north-deck"
+   "pool_decks.json:north-deck",
+   "ground_plan_north_pool.json:north-pool-patio-front-paving"
   ],
   "subject": "The north pool garden and path below the roof"
  },
@@ -26336,9 +26338,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
    "elena_lane_paving.json:elena-north-three-column",
-   "street:elena-north",
-   "ground_plan_north_pool.json:calle-isabel-crazy-paving"
+   "street:elena-north"
   ]
  },
  {

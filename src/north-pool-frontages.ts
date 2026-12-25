@@ -12,8 +12,8 @@ import type { Vec2 } from "./types";
  * Front gardens and facade details of the houses across the north pool from the roof station
  * (data/north_pool_frontages.json): white patio furniture and parasols, awnings on the house walls,
  * bougainvillea climbing them, pool showers, inspection hatches/covers, garden bollards, rooftop
- * water tanks, flowering shrubs and the white arch over the alley mouth. The arch is structure and
- * shows in Layout; the rest is detail and shows with Show details.
+ * water tanks, flowering shrubs, the white arch over the alley mouth and arched patio doors beside the
+ * Elena gateway. The arch and the doors are structure and show in Layout; the rest is detail and shows with Show details.
  */
 
 type Furniture = { id: string; kind: string; at: number[]; turn?: number; count?: number; seats?: number; open?: boolean; colour?: string; height?: number; size?: number };
@@ -21,6 +21,7 @@ type Awning = { id: string; wall: number[][]; out: number[]; height: number; dep
 type Climber = { id: string; at: number[]; height: number; spread: number; from?: number };
 type Gate = { id: string; at: number[]; along: number[]; width: number; height: number; wall: number; rise: number; colour: string };
 type Arch = { id: string; from: number[]; to: number[]; height: number; rise: number; depth: number; style?: "arch" | "canopy" };
+type FrontDoor = { id: string; at: number[]; out: number[]; width: number; height: number; rise: number; leaves: "glazed" | "louvred"; surround?: number; hood?: number; lanterns?: number[] };
 type Shower = { id: string; at: number[]; turn?: number };
 type RoofFixture = { id: string; kind: string; at: number[]; height: number; turn?: number };
 type Hatch = { id: string; at: number[]; size: number[]; turn?: number };
@@ -167,9 +168,80 @@ function awning(a: Awning): THREE.Group {
   return g;
 }
 
-/** Structure: the white arch over the alley mouth and the patio gates (Layout and Show details). */
+/** The front of a segmental-arched opening: `width` wide, `height` to the crown, the arch `rise` high. */
+function archedFront(width: number, height: number, rise: number, depth: number): THREE.ExtrudeGeometry {
+  const half = width / 2, r = (half * half + rise * rise) / (2 * rise), th = Math.asin(half / r), shape = new THREE.Shape();
+  shape.moveTo(half, 0); shape.lineTo(half, height - rise);
+  shape.absarc(0, height - r, r, Math.PI / 2 - th, Math.PI / 2 + th, false);
+  shape.lineTo(-half, 0);
+  return new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 16 });
+}
+
+/** A door's frame on its wall: x to the right seen from outside, z out of the wall, y from the floor it stands on. */
+function doorGroup(d: FrontDoor, name: string): THREE.Group {
+  const g = new THREE.Group(); g.name = name; g.userData.noDrape = true;
+  // The drawn floor lies 0.06 m over floorY, as raised terraces and the open ground are drawn.
+  g.position.set(d.at[0], floorY(d.at[0] + d.out[0] * 0.4, d.at[1] + d.out[1] * 0.4) + 0.06, d.at[1]);
+  g.rotation.y = Math.atan2(d.out[0], d.out[1]);
+  return g;
+}
+
+/** Structure: wide arched double doors standing on the patio floor (IMG_3167, IMG_3169, IMG_3170). */
+function addFrontDoors(scene: THREE.Scene, plaster: THREE.Material): void {
+  const timber = new THREE.MeshStandardMaterial({ color: "#4a2d1f", roughness: 0.75 }), slat = new THREE.MeshStandardMaterial({ color: "#5b3a29", roughness: 0.75 });
+  const glass = new THREE.MeshStandardMaterial({ color: "#26333a", roughness: 0.15, metalness: 0.4 });
+  for (const d of data.frontDoors as FrontDoor[]) {
+    const g = doorGroup(d, d.id), border = d.surround ?? 0.08, spring = d.height - d.rise, leaf = d.width / 2;
+    g.userData.structural = true;
+    const add = (mesh: THREE.Mesh) => { mesh.castShadow = mesh.receiveShadow = true; g.add(mesh); };
+    // A white border stands proud of the wall, so the timber inside it reads as set back.
+    const frame = archedFront(d.width + 2 * border, d.height + border, d.rise, 0.1), rim = new THREE.Mesh(frame, plaster);
+    const back = new THREE.Mesh(archedFront(d.width, d.height, d.rise, 0.105), timber);
+    add(rim); add(back);
+    // Each leaf: louvres in two panels, or a pane, below the arch.
+    const slats: THREE.Matrix4[] = [];
+    for (const side of [-1, 1]) {
+      const x = side * leaf / 2, w = leaf - 0.16;
+      if (d.leaves === "glazed") { add(box(w, spring - 0.28, 0.012, glass, x, (spring + 0.18) / 2 - 0.02, 0.11)); continue; }
+      for (const [y0, y1] of [[0.12, spring * 0.48], [spring * 0.54, spring - 0.02]])
+        for (let y = y0; y < y1; y += 0.075) slats.push(new THREE.Matrix4().compose(new THREE.Vector3(x, y, 0.112), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.5), new THREE.Vector3(w, 0.055, 0.012)));
+    }
+    if (slats.length) {
+      const louvres = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), slat, slats.length);
+      slats.forEach((m, i) => louvres.setMatrixAt(i, m)); louvres.computeBoundingSphere(); g.add(louvres);
+    }
+    add(box(0.05, spring, 0.03, slat, 0, spring / 2, 0.115));
+    scene.add(g);
+  }
+}
+
+/** Details on those doors: the curved white moulding over one, and the white wall lanterns beside them. */
+function addFrontDoorDetails(scene: THREE.Scene): void {
+  const plaster = plasterMaterial("#fbf8ef"), metal = white(), pane = new THREE.MeshStandardMaterial({ color: "#8d8f88", roughness: 0.4 });
+  for (const d of data.frontDoors as FrontDoor[]) {
+    const g = doorGroup(d, d.id + "-fittings");
+    if (d.hood) for (const [k, out] of [[0, 0.09], [1, 0.15]]) {
+      // Two stepped courses of one thin curved band, resting on the border.
+      const half = d.hood / 2 + k * 0.05, r = (half * half + d.rise * d.rise) / (2 * d.rise), th = Math.asin(half / r);
+      const shape = new THREE.Shape(), cy = d.height + (d.surround ?? 0.08) + 0.12 + k * 0.07 - r;
+      shape.absarc(0, cy, r, Math.PI / 2 - th, Math.PI / 2 + th, false);
+      shape.absarc(0, cy, r + 0.07, Math.PI / 2 + th, Math.PI / 2 - th, true);
+      const band = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: out, bevelEnabled: false, curveSegments: 16 }), plaster);
+      band.castShadow = band.receiveShadow = true; g.add(band);
+    }
+    for (const x of d.lanterns ?? []) {
+      g.add(box(0.05, 0.05, 0.12, metal, x, 1.72, 0.06), box(0.13, 0.26, 0.13, pane, x, 1.62, 0.13), box(0.17, 0.035, 0.17, metal, x, 1.48, 0.13), box(0.17, 0.035, 0.17, metal, x, 1.76, 0.13));
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(box(0.025, 0.28, 0.025, metal, x + sx * 0.065, 1.62, 0.13 + sz * 0.065));
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.1, 4), metal); cap.rotation.y = Math.PI / 4; cap.position.set(x, 1.825, 0.13); g.add(cap);
+    }
+    scene.add(g);
+  }
+}
+
+/** Structure: the white arch over the alley mouth, the patio gates and the arched patio doors (Layout and Show details). */
 export function addNorthPoolFrontageStructure(scene: THREE.Scene): void {
   const plaster = plasterMaterial("#fbf8ef");
+  addFrontDoors(scene, plaster);
   // Brown plank gates in the patio walls' openings, each under a white capping that rises over it.
   for (const g of data.gates as Gate[]) {
     const [x, z] = g.at, base = siteY(x, z);
@@ -268,6 +340,7 @@ function shrubCluster(s: Shrub): THREE.Group {
 
 /** Details: furniture, parasols, awnings, climbers, pool showers, hatches, covers, bollards, roof tanks and shrubs (Show details only). */
 export function addNorthPoolFrontageDetails(scene: THREE.Scene): void {
+  addFrontDoorDetails(scene);
   const m = white(), canvas = new THREE.MeshStandardMaterial({ color: "#e9e7df", roughness: 0.9, side: THREE.DoubleSide });
   const steel = new THREE.MeshStandardMaterial({ color: "#d7dde0", roughness: 0.3, metalness: 0.85 });
   const darkMetal = new THREE.MeshStandardMaterial({ color: "#2d3033", roughness: 0.65, metalness: 0.35 });

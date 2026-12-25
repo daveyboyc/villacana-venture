@@ -203,7 +203,8 @@
    "spread": 2.6,
    "note": "Magenta bougainvillea rising above the south-east patio wall near its white pier (IMG_2206 x 640-860, y 670-780): on the wall's plane through the solved camera it stands 3.0-4.4 m up, above the 2.9 m wall top, so it grows inside the patio behind the wall.",
    "evidence": ["IMG_2206.jpg", "IMG_2208.jpg"]
-  }
+  },
+  {"id": "gateway-patio-climber", "at": [-162.01, 29.55], "height": 3.8, "spread": 2.2, "from": 0, "note": "Old woody climber with a few magenta bracts trained up the wall left of the arched doors beside the gateway (IMG_3170, IMG_3167, IMG_3169); mostly bare in winter. Spread and height by eye.", "evidence": ["IMG_3170.jpg", "IMG_3167.jpg"]}
  ],
  "arches": [
   {
@@ -249,6 +250,10 @@
    "note": "Brown plank gate in the east patio wall (IMG_2206 x 695-735), under a raised capping; on the wall's plane through the solved camera it measures 0.88 m wide with its foot at the ground.",
    "evidence": ["IMG_2206.jpg", "IMG_2208.jpg"]
   }
+ ],
+ "frontDoors": [
+  {"id": "gateway-patio-door-east", "at": [-163.49, 30.49], "out": [-0.5342, -0.8454], "width": 1.75, "height": 2.05, "rise": 0.28, "leaves": "glazed", "note": "Wide arched double doors in the bay beside the gateway, standing on the patio floor: glazed brown leaves set back in the wall behind folded louvred shutters (IMG_3170, IMG_3167). Position and width read 1.3-3.05 m and 3.3 m along the front in two unsolved fits; height estimated at 2.05 m.", "evidence": ["IMG_3170.jpg", "IMG_3167.jpg", "IMG_3169.jpg"], "lanterns": [-1.25, 1.3]},
+  {"id": "gateway-patio-door-west", "at": [-167.08, 32.76], "out": [-0.5342, -0.8454], "width": 1.7, "height": 2.05, "rise": 0.22, "leaves": "louvred", "surround": 0.2, "hood": 2.15, "note": "Wide arched double doors with brown louvred shutters under a curved white moulding, a white lantern each side, in the second bay from the gateway below the paired arched windows (IMG_3169, IMG_3167). Position and width read through two unsolved fits that agree to about 0.2 m; height estimated at 2.05 m.", "evidence": ["IMG_3169.jpg", "IMG_3167.jpg"], "lanterns": [-1.55, 1.55]}
  ],
  "replacesGardenWalls": [
   {
