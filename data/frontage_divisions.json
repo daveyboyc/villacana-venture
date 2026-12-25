@@ -337,12 +337,12 @@
    "name": "Front-door approach between lawns",
    "ring": [
     [
-     -148.029,
-     68.365
+     -147.943,
+     68.319
     ],
     [
-     -148.491,
-     67.592
+     -148.418,
+     67.553
     ],
     [
      -152.525,
@@ -359,7 +359,7 @@
     "IMG_2330.jpg",
     "ELENA-ROOF-2026-11-17.jpg"
    ],
-   "trust": "Surface type and white edging supported by listed ground photos; extent traced approximately from satellite/registry context, not a property survey 26 October material recheck: plain square tiles on this approach align with the south Elena grid; UVs share lane axes/phase while the existing path ring/level remain unchanged. Grid origin/pitch fit the model and are not survey measurements. 17 November 2026: east end carried to the measured lane kerb and west end to the face of the moved west wall at its lawn door (task elena-junction-lawns-roof); its sides are unchanged. 25 December 2026: raised to the lane tiles' drawn height (0.27 m over the ground, was 0.025 m). IMG_2260 and IMG_2263 show the path running level off the lane, with its kerbs turning the corners at one height.",
+   "trust": "Surface type and white edging supported by listed ground photos; extent traced approximately from satellite/registry context, not a property survey 26 October material recheck: plain square tiles on this approach align with the south Elena grid; UVs share lane axes/phase while the existing path ring/level remain unchanged. Grid origin/pitch fit the model and are not survey measurements. 17 November 2026: east end carried to the measured lane kerb and west end to the face of the moved west wall at its lawn door (task elena-junction-lawns-roof); its sides are unchanged. 25 December 2026: raised to the lane tiles' drawn height (0.27 m over the ground, was 0.025 m). IMG_2260 and IMG_2263 show the path running level off the lane, with its kerbs turning the corners at one height. The lane end was then carried about 0.09 m to the lane's edging, closing a slot: IMG_2260, IMG_2263 and IMG_2330 show the path running flush off the lane.",
    "status": "photo-backed type; approximate extent",
    "lift": 0.27
   }
