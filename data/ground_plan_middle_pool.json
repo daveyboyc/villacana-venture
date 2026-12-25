@@ -229,15 +229,16 @@
      "kind": "hedge",
      "side": "left",
      "span": [
-      14.2,
+      15.0,
       20.9
      ],
      "height": 0.85,
      "width": 0.9,
-     "note": "Clipped hedge standing against the path from the end of the low white wall to the east gate (IMG_2505, IMG_2679). Height and depth by eye; its last part by the gate is hidden in both photos.",
+     "note": "Clipped hedge standing against the path towards the east gate (IMG_2505, IMG_2679). It starts about a metre past the end of the low white wall: IMG_2194 shows open grass between them, with a house door behind; in IMG_2505 and IMG_2679 the hedge hides that opening. Height, depth and the opening's width by eye; its last part by the gate is hidden in both photos.",
      "evidence": [
       "IMG_2505.jpg",
-      "IMG_2679.jpg"
+      "IMG_2679.jpg",
+      "IMG_2194.jpg"
      ],
      "line": 0
     }

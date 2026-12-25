@@ -65,7 +65,8 @@ about 1.5 m too far from it. Evidence: the forked paths and triangular lawn on t
 its water lies on the registry pool; a joint camera fit of IMG_2331 and IMG_2714 on the pool deck edge; the raw 1 m
 laser survey, which falls smoothly from 0.69 m at the gate to 0.11 m by the planter on the new line. Good to about
 0.7 m, so this is not a measured placement. A photo from just outside the gate looking in would tighten it.
-The north hedge now runs unbroken from the gate to the wall, and on from the wall to the east gate
+The north hedge now runs from the gate to the wall, and from about a metre past the wall to the east gate. IMG_2194
+shows open grass in between, in front of a house door; stone runs into it from the path and is not built yet
 (`data/ground_plan_middle_pool.json`, with the triangular lawn and the stone path). The hedge bed ends flush against the steps (IMG_2331).
 Open: faint dark hatching shows close up on the path at the foot of the steps (nothing overlaps there; cause not found).
 
