@@ -1432,6 +1432,42 @@
       "radius": 6,
       "since": "2026-12-24",
       "status": "open"
+    },
+    {
+      "id": "elena-walkway-east-bays",
+      "area": "elena",
+      "at": [
+        -157.9,
+        40.3
+      ],
+      "look": [
+        -157.4,
+        38.0
+      ],
+      "ask": "Inside the CALLE ELENA 18-36 walkway, stand between the two doorways nearest the lane and photograph each one straight on, floor to ceiling. Then one photo from the lane end looking along the walkway with the whole ceiling in frame.",
+      "why": "task elena-tunnel-structure-correction: the doors at the back of the two east bays are in no photo, and the ceiling height needs a check",
+      "priority": 1,
+      "radius": 3,
+      "since": "2026-12-25",
+      "status": "open"
+    },
+    {
+      "id": "elena-walkway-west-gates",
+      "area": "elena",
+      "at": [
+        -162.8,
+        43.1
+      ],
+      "look": [
+        -167.5,
+        45.7
+      ],
+      "ask": "From under the walkway's west arch, photograph the paired 36 / 34 gates and the paving in front of them. Then stand at the gates and photograph back to the arch.",
+      "why": "task elena-tunnel-structure-correction: how far the gates stand from the arch, and where the hedge beds end",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-25",
+      "status": "open"
     }
   ]
 }

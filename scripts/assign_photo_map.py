@@ -113,10 +113,16 @@ def features(s):
     walkway=json.loads((ROOT/'data/elena_walkway.json').read_text()) # covered walkway details: steps, ramp, floor, doors
     wf=walkway['frame'];wl=walkway['level'];hw=wf['halfWidth'];wlen=wf['length']
     wp=lambda a,b:[round(wf['origin'][0]+wf['along'][0]*a+wf['across'][0]*b,2),round(wf['origin'][1]+wf['along'][1]*a+wf['across'][1]*b,2)]
-    top,ramp,split=wl['risers'][-1],wl['rampLength'],wl['rampAcross'][0]
-    add('elena_walkway.json:elena-walkway-floor','Calle Elena covered walkway · patterned floor and pebble mat','reference feature','photo-supported material; estimated extents and level',evidence=walkway['evidence'],ring=[wp(top,-hw),wp(wlen,-hw),wp(wlen,hw),wp(ramp,hw),wp(ramp,split),wp(top,split)])
-    add('elena_walkway.json:elena-walkway-steps-ramp','Calle Elena covered walkway · portal steps and red studded ramp','reference feature','photo-supported arrangement; estimated rise, treads and ramp length',evidence=walkway['evidence'],ring=[wp(0,-hw),wp(top,-hw),wp(top,split),wp(ramp,split),wp(ramp,hw),wp(0,hw)])
-    add('elena_walkway.json:elena-walkway-wall-details','Calle Elena covered walkway · tile signs, doors, hatch and lantern','reference feature','photo-supported details; positions along the walls estimated',evidence=walkway['evidence'],points=[wp(x['along'],x['side']*hw) for x in [*walkway['signs'],walkway['hatch'],*walkway['doors']]])
+    wm=walkway['measured'];wo=wm['portal'];hw=wm['walls']['halfWidth'] # what the photos show, measured together
+    top,ramp,split=wo['risers'][-1],wo['rampLength'],wo['split']
+    cited=lambda *nodes:sorted({p for n in nodes for p in n['evidence']})
+    add('elena_walkway.json:elena-walkway-floor','Calle Elena covered walkway · patterned floor and pebble mat','reference feature','measured from photos solved together; registry position and overall scale estimated',evidence=cited(wm['floor'],wm['pebbleMat']),ring=[wp(top,-hw),wp(wlen,-hw),wp(wlen,hw),wp(ramp,hw),wp(ramp,split),wp(top,split)])
+    add('elena_walkway.json:elena-walkway-steps-ramp','Calle Elena covered walkway · portal steps, ledges and red studded ramp','reference feature','measured from photos solved together; registry position and overall scale estimated',evidence=cited(wo),ring=[wp(0,-hw),wp(top,-hw),wp(top,split),wp(ramp,split),wp(ramp,hw),wp(0,hw)])
+    ws=wm['sides'];wd=[(sum(x['along'])/2,s['side'],x) for s in ws for x in [s['doubleDoor'],s['window'],*s['niches']]]+[(sum(wm['streetSign']['along'])/2,wm['streetSign']['side'],wm['streetSign'])]
+    add('elena_walkway.json:elena-walkway-wall-details','Calle Elena covered walkway · walls, arches, entrance bays, doors, windows and signs','reference feature','measured from photos solved together; the two east bay doors are inferred; registry position and overall scale estimated',evidence=cited(wm['walls'],wm['arches'],*[x for _,_,x in wd]),points=[wp(a,s*hw) for a,s,_ in wd])
+    we=[(s['side'],n) for s in ws for n in s['niches'] if n['door']=='inferred']
+    add('elena_walkway.json:elena-walkway-east-bay-doors','Calle Elena covered walkway · doors at the back of the two east bays','reference feature','inferred: bays photographed, doors assumed to match the west ones',evidence=cited(*[n for _,n in we]),points=[wp(sum(n['along'])/2,s*(hw+n['depth'])) for s,n in we])
+    add('elena_walkway.json:elena-walkway-court-beds','Calle Elena covered walkway · hedges and white kerbs beyond the west arch','reference feature','photographed hedges; bed lengths and depths estimated',evidence=wm['courtBeds']['evidence'],points=[wp(sum(b['along'])/2,sum(b['across'])/2) for b in wm['courtBeds']['beds']])
     east=json.loads((ROOT/'data/elena_east_patios.json').read_text()) # issue #38
     for f in [*east['walls'],east['pergola']]:
         add('elena_east_patios.json:'+f['id'],f['name'],'reference feature','authored photo/map interpretation',evidence=f['evidence'],**{k:f[k] for k in ('ring','points') if k in f})

@@ -1084,12 +1084,20 @@
       "task": "elena-tunnel-structure-correction",
       "status": "open",
       "requests": [],
-      "description": "Covered walkway on Calle Elena: from the same camera (H1) the original Afterlight pilot shows recessed doorways with tiled sills, small side windows, white kerbs along both edges, a polished floor and full potted shrubs, as in IMG_2518, IMG_2519, IMG_2202 and IMG_2255. The 3D model has flat side walls with doors on them, no windows, blue-grey edges and sparse pots. Use the pilot as a guide to what is missing and the photos as the evidence. Noted by Dave, 25 December 2026.",
+      "description": "Covered walkway on Calle Elena. Reported 25 December 2026: from the same camera (H1) the original Afterlight shows recessed doorways with tiled sills, small side windows, white kerbs, a polished floor and full potted shrubs, as in IMG_2518, IMG_2519, IMG_2202 and IMG_2255, and the 3D model did not. The model has since been rebuilt from ten photos solved together: plaster walls with the raised, white-faced door recesses, four deep entrance bays, two panelled double doors, two shuttered windows with red sills, arches on piers, side ledges, offset tile floor, flower pebble mat, lantern, full pots and the hedges beyond. Stays open until an independent verifier has compared it with the photos. Known differences: ceiling 0.23 m lower than photographed, the two east bay doors are assumed, and the 34/36 gates measure about 3.5 m further away than modelled.",
       "sources": [
+        "IMG_2202.jpg",
+        "IMG_2203.jpg",
+        "IMG_2255.jpg",
+        "IMG_2459.jpg",
         "IMG_2518.jpg",
         "IMG_2519.jpg",
-        "IMG_2202.jpg",
-        "IMG_2255.jpg"
+        "IMG_2520.jpg",
+        "IMG_2537.jpg",
+        "IMG_2689.jpg",
+        "IMG_2690.jpg",
+        "IMG_2691.jpg",
+        "IMG_2692.jpg"
       ],
       "features": [
         "building:6265201UF1366N_part5"

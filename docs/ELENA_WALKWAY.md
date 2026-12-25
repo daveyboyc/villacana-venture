@@ -1,45 +1,51 @@
-# Calle Elena covered walkway: portal steps, floor, signs, doors
+# Calle Elena covered walkway
 
-Task `elena-walkway-details` (Inspect-view detail, 4 Nov 2026). Data `data/elena_walkway.json`, module
-`src/elena-walkway.ts`, check `scripts/check_elena_walkway.py`, renders `docs/reviews/elena-walkway-details/`.
+Task `elena-tunnel-structure-correction` (25 Dec 2026), after `elena-walkway-details` (4 Nov 2026). Data
+`data/elena_walkway.json`, module `src/elena-walkway.ts` with its pictures in `src/elena-walkway-canvas.ts`, check
+`scripts/check_elena_walkway.py`. The item-by-item inventory and the before and after images are in
+`docs/reviews/elena-walkway-standard/`; `docs/reviews/elena-walkway-details/` holds the November renders.
 
-The registry strip `6265201UF1366N_part5` was a plain 2.6 m headroom bridge with open lane ground under it.
-Photographs of the covered walkway (IMG_2456, 2457, 2459, 2518-2520, 2689-2691) show what is under it. The
-registry footprint, its side walls (the neighbouring blocks) and the roof above are unchanged.
+## Two sets of numbers in the data file
 
-## What is built (and how sure)
+- `measured` is what the photos show, measured together. The 3D model, the map and the check read it.
+- `level`, `arches`, `pebbleMat`, `doors`, `signs`, `hatch`, `lantern` and `kerb` are November's single-photo
+  estimates. The original Afterlight (`src/pilot/`) still reads them, so they are unchanged. The model takes only the
+  0.40 m rise from them. Move Afterlight to `measured` when that area is finished there, then delete the old fields.
 
-| Detail | From | Status |
-| --- | --- | --- |
-| Three white-nosed steps and a red studded rubber ramp at the east (lane) portal, floor 0.40 m above the lane | IMG_2459, 2518, 2689, 2519 | Arrangement photographed (steps on the south share, ramp on the north). Three risers, not the two the earlier levels note read; rise, tread depth (0.5 m) and ramp length (1.65 m) estimated against 0.24 m tiles |
-| Floor: offset terracotta with blue-and-white insert tiles, level from the top riser to the west arch | IMG_2519, 2520, 2690, 2547 | Pattern re-used from the Silvia photographs (same family: IMG_2190/2191); tile pitch 0.24 m estimated |
-| Pebble mosaic mat between the two double doors | IMG_2519, 2520, 2457, 2690 | Present and roughly 1 m square; position along the walkway estimated, motif only suggested |
-| CALLE ELENA 18 36 tile sign, CASA WILKES plaque, AGUA POTABLE hatch on the north wall | IMG_2518, 2689 | Text and colours photographed; sizes and heights estimated; positions along the wall estimated |
-| Two brown panelled double doors (north and south walls), white wall kerb strips | IMG_2519, 2691, 2459 | Present; positions along the walls from perspective, estimated. Flat doors on the existing walls, no recess |
-| Round arches at both ends (spandrel plates above a full-width opening) | IMG_2456, 2519, 2690 | Form photographed; the piers and imposts are not modelled |
-| White ceiling; hanging lantern (Details only) | IMG_2690, 2519, 2547 | One lantern, position estimated |
+## How it was measured
 
-Details (`?details=1`) adds only the lantern; everything else is part of the plain Layout view because it is
-floor level and wall furniture rather than scattered decoration.
+Ten photos (IMG_2203, 2255, 2459, 2518, 2519, 2520, 2537, 2538, 2689, 2690) were solved together from 207 shared
+points: 4.5 px rms at 1200 x 1600, and 1 to 3 cm between neighbouring features. The solution has no scale of its own.
+The one used gives doors 2.06 m high, 0.198 m tiles and a 9.17 m walkway against the registry's 9.05 m. It could be
+about 4 % out. The registry strip itself is 1 to 1.5 m uncertain. This is not a placement approval.
 
-## Walking
+## What is built
 
-Nothing here is solid. The player stands on the visible floor (`elenaWalkwayGroundOffset` is added to the walk
-ground like the other step flights, risers 0.133 m against the 0.45 m ground step), so the walkway is still
-open end to end; the only change to Walk is that the ground rises with the steps/ramp by 0.40 m.
+Everything is structure, shown in Layout, unless marked "Details".
 
-## Not built / open
+| Part | Status |
+| --- | --- |
+| Plaster walls 2.80 m apart inside the 3.2 to 3.4 m registry strip | measured |
+| Three steps, side ledges, red studded ramp | measured; rise kept at 0.40 m (photos 0.43 m) |
+| Offset tile floor with round crests and a panel of mixed motifs, plain border rows | measured pattern, motifs redrawn |
+| Pebble mat with ring and six-petal flower | measured |
+| Raised tiled door recess with white face, both sides | measured |
+| Two double doors | measured |
+| South-west and north-west entrance bays with arched single doors; number 22 on the north-west | measured |
+| South-east and north-east entrance bays | bay measured, door inferred |
+| Two shuttered windows with red sills | measured |
+| Arches on piers with plinth and impost | opening measured, projections estimated |
+| Street sign, blank house-name tiles, hatches, floor covers | measured |
+| Lantern, door mats, switches, vents, warning triangle, pot foliage (Details) | measured; mat patterns simplified |
+| Hedges and white kerbs beyond the west arch (Details) | path edge measured, beds estimated |
 
-- The arched single brown door with barred grille and brass knob (IMG_2692, IMG_2813): which wall, where.
-- Recessed door bays, louvred windows, the stepped piers and imposts at both arches, the second pebble mat
-  (IMG_2547 shows one at another passage), the west end beyond the arch (private 36/34 gates already built).
-- Photographed dimensions are not surveyed. The camera pins of these photos are about +/-6 m and the model
-  frame comes from the registry strip, which sits about 1-1.5 m off the laser survey. The renders are hand-set
-  cameras (unsolved starting poses), so they resemble the photographs but do not line up pixel for pixel.
-- IMG_2541-2547 show the separate Cervantes to Eva inner walk-through (passage `likely`). Its floor, doors and
-  lantern are the same kit; only the Elena walkway is built here.
-- The Elena/Cervantes junction details of IMG_2540/2511 (two grey stone inset slabs in the Cervantes paving, the
-  CALLE ELENA tile sign on the lawn kerb wall) are not built.
+The neighbouring houses `part3` and `part4` have holes drawn in their walkway walls for the bays and windows
+(`openElenaWalkwayWalls`). Their footprints, roofs and collision do not change. Nothing in the walkway is solid.
 
-No placement approval is claimed: the footprint is unchanged, the added floor/steps stand inside it, and no
-independent reviewer has compared them with the photographs.
+## Not settled
+
+- **Ceiling.** The photos measure 2.50 m above the floor. The storey above leaves 2.27 m, so the arch crowns, bay
+  arches, vents and lantern sit up to 0.2 m low. Fixing it means raising the underside of the upper floor.
+- **36 / 34 gates.** They measure about 16.5 m from the lane portal, against 13 m in `data/elena_gated_entry.json`.
+- **East bay doors.** No photo looks in. Requested as `elena-walkway-east-bays`.
+- IMG_2541 to 2547 show the separate Cervantes to Eva walk-through, and IMG_3163 a passage by the north pool.

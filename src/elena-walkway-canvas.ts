@@ -159,7 +159,7 @@ export function doorMatCanvas(kind: string): HTMLCanvasElement {
     const base = kind === "dark" ? [46, 42, 40] : [122, 88, 52];
     g.fillStyle = `rgb(${base.join()})`; g.fillRect(0, 0, 256, 160);
     for (let i = 0; i < 5000; i++) { const v = (hash(i, 9) - 0.5) * 34; g.fillStyle = `rgb(${base.map((b) => Math.round(b + v)).join()})`; g.fillRect(hash(i, 1) * 256, hash(i, 2) * 160, 2, 3); }
-    if (kind === "red-dots") { g.fillStyle = "#7d2430"; for (const [x, y, r] of [[128, 78, 28], [52, 40, 12], [204, 42, 12], [52, 122, 12], [204, 122, 12]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } }
+    if (kind === "red-dots") { g.fillStyle = "#7d2430"; g.fillRect(125, 0, 6, 160); for (const [x, y, r] of [[128, 46, 24], [128, 118, 24]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } }
     // The photographed mat is lettered; the words cannot be read, so only its dark strokes are shown.
     if (kind === "lettered") { g.strokeStyle = "#2a211a"; g.lineWidth = 11; for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(26 + i * 38, 30 + j * 44); g.quadraticCurveTo(50 + i * 38, 22 + j * 44 + hash(i, j) * 30, 40 + i * 38, 54 + j * 44); g.stroke(); } }
   });

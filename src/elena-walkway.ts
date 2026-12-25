@@ -180,14 +180,14 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
   root.position.set(O[0], 0, O[1]);
   const soffit = soffitY(), kit = new Kit();
   // Clean white plaster with no picture: the photographs show plain, freshly painted walls.
-  const white = new THREE.MeshStandardMaterial({ color: "#fffcf4", roughness: 0.95, side: THREE.DoubleSide, emissive: "#fff3de", emissiveIntensity: 0.12 });
+  const white = new THREE.MeshStandardMaterial({ color: "#fffcf4", roughness: 0.95, side: THREE.DoubleSide, emissive: "#fff3de", emissiveIntensity: 0.2 });
   // The ceiling faces the ground, which the model lights a dull grey; the photographs show it white.
   const overhead = white.clone(); overhead.emissiveIntensity = 0.32;
   const solid = (color: string, roughness = 0.6, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness, side: THREE.DoubleSide });
   const picture = (canvas: HTMLCanvasElement, roughness = 0.8, repeat = false, layer = 0) => new THREE.MeshStandardMaterial({
     map: texture(canvas, repeat), roughness, side: THREE.DoubleSide, ...(layer ? { polygonOffset: true, polygonOffsetFactor: -layer, polygonOffsetUnits: -layer } : {}),
   });
-  const brown = solid("#523d29", 0.5), brownDark = solid("#3b2b1d", 0.55), brass = solid("#b08a3e", 0.35, 0.5), iron = solid("#2d4a41", 0.6), dark = solid("#1d2123", 0.6);
+  const brown = solid("#503928", 0.5), brownDark = solid("#39281d", 0.55), brass = solid("#b08a3e", 0.35, 0.5), iron = solid("#2d4a41", 0.6), dark = solid("#1d2123", 0.6);
   const sillRed = solid("#a4492f", 0.7), cover = solid("#7c2a26", 0.75);
 
   // ---- Floor.
@@ -242,7 +242,7 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
   kit.add(ramp, picture(studCanvas(), 0.95, true), "walkway-ramp");
 
   // ---- Ceiling and the round arch on square piers at each end.
-  kit.add(new THREE.PlaneGeometry(LEN, 2 * OUT).rotateX(Math.PI / 2).translate(LEN / 2, soffit - 0.01, 0), overhead, "walkway-ceiling", false);
+  kit.add(new THREE.BoxGeometry(LEN - 0.1, 0.3, 2 * OUT).translate(LEN / 2, soffit + 0.14, 0), overhead, "walkway-ceiling");
   const A = M.arches, spring = FLOOR + A.spring, crown = FLOOR + A.crown;
   const arch = new THREE.Shape();
   arch.moveTo(-OUT, spring); arch.lineTo(-OUT, soffit + 0.3); arch.lineTo(OUT, soffit + 0.3); arch.lineTo(OUT, spring); arch.lineTo(A.half, spring);
@@ -280,7 +280,8 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
       shape.closePath();
       kit.add(new THREE.ExtrudeGeometry(shape, { depth: y[1] - y[0], bevelEnabled: false, curveSegments: 10 }).rotateX(-Math.PI / 2).translate(0, y[0], 0), white, name);
     };
-    const deep = W + q.niches[0].depth, thick = 0.09;
+    // Flanks and backs are thick where the house hides them, so the sun does not leak in through the hollow house.
+    const deep = W + q.niches[0].depth, thick = 0.3;
     // East of the recess, then the flank of the first bay.
     plan([[PIER, W], [r0, W], [r0, OUT], [PIER, OUT]], [sunk, roof], "walkway-wall", { at: [r0, W], r: 0.07 });
     kit.box(s, [r0 - thick, r0], [W + 0.08, deep + 0.05], [sunk, roof], white, "walkway-wall");
@@ -293,6 +294,8 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
     kit.box(s, [wa[1], WEST], [W, OUT], [sunk, roof], white, "walkway-wall");
     kit.box(s, wa, [W, OUT], [sunk, wy[0]], white, "walkway-wall");
     kit.box(s, wa, [W, OUT], [wy[1], roof], white, "walkway-wall");
+
+    kit.box(s, [r0 - 0.03, r1 + 0.03], [OUT - 0.05, deep + 0.2], [soffit - 0.01, soffit + 0.3], overhead, "walkway-ceiling"); // on over the bays, thick enough to keep the sun out
 
     // ---- Raised terracotta strip past the doors, with its white face.
     kit.box(s, [r0, r1 + 0.04], [W + 0.001, back + 0.02], [sunk, step - 0.004], white, "walkway-threshold-face");
@@ -307,6 +310,7 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
       head.moveTo(a[0], y0); head.lineTo(a[0], roof); head.lineTo(a[1], roof); head.lineTo(a[1], y0);
       head.absellipse(mid, y0, half, y1 - y0, 0, Math.PI, false);
       kit.add(plate(head, deep + 0.05 - front).translate(0, 0, s === 1 ? front : -deep - 0.05), white, "walkway-bay-arch");
+      kit.box(s, [a[0] - 0.1, a[1] + 0.1], [deep + 0.05, deep + 0.3], [sunk, soffit + 0.3], white, "walkway-bay-arch");
       singleDoor(s, [a[0], a[1]], step, FLOOR + n.arch.crown, deep, n.knob === "west" ? 1 : -1, n.id);
       // The tile border round the mat belongs to the floor; the loose mat is a fitting.
       const ma = [mid - 0.36, mid + 0.36], mc = [back, back + 0.46], lt = 0.066, y = step + 0.004;
@@ -399,12 +403,15 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
     for (const y of rails) kit.box(s, [x0 + st, x1 - st], [d - 0.055, d], y, brown, name);
     const n = 4, bw = (x1 - x0 - 2 * st) / n;
     for (const y of [[rails[0][1], rails[1][0]], [rails[1][1], rails[2][0]]]) for (let i = 0; i < n; i++) kit.box(s, [x0 + st + i * bw + 0.004, x0 + st + (i + 1) * bw - 0.004], [d - 0.043, d], y, brown, name);
-    // Grille: three bars each way over a small dark opening.
-    const cx = (x0 + x1) / 2, cy = y0 + 1.4, gr = 0.12;
-    kit.box(s, [cx - 0.075, cx + 0.075], [d - 0.05, d - 0.03], [cy - 0.09, cy + 0.09], dark, name);
-    for (const o of [-0.05, 0, 0.05]) {
-      kit.box(s, [cx + o - 0.006, cx + o + 0.006], [d - 0.08, d - 0.066], [cy - gr, cy + gr], iron, name);
-      kit.box(s, [cx - gr, cx + gr], [d - 0.09, d - 0.076], [cy + o - 0.006, cy + o + 0.006], iron, name);
+    // Grille: two bars each way over a thin square outline (IMG_2692).
+    const cx = (x0 + x1) / 2, cy = y0 + 1.4, gr = 0.125, sq = 0.088;
+    for (const o of [-sq, sq]) {
+      kit.box(s, [cx + o - 0.003, cx + o + 0.003], [d - 0.062, d - 0.05], [cy - sq, cy + sq], iron, name);
+      kit.box(s, [cx - sq, cx + sq], [d - 0.062, d - 0.05], [cy + o - 0.003, cy + o + 0.003], iron, name);
+    }
+    for (const o of [-0.042, 0.042]) {
+      kit.box(s, [cx + o - 0.008, cx + o + 0.008], [d - 0.074, d - 0.062], [cy - gr, cy + gr], iron, name);
+      kit.box(s, [cx - gr, cx + gr], [d - 0.086, d - 0.074], [cy + o - 0.008, cy + o + 0.008], iron, name);
     }
     const kx = knob === 1 ? x1 - 0.05 : x0 + 0.05;
     kit.add(new THREE.SphereGeometry(0.03, 14, 10).translate(kx, lock, s * (d - 0.09)), brass, name);

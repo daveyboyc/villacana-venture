@@ -22,7 +22,8 @@ Calle Elena, north and south sections, from the north pool to the middle pool, i
 - Owner patio correction 26 October (#153): full-height north privacy wall/door, source-visible gateway→house return and one divider; existing garden/Cervantes wall pieces share vertex ground, with shaped door coping. First visible north-patio floor uses plain square tiles with independent phase; lane/spur keep their three-column grid. Hidden 0.95 m frontage join and all heights/plan anchors remain estimates. Low kerbs stay low; IMG_2358 private decorated patio patterns stay distinct. Concealed partitions and south wall/door registration remain open; see docs/reviews/elena-patio-wall-correction. Final material check also aligned the existing south cross-lawn approach to its adjoining lane axes/pitch/model phase; exact source phase is partly hidden and remains a consistency assumption.
 - 27 October batch (docs/PHOTOS_2026-10-27.md): the walkway plaque reads CALLE ELENA 18 36 (IMG_2518; IMG_2254 had it cropped, earlier read as 18-30). The walkway floor is two risers (about 0.3 m) above the lane at its east portal, with a red ribbed ramp beside the steps (IMG_2518/2519, level item elena-walkway-east-steps, not modelled). IMG_2519 looks the whole walkway to the west arch and the 36/34 gates, the both-end view #145 asked for together with IMG_2203.
 - 27 October batch: a second covered passage, signed CALLE ELENA 25, opens off Elena south through a moulded street arch into block 6265601UF1366N_part1 (IMG_2507/2508): doors both sides, flush floor of terracotta with blue inset tiles, far arch to a red-tiled path and an iron garden gate. The registry and the game draw the block solid; the aerial shows a courtyard inside. Task elena-25-passage.
-- 4 Nov 2026 (task elena-walkway-details, docs/ELENA_WALKWAY.md): the covered walkway under part5 now has its east-portal steps (three white risers, not two) and red studded ramp, a 0.40 m raised patterned floor with the pebble mat, CALLE ELENA 18 36 / CASA WILKES tile signs, AGUA POTABLE hatch, two brown double doors, round end arches and a lantern, from IMG_2456/2459/2518-2520/2689-2691. Positions along the walls and all dimensions are estimates; the single arched door with grille (IMG_2692/2813) is not placed. The Elena/Cervantes junction details of IMG_2540/2511 (grey stone inset slabs, the CALLE ELENA tile sign on the lawn kerb wall) and IMG_2541-2547 (Cervantes to Eva inner walk-through) are not built.
+- 4 Nov 2026 (task elena-walkway-details, docs/ELENA_WALKWAY.md): the covered walkway under part5 now has its east-portal steps (three white risers, not two) and red studded ramp, a 0.40 m raised patterned floor with the pebble mat, CALLE ELENA 18 36 tile sign, AGUA POTABLE hatch, two brown double doors, round end arches and a lantern, from IMG_2456/2459/2518-2520/2689-2691. Positions along the walls and all dimensions are estimates; the single arched door with grille (IMG_2692/2813) is not placed. The Elena/Cervantes junction details of IMG_2540/2511 (grey stone inset slabs, the CALLE ELENA tile sign on the lawn kerb wall) and IMG_2541-2547 (Cervantes to Eva inner walk-through) are not built.
+- 25 Dec 2026 (docs/reviews/elena-walkway-standard): the covered walkway was measured from ten photos solved together and rebuilt from the measured block of data/elena_walkway.json. The single arched doors with a green grille are placed: IMG_2692/2813/2522/2523 are the south-west bay, and door 22 in IMG_2537 is the north-west bay. Four deep entrance bays, raised door thresholds with white faces, two shuttered windows, side ledges, arch piers, the flower pebble mat and the hedges beyond the west arch are built. Open: no photo shows the two east bay doors; the ceiling measures 2.50 m against 2.27 m in the model; the 36/34 gates measure about 16.5 m along against 13 m. IMG_3163 is another passage, by the north pool. The older fields of data/elena_walkway.json stay for the original Afterlight.
 - 16 November 2026: IMG_2968 looks north-north-west up Calle Elena: square terracotta tiles between white kerbs and hedged beds, two pollarded trees, a white wall with a louvred door and an arch at the north end. IMG_2973 shows a clivia and monstera bed at the foot of the garden wall, seen from the garden side.
 - 16 November 2026 (lane-walls-jorge-elena): the white wall with two brown doors along the west side of the Elena south lawns is built (IMG_2261, IMG_2260, IMG_2330, IMG_2358), its doors on the existing sills, 2.2 m high, from the Cervantes south wall to the cypress wall; so is the low patio wall on the east side of the lane mouth (IMG_2358). Lawn 2's traced north-west corner moved 0.69 m to sit inside the wall. See docs/LANE_WALLS.md.
 - 17 November 2026 (task elena-junction-lawns-roof, docs/reviews/elena-junction-lawns-roof): Dave sent ELENA-ROOF-2026-11-17.jpg, a morning view from the Elena 24 roof down Elena south to the middle pool. Its camera and IMG_2358's are solved from the near parapet. Measured through both: the west wall with two doors stood 1.1-1.4 m too far west with a jog the photos do not show, and both lawns stopped short of the lane kerb and the wall; wall refitted to the photographed straight foot, bed door, sills, lawns and cross path moved (0.10 m rms; the first fit was rejected in review and redone). The generated tiled porch roof over the open patio below the camera is off. Open: the far cypress wall and the gate to the middle pool (photo request elena-south-cypress-wall-gate), the tall door wall with the CALLE ELENA sign at the Cervantes end, the east-side beds and the clipped trees.
@@ -50,7 +51,7 @@ Layout: 90, Levels and slopes: 28, Facades and roofs: 60, Materials: 67, Plantin
 Ground and floor levels read from the photos, from `data/levels_survey.json` (see `docs/LEVELS.md`).
 
 - `elena-south-sills` (raised-threshold): 0.1-0.15 m above Calle Elena south, medium confidence. Model: **built**, task `door-sills`. Single red-tread or white sills at the house doors. Elena south is level to the middle pool gate; lawns kerbed at about 0.1 m. (IMG_2260.jpg, IMG_2261.jpg, IMG_2330.jpg, IMG_2253.jpg)
-- `elena-walkway-east-steps` (steps): 0.3-0.4 m above the Calle Elena lane outside the covered walkway's east portal, medium confidence at (-154.5, 38.5) ±2.5 m. Model: **built**, task `elena-walkway-details`. Three white-nosed risers (about 0.13 m each, treads about 0.5 m deep) up from the lane into the walkway (6265201UF1366N_part5), a red studded rubber ramp about 1.65 m long beside them on the north side; the floor then runs level to the west arch. Floor inside is terracotta with blue-and-white inset tiles. The first reading (two risers, 0.25-0.36 m) is replaced: IMG_2459, IMG_2518 and IMG_2689 show three risers. Built in data/elena_walkway.json at 0.40 m; under a roof, so the laser survey cannot check it. (IMG_2254.jpg, IMG_2459.jpg, IMG_2518.jpg, IMG_2519.jpg, IMG_2689.jpg)
+- `elena-walkway-east-steps` (steps): 0.3-0.4 m above the Calle Elena lane outside the covered walkway's east portal, medium confidence at (-154.5, 38.5) ±2.5 m. Model: **built**, task `elena-walkway-details`. Three white-nosed risers (about 0.13 m each, treads about 0.57 m deep) up from the lane into the walkway (6265201UF1366N_part5), a red studded rubber ramp about 1.97 m long beside them on the north side; the floor then runs level to the west arch. Floor inside is terracotta with blue-and-white inset tiles. The first reading (two risers, 0.25-0.36 m) is replaced: IMG_2459, IMG_2518 and IMG_2689 show three risers. Built in data/elena_walkway.json at 0.40 m; under a roof, so the laser survey cannot check it. Treads and ramp length re-measured from ten photos solved together; those photos read the rise as 0.43 m. (IMG_2254.jpg, IMG_2459.jpg, IMG_2518.jpg, IMG_2519.jpg, IMG_2689.jpg)
 
 ## Open build tasks
 
@@ -241,87 +242,115 @@ graph LR
   F39 --> PIMG_2330_jpg(["IMG_2330"])
   F39 --> PIMG_2358_jpg(["IMG_2358"])
   F39 --> PIMG_2367_jpg(["IMG_2367"])
-  A --> F40["Calle Elena covered walkway · patterned floor and pebble mat · disputed"]
-  F40 --> PIMG_2456_jpg(["IMG_2456"])
-  F40 --> PIMG_2457_jpg(["IMG_2457"])
-  F40 --> PIMG_2459_jpg(["IMG_2459"])
-  F40 --> PIMG_2518_jpg(["IMG_2518"])
-  F40 --> PIMG_2519_jpg(["IMG_2519"])
+  A --> F40["Calle Elena covered walkway · hedges and white kerbs beyond the west arch · unreviewed"]
+  F40 --> PIMG_2202_jpg(["IMG_2202"])
   F40 --> PIMG_2520_jpg(["IMG_2520"])
-  F40 --> PIMG_2689_jpg(["IMG_2689"])
+  F40 --> PIMG_2521_jpg(["IMG_2521"])
   F40 --> PIMG_2690_jpg(["IMG_2690"])
-  F40 --> PIMG_2691_jpg(["IMG_2691"])
-  A --> F41["Calle Elena covered walkway · portal steps and red studded ramp · disputed"]
-  F41 --> PIMG_2456_jpg(["IMG_2456"])
-  F41 --> PIMG_2457_jpg(["IMG_2457"])
-  F41 --> PIMG_2459_jpg(["IMG_2459"])
+  F40 --> PIMG_2811_jpg(["IMG_2811"])
+  F40 --> PIMG_2812_jpg(["IMG_2812"])
+  A --> F41["Calle Elena covered walkway · doors at the back of the two east bays · unreviewed"]
+  F41 --> PIMG_2203_jpg(["IMG_2203"])
   F41 --> PIMG_2518_jpg(["IMG_2518"])
   F41 --> PIMG_2519_jpg(["IMG_2519"])
-  F41 --> PIMG_2520_jpg(["IMG_2520"])
   F41 --> PIMG_2689_jpg(["IMG_2689"])
   F41 --> PIMG_2690_jpg(["IMG_2690"])
-  F41 --> PIMG_2691_jpg(["IMG_2691"])
-  A --> F42["Calle Elena covered walkway · tile signs, doors, hatch and lantern · unreviewed"]
+  F41 --> PIMG_2807_jpg(["IMG_2807"])
+  F41 --> PIMG_2808_jpg(["IMG_2808"])
+  A --> F42["Calle Elena covered walkway · patterned floor and pebble mat · disputed"]
+  F42 --> PIMG_2255_jpg(["IMG_2255"])
   F42 --> PIMG_2456_jpg(["IMG_2456"])
   F42 --> PIMG_2457_jpg(["IMG_2457"])
-  F42 --> PIMG_2459_jpg(["IMG_2459"])
-  F42 --> PIMG_2518_jpg(["IMG_2518"])
   F42 --> PIMG_2519_jpg(["IMG_2519"])
   F42 --> PIMG_2520_jpg(["IMG_2520"])
-  F42 --> PIMG_2689_jpg(["IMG_2689"])
+  F42 --> PIMG_2521_jpg(["IMG_2521"])
   F42 --> PIMG_2690_jpg(["IMG_2690"])
-  F42 --> PIMG_2691_jpg(["IMG_2691"])
-  A --> F43["Front-door approach between lawns · disputed"]
-  F43 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
-  F43 --> PIMG_2260_jpg(["IMG_2260"])
-  F43 --> PIMG_2261_jpg(["IMG_2261"])
-  F43 --> PIMG_2330_jpg(["IMG_2330"])
-  A --> F44["Cervantes / Elena · clipped standard 1 · disputed"]
-  F44 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
-  F44 --> PIMG_2262_jpg(["IMG_2262"])
-  F44 --> PIMG_2329_jpg(["IMG_2329"])
-  F44 --> PIMG_2342_jpg(["IMG_2342"])
-  F44 --> PIMG_2358_jpg(["IMG_2358"])
-  F44 --> PIMG_2367_jpg(["IMG_2367"])
-  A --> F45["Cervantes / Elena · clipped dome 2 · unreviewed"]
+  F42 --> PIMG_2809_jpg(["IMG_2809"])
+  F42 --> PIMG_2810_jpg(["IMG_2810"])
+  A --> F43["Calle Elena covered walkway · portal steps, ledges and red studded ramp · disputed"]
+  F43 --> PIMG_2459_jpg(["IMG_2459"])
+  F43 --> PIMG_2518_jpg(["IMG_2518"])
+  F43 --> PIMG_2519_jpg(["IMG_2519"])
+  F43 --> PIMG_2689_jpg(["IMG_2689"])
+  F43 --> PIMG_2807_jpg(["IMG_2807"])
+  A --> F44["Calle Elena covered walkway · walls, arches, entrance bays, doors, windows and signs · unreviewed"]
+  F44 --> PIMG_2202_jpg(["IMG_2202"])
+  F44 --> PIMG_2203_jpg(["IMG_2203"])
+  F44 --> PIMG_2255_jpg(["IMG_2255"])
+  F44 --> PIMG_2256_jpg(["IMG_2256"])
+  F44 --> PIMG_2456_jpg(["IMG_2456"])
+  F44 --> PIMG_2459_jpg(["IMG_2459"])
+  F44 --> PIMG_2518_jpg(["IMG_2518"])
+  F44 --> PIMG_2519_jpg(["IMG_2519"])
+  F44 --> PIMG_2520_jpg(["IMG_2520"])
+  F44 --> PIMG_2521_jpg(["IMG_2521"])
+  F44 --> PIMG_2522_jpg(["IMG_2522"])
+  F44 --> PIMG_2523_jpg(["IMG_2523"])
+  F44 --> PIMG_2537_jpg(["IMG_2537"])
+  F44 --> PIMG_2538_jpg(["IMG_2538"])
+  F44 --> PIMG_2689_jpg(["IMG_2689"])
+  F44 --> PIMG_2690_jpg(["IMG_2690"])
+  F44 --> PIMG_2691_jpg(["IMG_2691"])
+  F44 --> PIMG_2692_jpg(["IMG_2692"])
+  F44 --> PIMG_2806_jpg(["IMG_2806"])
+  F44 --> PIMG_2807_jpg(["IMG_2807"])
+  F44 --> PIMG_2808_jpg(["IMG_2808"])
+  F44 --> PIMG_2811_jpg(["IMG_2811"])
+  F44 --> PIMG_2812_jpg(["IMG_2812"])
+  F44 --> PIMG_2813_jpg(["IMG_2813"])
+  F44 --> PIMG_2974_jpg(["IMG_2974"])
+  F44 --> PIMG_2975_jpg(["IMG_2975"])
+  A --> F45["Front-door approach between lawns · disputed"]
   F45 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
   F45 --> PIMG_2260_jpg(["IMG_2260"])
-  F45 --> PIMG_2262_jpg(["IMG_2262"])
-  F45 --> PIMG_2358_jpg(["IMG_2358"])
-  F45 --> PIMG_2367_jpg(["IMG_2367"])
-  A --> F46["Cervantes / Elena · clipped dome 3 · unreviewed"]
+  F45 --> PIMG_2261_jpg(["IMG_2261"])
+  F45 --> PIMG_2330_jpg(["IMG_2330"])
+  A --> F46["Cervantes / Elena · clipped standard 1 · disputed"]
   F46 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
-  F46 --> PIMG_2260_jpg(["IMG_2260"])
   F46 --> PIMG_2262_jpg(["IMG_2262"])
+  F46 --> PIMG_2329_jpg(["IMG_2329"])
+  F46 --> PIMG_2342_jpg(["IMG_2342"])
   F46 --> PIMG_2358_jpg(["IMG_2358"])
   F46 --> PIMG_2367_jpg(["IMG_2367"])
-  A --> F47["Elena south · white wall with two cypresses at the far end of the lawns · disputed"]
+  A --> F47["Cervantes / Elena · clipped dome 2 · unreviewed"]
   F47 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
-  F47 --> PIMG_2261_jpg(["IMG_2261"])
-  F47 --> PIMG_2330_jpg(["IMG_2330"])
+  F47 --> PIMG_2260_jpg(["IMG_2260"])
+  F47 --> PIMG_2262_jpg(["IMG_2262"])
   F47 --> PIMG_2358_jpg(["IMG_2358"])
   F47 --> PIMG_2367_jpg(["IMG_2367"])
-  A --> F48["Elena south · white wall with two brown doors west of the junction lawns · disputed"]
+  A --> F48["Cervantes / Elena · clipped dome 3 · unreviewed"]
   F48 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
   F48 --> PIMG_2260_jpg(["IMG_2260"])
-  F48 --> PIMG_2261_jpg(["IMG_2261"])
-  F48 --> PIMG_2330_jpg(["IMG_2330"])
+  F48 --> PIMG_2262_jpg(["IMG_2262"])
   F48 --> PIMG_2358_jpg(["IMG_2358"])
-  A --> F49["Elena south · low patio wall on the east side of the lane mouth · unreviewed"]
+  F48 --> PIMG_2367_jpg(["IMG_2367"])
+  A --> F49["Elena south · white wall with two cypresses at the far end of the lawns · disputed"]
+  F49 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
+  F49 --> PIMG_2261_jpg(["IMG_2261"])
+  F49 --> PIMG_2330_jpg(["IMG_2330"])
   F49 --> PIMG_2358_jpg(["IMG_2358"])
-  A --> F50["elena 24 south patio · unreviewed"]
+  F49 --> PIMG_2367_jpg(["IMG_2367"])
+  A --> F50["Elena south · white wall with two brown doors west of the junction lawns · disputed"]
   F50 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
+  F50 --> PIMG_2260_jpg(["IMG_2260"])
+  F50 --> PIMG_2261_jpg(["IMG_2261"])
+  F50 --> PIMG_2330_jpg(["IMG_2330"])
   F50 --> PIMG_2358_jpg(["IMG_2358"])
-  F50 --> PIMG_2367_jpg(["IMG_2367"])
-  A --> F51["elena south east corner house · unreviewed"]
-  F51 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
+  A --> F51["Elena south · low patio wall on the east side of the lane mouth · unreviewed"]
   F51 --> PIMG_2358_jpg(["IMG_2358"])
-  F51 --> PIMG_2367_jpg(["IMG_2367"])
-  A --> F52["elena south far blank face · disputed"]
+  A --> F52["elena 24 south patio · unreviewed"]
   F52 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
-  F52 --> PIMG_2261_jpg(["IMG_2261"])
   F52 --> PIMG_2358_jpg(["IMG_2358"])
   F52 --> PIMG_2367_jpg(["IMG_2367"])
+  A --> F53["elena south east corner house · unreviewed"]
+  F53 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
+  F53 --> PIMG_2358_jpg(["IMG_2358"])
+  F53 --> PIMG_2367_jpg(["IMG_2367"])
+  A --> F54["elena south far blank face · disputed"]
+  F54 --> PELENA_ROOF_2026_11_17_jpg(["ELENA-ROOF-2026-11-17"])
+  F54 --> PIMG_2261_jpg(["IMG_2261"])
+  F54 --> PIMG_2358_jpg(["IMG_2358"])
+  F54 --> PIMG_2367_jpg(["IMG_2367"])
 ```
 
 ## Placement evidence
@@ -370,6 +399,8 @@ graph LR
 | `elena_north.json:elena-north-window-return` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `elena_south_beds.json:elena-south-east-bed-house` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `elena_south_beds.json:elena-south-east-bed-mouth` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `elena_walkway.json:elena-walkway-court-beds` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `elena_walkway.json:elena-walkway-east-bay-doors` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `elena_walkway.json:elena-walkway-floor` | disputed | differs | open discrepancy photo-discrepancy:9e5aa174efadfeb8 |
 | `elena_walkway.json:elena-walkway-steps-ramp` | disputed | differs | open discrepancy photo-discrepancy:f079867db62cff7d |
 | `elena_walkway.json:elena-walkway-wall-details` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
