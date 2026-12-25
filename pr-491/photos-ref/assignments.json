@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 722,
+  "features": 723,
   "photosCitedByModel": 311,
-  "modelFeaturesWithPhotoCitations": 437
+  "modelFeaturesWithPhotoCitations": 438
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -5002,7 +5002,8 @@
    "citedBy": [
     "middle_pool.json:middle-pool-west-planter",
     "middle_pool_north.json:middle-pool-north-planter-cap",
-    "middle_pool_north.json:middle-pool-north-white-steps"
+    "middle_pool_north.json:middle-pool-north-white-steps",
+    "raised_terraces.json:middle-pool-nw-hedge-bed"
    ],
    "geometryReview": "observed; geometry comparison pending",
    "camera": {
@@ -5055,7 +5056,8 @@
     "middle_pool_north.json:middle-pool-north-planter-cap",
     "middle_pool_north.json:middle-pool-north-door-wall",
     "middle_pool_north.json:middle-pool-north-pergola",
-    "middle_pool_north.json:middle-pool-north-white-steps"
+    "middle_pool_north.json:middle-pool-north-white-steps",
+    "raised_terraces.json:middle-pool-nw-hedge-bed"
    ],
    "geometryReview": "observed; geometry comparison pending",
    "camera": {
@@ -17080,7 +17082,8 @@
    ],
    "citedBy": [
     "middle_pool.json:middle-pool-west-path-drain",
-    "middle_pool.json:middle-pool-west-deck-cap"
+    "middle_pool.json:middle-pool-west-deck-cap",
+    "raised_terraces.json:middle-pool-nw-hedge-bed"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {

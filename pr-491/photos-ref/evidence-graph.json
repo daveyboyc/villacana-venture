@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 722,
+  "features": 723,
   "photosCitedByModel": 311,
-  "modelFeaturesWithPhotoCitations": 437
+  "modelFeaturesWithPhotoCitations": 438
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -4858,6 +4858,17 @@
     "IMG_2333.jpg",
     "IMG_2711.jpg",
     "IMG_2712.jpg"
+   ]
+  },
+  {
+   "id": "raised_terraces.json:middle-pool-nw-hedge-bed",
+   "name": "Middle pool · walled hedge from the north-west steps to the pergola",
+   "kind": "reference feature",
+   "source": "authored photo/levels interpretation",
+   "evidence": [
+    "IMG_2332.jpg",
+    "IMG_2331.jpg",
+    "IMG_2713.jpg"
    ]
   },
   {
@@ -17225,6 +17236,12 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2331.jpg",
+   "to": "raised_terraces.json:middle-pool-nw-hedge-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2332.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
@@ -17295,6 +17312,12 @@
   {
    "from": "photo:IMG_2332.jpg",
    "to": "middle_pool_north.json:middle-pool-north-white-steps",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2332.jpg",
+   "to": "raised_terraces.json:middle-pool-nw-hedge-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -26501,6 +26524,12 @@
   {
    "from": "photo:IMG_2713.jpg",
    "to": "middle_pool.json:middle-pool-west-deck-cap",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2713.jpg",
+   "to": "raised_terraces.json:middle-pool-nw-hedge-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
