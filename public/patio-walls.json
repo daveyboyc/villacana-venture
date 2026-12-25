@@ -6,7 +6,7 @@
     "kerb": 10,
     "enclosure": 23,
     "gap": 29,
-    "context": 112
+    "context": 114
   },
   "records": [
     {
@@ -3878,7 +3878,7 @@
         "IMG_2245.jpg"
       ],
       "confidence": "photographed",
-      "placement": "unreviewed",
+      "placement": "disputed",
       "basis": "Model group context, not a traced wall axis or quantity. Planter wall and hedge clear in four photos from several sides; bed depth estimated.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
@@ -5154,20 +5154,20 @@
       "kind": "context",
       "points": [
         [
-          -134.8,
-          105.25
+          -136.69,
+          99.86
         ],
         [
-          -130.6,
-          102.7
+          -138.81,
+          101.15
         ],
         [
-          -131.15,
-          101.8
+          -139.32,
+          100.32
         ],
         [
-          -135.35,
-          104.35
+          -137.2,
+          99.03
         ]
       ],
       "closed": true,
@@ -5176,11 +5176,15 @@
       ],
       "evidence": [
         "IMG_2246.jpg",
-        "IMG_2247.jpg"
+        "IMG_2247.jpg",
+        "IMG_2711.jpg",
+        "IMG_2712.jpg",
+        "IMG_2333.jpg",
+        "IMG_2245.jpg"
       ],
-      "confidence": "estimated",
-      "placement": "unreviewed",
-      "basis": "Model group context, not a traced wall axis or quantity. Built from 2 photos; no reviewer has yet said it is clearly photographed. authored photo/levels interpretation",
+      "confidence": "photographed",
+      "placement": "disputed",
+      "basis": "Model group context, not a traced wall axis or quantity. Kerb, soil and oleanders beside the steps clear in five photos; depth and exact position (about 1 m) estimated.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -5227,6 +5231,78 @@
       "confidence": "inferred",
       "placement": "unreviewed",
       "basis": "Model group context, not a traced wall axis or quantity. The wall is photographed, but where it stands is guessed (about 4 m): the photo GPS is off by 47 m.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "raised_terraces.json:middle-pool-sw-hedge-bed",
+      "name": "Middle pool · walled hedge beside the south-west ramp",
+      "kind": "context",
+      "points": [
+        [
+          -134.84,
+          101.14
+        ],
+        [
+          -136.76,
+          102.31
+        ],
+        [
+          -136.23,
+          103.18
+        ],
+        [
+          -134.31,
+          102.02
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "middle-pool"
+      ],
+      "evidence": [
+        "IMG_2333.jpg",
+        "IMG_2711.jpg",
+        "IMG_2712.jpg"
+      ],
+      "confidence": "photographed",
+      "placement": "disputed",
+      "basis": "Model group context, not a traced wall axis or quantity. Low white wall and tall hedge beside the ramp clear in three photos; length, depth and exact position (about 1 m) estimated.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "raised_terraces.json:middle-pool-nw-hedge-bed",
+      "name": "Middle pool · walled hedge from the north-west steps to the pergola",
+      "kind": "context",
+      "points": [
+        [
+          -138.0,
+          85.2
+        ],
+        [
+          -138.7,
+          88.6
+        ],
+        [
+          -139.65,
+          88.95
+        ],
+        [
+          -138.85,
+          85.55
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "middle-pool"
+      ],
+      "evidence": [
+        "IMG_2332.jpg",
+        "IMG_2331.jpg",
+        "IMG_2713.jpg"
+      ],
+      "confidence": "photographed",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Wall and hedge between the steps and the gate clear in three photos; line, length and depth estimated.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
