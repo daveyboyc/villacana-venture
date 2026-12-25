@@ -21,7 +21,7 @@ try {
   if (live) await page.addInitScript(() => {
     localStorage.setItem("villacana-pilot-settings-v2",JSON.stringify({quality:"performance"}));
   });
-  if (!live) await page.route("**/pr-377/pilot.html*",route => route.fulfill({contentType:"text/html",
+  if (!live) await page.route("**/pilot.html*",route => route.fulfill({contentType:"text/html",
     body:`<style>:root{color-scheme:dark}</style><canvas id="view"></canvas><script>
       const player={x:-181.5,z:25.3,yaw:1.2,pitch:-.2,teleport(x,z,y,p) {
         Object.assign(this,{x,z,yaw:y*Math.PI/180,pitch:p*Math.PI/180});
@@ -45,14 +45,14 @@ try {
   }
   // Opening Afterlight goes straight to the original build; the page with the 3D model needs "compare".
   await roam.click();
-  await page.waitForURL("**/pr-377/pilot.html?cam=H8");
+  await page.waitForURL("**/pilot.html?cam=H8");
   await page.goto(base+"roam.html?cam=D2");
-  await page.waitForURL("**/pr-377/pilot.html?cam=D2");
+  await page.waitForURL("**/pilot.html?cam=D2");
   await page.goto(base+"roam.html");
-  await page.waitForURL("**/pr-377/pilot.html?cam=H1");
+  await page.waitForURL("**/pilot.html?cam=H1");
   await page.goto(base+"roam.html?cam=H8&compare=1");
   assert.equal(await page.locator("#start").inputValue(),"H8");
-  assert.ok((await page.locator("iframe").getAttribute("src")).endsWith("/pr-377/pilot.html?cam=H8"));
+  assert.ok((await page.locator("iframe").getAttribute("src")).endsWith("/pilot.html?cam=H8"));
   await page.waitForFunction(()=>window.readRoamCamera?.());
   await page.waitForFunction(()=>document.querySelector("canvas").getContext("2d").getImageData(180,180,1,1).data[3]===255);
   mkdirSync("layout-checks.local",{recursive:true});

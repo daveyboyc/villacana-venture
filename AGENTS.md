@@ -47,8 +47,8 @@ Zone A's verifier caught, and run at most three pairs at once.
 Work on Afterlight in the 3D map: `src/finish/`, seen in Inspect's **Afterlight** view (`docs/FINISHES.md`).
 Do not add scenery to the original Afterlight (`pilot.html`, PR #377). Keep that PR open as the guide to what
 the map still lacks, such as recessed doorways, full pots and the covered walkway on Calle Elena, until the
-map catches up; the photos are the evidence. Closing or merging #377 deletes its page, which the Afterlight
-links still open. Shapes, levels and positions stay in the model's `data/` files and follow the placement
+map catches up; the photos are the evidence. Its page is now `pilot.html` on the main site (#488), which the
+Afterlight links open. Shapes, levels and positions stay in the model's `data/` files and follow the placement
 rules below. Walls stay clean and white, as photographed: no stains, wear or tint. Visitors are still not
 sent to the shared page (`shared.html`).
 

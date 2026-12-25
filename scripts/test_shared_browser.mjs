@@ -20,7 +20,7 @@ try {
   const errors = [];
   page.on("pageerror",e=>{console.error(e.message);errors.push(e.message);});
   page.on("console",m=>{if (m.type()==="error" && m.text().includes("Shader")) errors.push(m.text());});
-  await page.route("**/pr-377/**",r=>{ errors.push("Roam tried to load a pilot resource");return r.abort(); });
+  await page.route("**/pilot.html*",r=>{ errors.push("Roam tried to load a pilot resource");return r.abort(); });
   page.setDefaultTimeout(300000);
   const out = "layout-checks.local/shared/";
   mkdirSync(out,{recursive:true});
@@ -126,8 +126,8 @@ try {
   await page.goto(base+"roam.html?cam=E2A&compare=1");
   await page.waitForURL("**/shared.html?cam=E2A");
   assert.deepEqual(errors,[]);
-  await page.unroute("**/pr-377/**");
-  await page.route("**/pr-377/**",r=>r.fulfill({contentType:"text/html",body:"<canvas id=view></canvas>"}));
+  await page.unroute("**/pilot.html*");
+  await page.route("**/pilot.html*",r=>r.fulfill({contentType:"text/html",body:"<canvas id=view></canvas>"}));
   await page.selectOption("#start","H8");
   await page.waitForURL("**/roam.html?cam=H8&compare=1");
   console.log("PASS single model, both lights, movement, narrow screens and Inspect return",coords);
