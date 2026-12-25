@@ -1,7 +1,8 @@
 import {inDaliThreshold} from "./dali-threshold";
 import * as THREE from "three";
+import { groundElenaWall } from "./elena-wall-ground";
 import divisions from "../data/frontage_divisions.json";
-import { pointInRing } from "./geom";
+import { closestOnSegment, pointInRing } from "./geom";
 import { plasterMaterial, surfaceTexture } from "./materials";
 import type { Vec2 } from "./types";
 import skeleton from '../public/map/skeleton.json';
@@ -26,9 +27,13 @@ export function addFrontageDivisions(scene:THREE.Scene):void {
     const mesh=new THREE.Mesh(geometry,material);mesh.name=region.id;mesh.position.y=(region as {lift?:number}).lift??.025;mesh.receiveShadow=true;mesh.userData.referenceSurface=true;scene.add(mesh);
   }
   const stone=plasterMaterial("#fffdf3");
+  const elenaSouth=skeleton.boundaryReference.roads.find(r=>r.id==='elena-south')!;
   for(const border of frontageBorders) for(let i=0;i<border.points.length-1;i++) {
     const [ax,az]=border.points[i],[bx,bz]=border.points[i+1],length=Math.hypot(bx-ax,bz-az);
-    const curb=new THREE.Mesh(new THREE.BoxGeometry(length,border.height,border.width),stone);
-    curb.position.set((ax+bx)/2,border.height/2,(az+bz)/2);curb.rotation.y=-Math.atan2(bz-az,bx-ax);curb.receiveShadow=curb.castShadow=true;scene.add(curb);
+    // Beside the lane the kerb stands on the drawn tiles (0.27 m over the ground), 0.14 m above them as photographed.
+    const besideLane=elenaSouth.points.slice(1).some((q,k)=>closestOnSegment((ax+bx)/2,(az+bz)/2,...elenaSouth.points[k] as Vec2,...q as Vec2).d<elenaSouth.width/2+.4);
+    const top=besideLane?.27+border.height-.06:border.height;
+    const curb=new THREE.Mesh(new THREE.BoxGeometry(length,top,border.width),stone);
+    curb.position.set((ax+bx)/2,top/2,(az+bz)/2);curb.rotation.y=-Math.atan2(bz-az,bx-ax);curb.receiveShadow=curb.castShadow=true;scene.add(groundElenaWall(curb)); // Bends with the ground, as the lawn beside it does.
   }
 }
