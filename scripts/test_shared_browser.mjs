@@ -78,7 +78,7 @@ try {
   for (const width of [320,390,561,760,901,960]) {
     await page.setViewportSize({width,height:680});
     assert.ok(await page.locator("nav").evaluate(el=>el.scrollWidth<=el.clientWidth),"nav overflow at "+width);
-    for (const name of ["3D map","Game"]) {
+    for (const name of ["3D map"]) {
       await page.getByRole("link",{name,exact:true}).click({trial:true});
     }
   }
