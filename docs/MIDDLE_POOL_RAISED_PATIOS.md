@@ -59,6 +59,9 @@ up to 5 m to each side, 0.4-0.5 m under the survey beside the oleander bed. A fl
 at the pool path, not 1.65 m behind it, and `middle-pool-nw-hedge-bed` is the white wall and hedge
 from them to the pergola gate (IMG_2332, 2331, 2713).
 
+The paths and step treads are irregular stone (`data/stone_paths.json`): stretches of `elena-south` and
+`eva` between the gates; the lanes outside the gates keep their terracotta.
+
 Paths around this pool are drawn at their surveyed level, about level with the pool deck (IMG_2713,
 IMG_2332), since `data/lane_levels.json` lowers the lane paving by 0.21 m here and blends it back over
 2.2 m at the gates. Elsewhere lanes are still drawn 0.27 m over the ground (`src/boundaries.ts`), with

@@ -8,7 +8,8 @@ import type { MeshBuilder, V3 } from "../../util/mesh";
 // Local B0 datum. W2 owns the landing above the SW ramp. Do not add
 // the reference terrain's absolute foot heights to either local flight.
 export const rise = 0.5;
-export const landingEnd = north.steps.end + 0.65;
+// The upper patio reaches this far from the foot, however short the flight is.
+export const landingEnd = 5.18;
 
 export function westGrade(side: Frame, eva: Frame) {
   const faces: [V3, V3, V3][] = [];

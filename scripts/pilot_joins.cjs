@@ -1,0 +1,125 @@
+// PILOT_BASE=http://localhost:4731 node scripts/pilot_joins.cjs [folder for stills]
+// Walk the real player, with the real keys, over every join between the four builds, both ways. Then
+// check on a grid that the builds and their joins make one connected walk.
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const out = process.argv[2];
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined,
+    args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+  });
+  try {
+    const page = await browser.newPage({ viewport: { width: 420, height: 260 }, deviceScaleFactor: 1 });
+    page.setDefaultTimeout(90000);
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => m.type() === "error" && !/404/.test(m.text()) && errors.push(m.text().slice(0, 600)));
+    await page.addInitScript(() =>
+      localStorage.setItem("villacana-pilot-settings-v2", JSON.stringify({ quality: "performance", sound: false })),
+    );
+    await page.goto((process.env.PILOT_BASE || "http://localhost:4731") + "/pilot.html?cam=" + (process.env.CAM || "H16"));
+    await page.waitForFunction(() => window.__pilot?.frames > 1);
+    const joins = await page.evaluate(async () => {
+      const m = await import("/src/pilot/joins.ts");
+      window.__joins = m;
+      const { toWorld } = await import("/src/pilot/util/geom.ts");
+      return m.joins.map((j) => ({
+        a: j.a, b: j.b,
+        before: toWorld(j.frame, j.cross - 0.6, 0),
+        after: toWorld(j.frame, j.cross + 0.6, 0),
+        yaw: (Math.atan2(j.frame.ax, -j.frame.az) * 180) / Math.PI,
+      }));
+    });
+    const state = () =>
+      page.evaluate(() => {
+        const { player: p, region, world: w } = window.__pilot;
+        return { region, x: p.x, z: p.z, yaw: (p.yaw * 180) / Math.PI, ok: w.walkable(p.x, p.z) };
+      });
+    const walk = async (label, from, to, [x, z], yaw) => {
+      await page.evaluate(([x, z, yaw]) => window.__pilot.player.teleport(x, z, yaw, -6), [x, z, yaw]);
+      const start = await state();
+      assert.equal(start.region, from, label);
+      assert.ok(start.ok, label + ": cannot stand before the crossing");
+      await page.keyboard.down("KeyW");
+      const t = Date.now();
+      await page.waitForFunction((r) => window.__pilot.region === r && !window.__pilot.moving, to);
+      const landed = await state();
+      const ms = Date.now() - t;
+      await page.waitForFunction(([x, z]) => Math.hypot(window.__pilot.player.x - x, window.__pilot.player.z - z) > 0.5, [landed.x, landed.z]);
+      await page.keyboard.up("KeyW");
+      const end = await state();
+      assert.ok(landed.ok && end.ok, label + ": lands off the ground");
+      assert.ok(Math.hypot(landed.x - x, landed.z - z) < 2.2, label + ": jumps");
+      assert.ok(Math.abs(landed.yaw - start.yaw) < 1, label + ": turns the walker");
+      assert.equal(end.region, to, label + ": flickers back");
+      if (out) await page.screenshot({ path: `${out}/${label}.png` });
+      console.log(label, "ok", ms + " ms");
+    };
+    const [gate, picasso, teodoro, lawn, beach] = joins;
+    const over = (n, j) => walk(n, j.a, j.b, j.before, j.yaw);
+    const back = (n, j) => walk(n, j.b, j.a, j.after, j.yaw + 180);
+    await over("1-pool-to-eva", gate);
+    await over("2-eva-to-jorge", teodoro);
+    await over("3-jorge-to-south-pool", lawn);
+    // The photographed gate stays shut: walking into it comes out on the other side, both ways.
+    for (const [label, x, z, yaw] of [["4-gate-out", -122.6, 232.2, 244], ["5-gate-in", -125.5, 233.6, 64]]) {
+      await page.evaluate(([x, z, yaw]) => window.__pilot.player.teleport(x, z, yaw, -6), [x, z, yaw]);
+      assert.ok((await state()).ok, label + ": cannot stand there");
+      await page.keyboard.down("KeyW");
+      await page.waitForFunction(([x, z]) => Math.hypot(window.__pilot.player.x - x, window.__pilot.player.z - z) > 1.9 && !window.__pilot.moving, [x, z]);
+      await page.keyboard.up("KeyW");
+      const s = await state();
+      assert.ok(s.ok && s.region === "coast", label);
+      console.log(label, "ok");
+    }
+    await back("6-paseo-to-picasso", beach);
+    await over("7-picasso-to-eva", picasso);
+    await back("8-eva-to-pool", gate);
+    await over("9-picasso-to-paseo", beach);
+    await back("10-south-pool-to-jorge", lawn);
+    await back("11-jorge-to-eva", teodoro);
+    await back("12-eva-to-picasso", picasso);
+
+    // Every build is loaded now. Flood the whole resort from the tunnel, through joins and the gate.
+    const flood = await page.evaluate(async () => {
+      const { crossing, throughGate } = window.__joins;
+      const all = window.__pilot.builds();
+      const step = 0.25, key = (r, i, k) => r + ":" + i + ":" + k;
+      const seen = new Set(), queue = [], push = (r, x, z) => {
+        const i = Math.round(x / step), k = Math.round(z / step), id = key(r, i, k);
+        if (!seen.has(id) && all[r].walkable(i * step, k * step)) { seen.add(id); queue.push([r, i, k]); }
+      };
+      const { HEROES } = await import("/src/pilot/area.ts");
+      push("elena", HEROES[0].x, HEROES[0].z);
+      while (queue.length) {
+        const [r, i, k] = queue.pop(), x = i * step, z = k * step;
+        const c = crossing(r, x, z);
+        if (c) { for (const a of [-0.25, 0, 0.25]) for (const b of [-0.25, 0, 0.25]) push(c.to, c.spot[0] + a, c.spot[1] + b); continue; }
+        for (let y = 0; y < 6.3; y += 0.4) { const g = throughGate(r, x, z, y); if (g) push(r, ...g); }
+        for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) push(r, (i + a) * step, (k + b) * step);
+      }
+      const count = {};
+      for (const id of seen) count[id.split(":")[0]] = (count[id.split(":")[0]] || 0) + 1;
+      // No named view may start on the far side of a crossing.
+      const views = { elena: HEROES };
+      for (const [r, f, n] of [["eva", "E2", "evaViews"], ["jorge", "J2", "jorgeViews"], ["coast", "P2", "coastViews"]])
+        views[r] = (await import(`/src/pilot/areas/${f}/views.ts`))[n];
+      const stray = [], cut = [];
+      for (const r in views) for (const h of views[r]) {
+        if (crossing(r, h.x, h.z)) stray.push(h.id);
+        let near = false;
+        for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) near ||= seen.has(key(r, Math.round(h.x / step) + a, Math.round(h.z / step) + b));
+        if (!near) cut.push(h.id);
+      }
+      return { count, stray, cut };
+    });
+    console.log(JSON.stringify(flood));
+    assert.deepEqual(flood.stray, []);
+    assert.deepEqual(flood.cut.filter((id) => id !== "P2E"), [], "views cut off from the walk"); // P2E: behind the private Guillermo gate
+    assert.equal(Object.keys(flood.count).length, 4);
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+})().catch((e) => { console.error(e); process.exit(1); });

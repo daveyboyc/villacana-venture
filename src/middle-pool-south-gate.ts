@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import f from "../data/middle_pool_south_gate.json";
-import { plasterMaterial } from "./materials";
+import {photoTexture, plasterMaterial } from "./materials";
 import type { Vec2 } from "./types";
 import { addLaneFrontages,laneFrontageRings } from "./middle-pool-lane-frontages";
 import {addSouthBenchPlanting} from "./middle-south-planting";
@@ -54,27 +54,13 @@ export function middleSouthRings(includeLaneBeds=true):Vec2[][] {
   ...entranceBedRings('pool'),
  ]);
 }
-function crazyPavingTexture():THREE.CanvasTexture {
- const c=document.createElement("canvas");c.width=c.height=512;const g=c.getContext("2d")!;
- g.fillStyle="#858278";g.fillRect(0,0,512,512);
- // Deterministic irregular stone fragments, independent of private source imagery.
- const noise=(n:number)=>{const v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v);};
- const pts=Array.from({length:8},(_,row)=>Array.from({length:8},(_,col)=>[col*85-40+(noise(row*8+col)-.5)*35,row*85-40+(noise(row*8+col+90)-.5)*35]));
- for(let r=0;r<7;r++)for(let x=0;x<7;x++) {
-  const quad=[pts[r][x],pts[r][x+1],pts[r+1][x+1],pts[r+1][x]];
-  for(const poly of (r+x)%3===0?[[quad[0],quad[1],quad[2]],[quad[0],quad[2],quad[3]]]:[quad]) {
-   const n=noise(r*7+x),value=155+n*45;g.fillStyle=`rgb(${value+10},${value+5},${value-6})`;g.strokeStyle="#858278";g.lineWidth=5;g.beginPath();poly.forEach((p,i)=>i?g.lineTo(...p as [number,number]):g.moveTo(...p as [number,number]));g.closePath();g.fill();g.stroke();
-  }
- }
- const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;return texture;
-}
 export function addMiddleSouthGate(scene:THREE.Scene):void {
  addLaneFrontages(scene);
  addEntranceBeds(scene,'pool',!scene.userData.layoutOnly,true,(x,z,r)=>routeClearance(scene.userData.protectedRoutes??[],x,z,r));
  const group=new THREE.Group();group.position.set(f.center[0],.06,f.center[1]);
  // Reflect across so local x follows photo-right while local z follows the lane.
  group.rotation.y=Math.atan2(f.forward[0],f.forward[1]);group.scale.x=-1;
- const plaster=plasterMaterial("#fffdf5"),iron=new THREE.MeshStandardMaterial({color:"#202823",roughness:.6,metalness:.45}),stone=new THREE.MeshStandardMaterial({color:"#b2a793",map:crazyPavingTexture(),roughness:1});
+ const plaster=plasterMaterial("#fffdf5"),iron=new THREE.MeshStandardMaterial({color:"#202823",roughness:.6,metalness:.45}),stone=new THREE.MeshStandardMaterial({color:"#ffffff",map:photoTexture("crazy-paving"),roughness:1});
  const box=(a:number,c:number,w:number,h:number,d:number,y:number,mat:THREE.Material)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(c,y+h/2,a);group.add(m);return m;};
  const w=f.opening/2,p=f.pier;
  for(const side of [-1,1]) {
@@ -116,9 +102,10 @@ export function addMiddleSouthGate(scene:THREE.Scene):void {
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
  box(pa,panel.across-.006,.012,panel.height,panel.width,panel.bottom,new THREE.MeshStandardMaterial({map:texture,roughness:.8}));
  // Original gate paving is extended as a bounded surface, not a new raised slab.
- const paving=f.forecourt;stone.map!.wrapS=stone.map!.wrapT=THREE.RepeatWrapping;
- stone.map!.repeat.set((paving.across[1]-paving.across[0])/2,(paving.along[1]-paving.along[0])/2);
- box((paving.along[0]+paving.along[1])/2,(paving.across[0]+paving.across[1])/2,paving.across[1]-paving.across[0],.014,paving.along[1]-paving.along[0],.006,stone);
+ const paving=f.forecourt,wide=paving.across[1]-paving.across[0],long=paving.along[1]-paving.along[0];
+ const slab=box((paving.along[0]+paving.along[1])/2,(paving.across[0]+paving.across[1])/2,wide,.014,long,.006,stone),slabUv=slab.geometry.getAttribute("uv");
+ // The stone picture is laid in metres, at the same scale as the paths that meet it.
+ for(let i=0;i<slabUv.count;i++)slabUv.setXY(i,slabUv.getX(i)*wide,slabUv.getY(i)*long);
  const drain=f.drain;box(drain.along,drain.across,drain.width,.02,drain.length,.023,iron);
  for(let a=-drain.length/2+.04;a<drain.length/2;a+=.055)box(drain.along+a,drain.across,drain.width-.035,.012,.015,.045,new THREE.MeshStandardMaterial({color:"#65716d"}));
  group.traverse(m=>{m.name=f.id;m.userData.noDrape=true;if(m instanceof THREE.Mesh)m.castShadow=m.receiveShadow=true;});scene.add(group);

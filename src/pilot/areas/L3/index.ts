@@ -354,5 +354,6 @@ export function southGarden(map: Skeleton, inland: Height) {
     kit.group.position.y = deckY;
     group.add(kit.group);
   }
-  return { walk, floor, build, basin, backing, south };
+  // build() replaces the arcade house's block, so say where its floor is: the ramp's top.
+  return { walk, floor, build, basin, backing, south, host: { id: host.id, floor: west } };
 }

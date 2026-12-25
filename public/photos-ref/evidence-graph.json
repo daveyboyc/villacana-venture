@@ -2724,9 +2724,9 @@
   },
   {
    "id": "elena_walkway.json:elena-walkway-court-kerbs",
-   "name": "Calle Elena covered walkway · measured kerb corners beside the path beyond the west arch",
+   "name": "Calle Elena covered walkway · kerb corners beside the path beyond the west arch",
    "kind": "reference feature",
-   "source": "three path-side kerb corners cast on the floor through solved cameras; registry position estimated",
+   "source": "estimated: three path-side kerb corners cast through cameras fitted to the tunnel, on an assumed level floor",
    "evidence": [
     "IMG_2202.jpg",
     "IMG_2521.jpg",

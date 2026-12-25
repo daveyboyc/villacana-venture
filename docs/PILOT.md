@@ -4,6 +4,15 @@ The standalone Three.js walkthrough starts at the entrance steps. From the lane,
 
 [Whole-resort PRD](reviews/pilot/RESORT_PRD.md) · [Parallel area assignments](reviews/pilot/area-queue.csv)
 
+## One walk through four builds
+
+The resort is made of four builds on one map: Elena (with the pools, Cervantes, Miguel and Picasso), Eva and Teodoro, Jorge, and the coast (south pool, Dalí gate, paseo and beach). Only the one you stand in is drawn. `src/pilot/joins.ts` lists where they meet. Walking over a join fades to the next build at the same spot and heading; each build is made on the first visit and then kept.
+
+- **Joins:** middle pool to Eva at the open gate, Eva to Picasso, Teodoro to Jorge, Jorge to the south pool lawn, Picasso beach lane to the paseo.
+- **Dalí gate:** photographed closed, so it stays closed. Walking into it brings you out on the other side.
+- **Not reachable on foot:** P2E, behind the private Guillermo gate.
+- Two builds need not look alike at a join. To move or add one, edit `joins.ts` and run `node scripts/pilot_joins.cjs`, which walks every join both ways and checks that the whole resort is one connected walk.
+
 ## Compare the passage
 
 Run `npm run dev` and visit these views.

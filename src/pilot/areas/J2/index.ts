@@ -8,6 +8,8 @@ import {
 } from "../../../jorge-lane";
 import { surfaceTexture } from "../../../materials";
 import { siteYStreet } from "../../../terrain";
+import type { Skeleton } from "../../../types";
+import { dressHouses } from "../P2/houses";
 import { bindCoastMaterials } from "../P2/materials";
 import { buildMotes } from "../../scene/motes";
 import { toLocal, type P2 } from "../../util/geom";
@@ -189,7 +191,9 @@ function houses(group: THREE.Group, y: (s: number, d: number) => number) {
   }
 }
 
-export function buildJorge(scene: THREE.Scene): Omit<World, "arch" | "mats"> {
+export async function buildJorge(
+  scene: THREE.Scene,
+): Promise<Omit<World, "arch" | "mats">> {
   const stage = new THREE.Scene();
   stage.userData.decorationClearance = (x: number, z: number, r: number) => {
     const [s, d] = local(x, z);
@@ -337,6 +341,13 @@ export function buildJorge(scene: THREE.Scene): Omit<World, "arch" | "mats"> {
     group.add(flower);
   }
   houses(group, y);
+  const plan = map as unknown as Skeleton;
+  await dressHouses(
+    group,
+    plan,
+    plan.buildings.filter((b) => group.getObjectByName(b.id)),
+    (b) => group.getObjectByName(b.id)!.position.y + 2,
+  );
   bindCoastMaterials(group);
   group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 1.8));
   scene.add(group);

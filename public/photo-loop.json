@@ -805,13 +805,6 @@
      "requests": []
     },
     {
-     "id": "middle-pool-west-path-material",
-     "title": "Middle pool west: distinguish the crazy-paved pool path from the tiled Elena approach",
-     "priority": 2,
-     "dependencies": [],
-     "requests": []
-    },
-    {
      "id": "path-network-inventory-middle-pool",
      "title": "Middle pool: full-source path, tunnel and boundary inventory",
      "priority": 2,
@@ -2073,7 +2066,7 @@
      "id": "photo-elena-walkway-west-gates",
      "area": "elena",
      "kind": "photo",
-     "ask": "From under the walkway's west arch, photograph the paired 36 / 34 gates and the paving in front of them. Then stand at the gates and photograph back to the arch. If you can, measure from the arch to the gates with a tape.",
+     "ask": "From under the walkway's west arch, photograph the paired 36 / 34 gates and the paving in front of them. Then stand at the gates and photograph back to the arch. Measure from the arch to the gates with a tape, and the path side of the hedge kerbs from the arch.",
      "why": "task elena-tunnel-structure-correction: how far the gates stand from the arch, and where the hedge beds end",
      "photoRequest": "elena-walkway-west-gates",
      "status": "open",
@@ -10394,7 +10387,7 @@
      "id": "photo-elena-walkway-west-gates",
      "area": "elena",
      "kind": "photo",
-     "ask": "From under the walkway's west arch, photograph the paired 36 / 34 gates and the paving in front of them. Then stand at the gates and photograph back to the arch. If you can, measure from the arch to the gates with a tape.",
+     "ask": "From under the walkway's west arch, photograph the paired 36 / 34 gates and the paving in front of them. Then stand at the gates and photograph back to the arch. Measure from the arch to the gates with a tape, and the path side of the hedge kerbs from the arch.",
      "why": "task elena-tunnel-structure-correction: how far the gates stand from the arch, and where the hedge beds end",
      "photoRequest": "elena-walkway-west-gates",
      "status": "open",
@@ -13881,13 +13874,6 @@
     {
      "id": "main-pool-lawn-cameras",
      "title": "Main pool lawn and Enrique's steps: solve the photo cameras and close what still differs",
-     "priority": 2,
-     "dependencies": [],
-     "requests": []
-    },
-    {
-     "id": "middle-pool-west-path-material",
-     "title": "Middle pool west: distinguish the crazy-paved pool path from the tiled Elena approach",
      "priority": 2,
      "dependencies": [],
      "requests": []

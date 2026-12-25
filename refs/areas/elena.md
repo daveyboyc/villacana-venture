@@ -250,7 +250,7 @@ graph LR
   F40 --> PIMG_2690_jpg(["IMG_2690"])
   F40 --> PIMG_2811_jpg(["IMG_2811"])
   F40 --> PIMG_2812_jpg(["IMG_2812"])
-  A --> F41["Calle Elena covered walkway · measured kerb corners beside the path beyond the west arch · unreviewed"]
+  A --> F41["Calle Elena covered walkway · kerb corners beside the path beyond the west arch · unreviewed"]
   F41 --> PIMG_2202_jpg(["IMG_2202"])
   F41 --> PIMG_2255_jpg(["IMG_2255"])
   F41 --> PIMG_2520_jpg(["IMG_2520"])

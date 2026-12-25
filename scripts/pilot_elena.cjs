@@ -112,7 +112,9 @@ const { chromium } = require("playwright");
       const {HEROES} = await import("/src/pilot/area.ts");
       for(const h of HEROES) check(h.id,[h.x,h.z]);
       const wet = [[-176.66,20.09],[-128.57,91.95]].map(p=>world.walkable(...p));
-      const sideSteps = [0.6,1.9,2.7,3.7].map(s=>world.groundY(...toWorld(SIDE_STAIR,s,0)));
+      // Just before the first riser, then on each tread.
+      const { default: { steps: { risers: side } } } = await import("/data/middle_pool_north.json");
+      const sideSteps = [side[0]-0.03,...side.map(r=>r+0.2)].map(s=>world.groundY(...toWorld(SIDE_STAIR,s,0)));
       const archRay = new Raycaster(new Vector3(GATE.ox,0.5,GATE.oz),new Vector3(0,1,0));
       const view = new Raycaster(new Vector3(MIGUEL.ox,2.1,MIGUEL.oz),new Vector3(MIGUEL.ax,0,MIGUEL.az));
       const sightline = view.intersectObject(world.arch.group,true)[0]?.distance ?? 100;
