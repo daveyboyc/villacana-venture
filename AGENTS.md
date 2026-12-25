@@ -43,13 +43,14 @@ request. Accuracy is judged in Inspect (Layout, then Details); the last look is 
 Zones B (north pool, north lanes) and C (Dalí, Cervantes) only after reviewing what
 Zone A's verifier caught, and run at most three pairs at once.
 
-**Afterlight and the 3D model (Dave, 2026-12-25).** The original Afterlight (`pilot.html`, branch
-`pilot/afterlight-villacana`, PR #377) is the version being developed. The 3D model is its clay
-base: measured shapes, levels and positions, checked in Inspect. Fix shape in the model's `data/`
-files, which Afterlight reads, and bring `main` into the Afterlight branch so it picks them up; do
-finish, light, planting and atmosphere in Afterlight. Where Afterlight is closer to the photos, use
-it as a guide to what the model lacks and the photos as the evidence. Do not move Afterlight onto
-the shared page (`shared.html`) or send visitors there.
+**Afterlight is developed on the 3D map (Dave, 2026-12-25, later the same day; replaces #484's note).**
+Work on Afterlight in the 3D map: `src/finish/`, seen in Inspect's **Afterlight** view (`docs/FINISHES.md`).
+Do not add scenery to the original Afterlight (`pilot.html`, PR #377). Keep that PR open as the guide to what
+the map still lacks, such as recessed doorways, full pots and the covered walkway on Calle Elena, until the
+map catches up; the photos are the evidence. Closing or merging #377 deletes its page, which the Afterlight
+links still open. Shapes, levels and positions stay in the model's `data/` files and follow the placement
+rules below. Walls stay clean and white, as photographed: no stains, wear or tint. Visitors are still not
+sent to the shared page (`shared.html`).
 
 Read `docs/LAYOUT_ACCURACY.md` for the current layout view, sources and remaining
 uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
