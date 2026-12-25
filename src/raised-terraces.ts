@@ -268,10 +268,10 @@ export function addRaisedTerraces(scene: THREE.Scene): void {
       const { e, run, foot } = insetStepPlan(t, s), ground = siteY(...foot) + GROUND, rise = (floor - ground) / s.risers, slab = 0.045;
       const edgeStone = new THREE.MeshStandardMaterial({ color: "#6f6557", roughness: 1 }), stone = [edgeStone, edgeStone, paving, edgeStone, edgeStone, edgeStone];
       for (let i = 0; i < s.risers; i++) {
-        const front = -run + i * s.tread, back = Math.max(0.05, front + 0.05), y = i === s.risers - 1 ? floor + 0.004 : ground + rise * (i + 1), name = `${t.id}-inset-tread-${i + 1}`;
+        const front = -run + i * s.tread, back = Math.max(0.05, front + 0.05), y = i === s.risers - 1 ? floor : ground + rise * (i + 1), name = `${t.id}-inset-tread-${i + 1}`;
         const width = e.length - 0.02, at = (d: number) => along(e.a, e.u, e.length / 2, e.n, d);
         if (i < s.risers - 1) box(at((front + back) / 2), e.u, width, back - front, ground - 0.15, y - slab, white, name);
-        const nose = front - 0.025, end = i === s.risers - 1 ? 0.3 : back;
+        const nose = front - 0.025, end = i === s.risers - 1 ? 0 : back;
         box(at((nose + end) / 2), e.u, width, end - nose, y - slab, y, stone, name);
       }
     }
