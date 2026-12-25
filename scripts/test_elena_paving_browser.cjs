@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');const assert=require('node:assert/strict');
 (async()=>{
  const {createServer}=await import('vite');const server=await createServer({cacheDir:`node_modules/.vite-elena-${process.pid}`,server:{host:'127.0.0.1',port:0,strictPort:false},logLevel:'error'});await server.listen();
- const browser=await chromium.launch({args:['--no-sandbox']});
+ const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
  try{
   const page=await browser.newPage();await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/?view=map`);await page.waitForSelector('[data-elena-paving]');
   const threeUrl='/'+require('node:path').relative(process.cwd(),server.config.cacheDir).replaceAll('\\','/')+'/deps/three.js';
@@ -25,6 +25,13 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
    const crossPath=frontageScene.getObjectByName('cervantes-lawn-door-path'),south=model.boundaryReference.roads.find(r=>r.id==='elena-south'),crossPositions=crossPath.geometry.getAttribute('position'),crossUv=crossPath.geometry.getAttribute('uv');
    for(let i=0;i<crossPositions.count;i++){const expected=paving.elenaPavingUv(south,crossPositions.getX(i),crossPositions.getZ(i));if(Math.abs(expected[0]-crossUv.getX(i))>1e-4||Math.abs(expected[1]-crossUv.getY(i))>1e-4)throw Error('South cross-lawn path resets tile orientation or phase');}
    if(crossPath.material.map!==paving.elenaPavingTexture()||crossPath.material.color.getHexString()!=='ffffff')throw Error('South cross-lawn path uses a different tile field');
+   // The lane stops at the Cervantes tile edge instead of lying over them, and follows the ground (IMG_2513, IMG_2514).
+   const cervantes=model.boundaryReference.roads.find(r=>r.id==='cervantes'),geom=await import('/src/geom.ts');
+   const gap=([x,z])=>Math.min(...cervantes.points.slice(1).map((q,i)=>geom.closestOnSegment(x,z,...cervantes.points[i],...q).d))-cervantes.width/2;
+   for(const past of [0,.06]){const g=gap(paving.elenaPavedLine(lane,cervantes,past).at(-1));if(g<past-1e-6||g>past+.01)throw Error(`Elena north paving ends ${g} m from the Cervantes tiles`);}
+   if(paving.elenaPavedLine(south,cervantes)!==south.points)throw Error('Elena south was trimmed too');
+   const {addBoundaryReference}=await import('/src/boundaries.ts'),lanes=new THREE.Scene();addBoundaryReference(lanes,model.boundaryReference);
+   if(!lanes.children.some(o=>o.name==='elena-north-three-column'&&o.userData.followGround))throw Error('Elena north paving no longer follows the ground');
    return {rotationCases:4,columns:3,geometryUnchanged:true};
   },threeUrl);
   assert.equal(result.columns,3);assert.ok(await page.locator('[data-elena-paving="elena-north"]').count()>2);assert.ok(await page.locator('[data-elena-paving="elena-south"]').count()>2);
