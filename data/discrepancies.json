@@ -1120,7 +1120,7 @@
       "task": "elena-tunnel-structure-correction",
       "status": "open",
       "requests": [],
-      "description": "Covered walkway on Calle Elena. Reported 25 December 2026: from the same camera (H1) the original Afterlight shows recessed doorways with tiled sills, small side windows, white kerbs, a polished floor and full potted shrubs, as in IMG_2518, IMG_2519, IMG_2202 and IMG_2255, and the 3D model did not. The model has since been rebuilt from ten photos solved together: plaster walls with the raised, white-faced door recesses, four deep entrance bays, two panelled double doors, two shuttered windows with red sills, arches on piers, side ledges, offset tile floor, flower pebble mat, lantern, full pots and the hedges beyond. Stays open until an independent verifier has compared it with the photos. Known differences: ceiling 0.23 m lower than photographed, the two east bay doors are assumed, and the 34/36 gates measure about 3.5 m further away than modelled.",
+      "description": "Covered walkway on Calle Elena. Reported 25 December 2026: from the same camera (H1) the original Afterlight shows recessed doorways with tiled sills, small side windows, white kerbs, a polished floor and full potted shrubs, as in IMG_2518, IMG_2519, IMG_2202 and IMG_2255, and the 3D model did not. The model has since been rebuilt from ten photos solved together: plaster walls with the raised, white-faced door recesses, four deep entrance bays, two panelled double doors, two shuttered windows with red sills, arches on piers, side ledges, offset tile floor, flower pebble mat, lantern, full pots and the hedges beyond. A first independent check found the inside right and both ends wrong; the ends were then corrected: a slim dracaena in place of a stock yucca, kerbs turned round the bed ends with soil inside, and the stepped street face of the east arch. Stays open until an independent verifier has compared it again. Known differences: the ceiling and the gates (own records), and the two east bay doors are assumed.",
       "sources": [
         "IMG_2202.jpg",
         "IMG_2203.jpg",
@@ -1129,14 +1129,55 @@
         "IMG_2518.jpg",
         "IMG_2519.jpg",
         "IMG_2520.jpg",
+        "IMG_2521.jpg",
         "IMG_2537.jpg",
         "IMG_2689.jpg",
         "IMG_2690.jpg",
         "IMG_2691.jpg",
-        "IMG_2692.jpg"
+        "IMG_2692.jpg",
+        "IMG_2806.jpg",
+        "IMG_2811.jpg",
+        "IMG_2974.jpg"
       ],
       "features": [
         "building:6265201UF1366N_part5"
+      ]
+    },
+    {
+      "id": "elena-walkway-ceiling-too-low",
+      "area": "elena",
+      "kind": "placement",
+      "task": "elena-tunnel-structure-correction",
+      "status": "open",
+      "requests": [],
+      "description": "Covered walkway ceiling. The photos put it 2.48 to 2.50 m above the raised floor (joint solution of ten photos, and a second set of picks by the verifier, both scaled so that the double doors are 2.06 m high). The model has 2.27 m, because the storey above starts 2.6 m over the ground. Arch crowns, bay heads, vents and the lantern are therefore about 0.2 m lower than photographed. Raising the ceiling changes the storey above, so it was not done. A tape measure from floor to ceiling, or of one door, would settle the scale.",
+      "sources": [
+        "IMG_2255.jpg",
+        "IMG_2519.jpg",
+        "IMG_2520.jpg",
+        "IMG_2690.jpg"
+      ],
+      "features": [
+        "building:6265201UF1366N_part5"
+      ]
+    },
+    {
+      "id": "elena-gates-34-36-too-near",
+      "area": "elena",
+      "kind": "placement",
+      "task": "elena-tunnel-structure-correction",
+      "status": "open",
+      "requests": [],
+      "description": "The paired 36/34 gates beyond the covered walkway. The model has them 13.0 m from the lane portal. The foot of the middle post, cast on the floor level through the walkway cameras, falls at 16.2 m (IMG_2520), 16.8 m (IMG_2690) and 16.1 to 16.6 m (IMG_2255); the verifier's own picks give 15.4 to 16.7 m over four photos. All cameras look the same way from 13 to 15 m off, so one pixel is about 0.05 m and a small tilt moves the answer; meeting the sight lines without the floor gives anything from 12 to 20 m. Not moved. Photo request elena-walkway-west-gates asks for the view that would settle it.",
+      "sources": [
+        "IMG_2202.jpg",
+        "IMG_2255.jpg",
+        "IMG_2519.jpg",
+        "IMG_2520.jpg",
+        "IMG_2690.jpg"
+      ],
+      "features": [
+        "elena_gated_entry.json:elena-gated-entry"
       ]
     }
   ]

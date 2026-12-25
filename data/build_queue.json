@@ -1981,7 +1981,13 @@
       "status": "open",
       "features": [
         "building:6265201UF1366N_part5",
-        "elena_gated_entry.json:elena-gated-entry"
+        "elena_gated_entry.json:elena-gated-entry",
+        "elena_walkway.json:elena-walkway-floor",
+        "elena_walkway.json:elena-walkway-steps-ramp",
+        "elena_walkway.json:elena-walkway-wall-details",
+        "elena_walkway.json:elena-walkway-east-bay-doors",
+        "elena_walkway.json:elena-walkway-court-kerbs",
+        "elena_walkway.json:elena-walkway-court-beds"
       ],
       "issue": 146
     },
