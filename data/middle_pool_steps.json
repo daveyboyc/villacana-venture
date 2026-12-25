@@ -20,6 +20,8 @@
   0.95
  ],
  "end": 2.6,
+ "treads": "stone",
+ "landingSlab": 0.45,
  "ground": {"halfWidth": 1.1, "blend": 1.0},
  "evidence": [
   "IMG_2333.jpg",

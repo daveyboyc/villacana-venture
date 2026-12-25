@@ -514,8 +514,8 @@
     }
    ],
    "tasks": {
-    "open": 4,
-    "inProgress": 4,
+    "open": 3,
+    "inProgress": 5,
     "titles": [
      "Middle pool: ground levels against the laser survey, and the beds beside the south-west steps",
      "Check pool-to-gate spacing and build photo-supported tunnel entrance context",
@@ -547,7 +547,7 @@
      "accepted": 0
     },
     "requests": [],
-    "readyTasks": 3
+    "readyTasks": 2
    },
    "light": {
     "colour": "amber",
@@ -4485,8 +4485,8 @@
     }
    ],
    "tasks": {
-    "open": 58,
-    "inProgress": 66,
+    "open": 57,
+    "inProgress": 67,
     "titles": [
      "Middle pool: ground levels against the laser survey, and the beds beside the south-west steps",
      "North pool: resolve concealed ground edges, lane widths and remaining roof projections",
@@ -5679,7 +5679,7 @@
       "state": "open"
      }
     ],
-    "readyTasks": 43
+    "readyTasks": 42
    },
    "light": {
     "colour": "red",
