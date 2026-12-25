@@ -59,6 +59,8 @@ export function elenaWalkwayGroundOffset(x: number, z: number): number {
 }
 
 type Side = (typeof M.sides)[number];
+/** How far the houses' lane walls beside the arch are carried down below their floor level, to under the lane. */
+const FOOT = 0.6;
 const passage = (skeleton.buildings as unknown as { id: string; ring: Vec2[] }[]).find((b) => b.id === data.passageId);
 /** Underside of the storey above, in the walkway's own heights. */
 function soffitY(): number {
@@ -90,6 +92,15 @@ export function openElenaWalkwayWalls(geometry: THREE.BufferGeometry, base: Vec2
     const C = six.find((v) => y1 - v.p.y < 1e-4 && Math.hypot(v.p.x - A.p.x, v.p.z - A.p.z) < 1e-3);
     const a0 = along(A.p.x, A.p.z), b0 = across(A.p.x, A.p.z), a1 = B ? along(B.p.x, B.p.z) : 0, b1 = B ? across(B.p.x, B.p.z) : 0;
     const side = M.sides.find((s) => Math.sign(b0) === s.side);
+    // The house keeps one floor level, which leaves its lane wall hanging 0.3 to 0.5 m over the lane beside the arch.
+    // Carry that wall down to the ground as the same surface.
+    const lane = B && C && Math.max(a0, a1) < 1.3 && Math.abs(b0) > 1.6 && Math.abs(b1) > 1.6 && Math.max(Math.abs(b0), Math.abs(b1)) < 6.9;
+    if (lane) {
+      const drop = -FOOT / (y1 - y0), flip = B.p.clone().sub(A.p).cross(C.p.clone().sub(A.p)).dot(A.n) < 0;
+      const down = (v: Vert): Vert => ({ p: v.p.clone().addScaledVector(C.p.clone().sub(A.p), drop), t: v.t.clone().addScaledVector(C.t.clone().sub(A.t), drop), n: A.n.clone() });
+      const [a, b, c, d] = [down(A), down(B), B, A];
+      out.push(...six, ...(flip ? [a, c, b, a, d, c] : [a, b, c, a, c, d])); changed = true; continue;
+    }
     const facing = B && C && side && y1 > top && Math.abs(b0) < 1.9 && Math.abs(b1) < 1.9 && Math.min(a0, a1) < side.recess[0] && Math.max(a0, a1) > side.window.along[1];
     if (!facing) { out.push(...six); continue; }
     changed = true;
