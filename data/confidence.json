@@ -723,9 +723,13 @@
       "level": "inferred",
       "why": "The two east entrance bays are photographed (IMG_2518, 2689, 2690, 2808) but no photo looks in at the doors. Doors matching the two photographed west ones are assumed."
     },
+    "elena_walkway.json:elena-walkway-court-kerbs": {
+      "level": "estimated",
+      "why": "Three path-side kerb corners were cast on the floor through IMG_2690, 2520 and 2255 and agree to 0.2 m; the registry strip they hang from is uncertain by 1 to 1.5 m."
+    },
     "elena_walkway.json:elena-walkway-court-beds": {
       "level": "estimated",
-      "why": "Hedges behind low white kerbs are clear in IMG_2202, 2521, 2520 and 2811; the path edge is measured, the bed lengths and depths are estimated."
+      "why": "Hedges behind low white kerbs with rounded returned ends and a slim dracaena are clear in IMG_2202, 2521, 2520 and 2811. The depth to the house wall, the start of the near north bed and the far end of the south bed are hidden by leaves or the arch and are estimated."
     },
     "eva_lane.json:eva-lane-east": {
       "level": "photographed",

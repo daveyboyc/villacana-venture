@@ -155,7 +155,7 @@
  },
  "measured": {
   "about": "What the photographs show, measured together. src/elena-walkway.ts and scripts/check_elena_walkway.py read this block. Units are metres in this file's frame: along from the front of the first step, across north positive, up from the raised floor. The older fields outside this block (level, arches, pebbleMat, doors, signs, hatch, lantern, kerb) are the earlier single-photo estimates, kept unchanged because the original Afterlight (src/pilot) reads them.",
-  "method": "Ten photographs (IMG_2203, 2255, 2459, 2518, 2519, 2520, 2537, 2538, 2689, 2690) solved together from 207 hand-picked points on shared corners: 4.5 px rms at 1200 x 1600, 1 to 3 cm between neighbouring features. The solution has no scale of its own. The scale used makes the double doors 2.06 m, the floor tiles 0.198 m and the walkway 9.17 m long against the registry's 9.05 m. Another scale within about 4 % would also be plausible, so every size carries that error, and the whole walkway still sits on the registry strip, which is 1 to 1.5 m uncertain. No placement approval is claimed.",
+  "method": "Ten photographs (IMG_2203, 2255, 2459, 2518, 2519, 2520, 2537, 2538, 2689, 2690) solved together from 207 hand-picked points on shared corners: 4.5 px rms at 1200 x 1600, 1 to 3 cm between neighbouring features. The solution has no scale of its own. The scale used makes the double doors 2.06 m, the floor tiles 0.198 m and the walkway 9.17 m long against the registry's 9.05 m. Another scale within about 4 % would also be plausible, so every size carries that error, and the whole walkway still sits on the registry strip, which is 1 to 1.5 m uncertain. Two street photographs (IMG_2806, 2974) were added later and all twelve cameras are recorded in data/photo_poses.json, with held-out points. No placement approval is claimed.",
   "trust": "estimated",
   "walls": {
    "halfWidth": 1.4,
@@ -201,7 +201,7 @@
    "photoCrown": 2.36,
    "photoCeiling": 2.5,
    "plinthTop": 0.5,
-   "plinthOut": 0.03,
+   "plinthOut": 0.055,
    "imposts": [
     1.09,
     1.16
@@ -215,21 +215,46 @@
     9.05
    ],
    "evidence": [
+    "IMG_2202.jpg",
+    "IMG_2203.jpg",
+    "IMG_2255.jpg",
+    "IMG_2456.jpg",
     "IMG_2519.jpg",
     "IMG_2520.jpg",
-    "IMG_2690.jpg",
-    "IMG_2255.jpg",
-    "IMG_2203.jpg",
-    "IMG_2538.jpg",
     "IMG_2521.jpg",
-    "IMG_2202.jpg",
+    "IMG_2538.jpg",
+    "IMG_2690.jpg",
     "IMG_2806.jpg",
-    "IMG_2974.jpg",
-    "IMG_2456.jpg"
+    "IMG_2974.jpg"
    ],
    "trust": "measured opening; projections estimated",
    "basis": "Round arch on square piers with an impost band and a deeper plinth at each end. The photos put the ceiling 2.50 m above the floor and the crown at 2.36 m. The model's upper storey leaves 2.27 m, so the arch is built 0.2 m lower and slightly flattened. The west arch measures 8.92 m along and is built at 8.80 m to finish at the registry end.",
-   "crown": 2.16
+   "crown": 2.16,
+   "street": {
+    "plinth": 0,
+    "rebate": 0.065,
+    "rebateFrom": 1.24,
+    "outer": 1.56,
+    "evidence": [
+     "IMG_2806.jpg",
+     "IMG_2974.jpg"
+    ],
+    "trust": "measured",
+    "basis": "The street face steps twice. From the opening: the arch wall, then a straight pilaster 0.065 m proud of it starting 0.07 m from the opening, ending 1.56 m from the centre, then the arch wall's plane again at the outer corner (south pier, IMG_2806; the north pier's outer corner is behind the window grille and assumed to match). Impost band and plinth follow every step. The whole face stands a few centimetres back so that the plinth ends on the registry line."
+   },
+   "inside": {
+    "proud": 0.065,
+    "from": 1.25,
+    "evidence": [
+     "IMG_2520.jpg",
+     "IMG_2521.jpg",
+     "IMG_2202.jpg",
+     "IMG_2203.jpg",
+     "IMG_2538.jpg"
+    ],
+    "trust": "photographed; projection taken from the street face",
+    "basis": "Inside the walkway a flat strip runs up beside each side wall, just proud of the arch wall."
+   }
   },
   "floor": {
    "tile": 0.198,
@@ -448,9 +473,11 @@
      ],
      "evidence": [
       "IMG_2520.jpg",
-      "IMG_2255.jpg"
+      "IMG_2521.jpg",
+      "IMG_2202.jpg"
      ],
-     "trust": "position along the wall measured; lowered to fit the model's ceiling"
+     "trust": "position along the wall measured; lowered to fit the model's ceiling",
+     "colour": "dark"
     },
     "covers": [
      {
@@ -492,7 +519,32 @@
      ],
      "trust": "measured"
     },
-    "plaques": []
+    "plaques": [],
+    "eastVent": {
+     "along": [
+      1.7,
+      1.84
+     ],
+     "up": [
+      2.05,
+      2.2
+     ],
+     "colour": "dark",
+     "evidence": [
+      "IMG_2203.jpg"
+     ],
+     "trust": "position along the wall measured; lowered to fit the model's ceiling",
+     "basis": "Dark louvre high on the south wall just inside the east arch."
+    },
+    "bell": {
+     "niche": "south-west-entrance",
+     "up": 1.5,
+     "evidence": [
+      "IMG_2692.jpg"
+     ],
+     "trust": "photographed; height estimated from the door grille",
+     "basis": "Small white bell push on the bay's east return beside the door."
+    }
    },
    {
     "side": 1,
@@ -651,7 +703,8 @@
       "IMG_2520.jpg",
       "IMG_2255.jpg"
      ],
-     "trust": "position along the wall measured; lowered to fit the model's ceiling"
+     "trust": "position along the wall measured; lowered to fit the model's ceiling",
+     "colour": "white"
     },
     "covers": [
      {
@@ -780,7 +833,8 @@
     ],
     "trust": "measured",
     "basis": "Terracotta pot with a full schefflera about 1 m wide, 1.2 m to the top. The photo gives 8.60 m along; moved with the west arch.",
-    "foliageFrom": 0.36
+    "foliageFrom": 0.36,
+    "saucer": 0.18
    },
    {
     "prop": "calle-elena-3",
@@ -798,7 +852,8 @@
     ],
     "trust": "measured",
     "basis": "Matching pot, 1.1 m to the top. The photo gives 8.42 m along.",
-    "foliageFrom": 0.36
+    "foliageFrom": 0.36,
+    "saucer": 0.18
    }
   ],
   "courtBeds": {
@@ -807,49 +862,147 @@
     "IMG_2521.jpg",
     "IMG_2520.jpg",
     "IMG_2690.jpg",
+    "IMG_2255.jpg",
     "IMG_2811.jpg",
     "IMG_2812.jpg"
    ],
-   "trust": "estimated",
-   "basis": "Clipped hedges behind low white kerbs either side of the path beyond the west arch. The path edge is measured at 0.65 to 0.8 m from the centre; depth behind the hedge and where each bed ends are estimated. The photos put the 36/34 gates about 16.5 m along, 3.5 m beyond the model's, so the beds stop short of the model's gates.",
+   "trust": "path-side corners measured; depth and hidden ends estimated",
+   "basis": "Clipped hedges in soil behind low white kerbs that turn round the bed ends with rounded corners. The two north beds are separate: IMG_2690, 2520, 2811 and 2202 show paving between the far bed's returned end and the start of the near kerb. `along` and `across` are the kerb's outer foot. `measuredCorners` were cast on the floor level through the solved cameras of IMG_2690, 2520 and 2255.",
+   "kerb": {
+    "width": 0.1,
+    "height": 0.12,
+    "radius": 0.12
+   },
+   "soil": "The hedge stands back from the kerb: bare soil shows between them in IMG_2811, 2520 and 2202.",
    "beds": [
     {
      "id": "north-near",
      "along": [
-      9.25,
-      10.55
+      9.27,
+      10.93
      ],
      "across": [
-      0.75,
-      1.25
+      0.72,
+      1.45
      ],
-     "height": 1.3
+     "hedge": {
+      "along": [
+       9.4,
+       10.8
+      ],
+      "across": [
+       0.88,
+       1.42
+      ]
+     },
+     "height": 1.3,
+     "measuredCorners": [
+      [
+       9.27,
+       0.72
+      ]
+     ],
+     "estimated": "depth to the house wall; the west end, where leaves hide the kerb's start: three photos give 10.3, 10.8 and 11.3 m"
     },
     {
      "id": "north-far",
      "along": [
-      10.95,
-      12.45
+      12.13,
+      12.85
      ],
      "across": [
-      0.72,
-      1.25
+      0.68,
+      1.45
      ],
-     "height": 1.25
+     "hedge": {
+      "along": [
+       12.36,
+       12.82
+      ],
+      "across": [
+       0.84,
+       1.42
+      ]
+     },
+     "height": 1.25,
+     "measuredCorners": [
+      [
+       12.13,
+       0.68
+      ]
+     ],
+     "estimated": "depth; its far end runs on to the gates, which the photos put about 3.5 m beyond the model's, so it is cut short here"
     },
     {
      "id": "south",
      "along": [
-      9.25,
+      9.34,
       11.1
      ],
      "across": [
-      -1.25,
-      -0.72
+      -1.45,
+      -0.67
      ],
-     "height": 1.1
+     "hedge": {
+      "along": [
+       9.48,
+       10.96
+      ],
+      "across": [
+       -1.42,
+       -0.83
+      ]
+     },
+     "height": 1.0,
+     "measuredCorners": [
+      [
+       9.34,
+       -0.67
+      ]
+     ],
+     "estimated": "far end and depth; the pot and the dracaena hide them"
     }
    ]
+  },
+  "footStrip": {
+   "along": [
+    -0.25,
+    0
+   ],
+   "across": [
+    -1.66,
+    1.66
+   ],
+   "evidence": [
+    "IMG_2459.jpg",
+    "IMG_2518.jpg",
+    "IMG_2806.jpg",
+    "IMG_2974.jpg"
+   ],
+   "trust": "photographed; width measured, varies",
+   "basis": "Grey washed-gravel strip between the lane tiles and the foot of the steps and ramp. The photos give 0.16 to 0.38 m wide, uneven; built 0.25 m."
+  },
+  "dracaena": {
+   "prop": "calle-elena-5",
+   "along": 10.1,
+   "across": -0.98,
+   "crownUp": 1.63,
+   "leaf": [
+    0.42,
+    0.72
+   ],
+   "spread": 0.36,
+   "trunk": 0.038,
+   "evidence": [
+    "IMG_2202.jpg",
+    "IMG_2520.jpg",
+    "IMG_2521.jpg",
+    "IMG_2690.jpg",
+    "IMG_2255.jpg",
+    "IMG_2811.jpg"
+   ],
+   "trust": "measured crown; trunk foot estimated below the pot plants",
+   "basis": "One slim bare trunk with a single crown of long strap leaves, the upper ones upright, the lower ones hanging. Sight lines from IMG_2690, 2520 and 2255 meet within 4 cm at 10.19 m along, 0.94 m south and 1.63 m above the raised floor. Leaf tips reach about 2.0 to 2.15 m and hang to about 1.1 m; they stay over the bed, not the path."
   }
  },
  "trust": "Photo-supported forms measured together from ten photographs (see measured.method): steps, ramp and ledges, tiled floor, pebble mat, raised thresholds, four deep entrance bays, two double doors, two shuttered windows, end arches and fittings. Relative positions agree to a few centimetres; the overall scale is uncertain by about 4 % and the registry position by 1 to 1.5 m. The two east single doors are inferred. The registry footprint, neighbouring houses, upper storey, roof and collision are unchanged. No independent placement approval is recorded.",

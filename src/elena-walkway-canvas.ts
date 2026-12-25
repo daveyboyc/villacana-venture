@@ -75,6 +75,16 @@ export function plainTileCanvas(nx = 4, ny = 4): HTMLCanvasElement {
     for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { g.fillStyle = clay(hash(i * 7 + j, 5)); g.fillRect(i * w + 1.5, j * h + 1.5, w - 3, h - 3); }
   });
 }
+/** Washed gravel set in grey mortar. */
+export function gravelCanvas(): HTMLCanvasElement {
+  return draw(256, 256, (g) => {
+    g.fillStyle = "#aaa294"; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 1500; i++) {
+      const v = 128 + Math.floor(hash(i, 3) * 60); g.fillStyle = `rgb(${v + 6},${v},${v - 10})`;
+      g.beginPath(); g.ellipse(hash(i, 1) * 256, hash(i, 2) * 256, 2 + hash(i, 4) * 2, 1.5 + hash(i, 5) * 1.5, hash(i, 6) * 3, 0, 7); g.fill();
+    }
+  });
+}
 /** Red studded rubber ramp matting. */
 export function studCanvas(): HTMLCanvasElement {
   return draw(256, 256, (g) => {

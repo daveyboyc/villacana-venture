@@ -190,6 +190,39 @@ export function scheffleraBush(o: { width: number; height: number; seed: number 
   return f.build("schefflera");
 }
 
+/**
+ * A slim dracaena: one bare ringed trunk with a single crown of long strap leaves, the young ones upright and
+ * the old ones hanging. Stands on y = 0; no leaf reaches past `limit` along +z (the side of the path).
+ */
+export function dracaena(o: { trunk: number; radius: number; leaf: [number, number]; spread: number; limit: number; count: number; seed: number }): THREE.Group {
+  const rng = seeded(o.seed), group = new THREE.Group(); group.name = "dracaena";
+  const bark = new THREE.MeshStandardMaterial({ color: "#5d4a39", roughness: 1 });
+  for (let i = 0, n = Math.round(o.trunk / 0.05); i < n; i++) {
+    const t = i / n, r = o.radius * (1.12 - 0.3 * t), ring = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.94, r * 1.05, o.trunk / n + 0.004, 9), bark);
+    ring.position.set(0, o.trunk * (t + 0.5 / n), 0); ring.castShadow = true; group.add(ring);
+  }
+  const pos: number[] = [], col: number[] = [], index: number[] = [], S = 8;
+  const greens = ["#4c6f38", "#5d8345", "#6f9450", "#86a55c"].map((c) => new THREE.Color(c));
+  for (let i = 0; i < o.count; i++) {
+    const t = i / (o.count - 1), a = i * 2.39996 + (rng() - 0.5) * 0.5, len = o.leaf[0] + (o.leaf[1] - o.leaf[0]) * Math.min(1, t * 1.5) * (0.85 + rng() * 0.2);
+    const start = 1.45 - 1.5 * t + (rng() - 0.5) * 0.2, end = Math.max(-1.5, 1.15 - 3.6 * t), width = 0.019 + rng() * 0.006, base = pos.length / 3;
+    const colour = greens[Math.min(3, Math.floor(rng() * 2.4 + (1 - t) * 1.4))].clone().multiplyScalar(0.9 + rng() * 0.2);
+    const p = new THREE.Vector3(Math.cos(a) * 0.015, o.trunk - 0.07 * t, Math.sin(a) * 0.015), side = new THREE.Vector3(-Math.sin(a), 0, Math.cos(a));
+    for (let k = 0; k <= S; k++) {
+      const u = k / S, e = start + (end - start) * Math.min(1, u * 1.5), w = width * Math.min(1, 0.55 + u * 2) * Math.sqrt(Math.max(0, 1 - u ** 3));
+      for (const s of [-1, 1]) { const q = p.clone().addScaledVector(side, s * w); pos.push(q.x, q.y, Math.min(o.limit, q.z)); col.push(colour.r, colour.g, colour.b); }
+      if (k < S) index.push(base + 2 * k, base + 2 * k + 1, base + 2 * k + 2, base + 2 * k + 1, base + 2 * k + 3, base + 2 * k + 2);
+      const reach = Math.hypot(p.x, p.z) < o.spread ? 1 : 0.15;
+      p.add(new THREE.Vector3(Math.cos(a) * Math.cos(e) * reach, Math.sin(e), Math.sin(a) * Math.cos(e) * reach).multiplyScalar(len / S));
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(index); g.computeVertexNormals();
+  const leaves = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.7 }));
+  leaves.name = "dracaena-leaves"; leaves.castShadow = leaves.receiveShadow = true; group.add(leaves);
+  return group;
+}
+
 /** The round clipped tree on the Eva lawn (IMG_2336, IMG_2503): pale smooth trunk, a domed crown of small glossy leaves. */
 export function roundClippedTree(o: { trunk: number; crown: number; crownHeight: number; seed: number }): THREE.Group {
   const rng = seeded(o.seed), f = new Foliage(rng);

@@ -401,6 +401,7 @@ export function addProps(
     return m;
   };
   for (const p of props) {
+    if (p.ownModel) continue;
     switch (p.kind) {
       case "pool_steps": {
         // Straight steps square to the nearest wall, or curved along it where the entry says

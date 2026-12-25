@@ -1,5 +1,7 @@
 import * as THREE from "three";
 import entry from "../data/elena_gated_entry.json";
+import walkway from "../data/elena_walkway.json";
+import { elenaFloorCanvas, FLOOR_UNITS } from "./elena-walkway-canvas";
 import { plasterMaterial } from "./materials";
 import { segmentStrip as strip } from "./mesh-kit";
 import { addSprites } from "./sprites";
@@ -32,13 +34,16 @@ export function addElenaGatedEntry(scene:THREE.Scene):void {
  head.quadraticCurveTo(-length/4,entry.height+.25,-length/2,entry.height+.1);head.closePath();
  const lintel=new THREE.Mesh(new THREE.ExtrudeGeometry(head,{depth:entry.thickness,bevelEnabled:false}).translate(0,0,-entry.thickness/2),plaster);
  const c=at(0);lintel.position.set(c[0],0,c[1]);lintel.rotation.y=-Math.atan2(along[1],along[0]);lintel.name=entry.id;scene.add(lintel);
- // Pattern follows the photographed red squares with small white/blue inserts.
- const canvas=document.createElement("canvas");canvas.width=canvas.height=128;const ctx=canvas.getContext("2d")!;
- ctx.fillStyle="#a75c3c";ctx.fillRect(0,0,128,128);ctx.strokeStyle="#d1b595";ctx.lineWidth=3;ctx.strokeRect(0,0,128,128);
- ctx.fillStyle="#eee5cf";ctx.fillRect(53,53,22,22);ctx.strokeStyle="#42616b";ctx.lineWidth=2;ctx.strokeRect(57,57,14,14);ctx.beginPath();ctx.arc(64,64,4,0,Math.PI*2);ctx.stroke();
- const tex=new THREE.CanvasTexture(canvas);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(1/.42,1/.42);tex.colorSpace=THREE.SRGBColorSpace;
+ // The covered walkway's patterned floor runs on out to the gates in one lattice (IMG_2202, 2811, 2520).
+ const tex=new THREE.CanvasTexture(elenaFloorCanvas(false));tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
  const shape=new THREE.Shape(elenaEntryRing.map(([x,z])=>new THREE.Vector2(x,-z)));
- const paving=new THREE.Mesh(new THREE.ShapeGeometry(shape).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:tex,roughness:.9}));
+ const floor=new THREE.ShapeGeometry(shape).rotateX(-Math.PI/2),pos=floor.getAttribute("position"),uv=floor.getAttribute("uv");
+ const f=walkway.frame,m=walkway.measured.floor,size=m.insert*FLOOR_UNITS;
+ for(let i=0;i<pos.count;i++){
+  const x=pos.getX(i)-f.origin[0],z=pos.getZ(i)-f.origin[1];
+  uv.setXY(i,(x*f.along[0]+z*f.along[1]-m.insertAt[0])/size,(x*f.across[0]+z*f.across[1]-m.insertAt[1])/size);
+ }
+ const paving=new THREE.Mesh(floor,new THREE.MeshStandardMaterial({map:tex,roughness:.75}));
  paving.position.y=.075;paving.name=entry.id+"-tiles";paving.receiveShadow=true;scene.add(paving);
  // addSprites enforces Details-only visibility and the shared route-clearance guard.
  addSprites(scene,"bougainvillea",entry.planting);
