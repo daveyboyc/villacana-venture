@@ -9,7 +9,7 @@ import type { MeshBuilder, V3 } from "../../util/mesh";
 // the reference terrain's absolute foot heights to either local flight.
 export const rise = 0.5;
 // The upper patio reaches this far from the foot, however short the flight is.
-export const landingEnd = 5.18;
+export const landingEnd = 6.19;
 
 export function westGrade(side: Frame, eva: Frame) {
   const faces: [V3, V3, V3][] = [];
@@ -19,10 +19,13 @@ export function westGrade(side: Frame, eva: Frame) {
   const half = north.steps.width / 2;
   const start = north.steps.risers[0],
     end = north.steps.end;
-  const corner = middle.planter.ring;
-  const back = at(corner[5], 0),
-    bend = at(corner[4], 0),
-    turn = at(corner[3], 0);
+  // The planter's rear wall, from its south return up to the rounded end by the steps.
+  // Its ring starts at the north front, so the rear wall is everything after the south corner.
+  const ring = middle.planter.ring;
+  const south = ring.reduce((best, p, i) => (p[1] > ring[best][1] ? i : best), 0);
+  const rear = ring.slice(south + 1).map((p) => at(p, 0));
+  const turn = rear[0],
+    back = rear[rear.length - 1];
   const toe = nw(start, -half, 0),
     head = nw(end, -half, rise);
   const left = nw(landingEnd, -half, rise),
@@ -36,7 +39,7 @@ export function westGrade(side: Frame, eva: Frame) {
   const far = nw(landingEnd + 1.6, -half, 0);
   const quad = (a: V3, b: V3, c: V3, d: V3) => faces.push([a, b, c], [a, c, d]);
   quad(toe, head, crest, back);
-  faces.push([back, crest, bend], [bend, crest, turn]);
+  for (let i = 1; i < rear.length; i++) faces.push([rear[i], crest, rear[i - 1]]);
   faces.push([turn, crest, shoulder]);
   quad(head, left, outer, crest);
   faces.push([left, far, outer], [outer, shoulder, crest]);
