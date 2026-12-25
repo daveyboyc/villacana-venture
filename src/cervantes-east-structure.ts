@@ -356,7 +356,7 @@ export function addCervantesEastStructure(scene: THREE.Scene): void {
       door.s,
       gw.o + 0.02,
       door.surroundWidth,
-      door.surroundHeight,
+      door.surroundHeight + FOOT, // recorded from the ground; the foot is below it
       gw.thickness + 0.08,
       0.16,
       doorBaseY - FOOT,
@@ -367,7 +367,7 @@ export function addCervantesEastStructure(scene: THREE.Scene): void {
   group.add(
     archedPanel(
       door.s,
-      gw.o + gw.thickness / 2 + 0.03,
+      gw.o + gw.thickness / 2 + 0.038, // just clear of the surround face
       door.width,
       door.height,
       0.06,

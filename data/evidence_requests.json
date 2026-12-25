@@ -328,6 +328,23 @@
         "IMG_2197.jpg",
         "map:ground"
       ]
+    },
+    {
+      "id": "cervantes-garden-door-bed-soil",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "See the photo request of the same name: a look down into the bed west of the arched garden door's steps, showing its soil and how it joins the long lane bed.",
+      "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review; the hedge hides the soil level and how the beds join.",
+      "features": [
+        "cervantes_garden_door.json:cervantes-garden-door",
+        "cervantes_lane_edges.json:cervantes-north-bed-west"
+      ],
+      "status": "open",
+      "sources": [
+        "IMG_2286.jpg",
+        "IMG_2327.jpg",
+        "IMG_2328.jpg"
+      ]
     }
   ]
 }

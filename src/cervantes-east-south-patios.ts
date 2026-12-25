@@ -2,6 +2,7 @@ import * as THREE from "three";
 import data from "../data/cervantes_east_south_patios.json";
 import { barrierRings, roadHeight } from "./boundaries";
 import { WALL_FOOT } from "./wall-foot";
+import { groundElenaWall } from "./elena-wall-ground";
 import { pointInRing } from "./geom";
 import { plasterMaterial } from "./materials";
 import { addSprites, type SpriteKind } from "./sprites";
@@ -39,13 +40,16 @@ export function addCervantesEastSouthPatios(scene: THREE.Scene, reference: Bound
   const coping=new THREE.Mesh(new THREE.ExtrudeGeometry(cap,{depth:wall.thickness+.08,bevelEnabled:false,curveSegments:20}).translate(0,0,-(wall.thickness+.08)/2),white);
   coping.position.set(d.at[0],base,d.at[1]);coping.rotation.y=-Math.atan2(u[1],u[0]);add(coping,d.id+"-curved-coping");
   const p=cervantesEastSouthPergola,[a,b,c,d0]=p.ring;
-  for(const [x,z] of p.ring){const post=new THREE.Mesh(new THREE.BoxGeometry(p.post,p.height-foot,p.post),timber);post.position.set(x,base+(p.height+foot)/2,z);add(post,p.id+"-post");}
+  // One level frame: every piece stands on the ground under the pergola's middle, not under its own.
+  const middle:Vec2=[(a[0]+c[0])/2,(a[1]+c[1])/2],from=scene.children.length,postFoot=foot-.1;
+  for(const [x,z] of p.ring){const post=new THREE.Mesh(new THREE.BoxGeometry(p.post,p.height-postFoot,p.post),timber);post.position.set(x,base+(p.height+postFoot)/2,z);add(post,p.id+"-post");}
   beam(a,b,p.height-p.beam,p.beam,p.beam,timber,p.id);beam(d0,c,p.height-p.beam,p.beam,p.beam,timber,p.id);
   const lerp=(a:Vec2,b:Vec2,t:number):Vec2=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
   const rafters=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/p.rafterSpacing);
   for(let i=0;i<=rafters;i++)beam(lerp(a,b,i/rafters),lerp(d0,c,i/rafters),p.height,.07,.1,timber,p.id+"-rafter");
   // Closely laid cane slats form the photographed continuous shade cover in Layout too.
   const canes=Math.ceil(Math.hypot(d0[0]-a[0],d0[1]-a[1])/p.caneSpacing);
-  for(let i=0;i<=canes;i++)beam(lerp(a,d0,i/canes),lerp(b,c,i/canes),p.height+.1,p.caneSpacing*1.02,.025,cane,p.id+"-cane");
+  for(let i=0;i<=canes;i++)beam(lerp(a,d0,i/canes),lerp(b,c,i/canes),p.height+.092,p.caneSpacing*1.02,.025,cane,p.id+"-cane");
+  for(const piece of scene.children.slice(from))groundElenaWall(piece as THREE.Mesh,middle);
   for(const q of data.planting)addSprites(scene,q.kind as SpriteKind,[{x:q.at[0],z:q.at[1],y:base+q.y,scale:q.scale}]);
 }
