@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W2 · Calle Eva west | Field comparisons</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f8f6f1;color:#1f312e;font:16px/1.5 system-ui;max-width:1200px;padding:3vw}h1{font:normal clamp(30px,5vw,65px) Georgia;margin:.3em 0}h2{font:normal 29px Georgia;margin:.5em 0}
+header{border-bottom:2px solid #263b31;padding-bottom:1em}b,figcaption{font:600 12px system-ui;text-transform:uppercase;letter-spacing:.13em;color:#805137}p{max-width:78ch}
+section{border-bottom:1px solid #c7c4b8;padding:1.8em 0;break-inside:avoid}figure{margin:0}img{width:100%;height:auto;display:block}figcaption{padding:.65em 0}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+@media print{@page{size:A4 landscape;margin:13mm}header,section{break-after:page;border:none}body{padding:0;font-size:13px}header img{max-height:115mm;width:auto}section{padding:0}article{display:flex}figure{max-width:32%}figure img{height:114mm;width:auto;max-width:100%;object-fit:contain}h2{font-size:24px}p{max-width:98ch}}
+</style>
+<header><b>Villacana · W2 &nbsp; / &nbsp; Field comparisons</b>
+<h1>Calle Eva west</h1>
+<p>Follow the lane from Dalí to the pool, then look back. The cyan edges show the proposed route. Red marks the mapped line. The final five metres reconcile two conflicting alignments.</p>
+<img src="plan.jpg" alt="Proposed alignment over the aerial and registry">
+<p>Estimated cameras · 68° vertical · Performance preset · No calibrated placement. The street and fork beyond the western drain belong to D2.</p></header>
+<main></main>
+<script>
+const rows=[
+[2705,"Across the lawn","Compare the Strelitzia against the corner door and the stepped height of the garden wall. The row beyond the lawn is incomplete."],
+[2553,"The approach from Dalí","Follow the unbroken four columns of clay. A raised bed begins beyond the lawn. Flanking garden depths remain estimates."],
+[2706,"The garden corner","The clipped edge breaks at the private spur. Compare the setback, lane width and the tree crown against the sky."],
+[2708,"The second drain","Look for the timber door, grilles and low white wall. The drain and door are a separate group from the entrance at Dalí."],
+[2709,"Inside the porch","Two risers share the approach with a red ramp. The blue inserts stop at the porch edge. The covered depth remains unmeasured."],
+[2710,"The pool gate","Compare the lintel planting and gate width. Look beyond to the unchanged B0 garden and its differing planting."],
+[2333,"From the courtyard","B0 keeps its three risers and adjacent ramp. This check looks back into the new lane."],
+[2248,"West through the narrow section","A mailbox marks the left wall. The paired treads and planter are on the right. The registry pinch determines the lateral shift."],
+[2549,"From the tree toward Dalí","Follow the trunk into the planter and look across to the garden breaks. The distant street remains outside the pilot package."],
+[2551,"Back toward the car park","The lawn and corner lantern are on the right. The opposite wall, trees and parking surface belong to the adjoining package."],
+[2552,"The western handoff","The W2 surface ends at the tangent. Beyond the drain the bend, curb, roadway and opposite backdrop are missing. This view fails integration until D2 arrives."],
+[91,"Looking down","Square paving, planter approach and the pool landing. Frames 91–93."],
+[94,"Surface transitions","The transverse grate, provisional Miguel junction and Dalí drain. Frames 94, 96 and 97."]
+];
+for(const [id,title,copy] of rows){
+const pictures=id<100?(id===91?[91,92,93]:[94,96,97]).map(n=>['construction/'+n+'.jpg','Check '+n]):
+[['../../../../public/photos-ref/IMG_'+id+'.jpg','IMG_'+id],['construction/'+id+'.jpg','Midday'],...([2706,2708,2709,2710,2549].includes(id)?[['construction/gold-'+id+'.jpg','Golden hour']]:[])];
+document.querySelector('main').insertAdjacentHTML('beforeend','<section><h2>'+title+'</h2><article>'+pictures.map(([url,label])=>'<figure><img src="'+url+'" alt="'+label+'"><figcaption>'+label+'</figcaption></figure>').join('')+'</article><p>'+copy+'</p></section>');
+}
+</script>
+</html>
