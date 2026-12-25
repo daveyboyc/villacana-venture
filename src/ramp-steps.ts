@@ -52,7 +52,7 @@ export function addRampSteps(scene: THREE.Scene, reference: BoundaryReference): 
   const tread = new THREE.MeshStandardMaterial({ color: "#ffffff", map: surfaceTexture("paving"), roughness: 1 });
   const stone = new THREE.MeshStandardMaterial({ color: "#ffffff", map: photoTexture("crazy-paving"), roughness: 1 });
   const riser = plasterMaterial("#f6f2e8");
-  /** Box tops in metres, so stone is the same size on every tread and on the paths they meet. */
+  /** Box tops in metres, so stone and tiles are the same size on every tread, on the ramp and on the paths they meet. */
   const metreTop = (geometry: THREE.BoxGeometry, width: number, run: number, from: number) => {
     const uv = geometry.getAttribute("uv");
     for (let i = 8; i < 12; i++) uv.setXY(i, uv.getX(i) * width, uv.getY(i) * run - from);
@@ -95,7 +95,7 @@ export function addRampSteps(scene: THREE.Scene, reference: BoundaryReference): 
       const parts = slab && i === steps.risers.length - 1 ? [[start, start + slab, step], [start + slab, stop, tread]] as const : [[start, stop, step]] as const;
       for (const [a, b, finish] of parts) {
         const geometry = new THREE.BoxGeometry(width, height, b - a);
-        const block = new THREE.Mesh(finish === stone ? metreTop(geometry, width, b - a, a) : geometry, [riser, riser, finish, riser, riser, riser]);
+        const block = new THREE.Mesh(finish === stone || slab ? metreTop(geometry, width, b - a, a) : geometry, [riser, riser, finish, riser, riser, riser]);
         const at = (a + b) / 2;
         block.position.set(foot[0] + up[0] * at + side[0] * mid, bottom + height / 2, foot[1] + up[1] * at + side[1] * mid);
         block.rotation.y = yaw;
