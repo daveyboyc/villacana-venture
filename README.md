@@ -35,9 +35,18 @@ originals stay in the scene hidden, so names and clicks still find them. Anythin
 that moves or shows and hides is marked `userData.dynamic` and left as it is. Photo
 renders and exports are not merged; `?batch=0` turns merging off to compare.
 
-## Afterlight Roam
+## Afterlight and Base
 
-Open [Calle Elena](https://daveyboyc.github.io/villacana-venture/roam.html?cam=H1) or choose **Afterlight Roam** beside Play. It opens the original Afterlight ([pilot.html](https://daveyboyc.github.io/villacana-venture/pilot.html?cam=H1)), which is the version being developed. The 3D model is its clay base. [Calle Elena there is the standard for the whole map](docs/ELENA_STANDARD.md). `roam.html?cam=H1&compare=1` keeps the earlier page that shows the 3D model from the same position, for developers.
+The site has two addresses. Both always show the latest merged version:
+
+| Address | Shows |
+|---|---|
+| [Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight) | The photorealistic walkthrough, the version being finished |
+| [Base](https://daveyboyc.github.io/villacana-venture/base) | The 3D model it is built on, with the map and photos |
+
+Each has a link to the other that opens the same spot. [Calle Elena in Afterlight is the standard for the whole map](docs/ELENA_STANDARD.md).
+
+`vite.config.ts` serves them as copies of `pilot.html` and `index.html`, so older links keep working. A `pr-<number>/` address is one pull request's own copy, labelled as a preview. `roam.html?cam=H1&compare=1` keeps the earlier page that shows both from one position, for developers.
 
 After `npm run build`, run `npm run audit:shared` with Playwright Chromium installed. See the [patrol guide and swarm PRD](docs/AFTERLIGHT_PATROL_PRD.md) for scope, replay links and the original standalone pilot checks.
 

@@ -6,9 +6,11 @@ import { asset } from "./asset";
 import type { AssetsGallery } from "./assets-gallery";
 
 import { bootstrapRelayFromUrl } from "./play-notes-store";
+import { markPreview } from "./site-links";
 
 if (new URLSearchParams(location.search).get("view") === "fps") bootstrapRelayFromUrl();
 initAnalytics();
+markPreview();
 
 type View = "map" | "overview" | "walk" | "fps" | "assets";
 const mapPage = document.querySelector<HTMLElement>("#map-page")!;
@@ -52,8 +54,8 @@ function updateRoamLink(url: URL, live = false) {
       }
     }
   }
-  roamLink.href = start ? "./roam.html?cam=" + start.cam + pose : "./roam.html";
-  roamLink.title = "Explore " + (start ?? starts[0]).name + " in Afterlight";
+  roamLink.href = start ? "./afterlight?cam=" + start.cam + pose : "./afterlight";
+  roamLink.title = "See " + (start ?? starts[0]).name + " in Afterlight";
 }
 
 // Sample the current orbit centre and bearing at activation, including open-in-new-tab.
