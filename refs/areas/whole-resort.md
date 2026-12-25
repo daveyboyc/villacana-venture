@@ -14,7 +14,7 @@ Overviews, maps and wide views covering several areas at once, and the mountain 
 
 ## Read first
 
-- docs: `docs/OVERVIEW.md`, `docs/LAYOUT_ACCURACY.md`, `docs/TERRAIN.md`, `docs/SPEC.md`, `docs/LEVELS.md`, `docs/LANTERN_POST.md`
+- docs: `docs/ELENA_STANDARD.md`, `docs/OVERVIEW.md`, `docs/LAYOUT_ACCURACY.md`, `docs/TERRAIN.md`, `docs/SPEC.md`, `docs/LEVELS.md`, `docs/LANTERN_POST.md`
 - data: `data/terrain.json`, `data/levels_survey.json`
 - src: `src/slice-ground.ts`, `src/terrain.ts`, `src/lantern-post.ts`
 - contact sheet: `reference/contact-sheets/whole-resort.jpg` (thumbnails of everything below, numbered in this order)
