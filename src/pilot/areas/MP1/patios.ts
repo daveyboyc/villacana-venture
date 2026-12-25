@@ -26,7 +26,7 @@ export const patioHedges = data.sides.flatMap((side) => {
 });
 export const patioTrees = data.sides.flatMap((side) => {
   const at = place(side);
-  return (side.trees as { at: number[]; height: number; crown: number }[]).map((t) => ({ ...t, at: at(t.at) }));
+  return (side.trees as { at: number[]; height: number; crown: number; lean: number[] }[]).map((t) => ({ ...t, at: at(t.at) }));
 });
 
 const path = data.path.points as P2[];

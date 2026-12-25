@@ -2100,7 +2100,7 @@ export function buildArchitecture(M: Mats): Architecture {
           if (kx > DECK.x0 && kx < DECK.x1 && kz > DECK.z0 && kz < DECK.z1) kerbOk = false;
           const lawn = l.id === "pool-link" || (l.id === "elena-north" && sm < GATE_S + 8.8);
           const gardenGap = l.id === "cervantes" && side > 0 && Math.abs(toLocal(front,kx,kz)[0]) < 0.72;
-          const traced = l === EVA_LANE || l === SOUTH_LANE && (i > 0 || sm > 29.6 || sm < (side > 0 ? 18.6 : 10.0));
+          const traced = l === EVA_LANE || l === SOUTH_LANE && (acc + sm > 27.4 || acc + sm < (side > 0 ? 18.6 : 10.0));
           const lawnEdge = l.id === "cervantes" && side < 0 && alongSouth(kx,kz);
           if (gardenGap || lawn || traced || lawnEdge) kerbOk = false;
           const newKerb = l.id === "cervantes" && replaceBeds(kx,kz);

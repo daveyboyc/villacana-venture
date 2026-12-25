@@ -4,6 +4,7 @@ import { westGrade, rise as poolRise } from "../areas/MP1/grade";
 import { height } from "../areas/W2/plan";
 import sw from "../../../data/middle_pool_steps.json";
 import courtyard from "../../../data/middle_pool_north.json";
+import { streets } from "../../../data/street_layout.json";
 /**
  * Pilot site layout in repo metres (+x east, +z south, compass heading h points along (sin h, -cos h)).
  *
@@ -54,7 +55,8 @@ export const SOUTH = frameFrom(beds.axis.origin as P2, beds.axis.along as P2);
 // through the pergola to the west side of the middle pool.
 export const SOUTH_LANE: Lane = {
   id: "elena-south", name: "Calle Elena (south)",
-  pts: [beds.axis.origin as P2, [-136.86,84.98], [-137.76,89.43], [-133.41,99.07]],
+  // Straight between the beds, then through the north-west gate and along the planter, as in data/street_layout.json.
+  pts: streets.find(s => s.id === "elena-south")!.points as P2[],
   hw: 0.75, front: 1.37, walk: [0,99], kind: 1,
 };
 // Pilot-only inference. The long courtyard hole of 6265801UF1366N_part5
@@ -67,7 +69,7 @@ const outlet = toWorld(EVA,EVA_END,0);
 export const INNER = frameFrom(LINK,[outlet[0]-LINK[0],outlet[1]-LINK[1]]);
 export const INNER_LENGTH = Math.hypot(outlet[0]-LINK[0],outlet[1]-LINK[1]);
 export const EVA_LANE: Lane = {
-  id: "eva-west", name: "Calle Eva", pts: [SOUTH_LANE.pts[3],sw.foot as P2,toWorld(EVA,3.45,0)],
+  id: "eva-west", name: "Calle Eva", pts: [SOUTH_LANE.pts[SOUTH_LANE.pts.length-1],sw.foot as P2,toWorld(EVA,3.45,0)],
   hw: 1.0, front: 1.8, walk:[0,99], kind: 1,
 };
 const MIGUEL_INNER: Lane = { id: "miguel-inner", name: "Calle Miguel inner walk", pts: [[-168.53, 75.51], [-163.6, 83.7], LINK], hw: 0.85, front: 2.3, walk: [0, 99], kind: 2 };
