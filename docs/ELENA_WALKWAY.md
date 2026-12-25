@@ -38,7 +38,7 @@ Everything is structure, shown in Layout, unless marked "Details".
 | Arches on piers with plinth and impost, and the stepped street face of the east arch | measured |
 | Street sign, blank house-name tiles, hatches, floor covers | measured |
 | Lantern, door mats, switches, vents, warning triangle, pot foliage (Details) | measured; mat patterns simplified |
-| White kerbs with returned ends, soil and hedges beyond the west arch (Details) | three path-side corners measured, the rest estimated |
+| White kerbs with returned ends, soil beyond the west arch, and hedges (Details) | estimated; the 1.2 m gap between the north beds could be 0.8 to 1.8 m |
 | Slim dracaena in the south bed (Details; `ownModel` in `data/objects.json`) | measured |
 
 The neighbouring houses `part3` and `part4` have holes drawn in their walkway walls for the bays and windows

@@ -22,8 +22,8 @@ Every item marked built is in `data/elena_walkway.json` under `measured`, with i
 | One black lantern over the mat | 2255, 2690, 2520, 2975 | wrong: 2.2 m too far east, shapeless | built, Details; chain left out for want of height |
 | West arch with corner strips, imposts and plinths | 2520, 2255, 2521, 2202 | wrong: flat ellipse, no piers | built, crown 0.2 m low |
 | Two full schefflera pots on saucers inside the west arch | 2520, 2255, 2690, 2202, 2811 | wrong: sparse; south pot 0.5 m out | built, Details |
-| Hedges behind low white kerbs either side of the path beyond | 2202, 2521, 2520, 2811, 2812 | missing | built, Details: kerbs turn round the ends, soil inside; three corners measured, the rest estimated |
-| Paving gap between the two north beds | 2690, 2520, 2202, 2811 | missing | built, about 1.2 m |
+| Hedges behind low white kerbs either side of the path beyond | 2202, 2521, 2520, 2811, 2812 | missing | built: kerbs turn round the ends, soil inside (Layout), hedges (Details); positions estimated |
+| Paving gap between the two north beds | 2690, 2520, 2202, 2811 | missing | built; the gap is real, its 1.2 m width is an estimate (0.8 to 1.8 m) |
 | Small offset tiles carried on over the court path | 2202, 2811, 2520 | wrong: large orange tiles | built up to the gated-entry outline; large tiles remain outside it |
 | Slim dracaena, one trunk and one crown, in the south bed | 2202, 2255, 2520, 2521, 2811 | wrong: a stock many-trunked yucca, 1 m too far south, 1.4 m too far west | built, Details; crown 1.63 m above the floor |
 | Paired gates 36 / 34 | 2202, 2520, 2690, 2811, 2361 | wrong: 3.5 m too near | gap: see below |
@@ -74,7 +74,7 @@ three Inspect views. The after set was renewed after the first check, at a size 
 - `eye-west`: from the lane, looking in. `eye-west-in`: from the top of the steps, looking west. `eye-east`: from the
   west arch, looking back to the lane. `eye-north`, `eye-south`: each wall square on. `eye-gates`: beyond the west arch.
 - `front`: the street face from the lane. `court`: the beds beyond the west arch.
-- `kerbs-overlay`, `kerbs-comparison`: the evidence for `packets/court-kerbs.json`.
+- `kerbs-overlay`, `kerbs-comparison`: the workings behind `packets/court-kerbs.json`, which was not approved.
 - `pair-IMG_2537` is taken from inside the south-west doorway, so that door was hidden for this one render.
 
 # Builder's notes
@@ -132,7 +132,16 @@ paving between the returned end of the far kerb and the start of the near one. T
 underside of the registry storey, which overhangs by about 5 cm; that outline was not to change. The dracaena's leaves stop at
 the kerb, though two photographed leaves lean slightly past it.
 
-**Placement approval.** `packets/court-kerbs.json` is prepared for a reviewer and is not approved. Read its limitations first.
+**Placement approval.** None. The independent reviewer **did not approve** `packets/court-kerbs.json`. The same photos set and
+tested the kerb corners, the held-out points are at the east steps and do not test the court, and the court's floor level is
+assumed. The packet is kept as a record only. The kerbs are estimates.
+
+**After the second check.** The verifier found a slit under the walls beside the lane arch, a flickering white band where
+the ceiling's end met the arch wall, and kerbs missing from Layout. All three are fixed. The two houses' lane walls beside
+the arch also hung 0.3 to 0.5 m over the lane, which Dave's notes 1 and 5 show; they now reach the ground. Their outlines,
+floor levels and roofs are unchanged. The rest of those houses' lane walls (north of about 7 m) were left alone.
+`after-note-1`, `2`, `5` and `6` are taken from the notes' own viewpoints. `after-foot-*` and `after-top-*` are close-ups of
+the lane arch from the north (`n`) and south (`s`); `after-westfoot-*` show the west arch.
 
 **Records from before.** `data/photo_checks.json` still holds November's checks of the older build. They do not describe
 this one. No new check or approval has been written here: that is for the verifier.

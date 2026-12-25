@@ -725,11 +725,11 @@
     },
     "elena_walkway.json:elena-walkway-court-kerbs": {
       "level": "estimated",
-      "why": "Three path-side kerb corners were cast on the floor through IMG_2690, 2520 and 2255 and agree to 0.2 m; the registry strip they hang from is uncertain by 1 to 1.5 m."
+      "why": "Kerb corners are photographed. Their positions come from IMG_2690, 2520 and 2255 through cameras fitted to the tunnel, on a floor assumed level beyond the arch, and nothing independent tests them."
     },
     "elena_walkway.json:elena-walkway-court-beds": {
       "level": "estimated",
-      "why": "Hedges behind low white kerbs with rounded returned ends and a slim dracaena are clear in IMG_2202, 2521, 2520 and 2811. The depth to the house wall, the start of the near north bed and the far end of the south bed are hidden by leaves or the arch and are estimated."
+      "why": "Hedges behind low white kerbs with rounded returned ends and a slim dracaena are clear in IMG_2202, 2521, 2520 and 2811. The paving gap between the two north beds is real but its 1.2 m width is an estimate (0.8 to 1.8 m). The depth to the house wall, the start of the near north bed and the far end of the south bed are hidden by leaves or the arch and are estimated."
     },
     "eva_lane.json:eva-lane-east": {
       "level": "photographed",

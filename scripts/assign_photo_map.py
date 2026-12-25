@@ -123,7 +123,7 @@ def features(s):
     we=[(s['side'],n) for s in ws for n in s['niches'] if n['door']=='inferred']
     add('elena_walkway.json:elena-walkway-east-bay-doors','Calle Elena covered walkway · doors at the back of the two east bays','reference feature','inferred: bays photographed, doors assumed to match the west ones',evidence=cited(*[n for _,n in we]),points=[wp(sum(n['along'])/2,s*(hw+n['depth'])) for s,n in we])
     wc=wm['courtBeds']
-    add('elena_walkway.json:elena-walkway-court-kerbs','Calle Elena covered walkway · measured kerb corners beside the path beyond the west arch','reference feature','three path-side kerb corners cast on the floor through solved cameras; registry position estimated',evidence=wc['evidence'],points=[wp(*p) for b in wc['beds'] for p in b['measuredCorners']])
+    add('elena_walkway.json:elena-walkway-court-kerbs','Calle Elena covered walkway · kerb corners beside the path beyond the west arch','reference feature','estimated: three path-side kerb corners cast through cameras fitted to the tunnel, on an assumed level floor',evidence=wc['evidence'],points=[wp(*p) for b in wc['beds'] for p in b['measuredCorners']])
     add('elena_walkway.json:elena-walkway-court-beds','Calle Elena covered walkway · hedge beds beyond the west arch','reference feature','photographed hedges and kerbs; corners that plants or the arch hide are estimated',evidence=wc['evidence'],points=[wp(a,c) for b in wc['beds'] for a in b['along'] for c in b['across'] if [a,c] not in b['measuredCorners']])
     east=json.loads((ROOT/'data/elena_east_patios.json').read_text()) # issue #38
     for f in [*east['walls'],east['pergola']]:

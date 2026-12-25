@@ -866,8 +866,8 @@
     "IMG_2811.jpg",
     "IMG_2812.jpg"
    ],
-   "trust": "path-side corners measured; depth and hidden ends estimated",
-   "basis": "Clipped hedges in soil behind low white kerbs that turn round the bed ends with rounded corners. The two north beds are separate: IMG_2690, 2520, 2811 and 2202 show paving between the far bed's returned end and the start of the near kerb. `along` and `across` are the kerb's outer foot. `measuredCorners` were cast on the floor level through the solved cameras of IMG_2690, 2520 and 2255.",
+   "trust": "photographed form; every size and position estimated",
+   "basis": "Clipped hedges in soil behind low white kerbs that turn round the bed ends with rounded corners. The two north beds are separate: IMG_2690, 2520, 2811 and 2202 show paving between the far bed's returned end and the start of the near kerb. `along` and `across` are the kerb's outer foot. `measuredCorners` were cast through the cameras of IMG_2690, 2520 and 2255, on a floor taken to stay level beyond the arch. The same photos set and tested them, so they are estimates, not an approved measurement.",
    "kerb": {
     "width": 0.1,
     "height": 0.12,
@@ -962,7 +962,16 @@
      ],
      "estimated": "far end and depth; the pot and the dracaena hide them"
     }
-   ]
+   ],
+   "northGap": {
+    "width": 1.2,
+    "range": [
+     0.8,
+     1.8
+    ],
+    "trust": "estimated",
+    "basis": "Paving between the two north kerbs is photographed (IMG_2690, 2520, 2202, 2811); its width is not measured, because leaves hide where the near kerb starts."
+   }
   },
   "footStrip": {
    "along": [

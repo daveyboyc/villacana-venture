@@ -7,7 +7,7 @@
  "checked": "2026-12-25",
  "frame": "map-metres-east-south",
  "toleranceM": 0.3,
- "limitations": "UNAPPROVED, prepared by the builder. The cameras were fitted to the walkway's own corners, which stand on the registry strip, so this measures the kerbs against the tunnel and not against the map; the strip itself is uncertain by 1 to 1.5 m. The held-out points are in the tunnel at the east steps and come from other photos than the kerb corners, so they do not test the ground beyond the west arch. One outside check there FAILS: the foot of the 36/34 gate post, cast the same way, lands 3.1 to 3.8 m beyond the modelled gate (discrepancy elena-gates-34-36-too-near). It is not entered as a held-out point because the gate's own position is in dispute; the reviewer must judge whether the gate or the cameras are wrong before approving. Only three path-side corners are covered. Kerb height, bed depth, hidden ends, hedges and the dracaena are not.",
+ "limitations": "REFUSED. The kerb corners were set and tested with the same three photos, so agreement between them proves little. The held-out points are at the east steps and do not test the court. The floor level beyond the arch is assumed. The cameras are fitted to the tunnel, which stands on the registry strip (uncertain by 1 to 1.5 m). The one outside check beyond the arch, the 36/34 gate post, lands 3.1 to 3.8 m beyond the modelled gate. A taped distance or a view back from the gates is needed (photo request elena-walkway-west-gates).",
  "sources": [
   "IMG_2202.jpg",
   "IMG_2255.jpg",
@@ -291,5 +291,6 @@
    "path": "",
    "sha256": ""
   }
- }
+ },
+ "status": "NOT APPROVED: refused by the independent reviewer on 2026-12-25. Record only; do not copy into data/placement_reviews.json."
 }
