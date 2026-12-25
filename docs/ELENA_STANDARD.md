@@ -52,8 +52,8 @@ An area moves through these steps, and each needs its own reviewer:
 2. **Structure, then detail**, in the 3D model, in the order in `AGENTS.md`.
 3. **Ready.** A verifier who built none of it finds no missing or wrong item that a photo shows, and lists what
    still waits for photos.
-4. **Finish in Afterlight** (`src/pilot/`): light, materials, wear and planting, up to the six views above. Do not
-   start this for an area whose model is not ready.
+4. **Finish in Afterlight** (`src/pilot/`): light, materials and planting, up to the six views above. Walls
+   stay clean and white, with no stains, wear or tint. Do not start this for an area whose model is not ready.
 
 An area meets the standard when a reviewer puts its eye-level views beside the Elena views and the photos and
 finds none that looks less complete. "Better than before" does not count.
@@ -81,6 +81,9 @@ finds none that looks less complete. "Better than before" does not count.
 | 11 | Main pool | Not built | 0 of 32 | 8 |
 | 12 | Loira, Bolivia, Alberto, Isabel | Mostly not built | 4 of 253 | 8 |
 | 13 | Picasso and the car park | Not built | 0 of 274 | 12 |
+
+Being worked on now (25 December): the Elena tunnel, and the middle pool starting with its ground levels, each in
+its own session.
 
 Elena goes first although Afterlight is finished there: the 3D model has to show it can hold the standard before
 the method is used elsewhere. The order after that follows how much is photographed.
