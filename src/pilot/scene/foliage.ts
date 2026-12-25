@@ -1,4 +1,5 @@
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
+import { patioHedges, patioTrees } from "../areas/MP1/patios";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
@@ -2689,6 +2690,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       }
     }
   }
+
+  // Middle pool front patios (areas/MP1/patioPlan.ts). Last, so earlier planting keeps its random draws.
+  for (const h of patioHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
+  for (const t of patioTrees) tree(...t.at, t.height, t.crown, false);
 
   // 4. Meshes.
   const out = [
