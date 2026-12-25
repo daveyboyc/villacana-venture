@@ -956,14 +956,19 @@
       "area": "cervantes",
       "kind": "appearance",
       "task": "cervantes-lane-edges",
-      "status": "open",
+      "status": "fixed",
       "requests": [],
-      "description": "In Details a smooth green sausage-shaped hedge hangs in the air against the garden wall on the north side of Cervantes, just east of the Elena north mouth. IMG_2197 shows a leafy lantana bush there, growing from the ground behind the kerb. Found by the independent verifier of the bed 2 magnolia, 24 December 2026. Likely cause: this hedge was built from IMG_2356, whose GPS lies west of the mouth and which seems to look east across it, so it shows the plumbago bed already modelled on the west side. To be confirmed by a verifier before the hedge and its kerb are removed.",
+      "description": "In Details a smooth green sausage-shaped hedge hangs in the air against the garden wall on the north side of Cervantes, just east of the Elena north mouth. IMG_2197 shows a leafy lantana bush there, growing from the ground behind the kerb. Found by the independent verifier of the bed 2 magnolia, 24 December 2026. Cause: it was built from IMG_2356, which shows the plumbago bed west of the mouth, already modelled there. An independent verifier confirmed this from the photos.",
       "sources": [
         "IMG_2197.jpg",
-        "IMG_2356.jpg"
+        "IMG_2356.jpg",
+        "IMG_2797.jpg",
+        "IMG_2798.jpg"
       ],
-      "features": []
+      "features": [
+        "cervantes_east_hedge.json:cervantes-east-plumbago-kerb"
+      ],
+      "resolution": "24 December 2026: the hedge is no longer drawn and its kerb is retired as a duplicate of cervantes-elena-corner-bed."
     },
     {
       "id": "elena-north-mouth-raised-tiles",
@@ -993,6 +998,25 @@
       ],
       "features": [
         "elena_north.json:elena-north-tree-bed-1"
+      ]
+    },
+    {
+      "id": "cervantes-north-side-east-of-elena-missing",
+      "area": "cervantes",
+      "kind": "completeness",
+      "task": "cervantes-lane-edges",
+      "status": "open",
+      "requests": [],
+      "description": "North side of Cervantes just east of elena-north-tree-bed-2: the photos show that bed's low kerb carrying on to a cut end, dense lantana growing from the ground, a narrow tiled path to a brown door with a curved white cap, then red-leaved shrubs. The model has bare ground, and a solid wall (elena-east-patios-cervantes-wall) where the door stands; that wall's note cites IMG_2356, which shows the other side of the mouth. Needs photo requests cervantes-brown-door-east-of-elena and cervantes-kerb-end-east-of-elena. Found by the independent verifier of the hedge, 24 December 2026.",
+      "sources": [
+        "IMG_2197.jpg",
+        "IMG_2453.jpg",
+        "IMG_2795.jpg",
+        "IMG_2797.jpg",
+        "IMG_2798.jpg"
+      ],
+      "features": [
+        "elena_east_patios.json:elena-east-patios-cervantes-wall"
       ]
     }
   ]
