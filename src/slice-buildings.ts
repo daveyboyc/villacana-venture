@@ -6,7 +6,7 @@ import { roadHeight } from "./boundaries";
 import { inCervantesWallReview } from "./cervantes-walls";
 import { daliStripPropLift } from "./dali-strip-levels";
 import { inDaliThreshold } from "./dali-threshold";
-import { inElenaWalkway } from "./elena-walkway";
+import { inElenaWalkway, openElenaWalkwayWalls } from "./elena-walkway";
 import { centroid, pointInRing } from "./geom";
 import { inJorgePlainFront, inJorgePlainWall } from "./jorge-lane";
 import { lanternPost } from "./lantern-post";
@@ -32,6 +32,8 @@ import { nearestWall, poolSteps } from "./water";
 const WALL = "#ffffff";
 const ROOF_GREY = "#d9d5cc";
 const SHUTTER = "#7a4a2a";
+/** The houses either side of the Calle Elena walkway: its entrance bays and windows go into their walls. */
+const ELENA_WALKWAY_HOUSES = new Set(["6265201UF1366N_part3", "6265201UF1366N_part4"]);
 /** Clear height under a covered walk-through. */
 const PASSAGE_HEADROOM = 2.6;
 
@@ -116,6 +118,7 @@ export function addBuildings(
     const skirt = b.id === BARRAKA_BUILDING ? barrakaLowerHead : 0;
     const geometry = new THREE.ExtrudeGeometry(shapeOf(b.id === POOL_TERRACE_ID ? poolTerraceRing : b.ring, b.holes), { depth: height - lift - skirt, bevelEnabled: false });
     geometry.rotateX(-Math.PI / 2);
+    if (ELENA_WALKWAY_HOUSES.has(b.id)) openElenaWalkwayWalls(geometry, [c.x, c.z]);
     const mesh = new THREE.Mesh(geometry, b.id === BARRAKA_BUILDING ? [wall, wall] : [cap, wall]);
     mesh.position.y = lift;
     if (b.id === POOL_TERRACE_ID) { mesh.position.y = LOWER_POOL_Y; mesh.userData.referenceSurface = true; }

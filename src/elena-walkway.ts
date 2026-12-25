@@ -1,29 +1,36 @@
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import data from "../data/elena_walkway.json";
 import skeleton from "../public/map/skeleton.json";
+import { clippedHedge, looseShrub } from "./clipped-plants";
+import { blankPlaqueCanvas, doorMatCanvas, elenaFloorCanvas, FLOOR_UNITS, hatchCanvas, letterTilesCanvas, lionTilesCanvas, pebbleCanvas, plainTileCanvas, studCanvas, warningCanvas } from "./elena-walkway-canvas";
 import { centroid } from "./geom";
-import { plasterMaterial } from "./materials";
-import { silviaPavingCanvas } from "./silvia-paving";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
 /**
- * Calle Elena covered walkway (registry part 6265201UF1366N_part5): the portal steps and red ramp, the
- * patterned floor and pebble mat, tile signs, brown doors, arches, a lantern. data/elena_walkway.json.
+ * Calle Elena covered walkway (registry part 6265201UF1366N_part5): plastered walls with the raised door
+ * recesses, four deep entrance bays, double doors, shuttered windows, end arches, portal steps, ledges and
+ * ramp, patterned floor and pebble mat, signs and fittings. Everything is read from the `measured` block of
+ * data/elena_walkway.json; the older fields there belong to the original Afterlight and are not drawn here.
  * Built in the walkway's own frame (x along it, z across, +z north) and stood on the lane level at the
- * middle of its east end. The registry block above, and the neighbouring blocks that are its walls, are
- * untouched; nothing here is solid, so walking is unchanged apart from standing on the raised floor.
+ * middle of its east end. The registry ring, the storey above, the roofs and collision are untouched. The
+ * neighbouring houses only have holes drawn in their walkway walls where the bays and windows go in
+ * (openElenaWalkwayWalls). Nothing here is solid.
  */
 export const elenaWalkway = data;
 const F = data.frame, O = F.origin as Vec2, U = F.along as Vec2, N = F.across as Vec2;
-const HALF = F.halfWidth, LEN = F.length, LV = data.level;
+const HALF = F.halfWidth, LEN = F.length, M = data.measured, RISE = data.level.rise;
+const P = M.portal, W = M.walls.halfWidth, PIER = M.arches.east[1], WEST = M.arches.west[0], SPLIT = P.split;
 /** The lane surface sits this far above the terrain datum (the walk's own 0.06). */
 const LANE = 0.06;
-const FLOOR = LANE + LV.rise;
+const FLOOR = LANE + RISE;
+/** Outer face of the lining: past the houses' registry walls, so those stand inside it. */
+const OUT = 1.66;
 /** ?walkway=off draws the model without these details (and their ground offset), for before/after renders. */
 const off = (): boolean => new URLSearchParams(location.search).get("walkway") === "off";
-const STEP_TOP = LV.risers.length;
-const stepEnd = LV.risers[STEP_TOP - 1];
+const STEP_TOP = P.risers.length;
+const stepEnd = P.risers[STEP_TOP - 1];
 
 export const walkwayPoint = (a: number, b: number): Vec2 => [O[0] + U[0] * a + N[0] * b, O[1] + U[1] * a + N[1] * b];
 const along = (x: number, z: number) => (x - O[0]) * U[0] + (z - O[1]) * U[1];
@@ -38,11 +45,12 @@ export function inElenaWalkway(x: number, z: number): boolean {
   return a > -0.4 && a < LEN + 0.4 && Math.abs(b) < HALF + 0.4;
 }
 
-/** Floor height above the lane at a point of the walkway: steps on the south share, ramp on the north, then level. */
+/** Floor height above the lane at a point of the walkway: steps on the south share, ramp on the north, a floor-level ledge along each wall behind the arch pier, then level. */
 export function walkwayRise(a: number, b: number): number | undefined {
   if (a < 0 || a > LEN || b < -HALF || b > HALF) return undefined;
-  if (b <= LV.stepAcross[1]) return (LV.rise * LV.risers.filter((r) => a >= r).length) / STEP_TOP;
-  return LV.rise * Math.min(1, a / LV.rampLength);
+  if (a >= PIER && (b < P.stepOuter || b > P.rampOuter)) return RISE;
+  if (b <= SPLIT) return (RISE * P.risers.filter((r) => a >= r).length) / STEP_TOP;
+  return RISE * Math.min(1, a / P.rampLength);
 }
 /** Extra ground height the player stands on over the smooth terrain, so walking meets the visible floor. */
 export function elenaWalkwayGroundOffset(x: number, z: number): number {
@@ -51,105 +59,118 @@ export function elenaWalkwayGroundOffset(x: number, z: number): number {
   return rise === undefined ? 0 : Math.max(0, siteY(O[0], O[1]) + rise - siteY(x, z));
 }
 
+type Side = (typeof M.sides)[number];
+const passage = (skeleton.buildings as unknown as { id: string; ring: Vec2[] }[]).find((b) => b.id === data.passageId);
+/** Underside of the storey above, in the walkway's own heights. */
+function soffitY(): number {
+  if (!passage) throw new Error(`registry part ${data.passageId} not found`);
+  const c = centroid(passage.ring);
+  // The registry block over the walkway is lifted 2.6 m (src/slice-buildings.ts PASSAGE_HEADROOM) at its own terrain level.
+  return 2.6 + siteY(c.x, c.z) - siteY(O[0], O[1]);
+}
+
+/**
+ * Draws the holes the bays and windows need in a neighbouring house's walkway wall. Only that flat wall is
+ * redrawn, as the same surface with rectangles left out; its footprint, height, roof and material groups stay.
+ * `geometry` is the house's extrusion (cap group, then wall group), standing at terrain level `base`.
+ */
+export function openElenaWalkwayWalls(geometry: THREE.BufferGeometry, base: Vec2): void {
+  if (off()) return;
+  const attribute = (name: string) => geometry.getAttribute(name) as THREE.BufferAttribute;
+  const wall = geometry.groups[1], pos = attribute("position"), uv = attribute("uv"), nor = attribute("normal");
+  if (!wall || geometry.index) return;
+  const lift = siteY(O[0], O[1]) - siteY(base[0], base[1]), top = soffitY() + lift + 0.02;
+  type Vert = { p: THREE.Vector3; t: THREE.Vector2; n: THREE.Vector3 };
+  const vert = (i: number): Vert => ({ p: new THREE.Vector3().fromBufferAttribute(pos, i), t: new THREE.Vector2().fromBufferAttribute(uv, i), n: new THREE.Vector3().fromBufferAttribute(nor, i) });
+  const out: Vert[] = [];
+  let changed = false;
+  for (let i = 0; i < wall.count; i += 6) {
+    const six = Array.from({ length: 6 }, (_, k) => vert(wall.start + i + k));
+    const ys = six.map((v) => v.p.y), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const low = six.filter((v) => v.p.y - y0 < 1e-4), A = low[0], B = low.find((v) => v.p.distanceTo(A.p) > 1e-3);
+    const C = six.find((v) => y1 - v.p.y < 1e-4 && Math.hypot(v.p.x - A.p.x, v.p.z - A.p.z) < 1e-3);
+    const a0 = along(A.p.x, A.p.z), b0 = across(A.p.x, A.p.z), a1 = B ? along(B.p.x, B.p.z) : 0, b1 = B ? across(B.p.x, B.p.z) : 0;
+    const side = M.sides.find((s) => Math.sign(b0) === s.side);
+    const facing = B && C && side && y1 > top && Math.abs(b0) < 1.9 && Math.abs(b1) < 1.9 && Math.min(a0, a1) < side.recess[0] && Math.max(a0, a1) > side.window.along[1];
+    if (!facing) { out.push(...six); continue; }
+    changed = true;
+    const s = (a: number) => (a - a0) / (a1 - a0), h = (y: number) => (y - y0) / (y1 - y0);
+    const holes = [
+      ...side.niches.map((n) => [n.along[0] - 0.03, n.along[1] + 0.03, FLOOR + lift - 0.04, top]),
+      [side.window.along[0] - 0.03, side.window.along[1] + 0.03, FLOOR + lift + side.window.up[0] - 0.03, FLOOR + lift + side.window.up[1] + 0.03],
+    ].map(([p, q, u, v]) => ({ s0: Math.min(s(p), s(q)), s1: Math.max(s(p), s(q)), h0: Math.max(0, h(u)), h1: h(v) }));
+    const cuts = [0, 1, ...holes.flatMap((o) => [o.s0, o.s1])].sort((p, q) => p - q);
+    const mix = (u: number, v: number): Vert => ({
+      p: A.p.clone().addScaledVector(B.p.clone().sub(A.p), u).addScaledVector(C.p.clone().sub(A.p), v),
+      t: A.t.clone().addScaledVector(B.t.clone().sub(A.t), u).addScaledVector(C.t.clone().sub(A.t), v), n: A.n.clone(),
+    });
+    // Keep the winding of the wall it replaces.
+    const flip = B.p.clone().sub(A.p).cross(C.p.clone().sub(A.p)).dot(A.n) < 0;
+    const quad = (u0: number, u1: number, v0: number, v1: number) => {
+      if (u1 - u0 < 1e-6 || v1 - v0 < 1e-6) return;
+      const [a, b, c, d] = [mix(u0, v0), mix(u1, v0), mix(u1, v1), mix(u0, v1)];
+      out.push(...(flip ? [a, c, b, a, d, c] : [a, b, c, a, c, d]));
+    };
+    for (let k = 0; k + 1 < cuts.length; k++) {
+      const u0 = cuts[k], u1 = cuts[k + 1], hole = holes.find((o) => (u0 + u1) / 2 > o.s0 && (u0 + u1) / 2 < o.s1);
+      if (hole) { quad(u0, u1, 0, hole.h0); quad(u0, u1, hole.h1, 1); } else quad(u0, u1, 0, 1);
+    }
+  }
+  if (!changed) return;
+  const caps = Array.from({ length: wall.start }, (_, i) => vert(i)), all = [...caps, ...out];
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(all.flatMap((v) => v.p.toArray()), 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(all.flatMap((v) => v.t.toArray()), 2));
+  geometry.setAttribute("normal", new THREE.Float32BufferAttribute(all.flatMap((v) => v.n.toArray()), 3));
+  wall.count = out.length;
+}
+
 function texture(canvas: HTMLCanvasElement, repeat = true): THREE.CanvasTexture {
   const t = new THREE.CanvasTexture(canvas);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   return t;
 }
-function draw(w: number, h: number, paint: (g: CanvasRenderingContext2D) => void): HTMLCanvasElement {
-  const c = document.createElement("canvas"); c.width = w; c.height = h; paint(c.getContext("2d")!); return c;
-}
-const hash = (a: number, b = 0) => { const f = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return f - Math.floor(f); };
 
-/** Plain rectangular terracotta with pale grout, as on the three steps (IMG_2459): a 2 x 2 tile repeat. */
-function plainTileCanvas(): HTMLCanvasElement {
-  return draw(256, 256, (g) => {
-    g.fillStyle = "#e2dccd"; g.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
-      const v = hash(i * 2 + j, 5);
-      g.fillStyle = `rgb(${148 + v * 20},${72 + v * 14},${52 + v * 10})`;
-      g.fillRect(i * 128 + 3, j * 128 + 3, 122, 122);
+/** Collects pieces by name and material, then adds one mesh for each. */
+class Kit {
+  private bins = new Map<string, { name: string; mat: THREE.Material; geos: THREE.BufferGeometry[]; shadows: boolean }>();
+  add(geo: THREE.BufferGeometry, mat: THREE.Material, name: string, shadows = true): void {
+    const key = `${name}|${mat.uuid}`, bin = this.bins.get(key) ?? { name, mat, geos: [], shadows };
+    bin.geos.push(geo.index ? geo.toNonIndexed() : geo); this.bins.set(key, bin);
+  }
+  /** A box between two along values, two distances out from the centre line on one side, and two heights. */
+  box(side: number, a: number[], d: number[], y: number[], mat: THREE.Material, name: string): void {
+    const g = new THREE.BoxGeometry(Math.abs(a[1] - a[0]), Math.abs(y[1] - y[0]), Math.abs(d[1] - d[0]));
+    this.add(g.translate((a[0] + a[1]) / 2, (y[0] + y[1]) / 2, side * (d[0] + d[1]) / 2), mat, name);
+  }
+  /** A level surface whose picture is laid in metres: `size` to a repeat, from the corner `from`. */
+  flat(a: number[], c: number[], y: number, mat: THREE.Material, name: string, size: Vec2 = [1, 1], from: Vec2 = [0, 0]): void {
+    const g = new THREE.PlaneGeometry(a[1] - a[0], c[1] - c[0]).rotateX(-Math.PI / 2).translate((a[0] + a[1]) / 2, y, (c[0] + c[1]) / 2);
+    const p = g.getAttribute("position"), uv = g.getAttribute("uv");
+    for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) - from[0]) / size[0], (p.getZ(i) - from[1]) / size[1]);
+    this.add(g, mat, name, false);
+  }
+  /** A picture on a wall that faces the centre line. */
+  picture(side: number, a: number[], y: number[], d: number, mat: THREE.Material, name: string): void {
+    const g = new THREE.PlaneGeometry(a[1] - a[0], y[1] - y[0]);
+    if (side === 1) g.rotateY(Math.PI);
+    this.add(g.translate((a[0] + a[1]) / 2, (y[0] + y[1]) / 2, side * d), mat, name, false);
+  }
+  /** A picture on a wall that faces along the walkway: `face` +1 looks west, -1 looks east. */
+  pictureAcross(face: number, side: number, a: number, d: number[], y: number[], mat: THREE.Material, name: string): void {
+    const g = new THREE.PlaneGeometry(Math.abs(d[1] - d[0]), y[1] - y[0]).rotateY(face * Math.PI / 2);
+    this.add(g.translate(a + face * 0.004, (y[0] + y[1]) / 2, side * (d[0] + d[1]) / 2), mat, name, false);
+  }
+  into(root: THREE.Object3D): void {
+    for (const { name, mat, geos, shadows } of this.bins.values()) {
+      const m = new THREE.Mesh(mergeGeometries(geos), mat);
+      m.name = name; m.castShadow = m.receiveShadow = shadows; if (!shadows) m.receiveShadow = true; root.add(m);
     }
-  });
+  }
 }
-/** Red studded rubber ramp matting: a grid of square studs. */
-function studCanvas(): HTMLCanvasElement {
-  return draw(256, 256, (g) => {
-    g.fillStyle = "#5a2a28"; g.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) {
-      g.fillStyle = "#a24c44"; g.fillRect(i * 16 + 2, j * 16 + 2, 12, 12);
-      g.fillStyle = "#b8706a"; g.fillRect(i * 16 + 2, j * 16 + 2, 12, 3);
-    }
-  });
-}
-/** Dark pebble mosaic with a lighter diamond-and-border motif suggested, not copied from the photographs. */
-function pebbleCanvas(): HTMLCanvasElement {
-  return draw(512, 512, (g) => {
-    g.fillStyle = "#3d3b36"; g.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 9000; i++) {
-      const x = hash(i * 3 + 1) * 512, y = hash(i * 3 + 2) * 512;
-      g.fillStyle = ["#5e5b52", "#33322d", "#706b5f", "#4a473f", "#24231f"][i % 5];
-      g.beginPath(); g.ellipse(x, y, 2 + hash(i + 19) * 3, 3 + hash(i + 47) * 4, hash(i + 71) * Math.PI, 0, Math.PI * 2); g.fill();
-    }
-    g.strokeStyle = "#8f8a7a"; g.lineWidth = 7;
-    g.strokeRect(26, 26, 460, 460);
-    g.beginPath(); g.moveTo(256, 70); g.lineTo(442, 256); g.lineTo(256, 442); g.lineTo(70, 256); g.closePath(); g.stroke();
-    g.beginPath(); g.arc(256, 256, 70, 0, Math.PI * 2); g.stroke();
-  });
-}
-/** Blue-and-white glazed letter tiles: one block per word, as on the north wall by the ramp. */
-function signCanvas(words: string[], w: number, h: number, weights: number[]): HTMLCanvasElement {
-  return draw(w, h, (g) => {
-    g.fillStyle = "#f3f1e8"; g.fillRect(0, 0, w, h);
-    const gap = h * 0.12, total = weights.reduce((s, x) => s + x, 0), free = w - gap * (words.length - 1);
-    let x = 0;
-    words.forEach((word, i) => {
-      const ww = (free * weights[i]) / total;
-      g.fillStyle = "#14213a"; g.fillRect(x, 0, ww, h);
-      g.strokeStyle = "#f3f1e8"; g.lineWidth = Math.max(2, h * 0.03); g.strokeRect(x + 3, 3, ww - 6, h - 6);
-      g.fillStyle = "#f6f3e6"; g.textAlign = "center"; g.textBaseline = "middle";
-      g.font = `bold ${h * 0.7}px "Times New Roman", serif`;
-      g.fillText(word, x + ww / 2, h * 0.54, ww - 10);
-      x += ww + gap;
-    });
-  });
-}
-/** A 'CASA WILKES'-type plaque: dark blue lettering on white tiles, two lines. */
-function plaqueCanvas(lines: string[]): HTMLCanvasElement {
-  return draw(256, 280, (g) => {
-    g.fillStyle = "#f4f2ea"; g.fillRect(0, 0, 256, 280);
-    g.strokeStyle = "#233a68"; g.lineWidth = 6; g.strokeRect(8, 8, 240, 264);
-    g.fillStyle = "#233a68"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "bold 64px Georgia, serif";
-    lines.forEach((t, i) => g.fillText(t, 128, 88 + i * 100, 220));
-  });
-}
-function hatchCanvas(): HTMLCanvasElement {
-  return draw(256, 200, (g) => {
-    g.fillStyle = "#ecebe3"; g.fillRect(0, 0, 256, 200);
-    g.strokeStyle = "#bdbcb2"; g.lineWidth = 8; g.strokeRect(10, 10, 236, 180);
-    g.fillStyle = "#a8a89e"; g.textAlign = "center"; g.font = "bold 36px Georgia, serif";
-    g.fillText("AGUA", 128, 90); g.fillText("POTABLE", 128, 138);
-  });
-}
-/** Brown panelled double door: two leaves, two raised panels each, small knobs at the meeting stiles. */
-function doorCanvas(w: number, h: number): HTMLCanvasElement {
-  return draw(w, h, (g) => {
-    g.fillStyle = "#5a3a28"; g.fillRect(0, 0, w, h);
-    const f = w * 0.06, leaf = (w - 2 * f) / 2;
-    for (const lx of [f, f + leaf]) {
-      g.fillStyle = "#6e4630"; g.fillRect(lx + 2, f, leaf - 4, h - f * 1.2);
-      for (const [py, ph] of [[0.06, 0.4], [0.52, 0.4]]) {
-        const px = lx + leaf * 0.14, pw = leaf * 0.72, y0 = h * py + f, hh = (h - f * 1.2) * ph;
-        g.fillStyle = "#3f291c"; g.fillRect(px - 3, y0 - 3, pw + 6, hh + 6);
-        g.fillStyle = "#7a4e36"; g.fillRect(px + 3, y0 + 3, pw - 6, hh - 6);
-      }
-    }
-    g.fillStyle = "#2b1c14"; g.fillRect(w / 2 - 3, f, 6, h - f * 1.2);
-    g.fillStyle = "#b9954a";
-    for (const dx of [-0.07, 0.07]) { g.beginPath(); g.arc(w / 2 + w * dx, h * 0.47, w * 0.022, 0, Math.PI * 2); g.fill(); }
-  });
-}
+
+/** An upright plate in the along-height plane or the across-height plane, from an outline. */
+const plate = (shape: THREE.Shape, depth: number) => new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 28 });
 
 export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Group {
   if (off()) return new THREE.Group();
@@ -158,140 +179,271 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
   root.userData.base = O; // drape lifts it by the terrain at the lane end, like a house
   root.rotation.y = Math.atan2(-U[1], U[0]);
   root.position.set(O[0], 0, O[1]);
-  const building = (skeleton.buildings as unknown as { id: string; ring: Vec2[] }[]).find((b) => b.id === data.passageId);
-  if (!building) throw new Error(`registry part ${data.passageId} not found`);
-  const c = centroid(building.ring);
-  // The registry strip's two long sides are not parallel to the frame (the north wall closes in by about 0.17 m
-  // over the walkway), so wall furniture and the kerb follow each side's actual line.
-  const ringLocal = building.ring.map(([x, z]) => [along(x, z), across(x, z)] as Vec2);
-  const wallB = (side: number, a: number): number => {
-    const pts = ringLocal.filter((p) => side * p[1] > 1).sort((p, q) => p[0] - q[0]);
-    if (a <= pts[0][0]) return pts[0][1];
-    for (let i = 1; i < pts.length; i++) if (a <= pts[i][0]) { const t = (a - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]); return pts[i - 1][1] + t * (pts[i][1] - pts[i - 1][1]); }
-    return pts[pts.length - 1][1];
-  };
-  const SPAN = HALF + 0.15; // floor, ceiling and arch plates run a little into the walls so no gap shows
-  // The registry block over the walkway is lifted 2.6 m (src/slice.ts PASSAGE_HEADROOM) at its own terrain level.
-  const soffit = 2.6 + siteY(c.x, c.z) - siteY(O[0], O[1]);
+  const soffit = soffitY(), kit = new Kit();
+  // Clean white plaster with no picture: the photographs show plain, freshly painted walls.
+  const white = new THREE.MeshStandardMaterial({ color: "#fffcf4", roughness: 0.95, side: THREE.DoubleSide, emissive: "#fff3de", emissiveIntensity: 0.12 });
+  const solid = (color: string, roughness = 0.6, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness, side: THREE.DoubleSide });
+  const picture = (canvas: HTMLCanvasElement, roughness = 0.8, repeat = false, layer = 0) => new THREE.MeshStandardMaterial({
+    map: texture(canvas, repeat), roughness, side: THREE.DoubleSide, ...(layer ? { polygonOffset: true, polygonOffsetFactor: -layer, polygonOffsetUnits: -layer } : {}),
+  });
+  const brown = solid("#4b2c1f", 0.5), brownDark = solid("#382017", 0.55), brass = solid("#b08a3e", 0.35, 0.5), iron = solid("#2d4a41", 0.6), dark = solid("#1d2123", 0.6);
+  const sillRed = solid("#a4492f", 0.7), cover = solid("#7c2a26", 0.75);
 
-  const white = plasterMaterial("#f6f3e9", THREE.DoubleSide);
-  const standard = (map: THREE.Texture, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
-    new THREE.MeshStandardMaterial({ map, roughness: 0.92, side: THREE.DoubleSide, ...extra });
-  const mesh = (geo: THREE.BufferGeometry, mat: THREE.Material, name: string, shadows = true) => {
-    const m = new THREE.Mesh(geo, mat); m.name = name; m.castShadow = m.receiveShadow = shadows; root.add(m); return m;
+  // ---- Floor.
+  const T = M.floor.tile, unit = M.floor.insert, repeat: Vec2 = [unit * FLOOR_UNITS, unit * FLOOR_UNITS], from = M.floor.insertAt as Vec2;
+  const crest = picture(elenaFloorCanvas(false), 0.62, true), varied = picture(elenaFloorCanvas(true), 0.62, true), plain = picture(plainTileCanvas(), 0.72, true);
+  /** One floor piece; pieces beyond 0.8 m north carry the ramp side's name, as before. */
+  const floor = (a: number[], c: number[], mat: THREE.Material, size = repeat, at = from) => {
+    for (const [c0, c1, name] of [[c[0], Math.min(c[1], 0.8), "walkway-floor"], [Math.max(c[0], 0.8), c[1], "walkway-floor-ramp-side"]] as [number, number, string][]) if (c1 - c0 > 1e-6 && a[1] - a[0] > 1e-6) kit.flat(a, [c0, c1], FLOOR, mat, name, size, at);
   };
-  /** A horizontal quad over [a0,a1] x [b0,b1] at height y, with its texture laid in metres (period m per repeat). */
-  const flat = (a0: number, a1: number, b0: number, b1: number, y: number, mat: THREE.Material, period: number, name: string) => {
-    const g = new THREE.PlaneGeometry(a1 - a0, b1 - b0).rotateX(-Math.PI / 2).translate((a0 + a1) / 2, y, (b0 + b1) / 2);
-    const p = g.getAttribute("position"), uv = g.getAttribute("uv");
-    for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / period, p.getZ(i) / period);
-    return mesh(g, mat, name, false);
-  };
+  const [nl, nw] = P.noseTile, S = -P.stepOuter, R = P.rampOuter, square: Vec2 = [T * 4, T * 4], nose: Vec2 = [nl * 4, nw * 4];
+  const mat = M.pebbleMat.along, mw = M.pebbleMat.across, B = M.floor.border, V = M.floor.varied, E = W - B;
+  floor([stepEnd, stepEnd + nl], [-S, SPLIT], plain, nose, [stepEnd, -S]);
+  floor([PIER, WEST], [-W, -S], plain, square, [PIER, -W]);
+  floor([PIER, P.rampLength], [R, W], plain, square, [PIER, W - T]);
+  floor([P.rampLength, WEST], [E, W], plain, square, [PIER, W - T]);
+  floor([stepEnd + nl, P.rampLength], [-S, SPLIT], crest);
+  const m0 = mat[0] - B, m1 = mat[1] + B, n0 = mw[0] - B, n1 = mw[1] + B, v0 = V.along[0], vc = V.across;
+  floor([P.rampLength, v0], [-S, E], crest);
+  floor([v0, m0], [-S, vc[0]], crest); floor([v0, m0], vc, varied); floor([v0, m0], [vc[1], E], crest);
+  floor([m0, m1], [-S, n0], crest); floor([m0, m1], [n1, E], crest);
+  floor([m0, mat[0]], [n0, n1], plain, square, [m0, n0]); floor([mat[1], m1], [n0, n1], plain, square, [mat[1], n0]);
+  floor(mat, [n0, mw[0]], plain, square, [mat[0], n0]); floor(mat, [mw[1], n1], plain, square, [mat[0], mw[1]]);
+  floor([m1, WEST], [-S, E], crest);
+  floor([WEST, LEN], [-M.arches.half - 0.01, M.arches.half + 0.01], crest);
+  const pebble = new THREE.PlaneGeometry(mat[1] - mat[0], mw[1] - mw[0]).rotateX(-Math.PI / 2).translate((mat[0] + mat[1]) / 2, FLOOR, (mw[0] + mw[1]) / 2);
+  kit.add(pebble, picture(pebbleCanvas(1024, Math.round(1024 * (mw[1] - mw[0]) / (mat[1] - mat[0]))), 0.95), "walkway-pebble-mat", false);
 
-  // ---- Floor: the offset terracotta with blue-and-white inserts from the top riser west, one level to the arch.
-  const pave = texture(silviaPavingCanvas(1024));
-  const period = 17 * (LV.tile / 4);
-  const floorMat = standard(pave, { color: "#e3d9ca", roughness: 0.78 });
-  flat(stepEnd, LEN, -SPAN, LV.stepAcross[1], FLOOR, floorMat, period, "walkway-floor");
-  flat(LV.rampLength, LEN, LV.rampAcross[0], SPAN, FLOOR, floorMat, period, "walkway-floor-ramp-side");
-
-  // ---- Three steps: plain terracotta tiles, white rendered risers (IMG_2459, IMG_2518, IMG_2689).
-  const plain = texture(plainTileCanvas());
-  const plainMat = standard(plain, { roughness: 0.85 });
-  const plainPeriod = LV.tile * 2;
-  const stepW = LV.stepAcross[1] - LV.stepAcross[0];
-  LV.risers.forEach((r, i) => {
-    const y = LANE + (LV.rise * (i + 1)) / STEP_TOP, next = i + 1 < STEP_TOP ? LV.risers[i + 1] : stepEnd;
-    if (i + 1 < STEP_TOP) flat(r, next, LV.stepAcross[0], LV.stepAcross[1], y, plainMat, plainPeriod, `walkway-step-tread-${i + 1}`);
-    const riser = new THREE.PlaneGeometry(stepW, LV.rise / STEP_TOP).rotateY(-Math.PI / 2).translate(r, y - LV.rise / STEP_TOP / 2, (LV.stepAcross[0] + LV.stepAcross[1]) / 2);
-    mesh(riser, white, `walkway-step-riser-${i + 1}`);
+  // ---- Steps: white risers, a row of long tiles on each edge and square tiles behind (IMG_2459, 2518, 2689).
+  const stepY = (i: number) => LANE + (RISE * (i + 1)) / STEP_TOP;
+  P.risers.forEach((r, i) => {
+    const y = stepY(i), next = P.risers[i + 1];
+    if (next !== undefined) {
+      kit.flat([r, r + nl], [-S, SPLIT], y, plain, `walkway-step-tread-${i + 1}`, nose, [r, -S]);
+      kit.flat([r + nl, next], [-S, SPLIT], y, plain, `walkway-step-tread-${i + 1}`, square, [r + nl, -S]);
+    }
+    kit.add(new THREE.PlaneGeometry(SPLIT + S, RISE / STEP_TOP).rotateY(-Math.PI / 2).translate(r, y - RISE / STEP_TOP / 2, (SPLIT - S) / 2), white, `walkway-step-riser-${i + 1}`);
   });
   // The steps' open side beside the ramp: a stepped profile above the ramp's slope.
-  const side = new THREE.Shape();
-  const hStep = (i: number) => LANE + (LV.rise * (i + 1)) / STEP_TOP;
-  side.moveTo(0, LANE); side.lineTo(LV.rampLength, FLOOR); side.lineTo(stepEnd, FLOOR);
-  for (let i = STEP_TOP - 2; i >= 0; i--) { side.lineTo(LV.risers[i + 1], hStep(i + 1)); side.lineTo(LV.risers[i + 1], hStep(i)); }
-  side.lineTo(0, hStep(0)); side.closePath();
-  mesh(new THREE.ShapeGeometry(side).translate(0, 0, LV.stepAcross[1]), white, "walkway-step-side");
-
-  // ---- Red studded ramp: a slope of matting from the lane up to the floor, beside the steps.
-  const ramp = new THREE.BufferGeometry();
-  const r0 = LV.rampAcross[0], r1 = LV.rampAcross[1];
-  const v = [0, LANE, r0, LV.rampLength, FLOOR, r0, LV.rampLength, FLOOR, r1, 0, LANE, r1];
-  ramp.setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
-  const slope = Math.hypot(LV.rampLength, LV.rise), stud = 0.32;
-  ramp.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, slope / stud, 0, slope / stud, (r1 - r0) / stud, 0, (r1 - r0) / stud], 2));
+  const profile = new THREE.Shape();
+  profile.moveTo(0, LANE); profile.lineTo(P.rampLength, FLOOR); profile.lineTo(stepEnd, FLOOR);
+  for (let i = STEP_TOP - 2; i >= 0; i--) { profile.lineTo(P.risers[i + 1], stepY(i + 1)); profile.lineTo(P.risers[i + 1], stepY(i)); }
+  profile.lineTo(0, stepY(0)); profile.closePath();
+  kit.add(new THREE.ShapeGeometry(profile).translate(0, 0, SPLIT), white, "walkway-step-side");
+  // The ledges' white sides, down to the steps and to the ramp.
+  kit.add(new THREE.PlaneGeometry(stepEnd - PIER, RISE).translate((PIER + stepEnd) / 2, LANE + RISE / 2, -S), white, "walkway-ledge-side");
+  kit.add(new THREE.PlaneGeometry(P.rampLength - PIER, RISE).translate((PIER + P.rampLength) / 2, LANE + RISE / 2, R), white, "walkway-ledge-side");
+  // ---- Red studded ramp beside the steps.
+  const ramp = new THREE.BufferGeometry(), slope = Math.hypot(P.rampLength, RISE), stud = 0.42;
+  ramp.setAttribute("position", new THREE.Float32BufferAttribute([0, LANE, SPLIT, P.rampLength, FLOOR, SPLIT, P.rampLength, FLOOR, R, 0, LANE, R], 3));
+  ramp.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, slope / stud, 0, slope / stud, (R - SPLIT) / stud, 0, (R - SPLIT) / stud], 2));
   ramp.setIndex([0, 2, 1, 0, 3, 2]); ramp.computeVertexNormals();
-  mesh(ramp, standard(texture(studCanvas()), { color: "#e4c2bb", roughness: 0.95 }), "walkway-ramp");
+  kit.add(ramp, picture(studCanvas(), 0.95, true), "walkway-ramp");
 
-  // ---- Pebble mat inset between the two double doors.
-  const mat = data.pebbleMat, ma = mat.along as [number, number], mb = mat.across as [number, number];
-  const edge = new THREE.MeshStandardMaterial({ color: "#b8b2a0", roughness: 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
-  flat(ma[0] - 0.05, ma[1] + 0.05, mb[0] - 0.05, mb[1] + 0.05, FLOOR + 0.004, edge, 1, "walkway-pebble-border");
-  const pebbles = standard(texture(pebbleCanvas(), false), { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, roughness: 1 });
-  const pg = new THREE.PlaneGeometry(ma[1] - ma[0], mb[1] - mb[0]).rotateX(-Math.PI / 2).translate((ma[0] + ma[1]) / 2, FLOOR + 0.008, (mb[0] + mb[1]) / 2);
-  mesh(pg, pebbles, "walkway-pebble-mat", false);
-
-  // ---- Ceiling in white, kerb strips, end arches.
-  const ceiling = new THREE.PlaneGeometry(LEN, 2 * SPAN).rotateX(Math.PI / 2).translate(LEN / 2, soffit - 0.01, 0);
-  mesh(ceiling, white, "walkway-ceiling", false);
-  const K = data.kerb;
-  for (const side of [-1, 1]) {
-    const from = side === 1 ? Math.max(K.from, LV.rampLength) : K.from;
-    const sh = new THREE.Shape();
-    sh.moveTo(from, -wallB(side, from)); sh.lineTo(LEN, -wallB(side, LEN)); sh.lineTo(LEN, -(wallB(side, LEN) - side * K.depth)); sh.lineTo(from, -(wallB(side, from) - side * K.depth)); sh.closePath();
-    const kerb = new THREE.ExtrudeGeometry(sh, { depth: K.height, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, FLOOR, 0);
-    mesh(kerb, white, "walkway-wall-kerb");
-  }
-  const spring = data.arches.spring, crown = soffit - 0.12, depth = data.arches.depthAlong;
+  // ---- Ceiling and the round arch on square piers at each end.
+  kit.add(new THREE.PlaneGeometry(LEN, 2 * OUT).rotateX(Math.PI / 2).translate(LEN / 2, soffit - 0.01, 0), white, "walkway-ceiling", false);
+  const A = M.arches, spring = FLOOR + A.spring, crown = FLOOR + A.crown;
   const arch = new THREE.Shape();
-  arch.moveTo(-SPAN, spring); arch.lineTo(-SPAN, soffit + 0.3); arch.lineTo(SPAN, soffit + 0.3); arch.lineTo(SPAN, spring); arch.lineTo(HALF, spring);
-  arch.absellipse(0, spring, HALF, crown - spring, 0, Math.PI, false);
-  for (const a of [depth, LEN]) {
-    // Shape x is across, extruded depth runs along; rotate so x becomes +z (across) and depth -x (back from a).
-    const g = new THREE.ExtrudeGeometry(arch, { depth, bevelEnabled: false, curveSegments: 36 }).rotateY(-Math.PI / 2);
-    const m = mesh(g, white, a === LEN ? "walkway-west-arch" : "walkway-east-arch");
-    m.position.x = a;
+  arch.moveTo(-OUT, spring); arch.lineTo(-OUT, soffit + 0.3); arch.lineTo(OUT, soffit + 0.3); arch.lineTo(OUT, spring); arch.lineTo(A.half, spring);
+  arch.absellipse(0, spring, A.half, crown - spring, 0, Math.PI, false);
+  for (const [a, name] of [[A.east, "walkway-east-arch"], [A.west, "walkway-west-arch"]] as [number[], string][]) {
+    // Shape x is across, extruded depth runs along.
+    kit.add(plate(arch, a[1] - a[0]).rotateY(-Math.PI / 2).translate(a[1], 0, 0), white, name);
+    const o = A.plinthOut, foot = a === A.east ? 0 : FLOOR - 0.05;
+    for (const s of [-1, 1]) {
+      kit.box(s, a, [A.half, OUT], [foot, spring], white, name);
+      kit.box(s, [a[0] - (a === A.east ? 0 : o), a[1] + o], [A.half - o, OUT], [foot, FLOOR + A.plinthTop], white, name);
+      kit.box(s, [a[0] - (a === A.east ? 0 : o), a[1] + o], [A.half - o, OUT], [FLOOR + A.imposts[0], FLOOR + A.imposts[1]], white, name);
+    }
   }
 
-  // ---- Wall furniture: tile signs, hatch, doors. side +1 is the north wall.
-  const onWall = (side: number, a: number, up: number, w: number, h: number, mat: THREE.Material, name: string) => {
-    const g = new THREE.PlaneGeometry(w, h);
-    if (side === 1) g.rotateY(Math.PI);
-    g.translate(a, FLOOR + up, wallB(side, a) - side * 0.012);
-    return mesh(g, mat, name, false);
-  };
-  for (const s of data.signs) {
-    const canvas = s.text.length === 4
-      ? signCanvas(s.text, 1024, 110, [5, 5, 2.2, 2.2])
-      : plaqueCanvas(s.text);
-    onWall(s.side, s.along, s.up, s.width, s.height, standard(texture(canvas, false), { roughness: 0.6 }), `sign-${s.id}`);
-  }
-  const hx = data.hatch;
-  onWall(hx.side, hx.along, hx.up, hx.width, hx.height, standard(texture(hatchCanvas(), false)), hx.id);
-  const doorMat = standard(texture(doorCanvas(512, 920), false), { roughness: 0.55 });
-  const frame = new THREE.MeshStandardMaterial({ color: "#5a3a28", roughness: 0.6 });
-  for (const d of data.doors) {
-    const wall = wallB(d.side, d.along) - d.side * 0.012;
-    const slab = new THREE.BoxGeometry(d.width + 0.1, d.height + 0.06, 0.04).translate(d.along, FLOOR + (d.height + 0.06) / 2, wallB(d.side, d.along) - d.side * 0.022);
-    mesh(slab, frame, `${d.id}-frame`);
-    const g = new THREE.PlaneGeometry(d.width, d.height);
-    if (d.side === 1) g.rotateY(Math.PI);
-    g.translate(d.along, FLOOR + d.height / 2, wall - d.side * 0.036);
-    mesh(g, doorMat, d.id, false);
+  // ---- Side walls.
+  const hatch = picture(hatchCanvas(), 0.7), lions = picture(lionTilesCanvas(), 0.45, true, 2), warning = picture(warningCanvas(), 0.6);
+  warning.alphaTest = 0.5;
+  const roof = soffit + 0.02, sunk = FLOOR - 0.05, step = FLOOR + M.threshold.rise, back = W + M.threshold.setBack;
+  for (const side of M.sides) wall(side);
+  function wall(q: Side): void {
+    const s = q.side, [r0, r1] = q.recess, [b0, b1] = q.block, w = q.window;
+    const plan = (points: [number, number][], y: number[], name: string, round?: { at: [number, number]; r: number }) => {
+      // Upright solid from a plan outline of (along, out from the centre); a rounded corner replaces the point `round.at`.
+      const shape = new THREE.Shape();
+      points.forEach(([a, d], i) => {
+        if (round && a === round.at[0] && d === round.at[1]) {
+          const [pa, pd] = points[(i + points.length - 1) % points.length], [na, nd] = points[(i + 1) % points.length];
+          const to = (x: number, z: number): [number, number] => { const l = Math.hypot(x - a, z - d); return [a + (x - a) * round.r / l, d + (z - d) * round.r / l]; };
+          const p = to(pa, pd), n = to(na, nd);
+          if (i) shape.lineTo(p[0], -s * p[1]); else shape.moveTo(p[0], -s * p[1]);
+          shape.quadraticCurveTo(a, -s * d, n[0], -s * n[1]);
+        } else if (i) shape.lineTo(a, -s * d); else shape.moveTo(a, -s * d);
+      });
+      shape.closePath();
+      kit.add(new THREE.ExtrudeGeometry(shape, { depth: y[1] - y[0], bevelEnabled: false, curveSegments: 10 }).rotateX(-Math.PI / 2).translate(0, y[0], 0), white, name);
+    };
+    const deep = W + q.niches[0].depth, thick = 0.09;
+    // East of the recess, then the flank of the first bay.
+    kit.box(s, [PIER, r0], [W, OUT], [sunk, roof], white, "walkway-wall");
+    kit.box(s, [r0 - thick, r0], [W + 0.02, deep + 0.05], [sunk, roof], white, "walkway-wall");
+    // The block that holds the double door, with a flank to each bay.
+    kit.box(s, [b0, b1], [back, OUT], [sunk, roof], white, "walkway-door-block");
+    for (const a of [[b0, b0 + thick], [b1 - thick, b1]]) kit.box(s, a, [back + 0.02, deep + 0.05], [sunk, roof], white, "walkway-door-block");
+    // West of the recess: the rounded corner, then the wall round the window.
+    const wa = w.along, wy = [FLOOR + w.up[0], FLOOR + w.up[1]];
+    plan([[r1, W], [wa[0], W], [wa[0], OUT], [r1 + thick, OUT], [r1 + thick, deep + 0.05], [r1, deep + 0.05]], [sunk, roof], "walkway-wall", { at: [r1, W], r: 0.11 });
+    kit.box(s, [wa[1], WEST], [W, OUT], [sunk, roof], white, "walkway-wall");
+    kit.box(s, wa, [W, OUT], [sunk, wy[0]], white, "walkway-wall");
+    kit.box(s, wa, [W, OUT], [wy[1], roof], white, "walkway-wall");
+
+    // ---- Raised terracotta strip past the doors, with its white face.
+    kit.box(s, [r0, r1 + 0.04], [W + 0.001, back + 0.02], [sunk, step - 0.004], white, "walkway-threshold-face");
+    kit.flat([r0, r1], s === 1 ? [W, back] : [-back, -W], step, plain, "walkway-threshold", square, [r0, s === 1 ? W : -back]);
+
+    // ---- Entrance bays: raised tiled floor, a door at the back under a shallow arch.
+    for (const n of q.niches) {
+      const a = n.along, c = s === 1 ? [back, deep] : [-deep, -back];
+      kit.box(s, a, [back + 0.02, deep], [sunk, step - 0.004], white, "walkway-threshold-face");
+      kit.flat(a, c, step, plain, "walkway-threshold", square, [a[0], c[0]]);
+      const head = new THREE.Shape(), mid = (a[0] + a[1]) / 2, half = (a[1] - a[0]) / 2, y0 = FLOOR + n.arch.spring, y1 = FLOOR + n.arch.crown;
+      head.moveTo(a[0], y0); head.lineTo(a[0], roof); head.lineTo(a[1], roof); head.lineTo(a[1], y0);
+      head.absellipse(mid, y0, half, y1 - y0, 0, Math.PI, false);
+      kit.add(plate(head, deep + 0.05 - back).translate(0, 0, s === 1 ? back : -deep - 0.05), white, "walkway-bay-arch");
+      singleDoor(s, [a[0], a[1]], step, FLOOR + n.arch.crown, deep, n.knob === "west" ? 1 : -1, n.id);
+      // The tile border round the mat belongs to the floor; the loose mat is a fitting.
+      const ma = [mid - 0.36, mid + 0.36], mc = [back, back + 0.46], lt = 0.066, y = step + 0.004;
+      const strip = (x: number[], d: number[], alongRow: boolean) => {
+        const g = new THREE.PlaneGeometry(x[1] - x[0], d[1] - d[0]).rotateX(-Math.PI / 2), uv = g.getAttribute("uv"), len = alongRow ? x[1] - x[0] : d[1] - d[0];
+        for (let i = 0; i < uv.count; i++) { const u = uv.getX(i), v = uv.getY(i); if (alongRow) uv.setXY(i, u * len / (lt * 8), v); else uv.setXY(i, v * len / (lt * 8), u); }
+        kit.add(g.translate((x[0] + x[1]) / 2, y, s * (d[0] + d[1]) / 2), lions, "walkway-bay-tiles", false);
+      };
+      strip(ma, [mc[0], mc[0] + lt], true); strip(ma, [mc[1] - lt, mc[1]], true);
+      strip([ma[0], ma[0] + lt], [mc[0] + lt, mc[1] - lt], false); strip([ma[1] - lt, ma[1]], [mc[0] + lt, mc[1] - lt], false);
+      if (details) {
+        const g = new THREE.BoxGeometry(ma[1] - ma[0] - 2 * lt, 0.018, mc[1] - mc[0] - 2 * lt).translate(mid, step + 0.012, s * (mc[0] + mc[1]) / 2);
+        kit.add(g, picture(doorMatCanvas(n.mat), 1), "walkway-door-mat");
+      }
+      if ("number" in n && n.number) {
+        const up = n.numberUp!; kit.picture(s, [mid - 0.075, mid + 0.075], [FLOOR + up[0], FLOOR + up[1]], back - 0.006, picture(letterTilesCanvas([n.number], 128), 0.45), `sign-${n.id}`);
+      }
+    }
+    doubleDoor(s, q.doubleDoor.along, step, q.doubleDoor.height, back);
+
+    // ---- Window: set back, two louvred shutters of two panels each, red tiled sill.
+    const d = W + w.reveal, f = 0.045;
+    kit.box(s, wa, [d + 0.02, d + 0.05], wy, brownDark, "walkway-shutter");
+    for (const [x0, x1] of [[wa[0], (wa[0] + wa[1]) / 2 - 0.003], [(wa[0] + wa[1]) / 2 + 0.003, wa[1]]]) {
+      kit.box(s, [x0, x0 + f], [d, d + 0.03], wy, brown, "walkway-shutter"); kit.box(s, [x1 - f, x1], [d, d + 0.03], wy, brown, "walkway-shutter");
+      const ym = (wy[0] + wy[1]) / 2;
+      for (const y of [[wy[0], wy[0] + f], [ym - f / 2, ym + f / 2], [wy[1] - f, wy[1]]]) kit.box(s, [x0 + f, x1 - f], [d, d + 0.03], y, brown, "walkway-shutter");
+      for (const [y0, y1] of [[wy[0] + f, ym - f / 2], [ym + f / 2, wy[1] - f]]) for (let k = 0; k < 11; k++) {
+        const g = new THREE.BoxGeometry(x1 - x0 - 2 * f, 0.007, 0.036).rotateX(s * 0.7).translate((x0 + x1) / 2, y0 + (y1 - y0) * (k + 0.5) / 11, s * (d + 0.018));
+        kit.add(g, brown, "walkway-shutter");
+      }
+    }
+    kit.box(s, [wa[0] - 0.03, wa[1] + 0.03], [W - 0.035, d], [wy[0] - 0.028, wy[0] + 0.002], sillRed, "walkway-window-sill");
+
+    // ---- Service hatches and floor covers.
+    for (const h of q.hatches) {
+      kit.box(s, h.along, [W - 0.012, W + 0.01], [FLOOR + h.up[0], FLOOR + h.up[1]], white, `walkway-hatch-${h.id}`);
+      kit.picture(s, h.along, [FLOOR + h.up[0], FLOOR + h.up[1]], W - 0.014, hatch, `walkway-hatch-${h.id}`);
+    }
+    for (const c of q.covers) {
+      const g = c.shape === "round" ? new THREE.CylinderGeometry(0.085, 0.085, 0.008, 28) : new THREE.BoxGeometry(0.19, 0.008, 0.19);
+      kit.add(g.translate(c.along, FLOOR + 0.004, c.across), cover, "walkway-floor-cover", false);
+    }
+    for (const p of q.plaques) {
+      const d0 = [W + p.depth[0], W + p.depth[1]];
+      kit.pictureAcross(-1, s, p.along, d0, [FLOOR + p.up[0], FLOOR + p.up[1]], picture(blankPlaqueCanvas(p.rows, 3), 0.45), "walkway-name-tiles");
+    }
+    if (!details) return;
+    // ---- Small fittings, shown with details.
+    const v = q.vent; for (let k = 0; k < 5; k++) kit.box(s, v.along, [W - 0.012, W], [FLOOR + v.up[0] + k * 0.028, FLOOR + v.up[0] + k * 0.028 + 0.018], white, "walkway-vent");
+    const sw = q.switch, sd = W + sw.depth;
+    kit.box(s, [sw.along - 0.012, sw.along], [sd - 0.04, sd + 0.04], [FLOOR + sw.up - 0.04, FLOOR + sw.up + 0.04], solid("#efeade", 0.5), "walkway-switch");
+    if ("warning" in q && q.warning) kit.picture(s, [q.warning.along - 0.05, q.warning.along + 0.05], [FLOOR + q.warning.up - 0.044, FLOOR + q.warning.up + 0.044], back - 0.045, warning, "walkway-warning");
   }
 
-  // ---- Hanging lantern (Details): black frame and roof, glass, a lit bulb.
+  /** Raised-and-fielded panel: a sunk ground, then a proud centre. */
+  function panel(s: number, a: number[], y: number[], d: number, name: string): void {
+    kit.box(s, [a[0] + 0.025, a[1] - 0.025], [d - 0.012, d + 0.01], [y[0] + 0.025, y[1] - 0.025], brown, name);
+  }
+  function doubleDoor(s: number, a: number[], y0: number, height: number, d: number): void {
+    const name = s === 1 ? "north-double-door" : "south-double-door", top = y0 + height, fr = 0.07;
+    kit.box(s, a, [d - 0.015, d + 0.01], [y0, top], brownDark, name);
+    // Moulded frame.
+    for (const [o, w0, w1] of [[0.05, 0, fr], [0.062, 0.012, 0.035]]) {
+      kit.box(s, [a[0] + w0, a[0] + w1], [d - o, d], [y0, top - w0], brown, name); kit.box(s, [a[1] - w1, a[1] - w0], [d - o, d], [y0, top - w0], brown, name);
+      kit.box(s, [a[0] + w0, a[1] - w0], [d - o, d], [top - w1, top - w0], brown, name);
+    }
+    const mid = (a[0] + a[1]) / 2, st = 0.1, h1 = top - fr, lock = y0 + height * 0.485;
+    for (const [x0, x1] of [[a[0] + fr, mid - 0.003], [mid + 0.003, a[1] - fr]]) {
+      for (const x of [[x0, x0 + st], [x1 - st, x1]]) kit.box(s, x, [d - 0.035, d], [y0 + 0.01, h1], brown, name);
+      const rails = [[y0 + 0.01, y0 + 0.17], [lock - 0.06, lock + 0.06], [h1 - 0.11, h1]];
+      for (const y of rails) kit.box(s, [x0 + st, x1 - st], [d - 0.035, d], y, brown, name);
+      for (const y of [[rails[0][1], rails[1][0]], [rails[1][1], rails[2][0]]]) panel(s, [x0 + st, x1 - st], y, d - 0.016, name);
+      // Knob near the outer edge, turn-catches at the meeting stile.
+      const outer = x0 < mid - 0.1 ? x0 + 0.05 : x1 - 0.05, inner = x0 < mid - 0.1 ? x1 - 0.045 : x0 + 0.045;
+      kit.add(new THREE.SphereGeometry(0.018, 10, 8).translate(outer, lock - 0.02, s * (d - 0.055)), brownDark, name);
+      for (const y of [lock + 0.1, h1 - 0.14]) kit.box(s, [inner - 0.018, inner + 0.018], [d - 0.05, d - 0.035], [y - 0.025, y + 0.025], brownDark, name);
+    }
+  }
+  /** Boarded single door with a green iron grille and brass knob; `knob` +1 is the west edge. */
+  function singleDoor(s: number, a: number[], y0: number, top: number, d: number, knob: number, id: string): void {
+    const name = `door-${id}`, fr = 0.06, h = 1.93, h1 = y0 + h - 0.11;
+    kit.box(s, a, [d - 0.03, d + 0.02], [y0, top], brown, name); // fills the arched head
+    kit.box(s, [a[0], a[0] + fr], [d - 0.07, d], [y0, h1 + fr], brown, name); kit.box(s, [a[1] - fr, a[1]], [d - 0.07, d], [y0, h1 + fr], brown, name);
+    kit.box(s, a, [d - 0.07, d], [h1, h1 + fr], brown, name);
+    const x0 = a[0] + fr + 0.004, x1 = a[1] - fr - 0.004, st = 0.1, lock = y0 + 0.86;
+    kit.box(s, [x0, x1], [d - 0.034, d], [y0 + 0.01, h1 - 0.004], brownDark, name);
+    for (const x of [[x0, x0 + st], [x1 - st, x1]]) kit.box(s, x, [d - 0.055, d], [y0 + 0.01, h1 - 0.004], brown, name);
+    const rails = [[y0 + 0.01, y0 + 0.2], [lock - 0.1, lock + 0.06], [h1 - 0.12, h1 - 0.004]];
+    for (const y of rails) kit.box(s, [x0 + st, x1 - st], [d - 0.055, d], y, brown, name);
+    const n = 4, bw = (x1 - x0 - 2 * st) / n;
+    for (const y of [[rails[0][1], rails[1][0]], [rails[1][1], rails[2][0]]]) for (let i = 0; i < n; i++) kit.box(s, [x0 + st + i * bw + 0.004, x0 + st + (i + 1) * bw - 0.004], [d - 0.043, d], y, brown, name);
+    // Grille: three bars each way over a small dark opening.
+    const cx = (x0 + x1) / 2, cy = y0 + 1.4, gr = 0.12;
+    kit.box(s, [cx - 0.075, cx + 0.075], [d - 0.05, d - 0.03], [cy - 0.09, cy + 0.09], dark, name);
+    for (const o of [-0.05, 0, 0.05]) {
+      kit.box(s, [cx + o - 0.006, cx + o + 0.006], [d - 0.08, d - 0.066], [cy - gr, cy + gr], iron, name);
+      kit.box(s, [cx - gr, cx + gr], [d - 0.09, d - 0.076], [cy + o - 0.006, cy + o + 0.006], iron, name);
+    }
+    const kx = knob === 1 ? x1 - 0.05 : x0 + 0.05;
+    kit.add(new THREE.SphereGeometry(0.03, 14, 10).translate(kx, lock, s * (d - 0.09)), brass, name);
+  }
+
+  // ---- Street sign on the north wall beside the ramp.
+  const sign = M.streetSign;
+  kit.picture(sign.side, sign.along, [FLOOR + sign.up[0], FLOOR + sign.up[1]], W - 0.008, picture(letterTilesCanvas(sign.text, 128), 0.4), "sign-calle-elena-18-36");
+
   if (details) {
-    const L = data.lantern, dark = new THREE.MeshStandardMaterial({ color: "#1f2426", roughness: 0.65 });
-    const lamp = new THREE.Group(); lamp.name = "walkway-lantern"; lamp.position.set(L.along, FLOOR + L.bottom, L.across); root.add(lamp);
-    const part = (geo: THREE.BufferGeometry, mat: THREE.Material, y: number) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; lamp.add(m); return m; };
-    part(new THREE.CylinderGeometry(0.01, 0.01, soffit - FLOOR - L.bottom - 0.35, 6), dark, 0.35 + (soffit - FLOOR - L.bottom - 0.35) / 2);
-    part(new THREE.ConeGeometry(0.19, 0.12, 4), dark, 0.38).rotation.y = Math.PI / 4;
-    part(new THREE.BoxGeometry(0.2, 0.26, 0.2), new THREE.MeshStandardMaterial({ color: "#cbd0c2", transparent: true, opacity: 0.45, roughness: 0.25 }), 0.19);
-    part(new THREE.ConeGeometry(0.1, 0.09, 4), dark, 0.03).rotation.z = Math.PI;
-    for (const x of [-0.1, 0.1]) for (const z of [-0.1, 0.1]) { const p = part(new THREE.BoxGeometry(0.014, 0.28, 0.014), dark, 0.19); p.position.x = x; p.position.z = z; }
+    // ---- Hanging lantern: tapered glass in a black frame under a peaked roof.
+    const L = M.lantern, y = FLOOR + L.bottom, h = L.height, glass = new THREE.MeshStandardMaterial({ color: "#d9dccb", transparent: true, opacity: 0.4, roughness: 0.2, side: THREE.DoubleSide });
+    const lamp = (g: THREE.BufferGeometry, m: THREE.Material, up: number, turn = Math.PI / 4) => kit.add(g.rotateY(turn).translate(L.along, y + up, L.across), m, "walkway-lantern");
+    lamp(new THREE.CylinderGeometry(0.125, 0.075, h * 0.52, 4, 1, true), glass, h * 0.38);
+    lamp(new THREE.CylinderGeometry(0.015, 0.165, h * 0.2, 4), dark, h * 0.75);
+    lamp(new THREE.CylinderGeometry(0.14, 0.14, 0.012, 4), dark, h * 0.64);
+    lamp(new THREE.CylinderGeometry(0.085, 0.05, 0.02, 4), dark, h * 0.11); lamp(new THREE.SphereGeometry(0.02, 8, 6), dark, 0.012);
+    const stem = soffit - y - h * 0.85; if (stem > 0) lamp(new THREE.CylinderGeometry(0.009, 0.009, stem, 6), dark, h * 0.85 + stem / 2);
+    lamp(new THREE.CylinderGeometry(0.055, 0.055, 0.03, 16), dark, soffit - y - 0.025);
+    lamp(new THREE.SphereGeometry(0.03, 10, 8), solid("#fff1c9", 0.4), h * 0.36);
+    for (let i = 0; i < 4; i++) {
+      const t = i * Math.PI / 2 + Math.PI / 4, low = new THREE.Vector3(Math.cos(t) * 0.075, h * 0.12, Math.sin(t) * 0.075), high = new THREE.Vector3(Math.cos(t) * 0.125, h * 0.64, Math.sin(t) * 0.125);
+      const bar = new THREE.CylinderGeometry(0.007, 0.007, high.distanceTo(low), 5).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), high.clone().sub(low).normalize())).translate((low.x + high.x) / 2, (low.y + high.y) / 2, (low.z + high.z) / 2);
+      lamp(bar, dark, 0, 0);
+    }
+    // ---- Full schefflera heads over the two terracotta pots (the pots are props in data/objects.json).
+    M.pots.forEach((p, i) => {
+      const bush = looseShrub({ width: p.bush[0], depth: p.bush[0] * 0.94, height: p.bush[1], seed: 71 + i, leaf: "glossy", leafSize: [0.062, 0.03], greens: ["#2f5a2b", "#3f7034", "#4f8240", "#295026"], inside: "#1c3519" });
+      bush.name = "walkway-pot-foliage"; bush.position.set(p.along, FLOOR + p.foliageFrom, p.across); root.add(bush);
+    });
+    // ---- Clipped hedges behind low white kerbs either side of the path beyond the west arch.
+    M.courtBeds.beds.forEach((bed, i) => {
+      const [a0, a1] = bed.along, [c0, c1] = bed.across, s = Math.sign(c0 + c1), inner = s > 0 ? c0 : c1, mid = walkwayPoint((a0 + a1) / 2, (c0 + c1) / 2);
+      const y = siteY(mid[0], mid[1]) - siteY(O[0], O[1]) + LANE;
+      kit.box(1, [a0 - 0.08, a1 + 0.08], [inner - s * 0.09, inner], [y - 0.1, y + 0.12], white, "walkway-court-kerb");
+      const hedge = clippedHedge({ length: a1 - a0, depth: c1 - c0, height: bed.height, seed: 91 + i, clip: 3, density: 200, leaf: "glossy", leafSize: [0.06, 0.036], greens: ["#3f7a30", "#549340", "#69a650", "#356a2b"], inside: "#254a1f" });
+      hedge.name = `walkway-court-hedge-${bed.id}`; hedge.position.set((a0 + a1) / 2, y, (c0 + c1) / 2); root.add(hedge);
+    });
   }
+  kit.into(root);
   scene.add(root);
   return root;
 }
