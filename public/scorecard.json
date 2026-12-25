@@ -168,12 +168,14 @@
      "differs": 9,
      "not-comparable": 7
     },
-    "camerasSolved": 3,
+    "camerasSolved": 4,
     "stationsHolding": [
+     "IMG_2974.jpg",
      "north-pool-south-upper"
     ],
     "stationsFailing": [],
     "heldOutMisfitM": [
+     0.14,
      0.79,
      1.09
     ]
@@ -239,14 +241,14 @@
     "estimated": 30,
     "inferred": 1,
     "registry": 0,
-    "gaps": 5
+    "gaps": 6
    },
    "status": [
     "Ground: 87% of open ground within 0.25 m of the laser survey.",
     "Footprints: 92% stand on surveyed roof; best fit moves them 1.8 m.",
-    "Photos: 28, 22 placed; 3 cameras solved, 1 station holding.",
+    "Photos: 28, 22 placed; 4 cameras solved, 2 stations holding.",
     "Facades: 26 of 108 kit parts traced from photos.",
-    "How sure: 33 photographed, 30 estimated, 1 inferred, 5 known gaps.",
+    "How sure: 33 photographed, 30 estimated, 1 inferred, 6 known gaps.",
     "Placement: 0 of 64 features verified, 9 open discrepancies.",
     "Model loop: 0 tracked findings accepted, 10 still open; 6 evidence requests. This is not whole-area acceptance."
    ],
@@ -1149,20 +1151,44 @@
     "tagged": 113,
     "placed": 117,
     "checks": {
-     "matches": 4,
+     "matches": 6,
      "differs": 6,
      "not-comparable": 16
     },
-    "camerasSolved": 4,
+    "camerasSolved": 16,
     "stationsHolding": [
      "ELENA-ROOF-2026-11-17.jpg",
-     "IMG_2358.jpg"
+     "IMG_2203.jpg",
+     "IMG_2255.jpg",
+     "IMG_2358.jpg",
+     "IMG_2459.jpg",
+     "IMG_2518.jpg",
+     "IMG_2519.jpg",
+     "IMG_2520.jpg",
+     "IMG_2537.jpg",
+     "IMG_2538.jpg",
+     "IMG_2689.jpg",
+     "IMG_2690.jpg",
+     "IMG_2806.jpg",
+     "IMG_2974.jpg"
     ],
     "stationsFailing": [
      "IMG_2220.jpg",
      "IMG_2360.jpg"
     ],
     "heldOutMisfitM": [
+     0.01,
+     0.01,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.03,
+     0.03,
+     0.04,
+     0.04,
+     0.14,
+     0.19,
      0.36,
      0.45,
      0.76
@@ -1173,9 +1199,9 @@
     "generated": 71
    },
    "placement": {
-    "features": 53,
+    "features": 56,
     "verified": 0,
-    "disputed": 15
+    "disputed": 16
    },
    "discrepancies": [
     {
@@ -1206,23 +1232,23 @@
    },
    "confidence": {
     "photographed": 24,
-    "estimated": 25,
-    "inferred": 3,
+    "estimated": 27,
+    "inferred": 4,
     "registry": 1,
     "gaps": 5
    },
    "status": [
     "Ground: 97% of open ground within 0.25 m of the laser survey; streets within 0.39 m.",
     "Footprints: 97% stand on surveyed roof; best fit moves them 1.3 m.",
-    "Photos: 117, 117 placed; 4 cameras solved, 2 stations holding.",
+    "Photos: 117, 117 placed; 16 cameras solved, 14 stations holding.",
     "Facades: 0 of 71 kit parts traced from photos.",
-    "How sure: 24 photographed, 25 estimated, 3 inferred, 5 known gaps.",
-    "Placement: 0 of 53 features verified, 4 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 17 still open; 9 evidence requests. This is not whole-area acceptance."
+    "How sure: 24 photographed, 27 estimated, 4 inferred, 5 known gaps.",
+    "Placement: 0 of 56 features verified, 4 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 21 still open; 11 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 12,
+     "ready": 16,
      "needs-evidence": 1,
      "needs-source-access": 0,
      "awaiting-review": 4,
@@ -1360,13 +1386,39 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-elena-walkway-east-bays",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "Inside the CALLE ELENA 18-36 walkway, stand between the two doorways nearest the lane and photograph each one straight on, floor to ceiling. Then one photo from the lane end looking along the walkway with the whole ceiling in frame. If you can, measure floor to ceiling with a tape.",
+      "why": "task elena-tunnel-structure-correction: the doors at the back of the two east bays are in no photo, and the ceiling height needs a check",
+      "photoRequest": "elena-walkway-east-bays",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-elena-walkway-west-gates",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "From under the walkway's west arch, photograph the paired 36 / 34 gates and the paving in front of them. Then stand at the gates and photograph back to the arch. Measure from the arch to the gates with a tape, and the path side of the hedge kerbs from the arch.",
+      "why": "task elena-tunnel-structure-correction: how far the gates stand from the arch, and where the hedge beds end",
+      "photoRequest": "elena-walkway-west-gates",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 6
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 5 spots",
+    "headline": "Photos needed: 7 spots",
     "requests": [
      {
       "id": "elena-25-far-end",
@@ -1380,6 +1432,22 @@
       ],
       "ask": "Walk through the CALLE ELENA 25 passage to its far arch. One photo through the garden gate into the courtyard, then turn round and photograph back towards Calle Elena.",
       "why": "task elena-25-passage: where the passage leads and whether the block has a courtyard",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "elena-walkway-east-bays",
+      "at": [
+       -157.9,
+       40.3
+      ],
+      "look": [
+       -157.4,
+       38.0
+      ],
+      "ask": "Inside the CALLE ELENA 18-36 walkway, stand between the two doorways nearest the lane and photograph each one straight on, floor to ceiling. Then one photo from the lane end looking along the walkway with the whole ceiling in frame. If you can, measure floor to ceiling with a tape.",
+      "why": "task elena-tunnel-structure-correction: the doors at the back of the two east bays are in no photo, and the ceiling height needs a check",
       "priority": 1,
       "state": "open",
       "photos": []
@@ -1444,6 +1512,22 @@
       ],
       "ask": "On Calle Elena south, about 3 m from the Cervantes junction, stand on the lawn-side kerb and face east square-on to the hedge bed, the lamp post and the white patio wall behind it, so the tiles' edge, the bed and the wall foot are all visible. Then one looking along the east side towards the middle pool.",
       "why": "elena-south-east-beds: the two roof cameras disagree by 0.5 m on where the patio wall behind the hedge stands, which sets how deep the hedge bed is.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "elena-walkway-west-gates",
+      "at": [
+       -162.8,
+       43.1
+      ],
+      "look": [
+       -167.5,
+       45.7
+      ],
+      "ask": "From under the walkway's west arch, photograph the paired 36 / 34 gates and the paving in front of them. Then stand at the gates and photograph back to the arch. Measure from the arch to the gates with a tape, and the path side of the hedge kerbs from the arch.",
+      "why": "task elena-tunnel-structure-correction: how far the gates stand from the arch, and where the hedge beds end",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -4154,15 +4238,27 @@
     "tagged": 620,
     "placed": 642,
     "checks": {
-     "matches": 60,
+     "matches": 62,
      "differs": 67,
      "not-comparable": 70
     },
-    "camerasSolved": 10,
+    "camerasSolved": 22,
     "stationsHolding": [
      "ELENA-ROOF-2026-11-17.jpg",
+     "IMG_2203.jpg",
      "IMG_2245.jpg",
+     "IMG_2255.jpg",
      "IMG_2358.jpg",
+     "IMG_2459.jpg",
+     "IMG_2518.jpg",
+     "IMG_2519.jpg",
+     "IMG_2520.jpg",
+     "IMG_2537.jpg",
+     "IMG_2538.jpg",
+     "IMG_2689.jpg",
+     "IMG_2690.jpg",
+     "IMG_2806.jpg",
+     "IMG_2974.jpg",
      "north-pool-south-upper"
     ],
     "stationsFailing": [
@@ -4172,6 +4268,18 @@
      "IMG_2711.jpg"
     ],
     "heldOutMisfitM": [
+     0.01,
+     0.01,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.03,
+     0.03,
+     0.04,
+     0.04,
+     0.14,
+     0.19,
      0.28,
      0.28,
      0.36,
@@ -4186,9 +4294,9 @@
     "generated": 2452
    },
    "placement": {
-    "features": 723,
+    "features": 726,
     "verified": 0,
-    "disputed": 83
+    "disputed": 84
    },
    "discrepancies": [
     {
@@ -4495,23 +4603,23 @@
    },
    "confidence": {
     "photographed": 132,
-    "estimated": 288,
-    "inferred": 67,
+    "estimated": 290,
+    "inferred": 68,
     "registry": 236,
-    "gaps": 51
+    "gaps": 52
    },
    "status": [
     "Ground: 95% of open ground within 0.25 m of the laser survey; streets within 1.92 m.",
     "Footprints: 82% stand on surveyed roof; best fit moves them 1.3 m.",
-    "Photos: 662, 642 placed; 10 cameras solved, 4 stations holding.",
+    "Photos: 662, 642 placed; 22 cameras solved, 16 stations holding.",
     "Facades: 30 of 2482 kit parts traced from photos.",
-    "How sure: 132 photographed, 288 estimated, 67 inferred, 51 known gaps.",
-    "Placement: 0 of 723 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 55 still open; 79 evidence requests. This is not whole-area acceptance."
+    "How sure: 132 photographed, 290 estimated, 68 inferred, 52 known gaps.",
+    "Placement: 0 of 726 features verified, 73 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 59 still open; 81 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 27,
+     "ready": 31,
      "needs-evidence": 19,
      "needs-source-access": 0,
      "awaiting-review": 9,
@@ -5677,13 +5785,39 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-elena-walkway-east-bays",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "Inside the CALLE ELENA 18-36 walkway, stand between the two doorways nearest the lane and photograph each one straight on, floor to ceiling. Then one photo from the lane end looking along the walkway with the whole ceiling in frame. If you can, measure floor to ceiling with a tape.",
+      "why": "task elena-tunnel-structure-correction: the doors at the back of the two east bays are in no photo, and the ceiling height needs a check",
+      "photoRequest": "elena-walkway-east-bays",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-elena-walkway-west-gates",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "From under the walkway's west arch, photograph the paired 36 / 34 gates and the paving in front of them. Then stand at the gates and photograph back to the arch. Measure from the arch to the gates with a tape, and the path side of the hedge kerbs from the arch.",
+      "why": "task elena-tunnel-structure-correction: how far the gates stand from the arch, and where the hedge beds end",
+      "photoRequest": "elena-walkway-west-gates",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 42
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 64 spots",
+    "headline": "Photos needed: 66 spots",
     "requests": [
      {
       "id": "alberto",
@@ -5841,6 +5975,22 @@
       ],
       "ask": "Walk through the CALLE ELENA 25 passage to its far arch. One photo through the garden gate into the courtyard, then turn round and photograph back towards Calle Elena.",
       "why": "task elena-25-passage: where the passage leads and whether the block has a courtyard",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "elena-walkway-east-bays",
+      "at": [
+       -157.9,
+       40.3
+      ],
+      "look": [
+       -157.4,
+       38.0
+      ],
+      "ask": "Inside the CALLE ELENA 18-36 walkway, stand between the two doorways nearest the lane and photograph each one straight on, floor to ceiling. Then one photo from the lane end looking along the walkway with the whole ceiling in frame. If you can, measure floor to ceiling with a tape.",
+      "why": "task elena-tunnel-structure-correction: the doors at the back of the two east bays are in no photo, and the ceiling height needs a check",
       "priority": 1,
       "state": "open",
       "photos": []
@@ -6209,6 +6359,22 @@
       ],
       "ask": "On Calle Elena south, about 3 m from the Cervantes junction, stand on the lawn-side kerb and face east square-on to the hedge bed, the lamp post and the white patio wall behind it, so the tiles' edge, the bed and the wall foot are all visible. Then one looking along the east side towards the middle pool.",
       "why": "elena-south-east-beds: the two roof cameras disagree by 0.5 m on where the patio wall behind the hedge stands, which sets how deep the hedge bed is.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "elena-walkway-west-gates",
+      "at": [
+       -162.8,
+       43.1
+      ],
+      "look": [
+       -167.5,
+       45.7
+      ],
+      "ask": "From under the walkway's west arch, photograph the paired 36 / 34 gates and the paving in front of them. Then stand at the gates and photograph back to the arch. Measure from the arch to the gates with a tape, and the path side of the hedge kerbs from the arch.",
+      "why": "task elena-tunnel-structure-correction: how far the gates stand from the arch, and where the hedge beds end",
       "priority": 2,
       "state": "open",
       "photos": []

@@ -1,4 +1,4 @@
-import { stoneLines, tiledLines } from "./stone-paths";
+import { stoneLines, stoneVerges, tiledLines } from "./stone-paths";
 import { laneDrop } from "./lane-level";
 import streetDressing from "../data/dali_street.json";
 import daliFrontagesData from "../data/dali_frontages.json";
@@ -113,6 +113,7 @@ export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryRefe
       for(const line of tiledLines(road,paved(0)))flat(ribbon(line,road.width),asphalt?"#7f8384":"#ffffff",asphalt?0.273:0.27,terracotta?(elena?elenaPavingTexture():(seawardRoadTexture(road)??tiles)):undefined,elena?road:undefined,mouth);
       // Irregular stone has no margin: it runs to the lawn or wall beside it (IMG_2713).
       for(const line of stoneLines(road))flat(ribbon(line,road.width+0.12),"#ffffff",0.27,photoTexture("crazy-paving"));
+      for(const outline of stoneVerges(road))flat(outline,"#ffffff",0.269,photoTexture("crazy-paving"));
       continue;
     }
     // One quad per centreline segment preserves every change of slope.

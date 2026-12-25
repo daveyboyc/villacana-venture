@@ -709,15 +709,27 @@
     },
     "elena_walkway.json:elena-walkway-steps-ramp": {
       "level": "estimated",
-      "why": "Three steps and the red ramp clear in four photos (IMG_2459, 2518, 2519, 2689); rise, tread depth and ramp length read against 0.24 m tiles, not measured."
+      "why": "Three steps, side ledges and the red ramp are clear in IMG_2459, 2518, 2519 and 2689 and were measured from ten photos solved together (1 to 3 cm between neighbours). The overall scale is about 4 % uncertain, the registry strip 1 to 1.5 m, and the 0.40 m rise is kept 3 cm under the photos to meet the surveyed ground."
     },
     "elena_walkway.json:elena-walkway-floor": {
       "level": "estimated",
-      "why": "Terracotta floor with blue-and-white inserts and the pebble mat clear in IMG_2519/2520/2690; tile pitch, insert positions and the mat position along the walkway estimated."
+      "why": "Tile size, offset pattern, border rows and the flower pebble mat were measured from ten photos solved together; overall scale and registry position are uncertain and the order of the small motifs is not copied."
     },
     "elena_walkway.json:elena-walkway-wall-details": {
       "level": "estimated",
-      "why": "Signs, hatch, brown double doors and lantern seen in IMG_2518/2689/2691/2519; their positions along the walls are read from photo perspective and estimated."
+      "why": "Walls, arches, four entrance bays, two double doors, two shuttered windows, signs, hatches and lantern are photographed and were measured together from ten photos. Overall scale and registry position are uncertain, and the arches, door heads and lantern sit about 0.2 m lower than photographed because the storey above leaves only 2.27 m."
+    },
+    "elena_walkway.json:elena-walkway-east-bay-doors": {
+      "level": "inferred",
+      "why": "The two east entrance bays are photographed (IMG_2518, 2689, 2690, 2808) but no photo looks in at the doors. Doors matching the two photographed west ones are assumed."
+    },
+    "elena_walkway.json:elena-walkway-court-kerbs": {
+      "level": "estimated",
+      "why": "Kerb corners are photographed. Their positions come from IMG_2690, 2520 and 2255 through cameras fitted to the tunnel, on a floor assumed level beyond the arch, and nothing independent tests them."
+    },
+    "elena_walkway.json:elena-walkway-court-beds": {
+      "level": "estimated",
+      "why": "Hedges behind low white kerbs with rounded returned ends, a slim dracaena (prop calle-elena-5) and two terracotta pots under the west arch (props calle-elena-3 and 4) are clear in IMG_2202, 2521, 2520 and 2811. The positions of the dracaena and pots are estimates, from cameras fitted to the tunnel. The paving gap between the two north beds is real but its 1.2 m width is an estimate (0.8 to 1.8 m). The depth to the house wall, the start of the near north bed and the far end of the south bed are hidden by leaves or the arch and are estimated."
     },
     "eva_lane.json:eva-lane-east": {
       "level": "photographed",
@@ -1680,18 +1692,32 @@
       "why": "The photos show a covered passage into this block and the aerial a planted courtyard; the model draws the block solid (task elena-25-passage)."
     },
     {
-      "id": "gap:elena-walkway-east-steps",
-      "name": "CALLE ELENA 18-36 walkway \u00b7 two steps and ramp at the east portal",
+      "id": "gap:elena-walkway-ceiling-height",
+      "name": "CALLE ELENA 18-36 walkway \u00b7 ceiling height",
       "at": [
-        -154.5,
-        38.5
+        -158.9,
+        40.8
       ],
       "photos": [
-        "IMG_2518.jpg",
-        "IMG_2519.jpg",
-        "IMG_2254.jpg"
+        "IMG_2255.jpg",
+        "IMG_2520.jpg",
+        "IMG_2690.jpg"
       ],
-      "why": "Two risers and a red ribbed ramp up into the walkway (levels survey elena-walkway-east-steps); not modelled."
+      "why": "The photos put the ceiling about 2.50 m above the floor; the storey above leaves 2.27 m in the model. Raising it changes the upper floor, so it is left for a decision."
+    },
+    {
+      "id": "gap:elena-walkway-gate-distance",
+      "name": "CALLE ELENA 34 / 36 \u00b7 distance of the paired gates from the walkway",
+      "at": [
+        -166.2,
+        45.0
+      ],
+      "photos": [
+        "IMG_2202.jpg",
+        "IMG_2520.jpg",
+        "IMG_2690.jpg"
+      ],
+      "why": "From the walkway photos the paired gates stand about 16.5 m from the lane portal; the model has them at 13 m. Not moved: the walkway cameras fix that distance only weakly."
     },
     {
       "id": "gap:cervantes-east-planter-front",

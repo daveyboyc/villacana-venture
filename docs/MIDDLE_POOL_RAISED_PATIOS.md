@@ -4,7 +4,7 @@
 raised-terrace geometry, blueprint, collision and Details planting.
 
 - IMG_2193/2194 show the north patio behind a white rendered wall and hedge.
-  Its floor is estimated at +0.45 m (survey 0.3–0.6 m); the wall top is +0.8 m,
+  Its floor is estimated at +0.6 m (survey 0.3–0.6 m; the laser survey reads 0.6 m behind its west end); the wall top is +0.8 m,
   independently of the floor. The east end stops before the photographed grass
   opening. The image does not establish stairs through that opening.
 - IMG_2246/2247 show the narrow oleander bed beside crazy paving and terracotta
@@ -58,6 +58,15 @@ up to 5 m to each side, 0.4-0.5 m under the survey beside the oleander bed. A fl
 `"ground": {"halfWidth", "blend"}` now limits that to the steps and ramp. The north-west steps start
 at the pool path, not 1.65 m behind it, and `middle-pool-nw-hedge-bed` is the white wall and hedge
 from them to the pergola gate (IMG_2332, 2331, 2713).
+
+**North-west corner (25 December 2026).** The gate, the door wall beside it, the path, both hedge walls, the
+steps and the planter's north end were moved together. The gate stood about 3 m too near the pool and the steps
+about 1.5 m too far from it. Evidence: the forked paths and triangular lawn on the aerial, shifted (1.1, -1.1) m so
+its water lies on the registry pool; a joint camera fit of IMG_2331 and IMG_2714 on the pool deck edge; the raw 1 m
+laser survey, which falls smoothly from 0.69 m at the gate to 0.11 m by the planter on the new line. Good to about
+0.7 m, so this is not a measured placement. A photo from just outside the gate looking in would tighten it.
+Open: the north hedge should run unbroken to the gate (IMG_2714); a small grass wedge shows between the planter end and
+the steps; faint dark hatching shows close up on the path at the foot of the steps (nothing overlaps there; cause not found).
 
 The paths and step treads are irregular stone (`data/stone_paths.json`): stretches of `elena-south` and
 `eva` between the gates; the lanes outside the gates keep their terracotta.
