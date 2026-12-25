@@ -946,7 +946,7 @@
     "north_pool_frontages.json:gateway-patio-door-east": {"level": "estimated", "why": "Arched glazed doors with shutters are plain in IMG_3170 and IMG_3167, partly behind the yucca and hedge; position good to about 0.3 m, height by eye. The deep recess is not cut."},
     "north_pool_frontages.json:gateway-patio-door-west": {"level": "estimated", "why": "Louvred arched doors, moulding and lanterns are clear in IMG_3169 and IMG_3167; position good to about 0.3 m, height by eye, its foot hidden by the hedge."},
     "north_pool_frontages.json:gateway-patio-climber": {"level": "estimated", "why": "The climber is clear in IMG_3170 and IMG_3167; spread and height by eye, drawn leafier than the bare winter plant."},
-    "north_pool_frontages.json:station-folded-parasol": {"level": "photographed", "why": "Tall white-wrapped folded parasol on a square cream base on the raised patio behind the hedge (IMG_2207, IMG_3169, IMG_3167); placed through an unsolved fit to about 0.4 m."},
+    "north_pool_frontages.json:station-folded-parasol": {"level": "estimated", "why": "Tall white-wrapped folded parasol on a square cream base on the raised patio behind the hedge (IMG_2207, IMG_3169, IMG_3167); placed through an unsolved fit to about 0.4 m."},
     "north_pool_frontages.json:station-chiminea": {"level": "estimated", "why": "Small terracotta chiminea beside the parasol on the raised patio (IMG_2207); placed through the same fit as the parasol."},
     "north_pool_frontages.json:station-patio-dining": {"level": "estimated", "why": "Table and white chairs on the raised patio (IMG_2207); the near end is placed through the same fit, the far end is hidden."},
     "north_pool_frontages.json:np-shower-east": {
