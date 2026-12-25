@@ -120,7 +120,7 @@
   },
   {"id": "station-folded-parasol", "kind": "wrapped-parasol", "at": [-167.02, 27.51], "turn": 20, "note": "Tall white-wrapped folded parasol on a square cream stone base, on the raised patio just behind the hedge (IMG_2207, IMG_2205; its top shows over the hedge in IMG_3169 and IMG_3167). Moved 4.3 m on 25 December 2026: its base in IMG_2207, cast through a fit to the solved station camera, is on the patio, and IMG_3169's sight line passes within about 0.3 m.", "evidence": ["IMG_2205.jpg", "IMG_2207.jpg", "IMG_3169.jpg", "IMG_3167.jpg"]},
   {"id": "station-chiminea", "kind": "chiminea", "at": [-166.29, 27.53], "note": "Small terracotta chiminea on the crazy-paved patio beside the wrapped parasol, against the hedge (IMG_2207). Moved with the parasol on 25 December 2026, cast through the same fit.", "evidence": ["IMG_2207.jpg"]},
-  {"id": "station-patio-dining", "kind": "dining-set", "seats": 4, "at": [-165.36, 28.83], "turn": 30, "note": "Patio dining table with white chairs on the raised patio, lengthwise along the house (IMG_2207). Moved with the parasol on 25 December 2026; the near end and chairs are cast through the same fit, the far end is hidden.", "evidence": ["IMG_2207.jpg"]}
+  {"id": "station-patio-dining", "kind": "dining-set", "seats": 6, "at": [-165.36, 28.83], "turn": 32, "note": "Long patio dining table with white chairs along both sides, on the raised patio, lengthwise along the house (IMG_2207 shows three chairs in a row on the pool side). Moved with the parasol on 25 December 2026; the near end and chairs are cast through the same fit, the far end is hidden.", "evidence": ["IMG_2207.jpg"]}
  ],
  "awnings": [
   {
@@ -252,7 +252,7 @@
   }
  ],
  "frontDoors": [
-  {"id": "gateway-patio-door-east", "at": [-163.49, 30.49], "out": [-0.5342, -0.8454], "width": 1.75, "height": 2.05, "rise": 0.28, "leaves": "glazed", "note": "Wide arched double doors in the bay beside the gateway, standing on the patio floor: glazed brown leaves set back in the wall behind folded louvred shutters (IMG_3170, IMG_3167). Position and width read 1.3-3.05 m and 3.3 m along the front in two unsolved fits; height estimated at 2.05 m.", "evidence": ["IMG_3170.jpg", "IMG_3167.jpg", "IMG_3169.jpg"], "lanterns": [-1.25, 1.3]},
+  {"id": "gateway-patio-door-east", "at": [-163.49, 30.49], "out": [-0.5342, -0.8454], "width": 1.75, "height": 1.9, "rise": 0.28, "leaves": "glazed", "note": "Wide arched double doors in the bay beside the gateway, standing on the patio floor: glazed brown leaves set back in the wall behind folded louvred shutters (IMG_3170, IMG_3167). Position and width read 1.3-3.05 m and 3.3 m along the front in two unsolved fits; one step up from the patio, a white riser under a dark red tread (IMG_3170); step 0.15 m and door 1.9 m high, both by eye.", "evidence": ["IMG_3170.jpg", "IMG_3167.jpg", "IMG_3169.jpg"], "lanterns": [-1.25, 1.3], "step": 0.15},
   {"id": "gateway-patio-door-west", "at": [-167.08, 32.76], "out": [-0.5342, -0.8454], "width": 1.7, "height": 2.05, "rise": 0.22, "leaves": "louvred", "surround": 0.2, "hood": 2.15, "note": "Wide arched double doors with brown louvred shutters under a curved white moulding, a white lantern each side, in the second bay from the gateway below the paired arched windows (IMG_3169, IMG_3167). Position and width read through two unsolved fits that agree to about 0.2 m; height estimated at 2.05 m.", "evidence": ["IMG_3169.jpg", "IMG_3167.jpg"], "lanterns": [-1.55, 1.55]}
  ],
  "replacesGardenWalls": [
@@ -268,8 +268,9 @@
    "note": "IMG_2205 (x 900-1100, y 600-660) shows open crazy paving here along Calle Isabel up to the iron gate, with the feathery tree's trunk and the yucca: the generated low wall, its hedge and white arched gate are left out.",
    "evidence": ["IMG_2205.jpg"]
   },
-  {"id": "elena-gateway-lawn", "box": [-159.4, 19.8, -158.0, 26.3], "note": "IMG_3169 and IMG_3170 show open lawn from the path across to the brown garden door here, with only a bollard and two covers on it: the generated low wall and gate are left out.", "evidence": ["IMG_3169.jpg", "IMG_3170.jpg"]}
- ],
+  {"id": "elena-gateway-lawn", "box": [-159.4, 19.8, -158.0, 26.3], "note": "IMG_3169 and IMG_3170 show open lawn from the path across to the brown garden door here, with only a bollard and two covers on it: the generated low wall and gate are left out.", "evidence": ["IMG_3169.jpg", "IMG_3170.jpg"]},
+    {"id": "station-back-lawn", "box": [-178.0, 30.2, -170.0, 32.2], "note": "IMG_2208 looks straight down on this ground: open grass between the hedges and the house, with a bollard and the low white ends of the gap path, and no wall. The generated curved white wall is left out.", "evidence": ["IMG_2208.jpg"]}
+   ],
  "showers": [
   {
    "id": "np-shower-east",

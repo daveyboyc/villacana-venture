@@ -243,7 +243,7 @@ export function addRaisedTerraces(scene: THREE.Scene): void {
     t.edges.forEach((edge, i) => {
       if (edge.kind === "house" || (edge.kind === "face" && t.face.smooth)) return;
       const e = terraceEdge(t, i), material = (edge.finish ?? t.face.finish) === "sandstone" ? sandstone : white;
-      const joined = (j: number) => t.edges[(j + t.edges.length) % t.edges.length].kind !== "house";
+      const joined = (j: number) => !t.face.smooth && t.edges[(j + t.edges.length) % t.edges.length].kind !== "house";
       for (const [d0, d1] of solidParts(t, i)) {
         // Overlap the next face a little so a curve drawn in straight pieces has no gaps.
         const a = d0 - (d0 < 0.02 && joined(i - 1) ? th / 2 : 0), b = d1 + (d1 > e.length - 0.02 && joined(i + 1) ? th / 2 : 0);
