@@ -3,12 +3,7 @@ import { asset } from "./asset";
 import starts from "./roam-starts.json";
 import { setupLocator } from "./roam-navigation";
 
-// The pilot has its own release cycle. Keep both renderers out of each other's bundles.
-const pilot = new URL("https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html");
-// Vite's development proxy keeps the pilot in the same origin as the model.
-if (import.meta.env.DEV || ["localhost","127.0.0.1"].includes(location.hostname)) {
-  pilot.href = new URL(pilot.pathname, location.origin).href;
-}
+const pilot = new URL("./pilot.html", location.href);
 const params = new URLSearchParams(location.search);
 const cam = params.get("cam");
 const start = starts.find(s => s.cam === cam) ?? starts[0];

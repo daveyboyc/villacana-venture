@@ -7,7 +7,7 @@ import { Soundscape } from "./roam-sound";
 import { centroid } from "./geom";
 import type { CameraSurface, RoamHost, RoamPose } from "./roam-camera";
 
-const pilot = new URL("https://daveyboyc.github.io/villacana-venture/pr-377/pilot.html");
+const pilot = new URL("./pilot.html", location.href);
 const params = new URLSearchParams(location.search);
 const cam = params.get("cam");
 let start = starts.find(s => s.cam === cam) ?? starts[0];
