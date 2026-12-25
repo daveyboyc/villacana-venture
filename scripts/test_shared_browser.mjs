@@ -20,14 +20,14 @@ try {
   const errors = [];
   page.on("pageerror",e=>{console.error(e.message);errors.push(e.message);});
   page.on("console",m=>{if (m.type()==="error" && m.text().includes("Shader")) errors.push(m.text());});
-  await page.route("**/pilot.html*",r=>{ errors.push("Roam tried to load a pilot resource");return r.abort(); });
+  await page.route(/\/(pilot\.html|afterlight)(\?|$)/,r=>{ errors.push("Roam tried to load a pilot resource");return r.abort(); });
   page.setDefaultTimeout(300000);
   const out = "layout-checks.local/shared/";
   mkdirSync(out,{recursive:true});
   await page.goto(base+"?view=map&area=elena-north");
   const roam = page.locator("#view-roam");
   await page.waitForFunction(()=>document.querySelector("#view-roam").href.endsWith("cam=H1"));
-  await page.goto((await roam.evaluate(el=>el.href)).replace("roam.html","shared.html"));
+  await page.goto((await roam.evaluate(el=>el.href)).replace("/afterlight","/shared.html"));
   await page.waitForURL("**/shared.html?cam=H1");
   const ready = light=>page.waitForFunction(light=>{
     const state = document.querySelector("#resort")?.contentDocument?.querySelector("#scene")?.dataset;
@@ -100,7 +100,7 @@ try {
   const [rx,rz,heading,pitch] = url.searchParams.get("pose").split(",").map(Number);
   assert.deepEqual([rx,rz,pitch],[x,z,-7]);
   assert.ok(Math.abs(heading+bearing)<.02);
-  await page.goto((await roam.evaluate(el=>el.href)).replace("roam.html","shared.html"));
+  await page.goto((await roam.evaluate(el=>el.href)).replace("/afterlight","/shared.html"));
   await ready("afterlight");
   const resumed = await pose();
   assert.deepEqual(resumed.slice(0,2),[rx,rz]);
@@ -126,7 +126,7 @@ try {
   await page.goto(base+"roam.html?cam=E2A&compare=1");
   await page.waitForURL("**/shared.html?cam=E2A");
   assert.deepEqual(errors,[]);
-  await page.unroute("**/pilot.html*");
+  await page.unroute(/\/(pilot\.html|afterlight)(\?|$)/);
   await page.route("**/pilot.html*",r=>r.fulfill({contentType:"text/html",body:"<canvas id=view></canvas>"}));
   await page.selectOption("#start","H8");
   await page.waitForURL("**/roam.html?cam=H8&compare=1");
