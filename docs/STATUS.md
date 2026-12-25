@@ -8,7 +8,7 @@ Updated 25 December 2026. The coordinator is not scheduled yet.
 | Piece | Area | Where | State |
 |---|---|---|---|
 | Elena tunnel in the 3D model | elena | its own session | With a verifier |
-| Ground levels | middle-pool | #491 | Levels approved by a reviewer; placement check red |
+| Ground levels | middle-pool | #491 | Merged 25 December |
 | House fronts on blank blocks, Afterlight | eva, seaward-lanes, paseo | #494 | Open |
 | Path between the junction lawns | elena, cervantes | branch `claude/charming-hopper-4e63jr` | Approved with notes; placement check red |
 | Approval for measured heights | checks | branch `claude/height-approval` | Draft, no tests yet; the path above waits for it |
@@ -16,7 +16,7 @@ Updated 25 December 2026. The coordinator is not scheduled yet.
 ## Next
 
 1. Notes 1, 2 and 5 below, once the tunnel session finishes: they are all at the tunnel's north end.
-2. Note 3, the enclosed patio.
+2. Note 3, the enclosed patio (trial run in progress).
 3. The rest of the Elena inventory.
 
 ## Notes
@@ -40,7 +40,7 @@ Updated 25 December 2026. The coordinator is not scheduled yet.
 ## For Dave
 
 - AGENTS.md says a red placement check does not hold up a merge, and also that any failed check does. The stricter rule is
-  being followed, so shape changes with only estimated positions, such as #491, cannot merge.
+  being followed, so shape changes with only estimated positions cannot merge.
 - Pull requests nobody has touched for over two weeks, to close or revive: #108, #169, #184, #302, #322, #358, #366, #368,
   #371, #376.
 - 65 tasks in `data/build_queue.json` say "in progress". Those with no open branch or pull request should go back to open.

@@ -18,7 +18,8 @@ moves. Where it differs from [HANDOVER.md](HANDOVER.md), [CONTINUOUS_LOOP.md](CO
 
 A run starts with nothing but the repository. Chat history is not a record; the files and pull requests are.
 
-1. **Read** AGENTS.md, ELENA_STANDARD.md, STATUS.md, the open pull requests and recent branches.
+1. **Read** AGENTS.md, ELENA_STANDARD.md, STATUS.md, the lessons and last three entries of [RUN_LOG.md](RUN_LOG.md),
+   the open pull requests and recent branches.
 2. **Read new notes** (below).
 3. **Finish before starting.** For pull requests this workflow opened: merge those that meet the merging rule in
    AGENTS.md, and fix those that fail. Leave other sessions' pull requests to them.
@@ -33,7 +34,7 @@ A run starts with nothing but the repository. Chat history is not a record; the 
    piece with a specific request in `data/photo_requests.json`.
 8. **Close the run.** Merge only if every check passes. A red check is never merged past: if only the placement check
    fails, leave the pull request open and list it under **For Dave**. Update STATUS.md in the same pull request as the work. Leave before and
-   after pictures, beside the photo, in `docs/reviews/<piece>/`.
+   after pictures, beside the photo, in `docs/reviews/<piece>/`. Add an entry to RUN_LOG.md, failed runs included.
 
 A run that finds nothing to do ends without a commit.
 
