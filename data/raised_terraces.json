@@ -422,12 +422,12 @@
      -138.25,
      87.2
     ],
-    "rise": 0.5,
+    "rise": 0.4,
     "floor": "soil",
     "face": {
      "finish": "render",
      "thickness": 0.18,
-     "height": 0.5,
+     "height": 0.4,
      "coping": {
       "height": 0.035,
       "overhang": 0.015
