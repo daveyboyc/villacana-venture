@@ -52,6 +52,20 @@ def unmeasured(old, new, measured):
     return [list(p[1:]) for p in need if p[1:] not in done]
 
 
+def height_errors(id, old, new, placement):
+    """Problems with this feature's height approvals, and the changed fields they do not cover. An open or stale
+    report blocks them, and they never excuse a new feature, its outline or a shared value."""
+    if old is None or 'record' not in old or 'record' not in new:return [],None
+    changed=fields_changed(old,new);approved=placement.get('heights') or {}
+    if placement.get('status') in ('disputed','stale','incomplete'):return [],changed+['blocked']
+    covered=[k for k in changed if k in approved and approved[k]['was']==old['record'].get(k) and approved[k]['now']==new['record'].get(k)]
+    errors=[f'{id}: the height approval for {k} did not inspect cited photo {p}' for k in covered for p in approved[k]['uninspected']]
+    left=[k for k in changed if k not in covered]
+    if old['basis']!=new['basis']:left.append('shared values')
+    if outline(old)!=outline(new):left.append('outline')
+    return errors,left
+
+
 def fields_changed(old, new):
     return sorted(k.lstrip('~') for k in set(old['record'])|set(new['record']) if old['record'].get(k)!=new['record'].get(k))
 
@@ -137,13 +151,16 @@ def change_errors(before, after, changed):
                 errors += [f'{id}: retirement {e}' for e in new[id]['retirement']]
             continue
         placement=nodes.get(id,{}).get('placement',{})
+        errors_here,left=height_errors(id,old.get(id),new[id],placement)
+        errors+=errors_here
+        if left==[]:continue  # every change is an approved height
         if placement.get('status')!='verified':
             errors.append(f'{id}: changed geometry has no fresh verified placement packet')
         elif placement.get('method')=='measured':
             errors += [f'{id}: changed corner {p} has no measurement' for p in unmeasured(old.get(id),new[id],placement.get('measuredPoints',[]))]
             errors += [f'{id}: the measured approval did not inspect cited photo {p}' for p in placement.get('uninspected',[])]
             if id in old:
-                other=[k for k in fields_changed(old[id],new[id]) if k not in OUTLINE_FIELDS]
+                other=[k for k in fields_changed(old[id],new[id]) if k not in OUTLINE_FIELDS and (left is None or k in left)]
                 if old[id]['basis']!=new[id]['basis']:other.append('shared values')
                 if other:errors.append(f'{id}: a measured approval covers the outline only, not: '+', '.join(other))
     for name in sorted(set(before['modelOrder'])&set(after['modelOrder'])):

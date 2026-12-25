@@ -501,6 +501,9 @@ def measured_review_errors(review, feature, inventory, catalog, tasks, root, all
 def validate_review(review, feature, inventory, catalog, tasks, root, all_models):
     if review.get('method') == 'measured':
         return measured_review_errors(review, feature, inventory, catalog, tasks, root, all_models)
+    if review.get('method') == 'height':
+        from placement_heights import height_review_errors
+        return height_review_errors(review, feature, inventory, catalog, tasks, root, all_models)
     errors = []
     def require(condition, message):
         if not condition:
@@ -747,7 +750,9 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
                 problems.append(f'placement report {id}: unresolved discrepancy needs an open follow-up task')
     states = {}
     for feature in features:
-        id = feature['id']; candidates = [r for r in valid.values() if r['feature']==id]
+        id = feature['id']; candidates = [r for r in valid.values() if r['feature']==id and r.get('method')!='height']
+        # A height approval says nothing about where the feature stands, so it never makes a placement verified.
+        heights = [r for r in valid.values() if r['feature']==id and r.get('method')=='height']
         bad = [e for r in reviews if r.get('feature')==id for e in review_errors.get(r.get('id'),[]) if r.get('id') not in superseded]
         blockers = [f'open discrepancy {r}' for r in opened.get(id, [])]
         if blockers:
@@ -763,6 +768,9 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
         states[id] = {'status':status, 'scope':'placement only', 'blockers':blockers,
                       'reviewIds':[r['id'] for r in candidates], 'reportIds':opened.get(id,[]),
                       'modelDigest':inventory[id]['modelDigest'], 'contextDigest':inventory[id]['contextDigest']}
+        if heights:
+            states[id]['heights']={name:{'was':None if v['was'] is None else short(v['was']),'now':short(v['now']),'review':r['id'],'uninspected':sorted(set(feature['photos'])-set(r['sources']))}
+                                  for r in heights for name,v in r['fields'].items()}
         if candidates:
             if all(r.get('method')=='measured' for r in candidates):
                 states[id]['method']='measured'
