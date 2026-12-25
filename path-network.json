@@ -13241,10 +13241,11 @@
     {
      "id": "model:building:6265201UF1366N_part5",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "No measured placement packet and independent approval recorded; earlier manual reviews may exist.",
+       "open model-loop discrepancy elena-covered-walkway-less-complete-than-pilot"
       ],
       "reviewIds": [],
       "reportIds": [],
@@ -16870,10 +16871,11 @@
     {
      "id": "model:building:6265201UF1366N_part5",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "No measured placement packet and independent approval recorded; earlier manual reviews may exist.",
+       "open model-loop discrepancy elena-covered-walkway-less-complete-than-pilot"
       ],
       "reviewIds": [],
       "reportIds": [],
@@ -42771,10 +42773,11 @@
     {
      "id": "model:building:6265201UF1366N_part5",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "No measured placement packet and independent approval recorded; earlier manual reviews may exist.",
+       "open model-loop discrepancy elena-covered-walkway-less-complete-than-pilot"
       ],
       "reviewIds": [],
       "reportIds": [],
@@ -42879,10 +42882,11 @@
     {
      "id": "model:building:6265201UF1366N_part5",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "No measured placement packet and independent approval recorded; earlier manual reviews may exist.",
+       "open model-loop discrepancy elena-covered-walkway-less-complete-than-pilot"
       ],
       "reviewIds": [],
       "reportIds": [],
@@ -42958,10 +42962,11 @@
     {
      "id": "model:building:6265201UF1366N_part5",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "No measured placement packet and independent approval recorded; earlier manual reviews may exist.",
+       "open model-loop discrepancy elena-covered-walkway-less-complete-than-pilot"
       ],
       "reviewIds": [],
       "reportIds": [],
