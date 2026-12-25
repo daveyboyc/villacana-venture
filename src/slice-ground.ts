@@ -7,7 +7,7 @@ import { inElenaNorthReview } from "./elena-north";
 import { inEvaLane } from "./eva-lane";
 import { inEvaLawn } from "./eva-walled-lawn";
 import { pointInRing } from "./geom";
-import { paintGroundPlan } from "./ground-plan";
+import { groundSurface, paintGroundPlan } from "./ground-plan";
 import { groundMaterial, pavingCanvas, standardMaterial } from "./materials";
 import { hash2d as hash, shapeOf } from "./mesh-kit";
 import { inMiddlePoolReview } from "./middle-pool";
@@ -302,7 +302,9 @@ export async function addGround(opts: GroundBuildOptions): Promise<DetailBuild |
       trees = scatter(3.6, "planting", radius).filter((p) => fromCourt(p) > courtyard && !inElenaNorthReview(p.x, p.z) && inResortBlock(p.x, p.z));
       // Tufts only near the courtyards; the painted blades cover lawns further off.
       const onDeck = onPoolDeck(skeleton.pools, 0.2);
-      grass = scatter(0.8, "lawn", radius).filter((p) => fromCourt(p) < 45 && !inElenaNorthReview(p.x, p.z) && !onDeck(p.x, p.z)).map((p) => ({ ...p, scale: 0.16 + hash(p.x, p.z) * 0.14 }));
+      // The north pool lawn is mown short: no tufts stand in it (IMG_2204, IMG_2205, IMG_2206).
+      const mown = groundSurface("north-pool-lawn")?.polys.map(([outline]) => outline) ?? [];
+      grass = scatter(0.8, "lawn", radius).filter((p) => fromCourt(p) < 45 && !inElenaNorthReview(p.x, p.z) && !onDeck(p.x, p.z) && !mown.some((ring) => pointInRing(p.x, p.z, ring))).map((p) => ({ ...p, scale: 0.16 + hash(p.x, p.z) * 0.14 }));
     }
     addSprites(into, "tree", trees.filter((p) => keep(p.x, p.z)));
     addSprites(into, "grass", grass.filter((p) => keep(p.x, p.z)));

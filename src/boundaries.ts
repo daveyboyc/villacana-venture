@@ -5,7 +5,7 @@ import {evaLaneGroundOffset,outsideEvaLane} from "./eva-lane";
 import {cornerFootpathGroundOffset} from "./eva-west-frontages";
 import {seawardRoadTexture} from "./seaward-paving";
 import {daliBayStripeParts} from "./dali-threshold";
-import {elenaPavingFor,elenaPavingTexture,applyElenaPavingUv} from "./elena-lane-paving";
+import {elenaPavingFor,elenaPavingTexture,elenaPavedLine,applyElenaPavingUv} from "./elena-lane-paving";
 import {surfaceTexture} from "./materials";
 import { outsideMiddleSouthForecourt } from "./middle-pool-south-gate";
 import * as THREE from "three";
@@ -82,12 +82,12 @@ function fromLaneEdge(points: Vec2[], through?: BoundaryReference["roads"][numbe
 
 export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryReference): void {
   const tiles=surfaceTexture("paving");
-  const flat=(ring:Vec2[],color:string,y:number,map?:THREE.Texture,road?:BoundaryReference["roads"][number]) => {
+  const flat=(ring:Vec2[],color:string,y:number,map?:THREE.Texture,road?:BoundaryReference["roads"][number],follow=false) => {
    for(const part of outsideMiddleSouthForecourt(ring).flatMap(outsideLanePaving).flatMap(outsideEvaLane)) {
     const shape=new THREE.Shape(part.map(([x,z])=>new THREE.Vector2(x,-z)));
     const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color,map,roughness:1}));
-    if(road){applyElenaPavingUv(mesh.geometry,road);mesh.name=elenaPavingFor(road)!.id;mesh.userData.elenaPaving=true;}
-    mesh.position.y=y;mesh.receiveShadow=true;mesh.userData.pavingSurface=true;scene.add(mesh);
+    if(road){applyElenaPavingUv(mesh.geometry,road);mesh.name=elenaPavingFor(road)!.id;mesh.userData.elenaPaving=true;mesh.userData.noBatch=true;}
+    mesh.position.y=y;mesh.receiveShadow=true;mesh.userData.pavingSurface=true;mesh.userData.followGround=follow;scene.add(mesh);
    }
   };
   const ribbon=(points:Vec2[],width:number):Vec2[] => {
@@ -96,14 +96,17 @@ export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryRefe
       return [x+sign*(b[1]-a[1])/length*width/2,z-sign*(b[0]-a[0])/length*width/2];
     });return [...edge(1),...edge(-1).reverse()];
   };
+  const cervantes=reference.roads.find(r=>r.id==="cervantes");
   for(const road of reference.roads) {
     if (!road.heights) {
       const elena=elenaPavingFor(road);
       // Calle Eva's curved west entrance onto Dalí is built by src/eva-lane.ts; skip the old straight diagonal stub across the Dalí asphalt.
       // Dalí's visible lane stops cleanly inside the seaward turning apron (dali-coastal-parking-end, z >= 216.0) so its road-edge border never cuts across the turning area.
       const pts=road.id==="eva"&&road.points.length>2?road.points.slice(1):road.id==="dali"?clipBeforeZ(road.points,216.5):road.id==="elena-south"?fromLaneEdge(road.points,reference.roads.find(r=>r.id==="cervantes")):road.points;
-      flat(ribbon(pts,road.width+(road.surface==="terracotta"?0.12:0.35)),elena?.marginColor??"#f4f0e5",0.25);
-      flat(ribbon(pts,road.width),road.surface==="asphalt"?"#7f8384":"#ffffff",road.surface==="asphalt"?0.273:0.27,road.surface==="terracotta"?(elena?elenaPavingTexture():(seawardRoadTexture(road)??tiles)):undefined,elena?road:undefined);
+      // Elena north meets Cervantes flush: its paving stops at the Cervantes tiles and both follow the ground.
+      const mouth=road.id==="elena-north",paved=(past:number)=>mouth?elenaPavedLine(road,cervantes,past):pts;
+      flat(ribbon(paved(0.06),road.width+(road.surface==="terracotta"?0.12:0.35)),elena?.marginColor??"#f4f0e5",0.25,undefined,undefined,mouth);
+      flat(ribbon(paved(0),road.width),road.surface==="asphalt"?"#7f8384":"#ffffff",road.surface==="asphalt"?0.273:0.27,road.surface==="terracotta"?(elena?elenaPavingTexture():(seawardRoadTexture(road)??tiles)):undefined,elena?road:undefined,mouth);
       continue;
     }
     // One quad per centreline segment preserves every change of slope.
