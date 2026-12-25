@@ -109,7 +109,7 @@ export class Afterlight {
       this.sunUV.set(at.x * 0.5 + 0.5, at.y * 0.5 + 0.5, camera.getWorldDirection(new THREE.Vector3()).dot(SUN_DIRECTION) > 0 && Math.abs(at.x) < 0.98 && Math.abs(at.y) < 0.98 ? 1 : 0);
       // From above it is nearly all roofs and ground, which a sun this low only grazes: open up as the view tilts down.
       const down = THREE.MathUtils.smoothstep(-camera.getWorldDirection(new THREE.Vector3()).y, 0.25, 0.8);
-      this.composite.finish(renderer, this.bloom.output, this.exposure.texture, g, this.sunUV, this.flare, 0.45 + 0.5 * down);
+      this.composite.finish(renderer, this.bloom.output, this.exposure.texture, g, this.sunUV, this.flare, 0.6 + 0.4 * down);
     } finally {
       renderer.setRenderTarget(null);
       sun.position.copy(daylight.position); sun.target.position.copy(daylight.target);

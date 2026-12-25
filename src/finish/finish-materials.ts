@@ -205,8 +205,11 @@ APPLY.grown = APPLY.leaf;
 // White walls stay white: clean, faintly cool shade and creamy sun, as photographed (IMG_2204, IMG_2330).
 const WHITE = /* glsl */ `
   const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
-  reflectedLight.indirectDiffuse = mix(reflectedLight.indirectDiffuse, dot(reflectedLight.indirectDiffuse, LUMA) * vec3(0.97, 1.0, 1.05), 0.9) * 1.05;
-  reflectedLight.directDiffuse = mix(reflectedLight.directDiffuse, dot(reflectedLight.directDiffuse, LUMA) * vec3(1.06, 1.0, 0.88), 0.65);
+  // only where the surface itself is pale: a cypress or cactus in the same plaster picture keeps its green
+  float most = max(max(diffuseColor.r, diffuseColor.g), diffuseColor.b), least = min(min(diffuseColor.r, diffuseColor.g), diffuseColor.b);
+  float pale = smoothstep(0.3, 0.5, most) * smoothstep(0.6, 0.75, least / max(most, 1e-3));
+  reflectedLight.indirectDiffuse = mix(reflectedLight.indirectDiffuse, dot(reflectedLight.indirectDiffuse, LUMA) * vec3(0.97, 1.0, 1.05), 0.9 * pale) * (1.0 + 0.32 * pale);
+  reflectedLight.directDiffuse = mix(reflectedLight.directDiffuse, dot(reflectedLight.directDiffuse, LUMA) * vec3(1.06, 1.0, 0.88), 0.65 * pale);
 `;
 // Sunlight coming through a leaf from behind (the pilot's thin-leaf translucency).
 const THROUGH = /* glsl */ `
