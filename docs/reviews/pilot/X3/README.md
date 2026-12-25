@@ -38,7 +38,7 @@ All views share the main `buildWorld` scene (no reloads), 62° vertical FOV, and
 | `X3H` | Bin door, recess & substation | `(-25.0, 32.5)` | `308° / -8°` | `IMG_3124`, `3123` |
 | `X3I` | Service road SE toward sea | `(-31.5, 26.5)` | `145° / -6°` | `IMG_3105`, `3106` |
 | `X3J` | Forecourt, white tower & 90 MILES | `(4.5, 70.5)` | `315° / -5°` | `IMG_3118`, `3119` |
-| `X3K` | Beach lane mouth looking NNW | `(29.0, 97.6)` | `314° / -10°` | `IMG_2613`, `3067` |
+| `X3K` | Beach lane mouth looking NNW | `(27.4, 98.5)` | `318° / -10°` | `IMG_2613`, `3067` |
 | `X3L` | Low oblique E1–X3 seam (`s123`) | `(-89.8, 19.7)` | `59° / -24°` | `IMG_2444` (construction check) |
 
 ## Provisional Estimates, Confidence & Open Evidence Gaps

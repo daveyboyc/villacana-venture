@@ -128,6 +128,39 @@ function addLeafBlade(
 }
 
 /**
+ * Broad 3D-angled cupped foliage card rooted at `root` and pointing along `dir`.
+ * Supports arbitrary 3D pitch & roll so billowing mounds, overhanging canopies, and feathered
+ * cypress flanks read softly from every camera angle with zero flat rectangular edges.
+ */
+function addBroadLeafCard(
+  leaf: MeshBuilder,
+  root: Vector3,
+  dir: Vector3,
+  length: number,
+  width: number,
+  roll: number,
+  cup: number,
+  tint: number,
+): void {
+  const fwd = dir.clone().normalize();
+  const ref = Math.abs(fwd.y) > 0.92 ? v3(1, 0, 0) : v3(0, 1, 0);
+  const right0 = fwd.clone().cross(ref).normalize();
+  const up0 = right0.clone().cross(fwd).normalize();
+  const cr = Math.cos(roll);
+  const sr = Math.sin(roll);
+  const side = right0
+    .clone()
+    .multiplyScalar(cr)
+    .addScaledVector(up0, sr)
+    .multiplyScalar(width * 0.5);
+  const norm = up0.clone().multiplyScalar(cr).addScaledVector(right0, -sr);
+  const tip = root.clone().addScaledVector(fwd, length);
+  const mid = root.clone().addScaledVector(fwd, length * 0.48).addScaledVector(norm, cup);
+  leaf.seed = tint;
+  leaf.quad(xyz(root), xyz(mid.clone().add(side)), xyz(tip), xyz(mid.clone().sub(side)));
+}
+
+/**
  * Small woody tuft of 5-7 angled leaf blades rooted directly onto `anchor` (twig/branch/hedge frame).
  */
 function addFoliageTuft(
@@ -521,7 +554,198 @@ function buildClippedHedgeRun(
 }
 
 /**
- * Leafy Mediterranean shade tree or golden autumn plane tree:
+ * Seamless circular manicured clipped hedge ring (`IMG_3100`):
+ * one continuous smooth `segs`-segment annular inner core with beveled shoulders and ZERO internal
+ * segment end-caps (eliminating vertical dark seams), cloaked with dense overlapping outer, inner,
+ * and top clipped-hedge leaf clusters with varied leaf orientation.
+ */
+function buildCircularClippedHedge(
+  core: MeshBuilder,
+  leaf: MeshBuilder,
+  rng: Rng,
+  cx: number,
+  cz: number,
+  radius: number,
+  width: number,
+  height: number,
+  segs = 36,
+  bedLift = 0,
+  seedMin = 0.14,
+  seedMax = 0.4,
+): void {
+  const coreW = width * 0.84;
+  const hw = coreW * 0.5;
+  const coreH = height * 0.94;
+  const bevelY = Math.min(0.11, coreH * 0.18);
+  const bevelIn = Math.min(0.085, hw * 0.24);
+
+  // Precompute shared radial ring stations so adjacent segments share exact edges with zero seams
+  const cosA: number[] = [];
+  const sinA: number[] = [];
+  const gY: number[] = [];
+  for (let i = 0; i < segs; i++) {
+    const a = (i / segs) * Math.PI * 2;
+    const ca = Math.cos(a);
+    const sa = Math.sin(a);
+    cosA.push(ca);
+    sinA.push(sa);
+    gY.push(x3Y(cx + ca * radius, cz + sa * radius));
+  }
+
+  const ringPt = (i: number, r: number, y: number): V3 => [
+    cx + cosA[i] * r,
+    y,
+    cz + sinA[i] * r,
+  ];
+
+  const rOutBot = radius + hw;
+  const rOutMid = radius + hw * 0.98;
+  const rOutTop = radius + hw - bevelIn;
+  const rInBot = Math.max(0.2, radius - hw);
+  const rInMid = Math.max(0.2, radius - hw * 0.98);
+  const rInTop = Math.max(0.2, radius - hw + bevelIn);
+
+  for (let i = 0; i < segs; i++) {
+    const j = (i + 1) % segs;
+    const yBotI = gY[i] - 0.12;
+    const yBotJ = gY[j] - 0.12;
+    const yTopI = gY[i] + bedLift + coreH;
+    const yTopJ = gY[j] + bedLift + coreH;
+    const yMidI = yTopI - bevelY;
+    const yMidJ = yTopJ - bevelY;
+
+    // Continuous outer wall + beveled top shoulder (outward normal +R)
+    core.quad(
+      ringPt(j, rOutBot, yBotJ),
+      ringPt(i, rOutBot, yBotI),
+      ringPt(i, rOutMid, yMidI),
+      ringPt(j, rOutMid, yMidJ),
+    );
+    core.quad(
+      ringPt(j, rOutMid, yMidJ),
+      ringPt(i, rOutMid, yMidI),
+      ringPt(i, rOutTop, yTopI),
+      ringPt(j, rOutTop, yTopJ),
+    );
+
+    // Continuous inner wall + beveled top shoulder (inward normal -R)
+    core.quad(
+      ringPt(i, rInBot, yBotI),
+      ringPt(j, rInBot, yBotJ),
+      ringPt(j, rInMid, yMidJ),
+      ringPt(i, rInMid, yMidI),
+    );
+    core.quad(
+      ringPt(i, rInMid, yMidI),
+      ringPt(j, rInMid, yMidJ),
+      ringPt(j, rInTop, yTopJ),
+      ringPt(i, rInTop, yTopI),
+    );
+
+    // Continuous clipped crown top (+Y) & rooted base (-Y)
+    core.quad(
+      ringPt(i, rInTop, yTopI),
+      ringPt(j, rInTop, yTopJ),
+      ringPt(j, rOutTop, yTopJ),
+      ringPt(i, rOutTop, yTopI),
+    );
+    core.quad(
+      ringPt(j, rInBot, yBotJ),
+      ringPt(i, rInBot, yBotI),
+      ringPt(i, rOutBot, yBotI),
+      ringPt(j, rOutBot, yBotJ),
+    );
+  }
+
+  // Dense overlapping outer, inner, and top clipped-hedge leaf clusters with varied leaf orientation
+  const circum = 2 * Math.PI * radius;
+  const leafCols = Math.max(segs * 2, Math.round(circum / 0.21));
+  for (let c = 0; c < leafCols; c++) {
+    const a = ((c + range(rng, -0.25, 0.25)) / leafCols) * Math.PI * 2;
+    const ca = Math.cos(a);
+    const sa = Math.sin(a);
+    const tx = -sa;
+    const tz = ca;
+    const baseY = x3Y(cx + ca * radius, cz + sa * radius) + bedLift;
+
+    // 3 vertical bands of outer clipped-hedge leaves wrapping smoothly around the manicured face
+    for (let row = 0; row < 3; row++) {
+      const hFrac = (row + 0.5 + range(rng, -0.18, 0.18)) / 3;
+      const ly = baseY + height * (0.14 + 0.78 * hFrac);
+      const rSurf = radius + hw * (row === 2 ? 0.88 : 0.96);
+      const root = v3(cx + ca * rSurf, ly, cz + sa * rSurf);
+      for (let b = 0; b < 2; b++) {
+        const tangTilt = range(rng, -0.85, 0.85);
+        const dir = v3(
+          ca * range(rng, 0.45, 0.95) + tx * tangTilt,
+          range(rng, -0.25, 0.65),
+          sa * range(rng, 0.45, 0.95) + tz * tangTilt,
+        );
+        addBroadLeafCard(
+          leaf,
+          root,
+          dir,
+          range(rng, 0.16, 0.24),
+          range(rng, 0.11, 0.16),
+          range(rng, -1.1, 1.1),
+          range(rng, 0.015, 0.035),
+          range(rng, seedMin, seedMax),
+        );
+      }
+    }
+
+    // 2 vertical bands along the inner wall facing the island bed
+    for (let row = 0; row < 2; row++) {
+      const ly = baseY + height * (0.34 + 0.42 * row + range(rng, -0.06, 0.06));
+      const rSurf = Math.max(0.2, radius - hw * 0.94);
+      const root = v3(cx + ca * rSurf, ly, cz + sa * rSurf);
+      const tangTilt = range(rng, -0.75, 0.75);
+      const dir = v3(
+        -ca * range(rng, 0.45, 0.9) + tx * tangTilt,
+        range(rng, -0.15, 0.55),
+        -sa * range(rng, 0.45, 0.9) + tz * tangTilt,
+      );
+      addBroadLeafCard(
+        leaf,
+        root,
+        dir,
+        range(rng, 0.16, 0.23),
+        range(rng, 0.11, 0.16),
+        range(rng, -1.0, 1.0),
+        0.025,
+        range(rng, seedMin, seedMax),
+      );
+    }
+
+    // 3 across-width staggered clipped-top foliage clusters so the crown is lush & seamless
+    for (const rOff of [-hw * 0.62, 0.0, hw * 0.62] as const) {
+      const rPos = radius + rOff + range(rng, -0.05, 0.05);
+      const root = v3(
+        cx + ca * rPos,
+        baseY + height * range(rng, 0.88, 0.96),
+        cz + sa * rPos,
+      );
+      const dir = v3(
+        ca * range(rng, -0.65, 0.65) + tx * range(rng, -0.75, 0.75),
+        range(rng, 0.28, 0.78),
+        sa * range(rng, -0.65, 0.65) + tz * range(rng, -0.75, 0.75),
+      );
+      addBroadLeafCard(
+        leaf,
+        root,
+        dir,
+        range(rng, 0.17, 0.25),
+        range(rng, 0.12, 0.17),
+        range(rng, -1.2, 1.2),
+        0.025,
+        range(rng, seedMin, seedMax),
+      );
+    }
+  }
+}
+
+/**
+ * Leafy Mediterranean shade tree:
  * rooted trunk (-0.18 m), spreading scaffold limbs, secondary branches, and attached leaf sprays.
  */
 function buildBroadleafTree(
@@ -593,6 +817,119 @@ function buildBroadleafTree(
         );
       }
     }
+  }
+}
+
+/**
+ * Towering golden-ochre autumn London Plane tree (`IMG_3124`, `IMG_3118`, `IMG_3119`):
+ * sturdy spreading scaffold + 4 secondary limbs per leader + tertiary branch tips richly clothed
+ * in 3x denser billowing golden-amber & warm ochre broad foliage cards (`vPSeed = 1.55..1.98`,
+ * `0.45-0.75 m` overlapping 3D-angled leaf clusters) that overhang the road and forecourt wall.
+ */
+function buildAutumnPlaneTree(
+  bark: MeshBuilder,
+  leaf: MeshBuilder,
+  rng: Rng,
+  x: number,
+  z: number,
+  height: number,
+  crownSpread: number,
+  trunkR = 0.34,
+): void {
+  const groundY = x3Y(x, z);
+  const crotchH = height * range(rng, 0.33, 0.39);
+  const root = v3(x, groundY - 0.22, z);
+  const midTrunk = v3(
+    x + range(rng, -0.12, 0.12),
+    groundY + crotchH * 0.54,
+    z + range(rng, -0.12, 0.12),
+  );
+  const crotch = v3(
+    x + range(rng, -0.18, 0.18),
+    groundY + crotchH,
+    z + range(rng, -0.18, 0.18),
+  );
+  rod(bark, root, midTrunk, trunkR * 1.18, trunkR * 0.94, 8);
+  rod(bark, midTrunk, crotch, trunkR * 0.94, trunkR * 0.78, 8);
+
+  /** Emit a dense billowing rosette of broad 3D-angled golden autumn plane-leaf cards. */
+  const addGoldenCluster = (center: Vector3, radius: number, count: number): void => {
+    for (let m = 0; m < count; m++) {
+      const az = m * 2.39996 + rng() * 0.65;
+      const elev = range(rng, -0.45, 0.72);
+      const rOff = radius * range(rng, 0.08, 0.68);
+      const cosE = Math.cos(elev);
+      const dir = v3(Math.cos(az) * cosE, Math.sin(elev), Math.sin(az) * cosE);
+      const anchor = center.clone().addScaledVector(dir, rOff);
+      const cardDir = dir
+        .clone()
+        .add(v3(range(rng, -0.35, 0.35), range(rng, -0.25, 0.42), range(rng, -0.35, 0.35)));
+      const cardLen = range(rng, 0.45, 0.75);
+      const cardWid = cardLen * range(rng, 0.68, 0.86);
+      addBroadLeafCard(
+        leaf,
+        anchor,
+        cardDir,
+        cardLen,
+        cardWid,
+        range(rng, -1.25, 1.25),
+        cardLen * range(rng, 0.08, 0.18),
+        range(rng, 1.55, 1.98),
+      );
+    }
+  };
+
+  const leaderCount = 7;
+  for (let i = 0; i < leaderCount; i++) {
+    const a = (i / leaderCount) * Math.PI * 2 + range(rng, -0.24, 0.24);
+    const isUpper = i % 3 === 0;
+    const reach1 = crownSpread * range(rng, isUpper ? 0.3 : 0.42, isUpper ? 0.5 : 0.64);
+    const rise1 = (height - crotchH) * range(rng, isUpper ? 0.48 : 0.28, isUpper ? 0.68 : 0.52);
+    const elbow = crotch
+      .clone()
+      .add(v3(Math.cos(a) * reach1, rise1, Math.sin(a) * reach1));
+    rod(bark, crotch, elbow, trunkR * 0.54, trunkR * 0.32, 7);
+
+    // 4 spreading secondary limbs per primary scaffold
+    for (let j = 0; j < 4; j++) {
+      const ba = a + (j - 1.5) * 0.54 + range(rng, -0.18, 0.18);
+      const bReach = crownSpread * range(rng, 0.32, 0.56);
+      const bRise = (height - crotchH) * range(rng, isUpper ? 0.16 : 0.04, isUpper ? 0.44 : 0.34);
+      const secTip = elbow
+        .clone()
+        .add(v3(Math.cos(ba) * bReach, bRise, Math.sin(ba) * bReach));
+      // Keep overhanging boughs comfortably above road clearance
+      secTip.y = Math.max(groundY + 4.35, secTip.y);
+      rod(bark, elbow, secTip, trunkR * 0.28, trunkR * 0.11, 5);
+
+      // Rich mid-branch billowing leaf cluster
+      const midPt = elbow.clone().lerp(secTip, 0.58);
+      addGoldenCluster(midPt, 0.95, 10);
+
+      // 3 tertiary twigs radiating from each secondary limb, each heavily laden with golden leaf sprays
+      for (let k = 0; k < 3; k++) {
+        const ta = ba + (k - 1) * 0.72 + range(rng, -0.22, 0.22);
+        const tLen = range(rng, 0.85, 1.45);
+        const tRise = range(rng, -0.18, 0.78);
+        const twigAnchor = elbow.clone().lerp(secTip, 0.7 + 0.3 * (k / 2));
+        const tertTip = twigAnchor
+          .clone()
+          .add(v3(Math.cos(ta) * tLen, tRise, Math.sin(ta) * tLen));
+        tertTip.y = Math.max(groundY + 4.15, tertTip.y);
+        rod(bark, twigAnchor, tertTip, 0.036, 0.012, 4);
+        addGoldenCluster(tertTip, 1.05, 14);
+      }
+    }
+  }
+
+  // Upper crown billowing dome clusters so the top silhouette glows solidly against the sky (IMG_3118)
+  const crownCenterY = groundY + height * 0.76;
+  for (let d = 0; d < 18; d++) {
+    const a = d * 2.39996 + rng() * 0.4;
+    const ringR = crownSpread * range(rng, 0.14, 0.72);
+    const domeY =
+      crownCenterY + (1.0 - (ringR / (crownSpread * 0.85)) * 0.55) * height * 0.19 + range(rng, -0.4, 0.45);
+    addGoldenCluster(v3(x + Math.cos(a) * ringR, domeY, z + Math.sin(a) * ringR), 1.15, 10);
   }
 }
 
@@ -752,7 +1089,8 @@ function buildCervantesPollardedTree(
 
 /**
  * Tall Norfolk Island Pine (Araucaria heterophylla) at (-56.5, 44.0), h = 13.5 m (`IMG_3098`).
- * Straight tapered trunk + 11 distinct horizontal whorled tiers with dark pine needle sprays.
+ * Straight tapered trunk + 14 distinct horizontal whorled tiers with thick dark-green upturned
+ * needle sprays forming the iconic dense pyramidal coastal pine silhouette.
  */
 function buildNorfolkPine(
   bark: MeshBuilder,
@@ -763,65 +1101,145 @@ function buildNorfolkPine(
   height: number,
 ): void {
   const groundY = x3Y(x, z);
-  const segs = 12;
+  const segs = 14;
   let prev = v3(x, groundY - 0.18, z);
   for (let i = 1; i <= segs; i++) {
     const t = i / segs;
     const next = v3(x, groundY - 0.18 + (height + 0.18) * t, z);
-    rod(bark, prev, next, lerp(0.27, 0.035, (i - 1) / segs), lerp(0.27, 0.035, t), 8);
+    rod(bark, prev, next, lerp(0.3, 0.032, (i - 1) / segs), lerp(0.3, 0.032, t), 8);
     prev = next;
   }
 
-  // 11 tiered horizontal whorls from 3.2 m to 13.1 m
-  const whorls = 11;
+  // 14 dense tiered horizontal whorls from 2.5 m to apex forming a crisp pyramidal silhouette
+  const whorls = 14;
   for (let w = 0; w < whorls; w++) {
     const frac = w / (whorls - 1);
-    const wy = groundY + lerp(3.2, height - 0.35, frac);
-    const tierR = lerp(3.05, 0.46, Math.pow(frac, 0.92));
-    const branches = w < 7 ? 6 : 5;
-    const rotOffset = w * 0.58;
+    const wy = groundY + lerp(2.5, height - 0.18, frac);
+    const tierR = lerp(3.4, 0.42, Math.pow(frac, 0.88));
+    const branches = w < 6 ? 8 : w < 11 ? 7 : 6;
+    const rotOffset = w * 0.72;
+
+    // Inner-whorl dark needle collar hugging the trunk so tiers never look bare inside
+    for (let c = 0; c < 5; c++) {
+      const ca = rotOffset + (c / 5) * Math.PI * 2 + range(rng, -0.2, 0.2);
+      const collarRoot = v3(x + Math.cos(ca) * 0.16, wy - 0.05, z + Math.sin(ca) * 0.16);
+      const collarDir = v3(Math.cos(ca) * 0.82, 0.56, Math.sin(ca) * 0.82);
+      addBroadLeafCard(
+        leaf,
+        collarRoot,
+        collarDir,
+        lerp(0.62, 0.3, frac),
+        lerp(0.28, 0.16, frac),
+        range(rng, -0.5, 0.5),
+        0.04,
+        range(rng, 0.04, 0.18),
+      );
+    }
 
     for (let b = 0; b < branches; b++) {
-      const a = rotOffset + (b / branches) * Math.PI * 2 + range(rng, -0.1, 0.1);
+      const a = rotOffset + (b / branches) * Math.PI * 2 + range(rng, -0.09, 0.09);
       const dx = Math.cos(a);
       const dz = Math.sin(a);
+      const px = -dz;
+      const pz = dx;
       const p0 = v3(x, wy, z);
-      const pMid = v3(x + dx * tierR * 0.62, wy - tierR * 0.06, z + dz * tierR * 0.62);
-      const pTip = v3(x + dx * tierR, wy + tierR * 0.12, z + dz * tierR);
-      rod(bark, p0, pMid, lerp(0.055, 0.022, frac), lerp(0.036, 0.014, frac), 5);
+      const pMid = v3(x + dx * tierR * 0.58, wy - tierR * 0.08, z + dz * tierR * 0.58);
+      const pTip = v3(x + dx * tierR, wy + tierR * 0.17, z + dz * tierR);
+      rod(bark, p0, pMid, lerp(0.058, 0.022, frac), lerp(0.036, 0.014, frac), 5);
       rod(bark, pMid, pTip, lerp(0.036, 0.014, frac), 0.008, 4);
 
-      // Upturned horizontal Araucaria pine sprays along each branch
-      const sprays = Math.max(3, Math.round(tierR * 2.2));
+      // Thick upturned Araucaria needle sprays paired along both sides & top of every branch
+      const sprays = Math.max(4, Math.round(tierR * 3.1));
       for (let s = 1; s <= sprays; s++) {
         const u = s / sprays;
-        const anchor = u < 0.62 ? p0.clone().lerp(pMid, u / 0.62) : pMid.clone().lerp(pTip, (u - 0.62) / 0.38);
-        const sideAng = a + (s % 2 === 0 ? 0.68 : -0.68);
-        const sDir = v3(Math.cos(sideAng), 0.32, Math.sin(sideAng)).normalize();
-        addFoliageTuft(
-          bark,
+        const anchor =
+          u < 0.58
+            ? p0.clone().lerp(pMid, u / 0.58)
+            : pMid.clone().lerp(pTip, (u - 0.58) / 0.42);
+        const lenScale = lerp(1.0, 0.68, u * 0.65) * lerp(1.0, 0.54, frac);
+
+        for (const sideSign of [-1, 1] as const) {
+          const outDir = v3(
+            dx * 0.58 + px * sideSign * 0.72,
+            range(rng, 0.42, 0.84),
+            dz * 0.58 + pz * sideSign * 0.72,
+          );
+          addBroadLeafCard(
+            leaf,
+            anchor,
+            outDir,
+            range(rng, 0.34, 0.52) * lenScale,
+            range(rng, 0.16, 0.24) * lenScale,
+            range(rng, -0.65, 0.65),
+            0.035,
+            range(rng, 0.04, 0.22),
+          );
+          // Secondary upturned upper needle plume creating lush vertical tier thickness
+          const upDir = v3(
+            dx * 0.34 + px * sideSign * 0.48,
+            range(rng, 0.78, 1.15),
+            dz * 0.34 + pz * sideSign * 0.48,
+          );
+          addBroadLeafCard(
+            leaf,
+            anchor.clone().add(v3(0, 0.04, 0)),
+            upDir,
+            range(rng, 0.28, 0.44) * lenScale,
+            range(rng, 0.14, 0.21) * lenScale,
+            range(rng, -0.8, 0.8),
+            0.03,
+            range(rng, 0.05, 0.24),
+          );
+        }
+      }
+
+      // Upturned terminal brush tuft at the branch tip
+      for (let k = 0; k < 3; k++) {
+        const tipDir = v3(
+          dx * 0.78 + px * (k - 1) * 0.42,
+          range(rng, 0.62, 1.05),
+          dz * 0.78 + pz * (k - 1) * 0.42,
+        );
+        addBroadLeafCard(
           leaf,
-          rng,
-          anchor,
-          sDir,
-          lerp(0.38, 0.16, frac),
-          lerp(0.32, 0.18, frac),
-          0.11,
-          5,
-          0.06,
-          0.24,
+          pTip,
+          tipDir,
+          lerp(0.42, 0.22, frac),
+          lerp(0.18, 0.11, frac),
+          range(rng, -0.5, 0.5),
+          0.03,
+          range(rng, 0.05, 0.23),
         );
       }
     }
   }
+
+  // Iconic pointed upright terminal Araucaria apex plume (IMG_3098)
+  const apexBase = v3(x, groundY + height - 0.18, z);
+  for (let p = 0; p < 8; p++) {
+    const a = p * 2.39996 + rng() * 0.25;
+    const pRoot = apexBase.clone().add(v3(Math.cos(a) * 0.06, p * 0.055, Math.sin(a) * 0.06));
+    const pDir = v3(Math.cos(a) * 0.34, 1.0, Math.sin(a) * 0.34);
+    addBroadLeafCard(
+      leaf,
+      pRoot,
+      pDir,
+      range(rng, 0.32, 0.46),
+      range(rng, 0.13, 0.18),
+      range(rng, -0.5, 0.5),
+      0.025,
+      range(rng, 0.04, 0.2),
+    );
+  }
 }
 
 /**
- * Tapered Mediterranean cypress spire rooted `-0.18 m` into soil (`IMG_3125`, `3129`).
- * Built from a dense dark-green tapered foliage core cloaked in overlapping cypress leaf plumes
- * with zero exposed bark sticks poking above the hedge crown.
+ * Tapered 8-sided irregular Mediterranean cypress foliage column rooted `-0.20 m` into soil
+ * (`IMG_3125`, `IMG_3129`). Builds an organic undulating dark-green volume tapering smoothly to a
+ * rounded-pointed top (NO sharp picket spikes), richly cloaked along the road-facing flank and
+ * crown with dense overlapping feathered cypress foliage fronds (`vPSeed = 0.12..0.48`).
  */
-function buildCypressSpire(
+function buildCypressColumn(
   core: MeshBuilder,
   leaf: MeshBuilder,
   rng: Rng,
@@ -829,53 +1247,137 @@ function buildCypressSpire(
   z: number,
   height: number,
   radius: number,
+  roadNx: number,
+  roadNz: number,
 ): void {
   const groundY = x3Y(x, z);
-  const leanX = range(rng, -0.05, 0.05);
-  const leanZ = range(rng, -0.05, 0.05);
+  const leanX = range(rng, -0.09, 0.09);
+  const leanZ = range(rng, -0.09, 0.09);
+  const phase = rng() * Math.PI * 2;
 
-  // Tapered dark-green foliage core volume (never exposes a bare pole above the crown)
-  const coreFracs = [0.0, 0.22, 0.46, 0.68, 0.84, 0.93];
-  const coreRadii = [0.64, 0.72, 0.64, 0.48, 0.26, 0.07];
-  let prev = v3(x, groundY - 0.18, z);
-  for (let i = 1; i < coreFracs.length; i++) {
-    const f = coreFracs[i];
-    const next = v3(x + leanX * f, groundY + height * f, z + leanZ * f);
-    rod(core, prev, next, radius * coreRadii[i - 1], radius * coreRadii[i], 7);
-    prev = next;
+  // 8-sided irregular undulating tapered cypress core with smooth rounded-pointed crown
+  const sides = 8;
+  const fracs = [0.0, 0.14, 0.34, 0.54, 0.72, 0.85, 0.93];
+  const radEnv = [0.88, 0.96, 0.92, 0.8, 0.62, 0.38, 0.18];
+
+  const rings: V3[][] = [];
+  for (let r = 0; r < fracs.length; r++) {
+    const f = fracs[r];
+    const wy = r === 0 ? groundY - 0.2 : groundY + height * f;
+    const cx = x + leanX * f;
+    const cz = z + leanZ * f;
+    const baseR = radius * radEnv[r];
+    const ring: V3[] = [];
+    for (let s = 0; s < sides; s++) {
+      const a = (s / sides) * Math.PI * 2 + phase * 0.25;
+      // Smoothly correlated organic irregularity across height and azimuth
+      const lump =
+        1.0 +
+        0.09 * Math.sin(a * 2 + phase + f * 3.1) +
+        0.06 * Math.cos(a * 3 - phase * 1.4 + f * 4.5);
+      const rr = baseR * lump;
+      ring.push([cx + Math.cos(a) * rr, wy, cz + Math.sin(a) * rr]);
+    }
+    rings.push(ring);
   }
 
-  // Dense multi-tier upright & gently splayed cypress foliage sprays cloaking the full spire
-  const tiers = 9;
+  for (let r = 0; r + 1 < rings.length; r++) {
+    const bot = rings[r];
+    const top = rings[r + 1];
+    for (let s = 0; s < sides; s++) {
+      const sNext = (s + 1) % sides;
+      // Outward normal (+R): (bot[s] - bot[sNext]) x (top[sNext] - bot[sNext]) = (-T) x (+Y) = +R
+      core.quad(bot[sNext], bot[s], top[s], top[sNext]);
+    }
+  }
+  // Soft rounded-pointed crown cap (never a needle-thin spike)
+  const apexPos: V3 = [x + leanX * 0.97, groundY + height * 0.97, z + leanZ * 0.97];
+  const topRing = rings[rings.length - 1];
+  const apexN: V3 = [0, 1, 0];
+  const apexIdx = core.vertex(apexPos, apexN, 0, 0);
+  for (let s = 0; s < sides; s++) {
+    const sNext = (s + 1) % sides;
+    const iA = core.vertex(topRing[sNext], apexN, 0, 0);
+    const iB = core.vertex(topRing[s], apexN, 0, 0);
+    core.tri(apexIdx, iA, iB);
+  }
+
+  // Dense overlapping feathered cypress foliage fronds (vPSeed = 0.12..0.48), extra lush on road-facing flank
+  const tiers = 10;
   for (let t = 0; t < tiers; t++) {
-    const frac = 0.1 + (t / (tiers - 1)) * 0.84;
+    const frac = 0.06 + (t / (tiers - 1)) * 0.88;
     const wy = groundY + height * frac;
     const cx = x + leanX * frac;
     const cz = z + leanZ * frac;
-    const env = Math.sin(Math.min(1, frac * 1.04) * Math.PI) * 0.64 + (1 - frac) * 0.48;
-    const rTier = radius * Math.max(0.16, env);
-    const sprays = t < 6 ? 6 : 5;
-    for (let k = 0; k < sprays; k++) {
-      const a = t * 1.18 + (k / sprays) * Math.PI * 2 + range(rng, -0.22, 0.22);
-      const anchor = v3(cx + Math.cos(a) * rTier * 0.52, wy, cz + Math.sin(a) * rTier * 0.52);
-      for (let b = 0; b < 3; b++) {
-        const ba = a + (b - 1) * 0.42 + range(rng, -0.15, 0.15);
-        const bLen = lerp(0.54, 0.34, frac) * range(rng, 0.84, 1.18);
-        const bWid = lerp(0.24, 0.16, frac) * range(rng, 0.85, 1.15);
-        const rise = bLen * range(rng, 0.58, 0.92);
-        const sag = bLen * range(rng, 0.08, 0.22);
-        addLeafBlade(leaf, anchor, ba, bLen, bWid, rise, sag, range(rng, 0.08, 0.34));
+    const env =
+      frac < 0.34
+        ? lerp(0.92, 0.96, frac / 0.34)
+        : lerp(0.96, 0.22, Math.pow((frac - 0.34) / 0.66, 1.25));
+    const rTier = radius * env;
+
+    const slots = 8;
+    for (let k = 0; k < slots; k++) {
+      const a = phase + t * 0.48 + (k / slots) * Math.PI * 2 + range(rng, -0.18, 0.18);
+      const ca = Math.cos(a);
+      const sa = Math.sin(a);
+      // Bias frond density toward the road-facing hemisphere so X3G/X3H read super soft & feathery
+      const roadDot = ca * roadNx + sa * roadNz;
+      const frondCount = roadDot > -0.15 ? 3 : 1;
+      const anchor = v3(cx + ca * rTier * 0.86, wy, cz + sa * rTier * 0.86);
+      const tx = -sa;
+      const tz = ca;
+
+      for (let f = 0; f < frondCount; f++) {
+        const fRoot = anchor
+          .clone()
+          .add(
+            v3(
+              tx * range(rng, -0.18, 0.18) + ca * range(rng, -0.06, 0.08),
+              range(rng, -0.22, 0.24),
+              tz * range(rng, -0.18, 0.18) + sa * range(rng, -0.06, 0.08),
+            ),
+          );
+        const fDir = v3(
+          ca * range(rng, 0.45, 0.82) + tx * range(rng, -0.36, 0.36),
+          range(rng, 0.58, 1.05),
+          sa * range(rng, 0.45, 0.82) + tz * range(rng, -0.36, 0.36),
+        );
+        const fLen = lerp(0.68, 0.42, frac) * range(rng, 0.84, 1.18);
+        const fWid = fLen * range(rng, 0.52, 0.68);
+        addBroadLeafCard(
+          leaf,
+          fRoot,
+          fDir,
+          fLen,
+          fWid,
+          range(rng, -0.75, 0.75),
+          fLen * 0.1,
+          range(rng, 0.12, 0.48),
+        );
       }
     }
   }
 
-  // Soft flame-shaped cypress foliage apex plume (pure foliage, zero bare twigs)
-  const apexBase = v3(x + leanX * 0.92, groundY + height * 0.9, z + leanZ * 0.92);
-  for (let p = 0; p < 8; p++) {
+  // Soft rounded organic cypress crown tufts (broad overlapping feathered tops, ZERO picket pins)
+  const crownBase = v3(x + leanX * 0.94, groundY + height * 0.92, z + leanZ * 0.94);
+  for (let p = 0; p < 10; p++) {
     const a = p * 2.39996 + rng() * 0.35;
-    const root = apexBase.clone().add(v3(Math.cos(a) * 0.06, range(rng, -0.06, 0.14), Math.sin(a) * 0.06));
-    const len = range(rng, 0.34, 0.52);
-    addLeafBlade(leaf, root, a, len, range(rng, 0.15, 0.22), len * range(rng, 0.78, 1.05), len * 0.12, range(rng, 0.1, 0.34));
+    const rOff = radius * range(rng, 0.08, 0.26);
+    const root = crownBase
+      .clone()
+      .add(v3(Math.cos(a) * rOff, range(rng, -0.14, 0.18), Math.sin(a) * rOff));
+    const dir = v3(Math.cos(a) * range(rng, 0.32, 0.62), range(rng, 0.72, 1.0), Math.sin(a) * range(rng, 0.32, 0.62));
+    const len = range(rng, 0.42, 0.6);
+    addBroadLeafCard(
+      leaf,
+      root,
+      dir,
+      len,
+      len * range(rng, 0.56, 0.72),
+      range(rng, -0.8, 0.8),
+      len * 0.1,
+      range(rng, 0.14, 0.46),
+    );
   }
 }
 
@@ -1050,8 +1552,9 @@ function buildBarrier(
 }
 
 /**
- * Sculpted procedural European car placed at an exact `ParkedCarSpec` from `./plan.ts`
- * so visual vehicles match collision 100%, with blank white number plates front & rear.
+ * Sleek beveled procedural European car placed at an exact `ParkedCarSpec` from `./plan.ts`
+ * so visual vehicles match collision 100%, with sloped bonnet, tapered curved greenhouse,
+ * recessed dark air intake, slim wraparound headlights/taillights, alloy rims & blank white plates.
  */
 function buildParkedCar(
   mats: X3Mats,
@@ -1091,141 +1594,378 @@ function buildParkedCar(
     pt(a0, y, c1),
   ];
 
+  /** Loft a closed sequence of symmetric cross-section rings from rear (-u) to front (+u). */
+  const loftRings = (b: MeshBuilder, rings: V3[][]): void => {
+    const mCount = rings[0].length;
+    for (let k = 0; k + 1 < rings.length; k++) {
+      const r0 = rings[k];
+      const r1 = rings[k + 1];
+      for (let m = 0; m < mCount; m++) {
+        const mNext = (m + 1) % mCount;
+        b.quad(r1[m], r0[m], r0[mNext], r1[mNext]);
+      }
+    }
+    // End caps: rear (-u) and front (+u)
+    const capRing = (ring: V3[], isFront: boolean): void => {
+      let sx = 0;
+      let sy = 0;
+      let sz = 0;
+      for (const p of ring) {
+        sx += p[0];
+        sy += p[1];
+        sz += p[2];
+      }
+      const center: V3 = [sx / mCount, sy / mCount, sz / mCount];
+      const n: V3 = isFront ? [ux, 0, uz] : [-ux, 0, -uz];
+      const cIdx = b.vertex(center, n, 0, 0);
+      for (let m = 0; m < mCount; m++) {
+        const mNext = (m + 1) % mCount;
+        const i0 = b.vertex(ring[m], n, 0, 0);
+        const i1 = b.vertex(ring[mNext], n, 0, 0);
+        if (isFront) b.tri(cIdx, i0, i1);
+        else b.tri(cIdx, i1, i0);
+      }
+    };
+    capRing(rings[0], false);
+    capRing(rings[rings.length - 1], true);
+  };
+
+  /** Build a 10-point symmetric sculpted cross-section ring at longitudinal station `a`. */
+  const bodySection = (
+    a: number,
+    yBot: number,
+    cBot: number,
+    ySill: number,
+    cSill: number,
+    yCrease: number,
+    cCrease: number,
+    yShoulder: number,
+    cShoulder: number,
+    yCrown: number,
+    cCrown: number,
+  ): V3[] => [
+    pt(a, yBot, -cBot),
+    pt(a, ySill, -cSill),
+    pt(a, yCrease, -cCrease),
+    pt(a, yShoulder, -cShoulder),
+    pt(a, yCrown, -cCrown),
+    pt(a, yCrown, cCrown),
+    pt(a, yShoulder, cShoulder),
+    pt(a, yCrease, cCrease),
+    pt(a, ySill, cSill),
+    pt(a, yBot, cBot),
+  ];
+
   const isSuv = H > 1.53;
   const isHatch = H <= 1.47;
-  const wheelR = isSuv ? 0.33 : 0.3;
-  const wheelW = 0.2;
+  const wheelR = isSuv ? 0.325 : 0.295;
+  const wheelW = 0.195;
   const hw = W * 0.5;
   const hl = L * 0.5;
-  const beltY = isSuv ? 0.88 : 0.78;
-  const hoodY = isSuv ? 0.78 : 0.67;
+  const sillY = isSuv ? 0.24 : 0.21;
+  const beltY = isSuv ? 0.92 : 0.82;
+  const hoodTopY = isSuv ? 0.85 : 0.75;
+  const noseTopY = isSuv ? 0.67 : 0.58;
+  const rearDeckY = isSuv ? 0.91 : isHatch ? 0.84 : 0.79;
 
-  // 1. Four cylindrical tyres seated cleanly on asphalt + recessed silver alloy hubcaps
+  // 1. Smooth 14-sided cylindrical tyres seated cleanly on asphalt + multi-ring metallic alloy rims
   for (const axSign of [-1, 1] as const) {
     const a = axSign * axle;
     const wy = gAt(a) + wheelR;
     for (const side of [-1, 1] as const) {
-      const cCenter = side * (hw - wheelW * 0.54);
-      const pIn = v3(
-        car.x + ux * a + vx * (cCenter - side * wheelW * 0.5),
-        wy,
-        car.z + uz * a + vz * (cCenter - side * wheelW * 0.5),
+      const cOut = side * (hw - 0.022);
+      const cIn = cOut - side * wheelW;
+      const pIn = v3(car.x + ux * a + vx * cIn, wy, car.z + uz * a + vz * cIn);
+      const pOut = v3(car.x + ux * a + vx * cOut, wy, car.z + uz * a + vz * cOut);
+      rod(tyre, pIn, pOut, wheelR, wheelR, 14);
+      // Recessed dark wheel-well arch cutout hugging the tyre inside the fender line
+      const wellOut = cOut + side * 0.012;
+      const wellIn = cIn - side * 0.03;
+      rod(
+        dark,
+        v3(car.x + ux * a + vx * wellIn, wy + 0.02, car.z + uz * a + vz * wellIn),
+        v3(car.x + ux * a + vx * wellOut, wy + 0.02, car.z + uz * a + vz * wellOut),
+        wheelR * 1.12,
+        wheelR * 1.07,
+        10,
       );
-      const pOut = v3(
-        car.x + ux * a + vx * (cCenter + side * wheelW * 0.5),
-        wy,
-        car.z + uz * a + vz * (cCenter + side * wheelW * 0.5),
-      );
-      rod(tyre, pIn, pOut, wheelR, wheelR, 10);
-      // Silver alloy hubcap on outward wheel face
-      const pHubIn = v3(
-        car.x + ux * a + vx * (cCenter + side * (wheelW * 0.5 - 0.01)),
-        wy,
-        car.z + uz * a + vz * (cCenter + side * (wheelW * 0.5 - 0.01)),
-      );
-      const pHubOut = v3(
-        car.x + ux * a + vx * (cCenter + side * (wheelW * 0.5 + 0.016)),
-        wy,
-        car.z + uz * a + vz * (cCenter + side * (wheelW * 0.5 + 0.016)),
-      );
-      rod(steel, pHubIn, pHubOut, wheelR * 0.62, wheelR * 0.54, 8);
+      // Outer metallic silver alloy rim dish + inner dark brake hub cap
+      const pRimIn = v3(car.x + ux * a + vx * (cOut - side * 0.008), wy, car.z + uz * a + vz * (cOut - side * 0.008));
+      const pRimOut = v3(car.x + ux * a + vx * (cOut + side * 0.014), wy, car.z + uz * a + vz * (cOut + side * 0.014));
+      rod(steel, pRimIn, pRimOut, wheelR * 0.66, wheelR * 0.58, 12);
+      const pCapOut = v3(car.x + ux * a + vx * (cOut + side * 0.02), wy, car.z + uz * a + vz * (cOut + side * 0.02));
+      rod(dark, pRimOut, pCapOut, wheelR * 0.22, wheelR * 0.17, 8);
     }
   }
 
-  // 2. Dark underbody shadow skirt & wheel-arch recess liners
-  frustum(dark, quad4(-hl + 0.08, hl - 0.08, -hw + 0.12, hw - 0.12, 0.19), quad4(-hl + 0.06, hl - 0.06, -hw + 0.08, hw - 0.08, 0.34));
-  // Dark wheel-arch liner blocks framing the tyres
-  for (const axSign of [-1, 1] as const) {
-    const a = axSign * axle;
-    frustum(
-      dark,
-      quad4(a - wheelR * 1.12, a + wheelR * 1.12, -hw + 0.04, hw - 0.04, 0.24),
-      quad4(a - wheelR * 1.02, a + wheelR * 1.02, -hw + 0.05, hw - 0.05, wheelR * 2 + 0.06),
-    );
-  }
+  // 2. Recessed dark underbody pan & lower sill shadow skirt
+  frustum(
+    dark,
+    quad4(-hl + 0.14, hl - 0.14, -hw + 0.16, hw - 0.16, sillY - 0.04),
+    quad4(-hl + 0.1, hl - 0.1, -hw + 0.11, hw - 0.11, sillY + 0.09),
+  );
 
-  // 3. Sculpted lower painted body (bumper, sloped bonnet, doors, rear deck)
+  // 3. Sculpted multi-station beveled lower body (rounded rear bumper, creased flanks, sloped bonnet, rounded nose)
   paint.seed = car.seed;
-  // Front nose / bonnet section
   const cowlA = hl * 0.44;
-  frustum(
-    paint,
-    quad4(cowlA, hl, -hw + 0.05, hw - 0.05, 0.24),
-    quad4(cowlA, hl - 0.08, -hw + 0.09, hw - 0.09, hoodY),
-  );
-  // Central door & sill body
-  const rearDeckA = isHatch || isSuv ? -hl + 0.12 : -hl * 0.66;
-  frustum(
-    paint,
-    quad4(rearDeckA, cowlA, -hw, hw, 0.24),
-    quad4(rearDeckA, cowlA, -hw + 0.04, hw - 0.04, beltY),
-  );
-  // Rear boot / bumper
-  frustum(
-    paint,
-    quad4(-hl, rearDeckA, -hw + 0.04, hw - 0.04, 0.25),
-    quad4(-hl + 0.06, rearDeckA, -hw + 0.08, hw - 0.08, isHatch || isSuv ? beltY : beltY - 0.05),
-  );
+  const rearDeckA = isHatch || isSuv ? -hl + 0.24 : -hl * 0.66;
+  const midHoodA = lerp(cowlA, hl - 0.18, 0.52);
 
-  // 4. Sculpted greenhouse: glass cabin volume + painted roof cap + A/B/C pillars
-  const roofFrontA = hl * 0.12;
-  const roofBackA = isSuv ? -hl + 0.24 : isHatch ? -hl + 0.3 : -hl * 0.52;
-  const glassRearA = isSuv ? -hl + 0.08 : isHatch ? -hl + 0.1 : -hl * 0.68;
-  const roofHW = hw * 0.77;
-  const glassBotHW = hw - 0.06;
+  const lowerSections: V3[][] = [
+    // Rear bumper tail (rounded inward corners)
+    bodySection(
+      -hl,
+      sillY + 0.08,
+      hw * 0.68,
+      sillY + 0.14,
+      hw * 0.78,
+      0.55,
+      hw * 0.82,
+      rearDeckY - 0.08,
+      hw * 0.76,
+      rearDeckY - 0.04,
+      hw * 0.58,
+    ),
+    // Rear bumper shoulder bevel
+    bodySection(
+      -hl + 0.14,
+      sillY + 0.02,
+      hw * 0.84,
+      sillY + 0.08,
+      hw * 0.94,
+      0.57,
+      hw * 0.97,
+      rearDeckY - 0.02,
+      hw * 0.9,
+      rearDeckY,
+      hw * 0.74,
+    ),
+    // Rear deck / rear quarter flank
+    bodySection(
+      rearDeckA,
+      sillY,
+      hw * 0.9,
+      sillY + 0.06,
+      hw * 0.98,
+      0.58,
+      hw,
+      beltY - 0.03,
+      hw * 0.93,
+      beltY + 0.01,
+      hw * 0.78,
+    ),
+    // Mid-door sculpted flank with subtle horizontal body crease
+    bodySection(
+      lerp(rearDeckA, cowlA, 0.5),
+      sillY,
+      hw * 0.91,
+      sillY + 0.06,
+      hw * 0.98,
+      0.57,
+      hw,
+      beltY - 0.03,
+      hw * 0.93,
+      beltY + 0.01,
+      hw * 0.78,
+    ),
+    // Windscreen cowl / front fender shoulder
+    bodySection(
+      cowlA,
+      sillY,
+      hw * 0.9,
+      sillY + 0.06,
+      hw * 0.98,
+      0.56,
+      hw,
+      hoodTopY,
+      hw * 0.92,
+      hoodTopY + 0.045,
+      hw * 0.68,
+    ),
+    // Sloped mid-bonnet station (smoothly descending toward rounded nose)
+    bodySection(
+      midHoodA,
+      sillY + 0.01,
+      hw * 0.88,
+      sillY + 0.07,
+      hw * 0.96,
+      0.52,
+      hw * 0.98,
+      lerp(hoodTopY, noseTopY, 0.44),
+      hw * 0.88,
+      lerp(hoodTopY, noseTopY, 0.4) + 0.035,
+      hw * 0.64,
+    ),
+    // Front bumper-to-hood chamfer
+    bodySection(
+      hl - 0.16,
+      sillY + 0.03,
+      hw * 0.8,
+      sillY + 0.09,
+      hw * 0.9,
+      0.47,
+      hw * 0.92,
+      noseTopY + 0.02,
+      hw * 0.82,
+      noseTopY + 0.045,
+      hw * 0.58,
+    ),
+    // Lower rounded front nose (raked bumper)
+    bodySection(
+      hl,
+      sillY + 0.07,
+      hw * 0.62,
+      sillY + 0.12,
+      hw * 0.72,
+      0.42,
+      hw * 0.76,
+      noseTopY - 0.04,
+      hw * 0.68,
+      noseTopY - 0.02,
+      hw * 0.48,
+    ),
+  ];
+  loftRings(paint, lowerSections);
 
-  // Sloped glass volume (windscreen, side windows, rear window)
+  // 4. Tapered curved cabin greenhouse (inward-tapered glass + arched roof crown + A/B/C pillars)
+  const roofFrontA = hl * 0.1;
+  const roofBackA = isSuv ? -hl + 0.3 : isHatch ? -hl + 0.36 : -hl * 0.48;
+  const roofMidA = lerp(roofBackA, roofFrontA, 0.52);
+  const glassRearA = isSuv ? -hl + 0.1 : isHatch ? -hl + 0.14 : -hl * 0.66;
+  const glassFrontA = cowlA - 0.02;
+  const glassBotHW = hw * 0.89;
+  const roofRailHW = hw * 0.71;
+  const roofCrownHW = hw * 0.54;
+  const roofRailY = H - 0.05;
+
+  // Tapered sloped cabin glass volume
   frustum(
     glass,
-    quad4(glassRearA, cowlA - 0.02, -glassBotHW, glassBotHW, beltY - 0.02),
-    quad4(roofBackA, roofFrontA, -roofHW, roofHW, H - 0.055),
+    quad4(glassRearA, glassFrontA, -glassBotHW, glassBotHW, beltY - 0.02),
+    quad4(roofBackA, roofFrontA, -roofRailHW, roofRailHW, roofRailY),
   );
 
-  // Painted roof panel over the glass cabin
-  frustum(
-    paint,
-    quad4(roofBackA - 0.03, roofFrontA + 0.03, -roofHW - 0.02, roofHW + 0.02, H - 0.06),
-    quad4(roofBackA + 0.06, roofFrontA - 0.04, -roofHW + 0.06, roofHW - 0.06, H),
-  );
+  // Smoothly arched curved painted roof crown over the cabin
+  const roofSection = (a: number, yRail: number, yCrown: number, cRail: number, cCrown: number): V3[] => [
+    pt(a, yRail - 0.015, -cRail),
+    pt(a, yRail, -cRail * 0.96),
+    pt(a, yCrown, -cCrown),
+    pt(a, yCrown, cCrown),
+    pt(a, yRail, cRail * 0.96),
+    pt(a, yRail - 0.015, cRail),
+  ];
+  loftRings(paint, [
+    roofSection(roofBackA - 0.03, roofRailY - 0.01, H - 0.032, roofRailHW + 0.01, roofCrownHW),
+    roofSection(roofBackA + 0.16, roofRailY + 0.005, H - 0.006, roofRailHW + 0.015, roofCrownHW + 0.02),
+    roofSection(roofMidA, roofRailY + 0.01, H + 0.004, roofRailHW + 0.015, roofCrownHW + 0.02),
+    roofSection(roofFrontA - 0.14, roofRailY + 0.004, H - 0.01, roofRailHW + 0.012, roofCrownHW + 0.01),
+    roofSection(roofFrontA + 0.03, roofRailY - 0.014, H - 0.038, roofRailHW + 0.006, roofCrownHW * 0.95),
+  ]);
 
-  // Painted A-pillars, B-pillars, and C-pillars framing the side windows
+  // Inward-tapered A-pillars, slim dark B-pillars, sculpted C-pillars, and beveled wing mirrors
   for (const side of [-1, 1] as const) {
-    const cBot = side * (glassBotHW + 0.008);
-    const cTop = side * (roofHW + 0.006);
-    // A-pillar
-    rod(paint, v3(...pt(cowlA - 0.02, beltY - 0.01, cBot)), v3(...pt(roofFrontA, H - 0.05, cTop)), 0.036, 0.032, 5);
-    // B-pillar
-    const bA = lerp(roofBackA, roofFrontA, 0.52);
-    rod(dark, v3(...pt(bA, beltY - 0.01, cBot)), v3(...pt(bA, H - 0.05, cTop)), 0.034, 0.03, 5);
-    // C-pillar
-    rod(paint, v3(...pt(glassRearA + 0.03, beltY - 0.01, cBot)), v3(...pt(roofBackA + 0.02, H - 0.05, cTop)), 0.048, 0.042, 5);
+    const cBot = side * (glassBotHW + 0.006);
+    const cTop = side * (roofRailHW + 0.006);
+    rod(paint, v3(...pt(glassFrontA, beltY - 0.01, cBot)), v3(...pt(roofFrontA, roofRailY, cTop)), 0.034, 0.028, 6);
+    const bA = lerp(roofBackA, roofFrontA, 0.5);
+    rod(dark, v3(...pt(bA, beltY - 0.01, cBot)), v3(...pt(bA, roofRailY, cTop)), 0.032, 0.028, 6);
+    rod(paint, v3(...pt(glassRearA + 0.04, beltY - 0.01, cBot)), v3(...pt(roofBackA + 0.03, roofRailY, cTop)), 0.052, 0.042, 6);
 
-    // Wing mirror on stalk near A-pillar foot
-    const mA = cowlA - 0.14;
-    const mRoot = v3(...pt(mA, beltY + 0.03, side * (hw - 0.03)));
-    const mOut = v3(...pt(mA - 0.03, beltY + 0.06, side * (hw + 0.13)));
-    rod(dark, mRoot, mOut, 0.018, 0.016, 4);
+    // Compact beveled wing mirror
+    const mA = cowlA - 0.16;
+    const mRoot = v3(...pt(mA, beltY + 0.01, side * (hw * 0.92)));
+    const mOut = v3(...pt(mA - 0.03, beltY + 0.045, side * (hw + 0.1)));
+    rod(dark, mRoot, mOut, 0.016, 0.014, 5);
     frustum(
       paint,
-      quad4(mA - 0.09, mA + 0.03, side * (hw + 0.05), side * (hw + 0.17), beltY + 0.02),
-      quad4(mA - 0.08, mA + 0.02, side * (hw + 0.06), side * (hw + 0.16), beltY + 0.12),
+      quad4(mA - 0.08, mA + 0.02, side * (hw + 0.03), side * (hw + 0.14), beltY + 0.015),
+      quad4(mA - 0.06, mA + 0.01, side * (hw + 0.045), side * (hw + 0.125), beltY + 0.095),
     );
   }
 
-  // 5. Front grille, headlights, taillights, and BLANK white number plates
-  // Front grille
-  frustum(dark, quad4(hl - 0.05, hl + 0.006, -0.34, 0.34, 0.39), quad4(hl - 0.06, hl - 0.005, -0.32, 0.32, 0.55));
-  // Headlights (left & right)
+  // 5. Recessed dark front air intake, upper grille, slim wraparound headlights/taillights & blank white plates
+  // Lower bumper air intake dam (recessed dark horizontal slot)
+  frustum(
+    dark,
+    quad4(hl - 0.08, hl - 0.002, -0.44, 0.44, sillY + 0.07),
+    quad4(hl - 0.09, hl + 0.004, -0.4, 0.4, sillY + 0.17),
+  );
+  // Sleek upper front radiator grille
+  frustum(
+    dark,
+    quad4(hl - 0.08, hl + 0.005, -0.34, 0.34, noseTopY - 0.15),
+    quad4(hl - 0.1, hl - 0.008, -0.31, 0.31, noseTopY - 0.06),
+  );
+
+  // Slim wraparound headlight lenses & slim wraparound red taillights (zero boxy squares!)
   for (const side of [-1, 1] as const) {
-    const c0 = side < 0 ? -hw + 0.12 : hw - 0.42;
-    const c1 = side < 0 ? -hw + 0.42 : hw - 0.12;
-    frustum(head, quad4(hl - 0.07, hl + 0.004, c0, c1, 0.48), quad4(hl - 0.09, hl - 0.015, c0, c1, 0.62));
-    // Taillights
-    frustum(tail, quad4(-hl - 0.006, -hl + 0.06, c0, c1, 0.54), quad4(-hl + 0.006, -hl + 0.07, c0, c1, 0.69));
+    const innerC = side * 0.34;
+    const fCornerC = side * (hw * 0.79);
+    const fWrapC = side * (hw * 0.965);
+    const cMinF = Math.min(innerC, fCornerC);
+    const cMaxF = Math.max(innerC, fCornerC);
+    const hlBot = noseTopY - 0.135;
+    const hlTop = noseTopY - 0.05;
+
+    // Dark recessed headlamp housing bezel
+    frustum(
+      dark,
+      quad4(hl - 0.1, hl + 0.002, cMinF, cMaxF, hlBot - 0.012),
+      quad4(hl - 0.12, hl - 0.012, cMinF, cMaxF, hlTop + 0.012),
+    );
+    // Slim angled clear headlight lens (front strip + swept side corner wrap, proud of fender bevel)
+    const hlFrontBot =
+      side > 0
+        ? [pt(hl + 0.01, hlBot, innerC), pt(hl - 0.04, hlBot + 0.01, fCornerC)]
+        : [pt(hl - 0.04, hlBot + 0.01, fCornerC), pt(hl + 0.01, hlBot, innerC)];
+    const hlFrontTop =
+      side > 0
+        ? [pt(hl - 0.01, hlTop, innerC), pt(hl - 0.065, hlTop + 0.015, fCornerC)]
+        : [pt(hl - 0.065, hlTop + 0.015, fCornerC), pt(hl - 0.01, hlTop, innerC)];
+    head.quad(hlFrontBot[1], hlFrontBot[0], hlFrontTop[0], hlFrontTop[1]);
+    // Swept side wraparound corner lens
+    const hlSideBot0 = pt(hl - 0.04, hlBot + 0.01, fCornerC);
+    const hlSideBot1 = pt(hl - 0.22, hlBot + 0.04, fWrapC);
+    const hlSideTop0 = pt(hl - 0.065, hlTop + 0.015, fCornerC);
+    const hlSideTop1 = pt(hl - 0.25, hlTop + 0.045, fWrapC);
+    if (side > 0) head.quad(hlSideBot1, hlSideBot0, hlSideTop0, hlSideTop1);
+    else head.quad(hlSideBot0, hlSideBot1, hlSideTop1, hlSideTop0);
+
+    // Slim wraparound red taillights on rear corners (proud of rear quarter bevel)
+    const rCornerC = side * (hw * 0.84);
+    const rWrapC = side * (hw * 0.985);
+    const tlBot = rearDeckY - 0.19;
+    const tlTop = rearDeckY - 0.095;
+    const tlBackBot0 = pt(-hl - 0.008, tlBot, innerC);
+    const tlBackBot1 = pt(-hl + 0.045, tlBot + 0.01, rCornerC);
+    const tlBackTop0 = pt(-hl + 0.012, tlTop, innerC);
+    const tlBackTop1 = pt(-hl + 0.065, tlTop + 0.01, rCornerC);
+    if (side > 0) tail.quad(tlBackBot0, tlBackBot1, tlBackTop1, tlBackTop0);
+    else tail.quad(tlBackBot1, tlBackBot0, tlBackTop0, tlBackTop1);
+    const tlSideBot1 = pt(-hl + 0.23, tlBot + 0.025, rWrapC);
+    const tlSideTop1 = pt(-hl + 0.24, tlTop + 0.025, rWrapC);
+    if (side > 0) tail.quad(tlBackBot1, tlSideBot1, tlSideTop1, tlBackTop1);
+    else tail.quad(tlSideBot1, tlBackBot1, tlBackTop1, tlSideTop1);
   }
-  // BLANK white number plates (zero text!)
-  frustum(head, quad4(hl - 0.02, hl + 0.012, -0.25, 0.25, 0.29), quad4(hl - 0.02, hl + 0.01, -0.25, 0.25, 0.4));
-  frustum(head, quad4(-hl - 0.012, -hl + 0.02, -0.25, 0.25, 0.34), quad4(-hl - 0.01, -hl + 0.02, -0.25, 0.25, 0.45));
+
+  // Dark rear bumper lower valance strip
+  frustum(
+    dark,
+    quad4(-hl - 0.002, -hl + 0.09, -hw * 0.62, hw * 0.62, sillY + 0.07),
+    quad4(-hl + 0.008, -hl + 0.1, -hw * 0.66, hw * 0.66, sillY + 0.16),
+  );
+
+  // Slim BLANK white number plates front & rear (zero text!)
+  frustum(
+    head,
+    quad4(hl - 0.025, hl + 0.01, -0.23, 0.23, sillY + 0.15),
+    quad4(hl - 0.03, hl + 0.008, -0.23, 0.23, sillY + 0.245),
+  );
+  frustum(
+    head,
+    quad4(-hl - 0.01, -hl + 0.025, -0.23, 0.23, sillY + 0.19),
+    quad4(-hl - 0.008, -hl + 0.03, -0.23, 0.23, sillY + 0.285),
+  );
 }
 
 /**
@@ -1551,25 +2291,20 @@ export function buildX3PlantingAndProps(
     const [icx, icz] = ISLAND_CENTRE;
     const islandBedLift = 0.16;
 
-    // Circular clipped dark-green hedge ring (r = 4.45 m, w = 0.85 m, h = 0.78 m)
-    const ringPts: P2[] = [];
-    const ringSegs = 36;
-    for (let i = 0; i < ringSegs; i++) {
-      const a = (i / ringSegs) * Math.PI * 2;
-      ringPts.push([icx + Math.cos(a) * 4.45, icz + Math.sin(a) * 4.45]);
-    }
-    buildClippedHedgeRun(
+    // Seamless 36-segment circular clipped dark-green hedge ring (r = 4.45 m, w = 0.85 m, h = 0.78 m)
+    buildCircularClippedHedge(
       core,
-      bark,
       leaf,
       rng,
-      ringPts,
+      icx,
+      icz,
+      4.45,
       0.85,
       0.78,
-      true,
+      36,
       islandBedLift,
-      0.15,
-      0.38,
+      0.14,
+      0.4,
     );
 
     // Tall slender ringed Washingtonia/Canary palm (h = 11.5 m)
@@ -1691,57 +2426,46 @@ export function buildX3PlantingAndProps(
     const darkWood = batch(mats.base.timberDark);
     const iron = batch(mats.base.ironBlack);
 
-    // Continuous tall dense cypress hedge wall along east side of Calle Pintor Picasso (s = -98..-6, e = 6.2..7.5)
-    // With a timber garden gate opening near s = -42 (IMG_3129)
+    // Continuous organic feathered cypress hedge wall along east side of Calle Pintor Picasso
+    // (s = -98..-6, e ~ 6.95) with timber garden gate opening near s = -42 (IMG_3125, IMG_3129)
     const gateS0 = -42.75;
     const gateS1 = -41.25;
     const hedgeE = 6.95;
 
+    // Road-facing unit normal (-e direction, facing SW toward Calle Pintor Picasso)
+    const [sp0x, sp0z] = servicePt(0, 0);
+    const [spRx, spRz] = servicePt(0, -1);
+    const rLen = Math.hypot(spRx - sp0x, spRz - sp0z) || 1;
+    const roadNx = (spRx - sp0x) / rLen;
+    const roadNz = (spRz - sp0z) / rLen;
+
     const buildCypressSegment = (sStart: number, sEnd: number): void => {
       const span = Math.abs(sEnd - sStart);
-      const chunks = Math.max(1, Math.ceil(span / 4.0));
-      // Shaded inner foliage core so no light leaks through the tall hedge wall
-      for (let c = 0; c < chunks; c++) {
-        const sa = lerp(sStart, sEnd, c / chunks);
-        const sb = lerp(sStart, sEnd, (c + 1) / chunks);
-        const aL = servicePt(sa, hedgeE - 0.55);
-        const aR = servicePt(sa, hedgeE + 0.55);
-        const bL = servicePt(sb, hedgeE - 0.55);
-        const bR = servicePt(sb, hedgeE + 0.55);
-        const ya = x3Y(aL[0], aL[1]);
-        const yb = x3Y(bL[0], bL[1]);
-        const ha = 4.1 + 0.35 * Math.sin(sa * 0.17);
-        const hb = 4.1 + 0.35 * Math.sin(sb * 0.17);
-        frustum(
-          core,
-          [
-            [aL[0], ya - 0.18, aL[1]],
-            [bL[0], yb - 0.18, bL[1]],
-            [bR[0], yb - 0.18, bR[1]],
-            [aR[0], ya - 0.18, aR[1]],
-          ],
-          [
-            [aL[0], ya + ha, aL[1]],
-            [bL[0], yb + hb, bL[1]],
-            [bR[0], yb + hb, bR[1]],
-            [aR[0], ya + ha, aR[1]],
-          ],
-        );
-      }
-
-      // Layered tapered cypress spires rooted along the hedge line (lush foliage, zero bare sticks)
-      const step = 1.85;
-      const count = Math.max(1, Math.round(span / step));
+      // Tightly overlapping 8-sided irregular cypress foliage columns (r = 0.85..1.15 m, h = 4.2..6.2 m)
+      // Zero rectangular boxes and zero uniform picket spikes!
+      const step = 1.32;
+      const count = Math.max(2, Math.round(span / step) + 1);
       for (let i = 0; i < count; i++) {
-        const s = lerp(sStart + 0.7, sEnd - 0.7, count > 1 ? i / (count - 1) : 0.5);
-        const [cx, cz] = servicePt(s, hedgeE + range(rng, -0.18, 0.18));
-        const h = range(rng, 4.5, 6.0);
-        buildCypressSpire(core, leaf, rng, cx, cz, h, range(rng, 0.72, 0.94));
+        const u = count > 1 ? i / (count - 1) : 0.5;
+        const s = lerp(sStart, sEnd, u);
+        const atEnd = i === 0 || i === count - 1;
+        const eJitter = atEnd ? 0.0 : range(rng, -0.16, 0.22);
+        const [cx, cz] = servicePt(s, hedgeE + eJitter);
+        // Natural undulating clump heights 4.2..6.2 m (never uniform picket tops)
+        const waveH =
+          5.05 +
+          0.58 * Math.sin(s * 0.14 + 0.5) +
+          0.34 * Math.cos(s * 0.33) +
+          range(rng, -0.32, 0.38);
+        const h = Math.max(4.2, Math.min(6.2, waveH));
+        const rad = atEnd ? range(rng, 0.85, 0.92) : range(rng, 0.88, 1.15);
+        buildCypressColumn(core, leaf, rng, cx, cz, h, rad, roadNx, roadNz);
       }
     };
 
-    buildCypressSegment(-98.0, gateS0 - 0.25);
-    buildCypressSegment(gateS1 + 0.25, -6.0);
+    // Hug the gate piers cleanly without encroaching across the vertical-slatted timber gate
+    buildCypressSegment(-98.0, gateS0 - 1.05);
+    buildCypressSegment(gateS1 + 1.05, -6.0);
 
     // Timber garden gate & flanking rendered piers at s = -42 (IMG_3129)
     {
@@ -1774,16 +2498,16 @@ export function buildX3PlantingAndProps(
     }
 
     // 5 towering golden-ochre autumn plane trees (vPSeed = 1.55..1.98, IMG_3124/3125/3118/3119)
-    // Positioned cleanly north of hotelWing (behind cypress hedge) and inside the plane-tree garden south of hotelWing
+    // Lush 3x denser billowing golden-amber canopies overhanging Calle Pintor Picasso & forecourt wall
     const planeTrees: readonly [number, number, number, number][] = [
-      [-36.0, 7.1, 11.4, 4.6], // just north of hotel lower wing (IMG_3124/3125)
-      [-42.7, -4.6, 10.8, 4.3], // mid service road east verge (IMG_3125/3129)
-      [-51.9, -20.1, 10.4, 4.1], // upper service road east verge (IMG_3129)
-      [-2.2, 48.2, 12.2, 4.9], // plane-tree garden overhanging forecourt garden wall (IMG_3118/3119)
-      [1.8, 49.0, 11.2, 4.4], // second plane tree in forecourt garden (IMG_3118)
+      [-36.0, 7.1, 11.6, 5.1], // just north of hotel lower wing, overhanging road (IMG_3124/3125)
+      [-42.7, -4.6, 11.0, 4.7], // mid service road east verge (IMG_3125/3129)
+      [-51.9, -20.1, 10.6, 4.5], // upper service road east verge (IMG_3129)
+      [-2.2, 48.2, 12.4, 5.4], // plane-tree garden overhanging forecourt garden wall (IMG_3118/3119)
+      [1.8, 49.0, 11.4, 4.9], // second plane tree in forecourt garden (IMG_3118)
     ];
     for (const [px, pz, ph, spread] of planeTrees) {
-      buildBroadleafTree(bark, leaf, rng, px, pz, ph, spread, 1.55, 1.98, 0.32, 6);
+      buildAutumnPlaneTree(bark, leaf, rng, px, pz, ph, spread, 0.34);
     }
 
     // Tall Mediterranean trees behind the north stretch of the cypress hedge (eastRoadTrees)
@@ -1844,14 +2568,22 @@ export function buildX3PlantingAndProps(
       0.36,
     );
 
-    // Circular clipped boxwood ring around the parterre fountain (r = 2.65 m)
+    // Seamless circular clipped boxwood ring around the parterre fountain (r = 2.65 m)
     const [fx, fz] = formalGarden.parterre.fountain.centre as P2;
-    const fRing: P2[] = [];
-    for (let i = 0; i < 24; i++) {
-      const a = (i / 24) * Math.PI * 2;
-      fRing.push([fx + Math.cos(a) * formalGarden.parterre.innerRingRadius, fz + Math.sin(a) * formalGarden.parterre.innerRingRadius]);
-    }
-    buildClippedHedgeRun(core, bark, leaf, rng, fRing, 0.36, 0.48, true, 0.04, 0.14, 0.36);
+    buildCircularClippedHedge(
+      core,
+      leaf,
+      rng,
+      fx,
+      fz,
+      formalGarden.parterre.innerRingRadius,
+      0.36,
+      0.48,
+      28,
+      0.04,
+      0.14,
+      0.36,
+    );
 
     // 4 quadrant low parterre corner boxwood hedges + warm flowering shrubs
     for (const su of [-1, 1] as const) {
@@ -1986,60 +2718,155 @@ export function buildX3PlantingAndProps(
       rod(bark, p1, p2, 0.068, 0.052, 6);
     }
 
-    // Continuous woody horizontal vine bough & shaded core running along the wall top (t = 0.4..13.8 m)
-    const boughStart = binWallPt(0.4, 0.02);
-    const boughEnd = binWallPt(13.8, 0.02);
-    rod(bark, v3(boughStart[0], wallTopY + 0.14, boughStart[1]), v3(boughEnd[0], wallTopY + 0.14, boughEnd[1]), 0.048, 0.036, 6);
-    const crownSteps = 22;
-    for (let i = 0; i < crownSteps; i++) {
-      const t = lerp(0.5, 13.7, i / (crownSteps - 1));
-      const [wx, wz] = binWallPt(t, 0.08);
-      const domeH = 0.72 + 0.28 * Math.sin(i * 1.3);
-      // Inner foliage core seated into wall coping
-      obox6(core, wx, wz, bfUx, bfUz, -0.38, 0.38, -0.34, 0.34, wallTopY - 0.12, wallTopY + domeH * 0.76);
+    // Undulating woody horizontal vine bough along wall coping (t = 0.25..13.85 m)
+    // ZERO rectangular core boxes — built purely from overlapping rounded organic foliage mounds!
+    {
+      const boughSegs = 12;
+      const [b0x, b0z] = binWallPt(0.25, 0.04);
+      let prevBough = v3(b0x, wallTopY + 0.12, b0z);
+      for (let s = 1; s <= boughSegs; s++) {
+        const ts = lerp(0.25, 13.85, s / boughSegs);
+        const [bx, bz] = binWallPt(ts, 0.05 + 0.08 * Math.sin(ts * 1.1));
+        const nextBough = v3(bx, wallTopY + 0.12 + 0.07 * Math.cos(ts * 1.4), bz);
+        rod(bark, prevBough, nextBough, 0.044, 0.036, 5);
+        prevBough = nextBough;
+      }
+    }
 
-      // Rising green & magenta-bract canes along the wall crown
-      const anchor = v3(wx, wallTopY + 0.15, wz);
-      for (let k = 0; k < 3; k++) {
-        const upDir = v3(
-          cpOutX * range(rng, -0.45, 0.55) + bfUx * range(rng, -0.4, 0.4),
-          range(rng, 0.45, 0.92),
-          cpOutZ * range(rng, -0.45, 0.55) + bfUz * range(rng, -0.4, 0.4),
-        ).normalize();
-        const isFlower = k === 0 || rng() < 0.55;
-        addFoliageTuft(
-          bark,
+    // Lush, rounded, billowing organic bougainvillea cascade along the bin-store front wall top (IMG_3099, 3100):
+    // 34 overlapping rounded foliage mounds (0.28-0.42 m broad leaf clusters, vPSeed = 0.25..0.65 sunlit green
+    // + ~25% abundant vibrant magenta-pink bracts vPSeed = 1.05..1.45), wavy height 0.65..1.15 m above coping,
+    // spilling organically 0.35-0.55 m down over the white coping edge with zero rectangular box edges.
+    const moundCount = 34;
+    for (let i = 0; i < moundCount; i++) {
+      const u = i / (moundCount - 1);
+      const t = lerp(0.28, 13.82, u);
+      const [wx, wz] = binWallPt(t, 0.1 + 0.08 * Math.sin(t * 1.35));
+      // Wavy organic silhouette height 0.65..1.15 m above wall coping (slightly fuller over doorway t ~ 3.5..6.5)
+      const doorwayLift = Math.exp(-Math.pow((t - 4.8) / 2.6, 2)) * 0.14;
+      const rawH =
+        0.82 +
+        0.16 * Math.sin(t * 0.85 + 0.3) +
+        0.11 * Math.cos(t * 1.95 - 0.6) +
+        doorwayLift +
+        range(rng, -0.06, 0.06);
+      const moundH = Math.max(0.65, Math.min(1.15, rawH));
+      const moundW = range(rng, 0.48, 0.68);
+      const moundCenter = v3(wx, wallTopY + moundH * 0.44, wz);
+
+      // Dense inner rounded foliage heart (pure broad curved leaf cards, zero boxes)
+      for (let h = 0; h < 8; h++) {
+        const az = h * 2.39996 + rng() * 0.5;
+        const elev = range(rng, -0.25, 0.8);
+        const cosE = Math.cos(elev);
+        const dir = v3(Math.cos(az) * cosE, Math.sin(elev), Math.sin(az) * cosE);
+        const root = moundCenter
+          .clone()
+          .add(
+            v3(
+              bfUx * range(rng, -0.24, 0.24) + cpOutX * range(rng, -0.22, 0.28),
+              range(rng, -moundH * 0.28, moundH * 0.28),
+              bfUz * range(rng, -0.24, 0.24) + cpOutZ * range(rng, -0.22, 0.28),
+            ),
+          );
+        const len = range(rng, 0.32, 0.42);
+        addBroadLeafCard(
           leaf,
-          rng,
-          anchor,
-          upDir,
-          domeH * range(rng, 0.65, 1.05),
-          0.26,
-          0.16,
-          6,
-          isFlower ? 1.05 : 0.14,
-          isFlower ? 1.45 : 0.38,
+          root,
+          dir,
+          len,
+          len * range(rng, 0.72, 0.9),
+          range(rng, -1.2, 1.2),
+          len * 0.12,
+          range(rng, 0.25, 0.5),
         );
       }
 
-      // Cascading drapes spilling down the car-park face and yard face
-      for (const side of [1, -1] as const) {
-        const drop = side > 0 ? range(rng, 0.32, 0.64) : range(rng, 0.28, 0.52);
-        const start = v3(wx + cpOutX * side * 0.22, wallTopY + 0.06, wz + cpOutZ * side * 0.22);
-        const drapeDir = v3(cpOutX * side * 0.42, -0.88, cpOutZ * side * 0.42).normalize();
-        const flowerDrape = rng() < 0.65;
-        addFoliageTuft(
-          bark,
+      // Billowing upper rounded dome sprays (rich sunlit Mediterranean green + ~25% vibrant magenta bracts)
+      for (let k = 0; k < 18; k++) {
+        const az = k * 2.39996 + rng() * 0.45;
+        const elev = range(rng, -0.1, 0.95);
+        const cosE = Math.cos(elev);
+        const radial = v3(Math.cos(az) * cosE, Math.sin(elev), Math.sin(az) * cosE);
+        const alongOff = bfUx * Math.cos(az) * 0.34;
+        const alongOffZ = bfUz * Math.cos(az) * 0.34;
+        const outOff = range(rng, -0.34, moundW * 0.78);
+        const yOff = range(rng, 0.04, moundH * 0.88);
+        const root = v3(
+          wx + alongOff + cpOutX * outOff,
+          wallTopY + yOff,
+          wz + alongOffZ + cpOutZ * outOff,
+        );
+        const isBract = k % 4 === 0; // 25% vibrant magenta-pink bougainvillea bract clusters
+        const len = range(rng, 0.28, 0.42);
+        addBroadLeafCard(
           leaf,
-          rng,
-          start,
+          root,
+          radial,
+          len,
+          len * range(rng, 0.68, 0.88),
+          range(rng, -1.3, 1.3),
+          len * 0.14,
+          isBract ? range(rng, 1.05, 1.45) : range(rng, 0.25, 0.65),
+        );
+      }
+
+      // Organic spilling cascade draping 0.35-0.55 m down over the white coping edge on car-park face
+      const drapeDepth =
+        0.44 + 0.08 * Math.sin(t * 1.4 + 0.9) + range(rng, -0.05, 0.06); // 0.35..0.55 m
+      for (let d = 0; d < 8; d++) {
+        const frac = (d + range(rng, 0.05, 0.95)) / 8;
+        const dy = -frac * drapeDepth;
+        const outDist = lerp(0.38, 0.16, frac) + range(rng, -0.06, 0.08);
+        const alongJ = range(rng, -0.26, 0.26);
+        const root = v3(
+          wx + bfUx * alongJ + cpOutX * outDist,
+          wallTopY + 0.12 + dy,
+          wz + bfUz * alongJ + cpOutZ * outDist,
+        );
+        const drapeDir = v3(
+          cpOutX * range(rng, 0.32, 0.78) + bfUx * range(rng, -0.42, 0.42),
+          range(rng, -0.95, -0.25),
+          cpOutZ * range(rng, 0.32, 0.78) + bfUz * range(rng, -0.42, 0.42),
+        );
+        const isBract = d % 4 === 1; // 25% magenta bracts spilling down the white wall
+        const len = range(rng, 0.28, 0.4);
+        addBroadLeafCard(
+          leaf,
+          root,
           drapeDir,
-          drop,
-          0.24,
-          0.15,
-          6,
-          flowerDrape ? 1.08 : 0.16,
-          flowerDrape ? 1.44 : 0.36,
+          len,
+          len * range(rng, 0.64, 0.84),
+          range(rng, -1.1, 1.1),
+          len * 0.14,
+          isBract ? range(rng, 1.05, 1.45) : range(rng, 0.25, 0.62),
+        );
+      }
+
+      // Lush inner yard overhang behind wall coping
+      for (let yk = 0; yk < 4; yk++) {
+        const frac = (yk + 0.5) / 4;
+        const root = v3(
+          wx - cpOutX * range(rng, 0.18, 0.36) + bfUx * range(rng, -0.22, 0.22),
+          wallTopY + 0.14 - frac * 0.36,
+          wz - cpOutZ * range(rng, 0.18, 0.36) + bfUz * range(rng, -0.22, 0.22),
+        );
+        const dir = v3(
+          -cpOutX * 0.55 + bfUx * range(rng, -0.35, 0.35),
+          range(rng, -0.75, 0.15),
+          -cpOutZ * 0.55 + bfUz * range(rng, -0.35, 0.35),
+        );
+        const isBract = yk === 0;
+        const len = range(rng, 0.28, 0.38);
+        addBroadLeafCard(
+          leaf,
+          root,
+          dir,
+          len,
+          len * 0.72,
+          range(rng, -1.0, 1.0),
+          len * 0.12,
+          isBract ? range(rng, 1.08, 1.42) : range(rng, 0.25, 0.58),
         );
       }
     }
@@ -2089,9 +2916,99 @@ export function buildX3PlantingAndProps(
       plants.climber(
         v3(jx, jY + jgP.height - 0.12, jz),
         v3(jx - 0.15, jY + 1.05, jz - 0.1),
-        v3(jx - 0.4, jY + 1.75, jz - 0.18),
+        v3(jx - 0.42, jY + 1.78, jz - 0.2),
         1.26,
       );
+      // Extra lush arching magenta & green vine sprays spilling from the Juan Gris planter
+      for (let b = 0; b < 14; b++) {
+        const frac = b / 14;
+        const root = v3(
+          jx - frac * 0.45 + range(rng, -0.18, 0.18),
+          jY + jgP.height + 0.18 + frac * 1.15,
+          jz - frac * 0.2 + range(rng, -0.12, 0.18),
+        );
+        const dir = v3(range(rng, -0.6, 0.6), range(rng, -0.35, 0.75), range(rng, 0.2, 0.9));
+        const isFlower = b % 3 === 0;
+        const len = range(rng, 0.24, 0.36);
+        addBroadLeafCard(
+          leaf,
+          root,
+          dir,
+          len,
+          len * 0.72,
+          range(rng, -1.1, 1.1),
+          0.04,
+          isFlower ? range(rng, 1.06, 1.44) : range(rng, 0.26, 0.6),
+        );
+      }
+    }
+
+    // Lush Mediterranean backdrop behind CALLE DE PICASSO plinth & Juan Gris boundary wall (IMG_3131):
+    // olive/ficus tree framing the plinth & lantern, overflowing pink bougainvillea along the boundary wall
+    // coping, plus tall slender palms & garden canopy rising behind the wall into the blue sky.
+    {
+      // Spreading olive/ficus garden tree behind the plinth & dark-green lantern
+      buildBroadleafTree(bark, leaf, rng, -118.4, -59.1, 4.6, 2.1, 0.2, 0.52, 0.16, 5);
+
+      // Overflowing green & magenta bougainvillea cascading over the curved Juan Gris boundary wall top
+      const jgWallPts: readonly P2[] = [
+        [-121.3, -61.35],
+        [-119.9, -62.28],
+        [-118.4, -63.2],
+        [-117.1, -64.15],
+        [-116.0, -65.05],
+      ];
+      const [jgNx, jgNz] = entranceDetails.juanGrisMouth.plaque.face as P2;
+      for (let s = 0; s + 1 < jgWallPts.length; s++) {
+        const wa = jgWallPts[s];
+        const wb = jgWallPts[s + 1];
+        const subSteps = 4;
+        for (let k = 0; k < subSteps; k++) {
+          const u = (k + 0.5) / subSteps;
+          const wx = lerp(wa[0], wb[0], u) - jgNx * 0.14;
+          const wz = lerp(wa[1], wb[1], u) - jgNz * 0.14;
+          const wy = x3Y(wx, wz) + 1.94;
+          for (let m = 0; m < 10; m++) {
+            const isBract = m % 3 === 0;
+            const root = v3(
+              wx + range(rng, -0.35, 0.35) + jgNx * range(rng, -0.25, 0.28),
+              wy + range(rng, -0.22, 0.52),
+              wz + range(rng, -0.35, 0.35) + jgNz * range(rng, -0.25, 0.28),
+            );
+            const dir = v3(
+              jgNx * range(rng, -0.2, 0.85) + range(rng, -0.4, 0.4),
+              range(rng, -0.45, 0.85),
+              jgNz * range(rng, -0.2, 0.85) + range(rng, -0.4, 0.4),
+            );
+            const len = range(rng, 0.28, 0.42);
+            addBroadLeafCard(
+              leaf,
+              root,
+              dir,
+              len,
+              len * 0.74,
+              range(rng, -1.2, 1.2),
+              len * 0.12,
+              isBract ? range(rng, 1.05, 1.45) : range(rng, 0.24, 0.62),
+            );
+          }
+        }
+      }
+
+      // 4 tall slender Mediterranean palms rising behind the Juan Gris wall (IMG_3131 center-right & right)
+      const northBackdropPalms: readonly [number, number, number][] = [
+        [-122.4, -63.4, 8.4],
+        [-120.8, -64.4, 7.6],
+        [-119.2, -65.6, 9.5],
+        [-117.4, -67.0, 8.9],
+      ];
+      for (const [px, pz, ph] of northBackdropPalms) {
+        buildTallPalm(palmBark, stemGreen, leaf, rng, px, pz, ph, 16);
+      }
+
+      // Lush Mediterranean garden trees filling the green canopy behind the boundary wall
+      buildBroadleafTree(bark, leaf, rng, -118.2, -66.0, 4.9, 2.2, 0.22, 0.56, 0.18, 5);
+      buildBroadleafTree(bark, leaf, rng, -121.6, -63.0, 4.3, 1.9, 0.24, 0.58, 0.16, 4);
     }
 
     // North entrance gatehouse island (+0.195 m lawn) & narrow entry planter (+0.22 m soil) planting (IMG_3131)

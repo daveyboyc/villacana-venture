@@ -290,7 +290,7 @@ function copingCap(
   ]);
 }
 
-/** Extrude a closed polygon (with optional holes) as a solid with proper outward normals and ground-referenced UVs. */
+/** Extrude a closed polygon (with optional holes) as a solid with guaranteed outward-facing normals and ground-referenced UVs. */
 function extrudePoly(
   wallMesh: MeshBuilder,
   roofMesh: MeshBuilder,
@@ -301,21 +301,28 @@ function extrudePoly(
   groundRef = y0,
 ): void {
   const outer = cleanRing(rawOuter);
-  if (outer.length < 3 || Math.abs(signedArea(outer)) < 0.1 || y1 <= y0) return;
-  const cwOuter = orientRing(outer, true);
+  const outerArea = signedArea(outer);
+  if (outer.length < 3 || Math.abs(outerArea) < 0.1 || y1 <= y0) return;
+
+  // In XZ (+x east, +z south), signedArea > 0 is clockwise seen from +Y.
+  // For CW edge p -> q, quad(q_bot, p_bot, p_top, q_top) has CCW winding and outward normal (+dz, 0, -dx).
+  const cwOuter = outerArea > 0 ? outer : [...outer].reverse();
   const ccwHoles = rawHoles
     .map(cleanRing)
     .filter((h) => h.length >= 3 && Math.abs(signedArea(h)) > 0.05)
-    .map((h) => orientRing(h, false));
+    .map((h) => (signedArea(h) < 0 ? h : [...h].reverse()));
 
   roofMesh.horizontal(cwOuter, y1, true, undefined, ccwHoles);
   wallMesh.horizontal(cwOuter, y0, false, undefined, ccwHoles);
 
   const vo = y0 - groundRef;
-  for (const ring of [cwOuter, ...ccwHoles]) {
-    for (let i = 0; i < ring.length; i++) {
-      const p = ring[i];
-      const q = ring[(i + 1) % ring.length];
+  const emitWalls = (ring: P2[], expectCw: boolean) => {
+    const area = signedArea(ring);
+    const oriented = (area > 0) === expectCw ? ring : [...ring].reverse();
+    for (let i = 0; i < oriented.length; i++) {
+      const p = oriented[i];
+      const q = oriented[(i + 1) % oriented.length];
+      if (Math.hypot(q[0] - p[0], q[1] - p[1]) < 1e-4) continue;
       wallMesh.quad(
         p3(q[0], y0, q[1]),
         p3(p[0], y0, p[1]),
@@ -325,7 +332,10 @@ function extrudePoly(
         vo,
       );
     }
-  }
+  };
+
+  emitWalls(cwOuter, true);
+  for (const hole of ccwHoles) emitWalls(hole, false);
 }
 
 /** Add a pitched hipped terracotta roof for convex rings, or stepped overhanging eaves + parapet for concave rings. */
@@ -580,6 +590,110 @@ function addArchedGrilledWindow(
   }
 }
 
+/** Crisp dark-recessed Andalusian arched window with plaster reveal jambs, arched drip hood and sill (IMG_3131). */
+function addRecessedArchedWindow(
+  mats: X3Mats,
+  batch: (m: Material) => MeshBuilder,
+  cx: number,
+  cz: number,
+  tx: number,
+  tz: number,
+  nx: number,
+  nz: number,
+  ySill: number,
+  w: number,
+  h: number,
+  archRiseRatio = 0.22,
+): void {
+  const plaster = batch(mats.plaster);
+  const glass = batch(mats.base.glass);
+  const ironBlack = batch(mats.base.ironBlack);
+  const timber = batch(mats.base.timberDark);
+
+  const hw = w * 0.5;
+  const archRise = Math.min(hw, h * archRiseRatio);
+  const springY = ySill + h - archRise;
+  const strips = 10;
+
+  for (let i = 0; i < strips; i++) {
+    const t0 = -hw + (w * i) / strips;
+    const t1 = -hw + (w * (i + 1)) / strips;
+    const tm = (t0 + t1) * 0.5;
+    const sw = t1 - t0 + 0.004;
+    const u = tm / hw;
+    const archY = springY + archRise * Math.sqrt(Math.max(0, 1 - u * u));
+    // Deep matte dark recess cavity
+    orientedSolid(
+      ironBlack,
+      cx + tx * tm + nx * 0.018,
+      cz + tz * tm + nz * 0.018,
+      tx,
+      tz,
+      sw,
+      0.036,
+      ySill + 0.02,
+      archY,
+    );
+    // Dark recessed glazing slightly in front of back shadow box
+    orientedSolid(
+      glass,
+      cx + tx * tm + nx * 0.032,
+      cz + tz * tm + nz * 0.032,
+      tx,
+      tz,
+      sw,
+      0.022,
+      ySill + 0.05,
+      archY - 0.03,
+    );
+    // Proud white plaster arched drip hood
+    const outerHw = hw + 0.08;
+    const outerU = tm / outerHw;
+    const outerArchY = springY + (archRise + 0.08) * Math.sqrt(Math.max(0, 1 - outerU * outerU));
+    orientedSolid(
+      plaster,
+      cx + tx * tm + nx * 0.048,
+      cz + tz * tm + nz * 0.048,
+      tx,
+      tz,
+      sw + 0.012,
+      0.08,
+      archY,
+      outerArchY,
+    );
+  }
+  // Proud plaster jamb reveals flanking the dark recess
+  for (const side of [-1, 1]) {
+    orientedSolid(
+      plaster,
+      cx + tx * (side * (hw + 0.045)) + nx * 0.042,
+      cz + tz * (side * (hw + 0.045)) + nz * 0.042,
+      tx,
+      tz,
+      0.09,
+      0.075,
+      ySill,
+      springY + 0.02,
+    );
+    orientedSolid(
+      timber,
+      cx + tx * (side * (hw - 0.02)) + nx * 0.038,
+      cz + tz * (side * (hw - 0.02)) + nz * 0.038,
+      tx,
+      tz,
+      0.036,
+      0.035,
+      ySill + 0.03,
+      springY,
+    );
+  }
+  // Centre dark timber mullion
+  orientedSolid(timber, cx + nx * 0.04, cz + nz * 0.04, tx, tz, 0.036, 0.035, ySill + 0.03, ySill + h - 0.04);
+  // Crisp overhanging plaster sill + subtle shadow underside
+  orientedSolid(plaster, cx + nx * 0.06, cz + nz * 0.06, tx, tz, w + 0.2, 0.12, ySill - 0.055, ySill + 0.015);
+  orientedSolid(ironBlack, cx + nx * 0.04, cz + nz * 0.04, tx, tz, w + 0.14, 0.04, ySill - 0.075, ySill - 0.055);
+}
+
 // ---------------------------------------------------------------------------
 // 1. Long white east car-park wall (IMG_3125, 3129, 3124)
 // ---------------------------------------------------------------------------
@@ -601,6 +715,8 @@ function buildLongCarParkWall(mats: X3Mats, batch: (m: Material) => MeshBuilder)
     const gB = x3Y(b[0], b[1]);
     const gMin = Math.min(gA, gB);
     wallBlock(plaster, a, b, thick, gA - 0.3, topY, gB - 0.3, topY, gMin);
+    // Subtle dark shadow-line drip reveal directly beneath coping cap
+    wallBlock(ironBlack, a, b, thick + 0.025, topY - 0.028, topY + 0.004);
     copingCap(plaster, a, b, thick + 0.08, topY, topY, 0.09);
   }
 
@@ -783,10 +899,10 @@ function buildNorthEntrance(mats: X3Mats, batch: (m: Material) => MeshBuilder): 
     );
   }
 
-  // Whitewashed notice pillar at narrow entry planter's south end (-111.3, -62.75, data/picasso_entrance_details.json), strictly BLANK plaques
+  // Whitewashed notice pillar set back along the narrow entry planter (-111.8, -64.1), slimmed to 0.38 x 0.38 x 1.55 m
   {
     const pil = entranceDetails.pillar;
-    const [px, pz] = pil.at as P2;
+    const [px, pz]: P2 = [-111.8, -64.1];
     const [fnx, fnz] = pil.face as P2;
     const fl = Math.hypot(fnx, fnz) || 1;
     const nx = fnx / fl;
@@ -794,11 +910,11 @@ function buildNorthEntrance(mats: X3Mats, batch: (m: Material) => MeshBuilder): 
     const tx = -nz;
     const tz = nx;
     const gBase = x3Y(px, pz) + 0.22; // seated on narrow entry planter soil
-    const size = pil.size; // 0.45 m
-    const h = pil.height; // 1.70 m
+    const size = 0.38;
+    const h = 1.55;
     orientedSolid(plaster, px, pz, tx, tz, size, size, gBase - 0.5, gBase + h, gBase);
     // Overhanging white plaster cap
-    orientedSolid(plaster, px, pz, tx, tz, size + 0.08, size + 0.08, gBase + h, gBase + h + 0.06, gBase);
+    orientedSolid(plaster, px, pz, tx, tz, size + 0.07, size + 0.07, gBase + h, gBase + h + 0.055, gBase);
     // Strictly BLANK upper white notice sheet + lower blank blue plate facing the entry lane
     const faceX = px + nx * (size * 0.5);
     const faceZ = pz + nz * (size * 0.5);
@@ -814,8 +930,8 @@ function buildNorthEntrance(mats: X3Mats, batch: (m: Material) => MeshBuilder): 
       nz,
       gBase + h * 0.68,
       size * 0.72,
-      0.24,
-      0.02,
+      0.22,
+      0.018,
     );
     addBlankPlaque(
       mats.base.ceramicWhite,
@@ -829,28 +945,34 @@ function buildNorthEntrance(mats: X3Mats, batch: (m: Material) => MeshBuilder): 
       nz,
       gBase + h * 0.48,
       size * 0.66,
-      0.14,
-      0.02,
+      0.13,
+      0.018,
     );
   }
 
-  // Curved Juan Gris mouth perimeter wall (IMG_3131) + blank plaque frame + wall planter + CCTV pole
+  // Continuous curved Juan Gris / Calle Loira perimeter wall (IMG_3131, data/loira_boundary.json) + blank plaque frame + wall planter + CCTV pole
   {
+    const ironBlack = batch(mats.base.ironBlack);
     const jgPts: P2[] = [
+      [-153.0, -43.0],
+      [-138.0, -52.0],
+      [-129.0, -57.1],
       [-121.6, -61.2],
       [-119.9, -62.28],
       [-118.4, -63.2],
       [-117.1, -64.15],
       [-115.8, -65.25],
+      [-113.6, -66.3],
     ];
     for (let i = 0; i + 1 < jgPts.length; i++) {
       const a = jgPts[i];
       const b = jgPts[i + 1];
       const ga = x3Y(a[0], a[1]);
       const gb = x3Y(b[0], b[1]);
-      const topA = ga + 1.85;
-      const topB = gb + 1.85;
-      wallBlock(plaster, a, b, 0.26, ga - 0.3, topA, gb - 0.3, topB, Math.min(ga, gb));
+      const topA = ga + 2.05;
+      const topB = gb + 2.05;
+      wallBlock(plaster, a, b, 0.26, ga - 0.35, topA, gb - 0.35, topB, Math.min(ga, gb));
+      wallBlock(ironBlack, a, b, 0.28, topA - 0.025, topA + 0.004, topB - 0.025, topB + 0.004);
       copingCap(plaster, a, b, 0.32, topA, topB, 0.07);
     }
     const jg = entranceDetails.juanGrisMouth;
@@ -917,6 +1039,85 @@ function buildNorthEntrance(mats: X3Mats, batch: (m: Material) => MeshBuilder): 
       gC + jg.cctv.poleHeight + 0.48,
       gC + jg.cctv.poleHeight + 0.6,
     );
+  }
+
+  // Bright white 2-storey Mediterranean villa closing the north end of Calle Pintor Picasso across Calle Bolivia (IMG_3125, IMG_3129)
+  {
+    const ironBlack = batch(mats.base.ironBlack);
+    const glass = batch(mats.base.glass);
+    // Parallel to Calle Bolivia (-108.34, -73.47) -> (-87.74, -82.37): unit ENE tangent (0.918, -0.397)
+    const bolA: P2 = [-108.34, -73.47];
+    const tx = 0.918;
+    const tz = -0.397;
+    const nnx = -0.397; // NNW into north block behind Calle Bolivia
+    const nnz = -0.918;
+    const snx = -nnx; // SSE facing directly down Calle Pintor Picasso toward X3G/X3H
+    const snz = -nnz;
+    const bolPt = (s: number, nNnw: number): P2 => [bolA[0] + tx * s + nnx * nNnw, bolA[1] + tz * s + nnz * nNnw];
+
+    // Low white boundary garden wall along the north kerb of Calle Bolivia (4.4 m NNW of centreline)
+    const gwA = bolPt(4.0, 4.4);
+    const gwB = bolPt(30.5, 4.4);
+    const gwa = x3Y(gwA[0], gwA[1]);
+    const gwb = x3Y(gwB[0], gwB[1]);
+    wallBlock(plaster, gwA, gwB, 0.26, gwa - 0.4, gwa + 1.25, gwb - 0.4, gwb + 1.25, Math.min(gwa, gwb));
+    wallBlock(ironBlack, gwA, gwB, 0.28, gwa + 1.22, gwa + 1.255, gwb + 1.22, gwb + 1.255);
+    copingCap(plaster, gwA, gwB, 0.32, gwa + 1.25, gwb + 1.25, 0.06);
+
+    // Main bright white plaster 2-storey block behind the garden wall (front face at nNnw = 6.8 m, depth = 8.5 m)
+    const bCenter = bolPt(17.5, 11.05);
+    const bGround = x3Y(bCenter[0], bCenter[1]);
+    const bW = 24.0;
+    const bD = 8.5;
+    const bH = 7.4;
+    orientedSolid(plaster, bCenter[0], bCenter[1], tx, tz, bW, bD, bGround - 0.5, bGround + bH, bGround);
+    // Flat parapet + dark shadow-line drip reveal + coping cap along SSE front & return faces
+    const pFL = bolPt(17.5 - bW * 0.5, 6.8);
+    const pFR = bolPt(17.5 + bW * 0.5, 6.8);
+    const pBL = bolPt(17.5 - bW * 0.5, 15.3);
+    const pBR = bolPt(17.5 + bW * 0.5, 15.3);
+    const parTop = bGround + bH + 0.42;
+    for (const [a, b] of [
+      [pFL, pFR],
+      [pFR, pBR],
+      [pBR, pBL],
+      [pBL, pFL],
+    ] as [P2, P2][]) {
+      wallBlock(plaster, a, b, 0.3, bGround + bH - 0.05, parTop);
+      wallBlock(ironBlack, a, b, 0.32, parTop - 0.03, parTop + 0.004);
+      copingCap(plaster, a, b, 0.38, parTop, parTop, 0.07);
+    }
+
+    // Stepped slightly higher east wing turret matching IMG_3129 right silhouette
+    const tCenter = bolPt(25.2, 11.4);
+    const tH = bH + 1.35;
+    orientedSolid(plaster, tCenter[0], tCenter[1], tx, tz, 7.2, 7.6, bGround + bH - 0.2, bGround + tH, bGround);
+    orientedSolid(ironBlack, tCenter[0], tCenter[1], tx, tz, 7.32, 7.72, bGround + tH - 0.04, bGround + tH);
+    orientedSolid(plaster, tCenter[0], tCenter[1], tx, tz, 7.46, 7.86, bGround + tH, bGround + tH + 0.08, bGround);
+
+    // Recessed dark garage/entry archway + upper French balcony with dark iron railing on SSE front (IMG_3129)
+    const archCenter = bolPt(22.6, 6.8);
+    const ag = x3Y(archCenter[0], archCenter[1]);
+    orientedSolid(ironBlack, archCenter[0] + snx * 0.03, archCenter[1] + snz * 0.03, tx, tz, 2.35, 0.08, ag - 0.05, ag + 2.55);
+    orientedSolid(plaster, archCenter[0] + snx * 0.08, archCenter[1] + snz * 0.08, tx, tz, 2.65, 0.14, ag + 2.55, ag + 2.75);
+    // Upper recessed French balcony door + projecting white slab & black iron balustrade
+    orientedSolid(ironBlack, archCenter[0] + snx * 0.03, archCenter[1] + snz * 0.03, tx, tz, 1.85, 0.08, ag + 3.45, ag + 5.75);
+    orientedSolid(glass, archCenter[0] + snx * 0.05, archCenter[1] + snz * 0.05, tx, tz, 1.68, 0.04, ag + 3.5, ag + 5.68);
+    orientedSolid(plaster, archCenter[0] + snx * 0.34, archCenter[1] + snz * 0.34, tx, tz, 2.25, 0.68, ag + 3.28, ag + 3.45);
+    const rL: P2 = [archCenter[0] - tx * 1.05 + snx * 0.62, archCenter[1] - tz * 1.05 + snz * 0.62];
+    const rR: P2 = [archCenter[0] + tx * 1.05 + snx * 0.62, archCenter[1] + tz * 1.05 + snz * 0.62];
+    rod(ironBlack, v3(rL[0], ag + 4.42, rL[1]), v3(rR[0], ag + 4.42, rR[1]), 0.022, 0.022, 6);
+    for (let k = 0; k <= 6; k++) {
+      const f = k / 6;
+      const bx = lerp(rL[0], rR[0], f);
+      const bz = lerp(rL[1], rR[1], f);
+      rod(ironBlack, v3(bx, ag + 3.45, bz), v3(bx, ag + 4.42, bz), 0.012, 0.012, 5);
+    }
+    // Crisp recessed upper windows along the bright white wall
+    for (const sWin of [10.5, 16.5]) {
+      const wp = bolPt(sWin, 6.8);
+      addRecessedArchedWindow(mats, batch, wp[0], wp[1], tx, tz, snx, snz, bGround + 4.15, 1.25, 1.35, 0.16);
+    }
   }
 }
 
@@ -1508,7 +1709,6 @@ function buildUtilityRow(mats: X3Mats, batch: (m: Material) => MeshBuilder): voi
 // ---------------------------------------------------------------------------
 function buildHotelComplex(mats: X3Mats, batch: (m: Material) => MeshBuilder): void {
   const plaster = batch(mats.plaster);
-  const stuccoWarm = batch(mats.base.stuccoWarm);
   const roof = batch(mats.base.roof);
   const terracotta = batch(mats.base.terracotta);
   const sandstone = batch(mats.sandstone);
@@ -1540,7 +1740,7 @@ function buildHotelComplex(mats: X3Mats, batch: (m: Material) => MeshBuilder): v
     const nx = -uz;
     const nz = ux;
 
-    // Terracotta coping / eaves trim along SW face
+    // Terracotta coping / eaves trim along SW face + subtle dark shadow-line drip reveal underneath
     orientedSolid(
       terracotta,
       (wa[0] + wb[0]) * 0.5 + nx * 0.08,
@@ -1551,6 +1751,17 @@ function buildHotelComplex(mats: X3Mats, batch: (m: Material) => MeshBuilder): v
       0.24,
       wingTop - 0.14,
       wingTop + 0.08,
+    );
+    orientedSolid(
+      ironBlack,
+      (wa[0] + wb[0]) * 0.5 + nx * 0.05,
+      (wa[1] + wb[1]) * 0.5 + nz * 0.05,
+      ux,
+      uz,
+      len + 0.12,
+      0.08,
+      wingTop - 0.18,
+      wingTop - 0.14,
     );
 
     // Stone-faced plinth wall along the visible road apron (t = 6..27 m)
@@ -1686,14 +1897,15 @@ function buildHotelComplex(mats: X3Mats, batch: (m: Material) => MeshBuilder): v
     const ring = mainHotel.ring;
     const gMin = minGroundOf(ring);
     const hTop = toB0(12.8); // +12.26 m
-    extrudePoly(stuccoWarm, concrete, ring, gMin - 0.4, hTop, [], gMin);
+    extrudePoly(plaster, concrete, ring, gMin - 0.4, hTop, [], gMin);
 
-    // Roof parapet + terracotta eaves trim around top
+    // Roof parapet + dark shadow-line drip trim + terracotta eaves trim around top
     const cw = orientRing(cleanRing(ring), true);
     for (let i = 0; i < cw.length; i++) {
       const a = cw[i];
       const b = cw[(i + 1) % cw.length];
       wallBlock(plaster, a, b, 0.32, hTop - 0.05, hTop + 0.55);
+      wallBlock(ironBlack, a, b, 0.35, hTop + 0.51, hTop + 0.555);
       copingCap(terracotta, a, b, 0.4, hTop + 0.55, hTop + 0.55, 0.08);
     }
 
@@ -1714,10 +1926,21 @@ function buildHotelComplex(mats: X3Mats, batch: (m: Material) => MeshBuilder): v
     const bayW = (len - 2.0) / bayCount;
 
     for (const floorY of tiers) {
-      // Projecting concrete balcony floor slab + roof soffit slab on top tier
+      // Projecting concrete balcony floor slab + subtle dark shadow-line soffit trim along outer lip
       const slabCenterX = (fa[0] + fb[0]) * 0.5 + nx * (proj * 0.5);
       const slabCenterZ = (fa[1] + fb[1]) * 0.5 + nz * (proj * 0.5);
       orientedSolid(plaster, slabCenterX, slabCenterZ, ux, uz, len - 0.4, proj, floorY - 0.22, floorY);
+      orientedSolid(
+        ironBlack,
+        (fa[0] + fb[0]) * 0.5 + nx * (proj - 0.06),
+        (fa[1] + fb[1]) * 0.5 + nz * (proj - 0.06),
+        ux,
+        uz,
+        len - 0.45,
+        0.09,
+        floorY - 0.255,
+        floorY - 0.22,
+      );
 
       // Continuous vertical steel balcony railing along outer edge (IMG_3099, 3105, 3118)
       const railY0 = floorY + 0.08;
@@ -1739,7 +1962,7 @@ function buildHotelComplex(mats: X3Mats, batch: (m: Material) => MeshBuilder): v
         rod(ironBlack, v3(bx, floorY, bz), v3(bx, railY1, bz), r, r, 4);
       }
 
-      // Per-bay room partitions & recessed dark glazed sliding doors with timber frames
+      // Per-bay room partitions & deeply recessed dark glazed sliding doors with plaster reveals and timber frames
       for (let b = 0; b <= bayCount; b++) {
         const t = 1.0 + b * bayW;
         // Partition wing wall
@@ -1752,27 +1975,45 @@ function buildHotelComplex(mats: X3Mats, batch: (m: Material) => MeshBuilder): v
           const gx = fa[0] + ux * bt;
           const gz = fa[1] + uz * bt;
           const dw = bayW * 0.68;
+          // Deep matte dark interior shadow box behind glazing for strong balcony depth
+          orientedSolid(ironBlack, gx + nx * 0.025, gz + nz * 0.025, ux, uz, dw + 0.06, 0.05, floorY + 0.01, floorY + 2.26);
           // Recessed dark glazed sliding door
-          orientedSolid(glass, gx + nx * 0.03, gz + nz * 0.03, ux, uz, dw, 0.05, floorY + 0.02, floorY + 2.22);
-          // Warm timber surround & centre sliding mullion
-          orientedSolid(timberDark, gx + nx * 0.05, gz + nz * 0.05, ux, uz, dw + 0.08, 0.06, floorY + 2.2, floorY + 2.28);
+          orientedSolid(glass, gx + nx * 0.052, gz + nz * 0.052, ux, uz, dw - 0.02, 0.035, floorY + 0.04, floorY + 2.21);
+          // Proud plaster head & flanking jamb reveals framing the dark recess
+          orientedSolid(plaster, gx + nx * 0.09, gz + nz * 0.09, ux, uz, dw + 0.24, 0.14, floorY + 2.26, floorY + 2.38);
+          for (const side of [-1, 1]) {
+            orientedSolid(
+              plaster,
+              gx + ux * (side * (dw * 0.5 + 0.065)) + nx * 0.085,
+              gz + uz * (side * (dw * 0.5 + 0.065)) + nz * 0.085,
+              ux,
+              uz,
+              0.11,
+              0.13,
+              floorY,
+              floorY + 2.28,
+            );
+          }
+          // Warm timber head, threshold & sliding mullions
+          orientedSolid(timberDark, gx + nx * 0.072, gz + nz * 0.072, ux, uz, dw + 0.06, 0.055, floorY + 2.2, floorY + 2.26);
+          orientedSolid(timberDark, gx + nx * 0.072, gz + nz * 0.072, ux, uz, dw + 0.06, 0.055, floorY, floorY + 0.05);
           for (const s of [-0.5, 0, 0.5]) {
             orientedSolid(
               timberDark,
-              gx + ux * (s * dw) + nx * 0.052,
-              gz + uz * (s * dw) + nz * 0.052,
+              gx + ux * (s * dw) + nx * 0.074,
+              gz + uz * (s * dw) + nz * 0.074,
               ux,
               uz,
-              0.06,
-              0.06,
-              floorY + 0.02,
+              0.058,
+              0.055,
+              floorY + 0.04,
               floorY + 2.22,
             );
           }
         }
       }
     }
-    // Top overhanging canopy slab above 3rd balcony tier
+    // Top overhanging canopy slab above 3rd balcony tier + dark shadow-line soffit trim
     orientedSolid(
       plaster,
       (fa[0] + fb[0]) * 0.5 + nx * (proj * 0.52),
@@ -1783,6 +2024,17 @@ function buildHotelComplex(mats: X3Mats, batch: (m: Material) => MeshBuilder): v
       proj + 0.1,
       hTop - 0.24,
       hTop,
+    );
+    orientedSolid(
+      ironBlack,
+      (fa[0] + fb[0]) * 0.5 + nx * (proj + 0.01),
+      (fa[1] + fb[1]) * 0.5 + nz * (proj + 0.01),
+      ux,
+      uz,
+      len - 0.24,
+      0.09,
+      hTop - 0.275,
+      hTop - 0.24,
     );
   }
 }
@@ -1844,12 +2096,13 @@ function buildForecourtLandmarks(mats: X3Mats, batch: (m: Material) => MeshBuild
     plaster.quad(tPts[0], tPts[3], tPts[2], tPts[1]);
     plaster.quad(bPts[0], bPts[1], bPts[2], bPts[3]);
 
-    // Subtle overhanging cornice parapet collar at roof top
-    orientedSolid(plaster, cx, cz, ca, sa, 2.28, 2.28, topY - 0.16, topY + 0.06);
+    // Subtle dark shadow-line drip trim beneath the overhanging cornice parapet collar at roof top
+    orientedSolid(ironBlack, cx, cz, ca, sa, 2.22, 2.22, topY - 0.195, topY - 0.16);
+    orientedSolid(plaster, cx, cz, ca, sa, 2.3, 2.3, topY - 0.16, topY + 0.06);
 
-    // 3 narrow recessed dark vertical slits near the top on ALL FOUR faces (IMG_3105, 3118)
-    const slitY0 = topY - 1.55;
-    const slitY1 = topY - 0.35;
+    // 3 narrow crisp deeply-recessed dark vertical slits near the top on ALL FOUR faces (IMG_3105, 3118)
+    const slitY0 = topY - 1.56;
+    const slitY1 = topY - 0.34;
     const slitMidFrac = ((slitY0 + slitY1) * 0.5 - botY) / (topY - botY);
     const halfAtSlit = lerp(hBot, hTop, slitMidFrac);
 
@@ -1863,10 +2116,25 @@ function buildForecourtLandmarks(mats: X3Mats, batch: (m: Material) => MeshBuild
       for (const sOff of [-0.36, 0, 0.36]) {
         const sx = cx + f.nx * (halfAtSlit + 0.012) + f.tx * sOff;
         const sz = cz + f.nz * (halfAtSlit + 0.012) + f.tz * sOff;
-        // Plaster reveal lip
-        orientedSolid(plaster, sx - f.nx * 0.008, sz - f.nz * 0.008, f.tx, f.tz, 0.18, 0.04, slitY0 - 0.03, slitY1 + 0.03);
-        // Dark narrow vertical slit
-        orientedSolid(ironBlack, sx + f.nx * 0.01, sz + f.nz * 0.01, f.tx, f.tz, 0.12, 0.035, slitY0, slitY1);
+        // Deep matte dark cavity seated inside crisp projecting plaster reveal frame
+        orientedSolid(ironBlack, sx + f.nx * 0.008, sz + f.nz * 0.008, f.tx, f.tz, 0.13, 0.036, slitY0, slitY1);
+        // Proud left & right plaster reveal cheeks creating real 3D recessed shadow depth
+        for (const side of [-1, 1]) {
+          orientedSolid(
+            plaster,
+            sx + f.tx * (side * 0.088) + f.nx * 0.032,
+            sz + f.tz * (side * 0.088) + f.nz * 0.032,
+            f.tx,
+            f.tz,
+            0.048,
+            0.075,
+            slitY0 - 0.04,
+            slitY1 + 0.04,
+          );
+        }
+        // Proud head lintel & sill lip enclosing the dark slit cavity
+        orientedSolid(plaster, sx + f.nx * 0.034, sz + f.nz * 0.034, f.tx, f.tz, 0.224, 0.078, slitY1, slitY1 + 0.05);
+        orientedSolid(plaster, sx + f.nx * 0.034, sz + f.nz * 0.034, f.tx, f.tz, 0.224, 0.078, slitY0 - 0.05, slitY0);
       }
     }
 
@@ -2264,7 +2532,6 @@ function buildBeachLaneArchitecture(mats: X3Mats, batch: (m: Material) => MeshBu
 // ---------------------------------------------------------------------------
 function buildResidencesOfficeAndPatios(mats: X3Mats, batch: (m: Material) => MeshBuilder): void {
   const plaster = batch(mats.plaster);
-  const stuccoWarm = batch(mats.base.stuccoWarm);
   const roof = batch(mats.base.roof);
   const terracotta = batch(mats.base.terracotta);
   const concrete = batch(mats.concrete);
@@ -2272,8 +2539,10 @@ function buildResidencesOfficeAndPatios(mats: X3Mats, batch: (m: Material) => Me
   const timberDark = batch(mats.base.timberDark);
   const timber = batch(mats.base.timber);
   const azulejo = batch(mats.azulejo);
+  const ironBlack = batch(mats.base.ironBlack);
+  const steel = batch(mats.base.steel);
 
-  // 8A. Extrude registry buildings from public/map/skeleton.json in X3 zone (skipping x < -118 & REGISTRY)
+  // 8A. Extrude registry buildings from public/map/skeleton.json in X3 zone (including NW X3C villas, skipping REGISTRY)
   const skelBuildings = skeleton.buildings as unknown as SkelBuilding[];
   for (const b of skelBuildings) {
     if (!b.floors || b.floors <= 0 || !b.ring || b.ring.length < 3) continue;
@@ -2284,21 +2553,31 @@ function buildResidencesOfficeAndPatios(mats: X3Mats, batch: (m: Material) => Me
 
     const [x0, z0, x1, z1] = bbox(ring);
     const [cx, cz] = polyCentroid(ring);
-    // Skip B0 zone so zero double-building occurs, and keep strictly within X3 visibility envelope
-    if (cx < -118 || x1 < -118 || x0 > 44 || z1 < -85 || z0 > 106) continue;
+    // Skip B0 zone so zero double-building occurs, while including NW corner villas visible from X3C (IMG_3131)
+    const inMainX3 = cx >= -118 && x1 >= -118;
+    const inNorthCornerX3C = cx >= -136 && cz <= -25;
+    if ((!inMainX3 && !inNorthCornerX3C) || x0 > 44 || z1 < -85 || z0 > 106) continue;
 
     const gMin = minGroundOf(ring);
     const gCenter = x3Y(cx, cz);
     const isHighRise = b.floors >= 5;
     const isCommunityOffice = b.id === "6364501UF1366S_part5";
     const isCervantesSouthGable = b.id === "6365201UF1366N_part2";
-    const h = isHighRise ? clamp(b.floors, 5, 11) * 3.05 : b.floors === 1 ? 3.25 : 6.15;
+    const isNorthCornerVilla = b.id === "6265501UF1366N_part4";
+    const isNorthCornerUpper = b.id === "6265501UF1366N_part5";
+    const h = isHighRise
+      ? clamp(b.floors, 5, 11) * 3.05
+      : isNorthCornerVilla
+        ? 3.45
+        : b.floors === 1
+          ? 3.25
+          : 6.15;
     const topY = gCenter + h;
-    const wallMat = isHighRise ? stuccoWarm : plaster;
+    const flatWhiteRoof = isCommunityOffice || isNorthCornerVilla || isNorthCornerUpper;
 
     extrudePoly(
-      wallMat,
-      isHighRise ? concrete : isCommunityOffice ? plaster : roof,
+      plaster,
+      isHighRise ? concrete : flatWhiteRoof ? plaster : roof,
       ring,
       gMin - 0.45,
       topY,
@@ -2313,6 +2592,8 @@ function buildResidencesOfficeAndPatios(mats: X3Mats, batch: (m: Material) => Me
         const a = cw[i];
         const c = cw[(i + 1) % cw.length];
         wallBlock(plaster, a, c, 0.34, topY - 0.05, topY + 0.7);
+        wallBlock(ironBlack, a, c, 0.36, topY + 0.66, topY + 0.705);
+        copingCap(plaster, a, c, 0.4, topY + 0.7, topY + 0.7, 0.07);
         const dx = c[0] - a[0];
         const dz = c[1] - a[1];
         const len = Math.hypot(dx, dz);
@@ -2324,7 +2605,7 @@ function buildResidencesOfficeAndPatios(mats: X3Mats, batch: (m: Material) => Me
         const floorsShown = Math.min(b.floors, 10);
         for (let fl = 1; fl < floorsShown; fl++) {
           const fy = gCenter + fl * 3.05;
-          // Projecting balcony band
+          // Projecting balcony band + subtle shadow-line soffit trim
           orientedSolid(
             plaster,
             (a[0] + c[0]) * 0.5 + nx * 0.25,
@@ -2336,30 +2617,53 @@ function buildResidencesOfficeAndPatios(mats: X3Mats, batch: (m: Material) => Me
             fy - 0.14,
             fy + 0.08,
           );
+          orientedSolid(
+            ironBlack,
+            (a[0] + c[0]) * 0.5 + nx * 0.44,
+            (a[1] + c[1]) * 0.5 + nz * 0.44,
+            ux,
+            uz,
+            len - 0.85,
+            0.08,
+            fy - 0.175,
+            fy - 0.14,
+          );
           for (let t = 2.0; t < len - 1.8; t += 3.8) {
             orientedSolid(
-              glass,
-              a[0] + ux * t + nx * 0.03,
-              a[1] + uz * t + nz * 0.03,
+              ironBlack,
+              a[0] + ux * t + nx * 0.02,
+              a[1] + uz * t + nz * 0.02,
               ux,
               uz,
-              2.1,
-              0.05,
-              fy + 0.15,
-              fy + 2.15,
+              2.2,
+              0.04,
+              fy + 0.12,
+              fy + 2.18,
+            );
+            orientedSolid(
+              glass,
+              a[0] + ux * t + nx * 0.04,
+              a[1] + uz * t + nz * 0.04,
+              ux,
+              uz,
+              2.06,
+              0.03,
+              fy + 0.16,
+              fy + 2.14,
             );
           }
         }
       }
     } else {
       const cw = orientRing(ring, true);
-      if (isCommunityOffice) {
-        // Flat white parapet roof matching IMG_3098 (no terracotta pitched roof or eaves)
+      if (flatWhiteRoof) {
+        // Flat white parapet roof matching IMG_3098 (Community Office) & IMG_3131 (NW corner villas)
         for (let i = 0; i < cw.length; i++) {
           const a = cw[i];
           const c = cw[(i + 1) % cw.length];
-          wallBlock(plaster, a, c, 0.28, topY - 0.05, topY + 0.32);
-          copingCap(plaster, a, c, 0.34, topY + 0.32, topY + 0.32, 0.07);
+          wallBlock(plaster, a, c, 0.28, topY - 0.05, topY + 0.34);
+          wallBlock(ironBlack, a, c, 0.3, topY + 0.31, topY + 0.345);
+          copingCap(plaster, a, c, 0.34, topY + 0.34, topY + 0.34, 0.07);
         }
       } else {
         addTerracottaRoof(roof, terracotta, ring, topY, b.holes ?? []);
@@ -2367,10 +2671,12 @@ function buildResidencesOfficeAndPatios(mats: X3Mats, batch: (m: Material) => Me
 
       // Add shuttered windows & occasional blank plaques on prominent street-facing facades
       for (let i = 0; i < cw.length; i++) {
-        // Suppress generic shuttered windows on Community Office porch edge (4->5) and blank 90 MILES SE face (19->20, IMG_3118)
-        if (isCommunityOffice && (i === 4 || i === 19)) continue;
+        // Suppress generic shuttered windows on Community Office porch edge (4->5), adjacent blank left wall (8->9, IMG_3098), and blank 90 MILES SE face (19->20, IMG_3118)
+        if (isCommunityOffice && (i === 4 || i === 8 || i === 19)) continue;
         // Suppress generic brown shutters & stray blank frame on Cervantes south gable visible in X3B / IMG_3202
         if (isCervantesSouthGable && (i === 0 || i === 6)) continue;
+        // Suppress generic brown shutters on NW corner villas (6265501UF1366N_part4 & part5) — custom IMG_3131 arched openings built below
+        if (isNorthCornerVilla || isNorthCornerUpper) continue;
 
         const a = cw[i];
         const c = cw[(i + 1) % cw.length];
@@ -2416,6 +2722,158 @@ function buildResidencesOfficeAndPatios(mats: X3Mats, batch: (m: Material) => Me
             0.18,
             0.025,
           );
+        }
+      }
+
+      // Photographed NW corner villa behind CALLE DE PICASSO plinth (6265501UF1366N_part4, IMG_3131, IMG_3134):
+      // bright white plaster, closed warm timber doorway on south side, wide recessed arched picture window & stepped upper parapet
+      if (isNorthCornerVilla) {
+        // East facade facing Calle de Picasso / X3C: cw[0] (-123.96, -57.81) -> cw[1] (-120.39, -51.94)
+        const ea = cw[0];
+        const eb = cw[1];
+        const edx = eb[0] - ea[0];
+        const edz = eb[1] - ea[1];
+        const eLen = Math.hypot(edx, edz) || 1;
+        const eux = edx / eLen;
+        const euz = edz / eLen;
+        const enx = edz / eLen; // ENE outward normal facing X3C
+        const enz = -edx / eLen;
+
+        // 1. Closed warm timber front door at south end aligned with picasso-patio-n0a open entry (IMG_3131 left)
+        {
+          const dxp = lerp(ea[0], eb[0], 0.84);
+          const dzp = lerp(ea[1], eb[1], 0.84);
+          const dg = x3Y(dxp, dzp);
+          const dw = 1.02;
+          const dh = 2.08;
+          orientedSolid(ironBlack, dxp + enx * 0.02, dzp + enz * 0.02, eux, euz, dw + 0.08, 0.04, dg - 0.05, dg + dh + 0.04);
+          orientedSolid(timber, dxp + enx * 0.036, dzp + enz * 0.036, eux, euz, dw, 0.04, dg, dg + dh);
+          // Subtle timber door stiles & brass/steel handle
+          for (const side of [-0.46, 0, 0.46]) {
+            orientedSolid(
+              timberDark,
+              dxp + eux * (side * dw) + enx * 0.056,
+              dzp + euz * (side * dw) + enz * 0.056,
+              eux,
+              euz,
+              0.045,
+              0.018,
+              dg + 0.02,
+              dg + dh - 0.02,
+            );
+          }
+          orientedSolid(
+            steel,
+            dxp - eux * 0.36 + enx * 0.068,
+            dzp - euz * 0.36 + enz * 0.068,
+            eux,
+            euz,
+            0.03,
+            0.035,
+            dg + 0.98,
+            dg + 1.12,
+          );
+          // Small blank ceramic plaque & black wall carriage lantern beside doorway (IMG_3131)
+          addBlankPlaque(
+            mats.base.ironBlack,
+            mats.base.ceramicWhite,
+            batch,
+            dxp - eux * 0.72,
+            dzp - euz * 0.72,
+            eux,
+            euz,
+            enx,
+            enz,
+            dg + 1.56,
+            0.22,
+            0.16,
+            0.02,
+          );
+          orientedSolid(
+            ironBlack,
+            dxp - eux * 0.72 + enx * 0.08,
+            dzp - euz * 0.72 + enz * 0.08,
+            eux,
+            euz,
+            0.14,
+            0.14,
+            dg + 1.78,
+            dg + 2.04,
+          );
+        }
+
+        // 2. Wide recessed arched picture window + secondary recessed arched window along east facade (IMG_3131)
+        {
+          const wx1 = lerp(ea[0], eb[0], 0.48);
+          const wz1 = lerp(ea[1], eb[1], 0.48);
+          addRecessedArchedWindow(mats, batch, wx1, wz1, eux, euz, enx, enz, x3Y(wx1, wz1) + 1.02, 1.56, 1.16, 0.16);
+
+          const wx2 = lerp(ea[0], eb[0], 0.16);
+          const wz2 = lerp(ea[1], eb[1], 0.16);
+          addRecessedArchedWindow(mats, batch, wx2, wz2, eux, euz, enx, enz, x3Y(wx2, wz2) + 1.04, 0.9, 1.08, 0.24);
+        }
+
+        // 3. Stepped Andalusian white upper terrace/gable screen rising over the south-west half (IMG_3131 top-left)
+        {
+          const ux0 = lerp(ea[0], eb[0], 0.52) - enx * 1.4;
+          const uz0 = lerp(ea[1], eb[1], 0.52) - enz * 1.4;
+          const upperH = 2.45;
+          orientedSolid(plaster, ux0, uz0, eux, euz, 3.6, 3.2, topY - 0.1, topY + upperH, gCenter);
+          orientedSolid(ironBlack, ux0, uz0, eux, euz, 3.66, 3.26, topY + upperH - 0.035, topY + upperH);
+          orientedSolid(plaster, ux0, uz0, eux, euz, 3.74, 3.34, topY + upperH, topY + upperH + 0.07, gCenter);
+          // Small upper recessed arched stairwell window facing X3C
+          addRecessedArchedWindow(
+            mats,
+            batch,
+            ux0 + enx * 1.6,
+            uz0 + enz * 1.6,
+            eux,
+            euz,
+            enx,
+            enz,
+            topY + 0.72,
+            0.78,
+            1.02,
+            0.32,
+          );
+        }
+
+        // 4. North facade facing Calle de Juan Gris (cw[7] -> cw[0], IMG_3134): recessed arched window
+        if (cw.length >= 8) {
+          const na = cw[7];
+          const nb = cw[0];
+          const ndx = nb[0] - na[0];
+          const ndz = nb[1] - na[1];
+          const nLen = Math.hypot(ndx, ndz) || 1;
+          const nux = ndx / nLen;
+          const nuz = ndz / nLen;
+          const nnx = ndz / nLen;
+          const nnz = -ndx / nLen;
+          const nwx = (na[0] + nb[0]) * 0.5;
+          const nwz = (na[1] + nb[1]) * 0.5;
+          addRecessedArchedWindow(mats, batch, nwx, nwz, nux, nuz, nnx, nnz, x3Y(nwx, nwz) + 1.05, 1.15, 1.12, 0.22);
+        }
+      }
+
+      // Adjacent 2-storey corner villa (6265501UF1366N_part5) visible behind part4 in X3C: crisp recessed arched upper windows
+      if (isNorthCornerUpper) {
+        for (let i = 0; i < cw.length; i++) {
+          const a = cw[i];
+          const c = cw[(i + 1) % cw.length];
+          const dx = c[0] - a[0];
+          const dz = c[1] - a[1];
+          const len = Math.hypot(dx, dz);
+          if (len < 3.0) continue;
+          const ux = dx / len;
+          const uz = dz / len;
+          const nx = dz / len;
+          const nz = -dx / len;
+          // Only add upper recessed arched windows on east/north-east faces facing Calle de Picasso / X3C
+          if (nx < 0.25 && nz > -0.25) continue;
+          const mx = (a[0] + c[0]) * 0.5;
+          const mz = (a[1] + c[1]) * 0.5;
+          const mg = x3Y(mx, mz);
+          addRecessedArchedWindow(mats, batch, mx, mz, ux, uz, nx, nz, mg + 3.85, 1.05, 1.18, 0.24);
         }
       }
 

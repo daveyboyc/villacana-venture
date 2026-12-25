@@ -71,7 +71,7 @@ test("X3 route segments stay clear of palm island, long wall, parked cars, palm 
   const cars = [
     ...[8, 16, 26, 36, 48, 58, 68].map((s, i) => ({ id: `west-n-${i}`, pt: westPt(s, 0.35), angle: westAngle, l: 4.15, w: 1.76 })),
     ...[83, 91].map((s, i) => ({ id: `west-s-${i}`, pt: westPt(s, 0.35), angle: westAngle, l: 4.2, w: 1.78 })),
-    ...[7, 17, 29, 41, 53, 63].map((s, i) => {
+    ...[6.25, 16.25, 28.75, 41.25, 53.75, 63.75].map((s, i) => {
       const east = i % 2 === 0;
       const off = east ? -2.4 : 2.4;
       return { id: `centre-${i}`, pt: [c0[0] + cax * s + ccx * off, c0[1] + caz * s + ccz * off], angle: centreAngle + (east ? Math.PI / 2 : -Math.PI / 2), l: 4.2, w: 1.78 };

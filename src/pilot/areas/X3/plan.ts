@@ -180,8 +180,8 @@ export const PARKED_CARS: ParkedCarSpec[] = [
       seed: 0.31 + i * 0.27,
     };
   }),
-  // Centre row (nose-to-nose, aligned strictly to centreFrame bays at across = +-2.4 m, skipping palm pits)
-  ...([7, 17, 29, 41, 53, 63] as const).map((s, i) => {
+  // Centre row (nose-to-nose, aligned strictly to centreFrame 2.5 m bay midpoints, skipping palm pits)
+  ...([6.25, 16.25, 28.75, 41.25, 53.75, 63.75] as const).map((s, i) => {
     const eastSide = i % 2 === 0;
     const [x, z] = toWorld(CENTRE_ROW_FRAME, s, eastSide ? -2.4 : 2.4);
     return {
@@ -298,11 +298,15 @@ export function x3Height(x: number, z: number): number | undefined {
   if (bs >= 0.0 && bs <= BEACH_LANE_LENGTH && be >= -2.95 && be <= -1.65) {
     y += 0.12;
   }
-  // Southern formal-garden plaza raised +0.28 m above south bays over the 2 azulejo risers / kerb ramp
+  // Southern formal-garden plaza: rises +0.28 m over the 2 azulejo risers / kerb ramp (sc = 1.95..3.25),
+  // then blends smoothly back to +0.02 m by sc = 5.65 matching ground.ts plazaY & courtyardRing.
   if (pointInPoly(x, z, SOUTH_PLAZA_RING)) {
     const [, sc] = toLocal(SOUTH_ROW_FRAME, x, z);
-    if (sc >= 1.95) {
-      y += 0.28 * clamp((sc - 1.95) / 1.35, 0, 1);
+    if (sc >= 1.95 && sc <= 3.25) {
+      y += 0.28 * clamp((sc - 1.95) / 1.3, 0, 1);
+    } else if (sc > 3.25) {
+      const decay = clamp((sc - 3.25) / 2.4, 0, 1);
+      y += 0.28 * (1 - decay) + 0.02 * decay;
     }
   }
   return y;
