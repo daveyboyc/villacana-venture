@@ -81,8 +81,8 @@ uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.
   measured correction because no human reviewer exists. The photo-to-model loop
   (`docs/PHOTO_LOOP_PRD.md`) is how discrepancies are found and closed.
 - Run `scripts/check_placement_changes.py --base origin/main` after regenerating
-  references. Fix every Evidence graph failure your change can fix; a red placement
-  gate does not hold up the merge (see Merging), but say in the PR what it flags.
+  references. Fix every Evidence graph failure your change can fix. A red placement
+  gate holds up the merge unless the limits under Merging are met; say in the PR what it flags.
   Do not bypass a disputed/stale placement by deleting reports, inventing review
   identities, changing task kind or treating unavailable calibration as a match.
 - Distinguish photo-supported wall/opening arrangements from estimated extents,
@@ -124,6 +124,17 @@ in the build queue. If any check fails, even one that looks unrelated to your
 change, do not merge: fix the failure on the PR (or, if it is already failing on
 `main`, fix it first as its own PR), then merge once everything is green. Never
 force-push, and do not push straight to `main`.
+
+**The one exception: the placement check (Dave, 2026-12-25).** A PR may merge with only `placement-evidence` red when all
+of these hold:
+
+- Every other check has finished and is green.
+- A separate agent that did not build it has approved the work against the full-size photos.
+- The PR lists what the placement check flags and what is not proven, and those parts stay marked `estimated` or
+  `inferred` in `data/confidence.json`, with an open discrepancy or photo request where one is needed.
+- The check is red only because the evidence cannot prove a position. Fix anything else it reports.
+
+This is not placement approval. Never loosen the check, or record an approval the evidence does not support, to get past it.
 
 ## Build queue
 
