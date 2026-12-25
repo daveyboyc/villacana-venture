@@ -8,7 +8,7 @@ import type { Vec2 } from "./types";
 /** Garden and patio walls along Calle Elena and Calle Jorge (data/lane_walls.json). Structure, so they show in
  * Layout and with Show details; solid, with closed timber doors where a photo shows one. */
 export type LaneWallDoor = { id: string; at: Vec2; width: number; height: number };
-export type LaneWall = { id: string; name: string; area: string; points: Vec2[]; height: number; thickness: number; raise: number; doors: LaneWallDoor[]; evidence: string[]; basis: string };
+export type LaneWall = { id: string; name: string; area: string; points: Vec2[]; height: number; thickness: number; raise: number; raiseStart?: number; doors: LaneWallDoor[]; evidence: string[]; basis: string };
 export const laneWalls: LaneWall[] = data.walls.map((w) => ({ ...w, points: w.points as Vec2[], doors: w.doors.map((d) => ({ ...d, at: d.at as Vec2 })) }));
 
 const COPING = 0.05, FOOT = 0.08, DOOR_INSET = 0.04;
@@ -27,12 +27,25 @@ export function laneWallDoorSpans(w: LaneWall): { door: LaneWallDoor; segment: n
   });
 }
 
+/** Height of the wall's own datum over the ground: `raise`, tapering from `raiseStart` at the first point to the first door. */
+export function laneWallRaise(w: { raise: number; raiseStart?: number }, spans: { segment: number; from: number }[], segment: number, along: number): number {
+  if (w.raiseStart === undefined || segment > 0) return w.raise;
+  const run = Math.min(...spans.filter((s) => s.segment === 0).map((s) => s.from));
+  return Number.isFinite(run) ? w.raiseStart + (w.raise - w.raiseStart) * Math.min(1, Math.max(0, along / run)) : w.raise;
+}
+
 /** Collision follows the drawn wall, doors included (they are closed). */
 export const laneWallRings = (): Vec2[][] => laneWalls.flatMap((w) => w.points.slice(1).map((b, i) => strip(w.points[i], b, w.thickness)));
 
-function box(a: Vec2, b: Vec2, y0: number, y1: number, width: number, material: THREE.Material, name: string): THREE.Mesh {
+function box(a: Vec2, b: Vec2, y0: number, y1: number, width: number, material: THREE.Material, name: string, drop: { bottom: number; top: number } = { bottom: 0, top: 0 }): THREE.Mesh {
   const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(length, y1 - y0, width), material);
+  // `drop` lowers the start end, for a wall whose top runs down to that end.
+  if (drop.top || drop.bottom) {
+    const p = mesh.geometry.getAttribute("position");
+    for (let i = 0; i < p.count; i++) if (p.getX(i) < 0) p.setY(i, p.getY(i) - (p.getY(i) > 0 ? drop.top : drop.bottom));
+    mesh.geometry.computeVertexNormals();
+  }
   mesh.position.set((a[0] + b[0]) / 2, (y0 + y1) / 2, (a[1] + b[1]) / 2);
   mesh.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]);
   mesh.castShadow = mesh.receiveShadow = true;
@@ -56,8 +69,9 @@ export function addLaneWalls(scene: THREE.Scene): void {
       let from = 0;
       for (const cut of [...cuts, { from: l, to: l, door: null as LaneWallDoor | null }]) {
         if (cut.from - from > 0.02) {
-          group.add(box(at(from), at(cut.from), -FOOT, top - COPING, w.thickness, plaster, w.id));
-          group.add(box(at(from), at(cut.from), top - COPING, top, w.thickness + 0.06, plaster, w.id));
+          const low = w.raise - laneWallRaise(w, spans, i, from);
+          group.add(box(at(from), at(cut.from), -FOOT, top - COPING, w.thickness, plaster, w.id, { bottom: 0, top: low }));
+          group.add(box(at(from), at(cut.from), top - COPING, top, w.thickness + 0.06, plaster, w.id, { bottom: low, top: low }));
         }
         if (cut.door) {
           // Wall over the door, and a closed timber leaf set just inside the outer face.

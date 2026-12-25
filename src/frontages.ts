@@ -33,6 +33,17 @@ export function addFrontageDivisions(scene:THREE.Scene):void {
     const geometry=new THREE.ShapeGeometry(new THREE.Shape(strip.ring.map(([x,z])=>new THREE.Vector2(x,-z)))).rotateX(-Math.PI/2);
     const mesh=new THREE.Mesh(geometry,soil);mesh.name=region.id+'-wall-bed';mesh.position.y=strip.lift;mesh.receiveShadow=true;mesh.userData.referenceSurface=true;scene.add(mesh);
   }
+  // The raised grass, path and soil are solid down to the ground, so no edge of them hangs over a gap.
+  const side=(ring:Vec2[],lift:number,color:string,name:string)=>{
+    const p:number[]=[];
+    ring.forEach((a,i)=>{const b=ring[(i+1)%ring.length],t=lift-.005,f=-.02;p.push(a[0],f,a[1],b[0],f,b[1],b[0],t,b[1],a[0],f,a[1],b[0],t,b[1],a[0],t,a[1]);});
+    const geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.Float32BufferAttribute(p,3));geometry.setAttribute("uv",new THREE.Float32BufferAttribute(new Array(p.length/3*2).fill(0),2));geometry.computeVertexNormals();
+    const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color,roughness:1,side:THREE.DoubleSide}));mesh.name=name;mesh.receiveShadow=true;scene.add(groundElenaWall(mesh));
+  };
+  for(const region of frontageRegions) {
+    if(region.lift)side(region.ring,region.lift,region.kind==="lawn"?"#5a4634":"#b9775c",region.id+"-sides");
+    if(region.wallBed)side(region.wallBed.ring as Vec2[],region.wallBed.lift,"#5a4634",region.id+"-wall-bed-sides");
+  }
   const stone=plasterMaterial("#fffdf3");
   for(const border of frontageBorders) for(let i=0;i<border.points.length-1;i++) {
     const [ax,az]=border.points[i],[bx,bz]=border.points[i+1],length=Math.hypot(bx-ax,bz-az);

@@ -33,8 +33,8 @@ export function addCervantesPatioWalls(scene:THREE.Scene,reference:BoundaryRefer
       // Heights are above the lane surface, which referenceGroundHeight lays 0.06 m over the ground at the
       // stored 0.27 road height; adding the raw 0.27 drew every wall 0.21 m too tall (17 Nov 2026).
       const lane=(x:number,z:number)=>roadHeight(road,x,z).height-0.27+0.06;
-      const topA=lane(ax,az)+wall.height,topB=lane(bx,bz)+wall.height;
-      const bottomA=Math.min(0,topA-wall.height)-WALL_FOOT,bottomB=Math.min(0,topB-wall.height)-WALL_FOOT;
+      const rise=((wall as {raise?:number}).raise??0)+wall.height,topA=lane(ax,az)+rise,topB=lane(bx,bz)+rise;
+      const bottomA=Math.min(0,topA-rise)-WALL_FOOT,bottomB=Math.min(0,topB-rise)-WALL_FOOT;
       quad([ax+nx,bottomA,az+nz],[bx+nx,bottomB,bz+nz],[bx+nx,topB,bz+nz],[ax+nx,topA,az+nz]);
       quad([bx-nx,bottomB,bz-nz],[ax-nx,bottomA,az-nz],[ax-nx,topA,az-nz],[bx-nx,topB,bz-nz]);
       quad([ax+nx,topA,az+nz],[bx+nx,topB,bz+nz],[bx-nx,topB,bz-nz],[ax-nx,topA,az-nz]);
