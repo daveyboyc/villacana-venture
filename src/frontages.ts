@@ -28,9 +28,10 @@ export function addFrontageDivisions(scene:THREE.Scene):void {
   }
   // The narrow planted strip between the lawns and their west and far walls, at lawn level (IMG_2260, IMG_2261).
   const soil=new THREE.MeshStandardMaterial({color:"#5a4634",roughness:1});
-  for(const strip of divisions.wallBeds) {
+  for(const region of frontageRegions) {
+    const strip=region.wallBed;if(!strip)continue;
     const geometry=new THREE.ShapeGeometry(new THREE.Shape(strip.ring.map(([x,z])=>new THREE.Vector2(x,-z)))).rotateX(-Math.PI/2);
-    const mesh=new THREE.Mesh(geometry,soil);mesh.name=strip.id;mesh.position.y=strip.lift;mesh.receiveShadow=true;mesh.userData.referenceSurface=true;scene.add(mesh);
+    const mesh=new THREE.Mesh(geometry,soil);mesh.name=region.id+'-wall-bed';mesh.position.y=strip.lift;mesh.receiveShadow=true;mesh.userData.referenceSurface=true;scene.add(mesh);
   }
   const stone=plasterMaterial("#fffdf3");
   for(const border of frontageBorders) for(let i=0;i<border.points.length-1;i++) {
