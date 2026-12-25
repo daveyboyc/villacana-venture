@@ -50,19 +50,11 @@ Each has a link to the other that opens the same spot. [Calle Elena in Afterligh
 
 After `npm run build`, run `npm run audit:shared` with Playwright Chromium installed. See the [patrol guide and swarm PRD](docs/AFTERLIGHT_PATROL_PRD.md) for scope, replay links and the original standalone pilot checks.
 
-## Play the north pool
+## Notes
 
-[Play the shotgun test](https://daveyboyc.github.io/villacana-venture/?view=fps)
-(or choose **Play**). Tap **Start playing**, move with the left thumb joystick,
-drag the scene to aim, and tap **FIRE**. On desktop use WASD, drag to aim, and
-click or press F to fire. The original arcade shotgun has spread, recoil, a pump
-cycle and [Freedoom sound effects](public/audio/shotgun/README.md), played with
-[Howler.js](https://github.com/goldfire/howler.js). The gun holds eight shells:
-tap **RELOAD** (or press **R**) to insert shells from an unlimited reserve.
-Firing can interrupt a reload after a shell is loaded. Hit the three floating practice targets over
-the north pool. **Pause** offers restart and a return to Inspect; sound can be muted.
-Landscape gives more room for the touch controls. This is a target-practice prototype,
-without enemies; it does not implement the complete [FPS PRD](docs/NORTH_POOL_FPS_TEST_PRD.md).
+Both views have a **Note** button (or press N). It takes a picture of what you see, lets you mark it and asks what is wrong. The note keeps the position, the objects under your marks, which view it was taken in and the commit that view was built from. **Save picture** keeps the picture on your device without a note.
+
+Notes are saved in the browser and, once it is paired with your private notes link, on the [`play-notes` branch](feedback/play-notes/README.md) for agents to work through.
 
 ## Find a reference
 

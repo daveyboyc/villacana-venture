@@ -13,6 +13,12 @@ export function baseHref({ x, z, yaw, pitch }: Standing, cam: string | null): st
   return "./base?view=overview&details=1&inspect=" + [x.toFixed(6), z.toFixed(6), ...BASE_VIEW, heading.toFixed(3)].join(",") + back;
 }
 
+/** Afterlight, standing at this spot. "cam" picks which part of the resort it builds. */
+export function afterlightHref({ x, z, yaw, pitch }: Standing, cam: string | null): string {
+  const pose = [x.toFixed(3), z.toFixed(3), ((yaw * DEGREES) % 360).toFixed(2), (pitch * DEGREES).toFixed(2)].join(",");
+  return "./afterlight?" + (cam ? "cam=" + encodeURIComponent(cam) + "&" : "") + "pose=" + pose;
+}
+
 /** Reads "pose=x,z,heading,tilt" (metres and degrees), or null if it is missing or makes no sense. */
 export function readPose(search: string): [number, number, number, number] | null {
   const values = (new URLSearchParams(search).get("pose") ?? "").split(",").map(v => v.trim() ? Number(v) : NaN);

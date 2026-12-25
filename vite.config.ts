@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { copyFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
@@ -22,7 +23,14 @@ function addresses(): Plugin {
   };
 }
 
+/** The commit this copy of the site was built from, so a note says which one it is about. */
+function build(): string {
+  try { return process.env.GITHUB_SHA?.slice(0, 7) || execFileSync("git", ["rev-parse", "--short=7", "HEAD"], { encoding: "utf8" }).trim(); }
+  catch { return "unknown"; }
+}
+
 export default defineConfig({
+  define: { __BUILD__: JSON.stringify(build()) },
   base: "./",
   plugins: [addresses()],
   build: { rollupOptions: { input: ["index.html", "blueprint.html", "slice.html", "roam.html", "shared.html", "photos.html", "silvia-ramp.html", "pilot.html"] } },

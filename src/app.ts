@@ -8,11 +8,20 @@ import type { AssetsGallery } from "./assets-gallery";
 import { bootstrapRelayFromUrl } from "./play-notes-store";
 import { markPreview } from "./site-links";
 
-if (new URLSearchParams(location.search).get("view") === "fps") bootstrapRelayFromUrl();
+bootstrapRelayFromUrl();
+// Links to the old game (view=fps, with or without mode=notes) open Inspect, where the Note button is.
+{
+  const url = new URL(location.href);
+  if (url.searchParams.get("view") === "fps") {
+    url.searchParams.set("view", "overview");
+    for (const key of ["mode", "roamPose", "camera", "lod"]) url.searchParams.delete(key);
+    history.replaceState(null, "", url);
+  }
+}
 initAnalytics();
 markPreview();
 
-type View = "map" | "overview" | "walk" | "fps" | "assets";
+type View = "map" | "overview" | "walk" | "assets";
 const mapPage = document.querySelector<HTMLElement>("#map-page")!;
 const scenePage = document.querySelector<HTMLElement>("#scene-page")!;
 const assetsPage = document.querySelector<HTMLElement>("#assets-page")!;
@@ -70,7 +79,6 @@ function mapPoint(x:number,z:number) {
 
 function setView(view: View, history = true): void {
   const url = new URL(location.href); url.searchParams.set("view", view);
-  if (view !== "fps") url.searchParams.delete("roamPose");
   if (history) window.history.pushState(null, "", url);
   if (currentView !== null && currentView !== view) {
     trackEvent("view_switched", {
@@ -87,7 +95,7 @@ function setView(view: View, history = true): void {
   mapPage.hidden = view !== "map";
   scenePage.hidden = view === "map" || view === "assets";
   assetsPage.hidden = view !== "assets";
-  for (const mode of ["map", "overview", "walk", "fps", "assets"] as const) document.querySelector(`#view-${mode}`)!.setAttribute("aria-pressed", String(mode === view));
+  for (const mode of ["map", "overview", "walk", "assets"] as const) document.querySelector(`#view-${mode}`)!.setAttribute("aria-pressed", String(mode === view));
   if (view === "assets") {
     document.querySelectorAll<HTMLDialogElement>("dialog[open]").forEach(d => d.close());
     void import("./assets-gallery").then(({ AssetsGallery }) => {
@@ -111,27 +119,6 @@ function setView(view: View, history = true): void {
     if (view === "overview" && url.searchParams.has("inspect") && !url.searchParams.has("area")) {
       scene.searchParams.set("inspect", url.searchParams.get("inspect")!);
     }
-    if (view === "fps") {
-      for (const key of ["photo", "at", "look", "study", "place", "scorecard", "area"]) scene.searchParams.delete(key);
-      scene.searchParams.set("pool", "north,middle,south,main");
-      // Game accepts at/look in the map's rotated frame. Roam uses east/south metres.
-      const pose = url.searchParams.get("roamPose")?.split(",").map(v=>v.trim()?Number(v):NaN);
-      if (pose?.length===3 && pose.every(Number.isFinite)) {
-        const [x,z,yaw] = pose;
-        if (Math.abs(x)<400 && Math.abs(z)<400 && Math.abs(yaw)<=2*Math.PI) {
-          scene.searchParams.set("at", mapPoint(x,z));
-          scene.searchParams.set("look", mapPoint(x+Math.sin(yaw),z-Math.cos(yaw)));
-        }
-      }
-      const camera = url.searchParams.get("camera");
-      scene.searchParams.set("camera", camera === "first" || camera === "third" ? camera : "first");
-      scene.searchParams.set("weapon", "shotgun");
-      if (url.searchParams.get("mode") === "notes") scene.searchParams.set("mode", "notes");
-      // Draw distance for small pieces (src/detail-distance.ts): ?lod=0 off, ?lod=1.5 further.
-      const lod = url.searchParams.get("lod");
-      if (lod) scene.searchParams.set("lod", lod);
-      scene.searchParams.set("details", "1");
-    }
     if (selectedPoint && view === "overview" && !url.searchParams.has("area") && !scene.searchParams.has("inspect")) {
       scene.searchParams.set("focus", mapPoint(selectedPoint[0],selectedPoint[1]));
     }
@@ -143,10 +130,10 @@ function setView(view: View, history = true): void {
   }
   window.dispatchEvent(new Event("resize"));
 }
-for (const view of ["map", "overview", "walk", "fps", "assets"] as const) document.querySelector(`#view-${view}`)!.addEventListener("click", () => setView(view));
-// Arrow keys and WASD move the 3D view even while focus is on the page around it.
+for (const view of ["map", "overview", "walk", "assets"] as const) document.querySelector(`#view-${view}`)!.addEventListener("click", () => setView(view));
+// Arrow keys and WASD move the 3D view, and N takes a note, even while focus is on the page around it.
 for (const type of ["keydown", "keyup"] as const) window.addEventListener(type, e => {
-  if (scenePage.hidden || e.metaKey || e.ctrlKey || e.altKey || !/^(Arrow(Up|Down|Left|Right)|Key[WASD])$/.test(e.code)) return;
+  if (scenePage.hidden || e.metaKey || e.ctrlKey || e.altKey || !/^(Arrow(Up|Down|Left|Right)|Key[WASDN])$/.test(e.code)) return;
   if ((e.target as HTMLElement).closest?.("input,textarea,select,[contenteditable]") || document.querySelector("dialog[open]")) return;
   const scene = frame.contentWindow as (Window & typeof globalThis) | null, body = frame.contentDocument?.body;
   if (!scene || !body) return;
@@ -160,7 +147,7 @@ window.addEventListener('visit-silvia',()=>{
 });
 const requestedView=():View=>{
   const url=new URL(location.href),mode=url.searchParams.get('view');
-  return mode==='map'||mode==='walk'||mode==='fps'||mode==='assets'?mode:mode==='overview'||!url.searchParams.has('photo')?'overview':'map';
+  return mode==='map'||mode==='walk'||mode==='assets'?mode:mode==='overview'||!url.searchParams.has('photo')?'overview':'map';
 };
 window.addEventListener("popstate", () => setView(requestedView(),false));
 window.addEventListener("reference-selected", ((event: CustomEvent<{ id: string; label: string; point: number[] | null; camera: number[] | null }>) => {
@@ -219,15 +206,10 @@ window.addEventListener("message", event => {
     }
     currentView = "overview";
     document.body.dataset.appView='overview';
-    document.querySelector('#view-overview')!.setAttribute('aria-pressed','true');document.querySelector('#view-walk')!.setAttribute('aria-pressed','false');document.querySelector('#view-fps')!.setAttribute('aria-pressed','false');
+    document.querySelector('#view-overview')!.setAttribute('aria-pressed','true');document.querySelector('#view-walk')!.setAttribute('aria-pressed','false');
   }
   if(event.data?.type==='villacana-camera'&&['first','third'].includes(event.data.mode)){
     const url=new URL(location.href);url.searchParams.set('camera',event.data.mode);window.history.replaceState(null,'',url);
-  }
-  if(event.data?.type==='villacana-play-tool'&&['shotgun','notes'].includes(event.data.mode)){
-    const url=new URL(location.href);
-    if(event.data.mode==='notes')url.searchParams.set('mode','notes');else url.searchParams.delete('mode');
-    window.history.replaceState(null,'',url);
   }
   if (event.data?.type === "villacana-map") {
     setView("map");
