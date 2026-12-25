@@ -43,8 +43,14 @@ try {
     await page.setViewportSize({width,height:568});
     assert.ok(await page.locator("#app-nav").evaluate(el=>el.scrollWidth<=el.clientWidth),"nav overflow at "+width);
   }
+  // Opening Afterlight goes straight to the original build; the page with the 3D model needs "compare".
   await roam.click();
-  await page.waitForURL("**/roam.html?cam=H8");
+  await page.waitForURL("**/pr-377/pilot.html?cam=H8");
+  await page.goto(base+"roam.html?cam=D2");
+  await page.waitForURL("**/pr-377/pilot.html?cam=D2");
+  await page.goto(base+"roam.html");
+  await page.waitForURL("**/pr-377/pilot.html?cam=H1");
+  await page.goto(base+"roam.html?cam=H8&compare=1");
   assert.equal(await page.locator("#start").inputValue(),"H8");
   assert.ok((await page.locator("iframe").getAttribute("src")).endsWith("/pr-377/pilot.html?cam=H8"));
   await page.waitForFunction(()=>window.readRoamCamera?.());
@@ -106,7 +112,7 @@ try {
     await page.setViewportSize({width:320,height:568});
     assert.ok(await page.locator("nav").evaluate(el=>el.scrollWidth<=el.clientWidth));
     await page.selectOption("select","H4");
-    await page.waitForURL("**/roam.html?cam=H4");
+    await page.waitForURL("**/roam.html?cam=H4&compare=1");
     await page.waitForFunction(()=>document.querySelector("#inspect").href.includes("-181.50"));
   }
   const beforeMap = await read();
@@ -122,12 +128,12 @@ try {
   const [x,z,,,bearing] = coords.split(",").map(Number);
   assert.deepEqual([rx,rz,heading],[x,z,-bearing]);
   if (!live) {
-    await roam.click();
+    await page.goto(await roam.evaluate(a=>a.href)+"&compare=1");
     await page.waitForFunction(()=>window.readRoamCamera?.());
     const [px,pz,yaw,pitch] = await read();
     assert.deepEqual([px,pz],[rx,rz]);
     assert.ok(Math.abs(yaw*180/Math.PI-heading)<.001 && Math.abs(pitch*180/Math.PI-tilt)<.001);
-    await page.goto(base+"roam.html?cam=H8&pose=12,4,0,0");
+    await page.goto(base+"roam.html?cam=H8&compare=1&pose=12,4,0,0");
     await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("outside"));
     assert.equal((await read())[0],-181.5);
   }
@@ -144,7 +150,7 @@ try {
     assert.ok(Math.hypot(x-cx,z-cz)<.1,centre+" vs "+coords);
   }
   if (live) {
-    await roam.click();
+    await page.goto(await roam.evaluate(a=>a.href)+"&compare=1");
     await page.waitForFunction(()=>window.readRoamCamera?.());
   }
   const [sx,sz] = await read();

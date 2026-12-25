@@ -54,6 +54,7 @@ const assert = require('node:assert/strict');
     const lit = await model(page);
     assert(lit.coated > 0, 'Afterlight covers the model');
     assert(lit.water > 0, 'the pools get the Afterlight water');
+    assert.equal(await page.evaluate(() => { let n = 0; window.villacanaScene.traverse(o => { if (o.isMesh && o.material.uniforms?.uShade && /^afterlight:water\|/.test(o.material.customProgramCacheKey())) n++; }); return n > 0; }), true, 'pool water has its own finish');
     await press(page, 'details');
     await ready('none');
     assert.deepEqual(await model(page), plain, 'switching off leaves the model and its light as they were');

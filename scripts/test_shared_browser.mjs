@@ -122,14 +122,14 @@ try {
   assert.ok(Math.hypot(gx-px,gz-pz)<.001,"Game starts where Roam stopped");
   assert.ok(Math.abs(Math.sin((Number(await game.getAttribute("data-yaw"))-yaw)/2))<.001);
   console.log("Game position and heading matched",px,pz,yaw);
-  // Areas marked "map" leave roam.html for this page without loading the pilot; the others go back to it.
-  await page.goto(base+"roam.html?cam=E2A");
+  // With "compare", areas marked "map" leave roam.html for this page without loading the pilot; the others go back to it.
+  await page.goto(base+"roam.html?cam=E2A&compare=1");
   await page.waitForURL("**/shared.html?cam=E2A");
   assert.deepEqual(errors,[]);
   await page.unroute("**/pr-377/**");
   await page.route("**/pr-377/**",r=>r.fulfill({contentType:"text/html",body:"<canvas id=view></canvas>"}));
   await page.selectOption("#start","H8");
-  await page.waitForURL("**/roam.html?cam=H8");
+  await page.waitForURL("**/roam.html?cam=H8&compare=1");
   console.log("PASS single model, both lights, movement, narrow screens and Inspect return",coords);
 } finally {
   await browser.close();
