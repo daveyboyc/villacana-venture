@@ -1334,7 +1334,7 @@
    "id": "elena",
    "name": "Calle Elena",
    "counts": {
-    "ready": 11,
+    "ready": 12,
     "needs-evidence": 1,
     "needs-source-access": 0,
     "awaiting-review": 3,
@@ -1769,6 +1769,27 @@
      ],
      "features": [
       "elena_north.json:elena-north-tree-bed-1"
+     ],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "elena-junction-lawns-cross-path-level",
+     "area": "elena",
+     "kind": "height",
+     "status": "open",
+     "task": "elena-junction-lawns-roof",
+     "requests": [],
+     "description": "The path between the two junction lawns is drawn about 0.23 m below the Elena south lane, so its kerbs meet the lane kerbs in a step of about 0.21 m near (-148.55, 67.53) and (-148.0, 68.5). IMG_2260, IMG_2263 and IMG_2329 show the kerb turning both corners at one height and no such drop in the path. The lawns also sit 6-11 cm below the lane. Raise the path and lawns to the lane; do not lower the lane kerbs, which would bury them again. Found by the independent verifier of the overlap fixes, 24 December 2026.",
+     "sources": [
+      "IMG_2260.jpg",
+      "IMG_2263.jpg",
+      "IMG_2329.jpg"
+     ],
+     "features": [
+      "frontage_divisions.json:cervantes-elena-lawn-1",
+      "frontage_divisions.json:cervantes-elena-lawn-2",
+      "frontage_divisions.json:cervantes-lawn-door-path"
      ],
      "state": "ready",
      "blockers": []
@@ -2556,10 +2577,10 @@
    "id": "cervantes",
    "name": "Calle Miguel de Cervantes",
    "counts": {
-    "ready": 3,
-    "needs-evidence": 0,
+    "ready": 4,
+    "needs-evidence": 1,
     "needs-source-access": 0,
-    "awaiting-review": 1,
+    "awaiting-review": 2,
     "accepted": 0
    },
    "discrepancies": [
@@ -2671,19 +2692,115 @@
      "area": "cervantes",
      "kind": "appearance",
      "task": "cervantes-lane-edges",
-     "status": "open",
+     "status": "fixed",
      "requests": [],
-     "description": "In Details a smooth green sausage-shaped hedge hangs in the air against the garden wall on the north side of Cervantes, just east of the Elena north mouth. IMG_2197 shows a leafy lantana bush there, growing from the ground behind the kerb. Found by the independent verifier of the bed 2 magnolia, 24 December 2026. Likely cause: this hedge was built from IMG_2356, whose GPS lies west of the mouth and which seems to look east across it, so it shows the plumbago bed already modelled on the west side. To be confirmed by a verifier before the hedge and its kerb are removed.",
+     "description": "In Details a smooth green sausage-shaped hedge hangs in the air against the garden wall on the north side of Cervantes, just east of the Elena north mouth. IMG_2197 shows a leafy lantana bush there, growing from the ground behind the kerb. Found by the independent verifier of the bed 2 magnolia, 24 December 2026. Cause: it was built from IMG_2356, which shows the plumbago bed west of the mouth, already modelled there. An independent verifier confirmed this from the photos.",
      "sources": [
       "IMG_2197.jpg",
-      "IMG_2356.jpg"
+      "IMG_2356.jpg",
+      "IMG_2797.jpg",
+      "IMG_2798.jpg"
      ],
-     "features": [],
+     "features": [
+      "cervantes_east_hedge.json:cervantes-east-plumbago-kerb"
+     ],
+     "resolution": "24 December 2026: the hedge is no longer drawn and its kerb is retired as a duplicate of cervantes-elena-corner-bed.",
+     "state": "awaiting-review",
+     "blockers": [
+      "a different reviewer must inspect the actual sources and comparisons",
+      "review needs date, accepted decision and notes",
+      "review packet digest missing or changed; independent reviewer must attest this exact packet",
+      "review must inspect every declared source at full size",
+      "acceptance snapshot missing or stale; re-render and re-review",
+      "render: file paths must be relative to the public repository",
+      "comparison: file paths must be relative to the public repository",
+      "overlay: file paths must be relative to the public repository",
+      "all appearance checklist items must pass in Inspect Details"
+     ]
+    },
+    {
+     "id": "cervantes-north-side-east-of-elena-missing",
+     "area": "cervantes",
+     "kind": "completeness",
+     "task": "cervantes-lane-edges",
+     "status": "open",
+     "requests": [],
+     "description": "North side of Cervantes just east of elena-north-tree-bed-2: the photos show that bed's low kerb carrying on to a cut end, dense lantana growing from the ground, a narrow tiled path to a brown door with a curved white cap, then red-leaved shrubs. The model has bare ground, and a solid wall (elena-east-patios-cervantes-wall) where the door stands; that wall's note cites IMG_2356, which shows the other side of the mouth. Needs photo requests cervantes-brown-door-east-of-elena and cervantes-kerb-end-east-of-elena. Found by the independent verifier of the hedge, 24 December 2026.",
+     "sources": [
+      "IMG_2197.jpg",
+      "IMG_2453.jpg",
+      "IMG_2795.jpg",
+      "IMG_2797.jpg",
+      "IMG_2798.jpg"
+     ],
+     "features": [
+      "elena_east_patios.json:elena-east-patios-cervantes-wall"
+     ],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "cervantes-garden-door-bed-soil-overlap",
+     "area": "cervantes",
+     "kind": "appearance",
+     "status": "open",
+     "task": "cervantes-lane-edges",
+     "requests": [
+      "cervantes-garden-door-bed-soil"
+     ],
+     "description": "The level soil of cervantes-junction-north-bed crosses the sloping soil of cervantes-north-bed-west near (-156.4, 57.9), about 0.03 m2. Parked after two failed reviews, 24 December 2026: lowering the soil 15 mm only moved the crossing, and stopping it at the lane bed's end left an open drop of 0.22-0.25 m with paving showing through. No flicker is visible as built. Needs the soil levels and how the beds join.",
+     "sources": [
+      "IMG_2286.jpg",
+      "IMG_2327.jpg",
+      "IMG_2328.jpg"
+     ],
+     "features": [
+      "cervantes_garden_door.json:cervantes-garden-door",
+      "cervantes_lane_edges.json:cervantes-north-bed-west"
+     ],
+     "state": "needs-evidence",
+     "blockers": [
+      "See the photo request of the same name: a look down into the bed west of the arched garden door's steps, showing its soil and how it joins the long lane bed."
+     ]
+    },
+    {
+     "id": "cervantes-patio-north-1-east-foot",
+     "area": "cervantes",
+     "kind": "height",
+     "status": "open",
+     "task": "cervantes-lane-edges",
+     "requests": [],
+     "description": "The east end of the 0.15 m kerb cervantes-patio-north-1, near (-155.7, 58.0), has its foot about 0.27 m above the ground beside it. The geometry check does not list it. Found by the independent verifier of the wall feet (#478), 24 December 2026.",
+     "sources": [
+      "IMG_2264.jpg",
+      "IMG_2274.jpg"
+     ],
+     "features": [
+      "cervantes_patio_walls.json:cervantes-patio-north-1"
+     ],
      "state": "ready",
      "blockers": []
     }
    ],
    "requests": [
+    {
+     "id": "cervantes-garden-door-bed-soil",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "See the photo request of the same name: a look down into the bed west of the arched garden door's steps, showing its soil and how it joins the long lane bed.",
+     "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review; the hedge hides the soil level and how the beds join.",
+     "features": [
+      "cervantes_garden_door.json:cervantes-garden-door",
+      "cervantes_lane_edges.json:cervantes-north-bed-west"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2286.jpg",
+      "IMG_2327.jpg",
+      "IMG_2328.jpg"
+     ],
+     "state": "open"
+    },
     {
      "id": "photo-cervantes-east-from-elena",
      "area": "cervantes",
@@ -2734,6 +2851,84 @@
      "ask": "Stand on the drain at the foot of the Cervantes ramp and steps, at the Elena junction. (1) Face straight across the lane towards the near Elena lawn's corner, so the lawn kerb, the drain's south end, the ramp and the steps' white side are all in one frame. (2) Turn to face along Cervantes up the ramp, with the CALLE ELENA corner and the houses on both sides in view. (3) One more facing the brown garden door with its three red steps.",
      "why": "elena-lawn-north-edge and cervantes-elena-steps-position: no ground camera at the junction is solved; these views have enough fixed corners (the CALLE ELENA wall corner, the patio wall door, the house fronts) to solve one and fix where the lawn's north kerb and the drain really are.",
      "photoRequest": "cervantes-elena-junction-square",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-cervantes-brown-door-east-of-elena",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "Stand against the south side of Cervantes, opposite the brown door with the curved white cap, about 10 m east of Calle de Elena. Face the door square on, with the tiled path, the whole door, the corner of the house on its right and the ground in frame.",
+     "why": "The model has a solid wall where the photos show a door and a path; no photo shows them square on, so their position and width cannot be measured",
+     "photoRequest": "cervantes-brown-door-east-of-elena",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-cervantes-kerb-end-east-of-elena",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "Stand against the south side of Cervantes, about 8 m east of Calle de Elena, opposite the place where the low kerb stops. Face it square on, with the cut end of the kerb, the manhole cover behind it and the full height of the lantana bush in frame.",
+     "why": "The hedge modelled here was a duplicate and has been removed; this view would fix the kerb end and the lantana that really stand there",
+     "photoRequest": "cervantes-kerb-end-east-of-elena",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-cervantes-east-south-wall-joint",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "On Cervantes just east of the Elena mouth, stand on the north side and face the south side square-on where the low planting wall ends and the tall white patio wall with the brown curved-coping door begins. Keep the feet of both walls and the door in frame. Then one from 4 m further east looking back at the same joint.",
+     "why": "wall-gap at (-142.6, 52.5): cervantes-patio-south-3 and cervantes-east-south-wall stop 0.36 m apart. No solved camera is accurate enough to show whether they meet, turn a corner or leave an opening.",
+     "photoRequest": "cervantes-east-south-wall-joint",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-cervantes-north-partitions-feet",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "From an upper window or terrace of the Cervantes north houses above the patios (between Elena and the Dali side), look down at where each white partition wall meets the house: one photo of the east partition by the Elena corner, one of the west partition about 12 m along. Keep two house corners and the wall foot in frame.",
+     "why": "wall-gap at (-154.1, 51.5) and (-164.8, 57.9): the east and west partitions stop 0.33 m and 0.34 m short of the house. Their record says the ends were stopped before junctions the roof photos hide.",
+     "photoRequest": "cervantes-north-partitions-feet",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-cervantes-south-wall-ends",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "On Cervantes, stand on the north side and face the south side square-on at the west end of the low white wall in front of the houses, with the house corner and the wall foot in frame. Do the same about 14 m further west, near (-177.5, 73.0), where the next low wall ends.",
+     "why": "wall-gap at (-165.7, 66.0) and (-177.5, 73.0): cervantes-patio-south-2-west and cervantes-patio-south-1 stop 0.12 m short of what they run towards, and discrepancy cervantes-kerb-walls-height doubts their 0.65 m height.",
+     "photoRequest": "cervantes-south-wall-ends",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-cervantes-garden-door-bed-soil",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "At the Cervantes/Elena junction, stand on the ramp by the arched garden door and look steeply down into the planted bed just west of its steps, parting the hedge if you can: the soil, and whether a wall or step divides it from the long bed that runs west along the lane. Then one from the west end looking back along both beds, with the kerb tops in frame.",
+     "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review: the second opened a hole. The hedge hides the soil level and how the two beds join.",
+     "photoRequest": "cervantes-garden-door-bed-soil",
      "status": "open",
      "sources": [],
      "features": [],
@@ -7385,10 +7580,10 @@
    "id": "whole-resort",
    "name": "The whole resort",
    "counts": {
-    "ready": 23,
-    "needs-evidence": 18,
+    "ready": 25,
+    "needs-evidence": 19,
     "needs-source-access": 0,
-    "awaiting-review": 7,
+    "awaiting-review": 8,
     "accepted": 0
    },
    "discrepancies": [
@@ -8595,16 +8790,31 @@
      "area": "cervantes",
      "kind": "appearance",
      "task": "cervantes-lane-edges",
-     "status": "open",
+     "status": "fixed",
      "requests": [],
-     "description": "In Details a smooth green sausage-shaped hedge hangs in the air against the garden wall on the north side of Cervantes, just east of the Elena north mouth. IMG_2197 shows a leafy lantana bush there, growing from the ground behind the kerb. Found by the independent verifier of the bed 2 magnolia, 24 December 2026. Likely cause: this hedge was built from IMG_2356, whose GPS lies west of the mouth and which seems to look east across it, so it shows the plumbago bed already modelled on the west side. To be confirmed by a verifier before the hedge and its kerb are removed.",
+     "description": "In Details a smooth green sausage-shaped hedge hangs in the air against the garden wall on the north side of Cervantes, just east of the Elena north mouth. IMG_2197 shows a leafy lantana bush there, growing from the ground behind the kerb. Found by the independent verifier of the bed 2 magnolia, 24 December 2026. Cause: it was built from IMG_2356, which shows the plumbago bed west of the mouth, already modelled there. An independent verifier confirmed this from the photos.",
      "sources": [
       "IMG_2197.jpg",
-      "IMG_2356.jpg"
+      "IMG_2356.jpg",
+      "IMG_2797.jpg",
+      "IMG_2798.jpg"
      ],
-     "features": [],
-     "state": "ready",
-     "blockers": []
+     "features": [
+      "cervantes_east_hedge.json:cervantes-east-plumbago-kerb"
+     ],
+     "resolution": "24 December 2026: the hedge is no longer drawn and its kerb is retired as a duplicate of cervantes-elena-corner-bed.",
+     "state": "awaiting-review",
+     "blockers": [
+      "a different reviewer must inspect the actual sources and comparisons",
+      "review needs date, accepted decision and notes",
+      "review packet digest missing or changed; independent reviewer must attest this exact packet",
+      "review must inspect every declared source at full size",
+      "acceptance snapshot missing or stale; re-render and re-review",
+      "render: file paths must be relative to the public repository",
+      "comparison: file paths must be relative to the public repository",
+      "overlay: file paths must be relative to the public repository",
+      "all appearance checklist items must pass in Inspect Details"
+     ]
     },
     {
      "id": "elena-north-mouth-raised-tiles",
@@ -8636,6 +8846,90 @@
      ],
      "features": [
       "elena_north.json:elena-north-tree-bed-1"
+     ],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "cervantes-north-side-east-of-elena-missing",
+     "area": "cervantes",
+     "kind": "completeness",
+     "task": "cervantes-lane-edges",
+     "status": "open",
+     "requests": [],
+     "description": "North side of Cervantes just east of elena-north-tree-bed-2: the photos show that bed's low kerb carrying on to a cut end, dense lantana growing from the ground, a narrow tiled path to a brown door with a curved white cap, then red-leaved shrubs. The model has bare ground, and a solid wall (elena-east-patios-cervantes-wall) where the door stands; that wall's note cites IMG_2356, which shows the other side of the mouth. Needs photo requests cervantes-brown-door-east-of-elena and cervantes-kerb-end-east-of-elena. Found by the independent verifier of the hedge, 24 December 2026.",
+     "sources": [
+      "IMG_2197.jpg",
+      "IMG_2453.jpg",
+      "IMG_2795.jpg",
+      "IMG_2797.jpg",
+      "IMG_2798.jpg"
+     ],
+     "features": [
+      "elena_east_patios.json:elena-east-patios-cervantes-wall"
+     ],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "cervantes-garden-door-bed-soil-overlap",
+     "area": "cervantes",
+     "kind": "appearance",
+     "status": "open",
+     "task": "cervantes-lane-edges",
+     "requests": [
+      "cervantes-garden-door-bed-soil"
+     ],
+     "description": "The level soil of cervantes-junction-north-bed crosses the sloping soil of cervantes-north-bed-west near (-156.4, 57.9), about 0.03 m2. Parked after two failed reviews, 24 December 2026: lowering the soil 15 mm only moved the crossing, and stopping it at the lane bed's end left an open drop of 0.22-0.25 m with paving showing through. No flicker is visible as built. Needs the soil levels and how the beds join.",
+     "sources": [
+      "IMG_2286.jpg",
+      "IMG_2327.jpg",
+      "IMG_2328.jpg"
+     ],
+     "features": [
+      "cervantes_garden_door.json:cervantes-garden-door",
+      "cervantes_lane_edges.json:cervantes-north-bed-west"
+     ],
+     "state": "needs-evidence",
+     "blockers": [
+      "See the photo request of the same name: a look down into the bed west of the arched garden door's steps, showing its soil and how it joins the long lane bed."
+     ]
+    },
+    {
+     "id": "elena-junction-lawns-cross-path-level",
+     "area": "elena",
+     "kind": "height",
+     "status": "open",
+     "task": "elena-junction-lawns-roof",
+     "requests": [],
+     "description": "The path between the two junction lawns is drawn about 0.23 m below the Elena south lane, so its kerbs meet the lane kerbs in a step of about 0.21 m near (-148.55, 67.53) and (-148.0, 68.5). IMG_2260, IMG_2263 and IMG_2329 show the kerb turning both corners at one height and no such drop in the path. The lawns also sit 6-11 cm below the lane. Raise the path and lawns to the lane; do not lower the lane kerbs, which would bury them again. Found by the independent verifier of the overlap fixes, 24 December 2026.",
+     "sources": [
+      "IMG_2260.jpg",
+      "IMG_2263.jpg",
+      "IMG_2329.jpg"
+     ],
+     "features": [
+      "frontage_divisions.json:cervantes-elena-lawn-1",
+      "frontage_divisions.json:cervantes-elena-lawn-2",
+      "frontage_divisions.json:cervantes-lawn-door-path"
+     ],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "cervantes-patio-north-1-east-foot",
+     "area": "cervantes",
+     "kind": "height",
+     "status": "open",
+     "task": "cervantes-lane-edges",
+     "requests": [],
+     "description": "The east end of the 0.15 m kerb cervantes-patio-north-1, near (-155.7, 58.0), has its foot about 0.27 m above the ground beside it. The geometry check does not list it. Found by the independent verifier of the wall feet (#478), 24 December 2026.",
+     "sources": [
+      "IMG_2264.jpg",
+      "IMG_2274.jpg"
+     ],
+     "features": [
+      "cervantes_patio_walls.json:cervantes-patio-north-1"
      ],
      "state": "ready",
      "blockers": []
@@ -8962,6 +9256,24 @@
       "IMG_2197.jpg",
       "IMG_2514.jpg",
       "map:ground"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "cervantes-garden-door-bed-soil",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "See the photo request of the same name: a look down into the bed west of the arched garden door's steps, showing its soil and how it joins the long lane bed.",
+     "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review; the hedge hides the soil level and how the beds join.",
+     "features": [
+      "cervantes_garden_door.json:cervantes-garden-door",
+      "cervantes_lane_edges.json:cervantes-north-bed-west"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2286.jpg",
+      "IMG_2327.jpg",
+      "IMG_2328.jpg"
      ],
      "state": "open"
     },
@@ -9700,6 +10012,84 @@
      "ask": "From the Dalí parking bays north of the Calle de Jorge tunnel (s=220-242 m), photograph the front gardens, hedges, doors and patios W1-W3 of 6263501UF1366S_part1, including any entry steps or kerbs up to the patio slabs.",
      "why": "W1-W3 are currently inferred from Esri/Apple aerials and PNOA-LiDAR shows the house floor +0.25-0.33 m above the sloping parking apron",
      "photoRequest": "dali-west-patios-w1-w3",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-cervantes-brown-door-east-of-elena",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "Stand against the south side of Cervantes, opposite the brown door with the curved white cap, about 10 m east of Calle de Elena. Face the door square on, with the tiled path, the whole door, the corner of the house on its right and the ground in frame.",
+     "why": "The model has a solid wall where the photos show a door and a path; no photo shows them square on, so their position and width cannot be measured",
+     "photoRequest": "cervantes-brown-door-east-of-elena",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-cervantes-kerb-end-east-of-elena",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "Stand against the south side of Cervantes, about 8 m east of Calle de Elena, opposite the place where the low kerb stops. Face it square on, with the cut end of the kerb, the manhole cover behind it and the full height of the lantana bush in frame.",
+     "why": "The hedge modelled here was a duplicate and has been removed; this view would fix the kerb end and the lantana that really stand there",
+     "photoRequest": "cervantes-kerb-end-east-of-elena",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-cervantes-east-south-wall-joint",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "On Cervantes just east of the Elena mouth, stand on the north side and face the south side square-on where the low planting wall ends and the tall white patio wall with the brown curved-coping door begins. Keep the feet of both walls and the door in frame. Then one from 4 m further east looking back at the same joint.",
+     "why": "wall-gap at (-142.6, 52.5): cervantes-patio-south-3 and cervantes-east-south-wall stop 0.36 m apart. No solved camera is accurate enough to show whether they meet, turn a corner or leave an opening.",
+     "photoRequest": "cervantes-east-south-wall-joint",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-cervantes-north-partitions-feet",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "From an upper window or terrace of the Cervantes north houses above the patios (between Elena and the Dali side), look down at where each white partition wall meets the house: one photo of the east partition by the Elena corner, one of the west partition about 12 m along. Keep two house corners and the wall foot in frame.",
+     "why": "wall-gap at (-154.1, 51.5) and (-164.8, 57.9): the east and west partitions stop 0.33 m and 0.34 m short of the house. Their record says the ends were stopped before junctions the roof photos hide.",
+     "photoRequest": "cervantes-north-partitions-feet",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-cervantes-south-wall-ends",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "On Cervantes, stand on the north side and face the south side square-on at the west end of the low white wall in front of the houses, with the house corner and the wall foot in frame. Do the same about 14 m further west, near (-177.5, 73.0), where the next low wall ends.",
+     "why": "wall-gap at (-165.7, 66.0) and (-177.5, 73.0): cervantes-patio-south-2-west and cervantes-patio-south-1 stop 0.12 m short of what they run towards, and discrepancy cervantes-kerb-walls-height doubts their 0.65 m height.",
+     "photoRequest": "cervantes-south-wall-ends",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-cervantes-garden-door-bed-soil",
+     "area": "cervantes",
+     "kind": "photo",
+     "ask": "At the Cervantes/Elena junction, stand on the ramp by the arched garden door and look steeply down into the planted bed just west of its steps, parting the hedge if you can: the soil, and whether a wall or step divides it from the long bed that runs west along the lane. Then one from the west end looking back along both beds, with the kerb tops in frame.",
+     "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review: the second opened a hole. The hedge hides the soil level and how the two beds join.",
+     "photoRequest": "cervantes-garden-door-bed-soil",
      "status": "open",
      "sources": [],
      "features": [],
