@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import data from '../data/elena_lane_paving.json';
 import {pavingCanvas} from './materials';
 import {closestOnSegment} from './geom';
+import {tiledLines} from './stone-paths';
 import type {Vec2} from './types';
 
 type Lane = {id?:string;points:Vec2[];width:number};
@@ -44,6 +45,8 @@ export function applyElenaPavingUv(geometry:THREE.BufferGeometry,road:Lane):void
  for(let i=0;i<p.count;i++)uv.push(...elenaPavingUv(road,p.getX(i),p.getZ(i)));
  geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
 }
+/** Each lane's tiled part; a stone stretch (data/stone_paths.json) is not Elena's tiles. */
+export const tiledRoads=(roads:Lane[]):Lane[]=>roads.flatMap(r=>tiledLines(r).map(points=>({...r,points})));
 /** Same two longitudinal joints and square-course pitch in the canonical map. */
 export function elenaGridLines(road:Lane):Vec2[][]{
  const lines:Vec2[][]=[];
@@ -63,7 +66,7 @@ export function elenaGridLines(road:Lane):Vec2[][]{
 /** Repaint only the existing paving mask beneath these ribbons, so visible terrain agrees. */
 export function paintElenaPaving(ctx:CanvasRenderingContext2D,roads:Lane[],centre:{x:number;z:number},span:number,size:number):void{
  const scale=size/(span*2),image=elenaPavingTexture().image as HTMLCanvasElement;
- for(const road of roads){const spec=elenaPavingFor(road);if(!spec)continue;
+ for(const road of tiledRoads(roads)){const spec=elenaPavingFor(road);if(!spec)continue;
   const swatch=document.createElement('canvas');swatch.width=swatch.height=Math.max(3,Math.round(road.width*scale));
   swatch.getContext('2d')!.drawImage(image,0,0,swatch.width,swatch.height);const pattern=ctx.createPattern(swatch,'repeat')!;
   let along=0;
@@ -79,7 +82,7 @@ export function paintElenaPaving(ctx:CanvasRenderingContext2D,roads:Lane[],centr
 export function elenaSurfaceSamples(scene:THREE.Scene,roads:Lane[],standY:(x:number,z:number)=>number){
  scene.updateMatrixWorld(true);const ray=new THREE.Raycaster(),samples=[],surfaces:THREE.Object3D[]=[];
  scene.traverseVisible(o=>{if((o as THREE.Mesh).isMesh&&!o.name.startsWith('route:'))surfaces.push(o);});
- for(const road of roads){if(!elenaPavingFor(road))continue;
+ for(const road of tiledRoads(roads)){if(!elenaPavingFor(road))continue;
   const lengths=road.points.slice(1).map((b,i)=>Math.hypot(b[0]-road.points[i][0],b[1]-road.points[i][1]));
   const total=lengths.reduce((a,b)=>a+b,0);
   for(const fraction of [.1,.5,.9]){

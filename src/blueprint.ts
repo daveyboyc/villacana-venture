@@ -62,7 +62,8 @@ import { mapLabels, referenceEditor } from "./references";
 import { asset } from "./asset";
 import { patioWalls as patioWallInventory } from "./patio-walls";
 import { pathNetwork } from "./path-network";
-import {elenaPavingFor,elenaGridLines} from "./elena-lane-paving";
+import {elenaPavingFor,elenaGridLines,tiledRoads} from "./elena-lane-paving";
+import {stoneLines,stoneStretches} from "./stone-paths";
 import { photoLibrary } from "./photo-library";
 import kinds from "../data/kinds.json";
 import {accessSection,lowerPoolRing,poolAccess} from "./pool-levels";
@@ -463,10 +464,15 @@ async function boot(): Promise<void> {
       if(road&&elenaPavingFor(road)){
         const fill=streets.lastElementChild!;fill.setAttribute("stroke","#b88169");
         streets.insertBefore(el("path",{d,fill:"none",stroke:elenaPavingFor(road)!.marginColor,"stroke-width":road.width+.12,"stroke-linecap":"round","stroke-linejoin":"round"}),fill);
-        for(const points of elenaGridLines(road)){
+        for(const points of tiledRoads([road]).flatMap(elenaGridLines)){
           const joint=el("path",{d:"M"+points.map(p=>p.join(" ")).join("L"),fill:"none",stroke:"#a6a093","stroke-width":.025,"data-elena-paving":road.id!});
           const title=el("title",{});title.textContent="Three straight tile columns; existing model width and row origin remain estimated.";joint.append(title);streets.append(joint);
         }
+      }
+      if(road)for(const [k,line] of stoneLines(road).entries()){
+        const stretch=stoneStretches.filter(s=>s.road===road.id)[k];
+        const node=el("path",{d:"M"+line.map(p=>p.join(" ")).join("L"),fill:"none",stroke:"#c9bfa9","stroke-width":road.width+.12,"stroke-linejoin":"round","data-stone-path":stretch.id});
+        const title=el("title",{});title.textContent=`${stretch.name}: ${stretch.trust} · ${stretch.evidence.join(" · ")}`;node.append(title);streets.append(node);
       }
       const segmentLengths=street.points.slice(1).map((p,i)=>Math.hypot(p[0]-street.points![i][0],p[1]-street.points![i][1]));
       const total=segmentLengths.reduce((a,b)=>a+b,0);
