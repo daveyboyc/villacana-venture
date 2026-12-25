@@ -1152,7 +1152,7 @@
     "placed": 117,
     "checks": {
      "matches": 6,
-     "differs": 4,
+     "differs": 6,
      "not-comparable": 16
     },
     "camerasSolved": 16,
@@ -1201,9 +1201,17 @@
    "placement": {
     "features": 56,
     "verified": 0,
-    "disputed": 14
+    "disputed": 16
    },
    "discrepancies": [
+    {
+     "id": "photo-discrepancy:f079867db62cff7d",
+     "feature": "elena_walkway.json:elena-walkway-steps-ramp"
+    },
+    {
+     "id": "photo-discrepancy:9e5aa174efadfeb8",
+     "feature": "elena_walkway.json:elena-walkway-floor"
+    },
     {
      "id": "photo-discrepancy:f6d49220c6e1793b",
      "feature": "lane_walls.json:elena-south-lawn-west-wall"
@@ -1235,7 +1243,7 @@
     "Photos: 117, 117 placed; 16 cameras solved, 14 stations holding.",
     "Facades: 0 of 71 kit parts traced from photos.",
     "How sure: 24 photographed, 27 estimated, 4 inferred, 5 known gaps.",
-    "Placement: 0 of 56 features verified, 2 open discrepancies.",
+    "Placement: 0 of 56 features verified, 4 open discrepancies.",
     "Model loop: 0 tracked findings accepted, 21 still open; 11 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
@@ -4231,7 +4239,7 @@
     "placed": 642,
     "checks": {
      "matches": 62,
-     "differs": 65,
+     "differs": 67,
      "not-comparable": 70
     },
     "camerasSolved": 22,
@@ -4288,7 +4296,7 @@
    "placement": {
     "features": 726,
     "verified": 0,
-    "disputed": 82
+    "disputed": 84
    },
    "discrepancies": [
     {
@@ -4354,6 +4362,14 @@
     {
      "id": "photo-discrepancy:8bc5795c6b9563c7",
      "feature": "dali_street.json:dali-house-lanterns"
+    },
+    {
+     "id": "photo-discrepancy:f079867db62cff7d",
+     "feature": "elena_walkway.json:elena-walkway-steps-ramp"
+    },
+    {
+     "id": "photo-discrepancy:9e5aa174efadfeb8",
+     "feature": "elena_walkway.json:elena-walkway-floor"
     },
     {
      "id": "photo-discrepancy:ce33b7d08fa2ed9c",
@@ -4598,7 +4614,7 @@
     "Photos: 662, 642 placed; 22 cameras solved, 16 stations holding.",
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 132 photographed, 290 estimated, 68 inferred, 52 known gaps.",
-    "Placement: 0 of 726 features verified, 71 open discrepancies.",
+    "Placement: 0 of 726 features verified, 73 open discrepancies.",
     "Model loop: 0 tracked findings accepted, 59 still open; 81 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {

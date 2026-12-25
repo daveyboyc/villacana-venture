@@ -65179,16 +65179,18 @@
    "featureId": "elena_walkway.json:elena-walkway-floor",
    "kind": "model-feature",
    "name": "Calle Elena covered walkway · patterned floor and pebble mat",
-   "verification": "unreviewed",
-   "photoVerification": "incomplete",
+   "verification": "disputed",
+   "photoVerification": "differs",
    "placement": {
-    "status": "unreviewed",
+    "status": "disputed",
     "scope": "placement only",
     "blockers": [
-     "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+     "open discrepancy photo-discrepancy:9e5aa174efadfeb8"
     ],
     "reviewIds": [],
-    "reportIds": [],
+    "reportIds": [
+     "photo-discrepancy:9e5aa174efadfeb8"
+    ],
     "modelDigest": "e014af12a452a2a96e81159bc76b3ebd0623ab3ce226577862b810b019819c5a",
     "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
    }
@@ -65198,16 +65200,18 @@
    "featureId": "elena_walkway.json:elena-walkway-steps-ramp",
    "kind": "model-feature",
    "name": "Calle Elena covered walkway · portal steps, ledges and red studded ramp",
-   "verification": "unreviewed",
-   "photoVerification": "incomplete",
+   "verification": "disputed",
+   "photoVerification": "differs",
    "placement": {
-    "status": "unreviewed",
+    "status": "disputed",
     "scope": "placement only",
     "blockers": [
-     "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+     "open discrepancy photo-discrepancy:f079867db62cff7d"
     ],
     "reviewIds": [],
-    "reportIds": [],
+    "reportIds": [
+     "photo-discrepancy:f079867db62cff7d"
+    ],
     "modelDigest": "4a75f2c9ba1d4b7abaa2bbbb5af2f65239d3e895e79579e502bb7c956e912aad",
     "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
    }
@@ -74388,6 +74392,30 @@
    "reportedAt": null,
    "evidence": null,
    "followUp": "dali-house-fronts",
+   "resolutionReview": null
+  },
+  {
+   "id": "placement-discrepancy:photo-discrepancy:f079867db62cff7d",
+   "kind": "placement-discrepancy",
+   "feature": "elena_walkway.json:elena-walkway-steps-ramp",
+   "status": "open",
+   "notes": "Close view of the steps and ramp: arrangement (three white risers left, studded ramp right, sign above, hatch at the wall foot) agrees, but the model ramp wedge lacks the white sloping side wall and tiled ledge along the north wall, the treads are brighter than the photographed brick red and the sign is out of this frame at the hand-set camera. Camera hand-set in the walkway frame (unsolved starting pose), so composition is comparable but not pixel-aligned.",
+   "reportedBy": "Claude",
+   "reportedAt": null,
+   "evidence": null,
+   "followUp": "elena-walkway-details",
+   "resolutionReview": null
+  },
+  {
+   "id": "placement-discrepancy:photo-discrepancy:9e5aa174efadfeb8",
+   "kind": "placement-discrepancy",
+   "feature": "elena_walkway.json:elena-walkway-floor",
+   "status": "open",
+   "notes": "Looking east out of the walkway: the round arch, CALLE ELENA 18 36 sign, AGUA POTABLE hatch, ramp and lane step are in the photographed arrangement, but the planting outside (orange trees in the render, a magnolia and trained bougainvillea with a clipped hedge in the photo) and the stepped pier at the arch are not matched; they belong to the existing north lawn and are outside this task. Camera hand-set in the walkway frame (unsolved starting pose), so composition is comparable but not pixel-aligned.",
+   "reportedBy": "Claude",
+   "reportedAt": null,
+   "evidence": null,
+   "followUp": "elena-walkway-details",
    "resolutionReview": null
   },
   {
@@ -163255,10 +163283,10 @@
    "to": "ref:IMG_2689.jpg",
    "relation": "checked-against",
    "scope": "photographic diagnostic, not placement approval",
-   "result": "matches",
+   "result": "differs",
    "task": "elena-walkway-details",
-   "checked": "2026-12-25",
-   "render": "docs/reviews/elena-tunnel-structure-correction/IMG_2689-after.png"
+   "checked": "2026-11-05",
+   "render": "docs/reviews/elena-walkway-details/IMG_2689-after.png"
   },
   {
    "from": "model:elena_walkway.json:elena-walkway-wall-details",
@@ -163285,10 +163313,10 @@
    "to": "ref:IMG_2456.jpg",
    "relation": "checked-against",
    "scope": "photographic diagnostic, not placement approval",
-   "result": "matches",
+   "result": "differs",
    "task": "elena-walkway-details",
-   "checked": "2026-12-25",
-   "render": "docs/reviews/elena-tunnel-structure-correction/IMG_2456-after.png"
+   "checked": "2026-11-05",
+   "render": "docs/reviews/elena-walkway-details/IMG_2456-after.png"
   },
   {
    "from": "model:eva_lane.json:eva-lane-east",
@@ -164509,6 +164537,26 @@
    "task": "picasso-bin-store-finish",
    "checked": "2026-11-27",
    "render": "docs/reviews/picasso-bin-store-finish/IMG_3103-pair.jpg"
+  },
+  {
+   "from": "model:elena_walkway.json:elena-walkway-steps-ramp",
+   "to": "ref:IMG_2689.jpg",
+   "relation": "checked-against",
+   "scope": "photographic diagnostic, not placement approval",
+   "result": "matches",
+   "task": "elena-tunnel-structure-correction",
+   "checked": "2026-12-25",
+   "render": "docs/reviews/elena-tunnel-structure-correction/IMG_2689-after.png"
+  },
+  {
+   "from": "model:elena_walkway.json:elena-walkway-floor",
+   "to": "ref:IMG_2456.jpg",
+   "relation": "checked-against",
+   "scope": "photographic diagnostic, not placement approval",
+   "result": "matches",
+   "task": "elena-tunnel-structure-correction",
+   "checked": "2026-12-25",
+   "render": "docs/reviews/elena-tunnel-structure-correction/IMG_2456-after.png"
   },
   {
    "from": "ref:ELENA-ROOF-2026-11-17.jpg",
@@ -178925,6 +178973,36 @@
   {
    "from": "placement-discrepancy:photo-discrepancy:8bc5795c6b9563c7",
    "to": "ref:IMG_2280.jpg",
+   "relation": "discrepancy-source"
+  },
+  {
+   "from": "model:elena_walkway.json:elena-walkway-steps-ramp",
+   "to": "placement-discrepancy:photo-discrepancy:f079867db62cff7d",
+   "relation": "has-discrepancy"
+  },
+  {
+   "from": "placement-discrepancy:photo-discrepancy:f079867db62cff7d",
+   "to": "task:elena-walkway-details",
+   "relation": "follow-up"
+  },
+  {
+   "from": "placement-discrepancy:photo-discrepancy:f079867db62cff7d",
+   "to": "ref:IMG_2689.jpg",
+   "relation": "discrepancy-source"
+  },
+  {
+   "from": "model:elena_walkway.json:elena-walkway-floor",
+   "to": "placement-discrepancy:photo-discrepancy:9e5aa174efadfeb8",
+   "relation": "has-discrepancy"
+  },
+  {
+   "from": "placement-discrepancy:photo-discrepancy:9e5aa174efadfeb8",
+   "to": "task:elena-walkway-details",
+   "relation": "follow-up"
+  },
+  {
+   "from": "placement-discrepancy:photo-discrepancy:9e5aa174efadfeb8",
+   "to": "ref:IMG_2456.jpg",
    "relation": "discrepancy-source"
   },
   {

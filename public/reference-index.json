@@ -10832,16 +10832,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-floor",
      "name": "Calle Elena covered walkway · patterned floor and pebble mat",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:9e5aa174efadfeb8"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:9e5aa174efadfeb8"
+      ],
       "modelDigest": "e014af12a452a2a96e81159bc76b3ebd0623ab3ce226577862b810b019819c5a",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -27997,16 +27999,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-floor",
      "name": "Calle Elena covered walkway · patterned floor and pebble mat",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:9e5aa174efadfeb8"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:9e5aa174efadfeb8"
+      ],
       "modelDigest": "e014af12a452a2a96e81159bc76b3ebd0623ab3ce226577862b810b019819c5a",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -28032,11 +28036,23 @@
    "checks": [
     {
      "task": "elena-walkway-details",
-     "checked": "2026-12-25",
+     "checked": "2026-11-05",
      "by": "Claude",
      "feature": "elena_walkway.json:elena-walkway-floor",
      "photo": "IMG_2456.jpg",
      "before": "docs/reviews/elena-walkway-details/IMG_2456-before.png",
+     "render": "docs/reviews/elena-walkway-details/IMG_2456-after.png",
+     "result": "differs",
+     "notes": "Looking east out of the walkway: the round arch, CALLE ELENA 18 36 sign, AGUA POTABLE hatch, ramp and lane step are in the photographed arrangement, but the planting outside (orange trees in the render, a magnolia and trained bougainvillea with a clipped hedge in the photo) and the stepped pier at the arch are not matched; they belong to the existing north lawn and are outside this task. Camera hand-set in the walkway frame (unsolved starting pose), so composition is comparable but not pixel-aligned.",
+     "followUp": "elena-walkway-details"
+    },
+    {
+     "task": "elena-tunnel-structure-correction",
+     "checked": "2026-12-25",
+     "by": "Claude",
+     "feature": "elena_walkway.json:elena-walkway-floor",
+     "photo": "IMG_2456.jpg",
+     "before": "docs/reviews/elena-walkway-details/IMG_2456-after.png",
      "render": "docs/reviews/elena-tunnel-structure-correction/IMG_2456-after.png",
      "result": "matches",
      "notes": "Repeated after the December rebuild, from the same hand-set starting pose (unsolved, so not pixel-aligned; the November build differed). Floor pattern, ramp with its white side wall, ledges, hatch, street sign and the stepped piers of the arch now agree in arrangement. The arch is a little low because the ceiling is (elena-walkway-ceiling-too-low). The bed across the lane still differs and belongs to another feature: discrepancy elena-bed-opposite-walkway-planting."
@@ -28140,16 +28156,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-floor",
      "name": "Calle Elena covered walkway · patterned floor and pebble mat",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:9e5aa174efadfeb8"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:9e5aa174efadfeb8"
+      ],
       "modelDigest": "e014af12a452a2a96e81159bc76b3ebd0623ab3ce226577862b810b019819c5a",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -28336,16 +28354,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-steps-ramp",
      "name": "Calle Elena covered walkway · portal steps, ledges and red studded ramp",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:f079867db62cff7d"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:f079867db62cff7d"
+      ],
       "modelDigest": "4a75f2c9ba1d4b7abaa2bbbb5af2f65239d3e895e79579e502bb7c956e912aad",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -34036,16 +34056,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-steps-ramp",
      "name": "Calle Elena covered walkway · portal steps, ledges and red studded ramp",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:f079867db62cff7d"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:f079867db62cff7d"
+      ],
       "modelDigest": "4a75f2c9ba1d4b7abaa2bbbb5af2f65239d3e895e79579e502bb7c956e912aad",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -34187,16 +34209,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-floor",
      "name": "Calle Elena covered walkway · patterned floor and pebble mat",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:9e5aa174efadfeb8"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:9e5aa174efadfeb8"
+      ],
       "modelDigest": "e014af12a452a2a96e81159bc76b3ebd0623ab3ce226577862b810b019819c5a",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -34204,16 +34228,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-steps-ramp",
      "name": "Calle Elena covered walkway · portal steps, ledges and red studded ramp",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:f079867db62cff7d"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:f079867db62cff7d"
+      ],
       "modelDigest": "4a75f2c9ba1d4b7abaa2bbbb5af2f65239d3e895e79579e502bb7c956e912aad",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -34372,16 +34398,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-floor",
      "name": "Calle Elena covered walkway · patterned floor and pebble mat",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:9e5aa174efadfeb8"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:9e5aa174efadfeb8"
+      ],
       "modelDigest": "e014af12a452a2a96e81159bc76b3ebd0623ab3ce226577862b810b019819c5a",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -34529,16 +34557,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-floor",
      "name": "Calle Elena covered walkway · patterned floor and pebble mat",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:9e5aa174efadfeb8"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:9e5aa174efadfeb8"
+      ],
       "modelDigest": "e014af12a452a2a96e81159bc76b3ebd0623ab3ce226577862b810b019819c5a",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -50239,16 +50269,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-steps-ramp",
      "name": "Calle Elena covered walkway · portal steps, ledges and red studded ramp",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:f079867db62cff7d"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:f079867db62cff7d"
+      ],
       "modelDigest": "4a75f2c9ba1d4b7abaa2bbbb5af2f65239d3e895e79579e502bb7c956e912aad",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -50274,11 +50306,23 @@
    "checks": [
     {
      "task": "elena-walkway-details",
-     "checked": "2026-12-25",
+     "checked": "2026-11-05",
      "by": "Claude",
      "feature": "elena_walkway.json:elena-walkway-steps-ramp",
      "photo": "IMG_2689.jpg",
      "before": "docs/reviews/elena-walkway-details/IMG_2689-before.png",
+     "render": "docs/reviews/elena-walkway-details/IMG_2689-after.png",
+     "result": "differs",
+     "notes": "Close view of the steps and ramp: arrangement (three white risers left, studded ramp right, sign above, hatch at the wall foot) agrees, but the model ramp wedge lacks the white sloping side wall and tiled ledge along the north wall, the treads are brighter than the photographed brick red and the sign is out of this frame at the hand-set camera. Camera hand-set in the walkway frame (unsolved starting pose), so composition is comparable but not pixel-aligned.",
+     "followUp": "elena-walkway-details"
+    },
+    {
+     "task": "elena-tunnel-structure-correction",
+     "checked": "2026-12-25",
+     "by": "Claude",
+     "feature": "elena_walkway.json:elena-walkway-steps-ramp",
+     "photo": "IMG_2689.jpg",
+     "before": "docs/reviews/elena-walkway-details/IMG_2689-after.png",
      "render": "docs/reviews/elena-tunnel-structure-correction/IMG_2689-after.png",
      "result": "matches",
      "notes": "Repeated after the December rebuild, through the solved camera (the November build differed: no white side wall or tiled ledge along the ramp). Steps, studded ramp, sloping white side wall and tiled ledge, stepped pier, street sign, AGUA POTABLE hatch, washed-gravel strip and double door now agree with the photo. The house-name tile is left blank on purpose. The camera is fitted to the walkway itself, so this shows shape and arrangement, not position on the map."
@@ -50425,16 +50469,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-floor",
      "name": "Calle Elena covered walkway · patterned floor and pebble mat",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:9e5aa174efadfeb8"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:9e5aa174efadfeb8"
+      ],
       "modelDigest": "e014af12a452a2a96e81159bc76b3ebd0623ab3ce226577862b810b019819c5a",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -60550,16 +60596,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-steps-ramp",
      "name": "Calle Elena covered walkway · portal steps, ledges and red studded ramp",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:f079867db62cff7d"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:f079867db62cff7d"
+      ],
       "modelDigest": "4a75f2c9ba1d4b7abaa2bbbb5af2f65239d3e895e79579e502bb7c956e912aad",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -60789,16 +60837,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-floor",
      "name": "Calle Elena covered walkway · patterned floor and pebble mat",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:9e5aa174efadfeb8"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:9e5aa174efadfeb8"
+      ],
       "modelDigest": "e014af12a452a2a96e81159bc76b3ebd0623ab3ce226577862b810b019819c5a",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
@@ -60891,16 +60941,18 @@
     {
      "id": "elena_walkway.json:elena-walkway-floor",
      "name": "Calle Elena covered walkway · patterned floor and pebble mat",
-     "verification": "unreviewed",
-     "photoVerification": "incomplete",
+     "verification": "disputed",
+     "photoVerification": "differs",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "open discrepancy photo-discrepancy:9e5aa174efadfeb8"
       ],
       "reviewIds": [],
-      "reportIds": [],
+      "reportIds": [
+       "photo-discrepancy:9e5aa174efadfeb8"
+      ],
       "modelDigest": "e014af12a452a2a96e81159bc76b3ebd0623ab3ce226577862b810b019819c5a",
       "contextDigest": "528719fa7e9bb97fdef81ae2e335ef2440cd594658dd65aacbbf0d5b8432b39f"
      }
