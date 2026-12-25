@@ -1,8 +1,11 @@
 import * as THREE from "three";
+import mainPoolLayout from "../../../../data/main_pool.json";
 import { addFacadeKit, facadeKitWalls } from "../../../facade-kit";
 import { pointInRing } from "../../../geom";
 import { plainForOpenings } from "../../../plain-fronts";
+import { PLAIN_LAWN_BUILDINGS } from "../../../main-pool-lawn";
 import { protectedRoutes } from "../../../route-clearance";
+import { SILVIA_CANOPY } from "../../../silvia-map";
 import { addPorches } from "./porches";
 import type { Skeleton, SkeletonBuilding } from "../../../types";
 
@@ -15,12 +18,18 @@ import type { Skeleton, SkeletonBuilding } from "../../../types";
 export async function dressHouses(
   group: THREE.Group,
   map: Skeleton,
-  dress: SkeletonBuilding[],
+  blocks: SkeletonBuilding[],
   datum: (b: SkeletonBuilding) => number,
 ): Promise<void> {
   const houses = map.buildings.filter(
-    (b) => !b.passage && b.id !== map.seafront?.restaurant.buildingId,
+    (b) =>
+      !b.passage &&
+      b.id !== SILVIA_CANOPY &&
+      !mainPoolLayout.terraceBuildingIds.includes(b.id) &&
+      b.id !== map.seafront?.restaurant.buildingId,
   );
+  // The same buildings the 3D model leaves plain stay plain here.
+  const dress = blocks.filter((b) => houses.includes(b) && !PLAIN_LAWN_BUILDINGS.has(b.id));
   const walls = facadeKitWalls(dress, false);
   for (const b of dress)
     b.ring.forEach(([ax, az], i) => {
@@ -74,5 +83,8 @@ export async function dressHouses(
     fronts.add(all);
   }
   fronts.add(...kit.children.filter((o) => o.name === "facade-kit"));
+  // The kit works in map coordinates; Eva's group is turned to its lane.
+  group.updateMatrix();
+  fronts.applyMatrix4(group.matrix.clone().invert());
   group.add(fronts);
 }
