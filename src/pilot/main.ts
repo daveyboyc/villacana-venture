@@ -15,6 +15,9 @@ import { LANES, laneProject, inRect, RECTS, DECK } from "./scene/site";
 import { bounds as evaBounds, evaViews } from "./areas/E2/views";
 import { bounds as jorgeBounds, jorgeViews } from "./areas/J2/views";
 import { coastBounds, coastViews } from "./areas/P2/views";
+import { MAIN_PARKING_RING, NORTH_ENTRANCE_RING, X3_SHADOW_BOUNDS, serviceLocal } from "./areas/X3/plan";
+import { findX3View, x3Views } from "./areas/X3/views";
+import { pointInPoly } from "./util/geom";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -37,6 +40,12 @@ function placeName(x: number, z: number): string {
   if (inRect(RECTS[3], x, z)) return "Calle Miguel · covered passage";
   if (x > -139 && x < -118 && z > 85.2) return "Middle pool";
   if (x > DECK.x0 && x < DECK.x1 && z > DECK.z0 && z < DECK.z1) return "North pool";
+  if (x > 2 && z > 68) return "Picasso beach lane · provisional";
+  if (pointInPoly(x, z, MAIN_PARKING_RING) || pointInPoly(x, z, NORTH_ENTRANCE_RING)) {
+    return "Main car park · provisional";
+  }
+  if (x > -92 && serviceLocal(x, z)[1] > 0.2) return "Calle Pintor Picasso · provisional";
+  if (x > -88 && z > -65 && z < 52) return "Calle de Picasso · provisional";
   let best = "";
   let bd = 9;
   for (const l of LANES) {
@@ -100,8 +109,11 @@ async function boot(): Promise<void> {
   camera.add(torch, torch.target);
 
   let heroShafts = START.shafts ?? 1;
+  let inX3Shadow = false;
   pipeline.viewEV = START.ev ?? 0;
   let skyState: SkyState = applyLook(store.value.time);
+  const shadowBounds = () =>
+    eva ? evaBounds : jorge ? jorgeBounds : coast ? coastBounds : inX3Shadow ? X3_SHADOW_BOUNDS : undefined;
   const applyTime = (): void => {
     skyState = applyLook(store.value.time);
     sun.color.copy(skyState.colour);
@@ -109,7 +121,7 @@ async function boot(): Promise<void> {
     pipeline.sunColor.copy(skyState.colour).multiplyScalar(G.uSunIntensity.value / 7);
     pipeline.shaftGain = (store.value.time === "golden" ? 3.45 : 1.0) * heroShafts;
     pipeline.flare = store.value.time === "midday" ? 0.5 : 1;
-    fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, eva ? evaBounds : jorge ? jorgeBounds : coast && coastBounds);
+    fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, shadowBounds());
     renderer.shadowMap.needsUpdate = true;
     sky.refreshEnvironment(scene);
     // warm bounce off the sunlit terracotta, scaled by the light hitting the ground
@@ -153,11 +165,23 @@ async function boot(): Promise<void> {
 
   const player = new Player({ walkable: world.walkable, groundY: world.groundY });
   function updateSections(direct = false) {
+    const wantX3 =
+      !eva &&
+      !jorge &&
+      !coast &&
+      (inX3Shadow
+        ? player.x > -103 || player.z < -15
+        : player.x > -95 || player.z < -25);
+    if (wantX3 !== inX3Shadow) {
+      inX3Shadow = wantX3;
+      fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, shadowBounds());
+      renderer.shadowMap.needsUpdate = true;
+    }
     if (world.sections?.update(player.x, player.z, direct)) renderer.shadowMap.needsUpdate = true;
   }
   const sound = new Soundscape(world.emitters);
   sound.setEnabled(store.value.sound);
-  const hero = eva ?? jorge ?? coast ?? findHero(params.cam);
+  const hero = eva ?? jorge ?? coast ?? findHero(params.cam) ?? findX3View(params.cam);
   const goHero = (h: HeroCam, light = true) => {
     player.teleport(h.x, h.z, h.yaw, h.pitch, h.y);
     updateSections(true);
@@ -440,7 +464,7 @@ async function boot(): Promise<void> {
     }
   });
   const pv = $("photo-views");
-  for (const h of [...HEROES, ...coastViews, ...jorgeViews, ...evaViews]) {
+  for (const h of [...HEROES, ...x3Views, ...coastViews, ...jorgeViews, ...evaViews]) {
     const b = document.createElement("button");
     b.innerHTML = "<b>" + h.id + "</b>" + h.label;
     b.title = h.note + " (" + h.photo + ")";
