@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { loadCatalogGlb } from "./catalog";
 
-export type PropPlace = { x: number; y: number; z: number; turn?: number; scale?: number };
+export type PropPlace = { x: number; y: number; z: number; turn?: number; scale?: number; potOnly?: boolean };
 
 const isSmallScreen = () => matchMedia("(max-width:700px), (max-height:500px)").matches;
 
@@ -83,6 +83,7 @@ export function addReusableProps(
       for (let i = 0; i < places.length; i++) {
         rough.getMatrixAt(i, live);
         part.setMatrixAt(i, live.clone().multiply(source.matrixWorld));
+        if (places[i].potOnly && /^(schefflera|pot-stem)/.test((source.material as THREE.Material).name)) part.setMatrixAt(i, new THREE.Matrix4().makeScale(0, 0, 0).setPosition(live.elements[12], live.elements[13], live.elements[14]));
       }
       part.computeBoundingSphere();
       part.castShadow = true;

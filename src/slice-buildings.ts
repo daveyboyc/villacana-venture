@@ -455,8 +455,8 @@ export function addProps(
         break;
       }
       case "plant_pot": {
-        plantPots.push({ x: p.x, y: groundY(p.x, p.z), z: p.z, turn: ((p.turn ?? 0) * Math.PI) / 180, scale: p.scale });
-        if (matchMedia("(max-width:700px), (max-height:500px)").matches) {
+        plantPots.push({ x: p.x, y: groundY(p.x, p.z), z: p.z, turn: ((p.turn ?? 0) * Math.PI) / 180, scale: p.scale, potOnly: p.potOnly });
+        if (!p.potOnly && matchMedia("(max-width:700px), (max-height:500px)").matches) {
           (sprites.oleander ??= []).push({ x: p.x, y: 0.45, z: p.z, scale: 0.6 });
         }
         break;

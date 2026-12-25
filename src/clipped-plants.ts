@@ -163,7 +163,7 @@ export function looseShrub(o: { width: number; depth: number; height: number; se
 /** A potted schefflera: an open, uneven bush of leaflet whorls, standing on y = 0 at the pot's soil. */
 export function scheffleraBush(o: { width: number; height: number; seed: number }): THREE.Group {
   const rng = seeded(o.seed), f = new Foliage(rng), R = o.width / 2, H = o.height;
-  const { mesh } = hull(R * 0.52, H * 0.62, R * 0.5, 2.2, rng, "#1f3a1a", 0.2);
+  const { mesh } = hull(R * 0.44, H * 0.56, R * 0.42, 2.2, rng, "#22401c", 0.3);
   mesh.position.y = H * 0.14; f.add(mesh);
   const wood = new THREE.MeshStandardMaterial({ color: "#6a5b42", roughness: 1 });
   for (let i = 0; i < 7; i++) {
@@ -173,15 +173,15 @@ export function scheffleraBush(o: { width: number; height: number; seed: number 
   }
   // Boughs of different reach give the uneven outline; each carries whorls of seven drooping leaflets.
   const boughs = Array.from({ length: 11 }, (_, i) => ({ d: new THREE.Vector3().setFromSphericalCoords(1, Math.acos(1 - 1.5 * (i + 0.5) / 11), i * 2.4 + rng()), r: 0.82 + rng() * 0.3 }));
-  const greens = ["#2f5b28", "#3d6f31", "#4c8239", "#5c9345"], dir = new THREE.Vector3();
-  for (let i = 0; i < 330; i++) {
+  const greens = ["#33622b", "#437736", "#548b3f", "#66a04c"], dir = new THREE.Vector3();
+  for (let i = 0; i < 420; i++) {
     const a = rng() * Math.PI * 2, e = Math.asin(-0.55 + rng() * 1.55); dir.setFromSphericalCoords(1, Math.PI / 2 - e, Math.PI / 2 - a);
     const near = boughs.reduce((m, b) => { const c = b.d.dot(dir); return c > m.c ? { c, r: b.r } : m; }, { c: -1, r: 1 });
-    const r = near.r * (0.62 + 0.38 * near.c ** 3) * (0.78 + rng() * 0.22);
+    const r = near.r * (0.62 + 0.42 * near.c ** 3) * (0.62 + rng() * 0.42);
     const out = new THREE.Vector3(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e));
     const at = new THREE.Vector3(out.x * R * r, H * 0.47 + out.y * H * 0.5 * r, out.z * R * r);
     const up = out.clone().add(new THREE.Vector3(0, 0.7, 0)).normalize(), side = new THREE.Vector3(up.y, -up.x, 0.01).normalize(), other = new THREE.Vector3().crossVectors(up, side);
-    const colour = greens[Math.min(3, Math.floor((0.25 + 0.55 * (out.y * 0.5 + 0.5) + rng() * 0.3) * 4))], turn = rng() * 6, size = 0.042 + rng() * 0.016;
+    const colour = greens[Math.min(3, Math.floor((0.25 + 0.55 * (out.y * 0.5 + 0.5) + rng() * 0.3) * 4))], turn = rng() * 6, size = 0.05 + rng() * 0.02;
     for (let k = 0; k < 7; k++) {
       const t = turn + k * Math.PI * 2 / 7, along = side.clone().multiplyScalar(Math.cos(t)).addScaledVector(other, Math.sin(t)).addScaledVector(up, -0.28);
       f.leafAlong("glossy", at, along, up, [size, size * 0.5], tone(colour, rng, 0.07));
