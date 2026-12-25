@@ -6225,7 +6225,7 @@
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
    "elena_north.json:elena-north-gateway",
-   "backdrop.json:aerial-trees"
+   "ground_plan_north_pool.json:elena-gateway-approach-paving"
   ],
   "subject": "The arched gateway at the north end of Elena"
  },
@@ -9542,8 +9542,8 @@
   "looksAtFeatures": [
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
-   "elena_north.json:elena-north-gateway",
-   "backdrop.json:aerial-trees"
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "elena_north.json:elena-north-gateway"
   ],
   "subject": "Arched gateway at the north end of Elena"
  },
@@ -9584,8 +9584,8 @@
   "looksAtFeatures": [
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
-   "elena_north.json:elena-north-gateway",
-   "backdrop.json:aerial-trees"
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "elena_north.json:elena-north-gateway"
   ],
   "subject": "Arched gateway at the north end of Elena"
  },
