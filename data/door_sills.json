@@ -30,8 +30,7 @@
         "IMG_2330.jpg": 182,
         "IMG_2261.jpg": 168
       },
-      "bearingNote": "Bearing of the door from the camera, from its compass heading plus the door's pixel offset (about 1162 px focal length). IMG_2261's heading reads about 20 deg low against both doors; only the spacing between them is used from it.",
-      "ground": 0.27
+      "bearingNote": "Bearing of the door from the camera, from its compass heading plus the door's pixel offset (about 1162 px focal length). IMG_2261's heading reads about 20 deg low against both doors; only the spacing between them is used from it."
     },
     {
       "id": "elena-bed-door-sill",
@@ -57,8 +56,7 @@
         "IMG_2330.jpg": 195,
         "IMG_2261.jpg": 179
       },
-      "bearingNote": "Bearing of the door from the camera, from its compass heading plus the door's pixel offset (about 1162 px focal length). IMG_2261's heading reads about 20 deg low against both doors; only the spacing between them is used from it.",
-      "ground": 0.27
+      "bearingNote": "Bearing of the door from the camera, from its compass heading plus the door's pixel offset (about 1162 px focal length). IMG_2261's heading reads about 20 deg low against both doors; only the spacing between them is used from it."
     }
   ],
   "omittedDoors": [
@@ -198,11 +196,11 @@
     }
   },
   "datums": {
-    "elenaSurface": 0.025,
+    "elenaSurface": 0.27,
     "daliSurface": 0.272,
     "legacyPlayerSurface": 0.06,
     "fullApron": 1.0,
     "blendApron": 2.0,
-    "note": "Local player-to-visible-surface reconciliation around these photographed outlines only. The first metre retains the mesh datum; the next two metres blend to inherited player ground. Solid house and pool interiors are excluded. Remote inherited mesh/player offsets remain unchanged; no surveyed terrain or house-floor correction is claimed."
+    "note": "Local player-to-visible-surface reconciliation around these photographed outlines only. The first metre retains the mesh datum; the next two metres blend to inherited player ground. Solid house and pool interiors are excluded. Remote inherited mesh/player offsets remain unchanged; no surveyed terrain or house-floor correction is claimed. 25 December 2026: elenaSurface raised from 0.025 to 0.27 m with the door path and lawns the two Elena sills stand on."
   }
 }
