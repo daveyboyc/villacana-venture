@@ -16,9 +16,9 @@ void main(){
     float w = exp(-dot(q, q) * 5.0);
     vec3 c = textureLod(tColor, uv, lod).rgb;
     float l = min(luma(c), 5.0);
-    // highlights count a little more so a bright sun-lit wall holds the exposure down
-    // highlights weigh much more so sunlit patches hold the exposure and the shade falls deep
-    float hw = 1.0 + 3.0 * smoothstep(0.6, 4.0, l);
+    // the pilot let sunlit walls count more and close the iris; here
+    // they count the same, so that a white wall in full sun comes out white, not grey
+    float hw = 1.0;
     // the open sky barely moves the iris: expose for the place, let the sky glow
     float sky = 1.0 - step(0.01, textureLod(tG, uv, 0.0).b);
     hw *= mix(1.0, 0.2, sky);

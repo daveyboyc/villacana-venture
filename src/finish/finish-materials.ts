@@ -1,5 +1,7 @@
 import * as THREE from "three";
-import { GROUND_BOUNCE, SUN_COLOUR, SUN_DIRECTION, SUN_INTENSITY } from "./finish-sky";
+import { surfaceTexture } from "../materials";
+import { NOISE, isPoolWater, waterPatch } from "./finish-water";
+import { GROUND_BOUNCE } from "./finish-sky";
 
 /**
  * Puts a finish over the materials a scene already has, and takes it off again. The model's own
@@ -31,6 +33,16 @@ export class Coat {
     });
   }
 
+  /** Covers only what has arrived since: a late plant without its coat would not be drawn at all. */
+  arrivals(scene: THREE.Scene): void {
+    scene.traverse((o) => {
+      const material = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+      if (!material) return;
+      if (!Array.isArray(material)) { if (!this.tags.has(material)) this.coat(material, o); return; }
+      for (const m of material) if (!this.tags.has(m)) this.coat(m, o);
+    });
+  }
+
   remove(): void {
     for (const undo of this.undo.values()) undo();
     this.undo.clear(); this.tags.clear();
@@ -50,7 +62,10 @@ export class Coat {
     m.onBeforeCompile = (shader, renderer) => { compile.call(m, shader, renderer); patch(shader as unknown as Shader); };
     m.customProgramCacheKey = () => `${tag}|${m.transparent}|${base}`;
     m.needsUpdate = true;
+    // Reflections start from the water, not from the floor under it.
+    const depthWrite = m.depthWrite; if (isPoolWater(m)) m.depthWrite = true;
     this.undo.set(m, () => {
+      m.depthWrite = depthWrite;
       if (own.compile) m.onBeforeCompile = compile; else delete (m as Partial<THREE.Material>).onBeforeCompile;
       if (own.key) m.customProgramCacheKey = key; else delete (m as Partial<THREE.Material>).customProgramCacheKey;
       m.needsUpdate = true;
@@ -95,6 +110,8 @@ const INDIRECT = /* glsl */ `
     iblIrradiance += getIBLIrradiance( geometryNormal ) * 0.55;
   #endif
   iblIrradiance += uGroundBounce * ( 0.3 - 0.25 * inverseTransformDirection( geometryNormal, viewMatrix ).y );
+  // Shade keeps a surface's own colour: cream decks and olive lawns must not turn slate and teal under the blue sky.
+  iblIrradiance = mix( iblIrradiance, dot( iblIrradiance, vec3( 0.2126, 0.7152, 0.0722 ) ) * vec3( 1.05, 1.0, 0.92 ), 0.8 ) * 1.6;
 #endif
 #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
   radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );
@@ -113,10 +130,11 @@ vec2 octEnc(vec3 n){
  * plant kind, or (for painted masonry) a plain matt white. Anything else keeps its own look.
  */
 export const surfaceTag = (m: THREE.Material, o: THREE.Object3D): string => {
-  if (m instanceof THREE.ShaderMaterial && m.uniforms.uShade && m.uniforms.uDeep) return `${PLAIN}:water`;
-  if (m instanceof THREE.MeshBasicMaterial && ((m.map?.image as { src?: string } | undefined)?.src ?? "").includes("/mosaic")) return `${PLAIN}:basin`;
+  if (isPoolWater(m)) return `${PLAIN}:water`;
+  if (m instanceof THREE.MeshBasicMaterial && !m.transparent && m.map === surfaceTexture("mosaic")) return `${PLAIN}:basin`;
   if (!(m instanceof THREE.MeshStandardMaterial) || m.transparent) return PLAIN;
   if (o.userData.afterlightLeaves) return `${PLAIN}:grown`;
+  if (o.userData.spriteKind === "grass") return `${PLAIN}:tuft`;
   if (o.userData.spriteKind || /leaves|leaf|frond|foliage/.test(`${o.name} ${m.name}`) || /^(hedge|broadleaf|feathery|pollard(-light)?$|sprout|strelitzia(-light)?$|yucca$|pine-needles|norfolk(-light)?$|eucalyptus(-light)?$)/.test(m.name)) return `${PLAIN}:leaf`;
   const picture = (m.map?.image as { src?: string } | undefined)?.src ?? "";
   if (picture.includes("/terracotta")) return `${PLAIN}:clay`;
@@ -132,20 +150,7 @@ export const surfaceTag = (m: THREE.Material, o: THREE.Object3D): string => {
 // whole material placed by hand. Here each works on the colour the model already has, so tints read from the
 // photos stay, and tile joints follow the paving picture. Left out: stains and damp the pilot painted at
 // particular walls, because this model has no record of them.
-const SURFACE = /* glsl */ `
-float hash21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
-float vnoise2(vec2 p){
-  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x), mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y);
-}
-float fbm2(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * vnoise2(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
-// the same, leaving out each octave as it gets finer than the screen can show (w = pixels, in p's units)
-float fbmSeen(vec2 p, float w){
-  float s = 0.0, a = 0.5;
-  for (int i = 0; i < 4; i++) { s += a * mix(vnoise2(p), 0.5, smoothstep(0.12, 0.4, w)); p = p * 2.03 + 7.1; w *= 2.03; a *= 0.5; }
-  return s;
-}
-float pixelMetres(vec2 p){ return max(length(dFdx(p)), length(dFdy(p))); }
+const SURFACE = /* glsl */ `${NOISE}
 vec3 reliefNormal(vec3 n, float h){
   vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, n), r2 = cross(n, sx);
   float det = dot(sx, r1);
@@ -170,15 +175,13 @@ void limewash(vec3 wp, vec3 wn, inout vec3 c, inout float rough, inout float h){
   float wall = step(abs(wn.y), 0.7);
   vec2 q = wall > 0.5 ? vec2(dot(wp.xz, normalize(vec2(-wn.z, wn.x) + 1e-5)), wp.y) : wp.xz;
   float fw = pixelMetres(q), fine = 1.0 - smoothstep(0.003, 0.01, fw);
-  float big = fbm2(q * 0.33 + 5.0), blot = fbm2(q * 0.9 + 3.7), trowel = fbmSeen(vec2(q.x * 1.7 + sin(q.y * 2.1 + q.x * 0.7) * 0.35, q.y * 2.6 + sin(q.x * 1.9) * 0.3) + 2.0, fw * 2.6);
+  float big = fbm2(q * 0.33 + 5.0), trowel = fbmSeen(vec2(q.x * 1.7 + sin(q.y * 2.1 + q.x * 0.7) * 0.35, q.y * 2.6 + sin(q.x * 1.9) * 0.3) + 2.0, fw * 2.6);
   float stroke = smoothstep(0.35, 0.75, fbmSeen(vec2(q.x * 3.2 + q.y * 1.1, q.y * 5.5 - q.x * 0.8) + 9.0, fw * 5.5));
-  float fresh = smoothstep(0.5, 0.56, fbm2(q * 0.21 + 1.7)), pits = smoothstep(0.78, 0.9, vnoise2(q * 55.0 + 7.0)) * fine;
-  c *= 0.93 + 0.12 * big;
-  c = mix(c, c * vec3(0.94, 0.91, 0.86), smoothstep(0.42, 0.72, blot) * 0.7);
-  c *= 1.0 + 0.04 * fresh;
-  c *= 1.0 - 0.1 * pits;
+  float pits = smoothstep(0.78, 0.9, vnoise2(q * 55.0 + 7.0)) * fine;
+  // The photographed walls are clean and white: relief only, no stains, wear or tint (Dave, 2026-12-24).
+  c *= 0.98 + 0.04 * big;
   rough = clamp(0.97 - 0.16 * stroke - 0.08 * trowel + 0.06 * pits, 0.55, 1.0);
-  h += 0.4 * (fbmSeen(q * 2.2 + 13.0, fw * 2.2) * 0.03 + trowel * 0.026 + stroke * 0.008) + fine * vnoise2(q * 48.0) * 0.0005 - pits * 0.0008;
+  h += 0.25 * (fbmSeen(q * 2.2 + 13.0, fw * 2.2) * 0.03 + trowel * 0.026 + stroke * 0.008) - pits * 0.0004;
 }
 void roofClay(vec3 wp, inout vec3 c, inout float rough){
   float tone = fbm2(wp.xz * 5.0 + wp.y * 3.0), lichen = smoothstep(0.52, 0.72, fbm2(wp.xz * 2.2 + wp.y));
@@ -193,65 +196,27 @@ const APPLY: Record<string, string> = {
   // the ground's own mask says which part of it is terracotta, and which pool deck
   ground: "firedClay(turned, surfaces.g, diffuseColor.rgb, roughnessFactor, relief); roughnessFactor = mix(roughnessFactor, 0.62 + 0.25 * vnoise2(m * 3.0), surfaces.r);",
   lime: "limewash(wp, wn, diffuseColor.rgb, roughnessFactor, relief);",
+  // tufts take the lawn's light, or they glow against it
+  tuft: "diffuseColor.rgb *= vec3(0.42, 0.4, 0.42); normal = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);",
   roof: "roofClay(wp, diffuseColor.rgb, roughnessFactor);",
   leaf: "float green = smoothstep(1.0, 1.25, diffuseColor.g / max(max(diffuseColor.r, diffuseColor.b), 1e-3)); diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(0.78, 0.86, 0.8), vec3(1.2, 1.12, 0.9), vnoise2(wp.xz * 2.7 + wp.y * 1.9)), green);",
 };
 APPLY.grown = APPLY.leaf;
+// White walls stay white: clean, faintly cool shade and creamy sun, as photographed (IMG_2204, IMG_2330).
+const WHITE = /* glsl */ `
+  const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+  // only where the surface itself is pale: a cypress or cactus in the same plaster picture keeps its green
+  float most = max(max(diffuseColor.r, diffuseColor.g), diffuseColor.b), least = min(min(diffuseColor.r, diffuseColor.g), diffuseColor.b);
+  float pale = smoothstep(0.3, 0.5, most) * smoothstep(0.6, 0.75, least / max(most, 1e-3));
+  reflectedLight.indirectDiffuse = mix(reflectedLight.indirectDiffuse, dot(reflectedLight.indirectDiffuse, LUMA) * vec3(0.97, 1.0, 1.05), 0.9 * pale) * (1.0 + 0.32 * pale);
+  reflectedLight.directDiffuse = mix(reflectedLight.directDiffuse, dot(reflectedLight.directDiffuse, LUMA) * vec3(1.06, 1.0, 0.88), 0.65 * pale);
+`;
 // Sunlight coming through a leaf from behind (the pilot's thin-leaf translucency).
 const THROUGH = /* glsl */ `
 #if NUM_DIR_LIGHTS > 0
   reflectedLight.directDiffuse += green * diffuseColor.rgb * vec3(1.05, 1.15, 0.55) * directionalLights[0].color * g_sunVis * max(dot(-normal, directionalLights[0].direction), 0.0) * 0.75 * RECIPROCAL_PI;
 #endif
 `;
-
-// The pilot's pool water (surfaces.ts `water`): wind ripples, wandering caustics, a reflection of the low sky
-// and the sunlit house fronts, and sun glints. Colour, depth and outline stay the model's own.
-const WATER_NOISE = /* glsl */ `
-float hash21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
-float vnoise2(vec2 p){
-  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x), mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y);
-}
-float fbm2(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * vnoise2(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
-float ripple(vec2 p, float t){
-  return sin(dot(p, vec2(0.9, 0.45)) * 1.7 + t * 0.9) * 0.004 + (fbm2(p * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02
-    + (fbm2(p * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
-}
-float ridge(vec2 p){ return 1.0 - abs(vnoise2(p) * 2.0 - 1.0); }
-float caustic(vec2 p, float t){
-  vec2 w = vec2(fbm2(p * 0.7 + vec2(t * 0.11, 0.0)), fbm2(p * 0.7 + vec2(3.7, t * 0.09))) * 1.6;
-  return pow(ridge(p * 1.1 + w + t * 0.05), 5.0) * 0.65 + pow(ridge(p * 2.3 - w * 0.8 + 5.1 - t * 0.07), 6.0) * 0.35;
-}
-`;
-const WATER = /* glsl */ `
-  float fw = max(length(dFdx(p)), length(dFdy(p))), near = 1.0 - smoothstep(0.012, 0.06, fw);
-  float h0 = ripple(p, uTime);
-  vec3 wave = normalize(vec3(-(ripple(p + vec2(0.03, 0.0), uTime) - h0) / 0.03 * 2.2 * mix(0.1, 1.0, near), 1.0, -(ripple(p + vec2(0.0, 0.03), uTime) - h0) / 0.03 * 2.2 * mix(0.1, 1.0, near)));
-  vec3 bent = refract(-v, vec3(0.0, 1.0, 0.0), 1.0 / 1.33);
-  vec2 floorAt = p + bent.xz / max(-bent.y, 0.25) * mix(0.3, 1.1, depth);
-  float light = caustic(floorAt * 1.6, uTime) * (1.0 - smoothstep(0.03, 0.2, fw * 1.6));
-  // red goes first with depth, then green
-  vec3 body = mix(uShallow, uDeep, depth) * mix(vec3(0.62, 0.8, 0.85), vec3(0.12, 0.42, 0.62), depth) * (0.6 + 0.6 * light);
-  float F = 0.02 + 0.98 * pow(1.0 - clamp(dot(v, wave), 0.0, 1.0), 5.0);
-  vec3 back = reflect(-v, wave);
-  float up = max(back.y, 0.0), around = atan(back.z, back.x);
-  // fronts seen with the sun behind the viewer are lit; those against it are in blue shade
-  float lit = smoothstep(0.3, -0.5, dot(normalize(SUN_FROM.xz), normalize(back.xz)));
-  vec3 sky = mix(mix(vec3(1.0, 0.66, 0.4), vec3(0.78, 0.8, 0.82), lit), vec3(0.3, 0.42, 0.72), smoothstep(0.03, 0.4, up)) * 0.8;
-  vec3 fronts = mix(vec3(0.4, 0.46, 0.58), vec3(0.95, 0.86, 0.74), lit) * (0.82 + 0.18 * vnoise2(vec2(around * 14.0, 0.0)));
-  body = body * (1.0 - 0.6 * F) + mix(sky, fronts, 1.0 - smoothstep(0.15, 0.2, up)) * SUN_POWER * 0.1 * F;
-  float crest = vnoise2(p * 6.0 + vec2(uTime * 0.7, -uTime * 0.5)) * vnoise2(p * 9.5 - vec2(uTime * 0.4, uTime * 0.6));
-  float spark = smoothstep(0.6, 0.7, crest) * smoothstep(0.66, 0.8, vnoise2(p * 17.0 + vec2(-uTime * 0.9, uTime * 0.8))) * (1.0 - smoothstep(0.03, 0.09, fw));
-  float graze = 1.0 - abs(v.y), sunward = 0.6 + 0.4 * max(dot(normalize(SUN_FROM.xz), normalize(-v.xz)), 0.0);
-  body += SUN_LIGHT * vec3(1.0, 0.72, 0.36) * spark * (0.5 + 2.2 * graze * graze) * 0.8 * sunward;
-  gl_FragColor = vec4(body, clamp(mix(0.72, 0.94, depth) + F, 0.0, 1.0));
-`;
-const glsl = (v: THREE.Vector3 | THREE.Color): string => `vec3(${v.toArray().slice(0, 3).map((n) => n.toFixed(5)).join(", ")})`;
-const waterPatch: Patch = (s) => {
-  s.fragmentShader = atEnd(OUT + s.fragmentShader
-    .replace("void main() {", `#define SUN_LIGHT ${glsl(SUN_COLOUR.clone().multiplyScalar(SUN_INTENSITY))}\n#define SUN_POWER ${SUN_INTENSITY.toFixed(3)}\n#define SUN_FROM ${glsl(SUN_DIRECTION)}\n${WATER_NOISE}\nvoid main() {`)
-    .replace("#include <tonemapping_fragment>", `${WATER}\n#include <tonemapping_fragment>`), "gNormal = vec4(0.0);");
-};
 
 /** Lights a material as Afterlight does, and writes the normal, roughness and sun visibility its passes read. */
 export const afterlightPatch = (m: THREE.Material, tag: string = PLAIN): Patch | null => {
@@ -260,21 +225,22 @@ export const afterlightPatch = (m: THREE.Material, tag: string = PLAIN): Patch |
   if (!(m instanceof THREE.MeshStandardMaterial)) {
     // Unlit pieces and water. Blended pieces write nothing, so what lies behind them keeps its values.
     const g = m.transparent ? "vec4(0.0)" : "vec4(0.0, 0.0, 1.0, 0.0)";
-    // Pool tiles are drawn unlit in their daylight colour: bring them down to this light.
-    const dusk = tag === `${PLAIN}:basin` ? "gl_FragColor.rgb *= vec3(0.5, 0.52, 0.56); " : "";
-    return (s) => { s.fragmentShader = atEnd(OUT + s.fragmentShader, `${dusk}gNormal = ${g};`); };
+    // Pool tiles are unlit in the model: dim them to evening shade.
+    const dim = tag === `${PLAIN}:basin` ? "gl_FragColor.rgb *= vec3(0.42, 0.44, 0.48);" : "";
+    return (s) => { s.fragmentShader = atEnd(OUT + s.fragmentShader, `${dim} gNormal = ${g};`); };
   }
   const surface = tag.split(":")[1], leafy = surface === "leaf" || surface === "grown";
   return (s) => {
     if (surface) {
       s.fragmentShader = s.fragmentShader
         .replace("void main() {", `${SURFACE}\nvoid main() {`)
-        .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${WORLD}\n${APPLY[surface]}\n${leafy || surface === "roof" ? "" : "normal = reliefNormal(normal, relief);"}`);
+        .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${WORLD}\n${APPLY[surface]}\n${leafy || surface === "roof" || surface === "tuft" ? "" : "normal = reliefNormal(normal, relief);"}`);
       if (surface === "leaf") {
         s.vertexShader = s.vertexShader.replace("void main() {", "attribute float aCard;\nvarying float vCard;\nvoid main() {\n  vCard = aCard;");
         s.fragmentShader = s.fragmentShader.replace("void main() {", "varying float vCard;\nvoid main() {\n  if (length(vViewPosition) < vCard) discard;");
       }
       if (leafy) s.fragmentShader = s.fragmentShader.replace("#include <lights_fragment_end>", `#include <lights_fragment_end>\n${THROUGH}`);
+      if (surface === "lime") s.fragmentShader = s.fragmentShader.replace("#include <lights_fragment_end>", `#include <lights_fragment_end>\n${WHITE}`);
       // grown leaves carry the rounded normal of the plant they sit on, whichever side is seen
       if (surface === "grown") s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_begin>", "#include <normal_fragment_begin>\nnormal *= faceDirection;");
     }

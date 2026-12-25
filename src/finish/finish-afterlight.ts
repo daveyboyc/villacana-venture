@@ -5,6 +5,8 @@ import { CompositePass } from "./finish-composite";
 import { ExposurePass } from "./finish-exposure";
 import { Coat, SHADOW_SHAPE, afterlightPatch, surfaceTag } from "./finish-materials";
 import { GrownLeaves } from "./finish-leaves";
+import { ReflectPass, noReflection } from "./finish-reflect";
+import { WATER_SHADOW } from "./finish-water";
 import { GoldenSky, SUN_COLOUR, SUN_DIRECTION, SUN_INTENSITY } from "./finish-sky";
 
 /** False when the browser cannot draw to half-float targets. */
@@ -21,6 +23,7 @@ export class Afterlight {
   private leaves: GrownLeaves;
   private target!: THREE.WebGLRenderTarget;
   private ao: AOPass | null = null;
+  private reflect: ReflectPass | null = null;
   private bloom!: BloomPass;
   private composite!: CompositePass;
   private exposure = new ExposurePass();
@@ -54,6 +57,8 @@ export class Afterlight {
     this.target = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, count: 2, samples: this.phone ? 2 : 4, depthTexture: depth, generateMipmaps: false });
     this.ao?.dispose();
     this.ao = this.phone ? null : new AOPass(Math.round(w / 2), Math.round(h / 2));
+    this.reflect?.dispose();
+    this.reflect = this.phone ? null : new ReflectPass(Math.round(w / 2), Math.round(h / 2));
     if (this.bloom) { this.bloom.resize(w, h); this.composite.resize(w, h); }
     else { this.bloom = new BloomPass(w, h); this.composite = new CompositePass(w, h); }
     this.exposure.reset();
@@ -63,7 +68,7 @@ export class Afterlight {
   render(camera: THREE.PerspectiveCamera, draw: THREE.WebGLRenderer["render"]): void {
     const { renderer, scene, sun, fill } = this, shadow = sun.shadow, box = shadow.camera;
     this.fit();
-    if (this.frame++ % 10 === 0) { this.leaves.gather(scene); this.coat.apply(scene); }
+    if (this.frame++ % 10 === 0) { this.leaves.gather(scene); this.coat.apply(scene); } else this.coat.arrivals(scene);
     this.leaves.follow(camera);
     const daylight = {
       position: sun.position.clone(), target: sun.target.position.clone(), colour: sun.color.clone(), power: sun.intensity,
@@ -81,6 +86,7 @@ export class Afterlight {
     shadow.bias = -0.05 / 799; shadow.normalBias = texel * 2.6;
     SHADOW_SHAPE.value.x = 799; SHADOW_SHAPE.value.y = texel;
     fill.intensity = 0;
+    WATER_SHADOW.map.value = shadow.map?.texture ?? null; WATER_SHADOW.on.value = shadow.map ? 1 : 0; WATER_SHADOW.matrix.value = shadow.matrix;
     scene.fog = null; scene.background = null; scene.environment = this.sky.environment; scene.environmentIntensity = 1;
     if (dome) dome.visible = false;
     this.sky.dome.visible = true;
@@ -93,7 +99,8 @@ export class Afterlight {
       draw.call(renderer, scene, camera);
       const g = this.target.textures[1], now = performance.now();
       if (this.ao) this.ao.render(renderer, camera, this.target.depthTexture!, g, THREE.MathUtils.clamp(camera.position.distanceTo(daylight.target) * 0.025, 1.1, 4));
-      this.composite.mergeInputs(renderer, this.target.textures[0], g, this.ao?.rt.texture ?? null);
+      this.reflect?.render(renderer, camera, this.target.textures[0], this.target.depthTexture!, g);
+      this.composite.mergeInputs(renderer, this.target.textures[0], g, this.ao?.rt.texture ?? null, this.reflect?.rt.texture ?? noReflection);
       const hdr = this.composite.merged.texture;
       this.bloom.render(renderer, hdr, this.width, this.height);
       this.exposure.render(renderer, hdr, this.width, this.height, Math.min(0.5, (now - this.last) / 1000), g);
@@ -102,7 +109,7 @@ export class Afterlight {
       this.sunUV.set(at.x * 0.5 + 0.5, at.y * 0.5 + 0.5, camera.getWorldDirection(new THREE.Vector3()).dot(SUN_DIRECTION) > 0 && Math.abs(at.x) < 0.98 && Math.abs(at.y) < 0.98 ? 1 : 0);
       // From above it is nearly all roofs and ground, which a sun this low only grazes: open up as the view tilts down.
       const down = THREE.MathUtils.smoothstep(-camera.getWorldDirection(new THREE.Vector3()).y, 0.25, 0.8);
-      this.composite.finish(renderer, this.bloom.output, this.exposure.texture, g, this.sunUV, this.flare, 0.3 + 0.9 * down);
+      this.composite.finish(renderer, this.bloom.output, this.exposure.texture, g, this.sunUV, this.flare, 0.6 + 0.4 * down);
     } finally {
       renderer.setRenderTarget(null);
       sun.position.copy(daylight.position); sun.target.position.copy(daylight.target);

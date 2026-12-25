@@ -19,9 +19,9 @@ does that job, and its colours show which surface is which.
 It changes only how materials compile and what light falls on them, and is undone when switched off. It
 never changes shapes, heights, collision or data. It borrows the scene for one frame at a time
 and hands its sun, sky and light back. Its passes come from the pilot (#377 at `3882769`): soft shadows,
-occlusion, bloom, auto exposure, film curve, sun flare. Left out: the pilot's reflections, light shafts,
-lens distortion, grain, and its own scenery. The sun is 16 degrees up instead of the
-pilot's 7.5, because Inspect looks down on roofs and ground that a lower sun barely lights.
+occlusion, bloom, auto exposure, film curve, sun flare, and reflections on the pools. Left out: light shafts,
+lens distortion, grain, and its own scenery. The sun is 15 degrees up, as in the pilot's own north pool view
+rather than its usual 7.5, because Inspect looks down on roofs and ground that a lower sun barely lights.
 
 ### Surfaces and leaves
 
@@ -30,11 +30,11 @@ picture, plant kind, or plain matt white) and adds the pilot's version on top of
 
 - **Terracotta**: tone varies from tile to tile, worn edges, a slight shine in the middle and dull joints,
   lined up with the joints in the paving picture. On mapped ground it follows the ground's own mask.
-- **Plaster and white masonry**: uneven limewash and shallow trowel marks. Marks finer than a pixel are left out.
+- **Plaster and white masonry**: clean and white, as photographed (Dave, 2026-12-24), with only shallow trowel
+  marks for the light to catch. No stains, wear or tint: do not bring the pilot's back.
+- **Pool water** (`finish-water.ts`, `finish-reflect.ts`): ripples, light playing on the floor, sky and sun on
+  the surface, and mirrored buildings where they are on screen. Each pool keeps its own shape, level and blues.
 - **Clay roofs**: tone and lichen.
-- **Pool water**: the pilot's ripples, moving light on the floor, low sky and house fronts mirrored in it, and sun
-  glints. Depth, colour and outline are the model's; the unlit pool tiles are dimmed to match. The mirrored fronts are
-  a general warm band, not the actual houses, and no shadows fall on the water.
 - **Leaves**: varied greens, and low sun shining through them.
 
 `finish-leaves.ts` also covers the nearest modelled hedges, broadleaf, spreading and pollarded trees in small
@@ -44,7 +44,7 @@ It marks which corners belong to cards with an extra `aCard` attribute, which on
 Not brought over: stains and damp the pilot painted on particular walls (this model has no record of them),
 its hand-placed planting, and leaves on tall pines and eucalyptus. Garden walls keep the shapes they have.
 
-Phones get the surfaces but not the added leaves, because they draw plants as flat pictures. Phones render fewer pixels and no occlusion pass. If a browser cannot run Afterlight, the button is
+Phones get the surfaces but not the added leaves, because they draw plants as flat pictures. Phones render fewer pixels, no occlusion pass and only the sky on the water. If a browser cannot run Afterlight, the button is
 disabled and Details stays. Afterlight Roam uses it too, at the starts drawn from the 3D map (`shared.html`). Play and exports are unaffected.
 
 `node scripts/test_finishes_browser.cjs` (after `npm run build`) checks the switch. Afterlight is a way of
