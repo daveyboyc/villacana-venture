@@ -295,7 +295,7 @@
       "id": "paths-drawn-above-ground",
       "area": "middle-pool",
       "kind": "placement",
-      "description": "25 December 2026: measured by casting rays down through the finished scene at the middle pool. Lane and path surfaces are drawn 0.27-0.29 m over their surveyed ground (roadHeight and the ribbon height in src/boundaries.ts), while lawns, patios and pool decks lie on it. IMG_2713 and IMG_2332 show the path about level with the pool deck, so paths stand about a quarter of a metre too high beside open ground here, and probably resort-wide. Many street files share the 0.27 m value, so it needs its own task with a check of every lane.",
+      "description": "25 December 2026: measured by casting rays down through the finished scene at the middle pool. Lane and path surfaces are drawn 0.27-0.29 m over their surveyed ground (roadHeight and the ribbon height in src/boundaries.ts), while lawns, patios and pool decks lie on it. IMG_2713 and IMG_2332 show the path about level with the pool deck, so paths stand about a quarter of a metre too high beside open ground here, and probably resort-wide. Many street files share the 0.27 m value, so it needs its own task with a check of every lane. Closed for the middle pool's own paths later the same day (data/lane_levels.json lowers them 0.21 m and blends back at the gates); still open for every other lane, one area at a time.",
       "sources": [
         "IMG_2713.jpg",
         "IMG_2332.jpg"
