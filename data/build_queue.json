@@ -593,6 +593,39 @@
       "notes": "Built: data/raised_terraces.json, src/raised-terraces.ts, docs/RAISED_TERRACES.md. Stair placed by a camera fit of IMG_2204 against the pool ring (bearing checked in IMG_2206); about 2.3 m from the survey centre."
     },
     {
+      "id": "middle-pool-ground-levels",
+      "area": "middle-pool",
+      "priority": 1,
+      "kind": "levels",
+      "title": "Middle pool: ground levels against the laser survey, and the beds beside the south-west steps",
+      "photos": [
+        "IMG_2333.jpg",
+        "IMG_2711.jpg",
+        "IMG_2712.jpg",
+        "IMG_2245.jpg",
+        "IMG_2246.jpg"
+      ],
+      "build": "Compare every ground point at the middle pool with the 2020-21 laser survey and remove what the photos and the survey do not show: the pit south-east of the steps and the trough at the north patios. Put the oleander bed on the upper level north-west of the steps, build the walled hedge on the other side of the ramp, and lower the west planter to its photographed height.",
+      "avoid": "No change to house or pool footprints, lanes, the photographed flights or Walk. Rewrite only the middle pool's part of data/terrain.json.",
+      "accept": [
+        "Ground within 0.05 m of the smoothed survey outside photographed steps",
+        "Structure signed off by a reviewer subagent in Inspect"
+      ],
+      "features": [
+        "raised_terraces.json:middle-pool-oleander-bed",
+        "raised_terraces.json:middle-pool-sw-hedge-bed",
+        "raised_terraces.json:middle-pool-north-terrace",
+        "raised_terraces.json:middle-pool-curved-hedge-patio",
+        "middle_pool.json:middle-pool-west-planter",
+        "middle_pool_north.json:middle-pool-north-planter-cap"
+      ],
+      "dependsOn": [
+        "middle-pool-raised-patios"
+      ],
+      "status": "in-progress",
+      "owner": "Claude"
+    },
+    {
       "id": "middle-pool-raised-patios",
       "area": "middle-pool",
       "priority": 3,

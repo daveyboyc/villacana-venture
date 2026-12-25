@@ -295,243 +295,122 @@
    }
   },
   {
-   "id": "middle-pool-north-terrace",
-   "name": "Middle pool · bounded north raised patio",
-   "area": "middle-pool",
-   "survey": "middle-pool-north-terrace",
-   "walkable": false,
-   "base": [
-    -134.0,
-    83.0
-   ],
-   "rise": 0.45,
-   "floor": "crazy-paving",
-   "face": {
-    "finish": "render",
-    "thickness": 0.18,
-    "height": 0.8,
-    "coping": {
-     "height": 0.035,
-     "overhang": 0.015
-    }
-   },
-   "outline": [
-    [
-     -134.0,
-     83.0
+    "id": "middle-pool-north-terrace",
+    "name": "Middle pool · bounded north raised patio",
+    "area": "middle-pool",
+    "survey": "middle-pool-north-terrace",
+    "walkable": false,
+    "base": [-130.0, 83.6],
+    "rise": 0.45,
+    "floor": "crazy-paving",
+    "face": {"finish": "render", "thickness": 0.18, "height": 0.8, "coping": {"height": 0.035, "overhang": 0.015}},
+    "outline": [
+     [-134.0, 83.0],
+     [-126.3, 82.1],
+     [-126.55, 80.2],
+     [-134.25, 81.1]
     ],
-    [
-     -126.3,
-     82.1
-    ],
-    [
-     -126.55,
-     80.2
-    ],
-    [
-     -134.25,
-     81.1
-    ]
-   ],
-   "edges": [
-    {
-     "kind": "face",
-     "note": "Photo-supported visible face; curvature and exact extent estimated"
-    },
-    {
-     "kind": "end",
-     "note": "Untraced floor cut end, not a photographed enclosing wall"
-    },
-    {
-     "kind": "end",
-     "note": "Untraced floor cut end, not a photographed enclosing wall"
-    },
-    {
-     "kind": "end",
-     "note": "Untraced floor cut end, not a photographed enclosing wall"
-    }
-   ],
-   "openings": [],
-   "planting": {
     "edges": [
-     0
+     {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}
     ],
-    "inset": 0.55,
-    "kind": "hedge"
+    "openings": [],
+    "planting": {"edges": [0], "inset": 0.55, "kind": "hedge"},
+    "evidence": ["IMG_2193.jpg", "IMG_2194.jpg"],
+    "trust": "Photo-supported: north patio behind a white rendered face and clipped hedge, with umbrella and north-row houses behind; the white face stops west of the grass opening visible in IMG_2194. Estimated: +0.45 m floor within low-confidence survey 0.3-0.6 m, independent 0.8 m wall top, 7.75 m visible face and bounded 1.9 m floor depth, approximately +-2 m placement against the aerial north courtyard gap and registry front. Ends/back are plain untraced floor cuts, not claimed enclosure walls; no stair or private gate is inferred.",
+    "ground": "survey"
    },
-   "evidence": [
-    "IMG_2193.jpg",
-    "IMG_2194.jpg"
-   ],
-   "trust": "Photo-supported: north patio behind a white rendered face and clipped hedge, with umbrella and north-row houses behind; the white face stops west of the grass opening visible in IMG_2194. Estimated: +0.45 m floor within low-confidence survey 0.3-0.6 m, independent 0.8 m wall top, 7.75 m visible face and bounded 1.9 m floor depth, approximately +-2 m placement against the aerial north courtyard gap and registry front. Ends/back are plain untraced floor cuts, not claimed enclosure walls; no stair or private gate is inferred."
-  },
   {
-   "id": "middle-pool-oleander-bed",
-   "name": "Middle pool · shallow oleander bed beside patio",
-   "area": "middle-pool",
-   "survey": "middle-pool-patio-beds",
-   "walkable": false,
-   "base": [
-    -134.8,
-    105.25
-   ],
-   "rise": 0.2,
-   "floor": "soil",
-   "face": {
-    "finish": "render",
-    "thickness": 0.18,
-    "height": 0.2,
-    "coping": {
-     "height": 0.035,
-     "overhang": 0.015
-    }
-   },
-   "outline": [
-    [
-     -134.8,
-     105.25
+    "id": "middle-pool-oleander-bed",
+    "name": "Middle pool · shallow oleander bed beside patio",
+    "area": "middle-pool",
+    "survey": "middle-pool-patio-beds",
+    "walkable": false,
+    "base": [-138.39, 100.89],
+    "rise": 0.2,
+    "floor": "soil",
+    "face": {"finish": "render", "thickness": 0.18, "height": 0.2, "coping": {"height": 0.035, "overhang": 0.015}},
+    "outline": [
+     [-136.69, 99.86],
+     [-138.81, 101.15],
+     [-139.32, 100.32],
+     [-137.2, 99.03]
     ],
-    [
-     -130.6,
-     102.7
-    ],
-    [
-     -131.15,
-     101.8
-    ],
-    [
-     -135.35,
-     104.35
-    ]
-   ],
-   "edges": [
-    {
-     "kind": "face",
-     "note": "Photo-supported visible face; curvature and exact extent estimated"
-    },
-    {
-     "kind": "end",
-     "note": "Untraced floor cut end, not a photographed enclosing wall"
-    },
-    {
-     "kind": "end",
-     "note": "Untraced floor cut end, not a photographed enclosing wall"
-    },
-    {
-     "kind": "end",
-     "note": "Untraced floor cut end, not a photographed enclosing wall"
-    }
-   ],
-   "openings": [],
-   "planting": {
     "edges": [
-     0
+     {"kind": "face", "note": "Photo-supported kerb along the lane; straight here, position along the steps' frame estimated"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}
     ],
-    "inset": 0.55,
-    "kind": "oleander"
+    "openings": [],
+    "planting": {"edges": [0], "inset": 0.55, "kind": "oleander"},
+    "evidence": ["IMG_2246.jpg", "IMG_2247.jpg", "IMG_2711.jpg", "IMG_2712.jpg", "IMG_2333.jpg", "IMG_2245.jpg"],
+    "trust": "Photo-supported: the kerbed oleander bed runs up the north-west side of the lane beside the three stone steps, on the upper level, from the end of the west planter to the gate (right of the steps going up in IMG_2333, left going down in IMG_2711 and IMG_2712, seen from across the pool in IMG_2245). Until 25 December 2026 it was built on the other side of the lane at pool level. Kerb and soil 0.1-0.3 m over the lane at the gate; the laser survey reads this ground at 0.75-0.98 m. Estimated: the position along the steps' frame (about 1 m), the 1 m depth and the untraced back edge toward the crazy-paved patio.",
+    "ground": "survey"
    },
-   "evidence": [
-    "IMG_2246.jpg",
-    "IMG_2247.jpg"
-   ],
-   "trust": "Photo-supported: narrow oleander soil bed with low rounded white kerb beside crazy paving and terracotta paving; raised bed top is near adjacent patio level. Estimated: 0.2 m soil/kerb height within low-confidence survey 0.1-0.3 m (visible kerb about 0.15-0.2 m), 4.9 m face, 1.05 m bed depth, approximately +-2 m placement in the aerial south-west triangular garden. Only visible outer kerb receives coping; other ends/back are untraced bounded plain soil cuts, not invented private walls. No patio boundary or gate behind foliage inferred."
-  },
   {
-   "id": "middle-pool-curved-hedge-patio",
-   "name": "Middle pool · short uncertain curved hedge patio",
-   "area": "middle-pool",
-   "survey": "middle-pool-patio-beds",
-   "walkable": false,
-   "base": [
-    -125.0,
-    81.3
-   ],
-   "rise": 0.2,
-   "floor": "crazy-paving",
-   "face": {
-    "finish": "render",
-    "thickness": 0.18,
-    "height": 0.4,
-    "coping": {
-     "height": 0.035,
-     "overhang": 0.015
-    }
-   },
-   "outline": [
-    [
-     -125.0,
-     81.3
+    "id": "middle-pool-curved-hedge-patio",
+    "name": "Middle pool · short uncertain curved hedge patio",
+    "area": "middle-pool",
+    "survey": "middle-pool-patio-beds",
+    "walkable": false,
+    "base": [-125.0, 81.3],
+    "rise": 0.2,
+    "floor": "crazy-paving",
+    "face": {"finish": "render", "thickness": 0.18, "height": 0.4, "coping": {"height": 0.035, "overhang": 0.015}},
+    "outline": [
+     [-125.0, 81.3],
+     [-123.8, 81.1],
+     [-122.7, 80.7],
+     [-121.65, 80.15],
+     [-120.8, 79.55],
+     [-121.7, 78.3],
+     [-125.35, 79.8]
     ],
-    [
-     -123.8,
-     81.1
-    ],
-    [
-     -122.7,
-     80.7
-    ],
-    [
-     -121.65,
-     80.15
-    ],
-    [
-     -120.8,
-     79.55
-    ],
-    [
-     -121.7,
-     78.3
-    ],
-    [
-     -125.35,
-     79.8
-    ]
-   ],
-   "edges": [
-    {
-     "kind": "face",
-     "note": "Photo-supported visible face; curvature and exact extent estimated"
-    },
-    {
-     "kind": "face",
-     "note": "Photo-supported visible face; curvature and exact extent estimated"
-    },
-    {
-     "kind": "face",
-     "note": "Photo-supported visible face; curvature and exact extent estimated"
-    },
-    {
-     "kind": "face",
-     "note": "Photo-supported visible face; curvature and exact extent estimated"
-    },
-    {
-     "kind": "end",
-     "note": "Untraced floor cut end, not a photographed enclosing wall"
-    },
-    {
-     "kind": "end",
-     "note": "Untraced floor cut end, not a photographed enclosing wall"
-    },
-    {
-     "kind": "end",
-     "note": "Untraced floor cut end, not a photographed enclosing wall"
-    }
-   ],
-   "openings": [],
-   "planting": {
     "edges": [
-     0,
-     1,
-     2,
-     3
+     {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"},
+     {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"},
+     {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"},
+     {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}
     ],
-    "inset": 0.55,
-    "kind": "hedge"
+    "openings": [],
+    "planting": {"edges": [0, 1, 2, 3], "inset": 0.55, "kind": "hedge"},
+    "evidence": ["IMG_2341.jpg"],
+    "trust": "Photo-supported: low curving white rendered hedge wall with patio/grass behind at about the bed top. Estimated: +0.2 m floor within low-confidence survey 0.1-0.3 m, 0.4 m wall top within visible 0.35-0.45 m range and only 4.6 m of curved face. Placement in the north-east courtyard is uncertain (about +-4 m): the IMG_2341 camera GPS is +-47 m and cannot locate this wall; north-row fronts, heading and aerial path/lawn band only suggest this position. Untraced back/ends are plain bounded floor cuts, not a long continuous boundary, and this fragment does not establish a connection to the north patio. No access inferred.",
+    "ground": "survey"
    },
-   "evidence": [
-    "IMG_2341.jpg"
-   ],
-   "trust": "Photo-supported: low curving white rendered hedge wall with patio/grass behind at about the bed top. Estimated: +0.2 m floor within low-confidence survey 0.1-0.3 m, 0.4 m wall top within visible 0.35-0.45 m range and only 4.6 m of curved face. Placement in the north-east courtyard is uncertain (about +-4 m): the IMG_2341 camera GPS is +-47 m and cannot locate this wall; north-row fronts, heading and aerial path/lawn band only suggest this position. Untraced back/ends are plain bounded floor cuts, not a long continuous boundary, and this fragment does not establish a connection to the north patio. No access inferred."
-  }
+   {
+    "id": "middle-pool-sw-hedge-bed",
+    "name": "Middle pool · walled hedge beside the south-west ramp",
+    "area": "middle-pool",
+    "survey": "middle-pool-sw-hedge-bed",
+    "walkable": false,
+    "base": [-135.06, 100.78],
+    "rise": 0.45,
+    "floor": "soil",
+    "face": {"finish": "render", "thickness": 0.18, "height": 0.45, "coping": {"height": 0.035, "overhang": 0.015}},
+    "outline": [
+     [-134.84, 101.14],
+     [-136.76, 102.31],
+     [-136.23, 103.18],
+     [-134.31, 102.02]
+    ],
+    "edges": [
+     {"kind": "face", "note": "Photo-supported kerb along the lane; straight here, position along the steps' frame estimated"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}
+    ],
+    "openings": [],
+    "planting": {"edges": [0], "inset": 0.5, "kind": "hedge", "form": "clipped", "height": 1.5, "depth": 0.8},
+    "evidence": ["IMG_2333.jpg", "IMG_2711.jpg", "IMG_2712.jpg"],
+    "trust": "Photo-supported: a low white wall with a level top and a tall hibiscus hedge behind it stands along the south-east side of the ramp; the wall is about knee height at the foot and runs out to nothing where the ramp has climbed to its top (IMG_2333, IMG_2711, IMG_2712). The bed stands 0.35-0.55 m above the paving at the foot; the laser survey reads the garden behind at 0.6-0.75 m. Estimated: its position beside the ramp (about 1 m), 2.25 m length and 1 m depth. Untraced: the garden behind and the hedge's course round toward the lane to Calle Silvia.",
+    "ground": "survey"
+   }
  ]
 }

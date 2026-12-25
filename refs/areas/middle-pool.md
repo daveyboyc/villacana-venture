@@ -25,6 +25,7 @@ The clover-shaped middle pool courtyard, entered through arched white gateways o
 - Laser survey ground 2026-10-24: the south-west and north white steps keep their surveyed rises (0.53, 0.52 m); their feet are 0.16 and 0.40 m above the deck. Elena south falls about 0.35 m over 15 m to the gate, which the photos read as level. The oleander bed fragment stands where the survey climbs 0.3 m towards Calle Eva; its +-2 m placement may be off.
 - 24 October outdoor Silvia path: full IMG_2189/2334 show plain worn terracotta squares, four straight columns and broad grey mortar; the decorated square-insert paving belongs inside the tunnel. Existing lane visual surface continues to the provisional side approach, with a plain overlay to the estimated arch threshold. Pool-side irregular stone/grate retained. Continuation endpoints, threshold and gate/tunnel association remain estimated; no registry, route, terrain, collision or structural placement change. See docs/reviews/silvia-outdoor-path/.
 - 13 November photo detail pass: IMG_2679 resolves two parallel swan-neck shower posts beside the east life ring (overlapping in IMG_2193/2194); IMG_2332/2713 distinguish a dark concentric slotted cover on the west crazy-paved path from a pale deck access cap. Bounded Details fittings and east-leaf scrollwork added with estimated dimensions and approximately 1 m anchor uncertainty. Pool/deck rings and terrain retained; source/form review is separate from unresolved placement approval.
+- 25 December 2026 ground levels (Dave asked for correct levels first): every 2 m ground point was compared with the 2020-21 laser survey. A pit up to 0.7 m deep south-east of the steps and a 0.3 m trough at the north patios came from the terrain generator holding raised beds near a pool at deck level, and from the oleander bed standing on the wrong side of the lane. IMG_2333, IMG_2711, IMG_2712 and IMG_2245 put that bed on the upper level north-west of the steps; it was moved there, and the walled hedge on the ramp's other side was added. The west planter's top was lowered from 0.8 to 0.6 m and its north end to 0.4 m, read through solved cameras (IMG_2245, IMG_2711). Still open: the crazy-paved patio behind the oleander bed (IMG_2246) and the hedge's course toward Calle Silvia.
 
 ## Read first
 
@@ -45,9 +46,10 @@ Ground and floor levels read from the photos, from `data/levels_survey.json` (se
 - `middle-pool-sw-rise` (steps): 0.45-0.55 m above the middle pool courtyard, high confidence at (-135, 101) ±3 m. Model: **built**, task `middle-pool-sw-steps`. Three rough stone steps with a steep terracotta ramp of 1.5-2 m beside them, from the courtyard's crazy paving up to the south-west lane; the lane climbs a little more to the gateway 8-10 m on, then is level. This is the same 0.5 m western rise as Cervantes. Built: the terrain foot line follows the back of the planter to the bottom step (local run 2.4 m, data/terrain.json) and data/middle_pool_steps.json adds the three steps beside the ramp. (IMG_2333.jpg, IMG_2331.jpg, IMG_2245.jpg)
 - `middle-pool-nw-rise` (steps): 0.3-0.55 m above the path between the planter and the pool fence, medium confidence at (-138.5, 88.5) ±3 m. Model: **built**, task `middle-pool-north-entrance`. Read by Claude on 15 October after Dave pointed out the missing slopes. IMG_2332: looking north-north-west along the path between the raised planter and the pool fence, the paving rises at the planter's north end to a pergola gate and a white garden wall with a brown door; a white riser face shows under the upper paving. IMG_2331 (pin +-17 m), looking south-east down the north-west path, shows two or three white-nosed steps climbing to the right at the same corner. So the ground behind the planter is the upper (Dalí-side) level. The terrain now rises behind the planter (data/terrain.json), but the steps and the pergola gate are not built. Issue 48 source pass adds three white steps using the shared ramp-steps mechanism, following the existing 0-to-0.5 m terrain rise with tread-minus-siteY offsets only; no extra plateau. Pergola and short brown-door wall added as bounded fragments. Flight alignment and tread spacing remain estimates; final browser and image review pending. (IMG_2332.jpg, IMG_2331.jpg)
 - `middle-pool-gates-level` (level): 0-0.05 m, high confidence. Model: **built**. The courtyard is not sunk: Calle Eva runs into it with no step at the east gateway, and the crazy paving runs under the south pergola gate onto a level lane. (IMG_2340.jpg, IMG_2244.jpg, IMG_2334.jpg, IMG_2192.jpg)
-- `middle-pool-west-planter` (raised-bed): 0.7-0.9 m, medium confidence. Model: **built**. A planter, not a change of ground level: about 0.8 m, a lower stepped section of about 0.4 m at its north end, and a 0.15-0.2 m plinth step at its foot (IMG_2192). (IMG_2332.jpg, IMG_2245.jpg, IMG_2192.jpg)
+- `middle-pool-west-planter` (raised-bed): 0.5-0.65 m, medium confidence. Model: **built**. A planter, not a change of ground level: its top is 0.54-0.62 m over the deck, measured 25 December 2026 through the solved cameras of IMG_2245 and IMG_2711 (0.8 m was read by eye before), a lower stepped section of about 0.4 m at its north end, and a 0.15-0.2 m plinth step at its foot (IMG_2192). (IMG_2332.jpg, IMG_2245.jpg, IMG_2192.jpg)
 - `middle-pool-north-terrace` (raised-patio): 0.3-0.6 m above the pool lawn, low confidence at (-127, 85) ±5 m. Model: **built**, task `middle-pool-raised-patios`. A white wall of 0.6-1.0 m with a hedge beyond the north end of the deck, a patio with an umbrella and the houses behind it, raised above the lawn. Built as bounded nonwalkable raised-terrace fragments; north floor +0.45 m, bed/curved-patio floor +0.2 m. Face heights are independent (0.8 m north, 0.2 m kerb, 0.4 m curved face). Placement and untraced floor extents remain estimated; IMG_2341 location uncertain. See docs/MIDDLE_POOL_RAISED_PATIOS.md. (IMG_2193.jpg, IMG_2194.jpg)
-- `middle-pool-patio-beds` (raised-patio): 0.1-0.3 m above the pool lawn, low confidence. Model: **built**, task `middle-pool-raised-patios`. Kerbed oleander bed of 0.15-0.2 m and a curved hedge wall of 0.35-0.45 m; the patios behind look level with the bed tops. Built as bounded nonwalkable raised-terrace fragments; north floor +0.45 m, bed/curved-patio floor +0.2 m. Face heights are independent (0.8 m north, 0.2 m kerb, 0.4 m curved face). Placement and untraced floor extents remain estimated; IMG_2341 location uncertain. See docs/MIDDLE_POOL_RAISED_PATIOS.md. (IMG_2246.jpg, IMG_2247.jpg, IMG_2341.jpg)
+- `middle-pool-patio-beds` (raised-patio): 0.1-0.3 m above the ground beside each: the lane at the south-west gate for the oleander bed, the pool lawn for the curved patio, low confidence. Model: **built**, task `middle-pool-raised-patios`. Kerbed oleander bed of 0.15-0.2 m on the upper level, along the north-west side of the lane above the stone steps (IMG_2711, IMG_2712, IMG_2333, IMG_2245; moved there 25 December 2026 from the wrong side of the lane at pool level). The survey reads that ground at 0.75-0.98 m. A curved hedge wall of 0.35-0.45 m; the patios behind look level with the bed tops. Built as bounded nonwalkable raised-terrace fragments, both +0.2 m. Untraced floor extents remain estimated; IMG_2341 location uncertain. See docs/MIDDLE_POOL_RAISED_PATIOS.md. (IMG_2246.jpg, IMG_2247.jpg, IMG_2341.jpg, IMG_2711.jpg, IMG_2712.jpg)
+- `middle-pool-sw-hedge-bed` (raised-bed): 0.35-0.55 m above the crazy paving at the foot of the south-west steps, medium confidence. Model: **built**, task `middle-pool-raised-patios`. Low white wall with a tall hedge along the south-east side of the ramp: about knee height at the foot, its level top meeting the ramp near the top step. The laser survey reads the garden behind at 0.6-0.75 m. (IMG_2333.jpg, IMG_2711.jpg, IMG_2712.jpg)
 
 ## Open build tasks
 
@@ -55,6 +57,7 @@ From `data/build_queue.json`; issue bodies in `refs/issues/`.
 
 | Priority | Task | What | Status | Photos |
 | --- | --- | --- | --- | --- |
+| P1 | `middle-pool-ground-levels` | Middle pool: ground levels against the laser survey, and the beds beside the south-west steps (after middle-pool-raised-patios) | in-progress · Claude · placement: not-verified | [IMG_2333](../../public/photos-ref/IMG_2333.jpg), [IMG_2711](../../public/photos-ref/IMG_2711.jpg), [IMG_2712](../../public/photos-ref/IMG_2712.jpg), [IMG_2245](../../public/photos-ref/IMG_2245.jpg), [IMG_2246](../../public/photos-ref/IMG_2246.jpg) |
 | P1 | `middle-pool-photo-details` | Middle pool: photo-backed shower, flush covers and east-gate scrollwork | in-progress · Codex · placement: not-verified | [IMG_2193](../../public/photos-ref/IMG_2193.jpg), [IMG_2194](../../public/photos-ref/IMG_2194.jpg), [IMG_2679](../../public/photos-ref/IMG_2679.jpg), [IMG_2332](../../public/photos-ref/IMG_2332.jpg), [IMG_2713](../../public/photos-ref/IMG_2713.jpg), [IMG_2340](../../public/photos-ref/IMG_2340.jpg) |
 | P1 | `tunnel-entrance-context` | Check pool-to-gate spacing and build photo-supported tunnel entrance context | in-progress · Codex · placement: not-verified | [IMG_2334](../../public/photos-ref/IMG_2334.jpg), [IMG_2335](../../public/photos-ref/IMG_2335.jpg), [IMG_2189](../../public/photos-ref/IMG_2189.jpg), [IMG_2190](../../public/photos-ref/IMG_2190.jpg), [IMG_2191](../../public/photos-ref/IMG_2191.jpg), [IMG_2192](../../public/photos-ref/IMG_2192.jpg) |
 | P2 | `ground-plan-middle-pool` | Middle pool: smooth paths, patios and green spaces with their edges and boundaries (after ground-plan-framework) | open · placement: not-verified |  |
@@ -86,7 +89,7 @@ graph LR
   A --> F4["Middle pool · round slotted cover on west stone path · unreviewed"]
   F4 --> PIMG_2332_jpg(["IMG_2332"])
   F4 --> PIMG_2713_jpg(["IMG_2713"])
-  A --> F5["Middle pool · raised planter wall with hedge, west path · unreviewed"]
+  A --> F5["Middle pool · raised planter wall with hedge, west path · disputed"]
   F5 --> PIMG_2245_jpg(["IMG_2245"])
   F5 --> PIMG_2331_jpg(["IMG_2331"])
   F5 --> PIMG_2332_jpg(["IMG_2332"])
@@ -140,12 +143,20 @@ graph LR
   A --> F23["Middle pool · bounded north raised patio · unreviewed"]
   F23 --> PIMG_2193_jpg(["IMG_2193"])
   F23 --> PIMG_2194_jpg(["IMG_2194"])
-  A --> F24["Middle pool · shallow oleander bed beside patio · unreviewed"]
+  A --> F24["Middle pool · shallow oleander bed beside patio · disputed"]
+  F24 --> PIMG_2245_jpg(["IMG_2245"])
   F24 --> PIMG_2246_jpg(["IMG_2246"])
   F24 --> PIMG_2247_jpg(["IMG_2247"])
-  A --> F25["Middle pool · stone steps up to Calle Eva · unreviewed"]
-  F25 --> PIMG_2248_jpg(["IMG_2248"])
+  F24 --> PIMG_2333_jpg(["IMG_2333"])
+  F24 --> PIMG_2711_jpg(["IMG_2711"])
+  F24 --> PIMG_2712_jpg(["IMG_2712"])
+  A --> F25["Middle pool · walled hedge beside the south-west ramp · disputed"]
   F25 --> PIMG_2333_jpg(["IMG_2333"])
+  F25 --> PIMG_2711_jpg(["IMG_2711"])
+  F25 --> PIMG_2712_jpg(["IMG_2712"])
+  A --> F26["Middle pool · stone steps up to Calle Eva · unreviewed"]
+  F26 --> PIMG_2248_jpg(["IMG_2248"])
+  F26 --> PIMG_2333_jpg(["IMG_2333"])
 ```
 
 ## Placement evidence
@@ -159,7 +170,7 @@ graph LR
 | `middle_pool.json:middle-pool-shower` | unreviewed | not-comparable | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `middle_pool.json:middle-pool-west-deck-cap` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `middle_pool.json:middle-pool-west-path-drain` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
-| `middle_pool.json:middle-pool-west-planter` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `middle_pool.json:middle-pool-west-planter` | disputed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy middle-pool-sw-steps-position |
 | `middle_pool_lane_frontages.json:silvia-outdoor-apron` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `middle_pool_lane_frontages.json:south-lane-four-column-paving` | unreviewed | not-comparable | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `middle_pool_lane_frontages.json:south-lane-left-border` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
@@ -178,7 +189,8 @@ graph LR
 | `pool_decks.json:middle-deck` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `raised_terraces.json:middle-pool-curved-hedge-patio` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `raised_terraces.json:middle-pool-north-terrace` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
-| `raised_terraces.json:middle-pool-oleander-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `raised_terraces.json:middle-pool-oleander-bed` | disputed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy middle-pool-sw-steps-position |
+| `raised_terraces.json:middle-pool-sw-hedge-bed` | disputed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy middle-pool-sw-steps-position |
 | `steps:middle-pool-sw-steps` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 
 ## Photo checks

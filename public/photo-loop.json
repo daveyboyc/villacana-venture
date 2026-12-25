@@ -535,13 +535,36 @@
    "id": "middle-pool",
    "name": "Middle pool",
    "counts": {
-    "ready": 0,
+    "ready": 1,
     "needs-evidence": 0,
     "needs-source-access": 0,
     "awaiting-review": 0,
     "accepted": 0
    },
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "id": "middle-pool-sw-steps-position",
+     "area": "middle-pool",
+     "kind": "placement",
+     "description": "25 December 2026: through the solved camera of IMG_2245 the foot of the wall right of the south-west steps falls near (-133.0, 99.3), about 1.4 m east-south-east of where the model's planter corner stands (-134.3, 98.8). The steps, ramp, gate and the two beds beside them share that frame, whose own position was estimated to about 1 m. One low-angle view fixes direction better than distance (0.7 m by 0.5 m on the camera), and IMG_2711 is loose along the lane, so nothing was moved. Levels are not affected. Solve IMG_2333 and IMG_2712 together with these two before shifting the group.",
+     "sources": [
+      "IMG_2245.jpg",
+      "IMG_2711.jpg",
+      "IMG_2333.jpg",
+      "IMG_2712.jpg"
+     ],
+     "features": [
+      "middle_pool.json:middle-pool-west-planter",
+      "raised_terraces.json:middle-pool-oleander-bed",
+      "raised_terraces.json:middle-pool-sw-hedge-bed"
+     ],
+     "task": "middle-pool-ground-levels",
+     "status": "open",
+     "requests": [],
+     "state": "ready",
+     "blockers": []
+    }
+   ],
    "requests": [],
    "cameras": [
     {
@@ -581,7 +604,7 @@
     },
     {
      "photo": "IMG_2245.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -696,7 +719,7 @@
     },
     {
      "photo": "IMG_2711.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -5322,7 +5345,7 @@
     },
     {
      "photo": "IMG_2711.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -7614,7 +7637,7 @@
    "id": "whole-resort",
    "name": "The whole resort",
    "counts": {
-    "ready": 25,
+    "ready": 26,
     "needs-evidence": 19,
     "needs-source-access": 0,
     "awaiting-review": 9,
@@ -8003,6 +8026,28 @@
       "frontage_divisions.json:cervantes-lawn-door-path"
      ],
      "task": "elena-junction-lawns-roof",
+     "status": "open",
+     "requests": [],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "middle-pool-sw-steps-position",
+     "area": "middle-pool",
+     "kind": "placement",
+     "description": "25 December 2026: through the solved camera of IMG_2245 the foot of the wall right of the south-west steps falls near (-133.0, 99.3), about 1.4 m east-south-east of where the model's planter corner stands (-134.3, 98.8). The steps, ramp, gate and the two beds beside them share that frame, whose own position was estimated to about 1 m. One low-angle view fixes direction better than distance (0.7 m by 0.5 m on the camera), and IMG_2711 is loose along the lane, so nothing was moved. Levels are not affected. Solve IMG_2333 and IMG_2712 together with these two before shifting the group.",
+     "sources": [
+      "IMG_2245.jpg",
+      "IMG_2711.jpg",
+      "IMG_2333.jpg",
+      "IMG_2712.jpg"
+     ],
+     "features": [
+      "middle_pool.json:middle-pool-west-planter",
+      "raised_terraces.json:middle-pool-oleander-bed",
+      "raised_terraces.json:middle-pool-sw-hedge-bed"
+     ],
+     "task": "middle-pool-ground-levels",
      "status": "open",
      "requests": [],
      "state": "ready",
@@ -10463,7 +10508,7 @@
     },
     {
      "photo": "IMG_2245.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -12178,7 +12223,7 @@
     },
     {
      "photo": "IMG_2711.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {

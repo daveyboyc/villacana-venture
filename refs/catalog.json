@@ -5085,8 +5085,8 @@
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
    "plain_fronts.json:eva-west-south-row",
-   "street:eva",
-   "raised_terraces.json:middle-pool-oleander-bed"
+   "raised_terraces.json:middle-pool-sw-hedge-bed",
+   "street:eva"
   ]
  },
  {
@@ -16926,10 +16926,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "raised_terraces.json:middle-pool-oleander-bed",
    "backdrop.json:aerial-trees",
    "middle_pool.json:middle-pool-west-planter",
-   "street:eva",
-   "steps:middle-pool-sw-steps"
+   "street:eva"
   ]
  },
  {

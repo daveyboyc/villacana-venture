@@ -295,7 +295,7 @@ def summary(r):
     print(f"footprints fit the surveyed roofs best moved {reg['east']:+.2f} m east, {reg['south']:+.2f} m south (fit {reg['fit']} vs {reg['fitUnshifted']})")
 
 
-def grid(step=2.0, extent=(-270.0, -160.0, 130.0, 270.0)):
+def grid(step=2.0, extent=(-270.0, -160.0, 130.0, 270.0), box=None):
     """Write data/terrain.json: the surveyed ground as a height grid that src/terrain.ts samples.
 
     Open ground comes straight from the 1 m survey ground model. Under houses and pools the
@@ -303,6 +303,7 @@ def grid(step=2.0, extent=(-270.0, -160.0, 130.0, 270.0)):
     Inside the lowered main-pool area the model draws its lawn LOWER_POOL_Y below the street and
     adds this grid on top, so there the grid holds the survey plus that drop. Pool decks are
     flattened to their surveyed level; the rest is smoothed lightly. Needs scipy as well.
+    With `box` (x0, z0, x1, z1) only the nodes inside it are rewritten; everything else in the file stays.
     """
     from scipy.interpolate import griddata
     from scipy.ndimage import gaussian_filter
@@ -372,7 +373,8 @@ def grid(step=2.0, extent=(-270.0, -160.0, 130.0, 270.0)):
         unknown |= within(ring, 0.5)
     # The survey reads raised patios and terraces as ground; the model raises them by their
     # photo-read rise above the ground at their foot, so under them the grid is lawn and path level.
-    raised = [(t['outline'], bool(t.get('walkable'))) for t in json.loads((ROOT / 'data/raised_terraces.json').read_text())['terraces']]
+    raised = [(t['outline'], bool(t.get('walkable'))) for t in json.loads((ROOT / 'data/raised_terraces.json').read_text())['terraces']
+              if t.get('ground') != 'survey']  # beds and patios on ground the survey already reads at their level
     raised += [(json.loads((ROOT / 'data/cervantes_garden_door.json').read_text())['patio']['ring'], False),
                (json.loads((ROOT / 'data/picasso_service_road.json').read_text())['ramp']['ring'], False)]
     # The south Dalí flagstone approach rises a photo-read amount from the asphalt at its foot.
@@ -562,6 +564,12 @@ def grid(step=2.0, extent=(-270.0, -160.0, 130.0, 270.0)):
            'datum': {'surveyHeight': round(datum, 2), 'meaning': 'survey ground at the middle pool deck, the model zero (orthometric metres)'},
            'decks': decks, 'ramps': ramps, 'steps': steps, 'loweredDrop': levels['drop'], 'fade': [150, 158],
            'x0': x0, 'z0': z0, 'step': float(k), 'nx': coarse.shape[1], 'nz': coarse.shape[0]}
+    if box:
+        old = json.loads((ROOT / 'data/terrain.json').read_text())
+        assert (old['x0'], old['z0'], old['step'], old['nx'], old['nz']) == (out['x0'], out['z0'], out['step'], out['nx'], out['nz']), 'the saved grid has another layout'
+        inside = (gx[::k, ::k] >= box[0]) & (gx[::k, ::k] <= box[2]) & (gz[::k, ::k] >= box[1]) & (gz[::k, ::k] <= box[3])
+        coarse = np.where(inside, coarse, np.asarray(old['cm'], float) / 100)
+        out = {key: value for key, value in old.items() if key != 'cm'}
     rows = ['[' + ','.join(str(int(round(v * 100))) for v in row) + ']' for row in coarse]
     text = json.dumps(out, indent=1, ensure_ascii=False)[:-2] + ',\n "cm": [\n  ' + ',\n  '.join(rows) + '\n ]\n}\n'
     json.loads(text)
@@ -572,8 +580,11 @@ def grid(step=2.0, extent=(-270.0, -160.0, 130.0, 270.0)):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('command', choices=['fetch', 'report', 'grid'])
+    parser.add_argument('--box', type=float, nargs=4, metavar=('X0', 'Z0', 'X1', 'Z1'), help='grid: rewrite only the nodes inside this box (scene metres)')
     args = parser.parse_args()
-    {'fetch': fetch, 'report': report, 'grid': grid}[args.command]()
+    if args.command == 'grid':
+        return grid(box=args.box)
+    {'fetch': fetch, 'report': report}[args.command]()
 
 
 if __name__ == '__main__':

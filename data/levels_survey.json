@@ -403,8 +403,8 @@
       "area": "middle-pool",
       "type": "raised-bed",
       "rise": [
-        0.7,
-        0.9
+        0.5,
+        0.65
       ],
       "confidence": "medium",
       "photos": [
@@ -413,7 +413,7 @@
         "IMG_2192.jpg"
       ],
       "model": "built",
-      "note": "A planter, not a change of ground level: about 0.8 m, a lower stepped section of about 0.4 m at its north end, and a 0.15-0.2 m plinth step at its foot (IMG_2192)."
+      "note": "A planter, not a change of ground level: its top is 0.54-0.62 m over the deck, measured 25 December 2026 through the solved cameras of IMG_2245 and IMG_2711 (0.8 m was read by eye before), a lower stepped section of about 0.4 m at its north end, and a 0.15-0.2 m plinth step at its foot (IMG_2192)."
     },
     {
       "id": "middle-pool-north-terrace",
@@ -442,7 +442,7 @@
       "id": "middle-pool-patio-beds",
       "area": "middle-pool",
       "type": "raised-patio",
-      "from": "the pool lawn",
+      "from": "the ground beside each: the lane at the south-west gate for the oleander bed, the pool lawn for the curved patio",
       "rise": [
         0.1,
         0.3
@@ -451,11 +451,32 @@
       "photos": [
         "IMG_2246.jpg",
         "IMG_2247.jpg",
-        "IMG_2341.jpg"
+        "IMG_2341.jpg",
+        "IMG_2711.jpg",
+        "IMG_2712.jpg"
       ],
       "model": "built",
       "task": "middle-pool-raised-patios",
-      "note": "Kerbed oleander bed of 0.15-0.2 m and a curved hedge wall of 0.35-0.45 m; the patios behind look level with the bed tops. Built as bounded nonwalkable raised-terrace fragments; north floor +0.45 m, bed/curved-patio floor +0.2 m. Face heights are independent (0.8 m north, 0.2 m kerb, 0.4 m curved face). Placement and untraced floor extents remain estimated; IMG_2341 location uncertain. See docs/MIDDLE_POOL_RAISED_PATIOS.md."
+      "note": "Kerbed oleander bed of 0.15-0.2 m on the upper level, along the north-west side of the lane above the stone steps (IMG_2711, IMG_2712, IMG_2333, IMG_2245; moved there 25 December 2026 from the wrong side of the lane at pool level). The survey reads that ground at 0.75-0.98 m. A curved hedge wall of 0.35-0.45 m; the patios behind look level with the bed tops. Built as bounded nonwalkable raised-terrace fragments, both +0.2 m. Untraced floor extents remain estimated; IMG_2341 location uncertain. See docs/MIDDLE_POOL_RAISED_PATIOS.md."
+    },
+    {
+      "id": "middle-pool-sw-hedge-bed",
+      "area": "middle-pool",
+      "type": "raised-bed",
+      "from": "the crazy paving at the foot of the south-west steps",
+      "rise": [
+        0.35,
+        0.55
+      ],
+      "confidence": "medium",
+      "photos": [
+        "IMG_2333.jpg",
+        "IMG_2711.jpg",
+        "IMG_2712.jpg"
+      ],
+      "model": "built",
+      "task": "middle-pool-raised-patios",
+      "note": "Low white wall with a tall hedge along the south-east side of the ramp: about knee height at the foot, its level top meeting the ramp near the top step. The laser survey reads the garden behind at 0.6-0.75 m."
     },
     {
       "id": "north-pool-west-stair",

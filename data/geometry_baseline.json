@@ -243,8 +243,8 @@
   "surface-clash | middle-pool | ground sheet  x  middle-pool-south-gate < middle-pool-south-gate": {
    "amount": 0.06,
    "at": [
-    -128.4,
-    104.1
+    -128.6,
+    103.9
    ]
   },
   "surface-clash | middle-pool | ground sheet  x  pool-deck-edge-middle": {
@@ -255,24 +255,17 @@
    ]
   },
   "surface-clash | middle-pool | middle-pool-curved-hedge-patio-end  x  middle-pool-curved-hedge-patio-floor": {
-   "amount": 1.12,
+   "amount": 0.44,
    "at": [
-    -121.9,
-    78.4
-   ]
-  },
-  "surface-clash | middle-pool | middle-pool-north-terrace-end  x  middle-pool-north-terrace-floor": {
-   "amount": 1.69,
-   "at": [
-    -127.9,
-    80.4
+    -121.6,
+    78.6
    ]
   },
   "surface-clash | middle-pool | middle-pool-oleander-bed-end  x  middle-pool-oleander-bed-floor": {
-   "amount": 0.88,
+   "amount": 0.19,
    "at": [
-    -131.1,
-    101.9
+    -139.1,
+    100.4
    ]
   },
   "surface-clash | none | building:6465551UF1366N_part1  x  ground sheet": {

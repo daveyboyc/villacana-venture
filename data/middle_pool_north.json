@@ -63,13 +63,13 @@
     90.67
    ]
   ],
-  "height": 0.8,
+  "height": 0.4,
   "wall": 0.18,
   "evidence": [
    "IMG_2331.jpg",
    "IMG_2332.jpg"
   ],
-  "trust": "Short rounded termination adjoining the existing planter north edge. Curvature and rendered wall are photo-supported; radius about 0.6 m and the exact 0.5 m north extension are estimated against the aerial path band. Original west planter footprint retained."
+  "trust": "Short rounded termination adjoining the existing planter north edge. Curvature, rendered wall and its lower top (about 0.4 m, read through the solved camera of IMG_2245) are photo-supported; radius about 0.6 m and the exact 0.5 m north extension are estimated against the aerial path band. Original west planter footprint retained."
  },
  "wall": {
   "id": "middle-pool-north-door-wall",

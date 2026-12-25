@@ -603,6 +603,14 @@
       "level": "inferred",
       "why": "Greenery seen, but too hidden to tell what bed or boundary is there; an estimated region only."
     },
+    "raised_terraces.json:middle-pool-oleander-bed": {
+      "level": "photographed",
+      "why": "Kerb, soil and oleanders beside the steps clear in five photos; depth and exact position (about 1 m) estimated."
+    },
+    "raised_terraces.json:middle-pool-sw-hedge-bed": {
+      "level": "photographed",
+      "why": "Low white wall and tall hedge beside the ramp clear in three photos; length, depth and exact position (about 1 m) estimated."
+    },
     "raised_terraces.json:middle-pool-curved-hedge-patio": {
       "level": "inferred",
       "why": "The wall is photographed, but where it stands is guessed (about 4 m): the photo GPS is off by 47 m."
