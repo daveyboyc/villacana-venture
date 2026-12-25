@@ -78,7 +78,7 @@ export const HEROES: HeroCam[] = [
   { id: "E1R", label: "Alberto steps", photo: "IMG_2448", ...eastView(97,0), yaw: 239.2, pitch: -20, fov: 62, time: "midday", note: "Two steps beside the tiled ramp, estimated" },
   { id: "E1S", label: "Cervantes seat", photo: "IMG_3203", ...eastView(122,.48), yaw: 259, pitch: -21, fov: 62, time: "midday", note: "Private brick steps at the seat pillar, estimated" },
   { id: "MP1", label: "West planter steps", photo: "IMG_2331", x: -138, z: 88.48, yaw: 249, pitch: -17, fov: 62, time: "midday", note: "Side flight and upper bank, estimated from the fork" },
-  { id: "MP1R", label: "West planter return", photo: "IMG_2331", x: -142.64, z: 90.2, yaw: 70, pitch: -19, fov: 62, time: "midday", note: "Reverse check looking down towards the middle pool" },
+  { id: "MP1R", label: "West planter return", photo: "IMG_2331", x: -142.29, z: 90.88, yaw: 70, pitch: -19, fov: 62, time: "midday", note: "Reverse check looking down towards the middle pool" },
   { id: "MP2", label: "South gate gardens", photo: "IMG_2334", x: gateX, z: gateZ, yaw: 148.56, pitch: -12, fov: 62, y: 1.62, time: "midday", note: "Estimated sightline along the three planted borders" },
   { id: "MP2R", label: "Garden lane return", photo: "IMG_2334", x: returnX, z: returnZ, yaw: 329, pitch: -11, fov: 62, y: 1.62, time: "midday", note: "Reverse check from the provisional Silvia approach" },
 ];

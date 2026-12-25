@@ -3,6 +3,8 @@
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
 #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; background: #000; }
 [hidden] { display: none !important; }
+#veil { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; background: #0b0705; color: #d8c4a6; font-size: 1rem; opacity: 0; pointer-events: none; transition: opacity .2s; }
+#veil.on { opacity: 1; }
 #loader, #title { position: fixed; inset: 0; display: grid; place-items: center; z-index: 20; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 #loader { background: radial-gradient(ellipse at 50% 60%, rgba(40, 22, 10, .7), rgba(8, 5, 3, .97)); }
 #title { background: linear-gradient(to top, rgba(8, 5, 3, .92), rgba(8, 5, 3, .55) 34%, rgba(8, 5, 3, .08) 62%, rgba(8, 5, 3, .4)); align-items: end; }
