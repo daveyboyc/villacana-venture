@@ -16,7 +16,7 @@ Updated 25 December 2026. The coordinator is not scheduled yet.
 ## Next
 
 1. Notes 1, 2 and 5 below, once the tunnel session finishes: they are all at the tunnel's north end.
-2. Note 3, the enclosed patio (trial run in progress).
+2. Note 3, the enclosed patio: trial run in progress on `claude/elena-raised-patio`. #499 held only its photo notes.
 3. The rest of the Elena inventory.
 
 ## Notes
