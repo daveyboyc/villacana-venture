@@ -738,11 +738,14 @@ const path = require("node:path");
         const pushed = world.solids.resolve(c[0], c[1], 0.42);
         if (Math.hypot(pushed.x - c[0], pushed.z - c[1]) < 0.4) throw Error("Middle pool planter is not solid at " + c);
       }
-      // Walking along the path beside the planter, towards it, is stopped at its face.
-      const start = [f0[0] + (f1[0] - f0[0]) * 0.5 - (back[0] - f0[0]) * 1.2, f0[1] + (f1[1] - f0[1]) * 0.5 - (back[1] - f0[1]) * 1.2];
+      // Walking from the path square-on to the planter's face is stopped at it. The way in is the face's own normal:
+      // the back corner need not stand square behind the front one.
+      const len = Math.hypot(f1[0] - f0[0], f1[1] - f0[1]), side = Math.sign((f1[1] - f0[1]) * (back[0] - f0[0]) - (f1[0] - f0[0]) * (back[1] - f0[1]));
+      const inward = [(f1[1] - f0[1]) / len * side, -(f1[0] - f0[0]) / len * side];
+      const start = [f0[0] + (f1[0] - f0[0]) * 0.5 - inward[0] * 1.45, f0[1] + (f1[1] - f0[1]) * 0.5 - inward[1] * 1.45];
       player.place(...start, 0);
-      for (let i = 0; i < 600; i++) player.update(1 / 120, { ...input, moveZ: 1 }, world, Math.atan2(back[0] - f0[0], -(back[1] - f0[1])));
-      const face = [f0[0] + (f1[0] - f0[0]) * 0.5, f0[1] + (f1[1] - f0[1]) * 0.5], depth = ((player.x - face[0]) * (back[0] - f0[0]) + (player.z - face[1]) * (back[1] - f0[1])) / Math.hypot(back[0] - f0[0], back[1] - f0[1]);
+      for (let i = 0; i < 600; i++) player.update(1 / 120, { ...input, moveZ: 1 }, world, Math.atan2(inward[0], -inward[1]));
+      const face = [f0[0] + (f1[0] - f0[0]) * 0.5, f0[1] + (f1[1] - f0[1]) * 0.5], depth = (player.x - face[0]) * inward[0] + (player.z - face[1]) * inward[1];
       if (depth > -0.3) throw Error("Player walked into the middle pool planter: " + depth);
     }
     open = false;
