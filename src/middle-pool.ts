@@ -237,7 +237,9 @@ function addPlanter(scene: THREE.Scene, plaster: THREE.Material): void {
   const p = middlePoolPlanter, ring = planterOutline(), inner = inset(ring, p.wall);
   // The top is level over the pool deck while the paths at its foot climb, so nothing here is draped.
   const shell = new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
-  shell.holes.push(new THREE.Path(inner.map(([x, z]) => new THREE.Vector2(x, -z))));
+  // Holes wind anticlockwise, or the walls' inner faces are drawn inside out.
+  const hole = inner.map(([x, z]) => new THREE.Vector2(x, -z));
+  shell.holes.push(new THREE.Path(THREE.ShapeUtils.isClockWise(hole) ? hole.reverse() : hole));
   const walls = new THREE.Mesh(new THREE.ExtrudeGeometry(shell, { depth: p.height + PLANTER_FOOT, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, -PLANTER_FOOT, 0), plaster);
   const soil = new THREE.Mesh(new THREE.ShapeGeometry(flat(inner)).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#5a4433", roughness: 1 }));
   soil.position.y = p.height - 0.08;

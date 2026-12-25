@@ -433,24 +433,7 @@
       "overhang": 0.015
      }
     },
-    "outline": [
-     [
-      -138.1,
-      85.7
-     ],
-     [
-      -138.64,
-      88.3
-     ],
-     [
-      -139.6,
-      88.1
-     ],
-     [
-      -139.05,
-      85.5
-     ]
-    ],
+    "outline": [[-138.0, 85.2], [-138.7, 88.6], [-139.65, 88.95], [-138.85, 85.55]],
     "edges": [
      {
       "kind": "face",
@@ -485,7 +468,7 @@
      "IMG_2331.jpg",
      "IMG_2713.jpg"
     ],
-    "trust": "Photo-supported: a white wall with a level top and a clipped hedge on it runs along the west side of the path from the north-west steps to the pergola gate, its face getting shorter as the path climbs (IMG_2332, IMG_2331, IMG_2713). The wall stands 0.35-0.6 m over the path; the laser survey reads the ground behind at 0.86-0.89 m. Estimated: line (about 0.5 m), length, 1 m depth and a straight face where the photos show a gentle curve.",
+    "trust": "Photo-supported: a white wall with a level top and a clipped hedge on it runs along the west side of the path from the north-west steps to the pergola gate, its face getting shorter as the path climbs (IMG_2332, IMG_2331, IMG_2713). The wall stands 0.35-0.6 m over the path; the laser survey reads the ground behind at 0.86-0.89 m. Estimated: line (about 0.5 m; the photos show the wall right against the paving, here it stands about 0.4 m back to keep the lane's clearance), length, 1 m depth and a straight face where the photos show a gentle curve.",
     "ground": "survey"
    }
  ]
