@@ -1,0 +1,23 @@
+{
+ "about": "Stretches of a mapped lane paved in irregular stone (crazy paving) where the rest of that lane has terracotta tiles. `from` and `to` are metres along the lane's centreline in data/street_layout.json. The lane's line, width and level are unchanged. Used by src/stone-paths.ts for the 3D paving, the ground under it and the map.",
+ "stretches": [
+  {
+   "id": "middle-pool-west-stone-path",
+   "name": "Middle pool · stone path from the north-west gate along the planter",
+   "road": "elena-south",
+   "from": 31.2,
+   "to": 47.07,
+   "evidence": ["IMG_2331.jpg", "IMG_2332.jpg", "IMG_2713.jpg"],
+   "trust": "Irregular stone runs from the open leaf of the north-west pergola gate (IMG_2331) past the drain cover and along the planter (IMG_2332, IMG_2713); terracotta tiles show beyond the gate. The change is put at the pergola line, good to about 0.5 m. In the photos the stone widens and forks round a triangular lawn inside the gate; that is not drawn yet."
+  },
+  {
+   "id": "middle-pool-south-stone-path",
+   "name": "Middle pool · stone path from the south-west steps round to the east gate",
+   "road": "eva",
+   "from": 46.43,
+   "to": 79.8,
+   "evidence": ["IMG_2333.jpg", "IMG_2712.jpg", "IMG_2334.jpg", "IMG_2244.jpg"],
+   "trust": "Stone starts at the foot of the south-west steps and tiled ramp (IMG_2333, IMG_2712), meets the stone forecourt inside the south gate (IMG_2334), and stops about 1.5 m inside the east gate, where terracotta tiles carry on out to Calle Eva (IMG_2244). Ends good to about 1 m, as the steps and gate are. The mapped line between the gates is approximate."
+  }
+ ]
+}

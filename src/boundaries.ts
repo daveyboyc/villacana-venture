@@ -1,3 +1,4 @@
+import { stoneLines, tiledLines } from "./stone-paths";
 import { laneDrop } from "./lane-level";
 import streetDressing from "../data/dali_street.json";
 import daliFrontagesData from "../data/dali_frontages.json";
@@ -7,7 +8,7 @@ import {cornerFootpathGroundOffset} from "./eva-west-frontages";
 import {seawardRoadTexture} from "./seaward-paving";
 import {daliBayStripeParts} from "./dali-threshold";
 import {elenaPavingFor,elenaPavingTexture,elenaPavedLine,applyElenaPavingUv} from "./elena-lane-paving";
-import {surfaceTexture} from "./materials";
+import { photoTexture,surfaceTexture} from "./materials";
 import { outsideMiddleSouthForecourt } from "./middle-pool-south-gate";
 import * as THREE from "three";
 import { closestOnSegment, pointInRing } from "./geom";
@@ -107,8 +108,11 @@ export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryRefe
       const pts=road.id==="eva"&&road.points.length>2?road.points.slice(1):road.id==="dali"?clipBeforeZ(road.points,216.5):road.id==="elena-south"?fromLaneEdge(road.points,reference.roads.find(r=>r.id==="cervantes")):road.points;
       // Elena north meets Cervantes flush: its paving stops at the Cervantes tiles and both follow the ground.
       const mouth=road.id==="elena-north",paved=(past:number)=>mouth?elenaPavedLine(road,cervantes,past):pts;
-      flat(ribbon(paved(0.06),road.width+(road.surface==="terracotta"?0.12:0.35)),elena?.marginColor??"#f4f0e5",0.25,undefined,undefined,mouth);
-      flat(ribbon(paved(0),road.width),road.surface==="asphalt"?"#7f8384":"#ffffff",road.surface==="asphalt"?0.273:0.27,road.surface==="terracotta"?(elena?elenaPavingTexture():(seawardRoadTexture(road)??tiles)):undefined,elena?road:undefined,mouth);
+      const asphalt=road.surface==="asphalt",terracotta=road.surface==="terracotta";
+      for(const line of tiledLines(road,paved(0.06)))flat(ribbon(line,road.width+(terracotta?0.12:0.35)),elena?.marginColor??"#f4f0e5",0.25,undefined,undefined,mouth);
+      for(const line of tiledLines(road,paved(0)))flat(ribbon(line,road.width),asphalt?"#7f8384":"#ffffff",asphalt?0.273:0.27,terracotta?(elena?elenaPavingTexture():(seawardRoadTexture(road)??tiles)):undefined,elena?road:undefined,mouth);
+      // Irregular stone has no margin: it runs to the lawn or wall beside it (IMG_2713).
+      for(const line of stoneLines(road))flat(ribbon(line,road.width+0.12),"#ffffff",0.27,photoTexture("crazy-paving"));
       continue;
     }
     // One quad per centreline segment preserves every change of slope.

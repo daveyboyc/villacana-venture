@@ -5,7 +5,7 @@ import middlePool from "../data/middle_pool_steps.json";
 import middlePoolNorth from "../data/middle_pool_north.json";
 import picassoPath from "../data/picasso_path_steps.json";
 import { roadHeight } from "./boundaries";
-import { surfaceTexture, plasterMaterial } from "./materials";
+import { photoTexture, surfaceTexture, plasterMaterial } from "./materials";
 import { siteY } from "./terrain";
 import type { BoundaryReference, Vec2 } from "./types";
 
@@ -50,6 +50,7 @@ export function stepsGroundOffset(x: number, z: number): number {
 
 export function addRampSteps(scene: THREE.Scene, reference: BoundaryReference): void {
   const tread = new THREE.MeshStandardMaterial({ color: "#ffffff", map: surfaceTexture("paving"), roughness: 1 });
+  const stone = new THREE.MeshStandardMaterial({ color: "#ffffff", map: photoTexture("crazy-paving"), roughness: 1 });
   const riser = plasterMaterial("#f6f2e8");
   const TREAD_LIFT = 0.015;
   const RAMP_LIFT = 0.014;
@@ -67,10 +68,11 @@ export function addRampSteps(scene: THREE.Scene, reference: BoundaryReference): 
     const bottom = (onGround ? siteY(...foot) : base) - FOOT_SKIRT;
     const width = steps.across[1] - steps.across[0], mid = (steps.across[0] + steps.across[1]) / 2;
     const yaw = Math.atan2(up[0], up[1]);
+    const step = (steps as { treads?: string }).treads === "stone" ? stone : tread;
     if (onGround) {
       // Beside the lane, not on it: paving at the lane's height closes the strip between its edge and the first riser.
       const from = -0.6, to = steps.risers[0], sill = base - 0.02, at = (from + to) / 2;
-      const block = new THREE.Mesh(new THREE.BoxGeometry(width, sill - bottom, to - from), [riser, riser, tread, riser, riser, riser]);
+      const block = new THREE.Mesh(new THREE.BoxGeometry(width, sill - bottom, to - from), [riser, riser, step, riser, riser, riser]);
       block.position.set(foot[0] + up[0] * at + side[0] * mid, (sill + bottom) / 2, foot[1] + up[1] * at + side[1] * mid);
       block.rotation.y = yaw;
       block.receiveShadow = block.userData.noDrape = block.userData.structural = true;
@@ -83,7 +85,7 @@ export function addRampSteps(scene: THREE.Scene, reference: BoundaryReference): 
       const run = stop - start;
       const top = base + (totalRise * (i + 1)) / steps.risers.length + TREAD_LIFT;
       const height = top - bottom;
-      const block = new THREE.Mesh(new THREE.BoxGeometry(width, height, run), [riser, riser, tread, riser, riser, riser]);
+      const block = new THREE.Mesh(new THREE.BoxGeometry(width, height, run), [riser, riser, step, riser, riser, riser]);
       const at = start + run / 2;
       block.position.set(foot[0] + up[0] * at + side[0] * mid, bottom + height / 2, foot[1] + up[1] * at + side[1] * mid);
       block.rotation.y = yaw;

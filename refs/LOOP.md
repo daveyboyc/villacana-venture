@@ -37,7 +37,6 @@ ready: 2, needs-evidence: 0, needs-source-access: 0, awaiting-review: 0, accepte
 - **ready** `paths-drawn-above-ground`: 25 December 2026: measured by casting rays down through the finished scene at the middle pool. Lane and path surfaces are drawn 0.27-0.29 m over their surveyed ground (roadHeight and the ribbon height in src/boundaries.ts), while lawns, patios and pool decks lie on it. IMG_2713 and IMG_2332 show the path about level with the pool deck, so paths stand about a quarter of a metre too high beside open ground here, and probably resort-wide. Many street files share the 0.27 m value, so it needs its own task with a check of every lane. Closed for the middle pool's own paths later the same day (data/lane_levels.json lowers them 0.21 m and blends back at the gates); still open for every other lane, one area at a time.
 - **ready** `middle-pool-sw-steps-position`: 25 December 2026: through the solved camera of IMG_2245 the foot of the wall right of the south-west steps falls near (-133.0, 99.3), about 1.4 m east-south-east of where the model's planter corner stands (-134.3, 98.8). The steps, ramp, gate and the two beds beside them share that frame, whose own position was estimated to about 1 m. One low-angle view fixes direction better than distance (0.7 m by 0.5 m on the camera), and IMG_2711 is loose along the lane, so nothing was moved. The laser survey agrees: on the modelled ramp it reads up to 0.4 m higher, as if the climb began about 1 m nearer the pool. Solve IMG_2333 and IMG_2712 together with these two before shifting the group.
 - Ready task: `ground-plan-middle-pool` — Middle pool: smooth paths, patios and green spaces with their edges and boundaries
-- Ready task: `middle-pool-west-path-material` — Middle pool west: distinguish the crazy-paved pool path from the tiled Elena approach
 - Ready task: `path-network-inventory-middle-pool` — Middle pool: full-source path, tunnel and boundary inventory
 
 ## South pool
@@ -407,7 +406,6 @@ ready: 27, needs-evidence: 19, needs-source-access: 0, awaiting-review: 9, accep
 - Ready task: `ground-plan-seaward-lanes` — Patricia, Silvia, Jorge, Teodoro Rojo and Guillermo: smooth paths, patios and green spaces with their edges and boundaries
 - Ready task: `ground-plan-south-pool` — South pool: smooth paths, patios and green spaces with their edges and boundaries
 - Ready task: `main-pool-lawn-cameras` — Main pool lawn and Enrique's steps: solve the photo cameras and close what still differs
-- Ready task: `middle-pool-west-path-material` — Middle pool west: distinguish the crazy-paved pool path from the tiled Elena approach
 - Ready task: `path-network-inventory-barraka-beach` — Barraka and the beach: full-source path, tunnel and boundary inventory
 - Ready task: `path-network-inventory-dali` — Calle Pintor Dalí: full-source path, tunnel and boundary inventory
 - Ready task: `path-network-inventory-eva` — Calle Eva: full-source path, tunnel and boundary inventory
