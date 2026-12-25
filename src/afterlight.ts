@@ -13,8 +13,8 @@ const select = document.querySelector("select")!;
 const compare = params.has("compare");
 const onMap = compare && start.world === "map";
 if (!compare) {
-  pilot.searchParams.set("cam", start.cam);
-  location.replace(pilot.href);
+  const pose = params.get("pose");
+  location.replace("./afterlight?cam=" + start.cam + (pose ? "&pose=" + pose : ""));
 } else if (onMap) {
   params.delete("compare");
   params.set("cam", start.cam);

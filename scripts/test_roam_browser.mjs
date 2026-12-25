@@ -21,7 +21,7 @@ try {
   if (live) await page.addInitScript(() => {
     localStorage.setItem("villacana-pilot-settings-v2",JSON.stringify({quality:"performance"}));
   });
-  if (!live) await page.route("**/pilot.html*",route => route.fulfill({contentType:"text/html",
+  if (!live) await page.route(/\/(pilot\.html|afterlight)(\?|$)/,route => route.fulfill({contentType:"text/html",
     body:`<style>:root{color-scheme:dark}</style><canvas id="view"></canvas><script>
       const player={x:-181.5,z:25.3,yaw:1.2,pitch:-.2,teleport(x,z,y,p) {
         Object.assign(this,{x,z,yaw:y*Math.PI/180,pitch:p*Math.PI/180});
@@ -45,11 +45,13 @@ try {
   }
   // Opening Afterlight goes straight to the original build; the page with the 3D model needs "compare".
   await roam.click();
-  await page.waitForURL("**/pilot.html?cam=H8");
+  await page.waitForURL("**/afterlight?cam=H8");
   await page.goto(base+"roam.html?cam=D2");
-  await page.waitForURL("**/pilot.html?cam=D2");
+  await page.waitForURL("**/afterlight?cam=D2");
+  await page.goto(base+"roam.html?cam=D2&pose=-181.5,25.3,40,-5");
+  await page.waitForURL("**/afterlight?cam=D2&pose=-181.5,25.3,40,-5");
   await page.goto(base+"roam.html");
-  await page.waitForURL("**/pilot.html?cam=H1");
+  await page.waitForURL("**/afterlight?cam=H1");
   await page.goto(base+"roam.html?cam=H8&compare=1");
   assert.equal(await page.locator("#start").inputValue(),"H8");
   assert.ok((await page.locator("iframe").getAttribute("src")).endsWith("/pilot.html?cam=H8"));
@@ -128,7 +130,7 @@ try {
   const [x,z,,,bearing] = coords.split(",").map(Number);
   assert.deepEqual([rx,rz,heading],[x,z,-bearing]);
   if (!live) {
-    await page.goto(await roam.evaluate(a=>a.href)+"&compare=1");
+    await page.goto((await roam.evaluate(a=>a.href)).replace("/afterlight","/roam.html")+"&compare=1");
     await page.waitForFunction(()=>window.readRoamCamera?.());
     const [px,pz,yaw,pitch] = await read();
     assert.deepEqual([px,pz],[rx,rz]);
@@ -150,7 +152,7 @@ try {
     assert.ok(Math.hypot(x-cx,z-cz)<.1,centre+" vs "+coords);
   }
   if (live) {
-    await page.goto(await roam.evaluate(a=>a.href)+"&compare=1");
+    await page.goto((await roam.evaluate(a=>a.href)).replace("/afterlight","/roam.html")+"&compare=1");
     await page.waitForFunction(()=>window.readRoamCamera?.());
   }
   const [sx,sz] = await read();
@@ -168,18 +170,8 @@ try {
     if (Math.hypot(next[0]-previous[0],next[1]-previous[1])<.00001) break;
     previous = next;
   }
-  const [gx,gz,yaw] = await read();
   const scene = page.frameLocator("#resort-scene");
-  await page.getByRole("link",{name:"Game",exact:true}).click();
-  await page.waitForURL(base+"?view=fps&roamPose=*");
-  await page.waitForFunction(()=>document.querySelector("#resort-scene")?.src.includes("camera=first"));
-  assert.equal(await page.locator("#view-fps").getAttribute("aria-pressed"),"true");
-  const game = scene.locator('#scene[data-ready="true"]');
-  await game.waitFor();
-  const [px,pz] = (await game.getAttribute("data-player")).split(",").map(Number);
-  assert.ok(Math.hypot(gx-px,gz-pz)<.001,"Game starts where Roam stopped");
-  assert.ok(Math.abs(Math.sin((Number(await game.getAttribute("data-yaw"))-yaw)/2))<.001);
-  console.log("Game position and heading matched",px,pz,yaw);
+  assert.equal(await page.getByRole("link",{name:"Game",exact:true}).count(),0);
   assert.deepEqual(errors,[]);
 
   console.log("PASS main nav, map, two-way switch, movement and Inspect handoff",coords);

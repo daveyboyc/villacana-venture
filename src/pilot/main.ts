@@ -15,6 +15,10 @@ import { LANES, laneProject, inRect, RECTS, DECK } from "./scene/site";
 import { bounds as evaBounds, evaViews } from "./areas/E2/views";
 import { bounds as jorgeBounds, jorgeViews } from "./areas/J2/views";
 import { coastBounds, coastViews } from "./areas/P2/views";
+import { mountNotes } from "../notes-tool";
+import type { PlayNotesController } from "../play-notes";
+import { bootstrapRelayFromUrl } from "../play-notes-store";
+import { afterlightHref, baseHref, markPreview, readPose } from "../site-links";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -50,6 +54,8 @@ function placeName(x: number, z: number): string {
 }
 
 async function boot(): Promise<void> {
+  bootstrapRelayFromUrl();
+  markPreview();
   const params = readParams();
   const coast = coastViews.find(h => h.id === params.cam?.toUpperCase());
   const eva = evaViews.find(h => h.id === params.cam?.toUpperCase());
@@ -196,6 +202,19 @@ async function boot(): Promise<void> {
     img.src = "photos-ref/" + h.photo + ".jpg";
   };
   goHero(hero ?? START, !!hero);
+  // Arriving from Base at a particular spot: stand there if this scene has ground there, else stay at the view.
+  const pose = readPose(location.search);
+  const posed = !!pose && world.walkable(pose[0], pose[1]);
+  if (posed) {
+    player.teleport(...pose);
+    pipeline.glareWorld = null;
+    pipeline.glareAmt = 0;
+    updateSections(true);
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(".to-base")) {
+    const aim = () => { link.href = baseHref(player, hero?.id ?? null); };
+    for (const event of ["pointerdown", "contextmenu", "focus", "click"]) link.addEventListener(event, aim);
+  }
   player.apply(camera, 0, 0);
 
   setLoader(0.92, "Compiling shaders");
@@ -229,14 +248,17 @@ async function boot(): Promise<void> {
     clearTimeout((showToast as unknown as { h: number }).h);
     (showToast as unknown as { h: number }).h = window.setTimeout(() => el.classList.remove("show"), 1800);
   };
+  let notes: PlayNotesController | undefined;
   const setMode = (m: Mode) => {
     mode = m;
+    notes?.setEnabled(m === "play" && params.hud);
     title.hidden = m !== "title";
     hud.hidden = m === "title" || !params.hud;
     panel.hidden = m !== "pause";
     if (m !== "play" && document.pointerLockElement) document.exitPointerLock();
   };
   setMode(mode);
+  if (pose && !posed) showToast("You can't stand at that spot in Afterlight yet");
 
   // Camera links skip Explore. Unlock Web Audio on the first play gesture
   // and allow the same gestures to resume a context suspended by mobile OSes.
@@ -276,12 +298,13 @@ async function boot(): Promise<void> {
     showToast(eva ? "Back at the Eva lawn" : jorge ? "Back at the Jorge bench" : coast ? "Back at the Dalí gate" : "Back at the walkway steps");
   });
   document.addEventListener("pointerlockchange", () => {
-    if (!document.pointerLockElement && mode === "play" && !IS_TOUCH) setMode("pause");
+    if (!document.pointerLockElement && mode === "play" && !IS_TOUCH && !notes?.isBusy()) setMode("pause");
   });
   canvas.addEventListener("click", () => {
     if (mode === "play" && !document.pointerLockElement) lock();
   });
   window.addEventListener("keydown", (e) => {
+    if (notes?.isBusy()) return;
     if (!e.repeat) unlockSound();
     keys.add(e.code);
     if (e.code === "Escape") {
@@ -473,6 +496,30 @@ async function boot(): Promise<void> {
     showToast("Still saved");
   };
   $("btn-save").addEventListener("click", saveStill);
+  if (params.hud) {
+    notes = mountNotes({
+      source: "afterlight",
+      scene,
+      camera,
+      canvas,
+      ignoreObject: sky.dome,
+      standing: () => ({ position: [player.x, player.y, player.z], view: "first" }),
+      links: () => ({
+        openUrl: new URL(afterlightHref(player, hero?.id ?? null), location.href).href,
+        inspectUrl: new URL(baseHref(player, hero?.id ?? null), location.href).href,
+      }),
+      resetInput: () => {
+        keys.clear();
+        dragging = false;
+        stick.id = look.id = -1;
+        stick.x = stick.y = 0;
+      },
+      draw: () => pipeline.render(scene, camera, { time: performance.now() / 1000, dt: 1 / 60 }),
+      // Give the mouse back while a note is being marked and written.
+      onBusyChange: (busy) => { if (busy && document.pointerLockElement) document.exitPointerLock(); },
+    });
+    notes.setEnabled(mode === "play");
+  }
   window.addEventListener("resize", refit);
 
   // ---------- loop ----------

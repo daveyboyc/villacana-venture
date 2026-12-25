@@ -40,17 +40,21 @@ the model, makes its own renders and compares them with the full-size photos bef
 reading the builder's notes. After two failed rounds, park the fix with a specific photo
 request. Accuracy is judged in Inspect (Layout, then Details); the last look is Inspect's
 **Afterlight** view, for lighting, gaps and floating objects. Walk stays out of scope. Add
-Zones B (north pool, north lanes) and C (Dalí, Cervantes) only after reviewing what
+the other areas, in the order in `docs/ELENA_STANDARD.md`, only after reviewing what
 Zone A's verifier caught, and run at most three pairs at once.
 
-**Afterlight is developed on the 3D map (Dave, 2026-12-25, later the same day; replaces #484's note).**
-Work on Afterlight in the 3D map: `src/finish/`, seen in Inspect's **Afterlight** view (`docs/FINISHES.md`).
-Do not add scenery to the original Afterlight (`pilot.html`, PR #377). Keep that PR open as the guide to what
-the map still lacks, such as recessed doorways, full pots and the covered walkway on Calle Elena, until the
-map catches up; the photos are the evidence. Its page is now `pilot.html` on the main site (#488), which the
-Afterlight links open. Shapes, levels and positions stay in the model's `data/` files and follow the placement
-rules below. Walls stay clean and white, as photographed: no stains, wear or tint. Visitors are still not
-sent to the shared page (`shared.html`).
+**Calle Elena is the standard for the whole map (Dave, 2026-12-25; replaces #487's note).** Every area is to
+look as complete as Calle Elena, its tunnel and the Cervantes junction do in the original Afterlight
+(`pilot.html?cam=H1`). Read `docs/ELENA_STANDARD.md` before any area work: it has the views to match, what the
+3D model must hold, the order of areas and the instructions for builders and verifiers. The work now is building
+out the 3D model, area by area, in preparation. Finish an area in the original Afterlight (`src/pilot/`) only once
+the model is ready there. The photos stay the evidence; do not copy Elena's features to other places. Shapes,
+levels and positions stay in the model's `data/` files and follow the placement rules below. Walls stay clean and
+white, as photographed. Inspect's **Afterlight** view stays the last look at the model. Visitors are not sent to
+the shared page (`shared.html`).
+
+**Two links (Dave, 2026-12-25).** Give people `/afterlight` (the walkthrough) and `/base` (the 3D model), which are
+`pilot.html` and `index.html` under permanent names. A `pr-<number>/` link is only for checking unfinished work: say so when you share one.
 
 Read `docs/LAYOUT_ACCURACY.md` for the current layout view, sources and remaining
 uncertainties; `docs/PHOTO_MAP_WORKFLOW.md` explains camera pins and evidence.

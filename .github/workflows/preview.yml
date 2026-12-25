@@ -44,7 +44,8 @@ jobs:
 
             Open this PR build on your phone:
 
-            **https://daveyboyc.github.io/villacana-venture/pr-${{ github.event.pull_request.number }}/**
+            - **Afterlight:** https://daveyboyc.github.io/villacana-venture/pr-${{ github.event.pull_request.number }}/afterlight
+            - **Base (3D model):** https://daveyboyc.github.io/villacana-venture/pr-${{ github.event.pull_request.number }}/base
 
             Updates on each push. Removed when the PR closes.
 

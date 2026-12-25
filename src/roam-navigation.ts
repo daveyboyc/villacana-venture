@@ -2,7 +2,6 @@ import type { Skeleton, Vec2 } from "./types";
 import type starts from "./roam-starts.json";
 type Pose = {x:number;z:number;yaw:number;pitch:number};
 const degrees = 180/Math.PI;
-const game = document.querySelector<HTMLAnchorElement>("#game")!;
 const inspect = document.querySelector<HTMLAnchorElement>("#inspect")!;
 const locator = document.querySelector("figure")!;
 const caption = document.querySelector("figcaption")!;
@@ -81,8 +80,6 @@ export function setupLocator(focus:HTMLElement, current:()=>{start:typeof starts
     const heading = pose ? -(pose.yaw*degrees % 360) : 0;
     const coords = [x.toFixed(6),z.toFixed(6),28,65,heading.toFixed(3)];
     const resume = pose ? "&roam=" + start.cam + "&tilt=" + (pose.pitch*degrees).toFixed(3) : "";
-    const yaw = pose ? pose.yaw % (2*Math.PI) : start.yaw/degrees;
-    game.href = "./?view=fps&roamPose=" + [x,z,yaw].join(",");
     inspect.href = "./?view=overview&details=1&inspect=" + coords.join(",") + resume;
     const label = pose ? "Inspect here" : "Inspect start";
     if (inspect.title !== label) {
@@ -92,10 +89,8 @@ export function setupLocator(focus:HTMLElement, current:()=>{start:typeof starts
     if (!locator.hidden) draw?.(x,z,pose?.yaw);
   }
 
-  for (const link of [inspect,game]) {
-    link.addEventListener("pointerdown",locate);
-    link.addEventListener("click",locate);
-  }
+  inspect.addEventListener("pointerdown",locate);
+  inspect.addEventListener("click",locate);
 
   return {
     locate,

@@ -25,7 +25,7 @@ export class Player {
   yaw = 0; // radians, compass (0 = north / -z, clockwise)
   pitch = 0;
   eye = 1.62;
-  private y = 0;
+  y = 0;
   private vx = 0;
   private vz = 0;
   private phase = 0;
