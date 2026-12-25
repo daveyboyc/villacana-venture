@@ -586,7 +586,8 @@
   },
   "citedBy": [
    "middle_pool.json:middle-pool-shower",
-   "raised_terraces.json:middle-pool-north-terrace"
+   "raised_terraces.json:middle-pool-north-terrace",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ],
   "looksAt": [
    -128.5,
@@ -628,7 +629,8 @@
   },
   "citedBy": [
    "middle_pool.json:middle-pool-shower",
-   "raised_terraces.json:middle-pool-north-terrace"
+   "raised_terraces.json:middle-pool-north-terrace",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ],
   "looksAt": [
    -128.5,

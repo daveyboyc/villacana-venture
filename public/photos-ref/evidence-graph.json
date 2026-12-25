@@ -6066,13 +6066,15 @@
    "id": "ground_plan_middle_pool.json:middle-pool-north-path",
    "name": "Middle pool: stone path along the north side, and its fork at the north-west gate",
    "kind": "reference feature",
-   "source": "Irregular stone about 1.1 m wide curving from the north-west gate along the low white wall and the hedge to the east gate (IMG_2505, IMG_2679, IMG_2341), and the narrower cross path past the deck that closes the triangular lawn (IMG_2331, IMG_2714; about 0.95 m wide there). Both ends run onto the lanes.",
+   "source": "Irregular stone about 1.1 m wide curving from the north-west gate along the low white wall and the hedge to the east gate (IMG_2505, IMG_2679, IMG_2341), and the narrower cross path past the deck that closes the triangular lawn (IMG_2331, IMG_2714; about 0.95 m wide there). Both ends run onto the lanes. A short spur runs north through the opening between the white wall and the hedge, towards a house door (IMG_2193, IMG_2194, aerial); its length, about 1.4 m past the wall face, is by eye.",
    "evidence": [
     "IMG_2331.jpg",
     "IMG_2714.jpg",
     "IMG_2505.jpg",
     "IMG_2679.jpg",
-    "IMG_2341.jpg"
+    "IMG_2341.jpg",
+    "IMG_2193.jpg",
+    "IMG_2194.jpg"
    ]
   },
   {
@@ -12104,6 +12106,12 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2193.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2194.jpg",
    "to": "street:silvia-north",
    "relation": "camera-nearby",
@@ -12131,6 +12139,12 @@
   {
    "from": "photo:IMG_2194.jpg",
    "to": "raised_terraces.json:middle-pool-north-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2194.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },

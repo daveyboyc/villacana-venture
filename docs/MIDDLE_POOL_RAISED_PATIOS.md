@@ -5,8 +5,8 @@ raised-terrace geometry, blueprint, collision and Details planting.
 
 - IMG_2193/2194 show the north patio behind a white rendered wall and hedge.
   Its floor is estimated at +0.6 m (survey 0.3–0.6 m; the laser survey reads 0.6 m behind its west end); the wall top is +0.8 m,
-  independently of the floor. The east end stops before the photographed grass
-  opening. The image does not establish stairs through that opening.
+  independently of the floor. The east end stops before the photographed
+  opening, which has a stone floor and lawn behind it. The image does not establish stairs through that opening.
 - IMG_2246/2247 show the narrow oleander bed beside crazy paving and terracotta
   paving. It stands on the upper level, north-west of the lane, from the west planter
   to the gate (IMG_2333, 2711, 2712, 2245). Its soil/kerb top is +0.2 m over that ground (survey 0.1–0.3 m). Only the visible side
@@ -37,7 +37,7 @@ into the review artifacts.
 
 Independent review checked the full-size source photos, private contact sheets,
 the georeferenced aerial and paired renders in `docs/reviews/issue-55/`. It
-accepted these bounded fragments, including the central grass opening and
+accepted these bounded fragments, including the central opening (then recorded as grass; its floor is stone) and
 separate floor/wall heights. Placement and hidden extents remain estimates.
 
 ## Ground under these beds (25 December 2026)
@@ -66,7 +66,8 @@ its water lies on the registry pool; a joint camera fit of IMG_2331 and IMG_2714
 laser survey, which falls smoothly from 0.69 m at the gate to 0.11 m by the planter on the new line. Good to about
 0.7 m, so this is not a measured placement. A photo from just outside the gate looking in would tighten it.
 The north hedge now runs from the gate to the wall, and from about a metre past the wall to the east gate. IMG_2194
-shows open grass in between, in front of a house door; stone runs into it from the path and is not built yet
+and IMG_2193 show an opening in between, in front of a house door; a short stone spur runs into it from the path, with
+lawn beyond
 (`data/ground_plan_middle_pool.json`, with the triangular lawn and the stone path). The hedge bed ends flush against the steps (IMG_2331).
 Open: faint dark hatching shows close up on the path at the foot of the steps (nothing overlaps there; cause not found).
 
