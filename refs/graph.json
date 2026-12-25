@@ -57513,13 +57513,14 @@
    "featureId": "building:6265201UF1366N_part5",
    "kind": "model-feature",
    "name": "Calle Elena covered walkway",
-   "verification": "unreviewed",
+   "verification": "disputed",
    "photoVerification": "incomplete",
    "placement": {
-    "status": "unreviewed",
+    "status": "disputed",
     "scope": "placement only",
     "blockers": [
-     "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+     "No measured placement packet and independent approval recorded; earlier manual reviews may exist.",
+     "open model-loop discrepancy elena-covered-walkway-less-complete-than-pilot"
     ],
     "reviewIds": [],
     "reportIds": [],
@@ -88086,10 +88087,11 @@
     {
      "id": "model:building:6265201UF1366N_part5",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "No measured placement packet and independent approval recorded; earlier manual reviews may exist.",
+       "open model-loop discrepancy elena-covered-walkway-less-complete-than-pilot"
       ],
       "reviewIds": [],
       "reportIds": [],
@@ -91715,10 +91717,11 @@
     {
      "id": "model:building:6265201UF1366N_part5",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "No measured placement packet and independent approval recorded; earlier manual reviews may exist.",
+       "open model-loop discrepancy elena-covered-walkway-less-complete-than-pilot"
       ],
       "reviewIds": [],
       "reportIds": [],
@@ -117616,10 +117619,11 @@
     {
      "id": "model:building:6265201UF1366N_part5",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "No measured placement packet and independent approval recorded; earlier manual reviews may exist.",
+       "open model-loop discrepancy elena-covered-walkway-less-complete-than-pilot"
       ],
       "reviewIds": [],
       "reportIds": [],
@@ -117724,10 +117728,11 @@
     {
      "id": "model:building:6265201UF1366N_part5",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "No measured placement packet and independent approval recorded; earlier manual reviews may exist.",
+       "open model-loop discrepancy elena-covered-walkway-less-complete-than-pilot"
       ],
       "reviewIds": [],
       "reportIds": [],
@@ -117803,10 +117808,11 @@
     {
      "id": "model:building:6265201UF1366N_part5",
      "placement": {
-      "status": "unreviewed",
+      "status": "disputed",
       "scope": "placement only",
       "blockers": [
-       "No measured placement packet and independent approval recorded; earlier manual reviews may exist."
+       "No measured placement packet and independent approval recorded; earlier manual reviews may exist.",
+       "open model-loop discrepancy elena-covered-walkway-less-complete-than-pilot"
       ],
       "reviewIds": [],
       "reportIds": [],
@@ -137221,6 +137227,27 @@
    "state": "ready",
    "blockers": [],
    "discrepancyKind": "height"
+  },
+  {
+   "id": "discrepancy:elena-covered-walkway-less-complete-than-pilot",
+   "area": "elena",
+   "kind": "model-discrepancy",
+   "task": "elena-tunnel-structure-correction",
+   "status": "open",
+   "requests": [],
+   "description": "Covered walkway on Calle Elena: from the same camera (H1) the original Afterlight pilot shows recessed doorways with tiled sills, small side windows, white kerbs along both edges, a polished floor and full potted shrubs, as in IMG_2518, IMG_2519, IMG_2202 and IMG_2255. The 3D model has flat side walls with doors on them, no windows, blue-grey edges and sparse pots. Use the pilot as a guide to what is missing and the photos as the evidence. Noted by Dave, 25 December 2026.",
+   "sources": [
+    "IMG_2518.jpg",
+    "IMG_2519.jpg",
+    "IMG_2202.jpg",
+    "IMG_2255.jpg"
+   ],
+   "features": [
+    "building:6265201UF1366N_part5"
+   ],
+   "state": "ready",
+   "blockers": [],
+   "discrepancyKind": "completeness"
   }
  ],
  "edges": [
@@ -204120,6 +204147,46 @@
   {
    "from": "model:cervantes_patio_walls.json:cervantes-patio-north-1",
    "to": "discrepancy:cervantes-patio-north-1-east-foot",
+   "relation": "has-discrepancy"
+  },
+  {
+   "from": "discrepancy:elena-covered-walkway-less-complete-than-pilot",
+   "to": "area:elena",
+   "relation": "in-area"
+  },
+  {
+   "from": "discrepancy:elena-covered-walkway-less-complete-than-pilot",
+   "to": "standard:villacana-evidence-v1",
+   "relation": "judged-against"
+  },
+  {
+   "from": "discrepancy:elena-covered-walkway-less-complete-than-pilot",
+   "to": "task:elena-tunnel-structure-correction",
+   "relation": "follow-up"
+  },
+  {
+   "from": "discrepancy:elena-covered-walkway-less-complete-than-pilot",
+   "to": "ref:IMG_2518.jpg",
+   "relation": "observed-in"
+  },
+  {
+   "from": "discrepancy:elena-covered-walkway-less-complete-than-pilot",
+   "to": "ref:IMG_2519.jpg",
+   "relation": "observed-in"
+  },
+  {
+   "from": "discrepancy:elena-covered-walkway-less-complete-than-pilot",
+   "to": "ref:IMG_2202.jpg",
+   "relation": "observed-in"
+  },
+  {
+   "from": "discrepancy:elena-covered-walkway-less-complete-than-pilot",
+   "to": "ref:IMG_2255.jpg",
+   "relation": "observed-in"
+  },
+  {
+   "from": "model:building:6265201UF1366N_part5",
+   "to": "discrepancy:elena-covered-walkway-less-complete-than-pilot",
    "relation": "has-discrepancy"
   }
  ]
