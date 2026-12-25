@@ -1213,12 +1213,12 @@
     "Facades: 0 of 71 kit parts traced from photos.",
     "How sure: 24 photographed, 25 estimated, 3 inferred, 5 known gaps.",
     "Placement: 0 of 53 features verified, 4 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 17 still open; 9 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 17 still open; 11 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 13,
-     "needs-evidence": 1,
+     "ready": 12,
+     "needs-evidence": 2,
      "needs-source-access": 0,
      "awaiting-review": 3,
      "accepted": 0
@@ -1257,6 +1257,24 @@
        "IMG_2197.jpg",
        "IMG_2514.jpg",
        "map:ground"
+      ],
+      "state": "open"
+     },
+     {
+      "id": "elena-lawns-path-mouth-and-corner",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "See the photo request of the same name: the path mouth square on from the lane, and the CALLE ELENA wall corner with something of known height.",
+      "why": "The fix that raises the path and lawns was parked after two reviews. The path should run flush off the lane, but the model leaves a 0.09 m slot there; the west wall's corner step and the patio level behind it are not settled by any photo.",
+      "features": [
+       "frontage_divisions.json:cervantes-lawn-door-path",
+       "lane_walls.json:elena-south-lawn-west-wall"
+      ],
+      "status": "open",
+      "sources": [
+       "IMG_2260.jpg",
+       "IMG_2262.jpg",
+       "IMG_2263.jpg"
       ],
       "state": "open"
      },
@@ -1355,13 +1373,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-elena-lawns-path-mouth-and-corner",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "Elena/Cervantes junction lawns. 1: from the lane, low down, square on to where the tiled path between the two lawns leaves the lane, both kerb ends in frame and something of known height (a bottle) on the join. 2: from the Cervantes ramp by the CALLE ELENA sign, the wall corner with both faces and the end of the low kerb, same object standing at its foot.",
+      "why": "The fix that raises the path and lawns was parked after two reviews. The path should run flush off the lane, but the model leaves a 0.09 m slot there; the west wall's corner step and the patio level behind it are not settled by any photo.",
+      "photoRequest": "elena-lawns-path-mouth-and-corner",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 6
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 5 spots",
+    "headline": "Photos needed: 6 spots",
     "requests": [
      {
       "id": "elena-25-far-end",
@@ -1391,6 +1422,22 @@
       ],
       "ask": "From about 8 m back on Calle Elena south, the arch of the CALLE ELENA 25 passage with the doors either side in frame.",
       "why": "task elena-25-passage: register the portal on the lane",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "elena-lawns-path-mouth-and-corner",
+      "at": [
+       -147.2,
+       67.4
+      ],
+      "look": [
+       -148.4,
+       67.9
+      ],
+      "ask": "Elena/Cervantes junction lawns. 1: from the lane, low down, square on to where the tiled path between the two lawns leaves the lane, both kerb ends in frame and something of known height (a bottle) on the join. 2: from the Cervantes ramp by the CALLE ELENA sign, the wall corner with both faces and the end of the low kerb, same object standing at its foot.",
+      "why": "The fix that raises the path and lawns was parked after two reviews. The path should run flush off the lane, but the model leaves a 0.09 m slot there; the west wall's corner step and the patio level behind it are not settled by any photo.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -4494,12 +4541,12 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 129 photographed, 289 estimated, 67 inferred, 51 known gaps.",
     "Placement: 0 of 721 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 53 still open; 79 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 53 still open; 81 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
-     "ready": 26,
-     "needs-evidence": 19,
+     "ready": 25,
+     "needs-evidence": 20,
      "needs-source-access": 0,
      "awaiting-review": 8,
      "accepted": 0
@@ -4843,6 +4890,24 @@
        "IMG_2286.jpg",
        "IMG_2327.jpg",
        "IMG_2328.jpg"
+      ],
+      "state": "open"
+     },
+     {
+      "id": "elena-lawns-path-mouth-and-corner",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "See the photo request of the same name: the path mouth square on from the lane, and the CALLE ELENA wall corner with something of known height.",
+      "why": "The fix that raises the path and lawns was parked after two reviews. The path should run flush off the lane, but the model leaves a 0.09 m slot there; the west wall's corner step and the patio level behind it are not settled by any photo.",
+      "features": [
+       "frontage_divisions.json:cervantes-lawn-door-path",
+       "lane_walls.json:elena-south-lawn-west-wall"
+      ],
+      "status": "open",
+      "sources": [
+       "IMG_2260.jpg",
+       "IMG_2262.jpg",
+       "IMG_2263.jpg"
       ],
       "state": "open"
      },
@@ -5664,13 +5729,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-elena-lawns-path-mouth-and-corner",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "Elena/Cervantes junction lawns. 1: from the lane, low down, square on to where the tiled path between the two lawns leaves the lane, both kerb ends in frame and something of known height (a bottle) on the join. 2: from the Cervantes ramp by the CALLE ELENA sign, the wall corner with both faces and the end of the low kerb, same object standing at its foot.",
+      "why": "The fix that raises the path and lawns was parked after two reviews. The path should run flush off the lane, but the model leaves a 0.09 m slot there; the west wall's corner step and the patio level behind it are not settled by any photo.",
+      "photoRequest": "elena-lawns-path-mouth-and-corner",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 43
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 64 spots",
+    "headline": "Photos needed: 65 spots",
     "requests": [
      {
       "id": "alberto",
@@ -6148,6 +6226,22 @@
       ],
       "ask": "From about 8 m back on Calle Elena south, the arch of the CALLE ELENA 25 passage with the doors either side in frame.",
       "why": "task elena-25-passage: register the portal on the lane",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "elena-lawns-path-mouth-and-corner",
+      "at": [
+       -147.2,
+       67.4
+      ],
+      "look": [
+       -148.4,
+       67.9
+      ],
+      "ask": "Elena/Cervantes junction lawns. 1: from the lane, low down, square on to where the tiled path between the two lawns leaves the lane, both kerb ends in frame and something of known height (a bottle) on the join. 2: from the Cervantes ramp by the CALLE ELENA sign, the wall corner with both faces and the end of the low kerb, same object standing at its foot.",
+      "why": "The fix that raises the path and lawns was parked after two reviews. The path should run flush off the lane, but the model leaves a 0.09 m slot there; the west wall's corner step and the patio level behind it are not settled by any photo.",
       "priority": 2,
       "state": "open",
       "photos": []

@@ -1432,6 +1432,24 @@
       "radius": 6,
       "since": "2026-12-24",
       "status": "open"
+    },
+    {
+      "id": "elena-lawns-path-mouth-and-corner",
+      "area": "elena",
+      "at": [
+        -147.2,
+        67.4
+      ],
+      "look": [
+        -148.4,
+        67.9
+      ],
+      "ask": "Elena/Cervantes junction lawns. 1: from the lane, low down, square on to where the tiled path between the two lawns leaves the lane, both kerb ends in frame and something of known height (a bottle) on the join. 2: from the Cervantes ramp by the CALLE ELENA sign, the wall corner with both faces and the end of the low kerb, same object standing at its foot.",
+      "why": "The fix that raises the path and lawns was parked after two reviews. The path should run flush off the lane, but the model leaves a 0.09 m slot there; the west wall's corner step and the patio level behind it are not settled by any photo.",
+      "priority": 2,
+      "radius": 12,
+      "since": "2026-12-25",
+      "status": "open"
     }
   ]
 }

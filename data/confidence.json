@@ -1545,31 +1545,31 @@
     },
     "dali_frontages.json:dali-patricia-planter-1": {
       "level": "estimated",
-      "why": "Stepped white plastered street-side planter box confirmed by IMG_2293 & IMG_2700; placed to ~0.5-1 m aerial precision awaiting solved Dal\u00ed ground cameras."
+      "why": "Stepped white plastered street-side planter box confirmed by IMG_2293 & IMG_2700; placed to ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
     },
     "dali_frontages.json:dali-patricia-planter-2": {
       "level": "estimated",
-      "why": "Stepped white plastered street-side planter box confirmed by IMG_2700; placed to ~0.5-1 m aerial precision awaiting solved Dal\u00ed ground cameras."
+      "why": "Stepped white plastered street-side planter box confirmed by IMG_2700; placed to ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
     },
     "dali_frontages.json:dali-patricia-planter-3": {
       "level": "estimated",
-      "why": "Stepped white plastered street-side planter box confirmed by IMG_2700 & IMG_2699; placed to ~0.5-1 m aerial precision awaiting solved Dal\u00ed ground cameras."
+      "why": "Stepped white plastered street-side planter box confirmed by IMG_2700 & IMG_2699; placed to ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
     },
     "dali_frontages.json:dali-patricia-planter-4": {
       "level": "estimated",
-      "why": "Stepped white plastered street-side planter box confirmed by IMG_2700 & IMG_2699; placed to ~0.5-1 m aerial precision awaiting solved Dal\u00ed ground cameras."
+      "why": "Stepped white plastered street-side planter box confirmed by IMG_2700 & IMG_2699; placed to ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
     },
     "dali_frontages.json:dali-patricia-planter-5": {
       "level": "estimated",
-      "why": "Stepped white plastered street-side planter box confirmed by IMG_2699; placed to ~0.5-1 m aerial precision awaiting solved Dal\u00ed ground cameras."
+      "why": "Stepped white plastered street-side planter box confirmed by IMG_2699; placed to ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
     },
     "dali_frontages.json:dali-patricia-south-corner-return": {
       "level": "estimated",
-      "why": "White corner patio return wall on the south side of Calle Patricia (IMG_2293, IMG_2700); ~0.5-1 m aerial precision awaiting solved Dal\u00ed ground cameras."
+      "why": "White corner patio return wall on the south side of Calle Patricia (IMG_2293, IMG_2700); ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
     },
     "dali_frontages.json:dali-patricia-garden-wall-1": {
       "level": "estimated",
-      "why": "White enclosing patio wall behind planter box 1 (IMG_2293, IMG_2700); ~0.5-1 m aerial precision awaiting solved Dal\u00ed ground cameras."
+      "why": "White enclosing patio wall behind planter box 1 (IMG_2293, IMG_2700); ~0.5-1 m aerial precision awaiting solved Dalí ground cameras."
     },
     "dali_frontages.json:dali-patricia-garden-wall-2": {
       "level": "estimated",
@@ -1599,7 +1599,7 @@
   "gaps": [
     {
       "id": "gap:dali-north-plateau-drop",
-      "name": "Pintor Dal\u00ed northern stretch (s = 0-75 m) and 0.58 m plateau drop",
+      "name": "Pintor Dalí northern stretch (s = 0-75 m) and 0.58 m plateau drop",
       "at": [
         -210.5,
         42.0
@@ -2266,21 +2266,21 @@
       "decision": "needs-photos"
     },
     {
-      "id": "gap:cervantes-north-side-east-of-elena",
-      "name": "Cervantes north side, just east of the Elena north mouth: kerb end, lantana, path and brown door",
-      "at": [
-        -139.6,
-        48.0
-      ],
-      "photos": [
-        "IMG_2797.jpg",
-        "IMG_2798.jpg",
-        "IMG_2453.jpg",
-        "IMG_2795.jpg",
-        "IMG_2197.jpg"
-      ],
-      "why": "The photos show the low kerb stopping at a cut end, lantana growing from the ground, a tiled path to a brown door with a curved white cap, and red-leaved shrubs. Seen along the lane only, so nothing fixes their positions; left out until the two photo requests here are answered.",
-      "decision": "needs-photos"
+     "id": "gap:cervantes-north-side-east-of-elena",
+     "name": "Cervantes north side, just east of the Elena north mouth: kerb end, lantana, path and brown door",
+     "at": [
+      -139.6,
+      48.0
+     ],
+     "photos": [
+      "IMG_2797.jpg",
+      "IMG_2798.jpg",
+      "IMG_2453.jpg",
+      "IMG_2795.jpg",
+      "IMG_2197.jpg"
+     ],
+     "why": "The photos show the low kerb stopping at a cut end, lantana growing from the ground, a tiled path to a brown door with a curved white cap, and red-leaved shrubs. Seen along the lane only, so nothing fixes their positions; left out until the two photo requests here are answered.",
+     "decision": "needs-photos"
     }
   ]
 }
