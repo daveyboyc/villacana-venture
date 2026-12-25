@@ -24,7 +24,7 @@ Extends the shared `buildWorld` (`B0` / `E1`) continuous walkthrough east from t
 
 ## Frozen Camera Views (`X3A`–`X3L`)
 
-All views share the main `buildWorld` scene (no reloads), 62° vertical FOV, and 1.55 m eye height (except low seam check `X3L` at 0.38 m). Dynamic local shadow fitting in `src/pilot/main.ts` switches to `X3_SHADOW_BOUNDS` with hysteresis (`player.x > -95 || player.z < -25`, returning below `x < -103 && z > -15`) while keeping `sections.ts` `horizon` and `receivers` untouched so B0/Elena shadows remain bit-for-bit identical to baseline.
+All views share the main `buildWorld` scene (no reloads), 62° vertical FOV, and 1.55 m eye height (except low seam check `X3L` at 0.38 m). Dynamic local shadow fitting in `src/pilot/main.ts` switches between two overlapping X3 shadow boxes (`X3_CARPARK_SHADOW` north/car-park and `X3_SOUTH_SHADOW` lower service road/beach lane) with hysteresis (`player.x > -95 || player.z < -25`, returning below `x < -103 && z > -15`) while keeping `sections.ts` `horizon` and `receivers` untouched so B0/Elena shadows remain bit-for-bit identical to baseline.
 
 | Cam | Subject | World `(x, z)` m | Yaw° / Pitch° | Reference Photo(s) |
 |---|---|---:|---:|---|
@@ -34,17 +34,17 @@ All views share the main `buildWorld` scene (no reloads), 62° vertical FOV, and
 | `X3D` | Main car park palm island | `(-42.5, 22.0)` | `312° / -8°` | `IMG_3100` |
 | `X3E` | South accessible bays & garden | `(-56.0, 21.5)` | `168° / -12°` | `IMG_3097`, `3098`, `3189` |
 | `X3F` | Bin store front & 4F hotel | `(-48.5, 20.8)` | `94° / -6°` | `IMG_3099` |
-| `X3G` | Calle Pintor Picasso long wall | `(-33.5, 17.0)` | `328° / -6°` | `IMG_3125`, `3129` |
+| `X3G` | Calle Pintor Picasso long wall | `(-36.2, 15.3)` | `326° / -5°` | `IMG_3125`, `3129` |
 | `X3H` | Bin door, recess & substation | `(-25.0, 32.5)` | `308° / -8°` | `IMG_3124`, `3123` |
 | `X3I` | Service road SE toward sea | `(-31.5, 26.5)` | `145° / -6°` | `IMG_3105`, `3106` |
 | `X3J` | Forecourt, white tower & 90 MILES | `(4.5, 70.5)` | `315° / -5°` | `IMG_3118`, `3119` |
-| `X3K` | Beach lane mouth looking NNW | `(27.4, 98.5)` | `318° / -10°` | `IMG_2613`, `3067` |
+| `X3K` | Beach lane mouth looking NNW | `(27.5, 97.8)` | `321° / -8°` | `IMG_2613`, `3067` |
 | `X3L` | Low oblique E1–X3 seam (`s123`) | `(-89.8, 19.7)` | `59° / -24°` | `IMG_2444` (construction check) |
 
 ## Provisional Estimates, Confidence & Open Evidence Gaps
 
 - **Solved cameras:** 0 solved in `picasso` (`data/photo_poses.json`). Every X3 feature is **`estimated`** or **`inferred`** (zero measured `placement-verified-by` edges). All registry footprints in `public/map/skeleton.json` are preserved unchanged.
-- **Privacy & safety compliance:** All resident plaques, street-name plinth faces, directory boards, and parked car number plates are blank; scenes are unoccupied; no glass barriers, substitute pool fences, or invisible perimeter walls; original photos stay out of Git.
+- **Privacy & safety compliance:** All villa resident plaques and parked car number plates are strictly blank; scenes are unoccupied; public municipal/community/commercial signs (`CALLE DE PICASSO`, `CALLE DE JUAN GRIS`, `P`, `EXTINTOR`, `RUBBISH COLLECTION`, `COMUNIDAD VILLACANA / OFICINAS`, `90 miles`) use clean procedural signage; no glass barriers, substitute pool fences, or invisible perimeter walls; original photos stay out of Git.
 - **Documented provisional / inferred spans (reversible until ground photos arrive):**
   1. `Calle de Picasso` (`picasso-access`) step+ramp flights (`picasso_path_steps.json`), west retaining wall coping/finish (`picasso_west_lawn.json`), and 17 west front patios (`picasso_front_patios.json`, style inferred from `IMG_3196`).
   2. North & central car-park interior bay layout, parked-car fleet, and inner face of the long east wall (no interior north car-park photo; aligned to Esri zoom-19 aerial & `picasso_car_park.json`).

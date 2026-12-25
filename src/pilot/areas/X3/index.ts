@@ -39,7 +39,10 @@ export function buildX3(m: Mats, terrain: Material): Group {
       mat !== mats.asphaltStripe &&
       mat !== mats.disabledBlue &&
       mat !== mats.laneConcrete &&
-      mat !== mats.gravel;
+      mat !== mats.gravel &&
+      mat !== mats.sea &&
+      mat !== mats.castIronGrate &&
+      mat.name !== "x3-plaster-clean";
     mesh.name = "X3-" + (mat.name || "mesh");
     group.add(mesh);
   }
