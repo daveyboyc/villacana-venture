@@ -1324,6 +1324,114 @@
       "status": "open",
       "ask": "From the Dalí parking bays north of the Calle de Jorge tunnel (s=220-242 m), photograph the front gardens, hedges, doors and patios W1-W3 of 6263501UF1366S_part1, including any entry steps or kerbs up to the patio slabs.",
       "why": "W1-W3 are currently inferred from Esri/Apple aerials and PNOA-LiDAR shows the house floor +0.25-0.33 m above the sloping parking apron"
+    },
+    {
+      "id": "cervantes-brown-door-east-of-elena",
+      "area": "cervantes",
+      "at": [
+        -137.7,
+        49.2
+      ],
+      "look": [
+        -139.0,
+        46.9
+      ],
+      "priority": 1,
+      "radius": 3,
+      "since": "2026-12-24",
+      "status": "open",
+      "ask": "Stand against the south side of Cervantes, opposite the brown door with the curved white cap, about 10 m east of Calle de Elena. Face the door square on, with the tiled path, the whole door, the corner of the house on its right and the ground in frame.",
+      "why": "The model has a solid wall where the photos show a door and a path; no photo shows them square on, so their position and width cannot be measured"
+    },
+    {
+      "id": "cervantes-kerb-end-east-of-elena",
+      "area": "cervantes",
+      "at": [
+        -139.3,
+        50.2
+      ],
+      "look": [
+        -140.6,
+        48.0
+      ],
+      "priority": 1,
+      "radius": 3,
+      "since": "2026-12-24",
+      "status": "open",
+      "ask": "Stand against the south side of Cervantes, about 8 m east of Calle de Elena, opposite the place where the low kerb stops. Face it square on, with the cut end of the kerb, the manhole cover behind it and the full height of the lantana bush in frame.",
+      "why": "The hedge modelled here was a duplicate and has been removed; this view would fix the kerb end and the lantana that really stand there"
+    },
+    {
+      "id": "cervantes-east-south-wall-joint",
+      "area": "cervantes",
+      "at": [
+        -144.0,
+        50.6
+      ],
+      "look": [
+        -142.6,
+        52.5
+      ],
+      "ask": "On Cervantes just east of the Elena mouth, stand on the north side and face the south side square-on where the low planting wall ends and the tall white patio wall with the brown curved-coping door begins. Keep the feet of both walls and the door in frame. Then one from 4 m further east looking back at the same joint.",
+      "why": "wall-gap at (-142.6, 52.5): cervantes-patio-south-3 and cervantes-east-south-wall stop 0.36 m apart. No solved camera is accurate enough to show whether they meet, turn a corner or leave an opening.",
+      "priority": 2,
+      "radius": 6,
+      "since": "2026-12-24",
+      "status": "open"
+    },
+    {
+      "id": "cervantes-north-partitions-feet",
+      "area": "cervantes",
+      "at": [
+        -156.0,
+        49.5
+      ],
+      "look": [
+        -154.1,
+        51.5
+      ],
+      "ask": "From an upper window or terrace of the Cervantes north houses above the patios (between Elena and the Dali side), look down at where each white partition wall meets the house: one photo of the east partition by the Elena corner, one of the west partition about 12 m along. Keep two house corners and the wall foot in frame.",
+      "why": "wall-gap at (-154.1, 51.5) and (-164.8, 57.9): the east and west partitions stop 0.33 m and 0.34 m short of the house. Their record says the ends were stopped before junctions the roof photos hide.",
+      "priority": 2,
+      "radius": 6,
+      "since": "2026-12-24",
+      "status": "open"
+    },
+    {
+      "id": "cervantes-south-wall-ends",
+      "area": "cervantes",
+      "at": [
+        -168.5,
+        64.5
+      ],
+      "look": [
+        -165.7,
+        66.0
+      ],
+      "ask": "On Cervantes, stand on the north side and face the south side square-on at the west end of the low white wall in front of the houses, with the house corner and the wall foot in frame. Do the same about 14 m further west, near (-177.5, 73.0), where the next low wall ends.",
+      "why": "wall-gap at (-165.7, 66.0) and (-177.5, 73.0): cervantes-patio-south-2-west and cervantes-patio-south-1 stop 0.12 m short of what they run towards, and discrepancy cervantes-kerb-walls-height doubts their 0.65 m height.",
+      "priority": 2,
+      "radius": 6,
+      "since": "2026-12-24",
+      "status": "open"
+    },
+    {
+      "id": "cervantes-garden-door-bed-soil",
+      "area": "cervantes",
+      "at": [
+        -155.0,
+        58.6
+      ],
+      "look": [
+        -155.2,
+        57.2
+      ],
+      "ask": "At the Cervantes/Elena junction, stand on the ramp by the arched garden door and look steeply down into the planted bed just west of its steps, parting the hedge if you can: the soil, and whether a wall or step divides it from the long bed that runs west along the lane. Then one from the west end looking back along both beds, with the kerb tops in frame.",
+      "why": "Two fixes for the overlapping soil at (-156.4, 57.9) failed review: the second opened a hole. The hedge hides the soil level and how the two beds join.",
+      "priority": 2,
+      "radius": 6,
+      "since": "2026-12-24",
+      "status": "open"
     }
   ]
 }

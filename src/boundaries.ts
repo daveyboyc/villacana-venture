@@ -70,6 +70,16 @@ function clipBeforeZ(points: Vec2[], maxZ: number): Vec2[] {
   return out;
 }
 
+/** Start a lane at the edge of the lane its first point lies in, so the two sets of tiles are not drawn over each other. */
+function fromLaneEdge(points: Vec2[], through?: BoundaryReference["roads"][number]): Vec2[] {
+  if (!through) return points;
+  const [a, b] = points, length = Math.hypot(b[0] - a[0], b[1] - a[1]), half = through.width / 2;
+  if (roadHeight(through, ...a).distance >= half) return points;
+  let d = 0;
+  while (d < length && roadHeight(through, a[0] + (b[0] - a[0]) * d / length, a[1] + (b[1] - a[1]) * d / length).distance < half) d += 0.01;
+  return [[a[0] + (b[0] - a[0]) * d / length, a[1] + (b[1] - a[1]) * d / length], ...points.slice(1)];
+}
+
 export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryReference): void {
   const tiles=surfaceTexture("paving");
   const flat=(ring:Vec2[],color:string,y:number,map?:THREE.Texture,road?:BoundaryReference["roads"][number],follow=false) => {
@@ -92,7 +102,7 @@ export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryRefe
       const elena=elenaPavingFor(road);
       // Calle Eva's curved west entrance onto Dalí is built by src/eva-lane.ts; skip the old straight diagonal stub across the Dalí asphalt.
       // Dalí's visible lane stops cleanly inside the seaward turning apron (dali-coastal-parking-end, z >= 216.0) so its road-edge border never cuts across the turning area.
-      const pts=road.id==="eva"&&road.points.length>2?road.points.slice(1):road.id==="dali"?clipBeforeZ(road.points,216.5):road.points;
+      const pts=road.id==="eva"&&road.points.length>2?road.points.slice(1):road.id==="dali"?clipBeforeZ(road.points,216.5):road.id==="elena-south"?fromLaneEdge(road.points,reference.roads.find(r=>r.id==="cervantes")):road.points;
       // Elena north meets Cervantes flush: its paving stops at the Cervantes tiles and both follow the ground.
       const mouth=road.id==="elena-north",paved=(past:number)=>mouth?elenaPavedLine(road,cervantes,past):pts;
       flat(ribbon(paved(0.06),road.width+(road.surface==="terracotta"?0.12:0.35)),elena?.marginColor??"#f4f0e5",0.25,undefined,undefined,mouth);
@@ -139,7 +149,7 @@ export function addBoundaryReference(scene: THREE.Scene, reference: BoundaryRefe
     drain.position.set(foot[0],y,foot[1]);drain.rotation.y=Math.atan2(dx,dz);scene.add(drain);
     for (let across=-ramp.width/2+0.06;across<ramp.width/2;across+=0.10) {
       const slat=new THREE.Mesh(new THREE.BoxGeometry(0.035,0.012,0.20),new THREE.MeshStandardMaterial({color:"#9ca3a1"}));
-      slat.position.set(foot[0]+dz/length*across,y+0.013,foot[1]-dx/length*across);slat.rotation.y=drain.rotation.y;scene.add(slat);
+      slat.position.set(foot[0]+dz/length*across,y+0.016,foot[1]-dx/length*across);slat.rotation.y=drain.rotation.y;scene.add(slat);
     }
   }
   // The marked bays sit off the asphalt ribbon, and the tiled ground shows in the

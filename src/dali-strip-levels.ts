@@ -3,7 +3,7 @@ import levels from "../data/dali_strip_levels.json";
 import threshold from "../data/dali_cervantes_threshold.json";
 import { closestOnSegment, pointInRing } from "./geom";
 import { plasterMaterial, surfaceTexture } from "./materials";
-import { siteY } from "./terrain";
+import { refine, siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
 /**
@@ -78,9 +78,10 @@ const pathLevel = (x: number, z: number) => base(x, z) + CLEAR;
 function lawnSurface(bed: Bed, x: number, z: number): number {
   const p = nearestPath(bed, x, z), ref = pathLevel(p.x, p.z), d = drop(x, z);
   if (bed.form === "raised") return Math.max(base(x, z) + CLEAR, ref + d);
-  const toParking = parkingEdge(x, z, edgeOf(bed)).d, w = toParking + p.d > 0 ? p.d / (toParking + p.d) : 1;
+  // The rise starts behind the kerb, so the lawn never comes up through the kerb's flat top.
+  const toParking = parkingEdge(x, z, edgeOf(bed)).d, rise = Math.max(0, p.d - bed.kerbWidth), w = toParking + rise > 0 ? rise / (toParking + rise) : 1;
   const kerbSide = ref + (bed.lawnAtKerb ?? 0.12);
-  return Math.max(base(x, z) + CLEAR, kerbSide, kerbSide + (ref + d - kerbSide) * w);
+  return Math.max(base(x, z) + CLEAR + 0.004, kerbSide, kerbSide + (ref + d - kerbSide) * w);
 }
 
 const CROSS_WEST: Vec2 = [-194.62, 82.22];
@@ -104,7 +105,7 @@ function crossingSurface(x: number, z: number): number {
   const t = (d - CROSS_D0) / (CROSS_D1 - CROSS_D0);
   const lin = yStart + (yEnd - yStart) * t;
   // Stay strictly proud of daliParkingApron (siteY + 0.276 = base + 0.004) over the convex shoulder, tapering to exact yEnd at d = CROSS_D1.
-  const apronGuard = base(x, z) + 0.012;
+  const apronGuard = base(x, z) + 0.016;
   const wGuard = d <= 8.85 ? 1 : Math.max(0, 1 - (d - 8.85) / (CROSS_D1 - 8.85));
   return Math.max(lin, apronGuard * wGuard + yEnd * (1 - wGuard));
 }
@@ -142,11 +143,13 @@ function sheet(ring: Vec2[], height: (x: number, z: number) => number, material:
   const p = geometry.getAttribute("position"), uv = geometry.getAttribute("uv");
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), z = p.getZ(i);
-    p.setY(i, height(x, z));
     uv.setXY(i, x * DALI_COS - z * DALI_SIN, x * DALI_SIN + z * DALI_COS);
   }
-  geometry.computeVertexNormals();
-  const mesh = new THREE.Mesh(geometry, material);
+  // Split along the ground's own facets, as the asphalt under it is: a triangle spanning a rounded slope cuts through.
+  const bent = refine(geometry, siteY, new THREE.Matrix4()), q = bent.getAttribute("position");
+  for (let i = 0; i < q.count; i++) q.setY(i, height(q.getX(i), q.getZ(i)));
+  bent.computeVertexNormals();
+  const mesh = new THREE.Mesh(bent, material);
   mesh.name = name; mesh.receiveShadow = true; mesh.userData.noDrape = true; mesh.userData.referenceSurface = name;
   return mesh;
 }
@@ -161,13 +164,13 @@ function sharedEdges(ring: Vec2[], other: Vec2[], near: number): [Vec2, Vec2][] 
   return out;
 }
 /** A white rendered kerb wall along a line: path-side face from `base` up to `top`, a flat top `width` deep towards `inward`. */
-function wall(out: number[], a: Vec2, b: Vec2, base: (p: Vec2) => number, top: (p: Vec2) => number, width: number, inward: Vec2): void {
+function wall(out: number[], a: Vec2, b: Vec2, base: (p: Vec2) => number, top: (p: Vec2) => number, width: number, inward: Vec2, r = 0.03): void {
   const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.5));
   const at = (t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   const back = (p: Vec2): Vec2 => [p[0] + inward[0] * width, p[1] + inward[1] * width];
   const quad = (p: number[], q: number[], r: number[], s: number[]) => out.push(...p, ...q, ...r, ...p, ...r, ...s);
   for (let k = 0; k < n; k++) {
-    const p0 = at(k / n), p1 = at((k + 1) / n), q0 = back(p0), q1 = back(p1), r = 0.03; // a 3 cm round-over on the front edge
+    const p0 = at(k / n), p1 = at((k + 1) / n), q0 = back(p0), q1 = back(p1); // `r`: the round-over on the front edge
     quad([p0[0], base(p0) - 0.02, p0[1]], [p0[0], top(p0) - r, p0[1]], [p1[0], top(p1) - r, p1[1]], [p1[0], base(p1) - 0.02, p1[1]]);
     const m0: Vec2 = [p0[0] + inward[0] * r, p0[1] + inward[1] * r], m1: Vec2 = [p1[0] + inward[0] * r, p1[1] + inward[1] * r];
     quad([p0[0], top(p0) - r, p0[1]], [m0[0], top(p0), m0[1]], [m1[0], top(p1), m1[1]], [p1[0], top(p1) - r, p1[1]]);
@@ -209,8 +212,12 @@ export function addDaliStripLevels(scene: THREE.Scene): void {
       group.add(sheet(ring, (x, z) => lawnSurface(bed, x, z), turf, id));
       // The kerb along the path: a wall up to just above the bed, or a low kerb in front of the sloped lawn.
       const top = (p: Vec2) => bed.form === "raised" ? pathLevel(...p) + drop(...p) + (bed.kerbAbove ?? 0.03) : pathLevel(...p) + (bed.kerbHeight ?? 0.14);
-      for (const pathId of bed.paths) for (const [a, b] of sharedEdges(ring, zone(pathId).ring, 0.2))
-        wall(kerb, a, b, (p) => pathLevel(...p), top, bed.kerbWidth, inwardOf(a, b, ring));
+      for (const pathId of bed.paths) for (const [a, b] of sharedEdges(ring, zone(pathId).ring, 0.2)) {
+        const n = inwardOf(a, b, ring);
+        // Never lower than the lawn behind it, where the ground rises towards the apron.
+        const clear = (p: Vec2) => bed.form === "raised" ? top(p) : Math.max(top(p), lawnSurface(bed, p[0] + n[0] * bed.kerbWidth, p[1] + n[1] * bed.kerbWidth) + 0.02);
+        wall(kerb, a, b, (p) => pathLevel(...p), clear, bed.kerbWidth, n, bed.form === "raised" ? 0.03 : 0.012); // A deeper round-over dips under the lawn.
+      }
       // The raised bed's end wall facing the apron, down to the crossing tiles.
       if (bed.form === "raised") for (const [a, b] of sharedEdges(ring, crossing, 0.35))
         wall(kerb, a, b, (p) => base(...p), (p) => lawnSurface(bed, ...p) + (bed.kerbAbove ?? 0.03), bed.kerbWidth, inwardOf(a, b, ring));
@@ -289,15 +296,17 @@ export function addDaliStripLevels(scene: THREE.Scene): void {
         const pz = CROSS_WEST[1] + CROSS_UZ * d + CROSS_RZ * a;
         return [px, yFn(px, pz) + lift, pz];
       };
-      for (let i = 0; i < nA; i++) {
+      // Two rows along the ramp, so a cover over the ramp's foot bends where the ramp does.
+      const dm = (d0 + d1) / 2;
+      for (const [e0, e1] of [[d0, dm], [dm, d1]]) for (let i = 0; i < nA; i++) {
         const fa0 = a0 + (a1 - a0) * (i / nA), fa1 = a0 + (a1 - a0) * ((i + 1) / nA);
-        const p0 = pt(d0, fa0), p1 = pt(d1, fa0), p2 = pt(d1, fa1), p3 = pt(d0, fa1);
+        const p0 = pt(e0, fa0), p1 = pt(e1, fa0), p2 = pt(e1, fa1), p3 = pt(e0, fa1);
         out.push(...p0, ...p1, ...p2, ...p0, ...p2, ...p3);
       }
     };
     const slotPos: number[] = [], redMidPos: number[] = [], redSidePos: number[] = [];
-    addSlopedRect(slotPos, CROSS_D1 - 0.09, CROSS_D1 + 0.09, -0.99, +0.99, 6, crossingSurface, 0.009);
-    addSlopedRect(redMidPos, 8.25 - 0.16, 8.25 + 0.16, -0.12 - 0.16, -0.12 + 0.16, 2, crossingSurface, 0.009);
+    addSlopedRect(slotPos, CROSS_D1 - 0.09, CROSS_D1 + 0.09, -0.99, +0.99, 6, crossingSurface, 0.022);
+    addSlopedRect(redMidPos, 8.25 - 0.16, 8.25 + 0.16, -0.12 - 0.16, -0.12 + 0.16, 2, crossingSurface, 0.014);
     addSlopedRect(redSidePos, 10.14 - 0.11, 10.14 + 0.11, -1.12 - 0.14, -1.12 + 0.14, 2, pathLevel, 0.009);
     group.add(
       solid(slotPos, drainSteel, "dali-cervantes-apron-slot-drain"),

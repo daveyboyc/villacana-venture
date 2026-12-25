@@ -165,12 +165,12 @@ export function addElenaNorth(scene: THREE.Scene): void {
     top.position.y = bed.kerb - 0.04;
     top.receiveShadow = true;
     top.name = bed.id;
-    scene.add(top);
+    scene.add(groundElenaWall(top));
     bed.ring.forEach((a, i) => {
       const b = bed.ring[(i + 1) % bed.ring.length];
       const kerb = slab(a, b, bed.kerb, 0.14, plaster);
       kerb.name = bed.id;
-      scene.add(kerb);
+      scene.add(groundElenaWall(kerb));
       // Clipped box hedge just inside the kerb (IMG_2199-2201); a detail, not a layout element.
       if (bed.hedgeBorder && !scene.userData.layoutOnly) {
         const c = bed.ring.reduce((s, p) => [s[0] + p[0] / bed.ring.length, s[1] + p[1] / bed.ring.length], [0, 0]);
