@@ -2,7 +2,7 @@ import {inDaliThreshold} from "./dali-threshold";
 import * as THREE from "three";
 import { groundElenaWall } from "./elena-wall-ground";
 import divisions from "../data/frontage_divisions.json";
-import { closestOnSegment, pointInRing } from "./geom";
+import { pointInRing } from "./geom";
 import { plasterMaterial, surfaceTexture } from "./materials";
 import type { Vec2 } from "./types";
 import skeleton from '../public/map/skeleton.json';
@@ -26,13 +26,17 @@ export function addFrontageDivisions(scene:THREE.Scene):void {
     const material=new THREE.MeshStandardMaterial({color:elenaSpur?'#ffffff':FRONTAGE_COLORS[region.kind],roughness:1,map:elenaSpur?elenaPavingTexture():region.kind==="entrance"?surfaceTexture("paving"):surfaceTexture("turf")});
     const mesh=new THREE.Mesh(geometry,material);mesh.name=region.id;mesh.position.y=(region as {lift?:number}).lift??.025;mesh.receiveShadow=true;mesh.userData.referenceSurface=true;scene.add(mesh);
   }
+  // The narrow planted strip between the lawns and their west and far walls, at lawn level (IMG_2260, IMG_2261).
+  const soil=new THREE.MeshStandardMaterial({color:"#5a4634",roughness:1});
+  for(const strip of divisions.wallBeds) {
+    const geometry=new THREE.ShapeGeometry(new THREE.Shape(strip.ring.map(([x,z])=>new THREE.Vector2(x,-z)))).rotateX(-Math.PI/2);
+    const mesh=new THREE.Mesh(geometry,soil);mesh.name=strip.id;mesh.position.y=strip.lift;mesh.receiveShadow=true;mesh.userData.referenceSurface=true;scene.add(mesh);
+  }
   const stone=plasterMaterial("#fffdf3");
-  const elenaSouth=skeleton.boundaryReference.roads.find(r=>r.id==='elena-south')!;
   for(const border of frontageBorders) for(let i=0;i<border.points.length-1;i++) {
     const [ax,az]=border.points[i],[bx,bz]=border.points[i+1],length=Math.hypot(bx-ax,bz-az);
-    // Beside the lane the kerb stands on the drawn tiles (0.27 m over the ground), 0.14 m above them as photographed.
-    const besideLane=elenaSouth.points.slice(1).some((q,k)=>closestOnSegment((ax+bx)/2,(az+bz)/2,...elenaSouth.points[k] as Vec2,...q as Vec2).d<elenaSouth.width/2+.4);
-    const top=besideLane?.27+border.height-.06:border.height;
+    // Lane, lawns and door path are all drawn 0.27 m over the ground; the kerb stands 0.14 m above them as photographed.
+    const top=.27+border.height-.06;
     const curb=new THREE.Mesh(new THREE.BoxGeometry(length,top,border.width),stone);
     curb.position.set((ax+bx)/2,top/2,(az+bz)/2);curb.rotation.y=-Math.atan2(bz-az,bx-ax);curb.receiveShadow=curb.castShadow=true;scene.add(groundElenaWall(curb)); // Bends with the ground, as the lawn beside it does.
   }

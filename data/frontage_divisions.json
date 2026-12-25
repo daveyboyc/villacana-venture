@@ -39,9 +39,9 @@
     "IMG_2367.jpg",
     "ELENA-ROOF-2026-11-17.jpg"
    ],
-   "trust": "Surface type and white edging supported by listed ground photos; extent traced approximately from satellite/registry context, not a property survey; reviewed against IMG_2358/2367 roof views on 2026-10-15: lane, white kerb and door-approach relationships corroborated, existing approximate outline retained without a calibrated retrace 17 November 2026 (task elena-junction-lawns-roof): retraced through two solved roof cameras (ELENA-ROOF-2026-11-17.jpg, IMG_2358) on the ground surface and checked on the Esri aerial. The lane edge follows the white kerb photographed against the lane tiles (seven kerb points, 0.08 m rms, worst 0.12 m), about 0.45 m east of the old line; the west edge runs to the foot of the refitted west wall (0.35 m from its centreline, leaving the shrub strip) where the photos and the aerial show lawn, not paving. Its cross-path edge sits on the kerb against the path (photo kerb points -0.11 to 0.15 m). The north edge runs along the Cervantes south wall, hidden behind the foreground garden wall in both roof photos: inferred from the aerial's lawn edge. 17 November 2026: drawn 0.16 m above the ground (0.10 m above the lane surface), so the grass sits just below the top of its kerb as IMG_2262, IMG_2286 and the roof photos show; it was 0.025 m, below the lane.",
+   "trust": "Surface type and white edging supported by listed ground photos; extent traced approximately from satellite/registry context, not a property survey; reviewed against IMG_2358/2367 roof views on 2026-10-15: lane, white kerb and door-approach relationships corroborated, existing approximate outline retained without a calibrated retrace 17 November 2026 (task elena-junction-lawns-roof): retraced through two solved roof cameras (ELENA-ROOF-2026-11-17.jpg, IMG_2358) on the ground surface and checked on the Esri aerial. The lane edge follows the white kerb photographed against the lane tiles (seven kerb points, 0.08 m rms, worst 0.12 m), about 0.45 m east of the old line; the west edge runs to the foot of the refitted west wall (0.35 m from its centreline, leaving the shrub strip) where the photos and the aerial show lawn, not paving. Its cross-path edge sits on the kerb against the path (photo kerb points -0.11 to 0.15 m). The north edge runs along the Cervantes south wall, hidden behind the foreground garden wall in both roof photos: inferred from the aerial's lawn edge. 17 November 2026: drawn 0.16 m above the ground (0.10 m above the lane surface), so the grass sits just below the top of its kerb as IMG_2262, IMG_2286 and the roof photos show; it was 0.025 m, below the lane. 25 December 2026: raised from 0.16 m to 0.27 m over the ground, the height the lane tiles are drawn at. IMG_2260, IMG_2263 and IMG_2329 show the grass close to the lane's level inside the kerb; the exact difference is not measured.",
    "status": "photo-backed type; approximate extent",
-   "lift": 0.16
+   "lift": 0.27
   },
   {
    "id": "cervantes-elena-lawn-2",
@@ -74,9 +74,9 @@
     "IMG_2367.jpg",
     "ELENA-ROOF-2026-11-17.jpg"
    ],
-   "trust": "Surface type and white edging supported by listed ground photos; extent traced approximately from satellite/registry context, not a property survey; reviewed against IMG_2358/2367 roof views on 2026-10-15: lane, white kerb and door-approach relationships corroborated, existing approximate outline retained without a calibrated retrace 16 November 2026 (data/lane_walls.json): the north-west corner was moved 0.69 m (0.61 m east, 0.32 m north), from (-153.0, 71.9) to (-152.39, 71.58), to sit 0.45 m inside the photographed west wall whose doors stand on the built sills; IMG_2260 and IMG_2261 show this lawn edge running straight along that wall behind a bed. 17 November 2026 (task elena-junction-lawns-roof): retraced through two solved roof cameras (ELENA-ROOF-2026-11-17.jpg, IMG_2358) on the ground surface and checked on the Esri aerial. The lane edge follows the white kerb photographed against the lane tiles (seven kerb points, 0.08 m rms, worst 0.12 m), about 0.45 m east of the old line; the west edge runs to the foot of the refitted west wall (0.35 m from its centreline, leaving the shrub strip) where the photos and the aerial show lawn, not paving. The far edge against the cypress wall is unchanged: at 22-24 m the roof cameras do not fix depth to better than about 1 m. 17 November 2026: drawn 0.16 m above the ground (0.10 m above the lane surface), so the grass sits just below the top of its kerb as IMG_2262, IMG_2286 and the roof photos show; it was 0.025 m, below the lane.",
+   "trust": "Surface type and white edging supported by listed ground photos; extent traced approximately from satellite/registry context, not a property survey; reviewed against IMG_2358/2367 roof views on 2026-10-15: lane, white kerb and door-approach relationships corroborated, existing approximate outline retained without a calibrated retrace 16 November 2026 (data/lane_walls.json): the north-west corner was moved 0.69 m (0.61 m east, 0.32 m north), from (-153.0, 71.9) to (-152.39, 71.58), to sit 0.45 m inside the photographed west wall whose doors stand on the built sills; IMG_2260 and IMG_2261 show this lawn edge running straight along that wall behind a bed. 17 November 2026 (task elena-junction-lawns-roof): retraced through two solved roof cameras (ELENA-ROOF-2026-11-17.jpg, IMG_2358) on the ground surface and checked on the Esri aerial. The lane edge follows the white kerb photographed against the lane tiles (seven kerb points, 0.08 m rms, worst 0.12 m), about 0.45 m east of the old line; the west edge runs to the foot of the refitted west wall (0.35 m from its centreline, leaving the shrub strip) where the photos and the aerial show lawn, not paving. The far edge against the cypress wall is unchanged: at 22-24 m the roof cameras do not fix depth to better than about 1 m. 17 November 2026: drawn 0.16 m above the ground (0.10 m above the lane surface), so the grass sits just below the top of its kerb as IMG_2262, IMG_2286 and the roof photos show; it was 0.025 m, below the lane. 25 December 2026: raised from 0.16 m to 0.27 m over the ground, the height the lane tiles are drawn at. IMG_2260, IMG_2263 and IMG_2329 show the grass close to the lane's level inside the kerb; the exact difference is not measured.",
    "status": "photo-backed type; approximate extent",
-   "lift": 0.16
+   "lift": 0.27
   },
   {
    "id": "cervantes-west-planting",
@@ -305,8 +305,9 @@
     "IMG_2330.jpg",
     "ELENA-ROOF-2026-11-17.jpg"
    ],
-   "trust": "Surface type and white edging supported by listed ground photos; extent traced approximately from satellite/registry context, not a property survey 26 October material recheck: plain square tiles on this approach align with the south Elena grid; UVs share lane axes/phase while the existing path ring/level remain unchanged. Grid origin/pitch fit the model and are not survey measurements. 17 November 2026: east end carried to the measured lane kerb and west end to the face of the moved west wall at its lawn door (task elena-junction-lawns-roof); its sides are unchanged.",
-   "status": "photo-backed type; approximate extent"
+   "trust": "Surface type and white edging supported by listed ground photos; extent traced approximately from satellite/registry context, not a property survey 26 October material recheck: plain square tiles on this approach align with the south Elena grid; UVs share lane axes/phase while the existing path ring/level remain unchanged. Grid origin/pitch fit the model and are not survey measurements. 17 November 2026: east end carried to the measured lane kerb and west end to the face of the moved west wall at its lawn door (task elena-junction-lawns-roof); its sides are unchanged. 25 December 2026: raised to the lane tiles' drawn height (0.27 m over the ground, was 0.025 m). IMG_2260 and IMG_2263 show the path running level off the lane, with its kerbs turning the corners at one height.",
+   "status": "photo-backed type; approximate extent",
+   "lift": 0.27
   }
  ],
  "borders": [
@@ -368,6 +369,78 @@
     "ELENA-ROOF-2026-11-17.jpg"
    ],
    "trust": "Low white lawn edging visible in photos; exact alignment and dimensions approximate; reviewed against IMG_2358/2367 roof views on 2026-10-15: lane, white kerb and door-approach relationships corroborated, existing approximate outline retained without a calibrated retrace 17 November 2026: the kerb runs only along the lane and the cross path, where the photos show it; along the west wall the lawn meets a shrub strip at the wall foot and has no white kerb (ELENA-ROOF-2026-11-17.jpg, IMG_2358). 17 November 2026: 0.2 m above the ground, about 0.14 m above the lane as photographed (was 0.12 m, 0.06 m above the lane)."
+  }
+ ],
+ "wallBeds": [
+  {
+   "id": "cervantes-elena-lawn-1-wall-bed",
+   "lift": 0.255,
+   "ring": [
+    [
+     -157.531,
+     61.427
+    ],
+    [
+     -157.968,
+     61.397
+    ],
+    [
+     -153.268,
+     68.61
+    ],
+    [
+     -152.673,
+     69.727
+    ],
+    [
+     -152.265,
+     69.509
+    ]
+   ],
+   "evidence": [
+    "IMG_2260.jpg",
+    "IMG_2261.jpg",
+    "ELENA-ROOF-2026-11-17.jpg",
+    "IMG_2358.jpg"
+   ],
+   "trust": "Narrow planted strip at the wall foot, level with the lawn: IMG_2260 and IMG_2261 show grass and planted soil running to the wall with no drop. Its edges are the traced lawn and wall lines; the soil's own level is not measured."
+  },
+  {
+   "id": "cervantes-elena-lawn-2-wall-bed",
+   "lift": 0.255,
+   "ring": [
+    [
+     -151.847,
+     70.532
+    ],
+    [
+     -152.156,
+     70.698
+    ],
+    [
+     -149.411,
+     75.847
+    ],
+    [
+     -145.04,
+     73.661
+    ],
+    [
+     -145.084,
+     73.292
+    ],
+    [
+     -149.262,
+     75.381
+    ]
+   ],
+   "evidence": [
+    "IMG_2260.jpg",
+    "IMG_2261.jpg",
+    "ELENA-ROOF-2026-11-17.jpg",
+    "IMG_2358.jpg"
+   ],
+   "trust": "Narrow planted strip at the wall foot, level with the lawn: IMG_2260 and IMG_2261 show grass and planted soil running to the wall with no drop. Its edges are the traced lawn and wall lines; the soil's own level is not measured."
   }
  ]
 }

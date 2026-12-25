@@ -31,7 +31,7 @@ export function wallFrame(wallId: string, segment: number, side: string) {
   // A right-handed frame needs x × up = n: x runs along u or against it, and the viewer facing the wall has x to their right.
   const x: Vec2 = -u[1] === n[0] && u[0] === n[1] ? u : [-u[0], -u[1]];
   const turn = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(x[0], 0, x[1]), new THREE.Vector3(0, 1, 0), new THREE.Vector3(n[0], 0, n[1])));
-  return { a, u, n, x, turn, forward: x === u, half: w.thickness / 2, length: l, height: w.height };
+  return { a, u, n, x, turn, forward: x === u, half: w.thickness / 2, length: l, height: w.height, raise: w.raise };
 }
 
 function cypress(height: number, radius: number): THREE.Group {
@@ -83,7 +83,7 @@ export function addElenaJunctionDetails(into: THREE.Scene, keep: (x: number, z: 
   for (const c of data.cypresses) {
     const [x, z] = c.at;
     if (!keep(x, z) || !clear(x, z, c.radius)) { omit(c.id); continue; }
-    const tree = cypress(c.height, c.radius); tree.position.set(x, siteY(x, z) + 0.12, z); tree.name = c.id;
+    const tree = cypress(c.height, c.radius); tree.position.set(x, siteY(x, z) + lawnLift("cervantes-elena-lawn-2") - 0.04, z); tree.name = c.id;
     tree.traverse((o) => { o.userData.noDrape = true; }); root.add(tree);
   }
 
@@ -98,7 +98,7 @@ export function addElenaJunctionDetails(into: THREE.Scene, keep: (x: number, z: 
       // Local x along the wall (with or against u, see wallFrame), z out of its face: start at whichever end x begins.
       const start = f.forward ? s : s + len;
       const sx = f.a[0] + f.u[0] * start + f.n[0] * f.half, sz = f.a[1] + f.u[1] * start + f.n[1] * f.half;
-      piece.position.set(sx, siteY(sx, sz), sz);
+      piece.position.set(sx, siteY(sx, sz) + f.raise, sz);
       piece.quaternion.copy(f.turn);
       piece.name = c.id; piece.traverse((o) => { o.userData.noDrape = true; }); root.add(piece);
     }
@@ -110,7 +110,7 @@ export function addElenaJunctionDetails(into: THREE.Scene, keep: (x: number, z: 
     const x = f.a[0] + f.u[0] * sh.at + f.n[0] * off, z = f.a[1] + f.u[1] * sh.at + f.n[1] * off;
     if (!keep(x, z) || !clear(x, z, sh.width / 2)) { omit(`west-wall-shrub-${i}`); continue; }
     const bush = looseShrub({ width: sh.width, depth: sh.width * 0.8, height: sh.height, seed: seed++, leaf: "glossy", leafSize: [0.1, 0.08], greens: ["#5f8a3e", "#6f9a48", "#7fa852", "#56803a"], stems: 5 });
-    bush.position.set(x, siteY(x, z) + 0.12, z); bush.name = "west-wall-shrub"; bush.traverse((o) => { o.userData.noDrape = true; }); root.add(bush);
+    bush.position.set(x, siteY(x, z) + f.raise - 0.04, z); bush.name = "west-wall-shrub"; bush.traverse((o) => { o.userData.noDrape = true; }); root.add(bush);
   }
 
   // White facade pieces the photos show on registry faces: boxes in the face's frame (along it, out of it, up).
@@ -156,7 +156,7 @@ export function addElenaJunctionDetails(into: THREE.Scene, keep: (x: number, z: 
     const k = f.forward ? i : sg.plaques.length - 1 - i, s = sg.from + k * (sg.plaqueWidth + sg.gap) + sg.plaqueWidth / 2;
     const x = f.a[0] + f.u[0] * s + f.n[0] * (f.half + 0.012), z = f.a[1] + f.u[1] * s + f.n[1] * (f.half + 0.012);
     const plaque = new THREE.Mesh(new THREE.PlaneGeometry(sg.plaqueWidth, sg.plaqueHeight), new THREE.MeshStandardMaterial({ map: signTexture(text), roughness: 0.5 }));
-    plaque.position.set(x, siteY(x, z) + sg.y, z);
+    plaque.position.set(x, siteY(x, z) + f.raise + sg.y, z);
     plaque.quaternion.copy(f.turn);
     plaque.name = sg.id; plaque.userData.noDrape = true; root.add(plaque);
   });

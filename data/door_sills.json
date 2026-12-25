@@ -25,12 +25,13 @@
         "IMG_2261.jpg",
         "IMG_2330.jpg"
       ],
-      "trust": "Red tread with a white riser where the tiled path between the two lawns meets a brown door in the white wall on their west side. Door placed just past the traced end of cervantes-lawn-door-path, facing back along it; IMG_2330 puts it at bearing 182 deg against 184 deg here. Height 0.12 m and size estimated. Moved 17 November 2026 with the wall's far length, 1.07 m along the Cervantes wall line, to the measured end of the cross path (0.19 m).",
+      "trust": "Red tread with a white riser where the tiled path between the two lawns meets a brown door in the white wall on their west side. Door placed just past the traced end of cervantes-lawn-door-path, facing back along it; IMG_2330 puts it at bearing 182 deg against 184 deg here. Height 0.12 m and size estimated. Moved 17 November 2026 with the wall's far length, 1.07 m along the Cervantes wall line, to the measured end of the cross path (0.19 m). 25 December 2026: one riser above the raised door path and lawn (0.27 m over the ground).",
       "photoBearings": {
         "IMG_2330.jpg": 182,
         "IMG_2261.jpg": 168
       },
-      "bearingNote": "Bearing of the door from the camera, from its compass heading plus the door's pixel offset (about 1162 px focal length). IMG_2261's heading reads about 20 deg low against both doors; only the spacing between them is used from it."
+      "bearingNote": "Bearing of the door from the camera, from its compass heading plus the door's pixel offset (about 1162 px focal length). IMG_2261's heading reads about 20 deg low against both doors; only the spacing between them is used from it.",
+      "ground": 0.27
     },
     {
       "id": "elena-bed-door-sill",
@@ -51,12 +52,13 @@
         "IMG_2261.jpg",
         "IMG_2330.jpg"
       ],
-      "trust": "Red sill under a brown door set in a slightly projecting length of the same wall, about 2.8 m north of the first, with shrubs in front (IMG_2261). IMG_2330 puts it at bearing 195 deg against 190 deg here. Spacing, projection and height estimated. Moved 17 November 2026 onto the refitted wall (data/lane_walls.json): to (-154.01, 67.24), where both solved roof cameras put the door; IMG_2330's bearing to it is now 189.6 deg against 195 read from the photo.",
+      "trust": "Red sill under a brown door set in a slightly projecting length of the same wall, about 2.8 m north of the first, with shrubs in front (IMG_2261). IMG_2330 puts it at bearing 195 deg against 190 deg here. Spacing, projection and height estimated. Moved 17 November 2026 onto the refitted wall (data/lane_walls.json): to (-154.01, 67.24), where both solved roof cameras put the door; IMG_2330's bearing to it is now 189.6 deg against 195 read from the photo. 25 December 2026: one riser above the raised door path and lawn (0.27 m over the ground).",
       "photoBearings": {
         "IMG_2330.jpg": 195,
         "IMG_2261.jpg": 179
       },
-      "bearingNote": "Bearing of the door from the camera, from its compass heading plus the door's pixel offset (about 1162 px focal length). IMG_2261's heading reads about 20 deg low against both doors; only the spacing between them is used from it."
+      "bearingNote": "Bearing of the door from the camera, from its compass heading plus the door's pixel offset (about 1162 px focal length). IMG_2261's heading reads about 20 deg low against both doors; only the spacing between them is used from it.",
+      "ground": 0.27
     }
   ],
   "omittedDoors": [
