@@ -614,8 +614,8 @@
       "why": "Low white wall and tall hedge beside the ramp clear in three photos; length, depth and exact position (about 1 m) estimated."
     },
     "raised_terraces.json:middle-pool-nw-hedge-bed": {
-      "level": "photographed",
-      "why": "Wall and hedge between the steps and the gate clear in three photos; line, length and depth estimated."
+      "level": "estimated",
+      "why": "Wall and hedge between the steps and the gate clear in three photos; its line, length, depth and the end beside the steps are estimated to 0.3-0.5 m, not measured."
     },
     "raised_terraces.json:middle-pool-curved-hedge-patio": {
       "level": "inferred",
