@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import data from "../data/elena_walkway.json";
 import skeleton from "../public/map/skeleton.json";
-import { clippedHedge, looseShrub } from "./clipped-plants";
+import { clippedHedge, scheffleraBush } from "./clipped-plants";
 import { blankPlaqueCanvas, doorMatCanvas, elenaFloorCanvas, FLOOR_UNITS, hatchCanvas, letterTilesCanvas, lionTilesCanvas, pebbleCanvas, plainTileCanvas, studCanvas, warningCanvas } from "./elena-walkway-canvas";
 import { centroid } from "./geom";
 import { siteY } from "./terrain";
@@ -45,10 +45,9 @@ export function inElenaWalkway(x: number, z: number): boolean {
   return a > -0.4 && a < LEN + 0.4 && Math.abs(b) < HALF + 0.4;
 }
 
-/** Floor height above the lane at a point of the walkway: steps on the south share, ramp on the north, a floor-level ledge along each wall behind the arch pier, then level. */
+/** Floor height above the lane at a point of the walkway: steps on the south share, ramp on the north, then level. The narrow ledges along the walls are drawn but not stood on, so walking stays as it was. */
 export function walkwayRise(a: number, b: number): number | undefined {
   if (a < 0 || a > LEN || b < -HALF || b > HALF) return undefined;
-  if (a >= PIER && (b < P.stepOuter || b > P.rampOuter)) return RISE;
   if (b <= SPLIT) return (RISE * P.risers.filter((r) => a >= r).length) / STEP_TOP;
   return RISE * Math.min(1, a / P.rampLength);
 }
@@ -182,11 +181,13 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
   const soffit = soffitY(), kit = new Kit();
   // Clean white plaster with no picture: the photographs show plain, freshly painted walls.
   const white = new THREE.MeshStandardMaterial({ color: "#fffcf4", roughness: 0.95, side: THREE.DoubleSide, emissive: "#fff3de", emissiveIntensity: 0.12 });
+  // The ceiling faces the ground, which the model lights a dull grey; the photographs show it white.
+  const overhead = white.clone(); overhead.emissiveIntensity = 0.32;
   const solid = (color: string, roughness = 0.6, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness, side: THREE.DoubleSide });
   const picture = (canvas: HTMLCanvasElement, roughness = 0.8, repeat = false, layer = 0) => new THREE.MeshStandardMaterial({
     map: texture(canvas, repeat), roughness, side: THREE.DoubleSide, ...(layer ? { polygonOffset: true, polygonOffsetFactor: -layer, polygonOffsetUnits: -layer } : {}),
   });
-  const brown = solid("#4b2c1f", 0.5), brownDark = solid("#382017", 0.55), brass = solid("#b08a3e", 0.35, 0.5), iron = solid("#2d4a41", 0.6), dark = solid("#1d2123", 0.6);
+  const brown = solid("#523d29", 0.5), brownDark = solid("#3b2b1d", 0.55), brass = solid("#b08a3e", 0.35, 0.5), iron = solid("#2d4a41", 0.6), dark = solid("#1d2123", 0.6);
   const sillRed = solid("#a4492f", 0.7), cover = solid("#7c2a26", 0.75);
 
   // ---- Floor.
@@ -241,7 +242,7 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
   kit.add(ramp, picture(studCanvas(), 0.95, true), "walkway-ramp");
 
   // ---- Ceiling and the round arch on square piers at each end.
-  kit.add(new THREE.PlaneGeometry(LEN, 2 * OUT).rotateX(Math.PI / 2).translate(LEN / 2, soffit - 0.01, 0), white, "walkway-ceiling", false);
+  kit.add(new THREE.PlaneGeometry(LEN, 2 * OUT).rotateX(Math.PI / 2).translate(LEN / 2, soffit - 0.01, 0), overhead, "walkway-ceiling", false);
   const A = M.arches, spring = FLOOR + A.spring, crown = FLOOR + A.crown;
   const arch = new THREE.Shape();
   arch.moveTo(-OUT, spring); arch.lineTo(-OUT, soffit + 0.3); arch.lineTo(OUT, soffit + 0.3); arch.lineTo(OUT, spring); arch.lineTo(A.half, spring);
@@ -281,8 +282,8 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
     };
     const deep = W + q.niches[0].depth, thick = 0.09;
     // East of the recess, then the flank of the first bay.
-    kit.box(s, [PIER, r0], [W, OUT], [sunk, roof], white, "walkway-wall");
-    kit.box(s, [r0 - thick, r0], [W + 0.02, deep + 0.05], [sunk, roof], white, "walkway-wall");
+    plan([[PIER, W], [r0, W], [r0, OUT], [PIER, OUT]], [sunk, roof], "walkway-wall", { at: [r0, W], r: 0.07 });
+    kit.box(s, [r0 - thick, r0], [W + 0.08, deep + 0.05], [sunk, roof], white, "walkway-wall");
     // The block that holds the double door, with a flank to each bay.
     kit.box(s, [b0, b1], [back, OUT], [sunk, roof], white, "walkway-door-block");
     for (const a of [[b0, b0 + thick], [b1 - thick, b1]]) kit.box(s, a, [back + 0.02, deep + 0.05], [sunk, roof], white, "walkway-door-block");
@@ -302,10 +303,10 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
       const a = n.along, c = s === 1 ? [back, deep] : [-deep, -back];
       kit.box(s, a, [back + 0.02, deep], [sunk, step - 0.004], white, "walkway-threshold-face");
       kit.flat(a, c, step, plain, "walkway-threshold", square, [a[0], c[0]]);
-      const head = new THREE.Shape(), mid = (a[0] + a[1]) / 2, half = (a[1] - a[0]) / 2, y0 = FLOOR + n.arch.spring, y1 = FLOOR + n.arch.crown;
+      const head = new THREE.Shape(), mid = (a[0] + a[1]) / 2, half = (a[1] - a[0]) / 2, y0 = FLOOR + n.arch.spring, y1 = FLOOR + n.arch.crown, front = W + n.arch.setBack;
       head.moveTo(a[0], y0); head.lineTo(a[0], roof); head.lineTo(a[1], roof); head.lineTo(a[1], y0);
       head.absellipse(mid, y0, half, y1 - y0, 0, Math.PI, false);
-      kit.add(plate(head, deep + 0.05 - back).translate(0, 0, s === 1 ? back : -deep - 0.05), white, "walkway-bay-arch");
+      kit.add(plate(head, deep + 0.05 - front).translate(0, 0, s === 1 ? front : -deep - 0.05), white, "walkway-bay-arch");
       singleDoor(s, [a[0], a[1]], step, FLOOR + n.arch.crown, deep, n.knob === "west" ? 1 : -1, n.id);
       // The tile border round the mat belongs to the floor; the loose mat is a fitting.
       const ma = [mid - 0.36, mid + 0.36], mc = [back, back + 0.46], lt = 0.066, y = step + 0.004;
@@ -321,7 +322,7 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
         kit.add(g, picture(doorMatCanvas(n.mat), 1), "walkway-door-mat");
       }
       if ("number" in n && n.number) {
-        const up = n.numberUp!; kit.picture(s, [mid - 0.075, mid + 0.075], [FLOOR + up[0], FLOOR + up[1]], back - 0.006, picture(letterTilesCanvas([n.number], 128), 0.45), `sign-${n.id}`);
+        const up = n.numberUp!; kit.picture(s, [mid - 0.075, mid + 0.075], [FLOOR + up[0], FLOOR + up[1]], front - 0.006, picture(letterTilesCanvas([n.number], 128), 0.45), `sign-${n.id}`);
       }
     }
     doubleDoor(s, q.doubleDoor.along, step, q.doubleDoor.height, back);
@@ -431,7 +432,7 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
     }
     // ---- Full schefflera heads over the two terracotta pots (the pots are props in data/objects.json).
     M.pots.forEach((p, i) => {
-      const bush = looseShrub({ width: p.bush[0], depth: p.bush[0] * 0.94, height: p.bush[1], seed: 71 + i, leaf: "glossy", leafSize: [0.062, 0.03], greens: ["#2f5a2b", "#3f7034", "#4f8240", "#295026"], inside: "#1c3519" });
+      const bush = scheffleraBush({ width: p.bush[0], height: p.bush[1], seed: 71 + i });
       bush.name = "walkway-pot-foliage"; bush.position.set(p.along, FLOOR + p.foliageFrom, p.across); root.add(bush);
     });
     // ---- Clipped hedges behind low white kerbs either side of the path beyond the west arch.

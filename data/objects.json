@@ -290,7 +290,8 @@
     "x": -162.58,
     "z": 41.96,
     "evidence": "photo:IMG_2202.jpg",
-    "note": "Large terracotta pot with shrub, inside the passage against the north pillar of the west arch."
+    "note": "Large terracotta pot with shrub, inside the passage against the north pillar of the west arch.",
+    "scale": 0.8
   },
   {
     "id": "calle-elena-4",
@@ -298,7 +299,8 @@
     "x": -161.85,
     "z": 43.55,
     "evidence": "photo:IMG_2202.jpg",
-    "note": "Matching terracotta pot with shrub against the south pillar of the west arch."
+    "note": "Matching terracotta pot with shrub against the south pillar of the west arch.",
+    "scale": 0.8
   },
   {
     "id": "calle-elena-5",

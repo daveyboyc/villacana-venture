@@ -344,7 +344,9 @@
        "spring": 1.95,
        "crown": 2.07,
        "photoSpring": 2.05,
-       "photoCrown": 2.16
+       "photoCrown": 2.16,
+       "setBack": 0.55,
+       "basis": "The head sits near the door: the name tiles on the bay's return stand clear in front of it (IMG_2518, 2520). Its set-back is an estimate."
       }
      },
      {
@@ -371,7 +373,9 @@
        "spring": 1.95,
        "crown": 2.07,
        "photoSpring": 2.05,
-       "photoCrown": 2.16
+       "photoCrown": 2.16,
+       "setBack": 0.55,
+       "basis": "The head sits near the door: the name tiles on the bay's return stand clear in front of it (IMG_2518, 2520). Its set-back is an estimate."
       }
      }
     ],
@@ -538,7 +542,9 @@
        "spring": 1.95,
        "crown": 2.07,
        "photoSpring": 2.05,
-       "photoCrown": 2.16
+       "photoCrown": 2.16,
+       "setBack": 0.55,
+       "basis": "The head sits near the door: the name tiles on the bay's return stand clear in front of it (IMG_2518, 2520). Its set-back is an estimate."
       }
      },
      {
@@ -563,7 +569,9 @@
        "spring": 1.95,
        "crown": 2.07,
        "photoSpring": 2.05,
-       "photoCrown": 2.16
+       "photoCrown": 2.16,
+       "setBack": 0.55,
+       "basis": "The head sits near the door: the name tiles on the bay's return stand clear in front of it (IMG_2518, 2520). Its set-back is an estimate."
       },
       "numberUp": [
        2.09,

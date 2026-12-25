@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { loadCatalogGlb } from "./catalog";
 
-export type PropPlace = { x: number; y: number; z: number; turn?: number };
+export type PropPlace = { x: number; y: number; z: number; turn?: number; scale?: number };
 
 const isSmallScreen = () => matchMedia("(max-width:700px), (max-height:500px)").matches;
 
@@ -53,11 +53,11 @@ export function addReusableProps(
   const up = new THREE.Vector3(0, 1, 0);
   const one = new THREE.Vector3(1, 1, 1);
   const matrices = places.map(
-    ({ x, y, z, turn }) =>
+    ({ x, y, z, turn, scale }) =>
       new THREE.Matrix4().compose(
         new THREE.Vector3(x, y, z),
         new THREE.Quaternion().setFromAxisAngle(up, turn ?? 0),
-        one,
+        scale ? new THREE.Vector3(scale, scale, scale) : one,
       ),
   );
   const rough = new THREE.InstancedMesh(standInGeometry(kind), standInMaterial, places.length);

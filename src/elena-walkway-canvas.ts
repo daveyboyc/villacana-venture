@@ -5,8 +5,8 @@ export function draw(w: number, h: number, paint: (g: G) => void): HTMLCanvasEle
 }
 export const hash = (a: number, b = 0) => { const f = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return f - Math.floor(f); };
 
-const GROUT = "#c9b3a0", BLUE = "#1f3a78", GLAZE = "#eeeadd";
-const clay = (v: number) => `rgb(${150 + v * 24},${66 + v * 16},${44 + v * 12})`;
+const GROUT = "#bca797", BLUE = "#1f3a78", GLAZE = "#eeeadd";
+const clay = (v: number) => `rgb(${134 + v * 24},${70 + v * 14},${52 + v * 12})`;
 
 /** One 6.6 cm glazed insert, drawn in a unit square. */
 type Motif = "crest" | "ship" | "lion" | "lily" | "castle" | "shield";
@@ -63,7 +63,6 @@ export function elenaFloorCanvas(varied: boolean): HTMLCanvasElement {
       at(i - 0.5, j - 0.5, 1, (x, y, d) => motif(g, varied ? kinds[Math.floor(hash(i * 5 + 2, j * 3 + 7) * 5)] : "crest", x, y, d));
       at(i - 3.5, j - 0.5, 3, (x, y, d) => {
         g.fillStyle = clay(v); g.fillRect(x, y, d, d);
-        g.fillStyle = `rgba(60,20,12,${0.05 + 0.08 * hash(i, j)})`; g.beginPath(); g.ellipse(x + d * (0.3 + 0.4 * v), y + d * 0.5, d * 0.4, d * 0.26, v * 3, 0, 7); g.fill();
       });
     }
   });
@@ -79,10 +78,10 @@ export function plainTileCanvas(nx = 4, ny = 4): HTMLCanvasElement {
 /** Red studded rubber ramp matting. */
 export function studCanvas(): HTMLCanvasElement {
   return draw(256, 256, (g) => {
-    g.fillStyle = "#6f2427"; g.fillRect(0, 0, 256, 256);
+    g.fillStyle = "#5c2428"; g.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) {
-      g.fillStyle = "#9a3338"; g.fillRect(i * 16 + 2, j * 16 + 2, 12, 12);
-      g.fillStyle = "#ad4c4f"; g.fillRect(i * 16 + 2, j * 16 + 2, 12, 3);
+      g.fillStyle = "#82343a"; g.fillRect(i * 16 + 2, j * 16 + 2, 12, 12);
+      g.fillStyle = "#96494c"; g.fillRect(i * 16 + 2, j * 16 + 2, 12, 3);
     }
   });
 }
@@ -90,17 +89,17 @@ export function studCanvas(): HTMLCanvasElement {
 export function pebbleCanvas(w: number, h: number): HTMLCanvasElement {
   return draw(w, h, (g) => {
     g.fillStyle = "#8f8c7e"; g.fillRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2, R = h * 0.4, edge = h * 0.09, step = h / 74;
+    const cx = w / 2, cy = h / 2, R = h * 0.4, edge = h * 0.09, step = h / 60;
     const pebble = (x: number, y: number, a: number, white: boolean, k: number) => {
       const v = hash(k, 3);
-      g.fillStyle = white ? `rgb(${212 + v * 26},${208 + v * 24},${192 + v * 24})` : `rgb(${38 + v * 42},${40 + v * 40},${38 + v * 34})`;
-      g.beginPath(); g.ellipse(x, y, step * (white ? 0.62 : 0.86), step * (white ? 0.42 : 0.34), a, 0, 7); g.fill();
+      g.fillStyle = white ? `rgb(${190 + v * 26},${186 + v * 24},${166 + v * 24})` : `rgb(${38 + v * 42},${40 + v * 40},${38 + v * 34})`;
+      g.beginPath(); g.ellipse(x, y, step * (white ? 0.58 : 0.62 + v * 0.3), step * (white ? 0.36 : 0.3), a + (white ? 0 : (hash(k, 4) - 0.5) * 0.5), 0, 7); g.fill();
     };
     // Petals: six circles of the ring's radius centred on the ring, as a compass flower.
     const centres = Array.from({ length: 6 }, (_, i) => [cx + R * Math.cos(i * Math.PI / 3), cy + R * Math.sin(i * Math.PI / 3)]);
     let k = 0;
     for (let y = step / 2; y < h; y += step) for (let x = step / 2 + (Math.round(y / step) % 2) * step; x < w; x += step * 2) {
-      const px = x + (hash(k, 1) - 0.5) * step * 0.6, py = y + (hash(k, 2) - 0.5) * step * 0.3; k++;
+      const px = x + (hash(k, 1) - 0.5) * step * 0.9, py = y + (hash(k, 2) - 0.5) * step * 0.55; k++;
       const side = Math.min(px, w - px), end = Math.min(py, h - py), r = Math.hypot(px - cx, py - cy);
       let a = 0;
       if (Math.min(side, end) < edge) a = side < end ? Math.PI / 2 : 0;
