@@ -804,17 +804,17 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 ds = p-uSouth.xy;
   vec2 south = uSouth.zw;
   vec2 sg = vec2(dot(ds,south)-1.0,dot(ds,vec2(-south.y,south.x)));
-  // The pergola threshold follows a whole row of clay tiles.
-  bool threshold = abs(sg.y)<0.76 && sg.x>29.0 && sg.x<31.5;
+  // Clay tiles stop at the pergola line; irregular stone runs on from there.
+  bool inside = p.x > -141.0 && dot(p-vec2(-138.65,83.6),vec2(0.528,0.849)) > 0.0;
   if (p.x > -139.0 && p.x < -118.0 && p.y > 84.0 && p.y < 100.0) {
     if (kind < 0.5) kind = 4.0;
-    if (!threshold && kind == 1.0 && p.x < -130.0) kind = 5.0;
   }
+  if (inside && kind == 1.0 && p.x < -130.0 && p.y < 100.0) kind = 5.0;
   // IMG_2331: limestone forks around a triangular grass island.
-  vec2 fork = p-vec2(-136.86,84.98);
-  vec2 forkEnd = vec2(6.72,1.31);
+  vec2 fork = p-vec2(-138.02,85.0);
+  vec2 forkEnd = vec2(7.88,1.29);
   float toFork=length(fork-forkEnd*clamp(dot(fork,forkEnd)/dot(forkEnd,forkEnd),0.0,1.0));
-  if(toFork<0.69 && p.y>=84.96 && !threshold) kind=5.0;
+  if(toFork<0.69 && inside) kind=5.0;
   vec2 east = p-vec2(-118.05,84.87);
   vec2 axis = normalize(vec2(62.67,-36.73));
   if(dot(east,axis)>-0.5 && abs(dot(east,vec2(-axis.y,axis.x)))<0.72) {
@@ -875,7 +875,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     // The margin ends where the paving widens, with a flush mortar joint.
     edgeD = max(0.0,-clayEdge);
     // Keep the normal south grid beyond the lawn.
-    bool branch = abs(sg.y) < 0.76 && sg.x<31.5;
+    bool branch = abs(sg.y) < (sg.x>21.0 ? 1.7 : 0.76) && sg.x<31.5;
     if (branch && sg.x >= 0.0) grid = sg;
     float pitch = upperEva ? ${gl(eva.ramp.pitch)} : 0.42;
     // IMG_2328 and 2263: the landing turns into Elena without an

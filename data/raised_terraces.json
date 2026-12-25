@@ -300,26 +300,82 @@
     "area": "middle-pool",
     "survey": "middle-pool-north-terrace",
     "walkable": false,
-    "base": [-130.0, 83.6],
-    "rise": 0.45,
+    "base": [-130.0, 84.4],
+    "rise": 0.6,
     "floor": "crazy-paving",
     "face": {"finish": "render", "thickness": 0.18, "height": 0.8, "coping": {"height": 0.035, "overhang": 0.015}},
     "outline": [
-     [-134.0, 83.0],
-     [-126.3, 82.1],
-     [-126.55, 80.2],
-     [-134.25, 81.1]
+     [
+      -136.5,
+      83.0
+     ],
+     [
+      -134.9,
+      84.2
+     ],
+     [
+      -132.6,
+      84.95
+     ],
+     [
+      -129.9,
+      83.9
+     ],
+     [
+      -126.3,
+      82.3
+     ],
+     [
+      -126.55,
+      80.2
+     ],
+     [
+      -134.25,
+      81.1
+     ],
+     [
+      -136.0,
+      81.9
+     ]
     ],
     "edges": [
-     {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"},
-     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
-     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
-     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}
+     {
+      "kind": "face",
+      "note": "Photo-supported visible face; curvature and exact extent estimated"
+     },
+     {
+      "kind": "face",
+      "note": "Photo-supported visible face; curvature and exact extent estimated"
+     },
+     {
+      "kind": "face",
+      "note": "Photo-supported visible face; curvature and exact extent estimated"
+     },
+     {
+      "kind": "face",
+      "note": "Photo-supported visible face; curvature and exact extent estimated"
+     },
+     {
+      "kind": "end",
+      "note": "Untraced floor cut end, not a photographed enclosing wall"
+     },
+     {
+      "kind": "end",
+      "note": "Untraced floor cut end, not a photographed enclosing wall"
+     },
+     {
+      "kind": "end",
+      "note": "Untraced floor cut end, not a photographed enclosing wall"
+     },
+     {
+      "kind": "end",
+      "note": "Untraced floor cut end, not a photographed enclosing wall"
+     }
     ],
     "openings": [],
-    "planting": {"edges": [0], "inset": 0.55, "kind": "hedge"},
-    "evidence": ["IMG_2193.jpg", "IMG_2194.jpg"],
-    "trust": "Photo-supported: north patio behind a white rendered face and clipped hedge, with umbrella and north-row houses behind; the white face stops west of the grass opening visible in IMG_2194. Estimated: +0.45 m floor within low-confidence survey 0.3-0.6 m, independent 0.8 m wall top, 7.75 m visible face and bounded 1.9 m floor depth, approximately +-2 m placement against the aerial north courtyard gap and registry front. Ends/back are plain untraced floor cuts, not claimed enclosure walls; no stair or private gate is inferred.",
+    "planting": {"edges": [0, 1, 2, 3], "inset": 0.55, "kind": "hedge"},
+    "evidence": ["IMG_2193.jpg", "IMG_2194.jpg", "IMG_2714.jpg", "IMG_2331.jpg"],
+    "trust": "Line moved up to 2 m toward the pool and on to the gate on 25 December 2026: IMG_2714 shows the wall starting flush beside the gate and curving along the path, and the aerial, registered to the pool, shows that path; good to about 0.8 m. Photo-supported: north patio behind a white rendered face and clipped hedge, with umbrella and north-row houses behind; the white face stops west of the grass opening visible in IMG_2194. Estimated: +0.6 m floor (top of the low-confidence survey 0.3-0.6 m; the laser survey reads 0.6 m behind the west end), 0.8 m wall top, 7.75 m visible face and bounded 1.9 m floor depth, approximately +-2 m placement against the aerial north courtyard gap and registry front. Ends/back are plain untraced floor cuts, not claimed enclosure walls; no stair or private gate is inferred.",
     "ground": "survey"
    },
   {
@@ -419,8 +475,8 @@
     "survey": "middle-pool-nw-hedge-bed",
     "walkable": false,
     "base": [
-     -138.25,
-     87.2
+     -138.1,
+     86.2
     ],
     "rise": 0.4,
     "floor": "soil",
@@ -433,11 +489,27 @@
       "overhang": 0.015
      }
     },
-    "outline": [[-138.0, 85.2], [-138.7, 88.6], [-139.65, 88.95], [-138.85, 85.55]],
+    "outline": [[-139.79, 83.16], [-139.02, 85.27], [-138.2, 87.3], [-137.98, 88.34], [-138.91, 88.52], [-139.1, 87.58], [-139.91, 85.61], [-140.69, 83.49]],
     "edges": [
      {
       "kind": "face",
       "note": "Photographed wall along the path; straight here, gently curved in the photos"
+     },
+     {
+      "kind": "face",
+      "note": "Photographed wall along the path; straight here, gently curved in the photos"
+     },
+     {
+      "kind": "face",
+      "note": "Photographed wall along the path; straight here, gently curved in the photos"
+     },
+     {
+      "kind": "end",
+      "note": "Untraced floor cut end, not a photographed enclosing wall"
+     },
+     {
+      "kind": "end",
+      "note": "Untraced floor cut end, not a photographed enclosing wall"
      },
      {
       "kind": "end",
@@ -455,7 +527,9 @@
     "openings": [],
     "planting": {
      "edges": [
-      0
+      0,
+      1,
+      2
      ],
      "inset": 0.5,
      "kind": "hedge",
@@ -468,7 +542,7 @@
      "IMG_2331.jpg",
      "IMG_2713.jpg"
     ],
-    "trust": "Photo-supported: a white wall with a level top and a clipped hedge on it runs along the west side of the path from the north-west steps to the pergola gate, its face getting shorter as the path climbs (IMG_2332, IMG_2331, IMG_2713). The wall stands 0.35-0.6 m over the path; the laser survey reads the ground behind at 0.86-0.89 m. Estimated: line (about 0.5 m; the photos show the wall right against the paving, here it stands about 0.4 m back to keep the lane's clearance), length, 1 m depth and a straight face where the photos show a gentle curve.",
+    "trust": "Photo-supported: a white wall with a level top and a clipped hedge on it runs along the west side of the path from the north-west steps to the pergola gate, its face getting shorter as the path climbs (IMG_2332, IMG_2331, IMG_2713). The wall stands 0.35-0.6 m over the path; the laser survey reads the ground behind at 0.86-0.89 m. Estimated: line (about 0.7 m; it runs against the paving, as photographed), length, 1 m depth and a straight face where the photos show a gentle curve.",
     "ground": "survey"
    },
   {"id": "north-pool-gateway-patio", "name": "North pool · raised hedged patio beside the Elena gateway", "area": "north-pool", "survey": "north-pool-gateway-patio", "walkable": true, "base": [-163.633, 25.2915], "rise": 0.45, "floor": "crazy-paving", "face": {"finish": "render", "thickness": 0.2, "height": 0.45, "coping": {"height": 0.035, "overhang": 0.02}, "smooth": true}, "outline": [[-163.12, 25.54], [-164.148, 25.042], [-164.346, 24.977], [-164.545, 24.911], [-164.75, 24.87], [-164.918, 24.864], [-165.089, 24.874], [-165.266, 24.897], [-165.45, 24.93], [-165.643, 24.971], [-165.848, 25.022], [-166.056, 25.083], [-166.263, 25.153], [-166.46, 25.23], [-166.641, 25.316], [-166.816, 25.412], [-166.987, 25.515], [-167.158, 25.619], [-167.33, 25.72], [-170.59, 27.76], [-170.23, 28.33], [-170.95, 28.79], [-171.31, 28.21], [-172.67, 29.07], [-169.89, 33.43], [-169.4, 34.22], [-165.46, 31.77], [-161.63, 29.31], [-161.66, 28.9], [-162.2, 27.8], [-162.9, 27.0], [-163.5778, 26.485]], "edges": [{"kind": "face", "note": "the step opening, between the planter's curved end and a rounded white pier (IMG_3170)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the low white wall, one smooth curve from the pier to the long run; partly hidden behind the yucca (IMG_3169, IMG_2207)"}, {"kind": "face", "note": "the long low white wall under the hedge (IMG_3169)"}, {"kind": "face", "note": "east cheek of the second opening (IMG_2207)"}, {"kind": "end", "note": "back of the second opening, at the top of its stone steps (IMG_3167, IMG_2207)"}, {"kind": "face", "note": "west cheek of the second opening (IMG_2207)"}, {"kind": "face", "note": "low white wall under the next hedge (IMG_3167); how far it runs is not traced"}, {"kind": "end", "note": "west end beside the balcony bay: the hedge and garden go on, not traced"}, {"kind": "house", "building": "6265201UF1366N_part1"}, {"kind": "house", "building": "6265201UF1366N_part3"}, {"kind": "house", "building": "6265201UF1366N_part3"}, {"kind": "end", "open": true, "note": "house corner to the back of the planter bed; hidden by the hedge"}, {"kind": "end", "open": true, "note": "patio edge against the planter bed, whose own wall stands here; hidden by the hedge"}, {"kind": "end", "open": true, "note": "patio edge against the planter bed, whose own wall stands here; hidden by the hedge"}, {"kind": "end", "open": true, "note": "patio edge against the planter bed, whose own wall stands here; hidden by the hedge"}, {"kind": "end", "open": true, "note": "patio edge against the planter bed, whose own wall stands here; hidden by the hedge"}], "openings": [{"id": "north-pool-gateway-patio-steps", "edge": 0, "at": 0, "width": 1.141, "stair": {"risers": 3, "tread": 0.32, "direction": "in", "riserFinish": "render", "treadFinish": "crazy-paving", "handrail": "none", "cheeks": "right"}}], "walks": [[[-163.76, 27.82], [-165.04, 28.03]]], "planting": {"edges": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 22], "inset": 0.75, "kind": "hedge", "form": "clipped", "height": 1.0, "depth": 1.15, "mass": true}, "evidence": ["IMG_3170.jpg", "IMG_3169.jpg", "IMG_3167.jpg", "IMG_2207.jpg", "IMG_2205.jpg"], "trust": "Photo-supported: a crazy-paved patio raised behind a low white wall and clipped hedge along the whole pool front of the two bays west of the gateway, reached by three stone-topped, white-faced steps beside the gateway planter (IMG_3170), with a second stepped opening further west (IMG_3167, IMG_2207). Estimated: the wall line, about 6.1 m out from the house, read through unsolved fits of IMG_3169 and IMG_2207 that agree to about 0.3 m; the steps to about 0.5 m. The floor is 0.45 m above the path (survey 0.35-0.55 m), three risers of 0.15 m, as IMG_3170 and IMG_3169 read (0.4-0.45 m); that puts it at about 1.22 m, and the laser survey reads the patio itself at 1.1-1.3 m. The second opening's steps are built as two stone treads and the floor's edge, 0.3 m deep: IMG_3167 and IMG_2207 show at least two, and their depth is by eye. The opening is 1.14 m, the least a walker needs; IMG_3170 reads 0.7-1.0 m. Hedge height and depth by eye. The patio's west end is untraced.", "insetSteps": [{"edge": 20, "risers": 3, "tread": 0.3}]},
