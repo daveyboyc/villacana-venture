@@ -354,5 +354,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     kit.group.position.y = deckY;
     group.add(kit.group);
   }
-  return { walk, floor, build, basin, backing, south };
+  // The arcade house stands on the ramp's top; the others where addContext set them.
+  const houses = { dress: [host, ...neighbours], hostFloor: west };
+  return { walk, floor, build, basin, backing, south, houses };
 }

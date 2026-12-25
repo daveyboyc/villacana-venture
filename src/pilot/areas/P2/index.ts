@@ -3,6 +3,7 @@ import { addBeach } from "../B3";
 import { addDetails } from "./details";
 import { gate } from "../../../../data/seafront_fence.json";
 import { addContext } from "./context";
+import { dressHouses } from "./houses";
 import { bindCoastMaterials } from "./materials";
 import * as THREE from "three";
 import { asset } from "../../../asset";
@@ -192,6 +193,10 @@ export async function buildCoast(
   group.add(sill);
   const posts = addDetails(group, map, groundY, inland);
   south.build(group);
+  await dressHouses(group, map, south.houses.dress, (b) => {
+    const block = group.getObjectByName(b.id);
+    return block ? block.position.y + 2 : south.houses.hostFloor;
+  });
   bindCoastMaterials(group);
   south.basin(group);
   group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 0.9));
