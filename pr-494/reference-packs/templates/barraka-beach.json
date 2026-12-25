@@ -1,0 +1,464 @@
+{
+  "version": 1,
+  "id": "barraka-beach",
+  "title": "Barraka and the beach reference pack",
+  "areas": [
+    "barraka-beach"
+  ],
+  "scope": "One identified physical scene at a time; split uncertain connections.",
+  "sources": [],
+  "relationships": [],
+  "criticalChecks": [
+    "Opening/ceiling/wall/level inventory before finishes",
+    "Every feature has a pixel locator and stated uncertainty",
+    "Model state and placement approval kept separate"
+  ],
+  "name": "Barraka and the beach",
+  "status": "not-started",
+  "instructions": "Inspect full sources before adding features. Split distinct views/places. Create observed pixel locators and uncertainties. Never infer world placement from camera GPS.",
+  "candidateSources": [
+    {
+      "id": "253A75E4-A471-4502-9F5D-C9BAF074D664.jpg",
+      "private": false,
+      "path": "public/photos-ref/253A75E4-A471-4502-9F5D-C9BAF074D664.jpg"
+    },
+    {
+      "id": "2F75D14F-5193-48C2-8937-5E2EC82F5FF3.jpg",
+      "private": false,
+      "path": "public/photos-ref/2F75D14F-5193-48C2-8937-5E2EC82F5FF3.jpg"
+    },
+    {
+      "id": "6E090F77-BFAF-46F8-A753-0388F6BD1DB5.jpg",
+      "private": false,
+      "path": "public/photos-ref/6E090F77-BFAF-46F8-A753-0388F6BD1DB5.jpg"
+    },
+    {
+      "id": "IMG_2223.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2223.jpg"
+    },
+    {
+      "id": "IMG_2224.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2224.jpg"
+    },
+    {
+      "id": "IMG_2225.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2225.jpg"
+    },
+    {
+      "id": "IMG_2226.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2226.jpg"
+    },
+    {
+      "id": "IMG_2227.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2227.jpg"
+    },
+    {
+      "id": "IMG_2285.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2285.jpg"
+    },
+    {
+      "id": "IMG_2298.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2298.jpg"
+    },
+    {
+      "id": "IMG_2299.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2299.jpg"
+    },
+    {
+      "id": "IMG_2300.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2300.jpg"
+    },
+    {
+      "id": "IMG_2346.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2346.jpg"
+    },
+    {
+      "id": "IMG_2347.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2347.jpg"
+    },
+    {
+      "id": "IMG_2350.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2350.jpg"
+    },
+    {
+      "id": "IMG_2351.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2351.jpg"
+    },
+    {
+      "id": "IMG_2480.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2480.jpg"
+    },
+    {
+      "id": "IMG_2481.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2481.jpg"
+    },
+    {
+      "id": "IMG_2482.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2482.jpg"
+    },
+    {
+      "id": "IMG_2483.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2483.jpg"
+    },
+    {
+      "id": "IMG_2598.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2598.jpg"
+    },
+    {
+      "id": "IMG_2599.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2599.jpg"
+    },
+    {
+      "id": "IMG_2600.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2600.jpg"
+    },
+    {
+      "id": "IMG_2601.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2601.jpg"
+    },
+    {
+      "id": "IMG_2602.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2602.jpg"
+    },
+    {
+      "id": "IMG_2604.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2604.jpg"
+    },
+    {
+      "id": "IMG_2605.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2605.jpg"
+    },
+    {
+      "id": "IMG_2606.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2606.jpg"
+    },
+    {
+      "id": "IMG_2607.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2607.jpg"
+    },
+    {
+      "id": "IMG_2608.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2608.jpg"
+    },
+    {
+      "id": "IMG_2609.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2609.jpg"
+    },
+    {
+      "id": "IMG_2610.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2610.jpg"
+    },
+    {
+      "id": "IMG_2611.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2611.jpg"
+    },
+    {
+      "id": "IMG_2612.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2612.jpg"
+    },
+    {
+      "id": "IMG_2614.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2614.jpg"
+    },
+    {
+      "id": "IMG_2615.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2615.jpg"
+    },
+    {
+      "id": "IMG_2616.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2616.jpg"
+    },
+    {
+      "id": "IMG_2617.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2617.jpg"
+    },
+    {
+      "id": "IMG_2618.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2618.jpg"
+    },
+    {
+      "id": "IMG_2619.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2619.jpg"
+    },
+    {
+      "id": "IMG_2620.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2620.jpg"
+    },
+    {
+      "id": "IMG_2621.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2621.jpg"
+    },
+    {
+      "id": "IMG_2622.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2622.jpg"
+    },
+    {
+      "id": "IMG_2623.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2623.jpg"
+    },
+    {
+      "id": "IMG_2624.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2624.jpg"
+    },
+    {
+      "id": "IMG_2625.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2625.jpg"
+    },
+    {
+      "id": "IMG_2626.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2626.jpg"
+    },
+    {
+      "id": "IMG_2627.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2627.jpg"
+    },
+    {
+      "id": "IMG_2628.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2628.jpg"
+    },
+    {
+      "id": "IMG_2629.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2629.jpg"
+    },
+    {
+      "id": "IMG_2630.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2630.jpg"
+    },
+    {
+      "id": "IMG_2631.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2631.jpg"
+    },
+    {
+      "id": "IMG_2633.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2633.jpg"
+    },
+    {
+      "id": "IMG_2643.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2643.jpg"
+    },
+    {
+      "id": "IMG_2644.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2644.jpg"
+    },
+    {
+      "id": "IMG_2760.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2760.jpg"
+    },
+    {
+      "id": "IMG_2768.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2768.jpg"
+    },
+    {
+      "id": "IMG_2769.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2769.jpg"
+    },
+    {
+      "id": "IMG_2770.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2770.jpg"
+    },
+    {
+      "id": "IMG_2990.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2990.jpg"
+    },
+    {
+      "id": "IMG_2991.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_2991.jpg"
+    },
+    {
+      "id": "IMG_3046.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3046.jpg"
+    },
+    {
+      "id": "IMG_3049.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3049.jpg"
+    },
+    {
+      "id": "IMG_3050.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3050.jpg"
+    },
+    {
+      "id": "IMG_3051.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3051.jpg"
+    },
+    {
+      "id": "IMG_3054.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3054.jpg"
+    },
+    {
+      "id": "IMG_3057.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3057.jpg"
+    },
+    {
+      "id": "IMG_3058.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3058.jpg"
+    },
+    {
+      "id": "IMG_3059.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3059.jpg"
+    },
+    {
+      "id": "IMG_3060.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3060.jpg"
+    },
+    {
+      "id": "IMG_3061.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3061.jpg"
+    },
+    {
+      "id": "IMG_3062.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3062.jpg"
+    },
+    {
+      "id": "IMG_3063.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3063.jpg"
+    },
+    {
+      "id": "IMG_3064.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3064.jpg"
+    },
+    {
+      "id": "IMG_3065.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3065.jpg"
+    },
+    {
+      "id": "IMG_3066.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3066.jpg"
+    },
+    {
+      "id": "IMG_3069.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3069.jpg"
+    },
+    {
+      "id": "IMG_3070.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3070.jpg"
+    },
+    {
+      "id": "IMG_3107.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3107.jpg"
+    },
+    {
+      "id": "IMG_3108.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3108.jpg"
+    },
+    {
+      "id": "IMG_3109.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3109.jpg"
+    },
+    {
+      "id": "IMG_3110.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3110.jpg"
+    },
+    {
+      "id": "IMG_3111.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3111.jpg"
+    },
+    {
+      "id": "IMG_3112.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3112.jpg"
+    },
+    {
+      "id": "IMG_3113.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3113.jpg"
+    },
+    {
+      "id": "IMG_3114.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3114.jpg"
+    },
+    {
+      "id": "IMG_3115.jpg",
+      "private": false,
+      "path": "public/photos-ref/IMG_3115.jpg"
+    },
+    {
+      "id": "ref:apple-maps/05-top-down-main-pool-and-lawn.png",
+      "private": true,
+      "path": "reference/apple-maps/05-top-down-main-pool-and-lawn.png"
+    }
+  ],
+  "features": [],
+  "observations": [],
+  "placementStatus": "unapproved"
+}
