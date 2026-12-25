@@ -217,6 +217,38 @@ function featherFrondGeo(len = 2.6, pinnae = 34): THREE.BufferGeometry {
   return g;
 }
 
+/** A drooping twig of pinnate leaves, small paired leaflets on each (IMG_2341, 2505, 2679).
+ * Origin at the twig's base, reaching 0.8 m along -z. */
+function pinnateSprayGeo(): THREE.BufferGeometry {
+  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  const twig = (t: number) => new THREE.Vector3(0.03 * Math.sin(t * 5), 0.1 * t - 0.3 * t * t, -0.5 * t);
+  const up = new THREE.Vector3(0, 1, 0);
+  for (let k = 0; k < 6; k++) {
+    // Leaves alternate along the twig; the last one carries on from its tip.
+    const side = k === 5 ? 0.12 : k % 2 ? 1 : -1, root = twig(0.12 + k * 0.176);
+    const out = new THREE.Vector3(side * 0.85, 0.12, k === 5 ? -1 : -0.55).normalize(), len = 0.3 - 0.012 * k;
+    const across = new THREE.Vector3().crossVectors(out, up).normalize();
+    for (let j = 0; j < 6; j++) {
+      const t = (j + 1) / 6, base = root.clone().addScaledVector(out, len * t).addScaledVector(up, -0.17 * t * t);
+      const size = 0.098 * (1 - 0.45 * Math.abs(t - 0.45));
+      for (const s of [-1, 1]) {
+        const dir = across.clone().multiplyScalar(s).addScaledVector(out, 0.35).addScaledVector(up, -0.22).normalize();
+        const wide = out.clone().multiplyScalar(size * 0.24), b = pos.length / 3;
+        const mid = base.clone().addScaledVector(dir, size * 0.5), end = base.clone().addScaledVector(dir, size);
+        for (const v of [base, mid.clone().add(wide), end, mid.clone().sub(wide)]) pos.push(v.x, v.y, v.z);
+        uv.push(0.5, 0, 1, 0.5, 0.5, 1, 0, 0.5);
+        idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
 const _m = new THREE.Matrix4();
 const _q = new THREE.Quaternion();
 const _e = new THREE.Euler();
@@ -268,6 +300,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const fanS = new Scatter(fanFrondGeo(), M.fronds);
   const featherS = new Scatter(featherFrondGeo(), M.fronds);
   const bladeS = new Scatter(bladeGeo(0.16), M.fronds);
+  const sprayS = new Scatter(pinnateSprayGeo(), M.leaves);
   const tuftS = new Scatter(bladeGeo(0.05, 0.2), M.leaves, false);
   const cores: THREE.BufferGeometry[] = [];
   const mounds: THREE.BufferGeometry[] = [];
@@ -1330,6 +1363,44 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
             place(leafS, b.x, b.y, b.z, range(leaves, 0.55, 2.25), Math.PI / 2 - a + range(leaves, -1.35, 1.35),
               range(leaves, -0.75, 0.75), range(leaves, 0.10, 0.18), green(leaves, j % 3 === 0 ? 2 : 0));
           }
+        }
+      }
+    }
+    obstacles.push({ x, z, r: 0.3 });
+    emitters.push({ x, z, kind: "cicada" });
+  };
+  /** Garden tree with a dark leaning trunk and a wide, airy crown of drooping sprays. `lean`: how far the fork is off the base. */
+  const featheryTree = (x: number, z: number, h: number, crown: number, lean: number[]) => {
+    const wood = mulberry32(Math.round(x * 1009 + z * 1709)), leaves = mulberry32(Math.round(z * 1777 + x * 379));
+    const line = (a: THREE.Vector3, b: THREE.Vector3, r0: number, r1: number) => trunk(a.x, a.y, a.z, b.x, b.y, b.z, r0, r1, eastWood);
+    const base = new THREE.Vector3(x, 0, z), fork = new THREE.Vector3(x + lean[0], h * 0.4, z + lean[1]);
+    const knee = base.clone().lerp(fork, 0.5).add(new THREE.Vector3(-lean[0] * 0.12, 0, -lean[1] * 0.12));
+    line(base, knee, 0.17, 0.145);
+    line(knee, fork, 0.145, 0.125);
+    const spray = (p: THREE.Vector3, yaw: number, pitch: number, size: number, old: boolean) => {
+      const c = green(leaves, old ? 0 : 2).multiplyScalar(1.4);
+      place(sprayS, p.x, p.y, p.z, pitch, yaw, range(leaves, -0.45, 0.45), size * range(leaves, 0.85, 1.25), c);
+    };
+    const limbs = 7;
+    for (let k = 0; k < limbs; k++) {
+      const inner = k === limbs - 1, angle = (k * 2 * Math.PI) / (limbs - 1) + range(wood, -0.25, 0.25);
+      const at = (r: number, y: number, a = angle) => new THREE.Vector3(fork.x + Math.cos(a) * r * crown, y * h, fork.z + Math.sin(a) * r * crown);
+      const elbow = at(inner ? 0.05 : 0.2, range(wood, 0.56, 0.61)), end = at(inner ? 0.1 : range(wood, 0.42, 0.5), range(wood, 0.72, 0.8));
+      line(fork, elbow, 0.082, 0.056);
+      line(elbow, end, 0.056, 0.032);
+      for (let j = 0; j < 7; j++) {
+        // Each bough ends on an umbrella: highest over the trunk, falling away to the rim.
+        const a = angle + (inner ? j * 0.9 : (j - 3) * 0.23) + range(wood, -0.1, 0.1);
+        const r = inner ? range(wood, 0.12, 0.4) : j % 2 ? range(wood, 0.52, 0.72) : range(wood, 0.74, 0.93);
+        const tip = at(r, 0.97 - 0.4 * r * r + range(wood, -0.07, 0.06), a), from = elbow.clone().lerp(end, range(wood, 0.45, 1));
+        const mid = from.clone().lerp(tip, 0.55).add(new THREE.Vector3(0, 0.05 * h, 0));
+        line(from, mid, 0.024, 0.015);
+        line(mid, tip, 0.015, 0.006);
+        const count = Math.ceil(10 + 8 * D);
+        for (let n = 0; n < count; n++) {
+          const t = Math.sqrt((n + 0.5) / count), p = t < 0.5 ? from.clone().lerp(mid, t * 2) : mid.clone().lerp(tip, t * 2 - 1);
+          // Leaves turn outwards round the bough; those at its end hang lowest.
+          spray(p, -Math.PI / 2 - a + range(leaves, -1.5, 1.5) * (1.25 - 0.6 * t), range(leaves, -0.55, 0.3) - 0.4 * t, 1.55, n % 3 === 0);
         }
       }
     }
@@ -2693,12 +2764,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
 
   // Middle pool front patios (areas/MP1/patioPlan.ts). Last, so earlier planting keeps its random draws.
   for (const h of patioHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
-  for (const t of patioTrees) tree(...t.at, t.height, t.crown, false);
+  for (const t of patioTrees) featheryTree(...t.at, t.height, t.crown, t.lean);
 
   // 4. Meshes.
   const out = [
     leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
-    fanS.build("fan-palms"), featherS.build("feather-palms"), bladeS.build("blades"), tuftS.build("lawn-tufts"),
+    fanS.build("fan-palms"), featherS.build("feather-palms"), sprayS.build("feathery-trees"), bladeS.build("blades"), tuftS.build("lawn-tufts"),
     petalS.build("fallen-petals"), dryS.build("dry-leaves"), herbS.build("herbs"), straps.build("elena-straps"),
   ];
   if (wires.vertexCount) {
