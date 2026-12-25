@@ -5342,9 +5342,9 @@
         "IMG_2331.jpg",
         "IMG_2713.jpg"
       ],
-      "confidence": "photographed",
+      "confidence": "estimated",
       "placement": "unreviewed",
-      "basis": "Model group context, not a traced wall axis or quantity. Wall and hedge between the steps and the gate clear in three photos; line, length and depth estimated.",
+      "basis": "Model group context, not a traced wall axis or quantity. Wall and hedge between the steps and the gate clear in three photos; its line, length, depth and the end beside the steps are estimated to 0.3-0.5 m, not measured.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
