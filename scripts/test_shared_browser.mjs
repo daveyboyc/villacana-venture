@@ -4,10 +4,10 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 
 // Fail if a future renderer adds a wall source unseen by the free camera.
-const model = readFileSync("src/slice.ts","utf8");
+const model = readFileSync("src/slice.ts","utf8"), areas = readFileSync("src/slice-areas.ts","utf8");
 const camera = readFileSync("src/roam-camera.ts","utf8");
-const factories = model.slice(model.indexOf("const fenceRings ="),model.indexOf("const start = centroid(pool.ring)"));
-const rings = [...new Set(factories.match(/\b\w+(?:Rings|GroundParts)(?=\()/g))];
+const factories = model.slice(model.indexOf("const buildingParts ="),model.indexOf("const start = centroid(pool.ring)")) + areas.slice(areas.indexOf("AREA_MODULES"),areas.indexOf("\n];"));
+const rings = [...new Set(factories.match(/\b\w+(?:Rings|GroundParts)(?=\()/g))].filter((name)=>name!=="registeredAreaSolidRings");
 assert.ok(rings.length>35);
 for (const name of rings) assert.ok(camera.includes(name+"("),"Missing camera source "+name);
 

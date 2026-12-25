@@ -8,6 +8,7 @@ own level right up to the wall's foot (the terrain hold in scripts/lidar_check.p
 as the laser survey's step between the two, the car-park outline stops at the wall's face, and the strip
 is wired into the scene, collision, map and feature inventory with a confidence level.
 """
+from scene_source import scene_has
 import json
 import math
 from pathlib import Path
@@ -60,8 +61,7 @@ assert len(west_edge) >= 4, 'car-park outline does not stop at the wall face'
 gap = [p for p in ring if west_of(p) > wall['offset'] + 0.5]
 assert len(gap) == 2 and all(data['spans'][0][1] - 0.05 <= (p[0] - ox) * U[0] + (p[1] - oz) * U[1] <= data['spans'][1][0] + 0.05 for p in gap), 'outline gap is not where the grass is broken for Cervantes'
 
-src = (ROOT / 'src/slice.ts').read_text()
-assert 'addPicassoWestLawn(scene)' in src and 'picassoWestLawnRings()' in src, 'slice.ts: grass strip not drawn or wall not solid'
+assert scene_has('addPicassoWestLawn(scene)', 'picassoWestLawnRings()'), 'slice.ts: grass strip not drawn or wall not solid'
 assert 'picassoWestLawnPlan' in (ROOT / 'src/blueprint.ts').read_text(), 'blueprint.ts: grass strip not on the map'
 assert 'picasso_west_lawn.json' in (ROOT / 'scripts/assign_photo_map.py').read_text(), 'grass strip not in the feature inventory'
 assert load('data/confidence.json')['features'].get('picasso_west_lawn.json:' + data['id'], {}).get('level') == 'inferred', 'grass strip needs an inferred confidence level'

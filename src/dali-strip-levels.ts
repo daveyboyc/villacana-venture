@@ -199,8 +199,7 @@ export function addDaliStripLevels(scene: THREE.Scene): void {
   group.name = levels.id; group.userData.noDrape = true;
   const tiles = new THREE.MeshStandardMaterial({ color: "#ffffff", map: surfaceTexture("paving"), roughness: 1, side: THREE.DoubleSide });
   const turf = new THREE.MeshStandardMaterial({ color: "#718658", map: surfaceTexture("turf"), roughness: 1, side: THREE.DoubleSide });
-  const white = plasterMaterial("#fffdf3");
-  white.side = THREE.DoubleSide;
+  const white = plasterMaterial("#fffdf3", THREE.DoubleSide);
   const crossing = threshold.crossingRing as Vec2[];
   for (const bed of beds) {
     const which = edgeOf(bed), kerb: number[] = [];

@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import data from "../data/cervantes_east_south_patios.json";
 import { barrierRings, roadHeight } from "./boundaries";
+import { WALL_FOOT } from "./wall-foot";
 import { pointInRing } from "./geom";
 import { plasterMaterial } from "./materials";
 import { addSprites, type SpriteKind } from "./sprites";
@@ -21,8 +22,8 @@ export function addCervantesEastSouthPatios(scene: THREE.Scene, reference: Bound
   const road=reference.roads.find(r=>r.id==="cervantes");if(!road)return;
   const white=plasterMaterial("#fffdf5"), timber=new THREE.MeshStandardMaterial({color:"#62432d",roughness:.9}), cane=new THREE.MeshStandardMaterial({color:"#a8976b",roughness:1});
   const base=roadHeight(road,...data.origin as Vec2).height;
-  // Lane is .27 m above the scene datum, courtyard cover about .06 m: extend faces/posts down, preserving the lane-relative wall top.
-  const foot=.04-base;
+  // Lane is .27 m above the scene datum, courtyard cover about .06 m and falling along the wall: extend faces/posts down, preserving the lane-relative wall top.
+  const foot=-WALL_FOOT-base;
   const add=(mesh:THREE.Mesh,id:string)=>{mesh.name=id;mesh.castShadow=mesh.receiveShadow=true;scene.add(mesh);};
   const beam=(a:Vec2,b:Vec2,bottom:number,width:number,height:number,material:THREE.Material,id:string)=>{
     const mesh=new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(b[0]-a[0],b[1]-a[1]),height,width),material);

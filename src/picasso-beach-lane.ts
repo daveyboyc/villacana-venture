@@ -2,6 +2,7 @@ import * as THREE from "three";
 import data from "../data/picasso_beach_lane.json";
 import skeleton from "../public/map/skeleton.json";
 import { plasterMaterial } from "./materials";
+import { segmentStrip as strip } from "./mesh-kit";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
@@ -25,12 +26,6 @@ function towerRing(): Vec2[] {
 function terraceWallLine(): Vec2[] {
   // Registry ring: [29.6,94.5] -> [14.7,77.2] -> [12.3,74.5] -> ... ; its first two edges are the lane side.
   return terraceRing.slice(0, 3);
-}
-
-function strip(a: Vec2, b: Vec2, thickness: number): Vec2[] {
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-  const nx = (b[1] - a[1]) / length * thickness / 2, nz = -(b[0] - a[0]) / length * thickness / 2;
-  return [[a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [b[0] - nx, b[1] - nz], [a[0] - nx, a[1] - nz]];
 }
 
 /** Collision: the tower and the terrace wall. */

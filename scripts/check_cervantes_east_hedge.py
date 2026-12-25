@@ -1,25 +1,12 @@
-"""Bounded photo-backed Cervantes kerb: shared collision line and lane clearance."""
-import json, math
+"""The kerb and plumbago once built east of Elena duplicate the bed west of the mouth: retired, and nothing draws them."""
+import json
 from pathlib import Path
-from check_cervantes_patio_walls import distance, sample
-from check_map import inside
 ROOT=Path(__file__).resolve().parents[1]
-d=json.loads((ROOT/'data/cervantes_east_hedge.json').read_text())
-s=json.loads((ROOT/'public/map/skeleton.json').read_text())
-photos={p['file'] for p in json.loads((ROOT/'public/photos-ref/manifest.json').read_text())}
-w=d['walls'][0]
-assert len(d['walls'])==1 and w['solid'] and w['side']=='north'
-assert set(w['evidence'])=={'IMG_2356.jpg','IMG_2360.jpg'} <= photos
-assert .25<=w['height']<=.5 and math.dist(*w['points'])<=8.05
-for p in sample(w['points']):
- for r in s['boundaryReference']['roads']:
-  gap=min(distance(p,a,b) for a,b in zip(r['points'],r['points'][1:]))-w['thickness']/2
-  assert gap>=r['width']/2+.1, f"Kerb intrudes into {r['id']}"
- assert all(not inside(*p,b['ring']) for b in s['buildings']), 'Kerb crosses registry house'
- assert all(not inside(*p,b['ring']) for b in s['pools']), 'Kerb crosses pool'
-p=d['planting']
-assert all(f in photos for f in p['evidence'])
-for q in sample([p['from'],p['to']]):
- for r in s['boundaryReference']['roads']:
-  assert min(distance(q,a,b) for a,b in zip(r['points'],r['points'][1:])) >= r['width']/2+p['radius']+.2
-print('Cervantes east hedge: bounded photo evidence, original footprints and complete lane/plant radius clearances PASS')
+w,=json.loads((ROOT/'data/cervantes_east_hedge.json').read_text())['walls']
+beds={b['id'] for v in json.loads((ROOT/'data/cervantes_lane_edges.json').read_text()).values() if isinstance(v,list) for b in v if isinstance(b,dict) and 'id' in b}
+assert w['retired']['by']==['cervantes_lane_edges.json:cervantes-elena-corner-bed'] and 'cervantes-elena-corner-bed' in beds, 'the bed it duplicates must stand'
+assert w['retired'].get('review',{}).get('decision')=='approved', 'retirement needs its independent review'
+users={p.name for p in (ROOT/'src').rglob('*.ts') if 'cervantes_east_hedge.json' in p.read_text()}
+assert users=={'cervantes-walls.ts'}, f'only the filtered wall list may read the retired record: {users}'
+assert '.retired' in (ROOT/'src/cervantes-walls.ts').read_text()
+print('Cervantes east hedge: retired duplicate, not drawn or solid PASS')

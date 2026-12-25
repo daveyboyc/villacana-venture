@@ -2,7 +2,7 @@ import * as THREE from "three";
 import data from "../data/jorge_lane.json";
 import skeleton from "../public/map/skeleton.json";
 import { pointInRing } from "./geom";
-import { photoTexture, plasterMaterial, surfaceTexture } from "./materials";
+import { photoTexture, plasterMaterial, surfaceTexture, standardMaterial } from "./materials";
 import type { Vec2 } from "./types";
 import { clippedHedge, looseShrub, roundClippedTree, wallClimber } from "./clipped-plants";
 import { candelabraCactus } from "./candelabra-cactus";
@@ -168,8 +168,8 @@ function letters(text: string): THREE.CanvasTexture {
 function benchMesh(): THREE.Group {
   const g = new THREE.Group(); g.name = "jorge-bench";
   // Painted render, not the mottled wall plaster. IMG_2231/2232 are bright white.
-  const white = new THREE.MeshStandardMaterial({ color: "#f7f5f0", roughness: 0.82 });
-  const blue = new THREE.MeshStandardMaterial({ color: "#1a3c6e", roughness: 0.45 });
+  const white = standardMaterial({ color: "#f7f5f0", roughness: 0.82 });
+  const blue = standardMaterial({ color: "#1a3c6e", roughness: 0.45 });
   const L = BENCH_LENGTH;
   const backD = 0.4, seatD = 0.42;
   const back = new THREE.Shape();
@@ -183,7 +183,7 @@ function benchMesh(): THREE.Group {
   g.add(seat);
   const skirt = new THREE.Mesh(new THREE.BoxGeometry(L + 0.02, 0.055, backD + seatD), blue);
   skirt.position.set(0, 0.028, (backD + seatD) / 2); skirt.name = "jorge-bench-skirting"; g.add(skirt);
-  const hatch = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.22, 0.34), new THREE.MeshStandardMaterial({ color: "#eceae4", roughness: 0.7 }));
+  const hatch = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.22, 0.34), standardMaterial({ color: "#eceae4", roughness: 0.7 }));
   hatch.position.set(-L / 2 - 0.004, 0.72, backD * 0.45); hatch.name = "jorge-bench-hatch"; g.add(hatch);
   const azulejo = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.34), new THREE.MeshStandardMaterial({ map: tile(), roughness: 0.35 }));
   azulejo.position.set(0, 0.74, backD + 0.012); azulejo.name = "jorge-bench-tile"; g.add(azulejo);
@@ -465,7 +465,7 @@ function guillermoPlanter(top: (d: number) => number, material: THREE.Material):
 /** A small garden tree: a slim leaning trunk and a loose leafy crown. "olive" is grey-green with small leaves, "broadleaf" light green with large ones (IMG_2229, IMG_2773). */
 function leafyTree(o: { height: number; crown: number; kind: string; seed: number }): THREE.Group {
   const g = new THREE.Group(), olive = o.kind === "olive", crownH = o.crown * 0.7, top = o.height - crownH * 0.75;
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.085, top + 0.3, 8), new THREE.MeshStandardMaterial({ color: olive ? "#6d6356" : "#7a6a55", roughness: 1 }));
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.085, top + 0.3, 8), standardMaterial({ color: olive ? "#6d6356" : "#7a6a55", roughness: 1 }));
   trunk.position.set(0.05, (top + 0.3) / 2 - 0.15, 0); trunk.rotation.z = -0.05; trunk.castShadow = true; g.add(trunk);
   const crown = looseShrub({ width: o.crown, depth: o.crown * 0.9, height: crownH, seed: o.seed, leaf: olive ? "narrow" : "glossy", leafSize: olive ? [0.09, 0.03] : [0.24, 0.13],
     greens: olive ? ["#6f8061", "#7d8d6c", "#5f7154"] : ["#5f8f3a", "#70a044", "#528034"], stems: 3, inside: olive ? "#55634a" : "#44702c" });
@@ -505,7 +505,7 @@ function noDogsTexture(): THREE.CanvasTexture {
 
 /** Lawns, square tiles and cross-paths, covers, kerbs, planter walls, the bench, beds, planting, plaques, the sign and the lamps. */
 export function addJorgeLane(scene: THREE.Scene): void {
-  const edge = new THREE.MeshStandardMaterial({ color: "#d9d3c6", roughness: 0.95 });
+  const edge = standardMaterial({ color: "#d9d3c6", roughness: 0.95 });
   const tiles = new THREE.MeshStandardMaterial({ map: photoTexture("terracotta"), roughness: 0.9 });
   // The mapped street ribbon already sits at 0.27 m (src/boundaries.ts). These sit on it.
   scene.add(pathRibbon(data.path.edgeHalf, 0.3, edge, "jorge-path-edge"), pathRibbon(data.path.tileHalf, 0.32, tiles, "jorge-path"));
@@ -544,7 +544,7 @@ export function addJorgeLane(scene: THREE.Scene): void {
   for (const bed of data.beds) {
     const [s0, s1] = bed.along, [d0, d1] = bed.offset;
     for (const [a, b] of [[[s0, d0], [s1, d0]], [[s1, d0], [s1, d1]], [[s1, d1], [s0, d1]], [[s0, d1], [s0, d0]]]) scene.add(bar(a, b, 0.1, 0.14, white, "jorge-bed-kerb"));
-    const soil = strip([[s0, (d0 + d1) / 2], [s1, (d0 + d1) / 2]], (d1 - d0) / 2, 0.06, new THREE.MeshStandardMaterial({ color: "#5b4636", roughness: 1 }), "jorge-bed-soil");
+    const soil = strip([[s0, (d0 + d1) / 2], [s1, (d0 + d1) / 2]], (d1 - d0) / 2, 0.06, standardMaterial({ color: "#5b4636", roughness: 1 }), "jorge-bed-soil");
     scene.add(soil);
   }
   // The west entrance from the Pintor Dalí car park (IMG_2280, IMG_2696-2698): sandstone flags between white-painted kerbs, then on between lawns.
@@ -565,7 +565,7 @@ export function addJorgeLane(scene: THREE.Scene): void {
     }
   };
   portal(gate, "jorge-gateway");
-  const iron = new THREE.MeshStandardMaterial({ color: "#1f3b2c", roughness: 0.6, metalness: 0.3 });
+  const iron = standardMaterial({ color: "#1f3b2c", roughness: 0.6, metalness: 0.3 });
   for (const side of [-1, 1]) {
     const leaf = bar([gate.along + gate.pier / 2, side * (gate.opening / 2 - 0.03)], [gate.along + gate.pier / 2 + gate.opening / 2 - 0.1, side * (gate.opening / 2 + 0.12)], 0.04, 1.95, iron, "jorge-gateway-leaf");
     leaf.position.y += PATH_Y + 0.05; scene.add(leaf);
@@ -600,7 +600,7 @@ export function addJorgeLane(scene: THREE.Scene): void {
       if (cover.kind === "square") {
         // Small grey metal grates (IMG_2773), not the red cast covers of the Jorge path.
         const plate = mesh.children[0] as THREE.Mesh; plate.scale.set(0.75, 1, 0.5);
-        plate.material = new THREE.MeshStandardMaterial({ color: "#8a8a86", roughness: 0.6, metalness: 0.5 });
+        plate.material = standardMaterial({ color: "#8a8a86", roughness: 0.6, metalness: 0.5 });
       }
       mesh.children[0].position.y = 0.012; mesh.position.set(p[0], guillermoLaneY(cover.at[1]), p[1]); mesh.rotation.y = yawOf(jorgeAt(0).along); mesh.userData.noDrape = true;
       scene.add(mesh);
@@ -667,8 +667,8 @@ export function addJorgeLane(scene: THREE.Scene): void {
     if (!inHouse(camAt[0], camAt[1])) {
       const cctv = new THREE.Group();
       cctv.name = "jorge-mouth-lantern-cctv";
-      const hoodMat = new THREE.MeshStandardMaterial({ color: "#ecebe6", roughness: 0.45, metalness: 0.1 });
-      const darkMat = new THREE.MeshStandardMaterial({ color: "#1c2024", roughness: 0.35, metalness: 0.45 });
+      const hoodMat = standardMaterial({ color: "#ecebe6", roughness: 0.45, metalness: 0.1 });
+      const darkMat = standardMaterial({ color: "#1c2024", roughness: 0.35, metalness: 0.45 });
       const arm = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.16), darkMat);
       arm.position.set(0, 0, 0.08);
       const body = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.046, 0.19, 10), hoodMat);

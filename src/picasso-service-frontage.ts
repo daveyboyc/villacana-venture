@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import data from "../data/picasso_service_frontage.json";
 import { plasterMaterial } from "./materials";
+import { segmentStrip as strip } from "./mesh-kit";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
@@ -33,11 +34,6 @@ const recess = data.recess as unknown as { id: string; points: Vec2[]; thickness
 const gate = data.slattedGate as unknown as { id: string; points: Vec2[]; thickness: number; height: number };
 const serviceGate = data.serviceGate as unknown as { id: string; points: Vec2[]; thickness: number; height: number };
 
-function strip(a: Vec2, b: Vec2, thickness: number): Vec2[] {
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-  const nx = (b[1] - a[1]) / length * thickness / 2, nz = -(b[0] - a[0]) / length * thickness / 2;
-  return [[a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [b[0] - nx, b[1] - nz], [a[0] - nx, a[1] - nz]];
-}
 const along = (a: Vec2, b: Vec2, t: number): Vec2 => {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
   return [a[0] + (b[0] - a[0]) * t / l, a[1] + (b[1] - a[1]) * t / l];

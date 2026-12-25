@@ -8,6 +8,7 @@ wall and on the photographed sills; walls keep off the lanes' walking lines, poo
 the Jorge garden wall agrees with the planter gap, kerb and lawn it now closes; and the renderer,
 collision and map are wired.
 """
+from scene_source import scene_has
 import json
 import math
 from pathlib import Path
@@ -138,8 +139,7 @@ for w in data['walls']:
         if g['kind'] == 'threshold':
             assert not (g['from'] - 2.5 <= s_wall <= g['to']), f"{w['id']}: stands between the entrance at {g['from']} m and its patio"
 
-src = (ROOT / 'src/slice.ts').read_text()
-assert 'addLaneWalls(scene)' in src and 'laneWallRings()' in src, 'slice.ts: lane walls not drawn or not solid'
+assert scene_has('addLaneWalls(scene)', 'laneWallRings()'), 'slice.ts: lane walls not drawn or not solid'
 assert 'laneWalls' in (ROOT / 'src/blueprint.ts').read_text(), 'blueprint.ts: lane walls not on the map'
 assert 'lane_walls.json' in (ROOT / 'scripts/assign_photo_map.py').read_text(), 'lane walls not in the feature inventory'
 # Cervantes: the north wall stands where the photographed patio partitions end and meets the garden door's wall;

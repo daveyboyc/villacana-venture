@@ -1,4 +1,5 @@
 """Issue #89: bounded photo-supported south Cervantes wall, closed door and cane pergola."""
+from scene_source import scene_excludes, scene_has
 import json, math
 from pathlib import Path
 from check_map import inside
@@ -35,9 +36,9 @@ for q in d['planting']:
  assert inside(*q['at'],d['review']['ring'])
  assert axis(q['at'])>.6+.42+.5,'Details-only vegetation clear of the lane'
 for r in roads:assert not any(inside(*q,d['review']['ring']) for q in sample(r['points'],.25))
-sl=(ROOT/'src/slice.ts').read_text();bp=(ROOT/'src/blueprint.ts').read_text()
-assert 'cervantesEastSouthRings()' in sl and 'addCervantesEastSouthPatios(scene,skeleton.boundaryReference)' in sl
-assert sl.count('!inCervantesEastSouthPatios(')>=3 and bp.count('!inCervantesEastSouthPatios(')>=2
+bp=(ROOT/'src/blueprint.ts').read_text()
+assert scene_has('cervantesEastSouthRings()','addCervantesEastSouthPatios(scene,skeleton.boundaryReference)')
+assert scene_excludes('inCervantesEastSouthPatios') and bp.count('!inCervantesEastSouthPatios(')>=2
 assert 'cervantesEastSouthWalls' in bp and 'cervantesEastSouthPostRings()' in bp
 assert 'cervantes_east_south_patios.json' in (ROOT/'scripts/assign_photo_map.py').read_text()
 assert 'cervantesEastSouthDoor' in (ROOT/'scripts/test_layout_browser.cjs').read_text()

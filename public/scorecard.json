@@ -1170,7 +1170,7 @@
    "placement": {
     "features": 53,
     "verified": 0,
-    "disputed": 13
+    "disputed": 14
    },
    "discrepancies": [
     {
@@ -1213,15 +1213,15 @@
     "Facades: 0 of 71 kit parts traced from photos.",
     "How sure: 24 photographed, 25 estimated, 3 inferred, 5 known gaps.",
     "Placement: 0 of 53 features verified, 4 open discrepancies.",
-    "Model loop: 1 tracked findings accepted, 14 still open; 9 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 15 still open; 9 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
      "ready": 11,
      "needs-evidence": 1,
      "needs-source-access": 0,
-     "awaiting-review": 2,
-     "accepted": 1
+     "awaiting-review": 3,
+     "accepted": 0
     },
     "requests": [
      {
@@ -1545,7 +1545,7 @@
    "placement": {
     "features": 61,
     "verified": 0,
-    "disputed": 9
+    "disputed": 10
    },
    "discrepancies": [
     {
@@ -1571,23 +1571,23 @@
     "estimated": 41,
     "inferred": 2,
     "registry": 0,
-    "gaps": 7
+    "gaps": 8
    },
    "status": [
     "Ground: 99% of open ground within 0.25 m of the laser survey; streets within 0.39 m.",
     "Footprints: 96% stand on surveyed roof; best fit moves them 1.2 m.",
     "Photos: 89, 89 placed; 4 cameras solved, 2 stations holding.",
     "Facades: 0 of 147 kit parts traced from photos.",
-    "How sure: 18 photographed, 41 estimated, 2 inferred, 7 known gaps.",
+    "How sure: 18 photographed, 41 estimated, 2 inferred, 8 known gaps.",
     "Placement: 0 of 61 features verified, 2 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 4 still open; 4 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 5 still open; 6 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
      "ready": 3,
      "needs-evidence": 0,
      "needs-source-access": 0,
-     "awaiting-review": 1,
+     "awaiting-review": 2,
      "accepted": 0
     },
     "requests": [
@@ -1646,14 +1646,56 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-cervantes-brown-door-east-of-elena",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "Stand against the south side of Cervantes, opposite the brown door with the curved white cap, about 10 m east of Calle de Elena. Face the door square on, with the tiled path, the whole door, the corner of the house on its right and the ground in frame.",
+      "why": "The model has a solid wall where the photos show a door and a path; no photo shows them square on, so their position and width cannot be measured",
+      "photoRequest": "cervantes-brown-door-east-of-elena",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-cervantes-kerb-end-east-of-elena",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "Stand against the south side of Cervantes, about 8 m east of Calle de Elena, opposite the place where the low kerb stops. Face it square on, with the cut end of the kerb, the manhole cover behind it and the full height of the lantana bush in frame.",
+      "why": "The hedge modelled here was a duplicate and has been removed; this view would fix the kerb end and the lantana that really stand there",
+      "photoRequest": "cervantes-kerb-end-east-of-elena",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 3
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 2 spots",
+    "headline": "Photos needed: 4 spots",
     "requests": [
+     {
+      "id": "cervantes-brown-door-east-of-elena",
+      "at": [
+       -137.7,
+       49.2
+      ],
+      "look": [
+       -139.0,
+       46.9
+      ],
+      "ask": "Stand against the south side of Cervantes, opposite the brown door with the curved white cap, about 10 m east of Calle de Elena. Face the door square on, with the tiled path, the whole door, the corner of the house on its right and the ground in frame.",
+      "why": "The model has a solid wall where the photos show a door and a path; no photo shows them square on, so their position and width cannot be measured",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
      {
       "id": "cervantes-east-from-elena",
       "at": [
@@ -1682,6 +1724,22 @@
       ],
       "ask": "Stand on the drain at the foot of the Cervantes ramp and steps, at the Elena junction. (1) Face straight across the lane towards the near Elena lawn's corner, so the lawn kerb, the drain's south end, the ramp and the steps' white side are all in one frame. (2) Turn to face along Cervantes up the ramp, with the CALLE ELENA corner and the houses on both sides in view. (3) One more facing the brown garden door with its three red steps.",
       "why": "elena-lawn-north-edge and cervantes-elena-steps-position: no ground camera at the junction is solved; these views have enough fixed corners (the CALLE ELENA wall corner, the patio wall door, the house fronts) to solve one and fix where the lawn's north kerb and the drain really are.",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "cervantes-kerb-end-east-of-elena",
+      "at": [
+       -139.3,
+       50.2
+      ],
+      "look": [
+       -140.6,
+       48.0
+      ],
+      "ask": "Stand against the south side of Cervantes, about 8 m east of Calle de Elena, opposite the place where the low kerb stops. Face it square on, with the cut end of the kerb, the manhole cover behind it and the full height of the lantana bush in frame.",
+      "why": "The hedge modelled here was a duplicate and has been removed; this view would fix the kerb end and the lantana that really stand there",
       "priority": 1,
       "state": "open",
       "photos": []
@@ -3983,7 +4041,7 @@
    "placement": {
     "features": 721,
     "verified": 0,
-    "disputed": 77
+    "disputed": 78
    },
    "discrepancies": [
     {
@@ -4293,24 +4351,24 @@
     "estimated": 289,
     "inferred": 67,
     "registry": 236,
-    "gaps": 50
+    "gaps": 51
    },
    "status": [
     "Ground: 95% of open ground within 0.25 m of the laser survey; streets within 1.92 m.",
     "Footprints: 82% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 662, 642 placed; 8 cameras solved, 3 stations holding.",
     "Facades: 30 of 2482 kit parts traced from photos.",
-    "How sure: 129 photographed, 289 estimated, 67 inferred, 50 known gaps.",
+    "How sure: 129 photographed, 289 estimated, 67 inferred, 51 known gaps.",
     "Placement: 0 of 721 features verified, 73 open discrepancies.",
-    "Model loop: 1 tracked findings accepted, 47 still open; 72 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 49 still open; 74 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
      "ready": 23,
      "needs-evidence": 18,
      "needs-source-access": 0,
-     "awaiting-review": 6,
-     "accepted": 1
+     "awaiting-review": 8,
+     "accepted": 0
     },
     "requests": [
      {
@@ -5376,13 +5434,39 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-cervantes-brown-door-east-of-elena",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "Stand against the south side of Cervantes, opposite the brown door with the curved white cap, about 10 m east of Calle de Elena. Face the door square on, with the tiled path, the whole door, the corner of the house on its right and the ground in frame.",
+      "why": "The model has a solid wall where the photos show a door and a path; no photo shows them square on, so their position and width cannot be measured",
+      "photoRequest": "cervantes-brown-door-east-of-elena",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-cervantes-kerb-end-east-of-elena",
+      "area": "cervantes",
+      "kind": "photo",
+      "ask": "Stand against the south side of Cervantes, about 8 m east of Calle de Elena, opposite the place where the low kerb stops. Face it square on, with the cut end of the kerb, the manhole cover behind it and the full height of the lantana bush in frame.",
+      "why": "The hedge modelled here was a duplicate and has been removed; this view would fix the kerb end and the lantana that really stand there",
+      "photoRequest": "cervantes-kerb-end-east-of-elena",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 43
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 58 spots",
+    "headline": "Photos needed: 60 spots",
     "requests": [
      {
       "id": "alberto",
@@ -5433,6 +5517,22 @@
       "photos": []
      },
      {
+      "id": "cervantes-brown-door-east-of-elena",
+      "at": [
+       -137.7,
+       49.2
+      ],
+      "look": [
+       -139.0,
+       46.9
+      ],
+      "ask": "Stand against the south side of Cervantes, opposite the brown door with the curved white cap, about 10 m east of Calle de Elena. Face the door square on, with the tiled path, the whole door, the corner of the house on its right and the ground in frame.",
+      "why": "The model has a solid wall where the photos show a door and a path; no photo shows them square on, so their position and width cannot be measured",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
       "id": "cervantes-east-from-elena",
       "at": [
        -129.0,
@@ -5460,6 +5560,22 @@
       ],
       "ask": "Stand on the drain at the foot of the Cervantes ramp and steps, at the Elena junction. (1) Face straight across the lane towards the near Elena lawn's corner, so the lawn kerb, the drain's south end, the ramp and the steps' white side are all in one frame. (2) Turn to face along Cervantes up the ramp, with the CALLE ELENA corner and the houses on both sides in view. (3) One more facing the brown garden door with its three red steps.",
       "why": "elena-lawn-north-edge and cervantes-elena-steps-position: no ground camera at the junction is solved; these views have enough fixed corners (the CALLE ELENA wall corner, the patio wall door, the house fronts) to solve one and fix where the lawn's north kerb and the drain really are.",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "cervantes-kerb-end-east-of-elena",
+      "at": [
+       -139.3,
+       50.2
+      ],
+      "look": [
+       -140.6,
+       48.0
+      ],
+      "ask": "Stand against the south side of Cervantes, about 8 m east of Calle de Elena, opposite the place where the low kerb stops. Face it square on, with the cut end of the kerb, the manhole cover behind it and the full height of the lantana bush in frame.",
+      "why": "The hedge modelled here was a duplicate and has been removed; this view would fix the kerb end and the lantana that really stand there",
       "priority": 1,
       "state": "open",
       "photos": []

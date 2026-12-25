@@ -13,7 +13,8 @@ foliage obscure the house-end junctions: the spans stop short, and neither a ful
 closed enclosure nor a gate is asserted. Further western partitions are omitted.
 
 The module supplies the map lines, mesh coordinates and collision from the same
-wall records. Short slabs follow the existing Cervantes ground datum. No terrain,
+wall records. Short slabs follow the existing Cervantes ground datum. Their tops
+are measured from the lane; their feet run 0.1 m below the lower patio ground (24 December 2026). No terrain,
 registry footprint, existing north longitudinal wall or lane alignment changes.
 Bougainvillea and small broad-leaved shrubs are Details-only sprites and use the
 existing route-clearance guard; their individual planting positions are illustrative
