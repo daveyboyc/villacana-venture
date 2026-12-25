@@ -16,13 +16,6 @@
     61.3
    ]
   },
-  "path-step | middle-pool | path-route:eva": {
-   "amount": 1,
-   "at": [
-    -129.7,
-    100.6
-   ]
-  },
   "path-step | north-lanes | path-route:isabel": {
    "amount": 1,
    "at": [
@@ -234,10 +227,10 @@
    ]
   },
   "surface-clash | middle-pool | elena-south-three-column  x  unnamed BufferGeometry ffffff+texture": {
-   "amount": 0.5,
+   "amount": 0.44,
    "at": [
-    -133.6,
-    98.6
+    -134.1,
+    98.9
    ]
   },
   "surface-clash | middle-pool | ground sheet  x  middle-pool-south-gate < middle-pool-south-gate": {
@@ -794,7 +787,7 @@
    ]
   },
   "surface-clash | seaward-lanes | unnamed BufferGeometry ffffff+texture  x  unnamed BufferGeometry ffffff+texture": {
-   "amount": 1.38,
+   "amount": 1.19,
    "at": [
     -79.4,
     109.9

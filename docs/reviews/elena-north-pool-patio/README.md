@@ -4,17 +4,62 @@ Dave's note `2026-12-23T12-22-14Z_elena-north_9v5v`, looking south from (-160.0,
 space, where the windows are needs large double doors from the ground." The model before: `note-before.png`.
 
 House: `6265201UF1366N_part3`, the pool-facing front from about (-169.4, 34.2) to (-161.6, 29.3), west of the gateway
-`elena-north-gateway`.
+`elena-north-gateway`. Distances "along" run west from the house corner beside the gateway.
+
+Builder's notes. No review has been recorded here.
 
 ## What the photos show
 
 | Photo | Shows |
 |---|---|
-| IMG_3170 | Right of the iron gateway: a curved, low white planter wall with a tall clipped hedge; three shallow stone-topped, white-faced steps up to a raised crazy-paved patio; a short low white wall on the other side of the steps, then more hedge; a wide arched opening with brown glazed doors; a climber on the wall |
-| IMG_3169 | The hedge runs on west along a low white wall, with crazy paving at its foot; a wide arched double door with louvred shutters under a curved moulding, a white lantern each side; paired small arched windows above; a folded parasol |
-| IMG_3167 | The whole front from across the pool: which door belongs to which bay, and what is above each |
-| IMG_3168 | The same front at an angle |
+| IMG_3170 | Right of the iron gateway: a curved, low white planter wall with a tall clipped hedge; three shallow stone-topped, white-faced steps up to a raised crazy-paved patio; a short low white wall on the other side of the steps, then more hedge; the wide arched, glazed doors of the bay **beside the gateway**, with a climber to their left |
+| IMG_3169 | The hedge runs on west along a low white wall, with crazy paving at its foot; the **second** bay's wide arched double door with louvred shutters under a curved moulding, a white lantern each side, and paired arched windows above; a folded parasol |
+| IMG_3167 | The whole front from across the pool: one arched window over the first door, the pair over the second, no balcony on either bay; a second stepped opening in the hedge |
+| IMG_2207 | From the roof: hedge, patio, table, chiminea, parasol and the second opening |
+| IMG_3168 | **Not this front.** An earlier version of this page said it was. It looks east at a similar terrace on another side of the pool, and is not used |
 
-## What they do not settle
+## Built
 
-None of these four cameras is solved, so positions along the front, the wall line and the heights are estimates.
+| Piece | Where |
+|---|---|
+| Raised crazy-paved patio, low white wall, three steps, hedge | `data/raised_terraces.json` `north-pool-gateway-patio` |
+| Curved white planter and hedge between gateway and steps | `data/raised_terraces.json` `north-pool-gateway-planter` |
+| Crazy paving up to the gate, and along the wall's foot | `data/ground_plan_north_pool.json` `elena-gateway-approach-paving`, `north-pool-patio-front-paving` |
+| Two arched double doors on the patio floor, with lanterns, and a moulding over the second | `data/north_pool_frontages.json` `gateway-patio-door-east`, `gateway-patio-door-west` |
+| First-floor arched windows: one, then a pair | `data/facade_kit.json`, edges 25 and 24 |
+| Climber by the first door | `data/north_pool_frontages.json` `gateway-patio-climber` |
+
+The two hedges and the doors show in Layout, the hedges as plain blocks, because they enclose the space.
+
+Moved: the lawn's south edge about 0.5 m out, the parasol, chiminea and table onto the patio, and the bollard east of the path.
+Switched off, with their reasons in the data: the generated wooden balcony on the first bay (`plain_fronts.json`
+`elena-gateway-bay`), the "no openings" box over the second bay, and a generated low wall and gate on the open lawn east of the path.
+
+## Estimated
+
+IMG_3169 and IMG_3170 were fitted by hand; neither camera is solved. The fits miss by about 7 px (IMG_3169) and 5 to 45 px (IMG_3170).
+
+| Estimate | Likely error |
+|---|---|
+| Wall line, about 6.1 m out from the house | 0.3 to 0.5 m |
+| Steps and planter outline | 0.5 m |
+| Patio floor, 0.52 m above the path | 0.1 m. The photos look nearer 0.4 to 0.45 m; the laser survey reads ground up to 1.29 m there, and the floor has to clear it |
+| Step opening 1.14 m wide | The photo reads 0.7 to 1.0 m; 1.14 m is the least the terrace check allows |
+| Doors, along the front (centres 2.2 and 6.45 m) | 0.3 m |
+| Doors, 2.05 m high | 0.2 m, by eye; their feet are hidden |
+| First-floor windows | 0.2 to 0.3 m along; height is the facade kit's |
+| Hedge height and depth | 0.2 m, by eye |
+
+## Left out, or not settled
+
+- The second opening's stone steps: the gap in the hedge is there, with one plain step up at its back.
+- The patio's west end, in front of the wooden-balcony bay, is open; the hedge and wall go on there untraced.
+- The doors are drawn on the wall's face. The photos show them set deep into it; the wall is not cut.
+- The moulded band and window hood on the first bay, and the planted bed round the yucca.
+- The gateway: the photos show green iron gates, and the fits put the opening about 1 to 1.5 m west of the modelled one. It was not moved.
+- The yucca stands in front of IMG_3170's starting camera in the model, and hides the steps from there with details on.
+
+## Pictures
+
+`compare-IMG_3170.jpg` and `compare-IMG_3169.jpg`: photo, before, after in Layout, after with details, from the hand-fitted
+cameras. `compare-note.jpg`: from beside Dave's note. `compare-over.jpg`: from above the pool side.
