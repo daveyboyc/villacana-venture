@@ -4593,6 +4593,456 @@
    },
    "initialBasis": "corrected camera position (data/photo_positions.json); EXIF compass heading 258 (the reviewed looksAt points about 23 degrees further right, which would turn the brick path edge off the car-park aisles); pitch 15 degrees down from the plinth's top and foot at an assumed 1.5 m eye height above the paving (paving about 1.36 m in model metres: laser-survey ground 6.09 m at the wall's north end, less the 5.00 m datum, plus the 0.27 m paving lift); 26 mm-equivalent lens from EXIF",
    "note": "25 Nov 2026, not solved. Shows the north-entrance barrier closed (boom, rest post with fork and photocell, bollard), the CALLE DE PICASSO plinth, the brick-edged terracotta path and the ramp between white walls. No registry building corner is clearly in frame. Ground-plane readings at the assumed eye height put the rest post 2.6 m ahead and 0.7 m right, the bollard 3.5 m ahead, and the brick path edge about 6.4-7.7 m ahead, running about 76 degrees right of the view axis (data/picasso_car_park.json barriers)."
+  },
+  "IMG_2711.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      970,
+      170
+     ],
+     "ref": "building:6264501UF1366S_part2:1:corner",
+     "use": "control",
+     "note": "right end of the house beyond the pool"
+    },
+    {
+     "pixel": [
+      550,
+      545
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "pixel": [
+      620,
+      528
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "pixel": [
+      690,
+      530
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "pixel": [
+      717,
+      546
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "pixel": [
+      670,
+      565
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "pixel": [
+      580,
+      577
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "vertical": [
+      [
+       966,
+       240
+      ],
+      [
+       971,
+       117
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "pixel": [
+      545,
+      497
+     ],
+     "ref": "pool:middle",
+     "use": "check",
+     "note": "far lobe water edge"
+    }
+   ],
+   "initial": {
+    "x": -139.3,
+    "y": 1.6,
+    "z": 100.2,
+    "yaw": 55,
+    "pitch": 0.0,
+    "roll": 0.0,
+    "f": 1201.8
+   },
+   "initialBasis": "phone pin; phone heading; ground eye height; 26 mm-equivalent lens from EXIF",
+   "heightPrior": [
+    2.35,
+    0.35
+   ],
+   "heightPriorBasis": "eye 1.6 m over the lane above the steps, 0.6-0.9 m in the 2020-21 laser survey",
+   "solved": {
+    "pose": {
+     "x": -138.818,
+     "y": 2.34,
+     "z": 100.356,
+     "yaw": 57.828,
+     "pitch": -20.207,
+     "roll": -3.444,
+     "f": 1202.617
+    },
+    "sigma": {
+     "x": 4.27,
+     "y": 0.349,
+     "z": 2.246,
+     "f": 23.994,
+     "yaw": 3.297,
+     "pitch": 2.91,
+     "roll": 1.755
+    },
+    "rmsControlPx": 11.01,
+    "rmsCheckPx": 17.2,
+    "rmsCheckM": 0.28,
+    "residuals": [
+     {
+      "ref": "building:6264501UF1366S_part2:1:corner",
+      "use": "control",
+      "px": 0.1,
+      "m": 0.0,
+      "depth": 26.9
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 2.1,
+      "m": 0.03,
+      "depth": 15.9
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 1.1,
+      "m": 0.02,
+      "depth": 17.2
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 21.9,
+      "m": 0.27,
+      "depth": 14.8
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 5.4,
+      "m": 0.07,
+      "depth": 14.8
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 12.5,
+      "m": 0.15,
+      "depth": 14.9
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 17.3,
+      "m": 0.21,
+      "depth": 14.7
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 0.5
+     },
+     {
+      "ref": "pool:middle",
+      "use": "check",
+      "px": 17.2,
+      "m": 0.28,
+      "depth": 19.3
+     }
+    ]
+   }
+  },
+  "IMG_2245.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      181,
+      60
+     ],
+     "ref": "building:6265801UF1366N_part5:54:corner",
+     "use": "control",
+     "note": "south corner of the corner house"
+    },
+    {
+     "pixel": [
+      516,
+      70
+     ],
+     "ref": "building:6265801UF1366N_part5:51:corner",
+     "use": "control",
+     "note": "facade step beside the balcony house"
+    },
+    {
+     "pixel": [
+      757,
+      130
+     ],
+     "ref": "building:6265801UF1366N_part5:50:corner",
+     "use": "control",
+     "note": "facade step at the tiled balcony"
+    },
+    {
+     "pixel": [
+      1120,
+      200
+     ],
+     "ref": "building:6265801UF1366N_part5:46:corner",
+     "use": "check",
+     "note": "inner corner at the west"
+    },
+    {
+     "pixel": [
+      325,
+      880
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "pixel": [
+      345,
+      935
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "pixel": [
+      440,
+      1000
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "pixel": [
+      600,
+      1055
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "pixel": [
+      800,
+      1088
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "pixel": [
+      410,
+      805
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "pixel": [
+      600,
+      782
+     ],
+     "ref": "pool:middle",
+     "use": "control",
+     "note": "water edge"
+    },
+    {
+     "pixel": [
+      800,
+      692
+     ],
+     "ref": "pool:middle",
+     "use": "check",
+     "note": "far water edge"
+    },
+    {
+     "pixel": [
+      1100,
+      687
+     ],
+     "ref": "pool:middle",
+     "use": "check",
+     "note": "far water edge"
+    }
+   ],
+   "initial": {
+    "x": -119.4,
+    "y": 1.6,
+    "z": 94.3,
+    "yaw": 268,
+    "pitch": 0.0,
+    "roll": 0.0,
+    "f": 1109.3
+   },
+   "initialBasis": "phone pin; phone heading; ground eye height; assumed 24 mm-equivalent lens",
+   "solved": {
+    "pose": {
+     "x": -122.478,
+     "y": 1.709,
+     "z": 94.834,
+     "yaw": 265.741,
+     "pitch": -16.2,
+     "roll": 0.964,
+     "f": 1177.155
+    },
+    "sigma": {
+     "x": 0.726,
+     "y": 0.149,
+     "z": 0.455,
+     "f": 87.196,
+     "yaw": 3.361,
+     "pitch": 2.943,
+     "roll": 4.663
+    },
+    "rmsControlPx": 13.69,
+    "rmsCheckPx": 28.51,
+    "rmsCheckM": 0.28,
+    "residuals": [
+     {
+      "ref": "building:6265801UF1366N_part5:54:corner",
+      "use": "control",
+      "px": 3.5,
+      "m": 0.05,
+      "depth": 15.3
+     },
+     {
+      "ref": "building:6265801UF1366N_part5:51:corner",
+      "use": "control",
+      "px": 7.7,
+      "m": 0.11,
+      "depth": 17.3
+     },
+     {
+      "ref": "building:6265801UF1366N_part5:50:corner",
+      "use": "control",
+      "px": 3.6,
+      "m": 0.06,
+      "depth": 19.2
+     },
+     {
+      "ref": "building:6265801UF1366N_part5:46:corner",
+      "use": "check",
+      "px": 5.5,
+      "m": 0.11,
+      "depth": 22.9
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 11.6,
+      "m": 0.05,
+      "depth": 4.8
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 7.0,
+      "m": 0.03,
+      "depth": 4.3
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 6.5,
+      "m": 0.02,
+      "depth": 3.8
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 14.8,
+      "m": 0.04,
+      "depth": 3.4
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 22.0,
+      "m": 0.06,
+      "depth": 3.2
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 3.7,
+      "m": 0.02,
+      "depth": 6.0
+     },
+     {
+      "ref": "pool:middle",
+      "use": "control",
+      "px": 29.1,
+      "m": 0.17,
+      "depth": 7.0
+     },
+     {
+      "ref": "pool:middle",
+      "use": "check",
+      "px": 27.7,
+      "m": 0.24,
+      "depth": 10.2
+     },
+     {
+      "ref": "pool:middle",
+      "use": "check",
+      "px": 40.5,
+      "m": 0.4,
+      "depth": 11.5
+     }
+    ]
+   },
+   "heightPrior": [
+    1.7,
+    0.15
+   ],
+   "heightPriorBasis": "eye 1.6 m over the lawn and deck, 0.02-0.1 m in the laser survey"
   }
  }
 }

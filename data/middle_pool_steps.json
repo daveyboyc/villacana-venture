@@ -20,6 +20,7 @@
   0.95
  ],
  "end": 2.6,
+ "ground": {"halfWidth": 1.1, "blend": 1.0},
  "evidence": [
   "IMG_2333.jpg",
   "IMG_2248.jpg"
