@@ -58,11 +58,25 @@ export function addRampSteps(scene: THREE.Scene, reference: BoundaryReference): 
     const { steps, foot, up, side } = f;
     const road = reference.roads.find((r) => r.id === steps.road);
     if (!road) continue;
-    const totalRise = rise(f);
     const base = roadHeight(road, ...foot).height + siteY(...foot);
-    const bottom = base - FOOT_SKIRT;
+    // Lanes are drawn above their ground (roadHeight), open ground is not: a flight that ends on open ground
+    // instead of a lane ("landing": "ground") finishes level with it.
+    const top = [foot[0] + up[0] * steps.end, foot[1] + up[1] * steps.end] as const;
+    const onGround = (steps as { landing?: string }).landing === "ground";
+    const totalRise = onGround ? siteY(...top) - base : rise(f);
+    const bottom = (onGround ? siteY(...foot) : base) - FOOT_SKIRT;
     const width = steps.across[1] - steps.across[0], mid = (steps.across[0] + steps.across[1]) / 2;
     const yaw = Math.atan2(up[0], up[1]);
+    if (onGround) {
+      // Beside the lane, not on it: paving at the lane's height closes the strip between its edge and the first riser.
+      const from = -0.6, to = steps.risers[0], sill = base - 0.02, at = (from + to) / 2;
+      const block = new THREE.Mesh(new THREE.BoxGeometry(width, sill - bottom, to - from), [riser, riser, tread, riser, riser, riser]);
+      block.position.set(foot[0] + up[0] * at + side[0] * mid, (sill + bottom) / 2, foot[1] + up[1] * at + side[1] * mid);
+      block.rotation.y = yaw;
+      block.receiveShadow = block.userData.noDrape = block.userData.structural = true;
+      block.name = steps.id;
+      scene.add(block);
+    }
     steps.risers.forEach((start, i) => {
       // Non-overlapping step blocks rooted below the road datum so side faces never z-fight and treads clear terrain triangles.
       const stop = i < steps.risers.length - 1 ? steps.risers[i + 1] : steps.end;
