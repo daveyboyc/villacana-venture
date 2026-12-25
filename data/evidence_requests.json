@@ -351,7 +351,7 @@
       "area": "elena",
       "kind": "photo",
       "ask": "See the photo request of the same name: the path mouth square on from the lane, and the CALLE ELENA wall corner with something of known height.",
-      "why": "The fix that raises the path and lawns was parked after two reviews. The path should run flush off the lane, but the model leaves a 0.09 m slot there; the west wall's corner step and the patio level behind it are not settled by any photo.",
+      "why": "No photo settles the west wall's step of about 0.3 m at the CALLE ELENA corner, or the exact kerb height. The path mouth now runs to the lane as IMG_2260 shows; a square-on photo with something of known height would measure the join, which is by eye.",
       "features": [
         "frontage_divisions.json:cervantes-lawn-door-path",
         "lane_walls.json:elena-south-lawn-west-wall"

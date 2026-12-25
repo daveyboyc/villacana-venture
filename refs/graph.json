@@ -75382,7 +75382,7 @@
     -148.4,
     67.9
    ],
-   "why": "The fix that raises the path and lawns was parked after two reviews. The path should run flush off the lane, but the model leaves a 0.09 m slot there; the west wall's corner step and the patio level behind it are not settled by any photo."
+   "why": "No photo settles the west wall's step of about 0.3 m at the CALLE ELENA corner, or the exact kerb height. The path mouth now runs to the lane as IMG_2260 shows; a square-on photo with something of known height would measure the join, which is by eye."
   },
   {
    "id": "path-route:dali",
@@ -134803,7 +134803,7 @@
    "area": "elena",
    "kind": "evidence-request",
    "ask": "See the photo request of the same name: the path mouth square on from the lane, and the CALLE ELENA wall corner with something of known height.",
-   "why": "The fix that raises the path and lawns was parked after two reviews. The path should run flush off the lane, but the model leaves a 0.09 m slot there; the west wall's corner step and the patio level behind it are not settled by any photo.",
+   "why": "No photo settles the west wall's step of about 0.3 m at the CALLE ELENA corner, or the exact kerb height. The path mouth now runs to the lane as IMG_2260 shows; a square-on photo with something of known height would measure the join, which is by eye.",
    "features": [
     "frontage_divisions.json:cervantes-lawn-door-path",
     "lane_walls.json:elena-south-lawn-west-wall"
@@ -135785,7 +135785,7 @@
    "area": "elena",
    "kind": "evidence-request",
    "ask": "Elena/Cervantes junction lawns. 1: from the lane, low down, square on to where the tiled path between the two lawns leaves the lane, both kerb ends in frame and something of known height (a bottle) on the join. 2: from the Cervantes ramp by the CALLE ELENA sign, the wall corner with both faces and the end of the low kerb, same object standing at its foot.",
-   "why": "The fix that raises the path and lawns was parked after two reviews. The path should run flush off the lane, but the model leaves a 0.09 m slot there; the west wall's corner step and the patio level behind it are not settled by any photo.",
+   "why": "No photo settles the west wall's step of about 0.3 m at the CALLE ELENA corner, or the exact kerb height. The path mouth now runs to the lane as IMG_2260 shows; a square-on photo with something of known height would measure the join, which is by eye.",
    "photoRequest": "elena-lawns-path-mouth-and-corner",
    "status": "open",
    "sources": [],
@@ -137266,7 +137266,7 @@
    "requests": [
     "elena-lawns-path-mouth-and-corner"
    ],
-   "description": "The path between the two junction lawns is drawn about 0.23 m below the Elena south lane, so its kerbs meet the lane kerbs in a step of about 0.21 m near (-148.55, 67.53) and (-148.0, 68.5). IMG_2260, IMG_2263 and IMG_2329 show the kerb turning both corners at one height and no such drop in the path. The lawns also sit 6-11 cm below the lane. Raise the path and lawns to the lane; do not lower the lane kerbs, which would bury them again. Found by the independent verifier of the overlap fixes, 24 December 2026. 25 December 2026: path, lawns, corner kerbs, sills, west wall and cypress wall raised together to the lane's drawn level; the 2020-21 laser survey shows no dip (path 5.64 m at the lane rising to 5.87 m at the door, lane 5.63 m, lawns 5.62-6.07 m, medians 5.86 and 5.80 m). Open until the independent review is recorded. First review (25 December 2026) rejected it: the Cervantes kerb was left below the raised grass. That kerb is now raised, the grass meets it, the raised surfaces have closed sides and the west wall's raise tapers off towards Cervantes. Still open: a step of about 0.3 m between the west wall and the Cervantes frontage wall that IMG_2262 does not show, and the patio behind the west wall, which the survey puts 0.25-0.35 m higher than drawn. Second review (25 December 2026) also rejected it, so the fix is parked on its branch: it passed the kerb, wall taper and levels, but the path stops 0.09 m short of the lane edging at about (-148.25, 67.9) and its new closed side shows there as a dark step the photos do not have. Dave allowed a third round the same day: the path's lane end now meets the edging. Review pending.",
+   "description": "The path between the two junction lawns is drawn about 0.23 m below the Elena south lane, so its kerbs meet the lane kerbs in a step of about 0.21 m near (-148.55, 67.53) and (-148.0, 68.5). IMG_2260, IMG_2263 and IMG_2329 show the kerb turning both corners at one height and no such drop in the path. The lawns also sit 6-11 cm below the lane. Raise the path and lawns to the lane; do not lower the lane kerbs, which would bury them again. Found by the independent verifier of the overlap fixes, 24 December 2026. 25 December 2026: path, lawns, corner kerbs, sills, west wall and cypress wall raised together to the lane's drawn level; the 2020-21 laser survey shows no dip (path 5.64 m at the lane rising to 5.87 m at the door, lane 5.63 m, lawns 5.62-6.07 m, medians 5.86 and 5.80 m). Open until the independent review is recorded. First review (25 December 2026) rejected it: the Cervantes kerb was left below the raised grass. That kerb is now raised, the grass meets it, the raised surfaces have closed sides and the west wall's raise tapers off towards Cervantes. Still open: a step of about 0.3 m between the west wall and the Cervantes frontage wall that IMG_2262 does not show, and the patio behind the west wall, which the survey puts 0.25-0.35 m higher than drawn. Second review (25 December 2026) also rejected it: it passed the kerb, wall taper and levels, but the path stops 0.09 m short of the lane edging at about (-148.25, 67.9) and its new closed side shows there as a dark step the photos do not have. Dave allowed a third round the same day: the path's lane end now meets the edging. Third review: approved with notes in Layout (slot 0-1 mm, path 2 cm above the edging, no new overlaps). The path mouth has not been seen in Afterlight: both views were blocked by houses. Small pockets of 8-10 cm remain between the path's corners and the kerbs, as before.",
    "sources": [
     "IMG_2260.jpg",
     "IMG_2263.jpg",

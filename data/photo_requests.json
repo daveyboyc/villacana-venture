@@ -1445,7 +1445,7 @@
         67.9
       ],
       "ask": "Elena/Cervantes junction lawns. 1: from the lane, low down, square on to where the tiled path between the two lawns leaves the lane, both kerb ends in frame and something of known height (a bottle) on the join. 2: from the Cervantes ramp by the CALLE ELENA sign, the wall corner with both faces and the end of the low kerb, same object standing at its foot.",
-      "why": "The fix that raises the path and lawns was parked after two reviews. The path should run flush off the lane, but the model leaves a 0.09 m slot there; the west wall's corner step and the patio level behind it are not settled by any photo.",
+      "why": "No photo settles the west wall's step of about 0.3 m at the CALLE ELENA corner, or the exact kerb height. The path mouth now runs to the lane as IMG_2260 shows; a square-on photo with something of known height would measure the join, which is by eye.",
       "priority": 2,
       "radius": 12,
       "since": "2026-12-25",
