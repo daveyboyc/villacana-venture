@@ -41,6 +41,38 @@ try {
   near(returned.searchParams.get("pose").split(",").map(Number), asked, 0.01, "Afterlight would open elsewhere");
   assert.equal(new URL(page.url()).pathname, "/base");
 
+  // Base opens in 3D with details; the plain Layout only when asked for.
+  const details = () => page.waitForFunction(() => document.querySelector("#resort-scene").src).then(() => page.evaluate(() => new URL(document.querySelector("#resort-scene").src).searchParams.get("details")));
+  await page.goto(site + "base");
+  assert.equal(await details(), "1");
+  await page.goto(site + "base?view=overview&details=0");
+  assert.equal(await details(), "0");
+  // The old shared page goes to Afterlight.
+  await page.route("**/afterlight?cam=E2A", r => r.fulfill({ contentType: "text/html", body: "" }));
+  await page.goto(site + "shared.html?cam=E2A");
+  await page.waitForURL("**/afterlight?cam=E2A");
+
+  // On the live site every old page goes to one of the two addresses. The rule skips 127.0.0.1, so ask through another name.
+  const live = "https://villacana.example/villacana-venture/";
+  const visitor = await browser.newPage();
+  await visitor.route(live + "**", async r => {
+    const { pathname } = new URL(r.request().url());
+    if (/\/(base|afterlight)$/.test(pathname)) return r.fulfill({ contentType: "text/html", body: "" });
+    return r.fulfill({ response: await fetchLocal(pathname.replace("/villacana-venture/", "")) });
+  });
+  const fetchLocal = path => visitor.request.get(site + path);
+  for (const [old, now] of [
+    ["pilot.html?cam=H1", "afterlight?cam=H1"], ["pilot.html", "afterlight"], ["roam.html?cam=H8&compare=1&mode=model", "afterlight?cam=H8"],
+    ["shared.html?cam=E2A&compare=1", "afterlight?cam=E2A"], ["slice.html", "base?view=overview"],
+    ["slice.html?pool=north&view=overview&inspect=-150,60,30,50,0", "base?view=overview&inspect=-150%2C60%2C30%2C50%2C0"],
+    ["slice.html?view=walk", "base?view=walk"], ["silvia-ramp.html?variant=2-20", "base?view=overview"],
+    ["blueprint.html?photo=IMG_2223.jpg", "base?photo=IMG_2223.jpg&view=map"], ["photos.html#test", "base?view=map#test"],
+  ]) {
+    await visitor.goto(live + old, { waitUntil: "commit" });
+    await visitor.waitForURL(live + now, { timeout: 15000 });
+  }
+  await visitor.close();
+
   await page.goto(`${site}?view=map&area=north-pool`);
   await page.waitForFunction(() => document.querySelector("#view-roam").href.endsWith("/afterlight?cam=H8"));
 

@@ -11,7 +11,11 @@ const fs = require('node:fs');
     page.setDefaultTimeout(240000); // Full detail startup on software WebGL, as in shoot_views.cjs.
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     const site = `http://127.0.0.1:${server.httpServer.address().port}`;
+    // Base opens in Inspect with details. The controls below are the same in Layout, which software WebGL draws in time.
     await page.goto(site + '/');
+    await page.waitForFunction(() => new URL(document.querySelector('#resort-scene').src).searchParams.get('details') === '1');
+    assert.equal(await page.locator('#view-overview').getAttribute('aria-pressed'), 'true', 'Inspect opens by default');
+    await page.goto(site + '/?details=0');
     const scene = page.frameLocator('#resort-scene');
     const canvas = scene.locator('#scene'), controls = scene.locator('#overview-controls');
     await scene.locator('#scene[data-ready="true"]').waitFor();

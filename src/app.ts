@@ -112,8 +112,8 @@ function setView(view: View, history = true): void {
     scene.searchParams.set("embedded", "1");
     if(url.searchParams.has("photo"))scene.searchParams.set("photo",url.searchParams.get("photo")!);
     scene.searchParams.set("view", view === "overview" ? "overview" : "walk");
-    const phone=navigator.maxTouchPoints>0&&matchMedia("(max-width:900px), (max-height:500px)").matches;
-    if(view==="overview"&&phone&&!url.searchParams.has("details"))scene.searchParams.set("details","1");
+    // Base opens with details unless the address asks for the plain Layout (Dave, 2026-12-26).
+    if(view==="overview")scene.searchParams.set("details","1");
     // Preserve old bookmarked scene focus/coordinates when opening the canonical app.
     for (const key of ["details", "at", "look", "study", "place", "camera", "area", "scorecard", "wallGuides", "wall", "finish"]) if (url.searchParams.has(key)) scene.searchParams.set(key, url.searchParams.get(key)!);
     if (view === "overview" && url.searchParams.has("inspect") && !url.searchParams.has("area")) {

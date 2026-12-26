@@ -58,13 +58,13 @@ const fs = require('node:fs');
     console.log("Discovery, full photo, local reviews and caption persistence PASS");
     // Canonical aliases preserve the photo ID rather than create another map.
     await page.goto(site + '/photos.html?photo=IMG_2347&view=walk#test'); await page.waitForSelector('#photo-detail h2');
-    assert.ok(new URL(page.url()).pathname === '/' && page.url().includes('view=map') && page.url().endsWith('#test'));
+    assert.ok(new URL(page.url()).pathname === '/base' && page.url().includes('view=map') && page.url().endsWith('#test'));
     assert.ok((await page.locator('#photo-detail h2').textContent()).includes('barbecue boat'));
     assert.ok((await page.locator('#photo-detail').textContent()).includes('Placement disputed: BARRAKA BEACH'),'actual planter discrepancy shown beside its source');
     assert.ok(!(await page.locator('#photo-detail').textContent()).includes('Camera overlaps a solid registry footprint'),'non-standing registry parts cannot imply a solid camera obstruction');
     await page.click('#copy-agent-reference');
     assert.ok((await page.evaluate(()=>navigator.clipboard.readText())).includes('barraka-planter-position'),'copied evidence carries the blocker');
-    await page.evaluate(()=>{const url=new URL(location.href);url.searchParams.set('area','paseo-west');history.replaceState(null,'',url);});
+    await page.evaluate(()=>{const url=new URL(location.href);url.searchParams.set('area','paseo-west');url.searchParams.set('details','0');history.replaceState(null,'',url);});
     await page.getByRole('button',{name:'Inspect this area'}).click();
     assert(!new URL(page.url()).searchParams.has('area'),'explicit photo inspection clears an earlier area bookmark');
     const scene=page.frameLocator('#resort-scene'); await scene.locator('#overview-photo-labels').waitFor({state:'attached',timeout:240000});
