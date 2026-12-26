@@ -47,6 +47,18 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 26 December 2026 · Codex handover for Afterlight
+
+- Dave asked for a restart point after other sessions changed the workflow. Reviewed main through #524
+  (`716f5f3d`), the six notes through `493929e2`, claims #523, #525 and #526, and the closure of #471.
+- [Handover](CODEX_AFTERLIGHT_HANDOVER.md) and status reconciliation in #527. Documentation only.
+  No geometry, photo verdict or placement approval changed.
+- Checked public Afterlight H1, H16 and Base Layout responses. Captured H16 locally. Typecheck, the
+  source gate (six known failures) and the Elena walk passed. The separate MP1 probe failed on the baseline.
+- From the draft at 22:58 to the write-up at 23:05 UTC. Browser checks took longest. A missed ray
+  reports `gap: 1`. The next free middle pool pair should identify the surface and check the step height
+  against the survey before changing either the scene or the probe.
+
 ### 25 December 2026: the Calle Elena tunnel in the 3D model (elena)
 - **Asked for:** bring the model's covered walkway up to the original Afterlight; later, notes 1, 5 and 6
 - **Evidence:** twelve photos solved together (IMG_2203, 2255, 2459, 2518 to 2520, 2537, 2538, 2689, 2690, 2806, 2974) for shape

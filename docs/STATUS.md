@@ -1,6 +1,7 @@
 # Status
 
 Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the table in [ELENA_STANDARD.md](ELENA_STANDARD.md).
+See the [Codex handover](CODEX_AFTERLIGHT_HANDOVER.md) for the restart checklist and active patrol coverage.
 Updated 26 December 2026. The coordinator is not scheduled yet.
 
 ## Being worked on
@@ -8,22 +9,24 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 | Piece | Area | Where | State |
 |---|---|---|---|
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
-| Pintor Picasso and the car park in Afterlight | picasso | #516 | Merged 26 December; approved against 11 photos, planting estimated by eye. Fixes to the long wall, hedge planter, drain and office sign follow |
-| House fronts traced from the photos, in Afterlight | south-pool | same branch, after Picasso | Next |
+| Pintor Picasso and the car park in Afterlight | picasso | #516, #519 | Merged 26 December including fixes to the long wall, hedge planter, drain and office sign. Planting estimated by eye |
+| House fronts traced from the photos, in Afterlight | south-pool | #525 | Draft, conflicts with main. North row and cactus confidence need another independent check |
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |
 | Clean white walls in Afterlight: stains, damp, flaking and grime taken out of the shared wall paint | all areas | #517, merged with #521 | Merged 26 December; approved after merging. Rough midday plaster it flagged is fixed with the west fronts |
 | North side of the middle pool in Afterlight, drawn from the model's path, lawn, patio, wall and hedge shapes | middle-pool | #521 | Merged 26 December; approved after merging, with follow-ups at the gate corner, wall end and east end |
-| Middle pool house fronts, west side: traced doors, windows, tiled balcony, flat tops and climbers | middle-pool | `claude/afterlight-pool-fronts-1798304801` | First review asked for fixes, now made; second look running |
+| South and east house fronts and patios in Afterlight | middle-pool | #522 | Merged 26 December. Check the white triangle above the south window. Some bays and furniture inferred |
+| West house fronts in Afterlight | middle-pool | #524 | Merged 26 December after second review. Estimated positions. Check louvres through the white door and the capped strip at the south corner |
 | House fronts on blank blocks, Afterlight | eva, seaward-lanes, paseo | #494, brought to `main` by #498 | Live |
 | Path between the junction lawns | elena, cervantes | branch `claude/charming-hopper-4e63jr` | Approved with notes; placement check red |
 | Approval for measured heights | checks | branch `claude/height-approval` | Draft, no tests yet; the path above waits for it |
 
 ## Next
 
-1. The next Afterlight area in the ELENA_STANDARD.md table that nobody is working on.
-2. The raised patio by the Elena gateway (note 3) in Afterlight; Base has it since #503.
+1. Check new notes, branches and draft claims first. Note 3 belongs to #523. Check note 6 against #523 and #526 before picking any work near the tunnel.
+2. If unclaimed, investigate the [middle pool west steps probe](CODEX_AFTERLIGHT_HANDOVER.md#a-reproducible-investigation-if-middle-pool-is-free) on current main. Separate the height discrepancy from the missed surface ray.
+3. Otherwise follow the first unfinished, unclaimed area in [the standard](ELENA_STANDARD.md) under [the workflow](WORKFLOW.md).
 
 ## Answered by Dave
 
@@ -37,7 +40,7 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 |---|---|---|---|
 | 1 | `2026-12-19T19-20-30Z_elena-north_f070` | Looks like floating objects; should have solid corners | Closed: solid piers, and the walls beside the arch reach the ground. Verifier compared the same view, `after-note-1.jpg` in `docs/reviews/elena-walkway-standard/` |
 | 2 | `2026-12-19T19-20-47Z_elena-north_xs6b` | Missing planters and plants | Paused 26 December: Base only, and Afterlight already has planting there. Photos show kerbed shrub beds, climbers and white planters along that wall |
-| 3 | `2026-12-23T12-22-14Z_elena-north_9v5v` | Should be an enclosed patio, with large double doors from the ground where the windows are | Built in #503, approved on the third check; estimated positions. Still open to the west (photo request `north-pool-gateway-patio-west`), and not in Afterlight yet. See run 1 in [RUN_LOG.md](RUN_LOG.md) |
+| 3 | `2026-12-23T12-22-14Z_elena-north_9v5v` | Should be an enclosed patio, with large double doors from the ground where the windows are | Built in #503, approved on the third check; estimated positions. Still open to the west (photo request `north-pool-gateway-patio-west`), and awaiting Afterlight repairs and independent recheck in #523. See run 1 in [RUN_LOG.md](RUN_LOG.md) |
 | 4 | `2026-12-23T12-33-41Z_elena-north_6gs1` | Sync test only | Closed, no change asked for |
 | 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Closed: the top rests on full piers and side walls. Verifier compared the same view, `after-note-5.jpg` |
 | 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | Answered by ELENA_STANDARD.md; open. The tunnel now corresponds; still missing around it: lantern by the arch, planting and climbers on both sides, window grilles |
@@ -76,4 +79,4 @@ new branch from `main` rather than merging the old one, check it against the pho
 - 65 tasks in `data/build_queue.json` say "in progress". Those with no open branch or pull request should go back to open.
 - Every push to `gh-pages` now waits while a live-site update is publishing (`scripts/gh_pages_wait.py`), so previews no
   longer cancel it. A publish still takes about five minutes because the branch is 2.6 GB: each preview is a full 330 MB copy
-  of the site. Closing the old pull requests above would remove theirs.
+  of the site.

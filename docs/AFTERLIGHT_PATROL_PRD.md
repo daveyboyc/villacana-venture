@@ -1,5 +1,7 @@
 # Afterlight Roam and resort QA swarm
 
+> Historical design for the local shared page. For the current walkthrough, active checks and patrol follow-up see the [Codex handover](CODEX_AFTERLIGHT_HANDOVER.md).
+
 **Goal** — Let a visitor explore Villacana, point to a problem at ground level, and reopen that spot on the 3D model. Give builders a short, reproducible list of problems before changing a wall, level or prop.
 
 ## Phase 3 · One model, two lighting settings
