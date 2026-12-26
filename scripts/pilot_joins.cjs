@@ -43,7 +43,12 @@ const out = process.argv[2];
       assert.ok(start.ok, label + ": cannot stand before the crossing");
       await page.keyboard.down("KeyW");
       const t = Date.now();
-      await page.waitForFunction((r) => window.__pilot.region === r && !window.__pilot.moving, to);
+      const frames = await page.evaluate(() => window.__pilot.frames);
+      await page.waitForFunction((r) => window.__pilot.region === r && !window.__pilot.moving, to).catch(async (e) => {
+        const now = await page.evaluate(() => [window.__pilot.frames, window.__pilot.moving, window.__pilot.region]);
+        console.error(label, "stuck", { start, now: await state(), drawn: now[0] - frames, crossing: now[1], errors });
+        throw e;
+      });
       const landed = await state();
       const ms = Date.now() - t;
       await page.waitForFunction(([x, z]) => Math.hypot(window.__pilot.player.x - x, window.__pilot.player.z - z) > 0.5, [landed.x, landed.z]);
