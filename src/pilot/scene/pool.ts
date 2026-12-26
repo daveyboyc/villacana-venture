@@ -2,7 +2,33 @@ import * as THREE from "three";
 import { MeshBuilder } from "../util/mesh";
 import type { Mats } from "./materials";
 import { middle, north } from "./poolPlan";
-import { buildPools, type PoolBuild } from "./poolKit";
+import { buildPools, ringMount, ringRadius, wrapRadius, type PoolBuild } from "./poolKit";
+import { clamp, type P2 } from "../util/geom";
+
+// A post alone misses the sides of the ring at crouched eye height.
+// Project the upright torus onto the deck, with the same 20 cm player
+// clearance as the other fittings. The existing post still guards the back.
+const northRings = (north.rings ?? []).map(([x, z]) => {
+  const angle = Math.atan2(north.centre[0] - x, north.centre[1] - z);
+  const sin = Math.sin(angle), cos = Math.cos(angle);
+  return { x: x + ringMount * sin, z: z + ringMount * cos, ax: cos, az: -sin };
+});
+
+export function slidePastRing(x: number, z: number): P2 | undefined {
+  const clearance = wrapRadius + 0.2;
+  for (const ring of northRings) {
+    const dx = x - ring.x, dz = z - ring.z;
+    if (Math.max(Math.abs(dx), Math.abs(dz)) >= ringRadius + clearance) continue;
+    const along = clamp(dx * ring.ax + dz * ring.az, -ringRadius, ringRadius);
+    const nx = dx - along * ring.ax, nz = dz - along * ring.az;
+    const distance = Math.hypot(nx, nz);
+    if (distance >= clearance) continue;
+    // The centreline is blocked, with no preferred direction of travel.
+    if (distance === 0) return [x, z];
+    const scale = (clearance + 1e-6) / distance - 1;
+    return [x + nx * scale, z + nz * scale];
+  }
+}
 
 export function buildPool(M: Mats): PoolBuild {
   const { group, obstacles } = buildPools(M, [north, middle]);

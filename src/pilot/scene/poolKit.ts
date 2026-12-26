@@ -7,6 +7,9 @@ import { water } from "../render/materials/surfaces";
 import type { Mats } from "./materials";
 import { mergeGeoms } from "./foliage";
 
+// Shared by the visible torus and the clearance check on the north deck.
+export const ringMount = 0.104, ringRadius = 0.287, wrapRadius = 0.066;
+
 export interface PoolBuild {
   group: THREE.Group;
   obstacles: { x: number; z: number; r: number }[];
@@ -134,11 +137,11 @@ export function buildPools(M: Mats, plans: PoolPlan[]): PoolBuild {
     const angle = Math.atan2(centre[0]-x,centre[1]-z);
     foot(x,z);
     steel.push(new THREE.CylinderGeometry(0.025,0.031,1.23,12).translate(x,0.615,z));
-    const mount = (g: THREE.BufferGeometry) => g.translate(0,0,0.104).rotateY(angle).translate(x,0.92,z);
+    const mount = (g: THREE.BufferGeometry) => g.translate(0,0,ringMount).rotateY(angle).translate(x,0.92,z);
     steel.push(new THREE.BoxGeometry(0.042,0.04,0.21).rotateY(angle).translate(x+0.08*Math.sin(angle),1.135,z+0.08*Math.cos(angle)));
-    orange.push(mount(new THREE.TorusGeometry(0.287,0.064,14,56)));
+    orange.push(mount(new THREE.TorusGeometry(ringRadius,0.064,14,56)));
     for(let k=0;k<4;k++) {
-      wraps.push(mount(new THREE.TorusGeometry(0.287,0.066,14,6,0.32).rotateZ(k*Math.PI/2-0.16)));
+      wraps.push(mount(new THREE.TorusGeometry(ringRadius,wrapRadius,14,6,0.32).rotateZ(k*Math.PI/2-0.16)));
       wraps.push(mount(new THREE.TorusGeometry(0.351,0.006,6,16,Math.PI/2).rotateZ(k*Math.PI/2)));
     }
     obstacles.push({x,z,r:0.13});
