@@ -19,7 +19,7 @@ import { mountNotes } from "../notes-tool";
 import type { PlayNotesController } from "../play-notes";
 import { bootstrapRelayFromUrl } from "../play-notes-store";
 import { afterlightHref, baseHref, markPreview, readPose } from "../site-links";
-import { MAIN_PARKING_RING, NORTH_ENTRANCE_RING, X3_SHADOW_BOUNDS, serviceLocal } from "./areas/X3/plan";
+import { MAIN_PARKING_RING, NORTH_ENTRANCE_RING, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW, serviceLocal } from "./areas/X3/plan";
 import { findX3View, x3Views } from "./areas/X3/views";
 import { pointInPoly } from "./util/geom";
 import { crossing, onJoin, throughGate, type RegionId } from "./joins";
@@ -123,15 +123,19 @@ async function boot(): Promise<void> {
   camera.add(torch, torch.target);
 
   let heroShafts = start().shafts ?? 1;
-  let inX3Shadow = false;
+  let heroWarm = start().warm ?? 0;
+  /** Picasso has its own two shadow boxes: 1 the car park, 2 the south end. 0 is anywhere else. */
+  let x3ShadowZone: 0 | 1 | 2 = 0;
   pipeline.viewEV = start().ev ?? 0;
   let skyState: SkyState = applyLook(store.value.time);
-  const shadowBounds = () => REGIONS[region].bounds ?? (inX3Shadow ? X3_SHADOW_BOUNDS : undefined);
+  const shadowBounds = () => REGIONS[region].bounds ?? [undefined, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW][x3ShadowZone];
   const refitShadow = (): void => {
     fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, shadowBounds());
     renderer.shadowMap.needsUpdate = true;
   };
+  const wantSkyWarm = () => (x3ShadowZone > 0 && store.value.time === "golden" ? 0.85 : heroWarm);
   const applyTime = (): void => {
+    G.uSkyWarm.value = wantSkyWarm();
     skyState = applyLook(store.value.time);
     sun.color.copy(skyState.colour);
     sun.intensity = G.uSunIntensity.value;
@@ -195,14 +199,13 @@ async function boot(): Promise<void> {
 
   const player = new Player({ walkable: (x, z) => world.walkable(x, z), groundY: (x, z) => world.groundY(x, z) });
   function updateSections(direct = false) {
-    const wantX3 =
-      region === "elena" &&
-      (inX3Shadow
-        ? player.x > -103 || player.z < -15
-        : player.x > -95 || player.z < -25);
-    if (wantX3 !== inX3Shadow) {
-      inX3Shadow = wantX3;
-      refitShadow();
+    const inX3 = region === "elena" && (x3ShadowZone > 0 ? player.x > -103 || player.z < -15 : player.x > -95 || player.z < -25);
+    const south = x3ShadowZone === 2 ? player.z > 22 && player.x > -48 : player.z > 28 && player.x > -42;
+    const zone = !inX3 ? 0 : south ? 2 : 1;
+    if (zone !== x3ShadowZone) {
+      x3ShadowZone = zone;
+      if (G.uSkyWarm.value !== wantSkyWarm()) applyTime();
+      else refitShadow();
     }
     if (world.sections?.update(player.x, player.z, direct)) renderer.shadowMap.needsUpdate = true;
   }
@@ -217,7 +220,8 @@ async function boot(): Promise<void> {
     if (light) pipeline.viewEV = h.ev ?? 0;
     const el = h.sunEl ?? NaN;
     const az = h.sunAz ?? NaN;
-    const warm = light ? h.warm ?? 0 : G.uSkyWarm.value;
+    if (light) heroWarm = h.warm ?? 0;
+    const warm = light ? wantSkyWarm() : G.uSkyWarm.value;
     const sunChanged = !(Object.is(HERO_SUN.el, el) && Object.is(HERO_SUN.az, az)) || warm !== G.uSkyWarm.value;
     G.uSkyWarm.value = warm;
     if (light) {
@@ -600,11 +604,11 @@ async function boot(): Promise<void> {
       world = next;
       region = to;
       hero = start(); // links and notes made here reopen this build
-      inX3Shadow = false;
+      x3ShadowZone = 0;
       pipeline.glareWorld = null;
       pipeline.glareAmt = 0;
       pipeline.setAirBoxes(world.airs);
-      refitShadow();
+      applyTime(); // refits the shadow, and leaves Picasso's warm sky behind
       place();
       updateSections(true);
       player.apply(camera, 0, 0);
