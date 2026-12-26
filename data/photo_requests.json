@@ -1432,6 +1432,44 @@
       "radius": 6,
       "since": "2026-12-24",
       "status": "open"
-    }
+    },
+    {
+      "id": "elena-walkway-east-bays",
+      "area": "elena",
+      "at": [
+        -157.9,
+        40.3
+      ],
+      "look": [
+        -157.4,
+        38.0
+      ],
+      "ask": "Inside the CALLE ELENA 18-36 walkway, stand between the two doorways nearest the lane and photograph each one straight on, floor to ceiling. Then one photo from the lane end looking along the walkway with the whole ceiling in frame. If you can, measure floor to ceiling with a tape.",
+      "why": "task elena-tunnel-structure-correction: the doors at the back of the two east bays are in no photo, and the ceiling height needs a check",
+      "priority": 1,
+      "radius": 3,
+      "since": "2026-12-25",
+      "status": "open"
+    },
+    {
+      "id": "elena-walkway-west-gates",
+      "area": "elena",
+      "at": [
+        -162.8,
+        43.1
+      ],
+      "look": [
+        -167.5,
+        45.7
+      ],
+      "ask": "From under the walkway's west arch, photograph the paired 36 / 34 gates and the paving in front of them. Then stand at the gates and photograph back to the arch. Measure from the arch to the gates with a tape, and the path side of the hedge kerbs from the arch.",
+      "why": "task elena-tunnel-structure-correction: how far the gates stand from the arch, and where the hedge beds end",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-25",
+      "status": "open"
+    },
+ {"id": "middle-pool-nw-gate-square", "area": "middle-pool", "at": [-140.4, 79.6], "look": [-137.2, 87.0], "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.", "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.", "priority": 2, "radius": 6, "since": "2026-12-25", "status": "open"},
+ {"id": "middle-pool-north-path-ends", "area": "middle-pool", "at": [-119.6, 84.6], "look": [-128.0, 83.4], "ask": "From just inside the middle pool's east gate, look west along the stone path with the hedge and the end of the low white wall in frame. Then one over the hedge near the wall's east end, showing what is behind it.", "why": "The hedge's end by the east gate is hidden, and it is unclear whether there is a small curved patio or only lawn behind the hedge.", "priority": 2, "radius": 6, "since": "2026-12-25", "status": "open"}
   ]
 }

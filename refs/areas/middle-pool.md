@@ -26,7 +26,7 @@ The clover-shaped middle pool courtyard, entered through arched white gateways o
 - 24 October outdoor Silvia path: full IMG_2189/2334 show plain worn terracotta squares, four straight columns and broad grey mortar; the decorated square-insert paving belongs inside the tunnel. Existing lane visual surface continues to the provisional side approach, with a plain overlay to the estimated arch threshold. Pool-side irregular stone/grate retained. Continuation endpoints, threshold and gate/tunnel association remain estimated; no registry, route, terrain, collision or structural placement change. See docs/reviews/silvia-outdoor-path/.
 - 13 November photo detail pass: IMG_2679 resolves two parallel swan-neck shower posts beside the east life ring (overlapping in IMG_2193/2194); IMG_2332/2713 distinguish a dark concentric slotted cover on the west crazy-paved path from a pale deck access cap. Bounded Details fittings and east-leaf scrollwork added with estimated dimensions and approximately 1 m anchor uncertainty. Pool/deck rings and terrain retained; source/form review is separate from unresolved placement approval.
 - 25 December 2026 ground levels (Dave asked for correct levels first): every 2 m ground point was compared with the 2020-21 laser survey. A pit up to 0.7 m deep south-east of the steps and a 0.3 m trough at the north patios came from the terrain generator holding raised beds near a pool at deck level, and from the oleander bed standing on the wrong side of the lane. IMG_2333, IMG_2711, IMG_2712 and IMG_2245 put that bed on the upper level north-west of the steps; it was moved there, and the walled hedge on the ramp's other side was added. An independent review then found both flights pulling the ground beside them down 0.4-0.5 m; that is now limited to the steps. The west planter has one level top about 0.6 m over the path, rounded north end included; the north-west steps start at the path; the walled hedge from them to the pergola gate was added (IMG_2331, 2332, 2713). Still open: the crazy-paved patio behind the oleander bed (IMG_2246) and the hedge's course toward Calle Silvia. Later that day the paths themselves were lowered 0.21 m to their surveyed level, level with the deck (IMG_2713, IMG_2332; data/lane_levels.json), and the planter, steps and hedge walls beside them re-set to the same heights over the path.
-- 25 December 2026 (task middle-pool-west-path-material): the paths round the pool are drawn in irregular stone, as photographed, from the north-west pergola gate and the foot of the south-west steps round to about 1.5 m inside the east gate, where terracotta carries on (IMG_2331, 2332, 2333, 2244, 2334; data/stone_paths.json). The treads of both flights are stone too; the ramp stays tiled. The north-west gate, path, steps and hedge walls were then moved onto the aerial and IMG_2331/2714 (up to 3 m). Open: the triangular lawn and cross path inside that gate (IMG_2331, 2714).
+- 25 December 2026 (task middle-pool-west-path-material): the paths round the pool are drawn in irregular stone, as photographed, from the north-west pergola gate and the foot of the south-west steps round to about 1.5 m inside the east gate, where terracotta carries on (IMG_2331, 2332, 2333, 2244, 2334; data/stone_paths.json). The treads of both flights are stone too; the ramp stays tiled. The north-west gate, path, steps and hedge walls were then moved onto the aerial and IMG_2331/2714 (up to 3 m). The triangular lawn inside that gate, the cross path that closes it and the stone path along the pool's north side to the east gate, with its clipped hedge, are in data/ground_plan_middle_pool.json (IMG_2331, 2714, 2505, 2679). Open: those photos show lawn behind that hedge, where the model has the small uncertain curved patio near (-124, 80).
 - 25 December 2026 (Dave: the middle pool's front patios are missing in Afterlight): src/pilot/areas/MP1/patioPlan.ts holds the patios, lawns, low wall, dividing hedges, trees, furniture and north stone path between the house fronts and the hedges (IMG_2193, 2194, 2245, 2246, 2341, 2505, 2679). Drawn in Afterlight only (src/pilot/areas/MP1/patios.ts). North and west are estimated from photos and the aerial; east and south are inferred from the aerial. The two north garden trees have the photographed shape: dark trunks, the east one leaning, and a wide crown of drooping sprays; their size is estimated. Open: measure them through solved cameras and build them in the 3D model.
 
 ## Read first
@@ -79,93 +79,107 @@ graph LR
   A --> F0["Silvia pool entrance · low weathered kerb below opposite hedge · unreviewed"]
   F0 --> PIMG_2192_jpg(["IMG_2192"])
   F0 --> PIMG_2334_jpg(["IMG_2334"])
-  A --> F1["Middle pool · east gateway from Calle Eva · unreviewed"]
-  F1 --> PIMG_2244_jpg(["IMG_2244"])
-  F1 --> PIMG_2340_jpg(["IMG_2340"])
-  A --> F2["Middle pool · paired curved stainless showers · unreviewed"]
+  A --> F1["Middle pool: lawn between the stone paths and the deck · unreviewed"]
+  F1 --> PIMG_2331_jpg(["IMG_2331"])
+  F1 --> PIMG_2341_jpg(["IMG_2341"])
+  F1 --> PIMG_2505_jpg(["IMG_2505"])
+  F1 --> PIMG_2679_jpg(["IMG_2679"])
+  F1 --> PIMG_2714_jpg(["IMG_2714"])
+  A --> F2["Middle pool: stone path along the north side, and its fork at the north-west gate · unreviewed"]
   F2 --> PIMG_2193_jpg(["IMG_2193"])
   F2 --> PIMG_2194_jpg(["IMG_2194"])
+  F2 --> PIMG_2331_jpg(["IMG_2331"])
+  F2 --> PIMG_2341_jpg(["IMG_2341"])
+  F2 --> PIMG_2505_jpg(["IMG_2505"])
   F2 --> PIMG_2679_jpg(["IMG_2679"])
-  A --> F3["Middle pool · pale flush deck access lid · unreviewed"]
-  F3 --> PIMG_2332_jpg(["IMG_2332"])
-  F3 --> PIMG_2713_jpg(["IMG_2713"])
-  A --> F4["Middle pool · round slotted cover on west stone path · unreviewed"]
-  F4 --> PIMG_2332_jpg(["IMG_2332"])
-  F4 --> PIMG_2713_jpg(["IMG_2713"])
-  A --> F5["Middle pool · raised planter wall with hedge, west path · disputed"]
-  F5 --> PIMG_2245_jpg(["IMG_2245"])
-  F5 --> PIMG_2331_jpg(["IMG_2331"])
+  F2 --> PIMG_2714_jpg(["IMG_2714"])
+  A --> F3["Middle pool · east gateway from Calle Eva · unreviewed"]
+  F3 --> PIMG_2244_jpg(["IMG_2244"])
+  F3 --> PIMG_2340_jpg(["IMG_2340"])
+  A --> F4["Middle pool · paired curved stainless showers · unreviewed"]
+  F4 --> PIMG_2193_jpg(["IMG_2193"])
+  F4 --> PIMG_2194_jpg(["IMG_2194"])
+  F4 --> PIMG_2679_jpg(["IMG_2679"])
+  A --> F5["Middle pool · pale flush deck access lid · unreviewed"]
   F5 --> PIMG_2332_jpg(["IMG_2332"])
-  F5 --> PIMG_2333_jpg(["IMG_2333"])
-  A --> F6["Silvia · plain tiled outdoor approach to estimated arch threshold · unreviewed"]
-  F6 --> PIMG_2189_jpg(["IMG_2189"])
-  F6 --> PIMG_2334_jpg(["IMG_2334"])
-  A --> F7["Entrance lane · four-column terracotta paving · unreviewed"]
-  F7 --> PIMG_2189_jpg(["IMG_2189"])
-  F7 --> PIMG_2334_jpg(["IMG_2334"])
-  A --> F8["Entrance lane · low left planted border · unreviewed"]
+  F5 --> PIMG_2713_jpg(["IMG_2713"])
+  A --> F6["Middle pool · round slotted cover on west stone path · unreviewed"]
+  F6 --> PIMG_2332_jpg(["IMG_2332"])
+  F6 --> PIMG_2713_jpg(["IMG_2713"])
+  A --> F7["Middle pool · raised planter wall with hedge, west path · disputed"]
+  F7 --> PIMG_2245_jpg(["IMG_2245"])
+  F7 --> PIMG_2331_jpg(["IMG_2331"])
+  F7 --> PIMG_2332_jpg(["IMG_2332"])
+  F7 --> PIMG_2333_jpg(["IMG_2333"])
+  A --> F8["Silvia · plain tiled outdoor approach to estimated arch threshold · unreviewed"]
+  F8 --> PIMG_2189_jpg(["IMG_2189"])
   F8 --> PIMG_2334_jpg(["IMG_2334"])
-  A --> F9["Entrance lane · separate right bed beyond doorway · unreviewed"]
+  A --> F9["Entrance lane · four-column terracotta paving · unreviewed"]
+  F9 --> PIMG_2189_jpg(["IMG_2189"])
   F9 --> PIMG_2334_jpg(["IMG_2334"])
-  A --> F10["Entrance lane · bounded farther shuttered grille · unreviewed"]
-  F10 --> PIMG_2189_jpg(["IMG_2189"])
+  A --> F10["Entrance lane · low left planted border · unreviewed"]
   F10 --> PIMG_2334_jpg(["IMG_2334"])
-  A --> F11["Entrance lane · raised right frontage bed · unreviewed"]
+  A --> F11["Entrance lane · separate right bed beyond doorway · unreviewed"]
   F11 --> PIMG_2334_jpg(["IMG_2334"])
-  A --> F12["Entrance lane · projecting near window grille and brown shutters · unreviewed"]
+  A --> F12["Entrance lane · bounded farther shuttered grille · unreviewed"]
   F12 --> PIMG_2189_jpg(["IMG_2189"])
   F12 --> PIMG_2334_jpg(["IMG_2334"])
-  A --> F13["Middle pool · bounded garden wall with brown door · unreviewed"]
-  F13 --> PIMG_2195_jpg(["IMG_2195"])
-  F13 --> PIMG_2332_jpg(["IMG_2332"])
-  A --> F14["Middle pool · open north-west pergola entrance · unreviewed"]
-  F14 --> PIMG_2195_jpg(["IMG_2195"])
-  F14 --> PIMG_2332_jpg(["IMG_2332"])
-  A --> F15["Middle pool · curved north end of west planter · unreviewed"]
-  F15 --> PIMG_2331_jpg(["IMG_2331"])
+  A --> F13["Entrance lane · raised right frontage bed · unreviewed"]
+  F13 --> PIMG_2334_jpg(["IMG_2334"])
+  A --> F14["Entrance lane · projecting near window grille and brown shutters · unreviewed"]
+  F14 --> PIMG_2189_jpg(["IMG_2189"])
+  F14 --> PIMG_2334_jpg(["IMG_2334"])
+  A --> F15["Middle pool · bounded garden wall with brown door · unreviewed"]
+  F15 --> PIMG_2195_jpg(["IMG_2195"])
   F15 --> PIMG_2332_jpg(["IMG_2332"])
-  A --> F16["Middle pool · north planter side steps · unreviewed"]
-  F16 --> PIMG_2331_jpg(["IMG_2331"])
+  A --> F16["Middle pool · open north-west pergola entrance · unreviewed"]
+  F16 --> PIMG_2195_jpg(["IMG_2195"])
   F16 --> PIMG_2332_jpg(["IMG_2332"])
-  A --> F17["Middle pool · visible east hedge fragment · disputed"]
-  F17 --> PIMG_2334_jpg(["IMG_2334"])
-  A --> F18["Middle pool · bounded crazy-paved south forecourt · disputed"]
-  F18 --> PIMG_2334_jpg(["IMG_2334"])
-  F18 --> PIMG_2335_jpg(["IMG_2335"])
-  A --> F19["Middle pool · south double iron gate, curved head and tiled planter · disputed"]
-  F19 --> PIMG_2192_jpg(["IMG_2192"])
+  A --> F17["Middle pool · curved north end of west planter · unreviewed"]
+  F17 --> PIMG_2331_jpg(["IMG_2331"])
+  F17 --> PIMG_2332_jpg(["IMG_2332"])
+  A --> F18["Middle pool · north planter side steps · unreviewed"]
+  F18 --> PIMG_2331_jpg(["IMG_2331"])
+  F18 --> PIMG_2332_jpg(["IMG_2332"])
+  A --> F19["Middle pool · visible east hedge fragment · disputed"]
   F19 --> PIMG_2334_jpg(["IMG_2334"])
-  F19 --> PIMG_2335_jpg(["IMG_2335"])
-  A --> F20["Middle pool · south-west gateway above the stone steps · unreviewed"]
-  F20 --> PIMG_2332_jpg(["IMG_2332"])
-  F20 --> PIMG_2333_jpg(["IMG_2333"])
-  A --> F21["Middle pool deck · unreviewed"]
-  F21 --> PIMG_2195_jpg(["IMG_2195"])
-  A --> F22["Middle pool · short uncertain curved hedge patio · unreviewed"]
-  F22 --> PIMG_2341_jpg(["IMG_2341"])
-  A --> F23["Middle pool · bounded north raised patio · unreviewed"]
-  F23 --> PIMG_2193_jpg(["IMG_2193"])
-  F23 --> PIMG_2194_jpg(["IMG_2194"])
-  F23 --> PIMG_2331_jpg(["IMG_2331"])
-  F23 --> PIMG_2714_jpg(["IMG_2714"])
-  A --> F24["Middle pool · walled hedge from the north-west steps to the pergola · unreviewed"]
-  F24 --> PIMG_2331_jpg(["IMG_2331"])
-  F24 --> PIMG_2332_jpg(["IMG_2332"])
-  F24 --> PIMG_2713_jpg(["IMG_2713"])
-  A --> F25["Middle pool · shallow oleander bed beside patio · disputed"]
-  F25 --> PIMG_2245_jpg(["IMG_2245"])
-  F25 --> PIMG_2246_jpg(["IMG_2246"])
-  F25 --> PIMG_2247_jpg(["IMG_2247"])
-  F25 --> PIMG_2333_jpg(["IMG_2333"])
-  F25 --> PIMG_2711_jpg(["IMG_2711"])
-  F25 --> PIMG_2712_jpg(["IMG_2712"])
-  A --> F26["Middle pool · walled hedge beside the south-west ramp · disputed"]
-  F26 --> PIMG_2333_jpg(["IMG_2333"])
-  F26 --> PIMG_2711_jpg(["IMG_2711"])
-  F26 --> PIMG_2712_jpg(["IMG_2712"])
-  A --> F27["Middle pool · stone steps up to Calle Eva · unreviewed"]
-  F27 --> PIMG_2248_jpg(["IMG_2248"])
+  A --> F20["Middle pool · bounded crazy-paved south forecourt · disputed"]
+  F20 --> PIMG_2334_jpg(["IMG_2334"])
+  F20 --> PIMG_2335_jpg(["IMG_2335"])
+  A --> F21["Middle pool · south double iron gate, curved head and tiled planter · disputed"]
+  F21 --> PIMG_2192_jpg(["IMG_2192"])
+  F21 --> PIMG_2334_jpg(["IMG_2334"])
+  F21 --> PIMG_2335_jpg(["IMG_2335"])
+  A --> F22["Middle pool · south-west gateway above the stone steps · unreviewed"]
+  F22 --> PIMG_2332_jpg(["IMG_2332"])
+  F22 --> PIMG_2333_jpg(["IMG_2333"])
+  A --> F23["Middle pool deck · unreviewed"]
+  F23 --> PIMG_2195_jpg(["IMG_2195"])
+  A --> F24["Middle pool · short uncertain curved hedge patio · unreviewed"]
+  F24 --> PIMG_2341_jpg(["IMG_2341"])
+  A --> F25["Middle pool · bounded north raised patio · unreviewed"]
+  F25 --> PIMG_2193_jpg(["IMG_2193"])
+  F25 --> PIMG_2194_jpg(["IMG_2194"])
+  F25 --> PIMG_2331_jpg(["IMG_2331"])
+  F25 --> PIMG_2714_jpg(["IMG_2714"])
+  A --> F26["Middle pool · walled hedge from the north-west steps to the pergola · unreviewed"]
+  F26 --> PIMG_2331_jpg(["IMG_2331"])
+  F26 --> PIMG_2332_jpg(["IMG_2332"])
+  F26 --> PIMG_2713_jpg(["IMG_2713"])
+  A --> F27["Middle pool · shallow oleander bed beside patio · disputed"]
+  F27 --> PIMG_2245_jpg(["IMG_2245"])
+  F27 --> PIMG_2246_jpg(["IMG_2246"])
+  F27 --> PIMG_2247_jpg(["IMG_2247"])
   F27 --> PIMG_2333_jpg(["IMG_2333"])
+  F27 --> PIMG_2711_jpg(["IMG_2711"])
+  F27 --> PIMG_2712_jpg(["IMG_2712"])
+  A --> F28["Middle pool · walled hedge beside the south-west ramp · disputed"]
+  F28 --> PIMG_2333_jpg(["IMG_2333"])
+  F28 --> PIMG_2711_jpg(["IMG_2711"])
+  F28 --> PIMG_2712_jpg(["IMG_2712"])
+  A --> F29["Middle pool · stone steps up to Calle Eva · unreviewed"]
+  F29 --> PIMG_2248_jpg(["IMG_2248"])
+  F29 --> PIMG_2333_jpg(["IMG_2333"])
 ```
 
 ## Placement evidence
@@ -175,6 +189,8 @@ graph LR
 | Feature | Placement | Photo diagnostics | Blockers |
 | --- | --- | --- | --- |
 | `entrance_planters.json:silvia-pool-entry-hedge-kerb` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `ground_plan_middle_pool.json:middle-pool-north-lawn` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `ground_plan_middle_pool.json:middle-pool-north-path` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `middle_pool.json:middle-pool-east-gateway` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `middle_pool.json:middle-pool-shower` | unreviewed | not-comparable | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `middle_pool.json:middle-pool-west-deck-cap` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
@@ -230,20 +246,21 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | --- | --- | --- | --- |
 | [IMG_2334.jpg](../../public/photos-ref/IMG_2334.jpg) | ground | layout, levels, materials, planting, facades | Middle pool south: iron gate in a pergola frame onto a lane **Looks at:** south gate, double iron leaves and the planter to its right. **Note:** User clarification, 21 October 2026: planted frontage strips run along both sides of the tiled lane BEYOND the gate, distinct from the courtyard bench planter and hedge. Photo-left has a low pale kerb with mixed planting, partly occluded by leaf/ladder/cart; photo-right has raised white planter sections under barred openings, interrupted at a recessed doorway. Source-pixel mapping: docs/reviews/middle-pool-south-forecourt/lane-planters/. Exact endpoints and global placement remain unresolved. User also identifies window bars: a projecting black grille with upright bars and horizontal ties is visible over the brown shutter above the right frontage planter, separate from the foreground gate leaf. _Used by: middle_pool_south_gate.json:middle-pool-south-gate, middle_pool_south_gate.json:middle-pool-south-forecourt, middle_pool_south_gate.json:middle-pool-south-east-hedge, entrance_planters.json:silvia-pool-entry-hedge-kerb, middle_pool_lane_frontages.json:south-lane-four-column-paving, middle_pool_lane_frontages.json:silvia-outdoor-apron, middle_pool_lane_frontages.json:south-lane-left-border, middle_pool_lane_frontages.json:south-lane-right-near-bed, middle_pool_lane_frontages.json:south-lane-right-far-bed, middle_pool_lane_frontages.json:south-lane-right-near-grille, middle_pool_lane_frontages.json:south-lane-right-far-grille._ |
 | [IMG_2332.jpg](../../public/photos-ref/IMG_2332.jpg) | ground | layout, levels, materials, planting | Middle pool west side: path between the deck and a raised planter wall **Looks at:** Middle pool west stone path, round drain, planter and separate deck lid. **Note:** GPS ±14 m. Shows the glass pool fence, which Dave decided to skip. Subject reviewed from pixels 2026-11-13; look-at marker is approximate, not a solved camera or measured fitting anchor. _Used by: middle_pool_sw_gateway.json:middle-pool-sw-gateway, middle_pool.json:middle-pool-west-planter, middle_pool.json:middle-pool-west-path-drain, middle_pool.json:middle-pool-west-deck-cap, middle_pool_north.json:middle-pool-north-planter-cap, middle_pool_north.json:middle-pool-north-door-wall, middle_pool_north.json:middle-pool-north-pergola, middle_pool_north.json:middle-pool-north-white-steps, raised_terraces.json:middle-pool-nw-hedge-bed._ |
-| [IMG_2331.jpg](../../public/photos-ref/IMG_2331.jpg) | ground | layout, materials | Middle pool north: crazy-paving path opening onto the lawn and pool **Note:** GPS ±17 m. _Used by: middle_pool.json:middle-pool-west-planter, middle_pool_north.json:middle-pool-north-planter-cap, middle_pool_north.json:middle-pool-north-white-steps, raised_terraces.json:middle-pool-north-terrace, raised_terraces.json:middle-pool-nw-hedge-bed._ |
+| [IMG_2331.jpg](../../public/photos-ref/IMG_2331.jpg) | ground | layout, materials | Middle pool north: crazy-paving path opening onto the lawn and pool **Note:** GPS ±17 m. _Used by: middle_pool.json:middle-pool-west-planter, middle_pool_north.json:middle-pool-north-planter-cap, middle_pool_north.json:middle-pool-north-white-steps, raised_terraces.json:middle-pool-north-terrace, raised_terraces.json:middle-pool-nw-hedge-bed, ground_plan_middle_pool.json:middle-pool-north-lawn, ground_plan_middle_pool.json:middle-pool-north-path._ |
 | [IMG_2333.jpg](../../public/photos-ref/IMG_2333.jpg) | ground | levels, layout | Middle pool south-west: stone steps up a tiled path to a gate _Used by: middle_pool_sw_gateway.json:middle-pool-sw-gateway, middle_pool.json:middle-pool-west-planter, raised_terraces.json:middle-pool-oleander-bed, raised_terraces.json:middle-pool-sw-hedge-bed, steps:middle-pool-sw-steps._ |
+| [IMG_2679.jpg](../../public/photos-ref/IMG_2679.jpg) | ground | layout, planting, facades, materials, view | Middle pool lawn with crazy-paving path and glass-fenced pool, looking west **Looks at:** Middle pool and east-lobe twin showers beside the life ring. **Note:** Pin on the lawn NE of the pool; shows the west houses on the far side of the pool. Subject reviewed from pixels 2026-11-13; look-at marker is approximate, not a solved camera or measured fitting anchor. _Used by: middle_pool.json:middle-pool-shower, ground_plan_middle_pool.json:middle-pool-north-lawn, ground_plan_middle_pool.json:middle-pool-north-path._ |
 | [IMG_2713.jpg](../../public/photos-ref/IMG_2713.jpg) | ground | layout, materials, planting | Crazy-paving path round the glass-fenced middle pool **Looks at:** Middle pool west path, drain and deck lid looking towards northwest entrance. **Note:** Subject reviewed from pixels 2026-11-13; look-at marker is approximate, not a solved camera or measured fitting anchor. _Used by: middle_pool.json:middle-pool-west-path-drain, middle_pool.json:middle-pool-west-deck-cap, raised_terraces.json:middle-pool-nw-hedge-bed._ |
+| [IMG_2193.jpg](../../public/photos-ref/IMG_2193.jpg) | ground | layout, facades | Middle pool, lawn and terraces behind **Looks at:** Middle pool, lawn, north patios and twin showers on east lobe. **Note:** Subject reviewed from pixels 2026-11-13; look-at marker is approximate, not a solved camera or measured fitting anchor. _Used by: middle_pool.json:middle-pool-shower, raised_terraces.json:middle-pool-north-terrace, ground_plan_middle_pool.json:middle-pool-north-path._ |
+| [IMG_2194.jpg](../../public/photos-ref/IMG_2194.jpg) | ground | layout, facades | Middle pool, lawn and terraces behind (second shot) **Looks at:** Middle pool deck and lawn, with overlapping twin shower posts. **Note:** Subject reviewed from pixels 2026-11-13; look-at marker is approximate, not a solved camera or measured fitting anchor. _Used by: middle_pool.json:middle-pool-shower, raised_terraces.json:middle-pool-north-terrace, ground_plan_middle_pool.json:middle-pool-north-path._ |
+| [IMG_2341.jpg](../../public/photos-ref/IMG_2341.jpg) | ground | layout, planting | Curved low white wall with hedge, crazy paving and trees **Note:** GPS ±47 m: location uncertain, probably the middle pool courtyard. _Used by: raised_terraces.json:middle-pool-curved-hedge-patio, ground_plan_middle_pool.json:middle-pool-north-lawn, ground_plan_middle_pool.json:middle-pool-north-path._ |
+| [IMG_2714.jpg](../../public/photos-ref/IMG_2714.jpg) | ground | layout, materials | Crazy-paving fork and lawn wedge beside the pool fence _Used by: raised_terraces.json:middle-pool-north-terrace, ground_plan_middle_pool.json:middle-pool-north-lawn, ground_plan_middle_pool.json:middle-pool-north-path._ |
 | [IMG_2195.jpg](../../public/photos-ref/IMG_2195.jpg) | ground | materials | Middle pool close up: cream deck, ladders, life rings _Used by: pool_decks.json:middle-deck, middle_pool_north.json:middle-pool-north-door-wall, middle_pool_north.json:middle-pool-north-pergola._ |
 | [IMG_2335.jpg](../../public/photos-ref/IMG_2335.jpg) | ground | layout, materials, facades | Middle pool south: raised white planter with a blue tile panel **Looks at:** wall bench and blue/yellow tile panel in the west planter, inside the south gate. _Used by: middle_pool_south_gate.json:middle-pool-south-gate, middle_pool_south_gate.json:middle-pool-south-forecourt._ |
+| [IMG_2505.jpg](../../public/photos-ref/IMG_2505.jpg) | ground | layout, materials, planting | Middle pool lawn: flagstone path, clipped hedge and glass pool fence **Note:** Pin is on the east side of the middle pool lawn; subject extents not placed. _Used by: ground_plan_middle_pool.json:middle-pool-north-lawn, ground_plan_middle_pool.json:middle-pool-north-path._ |
 | [IMG_2711.jpg](../../public/photos-ref/IMG_2711.jpg) | ground | layout, materials, planting | Through the gate: tiled path into the middle pool garden _Used by: raised_terraces.json:middle-pool-oleander-bed, raised_terraces.json:middle-pool-sw-hedge-bed._ |
 | [IMG_2192.jpg](../../public/photos-ref/IMG_2192.jpg) | ground | layout, materials | Crazy-paving path between hedges into the middle pool lawn _Used by: middle_pool_south_gate.json:middle-pool-south-gate, entrance_planters.json:silvia-pool-entry-hedge-kerb._ |
-| [IMG_2193.jpg](../../public/photos-ref/IMG_2193.jpg) | ground | layout, facades | Middle pool, lawn and terraces behind **Looks at:** Middle pool, lawn, north patios and twin showers on east lobe. **Note:** Subject reviewed from pixels 2026-11-13; look-at marker is approximate, not a solved camera or measured fitting anchor. _Used by: middle_pool.json:middle-pool-shower, raised_terraces.json:middle-pool-north-terrace._ |
-| [IMG_2194.jpg](../../public/photos-ref/IMG_2194.jpg) | ground | layout, facades | Middle pool, lawn and terraces behind (second shot) **Looks at:** Middle pool deck and lawn, with overlapping twin shower posts. **Note:** Subject reviewed from pixels 2026-11-13; look-at marker is approximate, not a solved camera or measured fitting anchor. _Used by: middle_pool.json:middle-pool-shower, raised_terraces.json:middle-pool-north-terrace._ |
 | [IMG_2245.jpg](../../public/photos-ref/IMG_2245.jpg) | ground | materials, layout | Middle pool lobe, deck and glass fence close up _Used by: middle_pool.json:middle-pool-west-planter, raised_terraces.json:middle-pool-oleander-bed._ |
 | [IMG_2712.jpg](../../public/photos-ref/IMG_2712.jpg) | ground | layout, materials | Where the terracotta path meets the crazy paving _Used by: raised_terraces.json:middle-pool-oleander-bed, raised_terraces.json:middle-pool-sw-hedge-bed._ |
-| [IMG_2679.jpg](../../public/photos-ref/IMG_2679.jpg) | ground | layout, planting, facades, materials, view | Middle pool lawn with crazy-paving path and glass-fenced pool, looking west **Looks at:** Middle pool and east-lobe twin showers beside the life ring. **Note:** Pin on the lawn NE of the pool; shows the west houses on the far side of the pool. Subject reviewed from pixels 2026-11-13; look-at marker is approximate, not a solved camera or measured fitting anchor. _Used by: middle_pool.json:middle-pool-shower._ |
-| [IMG_2341.jpg](../../public/photos-ref/IMG_2341.jpg) | ground | layout, planting | Curved low white wall with hedge, crazy paving and trees **Note:** GPS ±47 m: location uncertain, probably the middle pool courtyard. _Used by: raised_terraces.json:middle-pool-curved-hedge-patio._ |
-| [IMG_2714.jpg](../../public/photos-ref/IMG_2714.jpg) | ground | layout, materials | Crazy-paving fork and lawn wedge beside the pool fence _Used by: raised_terraces.json:middle-pool-north-terrace._ |
 | [IMG_2244.jpg](../../public/photos-ref/IMG_2244.jpg) | ground | layout | Iron gate opening into the middle pool courtyard _Used by: middle_pool.json:middle-pool-east-gateway._ |
 | [IMG_2246.jpg](../../public/photos-ref/IMG_2246.jpg) | ground | planting | Oleander bed and pollarded tree by the middle pool _Used by: raised_terraces.json:middle-pool-oleander-bed._ |
 | [IMG_2247.jpg](../../public/photos-ref/IMG_2247.jpg) | ground | planting | Oleander bed and pollarded tree by the middle pool (second shot) _Used by: raised_terraces.json:middle-pool-oleander-bed._ |
@@ -251,7 +268,6 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2680.jpg](../../public/photos-ref/IMG_2680.jpg) | ground | layout, facades, planting, materials | Middle pool west lawn: crazy-paving path, white curved wall and house frontage **Note:** Looks west from the NE side of the pool lawn toward the Elena side houses. |
 | [IMG_2681.jpg](../../public/photos-ref/IMG_2681.jpg) | ground | layout, facades, planting, materials | West gate between Calle Elena and the middle pool lawn **Looks at:** west iron gate in the white wall between the Elena lane and the pool lawn. **Note:** Gate position is estimated from the camera heading and pin; IMG_2682 stands just beyond it on the Elena lane. |
 | `reference/photos/02-pool-from-upper-floor-2020-12.png` | upper-floor | layout, facades, materials, view | Middle pool from an upper floor, December 2020 **Note:** Shows a glass safety fence; Dave decided to skip it. |
-| [IMG_2505.jpg](../../public/photos-ref/IMG_2505.jpg) | ground | layout, materials, planting | Middle pool lawn: flagstone path, clipped hedge and glass pool fence **Note:** Pin is on the east side of the middle pool lawn; subject extents not placed. |
 | [IMG_2715.jpg](../../public/photos-ref/IMG_2715.jpg) | ground | layout, materials, facades | Crazy-paving path to an arched gateway, hedged lawn |
 | `reference/photos/09-middle-pool-through-iron-gate.jpg` | ground | layout, materials, planting | Middle pool through an iron gate from a tiled lane |
 | `reference/photos/08-middle-pool-deck-bird-of-paradise.jpg` | ground | planting, facades | Middle pool deck: bird-of-paradise, ladder, wooden balcony house, palm trunk |
