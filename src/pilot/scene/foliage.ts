@@ -1,3 +1,4 @@
+import { plantGatewayPatio } from "../areas/NP1/planting";
 import { onPatio, patioFront, patioWest } from "../areas/NP1/plan";
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import { patioHedges, patioTrees } from "../areas/MP1/patios";
@@ -2777,6 +2778,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   hedgeRow(-138.08,90.62,-137.92,92.25,1.44,0.8); // the west planter hedge, north of its bend
   for (const h of patioHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
   for (const t of patioTrees) featheryTree(...t.at, t.height, t.crown, t.lean);
+
+  // The enclosed patio by the Elena gateway (areas/NP1), also after everything that was here before it.
+  plantGatewayPatio({ leaf: leafS, hedge: hedgeS, bract: bractS, flower: flowerS, blade: bladeS, cores, mounds, density: D, place, trunk });
 
   // 4. Meshes.
   const out = [

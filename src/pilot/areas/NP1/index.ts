@@ -60,8 +60,8 @@ export function buildGatewayPatio(M: Mats) {
 
   // 3. The house front.
   for (const { p, q, height } of claimed)
-    if (!bays.some((b) => onBay(b, p) && onBay(b, q)))
-      wallPanel(white, frameFrom(p, [q[0] - p[0], q[1] - p[1]]), 0, 0.2, rect(0, Math.hypot(q[0] - p[0], q[1] - p[1]), -0.02, height));
+    if (!bays.some((b) => onBay(b, p) && onBay(b, q))) // run on into the front, so no light shows at the corner
+      wallPanel(white, frameFrom(p, [q[0] - p[0], q[1] - p[1]]), 0, 0.2, rect(0, Math.hypot(q[0] - p[0], q[1] - p[1]) + 0.15, -0.02, height));
   bays.forEach(front);
 
   // 4. Furniture.
@@ -269,11 +269,11 @@ export function buildGatewayPatio(M: Mats) {
     surface: `
 PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   PS s=newPS();
-  // Clean white render: only the trowel's slight waves and the brush.
-  vec2 q=abs(wn.y)>.7 ? wp.xz : vec2(dot(wp.xz,normalize(vec2(-wn.z,wn.x)+1e-5)),wp.y);
-  float fade=1.-smoothstep(.004,.02,pfwidth(q));
-  float wave=fbm2(q*2.3), trowel=fbm2(vec2(q.x*4.1+q.y,q.y*6.3-q.x*.6)+7.), grit=vnoise2(q*70.);
+  // Clean white render: only the trowel's slight waves and the brush. Solid noise, so rounded pieces stay smooth.
+  float fade=1.-smoothstep(.003,.012,length(fwidth(wp)));
+  float wave=fbm3(wp*2.3), trowel=fbm3(wp*vec3(4.1,6.3,4.1)+7.), grit=vnoise(wp*70.);
   s.albedo=vec3(.885,.88,.86)*(.965+.05*wave+.03*trowel);
+  if(wn.y<-.5) s.albedo*=.55; // little light reaches under a moulding or an arch
   s.rough=.9-.07*trowel;
   s.height=wave*.008+trowel*.005+grit*.0006*fade;
   return s;
