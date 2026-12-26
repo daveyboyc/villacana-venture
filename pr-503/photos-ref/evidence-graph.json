@@ -1,14 +1,14 @@
 {
  "version": 1,
- "inputDigest": "8a7b1286692a00d2fae1fbd1356f97de953a6f2d07b99956a74cbf7b94cbc362",
+ "inputDigest": "6964ef49f1755afd843f9105c42ee801a518c46673856906c4aec7e4ac11faa8",
  "summary": {
   "unplaced": 4,
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 731,
-  "photosCitedByModel": 315,
-  "modelFeaturesWithPhotoCitations": 446
+  "features": 736,
+  "photosCitedByModel": 333,
+  "modelFeaturesWithPhotoCitations": 451
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -2647,51 +2647,109 @@
    "id": "elena_walkway.json:elena-walkway-floor",
    "name": "Calle Elena covered walkway · patterned floor and pebble mat",
    "kind": "reference feature",
-   "source": "photo-supported material; estimated extents and level",
+   "source": "measured from photos solved together; registry position and overall scale estimated",
    "evidence": [
-    "IMG_2459.jpg",
-    "IMG_2518.jpg",
+    "IMG_2255.jpg",
+    "IMG_2456.jpg",
+    "IMG_2457.jpg",
     "IMG_2519.jpg",
     "IMG_2520.jpg",
-    "IMG_2689.jpg",
+    "IMG_2521.jpg",
     "IMG_2690.jpg",
-    "IMG_2691.jpg",
-    "IMG_2456.jpg",
-    "IMG_2457.jpg"
+    "IMG_2809.jpg",
+    "IMG_2810.jpg"
    ]
   },
   {
    "id": "elena_walkway.json:elena-walkway-steps-ramp",
-   "name": "Calle Elena covered walkway · portal steps and red studded ramp",
+   "name": "Calle Elena covered walkway · portal steps, ledges and red studded ramp",
    "kind": "reference feature",
-   "source": "photo-supported arrangement; estimated rise, treads and ramp length",
+   "source": "measured from photos solved together; registry position and overall scale estimated",
    "evidence": [
     "IMG_2459.jpg",
     "IMG_2518.jpg",
     "IMG_2519.jpg",
-    "IMG_2520.jpg",
     "IMG_2689.jpg",
-    "IMG_2690.jpg",
-    "IMG_2691.jpg",
-    "IMG_2456.jpg",
-    "IMG_2457.jpg"
+    "IMG_2807.jpg"
    ]
   },
   {
    "id": "elena_walkway.json:elena-walkway-wall-details",
-   "name": "Calle Elena covered walkway · tile signs, doors, hatch and lantern",
+   "name": "Calle Elena covered walkway · walls, arches, entrance bays, doors, windows and signs",
    "kind": "reference feature",
-   "source": "photo-supported details; positions along the walls estimated",
+   "source": "measured from photos solved together; the two east bay doors are inferred; registry position and overall scale estimated",
    "evidence": [
+    "IMG_2202.jpg",
+    "IMG_2203.jpg",
+    "IMG_2255.jpg",
+    "IMG_2256.jpg",
+    "IMG_2456.jpg",
     "IMG_2459.jpg",
     "IMG_2518.jpg",
     "IMG_2519.jpg",
     "IMG_2520.jpg",
+    "IMG_2521.jpg",
+    "IMG_2522.jpg",
+    "IMG_2523.jpg",
+    "IMG_2537.jpg",
+    "IMG_2538.jpg",
     "IMG_2689.jpg",
     "IMG_2690.jpg",
     "IMG_2691.jpg",
-    "IMG_2456.jpg",
-    "IMG_2457.jpg"
+    "IMG_2692.jpg",
+    "IMG_2806.jpg",
+    "IMG_2807.jpg",
+    "IMG_2808.jpg",
+    "IMG_2811.jpg",
+    "IMG_2812.jpg",
+    "IMG_2813.jpg",
+    "IMG_2974.jpg",
+    "IMG_2975.jpg"
+   ]
+  },
+  {
+   "id": "elena_walkway.json:elena-walkway-east-bay-doors",
+   "name": "Calle Elena covered walkway · doors at the back of the two east bays",
+   "kind": "reference feature",
+   "source": "inferred: bays photographed, doors assumed to match the west ones",
+   "evidence": [
+    "IMG_2203.jpg",
+    "IMG_2518.jpg",
+    "IMG_2519.jpg",
+    "IMG_2689.jpg",
+    "IMG_2690.jpg",
+    "IMG_2807.jpg",
+    "IMG_2808.jpg"
+   ]
+  },
+  {
+   "id": "elena_walkway.json:elena-walkway-court-kerbs",
+   "name": "Calle Elena covered walkway · kerb corners beside the path beyond the west arch",
+   "kind": "reference feature",
+   "source": "estimated: three path-side kerb corners cast through cameras fitted to the tunnel, on an assumed level floor",
+   "evidence": [
+    "IMG_2202.jpg",
+    "IMG_2521.jpg",
+    "IMG_2520.jpg",
+    "IMG_2690.jpg",
+    "IMG_2255.jpg",
+    "IMG_2811.jpg",
+    "IMG_2812.jpg"
+   ]
+  },
+  {
+   "id": "elena_walkway.json:elena-walkway-court-beds",
+   "name": "Calle Elena covered walkway · hedge beds beyond the west arch",
+   "kind": "reference feature",
+   "source": "photographed hedges and kerbs; corners that plants or the arch hide are estimated",
+   "evidence": [
+    "IMG_2202.jpg",
+    "IMG_2521.jpg",
+    "IMG_2520.jpg",
+    "IMG_2690.jpg",
+    "IMG_2255.jpg",
+    "IMG_2811.jpg",
+    "IMG_2812.jpg"
    ]
   },
   {
@@ -6071,6 +6129,34 @@
    "kind": "reference feature",
    "source": "Inferred from the aerial only: a pale line about 0.7 m wide runs from the deck's east corner north-east across the lawn to the Picasso-side wall. No ground photo shows it; what it is (a path, stepping stones, a service trench) and where it ends at the wall are unknown (photo request lawn-east-path).",
    "evidence": []
+  },
+  {
+   "id": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "name": "Middle pool: lawn between the stone paths and the deck",
+   "kind": "reference feature",
+   "source": "Grass fills everything between the stone paths and the deck: the triangle inside the gate, the thin strip beside the deck and the lawn on the north-east side. The paths' edges bound it.",
+   "evidence": [
+    "IMG_2331.jpg",
+    "IMG_2714.jpg",
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg"
+   ]
+  },
+  {
+   "id": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "name": "Middle pool: stone path along the north side, and its fork at the north-west gate",
+   "kind": "reference feature",
+   "source": "Irregular stone about 1.1 m wide curving from the north-west gate along the low white wall and the hedge to the east gate (IMG_2505, IMG_2679, IMG_2341), and the narrower cross path past the deck that closes the triangular lawn (IMG_2331, IMG_2714; about 0.95 m wide there). Both ends run onto the lanes. A short spur runs north through the opening between the white wall and the hedge, towards a house door (IMG_2193, IMG_2194, aerial); its length, about 1.4 m past the wall face, is by eye.",
+   "evidence": [
+    "IMG_2331.jpg",
+    "IMG_2714.jpg",
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg",
+    "IMG_2193.jpg",
+    "IMG_2194.jpg"
+   ]
   },
   {
    "id": "ground_plan_north_lanes.json:juan-gris-paving",
@@ -12169,6 +12255,12 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2193.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2194.jpg",
    "to": "street:silvia-north",
    "relation": "camera-nearby",
@@ -12196,6 +12288,12 @@
   {
    "from": "photo:IMG_2194.jpg",
    "to": "raised_terraces.json:middle-pool-north-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2194.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -12629,6 +12727,24 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2202.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2202.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2202.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2203.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -12657,6 +12773,18 @@
   {
    "from": "photo:IMG_2203.jpg",
    "to": "elena_gated_entry.json:elena-gated-entry",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2203.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2203.jpg",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -14621,6 +14749,30 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2255.jpg",
+   "to": "elena_walkway.json:elena-walkway-floor",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2255.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2255.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2255.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2256.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -14646,6 +14798,12 @@
    "relation": "possibly-in-view",
    "distance": 34.3,
    "angleOffset": 24.6
+  },
+  {
+   "from": "photo:IMG_2256.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2260.jpg",
@@ -17359,6 +17517,18 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2331.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2331.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2332.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
@@ -17815,6 +17985,18 @@
   {
    "from": "photo:IMG_2341.jpg",
    "to": "raised_terraces.json:middle-pool-curved-hedge-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2341.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2341.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -19658,12 +19840,6 @@
   },
   {
    "from": "photo:IMG_2456.jpg",
-   "to": "elena_walkway.json:elena-walkway-steps-ramp",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2456.jpg",
    "to": "elena_walkway.json:elena-walkway-wall-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -19710,18 +19886,6 @@
   {
    "from": "photo:IMG_2457.jpg",
    "to": "elena_walkway.json:elena-walkway-floor",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2457.jpg",
-   "to": "elena_walkway.json:elena-walkway-steps-ramp",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2457.jpg",
-   "to": "elena_walkway.json:elena-walkway-wall-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -19783,12 +19947,6 @@
    "relation": "possibly-in-view",
    "distance": 25.0,
    "angleOffset": 17.7
-  },
-  {
-   "from": "photo:IMG_2459.jpg",
-   "to": "elena_walkway.json:elena-walkway-floor",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2459.jpg",
@@ -21098,6 +21256,18 @@
    "angleOffset": 15.2
   },
   {
+   "from": "photo:IMG_2505.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2505.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2506.jpg",
    "to": "street:elena-south",
    "relation": "camera-nearby",
@@ -21428,12 +21598,6 @@
   },
   {
    "from": "photo:IMG_2518.jpg",
-   "to": "elena_walkway.json:elena-walkway-floor",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2518.jpg",
    "to": "elena_walkway.json:elena-walkway-steps-ramp",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -21441,6 +21605,12 @@
   {
    "from": "photo:IMG_2518.jpg",
    "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2518.jpg",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -21490,6 +21660,12 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2519.jpg",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2520.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -21524,13 +21700,19 @@
   },
   {
    "from": "photo:IMG_2520.jpg",
-   "to": "elena_walkway.json:elena-walkway-steps-ramp",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2520.jpg",
-   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2520.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -21562,6 +21744,30 @@
    "angleOffset": 18.2
   },
   {
+   "from": "photo:IMG_2521.jpg",
+   "to": "elena_walkway.json:elena-walkway-floor",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2521.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2521.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2521.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2522.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -21575,11 +21781,23 @@
    "angleOffset": 27.0
   },
   {
+   "from": "photo:IMG_2522.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2523.jpg",
    "to": "building:6265801UF1366N_part1",
    "relation": "possibly-in-view",
    "distance": 27.5,
    "angleOffset": 32.1
+  },
+  {
+   "from": "photo:IMG_2523.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2524.jpg",
@@ -21682,6 +21900,12 @@
    "angleOffset": 22.2
   },
   {
+   "from": "photo:IMG_2537.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2538.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -21719,6 +21943,12 @@
    "relation": "possibly-in-view",
    "distance": 36.3,
    "angleOffset": 12.3
+  },
+  {
+   "from": "photo:IMG_2538.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2539.jpg",
@@ -25493,6 +25723,18 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2679.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2679.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2680.jpg",
    "to": "building:6265801UF1366N_part1",
    "relation": "possibly-in-view",
@@ -25748,12 +25990,6 @@
   },
   {
    "from": "photo:IMG_2689.jpg",
-   "to": "elena_walkway.json:elena-walkway-floor",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2689.jpg",
    "to": "elena_walkway.json:elena-walkway-steps-ramp",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -25761,6 +25997,12 @@
   {
    "from": "photo:IMG_2689.jpg",
    "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2689.jpg",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -25799,13 +26041,25 @@
   },
   {
    "from": "photo:IMG_2690.jpg",
-   "to": "elena_walkway.json:elena-walkway-steps-ramp",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2690.jpg",
-   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2690.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2690.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -25835,18 +26089,6 @@
    "relation": "possibly-in-view",
    "distance": 35.9,
    "angleOffset": 23.6
-  },
-  {
-   "from": "photo:IMG_2691.jpg",
-   "to": "elena_walkway.json:elena-walkway-floor",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
-  },
-  {
-   "from": "photo:IMG_2691.jpg",
-   "to": "elena_walkway.json:elena-walkway-steps-ramp",
-   "relation": "cited-as-source",
-   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2691.jpg",
@@ -25880,6 +26122,12 @@
    "relation": "possibly-in-view",
    "distance": 42.8,
    "angleOffset": 33.9
+  },
+  {
+   "from": "photo:IMG_2692.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2696.jpg",
@@ -26672,6 +26920,18 @@
   {
    "from": "photo:IMG_2714.jpg",
    "to": "raised_terraces.json:middle-pool-north-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2714.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2714.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-path",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -28669,6 +28929,12 @@
    "angleOffset": 27.5
   },
   {
+   "from": "photo:IMG_2806.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2807.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -28694,6 +28960,24 @@
    "relation": "possibly-in-view",
    "distance": 27.6,
    "angleOffset": 28.1
+  },
+  {
+   "from": "photo:IMG_2807.jpg",
+   "to": "elena_walkway.json:elena-walkway-steps-ramp",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2807.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2807.jpg",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2808.jpg",
@@ -28723,6 +29007,18 @@
    "angleOffset": 16.5
   },
   {
+   "from": "photo:IMG_2808.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2808.jpg",
+   "to": "elena_walkway.json:elena-walkway-east-bay-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2809.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -28748,6 +29044,12 @@
    "relation": "possibly-in-view",
    "distance": 25.7,
    "angleOffset": 20.8
+  },
+  {
+   "from": "photo:IMG_2809.jpg",
+   "to": "elena_walkway.json:elena-walkway-floor",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2810.jpg",
@@ -28777,6 +29079,12 @@
    "angleOffset": 24.0
   },
   {
+   "from": "photo:IMG_2810.jpg",
+   "to": "elena_walkway.json:elena-walkway-floor",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2811.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -28802,6 +29110,24 @@
    "relation": "possibly-in-view",
    "distance": 25.2,
    "angleOffset": 22.0
+  },
+  {
+   "from": "photo:IMG_2811.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2811.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2811.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2812.jpg",
@@ -28831,6 +29157,24 @@
    "angleOffset": 20.1
   },
   {
+   "from": "photo:IMG_2812.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2812.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-kerbs",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2812.jpg",
+   "to": "elena_walkway.json:elena-walkway-court-beds",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2813.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -28842,6 +29186,12 @@
    "relation": "possibly-in-view",
    "distance": 34.7,
    "angleOffset": 18.6
+  },
+  {
+   "from": "photo:IMG_2813.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2822.jpg",
@@ -29331,6 +29681,12 @@
    "gap": 0.6
   },
   {
+   "from": "photo:IMG_2974.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2975.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -29356,6 +29712,12 @@
    "relation": "possibly-in-view",
    "distance": 25.5,
    "angleOffset": 22.1
+  },
+  {
+   "from": "photo:IMG_2975.jpg",
+   "to": "elena_walkway.json:elena-walkway-wall-details",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2977.jpg",
