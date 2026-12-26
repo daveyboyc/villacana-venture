@@ -1,5 +1,6 @@
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import { patioHedges, patioTrees } from "../areas/MP1/patios";
+import { poolWestFront, westVines } from "../areas/MP1/westFronts";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
@@ -1214,7 +1215,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // The generic over-wall mass at s=29.3 hides the Miguel fruit.
     // Consume it as before, then retain only the supported W1 replacement.
     const underMusa = s > 29 && s < 29.6 && o < -1.7 && o > -2.1;
-    const undo = (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa ? discardPlant() : undefined;
+    const undo = (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa || poolWestFront(c.p,c.q) === "traced" ? discardPlant() : undefined;
     // IMG_2203, looking out of the east arch. Only the first bay of the
     // 17.1 m opposing wall has this view. Keep all neighbouring masses.
     const [along, across] = toLocal(WALK, ...c.p);
@@ -2769,6 +2770,25 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   hedgeRow(-138.08,90.62,-137.92,92.25,1.44,0.8); // the west planter hedge, north of its bend
   for (const h of patioHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
   for (const t of patioTrees) featheryTree(...t.at, t.height, t.crown, t.lean);
+  // Climbers on the traced west fronts, replacing the generated ones above.
+  const vine = mulberry32(2680);
+  for (const v of westVines) {
+    const line = new THREE.CatmullRomCurve3(v.path.map((p) => new THREE.Vector3(...p)));
+    for (let i = 0; i < 12; i++) {
+      const a = line.getPoint(i / 12), b = line.getPoint((i + 1) / 12);
+      trunk(a.x, a.y, a.z, b.x, b.y, b.z, 0.03 - i * 0.0018, 0.0282 - i * 0.0018);
+    }
+    const [nx, nz] = v.out;
+    for (let i = 0; i < v.leaves * D; i++) {
+      // clumps along the stem, thinner at its foot and edges
+      const t = Math.pow(vine(), 0.75), c = line.getPoint(t), turn = vine() * Math.PI * 2, r = v.spread * Math.sqrt(vine()) * (0.65 + 0.35 * Math.sin(t * 23));
+      const along = Math.cos(turn) * r, off = vine() * Math.min(0.42, v.spread * 0.7);
+      const x = c.x - nz * along + nx * off, y = c.y + Math.sin(turn) * r, z = c.z + nx * along + nz * off;
+      if (y < 0.55) continue;
+      if (vine() < v.pink) place(bractS, x, y, z, vine() * 6, vine() * 6, vine() * 6, range(vine, 0.05, 0.08), magenta(vine));
+      else place(leafS, x, y, z, vine() * 6, vine() * 6, vine() * 6, range(vine, 0.09, 0.14), green(vine));
+    }
+  }
 
   // 4. Meshes.
   const out = [

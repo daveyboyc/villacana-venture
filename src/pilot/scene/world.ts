@@ -8,6 +8,7 @@ import { daliWalk } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
 import { onNorthPath } from "../areas/MP1/northGarden";
 import { buildPatios } from "../areas/MP1/patios";
+import { buildWestFronts } from "../areas/MP1/westFronts";
 import { frontageWalk, local as frontageLocal } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
@@ -132,6 +133,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildE1(M, gmat));
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
+  group.add(buildWestFronts(M));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south
   // edge of Cervantes. The old rectangular overlap was only 1 mm deep.

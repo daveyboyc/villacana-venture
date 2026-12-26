@@ -33,10 +33,10 @@ export default {
    "evidence": ["IMG_2245.jpg", "IMG_2246.jpg", "IMG_2247.jpg", "IMG_2505.jpg", "IMG_2679.jpg", "IMG_2680.jpg"],
    "trust": "Photographed: raised, stone-paved patios behind the planter, up to the arched doors, with cream and white parasols, a table and grey reclining chairs. Estimated: their edges and where each piece stands (about 1 m). The 0.5 m level is that of the side steps that lead up to them.",
    "level": 0.515,
-   "patios": [{"paving": "stone", "ring": [[1.0, -0.8], [11.8, -0.8], [11.8, 3.4], [9.8, 3.4], [9.5, 5.4], [1.1, 4.4], [1.0, 3.0]]}],
+   "patios": [{"paving": "stone", "ring": [[1.0, -0.8], [12.95, -0.8], [12.95, 0.0], [17.4, 0.0], [17.4, 2.3], [11.8, 2.3], [11.8, 3.4], [9.8, 3.4], [9.5, 5.4], [1.1, 4.4], [1.0, 3.0]]}],
    "lawns": [],
    "walls": [],
-   "hedges": [{"from": [7.6, 0.5], "to": [7.6, 3.0], "height": 1.2, "depth": 0.6}],
+   "hedges": [{"from": [7.6, 0.5], "to": [7.6, 3.0], "height": 1.2, "depth": 0.6}, {"from": [12.2, 2.75], "to": [17.2, 2.75], "height": 0.75, "depth": 0.7}],
    "trees": [],
    "furniture": [
     {"kind": "table", "at": [5.4, 2.4], "turn": 0.2, "chairs": 4, "wood": true},

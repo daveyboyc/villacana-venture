@@ -13,9 +13,9 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |
-| Clean white walls in Afterlight: stains, damp, flaking and grime taken out of the shared wall paint | all areas | branch `claude/afterlight-middle-pool-1798276835` | Being checked against the photos |
-| North side of the middle pool in Afterlight, drawn from the model's path, lawn, patio, wall and hedge shapes | middle-pool | branch `claude/afterlight-pool-north-1798277912` | Built; waiting for a verifier |
-| Middle pool house fronts in Afterlight, side by side with the photos | middle-pool | same session, after the north side | Next |
+| Clean white walls in Afterlight: stains, damp, flaking and grime taken out of the shared wall paint | all areas | #517, merged with #521 | Merged 26 December; approved after merging. Rough midday plaster it flagged is fixed with the west fronts |
+| North side of the middle pool in Afterlight, drawn from the model's path, lawn, patio, wall and hedge shapes | middle-pool | #521 | Merged 26 December; approved after merging, with follow-ups at the gate corner, wall end and east end |
+| Middle pool house fronts, west side: traced doors, windows, tiled balcony, flat tops and climbers | middle-pool | `claude/afterlight-pool-fronts-1798304801` | Built; waiting for a verifier. North side next |
 | House fronts on blank blocks, Afterlight | eva, seaward-lanes, paseo | #494, brought to `main` by #498 | Live |
 | Path between the junction lawns | elena, cervantes | branch `claude/charming-hopper-4e63jr` | Approved with notes; placement check red |
 | Approval for measured heights | checks | branch `claude/height-approval` | Draft, no tests yet; the path above waits for it |
