@@ -6,6 +6,8 @@ import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
 import { buildSouth, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
 import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
+import { claimFront } from "../areas/NP1";
+import { patio as gatewayPatio } from "../areas/NP1/plan";
 import garden from "../../../data/cervantes_garden_door.json";
 import north from "../../../data/elena_north.json";
 import walls from "../../../data/lane_walls.json";
@@ -939,8 +941,10 @@ export function buildArchitecture(M: Mats): Architecture {
         const [chain, cross] = toLocal(evaAxis,(p[0]+q[0])/2,(p[1]+q[1])/2);
         const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
         const upper = gardenUpper(p,q);
+        // areas/NP1 draws the photographed front along the gateway patio.
+        const claimed = claimFront(p,q,H);
         if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
-        else finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
+        else if (!claimed) finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
@@ -968,7 +972,7 @@ export function buildArchitecture(M: Mats): Architecture {
         // Keep procedural candidates in their original order for B0's seeded
         // foliage stream. Discard only the geometry covered by the W1 front.
         const w1Replaced = replaceFront(mx,mz);
-        const undo = w1Replaced ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
+        const undo = w1Replaced || claimed ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
           IRON_SMOOTH,TILE_MOUTHS,lanterns,STAINS]) : undefined;
         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
         // how deep the house runs behind this wall (for the roof pitch)
@@ -2132,7 +2136,9 @@ export function buildArchitecture(M: Mats): Architecture {
     }
   }
   // deck perimeter: low white wall with hedge on the south and east
-  B.painted.obox((DECK.x0 + DECK.x1) / 2, DECK.z1 + 0.1, 1, 0, DECK.x1 - DECK.x0, 0.2, 0, 0.5);
+  // Its south side stops at the raised patio by the Elena gateway.
+  const patioWest = Math.min(...gatewayPatio.outline.map((p) => p[0]));
+  B.painted.obox((DECK.x0 + patioWest) / 2, DECK.z1 + 0.1, 1, 0, patioWest - DECK.x0, 0.2, 0, 0.5);
 
   addElenaRepairs(B);
   addElenaLaneRepairs(B);

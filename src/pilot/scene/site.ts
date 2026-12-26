@@ -1,3 +1,4 @@
+import { patioHeight } from "../areas/NP1/plan";
 import { eastHeight } from "../areas/E1/plan";
 import { daliHeight } from "../areas/D2/plan";
 import { westGrade, rise as poolRise } from "../areas/MP1/grade";
@@ -177,6 +178,8 @@ export function evaHeight(a: number,c: number) {
   return 0.5*a/sw.end;
 }
 export function groundY(x: number, z: number): number {
+  const patio = patioHeight(x,z);
+  if (patio !== undefined) return patio;
   const east = eastHeight(x,z);
   if (east !== undefined) return east;
   const w1 = w1Ground(x,z);

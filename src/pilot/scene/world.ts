@@ -7,6 +7,8 @@ import { buildD2 } from "../areas/D2";
 import { daliWalk } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
 import { buildPatios, onNorthPath } from "../areas/MP1/patios";
+import { buildGatewayPatio } from "../areas/NP1";
+import { patioWalk } from "../areas/NP1/plan";
 import { frontageWalk, local as frontageLocal } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
@@ -170,6 +172,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   const arch = buildArchitecture(M);
   arch.signs.push(...streetTiles);
   group.add(arch.group);
+  group.add(buildGatewayPatio(M));
   group.add(buildW2(M,q.foliageDensity,false));
   await tick();
 
@@ -184,6 +187,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   const walkable = (x: number, z: number): boolean => {
     // The shared junction apron overlaps the planted returns at both corners.
     if (atElenaCornerBed(x, z)) return false;
+    const patio = patioWalk(x, z);
+    if (patio !== undefined) return patio;
     // One continuous route across the apron, ramp and arch. Insetting
     // neighbouring rectangles separately leaves invisible gaps at the seams.
     const [a, c] = toLocal(WALK, x, z);

@@ -1,3 +1,4 @@
+import { onPatio, patioFront, patioWest } from "../areas/NP1/plan";
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import { patioHedges, patioTrees } from "../areas/MP1/patios";
 import walls from "../../../data/lane_walls.json";
@@ -1214,7 +1215,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // The generic over-wall mass at s=29.3 hides the Miguel fruit.
     // Consume it as before, then retain only the supported W1 replacement.
     const underMusa = s > 29 && s < 29.6 && o < -1.7 && o > -2.1;
-    const undo = (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa ? discardPlant() : undefined;
+    const undo = (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa || patioFront(c.p,c.q) ? discardPlant() : undefined;
     // IMG_2203, looking out of the east arch. Only the first bay of the
     // 17.1 m opposing wall has this view. Keep all neighbouring masses.
     const [along, across] = toLocal(WALK, ...c.p);
@@ -1524,10 +1525,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
   // short feather palms on the pool lawn, framing the deck (IMG_2204)
   tallPalm(-169.9, 11.6, 5.4);
+  // The Elena gateway patio (areas/NP1) stands where these two grew. No photo shows either: keep only their draws.
+  const underPatio = discardPlant();
   tallPalm(-169.7, 28.4, 4.3);
+  underPatio();
   strelitzia(-178.87, 26.5, 2.4);
   strelitzia(-178.15, 26.19, 2.1);
+  const onApron = discardPlant();
   strelitzia(-172.2, 28.4);
+  onApron();
   agave(-178.0, 28.1, 0.75);
   agave(-183.1, 12.5, 0.9);
   agave(-169.4, 12.2, 0.7);
@@ -1731,9 +1737,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
 
   for (const side of [-1,1]){
     const a = toWorld(GATE,-0.3,side*1.6), b = toWorld(GATE,-3.7,side*1.6);
+    // The patio's planter and its own hedge stand on one side.
+    const planted = onPatio(...toWorld(GATE,-1.5,side*1.6)) ? discardPlant() : undefined;
     hedgeRow(...a,...b,side > 0 ? 1.1 : 0.74,0.68);
+    planted?.();
   }
-  hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7);
+  hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7, DECK.x1 - 2.2 - patioWest);
   hedgeRow(DECK.x0 + 0.5, DECK.z0 + 0.8, DECK.x0 + 0.5, DECK.z1 - 2.6, 0.95, 0.7);
   hedgeRow(DECK.x0 + 1.2, DECK.z0 + 0.5, DECK.x1 - 3.0, DECK.z0 + 0.5, 0.8, 0.6);
   {
@@ -1743,7 +1752,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const z = range(rng, DECK.z0 + 0.9, DECK.z1 - 1.0);
       if (onPoolDeck(x,z)) continue;
       const g = new THREE.Color(range(rng, 0.05, 0.1), range(rng, 0.12, 0.2), range(rng, 0.025, 0.045));
+      const paved = onPatio(x,z) ? checkpoint([tuftS.mats,tuftS.cols]) : undefined;
       place(tuftS, x, 0, z, range(rng, -0.35, 0.35), rng() * 6.3, range(rng, -0.3, 0.3), range(rng, 0.06, 0.11), g);
+      paved?.();
     }
   }
 
