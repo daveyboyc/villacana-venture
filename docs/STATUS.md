@@ -53,5 +53,6 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 - Pull requests nobody has touched for over two weeks, to close or revive: #108, #169, #184, #302, #322, #358, #366, #368,
   #371, #376.
 - 65 tasks in `data/build_queue.json` say "in progress". Those with no open branch or pull request should go back to open.
-- The live site publishes only when `gh-pages` is quiet: every preview push cancels the publish in progress. With several
-  sessions pushing on 25 December it ran about 20 minutes behind. More builders will make this worse.
+- Every push to `gh-pages` now waits while a live-site update is publishing (`scripts/gh_pages_wait.py`), so previews no
+  longer cancel it. A publish still takes about five minutes because the branch is 2.6 GB: each preview is a full 330 MB copy
+  of the site. Closing the old pull requests above would remove theirs.
