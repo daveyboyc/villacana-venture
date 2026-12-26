@@ -11,6 +11,7 @@ import { arch, archBand, bar, lathe, louvres, plasterPier, plasterWall } from ".
 import * as plan from "./plan";
 import { apron, bays, floor, furniture, inward, notch, notchFrame, patio, patioFront, pier, planter, stair, stairFrame, table, wallTop, type Bay } from "./plan";
 
+const skin = 0.07;
 /** Colours of the small painted, clay and cloth pieces: MeshBuilder.seed picks one. */
 const TREAD = 0, CLAY = 1, CREAM = 2, SLATS = 3, WHITE = 4, DARK = 5, WRAP = 6, GREEN = 7;
 
@@ -87,7 +88,9 @@ export function buildGatewayPatio(M: Mats) {
   }
 
   function front(bay: Bay, index: number) {
-    const { frame, length, door } = bay;
+    const { length, door } = bay;
+    // A skin of render over the registry wall, just thick enough to cover the end of the side wall's roof.
+    const { ax, az, cx, cz, ox, oz } = bay.frame, frame = frameFrom([ox - cx * skin, oz - cz * skin], [ax, az]);
     const wall = claimed.find((c) => onBay(bay, c.p) && onBay(bay, c.q));
     // IMG_3169 shows the plain wall running well above the windows to a flat top. Its height is an estimate.
     const top = Math.max((wall?.height ?? 6) + 0.55, 7), depth = 0.34;
@@ -227,7 +230,7 @@ export function buildGatewayPatio(M: Mats) {
       bar(small, g, -0.21, 0.21, -0.21, 0.21, y + 0.09, y + 0.14);
       // Loose cover: a slim sleeve with soft folds that draws in under its tied top (IMG_2207, IMG_3169).
       small.seed = WRAP;
-      const levels = [[0.14, 0.15], [0.3, 0.155], [0.8, 0.165], [1.3, 0.15], [1.7, 0.135], [2.05, 0.11], [2.18, 0.075], [2.24, 0.09], [2.3, 0.05]];
+      const levels = [[0.14, 0.15], [0.3, 0.155], [0.8, 0.165], [1.3, 0.15], [1.7, 0.135], [2.05, 0.115], [2.2, 0.095], [2.28, 0.065], [2.31, 0.004]];
       const n = 18, ring = ([h, r]: number[], i: number) => Array.from({ length: n + 1 }, (_, k) => {
         const a = (k * 2 * Math.PI) / n, fold = r * (1 + 0.1 * Math.sin(a * 5 + i * 0.5) + 0.05 * Math.sin(a * 3 - i));
         return p(Math.cos(a) * fold, Math.sin(a) * fold, h);
@@ -236,8 +239,6 @@ export function buildGatewayPatio(M: Mats) {
         const a = ring(levels[i - 1], i - 1), b = ring(levels[i], i);
         for (let k = 0; k < n; k++) sheet(a[k + 1], a[k], b[k], b[k + 1]);
       }
-      const cap = ring(levels[levels.length - 1], levels.length - 1);
-      for (let k = 0; k < n; k++) sheet(cap[k + 1], cap[k], p(0, 0, 2.33), p(0, 0, 2.33));
     } else if (f.kind === "chiminea") {
       const at = f.at;
       small.seed = CLAY;
