@@ -8,6 +8,7 @@ import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
 import { buildSouth, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
 import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
+import { poolWestFront } from "../areas/MP1/westFronts";
 import garden from "../../../data/cervantes_garden_door.json";
 import north from "../../../data/elena_north.json";
 import walls from "../../../data/lane_walls.json";
@@ -419,7 +420,7 @@ function downpipe(B: Builders, box: Box6, u: number, H: number): void {
   for (let y = 0.6; y < H - 0.3; y += 1.2) box(B.ironB, u - 0.06, u + 0.06, 0.0, 0.05, y, y + 0.03);
   box(B.painted, u - 0.05, u + 0.12, 0.04, 0.16, 0.0, 0.14);
   box(B.painted, u - 0.11, u + 0.11, 0.0, 0.2, H - 0.22, H - 0.12);
-  // grey utility junction box beside the pipe, with water stain running under it
+  // grey utility junction box beside the pipe
   box(B.painted, u + 0.16, u + 0.42, 0, 0.09, 0.55, 0.88);
 }
 
@@ -933,10 +934,11 @@ export function buildArchitecture(M: Mats): Architecture {
         const [chain, cross] = toLocal(evaAxis,(p[0]+q[0])/2,(p[1]+q[1])/2);
         const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
         const upper = gardenUpper(p,q);
+        const west = poolWestFront(p,q);
         const pictured = frontOn(p, q);
         if (pictured) photographedFront(B, { p, d, n, len, H }, pictured, lanterns);
         else if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
-        else finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
+        else if (west !== "traced") finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
@@ -964,7 +966,7 @@ export function buildArchitecture(M: Mats): Architecture {
         // Keep procedural candidates in their original order for B0's seeded
         // foliage stream. Discard only the geometry covered by the W1 front.
         const w1Replaced = replaceFront(mx,mz);
-        const undo = w1Replaced ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
+        const undo = w1Replaced || west === "traced" ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
           IRON_SMOOTH,TILE_MOUTHS,lanterns]) : undefined;
         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
         // how deep the house runs behind this wall (for the roof pitch)
@@ -993,6 +995,8 @@ export function buildArchitecture(M: Mats): Architecture {
         }
         if (i < 0 || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
+        } else if (west) {
+          parapet(B, e); // the photos show flat white tops round the west of the pool
         } else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
         } else if (upper === "loggia") gardenLoggia(B, e);

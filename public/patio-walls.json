@@ -5,7 +5,7 @@
     "wall": 45,
     "kerb": 10,
     "enclosure": 23,
-    "gap": 32,
+    "gap": 33,
     "context": 120
   },
   "records": [
@@ -9463,6 +9463,28 @@
       "placement": "unreviewed",
       "basis": "Registry zero-storey outline only. Each edge may be wall, building face, opening or no boundary. Do not extrude this polygon into walls.",
       "levelState": "Floor and wall-top datums unresolved."
+    },
+    {
+      "id": "gap:middle-pool-west-fronts",
+      "name": "Middle pool, west house fronts: hidden and unmeasured parts",
+      "kind": "gap",
+      "points": [
+        [
+          -143.0,
+          94.0
+        ]
+      ],
+      "areas": [],
+      "evidence": [
+        "IMG_2245.jpg",
+        "IMG_2678.jpg",
+        "IMG_2679.jpg",
+        "IMG_2680.jpg"
+      ],
+      "confidence": "gap",
+      "placement": "unreviewed",
+      "basis": "Traced in Afterlight from data/middle_pool_west_fronts.json as estimates. The openings, their order, shape and colour are photographed; heights agree to about 0.1-0.3 m between two photos, but only IMG_2245 has a recorded solved camera. Not seen: the feet of the doors (hedges), most of the south house's door (strelitzia), and the end part of the return wall behind a tree.",
+      "levelState": "Evidence required before tracing or levelling."
     },
     {
       "id": "gap:loira-outer-frontage",
