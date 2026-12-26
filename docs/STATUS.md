@@ -8,7 +8,8 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 | Piece | Area | Where | State |
 |---|---|---|---|
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
-| Pintor Picasso finish (#500) onto the live site; it was merged only into the old Afterlight branch | picasso | after #512 | Next |
+| Pintor Picasso and the car park: the finish from #500 and #502, which had only reached the old Afterlight branch | picasso | `claude/youthful-dijkstra-yioq8z` | Being checked against the photos |
+| House fronts traced from the photos, in Afterlight | south-pool | same branch, after Picasso | Next |
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | House fronts on blank blocks, Afterlight | eva, seaward-lanes, paseo | #494, brought to `main` by #498 | Live |
