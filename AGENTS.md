@@ -66,7 +66,9 @@ white, as photographed. Inspect's **Afterlight** view is the last look at a mode
 the shared page (`shared.html`).
 
 **Two links (Dave, 2026-12-25).** Give people `/afterlight` (the walkthrough) and `/base` (the 3D model), which are
-`pilot.html` and `index.html` under permanent names. A `pr-<number>/` link is only for checking unfinished work: say so when you share one.
+`pilot.html` and `index.html` under permanent names. The old pages (`pilot`, `slice`, `shared`, `roam`,
+`blueprint`, `photos`, `silvia-ramp`) send visitors to one of the two (`public/old-page.js`); on localhost they still open. Base opens with details
+by default (Dave, 2026-12-26); add `details=0` for the plain Layout when checking structure. A `pr-<number>/` link is only for checking unfinished work: say so when you share one.
 
 **How work is picked, claimed and handed over** is in `docs/WORKFLOW.md`; what is happening now is in `docs/STATUS.md`.
 Read both before starting, and update the status in the same PR as the work.
@@ -214,6 +216,8 @@ from the photos; see `docs/LEVELS.md` and check with `scripts/check_levels.py`.
 - Geometry check (`docs/GEOMETRY_CHECK.md`): `python3 scripts/geometry_check.py [--area <id>]` finds clashing surfaces,
   floating, missing or gapped walls, walls on paths and steps in paths, and runs every `scripts/check_*.py`. CI fails on any
   fault that is new or worse than `data/geometry_baseline.json`. After a fix run it with `--update`; never raise the baseline.
+- Afterlight walks: `node scripts/check_afterlight_walks.cjs [elena|joins|eva|jorge|south-pool|paseo|beach]` walks Afterlight's routes in a browser.
+  CI runs them all, because Afterlight reads some `data/` files and a 3D model change can block a route there. If one fails, fix Afterlight in the same PR.
 - Candidate-wall audit (`docs/PATIO_WALLS.md`): run `python3 scripts/audit_wall_candidates.py [--area <id>]`
   (or `npm run audit:walls`, with `--md` / `--json` for checklists) to find untraced zero-storey registry
   enclosures, open lane setbacks with no traced wall/lawn/planter, and recorded wall/patio gaps, ranked by

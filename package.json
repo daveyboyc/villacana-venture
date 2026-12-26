@@ -15,6 +15,7 @@
     "audit:walls": "python3 scripts/audit_wall_candidates.py",
     "test:layout": "node scripts/test_layout_browser.cjs",
     "audit:shared": "node scripts/patrol_shared.mjs",
+    "test:afterlight": "node scripts/check_afterlight_walks.cjs",
     "test:roam": "node scripts/test_roam_browser.mjs",
     "audit:resort": "node scripts/run_roam_patrol.mjs --all",
     "audit:roam": "node scripts/run_roam_patrol.mjs"
