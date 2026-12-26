@@ -4,7 +4,7 @@ import { northBed, northGarden, northHedges, northLawn, northPath, northPatio } 
 import { pilotMaterial } from "../../render/materials/common";
 import { stoneGLSL } from "../../render/materials/paving";
 import type { Mats } from "../../scene/materials";
-import { offsetLine } from "../../../smooth-path";
+import { offsetLine, outlineRing, smoothLine } from "../../../smooth-path";
 import type { P2 } from "../../util/geom";
 import { MeshBuilder, type V3 } from "../../util/mesh";
 import { wallRun } from "../../util/solid";
@@ -12,13 +12,13 @@ import { rod } from "../W1/forms";
 import { mulch } from "../W2/surfaces";
 
 type Side = (typeof data.sides)[number];
-interface Piece { kind: string; at: number[]; turn?: number; chairs?: number; color?: string; closed?: boolean }
+interface Piece { kind: string; at: number[]; turn?: number; chairs?: number; color?: string; closed?: boolean; size?: number[] }
 
 /** From a side's own metres (along the house fronts, out towards the pool) to the map. */
 function place(side: Side): (p: number[]) => P2 {
   const [[ax, az], [bx, bz]] = side.front, l = Math.hypot(bx - ax, bz - az);
-  const ux = (bx - ax) / l, uz = (bz - az) / l;
-  return ([u, v]) => [ax + ux * u - uz * v, az + uz * u + ux * v];
+  const ux = (bx - ax) / l, uz = (bz - az) / l, m = "mirror" in side && side.mirror ? -1 : 1; // mirrored: the pool is on the left of the line
+  return ([u, v]) => [ax + ux * u - uz * v * m, az + uz * u + ux * v * m];
 }
 
 /** Hedges between neighbours and garden trees, for the shared planting (scene/foliage.ts). */
@@ -29,7 +29,13 @@ export const patioHedges = [...northHedges, ...data.sides.flatMap((side) => {
 })];
 export const patioTrees = data.sides.flatMap((side) => {
   const at = place(side);
-  return (side.trees as { at: number[]; height: number; crown: number; lean: number[] }[]).map((t) => ({ ...t, at: at(t.at) }));
+  return (side.trees as { at: number[]; height: number; crown: number; lean: number[]; pollard?: boolean }[]).map((t) => ({ ...t, at: at(t.at) }));
+});
+
+/** Clipped free-standing shrubs. */
+export const patioShrubs = data.sides.flatMap((side) => {
+  const at = place(side);
+  return "shrubs" in side ? side.shrubs!.map((s) => ({ ...s, at: at(s.at) })) : [];
 });
 
 /** The front patios round the middle pool: paving, lawns, low walls and furniture. */
@@ -68,6 +74,7 @@ export function buildPatios(M: Mats) {
       });
     }
     for (const ring of side.lawns) turf.horizontal(ring.map(at), y - 0.008);
+    if ("path" in side) stone.horizontal(outlineRing(smoothLine(side.path as P2[]), side.pathWidth! / 2), y + 0.004);
     for (const wall of side.walls as { points: number[][]; height: number; thickness: number }[]) {
       const points = wall.points.map(at), half = wall.thickness / 2;
       wallRun(white, points.map(([x, z], i) => {
@@ -119,8 +126,27 @@ export function buildPatios(M: Mats) {
         rod(frame, p(0.4, c, 0.01), p(-0.4, c, 0.62), 0.014);
         rod(frame, p(-0.42, c, 0.63), p(0.32, c, 0.63), 0.02);
       }
+    } else if (piece.kind === "covered") {
+      // Something square under a fitted cover, pulled in a little at the foot.
+      const [w, d, h] = piece.size!, b = cloth;
+      b.seed = piece.color === "green" ? 2 : 0.3;
+      const ring = (k: number, y0: number) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, c]): V3 => { const v = p((a * w * k) / 2, (c * d * k) / 2, y0); return [v.x, v.y, v.z]; });
+      const rings = [ring(0.97, 0.02), ring(1.03, h * 0.45), ring(1, h - 0.04), ring(0.9, h)];
+      const quad = (q: V3[]) => { b.quad(q[0], q[1], q[2], q[3]); b.quad(q[3], q[2], q[1], q[0]); };
+      for (let k = 1; k < rings.length; k++) for (let i = 0; i < 4; i++) quad([rings[k - 1][i], rings[k - 1][(i + 1) % 4], rings[k][(i + 1) % 4], rings[k][i]]);
+      quad(rings[3]);
+    } else if (piece.kind === "mat") {
+      for (let i = 0; i < 12; i++) { cloth.seed = i % 2 ? 1 : 0; box(cloth, -0.55 + i * 0.1, 0, 0.1, 0.85, 0.004, 0.016); }
+    } else if (piece.kind === "light") {
+      box(frame, 0, 0, 0.11, 0.11, 0, 0.3);
+      box(white, 0, 0, 0.13, 0.13, 0.3, 0.44);
+      box(frame, 0, 0, 0.17, 0.17, 0.44, 0.475);
+    } else if (piece.kind === "meter-box") {
+      box(white, 0, 0, 0.95, 0.42, 0, 0.98);
+      box(tiles, 0, 0, 1.05, 0.52, 0.98, 1.03);
+      box(frame, 0, 0.215, 0.4, 0.012, 0.5, 0.72);
     } else if (piece.kind === "parasol") {
-      cloth.seed = piece.color === "dark" ? 0 : piece.color === "cream" ? 0.7 : 1;
+      cloth.seed = piece.color === "orange" ? 3 : piece.color === "dark" ? 0 : piece.color === "cream" ? 0.7 : 1;
       const n = 8, top = 2.62;
       box(frame, 0, 0, 0.42, 0.42, 0, 0.07);
       rod(wood, p(0, 0, 0.05), p(0, 0, top + 0.06), 0.021);
@@ -162,7 +188,8 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   float weave=vnoise(wp*160.);
   vec3 pale=mix(vec3(.60,.52,.38),vec3(.80,.79,.75),smoothstep(.7,1.,vPSeed));
   s.albedo=mix(vec3(.075,.08,.09),mix(vec3(.24,.24,.24),pale,smoothstep(.3,.7,vPSeed)),smoothstep(0.,.3,vPSeed))*(.92+.1*weave);
-  s.trans=.25*smoothstep(.3,.7,vPSeed); s.rough=.9;
+  if(vPSeed>1.5) s.albedo=(vPSeed>2.5 ? vec3(.62,.19,.05) : vec3(.05,.13,.08))*(.92+.1*weave);
+  s.trans=.25*smoothstep(.3,.7,vPSeed)*(1.-step(1.5,vPSeed)*step(vPSeed,2.5)); s.rough=.9;
   return s;
 }`,
   });
