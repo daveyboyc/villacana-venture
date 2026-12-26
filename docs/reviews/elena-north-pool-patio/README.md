@@ -48,7 +48,7 @@ IMG_3169 and IMG_3170 were fitted by hand; neither camera is solved. The fits mi
 | Doors, along the front (centres 2.2 and 6.45 m) | 0.3 m |
 | Second opening's steps: two stone treads 0.3 m deep, then the floor's edge | The count could be one more; depth 0.1 m, by eye |
 | Step up to the first doors, 0.15 m | 0.05 m, by eye |
-| Doors, 1.9 m (first) and 2.05 m high | 0.2 m, by eye; their feet are hidden |
+| Doors, 1.9 m (first) and 2.05 m high | 0.2 m, by eye; the first door's foot is partly visible in IMG_3170, the second's is hidden |
 | First-floor windows | 0.2 to 0.3 m along; height is the facade kit's |
 | Hedge height and depth | 0.2 m, by eye |
 
@@ -63,13 +63,20 @@ the table is the long one in IMG_2207; the first doors stand on a white step wit
 Afterlight has no raised patio yet, so it leaves out the paving at the patio's foot (`src/pilot/scene/poolPlan.ts`).
 `compare-afterlight.jpg` shows that front in Afterlight: before this work, after the first round, and now. `compare-west.jpg` shows the second opening and west end.
 
+## Third round
+
+The second round's smooth planter put the patio's last edge exactly along the side of the steps, so the floor's outline ran out to
+the corner and straight back, and the floor was drawn over the steps. `floorRing` in `src/raised-terraces.ts` now drops such
+a spike, and `scripts/test_layout_browser.cjs` fails if a terrace floor covers its steps.
+
 ## Ground under the patio
 
 The laser survey reads the raised patio as ground (1.1 to 1.3 m) and the path in front at 0.72 to 0.77 m, and the 2 m grid
 smears that step across the foot of the steps. `data/terrain.json` was rebuilt under the patio only, by
 `scripts/lidar_check.py grid --box -171 17 -161 33`: the ground there is now path level (0.74 to 0.82 m; the tool takes the
 north pool deck's 0.82 m), and the patio stands on it. At the foot the paving runs within 5 cm of level over 1.2 m. The box stops short of
-Calle Elena behind the gateway, and of the garden west of the patio, where the survey's 1.2 m is about the patio's own level.
+Calle Elena behind the gateway. West of the patio the garden stays near the survey's 1.2 m, about the patio's own level, except
+for a shallow dip along its edge: about (-171.1, 32.4) the ground went from 1.21 to 1.09 m, which no photo supports.
 A full rebuild of the grid would not keep those two limits.
 
 ## Left out, or not settled

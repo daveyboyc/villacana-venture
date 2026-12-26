@@ -287,26 +287,31 @@
   {
     "id": "calle-elena-3",
     "kind": "plant_pot",
-    "x": -162.55,
-    "z": 42.15,
+    "x": -162.58,
+    "z": 41.96,
     "evidence": "photo:IMG_2202.jpg",
-    "note": "Large terracotta pot with shrub, inside the passage against the north pillar of the west arch."
+    "note": "Large terracotta pot with shrub, inside the passage against the north pillar of the west arch.",
+    "scale": 0.8,
+    "potOnly": true
   },
   {
     "id": "calle-elena-4",
     "kind": "plant_pot",
-    "x": -161.55,
-    "z": 43.95,
+    "x": -161.85,
+    "z": 43.55,
     "evidence": "photo:IMG_2202.jpg",
-    "note": "Matching terracotta pot with shrub against the south pillar of the west arch."
+    "note": "Matching terracotta pot with shrub against the south pillar of the west arch.",
+    "scale": 0.8,
+    "potOnly": true
   },
   {
     "id": "calle-elena-5",
     "kind": "yucca",
-    "x": -163.9,
-    "z": 46.0,
+    "x": -163.21,
+    "z": 44.44,
     "evidence": "photo:IMG_2202.jpg",
-    "note": "Spiky rosette on a trunk in the bed on the south (left) side of the small court just west of the passage arch."
+    "note": "Slim dracaena: one trunk, one crown of strap leaves, in the bed on the south (left) side of the small court just west of the passage arch. Drawn by src/elena-walkway.ts.",
+    "ownModel": true
   },
   {
     "id": "calle-elena-7",

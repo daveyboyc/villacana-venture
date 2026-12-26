@@ -102,7 +102,13 @@ export function floorRing(t: RaisedTerrace): Vec2[] {
       ring.push(...[s, along(s, e.n, run), along(q, e.n, run), q].filter((v) => Math.hypot(v[0] - ring[ring.length - 1][0], v[1] - ring[ring.length - 1][1]) > 1e-6));
     }
   });
-  return ring;
+  // A flight that starts at a corner can lie along the next edge, so the outline runs out to the corner and
+  // straight back. Such a spike has no area, but the floor is then filled wrongly, over the steps.
+  const spike = (p: Vec2, i: number) => {
+    const [ax, az] = sub(ring[(i + ring.length - 1) % ring.length], p), [bx, bz] = sub(ring[(i + 1) % ring.length], p), size = Math.hypot(ax, az) * Math.hypot(bx, bz);
+    return ax * bx + az * bz > 0 && Math.abs(ax * bz - az * bx) < 0.01 * size;
+  };
+  return ring.filter((p, i) => !spike(p, i));
 }
 
 /** The plan of the plain stone treads in front of an edge (`insetSteps`), and their foot. */

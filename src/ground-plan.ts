@@ -2,12 +2,13 @@ import * as THREE from "three";
 import clipping from "polygon-clipping";
 import skeleton from "../public/map/skeleton.json";
 import mainPool from "../data/ground_plan_main_pool.json";
+import middlePool from "../data/ground_plan_middle_pool.json";
 import northLanes from "../data/ground_plan_north_lanes.json";
 import northPool from "../data/ground_plan_north_pool.json";
 import picasso from "../data/ground_plan_picasso.json";
 import { clippedHedge, looseShrub } from "./clipped-plants";
 import { closestOnSegment, pointInRing } from "./geom";
-import { plasterMaterial, surfaceTexture } from "./materials";
+import { photoTexture, plasterMaterial, surfaceTexture } from "./materials";
 import { crazyPavingTexture } from "./north-pool-gardens";
 import { offsetLine, outlineRing, roundCorners, roundPolyline, smoothLine, smoothUnion, surfaceGeometry } from "./smooth-path";
 import { laneDrop } from "./lane-level";
@@ -25,13 +26,13 @@ import type { Vec2 } from "./types";
  *   hard where `hard` lists their indices (a patio against a house); `cut` takes holes out of it
  *   ("deck:<pool>" or "pool:<pool>", from the skeleton).
  * - Edges bound a surface: none, kerb, brick border, planter wall, wall, hedge or fence. On a path an
- *   edge runs along one side or both (over `span`, metres along the path, if given); on an outline it runs over vertices `from`..`to` (all of it if
+ *   edge runs along one side or both (over `span`, metres along the path, and on one `line` of several, if given); on an outline it runs over vertices `from`..`to` (all of it if
  *   omitted). `openings` leave gaps ({at: metres along the edge, width}). Edges follow the same smooth
  *   line as the surface, so the floor, its edge and the ground beside it agree.
  */
-export const GROUND_PLANS = [mainPool, northPool, northLanes, picasso] as unknown as GroundPlan[];
+export const GROUND_PLANS = [mainPool, middlePool, northPool, northLanes, picasso] as unknown as GroundPlan[];
 
-type Edge = { kind: EdgeKind; side?: "left" | "right" | "both"; span?: number[]; from?: number; to?: number; height?: number; width?: number; base?: number; planting?: string; flowers?: { colour: string; perMetre: number }; openings?: { at: number; width: number }[] };
+type Edge = { kind: EdgeKind; side?: "left" | "right" | "both"; line?: number; span?: number[]; from?: number; to?: number; height?: number; width?: number; base?: number; planting?: string; flowers?: { colour: string; perMetre: number }; openings?: { at: number; width: number }[] };
 type Surface = {
   id: string; name: string; kind: "path" | "patio" | "apron" | "green"; finish: Finish;
   laneTiles?: boolean;
@@ -51,6 +52,8 @@ export const FINISHES = {
   // Road asphalt, at the height the street and car-park ribbons are drawn (src/boundaries.ts, 0.27 m over the terrain).
   "asphalt": { colour: "#7f8384", lift: 0.27, paved: true },
   "crazy-paving": { colour: "#d8cfb9", lift: 0.073, paved: true },
+  // The photographed stone the middle pool's lanes are drawn in (src/stone-paths.ts), just over them so a path runs onto a lane unbroken.
+  "pool-stone": { colour: "#c9bfa9", lift: 0.073, paved: true },
   "lawn": { colour: "#6b8a4e", lift: 0, paved: false },
   "planted-bed": { colour: "#4b3a2c", lift: 0.03, paved: false },
   // Texture only: the pool deck's stone, painted with the ground's deck class so its edge is clean.
@@ -136,7 +139,7 @@ export function groundEdges(): { surface: string; kind: EdgeKind; height: number
     let lines: Vec2[][] = [];
     if (b.surface.kind === "path") {
       const off = (b.surface.width ?? 1) / 2 + width / 2;
-      for (const full of b.centrelines) {
+      for (const full of e.line === undefined ? b.centrelines : [b.centrelines[e.line]]) {
         const c = e.span ? trim(full, e.span[0], e.span[1]) : full;
         if (c.length < 2) continue;
         if (e.side !== "right") lines.push(offsetLine(c, off));
@@ -278,6 +281,7 @@ function finishMaterial(finish: Finish): THREE.Material {
     return new THREE.MeshStandardMaterial({ ...base, color: FINISHES[finish].colour, map });
   }
   if (finish === "crazy-paving") return new THREE.MeshStandardMaterial({ ...base, map: crazyPavingTexture(), color: FINISHES[finish].colour, roughness: 1 });
+  if (finish === "pool-stone") return new THREE.MeshStandardMaterial({ ...base, map: photoTexture("crazy-paving"), roughness: 1 });
   if (finish === "flagstone") {
     const map = flagstoneTexture(); map.repeat.set(1.4, 1.4);
     return new THREE.MeshStandardMaterial({ ...base, map, roughness: 0.95 });
@@ -387,7 +391,7 @@ export function addGroundPlan(scene: THREE.Scene, ground: (x: number, z: number)
         }
         continue;
       }
-      const mat = material(`edge:${e.kind}`, () => e.kind === "planter-wall" || e.kind === "wall" ? plasterMaterial(spec.colour) : new THREE.MeshStandardMaterial({ color: spec.colour, roughness: 0.8 }));
+      const mat = material(`edge:${e.kind}`, () => e.kind === "planter-wall" || e.kind === "wall" ? plasterMaterial(spec.colour) : new THREE.MeshStandardMaterial({ color: spec.colour, roughness: 0.8, side: THREE.DoubleSide }));
       // `base` stands the edge on raised paving (a kerb on the road asphalt) instead of the terrain.
       const mesh = new THREE.Mesh(edgeGeometry(run, e.width, e.height, e.base ? (x, z) => ground(x, z) + e.base : ground), mat);
       mesh.name = `${e.surface}-${e.kind}`; mesh.castShadow = mesh.receiveShadow = true; group.add(mesh);

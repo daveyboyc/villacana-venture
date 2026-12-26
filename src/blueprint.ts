@@ -161,11 +161,20 @@ async function boot(): Promise<void> {
   for(const part of [gate.west,gate.east])titled(el("path",{d:"M"+part.map(p=>p.join(" ")).join("L"),fill:"none",stroke:"#fffdf5","stroke-width":elenaNorth.gateway.thickness,"data-elena-id":elenaNorth.gateway.id}),`${elenaNorth.gateway.name}: ${elenaNorth.gateway.trust}`);
   titled(el("path",{d:path(elenaEntryRing),fill:"#b46b48",stroke:"#d1b595","stroke-width":.06}),`${elenaEntry.name}: ${elenaEntry.trust}`);
   for(const ring of elenaEntryRings())titled(el("path",{d:path(ring),fill:"#202622"}),`${elenaEntry.name}: closed private paired gates · ${elenaEntry.evidence.join(", ")}`);
-  {const w=elenaWalkway,l=w.level,hw=w.frame.halfWidth,top=l.risers[l.risers.length-1],P=walkwayPoint,wt=`${w.name}: ${w.trust}`;
+  {const w=elenaWalkway,m=w.measured,l=m.portal,hw=w.frame.halfWidth,W=m.walls.halfWidth,top=l.risers[l.risers.length-1],P=walkwayPoint,wt=`${w.name}: ${w.trust}`;
+   const box=(a:number[],c:number[])=>path([P(a[0],c[0]),P(a[1],c[0]),P(a[1],c[1]),P(a[0],c[1])]);
+   const part=(d:string,fill:string,label:string)=>titled(el("path",{d,fill,"data-elena-walkway-id":w.id}),`${w.name}: ${label}`);
    titled(el("path",{d:path(walkwayRing()),fill:"#b46b48","fill-opacity":.6,"data-elena-walkway-id":w.id}),wt);
-   titled(el("path",{d:path([P(0,-hw),P(top,-hw),P(top,l.stepAcross[1]),P(0,l.stepAcross[1])]),fill:"#efe3cc",stroke:"#fffdf5","stroke-width":.04,"data-elena-walkway-id":w.id}),`${w.name}: three steps, estimated`);
-   titled(el("path",{d:path([P(0,l.rampAcross[0]),P(l.rampLength,l.rampAcross[0]),P(l.rampLength,hw),P(0,hw)]),fill:"#9a3f38","data-elena-walkway-id":w.id}),`${w.name}: red studded ramp, estimated`);
-   titled(el("path",{d:path([P(w.pebbleMat.along[0],w.pebbleMat.across[0]),P(w.pebbleMat.along[1],w.pebbleMat.across[0]),P(w.pebbleMat.along[1],w.pebbleMat.across[1]),P(w.pebbleMat.along[0],w.pebbleMat.across[1])]),fill:"#5d5a52","data-elena-walkway-id":w.id}),`${w.name}: pebble mat, position estimated`);}
+   part(box([0,top],[l.stepOuter,l.split]),"#efe3cc","three steps, measured from photos; map position estimated");
+   part(box([0,l.rampLength],[l.split,l.rampOuter]),"#9a3f38","red studded ramp, measured from photos; map position estimated");
+   part(box(m.pebbleMat.along,m.pebbleMat.across),"#5d5a52","pebble mat, measured from photos; map position estimated");
+   for(const q of m.sides){
+     const out=(d0:number,d1:number)=>[q.side*d0,q.side*d1];
+     for(const n of q.niches)part(box(n.along,out(W,W+n.depth)),"#8f4a32",`entrance bay, door ${n.door}`);
+     part(box(q.doubleDoor.along,out(W+m.threshold.setBack,W+m.threshold.setBack+.12)),"#4a3222","double door");
+     part(box(q.window.along,out(W+q.window.reveal,W+q.window.reveal+.08)),"#4a3222","shuttered window");
+   }
+   for(const [a0,a1] of [m.arches.east,m.arches.west])for(const s of [-1,1])part(box([a0,a1],[s*m.arches.half,s*hw]),"#fffdf5","arch pier");}
   titled(el("path",{d:path(elenaNorth.gardenPath.ring as Vec2[]),fill:floorGrid('elena-spur-grid',elenaLane.points[0]),"data-elena-id":elenaNorth.gardenPath.id}),`${elenaNorth.gardenPath.name}: ${elenaNorth.gardenPath.trust}`);
   for(const w of elenaNorth.walls) for(const d of w.doors) {
     const [a,b]=w.points, len=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/len, uz=(b[1]-a[1])/len;

@@ -3116,96 +3116,2408 @@
     1200,
     1600
    ],
+   "points": [
+    {
+     "pixel": [
+      762,
+      745
+     ],
+     "ref": "world:-155.899,1.167,39.198",
+     "use": "control",
+     "note": "step 3 edge at the ramp"
+    },
+    {
+     "pixel": [
+      757,
+      805
+     ],
+     "ref": "world:-155.899,1.034,39.198",
+     "use": "check",
+     "note": "step 3 foot at the ramp"
+    },
+    {
+     "pixel": [
+      810,
+      972
+     ],
+     "ref": "world:-155.387,1.034,38.906",
+     "use": "control",
+     "note": "step 2 edge at the ramp"
+    },
+    {
+     "pixel": [
+      803,
+      1037
+     ],
+     "ref": "world:-155.387,0.901,38.906",
+     "use": "control",
+     "note": "step 2 foot at the ramp"
+    },
+    {
+     "pixel": [
+      877,
+      1313
+     ],
+     "ref": "world:-154.900,0.901,38.628",
+     "use": "check",
+     "note": "step 1 edge at the ramp"
+    },
+    {
+     "pixel": [
+      870,
+      1390
+     ],
+     "ref": "world:-154.900,0.767,38.628",
+     "use": "control",
+     "note": "step 1 foot at the ramp"
+    },
+    {
+     "pixel": [
+      720,
+      612
+     ],
+     "ref": "world:-156.611,1.167,39.605",
+     "use": "control",
+     "note": "top of the ramp, south"
+    },
+    {
+     "pixel": [
+      1160,
+      625
+     ],
+     "ref": "world:-157.206,1.167,38.563",
+     "use": "check",
+     "note": "top of the ramp, north"
+    },
+    {
+     "pixel": [
+      275,
+      452
+     ],
+     "ref": "world:-156.828,1.277,41.283",
+     "use": "control",
+     "note": "east end of the raised recess"
+    },
+    {
+     "pixel": [
+      300,
+      398
+     ],
+     "ref": "world:-157.659,1.277,41.884",
+     "use": "control",
+     "note": "foot of the door block, east corner"
+    },
+    {
+     "pixel": [
+      303,
+      385
+     ],
+     "ref": "world:-157.772,1.277,41.948",
+     "use": "check",
+     "note": "double door, east foot"
+    },
+    {
+     "pixel": [
+      357,
+      335
+     ],
+     "ref": "world:-159.153,1.277,42.736",
+     "use": "control",
+     "note": "double door, west foot"
+    },
+    {
+     "pixel": [
+      395,
+      316
+     ],
+     "ref": "world:-160.137,1.277,43.171",
+     "use": "control",
+     "note": "west end of the raised recess"
+    },
+    {
+     "pixel": [
+      430,
+      298
+     ],
+     "ref": "world:-161.874,1.167,44.162",
+     "use": "check",
+     "note": "foot of the wall at the west arch"
+    },
+    {
+     "pixel": [
+      795,
+      318
+     ],
+     "ref": "world:-163.262,1.167,41.730",
+     "use": "control",
+     "note": "foot of the wall at the west arch"
+    },
+    {
+     "pixel": [
+      862,
+      340
+     ],
+     "ref": "world:-161.525,1.277,40.739",
+     "use": "control",
+     "note": "west end of the raised recess"
+    },
+    {
+     "pixel": [
+      925,
+      368
+     ],
+     "ref": "world:-160.624,1.277,40.098",
+     "use": "check",
+     "note": "double door, west foot"
+    },
+    {
+     "pixel": [
+      1027,
+      420
+     ],
+     "ref": "world:-159.243,1.277,39.310",
+     "use": "control",
+     "note": "double door, east foot"
+    },
+    {
+     "pixel": [
+      1117,
+      492
+     ],
+     "ref": "world:-158.164,1.277,38.821",
+     "use": "control",
+     "note": "east end of the raised recess"
+    },
+    {
+     "pixel": [
+      527,
+      372
+     ],
+     "ref": "world:-159.491,1.167,41.881",
+     "use": "check",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      757,
+      380
+     ],
+     "ref": "world:-160.086,1.167,40.839",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      803,
+      437
+     ],
+     "ref": "world:-158.853,1.167,40.136",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      525,
+      427
+     ],
+     "ref": "world:-158.258,1.167,41.178",
+     "use": "check",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      127,
+      505
+     ],
+     "ref": "world:-155.543,1.507,40.549",
+     "use": "control",
+     "note": "service hatch S east, corner"
+    },
+    {
+     "pixel": [
+      72,
+      545
+     ],
+     "ref": "world:-155.282,1.507,40.401",
+     "use": "control",
+     "note": "service hatch S east, corner"
+    },
+    {
+     "pixel": [
+      143,
+      620
+     ],
+     "ref": "world:-155.543,1.257,40.549",
+     "use": "check",
+     "note": "service hatch S east, corner"
+    },
+    {
+     "pixel": [
+      93,
+      663
+     ],
+     "ref": "world:-155.282,1.257,40.401",
+     "use": "control",
+     "note": "service hatch S east, corner"
+    },
+    {
+     "pixel": [
+      855,
+      160
+     ],
+     "ref": "world:-162.141,2.237,41.091",
+     "use": "control",
+     "note": "window opening, east sill"
+    },
+    {
+     "pixel": [
+      820,
+      158
+     ],
+     "ref": "world:-162.880,2.237,41.512",
+     "use": "check",
+     "note": "window opening, west sill"
+    }
+   ],
    "initial": {
-    "x": -154.17,
-    "y": 2.32,
-    "z": 38.5,
-    "yaw": 242,
-    "pitch": -24,
-    "roll": 0,
-    "f": 1300
+    "x": -153.73995861171235,
+    "y": 2.2105371040179618,
+    "z": 38.51986390768573,
+    "yaw": -115.98730665622956,
+    "pitch": -28.229992225682786,
+    "roll": -3.3191011689055716,
+    "f": 1208.1120138478136
    },
-   "initialBasis": "hand-set from the photo content in the walkway frame (data/elena_walkway.json); not solved from matched points, so renders only resemble the photo"
+   "initialBasis": "starting pose from the joint solution of twelve Elena walkway photos (docs/reviews/elena-walkway-standard/README.md)",
+   "pointsBasis": "world points are the built walkway's own corners in data/elena_walkway.json, which stand on the registry strip: they test size and shape, not map position. Only the outside landmarks test the map.",
+   "solved": {
+    "pose": {
+     "x": -153.772,
+     "y": 2.197,
+     "z": 38.525,
+     "yaw": 243.81,
+     "pitch": -28.237,
+     "roll": 3.033,
+     "f": 1202.477
+    },
+    "sigma": {
+     "x": 0.08,
+     "y": 0.067,
+     "z": 0.064,
+     "f": 22.326,
+     "yaw": 0.888,
+     "pitch": 0.689,
+     "roll": 1.337
+    },
+    "rmsControlPx": 5.16,
+    "rmsCheckPx": 6.39,
+    "rmsCheckM": 0.02,
+    "residuals": [
+     {
+      "ref": "world:-155.899,1.167,39.198",
+      "use": "control",
+      "px": 7.7,
+      "m": 0.02,
+      "depth": 2.4
+     },
+     {
+      "ref": "world:-155.899,1.034,39.198",
+      "use": "check",
+      "px": 7.3,
+      "m": 0.02,
+      "depth": 2.5
+     },
+     {
+      "ref": "world:-155.387,1.034,38.906",
+      "use": "control",
+      "px": 7.3,
+      "m": 0.01,
+      "depth": 2.0
+     },
+     {
+      "ref": "world:-155.387,0.901,38.906",
+      "use": "control",
+      "px": 5.1,
+      "m": 0.01,
+      "depth": 2.0
+     },
+     {
+      "ref": "world:-154.900,0.901,38.628",
+      "use": "check",
+      "px": 11.5,
+      "m": 0.01,
+      "depth": 1.5
+     },
+     {
+      "ref": "world:-154.900,0.767,38.628",
+      "use": "control",
+      "px": 7.5,
+      "m": 0.01,
+      "depth": 1.6
+     },
+     {
+      "ref": "world:-156.611,1.167,39.605",
+      "use": "control",
+      "px": 5.9,
+      "m": 0.02,
+      "depth": 3.2
+     },
+     {
+      "ref": "world:-157.206,1.167,38.563",
+      "use": "check",
+      "px": 5.8,
+      "m": 0.02,
+      "depth": 3.2
+     },
+     {
+      "ref": "world:-156.828,1.277,41.283",
+      "use": "control",
+      "px": 5.1,
+      "m": 0.02,
+      "depth": 3.9
+     },
+     {
+      "ref": "world:-157.659,1.277,41.884",
+      "use": "control",
+      "px": 3.7,
+      "m": 0.01,
+      "depth": 4.8
+     },
+     {
+      "ref": "world:-157.772,1.277,41.948",
+      "use": "check",
+      "px": 7.7,
+      "m": 0.03,
+      "depth": 4.9
+     },
+     {
+      "ref": "world:-159.153,1.277,42.736",
+      "use": "control",
+      "px": 4.2,
+      "m": 0.02,
+      "depth": 6.3
+     },
+     {
+      "ref": "world:-160.137,1.277,43.171",
+      "use": "control",
+      "px": 5.5,
+      "m": 0.03,
+      "depth": 7.3
+     },
+     {
+      "ref": "world:-161.874,1.167,44.162",
+      "use": "check",
+      "px": 1.3,
+      "m": 0.01,
+      "depth": 9.1
+     },
+     {
+      "ref": "world:-163.262,1.167,41.730",
+      "use": "control",
+      "px": 2.5,
+      "m": 0.02,
+      "depth": 9.2
+     },
+     {
+      "ref": "world:-161.525,1.277,40.739",
+      "use": "control",
+      "px": 6.0,
+      "m": 0.04,
+      "depth": 7.4
+     },
+     {
+      "ref": "world:-160.624,1.277,40.098",
+      "use": "check",
+      "px": 3.4,
+      "m": 0.02,
+      "depth": 6.5
+     },
+     {
+      "ref": "world:-159.243,1.277,39.310",
+      "use": "control",
+      "px": 4.2,
+      "m": 0.02,
+      "depth": 5.1
+     },
+     {
+      "ref": "world:-158.164,1.277,38.821",
+      "use": "control",
+      "px": 1.3,
+      "m": 0.0,
+      "depth": 4.0
+     },
+     {
+      "ref": "world:-159.491,1.167,41.881",
+      "use": "check",
+      "px": 2.7,
+      "m": 0.01,
+      "depth": 6.3
+     },
+     {
+      "ref": "world:-160.086,1.167,40.839",
+      "use": "control",
+      "px": 2.4,
+      "m": 0.01,
+      "depth": 6.4
+     },
+     {
+      "ref": "world:-158.853,1.167,40.136",
+      "use": "control",
+      "px": 3.5,
+      "m": 0.01,
+      "depth": 5.1
+     },
+     {
+      "ref": "world:-158.258,1.167,41.178",
+      "use": "check",
+      "px": 0.6,
+      "m": 0.0,
+      "depth": 5.1
+     },
+     {
+      "ref": "world:-155.543,1.507,40.549",
+      "use": "control",
+      "px": 7.4,
+      "m": 0.02,
+      "depth": 2.5
+     },
+     {
+      "ref": "world:-155.282,1.507,40.401",
+      "use": "control",
+      "px": 3.1,
+      "m": 0.01,
+      "depth": 2.2
+     },
+     {
+      "ref": "world:-155.543,1.257,40.549",
+      "use": "check",
+      "px": 7.5,
+      "m": 0.02,
+      "depth": 2.6
+     },
+     {
+      "ref": "world:-155.282,1.257,40.401",
+      "use": "control",
+      "px": 6.7,
+      "m": 0.01,
+      "depth": 2.4
+     },
+     {
+      "ref": "world:-162.141,2.237,41.091",
+      "use": "control",
+      "px": 0.7,
+      "m": 0.0,
+      "depth": 7.6
+     },
+     {
+      "ref": "world:-162.880,2.237,41.512",
+      "use": "check",
+      "px": 7.3,
+      "m": 0.05,
+      "depth": 8.3
+     }
+    ]
+   }
   },
   "IMG_2518.jpg": {
    "image": [
     1200,
     1600
    ],
+   "points": [
+    {
+     "pixel": [
+      445,
+      640
+     ],
+     "ref": "world:-158.164,1.277,38.821",
+     "use": "control",
+     "note": "east end of the raised recess"
+    },
+    {
+     "pixel": [
+      330,
+      603
+     ],
+     "ref": "world:-159.052,1.277,39.201",
+     "use": "check",
+     "note": "foot of the door block, east corner"
+    },
+    {
+     "pixel": [
+      307,
+      592
+     ],
+     "ref": "world:-159.243,1.277,39.310",
+     "use": "control",
+     "note": "double door, east foot"
+    },
+    {
+     "pixel": [
+      150,
+      550
+     ],
+     "ref": "world:-160.624,1.277,40.098",
+     "use": "control",
+     "note": "double door, west foot"
+    },
+    {
+     "pixel": [
+      298,
+      85
+     ],
+     "ref": "world:-159.243,3.337,39.310",
+     "use": "check",
+     "note": "double door, east head"
+    },
+    {
+     "pixel": [
+      130,
+      125
+     ],
+     "ref": "world:-160.624,3.337,40.098",
+     "use": "control",
+     "note": "double door, west head"
+    },
+    {
+     "pixel": [
+      52,
+      530
+     ],
+     "ref": "world:-161.525,1.277,40.739",
+     "use": "control",
+     "note": "west end of the raised recess"
+    },
+    {
+     "pixel": [
+      605,
+      222
+     ],
+     "ref": "world:-157.512,2.717,38.450",
+     "use": "check",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      605,
+      273
+     ],
+     "ref": "world:-157.512,2.577,38.450",
+     "use": "control",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      937,
+      190
+     ],
+     "ref": "world:-156.505,2.717,37.875",
+     "use": "control",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      937,
+      255
+     ],
+     "ref": "world:-156.505,2.577,37.875",
+     "use": "check",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      765,
+      655
+     ],
+     "ref": "world:-156.826,1.537,38.058",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      860,
+      675
+     ],
+     "ref": "world:-156.548,1.537,37.899",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      852,
+      757
+     ],
+     "ref": "world:-156.548,1.277,37.899",
+     "use": "check",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      757,
+      740
+     ],
+     "ref": "world:-156.826,1.277,38.058",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      397,
+      922
+     ],
+     "ref": "world:-155.899,1.167,39.198",
+     "use": "control",
+     "note": "step 3 edge at the ramp"
+    },
+    {
+     "pixel": [
+      397,
+      985
+     ],
+     "ref": "world:-155.899,1.034,39.198",
+     "use": "check",
+     "note": "step 3 foot at the ramp"
+    },
+    {
+     "pixel": [
+      590,
+      1108
+     ],
+     "ref": "world:-155.387,1.034,38.906",
+     "use": "control",
+     "note": "step 2 edge at the ramp"
+    },
+    {
+     "pixel": [
+      588,
+      1180
+     ],
+     "ref": "world:-155.387,0.901,38.906",
+     "use": "control",
+     "note": "step 2 foot at the ramp"
+    },
+    {
+     "pixel": [
+      850,
+      1355
+     ],
+     "ref": "world:-154.900,0.901,38.628",
+     "use": "check",
+     "note": "step 1 edge at the ramp"
+    },
+    {
+     "pixel": [
+      840,
+      1443
+     ],
+     "ref": "world:-154.900,0.767,38.628",
+     "use": "control",
+     "note": "step 1 foot at the ramp"
+    },
+    {
+     "pixel": [
+      215,
+      805
+     ],
+     "ref": "world:-156.611,1.167,39.605",
+     "use": "control",
+     "note": "top of the ramp, south"
+    },
+    {
+     "pixel": [
+      563,
+      742
+     ],
+     "ref": "world:-157.206,1.167,38.563",
+     "use": "check",
+     "note": "top of the ramp, north"
+    }
+   ],
    "initial": {
-    "x": -152.94,
-    "y": 2.27,
-    "z": 38.03,
-    "yaw": 256,
-    "pitch": -20,
-    "roll": 0,
-    "f": 1300
+    "x": -153.65256122875155,
+    "y": 2.1971796037916436,
+    "z": 39.41837037330226,
+    "yaw": -74.41305538277646,
+    "pitch": -18.503646345949864,
+    "roll": -3.762667364212576,
+    "f": 1191.1055547937594
    },
-   "initialBasis": "hand-set from the photo content in the walkway frame (data/elena_walkway.json); not solved from matched points, so renders only resemble the photo"
+   "initialBasis": "starting pose from the joint solution of twelve Elena walkway photos (docs/reviews/elena-walkway-standard/README.md)",
+   "pointsBasis": "world points are the built walkway's own corners in data/elena_walkway.json, which stand on the registry strip: they test size and shape, not map position. Only the outside landmarks test the map.",
+   "solved": {
+    "pose": {
+     "x": -153.639,
+     "y": 2.216,
+     "z": 39.397,
+     "yaw": 285.136,
+     "pitch": -18.64,
+     "roll": 3.338,
+     "f": 1201.059
+    },
+    "sigma": {
+     "x": 0.095,
+     "y": 0.111,
+     "z": 0.075,
+     "f": 23.42,
+     "yaw": 1.088,
+     "pitch": 1.48,
+     "roll": 1.619
+    },
+    "rmsControlPx": 6.69,
+    "rmsCheckPx": 4.97,
+    "rmsCheckM": 0.02,
+    "residuals": [
+     {
+      "ref": "world:-158.164,1.277,38.821",
+      "use": "control",
+      "px": 5.3,
+      "m": 0.02,
+      "depth": 4.6
+     },
+     {
+      "ref": "world:-159.052,1.277,39.201",
+      "use": "check",
+      "px": 3.5,
+      "m": 0.02,
+      "depth": 5.3
+     },
+     {
+      "ref": "world:-159.243,1.277,39.310",
+      "use": "control",
+      "px": 3.9,
+      "m": 0.02,
+      "depth": 5.4
+     },
+     {
+      "ref": "world:-160.624,1.277,40.098",
+      "use": "control",
+      "px": 2.9,
+      "m": 0.02,
+      "depth": 6.5
+     },
+     {
+      "ref": "world:-159.243,3.337,39.310",
+      "use": "check",
+      "px": 6.4,
+      "m": 0.03,
+      "depth": 4.8
+     },
+     {
+      "ref": "world:-160.624,3.337,40.098",
+      "use": "control",
+      "px": 4.5,
+      "m": 0.02,
+      "depth": 5.9
+     },
+     {
+      "ref": "world:-161.525,1.277,40.739",
+      "use": "control",
+      "px": 2.5,
+      "m": 0.01,
+      "depth": 7.2
+     },
+     {
+      "ref": "world:-157.512,2.717,38.450",
+      "use": "check",
+      "px": 5.1,
+      "m": 0.02,
+      "depth": 3.6
+     },
+     {
+      "ref": "world:-157.512,2.577,38.450",
+      "use": "control",
+      "px": 7.3,
+      "m": 0.02,
+      "depth": 3.7
+     },
+     {
+      "ref": "world:-156.505,2.717,37.875",
+      "use": "control",
+      "px": 4.1,
+      "m": 0.01,
+      "depth": 2.8
+     },
+     {
+      "ref": "world:-156.505,2.577,37.875",
+      "use": "check",
+      "px": 4.5,
+      "m": 0.01,
+      "depth": 2.9
+     },
+     {
+      "ref": "world:-156.826,1.537,38.058",
+      "use": "control",
+      "px": 4.0,
+      "m": 0.01,
+      "depth": 3.5
+     },
+     {
+      "ref": "world:-156.548,1.537,37.899",
+      "use": "control",
+      "px": 1.5,
+      "m": 0.0,
+      "depth": 3.2
+     },
+     {
+      "ref": "world:-156.548,1.277,37.899",
+      "use": "check",
+      "px": 9.8,
+      "m": 0.03,
+      "depth": 3.3
+     },
+     {
+      "ref": "world:-156.826,1.277,38.058",
+      "use": "control",
+      "px": 2.6,
+      "m": 0.01,
+      "depth": 3.5
+     },
+     {
+      "ref": "world:-155.899,1.167,39.198",
+      "use": "control",
+      "px": 3.5,
+      "m": 0.01,
+      "depth": 2.5
+     },
+     {
+      "ref": "world:-155.899,1.034,39.198",
+      "use": "check",
+      "px": 1.1,
+      "m": 0.0,
+      "depth": 2.5
+     },
+     {
+      "ref": "world:-155.387,1.034,38.906",
+      "use": "control",
+      "px": 2.1,
+      "m": 0.0,
+      "depth": 2.1
+     },
+     {
+      "ref": "world:-155.387,0.901,38.906",
+      "use": "control",
+      "px": 6.7,
+      "m": 0.01,
+      "depth": 2.1
+     },
+     {
+      "ref": "world:-154.900,0.901,38.628",
+      "use": "check",
+      "px": 0.9,
+      "m": 0.0,
+      "depth": 1.8
+     },
+     {
+      "ref": "world:-154.900,0.767,38.628",
+      "use": "control",
+      "px": 16.9,
+      "m": 0.03,
+      "depth": 1.8
+     },
+     {
+      "ref": "world:-156.611,1.167,39.605",
+      "use": "control",
+      "px": 12.3,
+      "m": 0.03,
+      "depth": 3.0
+     },
+     {
+      "ref": "world:-157.206,1.167,38.563",
+      "use": "check",
+      "px": 0.3,
+      "m": 0.0,
+      "depth": 3.8
+     }
+    ]
+   }
   },
   "IMG_2689.jpg": {
    "image": [
     1200,
     1600
    ],
+   "points": [
+    {
+     "pixel": [
+      390,
+      640
+     ],
+     "ref": "world:-158.164,1.277,38.821",
+     "use": "control",
+     "note": "east end of the raised recess"
+    },
+    {
+     "pixel": [
+      277,
+      605
+     ],
+     "ref": "world:-159.052,1.277,39.201",
+     "use": "check",
+     "note": "foot of the door block, east corner"
+    },
+    {
+     "pixel": [
+      250,
+      597
+     ],
+     "ref": "world:-159.243,1.277,39.310",
+     "use": "control",
+     "note": "double door, east foot"
+    },
+    {
+     "pixel": [
+      531,
+      193
+     ],
+     "ref": "world:-157.512,2.717,38.450",
+     "use": "control",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      533,
+      247
+     ],
+     "ref": "world:-157.512,2.577,38.450",
+     "use": "check",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      876,
+      142
+     ],
+     "ref": "world:-156.505,2.717,37.875",
+     "use": "control",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      875,
+      213
+     ],
+     "ref": "world:-156.505,2.577,37.875",
+     "use": "control",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      725,
+      638
+     ],
+     "ref": "world:-156.826,1.537,38.058",
+     "use": "check",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      825,
+      656
+     ],
+     "ref": "world:-156.548,1.537,37.899",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      818,
+      743
+     ],
+     "ref": "world:-156.548,1.277,37.899",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      718,
+      727
+     ],
+     "ref": "world:-156.826,1.277,38.058",
+     "use": "check",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      350,
+      947
+     ],
+     "ref": "world:-155.899,1.167,39.198",
+     "use": "control",
+     "note": "step 3 edge at the ramp"
+    },
+    {
+     "pixel": [
+      353,
+      1013
+     ],
+     "ref": "world:-155.899,1.034,39.198",
+     "use": "control",
+     "note": "step 3 foot at the ramp"
+    },
+    {
+     "pixel": [
+      565,
+      1135
+     ],
+     "ref": "world:-155.387,1.034,38.906",
+     "use": "check",
+     "note": "step 2 edge at the ramp"
+    },
+    {
+     "pixel": [
+      567,
+      1207
+     ],
+     "ref": "world:-155.387,0.901,38.906",
+     "use": "control",
+     "note": "step 2 foot at the ramp"
+    },
+    {
+     "pixel": [
+      850,
+      1393
+     ],
+     "ref": "world:-154.900,0.901,38.628",
+     "use": "control",
+     "note": "step 1 edge at the ramp"
+    },
+    {
+     "pixel": [
+      845,
+      1465
+     ],
+     "ref": "world:-154.900,0.767,38.628",
+     "use": "check",
+     "note": "step 1 foot at the ramp"
+    },
+    {
+     "pixel": [
+      160,
+      833
+     ],
+     "ref": "world:-156.611,1.167,39.605",
+     "use": "control",
+     "note": "top of the ramp, south"
+    },
+    {
+     "pixel": [
+      523,
+      740
+     ],
+     "ref": "world:-157.206,1.167,38.563",
+     "use": "control",
+     "note": "top of the ramp, north"
+    }
+   ],
    "initial": {
-    "x": -153.86,
-    "y": 2.27,
-    "z": 38.44,
-    "yaw": 268,
-    "pitch": -34,
-    "roll": 0,
-    "f": 1300
+    "x": -153.7546087345044,
+    "y": 2.212709184474277,
+    "z": 39.357813853333234,
+    "yaw": -73.05237539261972,
+    "pitch": -19.438871664138624,
+    "roll": -0.7365818599197227,
+    "f": 1196.4163125359764
    },
-   "initialBasis": "hand-set from the photo content in the walkway frame (data/elena_walkway.json); not solved from matched points, so renders only resemble the photo"
+   "initialBasis": "starting pose from the joint solution of twelve Elena walkway photos (docs/reviews/elena-walkway-standard/README.md)",
+   "pointsBasis": "world points are the built walkway's own corners in data/elena_walkway.json, which stand on the registry strip: they test size and shape, not map position. Only the outside landmarks test the map.",
+   "solved": {
+    "pose": {
+     "x": -153.755,
+     "y": 2.235,
+     "z": 39.343,
+     "yaw": 286.671,
+     "pitch": -19.77,
+     "roll": 0.52,
+     "f": 1201.513
+    },
+    "sigma": {
+     "x": 0.089,
+     "y": 0.138,
+     "z": 0.095,
+     "f": 23.783,
+     "yaw": 1.757,
+     "pitch": 2.179,
+     "roll": 1.885
+    },
+    "rmsControlPx": 5.16,
+    "rmsCheckPx": 4.54,
+    "rmsCheckM": 0.01,
+    "residuals": [
+     {
+      "ref": "world:-158.164,1.277,38.821",
+      "use": "control",
+      "px": 4.7,
+      "m": 0.02,
+      "depth": 4.4
+     },
+     {
+      "ref": "world:-159.052,1.277,39.201",
+      "use": "check",
+      "px": 2.1,
+      "m": 0.01,
+      "depth": 5.1
+     },
+     {
+      "ref": "world:-159.243,1.277,39.310",
+      "use": "control",
+      "px": 0.8,
+      "m": 0.0,
+      "depth": 5.3
+     },
+     {
+      "ref": "world:-157.512,2.717,38.450",
+      "use": "control",
+      "px": 4.2,
+      "m": 0.01,
+      "depth": 3.5
+     },
+     {
+      "ref": "world:-157.512,2.577,38.450",
+      "use": "check",
+      "px": 5.7,
+      "m": 0.02,
+      "depth": 3.5
+     },
+     {
+      "ref": "world:-156.505,2.717,37.875",
+      "use": "control",
+      "px": 3.8,
+      "m": 0.01,
+      "depth": 2.7
+     },
+     {
+      "ref": "world:-156.505,2.577,37.875",
+      "use": "control",
+      "px": 1.2,
+      "m": 0.0,
+      "depth": 2.8
+     },
+     {
+      "ref": "world:-156.826,1.537,38.058",
+      "use": "check",
+      "px": 3.5,
+      "m": 0.01,
+      "depth": 3.4
+     },
+     {
+      "ref": "world:-156.548,1.537,37.899",
+      "use": "control",
+      "px": 2.7,
+      "m": 0.01,
+      "depth": 3.1
+     },
+     {
+      "ref": "world:-156.548,1.277,37.899",
+      "use": "control",
+      "px": 5.6,
+      "m": 0.02,
+      "depth": 3.2
+     },
+     {
+      "ref": "world:-156.826,1.277,38.058",
+      "use": "check",
+      "px": 5.4,
+      "m": 0.02,
+      "depth": 3.4
+     },
+     {
+      "ref": "world:-155.899,1.167,39.198",
+      "use": "control",
+      "px": 4.7,
+      "m": 0.01,
+      "depth": 2.3
+     },
+     {
+      "ref": "world:-155.899,1.034,39.198",
+      "use": "control",
+      "px": 5.0,
+      "m": 0.01,
+      "depth": 2.4
+     },
+     {
+      "ref": "world:-155.387,1.034,38.906",
+      "use": "check",
+      "px": 2.4,
+      "m": 0.0,
+      "depth": 2.0
+     },
+     {
+      "ref": "world:-155.387,0.901,38.906",
+      "use": "control",
+      "px": 4.4,
+      "m": 0.01,
+      "depth": 2.0
+     },
+     {
+      "ref": "world:-154.900,0.901,38.628",
+      "use": "control",
+      "px": 6.5,
+      "m": 0.01,
+      "depth": 1.7
+     },
+     {
+      "ref": "world:-154.900,0.767,38.628",
+      "use": "check",
+      "px": 6.3,
+      "m": 0.01,
+      "depth": 1.7
+     },
+     {
+      "ref": "world:-156.611,1.167,39.605",
+      "use": "control",
+      "px": 11.6,
+      "m": 0.03,
+      "depth": 2.9
+     },
+     {
+      "ref": "world:-157.206,1.167,38.563",
+      "use": "control",
+      "px": 2.9,
+      "m": 0.01,
+      "depth": 3.7
+     }
+    ]
+   }
   },
   "IMG_2519.jpg": {
    "image": [
     1200,
     1600
    ],
+   "points": [
+    {
+     "pixel": [
+      1030,
+      1298
+     ],
+     "ref": "world:-155.899,1.167,39.198",
+     "use": "control",
+     "note": "step 3 edge at the ramp"
+    },
+    {
+     "pixel": [
+      1020,
+      1395
+     ],
+     "ref": "world:-155.899,1.034,39.198",
+     "use": "check",
+     "note": "step 3 foot at the ramp"
+    },
+    {
+     "pixel": [
+      170,
+      728
+     ],
+     "ref": "world:-156.828,1.277,41.283",
+     "use": "control",
+     "note": "east end of the raised recess"
+    },
+    {
+     "pixel": [
+      205,
+      640
+     ],
+     "ref": "world:-157.659,1.277,41.884",
+     "use": "control",
+     "note": "foot of the door block, east corner"
+    },
+    {
+     "pixel": [
+      212,
+      618
+     ],
+     "ref": "world:-157.772,1.277,41.948",
+     "use": "check",
+     "note": "double door, east foot"
+    },
+    {
+     "pixel": [
+      283,
+      547
+     ],
+     "ref": "world:-159.153,1.277,42.736",
+     "use": "control",
+     "note": "double door, west foot"
+    },
+    {
+     "pixel": [
+      328,
+      517
+     ],
+     "ref": "world:-160.137,1.277,43.171",
+     "use": "control",
+     "note": "west end of the raised recess"
+    },
+    {
+     "pixel": [
+      1130,
+      640
+     ],
+     "ref": "world:-159.052,1.277,39.201",
+     "use": "check",
+     "note": "foot of the door block, east corner"
+    },
+    {
+     "pixel": [
+      1102,
+      628
+     ],
+     "ref": "world:-159.243,1.277,39.310",
+     "use": "control",
+     "note": "double door, east foot"
+    },
+    {
+     "pixel": [
+      935,
+      550
+     ],
+     "ref": "world:-160.624,1.277,40.098",
+     "use": "control",
+     "note": "double door, west foot"
+    },
+    {
+     "pixel": [
+      842,
+      522
+     ],
+     "ref": "world:-161.525,1.277,40.739",
+     "use": "check",
+     "note": "west end of the raised recess"
+    },
+    {
+     "pixel": [
+      998,
+      55
+     ],
+     "ref": "world:-160.624,3.337,40.098",
+     "use": "control",
+     "note": "double door, west head"
+    },
+    {
+     "pixel": [
+      485,
+      580
+     ],
+     "ref": "world:-159.491,1.167,41.881",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      742,
+      578
+     ],
+     "ref": "world:-160.086,1.167,40.839",
+     "use": "check",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      833,
+      653
+     ],
+     "ref": "world:-158.853,1.167,40.136",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      495,
+      655
+     ],
+     "ref": "world:-158.258,1.167,41.178",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      360,
+      496
+     ],
+     "ref": "world:-161.874,1.167,44.162",
+     "use": "check",
+     "note": "foot of the wall at the west arch"
+    },
+    {
+     "pixel": [
+      755,
+      498
+     ],
+     "ref": "world:-163.262,1.167,41.730",
+     "use": "control",
+     "note": "foot of the wall at the west arch"
+    },
+    {
+     "pixel": [
+      833,
+      948
+     ],
+     "ref": "world:-156.611,1.167,39.605",
+     "use": "control",
+     "note": "top of the ramp, south"
+    },
+    {
+     "pixel": [
+      840,
+      143
+     ],
+     "ref": "world:-162.141,3.247,41.091",
+     "use": "check",
+     "note": "window opening, east head"
+    },
+    {
+     "pixel": [
+      800,
+      157
+     ],
+     "ref": "world:-162.880,3.247,41.512",
+     "use": "control",
+     "note": "window opening, west head"
+    },
+    {
+     "pixel": [
+      822,
+      340
+     ],
+     "ref": "world:-162.141,2.237,41.091",
+     "use": "control",
+     "note": "window opening, east sill"
+    },
+    {
+     "pixel": [
+      788,
+      338
+     ],
+     "ref": "world:-162.880,2.237,41.512",
+     "use": "check",
+     "note": "window opening, west sill"
+    },
+    {
+     "pixel": [
+      323,
+      122
+     ],
+     "ref": "world:-160.780,3.247,43.538",
+     "use": "control",
+     "note": "window opening, east head"
+    },
+    {
+     "pixel": [
+      333,
+      328
+     ],
+     "ref": "world:-160.780,2.237,43.538",
+     "use": "control",
+     "note": "window opening, east sill"
+    }
+   ],
    "initial": {
-    "x": -153.97,
-    "y": 2.27,
-    "z": 38.04,
-    "yaw": 244,
-    "pitch": -14,
-    "roll": 0,
-    "f": 1300
+    "x": -154.70053019915395,
+    "y": 2.1566770780689932,
+    "z": 39.23435013891869,
+    "yaw": -113.28090762237582,
+    "pitch": -20.509486240483863,
+    "roll": -1.3628582798662077,
+    "f": 1212.3008300528368
    },
-   "initialBasis": "hand-set from the photo content in the walkway frame (data/elena_walkway.json); not solved from matched points, so renders only resemble the photo"
+   "initialBasis": "starting pose from the joint solution of twelve Elena walkway photos (docs/reviews/elena-walkway-standard/README.md)",
+   "pointsBasis": "world points are the built walkway's own corners in data/elena_walkway.json, which stand on the registry strip: they test size and shape, not map position. Only the outside landmarks test the map.",
+   "solved": {
+    "pose": {
+     "x": -154.713,
+     "y": 2.163,
+     "z": 39.248,
+     "yaw": 246.785,
+     "pitch": -20.676,
+     "roll": 1.282,
+     "f": 1204.957
+    },
+    "sigma": {
+     "x": 0.104,
+     "y": 0.088,
+     "z": 0.074,
+     "f": 21.967,
+     "yaw": 0.875,
+     "pitch": 0.824,
+     "roll": 1.042
+    },
+    "rmsControlPx": 6.05,
+    "rmsCheckPx": 5.01,
+    "rmsCheckM": 0.02,
+    "residuals": [
+     {
+      "ref": "world:-155.899,1.167,39.198",
+      "use": "control",
+      "px": 16.7,
+      "m": 0.02,
+      "depth": 1.4
+     },
+     {
+      "ref": "world:-155.899,1.034,39.198",
+      "use": "check",
+      "px": 8.6,
+      "m": 0.01,
+      "depth": 1.4
+     },
+     {
+      "ref": "world:-156.828,1.277,41.283",
+      "use": "control",
+      "px": 4.1,
+      "m": 0.01,
+      "depth": 2.9
+     },
+     {
+      "ref": "world:-157.659,1.277,41.884",
+      "use": "control",
+      "px": 4.7,
+      "m": 0.01,
+      "depth": 3.8
+     },
+     {
+      "ref": "world:-157.772,1.277,41.948",
+      "use": "check",
+      "px": 8.5,
+      "m": 0.03,
+      "depth": 3.9
+     },
+     {
+      "ref": "world:-159.153,1.277,42.736",
+      "use": "control",
+      "px": 2.2,
+      "m": 0.01,
+      "depth": 5.4
+     },
+     {
+      "ref": "world:-160.137,1.277,43.171",
+      "use": "control",
+      "px": 3.0,
+      "m": 0.02,
+      "depth": 6.4
+     },
+     {
+      "ref": "world:-159.052,1.277,39.201",
+      "use": "check",
+      "px": 1.7,
+      "m": 0.01,
+      "depth": 4.0
+     },
+     {
+      "ref": "world:-159.243,1.277,39.310",
+      "use": "control",
+      "px": 6.1,
+      "m": 0.02,
+      "depth": 4.2
+     },
+     {
+      "ref": "world:-160.624,1.277,40.098",
+      "use": "control",
+      "px": 3.6,
+      "m": 0.02,
+      "depth": 5.7
+     },
+     {
+      "ref": "world:-161.525,1.277,40.739",
+      "use": "check",
+      "px": 1.5,
+      "m": 0.01,
+      "depth": 6.7
+     },
+     {
+      "ref": "world:-160.624,3.337,40.098",
+      "use": "control",
+      "px": 8.0,
+      "m": 0.03,
+      "depth": 5.0
+     },
+     {
+      "ref": "world:-159.491,1.167,41.881",
+      "use": "control",
+      "px": 1.4,
+      "m": 0.01,
+      "depth": 5.4
+     },
+     {
+      "ref": "world:-160.086,1.167,40.839",
+      "use": "check",
+      "px": 5.2,
+      "m": 0.02,
+      "depth": 5.6
+     },
+     {
+      "ref": "world:-158.853,1.167,40.136",
+      "use": "control",
+      "px": 2.2,
+      "m": 0.01,
+      "depth": 4.2
+     },
+     {
+      "ref": "world:-158.258,1.167,41.178",
+      "use": "control",
+      "px": 2.1,
+      "m": 0.01,
+      "depth": 4.1
+     },
+     {
+      "ref": "world:-161.874,1.167,44.162",
+      "use": "check",
+      "px": 2.5,
+      "m": 0.02,
+      "depth": 8.3
+     },
+     {
+      "ref": "world:-163.262,1.167,41.730",
+      "use": "control",
+      "px": 4.0,
+      "m": 0.03,
+      "depth": 8.6
+     },
+     {
+      "ref": "world:-156.611,1.167,39.605",
+      "use": "control",
+      "px": 9.4,
+      "m": 0.02,
+      "depth": 2.1
+     },
+     {
+      "ref": "world:-162.141,3.247,41.091",
+      "use": "check",
+      "px": 3.1,
+      "m": 0.02,
+      "depth": 6.7
+     },
+     {
+      "ref": "world:-162.880,3.247,41.512",
+      "use": "control",
+      "px": 6.2,
+      "m": 0.04,
+      "depth": 7.5
+     },
+     {
+      "ref": "world:-162.141,2.237,41.091",
+      "use": "control",
+      "px": 3.4,
+      "m": 0.02,
+      "depth": 7.0
+     },
+     {
+      "ref": "world:-162.880,2.237,41.512",
+      "use": "check",
+      "px": 2.6,
+      "m": 0.02,
+      "depth": 7.8
+     },
+     {
+      "ref": "world:-160.780,3.247,43.538",
+      "use": "control",
+      "px": 1.0,
+      "m": 0.01,
+      "depth": 6.4
+     },
+     {
+      "ref": "world:-160.780,2.237,43.538",
+      "use": "control",
+      "px": 3.2,
+      "m": 0.02,
+      "depth": 6.8
+     }
+    ]
+   }
   },
   "IMG_2520.jpg": {
    "image": [
     1200,
     1600
    ],
+   "points": [
+    {
+     "pixel": [
+      318,
+      702
+     ],
+     "ref": "world:-161.874,1.167,44.162",
+     "use": "control",
+     "note": "foot of the wall at the west arch"
+    },
+    {
+     "pixel": [
+      832,
+      702
+     ],
+     "ref": "world:-163.262,1.167,41.730",
+     "use": "check",
+     "note": "foot of the wall at the west arch"
+    },
+    {
+     "pixel": [
+      215,
+      800
+     ],
+     "ref": "world:-160.137,1.277,43.171",
+     "use": "control",
+     "note": "west end of the raised recess"
+    },
+    {
+     "pixel": [
+      968,
+      795
+     ],
+     "ref": "world:-161.525,1.277,40.739",
+     "use": "control",
+     "note": "west end of the raised recess"
+    },
+    {
+     "pixel": [
+      105,
+      893
+     ],
+     "ref": "world:-159.292,1.277,42.816",
+     "use": "check",
+     "note": "foot of the door block, west corner"
+    },
+    {
+     "pixel": [
+      1107,
+      880
+     ],
+     "ref": "world:-160.806,1.277,40.203",
+     "use": "control",
+     "note": "foot of the door block, west corner"
+    },
+    {
+     "pixel": [
+      88,
+      920
+     ],
+     "ref": "world:-159.153,1.277,42.736",
+     "use": "control",
+     "note": "double door, west foot"
+    },
+    {
+     "pixel": [
+      1135,
+      905
+     ],
+     "ref": "world:-160.624,1.277,40.098",
+     "use": "check",
+     "note": "double door, west foot"
+    },
+    {
+     "pixel": [
+      403,
+      963
+     ],
+     "ref": "world:-159.491,1.167,41.881",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      838,
+      957
+     ],
+     "ref": "world:-160.086,1.167,40.839",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      1037,
+      1302
+     ],
+     "ref": "world:-158.853,1.167,40.136",
+     "use": "check",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      338,
+      1328
+     ],
+     "ref": "world:-158.258,1.167,41.178",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      223,
+      242
+     ],
+     "ref": "world:-160.780,3.247,43.538",
+     "use": "control",
+     "note": "window opening, east head"
+    },
+    {
+     "pixel": [
+      268,
+      266
+     ],
+     "ref": "world:-161.527,3.247,43.964",
+     "use": "check",
+     "note": "window opening, west head"
+    },
+    {
+     "pixel": [
+      243,
+      520
+     ],
+     "ref": "world:-160.780,2.237,43.538",
+     "use": "control",
+     "note": "window opening, east sill"
+    },
+    {
+     "pixel": [
+      285,
+      500
+     ],
+     "ref": "world:-161.527,2.237,43.964",
+     "use": "control",
+     "note": "window opening, west sill"
+    },
+    {
+     "pixel": [
+      957,
+      258
+     ],
+     "ref": "world:-162.141,3.247,41.091",
+     "use": "check",
+     "note": "window opening, east head"
+    },
+    {
+     "pixel": [
+      893,
+      282
+     ],
+     "ref": "world:-162.880,3.247,41.512",
+     "use": "control",
+     "note": "window opening, west head"
+    },
+    {
+     "pixel": [
+      935,
+      520
+     ],
+     "ref": "world:-162.141,2.237,41.091",
+     "use": "control",
+     "note": "window opening, east sill"
+    },
+    {
+     "pixel": [
+      880,
+      503
+     ],
+     "ref": "world:-162.880,2.237,41.512",
+     "use": "check",
+     "note": "window opening, west sill"
+    },
+    {
+     "pixel": [
+      693,
+      400
+     ],
+     "ref": "building:6265201UF1366N_part3:35:corner",
+     "use": "check",
+     "note": "OUTSIDE LANDMARK: registry corner of the north house beside the 36/34 gates; the arris left of the name tiles is taken as this corner (likely, not certain)"
+    }
+   ],
    "initial": {
-    "x": -154.86,
-    "y": 2.32,
-    "z": 38.09,
-    "yaw": 240,
-    "pitch": -20,
-    "roll": 0,
-    "f": 1300
+    "x": -156.93493845399055,
+    "y": 2.6317044507022533,
+    "z": 40.048122604185565,
+    "yaw": -116.1121307278484,
+    "pitch": -17.37682184231519,
+    "roll": -0.673572503061914,
+    "f": 1217.9765266083195
    },
-   "initialBasis": "hand-set from the photo content in the walkway frame (data/elena_walkway.json); not solved from matched points, so renders only resemble the photo"
+   "initialBasis": "starting pose from the joint solution of twelve Elena walkway photos (docs/reviews/elena-walkway-standard/README.md)",
+   "pointsBasis": "world points are the built walkway's own corners in data/elena_walkway.json, which stand on the registry strip: they test size and shape, not map position. Only the outside landmarks test the map.",
+   "solved": {
+    "pose": {
+     "x": -156.988,
+     "y": 2.618,
+     "z": 40.059,
+     "yaw": 243.691,
+     "pitch": -17.515,
+     "roll": 0.588,
+     "f": 1202.194
+    },
+    "sigma": {
+     "x": 0.103,
+     "y": 0.145,
+     "z": 0.118,
+     "f": 23.284,
+     "yaw": 1.447,
+     "pitch": 1.621,
+     "roll": 1.227
+    },
+    "rmsControlPx": 4.96,
+    "rmsCheckPx": 5.6,
+    "rmsCheckM": 0.03,
+    "residuals": [
+     {
+      "ref": "world:-161.874,1.167,44.162",
+      "use": "control",
+      "px": 5.1,
+      "m": 0.03,
+      "depth": 6.3
+     },
+     {
+      "ref": "world:-163.262,1.167,41.730",
+      "use": "check",
+      "px": 6.5,
+      "m": 0.03,
+      "depth": 6.5
+     },
+     {
+      "ref": "world:-160.137,1.277,43.171",
+      "use": "control",
+      "px": 5.2,
+      "m": 0.02,
+      "depth": 4.4
+     },
+     {
+      "ref": "world:-161.525,1.277,40.739",
+      "use": "control",
+      "px": 1.2,
+      "m": 0.0,
+      "depth": 4.6
+     },
+     {
+      "ref": "world:-159.292,1.277,42.816",
+      "use": "check",
+      "px": 1.4,
+      "m": 0.0,
+      "depth": 3.5
+     },
+     {
+      "ref": "world:-160.806,1.277,40.203",
+      "use": "control",
+      "px": 3.7,
+      "m": 0.01,
+      "depth": 3.7
+     },
+     {
+      "ref": "world:-159.153,1.277,42.736",
+      "use": "control",
+      "px": 5.5,
+      "m": 0.02,
+      "depth": 3.4
+     },
+     {
+      "ref": "world:-160.624,1.277,40.098",
+      "use": "check",
+      "px": 1.3,
+      "m": 0.0,
+      "depth": 3.5
+     },
+     {
+      "ref": "world:-159.491,1.167,41.881",
+      "use": "control",
+      "px": 7.6,
+      "m": 0.02,
+      "depth": 3.3
+     },
+     {
+      "ref": "world:-160.086,1.167,40.839",
+      "use": "control",
+      "px": 2.7,
+      "m": 0.01,
+      "depth": 3.4
+     },
+     {
+      "ref": "world:-158.853,1.167,40.136",
+      "use": "check",
+      "px": 9.4,
+      "m": 0.02,
+      "depth": 2.1
+     },
+     {
+      "ref": "world:-158.258,1.167,41.178",
+      "use": "control",
+      "px": 10.6,
+      "m": 0.02,
+      "depth": 2.0
+     },
+     {
+      "ref": "world:-160.780,3.247,43.538",
+      "use": "control",
+      "px": 0.9,
+      "m": 0.0,
+      "depth": 4.5
+     },
+     {
+      "ref": "world:-161.527,3.247,43.964",
+      "use": "check",
+      "px": 3.6,
+      "m": 0.02,
+      "depth": 5.3
+     },
+     {
+      "ref": "world:-160.780,2.237,43.538",
+      "use": "control",
+      "px": 4.1,
+      "m": 0.02,
+      "depth": 4.8
+     },
+     {
+      "ref": "world:-161.527,2.237,43.964",
+      "use": "control",
+      "px": 2.6,
+      "m": 0.01,
+      "depth": 5.6
+     },
+     {
+      "ref": "world:-162.141,3.247,41.091",
+      "use": "check",
+      "px": 4.3,
+      "m": 0.02,
+      "depth": 4.7
+     },
+     {
+      "ref": "world:-162.880,3.247,41.512",
+      "use": "control",
+      "px": 3.7,
+      "m": 0.02,
+      "depth": 5.5
+     },
+     {
+      "ref": "world:-162.141,2.237,41.091",
+      "use": "control",
+      "px": 2.5,
+      "m": 0.01,
+      "depth": 5.0
+     },
+     {
+      "ref": "world:-162.880,2.237,41.512",
+      "use": "check",
+      "px": 5.4,
+      "m": 0.03,
+      "depth": 5.8
+     },
+     {
+      "ref": "building:6265201UF1366N_part3:35:corner",
+      "use": "check",
+      "px": 7.5,
+      "m": 0.07,
+      "depth": 11.0
+     }
+    ]
+   }
   },
   "IMG_2690.jpg": {
    "image": [
     1200,
     1600
    ],
+   "points": [
+    {
+     "pixel": [
+      183,
+      1130
+     ],
+     "ref": "world:-156.828,1.277,41.283",
+     "use": "control",
+     "note": "east end of the raised recess"
+    },
+    {
+     "pixel": [
+      318,
+      933
+     ],
+     "ref": "world:-157.659,1.277,41.884",
+     "use": "check",
+     "note": "foot of the door block, east corner"
+    },
+    {
+     "pixel": [
+      350,
+      903
+     ],
+     "ref": "world:-157.772,1.277,41.948",
+     "use": "control",
+     "note": "double door, east foot"
+    },
+    {
+     "pixel": [
+      493,
+      765
+     ],
+     "ref": "world:-159.153,1.277,42.736",
+     "use": "control",
+     "note": "double door, west foot"
+    },
+    {
+     "pixel": [
+      313,
+      45
+     ],
+     "ref": "world:-157.772,3.337,41.948",
+     "use": "check",
+     "note": "double door, east head"
+    },
+    {
+     "pixel": [
+      490,
+      190
+     ],
+     "ref": "world:-159.153,3.337,42.736",
+     "use": "control",
+     "note": "double door, west head"
+    },
+    {
+     "pixel": [
+      498,
+      755
+     ],
+     "ref": "world:-159.292,1.277,42.816",
+     "use": "control",
+     "note": "foot of the door block, west corner"
+    },
+    {
+     "pixel": [
+      567,
+      708
+     ],
+     "ref": "world:-160.137,1.277,43.171",
+     "use": "check",
+     "note": "west end of the raised recess"
+    },
+    {
+     "pixel": [
+      595,
+      288
+     ],
+     "ref": "world:-160.780,3.247,43.538",
+     "use": "control",
+     "note": "window opening, east head"
+    },
+    {
+     "pixel": [
+      621,
+      303
+     ],
+     "ref": "world:-161.527,3.247,43.964",
+     "use": "control",
+     "note": "window opening, west head"
+    },
+    {
+     "pixel": [
+      627,
+      662
+     ],
+     "ref": "world:-161.874,1.167,44.162",
+     "use": "check",
+     "note": "foot of the wall at the west arch"
+    },
+    {
+     "pixel": [
+      1075,
+      684
+     ],
+     "ref": "world:-163.262,1.167,41.730",
+     "use": "control",
+     "note": "foot of the wall at the west arch"
+    },
+    {
+     "pixel": [
+      712,
+      810
+     ],
+     "ref": "world:-159.491,1.167,41.881",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      1047,
+      832
+     ],
+     "ref": "world:-160.086,1.167,40.839",
+     "use": "check",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      1157,
+      995
+     ],
+     "ref": "world:-158.853,1.167,40.136",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      687,
+      953
+     ],
+     "ref": "world:-158.258,1.167,41.178",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      963,
+      390
+     ],
+     "ref": "building:6265201UF1366N_part3:35:corner",
+     "use": "check",
+     "note": "OUTSIDE LANDMARK: registry corner of the north house beside the 36/34 gates; the arris left of the name tiles is taken as this corner (likely, not certain)"
+    }
+   ],
    "initial": {
-    "x": -156.41,
-    "y": 2.72,
-    "z": 38.4,
-    "yaw": 236,
-    "pitch": -20,
-    "roll": 0,
-    "f": 1300
+    "x": -155.75562371853968,
+    "y": 2.4728230340869364,
+    "z": 39.4975977441376,
+    "yaw": -128.22808127043194,
+    "pitch": -16.008551911819612,
+    "roll": -1.1990297397136183,
+    "f": 1221.2712282079458
    },
-   "initialBasis": "hand-set from the photo content in the walkway frame (data/elena_walkway.json); not solved from matched points, so renders only resemble the photo"
+   "initialBasis": "starting pose from the joint solution of twelve Elena walkway photos (docs/reviews/elena-walkway-standard/README.md)",
+   "pointsBasis": "world points are the built walkway's own corners in data/elena_walkway.json, which stand on the registry strip: they test size and shape, not map position. Only the outside landmarks test the map.",
+   "solved": {
+    "pose": {
+     "x": -155.776,
+     "y": 2.467,
+     "z": 39.53,
+     "yaw": 231.925,
+     "pitch": -16.168,
+     "roll": 1.13,
+     "f": 1202.26
+    },
+    "sigma": {
+     "x": 0.106,
+     "y": 0.122,
+     "z": 0.12,
+     "f": 22.994,
+     "yaw": 1.279,
+     "pitch": 1.271,
+     "roll": 1.411
+    },
+    "rmsControlPx": 3.98,
+    "rmsCheckPx": 9.74,
+    "rmsCheckM": 0.04,
+    "residuals": [
+     {
+      "ref": "world:-156.828,1.277,41.283",
+      "use": "control",
+      "px": 4.6,
+      "m": 0.01,
+      "depth": 2.2
+     },
+     {
+      "ref": "world:-157.659,1.277,41.884",
+      "use": "check",
+      "px": 20.8,
+      "m": 0.05,
+      "depth": 3.1
+     },
+     {
+      "ref": "world:-157.772,1.277,41.948",
+      "use": "control",
+      "px": 1.6,
+      "m": 0.0,
+      "depth": 3.3
+     },
+     {
+      "ref": "world:-159.153,1.277,42.736",
+      "use": "control",
+      "px": 5.4,
+      "m": 0.02,
+      "depth": 4.8
+     },
+     {
+      "ref": "world:-157.772,3.337,41.948",
+      "use": "check",
+      "px": 3.8,
+      "m": 0.01,
+      "depth": 2.7
+     },
+     {
+      "ref": "world:-159.153,3.337,42.736",
+      "use": "control",
+      "px": 4.0,
+      "m": 0.01,
+      "depth": 4.2
+     },
+     {
+      "ref": "world:-159.292,1.277,42.816",
+      "use": "control",
+      "px": 4.0,
+      "m": 0.02,
+      "depth": 4.9
+     },
+     {
+      "ref": "world:-160.137,1.277,43.171",
+      "use": "check",
+      "px": 1.9,
+      "m": 0.01,
+      "depth": 5.8
+     },
+     {
+      "ref": "world:-160.780,3.247,43.538",
+      "use": "control",
+      "px": 1.6,
+      "m": 0.01,
+      "depth": 5.9
+     },
+     {
+      "ref": "world:-161.527,3.247,43.964",
+      "use": "control",
+      "px": 4.4,
+      "m": 0.02,
+      "depth": 6.8
+     },
+     {
+      "ref": "world:-161.874,1.167,44.162",
+      "use": "check",
+      "px": 6.5,
+      "m": 0.04,
+      "depth": 7.7
+     },
+     {
+      "ref": "world:-163.262,1.167,41.730",
+      "use": "control",
+      "px": 1.4,
+      "m": 0.01,
+      "depth": 7.3
+     },
+     {
+      "ref": "world:-159.491,1.167,41.881",
+      "use": "control",
+      "px": 3.9,
+      "m": 0.01,
+      "depth": 4.6
+     },
+     {
+      "ref": "world:-160.086,1.167,40.839",
+      "use": "check",
+      "px": 2.8,
+      "m": 0.01,
+      "depth": 4.4
+     },
+     {
+      "ref": "world:-158.853,1.167,40.136",
+      "use": "control",
+      "px": 1.5,
+      "m": 0.0,
+      "depth": 3.0
+     },
+     {
+      "ref": "world:-158.258,1.167,41.178",
+      "use": "control",
+      "px": 6.9,
+      "m": 0.02,
+      "depth": 3.2
+     },
+     {
+      "ref": "building:6265201UF1366N_part3:35:corner",
+      "use": "check",
+      "px": 8.3,
+      "m": 0.08,
+      "depth": 11.7
+     }
+    ]
+   }
   },
   "IMG_2456.jpg": {
    "image": [
@@ -5043,6 +7355,1838 @@
     0.15
    ],
    "heightPriorBasis": "eye 1.6 m over the lawn and deck, 0.02-0.1 m in the laser survey"
+  },
+  "IMG_2255.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      365,
+      920
+     ],
+     "ref": "world:-159.491,1.167,41.881",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      688,
+      905
+     ],
+     "ref": "world:-160.086,1.167,40.839",
+     "use": "check",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      775,
+      1043
+     ],
+     "ref": "world:-158.853,1.167,40.136",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      340,
+      1070
+     ],
+     "ref": "world:-158.258,1.167,41.178",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      1143,
+      1028
+     ],
+     "ref": "world:-159.052,1.277,39.201",
+     "use": "check",
+     "note": "foot of the door block, east corner"
+    },
+    {
+     "pixel": [
+      1100,
+      998
+     ],
+     "ref": "world:-159.243,1.277,39.310",
+     "use": "control",
+     "note": "double door, east foot"
+    },
+    {
+     "pixel": [
+      892,
+      863
+     ],
+     "ref": "world:-160.624,1.277,40.098",
+     "use": "control",
+     "note": "double door, west foot"
+    },
+    {
+     "pixel": [
+      1147,
+      223
+     ],
+     "ref": "world:-159.243,3.337,39.310",
+     "use": "check",
+     "note": "double door, east head"
+    },
+    {
+     "pixel": [
+      908,
+      338
+     ],
+     "ref": "world:-160.624,3.337,40.098",
+     "use": "control",
+     "note": "double door, west head"
+    },
+    {
+     "pixel": [
+      878,
+      857
+     ],
+     "ref": "world:-160.806,1.277,40.203",
+     "use": "control",
+     "note": "foot of the door block, west corner"
+    },
+    {
+     "pixel": [
+      790,
+      812
+     ],
+     "ref": "world:-161.525,1.277,40.739",
+     "use": "check",
+     "note": "west end of the raised recess"
+    },
+    {
+     "pixel": [
+      135,
+      890
+     ],
+     "ref": "world:-159.292,1.277,42.816",
+     "use": "control",
+     "note": "foot of the door block, west corner"
+    },
+    {
+     "pixel": [
+      130,
+      898
+     ],
+     "ref": "world:-159.153,1.277,42.736",
+     "use": "control",
+     "note": "double door, west foot"
+    },
+    {
+     "pixel": [
+      80,
+      330
+     ],
+     "ref": "world:-159.153,3.337,42.736",
+     "use": "check",
+     "note": "double door, west head"
+    },
+    {
+     "pixel": [
+      210,
+      835
+     ],
+     "ref": "world:-160.137,1.277,43.171",
+     "use": "control",
+     "note": "west end of the raised recess"
+    },
+    {
+     "pixel": [
+      278,
+      782
+     ],
+     "ref": "world:-161.874,1.167,44.162",
+     "use": "control",
+     "note": "foot of the wall at the west arch"
+    },
+    {
+     "pixel": [
+      700,
+      768
+     ],
+     "ref": "world:-163.262,1.167,41.730",
+     "use": "check",
+     "note": "foot of the wall at the west arch"
+    },
+    {
+     "pixel": [
+      760,
+      415
+     ],
+     "ref": "world:-162.141,3.247,41.091",
+     "use": "control",
+     "note": "window opening, east head"
+    },
+    {
+     "pixel": [
+      722,
+      432
+     ],
+     "ref": "world:-162.880,3.247,41.512",
+     "use": "control",
+     "note": "window opening, west head"
+    },
+    {
+     "pixel": [
+      757,
+      610
+     ],
+     "ref": "world:-162.141,2.237,41.091",
+     "use": "check",
+     "note": "window opening, east sill"
+    },
+    {
+     "pixel": [
+      722,
+      603
+     ],
+     "ref": "world:-162.880,2.237,41.512",
+     "use": "control",
+     "note": "window opening, west sill"
+    },
+    {
+     "pixel": [
+      210,
+      418
+     ],
+     "ref": "world:-160.780,3.247,43.538",
+     "use": "control",
+     "note": "window opening, east head"
+    },
+    {
+     "pixel": [
+      237,
+      435
+     ],
+     "ref": "world:-161.527,3.247,43.964",
+     "use": "check",
+     "note": "window opening, west head"
+    },
+    {
+     "pixel": [
+      222,
+      622
+     ],
+     "ref": "world:-160.780,2.237,43.538",
+     "use": "control",
+     "note": "window opening, east sill"
+    },
+    {
+     "pixel": [
+      250,
+      612
+     ],
+     "ref": "world:-161.527,2.237,43.964",
+     "use": "control",
+     "note": "window opening, west sill"
+    },
+    {
+     "pixel": [
+      584,
+      520
+     ],
+     "ref": "building:6265201UF1366N_part3:35:corner",
+     "use": "check",
+     "note": "OUTSIDE LANDMARK: registry corner of the north house beside the 36/34 gates; the arris left of the name tiles is taken as this corner (likely, not certain)"
+    }
+   ],
+   "initial": {
+    "x": -155.6976879196969,
+    "y": 2.4933973444913997,
+    "z": 39.33395255794959,
+    "yaw": -112.71033186620048,
+    "pitch": -10.889860492136146,
+    "roll": 0.8482662697088781,
+    "f": 1217.7593206758
+   },
+   "initialBasis": "starting pose from the joint solution of twelve Elena walkway photos (docs/reviews/elena-walkway-standard/README.md)",
+   "pointsBasis": "world points are the built walkway's own corners in data/elena_walkway.json, which stand on the registry strip: they test size and shape, not map position. Only the outside landmarks test the map.",
+   "solved": {
+    "pose": {
+     "x": -155.792,
+     "y": 2.499,
+     "z": 39.37,
+     "yaw": 247.29,
+     "pitch": -11.23,
+     "roll": -0.879,
+     "f": 1191.538
+    },
+    "sigma": {
+     "x": 0.278,
+     "y": 0.121,
+     "z": 0.159,
+     "f": 72.721,
+     "yaw": 1.113,
+     "pitch": 1.132,
+     "roll": 0.946
+    },
+    "rmsControlPx": 4.33,
+    "rmsCheckPx": 7.81,
+    "rmsCheckM": 0.04,
+    "residuals": [
+     {
+      "ref": "world:-159.491,1.167,41.881",
+      "use": "control",
+      "px": 5.1,
+      "m": 0.02,
+      "depth": 4.6
+     },
+     {
+      "ref": "world:-160.086,1.167,40.839",
+      "use": "check",
+      "px": 9.8,
+      "m": 0.04,
+      "depth": 4.7
+     },
+     {
+      "ref": "world:-158.853,1.167,40.136",
+      "use": "control",
+      "px": 5.4,
+      "m": 0.01,
+      "depth": 3.3
+     },
+     {
+      "ref": "world:-158.258,1.167,41.178",
+      "use": "control",
+      "px": 8.3,
+      "m": 0.02,
+      "depth": 3.2
+     },
+     {
+      "ref": "world:-159.052,1.277,39.201",
+      "use": "check",
+      "px": 2.4,
+      "m": 0.01,
+      "depth": 3.1
+     },
+     {
+      "ref": "world:-159.243,1.277,39.310",
+      "use": "control",
+      "px": 3.0,
+      "m": 0.01,
+      "depth": 3.3
+     },
+     {
+      "ref": "world:-160.624,1.277,40.098",
+      "use": "control",
+      "px": 0.2,
+      "m": 0.0,
+      "depth": 4.9
+     },
+     {
+      "ref": "world:-159.243,3.337,39.310",
+      "use": "check",
+      "px": 16.2,
+      "m": 0.04,
+      "depth": 2.9
+     },
+     {
+      "ref": "world:-160.624,3.337,40.098",
+      "use": "control",
+      "px": 6.6,
+      "m": 0.02,
+      "depth": 4.5
+     },
+     {
+      "ref": "world:-160.806,1.277,40.203",
+      "use": "control",
+      "px": 7.3,
+      "m": 0.03,
+      "depth": 5.1
+     },
+     {
+      "ref": "world:-161.525,1.277,40.739",
+      "use": "check",
+      "px": 1.8,
+      "m": 0.01,
+      "depth": 5.9
+     },
+     {
+      "ref": "world:-159.292,1.277,42.816",
+      "use": "control",
+      "px": 5.8,
+      "m": 0.02,
+      "depth": 4.7
+     },
+     {
+      "ref": "world:-159.153,1.277,42.736",
+      "use": "control",
+      "px": 1.9,
+      "m": 0.01,
+      "depth": 4.6
+     },
+     {
+      "ref": "world:-159.153,3.337,42.736",
+      "use": "check",
+      "px": 6.9,
+      "m": 0.02,
+      "depth": 4.2
+     },
+     {
+      "ref": "world:-160.137,1.277,43.171",
+      "use": "control",
+      "px": 2.2,
+      "m": 0.01,
+      "depth": 5.6
+     },
+     {
+      "ref": "world:-161.874,1.167,44.162",
+      "use": "control",
+      "px": 4.2,
+      "m": 0.03,
+      "depth": 7.6
+     },
+     {
+      "ref": "world:-163.262,1.167,41.730",
+      "use": "check",
+      "px": 6.2,
+      "m": 0.04,
+      "depth": 7.9
+     },
+     {
+      "ref": "world:-162.141,3.247,41.091",
+      "use": "control",
+      "px": 1.4,
+      "m": 0.01,
+      "depth": 6.3
+     },
+     {
+      "ref": "world:-162.880,3.247,41.512",
+      "use": "control",
+      "px": 1.3,
+      "m": 0.01,
+      "depth": 7.1
+     },
+     {
+      "ref": "world:-162.141,2.237,41.091",
+      "use": "check",
+      "px": 0.5,
+      "m": 0.0,
+      "depth": 6.4
+     },
+     {
+      "ref": "world:-162.880,2.237,41.512",
+      "use": "control",
+      "px": 2.4,
+      "m": 0.01,
+      "depth": 7.3
+     },
+     {
+      "ref": "world:-160.780,3.247,43.538",
+      "use": "control",
+      "px": 1.5,
+      "m": 0.01,
+      "depth": 5.9
+     },
+     {
+      "ref": "world:-161.527,3.247,43.964",
+      "use": "check",
+      "px": 1.9,
+      "m": 0.01,
+      "depth": 6.8
+     },
+     {
+      "ref": "world:-160.780,2.237,43.538",
+      "use": "control",
+      "px": 3.1,
+      "m": 0.02,
+      "depth": 6.1
+     },
+     {
+      "ref": "world:-161.527,2.237,43.964",
+      "use": "control",
+      "px": 2.9,
+      "m": 0.02,
+      "depth": 7.0
+     },
+     {
+      "ref": "building:6265201UF1366N_part3:35:corner",
+      "use": "check",
+      "px": 9.6,
+      "m": 0.1,
+      "depth": 12.6
+     }
+    ]
+   }
+  },
+  "IMG_2537.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      200,
+      78
+     ],
+     "ref": "world:-162.141,3.247,41.091",
+     "use": "control",
+     "note": "window opening, east head"
+    },
+    {
+     "pixel": [
+      235,
+      425
+     ],
+     "ref": "world:-162.141,2.237,41.091",
+     "use": "check",
+     "note": "window opening, east sill"
+    },
+    {
+     "pixel": [
+      150,
+      628
+     ],
+     "ref": "world:-162.480,1.527,41.284",
+     "use": "control",
+     "note": "service hatch N west, corner"
+    },
+    {
+     "pixel": [
+      243,
+      632
+     ],
+     "ref": "world:-162.193,1.527,41.121",
+     "use": "control",
+     "note": "service hatch N west, corner"
+    },
+    {
+     "pixel": [
+      248,
+      695
+     ],
+     "ref": "world:-162.193,1.277,41.121",
+     "use": "check",
+     "note": "service hatch N west, corner"
+    },
+    {
+     "pixel": [
+      158,
+      692
+     ],
+     "ref": "world:-162.480,1.277,41.284",
+     "use": "control",
+     "note": "service hatch N west, corner"
+    },
+    {
+     "pixel": [
+      457,
+      703
+     ],
+     "ref": "world:-161.525,1.277,40.739",
+     "use": "control",
+     "note": "west end of the raised recess"
+    },
+    {
+     "pixel": [
+      693,
+      698
+     ],
+     "ref": "world:-160.806,1.277,40.203",
+     "use": "check",
+     "note": "foot of the door block, west corner"
+    },
+    {
+     "pixel": [
+      752,
+      702
+     ],
+     "ref": "world:-160.624,1.277,40.098",
+     "use": "control",
+     "note": "double door, west foot"
+    },
+    {
+     "pixel": [
+      800,
+      72
+     ],
+     "ref": "world:-160.624,3.337,40.098",
+     "use": "control",
+     "note": "double door, west head"
+    },
+    {
+     "pixel": [
+      812,
+      828
+     ],
+     "ref": "world:-160.086,1.167,40.839",
+     "use": "check",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      232,
+      1318
+     ],
+     "ref": "world:-160.137,1.277,43.171",
+     "use": "control",
+     "note": "west end of the raised recess"
+    },
+    {
+     "pixel": [
+      828,
+      1388
+     ],
+     "ref": "world:-159.292,1.277,42.816",
+     "use": "control",
+     "note": "foot of the door block, west corner"
+    }
+   ],
+   "initial": {
+    "x": -158.98022569028788,
+    "y": 2.787757621275014,
+    "z": 44.07496833817336,
+    "yaw": -30.026535257916194,
+    "pitch": -24.437205161251338,
+    "roll": -1.2421918549126603,
+    "f": 1195.975291714988
+   },
+   "initialBasis": "starting pose from the joint solution of twelve Elena walkway photos (docs/reviews/elena-walkway-standard/README.md)",
+   "pointsBasis": "world points are the built walkway's own corners in data/elena_walkway.json, which stand on the registry strip: they test size and shape, not map position. Only the outside landmarks test the map.",
+   "solved": {
+    "pose": {
+     "x": -158.968,
+     "y": 2.815,
+     "z": 44.087,
+     "yaw": 330.005,
+     "pitch": -24.655,
+     "roll": 1.402,
+     "f": 1201.434
+    },
+    "sigma": {
+     "x": 0.109,
+     "y": 0.251,
+     "z": 0.106,
+     "f": 23.703,
+     "yaw": 1.922,
+     "pitch": 3.155,
+     "roll": 1.779
+    },
+    "rmsControlPx": 3.91,
+    "rmsCheckPx": 4.48,
+    "rmsCheckM": 0.01,
+    "residuals": [
+     {
+      "ref": "world:-162.141,3.247,41.091",
+      "use": "control",
+      "px": 3.8,
+      "m": 0.01,
+      "depth": 3.6
+     },
+     {
+      "ref": "world:-162.141,2.237,41.091",
+      "use": "check",
+      "px": 4.3,
+      "m": 0.01,
+      "depth": 4.0
+     },
+     {
+      "ref": "world:-162.480,1.527,41.284",
+      "use": "control",
+      "px": 1.9,
+      "m": 0.01,
+      "depth": 4.3
+     },
+     {
+      "ref": "world:-162.193,1.527,41.121",
+      "use": "control",
+      "px": 1.9,
+      "m": 0.01,
+      "depth": 4.3
+     },
+     {
+      "ref": "world:-162.193,1.277,41.121",
+      "use": "check",
+      "px": 2.7,
+      "m": 0.01,
+      "depth": 4.4
+     },
+     {
+      "ref": "world:-162.480,1.277,41.284",
+      "use": "control",
+      "px": 3.4,
+      "m": 0.01,
+      "depth": 4.4
+     },
+     {
+      "ref": "world:-161.525,1.277,40.739",
+      "use": "control",
+      "px": 1.0,
+      "m": 0.0,
+      "depth": 4.4
+     },
+     {
+      "ref": "world:-160.806,1.277,40.203",
+      "use": "check",
+      "px": 2.6,
+      "m": 0.01,
+      "depth": 4.5
+     },
+     {
+      "ref": "world:-160.624,1.277,40.098",
+      "use": "control",
+      "px": 1.7,
+      "m": 0.01,
+      "depth": 4.5
+     },
+     {
+      "ref": "world:-160.624,3.337,40.098",
+      "use": "control",
+      "px": 6.6,
+      "m": 0.02,
+      "depth": 3.7
+     },
+     {
+      "ref": "world:-160.086,1.167,40.839",
+      "use": "check",
+      "px": 6.9,
+      "m": 0.02,
+      "depth": 3.8
+     },
+     {
+      "ref": "world:-160.137,1.277,43.171",
+      "use": "control",
+      "px": 5.9,
+      "m": 0.01,
+      "depth": 1.9
+     },
+     {
+      "ref": "world:-159.292,1.277,42.816",
+      "use": "control",
+      "px": 4.7,
+      "m": 0.01,
+      "depth": 1.8
+     }
+    ]
+   }
+  },
+  "IMG_2203.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      523,
+      1422
+     ],
+     "ref": "world:-158.258,1.167,41.178",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      865,
+      1097
+     ],
+     "ref": "world:-156.828,1.277,41.283",
+     "use": "check",
+     "note": "east end of the raised recess"
+    },
+    {
+     "pixel": [
+      997,
+      1337
+     ],
+     "ref": "world:-157.659,1.277,41.884",
+     "use": "control",
+     "note": "foot of the door block, east corner"
+    },
+    {
+     "pixel": [
+      1000,
+      1365
+     ],
+     "ref": "world:-157.772,1.277,41.948",
+     "use": "control",
+     "note": "double door, east foot"
+    },
+    {
+     "pixel": [
+      210,
+      897
+     ],
+     "ref": "world:-156.070,1.167,37.627",
+     "use": "check",
+     "note": "foot of the wall at the east arch"
+    },
+    {
+     "pixel": [
+      782,
+      905
+     ],
+     "ref": "world:-154.683,1.167,40.059",
+     "use": "control",
+     "note": "foot of the wall at the east arch"
+    },
+    {
+     "pixel": [
+      447,
+      1010
+     ],
+     "ref": "world:-156.611,1.167,39.605",
+     "use": "control",
+     "note": "top of the ramp, south"
+    },
+    {
+     "pixel": [
+      130,
+      862
+     ],
+     "ref": "world:-156.826,1.537,38.058",
+     "use": "check",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      160,
+      852
+     ],
+     "ref": "world:-156.548,1.537,37.899",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      163,
+      915
+     ],
+     "ref": "world:-156.548,1.277,37.899",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      133,
+      922
+     ],
+     "ref": "world:-156.826,1.277,38.058",
+     "use": "check",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      143,
+      577
+     ],
+     "ref": "world:-156.505,2.717,37.875",
+     "use": "control",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      143,
+      610
+     ],
+     "ref": "world:-156.505,2.577,37.875",
+     "use": "control",
+     "note": "street sign corner"
+    }
+   ],
+   "initial": {
+    "x": -159.89714515741815,
+    "y": 2.763390193089667,
+    "z": 42.44648191594009,
+    "yaw": 56.647051654521334,
+    "pitch": -10.892236657343464,
+    "roll": 0.499820952189991,
+    "f": 1225.6647087026313
+   },
+   "initialBasis": "starting pose from the joint solution of twelve Elena walkway photos (docs/reviews/elena-walkway-standard/README.md)",
+   "pointsBasis": "world points are the built walkway's own corners in data/elena_walkway.json, which stand on the registry strip: they test size and shape, not map position. Only the outside landmarks test the map.",
+   "solved": {
+    "pose": {
+     "x": -159.825,
+     "y": 2.704,
+     "z": 42.404,
+     "yaw": 56.68,
+     "pitch": -10.32,
+     "roll": -0.423,
+     "f": 1201.303
+    },
+    "sigma": {
+     "x": 0.31,
+     "y": 0.271,
+     "z": 0.161,
+     "f": 93.011,
+     "yaw": 1.823,
+     "pitch": 2.529,
+     "roll": 1.807
+    },
+    "rmsControlPx": 7.35,
+    "rmsCheckPx": 7.0,
+    "rmsCheckM": 0.03,
+    "residuals": [
+     {
+      "ref": "world:-158.258,1.167,41.178",
+      "use": "control",
+      "px": 7.5,
+      "m": 0.01,
+      "depth": 2.2
+     },
+     {
+      "ref": "world:-156.828,1.277,41.283",
+      "use": "check",
+      "px": 9.1,
+      "m": 0.03,
+      "depth": 3.3
+     },
+     {
+      "ref": "world:-157.659,1.277,41.884",
+      "use": "control",
+      "px": 7.0,
+      "m": 0.01,
+      "depth": 2.3
+     },
+     {
+      "ref": "world:-157.772,1.277,41.948",
+      "use": "control",
+      "px": 16.3,
+      "m": 0.03,
+      "depth": 2.2
+     },
+     {
+      "ref": "world:-156.070,1.167,37.627",
+      "use": "check",
+      "px": 3.0,
+      "m": 0.01,
+      "depth": 5.9
+     },
+     {
+      "ref": "world:-154.683,1.167,40.059",
+      "use": "control",
+      "px": 1.2,
+      "m": 0.01,
+      "depth": 5.8
+     },
+     {
+      "ref": "world:-156.611,1.167,39.605",
+      "use": "control",
+      "px": 4.1,
+      "m": 0.02,
+      "depth": 4.4
+     },
+     {
+      "ref": "world:-156.826,1.537,38.058",
+      "use": "check",
+      "px": 7.6,
+      "m": 0.03,
+      "depth": 5.0
+     },
+     {
+      "ref": "world:-156.548,1.537,37.899",
+      "use": "control",
+      "px": 1.9,
+      "m": 0.01,
+      "depth": 5.3
+     },
+     {
+      "ref": "world:-156.548,1.277,37.899",
+      "use": "control",
+      "px": 6.9,
+      "m": 0.03,
+      "depth": 5.4
+     },
+     {
+      "ref": "world:-156.826,1.277,38.058",
+      "use": "check",
+      "px": 6.8,
+      "m": 0.03,
+      "depth": 5.1
+     },
+     {
+      "ref": "world:-156.505,2.717,37.875",
+      "use": "control",
+      "px": 4.5,
+      "m": 0.02,
+      "depth": 5.2
+     },
+     {
+      "ref": "world:-156.505,2.577,37.875",
+      "use": "control",
+      "px": 5.1,
+      "m": 0.02,
+      "depth": 5.2
+     }
+    ]
+   }
+  },
+  "IMG_2538.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      523,
+      1207
+     ],
+     "ref": "world:-158.258,1.167,41.178",
+     "use": "control",
+     "note": "pebble mat corner"
+    },
+    {
+     "pixel": [
+      368,
+      718
+     ],
+     "ref": "world:-156.070,1.167,37.627",
+     "use": "check",
+     "note": "foot of the wall at the east arch"
+    },
+    {
+     "pixel": [
+      930,
+      733
+     ],
+     "ref": "world:-154.683,1.167,40.059",
+     "use": "control",
+     "note": "foot of the wall at the east arch"
+    },
+    {
+     "pixel": [
+      277,
+      682
+     ],
+     "ref": "world:-156.826,1.537,38.058",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      312,
+      672
+     ],
+     "ref": "world:-156.548,1.537,37.899",
+     "use": "check",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      317,
+      728
+     ],
+     "ref": "world:-156.548,1.277,37.899",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      284,
+      740
+     ],
+     "ref": "world:-156.826,1.277,38.058",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      118,
+      415
+     ],
+     "ref": "world:-157.512,2.717,38.450",
+     "use": "check",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      122,
+      455
+     ],
+     "ref": "world:-157.512,2.577,38.450",
+     "use": "control",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      283,
+      402
+     ],
+     "ref": "world:-156.505,2.717,37.875",
+     "use": "control",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      283,
+      432
+     ],
+     "ref": "world:-156.505,2.577,37.875",
+     "use": "check",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      557,
+      830
+     ],
+     "ref": "world:-156.611,1.167,39.605",
+     "use": "control",
+     "note": "top of the ramp, south"
+    },
+    {
+     "pixel": [
+      268,
+      815
+     ],
+     "ref": "world:-157.206,1.167,38.563",
+     "use": "control",
+     "note": "top of the ramp, north"
+    },
+    {
+     "pixel": [
+      930,
+      935
+     ],
+     "ref": "world:-156.828,1.277,41.283",
+     "use": "check",
+     "note": "east end of the raised recess"
+    },
+    {
+     "pixel": [
+      60,
+      875
+     ],
+     "ref": "world:-158.164,1.277,38.821",
+     "use": "control",
+     "note": "east end of the raised recess"
+    },
+    {
+     "pixel": [
+      1000,
+      1215
+     ],
+     "ref": "world:-157.772,1.277,41.948",
+     "use": "control",
+     "note": "double door, east foot"
+    }
+   ],
+   "initial": {
+    "x": -159.62040589206077,
+    "y": 2.74989254028948,
+    "z": 42.79694398730402,
+    "yaw": 45.28017040573559,
+    "pitch": -18.679916365946468,
+    "roll": 2.376024767919132,
+    "f": 1239.1001024188386
+   },
+   "initialBasis": "starting pose from the joint solution of twelve Elena walkway photos (docs/reviews/elena-walkway-standard/README.md)",
+   "pointsBasis": "world points are the built walkway's own corners in data/elena_walkway.json, which stand on the registry strip: they test size and shape, not map position. Only the outside landmarks test the map.",
+   "solved": {
+    "pose": {
+     "x": -159.545,
+     "y": 2.706,
+     "z": 42.72,
+     "yaw": 45.416,
+     "pitch": -18.636,
+     "roll": -2.282,
+     "f": 1203.005
+    },
+    "sigma": {
+     "x": 0.142,
+     "y": 0.179,
+     "z": 0.111,
+     "f": 23.508,
+     "yaw": 1.691,
+     "pitch": 1.911,
+     "roll": 1.692
+    },
+    "rmsControlPx": 5.51,
+    "rmsCheckPx": 5.42,
+    "rmsCheckM": 0.02,
+    "residuals": [
+     {
+      "ref": "world:-158.258,1.167,41.178",
+      "use": "control",
+      "px": 11.0,
+      "m": 0.02,
+      "depth": 2.4
+     },
+     {
+      "ref": "world:-156.070,1.167,37.627",
+      "use": "check",
+      "px": 1.2,
+      "m": 0.01,
+      "depth": 6.2
+     },
+     {
+      "ref": "world:-154.683,1.167,40.059",
+      "use": "control",
+      "px": 3.0,
+      "m": 0.01,
+      "depth": 5.5
+     },
+     {
+      "ref": "world:-156.826,1.537,38.058",
+      "use": "control",
+      "px": 5.0,
+      "m": 0.02,
+      "depth": 5.3
+     },
+     {
+      "ref": "world:-156.548,1.537,37.899",
+      "use": "check",
+      "px": 3.2,
+      "m": 0.01,
+      "depth": 5.6
+     },
+     {
+      "ref": "world:-156.548,1.277,37.899",
+      "use": "control",
+      "px": 3.7,
+      "m": 0.02,
+      "depth": 5.7
+     },
+     {
+      "ref": "world:-156.826,1.277,38.058",
+      "use": "control",
+      "px": 3.7,
+      "m": 0.02,
+      "depth": 5.4
+     },
+     {
+      "ref": "world:-157.512,2.717,38.450",
+      "use": "check",
+      "px": 7.1,
+      "m": 0.02,
+      "depth": 4.2
+     },
+     {
+      "ref": "world:-157.512,2.577,38.450",
+      "use": "control",
+      "px": 8.1,
+      "m": 0.03,
+      "depth": 4.3
+     },
+     {
+      "ref": "world:-156.505,2.717,37.875",
+      "use": "control",
+      "px": 2.0,
+      "m": 0.01,
+      "depth": 5.3
+     },
+     {
+      "ref": "world:-156.505,2.577,37.875",
+      "use": "check",
+      "px": 6.8,
+      "m": 0.03,
+      "depth": 5.3
+     },
+     {
+      "ref": "world:-156.611,1.167,39.605",
+      "use": "control",
+      "px": 4.4,
+      "m": 0.02,
+      "depth": 4.5
+     },
+     {
+      "ref": "world:-157.206,1.167,38.563",
+      "use": "control",
+      "px": 5.4,
+      "m": 0.02,
+      "depth": 4.8
+     },
+     {
+      "ref": "world:-156.828,1.277,41.283",
+      "use": "check",
+      "px": 6.2,
+      "m": 0.02,
+      "depth": 3.2
+     },
+     {
+      "ref": "world:-158.164,1.277,38.821",
+      "use": "control",
+      "px": 5.0,
+      "m": 0.02,
+      "depth": 4.0
+     },
+     {
+      "ref": "world:-157.772,1.277,41.948",
+      "use": "control",
+      "px": 3.0,
+      "m": 0.01,
+      "depth": 2.2
+     }
+    ]
+   }
+  },
+  "IMG_2806.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      409,
+      674
+     ],
+     "ref": "world:-156.826,1.537,38.058",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      486,
+      675
+     ],
+     "ref": "world:-156.548,1.537,37.899",
+     "use": "check",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      489,
+      737
+     ],
+     "ref": "world:-156.548,1.277,37.899",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      411,
+      735
+     ],
+     "ref": "world:-156.826,1.277,38.058",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      477,
+      339
+     ],
+     "ref": "world:-156.505,2.717,37.875",
+     "use": "check",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      477,
+      377
+     ],
+     "ref": "world:-156.505,2.577,37.875",
+     "use": "control",
+     "note": "street sign corner"
+    },
+    {
+     "pixel": [
+      429,
+      952
+     ],
+     "ref": "world:-155.387,1.034,38.906",
+     "use": "control",
+     "note": "step 2 edge at the ramp"
+    },
+    {
+     "pixel": [
+      434,
+      1000
+     ],
+     "ref": "world:-155.387,0.901,38.906",
+     "use": "check",
+     "note": "step 2 foot at the ramp"
+    },
+    {
+     "pixel": [
+      724,
+      440
+     ],
+     "ref": "world:-155.609,2.257,37.628",
+     "use": "control",
+     "note": "street arris of the north pier"
+    },
+    {
+     "pixel": [
+      748,
+      440
+     ],
+     "ref": "world:-155.587,2.257,37.535",
+     "use": "control",
+     "note": "pilaster arris, north pier"
+    },
+    {
+     "pixel": [
+      726,
+      638
+     ],
+     "ref": "world:-155.609,1.667,37.628",
+     "use": "check",
+     "note": "street arris of the north pier"
+    },
+    {
+     "pixel": [
+      737,
+      641
+     ],
+     "ref": "world:-155.534,1.667,37.649",
+     "use": "control",
+     "note": "plinth arris, north pier"
+    },
+    {
+     "pixel": [
+      741,
+      918
+     ],
+     "ref": "world:-155.534,0.767,37.649",
+     "use": "control",
+     "note": "plinth arris, north pier"
+    },
+    {
+     "pixel": [
+      763,
+      641
+     ],
+     "ref": "world:-155.512,1.667,37.556",
+     "use": "check",
+     "note": "pilaster plinth arris"
+    },
+    {
+     "pixel": [
+      768,
+      914
+     ],
+     "ref": "world:-155.512,0.767,37.556",
+     "use": "control",
+     "note": "pilaster plinth arris"
+    },
+    {
+     "pixel": [
+      904,
+      200
+     ],
+     "ref": "building:6265201UF1366N_part3:26:corner",
+     "use": "check",
+     "note": "OUTSIDE LANDMARK: registry corner where the house ends at the north-pool gateway, 10 m up the lane"
+    }
+   ],
+   "initial": {
+    "x": -152.66341502288486,
+    "y": 2.2520304643647977,
+    "z": 40.51719709774454,
+    "yaw": -50.89385554051069,
+    "pitch": -14.834762461466427,
+    "roll": 2.337731081470129,
+    "f": 1241.7705291106822
+   },
+   "initialBasis": "starting pose from the joint solution of twelve Elena walkway photos (docs/reviews/elena-walkway-standard/README.md)",
+   "pointsBasis": "world points are the built walkway's own corners in data/elena_walkway.json, which stand on the registry strip: they test size and shape, not map position. Only the outside landmarks test the map.",
+   "solved": {
+    "pose": {
+     "x": -152.946,
+     "y": 2.015,
+     "z": 40.366,
+     "yaw": 309.636,
+     "pitch": -12.612,
+     "roll": -2.087,
+     "f": 1201.537
+    },
+    "sigma": {
+     "x": 0.207,
+     "y": 0.318,
+     "z": 0.252,
+     "f": 24.014,
+     "yaw": 4.053,
+     "pitch": 4.429,
+     "roll": 2.303
+    },
+    "rmsControlPx": 5.36,
+    "rmsCheckPx": 19.28,
+    "rmsCheckM": 0.19,
+    "residuals": [
+     {
+      "ref": "world:-156.826,1.537,38.058",
+      "use": "control",
+      "px": 4.3,
+      "m": 0.02,
+      "depth": 4.5
+     },
+     {
+      "ref": "world:-156.548,1.537,37.899",
+      "use": "check",
+      "px": 4.5,
+      "m": 0.02,
+      "depth": 4.3
+     },
+     {
+      "ref": "world:-156.548,1.277,37.899",
+      "use": "control",
+      "px": 4.4,
+      "m": 0.02,
+      "depth": 4.4
+     },
+     {
+      "ref": "world:-156.826,1.277,38.058",
+      "use": "control",
+      "px": 4.3,
+      "m": 0.02,
+      "depth": 4.5
+     },
+     {
+      "ref": "world:-156.505,2.717,37.875",
+      "use": "check",
+      "px": 16.2,
+      "m": 0.06,
+      "depth": 4.1
+     },
+     {
+      "ref": "world:-156.505,2.577,37.875",
+      "use": "control",
+      "px": 11.4,
+      "m": 0.04,
+      "depth": 4.1
+     },
+     {
+      "ref": "world:-155.387,1.034,38.906",
+      "use": "control",
+      "px": 6.3,
+      "m": 0.02,
+      "depth": 3.0
+     },
+     {
+      "ref": "world:-155.387,0.901,38.906",
+      "use": "check",
+      "px": 3.6,
+      "m": 0.01,
+      "depth": 3.0
+     },
+     {
+      "ref": "world:-155.609,2.257,37.628",
+      "use": "control",
+      "px": 5.1,
+      "m": 0.02,
+      "depth": 3.7
+     },
+     {
+      "ref": "world:-155.587,2.257,37.535",
+      "use": "control",
+      "px": 4.8,
+      "m": 0.01,
+      "depth": 3.7
+     },
+     {
+      "ref": "world:-155.609,1.667,37.628",
+      "use": "check",
+      "px": 2.2,
+      "m": 0.01,
+      "depth": 3.8
+     },
+     {
+      "ref": "world:-155.534,1.667,37.649",
+      "use": "control",
+      "px": 0.5,
+      "m": 0.0,
+      "depth": 3.7
+     },
+     {
+      "ref": "world:-155.534,0.767,37.649",
+      "use": "control",
+      "px": 1.3,
+      "m": 0.0,
+      "depth": 3.9
+     },
+     {
+      "ref": "world:-155.512,1.667,37.556",
+      "use": "check",
+      "px": 1.9,
+      "m": 0.01,
+      "depth": 3.8
+     },
+     {
+      "ref": "world:-155.512,0.767,37.556",
+      "use": "control",
+      "px": 3.2,
+      "m": 0.01,
+      "depth": 3.9
+     },
+     {
+      "ref": "building:6265201UF1366N_part3:26:corner",
+      "use": "check",
+      "px": 43.9,
+      "m": 0.46,
+      "depth": 12.7
+     }
+    ]
+   }
+  },
+  "IMG_2974.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      400,
+      500
+     ],
+     "ref": "world:-155.609,2.257,37.628",
+     "use": "control",
+     "note": "street arris of the north pier"
+    },
+    {
+     "pixel": [
+      417,
+      843
+     ],
+     "ref": "world:-155.609,1.667,37.628",
+     "use": "check",
+     "note": "street arris of the north pier"
+    },
+    {
+     "pixel": [
+      446,
+      500
+     ],
+     "ref": "world:-155.587,2.257,37.535",
+     "use": "control",
+     "note": "pilaster arris, north pier"
+    },
+    {
+     "pixel": [
+      459,
+      832
+     ],
+     "ref": "world:-155.587,1.667,37.535",
+     "use": "control",
+     "note": "pilaster arris, north pier"
+    },
+    {
+     "pixel": [
+      481,
+      505
+     ],
+     "ref": "world:-155.746,2.257,37.257",
+     "use": "check",
+     "note": "outer edge of the pilaster"
+    },
+    {
+     "pixel": [
+      494,
+      798
+     ],
+     "ref": "world:-155.746,1.667,37.257",
+     "use": "control",
+     "note": "outer edge of the pilaster"
+    },
+    {
+     "pixel": [
+      438,
+      858
+     ],
+     "ref": "world:-155.534,1.667,37.649",
+     "use": "control",
+     "note": "plinth arris, north pier"
+    },
+    {
+     "pixel": [
+      468,
+      1320
+     ],
+     "ref": "world:-155.534,0.767,37.649",
+     "use": "check",
+     "note": "plinth arris, north pier"
+    },
+    {
+     "pixel": [
+      486,
+      850
+     ],
+     "ref": "world:-155.512,1.667,37.556",
+     "use": "control",
+     "note": "pilaster plinth arris"
+    },
+    {
+     "pixel": [
+      503,
+      1300
+     ],
+     "ref": "world:-155.512,0.767,37.556",
+     "use": "control",
+     "note": "pilaster plinth arris"
+    },
+    {
+     "pixel": [
+      518,
+      800
+     ],
+     "ref": "world:-155.698,1.667,37.230",
+     "use": "check",
+     "note": "outer edge of the pilaster plinth"
+    },
+    {
+     "pixel": [
+      6,
+      908
+     ],
+     "ref": "world:-156.548,1.537,37.899",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      12,
+      975
+     ],
+     "ref": "world:-156.548,1.277,37.899",
+     "use": "control",
+     "note": "service hatch N east, corner"
+    },
+    {
+     "pixel": [
+      597,
+      150
+     ],
+     "ref": "building:6265201UF1366N_part3:26:corner",
+     "use": "check",
+     "note": "OUTSIDE LANDMARK: registry corner where the house ends at the north-pool gateway, 10 m up the lane"
+    }
+   ],
+   "initial": {
+    "x": -154.06870934246177,
+    "y": 2.2476801664525485,
+    "z": 39.0778825539716,
+    "yaw": -35.942565646062626,
+    "pitch": -12.574850296480088,
+    "roll": 0.8811280089817816,
+    "f": 1145.381693747543
+   },
+   "initialBasis": "starting pose from the joint solution of twelve Elena walkway photos (docs/reviews/elena-walkway-standard/README.md)",
+   "pointsBasis": "world points are the built walkway's own corners in data/elena_walkway.json, which stand on the registry strip: they test size and shape, not map position. Only the outside landmarks test the map.",
+   "solved": {
+    "pose": {
+     "x": -154.115,
+     "y": 2.172,
+     "z": 39.102,
+     "yaw": 323.592,
+     "pitch": -11.624,
+     "roll": -1.024,
+     "f": 1201.718
+    },
+    "sigma": {
+     "x": 0.206,
+     "y": 0.398,
+     "z": 0.314,
+     "f": 24.031,
+     "yaw": 6.686,
+     "pitch": 10.589,
+     "roll": 2.769
+    },
+    "rmsControlPx": 13.3,
+    "rmsCheckPx": 16.05,
+    "rmsCheckM": 0.14,
+    "residuals": [
+     {
+      "ref": "world:-155.609,2.257,37.628",
+      "use": "control",
+      "px": 4.8,
+      "m": 0.01,
+      "depth": 2.0
+     },
+     {
+      "ref": "world:-155.609,1.667,37.628",
+      "use": "check",
+      "px": 3.9,
+      "m": 0.01,
+      "depth": 2.1
+     },
+     {
+      "ref": "world:-155.587,2.257,37.535",
+      "use": "control",
+      "px": 5.5,
+      "m": 0.01,
+      "depth": 2.1
+     },
+     {
+      "ref": "world:-155.587,1.667,37.535",
+      "use": "control",
+      "px": 6.3,
+      "m": 0.01,
+      "depth": 2.2
+     },
+     {
+      "ref": "world:-155.746,2.257,37.257",
+      "use": "check",
+      "px": 7.5,
+      "m": 0.01,
+      "depth": 2.4
+     },
+     {
+      "ref": "world:-155.746,1.667,37.257",
+      "use": "control",
+      "px": 4.5,
+      "m": 0.01,
+      "depth": 2.5
+     },
+     {
+      "ref": "world:-155.534,1.667,37.649",
+      "use": "control",
+      "px": 3.2,
+      "m": 0.01,
+      "depth": 2.1
+     },
+     {
+      "ref": "world:-155.534,0.767,37.649",
+      "use": "check",
+      "px": 7.9,
+      "m": 0.01,
+      "depth": 2.3
+     },
+     {
+      "ref": "world:-155.512,1.667,37.556",
+      "use": "control",
+      "px": 4.8,
+      "m": 0.01,
+      "depth": 2.1
+     },
+     {
+      "ref": "world:-155.512,0.767,37.556",
+      "use": "control",
+      "px": 1.5,
+      "m": 0.0,
+      "depth": 2.3
+     },
+     {
+      "ref": "world:-155.698,1.667,37.230",
+      "use": "check",
+      "px": 4.3,
+      "m": 0.01,
+      "depth": 2.5
+     },
+     {
+      "ref": "world:-156.548,1.537,37.899",
+      "use": "control",
+      "px": 32.0,
+      "m": 0.07,
+      "depth": 2.5
+     },
+     {
+      "ref": "world:-156.548,1.277,37.899",
+      "use": "control",
+      "px": 20.5,
+      "m": 0.04,
+      "depth": 2.5
+     },
+     {
+      "ref": "building:6265201UF1366N_part3:26:corner",
+      "use": "check",
+      "px": 33.7,
+      "m": 0.32,
+      "depth": 11.4
+     }
+    ]
+   }
   },
   "IMG_3169.jpg": {
    "image": [

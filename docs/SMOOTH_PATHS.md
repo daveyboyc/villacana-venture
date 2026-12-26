@@ -75,7 +75,7 @@ are `ground_plan_<area>.json:<surface id>`. World metres: x east, z south.
   edge gives way to the traced one; paved surfaces are meshes over it.
 - **edges** (`EDGES`): `none`, `kerb`, `brick-border` (flush, not solid), `planter-wall`, `wall`,
   `hedge`, `fence` (solid: collision and map walls). On a path an edge runs along `side` (`left` of the
-  direction of travel, `right` or `both`), over `span` metres if given; on an outline over vertices
+  direction of travel, `right` or `both`), over `span` metres if given, and only on the path's `line` of that index if given; on an outline over vertices
   `from`..`to`. `openings` leave gaps; edges with planting carry it on top in Show details; a hedge's `flowers`
   ({colour, perMetre}) dots it with blooms (the north pool's hibiscus). Clipped
   hedge leaves show with Show details, a plain hedge mass in Layout.

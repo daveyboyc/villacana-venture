@@ -375,7 +375,7 @@
     "openings": [],
     "planting": {"edges": [0, 1, 2, 3], "inset": 0.55, "kind": "hedge"},
     "evidence": ["IMG_2193.jpg", "IMG_2194.jpg", "IMG_2714.jpg", "IMG_2331.jpg"],
-    "trust": "Line moved up to 2 m toward the pool and on to the gate on 25 December 2026: IMG_2714 shows the wall starting flush beside the gate and curving along the path, and the aerial, registered to the pool, shows that path; good to about 0.8 m. Photo-supported: north patio behind a white rendered face and clipped hedge, with umbrella and north-row houses behind; the white face stops west of the grass opening visible in IMG_2194. Estimated: +0.6 m floor (top of the low-confidence survey 0.3-0.6 m; the laser survey reads 0.6 m behind the west end), 0.8 m wall top, 7.75 m visible face and bounded 1.9 m floor depth, approximately +-2 m placement against the aerial north courtyard gap and registry front. Ends/back are plain untraced floor cuts, not claimed enclosure walls; no stair or private gate is inferred.",
+    "trust": "Line moved up to 2 m toward the pool and on to the gate on 25 December 2026: IMG_2714 shows the wall starting flush beside the gate and curving along the path, and the aerial, registered to the pool, shows that path; good to about 0.8 m. Photo-supported: north patio behind a white rendered face and clipped hedge, with umbrella and north-row houses behind; the white face stops west of the stone-floored opening visible in IMG_2193 and IMG_2194. Estimated: +0.6 m floor (top of the low-confidence survey 0.3-0.6 m; the laser survey reads 0.6 m behind the west end), 0.8 m wall top, 7.75 m visible face and bounded 1.9 m floor depth, approximately +-2 m placement against the aerial north courtyard gap and registry front. Ends/back are plain untraced floor cuts, not claimed enclosure walls; no stair or private gate is inferred.",
     "ground": "survey"
    },
   {
@@ -489,7 +489,7 @@
       "overhang": 0.015
      }
     },
-    "outline": [[-139.79, 83.16], [-139.02, 85.27], [-138.2, 87.3], [-137.98, 88.34], [-138.91, 88.52], [-139.1, 87.58], [-139.91, 85.61], [-140.69, 83.49]],
+    "outline": [[-139.79, 83.16], [-139.02, 85.27], [-138.2, 87.3], [-138.01, 88.5], [-138.83, 88.87], [-139.1, 87.58], [-139.91, 85.61], [-140.69, 83.49]],
     "edges": [
      {
       "kind": "face",

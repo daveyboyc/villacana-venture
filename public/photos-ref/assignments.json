@@ -1,14 +1,14 @@
 {
  "version": 1,
- "inputDigest": "8a7b1286692a00d2fae1fbd1356f97de953a6f2d07b99956a74cbf7b94cbc362",
+ "inputDigest": "6964ef49f1755afd843f9105c42ee801a518c46673856906c4aec7e4ac11faa8",
  "summary": {
   "unplaced": 4,
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 723,
-  "photosCitedByModel": 312,
-  "modelFeaturesWithPhotoCitations": 438
+  "features": 728,
+  "photosCitedByModel": 330,
+  "modelFeaturesWithPhotoCitations": 443
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -566,7 +566,8 @@
    ],
    "citedBy": [
     "middle_pool.json:middle-pool-shower",
-    "raised_terraces.json:middle-pool-north-terrace"
+    "raised_terraces.json:middle-pool-north-terrace",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -607,7 +608,8 @@
    ],
    "citedBy": [
     "middle_pool.json:middle-pool-shower",
-    "raised_terraces.json:middle-pool-north-terrace"
+    "raised_terraces.json:middle-pool-north-terrace",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -1000,7 +1002,10 @@
    ],
    "citedBy": [
     "building:6265201UF1366N_part5",
-    "elena_gated_entry.json:elena-gated-entry"
+    "elena_gated_entry.json:elena-gated-entry",
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-court-kerbs",
+    "elena_walkway.json:elena-walkway-court-beds"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -1040,7 +1045,9 @@
    ],
    "citedBy": [
     "building:6265201UF1366N_part5",
-    "elena_gated_entry.json:elena-gated-entry"
+    "elena_gated_entry.json:elena-gated-entry",
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-east-bay-doors"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -2887,7 +2894,11 @@
     }
    ],
    "citedBy": [
-    "building:6265201UF1366N_part5"
+    "building:6265201UF1366N_part5",
+    "elena_walkway.json:elena-walkway-floor",
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-court-kerbs",
+    "elena_walkway.json:elena-walkway-court-beds"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -2930,7 +2941,9 @@
      "angleOffset": 24.6
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -153.0,
@@ -5004,7 +5017,9 @@
     "middle_pool_north.json:middle-pool-north-planter-cap",
     "middle_pool_north.json:middle-pool-north-white-steps",
     "raised_terraces.json:middle-pool-north-terrace",
-    "raised_terraces.json:middle-pool-nw-hedge-bed"
+    "raised_terraces.json:middle-pool-nw-hedge-bed",
+    "ground_plan_middle_pool.json:middle-pool-north-lawn",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "observed; geometry comparison pending",
    "camera": {
@@ -5476,7 +5491,9 @@
     }
    ],
    "citedBy": [
-    "raised_terraces.json:middle-pool-curved-hedge-patio"
+    "raised_terraces.json:middle-pool-curved-hedge-patio",
+    "ground_plan_middle_pool.json:middle-pool-north-lawn",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "observed; geometry comparison pending",
    "camera": {
@@ -7141,7 +7158,6 @@
    ],
    "citedBy": [
     "elena_walkway.json:elena-walkway-floor",
-    "elena_walkway.json:elena-walkway-steps-ramp",
     "elena_walkway.json:elena-walkway-wall-details"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
@@ -7200,9 +7216,7 @@
     }
    ],
    "citedBy": [
-    "elena_walkway.json:elena-walkway-floor",
-    "elena_walkway.json:elena-walkway-steps-ramp",
-    "elena_walkway.json:elena-walkway-wall-details"
+    "elena_walkway.json:elena-walkway-floor"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -7297,7 +7311,6 @@
     }
    ],
    "citedBy": [
-    "elena_walkway.json:elena-walkway-floor",
     "elena_walkway.json:elena-walkway-steps-ramp",
     "elena_walkway.json:elena-walkway-wall-details"
    ],
@@ -9147,7 +9160,10 @@
      "angleOffset": 15.2
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "ground_plan_middle_pool.json:middle-pool-north-lawn",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -116.6,
@@ -9673,9 +9689,9 @@
     }
    ],
    "citedBy": [
-    "elena_walkway.json:elena-walkway-floor",
     "elena_walkway.json:elena-walkway-steps-ramp",
-    "elena_walkway.json:elena-walkway-wall-details"
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-east-bay-doors"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -9721,7 +9737,8 @@
    "citedBy": [
     "elena_walkway.json:elena-walkway-floor",
     "elena_walkway.json:elena-walkway-steps-ramp",
-    "elena_walkway.json:elena-walkway-wall-details"
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-east-bay-doors"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -9766,8 +9783,9 @@
    ],
    "citedBy": [
     "elena_walkway.json:elena-walkway-floor",
-    "elena_walkway.json:elena-walkway-steps-ramp",
-    "elena_walkway.json:elena-walkway-wall-details"
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-court-kerbs",
+    "elena_walkway.json:elena-walkway-court-beds"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -9810,7 +9828,12 @@
      "angleOffset": 18.2
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-floor",
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-court-kerbs",
+    "elena_walkway.json:elena-walkway-court-beds"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -155.4,
@@ -9842,7 +9865,9 @@
      "angleOffset": 27.0
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -156.9,
@@ -9868,7 +9893,9 @@
      "angleOffset": 32.1
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -156.7,
@@ -10033,7 +10060,9 @@
      "angleOffset": 22.2
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -152.7,
@@ -10089,7 +10118,9 @@
      "angleOffset": 12.3
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -152.5,
@@ -15707,7 +15738,9 @@
     }
    ],
    "citedBy": [
-    "middle_pool.json:middle-pool-shower"
+    "middle_pool.json:middle-pool-shower",
+    "ground_plan_middle_pool.json:middle-pool-north-lawn",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -16105,9 +16138,9 @@
     }
    ],
    "citedBy": [
-    "elena_walkway.json:elena-walkway-floor",
     "elena_walkway.json:elena-walkway-steps-ramp",
-    "elena_walkway.json:elena-walkway-wall-details"
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-east-bay-doors"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -16152,8 +16185,10 @@
    ],
    "citedBy": [
     "elena_walkway.json:elena-walkway-floor",
-    "elena_walkway.json:elena-walkway-steps-ramp",
-    "elena_walkway.json:elena-walkway-wall-details"
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-east-bay-doors",
+    "elena_walkway.json:elena-walkway-court-kerbs",
+    "elena_walkway.json:elena-walkway-court-beds"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -16197,8 +16232,6 @@
     }
    ],
    "citedBy": [
-    "elena_walkway.json:elena-walkway-floor",
-    "elena_walkway.json:elena-walkway-steps-ramp",
     "elena_walkway.json:elena-walkway-wall-details"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
@@ -16242,7 +16275,9 @@
      "angleOffset": 33.9
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -157.2,
@@ -17118,7 +17153,9 @@
     }
    ],
    "citedBy": [
-    "raised_terraces.json:middle-pool-north-terrace"
+    "raised_terraces.json:middle-pool-north-terrace",
+    "ground_plan_middle_pool.json:middle-pool-north-lawn",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -19621,7 +19658,9 @@
      "angleOffset": 27.5
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -151.0,
@@ -19663,7 +19702,11 @@
      "angleOffset": 28.1
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-steps-ramp",
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-east-bay-doors"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -151.5,
@@ -19705,7 +19748,10 @@
      "angleOffset": 16.5
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-east-bay-doors"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -153.0,
@@ -19747,7 +19793,9 @@
      "angleOffset": 20.8
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-floor"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -153.7,
@@ -19789,7 +19837,9 @@
      "angleOffset": 24.0
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-floor"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -154.0,
@@ -19831,7 +19881,11 @@
      "angleOffset": 22.0
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-court-kerbs",
+    "elena_walkway.json:elena-walkway-court-beds"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -154.0,
@@ -19873,7 +19927,11 @@
      "angleOffset": 20.1
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details",
+    "elena_walkway.json:elena-walkway-court-kerbs",
+    "elena_walkway.json:elena-walkway-court-beds"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -153.7,
@@ -19905,7 +19963,9 @@
      "angleOffset": 18.6
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -153.5,
@@ -20457,7 +20517,9 @@
     }
    ],
    "inViewCandidates": [],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -151.2,
@@ -20499,7 +20561,9 @@
      "angleOffset": 22.1
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "elena_walkway.json:elena-walkway-wall-details"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -153.5,
