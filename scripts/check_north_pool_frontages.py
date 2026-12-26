@@ -26,7 +26,7 @@ s = json.loads((ROOT / 'public/map/skeleton.json').read_text())
 photos = {p['file'] for p in json.loads((ROOT / 'public/photos-ref/manifest.json').read_text())}
 houses = [b for b in s['buildings'] if b['floors'] > 0]
 lanes = s['boundaryReference']['roads']
-DETAIL_KEYS = ('furniture', 'awnings', 'climbers', 'arches', 'gates', 'showers', 'roofFixtures', 'hatches', 'covers', 'bollards', 'shrubs')
+DETAIL_KEYS = ('furniture', 'awnings', 'climbers', 'arches', 'frontDoors', 'gates', 'showers', 'roofFixtures', 'hatches', 'covers', 'bollards', 'shrubs')
 ids = [x['id'] for k in DETAIL_KEYS for x in d.get(k, [])]
 assert len(ids) == len(set(ids)), 'duplicate ids'
 KINDS = {'dining-set', 'bistro-set', 'armchair', 'loungers', 'side-table', 'parasol', 'wrapped-parasol', 'chiminea'}
@@ -55,6 +55,10 @@ for a in d['awnings']:
     assert not any(inside(*mid, b['ring']) for b in houses), f"{a['id']}: out points into the house"
 for c in d['climbers']:
     assert c.get('on') == 'patio-wall' or on_front(c['at']), f"{c['id']}: not on a registry front"
+for a in d['frontDoors']:
+    assert on_front(a['at']) and abs(math.hypot(*a['out']) - 1) < 0.01, f"{a['id']}: not on a registry front"
+    assert not any(inside(a['at'][0] + a['out'][0] * 0.3, a['at'][1] + a['out'][1] * 0.3, b['ring']) for b in houses), f"{a['id']}: out points into the house"
+    assert 0.8 <= a['width'] <= 2.6 and 1.9 <= a['height'] <= 2.7 and 0.1 <= a['rise'] < a['height'] / 2, a['id']
 for a in d['arches']:
     tol = 1.0 if a.get('style') == 'canopy' else 0.1  # a canopy's posts may stand off the walls
     assert on_front(a['from'], tol) and on_front(a['to'], tol), f"{a['id']}: ends are not at registry house corners"

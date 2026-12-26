@@ -1,7 +1,7 @@
 # Status
 
 Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the table in [ELENA_STANDARD.md](ELENA_STANDARD.md).
-Updated 25 December 2026. The coordinator is not scheduled yet.
+Updated 26 December 2026. The coordinator is not scheduled yet.
 
 ## Being worked on
 
@@ -17,12 +17,12 @@ Updated 25 December 2026. The coordinator is not scheduled yet.
 ## Next
 
 1. Note 2 below, the planting beside the tunnel's lane arch, with the hanging south house wall (`elena-lane-house-walls-hang`).
-2. Note 3, the enclosed patio: trial run in progress on `claude/elena-raised-patio`. #499 held only its photo notes.
-3. The rest of the Elena inventory.
+2. The rest of the Elena inventory.
 
 ## Answered by Dave
 
 - 25 December: a PR may merge with only the placement check red, under the limits in AGENTS.md (Merging).
+- 26 December: people use two pages, Base and Afterlight, and Base opens with details by default (#514).
 
 ## Notes
 
@@ -30,7 +30,7 @@ Updated 25 December 2026. The coordinator is not scheduled yet.
 |---|---|---|---|
 | 1 | `2026-12-19T19-20-30Z_elena-north_f070` | Looks like floating objects; should have solid corners | Closed: solid piers, and the walls beside the arch reach the ground. Verifier compared the same view, `after-note-1.jpg` in `docs/reviews/elena-walkway-standard/` |
 | 2 | `2026-12-19T19-20-47Z_elena-north_xs6b` | Missing planters and plants | Open, not started. Photos show kerbed shrub beds, climbers and white planters along that wall; next piece |
-| 3 | `2026-12-23T12-22-14Z_elena-north_9v5v` | Should be an enclosed patio, with large double doors from the ground where the windows are | Open |
+| 3 | `2026-12-23T12-22-14Z_elena-north_9v5v` | Should be an enclosed patio, with large double doors from the ground where the windows are | Built in #503, approved on the third check; estimated positions. Still open to the west (photo request `north-pool-gateway-patio-west`), and not in Afterlight yet. See run 1 in [RUN_LOG.md](RUN_LOG.md) |
 | 4 | `2026-12-23T12-33-41Z_elena-north_6gs1` | Sync test only | Closed, no change asked for |
 | 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Closed: the top rests on full piers and side walls. Verifier compared the same view, `after-note-5.jpg` |
 | 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | Answered by ELENA_STANDARD.md; open. The tunnel now corresponds; still missing around it: lantern by the arch, planting and climbers on both sides, window grilles |
@@ -44,6 +44,8 @@ Updated 25 December 2026. The coordinator is not scheduled yet.
 
 ## For Dave
 
+- How often the coordinator should run. Run 1 suggests one piece a day at most.
+- GitHub does not run `npm run test:layout`, so a fault it catches reached `main` with every check green (#504). Add it?
 - Pull requests nobody has touched for over two weeks, to close or revive: #108, #169, #184, #302, #322, #358, #366, #368,
   #371, #376.
 - 65 tasks in `data/build_queue.json` say "in progress". Those with no open branch or pull request should go back to open.
