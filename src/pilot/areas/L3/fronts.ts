@@ -267,7 +267,7 @@ function buildTerrace(kit: FrontKit, b: SkeletonBuilding, ground: number) {
 function buildTurret(kit: FrontKit, ground: number) {
   const r = turret.radius, [cx, cz] = turret.centre, rad = Math.PI / 180;
   const from = 33, to = 237, posts = turret.columns.map((a) => (a + 360) % 360).sort((a, b) => a - b);
-  const pier = 0.14 / r / rad;
+  const pier = 0.075 / r / rad;
   const at = (a: number, d: number, y: number) => new T.Vector3(cx + Math.sin(a * rad) * d, ground + y, cz - Math.cos(a * rad) * d);
   const bays = posts.map((p, i) => [p + pier, Math.min((posts[i + 1] ?? 999) - pier, 233)]).filter(([a, b]) => b - a > 8);
   const pos: number[] = [];
@@ -314,19 +314,19 @@ function buildTurret(kit: FrontKit, ground: number) {
   // Sill and eaves mouldings, and the top of the wall under the tiles.
   const start = (180 - to) * rad, sweep = (to - from) * rad;
   const ring = (y0: number, y1: number, d: number) => kit.put("white", new T.CylinderGeometry(r + d, r + d, y1 - y0, 60, 1, true, start, sweep).translate(cx, ground + (y0 + y1) / 2, cz));
-  for (const [y0, y1, d] of [[2.93, 3.0, 0.05], [3.0, 3.07, 0.09], [3.07, 3.19, 0.13], [5.3, 5.38, 0.05], [5.38, 5.6, 0.11]]) ring(y0, y1, d);
+  for (const [y0, y1, d] of [[2.93, 3.0, 0.05], [3.0, 3.07, 0.09], [3.07, 3.19, 0.13], [turret.wallTop - 0.28, turret.wallTop - 0.2, 0.05], [turret.wallTop - 0.2, turret.wallTop, 0.11]]) ring(y0, y1, d);
   for (const a of posts.filter((a) => a > from + 5 && a < to - 5)) for (const l of [turret.lower, turret.upper]) {
     const q = at(a, r - 0.06, 0);
     kit.on(new T.Matrix4().makeRotationY(-a * rad).setPosition(q.x, ground, q.z));
-    K.column(kit, 0, 0, [l.foot, l.spring + 0.02], 0.1);
+    K.column(kit, 0, 0, [l.foot, l.spring + 0.02], 0.085);
   }
   for (const bay of bays) for (const l of [turret.lower, turret.upper]) {
     const o = arch(bay, l), width = o.s[1];
     for (const i of [0, 1]) {
-      const mid = bay[0] + (bay[1] - bay[0]) * (0.25 + i * 0.5), q = at(mid, inner - 0.02, 0);
+      const j = 1 - i, mid = bay[0] + (bay[1] - bay[0]) * (0.25 + i * 0.5), q = at(mid, inner - 0.02, 0);
       // Each leaf stands square to the wall at its own middle, so the pair follows the curve.
-      kit.on(new T.Matrix4().makeRotationY(Math.PI - mid * rad).setPosition(q.x, ground, q.z).multiply(new T.Matrix4().makeTranslation(-width * (0.25 + i * 0.5), 0, 0)));
-      K.turretLeaf(kit, o, (width * i) / 2, (width * (i + 1)) / 2);
+      kit.on(new T.Matrix4().makeRotationY(Math.PI - mid * rad).setPosition(q.x, ground, q.z).multiply(new T.Matrix4().makeTranslation(-width * (0.25 + j * 0.5), 0, 0)));
+      K.turretLeaf(kit, o, (width * j) / 2, (width * (j + 1)) / 2);
     }
   }
   kit.on(new T.Matrix4());
@@ -341,10 +341,7 @@ export function frontObstacles(map: Skeleton): Vec2[][] {
   });
 }
 export const frontWalls = new Set(walls.map((w) => `${w.building}:${w.edge}`));
-export const frontAxes = (map: Skeleton, id: string) => {
-  const w = walls.find((x) => x.id === id)!;
-  return edge(map.buildings.find((b) => b.id === w.building)!, w.edge);
-};
+export const frontEdge = (map: Skeleton, building: string, i: number) => edge(map.buildings.find((b) => b.id === building)!, i);
 
 export function southFronts(map: Skeleton): T.Group {
   const all = new T.Group();

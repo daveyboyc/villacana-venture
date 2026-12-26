@@ -27,7 +27,7 @@ export const finishes: Record<Finish, T.MeshStandardMaterial> = {
   white: new T.MeshStandardMaterial({ color: 0xfff9ef, roughness: 0.94 }),
   timber: new T.MeshStandardMaterial({ color: 0x55331f, roughness: 0.66 }),
   louvre: new T.MeshStandardMaterial({ map: slats, roughness: 0.72 }),
-  glass: new T.MeshStandardMaterial({ color: 0x202a2d, roughness: 0.12, metalness: 0.1 }),
+  glass: new T.MeshStandardMaterial({ color: 0x2c2d2b, roughness: 0.2 }),
   iron: new T.MeshStandardMaterial({ color: 0x171717, roughness: 0.55 }),
   ironGreen: new T.MeshStandardMaterial({ color: 0x173a2c, roughness: 0.5 }),
   tile: new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: T.DoubleSide }),
@@ -142,6 +142,7 @@ function folded(kit: FrontKit, o: Opening, side: -1 | 1, width: number, face: nu
 export function joinery(kit: FrontKit, o: Opening, face: number, recess: number) {
   if (o.kind === "open") return;
   const z = face - recess, w = o.s[1] - o.s[0];
+  solid(kit, "dark", outline(o, o.s[0], o.s[1]), z - 0.065, 0.01); // the unlit room, where leaves meet
   if (o.kind === "shutters") for (let i = 0; i < o.leaves; i++) leaf(kit, o, o.s[0] + (w * i) / o.leaves, o.s[0] + (w * (i + 1)) / o.leaves, z);
   else if (o.kind === "half") {
     // One shutter leaf closed, the other folded back to show the glazed door (IMG_2645, IMG_2643).
@@ -261,6 +262,10 @@ export function tileRoof(kit: FrontKit, s: Range, eave: Range, ridge: Range) {
   }
   // Ridge tiles bedded in white, and the plastered board the eave rests on.
   kit.box("white", s, [ridge[1] - 0.02, ridge[1] + 0.09], [ridge[0] - 0.1, ridge[0] + 0.1]);
+  // The wall carried up under the slope, closing the roof at both ends.
+  const slope = (ridge[1] - eave[1]) / (eave[0] - ridge[0]), back = ridge[0] - 0.08, low = eave[1] - 0.3;
+  const gable = new T.Shape([new T.Vector2(0, low), new T.Vector2(-back, low), new T.Vector2(-back, ridge[1] - 0.02), new T.Vector2(-ridge[0], ridge[1] - 0.02), new T.Vector2(0, eave[1] + eave[0] * slope - 0.03)]);
+  kit.put("white", new T.ExtrudeGeometry(gable, { depth: s[1] - s[0] - 0.02, bevelEnabled: false }).rotateY(Math.PI / 2).translate(s[0] + 0.01, 0, 0));
   kit.box("white", [s[0] + 0.02, s[1] - 0.02], [eave[1] - 0.2, eave[1] - 0.045], [Math.min(0, eave[0] - 0.5), eave[0] - 0.1]);
 }
 /** Tiles fanned round part of a cone: [from, to] in radians, sin/cos axes set by `at`. */

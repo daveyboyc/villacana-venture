@@ -1,5 +1,6 @@
 import { borders } from "./planting";
 import { frontGround, frontMassing, frontObstacles, massingGeometry, southFronts } from "./fronts";
+import { frontPlanting, plantObstacles } from "./frontPlanting";
 import * as T from "three";
 import plan from "../../../../data/south_pool.json";
 import { approach } from "../../../../data/door_sills.json";
@@ -101,7 +102,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     if (south.apron(x, z)) return deckY;
     return inland(x, z) + (atPath(x, z) ? 0.028 : 0);
   }
-  const projections = frontObstacles(map);
+  const projections = [...frontObstacles(map), ...plantObstacles(map)];
   function walk(x: number, z: number) {
     if (!near(x, z)) return false;
     const [s, q] = local(x, z);
@@ -197,7 +198,7 @@ export function southGarden(map: Skeleton, inland: Height) {
       );
     // Upper floors at the photographed heights, one block of roof behind each front.
     add("arcade-upper", massingGeometry(massing.solids.slice(1), frontGround(host.id)), plaster).castShadow = true;
-    stage.add(southFronts(map));
+    stage.add(southFronts(map), frontPlanting(map, inland));
     stage.userData.layoutOnly = true;
     addSouthPoolPassage(stage);
     const arcadeGroup = stage.getObjectByName(SOUTH_POOL_PASSAGE.id)!;
