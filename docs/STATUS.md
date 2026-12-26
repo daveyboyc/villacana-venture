@@ -1,7 +1,7 @@
 # Status
 
 Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the table in [ELENA_STANDARD.md](ELENA_STANDARD.md).
-See the [Codex handover](CODEX_AFTERLIGHT_HANDOVER.md) for the restart checklist and active patrol coverage.
+See the [Codex handover](START_HERE.md) for the restart checklist and active patrol coverage.
 Updated 26 December 2026. The coordinator is not scheduled yet.
 
 ## Being worked on
@@ -25,8 +25,24 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 ## Next
 
 1. Check new notes, branches and draft claims first. Note 3 belongs to #523. Check note 6 against #523 and #526 before picking any work near the tunnel.
-2. If unclaimed, investigate the [middle pool west steps probe](CODEX_AFTERLIGHT_HANDOVER.md#a-reproducible-investigation-if-middle-pool-is-free) on current main. Separate the height discrepancy from the missed surface ray.
+2. If middle pool is free, reproduce one of the faults below. Start with the south window for visual work or the west steps for a patrol investigation.
 3. Otherwise follow the first unfinished, unclaimed area in [the standard](ELENA_STANDARD.md) under [the workflow](WORKFLOW.md).
+
+## Middle pool follow-ups
+
+The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/commit/1ebcf663e66f43af67c60f74ce4b430ca21b4a55) collected these review findings. Reproduce each on current main before accepting the suggested cause. Pick one piece at a time.
+
+| Piece | Where to check |
+|---|---|
+| White triangle over the south upper window | `middle-pool-south-west-fronts`, `u=6.95` in `MP1/frontPlan.ts`. Inspect the opening cut by `plate()` in `fronts.ts` before changing dimensions |
+| West door and capped strip by the corner | Check the overlap of `W2-lime` with the west front at `u=0.35–1.7` |
+| West lanterns, roof tiles, climber and exposed earth at the steps | IMG_2245, IMG_2679 and IMG_2680. Check the low wall, hedge and lawn |
+| North gate paving and wall taper | H15 near (−138.4, 82.6), IMG_2331 and IMG_2714. Compare `data/ground_plan_middle_pool.json` and `data/raised_terraces.json` |
+| North path end, bare strips and two plants | Around (−126, 82) to (−119, 83.5). Compare IMG_2505 and IMG_2679 |
+| Remaining inventory | Check the glass pool fence, north-west gate wall and hedge, bollard light, bin and north house fronts against current photos |
+| [West steps patrol probe](START_HERE.md#a-reproducible-investigation-if-middle-pool-is-free) | Reproduced on `716f5f3d`. Separate the height discrepancy from the missed surface ray |
+
+**Reference data warning.** On `716f5f3d`, `python3 scripts/test_photo_coverage.py` reports 55 requests in the public copy versus 82 in the request list. It also flags stale inputs. Check current requests and source photos directly.
 
 ## Answered by Dave
 

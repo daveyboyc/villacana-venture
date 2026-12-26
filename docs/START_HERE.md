@@ -6,9 +6,11 @@ Build the resort **one area at a time in [Afterlight](https://daveyboyc.github.i
 
 ## Paste into a fresh Codex session
 
-> Coordinate one Villacana Afterlight run from current origin/main. Read AGENTS.md, docs/CODEX_AFTERLIGHT_HANDOVER.md, docs/WORKFLOW.md, docs/ELENA_STANDARD.md, docs/STATUS.md and the lessons and last three entries of docs/RUN_LOG.md. Check play-notes, recent branches and open PRs including drafts. Report what changed since this snapshot. Resume only this workflow's claim or claim one unowned piece in a fresh worktree with a NOT BUILT draft PR. Use a builder and a fresh independent verifier. Follow the photo, placement, review and merge rules. Record the verdict, checks, remaining uncertainties and next action in the repo. Return the PR and a live Afterlight camera link once deployed.
+> Coordinate one Villacana Afterlight run from current origin/main. Read AGENTS.md, docs/START_HERE.md, docs/WORKFLOW.md, docs/ELENA_STANDARD.md, docs/STATUS.md and the lessons and last three entries of docs/RUN_LOG.md. Check play-notes, recent branches and open PRs including drafts. Report what changed since this snapshot. Resume only this workflow's claim or claim one unowned piece in a fresh worktree with a NOT BUILT draft PR. Use a builder and a fresh independent verifier. Follow the photo, placement, review and merge rules. Record the verdict, checks, remaining uncertainties and next action in the repo. Return the PR and a live Afterlight camera link once deployed.
 
 ## First five minutes
+
+Starting without a checkout? Run `git clone --single-branch --branch main https://github.com/daveyboyc/villacana-venture.git` and `cd villacana-venture`. This avoids fetching the large deployment branch. Use authenticated GitHub access for private branches and PRs. If the local main is stale, read the current rules with `git show origin/main:AGENTS.md` after fetching.
 
 [AGENTS.md](../AGENTS.md) sets current focus and merge rules. [WORKFLOW.md](WORKFLOW.md) governs selection and ownership over older handovers and pilot queues. [ELENA_STANDARD.md](ELENA_STANDARD.md) sets the order and quality bar. Cross-check its dated counts against [STATUS.md](STATUS.md), [RUN_LOG.md](RUN_LOG.md) and GitHub.
 
@@ -46,6 +48,20 @@ git ls-tree -r --name-only "$notes" feedback/play-notes/ | grep '/note.json$'
 
 Check the junction path and height-approval branches in STATUS before touching Cervantes. Six saved notes through `493929e2` were accounted for. Notes 1, 4 and 5 are closed, 2 is paused, 3 is owned above and 6 remains open around the tunnel lantern, planting, climbers and grilles. Check for overlap with Elena claims before taking it.
 
+## Where to look in the code
+
+| Under [src/pilot/](../src/pilot) | Area or responsibility |
+|---|---|
+| `areas/W1`, `S1` | Calle Elena, tunnel and Cervantes junction |
+| `areas/MP1`, `MP2`, `X3` | Middle pool, its frontage, Picasso and car park |
+| `areas/W2`, `E2`, `E1`, `D2` | Eva west and east, eastern walk and Dalí |
+| `areas/J2`, `L3`, `P2`, `B3` | Jorge, south pool, paseo and beach |
+| `scene/`, `render/materials/`, `camera/player.ts` | Construction and planting, surface appearance and camera movement |
+
+Planting uses a seeded sequence. Removing a draw in the middle can move plants elsewhere. Check the `checkpoint()` and `discardPlant()` patterns in [foliage.ts](../src/pilot/scene/foliage.ts) and compare nearby views after changes.
+
+This guide incorporates findings from the [unmerged handover at 1ebcf663](https://github.com/daveyboyc/villacana-venture/commit/1ebcf663e66f43af67c60f74ce4b430ca21b4a55). Its separate `afterlight_views.cjs` helper was absent from main at the snapshot. The commands below use the existing `pilot_shot.cjs`. Follow WORKFLOW for ownership even if a draft has been quiet.
+
 ## A reproducible investigation if middle pool is free
 
 On clean main at `716f5f3d`, the extra [MP1 route probe](../scripts/pilot_MP1_route.cjs) failed across a run of **905 samples**. This probe runs separately from the seven automated Afterlight walks. Compare [west steps](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP1) and [reverse](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP1R) with IMG_2331 and the level survey.
@@ -82,11 +98,12 @@ gh pr create --draft --base main --title "NOT BUILT · $piece"
 
 ## Run locally
 
-Use Node 22, Python 3.12 with Pillow and Playwright Chromium. The regular walk runner starts its own server. For the extra probe and screenshots keep Vite running in a separate shell in the same worktree.
+Use Node 22, Python 3.12 with Pillow and Playwright Chromium. For survey work also install `numpy rasterio pyproj matplotlib` and run `python3 scripts/lidar_check.py fetch`. The regular walk runner starts its own server. For the extra probe and screenshots keep Vite running in a separate shell in the same worktree.
 
 ```bash
 npm ci
-npx playwright install chromium
+python3 -m pip install Pillow==11.3.0
+npx playwright install --with-deps chromium
 npm run typecheck
 npm run build
 npm run test:layout
@@ -102,13 +119,15 @@ node scripts/pilot_shot.cjs "cam=H16&hud=0&q=performance" /tmp/H16.png 880 500 5
 node scripts/pilot_MP1_route.cjs
 ```
 
+For an exact camera use a query such as `cam=H16&t=midday&pose=-133.8,86.6,248,8`. Pose means east and south in metres, compass bearing and pitch in degrees. Check the reported camera position because a blocked pose falls back to the named start.
+
 For system Chromium set `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium` in each shell instead. The probe imports TypeScript directly and needs the dev server. [The walk runner](../scripts/check_afterlight_walks.cjs) covers Elena, joins, Eva, Jorge, south pool, paseo and beach. A pass covers sampled routes. Visual and placement review remain separate.
 
 **Patrol history.** [#471](https://github.com/daveyboyc/villacana-venture/pull/471) closed unmerged. Its eight routes, wall scan and replay target the older shared page. #470's Dalí fix belongs to that earlier Roam work. `npm run audit:shared` tests that local page. For future patrol work, port one check at a time against the active pilot's `groundY`, `walkable` and actual rendered surfaces. Reproduce failures at eye level before proposing repairs. Leave the old PR closed.
 
 ## Close the run
 
-1. Sync current `origin/main` before final checks. Regenerate derived references from source after relevant edits with `python3 scripts/assign_photo_map.py && python3 scripts/build_references.py`. Run `python3 scripts/check_placement_changes.py --base origin/main`, `python3 scripts/geometry_check.py --only source`, `python3 scripts/geometry_check.py --only scene --base origin/main` and the applicable browser tests above. Run layout locally even when GitHub is green.
+1. Sync current `origin/main` before final checks. If confidence changed, run `python3 scripts/build_confidence.py`. Regenerate derived references from source after relevant edits with `python3 scripts/assign_photo_map.py && python3 scripts/build_references.py`. Run `python3 scripts/check_placement_changes.py --base origin/main`, `python3 scripts/geometry_check.py --only source`, `python3 scripts/geometry_check.py --only scene --base origin/main` and the applicable browser tests above. Run layout locally even when GitHub is green.
 2. Update STATUS and RUN_LOG in the same PR, including failed attempts, review verdicts and what remains estimated. Mark ready after verification. Wait for all checks. Merge your own work into `main` only. Never force-push or push straight to main.
 3. Follow [AGENTS.md § Merging](../AGENTS.md#merging) exactly. The sole possible exception is `placement-evidence` failing only for unprovable position. Every other check must finish green, an independent non-builder must approve against full-size photos, and the PR must disclose the flags and uncertainty. Keep those features estimated or inferred with open discrepancies or requests where needed. This exception grants no placement approval.
 4. Confirm production deployed the merge and inspect the live camera. Give Dave `/afterlight?cam=…` and, if useful, `/base`. Label any `pr-<number>/` link as unfinished. Old page names redirect on the public site. The historical pilot branch does not publish production.

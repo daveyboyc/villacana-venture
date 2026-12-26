@@ -1,6 +1,6 @@
 # Villacana
 
-**Working on [Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight)?** Start with the [Codex handover](docs/CODEX_AFTERLIGHT_HANDOVER.md) and [current claims](docs/STATUS.md). Build one area at a time in Afterlight using the shapes and levels from [Base](https://daveyboyc.github.io/villacana-venture/base).
+**Working on [Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight)?** Start with the [Codex handover](docs/START_HERE.md) and [current claims](docs/STATUS.md). Build one area at a time in Afterlight using the shapes and levels from [Base](https://daveyboyc.github.io/villacana-venture/base).
 
 ## Base and Inspect
 

@@ -51,11 +51,12 @@ From run 1 (25 December 2026):
 
 - Dave asked for a restart point after other sessions changed the workflow. Reviewed main through #524
   (`716f5f3d`), the six notes through `493929e2`, claims #523, #525 and #526, and the closure of #471.
-- [Handover](CODEX_AFTERLIGHT_HANDOVER.md) and status reconciliation in #527. Documentation only.
+- [Handover](START_HERE.md) and status reconciliation in #527. Documentation only.
   No geometry, photo verdict or placement approval changed.
 - Checked public Afterlight H1, H16 and Base Layout responses. Captured H16 locally. Typecheck, the
   source gate (six known failures) and the Elena walk passed. The separate MP1 probe failed on the baseline.
-- From the draft at 22:58 to the write-up at 23:05 UTC. Browser checks took longest. A missed ray
+- Incorporated the unmerged handover at `1ebcf663` and reproduced its stale public photo report (55 vs 82 requests).
+- From the draft at 22:58 to the write-up at 23:07 UTC. Browser checks took longest. A missed ray
   reports `gap: 1`. The next free middle pool pair should identify the surface and check the step height
   against the survey before changing either the scene or the probe.
 
