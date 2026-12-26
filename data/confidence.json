@@ -617,10 +617,6 @@
       "level": "estimated",
       "why": "Wall and hedge between the steps and the gate clear in three photos; its line, length, depth and the end beside the steps are estimated to 0.3-0.5 m, not measured."
     },
-    "raised_terraces.json:middle-pool-curved-hedge-patio": {
-      "level": "inferred",
-      "why": "The wall is photographed, but where it stands is guessed (about 4 m): the photo GPS is off by 47 m."
-    },
     "elena_east_patios.json:elena-east-patios-pergola": {
       "level": "inferred",
       "why": "Only one beam edge shows over the wall; the pergola's size, posts and height are guessed."

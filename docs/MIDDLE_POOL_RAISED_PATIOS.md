@@ -11,10 +11,10 @@ raised-terrace geometry, blueprint, collision and Details planting.
   paving. It stands on the upper level, north-west of the lane, from the west planter
   to the gate (IMG_2333, 2711, 2712, 2245). Its soil/kerb top is +0.2 m over that ground (survey 0.1–0.3 m). Only the visible side
   gets a coped white face; the remaining cut ends are plain estimated floor ends.
-- IMG_2341 supplies a short curving hedge-patio face: +0.2 m floor and +0.4 m
-  wall. Its camera pin is ±47 m and does not locate the subject. A short
-  north-east courtyard fragment is an explicitly uncertain placement based on
-  the north-row house fronts and the aerial path/lawn band, not a surveyed trace.
+- IMG_2341 shows the north patio's own white wall and hedge from close by: the same two feathery trees,
+  bougainvillea and patio chairs stand behind that wall in IMG_2505 and IMG_2679. Its camera pin is ±47 m, so until
+  26 December 2026 it was built a second time as a "short curved hedge patio" near (-123, 80). IMG_2193 and IMG_2194
+  show lawn there, and the duplicate is removed.
 
 North patio position follows the aerial gap between the unchanged north-row
 registry front and the middle-pool deck. The southwest bed stood in the triangular

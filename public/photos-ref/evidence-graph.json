@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 725,
+  "features": 724,
   "photosCitedByModel": 313,
-  "modelFeaturesWithPhotoCitations": 440
+  "modelFeaturesWithPhotoCitations": 439
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -4825,7 +4825,8 @@
     "IMG_2193.jpg",
     "IMG_2194.jpg",
     "IMG_2714.jpg",
-    "IMG_2331.jpg"
+    "IMG_2331.jpg",
+    "IMG_2341.jpg"
    ]
   },
   {
@@ -4840,15 +4841,6 @@
     "IMG_2712.jpg",
     "IMG_2333.jpg",
     "IMG_2245.jpg"
-   ]
-  },
-  {
-   "id": "raised_terraces.json:middle-pool-curved-hedge-patio",
-   "name": "Middle pool · short uncertain curved hedge patio",
-   "kind": "reference feature",
-   "source": "authored photo/levels interpretation",
-   "evidence": [
-    "IMG_2341.jpg"
    ]
   },
   {
@@ -17757,7 +17749,7 @@
   },
   {
    "from": "photo:IMG_2341.jpg",
-   "to": "raised_terraces.json:middle-pool-curved-hedge-patio",
+   "to": "raised_terraces.json:middle-pool-north-terrace",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },

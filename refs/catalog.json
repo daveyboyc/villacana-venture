@@ -5440,7 +5440,7 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "raised_terraces.json:middle-pool-curved-hedge-patio",
+   "raised_terraces.json:middle-pool-north-terrace",
    "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "ground_plan_middle_pool.json:middle-pool-north-path"
   ],
@@ -5452,8 +5452,7 @@
   "looksAtFeatures": [
    "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "ground_plan_middle_pool.json:middle-pool-north-path",
-   "backdrop.json:aerial-trees",
-   "raised_terraces.json:middle-pool-curved-hedge-patio"
+   "backdrop.json:aerial-trees"
   ]
  },
  {
@@ -9143,7 +9142,6 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "raised_terraces.json:middle-pool-curved-hedge-patio",
    "ground_plan_middle_pool.json:middle-pool-north-path",
    "ground_plan_middle_pool.json:middle-pool-north-lawn"
   ]
