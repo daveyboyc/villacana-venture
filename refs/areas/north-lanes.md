@@ -323,6 +323,8 @@ The camera stood in or near this area. Check what the picture actually shows bef
 
 | Reference | Viewpoint | Use for | What it shows |
 | --- | --- | --- | --- |
+| [IMG_3169.jpg](../../public/photos-ref/IMG_3169.jpg) | not reviewed | not reviewed | IMG_3169 _Used by: raised_terraces.json:north-pool-gateway-patio, raised_terraces.json:north-pool-gateway-planter, ground_plan_north_pool.json:north-pool-lawn, ground_plan_north_pool.json:elena-gateway-approach-paving, ground_plan_north_pool.json:north-pool-patio-front-paving, plain_fronts.json:elena-gateway-bay, north_pool_frontages.json:station-folded-parasol, north_pool_frontages.json:gateway-patio-door-east, north_pool_frontages.json:gateway-patio-door-west, north_pool_frontages.json:np-bollard-east._ |
+| [IMG_3170.jpg](../../public/photos-ref/IMG_3170.jpg) | not reviewed | not reviewed | IMG_3170 _Used by: raised_terraces.json:north-pool-gateway-patio, raised_terraces.json:north-pool-gateway-planter, ground_plan_north_pool.json:elena-gateway-approach-paving, ground_plan_north_pool.json:north-pool-patio-front-paving, north_pool_frontages.json:gateway-patio-climber, north_pool_frontages.json:gateway-patio-door-east, north_pool_frontages.json:np-bollard-east._ |
 | [IMG_3146.jpg](../../public/photos-ref/IMG_3146.jpg) | not reviewed | not reviewed | IMG_3146 _Used by: lane_walls.json:juan-gris-middle-bed, lane_walls.json:juan-gris-alberto-west-wall, lane_walls.json:juan-gris-alberto-corner-bed, lane_walls.json:juan-gris-middle-west-bed, juan_gris_pergolas.json:juan-gris-pergola-middle, ground_plan_north_lanes.json:juan-gris-paving._ |
 | [IMG_3152.jpg](../../public/photos-ref/IMG_3152.jpg) | not reviewed | not reviewed | IMG_3152 _Used by: lane_walls.json:juan-gris-grille-bed, lane_walls.json:juan-gris-grille-patio-wall, lane_walls.json:juan-gris-grille-east-bed, juan_gris_pergolas.json:juan-gris-pergola-grille, juan_gris_pergolas.json:juan-gris-pergola-west, ground_plan_north_lanes.json:juan-gris-paving._ |
 | [IMG_3136.jpg](../../public/photos-ref/IMG_3136.jpg) | not reviewed | not reviewed | IMG_3136 _Used by: lane_walls.json:juan-gris-east-hedge, lane_walls.json:juan-gris-east-screen, lane_walls.json:juan-gris-east-low-wall, juan_gris_pergolas.json:juan-gris-pergola-east, ground_plan_north_lanes.json:juan-gris-paving._ |
@@ -343,5 +345,3 @@ The camera stood in or near this area. Check what the picture actually shows bef
 | [IMG_3159.jpg](../../public/photos-ref/IMG_3159.jpg) | not reviewed | not reviewed | IMG_3159 |
 | [IMG_3161.jpg](../../public/photos-ref/IMG_3161.jpg) | not reviewed | not reviewed | IMG_3161 |
 | [IMG_3162.jpg](../../public/photos-ref/IMG_3162.jpg) | not reviewed | not reviewed | IMG_3162 |
-| [IMG_3169.jpg](../../public/photos-ref/IMG_3169.jpg) | not reviewed | not reviewed | IMG_3169 |
-| [IMG_3170.jpg](../../public/photos-ref/IMG_3170.jpg) | not reviewed | not reviewed | IMG_3170 |
