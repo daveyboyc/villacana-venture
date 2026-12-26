@@ -28,7 +28,7 @@
    "box": [
     -178.0,
     31.5,
-    -164.0,
+    -168.0,
     38.5
    ],
    "facing": [
@@ -37,7 +37,7 @@
    ],
    "noPorches": true,
    "noOpenings": true,
-   "trust": "Next to the station the faces in view are plain white: the white parapet block at the left of IMG_2206, the parapet at the right of IMG_2207 and the tiled roof edge below the camera (IMG_2207, IMG_2208). No windows, doors or shutters show on them; the generated shutter window that filled the left of the IMG_2206 view is left off.",
+   "trust": "Next to the station the faces in view are plain white: the white parapet block at the left of IMG_2206, the parapet at the right of IMG_2207 and the tiled roof edge below the camera (IMG_2207, IMG_2208). No windows, doors or shutters show on them; the generated shutter window that filled the left of the IMG_2206 view is left off. 25 December 2026: the box ends at x -168, so it no longer covers the bay west of the Elena gateway: IMG_3169 and IMG_3167 show a wide arched door and paired arched windows there.",
    "evidence": [
     "IMG_2206.jpg",
     "IMG_2207.jpg",
@@ -511,6 +511,26 @@
     "IMG_2293.jpg",
     "IMG_2700.jpg",
     "IMG_2699.jpg"
+   ]
+  },
+  {
+   "id": "elena-gateway-bay",
+   "box": [
+    -164.0,
+    30.2,
+    -163.2,
+    30.9
+   ],
+   "facing": [
+    0,
+    -1
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "IMG_3167 and IMG_3169 show the bay beside the gateway from across the pool: an arched first-floor window over a moulded band, with no balcony or porch roof. The generated wooden balcony there is left off. The openings are the traced ones in data/facade_kit.json and the doors in data/north_pool_frontages.json.",
+   "evidence": [
+    "IMG_3167.jpg",
+    "IMG_3169.jpg"
    ]
   }
  ],

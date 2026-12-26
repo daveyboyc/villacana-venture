@@ -3,7 +3,9 @@
  "evidence": [
   "IMG_2204.jpg",
   "IMG_2205.jpg",
-  "IMG_2206.jpg"
+  "IMG_2206.jpg",
+  "IMG_3167.jpg",
+  "IMG_3169.jpg"
  ],
  "walls": [
   {
@@ -344,6 +346,49 @@
      "storey": 1,
      "photos": [
       "IMG_2206.jpg"
+     ]
+    }
+   ]
+  },
+  {
+   "building": "6265201UF1366N_part3",
+   "edge": 24,
+   "note": "Second bay west of the Elena gateway: paired arched shuttered windows over the arched double doors. Read by eye and through unsolved fits of IMG_3169 and IMG_3167 (they agree to about 0.2 m), not through the station camera. The doors are in data/north_pool_frontages.json frontDoors.",
+   "parts": [
+    {
+     "part": "arched-window",
+     "along": 1.87,
+     "storey": 1,
+     "width": 0.95,
+     "photos": [
+      "IMG_3169.jpg",
+      "IMG_3167.jpg"
+     ]
+    },
+    {
+     "part": "arched-window",
+     "along": 3.0,
+     "storey": 1,
+     "width": 0.95,
+     "photos": [
+      "IMG_3169.jpg",
+      "IMG_3167.jpg"
+     ]
+    }
+   ]
+  },
+  {
+   "building": "6265201UF1366N_part3",
+   "edge": 25,
+   "note": "Bay beside the Elena gateway: one arched first-floor window over a moulded band, read through an unsolved fit of IMG_3167. The arched double doors below are in data/north_pool_frontages.json frontDoors. The band and the pedimented hood over the window are not built.",
+   "parts": [
+    {
+     "part": "arched-window",
+     "along": 2.35,
+     "storey": 1,
+     "width": 0.95,
+     "photos": [
+      "IMG_3167.jpg"
      ]
     }
    ]

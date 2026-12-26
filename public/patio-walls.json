@@ -5,8 +5,8 @@
     "wall": 45,
     "kerb": 10,
     "enclosure": 23,
-    "gap": 29,
-    "context": 114
+    "gap": 32,
+    "context": 120
   },
   "records": [
     {
@@ -5311,6 +5311,319 @@
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
+      "id": "raised_terraces.json:north-pool-gateway-patio",
+      "name": "North pool · raised hedged patio beside the Elena gateway",
+      "kind": "context",
+      "points": [
+        [
+          -163.12,
+          25.54
+        ],
+        [
+          -164.15,
+          25.04
+        ],
+        [
+          -164.35,
+          24.98
+        ],
+        [
+          -164.54,
+          24.91
+        ],
+        [
+          -164.75,
+          24.87
+        ],
+        [
+          -164.92,
+          24.86
+        ],
+        [
+          -165.09,
+          24.87
+        ],
+        [
+          -165.27,
+          24.9
+        ],
+        [
+          -165.45,
+          24.93
+        ],
+        [
+          -165.64,
+          24.97
+        ],
+        [
+          -165.85,
+          25.02
+        ],
+        [
+          -166.06,
+          25.08
+        ],
+        [
+          -166.26,
+          25.15
+        ],
+        [
+          -166.46,
+          25.23
+        ],
+        [
+          -166.64,
+          25.32
+        ],
+        [
+          -166.82,
+          25.41
+        ],
+        [
+          -166.99,
+          25.52
+        ],
+        [
+          -167.16,
+          25.62
+        ],
+        [
+          -167.33,
+          25.72
+        ],
+        [
+          -170.59,
+          27.76
+        ],
+        [
+          -170.23,
+          28.33
+        ],
+        [
+          -170.95,
+          28.79
+        ],
+        [
+          -171.31,
+          28.21
+        ],
+        [
+          -172.67,
+          29.07
+        ],
+        [
+          -169.89,
+          33.43
+        ],
+        [
+          -169.4,
+          34.22
+        ],
+        [
+          -165.46,
+          31.77
+        ],
+        [
+          -161.63,
+          29.31
+        ],
+        [
+          -161.66,
+          28.9
+        ],
+        [
+          -162.2,
+          27.8
+        ],
+        [
+          -162.9,
+          27.0
+        ],
+        [
+          -163.58,
+          26.48
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "north-pool"
+      ],
+      "evidence": [
+        "IMG_3170.jpg",
+        "IMG_3169.jpg",
+        "IMG_3167.jpg",
+        "IMG_2207.jpg",
+        "IMG_2205.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. The hedge, low wall, steps and paved floor are plain in IMG_3170, IMG_3169 and IMG_2207. No camera there is solved: the wall line is good to about 0.5 m, the steps to about 0.5 m, the floor height to about 0.1 m; the west end is not traced.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "raised_terraces.json:north-pool-gateway-planter",
+      "name": "North pool · curved white planter between the Elena gateway and the patio steps",
+      "kind": "context",
+      "points": [
+        [
+          -160.42,
+          28.74
+        ],
+        [
+          -160.5,
+          28.59
+        ],
+        [
+          -160.58,
+          28.44
+        ],
+        [
+          -160.66,
+          28.29
+        ],
+        [
+          -160.74,
+          28.15
+        ],
+        [
+          -160.82,
+          28.0
+        ],
+        [
+          -160.9,
+          27.85
+        ],
+        [
+          -160.98,
+          27.7
+        ],
+        [
+          -161.05,
+          27.56
+        ],
+        [
+          -161.12,
+          27.41
+        ],
+        [
+          -161.2,
+          27.27
+        ],
+        [
+          -161.28,
+          27.13
+        ],
+        [
+          -161.36,
+          26.99
+        ],
+        [
+          -161.45,
+          26.85
+        ],
+        [
+          -161.54,
+          26.71
+        ],
+        [
+          -161.64,
+          26.57
+        ],
+        [
+          -161.74,
+          26.44
+        ],
+        [
+          -161.85,
+          26.31
+        ],
+        [
+          -161.95,
+          26.2
+        ],
+        [
+          -162.09,
+          26.07
+        ],
+        [
+          -162.23,
+          25.95
+        ],
+        [
+          -162.37,
+          25.84
+        ],
+        [
+          -162.5,
+          25.76
+        ],
+        [
+          -162.67,
+          25.67
+        ],
+        [
+          -162.83,
+          25.62
+        ],
+        [
+          -162.96,
+          25.63
+        ],
+        [
+          -163.07,
+          25.68
+        ],
+        [
+          -163.18,
+          25.75
+        ],
+        [
+          -163.27,
+          25.86
+        ],
+        [
+          -163.34,
+          25.98
+        ],
+        [
+          -163.41,
+          26.12
+        ],
+        [
+          -163.47,
+          26.26
+        ],
+        [
+          -163.58,
+          26.48
+        ],
+        [
+          -162.9,
+          27.0
+        ],
+        [
+          -162.2,
+          27.8
+        ],
+        [
+          -161.66,
+          28.9
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "north-lanes"
+      ],
+      "evidence": [
+        "IMG_3170.jpg",
+        "IMG_3169.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. The curved planter and tall hedge fill the middle of IMG_3170. Its plan is read through an unsolved fit (about 0.5 m) and joined to the modelled gateway wing; the back is hidden.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
       "id": "picasso_service_frontage.json:picasso-bin-yard",
       "name": "Bin store: walled bin yard at the car park's south-east corner (DEPOSITO BASURA), open to the street through a green sliding door",
       "kind": "context",
@@ -7796,6 +8109,278 @@
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
+      "id": "ground_plan_north_pool.json:north-pool-patio-front-paving",
+      "name": "Crazy paving along the foot of the raised patio's wall",
+      "kind": "context",
+      "points": [
+        [
+          -172.11,
+          28.83
+        ],
+        [
+          -171.31,
+          28.33
+        ],
+        [
+          -170.97,
+          28.76
+        ],
+        [
+          -170.25,
+          28.31
+        ],
+        [
+          -170.49,
+          27.81
+        ],
+        [
+          -167.33,
+          25.8
+        ],
+        [
+          -167.16,
+          25.7
+        ],
+        [
+          -166.99,
+          25.59
+        ],
+        [
+          -166.82,
+          25.49
+        ],
+        [
+          -166.64,
+          25.4
+        ],
+        [
+          -166.46,
+          25.31
+        ],
+        [
+          -166.26,
+          25.23
+        ],
+        [
+          -166.06,
+          25.16
+        ],
+        [
+          -165.85,
+          25.1
+        ],
+        [
+          -165.64,
+          25.05
+        ],
+        [
+          -165.45,
+          25.01
+        ],
+        [
+          -165.27,
+          24.98
+        ],
+        [
+          -165.09,
+          24.95
+        ],
+        [
+          -164.92,
+          24.94
+        ],
+        [
+          -164.75,
+          24.95
+        ],
+        [
+          -164.54,
+          24.99
+        ],
+        [
+          -164.35,
+          25.06
+        ],
+        [
+          -164.15,
+          25.12
+        ],
+        [
+          -164.17,
+          25.09
+        ],
+        [
+          -163.14,
+          25.59
+        ],
+        [
+          -163.0,
+          25.75
+        ],
+        [
+          -162.89,
+          25.68
+        ],
+        [
+          -162.73,
+          25.73
+        ],
+        [
+          -162.56,
+          25.82
+        ],
+        [
+          -162.43,
+          25.91
+        ],
+        [
+          -162.29,
+          26.01
+        ],
+        [
+          -162.15,
+          26.13
+        ],
+        [
+          -162.01,
+          26.26
+        ],
+        [
+          -161.91,
+          26.37
+        ],
+        [
+          -161.8,
+          26.5
+        ],
+        [
+          -161.7,
+          26.63
+        ],
+        [
+          -161.6,
+          26.77
+        ],
+        [
+          -161.51,
+          26.91
+        ],
+        [
+          -161.42,
+          27.05
+        ],
+        [
+          -161.34,
+          27.19
+        ],
+        [
+          -161.26,
+          27.33
+        ],
+        [
+          -161.18,
+          27.47
+        ],
+        [
+          -161.11,
+          27.62
+        ],
+        [
+          -161.04,
+          27.77
+        ],
+        [
+          -160.96,
+          27.91
+        ],
+        [
+          -160.88,
+          28.06
+        ],
+        [
+          -160.8,
+          28.21
+        ],
+        [
+          -160.72,
+          28.35
+        ],
+        [
+          -160.64,
+          28.5
+        ],
+        [
+          -160.56,
+          28.65
+        ],
+        [
+          -160.45,
+          28.75
+        ],
+        [
+          -159.95,
+          28.36
+        ],
+        [
+          -161.74,
+          25.28
+        ],
+        [
+          -163.15,
+          22.86
+        ],
+        [
+          -163.5,
+          21.9
+        ],
+        [
+          -164.25,
+          23.35
+        ],
+        [
+          -165.4,
+          23.45
+        ],
+        [
+          -166.47,
+          24.09
+        ],
+        [
+          -168.44,
+          25.27
+        ],
+        [
+          -169.61,
+          25.95
+        ],
+        [
+          -170.86,
+          26.68
+        ],
+        [
+          -171.59,
+          27.21
+        ],
+        [
+          -172.56,
+          28.11
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "north-lanes"
+      ],
+      "evidence": [
+        "IMG_3170.jpg",
+        "IMG_3169.jpg",
+        "IMG_2207.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Crazy paving at the wall foot and steps is plain in IMG_3169 and IMG_3170; its edges are read through unsolved fits (about 0.5 m).",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
       "id": "ground_plan_picasso.json:picasso-beach-lane-concrete",
       "name": "Concrete lane between the pool building's sheds and lawn wall and the east building's terrace",
       "kind": "context",
@@ -7992,6 +8577,78 @@
       "confidence": "photographed",
       "placement": "disputed",
       "basis": "Model group context, not a traced wall axis or quantity. IMG_2206 and IMG_2208 show these walls bare; the generated hedge runs are left out, and the walls themselves are now the photographed patio walls (ground_plan_north_pool.json north-pool-west-gated-patio).",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "north_pool_frontages.json:gateway-patio-climber",
+      "name": "gateway patio climber",
+      "kind": "context",
+      "points": [
+        [
+          -162.01,
+          29.55
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "north-lanes",
+        "north-pool"
+      ],
+      "evidence": [
+        "IMG_3170.jpg",
+        "IMG_3167.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. The climber is clear in IMG_3170 and IMG_3167; spread and height by eye, drawn leafier than the bare winter plant.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "north_pool_frontages.json:gateway-patio-door-east",
+      "name": "gateway patio door east",
+      "kind": "context",
+      "points": [
+        [
+          -163.49,
+          30.49
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "north-lanes"
+      ],
+      "evidence": [
+        "IMG_3170.jpg",
+        "IMG_3167.jpg",
+        "IMG_3169.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Arched glazed doors with shutters are plain in IMG_3170 and IMG_3167, partly behind the yucca and hedge; position good to about 0.3 m, height by eye. The deep recess is not cut.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "north_pool_frontages.json:gateway-patio-door-west",
+      "name": "gateway patio door west",
+      "kind": "context",
+      "points": [
+        [
+          -167.08,
+          32.76
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "north-lanes",
+        "north-pool"
+      ],
+      "evidence": [
+        "IMG_3169.jpg",
+        "IMG_3167.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Louvred arched doors, moulding and lanterns are clear in IMG_3169 and IMG_3167; position good to about 0.3 m, height by eye, its foot hidden by the hedge.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -9385,6 +10042,66 @@
       "confidence": "gap",
       "placement": "unreviewed",
       "basis": "Inside, the green sliding door stands under a white arched head with a moulded edge, and a small dark motor or lock box sits on the floor beside it (IMG_3101). The yard walls are built level-topped with a flat lintel, and the arch is structure, so it is left for the yard's structural revision with photo request picasso-bin-store-front; the box is a small fitting not built.",
+      "levelState": "Evidence required before tracing or levelling."
+    },
+    {
+      "id": "gap:gateway-patio-second-steps",
+      "name": "Second stepped opening and west end of the raised patio",
+      "kind": "gap",
+      "points": [
+        [
+          -170.71,
+          28.42
+        ]
+      ],
+      "areas": [],
+      "evidence": [
+        "IMG_3167.jpg",
+        "IMG_2207.jpg",
+        "IMG_2208.jpg"
+      ],
+      "confidence": "gap",
+      "placement": "unreviewed",
+      "basis": "Built with two stone treads and the floor's edge; IMG_3167 and IMG_2207 show at least two, but not clearly how many or how deep. The patio's west end, in front of the wooden-balcony bay, is left open: the hedge goes on to the gap path (IMG_2208), but whether the paving and low wall do is not seen.",
+      "levelState": "Evidence required before tracing or levelling."
+    },
+    {
+      "id": "gap:gateway-patio-door-recess",
+      "name": "Depth of the arched doorways on the raised patio",
+      "kind": "gap",
+      "points": [
+        [
+          -165.35,
+          31.66
+        ]
+      ],
+      "areas": [],
+      "evidence": [
+        "IMG_3170.jpg",
+        "IMG_3167.jpg"
+      ],
+      "confidence": "gap",
+      "placement": "unreviewed",
+      "basis": "Both pairs of doors stand deep in the wall, the first with a thick arched soffit. The model draws them on the wall's face.",
+      "levelState": "Evidence required before tracing or levelling."
+    },
+    {
+      "id": "gap:gateway-patio-balcony-bay",
+      "name": "Wooden-balcony bay west of the raised patio",
+      "kind": "gap",
+      "points": [
+        [
+          -171.5,
+          34.4
+        ]
+      ],
+      "areas": [],
+      "evidence": [
+        "IMG_3167.jpg"
+      ],
+      "confidence": "gap",
+      "placement": "unreviewed",
+      "basis": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; only the plain one-storey block is modelled.",
       "levelState": "Evidence required before tracing or levelling."
     }
   ]

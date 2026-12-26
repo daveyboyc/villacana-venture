@@ -1178,6 +1178,7 @@
    "backdrop.json:aerial-trees",
    "pool_decks.json:north-deck",
    "raised_terraces.json:north-pool-north-patios",
+   "raised_terraces.json:north-pool-gateway-patio",
    "ground_plan_north_pool.json:north-pool-lawn",
    "ground_plan_north_pool.json:north-pool-lawn-path",
    "ground_plan_north_pool.json:calle-isabel-crazy-paving",
@@ -1312,6 +1313,8 @@
   },
   "citedBy": [
    "raised_terraces.json:north-pool-north-patios",
+   "raised_terraces.json:north-pool-gateway-patio",
+   "ground_plan_north_pool.json:north-pool-patio-front-paving",
    "plain_fronts.json:north-pool-station-row",
    "plain_fronts.json:north-pool-station-near",
    "plain_fronts.json:north-pool-station-parapet",
@@ -1326,9 +1329,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "ground_plan_north_pool.json:north-pool-patio-front-paving",
    "ground_plan_north_pool.json:north-pool-lawn",
    "backdrop.json:aerial-trees",
-   "pool_decks.json:north-deck"
+   "raised_terraces.json:north-pool-gateway-patio"
   ],
   "subject": "The north pool garden below the roof",
   "headingOff": 60
@@ -1383,7 +1387,8 @@
   "looksAtFeatures": [
    "ground_plan_north_pool.json:north-pool-lawn",
    "backdrop.json:aerial-trees",
-   "pool_decks.json:north-deck"
+   "pool_decks.json:north-deck",
+   "ground_plan_north_pool.json:north-pool-patio-front-paving"
   ],
   "subject": "The north pool garden and path below the roof"
  },
@@ -6251,7 +6256,8 @@
    "elena_north.json:elena-north-patio-east",
    "elena_north.json:elena-north-patio-divider",
    "elena_north.json:elena-north-planter-west",
-   "elena_north.json:elena-north-visible-patio-floor"
+   "elena_north.json:elena-north-visible-patio-floor",
+   "ground_plan_north_pool.json:elena-gateway-approach-paving"
   ],
   "looksAt": [
    -159.3,
@@ -6262,7 +6268,7 @@
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
    "elena_north.json:elena-north-gateway",
-   "backdrop.json:aerial-trees"
+   "ground_plan_north_pool.json:elena-gateway-approach-paving"
   ],
   "subject": "The arched gateway at the north end of Elena"
  },
@@ -9582,8 +9588,8 @@
   "looksAtFeatures": [
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
-   "elena_north.json:elena-north-gateway",
-   "backdrop.json:aerial-trees"
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "elena_north.json:elena-north-gateway"
   ],
   "subject": "Arched gateway at the north end of Elena"
  },
@@ -9624,8 +9630,8 @@
   "looksAtFeatures": [
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
-   "elena_north.json:elena-north-gateway",
-   "backdrop.json:aerial-trees"
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "elena_north.json:elena-north-gateway"
   ],
   "subject": "Arched gateway at the north end of Elena"
  },
@@ -26329,7 +26335,14 @@
    "altitude": 8.6,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "raised_terraces.json:north-pool-gateway-patio",
+   "plain_fronts.json:elena-gateway-bay",
+   "north_pool_frontages.json:station-folded-parasol",
+   "north_pool_frontages.json:gateway-patio-climber",
+   "north_pool_frontages.json:gateway-patio-door-east",
+   "north_pool_frontages.json:gateway-patio-door-west"
+  ],
   "looksAt": [
    -181.7,
    8.2
@@ -26402,7 +26415,18 @@
    "altitude": 7.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "raised_terraces.json:north-pool-gateway-patio",
+   "raised_terraces.json:north-pool-gateway-planter",
+   "ground_plan_north_pool.json:north-pool-lawn",
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "ground_plan_north_pool.json:north-pool-patio-front-paving",
+   "plain_fronts.json:elena-gateway-bay",
+   "north_pool_frontages.json:station-folded-parasol",
+   "north_pool_frontages.json:gateway-patio-door-east",
+   "north_pool_frontages.json:gateway-patio-door-west",
+   "north_pool_frontages.json:np-bollard-east"
+  ],
   "looksAt": [
    -164.3,
    16.9
@@ -26440,7 +26464,15 @@
    "altitude": 6.5,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "raised_terraces.json:north-pool-gateway-patio",
+   "raised_terraces.json:north-pool-gateway-planter",
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
+   "ground_plan_north_pool.json:north-pool-patio-front-paving",
+   "north_pool_frontages.json:gateway-patio-climber",
+   "north_pool_frontages.json:gateway-patio-door-east",
+   "north_pool_frontages.json:np-bollard-east"
+  ],
   "looksAt": [
    -160.6,
    22.5
@@ -26448,9 +26480,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "ground_plan_north_pool.json:elena-gateway-approach-paving",
    "elena_lane_paving.json:elena-north-three-column",
-   "street:elena-north",
-   "ground_plan_north_pool.json:calle-isabel-crazy-paving"
+   "street:elena-north"
   ]
  },
  {

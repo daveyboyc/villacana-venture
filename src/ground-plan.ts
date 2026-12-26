@@ -11,6 +11,7 @@ import { closestOnSegment, pointInRing } from "./geom";
 import { photoTexture, plasterMaterial, surfaceTexture } from "./materials";
 import { crazyPavingTexture } from "./north-pool-gardens";
 import { offsetLine, outlineRing, roundCorners, roundPolyline, smoothLine, smoothUnion, surfaceGeometry } from "./smooth-path";
+import { laneDrop } from "./lane-level";
 import type { Vec2 } from "./types";
 
 /**
@@ -389,7 +390,8 @@ export function addGroundPlan(scene: THREE.Scene, ground: (x: number, z: number)
     const lift = FINISHES[b.surface.finish].lift + (b.surface.raise ?? 0);
     const laneTiles = b.surface.laneTiles && b.centrelines.length === 1 && b.surface.width;
     const geometry = laneTiles ? laneTileGeometry(b.centrelines[0], laneTiles, ground, lift)
-      : surfaceGeometry(b.polys, ground, lift, 2);
+      // A raised surface lies on a lane, so it follows the lane where data/lane_levels.json lowers it.
+      : surfaceGeometry(b.polys, b.surface.raise ? (x, z) => ground(x, z) - laneDrop(x, z) : ground, lift, 2);
     const mesh = new THREE.Mesh(geometry, laneTiles ? material("lane-tiles", laneTileMaterial)
       : material(b.surface.finish, () => finishMaterial(b.surface.finish)));
     mesh.name = b.surface.id; mesh.receiveShadow = true; mesh.userData.groundPlan = b.plan.area; group.add(mesh);

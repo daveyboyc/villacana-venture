@@ -539,6 +539,10 @@
       "level": "photographed",
       "why": "Six-riser flight, walls and terrace clear in three photos; plan position about 1.5 m."
     },
+    "raised_terraces.json:north-pool-gateway-patio": {"level": "estimated", "why": "The hedge, low wall, steps and paved floor are plain in IMG_3170, IMG_3169 and IMG_2207. No camera there is solved: the wall line is good to about 0.5 m, the steps to about 0.5 m, the floor height to about 0.1 m; the west end is not traced."},
+    "raised_terraces.json:north-pool-gateway-planter": {"level": "estimated", "why": "The curved planter and tall hedge fill the middle of IMG_3170. Its plan is read through an unsolved fit (about 0.5 m) and joined to the modelled gateway wing; the back is hidden."},
+    "ground_plan_north_pool.json:elena-gateway-approach-paving": {"level": "estimated", "why": "Crazy paving up to the gate is plain in IMG_3170; the line and width are the mapped lane's, about 1 m east of where the photo reads."},
+    "ground_plan_north_pool.json:north-pool-patio-front-paving": {"level": "estimated", "why": "Crazy paving at the wall foot and steps is plain in IMG_3169 and IMG_3170; its edges are read through unsolved fits (about 0.5 m)."},
     "raised_terraces.json:north-pool-north-patios": {
       "level": "photographed",
       "why": "Re-traced 2026-11-15 through the solved IMG_2205 camera (IMG_2204 cross-check): plinth wall foot and its three white-step openings, continuous clipped hedges, patios running back to the house walls. Depth along the view is good to about 0.5-0.8 m; the step up to the porch fronts and the east end are estimated."
@@ -952,18 +956,12 @@
       "level": "photographed",
       "why": "Continuous crazy paving in IMG_2205 from the lawn to the iron gate and along the east block; its south end is hidden and estimated."
     },
-    "north_pool_frontages.json:station-folded-parasol": {
-      "level": "photographed",
-      "why": "Tall white-wrapped folded parasol on a square cream stone base cast through solved IMG_2205 onto the patio in front of the yucca, confirmed close-up in IMG_2207."
-    },
-    "north_pool_frontages.json:station-chiminea": {
-      "level": "estimated",
-      "why": "Small terracotta chiminea beside the wrapped parasol in IMG_2207; position relative to the parasol is estimated from IMG_2207."
-    },
-    "north_pool_frontages.json:station-patio-dining": {
-      "level": "estimated",
-      "why": "Patio table and four white chairs visible below the eaves in IMG_2207; position estimated from IMG_2207."
-    },
+    "north_pool_frontages.json:gateway-patio-door-east": {"level": "estimated", "why": "Arched glazed doors with shutters are plain in IMG_3170 and IMG_3167, partly behind the yucca and hedge; position good to about 0.3 m, height by eye. The deep recess is not cut."},
+    "north_pool_frontages.json:gateway-patio-door-west": {"level": "estimated", "why": "Louvred arched doors, moulding and lanterns are clear in IMG_3169 and IMG_3167; position good to about 0.3 m, height by eye, its foot hidden by the hedge."},
+    "north_pool_frontages.json:gateway-patio-climber": {"level": "estimated", "why": "The climber is clear in IMG_3170 and IMG_3167; spread and height by eye, drawn leafier than the bare winter plant."},
+    "north_pool_frontages.json:station-folded-parasol": {"level": "estimated", "why": "Tall white-wrapped folded parasol on a square cream base on the raised patio behind the hedge (IMG_2207, IMG_3169, IMG_3167); placed through an unsolved fit to about 0.4 m."},
+    "north_pool_frontages.json:station-chiminea": {"level": "estimated", "why": "Small terracotta chiminea beside the parasol on the raised patio (IMG_2207); placed through the same fit as the parasol."},
+    "north_pool_frontages.json:station-patio-dining": {"level": "estimated", "why": "Table and white chairs on the raised patio (IMG_2207); the near end is placed through the same fit, the far end is hidden."},
     "north_pool_frontages.json:np-shower-east": {
       "level": "photographed",
       "why": "Stainless swan-neck shower post beside the east pump box, cast through solved IMG_2204 and IMG_2205 (0.32 m cross-camera agreement)."
@@ -1004,10 +1002,7 @@
       "level": "estimated",
       "why": "Dark mushroom-top garden bollard light behind the hibiscus hedge in IMG_2208; position estimated relative to the hedge."
     },
-    "north_pool_frontages.json:np-bollard-east": {
-      "level": "estimated",
-      "why": "Dark mushroom-top garden bollard light on the east lawn beside Calle Isabel in IMG_2207; position estimated from IMG_2207."
-    },
+    "north_pool_frontages.json:np-bollard-east": {"level": "estimated", "why": "Garden bollard east of the path to the Elena gateway (IMG_2207, IMG_3169, IMG_3170); kept off the mapped lane, about 0.8 m from where it reads."},
     "north_pool_frontages.json:np-near-block-creeper": {
       "level": "estimated",
       "why": "Lush green climbing shrub mass against the near block's lower west face in IMG_2206 and IMG_2208."
@@ -2320,6 +2315,12 @@
      ],
      "why": "The photos show the low kerb stopping at a cut end, lantana growing from the ground, a tiled path to a brown door with a curved white cap, and red-leaved shrubs. Seen along the lane only, so nothing fixes their positions; left out until the two photo requests here are answered.",
      "decision": "needs-photos"
-    }
-  ]
+    },
+    {"id": "gap:gateway-patio-second-steps", "name": "Second stepped opening and west end of the raised patio", "at": [-170.71, 28.42], "photos": ["IMG_3167.jpg", "IMG_2207.jpg", "IMG_2208.jpg"], "why": "Built with two stone treads and the floor's edge; IMG_3167 and IMG_2207 show at least two, but not clearly how many or how deep. The patio's west end, in front of the wooden-balcony bay, is left open: the hedge goes on to the gap path (IMG_2208), but whether the paving and low wall do is not seen."},
+    {"id": "gap:gateway-patio-yucca-bed", "name": "Planted bed round the yucca", "at": [-164.6, 22.6], "photos": ["IMG_3169.jpg", "IMG_3170.jpg"], "why": "A round bed of lantana and agaves with a slatted litter bin stands at the yucca's foot; not modelled."},
+    {"id": "gap:gateway-patio-facade-band", "name": "Moulded band and window hood in the bay beside the gateway", "at": [-163.29, 30.24], "photos": ["IMG_3167.jpg"], "why": "A two-line moulded band runs under the first-floor window, which has a pedimented hood; not modelled."},
+    {"id": "gap:elena-gateway-ironwork", "name": "Iron gates and position of the Elena gateway", "at": [-159.4, 28.2], "photos": ["IMG_3170.jpg", "IMG_3169.jpg"], "why": "The photos show a pair of green iron gates in the archway, and unsolved fits put the opening about 1-1.5 m west of the modelled one. The gateway was left as it stands."},
+    {"id": "gap:gateway-patio-door-recess", "name": "Depth of the arched doorways on the raised patio", "at": [-165.35, 31.66], "photos": ["IMG_3170.jpg", "IMG_3167.jpg"], "why": "Both pairs of doors stand deep in the wall, the first with a thick arched soffit. The model draws them on the wall's face."},
+    {"id": "gap:gateway-patio-balcony-bay", "name": "Wooden-balcony bay west of the raised patio", "at": [-171.5, 34.4], "photos": ["IMG_3167.jpg"], "why": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; only the plain one-storey block is modelled."}
+   ]
 }
