@@ -1736,8 +1736,12 @@
       "why": "IMG_3034, IMG_2644 and IMG_2350 show the arched shutter bays, slim columns and tiled cone. Bay spacing is measured on the lawn side only and repeated round the back; shutters shown closed, though some stand open."
     },
     "south_pool_fronts.json:east-candelabra": {
-      "level": "photographed",
-      "why": "IMG_3034, IMG_2642 and IMG_2643 show it. Position from two solved cameras, about 0.5 m."
+      "level": "estimated",
+      "why": "IMG_3034, IMG_2642 and IMG_2643 show it. Its position crosses IMG_3034 with IMG_2642, whose camera is only weakly solved, so the position is not proven."
+    },
+    "south_pool_fronts.json:north-row-terrace": {
+      "level": "inferred",
+      "why": "Pale paving between the north row and its lawn shows on the aerial photo only. Its outline, stone and finish are guesses; its level is the laser survey's, 0.55 to 0.63 m."
     },
     "south_pool_fronts.json:east-white-planters": {
       "level": "estimated",
