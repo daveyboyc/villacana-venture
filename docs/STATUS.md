@@ -46,12 +46,30 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 | Garden-door bed soil, Cervantes | Two failed reviews | Photo request logged |
 | Six wall gaps, Cervantes | No camera is accurate enough to move a wall end | Photo requests logged |
 
+## Unfinished work from closed pull requests
+
+Closed on 26 December at Dave's word, to leave one copy of each page online. None of this is on `main`. Nothing was deleted:
+each branch is still there, and `git fetch origin pull/<number>/head` gets the same commits. Bring over the useful part on a
+new branch from `main` rather than merging the old one, check it against the photos as usual, and delete its row here.
+
+| Work | Area | From | What is there, and what it still needs |
+|---|---|---|---|
+| Car park in Afterlight: four parked cars, wire panels in the hedge, path lights, planting | dali | #435, `pilot/issue-434` (`src/pilot/areas/D2P/`), issue #434 | Positions are estimates. Browser check, comparison with the photos and final review never done |
+| North patios, planting and wall gaps by the north gate, in Afterlight | elena, north-pool | #460, `pilot/issue-449` (`src/pilot/scene/northPatios.ts`, `foliage.ts`), issue #449 | Held at photo review; frontage details provisional. Compare with the raised patio (#503) and the walls now on `main` first |
+| Pair of showers and the lawn hatch, in Afterlight | north-pool | #466, `pilot/issue-451` (`src/pilot/scene/pool.ts`, `poolKit.ts`), issue #451 | Held at photo review. The east shower was left out because it would stand in the pump. Its pool survey is in `docs/reviews/pilot/NorthPool/` |
+| Restaurant rooms scaled to the floors Dave marked | main-pool | #371, `cursor/fix-restaurant-extents-a0e9` | Follows Dave's comments on the plan. Outside unchanged. Needed when the restaurants are built in Afterlight |
+| White-kerbed bed under the west windows | elena | #376, `loop/2026-12-09-elena-north-west-lower-bed` | Base only, estimated to 0.5-1 m. See note 2: check what Afterlight has there first |
+| Phone touch: twist turns with the fingers, one finger always pans, no pull-to-refresh | Base | #358, `cursor/mobile-touch-camera-controls-ea90` | Small. Try it on a real phone; `test_mobile_browser.cjs` failed on `main` in a local run on 26 December |
+| Shorter photo request list, with the spots shown in 3D | Base | #302, `feat/photo-requests-list-and-inspect` | Checked when written; written before the Base and Afterlight pages, so expect conflicts |
+| Bluer daylight sky | Base | #322, `fix/bluer-daylight-sky` | Three colours in `src/backdrop.ts` and `src/slice.ts`. Dave's taste to decide |
+| 52 north pool differences from IMG_2204 to 2206, and a tool that turns a photo pixel into a map position | north-pool | #184, `claude/zealous-galileo-4auuev` | Paused on 1 November; the pool has been rebuilt since. Recheck each difference before copying it to `data/discrepancies.json` |
+| Check for stacked ground surfaces, patio floors and unclosed patios | checks | #368, `cursor/ground-surface-conflicts-df2a` | `geometry_check.py` now covers clashing surfaces. What it lacks is the test that a patio is closed on every side |
+| Patrol of eight areas with a replay page | checks | #471, `feat/phase4` | Written for the shared page, which visitors no longer see. The routes and wall scan could be reused for Afterlight |
+
 ## For Dave
 
 - How often the coordinator should run. Run 1 suggests one piece a day at most.
 - GitHub does not run `npm run test:layout`, so a fault it catches reached `main` with every check green (#504). Add it?
-- Pull requests nobody has touched for over two weeks, to close or revive: #108, #169, #184, #302, #322, #358, #366, #368,
-  #371, #376.
 - 65 tasks in `data/build_queue.json` say "in progress". Those with no open branch or pull request should go back to open.
 - The live site publishes only when `gh-pages` is quiet: every preview push cancels the publish in progress. With several
   sessions pushing on 25 December it ran about 20 minutes behind. More builders will make this worse.
