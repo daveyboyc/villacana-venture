@@ -27,8 +27,8 @@ try {
   await page.goto(base+"?view=map&area=elena-north");
   const roam = page.locator("#view-roam");
   await page.waitForFunction(()=>document.querySelector("#view-roam").href.endsWith("cam=H1"));
-  await page.goto((await roam.evaluate(el=>el.href)).replace("/afterlight","/shared.html"));
-  await page.waitForURL("**/shared.html?cam=H1");
+  await page.goto((await roam.evaluate(el=>el.href)).replace("/afterlight","/shared.html")+"&compare=1");
+  await page.waitForURL("**/shared.html?cam=H1&compare=1");
   const ready = light=>page.waitForFunction(light=>{
     const state = document.querySelector("#resort")?.contentDocument?.querySelector("#scene")?.dataset;
     return state?.ready==="true" && state?.roamPose && state.light===light && state.finish===(light==="afterlight" ? light : "none");
@@ -100,7 +100,7 @@ try {
   const [rx,rz,heading,pitch] = url.searchParams.get("pose").split(",").map(Number);
   assert.deepEqual([rx,rz,pitch],[x,z,-7]);
   assert.ok(Math.abs(heading+bearing)<.02);
-  await page.goto((await roam.evaluate(el=>el.href)).replace("/afterlight","/shared.html"));
+  await page.goto((await roam.evaluate(el=>el.href)).replace("/afterlight","/shared.html")+"&compare=1");
   await ready("afterlight");
   const resumed = await pose();
   assert.deepEqual(resumed.slice(0,2),[rx,rz]);
@@ -114,7 +114,7 @@ try {
   assert.equal(await page.getByRole("link",{name:"Game",exact:true}).count(),0);
   // With "compare", areas marked "map" leave roam.html for this page without loading the pilot; the others go back to it.
   await page.goto(base+"roam.html?cam=E2A&compare=1");
-  await page.waitForURL("**/shared.html?cam=E2A");
+  await page.waitForURL("**/shared.html?cam=E2A&compare=1");
   assert.deepEqual(errors,[]);
   await page.unroute(/\/(pilot\.html|afterlight)(\?|$)/);
   await page.route("**/pilot.html*",r=>r.fulfill({contentType:"text/html",body:"<canvas id=view></canvas>"}));
