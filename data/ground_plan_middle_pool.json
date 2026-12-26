@@ -276,24 +276,24 @@
      80.75
     ],
     [
-     -123.3,
-     72.1
+     -123.39,
+     71.82
     ],
     [
-     -120.75,
-     76.45
+     -120.62,
+     76.36
     ],
     [
-     -120.2,
-     76.2
+     -120.16,
+     76.09
     ],
     [
-     -119.9,
-     76.45
+     -119.99,
+     76.39
     ],
     [
-     -118.0,
-     75.4
+     -117.84,
+     75.16
     ],
     [
      -115.9,
@@ -320,20 +320,28 @@
      82.35
     ],
     [
-     -126.05,
-     82.35
+     -126.4,
+     82.2
     ],
     [
-     -129.9,
-     83.7
+     -126.83,
+     81.17
     ],
     [
-     -132.6,
-     84.7
+     -130.4,
+     82.76
     ],
     [
-     -134.9,
-     83.9
+     -132.68,
+     83.71
+    ],
+    [
+     -134.32,
+     83.1
+    ],
+    [
+     -135.72,
+     82.02
     ],
     [
      -136.5,
@@ -350,7 +358,16 @@
     "IMG_2194.jpg"
    ],
    "edges": [],
-   "traced": "map:ground"
+   "traced": "map:ground",
+   "hard": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "clearGenerated": true,
+   "clearWhy": "IMG_2505 and IMG_2679 look along the whole garden and show open mown lawn from the path hedge to the patios: none of the low walls, bushes or arched gate that the generator puts along the old lot line."
   },
   {
    "id": "middle-pool-north-front-patio",

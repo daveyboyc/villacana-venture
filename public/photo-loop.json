@@ -535,7 +535,7 @@
    "id": "middle-pool",
    "name": "Middle pool",
    "counts": {
-    "ready": 2,
+    "ready": 3,
     "needs-evidence": 0,
     "needs-source-access": 0,
     "awaiting-review": 0,
@@ -579,6 +579,25 @@
      "task": "middle-pool-ground-levels",
      "status": "open",
      "requests": [],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "middle-pool-north-bed-back-step",
+     "area": "middle-pool",
+     "kind": "height",
+     "task": "middle-pool-ground-levels",
+     "status": "open",
+     "requests": [],
+     "description": "The soil strip behind the white wall stands about 0.35-0.45 m above the lawn behind it in the model, with a plain vertical back. The photos show the soil a hand's width below the wall top (IMG_2341), but the hedge hides whether the lawn behind meets it level or lower. The lawn follows the laser survey. A photo from the lawn side of the hedge would settle it.",
+     "sources": [
+      "IMG_2341.jpg",
+      "IMG_2505.jpg",
+      "IMG_2679.jpg"
+     ],
+     "features": [
+      "raised_terraces.json:middle-pool-north-terrace"
+     ],
      "state": "ready",
      "blockers": []
     }
@@ -7675,7 +7694,7 @@
    "id": "whole-resort",
    "name": "The whole resort",
    "counts": {
-    "ready": 27,
+    "ready": 28,
     "needs-evidence": 19,
     "needs-source-access": 0,
     "awaiting-review": 9,
@@ -9099,6 +9118,25 @@
      ],
      "features": [
       "building:6265201UF1366N_part5"
+     ],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "middle-pool-north-bed-back-step",
+     "area": "middle-pool",
+     "kind": "height",
+     "task": "middle-pool-ground-levels",
+     "status": "open",
+     "requests": [],
+     "description": "The soil strip behind the white wall stands about 0.35-0.45 m above the lawn behind it in the model, with a plain vertical back. The photos show the soil a hand's width below the wall top (IMG_2341), but the hedge hides whether the lawn behind meets it level or lower. The lawn follows the laser survey. A photo from the lawn side of the hedge would settle it.",
+     "sources": [
+      "IMG_2341.jpg",
+      "IMG_2505.jpg",
+      "IMG_2679.jpg"
+     ],
+     "features": [
+      "raised_terraces.json:middle-pool-north-terrace"
      ],
      "state": "ready",
      "blockers": []

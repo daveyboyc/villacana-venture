@@ -5147,16 +5147,24 @@
           82.3
         ],
         [
-          -126.55,
-          80.2
+          -126.83,
+          81.11
         ],
         [
-          -134.25,
-          81.1
+          -130.4,
+          82.7
         ],
         [
-          -136.0,
-          81.9
+          -132.68,
+          83.65
+        ],
+        [
+          -134.32,
+          83.04
+        ],
+        [
+          -135.72,
+          81.96
         ]
       ],
       "closed": true,
@@ -5167,11 +5175,12 @@
         "IMG_2193.jpg",
         "IMG_2194.jpg",
         "IMG_2714.jpg",
-        "IMG_2331.jpg"
+        "IMG_2331.jpg",
+        "IMG_2341.jpg"
       ],
       "confidence": "estimated",
       "placement": "unreviewed",
-      "basis": "Model group context, not a traced wall axis or quantity. Built from 4 photos; no reviewer has yet said it is clearly photographed. authored photo/levels interpretation",
+      "basis": "Model group context, not a traced wall axis or quantity. White wall and hedge photographed (IMG_2341, 2505, 2679); its line is good to about 0.8 m, and the depth of the soil strip, 1.3 m, is by eye.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -5211,52 +5220,6 @@
       "confidence": "photographed",
       "placement": "disputed",
       "basis": "Model group context, not a traced wall axis or quantity. Kerb, soil and oleanders beside the steps clear in five photos; depth and exact position (about 1 m) estimated.",
-      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
-    },
-    {
-      "id": "raised_terraces.json:middle-pool-curved-hedge-patio",
-      "name": "Middle pool · short uncertain curved hedge patio",
-      "kind": "context",
-      "points": [
-        [
-          -125.0,
-          81.3
-        ],
-        [
-          -123.8,
-          81.1
-        ],
-        [
-          -122.7,
-          80.7
-        ],
-        [
-          -121.65,
-          80.15
-        ],
-        [
-          -120.8,
-          79.55
-        ],
-        [
-          -121.7,
-          78.3
-        ],
-        [
-          -125.35,
-          79.8
-        ]
-      ],
-      "closed": true,
-      "areas": [
-        "middle-pool"
-      ],
-      "evidence": [
-        "IMG_2341.jpg"
-      ],
-      "confidence": "inferred",
-      "placement": "unreviewed",
-      "basis": "Model group context, not a traced wall axis or quantity. The wall is photographed, but where it stands is guessed (about 4 m): the photo GPS is off by 47 m.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -5313,12 +5276,12 @@
           87.3
         ],
         [
-          -137.98,
-          88.34
+          -138.01,
+          88.5
         ],
         [
-          -138.91,
-          88.52
+          -138.83,
+          88.87
         ],
         [
           -139.1,
@@ -5342,9 +5305,9 @@
         "IMG_2331.jpg",
         "IMG_2713.jpg"
       ],
-      "confidence": "photographed",
+      "confidence": "estimated",
       "placement": "unreviewed",
-      "basis": "Model group context, not a traced wall axis or quantity. Wall and hedge between the steps and the gate clear in three photos; line, length and depth estimated.",
+      "basis": "Model group context, not a traced wall axis or quantity. Wall and hedge between the steps and the gate clear in three photos; its line, length, depth and the end beside the steps are estimated to 0.3-0.5 m, not measured.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -7749,6 +7712,48 @@
       "confidence": "estimated",
       "placement": "disputed",
       "basis": "Model group context, not a traced wall axis or quantity. IMG_2762 shows a white door wall and a strelitzia over a silver bush; IMG_2763 shows a curved white wall. The runs stop where each photo stops. Positions are good to about 4 m.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
+      "name": "Middle pool: tiled patios against the north row",
+      "kind": "context",
+      "points": [
+        [
+          -137.4,
+          80.43
+        ],
+        [
+          -134.15,
+          78.53
+        ],
+        [
+          -123.46,
+          71.9
+        ],
+        [
+          -122.1,
+          74.19
+        ],
+        [
+          -136.04,
+          82.71
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "middle-pool"
+      ],
+      "evidence": [
+        "IMG_2505.jpg",
+        "IMG_2679.jpg",
+        "IMG_2341.jpg",
+        "IMG_2193.jpg",
+        "IMG_2194.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Photographed terracotta patios (IMG_2505, 2679, 2194); their depth, about 2.7 m, is read off the aerial, about 0.5 m.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {

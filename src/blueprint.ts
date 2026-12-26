@@ -54,7 +54,7 @@ import { picassoForecourtPlan } from "./picasso-forecourt";
 import { picassoWestLawnPlan, picassoWestLawnRings } from "./picasso-west-lawn";
 import { inPicassoFrontPatios, picassoFrontPatiosPlan } from "./picasso-front-patios";
 import { picassoEntranceRings } from "./picasso-entrance-details";
-import { EDGES, FINISHES, groundEdges, groundPlanSolidRings, groundSurfaces } from "./ground-plan";
+import { EDGES, FINISHES, groundEdges, groundPaintOrder, groundPlanSolidRings, suppressInGroundPlan } from "./ground-plan";
 import elenaNorth from "../data/elena_north.json";
 import {middleGatewayFrame,middleGatewayLeaf,middlePoolPlanter,suppressInMiddlePoolReview} from "./middle-pool";
 import middlePool from "../data/middle_pool.json";
@@ -109,6 +109,7 @@ async function boot(): Promise<void> {
   suppressInAlbertoPorch(skeleton);
   suppressInMiddlePoolReview(skeleton);
   suppressInRaisedTerraces(skeleton);
+  suppressInGroundPlan(skeleton);
   const ground = (await (await fetch(asset("/map/ground.json"))).json()) as Skeleton["cover"];
   const rot = skeleton.viewRotation;
 
@@ -309,7 +310,7 @@ async function boot(): Promise<void> {
   world.append(seafront);
   // The ground plan (docs/SMOOTH_PATHS.md): traced paths, patios and green spaces with their edges.
   const plan = el("g", { id: "ground-plan" });
-  for (const b of groundSurfaces) for (const poly of b.polys) {
+  for (const b of groundPaintOrder()) for (const poly of b.polys) {
     const d = poly.map((ring) => path(ring)).join(" ");
     const shape = el("path", { d, fill: FINISHES[b.surface.finish].colour, "fill-rule": "evenodd", stroke: "#8a6a5a", "stroke-width": 0.05 });
     const title = el("title", {}); title.textContent = `${b.surface.name} (${b.surface.finish})`; shape.append(title); plan.append(shape);

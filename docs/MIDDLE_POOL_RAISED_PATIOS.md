@@ -93,3 +93,11 @@ cut to the strip of soil under its hedge. Extents are good to about 0.5 m, so al
 Not built yet: the tall hedges between neighbours, the two feathery trees, the patio furniture, and the west, east
 and south fronts. The aerial in `docs/reviews/middle-pool-north-garden/` is Esri World Imagery, shifted (1.1, -1.1) m;
 its cyan and yellow lines are the model before this change.
+
+The first review found that this change had let generated walls, bushes and an arched gate back onto the lawn in Details:
+the old wide platform had been hiding them. `clearGenerated` on `middle-pool-north-garden` now switches them off, because
+IMG_2505 and IMG_2679 show open lawn there. The 2D map now draws ground surfaces in the same order as the 3D model.
+
+Still uncertain: whether the soil strip stands above the lawn behind it (`middle-pool-north-bed-back-step`); IMG_2341 shows
+greyish paving at the western door and IMG_2714 pale paving through the hedge, where the model has terracotta; and a thin
+tiled strip remains along the corner house near (-121, 76).

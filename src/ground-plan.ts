@@ -36,7 +36,7 @@ type Surface = {
   id: string; name: string; kind: "path" | "patio" | "apron" | "green"; finish: Finish;
   laneTiles?: boolean;
   width?: number; lines?: number[][][]; ends?: ("square" | "round")[][]; joins?: number;
-  outline?: number[][]; corners?: number; hard?: number[]; cut?: string[]; raise?: number; above?: string[]; edges?: Edge[];
+  outline?: number[][]; corners?: number; hard?: number[]; cut?: string[]; raise?: number; above?: string[]; clearGenerated?: boolean; edges?: Edge[];
 };
 type GroundPlan = { area: string; surfaces: Surface[] };
 
@@ -93,6 +93,27 @@ export const groundSurfaces: Built[] = GROUND_PLANS.flatMap((plan) => plan.surfa
   const rest = clipping.difference([[...ring, ring[0]]] as clipping.Polygon, ...holes) as unknown as Vec2[][][];
   return { plan, surface, polys: rest.map((poly) => poly.map((r) => r.slice(0, -1))), centrelines: [] };
 }));
+
+/** The surfaces in drawing order: file order, but one listing others as `above` comes after them, so it wins where they meet. */
+export function groundPaintOrder(): Built[] {
+  const order: Built[] = [], seen = new Set<string>(), byId = new Map(groundSurfaces.map((b) => [b.surface.id, b]));
+  const visit = (b: Built): void => {
+    if (seen.has(b.surface.id)) return;
+    seen.add(b.surface.id);
+    for (const id of b.surface.above ?? []) { const under = byId.get(id); if (under) visit(under); }
+    order.push(b);
+  };
+  groundSurfaces.forEach(visit);
+  return order;
+}
+
+/** Generated garden walls and gates give way to a surface the photos show open (`clearGenerated`, with its reason in `clearWhy`). */
+export function suppressInGroundPlan<T extends { gardenWalls: Vec2[]; gardenGates: Vec2[] }>(skeleton: T): void {
+  const open = groundSurfaces.filter((b) => b.surface.clearGenerated).map((b) => b.surface.outline as Vec2[]);
+  const clear = ([x, z]: Vec2): boolean => !open.some((ring) => pointInRing(x, z, ring));
+  skeleton.gardenWalls = skeleton.gardenWalls.filter(clear);
+  skeleton.gardenGates = skeleton.gardenGates.filter(clear);
+}
 
 function cutRing(ref: string): Vec2[] {
   if (ref.startsWith("surface:")) {
@@ -230,8 +251,7 @@ export function onGroundPlanPaving(x: number, z: number): boolean {
 export function paintGroundPlan(ctx: CanvasRenderingContext2D, toPixel: (x: number, z: number) => [number, number], classes: { lawn: string; deck: string; [name: string]: string }): void {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   // A surface listing others as `above` is painted after them, so it wins where they meet.
-  const order = [...groundSurfaces].sort((a, b) => (a.surface.above?.includes(b.surface.id) ? 1 : 0) - (b.surface.above?.includes(a.surface.id) ? 1 : 0));
-  for (const b of order) {
+  for (const b of groundPaintOrder()) {
     const finish = b.surface.finish;
     if (FINISHES[finish].paved) continue;
     ctx.fillStyle = finish === "lawn" ? classes.lawn : finish === "pool-deck" ? classes.deck : FINISHES[finish].colour;

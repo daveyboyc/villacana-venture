@@ -375,7 +375,7 @@
     "ground": "survey",
     "retired": {
      "date": "2026-12-26", "author": "claude-code/middle-pool-builder",
-     "why": "A second copy of the north patio's own wall. IMG_2341 shows that wall and its hedge from close by: the two feathery trees, bougainvillea and patio chairs behind it are the ones behind the white wall in IMG_2505 and IMG_2679. IMG_2193 and IMG_2194 show open lawn where this copy stood.",
+     "why": "A second copy of the north patio's own wall. IMG_2341 shows that wall and its hedge from close by: the two feathery trees, bougainvillea and patio chairs behind it are the ones behind the white wall in IMG_2505 and IMG_2679. IMG_2505 and IMG_2679 look across the spot where this copy stood and show open mown lawn.",
      "by": ["raised_terraces.json:middle-pool-north-terrace"]
     }
    },

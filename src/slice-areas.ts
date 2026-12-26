@@ -27,7 +27,7 @@ import { addEvaWestFrontageDetails, addEvaWestFrontages, evaWestFrontageRings } 
 import { inReviewedFrontage } from "./frontages";
 import { addGregorioRestaurant, gregorioRestaurantRings } from "./gregorio-restaurant";
 import { addGregorioSurroundings, gregorioSurroundingsRings } from "./gregorio-surroundings";
-import { groundPlanSolidRings } from "./ground-plan";
+import { groundPlanSolidRings, suppressInGroundPlan } from "./ground-plan";
 import { addJorgeLane } from "./jorge-lane";
 import { addJuanGrisDetails } from "./juan-gris-details";
 import { addJuanGrisPergolas, juanGrisPergolaPostRings } from "./juan-gris-pergolas";
@@ -422,6 +422,10 @@ export const AREA_MODULES: readonly AreaModule[] = [
   {
     id: "north-west-canopies",
     addStructure: ({ scene, skeleton }) => addNorthWestCanopies(scene, skeleton.buildings),
+  },
+  {
+    id: "ground-plan-open-ground",
+    suppress: suppressInGroundPlan,
   },
   {
     id: "raised-terraces",
