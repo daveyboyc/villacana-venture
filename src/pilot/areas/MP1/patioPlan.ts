@@ -1,16 +1,7 @@
-// Layout of the middle pool front patios. Estimated from photos and the aerial; see `about` and each `trust`.
+// Layout of the middle pool front patios. The north row's paving, lawn, path, wall and hedge come from the 3D model (northGarden.ts). Estimated from photos and the aerial; see `about` and each `trust`.
 export default {
  "about": "Front patios and gardens round the middle pool and the stone path north of it. They lie between the house fronts and the hedges beside the stone path. Each side has a `front`: a line along the house fronts. Positions are [u, v] metres: u along that line, v out from the houses towards the pool (on the right of that line, seen from above with north up). Drawn in Afterlight only, by patios.ts. Positions are estimated, not measured, so this is not in data/ and the 3D model does not use it. Measure and review it before moving it there.",
  "checkedAt": "2026-12-25",
- "path": {
-  "id": "middle-pool-north-stone-path",
-  "name": "Middle pool · stone path along the north hedge",
-  "confidence": "estimated",
-  "points": [[-138.0, 85.3], [-134.6, 84.9], [-132.0, 84.4], [-129.0, 83.85], [-126.4, 83.5], [-123.5, 83.75], [-120.6, 84.3], [-118.3, 84.85]],
-  "width": 1.6,
-  "evidence": ["IMG_2341.jpg", "IMG_2505.jpg", "IMG_2679.jpg", "/map/ground.jpg"],
-  "trust": "Photographed: irregular stone curving between the pool lawn and the hedge with its low white wall, joining the lanes at both gates. Line and width estimated from the aerial and the photos (about 0.5 m)."
- },
  "sides": [
   {
    "id": "middle-pool-north-front-patios",
@@ -20,9 +11,9 @@ export default {
    "evidence": ["IMG_2193.jpg", "IMG_2194.jpg", "IMG_2341.jpg", "IMG_2505.jpg", "IMG_2679.jpg"],
    "trust": "Photographed: tiled patios against the houses with tables, chairs and parasols, a tall hedge between neighbours, lawn in front, two feathery trees just behind the hedge, and a low curving white wall under that hedge. Estimated: patio depth, where each piece stands and the line of the wall (about 1 m), from the photos and the aerial. The floor is drawn level with the doors; the laser survey has this ground 0.3-0.6 m higher.",
    "level": 0.02,
-   "patios": [{"paving": "terracotta", "ring": [[0.9, -0.2], [12.3, -0.2], [12.3, 3.0], [0.9, 3.0]]}],
-   "lawns": [[[0.9, 3.0], [12.3, 3.0], [12.6, 0.4], [17.2, 5.8], [17.6, 11.6], [11.0, 7.3], [1.6, 3.25]]],
-   "walls": [{"points": [[1.4, 4.33], [4.0, 5.5], [7.0, 6.85], [10.5, 8.42]], "height": 0.5, "thickness": 0.18}],
+   "patios": [],
+   "lawns": [],
+   "walls": [],
    "hedges": [{"from": [0.5, 0.5], "to": [0.5, 2.6], "height": 1.3, "depth": 0.6}, {"from": [6.1, 0.5], "to": [6.1, 3.0], "height": 1.5, "depth": 0.75}],
    "trees": [{"at": [6.6, 4.9], "height": 6.2, "crown": 3.4, "lean": [0.05, -0.15]}, {"at": [8.6, 5.7], "height": 6.6, "crown": 3.6, "lean": [-0.1, 0.5]}],
    "furniture": [
