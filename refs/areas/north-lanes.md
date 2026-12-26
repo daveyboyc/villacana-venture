@@ -57,140 +57,168 @@ graph LR
   A --> F1["Calle Loira grass outside the Juan Gris grille · unreviewed"]
   F1 --> PIMG_3150_jpg(["IMG_3150"])
   F1 --> PIMG_3151_jpg(["IMG_3151"])
-  A --> F2["Terracotta path between the entry lane and the lawn strip · unreviewed"]
-  F2 --> PIMG_3131_jpg(["IMG_3131"])
-  F2 --> PIMG_3132_jpg(["IMG_3132"])
-  F2 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
-  A --> F3["Lawn strip west of the entry lane, with the CALLE DE PICASSO plinth · unreviewed"]
-  F3 --> PIMG_3131_jpg(["IMG_3131"])
-  F3 --> PIMG_3132_jpg(["IMG_3132"])
-  F3 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
-  A --> F4["Juan Gris east pergola · unreviewed"]
-  F4 --> PIMG_3135_jpg(["IMG_3135"])
-  F4 --> PIMG_3136_jpg(["IMG_3136"])
-  A --> F5["Juan Gris pergola west of the verge grille · unreviewed"]
-  F5 --> PIMG_3149_jpg(["IMG_3149"])
-  F5 --> PIMG_3152_jpg(["IMG_3152"])
-  A --> F6["Juan Gris close-spaced pergola · unreviewed"]
-  F6 --> PIMG_3146_jpg(["IMG_3146"])
-  F6 --> PIMG_3147_jpg(["IMG_3147"])
-  A --> F7["Juan Gris west pergola · unreviewed"]
+  A --> F2["Crazy paving from Calle Isabel to the Elena gateway · unreviewed"]
+  F2 --> PIMG_2363_jpg(["IMG_2363"])
+  F2 --> PIMG_3169_jpg(["IMG_3169"])
+  F2 --> PIMG_3170_jpg(["IMG_3170"])
+  A --> F3["Crazy paving along the foot of the raised patio's wall · unreviewed"]
+  F3 --> PIMG_2207_jpg(["IMG_2207"])
+  F3 --> PIMG_3169_jpg(["IMG_3169"])
+  F3 --> PIMG_3170_jpg(["IMG_3170"])
+  A --> F4["Terracotta path between the entry lane and the lawn strip · unreviewed"]
+  F4 --> PIMG_3131_jpg(["IMG_3131"])
+  F4 --> PIMG_3132_jpg(["IMG_3132"])
+  F4 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
+  A --> F5["Lawn strip west of the entry lane, with the CALLE DE PICASSO plinth · unreviewed"]
+  F5 --> PIMG_3131_jpg(["IMG_3131"])
+  F5 --> PIMG_3132_jpg(["IMG_3132"])
+  F5 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
+  A --> F6["Juan Gris east pergola · unreviewed"]
+  F6 --> PIMG_3135_jpg(["IMG_3135"])
+  F6 --> PIMG_3136_jpg(["IMG_3136"])
+  A --> F7["Juan Gris pergola west of the verge grille · unreviewed"]
+  F7 --> PIMG_3149_jpg(["IMG_3149"])
   F7 --> PIMG_3152_jpg(["IMG_3152"])
-  F7 --> PIMG_3153_jpg(["IMG_3153"])
-  F7 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F8["Pintor Dalí NW corner · white garden wall returning from Juan Gris to 6165501UF1366N_part4 · unreviewed"]
-  F8 --> PIMG_3153_jpg(["IMG_3153"])
-  F8 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F9["Juan Gris · Calle Alberto corner planting border · unreviewed"]
-  F9 --> PIMG_3143_jpg(["IMG_3143"])
-  F9 --> PIMG_3146_jpg(["IMG_3146"])
-  A --> F10["Juan Gris · Tall patio wall west of Calle Alberto · unreviewed"]
-  F10 --> PIMG_3143_jpg(["IMG_3143"])
-  F10 --> PIMG_3146_jpg(["IMG_3146"])
-  F10 --> PIMG_3147_jpg(["IMG_3147"])
-  A --> F11["Juan Gris · Far-west planting border to Calle Pintor Dalí · unreviewed"]
-  F11 --> PIMG_3153_jpg(["IMG_3153"])
-  F11 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F12["Juan Gris · Far-west patio wall to Calle Pintor Dalí · unreviewed"]
-  F12 --> PIMG_3153_jpg(["IMG_3153"])
-  F12 --> PIMG_3154_jpg(["IMG_3154"])
-  F12 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F13["Juan Gris · East hedge wall · disputed"]
-  F13 --> PIMG_3134_jpg(["IMG_3134"])
-  F13 --> PIMG_3135_jpg(["IMG_3135"])
-  F13 --> PIMG_3136_jpg(["IMG_3136"])
-  A --> F14["Juan Gris · East hedged garden wall · unreviewed"]
-  F14 --> PIMG_3135_jpg(["IMG_3135"])
-  F14 --> PIMG_3136_jpg(["IMG_3136"])
-  A --> F15["Juan Gris · East garden screen · disputed"]
+  A --> F8["Juan Gris close-spaced pergola · unreviewed"]
+  F8 --> PIMG_3146_jpg(["IMG_3146"])
+  F8 --> PIMG_3147_jpg(["IMG_3147"])
+  A --> F9["Juan Gris west pergola · unreviewed"]
+  F9 --> PIMG_3152_jpg(["IMG_3152"])
+  F9 --> PIMG_3153_jpg(["IMG_3153"])
+  F9 --> PIMG_3155_jpg(["IMG_3155"])
+  A --> F10["Pintor Dalí NW corner · white garden wall returning from Juan Gris to 6165501UF1366N_part4 · unreviewed"]
+  F10 --> PIMG_3153_jpg(["IMG_3153"])
+  F10 --> PIMG_3155_jpg(["IMG_3155"])
+  A --> F11["Juan Gris · Calle Alberto corner planting border · unreviewed"]
+  F11 --> PIMG_3143_jpg(["IMG_3143"])
+  F11 --> PIMG_3146_jpg(["IMG_3146"])
+  A --> F12["Juan Gris · Tall patio wall west of Calle Alberto · unreviewed"]
+  F12 --> PIMG_3143_jpg(["IMG_3143"])
+  F12 --> PIMG_3146_jpg(["IMG_3146"])
+  F12 --> PIMG_3147_jpg(["IMG_3147"])
+  A --> F13["Juan Gris · Far-west planting border to Calle Pintor Dalí · unreviewed"]
+  F13 --> PIMG_3153_jpg(["IMG_3153"])
+  F13 --> PIMG_3155_jpg(["IMG_3155"])
+  A --> F14["Juan Gris · Far-west patio wall to Calle Pintor Dalí · unreviewed"]
+  F14 --> PIMG_3153_jpg(["IMG_3153"])
+  F14 --> PIMG_3154_jpg(["IMG_3154"])
+  F14 --> PIMG_3155_jpg(["IMG_3155"])
+  A --> F15["Juan Gris · East hedge wall · disputed"]
   F15 --> PIMG_3134_jpg(["IMG_3134"])
   F15 --> PIMG_3135_jpg(["IMG_3135"])
   F15 --> PIMG_3136_jpg(["IMG_3136"])
-  A --> F16["Juan Gris · Verge grille planting border · unreviewed"]
-  F16 --> PIMG_3152_jpg(["IMG_3152"])
-  A --> F17["Juan Gris · Verge grille east planting border · unreviewed"]
-  F17 --> PIMG_3149_jpg(["IMG_3149"])
-  F17 --> PIMG_3151_jpg(["IMG_3151"])
-  F17 --> PIMG_3152_jpg(["IMG_3152"])
-  A --> F18["Juan Gris · Verge grille patio wall · unreviewed"]
-  F18 --> PIMG_3149_jpg(["IMG_3149"])
+  A --> F16["Juan Gris · East hedged garden wall · unreviewed"]
+  F16 --> PIMG_3135_jpg(["IMG_3135"])
+  F16 --> PIMG_3136_jpg(["IMG_3136"])
+  A --> F17["Juan Gris · East garden screen · disputed"]
+  F17 --> PIMG_3134_jpg(["IMG_3134"])
+  F17 --> PIMG_3135_jpg(["IMG_3135"])
+  F17 --> PIMG_3136_jpg(["IMG_3136"])
+  A --> F18["Juan Gris · Verge grille planting border · unreviewed"]
   F18 --> PIMG_3152_jpg(["IMG_3152"])
-  A --> F19["Juan Gris · Middle-west planting border · unreviewed"]
-  F19 --> PIMG_3148_jpg(["IMG_3148"])
+  A --> F19["Juan Gris · Verge grille east planting border · unreviewed"]
   F19 --> PIMG_3149_jpg(["IMG_3149"])
-  A --> F20["Juan Gris · Middle-west patio wall · unreviewed"]
-  F20 --> PIMG_3147_jpg(["IMG_3147"])
-  F20 --> PIMG_3148_jpg(["IMG_3148"])
-  A --> F21["Juan Gris · Middle planting border · unreviewed"]
-  F21 --> PIMG_3146_jpg(["IMG_3146"])
-  F21 --> PIMG_3147_jpg(["IMG_3147"])
-  A --> F22["Juan Gris · Middle pergola planting border · unreviewed"]
-  F22 --> PIMG_3146_jpg(["IMG_3146"])
+  F19 --> PIMG_3151_jpg(["IMG_3151"])
+  F19 --> PIMG_3152_jpg(["IMG_3152"])
+  A --> F20["Juan Gris · Verge grille patio wall · unreviewed"]
+  F20 --> PIMG_3149_jpg(["IMG_3149"])
+  F20 --> PIMG_3152_jpg(["IMG_3152"])
+  A --> F21["Juan Gris · Middle-west planting border · unreviewed"]
+  F21 --> PIMG_3148_jpg(["IMG_3148"])
+  F21 --> PIMG_3149_jpg(["IMG_3149"])
+  A --> F22["Juan Gris · Middle-west patio wall · unreviewed"]
   F22 --> PIMG_3147_jpg(["IMG_3147"])
-  A --> F23["Juan Gris · Garden wall west of brick spur · unreviewed"]
-  F23 --> PIMG_3138_jpg(["IMG_3138"])
-  F23 --> PIMG_3141_jpg(["IMG_3141"])
-  A --> F24["Juan Gris · West planting border · unreviewed"]
-  F24 --> PIMG_3153_jpg(["IMG_3153"])
-  F24 --> PIMG_3154_jpg(["IMG_3154"])
-  F24 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F25["Juan Gris west · Patio 1/2 partition wall · unreviewed"]
-  F25 --> PIMG_3153_jpg(["IMG_3153"])
-  F25 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F26["Juan Gris west · Patio 2/3 partition wall · unreviewed"]
+  F22 --> PIMG_3148_jpg(["IMG_3148"])
+  A --> F23["Juan Gris · Middle planting border · unreviewed"]
+  F23 --> PIMG_3146_jpg(["IMG_3146"])
+  F23 --> PIMG_3147_jpg(["IMG_3147"])
+  A --> F24["Juan Gris · Middle pergola planting border · unreviewed"]
+  F24 --> PIMG_3146_jpg(["IMG_3146"])
+  F24 --> PIMG_3147_jpg(["IMG_3147"])
+  A --> F25["Juan Gris · Garden wall west of brick spur · unreviewed"]
+  F25 --> PIMG_3138_jpg(["IMG_3138"])
+  F25 --> PIMG_3141_jpg(["IMG_3141"])
+  A --> F26["Juan Gris · West planting border · unreviewed"]
   F26 --> PIMG_3153_jpg(["IMG_3153"])
+  F26 --> PIMG_3154_jpg(["IMG_3154"])
   F26 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F27["Juan Gris west · Patio 3/4 partition wall · unreviewed"]
+  A --> F27["Juan Gris west · Patio 1/2 partition wall · unreviewed"]
   F27 --> PIMG_3153_jpg(["IMG_3153"])
   F27 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F28["Juan Gris west · Patio 4/5 partition wall · unreviewed"]
+  A --> F28["Juan Gris west · Patio 2/3 partition wall · unreviewed"]
   F28 --> PIMG_3153_jpg(["IMG_3153"])
   F28 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F29["Juan Gris west · Patio 5/6 partition wall · unreviewed"]
+  A --> F29["Juan Gris west · Patio 3/4 partition wall · unreviewed"]
   F29 --> PIMG_3153_jpg(["IMG_3153"])
   F29 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F30["Juan Gris west · Patio 6/7 partition wall · unreviewed"]
+  A --> F30["Juan Gris west · Patio 4/5 partition wall · unreviewed"]
   F30 --> PIMG_3153_jpg(["IMG_3153"])
   F30 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F31["Juan Gris west · Patio 7/8 partition wall · unreviewed"]
+  A --> F31["Juan Gris west · Patio 5/6 partition wall · unreviewed"]
   F31 --> PIMG_3153_jpg(["IMG_3153"])
   F31 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F32["Juan Gris west · Patio 8 east end wall · unreviewed"]
+  A --> F32["Juan Gris west · Patio 6/7 partition wall · unreviewed"]
   F32 --> PIMG_3153_jpg(["IMG_3153"])
   F32 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F33["Juan Gris · West patio wall · unreviewed"]
+  A --> F33["Juan Gris west · Patio 7/8 partition wall · unreviewed"]
   F33 --> PIMG_3153_jpg(["IMG_3153"])
-  F33 --> PIMG_3154_jpg(["IMG_3154"])
   F33 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F34["Juan Gris · West pergola planting border · unreviewed"]
+  A --> F34["Juan Gris west · Patio 8 east end wall · unreviewed"]
   F34 --> PIMG_3153_jpg(["IMG_3153"])
   F34 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F35["Lisa's Shop / Macdonald Villacana Reception & immediate surroundings · unreviewed"]
-  F35 --> Pref_google_maps_09_street_view_bolivia_lisa_shop_corner_2024_10_jpg(["09-street-view-bolivia-lisa-shop-corner-2024-10"])
-  F35 --> Pref_google_maps_10_street_view_bolivia_lisa_shop_front_2024_10_jpg(["10-street-view-bolivia-lisa-shop-front-2024-10"])
-  F35 --> Pref_google_maps_11_street_view_bolivia_mid_frontage_2024_10_jpg(["11-street-view-bolivia-mid-frontage-2024-10"])
-  F35 --> Pref_google_maps_12_street_view_bolivia_west_wall_2024_10_jpg(["12-street-view-bolivia-west-wall-2024-10"])
-  A --> F36["Calle Loira resort boundary wall · disputed"]
-  F36 --> PIMG_3133_jpg(["IMG_3133"])
-  F36 --> PIMG_3135_jpg(["IMG_3135"])
-  F36 --> PIMG_3141_jpg(["IMG_3141"])
-  F36 --> PIMG_3142_jpg(["IMG_3142"])
-  F36 --> PIMG_3149_jpg(["IMG_3149"])
-  F36 --> PIMG_3150_jpg(["IMG_3150"])
-  F36 --> PIMG_3151_jpg(["IMG_3151"])
+  A --> F35["Juan Gris · West patio wall · unreviewed"]
+  F35 --> PIMG_3153_jpg(["IMG_3153"])
+  F35 --> PIMG_3154_jpg(["IMG_3154"])
+  F35 --> PIMG_3155_jpg(["IMG_3155"])
+  A --> F36["Juan Gris · West pergola planting border · unreviewed"]
   F36 --> PIMG_3153_jpg(["IMG_3153"])
-  F36 --> PIMG_3154_jpg(["IMG_3154"])
   F36 --> PIMG_3155_jpg(["IMG_3155"])
-  A --> F37["Calle de Picasso · corner house front border (part4) · unreviewed"]
-  F37 --> PIMG_3131_jpg(["IMG_3131"])
-  F37 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
-  A --> F38["juan gris corner house east · unreviewed"]
-  F38 --> PIMG_3131_jpg(["IMG_3131"])
-  A --> F39["juan gris corner house north · unreviewed"]
-  F39 --> PIMG_3134_jpg(["IMG_3134"])
-  A --> F40["juan gris part1 north · unreviewed"]
-  F40 --> PIMG_3141_jpg(["IMG_3141"])
-  F40 --> PIMG_3142_jpg(["IMG_3142"])
+  A --> F37["Lisa's Shop / Macdonald Villacana Reception & immediate surroundings · unreviewed"]
+  F37 --> Pref_google_maps_09_street_view_bolivia_lisa_shop_corner_2024_10_jpg(["09-street-view-bolivia-lisa-shop-corner-2024-10"])
+  F37 --> Pref_google_maps_10_street_view_bolivia_lisa_shop_front_2024_10_jpg(["10-street-view-bolivia-lisa-shop-front-2024-10"])
+  F37 --> Pref_google_maps_11_street_view_bolivia_mid_frontage_2024_10_jpg(["11-street-view-bolivia-mid-frontage-2024-10"])
+  F37 --> Pref_google_maps_12_street_view_bolivia_west_wall_2024_10_jpg(["12-street-view-bolivia-west-wall-2024-10"])
+  A --> F38["Calle Loira resort boundary wall · disputed"]
+  F38 --> PIMG_3133_jpg(["IMG_3133"])
+  F38 --> PIMG_3135_jpg(["IMG_3135"])
+  F38 --> PIMG_3141_jpg(["IMG_3141"])
+  F38 --> PIMG_3142_jpg(["IMG_3142"])
+  F38 --> PIMG_3149_jpg(["IMG_3149"])
+  F38 --> PIMG_3150_jpg(["IMG_3150"])
+  F38 --> PIMG_3151_jpg(["IMG_3151"])
+  F38 --> PIMG_3153_jpg(["IMG_3153"])
+  F38 --> PIMG_3154_jpg(["IMG_3154"])
+  F38 --> PIMG_3155_jpg(["IMG_3155"])
+  A --> F39["gateway patio climber · unreviewed"]
+  F39 --> PIMG_3167_jpg(["IMG_3167"])
+  F39 --> PIMG_3170_jpg(["IMG_3170"])
+  A --> F40["gateway patio door east · unreviewed"]
+  F40 --> PIMG_3167_jpg(["IMG_3167"])
+  F40 --> PIMG_3169_jpg(["IMG_3169"])
+  F40 --> PIMG_3170_jpg(["IMG_3170"])
+  A --> F41["gateway patio door west · unreviewed"]
+  F41 --> PIMG_3167_jpg(["IMG_3167"])
+  F41 --> PIMG_3169_jpg(["IMG_3169"])
+  A --> F42["np bollard east · unreviewed"]
+  F42 --> PIMG_2207_jpg(["IMG_2207"])
+  F42 --> PIMG_3169_jpg(["IMG_3169"])
+  F42 --> PIMG_3170_jpg(["IMG_3170"])
+  A --> F43["Calle de Picasso · corner house front border (part4) · unreviewed"]
+  F43 --> PIMG_3131_jpg(["IMG_3131"])
+  F43 --> Pref_google_maps_05_3d_top_down_car_park_north_entrance_jpg(["05-3d-top-down-car-park-north-entrance"])
+  A --> F44["elena gateway bay · unreviewed"]
+  F44 --> PIMG_3167_jpg(["IMG_3167"])
+  F44 --> PIMG_3169_jpg(["IMG_3169"])
+  A --> F45["juan gris corner house east · unreviewed"]
+  F45 --> PIMG_3131_jpg(["IMG_3131"])
+  A --> F46["juan gris corner house north · unreviewed"]
+  F46 --> PIMG_3134_jpg(["IMG_3134"])
+  A --> F47["juan gris part1 north · unreviewed"]
+  F47 --> PIMG_3141_jpg(["IMG_3141"])
+  F47 --> PIMG_3142_jpg(["IMG_3142"])
+  A --> F48["North pool · curved white planter between the Elena gateway and the patio steps · unreviewed"]
+  F48 --> PIMG_3169_jpg(["IMG_3169"])
+  F48 --> PIMG_3170_jpg(["IMG_3170"])
 ```
 
 ## Placement evidence
@@ -201,6 +229,8 @@ graph LR
 | --- | --- | --- | --- |
 | `ground_plan_north_lanes.json:juan-gris-paving` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `ground_plan_north_lanes.json:loira-window-verge` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `ground_plan_north_pool.json:elena-gateway-approach-paving` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `ground_plan_north_pool.json:north-pool-patio-front-paving` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `ground_plan_picasso.json:picasso-west-brick-path` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `ground_plan_picasso.json:picasso-west-lawn-strip` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `juan_gris_pergolas.json:juan-gris-pergola-east` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
@@ -236,10 +266,16 @@ graph LR
 | `lane_walls.json:juan-gris-west-pergola-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `lisa_shop_details.json:lisa-shop-details` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `loira_boundary.json:loira-resort-wall` | disputed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy loira-outer-frontage |
+| `north_pool_frontages.json:gateway-patio-climber` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:gateway-patio-door-east` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:gateway-patio-door-west` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:np-bollard-east` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `picasso_front_patios.json:picasso-patio-n0a` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:elena-gateway-bay` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `plain_fronts.json:juan-gris-corner-house-east` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `plain_fronts.json:juan-gris-corner-house-north` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `plain_fronts.json:juan-gris-part1-north` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `raised_terraces.json:north-pool-gateway-planter` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 
 ## Photo checks
 

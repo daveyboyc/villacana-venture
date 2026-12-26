@@ -42,6 +42,7 @@ Ground and floor levels read from the photos, from `data/levels_survey.json` (se
 
 - `north-pool-west-stair` (steps): 0.9-1.1 m above the crazy-paving path round the lawn, medium confidence at (-187, 17.5) ±6 m. Model: **built**, task `raised-terraces`. A flight with red-and-blue patterned tile risers and an iron handrail climbs from the north-west corner of the lawn path to a raised terrace with crazy paving, a terracotta patio with tables and the house fronts. A curved white retaining wall of the same height runs beside it holding a planted bank. Position from two roof bearings (about 312 degrees, 18-25 m), low confidence. About where the terrain foot line runs, but about 1 m rather than 0.5 m; whether it is shared ground or a private terrace is not visible. (IMG_2204.jpg, IMG_2206.jpg, IMG_2208.jpg)
 - `north-pool-north-patios` (raised-patio): 0.25-0.4 m above the path round the lawn, medium confidence at (-172, 9) ±8 m. Model: **built**, task `north-pool-garden-walls`. Ground-floor patios across the lawn behind white plinth walls of 0.3-0.4 m with hedges on top; one or two white-nosed steps in the openings. Issue #36 refines the broad position from (-166,8) to (-172,9), keeping the original +-8 m tolerance: three individual lower openings registered from IMG_2204 pool-ring camera fit span about x=-177 to -168,z=11, west of Calle Isabel; the old centre biased the whole patio band east. Height range unchanged. (IMG_2204.jpg, IMG_2205.jpg, IMG_2207.jpg)
+- `north-pool-gateway-patio` (raised-patio): 0.35-0.55 m above the crazy-paved path at the foot of the steps, medium confidence at (-163.8, 25.2) ±1 m. Model: **built**, task `raised-terraces`. Three shallow stone-topped steps with white faces, about 0.12-0.17 m each, up to the patio beside the Elena gateway (IMG_3170). The laser survey reads the patio at 1.0-1.3 m and the path in front at 0.72-0.77 m. The survey reads the patio as ground, so data/terrain.json was rebuilt under it (scripts/lidar_check.py grid --box -171 17 -161 33) and the rise is measured from the path. (IMG_3170.jpg, IMG_3169.jpg)
 
 ## Open build tasks
 
@@ -87,6 +88,7 @@ graph LR
   F4 --> PIMG_2204_jpg(["IMG_2204"])
   F4 --> PIMG_2205_jpg(["IMG_2205"])
   F4 --> PIMG_2206_jpg(["IMG_2206"])
+  F4 --> PIMG_3169_jpg(["IMG_3169"])
   A --> F5["North pool · crazy-paving lawn-edge path · disputed"]
   F5 --> PIMG_2204_jpg(["IMG_2204"])
   F5 --> PIMG_2205_jpg(["IMG_2205"])
@@ -95,171 +97,186 @@ graph LR
   A --> F6["North pool · walled patio with two brown gates south of the west path · disputed"]
   F6 --> PIMG_2206_jpg(["IMG_2206"])
   F6 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F7["np alley arch · unreviewed"]
-  F7 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F8["np awning blue stripes · disputed"]
-  F8 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F9["np awning grey · unreviewed"]
+  A --> F7["gateway patio climber · unreviewed"]
+  F7 --> PIMG_3167_jpg(["IMG_3167"])
+  F7 --> PIMG_3170_jpg(["IMG_3170"])
+  A --> F8["gateway patio door west · unreviewed"]
+  F8 --> PIMG_3167_jpg(["IMG_3167"])
+  F8 --> PIMG_3169_jpg(["IMG_3169"])
+  A --> F9["np alley arch · unreviewed"]
   F9 --> PIMG_2204_jpg(["IMG_2204"])
-  F9 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F10["np awning white · unreviewed"]
+  A --> F10["np awning blue stripes · disputed"]
   F10 --> PIMG_2204_jpg(["IMG_2204"])
-  F10 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F11["np bollard east · unreviewed"]
-  F11 --> PIMG_2207_jpg(["IMG_2207"])
-  A --> F12["np bollard sw · unreviewed"]
-  F12 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F13["np bougainvillea 1 · unreviewed"]
-  F13 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F14["np bougainvillea 2 · unreviewed"]
+  A --> F11["np awning grey · unreviewed"]
+  F11 --> PIMG_2204_jpg(["IMG_2204"])
+  F11 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F12["np awning white · unreviewed"]
+  F12 --> PIMG_2204_jpg(["IMG_2204"])
+  F12 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F13["np bollard sw · unreviewed"]
+  F13 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F14["np bougainvillea 1 · unreviewed"]
   F14 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F15["np bougainvillea 3 · unreviewed"]
+  A --> F15["np bougainvillea 2 · unreviewed"]
   F15 --> PIMG_2204_jpg(["IMG_2204"])
-  F15 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F16["np cover ne · unreviewed"]
+  A --> F16["np bougainvillea 3 · unreviewed"]
   F16 --> PIMG_2204_jpg(["IMG_2204"])
   F16 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F17["np cover se · unreviewed"]
+  A --> F17["np cover ne · unreviewed"]
+  F17 --> PIMG_2204_jpg(["IMG_2204"])
   F17 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F18["np cover south · unreviewed"]
-  F18 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F19["np cover sw · unreviewed"]
+  A --> F18["np cover se · unreviewed"]
+  F18 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F19["np cover south · unreviewed"]
   F19 --> PIMG_2204_jpg(["IMG_2204"])
-  F19 --> PIMG_2206_jpg(["IMG_2206"])
-  A --> F20["np east deck hatch · unreviewed"]
+  A --> F20["np cover sw · unreviewed"]
   F20 --> PIMG_2204_jpg(["IMG_2204"])
-  F20 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F21["np near block creeper · unreviewed"]
-  F21 --> PIMG_2206_jpg(["IMG_2206"])
-  F21 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F22["np nw roof water tanks · unreviewed"]
-  F22 --> PIMG_2204_jpg(["IMG_2204"])
+  F20 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F21["np east deck hatch · unreviewed"]
+  F21 --> PIMG_2204_jpg(["IMG_2204"])
+  F21 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F22["np near block creeper · unreviewed"]
   F22 --> PIMG_2206_jpg(["IMG_2206"])
-  A --> F23["np patio armchair · unreviewed"]
+  F22 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F23["np nw roof water tanks · unreviewed"]
   F23 --> PIMG_2204_jpg(["IMG_2204"])
-  F23 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F24["np patio dining a · unreviewed"]
+  F23 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F24["np patio armchair · unreviewed"]
   F24 --> PIMG_2204_jpg(["IMG_2204"])
   F24 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F25["np patio loungers · unreviewed"]
+  A --> F25["np patio dining a · unreviewed"]
   F25 --> PIMG_2204_jpg(["IMG_2204"])
   F25 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F26["np patio parasol · unreviewed"]
+  A --> F26["np patio loungers · unreviewed"]
   F26 --> PIMG_2204_jpg(["IMG_2204"])
   F26 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F27["np patio side table · unreviewed"]
+  A --> F27["np patio parasol · unreviewed"]
+  F27 --> PIMG_2204_jpg(["IMG_2204"])
   F27 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F28["np plumbago bed · unreviewed"]
-  F28 --> PIMG_2206_jpg(["IMG_2206"])
-  F28 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F29["np porch armchairs b · unreviewed"]
-  F29 --> PIMG_2204_jpg(["IMG_2204"])
-  F29 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F30["np porch dining d · unreviewed"]
+  A --> F28["np patio side table · unreviewed"]
+  F28 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F29["np plumbago bed · unreviewed"]
+  F29 --> PIMG_2206_jpg(["IMG_2206"])
+  F29 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F30["np porch armchairs b · unreviewed"]
   F30 --> PIMG_2204_jpg(["IMG_2204"])
   F30 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F31["np porch lounger c · unreviewed"]
+  A --> F31["np porch dining d · unreviewed"]
+  F31 --> PIMG_2204_jpg(["IMG_2204"])
   F31 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F32["np shower east · unreviewed"]
-  F32 --> PIMG_2204_jpg(["IMG_2204"])
+  A --> F32["np porch lounger c · unreviewed"]
   F32 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F33["np shower north e · unreviewed"]
+  A --> F33["np shower east · unreviewed"]
   F33 --> PIMG_2204_jpg(["IMG_2204"])
   F33 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F34["np shower north w · unreviewed"]
+  A --> F34["np shower north e · unreviewed"]
   F34 --> PIMG_2204_jpg(["IMG_2204"])
   F34 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F35["np terrace oleander 1 · unreviewed"]
+  A --> F35["np shower north w · unreviewed"]
   F35 --> PIMG_2204_jpg(["IMG_2204"])
-  F35 --> PIMG_2206_jpg(["IMG_2206"])
-  A --> F36["np terrace oleander 2 · unreviewed"]
+  F35 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F36["np terrace oleander 1 · unreviewed"]
   F36 --> PIMG_2204_jpg(["IMG_2204"])
   F36 --> PIMG_2206_jpg(["IMG_2206"])
-  A --> F37["nw terrace bistro · unreviewed"]
+  A --> F37["np terrace oleander 2 · unreviewed"]
   F37 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F38["nw terrace dining · unreviewed"]
+  F37 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F38["nw terrace bistro · unreviewed"]
   F38 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F39["nw terrace folded parasol · unreviewed"]
+  A --> F39["nw terrace dining · unreviewed"]
   F39 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F40["nw terrace table · unreviewed"]
+  A --> F40["nw terrace folded parasol · unreviewed"]
   F40 --> PIMG_2204_jpg(["IMG_2204"])
-  A --> F41["station chiminea · unreviewed"]
-  F41 --> PIMG_2207_jpg(["IMG_2207"])
-  A --> F42["station folded parasol · unreviewed"]
-  F42 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F41["nw terrace table · unreviewed"]
+  F41 --> PIMG_2204_jpg(["IMG_2204"])
+  A --> F42["station chiminea · unreviewed"]
   F42 --> PIMG_2207_jpg(["IMG_2207"])
-  A --> F43["station patio dining · unreviewed"]
+  A --> F43["station folded parasol · unreviewed"]
+  F43 --> PIMG_2205_jpg(["IMG_2205"])
   F43 --> PIMG_2207_jpg(["IMG_2207"])
-  A --> F44["west patio bougainvillea · unreviewed"]
-  F44 --> PIMG_2206_jpg(["IMG_2206"])
-  F44 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F45["west patio gate 1 · unreviewed"]
+  F43 --> PIMG_3167_jpg(["IMG_3167"])
+  F43 --> PIMG_3169_jpg(["IMG_3169"])
+  A --> F44["station patio dining · unreviewed"]
+  F44 --> PIMG_2207_jpg(["IMG_2207"])
+  A --> F45["west patio bougainvillea · unreviewed"]
   F45 --> PIMG_2206_jpg(["IMG_2206"])
   F45 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F46["west patio gate 2 · unreviewed"]
+  A --> F46["west patio gate 1 · unreviewed"]
   F46 --> PIMG_2206_jpg(["IMG_2206"])
   F46 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F47["west patio parasol · unreviewed"]
+  A --> F47["west patio gate 2 · unreviewed"]
   F47 --> PIMG_2206_jpg(["IMG_2206"])
-  A --> F48["North pool west · observed upper balcony canopy 1 · unreviewed"]
-  F48 --> Pref_apple_maps_02_3d_north_pool_png(["02-3d-north-pool"])
-  F48 --> Pref_apple_maps_08_3d_north_pool_looking_west_porches_png(["08-3d-north-pool-looking-west-porches"])
-  F48 --> Pref_apple_maps_09_3d_north_pool_looking_south_png(["09-3d-north-pool-looking-south"])
-  A --> F49["North pool west · observed upper balcony canopy 2 · unreviewed"]
+  F47 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F48["west patio parasol · unreviewed"]
+  F48 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F49["North pool west · observed upper balcony canopy 1 · unreviewed"]
   F49 --> Pref_apple_maps_02_3d_north_pool_png(["02-3d-north-pool"])
   F49 --> Pref_apple_maps_08_3d_north_pool_looking_west_porches_png(["08-3d-north-pool-looking-west-porches"])
   F49 --> Pref_apple_maps_09_3d_north_pool_looking_south_png(["09-3d-north-pool-looking-south"])
-  A --> F50["North pool west · observed upper balcony canopy 3 · unreviewed"]
+  A --> F50["North pool west · observed upper balcony canopy 2 · unreviewed"]
   F50 --> Pref_apple_maps_02_3d_north_pool_png(["02-3d-north-pool"])
   F50 --> Pref_apple_maps_08_3d_north_pool_looking_west_porches_png(["08-3d-north-pool-looking-west-porches"])
   F50 --> Pref_apple_maps_09_3d_north_pool_looking_south_png(["09-3d-north-pool-looking-south"])
-  A --> F51["north pool gated patio walls · disputed"]
-  F51 --> PIMG_2206_jpg(["IMG_2206"])
-  F51 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F52["north pool isabel east block · disputed"]
-  F52 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F53["north pool north row recess · unreviewed"]
-  F53 --> PIMG_2204_jpg(["IMG_2204"])
-  F53 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F54["north pool north row return · unreviewed"]
-  F54 --> PIMG_2204_jpg(["IMG_2204"])
+  A --> F51["North pool west · observed upper balcony canopy 3 · unreviewed"]
+  F51 --> Pref_apple_maps_02_3d_north_pool_png(["02-3d-north-pool"])
+  F51 --> Pref_apple_maps_08_3d_north_pool_looking_west_porches_png(["08-3d-north-pool-looking-west-porches"])
+  F51 --> Pref_apple_maps_09_3d_north_pool_looking_south_png(["09-3d-north-pool-looking-south"])
+  A --> F52["elena gateway bay · unreviewed"]
+  F52 --> PIMG_3167_jpg(["IMG_3167"])
+  F52 --> PIMG_3169_jpg(["IMG_3169"])
+  A --> F53["north pool gated patio walls · disputed"]
+  F53 --> PIMG_2206_jpg(["IMG_2206"])
+  F53 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F54["north pool isabel east block · disputed"]
   F54 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F55["north pool parasol house · unreviewed"]
+  A --> F55["north pool north row recess · unreviewed"]
   F55 --> PIMG_2204_jpg(["IMG_2204"])
   F55 --> PIMG_2205_jpg(["IMG_2205"])
-  A --> F56["north pool station near · unreviewed"]
-  F56 --> PIMG_2206_jpg(["IMG_2206"])
-  F56 --> PIMG_2207_jpg(["IMG_2207"])
-  F56 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F57["north pool station notch west face · unreviewed"]
-  F57 --> PIMG_2206_jpg(["IMG_2206"])
-  A --> F58["north pool station parapet · disputed"]
-  F58 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F56["north pool north row return · unreviewed"]
+  F56 --> PIMG_2204_jpg(["IMG_2204"])
+  F56 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F57["north pool parasol house · unreviewed"]
+  F57 --> PIMG_2204_jpg(["IMG_2204"])
+  F57 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F58["north pool station near · unreviewed"]
   F58 --> PIMG_2206_jpg(["IMG_2206"])
   F58 --> PIMG_2207_jpg(["IMG_2207"])
   F58 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F59["north pool station row · disputed"]
-  F59 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F59["north pool station notch west face · unreviewed"]
   F59 --> PIMG_2206_jpg(["IMG_2206"])
-  F59 --> PIMG_2207_jpg(["IMG_2207"])
-  F59 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F60["north pool · disputed"]
-  F60 --> PIMG_2204_jpg(["IMG_2204"])
+  A --> F60["north pool station parapet · disputed"]
   F60 --> PIMG_2205_jpg(["IMG_2205"])
   F60 --> PIMG_2206_jpg(["IMG_2206"])
-  A --> F61["North pool deck · unreviewed"]
-  F61 --> PIMG_2204_jpg(["IMG_2204"])
+  F60 --> PIMG_2207_jpg(["IMG_2207"])
+  F60 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F61["north pool station row · disputed"]
   F61 --> PIMG_2205_jpg(["IMG_2205"])
   F61 --> PIMG_2206_jpg(["IMG_2206"])
-  A --> F62["North pool · low northern patio plinths and white steps · disputed"]
+  F61 --> PIMG_2207_jpg(["IMG_2207"])
+  F61 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F62["north pool · disputed"]
   F62 --> PIMG_2204_jpg(["IMG_2204"])
   F62 --> PIMG_2205_jpg(["IMG_2205"])
-  F62 --> PIMG_2207_jpg(["IMG_2207"])
-  F62 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F63["North pool · north-west raised terrace and tiled stair · disputed"]
+  F62 --> PIMG_2206_jpg(["IMG_2206"])
+  A --> F63["North pool deck · unreviewed"]
   F63 --> PIMG_2204_jpg(["IMG_2204"])
+  F63 --> PIMG_2205_jpg(["IMG_2205"])
   F63 --> PIMG_2206_jpg(["IMG_2206"])
-  F63 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F64["North pool · raised hedged patio beside the Elena gateway · unreviewed"]
+  F64 --> PIMG_2205_jpg(["IMG_2205"])
+  F64 --> PIMG_2207_jpg(["IMG_2207"])
+  F64 --> PIMG_3167_jpg(["IMG_3167"])
+  F64 --> PIMG_3169_jpg(["IMG_3169"])
+  F64 --> PIMG_3170_jpg(["IMG_3170"])
+  A --> F65["North pool · low northern patio plinths and white steps · disputed"]
+  F65 --> PIMG_2204_jpg(["IMG_2204"])
+  F65 --> PIMG_2205_jpg(["IMG_2205"])
+  F65 --> PIMG_2207_jpg(["IMG_2207"])
+  F65 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F66["North pool · north-west raised terrace and tiled stair · disputed"]
+  F66 --> PIMG_2204_jpg(["IMG_2204"])
+  F66 --> PIMG_2206_jpg(["IMG_2206"])
+  F66 --> PIMG_2208_jpg(["IMG_2208"])
 ```
 
 ## Placement evidence
@@ -275,11 +292,12 @@ graph LR
 | `ground_plan_north_pool.json:north-pool-lawn` | disputed | differs | open discrepancy photo-discrepancy:a87a62d5f7242721 |
 | `ground_plan_north_pool.json:north-pool-lawn-path` | disputed | differs | open discrepancy photo-discrepancy:ae3ea6e043c500ce |
 | `ground_plan_north_pool.json:north-pool-west-gated-patio` | disputed | differs | open discrepancy photo-discrepancy:777dafc70a50ada7 |
+| `north_pool_frontages.json:gateway-patio-climber` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `north_pool_frontages.json:gateway-patio-door-west` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-alley-arch` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-awning-blue-stripes` | disputed | differs | open discrepancy photo-discrepancy:7a704589cd416b16 |
 | `north_pool_frontages.json:np-awning-grey` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-awning-white` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
-| `north_pool_frontages.json:np-bollard-east` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-bollard-sw` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-bougainvillea-1` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_pool_frontages.json:np-bougainvillea-2` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
@@ -319,6 +337,7 @@ graph LR
 | `north_west_canopies.json:north-west-balcony-canopy-1` | unreviewed | not-comparable | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_west_canopies.json:north-west-balcony-canopy-2` | unreviewed | not-comparable | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `north_west_canopies.json:north-west-balcony-canopy-3` | unreviewed | not-comparable | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:elena-gateway-bay` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `plain_fronts.json:north-pool-gated-patio-walls` | disputed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy north-pool-gated-patio-walls |
 | `plain_fronts.json:north-pool-isabel-east-block` | disputed | differs | open discrepancy photo-discrepancy:0ba723fbc4929bdf |
 | `plain_fronts.json:north-pool-north-row-recess` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
@@ -330,6 +349,7 @@ graph LR
 | `plain_fronts.json:north-pool-station-row` | disputed | differs | open discrepancy photo-discrepancy:dce4fba3c75700e6 |
 | `pool:north` | disputed | matches | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy north-pool-ladder-recess |
 | `pool_decks.json:north-deck` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `raised_terraces.json:north-pool-gateway-patio` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `raised_terraces.json:north-pool-north-patios` | disputed | differs | open discrepancy photo-discrepancy:470b4812a010baec; open model-loop discrepancy north-row-front-depth |
 | `raised_terraces.json:north-pool-west-terrace` | disputed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy north-west-terrace-extents |
 
