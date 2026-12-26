@@ -1855,9 +1855,14 @@ export function buildX3Ground(
       const e1 = eCenter + halfL;
       const s0 = sCenter - halfW;
       const s1 = sCenter + halfW;
+      // Every part lies on the plane through the grate's corners. Following the road's dips instead sinks the
+      // slotted panels under the flat iron tray.
+      const yAt = (s: number, e: number) => x3Y(...(beachPt(s, e) as P2));
+      const [y00, y01, y10, y11] = [yAt(s0, e0), yAt(s0, e1), yAt(s1, e0), yAt(s1, e1)];
       const gV = (s: number, e: number, dy: number): V3 => {
         const [x, z] = beachPt(s, e);
-        return [x, x3Y(x, z) + dy, z];
+        const u = (e - e0) / (e1 - e0);
+        return [x, lerp(lerp(y00, y01, u), lerp(y10, y11, u), (s - s0) / (s1 - s0)) + dy, z];
       };
       const fw = 0.035;
       const panels = Math.max(4, Math.round(lengthAcross / 0.5));
