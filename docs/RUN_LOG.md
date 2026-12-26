@@ -56,9 +56,9 @@ From run 1 (25 December 2026):
 - Checked public Afterlight H1, H16 and Base Layout responses. Captured H16 locally. Typecheck, the
   source gate (six known failures) and the Elena walk passed. The separate MP1 probe failed on the baseline.
 - Incorporated the unmerged handover at `1ebcf663` and reproduced its stale public photo report (55 vs 82 requests).
-- From the draft at 22:58 to the write-up at 23:07 UTC. Browser checks took longest. A missed ray
-  reports `gap: 1`. The next free middle pool pair should identify the surface and check the step height
-  against the survey before changing either the scene or the probe.
+- From the draft at 22:58 to the write-up at 23:09 UTC. Browser checks took longest. The old probe assumes
+  superseded north risers. A wider ray found the Eva stone at the correct height where the probe
+  reported `gap: 1`. Confirm the full route against current photos and levels before repairs.
 
 ### 25 December 2026: the Calle Elena tunnel in the 3D model (elena)
 - **Asked for:** bring the model's covered walkway up to the original Afterlight; later, notes 1, 5 and 6

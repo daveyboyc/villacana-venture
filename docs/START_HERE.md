@@ -64,14 +64,14 @@ This guide incorporates findings from the [unmerged handover at 1ebcf663](https:
 
 ## A reproducible investigation if middle pool is free
 
-On clean main at `716f5f3d`, the extra [MP1 route probe](../scripts/pilot_MP1_route.cjs) failed across a run of **905 samples**. This probe runs separately from the seven automated Afterlight walks. Compare [west steps](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP1) and [reverse](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP1R) with IMG_2331 and the level survey.
+On clean main at `716f5f3d`, the extra [MP1 route probe](../scripts/pilot_MP1_route.cjs) failed across a run of **905 samples**. This probe runs separately from the seven automated Afterlight walks. Compare [west steps](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP1) and [reverse](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP1R) with IMG_2331, IMG_2332, IMG_2713 and the level survey. Use IMG_2333 and IMG_2248 for the separate Eva flight.
 
-| Local x, z in metres | Observation | Question to answer before editing |
+| Local x, z in metres | Observation | What a second check found |
 |---|---|---|
-| −137.602, 88.973 | Walkable, ground +0.1667 m, expected 0. The surface ray agrees with ground. | Does the first step start where the survey and photo put it? Check [grade.ts](../src/pilot/areas/MP1/grade.ts), site and the test's expected profile. |
-| −135.835, 100.193 | Walkable at the expected +0.1667 m. The ray missed the five named targets. | `gap: 1` is a sentinel. Identify the drawn mesh and test the ray against it before inferring any hole. |
+| −137.602, 88.973 | Walkable, ground +0.1667 m, expected 0. The surface ray agrees with ground. | The probe still expects risers at 1.65, 2.45 and 3.25 m. [North steps](../data/middle_pool_north.json) now use 0.05, 0.50 and 0.95 m. [The Elena walk](../scripts/pilot_elena.cjs) checks the current profile. |
+| −135.835, 100.193 | Walkable at the expected +0.1667 m. The ray missed the five named targets. | `gap: 1` is a sentinel. A recursive ray against `world.group` hit `Eva-steps → Eva-stone` at +0.1667 m. That surface is absent from the target list. |
 
-Reproduce on current main first. Save the failing coordinates, camera, build SHA and both directions of travel. Separate visible geometry, walkable ground and the test's assumptions. Verify any fix with the narrow probe and regular walks. Keep the tolerances intact.
+These two samples point to outdated probe assumptions. The script prints only the first ten errors. Reproduce on current main first. Save the failing coordinates, camera, build SHA and both directions of travel. Separate visible geometry, walkable ground and the test's assumptions. Verify any fix with the narrow probe and regular walks. Keep the tolerances intact.
 
 ## Claim, build and verify
 
@@ -119,7 +119,7 @@ node scripts/pilot_shot.cjs "cam=H16&hud=0&q=performance" /tmp/H16.png 880 500 5
 node scripts/pilot_MP1_route.cjs
 ```
 
-For an exact camera use a query such as `cam=H16&t=midday&pose=-133.8,86.6,248,8`. Pose means east and south in metres, compass bearing and pitch in degrees. Check the reported camera position because a blocked pose falls back to the named start.
+For an exact camera use a query such as `cam=H16&t=midday&pose=-133.8,86.6,248,8`. Pose means east and south in metres, compass bearing and pitch in degrees. Check the reported camera position because a blocked pose falls back to the named start. Inspect each PNG and increase the last argument (settling time in ms) if it shows the loading screen.
 
 For system Chromium set `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium` in each shell instead. The probe imports TypeScript directly and needs the dev server. [The walk runner](../scripts/check_afterlight_walks.cjs) covers Elena, joins, Eva, Jorge, south pool, paseo and beach. A pass covers sampled routes. Visual and placement review remain separate.
 
