@@ -351,6 +351,8 @@
       "level": "estimated",
       "why": "IMG_2764 and IMG_2765 show tall slender palms on the main-pool lawn, the nearest about 19 m from the camera on a bearing of about 330 degrees. One is built there, 15 m tall; position good to about 4 m. Two short thick generic palms the photos contradict were removed (Dave, 2026-11-12: the palm is inaccurate). 2026-11-19 (Dave): it stands on the right of the pink path where the path meets the deck, seen from the gate (IMG_2765, IMG_2764, IMG_2603, IMG_3076); moved there, side photographed, position along the path good to about 1-2 m."
     },
+    "ground_plan_middle_pool.json:middle-pool-north-lawn": {"level": "estimated", "why": "Photographed lawn; its triangle inside the gate is good to about 0.3-0.5 m from two fitted photos, the rest is read off the aerial."},
+    "ground_plan_middle_pool.json:middle-pool-north-path": {"level": "estimated", "why": "Photographed stone path (IMG_2331, 2341, 2505, 2679, 2714); line and width read off the aerial and two fitted photos, about 0.5 m; the short spur by the white wall (IMG_2193, 2194) is by eye."},
     "ground_plan_main_pool.json:lawn-pink-paths": {
       "level": "estimated",
       "why": "IMG_2764, IMG_2765 and IMG_2603 show a wide pink path under the camera running toward the pool, with lawn to the right. The line now passes through the IMG_2764 pin. Width 2.4 m is by eye; the line is good to about 4 m. 12 Nov: now laid on the surveyed lawn (it was buried under it), and the first line ends at the gateway instead of on the paseo. 13 Nov: the branch to the shower leaves at the IMG_2764 camera and a second branch forks west two metres on (IMG_2603), as the photos show; checked through the photo cameras. 13 Nov: the main path is moved onto the 2.5 m brown strip the georeferenced aerial shows from the gate to the pool's south-west corner (it ran 5-6 m further east). Drawn as one smooth network with rounded joins (src/smooth-path.ts, docs/SMOOTH_PATHS.md)."
@@ -612,8 +614,8 @@
       "why": "Low white wall and tall hedge beside the ramp clear in three photos; length, depth and exact position (about 1 m) estimated."
     },
     "raised_terraces.json:middle-pool-nw-hedge-bed": {
-      "level": "photographed",
-      "why": "Wall and hedge between the steps and the gate clear in three photos; line, length and depth estimated."
+      "level": "estimated",
+      "why": "Wall and hedge between the steps and the gate clear in three photos; its line, length, depth and the end beside the steps are estimated to 0.3-0.5 m, not measured."
     },
     "raised_terraces.json:middle-pool-curved-hedge-patio": {
       "level": "inferred",

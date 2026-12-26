@@ -586,7 +586,8 @@
   },
   "citedBy": [
    "middle_pool.json:middle-pool-shower",
-   "raised_terraces.json:middle-pool-north-terrace"
+   "raised_terraces.json:middle-pool-north-terrace",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ],
   "looksAt": [
    -128.5,
@@ -628,7 +629,8 @@
   },
   "citedBy": [
    "middle_pool.json:middle-pool-shower",
-   "raised_terraces.json:middle-pool-north-terrace"
+   "raised_terraces.json:middle-pool-north-terrace",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ],
   "looksAt": [
    -128.5,
@@ -680,6 +682,7 @@
   "looksAtFeatures": [
    "pool_decks.json:middle-deck",
    "backdrop.json:aerial-trees",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "pool:middle"
   ]
  },
@@ -2510,7 +2513,9 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "street:eva",
+   "ground_plan_middle_pool.json:middle-pool-north-path",
    "backdrop.json:aerial-trees"
   ]
  },
@@ -5001,7 +5006,9 @@
    "middle_pool_north.json:middle-pool-north-planter-cap",
    "middle_pool_north.json:middle-pool-north-white-steps",
    "raised_terraces.json:middle-pool-north-terrace",
-   "raised_terraces.json:middle-pool-nw-hedge-bed"
+   "raised_terraces.json:middle-pool-nw-hedge-bed",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ],
   "looksAt": [
    -133.0,
@@ -5009,6 +5016,7 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "pool_decks.json:middle-deck",
    "pool:middle",
    "backdrop.json:aerial-trees"
@@ -5059,10 +5067,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "backdrop.json:aerial-trees",
    "pool_decks.json:middle-deck",
-   "elena_lane_paving.json:elena-south-three-column",
-   "street:elena-south"
+   "elena_lane_paving.json:elena-south-three-column"
   ],
   "subject": "Middle pool west stone path, round drain, planter and separate deck lid"
  },
@@ -5448,7 +5456,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "raised_terraces.json:middle-pool-curved-hedge-patio"
+   "raised_terraces.json:middle-pool-curved-hedge-patio",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ],
   "looksAt": [
    -123.4,
@@ -5456,6 +5466,8 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path",
    "backdrop.json:aerial-trees",
    "raised_terraces.json:middle-pool-curved-hedge-patio"
   ]
@@ -9134,7 +9146,10 @@
    "altitude": 4.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
+  ],
   "looksAt": [
    -122.5,
    81.5
@@ -9142,7 +9157,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "raised_terraces.json:middle-pool-curved-hedge-patio"
+   "raised_terraces.json:middle-pool-curved-hedge-patio",
+   "ground_plan_middle_pool.json:middle-pool-north-path",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn"
   ]
  },
  {
@@ -15721,7 +15738,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "street:eva"
+   "street:eva",
+   "ground_plan_middle_pool.json:middle-pool-north-path",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn"
   ]
  },
  {
@@ -15755,7 +15774,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "middle_pool.json:middle-pool-shower"
+   "middle_pool.json:middle-pool-shower",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ],
   "looksAt": [
    -128.5,
@@ -15806,7 +15827,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "raised_terraces.json:middle-pool-north-terrace",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ]
  },
  {
@@ -17099,10 +17122,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "backdrop.json:aerial-trees",
    "pool_decks.json:middle-deck",
-   "elena_lane_paving.json:elena-south-three-column",
-   "street:elena-south"
+   "elena_lane_paving.json:elena-south-three-column"
   ],
   "subject": "Middle pool west path, drain and deck lid looking towards northwest entrance"
  },
@@ -17133,7 +17156,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "raised_terraces.json:middle-pool-north-terrace"
+   "raised_terraces.json:middle-pool-north-terrace",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ],
   "looksAt": [
    -134.6,
@@ -17142,7 +17167,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "raised_terraces.json:middle-pool-north-terrace",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "ground_plan_middle_pool.json:middle-pool-north-lawn",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ]
  },
  {
