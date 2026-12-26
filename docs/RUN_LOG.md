@@ -24,6 +24,9 @@ From run 1 (25 December 2026):
   the second passed every automatic check.
 - **Read what a red placement check names before acting on it.** If `main` moved while the checks were starting, it can blame
   the pull request for someone else's change. Merging `main` again clears that.
+- **Run `scripts/assign_photo_map.py`, then `build_references.py`, before the last push.** A red placement check used to stop
+  GitHub's job before it compared the generated files, so #503 merged with an out-of-date photo index and every later pull
+  request failed. That comparison now runs first.
 - **Turn a verifier's catch into a check** when a script can see it, and run that check on the old code to prove it fails there.
 - **Commit and push after each stage.** The usage limit stopped the builder twice.
 - **Merge `main` once, just before the last checks.** With several sessions merging, the generated files conflict every time.
