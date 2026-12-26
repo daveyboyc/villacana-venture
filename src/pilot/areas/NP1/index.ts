@@ -11,7 +11,7 @@ import { arch, archBand, bar, lathe, louvres, plasterPier, plasterWall } from ".
 import * as plan from "./plan";
 import { apron, bays, floor, furniture, inward, notch, notchFrame, patio, patioFront, pier, planter, stair, stairFrame, table, wallTop, type Bay } from "./plan";
 
-const skin = 0.07;
+const skin = 0.1;
 /** Colours of the small painted, clay and cloth pieces: MeshBuilder.seed picks one. */
 const TREAD = 0, CLAY = 1, CREAM = 2, SLATS = 3, WHITE = 4, DARK = 5, WRAP = 6, GREEN = 7;
 
@@ -32,6 +32,7 @@ export function buildGatewayPatio(M: Mats) {
 
   // 1. Levels. Paving at the foot, the raised floor and the beds behind its walls.
   stone.horizontal(apron, 0.012);
+  for (const t of [patio, planter]) stone.horizontal(t.outline, 0.008); // no lawn in the seams at the steps
   stone.horizontal(floorRing(patio), floor);
   soil.horizontal(planter.outline, planter.rise + 0.012);
   for (const run of plan.plantedRuns(patio)) {
@@ -92,8 +93,9 @@ export function buildGatewayPatio(M: Mats) {
     // A skin of render over the registry wall, just thick enough to cover the end of the side wall's roof.
     const { ax, az, cx, cz, ox, oz } = bay.frame, frame = frameFrom([ox - cx * skin, oz - cz * skin], [ax, az]);
     const wall = claimed.find((c) => onBay(bay, c.p) && onBay(bay, c.q));
-    // IMG_3169 shows the plain wall running well above the windows to a flat top. Its height is an estimate.
-    const top = Math.max((wall?.height ?? 6) + 0.55, 7), depth = 0.34;
+    // IMG_3169 shows the plain wall running well above the windows to a flat top. Its height is an estimate,
+    // enough to hide the ridge of the pitched roof this area's generated houses carry.
+    const top = Math.max((wall?.height ?? 6) + 1.45, 7.4), depth = 0.34;
     // The corner wall runs a little past the bay's own registry edge.
     const from = Math.min(0, ...claimed.filter((c) => onBay(bay, c.p) && onBay(bay, c.q)).map((c) => toLocal(frame, ...c.p)[0]));
     const sill = floor + 3.88, windows = bay.windows.map((w) => ({ ...w, height: 1.36, rise: 0.17 }));

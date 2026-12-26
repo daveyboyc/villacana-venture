@@ -158,12 +158,12 @@ export function plantGatewayPatio(beds: Beds) {
           old ? new THREE.Color(0.2, 0.16, 0.07) : new THREE.Color(range(rng, 0.055, 0.11), range(rng, 0.14, 0.23), range(rng, 0.035, 0.06)).multiplyScalar(1.15 - 0.4 * t));
       }
     }
-    for (let k = 0; k < Math.round(2600 * few); k++) {
+    for (let k = 0; k < Math.round(4600 * few); k++) {
       const a = rng() * Math.PI * 2, d = r * Math.sqrt(0.12 + 0.88 * rng()), edge = d / r, h = 0.1 + 0.34 * Math.sin(Math.min(1, (1.04 - edge) * 2.6) * 1.57) * range(rng, 0.35, 1);
       const px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d;
       place(beds.leaf, px, h, pz, range(rng, -1.3, 1.3), rng() * 6.3, range(rng, -1, 1), range(rng, 0.03, 0.055), new THREE.Color(range(rng, 0.045, 0.09), range(rng, 0.13, 0.22), range(rng, 0.03, 0.05)));
       if (k % 17 === 0) for (let j = 0; j < 5; j++)
-        place(beds.flower, px + range(rng, -0.02, 0.02), h + 0.045, pz + range(rng, -0.02, 0.02), -1.57 + range(rng, -0.6, 0.6), rng() * 6, rng() * 6, range(rng, 0.012, 0.02), new THREE.Color(range(rng, 0.5, 0.62), range(rng, 0.17, 0.25), range(rng, 0.6, 0.72)));
+        place(beds.flower, px + range(rng, -0.02, 0.02), h + 0.045, pz + range(rng, -0.02, 0.02), -1.57 + range(rng, -0.6, 0.6), rng() * 6, rng() * 6, range(rng, 0.016, 0.026), new THREE.Color(range(rng, 0.5, 0.62), range(rng, 0.17, 0.25), range(rng, 0.6, 0.72)));
     }
     for (const [a, d, size] of [[4.4, 0.72, 0.5], [5.3, 0.78, 0.42], [3.3, 0.7, 0.4]]) for (let k = 0; k < 26; k++)
       place(beds.blade, x + Math.cos(a) * d * r, 0.16, z + Math.sin(a) * d * r, 0.2 + 1.1 * (k / 26), k * 2.4, 0, size * range(rng, 0.8, 1.05), new THREE.Color(range(rng, 0.1, 0.14), range(rng, 0.19, 0.24), range(rng, 0.13, 0.17)));
