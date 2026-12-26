@@ -47,6 +47,16 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 26 December 2026 · Golden-hour gate and lifebuoy clearance (Calle Elena to north pool)
+
+- **Request** — Address the two approved robot findings along the same walk. See [#526 and the matched views](reviews/afterlight-elena-return/README.md).
+- **Evidence** — IMG_2974, 3169 and 3170 show the gate, lawn and paving. IMG_2204 and 2205 show the pool. The low-sun light is estimated.
+- **Changes** — Fade reflected light across the lawn and plaster. Allow glancing steps to slide around the three north lifebuoys without moving them. Add a two-way crouch regression to the Elena walk.
+- **Independent review** — The first lighting pass left a vertical band from the far lawn. The second passed seven walkable golden-hour views. The reviewer also found no intersections or new isolated pockets on a 10 cm grid around the rings.
+- **Checks** — Build, placement gate, layout browser regression, Elena route and four tourist tests passed. The 10 longer return walks all finished. The 40 short approaches went from 30 camera crossings to none.
+- **Time** — About 14 minutes through visual review. Rendering matched walks and compiling shaders took longest.
+- **Follow-up** — The old draft had closed, so the comparison uses a fresh main baseline. The first source push needed regenerated evidence hashes. Fixture placement, planting, the sampling alerts and a full-rate device check remain separate.
+
 ### 25 December 2026: the Calle Elena tunnel in the 3D model (elena)
 - **Asked for:** bring the model's covered walkway up to the original Afterlight; later, notes 1, 5 and 6
 - **Evidence:** twelve photos solved together (IMG_2203, 2255, 2459, 2518 to 2520, 2537, 2538, 2689, 2690, 2806, 2974) for shape
