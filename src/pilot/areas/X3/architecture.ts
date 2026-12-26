@@ -1039,7 +1039,6 @@ function buildLongCarParkWall(
   batch: (m: Material) => MeshBuilder,
   plasterClean: MeshBuilder,
 ): void {
-  const shadowCore = batch(mats.plaster);
   const ironBlack = batch(mats.base.ironBlack);
   const steel = batch(mats.base.steel);
   const [wallN, wallS] = carPark.wall.points as [P2, P2];
@@ -1057,8 +1056,6 @@ function buildLongCarParkWall(
     const gMin = Math.min(gA, gB);
     wallBlock(plasterClean, a, b, thick, gA - 0.3, topY, gB - 0.3, topY, gMin);
     copingCap(plasterClean, a, b, thick + 0.08, topY, topY, 0.09);
-    // Inset opaque shadow-caster core keeps real wall shadows on road & car park with zero grazing self-shadow stripes
-    addWallShadowCore(shadowCore, a, b, thick, gA - 0.3, topY, gB - 0.3, topY);
   }
 
   // 5 recessed dark square drainage/vent cutouts near the south foot on the road (+e) face (IMG_3124)
@@ -1929,7 +1926,7 @@ function buildUtilityRow(
   const timberBench = batch(mats.base.timberBench);
   const painted = batch(mats.base.painted);
 
-  // Set-back recess wall (s = 2..10, top = toB0(2.20)) routed through plasterClean + inset shadow core
+  // Set-back recess wall (s = 2..10, top = toB0(2.20)) routed through plasterClean (zero grazing self-shadow stripes)
   const recPts = serviceFrontage.recess.points as P2[];
   const recTop = toB0(serviceFrontage.recess.top);
   for (let i = 0; i + 1 < recPts.length; i++) {
@@ -1939,7 +1936,6 @@ function buildUtilityRow(
     const gB = x3Y(b[0], b[1]);
     wallBlock(plasterClean, a, b, serviceFrontage.recess.thickness, gA - 0.3, recTop, gB - 0.3, recTop, Math.min(gA, gB));
     copingCap(plasterClean, a, b, serviceFrontage.recess.thickness + 0.06, recTop, recTop, 0.07);
-    addWallShadowCore(plaster, a, b, serviceFrontage.recess.thickness, gA - 0.3, recTop, gB - 0.3, recTop);
   }
 
   // Low white utility trough/box with rounded lip along the west pavement foot (IMG_3124)

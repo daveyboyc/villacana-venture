@@ -1,10 +1,4 @@
-import {
-  CanvasTexture,
-  DoubleSide,
-  MeshStandardMaterial,
-  SRGBColorSpace,
-  type Material,
-} from "three";
+import { CanvasTexture, DoubleSide, type Material } from "three";
 import { pilotMaterial } from "../../render/materials/common";
 import type { Mats } from "../../scene/materials";
 
@@ -68,7 +62,10 @@ vec3 x3Bounce(vec3 albedo, vec3 wn, float strength) {
 
 function buildSignMaterial(kind: X3SignKind): Material {
   if (typeof document === "undefined") {
-    return new MeshStandardMaterial({ color: 0xdddddd, roughness: 0.55 });
+    return pilotMaterial({
+      key: `x3-sign-${kind}-fallback`,
+      surface: `PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){ PS s = newPS(); s.albedo = vec3(0.85); s.rough = 0.55; return s; }`,
+    });
   }
   const c = document.createElement("canvas");
   const isWide =
@@ -243,13 +240,26 @@ function buildSignMaterial(kind: X3SignKind): Material {
     }
   }
   const tex = new CanvasTexture(c);
-  tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = 4;
-  return new MeshStandardMaterial({
-    map: tex,
-    roughness: 0.58,
-    metalness: 0.04,
+  tex.needsUpdate = true;
+  const mat = pilotMaterial({
+    key: `x3-sign-${kind}`,
+    uniforms: { uSign: { value: tex } },
+    surface:
+      X3_BOUNCE +
+      `
+uniform sampler2D uSign;
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+  PS s = newPS();
+  vec3 texC = texture2D(uSign, clamp(uv, 0.0, 1.0)).rgb;
+  s.albedo = pow(max(texC, vec3(0.0)), vec3(2.2));
+  s.emissive = x3Bounce(s.albedo, wn, 0.92);
+  s.rough = 0.50;
+  return s;
+}`,
   });
+  mat.name = `x3-sign-${kind}`;
+  return mat;
 }
 
 /**

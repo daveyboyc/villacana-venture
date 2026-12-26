@@ -2595,12 +2595,14 @@ function buildParkedCar(
 
   // Sculpted A-pillars, slim dark B-pillars, curved C-pillars, and outward-facing beveled wing mirrors
   for (const side of [-1, 1] as const) {
-    const cBot = side * (glassBotHW + 0.008);
-    const cTop = side * (roofRailHW + 0.008);
-    rod(paint, v3(...pt(glassFrontA, beltY - 0.01, cBot)), v3(...pt(roofFrontA, roofRailY, cTop)), 0.036, 0.028, 8);
+    const cABot = side * (glassBotHW * 0.85);
+    const cATop = side * (roofRailHW * 0.96);
+    const cBot = side * (glassBotHW * 0.96);
+    const cTop = side * (roofRailHW * 0.98);
+    rod(paint, v3(...pt(glassFrontA, beltY - 0.01, cABot)), v3(...pt(roofFrontA, roofRailY, cATop)), 0.032, 0.026, 8);
     const bA = lerp(roofBackA, roofFrontA, 0.5);
-    rod(dark, v3(...pt(bA, beltY - 0.01, cBot)), v3(...pt(bA, roofRailY, cTop)), 0.032, 0.028, 8);
-    rod(paint, v3(...pt(glassRearA + 0.05, beltY - 0.01, cBot)), v3(...pt(roofBackA + 0.04, roofRailY, cTop)), 0.056, 0.044, 8);
+    rod(dark, v3(...pt(bA, beltY - 0.01, cBot)), v3(...pt(bA, roofRailY, cTop)), 0.03, 0.026, 8);
+    rod(paint, v3(...pt(glassRearA + 0.05, beltY - 0.01, cBot)), v3(...pt(roofBackA + 0.04, roofRailY, cTop)), 0.052, 0.042, 8);
 
     // Compact beveled wing mirror — strictly ordered min/max across c so side = -1 faces cleanly outward!
     const mA = cowlA - 0.16;
