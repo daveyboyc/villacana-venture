@@ -2,6 +2,7 @@
 
 Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the table in [ELENA_STANDARD.md](ELENA_STANDARD.md).
 Updated 26 December 2026. The coordinator is not scheduled yet.
+Taking over in another tool? Read [START_HERE.md](START_HERE.md) first.
 
 ## Being worked on
 
@@ -9,13 +10,15 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 |---|---|---|---|
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
 | Pintor Picasso and the car park in Afterlight | picasso | #516 | Merged 26 December; approved against 11 photos, planting estimated by eye. Fixes to the long wall, hedge planter, drain and office sign follow |
-| House fronts traced from the photos, in Afterlight | south-pool | same branch, after Picasso | Next |
+| House fronts round the south pool, in Afterlight | south-pool | #525 | Draft; waiting for a verifier. What is left is in its description |
+| Raised patio by the Elena gateway (note 3), in Afterlight | north-pool | #523 | Draft; second round. What is left is in its description |
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |
 | Clean white walls in Afterlight: stains, damp, flaking and grime taken out of the shared wall paint | all areas | #517, merged with #521 | Merged 26 December; approved after merging. Rough midday plaster it flagged is fixed with the west fronts |
 | North side of the middle pool in Afterlight, drawn from the model's path, lawn, patio, wall and hedge shapes | middle-pool | #521 | Merged 26 December; approved after merging, with follow-ups at the gate corner, wall end and east end |
-| Middle pool house fronts, west side: traced doors, windows, tiled balcony, flat tops and climbers | middle-pool | `claude/afterlight-pool-fronts-1798304801` | First review asked for fixes, now made; second look running |
+| Middle pool house fronts, west side: traced doors, windows, tiled balcony, flat tops and climbers | middle-pool | #524 | Merged 26 December; approved with follow-ups, listed under Middle pool below |
+| Middle pool house fronts, south and east sides | middle-pool | #522 | Merged 26 December; one broken window, listed below |
 | House fronts on blank blocks, Afterlight | eva, seaward-lanes, paseo | #494, brought to `main` by #498 | Live |
 | Path between the junction lawns | elena, cervantes | branch `claude/charming-hopper-4e63jr` | Approved with notes; placement check red |
 | Approval for measured heights | checks | branch `claude/height-approval` | Draft, no tests yet; the path above waits for it |
@@ -23,10 +26,37 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 ## Next
 
 1. The next Afterlight area in the ELENA_STANDARD.md table that nobody is working on.
-2. The raised patio by the Elena gateway (note 3) in Afterlight; Base has it since #503.
+2. The middle pool list below.
+
+## Middle pool: what is left in Afterlight
+
+In this order. Each came from a verifier comparing the live version with the photos.
+
+| What | Where | What is known |
+|---|---|---|
+| Broken window: a white triangle covers half the glass | South row, upper window at `u` 6.95 (`frontPlan.ts`) | The wall's own surface is drawn across the opening: `plate()` in `fronts.ts` cuts the holes with `ShapeUtils.triangulateShape`, which gets this one wrong |
+| White wall shows through the left leaf of the south house's door; a thin strip with a moulded cap by its corner | West side, `u` 0.35 to 1.7 | The gate lane's end wall (`areas/W2`, mesh `W2-lime`) stands 2 to 3 cm in front of the new wall, up to 6.2 m |
+| Lanterns should be ornate and white, roof tiles more mottled, the corner climber wider | West side, `westFronts.ts`, `data/middle_pool_west_fronts.json` | IMG_2245, IMG_2679, IMG_2680 |
+| Bare earth and an exposed wedge by the patio steps; no low white wall in front of the northern hedge | West side | IMG_2680 shows wall, hedge and lawn |
+| Stone should wrap the gate corner about 3 m before the lawn's point | (-138.4, 82.6), view H15 | IMG_2331, IMG_2714; `data/ground_plan_middle_pool.json` |
+| The low white wall should taper almost to the ground at the gate, and run as a smooth curve | North side, `data/raised_terraces.json` | IMG_2714 |
+| Bare brown strips and the abrupt path end; two birds-of-paradise the photos do not show | (-126.4, 82.3), (-125 to -124, 82.4), (-119, 83.5); plants at (-123.85, 81.3), (-121.22, 81.9) | IMG_2505, IMG_2679 |
+| Glass fence round the pool | Whole pool | The biggest gap left. Not started |
+| Low wall and hedge right of the north-west gate, bollard light, bin | North side | IMG_2331 |
+| House fronts on the north row | North side | Not started; west, south and east are done |
+
+Smaller faults seen elsewhere:
+
+- Faint tan flecks on upper walls at golden hour, all areas. Dave wants the walls clean and white.
+- Small dark vertical marks on the Calle Jorge planter walls (view J2, IMG_2182, IMG_2230).
+- `scripts/pilot_MP1_route.cjs` fails near (-137.6, 89.0) and (-135.8, 100.2). It is not one of the walks GitHub runs.
+- `scripts/test_photo_coverage.py` fails on `main`, because `public/photo-coverage.json` is out of date.
+- `limewash()` in `render/materials/weathering.ts` is unused, and would bring stains back if used.
 
 ## Answered by Dave
 
+- 25 December: walls stay clean and white like the photos: no stains, damp or wear, in any area.
+- 26 December: all work in the repository must be able to continue later from Codex. How: [START_HERE.md](START_HERE.md).
 - 26 December: build in Afterlight first; correct Base only where the area being built needs it (AGENTS.md, Current focus).
 - 25 December: a PR may merge with only the placement check red, under the limits in AGENTS.md (Merging).
 - 26 December: people use two pages, Base and Afterlight, and Base opens with details by default (#514).

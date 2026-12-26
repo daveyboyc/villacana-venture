@@ -1,5 +1,7 @@
 # Villacana
 
+**Continuing the work with Codex, Claude Code or another agent?** Start with [docs/START_HERE.md](docs/START_HERE.md).
+
 A 3D model of the resort, matched to the map and the reference photos, and
 looked at in **Inspect**. **Walk is not the current work.** Layout is the clear
 structural view. **Show details** is where the photo-backed fittings have to be

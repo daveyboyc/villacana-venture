@@ -1,5 +1,7 @@
 # Villacana project direction
 
+New to this repository, or taking over from another agent? Start with `docs/START_HERE.md`: setup, where the code is, commands and handover.
+
 ## Current focus: Afterlight, area by area (Dave, 2026-12-26)
 
 Dave: *"base has enough of a 'base' already and the remaining parts can be fixed when we get to afterlight version"*.

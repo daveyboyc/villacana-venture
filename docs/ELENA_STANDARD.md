@@ -72,7 +72,7 @@ finds none that looks less complete. "Better than before" does not count.
 |---|---|---|---|---|
 | 1 | Calle Elena and the tunnel | **The standard** | 0 of 71; tunnel lacks recesses, side windows, kerbs, full pots | 7 |
 | 1 | Cervantes, Elena junction | **The standard** | 0 of 147 for the whole street | 10 |
-| 2 | Middle pool | Close | 0 of 40 | 0 |
+| 2 | Middle pool | Close; west, south and east fronts traced from photos in Afterlight, north row not. What is left is in STATUS.md | 0 of 40 | 2 |
 | 3 | South pool | Pool; houses carry the model's generated fronts, not traced from photos | 0 of 27 | 1 |
 | 4 | North pool | Close | 26 of 108 | 3 |
 | 5 | Calle Eva | West part-finished; east has generated fronts | 0 of 146 | 1 |
