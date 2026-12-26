@@ -718,13 +718,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   vec2 panel = fract(uv * vec2(2.0, 2.0));
   float border = step(0.07, panel.x) * step(panel.x, 0.93) * step(0.08, panel.y) * step(panel.y, 0.92);
-  float diag = fract((panel.x + panel.y) * 6.5);
+  float diag = fract((panel.x + panel.y) * 4.0);
   float slot = border * step(0.42, diag) * step(diag, 0.76);
-  vec3 iron = vec3(0.22, 0.21, 0.19) * (0.88 + 0.22 * vnoise2(wp.xz * 95.0));
+  vec3 iron = vec3(0.40, 0.38, 0.35) * (0.88 + 0.22 * vnoise2(wp.xz * 95.0));
   vec3 gap = vec3(0.04, 0.04, 0.045);
   s.albedo = mix(iron, gap, slot);
   s.emissive = x3Bounce(s.albedo, wn, 0.48);
-  s.metal = mix(0.55, 0.05, slot);
+  s.metal = 0.05; // weathered iron: a metal with nothing to reflect renders black
   s.rough = mix(0.62, 0.96, slot);
   s.height = (1.0 - slot) * 0.005;
   return s;

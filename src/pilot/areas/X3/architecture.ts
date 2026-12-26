@@ -8,6 +8,7 @@ import beachLane from "../../../../data/picasso_beach_lane.json";
 import lawnWall from "../../../../data/picasso_lawn_wall.json";
 import frontPatios from "../../../../data/picasso_front_patios.json";
 import cervantesEastDetails from "../../../../data/cervantes_east_details.json";
+import laneEdges from "../../../../data/cervantes_lane_edges.json";
 import skeleton from "../../../../public/map/skeleton.json";
 import { REGISTRY } from "../../data/registry";
 import { pilotMaterial } from "../../render/materials/common";
@@ -1034,6 +1035,31 @@ function addRecessedArchedWindow(
 // ---------------------------------------------------------------------------
 // 1. Long white east car-park wall (IMG_3125, 3129, 3124)
 // ---------------------------------------------------------------------------
+/** White planter wall under the Cervantes hedge (IMG_2444, IMG_3202), from data/cervantes_lane_edges.json. */
+function buildThujaPlanter(mats: X3Mats, batch: (m: Material) => MeshBuilder): void {
+  const bed = laneEdges.planters.find((b) => b.id === "cervantes-east-north-thuja-planter");
+  if (!bed) throw new Error("Cervantes thuja planter is missing from data/cervantes_lane_edges.json");
+  const wall = batch(mats.plaster);
+  const soil = batch(mats.base.soil);
+  const [s0, s1] = bed.s;
+  const h = bed.wall * 0.5;
+  const near = bed.o[0] - h;
+  const far = bed.o[1] + h;
+  const mid = (near + far) * 0.5;
+  const run = (from: P2, to: P2, mesh: MeshBuilder, width: number, height: number) => {
+    const a = cervantesPt(from[0], from[1]) as P2;
+    const b = cervantesPt(to[0], to[1]) as P2;
+    const ga = x3Y(a[0], a[1]);
+    const gb = x3Y(b[0], b[1]);
+    wallBlock(mesh, a, b, width, ga - 0.3, ga + height, gb - 0.3, gb + height);
+  };
+  run([s0, near], [s1, near], wall, bed.wall, bed.height);
+  run([s0, far], [s1, far], wall, bed.wall, bed.height);
+  run([s0 + h, near - h], [s0 + h, far + h], wall, bed.wall, bed.height);
+  run([s1 - h, near - h], [s1 - h, far + h], wall, bed.wall, bed.height);
+  run([s0 + h, mid], [s1 - h, mid], soil, Math.abs(near - far) - bed.wall, bed.height - 0.06);
+}
+
 function buildLongCarParkWall(
   mats: X3Mats,
   batch: (m: Material) => MeshBuilder,
@@ -1046,17 +1072,41 @@ function buildLongCarParkWall(
   const thick = 0.26;
   const segCount = Math.max(1, Math.round(WALL_LENGTH / 12));
 
+  // One continuous face: separate blocks leave hairline cracks that show sunlit end caps at every joint.
+  const wx = (wallS[0] - wallN[0]) / WALL_LENGTH;
+  const wz = (wallS[1] - wallN[1]) / WALL_LENGTH;
+  const stations = Array.from({ length: segCount + 1 }, (_, i) => {
+    const t = i / segCount;
+    const x = lerp(wallN[0], wallS[0], t);
+    const z = lerp(wallN[1], wallS[1], t);
+    const h = thick * 0.5;
+    return { u: t * WALL_LENGTH, g: x3Y(x, z), left: [x + wz * h, z - wx * h] as P2, right: [x - wz * h, z + wx * h] as P2 };
+  });
+  const face = (p: P2, gp: number, up: number, q: P2, gq: number, uq: number) =>
+    plasterClean.quadUV(
+      p3(p[0], gp - 0.3, p[1]),
+      p3(q[0], gq - 0.3, q[1]),
+      p3(q[0], topY, q[1]),
+      p3(p[0], topY, p[1]),
+      [up, -0.3],
+      [uq, -0.3],
+      [uq, topY - gq],
+      [up, topY - gp],
+    );
   for (let i = 0; i < segCount; i++) {
-    const t0 = i / segCount;
-    const t1 = (i + 1) / segCount;
-    const a: P2 = [lerp(wallN[0], wallS[0], t0), lerp(wallN[1], wallS[1], t0)];
-    const b: P2 = [lerp(wallN[0], wallS[0], t1), lerp(wallN[1], wallS[1], t1)];
-    const gA = x3Y(a[0], a[1]);
-    const gB = x3Y(b[0], b[1]);
-    const gMin = Math.min(gA, gB);
-    wallBlock(plasterClean, a, b, thick, gA - 0.3, topY, gB - 0.3, topY, gMin);
-    copingCap(plasterClean, a, b, thick + 0.08, topY, topY, 0.09);
+    const a = stations[i];
+    const b = stations[i + 1];
+    face(b.left, b.g, b.u, a.left, a.g, a.u);
+    face(a.right, a.g, a.u, b.right, b.g, b.u);
   }
+  const first = stations[0];
+  const last = stations[segCount];
+  face(first.left, first.g, 0, first.right, first.g, thick);
+  face(last.right, last.g, 0, last.left, last.g, thick);
+  copingCap(plasterClean, wallN, wallS, thick + 0.08, topY, topY, 0.09);
+  // A hidden core throws the wall's shadow. One piece, so no light leaks between sections.
+  const foot = Math.min(...stations.map((s) => s.g)) - 0.3;
+  addWallShadowCore(batch(mats.plaster), wallN, wallS, thick, foot, topY);
 
   // 5 recessed dark square drainage/vent cutouts near the south foot on the road (+e) face (IMG_3124)
   const tx = WALL_FRAME.ax;
@@ -3943,25 +3993,10 @@ function buildResidencesOfficeAndPatios(
     const ex = lerp(ea[0], eb[0], 0.5);
     const ez = lerp(ea[1], eb[1], 0.5);
     const ge = x3Y(ex, ez);
-    // Secondary arched doorway + Comunidad header mirroring IMG_3098 left entrance bay
+    // Second doorway, estimated. IMG_3098 shows one Comunidad sign, on the other entrance.
     orientedSolid(glass, ex + enx * 0.04, ez + enz * 0.04, eux, euz, 1.45, 0.05, ge + 0.05, ge + 2.25);
     orientedSolid(timberDark, ex + enx * 0.06, ez + enz * 0.06, eux, euz, 1.55, 0.06, ge + 2.22, ge + 2.3);
     orientedSolid(timberDark, ex + enx * 0.06, ez + enz * 0.06, eux, euz, 0.07, 0.06, ge + 0.05, ge + 2.25);
-    addSignBoard(
-      mats,
-      batch,
-      "comunidad",
-      ex,
-      ez,
-      enx,
-      enz,
-      ge + 2.86,
-      2.45,
-      0.56,
-      0.03,
-      mats.base.timberDark,
-      0.02,
-    );
 
     // Dark timber & cast-iron Mediterranean park bench on the left formal-plaza walkway (IMG_3098)
     const benchX = -47.6;
@@ -4069,6 +4104,7 @@ function buildResidencesOfficeAndPatios(
 export function buildX3Architecture(mats: X3Mats, batch: (mat: Material) => MeshBuilder): void {
   const plasterClean = batch(makePlasterCleanMat());
   buildLongCarParkWall(mats, batch, plasterClean);
+  buildThujaPlanter(mats, batch);
   buildNorthEntrance(mats, batch, plasterClean);
   buildBinStore(mats, batch, plasterClean);
   buildUtilityRow(mats, batch, plasterClean);
