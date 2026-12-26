@@ -7,6 +7,7 @@ import { canvasTexture } from "../../../materials";
 export type Range = [number, number];
 export type Opening = {
   s: Range; foot: number; spring: number; crown: number; leaves: number;
+  fold?: "start" | "end"; // side the open leaf of a "half" opening folds to
   kind: "shutters" | "half" | "glass" | "picture" | "pane" | "open";
 };
 export type Finish = "white" | "timber" | "louvre" | "glass" | "iron" | "ironGreen" | "tile" | "dark" | "canvas" | "lamp";
@@ -147,8 +148,9 @@ export function joinery(kit: FrontKit, o: Opening, face: number, recess: number)
   else if (o.kind === "half") {
     // One shutter leaf closed, the other folded back to show the glazed door (IMG_2645, IMG_2643).
     glazed(kit, o, z - 0.05, 2);
-    leaf(kit, o, o.s[0] + w / 2, o.s[1], z + 0.004);
-    folded(kit, o, -1, Math.min(w / 2, 0.55), face);
+    const end = o.fold === "end", mid = o.s[0] + w / 2;
+    leaf(kit, o, end ? o.s[0] : mid, end ? mid : o.s[1], z + 0.004);
+    folded(kit, o, end ? 1 : -1, Math.min(w / 2, 0.55), face);
   } else glazed(kit, o, z, o.kind === "glass" ? o.leaves : 1);
 }
 /** A projecting string course: three steps growing upward, the shape shared by every moulding here. */

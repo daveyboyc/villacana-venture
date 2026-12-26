@@ -1,39 +1,45 @@
 import * as T from "three";
 import plan from "../../../../data/south_pool_fronts.json";
 import { candelabraCactus } from "../../../candelabra-cactus";
-import { seeded, wallClimber } from "../../../clipped-plants";
+import { seeded } from "../../../clipped-plants";
 import type { Skeleton, Vec2 } from "../../../types";
+import { MeshBuilder } from "../../util/mesh";
+import { rod } from "../W1/forms";
 import { finishes } from "./frontKit";
 import { frontEdge } from "./fronts";
 
 type Plant = {
   id: string; kind: string; building: string; edge: number; s: [number, number];
-  out: number | [number, number]; height: number; foot?: number; flower?: string;
+  out: number | [number, number]; height: number; root?: number; flower?: string;
 };
 const plants = plan.planting as unknown as Plant[];
 type Point = { at: T.Vector3; n: T.Vector3 };
 /** A coat of glossy leaves over the points `surface` picks, round a dark core. */
-function leafy(core: T.BufferGeometry, count: number, rng: () => number, surface: () => Point, flower?: string): T.Group {
+function leafy(core: T.BufferGeometry | null, count: number, rng: () => number, surface: () => Point, flower?: string, petals = 0.09, scale = 1): T.Group {
   const group = new T.Group();
-  const inside = new T.Mesh(core, new T.MeshStandardMaterial({ color: 0x1f2f1a, roughness: 1 }));
-  inside.castShadow = inside.receiveShadow = true;
+  if (core) {
+    const inside = new T.Mesh(core, new T.MeshStandardMaterial({ color: 0x1f2f1a, roughness: 1 }));
+    inside.castShadow = inside.receiveShadow = true;
+    group.add(inside);
+  }
   // One leaf: a shallow fold along the midrib.
   const leaf = new T.BufferGeometry();
   leaf.setAttribute("position", new T.Float32BufferAttribute([0, 0, 0, 0.5, 0.45, 0.1, 0, 1, 0.04, 0, 0, 0, 0, 1, 0.04, -0.5, 0.45, 0.1], 3));
   leaf.computeVertexNormals();
   const leaves = new T.InstancedMesh(leaf, new T.MeshStandardMaterial({ roughness: 0.55, side: T.DoubleSide }), count);
   for (let i = 0; i < count; i++) {
-    const { at, n } = surface(), petal = !!flower && n.y > -0.1 && rng() < 0.09;
+    const { at, n } = surface(), petal = !!flower && n.y > -0.1 && rng() < petals;
     const out = n.clone().add(new T.Vector3(rng() - 0.5, rng() - 0.25, rng() - 0.5).multiplyScalar(1.3)).normalize();
     at.addScaledVector(n, -0.05 + rng() * 0.055 + (petal ? 0.03 : 0));
     const up = new T.Vector3(rng() - 0.5, 0.75, rng() - 0.5).addScaledVector(n, 0.45), x = up.cross(out).normalize();
-    const size = 0.055 + rng() * 0.045;
+    const size = (0.055 + rng() * 0.045) * scale;
     leaves.setMatrixAt(i, new T.Matrix4().makeBasis(x.clone().multiplyScalar(size * 0.6), out.clone().cross(x).multiplyScalar(size), out).setPosition(at));
     leaves.setColorAt(i, new T.Color(petal ? flower : ["#3d5534", "#4c663d", "#5f7a49", "#354a2f"][Math.floor(rng() * 4)]).offsetHSL(0, 0, (rng() - 0.5) * 0.06));
   }
   leaves.receiveShadow = true;
   leaves.computeBoundingSphere();
-  return group.add(inside, leaves);
+  leaves.castShadow = !core; // a hedge's core casts for it
+  return group.add(leaves);
 }
 /** A square-clipped hedge, x along it, z across. */
 function clipped(length: number, depth: number, height: number, seed: number): T.Group {
@@ -72,6 +78,60 @@ function mound(length: number, depth: number, height: number, seed: number, flow
 }
 const CACTUS_TRUNK = 0.45;
 
+type Slab = { s: [number, number]; out: number; y: [number, number] };
+/**
+ * A trained climber (IMG_2642, IMG_3034): a bare woody trunk or two, branches that fan out over the wall, and leaves in
+ * loose clumps along them. x runs along the wall from the root in the `sign` direction, z out of it. Nothing grows through a slab.
+ */
+function vine(p: Plant, sign: number, slabs: Slab[], seed: number): T.Group {
+  const rng = seeded(seed), wood = new MeshBuilder(), root = p.root!, H = p.height, V = T.Vector3;
+  const inSlab = (q: T.Vector3) => slabs.some((b) => { const s = root + q.x * sign; return s > b.s[0] - 0.07 && s < b.s[1] + 0.07 && q.z < b.out + 0.07 && q.y > b.y[0] - 0.05 && q.y < b.y[1] + 0.04; });
+  const lo = Math.min(...p.s.map((s) => (s - root) * sign)), hi = Math.max(...p.s.map((s) => (s - root) * sign));
+  const clumps: { q: T.Vector3; r: number }[] = [];
+  const stem = (a: T.Vector3, b: T.Vector3, r0: number, r1: number): boolean => {
+    for (let i = 1; i <= 8; i++) if (inSlab(a.clone().lerp(b, i / 8))) return false;
+    rod(wood, a, b, r0, r1, 6);
+    return true;
+  };
+  const branch = (from: T.Vector3, lean: number, length: number, r: number, depth: number) => {
+    let a = from, turn = lean;
+    const steps = 4;
+    for (let i = 0; i < steps; i++) {
+      turn += (rng() - 0.5) * 0.7;
+      const step = (length / steps) * (0.8 + rng() * 0.4);
+      // Shoots turn back before the edge of their space rather than lining up along it.
+      if (a.x + Math.sin(turn) * step > hi - rng() * 0.35 * (hi - lo) || a.x + Math.sin(turn) * step < lo + rng() * 0.35 * (hi - lo)) turn = (a.x > (lo + hi) / 2 ? -1 : 1) * rng() * 0.8;
+      const b = new V(T.MathUtils.clamp(a.x + Math.sin(turn) * step, lo, hi), a.y + Math.cos(turn) * step, 0.06 + rng() * 0.13);
+      if (b.y > H * (0.72 + 0.28 * rng())) return;
+      if (!stem(a, b, r * (1 - i * 0.18), r * (0.82 - i * 0.18))) return;
+      if (depth || i) clumps.push({ q: b, r: 0.1 + rng() * 0.2 });
+      if (depth < 2 && rng() < 0.75) branch(b, turn + (rng() < 0.5 ? -1 : 1) * (0.6 + rng() * 0.7), length * 0.5, r * 0.5, depth + 1);
+      a = b;
+    }
+  };
+  for (let k = 0; k < 2; k++) {
+    let a = new V((k - 0.5) * 0.12, 0, 0.09);
+    const top = H * (p.flower ? 0.2 : 0.3) * (0.8 + rng() * 0.4);
+    for (let i = 1; i <= 4; i++) {
+      const b = new V(T.MathUtils.clamp((k - 0.5) * 0.12 + (rng() - 0.5) * 0.16, lo, hi), (top * i) / 4, 0.07 + rng() * 0.05);
+      if (!stem(a, b, 0.032 - i * 0.003, 0.029 - i * 0.003)) break;
+      a = b;
+    }
+    // One leader keeps to the root's own line, which the data puts clear of balconies.
+    branch(a, 0, H - a.y, 0.018, 0);
+    for (let i = 0; i < 3; i++) branch(a, (rng() - 0.5) * 2.9, (H - a.y) * (0.5 + rng() * 0.4), 0.014, 0);
+  }
+  const group = new T.Group(), bark = new T.Mesh(wood.build(), new T.MeshStandardMaterial({ color: 0x7c6a55, roughness: 0.95 }));
+  bark.castShadow = bark.receiveShadow = true;
+  group.add(bark);
+  const spots = clumps.flatMap((c) => Array.from({ length: Math.round(c.r * (p.flower ? 230 : 120)) }, () => {
+    const d = new V(rng() + rng() - 1, rng() + rng() - 1, (rng() - 0.35) * 0.9).multiplyScalar(c.r), at = c.q.clone().add(d);
+    at.z = Math.max(0.05, at.z);
+    return { at, n: new V(d.x * 1.5, d.y + 0.1, 0.35).normalize() };
+  })).filter(({ at }) => at.x > lo - 0.12 && at.x < hi + 0.12 && !inSlab(at));
+  let i = 0;
+  return group.add(leafy(null, spots.length, rng, () => spots[i++], p.flower, 0.42, 1.05));
+}
 /** Clipped hedges, shrubs, climbers, the big candelabra cactus and the white planters against the fronts. */
 export function frontPlanting(map: Skeleton, ground: (x: number, z: number) => number): T.Group {
   const all = new T.Group();
@@ -83,8 +143,12 @@ export function frontPlanting(map: Skeleton, ground: (x: number, z: number) => n
     const mirrored = m.determinant() < 0, yaw = Math.atan2(e[8], e[10]);
     let o: T.Group, s = mid, out = 0;
     if (p.kind === "climber") {
-      o = wallClimber({ length, height: p.height, depth: 0.38, seed, flowers: p.flower ? Math.round(length * p.height * 120) : 0, flowerColour: p.flower, sparse: !p.flower });
-      s = mirrored ? p.s[1] : p.s[0];
+      const slabs = plan.walls.filter((w) => w.building === p.building && w.edge === p.edge).flatMap((w) => {
+        const x = w as unknown as { slabs?: Slab[]; awnings?: { s: [number, number]; out: number; y: number }[] };
+        return [...(x.slabs ?? []), ...(x.awnings ?? []).map((a) => ({ s: a.s, out: a.out + 0.22, y: [a.y - 0.1, a.y + 0.1] as [number, number] }))];
+      });
+      s = p.root!;
+      o = vine(p, mirrored ? -1 : 1, slabs, seed);
       out = p.out as number;
     } else {
       const [a, b] = p.out as [number, number], along = length >= b - a;
@@ -96,7 +160,7 @@ export function frontPlanting(map: Skeleton, ground: (x: number, z: number) => n
         o = mound(length, b - a, p.height, seed, p.flower);
     }
     const [x, z] = f.at(s, out), [gx, gz] = f.at(mid, out + 0.3);
-    o.position.set(x, (p.kind === "climber" ? Math.min(ground(x, z), ground(gx, gz)) + (p.foot ?? 0) : ground(x, z)) - 0.03, z);
+    o.position.set(x, (p.kind === "climber" ? Math.min(ground(x, z), ground(gx, gz)) : ground(x, z)) - 0.03, z);
     o.rotation.y = yaw;
     o.name = `front-plant:${p.id}`;
     all.add(o);

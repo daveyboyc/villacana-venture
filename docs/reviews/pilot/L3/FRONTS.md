@@ -89,3 +89,18 @@ Differences still visible:
 - Shutters on the turret are all closed; in the photos some stand open.
 - Not built: awning cloths, garden furniture, bollard lights, the yuccas, roof aerials and the small roof vents.
 - L3N stands on the lawn, inside the fence. IMG_2349 was taken outside it.
+
+## Fixes after the first check (26 December 2026)
+
+- **North row ground.** The walls and the walking height were right; the ground itself was missing. The drawn lawn stopped
+  about 4 m short of the row, and behind it the view fell through to the far backdrop at -3.25 m, which looked like a lawn 1.2 m
+  too low. The laser survey (`data/terrain.json`) gives 0.55 to 0.63 m along the row, level with the doors.
+  Ground is now drawn at that level as far as Calle Silvia and Calle Jorge. The paved strip along the row
+  (`northTerrace` in `data/south_pool_fronts.json`) shows on the aerial photo only: its outline and stone are inferred.
+  `data/levels_survey.json` has no entry for this lawn. A photo from the row itself is still wanted.
+- **Corners.** The solid block now forms the last 8 cm of each wall, so no joint shows down the corners.
+- **Climbers** have trunks, branches and an uneven outline, and stay out of balcony floors. Their exact shape is by eye.
+- **Turret** foot is closed. **Wall 23**'s open ground-floor shutter now folds away from the projecting wall.
+- **Candelabra cactus** position is estimated: the camera of IMG_2642 is only weakly solved.
+- **Left:** faint upright shadow stripes under the east corner awning at midday. They come from the sill moulding above it, lit
+  almost edge-on, at the resolution of the shared shadow map.
