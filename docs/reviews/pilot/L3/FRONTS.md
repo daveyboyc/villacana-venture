@@ -75,3 +75,17 @@ to which house cannot be told. **Not to be built** without a photo from the lawn
 - East: the registry gives the corner behind wall 74 two storeys; it has one.
 - The arch on wall 30 is about 2.7 m wide. The model's passage is 2.1 m wide with a 1.66 m clear arch.
 - Lawn level: the survey puts the ground 0.6 m high at the west wall. IMG_2645 suggests about 0.35 m. Not changed.
+
+## What was built (26 December 2026)
+
+All walls listed above except those marked generated. Shapes are in `data/south_pool_fronts.json`; Afterlight builds them in
+`src/pilot/areas/L3/fronts.ts`, and the 3D model puts its nearest doors, windows and balconies in the same places.
+Compare views L3W (IMG_2645), L3E (IMG_3034), L3H (IMG_3033), L3G (IMG_2642) and L3N (IMG_2349) with their photos.
+
+Differences still visible:
+
+- The flower beds by the arcade path are not where the photos show them (`south-pool-arcade-bed-position`).
+- Roofs of the west row look 0.2 to 0.3 m high against IMG_2645, because the fronts stand on the survey's higher ground (`south-pool-west-lawn-height`).
+- Shutters on the turret are all closed; in the photos some stand open.
+- Not built: awning cloths, garden furniture, bollard lights, the yuccas, roof aerials and the small roof vents.
+- L3N stands on the lawn, inside the fence. IMG_2349 was taken outside it.
