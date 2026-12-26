@@ -83,7 +83,7 @@ finds none that looks less complete. "Better than before" does not count.
 | 10 | Barraka and the beach | Simple shapes | none in the kit | 3 |
 | 11 | Main pool | Not built | 0 of 32 | 8 |
 | 12 | Loira, Bolivia, Alberto, Isabel | Mostly not built | 4 of 253 | 8 |
-| 13 | Picasso and the car park | First build in; #500's finish is only on the old branch | 0 of 274 | 12 |
+| 13 | Picasso and the car park | Finished version live (#516); office front, palms and cars still short of the photos | 0 of 274 | 12 |
 
 What is being worked on now is in [STATUS.md](STATUS.md). The order follows how much is photographed. The model column shows
 where Afterlight has little measured detail to read, not a list of work to do first.

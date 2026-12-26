@@ -8,14 +8,14 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 | Piece | Area | Where | State |
 |---|---|---|---|
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
-| Pintor Picasso and the car park: the finish from #500 and #502, which had only reached the old Afterlight branch | picasso | `claude/youthful-dijkstra-yioq8z` | Being checked against the photos |
+| Pintor Picasso and the car park in Afterlight | picasso | #516 | Merged 26 December; approved against 11 photos, planting estimated by eye. Fixes to the long wall, hedge planter, drain and office sign follow |
 | House fronts traced from the photos, in Afterlight | south-pool | same branch, after Picasso | Next |
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |
 | Clean white walls in Afterlight: stains, damp, flaking and grime taken out of the shared wall paint | all areas | #517, merged with #521 | Merged 26 December; approved after merging. Rough midday plaster it flagged is fixed with the west fronts |
 | North side of the middle pool in Afterlight, drawn from the model's path, lawn, patio, wall and hedge shapes | middle-pool | #521 | Merged 26 December; approved after merging, with follow-ups at the gate corner, wall end and east end |
-| Middle pool house fronts, west side: traced doors, windows, tiled balcony, flat tops and climbers | middle-pool | `claude/afterlight-pool-fronts-1798304801` | Built; waiting for a verifier. North side next |
+| Middle pool house fronts, west side: traced doors, windows, tiled balcony, flat tops and climbers | middle-pool | `claude/afterlight-pool-fronts-1798304801` | First review asked for fixes, now made; second look running |
 | House fronts on blank blocks, Afterlight | eva, seaward-lanes, paseo | #494, brought to `main` by #498 | Live |
 | Path between the junction lawns | elena, cervantes | branch `claude/charming-hopper-4e63jr` | Approved with notes; placement check red |
 | Approval for measured heights | checks | branch `claude/height-approval` | Draft, no tests yet; the path above waits for it |

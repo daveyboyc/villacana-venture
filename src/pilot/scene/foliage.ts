@@ -1,5 +1,5 @@
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
-import { patioHedges, patioTrees } from "../areas/MP1/patios";
+import { patioHedges, patioShrubs, patioTrees } from "../areas/MP1/patios";
 import { poolWestFront, westVines } from "../areas/MP1/westFronts";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
@@ -1215,7 +1215,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // The generic over-wall mass at s=29.3 hides the Miguel fruit.
     // Consume it as before, then retain only the supported W1 replacement.
     const underMusa = s > 29 && s < 29.6 && o < -1.7 && o > -2.1;
-    const undo = (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa || poolWestFront(c.p,c.q) === "traced" ? discardPlant() : undefined;
+    const undo = (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa || c.hidden || poolWestFront(c.p,c.q) === "traced" ? discardPlant() : undefined;
     // IMG_2203, looking out of the east arch. Only the first bay of the
     // 17.1 m opposing wall has this view. Keep all neighbouring masses.
     const [along, across] = toLocal(WALK, ...c.p);
@@ -2025,14 +2025,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   hedgeRow(-124.9,82.1,-118.3,83.5,1.14,0.69);
   oldNorthHedge();
   hedgeRow(-118.2,86.22,-117.1,93.57,1.04,0.85);
+  // IMG_2194: the lawn runs up to the south path, with no hedge between them. Planted only for its random draws.
+  const oldSouthHedge = discardPlant();
   hedgeRow(-118.6,94.7,-127.7,100.67,0.87,0.62,0.74);
+  oldSouthHedge();
   // Bird of paradise, garden beds and the palms behind the far patios.
   for (const [x,z] of [[-123.85,81.3],[-121.22,81.9],[-118.35,87.51],[-118.17,88.23]]) strelitzia(x,z,2.38);
 
   // Continue the gardens beyond the eastern gate and the Eva sightline.
+  // IMG_2193–2195 show the east patio without these three; its photographed trees are in areas/MP1/patioPlan.ts.
+  const oldEastPatio = discardPlant();
   tree(-112.4,84.9,5.7,3.3,false);
   tallPalm(-111.8,89.3,8.7);
   cypress(-115.2,86.8,5.4);
+  oldEastPatio();
 
   // IMG_2361 and 2202. Woody stems climb the private face of the gate.
   // Estimate the hidden roots inside the planted beds. Keep the middle
@@ -2769,7 +2775,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // Middle pool front patios (areas/MP1/patioPlan.ts). Last, so earlier planting keeps its random draws.
   hedgeRow(-138.08,90.62,-137.92,92.25,1.44,0.8); // the west planter hedge, north of its bend
   for (const h of patioHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
-  for (const t of patioTrees) featheryTree(...t.at, t.height, t.crown, t.lean);
+  for (const { at: [x, z], radius, height } of patioShrubs) {
+    const tiers = Math.max(2, Math.round((height - radius) / (radius * 0.4)));
+    for (let k = 0; k < tiers; k++) leafBall(x, radius * 0.8 + ((height - radius * 1.65) * k) / (tiers - 1), z, radius * (0.88 + 0.12 * Math.sin((Math.PI * (k + 0.6)) / tiers)), 230, 0, leafS, 0.085);
+    obstacles.push({ x, z, r: radius * 0.8 });
+  }
+  for (const t of patioTrees) if (t.pollard) tree(...t.at, t.height, t.crown, true); else featheryTree(...t.at, t.height, t.crown, t.lean);
   // Climbers on the traced west fronts, replacing the generated ones above.
   const vine = mulberry32(2680);
   for (const v of westVines) {
@@ -2786,7 +2797,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const x = c.x - nz * along + nx * off, y = c.y + Math.sin(turn) * r, z = c.z + nx * along + nz * off;
       if (y < 0.55) continue;
       if (vine() < v.pink) place(bractS, x, y, z, vine() * 6, vine() * 6, vine() * 6, range(vine, 0.05, 0.08), magenta(vine));
-      else place(leafS, x, y, z, vine() * 6, vine() * 6, vine() * 6, range(vine, 0.09, 0.14), green(vine));
+      else place(leafS, x, y, z, vine() * 6, vine() * 6, vine() * 6, range(vine, 0.1, 0.16), green(vine));
     }
   }
 

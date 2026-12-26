@@ -75,6 +75,11 @@ export function buildWestFronts(M: Mats) {
   const box = (b: MeshBuilder, w: Wall, u0: number, u1: number, o0: number, o1: number, y0: number, y1: number) => {
     const [cx, , cz] = w.at((u0 + u1) / 2, 0, (o0 + o1) / 2), [ax, , az] = w.at(0, 0, 0), [bx, , bz] = w.at(1, 0, 0);
     b.obox(cx, cz, bx - ax, bz - az, u1 - u0, Math.abs(o1 - o0), y0, y1);
+    // obox leaves the underside open, and these are seen from below.
+    const under = [[u0, o0], [u1, o0], [u1, o1], [u0, o1]].map(([u, o]) => w.at(u, y0, o));
+    const [p, q, , r] = under, down = (q[2] - p[2]) * (r[0] - p[0]) - (q[0] - p[0]) * (r[2] - p[2]) < 0;
+    if (!down) under.reverse();
+    b.quad(under[0], under[1], under[2], under[3]);
   };
   /** A flat outline in the wall's plane, facing the pool. */
   const face = (b: MeshBuilder, w: Wall, outline: number[][], o: number, holes: number[][][] = []) => {
@@ -176,7 +181,8 @@ export function buildWestFronts(M: Mats) {
     plaster.seed = 0.4;
     face(plaster, w, [[from, -0.02], [w.len, -0.02], [w.len, f.top], [from, f.top]], 0, bare.map(outlineOf));
     // The top of the wall: flat white, with no tiles.
-    box(plaster, w, from, w.len, -0.28, -0.005, 5.6, f.top - 0.001);
+    // It starts above every opening, so it never fills the head of an arch.
+    box(plaster, w, from, w.len, -0.28, -0.005, Math.max(5.6, ...f.openings.map((p) => p.opening[3] + 0.04)), f.top - 0.001);
     if (panel) {
       const inside = f.openings.filter((p) => outOf(p) > 0), [a, b] = panel.u;
       face(plaster, w, [[a, panel.y[0]], [b, panel.y[0]], [b, panel.y[1]], [a, panel.y[1]]], panel.out, inside.map(outlineOf));
@@ -242,9 +248,10 @@ export function buildWestFronts(M: Mats) {
   }
 
   {
-    const { from: [ax, az], to: [bx, bz], length, top } = data.side, l = Math.hypot(bx - ax, bz - az);
-    const ux = (bx - ax) / l, uz = (bz - az) / l, o = -0.13; // just inside the wall's own face
-    plaster.obox(ax + ux * length / 2 + uz * o, az + uz * length / 2 - ux * o, ux, uz, length, 0.255, 5.6, top - 0.003);
+    // The corner beside the gate: solid down to the ground in the gap, and raised over the lower wall behind it.
+    const { u: [a, b], deep, top, over } = data.corner, w = wall([54, 52]);
+    box(plaster, w, a, b, -over.from, -0.004, -0.02, top - 0.002);
+    box(plaster, w, a, b, -deep, -over.from, over.y, top - 0.002);
   }
 
   // Timber balcony under a tiled roof.
@@ -302,6 +309,20 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
 }`,
   });
   canvas.side = DoubleSide;
+  // Old clay: each tile its own ochre, orange or lichen brown (IMG_2245, IMG_2679).
+  const tiles = pilotMaterial({
+    key: "west-tiles",
+    surface: `
+PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
+  PS s=newPS();
+  float patchy=vnoise(wp*7.), grain=vnoise(wp*60.);
+  vec3 clay=mix(vec3(.62,.37,.16),vec3(.52,.23,.10),smoothstep(.35,.75,vPSeed));
+  clay=mix(clay,vec3(.70,.50,.27),smoothstep(.8,.95,vPSeed));
+  s.albedo=mix(clay,vec3(.27,.20,.13),.55*smoothstep(.55,.85,patchy))*(.88+.2*grain);
+  s.rough=.92; s.height=grain*.002;
+  return s;
+}`,
+  });
   const add = (name: string, b: MeshBuilder, m: Material, casts = true) => {
     if (!b.idx.length) return;
     const mesh = new Mesh(b.build(), m);
@@ -315,9 +336,9 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   add("shutters", timber, M.timber);
   add("glass", glass, M.glass, false);
   add("iron", iron, M.ironBlack);
-  add("tiles", roof, M.roof);
+  add("tiles", roof, tiles);
   add("sills", clay, M.terracotta);
   add("awning", cloth, canvas);
-  add("lanterns", pane, M.lanternPane, false);
+  add("lanterns", pane, M.glass, false);
   return group;
 }
