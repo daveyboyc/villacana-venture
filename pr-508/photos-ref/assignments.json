@@ -566,7 +566,8 @@
    ],
    "citedBy": [
     "middle_pool.json:middle-pool-shower",
-    "raised_terraces.json:middle-pool-north-terrace"
+    "raised_terraces.json:middle-pool-north-terrace",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -607,7 +608,8 @@
    ],
    "citedBy": [
     "middle_pool.json:middle-pool-shower",
-    "raised_terraces.json:middle-pool-north-terrace"
+    "raised_terraces.json:middle-pool-north-terrace",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
