@@ -57,6 +57,19 @@ From run 1 (25 December 2026):
 - **Time** — About 14 minutes through visual review. Rendering matched walks and compiling shaders took longest.
 - **Follow-up** — The old draft had closed, so the comparison uses a fresh main baseline. The first source push needed regenerated evidence hashes. Fixture placement, planting, the sampling alerts and a full-rate device check remain separate.
 
+### 26 December 2026 · Codex handover for Afterlight
+
+- Dave asked for a restart point after other sessions changed the workflow. Reviewed main through #524
+  (`716f5f3d`), the six notes through `493929e2`, claims #523, #525 and #526, and the closure of #471.
+- [Handover](START_HERE.md) and status reconciliation in #527. Documentation only.
+  No geometry, photo verdict or placement approval changed.
+- Checked public Afterlight H1, H16 and Base Layout responses. Captured H16 locally. Typecheck, the
+  source gate (six known failures) and the Elena walk passed. The separate MP1 probe failed on the baseline.
+- Incorporated the unmerged handover at `1ebcf663` and reproduced its stale public photo report (55 vs 82 requests).
+- From the draft at 22:58 to the write-up at 23:09 UTC. Browser checks took longest. The old probe assumes
+  superseded north risers. A wider ray found the Eva stone at the correct height where the probe
+  reported `gap: 1`. Confirm the full route against current photos and levels before repairs.
+
 ### 25 December 2026: the Calle Elena tunnel in the 3D model (elena)
 - **Asked for:** bring the model's covered walkway up to the original Afterlight; later, notes 1, 5 and 6
 - **Evidence:** twelve photos solved together (IMG_2203, 2255, 2459, 2518 to 2520, 2537, 2538, 2689, 2690, 2806, 2974) for shape
