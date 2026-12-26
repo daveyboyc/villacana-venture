@@ -185,7 +185,7 @@
     "generated": 82
    },
    "placement": {
-    "features": 64,
+    "features": 67,
     "verified": 0,
     "disputed": 12
    },
@@ -237,20 +237,20 @@
     ]
    },
    "confidence": {
-    "photographed": 33,
-    "estimated": 30,
+    "photographed": 32,
+    "estimated": 34,
     "inferred": 1,
     "registry": 0,
-    "gaps": 6
+    "gaps": 11
    },
    "status": [
     "Ground: 87% of open ground within 0.25 m of the laser survey.",
     "Footprints: 92% stand on surveyed roof; best fit moves them 1.8 m.",
     "Photos: 28, 22 placed; 4 cameras solved, 2 stations holding.",
     "Facades: 26 of 108 kit parts traced from photos.",
-    "How sure: 33 photographed, 30 estimated, 1 inferred, 6 known gaps.",
-    "Placement: 0 of 64 features verified, 9 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 10 still open; 6 evidence requests. This is not whole-area acceptance."
+    "How sure: 32 photographed, 34 estimated, 1 inferred, 11 known gaps.",
+    "Placement: 0 of 67 features verified, 9 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 10 still open; 7 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -366,13 +366,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-north-pool-gateway-patio-west",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "North pool, on the lawn in front of the hedges west of the Elena gateway: stand by the pool side of the grass and look at the house (south). One photo of the second gap in the hedge with its steps in the middle, one a few steps to the right showing where the white wall and hedge end, and one through the gap at the foot of the arched doors. Stand something of known height, such as a water bottle, on the bottom step.",
+      "why": "The raised patio beside the gateway is built, but no photo shows how many steps this second opening has or how deep they are, how the patio ends on the west, or the foot of the doors.",
+      "photoRequest": "north-pool-gateway-patio-west",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 3
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 3 spots",
+    "headline": "Photos needed: 4 spots",
     "requests": [
      {
       "id": "north-pool-dali-approach",
@@ -386,6 +399,22 @@
       ],
       "ask": "From the south-west crazy-paving path at the north pool, photograph the approach towards Pintor Dalí. Include the west patio corner and adjacent house fronts. Take overlapping views from the Dalí side looking back, including any boundaries or openings.",
       "why": "Determine whether a path connects these points and locate its edges. The previously cited tiled-lane photos show Calle Eva at the middle pool.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "north-pool-gateway-patio-west",
+      "at": [
+       -170.0,
+       25.0
+      ],
+      "look": [
+       -170.5,
+       30.0
+      ],
+      "ask": "North pool, on the lawn in front of the hedges west of the Elena gateway: stand by the pool side of the grass and look at the house (south). One photo of the second gap in the hedge with its steps in the middle, one a few steps to the right showing where the white wall and hedge end, and one through the gap at the foot of the arched doors. Stand something of known height, such as a water bottle, on the bottom step.",
+      "why": "The raised patio beside the gateway is built, but no photo shows how many steps this second opening has or how deep they are, how the patio ends on the west, or the foot of the doors.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -1295,14 +1324,14 @@
     "estimated": 27,
     "inferred": 4,
     "registry": 1,
-    "gaps": 5
+    "gaps": 6
    },
    "status": [
     "Ground: 97% of open ground within 0.25 m of the laser survey; streets within 0.39 m.",
     "Footprints: 97% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 117, 117 placed; 16 cameras solved, 14 stations holding.",
     "Facades: 0 of 71 kit parts traced from photos.",
-    "How sure: 24 photographed, 27 estimated, 4 inferred, 5 known gaps.",
+    "How sure: 24 photographed, 27 estimated, 4 inferred, 6 known gaps.",
     "Placement: 0 of 56 features verified, 4 open discrepancies.",
     "Model loop: 0 tracked findings accepted, 21 still open; 11 evidence requests. This is not whole-area acceptance."
    ],
@@ -2957,7 +2986,7 @@
     "generated": 249
    },
    "placement": {
-    "features": 41,
+    "features": 49,
     "verified": 0,
     "disputed": 3
    },
@@ -2973,7 +3002,7 @@
    },
    "confidence": {
     "photographed": 0,
-    "estimated": 30,
+    "estimated": 38,
     "inferred": 11,
     "registry": 0,
     "gaps": 3
@@ -2983,8 +3012,8 @@
     "Footprints: 95% stand on surveyed roof; best fit moves them 1.8 m.",
     "Photos: 36, 36 placed; no camera solved.",
     "Facades: 4 of 253 kit parts traced from photos.",
-    "How sure: 0 photographed, 30 estimated, 11 inferred, 3 known gaps.",
-    "Placement: 0 of 41 features verified.",
+    "How sure: 0 photographed, 38 estimated, 11 inferred, 3 known gaps.",
+    "Placement: 0 of 49 features verified.",
     "Model loop: 0 tracked findings accepted, 2 still open; 8 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
@@ -4354,7 +4383,7 @@
     "generated": 2452
    },
    "placement": {
-    "features": 728,
+    "features": 736,
     "verified": 0,
     "disputed": 84
    },
@@ -4662,20 +4691,20 @@
     ]
    },
    "confidence": {
-    "photographed": 131,
-    "estimated": 293,
+    "photographed": 130,
+    "estimated": 302,
     "inferred": 68,
     "registry": 236,
-    "gaps": 52
+    "gaps": 58
    },
    "status": [
     "Ground: 95% of open ground within 0.25 m of the laser survey; streets within 1.92 m.",
     "Footprints: 82% stand on surveyed roof; best fit moves them 1.3 m.",
     "Photos: 662, 642 placed; 22 cameras solved, 16 stations holding.",
     "Facades: 30 of 2482 kit parts traced from photos.",
-    "How sure: 131 photographed, 293 estimated, 68 inferred, 52 known gaps.",
-    "Placement: 0 of 728 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 59 still open; 83 evidence requests. This is not whole-area acceptance."
+    "How sure: 130 photographed, 302 estimated, 68 inferred, 58 known gaps.",
+    "Placement: 0 of 736 features verified, 73 open discrepancies.",
+    "Model loop: 0 tracked findings accepted, 59 still open; 84 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -5897,13 +5926,26 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-north-pool-gateway-patio-west",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "North pool, on the lawn in front of the hedges west of the Elena gateway: stand by the pool side of the grass and look at the house (south). One photo of the second gap in the hedge with its steps in the middle, one a few steps to the right showing where the white wall and hedge end, and one through the gap at the foot of the arched doors. Stand something of known height, such as a water bottle, on the bottom step.",
+      "why": "The raised patio beside the gateway is built, but no photo shows how many steps this second opening has or how deep they are, how the patio ends on the west, or the foot of the doors.",
+      "photoRequest": "north-pool-gateway-patio-west",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 42
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 68 spots",
+    "headline": "Photos needed: 69 spots",
     "requests": [
      {
       "id": "alberto",
@@ -6669,6 +6711,22 @@
       ],
       "ask": "From the south-west crazy-paving path at the north pool, photograph the approach towards Pintor Dalí. Include the west patio corner and adjacent house fronts. Take overlapping views from the Dalí side looking back, including any boundaries or openings.",
       "why": "Determine whether a path connects these points and locate its edges. The previously cited tiled-lane photos show Calle Eva at the middle pool.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "north-pool-gateway-patio-west",
+      "at": [
+       -170.0,
+       25.0
+      ],
+      "look": [
+       -170.5,
+       30.0
+      ],
+      "ask": "North pool, on the lawn in front of the hedges west of the Elena gateway: stand by the pool side of the grass and look at the house (south). One photo of the second gap in the hedge with its steps in the middle, one a few steps to the right showing where the white wall and hedge end, and one through the gap at the foot of the arched doors. Stand something of known height, such as a water bottle, on the bottom step.",
+      "why": "The raised patio beside the gateway is built, but no photo shows how many steps this second opening has or how deep they are, how the patio ends on the west, or the foot of the doors.",
       "priority": 2,
       "state": "open",
       "photos": []
