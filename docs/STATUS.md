@@ -9,7 +9,7 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 |---|---|---|---|
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
 | Pintor Picasso and the car park in Afterlight | picasso | #516, #519 | Merged 26 December; approved against 11 photos, planting estimated by eye. Still short: office front and sign style (IMG_3098), palms and cars close up |
-| House fronts from the photos, in Afterlight | south-pool | `claude/youthful-dijkstra-yioq8z` | Built; being checked against the photos. Inventory in `docs/reviews/pilot/L3/FRONTS.md` |
+| House fronts from the photos, in Afterlight | south-pool | `claude/youthful-dijkstra-yioq8z` | #525. West and east rows approved; far north row sent back (doors stand above the drawn lawn), being fixed. Inventory in `docs/reviews/pilot/L3/FRONTS.md` |
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |
@@ -41,6 +41,22 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 | 4 | `2026-12-23T12-33-41Z_elena-north_6gs1` | Sync test only | Closed, no change asked for |
 | 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Closed: the top rests on full piers and side walls. Verifier compared the same view, `after-note-5.jpg` |
 | 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | Answered by ELENA_STANDARD.md; open. The tunnel now corresponds; still missing around it: lantern by the arch, planting and climbers on both sides, window grilles |
+
+## Known shortfalls in live Afterlight areas
+
+Found by the reviewers and not yet fixed. Views open with `/afterlight?cam=<id>`; code is in `src/pilot/areas/<area>/`.
+
+| Area | View | What still falls short | Photo |
+|---|---|---|---|
+| Picasso (X3) | X3E | Office sign should be pale letters on dark tiles over an arched entrance; the front is mostly bare | IMG_3098 |
+| Picasso (X3) | X3A | Hedge runs about 0.3 m past the planter's east end, with a see-through slit there | IMG_2444 |
+| Picasso (X3) | X3G | Road edge beside the hedge is lumpy | IMG_3124 |
+| Picasso (X3) | X3J | The photographed garden wall on the left is missing | see `src/pilot/areas/X3/README.md` |
+| Picasso (X3) | X3C, X3K, X3L | Barrier arm colours; drain grate pattern is finer in the photo; the X3L drain ends in a blunt step | IMG_2613 |
+| Picasso (X3) | all | Palms, plane trees and cars are simple close up; leaves cover part of the Calle de Juan Gris sign | |
+| South pool (L3) | L3W, L3G | Flower beds by the arcade path are not where the photos show them (older lawn data); west row roofs 0.2-0.3 m high | IMG_2642, IMG_2645 |
+| South pool (L3) | L3E | Turret shutters all closed, some open in the photo; yuccas, bollard lights and garden furniture not built | IMG_3034 |
+| South pool (L3) | L3N | Houses north-east of the lawn and the unphotographed row ends keep generated fronts | needs photos |
 
 ## Parked
 
