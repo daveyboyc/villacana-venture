@@ -11,10 +11,10 @@ raised-terrace geometry, blueprint, collision and Details planting.
   paving. It stands on the upper level, north-west of the lane, from the west planter
   to the gate (IMG_2333, 2711, 2712, 2245). Its soil/kerb top is +0.2 m over that ground (survey 0.1–0.3 m). Only the visible side
   gets a coped white face; the remaining cut ends are plain estimated floor ends.
-- IMG_2341 supplies a short curving hedge-patio face: +0.2 m floor and +0.4 m
-  wall. Its camera pin is ±47 m and does not locate the subject. A short
-  north-east courtyard fragment is an explicitly uncertain placement based on
-  the north-row house fronts and the aerial path/lawn band, not a surveyed trace.
+- IMG_2341 shows the north patio's own white wall and hedge from close by: the same two feathery trees,
+  bougainvillea and patio chairs stand behind that wall in IMG_2505 and IMG_2679. Its camera pin is ±47 m, so until
+  26 December 2026 it was built a second time as a "short curved hedge patio" near (-123, 80). IMG_2193 and IMG_2194
+  show lawn there. The copy is marked `retired`: its record stays, and nothing draws it.
 
 North patio position follows the aerial gap between the unchanged north-row
 registry front and the middle-pool deck. The southwest bed stood in the triangular
@@ -83,3 +83,21 @@ Still open: the drawn ground is up to about 0.3 m under the survey within 1-2 m 
 a 2 m grid smooths the drop, and 0.4 m on the south-west ramp, which fits the 1.4 m position question
 (`middle-pool-sw-steps-position`). IMG_2714 shows the north patio wall tapering out toward the gate;
 the model stops it square.
+
+## North garden (26 December 2026)
+
+Behind the hedges the photos show open lawn, level with terracotta patios against the house fronts (IMG_2505, 2679,
+2194, 2341). The aerial shows the paving as one pale strip about 2.5-3 m deep along the whole front. Both are now in
+`data/ground_plan_middle_pool.json`, in place of a generated strip of stone. The north bed behind the white wall is
+cut to the strip of soil under its hedge. Extents are good to about 0.5 m, so all of it is `estimated`.
+Not built yet: the tall hedges between neighbours, the two feathery trees, the patio furniture, and the west, east
+and south fronts. The aerial in `docs/reviews/middle-pool-north-garden/` is Esri World Imagery, shifted (1.1, -1.1) m;
+its cyan and yellow lines are the model before this change.
+
+The first review found that this change had let generated walls, bushes and an arched gate back onto the lawn in Details:
+the old wide platform had been hiding them. `clearGenerated` on `middle-pool-north-garden` now switches them off, because
+IMG_2505 and IMG_2679 show open lawn there. The 2D map now draws ground surfaces in the same order as the 3D model.
+
+Still uncertain: whether the soil strip stands above the lawn behind it (`middle-pool-north-bed-back-step`); IMG_2341 shows
+greyish paving at the western door and IMG_2714 pale paving through the hedge, where the model has terracotta; and a thin
+tiled strip remains along the corner house near (-121, 76).

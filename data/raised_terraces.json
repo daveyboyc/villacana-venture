@@ -302,80 +302,14 @@
     "walkable": false,
     "base": [-130.0, 84.4],
     "rise": 0.6,
-    "floor": "crazy-paving",
+    "floor": "soil",
     "face": {"finish": "render", "thickness": 0.18, "height": 0.8, "coping": {"height": 0.035, "overhang": 0.015}},
-    "outline": [
-     [
-      -136.5,
-      83.0
-     ],
-     [
-      -134.9,
-      84.2
-     ],
-     [
-      -132.6,
-      84.95
-     ],
-     [
-      -129.9,
-      83.9
-     ],
-     [
-      -126.3,
-      82.3
-     ],
-     [
-      -126.55,
-      80.2
-     ],
-     [
-      -134.25,
-      81.1
-     ],
-     [
-      -136.0,
-      81.9
-     ]
-    ],
-    "edges": [
-     {
-      "kind": "face",
-      "note": "Photo-supported visible face; curvature and exact extent estimated"
-     },
-     {
-      "kind": "face",
-      "note": "Photo-supported visible face; curvature and exact extent estimated"
-     },
-     {
-      "kind": "face",
-      "note": "Photo-supported visible face; curvature and exact extent estimated"
-     },
-     {
-      "kind": "face",
-      "note": "Photo-supported visible face; curvature and exact extent estimated"
-     },
-     {
-      "kind": "end",
-      "note": "Untraced floor cut end, not a photographed enclosing wall"
-     },
-     {
-      "kind": "end",
-      "note": "Untraced floor cut end, not a photographed enclosing wall"
-     },
-     {
-      "kind": "end",
-      "note": "Untraced floor cut end, not a photographed enclosing wall"
-     },
-     {
-      "kind": "end",
-      "note": "Untraced floor cut end, not a photographed enclosing wall"
-     }
-    ],
+    "outline": [[-136.5, 83.0], [-134.9, 84.2], [-132.6, 84.95], [-129.9, 83.9], [-126.3, 82.3], [-126.83, 81.11], [-130.4, 82.7], [-132.68, 83.65], [-134.32, 83.04], [-135.72, 81.96]],
+    "edges": [{"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"}, {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"}, {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"}, {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"}, {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}, {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}, {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}, {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}, {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}, {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}],
     "openings": [],
     "planting": {"edges": [0, 1, 2, 3], "inset": 0.55, "kind": "hedge"},
-    "evidence": ["IMG_2193.jpg", "IMG_2194.jpg", "IMG_2714.jpg", "IMG_2331.jpg"],
-    "trust": "Line moved up to 2 m toward the pool and on to the gate on 25 December 2026: IMG_2714 shows the wall starting flush beside the gate and curving along the path, and the aerial, registered to the pool, shows that path; good to about 0.8 m. Photo-supported: north patio behind a white rendered face and clipped hedge, with umbrella and north-row houses behind; the white face stops west of the stone-floored opening visible in IMG_2193 and IMG_2194. Estimated: +0.6 m floor (top of the low-confidence survey 0.3-0.6 m; the laser survey reads 0.6 m behind the west end), 0.8 m wall top, 7.75 m visible face and bounded 1.9 m floor depth, approximately +-2 m placement against the aerial north courtyard gap and registry front. Ends/back are plain untraced floor cuts, not claimed enclosure walls; no stair or private gate is inferred.",
+    "evidence": ["IMG_2193.jpg", "IMG_2194.jpg", "IMG_2714.jpg", "IMG_2331.jpg", "IMG_2341.jpg"],
+    "trust": "Line moved up to 2 m toward the pool and on to the gate on 25 December 2026: IMG_2714 shows the wall starting flush beside the gate and curving along the path, and the aerial, registered to the pool, shows that path; good to about 0.8 m. Photo-supported: north patio behind a white rendered face and clipped hedge, with umbrella and north-row houses behind; the white face stops west of the stone-floored opening visible in IMG_2193 and IMG_2194. Estimated: +0.6 m floor (top of the low-confidence survey 0.3-0.6 m; the laser survey reads 0.6 m behind the west end), 0.8 m wall top, 7.75 m visible face; on 26 December 2026 the floor was cut to a 1.3 m strip of soil under the hedge, because IMG_2341, 2505 and 2679 show lawn directly behind it, approximately +-2 m placement against the aerial north courtyard gap and registry front. Ends/back are plain untraced floor cuts, not claimed enclosure walls; no stair or private gate is inferred.",
     "ground": "survey"
    },
   {
@@ -438,7 +372,18 @@
     "planting": {"edges": [0, 1, 2, 3], "inset": 0.55, "kind": "hedge"},
     "evidence": ["IMG_2341.jpg"],
     "trust": "Photo-supported: low curving white rendered hedge wall with patio/grass behind at about the bed top. Estimated: +0.2 m floor within low-confidence survey 0.1-0.3 m, 0.4 m wall top within visible 0.35-0.45 m range and only 4.6 m of curved face. Placement in the north-east courtyard is uncertain (about +-4 m): the IMG_2341 camera GPS is +-47 m and cannot locate this wall; north-row fronts, heading and aerial path/lawn band only suggest this position. Untraced back/ends are plain bounded floor cuts, not a long continuous boundary, and this fragment does not establish a connection to the north patio. No access inferred.",
-    "ground": "survey"
+    "ground": "survey",
+    "retired": {
+     "date": "2026-12-26", "author": "claude-code/middle-pool-builder",
+     "why": "A second copy of the north patio's own wall. IMG_2341 shows that wall and its hedge from close by: the two feathery trees, bougainvillea and patio chairs behind it are the ones behind the white wall in IMG_2505 and IMG_2679. IMG_2505 and IMG_2679 look across the spot where this copy stood and show open mown lawn.",
+     "by": ["raised_terraces.json:middle-pool-north-terrace"],
+     "review": {
+      "reviewer": "middle-pool-verifier-511", "decision": "approved", "date": "2026-12-26",
+      "sourcesInspected": ["IMG_2341.jpg", "IMG_2505.jpg", "IMG_2679.jpg", "IMG_2193.jpg", "IMG_2194.jpg", "IMG_2714.jpg", "IMG_2331.jpg"],
+      "snapshot": "86c4e27d6ffaa060047ae4c8b0b3055c6c29eee8bf4f9ebd12bd1c9125cdfcbb",
+      "findings": {"path": "docs/reviews/middle-pool-north-garden/findings.md", "sha256": "259a29b814212a29ecbb0c79544cab2046cd5655b1c19b0ca3ea9311f8aa1955"}
+     }
+    }
    },
    {
     "id": "middle-pool-sw-hedge-bed",

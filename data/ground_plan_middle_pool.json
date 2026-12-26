@@ -1,5 +1,5 @@
 {
- "about": "Ground plan for the middle pool (docs/SMOOTH_PATHS.md, drawn by src/ground-plan.ts, checked by scripts/check_ground_plan.py): the stone path along the pool's north side, the cross path that closes the triangular lawn inside the north-west gate, and the lawn they run through. World metres: x east, z south, the frame of public/map/skeleton.json.",
+ "about": "Ground plan for the middle pool (docs/SMOOTH_PATHS.md, drawn by src/ground-plan.ts, checked by scripts/check_ground_plan.py): the stone path along the pool's north side, the cross path that closes the triangular lawn inside the north-west gate, the lawn they run through, and the lawn and tiled patios in front of the north row. World metres: x east, z south, the frame of public/map/skeleton.json.",
  "area": "middle-pool",
  "trust": "The triangular lawn's corners were fitted from IMG_2331 and IMG_2714 on the pool deck's edge, and agree within about 0.3 m with each other and with the aerial (shifted 1.1, -1.1 m so its water lies on the registry pool). The path east of it is read off the same shifted aerial, about 0.5 m, and its shape and hedge from IMG_2505 and IMG_2679.",
  "surfaces": [
@@ -215,7 +215,8 @@
    ],
    "joins": 0.4,
    "above": [
-    "middle-pool-north-lawn"
+    "middle-pool-north-lawn",
+    "middle-pool-north-garden"
    ],
    "note": "Irregular stone about 1.1 m wide curving from the north-west gate along the low white wall and the hedge to the east gate (IMG_2505, IMG_2679, IMG_2341), and the narrower cross path past the deck that closes the triangular lawn (IMG_2331, IMG_2714; about 0.95 m wide there). Both ends run onto the lanes. A short spur runs north through the opening between the white wall and the hedge, towards a house door (IMG_2193, IMG_2194, aerial); its length, about 1.4 m past the wall face, is by eye.",
    "evidence": [
@@ -263,6 +264,152 @@
      "line": 0
     }
    ]
+  },
+  {
+   "id": "middle-pool-north-garden",
+   "name": "Middle pool: lawn in front of the north row",
+   "kind": "green",
+   "finish": "lawn",
+   "outline": [
+    [
+     -137.6,
+     80.75
+    ],
+    [
+     -123.39,
+     71.82
+    ],
+    [
+     -120.62,
+     76.36
+    ],
+    [
+     -120.16,
+     76.09
+    ],
+    [
+     -119.99,
+     76.39
+    ],
+    [
+     -117.84,
+     75.16
+    ],
+    [
+     -115.9,
+     79.0
+    ],
+    [
+     -117.6,
+     81.9
+    ],
+    [
+     -118.9,
+     84.0
+    ],
+    [
+     -120.4,
+     83.4
+    ],
+    [
+     -122.0,
+     82.7
+    ],
+    [
+     -124.0,
+     82.35
+    ],
+    [
+     -126.4,
+     82.2
+    ],
+    [
+     -126.83,
+     81.17
+    ],
+    [
+     -130.4,
+     82.76
+    ],
+    [
+     -132.68,
+     83.71
+    ],
+    [
+     -134.32,
+     83.1
+    ],
+    [
+     -135.72,
+     82.02
+    ],
+    [
+     -136.5,
+     82.6
+    ]
+   ],
+   "corners": 0.1,
+   "note": "Open lawn from the hedge and low white wall to the tiled patios, and across to the corner house (IMG_2505, IMG_2679, IMG_2194). Its extent is read off the aerial, about 0.5 m.",
+   "evidence": [
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg",
+    "IMG_2193.jpg",
+    "IMG_2194.jpg"
+   ],
+   "edges": [],
+   "traced": "map:ground",
+   "hard": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "clearGenerated": true,
+   "clearWhy": "IMG_2505 and IMG_2679 look along the whole garden and show open mown lawn from the path hedge to the patios: none of the low walls, bushes or arched gate that the generator puts along the old lot line."
+  },
+  {
+   "id": "middle-pool-north-front-patio",
+   "name": "Middle pool: tiled patios against the north row",
+   "kind": "patio",
+   "finish": "pool-terracotta",
+   "outline": [
+    [
+     -137.4,
+     80.43
+    ],
+    [
+     -134.15,
+     78.53
+    ],
+    [
+     -123.46,
+     71.9
+    ],
+    [
+     -122.1,
+     74.19
+    ],
+    [
+     -136.04,
+     82.71
+    ]
+   ],
+   "corners": 0.1,
+   "above": [
+    "middle-pool-north-garden"
+   ],
+   "note": "Terracotta patios flush with the lawn, against the house fronts (IMG_2505, IMG_2679, IMG_2194). The aerial shows one pale paved strip about 2.5-3 m deep along the whole front; hedges divide it between neighbours in the photos and are not built here yet.",
+   "evidence": [
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg",
+    "IMG_2193.jpg",
+    "IMG_2194.jpg"
+   ],
+   "edges": [],
+   "traced": "map:ground"
   }
  ]
 }
