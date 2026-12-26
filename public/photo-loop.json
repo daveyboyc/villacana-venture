@@ -887,13 +887,70 @@
    "id": "south-pool",
    "name": "South pool",
    "counts": {
-    "ready": 0,
+    "ready": 3,
     "needs-evidence": 0,
     "needs-source-access": 0,
     "awaiting-review": 0,
     "accepted": 0
    },
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "id": "south-pool-west-extension-footprint",
+     "area": "south-pool",
+     "kind": "completeness",
+     "task": "south-pool-fronts",
+     "status": "open",
+     "requests": [],
+     "description": "The one-storey part with pointed finials at the sea end of the west row is not in the registry footprint. It is built in Afterlight about 2 m forward of the wall and 4.8 m wide, both estimated; the footprint is unchanged.",
+     "sources": [
+      "IMG_2635.jpg",
+      "IMG_2645.jpg",
+      "IMG_2188.jpg"
+     ],
+     "features": [
+      "south_pool_fronts.json:west-sea-end"
+     ],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "south-pool-west-lawn-height",
+     "area": "south-pool",
+     "kind": "height",
+     "task": "south-pool-fronts",
+     "status": "open",
+     "requests": [],
+     "description": "The survey puts the ground at the foot of the west row about 0.6 m above datum. IMG_2645, solved with an assumed 1.64 m eye height, puts it at about 0.35 m. The fronts stand on the survey ground, so roofs there look 0.2 to 0.3 m high against the photo.",
+     "sources": [
+      "IMG_2645.jpg",
+      "IMG_2635.jpg"
+     ],
+     "features": [
+      "south_pool_fronts.json:west-terrace-house"
+     ],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "south-pool-arcade-bed-position",
+     "area": "south-pool",
+     "kind": "placement",
+     "task": "south-pool-fronts",
+     "status": "open",
+     "requests": [],
+     "description": "IMG_2645 and IMG_3033 show the long curved white bed starting at the sea side of the arcade path and running across the lawn towards the paseo. In the model the bed at the arcade lies on the pool side of the path instead (data/south_pool.json walls, traced from the aerial to about 2 m).",
+     "sources": [
+      "IMG_2645.jpg",
+      "IMG_3033.jpg",
+      "IMG_2642.jpg"
+     ],
+     "features": [
+      "south_pool_fronts.json:west-arcade"
+     ],
+     "state": "ready",
+     "blockers": []
+    }
+   ],
    "requests": [
     {
      "id": "photo-south-lane-walk",
@@ -907,17 +964,69 @@
      "features": [],
      "tasks": [],
      "state": "open"
+    },
+    {
+     "id": "photo-south-pool-east-row-square-on",
+     "area": "south-pool",
+     "kind": "photo",
+     "ask": "South pool, on the pool deck, facing the houses on the sea side of the lawn (the row with white columns upstairs). Three photos square on, a few steps apart, with the ground floor and the hedge foot in view.",
+     "why": "Climbers and the hedge hide the ground-floor doors under the columns, and all the photos of this row are taken at a flat angle.",
+     "photoRequest": "south-pool-east-row-square-on",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-south-pool-corner-terrace",
+     "area": "south-pool",
+     "kind": "photo",
+     "ask": "South pool, on the lawn between the big cactus and the round tower. One photo of the corner behind the cactus, one of the outside stair, and one of the tower from close by with the ground in view.",
+     "why": "The cactus hides the ground-floor opening and the foot of the stair, and the terrace depth is estimated.",
+     "photoRequest": "south-pool-corner-terrace",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-south-pool-west-row-sea-end",
+     "area": "south-pool",
+     "kind": "photo",
+     "ask": "South pool, on the lawn at the sea end of the arcade row. One photo facing the one-storey part with the pointed finials, one along its side wall, and one of the end of the house facing the paseo.",
+     "why": "The one-storey part is not on the cadastral map. Its depth, its side door and the end wall have not been photographed from close by.",
+     "photoRequest": "south-pool-west-row-sea-end",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-south-pool-north-row-square-on",
+     "area": "south-pool",
+     "kind": "photo",
+     "ask": "South pool, at the far end of the lawn from the sea, facing the houses there. Two or three photos square on, with the ground-floor doors in view, and one towards each end.",
+     "why": "This row has only been photographed from 45 m away through the pool fence.",
+     "photoRequest": "south-pool-north-row-square-on",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
     }
    ],
    "cameras": [
     {
      "photo": "IMG_2188.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
      "photo": "IMG_2349.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -932,7 +1041,7 @@
     },
     {
      "photo": "IMG_2635.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -952,7 +1061,7 @@
     },
     {
      "photo": "IMG_2642.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -967,7 +1076,7 @@
     },
     {
      "photo": "IMG_2645.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -1017,13 +1126,13 @@
     },
     {
      "photo": "IMG_3033.jpg",
-     "state": "needs-solving",
-     "station": null
+     "state": "solved",
+     "station": "south-pool-lawn-seaward"
     },
     {
      "photo": "IMG_3034.jpg",
-     "state": "needs-solving",
-     "station": null
+     "state": "solved",
+     "station": "south-pool-lawn-seaward"
     },
     {
      "photo": "ref:web/south-pool-01-looking-north-palm.jpg",
@@ -6358,7 +6467,7 @@
     },
     {
      "photo": "IMG_2642.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -7340,7 +7449,7 @@
     },
     {
      "photo": "IMG_2349.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -7530,7 +7639,7 @@
     },
     {
      "photo": "IMG_2642.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -7605,13 +7714,13 @@
     },
     {
      "photo": "IMG_3033.jpg",
-     "state": "needs-solving",
-     "station": null
+     "state": "solved",
+     "station": "south-pool-lawn-seaward"
     },
     {
      "photo": "IMG_3034.jpg",
-     "state": "needs-solving",
-     "station": null
+     "state": "solved",
+     "station": "south-pool-lawn-seaward"
     },
     {
      "photo": "IMG_3036.jpg",
@@ -7824,7 +7933,7 @@
    "id": "whole-resort",
    "name": "The whole resort",
    "counts": {
-    "ready": 32,
+    "ready": 35,
     "needs-evidence": 19,
     "needs-source-access": 0,
     "awaiting-review": 9,
@@ -9361,6 +9470,62 @@
      ],
      "state": "ready",
      "blockers": []
+    },
+    {
+     "id": "south-pool-west-extension-footprint",
+     "area": "south-pool",
+     "kind": "completeness",
+     "task": "south-pool-fronts",
+     "status": "open",
+     "requests": [],
+     "description": "The one-storey part with pointed finials at the sea end of the west row is not in the registry footprint. It is built in Afterlight about 2 m forward of the wall and 4.8 m wide, both estimated; the footprint is unchanged.",
+     "sources": [
+      "IMG_2635.jpg",
+      "IMG_2645.jpg",
+      "IMG_2188.jpg"
+     ],
+     "features": [
+      "south_pool_fronts.json:west-sea-end"
+     ],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "south-pool-west-lawn-height",
+     "area": "south-pool",
+     "kind": "height",
+     "task": "south-pool-fronts",
+     "status": "open",
+     "requests": [],
+     "description": "The survey puts the ground at the foot of the west row about 0.6 m above datum. IMG_2645, solved with an assumed 1.64 m eye height, puts it at about 0.35 m. The fronts stand on the survey ground, so roofs there look 0.2 to 0.3 m high against the photo.",
+     "sources": [
+      "IMG_2645.jpg",
+      "IMG_2635.jpg"
+     ],
+     "features": [
+      "south_pool_fronts.json:west-terrace-house"
+     ],
+     "state": "ready",
+     "blockers": []
+    },
+    {
+     "id": "south-pool-arcade-bed-position",
+     "area": "south-pool",
+     "kind": "placement",
+     "task": "south-pool-fronts",
+     "status": "open",
+     "requests": [],
+     "description": "IMG_2645 and IMG_3033 show the long curved white bed starting at the sea side of the arcade path and running across the lawn towards the paseo. In the model the bed at the arcade lies on the pool side of the path instead (data/south_pool.json walls, traced from the aerial to about 2 m).",
+     "sources": [
+      "IMG_2645.jpg",
+      "IMG_3033.jpg",
+      "IMG_2642.jpg"
+     ],
+     "features": [
+      "south_pool_fronts.json:west-arcade"
+     ],
+     "state": "ready",
+     "blockers": []
     }
    ],
    "requests": [
@@ -10588,6 +10753,58 @@
      "features": [],
      "tasks": [],
      "state": "open"
+    },
+    {
+     "id": "photo-south-pool-east-row-square-on",
+     "area": "south-pool",
+     "kind": "photo",
+     "ask": "South pool, on the pool deck, facing the houses on the sea side of the lawn (the row with white columns upstairs). Three photos square on, a few steps apart, with the ground floor and the hedge foot in view.",
+     "why": "Climbers and the hedge hide the ground-floor doors under the columns, and all the photos of this row are taken at a flat angle.",
+     "photoRequest": "south-pool-east-row-square-on",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-south-pool-corner-terrace",
+     "area": "south-pool",
+     "kind": "photo",
+     "ask": "South pool, on the lawn between the big cactus and the round tower. One photo of the corner behind the cactus, one of the outside stair, and one of the tower from close by with the ground in view.",
+     "why": "The cactus hides the ground-floor opening and the foot of the stair, and the terrace depth is estimated.",
+     "photoRequest": "south-pool-corner-terrace",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-south-pool-west-row-sea-end",
+     "area": "south-pool",
+     "kind": "photo",
+     "ask": "South pool, on the lawn at the sea end of the arcade row. One photo facing the one-storey part with the pointed finials, one along its side wall, and one of the end of the house facing the paseo.",
+     "why": "The one-storey part is not on the cadastral map. Its depth, its side door and the end wall have not been photographed from close by.",
+     "photoRequest": "south-pool-west-row-sea-end",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-south-pool-north-row-square-on",
+     "area": "south-pool",
+     "kind": "photo",
+     "ask": "South pool, at the far end of the lawn from the sea, facing the houses there. Two or three photos square on, with the ground-floor doors in view, and one towards each end.",
+     "why": "This row has only been photographed from 45 m away through the pool fence.",
+     "photoRequest": "south-pool-north-row-square-on",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
     }
    ],
    "cameras": [
@@ -10643,7 +10860,7 @@
     },
     {
      "photo": "IMG_2188.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -11238,7 +11455,7 @@
     },
     {
      "photo": "IMG_2349.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -12238,7 +12455,7 @@
     },
     {
      "photo": "IMG_2635.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -12273,7 +12490,7 @@
     },
     {
      "photo": "IMG_2642.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -12288,7 +12505,7 @@
     },
     {
      "photo": "IMG_2645.jpg",
-     "state": "needs-solving",
+     "state": "solved",
      "station": null
     },
     {
@@ -13123,13 +13340,13 @@
     },
     {
      "photo": "IMG_3033.jpg",
-     "state": "needs-solving",
-     "station": null
+     "state": "solved",
+     "station": "south-pool-lawn-seaward"
     },
     {
      "photo": "IMG_3034.jpg",
-     "state": "needs-solving",
-     "station": null
+     "state": "solved",
+     "station": "south-pool-lawn-seaward"
     },
     {
      "photo": "IMG_3036.jpg",

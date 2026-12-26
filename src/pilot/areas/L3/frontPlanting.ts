@@ -1,7 +1,7 @@
 import * as T from "three";
 import plan from "../../../../data/south_pool_fronts.json";
 import { candelabraCactus } from "../../../candelabra-cactus";
-import { looseShrub, seeded, wallClimber } from "../../../clipped-plants";
+import { seeded, wallClimber } from "../../../clipped-plants";
 import type { Skeleton, Vec2 } from "../../../types";
 import { finishes } from "./frontKit";
 import { frontEdge } from "./fronts";
@@ -11,40 +11,65 @@ type Plant = {
   out: number | [number, number]; height: number; foot?: number; flower?: string;
 };
 const plants = plan.planting as unknown as Plant[];
-/** A square-clipped hedge: a dark core under a close coat of glossy leaves, x along it, z across. */
-function clipped(length: number, depth: number, height: number, seed: number): T.Group {
-  const rng = seeded(seed), group = new T.Group();
-  const core = new T.Mesh(new T.BoxGeometry(length - 0.1, height - 0.05, depth - 0.1).translate(0, (height - 0.05) / 2, 0), new T.MeshStandardMaterial({ color: 0x1f2f1a, roughness: 1 }));
-  core.castShadow = core.receiveShadow = true;
+type Point = { at: T.Vector3; n: T.Vector3 };
+/** A coat of glossy leaves over the points `surface` picks, round a dark core. */
+function leafy(core: T.BufferGeometry, count: number, rng: () => number, surface: () => Point, flower?: string): T.Group {
+  const group = new T.Group();
+  const inside = new T.Mesh(core, new T.MeshStandardMaterial({ color: 0x1f2f1a, roughness: 1 }));
+  inside.castShadow = inside.receiveShadow = true;
   // One leaf: a shallow fold along the midrib.
   const leaf = new T.BufferGeometry();
   leaf.setAttribute("position", new T.Float32BufferAttribute([0, 0, 0, 0.5, 0.45, 0.1, 0, 1, 0.04, 0, 0, 0, 0, 1, 0.04, -0.5, 0.45, 0.1], 3));
   leaf.computeVertexNormals();
-  const faces: [number, (u: number, v: number) => T.Vector3, T.Vector3][] = [
-    [length * height, (u, v) => new T.Vector3((u - 0.5) * length, v * height, depth / 2), new T.Vector3(0, 0, 1)],
-    [length * height, (u, v) => new T.Vector3((u - 0.5) * length, v * height, -depth / 2), new T.Vector3(0, 0, -1)],
-    [depth * height, (u, v) => new T.Vector3(length / 2, v * height, (u - 0.5) * depth), new T.Vector3(1, 0, 0)],
-    [depth * height, (u, v) => new T.Vector3(-length / 2, v * height, (u - 0.5) * depth), new T.Vector3(-1, 0, 0)],
-    [length * depth, (u, v) => new T.Vector3((u - 0.5) * length, height, (v - 0.5) * depth), new T.Vector3(0, 1, 0)],
-  ];
-  const place: T.Matrix4[] = [], tone: T.Color[] = [];
-  for (const [area, at, n] of faces)
-    for (let i = 0; i < area * 620; i++) {
-      const p = at(rng(), rng()), out = n.clone().add(new T.Vector3(rng() - 0.5, rng() - 0.25, rng() - 0.5).multiplyScalar(1.3)).normalize();
-      p.addScaledVector(n, -0.05 + rng() * 0.055);
-      const up = new T.Vector3(rng() - 0.5, 0.75, rng() - 0.5).addScaledVector(n, 0.45), x = up.clone().cross(out).normalize();
-      const size = 0.055 + rng() * 0.045;
-      place.push(new T.Matrix4().makeBasis(x.clone().multiplyScalar(size * 0.6), out.clone().cross(x).multiplyScalar(size), out).setPosition(p));
-      tone.push(new T.Color(["#3d5534", "#4c663d", "#5f7a49", "#354a2f"][Math.floor(rng() * 4)]).offsetHSL(0, 0, (rng() - 0.5) * 0.06));
-    }
-  const leaves = new T.InstancedMesh(leaf, new T.MeshStandardMaterial({ roughness: 0.55, side: T.DoubleSide }), place.length);
-  place.forEach((m, i) => { leaves.setMatrixAt(i, m); leaves.setColorAt(i, tone[i]); });
+  const leaves = new T.InstancedMesh(leaf, new T.MeshStandardMaterial({ roughness: 0.55, side: T.DoubleSide }), count);
+  for (let i = 0; i < count; i++) {
+    const { at, n } = surface(), petal = !!flower && n.y > -0.1 && rng() < 0.09;
+    const out = n.clone().add(new T.Vector3(rng() - 0.5, rng() - 0.25, rng() - 0.5).multiplyScalar(1.3)).normalize();
+    at.addScaledVector(n, -0.05 + rng() * 0.055 + (petal ? 0.03 : 0));
+    const up = new T.Vector3(rng() - 0.5, 0.75, rng() - 0.5).addScaledVector(n, 0.45), x = up.cross(out).normalize();
+    const size = 0.055 + rng() * 0.045;
+    leaves.setMatrixAt(i, new T.Matrix4().makeBasis(x.clone().multiplyScalar(size * 0.6), out.clone().cross(x).multiplyScalar(size), out).setPosition(at));
+    leaves.setColorAt(i, new T.Color(petal ? flower : ["#3d5534", "#4c663d", "#5f7a49", "#354a2f"][Math.floor(rng() * 4)]).offsetHSL(0, 0, (rng() - 0.5) * 0.06));
+  }
   leaves.receiveShadow = true;
   leaves.computeBoundingSphere();
-  group.add(core, leaves);
-  return group;
+  return group.add(inside, leaves);
 }
-const SHRUB_SINK = 1.45; // the shrub shape narrows to a stem: its lower third goes below ground so it sits full on the bed
+/** A square-clipped hedge, x along it, z across. */
+function clipped(length: number, depth: number, height: number, seed: number): T.Group {
+  const rng = seeded(seed), a = length / 2, b = depth / 2;
+  const faces: [number, (u: number, v: number) => T.Vector3, T.Vector3][] = [
+    [length * height, (u, v) => new T.Vector3(u * a, v * height, b), new T.Vector3(0, 0, 1)],
+    [length * height, (u, v) => new T.Vector3(u * a, v * height, -b), new T.Vector3(0, 0, -1)],
+    [depth * height, (u, v) => new T.Vector3(a, v * height, u * b), new T.Vector3(1, 0, 0)],
+    [depth * height, (u, v) => new T.Vector3(-a, v * height, u * b), new T.Vector3(-1, 0, 0)],
+    [length * depth, (u, v) => new T.Vector3(u * a, height, (v * 2 - 1) * b), new T.Vector3(0, 1, 0)],
+  ];
+  const total = faces.reduce((n, f) => n + f[0], 0);
+  return leafy(new T.BoxGeometry(length - 0.1, height - 0.05, depth - 0.1).translate(0, (height - 0.05) / 2, 0), Math.round(total * 620), rng, () => {
+    let pick = rng() * total;
+    const f = faces.find((x) => (pick -= x[0]) <= 0) ?? faces[4];
+    return { at: f[1](rng() * 2 - 1, rng()), n: f[2].clone() };
+  });
+}
+/** A full, rounded shrub that sits on the ground: widest a third of the way up. */
+function mound(length: number, depth: number, height: number, seed: number, flower?: string): T.Group {
+  const rng = seeded(seed), mid = height * 0.36, a = length / 2, b = depth / 2, lump = rng() * 6;
+  const skin = (t: number, y: number, k: number) => {
+    const r = Math.sqrt(1 - y * y) * (1 + 0.07 * Math.sin(t * 3 + lump) + 0.05 * Math.sin(t * 5 + y * 4 + lump)) * k;
+    return new T.Vector3(Math.cos(t) * r * a, mid + y * k * (height - mid), Math.sin(t) * r * b);
+  };
+  const core = new T.SphereGeometry(1, 18, 12), p = core.getAttribute("position") as T.BufferAttribute;
+  for (let i = 0; i < p.count; i++) {
+    const q = skin(Math.atan2(p.getZ(i), p.getX(i)), T.MathUtils.clamp(p.getY(i), -1, 1), 0.9);
+    p.setXYZ(i, q.x, q.y, q.z);
+  }
+  core.computeVertexNormals();
+  return leafy(core, Math.round(Math.PI * (a + b) * height * 900), rng, () => {
+    const t = rng() * Math.PI * 2, y = -0.55 + rng() * 1.55, at = skin(t, Math.min(1, y), 1);
+    return { at, n: new T.Vector3(at.x / a / a, (at.y - mid) / (height - mid) ** 2, at.z / b / b).normalize() };
+  }, flower);
+}
 const CACTUS_TRUNK = 0.45;
 
 /** Clipped hedges, shrubs, climbers, the big candelabra cactus and the white planters against the fronts. */
@@ -68,10 +93,10 @@ export function frontPlanting(map: Skeleton, ground: (x: number, z: number) => n
         o = new T.Group().add(along ? clipped(length, b - a, p.height, seed) : clipped(b - a, length, p.height, seed));
         if (!along) o.children[0].rotation.y = Math.PI / 2;
       } else
-        o = looseShrub({ width: length, depth: b - a, height: p.height * SHRUB_SINK, seed, leaf: "glossy", leafSize: [0.12, 0.055], greens: ["#3c5c2f", "#4d7038", "#64874a"], flowers: p.flower ? { count: 70, colour: p.flower } : undefined });
+        o = mound(length, b - a, p.height, seed, p.flower);
     }
     const [x, z] = f.at(s, out), [gx, gz] = f.at(mid, out + 0.3);
-    o.position.set(x, (p.kind === "climber" ? Math.min(ground(x, z), ground(gx, gz)) + (p.foot ?? 0) : ground(x, z) - (p.kind === "shrub" ? p.height * (SHRUB_SINK - 1) : 0)) - 0.03, z);
+    o.position.set(x, (p.kind === "climber" ? Math.min(ground(x, z), ground(gx, gz)) + (p.foot ?? 0) : ground(x, z)) - 0.03, z);
     o.rotation.y = yaw;
     o.name = `front-plant:${p.id}`;
     all.add(o);

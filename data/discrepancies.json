@@ -1222,8 +1222,64 @@
       "status": "open",
       "requests": [],
       "description": "The soil strip behind the white wall stands above the lawn behind it in the model (about 0.35-0.45 m along the middle and east, falling to 0.07 m at the west end), with a plain vertical back. The photos show the soil a hand's width below the wall top (IMG_2341), but the hedge hides whether the lawn behind meets it level or lower. The lawn follows the laser survey. A photo from the lawn side of the hedge would settle it.",
-      "sources": ["IMG_2341.jpg", "IMG_2505.jpg", "IMG_2679.jpg"],
-      "features": ["raised_terraces.json:middle-pool-north-terrace"]
+      "sources": [
+        "IMG_2341.jpg",
+        "IMG_2505.jpg",
+        "IMG_2679.jpg"
+      ],
+      "features": [
+        "raised_terraces.json:middle-pool-north-terrace"
+      ]
+    },
+    {
+      "id": "south-pool-west-extension-footprint",
+      "area": "south-pool",
+      "kind": "completeness",
+      "task": "south-pool-fronts",
+      "status": "open",
+      "requests": [],
+      "description": "The one-storey part with pointed finials at the sea end of the west row is not in the registry footprint. It is built in Afterlight about 2 m forward of the wall and 4.8 m wide, both estimated; the footprint is unchanged.",
+      "sources": [
+        "IMG_2635.jpg",
+        "IMG_2645.jpg",
+        "IMG_2188.jpg"
+      ],
+      "features": [
+        "south_pool_fronts.json:west-sea-end"
+      ]
+    },
+    {
+      "id": "south-pool-west-lawn-height",
+      "area": "south-pool",
+      "kind": "height",
+      "task": "south-pool-fronts",
+      "status": "open",
+      "requests": [],
+      "description": "The survey puts the ground at the foot of the west row about 0.6 m above datum. IMG_2645, solved with an assumed 1.64 m eye height, puts it at about 0.35 m. The fronts stand on the survey ground, so roofs there look 0.2 to 0.3 m high against the photo.",
+      "sources": [
+        "IMG_2645.jpg",
+        "IMG_2635.jpg"
+      ],
+      "features": [
+        "south_pool_fronts.json:west-terrace-house"
+      ]
+    },
+    {
+      "id": "south-pool-arcade-bed-position",
+      "area": "south-pool",
+      "kind": "placement",
+      "task": "south-pool-fronts",
+      "status": "open",
+      "requests": [],
+      "description": "IMG_2645 and IMG_3033 show the long curved white bed starting at the sea side of the arcade path and running across the lawn towards the paseo. In the model the bed at the arcade lies on the pool side of the path instead (data/south_pool.json walls, traced from the aerial to about 2 m).",
+      "sources": [
+        "IMG_2645.jpg",
+        "IMG_3033.jpg",
+        "IMG_2642.jpg"
+      ],
+      "features": [
+        "south_pool_fronts.json:west-arcade"
+      ]
     }
   ]
 }
