@@ -41,6 +41,17 @@ try {
   near(returned.searchParams.get("pose").split(",").map(Number), asked, 0.01, "Afterlight would open elsewhere");
   assert.equal(new URL(page.url()).pathname, "/base");
 
+  // Base opens in 3D with details; the plain Layout only when asked for.
+  const details = () => page.waitForFunction(() => document.querySelector("#resort-scene").src).then(() => page.evaluate(() => new URL(document.querySelector("#resort-scene").src).searchParams.get("details")));
+  await page.goto(site + "base");
+  assert.equal(await details(), "1");
+  await page.goto(site + "base?view=overview&details=0");
+  assert.equal(await details(), "0");
+  // The old shared page goes to Afterlight.
+  await page.route("**/afterlight?cam=E2A", r => r.fulfill({ contentType: "text/html", body: "" }));
+  await page.goto(site + "shared.html?cam=E2A");
+  await page.waitForURL("**/afterlight?cam=E2A");
+
   await page.goto(`${site}?view=map&area=north-pool`);
   await page.waitForFunction(() => document.querySelector("#view-roam").href.endsWith("/afterlight?cam=H8"));
 

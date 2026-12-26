@@ -16,7 +16,6 @@ if (!compare) {
   const pose = params.get("pose");
   location.replace("./afterlight?cam=" + start.cam + (pose ? "&pose=" + pose : ""));
 } else if (onMap) {
-  params.delete("compare");
   params.set("cam", start.cam);
   location.replace("./shared.html?" + params);
 }

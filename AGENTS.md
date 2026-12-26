@@ -54,7 +54,8 @@ white, as photographed. Inspect's **Afterlight** view stays the last look at the
 the shared page (`shared.html`).
 
 **Two links (Dave, 2026-12-25).** Give people `/afterlight` (the walkthrough) and `/base` (the 3D model), which are
-`pilot.html` and `index.html` under permanent names. A `pr-<number>/` link is only for checking unfinished work: say so when you share one.
+`pilot.html` and `index.html` under permanent names. Base opens with details
+by default (Dave, 2026-12-26); add `details=0` for the plain Layout when checking structure. A `pr-<number>/` link is only for checking unfinished work: say so when you share one.
 
 **How work is picked, claimed and handed over** is in `docs/WORKFLOW.md`; what is happening now is in `docs/STATUS.md`.
 Read both before starting, and update the status in the same PR as the work.
