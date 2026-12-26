@@ -70,7 +70,11 @@ def build():
         if 'decision' in entry and entry['decision'] not in DECISIONS:
             problems.append(f'data/confidence.json: {id} decision must be one of {DECISIONS}')
     features = []
+    # A retired record is a tombstone (docs/PLACEMENT_VERIFICATION.md): nothing draws it, so the overlay does not either.
+    retired = {id for id, state in graph.get('modelState', {}).items() if 'retirement' in state}
     for f in inventory:
+        if f['id'] in retired:
+            continue
         level, why = default(f)
         entry = spec['features'].get(f['id'], {})
         if 'level' in entry:
