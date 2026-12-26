@@ -83,3 +83,13 @@ Still open: the drawn ground is up to about 0.3 m under the survey within 1-2 m 
 a 2 m grid smooths the drop, and 0.4 m on the south-west ramp, which fits the 1.4 m position question
 (`middle-pool-sw-steps-position`). IMG_2714 shows the north patio wall tapering out toward the gate;
 the model stops it square.
+
+## North garden (26 December 2026)
+
+Behind the hedges the photos show open lawn, level with terracotta patios against the house fronts (IMG_2505, 2679,
+2194, 2341). The aerial shows the paving as one pale strip about 2.5-3 m deep along the whole front. Both are now in
+`data/ground_plan_middle_pool.json`, in place of a generated strip of stone. The north bed behind the white wall is
+cut to the strip of soil under its hedge. Extents are good to about 0.5 m, so all of it is `estimated`.
+Not built yet: the tall hedges between neighbours, the two feathery trees, the patio furniture, and the west, east
+and south fronts. The aerial in `docs/reviews/middle-pool-north-garden/` is Esri World Imagery, shifted (1.1, -1.1) m;
+its cyan and yellow lines are the model before this change.

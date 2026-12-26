@@ -352,6 +352,8 @@
       "why": "IMG_2764 and IMG_2765 show tall slender palms on the main-pool lawn, the nearest about 19 m from the camera on a bearing of about 330 degrees. One is built there, 15 m tall; position good to about 4 m. Two short thick generic palms the photos contradict were removed (Dave, 2026-11-12: the palm is inaccurate). 2026-11-19 (Dave): it stands on the right of the pink path where the path meets the deck, seen from the gate (IMG_2765, IMG_2764, IMG_2603, IMG_3076); moved there, side photographed, position along the path good to about 1-2 m."
     },
     "ground_plan_middle_pool.json:middle-pool-north-lawn": {"level": "estimated", "why": "Photographed lawn; its triangle inside the gate is good to about 0.3-0.5 m from two fitted photos, the rest is read off the aerial."},
+    "ground_plan_middle_pool.json:middle-pool-north-garden": {"level": "estimated", "why": "Photographed lawn (IMG_2505, 2679, 2194); its extent is read off the aerial, about 0.5 m."},
+    "ground_plan_middle_pool.json:middle-pool-north-front-patio": {"level": "estimated", "why": "Photographed terracotta patios (IMG_2505, 2679, 2194); their depth, about 2.7 m, is read off the aerial, about 0.5 m."},
     "ground_plan_middle_pool.json:middle-pool-north-path": {"level": "estimated", "why": "Photographed stone path (IMG_2331, 2341, 2505, 2679, 2714); line and width read off the aerial and two fitted photos, about 0.5 m; the short spur by the white wall (IMG_2193, 2194) is by eye."},
     "ground_plan_main_pool.json:lawn-pink-paths": {
       "level": "estimated",

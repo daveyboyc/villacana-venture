@@ -587,7 +587,9 @@
   "citedBy": [
    "middle_pool.json:middle-pool-shower",
    "raised_terraces.json:middle-pool-north-terrace",
-   "ground_plan_middle_pool.json:middle-pool-north-path"
+   "ground_plan_middle_pool.json:middle-pool-north-path",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio"
   ],
   "looksAt": [
    -128.5,
@@ -630,7 +632,9 @@
   "citedBy": [
    "middle_pool.json:middle-pool-shower",
    "raised_terraces.json:middle-pool-north-terrace",
-   "ground_plan_middle_pool.json:middle-pool-north-path"
+   "ground_plan_middle_pool.json:middle-pool-north-path",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio"
   ],
   "looksAt": [
    -128.5,
@@ -5365,6 +5369,7 @@
   "looksAtFeatures": [
    "eva_walled_lawn.json:eva-walled-lawn",
    "backdrop.json:aerial-trees",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
    "middle_pool.json:middle-pool-east-gateway"
   ],
   "subject": "White-walled lawn corner northwest of middle pool east gateway; trained bougainvillea and green bollard"
@@ -5442,7 +5447,9 @@
   "citedBy": [
    "raised_terraces.json:middle-pool-north-terrace",
    "ground_plan_middle_pool.json:middle-pool-north-lawn",
-   "ground_plan_middle_pool.json:middle-pool-north-path"
+   "ground_plan_middle_pool.json:middle-pool-north-path",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio"
   ],
   "looksAt": [
    -123.4,
@@ -5452,7 +5459,8 @@
   "looksAtFeatures": [
    "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "ground_plan_middle_pool.json:middle-pool-north-path",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "ground_plan_middle_pool.json:middle-pool-north-garden"
   ]
  },
  {
@@ -9133,7 +9141,9 @@
   },
   "citedBy": [
    "ground_plan_middle_pool.json:middle-pool-north-lawn",
-   "ground_plan_middle_pool.json:middle-pool-north-path"
+   "ground_plan_middle_pool.json:middle-pool-north-path",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio"
   ],
   "looksAt": [
    -122.5,
@@ -9141,6 +9151,7 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
    "backdrop.json:aerial-trees",
    "ground_plan_middle_pool.json:middle-pool-north-path",
    "ground_plan_middle_pool.json:middle-pool-north-lawn"
@@ -15702,9 +15713,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
    "street:eva",
-   "ground_plan_middle_pool.json:middle-pool-north-path",
-   "ground_plan_middle_pool.json:middle-pool-north-lawn"
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ]
  },
  {
@@ -15740,7 +15751,9 @@
   "citedBy": [
    "middle_pool.json:middle-pool-shower",
    "ground_plan_middle_pool.json:middle-pool-north-lawn",
-   "ground_plan_middle_pool.json:middle-pool-north-path"
+   "ground_plan_middle_pool.json:middle-pool-north-path",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio"
   ],
   "looksAt": [
    -128.5,
@@ -15790,10 +15803,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
    "raised_terraces.json:middle-pool-north-terrace",
    "backdrop.json:aerial-trees",
-   "ground_plan_middle_pool.json:middle-pool-north-lawn",
-   "ground_plan_middle_pool.json:middle-pool-north-path"
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio"
   ]
  },
  {
@@ -17126,10 +17139,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
-   "raised_terraces.json:middle-pool-north-terrace",
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
    "backdrop.json:aerial-trees",
-   "ground_plan_middle_pool.json:middle-pool-north-lawn",
-   "ground_plan_middle_pool.json:middle-pool-north-path"
+   "raised_terraces.json:middle-pool-north-terrace"
   ]
  },
  {
@@ -17167,9 +17180,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "ground_plan_middle_pool.json:middle-pool-north-front-patio",
+   "ground_plan_middle_pool.json:middle-pool-north-garden",
    "backdrop.json:aerial-trees",
-   "raised_terraces.json:middle-pool-north-terrace",
-   "middle_pool_north.json:middle-pool-north-pergola"
+   "raised_terraces.json:middle-pool-north-terrace"
   ]
  },
  {

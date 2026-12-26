@@ -53,6 +53,8 @@ export const FINISHES = {
   "crazy-paving": { colour: "#d8cfb9", lift: 0.073, paved: true },
   // The photographed stone the middle pool's lanes are drawn in (src/stone-paths.ts), just over them so a path runs onto a lane unbroken.
   "pool-stone": { colour: "#c9bfa9", lift: 0.073, paved: true },
+  // The same tiles, untinted, as the middle pool's lanes are paved in.
+  "pool-terracotta": { colour: "#d8a083", lift: 0.055, paved: true },
   "lawn": { colour: "#6b8a4e", lift: 0, paved: false },
   "planted-bed": { colour: "#4b3a2c", lift: 0.03, paved: false },
   // Texture only: the pool deck's stone, painted with the ground's deck class so its edge is clean.
@@ -280,6 +282,7 @@ function finishMaterial(finish: Finish): THREE.Material {
     return new THREE.MeshStandardMaterial({ ...base, color: FINISHES[finish].colour, map });
   }
   if (finish === "crazy-paving") return new THREE.MeshStandardMaterial({ ...base, map: crazyPavingTexture(), color: FINISHES[finish].colour, roughness: 1 });
+  if (finish === "pool-terracotta") return new THREE.MeshStandardMaterial({ ...base, map: photoTexture("terracotta"), roughness: 1 });
   if (finish === "pool-stone") return new THREE.MeshStandardMaterial({ ...base, map: photoTexture("crazy-paving"), roughness: 1 });
   if (finish === "flagstone") {
     const map = flagstoneTexture(); map.repeat.set(1.4, 1.4);
