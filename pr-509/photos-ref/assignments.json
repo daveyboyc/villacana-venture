@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 726,
-  "photosCitedByModel": 329,
-  "modelFeaturesWithPhotoCitations": 441
+  "features": 728,
+  "photosCitedByModel": 330,
+  "modelFeaturesWithPhotoCitations": 443
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -566,7 +566,8 @@
    ],
    "citedBy": [
     "middle_pool.json:middle-pool-shower",
-    "raised_terraces.json:middle-pool-north-terrace"
+    "raised_terraces.json:middle-pool-north-terrace",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -607,7 +608,8 @@
    ],
    "citedBy": [
     "middle_pool.json:middle-pool-shower",
-    "raised_terraces.json:middle-pool-north-terrace"
+    "raised_terraces.json:middle-pool-north-terrace",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -5015,7 +5017,9 @@
     "middle_pool_north.json:middle-pool-north-planter-cap",
     "middle_pool_north.json:middle-pool-north-white-steps",
     "raised_terraces.json:middle-pool-north-terrace",
-    "raised_terraces.json:middle-pool-nw-hedge-bed"
+    "raised_terraces.json:middle-pool-nw-hedge-bed",
+    "ground_plan_middle_pool.json:middle-pool-north-lawn",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "observed; geometry comparison pending",
    "camera": {
@@ -5487,7 +5491,9 @@
     }
    ],
    "citedBy": [
-    "raised_terraces.json:middle-pool-curved-hedge-patio"
+    "raised_terraces.json:middle-pool-curved-hedge-patio",
+    "ground_plan_middle_pool.json:middle-pool-north-lawn",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "observed; geometry comparison pending",
    "camera": {
@@ -9154,7 +9160,10 @@
      "angleOffset": 15.2
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "ground_plan_middle_pool.json:middle-pool-north-lawn",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -116.6,
@@ -15729,7 +15738,9 @@
     }
    ],
    "citedBy": [
-    "middle_pool.json:middle-pool-shower"
+    "middle_pool.json:middle-pool-shower",
+    "ground_plan_middle_pool.json:middle-pool-north-lawn",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -17142,7 +17153,9 @@
     }
    ],
    "citedBy": [
-    "raised_terraces.json:middle-pool-north-terrace"
+    "raised_terraces.json:middle-pool-north-terrace",
+    "ground_plan_middle_pool.json:middle-pool-north-lawn",
+    "ground_plan_middle_pool.json:middle-pool-north-path"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {

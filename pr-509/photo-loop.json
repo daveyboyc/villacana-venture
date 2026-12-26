@@ -583,7 +583,34 @@
      "blockers": []
     }
    ],
-   "requests": [],
+   "requests": [
+    {
+     "id": "photo-middle-pool-nw-gate-square",
+     "area": "middle-pool",
+     "kind": "photo",
+     "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
+     "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
+     "photoRequest": "middle-pool-nw-gate-square",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-middle-pool-north-path-ends",
+     "area": "middle-pool",
+     "kind": "photo",
+     "ask": "From just inside the middle pool's east gate, look west along the stone path with the hedge and the end of the low white wall in frame. Then one over the hedge near the wall's east end, showing what is behind it.",
+     "why": "The hedge's end by the east gate is hidden, and it is unclear whether there is a small curved patio or only lawn behind the hedge.",
+     "photoRequest": "middle-pool-north-path-ends",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    }
+   ],
    "cameras": [
     {
      "photo": "ELENA-ROOF-2026-11-17.jpg",
@@ -10466,6 +10493,32 @@
      "ask": "From under the walkway's west arch, photograph the paired 36 / 34 gates and the paving in front of them. Then stand at the gates and photograph back to the arch. Measure from the arch to the gates with a tape, and the path side of the hedge kerbs from the arch.",
      "why": "task elena-tunnel-structure-correction: how far the gates stand from the arch, and where the hedge beds end",
      "photoRequest": "elena-walkway-west-gates",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-middle-pool-nw-gate-square",
+     "area": "middle-pool",
+     "kind": "photo",
+     "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.",
+     "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.",
+     "photoRequest": "middle-pool-nw-gate-square",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-middle-pool-north-path-ends",
+     "area": "middle-pool",
+     "kind": "photo",
+     "ask": "From just inside the middle pool's east gate, look west along the stone path with the hedge and the end of the low white wall in frame. Then one over the hedge near the wall's east end, showing what is behind it.",
+     "why": "The hedge's end by the east gate is hidden, and it is unclear whether there is a small curved patio or only lawn behind the hedge.",
+     "photoRequest": "middle-pool-north-path-ends",
      "status": "open",
      "sources": [],
      "features": [],
