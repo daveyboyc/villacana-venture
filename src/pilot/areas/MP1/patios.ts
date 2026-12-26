@@ -1,12 +1,15 @@
 import { Group, Material, Mesh, Vector3 } from "three";
 import data from "./patioPlan";
+import { northBed, northGarden, northHedges, northLawn, northPath, northPatio } from "./northGarden";
 import { pilotMaterial } from "../../render/materials/common";
 import { stoneGLSL } from "../../render/materials/paving";
 import type { Mats } from "../../scene/materials";
-import { distToPolyline, type P2 } from "../../util/geom";
+import { offsetLine } from "../../../smooth-path";
+import type { P2 } from "../../util/geom";
 import { MeshBuilder, type V3 } from "../../util/mesh";
 import { wallRun } from "../../util/solid";
 import { rod } from "../W1/forms";
+import { mulch } from "../W2/surfaces";
 
 type Side = (typeof data.sides)[number];
 interface Piece { kind: string; at: number[]; turn?: number; chairs?: number; color?: string; closed?: boolean }
@@ -19,33 +22,38 @@ function place(side: Side): (p: number[]) => P2 {
 }
 
 /** Hedges between neighbours and garden trees, for the shared planting (scene/foliage.ts). */
-export const patioHedges = data.sides.flatMap((side) => {
+export const patioHedges = [...northHedges, ...data.sides.flatMap((side) => {
   const at = place(side);
   return (side.hedges as { from: number[]; to: number[]; height: number; depth: number }[])
     .map((h) => ({ from: at(h.from), to: at(h.to), height: h.height + side.level, depth: h.depth }));
-});
+})];
 export const patioTrees = data.sides.flatMap((side) => {
   const at = place(side);
   return (side.trees as { at: number[]; height: number; crown: number; lean: number[] }[]).map((t) => ({ ...t, at: at(t.at) }));
 });
 
-const path = data.path.points as P2[];
-/** The stone path along the north hedge, kept a little inside its edges. */
-export const onNorthPath = (x: number, z: number) => distToPolyline(x, z, path) < data.path.width / 2 - 0.12;
-
 /** The front patios round the middle pool: paving, lawns, low walls and furniture. */
 export function buildPatios(M: Mats) {
   const group = new Group();
   group.name = "MP1-patios";
-  const tiles = new MeshBuilder(), stone = new MeshBuilder(), turf = new MeshBuilder(), white = new MeshBuilder();
+  const tiles = new MeshBuilder(), stone = new MeshBuilder(), turf = new MeshBuilder(), soil = new MeshBuilder(), white = new MeshBuilder();
   const cloth = new MeshBuilder(), frame = new MeshBuilder(), wood = new MeshBuilder();
 
-  // Mitred edges, so the stone has no gaps or overlaps at the bends.
-  const edge = (side: number) => path.map(([x, z], i): P2 => {
-    const [ax, az] = path[Math.max(0, i - 1)], [bx, bz] = path[Math.min(path.length - 1, i + 1)], l = Math.hypot(bx - ax, bz - az);
-    return [x - ((bz - az) / l) * side, z + ((bx - ax) / l) * side];
+  // North of the pool: lawn, then the tiled patios and the stone path just over it.
+  for (const [ring, ...holes] of northLawn) turf.horizontal(ring, 0.012, true, undefined, holes);
+  turf.horizontal(northGarden, 0.012);
+  tiles.horizontal(northPatio, 0.022);
+  for (const [ring, ...holes] of northPath) stone.horizontal(ring, 0.022, true, undefined, holes);
+  // The planted strip: white faces all round, with soil between them.
+  soil.horizontal(northBed.ring, northBed.level);
+  northBed.ring.forEach(([x, z], i) => {
+    const [u, w] = northBed.ring[(i + 1) % northBed.ring.length], y = northBed.level;
+    white.quad([x, 0, z], [x, y, z], [u, y, w], [u, 0, w]);
+    white.quad([u, 0, w], [u, y, w], [x, y, z], [x, 0, z]);
   });
-  stone.horizontal([...edge(data.path.width / 2), ...edge(-data.path.width / 2).reverse()], 0.014);
+  const run = northBed.wall, inner = offsetLine(run, northBed.wallThickness), outer = offsetLine(run, -northBed.wallThickness);
+  const back = inner[2][1] < outer[2][1] ? inner : outer; // the wall's thickness lies behind its photographed face
+  wallRun(white, run.map((left, i) => ({ left: back === inner ? back[i] : left, right: back === inner ? left : back[i], base: 0, top: northBed.wallHeight })));
 
   for (const side of data.sides) {
     const at = place(side), y = side.level;
@@ -170,6 +178,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   add("stone", stone, paving, false);
   add("lawns", turf, M.lawn, false);
   add("walls", white, M.painted);
+  add("soil", soil, mulch(), false);
   add("cloth", cloth, fabric);
   add("frames", frame, M.lounger);
   add("wood", wood, M.timber);

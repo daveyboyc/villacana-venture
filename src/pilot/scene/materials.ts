@@ -137,6 +137,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float pixel = length(fwidth(wp.xz));
   float grain = vnoise2(wp.xz * 138.);
   float dry = smoothstep(0.36,0.77,fbm2(wp.xz*1.24)+0.15*(grain-0.52));
+  // IMG_2505 and 2714. The middle pool's lawns are watered: green, with only faint dry patches.
+  if (wp.x > -142. && wp.x < -106. && wp.z > 70. && wp.z < 109. && wp.y < .05) dry *= .25;
   s.albedo = mix(vec3(0.095,0.175,0.042),vec3(0.30,0.235,0.087),dry)*(0.68+0.58*grain);
   s.rough=0.94;
   s.height=grain*0.003;
