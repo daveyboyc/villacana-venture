@@ -2,6 +2,8 @@ import { borders } from "./planting";
 import { frontGround, frontMassing, frontObstacles, massingGeometry, southFronts } from "./fronts";
 import { frontPlanting, plantObstacles } from "./frontPlanting";
 import * as T from "three";
+import clipping from "polygon-clipping";
+import frontPlan from "../../../../data/south_pool_fronts.json";
 import plan from "../../../../data/south_pool.json";
 import { approach } from "../../../../data/door_sills.json";
 import {
@@ -38,6 +40,9 @@ walls[1][0] = walls[1][0].map(
   (v, i) => v + 0.44 * (walls[1][1][i] - v),
 ) as Vec2;
 const palm: Vec2 = [-109.4, 173.3];
+/** Ground behind the south garden that no other surface covers, as far as the lanes round the north row. */
+const HINTERLAND: Vec2[] = [[-132, 128], [-84, 128], [-84, 148], [-70, 148], [-70, 166], [-84, 166], [-84, 181], [-104, 181], [-104, 201], [-132, 201]];
+const HINTERLAND_LANES = ["jorge", "silvia-south"];
 type Height = (x: number, z: number) => number;
 
 export function southGarden(map: Skeleton, inland: Height) {
@@ -135,6 +140,8 @@ export function southGarden(map: Skeleton, inland: Height) {
   function backing(x: number, z: number, y: number) {
     if (!near(x, z)) return y;
     if (south.apron(x, z, 1.7)) return Math.min(y, deckY - 0.65);
+    // Keep the coarse backing clear below the lawns: at equal height its facets showed as pale patches.
+    if (lawns.some((r) => pointInPoly(x, z, r))) y -= 0.06;
     const [s, q] = local(x, z);
     if (s < apronEnd + 1 && s > -12 && Math.abs(q) < 3.5)
       return Math.min(y, floor(x, z) - 0.24);
@@ -296,6 +303,17 @@ export function southGarden(map: Skeleton, inland: Height) {
       surfaceGeometry([[lawns[0], south.deck], [lawns[1]]], lawnY, 0, 4),
       turf,
     );
+    // The lawns stop short of the north row, and nothing was drawn between there and the lanes behind: the view fell
+    // through to the far backdrop 3 m below. Fill it on the same survey ground, a little under the finished surfaces.
+    const under = clipping.difference([[HINTERLAND]], [[host.ring]]) as Vec2[][][];
+    add("south-hinterland", surfaceGeometry(under, (x, z) => backing(x, z, inland(x, z)), -0.05, 5),
+      new T.MeshStandardMaterial({ color: 0x87945b }));
+    add("north-row-terrace", surfaceGeometry([[frontPlan.northTerrace.outline as Vec2[]]], inland, 0.004, 4), flag);
+    const lanes = map.boundaryReference!.roads.filter((r) => HINTERLAND_LANES.includes(r.id ?? ""));
+    for (const lane of lanes) {
+      const strip = clipping.intersection([[outlineRing(lane.points, lane.width / 2)]], [[HINTERLAND]]) as Vec2[][][];
+      add(`lane-${lane.id}`, surfaceGeometry(strip, inland, 0.012, 5), new T.MeshStandardMaterial({ map: photoTexture("terracotta") }));
+    }
     add(
       "south-deck",
       surfaceGeometry([[south.deck, south.water]], () => deckY, 0, 0),

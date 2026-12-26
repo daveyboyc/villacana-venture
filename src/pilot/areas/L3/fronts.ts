@@ -77,7 +77,9 @@ export function frontMassing(b: SkeletonBuilding): { solids: Solid[]; skins: Vec
   const own = walls.filter((w) => w.building === b.id), skins: Vec2[][] = [], regions: { area: Vec2[]; top: number }[] = [];
   for (const w of own) {
     const f = edge(b, w.edge), s = span(w, f), face = -(w.setback ?? 0);
-    skins.push(rect(f, s, [face - SKIN, 0.05]));
+    // The block keeps the last 8 cm at each end and laps 1 cm into the panel's back, so the building's own corners stay
+    // whole. Panel and block met edge to edge there, and showed as dashed lines of light; 2 cm still did from 14 m away.
+    skins.push(rect(f, s, [face, 0.05]), rect(f, [s[0] + 0.08, s[1] - 0.08], [face - SKIN + 0.01, 0.05]));
     if (!w.terrace) regions.push({ area: rect(f, s, [-(w.blockDepth ?? DEPTH), 0.05]), top: w.roofs ? w.roofs[0].eave[1] - 0.08 : w.top });
   }
   const solids: Solid[] = [];
@@ -162,7 +164,7 @@ function railRun(r: Rail, back: number): Range[] {
 }
 
 function buildWall(kit: FrontKit, w: Wall, f: Axes) {
-  const s = span(w, f), face = -(w.setback ?? 0);
+  const [s0, s1] = span(w, f), trim = w.setback ? 0.004 : 0.006, s: Range = [s0 + trim, s1 - trim], face = -(w.setback ?? 0); // the block fills the ends
   const holes: Opening[] = [...w.openings];
   if (w.niche) {
     // A shallow sunk panel: the front few centimetres of the wall have the wider opening.
@@ -306,11 +308,17 @@ function buildTurret(kit: FrontKit, ground: number) {
   for (let i = 0; i < v.count; i += 3) {
     p.forEach((q, k) => q.fromBufferAttribute(v, i + k));
     const n = p[1].clone().sub(p[0]).cross(p[2].clone().sub(p[0])), out = p[0].clone().setY(0).sub(new T.Vector3(cx, 0, cz));
-    if (Math.abs(n.y) < n.length() * 0.3 && n.dot(out) < -1e-6 * out.length()) for (const k of [0, 1, 2]) { const q = p[[0, 2, 1][k]]; v.setXYZ(i + k, q.x, q.y, q.z); }
+    // Ledges face up and arch heads face down; everything else faces out.
+    const ledge = [turret.lower.foot, turret.upper.foot].some((y) => p.every((q) => Math.abs(q.y - ground - y) < 0.001));
+    const wrong = Math.abs(n.y) < n.length() * 0.3 ? n.dot(out) < -1e-6 * out.length() : n.y > 0 !== ledge;
+    if (wrong) for (const k of [0, 1, 2]) { const q = p[[0, 2, 1][k]]; v.setXYZ(i + k, q.x, q.y, q.z); }
   }
   skin.computeVertexNormals();
   kit.on(new T.Matrix4());
   kit.put("white", skin);
+  // Solid floors behind the shutters on both storeys: no lawn inside the foot of the tower.
+  for (const [low, high] of [[FOOT, turret.lower.foot], [FIRST, turret.upper.foot]])
+    kit.put("white", new T.CylinderGeometry(r - 0.1, r - 0.1, high - low - 0.002, 48).translate(cx, ground + (low + high) / 2 - 0.001, cz));
   // Sill and eaves mouldings, and the top of the wall under the tiles.
   const start = (180 - to) * rad, sweep = (to - from) * rad;
   const ring = (y0: number, y1: number, d: number) => kit.put("white", new T.CylinderGeometry(r + d, r + d, y1 - y0, 60, 1, true, start, sweep).translate(cx, ground + (y0 + y1) / 2, cz));
