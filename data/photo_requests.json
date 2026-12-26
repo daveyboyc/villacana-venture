@@ -1432,6 +1432,8 @@
       "radius": 6,
       "since": "2026-12-24",
       "status": "open"
-    }
+    },
+ {"id": "middle-pool-nw-gate-square", "area": "middle-pool", "at": [-140.4, 79.6], "look": [-137.2, 87.0], "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.", "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.", "priority": 2, "radius": 6, "since": "2026-12-25", "status": "open"},
+ {"id": "middle-pool-north-path-ends", "area": "middle-pool", "at": [-119.6, 84.6], "look": [-128.0, 83.4], "ask": "From just inside the middle pool's east gate, look west along the stone path with the hedge and the end of the low white wall in frame. Then one over the hedge near the wall's east end, showing what is behind it.", "why": "The hedge's end by the east gate is hidden, and it is unclear whether there is a small curved patio or only lawn behind the hedge.", "priority": 2, "radius": 6, "since": "2026-12-25", "status": "open"}
   ]
 }
