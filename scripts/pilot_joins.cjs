@@ -10,8 +10,9 @@ const out = process.argv[2];
     args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
   });
   try {
-    const page = await browser.newPage({ viewport: { width: 420, height: 260 }, deviceScaleFactor: 1 });
-    page.setDefaultTimeout(90000);
+    const page = await browser.newPage({ viewport: { width: 240, height: 150 }, deviceScaleFactor: 1 });
+    // Without a graphics card the first frames of an area can take 20 s each. The walk needs frames, not seconds.
+    page.setDefaultTimeout(240000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => m.type() === "error" && !/404/.test(m.text()) && errors.push(m.text().slice(0, 600)));
@@ -43,7 +44,12 @@ const out = process.argv[2];
       assert.ok(start.ok, label + ": cannot stand before the crossing");
       await page.keyboard.down("KeyW");
       const t = Date.now();
-      await page.waitForFunction((r) => window.__pilot.region === r && !window.__pilot.moving, to);
+      const frames = await page.evaluate(() => window.__pilot.frames);
+      await page.waitForFunction((r) => window.__pilot.region === r && !window.__pilot.moving, to).catch(async (e) => {
+        const now = await page.evaluate(() => [window.__pilot.frames, window.__pilot.moving, window.__pilot.region]);
+        console.error(label, "stuck", { start, now: await state(), drawn: now[0] - frames, crossing: now[1], errors });
+        throw e;
+      });
       const landed = await state();
       const ms = Date.now() - t;
       await page.waitForFunction(([x, z]) => Math.hypot(window.__pilot.player.x - x, window.__pilot.player.z - z) > 0.5, [landed.x, landed.z]);
