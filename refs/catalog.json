@@ -994,7 +994,10 @@
   },
   "citedBy": [
    "building:6265201UF1366N_part5",
-   "elena_gated_entry.json:elena-gated-entry"
+   "elena_gated_entry.json:elena-gated-entry",
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
   ],
   "looksAt": [
    -166.148,
@@ -1003,7 +1006,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "elena_walkway.json:elena-walkway-court-beds",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Private paired gates 36/34 west of the covered walkway"
  },
@@ -1035,7 +1040,9 @@
   },
   "citedBy": [
    "building:6265201UF1366N_part5",
-   "elena_gated_entry.json:elena-gated-entry"
+   "elena_gated_entry.json:elena-gated-entry",
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ],
   "looksAt": [
    -153.0,
@@ -1607,9 +1614,9 @@
   ],
   "looksAtBasis": "estimated 12 m along the heading",
   "looksAtFeatures": [
-   "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-wall-details",
-   "backdrop.json:aerial-trees",
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-east-bay-doors",
    "elena_walkway.json:elena-walkway-steps-ramp"
   ]
  },
@@ -2931,7 +2938,11 @@
    "trust": "checked against photo content"
   },
   "citedBy": [
-   "building:6265201UF1366N_part5"
+   "building:6265201UF1366N_part5",
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
   ],
   "looksAt": [
    -157.8,
@@ -2939,9 +2950,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "elena_walkway.json:elena-walkway-wall-details",
    "elena_walkway.json:elena-walkway-floor",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ]
  },
  {
@@ -2970,7 +2982,9 @@
    "altitude": 7.3,
    "trust": "checked against photo content"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -158.0,
    44.1
@@ -2978,7 +2992,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ]
  },
  {
@@ -6147,7 +6163,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "elena_walkway.json:elena-walkway-court-beds",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "The gated tiled entry west of the covered walkway"
  },
@@ -7182,7 +7200,6 @@
   },
   "citedBy": [
    "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-steps-ramp",
    "elena_walkway.json:elena-walkway-wall-details"
   ],
   "looksAt": [
@@ -7225,9 +7242,7 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-floor"
   ],
   "looksAt": [
    -155.6,
@@ -7237,8 +7252,8 @@
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
    "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-wall-details",
-   "elena_walkway.json:elena-walkway-steps-ramp"
+   "elena_walkway.json:elena-walkway-steps-ramp",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ]
  },
  {
@@ -7311,7 +7326,6 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-steps-ramp",
    "elena_walkway.json:elena-walkway-wall-details"
   ],
@@ -7323,8 +7337,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-floor",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-wall-details",
-   "elena_walkway.json:elena-walkway-steps-ramp"
+   "elena_walkway.json:elena-walkway-steps-ramp",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ],
   "subject": "Steps and ramp at the east mouth of the covered Elena walkway"
  },
@@ -9642,8 +9656,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-steps-ramp",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-wall-details",
-   "elena_lane_paving.json:elena-north-three-column"
+   "elena_lane_paving.json:elena-north-three-column",
+   "street:elena-north"
   ],
   "subject": "East portal steps, ramp and plaque of the Elena covered walkway"
  },
@@ -9676,9 +9690,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ],
   "looksAt": [
    -155.0,
@@ -9724,7 +9738,8 @@
   "citedBy": [
    "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ],
   "looksAt": [
    -162.0,
@@ -9734,7 +9749,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-floor",
    "backdrop.json:aerial-trees",
-   "elena_gated_entry.json:elena-gated-entry"
+   "elena_gated_entry.json:elena-gated-entry",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Calle Elena covered walkway towards its west arch"
  },
@@ -9767,8 +9783,9 @@
   },
   "citedBy": [
    "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
   ],
   "looksAt": [
    -162.0,
@@ -9778,7 +9795,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-floor",
    "backdrop.json:aerial-trees",
-   "elena_gated_entry.json:elena-gated-entry"
+   "elena_gated_entry.json:elena-gated-entry",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Covered walkway towards its west arch"
  },
@@ -9810,7 +9828,12 @@
    "altitude": 7.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
+  ],
   "looksAt": [
    -166.1,
    45.1
@@ -9818,7 +9841,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
-   "backdrop.json:aerial-trees"
+   "backdrop.json:aerial-trees",
+   "elena_walkway.json:elena-walkway-court-beds",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Paired private gates 36/34 beyond the walkway arch"
  },
@@ -9848,7 +9873,9 @@
    "altitude": 7.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -153.1,
    48.3
@@ -9884,7 +9911,9 @@
    "altitude": 6.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -153.4,
    50.8
@@ -10050,7 +10079,9 @@
    "altitude": 10.5,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -155.9,
    43.1
@@ -10058,6 +10089,7 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "elena_walkway.json:elena-walkway-east-bay-doors",
    "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-wall-details"
   ]
@@ -10090,7 +10122,9 @@
    "altitude": 10.5,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -153.0,
    40.5
@@ -16131,7 +16165,7 @@
    "elena_north.json:elena-north-planter-west",
    "backdrop.json:aerial-trees",
    "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_lane_paving.json:elena-north-three-column"
   ]
  },
  {
@@ -16164,9 +16198,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ],
   "looksAt": [
    -156.1,
@@ -16177,7 +16211,7 @@
    "elena_walkway.json:elena-walkway-steps-ramp",
    "backdrop.json:aerial-trees",
    "elena_walkway.json:elena-walkway-wall-details",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_north.json:elena-north-planter-west"
   ],
   "subject": "Three steps, red studded ramp and the CALLE ELENA 18 36 tile sign at the east mouth of the covered Elena walkway"
  },
@@ -16210,8 +16244,10 @@
   },
   "citedBy": [
    "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
   ],
   "looksAt": [
    -159.3,
@@ -16221,7 +16257,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-floor",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ],
   "subject": "The covered Elena walkway looking west: floor pattern, pebble mat, doors, lantern and the west arch"
  },
@@ -16253,8 +16290,6 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-steps-ramp",
    "elena_walkway.json:elena-walkway-wall-details"
   ],
   "looksAt": [
@@ -16264,8 +16299,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "backdrop.json:aerial-trees",
+   "elena_walkway.json:elena-walkway-wall-details",
    "elena_walkway.json:elena-walkway-floor",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ]
  },
  {
@@ -16294,7 +16330,9 @@
    "altitude": 8.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -155.0,
    40.9
@@ -16304,7 +16342,7 @@
    "backdrop.json:aerial-trees",
    "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_lane_paving.json:elena-north-three-column"
   ]
  },
  {
@@ -19635,7 +19673,9 @@
    "altitude": 7.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -155.6,
    35.7
@@ -19676,7 +19716,11 @@
    "altitude": 7.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-steps-ramp",
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
+  ],
   "looksAt": [
    -155.5,
    39.0
@@ -19717,7 +19761,10 @@
    "altitude": 7.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
+  ],
   "looksAt": [
    -163.0,
    43.0
@@ -19726,7 +19773,8 @@
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Calle Elena 18 36 covered walkway looking west-south-west over the patterned floor and pebble mat toward the twin iron gates"
  },
@@ -19757,7 +19805,9 @@
    "altitude": 8.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-floor"
+  ],
   "looksAt": [
    -163.0,
    43.0
@@ -19766,7 +19816,8 @@
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Calle Elena 18 36 covered walkway looking west-south-west past the pebble mat and hanging lantern toward the iron gates"
  },
@@ -19797,7 +19848,9 @@
    "altitude": 10.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-floor"
+  ],
   "looksAt": [
    -158.8,
    41.9
@@ -19806,7 +19859,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-floor",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-wall-details"
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-east-bay-doors"
   ]
  },
  {
@@ -19837,7 +19891,11 @@
    "altitude": 10.0,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
+  ],
   "looksAt": [
    -163.0,
    43.0
@@ -19846,7 +19904,8 @@
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "West arch of the Calle Elena 18 36 covered walkway and the hedged path to the twin iron gates"
  },
@@ -19878,7 +19937,11 @@
    "altitude": 8.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details",
+   "elena_walkway.json:elena-walkway-court-kerbs",
+   "elena_walkway.json:elena-walkway-court-beds"
+  ],
   "looksAt": [
    -163.0,
    43.0
@@ -19887,7 +19950,8 @@
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "West arch of the Calle Elena 18 36 covered walkway looking out to the twin iron gates"
  },
@@ -19917,7 +19981,9 @@
    "altitude": 7.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -152.0,
    44.5
@@ -20450,7 +20516,9 @@
    "altitude": 8.8,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -155.5,
    32.0
@@ -20491,7 +20559,9 @@
    "altitude": 8.9,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_walkway.json:elena-walkway-wall-details"
+  ],
   "looksAt": [
    -163.0,
    43.0
@@ -20500,7 +20570,8 @@
   "looksAtFeatures": [
    "elena_gated_entry.json:elena-gated-entry",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor"
+   "elena_walkway.json:elena-walkway-floor",
+   "elena_walkway.json:elena-walkway-court-kerbs"
   ],
   "subject": "Calle Elena 18 36 covered walkway looking west-south-west through the far arch to the twin iron gates"
  },
