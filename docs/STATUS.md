@@ -7,17 +7,17 @@ Updated 25 December 2026. The coordinator is not scheduled yet.
 
 | Piece | Area | Where | State |
 |---|---|---|---|
-| Elena tunnel in the 3D model | elena | its own session | With a verifier |
+| Elena tunnel in the 3D model | elena | #509 | Approved on the third check; only the placement check is red. Merging under the rule below |
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
-| Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | branch `claude/middle-pool-duplicate-wall-1798243985` | With a verifier |
+| Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | With a verifier |
 | House fronts on blank blocks, Afterlight | eva, seaward-lanes, paseo | #494 | Open |
 | Path between the junction lawns | elena, cervantes | branch `claude/charming-hopper-4e63jr` | Approved with notes; placement check red |
 | Approval for measured heights | checks | branch `claude/height-approval` | Draft, no tests yet; the path above waits for it |
 
 ## Next
 
-1. Notes 1, 2 and 5 below, once the tunnel session finishes: they are all at the tunnel's north end.
+1. Note 2 below, the planting beside the tunnel's lane arch, with the hanging south house wall (`elena-lane-house-walls-hang`).
 2. Note 3, the enclosed patio: trial run in progress on `claude/elena-raised-patio`. #499 held only its photo notes.
 3. The rest of the Elena inventory.
 
@@ -29,12 +29,12 @@ Updated 25 December 2026. The coordinator is not scheduled yet.
 
 | # | Note | Said | State |
 |---|---|---|---|
-| 1 | `2026-12-19T19-20-30Z_elena-north_f070` | Looks like floating objects; should have solid corners | Open, tunnel |
-| 2 | `2026-12-19T19-20-47Z_elena-north_xs6b` | Missing planters and plants | Open, tunnel |
+| 1 | `2026-12-19T19-20-30Z_elena-north_f070` | Looks like floating objects; should have solid corners | Closed: solid piers, and the walls beside the arch reach the ground. Verifier compared the same view, `after-note-1.jpg` in `docs/reviews/elena-walkway-standard/` |
+| 2 | `2026-12-19T19-20-47Z_elena-north_xs6b` | Missing planters and plants | Open, not started. Photos show kerbed shrub beds, climbers and white planters along that wall; next piece |
 | 3 | `2026-12-23T12-22-14Z_elena-north_9v5v` | Should be an enclosed patio, with large double doors from the ground where the windows are | Open |
 | 4 | `2026-12-23T12-33-41Z_elena-north_6gs1` | Sync test only | Closed, no change asked for |
-| 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Open, tunnel |
-| 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | Answered by ELENA_STANDARD.md; open until the tunnel matches |
+| 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Closed: the top rests on full piers and side walls. Verifier compared the same view, `after-note-5.jpg` |
+| 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | Answered by ELENA_STANDARD.md; open. The tunnel now corresponds; still missing around it: lantern by the arch, planting and climbers on both sides, window grilles |
 
 ## Parked
 
