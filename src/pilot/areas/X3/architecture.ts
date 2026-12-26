@@ -3904,22 +3904,6 @@ function buildResidencesOfficeAndPatios(
         g + 2.38,
       );
     }
-    // Public Comunidad Villacana Oficinas parapet header (IMG_3098)
-    addSignBoard(
-      mats,
-      batch,
-      "comunidad",
-      px + nx * porchD,
-      pz + nz * porchD,
-      nx,
-      nz,
-      g + 2.94,
-      2.3,
-      0.56,
-      0.026,
-      mats.base.timberDark,
-      0.02,
-    );
 
     // Framed white community office directory board mounted to the west of the porch (IMG_3098)
     const dirX = lerp(oa[0], ob[0], 0.48);
@@ -3993,10 +3977,25 @@ function buildResidencesOfficeAndPatios(
     const ex = lerp(ea[0], eb[0], 0.5);
     const ez = lerp(ea[1], eb[1], 0.5);
     const ge = x3Y(ex, ez);
-    // Second doorway, estimated. IMG_3098 shows one Comunidad sign, on the other entrance.
+    // Left-wing entrance under the one Comunidad sign, left of the roofline step (IMG_3098)
     orientedSolid(glass, ex + enx * 0.04, ez + enz * 0.04, eux, euz, 1.45, 0.05, ge + 0.05, ge + 2.25);
     orientedSolid(timberDark, ex + enx * 0.06, ez + enz * 0.06, eux, euz, 1.55, 0.06, ge + 2.22, ge + 2.3);
     orientedSolid(timberDark, ex + enx * 0.06, ez + enz * 0.06, eux, euz, 0.07, 0.06, ge + 0.05, ge + 2.25);
+    addSignBoard(
+      mats,
+      batch,
+      "comunidad",
+      ex,
+      ez,
+      enx,
+      enz,
+      ge + 2.86,
+      2.45,
+      0.56,
+      0.03,
+      mats.base.timberDark,
+      0.02,
+    );
 
     // Dark timber & cast-iron Mediterranean park bench on the left formal-plaza walkway (IMG_3098)
     const benchX = -47.6;
