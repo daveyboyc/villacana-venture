@@ -72,6 +72,8 @@ export const hedgeRings: P2[][] = plantedRuns(patio).map((run) => {
 export const furniture = fronts.furniture.filter((f) => f.id.startsWith("station-")) as unknown as { id: string; kind: string; at: P2; turn?: number; seats?: number }[];
 export const climber = fronts.climbers.find((c) => c.id === "gateway-patio-climber")!;
 export const bollard = fronts.bollards.find((b) => b.id === "np-bollard-east")!;
+/** Thickness of the render laid over the house wall behind the patio: it covers the end of the side roof. */
+export const skin = 0.14;
 /** The planted bed round the yucca in front, not in the 3D model yet: centre and size by eye, about the model's yucca
  *  (data/objects.json o13, 0.3 m east of here) and the place data/confidence.json gives the missing bed. */
 export const yuccaBed = { at: [-164.5, 22.55] as P2, r: 0.95 };
@@ -122,7 +124,7 @@ export function patioHeight(x: number, z: number): number | undefined {
   if (a >= 0 && a < stair.run && Math.abs(c) <= stair.width / 2) return stair.riser * (Math.floor(a / stair.stair.tread + 1e-9) + 1);
   for (const { frame, door } of bays) if (door?.step) {
     const [u, v] = toLocal(frame, x, z), [at] = toLocal(frame, ...door.at);
-    if (v > -0.46 && Math.abs(u - at) < door.width / 2 + 0.1) return floor + door.step;
+    if (v > -0.36 - skin && Math.abs(u - at) < door.width / 2 + 0.1) return floor + door.step;
   }
   return floor;
 }
@@ -132,7 +134,7 @@ const BODY = 0.2;
 const walls = patio.edges.flatMap((e, i) => {
   if (e.open || i === patio.openings[0].edge || i === inset.edge) return [];
   const { a, b, n } = edge(patio, i), d = e.kind === "house" ? 0 : thickness / 2;
-  return [{ a: [a[0] + n[0] * d, a[1] + n[1] * d] as P2, b: [b[0] + n[0] * d, b[1] + n[1] * d] as P2, r: (e.kind === "house" ? 0.24 : thickness / 2) + BODY }];
+  return [{ a: [a[0] + n[0] * d, a[1] + n[1] * d] as P2, b: [b[0] + n[0] * d, b[1] + n[1] * d] as P2, r: (e.kind === "house" ? 0.14 + skin : thickness / 2) + BODY }];
 });
 const pierLine = { a: toWorld(stairFrame, pier.front + pier.r, pier.across), b: toWorld(stairFrame, pier.back, pier.across), r: pier.r + BODY };
 const solid = [...walls, pierLine];

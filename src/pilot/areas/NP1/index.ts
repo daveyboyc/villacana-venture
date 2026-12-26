@@ -9,9 +9,8 @@ import { wallPanel } from "../../util/solid";
 import { rod } from "../W1/forms";
 import { arch, archBand, bar, lathe, louvres, plasterPier, plasterWall } from "./forms";
 import * as plan from "./plan";
-import { apron, bays, floor, furniture, inward, notch, notchFrame, patio, patioFront, pier, planter, stair, stairFrame, table, wallTop, type Bay } from "./plan";
+import { apron, bays, floor, furniture, inward, notch, notchFrame, patio, patioFront, pier, planter, skin, stair, stairFrame, table, wallTop, type Bay } from "./plan";
 
-const skin = 0.1;
 /** Colours of the small painted, clay and cloth pieces: MeshBuilder.seed picks one. */
 const TREAD = 0, CLAY = 1, CREAM = 2, SLATS = 3, WHITE = 4, DARK = 5, WRAP = 6, GREEN = 7;
 
@@ -169,7 +168,7 @@ export function buildGatewayPatio(M: Mats) {
       const wide = door.width / 2 + 0.08;
       bar(white, frame, at - wide, at + wide, -0.34, 0.02, floor - 0.01, foot - 0.03);
       small.seed = TREAD;
-      bar(small, frame, at - wide - 0.01, at + wide + 0.01, -0.36, plane + 0.05, foot - 0.03, foot);
+      bar(small, frame, at - wide - 0.01, at + wide + 0.01, -0.36, plane + 0.05, foot - 0.03, foot + 0.006); // clear of the reveal's own sill
     }
     for (const s of lanterns) lantern(frame, s, single && s > Math.min(...lanterns) - 0.2 ? face : 0, floor + 1.62);
     // The rounded upstand that covers the joint between the two bays.

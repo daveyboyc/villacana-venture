@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { mulberry32, range, type Rng } from "../../util/rng";
 import { toLocal, toWorld, type P2 } from "../../util/geom";
-import { bays, climber, floor, hedgeRings, patio, planter, yuccaBed } from "./plan";
+import { bays, climber, floor, hedgeRings, patio, planter, skin, yuccaBed } from "./plan";
 
 /** The shared planting this area adds to, from scene/foliage.ts: no meshes or draw calls of its own. */
 export interface Beds {
@@ -106,7 +106,7 @@ export function plantGatewayPatio(beds: Beds) {
   {
     const rng = mulberry32(3167), bay = bays.find((b) => { const [s, c] = toLocal(b.frame, ...(climber.at as P2)); return s > 0 && s < b.length && Math.abs(c) < 0.6; })!;
     const [foot] = toLocal(bay.frame, ...(climber.at as P2)), reach = climber.spread / 2;
-    const point = (s: number, c: number, y: number) => { const [x, z] = toWorld(bay.frame, Math.min(s, bay.length - 0.05), -Math.max(0.15, c)); return [x, y, z] as const; };
+    const point = (s: number, c: number, y: number) => { const [x, z] = toWorld(bay.frame, Math.min(s, bay.length - 0.05), -skin - Math.max(0.15, c)); return [x, y, z] as const; };
     const grow = (s: number, c: number, y: number, lean: number, r: number, left: number, order: number) => {
       const path: [number, number, number][] = [];
       const steps = Math.max(2, Math.round(left / 0.2));
