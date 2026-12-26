@@ -1,6 +1,8 @@
 import { addElenaRepairs } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
+import { balconyCut, frontOn } from "../areas/MP1/frontPlan";
+import { photographedFront } from "../areas/MP1/fronts";
 import { lime } from "../areas/W2/surfaces";
 import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
 import { buildSouth, lawns } from "./south";
@@ -64,6 +66,8 @@ export interface ClimberSpot {
   top: number;
   base?: number;
   stemAt?: number;
+  /** Not in the photos: grown only so that later plants keep their random draws. */
+  hidden?: boolean;
 }
 
 export interface BedSpot {
@@ -868,6 +872,7 @@ export function buildArchitecture(M: Mats): Architecture {
   // 1. Registry masses minus the clearance buffers.
   const buffers = clipBuffers();
   for(const ring of cuts) buffers.push([close(ring)]);
+  buffers.push([close(balconyCut)]);
   const regPolys: Polygon[] = REGISTRY.filter((b) => !b.passage || b.passage === "Calle Elena covered walkway").map((b) => [close(b.ring), ...b.holes.map(close)]);
   let masses: MultiPolygon = [];
   try {
@@ -928,7 +933,9 @@ export function buildArchitecture(M: Mats): Architecture {
         const [chain, cross] = toLocal(evaAxis,(p[0]+q[0])/2,(p[1]+q[1])/2);
         const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
         const upper = gardenUpper(p,q);
-        if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
+        const pictured = frontOn(p, q);
+        if (pictured) photographedFront(B, { p, d, n, len, H }, pictured, lanterns);
+        else if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
         else finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
@@ -978,8 +985,11 @@ export function buildArchitecture(M: Mats): Architecture {
         }
         if (kind === "lane" || kind === "pool") {
           const rng = mulberry32(hashString(p[0].toFixed(2) + "," + p[1].toFixed(2)));
+          // Generated openings and climbers give way to a photographed front. Later planting keeps its random draws.
+          const generated = pictured ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),IRON_SMOOTH,lanterns]) : undefined;
           detailFacade(B, e, rng, lanterns);
-          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2) });
+          generated?.();
+          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: !!pictured });
         }
         if (i < 0 || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
