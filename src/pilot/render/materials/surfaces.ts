@@ -7,7 +7,6 @@ import { cervantes, cervantesGLSL, eva, gl, stoneGLSL } from "./paving";
 import { poolMask, poolLookup, type PoolPlan } from "../../scene/poolPlan";
 import * as THREE from "three";
 import { pilotMaterial } from "./common";
-import { G } from "../globals";
 import { ELENA_SIDES, RAMP, RISERS, THRESHOLD, WALK, WALK_FLOOR, WALK_HW } from "../../scene/site";
 
 /** Walkway frame (origin, along) for the stucco's floor-height lookup. */
@@ -23,16 +22,15 @@ const WALL_UV = /* glsl */ `
 vec2 wallUV(vec3 wp, vec3 wn){ return abs(wn.y) > 0.7 ? wp.xz : vec2(dot(wp.xz, normalize(vec2(-wn.z, wn.x) + 1e-5)), wp.y); }
 `;
 
-/** Lime-washed stucco: multi-scale trowel relief, tonal blotches, rising damp at the foot, drip stains under sills,
- * crevice darkening where the wall meets the floor. All detail is filtered against the pixel footprint. */
+/** Clean white limewash (AGENTS.md: no stains, wear or tint): multi-scale trowel relief, a faint even tone and a soft
+ * contact shadow where the wall meets the floor. All detail is filtered against the pixel footprint. */
 export function stucco(tint = new THREE.Color(1, 1, 1), key = "stucco"): THREE.MeshStandardMaterial {
   return pilotMaterial({
     key,
-    uniforms: { uTint: { value: tint }, uWalkF: { value: WALK_FRAME }, uStains: G.uStains },
+    uniforms: { uTint: { value: tint }, uWalkF: { value: WALK_FRAME } },
     surface: WALL_UV + /* glsl */ `
 uniform vec3 uTint;
 uniform vec4 uWalkF;
-uniform vec4 uStains[24];
 float stuccoFloor(vec3 wp){
   // the walkway, its court and the garden passage stand on a 0.4 m platform; everything else on the street
   vec2 q = wp.xz - uWalkF.xy;
@@ -58,131 +56,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   bool planterWall=ws>6.38 && ws<10.12 && wo< -.99 && wo> -2.4;
   bool westWall=returnWall || planterWall || (ws>11.45 && ws<25.66 && wo>.78 && wo<1.92);
   if(westWall) yf=wp.y-(planterWall ? mix(.95,.57,clamp((ws-6.4)/3.7,0.,1.)) : .59);
-  // tonal blotches: old lime coats, patched and re-washed
+  // one even coat: the slight change of tone stays neutral, so it never reads as a stain
   float big = fbm2(q * 0.33 + vPSeed * 17.0);
-  float blot = fbm2(q * 0.9 + 3.7 + vPSeed * 5.0);
   float patchy = smoothstep(0.5, 0.62, fbm2(q * 0.55 + 3.1 + vPSeed * 3.0));
-  vec3 base = vec3(0.9, 0.885, 0.855) * uTint;
-  base *= 0.9 + 0.16 * big;
-  base = mix(base, base * vec3(0.93, 0.9, 0.84), smoothstep(0.45, 0.75, blot) * 0.7);
-  base = mix(base, base * 1.04, patchy * 0.7);
-  // large repainted limewash patches: whole areas re-washed at different times, with soft brushed edges
-  float rp1 = fbm2(q * 0.21 + vec2(vPSeed * 23.0, 1.7));
-  float rp2 = fbm2(q * 0.27 + vec2(5.3, vPSeed * 19.0));
-  float fresh = smoothstep(0.5, 0.55, rp1);
-  float aged = smoothstep(0.56, 0.61, rp2) * (1.0 - fresh);
-  base = mix(base, base * vec3(1.07, 1.06, 1.02), fresh * 0.9);
-  base = mix(base, base * vec3(0.76, 0.7, 0.58), aged * 0.9);
+  vec3 base = vec3(0.9, 0.89, 0.87) * uTint * (0.98 + 0.04 * big);
   // trowel relief: overlapping fan-shaped strokes about a hand wide, read in raking light
   vec2 tq = vec2(q.x * 1.7 + sin(q.y * 2.1 + q.x * 0.7) * 0.35, q.y * 2.6 + sin(q.x * 1.9) * 0.3);
   float trowel = fbm2(tq + 2.0);
   float stroke = smoothstep(0.35, 0.75, fbm2(vec2(q.x * 3.2 + q.y * 1.1, q.y * 5.5 - q.x * 0.8) + 9.0));
   float mid = fbm2(q * 7.0 + 5.0);
   float fine = vnoise2(q * 48.0);
-  // rising damp: a clearly visible darker band along the bottom ~30 cm with a wavy ochre tide line, mottled inside,
-  // and a dark splash band right at the floor
-  float footN = fbm2(vec2(q.x * 1.6, 0.0) + 9.0);
-  float tideY = 0.22 + 0.1 * footN + 0.025 * sin(q.x * 3.7);
-  float tw = max(fw * 1.5, 0.012);
-  float foot = 1.0 - smoothstep(tideY - tw, tideY + tw, yf);
-  float tide = (1.0 - smoothstep(0.0, 0.035 + tw, abs(yf - tideY))) * 0.7;
-  if(westWall){ foot*=.15; tide*=.12; }
-  // IMG_2197/2799. The solid wall opposite Elena has no sills. Its
-  // repaired face spans ws 55.19–60.29. Feather onto both neighbours
-  // while leaving the backing building and reverse face untouched.
-  float southBed = vert * (1. - smoothstep(.02,.08,abs(wo-1.90)))
-    * smoothstep(53.9,55.,ws) * (1. - smoothstep(60.4,61.18,ws))
-    * (1. - smoothstep(1.85,1.97,wp.y));
-  foot *= 1. - .68*southBed;
-  tide *= 1. - .72*southBed;
-  float footMott = 0.75 + 0.5 * fbm2(q * vec2(4.0, 9.0) + 2.0);
-  base = mix(base, base * vec3(0.36, 0.3, 0.22) * footMott, foot * vert);
-  base = mix(base, vec3(0.4, 0.3, 0.18), tide * 0.7 * vert);
-  // a pale salt bloom just above the tide line: the contrast that makes the damp band read at a distance
-  float salt = (1.0 - smoothstep(0.0, 0.035 + tw, abs(yf - tideY - 0.045))) * (0.6 + 0.4 * vnoise2(vec2(q.x * 6.0, 1.0)));
-  base = mix(base, vec3(0.96, 0.95, 0.91) * uTint, salt * (westWall?.09:.45) * vert);
-  float splash = (1.0 - smoothstep(0.0, 0.12, yf)) * vert;
-  base = mix(base, base * vec3(0.55, 0.5, 0.43), splash * (westWall?.27:.7));
-  // water-stain streaks running down from window sills and wall postboxes
-  float stain = 0.0;
-  if (vert > 0.5) {
-    for (int i = 0; i < 24; i++) {
-      vec4 st = uStains[i];
-      if (st.w <= 0.0) continue;
-      float dxz = length(wp.xz - st.xy);
-      float below = st.z - wp.y;
-      if (dxz > st.w + 0.35 || below < -0.02 || below > 1.6) continue;
-      float across = 1.0 - smoothstep(st.w * 0.85, st.w + 0.16, dxz);
-      float runs = smoothstep(0.25, 0.6, vnoise2(vec2(q.x * 10.0, st.x * 3.1))) * (0.6 + 0.4 * vnoise2(vec2(q.x * 40.0, q.y * 2.0)));
-      runs = 0.4 + 0.6 * runs;
-      float len = 0.75 + 1.0 * vnoise2(vec2(q.x * 7.0, st.z + 4.0));
-      float fade = 1.0 - smoothstep(0.0, len, below);
-      float head = (1.0 - smoothstep(0.0, 0.16, below)) * 0.6;
-      stain = max(stain, (runs * fade + head) * across);
-    }
-    stain = clamp(stain, 0.0, 1.0);
-    // rust-brown under iron (fixings, brackets, postbox), grey-ochre further down
-    base = mix(base, base * mix(vec3(0.34, 0.26, 0.18), vec3(0.42, 0.24, 0.12), 0.5), stain);
-  }
-  // drip stains: vertical ochre-grey runs below the window sills and from the copings
-  float col = vnoise2(vec2(q.x * 7.0, vPSeed * 13.0));
-  float run = smoothstep(0.55, 0.82, col) * (0.4 + 0.6 * vnoise2(vec2(q.x * 3.0, q.y * 0.4 + 1.0)));
-  float sill1 = (1.0 - smoothstep(0.0, 0.9, 0.82 - yf)) * step(yf, 0.82);
-  // IMG_2196/2287. No low sill on the outward garden return behind
-  // the trunk. Fade only this generic trace along the blank plaster.
-  if (sill1 > 0.) {
-    vec2 along = normalize(vec2(4.535,-2.789));
-    vec2 face = vec2(-along.y,along.x);
-    vec2 delta = wp.xz-vec2(-152.6,54.85);
-    float station = dot(delta,along);
-    if (dot(wn.xz,face) > .999 && abs(dot(delta,face)) < .001 && station >= -.001)
-      sill1 *= smoothstep(1.2,1.55,station);
-  }
-  float sill2 = (1.0 - smoothstep(0.0, 1.4, 3.5 - yf)) * step(yf, 3.5) * step(1.8, yf);
-  float drip = run * max(sill1, sill2) * vert;
-  // W1: no hard-edged generic sill marks across a solid patio wall.
-  if(westWall) {
-    float fromCap=(ws<15.42?2.49:6.26)-wp.y;
-    drip=run*(1.-smoothstep(0.,.62,fromCap))*.46*vert;
-    if(ws<15.42) base*=1.-.21*exp(-abs(fromCap)*8.);
-  }
-  // streaks running down from the copings and lantern brackets (top of the ground floor)
-  float topRun = smoothstep(0.55, 0.85, vnoise2(vec2(q.x * 5.0, 3.0 + vPSeed * 7.0))) * smoothstep(1.4, 2.6, yf) * (1.0 - smoothstep(2.6, 3.2, yf));
-  topRun *= 0.5 + 0.5 * vnoise2(vec2(q.x * 9.0, q.y * 1.2));
-  if(!westWall) drip = max(drip, topRun * vert);
-  // Provisional short rain traces under the 1.85 m coping. World
-  // coordinates keep the runoff continuous across the mesh joints.
-  if (southBed > 0.) {
-    float streak = vnoise2(vec2(ws * 6., 3.));
-    float rain = .32 * smoothstep(.4,.85,streak)
-      * (1. - smoothstep(0.,.18 + .36*streak,1.85-wp.y));
-    drip = mix(drip,rain,southBed);
-  }
-  // IMG_2197/2799. Behind the planted wall two recessed faces have
-  // separate sills. Use their mesh centres and slopes in the west frame.
-  if (ws>54.4 && ws<61.35 && yf>1.85 && yf<3.65 && dot(wn.xz,vec2(westDir.y,-westDir.x))>.98) {
-    bool nearBay=wo<5.65;
-    float dx=ws-(nearBay ? 55.796 : 60.131);
-    float plane=nearBay ? 5.4042-.0063*dx : 5.9044+.0151*dx;
-    float backing=(1.-smoothstep(.01,.04,abs(wo-plane)))
-      * smoothstep(54.4,55.1,ws)*(1.-smoothstep(60.65,61.35,ws))
-      * smoothstep(1.85,2.1,yf)*(1.-smoothstep(3.51,3.65,yf));
-    // Provisional faint runoff under the 1 m ledges only, strongest
-    // near their ends. Keep the blank plaster between openings clear.
-    float below=3.44-wp.y;
-    float edge=1.-smoothstep(.01,.095,abs(abs(dx)-.44));
-    float trace=.10*edge*smoothstep(0.,.025,below)
-      * (1.-smoothstep(.025,.12+.28*mid,below))*(1.-stain);
-    drip=mix(drip,trace,backing);
-  }
-  base = mix(base, base * vec3(0.5, 0.43, 0.32), drip * 0.95);
-  // patches where the limewash has flaked off: crisp-edged, slightly sunken, greyer render beneath
-  float flakeN = fbm2(q * 2.4 + vPSeed * 11.0 + 31.0);
-  float flake = smoothstep(0.785, 0.8, flakeN) * vert;
-  if(westWall) flake*=.27;
-  base = mix(base, vec3(0.66, 0.62, 0.55) * uTint, flake * 0.85);
-  float grime = smoothstep(0.7, 0.95, vnoise2(vec2(q.x * 2.2, q.y * 0.18) + 4.0)) * smoothstep(0.6, 3.0, yf) * vert;
-  base = mix(base, base * vec3(0.8, 0.76, 0.68), grime * 0.5);
   // crevice: soft occlusion where the wall meets the floor
   float crev = (1.0 - smoothstep(0.0, 0.35, yf)) * vert;
   base *= 1.0 - 0.18 * crev;
@@ -202,7 +85,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float rMid2 = 1.0 - smoothstep(0.02, 0.05, fw);
   s.rough = clamp(0.97 - 0.16 * stroke - 0.1 * patchy + 0.06 * pits - 0.08 * trowel, 0.55, 1.0);
   s.height = bumps * 0.03 + trowel * 0.026 + stroke * 0.012 + (mid * 0.008) * rMid2 + (fine * 0.0018) * rFine
-           + fbm2(q * 18.0) * 0.003 * rMid - pits * 0.0035 - flake * 0.004 - foot * 0.002 * fine * rFine;
+           + fbm2(q * 18.0) * 0.003 * rMid - pits * 0.0035;
   s.height *= 1.0-.94*eastWall;
   return s;
 }`,
@@ -257,11 +140,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   vec2 q = wallUV(wp, wn);
   float n = fbm2(q * 3.0);
-  float scuff = smoothstep(0.62, 0.8, fbm2(q * 7.0 + 4.0));
-  vec3 c = vec3(0.82, 0.81, 0.78) * (0.95 + 0.07 * n);
-  c = mix(c, vec3(0.5, 0.46, 0.42), scuff * 0.35);
-  float foot = 1.0 - smoothstep(0.0, 0.08, wp.y);
-  c = mix(c, c * vec3(0.7, 0.66, 0.6), foot * 0.6);
+  vec3 c = vec3(0.86, 0.85, 0.83) * (0.98 + 0.03 * n);
   s.albedo = c;
   s.rough = 0.72;
   s.height = vnoise2(q * 30.0) * 0.0008 + n * 0.001;

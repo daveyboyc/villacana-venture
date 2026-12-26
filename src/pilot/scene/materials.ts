@@ -43,13 +43,9 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   float grain = vnoise(wp*185.);
   float mottling = fbm2(wp.xz*13.+wp.y*5.);
-  float stain = (1.-smoothstep(.015,.095,uv.y+.025*(mottling-.5)))*(1.-max(0.,wn.y));
-  float chips = smoothstep(.65,.83,.7*grain+.3*mottling);
-  float dirt = smoothstep(.49,.73,mottling+.24*(grain-.5))*(1.-smoothstep(.02,.082,uv.y));
-  s.albedo = mix(vec3(.88,.835,.75),vec3(.32,.265,.19),min(1.,.78*stain+chips*.38+.54*dirt))
-             *(.8+.22*mottling+.14*grain);
+  s.albedo = vec3(.89,.87,.83)*(.95+.05*mottling+.03*grain);
   s.rough=.91;
-  s.height=.00075*grain+.0011*mottling-.001*chips;
+  s.height=.00075*grain+.0011*mottling;
   return s;
 }`,
     }),
