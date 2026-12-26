@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 738,
-  "photosCitedByModel": 333,
-  "modelFeaturesWithPhotoCitations": 453
+  "features": 791,
+  "photosCitedByModel": 338,
+  "modelFeaturesWithPhotoCitations": 506
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -6704,6 +6704,141 @@
    ]
   },
   {
+   "id": "plain_fronts.json:south-pool-front-west-sea-end",
+   "name": "south pool front west sea end",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2635.jpg",
+    "IMG_2645.jpg",
+    "IMG_2188.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-grille-house",
+   "name": "south pool front west grille house",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-arcade",
+   "name": "south pool front west arcade",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg",
+    "IMG_2978.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-terrace-house",
+   "name": "south pool front west terrace house",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "name": "south pool front west timber balcony",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "name": "south pool front west north end balcony",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-west-north-end",
+   "name": "south pool front west north end",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_3033.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-east-picture-window",
+   "name": "south pool front east picture window",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-east-loggia",
+   "name": "south pool front east loggia",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-east-north-end",
+   "name": "south pool front east north end",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-east-corner-sea",
+   "name": "south pool front east corner sea",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-north-paired-doors",
+   "name": "south pool front north paired doors",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2349.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "plain_fronts.json:south-pool-front-north-long-balcony",
+   "name": "south pool front north long balcony",
+   "kind": "reference feature",
+   "source": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
    "id": "plain_fronts.json:north-pool-gated-patio-walls",
    "name": "north pool gated patio walls",
    "kind": "reference feature",
@@ -6723,6 +6858,409 @@
     "IMG_2206.jpg",
     "IMG_2207.jpg",
     "IMG_2208.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-sea-end",
+   "name": "west sea end",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2635.jpg",
+    "IMG_2645.jpg",
+    "IMG_2188.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-grille-house",
+   "name": "west grille house",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-arcade",
+   "name": "west arcade",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg",
+    "IMG_2978.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-terrace-house",
+   "name": "west terrace house",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-timber-balcony",
+   "name": "west timber balcony",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-north-end-balcony",
+   "name": "west north end balcony",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-north-end",
+   "name": "west north end",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3033.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-picture-window",
+   "name": "east picture window",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-paired-doors",
+   "name": "east paired doors",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-loggia",
+   "name": "east loggia",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-north-end",
+   "name": "east north end",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-corner-side",
+   "name": "east corner side",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2643.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-corner-sea",
+   "name": "east corner sea",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:north-single-door",
+   "name": "north single door",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:north-paired-doors",
+   "name": "north paired doors",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:north-long-balcony",
+   "name": "north long balcony",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-gate-hedge-sea",
+   "name": "west gate hedge sea",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2642.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-gate-hedge-north",
+   "name": "west gate hedge north",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2642.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-terrace-hedge",
+   "name": "west terrace hedge",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-north-hedge",
+   "name": "west north hedge",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-round-shrub",
+   "name": "west round shrub",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-strap-leaves",
+   "name": "west strap leaves",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-tall-shrub",
+   "name": "west tall shrub",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:west-balcony-climber",
+   "name": "west balcony climber",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-corner-hedge",
+   "name": "east corner hedge",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-middle-hedge",
+   "name": "east middle hedge",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-loggia-hedge",
+   "name": "east loggia hedge",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-north-hedge",
+   "name": "east north hedge",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-corner-climber",
+   "name": "east corner climber",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-middle-climber",
+   "name": "east middle climber",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-loggia-climber",
+   "name": "east loggia climber",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:turret-bougainvillea",
+   "name": "turret bougainvillea",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:turret-shrub-west",
+   "name": "turret shrub west",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2643.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:turret-shrub-middle",
+   "name": "turret shrub middle",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2643.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:north-row-climber",
+   "name": "north row climber",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:north-row-bougainvillea",
+   "name": "north row bougainvillea",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-corner-terrace",
+   "name": "East row corner terrace and outside stair",
+   "kind": "reference feature",
+   "source": "One-storey corner behind walls 73 and 74 with a terrace on top; the main block's side wall starts at footprint corner 0 and runs parallel to wall 73.",
+   "evidence": [
+    "IMG_2643.jpg",
+    "IMG_3034.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-turret",
+   "name": "East row round tiled turret",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2644.jpg",
+    "IMG_2350.jpg",
+    "IMG_2643.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-candelabra",
+   "name": "East corner candelabra cactus",
+   "kind": "reference feature",
+   "source": "Position from crossing IMG_3034 and IMG_2642.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2642.jpg",
+    "IMG_2643.jpg"
+   ]
+  },
+  {
+   "id": "south_pool_fronts.json:east-white-planters",
+   "name": "East row white planter boxes",
+   "kind": "reference feature",
+   "source": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+   "evidence": [
+    "IMG_3034.jpg"
    ]
   },
   {
@@ -12090,6 +12628,18 @@
   {
    "from": "photo:IMG_2188.jpg",
    "to": "south_pool.json:south-pool-seaward-level",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2188.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-sea-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2188.jpg",
+   "to": "south_pool_fronts.json:west-sea-end",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -18314,6 +18864,108 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2349.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-loggia",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "plain_fronts.json:south-pool-front-north-paired-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "plain_fronts.json:south-pool-front-north-long-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:west-north-end-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:west-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:east-loggia",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:east-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:north-single-door",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:north-paired-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:north-long-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:east-loggia-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:east-north-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:north-row-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2349.jpg",
+   "to": "south_pool_fronts.json:north-row-bougainvillea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2350.jpg",
    "to": "area:paseo",
    "relation": "camera-nearby",
@@ -18365,6 +19017,12 @@
   {
    "from": "photo:IMG_2350.jpg",
    "to": "paseo_details.json:paseo-white-lamp-4",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2350.jpg",
+   "to": "south_pool_fronts.json:east-turret",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -24774,6 +25432,72 @@
    "angleOffset": 22.5
   },
   {
+   "from": "photo:IMG_2635.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-sea-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-grille-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-terrace-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "south_pool_fronts.json:west-sea-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "south_pool_fronts.json:west-grille-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "south_pool_fronts.json:west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "south_pool_fronts.json:west-terrace-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "south_pool_fronts.json:west-timber-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2635.jpg",
+   "to": "south_pool_fronts.json:west-tall-shrub",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2636.jpg",
    "to": "area:paseo",
    "relation": "camera-nearby",
@@ -24930,11 +25654,125 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2642.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-picture-window",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-picture-window",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-paired-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-corner-side",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:west-gate-hedge-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:west-gate-hedge-north",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-corner-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-middle-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-corner-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-middle-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:turret-bougainvillea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-corner-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2642.jpg",
+   "to": "south_pool_fronts.json:east-candelabra",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2643.jpg",
    "to": "building:6364801UF1366S_part2",
    "relation": "possibly-in-view",
    "distance": 33.9,
    "angleOffset": 28.8
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_fronts.json:east-corner-side",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_fronts.json:turret-shrub-west",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_fronts.json:turret-shrub-middle",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_fronts.json:east-corner-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_fronts.json:east-turret",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2643.jpg",
+   "to": "south_pool_fronts.json:east-candelabra",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2644.jpg",
@@ -24948,6 +25786,12 @@
    "relation": "possibly-in-view",
    "distance": 30.5,
    "angleOffset": 32.9
+  },
+  {
+   "from": "photo:IMG_2644.jpg",
+   "to": "south_pool_fronts.json:east-turret",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2645.jpg",
@@ -24965,6 +25809,120 @@
   {
    "from": "photo:IMG_2645.jpg",
    "to": "south_pool_passage.json:south-pool-dali-passage",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-sea-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-grille-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-terrace-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-sea-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-grille-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-terrace-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-timber-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-north-end-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-gate-hedge-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-gate-hedge-north",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-terrace-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-round-shrub",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-strap-leaves",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-tall-shrub",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2645.jpg",
+   "to": "south_pool_fronts.json:west-balcony-climber",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -29840,6 +30798,18 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2978.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2978.jpg",
+   "to": "south_pool_fronts.json:west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2979.jpg",
    "to": "building:6263501UF1366S_part1",
    "relation": "possibly-in-view",
@@ -30144,6 +31114,126 @@
    "angleOffset": 31.2
   },
   {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-grille-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-terrace-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-west-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "plain_fronts.json:south-pool-front-north-paired-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-grille-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-arcade",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-terrace-house",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-timber-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-north-end-balcony",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:north-single-door",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:north-paired-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-gate-hedge-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-gate-hedge-north",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-terrace-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-north-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3033.jpg",
+   "to": "south_pool_fronts.json:west-balcony-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_3034.jpg",
    "to": "area:paseo",
    "relation": "camera-nearby",
@@ -30169,6 +31259,138 @@
    "relation": "possibly-in-view",
    "distance": 42.6,
    "angleOffset": 33.6
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-picture-window",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-loggia",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "plain_fronts.json:south-pool-front-east-corner-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-picture-window",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-paired-doors",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-loggia",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-north-end",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-corner-sea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-corner-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-middle-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-loggia-hedge",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-corner-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-middle-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-loggia-climber",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:turret-bougainvillea",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:turret-shrub-west",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:turret-shrub-middle",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-corner-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-turret",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-candelabra",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3034.jpg",
+   "to": "south_pool_fronts.json:east-white-planters",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_3045.jpg",

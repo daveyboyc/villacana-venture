@@ -7,6 +7,7 @@ import { PLAIN_LAWN_BUILDINGS } from "../../../main-pool-lawn";
 import { protectedRoutes } from "../../../route-clearance";
 import { SILVIA_CANOPY } from "../../../silvia-map";
 import { addPorches } from "../../../slice-buildings";
+import { frontWalls } from "../L3/fronts";
 import type { Skeleton, SkeletonBuilding } from "../../../types";
 
 /**
@@ -31,6 +32,7 @@ export async function dressHouses(
   // The same buildings the 3D model leaves plain stay plain here.
   const dress = blocks.filter((b) => houses.includes(b) && !PLAIN_LAWN_BUILDINGS.has(b.id));
   const walls = facadeKitWalls(dress, false);
+  for (const wall of frontWalls) walls.delete(wall); // photographed fronts, built in L3/fronts.ts
   for (const b of dress)
     b.ring.forEach(([ax, az], i) => {
       const [bx, bz] = b.ring[(i + 1) % b.ring.length];

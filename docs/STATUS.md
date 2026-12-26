@@ -8,8 +8,8 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 | Piece | Area | Where | State |
 |---|---|---|---|
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
-| Pintor Picasso and the car park in Afterlight | picasso | #516 | Merged 26 December; approved against 11 photos, planting estimated by eye. Fixes to the long wall, hedge planter, drain and office sign follow |
-| House fronts traced from the photos, in Afterlight | south-pool | same branch, after Picasso | Next |
+| Pintor Picasso and the car park in Afterlight | picasso | #516, #519 | Merged 26 December; approved against 11 photos, planting estimated by eye. Still short: office front and sign style (IMG_3098), palms and cars close up |
+| House fronts from the photos, in Afterlight | south-pool | `claude/youthful-dijkstra-yioq8z` | Built; being checked against the photos. Inventory in `docs/reviews/pilot/L3/FRONTS.md` |
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |

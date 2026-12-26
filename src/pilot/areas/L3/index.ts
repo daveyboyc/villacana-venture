@@ -1,4 +1,6 @@
 import { borders } from "./planting";
+import { frontGround, frontMassing, frontObstacles, massingGeometry, southFronts } from "./fronts";
+import { frontPlanting, plantObstacles } from "./frontPlanting";
 import * as T from "three";
 import plan from "../../../../data/south_pool.json";
 import { approach } from "../../../../data/door_sills.json";
@@ -19,7 +21,6 @@ import {
   SOUTH_POOL_HOST,
   SOUTH_POOL_PASSAGE,
   southPoolGroundParts,
-  southPoolUpperParts,
 } from "../../../south-pool-passage";
 import type { Skeleton, Vec2 } from "../../../types";
 import { distToPolyline, pointInPoly } from "../../util/geom";
@@ -101,6 +102,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     if (south.apron(x, z)) return deckY;
     return inland(x, z) + (atPath(x, z) ? 0.028 : 0);
   }
+  const projections = [...frontObstacles(map), ...plantObstacles(map)];
   function walk(x: number, z: number) {
     if (!near(x, z)) return false;
     const [s, q] = local(x, z);
@@ -126,6 +128,7 @@ export function southGarden(map: Skeleton, inland: Height) {
       kit.obstacles.some((o) => Math.hypot(x - o.x, z - o.z) < o.r + 0.19)
     )
       return false;
+    if (projections.some((r) => pointInPoly(x, z, r) || distToPolyline(x, z, [...r, r[0]]) < 0.3)) return false;
     return !walls.some((line) => distToPolyline(x, z, line) < 0.56);
   }
   // Lower only the existing coastal backing under the passage and basin.
@@ -183,9 +186,8 @@ export function southGarden(map: Skeleton, inland: Height) {
       o.castShadow = true;
       return o;
     };
-    for (const part of southPoolGroundParts(host, [
-      { ring: host.ring, holes: host.holes ?? [] },
-    ]))
+    const massing = frontMassing(host);
+    for (const part of southPoolGroundParts(host, massing.solids[0].polys.map(([ring, ...holes]) => ({ ring, holes }))))
       extrude(
         part.ring,
         part.holes,
@@ -194,15 +196,9 @@ export function southGarden(map: Skeleton, inland: Height) {
         plaster,
         "arcade-ground",
       );
-    for (const part of southPoolUpperParts(host))
-      extrude(
-        part.ring,
-        part.holes,
-        west + map.floorHeight,
-        map.floorHeight,
-        plaster,
-        "arcade-upper",
-      );
+    // Upper floors at the photographed heights, one block of roof behind each front.
+    add("arcade-upper", massingGeometry(massing.solids.slice(1), frontGround(host.id)), plaster).castShadow = true;
+    stage.add(southFronts(map), frontPlanting(map, inland));
     stage.userData.layoutOnly = true;
     addSouthPoolPassage(stage);
     const arcadeGroup = stage.getObjectByName(SOUTH_POOL_PASSAGE.id)!;
@@ -210,12 +206,8 @@ export function southGarden(map: Skeleton, inland: Height) {
       .getObjectByName(SOUTH_POOL_PASSAGE.id + "-apron")!
       .removeFromParent();
     arcadeGroup.position.y = Math.min(west, east) - 0.02;
-    // IMG_2978 shows an arched lawn opening above the open iron leaves.
-    const portal = arcadeGroup.getObjectByName(SOUTH_POOL_PASSAGE.id + "-arch-dali")!.clone();
-    const [gx, gz] = passageAt(L - SOUTH_POOL_PASSAGE.arch.thickness, 0);
-    portal.name = "lawn-arch";
-    portal.position.set(gx, east - west, gz);
-    arcadeGroup.add(portal);
+    // The lawn gate and its wide arch are part of the photographed front (./fronts.ts).
+    for (const o of arcadeGroup.children.filter((o) => o.name === SOUTH_POOL_PASSAGE.id + "-gate")) o.removeFromParent();
     const ground: Height = (x, z) => {
       const [s, q] = local(x, z);
       return s > L ? apron(s, q) : arcade(s);

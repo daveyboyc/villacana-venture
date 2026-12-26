@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 738,
-  "photosCitedByModel": 333,
-  "modelFeaturesWithPhotoCitations": 453
+  "features": 791,
+  "photosCitedByModel": 338,
+  "modelFeaturesWithPhotoCitations": 506
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -355,7 +355,9 @@
    ],
    "inViewCandidates": [],
    "citedBy": [
-    "south_pool.json:south-pool-seaward-level"
+    "south_pool.json:south-pool-seaward-level",
+    "plain_fronts.json:south-pool-front-west-sea-end",
+    "south_pool_fronts.json:west-sea-end"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -5716,7 +5718,24 @@
    "citedBy": [
     "paseo_wall.json:paseo-retaining-wall",
     "south_pool.json:south-pool-seaward-level",
-    "paseo_details.json:paseo-pool-hedge"
+    "paseo_details.json:paseo-pool-hedge",
+    "plain_fronts.json:south-pool-front-west-north-end-balcony",
+    "plain_fronts.json:south-pool-front-west-north-end",
+    "plain_fronts.json:south-pool-front-east-loggia",
+    "plain_fronts.json:south-pool-front-east-north-end",
+    "plain_fronts.json:south-pool-front-north-paired-doors",
+    "plain_fronts.json:south-pool-front-north-long-balcony",
+    "south_pool_fronts.json:west-north-end-balcony",
+    "south_pool_fronts.json:west-north-end",
+    "south_pool_fronts.json:east-loggia",
+    "south_pool_fronts.json:east-north-end",
+    "south_pool_fronts.json:north-single-door",
+    "south_pool_fronts.json:north-paired-doors",
+    "south_pool_fronts.json:north-long-balcony",
+    "south_pool_fronts.json:east-loggia-hedge",
+    "south_pool_fronts.json:east-north-hedge",
+    "south_pool_fronts.json:north-row-climber",
+    "south_pool_fronts.json:north-row-bougainvillea"
    ],
    "geometryReview": "observed; geometry comparison pending",
    "camera": {
@@ -5756,7 +5775,8 @@
     "paseo_details.json:paseo-pool-hedge",
     "paseo_details.json:paseo-east-windbreak",
     "paseo_details.json:paseo-white-lamp-3",
-    "paseo_details.json:paseo-white-lamp-4"
+    "paseo_details.json:paseo-white-lamp-4",
+    "south_pool_fronts.json:east-turret"
    ],
    "geometryReview": "observed; geometry comparison pending",
    "camera": {
@@ -14062,7 +14082,19 @@
      "angleOffset": 22.5
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "plain_fronts.json:south-pool-front-west-sea-end",
+    "plain_fronts.json:south-pool-front-west-grille-house",
+    "plain_fronts.json:south-pool-front-west-arcade",
+    "plain_fronts.json:south-pool-front-west-terrace-house",
+    "plain_fronts.json:south-pool-front-west-timber-balcony",
+    "south_pool_fronts.json:west-sea-end",
+    "south_pool_fronts.json:west-grille-house",
+    "south_pool_fronts.json:west-arcade",
+    "south_pool_fronts.json:west-terrace-house",
+    "south_pool_fronts.json:west-timber-balcony",
+    "south_pool_fronts.json:west-tall-shrub"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -76.1,
@@ -14302,7 +14334,20 @@
    ],
    "inViewCandidates": [],
    "citedBy": [
-    "south_pool_passage.json:south-pool-dali-passage"
+    "south_pool_passage.json:south-pool-dali-passage",
+    "plain_fronts.json:south-pool-front-east-picture-window",
+    "south_pool_fronts.json:east-picture-window",
+    "south_pool_fronts.json:east-paired-doors",
+    "south_pool_fronts.json:east-corner-side",
+    "south_pool_fronts.json:west-gate-hedge-sea",
+    "south_pool_fronts.json:west-gate-hedge-north",
+    "south_pool_fronts.json:east-corner-hedge",
+    "south_pool_fronts.json:east-middle-hedge",
+    "south_pool_fronts.json:east-corner-climber",
+    "south_pool_fronts.json:east-middle-climber",
+    "south_pool_fronts.json:turret-bougainvillea",
+    "south_pool_fronts.json:east-corner-terrace",
+    "south_pool_fronts.json:east-candelabra"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -14328,7 +14373,14 @@
      "angleOffset": 28.8
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "south_pool_fronts.json:east-corner-side",
+    "south_pool_fronts.json:turret-shrub-west",
+    "south_pool_fronts.json:turret-shrub-middle",
+    "south_pool_fronts.json:east-corner-terrace",
+    "south_pool_fronts.json:east-turret",
+    "south_pool_fronts.json:east-candelabra"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -86.6,
@@ -14360,7 +14412,9 @@
      "angleOffset": 32.9
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "south_pool_fronts.json:east-turret"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -77.6,
@@ -14393,7 +14447,26 @@
     }
    ],
    "citedBy": [
-    "south_pool_passage.json:south-pool-dali-passage"
+    "south_pool_passage.json:south-pool-dali-passage",
+    "plain_fronts.json:south-pool-front-west-sea-end",
+    "plain_fronts.json:south-pool-front-west-grille-house",
+    "plain_fronts.json:south-pool-front-west-arcade",
+    "plain_fronts.json:south-pool-front-west-terrace-house",
+    "plain_fronts.json:south-pool-front-west-timber-balcony",
+    "plain_fronts.json:south-pool-front-west-north-end-balcony",
+    "south_pool_fronts.json:west-sea-end",
+    "south_pool_fronts.json:west-grille-house",
+    "south_pool_fronts.json:west-arcade",
+    "south_pool_fronts.json:west-terrace-house",
+    "south_pool_fronts.json:west-timber-balcony",
+    "south_pool_fronts.json:west-north-end-balcony",
+    "south_pool_fronts.json:west-gate-hedge-sea",
+    "south_pool_fronts.json:west-gate-hedge-north",
+    "south_pool_fronts.json:west-terrace-hedge",
+    "south_pool_fronts.json:west-round-shrub",
+    "south_pool_fronts.json:west-strap-leaves",
+    "south_pool_fronts.json:west-tall-shrub",
+    "south_pool_fronts.json:west-balcony-climber"
    ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
@@ -20634,7 +20707,9 @@
    "nearby": [],
    "inViewCandidates": [],
    "citedBy": [
-    "door_sills.json:dali-south-arch-approach"
+    "door_sills.json:dali-south-arch-approach",
+    "plain_fronts.json:south-pool-front-west-arcade",
+    "south_pool_fronts.json:west-arcade"
    ],
    "geometryReview": "observed",
    "camera": {
@@ -21188,7 +21263,28 @@
      "angleOffset": 31.2
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "plain_fronts.json:south-pool-front-west-grille-house",
+    "plain_fronts.json:south-pool-front-west-arcade",
+    "plain_fronts.json:south-pool-front-west-terrace-house",
+    "plain_fronts.json:south-pool-front-west-timber-balcony",
+    "plain_fronts.json:south-pool-front-west-north-end-balcony",
+    "plain_fronts.json:south-pool-front-west-north-end",
+    "plain_fronts.json:south-pool-front-north-paired-doors",
+    "south_pool_fronts.json:west-grille-house",
+    "south_pool_fronts.json:west-arcade",
+    "south_pool_fronts.json:west-terrace-house",
+    "south_pool_fronts.json:west-timber-balcony",
+    "south_pool_fronts.json:west-north-end-balcony",
+    "south_pool_fronts.json:west-north-end",
+    "south_pool_fronts.json:north-single-door",
+    "south_pool_fronts.json:north-paired-doors",
+    "south_pool_fronts.json:west-gate-hedge-sea",
+    "south_pool_fronts.json:west-gate-hedge-north",
+    "south_pool_fronts.json:west-terrace-hedge",
+    "south_pool_fronts.json:west-north-hedge",
+    "south_pool_fronts.json:west-balcony-climber"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -75.9,
@@ -21230,7 +21326,30 @@
      "angleOffset": 33.6
     }
    ],
-   "citedBy": [],
+   "citedBy": [
+    "plain_fronts.json:south-pool-front-east-picture-window",
+    "plain_fronts.json:south-pool-front-east-loggia",
+    "plain_fronts.json:south-pool-front-east-north-end",
+    "plain_fronts.json:south-pool-front-east-corner-sea",
+    "south_pool_fronts.json:east-picture-window",
+    "south_pool_fronts.json:east-paired-doors",
+    "south_pool_fronts.json:east-loggia",
+    "south_pool_fronts.json:east-north-end",
+    "south_pool_fronts.json:east-corner-sea",
+    "south_pool_fronts.json:east-corner-hedge",
+    "south_pool_fronts.json:east-middle-hedge",
+    "south_pool_fronts.json:east-loggia-hedge",
+    "south_pool_fronts.json:east-corner-climber",
+    "south_pool_fronts.json:east-middle-climber",
+    "south_pool_fronts.json:east-loggia-climber",
+    "south_pool_fronts.json:turret-bougainvillea",
+    "south_pool_fronts.json:turret-shrub-west",
+    "south_pool_fronts.json:turret-shrub-middle",
+    "south_pool_fronts.json:east-corner-terrace",
+    "south_pool_fronts.json:east-turret",
+    "south_pool_fronts.json:east-candelabra",
+    "south_pool_fronts.json:east-white-planters"
+   ],
    "geometryReview": "No recorded photo-to-model comparison",
    "camera": {
     "x": -75.9,

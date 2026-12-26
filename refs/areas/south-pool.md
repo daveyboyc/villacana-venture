@@ -11,12 +11,14 @@ The clover-shaped south pool, its lawn, the date palm and the low seaward wall.
 - 8 November 2026: the arcade in IMG_2639-2642, signed 67 39 CALLE DE JORGE, is the far end of the Pintor Dalí arch (IMG_2283/2294/2295). Opened through 6263501UF1366S_part1 along that axis, 20.4 m to the lawn face at about (-96.9, 201.6), 2.1 m wide, flat ceilings and an open middle bay (data/south_pool_passage.json). Estimated to about 2 m; the cameras are not solved. The mapped Calle Jorge centreline is 28 m off this arch and was left alone.
 - 16 November 2026: IMG_2978-2984 walk the Calle de Jorge 39-67 arcade end to end with better pins (about 5-15 m): lawn-side arched green gate (2978), covered tiled floor with blue-and-white insets and hanging lanterns (2979, 2983), the open middle bay with a pebble-mosaic panel and bougainvillea arch (2980), and the west mouth where the tile meets the flagstone ramp down to Pintor Dalí (2984). New: a tiled side lane runs north-north-west from the open bay between houses 55 and 57 to an arch (2981, 2982); it is not in data/south_pool_passage.json and its line is not measured.
 - 18 Nov: IMG_3033 and IMG_3034 look back across the lawn from the beach side: curved white planter with a flower bed, glass pool fence, and the seaward house row with a round tiled turret and tall cactus.
+- House fronts (IMG_3033, IMG_3034, IMG_2645, IMG_2635, IMG_2349, IMG_2642, all with solved cameras): the row with the arcade is 6263501UF1366S_part1, the row with the white-columned loggia and round turret is 6364801UF1366S_part2, the far row is 6264601UF1366S_part1. Openings, balconies and roofs are in data/south_pool_fronts.json; what was seen is in docs/reviews/pilot/L3/FRONTS.md.
+- IMG_2642 is taken from the arcade gate looking at the east row; IMG_2643 and IMG_2644 show that row's one-storey corner terrace, outside stair and turret.
 
 ## Read first
 
-- docs: `docs/SOUTH_POOL.md`, `docs/HANDOVER_SOUTH_POOL.md`, `docs/LEVELS.md`, `docs/reviews/south-pool-dali-passage/README.md`
-- data: `data/south_pool.json`, `data/south_pool_passage.json`, `proposals/south-pool.json`, `data/levels_survey.json`
-- src: `src/south-pool.ts`, `src/south-pool-passage.ts`
+- docs: `docs/SOUTH_POOL.md`, `docs/HANDOVER_SOUTH_POOL.md`, `docs/LEVELS.md`, `docs/reviews/south-pool-dali-passage/README.md`, `docs/reviews/pilot/L3/FRONTS.md`
+- data: `data/south_pool.json`, `data/south_pool_passage.json`, `proposals/south-pool.json`, `data/levels_survey.json`, `data/south_pool_fronts.json`
+- src: `src/south-pool.ts`, `src/south-pool-passage.ts`, `src/pilot/areas/L3/fronts.ts`, `src/pilot/areas/L3/frontKit.ts`, `src/pilot/areas/L3/frontPlanting.ts`
 - contact sheet: `reference/contact-sheets/south-pool.jpg` (thumbnails of everything below, numbered in this order)
 
 ## Coverage
@@ -36,6 +38,7 @@ From `data/build_queue.json`; issue bodies in `refs/issues/`.
 
 | Priority | Task | What | Status | Photos |
 | --- | --- | --- | --- | --- |
+| P1 | `south-pool-fronts` | South pool: photographed house fronts in Afterlight | in-progress · Claude · placement: not-verified | [IMG_2645](../../public/photos-ref/IMG_2645.jpg), [IMG_3033](../../public/photos-ref/IMG_3033.jpg), [IMG_3034](../../public/photos-ref/IMG_3034.jpg), [IMG_2642](../../public/photos-ref/IMG_2642.jpg), [IMG_2635](../../public/photos-ref/IMG_2635.jpg), [IMG_2349](../../public/photos-ref/IMG_2349.jpg) |
 | P2 | `ground-plan-south-pool` | South pool: smooth paths, patios and green spaces with their edges and boundaries (after ground-plan-framework) | open · placement: not-verified |  |
 | P2 | `path-network-inventory-south-pool` [#127](https://github.com/daveyboyc/villacana-venture/issues/127) | South pool: full-source path, tunnel and boundary inventory (after path-network-baseline) | open · placement: not-applicable |  |
 | P2 | `south-pool-dali-passage` | Open the Calle de Jorge 39–67 passage from the south-pool lawn into Pintor Dalí | in-progress · Cursor · placement: not-verified | [IMG_2283](../../public/photos-ref/IMG_2283.jpg), [IMG_2294](../../public/photos-ref/IMG_2294.jpg), [IMG_2295](../../public/photos-ref/IMG_2295.jpg), [IMG_2639](../../public/photos-ref/IMG_2639.jpg), [IMG_2640](../../public/photos-ref/IMG_2640.jpg), [IMG_2641](../../public/photos-ref/IMG_2641.jpg), [IMG_2642](../../public/photos-ref/IMG_2642.jpg), [IMG_2645](../../public/photos-ref/IMG_2645.jpg) |
@@ -47,12 +50,169 @@ Model features that cite photos of this area, from `public/photos-ref/evidence-g
 ```mermaid
 graph LR
   A["South pool"]
-  A --> F0["South pool deck · unreviewed"]
-  F0 --> Pref_web_south_pool_01_looking_north_palm_jpg(["south-pool-01-looking-north-palm"])
-  F0 --> Pref_web_south_pool_02_looking_south_east_sea_jpg(["south-pool-02-looking-south-east-sea"])
-  A --> F1["South lawn above the paseo · unreviewed"]
-  F1 --> PIMG_2188_jpg(["IMG_2188"])
+  A --> F0["south pool front east corner sea · unreviewed"]
+  F0 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F1["south pool front east loggia · unreviewed"]
   F1 --> PIMG_2349_jpg(["IMG_2349"])
+  F1 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F2["south pool front east north end · unreviewed"]
+  F2 --> PIMG_2349_jpg(["IMG_2349"])
+  F2 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F3["south pool front east picture window · unreviewed"]
+  F3 --> PIMG_2642_jpg(["IMG_2642"])
+  F3 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F4["south pool front north paired doors · unreviewed"]
+  F4 --> PIMG_2349_jpg(["IMG_2349"])
+  F4 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F5["south pool front west arcade · unreviewed"]
+  F5 --> PIMG_2635_jpg(["IMG_2635"])
+  F5 --> PIMG_2645_jpg(["IMG_2645"])
+  F5 --> PIMG_2978_jpg(["IMG_2978"])
+  F5 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F6["south pool front west grille house · unreviewed"]
+  F6 --> PIMG_2635_jpg(["IMG_2635"])
+  F6 --> PIMG_2645_jpg(["IMG_2645"])
+  F6 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F7["south pool front west north end · unreviewed"]
+  F7 --> PIMG_2349_jpg(["IMG_2349"])
+  F7 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F8["south pool front west north end balcony · unreviewed"]
+  F8 --> PIMG_2349_jpg(["IMG_2349"])
+  F8 --> PIMG_2645_jpg(["IMG_2645"])
+  F8 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F9["south pool front west sea end · unreviewed"]
+  F9 --> PIMG_2188_jpg(["IMG_2188"])
+  F9 --> PIMG_2635_jpg(["IMG_2635"])
+  F9 --> PIMG_2645_jpg(["IMG_2645"])
+  A --> F10["south pool front west terrace house · unreviewed"]
+  F10 --> PIMG_2635_jpg(["IMG_2635"])
+  F10 --> PIMG_2645_jpg(["IMG_2645"])
+  F10 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F11["south pool front west timber balcony · unreviewed"]
+  F11 --> PIMG_2635_jpg(["IMG_2635"])
+  F11 --> PIMG_2645_jpg(["IMG_2645"])
+  F11 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F12["South pool deck · unreviewed"]
+  F12 --> Pref_web_south_pool_01_looking_north_palm_jpg(["south-pool-01-looking-north-palm"])
+  F12 --> Pref_web_south_pool_02_looking_south_east_sea_jpg(["south-pool-02-looking-south-east-sea"])
+  A --> F13["South lawn above the paseo · unreviewed"]
+  F13 --> PIMG_2188_jpg(["IMG_2188"])
+  F13 --> PIMG_2349_jpg(["IMG_2349"])
+  A --> F14["East corner candelabra cactus · unreviewed"]
+  F14 --> PIMG_2642_jpg(["IMG_2642"])
+  F14 --> PIMG_2643_jpg(["IMG_2643"])
+  F14 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F15["east corner climber · unreviewed"]
+  F15 --> PIMG_2642_jpg(["IMG_2642"])
+  F15 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F16["east corner hedge · unreviewed"]
+  F16 --> PIMG_2642_jpg(["IMG_2642"])
+  F16 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F17["east corner sea · unreviewed"]
+  F17 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F18["east corner side · unreviewed"]
+  F18 --> PIMG_2642_jpg(["IMG_2642"])
+  F18 --> PIMG_2643_jpg(["IMG_2643"])
+  A --> F19["East row corner terrace and outside stair · unreviewed"]
+  F19 --> PIMG_2642_jpg(["IMG_2642"])
+  F19 --> PIMG_2643_jpg(["IMG_2643"])
+  F19 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F20["east loggia · unreviewed"]
+  F20 --> PIMG_2349_jpg(["IMG_2349"])
+  F20 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F21["east loggia climber · unreviewed"]
+  F21 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F22["east loggia hedge · unreviewed"]
+  F22 --> PIMG_2349_jpg(["IMG_2349"])
+  F22 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F23["east middle climber · unreviewed"]
+  F23 --> PIMG_2642_jpg(["IMG_2642"])
+  F23 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F24["east middle hedge · unreviewed"]
+  F24 --> PIMG_2642_jpg(["IMG_2642"])
+  F24 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F25["east north end · unreviewed"]
+  F25 --> PIMG_2349_jpg(["IMG_2349"])
+  F25 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F26["east paired doors · unreviewed"]
+  F26 --> PIMG_2642_jpg(["IMG_2642"])
+  F26 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F27["east picture window · unreviewed"]
+  F27 --> PIMG_2642_jpg(["IMG_2642"])
+  F27 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F28["East row round tiled turret · unreviewed"]
+  F28 --> PIMG_2350_jpg(["IMG_2350"])
+  F28 --> PIMG_2643_jpg(["IMG_2643"])
+  F28 --> PIMG_2644_jpg(["IMG_2644"])
+  F28 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F29["East row white planter boxes · unreviewed"]
+  F29 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F30["north paired doors · unreviewed"]
+  F30 --> PIMG_2349_jpg(["IMG_2349"])
+  F30 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F31["north single door · unreviewed"]
+  F31 --> PIMG_2349_jpg(["IMG_2349"])
+  F31 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F32["turret bougainvillea · unreviewed"]
+  F32 --> PIMG_2642_jpg(["IMG_2642"])
+  F32 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F33["turret shrub middle · unreviewed"]
+  F33 --> PIMG_2643_jpg(["IMG_2643"])
+  F33 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F34["turret shrub west · unreviewed"]
+  F34 --> PIMG_2643_jpg(["IMG_2643"])
+  F34 --> PIMG_3034_jpg(["IMG_3034"])
+  A --> F35["west arcade · disputed"]
+  F35 --> PIMG_2635_jpg(["IMG_2635"])
+  F35 --> PIMG_2645_jpg(["IMG_2645"])
+  F35 --> PIMG_2978_jpg(["IMG_2978"])
+  F35 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F36["west balcony climber · unreviewed"]
+  F36 --> PIMG_2645_jpg(["IMG_2645"])
+  F36 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F37["west gate hedge north · unreviewed"]
+  F37 --> PIMG_2642_jpg(["IMG_2642"])
+  F37 --> PIMG_2645_jpg(["IMG_2645"])
+  F37 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F38["west gate hedge sea · unreviewed"]
+  F38 --> PIMG_2642_jpg(["IMG_2642"])
+  F38 --> PIMG_2645_jpg(["IMG_2645"])
+  F38 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F39["west grille house · unreviewed"]
+  F39 --> PIMG_2635_jpg(["IMG_2635"])
+  F39 --> PIMG_2645_jpg(["IMG_2645"])
+  F39 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F40["west north end · unreviewed"]
+  F40 --> PIMG_2349_jpg(["IMG_2349"])
+  F40 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F41["west north end balcony · unreviewed"]
+  F41 --> PIMG_2349_jpg(["IMG_2349"])
+  F41 --> PIMG_2645_jpg(["IMG_2645"])
+  F41 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F42["west north hedge · unreviewed"]
+  F42 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F43["west round shrub · unreviewed"]
+  F43 --> PIMG_2645_jpg(["IMG_2645"])
+  A --> F44["west sea end · disputed"]
+  F44 --> PIMG_2188_jpg(["IMG_2188"])
+  F44 --> PIMG_2635_jpg(["IMG_2635"])
+  F44 --> PIMG_2645_jpg(["IMG_2645"])
+  A --> F45["west strap leaves · unreviewed"]
+  F45 --> PIMG_2645_jpg(["IMG_2645"])
+  A --> F46["west tall shrub · unreviewed"]
+  F46 --> PIMG_2635_jpg(["IMG_2635"])
+  F46 --> PIMG_2645_jpg(["IMG_2645"])
+  A --> F47["west terrace hedge · unreviewed"]
+  F47 --> PIMG_2645_jpg(["IMG_2645"])
+  F47 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F48["west terrace house · unreviewed"]
+  F48 --> PIMG_2635_jpg(["IMG_2635"])
+  F48 --> PIMG_2645_jpg(["IMG_2645"])
+  F48 --> PIMG_3033_jpg(["IMG_3033"])
+  A --> F49["west timber balcony · unreviewed"]
+  F49 --> PIMG_2635_jpg(["IMG_2635"])
+  F49 --> PIMG_2645_jpg(["IMG_2645"])
+  F49 --> PIMG_3033_jpg(["IMG_3033"])
 ```
 
 ## Placement evidence
@@ -61,8 +221,56 @@ graph LR
 
 | Feature | Placement | Photo diagnostics | Blockers |
 | --- | --- | --- | --- |
+| `plain_fronts.json:south-pool-front-east-corner-sea` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:south-pool-front-east-loggia` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:south-pool-front-east-north-end` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:south-pool-front-east-picture-window` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:south-pool-front-north-paired-doors` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:south-pool-front-west-arcade` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:south-pool-front-west-grille-house` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:south-pool-front-west-north-end` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:south-pool-front-west-north-end-balcony` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:south-pool-front-west-sea-end` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:south-pool-front-west-terrace-house` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `plain_fronts.json:south-pool-front-west-timber-balcony` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `pool_decks.json:south-deck` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `south_pool.json:south-pool-seaward-level` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-candelabra` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-corner-climber` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-corner-hedge` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-corner-sea` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-corner-side` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-corner-terrace` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-loggia` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-loggia-climber` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-loggia-hedge` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-middle-climber` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-middle-hedge` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-north-end` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-paired-doors` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-picture-window` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-turret` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:east-white-planters` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:north-paired-doors` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:north-single-door` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:turret-bougainvillea` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:turret-shrub-middle` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:turret-shrub-west` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-arcade` | disputed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy south-pool-arcade-bed-position |
+| `south_pool_fronts.json:west-balcony-climber` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-gate-hedge-north` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-gate-hedge-sea` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-grille-house` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-north-end` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-north-end-balcony` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-north-hedge` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-round-shrub` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-sea-end` | disputed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy south-pool-west-extension-footprint |
+| `south_pool_fronts.json:west-strap-leaves` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-tall-shrub` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-terrace-hedge` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-terrace-house` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `south_pool_fronts.json:west-timber-balcony` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 
 **Built without complete newer photo-check records:** `south-pool-seaward-level`. Earlier manual reviews may exist; this record does not establish photographic fidelity. See the verification backlog in `refs/QUEUE.md`.
 
@@ -70,27 +278,27 @@ graph LR
 
 | Reference | Viewpoint | Use for | What it shows |
 | --- | --- | --- | --- |
+| [IMG_3034.jpg](../../public/photos-ref/IMG_3034.jpg) | ground | layout, facades, planting | South pool lawn corner: white house with round tiled turret, tall cactus and clipped hedges **Note:** Taken from the same spot as IMG_3033 turned about 70 degrees. _Used by: plain_fronts.json:south-pool-front-east-picture-window, plain_fronts.json:south-pool-front-east-loggia, plain_fronts.json:south-pool-front-east-north-end, plain_fronts.json:south-pool-front-east-corner-sea, south_pool_fronts.json:east-picture-window, south_pool_fronts.json:east-paired-doors, south_pool_fronts.json:east-loggia, south_pool_fronts.json:east-north-end, south_pool_fronts.json:east-corner-sea, south_pool_fronts.json:east-corner-hedge, south_pool_fronts.json:east-middle-hedge, south_pool_fronts.json:east-loggia-hedge, south_pool_fronts.json:east-corner-climber, south_pool_fronts.json:east-middle-climber, south_pool_fronts.json:east-loggia-climber, south_pool_fronts.json:turret-bougainvillea, south_pool_fronts.json:turret-shrub-west, south_pool_fronts.json:turret-shrub-middle, south_pool_fronts.json:east-corner-terrace, south_pool_fronts.json:east-turret, south_pool_fronts.json:east-candelabra, south_pool_fronts.json:east-white-planters._ |
+| [IMG_2645.jpg](../../public/photos-ref/IMG_2645.jpg) | ground | facades, layout, planting | South pool lawn and houses _Used by: south_pool_passage.json:south-pool-dali-passage, plain_fronts.json:south-pool-front-west-sea-end, plain_fronts.json:south-pool-front-west-grille-house, plain_fronts.json:south-pool-front-west-arcade, plain_fronts.json:south-pool-front-west-terrace-house, plain_fronts.json:south-pool-front-west-timber-balcony, plain_fronts.json:south-pool-front-west-north-end-balcony, south_pool_fronts.json:west-sea-end, south_pool_fronts.json:west-grille-house, south_pool_fronts.json:west-arcade, south_pool_fronts.json:west-terrace-house, south_pool_fronts.json:west-timber-balcony, south_pool_fronts.json:west-north-end-balcony, south_pool_fronts.json:west-gate-hedge-sea, south_pool_fronts.json:west-gate-hedge-north, south_pool_fronts.json:west-terrace-hedge, south_pool_fronts.json:west-round-shrub, south_pool_fronts.json:west-strap-leaves, south_pool_fronts.json:west-tall-shrub, south_pool_fronts.json:west-balcony-climber._ |
+| [IMG_3033.jpg](../../public/photos-ref/IMG_3033.jpg) | ground | layout, facades, planting | South pool lawn from the beach-side grass: clover pool, flower bed and white terraced houses **Looks at:** south pool lawn and its seaward house row. **Compass:** the subject is 55° from the phone heading; trust looksAt, not the heading. _Used by: plain_fronts.json:south-pool-front-west-grille-house, plain_fronts.json:south-pool-front-west-arcade, plain_fronts.json:south-pool-front-west-terrace-house, plain_fronts.json:south-pool-front-west-timber-balcony, plain_fronts.json:south-pool-front-west-north-end-balcony, plain_fronts.json:south-pool-front-west-north-end, plain_fronts.json:south-pool-front-north-paired-doors, south_pool_fronts.json:west-grille-house, south_pool_fronts.json:west-arcade, south_pool_fronts.json:west-terrace-house, south_pool_fronts.json:west-timber-balcony, south_pool_fronts.json:west-north-end-balcony, south_pool_fronts.json:west-north-end, south_pool_fronts.json:north-single-door, south_pool_fronts.json:north-paired-doors, south_pool_fronts.json:west-gate-hedge-sea, south_pool_fronts.json:west-gate-hedge-north, south_pool_fronts.json:west-terrace-hedge, south_pool_fronts.json:west-north-hedge, south_pool_fronts.json:west-balcony-climber._ |
+| [IMG_2642.jpg](../../public/photos-ref/IMG_2642.jpg) | ground | layout, materials, planting, view, facades | Open iron gate onto crazy-paving path and south pool lawn **Note:** Pin has +-22 m GPS. The visible pool lobe lies about 45 deg to the left of the heading whereas the south pool centre from the pin is about 17 deg, so the pin is probably roughly 10 m too far south-east; do not use it to place the gate without a camera solve. Glass pool fence is skipped by project decision. _Used by: south_pool_passage.json:south-pool-dali-passage, plain_fronts.json:south-pool-front-east-picture-window, south_pool_fronts.json:east-picture-window, south_pool_fronts.json:east-paired-doors, south_pool_fronts.json:east-corner-side, south_pool_fronts.json:west-gate-hedge-sea, south_pool_fronts.json:west-gate-hedge-north, south_pool_fronts.json:east-corner-hedge, south_pool_fronts.json:east-middle-hedge, south_pool_fronts.json:east-corner-climber, south_pool_fronts.json:east-middle-climber, south_pool_fronts.json:turret-bougainvillea, south_pool_fronts.json:east-corner-terrace, south_pool_fronts.json:east-candelabra._ |
+| [IMG_2635.jpg](../../public/photos-ref/IMG_2635.jpg) | ground | facades, materials, layout | White seafront houses seen over the south-pool sandstone wall, fence and hedge **Note:** Pin is poor (+-15.9 m) and sits on the pool/house block; the pink paving at the lower left shows the camera stood on the paseo looking inland over the wall, so the pin is suspect (likely a few metres seaward). Which houses are seen is not established. _Used by: plain_fronts.json:south-pool-front-west-sea-end, plain_fronts.json:south-pool-front-west-grille-house, plain_fronts.json:south-pool-front-west-arcade, plain_fronts.json:south-pool-front-west-terrace-house, plain_fronts.json:south-pool-front-west-timber-balcony, south_pool_fronts.json:west-sea-end, south_pool_fronts.json:west-grille-house, south_pool_fronts.json:west-arcade, south_pool_fronts.json:west-terrace-house, south_pool_fronts.json:west-timber-balcony, south_pool_fronts.json:west-tall-shrub._ |
+| [IMG_2643.jpg](../../public/photos-ref/IMG_2643.jpg) | ground | planting, view, facades, layout | South lawn towards the east houses: candelabra cactus, palms and paseo fence **Note:** Camera is on the lawn east of the pool; the lawn edge and mesh fence at the right are the seaward edge above the paseo. _Used by: south_pool_fronts.json:east-corner-side, south_pool_fronts.json:turret-shrub-west, south_pool_fronts.json:turret-shrub-middle, south_pool_fronts.json:east-corner-terrace, south_pool_fronts.json:east-turret, south_pool_fronts.json:east-candelabra._ |
 | [IMG_2984.jpg](../../public/photos-ref/IMG_2984.jpg) | ground | layout, levels, materials | West mouth of the arcade: tile floor meets the crazy-paved ramp to Pintor Dalí **Looks at:** west mouth of the arcade and the flagstone ramp down to Pintor Dalí. _Used by: dali_coastal_patios.json:dali-west-patio-4, dali_coastal_patios.json:dali-west-garden-4, dali_coastal_patios.json:dali-west-patio-4-front-wall, door_sills.json:dali-south-arch-approach, plain_fronts.json:dali-south-arch-recess._ |
-| [IMG_2642.jpg](../../public/photos-ref/IMG_2642.jpg) | ground | layout, materials, planting, view, facades | Open iron gate onto crazy-paving path and south pool lawn **Note:** Pin has +-22 m GPS. The visible pool lobe lies about 45 deg to the left of the heading whereas the south pool centre from the pin is about 17 deg, so the pin is probably roughly 10 m too far south-east; do not use it to place the gate without a camera solve. Glass pool fence is skipped by project decision. _Used by: south_pool_passage.json:south-pool-dali-passage._ |
-| [IMG_2978.jpg](../../public/photos-ref/IMG_2978.jpg) | ground | layout, materials, facades, planting | Arched green iron gate from the south pool lawn into the Calle de Jorge arcade **Looks at:** lawn-side gate of the Calle de Jorge 39-67 arcade (south pool to Pintor Dalí passage). _Used by: door_sills.json:dali-south-arch-approach._ |
-| [IMG_2188.jpg](../../public/photos-ref/IMG_2188.jpg) | ground | layout, view, planting | South pool from a patio: lawn, tall palm, sea beyond **Note:** Shows the glass pool fence, which Dave decided to skip. _Used by: south_pool.json:south-pool-seaward-level._ |
-| [IMG_2645.jpg](../../public/photos-ref/IMG_2645.jpg) | ground | facades, layout, planting | South pool lawn and houses _Used by: south_pool_passage.json:south-pool-dali-passage._ |
+| [IMG_2978.jpg](../../public/photos-ref/IMG_2978.jpg) | ground | layout, materials, facades, planting | Arched green iron gate from the south pool lawn into the Calle de Jorge arcade **Looks at:** lawn-side gate of the Calle de Jorge 39-67 arcade (south pool to Pintor Dalí passage). _Used by: door_sills.json:dali-south-arch-approach, plain_fronts.json:south-pool-front-west-arcade, south_pool_fronts.json:west-arcade._ |
+| [IMG_2188.jpg](../../public/photos-ref/IMG_2188.jpg) | ground | layout, view, planting | South pool from a patio: lawn, tall palm, sea beyond **Note:** Shows the glass pool fence, which Dave decided to skip. _Used by: south_pool.json:south-pool-seaward-level, plain_fronts.json:south-pool-front-west-sea-end, south_pool_fronts.json:west-sea-end._ |
+| [IMG_2644.jpg](../../public/photos-ref/IMG_2644.jpg) | ground | planting, layout, view, facades | South lawn seaward edge: hedges, palms and mesh fence above the paseo **Note:** Good GPS (+-2 m) at the seaward corner of the south lawn. _Used by: south_pool_fronts.json:east-turret._ |
 | [IMG_2983.jpg](../../public/photos-ref/IMG_2983.jpg) | ground | layout, materials, facades | Arcade west half: covered tiled walk to the arch onto Pintor Dalí **Looks at:** west half of the Calle de Jorge 39-67 arcade toward the Pintor Dalí arch. _Used by: door_sills.json:dali-south-arch-approach._ |
 | `reference/web/south-pool-01-looking-north-palm.jpg` | ground | facades, planting | South pool looking north: date palm, two-storey terraces, hedged patios **Note:** Found on the web. Reference only, never publish. _Used by: pool_decks.json:south-deck._ |
 | `reference/web/south-pool-02-looking-south-east-sea.jpg` | ground | layout, view | South pool looking south-east: sea beyond, low white wall and fence at the seaward edge **Note:** Found on the web. Reference only, never publish. _Used by: pool_decks.json:south-deck._ |
-| [IMG_2643.jpg](../../public/photos-ref/IMG_2643.jpg) | ground | planting, view, facades, layout | South lawn towards the east houses: candelabra cactus, palms and paseo fence **Note:** Camera is on the lawn east of the pool; the lawn edge and mesh fence at the right are the seaward edge above the paseo. |
-| [IMG_2644.jpg](../../public/photos-ref/IMG_2644.jpg) | ground | planting, layout, view, facades | South lawn seaward edge: hedges, palms and mesh fence above the paseo **Note:** Good GPS (+-2 m) at the seaward corner of the south lawn. |
 | [IMG_2977.jpg](../../public/photos-ref/IMG_2977.jpg) | ground | materials, levels, layout, planting | Stepped crazy-paving path and white kerb beside the south pool lawn **Looks at:** stepped crazy-paving path and curved planter wall on the south pool lawn. **Note:** Phone altitude reads 9.3 m but the picture is taken standing on the south pool lawn (ground). |
 | [IMG_2980.jpg](../../public/photos-ref/IMG_2980.jpg) | ground | layout, materials, facades, planting | Open middle bay of the arcade: bougainvillea arch and pebble-mosaic panel **Looks at:** open middle bay of the Calle de Jorge 39-67 arcade. |
 | [IMG_2981.jpg](../../public/photos-ref/IMG_2981.jpg) | ground | facades, materials, planting, layout | Side court off the arcade: door 57, barred windows and planters **Looks at:** house 57 front on the side court off the arcade's open bay. |
 | [IMG_2982.jpg](../../public/photos-ref/IMG_2982.jpg) | ground | layout, materials, facades, planting | Tiled side lane north from the arcade between houses 55 and 57 **Looks at:** tiled side lane running north-north-west from the arcade's open bay. **Note:** New: a tiled side lane leaves the open middle bay of the arcade toward Calle Jorge/Silvia. Not in data/south_pool_passage.json; where it runs is not measured. |
-| [IMG_2635.jpg](../../public/photos-ref/IMG_2635.jpg) | ground | facades, materials, layout | White seafront houses seen over the south-pool sandstone wall, fence and hedge **Note:** Pin is poor (+-15.9 m) and sits on the pool/house block; the pink paving at the lower left shows the camera stood on the paseo looking inland over the wall, so the pin is suspect (likely a few metres seaward). Which houses are seen is not established. |
 | [IMG_2979.jpg](../../public/photos-ref/IMG_2979.jpg) | ground | layout, materials, facades | Through the open gate: the tiled arcade with lantern, mat and arches **Looks at:** Calle de Jorge 39-67 arcade from the lawn-side gate looking toward Pintor Dalí. |
-| [IMG_3033.jpg](../../public/photos-ref/IMG_3033.jpg) | ground | layout, facades, planting | South pool lawn from the beach-side grass: clover pool, flower bed and white terraced houses **Looks at:** south pool lawn and its seaward house row. **Compass:** the subject is 55° from the phone heading; trust looksAt, not the heading. |
-| [IMG_3034.jpg](../../public/photos-ref/IMG_3034.jpg) | ground | layout, facades, planting | South pool lawn corner: white house with round tiled turret, tall cactus and clipped hedges **Note:** Taken from the same spot as IMG_3033 turned about 70 degrees. |
 | `reference/web/south-pool-03-lawn-from-north-west.jpg` | ground | layout, materials | South lawn from the north-west: curved low white wall, bollard lights, loungers **Note:** Found on the web; has people in it. Reference only, never publish. |
 | `reference/apple-maps/03-3d-south-pool-and-promenade.png` | aerial | layout | Apple Maps 3D: south pool, its lawn and the beach promenade |
-| [IMG_2349.jpg](../../public/photos-ref/IMG_2349.jpg) | ground | levels, layout, materials | From the paseo: sandstone retaining wall and fence below the south pool **Note:** Shows the retaining wall right below the south pool. _Used by: paseo_wall.json:paseo-retaining-wall, south_pool.json:south-pool-seaward-level, paseo_details.json:paseo-pool-hedge._ |
+| [IMG_2349.jpg](../../public/photos-ref/IMG_2349.jpg) | ground | levels, layout, materials | From the paseo: sandstone retaining wall and fence below the south pool **Note:** Shows the retaining wall right below the south pool. _Used by: paseo_wall.json:paseo-retaining-wall, south_pool.json:south-pool-seaward-level, paseo_details.json:paseo-pool-hedge, plain_fronts.json:south-pool-front-west-north-end-balcony, plain_fronts.json:south-pool-front-west-north-end, plain_fronts.json:south-pool-front-east-loggia, plain_fronts.json:south-pool-front-east-north-end, plain_fronts.json:south-pool-front-north-paired-doors, plain_fronts.json:south-pool-front-north-long-balcony, south_pool_fronts.json:west-north-end-balcony, south_pool_fronts.json:west-north-end, south_pool_fronts.json:east-loggia, south_pool_fronts.json:east-north-end, south_pool_fronts.json:north-single-door, south_pool_fronts.json:north-paired-doors, south_pool_fronts.json:north-long-balcony, south_pool_fronts.json:east-loggia-hedge, south_pool_fronts.json:east-north-hedge, south_pool_fronts.json:north-row-climber, south_pool_fronts.json:north-row-bougainvillea._ |
 | [IMG_2639.jpg](../../public/photos-ref/IMG_2639.jpg) | ground | layout, materials, facades, planting | Vaulted arcade with patterned tile floor, pebble mosaic and garden gate beyond **Note:** Pin is vague (about +-16-29 m) and sits over the south block / paseo; the place is identified from the picture (arcade ending in a gate onto the south pool lawn, Calle de Jorge plaque in IMG_2641), not from GPS. Passage extent and which Jorge house numbers it serves are unresolved. _Used by: south_pool_passage.json:south-pool-dali-passage._ |
 | [IMG_2640.jpg](../../public/photos-ref/IMG_2640.jpg) | ground | facades, materials, planting, layout | Bougainvillea over a white arch, second arch and gate beyond, pebble mosaic floor panel **Note:** Pin is vague (about +-16-29 m) and sits over the south block / paseo; the place is identified from the picture (arcade ending in a gate onto the south pool lawn, Calle de Jorge plaque in IMG_2641), not from GPS. Passage extent and which Jorge house numbers it serves are unresolved. _Used by: south_pool_passage.json:south-pool-dali-passage._ |
 | [IMG_2641.jpg](../../public/photos-ref/IMG_2641.jpg) | ground | signage, layout, materials, planting | Passage to the south pool lawn: arched iron gate and Calle de Jorge plaque **Note:** Pin is vague (about +-16-29 m) and sits over the south block / paseo; the place is identified from the picture (arcade ending in a gate onto the south pool lawn, Calle de Jorge plaque in IMG_2641), not from GPS. Passage extent and which Jorge house numbers it serves are unresolved. Plaque ties this passage to Calle de Jorge. _Used by: south_pool_passage.json:south-pool-dali-passage._ |

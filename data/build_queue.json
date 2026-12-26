@@ -4506,6 +4506,50 @@
       ],
       "dependsOn": [],
       "status": "open"
+    },
+    {
+      "id": "south-pool-fronts",
+      "area": "south-pool",
+      "priority": 1,
+      "kind": "facade",
+      "title": "South pool: photographed house fronts in Afterlight",
+      "photos": [
+        "IMG_2645.jpg",
+        "IMG_3033.jpg",
+        "IMG_3034.jpg",
+        "IMG_2642.jpg",
+        "IMG_2635.jpg",
+        "IMG_2349.jpg"
+      ],
+      "build": "Replace the generated doors, windows, balconies and roofs on the houses facing the south pool with the photographed ones: the arcade row, the row with the round turret, and the far row. Shapes are in data/south_pool_fronts.json; finish is in src/pilot/areas/L3. Remaining: an independent check against the full-size photos, then the fronts listed in gap:south-pool-unphotographed-fronts when photos arrive.",
+      "avoid": "No change to house footprints or pool rings. No glass barriers, no names on plaques.",
+      "accept": [
+        "A second agent compares views L3W, L3E, L3H, L3G and L3N with their photos",
+        "check_afterlight_walks.cjs south-pool joins passes"
+      ],
+      "features": [
+        "south_pool_fronts.json:west-sea-end",
+        "south_pool_fronts.json:west-grille-house",
+        "south_pool_fronts.json:west-arcade",
+        "south_pool_fronts.json:west-terrace-house",
+        "south_pool_fronts.json:west-timber-balcony",
+        "south_pool_fronts.json:west-north-end-balcony",
+        "south_pool_fronts.json:west-north-end",
+        "south_pool_fronts.json:east-picture-window",
+        "south_pool_fronts.json:east-paired-doors",
+        "south_pool_fronts.json:east-loggia",
+        "south_pool_fronts.json:east-north-end",
+        "south_pool_fronts.json:east-corner-side",
+        "south_pool_fronts.json:east-corner-sea",
+        "south_pool_fronts.json:north-single-door",
+        "south_pool_fronts.json:north-paired-doors",
+        "south_pool_fronts.json:north-long-balcony",
+        "south_pool_fronts.json:east-corner-terrace",
+        "south_pool_fronts.json:east-turret"
+      ],
+      "dependsOn": [],
+      "status": "in-progress",
+      "owner": "Claude"
     }
   ]
 }

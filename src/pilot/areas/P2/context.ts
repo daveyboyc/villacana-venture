@@ -2,6 +2,8 @@ import * as THREE from "three";
 import plan from "../../../../data/ground_plan_main_pool.json";
 import { centroid } from "../../../geom";
 import { outlineRing, surfaceGeometry } from "../../../smooth-path";
+import { FRONT_BUILDINGS, frontGround, frontMassing, massingGeometry } from "../L3/fronts";
+import { SOUTH_POOL_HOST } from "../../../south-pool-passage";
 import type { Skeleton, Vec2 } from "../../../types";
 
 export function addContext(
@@ -26,7 +28,7 @@ export function addContext(
     const shape = new THREE.Shape(ring(b.ring));
     for (const hole of b.holes ?? [])
       shape.holes.push(new THREE.Path(ring(hole)));
-    const block = new THREE.Mesh(
+    const block: THREE.Mesh = new THREE.Mesh(
       new THREE.ExtrudeGeometry(shape, {
         depth: map.floorHeight * b.floors + 2,
         bevelEnabled: false,
@@ -35,6 +37,9 @@ export function addContext(
     );
     block.name = b.id;
     block.position.y = height(x, z) - 2;
+    // Round the south pool the block follows the photographed roofs; its fronts are built in L3.
+    if (FRONT_BUILDINGS.includes(b.id) && b.id !== SOUTH_POOL_HOST)
+      block.geometry = massingGeometry(frontMassing(b).solids, frontGround(b.id) - block.position.y);
     block.castShadow = block.receiveShadow = true;
     stage.add(block);
   }

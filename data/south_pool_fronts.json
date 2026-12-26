@@ -1,0 +1,2212 @@
+{
+ "about": "House fronts round the south pool, read from solved photos (data/photo_poses.json; docs/reviews/pilot/L3/FRONTS.md). Each wall is a registry footprint edge. s is metres from the edge's first corner towards the next, out is metres in front of the wall, heights are metres above the ground at the wall. Openings run from foot to spring, with an arched head up to crown. blocks are parts of the ground floor that stand in front of the footprint. The 3D model takes its doors, windows and balconies on these walls from here (src/facade-kit.ts); Afterlight builds the full fronts (src/pilot/areas/L3/fronts.ts).",
+ "accuracy": "Along the wall 0.1 to 0.3 m on the west and east rows, about 0.3 m on the north row (seen at 45 m). Heights 0.1 to 0.3 m. Projections forward of the wall 0.3 m, 0.5 m for the sea-end extension. Openings marked estimated are half hidden by plants.",
+ "ground": {
+  "6263501UF1366S_part1": 0.62,
+  "6364801UF1366S_part2": 0.07,
+  "6264601UF1366S_part1": 0.61
+ },
+ "walls": [
+  {
+   "id": "west-sea-end",
+   "building": "6263501UF1366S_part1",
+   "edge": 34,
+   "top": 6.3,
+   "evidence": [
+    "IMG_2635.jpg",
+    "IMG_2645.jpg",
+    "IMG_2188.jpg"
+   ],
+   "openings": [
+    {
+     "s": [
+      1.07,
+      1.9
+     ],
+     "foot": 4.0,
+     "spring": 4.78,
+     "crown": 4.95,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      2.12,
+      2.95
+     ],
+     "foot": 4.0,
+     "spring": 4.78,
+     "crown": 4.95,
+     "kind": "shutters",
+     "leaves": 2
+    }
+   ],
+   "columns": [
+    {
+     "s": 2.01,
+     "out": 0.02,
+     "y": [
+      4.0,
+      4.82
+     ],
+     "r": 0.07
+    }
+   ],
+   "blocks": [
+    {
+     "id": "sea-end-extension",
+     "s": [
+      -0.3,
+      4.5
+     ],
+     "out": 2.0,
+     "top": 3.6,
+     "parapet": true,
+     "finials": [
+      -0.12,
+      4.32
+     ],
+     "openings": [
+      {
+       "s": [
+        1.25,
+        3.02
+       ],
+       "foot": 0,
+       "spring": 2.08,
+       "crown": 2.28,
+       "kind": "shutters",
+       "leaves": 4
+      }
+     ],
+     "hoods": [
+      {
+       "s": [
+        1.0,
+        3.27
+       ],
+       "y": 2.62
+      }
+     ],
+     "side": {
+      "at": "start",
+      "openings": [
+       {
+        "s": [
+         0.55,
+         1.45
+        ],
+        "foot": 0,
+        "spring": 2.0,
+        "crown": 2.17,
+        "kind": "shutters",
+        "leaves": 2
+       }
+      ]
+     }
+    }
+   ],
+   "lanterns": [
+    {
+     "s": 0.35,
+     "out": 2.0,
+     "y": 2.0,
+     "style": "white"
+    }
+   ]
+  },
+  {
+   "id": "west-grille-house",
+   "building": "6263501UF1366S_part1",
+   "edge": 32,
+   "top": 6.55,
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ],
+   "niche": {
+    "s": [
+     1.42,
+     3.05
+    ],
+    "foot": 2.95,
+    "spring": 5.25,
+    "crown": 5.55
+   },
+   "openings": [
+    {
+     "s": [
+      1.9,
+      2.68
+     ],
+     "foot": 2.85,
+     "spring": 4.83,
+     "crown": 4.97,
+     "kind": "glass",
+     "leaves": 2
+    },
+    {
+     "s": [
+      0.8,
+      1.22
+     ],
+     "foot": 4.48,
+     "spring": 4.9,
+     "crown": 4.95,
+     "kind": "pane",
+     "leaves": 1
+    },
+    {
+     "s": [
+      1.85,
+      2.68
+     ],
+     "foot": 1.1,
+     "spring": 2.03,
+     "crown": 2.17,
+     "kind": "shutters",
+     "leaves": 2
+    }
+   ],
+   "railings": [
+    {
+     "s": [
+      1.66,
+      2.88
+     ],
+     "out": 0.32,
+     "y": [
+      2.88,
+      3.82
+     ],
+     "slab": 0.12
+    }
+   ],
+   "grilles": [
+    {
+     "s": [
+      1.62,
+      2.9
+     ],
+     "y": [
+      0.62,
+      2.35
+     ],
+     "out": 0.24
+    }
+   ],
+   "hoods": [
+    {
+     "s": [
+      1.5,
+      3.02
+     ],
+     "y": 2.36,
+     "out": 0.3,
+     "h": 0.22
+    }
+   ],
+   "bands": [
+    {
+     "s": [
+      1.7,
+      2.82
+     ],
+     "y": [
+      0.22,
+      0.6
+     ],
+     "out": 0.2
+    }
+   ]
+  },
+  {
+   "id": "west-arcade",
+   "building": "6263501UF1366S_part1",
+   "edge": 30,
+   "top": 5.22,
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg",
+    "IMG_2978.jpg"
+   ],
+   "openings": [
+    {
+     "s": [
+      0.12,
+      3.2
+     ],
+     "foot": 3.95,
+     "spring": 5.08,
+     "crown": 5.08,
+     "kind": "shutters",
+     "leaves": 6
+    },
+    {
+     "s": [
+      0.38,
+      2.98
+     ],
+     "foot": -0.6,
+     "spring": 1.2,
+     "crown": 2.47,
+     "kind": "open",
+     "leaves": 2
+    }
+   ],
+   "bays": [
+    {
+     "s": [
+      0,
+      3.63
+     ],
+     "out": 0.14,
+     "top": 3.72
+    }
+   ],
+   "bands": [
+    {
+     "s": [
+      0,
+      3.63
+     ],
+     "y": [
+      3.55,
+      3.72
+     ],
+     "out": 0.26
+    },
+    {
+     "s": [
+      0,
+      3.63
+     ],
+     "y": [
+      3.08,
+      3.18
+     ],
+     "out": 0.2
+    },
+    {
+     "s": [
+      0,
+      0.36
+     ],
+     "y": [
+      -0.6,
+      3.5
+     ],
+     "out": 0.22
+    },
+    {
+     "s": [
+      3.02,
+      3.5
+     ],
+     "y": [
+      -0.6,
+      3.5
+     ],
+     "out": 0.22
+    },
+    {
+     "s": [
+      0,
+      0.38
+     ],
+     "y": [
+      1.08,
+      1.2
+     ],
+     "out": 0.28
+    },
+    {
+     "s": [
+      2.98,
+      3.56
+     ],
+     "y": [
+      1.08,
+      1.2
+     ],
+     "out": 0.28
+    }
+   ],
+   "finials": [
+    {
+     "s": 0.2,
+     "out": 0.1,
+     "y": 3.72
+    },
+    {
+     "s": 3.3,
+     "out": 0.1,
+     "y": 3.72
+    }
+   ],
+   "lanterns": [
+    {
+     "s": 0.18,
+     "out": 0.22,
+     "y": 2.25,
+     "style": "black"
+    },
+    {
+     "s": 3.26,
+     "out": 0.22,
+     "y": 2.25,
+     "style": "black"
+    }
+   ],
+   "roofs": [
+    {
+     "s": [
+      0,
+      3.6
+     ],
+     "eave": [
+      0.42,
+      5.22
+     ],
+     "ridge": [
+      -1.15,
+      5.95
+     ]
+    }
+   ],
+   "gate": {
+    "s": [
+     0.38,
+     2.98
+    ],
+    "top": 1.98
+   }
+  },
+  {
+   "id": "west-terrace-house",
+   "building": "6263501UF1366S_part1",
+   "edge": 27,
+   "top": 6.55,
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ],
+   "to": 4.73,
+   "openings": [
+    {
+     "s": [
+      1.7,
+      3.2
+     ],
+     "foot": 2.85,
+     "spring": 4.82,
+     "crown": 5.0,
+     "kind": "shutters",
+     "leaves": 4
+    }
+   ],
+   "hoods": [
+    {
+     "s": [
+      1.32,
+      3.58
+     ],
+     "y": 5.12,
+     "h": 0.36
+    }
+   ],
+   "chimney": {
+    "s": [
+     4.08,
+     4.73
+    ],
+    "depth": 0.65,
+    "top": 7.2
+   },
+   "blocks": [
+    {
+     "id": "terrace-porch",
+     "s": [
+      0.72,
+      4.73
+     ],
+     "out": 1.08,
+     "top": 2.55,
+     "openings": [
+      {
+       "s": [
+        0.86,
+        1.8
+       ],
+       "foot": 0.05,
+       "spring": 1.92,
+       "crown": 2.15,
+       "kind": "shutters",
+       "leaves": 2
+      },
+      {
+       "s": [
+        2.02,
+        2.9
+       ],
+       "foot": 0.05,
+       "spring": 1.92,
+       "crown": 2.15,
+       "kind": "shutters",
+       "leaves": 2
+      },
+      {
+       "s": [
+        3.12,
+        4.02
+       ],
+       "foot": 0.05,
+       "spring": 1.92,
+       "crown": 2.15,
+       "kind": "shutters",
+       "leaves": 2
+      }
+     ],
+     "columns": [
+      0.76,
+      1.91,
+      3.01,
+      4.12
+     ],
+     "step": {
+      "s": [
+       0.55,
+       4.4
+      ],
+      "out": 1.5,
+      "h": 0.05
+     }
+    }
+   ],
+   "slabs": [
+    {
+     "s": [
+      0.02,
+      4.73
+     ],
+     "out": 1.5,
+     "y": [
+      2.5,
+      2.85
+     ]
+    }
+   ],
+   "railings": [
+    {
+     "s": [
+      0.02,
+      4.69
+     ],
+     "out": 1.44,
+     "y": [
+      2.85,
+      3.75
+     ],
+     "ends": [
+      "end",
+      "start"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "west-timber-balcony",
+   "building": "6263501UF1366S_part1",
+   "edge": 25,
+   "top": 5.55,
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ],
+   "blockDepth": 2.2,
+   "openings": [
+    {
+     "s": [
+      0.6,
+      1.4
+     ],
+     "foot": 2.85,
+     "spring": 4.82,
+     "crown": 4.98,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      1.77,
+      2.64
+     ],
+     "foot": 2.85,
+     "spring": 4.82,
+     "crown": 4.98,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      3.18,
+      3.96
+     ],
+     "foot": 2.85,
+     "spring": 4.82,
+     "crown": 4.98,
+     "kind": "shutters",
+     "leaves": 2
+    }
+   ],
+   "blocks": [
+    {
+     "id": "balcony-ground-wall",
+     "s": [
+      0.55,
+      4.65
+     ],
+     "out": 1.42,
+     "top": 2.6,
+     "openings": [
+      {
+       "s": [
+        1.7,
+        3.32
+       ],
+       "foot": 0,
+       "spring": 1.98,
+       "crown": 2.22,
+       "kind": "shutters",
+       "leaves": 4
+      }
+     ]
+    }
+   ],
+   "slabs": [
+    {
+     "s": [
+      0.12,
+      4.65
+     ],
+     "out": 1.58,
+     "y": [
+      2.55,
+      2.85
+     ]
+    }
+   ],
+   "lanterns": [
+    {
+     "s": 1.02,
+     "out": 1.42,
+     "y": 1.85,
+     "style": "white"
+    },
+    {
+     "s": 4.02,
+     "out": 1.42,
+     "y": 1.85,
+     "style": "white"
+    }
+   ],
+   "timber": {
+    "posts": [
+     0.35,
+     1.66,
+     2.97,
+     4.28
+    ],
+    "out": 1.44,
+    "y": [
+     2.85,
+     5.0
+    ],
+    "rail": 3.62
+   },
+   "roofs": [
+    {
+     "s": [
+      -0.05,
+      4.65
+     ],
+     "eave": [
+      1.78,
+      5.12
+     ],
+     "ridge": [
+      -0.35,
+      6.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "west-north-end-balcony",
+   "building": "6263501UF1366S_part1",
+   "edge": 23,
+   "top": 6.6,
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg",
+    "IMG_2349.jpg"
+   ],
+   "openings": [
+    {
+     "s": [
+      5.45,
+      7.12
+     ],
+     "foot": 2.85,
+     "spring": 4.8,
+     "crown": 5.05,
+     "kind": "half",
+     "leaves": 2
+    },
+    {
+     "s": [
+      1.13,
+      2.1
+     ],
+     "foot": 3.87,
+     "spring": 4.75,
+     "crown": 4.93,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      2.26,
+      3.1
+     ],
+     "foot": 3.87,
+     "spring": 4.75,
+     "crown": 4.93,
+     "kind": "half",
+     "leaves": 2
+    }
+   ],
+   "columns": [
+    {
+     "s": 2.18,
+     "out": 0.02,
+     "y": [
+      3.87,
+      4.8
+     ],
+     "r": 0.07
+    }
+   ],
+   "cornices": [
+    {
+     "s": [
+      4.3,
+      8.61
+     ],
+     "y": 5.35,
+     "h": 0.3
+    }
+   ],
+   "blocks": [
+    {
+     "id": "balcony-house-ground",
+     "s": [
+      4.95,
+      8.3
+     ],
+     "out": 0.5,
+     "top": 2.5,
+     "openings": [
+      {
+       "s": [
+        5.2,
+        6.85
+       ],
+       "foot": 0.65,
+       "spring": 2.0,
+       "crown": 2.2,
+       "kind": "half",
+       "leaves": 2
+      }
+     ]
+    },
+    {
+     "id": "north-end-bay-south",
+     "s": [
+      1.2,
+      4.75
+     ],
+     "out": 0.7,
+     "top": 3.5,
+     "parapet": true,
+     "band": 2.75,
+     "openings": [
+      {
+       "s": [
+        1.9,
+        3.35
+       ],
+       "foot": 0.5,
+       "spring": 1.88,
+       "crown": 2.12,
+       "kind": "shutters",
+       "leaves": 2
+      }
+     ]
+    },
+    {
+     "id": "north-end-bay-return",
+     "s": [
+      0,
+      1.2
+     ],
+     "out": 0.92,
+     "top": 3.35,
+     "parapet": true,
+     "openings": []
+    }
+   ],
+   "slabs": [
+    {
+     "s": [
+      4.8,
+      8.4
+     ],
+     "out": 0.72,
+     "y": [
+      2.5,
+      2.8
+     ]
+    }
+   ],
+   "railings": [
+    {
+     "s": [
+      5.0,
+      8.3
+     ],
+     "out": 0.66,
+     "y": [
+      2.8,
+      3.75
+     ],
+     "ends": [
+      "start",
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "west-north-end",
+   "building": "6263501UF1366S_part1",
+   "edge": 21,
+   "top": 6.35,
+   "evidence": [
+    "IMG_3033.jpg",
+    "IMG_2349.jpg"
+   ],
+   "openings": [
+    {
+     "s": [
+      1.17,
+      2.82
+     ],
+     "foot": 4.0,
+     "spring": 4.8,
+     "crown": 5.0,
+     "kind": "shutters",
+     "leaves": 4
+    }
+   ],
+   "blocks": [
+    {
+     "id": "north-end-bay-north",
+     "s": [
+      0,
+      4.42
+     ],
+     "out": 1.25,
+     "top": 3.35,
+     "parapet": true,
+     "openings": [
+      {
+       "s": [
+        1.5,
+        2.95
+       ],
+       "foot": 0.5,
+       "spring": 1.85,
+       "crown": 2.08,
+       "kind": "shutters",
+       "leaves": 2
+      }
+     ],
+     "hoods": [
+      {
+       "s": [
+        1.2,
+        3.2
+       ],
+       "y": 2.72,
+       "h": 0.25
+      }
+     ]
+    }
+   ],
+   "awnings": [
+    {
+     "s": [
+      0.6,
+      3.6
+     ],
+     "out": 1.25,
+     "y": 2.6
+    }
+   ]
+  },
+  {
+   "id": "east-picture-window",
+   "building": "6364801UF1366S_part2",
+   "edge": 0,
+   "top": 6.5,
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ],
+   "to": 4.41,
+   "blockDepth": 3.65,
+   "openings": [
+    {
+     "s": [
+      1.28,
+      3.15
+     ],
+     "foot": 3.3,
+     "spring": 4.83,
+     "crown": 4.83,
+     "kind": "picture",
+     "leaves": 1
+    },
+    {
+     "s": [
+      1.45,
+      3.16
+     ],
+     "foot": 0,
+     "spring": 1.95,
+     "crown": 2.14,
+     "kind": "glass",
+     "leaves": 4
+    }
+   ],
+   "hoods": [
+    {
+     "s": [
+      1.05,
+      3.32
+     ],
+     "y": 4.9,
+     "h": 0.45
+    }
+   ],
+   "bands": [
+    {
+     "s": [
+      0.9,
+      3.55
+     ],
+     "y": [
+      3.12,
+      3.3
+     ],
+     "out": 0.24
+    },
+    {
+     "s": [
+      1.05,
+      3.4
+     ],
+     "y": [
+      2.92,
+      3.12
+     ],
+     "out": 0.14
+    }
+   ],
+   "awnings": [
+    {
+     "s": [
+      -0.05,
+      4.38
+     ],
+     "out": 0.02,
+     "y": 2.72
+    }
+   ]
+  },
+  {
+   "id": "east-paired-doors",
+   "building": "6364801UF1366S_part2",
+   "edge": 0,
+   "top": 6.42,
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ],
+   "from": 4.41,
+   "setback": 0.18,
+   "openings": [
+    {
+     "s": [
+      5.8,
+      6.64
+     ],
+     "foot": 2.85,
+     "spring": 4.8,
+     "crown": 4.95,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      6.88,
+      7.74
+     ],
+     "foot": 2.85,
+     "spring": 4.8,
+     "crown": 4.95,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      6.1,
+      7.73
+     ],
+     "foot": 0,
+     "spring": 1.95,
+     "crown": 2.2,
+     "kind": "shutters",
+     "leaves": 4
+    }
+   ],
+   "columns": [
+    {
+     "s": 6.76,
+     "out": -0.16,
+     "y": [
+      2.85,
+      4.84
+     ],
+     "r": 0.07
+    }
+   ],
+   "slabs": [
+    {
+     "s": [
+      4.75,
+      8.05
+     ],
+     "out": 0.6,
+     "y": [
+      2.55,
+      2.85
+     ]
+    }
+   ],
+   "railings": [
+    {
+     "s": [
+      4.8,
+      8.0
+     ],
+     "out": 0.54,
+     "y": [
+      2.85,
+      3.78
+     ],
+     "ends": [
+      "start",
+      "end"
+     ]
+    }
+   ],
+   "awnings": [
+    {
+     "s": [
+      5.1,
+      9.3
+     ],
+     "out": 0.1,
+     "y": 2.4
+    }
+   ]
+  },
+  {
+   "id": "east-loggia",
+   "building": "6364801UF1366S_part2",
+   "edge": 2,
+   "top": 5.4,
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ],
+   "blockDepth": 2.4,
+   "openings": [
+    {
+     "s": [
+      0.6,
+      1.45
+     ],
+     "foot": 2.85,
+     "spring": 4.7,
+     "crown": 4.86,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      1.9,
+      2.75
+     ],
+     "foot": 2.85,
+     "spring": 4.7,
+     "crown": 4.86,
+     "kind": "shutters",
+     "leaves": 2,
+     "estimated": true
+    },
+    {
+     "s": [
+      3.1,
+      3.9
+     ],
+     "foot": 2.85,
+     "spring": 4.7,
+     "crown": 4.86,
+     "kind": "shutters",
+     "leaves": 2,
+     "estimated": true
+    },
+    {
+     "s": [
+      0.55,
+      1.6
+     ],
+     "foot": 0.5,
+     "spring": 1.95,
+     "crown": 2.15,
+     "kind": "shutters",
+     "leaves": 2,
+     "estimated": true
+    },
+    {
+     "s": [
+      2.5,
+      3.6
+     ],
+     "foot": 0,
+     "spring": 1.95,
+     "crown": 2.15,
+     "kind": "shutters",
+     "leaves": 2,
+     "estimated": true
+    }
+   ],
+   "slabs": [
+    {
+     "s": [
+      0.1,
+      4.25
+     ],
+     "out": 1.28,
+     "y": [
+      2.5,
+      2.85
+     ]
+    }
+   ],
+   "columns": [
+    {
+     "s": 0.35,
+     "out": 1.12,
+     "y": [
+      2.85,
+      4.95
+     ],
+     "r": 0.11
+    },
+    {
+     "s": 1.6,
+     "out": 1.12,
+     "y": [
+      2.85,
+      4.95
+     ],
+     "r": 0.11
+    },
+    {
+     "s": 2.83,
+     "out": 1.12,
+     "y": [
+      2.85,
+      4.95
+     ],
+     "r": 0.11
+    },
+    {
+     "s": 4.08,
+     "out": 1.12,
+     "y": [
+      2.85,
+      4.95
+     ],
+     "r": 0.11
+    },
+    {
+     "s": 0.35,
+     "out": 0.62,
+     "y": [
+      2.85,
+      4.95
+     ],
+     "r": 0.11
+    },
+    {
+     "s": 0.35,
+     "out": 0.06,
+     "y": [
+      2.85,
+      4.95
+     ],
+     "r": 0.11
+    }
+   ],
+   "beam": {
+    "s": [
+     0.22,
+     4.21
+    ],
+    "out": 1.24,
+    "y": [
+     4.95,
+     5.2
+    ]
+   },
+   "railings": [
+    {
+     "s": [
+      0.35,
+      4.08
+     ],
+     "out": 1.12,
+     "y": [
+      2.85,
+      3.72
+     ],
+     "ends": [
+      "start"
+     ]
+    }
+   ],
+   "roofs": [
+    {
+     "s": [
+      0.02,
+      4.25
+     ],
+     "eave": [
+      1.5,
+      5.22
+     ],
+     "ridge": [
+      -1.0,
+      6.15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "east-north-end",
+   "building": "6364801UF1366S_part2",
+   "edge": 4,
+   "top": 6.55,
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ],
+   "openings": [
+    {
+     "s": [
+      2.0,
+      3.05
+     ],
+     "foot": 2.85,
+     "spring": 4.7,
+     "crown": 4.88,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      6.0,
+      7.2
+     ],
+     "foot": 3.85,
+     "spring": 4.8,
+     "crown": 5.1,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      0.75,
+      2.3
+     ],
+     "foot": 0,
+     "spring": 1.95,
+     "crown": 2.15,
+     "kind": "shutters",
+     "leaves": 2,
+     "estimated": true
+    }
+   ],
+   "archHoods": [
+    {
+     "s": [
+      5.75,
+      7.45
+     ],
+     "spring": 4.95,
+     "crown": 5.35
+    }
+   ],
+   "slabs": [
+    {
+     "s": [
+      1.7,
+      3.4
+     ],
+     "out": 0.5,
+     "y": [
+      2.6,
+      2.85
+     ]
+    }
+   ],
+   "railings": [
+    {
+     "s": [
+      1.74,
+      3.36
+     ],
+     "out": 0.45,
+     "y": [
+      2.85,
+      3.78
+     ],
+     "ends": [
+      "start",
+      "end"
+     ]
+    }
+   ],
+   "blocks": [
+    {
+     "id": "north-end-ground-bay",
+     "s": [
+      4.7,
+      8.7
+     ],
+     "out": 0.5,
+     "top": 3.4,
+     "parapet": true,
+     "openings": [
+      {
+       "s": [
+        6.0,
+        7.4
+       ],
+       "foot": 0.5,
+       "spring": 1.9,
+       "crown": 2.12,
+       "kind": "shutters",
+       "leaves": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "east-corner-side",
+   "building": "6364801UF1366S_part2",
+   "edge": 74,
+   "top": 3.02,
+   "evidence": [
+    "IMG_2643.jpg",
+    "IMG_2642.jpg"
+   ],
+   "parapet": true,
+   "terrace": true,
+   "openings": []
+  },
+  {
+   "id": "east-corner-sea",
+   "building": "6364801UF1366S_part2",
+   "edge": 73,
+   "top": 3.02,
+   "evidence": [
+    "IMG_3034.jpg"
+   ],
+   "parapet": true,
+   "terrace": true,
+   "openings": [
+    {
+     "s": [
+      0.35,
+      2.15
+     ],
+     "foot": 0,
+     "spring": 1.95,
+     "crown": 2.2,
+     "kind": "half",
+     "leaves": 2,
+     "estimated": true
+    }
+   ],
+   "hoods": [
+    {
+     "s": [
+      0.15,
+      2.4
+     ],
+     "y": 2.3,
+     "h": 0.25
+    }
+   ],
+   "awnings": [
+    {
+     "s": [
+      0.1,
+      3.6
+     ],
+     "out": 0.02,
+     "y": 2.62
+    }
+   ]
+  },
+  {
+   "id": "north-single-door",
+   "building": "6264601UF1366S_part1",
+   "edge": 16,
+   "top": 6.2,
+   "evidence": [
+    "IMG_2349.jpg",
+    "IMG_3033.jpg"
+   ],
+   "openings": [
+    {
+     "s": [
+      0.85,
+      2.42
+     ],
+     "foot": 2.85,
+     "spring": 4.8,
+     "crown": 5.0,
+     "kind": "shutters",
+     "leaves": 4
+    }
+   ],
+   "slabs": [
+    {
+     "s": [
+      0.3,
+      2.7
+     ],
+     "out": 0.6,
+     "y": [
+      2.6,
+      2.85
+     ]
+    }
+   ],
+   "railings": [
+    {
+     "s": [
+      0.34,
+      2.66
+     ],
+     "out": 0.54,
+     "y": [
+      2.85,
+      3.75
+     ],
+     "ends": [
+      "start",
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "north-paired-doors",
+   "building": "6264601UF1366S_part1",
+   "edge": 12,
+   "top": 6.85,
+   "evidence": [
+    "IMG_2349.jpg",
+    "IMG_3033.jpg"
+   ],
+   "openings": [
+    {
+     "s": [
+      0.98,
+      1.86
+     ],
+     "foot": 2.85,
+     "spring": 4.85,
+     "crown": 5.05,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      2.14,
+      3.04
+     ],
+     "foot": 2.85,
+     "spring": 4.85,
+     "crown": 5.05,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      5.46,
+      6.3
+     ],
+     "foot": 2.85,
+     "spring": 4.85,
+     "crown": 5.05,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      6.5,
+      7.4
+     ],
+     "foot": 2.85,
+     "spring": 4.85,
+     "crown": 5.05,
+     "kind": "shutters",
+     "leaves": 2
+    },
+    {
+     "s": [
+      5.54,
+      7.44
+     ],
+     "foot": 0,
+     "spring": 2.0,
+     "crown": 2.26,
+     "kind": "half",
+     "leaves": 2
+    },
+    {
+     "s": [
+      0.95,
+      1.88
+     ],
+     "foot": 0,
+     "spring": 2.05,
+     "crown": 2.28,
+     "kind": "glass",
+     "leaves": 2
+    },
+    {
+     "s": [
+      2.1,
+      3.0
+     ],
+     "foot": 0,
+     "spring": 2.05,
+     "crown": 2.28,
+     "kind": "glass",
+     "leaves": 2
+    }
+   ],
+   "slabs": [
+    {
+     "s": [
+      0.05,
+      3.55
+     ],
+     "out": 0.75,
+     "y": [
+      2.6,
+      2.85
+     ]
+    },
+    {
+     "s": [
+      5.1,
+      7.75
+     ],
+     "out": 0.75,
+     "y": [
+      2.6,
+      2.85
+     ]
+    }
+   ],
+   "railings": [
+    {
+     "s": [
+      0.1,
+      3.5
+     ],
+     "out": 0.68,
+     "y": [
+      2.85,
+      3.78
+     ],
+     "ends": [
+      "start",
+      "end"
+     ]
+    },
+    {
+     "s": [
+      5.15,
+      7.7
+     ],
+     "out": 0.68,
+     "y": [
+      2.85,
+      3.78
+     ],
+     "ends": [
+      "start",
+      "end"
+     ]
+    }
+   ],
+   "awnings": [
+    {
+     "s": [
+      0.1,
+      3.5
+     ],
+     "out": 0.55,
+     "y": 2.42
+    }
+   ]
+  },
+  {
+   "id": "north-long-balcony",
+   "building": "6264601UF1366S_part1",
+   "edge": 10,
+   "top": 6.75,
+   "evidence": [
+    "IMG_2349.jpg"
+   ],
+   "openings": [
+    {
+     "s": [
+      5.56,
+      7.02
+     ],
+     "foot": 2.85,
+     "spring": 4.95,
+     "crown": 5.15,
+     "kind": "glass",
+     "leaves": 4
+    },
+    {
+     "s": [
+      1.0,
+      2.7
+     ],
+     "foot": 2.85,
+     "spring": 4.95,
+     "crown": 5.15,
+     "kind": "shutters",
+     "leaves": 4
+    },
+    {
+     "s": [
+      5.56,
+      7.02
+     ],
+     "foot": 0,
+     "spring": 2.05,
+     "crown": 2.3,
+     "kind": "glass",
+     "leaves": 4
+    },
+    {
+     "s": [
+      1.0,
+      2.7
+     ],
+     "foot": 0,
+     "spring": 2.05,
+     "crown": 2.3,
+     "kind": "shutters",
+     "leaves": 4
+    }
+   ],
+   "slabs": [
+    {
+     "s": [
+      0.4,
+      8.0
+     ],
+     "out": 0.8,
+     "y": [
+      2.6,
+      2.85
+     ]
+    }
+   ],
+   "railings": [
+    {
+     "s": [
+      0.45,
+      7.95
+     ],
+     "out": 0.74,
+     "y": [
+      2.85,
+      3.78
+     ],
+     "ends": [
+      "start",
+      "end"
+     ]
+    }
+   ],
+   "penthouse": {
+    "s": [
+     1.8,
+     6.4
+    ],
+    "depth": [
+     2.5,
+     6.0
+    ],
+    "top": 8.0
+   }
+  }
+ ],
+ "terrace": {
+  "building": "6364801UF1366S_part2",
+  "evidence": [
+   "IMG_2643.jpg",
+   "IMG_3034.jpg",
+   "IMG_2642.jpg"
+  ],
+  "note": "One-storey corner behind walls 73 and 74 with a terrace on top; the main block's side wall starts at footprint corner 0 and runs parallel to wall 73.",
+  "width": 4.4,
+  "depth": 1.97,
+  "floor": 2.85,
+  "sideWall": {
+   "to": 3.65,
+   "top": 6.5,
+   "openings": [
+    {
+     "s": [
+      1.5,
+      2.8
+     ],
+     "foot": 2.85,
+     "spring": 4.6,
+     "crown": 4.78,
+     "kind": "half",
+     "leaves": 2
+    }
+   ],
+   "hoods": [
+    {
+     "s": [
+      1.25,
+      3.15
+     ],
+     "y": 4.88,
+     "h": 0.4
+    }
+   ]
+  },
+  "stair": {
+   "s": [
+    3.68,
+    4.36
+   ],
+   "out": [
+    1.35,
+    -1.75
+   ],
+   "y": [
+    2.85,
+    6.05
+   ]
+  },
+  "backBlock": {
+   "to": 8.6,
+   "depth": 5,
+   "top": 6.6
+  }
+ },
+ "turret": {
+  "building": "6364801UF1366S_part2",
+  "evidence": [
+   "IMG_3034.jpg",
+   "IMG_2644.jpg",
+   "IMG_2350.jpg",
+   "IMG_2643.jpg"
+  ],
+  "centre": [
+   -68.74,
+   186.14
+  ],
+  "radius": 2.245,
+  "columns": [
+   -114,
+   -154,
+   166,
+   126,
+   86,
+   46
+  ],
+  "upper": {
+   "foot": 3.2,
+   "spring": 4.85,
+   "crown": 5.05
+  },
+  "lower": {
+   "foot": 0.12,
+   "spring": 2.2,
+   "crown": 2.42
+  },
+  "wallTop": 5.45,
+  "eave": [
+   2.62,
+   5.36
+  ],
+  "apex": 6.8
+ },
+ "planting": [
+  {
+   "id": "west-gate-hedge-sea",
+   "kind": "hedge",
+   "building": "6263501UF1366S_part1",
+   "edge": 30,
+   "s": [
+    2.98,
+    4.2
+   ],
+   "out": [
+    0.55,
+    2.8
+   ],
+   "height": 1.35,
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2642.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "west-gate-hedge-north",
+   "kind": "hedge",
+   "building": "6263501UF1366S_part1",
+   "edge": 30,
+   "s": [
+    -0.95,
+    0.25
+   ],
+   "out": [
+    1.75,
+    3.1
+   ],
+   "height": 1.35,
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2642.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "west-terrace-hedge",
+   "kind": "hedge",
+   "building": "6263501UF1366S_part1",
+   "edge": 25,
+   "s": [
+    3.3,
+    6.3
+   ],
+   "out": [
+    2.0,
+    2.7
+   ],
+   "height": 1.3,
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "west-north-hedge",
+   "kind": "hedge",
+   "building": "6263501UF1366S_part1",
+   "edge": 23,
+   "s": [
+    3.6,
+    7.6
+   ],
+   "out": [
+    2.0,
+    2.7
+   ],
+   "height": 1.2,
+   "evidence": [
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "west-round-shrub",
+   "kind": "shrub",
+   "building": "6263501UF1366S_part1",
+   "edge": 32,
+   "s": [
+    3.55,
+    4.4
+   ],
+   "out": [
+    0.35,
+    1.15
+   ],
+   "height": 1.1,
+   "evidence": [
+    "IMG_2645.jpg"
+   ]
+  },
+  {
+   "id": "west-strap-leaves",
+   "kind": "shrub",
+   "building": "6263501UF1366S_part1",
+   "edge": 32,
+   "s": [
+    1.9,
+    2.85
+   ],
+   "out": [
+    0.45,
+    1.1
+   ],
+   "height": 0.55,
+   "evidence": [
+    "IMG_2645.jpg"
+   ]
+  },
+  {
+   "id": "west-tall-shrub",
+   "kind": "shrub",
+   "building": "6263501UF1366S_part1",
+   "edge": 32,
+   "s": [
+    0.1,
+    1.2
+   ],
+   "out": [
+    0.35,
+    1.1
+   ],
+   "height": 1.3,
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg"
+   ]
+  },
+  {
+   "id": "west-balcony-climber",
+   "kind": "climber",
+   "building": "6263501UF1366S_part1",
+   "edge": 23,
+   "s": [
+    7.75,
+    8.55
+   ],
+   "out": 0.5,
+   "foot": 0,
+   "height": 3.5,
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "east-corner-hedge",
+   "kind": "hedge",
+   "building": "6364801UF1366S_part2",
+   "edge": 0,
+   "s": [
+    -3.2,
+    0.4
+   ],
+   "out": [
+    2.0,
+    2.9
+   ],
+   "height": 1.15,
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "east-middle-hedge",
+   "kind": "hedge",
+   "building": "6364801UF1366S_part2",
+   "edge": 0,
+   "s": [
+    3.6,
+    5.9
+   ],
+   "out": [
+    1.7,
+    2.4
+   ],
+   "height": 1.0,
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2642.jpg"
+   ]
+  },
+  {
+   "id": "east-loggia-hedge",
+   "kind": "hedge",
+   "building": "6364801UF1366S_part2",
+   "edge": 2,
+   "s": [
+    0.2,
+    3.9
+   ],
+   "out": [
+    1.9,
+    2.6
+   ],
+   "height": 1.0,
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "east-north-hedge",
+   "kind": "hedge",
+   "building": "6364801UF1366S_part2",
+   "edge": 4,
+   "s": [
+    0.6,
+    4.6
+   ],
+   "out": [
+    1.7,
+    2.4
+   ],
+   "height": 1.0,
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "east-corner-climber",
+   "kind": "climber",
+   "building": "6364801UF1366S_part2",
+   "edge": 0,
+   "s": [
+    -0.1,
+    1.15
+   ],
+   "out": 0,
+   "foot": 0,
+   "height": 3.1,
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "east-middle-climber",
+   "kind": "climber",
+   "building": "6364801UF1366S_part2",
+   "edge": 0,
+   "s": [
+    4.35,
+    5.7
+   ],
+   "out": 0.02,
+   "foot": 0,
+   "height": 3.7,
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "east-loggia-climber",
+   "kind": "climber",
+   "building": "6364801UF1366S_part2",
+   "edge": 0,
+   "s": [
+    8.3,
+    9.5
+   ],
+   "out": 0.02,
+   "foot": 0,
+   "height": 3.4,
+   "evidence": [
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "turret-bougainvillea",
+   "kind": "climber",
+   "building": "6364801UF1366S_part2",
+   "edge": 72,
+   "s": [
+    0,
+    1.05
+   ],
+   "out": 0.06,
+   "foot": 0,
+   "height": 4.4,
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2642.jpg"
+   ],
+   "flower": "#93206f"
+  },
+  {
+   "id": "turret-shrub-west",
+   "kind": "shrub",
+   "building": "6364801UF1366S_part2",
+   "edge": 73,
+   "s": [
+    1.6,
+    3.4
+   ],
+   "out": [
+    2.6,
+    3.9
+   ],
+   "height": 1.0,
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2643.jpg"
+   ]
+  },
+  {
+   "id": "turret-shrub-middle",
+   "kind": "shrub",
+   "building": "6364801UF1366S_part2",
+   "edge": 73,
+   "s": [
+    -0.4,
+    1.4
+   ],
+   "out": [
+    2.3,
+    3.6
+   ],
+   "height": 1.15,
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2643.jpg"
+   ],
+   "flower": "#c8402e"
+  },
+  {
+   "id": "north-row-climber",
+   "kind": "climber",
+   "building": "6264601UF1366S_part1",
+   "edge": 12,
+   "s": [
+    4.0,
+    5.0
+   ],
+   "out": 0.02,
+   "foot": 0,
+   "height": 4.2,
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "north-row-bougainvillea",
+   "kind": "climber",
+   "building": "6264601UF1366S_part1",
+   "edge": 10,
+   "s": [
+    7.4,
+    8.4
+   ],
+   "out": 0.02,
+   "foot": 0,
+   "height": 3.6,
+   "evidence": [
+    "IMG_2349.jpg"
+   ],
+   "flower": "#93206f"
+  }
+ ],
+ "cactus": {
+  "id": "east-candelabra",
+  "at": [
+   -75.05,
+   191.2
+  ],
+  "height": 4.3,
+  "spread": 3.4,
+  "evidence": [
+   "IMG_3034.jpg",
+   "IMG_2642.jpg",
+   "IMG_2643.jpg"
+  ],
+  "note": "Position from crossing IMG_3034 and IMG_2642."
+ },
+ "planters": {
+  "id": "east-white-planters",
+  "building": "6364801UF1366S_part2",
+  "edge": 0,
+  "s": [
+   [
+    0.65,
+    1.55
+   ],
+   [
+    1.65,
+    2.55
+   ],
+   [
+    2.65,
+    3.55
+   ]
+  ],
+  "out": [
+   2.7,
+   3.1
+  ],
+  "height": 0.42,
+  "evidence": [
+   "IMG_3034.jpg"
+  ]
+ }
+}
