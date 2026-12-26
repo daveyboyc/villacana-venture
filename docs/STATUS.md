@@ -71,5 +71,6 @@ new branch from `main` rather than merging the old one, check it against the pho
 - How often the coordinator should run. Run 1 suggests one piece a day at most.
 - GitHub does not run `npm run test:layout`, so a fault it catches reached `main` with every check green (#504). Add it?
 - 65 tasks in `data/build_queue.json` say "in progress". Those with no open branch or pull request should go back to open.
-- The live site publishes only when `gh-pages` is quiet: every preview push cancels the publish in progress. With several
-  sessions pushing on 25 December it ran about 20 minutes behind. More builders will make this worse.
+- Every push to `gh-pages` now waits while a live-site update is publishing (`scripts/gh_pages_wait.py`), so previews no
+  longer cancel it. A publish still takes about five minutes because the branch is 2.6 GB: each preview is a full 330 MB copy
+  of the site. Closing the old pull requests above would remove theirs.

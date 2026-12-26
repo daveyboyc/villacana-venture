@@ -5,11 +5,16 @@
 # first, take its version of the site, make this run's change again on top of that, and push again.
 # Never force-pushes, so no run can wipe out another's.
 #
+# Each push also cancels the publish in progress, so gh_pages_wait.py first lets a live-site update finish.
+#
 # Usage, inside the gh-pages checkout: publish_gh_pages <branch> "<commit message>" <function making the change>
 publish_gh_pages() {
   local branch="$1" message="$2" change="$3"
   local attempts="${GH_PAGES_ATTEMPTS:-10}" attempt
+  local scripts
+  scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
   for ((attempt = 1; ; attempt++)); do
+    python3 "$scripts/gh_pages_wait.py" "$branch"
     "$change"
     git add -A
     if git diff --staged --quiet; then
