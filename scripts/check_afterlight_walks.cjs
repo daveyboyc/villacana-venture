@@ -27,7 +27,7 @@ function freePort() {
 function run(file, env) {
   return new Promise((resolve) => {
     const child = spawn(process.execPath, [path.join(__dirname, file)], { cwd: root, env, stdio: "inherit" });
-    const limit = setTimeout(() => child.kill("SIGKILL"), 8 * 60_000);
+    const limit = setTimeout(() => child.kill("SIGKILL"), 15 * 60_000);
     child.on("error", () => { clearTimeout(limit); resolve(false); });
     child.on("exit", (code) => { clearTimeout(limit); resolve(code === 0); });
   });

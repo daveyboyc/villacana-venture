@@ -10,8 +10,9 @@ const out = process.argv[2];
     args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
   });
   try {
-    const page = await browser.newPage({ viewport: { width: 420, height: 260 }, deviceScaleFactor: 1 });
-    page.setDefaultTimeout(90000);
+    const page = await browser.newPage({ viewport: { width: 240, height: 150 }, deviceScaleFactor: 1 });
+    // Without a graphics card the first frames of an area can take 20 s each. The walk needs frames, not seconds.
+    page.setDefaultTimeout(240000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => m.type() === "error" && !/404/.test(m.text()) && errors.push(m.text().slice(0, 600)));
