@@ -27,7 +27,6 @@ import {
 } from "./site";
 import type { Mats } from "./materials";
 import { mergeGeoms } from "./foliage";
-import { G } from "../render/globals";
 import { pilotMaterial } from "../render/materials/common";
 
 /** Smooth turned iron parts (lantern caps, finials, chain links) collected while building, merged at the end. */
@@ -350,16 +349,8 @@ function reja(B: Builders, box: Box6, uc: number, w: number, y0: number, y1: num
   box(B.terra, uc - hw - 0.05, uc + hw + 0.05, 0, depth + 0.05, y0 - 0.1, y0 - 0.03);
 }
 
-/** Water-stain sources (x, z, top y, half width) collected while building; the nearest go to the stucco shader. */
-let STAINS: [number, number, number, number][] = [];
-function stainAt(box: Box6, uc: number, y: number, hw: number): void {
-  const cap = { obox: (cx: number, cz: number, _ux: number, _uz: number, _lu: number, _lv: number, y0: number) => STAINS.push([cx, cz, y0, hw]) };
-  box(cap as unknown as MeshBuilder, uc - 0.01, uc + 0.01, 0, 0.002, y, y + 0.01);
-}
-
 function windowUnit(B: Builders, box: Box6, uc: number, w: number, y0: number, y1: number): void {
   const hw = w / 2;
-  stainAt(box, uc, y0 - 0.11, hw + 0.08);
   const rv = 0.17; // reveal depth: the glass sits this far behind the face of the surround
   box(B.glass, uc - hw, uc + hw, -0.02, 0.006, y0, y1);
   // deep painted reveal (jambs and head) standing proud of the wall
@@ -410,7 +401,6 @@ function door(B: Builders, box: Box6, uc: number, w: number, rng: Rng): void {
   // wall postbox on alternate doors
   if (rng() < 0.55) {
     box(B.ironG, uc + hw + 0.3, uc + hw + 0.58, 0, 0.1, 1.0, 1.32);
-    stainAt(box, uc + hw + 0.44, 1.0, 0.13);
     box(B.ironB, uc + hw + 0.34, uc + hw + 0.54, 0.1, 0.106, 1.24, 1.26);
   }
 }
@@ -876,7 +866,6 @@ export function buildArchitecture(M: Mats): Architecture {
   const signs: Architecture["signs"] = [];
   IRON_SMOOTH = [];
   TILE_MOUTHS = [];
-  STAINS = [];
 
   // 1. Registry masses minus the clearance buffers.
   const buffers = clipBuffers();
@@ -973,7 +962,7 @@ export function buildArchitecture(M: Mats): Architecture {
         // foliage stream. Discard only the geometry covered by the W1 front.
         const w1Replaced = replaceFront(mx,mz);
         const undo = w1Replaced || claimed ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
-          IRON_SMOOTH,TILE_MOUTHS,lanterns,STAINS]) : undefined;
+          IRON_SMOOTH,TILE_MOUTHS,lanterns]) : undefined;
         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
         // how deep the house runs behind this wall (for the roof pitch)
         let depth = 0.2;
@@ -2270,14 +2259,6 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
     m.castShadow = true;
     m.receiveShadow = true;
     group.add(m);
-  }
-  {
-    // the 24 stain sources nearest the covered walkway and Calle Miguel (the hero corridors)
-    const [wx, wz] = toWorld(WALK, WALK_LEN / 2, 0);
-    const [mx, mz] = toWorld(MIGUEL, MIGUEL_LEN / 2, 0);
-    const d = (s: [number, number, number, number]) => Math.min(Math.hypot(s[0] - wx, s[1] - wz), Math.hypot(s[0] - mx, s[1] - mz));
-    const pick = STAINS.slice().sort((a, b) => d(a) - d(b)).slice(0, 24);
-    G.uStains.value.forEach((v, i) => (pick[i] ? v.set(pick[i][0], pick[i][1], pick[i][2], pick[i][3]) : v.set(0, 0, 0, 0)));
   }
   return { group, masses, lanterns, climbers, beds, signs, bulbs };
 }
