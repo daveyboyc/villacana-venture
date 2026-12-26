@@ -9,7 +9,8 @@ Updated 25 December 2026. The coordinator is not scheduled yet.
 |---|---|---|---|
 | Elena tunnel in the 3D model | elena | its own session | With a verifier |
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
-| Triangular lawn, north path and its hedge | middle-pool | branch `claude/middle-pool-north-path-1798240358` | With a verifier |
+| Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
+| Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | branch `claude/middle-pool-duplicate-wall-1798243985` | With a verifier |
 | House fronts on blank blocks, Afterlight | eva, seaward-lanes, paseo | #494 | Open |
 | Path between the junction lawns | elena, cervantes | branch `claude/charming-hopper-4e63jr` | Approved with notes; placement check red |
 | Approval for measured heights | checks | branch `claude/height-approval` | Draft, no tests yet; the path above waits for it |

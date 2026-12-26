@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 726,
+  "features": 727,
   "photosCitedByModel": 313,
-  "modelFeaturesWithPhotoCitations": 441
+  "modelFeaturesWithPhotoCitations": 442
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -5485,6 +5485,7 @@
    ],
    "citedBy": [
     "raised_terraces.json:middle-pool-north-terrace",
+    "raised_terraces.json:middle-pool-curved-hedge-patio",
     "ground_plan_middle_pool.json:middle-pool-north-lawn",
     "ground_plan_middle_pool.json:middle-pool-north-path",
     "ground_plan_middle_pool.json:middle-pool-north-garden",

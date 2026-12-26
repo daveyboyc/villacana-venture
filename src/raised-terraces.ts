@@ -28,7 +28,8 @@ export type RaisedTerrace = {
   evidence: string[]; trust: string;
 };
 
-export const raisedTerraces = data.terraces as unknown as RaisedTerrace[];
+// A `retired` record is a tombstone (docs/PLACEMENT_VERIFICATION.md): not drawn, not solid, not on the map.
+export const raisedTerraces = data.terraces.filter((t) => !("retired" in t)) as unknown as RaisedTerrace[];
 /** The same small lift the reference ground gives everywhere off the roads (boundaries.ts). */
 const GROUND = 0.06;
 const PLAYER = 0.42;

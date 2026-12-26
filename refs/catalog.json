@@ -5446,6 +5446,7 @@
   },
   "citedBy": [
    "raised_terraces.json:middle-pool-north-terrace",
+   "raised_terraces.json:middle-pool-curved-hedge-patio",
    "ground_plan_middle_pool.json:middle-pool-north-lawn",
    "ground_plan_middle_pool.json:middle-pool-north-path",
    "ground_plan_middle_pool.json:middle-pool-north-garden",
@@ -9153,8 +9154,8 @@
   "looksAtFeatures": [
    "ground_plan_middle_pool.json:middle-pool-north-garden",
    "backdrop.json:aerial-trees",
-   "ground_plan_middle_pool.json:middle-pool-north-path",
-   "ground_plan_middle_pool.json:middle-pool-north-lawn"
+   "raised_terraces.json:middle-pool-curved-hedge-patio",
+   "ground_plan_middle_pool.json:middle-pool-north-path"
   ]
  },
  {

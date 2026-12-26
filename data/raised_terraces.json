@@ -341,6 +341,45 @@
     "ground": "survey"
    },
   {
+    "id": "middle-pool-curved-hedge-patio",
+    "name": "Middle pool · short uncertain curved hedge patio",
+    "area": "middle-pool",
+    "survey": "middle-pool-patio-beds",
+    "walkable": false,
+    "base": [-125.0, 81.3],
+    "rise": 0.2,
+    "floor": "crazy-paving",
+    "face": {"finish": "render", "thickness": 0.18, "height": 0.4, "coping": {"height": 0.035, "overhang": 0.015}},
+    "outline": [
+     [-125.0, 81.3],
+     [-123.8, 81.1],
+     [-122.7, 80.7],
+     [-121.65, 80.15],
+     [-120.8, 79.55],
+     [-121.7, 78.3],
+     [-125.35, 79.8]
+    ],
+    "edges": [
+     {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"},
+     {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"},
+     {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"},
+     {"kind": "face", "note": "Photo-supported visible face; curvature and exact extent estimated"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"},
+     {"kind": "end", "note": "Untraced floor cut end, not a photographed enclosing wall"}
+    ],
+    "openings": [],
+    "planting": {"edges": [0, 1, 2, 3], "inset": 0.55, "kind": "hedge"},
+    "evidence": ["IMG_2341.jpg"],
+    "trust": "Photo-supported: low curving white rendered hedge wall with patio/grass behind at about the bed top. Estimated: +0.2 m floor within low-confidence survey 0.1-0.3 m, 0.4 m wall top within visible 0.35-0.45 m range and only 4.6 m of curved face. Placement in the north-east courtyard is uncertain (about +-4 m): the IMG_2341 camera GPS is +-47 m and cannot locate this wall; north-row fronts, heading and aerial path/lawn band only suggest this position. Untraced back/ends are plain bounded floor cuts, not a long continuous boundary, and this fragment does not establish a connection to the north patio. No access inferred.",
+    "ground": "survey",
+    "retired": {
+     "date": "2026-12-26", "author": "claude-code/middle-pool-builder",
+     "why": "A second copy of the north patio's own wall. IMG_2341 shows that wall and its hedge from close by: the two feathery trees, bougainvillea and patio chairs behind it are the ones behind the white wall in IMG_2505 and IMG_2679. IMG_2193 and IMG_2194 show open lawn where this copy stood.",
+     "by": ["raised_terraces.json:middle-pool-north-terrace"]
+    }
+   },
+   {
     "id": "middle-pool-sw-hedge-bed",
     "name": "Middle pool · walled hedge beside the south-west ramp",
     "area": "middle-pool",

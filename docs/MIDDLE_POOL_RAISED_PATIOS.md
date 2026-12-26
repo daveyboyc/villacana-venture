@@ -14,7 +14,7 @@ raised-terrace geometry, blueprint, collision and Details planting.
 - IMG_2341 shows the north patio's own white wall and hedge from close by: the same two feathery trees,
   bougainvillea and patio chairs stand behind that wall in IMG_2505 and IMG_2679. Its camera pin is ±47 m, so until
   26 December 2026 it was built a second time as a "short curved hedge patio" near (-123, 80). IMG_2193 and IMG_2194
-  show lawn there, and the duplicate is removed.
+  show lawn there. The copy is marked `retired`: its record stays, and nothing draws it.
 
 North patio position follows the aerial gap between the unchanged north-row
 registry front and the middle-pool deck. The southwest bed stood in the triangular
