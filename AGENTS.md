@@ -1,6 +1,19 @@
 # Villacana project direction
 
-## Current focus (Dave, 2026-11-10; structure first 2026-11-16)
+## Current focus: Afterlight, area by area (Dave, 2026-12-26)
+
+Dave: *"base has enough of a 'base' already and the remaining parts can be fixed when we get to afterlight version"*.
+**Build in Afterlight** (`src/pilot/`, `/afterlight`), one area at a time, up to the Calle Elena standard
+(`docs/ELENA_STANDARD.md`). The 3D model (`/base`) supplies positions, outlines and levels. Correct it only where the area
+being built in Afterlight needs it: put the shape in `data/`, have both read it, and do both in the same piece. Do not start
+work that only shows in Base.
+
+- A piece is done when it can be seen on the live `/afterlight` from eye level. Send Dave a link that opens on it.
+- Every Afterlight PR goes to `main`. Nothing merged into `pilot/afterlight-villacana` reaches the live site.
+- Where the sections below say to finish the model first, or judge work only in Inspect, this section wins. They still apply
+  to any change made to the model, as do the placement rules, evidence rules and merging rules.
+
+## Working on the 3D model (Dave, 2026-11-10; structure first 2026-11-16)
 
 The work is a 3D model with detailed assets, matched to the map and the reference
 photos, and judged in **Inspect**. Walk is not being worked on. Do not build or
@@ -46,11 +59,10 @@ Zone A's verifier caught, and run at most three pairs at once.
 **Calle Elena is the standard for the whole map (Dave, 2026-12-25; replaces #487's note).** Every area is to
 look as complete as Calle Elena, its tunnel and the Cervantes junction do in the original Afterlight
 (`pilot.html?cam=H1`). Read `docs/ELENA_STANDARD.md` before any area work: it has the views to match, what the
-3D model must hold, the order of areas and the instructions for builders and verifiers. The work now is building
-out the 3D model, area by area, in preparation. Finish an area in the original Afterlight (`src/pilot/`) only once
-the model is ready there. The photos stay the evidence; do not copy Elena's features to other places. Shapes,
+3D model must hold, the order of areas and the instructions for builders and verifiers. The work now is Afterlight
+itself, area by area (see Current focus). The photos stay the evidence; do not copy Elena's features to other places. Shapes,
 levels and positions stay in the model's `data/` files and follow the placement rules below. Walls stay clean and
-white, as photographed. Inspect's **Afterlight** view stays the last look at the model. Visitors are not sent to
+white, as photographed. Inspect's **Afterlight** view is the last look at a model change; `/afterlight` is the last look at an area. Visitors are not sent to
 the shared page (`shared.html`).
 
 **Two links (Dave, 2026-12-25).** Give people `/afterlight` (the walkthrough) and `/base` (the 3D model), which are

@@ -4798,6 +4798,7 @@
      "backdrop.json:aerial-trees",
      "pool_decks.json:north-deck",
      "raised_terraces.json:north-pool-north-patios",
+     "raised_terraces.json:north-pool-gateway-patio",
      "ground_plan_north_pool.json:north-pool-lawn",
      "ground_plan_north_pool.json:north-pool-lawn-path",
      "ground_plan_north_pool.json:calle-isabel-crazy-paving",
@@ -6124,6 +6125,8 @@
     ],
     "citedBy": [
      "raised_terraces.json:north-pool-north-patios",
+     "raised_terraces.json:north-pool-gateway-patio",
+     "ground_plan_north_pool.json:north-pool-patio-front-paving",
      "plain_fronts.json:north-pool-station-row",
      "plain_fronts.json:north-pool-station-near",
      "plain_fronts.json:north-pool-station-parapet",
@@ -24827,7 +24830,8 @@
      "elena_north.json:elena-north-patio-east",
      "elena_north.json:elena-north-patio-divider",
      "elena_north.json:elena-north-planter-west",
-     "elena_north.json:elena-north-visible-patio-floor"
+     "elena_north.json:elena-north-visible-patio-floor",
+     "ground_plan_north_pool.json:elena-gateway-approach-paving"
     ],
     "geometryReview": "observed; geometry comparison pending",
     "camera": {
@@ -78316,7 +78320,14 @@
       "angleOffset": 27.6
      }
     ],
-    "citedBy": [],
+    "citedBy": [
+     "raised_terraces.json:north-pool-gateway-patio",
+     "plain_fronts.json:elena-gateway-bay",
+     "north_pool_frontages.json:station-folded-parasol",
+     "north_pool_frontages.json:gateway-patio-climber",
+     "north_pool_frontages.json:gateway-patio-door-east",
+     "north_pool_frontages.json:gateway-patio-door-west"
+    ],
     "geometryReview": "No recorded photo-to-model comparison",
     "camera": {
      "x": -185.3,
@@ -78564,7 +78575,18 @@
       "angleOffset": 11.6
      }
     ],
-    "citedBy": [],
+    "citedBy": [
+     "raised_terraces.json:north-pool-gateway-patio",
+     "raised_terraces.json:north-pool-gateway-planter",
+     "ground_plan_north_pool.json:north-pool-lawn",
+     "ground_plan_north_pool.json:elena-gateway-approach-paving",
+     "ground_plan_north_pool.json:north-pool-patio-front-paving",
+     "plain_fronts.json:elena-gateway-bay",
+     "north_pool_frontages.json:station-folded-parasol",
+     "north_pool_frontages.json:gateway-patio-door-east",
+     "north_pool_frontages.json:gateway-patio-door-west",
+     "north_pool_frontages.json:np-bollard-east"
+    ],
     "geometryReview": "No recorded photo-to-model comparison",
     "camera": {
      "x": -167.4,
@@ -78823,7 +78845,15 @@
       "angleOffset": 34.0
      }
     ],
-    "citedBy": [],
+    "citedBy": [
+     "raised_terraces.json:north-pool-gateway-patio",
+     "raised_terraces.json:north-pool-gateway-planter",
+     "ground_plan_north_pool.json:elena-gateway-approach-paving",
+     "ground_plan_north_pool.json:north-pool-patio-front-paving",
+     "north_pool_frontages.json:gateway-patio-climber",
+     "north_pool_frontages.json:gateway-patio-door-east",
+     "north_pool_frontages.json:np-bollard-east"
+    ],
     "geometryReview": "No recorded photo-to-model comparison",
     "camera": {
      "x": -162.9,
