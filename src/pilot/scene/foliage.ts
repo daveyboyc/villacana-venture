@@ -2018,12 +2018,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     leafBall(-134.95-i*0.2,1.37,98.66+i*0.12,0.235,80,1,leafS,0.08,
       {col:()=>new THREE.Color(0.71,0.024,0.04),frac:0.09,sc:flowerS,size:0.055});
   }
+  // The traced north hedge (areas/MP1/northGarden.ts) replaces these two; they still use up their random draws.
+  const oldNorthHedge = discardPlant();
   hedgeRow(-135.95,83.3,-125,82.1,1.15,0.65);
   hedgeRow(-124.9,82.1,-118.3,83.5,1.14,0.69);
+  oldNorthHedge();
   hedgeRow(-118.2,86.22,-117.1,93.57,1.04,0.85);
   hedgeRow(-118.6,94.7,-127.7,100.67,0.87,0.62,0.74);
   // Bird of paradise, garden beds and the palms behind the far patios.
-  for (const [x,z] of [[-123.85,82.46],[-121.22,82.97],[-118.35,87.51],[-118.17,88.23]]) strelitzia(x,z,2.38);
+  for (const [x,z] of [[-123.85,81.3],[-121.22,81.9],[-118.35,87.51],[-118.17,88.23]]) strelitzia(x,z,2.38);
 
   // Continue the gardens beyond the eastern gate and the Eva sightline.
   tree(-112.4,84.9,5.7,3.3,false);
