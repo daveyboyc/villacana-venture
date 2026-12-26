@@ -68,6 +68,8 @@ Afterlight has no raised patio yet, so it leaves out the paving at the patio's f
 The second round's smooth planter put the patio's last edge exactly along the side of the steps, so the floor's outline ran out to
 the corner and straight back, and the floor was drawn over the steps. `floorRing` in `src/raised-terraces.ts` now drops such
 a spike, and `scripts/test_layout_browser.cjs` fails if a terrace floor covers its steps.
+The planter's soil sat 3.4 cm below the patio floor and showed the old ground between them; it is now level with the floor, and
+its wall's top has not moved. `compare-steps.jpg`: second round, then now.
 
 ## Ground under the patio
 
