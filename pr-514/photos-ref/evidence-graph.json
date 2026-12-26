@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 736,
+  "features": 738,
   "photosCitedByModel": 333,
-  "modelFeaturesWithPhotoCitations": 451
+  "modelFeaturesWithPhotoCitations": 453
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -4883,7 +4883,8 @@
     "IMG_2193.jpg",
     "IMG_2194.jpg",
     "IMG_2714.jpg",
-    "IMG_2331.jpg"
+    "IMG_2331.jpg",
+    "IMG_2341.jpg"
    ]
   },
   {
@@ -6151,6 +6152,32 @@
    "evidence": [
     "IMG_2331.jpg",
     "IMG_2714.jpg",
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg",
+    "IMG_2193.jpg",
+    "IMG_2194.jpg"
+   ]
+  },
+  {
+   "id": "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "name": "Middle pool: lawn in front of the north row",
+   "kind": "reference feature",
+   "source": "Open lawn from the hedge and low white wall to the tiled patios, and across to the corner house (IMG_2505, IMG_2679, IMG_2194). Its extent is read off the aerial, about 0.5 m.",
+   "evidence": [
+    "IMG_2505.jpg",
+    "IMG_2679.jpg",
+    "IMG_2341.jpg",
+    "IMG_2193.jpg",
+    "IMG_2194.jpg"
+   ]
+  },
+  {
+   "id": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
+   "name": "Middle pool: tiled patios against the north row",
+   "kind": "reference feature",
+   "source": "Terracotta patios flush with the lawn, against the house fronts (IMG_2505, IMG_2679, IMG_2194). The aerial shows one pale paved strip about 2.5-3 m deep along the whole front; hedges divide it between neighbours in the photos and are not built here yet.",
+   "evidence": [
     "IMG_2505.jpg",
     "IMG_2679.jpg",
     "IMG_2341.jpg",
@@ -12261,6 +12288,18 @@
    "visualValidation": "not established by citation"
   },
   {
+   "from": "photo:IMG_2193.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2193.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2194.jpg",
    "to": "street:silvia-north",
    "relation": "camera-nearby",
@@ -12294,6 +12333,18 @@
   {
    "from": "photo:IMG_2194.jpg",
    "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2194.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2194.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -17984,6 +18035,12 @@
   },
   {
    "from": "photo:IMG_2341.jpg",
+   "to": "raised_terraces.json:middle-pool-north-terrace",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2341.jpg",
    "to": "raised_terraces.json:middle-pool-curved-hedge-patio",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -17997,6 +18054,18 @@
   {
    "from": "photo:IMG_2341.jpg",
    "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2341.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2341.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -21264,6 +21333,18 @@
   {
    "from": "photo:IMG_2505.jpg",
    "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2505.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2505.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -25731,6 +25812,18 @@
   {
    "from": "photo:IMG_2679.jpg",
    "to": "ground_plan_middle_pool.json:middle-pool-north-path",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2679.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-garden",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2679.jpg",
+   "to": "ground_plan_middle_pool.json:middle-pool-north-front-patio",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
