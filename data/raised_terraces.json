@@ -376,7 +376,13 @@
     "retired": {
      "date": "2026-12-26", "author": "claude-code/middle-pool-builder",
      "why": "A second copy of the north patio's own wall. IMG_2341 shows that wall and its hedge from close by: the two feathery trees, bougainvillea and patio chairs behind it are the ones behind the white wall in IMG_2505 and IMG_2679. IMG_2505 and IMG_2679 look across the spot where this copy stood and show open mown lawn.",
-     "by": ["raised_terraces.json:middle-pool-north-terrace"]
+     "by": ["raised_terraces.json:middle-pool-north-terrace"],
+     "review": {
+      "reviewer": "middle-pool-verifier-511", "decision": "approved", "date": "2026-12-26",
+      "sourcesInspected": ["IMG_2341.jpg", "IMG_2505.jpg", "IMG_2679.jpg", "IMG_2193.jpg", "IMG_2194.jpg", "IMG_2714.jpg", "IMG_2331.jpg"],
+      "snapshot": "86c4e27d6ffaa060047ae4c8b0b3055c6c29eee8bf4f9ebd12bd1c9125cdfcbb",
+      "findings": {"path": "docs/reviews/middle-pool-north-garden/findings.md", "sha256": "259a29b814212a29ecbb0c79544cab2046cd5655b1c19b0ca3ea9311f8aa1955"}
+     }
     }
    },
    {
