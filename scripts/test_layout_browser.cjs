@@ -46,7 +46,7 @@ const path = require("node:path");
       { middlePoolRings, middlePoolPlanter, middleGatewayFrame },
       { middleSwRings, middleSwAt },
       { middleSouthRings, middleSouthAt, middleSouthRect, addMiddleSouthGate, outsideMiddleSouthForecourt },
-      { raisedTerraces, raisedTerraceRings, raisedTerraceGroundOffset, terraceStairs, terraceFloorY },
+      { raisedTerraces, raisedTerraceRings, floorRing, raisedTerraceGroundOffset, terraceStairs, terraceFloorY },
     ] = await Promise.all([
       import("/src/player.ts"),
       import("/src/geom.ts"),
@@ -232,8 +232,19 @@ const path = require("node:path");
         if (t.walkable || t.openings.length || raisedTerraceGroundOffset(...c) !== 0) throw Error(t.id + ': inferred private access or changed public ground');
       }
       const floor = terraceFloorY(t) + 0.06, settle = () => { for (let i = 0; i < 120; i++) player.update(1 / 120, input, world, 0); };
+      // The floor is filled only up to the head of each flight, never over its treads.
+      const floorShape = new THREE.ShapeGeometry(new THREE.Shape(floorRing(t).map(([x, z]) => new THREE.Vector2(x, -z)))), fp = floorShape.getAttribute("position"), fi = floorShape.index;
+      const overFloor = (x, z) => {
+        for (let i = 0; i < fi.count; i += 3) {
+          const [a, b, c] = [0, 1, 2].map((k) => [fp.getX(fi.getX(i + k)), -fp.getY(fi.getX(i + k))]), side = (p, q) => (q[0] - p[0]) * (z - p[1]) - (q[1] - p[1]) * (x - p[0]);
+          const s = [side(a, b), side(b, c), side(c, a)];
+          if (s.every((v) => v > 1e-6) || s.every((v) => v < -1e-6)) return true;
+        }
+        return false;
+      };
       for (const f of terraceStairs(t)) {
         const at = (d, c = 0) => [f.foot[0] + f.up[0] * d + f.right[0] * c, f.foot[1] + f.up[1] * d + f.right[1] * c];
+        for (let d = 0.05; d < f.run; d += 0.05) for (const c of [-0.4, -0.2, 0, 0.2, 0.4]) if (overFloor(...at(d, c * f.width))) throw Error(f.opening.id + ": the terrace floor is drawn over the steps");
         const heights = [];
         for (let d = -0.6; d <= f.run + 0.6; d += 0.05) heights.push(world.groundHeight(...at(d)));
         const jumps = heights.slice(1).map((h, i) => h - heights[i]).filter((j) => Math.abs(j) > 0.02);
