@@ -99,7 +99,7 @@ function northGardenFittings(M: Mats, group: THREE.Group, obstacles: Props["obst
   };
 
   // IMG_2363, 2207 and 3169: flanged dark post and a pale rounded diffuser.
-  // Keep the shared east-edge anchor. The cap only reflects the scene light.
+  // The cap only reflects the scene light.
   const post = frontages.bollards.find(b => b.id === "np-bollard-east")!;
   const body = lathe([
     [.12,-.015],[.12,.025],[.115,.033],[.1,.033],[.096,.052],
@@ -108,7 +108,11 @@ function northGardenFittings(M: Mats, group: THREE.Group, obstacles: Props["obst
   const cap = lathe([
     [.08,.312],[.08,.465],[.077,.49],[.066,.512],[.048,.528],[.026,.537],[0,.54],
   ], 24);
-  fit(post.id, post.at[0], post.at[1], .12,
+  // Afterlight's stone extends .36 m beyond the .75 m lane half-width
+  // (surfaces.ts). An estimated .191 m east of the shared anchor puts the
+  // centre 1.331 m off the lane axis, leaving .10 m of grass past the foot.
+  const eastOffset = .191;
+  fit(post.id, post.at[0] + eastOffset, post.at[1], .12,
     new THREE.Mesh(body, M.ironGreen), new THREE.Mesh(cap, M.ceramicWhite));
 
   // IMG_3169: daylight under the basket, long supporting slats, a narrow
