@@ -361,6 +361,9 @@ function record(views,profiles,findings,browser,out,dir) {
     recordedAt:new Date().toISOString(),
     captureDir:path.relative(path.dirname(out),dir),viewport:desktop,dpr:1,
     physicalPhone:{status:'untested',proposed:'iPhone 13 Safari'},
+    sourceNote:{id:note.id,revision:'493929e2c0bec0029596d4c472f7cb385b0f77b4',
+      path:'feedback/play-notes/'+note.id+'/note.json',fov:70,viewport:{width:1440,height:652,dpr:2},
+      yaw:179.4,pitchDown:6,position:[-155.194622165508,2.33419991997741,34.83998222295409]},
     views,profiles,findings:[...new Set(findings)]}
   const errors=verify(report,dir)
   report.errors=[...errors,...findings.filter(x=>/error|missing|failed/i.test(x))]
