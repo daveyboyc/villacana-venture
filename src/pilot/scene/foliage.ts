@@ -2079,6 +2079,46 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
+  // IMG_2974 and 2806. The east bougainvillea reaches over the gate
+  // coping in uneven violet sprays. Follow the existing east-wing cane
+  // (midpoint of the 1.01–2.38 m climber) and leave the arch face clear.
+  // The exact path over the coping and length of each shoot are inferred.
+  {
+    const growth = mulberry32(29742806);
+    const point = (a: number, c: number, y: number) => {
+      const [x,z] = toWorld(GATE,a,c);
+      return new THREE.Vector3(x,y,z);
+    };
+    const stem = (p: THREE.Vector3, q: THREE.Vector3, r: number) =>
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,r*.69,eastWood);
+    const knots = [
+      point(.08,-1.695,1.65), point(.185,-1.46,1.92), point(.19,-1.14,2.24),
+      point(.14,-1.03,2.58), point(.03,-.72,2.64), point(-.02,-.42,2.71),
+      point(.06,-.19,2.67), point(.03,.14,2.74), point(-.06,.34,2.69),
+    ];
+    for (let i=1; i<knots.length; i++) {
+      const start = knots[i-1], end = knots[i];
+      stem(start,end,.022-.002*i);
+      if (i < 3) continue;
+      for (let j=0; j<5; j++) {
+        const base = start.clone().lerp(end,(j+.5)/5);
+        const tip = base.clone().add(new THREE.Vector3(range(growth,-.10,.10),
+          range(growth,.045,.24),range(growth,-.105,.105)));
+        stem(base,tip,.004);
+        const bloom = growth() < (i === 5 ? .29 : .78);
+        const purple = new THREE.Color(range(growth,.28,.49),.017,range(growth,.145,.32));
+        for (let k=0; k<10; k++) {
+          const p = base.clone().lerp(tip,k/10);
+          place(leafS,p.x,p.y,p.z,range(growth,.57,2.03),2.4*k,growth()*6,
+            range(growth,.074,.132),green(growth,1));
+          if (bloom && k >= 5)
+            place(bractS,p.x,p.y,p.z,growth()*6,2.4*k,growth()*6,
+              range(growth,.054,.086),purple.clone().multiplyScalar(range(growth,.75,1.26)));
+        }
+      }
+    }
+  }
+
   for (const side of [-1,1]){
     const a = toWorld(GATE,-0.3,side*1.6), b = toWorld(GATE,-3.7,side*1.6);
     // The patio's planter and its own hedge stand on one side.
@@ -3634,12 +3674,22 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const len = size * range(leaves, .82, 1.1) * (.79 + .21 * Math.sin(age * Math.PI));
         const pose = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(
           -tilt, phase + 2.4 * i + leaves() * .15, range(leaves, -.19, .19), "YXZ"));
-        pose.scale(new THREE.Vector3(len * (agave ? .34 : .091), len, len));
+        // IMG_3169 / 2974. Broader intermediate fans reach over the
+        // path towards the gate. Keep the low skirt and all stems fixed.
+        const reach = !agave && !shoot && tilt < 1.96
+          ? 1 + .24 * Math.sin(Math.PI * tilt / 1.96) ** 2 : 1;
+        pose.scale(new THREE.Vector3(len * (agave ? .34 : .091), len * reach, len * reach));
         // Attach old leaves lower down the leaning stem.
         const p = agave ? base.clone().setY(base.y - age * drop) : base.getPointAt(1 - age * drop);
         pose.setPosition(p);
         const tone = agave ? new THREE.Color(.17, .30, .243) : new THREE.Color(.111, .195, .047);
         tone.multiplyScalar(range(leaves, .72, 1.23) * (1.08 - .55 * age));
+        if (!agave && !shoot) {
+          // Lighter yellow-green inner spears, dark mature blades below.
+          const fresh = 1 - THREE.MathUtils.smoothstep(age, .14, .69);
+          tone.multiplyScalar(1 + .60 * fresh);
+          tone.r *= 1 + .19 * fresh;
+        }
         swords.add(pose, tone);
       }
     };
