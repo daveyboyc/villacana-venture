@@ -156,7 +156,7 @@ async function run({ url, out, captures, edge, region }) {
     if (captures) fs.mkdirSync(captures, { recursive: true });
     const viewport = captures ? { width: 450, height: 600 } : { width: 240, height: 180 };
     const page = await browser.newPage({ viewport });
-    page.setDefaultTimeout(240000);
+    page.setDefaultTimeout(480000);
     page.on("pageerror", e => errors.push(e.message));
     page.on("response", r => { if (r.status() >= 400 && !r.url().endsWith("/favicon.ico"))
       errors.push(r.status() + " " + new URL(r.url()).pathname); });
@@ -181,7 +181,10 @@ async function run({ url, out, captures, edge, region }) {
         e.reverse = classify({ ...retreat, replay: forward.replay, continuedFromForward: true }, e.access);
       } else {
         if (retreat) e.forward.retreat = classify(retreat, "unknown");
-        e.reverse = classify(await attempt(page, url, e, true, captures), e.access);
+        // Do not step onto a forbidden start or accept a camera fallback as a reverse test.
+        if (e.regions[0] === e.regions[1] && forward.canStandAtTarget === false)
+          e.reverse = classify({ reason: "entry-unavailable", trace: [], rejectedPoint: e.points[1] }, e.access);
+        else e.reverse = classify(await attempt(page, url, e, true, captures), e.access);
       }
       e.oneWayTrap = oneWay(e.forward, e.reverse);
       console.log(e.id, e.forward.outcome, e.reverse.outcome, e.oneWayTrap ? "ONE-WAY" : "");

@@ -96,11 +96,17 @@ async function attempt(page, url, edge, back, captures) {
   const yaw = Math.atan2(target[0] - start[0], start[1] - target[1]) * 180 / Math.PI;
   const pose = [...start, yaw, -12].map(x => x.toFixed(5)).join(",");
   const replay = '/afterlight?cam=' + cameras[region] + '&pose=' + pose + '&hud=0&q=performance&t=midday';
-  await page.goto(url + replay);
-  await page.waitForFunction(() => window.__pilot?.frames > 1 && !window.__pilot.moving);
+  console.log("Replaying", edge.id, back ? "reverse" : "forward", replay);
+  await page.goto(url + replay, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => {
+    const error = document.querySelector("#fatal");
+    if (error && !error.hidden) throw Error(error.textContent);
+    return window.__pilot?.frames > 1 && !window.__pilot.moving;
+  });
   const actual = await page.evaluate(observe);
   const s = actual.start;
   const meta = { replay, actual };
+  console.log("Camera", actual.camera, "floor", s.floor, "support", s.support);
   if (s.region !== region || !s.walkable || Math.hypot(start[0] - s.x, start[1] - s.z) > 0.02 ||
       Math.cos((actual.yaw - yaw) * Math.PI / 180) < 0.9999)
     return { ...meta, trace: [], reason: "entry-unavailable" };
@@ -117,7 +123,8 @@ async function attempt(page, url, edge, back, captures) {
   // opposite approach is a fresh, explicitly separate walk.
   if (edge.id !== "walk:dali-gate") {
     const retreat = await leg("KeyS", start, region, limit);
-    return { ...meta, ...result, retreat };
+    const canStandAtTarget = await page.evaluate(([x, z]) => window.__pilot.world.walkable(x, z), target);
+    return { ...meta, ...result, retreat, canStandAtTarget };
   }
   return { ...meta, ...result };
 }
