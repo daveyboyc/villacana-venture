@@ -92,7 +92,7 @@ export function addElenaPlantFinish(hedge: Leaves, density: number,
   }
 
   // IMG_2974 / 2806. A clipped skirt rises into taller glossy leaves
-  // beyond the lamp. Use the six west trough centres in architecture.
+  // beyond the lamp. Use the first four west troughs in architecture.
   // Heights and shade are estimates. Keep the barred bay between the
   // second and third troughs open, and the gate end low.
   const edge = new THREE.Vector3();
@@ -100,7 +100,6 @@ export function addElenaPlantFinish(hedge: Leaves, density: number,
     // centre, crown height above paving, brightness, lean
     [1.30, .84, 1.03, .04], [2.20, 1.13, .90, -.08],
     [4.70, 1.39, .86, .09], [5.60, 1.73, .72, .04],
-    [6.50, 1.05, 1.09, -.06], [7.40, .77, .83, -.04],
   ];
   for (const [a, height, light, lean] of profiles) {
     const [rx, rz] = toWorld(GATE, a, 1.09);
@@ -138,6 +137,28 @@ export function addElenaPlantFinish(hedge: Leaves, density: number,
         const yaw = Math.atan2(bud.x - cx, bud.z - cz);
         const size = range(shoots, .079, .113);
         flush(bud, yaw, 1.33 - .83*v, size, light * (.94 + .39*v), shoots);
+      }
+    }
+  }
+
+  // IMG_2974. Only a narrow clipped edge fits between the last two
+  // trough rims and the grille sill. Their actual depth is provisional.
+  const jade = mulberry32(297465);
+  for (const centre of [6.5, 7.4]) {
+    for (let j = 0; j < 6; j++) {
+      const station = centre + (j - 2.5) * .126;
+      const [x,z] = toWorld(GATE, station, .841);
+      const y = range(jade,.442,.476);
+      twig(x,.31,z,x,y,z,.007,.004);
+      const crown = new THREE.IcosahedronGeometry(1,1)
+        .scale(.079,.086,.012).rotateY(-Math.atan2(GATE.az,GATE.ax)).translate(x,y,z);
+      cores.push(crown);
+      const points = crown.getAttribute("position");
+      for (let k = 0; k < Math.ceil(18 * Math.sqrt(d)); k++) {
+        const i = 3 * Math.floor(jade() * points.count / 3);
+        bud.fromBufferAttribute(points,i).lerp(edge.fromBufferAttribute(points,i+1),jade());
+        const lift = (bud.y - y) / .086;
+        flush(bud,outward,1.14 - .62*lift,.018,.95 + .38*lift,jade);
       }
     }
   }
