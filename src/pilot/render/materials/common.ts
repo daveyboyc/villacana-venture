@@ -737,6 +737,55 @@ const INDIRECT = /* glsl */ `
       flux *= .52;
     #endif
     vec3 openSky=mix(vec3(.89,.97,1.12),vec3(1.12,.84,.63),lowSun);
+    #if defined(ELENA_UNDERPLANT) || defined(ELENA_FLOWER) || defined(ELENA_YUCCA) || defined(ELENA_BARK)
+      if (lowSun>0.) {
+        // IMG_3169/3170. Across the entrance the pale paving and sky
+        // form a narrow opening. The gate hedge sees it on its path
+        // side and rounded nose, the shrub opposite on the reverse face.
+        float pathSide=dot(nWorld.xz,vec2(axis.y,-axis.x));
+        #if defined(ELENA_UNDERPLANT) || defined(ELENA_FLOWER)
+          float clip=(1.-smoothstep(.39,.57,abs(c-1.775)))
+            *smoothstep(.14,.36,d)*(1.-smoothstep(3.76,4.13,d));
+          float shrub=(1.-smoothstep(.66,1.14,abs(c+1.94)))
+            *smoothstep(.01,.15,d)*(1.-smoothstep(.64,1.23,d));
+          float nose=smoothstep(2.94,3.65,d);
+          float path=max(0.,mix(c>0. ? pathSide : -pathSide,outward,nose));
+          float exposed=smoothstep(.52,1.19,y)*(1.-smoothstep(2.56,3.18,y));
+          float tips=smoothstep(1.26,1.77,y)*upward;
+          float opening=lowSun*max(clip,shrub)*exposed;
+          flux+=opening*ps.trans*(8.*path+11.*tips);
+          openSky=mix(openSky,vec3(.94,.98,1.09),opening*.64);
+        #else
+          // Only the exposed crown and forks of the leaning yucca
+          // catch the raking sun. Scale the existing shadowed diffuse
+          // term, retaining the real shadow and incidence on each leaf.
+          float fan=smoothstep(3.86,4.55,d)*(1.-smoothstep(9.1,9.73,d))
+            *(1.-smoothstep(2.65,3.22,abs(c-1.48)))*smoothstep(1.1,3.34,y);
+          #ifdef ELENA_BARK
+            if (vPUv.x>=-1.5) fan=0.;
+          #else
+            if (vPUv.x<1.5) fan=0.;
+          #endif
+          float rim=lowSun*fan;
+          reflectedLight.directDiffuse*=1.+.87*rim;
+          #ifdef ELENA_YUCCA
+            // Open sky reflected on the drooping lower leaves. The
+            // thinner blade edges transmit more of the shadowed sun.
+            float edge=smoothstep(.29,.485,abs(vPUv.x-2.5));
+            float hanging=smoothstep(.34,.89,vPUv.y);
+            float towards=max(0.,-dot(nWorld,uSunDir));
+            float through=rim*ps.trans*towards*clamp(g_sunVis,0.,1.);
+            iblIrradiance+=uSunColor*through*(.15+.85*edge)*10.;
+            iblIrradiance+=uBounce*rim*hanging*
+              vec3(5.,6.,8.)*(.4+.6*abs(outward));
+          #endif
+          // A cooler diffuse return from the open side of the lawn
+          // keeps the drooping skirts distinct from the lit outer tips.
+          flux+=rim*(5.*max(0.,outward)+3.*max(0.,pathSide));
+          openSky=mix(openSky,vec3(.84,.98,1.23),.77*rim);
+        #endif
+      }
+    #endif
     iblIrradiance += openSky*uBounce*flux*reach*shade;
   }
   // In the open garden the directional term has to compete with
@@ -863,6 +912,21 @@ const INDIRECT = /* glsl */ `
       // The broad opposite frontage is visible above the clipped hedge.
       float plaster = smoothstep(.05,.8,outward)*smoothstep(.015,.25,vPWorld.y);
       fill *= mix(.74,1.75,plaster)*(1.-patioSkyBlocked(vPWorld,vPNormal));
+      // IMG_3167/3169. Restrict the low-sun sky/stone split to the
+      // outward limewash of the two open bays on edges 24 and 25.
+      // The hedge and dining set screen the lower part of the wall.
+      // Higher up, cool sky takes over from warm reflected paving.
+      if (lowSun>0. && outward>.78) {
+        vec2 wall=normalize(vec2(3.71,-2.31));
+        vec2 rel=vPWorld.xz-vec2(-165.46,31.77);
+        float span=dot(rel,wall), depth=dot(rel,vec2(wall.y,-wall.x));
+        float bays=smoothstep(-4.38,-3.73,span)*(1.-smoothstep(3.92,4.53,span))
+          *(1.-smoothstep(.26,.46,abs(depth)))*smoothstep(.78,.95,outward);
+        float high=smoothstep(.82,4.74,vPWorld.y);
+        float clear=lowSun*bays*(1.-direct);
+        skyTint=mix(skyTint,vec3(.85,.99,1.23),clear*(.12+.57*high));
+        fill*=1.+clear*mix(-.36,.11,high);
+      }
     #elif defined(ELENA_UNDERPLANT) || defined(ELENA_BARK)
       // Each hedge shell represents a volume of differently facing leaves.
       fill = (.39+.49*skyView+.28*nWorld.y)*aboveBed*(1.-.46*groundShade);
@@ -1302,7 +1366,8 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
  vPUv = uv; vPSeed = aSeed;
  #ifdef USE_INSTANCING
    ${o.key === "fronds"
-     ? "vPSeed = fract((float(gl_InstanceID) + aSeed) * 0.6180339);"
+     // Decouple the gate yucca's fibre and tip colour from its golden-angle spiral.
+     ? "vPSeed = fract((float(gl_InstanceID) + aSeed) * (uv.x>1.5 ? .41421356 : .6180339));"
      : "vPSeed = fract(float(gl_InstanceID) * 0.6180339 + aSeed);"}
  #endif`,
       );

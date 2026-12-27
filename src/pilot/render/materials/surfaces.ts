@@ -2262,15 +2262,22 @@ export function leaves(key = "leaves", rough = 0.55): THREE.MeshStandardMaterial
         #ifdef USE_INSTANCING
           ip = instanceMatrix[3].xyz;
         #endif
+        // The instance transform already scales this local bend. Keep
+        // the two detailed gate batches stiffer at the attached base.
+        float flex = uv.x>1.5 ? .74*uv.y : 1.;
         float ph = dot(ip, vec3(0.7, 0.3, 0.5));
         float gust = 0.6 + 0.4 * sin(uTime * 0.45 + ip.x * 0.05);
-        transformed += vec3(sin(uTime * 1.9 + ph * 3.0), sin(uTime * 2.7 + ph * 5.0) * 0.6, cos(uTime * 1.6 + ph * 2.0)) * 0.03 * uWind * gust * abs(position.y) * 2.0;
+        transformed += vec3(sin(uTime * 1.9 + ph * 3.0), sin(uTime * 2.7 + ph * 5.0) * 0.6, cos(uTime * 1.6 + ph * 2.0)) * 0.03 * uWind * gust * abs(position.y) * 2.0 * flex;
       }`,
     surface: /* glsl */ `
 uniform float uLeafRough;
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
-  float vein = smoothstep(0.03, 0.0, abs(uv.x - 0.5)) * 0.25;
+  // Only the cupped hedge and yucca use this UV range. Keep their
+  // detail attached to each leaf as it moves and fade subpixel veins.
+  bool gateBlade=uv.x>1.5;
+  if (gateBlade) uv.x-=2.;
+  float vein = (1.-smoothstep(0.,.03,abs(uv.x-.5)))*.25;
   s.albedo = vec3(1.0) * (0.86 + 0.22 * vnoise2(uv * 6.0 + vPSeed * 40.0)) * (1.0 + vein);
   s.rough = uLeafRough;
   s.trans = 0.75;
@@ -2278,7 +2285,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   ${key === "leaves" ? `
   // IMG_3170. Gloss along the turned leaf edge, shadow on either
   // side of the fold and mottled tips on the gate and terrace hedges.
-  if (wp.x< -158. && wp.x> -175. && wp.z>15. && wp.z<36. && wp.y<4.) {
+  if (!gateBlade && wp.x< -158. && wp.x> -175. && wp.z>15. && wp.z<36. && wp.y<4.) {
     float curl=abs(uv.x-.5);
     float glint=smoothstep(.24,.48,curl)*max(.0,wn.y+.22);
     float dotting=vnoise(wp*vec3(33.,42.,33.));
@@ -2307,6 +2314,46 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float folded = abs(dot(wn.xz,fanAxis));
   s.trans *= mix(1.,(.14+.51*tip)*(.63+.37*folded),bed);
   s.albedo *= mix(vec3(1.),mix(vec3(.51,.68,.72),vec3(.86,.98,.91),tip),bed);` : ""}
+  ${key === "leaves" ? `
+  if (gateBlade) {
+    // IMG_3170. Irregular branch veins rise from a light midrib.
+    float x=uv.x-.5, side=abs(x);
+    float width=max(.001,fwidth(uv.x));
+    float rib=(1.-smoothstep(.006,.028+width,side))*.028/(.028+width);
+    float rank=uv.y*(4.7+1.8*vPSeed)-side*(1.22+.55*uv.y)+vPSeed+.13*x;
+    float footprint=fwidth(rank);
+    float branch=(1.-smoothstep(.008,.054+.45*footprint,abs(fract(rank)-.5)))
+      *(1.-smoothstep(.12,.62,footprint))*(1.-smoothstep(.17,.48,side));
+    float bloom=vnoise2(uv*vec2(2.3,5.4)+vPSeed*41.);
+    float rim=smoothstep(.38,.5,side)*(1.-smoothstep(.09,.42,width));
+    float young=smoothstep(.13,.94,uv.y);
+    float aged=smoothstep(.71,.98,vPSeed)*smoothstep(.64,.99,uv.y+.14*bloom);
+    float wax=clamp(.31+.36*young+.34*bloom-.46*aged,.0,1.);
+    // Groups of young tips emerge above older, shaded leaf bases.
+    float rosette=.78+.25*smoothstep(.0,.39,uv.y);
+    float fold=1.-smoothstep(.06,.43,side);
+    float freckles=vnoise2(uv*vec2(17.,31.)+vPSeed*77.);
+    float mottling=(freckles-.5)*(1.-smoothstep(.025,.10,width));
+    s.albedo=mix(vec3(.89,.94,.93),vec3(1.29,1.03,.74),aged)
+      *rosette*(.53+.49*bloom+.31*young+.69*rib+.30*branch+.26*rim+.28*mottling+.11*fold);
+    s.rough=.68-.39*wax+.08*rib;
+    s.trans=.42+.31*young+.13*rim;
+    s.height=.00034*rib+.00015*branch+.00021*bloom+.00032*fold;
+  }` : key === "fronds" ? `
+  if (gateBlade) {
+    // IMG_3169. Fibres run lengthwise along the folded sword leaves.
+    // Estimate a narrow, pale margin and an occasional drying tip.
+    float width=max(.001,fwidth(uv.x));
+    float edge=smoothstep(.428,.5,abs(uv.x-.5))*(1.-smoothstep(.08,.36,width));
+    float fibre=(vnoise2(vec2(uv.x*17.+vPSeed*71.,uv.y*2.))-.5)
+      *(1.-smoothstep(.028,.11,width));
+    float dry=smoothstep(.78,.96,vPSeed)*smoothstep(.86,.99,uv.y+.05*fibre);
+    s.albedo*=mix(vec3(1.),vec3(1.56,.95,.55),dry)
+      *(.83+.30*uv.y+.46*fibre+.54*edge);
+    s.rough=.53+.17*dry-.08*edge;
+    s.trans=clamp(.37+.43*uv.y+.17*edge,.0,1.);
+    s.height+=.00023*fibre;
+  }` : ""}
   return s;
 }`,
   });
@@ -2478,8 +2525,35 @@ export function foliageInterior(): THREE.MeshStandardMaterial {
   return pilotMaterial({
     key: "foliagecore",
     surface: /* glsl */ `
+// IMG_3170. Recessed foliage behind the individual 3D shoots. Four
+// overlapping layers of small, angled leaves replace blurry clumps
+// at arm's length. A leaf and its shadow fit inside one jittered cell.
+vec2 innerSpray(vec2 q,float pixel,float value) {
+  float relief=0.;
+  for(int i=0;i<4;i++){
+    vec2 id=floor(q);
+    vec2 seed=hash22(id+float(i)*31.);
+    vec2 tilt=seed-.5;
+    vec2 p=fract(q)-.5-.16*tilt;
+    vec2 dir=vec2(tilt.x,tilt.y+.001);
+    dir=dot(dir,dir)>.0001 ? normalize(dir) : vec2(0.,1.);
+    float t=dot(p,dir)/(.32+.088*seed.y);
+    float side=dot(p,vec2(-dir.y,dir.x))+.038*t*t;
+    float w=(.164+.069*seed.x)*(1.-t*t)*(1.-.26*t);
+    float sd=abs(side)-w;
+    float mask=1.-smoothstep(-pixel,pixel,sd);
+    float vein=(1.-smoothstep(.0,.014+pixel,abs(side)))*.033/(.033+pixel);
+    float light=.4+.38*seed.x+.23*seed.y+.14*t+.13*clamp(side/pixel,-1.,1.)*dir.x;
+    value*=.99-.32*(1.-smoothstep(0.,.083,sd));
+    value=mix(value,light+.17*vein,mask);
+    relief=mix(relief,.43+.24*t+.17*vein+max(.0,-sd),mask);
+    q=mat2(.8,.6,-.6,.8)*q+vec2(5.37,1.71);
+  }
+  return vec2(value,relief);
+}
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
+  float pixel=max(length(dFdx(wp)),length(dFdy(wp)));
   float clump = fbm3(wp * 6.0);
   float blade = vnoise(wp * vec3(38.0,65.0,38.0));
   float detail = smoothstep(0.32,0.76,0.65 * blade + 0.35 * clump);
@@ -2500,9 +2574,22 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
       float lawn=gateBed ? 0. : smoothstep(.48,.93,wp.y);
       s.albedo=mix(vec3(.012,.014,.009),interior,detail);
       s.albedo*=1.+.55*lawn;
+      // One diagonal projection across both runs avoids an axis
+      // change at the corner. Fade the fine leaves as they recede.
+      if (pixel<.029) {
+        vec2 q=vec2(g.x+g.y,wp.y+.48*(g.x-g.y));
+        float close=1.-smoothstep(.006,.029,pixel);
+        vec2 spray=innerSpray(q*11.8,clamp(pixel*8.,.012,.18),.05+.28*detail);
+        vec3 colour=mix(vec3(.009,.012,.008),interior*(1.06+.41*lawn),spray.x);
+        colour*=mix(vec3(.90,.94,1.04),vec3(1.12,1.06,.97),clump);
+        s.albedo=mix(s.albedo,colour,close);
+        s.height=.0034*close*spray.y;
+        detail*=1.-.81*close;
+        clump*=1.-.75*close;
+      }
     }
   }
-  s.height = 0.009 * detail + 0.02 * clump;
+  s.height += 0.009 * detail + 0.02 * clump;
   s.rough = 0.88;
   return s;
 }`,

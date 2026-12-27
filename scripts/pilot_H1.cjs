@@ -46,7 +46,13 @@ const worldViews = {
 // IMG_3169 and 3170 inform the reverse views. These are estimated
 // walking positions under the ordinary H1 sun, not solved photo poses.
 const gateViews = {
-  ...(process.env.PATIO === "1" ? { stair: [-5.15,.28,185,-22,1.14] } : {}),
+  ...(process.env.PATIO === "1" ? {
+    stair: [-5.15,.28,185,-22,1.14],
+    // IMG_3170 curved gate bed, IMG_3167 lawn side, IMG_3169 yucca.
+    hedge: [-2.34,.68,235,-4,1.35],
+    patioLeaves: [-6.93,7.83,147,-13,1.29],
+    yucca: [-10.6,1.05,163,27,1.62],
+  } : {}),
   forkReturn: [-10.3, 0, 151, -8, 1.62],
   coverFar: [-8.4, -.28, 133, -38, 1.62],
   coverNear: [-4.8, .24, 130, -34, .88],
@@ -131,7 +137,7 @@ if (process.env.NORTH_SWEEP === "1") {
           const { goHero, player, camera, pipeline, scene, store, world } = window.__pilot;
           const h = findHero(near ? "H3" : junction ? "H12" : pose ? "H1" : id);
           if (!h) throw Error("Missing lighting reference for " + id);
-          const fovs = { stair: 59, down2265: 74, gardenFit: 56, junction2800: 2 * Math.atan(800 / 1235) * 180 / Math.PI };
+          const fovs = { stair: 59, hedge: 46, patioLeaves: 44, yucca: 57, down2265: 74, gardenFit: 56, junction2800: 2 * Math.atan(800 / 1235) * 180 / Math.PI };
           camera.fov = fovs[id] ?? (near ? 62 : h.fov);
           camera.updateProjectionMatrix();
           if (!index) goHero(h);
