@@ -1025,7 +1025,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float aa=min(.07,northPixel.y*.55);
       float footBand=(1.-smoothstep(.14-aa,.14+aa,along))
         *(1.-smoothstep(${gl(WALK_HW)}-.025,${gl(WALK_HW)},across));
-      float amount=max(border,footBand)*laneFinish;
+      float amount=max(border*laneFinish,footBand);
       if (amount>0.) {
         float pebble=(vnoise2(p*89.)-.5)*resolved(.024);
         float mineral=.98+.97*(grit-.5)+.54*pebble;
