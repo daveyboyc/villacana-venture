@@ -74,7 +74,7 @@ The opposite views in [IMG_3170](../../../public/photos-ref/IMG_3170.jpg) and IM
 | Reference | Pass seven | Pass eight |
 |---|---|---|
 | ![Towards the gate](../../../public/photos-ref/IMG_2974.jpg) | ![Old arched opening](prior-2974.jpg) | ![Gate and patio](gate-2974.jpg) |
-| ![Portal foot](../../../public/photos-ref/IMG_2806.jpg) | ![Stair apron](prior-2806.jpg) | The step margin was unchanged in pass eight. |
+| ![Portal foot](../../../public/photos-ref/IMG_2806.jpg) | ![Stair apron](prior-2806.jpg) | ![Stair and revised gate](gate-2806.jpg) |
 
 | Sixth pass at H2 | Seventh pass by the lamp |
 |---|---|
@@ -85,3 +85,13 @@ The opposite views in [IMG_3170](../../../public/photos-ref/IMG_3170.jpg) and IM
 **Independent visual review** approved the shallow soffit, paired timber doors and hood, lamp, projecting grilles, three-column paving and repaired planting clearances. The right canopy barely enters the comparison frame. The yucca appears off to one side, the hedge below the first grille is thin and this crop cannot confirm the two ceramic plates and bell. The extra angle above confirms the fittings beside the lamp.
 
 **Placement check** flags only `elena_north.json:elena-north-gateway` after changing `archSpring` and `archCrown`. There is no new measured packet for the wall ends. The available views establish the profile but do not show both ends on a known plane from two solved cameras. The gate remains estimated. No horizontal coordinates changed. See [#153](https://github.com/daveyboyc/villacana-venture/issues/153).
+
+## Patio wall follow-up
+
+[Inspect the doors from the lane](https://daveyboyc.github.io/villacana-venture/pr-544/afterlight?cam=H6&pose=-154.115,39.102,339,-4&time=midday). This wider eye-level view confirms both plates and the bell. All five review positions passed the Afterlight walkable test.
+
+| Eighth pass | Final patio wall |
+|---|---|
+| ![Bare space over coping](door-8.jpg) | ![Vine meeting the wall above the paired doors](door-final.jpg) |
+
+The reviewer found a gap between the first canopy and the white cap. Lower sprays now reach the cap. The reviewer approved that change and recommended removing the four long hanging shoots to match the clear wall in IMG_2974. The final version removes them. The growth behind the cap is inferred. The west bed at the sill, alignment of the pier and the position of the yucca in the view remain unresolved.

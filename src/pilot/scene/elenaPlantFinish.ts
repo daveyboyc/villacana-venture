@@ -205,8 +205,7 @@ export function addElenaPlantFinish(hedge: Leaves, density: number,
     }
   }
 
-  // The older runner lies against the coping. Bend its ends down the
-  // street face only beyond the ceramic plates. The twin hood rises
+  // IMG_2974 leaves the wall below the coping clear. The twin hood rises
   // 250 mm above its base, so the gate-side sprays sit higher.
   const lower = mulberry32(297419);
   const curtain = [
@@ -233,17 +232,6 @@ export function addElenaPlantFinish(hedge: Leaves, density: number,
         flush(bud,outward+Math.PI+range(lower,-1.25,1.25),range(lower,.61,2.21),
           size,range(lower,.75,1.40),lower);
       }
-    }
-  }
-  for (const [index, offset, drop] of [[7,1.08,.095],[8,1.39,.205],[9,1.91,.132],[10,2.31,.242]]) {
-    const lip = point(offset,.814,.104);
-    const end = point(offset+.064,.811,-drop);
-    wood(curtain[index],lip,.008);
-    wood(lip,end,.005);
-    for (let i=0; i<=14; i++) {
-      bud.copy(lip).lerp(end,i/14);
-      flush(bud,outward+Math.PI+range(lower,-1.5,1.5),range(lower,1.64,2.61),
-        .033,range(lower,.72,1.29),lower);
     }
   }
 }
