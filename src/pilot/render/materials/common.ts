@@ -1,4 +1,7 @@
 import * as THREE from "three";
+import poolFronts from "../../../../data/north_pool_frontages.json";
+import terraces from "../../../../data/raised_terraces.json";
+import { gl } from "./paving";
 import { G } from "../globals";
 import southBeds from "../../../../data/elena_south_beds.json";
 import steps from "../../../../data/cervantes_elena_steps.json";
@@ -137,6 +140,72 @@ varying float vPSeed;
 attribute float aSeed;
 uniform float uTime;
 uniform float uWind;
+`;
+
+// Follow scene/architecture.ts northPoolShade in pool metres. Reuse the
+// same polygon integral for all three cassettes and their 220 mm valances.
+function patioShade(west: boolean, cream = false) {
+  const id = cream ? "np-awning-white" : west ? "np-awning-blue-stripes" : "np-awning-grey";
+  const awning = poolFronts.awnings.find(a => a.id === id)!;
+  const floor = terraces.terraces.find(t => t.id ===
+    (west ? "north-pool-west-terrace" : "north-pool-north-patios"))!.rise;
+  const [a,b] = west ? [...awning.wall].reverse() : awning.wall;
+  const dx = b[0]-a[0], dz = b[1]-a[1], width = Math.hypot(dx,dz);
+  const top = floor + awning.height + awning.drop;
+  const reach = west || cream ? awning.depth : Math.min(1.85,awning.depth);
+  const lip = top - awning.drop * reach / awning.depth;
+  return { start: `vec2(${a.map(gl).join(",")})`, along: `vec2(${gl(dx/width)},${gl(dz/width)})`,
+    width:gl(width), top:gl(top), reach:gl(reach), lip:gl(lip) };
+}
+const blue = patioShade(true), grey = patioShade(false), cream = patioShade(false,true);
+const PATIO_SHADE = /* glsl */ `
+// Project an edge of the canopy onto the unit hemisphere about a
+// wall fragment. Local axes are along the wall, up and out to the lawn.
+float projectedEdge(vec3 a,vec3 b){
+  vec3 axis = cross(a,b);
+  float len = length(axis);
+  return axis.z * atan(len,dot(a,b)) / max(len,1.0e-7);
+}
+float patioSkyBlocked(vec3 wp,vec3 wn){
+  // IMG_2204 and 2205. The wall runs differ slightly and the blue
+  // cassette is recorded right to left. Use its patio-facing normal.
+  if(wp.z>12. || wp.z<0. || wp.x< -188. || wp.x> -170. ||
+     wp.y<0. || wp.y>3.61) return 0.;
+  bool west = wp.x < -182.;
+  bool porch = wp.z < 3.;
+  vec2 start = west ? ${blue.start} : (porch ? ${cream.start} : ${grey.start});
+  vec2 along = west ? ${blue.along} : (porch ? ${cream.along} : ${grey.along});
+  vec2 front = vec2(-along.y,along.x);
+  vec2 delta = wp.xz-start;
+  float x = dot(delta,along), width = west ? ${blue.width} : (porch ? ${cream.width} : ${grey.width});
+  float offset = dot(delta,front);
+  // Include the raised blue jambs. Clip the sheet to the forward
+  // hemisphere of the receiver. Keep the neighbouring returns clear.
+  // The dining head and sill stand 118 and 135 mm off the grey wall.
+  // Include their painted lips only across the screen and its 80 mm ends.
+  bool dining = abs(x-.5*width) <= .30*width+.081;
+  float limit = porch ? .18 : west ? .23 : (dining ? .140 : .015);
+  if(offset<-.015 || offset>limit || dot(wn.xz,front)<.999) return 0.;
+  float top = west ? ${blue.top} : (porch ? ${cream.top} : ${grey.top});
+  float lip = west ? ${blue.lip} : (porch ? ${cream.lip} : ${grey.lip});
+  float reach = west ? ${blue.reach} : (porch ? ${cream.reach} : ${grey.reach});
+  float outFromWall = max(0.,offset);
+  top -= outFromWall*(top-lip)/reach;
+  reach -= outFromWall;
+  if(wp.y>=top) return 0.;
+  // Clip the sloping sheet to the upper hemisphere. Below the lip,
+  // include the vertical return down to the horizon or valance bottom.
+  float depth = reach * min(1.,(top-wp.y)/(top-lip));
+  float h = top-wp.y, rim = max(0.,lip-.22-wp.y);
+  vec3 l = vec3(-x,h,0.), r = vec3(width-x,h,0.);
+  vec3 ll = vec3(-x,max(0.,lip-wp.y),depth), rr = vec3(width-x,ll.y,depth);
+  vec3 bl = vec3(-x,rim,depth), br = vec3(width-x,rim,depth);
+  float integral = projectedEdge(l,r)+projectedEdge(r,rr)+projectedEdge(rr,br)
+    + projectedEdge(br,bl)+projectedEdge(bl,ll)+projectedEdge(ll,l);
+  // The upper half of the wall-facing hemisphere integrates to pi/2.
+  // The spherical polygon sum is twice the projected solid angle.
+  return clamp(abs(integral)/3.14159265,0.,1.);
+}
 `;
 
 const INDIRECT = /* glsl */ `
@@ -456,6 +525,162 @@ const INDIRECT = /* glsl */ `
     *mix(1.-smoothstep(1.8,3.7,lateral),gateSpread,openGate)
     *(1.-smoothstep(2.3,4.4,vPWorld.y));
   iblIrradiance += laneSky*lawn*groundReturn*(8.+17.*max(0.,dot(nWorld,uSunDir)));
+  #if defined(ELENA_LIME) || defined(ELENA_JAMB) || defined(ELENA_RAIL)
+    // Project the short gallery overhang onto the outward hemisphere
+    // below the balcony. Use the stepped annexe's actual front edge
+    // and interpolate the projected depth between the two slab ends.
+    if (vPWorld.x< -190. && vPWorld.x> -195. && vPWorld.z>14. && vPWorld.z<18. &&
+        vPWorld.y>=1. && vPWorld.y<3.26) {
+      vec2 axis=normalize(vec2(-2.35,1.29));
+      vec2 normalOut=vec2(axis.y,-axis.x);
+      vec2 pos=vPWorld.xz-vec2(-191.19,14.76);
+      float u=dot(pos,axis), v=dot(pos,normalOut);
+      float h=3.26-vPWorld.y, d=mix(.16966,.25885,clamp((u+.03352)/4.13403,0.,1.))-max(0.,v);
+      if(v>=-.01 && d>0. && dot(normalOut,vPNormal.xz)>.98){
+        vec3 a=vec3(-.03352-u,h,0.),b=vec3(4.10051-u,h,0.);
+        vec3 c=vec3(b.x,h,d),e=vec3(a.x,h,d);
+        float sky=abs(projectedEdge(a,b)+projectedEdge(b,c)
+          +projectedEdge(c,e)+projectedEdge(e,a))/3.14159265;
+        ps.ao *= 1.-.56*min(1.,sky);
+      }
+    }
+  #endif
+  #ifdef ELENA_RAIL
+    // The upper shutters still see the courtyard above the hedge.
+    // Estimate the low-sun reflection from the opposing white wall,
+    // leaving downward faces and the deep soffit in shadow.
+    if (lowSun>0. && vPWorld.x< -182. && vPWorld.z<19.) {
+      float bank = smoothstep(-196.,-194.,vPWorld.x)*(1.-smoothstep(-184.,-182.,vPWorld.x))
+        *smoothstep(8.,10.,vPWorld.z)*(1.-smoothstep(17.,19.,vPWorld.z))
+        *smoothstep(1.1,3.55,vPWorld.y)*(1.-smoothstep(5.7,6.1,vPWorld.y));
+      float receiver = max(0.,dot(nWorld.xz,vec2(.6,.8)))*smoothstep(-.4,.2,nWorld.y);
+      iblIrradiance += laneSky*bank*lowSun*receiver*(1.-.75*g_sunVis)*3.8;
+    }
+    // IMG_2205. The three porch lights sit behind the timber rail.
+    // Taper the estimated reflection towards the rear and under the hood.
+    if (lowSun>0. && vPWorld.y>3.3 && vPWorld.y<5.5 && vPWorld.z<4.) {
+      vec2 axis = ${cream.along};
+      vec2 front = vec2(-axis.y,axis.x);
+      vec2 delta = vPWorld.xz-${cream.start};
+      float depth = dot(delta,front);
+      float along = dot(delta,axis);
+      float porch = smoothstep(-1.12,-.92,along)*(1.-smoothstep(${cream.width},${cream.width}+.10,along))
+        *smoothstep(-.06,.02,depth)*(1.-smoothstep(1.16,1.28,depth))
+        *smoothstep(3.3,3.48,vPWorld.y)*(1.-smoothstep(4.95,5.5,vPWorld.y));
+      float receiver = max(0.,dot(nWorld.xz,front))*smoothstep(-.4,.2,nWorld.y);
+      iblIrradiance += laneSky*porch*receiver*lowSun*(1.-.75*g_sunVis)*mix(1.4,3.8,smoothstep(.08,1.,depth));
+    }
+    // IMG_2205. Both upper banks on greyShadeHost see the opposite
+    // limewash above the parasol and cassette. The dining screen below
+    // them stays in deep shade. Restrict the estimated low-sun return
+    // to the shallow timber relief on registry edge 38.
+    if (lowSun>0. && vPWorld.y>3.2 && vPWorld.y<5.1 &&
+        vPWorld.x> -182. && vPWorld.x< -173.) {
+      vec2 edge = vec2(-7.72,4.61);
+      vec2 axis = normalize(edge);
+      vec2 outward = vec2(axis.y,-axis.x);
+      vec2 pos = vPWorld.xz-vec2(-174.06,3.53);
+      float along = dot(pos,axis);
+      float bank = smoothstep(0.,.24,along)*smoothstep(0.,.24,length(edge)-along)
+        *(1.-smoothstep(.08,.14,abs(dot(pos,outward))))
+        *smoothstep(3.2,3.4,vPWorld.y)*(1.-smoothstep(4.86,5.1,vPWorld.y));
+      float receiver = max(0.,dot(nWorld.xz,outward))*smoothstep(-.4,.2,nWorld.y);
+      iblIrradiance += laneSky*bank*lowSun*receiver*(1.-.75*g_sunVis)*3.8;
+    }
+  #endif
+  // IMG_3169, 3170 and 2205. One estimated sky strip spans the lawn,
+  // pool and facing homes. Bound the opening by the courtyard rather
+  // than the walking rectangle, which cuts the path before the apron.
+  // End the terrace return before the fork, rising patio and gateway.
+  // The separate low-sun term on the approach already covers these.
+  float offsetFromGate = dot(lanePos,vec2(-northAxis.y,northAxis.x));
+  float poolCoverage = (1.-smoothstep(-171.,-168.3,vPWorld.x))
+    *(1.-smoothstep(24.,27.,vPWorld.z));
+  if (poolCoverage > 0. && station > -23. && station < 13. && offsetFromGate > -13. && offsetFromGate < 30.) {
+    vec2 westAxis = vec2(-northAxis.y,northAxis.x);
+    float strip = clamp(offsetFromGate,1.5,18.);
+    vec2 toOpening = northAxis*(-4.-station)+westAxis*(strip-offsetFromGate);
+    vec3 toSky = vec3(toOpening.x,10.-vPWorld.y,toOpening.y);
+    float d2 = dot(toSky,toSky);
+    float skyArea = 169./(169.+d2);
+    float facing = dot(nWorld,toSky)*inversesqrt(max(.01,d2));
+    float cosine = max(0.,facing);
+    float courtMask = poolCoverage*smoothstep(-23.,-19.6,station)*(1.-smoothstep(11.25,13.,station))
+      *smoothstep(-13.,-9.,offsetFromGate)*(1.-smoothstep(24.,30.,offsetFromGate));
+    // The gate remains sheltered. Ease the transition toward the south
+    // end of the basin, away from the narrow approach between the piers.
+    float poolSide = smoothstep(3.,9.,offsetFromGate);
+    float openSky = 1.-smoothstep(2.5+4.*poolSide,9.+3.*poolSide,station);
+    float reach = openSky*(1.-smoothstep(3.,6.,vPWorld.y));
+    float strength = 2.6+1.6*lowSun;
+    #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+      // Keep the upper plaster and reverse gate. Below the sill retain
+      // contact at grade but let scattered light reach the lower wall.
+      float vertical = 1.-smoothstep(.12,.6,abs(vPNormal.y));
+      // Narrow the light loss to the contact zone on the pool side.
+      // The stucco already includes crevice occlusion and splash wear.
+      float wall = vertical*mix(.28+.72*smoothstep(.015,.55,vPWorld.y),
+        .46+.54*smoothstep(.015,.23,vPWorld.y),openSky);
+      // Clip the empty NW corner of the deck lighting mask. In the
+      // direction of the west terrace the traced apron ends at 6.04 m,
+      // and the retaining face begins beyond 9.73 m (IMG_2204).
+      vec2 fromDeck = vPWorld.xz-vec2(-176.65,20.1);
+      vec2 offDeck = abs(fromDeck)-vec2(8.35,9.50);
+      float west = dot(fromDeck,vec2(-.54,-.84))-8.35;
+      float house = smoothstep(.01,1.,max(west,max(offDeck.x,offDeck.y)));
+      strength = mix(reach*strength,wall*(14.+4.*lowSun),house);
+    #else
+      // Shared diffuse term on grass, stone, iron, coping and basin.
+      // Leaves scatter through both faces. Hedge cores and trunks see
+      // the broad sky even when their normal misses the strip centre.
+      float scattered = ps.trans;
+      #if defined(ELENA_UNDERPLANT)
+        scattered = max(scattered,.55);
+      #endif
+      float canopy = smoothstep(.015,.32,vPWorld.y)*scattered;
+      cosine = mix(cosine,.34+.66*max(facing,-ps.trans*facing),canopy);
+      strength *= reach*(1.+1.8*canopy);
+    #endif
+    #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+      // The west and north faces see the opposite two-storey roofline
+      // across the court. An infinite facing wall of height h above the
+      // receiver intercepts h/sqrt(h*h+d*d) of the upper diffuse field.
+      // Provisional 6 m eaves, 30 m span. Keep the reflected wall term
+      // below, without also counting the same horizon as open sky.
+      vec2 bank = 1.-smoothstep(vec2(-185.,10.),vec2(-181.,12.),vPWorld.xz);
+      float terrace = max(bank.x,bank.y)*smoothstep(-196.,-194.,vPWorld.x)
+        *(1.-smoothstep(-166.,-164.,vPWorld.x))*(1.-smoothstep(24.6,25.,vPWorld.z))
+        *smoothstep(1.,3.,vPWorld.z);
+      float h = max(0.,6.-vPWorld.y);
+      float skyline = terrace*h*inversesqrt(900.+h*h);
+      float blockedSky = patioSkyBlocked(vPWorld,vPNormal);
+      strength *= (1.-blockedSky)*(1.-skyline);
+    #endif
+    iblIrradiance += laneSky*courtMask*cosine*skyArea*strength;
+    // IMG_2204/2205, 3169/3170. The strip centre recedes behind the
+    // patio leaves. Even there the upper hemisphere sees a broad arc
+    // of sky and the opposite limewashed front. Approximate that second
+    // diffuse source by a horizontal band fading towards the piers.
+    // Weight it towards receivers in shadow, preserving the sun gradient.
+    float shaded = 1.-clamp(g_sunVis,0.,1.);
+    float band = courtMask*reach*(.16+.84*shaded);
+    float horizon = max(0.,.5+.5*nWorld.y);
+    float diffuseArc = horizon*(.62+.38*cosine);
+    #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+      // Restrict the return to lower outward faces. Retain dark soffits.
+      diffuseArc *= vertical*smoothstep(.01,.22,vPWorld.y)*max(0.,facing);
+    #elif defined(ELENA_UNDERPLANT)
+      // The clipped hedge core represents many leaf orientations.
+      // Keep the soil line and the self-shadow on downward leaves.
+      diffuseArc += smoothstep(.01,.31,vPWorld.y)*(.72+.56*horizon);
+    #endif
+    #if defined(ELENA_LIME) || defined(ELENA_JAMB)
+      // Only the upper half of the broad return sees the sky.
+      diffuseArc *= .5+.5*(1.-blockedSky)*(1.-skyline);
+    #endif
+    vec3 returnTint = mix(vec3(1.,.95,.83),vec3(1.,.91,.80),lowSun);
+    iblIrradiance += returnTint*uBounce*band*diffuseArc*(2.45+1.45*lowSun);
+  }
   #ifdef ELENA_LIME
     // IMG_2202 / 2361. Above the courtyard the sun reaches the upper
     // storey and the two returns. Fade at the eaves and at the garden edge.
@@ -699,8 +924,10 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
           }`);
     }
 
+    const lime = o.key === "stucco" || o.key === "stuccoWarm";
+    const shade = lime || o.key === "painted" || o.key === "timberDark" ? PATIO_SHADE : "";
     let f = shader.fragmentShader;
-    f = f.replace("#include <common>", `#include <common>\n${LIB_GLSL}\n${o.surface}`);
+    f = f.replace("#include <common>", `#include <common>\n${LIB_GLSL}\n${shade}\n${o.surface}`);
     f = f.replace(
       "#include <map_fragment>",
       `PS ps = pilotSurface(vPWorld, vPUv, normalize(vPNormal));
@@ -726,7 +953,6 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
           material.clearcoat = ps.clear; material.clearcoatRoughness = clamp(sqrt(cr * cr + min(3.0 * var2, 0.25)), 0.03, 1.0); }
       #endif`,
     );
-    const lime = o.key === "stucco" || o.key === "stuccoWarm";
     const receiver = lime ? "ELENA_LIME" : o.key === "painted" ? "ELENA_JAMB"
       : o.key === "terracotta" ? "ELENA_LANDING" : o.key === "timberDark" ? "ELENA_RAIL"
       : o.key === "leaves" || o.key === "foliagecore" ? "ELENA_UNDERPLANT"

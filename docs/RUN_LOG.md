@@ -47,6 +47,33 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · South pool integration and review
+
+- [#525 comparisons and independent verdict](reviews/pilot/L3/REVIEW.md). The reviewer accepted the repaired north door bases, closed corners, west arcade and east turret against eleven full-size photos. The two cacti are distinct. The eastern one is estimated and the one by north wall 10 is missing.
+- Integrated the south fronts with #534, #523 and #530. Kept both sets of photo requests and rebuilt the reference graph and patio inventory. The combined build passed with 687 references and zero reference problems.
+- The first placement audit missed the backing terrace in the inventory. Added its outline from the aerial and downgraded 19 unproven positions. Only missing position packets remain for 13 masks and 41 south-front features, listed in the PR. Keep the terrace inferred and the other flags estimated. Check the requested north door views before refining the row.
+- The north perimeter integration passed 14 independent midday and golden views and all 21 layout routes in both directions. The direct renders omitted sky. Service covers, alley paving, neighbouring fronts and contact shadows remain unfinished. See the PRs for final patrol and check results.
+
+### 27 December 2026 · Gateway and north perimeter integration
+
+- Merged the #523 gateway from main into #530. The wall generator respects both the gallery and the perimeter wall height. Planting keeps the patio exclusions, north hedge replacements and draw order. The bed beyond the stair remains inferred.
+- The independent reviewer compared note 3 at its recorded camera against #523. The hedge and planter enclose the terrace, with floor-level double doors in place of the window. The direct render omits sky. This closes the note only for those two changes.
+- Both stair flights, upper shutter sightlines, handrail and canopy checks passed. The first tourist run used a missing default server. All four tests passed on the integration server. Passes 23–25 below record the photo reviews. See #530 for the combined checks and review.
+
+### 27 December 2026 · Striped bay and shower fittings
+
+[Draft #530, passes 23–25](reviews/afterlight-north-pool/README.md). Pass 23 added the pale lanterns, spiky crowns and divergent shower heads. The first review found dark round clumps in the flowering branches and stripes that were too broad. Pass 24 replaced the cores with branching canes, leaves and flowers. Pass 25 used the higher resolution courtyard photo for the cloth pattern and curved hem. Independent review accepted those details. The complete west views still failed, chiefly on shadow contact and the landing. The glass fence is explicitly excluded by #451. The draft incorporates #534 and leaves #523 separate.
+
+The earlier pass 22 layout timeout cleared on an unchanged run after the render jobs finished. Run the layout check separately from heavy software rendering.
+
+### 27 December 2026 · North Pool perimeter in Afterlight
+
+[Draft #530 and comparisons](reviews/afterlight-north-pool/README.md). Ported the north and west detail from pass 20 onto 19d7c191 with #526. The first evidence run identified stale indexes. Regeneration cleared it. An old west comparison position fell outside the walkable baseline, so the three affected views start with pass 20. The first independent review rejected the perimeter.
+
+Pass 22 incorporated the #528 garden and rebuilt the timber gallery, shade, low-sun response, pollard and flowering return. The second review accepted those changes in golden and midday light. Full Elena parity remains open. The separate eastern shower estimate passed the deck checks but lacked a verified placement packet. It was excluded. New photo requests cover the shower and west wall end.
+
+All eight active GitHub checks passed on the scene revision. The local layout run twice exceeded the wait for reference pins at the coastal gate. A local combination with the newer #523 patio compiled and matched both route traces. That patio remains separate. No release or merge.
+
 ### 27 December 2026 · Elena gateway gallery, dining terrace and vine
 
 - **Scope** — [#523](https://github.com/daveyboyc/villacana-venture/pull/523), continuing 57d60c2. IMG_3167 shows three upper doors behind the rail west of the paired windows. This is part 1 of 6265201UF1366N, separate from the galleries in #530.

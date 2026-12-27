@@ -10,6 +10,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 |---|---|---|---|
 | [South upper window](reviews/mp1-south-window/README.md) | middle-pool | #534 | Each face now cuts its own openings. The window is clear and the two lamps draw once each. The pointed trim below the sill is missing and the glass is darker than in the photo. |
 | [West steps patrol](reviews/mp1-west-patrol/README.md) | middle-pool | #529 | Diagnostic only. 1,143 samples in both directions and across the bank. Exact step stations and bank profile remain estimates. |
+| North and west terraces, planting, pool fittings and golden hour | north-pool | [#530](reviews/afterlight-north-pool/README.md) | Pass 25 received scoped photo approval for the planting and awning. Contact shadows, the landing and the passage remain below Elena. The brief excludes the pool fence. |
 | North garden bollard, slatted bin and planting around the yuccas | north-pool | [#528](reviews/afterlight-north-garden/README.md) | Second pass puts the post fully on the grass. All 56,000 access samples unchanged. Planting and fitting offsets estimated. Raised patio separate in #523. |
 | Elena gateway patio and western gallery | north-pool | [#523](reviews/afterlight-gateway-patio/README.md) | Revised gallery, dining boards and winter climber. Door recess estimated. Western bed length inferred and return unverified. |
 | Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Merged 26 December. Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
@@ -29,7 +30,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 ## Next
 
-1. Check new notes, branches and draft claims first. Note 3 belongs to #523. Check note 6 against #523 and the merged #528 (north garden) before picking any work near the tunnel.
+1. Check new notes, branches and draft claims first. Note 3 was addressed in #523. Check note 6 against #523 and #528 (north garden) before picking any work near the tunnel.
 2. If middle pool is free, reproduce one of the faults below. Check the west door and the strip by the corner against current renders. The west steps probe and south upper window are covered by #529 and #534.
 3. Otherwise follow the first unfinished, unclaimed area in [the standard](ELENA_STANDARD.md) under [the workflow](WORKFLOW.md).
 
@@ -59,7 +60,7 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 |---|---|---|---|
 | 1 | `2026-12-19T19-20-30Z_elena-north_f070` | Looks like floating objects; should have solid corners | Closed: solid piers, and the walls beside the arch reach the ground. Verifier compared the same view, `after-note-1.jpg` in `docs/reviews/elena-walkway-standard/` |
 | 2 | `2026-12-19T19-20-47Z_elena-north_xs6b` | Missing planters and plants | Paused 26 December: Base only, and Afterlight already has planting there. Photos show kerbed shrub beds, climbers and white planters along that wall |
-| 3 | `2026-12-23T12-22-14Z_elena-north_9v5v` | Should be an enclosed patio, with large double doors from the ground where the windows are | Built in #503, approved on the third check; estimated positions. Still open to the west (photo request `north-pool-gateway-patio-west`), and awaiting Afterlight repairs and independent recheck in #523. See run 1 in [RUN_LOG.md](RUN_LOG.md) |
+| 3 | `2026-12-23T12-22-14Z_elena-north_9v5v` | Should be an enclosed patio, with large double doors from the ground where the windows are | Closed for enclosure and floor-level doors in #503 and #523. Independent [same-view check](reviews/afterlight-gateway-patio/note-3-after.jpg) on 2f8802c. Western return still unproven, request `north-pool-gateway-patio-west` remains open |
 | 4 | `2026-12-23T12-33-41Z_elena-north_6gs1` | Sync test only | Closed, no change asked for |
 | 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Closed: the top rests on full piers and side walls. Verifier compared the same view, `after-note-5.jpg` |
 | 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | Answered by ELENA_STANDARD.md; open. The tunnel now corresponds; still missing around it: lantern by the arch, planting and climbers on both sides, window grilles |
@@ -84,6 +85,7 @@ Found by the reviewers and not yet fixed. Views open with `/afterlight?cam=<id>`
 
 | Piece | Why | Needs |
 |---|---|---|
+| North Pool west wall end and east shower foot | #530. The hedge hides the wall junction and the two shower images share a station | See north-pool-west-wall-end and north-pool-east-shower-foot |
 | Garden-door bed soil, Cervantes | Two failed reviews | Photo request logged |
 | Six wall gaps, Cervantes | No camera is accurate enough to move a wall end | Photo requests logged |
 
@@ -109,6 +111,7 @@ new branch from `main` rather than merging the old one, check it against the pho
 
 ## For Dave
 
+- North Pool [#530](reviews/afterlight-north-pool/README.md) preserves the latest Elena gateway garden. The terrace details and low sun passed scoped review. The whole perimeter still needs work. Two new photo requests cover the west wall by the crowned doors and the shower foot through the glass.
 - How often the coordinator should run. Run 1 suggests one piece a day at most.
 - GitHub does not run `npm run test:layout`, so a fault it catches reached `main` with every check green (#504). Add it?
 - 65 tasks in `data/build_queue.json` say "in progress". Those with no open branch or pull request should go back to open.
