@@ -9,7 +9,17 @@ import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import { MeshBuilder, type V3 } from "../util/mesh";
 import type { Builders } from "./architecture";
 
-const { grilleStation, lantern } = fittings;
+const { grilleStation, lantern, shoulderStations } = fittings;
+// IMG_2974/2806. The first cage is directly behind the wall light.
+// Here the pilot's gate return is at lane offset ~1.62, in front of
+// the registry wall. Fit the bars to the trough lip (~1.05) rather
+// than burying the shutter. Only this projection is provisional.
+const gateShift = -.56;
+const grilleBays = [
+  { centre: shoulderStations[0], shift: gateShift },
+  { centre: shoulderStations[1], shift: 0 },
+  { centre: grilleStation, shift: 0 }
+];
 
 // IMG_2967, 2800 and 2197. North from the crossing along Elena, west
 // along Cervantes. The lane centrelines differ from square by 0.58°.
@@ -137,16 +147,7 @@ function underside(m: MeshBuilder, f: Frame, y: number, a: number, b: number, c:
   m.horizontal(rectRing(f,a,b,c,d),y,false);
 }
 
-/**
- * Provisional returns between existing wall ends, measured in the pilot
- * from the pool end of Elena. Stations increase toward Cervantes, positive
- * offsets are west. Only the wall junctions are inferred. No public opening
- * is closed. Refit these positions if the traced garden wall replaces the
- * current lane generator (its east face is about 1.35 m nearer the path).
- */
-export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberDark"|"ironG"|"terra"|"ironB"|"ceramic"|"coir">): void {
-  const { from, to } = north.lane;
-  const f = frameFrom(from as P2, [to[0] - from[0], to[1] - from[1]]);
+function masonry(f: Frame) {
   const box = (m: MeshBuilder, a: number, b: number, c: number, d: number, low: number, high: number) => {
     const [x,z] = toWorld(f, (a+b)/2, (c+d)/2);
     m.obox(x,z,f.ax,f.az,b-a,d-c,low,high);
@@ -162,6 +163,21 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
     if (c<w) underside(m,f,low,u,v,c,w);
     if (r<d) underside(m,f,low,u,v,r,d);
   };
+
+  return { box, cap };
+}
+
+/**
+ * Provisional returns between existing wall ends, measured in the pilot
+ * from the pool end of Elena. Stations increase toward Cervantes, positive
+ * offsets are west. Only the wall junctions are inferred. No public opening
+ * is closed. Refit these positions if the traced garden wall replaces the
+ * current lane generator (its east face is about 1.35 m nearer the path).
+ */
+export function addElenaLaneRepairs(B: LaneBuilders): void {
+  const { from, to } = north.lane;
+  const f = frameFrom(from as P2, [to[0] - from[0], to[1] - from[1]]);
+  const { box, cap } = masonry(f);
 
   // IMG_2200/2201, 2363 and 2974. The east gateway wing ends at offset
   // -1.00, the garden wall starts at -2.00. Retain the photographed dark
@@ -282,22 +298,47 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   box(B.stucco,10.655,10.855,2.38,2.58,-.02,2.01);
   cap(B.painted,2.01,2.075,[10.625,10.885,2.37,2.58],[10.655,10.855,2.38,2.58]);
 
+  for (const {centre,shift} of grilleBays) {
+    const [ox,oz] = toWorld(f,0,shift);
+    addGrille(B,{...f,ox,oz},centre,shift ? 2.24 : 2.04);
+  }
+
+  addCornerBeds(B);
+  addOppositeFrontage(B);
+
+  // IMG_2455 and 2800. Narrow return from the generated low wall into
+  // the taller plaque wall. Their ends are 40 mm apart longitudinally.
+  box(B.stucco,32.965,33.115,2.045,2.335,-.02,1.84);
+  box(B.painted,32.96,33.13,2.025,2.35,1.84,1.945);
+
+  // IMG_2540. Return the white wall around the garden corner behind
+  // the planting. Join the two perpendicular runs, including their coping.
+  box(B.stucco,36.54,37.035,-2.695,-2.065,-.02,1.845);
+  box(B.painted,36.53,37.065,-2.71,-2.04,1.845,1.965);
+  // The segmented Cervantes wall has a second 1 cm slit at its kink.
+  box(B.stucco,36.855,37.165,-3.555,-3.45,-.02,1.855);
+  box(B.painted,36.84,37.18,-3.56,-3.445,1.855,1.975);
+}
+
+type LaneBuilders = Pick<Builders,"stucco"|"painted"|"timberDark"|"ironG"|"terra"|"ironB"|"ceramic"|"coir">;
+
+function addGrille(B: LaneBuilders, f: Frame, centre: number, seat: number): void {
   // H7, IMG_2461 and 2201. The camera ray meets the blank west
   // frontage at station 28.99, offset 2.00. The rendered lane wall
   // stands forward of the house here. Return the surround to the house
   // above its coping and keep the adjacent bay beyond 30.2 separate.
   // All dimensions and this station are provisional photographic fits.
-  const centre = grilleStation;
+  const { box, cap } = masonry(f);
   const bay = (m: MeshBuilder, a: number, b: number, front: number, back: number, y: number, top: number) =>
     box(m, centre+a, centre+b, front, back, y, top);
   bay(B.stucco,-.565,.565,1.925,2.415,1.81,2.565);
-  bay(B.painted,-.565,.565,1.925,2.04,.34,1.82);
+  bay(B.painted,-.565,.565,1.925,seat,.34,1.82);
   bay(B.painted,-.63,.63,1.57,2.02,.055,.37);
   underside(B.painted,f,.055,centre-.63,centre+.63,1.57,2.02);
   cap(B.terra,.37,.405,[centre-.657,centre+.657,1.546,2.02],[centre-.63,centre+.63,1.57,2.02]);
   bay(B.terra,-.475,.475,1.805,1.95,1.365,1.404);
   underside(B.terra,f,1.365,centre-.475,centre+.475,1.805,1.925);
-  underside(B.stucco,f,1.81,centre-.565,centre+.565,2.04,2.415);
+  underside(B.stucco,f,1.81,centre-.565,centre+.565,seat,2.415);
   // IMG_2971. Stepped plaster throat under the projecting cornice.
   cap(B.painted,2.436,2.485,[centre-.578,centre+.578,1.851,2.395],[centre-.565,centre+.565,1.925,2.395]);
   cap(B.painted,2.485,2.585,[centre-.60,centre+.60,1.79,2.41],[centre-.578,centre+.578,1.851,2.395]);
@@ -341,61 +382,49 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
       }
     }
   }
-
-  addCornerBeds(B);
-  addOppositeFrontage(B);
-
-  // IMG_2455 and 2800. Narrow return from the generated low wall into
-  // the taller plaque wall. Their ends are 40 mm apart longitudinally.
-  box(B.stucco,32.965,33.115,2.045,2.335,-.02,1.84);
-  box(B.painted,32.96,33.13,2.025,2.35,1.84,1.945);
-
-  // IMG_2540. Return the white wall around the garden corner behind
-  // the planting. Join the two perpendicular runs, including their coping.
-  box(B.stucco,36.54,37.035,-2.695,-2.065,-.02,1.845);
-  box(B.painted,36.53,37.065,-2.71,-2.04,1.845,1.965);
-  // The segmented Cervantes wall has a second 1 cm slit at its kink.
-  box(B.stucco,36.855,37.165,-3.555,-3.45,-.02,1.855);
-  box(B.painted,36.84,37.18,-3.56,-3.445,1.855,1.975);
 }
 
 /** IMG_2461. The two weathered shutters share one local material. The
  * projecting lips catch diffuse light from the opposite limewashed wall.
  * Stain, edge bevel and falloff into the recess are provisional. */
-function addGrilleShutter(group: THREE.Group, f: Frame): void {
+function addGrilleShutter(group: THREE.Group, lane: Frame): void {
   const wood = new MeshBuilder();
-  const board = (u: number, width: number, front: number, back: number, low: number, high: number) => {
-    const [x,z] = toWorld(f,grilleStation+u,(front+back)/2);
-    wood.obox(x,z,f.ax,f.az,width,back-front,low,high);
-  };
-  wood.seed = -1; // recessed backing
-  board(0,.88,1.896,1.95,1.40,2.425);
-  for (const offset of [-.22,.22]) {
-    wood.seed = 0;
-    for (const u of [offset-.194,offset+.194])
-      board(u,.044,1.853,1.904,1.403,2.43);
-    for (const y of [1.403,1.889,2.377]) {
-      board(offset,.35,1.852,1.905,y,y+.052);
-      // The lowest rail is bedded in the sill. The two higher ones
-      // project from the backing between the inner faces of the stiles.
-      const u = grilleStation+offset;
-      if (y>1.404) underside(wood,f,y,u-.172,u+.172,1.852,1.896);
-    }
-    for (let k=0;k<22;k++) {
-      wood.seed = 1+k+(offset>0 ? 22 : 0);
-      const y=1.456+.039*k+(k>=11?.052:0);
-      // Keep the 34 mm rise in each 39 mm pitch. The upper leading
-      // corner is eased within that profile. Ends embed in the stiles.
-      const edge = (side: number, depth: number, h: number): V3 => {
-        const [x,z] = toWorld(f,grilleStation+offset+side*.174,1.852+depth);
-        return [x,y+h,z];
-      };
-      const strip = (d0: number, h0: number, d1: number, h1: number) =>
-        wood.quad(edge(1,d0,h0),edge(-1,d0,h0),edge(-1,d1,h1),edge(1,d1,h1));
-      strip(0,0,0,.007);
-      strip(0,.007,.003,.0115);
-      strip(.003,.0115,.048,.034);
-      strip(.048,.024,0,0);
+  for (const {centre,shift} of grilleBays) {
+    const [ox,oz] = toWorld(lane,0,shift);
+    const f = {...lane,ox,oz};
+    const board = (u: number, width: number, front: number, back: number, low: number, high: number) => {
+      const [x,z] = toWorld(f,centre+u,(front+back)/2);
+      wood.obox(x,z,f.ax,f.az,width,back-front,low,high);
+    };
+    wood.seed = -1; // recessed backing
+    board(0,.88,1.896,1.95,1.40,2.425);
+    for (const offset of [-.22,.22]) {
+      wood.seed = 0;
+      for (const u of [offset-.194,offset+.194])
+        board(u,.044,1.853,1.904,1.403,2.43);
+      for (const y of [1.403,1.889,2.377]) {
+        board(offset,.35,1.852,1.905,y,y+.052);
+        // The lowest rail is bedded in the sill. The two higher ones
+        // project from the backing between the inner faces of the stiles.
+        const u = centre+offset;
+        if (y>1.404) underside(wood,f,y,u-.172,u+.172,1.852,1.896);
+      }
+      for (let k=0;k<22;k++) {
+        wood.seed = 1+k+(offset>0 ? 22 : 0);
+        const y=1.456+.039*k+(k>=11?.052:0);
+        // Keep the 34 mm rise in each 39 mm pitch. The upper leading
+        // corner is eased within that profile. Ends embed in the stiles.
+        const edge = (side: number, depth: number, h: number): V3 => {
+          const [x,z] = toWorld(f,centre+offset+side*.174,1.852+depth);
+          return [x,y+h,z];
+        };
+        const strip = (d0: number, h0: number, d1: number, h1: number) =>
+          wood.quad(edge(1,d0,h0),edge(-1,d0,h0),edge(-1,d1,h1),edge(1,d1,h1));
+        strip(0,0,0,.007);
+        strip(0,.007,.003,.0115);
+        strip(.003,.0115,.048,.034);
+        strip(.048,.024,0,0);
+      }
     }
   }
   const finish = pilotMaterial({
@@ -403,10 +432,13 @@ function addGrilleShutter(group: THREE.Group, f: Frame): void {
     surface: /* glsl */ `
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
-  vec2 lane = vec2(${f.ax},${f.az});
-  vec2 p = wp.xz - vec2(${f.ox},${f.oz});
-  float u = dot(p,lane) - ${grilleStation};
-  float depth = dot(p,vec2(-lane.y,lane.x)) - 1.852;
+  vec2 lane = vec2(${lane.ax},${lane.az});
+  vec2 p = wp.xz - vec2(${lane.ox},${lane.oz});
+  float station = dot(p,lane);
+  bool gate = abs(station - ${shoulderStations[0]}) < 1.;
+  float u = gate ? station - ${shoulderStations[0]} :
+    (abs(station - ${shoulderStations[1]}) < 1. ? station - ${shoulderStations[1]} : station - ${grilleStation});
+  float depth = dot(p,vec2(-lane.y,lane.x)) - 1.852 - (gate ? ${gateShift} : 0.);
   bool slat = vPSeed > .5;
   vec2 grainUV = slat ? vec2(u,wp.y+depth) : vec2(wp.y,u);
   float grain = fbm2(grainUV*vec2(3.,83.)+vPSeed*3.19);
