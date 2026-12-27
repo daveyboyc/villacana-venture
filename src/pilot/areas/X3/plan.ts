@@ -1,3 +1,4 @@
+import laneEdges from "../../../../data/cervantes_lane_edges.json";
 import carPark from "../../../../data/picasso_car_park.json";
 import carParkDetails from "../../../../data/picasso_car_park_details.json";
 import westLawn from "../../../../data/picasso_west_lawn.json";
@@ -16,6 +17,13 @@ import {
   type P2,
 } from "../../util/geom";
 import { station as cervantesStation } from "../W1/plan";
+
+// The white planter and its hedge share the same corner in the Cervantes frame.
+export function thujaPlanter() {
+  const bed = laneEdges.planters.find((b) => b.id === "cervantes-east-north-thuja-planter");
+  if (!bed) throw new Error("Cervantes thuja planter is missing from data/cervantes_lane_edges.json");
+  return bed;
+}
 
 /**
  * Shared B0/E1 pilot vertical datum offset from middle-pool survey datum (y_MP).

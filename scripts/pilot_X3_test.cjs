@@ -141,3 +141,48 @@ test("X3 source modules respect pilot allowlist and contain no personal/resident
   }
   assert.ok(streetLayout.mainParkingRing.length >= 4, "Expected mainParkingRing polygon");
 });
+
+test("X3A and X3B hedges stay inside the east edge and seal every shoulder", () => {
+  const { buildSync } = require("esbuild");
+  const bundle = buildSync({
+    stdin: { resolveDir: ROOT, contents: `
+      export { buildThujaHedge } from "./src/pilot/areas/X3/planting";
+      export { station } from "./src/pilot/areas/W1/plan";
+      export { MeshBuilder } from "./src/pilot/util/mesh";
+      export { mulberry32 } from "./src/pilot/util/rng";
+    ` },
+    bundle: true, external: ["three"], platform: "node", format: "cjs", write: false,
+  });
+  const api = {};
+  new Function("module", "require", bundle.outputFiles[0].text)(api, require);
+  const { buildThujaHedge, station, MeshBuilder, mulberry32 } = api.exports;
+  const bed = require("../data/cervantes_lane_edges.json").planters.find(
+    (b) => b.id === "cervantes-east-north-thuja-planter",
+  );
+  const core = new MeshBuilder(), leaf = new MeshBuilder();
+  let draws = 0;
+  const rng = mulberry32(39601);
+  buildThujaHedge(core, leaf, () => { draws++; return rng(); });
+  // Preserve the stream used for the pollard, street planting and the rest of X3.
+  assert.equal(draws, 5814);
+  for (const mesh of [core, leaf]) {
+    assert.ok(mesh.vertexCount > 0);
+    for (let i = 0; i < mesh.pos.length; i += 3) {
+      const [s, o] = station(mesh.pos[i], mesh.pos[i + 2]);
+      assert.ok(s >= bed.s[0] && s <= bed.s[1] && o <= bed.o[0], `Overhang at ${s}, ${o}`);
+    }
+  }
+  // Flat-shaded faces use distinct vertices. Pair their directed edges in
+  // position space, including the short diagonal edges along each bevel.
+  const edges = new Map();
+  const key = (i) => core.pos.slice(3 * i, 3 * i + 3).join(",");
+  for (let i = 0; i < core.idx.length; i += 3) {
+    const tri = core.idx.slice(i, i + 3).map(key);
+    for (let j = 0; j < 3; j++) {
+      const a = tri[j], b = tri[(j + 1) % 3];
+      const edge = [a, b].sort().join("/");
+      edges.set(edge, (edges.get(edge) || 0) + (a < b ? 1 : -1));
+    }
+  }
+  for (const [edge, balance] of edges) assert.equal(balance, 0, `Open edge ${edge}`);
+});
