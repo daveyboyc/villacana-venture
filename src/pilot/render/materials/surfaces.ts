@@ -1766,19 +1766,19 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       // retain fine detail along the nearer axis without distance crawl.
       float pump = 1.-smoothstep(1.6,3.4,length(field));
       // IMG_2205: close-cut straw and green blades beside the pump.
-      // Narrow the two existing fields along Z, retaining longer
-      // clusters in X. Spacing and colour are provisional. Use
+      // Cross two compact tufts to avoid long rows at grazing angles.
+      // Spacing and colour are provisional. Use
       // the same periods for the pixel filter and the blade pattern.
-      vec4 a = pump>0. ? vec4(23.,15.,33.,145.) : vec4(103.,26.,38.,48.);
-      vec4 b = pump>0. ? vec4(56.,31.,32.,132.) : vec4(42.,59.,27.,115.);
+      vec4 a = pump>0. ? vec4(91.,48.,34.,84.) : vec4(103.,26.,38.,48.);
+      vec4 b = pump>0. ? vec4(62.,65.,58.,107.) : vec4(42.,59.,27.,115.);
       float across = (vnoise2(mat2(a.x,a.y,-a.z,a.w)*field+shoot)-.5)
         *(1.-smoothstep(.54,1.1,max(dot(a.xz,tuftPixel),dot(a.yw,tuftPixel))));
       float along = (vnoise2(mat2(b.x,-b.y,b.z,b.w)*field+shoot)-.5)
         *(1.-smoothstep(.54,1.1,max(dot(b.xz,tuftPixel),dot(b.yw,tuftPixel))));
       float stems = .64*across+.56*along;
       vec3 cut = mix(vec3(.138,.184,.075),vec3(.335,.29,.148),
-        clamp(.15+straw+.61*stems+.42*wear,0.,1.));
-      cut *= max(.29,1.+.16*clump+.25*shoot+.39*tip+.51*fibre+1.23*stems);
+        clamp(.15+straw+.53*stems+.42*wear,0.,1.));
+      cut *= max(.29,1.+.16*clump+.26*shoot+.49*tip+.62*fibre+1.09*stems);
       turf = mix(turf,cut,pump);
       // IMG_2206. Resolve short crossed tufts on the western crescent.
       // Retain broad colour variation at grazing angles.
