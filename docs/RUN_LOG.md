@@ -47,6 +47,15 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Picasso approach at the Cervantes planter
+
+- **Scope and evidence** — [#540, matched views](reviews/pilot/X3/THUJA.md). IMG_2444 shows the continuous white rim and clipped hedge. IMG_3202 shows the turn behind the pollard. IMG_2443 gives context farther along the lane. None locates the end precisely.
+- **Built** — Both hedge runs meet inside the shared planter end. Two faces follow each end bevel to close the daylight slit. The 5,814 random draws stay in sequence. No surveyed shape, walkable boundary or registry footprint changed.
+- **Independent review** — Approved on the first round from X3A, X3B, the approach, the bend, a low view and farther west. No slit or clipping was visible. The hedge remains dark and boxy. Verify the white base across the lawn before extending the wall.
+- **Checks and failures** — Five Node tests and TypeScript passed. The X3 tourist lost the waypoint array when Playwright copied the route into the browser. The runner now sends it explicitly. Three junction runs at 0 and ±0.45 m and the 802.74 m return route matched the baseline without snags. These were movement checks. Separate stills cover the visuals. CI caught outdated context hashes on the first scene push. Rebuilding them cleared the placement check with 687 references and no reference errors. See the PR for the final layout and walk results.
+- **Time** — Started at 10:31 UTC. Rendering on software and the final GitHub checks took longest.
+- **Earlier reviews** — #538 passed an independent comparison of notes 2 and 6, both saved cameras and the reverse in Layout and Details. The two placements remain estimates. #539 merged into the shared pilot only. Its Balanced hedge, patio and yucca views scored 8.2, 8.0 and 8.0 at midday and 8.1, 8.2 and 8.1 at golden hour. Fine yucca tips show stepping.
+
 ### 27 December 2026 · Elena north, inbox notes 2 and 6
 
 - **Scope** — [#538](https://github.com/daveyboyc/villacana-venture/pull/538) follows the two outstanding Base requests on main 281fc33. The gateway, enclosure and steps are already in the model. No note asked to change the sync test.

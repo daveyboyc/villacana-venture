@@ -8,7 +8,6 @@ import beachLane from "../../../../data/picasso_beach_lane.json";
 import lawnWall from "../../../../data/picasso_lawn_wall.json";
 import frontPatios from "../../../../data/picasso_front_patios.json";
 import cervantesEastDetails from "../../../../data/cervantes_east_details.json";
-import laneEdges from "../../../../data/cervantes_lane_edges.json";
 import skeleton from "../../../../public/map/skeleton.json";
 import { REGISTRY } from "../../data/registry";
 import { pilotMaterial } from "../../render/materials/common";
@@ -29,7 +28,7 @@ import { moulding, slab } from "../../util/solid";
 import { rod } from "../W1/forms";
 import { point as cervantesPt } from "../W1/plan";
 import type { X3Mats } from "./materials";
-import { beachPt, servicePt, toB0, WALL_FRAME, WALL_LENGTH, x3Y } from "./plan";
+import { beachPt, servicePt, thujaPlanter, toB0, WALL_FRAME, WALL_LENGTH, x3Y } from "./plan";
 
 interface SkelBuilding {
   id: string;
@@ -1037,8 +1036,7 @@ function addRecessedArchedWindow(
 // ---------------------------------------------------------------------------
 /** White planter wall under the Cervantes hedge (IMG_2444, IMG_3202), from data/cervantes_lane_edges.json. */
 function buildThujaPlanter(mats: X3Mats, batch: (m: Material) => MeshBuilder): void {
-  const bed = laneEdges.planters.find((b) => b.id === "cervantes-east-north-thuja-planter");
-  if (!bed) throw new Error("Cervantes thuja planter is missing from data/cervantes_lane_edges.json");
+  const bed = thujaPlanter();
   const wall = batch(mats.plaster);
   const soil = batch(mats.base.soil);
   const [s0, s1] = bed.s;
