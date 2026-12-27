@@ -8,6 +8,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 | Piece | Area | Where | State |
 |---|---|---|---|
+| [South upper window](reviews/mp1-south-window/README.md) | middle-pool | #534 | Each face now cuts its own openings. The window is clear and the two lamps draw once each. The pointed trim below the sill is missing and the glass is darker than in the photo. |
 | [West steps patrol](reviews/mp1-west-patrol/README.md) | middle-pool | #529 | Diagnostic only. 1,143 samples in both directions and across the bank. Exact step stations and bank profile remain estimates. |
 | North garden bollard, slatted bin and planting around the yuccas | north-pool | [#528](reviews/afterlight-north-garden/README.md) | Second pass puts the post fully on the grass. All 56,000 access samples unchanged. Planting and fitting offsets estimated. Raised patio separate in #523. |
 | Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Merged 26 December. Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
@@ -19,7 +20,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |
 | Clean white walls in Afterlight: stains, damp, flaking and grime taken out of the shared wall paint | all areas | #517, merged with #521 | Merged 26 December; approved after merging. Rough midday plaster it flagged is fixed with the west fronts |
 | North side of the middle pool in Afterlight, drawn from the model's path, lawn, patio, wall and hedge shapes | middle-pool | #521 | Merged 26 December; approved after merging, with follow-ups at the gate corner, wall end and east end |
-| South and east house fronts and patios in Afterlight | middle-pool | #522 | Merged 26 December. Check the white triangle above the south window. Some bays and furniture inferred |
+| South and east house fronts and patios in Afterlight | middle-pool | #522 | Merged 26 December. South window corrected in #534. Some bays and furniture inferred |
 | West house fronts in Afterlight | middle-pool | #524 | Merged 26 December after second review. Estimated positions. Check louvres through the white door and the capped strip at the south corner |
 | House fronts on blank blocks, Afterlight | eva, seaward-lanes, paseo | #494, brought to `main` by #498 | Live |
 | Path between the junction lawns | elena, cervantes | branch `claude/charming-hopper-4e63jr` | Approved with notes; placement check red |
@@ -28,7 +29,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 ## Next
 
 1. Check new notes, branches and draft claims first. Note 3 belongs to #523. Check note 6 against #523 and the merged #528 (north garden) before picking any work near the tunnel.
-2. If middle pool is free, reproduce one of the faults below. Start with the south window. The west steps probe is covered by #529.
+2. If middle pool is free, reproduce one of the faults below. Check the west door and the strip by the corner against current renders. The west steps probe and south upper window are covered by #529 and #534.
 3. Otherwise follow the first unfinished, unclaimed area in [the standard](ELENA_STANDARD.md) under [the workflow](WORKFLOW.md).
 
 ## Middle pool follow-ups
@@ -37,7 +38,6 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 
 | Piece | Where to check |
 |---|---|
-| White triangle over the south upper window | `middle-pool-south-west-fronts`, `u=6.95` in `MP1/frontPlan.ts`. Inspect the opening cut by `plate()` in `fronts.ts` before changing dimensions |
 | West door and capped strip by the corner | Check the overlap of `W2-lime` with the west front at `u=0.35–1.7` |
 | West lanterns, roof tiles, climber and exposed earth at the steps | IMG_2245, IMG_2679 and IMG_2680. Check the low wall, hedge and lawn |
 | North gate paving and wall taper | H15 near (−138.4, 82.6), IMG_2331 and IMG_2714. Compare `data/ground_plan_middle_pool.json` and `data/raised_terraces.json` |
