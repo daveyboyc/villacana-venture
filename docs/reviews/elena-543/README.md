@@ -69,7 +69,7 @@ The independent technical probe found no remaining intersections in either bay. 
 
 [View the north lane](https://daveyboyc.github.io/villacana-venture/pr-544/afterlight?cam=H6&time=midday) · [Portal steps](https://daveyboyc.github.io/villacana-venture/pr-544/afterlight?cam=H2) · [Grille](https://daveyboyc.github.io/villacana-venture/pr-544/afterlight?cam=H7)
 
-The opposite views in [IMG_3170](../../../public/photos-ref/IMG_3170.jpg) and IMG_2974 show the curved top and a nearly straight underside. Both renderers use the same estimated 2.10 m clearance and 20 mm rise. The Base jambs now meet the lower wing walls. The technical reviewer sampled 2,418 points across those joins without finding a gap. The paired patio hood has a stronger rise, two blank ceramic plates, a bell and a broadleaf vine behind it. Their sizes and the hidden branch paths are provisional.
+The opposite views in [IMG_3170](../../../public/photos-ref/IMG_3170.jpg) and IMG_2974 show the curved top and a nearly straight underside. Both renderers use the same provisional 20 mm rise. The final clearance correction retains 2.20 m at the centre and raises the spring to 2.18 m. The pass-eight and patio screenshots predate this 80 mm lift. The Base jambs now meet the lower wing walls. The technical reviewer sampled 2,418 points across those joins without finding a gap. The paired patio hood has a stronger rise, two blank ceramic plates, a bell and a broadleaf vine behind it. Their sizes and the hidden branch paths are provisional.
 
 | Reference | Pass seven | Pass eight |
 |---|---|---|
@@ -84,7 +84,7 @@ The opposite views in [IMG_3170](../../../public/photos-ref/IMG_3170.jpg) and IM
 
 **Independent visual review** approved the shallow soffit, paired timber doors and hood, lamp, projecting grilles, three-column paving and repaired planting clearances. The right canopy barely enters the comparison frame. The yucca appears off to one side, the hedge below the first grille is thin and this crop cannot confirm the two ceramic plates and bell. The extra angle above confirms the fittings beside the lamp.
 
-**Placement check** flags only `elena_north.json:elena-north-gateway` after changing `archSpring` and `archCrown`. There is no new measured packet for the wall ends. The available views establish the profile but do not show both ends on a known plane from two solved cameras. The gate remains estimated. No horizontal coordinates changed. See [#153](https://github.com/daveyboyc/villacana-venture/issues/153).
+**Placement check** flags only `elena_north.json:elena-north-gateway` after changing `archSpring`. There is no new measured packet for the wall ends. The available views establish the profile but do not show both ends on a known plane from two solved cameras. The gate remains estimated. No horizontal coordinates changed. See [#153](https://github.com/daveyboyc/villacana-venture/issues/153).
 
 ## Patio wall follow-up
 
