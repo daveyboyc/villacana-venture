@@ -629,7 +629,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const [along,across] = toLocal(SOUTH,b.x,b.z);
     const mouth = along>.7 && along<2.2 && across<0 && across> -1.55;
     const [station, lateral] = toLocal(WALK, b.x, b.z);
-    const portalBed = b.lane === "elena-north" && Math.abs(station + 2.86) < .12 && Math.abs(lateral) < 2.42;
+    // IMG_2459. The generic west mound at the south jamb projects
+    // through the first riser. The clipped jade already fills this return.
+    // Retire only its visual batch and preserve the seeded sequence.
+    const portalBed = b.lane === "elena-north" && (
+      (Math.abs(station + 2.86) < .12 && Math.abs(lateral) < 2.42) ||
+      (b.nx < 0 && Math.abs(b.s - 23.85) < .1)
+    );
     const [ga,gc] = toLocal(gardenFrame,b.x,b.z);
     const blueBed = b.lane==="cervantes" && Math.abs(ga-.72)<.10 && Math.abs(gc+.60)<.10;
     const trough = b.lane==="cervantes" && Math.abs(ga+1.08)<.10 && Math.abs(gc+.60)<.10;
