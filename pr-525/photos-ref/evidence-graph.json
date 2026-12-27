@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 791,
+  "features": 793,
   "photosCitedByModel": 338,
-  "modelFeaturesWithPhotoCitations": 506
+  "modelFeaturesWithPhotoCitations": 507
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -4956,6 +4956,16 @@
    ]
   },
   {
+   "id": "raised_terraces.json:north-pool-gateway-west-bed",
+   "name": "Elena gateway · western hedge continuation",
+   "kind": "reference feature",
+   "source": "authored photo/levels interpretation",
+   "evidence": [
+    "IMG_3167.jpg",
+    "IMG_2207.jpg"
+   ]
+  },
+  {
    "id": "steps:cervantes-elena-steps",
    "name": "Cervantes / Elena · steps beside the ramp",
    "kind": "reference feature",
@@ -7221,6 +7231,13 @@
    ]
   },
   {
+   "id": "south_pool_fronts.json:north-row-terrace",
+   "name": "North row paved terrace",
+   "kind": "reference feature",
+   "source": "Paved strip between the north row and its lawn. The aerial photo (Esri World Imagery, public/map/ground.jpg) shows pale paving there; no ground photo shows it. Level from the laser survey, 0.55 to 0.63 m, the same as the lawn beside it.",
+   "evidence": []
+  },
+  {
    "id": "south_pool_fronts.json:east-corner-terrace",
    "name": "East row corner terrace and outside stair",
    "kind": "reference feature",
@@ -7247,7 +7264,7 @@
    "id": "south_pool_fronts.json:east-candelabra",
    "name": "East corner candelabra cactus",
    "kind": "reference feature",
-   "source": "Position from crossing IMG_3034 and IMG_2642.",
+   "source": "Position estimated by crossing IMG_3034 with IMG_2642; the camera of IMG_2642 is only weakly solved, so it is not proven.",
    "evidence": [
     "IMG_3034.jpg",
     "IMG_2642.jpg",
@@ -14051,6 +14068,12 @@
   {
    "from": "photo:IMG_2207.jpg",
    "to": "raised_terraces.json:north-pool-gateway-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2207.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-west-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -34637,6 +34660,12 @@
   {
    "from": "photo:IMG_3167.jpg",
    "to": "raised_terraces.json:north-pool-gateway-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3167.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-west-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },

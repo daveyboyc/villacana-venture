@@ -5,8 +5,8 @@
     "wall": 45,
     "kerb": 10,
     "enclosure": 23,
-    "gap": 32,
-    "context": 124
+    "gap": 33,
+    "context": 126
   },
   "records": [
     {
@@ -5624,6 +5624,41 @@
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
+      "id": "raised_terraces.json:north-pool-gateway-west-bed",
+      "name": "Elena gateway · western hedge continuation",
+      "kind": "context",
+      "points": [
+        [
+          -172.67,
+          29.07
+        ],
+        [
+          -174.53,
+          30.25
+        ],
+        [
+          -173.85,
+          31.32
+        ],
+        [
+          -171.99,
+          30.14
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "north-pool"
+      ],
+      "evidence": [
+        "IMG_3167.jpg",
+        "IMG_2207.jpg"
+      ],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. IMG_3167 shows hedge and low wall beyond the second stair. Length and depth are provisional from the shutter span. No western closure is established.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
       "id": "picasso_service_frontage.json:picasso-bin-yard",
       "name": "Bin store: walled bin yard at the car park's south-east corner (DEPOSITO BASURA), open to the street through a green sliding door",
       "kind": "context",
@@ -8575,9 +8610,9 @@
         "IMG_2635.jpg",
         "IMG_3033.jpg"
       ],
-      "confidence": "photographed",
+      "confidence": "estimated",
       "placement": "unreviewed",
-      "basis": "Model group context, not a traced wall axis or quantity. The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json.",
+      "basis": "Model group context, not a traced wall axis or quantity. The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -8638,9 +8673,9 @@
         "IMG_2635.jpg",
         "IMG_3033.jpg"
       ],
-      "confidence": "photographed",
+      "confidence": "estimated",
       "placement": "unreviewed",
-      "basis": "Model group context, not a traced wall axis or quantity. IMG_2645, IMG_2635 and IMG_3033 show the chimney, terrace railing, hooded door and the three shuttered doors between columns.",
+      "basis": "Model group context, not a traced wall axis or quantity. IMG_2645, IMG_2635 and IMG_3033 show the chimney, terrace railing, hooded door and the three shuttered doors between columns. The arrangement is visible, but its offsets along the wall remain estimated.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -8668,6 +8703,72 @@
       "confidence": "estimated",
       "placement": "unreviewed",
       "basis": "Model group context, not a traced wall axis or quantity. Seen in IMG_2645 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "south_pool_fronts.json:north-row-terrace",
+      "name": "North row paved terrace",
+      "kind": "context",
+      "points": [
+        [
+          -100.91,
+          159.13
+        ],
+        [
+          -108.11,
+          163.65
+        ],
+        [
+          -107.54,
+          164.68
+        ],
+        [
+          -115.22,
+          169.23
+        ],
+        [
+          -114.93,
+          169.74
+        ],
+        [
+          -115.14,
+          169.86
+        ],
+        [
+          -114.63,
+          170.71
+        ],
+        [
+          -116.97,
+          172.11
+        ],
+        [
+          -115.95,
+          173.83
+        ],
+        [
+          -112.9,
+          172.1
+        ],
+        [
+          -111.7,
+          170.2
+        ],
+        [
+          -98.9,
+          163.94
+        ],
+        [
+          -99.2,
+          161.9
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Pale paving between the north row and its lawn shows on the aerial photo only. Its outline, stone and finish are guesses; its level is the laser survey's, 0.55 to 0.63 m.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -8719,7 +8820,7 @@
       ],
       "confidence": "estimated",
       "placement": "unreviewed",
-      "basis": "Model group context, not a traced wall axis or quantity. The climber is clear in IMG_3170 and IMG_3167; spread and height by eye, drawn leafier than the bare winter plant.",
+      "basis": "Model group context, not a traced wall axis or quantity. The climber is clear in IMG_3170 and IMG_3167; the woody fan, hanging bracts and winter leaf density above the door are estimated.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -9584,6 +9685,28 @@
       "levelState": "Floor and wall-top datums unresolved."
     },
     {
+      "id": "gap:middle-pool-west-fronts",
+      "name": "Middle pool, west house fronts: hidden and unmeasured parts",
+      "kind": "gap",
+      "points": [
+        [
+          -143.0,
+          94.0
+        ]
+      ],
+      "areas": [],
+      "evidence": [
+        "IMG_2245.jpg",
+        "IMG_2678.jpg",
+        "IMG_2679.jpg",
+        "IMG_2680.jpg"
+      ],
+      "confidence": "gap",
+      "placement": "unreviewed",
+      "basis": "Traced in Afterlight from data/middle_pool_west_fronts.json as estimates. The openings, their order, shape and colour are photographed; heights agree to about 0.1-0.3 m between two photos, but only IMG_2245 has a recorded solved camera. Not seen: the feet of the doors (hedges), most of the south house's door (strelitzia), and the end part of the return wall behind a tree.",
+      "levelState": "Evidence required before tracing or levelling."
+    },
+    {
       "id": "gap:loira-outer-frontage",
       "name": "Calle Loira opposite frontage and western wall extent",
       "kind": "gap",
@@ -10220,7 +10343,7 @@
       ],
       "confidence": "gap",
       "placement": "unreviewed",
-      "basis": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; only the plain one-storey block is modelled.",
+      "basis": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; Afterlight models the gallery on the registry edge. Its depth, canopy and door dimensions are estimated. The second parasol and hidden return are unresolved.",
       "levelState": "Evidence required before tracing or levelling."
     }
   ]
