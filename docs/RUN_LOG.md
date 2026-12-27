@@ -47,6 +47,14 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Elena gateway gallery, dining terrace and vine
+
+- **Scope** — [#523](https://github.com/daveyboyc/villacana-venture/pull/523), continuing 57d60c2. IMG_3167 shows three upper doors behind the rail west of the paired windows. This is part 1 of 6265201UF1366N, separate from the galleries in #530.
+- **First pass** — The first gallery used the full registry setback. Front-on rays reached every shutter, but the return hid the third pair entirely from the lawn. The photo records all three. Rejected the first pass.
+- **Revision** — Brought the upper face to an estimated 270 mm behind the lip, raised the openings and steepened the canopy. From the lawn the three shutter pairs now receive 8, 7 and 7 of 9 sightline probes. From the stair they receive 6, 6 and 5. The next render revealed an exposed wall and a sky slit above the gallery. The upper wall now ends inside the soffit with a short plaster return. The registry footprint is unchanged. Table seams now follow the long boards in IMG_2207. Woody shoots cross the doorway as in IMG_3170.
+- **Checks** — [Matched views](reviews/afterlight-gateway-patio/README.md). The independent reviewer accepted the two corrected gallery views, tabletop and vine against the full-size photographs. The technical review checked the directed edge, gallery connections and mesh. The seven boards pass top and underside probes. Keep the western bed placement and the hidden end on the open evidence list. No full-area approval.
+
+
 ### 27 December 2026 · West steps patrol (middle pool)
 
 - **Scope** — [#529](https://github.com/daveyboyc/villacana-venture/pull/529) took the unclaimed patrol on main `19d7c19`. Six saved notes through `493929e2` were already accounted for. No scene, placement or note status changed.

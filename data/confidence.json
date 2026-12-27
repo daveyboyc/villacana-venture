@@ -11,6 +11,7 @@
     "needs-photos": "Worth improving; more photos wanted."
   },
   "features": {
+    "building:6265201UF1366N_part1": {"level": "estimated", "why": "Registry fixes the single-storey footprint. IMG_3167 shows the shuttered gallery above it. The upper recess, rail height, canopy pitch and shutter widths are provisional estimates, not a surveyed floor change."},
     "area:beach": {
       "level": "estimated",
       "why": "Mapped outline with independent aerial shoreline review; width and edges approximate. IMG_2300 shows gravelly sand and a narrow breaking wave. Sand and pebble patches approximate the photographed beach. Swell height, timing, foam and the lingering wet sheen are visual estimates for a calm day."
@@ -959,10 +960,10 @@
     },
     "north_pool_frontages.json:gateway-patio-door-east": {"level": "estimated", "why": "Arched glazed doors with shutters are plain in IMG_3170 and IMG_3167, partly behind the yucca and hedge; position good to about 0.3 m, height by eye. The deep recess is not cut."},
     "north_pool_frontages.json:gateway-patio-door-west": {"level": "estimated", "why": "Louvred arched doors, moulding and lanterns are clear in IMG_3169 and IMG_3167; position good to about 0.3 m, height by eye, its foot hidden by the hedge."},
-    "north_pool_frontages.json:gateway-patio-climber": {"level": "estimated", "why": "The climber is clear in IMG_3170 and IMG_3167; spread and height by eye, drawn leafier than the bare winter plant."},
+    "north_pool_frontages.json:gateway-patio-climber": {"level": "estimated", "why": "The climber is clear in IMG_3170 and IMG_3167; the woody fan, hanging bracts and winter leaf density above the door are estimated."},
     "north_pool_frontages.json:station-folded-parasol": {"level": "estimated", "why": "Tall white-wrapped folded parasol on a square cream base on the raised patio behind the hedge (IMG_2207, IMG_3169, IMG_3167); placed through an unsolved fit to about 0.4 m."},
     "north_pool_frontages.json:station-chiminea": {"level": "estimated", "why": "Small terracotta chiminea beside the parasol on the raised patio (IMG_2207); placed through the same fit as the parasol."},
-    "north_pool_frontages.json:station-patio-dining": {"level": "estimated", "why": "Table and white chairs on the raised patio (IMG_2207); the near end is placed through the same fit, the far end is hidden."},
+    "north_pool_frontages.json:station-patio-dining": {"level": "estimated", "why": "Table and white chairs on the raised patio (IMG_2207); the far end is hidden. Board width, colour and spacing are estimated."},
     "north_pool_frontages.json:np-shower-east": {
       "level": "photographed",
       "why": "Stainless swan-neck shower post beside the east pump box, cast through solved IMG_2204 and IMG_2205 (0.32 m cross-camera agreement)."
@@ -2338,6 +2339,6 @@
     {"id": "gap:gateway-patio-facade-band", "name": "Moulded band and window hood in the bay beside the gateway", "at": [-163.29, 30.24], "photos": ["IMG_3167.jpg"], "why": "A two-line moulded band runs under the first-floor window, which has a pedimented hood; not modelled."},
     {"id": "gap:elena-gateway-ironwork", "name": "Iron gates and position of the Elena gateway", "at": [-159.4, 28.2], "photos": ["IMG_3170.jpg", "IMG_3169.jpg"], "why": "The photos show a pair of green iron gates in the archway, and unsolved fits put the opening about 1-1.5 m west of the modelled one. The gateway was left as it stands."},
     {"id": "gap:gateway-patio-door-recess", "name": "Depth of the arched doorways on the raised patio", "at": [-165.35, 31.66], "photos": ["IMG_3170.jpg", "IMG_3167.jpg"], "why": "Both pairs of doors stand deep in the wall, the first with a thick arched soffit. The model draws them on the wall's face."},
-    {"id": "gap:gateway-patio-balcony-bay", "name": "Wooden-balcony bay west of the raised patio", "at": [-171.5, 34.4], "photos": ["IMG_3167.jpg"], "why": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; only the plain one-storey block is modelled."}
+    {"id": "gap:gateway-patio-balcony-bay", "name": "Wooden-balcony bay west of the raised patio", "at": [-171.5, 34.4], "photos": ["IMG_3167.jpg"], "why": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; Afterlight models the gallery on the registry edge. Its depth, canopy and door dimensions are estimated. The second parasol and hidden return are unresolved."}
    ]
 }

@@ -45,6 +45,24 @@ hedge that ran into it.
 - The yucca, garden light and slatted bin now come from #528. The patio no longer adds a second fitting or tree.
 - The front faces north-north-west, so it was in shade in both the midday and golden-hour renders; the photos are brighter overall.
 
+## Gallery and terrace follow-up
+
+[Stand facing the gallery](https://daveyboyc.github.io/villacana-venture/pr-523/afterlight?pose=-171,25,-176.96,13.33&t=midday) · [Stand at the second stair](https://daveyboyc.github.io/villacana-venture/pr-523/afterlight?pose=-169,24.4,-160.6,0&t=midday)
+
+| View | Before | After | Reference |
+|---|---|---|---|
+| Gallery from the lawn | ![Original windows](old3-balcony.jpg) | ![Balcony](roof3-balcony.jpg) | ![IMG 3167](../../../public/photos-ref/IMG_3167.jpg) |
+| Western stair | ![Earlier stair](before-west.jpg) | ![Gallery above the hedge](roof3-west.jpg) | ![IMG 3167](../../../public/photos-ref/IMG_3167.jpg) |
+| At the top step | ![Original table](head-dining.jpg) | ![Grey boards](next3-dining.jpg) | ![IMG 2207](../../../public/photos-ref/IMG_2207.jpg) |
+| Glazed doorway | ![Original vine](merged-door.jpg) | ![Winter vine](next3-door.jpg) | ![IMG 3170](../../../public/photos-ref/IMG_3170.jpg) |
+
+These are shaded midday renders in performance mode with a single exposure frame. The photographs are taken from different positions. The stair baseline precedes the pool wall repair. The table and door views isolate the furniture and vine changes.
+
+- IMG_3167 shows the gallery immediately beyond the two arched upper windows. The 3.83 m lip follows edge 1 of registry part 1 of 6265201UF1366N. The continuous rail and canopy stand in front of three recessed shuttered doors. Two lower shutter pairs sit beneath. This is a separate bay from the perimeter work in #530.
+- The first pass placed the upper wall 1.90 m behind the lip. The return hid the third door from the lawn. The revised recess is an estimated 0.27 m. The sightline test now checks both public views. The upper wall terminates inside the canopy with a plaster return beside the adjoining bay. The assumed 3.17 m deck level, roof slope, tile count, shutter sizes and hidden sills are provisional. The original roof surface can shade the recess from above. The single-storey footprint and walking boundaries are unchanged.
+- IMG_2207 informs the seven lengthwise boards and white chair arrangement. IMG_3170 and IMG_3167 inform the arching woody growth and hanging bracts. Material colours, seams and the shoot pattern are estimates.
+- Run `node scripts/check_gateway_details.cjs` for the gallery face selection, five shutter pairs, rail continuity and tabletop underside. Run `node scripts/check_gateway_soil.cjs` for the two flights. The existing west bed still lacks verified placement. Keep the request `north-pool-gateway-patio-west` open for the wall return and step count.
+
 ## Second candidate
 
 - At the main stair IMG_3170 shows stone right up to the white cheeks. Clip the soil inside both walls and test both flights with `node scripts/check_gateway_soil.cjs`. The test fails on f195cd5e with four hits up to 85 mm inside the flight. It also checks that the three existing beds retain soil.

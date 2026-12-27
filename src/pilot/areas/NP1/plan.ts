@@ -93,10 +93,23 @@ export const bays: Bay[] = kit.walls.filter((w) => w.building === "6265201UF1366
     door: doors.find((d) => { const [s, c] = toLocal(frame, ...d.at); return Math.abs(c) < 0.1 && s > 0 && s < length; }) };
 });
 
+// IMG_3167. Part 1 supports the balcony, with the two-storey part 3 set behind.
+const galleryRing = REGISTRY.find((b) => b.id === "6265201UF1366N_part1")!.ring as P2[];
+const [, lipStart, lipEnd] = galleryRing;
+const galleryFrame = frameFrom(lipStart, [lipEnd[0] - lipStart[0], lipEnd[1] - lipStart[1]]);
+export const gallery = {
+  frame: galleryFrame,
+  width: toLocal(galleryFrame, ...lipEnd)[0],
+  depth: (toLocal(galleryFrame, ...galleryRing[5])[1] + toLocal(galleryFrame, ...galleryRing[6])[1]) / 2,
+};
+export const galleryFront = (p: P2, q: P2) =>
+  Math.hypot(p[0] - lipStart[0], p[1] - lipStart[1]) < 0.001 &&
+  Math.hypot(q[0] - lipEnd[0], q[1] - lipEnd[1]) < 0.001;
+
 const houseEdges = patio.edges.flatMap((e, i) => (e.kind === "house" ? [edge(patio, i)] : []));
 /** Does a wall of the house stand along the patio? Its generated face gives way to the photographed one. */
 export const patioFront = (p: P2, q: P2) =>
-  houseEdges.some((e) => distToSeg(...p, ...e.a, ...e.b) < 0.05 && distToSeg(...q, ...e.a, ...e.b) < 0.05);
+  galleryFront(p, q) || houseEdges.some((e) => distToSeg(...p, ...e.a, ...e.b) < 0.05 && distToSeg(...q, ...e.a, ...e.b) < 0.05);
 
 const box = [...patio.outline, ...planter.outline, ...westBed.outline, ...apron].reduce((b, [x, z]) =>
   [Math.min(b[0], x), Math.min(b[1], z), Math.max(b[2], x), Math.max(b[3], z)], [Infinity, Infinity, -Infinity, -Infinity]);

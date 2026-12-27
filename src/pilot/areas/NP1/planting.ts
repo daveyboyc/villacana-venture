@@ -141,14 +141,15 @@ export function plantGatewayPatio(beds: Beds) {
         [s, c, y, lean] = [s1, c1, y1, nextLean * 0.92];
         path.push([s, c, y]);
         if (order < 3 && k && rng() < (order ? 0.55 : 0.7)) grow(s, c, y, lean + (rng() < 0.5 ? -1 : 1) * range(rng, 0.5, 1.15), thin * 0.62, left * range(rng, 0.35, 0.6), order + 1);
-        // Leaves only towards the tips; bracts gather on the side over the doors.
-        if (order > 0 && y > floor + 1.7) for (let j = 0; j < Math.round((order === 3 ? 5 : 2) * few); j++) {
-          const [x, h, z] = point(s + range(rng, -0.09, 0.09), c + range(rng, 0, 0.09), y + range(rng, -0.09, 0.09));
-          place(beds.leaf, x, h, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.045, 0.08), new THREE.Color(range(rng, 0.06, 0.12), range(rng, 0.15, 0.24), range(rng, 0.03, 0.06)));
-        }
-        if (order > 1 && s < foot - 0.25 && y > floor + 2.2 && rng() < 0.3) for (let j = 0; j < 7; j++) {
-          const [x, h, z] = point(s + range(rng, -0.09, 0.09), c + range(rng, 0.02, 0.12), y + range(rng, -0.12, 0.05));
-          place(beds.bract, x, h, z, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.04, 0.06), new THREE.Color(range(rng, 0.42, 0.62), range(rng, 0.012, 0.03), range(rng, 0.17, 0.28)));
+        // Keep wood identical at all quality settings. Only the number of attached leaves varies.
+        if (order > 0 && y > floor + 1.7) {
+          const count = order === 3 ? 5 : 2;
+          for (let j = 0; j < count; j++) {
+            const base = point(s + range(rng, -0.025, 0.025), c + range(rng, 0, 0.025), y + range(rng, -0.025, 0.025));
+            const rx = rng() * 6, ry = rng() * 6, rz = rng() * 6, size = range(rng, 0.055, 0.09);
+            const colour = new THREE.Color(range(rng, 0.06, 0.12), range(rng, 0.15, 0.24), range(rng, 0.03, 0.06));
+            if (j < Math.round(count * few)) place(beds.leaf, ...base, rx, ry, rz, size, colour);
+          }
         }
       }
       return path;
@@ -156,7 +157,37 @@ export function plantGatewayPatio(beds: Beds) {
     // Two heavy limbs fork from the old trunk.
     const old = grow(foot, 0.2, floor, -0.12, 0.052, 1.7, 0);
     grow(...old[2], 0.42, 0.036, 2.3, 1);
-    grow(...old[4], -0.55, 0.036, 2.2, 1);
+    const fork = grow(...old[4], -0.55, 0.036, 2.2, 1);
+
+    // IMG_3167. A trained limb sweeps over the arch and turns down at the end.
+    // The measured spread is unavailable. Allow for the narrow strip between the foot and the corner.
+    const span = climber.spread - (bay.length - foot);
+    const arm = (fraction: number, height: number, depth: number) => point(foot - span * fraction, depth, floor + height);
+    let prev = point(...fork[4]), radius = 0.034;
+    const knots = [[0.16,2.19],[0.29,2.31],[0.42,2.34],[0.54,2.48],[0.63,2.45],[0.73,2.61],[0.86,2.56],[0.95,2.49],[1,2.29]];
+    knots.forEach(([along, h], i) => {
+      const next = arm(along, h, 0.28 + 0.035 * Math.sin(i * 2));
+      const tip = 0.031 - i * 0.003;
+      woody(prev, next, radius, tip);
+      prev = next;
+      radius = tip;
+      if (i < 6) {
+        // Sparse winter shoots fan above the mouldings, leaving the white wall visible.
+        let a = next;
+        for (let j = 1; j <= 5; j++) {
+          const b = arm(along + j * 0.044 + range(rng, -0.036, 0.036), h + j * (0.25 - i * 0.025), range(rng, 0.26, 0.34));
+          woody(a, b, 0.016 - j * 0.002, 0.014 - j * 0.002);
+          a = b;
+          if (j >= 3) for (let k = 0; k < 8; k++)
+            place(beds.leaf, ...a, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.055, 0.094), new THREE.Color(0.07, range(rng, 0.13, 0.22), 0.045));
+        }
+      } else {
+        for (let j = 0; j < 12; j++) {
+          const base = arm(along + range(rng, -0.026, 0.026), h + range(rng, -0.038, 0.038), 0.30);
+          place(beds.bract, ...base, rng() * 6, rng() * 6, rng() * 6, range(rng, 0.05, 0.075), new THREE.Color(range(rng, 0.33, 0.54), 0.014, 0.19));
+        }
+      }
+    });
   }
 
 }

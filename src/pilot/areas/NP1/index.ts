@@ -8,6 +8,7 @@ import { MeshBuilder, type V3 } from "../../util/mesh";
 import { wallPanel } from "../../util/solid";
 import { rod } from "../W1/forms";
 import { arch, archBand, bar, lathe, louvres, plasterPier, plasterWall } from "./forms";
+import { buildGallery } from "./gallery";
 import * as plan from "./plan";
 import { apron, bays, floor, furniture, inward, notch, notchFrame, patio, patioFront, pier, planter, skin, stair, stairFrame, table, wallTop, type Bay } from "./plan";
 
@@ -110,9 +111,10 @@ export function buildGatewayPatio(M: Mats) {
 
   // 3. The house front.
   for (const { p, q, height } of claimed)
-    if (!bays.some((b) => onBay(b, p) && onBay(b, q))) // run on into the front, so no light shows at the corner
+    if (!plan.galleryFront(p, q) && !bays.some((b) => onBay(b, p) && onBay(b, q))) // run on into the front, so no light shows at the corner
       wallPanel(white, frameFrom(p, [q[0] - p[0], q[1] - p[1]]), 0, 0.2, rect(0, Math.hypot(q[0] - p[0], q[1] - p[1]) + 0.15, -0.02, height));
   bays.forEach(front);
+  buildGallery(white, dark, small, CLAY);
 
   // 4. Furniture.
   for (const f of furniture) stand(f);
@@ -273,8 +275,14 @@ export function buildGatewayPatio(M: Mats) {
     };
     if (f.kind === "dining-set") {
       const L = table.length / 2, W = table.width / 2;
-      small.seed = SLATS;
-      for (let k = 0; k < 7; k++) bar(small, g, -L, L, -W + (table.width * k) / 7 + 0.004, -W + (table.width * (k + 1)) / 7 - 0.004, y + 0.715, y + 0.74);
+      // IMG_2207. Warm grey boards with a narrow joint along the table. Width and gaps estimated.
+      for (let k = 0; k < 7; k++) {
+        const lo = -W + (table.width * k) / 7 + 0.0025, hi = -W + (table.width * (k + 1)) / 7 - 0.0025;
+        small.seed = SLATS + k * 0.05; // vary the grain without changing the material slot
+        bar(small, g, -L, L, lo, hi, y + 0.713, y + 0.74);
+        const bottom = (a: number, c: number): V3 => p(a, c, 0.713).toArray();
+        small.quad(bottom(-L, lo), bottom(L, lo), bottom(L, hi), bottom(-L, hi));
+      }
       small.seed = WHITE;
       for (const c of [-W + 0.09, W - 0.09]) bar(small, g, -L + 0.05, L - 0.05, c - 0.02, c + 0.02, y + 0.66, y + 0.714);
       for (const a of [-L + 0.08, L - 0.08]) {
@@ -372,7 +380,14 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   vec3 c=vec3(.23,.062,.045); float r=.62;
   if(k==1.){ c=vec3(.42,.17,.085); r=.88; }
   else if(k==2.){ c=vec3(.76,.71,.60); r=.86; }
-  else if(k==3.){ c=vec3(.50,.485,.45)*(.84+.3*fbm2(vec2(uv.x*2.5,uv.y*46.))); r=.8; }
+  else if(k==3.){
+    // obox runs U across the top and V along it. Swap on the vertical edges.
+    vec2 board=abs(wn.y)>.5 ? uv : uv.yx;
+    float grain=fbm2(board*vec2(49.,1.9)+vPSeed*113.);
+    s.albedo=vec3(.65,.60,.52)*(.88+.24*grain+.04*n);
+    s.rough=.81; s.height=.00035*grain;
+    return s;
+  }
   else if(k==4.){ c=vec3(.83,.83,.81); r=.42; }
   else if(k==5.){ c=vec3(.022,.021,.02); r=.75; }
   else if(k==6.){ c=vec3(.84,.83,.79); r=.88; }
