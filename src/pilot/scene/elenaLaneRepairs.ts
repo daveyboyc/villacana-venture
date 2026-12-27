@@ -530,6 +530,68 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
       spray(root.clone().lerp(fork,.35+.065*j),end);
     }
   }
+  // IMG_2461/2971. Pruned side spurs carry short drooping shoots.
+  // Work after the portal hedge to preserve its random sequence.
+  const secondary = [
+    bough([limbs[0][12],pos(28.16,1.83,1.36),pos(28.22,1.81,1.51)],.024,.008),
+    bough([limbs[0][20],pos(27.87,1.83,1.48),pos(27.91,1.85,1.67),
+      pos(27.86,1.84,1.83),limbs[2][15]],.028,.008),
+    bough([limbs[2][7],pos(28.15,1.82,2.08),pos(28.21,1.81,2.32),
+      pos(28.16,1.8,2.53)],.015,.004)
+  ];
+  const outer = new THREE.Vector3(-f.cx,0,-f.cz);
+  const along = new THREE.Vector3(f.ax,0,f.az);
+  const bladeAt = (p:THREE.Vector3,d:THREE.Vector3,size:number,width:number,tone:THREE.Color) => {
+    const q = new THREE.Quaternion().setFromUnitVectors(up,d.normalize());
+    q.multiply(new THREE.Quaternion().setFromAxisAngle(up,random()*Math.PI));
+    leaves.push(new THREE.Matrix4().compose(p,q,new THREE.Vector3(size*width,size,size)));
+    colours.push(tone);
+  };
+  for (const branch of [...secondary,limbs[0],limbs[2],limbs[3],main.slice(15)]) {
+    for (let j=2;j<branch.length;j+=3) {
+      const a=branch[j];
+      const rise=random()*.18+.055;
+      const end=a.clone().addScaledVector(along,(random()-.5)*.3)
+        .addScaledVector(outer,.045+random()*.105).addScaledVector(up,rise);
+      stem(a,end,.005,.0018);
+      for (let i=0;i<8;i++) {
+        const angle=i*2.4+j;
+        const dir=along.clone().multiplyScalar(Math.cos(angle))
+          .addScaledVector(outer,.4+.65*Math.sin(angle)).addScaledVector(up,random()-.9);
+        const tone=new THREE.Color(.042,.087,.027).lerp(new THREE.Color(.145,.182,.044),random()**3);
+        bladeAt(a.clone().lerp(end,.16+.12*i),dir,.078+.046*random(),1.24,tone);
+      }
+    }
+  }
+
+  // IMG_2461/2969. Extend the low existing bed masses with overlapping
+  // whorls. Estimated growth, brightest by the cane. The roots are
+  // inside the dark volume and the tips stay behind the .87 m kerb.
+  const shrub = (s:number,height:number,r:number,gold:boolean) => {
+    const centre=pos(s,1.45,height);
+    for(let j=0;j<212;j++) {
+      const y=.5+.5*Math.cos(j*2.39996);
+      const a=random()*Math.PI*1.26-.63*Math.PI;
+      const tilt=1.36*y-.36, radial=Math.sqrt(1-tilt*tilt);
+      const normal=along.clone().multiplyScalar(radial*Math.sin(a))
+        .addScaledVector(outer,radial*Math.cos(a)).addScaledVector(up,.85*tilt);
+      const base=centre.clone().addScaledVector(normal,r*.87);
+      const tip=centre.clone().addScaledVector(normal,r*(.96+.12*random()))
+        .addScaledVector(up,.015+random()*.032);
+      stem(base,tip,.003,.0016);
+      const light=gold && random()<.29;
+      const tint=light ? new THREE.Color(.32,.35,.076) : new THREE.Color(.059,.126,.038);
+      for(let k=0;k<5;k++) {
+        const angle=2.4*k+j;
+        const d=normal.clone().multiplyScalar(.6).addScaledVector(up,.24+random()*.56)
+          .addScaledVector(outer,.85*Math.cos(angle)).addScaledVector(along,.85*Math.sin(angle));
+        const tone=tint.clone().multiplyScalar((.54+random()*.82)*(.82+.38*y));
+        bladeAt(base.clone().lerp(tip,.32+.17*k),d,.071+random()*.043,1.08,tone);
+      }
+    }
+  };
+  shrub(28.05,.45,.395,true);
+  shrub(29.85,.45,.395,false);
   const blade = new THREE.BufferGeometry();
   blade.setAttribute("position",new THREE.Float32BufferAttribute(
     [0,0,0,-.28,.36,-.075,-.19,.69,-.06,0,1,-.20,.19,.69,-.06,.28,.36,-.075,0,.47,.015],3));
