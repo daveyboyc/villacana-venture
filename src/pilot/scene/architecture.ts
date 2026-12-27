@@ -1909,7 +1909,7 @@ export function buildArchitecture(M: Mats): Architecture {
   // IMG_2202 and 2361 show shallow twin rises over the leaves.
   // Both gates have a fine projecting lip following a rounded double
   // wave. Separate the crown and its narrower web so the edge casts shade.
-  const pairedCoping = (a: number, c: number, hw: number, peak: number, base: number, rise: number) => {
+  const pairedCoping = (a: number, c: number, hw: number, peak: number, base: number, rise: number, frame = W) => {
     const profile = (u: number) => {
       const t = Math.abs(u);
       const phase = t < peak ? t/peak : 1 + (t-peak)/(hw-peak);
@@ -1929,9 +1929,9 @@ export function buildArchitecture(M: Mats): Architecture {
       }
       band.closePath();
       const cap = new THREE.ExtrudeGeometry(band,{depth,bevelEnabled:false});
-      const [gx,gz] = toWorld(W,a-depth/2,c);
-      cap.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(-W.cx,0,-W.cz),
-        new THREE.Vector3(0,1,0),new THREE.Vector3(W.ax,0,W.az)).setPosition(gx,0,gz));
+      const [gx,gz] = toWorld(frame,a-depth/2,c);
+      cap.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(-frame.cx,0,-frame.cz),
+        new THREE.Vector3(0,1,0),new THREE.Vector3(frame.ax,0,frame.az)).setPosition(gx,0,gz));
       archGeoms.push(cap);
     }
   };
@@ -2395,12 +2395,56 @@ export function buildArchitecture(M: Mats): Architecture {
       }
       for (const y of [0.045,0.26,1.01,1.78,1.96]) box(B.ironG,-0.92,-0.15,hw-0.05,hw,y,y+0.032);
       for (const y of [0.23,1.54]) box(B.ironB,-0.22,-0.1,hw-0.06,hw+0.04,y,y+0.07);
-      // Deep barred returns, tiled sills and white troughs.
-      const wall = side > 0 ? 1.36 : 1.15;
-      box(B.painted,0.13,8.75,wall,wall+0.18,0,side > 0 ? 2.78 : 1.88);
+      const [x,z] = toWorld(GATE,0.16,side*1.01);
+      const [ex,ez] = toWorld(GATE,0.16,side*2.38);
+      climbers.push({p:[x,z],q:[ex,ez],n:[-GATE.ax,-GATE.az],top:2.42,base:1.65});
+
+      // IMG_2363 looks down onto two leaves under a single white hood.
+      // IMG_2974 and 2806 show its double rise, the recessed jambs and
+      // a bare grey margin. Only the west side has a grille and troughs.
+      if (side < 0) {
+        const patio = north.walls.find(w => w.id === "elena-north-patio-east")!;
+        const door = patio.doors[0];
+        const {from,to} = north.lane;
+        const lane = frameFrom([GATE.ox,GATE.oz],[to[0]-from[0],to[1]-from[1]]);
+        // Keep the traced station. Fit the face parallel to the pilot
+        // paving so the gate and transverse window return stay joined.
+        // Face offset, pool-side companion leaf and trim are provisional.
+        const mid = toLocal(lane,door.at[0],door.at[1])[0];
+        const face = .87, back = face+patio.thickness;
+        const end = 8.75, pitch = door.width+.18, centre = mid-pitch/2;
+        const wall: Box6 = (m,a,b,c,d,y,h) => fbox(m,lane,a,b,-d,-c,y,h);
+        wall(B.stucco,.12,end,face,back,-.012,patio.height);
+        wall(B.painted,.12,end,face-.012,back+.014,patio.height,patio.height+.045);
+        B.painted.horizontal(rectRing(lane,.12,end,-face,.012-face),patio.height,false);
+        wall(aggregate,.14,end,.748,face+.01,-.005,.003);
+        for (const u of [mid-pitch,mid]) {
+          const left = u-door.width/2, right = u+door.width/2;
+          wall(B.timberDark,left,right,face-.014,face+.012,0,door.height);
+          for (let i=0;i<9;i++) {
+            const a = left+i*door.width/9;
+            wall(B.timberDark,a+.002,a+door.width/9-.002,face-.023,face-.014,.018,door.height);
+          }
+          for (const a of [left,right-.055])
+            wall(B.timberDark,a,a+.055,face-.036,face-.023,.008,door.height);
+          for (const y of [.015,.74,door.height-.065])
+            wall(B.timberDark,left+.055,right-.055,face-.036,face-.023,y,y+.058);
+          const knob = u<centre ? left+.08 : right-.08;
+          wall(B.ironB,knob-.015,knob+.015,face-.068,face-.022,.916,.95);
+          wall(B.ironB,knob-.028,knob+.028,face-.095,face-.066,.905,.961);
+        }
+        for (const u of [centre-pitch,centre,centre+pitch])
+          wall(B.painted,u-.09,u+.09,face-.082,face+.02,0,patio.height+.065);
+        wall(B.painted,centre-pitch-.09,centre+pitch+.09,face-.079,face+.03,door.height,patio.height+.065);
+        B.painted.horizontal(rectRing(lane,centre-pitch-.09,centre+pitch+.09,-face,.079-face),door.height,false);
+        const hood = frameFrom(toWorld(lane,centre,-(face+.045)),[lane.cx,lane.cz]);
+        pairedCoping(0,0,pitch+.14,pitch/2,patio.height+.045,.17,hood);
+        continue;
+      }
+
+      const wall = 1.36, u = 2.55, w = 1.62;
+      box(B.painted,0.13,8.75,wall,wall+0.18,0,2.78);
       box(B.painted,0.13,8.75,wall-0.025,wall+0.205,1.87,1.94);
-      const u = side > 0 ? 2.55 : 1.02;
-      const w = side > 0 ? 1.62 : 1.07;
       box(B.timberDark,u,u+w,wall-0.03,wall,0.62,2.02);
       for(let j=0;j<28;j++) box(B.timber,u,u+w,wall-0.045,wall-0.03,0.63+j*0.049,0.67+j*0.049);
       box(B.painted,u-0.065,u+w+0.065,wall-0.22,wall,0.51,0.6);
@@ -2417,9 +2461,6 @@ export function buildArchitecture(M: Mats): Architecture {
         box(B.painted,a-0.4,a+0.4,0.79,wall,0,0.31);
         box(B.coir,a-0.36,a+0.36,0.84,wall-0.05,0.31,0.32);
       }
-      const [x,z] = toWorld(GATE,0.16,side*1.01);
-      const [ex,ez] = toWorld(GATE,0.16,side*2.38);
-      climbers.push({p:[x,z],q:[ex,ez],n:[-GATE.ax,-GATE.az],top:2.42,base:1.65});
     }
     // Street corner from lane_walls and elena_north_corner_details.
     const corner = walls.walls.find(w => w.id === "elena-north-corner-patio-wall")!;
