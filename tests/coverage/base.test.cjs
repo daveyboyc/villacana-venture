@@ -50,3 +50,10 @@ test('do not silently discard duplicate meshes, source IDs, missing sources or s
   assert.ok(altered.features.find(f=>f.id===planterId));
   assert.equal(altered.components[0].modes.layout.copies,2);
 });
+
+test('the two east hatches on opposite tunnel walls retain distinct stable IDs',()=>{
+  const hatches=baseline.authoredRecords.filter(f=>f.source==='data/elena_walkway.json' && f.sourceId==='east');
+  assert.equal(hatches.length,2);
+  assert.equal(new Set(hatches.map(f=>f.id)).size,2);
+  assert.ok(hatches.every(f=>f.pointer.includes('hatches')));
+});

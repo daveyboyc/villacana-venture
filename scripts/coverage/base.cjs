@@ -13,7 +13,7 @@ const PLANTER = 'cervantes_lane_edges.json:cervantes-east-north-thuja-planter';
 const FLOOR = 'elena_walkway.json:elena-walkway-floor';
 
 function inputDigest() {
-  const paths = git('ls-files', '--', 'src', 'data', 'public/map', 'public/confidence.json',
+  const paths = git('ls-files', '--', 'src', 'data', 'public/map', 'public/models', 'public/confidence.json',
     'refs/graph.json', 'scripts/assign_photo_map.py', 'package-lock.json').split('\n');
   paths.push('scripts/coverage/base.cjs', 'scripts/coverage/base-runtime.js');
   return hash(JSON.stringify(paths.map(path => [path, hash(readFileSync(path))])));
@@ -32,15 +32,22 @@ async function capture(url) {
       page.on('response', response => {
         if (response.status() >= 400) errors.push(response.status() + ' ' + response.url());
       });
-      page.setDefaultTimeout(300000);
+      page.setDefaultTimeout(900000);
       // export=kit completes deferred modules and exposes the asynchronously loaded facade kit.
       const target = new URL('/slice.html?view=overview&area=whole-resort&inspect=-86,16,8,43,59&debugScene=1&batch=0&export=kit', url);
       target.searchParams.set('details', mode === 'layout' ? '0' : '1');
-      await page.goto(target.toString());
-      await page.waitForFunction(() => !!window.villacanaScene && !!window.villacanaKit &&
-        document.querySelector('#scene')?.dataset.ready === 'true');
-      const actual = await page.evaluate(() => document.querySelector('#scene').dataset.details);
-      if (actual !== (mode === 'layout' ? 'off' : 'done')) throw Error('Unexpected mode ' + actual);
+      // Read the completed, draped scene before view-dependent LOD culling or animation.
+      const now = Date.now();
+      await page.clock.install({time: now});
+      await page.clock.pauseAt(now + 1000);
+      await page.goto(target.toString(), {waitUntil:'domcontentloaded'});
+      const deadline = Date.now()+900000;
+      while (!await page.evaluate(() => !!window.villacanaScene && !!window.villacanaKit)) {
+        if (errors.length || Date.now()>deadline) throw Error(errors.join('\n') || 'Base scene or facade kit did not load');
+        await new Promise(resolve => setTimeout(resolve,100));
+      }
+      const layout = await page.evaluate(() => window.villacanaScene.userData.layoutOnly);
+      if (layout !== (mode === 'layout')) throw Error('Wrong Base detail mode');
       modes[mode] = JSON.parse(await page.evaluate(scanBase));
       if (errors.length) throw Error(errors.join('\n'));
       console.error(mode, modes[mode].groups.length, 'geometry groups');
@@ -48,6 +55,41 @@ async function capture(url) {
     }
   } finally { await browser.close(); }
   return modes;
+}
+
+function sourcePath(type,local) {
+  if (type.endsWith('.json')) return 'data/'+type;
+  if (type==='gate') return 'data/coastal_gate.json';
+  if (type==='steps') {
+    if (local.startsWith('picasso-')) return 'data/picasso_path_steps.json';
+    if (local==='middle-pool-sw-steps') return 'data/middle_pool_steps.json';
+    return 'data/'+local.replaceAll('-','_')+'.json';
+  }
+  return 'public/map/skeleton.json';
+}
+
+// Authored IDs below the graph's aggregation level (a door within a walkway, for example).
+// Use property names and named ancestors rather than mutable array offsets in the durable ID.
+function namedRecords(graph) {
+  const records = [];
+  function visit(value,source,scope,pointer) {
+    if (!value || typeof value!=='object') return;
+    if (!value.id && Number.isFinite(value.side)) scope += '/side='+value.side;
+    if (typeof value.id==='string') {
+      scope += '/@'+encodeURIComponent(value.id);
+      records.push({id:'authored:'+source+'#'+scope,source,sourceId:value.id,pointer,
+        kind:value.kind || 'unclassified', status:'unknown'});
+    }
+    for (const [key,item] of Object.entries(value)) {
+      if (item && typeof item==='object') {
+        const name = key.replaceAll('~','~0').replaceAll('/','~1');
+        visit(item,source,Array.isArray(value) ? scope : scope+'/'+name,pointer+'/'+name);
+      }
+    }
+  }
+  const paths = Object.keys(graph.modelFiles).map(p=>p.split('#')[0]).filter(p=>/^data\/[^/]+\.json$/.test(p));
+  for (const path of [...new Set(paths)].sort()) visit(read(path),path,'','');
+  return records;
 }
 
 function sourceInventory() {
@@ -61,7 +103,8 @@ with open('public/map/skeleton.json') as f:
   const skeleton = read('public/map/skeleton.json');
   const props = read('data/objects.json').map(p => ({...p, id:'objects.json:' + p.id,
     name:p.kind, points:[[p.x,p.z]], evidence:[p.evidence].filter(Boolean)}));
-  return {authored:[...authored,...props], skeleton, graph:read('refs/graph.json'),
+  const graph = read('refs/graph.json');
+  return {authored:[...authored,...props], skeleton, graph, records:namedRecords(graph),
     overlay:read('public/confidence.json'), areas:read('data/areas.json').areas};
 }
 
@@ -104,7 +147,7 @@ function locator(areas,skeleton) {
   };
 }
 
-function inventory({authored,skeleton,graph,overlay,areas},modes,prior) {
+function inventory({authored,skeleton,graph,overlay,areas,records=[]},modes,prior) {
   const locate = locator(areas,skeleton);
   const findings = [];
   function unique(rows,scope,key='id') {
@@ -134,9 +177,10 @@ function inventory({authored,skeleton,graph,overlay,areas},modes,prior) {
     const id = 'base:'+key;
     const aliases = [key];
     if (node) aliases.push(node.id);
-    const sourceFile = type.endsWith('.json') ? 'data/'+type : 'public/map/skeleton.json';
+    const sourceFile = sourcePath(type,local);
     const feature = {
       id, source:sourceFile, sourceId:key, aliases, kind:f?.kind || 'unresolved', name:f?.name || node?.name,
+      sourceInputs:Object.keys(state?.inputs || {}).sort(),
       bounds, unplaced:bounds ? undefined : 'no usable source footprint', ...locate(bounds,c?.areas),
       confidence:c?.level || 'unknown', confidenceReason:c?.why, evidence:f?.evidence || c?.evidence || [],
       placement:node?.verification || 'unreviewed', flags:c?.flags, retirement:state?.retirement,
@@ -162,6 +206,15 @@ function inventory({authored,skeleton,graph,overlay,areas},modes,prior) {
     if (type==='cervantes_lane_edges.json') for (const suffix of ['-planting','-soil','-brick-coping']) addName(local+suffix);
   }
 
+  // Keep independent IDs for generated geometry even when a source alias is known.
+  // An alias is a lead for the area auditor and never a parity decision.
+  const named = [...unique(records,'authored').values()].map(record => {
+    const links = [...(names.get(record.sourceId) || [])].filter(f=>f.source===record.source);
+    const key = 'base:'+record.source.slice(5)+':'+record.sourceId;
+    if (!links.length && names.has(key)) links.push(...names.get(key));
+    if (!links.length) findings.push({type:'unmatched-authored',id:record.id});
+    return {...record,aliases:links.map(f=>f.id)};
+  });
   const components = new Map();
   for (const [mode,{groups,skipped}] of Object.entries(modes)) {
     for (const item of skipped) findings.push({type:'skipped',mode,...item});
@@ -243,11 +296,11 @@ function inventory({authored,skeleton,graph,overlay,areas},modes,prior) {
   }
   const counts = {};
   for (const {type} of findings) counts[type]=(counts[type] || 0)+1;
-  const summary = {sourceFeatures:features.length,registry:registry.size,graph:nodes.size,props:props.size,
+  const summary = {namedRecords:named.length,sourceFeatures:features.length,registry:registry.size,graph:nodes.size,props:props.size,
     components:rows.length, modes:Object.fromEntries(Object.keys(modes).map(mode=>[mode,
       rows.reduce((n,row)=>n+(row.modes[mode]?.count || 0)*(row.modes[mode]?.copies || 0),0)])),
     counts, controls};
-  return {summary,features,components:rows,findings,gaps:overlay.gaps};
+  return {summary,features,authoredRecords:named,components:rows,findings,gaps:overlay.gaps};
 }
 
 module.exports = { inventory, sourceInventory, capture, inputDigest };
