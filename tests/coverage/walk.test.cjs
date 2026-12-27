@@ -99,3 +99,21 @@ test("a long loading veil and repeated frames do not consume the travel budget",
     delete global.requestAnimationFrame;
   }
 });
+
+test("support unavailable behind a loading veil is distinct from an active unsupported step", () => {
+  const paused = { ...p(0.1, null), moving: true };
+  const trace = [p(0), paused, paused, p(0.2)];
+  const result = classify({ trace, reason: "arrived" });
+  assert.equal(result.outcome, "passable-with-defect");
+  assert.deepEqual(result.defects, ["transition"]);
+  assert.equal(result.veilSupportUnavailable, 2);
+  assert.equal(result.unsupported, undefined);
+  assert.deepEqual(result.trace, trace);
+
+  const active = p(0.3, null);
+  const mixed = classify({ trace: [...trace, active], reason: "arrived" });
+  assert.equal(mixed.outcome, "unsupported");
+  assert.equal(mixed.unsupported, active);
+  assert.deepEqual(mixed.defects, ["missing-support", "transition"]);
+  assert.equal(mixed.veilSupportUnavailable, 2);
+});

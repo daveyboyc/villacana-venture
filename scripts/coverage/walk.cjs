@@ -117,8 +117,12 @@ function demonstratedStop({ reason, trace }) {
 function classify(attempt, access) {
   const { trace, reason } = attempt;
   const entry = trace[0], exit = trace.at(-1);
-  const unsupported = trace.find(p => !p.walkable || !Number.isFinite(p.floor) ||
-    !Number.isFinite(p.support) || Math.abs(p.support - p.floor) > 0.12);
+  // A newly loaded scene may not yet have a raycastable ground during the veil.
+  // Keep this evidence separate from missing support while the visitor can walk.
+  const lacksSupport = p => !p.walkable || !Number.isFinite(p.floor) ||
+    !Number.isFinite(p.support) || Math.abs(p.support - p.floor) > 0.12;
+  const unsupported = trace.find(p => !p.moving && lacksSupport(p));
+  const veilSupportUnavailable = trace.filter(p => p.moving && lacksSupport(p)).length;
   let worstStep = 0, longestStride = 0;
   for (let i = 1; i < trace.length; i++) {
     const a = trace[i - 1], b = trace[i];
@@ -140,7 +144,7 @@ function classify(attempt, access) {
   else if (demonstratedStop(attempt)) outcome = "blocked";
   else outcome = "inconclusive";
   return { ...attempt, outcome, entry, exit, worstStep, longestStride, defects,
-    ...(unsupported && { unsupported }), ...(reason === "stalled" && { stall: exit }) };
+    veilSupportUnavailable, ...(unsupported && { unsupported }), ...(reason === "stalled" && { stall: exit }) };
 }
 
 function oneWay(a, b) {
