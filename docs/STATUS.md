@@ -9,6 +9,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 | Piece | Area | Where | State |
 |---|---|---|---|
 | [West steps patrol](reviews/mp1-west-patrol/README.md) | middle-pool | #529 | Diagnostic only. 1,143 samples in both directions and across the bank. Exact step stations and bank profile remain estimates. |
+| North and west terraces, planting, pool fittings and golden hour | north-pool | [#530](reviews/afterlight-north-pool/README.md) | Draft. Pass 22 received scoped photo approval. The glass, western frontage and passage remain incomplete. |
 | North garden bollard, slatted bin and planting around the yuccas | north-pool | [#528](reviews/afterlight-north-garden/README.md) | Second pass puts the post fully on the grass. All 56,000 access samples unchanged. Planting and fitting offsets estimated. Raised patio separate in #523. |
 | Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Merged 26 December. Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
@@ -67,6 +68,7 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 
 | Piece | Why | Needs |
 |---|---|---|
+| North Pool west wall end and east shower foot | #530. The hedge hides the wall junction and the two shower images share a station | See north-pool-west-wall-end and north-pool-east-shower-foot |
 | Garden-door bed soil, Cervantes | Two failed reviews | Photo request logged |
 | Six wall gaps, Cervantes | No camera is accurate enough to move a wall end | Photo requests logged |
 
@@ -92,6 +94,7 @@ new branch from `main` rather than merging the old one, check it against the pho
 
 ## For Dave
 
+- North Pool [#530](reviews/afterlight-north-pool/README.md) preserves the latest Elena gateway garden. The terrace details and low sun passed scoped review. The whole perimeter still needs work. Two new photo requests cover the west wall by the crowned doors and the shower foot through the glass.
 - How often the coordinator should run. Run 1 suggests one piece a day at most.
 - GitHub does not run `npm run test:layout`, so a fault it catches reached `main` with every check green (#504). Add it?
 - 65 tasks in `data/build_queue.json` say "in progress". Those with no open branch or pull request should go back to open.

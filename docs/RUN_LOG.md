@@ -47,6 +47,14 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · North Pool perimeter in Afterlight
+
+[Draft #530 and comparisons](reviews/afterlight-north-pool/README.md). Ported the north and west detail from pass 20 onto 19d7c191 with #526. The first evidence run identified stale indexes. Regeneration cleared it. An old west comparison position fell outside the walkable baseline, so the three affected views start with pass 20. The first independent review rejected the perimeter.
+
+Pass 22 incorporated the #528 garden and rebuilt the timber gallery, shade, low-sun response, pollard and flowering return. The second review accepted those changes in golden and midday light. Full Elena parity remains open. The separate eastern shower estimate passed the deck checks but lacked a verified placement packet. It was excluded. New photo requests cover the shower and west wall end.
+
+All eight active GitHub checks passed on the scene revision. The local layout run twice exceeded the wait for reference pins at the coastal gate. A local combination with the newer #523 patio compiled and matched both route traces. That patio remains separate. No release or merge.
+
 ### 27 December 2026 · West steps patrol (middle pool)
 
 - **Scope** — [#529](https://github.com/daveyboyc/villacana-venture/pull/529) took the unclaimed patrol on main `19d7c19`. Six saved notes through `493929e2` were already accounted for. No scene, placement or note status changed.
