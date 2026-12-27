@@ -125,3 +125,9 @@ PATIO=1 PHONE=1 FOLIAGE_STATS=1 QUALITY=performance TIMES=midday,golden \
 ```
 
 Check for a continuous worn area between o7 and o8, clear stone coping, irregular patches within the tiles and clean grout. The photos establish the appearance of the marks but do not establish whether they are permanent.
+
+### North Pool grass beside the pump
+
+Compare the foreground in `deckLow` with IMG_2205 and IMG_3169. Look for short green and straw-coloured tips between the pump and the path, with clear paving at the lower right. Check the curved end of the path as well as the straight sides. The placement filter uses the mapped `pool-link` centreline and half-width plus the existing 0.36 m limestone border. The extra clearance of 70% of mown blade height for lean and movement is provisional. The filter runs after the random draws and preserves each surviving blade's original colour seed.
+
+Blade spacing and contrast within the existing 1.6–3.4 m fade around the pump are provisional. The two fine patterns use the projected pixel footprint to soften distant detail. Compare both lighting conditions at both landscape presets and inspect the portrait Performance view for aliasing and gaps at the stone edge. Check that the hatch, coping and path still meet the grass at their original boundaries.
