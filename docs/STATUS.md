@@ -10,6 +10,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 - [#551 · Base feature inventory](reviews/coverage-551/README.md) — See #575 for the browser export and its unresolved records.
 
+- [#552 · Visitor walking probe](reviews/coverage-552/README.md) — See #576 for four measured edges and 198 untested candidates.
+
 ## Being worked on
 
 | Piece | Area | Where | State |

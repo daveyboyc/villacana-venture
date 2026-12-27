@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Visitor walking probe
+
+- **Delivery** — [#576](https://github.com/daveyboyc/villacana-venture/pull/576) adds a read-only [walking probe](coverage/walk/README.md) for #552. Of 202 candidate edges, four have browser observations. Both Eva legs crossed behind a loading veil. Silvia stopped before Patricia, the private MP2 threshold blocked entry and the closed Dalí gate shifted the visitor across.
+- **Review** — [Independent photographs and captures](reviews/coverage-552/independent/README.md) compare IMG_2340, IMG_2664, IMG_2334 and the closed gate references. The first probe froze named cameras. The second counted loading samples as active travel. The corrected probe keeps the entire trace, identifies missing support during loading separately and never treats an unavailable reverse start as a successful return. Nine fixtures pass.
+- **Next** — Carry the unresolved directions, the Eva change of scene and the missing reverse access into #554. No geometry, route or restriction changed.
+
 ### 27 December 2026 · Base feature inventory
 
 - **Delivery** — [#575](https://github.com/daveyboyc/villacana-venture/pull/575) adds a read-only [Base inventory](coverage/base/README.md) for #551. It identifies 892 source features and 1,385 scoped authored records. Layout and Details yield 16,804 distinct component signatures. Instance observations do not certify feature matches.
