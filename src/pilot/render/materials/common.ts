@@ -143,21 +143,21 @@ uniform float uWind;
 `;
 
 // Follow scene/architecture.ts northPoolShade in pool metres. Reuse the
-// same polygon integral for both cassettes and their 220 mm valances.
-function patioShade(west: boolean) {
-  const id = west ? "np-awning-blue-stripes" : "np-awning-grey";
+// same polygon integral for all three cassettes and their 220 mm valances.
+function patioShade(west: boolean, cream = false) {
+  const id = cream ? "np-awning-white" : west ? "np-awning-blue-stripes" : "np-awning-grey";
   const awning = poolFronts.awnings.find(a => a.id === id)!;
   const floor = terraces.terraces.find(t => t.id ===
     (west ? "north-pool-west-terrace" : "north-pool-north-patios"))!.rise;
   const [a,b] = west ? [...awning.wall].reverse() : awning.wall;
   const dx = b[0]-a[0], dz = b[1]-a[1], width = Math.hypot(dx,dz);
   const top = floor + awning.height + awning.drop;
-  const reach = west ? awning.depth : Math.min(1.85,awning.depth);
+  const reach = west || cream ? awning.depth : Math.min(1.85,awning.depth);
   const lip = top - awning.drop * reach / awning.depth;
   return { start: `vec2(${a.map(gl).join(",")})`, along: `vec2(${gl(dx/width)},${gl(dz/width)})`,
     width:gl(width), top:gl(top), reach:gl(reach), lip:gl(lip) };
 }
-const blue = patioShade(true), grey = patioShade(false);
+const blue = patioShade(true), grey = patioShade(false), cream = patioShade(false,true);
 const PATIO_SHADE = /* glsl */ `
 // Project an edge of the canopy onto the unit hemisphere about a
 // wall fragment. Local axes are along the wall, up and out to the lawn.
@@ -167,27 +167,28 @@ float projectedEdge(vec3 a,vec3 b){
   return axis.z * atan(len,dot(a,b)) / max(len,1.0e-7);
 }
 float patioSkyBlocked(vec3 wp,vec3 wn){
-  // IMG_2204 and 2205. The two wall runs are parallel but the blue
+  // IMG_2204 and 2205. The wall runs differ slightly and the blue
   // cassette is recorded right to left. Use its patio-facing normal.
-  if(wp.z>12. || wp.z<3. || wp.x< -188. || wp.x> -174. ||
+  if(wp.z>12. || wp.z<0. || wp.x< -188. || wp.x> -170. ||
      wp.y<0. || wp.y>3.61) return 0.;
   bool west = wp.x < -182.;
-  vec2 start = west ? ${blue.start} : ${grey.start};
-  vec2 along = west ? ${blue.along} : ${grey.along};
+  bool porch = wp.z < 3.;
+  vec2 start = west ? ${blue.start} : (porch ? ${cream.start} : ${grey.start});
+  vec2 along = west ? ${blue.along} : (porch ? ${cream.along} : ${grey.along});
   vec2 front = vec2(-along.y,along.x);
   vec2 delta = wp.xz-start;
-  float x = dot(delta,along), width = west ? ${blue.width} : ${grey.width};
+  float x = dot(delta,along), width = west ? ${blue.width} : (porch ? ${cream.width} : ${grey.width});
   float offset = dot(delta,front);
   // Include the raised blue jambs. Clip the sheet to the forward
   // hemisphere of the receiver. Keep the neighbouring returns clear.
   // The dining head and sill stand 118 and 135 mm off the grey wall.
   // Include their painted lips only across the screen and its 80 mm ends.
   bool dining = abs(x-.5*width) <= .30*width+.081;
-  float limit = west ? .23 : (dining ? .140 : .015);
+  float limit = porch ? .18 : west ? .23 : (dining ? .140 : .015);
   if(offset<-.015 || offset>limit || dot(wn.xz,front)<.999) return 0.;
-  float top = west ? ${blue.top} : ${grey.top};
-  float lip = west ? ${blue.lip} : ${grey.lip};
-  float reach = west ? ${blue.reach} : ${grey.reach};
+  float top = west ? ${blue.top} : (porch ? ${cream.top} : ${grey.top});
+  float lip = west ? ${blue.lip} : (porch ? ${cream.lip} : ${grey.lip});
+  float reach = west ? ${blue.reach} : (porch ? ${cream.reach} : ${grey.reach});
   float outFromWall = max(0.,offset);
   top -= outFromWall*(top-lip)/reach;
   reach -= outFromWall;
@@ -554,6 +555,20 @@ const INDIRECT = /* glsl */ `
         *smoothstep(1.1,3.55,vPWorld.y)*(1.-smoothstep(5.7,6.1,vPWorld.y));
       float receiver = max(0.,dot(nWorld.xz,vec2(.6,.8)))*smoothstep(-.4,.2,nWorld.y);
       iblIrradiance += laneSky*bank*lowSun*receiver*(1.-.75*g_sunVis)*3.8;
+    }
+    // IMG_2205. The three porch lights sit behind the timber rail.
+    // Taper the estimated reflection towards the rear and under the hood.
+    if (lowSun>0. && vPWorld.y>3.3 && vPWorld.y<5.5 && vPWorld.z<4.) {
+      vec2 axis = ${cream.along};
+      vec2 front = vec2(-axis.y,axis.x);
+      vec2 delta = vPWorld.xz-${cream.start};
+      float depth = dot(delta,front);
+      float along = dot(delta,axis);
+      float porch = smoothstep(-1.12,-.92,along)*(1.-smoothstep(${cream.width},${cream.width}+.10,along))
+        *smoothstep(-.06,.02,depth)*(1.-smoothstep(1.16,1.28,depth))
+        *smoothstep(3.3,3.48,vPWorld.y)*(1.-smoothstep(4.95,5.5,vPWorld.y));
+      float receiver = max(0.,dot(nWorld.xz,front))*smoothstep(-.4,.2,nWorld.y);
+      iblIrradiance += laneSky*porch*receiver*lowSun*(1.-.75*g_sunVis)*mix(1.4,3.8,smoothstep(.08,1.,depth));
     }
     // IMG_2205. Both upper banks on greyShadeHost see the opposite
     // limewash above the parasol and cassette. The dining screen below

@@ -933,10 +933,19 @@ function westGallery(B:Builders, H:number) {
     box(B.painted,mid-.47,mid+.47,0,.081,top,top+.06);
     underside(B.painted,mid-.47,mid+.47,.027,.081,top);
   }
-  // IMG_2204 x274/351/426. The upright count and two runs of
-  // balusters are visible. Depth, section and slope are estimates.
-  const posts=[.30,2,3.81], front=1.82;
-  const beam=floor+2.08, roofBack=floor+2.70, roofFront=floor+2.22, depth=2.06;
+  galleryRoof(B,e,floor,1.82,.18,[.30,2,3.81]);
+}
+
+// IMG_2204 x274–426 and x1270–1430. Both galleries have a pitched
+// clay hood, three timber posts and two runs of turned-in rails.
+// Projection, rafter section and tile pitch remain estimates.
+function galleryRoof(B:Builders,e:EdgeInfo,floor:number,front:number,a:number,posts:number[]) {
+  const box=edgeBox(e);
+  const pt=(u:number,v:number,y:number):[number,number,number]=>[
+    e.p[0]+u*e.d[0]+v*e.n[0],y,e.p[1]+u*e.d[1]+v*e.n[1]];
+  const underside=(m:MeshBuilder,l:number,r:number,c:number,d:number,y:number)=>
+    m.quad(pt(l,c,y),pt(l,d,y),pt(r,d,y),pt(r,c,y));
+  const beam=floor+2.08, roofBack=floor+2.70, roofFront=floor+2.22, depth=front+.24;
   const height=(v:number)=>roofBack+(roofFront-roofBack)*v/depth;
   const low=floor+.055, high=floor+.83;
   for(const u of posts)
@@ -955,7 +964,7 @@ function westGallery(B:Builders, H:number) {
   for(let i=1;i<posts.length;i++)
     rail(posts[i-1]+.053,posts[i]-.053,front-.032,front+.032);
   for(const u of [posts[0],posts[2]]) rail(u-.032,u+.032,0,front-.053);
-  const a=.18,b=3.96;
+  const b=a+18*.21;
   // At eye height the exposed underside dominates. Carry the roof pitch
   // through both verges, the leading beam seat and the timber rafters.
   const under=(v:number)=>height(v)-.08;
@@ -1006,6 +1015,33 @@ function westGallery(B:Builders, H:number) {
       else B.eaveClay.quad(inside,inner,edge,end);
     }
   }
+}
+
+// The cream cassette ends at the east corner of the registered wall.
+// IMG_2205 x580–715 shows three tall lights above the awning.
+function creamPorch(e:EdgeInfo) {
+  const [,east]=poolFronts.awnings.find(f=>f.id==="np-awning-white")!.wall;
+  return e.p[0]===east[0] && e.p[1]===east[1] && e.kind==="pool" && e.n[1]>.8;
+}
+
+function porchGallery(B:Builders,e:EdgeInfo) {
+  const box=edgeBox(e), floor=3.35, lip=1.18;
+  const a=(e.len-18*.21)/2, b=e.len-a;
+  box(B.painted,a,b,-.01,lip,floor-.15,floor);
+  const corner=(u:number,v:number):[number,number,number]=>[
+    e.p[0]+u*e.d[0]+v*e.n[0],floor-.15,e.p[1]+u*e.d[1]+v*e.n[1]];
+  B.painted.quad(corner(a,0),corner(a,lip),corner(b,lip),corner(b,0));
+  box(B.eaveClay,a,b,lip-.01,lip+.022,floor-.025,floor+.018);
+  for(const u of [e.len/2-1.16,e.len/2,e.len/2+1.16]) {
+    windowUnit(B,box,u,.79,floor,floor+2.05);
+    for(const side of [-1,1]) {
+      const jamb=u+side*.39;
+      box(B.timberDark,jamb-.032,jamb+.032,0,.089,floor,floor+2.06);
+    }
+    box(B.timberDark,u-.02,u+.02,.025,.083,floor,floor+2.03);
+    box(B.timberDark,u-.38,u+.38,.025,.083,floor+.94,floor+.98);
+  }
+  galleryRoof(B,e,floor,lip-.10,a,[a+.12,e.len/2,b-.12]);
 }
 
 function westIronBay(e:Pick<EdgeInfo,"p"|"q">) {
@@ -1209,8 +1245,8 @@ function northAlleyCanopy(B: Builders) {
   }
 }
 
-function northPoolShade(B: Builders, blue = false): MeshBuilder {
-  const id = blue ? "np-awning-blue-stripes" : "np-awning-grey";
+function northPoolShade(B: Builders, blue = false, cream = false): MeshBuilder {
+  const id = cream ? "np-awning-white" : blue ? "np-awning-blue-stripes" : "np-awning-grey";
   const shade = poolFronts.awnings.find(a => a.id === id)!;
   const [a,b] = shade.wall;
   const width = Math.hypot(b[0]-a[0], b[1]-a[1]);
@@ -1222,7 +1258,7 @@ function northPoolShade(B: Builders, blue = false): MeshBuilder {
   // o12 is only 2.313 m from this wall. The nearest branch projects
   // 1.959 m, leaving 101 mm at the front bar with the shade retracted.
   // Keep the cassette fixed and follow the model's fabric pitch.
-  const extension = blue ? shade.depth : Math.min(1.85,shade.depth);
+  const extension = blue || cream ? shade.depth : Math.min(1.85,shade.depth);
   const high = (blue ? westPatioY : 1.22 - .82) + shade.height + shade.drop;
   const low = high - shade.drop * extension / shade.depth;
   const fabric = new MeshBuilder();
@@ -1670,14 +1706,18 @@ export function buildArchitecture(M: Mats): Architecture {
         } else if (kind === "lane" || kind === "pool") {
           const rng = mulberry32(hashString(p[0].toFixed(2) + "," + p[1].toFixed(2)));
           // Generated openings and climbers give way to a photographed front. Later planting keeps its random draws.
-          const generated = pictured ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),IRON_SMOOTH,lanterns]) : undefined;
+          const generated = pictured || creamPorch(e) ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),IRON_SMOOTH,lanterns]) : undefined;
           detailFacade(B, e, rng, lanterns);
           generated?.();
+          if (creamPorch(e)) {
+            windowUnit(B,edgeBox(e),e.len/2,1.70,northPatioY,northPatioY+2.19);
+            porchGallery(B,e);
+          }
           if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: !!pictured, shadeHost: greyShadeHost(e) });
         }
         if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
-        } else if (west || greyShadeHost(e) || westParapet(e) || westIronBay(e)) {
+        } else if (west || creamPorch(e) || greyShadeHost(e) || westParapet(e) || westIronBay(e)) {
           parapet(B, e); // the photos show flat white tops round the west of the pool
         } else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
@@ -2933,6 +2973,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   return s;
 }`,
   }), true, "np-awning-grey");
+  add(northPoolShade(B,false,true), pilotMaterial({
+    key:"np-awning-white",
+    params:{side:THREE.DoubleSide},
+    surface:`
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  // Linear reflectance of the model's #efece2 fabric.
+  s.albedo = vec3(.863,.839,.761)*(.92+.16*fbm2(uv*4.));
+  s.rough = .85;
+  return s;
+}`,
+  }), true, "np-awning-white");
   add(B.stucco, M.stucco, true, "stucco");
   add(B.painted, M.painted, true, "painted");
   add(B.glass, M.glass, false, "glass");
