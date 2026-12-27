@@ -3852,9 +3852,9 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   // separately in the turf. Count, outlines and spacing are provisional.
   // Use the apron finish and keep the lawn and private threshold intact.
   patioStone.seed = 3170;
-  for (const [distance,offset,width,depth] of [
-    [.62,.01,.46,.34], [1.10,-.025,.42,.32],
-    [1.59,.015,.45,.33], [2.11,-.04,.40,.31],
+  for (const [distance,width,depth] of [
+    [.62,.46,.34], [1.10,.42,.32],
+    [1.59,.45,.33], [2.11,.40,.31],
   ]) {
     const outline = [[-.46,-.34],[-.21,-.50],[.39,-.46],[.50,.17],
       [.28,.47],[-.33,.50],[-.50,.17]];
