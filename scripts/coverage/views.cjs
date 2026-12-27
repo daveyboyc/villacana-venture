@@ -247,22 +247,30 @@ async function compareBase(browser,url,dir,views,findings) {
       scene.onBeforeRender=function(...args){
         original.apply(this,args)
         const c=args[2]
-        if (c.isPerspectiveCamera) window.lastCamera=c
+        // The seafront Water pass renders another perspective view below the
+        // sea into a texture. Read the comparison camera, never that reflection.
+        if (c.isPerspectiveCamera && c.rotation.order==='YXZ') window.lastCamera=c
       }
     },desktop)
     for (const view of views) {
       console.error(view.id,mode)
       await page.evaluate(p=>window.setTarget(p),view.pose)
-      const camera=await frame.evaluate(async ()=>{
-        await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
+      const {encoded,camera}=await frame.evaluate(async ()=>{
+        const encoded=await new Promise(resolve=>requestAnimationFrame(()=>{
+          resolve(document.querySelector('#scene').toDataURL('image/jpeg',.87))
+        }))
         const canvas=document.querySelector('#scene')
         const c=window.lastCamera
         const deg=r=>+(r*180/Math.PI).toFixed(4)
         if (!c || window.lostContext || !canvas.dataset.roamPose) throw Error('Base comparison camera unavailable')
-        return { position:c.position.toArray().map(n=>+n.toFixed(4)), yaw:deg(-c.rotation.y),
-          pitch:deg(c.rotation.x),fov:c.fov,light:canvas.dataset.light,details:canvas.dataset.details,finish:canvas.dataset.finish }
+        return { encoded, camera:{ position:c.position.toArray().map(n=>+n.toFixed(4)), yaw:deg(-c.rotation.y),
+          pitch:deg(c.rotation.x),fov:c.fov,light:canvas.dataset.light,details:canvas.dataset.details,finish:canvas.dataset.finish }}
       })
-      view.captures.push({mode,camera,...await screenshot(page,dir,view.id+'-'+mode+'.jpg')})
+      if (!cameraMatches(view.pose,camera)) throw Error('Camera fallback '+JSON.stringify(camera))
+      const file=view.id+'-'+mode+'.jpg'
+      const bytes=Buffer.from(encoded.split(',')[1],'base64')
+      fs.writeFileSync(path.join(dir,file),bytes)
+      view.captures.push({mode,camera,file,sha256:hash(bytes)})
     }
     await page.close()
   }

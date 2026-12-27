@@ -13,6 +13,9 @@ test('reject camera fallback even on the right street',()=>{
   assert.ok(!cameraMatches([-88.5,18.9,59,-8],camera))
   assert.ok(!cameraMatches([-88.5,19,58,-8],camera))
   assert.ok(!cameraMatches([-88.5,19,59,8],camera))
+  // Real X3A reflection has the same X/Z, a different Y, lens and bearing.
+  assert.ok(!cameraMatches([-88.5,19,59,-8],
+    {position:[-88.5,-9.1225,19],yaw:58.0841,pitch:15.263,fov:50}))
 })
 test('an absent or changed image must invalidate the evidence',t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'views-'))
