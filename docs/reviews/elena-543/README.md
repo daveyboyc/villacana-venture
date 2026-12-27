@@ -1,0 +1,44 @@
+# Calle Elena north · Afterlight review
+
+[Issue 543](https://github.com/daveyboyc/villacana-venture/issues/543) · [PR 544](https://github.com/daveyboyc/villacana-venture/pull/544)
+
+## First review
+
+The verifier compared the eye-level view with full-size source photographs. The first pass restored the three clay courses and pier trim. It left the pale apron smooth and the front bed thin. Looking towards the gateway exposed a larger mismatch. The model repeated a bank of planters and a grille on both sides. The east wall has a pair of closed doors.
+
+| Starting view at b12aa29 | First pass at 08198e1 |
+|---|---|
+| ![Original approach](before-H6.jpg) | ![First pass](first-H6.jpg) |
+
+## Photo inventory and second pass
+
+| Location | Source | What to check |
+|---|---|---|
+| Gate approach, east | [2363](../../../public/photos-ref/IMG_2363.jpg) · [2974](../../../public/photos-ref/IMG_2974.jpg) | Two dark timber leaves with a twin curved white hood. Six repeated troughs and the copied grille removed. Ground runs to the wall. |
+| Gate approach, west | [2806](../../../public/photos-ref/IMG_2806.jpg) · [2974](../../../public/photos-ref/IMG_2974.jpg) | Projecting grille, low foliage above the white edge and a tapered black lamp with a curved support. |
+| Path | [2686](../../../public/photos-ref/IMG_2686.jpg) · [2806](../../../public/photos-ref/IMG_2806.jpg) | Three straight clay courses, paler joints, darker patches toward the east, aggregate meeting the stairs and ramp. |
+| Grille and climber | [2461](../../../public/photos-ref/IMG_2461.jpg) · [2971](../../../public/photos-ref/IMG_2971.jpg) | Paired shutters, stepped cornice, iron eyes, terracotta sill, woody climber and underplanting. |
+| Threshold and hall | [2459](../../../public/photos-ref/IMG_2459.jpg) | Three white-edged risers, red ramp, patterned floor, inset mat and planted pots in the distance. |
+| Garden beyond the arch | [3170](../../../public/photos-ref/IMG_3170.jpg) · [2974](../../../public/photos-ref/IMG_2974.jpg) | Preserve shade in the passage. Limit reflected sky to the ground and plants between the existing lawn and pool lighting. |
+
+## Limits
+
+The existing patio record locates one door. The second leaf is provisionally 1.08 m closer to the pool. The hood profile, wall offset, bracket, 140 mm aggregate strip, joint widths, leaf colours and extent of sky reflection are estimates. The daylight photographs do not establish evening brightness. Shared survey and collision data are unchanged.
+
+The second independent technical review found the wall overlaps its return by 134 mm and the nearest knob lies 775 mm from the lane axis. These are model dimensions. Removing 576 blades of grass preserved the random sequence for the opposite planting. No measured placement approval is implied.
+
+## Review cycles
+
+| Second pass | Third pass |
+|---|---|
+| ![Revised doors and lighting](second-H6.jpg) | ![Finer aggregate and varied west planting](third-H6.jpg) |
+
+The second pass resolved the door and hood and brought light back onto the path beyond the gate. Its aggregate looked like large stones, and the upright grass in the six west troughs still repeated. The third pass used finer, lower-contrast flecks and varied broadleaf shrubs. Three columns of clay continue past the portal. The joint occupies about 5% of a course in IMG_2806. Exact pitch is uncertain. The existing 420 mm centre spacing may be high given projections of roughly 350–410 mm from the two camera estimates. No survey values were changed.
+
+| Reverse before | Reverse on the second pass |
+|---|---|
+| ![Lamp before](before-rev.jpg) | ![New lamp support and pier](second-rev.jpg) |
+
+The reverse camera stands at x −156.34, z 34.54, heading 150°, tilt −7°. The reviewer accepted the lamp support, pier and continuous paving, and flagged the bare end of the bed and the smooth trunk. [IMG_2538](../../../public/photos-ref/IMG_2538.jpg) and [IMG_2203](../../../public/photos-ref/IMG_2203.jpg) show exposed earth around the tree itself. The fourth pass kept this space clear while adding low shoots to the opposite return, textured branches and strappy plants further south. Close inspection of H7 also exposed generic wires and partially bare shrub cores.
+
+At H2 a generic mound projected through the bottom step. The fifth pass removed that visual batch. An independent geometry probe at planting densities 0.3 and 1 counted 38 and 61 vertices in the tested stair region before the fix, then zero at both densities. The two downstream random streams, final jade transform and obstacle count matched. The probe covered the generic beds through the jade and straps, excluding separate pots.
