@@ -9,7 +9,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 | Piece | Area | Where | State |
 |---|---|---|---|
 | [West steps patrol](reviews/mp1-west-patrol/README.md) | middle-pool | #529 | Diagnostic only. 1,143 samples in both directions and across the bank. Exact step stations and bank profile remain estimates. |
-| North and west terraces, planting, pool fittings and golden hour | north-pool | [#530](reviews/afterlight-north-pool/README.md) | Draft. Pass 22 received scoped photo approval. The glass, western frontage and passage remain incomplete. |
+| North and west terraces, planting, pool fittings and golden hour | north-pool | [#530](reviews/afterlight-north-pool/README.md) | Draft. Pass 22 received scoped photo approval. The western frontage and passage remain incomplete. The brief excludes the pool fence. |
 | North garden bollard, slatted bin and planting around the yuccas | north-pool | [#528](reviews/afterlight-north-garden/README.md) | Second pass puts the post fully on the grass. All 56,000 access samples unchanged. Planting and fitting offsets estimated. Raised patio separate in #523. |
 | Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Merged 26 December. Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
