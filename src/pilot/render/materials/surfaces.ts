@@ -1384,23 +1384,27 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       vec3 fired=mix(vec3(.385,.174,.14),vec3(.54,.272,.194),hash21(slab.id+5.2));
       fired*=.78+.40*wear+.15*grain-.43*pitting;
       vec3 joint=vec3(.61,.568,.493)*(.85+.28*wear+.42*tooth);
-      // IMG_2974 and reverse IMG_3172. Provisional drying marks follow
-      // the east side across joints. The gate and west edge are drier.
+      // IMG_2974 and reverse IMG_3171/3172. Broken dark marks extend
+      // towards the gate in the east and middle courses. The west stays
+      // drier. Colour and extent are estimates, not a fixed wet boundary.
       if (gateRun) {
         float reach=smoothstep(-.14,.20,garden)*(1.-smoothstep(8.05,8.75,garden))
           *(1.-smoothstep(.65,.74,abs(northGrid.y)));
         float drift=vnoise2(northGrid*vec2(1.3,2.6)+3.1)-.5;
         float grit=(vnoise2(northGrid*37.)-.5)*resolved(.052);
         float path=(1.-smoothstep(-.23,.24,northGrid.y+.34*drift))
-          *smoothstep(2.15,5.3,garden+1.25*drift);
+          *smoothstep(.48,4.65,garden+1.25*drift);
         float retained=.47+(wear-.47)*(.25+.75*resolved(.10))
           +.16*grit+.13*grain+.16*drift+.12*(seed-.5);
         vec2 poolOffset=slab.uv-.5+vec2(.36*(seed-.5),.44*drift);
         float broken=smoothstep(.39,.59,retained+.045*path-.29*dot(poolOffset,poolOffset));
-        float trace=(.13+.87*path)*(.09+.91*broken)*(1.-.71*rim);
+        float trace=(.26+.74*path)*(.09+.91*broken)*(1.-.71*rim);
         stain=mix(stain,trace,reach);
         joint*=1.+reach*(.34*grit+.17*drift-.13-.16*path);
-        fired*=1.+reach*(.12*grit-.23*smoothstep(.32,.49,grit));
+        // Vary the red firing tone per slab, independently of the broad
+        // light/dark mix above. Reuse the seed and filtered grit.
+        vec3 kiln=vec3(-.12,-.072,-.028)+vec3(.19,.115,.055)*(seed-.5);
+        fired*=1.+reach*(kiln+.12*grit-.23*smoothstep(.32,.49,grit));
       }
       fired*=1.-.56*stain-.19*rim;
       c=mix(c,mix(fired,joint,mortar),laneFinish);
@@ -2781,13 +2785,28 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   Tile t = tileLattice(q, vec2(0.025), 0.0);
   float fw = pfwidth(q);
   float tres = 1.0 - smoothstep(0.006, 0.015, fw);
-  vec3 c = mix(vec3(0.38, 0.72, 0.8), vec3(0.55, 0.86, 0.9), mix(0.5, hash21(t.id), tres));
-  // blue waterline band
-  c = mix(c, vec3(0.08, 0.26, 0.6), step(-0.08, wp.y) * step(wp.y, -0.02));
+  float glaze = mix(0.5, hash21(t.id), tres);
+  vec3 c = mix(vec3(0.38, 0.72, 0.8), vec3(0.55, 0.86, 0.9), glaze);
   float gr = (1.0 - smoothstep(0.0012, 0.0024 + fw, t.edge)) * tres;
-  c = mix(c, vec3(0.75), gr * 0.5);
-  s.albedo = c;
   s.rough = 0.25;
+  // North atlas bounds from poolPlan. IMG_2204/2205 show cobalt
+  // directly below the lip and a narrower blue-green strip at water.
+  // The lip ends at -.018 m, water at -.16 m. Course count, glaze
+  // and damp margin are provisional. Filter the boundary independently
+  // of the grout so the band survives at walking distance.
+  float blur = max(.0005, .5*fwidth(wp.y));
+  if (all(lessThan(abs(wp.xz - vec2(-177.,20.)), vec2(12.)))) {
+    float band = smoothstep(-.10-blur, -.10+blur, wp.y);
+    float wet = 1.0 - smoothstep(-.16, -.125, wp.y);
+    c = mix(vec3(.18,.50,.69), vec3(.026,.095,.34), band);
+    c *= (.78 + .44*glaze) * (1.0 - .19*wet);
+    c = mix(c, vec3(.62,.73,.78), gr * .32);
+    s.rough = .29 - .11*wet + .15*gr;
+  } else {
+    c = mix(c, vec3(0.08, 0.26, 0.6), step(-0.08, wp.y) * step(wp.y, -0.02));
+    c = mix(c, vec3(0.75), gr * 0.5);
+  }
+  s.albedo = c;
   s.clear = 1.0; s.ccRough = 0.05;
   s.height = -gr * 0.0008;
   return s;

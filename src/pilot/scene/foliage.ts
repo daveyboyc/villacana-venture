@@ -2442,7 +2442,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     paddle.boundingSphere!.radius += .06*Math.hypot(1,.6,1);
   }
   const poolPaddles = new Scatter(paddle, M.leaves);
+  const poolFeet: P2[] = [];
   const strelitzia = (x: number, z: number, scale = 1, pool = false) => {
+    if (pool) poolFeet.push([x,z]);
     for (let k = 0; k < 12; k++) {
       const yaw = rng() * 6.3;
       const tilt = range(rng, 0.1, 0.6);
@@ -5522,6 +5524,36 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
   group.add(...cupped.leafBatches("elena-gate-hedge", mobile ? 2 : 0, distantLeaf));
   group.add(poolPaddles.build("pool-strelitzia")!);
+  // IMG_2204 and IMG_2206, o7/o8. Torn straw-coloured sheaths at the
+  // feet of the fans sit in patches of exposed earth. Append to existing
+  // batches to preserve all earlier blade IDs. Extents are provisional.
+  {
+    const roots = mulberry32(22042206);
+    for (const [x,z] of poolFeet) {
+      // Flatten the soil towards the coping and bury its irregular rim.
+      const soil = new THREE.SphereGeometry(1,12,3,0,Math.PI*2,0,Math.PI/2);
+      const p = soil.getAttribute("position");
+      for (let i=0; i<p.count; i++) {
+        const u=p.getX(i), v=p.getZ(i);
+        const r=1+.11*Math.sin(9*u+5*v+x)+.06*Math.cos(11*v-4*u);
+        p.setXYZ(i,.297*r*u,.042*p.getY(i)-.007,(v<0 ? .165 : .25)*r*v);
+      }
+      soil.computeVertexNormals();
+      soil.translate(x,0,z);
+      mounds.push(soil);
+      trunk(x,-.012,z,x+.018,.24,z+.013,.119,.058);
+      // The older outer sheaths peel away below the upright green ones.
+      for (let j=0;j<18;j++) {
+        const a=2.4*j+range(roots,-.18,.18);
+        const age=j/17, radius=.045+.061*age;
+        const tone=new THREE.Color(.16,.21,.071).lerp(new THREE.Color(.49,.29,.134),age);
+        _p.set(x+radius*Math.sin(a),.014,z+radius*Math.cos(a));
+        _e.set(.07+.54*age*age,a,range(roots,-.24,.24),"YXZ");
+        _s.set(range(roots,.39,.61),(.49-.35*age)*range(roots,.86,1.15),.27);
+        bladeS.add(_m.compose(_p,_q.setFromEuler(_e),_s),tone.multiplyScalar(range(roots,.62,1.23)));
+      }
+    }
+  }
   // 4. Meshes.
   const out = [
     corolla.build("patio-hibiscus-petals"), pollen.build("patio-hibiscus-stamens"),
