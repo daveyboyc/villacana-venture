@@ -179,8 +179,8 @@ export function addElenaPlantFinish(hedge: Leaves, density: number,
   const vine = mulberry32(297418);
   const growth = mulberry32(297436);
   const joints = [
-    point(-.68,1.18,.39), point(-.21,1.13,.50), point(.27,1.17,.37),
-    point(.65,1.15,.41), point(1.14,1.13,.245), point(1.58,1.14,.35),
+    point(-.68,1.18,.43), point(-.21,1.13,.50), point(.27,1.17,.433),
+    point(.65,1.15,.435), point(1.14,1.13,.245), point(1.58,1.14,.35),
     point(1.97,1.15,.23), point(2.41,1.13,.37),
   ];
   // Start behind the wall cap, leaving the timber and twin rises visible.
@@ -193,7 +193,7 @@ export function addElenaPlantFinish(hedge: Leaves, density: number,
       const elbow = base.clone().addScaledVector(new THREE.Vector3(f.ax,0,f.az),range(vine,-.12,.12));
       elbow.y += range(vine,.035,.18);
       const tip = elbow.clone().addScaledVector(new THREE.Vector3(f.cx,0,f.cz),range(vine,.08,.245));
-      tip.y = Math.max(patio.height + (aboveDoor ? .36 : .19), elbow.y + range(vine,-.27,.18));
+      tip.y = Math.max(patio.height + (aboveDoor ? .435 : .19), elbow.y + range(vine,-.27,.18));
       wood(base,elbow,.009);
       wood(elbow,tip,.006);
       for (let k = 0; k < Math.ceil(7*Math.sqrt(d)); k++) {
@@ -202,6 +202,48 @@ export function addElenaPlantFinish(hedge: Leaves, density: number,
         flush(bud,outward+Math.PI+range(growth,-1.54,1.54),range(growth,.78,1.99),
           range(growth,.085,.118),.72+.90*sky,growth);
       }
+    }
+  }
+
+  // The older runner lies against the coping. Bend its ends down the
+  // street face only beyond the ceramic plates. The twin hood rises
+  // 250 mm above its base, so the gate-side sprays sit higher.
+  const lower = mulberry32(297419);
+  const curtain = [
+    point(-1.70,1.04,.391), point(-1.13,1.01,.46), point(-.73,1.04,.405),
+    point(-.22,1.06,.42), point(.29,1.015,.401), point(.796,1.02,.39),
+    point(.87,.98,.16), point(1.18,.96,.111), point(1.51,1.035,.189),
+    point(1.94,.955,.12), point(2.22,.96,.192), point(2.53,1.028,.117),
+  ];
+  wood(joints[4],curtain[7],.029);
+  for (let i = 1; i < curtain.length; i++) {
+    const a = curtain[i-1], b = curtain[i];
+    wood(a,b,.015);
+    for (let j = 0; j < 7; j++) {
+      const base = a.clone().lerp(b,(j+.5)/7);
+      const [s] = toLocal(lane,base.x,base.z);
+      const hood = s < mid+.795;
+      const height = hood ? .38 : .123;
+      const tip = point(s-mid + range(lower,-.039,.039),range(lower,.912,1.22),
+        height + range(lower,0,hood ? .125 : .207));
+      wood(base,tip,.007);
+      for (let k = 0; k < Math.ceil(5*Math.sqrt(d)); k++) {
+        bud.copy(base).lerp(tip,(k+1)/5);
+        const size = Math.min(.093, (bud.y-patio.height-(hood ? .30 : .055))*.8);
+        flush(bud,outward+Math.PI+range(lower,-1.25,1.25),range(lower,.61,2.21),
+          size,range(lower,.75,1.40),lower);
+      }
+    }
+  }
+  for (const [index, offset, drop] of [[7,1.08,.095],[8,1.39,.205],[9,1.91,.132],[10,2.31,.242]]) {
+    const lip = point(offset,.814,.104);
+    const end = point(offset+.064,.811,-drop);
+    wood(curtain[index],lip,.008);
+    wood(lip,end,.005);
+    for (let i=0; i<=14; i++) {
+      bud.copy(lip).lerp(end,i/14);
+      flush(bud,outward+Math.PI+range(lower,-1.5,1.5),range(lower,1.64,2.61),
+        .033,range(lower,.72,1.29),lower);
     }
   }
 }
