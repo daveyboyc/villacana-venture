@@ -210,13 +210,17 @@ function inventory({authored,skeleton,graph,overlay,areas,records=[]},modes,prio
   // An alias is a lead for the area auditor and never a parity decision.
   const named = [...unique(records,'authored').values()].map(record => {
     const links = [...(names.get(record.sourceId) || [])].filter(f=>f.source===record.source);
-    const key = 'base:'+record.source.slice(5)+':'+record.sourceId;
+    const key = record.source.slice(5)+':'+record.sourceId;
     if (!links.length && names.has(key)) links.push(...names.get(key));
     if (!links.length) findings.push({type:'unmatched-authored',id:record.id});
     return {...record,aliases:links.map(f=>f.id)};
   });
   const components = new Map();
+  // Instances can move between batches without disappearing from the scene.
+  const instancesByMode = new Map();
   for (const [mode,{groups,skipped}] of Object.entries(modes)) {
+    const observed = new Set();
+    instancesByMode.set(mode,observed);
     for (const item of skipped) findings.push({type:'skipped',mode,...item});
     for (const group of groups) {
       const {parts,name,visible,...shape} = group;
@@ -233,12 +237,15 @@ function inventory({authored,skeleton,graph,overlay,areas,records=[]},modes,prio
         }
         if (group.instanced) {
           const key = hash(signature+JSON.stringify(p)).slice(0,24);
-          if (instances.has(key)) findings.push({type:'duplicate-instance',id:'instance:'+key,mode,name,bounds:p});
-          else instances.set(key,p);
+          if (observed.has(key)) findings.push({type:'duplicate-instance',id:'instance:'+key,mode,name,bounds:p});
+          observed.add(key);
+          instances.set(key,p);
         }
       }
       const [x,y,z,x1,y1,z1] = range, bounds = [x,z,x1,z1];
-      const id = 'component:'+hash(signature+JSON.stringify(range)).slice(0,24);
+      // Distinguish batches with identical outer bounds but different interiors.
+      const membership = group.instanced ? JSON.stringify([...instances.keys()].sort()) : '';
+      const id = 'component:'+hash(signature+JSON.stringify(range)+membership).slice(0,24);
       if (!components.has(id)) {
         const item = {id,name,...shape,bounds,levels:[y,y1],source:'src/slice.ts',sourceId:name,
           aliases:ids, confidence:matches.size===1 ? [...matches][0].confidence : 'unknown',
@@ -289,8 +296,13 @@ function inventory({authored,skeleton,graph,overlay,areas,records=[]},modes,prio
     for (const previous of prior.components) for (const [mode,record] of Object.entries(previous.modes)) {
       const current = components.get(previous.id)?.modes[mode];
       if (!current) findings.push({type:'removed-component',id:previous.id,mode});
-      else for (const key of Object.keys(record.instances || {})) {
-        if (!current.instances?.[key]) findings.push({type:'removed-instance',id:'instance:'+key,mode});
+      if (!instancesByMode.has(mode)) instancesByMode.set(mode,new Set());
+      const observed = instancesByMode.get(mode);
+      for (const key of Object.keys(record.instances || {})) {
+        if (observed.has(key)) continue;
+        findings.push({type:'removed-instance',id:'instance:'+key,mode});
+        // A repeated prior signature needs only one removal finding.
+        observed.add(key);
       }
     }
   }
