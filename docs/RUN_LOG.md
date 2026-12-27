@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Loira, Bolivia, Alberto and Isabel
+
+- **Audit** — [#583](https://github.com/daveyboyc/villacana-venture/pull/583) includes [the #557 inventory and repair proposals](coverage/areas/north-lanes/README.md). The visitor passes through the lowered Picasso barrier. Bolivia works both ways, while the Loira continuation remains blocked.
+The inventory includes 90 Base features and 14 candidate edges. IMG_3130, IMG_3131 and IMG_2448 support the approach comparison. Keep the collision repair separate from the unresolved lane extensions and lighting comparison.
+- **Checks** — [Independent desktop and touch review](coverage/areas/north-lanes/independent/README.md) of e2f5bdd4. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+
 ### 27 December 2026 · main pool and toddler pool
 
 - **Audit** — [#584](https://github.com/daveyboyc/villacana-venture/pull/584) includes [the #556 inventory and repair proposals](coverage/areas/main-pool/README.md). The main and toddler basins are absent from the coast build. The promenade works in both directions and the closed gate blocks entry.

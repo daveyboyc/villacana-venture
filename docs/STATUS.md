@@ -20,6 +20,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 - [#556 · main pool and toddler pool](coverage/areas/main-pool/README.md) — The main and toddler basins are absent from the coast build. The promenade works in both directions and the closed gate blocks entry.
 
+- [#557 · Loira, Bolivia, Alberto and Isabel](coverage/areas/north-lanes/README.md) — The visitor passes through the lowered Picasso barrier. Bolivia works both ways, while the Loira continuation remains blocked.
+
 ## Being worked on
 
 | Piece | Area | Where | State |
