@@ -250,7 +250,7 @@
     "Facades: 26 of 108 kit parts traced from photos.",
     "How sure: 32 photographed, 34 estimated, 2 inferred, 11 known gaps.",
     "Placement: 0 of 68 features verified, 9 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 10 still open; 7 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 10 still open; 9 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -379,13 +379,39 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-north-pool-west-wall-end",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "From the public path by the tiled stair, look along the curved wall to its southern end. Take a reverse view from the two crowned doors. Keep the gate sign, hedge end, path junction and bottom of the wall in both pictures. Include a height reference.",
+      "why": "IMG_2206 shows flowers over the wall but hides the foot and the junction with the next garden. Two reviews left this connection unresolved.",
+      "photoRequest": "north-pool-west-wall-end",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-north-pool-east-shower-foot",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.",
+      "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.",
+      "photoRequest": "north-pool-east-shower-foot",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 3
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 4 spots",
+    "headline": "Photos needed: 6 spots",
     "requests": [
      {
       "id": "north-pool-dali-approach",
@@ -399,6 +425,22 @@
       ],
       "ask": "From the south-west crazy-paving path at the north pool, photograph the approach towards Pintor Dalí. Include the west patio corner and adjacent house fronts. Take overlapping views from the Dalí side looking back, including any boundaries or openings.",
       "why": "Determine whether a path connects these points and locate its edges. The previously cited tiled-lane photos show Calle Eva at the middle pool.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "north-pool-east-shower-foot",
+      "at": [
+       -168.45,
+       18.95
+      ],
+      "look": [
+       -170.89,
+       22.32
+      ],
+      "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.",
+      "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -447,6 +489,22 @@
       ],
       "ask": "From the lawn path, side-on to the tiled stair at the north-west corner of the north pool lawn with the curved wall beside it; and one from the top looking down.",
       "why": "levels item north-pool-west-stair",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "north-pool-west-wall-end",
+      "at": [
+       -188.0,
+       21.5
+      ],
+      "look": [
+       -190.89,
+       24.09
+      ],
+      "ask": "From the public path by the tiled stair, look along the curved wall to its southern end. Take a reverse view from the two crowned doors. Keep the gate sign, hedge end, path junction and bottom of the wall in both pictures. Include a height reference.",
+      "why": "IMG_2206 shows flowers over the wall but hides the foot and the junction with the next garden. Two reviews left this connection unresolved.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -4704,7 +4762,7 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 130 photographed, 303 estimated, 68 inferred, 59 known gaps.",
     "Placement: 0 of 739 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 60 still open; 84 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 60 still open; 86 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -5939,13 +5997,39 @@
       "features": [],
       "tasks": [],
       "state": "open"
+     },
+     {
+      "id": "photo-north-pool-west-wall-end",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "From the public path by the tiled stair, look along the curved wall to its southern end. Take a reverse view from the two crowned doors. Keep the gate sign, hedge end, path junction and bottom of the wall in both pictures. Include a height reference.",
+      "why": "IMG_2206 shows flowers over the wall but hides the foot and the junction with the next garden. Two reviews left this connection unresolved.",
+      "photoRequest": "north-pool-west-wall-end",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
+      "id": "photo-north-pool-east-shower-foot",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.",
+      "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.",
+      "photoRequest": "north-pool-east-shower-foot",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
      }
     ],
     "readyTasks": 42
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 69 spots",
+    "headline": "Photos needed: 71 spots",
     "requests": [
      {
       "id": "alberto",
@@ -6716,6 +6800,22 @@
       "photos": []
      },
      {
+      "id": "north-pool-east-shower-foot",
+      "at": [
+       -168.45,
+       18.95
+      ],
+      "look": [
+       -170.89,
+       22.32
+      ],
+      "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.",
+      "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
       "id": "north-pool-gateway-patio-west",
       "at": [
        -170.0,
@@ -6759,6 +6859,22 @@
       ],
       "ask": "From the lawn path, side-on to the tiled stair at the north-west corner of the north pool lawn with the curved wall beside it; and one from the top looking down.",
       "why": "levels item north-pool-west-stair",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "north-pool-west-wall-end",
+      "at": [
+       -188.0,
+       21.5
+      ],
+      "look": [
+       -190.89,
+       24.09
+      ],
+      "ask": "From the public path by the tiled stair, look along the curved wall to its southern end. Take a reverse view from the two crowned doors. Keep the gate sign, hedge end, path junction and bottom of the wall in both pictures. Include a height reference.",
+      "why": "IMG_2206 shows flowers over the wall but hides the foot and the junction with the next garden. Two reviews left this connection unresolved.",
       "priority": 2,
       "state": "open",
       "photos": []
