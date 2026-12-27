@@ -1,12 +1,14 @@
 import * as THREE from "three";
 import { MeshBuilder } from "../util/mesh";
-import { toWorld } from "../util/geom";
-import { INNER_LENGTH, INNER, RISE, MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "./site";
+import { toWorld, type P2 } from "../util/geom";
+import { groundY, INNER_LENGTH, INNER, RISE, MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "./site";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import type { PlantBall } from "./foliage";
 import { pilotMaterial } from "../render/materials/common";
 import { ceramic } from "../render/materials/surfaces";
+import frontages from "../../../data/north_pool_frontages.json";
+import objects from "../../../data/objects.json";
 
 export interface Props {
   group: THREE.Group;
@@ -77,6 +79,57 @@ function signTexture(text: string, w: number, darkTiles = false): THREE.CanvasTe
 
 function lathe(profile: [number, number][], seg = 18): THREE.BufferGeometry {
   return new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), seg);
+}
+
+// IMG_3169: estimated metres from the o13 trunk to the pool-facing edge
+// of its bed. The planting uses the same offset to leave the slats clear.
+export const BIN_OFFSET: P2 = [-0.57, -0.834];
+
+function northGardenFittings(M: Mats, group: THREE.Group, obstacles: Props["obstacles"]) {
+  const fit = (name: string, x: number, z: number, r: number, ...parts: THREE.Mesh[]) => {
+    const fitting = new THREE.Group();
+    fitting.name = name;
+    fitting.position.set(x, groundY(x, z), z);
+    for (const part of parts) {
+      part.castShadow = part.receiveShadow = true;
+      fitting.add(part);
+    }
+    group.add(fitting);
+    obstacles.push({ x, z, r });
+  };
+
+  // IMG_2363, 2207 and 3169: flanged dark post and a pale rounded diffuser.
+  // Keep the shared east-edge anchor. The cap only reflects the scene light.
+  const post = frontages.bollards.find(b => b.id === "np-bollard-east")!;
+  const body = lathe([
+    [.12,-.015],[.12,.025],[.115,.033],[.1,.033],[.096,.052],
+    [.09,.06],[.09,.288],[.093,.292],[.093,.31],[.088,.315],[0,.315],
+  ], 24);
+  const cap = lathe([
+    [.08,.312],[.08,.465],[.077,.49],[.066,.512],[.048,.528],[.026,.537],[0,.54],
+  ], 24);
+  fit(post.id, post.at[0], post.at[1], .12,
+    new THREE.Mesh(body, M.ironGreen), new THREE.Mesh(cap, M.ceramicWhite));
+
+  // IMG_3169: daylight under the basket, long supporting slats, a narrow
+  // metal lip and a dark open liner. Dimensions and slat count are estimates.
+  const tree = objects.find(o => o.id === "o13")!;
+  const slats = new MeshBuilder();
+  for (let i = 0; i < 27; i++) {
+    const angle = i * 2 * Math.PI / 27;
+    const x = Math.sin(angle), z = -Math.cos(angle);
+    slats.seed = i / 27;
+    slats.obox(.22 * x, .22 * z, -z, x, .039, .028, i % 9 === 0 ? -.015 : .16, .747);
+  }
+  const liner = lathe([
+    [0,.17],[.2,.17],[.207,.18],[.207,.758],[.194,.758],[.194,.198],[0,.198],
+  ], 36);
+  const rim = lathe([
+    [.203,.745],[.231,.745],[.236,.751],[.236,.773],[.229,.78],
+    [.193,.78],[.188,.775],[.188,.746],[.196,.746],
+  ], 36);
+  fit("o13-bin", tree.x + BIN_OFFSET[0], tree.z + BIN_OFFSET[1], .24,
+    new THREE.Mesh(slats.build(), M.timberBench), new THREE.Mesh(liner, M.ironBlack), new THREE.Mesh(rim, M.steel));
 }
 
 // IMG_2342. Provisional midpoint of two roof projections (±0.45 m).
@@ -284,5 +337,6 @@ export function buildProps(M: Mats, archi: Architecture): Props {
   }
 
   group.add(lawnCover());
+  northGardenFittings(M, group, obstacles);
   return { group, balls, obstacles };
 }
