@@ -8635,7 +8635,7 @@
       ],
       "confidence": "estimated",
       "placement": "unreviewed",
-      "basis": "Model group context, not a traced wall axis or quantity. The climber is clear in IMG_3170 and IMG_3167; spread and height by eye, drawn leafier than the bare winter plant.",
+      "basis": "Model group context, not a traced wall axis or quantity. The climber is clear in IMG_3170 and IMG_3167; the woody fan, hanging bracts and winter leaf density above the door are estimated.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -10158,7 +10158,7 @@
       ],
       "confidence": "gap",
       "placement": "unreviewed",
-      "basis": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; only the plain one-storey block is modelled.",
+      "basis": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; Afterlight models the gallery on the registry edge. Its depth, canopy and door dimensions are estimated. The second parasol and hidden return are unresolved.",
       "levelState": "Evidence required before tracing or levelling."
     }
   ]
