@@ -1362,7 +1362,32 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if (tread) q = local * vec2(0.96,1.0);
   g_fw = pfwidth(q);
   s.albedo = terracottaTile(q, 0.24, 3.0, r, h);
-  if (tread) s.albedo *= vec3(0.78,0.58,0.54);
+  if (tread) {
+    // IMG_2459. Long narrow tiles face each white riser. Fit the
+    // measured 130 mm nose pitch and square back row to the built
+    // 500 mm step, leaving the painted 40 mm lip untouched.
+    float course=floor(local.x/.5);
+    float depth=local.x-.5*course-.04;
+    float across=${gl(walkway.level.rampAcross[0])}-local.y;
+    float joint=max(.001,g_fw);
+    float back=smoothstep(.23-.5*joint,.23+.5*joint,depth);
+    vec2 widths=vec2(${gl(walkway.measured.portal.noseTile[1])},.24);
+    vec2 dist=abs(fract(across/widths+.5)-.5)*widths;
+    // Thin lime joints with occasional worn edges, unlike the broad
+    // sandy mortar of the outdoor lane.
+    float edge=min(mix(dist.x,dist.y,back),min(abs(depth-.23),abs(depth-.46)));
+    float seam=clamp(min(.003,.5*joint+.0015-edge)/joint,0.,1.);
+    vec2 cell=floor(across/widths);
+    float seed=mix(hash21(vec2(course,cell.x)),hash21(vec2(course+4.,cell.y)),back);
+    float wear=fbm2(local*8.+seed*3.);
+    float grain=(vnoise2(local*95.)-.5)*resolved(.022);
+    float spot=smoothstep(.68,.86,wear+.38*grain);
+    vec3 clay=mix(vec3(.193,.061,.048),vec3(.304,.111,.086),seed);
+    clay*=.91+.19*wear+.14*grain-.26*spot;
+    s.albedo=mix(clay,vec3(.53,.43,.36)*(.77+.37*wear),seam);
+    r=mix(.58+.16*wear,.92,seam);
+    h=(.0003*grain-.0011*seam)*resolved(.017);
+  }
   s.rough = r; s.height = h;
   return s;
 }`,
@@ -1382,6 +1407,30 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.albedo = mix(vec3(0.5, 0.045, 0.03), vec3(0.45, 0.2, 0.15), (1.0 - stud) * dust * 0.35);
   s.rough = 0.8 - stud * 0.15;
   s.height = stud * 0.0025;
+  // The Elena ramp has dusty, squared rubber pads, aligned with the
+  // incline in IMG_2459. Other rubber fittings keep their own finish.
+  vec2 rel=wp.xz-uCoverA[0].xy;
+  vec2 axis=uCoverA[0].zw;
+  vec2 local=vec2(dot(rel,axis)+uCoverB[0].x,dot(rel,vec2(-axis.y,axis.x)));
+  vec2 pixel=max(fwidth(local),vec2(.0004));
+  if (local.x>=-.001 && local.x<${gl(walkway.level.rampLength)}+.001 &&
+      local.y>=${gl(walkway.level.rampAcross[0])}-.001 && local.y<=${gl(WALK_HW)}+.001) {
+    vec2 ramp=vec2(local.x*1.029,local.y-${gl(walkway.level.rampAcross[0])});
+    // Estimated 22 mm pitch. Average both axes at oblique angles
+    // instead of letting the raised dots shimmer during a walk.
+    vec2 d=abs(fract(ramp/.022)-.5)*.022;
+    vec2 pad=clamp(min(vec2(.016),.5*pixel+.008-d)/pixel,0.,1.);
+    pad=mix(pad,vec2(.016/.022),smoothstep(.005,.014,pixel));
+    float cap=pad.x*pad.y;
+    float grain=(vnoise2(ramp*83.)-.5)*(1.-smoothstep(.004,.012,max(pixel.x,pixel.y)));
+    float scuff=smoothstep(.46,.73,dust+.29*grain);
+    float edge=1.-smoothstep(.01,.14,ramp.x);
+    float powder=clamp(.07+.11*(1.-cap)+.19*scuff+.12*edge+.07*grain,0.,1.);
+    vec3 rubber=vec3(.247,.024,.027)*(.72+.35*cap+.16*dust);
+    s.albedo=mix(rubber,vec3(.345,.171,.142),powder);
+    s.rough=.87-.19*cap+.06*scuff;
+    s.height=.0019*cap+.00025*grain;
+  }
   return s;
 }`,
   });
