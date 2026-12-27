@@ -88,6 +88,8 @@ git diff --check origin/main...HEAD
 git status --short
 ~~~
 
+See the [worked photo and browser example](../reviews/resort-coverage/README.md) for the planning check.
+
 ## PR handover template
 
 ~~~markdown
