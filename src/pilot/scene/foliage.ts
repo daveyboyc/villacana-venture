@@ -87,6 +87,32 @@ function bladeGeo(w = 0.16, fold = 0.5): THREE.BufferGeometry {
   return g;
 }
 
+/** One overlapping hibiscus petal, rising from a narrow throat and
+ * curling back at the rounded, slightly crimped outer edge. */
+function hibiscusPetal(): THREE.BufferGeometry {
+  const pos:number[]=[], uv:number[]=[], indices:number[]=[];
+  const rows=[[.052,.69,.016],[.252,.79,.155],[.55,.84,.248],[.837,.71,.292],[1,.48,.257]];
+  for(const [i,[radius,halfAngle,height]] of rows.entries()){
+    for(let k=0;k<=6;k++){
+      const u=k/3-1, a=halfAngle*u+radius*.19;
+      const r=radius*(1-.15*u*u*radius+.019*Math.sin(8*u)*radius);
+      const y=height+radius*(.066*u+.085*u*u+.033*Math.cos(9*u)*radius);
+      pos.push(Math.cos(a)*r,y,Math.sin(a)*r);
+      uv.push(k/6,radius);
+      if(i && k){
+        const n=i*7+k;
+        indices.push(n-8,n-7,n,n-8,n,n-1);
+      }
+    }
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(indices);
+  g.computeVertexNormals();
+  return g;
+}
+
 /** Three papery bracts around a centre (bougainvillea) or a five-petal flower. */
 function bractGeo(petals = 3): THREE.BufferGeometry {
   const pos: number[] = [];
@@ -2542,17 +2568,31 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     return tone.multiplyScalar(.61+.74*variation+.15*shoot);
   };
   {
-    // IMG_3170. Close to the steps the two halves of the leaf catch
-    // light separately. Raise the midrib and turn down the pointed tip.
+    // IMG_3170. One shoulder rolls up and the other droops away from
+    // the midrib. Split the normal at the ridge so the two faces catch
+    // light separately. Round out the sides before the pointed tip. The gate
+    // blades use U 2..3, with the vein at 2.5 throughout the fold.
     const bladeGeo=cupped.geo;
-    const outline=[
-      [0,0,0],[.162,.21,-.024],[.235,.416,-.045],[.135,.708,-.014],
-      [.038,1,-.226],[-.127,.69,-.172],[-.234,.4,-.097],[-.15,.183,-.035],
-      [0,.39,.116]
-    ];
-    bladeGeo.setAttribute("position",new THREE.Float32BufferAttribute(outline.flat(),3));
-    bladeGeo.setAttribute("uv",new THREE.Float32BufferAttribute(outline.flatMap(([x,y])=>[.5+2*x,y]),2));
-    bladeGeo.setIndex(Array.from({length:8},(_,i)=>[8,i,(i+1)%8]).flat());
+    const base=[0,0,0], rib=[-.008,.458,.067], tip=[.023,1,-.174];
+    const left=[base,[-.162,.132,-.012],[-.257,.334,-.036],[-.244,.57,-.065],[-.142,.792,-.111],tip,rib];
+    const right=[base,[.174,.158,-.031],[.253,.368,-.045],[.234,.586,.009],[.134,.806,-.057],tip,rib];
+    const coords:number[]=[], tex:number[]=[], faces:number[]=[];
+    for(const side of [left,right]){
+      const start=coords.length/3;
+      for(const vertex of side){
+        const vein=vertex===base || vertex===rib || vertex===tip;
+        coords.push(...vertex);
+        tex.push(vein ? 2.5 : side===left ? 2 : 3,vertex[1]);
+      }
+      const ridge=start+side.length-1;
+      for(let k=start;k<ridge-1;k++){
+        if(side===left) faces.push(ridge,k+1,k);
+        else faces.push(ridge,k,k+1);
+      }
+    }
+    bladeGeo.setAttribute("position",new THREE.Float32BufferAttribute(coords,3));
+    bladeGeo.setAttribute("uv",new THREE.Float32BufferAttribute(tex,2));
+    bladeGeo.setIndex(faces);
     bladeGeo.computeVertexNormals();
     const discard=discardPlant();
     hedgeRow(...toWorld(GATE,-.3,-1.6),...toWorld(GATE,-3.7,-1.6),.74,.68);
@@ -2802,21 +2842,32 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // instance batch for both the fresh spears and their dry skirts.
     // A smaller radial scale straightens the upright young leaves.
     const pos:number[]=[], uv:number[]=[], indices:number[]=[];
-    const widths=[.018,.039,.043,.034,.021,.0006];
+    const widths=[.018,.034,.043,.035,.018,.0006];
     const sections=widths.length-1;
+    const secondRib=(sections+1)*3;
     for(let i=0;i<=sections;i++){
       const t=i/sections, angle=t*1.06, w=widths[i];
       const rise=Math.sin(angle)/1.06, out=(1-Math.cos(angle))/1.06;
+      // IMG_3169. The deep basal fold opens into a twisting blade.
+      // Keep the tip narrow and the middle sample on the existing
+      // swept axis used by the paving clearance check below.
+      const twist=.42*Math.sin(4.9*t-.65);
       for(const edge of [-1,0,1]) {
-        const fold=w*(.46*Math.abs(edge)+edge*.29*t);
-        pos.push(edge*w,rise+fold*Math.sin(angle),out-fold*Math.cos(angle));
-        uv.push(.5+edge*.5,t);
+        const fold=w*((.66-.41*t)*Math.abs(edge)+edge*twist);
+        const span=w*(1-.18*Math.max(0,edge*twist));
+        pos.push(edge*span,rise+fold*Math.sin(angle),out-fold*Math.cos(angle));
+        uv.push(2.5+edge*.5,t);
       }
       if(i===sections) continue;
-      for(let k=0;k<2;k++) {
-        const j=i*3+k;
-        indices.push(j,j+1,j+4,j,j+4,j+3);
-      }
+      const l=i*3, r=l+2, m=secondRib+i;
+      indices.push(l,l+1,l+4,l,l+4,l+3, m,r,r+3,m,r+3,m+1);
+    }
+    // Copy the midrib after the original rows. Each half keeps its own
+    // normals without changing the guard samples or adding triangles.
+    for(let i=0;i<=sections;i++){
+      const j=i*9+3;
+      pos.push(pos[j],pos[j+1],pos[j+2]);
+      uv.push(2.5,i/sections);
     }
     const strip=new THREE.BufferGeometry();
     strip.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
@@ -2825,6 +2876,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     strip.computeVertexNormals();
     const blades=new Scatter(strip,M.fronds);
     const flush=mulberry32(31702974);
+    const maturity=mulberry32(31690317);
     const crown=(p:THREE.Vector3,stem:THREE.Vector3,n:number,reach:number) => {
       const phase=flush()*6.28;
       n=Math.ceil(n*(1.22+.26*D));
@@ -2836,10 +2888,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const pitch=range(flush,-.19,.19)+.079+1.96*age+.63*skirt;
         const curl=.18+.82*THREE.MathUtils.smoothstep(age,.06,.54)-.43*skirt;
         const width=Math.min(1,reach*1.18)*range(flush,.74,1.16);
+        // IMG_3169. Drooping angle and colour do not change together.
+        // Vary when each blade darkens without moving the guarded tips.
+        const fade=THREE.MathUtils.smoothstep(age+range(maturity,-.119,.119),.30,.96);
         const aged=age>.94 && flush()<.17;
         const tone=aged
           ? new THREE.Color(.092,.061,.034)
-          : new THREE.Color(.14,.205,.053).lerp(new THREE.Color(.018,.029,.021),skirt);
+          : new THREE.Color(.14,.205,.053).lerp(new THREE.Color(.030,.045,.026),fade);
         tone.multiplyScalar(range(flush,.57,1.55)*(1-.28*age));
         const offset=.022*width;
         _p.lerpVectors(p,stem,.18*age*age*width/p.distanceTo(stem));
@@ -4644,8 +4699,39 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // planter centrelines, with rounded ends either side of each stair.
   // The open skirt and crossing lower branches show especially well
   // on the lawn face in IMG_3169. Individual shrub spacing is estimated.
+  const patioLeaves=new Scatter(cupped.geo,M.leaves);
+  const spurLeaves=new Scatter(cupped.geo,M.leaves);
+  const corolla=new Scatter(hibiscusPetal(),M.bracts,false);
+  const pollen=new Scatter(new THREE.IcosahedronGeometry(1),M.bracts,false);
+  // IMG_2207 fixes the few red heads by the parasol. Petal folds and
+  // the projecting staminal column are estimated at garden scale.
+  const hibiscus=(head:THREE.Vector3,pitch:number,yaw:number,size:number)=>{
+    const orient=new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch,yaw,0,"YXZ"));
+    const phase=head.x*11+head.z*7;
+    const part=(batch:Scatter,x:number,y:number,z:number,turn:number,w:number,h:number,d:number,tint:THREE.Color)=>{
+      _p.set(x,y,z).multiplyScalar(size).applyQuaternion(orient).add(head);
+      _q.setFromAxisAngle(_s.set(0,1,0),turn).premultiply(orient);
+      batch.add(_m.compose(_p,_q,_s.set(w,h,d).multiplyScalar(size)),tint);
+    };
+    // Reuse the existing flower slot for the deep carmine eye.
+    part(flowerS,0,.11,0,phase,.29,.2,.29,new THREE.Color(.187,.004,.018));
+    for(let j=0;j<5;j++){
+      const turn=phase+j*Math.PI*2/5, fold=Math.sin(3*turn);
+      part(corolla,0,0,0,turn,.953+.047*fold,.95+.21*Math.cos(turn),.98+.063*fold,
+        new THREE.Color(.8,.017,.032).multiplyScalar(.93+.21*fold));
+    }
+    part(pollen,0,.016,0,0,.143,.097,.143,new THREE.Color(.18,.003,.012));
+    part(pollen,0,.397,0,0,.046,.47,.046,new THREE.Color(.97,.12,.043));
+    for(let j=0;j<12;j++){
+      const a=phase+j*2.4;
+      part(pollen,.053*Math.sin(a),.52+j*.021,.053*Math.cos(a),a,.042,.049,.055,
+        j>9 ? new THREE.Color(1.26,.13,.034) : new THREE.Color(1.42,.77,.088));
+    }
+  };
   for(const [bed,points] of southBeds.entries()) {
     const shoots=mulberry32(31692207+bed), blooms=mulberry32(22073169+bed);
+    const pairs=mulberry32(31691701+bed);
+    const blade=new THREE.Vector3(), acrossLeaf=new THREE.Vector3(), face=new THREE.Vector3();
     const path=points.map(([x,z])=>new THREE.Vector2(x,z));
     const axes=path.slice(1).map((p,i)=>p.clone().sub(path[i]).normalize());
     const offsets=path.map((_,i)=>{
@@ -4723,10 +4809,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     const core=new THREE.BoxGeometry(2,2,2,rings.length-1,8,8).toNonIndexed();
     const pos=core.getAttribute("position");
+    const setback=new Float32Array(pos.count);
     for(let i=0;i<pos.count;i++) {
       const index=Math.round((pos.getX(i)+1)*.5*(rings.length-1));
       const {p,offset,s}=rings[index], t=.5*(pos.getY(i)+1), w=pos.getZ(i);
       const edge=Math.min(s,length-s);
+      setback[i]=edge;
       const shoulder=1-THREE.MathUtils.smoothstep(edge,0,.32);
       const flare=THREE.MathUtils.smoothstep(t,0,.28);
       const {height,lean,open}=lower[index];
@@ -4749,6 +4837,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       tri.getNormal(normal);
       // Concentrate leaves on the crown and the lawn side of the hedge.
       const lawn=-(normal.x*GATE.ax+normal.z*GATE.az);
+      const front=lawn>.63 && Math.abs(normal.y)<.69 && Math.min(setback[i],setback[i+1],setback[i+2])>.28;
+      let firstNode:THREE.Vector3|undefined;
       const count=Math.floor(tri.getArea()*(normal.y<-.6 || lawn<-.33 ? 154 : 694)*D+shoots());
       for(let j=0;j<count;j++) {
         bud.lerpVectors(tri.a,tri.b,shoots()).lerp(tri.c,1-Math.sqrt(shoots()));
@@ -4764,13 +4854,47 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const size=Math.min(bud.y-.47,young ? range(shoots,.034,.066) : range(shoots,.042,.087));
         place(lawn>.43 || young ? cupped : hedgeS,bud.x,bud.y,bud.z,tilt,yaw,
           range(shoots,-.93,.93),size,tint);
+        // IMG_3169. The broad faces of neighbouring leaves overlap
+        // along the clip. Turn them across it from the same bud, with
+        // enough outward pitch for the hooked tip to clear the core.
+        if(front && bud.y>.604 && bud.y<1.34) {
+          // Short exposed forks between adjacent leaf pairs on the
+          // same face. Keep them clear of both rounded stair ends.
+          if(i%12===0 && j===0) firstNode=bud.clone();
+          if(firstNode && j===1 && firstNode.distanceToSquared(bud)>.0025) {
+            const crotch=firstNode.clone().lerp(bud,.48).addScaledVector(normal,.018);
+            limb(firstNode,crotch,.0032,.0026);
+            limb(crotch,bud,.0026,.0017);
+          }
+          const sign=pairs()<.5 ? -1 : 1;
+          const count=pairs()<.41 ? 2 : 1;
+          for(let k=0;k<count;k++){
+            const angle=sign*(k ? -1 : 1)*range(pairs,1.08,2.77);
+            blade.set(0,1,0).projectOnPlane(normal).normalize().applyAxisAngle(normal,angle)
+              .addScaledVector(normal,range(pairs,.44,.91)).normalize();
+            acrossLeaf.crossVectors(blade,normal).normalize().applyAxisAngle(blade,range(pairs,-.52,.52));
+            face.crossVectors(acrossLeaf,blade);
+            const span=range(pairs,.062,.085);
+            _m.makeBasis(acrossLeaf,blade,face).scale(_s.set(span*range(pairs,.95,1.23),span,span)).setPosition(bud);
+            const tone=hedgeTone(bud,pairs()<.11,pairs(),true);
+            patioLeaves.add(_m,tone.multiplyScalar((.38+.4*bud.y)*(.61+.67*flush)));
+          }
+        }
         // A few red blooms on the upper shoots near the parasol.
         if(!bed && bud.y>1.09 && normal.y>.26 && blooms()<.008) {
           const head=bud.clone().addScaledVector(normal,.065);
-          limb(bud,head,.003,.002);
           const yaw=Math.atan2(normal.x,normal.z);
-          place(flowerS,head.x,head.y,head.z,range(blooms,.48,1.37),yaw,0,
-            range(blooms,.044,.062),new THREE.Color(.67,.013,.025));
+          const side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+          const joint=bud.clone().lerp(head,.48).addScaledVector(side,.009);
+          limb(bud,joint,.005,.004);
+          limb(joint,head,.004,.003);
+          for(const sign of [-1,1]){
+            const spur=joint.clone().addScaledVector(side,.023*sign).addScaledVector(normal,.011);
+            limb(joint,spur,.0027,.0014);
+            place(spurLeaves,spur.x,spur.y,spur.z,1.29,yaw+sign*1.24,.18*sign,
+              .043,new THREE.Color(.092,.137,.046));
+          }
+          hibiscus(head,range(blooms,.48,1.37),yaw,range(blooms,.044,.062));
         }
       }
     }
@@ -5067,9 +5191,17 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
+  // Append after every existing blade so its shader seed stays stable.
+  for(const batch of [patioLeaves,spurLeaves]) {
+    for(let i=0;i<batch.mats.length;i++){
+      cupped.mats.push(batch.mats[i]);
+      cupped.cols.push(batch.cols[i]);
+    }
+  }
   group.add(cupped.build("elena-gate-hedge")!);
   // 4. Meshes.
   const out = [
+    corolla.build("patio-hibiscus-petals"), pollen.build("patio-hibiscus-stamens"),
     leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
     fanS.build("fan-palms"), featherS.build("feather-palms"), bladeS.build("blades"), tuftS.build("lawn-tufts"),
     petalS.build("fallen-petals"), dryS.build("dry-leaves"), herbS.build("herbs"), straps.build("elena-straps"),
