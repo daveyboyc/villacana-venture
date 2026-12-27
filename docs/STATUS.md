@@ -8,6 +8,7 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 
 | Piece | Area | Where | State |
 |---|---|---|---|
+| North garden bollard, slatted bin and planting around the yuccas | north-pool | `fix/afterlight-north-garden-details` | Claimed for the two approved details at the fork. The raised patio remains separate in #523. |
 | Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
 | Pintor Picasso and the car park in Afterlight | picasso | #516, #519 | Merged 26 December including fixes to the long wall, hedge planter, drain and office sign. Planting estimated by eye |
