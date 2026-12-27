@@ -2377,6 +2377,14 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     s.rough=.49+.21*dry-.16*edge+.12*band;
     s.trans=clamp(.32+.51*uv.y+.32*edge-.11*dry,.0,1.);
     s.height=.00042*rib+.00036*band+.00017*fibre-.00017*edge;
+    #ifdef GATE_PLANT_AO
+      // Estimate how much sky is visible through the overlapping fan
+      // when screen-space occlusion is off. Only indirect light is
+      // attenuated. Exposed tips and margins keep their highlights.
+      float reach=smoothstep(.11,.98,uv.y+.19*(vPSeed-.5));
+      float openBlade=smoothstep(-.53,.81,wn.y);
+      s.ao=mix(.21,.69+.21*openBlade,reach)+.09*edge;
+    #endif
   }` : ""}
   return s;
 }`,
@@ -2427,6 +2435,12 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       +fine*(.49*chip+.76*grit)+.35*lip-.38*cut;
     s.albedo=mix(vec3(.181,.124,.091),vec3(.295,.256,.222),n+.22*lip)*max(.19,tone);
     s.ao*=1.-.26*split-.24*cut;
+    #ifdef GATE_PLANT_AO
+      // The cane ends disappear into the rosettes (IMG_3169).
+      float crown=smoothstep(2.71,3.37,wp.y);
+      s.ao*=1.-.86*crown;
+      s.albedo*=mix(vec3(1.),vec3(.29,.38,.22),crown);
+    #endif
     s.height=.0028*coarse*fibre-.002*split+.0016*lip-.0023*cut+.0011*grit*fine;
   }` : ""}
   ${key === "elena-east-bark" ? `
@@ -2916,6 +2930,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     float chips=smoothstep(.55,.77,vnoise2(q*vec2(41.,63.)));
     c=mix(vec3(.128,.084,.048),vec3(.265,.174,.092),chips)*(.62+.93*f+.51*n);
     s.ao*=.76;
+    #ifdef GATE_PLANT_AO
+      // The raised terrace soil is screened by the hedge overhead.
+      if (abs(wp.y-.457)<.001) {
+        s.ao*=.24;
+        c*=vec3(.43,.46,.48);
+      }
+    #endif
   }
   // IMG_2197/2799. Provisional contact shade where the trained pair
   // intersects the soil at y=.138. Keep it off vertical kerbs and mats.

@@ -6,7 +6,8 @@ const assert = require("node:assert/strict");
 const out = process.argv[2] || "/tmp/h1";
 const base = process.env.PILOT_BASE || "http://localhost:4731";
 const quality = process.env.QUALITY || "performance";
-const viewport = process.env.PATIO === "1" ? { width: 1024, height: 458 } : { width: 360, height: 480 };
+const phone = process.env.PHONE === "1";
+const viewport = phone ? { width: 390, height: 844 } : process.env.PATIO === "1" ? { width: 1024, height: 458 } : { width: 360, height: 480 };
 // Poses use [first coordinate, second coordinate, yaw, pitch, eye height] in metres and degrees.
 // The south reverse poses repeat walk 27 frames 008, 011 and 013. The survey fits supplement
 // the original named cameras, which retain their hero settings.
@@ -114,7 +115,7 @@ if (process.env.NORTH_SWEEP === "1") {
   const frames = [], errors = [];
   try {
     for (const time of (process.env.TIMES || "midday,golden").split(",")) {
-      const page = await browser.newPage({ viewport });
+      const page = await browser.newPage({ viewport, isMobile: phone, hasTouch: phone });
       page.on("pageerror", e => errors.push(e.message));
       page.on("console", m => { if (/Shader Error|CONTEXT_LOST/.test(m.text())) errors.push(m.text()); });
       await page.addInitScript(() => {
@@ -129,7 +130,7 @@ if (process.env.NORTH_SWEEP === "1") {
       for (const id of selected) {
         const pan = sweeps[id];
         assert(pan || Object.hasOwn(views, id));
-        const { jpeg, ...row } = await page.evaluate(async ({ id, pose, gate, near, junction, index }) => {
+        const { jpeg, ...row } = await page.evaluate(async ({ id, pose, gate, near, junction, index, profile }) => {
           const { findHero } = await import("/src/pilot/area.ts");
           const { G } = await import("/src/pilot/render/globals.ts");
           const { WALK, RAMP, GATE } = await import("/src/pilot/scene/site.ts");
@@ -157,14 +158,42 @@ if (process.env.NORTH_SWEEP === "1") {
           G.uTime.value = seconds;
           if (!index) pipeline.exposure.reset();
           const gl = pipeline.renderer.getContext();
-          pipeline.render(scene, camera, { time: seconds, dt: index ? .5 : 1 / 60 });
+          // Count the main camera after culling and LOD selection. Exclude
+          // shadow and postprocess passes, which use different cameras.
+          const { renderer } = pipeline;
+          const submit = renderer.renderBufferDirect;
+          const totals = { triangles: 0, calls: 0, foliageTriangles: 0, foliageCalls: 0 };
+          if (profile) {
+            const names = new Set(["elena-gate-hedge", "leaves", "hedge-leaves", "bougainvillea", "flowers"]);
+            renderer.renderBufferDirect = function (view, root, geometry, material, mesh, group) {
+              if (view === camera) {
+                const { start, count } = geometry.drawRange;
+                const size = geometry.index?.count ?? geometry.attributes.position.count;
+                const end = Math.min(size, start + count, group ? group.start + group.count : Infinity);
+                const indices = Math.max(0, end - Math.max(start, group?.start ?? 0));
+                const triangles = indices / 3 * (mesh.isInstancedMesh ? mesh.count : 1);
+                totals.triangles += triangles;
+                totals.calls++;
+                if (mesh.isInstancedMesh && mesh.parent?.name === "foliage" && names.has(mesh.name)) {
+                  totals.foliageTriangles += triangles;
+                  totals.foliageCalls++;
+                }
+              }
+              return submit.apply(this, arguments);
+            };
+          }
+          try {
+            pipeline.render(scene, camera, { time: seconds, dt: index ? .5 : 1 / 60 });
+          } finally {
+            if (profile) renderer.renderBufferDirect = submit;
+          }
           gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
           if (gl.isContextLost()) throw Error("WebGL context lost");
-          return { id, ...(index === undefined ? {} : { seconds, wind: G.uWind.value }), time: store.value.time, quality: store.value.quality,
+          return { id, ...(profile ? { totals } : {}), ...(index === undefined ? {} : { seconds, wind: G.uWind.value }), time: store.value.time, quality: store.value.quality,
             xyz: camera.position.toArray(), yaw: player.yaw * 180 / Math.PI,
             pitch: player.pitch * 180 / Math.PI, fov: camera.fov,
             jpeg: gl.canvas.toDataURL("image/jpeg", 0.94).split(",")[1] };
-        }, { id, pose: pan?.pose ?? views[id], index: pan?.index, gate: Object.hasOwn(gateViews, id), near: Object.hasOwn(rampViews, id), junction: !!pan || Object.hasOwn(worldViews, id) });
+        }, { id, profile: process.env.FOLIAGE_STATS === "1", pose: pan?.pose ?? views[id], index: pan?.index, gate: Object.hasOwn(gateViews, id), near: Object.hasOwn(rampViews, id), junction: !!pan || Object.hasOwn(worldViews, id) });
         assert.equal(row.time, time);
         assert.equal(row.quality, quality);
         assert.deepEqual(errors, []);
