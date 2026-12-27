@@ -146,9 +146,6 @@ export function poolMask(): THREE.CanvasTexture {
       draw(lawn.outline as P2[],"#004000");
       for (const item of gardens.surfaces) {
         if (item.finish !== "crazy-paving") continue;
-        // The paving at the foot of the raised patio by the Elena gateway: left out until the patio itself
-        // (data/raised_terraces.json north-pool-gateway-patio) is built here, or it lies alone in the lawn.
-        if (item.id === "north-pool-patio-front-paving") continue;
         if (item.outline) draw(item.outline as P2[],"#400000");
         for (const line of item.lines ?? []) {
           ctx.beginPath();

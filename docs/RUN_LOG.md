@@ -47,6 +47,14 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Elena gateway gallery, dining terrace and vine
+
+- **Scope** — [#523](https://github.com/daveyboyc/villacana-venture/pull/523), continuing 57d60c2. IMG_3167 shows three upper doors behind the rail west of the paired windows. This is part 1 of 6265201UF1366N, separate from the galleries in #530.
+- **First pass** — The first gallery used the full registry setback. Front-on rays reached every shutter, but the return hid the third pair entirely from the lawn. The photo records all three. Rejected the first pass.
+- **Revision** — Brought the upper face to an estimated 270 mm behind the lip, raised the openings and steepened the canopy. From the lawn the three shutter pairs now receive 8, 7 and 7 of 9 sightline probes. From the stair they receive 6, 6 and 5. The next render revealed an exposed wall and a sky slit above the gallery. The upper wall now ends inside the soffit with a short plaster return. The registry footprint is unchanged. Table seams now follow the long boards in IMG_2207. Woody shoots cross the doorway as in IMG_3170.
+- **Checks** — [Matched views](reviews/afterlight-gateway-patio/README.md). The independent reviewer accepted the two corrected gallery views, tabletop and vine against the full-size photographs. The technical review checked the directed edge, gallery connections and mesh. The seven boards pass top and underside probes. Keep the western bed placement and the hidden end on the open evidence list. No full-area approval.
+
+
 ### 27 December 2026 · South upper window (middle pool)
 
 - **Scope** — [#534](https://github.com/daveyboyc/villacana-venture/pull/534) followed #529 on `fef2389`. The six saved notes through `493929e2` were unchanged. No other claim covered the MP1 frontage.
@@ -75,6 +83,15 @@ From run 1 (25 December 2026):
 - **Checks** — Build, placement and four robot tests passed. The new regression detected all three omissions on main. The updated scene passes all 183 lane samples and preserves the 56,000 surrounding access samples. None of ten longer lifebuoy returns or forty short approaches clipped.
 - **Time** — About twelve minutes through the second render. Simultaneous shader compilation delayed the robot and the first layout test timed out on the Cervantes view. Recheck that view separately.
 - **Follow-up** — The light stays unlit. The utility cover seen nearby in IMG_2363 has no matching anchor here. Leave it for separate review, along with the showers and meter alerts.
+### 27 December 2026 · Elena north gateway, second candidate (#523)
+
+- **Request** — Owner note 3, enclosed raised patio and floor-level double doors. Continue the rejected first version from f195cd5e.
+- **Evidence** — IMG_3170 shows the stone steps and pier, IMG_3169 the hedge and yucca, IMG_3167 the row of shutters and the hedge continuing west. IMG_2207 shows the furniture. The photos do not resolve the western return.
+- **Changes** — Reconcile the middle pool fronts and the Elena light and clearance work through c34a122, keeping the #528 bin, light and planting as the sole set at the fork. Restore uninterrupted treads, soften the pier and first step, close moulding undersides, revise shutters and plants, continue the short visible western bed and mitre the deck wall into it. [Estimates and retest views](reviews/afterlight-gateway-patio/README.md).
+- **Independent checks** — The first version had four intersections over the main treads. The technical reviewer found a second conflict between the old pool wall and the extended bed, then verified both ends of the corrected mitre, both flights and the private stops. The reported grass point near (−170, 33.9) is inside the house footprint.
+- **Checks** — The soil check, terrace geometry and source checks pass. The new inferred bed lacks a measured placement packet. Retain the placement finding and the existing request for a photograph of the western closure.
+- **Timing** — Began at 05:54 UTC. Software rendering is the slowest check. See the PR for the latest independent visual decision, run outcomes and time.
+- **Left open** — Keep the draft out of production pending independent acceptance and integration checks.
 
 ### 26 December 2026 · Golden-hour gate and lifebuoy clearance (Calle Elena to north pool)
 

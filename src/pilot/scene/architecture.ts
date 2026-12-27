@@ -9,6 +9,8 @@ import { buildSouth, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
 import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
 import { poolWestFront } from "../areas/MP1/westFronts";
+import { claimFront } from "../areas/NP1";
+import { westBed as gatewayBed } from "../areas/NP1/plan";
 import garden from "../../../data/cervantes_garden_door.json";
 import north from "../../../data/elena_north.json";
 import walls from "../../../data/lane_walls.json";
@@ -934,11 +936,12 @@ export function buildArchitecture(M: Mats): Architecture {
         const [chain, cross] = toLocal(evaAxis,(p[0]+q[0])/2,(p[1]+q[1])/2);
         const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
         const upper = gardenUpper(p,q);
+        const claimed = claimFront(p,q,H);
         const west = poolWestFront(p,q);
         const pictured = frontOn(p, q);
         if (pictured) photographedFront(B, { p, d, n, len, H }, pictured, lanterns);
         else if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
-        else if (west !== "traced") finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
+        else if (!claimed && west !== "traced") finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
@@ -966,7 +969,7 @@ export function buildArchitecture(M: Mats): Architecture {
         // Keep procedural candidates in their original order for B0's seeded
         // foliage stream. Discard only the geometry covered by the W1 front.
         const w1Replaced = replaceFront(mx,mz);
-        const undo = w1Replaced || west === "traced" ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
+        const undo = w1Replaced || claimed || west === "traced" ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
           IRON_SMOOTH,TILE_MOUTHS,lanterns]) : undefined;
         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
         // how deep the house runs behind this wall (for the roof pitch)
@@ -2135,7 +2138,19 @@ export function buildArchitecture(M: Mats): Architecture {
     }
   }
   // deck perimeter: low white wall with hedge on the south and east
-  B.painted.obox((DECK.x0 + DECK.x1) / 2, DECK.z1 + 0.1, 1, 0, DECK.x1 - DECK.x0, 0.2, 0, 0.5);
+  // Mitre both edges against the oblique bed front. A square end either crosses
+  // the soil or leaves a wedge of lawn next to the white wall.
+  {
+    const [a,b] = gatewayBed.outline;
+    const join = (z: number) => a[0] + (z - a[1]) * (b[0] - a[0]) / (b[1] - a[1]);
+    const z = DECK.z1, back = z + 0.2;
+    const ring: P2[] = [[DECK.x0,z],[DECK.x0,back],[join(back),back],[join(z),z]];
+    B.painted.horizontal(ring,0.5);
+    ring.forEach(([x0,z0],i) => {
+      const [x1,z1] = ring[(i+1)%ring.length];
+      B.painted.quad([x0,0,z0],[x1,0,z1],[x1,0.5,z1],[x0,0.5,z0]);
+    });
+  }
 
   addElenaRepairs(B);
   addElenaLaneRepairs(B);

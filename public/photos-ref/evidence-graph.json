@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 738,
+  "features": 739,
   "photosCitedByModel": 333,
-  "modelFeaturesWithPhotoCitations": 453
+  "modelFeaturesWithPhotoCitations": 454
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -4953,6 +4953,16 @@
    "evidence": [
     "IMG_3170.jpg",
     "IMG_3169.jpg"
+   ]
+  },
+  {
+   "id": "raised_terraces.json:north-pool-gateway-west-bed",
+   "name": "Elena gateway · western hedge continuation",
+   "kind": "reference feature",
+   "source": "authored photo/levels interpretation",
+   "evidence": [
+    "IMG_3167.jpg",
+    "IMG_2207.jpg"
    ]
   },
   {
@@ -13501,6 +13511,12 @@
   {
    "from": "photo:IMG_2207.jpg",
    "to": "raised_terraces.json:north-pool-gateway-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2207.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-west-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -33415,6 +33431,12 @@
   {
    "from": "photo:IMG_3167.jpg",
    "to": "raised_terraces.json:north-pool-gateway-patio",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_3167.jpg",
+   "to": "raised_terraces.json:north-pool-gateway-west-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
