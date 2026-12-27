@@ -1,3 +1,6 @@
+import { northPatios, northPatioStone, northPatioY, westPatioY } from "./northPatios";
+import poolFronts from "../../../data/north_pool_frontages.json";
+import plainFronts from "../../../data/plain_fronts.json";
 import { addElenaRepairs } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
@@ -67,6 +70,7 @@ export interface ClimberSpot {
   top: number;
   base?: number;
   stemAt?: number;
+  shadeHost?: boolean;
   /** Not in the photos: grown only so that later plants keep their random draws. */
   hidden?: boolean;
 }
@@ -158,6 +162,49 @@ function edgeBox(e: { p: P2; d: P2; n: P2 }): Box6 {
   };
 }
 
+// IMG_2204 and IMG_2206. Follow build_north_pool_kit.py's ribbed
+// tank profile, merging the ribs and lids into the closed silhouette.
+function northRoofTanks(B: Builders) {
+  const fixture = poolFronts.roofFixtures.find(f => f.id === "np-nw-roof-water-tanks")!;
+  const [x,z] = fixture.at;
+  const turn = fixture.turn * Math.PI / 180;
+  const c = Math.cos(turn), s = Math.sin(turn);
+  const datum = fixture.height + .963 - .82; // siteY at the fixture minus North Pool datum
+  // Provisional skirt between the local roof (6.19193) and the registered stand.
+  B.painted.obox(x,z,c,-s,1.98,.96,6.19,datum+.14);
+  const profile: [number,number][] = [
+    [.41,.14],[.43,.16],[.43,.432],[.442,.432],[.442,.468],[.43,.468],
+    [.43,.832],[.442,.832],[.442,.868],[.43,.868],[.43,1.12],
+    [.36,1.19],[.18,1.24],[.16,1.24],[.15,1.29],
+  ];
+  const point = (u:number,d:number) => new THREE.Vector3(x+c*u+s*d,datum+.30,z-s*u+c*d);
+  const count = 18;
+  for (const u of [-.48,.48]) {
+    const centre = point(u,0);
+    const body = latheAt(profile,centre.x,datum,centre.z,count);
+    const {position:p,normal:n,uv} = body.attributes;
+    const start = B.painted.vertexCount;
+    for (let i=0;i<p.count;i++)
+      B.painted.vertex([p.getX(i),p.getY(i),p.getZ(i)], [n.getX(i),n.getY(i),n.getZ(i)], uv.getX(i),uv.getY(i));
+    const index = body.index!;
+    for (let i=0;i<index.count;i+=3)
+      B.painted.tri(start+index.getX(i),start+index.getX(i+1),start+index.getX(i+2));
+    body.dispose();
+    for (const [r,h,up] of [[.41,.14,false],[.15,1.29,true]] as const) {
+      const rim = Array.from({length:count},(_,i):P2 => {
+        const t = 2*Math.PI*i/count;
+        return [centre.x+r*Math.sin(t),centre.z+r*Math.cos(t)];
+      });
+      B.painted.horizontal(rim,datum+h,up);
+    }
+  }
+  const pipe = [point(-.48,.41), point(-.48,.50), point(.48,.50), point(.48,.41)];
+  for (const elbow of pipe.slice(1,3))
+    IRON_SMOOTH.push(new THREE.SphereGeometry(.025,8,6).translate(elbow.x,elbow.y,elbow.z));
+  for (let i=1;i<pipe.length;i++)
+    IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.LineCurve3(pipe[i-1],pipe[i]),1,.022,8,false));
+}
+
 export interface Builders {
   /** plain fired clay (no tile grout): the continuous drip course of tile ends along every eave */
   eaveClay: MeshBuilder;
@@ -197,7 +244,7 @@ function awningOver(B: Builders, e: { p: P2; d: P2; n: P2 }, u0: number, u1: num
 }
 
 /** Timber balcony with dark iron railings under a terracotta pantile canopy on timber brackets (IMG_2204). */
-function timberBalcony(B: Builders, e: { p: P2; d: P2; n: P2 }, uc: number, y: number, w: number): void {
+function timberBalcony(B: Builders, e: EdgeInfo, uc: number, y: number, w: number): void {
   const box = edgeBox(e);
   const hw = w / 2;
   windowUnit(B, box, uc, 0.85, y + 0.1, y + 2.15);
@@ -209,6 +256,8 @@ function timberBalcony(B: Builders, e: { p: P2; d: P2; n: P2 }, uc: number, y: n
     box(B.timber, uc + s * hw - 0.035, uc + s * hw + 0.035, 0.0, 0.95, y + 0.95, y + 1.0);
     for (let o = 0.08; o < 0.9; o += 0.12) box(B.ironB, uc + s * hw - 0.009, uc + s * hw + 0.009, o - 0.009, o + 0.009, y, y + 0.95);
   }
+  // IMG_2204 x488–590. The iron balcony has a bare plaster hood.
+  if (westIronBay(e)) return;
   // pantile canopy
   const P = (u: number, o: number): [number, number] => [e.p[0] + e.d[0] * u + e.n[0] * o, e.p[1] + e.d[1] * u + e.n[1] * o];
   const yt = y + 2.55;
@@ -711,16 +760,598 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   out.push({x,y:bottom+.11,z,hanging:false});
 }
 
+// IMG_2204/2205 show windows without projecting porches on these three
+// faces. Use the same midpoint and outward-normal test as Inspect.
+const poolNoPorches = plainFronts.fronts.filter(f => f.noPorches && [
+  "north-pool-north-row-recess", "north-pool-north-row-return", "north-pool-parasol-house",
+].includes(f.id));
+
+// The existing registry edge runs east to west. Only its first bay
+// overlaps the cassette. Keep this predicate shared with the climber guard.
+function greyShadeHost({p,q}: EdgeInfo) {
+  return p[0]===-174.06 && p[1]===3.53 && q[0]===-181.78 && q[1]===8.14;
+}
+
+// IMG_2204 x631–795, IMG_2206 right edge. This registry face carries
+// a shallow iron guard, four upper shutters and a retractable shade.
+// The tiled timber balcony belongs two houses further west.
+function blueBay(e: EdgeInfo) {
+  return e.p[0]===-184.28 && e.p[1]===9.32 && e.q[0]===-187.71 && e.q[1]===11.38;
+}
+
+// IMG_2204 x490–580 and x690–760. Small lozenges wrap alternate
+// pickets. Keep the existing uprights, spacing and mounting depth.
+function westLozenge(e: EdgeInfo, u:number, y:number, out:number) {
+  const pt = (du:number,dy:number)=>new THREE.Vector3(
+    e.p[0]+e.d[0]*(u+du)+e.n[0]*out,y+dy,e.p[1]+e.d[1]*(u+du)+e.n[1]*out);
+  for(const side of [-1,1]) {
+    const bend=pt(.049*side,0);
+    const stock=new THREE.CatmullRomCurve3([pt(0,-.094),bend,pt(0,.094)]);
+    IRON_SMOOTH.push(new THREE.TubeGeometry(stock,2,.008,6,false));
+  }
+}
+
+// IMG_2204/2206. Keep both closed ground lights on part1 edge 4.
+function westAnnexe(e: EdgeInfo) {
+  return e.p[0]===-191.19 && e.p[1]===14.76 && e.q[0]===-193.54 && e.q[1]===16.05;
+}
+
+// IMG_2204 and 2206. Use the traced centres from facade_kit.json,
+// 6165501UF1366N_part1 edge 4, with the same 1.20 m wall clamp as
+// Inspect. Fold the trim inside each span. A full kit surround would
+// overhang both corners and its crown would enter the upper slab.
+// The closed timber and shallow head sit on the intact registry wall.
+function annexeShutters(B: Builders, e: EdgeInfo, box: Box6) {
+  const floor = westPatioY, top = floor+2.035;
+  const half = .6, light = .495, outside = .58;
+  const pt = (u:number, d:number, y:number):[number,number,number]=>
+    [e.p[0]+u*e.d[0]+d*e.n[0],y,e.p[1]+u*e.d[1]+d*e.n[1]];
+  // obox omits the bottom. Close just the exposed faces above these
+  // shutters, with the normal facing down into the terrace.
+  const underside = (a:number,b:number,back:number,lip:number,y:number) =>
+    B.painted.quad(pt(a,back,y),pt(a,lip,y),pt(b,lip,y),pt(b,back,y));
+
+  // The recessed backing is darker than the projecting timber leaves.
+  const originalSeed=B.timberDark.seed;
+  for(const along of [.4,2.3]) {
+    const mid = Math.min(Math.max(along,half),e.len-half);
+    B.timberDark.seed=11;
+    box(B.timberDark,mid-light,mid+light,-.006,.028,floor,top);
+    B.timberDark.seed=10;
+    for(const side of [-1,1]) {
+      const u=mid+side*light*.5;
+      shutter(B,box,u-light*.5+.004,u+light*.5-.004,floor+.024,top-.018,.026,B.timberDark);
+      box(B.timberDark,u-.242,u+.242,.058,.069,floor+.87,floor+.928);
+      const jamb=mid+side*(light+outside)*.5;
+      box(B.painted,jamb-.0425,jamb+.0425,-.006,.11,floor,top+.075);
+    }
+    box(B.painted,mid-outside,mid+outside,-.006,.132,floor,floor+.025);
+    // A segmental mask covers the shutter corners. The pilot has
+    // 2.26 m to the underside of its upper balcony at the inner jambs.
+    const arc=(u:number)=>top-.105*((u-mid)/light)**2;
+    for(let i=0;i<16;i++) {
+      const a=mid-light+i*light/8, b=a+light/8;
+      const va=arc(a), vb=arc(b);
+      B.painted.quad(pt(b,.11,vb),pt(a,.11,va),pt(a,.11,top+.075),pt(b,.11,top+.075));
+      B.painted.quad(pt(b,.11,vb),pt(b,0,vb),pt(a,0,va),pt(a,.11,va));
+    }
+    box(B.painted,mid-outside,mid+outside,-.006,.145,top+.075,top+.115);
+    underside(mid-outside,mid+outside,.11,.145,top+.075);
+  }
+  B.timberDark.seed=originalSeed;
+}
+
+// The clipping union combines part1 and part5. Restore the upper wall of
+// part5 only where the four traced annexe edges survive clipping intact.
+// Neither the ground footprint nor the collision surface changes.
+const westRow = REGISTRY.find(b => b.id==="6165501UF1366N_part5")!.ring;
+const galleryWall = westRow.slice(38,42);
+const annexeFront = REGISTRY.find(b => b.id==="6165501UF1366N_part1")!.ring.slice(3);
+const sameCorner = (a:P2,b:P2) => a[0]===b[0] && a[1]===b[1];
+
+// IMG_2204 x551–819, IMG_2206 x1304–1599 and the flat roof recorded
+// above the blue shade in north_pool_frontages.json. The generated
+// gable on the alley return crossed the face of the shutter parapet.
+// Carry the existing coping around edges 32–36 to the iron balcony.
+function westParapet(e:EdgeInfo) {
+  for(let i=32;i<=36;i++)
+    if(sameCorner(e.p,westRow[i]) && sameCorner(e.q,westRow[i+1])) return true;
+  return false;
+}
+
+// Align the provisional landing with the adjacent iron balcony sill.
+// Both roof photographs show a common vertical offset across the row.
+const gallerySoffit = 3.26;
+function westGallery(B:Builders, H:number) {
+  const bottom=gallerySoffit, floor=bottom+.14;
+  const frame = (p:P2,q:P2) => {
+    const len=Math.hypot(q[0]-p[0],q[1]-p[1]);
+    const d:P2=[(q[0]-p[0])/len,(q[1]-p[1])/len];
+    const n:P2=[d[1],-d[0]];
+    return {p,q,d,n,len,H,kind:"pool" as const};
+  };
+  const [right,p,q,left]=galleryWall;
+  for (const e of [frame(right,p),frame(p,q),frame(q,left)]) {
+    B.stucco.quad([e.q[0],bottom,e.q[1]],[e.p[0],bottom,e.p[1]],
+      [e.p[0],H,e.p[1]],[e.q[0],H,e.q[1]]);
+    parapet(B,e);
+  }
+  const e=frame(p,q), box=edgeBox(e);
+  const xy=(u:number,v:number):P2=>[p[0]+u*e.d[0]+v*e.n[0],p[1]+u*e.d[1]+v*e.n[1]];
+  const pt=(u:number,v:number,y:number):[number,number,number]=>{
+    const [x,z]=xy(u,v);
+    return [x,y,z];
+  };
+  const underside=(m:MeshBuilder,a:number,b:number,c:number,d:number,y:number)=>
+    m.quad(pt(a,c,y),pt(a,d,y),pt(b,d,y),pt(b,c,y));
+  // Carry the soffit to both returns, including the shallow overhang
+  // beyond part1. The rail follows the straight edge in IMG_2206.
+  const deck=[right,p,q,left,xy(4.18,1.94),xy(.045,1.94)];
+  B.painted.horizontal(deck,bottom,false);
+  B.terra.horizontal(deck,floor);
+  for(let i=3;i<deck.length;i++) {
+    const [x,z]=deck[i], [u,v]=deck[(i+1)%deck.length];
+    B.painted.quad([x,bottom,z],[u,bottom,v],[u,floor,v],[x,floor,z]);
+  }
+  // IMG_2204 x277 and x438. The projecting annexe leaves little
+  // depth for the knees. Seat one on the outer jamb and the other
+  // on the next wall segment. Their rake and section are provisional.
+  const knee=(wall:EdgeInfo,foot:number,head:number,seat:number,lip:number)=>{
+    const ring=(u:number,y:number,back:number,out:number)=>
+      [[u-.036,back],[u+.036,back],[u+.036,out],[u-.036,out]].map(([s,d]):[number,number,number]=>
+        [wall.p[0]+s*wall.d[0]+d*wall.n[0],y,wall.p[1]+s*wall.d[1]+d*wall.n[1]]);
+    const base=ring(foot,bottom-.72,seat+.021,seat+.067);
+    const cap=ring(head,bottom,lip-.021,lip);
+    const wood=B.timberDark;
+    const footPad=ring(foot,bottom-.774,seat,seat+.067);
+    edgeBox(wall)(wood,foot-.036,foot+.036,seat,seat+.067,bottom-.774,bottom-.72);
+    wood.quad(footPad[0],footPad[3],footPad[2],footPad[1]);
+    wood.quad(base[0],base[3],base[2],base[1]);
+    wood.quad(cap[0],cap[1],cap[2],cap[3]);
+    for(let i=0;i<4;i++) {
+      const j=(i+1)%4;
+      wood.quad(base[i],base[j],cap[j],cap[i]);
+    }
+  };
+  knee(frame(annexeFront[1],annexeFront[2]),.0625,.306,.11,.173);
+  knee(frame(annexeFront[2],annexeFront[3]),1.24,1.046,0,.203);
+  // IMG_2206. A thin red nosing sits above the white fascia.
+  box(B.eaveClay,.045,4.18,1.936,1.965,floor-.024,floor+.021);
+  underside(B.eaveClay,.045,4.18,1.936,1.965,floor-.024);
+  // facade_kit.json, part5 edge 39. Set the two dark louvred
+  // openings on the registered centres behind the timber gallery.
+  for(const mid of [1,2.8]) {
+    const top=floor+2.04;
+    box(B.timberDark,mid-.47,mid+.47,-.003,.027,floor,top);
+    for(const side of [-1,1]) {
+      const u=mid+.235*side;
+      shutter(B,box,u-.231,u+.231,floor+.015,top-.012,.026,B.timberDark);
+      box(B.timberDark,u-.23,u+.23,.059,.072,floor+.86,floor+.919);
+      const jamb=mid+side*.5;
+      box(B.painted,jamb-.03,jamb+.03,0,.081,floor,top+.06);
+    }
+    box(B.painted,mid-.47,mid+.47,0,.081,top,top+.06);
+    underside(B.painted,mid-.47,mid+.47,.027,.081,top);
+  }
+  // IMG_2204 x274/351/426. The upright count and two runs of
+  // balusters are visible. Depth, section and slope are estimates.
+  const posts=[.30,2,3.81], front=1.82;
+  const beam=floor+2.08, roofBack=floor+2.70, roofFront=floor+2.22, depth=2.06;
+  const height=(v:number)=>roofBack+(roofFront-roofBack)*v/depth;
+  const low=floor+.055, high=floor+.83;
+  for(const u of posts)
+    box(B.timberDark,u-.053,u+.053,front-.053,front+.053,floor,beam);
+  const rail=(a:number,b:number,c:number,d:number)=>{
+    for(const y of [low,high]) {
+      box(B.timberDark,a,b,c,d,y,y+.053);
+      underside(B.timberDark,a,b,c,d,y);
+    }
+    for(let i=1;i<=9;i++) {
+      const u=d-c>b-a ? (a+b)/2 : a+(b-a)*i/10;
+      const v=d-c>b-a ? c+(d-c)*i/10 : (c+d)/2;
+      box(B.timberDark,u-.019,u+.019,v-.019,v+.019,low+.053,high);
+    }
+  };
+  for(let i=1;i<posts.length;i++)
+    rail(posts[i-1]+.053,posts[i]-.053,front-.032,front+.032);
+  for(const u of [posts[0],posts[2]]) rail(u-.032,u+.032,0,front-.053);
+  const a=.18,b=3.96;
+  // At eye height the exposed underside dominates. Carry the roof pitch
+  // through both verges, the leading beam seat and the timber rafters.
+  const under=(v:number)=>height(v)-.08;
+  const pitched=(m:MeshBuilder,x:number,z:number,back:number,lip:number,
+      top:(v:number)=>number,base:(v:number)=>number)=>{
+    const corners=[[x,back],[z,back],[z,lip],[x,lip]];
+    const t=corners.map(([u,v])=>pt(u,v,top(v)));
+    const l=corners.map(([u,v])=>pt(u,v,base(v)));
+    if(m===B.roof) B.roof.quad(t[0],t[1],t[2],t[3]);
+    // Timber is bedded against the soffit, without a coplanar top.
+    const finish=m===B.roof ? B.painted : m;
+    finish.quad(l[0],l[3],l[2],l[1]);
+    for(let i=0;i<4;i++) {
+      const j=(i+1)%4;
+      finish.quad(l[i],l[j],t[j],t[i]);
+    }
+  };
+  pitched(B.roof,a,b,0,depth,height,under);
+  pitched(B.timberDark,a,b,front-.07,front+.07,under,()=>beam);
+  for(let i=0;i<7;i++) {
+    const u=posts[0]+(posts[2]-posts[0])*i/6;
+    const base=(v:number)=>under(v)-.082;
+    pitched(B.timber,u-.043,u+.043,0,front-.07,under,base);
+    pitched(B.timber,u-.043,u+.043,front+.07,depth-.018,under,base);
+  }
+  // IMG_2204. Eighteen hollow clay rolls at the 210 mm roof repeat.
+  // Sweep the inner surface back up the pitch and close each cut lip.
+  for(let i=0;i<18;i++) {
+    const mid=a+(i+.5)*.21;
+    const lip=depth+.096+.008*Math.sin(4.1*i);
+    const tile=(k:number,v:number,wall=0)=>{
+      const t=Math.PI*k/8;
+      return pt(mid-(.098-wall)*Math.cos(t),v,height(v)-.012+(.089-wall)*Math.sin(t));
+    };
+    for(let k=0;k<8;k++) {
+      const l=tile(k,lip),r=tile(k+1,lip);
+      const li=tile(k,lip,.021),ri=tile(k+1,lip,.021);
+      const back=depth-.25;
+      B.eaveClay.quad(tile(k,back),tile(k+1,back),r,l);
+      B.eaveClay.quad(li,ri,tile(k+1,back,.021),tile(k,back,.021));
+      B.eaveClay.quad(l,r,ri,li);
+      B.eaveClay.quad(tile(k,back,.021),tile(k+1,back,.021),tile(k+1,back),tile(k,back));
+    }
+    for(const k of [0,8]) {
+      const edge=tile(k,lip),inner=tile(k,lip,.021);
+      const end=tile(k,depth),inside=tile(k,depth,.021);
+      if(k===0) B.eaveClay.quad(end,edge,inner,inside);
+      else B.eaveClay.quad(inside,inner,edge,end);
+    }
+  }
+}
+
+function westIronBay(e:Pick<EdgeInfo,"p"|"q">) {
+  return e.p[0]===-189.03 && e.p[1]===12.63 && e.q[0]===-191.57 && e.q[1]===14.07;
+}
+
+// IMG_2204 x470–612 and IMG_2206 x1202–1355, facade_kit part5
+// edge 37. Centre the closed lower shutters under the existing ironwork.
+// The four leaves, head rise and projection depth are estimates.
+function westIronGround(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
+  const floor=westPatioY, crown=2.91, half=.715, outer=.935;
+  const point=(u:number,d:number,y:number):[number,number,number]=>
+    [e.p[0]+e.d[0]*(mid+u)+e.n[0]*d,y,e.p[1]+e.d[1]*(mid+u)+e.n[1]*d];
+  const seed=B.timberDark.seed;
+  B.timberDark.seed=11;
+  box(B.timberDark,mid-half,mid+half,-.006,.028,floor,crown);
+  B.timberDark.seed=10;
+  for(let i=0;i<4;i++) {
+    const u=mid-half+i*half/2;
+    shutter(B,box,u+.004,u+half/2-.004,floor+.018,crown-.004,.026,B.timberDark);
+    box(B.timberDark,u+.004,u+half/2-.004,.059,.069,floor+.86,floor+.917);
+  }
+  B.timberDark.seed=seed;
+  for(const sign of [-1,1]) {
+    const a=mid+sign*half, b=mid+sign*outer;
+    box(B.painted,Math.min(a,b),Math.max(a,b),-.006,.345,floor,3);
+  }
+  const arc=(u:number)=>crown-.10*(u/half)**2;
+  for(let i=0;i<16;i++) {
+    const a=half*(i/8-1), b=half*((i+1)/8-1);
+    const va=arc(a), vb=arc(b);
+    B.painted.quad(point(b,.345,vb),point(a,.345,va),point(a,.345,3),point(b,.345,3));
+    B.painted.quad(point(b,.345,vb),point(b,0,vb),point(a,0,va),point(a,.345,va));
+  }
+  // Close the overhang below the existing joists and step its front
+  // fascia beyond their tips. The private wall behind remains intact.
+  const band=(w:number,d:number,y:number,top:number)=>{
+    box(B.painted,mid-w,mid+w,0,d,y,top);
+    B.painted.quad(point(-w,0,y),point(-w,d,y),point(w,d,y),point(w,0,y));
+  };
+  band(1.04,.915,3,3.105);
+  band(1.165,1.018,3.105,3.18);
+}
+
+function westStairFinish(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
+  if(!westIronBay(e)) return;
+  const sill=3.4, head=5.45;
+  box(B.timberDark,mid-.424,mid+.424,.016,.039,sill,head);
+  for(const side of [-1,1]) {
+    const u=mid+side*.212;
+    shutter(B,box,u-.206,u+.206,sill+.008,head-.006,.038,B.timberDark);
+    box(B.timberDark,u-.204,u+.204,.071,.081,sill+1.29,sill+1.35);
+  }
+  // A shallow applied arch masks the top corners of the shutter.
+  const point=(u:number,y:number,d:number):[number,number,number]=>
+    [e.p[0]+e.d[0]*(mid+u)+e.n[0]*d,y,e.p[1]+e.d[1]*(mid+u)+e.n[1]*d];
+  const arc=(u:number)=>head-.092*(u/.425)**2;
+  for(let i=0;i<13;i++) {
+    const a=.85*(i/13-.5), b=.85*((i+1)/13-.5);
+    const va=arc(a), vb=arc(b);
+    B.painted.quad(point(b,vb,.17),point(a,va,.17),point(a,head,.17),point(b,head,.17));
+    B.painted.quad(point(b,vb,.17),point(b,vb,0),point(a,va,0),point(a,va,.17));
+  }
+  // IMG_2206 x1260–1321. Step the two projecting plaster bands
+  // off the existing window head. The tapered shoulder is estimated.
+  const course=(w:number,d:number,low:number,high:number)=>{
+    box(B.painted,mid-w,mid+w,0,d,low,high);
+    B.painted.quad(point(-w,low,0),point(-w,low,d),point(w,low,d),point(w,low,0));
+  };
+  course(.61,.25,head+.17,head+.228);
+  course(.533,.182,head+.228,head+.352);
+  course(.688,.32,head+.352,head+.422);
+  const shoulder=(w:number,d:number,y:number)=>
+    [point(-w,y,0),point(w,y,0),point(w,y,d),point(-w,y,d)];
+  const bottom=shoulder(.56,.226,head+.422);
+  const top=shoulder(.406,.136,head+.623);
+  for(let i=1;i<4;i++){
+    const j=(i+1)%4;
+    B.painted.quad(bottom[i],bottom[j],top[j],top[i]);
+  }
+  B.painted.quad(top[0],top[1],top[2],top[3]);
+  box(B.painted,mid-.95,mid+.95,.938,.982,3.18,3.276);
+  for(let j=1;j<=13;j+=2) westLozenge(e,mid-.91+j*.12,3.755,.91);
+}
+
+function blueFront(B: Builders, e: EdgeInfo) {
+  const aw = poolFronts.awnings.find(a => a.id === "np-awning-blue-stripes")!;
+  const box = edgeBox(e);
+  // Retain the generated centreline and the registry wall behind the
+  // closed shutters. The photographed upper bank spans 75 of 164 px.
+  const mid = e.len/2, half = e.len*75/328;
+  const point = (u:number, out:number, y:number): [number,number,number] =>
+    [e.p[0]+e.d[0]*u+e.n[0]*out, y, e.p[1]+e.d[1]*u+e.n[1]*out];
+  // Keep the shutter feet on the transferred private floor. Use the
+  // local rise for the entire fitting, including its shade and rail.
+  const base = westPatioY;
+  const high = base+aw.height+aw.drop;
+  const sill = high+.17, head = Math.min(e.H-.35,5.54);
+  for(const [bottom,top] of [[base,high-.44],[sill,head]]) {
+    box(B.timberDark,mid-half,mid+half,-.01,.024,bottom,top+.105);
+    for(let i=0;i<4;i++) {
+      const u = mid-half+i*half/2;
+      shutter(B,box,u+.005,u+half/2-.005,bottom,top,.022);
+    }
+    for(const s of [-1,1]){
+      const u = mid+s*(half+.105);
+      box(B.painted,u-.105,u+.105,-.01,.155,bottom,top+.12);
+    }
+    // Shallow segmental plaster head. The projecting lip, 95 mm
+    // crown rise, louvre sizes and reveal depths are cosmetic estimates.
+    const w = half+.21;
+    const arc = (u:number) => top+.095*(1-((u-mid)/w)**2);
+    // IMG_2204 x665–779. The upper moulding throws a deep shadow
+    // over the round head. Preserve the shallower head under canvas.
+    const lip=bottom===sill ? .32 : .21;
+    const rise=bottom===sill ? .224 : .20;
+    for(let i=0;i<16;i++){
+      const a = mid-w+i*w/8, b = a+w/8;
+      const va = arc(a), vb = arc(b);
+      const p = B.painted;
+      p.quad(point(b,.16,vb),point(a,.16,va),point(a,.16,va+.15),point(b,.16,vb+.15));
+      p.quad(point(b,.16,vb),point(b,0,vb),point(a,0,va),point(a,.16,va));
+      p.quad(point(b,lip,vb+.15),point(a,lip,va+.15),point(a,lip,va+rise),point(b,lip,vb+rise));
+      p.quad(point(b,lip,vb+rise),point(a,lip,va+rise),point(a,0,va+rise),point(b,0,vb+rise));
+      p.quad(point(b,lip,vb+.15),point(b,.16,vb+.15),point(a,.16,va+.15),point(a,lip,va+.15));
+    }
+    for(const s of [-1,1]){
+      const u=mid+s*w;
+      if (bottom===sill) {
+        const end=(depth:number,y0:number,y1:number)=>{
+          const [a,b]=s>0 ? [0,depth] : [depth,0];
+          B.painted.quad(point(u,a,y0),point(u,b,y0),point(u,b,y1),point(u,a,y1));
+        };
+        end(.16,top,top+.15);
+        end(lip,top+.15,top+rise);
+      } else box(B.painted,u-.006,u+.006,0,.21,top,top+.2);
+    }
+  }
+  box(B.painted,mid-half-.26,mid+half+.26,-.01,.275,sill-.1,sill);
+  for(const y of [sill+.06,sill+.76]){
+    box(B.ironB,mid-half-.08,mid+half+.08,.215,.242,y,y+.026);
+    for(const s of [-1,1]){
+      const u=mid+s*(half+.07);
+      box(B.ironB,u-.012,u+.012,.14,.24,y,y+.026);
+    }
+  }
+  for(let i=-8;i<=8;i++){
+    const u=mid+i*half/8;
+    box(B.ironB,u-.009,u+.009,.219,.237,sill,sill+.78);
+    if(i%2===0 && Math.abs(i)<8) westLozenge(e,u,sill+.39,.228);
+  }
+}
+
+// IMG_2204 x835–922. Keep Inspect's endpoint, span, depth, spring and
+// post centres. Pilot ground is at zero below both feet. The 74 mm
+// section is provisional (90 mm enters the north terrace end by 5 mm).
+function northAlleyCanopy(B: Builders) {
+  const a = poolFronts.arches.find(f=>f.id==="np-alley-arch")!;
+  const [x,z] = a.from, [bx,bz] = a.to;
+  const span = Math.hypot(bx-x,bz-z), half = span/2, depth = a.depth/2;
+  const dx = (bx-x)/span, dz = (bz-z)/span;
+  const radius = (half*half+a.rise*a.rise)/(2*a.rise);
+  const crown = (u:number) => a.height+a.rise-radius+Math.sqrt(radius*radius-u*u);
+  // Scribe the rear corner to the measured registry return from
+  // (-181.78,8.14) to (-184.11,4.20), leaving a 2 mm horizontal joint.
+  const slope = (dx*(-184.11-bx)+dz*(4.20-bz))/(-dz*(-184.11-bx)+dx*(4.20-bz));
+  const back = (u:number) => Math.max(-depth,(u-half+.002)/slope);
+  const p = (u:number,v:number,y:number):[number,number,number] =>
+    [x+dx*(u+half)-dz*v,y,z+dz*(u+half)+dx*v];
+  // White curved sheet, estimated 40 mm thick. Close the fascia,
+  // soffit and ends. Cut post heads to bear against the lower curve.
+  const m = B.painted;
+  const section = (u:number) => [
+    p(u,back(u),crown(u)),p(u,depth,crown(u)),
+    p(u,depth,crown(u)-.04),p(u,back(u),crown(u)-.04),
+  ];
+  const stations = Array.from({length:33},(_,i)=>span*i/32-half);
+  stations.push(half-.002-depth*slope);
+  stations.sort((a,b)=>a-b);
+  let left = section(-half);
+  m.quad(left[3],left[2],left[1],left[0]);
+  for (const u of stations.slice(1)) {
+    const right = section(u);
+    for (let j=0;j<4;j++) {
+      const k=(j+1)%4;
+      m.quad(left[j],left[k],right[k],right[j]);
+    }
+    left=right;
+  }
+  m.quad(left[0],left[1],left[2],left[3]);
+  for (const side of [-1,1]) {
+    const mid=side*(half-.05), h=.037;
+    const ring=[[-h,-h],[-h,h],[h,h],[h,-h]];
+    const foot=ring.map(([u,v])=>p(mid+u,v,-.03));
+    const head=ring.map(([u,v])=>p(mid+u,v,crown(mid+u)-.035));
+    for (let j=0;j<4;j++) {
+      const k=(j+1)%4;
+      m.quad(foot[j],foot[k],head[k],head[j]);
+    }
+    m.quad(head[0],head[1],head[2],head[3]);
+  }
+}
+
+function northPoolShade(B: Builders, blue = false): MeshBuilder {
+  const id = blue ? "np-awning-blue-stripes" : "np-awning-grey";
+  const shade = poolFronts.awnings.find(a => a.id === id)!;
+  const [a,b] = shade.wall;
+  const width = Math.hypot(b[0]-a[0], b[1]-a[1]);
+  const d: P2 = [(b[0]-a[0])/width, (b[1]-a[1])/width];
+  const n = shade.out as P2;
+  const box = edgeBox({p:a as P2, d, n});
+  // Grey fitting sampled at wall midpoint + 0.5 m out in the master model.
+  // siteY + raisedTerraceGroundOffset = 1.22 m, North Pool datum 0.82 m.
+  // o12 is only 2.313 m from this wall. The nearest branch projects
+  // 1.959 m, leaving 101 mm at the front bar with the shade retracted.
+  // Keep the cassette fixed and follow the model's fabric pitch.
+  const extension = blue ? shade.depth : Math.min(1.85,shade.depth);
+  const high = (blue ? westPatioY : 1.22 - .82) + shade.height + shade.drop;
+  const low = high - shade.drop * extension / shade.depth;
+  const fabric = new MeshBuilder();
+  const point = (u:number, out:number, y:number): [number,number,number] =>
+    [a[0]+d[0]*u+n[0]*out, y, a[1]+d[1]*u+n[1]*out];
+  const l = point(0,extension,low), r = point(width,extension,low);
+  fabric.quad(l,r,point(width,0,high),point(0,0,high));
+  fabric.quad(point(0,extension,low-.22),point(width,extension,low-.22),r,l);
+  // The 60 × 80 mm front bar matches Inspect. Rear cassette and
+  // folding arm thicknesses are provisional, seated into the wall.
+  box(B.painted,0,width,-.018,.065,high-.055,high+.028);
+  box(B.painted,0,width,extension-.072,extension+.008,low-.04,low+.02);
+  for (const u of [.06,width-.06]) {
+    box(B.ironB,u-.014,u+.014,-.01,.046,low-.04,high);
+    box(B.ironB,u-.014,u+.014,.045,extension-.06,low-.035,low-.008);
+  }
+  return fabric;
+}
+
+// IMG_2205 x455–534. Closed shutters with the slats turned down
+// towards the patio. Keep both banks within the old 35 mm frame depth.
+// Short ends seat 4 mm into each stile. The tilt and pitch are estimates.
+function patioLeaf(e: EdgeInfo, box: Box6, a:number, b:number,
+                   base:number, top:number, depth:number, wood:MeshBuilder) {
+  for(const u of [a,b-.05])
+    box(wood,u,u+.05,depth,depth+.035,base,top);
+  for(const y of [base,top-.06])
+    box(wood,a+.05,b-.05,depth,depth+.035,y,y+.06);
+  const forward = e.d[0]*e.n[1]-e.d[1]*e.n[0] > 0;
+  const low=a+.046, high=b-.046;
+  const p=(u:number,d:number,y:number):[number,number,number]=>[
+    e.p[0]+u*e.d[0]+(depth+d)*e.n[0], y, e.p[1]+u*e.d[1]+(depth+d)*e.n[1]];
+  const count=Math.round((top-base-.12)/.055);
+  const pitch=(top-base-.12)/count;
+  for(let k=0;k<count;k++) {
+    const y=base+.06+k*pitch;
+    const section=[[.033,y],[.011,y+pitch],[.002,y+pitch],[.024,y]];
+    for(let j=0;j<4;j++) {
+      const [d0,y0]=section[j], [d1,y1]=section[(j+1)%4];
+      const l=forward?low:high, r=forward?high:low;
+      wood.quad(p(l,d0,y0),p(r,d0,y0),p(r,d1,y1),p(l,d1,y1));
+    }
+  }
+}
+
+// IMG_2205 x463–555 and IMG_2204 x1140–1232. A dark vertical
+// surface behind folded wood is visible either side of the pollard.
+// Use the existing cassette centre and a fraction of its span. Keep
+// the wall intact and the backing opaque until a second station can
+// distinguish shutter, glazing and the depth of the shaded bay.
+function diningScreen(B: Builders, e: EdgeInfo, box: Box6) {
+  const [a,b] = poolFronts.awnings.find(f=>f.id==="np-awning-grey")!.wall;
+  const u = ((a[0]+b[0])*.5-e.p[0])*e.d[0] + ((a[1]+b[1])*.5-e.p[1])*e.d[1];
+  const half = Math.hypot(a[0]-b[0],a[1]-b[1])*.30;
+  const base = northPatioY, top = base+2.21;
+  box(B.glass,u-half,u+half,-.01,.012,base,top);
+  box(B.timberDark,u-.028,u+.028,.008,.052,base,top);
+  box(B.timberDark,u-half,u+half,.008,.05,base,base+.095);
+  box(B.timberDark,u-half,u+half,.008,.05,top-.074,top);
+  box(B.painted,u-half-.08,u+half+.08,-.008,.135,base,base+.031);
+  box(B.painted,u-half-.08,u+half+.08,-.008,.118,top,top+.093);
+  for (const side of [-1,1]) {
+    const jamb = u+side*half;
+    box(B.timberDark,jamb-.04,jamb+.04,-.008,.077,base+.03,top);
+    // Two narrow stepped beads around the dark backing catch sky
+    // light independently of the opaque shaded field.
+    const inner=jamb-side*.05;
+    box(B.timber,inner-.012,inner+.012,.01,.038,base+.095,top-.074);
+    box(B.timberDark,inner-.009,inner+.009,.037,.048,base+.095,top-.074);
+    const leaf = jamb+side*.23;
+    box(B.timberDark,leaf-.184,leaf+.184,-.008,.023,base+.05,top-.02);
+    patioLeaf(e,box,leaf-.184,leaf+.184,base+.05,top-.02,.022,B.timber);
+    for (const y of [base+.26,top-.26])
+      box(B.ironB,jamb-.054,jamb+.054,.036,.086,y,y+.047);
+  }
+}
+
+// IMG_2205 x250–393. Three projecting courses below the open bank
+// and a separate tapered cap above it. Include the undersides visible
+// from the apron. Keep the low edge clear of the parasol behind its hem.
+function parasolTrim(B: Builders, e: EdgeInfo, u: number, sill: number, head: number) {
+  const moulding = (profile: [number,number,number][]) => {
+    const rings = profile.map(([y,half,depth])=>{
+      const pt = (s:number,d:number): [number,number,number] =>
+        [e.p[0]+e.d[0]*(u+s)+e.n[0]*d,y,e.p[1]+e.d[1]*(u+s)+e.n[1]*d];
+      return [pt(half,depth),pt(-half,depth),pt(-half,-.008),pt(half,-.008)] as const;
+    });
+    const paint = B.painted;
+    const [a,b,c,d] = rings[0];
+    paint.quad(d,c,b,a);
+    for(let i=1;i<rings.length;i++) {
+      const low=rings[i-1], high=rings[i];
+      for(let j=0;j<3;j++) paint.quad(low[j],low[j+1],high[j+1],high[j]);
+    }
+    paint.quad(...rings[rings.length-1]);
+  };
+  moulding([
+    [sill-.45,1.18,.29],[sill-.405,1.18,.29],[sill-.37,1.105,.18],
+    [sill-.27,1.105,.18],[sill-.24,1.18,.295],[sill-.19,1.18,.295],
+    [sill-.16,1.105,.18],[sill-.095,1.105,.18],[sill-.035,1.21,.335],
+    [sill+.009,1.21,.335],
+  ]);
+  moulding([
+    [head+.17,.59,.108],[head+.29,.59,.108],[head+.34,.71,.285],
+    [head+.39,.71,.285],[head+.42,.60,.165],[head+.60,.43,.085],
+  ]);
+}
+
 /** Detail one lane-facing facade edge: ground-floor grilles and doors, upper shutters and balconies, lanterns. */
 function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[]): void {
   const box = edgeBox(e);
   const L = e.len;
   if (L < 1.4) return;
+  const mx = (e.p[0]+e.q[0])/2, mz = (e.p[1]+e.q[1])/2;
+  const noPorch = poolNoPorches.some(({box:[x0,z0,x1,z1], facing}) =>
+    mx >= x0 && mx <= x1 && mz >= z0 && mz <= z1 && facing[0]*e.n[0]+facing[1]*e.n[1] > .5);
   const bays = Math.max(1, Math.floor((L - 0.6) / 2.5));
   const step = L / bays;
   const twoStorey = e.H > 4.5;
   for (let b = 0; b < bays; b++) {
     const uc = step * (b + 0.5);
+    // IMG_2205. The vine climbs the solid pier at x415. Keep the
+    // existing outer centres and the random stream for later facades.
+    const north = greyShadeHost(e);
+    const upperBase = b===0 && north ? 3.62 : 3.4;
+    const annexe = westAnnexe(e);
+    const ironGround = e.kind==="pool" && westIronBay(e);
+    const undoGround = ((north && b===0) || annexe || ironGround)
+      ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),IRON_SMOOTH]) : undefined;
     const r = rng();
     if (r < 0.42) {
       windowUnit(B, box, uc, 0.95, 0.85, 1.95);
@@ -736,9 +1367,24 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
       windowUnit(B, box, uc, 0.6, 1.25, 1.85);
       reja(B, box, uc, 0.6, 1.25, 1.85, 0.12);
     }
-    if (e.kind === "pool" && r < 0.78 && rng() < 0.6) awningOver(B, e, uc - Math.min(1.0, step * 0.42), uc + Math.min(1.0, step * 0.42), 2.45, 1.15);
+    // Keep every RNG draw so later windows, lamps and planting stay fixed.
+    // IMG_2204 and 2206 place the blue shade on the separate registered
+    // bay. The generated duplicate stood 813 mm above the landing.
+    // Consume the normal draw before excluding this one frontage.
+    if (e.kind === "pool" && r < 0.78 && rng() < 0.6 && !noPorch && !annexe) {
+      const radius = Math.min(1, step * .42);
+      awningOver(B, e, uc-radius, uc+radius, 2.45, 1.15);
+    }
+    if (undoGround) {
+      undoGround();
+      if (ironGround) westIronGround(B,e,box,uc);
+      else if (annexe) annexeShutters(B,e,box);
+      else diningScreen(B,e,box);
+    }
+    const undoUpper = north || annexe ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),IRON_SMOOTH]) : undefined;
     if (twoStorey && e.kind === "pool" && rng() < 0.5) {
-      timberBalcony(B, e, uc, 3.3, Math.min(1.9, step * 0.8));
+      if (noPorch) windowUnit(B, box, uc, .85, upperBase, 5.45);
+      else timberBalcony(B, e, uc, 3.3, Math.min(1.9, step * 0.8));
     } else if (twoStorey) {
       const r2 = rng();
       if (r2 < 0.55) {
@@ -749,13 +1395,39 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
         shutterAjar(B, e, uc - 0.58, 0.46, 3.55, 4.85, Math.PI - a1, 1);
         shutterAjar(B, e, uc + 0.58, 0.46, 3.55, 4.85, a2, 1);
       } else if (r2 < 0.75) {
-        balcony(B, box, uc, 3.3);
+        if (noPorch) windowUnit(B, box, uc, .85, upperBase, 5.45);
+        else balcony(B, box, uc, 3.3);
       } else if (r2 < 0.85) {
         windowUnit(B, box, uc, 0.9, 3.55, 4.85);
         shutter(B, box, uc - 0.46, uc - 0.01, 3.56, 4.84, 0.06);
         shutter(B, box, uc + 0.01, uc + 0.46, 3.56, 4.84, 0.06);
       }
     }
+    undoUpper?.();
+    if (twoStorey && north && b!==1) {
+      // The closed bank covers about 78 px of this 355 px frontage.
+      // Retain the lower sill clearance above the cassette. Shutter
+      // rails and moulding profile are provisional, not new access.
+      const half = b===0 ? L*39/355 : .75;
+      const top = upperBase+1.24;
+      windowUnit(B,box,uc,half*2,upperBase,top);
+      for (const side of [-1,1]) {
+        if (b===0) {
+          for (const leaf of [0,1]) {
+            const a=uc+side*(leaf*half/2+.006), c=uc+side*((leaf+1)*half/2-.006);
+            patioLeaf(e,box,Math.min(a,c),Math.max(a,c),upperBase+.012,top-.005,.026,B.timberDark);
+          }
+          const jamb=uc+side*half;
+          box(B.timberDark,Math.min(uc,jamb),Math.max(uc,jamb),.056,.071,upperBase+.58,upperBase+.64);
+        } else {
+          const a=uc+side*(half+.12), c=a+side*.32;
+          box(B.timberDark,Math.min(a,c),Math.max(a,c),-.005,.012,upperBase,top);
+          shutter(B,box,Math.min(a,c),Math.max(a,c),upperBase,top,.012,B.timberDark);
+        }
+      }
+      if (b===2) parasolTrim(B,e,uc,upperBase,top);
+    }
+    if (twoStorey && e.kind==="pool") westStairFinish(B,e,box,uc);
     if (b % 3 === 1 && rng() < 0.7) carriageLantern(B, box, Math.min(L - 0.3, uc + step * 0.5), 2.25, lanterns, e);
   }
   // downpipes at the ends of longer fronts
@@ -920,8 +1592,15 @@ export function buildArchitecture(M: Mats): Architecture {
       const want = i === 0 ? area > 0 : area < 0;
       return want ? ring : ring.slice().reverse();
     });
+    const outerRing=rings[0];
+    const start=outerRing.findIndex(p=>sameCorner(p,galleryWall[0]));
+    const gallery=start>=0 && [...annexeFront,galleryWall[3]].every((p,i)=>
+      sameCorner(p,outerRing[(start+i)%outerRing.length]));
+    if(gallery) westGallery(B,H);
     for (const ring of rings) {
       for (let i = 0; i < ring.length; i++) {
+        const belowGallery=gallery && ring===outerRing && (i-start+ring.length)%ring.length<annexeFront.length;
+        const wallTop=belowGallery ? gallerySoffit : H;
         const p = ring[i];
         const q = ring[(i + 1) % ring.length];
         const dx = q[0] - p[0];
@@ -938,7 +1617,7 @@ export function buildArchitecture(M: Mats): Architecture {
         const pictured = frontOn(p, q);
         if (pictured) photographedFront(B, { p, d, n, len, H }, pictured, lanterns);
         else if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
-        else if (west !== "traced") finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
+        else if (west !== "traced") finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], wallTop, p[1]], [q[0], wallTop, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
@@ -985,17 +1664,20 @@ export function buildArchitecture(M: Mats): Architecture {
           for (const r of RECTS) if (inRect(r, ox, oz, 0.6)) open = false;
           if (open) detailBack(B, e, mulberry32(hashString("b" + p[0].toFixed(2) + "," + p[1].toFixed(2))));
         }
-        if (kind === "lane" || kind === "pool") {
+        if (blueBay(e)) {
+          blueFront(B,e);
+          climbers.push({p,q,n,top:Math.min(H,3.2)});
+        } else if (kind === "lane" || kind === "pool") {
           const rng = mulberry32(hashString(p[0].toFixed(2) + "," + p[1].toFixed(2)));
           // Generated openings and climbers give way to a photographed front. Later planting keeps its random draws.
           const generated = pictured ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),IRON_SMOOTH,lanterns]) : undefined;
           detailFacade(B, e, rng, lanterns);
           generated?.();
-          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: !!pictured });
+          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: !!pictured, shadeHost: greyShadeHost(e) });
         }
-        if (i < 0 || ring !== rings[0]) {
+        if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
-        } else if (west) {
+        } else if (west || greyShadeHost(e) || westParapet(e) || westIronBay(e)) {
           parapet(B, e); // the photos show flat white tops round the west of the pool
         } else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
@@ -1013,7 +1695,9 @@ export function buildArchitecture(M: Mats): Architecture {
     }
     // roof cap
     try {
-      B.painted.horizontal(rings[0], H, true, undefined, rings.slice(1));
+      const cap=gallery ? galleryWall.slice(0,3)
+        .concat([...outerRing.slice(start), ...outerRing.slice(0,start)].slice(annexeFront.length)) : outerRing;
+      B.painted.horizontal(cap, H, true, undefined, rings.slice(1));
     } catch {
       /* degenerate */
     }
@@ -2218,6 +2902,37 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
 }`
   }),false,"elena-pendant-glass");
   add(evaWalls, lime(), true, "eva-whitewash");
+  northRoofTanks(B);
+  northAlleyCanopy(B);
+  add(northPatios(B), northPatioStone(), true, "north-pool-north-patios");
+  // In the original model the stripe repeat is 1.2 m per four pairs.
+  // Use fabric UVs to carry the stripes round the valance fold.
+  add(northPoolShade(B,true), pilotMaterial({
+    key:"np-awning-blue-stripes",
+    params:{side:THREE.DoubleSide},
+    surface:`
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  float t = uv.x/.30;
+  float w = clamp(fwidth(t),.015,.5);
+  float stripe = smoothstep(.25-w,.25+w,abs(fract(t)-.5));
+  s.albedo = mix(vec3(.014,.076,.262),vec3(.905,.88,.807),stripe)*(.93+.14*fbm2(uv*4.));
+  s.rough = .85;
+  return s;
+}`,
+  }), true, "np-awning-blue-stripes");
+  add(northPoolShade(B), pilotMaterial({
+    key:"np-awning-grey",
+    params:{side:THREE.DoubleSide},
+    surface:`
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  // Linear reflectance of the model's #8e8e8a fabric.
+  s.albedo = vec3(.270,.270,.254)*(.92+.16*fbm2(uv*4.));
+  s.rough = .85;
+  return s;
+}`,
+  }), true, "np-awning-grey");
   add(B.stucco, M.stucco, true, "stucco");
   add(B.painted, M.painted, true, "painted");
   add(B.glass, M.glass, false, "glass");
