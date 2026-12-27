@@ -55,7 +55,7 @@ export const HEROES: HeroCam[] = [
   { id: "H7", label: "Grille", photo: "IMG_2461", x: -149.75, z: 43.65, yaw: 238, pitch: -2, fov: 62, note: "Green twisted-iron grille and shutters at hand distance" },
   { id: "H8", label: "North pool", photo: "IMG_2204", x: -183.1, z: 24.6, yaw: 78, pitch: -7, fov: 62, sunEl: 15, sunAz: 215, warm: 0.28, ev: -0.1, note: "North pool from the west deck: open water, stone coping and sunlit houses beyond" },
   { id: "H9", label: "Elena doorways", photo: "IMG_2537", x: -158.10, z: 42.68, yaw: 330.29, pitch: -13, fov: 62, shafts: 0.32, ev: 0.45, note: "Across the hallway from one recessed entrance to its opposite" },
-  { id: "H10", label: "Pool garden gate", photo: "IMG_3165", x: -157.55, z: 31.29, yaw: 330, pitch: -7, fov: 62, ev: 0.3, note: "Open iron gates from Calle Elena onto the stone path" },
+  { id: "H10", label: "Pool garden gate", photo: "IMG_2974", x: -157.55, z: 31.29, yaw: 330, pitch: -7, fov: 62, ev: 0.3, note: "Open iron gates from Calle Elena onto the stone path. IMG_2974 looks down the lane. IMG_3170 shows the ironwork from the lawn." },
   { id: "H11", label: "Cervantes steps", photo: "IMG_2286", x: -151.8, z: 56.7, yaw: 239, pitch: -11, fov: 62, ev: 0.25, note: "Three risers and the ramp towards Miguel" },
   { id: "H12", label: "Elena corner", photo: "IMG_2800", x: -145.35, z: 52.76, yaw: 308, pitch: -4, fov: 62, ev: 0.3, note: "Fan palms and street tiles at the turn into Elena" },
   { id: "H13", label: "Miguel inner lane", photo: "IMG_2544", x: -168.75, z: 74.6, yaw: 155, pitch: -6, fov: 62, ev: 0.25, note: "From the passage towards the inner lane" },
@@ -81,6 +81,15 @@ export const HEROES: HeroCam[] = [
   { id: "MP1R", label: "West planter return", photo: "IMG_2331", x: -142.64, z: 90.2, yaw: 70, pitch: -19, fov: 62, time: "midday", note: "Reverse check looking down towards the middle pool" },
   { id: "MP2", label: "South gate gardens", photo: "IMG_2334", x: gateX, z: gateZ, yaw: 148.56, pitch: -12, fov: 62, y: 1.62, time: "midday", note: "Estimated sightline along the three planted borders" },
   { id: "MP2R", label: "Garden lane return", photo: "IMG_2334", x: returnX, z: returnZ, yaw: 329, pitch: -11, fov: 62, y: 1.62, time: "midday", note: "Reverse check from the provisional Silvia approach" },
+  // Walking-height checks on the tourist circuit. The named photos
+  // identify the subject from a higher station, not these viewpoints.
+  { id: "NP1", label: "North patios", photo: "IMG_2205", x: -173.77, y: 1.62, z: 14.33, yaw: 350, pitch: 4, fov: 62, ev: .3, note: "From the pool apron towards the pollard and the three private patios" },
+  { id: "NP2", label: "West terrace", photo: "IMG_2204", x: -182.98, y: 1.62, z: 21.72, yaw: 343, pitch: 6, fov: 62, ev: .3, note: "From the return circuit towards the striped shade and raised garden" },
+  { id: "NP3", label: "Patio alley", photo: "IMG_2204", x: -173.77, y: 1.62, z: 14.33, yaw: 316, pitch: 5, fov: 62, ev: .3, note: "Left from the pollard towards the parasol and alley mouth" },
+  { id: "NP4", label: "West garden stair", photo: "IMG_2204", x: -182.98, y: 1.62, z: 21.72, yaw: 302, pitch: -2, fov: 62, ev: .3, note: "The tiled private stair from the public apron" },
+  { id: "NP5", label: "Elena front garden", photo: "IMG_3167", x: -174.6, y: 1.62, z: 25.8, yaw: 133, pitch: 5, fov: 48, ev: .3, note: "From the pool path towards the raised private terrace beside Calle Elena" },
+  { id: "NP6", label: "Elena patio steps", photo: "IMG_3170", x: -162.35, y: 1.62, z: 22.56, yaw: 170, pitch: -8, fov: 55, ev: .3, note: "Looking back to the arched gate, curved bed and flight beside the yucca" },
+  { id: "NP7", label: "Gateway flowers", photo: "IMG_3169", x: -165.09, y: 1.62, z: 18.70, yaw: 165, pitch: -4, fov: 60, ev: .3, note: "From the fork towards the yucca, low border and arched entrance to Calle Elena" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {

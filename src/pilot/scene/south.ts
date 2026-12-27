@@ -108,6 +108,16 @@ function lawnRim(b: MeshBuilder, points: number[][], width: number, height: numb
   }
 }
 
+// IMG_2196/2287/2327. Provisional taper in garden coordinates.
+// Leave a full rim width straight before the drain. At the stair,
+// the rolled face comes flush with the foremost part of the toe.
+export function gardenRim(door: Frame) {
+  const toe=garden.steps[0], width=.14;
+  const [end,far]=toLocal(door,...toWorld(RAMP,0,.85));
+  const bend=toe.width/2+width/2, near=toe.front+width/2;
+  return {width,end,far,near,bend,shoulder:end-width,start:bend+.15};
+}
+
 // IMG_2196, 2287 and 2330. Keep the traced lamp centre. A narrow
 // cast pedestal carries the tapered four-pane lantern above the hedge.
 function gardenLamp(B: Builders) {
@@ -171,11 +181,12 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
   // IMG_2327/2540. Sweep one rolled face past the drain. The level
   // planter meets the rising rim 0.95 m uphill, then turns at the stair.
   const door=frameFrom(garden.origin as P2,garden.along as P2);
-  const toe=garden.steps[0];
-  const [bend,stop]=toLocal(RAMP,...toWorld(door,toe.width/2+.07,toe.back));
+  const {width,far,near,bend,shoulder,start}=gardenRim(door);
   const rimHeight=.235, meet=(garden.bed.height-rimHeight)*RUN/RISE;
-  const hedgeEdge=[[5.02,.85],[meet,.85],[bend,.85],[bend,stop]];
-  lawnRim(rim,hedgeEdge.map(([s,c])=>toWorld(RAMP,s,c)),.14,rimHeight,false,true,garden.bed.height);
+  const hedgeEdge=[toWorld(RAMP,5.02,.85),toWorld(RAMP,meet,.85),
+    toWorld(door,shoulder,far),toWorld(door,start,near),
+    toWorld(door,bend,near),toWorld(door,bend,garden.steps[0].back)];
+  lawnRim(rim,hedgeEdge,width,rimHeight,false,true,garden.bed.height);
   const kerbs = new THREE.Mesh(rim.build(),M.lawnLime);
   kerbs.name = "elena-lawn-lime";
   kerbs.receiveShadow = kerbs.castShadow = true;

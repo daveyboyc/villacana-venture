@@ -9,6 +9,9 @@ export function installPCSS(): void {
   if (chunk.includes("PILOT_PCSS")) return;
   const pcss = /* glsl */ `
 // PILOT_PCSS
+// Only pilotMaterial binds the penumbra parameters and sun visibility.
+// Keep the standard Three.js shadow lookup for ordinary props in view.
+#ifdef PILOT_RECEIVER
 uniform vec4 uPcss; // x: depth range (m), y: metres per texel, z: tan(sun half angle)*2, w: search radius (texels)
 float pilotIGN(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
 float getShadow( sampler2D shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
@@ -50,7 +53,11 @@ float getShadow( sampler2D shadowMap, vec2 shadowMapSize, float shadowIntensity,
   g_sunVis = lit;
   return mix(1.0, lit, shadowIntensity);
 }
-float getShadowOrig(`;
+#define BASE_SHADOW_LOOKUP getShadowOrig
+#else
+#define BASE_SHADOW_LOOKUP getShadow
+#endif
+float BASE_SHADOW_LOOKUP(`;
   THREE.ShaderChunk.shadowmap_pars_fragment = chunk.replace("float getShadow(", pcss);
 }
 

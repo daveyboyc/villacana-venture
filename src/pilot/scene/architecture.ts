@@ -1,12 +1,15 @@
-import { addElenaRepairs } from "./elenaRepairs";
-import { addElenaGrilleClimber, addElenaLaneRepairs } from "./elenaLaneRepairs";
+import { northPatios, northPatioStone, northPatioY, southPatioY, westPatioY } from "./northPatios";
+import { addElenaRepairs, ELENA_EAST_RISE_SCALE } from "./elenaRepairs";
+import { addElenaGrilleClimber, addElenaLaneRepairs, gateLeaf, gateTroughs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
 import { lime } from "../areas/W2/surfaces";
 import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
-import { buildSouth, lawns } from "./south";
+import { buildSouth, gardenRim, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
 import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
 import garden from "../../../data/cervantes_garden_door.json";
+import poolFronts from "../../../data/north_pool_frontages.json";
+import plainFronts from "../../../data/plain_fronts.json";
 import north from "../../../data/elena_north.json";
 import walls from "../../../data/lane_walls.json";
 import details from "../../../data/elena_north_corner_details.json";
@@ -16,7 +19,7 @@ import * as THREE from "three";
 import polygonClipping, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import { REGISTRY } from "../data/registry";
 import { BOUNDS } from "../area";
-import { MeshBuilder } from "../util/mesh";
+import { MeshBuilder, normal } from "../util/mesh";
 import { mulberry32, hashString, type Rng } from "../util/rng";
 import { pointInPoly, signedArea, frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import {
@@ -27,6 +30,7 @@ import type { Mats } from "./materials";
 import { mergeGeoms } from "./foliage";
 import { G } from "../render/globals";
 import { pilotMaterial } from "../render/materials/common";
+import { ceramic } from "../render/materials/surfaces";
 
 /** Smooth turned iron parts (lantern caps, finials, chain links) collected while building, merged at the end. */
 let IRON_SMOOTH: THREE.BufferGeometry[] = [];
@@ -65,6 +69,7 @@ export interface ClimberSpot {
   top: number;
   base?: number;
   stemAt?: number;
+  shadeHost?: boolean;
 }
 
 export interface BedSpot {
@@ -154,6 +159,49 @@ function edgeBox(e: { p: P2; d: P2; n: P2 }): Box6 {
   };
 }
 
+// IMG_2204 and IMG_2206. Follow build_north_pool_kit.py's ribbed
+// tank profile, merging the ribs and lids into the closed silhouette.
+function northRoofTanks(B: Builders) {
+  const fixture = poolFronts.roofFixtures.find(f => f.id === "np-nw-roof-water-tanks")!;
+  const [x,z] = fixture.at;
+  const turn = fixture.turn * Math.PI / 180;
+  const c = Math.cos(turn), s = Math.sin(turn);
+  const datum = fixture.height + .963 - .82; // siteY at the fixture minus North Pool datum
+  // Provisional skirt between the local roof (6.19193) and the registered stand.
+  B.painted.obox(x,z,c,-s,1.98,.96,6.19,datum+.14);
+  const profile: [number,number][] = [
+    [.41,.14],[.43,.16],[.43,.432],[.442,.432],[.442,.468],[.43,.468],
+    [.43,.832],[.442,.832],[.442,.868],[.43,.868],[.43,1.12],
+    [.36,1.19],[.18,1.24],[.16,1.24],[.15,1.29],
+  ];
+  const point = (u:number,d:number) => new THREE.Vector3(x+c*u+s*d,datum+.30,z-s*u+c*d);
+  const count = 18;
+  for (const u of [-.48,.48]) {
+    const centre = point(u,0);
+    const body = latheAt(profile,centre.x,datum,centre.z,count);
+    const {position:p,normal:n,uv} = body.attributes;
+    const start = B.painted.vertexCount;
+    for (let i=0;i<p.count;i++)
+      B.painted.vertex([p.getX(i),p.getY(i),p.getZ(i)], [n.getX(i),n.getY(i),n.getZ(i)], uv.getX(i),uv.getY(i));
+    const index = body.index!;
+    for (let i=0;i<index.count;i+=3)
+      B.painted.tri(start+index.getX(i),start+index.getX(i+1),start+index.getX(i+2));
+    body.dispose();
+    for (const [r,h,up] of [[.41,.14,false],[.15,1.29,true]] as const) {
+      const rim = Array.from({length:count},(_,i):P2 => {
+        const t = 2*Math.PI*i/count;
+        return [centre.x+r*Math.sin(t),centre.z+r*Math.cos(t)];
+      });
+      B.painted.horizontal(rim,datum+h,up);
+    }
+  }
+  const pipe = [point(-.48,.41), point(-.48,.50), point(.48,.50), point(.48,.41)];
+  for (const elbow of pipe.slice(1,3))
+    IRON_SMOOTH.push(new THREE.SphereGeometry(.025,8,6).translate(elbow.x,elbow.y,elbow.z));
+  for (let i=1;i<pipe.length;i++)
+    IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.LineCurve3(pipe[i-1],pipe[i]),1,.022,8,false));
+}
+
 export interface Builders {
   /** plain fired clay (no tile grout): the continuous drip course of tile ends along every eave */
   eaveClay: MeshBuilder;
@@ -193,7 +241,7 @@ function awningOver(B: Builders, e: { p: P2; d: P2; n: P2 }, u0: number, u1: num
 }
 
 /** Timber balcony with dark iron railings under a terracotta pantile canopy on timber brackets (IMG_2204). */
-function timberBalcony(B: Builders, e: { p: P2; d: P2; n: P2 }, uc: number, y: number, w: number): void {
+function timberBalcony(B: Builders, e: EdgeInfo, uc: number, y: number, w: number): void {
   const box = edgeBox(e);
   const hw = w / 2;
   windowUnit(B, box, uc, 0.85, y + 0.1, y + 2.15);
@@ -205,6 +253,8 @@ function timberBalcony(B: Builders, e: { p: P2; d: P2; n: P2 }, uc: number, y: n
     box(B.timber, uc + s * hw - 0.035, uc + s * hw + 0.035, 0.0, 0.95, y + 0.95, y + 1.0);
     for (let o = 0.08; o < 0.9; o += 0.12) box(B.ironB, uc + s * hw - 0.009, uc + s * hw + 0.009, o - 0.009, o + 0.009, y, y + 0.95);
   }
+  // IMG_2204 x488–590. The iron balcony has a bare plaster hood.
+  if (westIronBay(e)) return;
   // pantile canopy
   const P = (u: number, o: number): [number, number] => [e.p[0] + e.d[0] * u + e.n[0] * o, e.p[1] + e.d[1] * u + e.n[1] * o];
   const yt = y + 2.55;
@@ -716,16 +766,831 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   out.push({x,y:bottom+.11,z,hanging:false});
 }
 
+// IMG_2204/2205 show windows without projecting porches on these three
+// faces. Use the same midpoint and outward-normal test as Inspect.
+const poolNoPorches = plainFronts.fronts.filter(f => f.noPorches && [
+  "north-pool-north-row-recess", "north-pool-north-row-return", "north-pool-parasol-house",
+].includes(f.id));
+
+// The existing registry edge runs east to west. Only its first bay
+// overlaps the cassette. Keep this predicate shared with the climber guard.
+function greyShadeHost({p,q}: EdgeInfo) {
+  return p[0]===-174.06 && p[1]===3.53 && q[0]===-181.78 && q[1]===8.14;
+}
+
+// IMG_2204 x631–795, IMG_2206 right edge. This registry face carries
+// a shallow iron guard, four upper shutters and a retractable shade.
+// The tiled timber balcony belongs two houses further west.
+function blueBay(e: EdgeInfo) {
+  return e.p[0]===-184.28 && e.p[1]===9.32 && e.q[0]===-187.71 && e.q[1]===11.38;
+}
+
+// IMG_2204 x490–580 and x690–760. Small lozenges wrap alternate
+// pickets. Keep the existing uprights, spacing and mounting depth.
+function westLozenge(e: EdgeInfo, u:number, y:number, out:number) {
+  const pt = (du:number,dy:number)=>new THREE.Vector3(
+    e.p[0]+e.d[0]*(u+du)+e.n[0]*out,y+dy,e.p[1]+e.d[1]*(u+du)+e.n[1]*out);
+  for(const side of [-1,1]) {
+    const bend=pt(.049*side,0);
+    const stock=new THREE.CatmullRomCurve3([pt(0,-.094),bend,pt(0,.094)]);
+    IRON_SMOOTH.push(new THREE.TubeGeometry(stock,2,.008,6,false));
+  }
+}
+
+// IMG_2204/2206. Keep both closed ground lights on part1 edge 4.
+function westAnnexe(e: EdgeInfo) {
+  return e.p[0]===-191.19 && e.p[1]===14.76 && e.q[0]===-193.54 && e.q[1]===16.05;
+}
+
+// IMG_2204 and 2206. Use the traced centres from facade_kit.json,
+// 6165501UF1366N_part1 edge 4, with the same 1.20 m wall clamp as
+// Inspect. Fold the trim inside each span. A full kit surround would
+// overhang both corners and its crown would enter the upper slab.
+// The closed timber and shallow head sit on the intact registry wall.
+function annexeShutters(B: Builders, e: EdgeInfo, box: Box6) {
+  const floor = westPatioY, top = floor+2.035;
+  const half = .6, light = .495, outside = .58;
+  const pt = (u:number, d:number, y:number):[number,number,number]=>
+    [e.p[0]+u*e.d[0]+d*e.n[0],y,e.p[1]+u*e.d[1]+d*e.n[1]];
+  // obox omits the bottom. Close just the exposed faces above these
+  // shutters, with the normal facing down into the terrace.
+  const underside = (a:number,b:number,back:number,lip:number,y:number) =>
+    B.painted.quad(pt(a,back,y),pt(a,lip,y),pt(b,lip,y),pt(b,back,y));
+
+  // The recessed backing is darker than the projecting timber leaves.
+  const originalSeed=B.timberDark.seed;
+  for(const along of [.4,2.3]) {
+    const mid = Math.min(Math.max(along,half),e.len-half);
+    B.timberDark.seed=11;
+    box(B.timberDark,mid-light,mid+light,-.006,.028,floor,top);
+    B.timberDark.seed=10;
+    for(const side of [-1,1]) {
+      const u=mid+side*light*.5;
+      shutter(B,box,u-light*.5+.004,u+light*.5-.004,floor+.024,top-.018,.026,B.timberDark);
+      box(B.timberDark,u-.242,u+.242,.058,.069,floor+.87,floor+.928);
+      const jamb=mid+side*(light+outside)*.5;
+      box(B.painted,jamb-.0425,jamb+.0425,-.006,.11,floor,top+.075);
+    }
+    box(B.painted,mid-outside,mid+outside,-.006,.132,floor,floor+.025);
+    // A segmental mask covers the shutter corners. The pilot has
+    // 2.26 m to the underside of its upper balcony at the inner jambs.
+    const arc=(u:number)=>top-.105*((u-mid)/light)**2;
+    for(let i=0;i<16;i++) {
+      const a=mid-light+i*light/8, b=a+light/8;
+      const va=arc(a), vb=arc(b);
+      B.painted.quad(pt(b,.11,vb),pt(a,.11,va),pt(a,.11,top+.075),pt(b,.11,top+.075));
+      B.painted.quad(pt(b,.11,vb),pt(b,0,vb),pt(a,0,va),pt(a,.11,va));
+    }
+    box(B.painted,mid-outside,mid+outside,-.006,.145,top+.075,top+.115);
+    underside(mid-outside,mid+outside,.11,.145,top+.075);
+  }
+  B.timberDark.seed=originalSeed;
+}
+
+// The clipping union combines part1 and part5. Restore the upper wall of
+// part5 only where the four traced annexe edges survive clipping intact.
+// Neither the ground footprint nor the collision surface changes.
+const westRow = REGISTRY.find(b => b.id==="6165501UF1366N_part5")!.ring;
+const galleryWall = westRow.slice(38,42);
+const annexeFront = REGISTRY.find(b => b.id==="6165501UF1366N_part1")!.ring.slice(3);
+const sameCorner = (a:P2,b:P2) => a[0]===b[0] && a[1]===b[1];
+
+// IMG_2204 x551–819, IMG_2206 x1304–1599 and the flat roof recorded
+// above the blue shade in north_pool_frontages.json. The generated
+// gable on the alley return crossed the face of the shutter parapet.
+// Carry the existing coping around edges 32–36 to the iron balcony.
+function westParapet(e:EdgeInfo) {
+  for(let i=32;i<=36;i++)
+    if(sameCorner(e.p,westRow[i]) && sameCorner(e.q,westRow[i+1])) return true;
+  return false;
+}
+
+// Align the provisional landing with the adjacent iron balcony sill.
+// Both roof photographs show a common vertical offset across the row.
+function galleryFrame(p:P2,q:P2,H:number):EdgeInfo {
+  const len=Math.hypot(q[0]-p[0],q[1]-p[1]);
+  const d:P2=[(q[0]-p[0])/len,(q[1]-p[1])/len];
+  return {p,q,d,n:[d[1],-d[0]],len,H,kind:"pool"};
+}
+
+const gallerySoffit = 3.26;
+function westGallery(B:Builders, H:number) {
+  const bottom=gallerySoffit, floor=bottom+.14;
+  const frame = (p:P2,q:P2) => galleryFrame(p,q,H);
+  const [right,p,q,left]=galleryWall;
+  for (const e of [frame(right,p),frame(p,q),frame(q,left)]) {
+    B.stucco.quad([e.q[0],bottom,e.q[1]],[e.p[0],bottom,e.p[1]],
+      [e.p[0],H,e.p[1]],[e.q[0],H,e.q[1]]);
+    parapet(B,e);
+  }
+  const e=frame(p,q), box=edgeBox(e);
+  const xy=(u:number,v:number):P2=>[p[0]+u*e.d[0]+v*e.n[0],p[1]+u*e.d[1]+v*e.n[1]];
+  const pt=(u:number,v:number,y:number):[number,number,number]=>{
+    const [x,z]=xy(u,v);
+    return [x,y,z];
+  };
+  const underside=(m:MeshBuilder,a:number,b:number,c:number,d:number,y:number)=>
+    m.quad(pt(a,c,y),pt(a,d,y),pt(b,d,y),pt(b,c,y));
+  // Carry the soffit to both returns, including the shallow overhang
+  // beyond part1. The rail follows the straight edge in IMG_2206.
+  const deck=[right,p,q,left,xy(4.18,1.94),xy(.045,1.94)];
+  B.painted.horizontal(deck,bottom,false);
+  B.terra.horizontal(deck,floor);
+  for(let i=3;i<deck.length;i++) {
+    const [x,z]=deck[i], [u,v]=deck[(i+1)%deck.length];
+    B.painted.quad([x,bottom,z],[u,bottom,v],[u,floor,v],[x,floor,z]);
+  }
+  // IMG_2204 x277 and x438. The projecting annexe leaves little
+  // depth for the knees. Seat one on the outer jamb and the other
+  // on the next wall segment. Their rake and section are provisional.
+  const knee=(wall:EdgeInfo,foot:number,head:number,seat:number,lip:number)=>{
+    const ring=(u:number,y:number,back:number,out:number)=>
+      [[u-.036,back],[u+.036,back],[u+.036,out],[u-.036,out]].map(([s,d]):[number,number,number]=>
+        [wall.p[0]+s*wall.d[0]+d*wall.n[0],y,wall.p[1]+s*wall.d[1]+d*wall.n[1]]);
+    const base=ring(foot,bottom-.72,seat+.021,seat+.067);
+    const cap=ring(head,bottom,lip-.021,lip);
+    const wood=B.timberDark;
+    const footPad=ring(foot,bottom-.774,seat,seat+.067);
+    edgeBox(wall)(wood,foot-.036,foot+.036,seat,seat+.067,bottom-.774,bottom-.72);
+    wood.quad(footPad[0],footPad[3],footPad[2],footPad[1]);
+    wood.quad(base[0],base[3],base[2],base[1]);
+    wood.quad(cap[0],cap[1],cap[2],cap[3]);
+    for(let i=0;i<4;i++) {
+      const j=(i+1)%4;
+      wood.quad(base[i],base[j],cap[j],cap[i]);
+    }
+  };
+  knee(frame(annexeFront[1],annexeFront[2]),.0625,.306,.11,.173);
+  knee(frame(annexeFront[2],annexeFront[3]),1.24,1.046,0,.203);
+  // IMG_2206. A thin red nosing sits above the white fascia.
+  box(B.eaveClay,.045,4.18,1.936,1.965,floor-.024,floor+.021);
+  underside(B.eaveClay,.045,4.18,1.936,1.965,floor-.024);
+  // facade_kit.json, part5 edge 39. Set the two dark louvred
+  // openings on the registered centres behind the timber gallery.
+  for(const mid of [1,2.8]) {
+    const top=floor+2.04;
+    box(B.timberDark,mid-.47,mid+.47,-.003,.027,floor,top);
+    for(const side of [-1,1]) {
+      const u=mid+.235*side;
+      shutter(B,box,u-.231,u+.231,floor+.015,top-.012,.026,B.timberDark);
+      box(B.timberDark,u-.23,u+.23,.059,.072,floor+.86,floor+.919);
+      const jamb=mid+side*.5;
+      box(B.painted,jamb-.03,jamb+.03,0,.081,floor,top+.06);
+    }
+    box(B.painted,mid-.47,mid+.47,0,.081,top,top+.06);
+    underside(B.painted,mid-.47,mid+.47,.027,.081,top);
+  }
+  // IMG_2204 x274/351/426. The upright count and two runs of
+  // balusters are visible. Depth, section and slope are estimates.
+  galleryTimber(B,e,floor,[.30,2,3.81],1.82,.18);
+}
+
+// The south gallery has three bays at the same pantile pitch.
+function galleryTimber(B:Builders,e:EdgeInfo,floor:number,posts:number[],front:number,a:number,
+    canopy?:{rise:number,courses:number}) {
+  const box=edgeBox(e);
+  const pt=(u:number,v:number,y:number):[number,number,number]=>[
+    e.p[0]+u*e.d[0]+v*e.n[0],y,e.p[1]+u*e.d[1]+v*e.n[1]];
+  const underside=(m:MeshBuilder,u:number,w:number,c:number,d:number,y:number)=>
+    m.quad(pt(u,c,y),pt(u,d,y),pt(w,d,y),pt(w,c,y));
+  const last=posts[posts.length-1];
+  const beam=floor+2.08, roofFront=floor+2.22, depth=2.06;
+  const roofBack=canopy ? roofFront+canopy.rise : floor+2.70;
+  const height=(v:number)=>roofBack+(roofFront-roofBack)*v/depth;
+  const low=floor+.055, high=floor+.83;
+  for(const u of posts)
+    box(B.timberDark,u-.053,u+.053,front-.053,front+.053,floor,beam);
+  const rail=(a:number,b:number,c:number,d:number)=>{
+    for(const y of [low,high]) {
+      box(B.timberDark,a,b,c,d,y,y+.053);
+      underside(B.timberDark,a,b,c,d,y);
+    }
+    const divisions = b-a < 1.25 && b-a > d-c ? 7 : 10;
+    for(let i=1;i<divisions;i++) {
+      const u=d-c>b-a ? (a+b)/2 : a+(b-a)*i/divisions;
+      const v=d-c>b-a ? c+(d-c)*i/divisions : (c+d)/2;
+      box(B.timberDark,u-.019,u+.019,v-.019,v+.019,low+.053,high);
+    }
+  };
+  for(let i=1;i<posts.length;i++)
+    rail(posts[i-1]+.053,posts[i]-.053,front-.032,front+.032);
+  for(const u of [posts[0],last]) rail(u-.032,u+.032,0,front-.053);
+  const b=a+3.78;
+  // At eye height the exposed underside dominates. Carry the roof pitch
+  // through both verges, the leading beam seat and the timber rafters.
+  const under=(v:number)=>height(v)-.08;
+  const pitched=(m:MeshBuilder,x:number,z:number,back:number,lip:number,
+      top:(v:number)=>number,base:(v:number)=>number)=>{
+    const corners=[[x,back],[z,back],[z,lip],[x,lip]];
+    const t=corners.map(([u,v])=>pt(u,v,top(v)));
+    const l=corners.map(([u,v])=>pt(u,v,base(v)));
+    if(m===B.roof) B.roof.quad(t[0],t[1],t[2],t[3]);
+    // Timber is bedded against the soffit, without a coplanar top.
+    const finish=m===B.roof ? B.painted : m;
+    finish.quad(l[0],l[3],l[2],l[1]);
+    for(let i=0;i<4;i++) {
+      const j=(i+1)%4;
+      finish.quad(l[i],l[j],t[j],t[i]);
+    }
+  };
+  pitched(B.roof,a,b,0,depth,height,under);
+  pitched(B.timberDark,a,b,front-.07,front+.07,under,()=>beam);
+  for(let i=0;i<7;i++) {
+    const u=posts[0]+(last-posts[0])*i/6;
+    const base=(v:number)=>under(v)-.082;
+    pitched(B.timber,u-.043,u+.043,0,front-.07,under,base);
+    pitched(B.timber,u-.043,u+.043,front+.07,depth-.018,under,base);
+  }
+  // IMG_2204. Eighteen hollow clay rolls at the 210 mm roof repeat.
+  // Sweep the inner surface back up the pitch and close each cut lip.
+  for(let i=0;i<18;i++) {
+    const mid=a+(i+.5)*.21;
+    const lip=depth+.096+.008*Math.sin(4.1*i);
+    const tile=(k:number,v:number,wall=0)=>{
+      const t=Math.PI*k/8;
+      return pt(mid-(.098-wall)*Math.cos(t),v,height(v)-.012+(.089-wall)*Math.sin(t));
+    };
+    // The taller south roof exposes the courses behind the hollow eave.
+    // Each flared edge laps the narrower head of the next barrel tile.
+    if(canopy) {
+      const pitch=(depth-.25)/(canopy.courses-1);
+      for(let row=0;row<canopy.courses-1;row++) {
+        const start=row*pitch, end=start+pitch+.029+.006*Math.sin(i*3.1+row);
+        const roll=(k:number,v:number,flare:number)=>{
+          const t=Math.PI*k/8;
+          return pt(mid-(.098+.006*flare)*Math.cos(t),v,
+            height(v)-.012+(.089+.022*flare)*Math.sin(t));
+        };
+        for(let k=0;k<8;k++) {
+          const l=roll(k,end,1),r=roll(k+1,end,1);
+          B.eaveClay.quad(tile(k,start),tile(k+1,start),r,l);
+          B.eaveClay.quad(l,r,tile(k+1,end),tile(k,end));
+        }
+      }
+    }
+    for(let k=0;k<8;k++) {
+      const l=tile(k,lip),r=tile(k+1,lip);
+      const li=tile(k,lip,.021),ri=tile(k+1,lip,.021);
+      const back=depth-.25;
+      B.eaveClay.quad(tile(k,back),tile(k+1,back),r,l);
+      B.eaveClay.quad(li,ri,tile(k+1,back,.021),tile(k,back,.021));
+      B.eaveClay.quad(l,r,ri,li);
+      B.eaveClay.quad(tile(k,back,.021),tile(k+1,back,.021),tile(k+1,back),tile(k,back));
+    }
+    for(const k of [0,8]) {
+      const edge=tile(k,lip),inner=tile(k,lip,.021);
+      const end=tile(k,depth),inside=tile(k,depth,.021);
+      if(k===0) B.eaveClay.quad(end,edge,inner,inside);
+      else B.eaveClay.quad(inside,inner,edge,end);
+    }
+  }
+}
+
+// IMG_3167 looking over the pool, IMG_3169/3170 at the Calle Elena gate.
+// part1 is a single-storey projection under the three-bay timber gallery.
+// The union preserves its footprint but hides part3's recessed upper wall.
+const stationRow = REGISTRY.find(b=>b.id==="6265201UF1366N_part3")!.ring;
+const stationAnnexe = REGISTRY.find(b=>b.id==="6265201UF1366N_part1")!.ring.slice(0,4);
+const stationUpper = stationRow.slice(19,24);
+const stationFloor = 3.24;
+
+function stationJoinery(B:Builders,e:EdgeInfo) {
+  const box=edgeBox(e), plaster=B.painted, wood=B.timberDark;
+  const pt=(u:number,d:number,y:number):[number,number,number]=>[
+    e.p[0]+e.d[0]*u+e.n[0]*d,y,e.p[1]+e.d[1]*u+e.n[1]*d];
+  // Stepped lime courses. Sweep the soffit and both end returns as well
+  // as the front, since the observer stands directly below this relief.
+  function course(mid:number,half:number,back:number,lip:number,y:number,h:number,rise=0) {
+    const count=rise ? 24 : 1;
+    const section=(i:number)=>{
+      const t=i*2/count-1, u=mid+half*t, bottom=y-rise*t*t;
+      return [pt(u,lip,bottom),pt(u,lip,bottom+h),pt(u,back,bottom+h),pt(u,back,bottom)];
+    };
+    let l=section(0);
+    plaster.quad(l[3],l[2],l[1],l[0]);
+    for(let k=1;k<=count;k++) {
+      const r=section(k);
+      for(let i=0;i<4;i++) {
+        const j=(i+1)%4;
+        plaster.quad(r[i],l[i],l[j],r[j]);
+      }
+      l=r;
+    }
+    plaster.quad(l[0],l[1],l[2],l[3]);
+  }
+  // Arched reveal over a closed, recessed bank of shutters. Stile
+  // widths, louvre pitch, arch rise and all moulding depths are estimated.
+  function opening(mid:number,half:number,sill:number,head:number,leaves:number,
+                   depth=.126,jamb=.071,rise=.105) {
+    const seed=wood.seed;
+    wood.seed=13;
+    box(wood,mid-half,mid+half,-.008,.023,sill,head);
+    // IMG_3169. Keep the dark recess behind the slats but let each
+    // projecting leaf catch light on the outer stain.
+    wood.seed=12;
+    const step=2*half/leaves;
+    for(let k=0;k<leaves;k++) {
+      const a=mid-half+step*k+.004, b=a+step-.008;
+      patioLeaf(e,box,a,b,sill+.024,head-.004,.022,wood);
+      const rail=sill+(head-sill)*.426;
+      box(wood,a,b,.056,.069,rail,rail+.055);
+    }
+    wood.seed=seed;
+    reveal(mid,half,sill,head,depth,jamb,rise);
+    box(B.eaveClay,mid-half,mid+half,-.003,depth+.017,sill,sill+.026);
+  }
+  function reveal(mid:number,half:number,sill:number,head:number,depth:number,jamb:number,rise:number) {
+    for(const side of [-1,1]) {
+      const u=mid+side*(half+jamb/2);
+      box(plaster,u-jamb/2,u+jamb/2,-.01,depth,sill,head+.055);
+    }
+    const lower=(u:number)=>head-rise*((u-mid)/half)**2;
+    for(let k=0;k<20;k++) {
+      const a=mid-half+k*half/10,b=a+half/10;
+      plaster.quad(pt(b,depth,lower(b)),pt(a,depth,lower(a)),pt(a,depth,head+.055),pt(b,depth,head+.055));
+      plaster.quad(pt(b,depth,lower(b)),pt(b,0,lower(b)),pt(a,0,lower(a)),pt(a,depth,lower(a)));
+    }
+    course(mid,half,-.01,depth,head+.055,.006);
+  }
+  // IMG_3170 and gateway-patio-door-east in the detailed model. Two
+  // glazed leaves sit behind the folded louvres. Estimated 1.75 m clear
+  // opening and 0.15 m private step. Keep the intact wall behind the glass.
+  function gateEntrance(mid:number) {
+    const previous=wood.seed;
+    wood.seed=12;
+    const half=.875, sill=southPatioY+.15, head=sill+1.90, spring=head-.28;
+    const outside=1.25, tread=.965;
+    reveal(mid,half,sill,head,.218,outside-half,.28);
+    course(mid,outside,-.01,.218,head+.061,3.50-head-.061);
+    box(plaster,mid-tread+.01,mid+tread-.01,0,.34,southPatioY,sill-.03);
+    box(B.terra,mid-tread,mid+tread,-.005,.365,sill-.03,sill);
+    B.terra.quad(pt(mid-tread,.34,sill-.03),pt(mid-tread,.365,sill-.03),
+                 pt(mid+tread,.365,sill-.03),pt(mid+tread,.34,sill-.03));
+    box(wood,mid-half,mid+half,-.008,.031,sill,head);
+    box(wood,mid-.027,mid+.027,.03,.066,sill,head);
+    for(const side of [-1,1]) {
+      const u=mid+side*half/2;
+      const foot=mid+side*(outside+tread)/2, w=(outside-tread)/2;
+      box(plaster,foot-w,foot+w,-.01,.218,southPatioY,sill);
+      const pane=half/2-.08;
+      box(B.glass,u-pane,u+pane,.029,.037,sill+.21,spring-.09);
+      for(const edge of [u-pane,u+pane])
+        box(wood,edge-.013,edge+.013,.031,.052,sill+.21,spring-.09);
+      for(const h of [sill+.21,spring-.09])
+        box(wood,u-pane-.013,u+pane+.013,.031,.052,h-.013,h+.013);
+      // Bifold stacks stay inboard of the lanterns and the vine on the
+      // right pier. Both leaves clear the arched soffit and the stone.
+      const point=(offset:number,d:number):P2=>{
+        const [x,,z]=pt(mid+side*offset,d,0);
+        return [x,z];
+      };
+      const hinge=point(.842,.084), inner=point(.653,.095);
+      const outerFold=point(.799,.513), innerFold=point(.747,.513);
+      for(const [a,b] of [[hinge,outerFold],[innerFold,inner]]) {
+        const frame=galleryFrame(a,b,e.H), panel=edgeBox(frame);
+        patioLeaf(frame,panel,.005,frame.len-.005,sill+.028,spring-.014,-.017,wood);
+        panel(wood,.005,frame.len-.005,-.023,.023,sill+.719,sill+.781);
+      }
+      for(const y of [sill+.18,spring-.25]) {
+        const [x,z]=point(.773,.513);
+        B.ironB.obox(x,z,e.d[0],e.d[1],.075,.036,y,y+.086);
+        B.ironB.obox(hinge[0],hinge[1],e.d[0],e.d[1],.074,.034,y,y+.086);
+      }
+    }
+    wood.seed=previous;
+  }
+  // Unlit white sconces on either side of the two large doors. Avoid
+  // introducing extra light sources on the public approach.
+  function lamp(u:number,d:number) {
+    box(plaster,u-.037,u+.037,d-.008,d+.105,2.12,2.19);
+    box(B.ironB,u-.066,u+.066,d+.083,d+.161,2.036,2.28);
+    for(const dx of [-.073,0,.073])
+      box(plaster,u+dx-.012,u+dx+.012,d+.076,d+.168,2.03,2.29);
+    for(const y of [1.996,2.29]) {
+      course(u,.098,d+.053,d+.195,y,.034);
+      course(u,.057,d+.072,d+.176,y+(y<2?-.032:.034),.032);
+    }
+  }
+  return {course,opening,lamp,gateEntrance};
+}
+
+function stationFacade(B:Builders,e:EdgeInfo,bay:number) {
+  const {opening,course,lamp,gateEntrance}=stationJoinery(B,e);
+  const mid=e.len/2;
+  if(bay===25) {
+    // IMG_3167 x500–589 and IMG_3170. The portal steps out from the
+    // wall, carrying two string courses and a pedimented upper opening.
+    gateEntrance(mid);
+    for(const side of [-1,1]) lamp(mid+side*1.08,.218);
+    course(mid,1.295,-.01,.26,3.50,.054);
+    course(mid,1.32,-.01,.30,3.554,.055);
+    course(mid,1.294,-.01,.273,3.609,.104);
+    course(mid,1.35,-.01,.32,3.713,.066);
+    course(mid,1.269,-.01,.247,3.779,.327);
+    course(mid,1.34,-.01,.34,4.106,.066);
+    opening(mid,.454,4.172,5.37,2,.158,.086,.13);
+    course(mid,.54,-.01,.158,5.431,.28);
+    course(mid,.593,-.01,.201,5.711,.072);
+    course(mid,.489,-.01,.155,5.885,.049,.085);
+    course(mid,.527,-.01,.181,5.93,.044,.099);
+  } else if(bay===24) {
+    // IMG_3169. Four lower leaves, curved stepped hood and two separate
+    // upper shutter pairs divided by a white pilaster.
+    opening(mid,.834,southPatioY,2.60,4,.129,.151,.115);
+    for(const side of [-1,1]) {
+      lamp(mid+side*1.396,0);
+      opening(mid+side*.524,.445,4.09,5.39,2,.115,.068,.113);
+    }
+    course(mid,.985,-.01,.129,2.661,.156);
+    course(mid,1.012,-.01,.155,2.917,.047,.139);
+    course(mid,1.052,-.01,.186,2.964,.055,.15);
+    course(mid,1.096,-.01,.231,3.019,.052,.162);
+    course(mid,.085,0,.142,4.09,1.184);
+    course(mid,.11,0,.159,5.274,.05);
+  } else {
+    // Pair of tall doors under the tiled gallery in IMG_3167.
+    for(const side of [-1,1]) opening(mid+side*.86,.43,southPatioY,2.62,2);
+    course(mid,mid+.036,-.016,.182,3.043,.062);
+    course(mid,mid+.016,-.016,.128,3.105,.098);
+    for(const u of [.126,mid,e.len-.126]) {
+      const box=edgeBox(e);
+      box(B.timberDark,u-.038,u+.038,0,.058,2.34,3.043);
+      box(B.timberDark,u-.038,u+.038,.058,.189,2.969,3.043);
+    }
+  }
+}
+
+function stationGallery(B:Builders,H:number) {
+  const floor=stationFloor;
+  // IMG_3167 x868–1072, y4–46. Estimate the rise from the visible tile
+  // band and poolside sightline. Carry the wall up to seal the high end.
+  const canopy={rise:1.17,courses:7};
+  for(let i=0;i<stationUpper.length-1;i++) {
+    const wallTop=i===1 ? Math.max(H,floor+2.22+canopy.rise+.105-.55) : H;
+    const e=galleryFrame(stationUpper[i],stationUpper[i+1],wallTop);
+    const {p,q}=e;
+    B.painted.quad([q[0],floor,q[1]],[p[0],floor,p[1]],[p[0],H,p[1]],[q[0],H,q[1]]);
+    if(wallTop>H) edgeBox(e)(B.stucco,-.02,e.len+.02,-.22,0,H,wallTop);
+    parapet(B,e);
+  }
+  const e=galleryFrame(stationUpper[1],stationUpper[2],H);
+  const {opening}=stationJoinery(B,e);
+  B.terra.horizontal([...stationAnnexe,...stationUpper.slice(1,-1).reverse()],floor);
+  for(const mid of [.738,1.934,3.13]) opening(mid,.443,floor,floor+2.055,2,.099,.052);
+  // IMG_3167 x868–1072. The recess behind the front of the gallery
+  // measures 2.02 m between registry edges. Rail setback is provisional.
+  galleryTimber(B,e,floor,[.14,1.336,2.532,3.728],1.922,.044,canopy);
+}
+
+function westIronBay(e:Pick<EdgeInfo,"p"|"q">) {
+  return e.p[0]===-189.03 && e.p[1]===12.63 && e.q[0]===-191.57 && e.q[1]===14.07;
+}
+
+// IMG_2204 x470–612 and IMG_2206 x1202–1355, facade_kit part5
+// edge 37. Centre the closed lower shutters under the existing ironwork.
+// The four leaves, head rise and projection depth are estimates.
+function westIronGround(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
+  const floor=westPatioY, crown=2.91, half=.715, outer=.935;
+  const point=(u:number,d:number,y:number):[number,number,number]=>
+    [e.p[0]+e.d[0]*(mid+u)+e.n[0]*d,y,e.p[1]+e.d[1]*(mid+u)+e.n[1]*d];
+  const seed=B.timberDark.seed;
+  B.timberDark.seed=11;
+  box(B.timberDark,mid-half,mid+half,-.006,.028,floor,crown);
+  B.timberDark.seed=10;
+  for(let i=0;i<4;i++) {
+    const u=mid-half+i*half/2;
+    shutter(B,box,u+.004,u+half/2-.004,floor+.018,crown-.004,.026,B.timberDark);
+    box(B.timberDark,u+.004,u+half/2-.004,.059,.069,floor+.86,floor+.917);
+  }
+  B.timberDark.seed=seed;
+  for(const sign of [-1,1]) {
+    const a=mid+sign*half, b=mid+sign*outer;
+    box(B.painted,Math.min(a,b),Math.max(a,b),-.006,.345,floor,3);
+  }
+  const arc=(u:number)=>crown-.10*(u/half)**2;
+  for(let i=0;i<16;i++) {
+    const a=half*(i/8-1), b=half*((i+1)/8-1);
+    const va=arc(a), vb=arc(b);
+    B.painted.quad(point(b,.345,vb),point(a,.345,va),point(a,.345,3),point(b,.345,3));
+    B.painted.quad(point(b,.345,vb),point(b,0,vb),point(a,0,va),point(a,.345,va));
+  }
+  // Close the overhang below the existing joists and step its front
+  // fascia beyond their tips. The private wall behind remains intact.
+  const band=(w:number,d:number,y:number,top:number)=>{
+    box(B.painted,mid-w,mid+w,0,d,y,top);
+    B.painted.quad(point(-w,0,y),point(-w,d,y),point(w,d,y),point(w,0,y));
+  };
+  band(1.04,.915,3,3.105);
+  band(1.165,1.018,3.105,3.18);
+}
+
+function westStairFinish(B: Builders, e: EdgeInfo, box: Box6, mid:number) {
+  if(!westIronBay(e)) return;
+  const sill=3.4, head=5.45;
+  box(B.timberDark,mid-.424,mid+.424,.016,.039,sill,head);
+  for(const side of [-1,1]) {
+    const u=mid+side*.212;
+    shutter(B,box,u-.206,u+.206,sill+.008,head-.006,.038,B.timberDark);
+    box(B.timberDark,u-.204,u+.204,.071,.081,sill+1.29,sill+1.35);
+  }
+  // A shallow applied arch masks the top corners of the shutter.
+  const point=(u:number,y:number,d:number):[number,number,number]=>
+    [e.p[0]+e.d[0]*(mid+u)+e.n[0]*d,y,e.p[1]+e.d[1]*(mid+u)+e.n[1]*d];
+  const arc=(u:number)=>head-.092*(u/.425)**2;
+  for(let i=0;i<13;i++) {
+    const a=.85*(i/13-.5), b=.85*((i+1)/13-.5);
+    const va=arc(a), vb=arc(b);
+    B.painted.quad(point(b,vb,.17),point(a,va,.17),point(a,head,.17),point(b,head,.17));
+    B.painted.quad(point(b,vb,.17),point(b,vb,0),point(a,va,0),point(a,va,.17));
+  }
+  // IMG_2206 x1260–1321. Step the two projecting plaster bands
+  // off the existing window head. The tapered shoulder is estimated.
+  const course=(w:number,d:number,low:number,high:number)=>{
+    box(B.painted,mid-w,mid+w,0,d,low,high);
+    B.painted.quad(point(-w,low,0),point(-w,low,d),point(w,low,d),point(w,low,0));
+  };
+  course(.61,.25,head+.17,head+.228);
+  course(.533,.182,head+.228,head+.352);
+  course(.688,.32,head+.352,head+.422);
+  const shoulder=(w:number,d:number,y:number)=>
+    [point(-w,y,0),point(w,y,0),point(w,y,d),point(-w,y,d)];
+  const bottom=shoulder(.56,.226,head+.422);
+  const top=shoulder(.406,.136,head+.623);
+  for(let i=1;i<4;i++){
+    const j=(i+1)%4;
+    B.painted.quad(bottom[i],bottom[j],top[j],top[i]);
+  }
+  B.painted.quad(top[0],top[1],top[2],top[3]);
+  box(B.painted,mid-.95,mid+.95,.938,.982,3.18,3.276);
+  for(let j=1;j<=13;j+=2) westLozenge(e,mid-.91+j*.12,3.755,.91);
+}
+
+function blueFront(B: Builders, e: EdgeInfo) {
+  const aw = poolFronts.awnings.find(a => a.id === "np-awning-blue-stripes")!;
+  const box = edgeBox(e);
+  // Retain the generated centreline and the registry wall behind the
+  // closed shutters. The photographed upper bank spans 75 of 164 px.
+  const mid = e.len/2, half = e.len*75/328;
+  const point = (u:number, out:number, y:number): [number,number,number] =>
+    [e.p[0]+e.d[0]*u+e.n[0]*out, y, e.p[1]+e.d[1]*u+e.n[1]*out];
+  // Keep the shutter feet on the transferred private floor. Use the
+  // local rise for the entire fitting, including its shade and rail.
+  const base = westPatioY;
+  const high = base+aw.height+aw.drop;
+  const sill = high+.17, head = Math.min(e.H-.35,5.54);
+  for(const [bottom,top] of [[base,high-.44],[sill,head]]) {
+    box(B.timberDark,mid-half,mid+half,-.01,.024,bottom,top+.105);
+    for(let i=0;i<4;i++) {
+      const u = mid-half+i*half/2;
+      shutter(B,box,u+.005,u+half/2-.005,bottom,top,.022);
+    }
+    for(const s of [-1,1]){
+      const u = mid+s*(half+.105);
+      box(B.painted,u-.105,u+.105,-.01,.155,bottom,top+.12);
+    }
+    // Shallow segmental plaster head. The projecting lip, 95 mm
+    // crown rise, louvre sizes and reveal depths are cosmetic estimates.
+    const w = half+.21;
+    const arc = (u:number) => top+.095*(1-((u-mid)/w)**2);
+    // IMG_2204 x665–779. The upper moulding throws a deep shadow
+    // over the round head. Preserve the shallower head under canvas.
+    const lip=bottom===sill ? .32 : .21;
+    const rise=bottom===sill ? .224 : .20;
+    for(let i=0;i<16;i++){
+      const a = mid-w+i*w/8, b = a+w/8;
+      const va = arc(a), vb = arc(b);
+      const p = B.painted;
+      p.quad(point(b,.16,vb),point(a,.16,va),point(a,.16,va+.15),point(b,.16,vb+.15));
+      p.quad(point(b,.16,vb),point(b,0,vb),point(a,0,va),point(a,.16,va));
+      p.quad(point(b,lip,vb+.15),point(a,lip,va+.15),point(a,lip,va+rise),point(b,lip,vb+rise));
+      p.quad(point(b,lip,vb+rise),point(a,lip,va+rise),point(a,0,va+rise),point(b,0,vb+rise));
+      p.quad(point(b,lip,vb+.15),point(b,.16,vb+.15),point(a,.16,va+.15),point(a,lip,va+.15));
+    }
+    for(const s of [-1,1]){
+      const u=mid+s*w;
+      if (bottom===sill) {
+        const end=(depth:number,y0:number,y1:number)=>{
+          const [a,b]=s>0 ? [0,depth] : [depth,0];
+          B.painted.quad(point(u,a,y0),point(u,b,y0),point(u,b,y1),point(u,a,y1));
+        };
+        end(.16,top,top+.15);
+        end(lip,top+.15,top+rise);
+      } else box(B.painted,u-.006,u+.006,0,.21,top,top+.2);
+    }
+  }
+  box(B.painted,mid-half-.26,mid+half+.26,-.01,.275,sill-.1,sill);
+  for(const y of [sill+.06,sill+.76]){
+    box(B.ironB,mid-half-.08,mid+half+.08,.215,.242,y,y+.026);
+    for(const s of [-1,1]){
+      const u=mid+s*(half+.07);
+      box(B.ironB,u-.012,u+.012,.14,.24,y,y+.026);
+    }
+  }
+  for(let i=-8;i<=8;i++){
+    const u=mid+i*half/8;
+    box(B.ironB,u-.009,u+.009,.219,.237,sill,sill+.78);
+    if(i%2===0 && Math.abs(i)<8) westLozenge(e,u,sill+.39,.228);
+  }
+}
+
+// IMG_2204 x835–922. Keep Inspect's endpoint, span, depth, spring and
+// post centres. Pilot ground is at zero below both feet. The 74 mm
+// section is provisional (90 mm enters the north terrace end by 5 mm).
+function northAlleyCanopy(B: Builders) {
+  const a = poolFronts.arches.find(f=>f.id==="np-alley-arch")!;
+  const [x,z] = a.from, [bx,bz] = a.to;
+  const span = Math.hypot(bx-x,bz-z), half = span/2, depth = a.depth/2;
+  const dx = (bx-x)/span, dz = (bz-z)/span;
+  const radius = (half*half+a.rise*a.rise)/(2*a.rise);
+  const crown = (u:number) => a.height+a.rise-radius+Math.sqrt(radius*radius-u*u);
+  // Scribe the rear corner to the measured registry return from
+  // (-181.78,8.14) to (-184.11,4.20), leaving a 2 mm horizontal joint.
+  const slope = (dx*(-184.11-bx)+dz*(4.20-bz))/(-dz*(-184.11-bx)+dx*(4.20-bz));
+  const back = (u:number) => Math.max(-depth,(u-half+.002)/slope);
+  const p = (u:number,v:number,y:number):[number,number,number] =>
+    [x+dx*(u+half)-dz*v,y,z+dz*(u+half)+dx*v];
+  // White curved sheet, estimated 40 mm thick. Close the fascia,
+  // soffit and ends. Cut post heads to bear against the lower curve.
+  const m = B.painted;
+  const section = (u:number) => [
+    p(u,back(u),crown(u)),p(u,depth,crown(u)),
+    p(u,depth,crown(u)-.04),p(u,back(u),crown(u)-.04),
+  ];
+  const stations = Array.from({length:33},(_,i)=>span*i/32-half);
+  stations.push(half-.002-depth*slope);
+  stations.sort((a,b)=>a-b);
+  let left = section(-half);
+  m.quad(left[3],left[2],left[1],left[0]);
+  for (const u of stations.slice(1)) {
+    const right = section(u);
+    for (let j=0;j<4;j++) {
+      const k=(j+1)%4;
+      m.quad(left[j],left[k],right[k],right[j]);
+    }
+    left=right;
+  }
+  m.quad(left[0],left[1],left[2],left[3]);
+  for (const side of [-1,1]) {
+    const mid=side*(half-.05), h=.037;
+    const ring=[[-h,-h],[-h,h],[h,h],[h,-h]];
+    const foot=ring.map(([u,v])=>p(mid+u,v,-.03));
+    const head=ring.map(([u,v])=>p(mid+u,v,crown(mid+u)-.035));
+    for (let j=0;j<4;j++) {
+      const k=(j+1)%4;
+      m.quad(foot[j],foot[k],head[k],head[j]);
+    }
+    m.quad(head[0],head[1],head[2],head[3]);
+  }
+}
+
+function northPoolShade(B: Builders, blue = false): MeshBuilder {
+  const id = blue ? "np-awning-blue-stripes" : "np-awning-grey";
+  const shade = poolFronts.awnings.find(a => a.id === id)!;
+  const [a,b] = shade.wall;
+  const width = Math.hypot(b[0]-a[0], b[1]-a[1]);
+  const d: P2 = [(b[0]-a[0])/width, (b[1]-a[1])/width];
+  const n = shade.out as P2;
+  const box = edgeBox({p:a as P2, d, n});
+  // Grey fitting sampled at wall midpoint + 0.5 m out in the master model.
+  // siteY + raisedTerraceGroundOffset = 1.22 m, North Pool datum 0.82 m.
+  // o12 is only 2.313 m from this wall. The nearest branch projects
+  // 1.959 m, leaving 101 mm at the front bar with the shade retracted.
+  // Keep the cassette fixed and follow the model's fabric pitch.
+  const extension = blue ? shade.depth : Math.min(1.85,shade.depth);
+  const high = (blue ? westPatioY : 1.22 - .82) + shade.height + shade.drop;
+  const low = high - shade.drop * extension / shade.depth;
+  const fabric = new MeshBuilder();
+  const point = (u:number, out:number, y:number): [number,number,number] =>
+    [a[0]+d[0]*u+n[0]*out, y, a[1]+d[1]*u+n[1]*out];
+  const l = point(0,extension,low), r = point(width,extension,low);
+  fabric.quad(l,r,point(width,0,high),point(0,0,high));
+  fabric.quad(point(0,extension,low-.22),point(width,extension,low-.22),r,l);
+  // The 60 × 80 mm front bar matches Inspect. Rear cassette and
+  // folding arm thicknesses are provisional, seated into the wall.
+  box(B.painted,0,width,-.018,.065,high-.055,high+.028);
+  box(B.painted,0,width,extension-.072,extension+.008,low-.04,low+.02);
+  for (const u of [.06,width-.06]) {
+    box(B.ironB,u-.014,u+.014,-.01,.046,low-.04,high);
+    box(B.ironB,u-.014,u+.014,.045,extension-.06,low-.035,low-.008);
+  }
+  return fabric;
+}
+
+// IMG_2205 x455–534. Closed shutters with the slats turned down
+// towards the patio. Keep both banks within the old 35 mm frame depth.
+// Short ends seat 4 mm into each stile. The tilt and pitch are estimates.
+function patioLeaf(e: EdgeInfo, box: Box6, a:number, b:number,
+                   base:number, top:number, depth:number, wood:MeshBuilder) {
+  for(const u of [a,b-.05])
+    box(wood,u,u+.05,depth,depth+.035,base,top);
+  for(const y of [base,top-.06])
+    box(wood,a+.05,b-.05,depth,depth+.035,y,y+.06);
+  const forward = e.d[0]*e.n[1]-e.d[1]*e.n[0] > 0;
+  const low=a+.046, high=b-.046;
+  const p=(u:number,d:number,y:number):[number,number,number]=>[
+    e.p[0]+u*e.d[0]+(depth+d)*e.n[0], y, e.p[1]+u*e.d[1]+(depth+d)*e.n[1]];
+  const count=Math.round((top-base-.12)/.055);
+  const pitch=(top-base-.12)/count;
+  const stain=wood.seed;
+  // Tag only the inclined blades on the gate patio, leaving frames
+  // and the other houses' existing finishes intact.
+  if(stain===12) wood.seed=14;
+  for(let k=0;k<count;k++) {
+    const y=base+.06+k*pitch;
+    const section=[[.033,y],[.011,y+pitch],[.002,y+pitch],[.024,y]];
+    for(let j=0;j<4;j++) {
+      const [d0,y0]=section[j], [d1,y1]=section[(j+1)%4];
+      const l=forward?low:high, r=forward?high:low;
+      wood.quad(p(l,d0,y0),p(r,d0,y0),p(r,d1,y1),p(l,d1,y1));
+    }
+  }
+  wood.seed=stain;
+}
+
+// IMG_2205 x463–555 and IMG_2204 x1140–1232. A dark vertical
+// surface behind folded wood is visible either side of the pollard.
+// Use the existing cassette centre and a fraction of its span. Keep
+// the wall intact and the backing opaque until a second station can
+// distinguish shutter, glazing and the depth of the shaded bay.
+function diningScreen(B: Builders, e: EdgeInfo, box: Box6) {
+  const [a,b] = poolFronts.awnings.find(f=>f.id==="np-awning-grey")!.wall;
+  const u = ((a[0]+b[0])*.5-e.p[0])*e.d[0] + ((a[1]+b[1])*.5-e.p[1])*e.d[1];
+  const half = Math.hypot(a[0]-b[0],a[1]-b[1])*.30;
+  const base = northPatioY, top = base+2.21;
+  box(B.glass,u-half,u+half,-.01,.012,base,top);
+  box(B.timberDark,u-.028,u+.028,.008,.052,base,top);
+  box(B.timberDark,u-half,u+half,.008,.05,base,base+.095);
+  box(B.timberDark,u-half,u+half,.008,.05,top-.074,top);
+  box(B.painted,u-half-.08,u+half+.08,-.008,.135,base,base+.031);
+  box(B.painted,u-half-.08,u+half+.08,-.008,.118,top,top+.093);
+  for (const side of [-1,1]) {
+    const jamb = u+side*half;
+    box(B.timberDark,jamb-.04,jamb+.04,-.008,.077,base+.03,top);
+    // Two narrow stepped beads around the dark backing catch sky
+    // light independently of the opaque shaded field.
+    const inner=jamb-side*.05;
+    box(B.timber,inner-.012,inner+.012,.01,.038,base+.095,top-.074);
+    box(B.timberDark,inner-.009,inner+.009,.037,.048,base+.095,top-.074);
+    const leaf = jamb+side*.23;
+    box(B.timberDark,leaf-.184,leaf+.184,-.008,.023,base+.05,top-.02);
+    patioLeaf(e,box,leaf-.184,leaf+.184,base+.05,top-.02,.022,B.timber);
+    for (const y of [base+.26,top-.26])
+      box(B.ironB,jamb-.054,jamb+.054,.036,.086,y,y+.047);
+  }
+}
+
+// IMG_2205 x250–393. Three projecting courses below the open bank
+// and a separate tapered cap above it. Include the undersides visible
+// from the apron. Keep the low edge clear of the parasol behind its hem.
+function parasolTrim(B: Builders, e: EdgeInfo, u: number, sill: number, head: number) {
+  const moulding = (profile: [number,number,number][]) => {
+    const rings = profile.map(([y,half,depth])=>{
+      const pt = (s:number,d:number): [number,number,number] =>
+        [e.p[0]+e.d[0]*(u+s)+e.n[0]*d,y,e.p[1]+e.d[1]*(u+s)+e.n[1]*d];
+      return [pt(half,depth),pt(-half,depth),pt(-half,-.008),pt(half,-.008)] as const;
+    });
+    const paint = B.painted;
+    const [a,b,c,d] = rings[0];
+    paint.quad(d,c,b,a);
+    for(let i=1;i<rings.length;i++) {
+      const low=rings[i-1], high=rings[i];
+      for(let j=0;j<3;j++) paint.quad(low[j],low[j+1],high[j+1],high[j]);
+    }
+    paint.quad(...rings[rings.length-1]);
+  };
+  moulding([
+    [sill-.45,1.18,.29],[sill-.405,1.18,.29],[sill-.37,1.105,.18],
+    [sill-.27,1.105,.18],[sill-.24,1.18,.295],[sill-.19,1.18,.295],
+    [sill-.16,1.105,.18],[sill-.095,1.105,.18],[sill-.035,1.21,.335],
+    [sill+.009,1.21,.335],
+  ]);
+  moulding([
+    [head+.17,.59,.108],[head+.29,.59,.108],[head+.34,.71,.285],
+    [head+.39,.71,.285],[head+.42,.60,.165],[head+.60,.43,.085],
+  ]);
+}
+
 /** Detail one lane-facing facade edge: ground-floor grilles and doors, upper shutters and balconies, lanterns. */
 function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[]): void {
   const box = edgeBox(e);
   const L = e.len;
   if (L < 1.4) return;
+  const mx = (e.p[0]+e.q[0])/2, mz = (e.p[1]+e.q[1])/2;
+  const noPorch = poolNoPorches.some(({box:[x0,z0,x1,z1], facing}) =>
+    mx >= x0 && mx <= x1 && mz >= z0 && mz <= z1 && facing[0]*e.n[0]+facing[1]*e.n[1] > .5);
   const bays = Math.max(1, Math.floor((L - 0.6) / 2.5));
   const step = L / bays;
   const twoStorey = e.H > 4.5;
   for (let b = 0; b < bays; b++) {
     const uc = step * (b + 0.5);
+    // IMG_2205. The vine climbs the solid pier at x415. Keep the
+    // existing outer centres and the random stream for later facades.
+    const north = greyShadeHost(e);
+    const upperBase = b===0 && north ? 3.62 : 3.4;
+    const annexe = westAnnexe(e);
+    const ironGround = e.kind==="pool" && westIronBay(e);
+    const undoGround = ((north && b===0) || annexe || ironGround)
+      ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),STAINS,IRON_SMOOTH]) : undefined;
     const r = rng();
     if (r < 0.42) {
       windowUnit(B, box, uc, 0.95, 0.85, 1.95);
@@ -741,9 +1606,24 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
       windowUnit(B, box, uc, 0.6, 1.25, 1.85);
       reja(B, box, uc, 0.6, 1.25, 1.85, 0.12);
     }
-    if (e.kind === "pool" && r < 0.78 && rng() < 0.6) awningOver(B, e, uc - Math.min(1.0, step * 0.42), uc + Math.min(1.0, step * 0.42), 2.45, 1.15);
+    // Keep every RNG draw so later windows, lamps and planting stay fixed.
+    // IMG_2204 and 2206 place the blue shade on the separate registered
+    // bay. The generated duplicate stood 813 mm above the landing.
+    // Consume the normal draw before excluding this one frontage.
+    if (e.kind === "pool" && r < 0.78 && rng() < 0.6 && !noPorch && !annexe) {
+      const radius = Math.min(1, step * .42);
+      awningOver(B, e, uc-radius, uc+radius, 2.45, 1.15);
+    }
+    if (undoGround) {
+      undoGround();
+      if (ironGround) westIronGround(B,e,box,uc);
+      else if (annexe) annexeShutters(B,e,box);
+      else diningScreen(B,e,box);
+    }
+    const undoUpper = north || annexe ? checkpoint([...Object.values(B).map((m:MeshBuilder)=>m.idx),STAINS,IRON_SMOOTH]) : undefined;
     if (twoStorey && e.kind === "pool" && rng() < 0.5) {
-      timberBalcony(B, e, uc, 3.3, Math.min(1.9, step * 0.8));
+      if (noPorch) windowUnit(B, box, uc, .85, upperBase, 5.45);
+      else timberBalcony(B, e, uc, 3.3, Math.min(1.9, step * 0.8));
     } else if (twoStorey) {
       const r2 = rng();
       if (r2 < 0.55) {
@@ -754,13 +1634,39 @@ function detailFacade(B: Builders, e: EdgeInfo, rng: Rng, lanterns: LanternSpot[
         shutterAjar(B, e, uc - 0.58, 0.46, 3.55, 4.85, Math.PI - a1, 1);
         shutterAjar(B, e, uc + 0.58, 0.46, 3.55, 4.85, a2, 1);
       } else if (r2 < 0.75) {
-        balcony(B, box, uc, 3.3);
+        if (noPorch) windowUnit(B, box, uc, .85, upperBase, 5.45);
+        else balcony(B, box, uc, 3.3);
       } else if (r2 < 0.85) {
         windowUnit(B, box, uc, 0.9, 3.55, 4.85);
         shutter(B, box, uc - 0.46, uc - 0.01, 3.56, 4.84, 0.06);
         shutter(B, box, uc + 0.01, uc + 0.46, 3.56, 4.84, 0.06);
       }
     }
+    undoUpper?.();
+    if (twoStorey && north && b!==1) {
+      // The closed bank covers about 78 px of this 355 px frontage.
+      // Retain the lower sill clearance above the cassette. Shutter
+      // rails and moulding profile are provisional, not new access.
+      const half = b===0 ? L*39/355 : .75;
+      const top = upperBase+1.24;
+      windowUnit(B,box,uc,half*2,upperBase,top);
+      for (const side of [-1,1]) {
+        if (b===0) {
+          for (const leaf of [0,1]) {
+            const a=uc+side*(leaf*half/2+.006), c=uc+side*((leaf+1)*half/2-.006);
+            patioLeaf(e,box,Math.min(a,c),Math.max(a,c),upperBase+.012,top-.005,.026,B.timberDark);
+          }
+          const jamb=uc+side*half;
+          box(B.timberDark,Math.min(uc,jamb),Math.max(uc,jamb),.056,.071,upperBase+.58,upperBase+.64);
+        } else {
+          const a=uc+side*(half+.12), c=a+side*.32;
+          box(B.timberDark,Math.min(a,c),Math.max(a,c),-.005,.012,upperBase,top);
+          shutter(B,box,Math.min(a,c),Math.max(a,c),upperBase,top,.012,B.timberDark);
+        }
+      }
+      if (b===2) parasolTrim(B,e,uc,upperBase,top);
+    }
+    if (twoStorey && e.kind==="pool") westStairFinish(B,e,box,uc);
     if (b % 3 === 1 && rng() < 0.7) carriageLantern(B, box, Math.min(L - 0.3, uc + step * 0.5), 2.25, lanterns, e);
   }
   // downpipes at the ends of longer fronts
@@ -829,13 +1735,13 @@ function eave(B: Builders, e: EdgeInfo, depth = 1.0): void {
   }
 }
 
-/** Wall with a round-arched opening, extruded thick along the frame axis starting at along = a. */
-export function archWall(f: Frame, a: number, halfW: number, y0: number, y1: number, open: number, spring: number, thick: number): THREE.BufferGeometry {
+/** Wall with an arched opening (semicircular by default), extruded thick along the frame axis starting at along = a. */
+export function archWall(f: Frame, a: number, halfW: number, y0: number, y1: number, open: number, spring: number, thick: number, rise = open): THREE.BufferGeometry {
   const s = new THREE.Shape();
   s.moveTo(-halfW, y0);
   s.lineTo(-open, y0);
   s.lineTo(-open, spring);
-  s.absarc(0, spring, open, Math.PI, 0, true);
+  s.absellipse(0, spring, open, rise, Math.PI, 0, true);
   s.lineTo(open, y0);
   s.lineTo(halfW, y0);
   s.lineTo(halfW, y1);
@@ -925,10 +1831,26 @@ export function buildArchitecture(M: Mats): Architecture {
       const want = i === 0 ? area > 0 : area < 0;
       return want ? ring : ring.slice().reverse();
     });
+    const outerRing=rings[0];
+    const start=outerRing.findIndex(p=>sameCorner(p,galleryWall[0]));
+    const gallery=start>=0 && [...annexeFront,galleryWall[3]].every((p,i)=>
+      sameCorner(p,outerRing[(start+i)%outerRing.length]));
+    if(gallery) westGallery(B,H);
+    // Require the complete stepped annexe to survive the clearance cuts.
+    // Its back wall comes from the original upper registry part.
+    const stationStart=outerRing.findIndex(p=>sameCorner(p,stationAnnexe[0]));
+    const station=stationStart>=0 && stationAnnexe.every((p,i)=>
+      sameCorner(p,outerRing[(stationStart+i)%outerRing.length]));
+    if(station) stationGallery(B,H);
     for (const ring of rings) {
       for (let i = 0; i < ring.length; i++) {
+        const belowGallery=gallery && ring===outerRing && (i-start+ring.length)%ring.length<annexeFront.length;
         const p = ring[i];
         const q = ring[(i + 1) % ring.length];
+        const belowStation=station && ring===outerRing && (i-stationStart+ring.length)%ring.length<3;
+        const stationBay=belowStation && sameCorner(p,stationAnnexe[1]) ? 1
+          : [24,25].find(k=>sameCorner(p,stationRow[k]) && sameCorner(q,stationRow[k+1]));
+        const wallTop=belowStation ? stationFloor : belowGallery ? gallerySoffit : H;
         const dx = q[0] - p[0];
         const dz = q[1] - p[1];
         const len = Math.hypot(dx, dz);
@@ -937,10 +1859,13 @@ export function buildArchitecture(M: Mats): Architecture {
         const n: P2 = [d[1], -d[0]];
         // wall faces outward along n
         const [chain, cross] = toLocal(evaAxis,(p[0]+q[0])/2,(p[1]+q[1])/2);
-        const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
+        // The south terrace walls are clean whitewash, without the
+        // generator's two horizontal bands of imaginary sill runoff.
+        const finish = belowStation || stationBay ? B.painted
+          : chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
         const upper = gardenUpper(p,q);
         if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
-        else finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
+        else finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], wallTop, p[1]], [q[0], wallTop, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
@@ -968,7 +1893,7 @@ export function buildArchitecture(M: Mats): Architecture {
         // Keep procedural candidates in their original order for B0's seeded
         // foliage stream. Discard only the geometry covered by the W1 front.
         const w1Replaced = replaceFront(mx,mz);
-        const undo = w1Replaced ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
+        const undo = w1Replaced || stationBay ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
           IRON_SMOOTH,TILE_MOUTHS,lanterns,STAINS]) : undefined;
         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
         // how deep the house runs behind this wall (for the roof pitch)
@@ -987,14 +1912,29 @@ export function buildArchitecture(M: Mats): Architecture {
           for (const r of RECTS) if (inRect(r, ox, oz, 0.6)) open = false;
           if (open) detailBack(B, e, mulberry32(hashString("b" + p[0].toFixed(2) + "," + p[1].toFixed(2))));
         }
-        if (kind === "lane" || kind === "pool") {
+        if (blueBay(e)) {
+          blueFront(B,e);
+          climbers.push({p,q,n,top:Math.min(H,3.2)});
+        } else if (kind === "lane" || kind === "pool") {
           const rng = mulberry32(hashString(p[0].toFixed(2) + "," + p[1].toFixed(2)));
           detailFacade(B, e, rng, lanterns);
-          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2) });
+          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), shadeHost: greyShadeHost(e) });
         }
-        if (i < 0 || ring !== rings[0]) {
+        if (belowStation || stationBay) {
+          // Keep the normal RNG sequence and the climber slots. Only
+          // discard the placeholder openings, lamps, sills and eaves.
+          undo?.();
+          if(stationBay) stationFacade(B,e,stationBay);
+          if(!belowStation) parapet(B,e);
+          continue;
+        }
+        if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
-        } else if (pitched || kind === "lane" || kind === "pool") {
+        } else if (greyShadeHost(e) || westParapet(e) || westIronBay(e)
+          // IMG_3169. Carry the flat parapet back to the first bend
+          // beside the gate. A projecting gable crossed the pediment.
+          || (sameCorner(p,stationRow[26]) && sameCorner(q,stationRow[27]))) parapet(B,e);
+        else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
         } else if (upper === "loggia") gardenLoggia(B, e);
         else if (len > 0.3) parapet(B, e);
@@ -1010,7 +1950,11 @@ export function buildArchitecture(M: Mats): Architecture {
     }
     // roof cap
     try {
-      B.painted.horizontal(rings[0], H, true, undefined, rings.slice(1));
+      const cap=gallery ? galleryWall.slice(0,3)
+        .concat([...outerRing.slice(start), ...outerRing.slice(0,start)].slice(annexeFront.length))
+        : station ? stationUpper.concat([...outerRing.slice(stationStart), ...outerRing.slice(0,stationStart)].slice(stationAnnexe.length))
+        : outerRing;
+      B.painted.horizontal(cap, H, true, undefined, rings.slice(1));
     } catch {
       /* degenerate */
     }
@@ -1056,26 +2000,43 @@ export function buildArchitecture(M: Mats): Architecture {
     const p01 = toWorld(W, 0, c1);
     const p10 = toWorld(W, rampLength, c0);
     const p11 = toWorld(W, rampLength, c1);
+    // Close the 5 mm leading edge of the mat against the lane.
+    B.rubber.quad([p00[0], 0, p00[1]], [p01[0], 0, p01[1]],
+      [p01[0], 0.005, p01[1]], [p00[0], 0.005, p00[1]]);
     B.rubber.quad([p00[0], 0.005, p00[1]], [p01[0], 0.005, p01[1]], [p11[0], WALK_FLOOR, p11[1]], [p10[0], WALK_FLOOR, p10[1]]);
     B.painted.quad([p00[0], 0, p00[1]], [p10[0], 0, p10[1]], [p10[0], WALK_FLOOR, p10[1]], [p00[0], 0.005, p00[1]]);
   }
   // east portal arch and the facade over it, west arch to the court
   const archGeoms: THREE.BufferGeometry[] = [];
-  archGeoms.push(archWall(W, -0.3, WALK_HW + 0.3, 0, top, WALK_HW - 0.05, 1.72, 0.3));
+  const eastHalf = WALK_HW - .05;
+  archGeoms.push(archWall(W, -.3, WALK_HW + .3, 0, top, eastHalf, 1.72, .3, eastHalf * ELENA_EAST_RISE_SCALE));
   archGeoms.push(archWall(W, wl - 0.3, WALK_HW + 0.3, WALK_FLOOR - 0.01, top, 1.15, WALK_FLOOR + 1.42, 0.32));
-  // projecting plaster band at the springing of the west arch (IMG_2520), both faces, plus the impost returns
-  for (const [a0, a1] of [[wl - 0.36, wl - 0.3], [wl + 0.02, wl + 0.08]] as const) {
-    for (const side of [-1, 1]) {
-      // Both impost bands face outwards, including the underside seen looking up.
-      const c0 = side < 0 ? -WALK_HW : 1.15;
-      const c1 = side < 0 ? -1.15 : WALK_HW;
-      fbox(B.painted, W, a0, a1, c0, c1, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
-      B.painted.horizontal(rectRing(W, a0, a1, c0, c1), WALK_FLOOR + 1.37, false);
+  const paintedArches = new Set(archGeoms);
+  // IMG_2520 and 2202. One closed plaster band around each west
+  // jamb, including the underside visible from the pots. Wind the
+  // outline counterclockwise in WALK and bury the ends 4 mm.
+  const band = (outline:P2[],y:number) => {
+    const ring = outline.map(([a,c])=>toWorld(W,a,c));
+    B.painted.horizontal(ring,y,false);
+    B.painted.horizontal(ring,y+.08);
+    for(let i=0;i<ring.length;i++){
+      const [x,z]=ring[i], [u,v]=ring[(i+1)%ring.length];
+      B.painted.quad([u,y,v],[x,y,z],[x,y+.08,z],[u,y+.08,v]);
     }
+  };
+  for (const side of [-1,1]) {
+    const outer = WALK_HW+.004, rear = WALK_COURT.hw+.004;
+    const profile:P2[] = [
+      [wl-.36,1.11],[wl+.08,1.11],[wl+.08,rear],[wl+.016,rear],
+      [wl+.016,1.154],[wl-.296,1.154],[wl-.296,outer],[wl-.36,outer],
+    ];
+    if (side<0) profile.reverse();
+    band(profile.map(([a,c])=>[a,c*side]),WALK_FLOOR+1.37);
   }
-  for (const s of [-1, 1]) fbox(B.painted, W, wl - 0.36, wl + 0.08, s * 1.15 - 0.04, s * 1.15 + 0.04, WALK_FLOOR + 1.37, WALK_FLOOR + 1.45);
-  // plaster band at the east portal springing
-  for (const s of [-1, 1]) fbox(B.painted, W, -0.36, -0.28, s * (WALK_HW - 0.05), s * (WALK_HW + 0.3), 1.67, 1.75);
+  // The north spring band wraps the arch in addElenaRepairs. On the
+  // south, taper the hidden end slightly to clear both pier faces.
+  band([[-.36,-WALK_HW-.3],[-.28,-WALK_HW-.296],
+    [-.28,-WALK_HW+.046],[-.36,-WALK_HW+.05]],1.67);
   // court walls and the gates 36 / 34
   const ct = WALK_COURT;
   fbox(B.stucco, W, ct.a0, ct.a1 + 0.3, -ct.hw - 0.3, -ct.hw, 0, 3.4);
@@ -1400,7 +2361,19 @@ export function buildArchitecture(M: Mats): Architecture {
     const start = bays[0] - half, endBay = bays[1] + half;
     for (const [lo, hi] of [[0, start], [bays[0] + half, left - 0.1], [right + 0.1, bays[1] - half],
         [endBay, win - 0.44], [win + 0.44, wl]]) {
-      box(B.painted, lo, hi, -BAY_DEPTH - 0.06, 0, -WALK_FLOOR, 2.65);
+      if (side < 0 && lo === 0) {
+        // IMG_2459, 2203 and 2538. The first tread runs up to the solid
+        // pier. Above the second a white cheek carries a plain clay strip
+        // flush with the hall floor. Recess into the plaster, keeping the
+        // stair width, wall backing and entrance jamb. Dimensions provisional.
+        const pier = risers[1], jamb = hi-.16, inset = .18;
+        const back = -BAY_DEPTH-.06;
+        box(B.painted, lo, pier, back, 0, -WALK_FLOOR, 2.65);
+        box(B.painted, pier, jamb, back, -inset, -WALK_FLOOR, 2.65);
+        box(B.painted, jamb, hi, back, 0, -WALK_FLOOR, 2.65);
+        box(B.painted, pier, jamb, -inset, 0, -WALK_FLOOR, -.008);
+        box(B.terra, pier, jamb, -inset, 0, -.008, 0);
+      } else box(B.painted, lo, hi, -BAY_DEPTH - 0.06, 0, -WALK_FLOOR, 2.65);
     }
     // One white edge along the raised terracotta thresholds.
     box(sill, start, endBay, -0.025, 0.016, -0.04, THRESHOLD);
@@ -1434,59 +2407,205 @@ export function buildArchitecture(M: Mats): Architecture {
         box(mb, mid + a0, mid + a1, d0 - depth, d1 - depth, y + y0, y + y1);
       face(B.timberDark, -half, half, -0.07, -0.015, 0, 2.14);
       face(B.timberDark, -0.415, 0.415, -0.016, 0.008, 0.015, 1.99);
+      // IMG_2692 and 2537. Timber marks distinguish vertical stiles (2),
+      // horizontal rails (3) and the six boards (4–9) on these leaves.
+      const priorSeed = leaf.seed;
       for (const sign of [-1, 1]) {
         face(B.timberDark, sign * 0.438 - 0.023, sign * 0.438 + 0.023, -0.016, 0.036, 0, 2.045);
+        leaf.seed = 2;
         face(leaf, sign * 0.373 - 0.036, sign * 0.373 + 0.036, 0.007, 0.026, 0.02, 1.98);
-      }
-      for (const y0 of [0.02, 0.82, 1.90]) face(leaf, -0.34, 0.34, 0.007, 0.026, y0, y0 + 0.08);
-      for (let k = 0; k < 6; k++) {
-        const u = -0.33 + k * 0.11;
-        // IMG_2537: a negative timber seed carries the inset board height
-        // for the local contact shadow in timber(). Leave the rails unmarked.
-        const priorSeed = leaf.seed;
-        for (const [y0,y1] of [[.10,.82],[.90,1.90]]) {
-          if (northWestBay) leaf.seed = -(y1-y0);
-          face(leaf, u, u + .106, .008, .017, y0, y1);
-        }
         leaf.seed = priorSeed;
       }
-      face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
-      for (const off of [-0.11, 0, 0.11]) {
-        // Rounded green bars reflect the opposite wall along their edges.
-        const [vx,vz] = toWorld(W,mid+off,side*(WALK_HW+depth-.034));
-        grilleRods.push(new THREE.CylinderGeometry(.011,.011,.36,10).translate(vx,WALK_FLOOR+y+1.36,vz));
+      // Meet the stiles without doubling their front faces.
+      const rail = .337;
+      leaf.seed = 3;
+      for (const y0 of [0.02, 0.82, 1.90]) face(leaf, -rail, rail, 0.007, 0.026, y0, y0 + 0.08);
+      for (let k = 0; k < 6; k++) {
+        const u = -0.33 + k * 0.11;
+        // Keep negative panel seeds for the NW bay's existing sky return.
+        leaf.seed = (northWestBay ? -1 : 1) * (4+k);
+        for (const [y0,y1] of [[.10,.82],[.90,1.90]]) {
+          face(leaf, u, u + .106, .008, .017, y0, y1);
+        }
+      }
+      leaf.seed = priorSeed;
+      // IMG_2537 shows two rods each way on a smaller, dark-rimmed light.
+      // Keep the two eastern doors unchanged. All offsets are provisional.
+      // Estimate the centre above the threshold from the knob and arch.
+      // The NW rods are almost black here, like their rounded feet.
+      const southWestBay = side < 0 && mid === bays[1];
+      const grilleY = northWestBay ? 1.52 : 1.36;
+      const bars = northWestBay ? IRON_SMOOTH : grilleRods;
+      // IMG_2537 and 2692. Return the projecting rails and glass to
+      // the inset boards. Provisional thicknesses match the door faces.
+      const under = (mb:MeshBuilder,a:number,b:number,back:number,front:number,h:number) => {
+        const c0=side*(WALK_HW+depth-front), c1=side*(WALK_HW+depth-back);
+        mb.horizontal(rectRing(W,mid+a,mid+b,Math.min(c0,c1),Math.max(c0,c1)),
+          WALK_FLOOR+y+h,false);
+      };
+      under(B.timberDark,-.415,.415,-.015,.008,.015);
+      leaf.seed = 3;
+      under(leaf,-.409,.409,.008,.026,.02);
+      for (const h of [.82,1.90]) {
+        under(leaf,-rail,rail,.017,.026,h);
+        // Continue into the five joints and the two outer gaps.
+        under(leaf,-rail,-.33,.008,.017,h);
+        under(leaf,.326,rail,.008,.017,h);
+        for (let i=1;i<6;i++) {
+          const edge = -.33+i*.11;
+          under(leaf,edge-.004,edge,.008,.017,h);
+        }
+      }
+      leaf.seed = priorSeed;
+      if (northWestBay) {
+        face(B.ironB, -.096, .096, .016, .019, grilleY-.1, grilleY+.1);
+        face(B.glass, -.089, .089, .019, .021, grilleY-.093, grilleY+.093);
+        under(B.glass,-.089,.089,.019,.021,grilleY-.093);
+        under(B.ironB,-.096,.096,.017,.019,grilleY-.1);
+        under(B.ironB,-.004,0,.016,.017,grilleY-.1);
+      } else if (southWestBay) {
+        // IMG_2522, 2692 and 2813. Provisional mitred timber lip.
+        // Positive local z faces the hall on this side.
+        const ring = (w:number,d:number) => [[-w,-w],[w,-w],[w,w],[-w,w]].map(([u,v]) => {
+          const [x,z] = toWorld(W,mid+u,-WALK_HW-depth+d);
+          return [x,WALK_FLOOR+y+grilleY+v,z] as [number,number,number];
+        });
+        let last = ring(.095,.008);
+        for (const [w,d] of [[.095,.027],[.091,.031],[.058,.022],[.056,.019]]) {
+          const next = ring(w,d);
+          for (let i=0;i<4;i++) {
+            const j=(i+1)%4;
+            leaf.quad(last[i],last[j],next[j],next[i]);
+          }
+          last = next;
+        }
+        face(B.glass,-.057,.057,.008,.020,grilleY-.057,grilleY+.057);
+        under(B.glass,-.057,.057,.017,.020,grilleY-.057);
+      } else {
+        face(B.glass, -0.117, 0.117, 0.017, 0.02, 1.23, 1.49);
+        under(B.glass,-.117,.117,.017,.02,1.23);
+      }
+      const rod = northWestBay ? .008 : .011;
+      const span = northWestBay ? .276 : .36;
+      // Tag just these rods in their shared iron batches. The rounded
+      // feet, knobs, lights and other railings keep their usual finish.
+      const addRod = (bar: THREE.BufferGeometry) => {
+        const uv = bar.getAttribute("uv");
+        for (let i=0;i<uv.count;i++) uv.setX(i,-512);
+        bars.push(bar);
+      };
+      if (southWestBay) {
+        // One continuous welded face at the four crossings. Provisional
+        // 15 mm stock with softened edges and short returns into timber.
+        const [x,z] = toWorld(W,mid,-WALK_HW-depth);
+        const basis = new THREE.Matrix4().makeBasis(new THREE.Vector3(W.ax,0,W.az),
+          new THREE.Vector3(0,1,0),new THREE.Vector3(W.cx,0,W.cz))
+          .setPosition(x,WALK_FLOOR+y+grilleY,z);
+        const r=.045, a=r-.0068, b=r+.0068, tip=.1343;
+        const rim: THREE.Vector2[] = [];
+        for (let i=0;i<4;i++) {
+          for (const [u,v] of [[-b,-b],[-b,-tip],[-a,-tip],[-a,-b],[a,-b],[a,-tip],[b,-tip]]) {
+            rim.push(new THREE.Vector2(u,v).rotateAround(new THREE.Vector2(),i*Math.PI/2));
+          }
+        }
+        const shape = new THREE.Shape(rim);
+        shape.holes.push(new THREE.Path().moveTo(-a,-a).lineTo(-a,a).lineTo(a,a).lineTo(a,-a).closePath());
+        addRod(new THREE.ExtrudeGeometry(shape,{depth:.0136,bevelSize:.0007,bevelThickness:.0007,
+          bevelSegments:1}).translate(0,0,.0357).applyMatrix4(basis));
+        for (const u of [-r,r]) for (const v of [-.127,.127]) {
+          for (const [dx,dy] of [[u,v],[v,u]]) {
+            addRod(new THREE.BoxGeometry(.012,.012,.02).translate(dx,dy,.026).applyMatrix4(basis));
+          }
+        }
+      } else for (const off of northWestBay ? [-.044, .044] : [-0.11, 0, 0.11]) {
+        // Rounded bars reflect the opposite wall along their edges.
+        const [vx,vz] = toWorld(W,mid+off,side*(WALK_HW+depth-(northWestBay ? .03 : .034)));
+        addRod(new THREE.CylinderGeometry(rod,rod,span,10).translate(vx,WALK_FLOOR+y+grilleY,vz));
         // Round feet anchor the grille to the door outside the glazing.
-        for (const y0 of [1.19,1.53]) {
+        for (const y0 of northWestBay ? [grilleY-.126,grilleY+.126] : [1.19,1.53]) {
           const [x,z] = toWorld(W,mid+off,side*(WALK_HW+depth-.023));
           IRON_SMOOTH.push(new THREE.SphereGeometry(.017,10,6).translate(x,WALK_FLOOR+y+y0,z));
         }
-        const [hx,hz] = toWorld(W,mid,side*(WALK_HW+depth-.051));
+        const [hx,hz] = toWorld(W,mid,side*(WALK_HW+depth-(northWestBay ? .044 : .051)));
         const across = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(W.ax,0,W.az));
-        grilleRods.push(new THREE.CylinderGeometry(.01,.01,.36,10)
-          .applyQuaternion(across).translate(hx,WALK_FLOOR+y+1.36+off,hz));
+        const cross = northWestBay ? .008 : .01;
+        addRod(new THREE.CylinderGeometry(cross,cross,span,10)
+          .applyQuaternion(across).translate(hx,WALK_FLOOR+y+grilleY+off,hz));
       }
-      knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
-      // Terracotta landing, tiled surround and coir inset (IMG_2523).
-      // In IMG_2537 the opposite rug sits on clay, with a narrow fired
-      // edge. Keep the blue lion border on the near (south) landing.
       if (northWestBay) {
-        box(B.terra,mid-.307,mid+.307,-.82,-.203,y,y+.004);
+        // IMG_2537. The glazed tile sits on the plaster above the crown.
+        // Leave the face blank. Dimensions and colour are provisional.
+        const tile = new THREE.Shape();
+        tile.moveTo(-.065,-.073).lineTo(.065,-.073).lineTo(.065,.073).lineTo(-.065,.073).closePath();
+        const plaque = new THREE.Mesh(new THREE.ExtrudeGeometry(tile, {
+          depth:.009, bevelThickness:.002, bevelSize:.002, bevelSegments:1,
+        }), ceramic(null,new THREE.Color(.012,.019,.038),"elenaBlankTile"));
+        const [px,pz] = toWorld(W,mid,WALK_HW-.009);
+        plaque.name = "elena-blank-tile";
+        plaque.position.set(px,WALK_FLOOR+2.325,pz);
+        plaque.rotation.y = Math.atan2(-W.az,W.ax);
+        plaque.receiveShadow = true;
+        group.add(plaque);
+
+        // IMG_2537 and 2692. Two narrow timber beads turn the corners
+        // of the frame. Return both edges into the existing timber.
+        const casing = (w:number,d:number) => {
+          const point = (u:number,h:number): [number,number,number] => {
+            const [x,z] = toWorld(W,mid+u,WALK_HW+depth-d);
+            return [x,WALK_FLOOR+y+h,z];
+          };
+          const top = 1.976+(w-.406);
+          return [point(-w,0),point(-w,top),point(w,top),point(w,0)];
+        };
+        let inner = casing(.406,.007);
+        for (const [w,d] of [[.41,.044],[.417,.044],[.421,.038],[.439,.038],
+                              [.443,.045],[.449,.045],[.452,.035],[.457,-.016]]) {
+          const outer = casing(w,d);
+          for (let j=0;j<3;j++) leaf.quad(inner[j],outer[j],outer[j+1],inner[j+1],w,0);
+          inner = outer;
+        }
+        // A dark rectangular fitting on the knob side of the reveal.
+        face(B.ironB,-half,-.431,.034,.078,1.49,1.61);
+        B.ironB.horizontal(rectRing(W,lo,mid-.431,WALK_HW+depth-.078,WALK_HW+depth-.034),
+          WALK_FLOOR+y+1.49,false);
+        // A small polished knob on a darker stepped backplate.
+        const [x,z] = toWorld(W,mid-.32,WALK_HW+depth-.024);
+        const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),
+          new THREE.Vector3(-W.cx,0,-W.cz));
+        const fitting = (profile:[number,number][]) =>
+          latheAt(profile,0,0,0,14).applyQuaternion(turn).translate(x,WALK_FLOOR+y+.86,z);
+        IRON_SMOOTH.push(fitting([[.035,0],[.035,.005],[.031,.01],[.03,.017],[.016,.025],[0,.025]]));
+        knobs.push(fitting([[.011,.021],[.012,.032],[.023,.037],[.025,.047],[.022,.054],[.018,.058],[0,.059]]));
+      } else knob(mid - 0.32, side * (WALK_HW + depth - 0.025), y + 0.86, 0.03);
+      // IMG_2537. A slim patterned inset surrounds the far mat on clay.
+      // Provisional 60 mm pitch and shared lion design there. Retain
+      // the ten larger tiles across the near landing in IMG_2523.
+      const tile = (u: number,d: number,size: number) => {
+        const c = side*(WALK_HW+d), h = size/2;
+        const ring = rectRing(W,u-h,u+h,c-h,c+h);
+        // Return the exposed 2 mm tile edges to the clay bed.
+        if (northWestBay) for (let k=0;k<4;k++) {
+          const [x,z] = ring[k], [u1,v1] = ring[(k+1)%4];
+          const low = WALK_FLOOR+y+.004, high = low+.002;
+          B.terra.quad([x,low,z],[x,high,z],[u1,high,v1],[u1,low,v1]);
+        }
+        border.horizontal(ring,
+          WALK_FLOOR+y+.006,true,(x,z)=>{
+            const [a,v] = toLocal(W,x,z);
+            return [.5-side*(a-u)/size,.5+side*(v-c)/size];
+          });
+      };
+      if (northWestBay) {
+        box(B.terra,mid-.36,mid+.36,-.76,-.16,y,y+.004);
+        for (let k=0;k<12;k++) tile(mid+(k-5.5)*.06,.19,.057);
+        for (const sign of [-1,1]) for (let k=1;k<=9;k++) tile(mid+sign*.33,.19+k*.06,.057);
+        box(B.coir,mid-.30,mid+.30,-.76,-.22,y+.004,y+.019);
       } else {
         box(B.painted, mid - 0.37, mid + 0.37, -0.82, -0.14, y, y + 0.004);
-        // Ten tiles across in IMG_2523. Other border pitches and the
-        // corner pattern are provisional. Face the lion towards the door.
-        const tile = (u: number,d: number) => {
-          const c = side*(WALK_HW+d);
-          border.horizontal(rectRing(W,u-.035,u+.035,c-.035,c+.035),
-            WALK_FLOOR+y+.006,true,(x,z)=>{
-              const [a,v] = toLocal(W,x,z);
-              return [.5-side*(a-u)/.07,.5+side*(v-c)/.07];
-            });
-        };
-        for (let k=0;k<10;k++) tile(mid+(k-4.5)*.073,.18);
-        for (const sign of [-1,1]) for (let k=1;k<=8;k++) tile(mid+sign*.3285,.18+k*.073);
+        for (let k=0;k<10;k++) tile(mid+(k-4.5)*.073,.18,.07);
+        for (const sign of [-1,1]) for (let k=1;k<=8;k++) tile(mid+sign*.3285,.18+k*.073,.07);
+        box(B.coir, mid - 0.29, mid + 0.29, -0.81, -0.22, y + 0.004, y + 0.019);
       }
-      box(B.coir, mid - 0.29, mid + 0.29, -0.81, -0.22, y + 0.004, y + 0.019);
       box(B.painted, lo, lo + 0.022, -0.46, -0.38, 1.16, 1.25);
     }
     // IMG_2691: stepped timber casing returns into a white recess.
@@ -1535,12 +2654,55 @@ export function buildArchitecture(M: Mats): Architecture {
     box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 0, 0.97);
     box(B.painted, win - 0.44, win + 0.44, -0.3, 0, 2.08, 2.65);
     B.painted.horizontal(rectRing(W, win - 0.44, win + 0.44, side * WALK_HW, side * (WALK_HW + 0.17)), WALK_FLOOR + 2.08, false);
-    box(B.terra, win - 0.46, win + 0.46, -0.25, 0.065, 0.96, 1);
-    B.terra.horizontal(rectRing(W, win - 0.46, win + 0.46, side * WALK_HW, side * (WALK_HW - 0.065)), WALK_FLOOR + 0.96, false);
+    const lip = side > 0 ? .019 : .065;
+    box(B.terra, win - 0.46, win + 0.46, -0.25, lip, 0.96, 1);
+    B.terra.horizontal(rectRing(W, win - 0.46, win + 0.46, side * WALK_HW, side * (WALK_HW - lip)), WALK_FLOOR + 0.96, false);
     box(B.timberDark, win - 0.44, win + 0.44, -0.25, -0.17, 1, 2.08);
+    if (side > 0) {
+      // IMG_2537, north wall. Provisional joinery inside the existing
+      // reveal. Two fields per leaf and a solid back behind the slots.
+      const closed: Box6 = (mb, a0, a1, d0, d1, y0, y1) => {
+        box(mb,a0,a1,d0,d1,y0,y1);
+        mb.horizontal(rectRing(W,a0,a1,WALK_HW-d1,WALK_HW-d0),WALK_FLOOR+y0,false);
+      };
+      for (const u of [win-.438,win+.002]) {
+        const l = u+.068, r = u+.368;
+        for (const a of [u,r]) closed(B.timberDark,a,a+.068,-.17,-.11,1,2.08);
+        for (const [bottom,top] of [[1,1.095],[1.51,1.58],[1.995,2.08]]) {
+          closed(B.timberDark,l,r,-.17,-.11,bottom,top);
+        }
+        // Ends mortised into both stiles. Sweep the closed section up
+        // and in so the slats catch light above and shade the next row.
+        const point = (a: number,y: number,d: number): [number,number,number] => {
+          const [x,z] = toWorld(W,a,WALK_HW+d);
+          return [x,WALK_FLOOR+y,z];
+        };
+        for (const base of [1.095,1.58]) for (let k=0;k<12;k++) {
+          const y = base+.006+k*.034;
+          const outline = [[y,.118],[y+.01,.118],[y+.029,.154],[y+.019,.154]];
+          for (let j=0;j<4;j++) {
+            const [h0,d0] = outline[j], [h1,d1] = outline[(j+1)%4];
+            B.timberDark.quad(point(l,h0,d0),point(l,h1,d1),point(r,h1,d1),point(r,h0,d0),y,l);
+          }
+        }
+      }
+      // The panel below the shutter in IMG_2537 is a water hatch,
+      // with a recessed lid, left hinges and a small right-hand lock.
+      // Increasing WALK station runs to the viewer's left from H9.
+      const hatch = 6.17;
+      const panel: Box6 = (mb,a,b,d,e,y,z) => closed(mb,hatch+a,hatch+b,d,e,y,z);
+      panel(B.ironB,-.178,.178,0,.003,.13,.39);
+      for (const a of [-.178,.166]) panel(B.painted,a,a+.012,.003,.015,.13,.39);
+      for (const y of [.13,.378]) panel(B.painted,-.166,.166,.003,.015,y,y+.012);
+      panel(B.painted,-.162,.162,.003,.009,.146,.374);
+      panel(B.painted,-.111,.111,.009,.016,.151,.369);
+      for (const y of [.166,.326]) panel(B.painted,.153,.174,.009,.019,y,y+.032);
+      panel(B.ironB,-.147,-.132,.009,.014,.253,.267);
+      continue;
+    }
     shutter(B, box, win - 0.44, win, 1, 2.08, -0.16, B.timberDark);
     shutter(B, box, win, win + 0.44, 1, 2.08, -0.16, B.timberDark);
-    // IMG_2537 and 2691: a low, nearly square grille near the shutter.
+    // South wall, provisional low grille near the shutter.
     // Keep the white cover shallow, with dark slots behind the louvres.
     box(B.ironB,5.60,5.88,.001,.004,.196,.426);
     for (const u of [5.575,5.876]) box(B.painted,u,u+.029,0,.019,.17,.45);
@@ -1582,15 +2744,16 @@ export function buildArchitecture(M: Mats): Architecture {
   }
 
   {
-    // IMG_3164–67 and 3170. The iron leaves stand open on the lawn side.
+    // IMG_2974 and 2363. The iron leaves stand open on the lawn side.
     const gateSpec = north.gateway;
     const hw = gateSpec.opening[1];
     const half = gateSpec.thickness / 2;
     const head = new THREE.Shape();
     head.moveTo(-hw - 0.16, 0);
     head.lineTo(-hw, 0);
-    head.lineTo(-hw, gateSpec.archSpring);
-    head.absellipse(0, gateSpec.archSpring, hw, gateSpec.archCrown - gateSpec.archSpring, Math.PI, 0, true, 0);
+    const lintel = gateSpec.archCrown+.033; // Leave full clearance below the iron header.
+    head.lineTo(-hw, lintel);
+    head.lineTo(hw, lintel);
     head.lineTo(hw, 0);
     head.lineTo(hw + 0.16, 0);
     head.lineTo(hw + 0.16, gateSpec.top - 0.13);
@@ -1599,61 +2762,326 @@ export function buildArchitecture(M: Mats): Architecture {
     gateHead.rotateY(Math.atan2(GATE.ax,GATE.az));
     const [gx,gz] = toWorld(GATE,-half,0);
     gateHead.translate(gx,0,gz);
+    // IMG_2974 and 3170. Continuous whitewash across the gate and
+    // both returns. The generic stucco adds a sill stain at .82 m
+    // where this wall has no window.
+    paintedArches.add(gateHead);
     archGeoms.push(gateHead);
-    // Curved overhanging coping with a narrow drip edge.
-    const lip = new THREE.Shape();
-    const topY = gateSpec.top - 0.13;
-    lip.moveTo(-0.98,topY-0.02);
-    lip.quadraticCurveTo(0,topY+0.27,0.98,topY-0.02);
-    lip.lineTo(0.98,topY+0.065);
-    lip.quadraticCurveTo(0,topY+0.355,-0.98,topY+0.065);
-    const cap = new THREE.ExtrudeGeometry(lip,{depth:0.42,bevelEnabled:false,curveSegments:24});
-    const [lx,lz] = toWorld(GATE,-0.21,0);
-    cap.rotateY(Math.atan2(GATE.ax,GATE.az)).translate(lx,0,lz);
-    archGeoms.push(cap);
-    // Flush burgundy inspection lids on the lawn side (IMG_3167).
-    for (const [a,c,size] of [[-1.75,0.28,0.38],[-2.15,0.28,0.38],[-2.9,-0.55,0.32]]) {
-      const r = size/2;
-      fbox(B.ironB,GATE,a-r,a+r,c-r,c+r,0,0.004);
-      fbox(B.rubber,GATE,a-r+0.011,a+r-0.011,c-r+0.011,c+r-0.011,0.004,0.007);
-      fbox(B.ironB,GATE,a-0.016,a+0.016,c-0.04,c+0.04,0.007,0.009);
+    // IMG_2974 and 3170. The white coping sweeps above a straight
+    // lintel. Nest the second step inside the existing roof outline.
+    const moulding = (w:number,d:number,drop:number,h:number) => {
+      const lip = new THREE.Shape();
+      const rise = .145*(w/.98)**2;
+      const y = gateSpec.top-.005-rise-drop;
+      lip.moveTo(-w,y);
+      lip.quadraticCurveTo(0,y+2*rise,w,y);
+      lip.lineTo(w,y+h);
+      lip.quadraticCurveTo(0,y+h+2*rise,-w,y+h);
+      const g = new THREE.ExtrudeGeometry(lip,{depth:2*d,bevelEnabled:false,curveSegments:24});
+      const [x,z] = toWorld(GATE,-d,0);
+      return g.rotateY(Math.atan2(GATE.ax,GATE.az)).translate(x,0,z);
+    };
+    const coping = mergeGeoms([moulding(.98,.21,0,.085), moulding(.94,.178,.059,.063)]);
+    paintedArches.add(coping);
+    archGeoms.push(coping);
+    fbox(B.ironB,GATE,-.141,.01,-hw,hw,gateSpec.archCrown,lintel+.002);
+    B.ironB.horizontal(rectRing(GATE,-.141,.01,-hw,hw),gateSpec.archCrown,false);
+    // IMG_3170, checked against IMG_2363. Two dark covers interrupt
+    // the east grass edge, with a short grate next to the nearer one.
+    // Estimated positions in GATE. Keep the old ground plane and the
+    // original iron batch. All metal sits within 5 mm of grade.
+    const lidSeed = B.ironB.seed;
+    for (const [a,c,rim,size] of [[-3.20,-.73,.018,.68],[-6.68,-.86,.043,.62]]) {
+      const r=size/2, inner=r-rim;
+      fbox(B.ironB,GATE,a-r,a+r,c-r,c+r,-.004,.002);
+      B.ironB.seed=-3170;
+      fbox(B.ironB,GATE,a-inner,a+inner,c-inner,c+inner,.002,.004);
+      B.ironB.seed=lidSeed;
+      for (const sign of [-1,1]) {
+        const u=a+sign*(inner-.045);
+        fbox(B.ironB,GATE,u-.018,u+.018,c-.006,c+.006,.004,.005);
+      }
     }
+    // The slots expose the dark seat, never the lawn under it.
+    fbox(B.ironB,GATE,-3.45,-3.19,-.39,-.15,-.004,.002);
+    B.ironB.seed=-3171;
+    for (const c of [-.39,-.164])
+      fbox(B.ironB,GATE,-3.45,-3.19,c,c+.014,.002,.005);
+    for (let j=0;j<9;j++) {
+      const u=-3.45+.03*j;
+      fbox(B.ironB,GATE,u,u+.02,-.376,-.164,.002,.005);
+    }
+    B.ironB.seed=lidSeed;
     for (const point of gateSpec.points) {
       const edge = toLocal(GATE,point[0],point[1])[1], side = Math.sign(edge);
       const box: Box6 = (m,a,b,c,d,y,h) => fbox(m,GATE,a,b,Math.min(c*side,d*side),Math.max(c*side,d*side),y,h);
-      box(B.stucco,-half,half,hw+0.15,Math.abs(edge),0,gateSpec.height);
+      box(B.painted,-half,half,hw+0.16,Math.abs(edge),0,gateSpec.height);
       box(B.painted,-half-0.025,half+0.025,hw+0.14,Math.abs(edge),1.99,2.06);
-      for (let i=0;i<=8;i++) {
-        const u = -0.9 + 0.091*i, r = i === 0 || i === 8 ? 0.018 : 0.009;
-        box(B.ironG,u-r,u+r,hw-0.044,hw-0.016,0.045,1.99);
+      for (const a of [-half-.025,half])
+        B.painted.horizontal(rectRing(GATE,a,a+.025,side*(hw+.14),edge),1.99,false);
+      // IMG_2974 shows both leaves open. Use the closed half in the
+      // reverse view IMG_3170 for bar count, rail spacing and roundels.
+      // The pitch and shallow swing into the lawn remain provisional.
+      const swing=gateLeaf(side);
+      const origin = toWorld(GATE,swing.a,swing.c);
+      const leaf = frameFrom(origin,[swing.da*GATE.ax+swing.dc*GATE.cx,swing.da*GATE.az+swing.dc*GATE.cz]);
+      const rail = (lo:number,hi:number,r:number,y:number,h:number) => {
+        fbox(B.ironB,leaf,lo,hi,-r,r,y,h);
+        B.ironB.horizontal(rectRing(leaf,lo,hi,-r,r),y,false);
+      };
+      const pitch = .72/6, mid = 1.085;
+      rail(0,.75,.014,.045,.076);
+      rail(0,.75,.014,2.094,2.125);
+      for (const a of [.015,.735]) rail(a-.014,a+.014,.015,.073,2.097);
+      for (const y of [mid-.335,mid+.335]) rail(.026,.724,.009,y-.006,y+.006);
+      for (let i=1;i<=5;i++) {
+        const a = .015+pitch*i;
+        if (i===1 || i===5) {
+          rail(a-.007,a+.007,.0055,.074,mid-.041);
+          rail(a-.007,a+.007,.0055,mid+.041,2.096);
+          const [x,z] = toWorld(leaf,a,0);
+          IRON_SMOOTH.push(new THREE.TorusGeometry(.041,.007,6,16)
+            .rotateY(-Math.atan2(leaf.az,leaf.ax)).translate(x,mid,z));
+        } else rail(a-.006,a+.006,.005,.074,2.096);
       }
-      for (const y of [0.045,0.26,1.01,1.78,1.96]) box(B.ironG,-0.92,-0.15,hw-0.05,hw,y,y+0.032);
-      for (const y of [0.23,1.54]) box(B.ironB,-0.22,-0.1,hw-0.06,hw+0.04,y,y+0.07);
+      // IMG_3170. The diamond curls back on itself against each
+      // neighbouring bar, with smaller paired scrolls at both tips.
+      for (const x of [-1,1]) for (const y of [-1,1]) {
+        const scroll = (profile:number[][]) => {
+          const path = profile.map(([u,v])=>{
+            const [px,pz] = toWorld(leaf,.375+x*u,0);
+            return new THREE.Vector3(px,mid+y*v,pz);
+          });
+          IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path),20,.0045,5,false));
+        };
+        scroll([[0,.247],[.062,.155],[.114,.071],[.103,.024],[.055,.004],
+          [.012,.034],[.03,.073],[.06,.063],[.05,.045]]);
+        scroll([[.032,.253],[.04,.242],[.025,.233],[.008,.249],[.016,.274],
+          [.043,.301],[.03,.325],[.012,.314],[.021,.302]]);
+      }
+      for (const y of [-1,1]) rail(.363,.387,.009,mid+y*.244-.017,mid+y*.244+.017);
+      box(B.ironB,-.14,-.101,hw-.026,hw+.002,0,gateSpec.archCrown+.003);
+      for(const y of [.23,1.54]) {
+        box(B.ironB,-.22,-.112,hw-.037,hw+.04,y,y+.07);
+        B.ironB.horizontal(rectRing(GATE,-.22,-.112,side*(hw-.037),side*(hw+.04)),y,false);
+      }
       // Deep barred returns, tiled sills and white troughs.
       const wall = side > 0 ? 1.36 : 1.15;
       box(B.painted,0.13,8.75,wall,wall+0.18,0,side > 0 ? 2.78 : 1.88);
       box(B.painted,0.13,8.75,wall-0.025,wall+0.205,1.87,1.94);
-      const u = side > 0 ? 2.55 : 1.02;
-      const w = side > 0 ? 1.62 : 1.07;
-      box(B.timberDark,u,u+w,wall-0.03,wall,0.62,2.02);
-      for(let j=0;j<28;j++) box(B.timber,u,u+w,wall-0.045,wall-0.03,0.63+j*0.049,0.67+j*0.049);
-      box(B.painted,u-0.065,u+w+0.065,wall-0.22,wall,0.51,0.6);
-      box(B.terra,u-0.08,u+w+0.08,wall-0.24,wall,0.6,0.635);
-      for(let j=0;j<=12;j++){
-        const a = u+w*j/12;
-        box(B.ironG,a-0.011,a+0.011,wall-0.212,wall-0.19,0.63,2.07);
-      }
-      for(const y of [0.7,1.46,2.04]) {
-        box(B.ironG,u,u+w,wall-0.22,wall-0.18,y,y+0.028);
-        for(const a of [u,u+w]) box(B.ironG,a-0.012,a+0.012,wall-0.2,wall,y,y+0.028);
-      }
-      for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
-        box(B.painted,a-0.4,a+0.4,0.79,wall,0,0.31);
-        box(B.coir,a-0.36,a+0.36,0.84,wall-0.05,0.31,0.32);
+      // Continue beneath the projecting trim past the jambs on both walls.
+      for (const edge of [wall-.025,wall+.18])
+        B.painted.horizontal(rectRing(GATE,.13,8.75,side*edge,side*(edge+.025)),1.87,false);
+      // IMG_2363 shows uninterrupted plaster on the patio side.
+      // The barred window and troughs belong to the opposite wall.
+      if (side > 0) {
+        // IMG_2974 and the reverse IMG_3172. The grille beside the
+        // lantern is taller than the shutter seen beyond the woody fork.
+        // Keep an intact wall behind each closed pair of wooden shutters.
+        const windowBay = (u:number, head:number, nearPier:boolean) => {
+          const w = 1.62, end = u+w;
+          const underside = (m:MeshBuilder,l:number,r:number,front:number,back:number,y:number) =>
+            m.horizontal(rectRing(GATE,l,r,front,back),y,false);
+          box(B.timberDark,u,end,wall-.03,wall,.62,head);
+          const rows = Math.round((head-.65)/.049);
+          const pitch = (head-.65)/rows;
+          for (let j=0;j<rows;j++) {
+            const y = .635+j*pitch;
+            box(B.timber,u,end,wall-.045,wall-.03,y,y+pitch-.009);
+            underside(B.timber,u,end,wall-.045,wall-.03,y);
+          }
+          if (nearPier) {
+            for (const a of [u+.027,u+w/2,end-.027])
+              box(B.timberDark,a-.026,a+.026,wall-.052,wall-.045,.635,head);
+          }
+          const left = u-.065, right = end+.065;
+          box(B.painted,left,right,wall-.22,wall,.51,.60);
+          box(B.terra,u-.08,end+.08,wall-.24,wall,.60,.635);
+          underside(B.painted,left,right,wall-.22,wall,.51);
+          underside(B.terra,left,right,wall-.24,wall-.22,.60);
+          for (const [lo,hi] of [[u-.08,left],[right,end+.08]])
+            underside(B.terra,lo,hi,wall-.24,wall,.60);
+
+          // Paired light cross rails and thin pickets return into both
+          // cheeks. The estimated depth stays behind the planter lip.
+          const bars = nearPier ? 16 : 12, radius = nearPier ? .008 : .011;
+          const iron = nearPier ? B.ironB : B.ironG;
+          const top = head+.05;
+          for(let j=0;j<=bars;j++){
+            const a = u+w*j/bars;
+            box(iron,a-radius,a+radius,wall-.212,wall-.19,.63,top);
+          }
+          const levels = nearPier ? [.68,1.22,1.295,1.96,2.035,top-.035] : [.7,1.46,2.04];
+          const thickness = nearPier ? .014 : .028;
+          for (const y of levels) {
+            box(iron,u,end,wall-.22,wall-.185,y,y+thickness);
+            underside(iron,u,end,wall-.22,wall-.185,y);
+            for (const a of [u,end]) {
+              box(iron,a-.01,a+.01,wall-.185,wall,y,y+thickness);
+              underside(iron,a-.01,a+.01,wall-.185,wall,y);
+            }
+          }
+        };
+        windowBay(2.55,2.02,false);
+        windowBay(6.40,2.61,true);
+        for(const a of gateTroughs) {
+          box(B.painted,a-0.4,a+0.4,0.79,wall,0,0.31);
+          box(B.coir,a-0.36,a+0.36,0.84,wall-0.05,0.31,0.32);
+        }
       }
       const [x,z] = toWorld(GATE,0.16,side*1.01);
       const [ex,ez] = toWorld(GATE,0.16,side*2.38);
       climbers.push({p:[x,z],q:[ex,ez],n:[-GATE.ax,-GATE.az],top:2.42,base:1.65});
+    }
+    // IMG_3169 and the left edge of IMG_3170. A narrow private door
+    // sits under its own swept cap. The estimate keeps the registry
+    // corner and east wing intact. All relief projects towards the lawn.
+    {
+      const centre=-3.182;
+      const front=(m:MeshBuilder,l:number,r:number,back:number,face:number,b:number,t:number)=>
+        fbox(m,GATE,-face,-back,centre+l,centre+r,b,t);
+      front(B.painted,-.503,.503,.146,.204,0,2.035);
+      front(B.ironB,-.405,.405,.201,.21,.025,1.967);
+      const previousFinish=B.timberDark.seed;
+      B.timberDark.seed=15;
+      front(B.timberDark,-.381,.381,.208,.231,.05,1.928);
+      for(const sign of [-1,1]){
+        const u=sign*.346;
+        front(B.timberDark,u-.034,u+.034,.227,.249,.05,1.93);
+        const jamb=sign*.447;
+        front(B.painted,jamb-.043,jamb+.043,.202,.276,0,2.012);
+      }
+      for(const [bottom,top] of [[.05,.149],[.699,.788],[1.826,1.93]])
+        front(B.timberDark,-.313,.313,.228,.249,bottom,top);
+      B.timberDark.seed=previousFinish;
+      front(B.terra,-.429,.429,.188,.359,.004,.041);
+      front(B.ironB,-.344,-.309,.244,.257,.883,1.014);
+      const [x,z]=toWorld(GATE,-.278,centre-.327);
+      IRON_SMOOTH.push(new THREE.SphereGeometry(.031,10,8).translate(x,.969,z));
+      // Exposed upper curve has two nested white plaster courses.
+      for (const [w,depth,base,h] of [[.523,.309,2.006,.076],[.556,.342,2.081,.047]]) {
+        const band=new THREE.Shape();
+        band.moveTo(-w,base);
+        band.quadraticCurveTo(0,base+.154,w,base);
+        band.lineTo(w,base+h);
+        band.quadraticCurveTo(0,base+h+.154,-w,base+h);
+        band.closePath();
+        const g=new THREE.ExtrudeGeometry(band,{depth:depth+.164,bevelEnabled:false,curveSegments:18});
+        const [u,v]=toWorld(GATE,-depth,centre);
+        g.rotateY(Math.atan2(GATE.ax,GATE.az)).translate(u,0,v);
+        paintedArches.add(g);
+        archGeoms.push(g);
+      }
+      front(B.painted,-.452,.452,.152,.24,1.97,2.084);
+    }
+    {
+      // IMG_2363 / 2974. Project the provisional patio door station onto
+      // the intact east wall. Keep all relief within its 25 mm coping.
+      const door = north.walls.find(w => w.id === "elena-north-patio-east")!.doors[0];
+      // IMG_2363 and IMG_2974 put the pier about 10.4 tile pitches
+      // from the threshold. Retain the recorded leaf size and estimate
+      // the pair midpoint in the render only. Both stay private.
+      const station = 4.4;
+      const offset = .625, r = door.width/2, h = door.height;
+      const jamb = offset+r+.10, halfHead = jamb+.035;
+      const point = (a:number,y:number,d:number): [number,number,number] => {
+        const [x,z] = toWorld(GATE,station+a,d-1.15);
+        return [x,y,z];
+      };
+      // Seat each piece on the previous face, with no coincident backs.
+      function relief(m:MeshBuilder, l:number, u:number, b:number, t:number, seat:number, face:number, bevel=0, grain=0, rise=0) {
+        const ring = (d:number,k:number) => [
+          point(l+k,b===0 ? b : b+k,d),point(u-k,b===0 ? b : b+k,d),
+          point(u-k,t===1.87 ? t : t+rise-k,d),point(l+k,t===1.87 ? t : t-k,d),
+        ];
+        const back = ring(seat,0), front = ring(face,bevel);
+        m.quad(front[0],front[1],front[2],front[3],l+grain,b);
+        for (let i=b===0 ? 1 : 0;i<4;i++) {
+          if (i===2 && t===1.87) continue; // existing cap bearing
+          const j=(i+1)%4;
+          m.quad(back[i],back[j],front[j],front[i]);
+        }
+      }
+      relief(B.painted,-jamb,jamb,0,1.87,0,.004);
+      relief(B.painted,-offset+r,offset-r,0,1.87,.004,.022,.003);
+      const turn = new THREE.Quaternion().setFromUnitVectors(
+        new THREE.Vector3(0,1,0),new THREE.Vector3(GATE.cx,0,GATE.cz));
+      for (const side of [-1,1]) {
+        const centre = side*offset, left = centre-r, right = centre+r;
+        relief(B.ironB,left,right,0,h,.004,.006);
+        // IMG_3171 looks towards the hall. The nearer leaf has lighter
+        // vertical boards. A second, recessed leaf has dark stiles and
+        // a cross rail. Moulding widths and the segmental rise are estimates.
+        const light = side < 0, frame = light ? .018 : .031;
+        const lo=left+frame+.007, hi=right-frame-.007, top=h-frame-.007;
+        relief(B.timberDark,left+.002,left+frame,.004,h-.002,.006,.018,.003);
+        relief(B.timberDark,right-frame,right-.002,.004,h-.002,.006,.018,.003);
+        relief(B.timberDark,left+frame+.001,right-frame-.001,h-frame,h-.002,.006,.018,.003);
+        if (light) {
+          relief(B.timberDark,lo,hi,.012,top,.006,.008);
+          const pitch=(hi-lo)/10;
+          for (let j=0;j<10;j++) {
+            const start=lo+j*pitch;
+            relief(B.timber,start+.001,start+pitch-.001,.014,top-.002,.008,.012,.0025,.317*j);
+          }
+        } else {
+          const l=lo+.081, u=hi-.081, pitch=(u-l)/7;
+          for (const a of [lo,u+.001])
+            relief(B.timberDark,a,a+.080,.012,top,.006,.015,.005);
+          for (const [b,t] of [[.012,.098],[.669,.782]])
+            relief(B.timberDark,l,u,b,t,.006,.016,.005);
+          const arch = (j:number) => h-.166+.047*(1-(2*j/7-1)**2);
+          // One continuous head rail with a splayed lower edge. Each
+          // panel board is cut to meet the same chord of the arch.
+          const end = (j:number) => {
+            const a=l+j*pitch, y=arch(j);
+            return [point(a,y,.006),point(a,y+.008,.016),point(a,top,.016),point(a,top,.006)];
+          };
+          let prev=end(0);
+          B.timberDark.quad(prev[0],prev[1],prev[2],prev[3]);
+          for (let j=0;j<7;j++) {
+            const a=l+j*pitch, b=a+pitch, next=end(j+1);
+            for (let k=0;k<3;k++)
+              B.timberDark.quad(prev[k],next[k],next[k+1],prev[k+1],a,prev[k][1]);
+            prev=next;
+            relief(B.timberDark,a+.001,b-.001,.100,.667,.006,.010,.002,.23*j);
+            relief(B.timberDark,a+.001,b-.001,.784,arch(j)-.002,.006,.010,.002,.23*j,arch(j+1)-arch(j));
+          }
+          B.timberDark.quad(prev[3],prev[2],prev[1],prev[0]);
+        }
+        const edge = side < 0 ? left-.10 : right;
+        relief(B.painted,edge,edge+.10,0,1.87,.004,.019,.003);
+        if (light) {
+          relief(B.ironB,edge+.011,edge+.089,1.35,1.46,.019,.021);
+          relief(B.painted,edge+.018,edge+.082,1.357,1.453,.021,.024);
+        } else {
+          // IMG_2974 and 3171–72. A dark tablet above a wider, pale
+          // framed tablet on the plaster beyond the hall-side jamb.
+          // Keep both blank. Spacing and sizes are provisional.
+          const centre = jamb+.15;
+          relief(B.ironB,centre-.074,centre+.074,1.536,1.684,-.001,.010,.002);
+          relief(B.ironB,centre-.106,centre+.106,1.304,1.416,-.001,.008,.002);
+          relief(B.painted,centre-.094,centre+.094,1.316,1.404,.008,.011,.001);
+        }
+        const [x,y,z] = point(centre+side*(r-.065),.83,.0175);
+        const pull = new THREE.CylinderGeometry(.026,.016,.013,12);
+        IRON_SMOOTH.push(pull.applyQuaternion(turn).translate(x,y,z));
+      }
+
+      // Swept white head bears on the continuous coping. Heights estimated.
+      const section = (a:number) => {
+        const top=2.025-.035*Math.cos(2*Math.PI*a/halfHead);
+        return [point(a,1.94,.022),point(a,top,.022),point(a,top,-.194),point(a,1.94,-.194)];
+      };
+      let prev=section(-halfHead);
+      B.painted.quad(prev[0],prev[1],prev[2],prev[3]);
+      for(let i=1;i<=40;i++) {
+        const next=section(halfHead*(i/20-1));
+        for(let j=0;j<3;j++)
+          B.painted.quad(prev[j],next[j],next[j+1],prev[j+1]);
+        prev=next;
+      }
+      B.painted.quad(prev[3],prev[2],prev[1],prev[0]);
     }
     // Street corner from lane_walls and elena_north_corner_details.
     const corner = walls.walls.find(w => w.id === "elena-north-corner-patio-wall")!;
@@ -1694,14 +3122,72 @@ export function buildArchitecture(M: Mats): Architecture {
     const paintSeed=B.painted.seed, claySeed=B.terra.seed;
     B.painted.seed=B.terra.seed=-1;
     for (const step of garden.steps) {
-      fbox(B.painted,front,-step.width/2,step.width/2,step.front,step.back,0,step.top-0.02);
+      // IMG_2196/2287/2327. Only the lowest tread turns at the two
+      // front corners. Cut the same provisional radius through the
+      // riser, inset mortar and first tiles, preserving their setbacks.
+      const radius=step.radius ?? 0, half=step.width/2;
+      const piece=(m:MeshBuilder,a0:number,a1:number,c0:number,c1:number,lo:number,hi:number) => {
+        const tangent=half-radius, centre=step.front+radius;
+        if(!radius || c0>=centre || (a0>=-tangent && a1<=tangent)){
+          fbox(m,front,a0,a1,c0,c1,lo,hi);
+          return;
+        }
+        const ring=[toWorld(front,a0,c1),toWorld(front,a1,c1)];
+        // The riser and the cut clay edge are continuous around each
+        // turn. Keep the caps, back and tiny mortar return hard edged.
+        const curved = new Map<number, [number,number,number]>();
+        for(const sign of [1,-1]){
+          let edge=sign>0 ? a1 : a0;
+          if(sign*edge<=tangent){
+            ring.push(toWorld(front,edge,c0));
+            continue;
+          }
+          // The last column stops 4 mm short of the west cheek.
+          // Keep the mortar inside that cut, returning at the tangent.
+          if(sign>0 && m===B.painted && lo>0){
+            ring.push(toWorld(front,a1,centre));
+            edge-=.004;
+          }
+          for(let k=0;k<=16;k++){
+            const angle=(sign>0 ? k : 16-k)*Math.PI/32;
+            const a=sign*tangent+(edge-sign*tangent)*Math.cos(angle);
+            // Gradient of the local ellipse, including the tile setback.
+            const na=Math.cos(angle)/(edge-sign*tangent), nc=Math.sin(angle)/(c0-centre);
+            const len=Math.hypot(na,nc);
+            curved.set(ring.length,[(front.ax*na+front.cx*nc)/len,0,(front.az*na+front.cz*nc)/len]);
+            ring.push(toWorld(front,a,centre+(c0-centre)*Math.sin(angle)));
+          }
+        }
+        m.horizontal(ring,hi);
+        ring.forEach(([x,z],i)=>{
+          const j=(i+1)%ring.length, [u,v]=ring[j];
+          const n0=curved.get(i), n1=curved.get(j);
+          if (!n0 || !n1 || n0[0]*n1[0]+n0[2]*n1[2] > .999999) {
+            m.quad([x,lo,z],[u,lo,v],[u,hi,v],[x,hi,z]);
+            return;
+          }
+          const w=Math.hypot(u-x,v-z);
+          const a=m.vertex([x,lo,z],n0,0,0), b=m.vertex([u,lo,v],n1,w,0);
+          const c=m.vertex([u,hi,v],n1,w,hi-lo), d=m.vertex([x,hi,z],n0,0,hi-lo);
+          m.tri(a,b,c);
+          m.tri(a,c,d);
+        });
+      };
+      piece(B.painted,-step.width/2,step.width/2,step.front,step.back,0,step.top-0.02);
       // Shallow mortar beneath the four-millimetre tile joints. Keep
       // the outer riser and nose clear of the inset bed.
-      fbox(B.painted,front,-step.width/2+.001,step.width/2-.001,
+      piece(B.painted,-step.width/2+.001,step.width/2-.001,
         step.front+.002,step.back-.001,step.top-.02,step.top-.003);
-      for (let j=0;j<6;j++) {
-        const a = step.width*(j/6-0.5);
-        fbox(B.terra,front,a,a+step.width/6-0.004,step.front,step.back-0.004,step.top-0.02,step.top);
+      // IMG_2327/2540. Two rows of small quarry tiles, provisionally
+      // fitted to each tread. Keep the mortar bed under both rows.
+      const columns=Math.round(step.width/garden.tile);
+      const pitch=step.width/columns, depth=(step.back-step.front)/2;
+      for(let row=0;row<2;row++) {
+        const c=step.front+row*depth;
+        for(let j=0;j<columns;j++) {
+          const a=j*pitch-step.width/2;
+          piece(B.terra,a,a+pitch-.004,c,c+depth-.004,step.top-.02,step.top);
+        }
       }
     }
     B.painted.seed=paintSeed;
@@ -1715,13 +3201,15 @@ export function buildArchitecture(M: Mats): Architecture {
       // IMG_2327. The rolled front and its turn are one sweep in
       // buildSouth. Tuck the planter 3 mm into its inner face below
       // the roll, clear of the tread and the transverse channel.
-      const [end,inside]=toLocal(front,...toWorld(RAMP,0,.92));
-      const side=middle.width/2, turn=lower.width/2+.14, back=-garden.wallThickness/2;
+      const {width,end,far,near,bend,shoulder,start}=gardenRim(front);
+      const side=middle.width/2, turn=bend+width/2, back=-garden.wallThickness/2;
+      const tuck=width/2-.003;
       const point=(a:number,c:number)=>toWorld(front,a,c);
       const outline=[
         point(side,back), point(side,middle.back), point(side,lower.back),
-        point(turn-.003,lower.back), point(turn-.003,inside-.003),
-        point(end,inside-.003), point(end,back),
+        point(bend+tuck,lower.back), point(bend+tuck,near+tuck),
+        point(start,near+tuck), point(shoulder,far+tuck),
+        point(end,far+tuck), point(end,back),
       ];
       // The top tread and door wall already close the first and last
       // sides. Retain white backing behind the open terracotta joints.
@@ -1731,7 +3219,8 @@ export function buildArchitecture(M: Mats): Architecture {
       for(let i=2;i<outline.length-1;i++)
         edge(outline[i],outline[i+1],i===2 ? lower.top-.02 : -.012);
       const soil=height-.06;
-      const fill=[point(turn+.035,face+.105),point(turn+.035,lower.back+.035),
+      // Keep a 35 mm landing for the plaster at the narrow return.
+      const fill=[point(turn+.035,near+width/2+.035),point(turn+.035,lower.back+.035),
         point(jog+.014,lower.back+.035),point(jog+.014,back-.11),
         point(end-.06,back-.11),point(end-.06,face+.105)];
       B.painted.horizontal(outline,height,true,undefined,[fill]);
@@ -1768,10 +3257,72 @@ export function buildArchitecture(M: Mats): Architecture {
           B.painted.quad([x,y,z],[u,y,v],[u,height,v],[x,height,z]);
         }
       };
-      sides(outline,[upper.top,middle.top-.02,middle.top,lower.top-.02],outline.length-1);
+      sides(outline,[upper.top,middle.top-.02,middle.top,lower.top-.02],4);
+      sides(outline.slice(10),[],outline.length-11);
+
+      // IMG_2327. Roll the exposed lip back into the planter, keeping
+      // the scribed tile line below. The provisional 22 mm roll leaves
+      // room inside the 30 mm turn. Extend the two flat ends up to it.
+      const rim=outline.slice(), roll=.022, plaster=B.painted;
+      const section=(k:number,end?:P2) => {
+        const [x,z]=outline[k], angle=Math.max(0,Math.min(2,k-6))*Math.PI/4;
+        const dx=front.ax*Math.cos(angle)-front.cx*Math.sin(angle);
+        const dz=front.az*Math.cos(angle)-front.cz*Math.sin(angle);
+        const ids:number[]=[];
+        for(let s=-1;s<=5;s++){
+          const t=Math.max(s,0)*Math.PI/10, side=Math.cos(t), up=Math.sin(t);
+          const inset=roll*(1-side), y=s<0 ? -.012 : height-roll*(1-up);
+          const p:P2=[x-dx*inset,z-dz*inset];
+          if(s===5) rim[k]=p;
+          ids.push(plaster.vertex([p[0],y,p[1]],end ? [end[0],0,end[1]] : [dx*side,up,dz*side],k,y));
+        }
+        return ids;
+      };
+      let a=section(5);
+      for(let k=6;k<=9;k++){
+        const b=section(k);
+        for(let n=1;n<a.length;n++){
+          plaster.tri(a[n-1],b[n-1],b[n]);
+          plaster.tri(a[n-1],b[n],a[n]);
+        }
+        a=b;
+      }
+      // Fan each flat return from its upper corner to avoid extra
+      // vertices on the vertical seam against the neighbouring panel.
+      const close=(k:number,next:number,normal:P2) => {
+        const vertex=([x,z]:P2,y:number) => plaster.vertex([x,y,z],[normal[0],0,normal[1]],k,y);
+        const loop=[vertex(outline[next],-.012),...section(k,normal)];
+        const topCorner=vertex(outline[next],height);
+        if(next>k) loop.reverse();
+        for(let i=1;i<loop.length;i++) plaster.tri(topCorner,loop[i-1],loop[i]);
+      };
+      close(5,4,[-front.cx,-front.cz]);
+      close(9,10,[front.ax,front.az]);
+
+      // IMG_2196/2287/2327. Provisionally scribe the toe into the
+      // round return. The tread and planter already supply both sides
+      // and the back of this 20 mm notch. Add only exposed faces.
+      // Recess the cut by 0.5 mm and tuck it under the existing edge
+      // to avoid a coplanar sliver after world-space float rounding.
+      const toe=-lower.width/2+.0005, top=lower.top-.0005, joint=lower.back-.004;
+      const nose=point(toe,face), corner=outline[8];
+      const left=point(toe,joint), right=point(jog,joint);
+      const lip=(m:MeshBuilder,[x,z]:P2,[u,v]:P2,lo:number,hi:number) =>
+        m.quad([x,lo,z],[u,lo,v],[u,hi,v],[x,hi,z]);
+      B.painted.seed=B.terra.seed=-1;
+      lip(B.painted,nose,corner,-.012,lower.top-.02);
+      lip(B.terra,nose,corner,lower.top-.02,top);
+      B.terra.horizontal([nose,corner,outline[7],outline[6],right,left],top);
+      lip(B.terra,right,point(-lower.width/2,joint),top-.003,top);
+      // Carry mortar across the tread's 1 mm inset at the rear joint.
+      B.painted.horizontal([point(toe+.001,joint),right,outline[5],
+        point(toe+.001,lower.back)],top-.003);
+      B.painted.seed=paintSeed;
+      B.terra.seed=claySeed;
+
       const fill = [point(east+.10,face+.12),point(jog,face+.12),
         point(jog,back-.09),point(east+.10,back-.09)];
-      B.painted.horizontal(outline,height,true,undefined,[fill]);
+      B.painted.horizontal(rim,height,true,undefined,[fill]);
       const soil=height-.065;
       sides(fill,fill.map(()=>soil),fill.length);
       B.coir.horizontal(fill,soil);
@@ -2023,6 +3574,76 @@ export function buildArchitecture(M: Mats): Architecture {
             runK=null;
             return;
           }
+          // IMG_3173, 2517 and 2688. A rounded low bed end meets the
+          // south pier. Provisional dimensions bridge the offset between
+          // the lane and the plinth without moving the lane edge.
+          if (l.id==="elena-north" && side>0 && Math.abs(s0-23.7)<.01 && s1>s0+1) {
+            const point=(s:number,off:number,h:number):[number,number,number] =>
+              [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
+            const rounded=(s:number) => [
+              point(s,.75,0),point(s,.75,.055),point(s,.762,.083),
+              point(s,.79,.095),point(s,.87,.095),point(s,.87,0)
+            ];
+            const square=(s:number) => [
+              point(s,.75,0),point(s,.75,.2),point(s,.87,.2),point(s,.87,0)
+            ];
+            const tip=rounded(s0), neck=rounded(s0+.12);
+            const full=square(s0+.74), end=square(s1);
+            for(let j=0;j<4;j++) // leave the back open into the return
+              B.painted.quad(tip[j],tip[j+1],neck[j+1],neck[j]);
+            B.painted.quad(tip[0],tip[5],tip[4],tip[1]);
+            B.painted.quad(tip[1],tip[4],tip[3],tip[2]);
+            // Both shoulder facets taper to the same square corner.
+            // Give each triangle its own normal as the roll dies away.
+            B.painted.quad(neck[0],neck[1],full[1],full[0]);
+            for(const j of [1,2]) {
+              const u=neck[j], v=neck[j+1], apex=full[1];
+              const face=normal(u,v,apex);
+              const width=Math.hypot(v[0]-u[0],v[1]-u[1],v[2]-u[2]);
+              B.painted.tri(B.painted.vertex(u,face,0,0),B.painted.vertex(v,face,width,0),
+                B.painted.vertex(apex,face,0,.62));
+            }
+            B.painted.quad(neck[3],neck[4],full[2],full[1]);
+            B.painted.quad(neck[4],neck[5],full[3],full[2]);
+            for(let j=0;j<3;j++) B.painted.quad(full[j],full[j+1],end[j+1],end[j]);
+            B.painted.quad(end[0],end[1],end[2],end[3]);
+            // Bury the rear by 6 mm in the plinth. Share the front
+            // vertices with the rim so there are no coincident faces.
+            const p=point(s0,1.108,0),q=point(s0,1.108,.095);
+            const r=point(s0+.12,1.108,0),t=point(s0+.12,1.108,.095);
+            B.painted.quad(tip[5],p,q,tip[4]);
+            B.painted.quad(tip[4],q,t,neck[4]);
+            B.painted.quad(neck[4],t,r,neck[5]);
+            B.painted.quad(q,p,r,t);
+            runK=null;
+            return;
+          }
+          // IMG_2456/2458, 2203 and 2538. A low white edging sits
+          // below the clipped foliage opposite the east hall. Provisional
+          // height and falls. Keep the old footprint and both end profiles.
+          if (l.id==="elena-north" && side<0 && Math.abs(s0-19.5)<.01 && s1>24.25) {
+            const point=(s:number,off:number,h:number):[number,number,number] =>
+              [a[0]+d[0]*s+n[0]*off,h,a[1]+d[1]*s+n[1]*off];
+            const rim = [
+              [s0,.2,0],[19.68,.2,0],[19.88,.043,.011],
+              [24.03,.043,.011],[24.25,.2,0],[s1,.2,0]
+            ].map(([s,h,bevel])=>[
+              point(s,.75,0),point(s,.75,h-bevel),point(s,.765,h),point(s,.87,h),point(s,.87,0)
+            ]);
+            for (let j=1;j<rim.length;j++) {
+              const left=rim[j-1], right=rim[j];
+              for (let k=0;k<4;k++)
+                B.painted.quad(left[k],right[k],right[k+1],left[k+1]);
+            }
+            const start=rim[0], end=rim[rim.length-1];
+            const near=point(s0,.765,0), far=point(s1,.765,0);
+            B.painted.quad(start[4],near,start[2],start[3]);
+            B.painted.quad(near,start[0],start[1],start[2]);
+            B.painted.quad(end[0],far,end[2],end[1]);
+            B.painted.quad(far,end[4],end[3],end[2]);
+            runK=null;
+            return;
+          }
           // IMG_2196/2265. The east kerb dies into the planted corner
           // before the lamp. Return its low toe inside the rolled bed
           // rim in buildSouth. The last metre of fall is provisional.
@@ -2083,6 +3704,13 @@ export function buildArchitecture(M: Mats): Architecture {
             B.stucco.obox(c0, c1, d[0], d[1], s1 - s0, 0.26, -0.02, h);
             B.painted.obox(c0, c1, d[0], d[1], s1 - s0 + 0.02, 0.32, h, h + 0.06);
             B.painted.obox(c0, c1, d[0], d[1], s1 - s0, 0.2, h + 0.06, h + 0.12);
+            // The projecting coping has no bottom in obox. Looking up
+            // at the lamp from the bend exposed a slit along its lip.
+            const frame = frameFrom([c0,c1],d);
+            const half = (s1-s0)/2;
+            const rim = rectRing(frame,-half-.01,half+.01,-.16,.16);
+            const bearing = rectRing(frame,-half,half,-.13,.13);
+            B.painted.horizontal(rim,h,false,undefined,[bearing]);
             undo?.();
             const pA: P2 = [a[0] + d[0] * s0 + n[0] * l.front, a[1] + d[1] * s0 + n[1] * l.front];
             const pB: P2 = [a[0] + d[0] * s1 + n[0] * l.front, a[1] + d[1] * s1 + n[1] * l.front];
@@ -2131,8 +3759,9 @@ export function buildArchitecture(M: Mats): Architecture {
       acc += len;
     }
   }
-  // deck perimeter: low white wall with hedge on the south and east
-  B.painted.obox((DECK.x0 + DECK.x1) / 2, DECK.z1 + 0.1, 1, 0, DECK.x1 - DECK.x0, 0.2, 0, 0.5);
+  // The surveyed diagonal hedge replaces the east end of this run.
+  const westEnd = -175.3;
+  B.painted.obox((DECK.x0 + westEnd) / 2, DECK.z1 + 0.1, 1, 0, westEnd - DECK.x0, 0.2, 0, 0.5);
 
   addElenaRepairs(B);
   addElenaLaneRepairs(B);
@@ -2215,6 +3844,37 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
 }`
   }),false,"elena-pendant-glass");
   add(evaWalls, lime(), true, "eva-whitewash");
+  northRoofTanks(B);
+  northAlleyCanopy(B);
+  add(northPatios(B), northPatioStone(), true, "north-pool-north-patios");
+  // In the original model the stripe repeat is 1.2 m per four pairs.
+  // Use fabric UVs to carry the stripes round the valance fold.
+  add(northPoolShade(B,true), pilotMaterial({
+    key:"np-awning-blue-stripes",
+    params:{side:THREE.DoubleSide},
+    surface:`
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  float t = uv.x/.30;
+  float w = clamp(fwidth(t),.015,.5);
+  float stripe = smoothstep(.25-w,.25+w,abs(fract(t)-.5));
+  s.albedo = mix(vec3(.014,.076,.262),vec3(.905,.88,.807),stripe)*(.93+.14*fbm2(uv*4.));
+  s.rough = .85;
+  return s;
+}`,
+  }), true, "np-awning-blue-stripes");
+  add(northPoolShade(B), pilotMaterial({
+    key:"np-awning-grey",
+    params:{side:THREE.DoubleSide},
+    surface:`
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  // Linear reflectance of the model's #8e8e8a fabric.
+  s.albedo = vec3(.270,.270,.254)*(.92+.16*fbm2(uv*4.));
+  s.rough = .85;
+  return s;
+}`,
+  }), true, "np-awning-grey");
   add(B.stucco, M.stucco, true, "stucco");
   add(B.painted, M.painted, true, "painted");
   add(B.glass, M.glass, false, "glass");
@@ -2259,8 +3919,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   add(B.coir, M.coir, false, "doormats");
   add(B.hose, M.hose, true, "hose");
   add(B.rubber, M.rubber, false, "rubber");
-  for (const [index, g] of archGeoms.entries()) {
-    const m = new THREE.Mesh(g, index < 2 ? M.painted : M.stucco);
+  for (const g of archGeoms) {
+    const m = new THREE.Mesh(g, paintedArches.has(g) ? M.painted : M.stucco);
     m.castShadow = true;
     m.receiveShadow = true;
     group.add(m);

@@ -35,6 +35,19 @@ const { chromium } = require("playwright");
         });
       }
       const blocked = [];
+      // The rubber ramp starts 5 mm above grade. A downward floor
+      // probe still passes when its narrow leading face is missing.
+      const mat = world.arch.group.getObjectByName("rubber");
+      const forward = new Vector3(WALK.ax,0,WALK.az);
+      for (const c of [.125,.36,.82,1.24,WALK_HW-.005]) {
+        const [x,z] = at(-.03,c);
+        for (const y of [.0005,.0025,.0045]) {
+          const ray = new Raycaster(new Vector3(x,y,z),forward,0,.031);
+          const hit = mat && ray.intersectObject(mat,false)[0];
+          if (!hit || Math.abs(hit.distance-.03)>.0001 || hit.face.normal.dot(forward)>-.999)
+            blocked.push(["ramp leading face",c,y,hit?.distance]);
+        }
+      }
       for (const c of [-0.6, 0.6, 0]) {
         for (let i = -11; i <= (c === 0 ? 125 : 70); i++) {
           if (!world.walkable(...at(i / 10, c))) blocked.push([i / 10, c]);
@@ -45,10 +58,114 @@ const { chromium } = require("playwright");
       const check = (id, p) => {
         if (!world.walkable(...p)) blocked.push([id, ...p]);
       };
+      const kerbs = world.arch.group.getObjectByName("painted");
+      // IMG_2203, 2538: the east crown leaves plaster below the
+      // 3.05 m ceiling. Check the opening and the reveal separately.
+      for (const c of [-1.18,-.63,0,.63,1.18]) {
+        const [x,z] = at(-.15,c);
+        const ray = new Raycaster(new Vector3(x,2,z),new Vector3(0,1,0),0,1.2);
+        const hit = ray.intersectObject(world.arch.group,true)[0];
+        if (!hit || hit.face.normal.y>-.5 || hit.point.y<2.36 || hit.point.y>3.01)
+          blocked.push(["east arch crown",c,hit?.point.y]);
+      }
+      const outward = forward.clone().negate();
+      for (const c of [-.62,0,.62]) {
+        const [x,z] = at(.05,c);
+        const ray = new Raycaster(new Vector3(x,3.02,z),outward,0,.051);
+        const hit = ray.intersectObject(world.arch.group,true)[0];
+        if (!hit || Math.abs(hit.distance-.05)>.0001 || hit.face.normal.dot(forward)<.999)
+          blocked.push(["plaster above east arch",c]);
+      }
+      // Look straight up at the two narrow returns above the pots.
+      // A horizontal wall probe misses an open underside at the spring.
+      const trimUnder = (a,c,y) => {
+        const [x,z] = at(a,c);
+        const ray = new Raycaster(new Vector3(x,y-.02,z),new Vector3(0,1,0),0,.021);
+        if (!ray.intersectObject(kerbs,false).some(h=>h.face.normal.y<-.999 && Math.abs(h.point.y-y)<.0001))
+          blocked.push(["arch trim underside",a,c,y]);
+      };
+      for (const side of [-1,1]) for (const a of [8.695,8.755,8.91,9.065,9.125])
+        for (const c of [1.115,1.145]) trimUnder(a,c*side,1.77);
+      // The south band on the lane side must face the approaching walker.
+      for (const c of [-1.61,-1.635,-1.82]) {
+        trimUnder(-.34,c,1.67);
+        const [x,z] = at(-.39,c);
+        const ray = new Raycaster(new Vector3(x,1.71,z),forward,0,.031);
+        if (!ray.intersectObject(kerbs,false).some(h=>h.face.normal.dot(forward)<-.999 && Math.abs(h.distance-.03)<.0001))
+          blocked.push(["arch trim front",c]);
+      }
+      // IMG_2201, 2363 and 2974. A clear centreline alone missed the
+      // duplicated east planters because the gate and street axes diverge.
+      const gatePoint = (a,c) => toWorld(GATE,a,c);
+      for (const mid of [1.3,2.2,4.7,5.6,6.5,7.4]) {
+        for (const a of [mid-.399,mid,mid+.399]) {
+          const [x,z] = gatePoint(a,0);
+          for (const side of [-1,1]) {
+            const dir = new Vector3(side*GATE.cx,0,side*GATE.cz);
+            const ray = new Raycaster(new Vector3(x,.155,z),dir,0,1.5);
+            // The last west return overlaps another painted face.
+            const hits = ray.intersectObject(kerbs,false);
+            const hit = hits[0];
+            if (!hit || (side < 0 ? hit.distance < 1.10 : !hits.some(h=>Math.abs(h.distance-.79)<.002)))
+              blocked.push(["north planter layout",a,side,hit?.distance]);
+            if (hit && world.walkable(...gatePoint(a,side*(hit.distance-.19))))
+              blocked.push(["north wall clearance",a,side]);
+            check("north side lane",gatePoint(a,side*.36));
+          }
+        }
+      }
+      // The fixed gate stop ends at a=-1. A diagonal approach from the
+      // lawn can still clip a free stile unless the margin wraps its end.
+      for (const side of [-1,1]) {
+        check("clear gate throat",gatePoint(-.92,side*.509));
+        for (let angle=0;angle<=90;angle+=5) {
+          const t=angle*Math.PI/180;
+          const p=gatePoint(-.915-.199*Math.cos(t),side*(.714-.199*Math.sin(t)));
+          if (world.walkable(...p)) blocked.push(["open gate tip",side,angle]);
+        }
+      }
+      // IMG_2363. A continuous east wall faces the barred west
+      // window. Check both the exposed privacy wall and the west sill.
+      for (const a of [1.05,1.55,2.04,2.9,5.86,7.3]) {
+        const [x,z] = gatePoint(a,0);
+        for (const y of [.53,1.18,1.76]) {
+          const ray = new Raycaster(new Vector3(x,y,z),new Vector3(-GATE.cx,0,-GATE.cz),0,1.2);
+          const hit = ray.intersectObject(world.arch.group,true)[0];
+          if (!hit || Math.abs(hit.distance-1.15)>.002)
+            blocked.push(["east privacy wall",a,y,hit?.distance]);
+        }
+      }
+      for (const a of [2.52,3.36,4.20,6.37,7.21,8.05]) {
+        const [x,z] = gatePoint(a,1.22);
+        const ray = new Raycaster(new Vector3(x,.48,z),new Vector3(0,1,0),0,.04);
+        if (!ray.intersectObject(kerbs,false).some(h=>Math.abs(h.point.y-.51)<.0001))
+          blocked.push(["west sill underside",a]);
+      }
+      for (const side of [-1,1]) for (const a of [-.29,-.14,0]) {
+        check("clear of pier",at(a,side*1.32));
+        if (world.walkable(...at(a,side*1.35))) blocked.push(["pier clearance",a,side]);
+      }
+      // The lane bends away from the west wall. Keep both off-centre
+      // tracks inside the narrowest part of its existing public boundary.
+      const { Player } = await import("/src/pilot/camera/player.ts");
+      for (const hz of [30,60,120]) for (const run of [false,true]) {
+        for (const dir of [-1,1]) for (const c of [-.56,.36]) {
+          const walker = new Player(world);
+          walker.teleport(...gatePoint(dir>0 ? .82 : 7.9,c),
+            Math.atan2(dir*GATE.ax,-dir*GATE.az)*180/Math.PI,0);
+          let reached=false;
+          for (let t=0;t<5*hz;t++) {
+            walker.update(1/hz,{lookDX:0,lookDY:0,crouch:false,run,move:{x:0,y:1}},0);
+            const [a,lateral]=toLocal(GATE,walker.x,walker.z);
+            if (Math.abs(lateral-c)>.01) break;
+            if (dir>0 ? a>=7.9 : a<=.82) { reached=true; break; }
+          }
+          if (!reached) blocked.push(["north gate approach",dir,c,run,hz]);
+        }
+      }
       // IMG_2800 and IMG_2967. A centreline walk can miss broken low
       // walls. Test the two returns separately and keep both lanes open.
       const crossing = frameFrom([-145.08,52.69], [19.67,33.76]);
-      const kerbs = world.arch.group.getObjectByName("painted");
       const corner = (n,w) => toWorld(crossing,-n+.0101*w,w);
       for (const side of [-1,1]) {
         if (world.walkable(...corner(.93,.81*side))) blocked.push(["inside bed",side]);
@@ -65,6 +182,19 @@ const { chromium } = require("playwright");
         check("Cervantes crossing",corner(offset,i/20));
         if (i>=0) check("Elena crossing",corner(i/20,offset));
       }
+      // At the lamp wall the cap projects 30 mm on either side and
+      // 10 mm at the ends. A horizontal ray misses an open underside.
+      const { pts, front } = LANES.find(l=>l.id==="cervantes");
+      const lampRun = frameFrom(pts[1],[pts[2][0]-pts[1][0],pts[2][1]-pts[1][1]]);
+      const soffit = (s,c) => {
+        const [x,z] = toWorld(lampRun,s,c-front);
+        const ray = new Raycaster(new Vector3(x,1.83,z),new Vector3(0,1,0),0,.021);
+        if (!ray.intersectObject(kerbs,false).some(h=>h.face.normal.y<-.99 && Math.abs(h.point.y-1.85)<.0001))
+          blocked.push(["lamp wall underside",s,c]);
+      };
+      for (const s of [6.01,7.5,9,10.5,11.99])
+        for (const c of [.015,-.275]) soffit(s,c);
+      for (const s of [5.995,12.005]) soffit(s,-.13);
       // IMG_2197 and 2799 show the south frontage continuing across
       // the end of Elena. The public southern branch lies 10 m west.
       const cervantes = frameFrom([-145.08,52.69],[.859014,-.511951]);
@@ -146,7 +276,6 @@ const { chromium } = require("playwright");
       });
       // Use a level test strip so a changing grade or sliding contact
       // cannot mask a speed regression. The full passage runs below.
-      const { Player } = await import("/src/pilot/camera/player.ts");
       const speeds = [];
       for (const [x,y,run,crouch] of [[0,1,false,false],[1,1,false,false],
           [0,.5,false,false],[0,1,true,false],[0,1,true,true]]) {

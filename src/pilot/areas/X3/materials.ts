@@ -245,10 +245,19 @@ function buildSignMaterial(kind: X3SignKind): Material {
   const tex = new CanvasTexture(c);
   tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = 4;
-  return new MeshStandardMaterial({
-    map: tex,
-    roughness: 0.58,
-    metalness: 0.04,
+  // The shared scene pass needs both colour and normal outputs,
+  // including distant signs viewed from the garden.
+  return pilotMaterial({
+    key: "x3-sign",
+    params: { map: tex },
+    surface: `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  s.albedo = vec3(1.);
+  s.rough = .58;
+  s.metal = .04;
+  return s;
+}`,
   });
 }
 

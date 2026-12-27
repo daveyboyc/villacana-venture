@@ -6,11 +6,25 @@ const assert = require("node:assert/strict");
 const out = process.argv[2] || "/tmp/h1";
 const base = process.env.PILOT_BASE || "http://localhost:4731";
 const quality = process.env.QUALITY || "performance";
-const viewport = { width: 360, height: 480 };
+const viewport = process.env.PATIO === "1" ? { width: 1024, height: 458 } : { width: 360, height: 480 };
 // Poses use [first coordinate, second coordinate, yaw, pitch, eye height] in metres and degrees.
 // The south reverse poses repeat walk 27 frames 008, 011 and 013. The survey fits supplement
 // the original named cameras, which retain their hero settings.
 const worldViews = {
+  // North Pool. IMG_2205 pump and turf, IMG_2204 ladders, IMG_3169 gate.
+  // Diagnostic poses at walking height and low down, not solved camera matches.
+  pumpHatch: [-168.45, 18.95, 305, -42, 1.35],
+  deckLow: [-169.12, 20.48, 285, -12, .45],
+  ladderEast: [-171.76, 16.25, 201, -32, .88],
+  ladderSouth: [-179.96, 25.58, 42, -26, .80],
+  // Standing checks from the actual North Pool circuit (frames 29, 34, 27 at 1 fps).
+  showerPair: [-181.05, 18.59, 33, -5, 1.62],
+  northRow: [-173.77, 14.33, 350, 4, 1.62],
+  // Left pan from the same standing mark includes the alley canopy and outboard shutter bank.
+  northPier: [-173.77, 14.33, 316, 5, 1.62],
+  westReturn: [-182.98, 21.72, 343, 6, 1.62],
+  westSteps: [-182.98, 21.72, 302, -2, 1.62],
+  gateReturn: [-170.05, 20.85, 124, -9, 1.62],
   lawnClear: [-151.48664282804893, 61.3392281677004, 264, -11, 1.62],
   cover2342: [-151.48664282804893, 61.3392281677004, 269, -26, 1.62],
   garden2196: [-152.2, 59.1, 344, -18, 1.62],
@@ -28,6 +42,16 @@ const worldViews = {
   southTurn: [-145.06423, 52.71707, 104.48, -16, 1.62],
   southEast: [-144.807095, 52.56016, 65.2534, -16, 1.62],
 };
+// GATE local metres, negative along the path towards the pool.
+// IMG_3169 and 3170 inform the reverse views. These are estimated
+// walking positions under the ordinary H1 sun, not solved photo poses.
+const gateViews = {
+  ...(process.env.PATIO === "1" ? { stair: [-5.15,.28,185,-22,1.14] } : {}),
+  forkReturn: [-10.3, 0, 151, -8, 1.62],
+  coverFar: [-8.4, -.28, 133, -38, 1.62],
+  coverNear: [-4.8, .24, 130, -34, .88],
+  flowerLow: [-4.1, -.15, 292, -14, .65],
+};
 const rampViews = {
   near2540: [-4, -.37, 239, -11, 1.62],
   down2265: [4.24, -.11, 57.61, -13.57, 1.62],
@@ -35,8 +59,10 @@ const rampViews = {
   fit2540: [-3.92, -.21, 243.25, -13.12, 1.62],
 };
 const views = {
-  H1: null, H2: null, H3: null, H6: null, H7: null, H10: null, H11: null, H12: null,
-  H14: null, H21: null, H22: null,
+  NP5: null, NP6: null, NP7: null,
+  H1: null, H2: null, H3: null, H6: null, H7: null, H8: null, H10: null, H11: null, H12: null,
+  H14: null, H17: null, H21: null, H22: null,
+  ...gateViews,
   ...worldViews,
   ...rampViews,
   // Remaining poses are local to WALK.
@@ -52,12 +78,32 @@ const views = {
   approach: [-1.35, 0, 240.29, -6],
   return: [10.2, 0, 60.29, -5],
 };
+// NORTH_SWEEP=1 adds two fixed-foot pans to the selected stills. These are
+// sparse wind samples, not frame-rate or continuous movement evidence.
+// Each pan gets its own exposure reset at the first mark only.
+const sweeps = {};
+if (process.env.NORTH_SWEEP === "1") {
+  for (const [name, from, to] of [
+    ["north", worldViews.northPier, worldViews.northRow],
+    ["west", worldViews.westReturn, worldViews.westSteps],
+  ]) {
+    assert.deepEqual(from.slice(0, 2), to.slice(0, 2));
+    for (let i = 0; i <= 16; i++) {
+      const id = name + "Pan" + String(i).padStart(2, "0");
+      const u = (1 - Math.cos(Math.PI * i / 16)) / 2;
+      const pose = from.map((v, k) => v + u * (to[k] - v));
+      sweeps[id] = { pose, index: i };
+    }
+  }
+}
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   if (fs.existsSync(out + "/frames.json")) throw Error("Choose a new output directory for each completed comparison");
   const browser = await chromium.launch({
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || "/usr/bin/chromium",
-    args: ["--no-sandbox", "--enable-unsafe-swiftshader"],
+    args: process.env.MESA === "1"
+      ? ["--use-gl=angle", "--use-angle=gl-egl", "--ignore-gpu-blocklist", "--disable-software-rasterizer"]
+      : ["--no-sandbox", "--enable-unsafe-swiftshader"],
   });
   const frames = [], errors = [];
   try {
@@ -71,40 +117,48 @@ const views = {
       });
       await page.goto(base + "/pilot.html?cam=H1&hud=0&q=" + quality + "&t=" + time);
       await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, { timeout: Number(process.env.PILOT_READY_TIMEOUT_MS || 240000) });
-      for (const id of (process.env.VIEWS || Object.keys(views).join(",")).split(",")) {
-        assert(Object.hasOwn(views, id));
-        const { jpeg, ...row } = await page.evaluate(async ({ id, pose, near, junction }) => {
+      const stills = (process.env.VIEWS ?? Object.keys(views).join(",")).split(",").filter(Boolean);
+      const selected = [...stills, ...Object.keys(sweeps)];
+      assert(selected.length, "No views selected");
+      for (const id of selected) {
+        const pan = sweeps[id];
+        assert(pan || Object.hasOwn(views, id));
+        const { jpeg, ...row } = await page.evaluate(async ({ id, pose, gate, near, junction, index }) => {
           const { findHero } = await import("/src/pilot/area.ts");
           const { G } = await import("/src/pilot/render/globals.ts");
-          const { WALK, RAMP } = await import("/src/pilot/scene/site.ts");
+          const { WALK, RAMP, GATE } = await import("/src/pilot/scene/site.ts");
           const { toWorld } = await import("/src/pilot/util/geom.ts");
           const { goHero, player, camera, pipeline, scene, store, world } = window.__pilot;
           const h = findHero(near ? "H3" : junction ? "H12" : pose ? "H1" : id);
           if (!h) throw Error("Missing lighting reference for " + id);
-          const fovs = { down2265: 74, gardenFit: 56, junction2800: 2 * Math.atan(800 / 1235) * 180 / Math.PI };
+          const fovs = { stair: 59, down2265: 74, gardenFit: 56, junction2800: 2 * Math.atan(800 / 1235) * 180 / Math.PI };
           camera.fov = fovs[id] ?? (near ? 62 : h.fov);
           camera.updateProjectionMatrix();
-          goHero(h);
+          if (!index) goHero(h);
           if (pose) {
             const [a, c, yaw, pitch, eye = 1.62] = pose;
-            const [x, z] = junction ? [a, c] : toWorld(near ? RAMP : WALK, a, c);
+            const [x, z] = junction ? [a, c] : toWorld(gate ? GATE : near ? RAMP : WALK, a, c);
             if (!world.walkable(x, z)) throw Error(id + " outside walkable space");
             player.teleport(x, z, yaw, pitch, world.groundY(x, z) + eye);
           }
-          if ((junction || near) && world.sections?.update(player.x,player.z,false)) pipeline.renderer.shadowMap.needsUpdate = true;
+          if (junction || near || gate) {
+            if (window.__pilot.updateSections) window.__pilot.updateSections();
+            else if (world.sections?.update(player.x,player.z,false)) pipeline.renderer.shadowMap.needsUpdate = true;
+          }
           player.apply(camera, 0, 0);
           scene.children.find(o => o.renderOrder === -1000).position.copy(camera.position);
-          G.uTime.value = 5;
-          pipeline.exposure.reset();
+          const seconds = 5 + (index ?? 0) * .5;
+          G.uTime.value = seconds;
+          if (!index) pipeline.exposure.reset();
           const gl = pipeline.renderer.getContext();
-          pipeline.render(scene, camera, { time: 5, dt: 1 / 60 });
+          pipeline.render(scene, camera, { time: seconds, dt: index ? .5 : 1 / 60 });
           gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
           if (gl.isContextLost()) throw Error("WebGL context lost");
-          return { id, time: store.value.time, quality: store.value.quality,
+          return { id, ...(index === undefined ? {} : { seconds, wind: G.uWind.value }), time: store.value.time, quality: store.value.quality,
             xyz: camera.position.toArray(), yaw: player.yaw * 180 / Math.PI,
             pitch: player.pitch * 180 / Math.PI, fov: camera.fov,
             jpeg: gl.canvas.toDataURL("image/jpeg", 0.94).split(",")[1] };
-        }, { id, pose: views[id], near: Object.hasOwn(rampViews, id), junction: Object.hasOwn(worldViews, id) });
+        }, { id, pose: pan?.pose ?? views[id], index: pan?.index, gate: Object.hasOwn(gateViews, id), near: Object.hasOwn(rampViews, id), junction: !!pan || Object.hasOwn(worldViews, id) });
         assert.equal(row.time, time);
         assert.equal(row.quality, quality);
         assert.deepEqual(errors, []);
