@@ -131,3 +131,11 @@ Check for a continuous worn area between o7 and o8, clear stone coping, irregula
 Compare the foreground in `deckLow` with IMG_2205 and IMG_3169. Look for short green and straw-coloured tips between the pump and the path, with clear paving at the lower right. Check the curved end of the path as well as the straight sides. The placement filter uses the mapped `pool-link` centreline and half-width plus the existing 0.36 m limestone border. The extra clearance of 70% of mown blade height for lean and movement is provisional. The filter runs after the random draws and preserves each surviving blade's original colour seed.
 
 Blade spacing and contrast within the existing 1.6–3.4 m fade around the pump are provisional. The two fine patterns use the projected pixel footprint to soften distant detail. Compare both lighting conditions at both landscape presets and inspect the portrait Performance view for aliasing and gaps at the stone edge. Check that the hatch, coping and path still meet the grass at their original boundaries.
+
+### North Pool coping and Calle Elena mortar
+
+Use the same 13 landscape poses in each preset and the 15 portrait poses above at midday and golden hour. Keep the exposure, order and camera positions fixed.
+
+- Compare the raised cream lip and darker return at H17 and ladderEast with IMG_2204 and IMG_2205. The crest above +16 mm, damp shading from −13 to +12 mm and thin deck-side joint are provisional finishes on the existing profile. The mosaic and water heights stay fixed. The North Pool uses a separate material from the Middle Pool.
+- Check deckLow against IMG_3169 and IMG_2205 for fine green tips interspersed with pale dry grass. The crossed patterns have provisional spacing of roughly 4–9 mm. Check for streaks and distance shimmer. Keep the curved paving clear.
+- Compare H10floor and H10 with IMG_2974 and IMG_3171/3172. The clay grid retains its 420 mm pitch and nominal 22 mm joints. Mortar extending up to 5 mm into worn corners and grey deposits near the lips are provisional. Check the approach from H6 for continuous joints.
