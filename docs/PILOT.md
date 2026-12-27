@@ -91,3 +91,9 @@ The Elena route follows the mapped lane. The alternate Miguel connection uses th
 Both pools use registry outlines extracted by `scripts/pilot_extract.py`. Keep every pool free of glass barriers, posts and invisible perimeter fences. The water itself stops the player.
 
 Click or tap the scene to enable audio on a direct camera link. Distant surf and intermittent birdsong are generated locally with Web Audio. The Sound toggle in Settings mutes the entire mix.
+
+### Gate lawn and foliage bounds
+
+At NP7 look left of the iron gate towards the narrow brown door. IMG_3169 shows separate pale treads crossing the grass to the threshold. IMG_3170 shows the threshold at the edge of the frame. The existing GATE frame from the Elena north model fixes the local direction. Four outlines, 0.40–0.46 m wide, their offsets 0.62–2.11 m from the wall, the 5 mm surface offset and the matching patio finish are provisional. These visual details leave the threshold, lane, collision and mapped footprints unchanged. Compare NP6 and NP7 in both lights and presets. Check for grass clipping, overlap with the public path and a visible break between stones.
+
+In Performance the camera also tests the box enclosing the wind-expanded blades in each distance group that passed the sphere test. This can reject a long hedge just outside the view. It leaves the distance threshold and full shadow geometry unchanged. Compare the submission counts above and check the gate edges during turns. A lower draw count alone cannot establish sustained frame rates or thermal behaviour on a phone.
