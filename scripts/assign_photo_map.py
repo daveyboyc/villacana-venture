@@ -93,6 +93,18 @@ def features(s):
     elena=json.loads((ROOT/'data/elena_north.json').read_text())
     for f in [elena['gateway'],*elena['walls'],*elena['beds'],*elena['planters'],elena['gardenPath'],elena['frontPatioFloor']]:
         add('elena_north.json:'+f['id'],f['name'],'reference feature','authored photo/map interpretation',evidence=f['evidence'],**{k:f[k] for k in ('ring','points') if k in f})
+    fittings=json.loads((ROOT/'data/elena_portal_fittings.json').read_text())
+    # Locate the wall lamp and bars from the lane axis also used in both renderers.
+    def portal_point(station, offset):
+        x,z=elena['lane']['from']
+        u,v=elena['lane']['to']
+        length=math.hypot(u-x,v-z)
+        return [x+((u-x)*station-(v-z)*offset)/length, z+((v-z)*station+(u-x)*offset)/length]
+    lamp=fittings['lantern']
+    anchors=[portal_point(lamp['station'],lamp['offset'])]
+    anchors.extend(portal_point(s,1.608) for s in [*fittings['shoulderStations'],fittings['grilleStation']])
+    add('elena_portal_fittings.json:'+fittings['id'],fittings['name'],'reference feature',fittings['trust'],
+        points=anchors,evidence=fittings['evidence'])
     sw=json.loads((ROOT/'data/middle_pool_sw_gateway.json').read_text())
     fl=json.loads((ROOT/'data/middle_pool_steps.json').read_text());L=math.dist(fl['foot'],fl['toward'])
     gate=[fl['foot'][i]+(fl['toward'][i]-fl['foot'][i])/L*sw['gatewayAlong'] for i in range(2)]

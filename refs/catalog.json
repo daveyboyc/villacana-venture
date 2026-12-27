@@ -812,6 +812,7 @@
   },
   "citedBy": [
    "elena_north.json:elena-north-tree-bed-2",
+   "elena_north.json:elena-north-west-lower-bed",
    "elena_north.json:elena-north-planter-box-1",
    "elena_north.json:elena-north-planter-box-2"
   ],
@@ -954,6 +955,7 @@
    "elena_north.json:elena-north-garden-wall",
    "elena_north.json:elena-north-window-return",
    "elena_north.json:elena-north-tree-bed-1",
+   "elena_north.json:elena-north-west-lower-bed",
    "elena_north.json:elena-north-planter-box-1",
    "elena_north.json:elena-north-planter-box-2",
    "elena_north.json:elena-north-garden-door-path"
@@ -1056,10 +1058,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "elena_north.json:elena-north-west-lower-bed",
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
-   "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-steps-ramp"
+   "backdrop.json:aerial-trees"
   ],
   "subject": "Opposite exit of the covered passage onto Calle Elena",
   "headingOff": 101
@@ -2918,8 +2920,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-steps-ramp",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor",
-   "elena_lane_paving.json:elena-north-three-column"
+   "elena_portal_fittings.json:elena-portal-fittings",
+   "elena_walkway.json:elena-walkway-floor"
   ],
   "subject": "The CALLE ELENA plaque in the covered walkway"
  },
@@ -7288,7 +7290,7 @@
    "backdrop.json:aerial-trees",
    "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_walkway.json:elena-walkway-east-bay-doors"
+   "elena_north.json:elena-north-west-lower-bed"
   ]
  },
  {
@@ -7443,7 +7445,9 @@
    "altitude": 7.4,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_portal_fittings.json:elena-portal-fittings"
+  ],
   "looksAt": [
    -153.0,
    49.7
@@ -9692,9 +9696,9 @@
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-steps-ramp",
+   "elena_portal_fittings.json:elena-portal-fittings",
    "backdrop.json:aerial-trees",
-   "elena_lane_paving.json:elena-north-three-column",
-   "street:elena-north"
+   "elena_lane_paving.json:elena-north-three-column"
   ],
   "subject": "East portal steps, ramp and plaque of the Elena covered walkway"
  },
@@ -9739,8 +9743,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-steps-ramp",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-floor",
-   "elena_lane_paving.json:elena-north-three-column"
+   "elena_portal_fittings.json:elena-portal-fittings",
+   "elena_walkway.json:elena-walkway-floor"
   ],
   "subject": "East portal steps and ramp of the Calle Elena covered walkway",
   "headingOff": 67
@@ -10168,10 +10172,10 @@
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "elena_north.json:elena-north-west-lower-bed",
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
-   "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-steps-ramp"
+   "backdrop.json:aerial-trees"
   ],
   "subject": "East portal of the Elena covered walkway looking out to the lane",
   "headingOff": 49
@@ -16167,6 +16171,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "elena_north.json:elena-north-west-lower-bed",
    "lane_walls.json:elena-north-corner-patio-wall",
    "cervantes_lane_edges.json:cervantes-elena-corner-bed",
    "elena_north_corner.json:elena-north-corner-bed"
@@ -16217,10 +16222,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "elena_north.json:elena-north-west-lower-bed",
    "backdrop.json:aerial-trees",
    "elena_lane_paving.json:elena-north-three-column",
-   "street:elena-north",
-   "elena_walkway.json:elena-walkway-steps-ramp"
+   "street:elena-north"
   ]
  },
  {
@@ -16260,9 +16265,9 @@
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
    "elena_north.json:elena-north-planter-west",
+   "elena_portal_fittings.json:elena-portal-fittings",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_lane_paving.json:elena-north-three-column"
+   "elena_walkway.json:elena-walkway-steps-ramp"
   ]
  },
  {
@@ -16307,8 +16312,8 @@
   "looksAtFeatures": [
    "elena_walkway.json:elena-walkway-steps-ramp",
    "backdrop.json:aerial-trees",
-   "elena_walkway.json:elena-walkway-wall-details",
-   "elena_north.json:elena-north-planter-west"
+   "elena_portal_fittings.json:elena-portal-fittings",
+   "elena_walkway.json:elena-walkway-wall-details"
   ],
   "subject": "Three steps, red studded ramp and the CALLE ELENA 18 36 tile sign at the east mouth of the covered Elena walkway"
  },
@@ -16439,7 +16444,7 @@
    "backdrop.json:aerial-trees",
    "elena_walkway.json:elena-walkway-floor",
    "elena_walkway.json:elena-walkway-steps-ramp",
-   "elena_lane_paving.json:elena-north-three-column"
+   "elena_north.json:elena-north-west-lower-bed"
   ]
  },
  {
@@ -19772,6 +19777,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "elena_portal_fittings.json:elena-portal-fittings",
    "elena_walkway.json:elena-walkway-wall-details"
   ],
   "looksAt": [
@@ -19828,7 +19834,7 @@
    "elena_walkway.json:elena-walkway-steps-ramp",
    "backdrop.json:aerial-trees",
    "elena_walkway.json:elena-walkway-floor",
-   "elena_lane_paving.json:elena-north-three-column"
+   "elena_portal_fittings.json:elena-portal-fittings"
   ],
   "subject": "East mouth of the Calle Elena 18 36 covered walkway: steps, red studded ramp and wall plaques"
  },
@@ -20088,10 +20094,10 @@
   ],
   "looksAtBasis": "estimated 6 m along the heading",
   "looksAtFeatures": [
+   "elena_north.json:elena-north-west-lower-bed",
    "backdrop.json:aerial-trees",
-   "elena_lane_paving.json:elena-north-three-column",
-   "street:elena-north",
-   "elena_north.json:elena-north-planter-box-1"
+   "elena_portal_fittings.json:elena-portal-fittings",
+   "elena_lane_paving.json:elena-north-three-column"
   ]
  },
  {
@@ -20407,6 +20413,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "elena_north.json:elena-north-west-lower-bed",
    "lane_walls.json:elena-north-corner-patio-wall"
   ],
   "looksAt": [
@@ -20417,8 +20424,8 @@
   "looksAtFeatures": [
    "elena_north_corner.json:elena-north-corner-bed",
    "backdrop.json:aerial-trees",
-   "lane_walls.json:elena-north-corner-patio-wall",
-   "elena_lane_paving.json:elena-north-three-column"
+   "elena_north.json:elena-north-west-lower-bed",
+   "lane_walls.json:elena-north-corner-patio-wall"
   ],
   "subject": "trained climber on the white wall west of the Elena/Cervantes corner"
  },
@@ -20448,17 +20455,19 @@
    "altitude": 7.3,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_north.json:elena-north-west-lower-bed"
+  ],
   "looksAt": [
    -151.0,
    47.0
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "elena_north.json:elena-north-west-lower-bed",
    "elena_north.json:elena-north-planter-box-1",
    "elena_north.json:elena-north-planter-box-2",
-   "backdrop.json:aerial-trees",
-   "elena_lane_paving.json:elena-north-three-column"
+   "backdrop.json:aerial-trees"
   ],
   "subject": "Projecting barred window with moulded cornice and shutters on the west facade of Calle Elena north"
  },
@@ -20489,17 +20498,20 @@
    "altitude": 7.7,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "elena_north.json:elena-north-west-lower-bed",
+   "elena_portal_fittings.json:elena-portal-fittings"
+  ],
   "looksAt": [
    -152.0,
    44.0
   ],
   "looksAtBasis": "reviewed",
   "looksAtFeatures": [
+   "elena_north.json:elena-north-west-lower-bed",
+   "elena_portal_fittings.json:elena-portal-fittings",
    "backdrop.json:aerial-trees",
-   "elena_lane_paving.json:elena-north-three-column",
-   "street:elena-north",
-   "elena_north.json:elena-north-planter-box-1"
+   "elena_lane_paving.json:elena-north-three-column"
   ],
   "subject": "West house facades along Calle Elena north with projecting barred windows and upper balconies"
  },
@@ -20615,6 +20627,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "elena_portal_fittings.json:elena-portal-fittings",
    "elena_walkway.json:elena-walkway-wall-details"
   ],
   "looksAt": [
@@ -26733,7 +26746,7 @@
    "elena_lane_paving.json:elena-north-three-column",
    "street:elena-north",
    "backdrop.json:aerial-trees",
-   "elena_north.json:elena-north-magnolia-bed"
+   "elena_north.json:elena-north-west-lower-bed"
   ]
  },
  {

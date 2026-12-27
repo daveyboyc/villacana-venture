@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 793,
-  "photosCitedByModel": 338,
-  "modelFeaturesWithPhotoCitations": 507
+  "features": 795,
+  "photosCitedByModel": 341,
+  "modelFeaturesWithPhotoCitations": 509
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "nodes": [
@@ -2529,6 +2529,20 @@
    ]
   },
   {
+   "id": "elena_north.json:elena-north-west-lower-bed",
+   "name": "Elena north · lower kerbed bed under the west house windows",
+   "kind": "reference feature",
+   "source": "authored photo/map interpretation",
+   "evidence": [
+    "IMG_2686.jpg",
+    "IMG_2198.jpg",
+    "IMG_2201.jpg",
+    "IMG_2969.jpg",
+    "IMG_2970.jpg",
+    "IMG_2971.jpg"
+   ]
+  },
+  {
    "id": "elena_north.json:elena-north-planter-box-1",
    "name": "Elena north · white planter box",
    "kind": "reference feature",
@@ -2566,6 +2580,18 @@
    "source": "authored photo/map interpretation",
    "evidence": [
     "IMG_2363.jpg"
+   ]
+  },
+  {
+   "id": "elena_portal_fittings.json:elena-portal-fittings",
+   "name": "Elena tunnel wall lantern and window grilles",
+   "kind": "reference feature",
+   "source": "Estimated lane metres from lane.from towards lane.to, west offset positive. Lantern and western grille follow Afterlight. The two flanking cages use existing registry wall midpoints. Heights, projections and bracket return are provisional.",
+   "evidence": [
+    "IMG_2806.jpg",
+    "IMG_2974.jpg",
+    "IMG_2971.jpg",
+    "IMG_2461.jpg"
    ]
   },
   {
@@ -13101,6 +13127,12 @@
   },
   {
    "from": "photo:IMG_2198.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2198.jpg",
    "to": "elena_north.json:elena-north-planter-box-1",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -13284,6 +13316,12 @@
   {
    "from": "photo:IMG_2201.jpg",
    "to": "elena_north.json:elena-north-tree-bed-1",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2201.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
   },
@@ -20751,6 +20789,12 @@
    "angleOffset": 10.2
   },
   {
+   "from": "photo:IMG_2461.jpg",
+   "to": "elena_portal_fittings.json:elena-portal-fittings",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2462.jpg",
    "to": "street:cervantes",
    "relation": "camera-nearby",
@@ -26979,6 +27023,12 @@
   },
   {
    "from": "photo:IMG_2686.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2686.jpg",
    "to": "lane_walls.json:elena-north-corner-patio-wall",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -30004,6 +30054,12 @@
   },
   {
    "from": "photo:IMG_2806.jpg",
+   "to": "elena_portal_fittings.json:elena-portal-fittings",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2806.jpg",
    "to": "elena_walkway.json:elena-walkway-wall-details",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -30638,6 +30694,12 @@
   },
   {
    "from": "photo:IMG_2969.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2969.jpg",
    "to": "lane_walls.json:elena-north-corner-patio-wall",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -30676,6 +30738,12 @@
    "angleOffset": 17.9
   },
   {
+   "from": "photo:IMG_2970.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
    "from": "photo:IMG_2971.jpg",
    "to": "street:elena-north",
    "relation": "camera-nearby",
@@ -30707,6 +30775,18 @@
    "relation": "possibly-in-view",
    "distance": 31.8,
    "angleOffset": 28.5
+  },
+  {
+   "from": "photo:IMG_2971.jpg",
+   "to": "elena_north.json:elena-north-west-lower-bed",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2971.jpg",
+   "to": "elena_portal_fittings.json:elena-portal-fittings",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2972.jpg",
@@ -30753,6 +30833,12 @@
    "to": "street:elena-north",
    "relation": "camera-nearby",
    "gap": 0.6
+  },
+  {
+   "from": "photo:IMG_2974.jpg",
+   "to": "elena_portal_fittings.json:elena-portal-fittings",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_2974.jpg",

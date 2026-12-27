@@ -8,6 +8,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 | Piece | Area | Where | State |
 |---|---|---|---|
+| Elena north, saved notes 2 and 6 | elena | #538 | Base planting, white planters, lamp and window grilles. Positions provisional. |
 | [South upper window](reviews/mp1-south-window/README.md) | middle-pool | #534 | Each face now cuts its own openings. The window is clear and the two lamps draw once each. The pointed trim below the sill is missing and the glass is darker than in the photo. |
 | [West steps patrol](reviews/mp1-west-patrol/README.md) | middle-pool | #529 | Diagnostic only. 1,143 samples in both directions and across the bank. Exact step stations and bank profile remain estimates. |
 | North and west terraces, planting, pool fittings and golden hour | north-pool | [#530](reviews/afterlight-north-pool/README.md) | Pass 25 received scoped photo approval for the planting and awning. Contact shadows, the landing and the passage remain below Elena. The brief excludes the pool fence. |
@@ -59,11 +60,11 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 | # | Note | Said | State |
 |---|---|---|---|
 | 1 | `2026-12-19T19-20-30Z_elena-north_f070` | Looks like floating objects; should have solid corners | Closed: solid piers, and the walls beside the arch reach the ground. Verifier compared the same view, `after-note-1.jpg` in `docs/reviews/elena-walkway-standard/` |
-| 2 | `2026-12-19T19-20-47Z_elena-north_xs6b` | Missing planters and plants | Paused 26 December: Base only, and Afterlight already has planting there. Photos show kerbed shrub beds, climbers and white planters along that wall |
+| 2 | `2026-12-19T19-20-47Z_elena-north_xs6b` | Missing planters and plants | In #538. Lower kerbed bed, two planted white boxes and a trained climber in Base. Outline estimated from the lane and house. |
 | 3 | `2026-12-23T12-22-14Z_elena-north_9v5v` | Should be an enclosed patio, with large double doors from the ground where the windows are | Closed for enclosure and floor-level doors in #503 and #523. Independent [same-view check](reviews/afterlight-gateway-patio/note-3-after.jpg) on 2f8802c. Western return still unproven, request `north-pool-gateway-patio-west` remains open |
 | 4 | `2026-12-23T12-33-41Z_elena-north_6gs1` | Sync test only | Closed, no change asked for |
 | 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Closed: the top rests on full piers and side walls. Verifier compared the same view, `after-note-5.jpg` |
-| 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | Answered by ELENA_STANDARD.md; open. The tunnel now corresponds; still missing around it: lantern by the arch, planting and climbers on both sides, window grilles |
+| 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | In #538. The portal wall lantern and grille follow shared Afterlight positions. New grilles flank the entrance and low planting fills the returns. Wider parity remains open. |
 
 ## Known shortfalls in live Afterlight areas
 

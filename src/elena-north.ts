@@ -7,6 +7,7 @@ import { pointInRing } from "./geom";
 import { plasterMaterial, surfaceTexture } from "./materials";
 import { addSprites, type SpritePlacement } from "./sprites";
 import { magnoliaTree, roseBush } from "./clipped-plants";
+import { addLowerBedPlants, addPortalReturn, addWhitePlanters } from "./elena-note-planting";
 import { siteY } from "./terrain";
 import type { Vec2 } from "./types";
 
@@ -168,7 +169,7 @@ export function addElenaNorth(scene: THREE.Scene): void {
     scene.add(groundElenaWall(top));
     bed.ring.forEach((a, i) => {
       const b = bed.ring[(i + 1) % bed.ring.length];
-      const kerb = slab(a, b, bed.kerb, 0.14, plaster);
+      const kerb = slab(a, b, bed.kerb, bed.planting === "low" ? 0.10 : 0.14, plaster);
       kerb.name = bed.id;
       scene.add(groundElenaWall(kerb));
       // Clipped box hedge just inside the kerb (IMG_2199-2201); a detail, not a layout element.
@@ -179,14 +180,7 @@ export function addElenaNorth(scene: THREE.Scene): void {
       }
     });
   }
-  // Small white planter boxes against the west house front (IMG_2201).
-  for (const box of elenaNorthPlanters) {
-    const shape = new THREE.Shape(box.ring.map(([x, z]) => new THREE.Vector2(x, -z)));
-    const mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: box.height, bevelEnabled: false }).rotateX(-Math.PI / 2), plaster);
-    mesh.castShadow = mesh.receiveShadow = true;
-    mesh.name = box.id;
-    scene.add(mesh);
-  }
+  addWhitePlanters(scene, elenaNorthPlanters, plaster, soil);
   addElenaNorthPlanting(scene, west, east);
 }
 
@@ -231,16 +225,17 @@ function addElenaNorthPlanting(scene: THREE.Scene, west: Vec2[], east: Vec2[]): 
         if (Math.hypot(p.x - cx, p.z - cz) > 0.45 && clear(p.x, p.z, 0.2)) stand(roseBush({ height, canes: 3 + i % 3, seed: 2514 + i }), p.x, p.z, `rose-${i + 1}`);
       });
     }
-    else for (let s = s0 + 0.8; s < s1 - 0.4; s += 1.6) shrubs.push(lane(s, (o0 + o1) / 2 - 0.1, y, 0.6));
+    else if (bed.planting === "low") addLowerBedPlants(scene, bed, elenaNorthPlanters);
+    else {
+      const strip = bed.id === "elena-north-planter-west";
+      for (let s = s0 + 0.8; s < (strip ? 17.8 : s1 - 0.4); s += 1.6) shrubs.push(lane(s, (o0 + o1) / 2 - 0.1, y, 0.6));
+      if (strip) addPortalReturn(scene, y);
+    }
   }
   addSprites(scene, "magnolia", magnolia);
   addSprites(scene, "pollarded_tree", pollarded);
   addSprites(scene, "grass", strap);
   addSprites(scene, "hedge", shrubs);
-  addSprites(scene, "oleander", elenaNorthPlanters.map((box) => {
-    const c = box.ring.reduce((a, q) => [a[0] + q[0] / box.ring.length, a[1] + q[1] / box.ring.length], [0, 0]);
-    return { x: c[0], y: box.height - 0.05, z: c[1], scale: 0.45 };
-  }));
   // Bougainvillea spills over the gateway wall either side of the arch (IMG_2363).
   const over = (part: Vec2[], t: number): SpritePlacement => ({ x: part[0][0] + (part[1][0] - part[0][0]) * t, y: gateway.height - 0.5, z: part[0][1] + (part[1][1] - part[0][1]) * t, scale: 0.7 });
   addSprites(scene, "bougainvillea", [over(west, 0.3), over(east, 0.55)]);

@@ -1,0 +1,20 @@
+{
+  "id": "elena-portal-fittings",
+  "name": "Elena tunnel wall lantern and window grilles",
+  "lantern": {
+    "station": 19.78,
+    "offset": 0.954
+  },
+  "grilleStation": 29.04,
+  "shoulderStations": [
+    17.665,
+    26.072
+  ],
+  "evidence": [
+    "IMG_2806.jpg",
+    "IMG_2974.jpg",
+    "IMG_2971.jpg",
+    "IMG_2461.jpg"
+  ],
+  "trust": "Estimated lane metres from lane.from towards lane.to, west offset positive. Lantern and western grille follow Afterlight. The two flanking cages use existing registry wall midpoints. Heights, projections and bracket return are provisional."
+}
