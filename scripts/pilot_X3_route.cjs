@@ -32,14 +32,14 @@ const X3_WAYPOINTS = [
   { id: "beach-lane-mouth", x: 26.20, z: 93.60, note: "Picasso beach lane Paseo mouth before drain grate & bollard" },
 ];
 
-async function x3TouristRoute({ fps = 2, offset = 0, speed = 1, maxSeconds = 420 } = {}) {
+async function x3TouristRoute({ waypoints, fps = 2, offset = 0, speed = 1, maxSeconds = 420 } = {}) {
   const { clamp } = await import("/src/pilot/util/geom.ts");
   const { player, camera, world, store, pipeline } = window.__pilot;
   const hz = 60;
   const rad = Math.PI / 180;
-  const outward = X3_WAYPOINTS.map((w, idx) => {
-    const next = X3_WAYPOINTS[Math.min(idx + 1, X3_WAYPOINTS.length - 1)];
-    const prev = X3_WAYPOINTS[Math.max(idx - 1, 0)];
+  const outward = waypoints.map((w, idx) => {
+    const next = waypoints[Math.min(idx + 1, waypoints.length - 1)];
+    const prev = waypoints[Math.max(idx - 1, 0)];
     const dx = next.x - prev.x;
     const dz = next.z - prev.z;
     const len = Math.hypot(dx, dz) || 1;

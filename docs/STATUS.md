@@ -8,7 +8,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 | Piece | Area | Where | State |
 |---|---|---|---|
-| Elena north, saved notes 2 and 6 | elena | #538 | Base planting, white planters, lamp and window grilles. Positions provisional. |
+| Elena north, saved notes 2 and 6 | elena | #538 | Base planting, white planters, lamp and window grilles. Positions provisional. #542 checks the lower kerb from the lane and the bed in isolation. |
 | [South upper window](reviews/mp1-south-window/README.md) | middle-pool | #534 | Each face now cuts its own openings. The window is clear and the two lamps draw once each. The pointed trim below the sill is missing and the glass is darker than in the photo. |
 | [West steps patrol](reviews/mp1-west-patrol/README.md) | middle-pool | #529 | Diagnostic only. 1,143 samples in both directions and across the bank. Exact step stations and bank profile remain estimates. |
 | North and west terraces, planting, pool fittings and golden hour | north-pool | [#530](reviews/afterlight-north-pool/README.md) | Pass 25 received scoped photo approval for the planting and awning. Contact shadows, the landing and the passage remain below Elena. The brief excludes the pool fence. |
@@ -16,6 +16,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 | Elena gateway patio and western gallery | north-pool | [#523](reviews/afterlight-gateway-patio/README.md) | Revised gallery, dining boards and winter climber. Door recess estimated. Western bed length inferred and return unverified. |
 | Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Merged 26 December. Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
+| [Cervantes approach and planter end](reviews/pilot/X3/THUJA.md) | picasso | #540 | Independent review passed the end cap and path clearance. The white base under the lawn-side return remains unconfirmed. |
 | Pintor Picasso and the car park in Afterlight | picasso | #516, #519 | Merged 26 December; approved against 11 photos, planting estimated by eye. Still short: office front and sign style (IMG_3098), palms and cars close up |
 | [House fronts from the photos](reviews/pilot/L3/REVIEW.md) | south-pool | #525 | Independent review accepted all three rows and the ground repairs. 54 positions remain estimated or inferred. |
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
@@ -60,11 +61,11 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 | # | Note | Said | State |
 |---|---|---|---|
 | 1 | `2026-12-19T19-20-30Z_elena-north_f070` | Looks like floating objects; should have solid corners | Closed: solid piers, and the walls beside the arch reach the ground. Verifier compared the same view, `after-note-1.jpg` in `docs/reviews/elena-walkway-standard/` |
-| 2 | `2026-12-19T19-20-47Z_elena-north_xs6b` | Missing planters and plants | In #538. Lower kerbed bed, two planted white boxes and a trained climber in Base. Outline estimated from the lane and house. |
+| 2 | `2026-12-19T19-20-47Z_elena-north_xs6b` | Missing planters and plants | Closed for the two planted boxes and kerb after independent same-camera review of [#538](reviews/elena-north-notes/README.md). Lower kerbed bed, two planted white boxes and a trained climber in Base. Outline estimated from the lane and house. |
 | 3 | `2026-12-23T12-22-14Z_elena-north_9v5v` | Should be an enclosed patio, with large double doors from the ground where the windows are | Closed for enclosure and floor-level doors in #503 and #523. Independent [same-view check](reviews/afterlight-gateway-patio/note-3-after.jpg) on 2f8802c. Western return still unproven, request `north-pool-gateway-patio-west` remains open |
 | 4 | `2026-12-23T12-33-41Z_elena-north_6gs1` | Sync test only | Closed, no change asked for |
 | 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Closed: the top rests on full piers and side walls. Verifier compared the same view, `after-note-5.jpg` |
-| 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | In #538. The portal wall lantern and grille follow shared Afterlight positions. New grilles flank the entrance and low planting fills the returns. Wider parity remains open. |
+| 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | Independently reviewed at the saved camera in [#538](reviews/elena-north-notes/README.md). Base still has sparser planting and a simpler lamp bracket. The portal wall lantern and grille follow shared Afterlight positions. New grilles flank the entrance and low planting fills the returns. Wider parity remains open. |
 
 ## Known shortfalls in live Afterlight areas
 
@@ -73,7 +74,7 @@ Found by the reviewers and not yet fixed. Views open with `/afterlight?cam=<id>`
 | Area | View | What still falls short | Photo |
 |---|---|---|---|
 | Picasso (X3) | X3E | Office sign should be pale letters on dark tiles over an arched entrance; the front is mostly bare | IMG_3098 |
-| Picasso (X3) | X3A | Hedge runs about 0.3 m past the planter's east end, with a see-through slit there | IMG_2444 |
+| Picasso (X3) | X3A, X3B | The planter end now fits. Beyond it the return hedge reaches the lawn where the photo shows a white base. Confirm its length and outline. Hedge looks boxier and darker than the photo. | IMG_2444, IMG_3202 |
 | Picasso (X3) | X3G | Road edge beside the hedge is lumpy | IMG_3124 |
 | Picasso (X3) | X3J | The photographed garden wall on the left is missing | see `src/pilot/areas/X3/README.md` |
 | Picasso (X3) | X3C, X3K, X3L | Barrier arm colours; drain grate pattern is finer in the photo; the X3L drain ends in a blunt step | IMG_2613 |

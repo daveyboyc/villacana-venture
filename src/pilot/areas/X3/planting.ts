@@ -24,6 +24,7 @@ import {
   PARKED_CARS,
   PICASSO_ACCESS_PTS,
   servicePt,
+  thujaPlanter,
   westLawnPt,
   x3Y,
   type ParkedCarSpec,
@@ -554,7 +555,7 @@ function buildCurvedClippedHedge(
   seedMin = 0.12,
   seedMax = 0.38,
   smoothPasses = 2,
-  yFn: (x: number, z: number) => number = x3Y,
+  trim?: { columns: readonly number[]; leafScale: number },
 ): void {
   const pts = smoothPasses > 0 ? smoothPolyline2D(rawPts, closed, smoothPasses) : [...rawPts];
   const n = pts.length;
@@ -601,7 +602,7 @@ function buildCurvedClippedHedge(
     rNormals.push({ rx, rz, scale });
   }
 
-  const gYs = pts.map(([x, z]) => yFn(x, z));
+  const gYs = pts.map(([x, z]) => x3Y(x, z));
   const offPt = (i: number, off: number, y: number): V3 => [
     pts[i][0] + rNormals[i].rx * off * rNormals[i].scale,
     y,
@@ -662,24 +663,23 @@ function buildCurvedClippedHedge(
   }
 
   if (!closed) {
-    // Seal start (-T) & end (+T) caps with outward normals
-    const yBot0 = gYs[0] - 0.14;
-    const yTop0 = gYs[0] + bedLift + coreH;
-    core.quad(
-      offPt(0, -hw, yBot0),
-      offPt(0, hw, yBot0),
-      offPt(0, hw - bevelIn, yTop0),
-      offPt(0, -(hw - bevelIn), yTop0),
-    );
-    const last = n - 1;
-    const yBotE = gYs[last] - 0.14;
-    const yTopE = gYs[last] + bedLift + coreH;
-    core.quad(
-      offPt(last, hw, yBotE),
-      offPt(last, -hw, yBotE),
-      offPt(last, -(hw - bevelIn), yTopE),
-      offPt(last, hw - bevelIn, yTopE),
-    );
+    // Follow both changes in width at the shoulders. A single trapezoid
+    // leaves a wedge of daylight between the end face and each flank.
+    for (const i of [0, n - 1]) {
+      const side = i === 0 ? hw : -hw;
+      const bottom = gYs[i] - 0.14;
+      const top = gYs[i] + bedLift + coreH;
+      const shoulder = top - bevelY;
+      const crown = Math.sign(side) * (hw - bevelIn);
+      core.quad(
+        offPt(i, -side, bottom), offPt(i, side, bottom),
+        offPt(i, side * 0.96, shoulder), offPt(i, -side * 0.96, shoulder),
+      );
+      core.quad(
+        offPt(i, -side * 0.96, shoulder), offPt(i, side * 0.96, shoulder),
+        offPt(i, crown, top), offPt(i, -crown, top),
+      );
+    }
   }
 
   // Dense fine clipped boxwood leaf cards along both flanks & crown
@@ -694,13 +694,14 @@ function buildCurvedClippedHedge(
     const tz = dz / len;
     const rx = -tz;
     const rz = tx;
-    const cols = Math.max(1, Math.round(len / 0.19));
+    const cols = trim?.columns[i] ?? Math.max(1, Math.round(len / 0.19));
+    const leafScale = trim?.leafScale ?? 1;
 
     for (let c = 0; c < cols; c++) {
       const u = (c + 0.5 + range(rng, -0.22, 0.22)) / cols;
       const px = a[0] + dx * u;
       const pz = a[1] + dz * u;
-      const bY = yFn(px, pz) + bedLift;
+      const bY = x3Y(px, pz) + bedLift;
 
       // Both side flanks (3 vertical rows of fine overlapping boxwood leaves)
       const sideRows = height > 0.9 ? 4 : 3;
@@ -719,8 +720,8 @@ function buildCurvedClippedHedge(
             leaf,
             root,
             dir,
-            range(rng, 0.12, 0.19),
-            range(rng, 0.08, 0.13),
+            range(rng, 0.12, 0.19) * leafScale,
+            range(rng, 0.08, 0.13) * leafScale,
             range(rng, -1.1, 1.1),
             0.02,
             range(rng, seedMin, seedMax),
@@ -741,8 +742,8 @@ function buildCurvedClippedHedge(
           leaf,
           root,
           dir,
-          range(rng, 0.13, 0.2),
-          range(rng, 0.09, 0.14),
+          range(rng, 0.13, 0.2) * leafScale,
+          range(rng, 0.09, 0.14) * leafScale,
           range(rng, -1.2, 1.2),
           0.022,
           range(rng, seedMin, seedMax),
@@ -750,6 +751,32 @@ function buildCurvedClippedHedge(
       }
     }
   }
+}
+
+/** IMG_2444 down the planter and IMG_3202 looking back across the lawn. */
+export function buildThujaHedge(core: MeshBuilder, leaf: MeshBuilder, rng: Rng): void {
+  const bed = thujaPlanter();
+  const [start, end] = bed.s;
+  const [near, far] = bed.o;
+  const mid = (near + far) / 2;
+  const half = (near - far) / 2;
+  const turn = end - half;
+  const width = (near - far) * 0.8;
+  const lift = bed.height - 0.04;
+  // Keep leaves inside the path edge and inset both axes at the end.
+  // Preserve the previous column counts to keep downstream plant RNG stable.
+  buildCurvedClippedHedge(
+    core, leaf, rng,
+    [cervantesPt(start + bed.wall, mid), cervantesPt((start + end) / 2, mid), cervantesPt(end - bed.wall, mid)],
+    width, 1.24, false, lift, 0.16, 0.44, 0, { columns: [17, 16], leafScale: 0.7 },
+  );
+  // The shorter return meets the main run inside the corner. Its far end
+  // behind the pollard remains an estimate.
+  buildCurvedClippedHedge(
+    core, leaf, rng,
+    [cervantesPt(turn, mid), cervantesPt(turn, -3.1), cervantesPt(turn, -4.85)],
+    width, 0.94, false, lift, 0.1, 0.34, 0, { columns: [9, 9], leafScale: 0.7 },
+  );
 }
 
 /**
@@ -3097,36 +3124,7 @@ export function buildX3PlantingAndProps(
       );
     }
 
-    // X3A (IMG_2444) left foreground: dense tall trimmed green thuja hedge atop north white planter wall (s = 123..129.3, o = -1.35)
-    // Strictly clear of Cervantes paving (-0.95..+0.95) and x3Walk corridor!
-    buildCurvedClippedHedge(
-      core,
-      leaf,
-      rng,
-      [cervantesPt(123.0, -1.35), cervantesPt(126.2, -1.35), cervantesPt(129.3, -1.35)],
-      0.76,
-      1.24,
-      false,
-      0.56,
-      0.16,
-      0.44,
-      0,
-    );
-
-    // X3B (IMG_3202) lush trimmed dark-green box hedge atop the white courtyard garden wall behind the pollarded tree
-    buildCurvedClippedHedge(
-      core,
-      leaf,
-      rng,
-      [cervantesPt(129.0, -1.35), cervantesPt(129.0, -3.1), cervantesPt(129.0, -4.85)],
-      0.72,
-      0.94,
-      false,
-      0.56,
-      0.1,
-      0.34,
-      0,
-    );
+    buildThujaHedge(core, leaf, rng);
 
     // Cervantes east mouth landmark trees & kerb lantern (IMG_3202, IMG_2444)
     const jl = cervantesEastDetails.junctionLawn;

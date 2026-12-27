@@ -47,12 +47,27 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Picasso approach at the Cervantes planter
+
+- **Scope and evidence** — [#540, matched views](reviews/pilot/X3/THUJA.md). IMG_2444 shows the continuous white rim and clipped hedge. IMG_3202 shows the turn behind the pollard. IMG_2443 gives context farther along the lane. None locates the end precisely.
+- **Built** — Both hedge runs meet inside the shared planter end. Two faces follow each end bevel to close the daylight slit. The 5,814 random draws stay in sequence. No surveyed shape, walkable boundary or registry footprint changed.
+- **Independent review** — Approved on the first round from X3A, X3B, the approach, the bend, a low view and farther west. No slit or clipping was visible. The hedge remains dark and boxy. Verify the white base across the lawn before extending the wall.
+- **Checks and failures** — Five Node tests and TypeScript passed. The X3 tourist lost the waypoint array when Playwright copied the route into the browser. The runner now sends it explicitly. Three junction runs at 0 and ±0.45 m and the 802.74 m return route matched the baseline without snags. These were movement checks. Separate stills cover the visuals. CI caught outdated context hashes on the first scene push. Rebuilding them cleared the placement check with 687 references and no reference errors. See the PR for the final layout and walk results.
+- **Time** — Started at 10:31 UTC. Rendering on software and the final GitHub checks took longest.
+- **Earlier reviews** — #538 passed an independent comparison of notes 2 and 6, both saved cameras and the reverse in Layout and Details. The two placements remain estimates. #539 merged into the shared pilot only. Its Balanced hedge, patio and yucca views scored 8.2, 8.0 and 8.0 at midday and 8.1, 8.2 and 8.1 at golden hour. Fine yucca tips show stepping.
+
 ### 27 December 2026 · Elena north, inbox notes 2 and 6
 
 - **Scope** — [#538](https://github.com/daveyboyc/villacana-venture/pull/538) follows the two outstanding Base requests on main 281fc33. The gateway, enclosure and steps are already in the model. No note asked to change the sync test.
 - **Evidence** — Compared the highlighted wall and entrance against IMG_2686, 2198, 2201, 2969, 2971, 2461, 2806 and 2974. Used the provisional kerbed strip from #376. The two boxes remain at their original positions. The trained cane follows Afterlight station 28.28. The lamp and western grille positions now come from a single file for both renderers.
 - **Checks** — Run `node scripts/test_elena_notes.cjs` to test the planter meshes, path clearance and lamp contact. The first data change also flagged thirteen unrelated features because the fittings were a shared field. Recording them as their own feature keeps those existing positions unchanged. The bed and fittings still require measured placement. The stone shelf cannot yet be assigned to a window.
 
+
+### 27 December 2026 · Elena bed layout check after #538
+
+- **Failure** — Local layout on both main b12aa299 and #540 reported that the new lower bed was not solid. The vertex mean sits inside the bed near the house. Resolving from that impossible starting point against both surfaces moves the player only 0.287 m as the house pushes back.
+- **Evidence** — IMG_2686 and IMG_2969 show the kerb facing the lane. With the house excluded the probe moves 0.834 m. Eleven diagnostic approaches from the lane in the complete model all stopped at the 0.42 m player radius.
+- **Repair** — #542 retains an interior check and exercises the exposed kerb in the complete world. The geometry, route and player radius are unchanged. The original positions remain estimates. See the PR for the independent review and final layout results.
 
 ### 27 December 2026 · South pool integration and review
 
