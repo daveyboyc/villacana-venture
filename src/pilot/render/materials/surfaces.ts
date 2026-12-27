@@ -1029,6 +1029,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       if (amount>0.) {
         float pebble=(vnoise2(p*89.)-.5)*resolved(.024);
         float mineral=.98+.97*(grit-.5)+.54*pebble;
+        // At H6 the fine grit falls below a pixel. IMG_2806 shows
+        // clusters of dark grains and pale chips in the binder. Keep
+        // these coarser tones as the fine grain is filtered away.
+        if (footBand>0.) {
+          float fleck=(vnoise2(p*49.)-.5)*resolved(.042);
+          float cluster=(vnoise2(p*27.+vec2(.3,.8))-.5)*resolved(.074);
+          float gravel=cluster+.68*fleck+.34*pebble;
+          float dark=smoothstep(.10,.33,gravel);
+          float chalk=smoothstep(.16,.39,-gravel);
+          mineral*=1.+footBand*(.035+.46*chalk-.66*dark-.27*gravel);
+          grit+=footBand*(.35*gravel-.17*dark);
+        }
         float contact=1.-smoothstep(0.,.049,mix(edgeD,along,footBand));
         vec3 stone=mix(vec3(.282,.268,.229),vec3(.46,.412,.341),footBand);
         c=mix(c,stone*mineral*(1.-.33*contact),amount);
