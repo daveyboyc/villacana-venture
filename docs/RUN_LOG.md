@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Striped bay and shower fittings
+
+[Draft #530, passes 23–25](reviews/afterlight-north-pool/README.md). Pass 23 added the pale lanterns, spiky crowns and divergent shower heads. The first review found dark round clumps in the flowering branches and stripes that were too broad. Pass 24 replaced the cores with branching canes, leaves and flowers. Pass 25 used the higher resolution courtyard photo for the cloth pattern and curved hem. Independent review accepted those details. The complete west views still failed, chiefly on shadow contact and the landing. The glass fence is explicitly excluded by #451. The draft incorporates #534 and leaves #523 separate.
+
+The earlier pass 22 layout timeout cleared on an unchanged run after the render jobs finished. Run the layout check separately from heavy software rendering.
+
 ### 27 December 2026 · North Pool perimeter in Afterlight
 
 [Draft #530 and comparisons](reviews/afterlight-north-pool/README.md). Ported the north and west detail from pass 20 onto 19d7c191 with #526. The first evidence run identified stale indexes. Regeneration cleared it. An old west comparison position fell outside the walkable baseline, so the three affected views start with pass 20. The first independent review rejected the perimeter.

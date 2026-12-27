@@ -2,6 +2,33 @@
 
 [Draft #530](https://github.com/daveyboyc/villacana-venture/pull/530) · [North patios](https://daveyboyc.github.io/villacana-venture/pr-530/afterlight?cam=NP1&t=golden) · [West stair](https://daveyboyc.github.io/villacana-venture/pr-530/afterlight?cam=NP4&t=midday)
 
+## Passes 23 to 25
+
+The [full-size courtyard photograph](../../../reference/photos/07-north-pool-whole-courtyard-looking-north.jpg) shows two pale lanterns under the blue shade, two overlapping yellow-green crowns on the left, a taller one beside the alley and distinct flowering branches. IMG_2206 gives a second view of the terrace. IMG_3167 shows the two shower heads diverging above the fixed posts.
+
+Each row holds the camera and light fixed. The detail has a 29° field of view from the west return station. The last column shows the finer stripes, curved hem and revised planting. The showers retain the pass 23 geometry.
+
+| View | Reference | 22 | 23 | 24 | 25 |
+|---|---|---|---|---|---|
+| Striped bay · golden | ![IMG 2204](../../../public/photos-ref/IMG_2204.jpg) | ![stripeDetail golden](before23-stripeDetail-golden.jpg) | ![stripeDetail golden](trial23-stripeDetail-golden.jpg) | ![stripeDetail golden](trial24-stripeDetail-golden.jpg) | ![stripeDetail golden](trial25-stripeDetail-golden.jpg) |
+| West return · golden | ![IMG 2204](../../../public/photos-ref/IMG_2204.jpg) | ![westReturn golden](trial22-westReturn-golden.jpg) | ![westReturn golden](trial23-westReturn-golden.jpg) | ![westReturn golden](trial24-westReturn-golden.jpg) | ![westReturn golden](trial25-westReturn-golden.jpg) |
+| Balcony edge · golden | ![IMG 2206](../../../public/photos-ref/IMG_2206.jpg) | ![westPanDetail golden](trial22-westPanDetail-golden.jpg) | ![westPanDetail golden](trial23-westPanDetail-golden.jpg) | ![westPanDetail golden](trial24-westPanDetail-golden.jpg) | ![westPanDetail golden](trial25-westPanDetail-golden.jpg) |
+| Shower fittings · golden | ![IMG 3167](../../../public/photos-ref/IMG_3167.jpg) | ![showerPair golden](trial22-showerPair-golden.jpg) | ![showerPair golden](trial23-showerPair-golden.jpg) | ![showerPair golden](trial24-showerPair-golden.jpg) | ![showerPair golden](trial25-showerPair-golden.jpg) |
+
+### What changed
+
+- **23, 7fd909a6.** The lanterns attach to the jambs and the upper sill has a closed underside. The 220 mm projection and metal sections are provisional. Three spiky crowns use 306 blades on the traced terrace. The leaf tips clear the extended shade. The stainless fittings swivel 27° to either side of their recorded headings above the unchanged taps. The bell, spout and button profile are estimates. All 128 flange samples touched dry apron.
+- **24, planting trial.** Independent review identified dark spherical clumps and straight spokes under the flowers. Replacing the upper cores with forked canes and individual leaves preserves the asymmetric silhouettes. The lowest sampled branch and foliage geometry is at 3.708 m above the pool datum, clear of the 3.63 m cassette.
+- **25, 73dd0d53.** Along the blue valance in photograph 07 the green channel shows about 37 repeats in a 239-pixel strip. The lower edge has about 15 scallops across the front. The model estimates an 87 mm repeat, 16% pale thread coverage and 30 mm vertical variation within the old hem depth. Filtering over the pixel footprint keeps the stripes from alternating sharply at a distance.
+
+The local test combining pass 23 with the separate #523 patio at 57d60c23 passed TypeScript and matched both route traces. The patio is excluded from this draft. The shade and planting changes use the existing terrace and introduce no new obstacles. The western threshold, wall junction, depth of the alley and eastern shower remain unverified. The glass barrier is excluded by the handover.
+
+### Independent verdict
+
+The [first review](pass23-review.md) covered 21 views at golden hour and midday. Only the two H1 controls passed the full threshold. The [second review](pass24-25-review.md) accepted the revised branches and fabric against the photos. It scored the golden west return and striped bay at 7.4 each, and the side view at 6.6. All three scored 6 for lighting and shadows. The gate requires at least 8 on average and at least 7 in each category.
+
+Hold the draft. The next lighting comparison should show how the branches and awning shade the wall and where the continuous dark band meets the path. Compare the same west cameras in both lights. Keep the hidden landing and wall end parked under the existing north-pool-west-stair and north-pool-west-wall-end requests. Do not extend the wall into the lane without a second view.
+
 ## How to compare
 
 Each row uses the same camera, 360 × 480 performance settings and time of day. The photographs are elevated inventory references. Their perspective differs from the walking views. The baseline is `19d7c191` with the gateway and ring fixes from #526. Pass 21 is the scoped port at `a44b6f73`. Pass 22 is `171df44a`, including the [gateway garden from #528](../afterlight-north-garden/README.md). The gate row shows that separate change too. The old west-south station failed the baseline walkability check, so the comparison there begins with pass 21. The #523 raised patio is separate.
