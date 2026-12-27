@@ -1290,7 +1290,19 @@ function northPoolShade(B: Builders, blue = false, cream = false): MeshBuilder {
     [a[0]+d[0]*u+n[0]*out, y, a[1]+d[1]*u+n[1]*out];
   const l = point(0,extension,low), r = point(width,extension,low);
   fabric.quad(l,r,point(width,0,high),point(0,0,high));
-  fabric.quad(point(0,extension,low-.22),point(width,extension,low-.22),r,l);
+  if (blue) {
+    // Courtyard photo 07, columns 1040–1286. Roughly 15 shallow
+    // scallops, with an estimated 30 mm difference from trough to tip.
+    // Keep the hem inside the previous 220 mm valance envelope.
+    const count=15*8;
+    const hem=(i:number)=>.205-.015*Math.cos(i*Math.PI/4);
+    for (let i=0; i<count; i++) {
+      const u=width*i/count, v=width*(i+1)/count;
+      fabric.quadUV(point(u,extension,low-hem(i)),point(v,extension,low-hem(i+1)),
+        point(v,extension,low),point(u,extension,low),
+        [u,-hem(i)],[v,-hem(i+1)],[v,0],[u,0]);
+    }
+  } else fabric.quad(point(0,extension,low-.22),point(width,extension,low-.22),r,l);
   // The 60 × 80 mm front bar matches Inspect. Rear cassette and
   // folding arm thicknesses are provisional, seated into the wall.
   box(B.painted,0,width,-.018,.065,high-.055,high+.028);
@@ -2969,17 +2981,20 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   northRoofTanks(B);
   northAlleyCanopy(B);
   add(northPatios(B), northPatioStone(), true, "north-pool-north-patios");
-  // In the original model the stripe repeat is 1.2 m per four pairs.
-  // Use fabric UVs to carry the stripes round the valance fold.
+  // Photo 07 has about 37 pale lines per 239 px of the 250 px front.
+  // Use metric UVs around the fold. Average subpixel stripes to their
+  // estimated coverage so the rail does not shimmer on the approach.
   add(northPoolShade(B,true), pilotMaterial({
     key:"np-awning-blue-stripes",
     params:{side:THREE.DoubleSide},
     surface:`
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
-  float t = uv.x/.30;
-  float w = clamp(fwidth(t),.015,.5);
-  float stripe = smoothstep(.25-w,.25+w,abs(fract(t)-.5));
+  float t = uv.x/.087;
+  float span = max(.001, fwidth(t));
+  vec2 edge = t + vec2(-.5,.5)*span;
+  vec2 woven = .16*floor(edge) + min(fract(edge),vec2(.16));
+  float stripe = mix((woven.y-woven.x)/span,.16,smoothstep(.55,1.,span));
   s.albedo = mix(vec3(.014,.076,.262),vec3(.905,.88,.807),stripe)*(.93+.14*fbm2(uv*4.));
   s.rough = .85;
   return s;

@@ -3638,42 +3638,69 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     tuft(3.48,1.96,1.27,.51,-.05);
     tuft(-.11,1.81,2.20,.51,-.10);
 
-    // Extend the highest existing tie on each side. Branch above
-    // the cassette and fan out across the neighbouring plaster,
-    // keeping the centre shutters and the alley canopy clear.
-    const bloom = mulberry32(22060625);
+    // IMG_2204 x585–670 and x770–850. The west vine spills sideways
+    // across the iron balcony. The alley vine climbs more steeply.
+    // Join each to its existing cane above the striped cassette. Leaves
+    // grow on staggered twigs so the light can filter through the forks.
+    const wood = mulberry32(22060625), bloom = mulberry32(22040813);
     for (const side of [-1,1]) {
       const fork = shadeShoots.filter(s=>s.side===side).pop();
       if (!fork) continue;
       const {joint,node} = fork;
       const west = side<0;
       const cane = (a:THREE.Vector3,b:THREE.Vector3,r:number) => {
-        trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,r*.54);
+        trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,r*.66);
         return b;
       };
       const base = cane(joint,node(-.08,4.03,.54),.021);
       const bud = new THREE.Vector3();
-      for (let i=0; i<9; i++) {
-        const u = i/8;
-        const inward = west ? -.94+1.52*u : -.60+.89*u;
-        const y = (west ? 4.05 : 4.13) + (west ? .35 : .55)*Math.sin(Math.PI*u);
-        const tip = cane(base,node(inward,y+range(bloom,-.12,.1),range(bloom,.74,1.02)),.011);
-        foliageMass(tip.x,tip.y,tip.z,west ? .195 : .14,.92);
-        for (let j=0; j<19; j++) {
-          const phase = j*2.4;
-          const end = cane(tip,node(inward+.23*Math.cos(phase),
-            y+range(bloom,-.21,.31),.89+.22*Math.sin(phase)),.004);
-          const pink = bloom() < (west ? .71 : .46);
-          const count = Math.ceil(7*Math.sqrt(D));
-          for (let k=0; k<count; k++) {
-            bud.lerpVectors(tip,end,(k+.78)/count);
-            place(leafS,bud.x,bud.y,bud.z,bloom()*6,phase+k*2.4,bloom()*6,
-              range(bloom,.079,.132),green(bloom,1));
-            if (pink && k>=count-3)
-              place(bractS,bud.x,bud.y,bud.z,bloom()*6,phase+k*2.4,bloom()*6,
-                range(bloom,.052,.08),magenta(bloom));
+      const branch = (start:THREE.Vector3, knots:[number,number,number][], radius:number) => {
+        let root = start;
+        for (const [u,y,v] of knots) {
+          const next = cane(root,node(u,y,v),radius);
+          radius *= .76;
+          // Short leafy side branches and longer trailing flower sprays.
+          const count = 8+Math.floor(wood()*5);
+          for (let i=0; i<count; i++) {
+            const a = root.clone().lerp(next,(i+wood())/count);
+            const turn = (i%2 ? 1 : -1)*range(wood,.11,.26);
+            const drop = wood()<.35;
+            const h = y+range(wood,-.17,.17);
+            const out = range(wood,.61,.96);
+            const b = cane(a,node(u+turn*.42,Math.max(3.92,h),out),.005);
+            const end = cane(b,node(THREE.MathUtils.clamp(u+turn,west ? -1.10 : -.74,.65),
+              Math.max(3.85,h+(drop ? -.2 : .13)),out+range(wood,-.13,.14)),.003);
+            const pink = wood() < (west ? .73 : .49);
+            const n = Math.ceil(9*Math.sqrt(D));
+            for (let k=0; k<n; k++) {
+              const f = (k+.83)/n;
+              if (f<.5) bud.lerpVectors(a,b,f*2);
+              else bud.lerpVectors(b,end,f*2-1);
+              const angle=2.4*k+i;
+              for (const yaw of [angle,angle+Math.PI])
+                place(leafS,bud.x,bud.y,bud.z,range(bloom,.72,2.36),yaw,range(bloom,-.61,.61),
+                  range(bloom,.082,.138),green(bloom,k<n/2 ? 1 : 0));
+              if (pink && k>=n-3)
+                place(bractS,bud.x,bud.y,bud.z,bloom()*6,angle,bloom()*6,
+                  range(bloom,.054,.083),magenta(bloom));
+            }
           }
+          root = next;
         }
+        return root;
+      };
+      const split = branch(base,[[-.14,4.17,.66],[-.21,4.29,.74]],.016);
+      if (west) {
+        const outer = branch(split,[[-.45,4.32,.72],[-.71,4.23,.82]],.012);
+        branch(outer,[[-.92,4.12,.91],[-.97,3.98,.98]],.007);
+        branch(outer,[[-.83,4.41,.76],[-.93,4.49,.85]],.006);
+        branch(split,[[-.31,4.52,.73],[-.43,4.61,.85]],.01);
+        branch(base,[[.16,4.08,.75],[.34,4.16,.88],[.53,4.04,.98]],.011);
+      } else {
+        branch(split,[[-.39,4.49,.68],[-.49,4.71,.78]],.011);
+        branch(split,[[-.42,4.22,.82],[-.57,4.04,.92]],.009);
+        branch(split,[[-.08,4.54,.77],[.03,4.79,.68]],.009);
+        branch(base,[[.13,4.03,.67],[.28,4.16,.84],[.41,4.31,.94]],.011);
       }
     }
   }
