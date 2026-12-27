@@ -43,3 +43,11 @@ test('nearest-rank p95 keeps long frames visible',()=>{
   assert.throws(()=>stats([]))
   assert.deepEqual(stats([920,...Array(18).fill(16),84]),{count:20,medianMs:16,p95Ms:84,maxMs:920})
 })
+test('single-colour Base capture stays flagged beside a visible control',()=>{
+  const {checkFrames}=require('../../scripts/coverage/views.cjs')
+  const captures=['H1-layout.jpg','H9-layout.jpg'].map(file=>({file}))
+  const findings=checkFrames([{captures}],path.resolve(__dirname,'../../docs/reviews/coverage-553'))
+  assert.equal(findings.length,1)
+  assert.match(findings[0],/H9-layout/)
+  assert.deepEqual(captures.map(c=>c.flat),[false,true])
+})

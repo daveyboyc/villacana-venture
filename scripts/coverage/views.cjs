@@ -322,11 +322,33 @@ function verify(report,dir) {
   }
   return errors
 }
+// A real file can still show only a blank wall. Keep it for the area reviewer.
+function checkFrames(views,dir) {
+  const captures=views.flatMap(view=>view.captures)
+  const script=`
+from PIL import Image
+import json, sys
+for name in sys.argv[1:]:
+    with Image.open(name) as frame:
+        print(json.dumps([*frame.size, frame.convert("RGB").getcolors(1) is not None]))
+`
+  const lines=execFileSync('python3',['-c',script,...captures.map(c=>path.join(dir,c.file))],
+    {encoding:'utf8'}).trim().split('\n')
+  const findings=[]
+  captures.forEach((capture,index)=>{
+    const [width,height,flat]=JSON.parse(lines[index])
+    if (width!==desktop.width||height!==desktop.height) throw Error('Wrong dimensions: '+capture.file)
+    capture.flat=flat
+    if (flat) findings.push(capture.file+' is a single colour. Unverified view, check camera obstruction.')
+  })
+  return findings
+}
 function record(views,profiles,findings,browser,out,dir) {
   for (const p of profiles) {
     if (p.name==='desktop' && Math.abs(p.look[0]-p.look[1])<.1)
       findings.push('Desktop 350 ms ArrowRight tap produced no measurable turn')
   }
+  findings.push(...checkFrames(views,dir))
   const report={version:1,revision:git('rev-parse','HEAD'),inputHash:fingerprint(),browser,
     recordedAt:new Date().toISOString(),
     captureDir:path.relative(path.dirname(out),dir),viewport:desktop,dpr:1,
@@ -364,5 +386,5 @@ async function main() {
     record(views,profiles,findings,browser.version(),out,dir)
   } finally { await browser.close() }
 }
-module.exports={cameraMatches,stats,fingerprint,verifyView,verify}
+module.exports={cameraMatches,stats,fingerprint,verifyView,verify,checkFrames}
 if (require.main===module) main().catch(error=>{ console.error(error); process.exitCode=1 })
