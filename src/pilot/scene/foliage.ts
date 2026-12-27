@@ -126,6 +126,34 @@ function addLeafDistanceRange(mesh: THREE.InstancedMesh, distant: number[]) {
   };
 }
 
+// The two pool patches extend the garden batch's sphere across the pool.
+// Keep one draw when both are visible, but only submit the visible ranges.
+function addSoilRanges(mesh: THREE.Mesh, poolVertex: number, poolIndex: number) {
+  const geo = mesh.geometry;
+  const full = geo.index!.count;
+  const positions = geo.getAttribute("position").array;
+  const bounds = (start: number, end: number) => {
+    // View the merged vertex data without copying it or uploading a second buffer.
+    const part = new THREE.BufferGeometry();
+    part.setAttribute("position", new THREE.BufferAttribute(positions.subarray(start,end),3));
+    part.computeBoundingSphere();
+    return part.boundingSphere!;
+  };
+  const gardens = bounds(0, poolVertex*3);
+  const pool = bounds(poolVertex*3, positions.length);
+  const restore = () => geo.setDrawRange(0,full);
+  restore();
+  mesh.onBeforeShadow = restore;
+  mesh.onAfterRender = restore;
+  mesh.onBeforeRender = (_r, _scene, camera) => {
+    leafClip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(mesh.matrixWorld);
+    leafFrustum.setFromProjectionMatrix(leafClip);
+    const start = leafFrustum.intersectsSphere(gardens) ? 0 : poolIndex;
+    const end = leafFrustum.intersectsSphere(pool) ? full : poolIndex;
+    geo.setDrawRange(start,end-start);
+  };
+}
+
 /** Flat leaf blade, base at the origin, tip at +y = 1, in the xy plane. */
 function leafGeo(w = 0.42): THREE.BufferGeometry {
   const pts: [number, number][] = [[0, 0], [w * 0.45, 0.25], [w * 0.5, 0.5], [w * 0.32, 0.78], [0, 1], [-w * 0.32, 0.78], [-w * 0.5, 0.5], [-w * 0.45, 0.25]];
@@ -5524,6 +5552,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   };
   group.add(...cupped.leafBatches("elena-gate-hedge", mobile ? 2 : 0, distantLeaf));
   group.add(poolPaddles.build("pool-strelitzia")!);
+  const poolVertex = mounds.reduce((n,g) => n + g.getAttribute("position").count, 0);
+  const poolIndex = mounds.reduce((n,g) => n + (g.index ?? g.getAttribute("position")).count, 0);
   // IMG_2204 and IMG_2206, o7/o8. Torn straw-coloured sheaths at the
   // feet of the fans sit in patches of exposed earth. Append to existing
   // batches to preserve all earlier blade IDs. Extents are provisional.
@@ -5580,6 +5610,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     mesh.receiveShadow = true;
     mesh.name = name;
     group.add(mesh);
+    return mesh;
   };
   mergeAdd(trunks, M.bark, "trunks");
   if (eastWood.length) mergeAdd(eastWood, bark(new THREE.Color(.064,.055,.046), "elena-east-bark"), "elena-east-wood");
@@ -5589,7 +5620,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   mergeAdd(palmTrunks, M.palmBark, "palm-trunks");
   mergeAdd(hedgeCores, M.foliageCore, "hedge-cores");
   mergeAdd(cores, M.foliageCore, "foliage-cores");
-  mergeAdd(mounds, M.soilMound, "soil-mounds");
+  const soil = mergeAdd(mounds, M.soilMound, "soil-mounds");
+  if (soil && poolIndex && poolIndex < soil.geometry.index!.count)
+    addSoilRanges(soil, poolVertex, poolIndex);
   return { group, obstacles, emitters };
 }
 
