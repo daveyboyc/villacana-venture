@@ -543,6 +543,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const planting = mulberry32(3164);
   const {from, to} = north.lane;
   const corner = frameFrom(to as P2,[to[0]-from[0],to[1]-from[1]]);
+  const elena = frameFrom(from as P2,[to[0]-from[0],to[1]-from[1]]);
   const palms = [
     [1.98, 1.53, .57, .45],
     [2.43, 1.56, 1.33, .53],
@@ -1039,14 +1040,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
 
   // Shared tapered, curved wood for the east tree and wall climbers.
-  const eastBranch = (stations: [number, number, number, number][], target = eastWood) => {
+  const eastBranch = (stations: [number, number, number, number][], target = eastWood, fluted = false) => {
     const curve = new THREE.CatmullRomCurve3(stations.map(([a,c,y]) => {
       const [x,z] = toWorld(WALK, a, c);
       return new THREE.Vector3(x, y, z);
     }));
     const length = curve.getLength();
-    const segments = stations.length * 3;
-    const sides = 10;
+    const segments = stations.length * (fluted ? 6 : 3);
+    const sides = fluted ? 32 : 10;
     const tube = new THREE.TubeGeometry(curve, segments, 1, sides);
     const pos = tube.getAttribute("position"), normals = tube.getAttribute("normal");
     const ring = new THREE.Vector3();
@@ -1058,9 +1059,22 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const radius = THREE.MathUtils.lerp(stations[k][3], stations[k + 1][3], t - k);
       for (let j = 0; j <= sides; j++) {
         const index = i * (sides + 1) + j;
-        const r = radius * (1 + .075 * Math.sin(6 * Math.PI * j / sides + 3 * u));
+        // IMG_2538. Taper shallow grooves into the trunk below the fork.
+        const phase = 2 * Math.PI * j / sides;
+        const grain = fluted ? .04 * Math.sin(7*phase + 4*u + .32*Math.sin(18*u)) +
+          .022 * Math.cos(13*phase - 5*u) + .013 * Math.sin(8*phase + 61*u) : 0;
+        const r = radius * (1 + .075 * Math.sin(6 * Math.PI * j / sides + 3 * u) + grain);
         pos.setXYZ(index, ring.x + r * normals.getX(index), ring.y + r * normals.getY(index),
           ring.z + r * normals.getZ(index));
+      }
+    }
+    if (fluted) {
+      tube.computeVertexNormals();
+      // Rejoin the two UV edges so the furrows wrap without a hard seam.
+      for (let i = 0; i <= segments; i++) {
+        const k = i * (sides + 1);
+        ring.fromBufferAttribute(normals, k).add(new THREE.Vector3().fromBufferAttribute(normals, k+sides)).normalize();
+        for (const edge of [k, k+sides]) normals.setXYZ(edge, ring.x, ring.y, ring.z);
       }
     }
     target.push(tube);
@@ -1140,6 +1154,33 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       tone.r*=1.38;
       place(leafS,joint.x,joint.y,joint.z,tilt*.40+range(twigs,-1.02,1.02),
         yaw+range(twigs,-1.1,1.1),twigs()*6.28,range(twigs,.056,.091)*bladeScale,tone);
+    }
+  }
+
+  // IMG_2686. The west jade hedge turns in at the southern jamb.
+  // Keep the provisional shoulder behind the existing kerb and apron.
+  const jade = mulberry32(268623);
+  for (const [station, offset, height, radius] of [
+    [23.94,1.095,.33,.155],[24.11,1.16,.40,.186],[24.34,1.105,.36,.165],
+    [24.58,1.15,.43,.195],[24.81,1.11,.39,.161],
+  ]) {
+    const [x,z] = toWorld(elena,station,offset);
+    trunk(x,0,z,x,height,z,.018,.008,eastWood);
+    leafBall(x,height,z,radius,155,1,hedgeS,.071,undefined,jade);
+  }
+
+  // IMG_2686. Pale strappy edging starts south of the clipped return,
+  // under the next magnolia. The soil at the arch itself stays exposed.
+  const edging = mulberry32(268625);
+  for (let j = 0; j < 12; j++) {
+    const [x,z] = toWorld(elena,24.83+.20*j, range(edging,-1.24,-1.19));
+    for (let k = 0; k < 24; k++) {
+      const yaw = 2.4*k + j;
+      const tilt = range(edging,-2.39,-1.68);
+      const outward = Math.sin(yaw)*elena.cx + Math.cos(yaw)*elena.cz;
+      const size = range(edging,.39,.53) * (1 - .29 * Math.max(0,outward));
+      const tint = new THREE.Color(.24,.31,.088).multiplyScalar(range(edging,.65,1.36));
+      place(straps,x,.01,z,tilt,yaw,range(edging,-.2,.2),size,tint);
     }
   }
 
@@ -1358,6 +1399,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         if (c.base !== undefined || wy > c.top - 0.15 || wy < yb + 0.3) continue;
         const wx = c.p[0] + ux * s0 + c.n[0] * 0.035;
         const wz = c.p[1] + uz * s0 + c.n[1] * 0.035;
+        // IMG_2461. Keep the trained cane but omit generic wires across
+        // the west grille and its flanking plaster.
+        const [station, depth] = toLocal(elena, wx, wz);
+        const reach = Math.abs(ux * elena.ax + uz * elena.az) * (span / 2 + .2);
+        if (depth > 1.5 && depth < 2.6 && station + reach > 26.8 && station - reach < 31.1) continue;
         wires.obox(wx, wz, ux, uz, span + 0.4, 0.008, wy - 0.004, wy + 0.004);
       }
       removePink?.();
@@ -1603,9 +1649,23 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // The lower bole flares at the root and bends through a low lateral
     // scaffold on one side. Keep the crown split above this branch.
     eastBranch([[-2.93,-.24,0,.154],[-2.92,-.24,.32,.096],[-2.96,-.18,1.14,.107],
-      [-2.91,-.14,1.98,.117],[-2.94,-.07,2.25,.099],[-2.86,.36,2.56,.051],[-2.84,.58,2.95,.018]]);
+      [-2.91,-.14,1.98,.117],[-2.94,-.07,2.25,.099],[-2.86,.36,2.56,.051],[-2.84,.58,2.95,.018]], eastWood, true);
     eastBranch([[-2.91,-.14,1.98,.086],[-2.88,-.44,2.16,.076],
-      [-2.86,-.88,2.24,.061],[-2.89,-1.12,2.39,.038],[-2.82,-1.29,2.74,.012]]);
+      [-2.86,-.88,2.24,.061],[-2.89,-1.12,2.39,.038],[-2.82,-1.29,2.74,.012]], eastWood, true);
+    // IMG_2538. Two upright leaders spread above the stout lateral.
+    // Pruning scars and branch diameters are estimated; keep the same
+    // crown, low fork and clear soil between the trunk and clipped edge.
+    eastBranch([[-2.93,-.11,2.12,.074],[-2.80,-.17,2.35,.056],
+      [-2.67,-.29,2.52,.039],[-2.62,-.34,2.77,.014]]);
+    eastBranch([[-2.92,-.06,2.24,.059],[-2.99,.03,2.44,.048],
+      [-3.01,.24,2.63,.026],[-2.99,.34,2.84,.011]]);
+    eastBranch([[-2.88,-.44,2.16,.045],[-2.76,-.55,2.29,.038],
+      [-2.66,-.71,2.51,.021],[-2.63,-.75,2.75,.009]]);
+    for (const [a,c,y,r] of [[-2.85,-.16,1.41,.032],[-2.82,-.16,1.94,.044],
+      [-2.83,-.44,2.18,.064],[-2.82,-.89,2.24,.073]]) {
+      const [px,pz] = toWorld(WALK,a,c);
+      eastWood.push(new THREE.SphereGeometry(r,9,6).scale(1,.81,1).translate(px,y,pz));
+    }
     const treeLeaves = mulberry32(22034);
     for (const sign of [-1, 1]) {
       const baseC = sign < 0 ? -.88 : .36;
