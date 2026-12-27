@@ -2398,10 +2398,35 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     obstacles.push({ x, z, r: 0.35 * s + 0.2 });
   };
-  const strelitzia = (x: number, z: number, scale = 1) => {
+  const poolPaddles = new Scatter(bigLeafS.geo, bigLeafS.mat);
+  const strelitzia = (x: number, z: number, scale = 1, pool = false) => {
     for (let k = 0; k < 12; k++) {
       const yaw = rng() * 6.3;
       const tilt = range(rng, 0.1, 0.6);
+      if (pool) {
+        // IMG_2204, o7/o8. Broad upright paddles emerge from a close
+        // bundle of sheaths, with shorter leaves peeling out below.
+        // Stalk lengths, folds and olive tints are provisional. Consume
+        // the usual roll, length and colour draws in their original order.
+        const roll = range(rng, -.3, .3);
+        const length = range(rng, .5, .75) * scale;
+        const tint = green(rng, 0);
+        const age = k / 11;
+        const lean = .34 * tilt + .32 * age;
+        const stalk = (.56 - .28 * age + .13 * roll) * scale;
+        const reach = Math.sin(lean) * stalk;
+        const tx = x + Math.sin(yaw) * reach;
+        const ty = Math.cos(lean) * stalk;
+        const tz = z + Math.cos(yaw) * reach;
+        trunk(x, 0, z, tx, ty, tz, .012 * scale, .005 * scale);
+        place(bladeS, x, .01, z, lean + .11, yaw, 0, stalk * .75,
+          tint.clone().lerp(new THREE.Color(.18,.13,.045), age).multiplyScalar(.68));
+        _e.set(lean + .73 * age * age, yaw, roll, "YXZ");
+        _s.set(.43 + .14 * age, .88 - .31 * age, .72).multiplyScalar(length);
+        poolPaddles.add(_m.compose(_p.set(tx,ty,tz), _q.setFromEuler(_e), _s),
+          tint.lerp(new THREE.Color(.22,.28,.095), .31 + .5 * age));
+        continue;
+      }
       trunk(x, 0, z, x + Math.sin(yaw) * Math.sin(tilt) * 0.5 * scale, Math.cos(tilt) * 0.5 * scale, z + Math.cos(yaw) * Math.sin(tilt) * 0.5 * scale, 0.012 * scale, 0.01 * scale);
       place(bladeS, x + Math.sin(yaw) * Math.sin(tilt) * 0.5 * scale, Math.cos(tilt) * 0.5 * scale, z + Math.cos(yaw) * Math.sin(tilt) * 0.5 * scale, -tilt - 0.2, yaw, range(rng, -0.3, 0.3), range(rng, 0.5, 0.75) * scale, green(rng, 0));
     }
@@ -2426,8 +2451,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const oldSouthPalm = discardPlant();
   tallPalm(-169.7, 28.4, 4.3);
   oldSouthPalm();
-  strelitzia(-178.87, 26.5, 2.4);
-  strelitzia(-178.15, 26.19, 2.1);
+  strelitzia(-178.87, 26.5, 2.4, true);
+  strelitzia(-178.15, 26.19, 2.1, true);
   const oldSouthFlower = discardPlant();
   strelitzia(-172.2, 28.4);
   oldSouthFlower();
@@ -5448,6 +5473,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     return indices;
   };
   group.add(...cupped.leafBatches("elena-gate-hedge", mobile ? 2 : 0, distantLeaf));
+  // Keep all previous big-leaf instance IDs, including the gate planting.
+  bigLeafS.mats.push(...poolPaddles.mats);
+  bigLeafS.cols.push(...poolPaddles.cols);
   // 4. Meshes.
   const out = [
     corolla.build("patio-hibiscus-petals"), pollen.build("patio-hibiscus-stamens"),
