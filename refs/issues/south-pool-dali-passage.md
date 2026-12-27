@@ -6,9 +6,9 @@ Task `south-pool-dali-passage` · area **South pool** · priority P2 · structur
 
 - `AGENTS.md`, `docs/HANDOVER.md`
 - `refs/areas/south-pool.md` and the contact sheet `reference/contact-sheets/south-pool.jpg`
-- docs: `docs/SOUTH_POOL.md`, `docs/HANDOVER_SOUTH_POOL.md`, `docs/LEVELS.md`, `docs/reviews/south-pool-dali-passage/README.md`
-- data: `data/south_pool.json`, `data/south_pool_passage.json`, `proposals/south-pool.json`, `data/levels_survey.json`
-- src: `src/south-pool.ts`, `src/south-pool-passage.ts`
+- docs: `docs/SOUTH_POOL.md`, `docs/HANDOVER_SOUTH_POOL.md`, `docs/LEVELS.md`, `docs/reviews/south-pool-dali-passage/README.md`, `docs/reviews/pilot/L3/FRONTS.md`
+- data: `data/south_pool.json`, `data/south_pool_passage.json`, `proposals/south-pool.json`, `data/levels_survey.json`, `data/south_pool_fronts.json`
+- src: `src/south-pool.ts`, `src/south-pool-passage.ts`, `src/pilot/areas/L3/fronts.ts`, `src/pilot/areas/L3/frontKit.ts`, `src/pilot/areas/L3/frontPlanting.ts`
 
 ## Photos to build from
 

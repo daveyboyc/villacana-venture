@@ -54,6 +54,13 @@ From run 1 (25 December 2026):
 - **Checks** — Run `node scripts/test_elena_notes.cjs` to test the planter meshes, path clearance and lamp contact. The first data change also flagged thirteen unrelated features because the fittings were a shared field. Recording them as their own feature keeps those existing positions unchanged. The bed and fittings still require measured placement. The stone shelf cannot yet be assigned to a window.
 
 
+### 27 December 2026 · South pool integration and review
+
+- [#525 comparisons and independent verdict](reviews/pilot/L3/REVIEW.md). The reviewer accepted the repaired north door bases, closed corners, west arcade and east turret against eleven full-size photos. The two cacti are distinct. The eastern one is estimated and the one by north wall 10 is missing.
+- Integrated the south fronts with #534, #523 and #530. Kept both sets of photo requests and rebuilt the reference graph and patio inventory. The combined build passed with 687 references and zero reference problems.
+- The first placement audit missed the backing terrace in the inventory. Added its outline from the aerial and downgraded 19 unproven positions. Only missing position packets remain for 13 masks and 41 south-front features, listed in the PR. Keep the terrace inferred and the other flags estimated. Check the requested north door views before refining the row.
+- The north perimeter integration passed 14 independent midday and golden views and all 21 layout routes in both directions. The direct renders omitted sky. Service covers, alley paving, neighbouring fronts and contact shadows remain unfinished. See the PRs for final patrol and check results.
+
 ### 27 December 2026 · Gateway and north perimeter integration
 
 - Merged the #523 gateway from main into #530. The wall generator respects both the gallery and the perimeter wall height. Planting keeps the patio exclusions, north hedge replacements and draw order. The bed beyond the stair remains inferred.

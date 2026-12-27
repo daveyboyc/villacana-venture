@@ -16,8 +16,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 | Elena gateway patio and western gallery | north-pool | [#523](reviews/afterlight-gateway-patio/README.md) | Revised gallery, dining boards and winter climber. Door recess estimated. Western bed length inferred and return unverified. |
 | Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Merged 26 December. Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
-| Pintor Picasso and the car park in Afterlight | picasso | #516, #519 | Merged 26 December including fixes to the long wall, hedge planter, drain and office sign. Planting estimated by eye |
-| House fronts traced from the photos, in Afterlight | south-pool | #525 | Draft, conflicts with main. North row and cactus confidence need another independent check |
+| Pintor Picasso and the car park in Afterlight | picasso | #516, #519 | Merged 26 December; approved against 11 photos, planting estimated by eye. Still short: office front and sign style (IMG_3098), palms and cars close up |
+| [House fronts from the photos](reviews/pilot/L3/REVIEW.md) | south-pool | #525 | Independent review accepted all three rows and the ground repairs. 54 positions remain estimated or inferred. |
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |
@@ -65,6 +65,22 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 | 4 | `2026-12-23T12-33-41Z_elena-north_6gs1` | Sync test only | Closed, no change asked for |
 | 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Closed: the top rests on full piers and side walls. Verifier compared the same view, `after-note-5.jpg` |
 | 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | In #538. The portal wall lantern and grille follow shared Afterlight positions. New grilles flank the entrance and low planting fills the returns. Wider parity remains open. |
+
+## Known shortfalls in live Afterlight areas
+
+Found by the reviewers and not yet fixed. Views open with `/afterlight?cam=<id>`; code is in `src/pilot/areas/<area>/`.
+
+| Area | View | What still falls short | Photo |
+|---|---|---|---|
+| Picasso (X3) | X3E | Office sign should be pale letters on dark tiles over an arched entrance; the front is mostly bare | IMG_3098 |
+| Picasso (X3) | X3A | Hedge runs about 0.3 m past the planter's east end, with a see-through slit there | IMG_2444 |
+| Picasso (X3) | X3G | Road edge beside the hedge is lumpy | IMG_3124 |
+| Picasso (X3) | X3J | The photographed garden wall on the left is missing | see `src/pilot/areas/X3/README.md` |
+| Picasso (X3) | X3C, X3K, X3L | Barrier arm colours; drain grate pattern is finer in the photo; the X3L drain ends in a blunt step | IMG_2613 |
+| Picasso (X3) | all | Palms, plane trees and cars are simple close up; leaves cover part of the Calle de Juan Gris sign | |
+| South pool (L3) | L3W, L3G | Flower beds by the arcade path are not where the photos show them (older lawn data); west row roofs 0.2-0.3 m high | IMG_2642, IMG_2645 |
+| South pool (L3) | L3E | Turret shutters all closed, some open in the photo; yuccas, bollard lights and garden furniture not built | IMG_3034 |
+| South pool (L3) | L3N | A cactus between the doors on wall 10 is missing. Houses north-east of the lawn and the row ends keep generated fronts | IMG_2349, south-pool-north-row-square-on |
 
 ## Parked
 

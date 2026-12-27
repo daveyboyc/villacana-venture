@@ -63,8 +63,6 @@ export function borders(
         0.47,
         2,
       );
-    for (let i = 0; i < 7; i++)
-      growth.shrub(at(20.68 + i * 0.41, side * 1.47, -0.55), i, 1.64, 0.39);
     for (const s of [-0.13, 13.52])
       growth.climber(
         at(s, side * 1.09, -0.17),

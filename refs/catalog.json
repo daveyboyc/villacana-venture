@@ -380,7 +380,9 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "south_pool.json:south-pool-seaward-level"
+   "south_pool.json:south-pool-seaward-level",
+   "plain_fronts.json:south-pool-front-west-sea-end",
+   "south_pool_fronts.json:west-sea-end"
   ],
   "looksAt": [
    -88.4,
@@ -5706,7 +5708,24 @@
   "citedBy": [
    "paseo_wall.json:paseo-retaining-wall",
    "south_pool.json:south-pool-seaward-level",
-   "paseo_details.json:paseo-pool-hedge"
+   "paseo_details.json:paseo-pool-hedge",
+   "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "plain_fronts.json:south-pool-front-west-north-end",
+   "plain_fronts.json:south-pool-front-east-loggia",
+   "plain_fronts.json:south-pool-front-east-north-end",
+   "plain_fronts.json:south-pool-front-north-paired-doors",
+   "plain_fronts.json:south-pool-front-north-long-balcony",
+   "south_pool_fronts.json:west-north-end-balcony",
+   "south_pool_fronts.json:west-north-end",
+   "south_pool_fronts.json:east-loggia",
+   "south_pool_fronts.json:east-north-end",
+   "south_pool_fronts.json:north-single-door",
+   "south_pool_fronts.json:north-paired-doors",
+   "south_pool_fronts.json:north-long-balcony",
+   "south_pool_fronts.json:east-loggia-hedge",
+   "south_pool_fronts.json:east-north-hedge",
+   "south_pool_fronts.json:north-row-climber",
+   "south_pool_fronts.json:north-row-bougainvillea"
   ],
   "looksAt": [
    -80.5,
@@ -5751,7 +5770,8 @@
    "paseo_details.json:paseo-pool-hedge",
    "paseo_details.json:paseo-east-windbreak",
    "paseo_details.json:paseo-white-lamp-3",
-   "paseo_details.json:paseo-white-lamp-4"
+   "paseo_details.json:paseo-white-lamp-4",
+   "south_pool_fronts.json:east-turret"
   ],
   "looksAt": [
    -72.8,
@@ -14055,7 +14075,19 @@
    "altitude": 6.5,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "plain_fronts.json:south-pool-front-west-sea-end",
+   "plain_fronts.json:south-pool-front-west-grille-house",
+   "plain_fronts.json:south-pool-front-west-arcade",
+   "plain_fronts.json:south-pool-front-west-terrace-house",
+   "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "south_pool_fronts.json:west-sea-end",
+   "south_pool_fronts.json:west-grille-house",
+   "south_pool_fronts.json:west-arcade",
+   "south_pool_fronts.json:west-terrace-house",
+   "south_pool_fronts.json:west-timber-balcony",
+   "south_pool_fronts.json:west-tall-shrub"
+  ],
   "looksAt": [
    -82.1,
    183.7
@@ -14315,7 +14347,12 @@
    205.5
   ],
   "looksAtBasis": "estimated 6 m along the heading",
-  "looksAtFeatures": []
+  "looksAtFeatures": [
+   "plain_fronts.json:south-pool-front-west-grille-house",
+   "south_pool_fronts.json:west-grille-house",
+   "south_pool_fronts.json:west-round-shrub",
+   "south_pool_fronts.json:west-strap-leaves"
+  ]
  },
  {
   "id": "IMG_2642.jpg",
@@ -14349,7 +14386,20 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "south_pool_passage.json:south-pool-dali-passage"
+   "south_pool_passage.json:south-pool-dali-passage",
+   "plain_fronts.json:south-pool-front-east-picture-window",
+   "south_pool_fronts.json:east-picture-window",
+   "south_pool_fronts.json:east-paired-doors",
+   "south_pool_fronts.json:east-corner-side",
+   "south_pool_fronts.json:west-gate-hedge-sea",
+   "south_pool_fronts.json:west-gate-hedge-north",
+   "south_pool_fronts.json:east-corner-hedge",
+   "south_pool_fronts.json:east-middle-hedge",
+   "south_pool_fronts.json:east-corner-climber",
+   "south_pool_fronts.json:east-middle-climber",
+   "south_pool_fronts.json:turret-bougainvillea",
+   "south_pool_fronts.json:east-corner-terrace",
+   "south_pool_fronts.json:east-candelabra"
   ],
   "looksAt": [
    -90.6,
@@ -14388,7 +14438,14 @@
    "altitude": 5.1,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "south_pool_fronts.json:east-corner-side",
+   "south_pool_fronts.json:turret-shrub-west",
+   "south_pool_fronts.json:turret-shrub-middle",
+   "south_pool_fronts.json:east-corner-terrace",
+   "south_pool_fronts.json:east-turret",
+   "south_pool_fronts.json:east-candelabra"
+  ],
   "looksAt": [
    -81.1,
    196.4
@@ -14426,7 +14483,9 @@
    "altitude": 6.2,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "south_pool_fronts.json:east-turret"
+  ],
   "looksAt": [
    -72.7,
    196.7
@@ -14467,7 +14526,26 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "south_pool_passage.json:south-pool-dali-passage"
+   "south_pool_passage.json:south-pool-dali-passage",
+   "plain_fronts.json:south-pool-front-west-sea-end",
+   "plain_fronts.json:south-pool-front-west-grille-house",
+   "plain_fronts.json:south-pool-front-west-arcade",
+   "plain_fronts.json:south-pool-front-west-terrace-house",
+   "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "south_pool_fronts.json:west-sea-end",
+   "south_pool_fronts.json:west-grille-house",
+   "south_pool_fronts.json:west-arcade",
+   "south_pool_fronts.json:west-terrace-house",
+   "south_pool_fronts.json:west-timber-balcony",
+   "south_pool_fronts.json:west-north-end-balcony",
+   "south_pool_fronts.json:west-gate-hedge-sea",
+   "south_pool_fronts.json:west-gate-hedge-north",
+   "south_pool_fronts.json:west-terrace-hedge",
+   "south_pool_fronts.json:west-round-shrub",
+   "south_pool_fronts.json:west-strap-leaves",
+   "south_pool_fronts.json:west-tall-shrub",
+   "south_pool_fronts.json:west-balcony-climber"
   ],
   "looksAt": [
    -81.1,
@@ -20677,14 +20755,18 @@
    "trust": "phone location"
   },
   "citedBy": [
-   "door_sills.json:dali-south-arch-approach"
+   "door_sills.json:dali-south-arch-approach",
+   "plain_fronts.json:south-pool-front-west-arcade",
+   "south_pool_fronts.json:west-arcade"
   ],
   "looksAt": [
    -94.8,
    199.6
   ],
   "looksAtBasis": "reviewed",
-  "looksAtFeatures": [],
+  "looksAtFeatures": [
+   "plain_fronts.json:south-pool-front-west-arcade"
+  ],
   "subject": "lawn-side gate of the Calle de Jorge 39-67 arcade (south pool to Pintor Dalí passage)"
  },
  {
@@ -20761,7 +20843,9 @@
    198.9
   ],
   "looksAtBasis": "reviewed",
-  "looksAtFeatures": [],
+  "looksAtFeatures": [
+   "plain_fronts.json:south-pool-front-west-terrace-house"
+  ],
   "subject": "open middle bay of the Calle de Jorge 39-67 arcade"
  },
  {
@@ -20799,7 +20883,12 @@
    192.5
   ],
   "looksAtBasis": "reviewed",
-  "looksAtFeatures": [],
+  "looksAtFeatures": [
+   "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "south_pool_fronts.json:west-terrace-hedge",
+   "south_pool_fronts.json:west-timber-balcony",
+   "south_pool_fronts.json:west-balcony-climber"
+  ],
   "subject": "house 57 front on the side court off the arcade's open bay"
  },
  {
@@ -20837,7 +20926,12 @@
    185.9
   ],
   "looksAtBasis": "reviewed",
-  "looksAtFeatures": [],
+  "looksAtFeatures": [
+   "south_pool_fronts.json:west-balcony-climber",
+   "south_pool_fronts.json:west-north-end-balcony",
+   "south_pool_fronts.json:west-north-hedge",
+   "plain_fronts.json:south-pool-front-west-north-end-balcony"
+  ],
   "subject": "tiled side lane running north-north-west from the arcade's open bay"
  },
  {
@@ -21390,7 +21484,28 @@
    "altitude": 5.3,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "plain_fronts.json:south-pool-front-west-grille-house",
+   "plain_fronts.json:south-pool-front-west-arcade",
+   "plain_fronts.json:south-pool-front-west-terrace-house",
+   "plain_fronts.json:south-pool-front-west-timber-balcony",
+   "plain_fronts.json:south-pool-front-west-north-end-balcony",
+   "plain_fronts.json:south-pool-front-west-north-end",
+   "plain_fronts.json:south-pool-front-north-paired-doors",
+   "south_pool_fronts.json:west-grille-house",
+   "south_pool_fronts.json:west-arcade",
+   "south_pool_fronts.json:west-terrace-house",
+   "south_pool_fronts.json:west-timber-balcony",
+   "south_pool_fronts.json:west-north-end-balcony",
+   "south_pool_fronts.json:west-north-end",
+   "south_pool_fronts.json:north-single-door",
+   "south_pool_fronts.json:north-paired-doors",
+   "south_pool_fronts.json:west-gate-hedge-sea",
+   "south_pool_fronts.json:west-gate-hedge-north",
+   "south_pool_fronts.json:west-terrace-hedge",
+   "south_pool_fronts.json:west-north-hedge",
+   "south_pool_fronts.json:west-balcony-climber"
+  ],
   "looksAt": [
    -110.0,
    215.0
@@ -21431,7 +21546,30 @@
    "altitude": 5.4,
    "trust": "phone location"
   },
-  "citedBy": [],
+  "citedBy": [
+   "plain_fronts.json:south-pool-front-east-picture-window",
+   "plain_fronts.json:south-pool-front-east-loggia",
+   "plain_fronts.json:south-pool-front-east-north-end",
+   "plain_fronts.json:south-pool-front-east-corner-sea",
+   "south_pool_fronts.json:east-picture-window",
+   "south_pool_fronts.json:east-paired-doors",
+   "south_pool_fronts.json:east-loggia",
+   "south_pool_fronts.json:east-north-end",
+   "south_pool_fronts.json:east-corner-sea",
+   "south_pool_fronts.json:east-corner-hedge",
+   "south_pool_fronts.json:east-middle-hedge",
+   "south_pool_fronts.json:east-loggia-hedge",
+   "south_pool_fronts.json:east-corner-climber",
+   "south_pool_fronts.json:east-middle-climber",
+   "south_pool_fronts.json:east-loggia-climber",
+   "south_pool_fronts.json:turret-bougainvillea",
+   "south_pool_fronts.json:turret-shrub-west",
+   "south_pool_fronts.json:turret-shrub-middle",
+   "south_pool_fronts.json:east-corner-terrace",
+   "south_pool_fronts.json:east-turret",
+   "south_pool_fronts.json:east-candelabra",
+   "south_pool_fronts.json:east-white-planters"
+  ],
   "looksAt": [
    -74.9,
    193.5

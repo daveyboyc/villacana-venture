@@ -54,6 +54,12 @@ export const southViews: HeroCam[] = [
     yaw: 316,
     pitch: -3,
   },
+  // The solved cameras of the photos the house fronts were read from (data/photo_poses.json).
+  { id: "L3W", label: "West row from the lawn", photo: "IMG_2645", x: -77.05, z: 200.78, yaw: 270.4, pitch: -6.6, y: 1.68 },
+  { id: "L3E", label: "East row and turret", photo: "IMG_3034", x: -77.9, z: 205.43, yaw: 10.9, pitch: -3, y: 1.68 },
+  { id: "L3H", label: "West row from the paseo", photo: "IMG_3033", x: -77.9, z: 205.43, yaw: 299.5, pitch: -5, y: 1.68 },
+  { id: "L3G", label: "East row from the arcade gate", photo: "IMG_2642", x: -96.4, z: 201.3, yaw: 63.8, pitch: -16.5, y: 1.95 },
+  { id: "L3N", label: "North row", photo: "IMG_2349", x: -80.33, z: 205.72, yaw: 329.8, pitch: -4.3, y: 1.0 },
 ].map((h) => ({
   ...h,
   fov: 62,
