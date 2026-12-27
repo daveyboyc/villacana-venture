@@ -14,6 +14,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 - [#553 · Visual and mobile baseline](reviews/coverage-553/README.md) — See #577 for ten matched controls, emulated touch and open performance questions.
 
+- [#554 · Combined coverage report](reviews/coverage-554/README.md) — Use the [audit command](coverage/report/README.md) for #555–567 and reconcile in #568 before construction.
+
 ## Being worked on
 
 | Piece | Area | Where | State |
