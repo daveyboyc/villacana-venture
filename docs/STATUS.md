@@ -6,7 +6,11 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 ## Whole-resort coverage
 
-[Tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) · [PRD](resort-coverage/PRD.md) · [Queue](resort-coverage/BACKLOG.md). #548 defines the audit. First dispatch #551, #552 and #553 in separate worktrees. The statuses below describe earlier work and do not certify full coverage.
+[Tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) · [PRD](resort-coverage/PRD.md) · [Queue](resort-coverage/BACKLOG.md). These are read-only audits. No area has been certified by the tools alone.
+
+- [#551 · Base feature inventory](reviews/coverage-551/README.md) — See #575 for the browser export and its unresolved records.
+
+- [#552 · Visitor walking probe](reviews/coverage-552/README.md) — See #576 for four measured edges and 198 untested candidates.
 
 ## Being worked on
 
