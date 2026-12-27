@@ -1,7 +1,7 @@
 import fittings from "../../../data/elena_portal_fittings.json";
 import * as THREE from "three";
 import { pilotMaterial } from "../render/materials/common";
-import { LANES, rectRing } from "./site";
+import { LANES, rectRing, WALK, WALK_HW } from "./site";
 import type { Mats } from "./materials";
 import { mulberry32 } from "../util/rng";
 import north from "../../../data/elena_north.json";
@@ -204,16 +204,51 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   // IMG_2974. Turn the impost moulding around the pier and mount
   // a tapered black carriage lamp over the bed. Size, attachment and
   // frosted daylight finish are provisional. No additional light source.
-  box(B.painted,19.95,20.431,1.043,1.43,1.679,1.741);
-  underside(B.painted,f,1.679,19.95,20.431,1.043,1.43);
+  // Keep both pilasters square to the arch. The existing face band
+  // projects to -0.36. The fillets return along the sides of the pier.
+  for (const side of [-1,1]) {
+    const centre = side*(WALK_HW+.125);
+    const moulding = (a:number,b:number,r:number,y:number,top:number) => {
+      const [x,z] = toWorld(WALK,(a+b)/2,centre);
+      B.painted.obox(x,z,WALK.ax,WALK.az,b-a,2*r,y,top);
+      underside(B.painted,WALK,y,a,b,centre-r,centre+r);
+    };
+    moulding(-.325,-.29,.153,.776,1.633);
+    moulding(-.339,.014,.182,1.633,1.67);
+    moulding(-.357,.043,.201,1.67,1.75);
+    moulding(-.367,.049,.206,1.75,1.768);
+  }
+
   const { station, offset } = lantern;
-  box(B.ironB,station-.05,station+.05,1.36,1.406,2.12,2.435);
-  box(B.ironB,station-.02,station+.02,offset-.007,1.377,2.364,2.395);
-  const lamp = (m: MeshBuilder, half: number, y: number, rim: number, top: number) =>
-    box(m,station-half,station+half,offset-rim,offset+rim,y,top);
-  lamp(B.ironB,.081,2.04,.081,2.066);
-  lamp(B.ironB,.129,2.292,.129,2.316);
-  lamp(B.ironB,.032,2.36,.032,2.431);
+  // The fixture sits beyond the end of the pier. Wrap the anchoring
+  // strap round to the masonry and carry the lamp on a scrolled arm.
+  const iron = (a:number,b:number,c:number,d:number,y:number,top:number) => {
+    box(B.ironB,a,b,c,d,y,top);
+    underside(B.ironB,f,y,a,b,c,d);
+  };
+  iron(station-.044,station+.044,1.333,1.373,1.816,2.112);
+  for (const h of [1.86,2.046]) iron(station-.018,20.076,1.35,1.389,h,h+.032);
+  iron(station-.016,station+.016,offset-.016,1.35,1.971,2.001);
+  iron(station-.021,station+.021,offset-.021,offset+.021,1.95,2.04);
+  // A curled strip of flat iron in the plane of the bracket.
+  const scroll = (i:number,j:number):V3 => {
+    const t=i/28, a=t*Math.PI*1.7;
+    const r=.128-.105*t+(j<2?.009:-.009);
+    const [x,z]=toWorld(f,station+(j===0||j===3?.011:-.011),1.208+r*Math.cos(a));
+    return [x,1.93-r*Math.sin(a),z];
+  };
+  for (let i=0;i<28;i++) for (let j=0;j<4;j++) {
+    const k=(j+1)%4;
+    B.ironB.quad(scroll(i,j),scroll(i,k),scroll(i+1,k),scroll(i+1,j));
+  }
+  B.ironB.quad(scroll(28,0),scroll(28,1),scroll(28,2),scroll(28,3));
+  const lamp = (half:number,y:number,top:number) =>
+    iron(station-half,station+half,offset-half,offset+half,y,top);
+  lamp(.047,2.021,2.04);
+  lamp(.081,2.04,2.066);
+  lamp(.129,2.292,2.316);
+  lamp(.032,2.36,2.381);
+  lamp(.015,2.381,2.431);
   const shade = (m: MeshBuilder, y: number, r: number, h: number, R: number, trim: number) => {
     const corner = (i: number, radius: number, height: number, inset=0): V3 => {
       const u = i%4 < 2 ? 1 : -1, v = (i+1)%4 < 2 ? 1 : -1;
@@ -235,6 +270,8 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   };
   shade(B.ceramic,2.065,.072,2.294,.112,.012);
   shade(B.ironB,2.315,.121,2.369,.03,0);
+  shade(B.ironB,2.384,.014,2.404,.027,0);
+  shade(B.ironB,2.404,.027,2.428,.012,0);
   // Soil behind the new kerb follows the same taper as the planting.
   B.coir.obox((start[0]+end[0])/2+.15*f.cx,(start[1]+end[1])/2+.15*f.cz,
     run/span,rise/span,span,.18,0,.174);
@@ -261,7 +298,9 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   bay(B.terra,-.475,.475,1.805,1.95,1.365,1.404);
   underside(B.terra,f,1.365,centre-.475,centre+.475,1.805,1.925);
   underside(B.stucco,f,1.81,centre-.565,centre+.565,2.04,2.415);
-  cap(B.painted,2.485,2.585,[centre-.60,centre+.60,1.79,2.41],[centre-.565,centre+.565,1.925,2.41]);
+  // IMG_2971. Stepped plaster throat under the projecting cornice.
+  cap(B.painted,2.436,2.485,[centre-.578,centre+.578,1.851,2.395],[centre-.565,centre+.565,1.925,2.395]);
+  cap(B.painted,2.485,2.585,[centre-.60,centre+.60,1.79,2.41],[centre-.578,centre+.578,1.851,2.395]);
   for (const y of [.46,1.14,1.98,2.39]) {
     bay(B.ironG,-.557,.557,1.606,1.629,y,y+.018);
     for (const s of [-.548,.548]) bay(B.ironG,s-.01,s+.01,1.615,1.932,y,y+.018);
