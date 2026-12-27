@@ -1,0 +1,1690 @@
+{
+  "version": 1,
+  "revision": "8d809fd49d01a34f978963d3a2be608b9b14dba9",
+  "inputHash": "edbc7d03c8d1d585dc0f3b24652148c0faad24ea20b4e9a1aa635b37eb4bcedb",
+  "browser": "156.0.8078.79",
+  "recordedAt": "2026-12-27T17:25:02.969Z",
+  "captureDir": "../../reviews/coverage-553",
+  "viewport": {
+    "width": 800,
+    "height": 450
+  },
+  "dpr": 1,
+  "physicalPhone": {
+    "status": "untested",
+    "proposed": "iPhone 13 Safari"
+  },
+  "sourceNote": {
+    "id": "2026-12-24T20-23-47Z_elena-north_fklb",
+    "revision": "493929e2c0bec0029596d4c472f7cb385b0f77b4",
+    "path": "feedback/play-notes/2026-12-24T20-23-47Z_elena-north_fklb/note.json",
+    "fov": 70,
+    "viewport": {
+      "width": 1440,
+      "height": 652,
+      "dpr": 2
+    },
+    "yaw": 179.4,
+    "pitchDown": 6,
+    "position": [
+      -155.194622165508,
+      2.33419991997741,
+      34.83998222295409
+    ]
+  },
+  "views": [
+    {
+      "id": "H1",
+      "area": "elena",
+      "pose": [
+        -155.33,
+        38.82,
+        240.29,
+        -10
+      ],
+      "photos": [
+        "IMG_2520"
+      ],
+      "authored": {
+        "id": "H1",
+        "label": "Calle Elena",
+        "photo": "IMG_2520",
+        "x": -155.33,
+        "z": 38.82,
+        "yaw": 240.29,
+        "pitch": -10,
+        "fov": 65,
+        "shafts": 0.32,
+        "ev": 0.45,
+        "note": "Covered walkway from the portal steps, looking west to the arch"
+      },
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -155.33,
+              1.7533,
+              38.82
+            ],
+            "yaw": 240.29,
+            "pitch": -10,
+            "fov": 62,
+            "light": "midday",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H1-midday.jpg",
+          "sha256": "5ca5fc461f1809df162448f201567e086ba0fc89b33bf73136c011d0ff10ea8f",
+          "flat": false
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -155.33,
+              1.7533,
+              38.82
+            ],
+            "yaw": 240.29,
+            "pitch": -10,
+            "fov": 62,
+            "light": "golden",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H1-golden.jpg",
+          "sha256": "91cd0e2f4546a4bce84bf53cc9ae71ecf4e88986c77fd45bdd10ca989ccba2b2",
+          "flat": false
+        },
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -155.33,
+              2.4823,
+              38.82
+            ],
+            "yaw": 240.29,
+            "pitch": -10,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H1-layout.jpg",
+          "sha256": "063c44abb9d3ca48e372e8b5a9fc3cc80ed01d07a9693a2dd1ca4d49b4fe709d",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -155.33,
+              2.4823,
+              38.82
+            ],
+            "yaw": 240.29,
+            "pitch": -10,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H1-details.jpg",
+          "sha256": "de37bf1054e559268fd2fff098070c6f18e549cea95fa77d4742072949e4a620",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "H9",
+      "area": "elena",
+      "pose": [
+        -158.1,
+        42.68,
+        330.29,
+        -13
+      ],
+      "photos": [
+        "IMG_2537"
+      ],
+      "authored": {
+        "id": "H9",
+        "label": "Elena doorways",
+        "photo": "IMG_2537",
+        "x": -158.1,
+        "z": 42.68,
+        "yaw": 330.29,
+        "pitch": -13,
+        "fov": 62,
+        "shafts": 0.32,
+        "ev": 0.45,
+        "note": "Across the hallway from one recessed entrance to its opposite"
+      },
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -158.1,
+              2.107,
+              42.68
+            ],
+            "yaw": 330.29,
+            "pitch": -13,
+            "fov": 62,
+            "light": "midday",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H9-midday.jpg",
+          "sha256": "64dab9ef1cecc8a96aab6ab71dba910708b9e237e2e87216d43e3c491151664f",
+          "flat": false
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -158.1,
+              2.107,
+              42.68
+            ],
+            "yaw": 330.29,
+            "pitch": -13,
+            "fov": 62,
+            "light": "golden",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H9-golden.jpg",
+          "sha256": "3c2cc6c8d84e76067c0aadf07280eef46202916e50436d4586d83e9db5c7b515",
+          "flat": false
+        },
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -158.1,
+              2.6607,
+              42.68
+            ],
+            "yaw": 330.29,
+            "pitch": -13,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H9-layout.jpg",
+          "sha256": "27d4eceacba2a2e1b2263866619b30ed3d5f0a38949ac74508ecf35c8134834a",
+          "flat": true
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -158.1,
+              2.6607,
+              42.68
+            ],
+            "yaw": 330.29,
+            "pitch": -13,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H9-details.jpg",
+          "sha256": "27d4eceacba2a2e1b2263866619b30ed3d5f0a38949ac74508ecf35c8134834a",
+          "flat": true
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "area": "elena",
+      "pose": [
+        -153.56,
+        38.15,
+        240.29,
+        -21
+      ],
+      "photos": [
+        "IMG_2459"
+      ],
+      "authored": {
+        "id": "H2",
+        "label": "Portal steps",
+        "photo": "IMG_2459",
+        "x": -153.56,
+        "z": 38.15,
+        "yaw": 240.29,
+        "pitch": -21,
+        "fov": 65,
+        "shafts": 0.32,
+        "ev": 0.45,
+        "note": "White-nosed steps and the red ramp at the walkway portal"
+      },
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -153.56,
+              1.62,
+              38.15
+            ],
+            "yaw": 240.29,
+            "pitch": -21,
+            "fov": 62,
+            "light": "midday",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H2-midday.jpg",
+          "sha256": "7bd7f5e523f2423adbfbaa5395d695c9a2146e10c72eb3a73d7e56556ad78a2d",
+          "flat": false
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -153.56,
+              1.62,
+              38.15
+            ],
+            "yaw": 240.29,
+            "pitch": -21,
+            "fov": 62,
+            "light": "golden",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H2-golden.jpg",
+          "sha256": "6e1bf594a77de9f1b417f7db1dc096a8bdb4ba25ef2f4d96861967f4ae050028",
+          "flat": false
+        },
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -153.56,
+              2.3501,
+              38.15
+            ],
+            "yaw": 240.29,
+            "pitch": -21,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H2-layout.jpg",
+          "sha256": "0dc91aa5f9341794fec08a1d2843dfb87d3f8ec865460102c359ab1ccedcd069",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -153.56,
+              2.3501,
+              38.15
+            ],
+            "yaw": 240.29,
+            "pitch": -21,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H2-details.jpg",
+          "sha256": "5c6a504f642b44231046211aca25d1c0b7a897e776b4a7b23cdd9a0781880904",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "area": "elena",
+      "pose": [
+        -145.35,
+        52.76,
+        308,
+        -4
+      ],
+      "photos": [
+        "IMG_2800"
+      ],
+      "authored": {
+        "id": "H12",
+        "label": "Elena corner",
+        "photo": "IMG_2800",
+        "x": -145.35,
+        "z": 52.76,
+        "yaw": 308,
+        "pitch": -4,
+        "fov": 62,
+        "ev": 0.3,
+        "note": "Fan palms and street tiles at the turn into Elena"
+      },
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -145.35,
+              1.62,
+              52.76
+            ],
+            "yaw": 308,
+            "pitch": -4,
+            "fov": 62,
+            "light": "midday",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H12-midday.jpg",
+          "sha256": "34294ed23da4bcfc96874663e2564bdd3bc6284d6f49c3e3a64df6639b60ce5d",
+          "flat": false
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -145.35,
+              1.62,
+              52.76
+            ],
+            "yaw": 308,
+            "pitch": -4,
+            "fov": 62,
+            "light": "golden",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H12-golden.jpg",
+          "sha256": "7c150098ec9e3578c6f09aed3a4cddb5aefbf1a358e74833435b47d73e1df1b0",
+          "flat": false
+        },
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -145.35,
+              2.3137,
+              52.76
+            ],
+            "yaw": 308,
+            "pitch": -4,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H12-layout.jpg",
+          "sha256": "7463c512f972d6e0f77674484d6184d9e71c4a627d099f05905a9e63e95db985",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -145.35,
+              2.3137,
+              52.76
+            ],
+            "yaw": 308,
+            "pitch": -4,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H12-details.jpg",
+          "sha256": "503e2ba1eff8675a69dae2fbb0b5e17fe68a71f808df2da87284f3b9934e003f",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "area": "cervantes",
+      "pose": [
+        -151.8,
+        56.7,
+        239,
+        -11
+      ],
+      "photos": [
+        "IMG_2286"
+      ],
+      "authored": {
+        "id": "H11",
+        "label": "Cervantes steps",
+        "photo": "IMG_2286",
+        "x": -151.8,
+        "z": 56.7,
+        "yaw": 239,
+        "pitch": -11,
+        "fov": 62,
+        "ev": 0.25,
+        "note": "Three risers and the ramp towards Miguel"
+      },
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -151.8,
+              1.62,
+              56.7
+            ],
+            "yaw": 239,
+            "pitch": -11,
+            "fov": 62,
+            "light": "midday",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H11-midday.jpg",
+          "sha256": "ef94c92f972a5881c2f79b5d3cead5e645725cc9c4b7412333018f3de241ae08",
+          "flat": false
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -151.8,
+              1.62,
+              56.7
+            ],
+            "yaw": 239,
+            "pitch": -11,
+            "fov": 62,
+            "light": "golden",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H11-golden.jpg",
+          "sha256": "3cbdca12a43872d8bd82c90eafceee862b5dcea6b262f7a09f8e8a91b2a42fe1",
+          "flat": false
+        },
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -151.8,
+              2.2499,
+              56.7
+            ],
+            "yaw": 239,
+            "pitch": -11,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H11-layout.jpg",
+          "sha256": "ef214e239e7343c84b1cd95fd6c7baebb0cbab274c4c59dd6919361e9de1a39b",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -151.8,
+              2.2499,
+              56.7
+            ],
+            "yaw": 239,
+            "pitch": -11,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H11-details.jpg",
+          "sha256": "2126bf24ae196f8fc1970d4bbd1e3b17420592bbb338cd2584bc8825d142a366",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "H6",
+      "area": "elena",
+      "pose": [
+        -153.77,
+        38.905,
+        325,
+        -8
+      ],
+      "photos": [
+        "IMG_2974"
+      ],
+      "authored": {
+        "id": "H6",
+        "label": "Elena north",
+        "photo": "IMG_2974",
+        "x": -153.77,
+        "z": 38.905,
+        "yaw": 325,
+        "pitch": -8,
+        "fov": 67,
+        "note": "Calle Elena from the walkway mouth toward the north pool"
+      },
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -153.77,
+              1.62,
+              38.905
+            ],
+            "yaw": 325,
+            "pitch": -8,
+            "fov": 62,
+            "light": "midday",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H6-midday.jpg",
+          "sha256": "258db9476753bd5b7b6c38acc6933fd9b48cae066b08aaff3cce2440c44431ef",
+          "flat": false
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -153.77,
+              1.62,
+              38.905
+            ],
+            "yaw": 325,
+            "pitch": -8,
+            "fov": 62,
+            "light": "golden",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "H6-golden.jpg",
+          "sha256": "49e2fd5149b3630e41fe9c617613f472156388694abe87d65a90333b3ddedba8",
+          "flat": false
+        },
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -153.77,
+              2.3793,
+              38.905
+            ],
+            "yaw": 325,
+            "pitch": -8,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H6-layout.jpg",
+          "sha256": "01cf0a4693c4d77ef613786bb2ad7d8201055750eeea1998283ee922dbd6443f",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -153.77,
+              2.3793,
+              38.905
+            ],
+            "yaw": 325,
+            "pitch": -8,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H6-details.jpg",
+          "sha256": "2f958c3fe20d90412011258e5142c2104511b6fe5e8bf1647a803e74b7cfa4b5",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "X3A",
+      "area": "cervantes",
+      "pose": [
+        -88.5,
+        19,
+        59,
+        -8
+      ],
+      "photos": [
+        "IMG_2444"
+      ],
+      "authored": {
+        "id": "X3A",
+        "label": "Cervantes → Car Park",
+        "photo": "IMG_2444",
+        "x": -88.5,
+        "z": 19,
+        "yaw": 59,
+        "pitch": -8,
+        "fov": 62,
+        "time": "midday",
+        "note": "Approach from E1 s123 east along Cervantes across Calle de Picasso into the main car park"
+      },
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -88.5,
+              1.3471,
+              19
+            ],
+            "yaw": 59,
+            "pitch": -8,
+            "fov": 62,
+            "light": "midday",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "X3A-midday.jpg",
+          "sha256": "e60f6c02a919e124ca29d8e0f564cb33584321dd9884ec0cd03c1b7006958922",
+          "flat": false
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -88.5,
+              1.3471,
+              19
+            ],
+            "yaw": 59,
+            "pitch": -8,
+            "fov": 62,
+            "light": "golden",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "X3A-golden.jpg",
+          "sha256": "26fd7617f1452f9a0462ff574b9eaf39aba2733cc107a8dd1a8257712b86b1e1",
+          "flat": false
+        },
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -88.5,
+              1.9225,
+              19
+            ],
+            "yaw": 59,
+            "pitch": -8,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "X3A-layout.jpg",
+          "sha256": "6dd9618243dcf8667826a1ac4b1c1b8ba0d0b951876e71bad716db6e46396e16",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -88.5,
+              1.9225,
+              19
+            ],
+            "yaw": 59,
+            "pitch": -8,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "X3A-details.jpg",
+          "sha256": "7886f22587c3cf027d3a5039b7b0f2fe3ac2d6d5ad1e86c76fd0ae562f7f5d24",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "X3B",
+      "area": "cervantes",
+      "pose": [
+        -75.2,
+        11,
+        239,
+        -10
+      ],
+      "photos": [
+        "IMG_3202"
+      ],
+      "authored": {
+        "id": "X3B",
+        "label": "Cervantes east reverse",
+        "photo": "IMG_3202",
+        "x": -75.2,
+        "z": 11,
+        "yaw": 239,
+        "pitch": -10,
+        "fov": 62,
+        "time": "midday",
+        "note": "Reverse from the car-park opening looking WSW back into Calle Cervantes"
+      },
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -75.2,
+              1.2296,
+              11
+            ],
+            "yaw": 239,
+            "pitch": -10,
+            "fov": 62,
+            "light": "midday",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "X3B-midday.jpg",
+          "sha256": "b11f7ed5da8e2f549d7aff0fcb6a0e31cddbb72d3962c9f2919460ee6298c0a5",
+          "flat": false
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -75.2,
+              1.2296,
+              11
+            ],
+            "yaw": 239,
+            "pitch": -10,
+            "fov": 62,
+            "light": "golden",
+            "quality": "performance",
+            "region": "elena",
+            "walkable": true
+          },
+          "file": "X3B-golden.jpg",
+          "sha256": "535d4f2795f6b4337bdc5619e7645cbee3741439d7a2399ae2e29a1db6b304d9",
+          "flat": false
+        },
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -75.2,
+              1.8296,
+              11
+            ],
+            "yaw": 239,
+            "pitch": -10,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "X3B-layout.jpg",
+          "sha256": "77aa2885edddcd772ec330031b6c3ad7b1d3ce1ccc8e9c6eeb766f0326f21b22",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -75.2,
+              1.8296,
+              11
+            ],
+            "yaw": 239,
+            "pitch": -10,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "X3B-details.jpg",
+          "sha256": "4a8adaf5ba032d7d78d965e34a34bcd8a26086a6e1068a9c9ca704cb423a0801",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "area": "eva",
+      "pose": [
+        -110.77848750179398,
+        80.60734782159265,
+        59.6,
+        -11
+      ],
+      "photos": [
+        "IMG_2336"
+      ],
+      "authored": {
+        "id": "E2",
+        "label": "Eva · east lawn",
+        "photo": "IMG_2336",
+        "x": -110.77848750179398,
+        "z": 80.60734782159265,
+        "yaw": 59.6,
+        "pitch": -11,
+        "fov": 62,
+        "note": "Provisional · separate from pool, Jorge and Picasso"
+      },
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -110.7785,
+              1.68,
+              80.6073
+            ],
+            "yaw": 59.6,
+            "pitch": -11,
+            "fov": 62,
+            "light": "midday",
+            "quality": "performance",
+            "region": "eva",
+            "walkable": true
+          },
+          "file": "E2-midday.jpg",
+          "sha256": "37d8d3579c9409efc14f152caf12e6e9115436b976baa64f52169918e8b4483a",
+          "flat": false
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -110.7785,
+              1.68,
+              80.6073
+            ],
+            "yaw": 59.6,
+            "pitch": -11,
+            "fov": 62,
+            "light": "golden",
+            "quality": "performance",
+            "region": "eva",
+            "walkable": true
+          },
+          "file": "E2-golden.jpg",
+          "sha256": "478a24df159c7738ef9cb988febcd8539b13afa26fd7ba5f4577bc3f1fb9b614",
+          "flat": false
+        },
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -110.7785,
+              1.6469,
+              80.6073
+            ],
+            "yaw": 59.6,
+            "pitch": -11,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "E2-layout.jpg",
+          "sha256": "e144ec4833e5927c53f3aaf792519fe0bacb2c11abf929b5a167413bdb74e435",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -110.7785,
+              1.6469,
+              80.6073
+            ],
+            "yaw": 59.6,
+            "pitch": -11,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "E2-details.jpg",
+          "sha256": "40a13ecde790d0ecefcfd5194a8121c3913f8cc74fbce37b8b7015e710e93adf",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "E2A",
+      "area": "eva",
+      "pose": [
+        -100.4211762593996,
+        74.53724660100572,
+        239.6,
+        -12
+      ],
+      "photos": [
+        "IMG_2504",
+        "IMG_2340"
+      ],
+      "authored": {
+        "id": "E2A",
+        "label": "Eva · pool gate",
+        "photo": "IMG_2504",
+        "x": -100.4211762593996,
+        "z": 74.53724660100572,
+        "yaw": 239.6,
+        "pitch": -12,
+        "fov": 62,
+        "note": "Provisional · separate from pool, Jorge and Picasso"
+      },
+      "captures": [
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -100.4212,
+              1.48,
+              74.5372
+            ],
+            "yaw": 239.6,
+            "pitch": -12,
+            "fov": 62,
+            "light": "midday",
+            "quality": "performance",
+            "region": "eva",
+            "walkable": true
+          },
+          "file": "E2A-midday.jpg",
+          "sha256": "31fd50d07cefc2aabe449df61c17674c9e8eb7cf2f12ba8d9ef3be6022bcd04f",
+          "flat": false
+        },
+        {
+          "mode": "afterlight",
+          "camera": {
+            "position": [
+              -100.4212,
+              1.48,
+              74.5372
+            ],
+            "yaw": 239.6,
+            "pitch": -12,
+            "fov": 62,
+            "light": "golden",
+            "quality": "performance",
+            "region": "eva",
+            "walkable": true
+          },
+          "file": "E2A-golden.jpg",
+          "sha256": "95fddc68f34f50ca8f630e5cc4d8bf956387902258fed7ba9a9747377fb4e547",
+          "flat": false
+        },
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -100.4212,
+              1.4313,
+              74.5372
+            ],
+            "yaw": 239.6,
+            "pitch": -12,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "E2A-layout.jpg",
+          "sha256": "71dec2b5db453402a892a372e041ba4e8d7c8c993cd12d7d42ec1ae9c8c119f4",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -100.4212,
+              1.4313,
+              74.5372
+            ],
+            "yaw": 239.6,
+            "pitch": -12,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "E2A-details.jpg",
+          "sha256": "5f72b1988621791ad1b7234f46b2d5e37724684a19e0a397be73da60f64351aa",
+          "flat": false
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "name": "desktop",
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "dpr": 1,
+      "viewport": {
+        "width": 800,
+        "height": 450
+      },
+      "coldLoadMs": 28813,
+      "start": {
+        "position": [
+          -114.4797,
+          1.6837,
+          82.7765
+        ],
+        "yaw": 239.63,
+        "pitch": -9.924,
+        "fov": 62,
+        "light": "midday",
+        "quality": "performance",
+        "region": "eva",
+        "walkable": true
+      },
+      "trips": [
+        {
+          "legs": [
+            {
+              "to": "elena",
+              "end": {
+                "position": [
+                  -115.519,
+                  1.6175,
+                  83.3855
+                ],
+                "yaw": 239.63,
+                "pitch": -10.0947,
+                "fov": 62,
+                "light": "midday",
+                "quality": "performance",
+                "region": "elena",
+                "walkable": true
+              },
+              "framesMs": [
+                1094.9,
+                1025.1,
+                14.5,
+                1551,
+                1056.2,
+                1147.9,
+                310623.8,
+                8969.1,
+                52.9,
+                675.5
+              ],
+              "veilMs": [
+                120509
+              ],
+              "jsHeapBytes": 274821395
+            },
+            {
+              "to": "eva",
+              "end": {
+                "position": [
+                  -114.6657,
+                  1.6825,
+                  82.8855
+                ],
+                "yaw": 239.63,
+                "pitch": -9.9207,
+                "fov": 62,
+                "light": "midday",
+                "quality": "performance",
+                "region": "eva",
+                "walkable": true
+              },
+              "framesMs": [
+                20.8,
+                7093.9,
+                10584.8,
+                38788,
+                102.5,
+                5675.8,
+                11954,
+                59.8
+              ],
+              "veilMs": [
+                304
+              ],
+              "jsHeapBytes": 275884554
+            }
+          ],
+          "count": 18,
+          "medianMs": 1094.9,
+          "p95Ms": 310623.8,
+          "maxMs": 310623.8
+        },
+        {
+          "legs": [
+            {
+              "to": "elena",
+              "end": {
+                "position": [
+                  -115.4942,
+                  1.6225,
+                  83.371
+                ],
+                "yaw": 239.63,
+                "pitch": -10.1052,
+                "fov": 62,
+                "light": "midday",
+                "quality": "performance",
+                "region": "elena",
+                "walkable": true
+              },
+              "framesMs": [
+                407,
+                778.8,
+                490.7,
+                434.6,
+                373.8,
+                300.8,
+                789.6
+              ],
+              "veilMs": [
+                266
+              ],
+              "jsHeapBytes": 276896466
+            },
+            {
+              "to": "eva",
+              "end": {
+                "position": [
+                  -114.6657,
+                  1.6834,
+                  82.8855
+                ],
+                "yaw": 239.63,
+                "pitch": -10.0202,
+                "fov": 62,
+                "light": "midday",
+                "quality": "performance",
+                "region": "eva",
+                "walkable": true
+              },
+              "framesMs": [
+                7717.8,
+                9165.6,
+                14256.4,
+                8543.5,
+                10507.8,
+                8702.3,
+                10119.9
+              ],
+              "veilMs": [
+                299
+              ],
+              "jsHeapBytes": 276834802
+            }
+          ],
+          "count": 14,
+          "medianMs": 789.6,
+          "p95Ms": 14256.4,
+          "maxMs": 14256.4
+        },
+        {
+          "legs": [
+            {
+              "to": "elena",
+              "end": {
+                "position": [
+                  -115.4942,
+                  1.6168,
+                  83.371
+                ],
+                "yaw": 239.63,
+                "pitch": -9.9134,
+                "fov": 62,
+                "light": "midday",
+                "quality": "performance",
+                "region": "elena",
+                "walkable": true
+              },
+              "framesMs": [
+                562.1,
+                473.2,
+                360.3,
+                413,
+                1397.8,
+                405.4,
+                518.9
+              ],
+              "veilMs": [
+                403
+              ],
+              "jsHeapBytes": 276796718
+            },
+            {
+              "to": "eva",
+              "end": {
+                "position": [
+                  -114.6657,
+                  1.676,
+                  82.8855
+                ],
+                "yaw": 239.63,
+                "pitch": -10.0386,
+                "fov": 62,
+                "light": "midday",
+                "quality": "performance",
+                "region": "eva",
+                "walkable": true
+              },
+              "framesMs": [
+                8420.2,
+                7688.7,
+                7437.3,
+                7990.5,
+                13482.1,
+                7282.1,
+                7288.2
+              ],
+              "veilMs": [
+                261
+              ],
+              "jsHeapBytes": 277526482
+            }
+          ],
+          "count": 14,
+          "medianMs": 1397.8,
+          "p95Ms": 13482.1,
+          "maxMs": 13482.1
+        }
+      ],
+      "longestVeilMs": 120509,
+      "look": [
+        239.63,
+        239.63
+      ],
+      "note": {
+        "id": "2026-12-24T20-23-47Z_elena-north_fklb",
+        "pose": [
+          -155.195,
+          34.84,
+          179.4,
+          -6
+        ],
+        "reopen": {
+          "position": [
+            -155.195,
+            1.6197,
+            34.84
+          ],
+          "yaw": 179.4,
+          "pitch": -5.9221,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        }
+      },
+      "captures": [
+        {
+          "file": "desktop-eva.jpg",
+          "sha256": "da1532a58142b5dee58bcf29ac0bf015058d4ffac1f1880b7489b232c460c52b"
+        },
+        {
+          "file": "desktop-pool.jpg",
+          "sha256": "9f57a32ec10bcea6351ab0c622cf6740457049dd70da02de2f3d20b18c9738cf"
+        },
+        {
+          "file": "desktop-note.jpg",
+          "sha256": "658e9e049b41fa0bff04251902ddf5162ae39e0ef137c4a97b2f41b448afae2d"
+        }
+      ],
+      "heldTurn": {
+        "before": {
+          "position": [
+            -114.4797,
+            1.6825,
+            82.7765
+          ],
+          "yaw": 239.63,
+          "pitch": -10.1061,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "eva",
+          "walkable": true
+        },
+        "after": {
+          "position": [
+            -114.4797,
+            1.6835,
+            82.7765
+          ],
+          "yaw": 249.9432,
+          "pitch": -9.9363,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "eva",
+          "walkable": true
+        },
+        "frames": 1,
+        "elapsedMs": 4156
+      }
+    },
+    {
+      "name": "touch-emulation",
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "dpr": 1,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "coldLoadMs": 42382,
+      "start": {
+        "position": [
+          -114.4797,
+          1.6769,
+          82.7765
+        ],
+        "yaw": 239.63,
+        "pitch": -10.0111,
+        "fov": 78,
+        "light": "midday",
+        "quality": "performance",
+        "region": "eva",
+        "walkable": true
+      },
+      "trips": [
+        {
+          "legs": [
+            {
+              "to": "elena",
+              "end": {
+                "position": [
+                  -115.4798,
+                  1.6238,
+                  83.3626
+                ],
+                "yaw": 239.63,
+                "pitch": -9.914,
+                "fov": 78,
+                "light": "midday",
+                "quality": "performance",
+                "region": "elena",
+                "walkable": true
+              },
+              "framesMs": [
+                547.5,
+                874.9,
+                603.9,
+                541.8,
+                802.8,
+                687.6,
+                648.6,
+                923.5,
+                205992.4,
+                4991.3,
+                81.5,
+                661.6
+              ],
+              "veilMs": [
+                94058
+              ],
+              "jsHeapBytes": 275335061
+            },
+            {
+              "to": "eva",
+              "end": {
+                "position": [
+                  -114.3716,
+                  1.6778,
+                  82.7131
+                ],
+                "yaw": 239.63,
+                "pitch": -10.0768,
+                "fov": 78,
+                "light": "midday",
+                "quality": "performance",
+                "region": "eva",
+                "walkable": true
+              },
+              "framesMs": [
+                4645.9,
+                4766.1,
+                4623.5,
+                4799.6,
+                4619.6,
+                18427.8,
+                196.3,
+                5602.2,
+                4851.7,
+                152.9,
+                2259.2
+              ],
+              "veilMs": [
+                77
+              ],
+              "jsHeapBytes": 276756936
+            }
+          ],
+          "count": 23,
+          "medianMs": 923.5,
+          "p95Ms": 18427.8,
+          "maxMs": 205992.4
+        },
+        {
+          "legs": [
+            {
+              "to": "elena",
+              "end": {
+                "position": [
+                  -115.7839,
+                  1.6245,
+                  83.5411
+                ],
+                "yaw": 239.63,
+                "pitch": -10.0419,
+                "fov": 78,
+                "light": "midday",
+                "quality": "performance",
+                "region": "elena",
+                "walkable": true
+              },
+              "framesMs": [
+                1861.7,
+                686.1,
+                645.1,
+                2043.9,
+                729.5,
+                834.8,
+                2649.1,
+                615.1,
+                518.7,
+                2208.9,
+                409.8,
+                433.3,
+                18341.9
+              ],
+              "veilMs": [
+                264
+              ],
+              "jsHeapBytes": 277783116
+            },
+            {
+              "to": "eva",
+              "end": {
+                "position": [
+                  -114.3717,
+                  1.6817,
+                  82.7129
+                ],
+                "yaw": 239.63,
+                "pitch": -9.8854,
+                "fov": 78,
+                "light": "midday",
+                "quality": "performance",
+                "region": "eva",
+                "walkable": true
+              },
+              "framesMs": [
+                5200.2,
+                4881.2,
+                3480.6,
+                3937.5,
+                4681.1,
+                5315.8,
+                4368.2,
+                7019.5,
+                5183.3,
+                5052.4,
+                5233.6,
+                6569.2,
+                797.2
+              ],
+              "veilMs": [
+                282
+              ],
+              "jsHeapBytes": 277745884
+            }
+          ],
+          "count": 26,
+          "medianMs": 2649.1,
+          "p95Ms": 7019.5,
+          "maxMs": 18341.9
+        },
+        {
+          "legs": [
+            {
+              "to": "elena",
+              "end": {
+                "position": [
+                  -115.784,
+                  1.6205,
+                  83.5407
+                ],
+                "yaw": 239.63,
+                "pitch": -9.9414,
+                "fov": 78,
+                "light": "midday",
+                "quality": "performance",
+                "region": "elena",
+                "walkable": true
+              },
+              "framesMs": [
+                867,
+                499.2,
+                403.7,
+                292.5,
+                1606,
+                797.9,
+                902,
+                841.6,
+                667,
+                640.1,
+                874.6,
+                9406.1
+              ],
+              "veilMs": [
+                267
+              ],
+              "jsHeapBytes": 278133624
+            },
+            {
+              "to": "eva",
+              "end": {
+                "position": [
+                  -114.5134,
+                  1.6839,
+                  82.7963
+                ],
+                "yaw": 239.63,
+                "pitch": -10.1033,
+                "fov": 78,
+                "light": "midday",
+                "quality": "performance",
+                "region": "eva",
+                "walkable": true
+              },
+              "framesMs": [
+                4648.6,
+                6232.1,
+                4863.6,
+                3264.7,
+                2640.3,
+                2954.7,
+                2626.1,
+                2563.6,
+                2740.3,
+                2893.2,
+                2689.7,
+                2951.5,
+                897.1
+              ],
+              "veilMs": [
+                577
+              ],
+              "jsHeapBytes": 277988756
+            }
+          ],
+          "count": 25,
+          "medianMs": 2563.6,
+          "p95Ms": 6232.1,
+          "maxMs": 9406.1
+        }
+      ],
+      "longestVeilMs": 94058,
+      "look": [
+        239.63,
+        253.381
+      ],
+      "note": {
+        "id": "2026-12-24T20-23-47Z_elena-north_fklb",
+        "pose": [
+          -155.195,
+          34.84,
+          179.4,
+          -6
+        ],
+        "reopen": {
+          "position": [
+            -155.195,
+            1.617,
+            34.84
+          ],
+          "yaw": 179.4,
+          "pitch": -6.0735,
+          "fov": 78,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        }
+      },
+      "captures": [
+        {
+          "file": "touch-emulation-eva.jpg",
+          "sha256": "5e5001dace00aeadda3455b7ab61c915a96b9f89d2e5709446a7bbb83c4153fc"
+        },
+        {
+          "file": "touch-emulation-pool.jpg",
+          "sha256": "e1d82de82807a360fa1a6732c043f040f72472ea5f5bdc0f0b1acc71dc3a665a"
+        },
+        {
+          "file": "touch-emulation-note.jpg",
+          "sha256": "8db78357289527a8cc2be15b62a15c8e1ffe14670d5821cb1863a957c79808b9"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "desktop Eva gate loading veil interrupts continuity",
+    "touch-emulation Eva gate loading veil interrupts continuity",
+    "Desktop 350 ms ArrowRight tap produced no measurable turn",
+    "H9-layout.jpg is a single colour. Unverified view, check camera obstruction.",
+    "H9-details.jpg is a single colour. Unverified view, check camera obstruction."
+  ],
+  "errors": []
+}
