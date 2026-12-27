@@ -356,6 +356,32 @@
      "features": [],
      "tasks": [],
      "state": "open"
+    },
+    {
+     "id": "photo-north-pool-west-wall-end",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "From the public path by the tiled stair, look along the curved wall to its southern end. Take a reverse view from the two crowned doors. Keep the gate sign, hedge end, path junction and bottom of the wall in both pictures. Include a height reference.",
+     "why": "IMG_2206 shows flowers over the wall but hides the foot and the junction with the next garden. Two reviews left this connection unresolved.",
+     "photoRequest": "north-pool-west-wall-end",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-north-pool-east-shower-foot",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.",
+     "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.",
+     "photoRequest": "north-pool-east-shower-foot",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
     }
    ],
    "cameras": [
@@ -10748,6 +10774,32 @@
      "ask": "North pool, on the lawn in front of the hedges west of the Elena gateway: stand by the pool side of the grass and look at the house (south). One photo of the second gap in the hedge with its steps in the middle, one a few steps to the right showing where the white wall and hedge end, and one through the gap at the foot of the arched doors. Stand something of known height, such as a water bottle, on the bottom step.",
      "why": "The raised patio beside the gateway is built, but no photo shows how many steps this second opening has or how deep they are, how the patio ends on the west, or the foot of the doors.",
      "photoRequest": "north-pool-gateway-patio-west",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-north-pool-west-wall-end",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "From the public path by the tiled stair, look along the curved wall to its southern end. Take a reverse view from the two crowned doors. Keep the gate sign, hedge end, path junction and bottom of the wall in both pictures. Include a height reference.",
+     "why": "IMG_2206 shows flowers over the wall but hides the foot and the junction with the next garden. Two reviews left this connection unresolved.",
+     "photoRequest": "north-pool-west-wall-end",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-north-pool-east-shower-foot",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.",
+     "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.",
+     "photoRequest": "north-pool-east-shower-foot",
      "status": "open",
      "sources": [],
      "features": [],
