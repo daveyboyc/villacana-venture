@@ -593,9 +593,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
   for(const side of [-1,1]) for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
     const [x,z]=toWorld(GATE,a,side*0.97);
-    for(const offset of [-0.23,0,0.23]) for(let i=0;i<32;i++)
-      place(bladeS,x+offset*GATE.ax,0.313,z+offset*GATE.az,-range(planting,0.18,1.35),2.4*i,0,
-      range(planting,0.25,0.49),green(planting,2).multiplyScalar(i%4 ? 1 : 2.4));
+    // IMG_2974. The east wall is clear. Consume the old grass draws
+    // so the retained west troughs keep their original blade pattern.
+    for(const offset of [-0.23,0,0.23]) for(let i=0;i<32;i++) {
+      const tilt = -range(planting,0.18,1.35), size = range(planting,0.25,0.49);
+      const tint = green(planting,2).multiplyScalar(i%4 ? 1 : 2.4);
+      if (side > 0) place(bladeS,x+offset*GATE.ax,0.313,z+offset*GATE.az,tilt,2.4*i,0,size,tint);
+    }
   }
   const standard = lawn.trees[0];
   const [tx,tz] = standard.point;
@@ -1147,7 +1151,19 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const [x,z] = toWorld(WALK, -2.49 + .01*c, c);
     const h = range(toe,.275,.33);
     trunk(x,0,z,x,h,z,.022,.012,eastWood);
+    const start = hedgeS.mats.length;
     leafBall(x,h,z,.166,91,1,hedgeS,.061,undefined,toe);
+    // IMG_2974. Muted yellow-green growth is concentrated on the
+    // shoulders above the dark skirt, unevenly along each clipped crown.
+    for (let j = start; j < hedgeS.mats.length; j++) {
+      const m = hedgeS.mats[j].elements;
+      const sky = THREE.MathUtils.smoothstep(m[13] + m[5] - h, .012, .14);
+      const light = sky * (.74 + .26 * Math.sin(21 * (m[12] - x) + 1.9 * i));
+      const tint = hedgeS.cols[j];
+      tint.r += .115 * light;
+      tint.g += .064 * light;
+      tint.b += .009 * light;
+    }
     const [bx,bz] = toWorld(WALK,-3.18 + .01*c,c);
     trunk(bx,0,bz,bx,.145,bz,.014,.007,eastWood);
     leafBall(bx,range(toe,.135,.235),bz,.17,48,1,leafS,.081,undefined,toe);

@@ -72,4 +72,23 @@ export function addElenaPlantFinish(hedge: Leaves, density: number,
         yaw + .68, 1.34, .074, .23 + .88 * y, hedgeRng);
     }
   }
+
+  // The nearest stem stands 135 mm back from the short return kerb.
+  // Fan its low branches towards the arch to cover the bare soil above
+  // the rim, keeping the ends inside the pier and the lane edge clear.
+  const front = mulberry32(297419);
+  const [x, z] = toWorld(f, 19.85, 1.04);
+  const facing = Math.atan2(f.ax, f.az);
+  const root = new THREE.Vector3(x, .265, z);
+  for (let j = 0; j < Math.ceil(32 * Math.sqrt(d)); j++) {
+    const t = (j * .618 + front() * .14) % 1;
+    const y = .255 + .338 * t;
+    const c = range(front, .89, 1.005);
+    const s = range(front, 19.936, 19.98) - .045 * t * t;
+    const [tx, tz] = toWorld(f, s, c);
+    twig(x, root.y, z, tx, y, tz, .005, .0017);
+    flush(bud.set(tx, y, tz), facing, 1.46 - .81 * t, range(front, .071, .087),
+      .67 + .67 * t, front);
+    flush(bud.lerp(root, .32), outward, 1.26, .079, .53 + .41 * t, front);
+  }
 }
