@@ -801,7 +801,21 @@ const INDIRECT = /* glsl */ `
         *smoothstep(-.05,.10,projected)*(1.-smoothstep(3.76,3.94,projected));
       float beamShade=smoothstep(5.16,5.38,y+throwY*travel);
       float corners=1.-smoothstep(.0,.54,min(u,3.87-u));
-      ps.ao *= 1.-room*min(.91,.56*canopy+.27*beamShade+.34*pillar+.18*corners);
+      float roofShade=room*min(.91,.56*canopy+.27*beamShade+.34*pillar+.18*corners);
+      #ifdef ELENA_RAIL
+        // IMG_3167. The three louvred fronts still face the bright
+        // pool through the rail. Let that component of the indirect
+        // light through, retaining the blade self-shadow and dark inset.
+        bool louvre=abs(vPSeed-12.)<.5 || abs(vPSeed-14.)<.5;
+        if (louvre && abs(u-1.934)<1.65 && d>.023 && d<.071 && y>3.24 && y<5.295) {
+          float outward=smoothstep(.40,.84,dot(vPNormal.xz,normalOut));
+          roofShade*=1.-.74*outward;
+          // Estimate light reflected by the pale patio surfaces. The
+          // posts screen part of the return even under the tiled eave.
+          iblIrradiance+=laneSky*outward*(1.-.36*pillar)*3.8;
+        }
+      #endif
+      ps.ao *= 1.-roofShade;
       // Projecting beam over the lower doors.
       float under=within*(1.-smoothstep(.14,.26,abs(d-2.02)))
         *smoothstep(2.45,3.05,y)*(1.-smoothstep(3.05,3.08,y));
