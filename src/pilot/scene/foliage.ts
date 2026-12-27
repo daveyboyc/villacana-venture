@@ -1,3 +1,4 @@
+import { addElenaPlantFinish } from "./elenaPlantFinish";
 import { westEdges, westPlanting, westPatioY, northEdges, northPatioY, planting as patioHedge } from "./northPatios";
 import { plantGatewayPatio } from "../areas/NP1/planting";
 import { onPatio, patioFront, patioWest } from "../areas/NP1/plan";
@@ -437,6 +438,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   clipped(10.08, 0.92, 0.35, 1.37, 0.73, 0.37, 0.02, 1550);
   clipped(11.15, -0.93, 0.35, 1.36, 0.73, 0.30, 0.015, 1300);
   clipped(11.55, 0.94, 0.35, 1.48, 0.68, 0.36, -0.03, 1500);
+  addElenaPlantFinish(hedgeS, D, cores, trunk);
 
   // IMG_2202 / 2521: slender leaves rise from the existing crown
   // before bending towards the floor. Each strip shares the same root.
