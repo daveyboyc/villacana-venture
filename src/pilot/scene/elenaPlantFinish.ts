@@ -162,4 +162,46 @@ export function addElenaPlantFinish(hedge: Leaves, density: number,
       }
     }
   }
+
+  // IMG_2974. A tangled broadleaf vine spills over the patio wall on
+  // the near side of the timber doors. Follow the same lane frame and
+  // door anchor as architecture. The hidden branches are provisional.
+  const patio = north.walls.find(w => w.id === "elena-north-patio-east")!;
+  const door = patio.doors[0];
+  const lane = frameFrom([GATE.ox,GATE.oz],[f.ax,f.az]);
+  const mid = toLocal(lane,door.at[0],door.at[1])[0];
+  const point = (s: number, depth: number, height: number) => {
+    const [x,z] = toWorld(lane,mid+s,-depth);
+    return new THREE.Vector3(x,patio.height+height,z);
+  };
+  const wood = (p: THREE.Vector3, q: THREE.Vector3, radius: number) =>
+    twig(p.x,p.y,p.z,q.x,q.y,q.z,radius,.65*radius);
+  const vine = mulberry32(297418);
+  const growth = mulberry32(297436);
+  const joints = [
+    point(-.68,1.18,.39), point(-.21,1.13,.50), point(.27,1.17,.37),
+    point(.65,1.15,.41), point(1.14,1.13,.245), point(1.58,1.14,.35),
+    point(1.97,1.15,.23), point(2.41,1.13,.37),
+  ];
+  // Start behind the wall cap, leaving the timber and twin rises visible.
+  wood(point(1.27,1.17,-.19),joints[4],.034);
+  for (let i = 1; i < joints.length; i++) {
+    wood(joints[i-1],joints[i],.022);
+    for (let j = 0; j < 7; j++) {
+      const base = joints[i-1].clone().lerp(joints[i],(j+vine())/7);
+      const aboveDoor = i <= 4;
+      const elbow = base.clone().addScaledVector(new THREE.Vector3(f.ax,0,f.az),range(vine,-.12,.12));
+      elbow.y += range(vine,.035,.18);
+      const tip = elbow.clone().addScaledVector(new THREE.Vector3(f.cx,0,f.cz),range(vine,.08,.245));
+      tip.y = Math.max(patio.height + (aboveDoor ? .36 : .19), elbow.y + range(vine,-.27,.18));
+      wood(base,elbow,.009);
+      wood(elbow,tip,.006);
+      for (let k = 0; k < Math.ceil(7*Math.sqrt(d)); k++) {
+        bud.copy(elbow).lerp(tip,growth());
+        const sky = THREE.MathUtils.smoothstep(bud.y-patio.height,.24,.69);
+        flush(bud,outward+Math.PI+range(growth,-1.54,1.54),range(growth,.78,1.99),
+          range(growth,.085,.118),.72+.90*sky,growth);
+      }
+    }
+  }
 }
