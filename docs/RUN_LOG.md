@@ -47,6 +47,16 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · South upper window (middle pool)
+
+- **Scope** — [#534](https://github.com/daveyboyc/villacana-venture/pull/534) followed #529 on `fef2389`. The six saved notes through `493929e2` were unchanged. No other claim covered the MP1 frontage.
+- **Evidence** — [December 2020 photo and matching before/after cameras](reviews/mp1-south-window/README.md). Two glazed leaves beneath an arch. The live path view reproduced the plaster triangle. The left approach was obscured by a tree.
+- **Change** — The balcony cut made two wall faces. Both used every opening and fitting. Restrict each cut, recess and fitting to its own face. The four unsplit fronts still produce identical buffers. No mapped position or feature dimensions changed.
+- **Independent review** — Approved `e3d4728` in round one for the rendering fix. The verifier confirmed all 17 openings, six lamps and a solid seam. Placement remains unapproved.
+- **Checks** — The new ray test failed against the old plaster at u=7.27 m and passed after the fix. MP1 passed 1,143 samples. Typecheck, production build, reference check, source, scene and placement gates passed after refreshing generated context hashes. See the PR for final layout and walk results.
+- **Timing** — Claimed at 08:57 UTC. Review reached approval at 09:07. Software rendering took longest.
+- **Open** — The glass is darker than the photo and the pointed trim below the sill is missing. Check the west door and capped corner strip next if unclaimed.
+
 ### 27 December 2026 · West steps patrol (middle pool)
 
 - **Scope** — [#529](https://github.com/daveyboyc/villacana-venture/pull/529) took the unclaimed patrol on main `19d7c19`. Six saved notes through `493929e2` were already accounted for. No scene, placement or note status changed.
