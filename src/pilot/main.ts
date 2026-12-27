@@ -116,6 +116,10 @@ async function boot(): Promise<void> {
 
   let heroShafts = START.shafts ?? 1;
   let heroWarm = START.warm ?? 0;
+  // The old all-lanes fit projects several chair legs onto one texel.
+  // Include the surrounding two-storey casters for both sun directions.
+  const poolBounds = { x0:-203, x1:-137, z0:-4, z1:47 };
+  let nearNorthPool = false;
   let x3ShadowZone: 0 | 1 | 2 = 0;
   pipeline.viewEV = START.ev ?? 0;
   let skyState: SkyState = applyLook(store.value.time);
@@ -126,6 +130,8 @@ async function boot(): Promise<void> {
       ? jorgeBounds
       : coast
       ? coastBounds
+      : nearNorthPool
+      ? poolBounds
       : x3ShadowZone === 1
       ? X3_CARPARK_SHADOW
       : x3ShadowZone === 2
@@ -200,7 +206,13 @@ async function boot(): Promise<void> {
       : player.z > 28 && player.x > -42
       ? 2
       : 1;
-    if (wantZone !== x3ShadowZone) {
+    // Keep the same projection through the gate and on both sides of
+    // the fork. Hysteresis prevents repeated map rebuilds at a boundary.
+    const pad = nearNorthPool ? 3 : 0;
+    const pool = !eva && !jorge && !coast && !inX3 &&
+      player.x > -195-pad && player.x < -143+pad && player.z > 1-pad && player.z < 37+pad;
+    if (wantZone !== x3ShadowZone || pool !== nearNorthPool) {
+      nearNorthPool = pool;
       const prevInX3 = x3ShadowZone > 0;
       x3ShadowZone = wantZone;
       if (prevInX3 !== (wantZone > 0) && G.uSkyWarm.value !== wantSkyWarm()) {
@@ -541,7 +553,7 @@ async function boot(): Promise<void> {
   let fpsN = 0;
   let lastPlace = "";
   let placeT = 0;
-  const api = { camera, pipeline, scene, store, world, player, frames: 0, fps: 0, openPanel, goHero };
+  const api = { camera, pipeline, scene, store, world, player, frames: 0, fps: 0, openPanel, goHero, updateSections };
   (window as unknown as { __pilot: unknown }).__pilot = api;
   const loop = (now: number): void => {
     const dt = Math.min(0.1, (now - last) / 1000);

@@ -1,4 +1,5 @@
-import { atElenaCornerBed } from "./elenaLaneRepairs";
+import { atSouthPatio, southApron, westOutline } from "./northPatios";
+import { atElenaCornerBed, atGateFrontage, atWalkPier } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
 import { buildE1 } from "../areas/E1";
 import { insetGround } from "../areas/E1/ground";
@@ -185,6 +186,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     // One continuous route across the apron, ramp and arch. Insetting
     // neighbouring rectangles separately leaves invisible gaps at the seams.
     const [a, c] = toLocal(WALK, x, z);
+    if (atWalkPier(a, c)) return false;
     if (a >= WALK_COURT.a1 - 0.34 && a <= WALK_GARDEN.a1 && Math.abs(c) < WALK_GARDEN.hw) return false;
     const width = a > WALK_LEN - 0.55 ? 1.15 : WALK_HW;
     let ok = a >= -1.38 && a < WALK_COURT.a1 - 0.34 && Math.abs(c) < width - 0.22;
@@ -195,6 +197,9 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
       if (pr.d <= l.hw - 0.05 && pr.s >= l.walk[0] && pr.s <= l.walk[1]) ok = true;
     }
     if (!ok) for (const r of RECTS) if (inRect(r, x, z, -0.22)) ok = true;
+    // The side apron joins the gate path and continues around the yucca.
+    // Keep the normal planting and private stair exclusions below.
+    if (!ok && x < -161 && z < 30 && pointInPoly(x,z,southApron)) ok = true;
     if (!ok && x > DECK.x0 + 0.25 && x < DECK.x1 && z > DECK.z0 + 0.25 && z < DECK.z1 - 0.25) ok = true;
     if (!ok && x > -137.65 && x < -119.7 && z > 85.8 && z < 99.3) {
       ok = onPoolDeck(x,z) || (x > -137.58 + Math.max(0,z-89.43)*0.45 && x < -121 && z > 86.3 && z < 98);
@@ -206,12 +211,17 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
     ok = eastWalk(x,z) || daliWalk(x,z) || frontageWalk(x,z) || (access(x,z) ?? ok);
     if (atGrille(x,z) || (!ok && !w1Walk(x,z))) return false;
+    // The north-west raised terrace clips only the corner of the
+    // accessible garden. Respect its visible plinth and private floor.
+    if (x < -181 && z > 9 && z < 25.3 &&
+        (pointInPoly(x,z,westOutline) || distToPolyline(x,z,westOutline)<.25)) return false;
     if (z>89 && z<101 && x<-134 && x>-140 &&
         (pointInPoly(x,z,westPlanter) || distToPolyline(x,z,westPlanter)<0.22)) return false;
     const [ia,ic] = toLocal(INNER,x,z);
     if (ia > INNER_LENGTH-1.39 && ia < INNER_LENGTH-0.78 && Math.abs(ic)>0.8 && Math.abs(ic)<1.8) return false;
     if (ia > -0.78 && ia < 0.1 && Math.abs(ic) > 0.63 && Math.abs(ic) < 1.9) return false;
     const [gateA, gateC] = toLocal(GATE,x,z);
+    if (atSouthPatio(x,z) || atGateFrontage(gateA, gateC)) return false;
     if (gateA > -1 && gateA < 0.4 && Math.abs(gateC) > 0.51 && Math.abs(gateC) < 3.9) return false;
     const [ma, mc] = toLocal(MIGUEL,x,z);
     if (Math.abs(ma - MIGUEL_LEN + 0.15) < 0.36 && Math.abs(mc) > 0.9 && Math.abs(mc) < MIGUEL_HW + 0.3) return false;

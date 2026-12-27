@@ -1,10 +1,12 @@
+import poolFronts from "../../../data/north_pool_frontages.json";
+import { northPatioY, southPatioY, stationSetting } from "./northPatios";
 import * as THREE from "three";
-import { MeshBuilder } from "../util/mesh";
+import { MeshBuilder, type V3 } from "../util/mesh";
 import { toWorld } from "../util/geom";
-import { INNER_LENGTH, INNER, RISE, MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "./site";
+import { GATE, INNER_LENGTH, INNER, RISE, MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "./site";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
-import type { PlantBall } from "./foliage";
+import { mergeGeoms, type PlantBall } from "./foliage";
 import { pilotMaterial } from "../render/materials/common";
 import { ceramic } from "../render/materials/surfaces";
 
@@ -141,6 +143,255 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   return cover;
 }
 
+// IMG_2204/2205. The registry fixes the wall and Inspect supplies the
+// turn and floor. Depth within the private garden remains provisional.
+function patioFurniture(M: Mats, group: THREE.Group) {
+  const place = (id:string, b:MeshBuilder, material=M.painted) => {
+    const item=poolFronts.furniture.find(f=>f.id===id)!;
+    const mesh=new THREE.Mesh(b.build(),material);
+    mesh.name=id+(material===M.painted ? "" : "-canopy");
+    mesh.rotation.y=(item.turn??0)*Math.PI/180;
+    mesh.position.set(item.at[0],northPatioY,item.at[1]);
+    mesh.castShadow=mesh.receiveShadow=true;
+    group.add(mesh);
+  };
+  // Inspect dimensions, with open slatted backs and tubular-width rails.
+  function chair(b:MeshBuilder,x:number,z:number,side:number,arms=false) {
+    const back=z+side*.21;
+    for(const u of [x-.21,x+.21]) {
+      for(const v of [back,z-side*.21])
+        b.box(u-.015,0,v-.015,u+.015,v===back ? .85 : arms ? .62 : .42,v+.015);
+      if(arms) b.box(u-.02,.62,z-.23,u+.02,.66,z+.23);
+    }
+    b.box(x-.23,.42,z-.23,x+.23,.46,z+.23);
+    for(let j=0;j<4;j++) {
+      const y=.515+.097*j;
+      b.box(x-.225,y,back-.016,x+.225,y+.072,back+.016);
+    }
+  }
+  const dining=new MeshBuilder(), single=new MeshBuilder();
+  dining.box(-.90,.725,-.45,.90,.755,.45);
+  for(const side of [-1,1]) {
+    for(const x of [-.84,.84])
+      dining.box(x-.02,0,side*.39-.02,x+.02,.725,side*.39+.02);
+    for(const x of [-.55,0,.55]) chair(dining,x,side*.75,side);
+  }
+  chair(single,0,0,1,true);
+  place("np-patio-dining-a",dining);
+  place("np-patio-armchair",single);
+  // IMG_2205 x245–370. The Inspect pole is 0.92 m from the wall.
+  // Limit the half-span to 0.79 m so the back hem clears the render
+  // and the sill above. The pole and turn retain the evidence anchor.
+  const mast = new MeshBuilder(), fabric = new MeshBuilder();
+  mast.box(-.21,0,-.21,.21,.08,.21);
+  mast.box(-.023,.08,-.023,.023,2.76,.023);
+  mast.box(-.045,2.76,-.045,.045,2.81,.045);
+  const r=.79;
+  for(let i=0;i<4;i++){
+    const a=i*Math.PI/2, x=Math.cos(a), z=Math.sin(a);
+    const point=(u:number,y:number,d:number):[number,number,number] =>
+      [u*x-d*z,y,u*z+d*x];
+    fabric.quad(point(-r,2.33,r),point(r,2.33,r),point(.03,2.77,.03),point(-.03,2.77,.03));
+    fabric.quad(point(-r,2.24,r),point(r,2.24,r),point(r,2.33,r),point(-r,2.33,r));
+  }
+  place("np-patio-parasol",mast);
+  const canvas=pilotMaterial({
+    key:"np-patio-canvas",params:{side:THREE.DoubleSide},
+    surface:`
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  s.albedo = vec3(.337,.366,.397)*(.93+.14*fbm2(uv*6.));
+  s.rough = .91;
+  return s;
+}`,
+  });
+  place("np-patio-parasol",fabric,canvas);
+}
+
+// IMG_2207 looks along the row of sling chairs from the roof. Work in
+// GATE metres, +x towards the house and +z along its pool-facing wall.
+// All feet sit inside the private terrace guard in world.ts.
+function stationFurniture(M:Mats, group:THREE.Group) {
+  const white = new MeshBuilder(), iron = new MeshBuilder(), clay = new MeshBuilder();
+  // Pale planks run parallel to the hedge, with open drainage joints.
+  const [tx,tz] = stationSetting.table;
+  for (const side of [-1,1]) {
+    const x=tx+side*.375, z=tz+side*.84;
+    for (const end of [-1,1]) {
+      const v=tz+end*.84;
+      white.box(x-.023,0,v-.023,x+.023,.725,v+.023);
+    }
+    white.box(x-.016,.667,tz-.817,x+.016,.725,tz+.817);
+    white.box(tx-.352,.667,z-.016,tx+.352,.725,z+.016);
+  }
+  white.seed=1;
+  for(let i=0;i<8;i++){
+    const x=tx-.43+i*.108;
+    white.box(x,.725,tz-.90,x+.104,.755,tz+.90);
+  }
+  // IMG_2207 shows three white backs on the pool side. Mirror them
+  // across the table as estimated in the updated Base inventory (#503).
+  for (const facing of [-1,1]) for (const offset of [-.60,0,.60]){
+    const x=tx-.73*facing, z=tz+offset;
+    white.seed=0;
+    for(const side of [-1,1]){
+      const v=z+side*.23;
+      for(const end of [-1,1]){
+        const u=x+end*.2;
+        white.box(u-.0125,0,v-.0125,u+.0125,.62,v+.0125);
+      }
+      white.box(x-.245,.62,v-.017,x+.24,.647,v+.017);
+      // Slight rake on each side of the canvas back.
+      const rail=(a:number,y:number,d:number):V3=>[x-facing*(.2+.19*(y-.43))+a,y,v+d];
+      for(const k of [-1,1]){
+        const d=k*.012;
+        white.quad(rail(d,.45,-d),rail(d,.91,-d),rail(d,.91,d),rail(d,.45,d));
+        white.quad(rail(d,.45,d),rail(d,.91,d),rail(-d,.91,d),rail(-d,.45,d));
+      }
+      white.quad(rail(-.012,.91,-.012),rail(-.012,.91,.012),rail(.012,.91,.012),rail(.012,.91,-.012));
+    }
+    white.seed=2;
+    white.box(x-.22,.425,z-.23,x+.22,.45,z+.23);
+    // Bow the stretched back outwards. The first two centimetres tuck
+    // into the seat at the lower seam.
+    const sling=(u:number,y:number):V3=>[
+      x-facing*(.2+.19*(y-.43)+.028*(1-u*u)*Math.min(1,(y-.45)/.08)),y,z+.22*u*facing];
+    for(let j=0;j<6;j++){
+      const a=j/3-1, b=(j+1)/3-1;
+      white.quad(sling(a,.45),sling(b,.45),sling(b,.53),sling(a,.53));
+      white.quad(sling(a,.53),sling(b,.53),sling(b,.905),sling(a,.905));
+    }
+  }
+
+  // The cream cover runs almost down to a square weighted foot in
+  // IMG_2207. IMG_3167 shows a second, grey, folded shade by the gallery.
+  function shade(x:number,z:number,grey:boolean) {
+    white.seed=1;
+    white.box(x-.215,0,z-.215,x+.215,.087,z+.215);
+    white.box(x-.201,.087,z-.201,x+.201,.103,z+.201);
+    iron.box(x-.021,.103,z-.021,x+.021,2.12,z+.021);
+    white.seed=grey?3:2;
+    // Angular sweep of the seams changes slightly under the cable tie.
+    const rings=grey
+      ? [[.79,.17],[1.25,.143],[1.51,.083],[1.56,.083],[1.59,.091],[2.15,.052],[2.24,.025],[2.26,.004]]
+      : [[.122,.158],[.28,.152],[1.12,.131],[1.9,.11],[1.93,.103],[1.95,.103],[1.97,.111],[2.43,.096],[2.48,.072],[2.50,.004]];
+    const point=(i:number,k:number):V3=>{
+      const [y,r]=rings[k], a=i*Math.PI/12, t=a+.13*y;
+      const radius=r*(1-.068*Math.cos(8*a)+.035*Math.sin(3*a+2*y));
+      return [x+radius*Math.cos(t),y+(k===0 ? .016*Math.cos(8*a) : 0),z+radius*Math.sin(t)];
+    };
+    const inside=(i:number):V3=>[x+.015*Math.cos(i*Math.PI/12),.17+rings[0][0],z+.015*Math.sin(i*Math.PI/12)];
+    for(let i=0;i<24;i++){
+      for(let k=1;k<rings.length;k++)
+        white.quad(point(i,k-1),point(i,k),point(i+1,k),point(i+1,k-1));
+      white.quad(point(i,0),point(i+1,0),inside(i+1),inside(i));
+    }
+    const crown=Array.from({length:24},(_,i)=>point(i,rings.length-1));
+    white.horizontal(crown.map(([a,,c])=>[a,c]),crown[0][1]);
+  }
+  shade(...stationSetting.shade,false);
+  shade(...stationSetting.grey,true);
+
+  // Small chiminea facing the table. Leave the firebox open through
+  // six wedges of the fired-clay shell and recess its dark lining.
+  const [cx,cz]=stationSetting.fire;
+  const curve=[[.127,.165],[.194,.233],[.215,.309],[.217,.413],
+    [.194,.495],[.127,.578],[.098,.693],[.096,.816],[.112,.828],[.112,.853],[.078,.853],[.078,.781]];
+  const radial=(i:number,r:number,y:number):V3=>[cx+r*Math.cos(i*Math.PI/16),y,cz+r*Math.sin(i*Math.PI/16)];
+  for(let i=-16;i<16;i++){
+    for(let k=1;k<curve.length;k++){
+      const [r0,y0]=curve[k-1], [r1,y1]=curve[k];
+      const opening=i>=-3 && i<3 && k>=3 && k<=4;
+      const shell=opening?iron:clay;
+      const r=opening ? .134 : r0, s=opening ? .134 : r1;
+      shell.quad(radial(i,r,y0),radial(i,s,y1),radial(i+1,s,y1),radial(i+1,r,y0));
+      if(opening){
+        if(k===3) clay.quad(radial(i,r,y0),radial(i+1,r,y0),radial(i+1,r0,y0),radial(i,r0,y0));
+        if(k===4) clay.quad(radial(i,r1,y1),radial(i+1,r1,y1),radial(i+1,s,y1),radial(i,s,y1));
+        if(i===-3) clay.quad(radial(i,r0,y0),radial(i,r1,y1),radial(i,s,y1),radial(i,r,y0));
+        if(i===2) clay.quad(radial(i+1,r,y0),radial(i+1,s,y1),radial(i+1,r1,y1),radial(i+1,r0,y0));
+      }
+    }
+    iron.quad(radial(i,.191,.216),radial(i,.191,.229),radial(i+1,.191,.229),radial(i+1,.191,.216));
+  }
+  const circle=(r:number):[number,number][]=>Array.from({length:32},(_,i)=>{
+    const [x,,z]=radial(i,r,0);
+    return [x,z];
+  });
+  iron.horizontal(circle(.078),.781);
+  clay.horizontal(circle(.127),.165,false);
+  for(const i of [0,11,-11]){
+    const [x,,z]=radial(i,.17,0);
+    iron.box(x-.014,0,z-.014,x+.014,.222,z+.014);
+  }
+  const coating=pilotMaterial({
+    key:"station-patio-furniture",params:{side:THREE.DoubleSide},
+    surface:`
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
+  PS s=newPS();
+  float fibres=(vnoise(wp*240.)-.5)*(1.-smoothstep(.003,.015,pfwidth(uv)));
+  vec3 tint = vPSeed<.5 ? vec3(.78,.755,.69) : vPSeed<1.5 ? vec3(.50,.447,.376)
+              : vPSeed<2.5 ? vec3(.77,.728,.63) : vec3(.174,.188,.19);
+  s.albedo=tint*(.89+.18*fbm3(wp*18.)+.08*fibres);
+  s.rough=vPSeed<.5 ? .44 : .86;
+  s.height=fibres*.00029;
+  return s;
+}`,
+  });
+  const batch=(name:string,b:MeshBuilder,m:THREE.Material)=>{
+    const mesh=new THREE.Mesh(b.build(),m);
+    mesh.name=name;
+    mesh.rotation.y=-Math.atan2(GATE.az,GATE.ax);
+    mesh.position.set(GATE.ox,southPatioY,GATE.oz);
+    mesh.castShadow=mesh.receiveShadow=true;
+    group.add(mesh);
+  };
+  batch("station-patio-dining",white,coating);
+  batch("station-chiminea",clay,M.pot);
+  batch("station-iron",iron,M.ironBlack);
+}
+
+// IMG_3169, with the stepped light foot beside the nearer cover in
+// IMG_3170. Provisional GATE offsets and sizes on the level lawn.
+function gateLawnFittings(M: Mats, group: THREE.Group, obstacles: Props["obstacles"]) {
+  const [bx,bz] = toWorld(GATE,-8.34,1.78);
+  const [lx,lz] = toWorld(GATE,-5.98,-1.43);
+  obstacles.push({x:bx,z:bz,r:.265},{x:lx,z:lz,r:.12});
+  const add = (name:string, geometry:THREE.BufferGeometry, material:THREE.Material) => {
+    const mesh = new THREE.Mesh(geometry,material);
+    mesh.name = name;
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  };
+
+  // A dark open liner behind separate staves. Two opposed pairs
+  // continue down to the grass as feet, just beyond the yucca bed.
+  const staves: THREE.BufferGeometry[] = [];
+  for (let i=0;i<24;i++) {
+    const foot = i%12 < 2;
+    const bottom = foot ? -.016 : .155;
+    const angle = (i-1.5)*Math.PI/12;
+    staves.push(new THREE.BoxGeometry(foot ? .051 : .03,.737-bottom,.047)
+      .translate(foot ? .234 : .224,(.737+bottom)/2,0)
+      .rotateY(-Math.atan2(GATE.az,GATE.ax)-angle));
+  }
+  add("elena-bin-staves",mergeGeoms(staves).translate(bx,0,bz),M.timberBench);
+  const liner = lathe([[0,.16],[.207,.16],[.212,.165],[.212,.736],
+    [.202,.736],[.202,.185],[0,.185]],32).translate(bx,0,bz);
+  add("elena-bin-rim",lathe([[.202,.727],[.222,.727],[.222,.736],
+    [.243,.736],[.245,.75],[.241,.759],[.195,.759],[.19,.754],
+    [.19,.73],[.202,.727]],32).translate(bx,0,bz),M.steel);
+
+  // Charcoal pedestal and a cream, unlit diffuser with a rounded cap.
+  const foot = lathe([[0,-.015],[.12,-.015],[.12,.028],[.116,.036],
+    [.102,.036],[.102,.056],[.093,.062],[.087,.072],[.087,.291],
+    [.09,.294],[.09,.308],[0,.308]],24).translate(lx,0,lz);
+  add("elena-bin-liner-and-light-base",mergeGeoms([liner,foot]),M.ironBlack);
+  add("elena-lawn-light",lathe([[.083,.307],[.083,.375],[.081,.38],
+    [.081,.47],[.079,.49],[.07,.505],[.052,.517],[.027,.525],[0,.527]],24)
+    .translate(lx,0,lz),ceramic(null,new THREE.Color(.86,.735,.49),"elena-lawn-diffuser"));
+}
+
 export function buildProps(M: Mats, archi: Architecture): Props {
   const group = new THREE.Group();
   group.name = "props";
@@ -165,8 +416,10 @@ export function buildProps(M: Mats, archi: Architecture): Props {
   const saucerGeo = lathe([[0, 0], [0.22, 0], [0.27, 0.035], [0.255, 0.04], [0.2, 0.012], [0, 0.012]], 24);
   // IMG_2520, 2519, 2690. The south pot carries the heavier lime bloom.
   // Last two profile stations form a recessed soil surface inside the lip.
-  const hallProfile: [number, number][] = [[0,0],[0.17,0],[0.18,0.023],[0.185,0.07],[0.245,0.41],
-    [0.265,0.417],[0.272,0.476],[0.268,0.486],[0.249,0.486],[0.232,0.436],[0,0.436]];
+  // Provisional stepped collar and rolled bead below the worn top edge.
+  const hallProfile: [number, number][] = [[0,0],[0.17,0],[0.18,0.023],[0.185,0.07],
+    [0.236,0.36],[0.237,0.368],[0.25,0.372],[0.257,0.448],[0.258,0.453],
+    [0.27,0.456],[0.272,0.475],[0.268,0.486],[0.249,0.486],[0.232,0.436],[0,0.436]];
   const hallPot = lathe(hallProfile, 32);
   // LatheGeometry stores a full profile per wedge. Collect the last quad
   // of every wedge into a single soil draw, preserving triangle winding.
@@ -187,19 +440,32 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     surface: `PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       PS s = newPS();
       float height = wp.y - ${WALK_FLOOR.toFixed(4)};
-      float south = 1.0 - step(0.0, dot(wp.xz - vec2(${WALK.ox},${WALK.oz}), vec2(${WALK.cx},${WALK.cz})));
+      vec2 delta = wp.xz - vec2(${WALK.ox},${WALK.oz});
+      float across = dot(delta, vec2(${WALK.cx},${WALK.cz}));
       float grain = vnoise(wp * 135.);
-      float patchiness = fbm3(wp * vec3(12.,17.,12.)) + .19*(grain-.5);
-      // Dry salt blooms concentrate on the lower south wall of the pot.
-      float lime = smoothstep(.57,.68,patchiness + .102*south - .25*height);
-      vec3 clay = vec3(.25,.067,.032) * (.65 + .49*patchiness + .19*grain);
-      s.albedo = mix(clay, vec3(.65,.53,.41), lime * mix(.11,.94,south));
-      float lip = smoothstep(.411,.428,height) - smoothstep(.43,.447,height);
-      float shade = .43 + .57*smoothstep(.025,.135,height);
-      shade *= (1. - .33*lip) * (1. - .30*smoothstep(.37,.49,height));
-      s.albedo *= shade * mix(.76,.54,south);
+      float patchiness = fbm3(wp * vec3(16.,23.,16.)) + .17*(grain-.5);
+      // IMG_2520/2690 show the same broken curl of pale deposits and a
+      // detached fleck. Provisional extents in metres on the south pot.
+      float lime = 0.;
+      if(across < 0.){
+        float front = 8.25 - dot(delta, vec2(${WALK.ax},${WALK.az}));
+        vec2 p = vec2(across + 1., height);
+        float ring = abs(length((p - vec2(.008,.217)) * vec2(.71,1.)) - .058);
+        float crust = .19*(1. - smoothstep(.012,.059,ring));
+        crust += .18*(1. - smoothstep(.015,.092,length(p - vec2(.106,.277))));
+        crust += .35*(1. - smoothstep(.009,.028,length(p - vec2(.12,.412))));
+        crust += .17*(1. - smoothstep(.083,.139,height));
+        lime = smoothstep(.56,.72,patchiness + crust*smoothstep(.015,.15,front))
+             * smoothstep(.041,.066,height) * (1. - smoothstep(.43,.47,height));
+      }
+      vec3 clay = vec3(.142,.038,.017) * (.64 + .52*patchiness + .19*grain);
+      float collar = smoothstep(.361,.38,height) - smoothstep(.383,.396,height);
+      float bead = smoothstep(.448,.466,height) - smoothstep(.47,.482,height);
+      float shade = .61 + .39*smoothstep(.022,.11,height);
+      shade *= (1. - .32*collar) * (1. - .41*bead) * (1. - .22*smoothstep(.39,.49,height));
+      s.albedo = mix(clay * (across < 0. ? .60 : .79), vec3(.31,.237,.166), lime) * shade;
       s.rough = .87;
-      s.height = grain*.001 + lime*.0013;
+      s.height = grain*.0007 + lime*.0013;
       return s;
     }`,
   });
@@ -262,7 +528,11 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     pot(x,RISE,z,false,"red");
   }
   // geranium pots on the junction steps and by doors along the lanes
-  for (const [x, z] of [[-150.6, 46.7], [-158.6, 26.6], [-146.0, 47.6]] as const) pot(x, 0, z, false, "red");
+  pot(-150.6,0,46.7,false,"red");
+  // IMG_3170 shows a shrub growing directly in the soil. Preserve the
+  // former pot's position in the seeded foliage sequence only.
+  balls.push({x:-158.6,y:.57,z:26.6,n:180,r:.28,flower:"red",retired:true});
+  pot(-146.0,0,47.6,false,"red");
 
   // dark timber bench in the Calle Miguel passage (IMG_2541)
   {
@@ -283,6 +553,9 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     obstacles.push({ x: x + ux * 0.5, z: z + uz * 0.5, r: 0.35 }, { x: x - ux * 0.5, z: z - uz * 0.5, r: 0.35 });
   }
 
+  patioFurniture(M,group);
+  stationFurniture(M,group);
+  gateLawnFittings(M,group,obstacles);
   group.add(lawnCover());
   return { group, balls, obstacles };
 }

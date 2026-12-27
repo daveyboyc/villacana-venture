@@ -1,14 +1,43 @@
+import terraces from "../../../../data/raised_terraces.json";
+import gardenPlan from "../../../../data/ground_plan_north_pool.json";
+import northFrontages from "../../../../data/north_pool_frontages.json";
+import garden from "../../../../data/cervantes_garden_door.json";
 import walkway from "../../../../data/elena_walkway.json";
 import { elenaLight } from "./elena";
 import { limits } from "../../scene/surfaceTable";
 import type { groundUniforms } from "../../scene/b0Ground";
 import { frontageTiles } from "../../areas/MP2/tiles";
 import { cervantes, cervantesGLSL, eva, gl, stoneGLSL } from "./paving";
-import { poolMask, poolLookup, type PoolPlan } from "../../scene/poolPlan";
+import { north, poolMask, poolLookup, type PoolPlan } from "../../scene/poolPlan";
 import * as THREE from "three";
 import { pilotMaterial } from "./common";
 import { G } from "../globals";
 import { ELENA_SIDES, RAMP, RISERS, THRESHOLD, WALK, WALK_FLOOR, WALK_HW } from "../../scene/site";
+
+// IMG_2206, x810–1210. Broken limestone meets the retaining wall and
+// the bottom riser. The pool mask ends at x=-189, before the stair.
+// Join the two registered curves at grade without rescaling the pool
+// atlas. Both runs decrease in z and overlap the existing stone band.
+function westPavingEdge(points: number[][]) {
+  return points.slice(1).reduce((previous, [x,z], i) => {
+    const [a,b] = points[i];
+    return `(${previous} + ${gl(+(x-a).toFixed(4))} * westRamp(${gl(b)},${gl(z)},p.y))`;
+  },gl(points[0][0]));
+}
+const westFace = terraces.terraces.find(t => t.id === "north-pool-west-terrace")!.outline.slice(0,10);
+const pathPlan = gardenPlan.surfaces.find(s => s.id === "north-pool-lawn-path")!;
+const westPath = pathPlan.lines![0].slice(7,17);
+// Offset each wall segment along its outward normal, joining adjacent
+// lines at their intersection. Compute once, outside the fragment loop.
+const normals = westFace.slice(1).map(([x,z],i)=>{
+  const dx=x-westFace[i][0], dz=z-westFace[i][1], len=Math.hypot(dx,dz);
+  return [-dz/len,dx/len];
+});
+const westVerge = westFace.map(([x,z],i)=>{
+  const [a,b]=normals[Math.max(0,i-1)], [c,d]=normals[Math.min(i,normals.length-1)];
+  const r=pathPlan.width!/(1+a*c+b*d);
+  return [x+r*(a+c),z+r*(b+d)];
+});
 
 /** Walkway frame (origin, along) for the stucco's floor-height lookup. */
 const WALK_FRAME = new THREE.Vector4(WALK.ox, WALK.oz, WALK.ax, WALK.az);
@@ -33,6 +62,13 @@ export function stucco(tint = new THREE.Color(1, 1, 1), key = "stucco"): THREE.M
 uniform vec3 uTint;
 uniform vec4 uWalkF;
 uniform vec4 uStains[24];
+// Three registry faces of 6265401UF1366N_part3 across the lawn.
+// Reject returns and the reverse side so the lane keeps its own finish.
+bool poolEastFace(vec2 p,vec2 n,vec2 a,vec2 b){
+  vec2 d = normalize(b-a), front = vec2(d.y,-d.x);
+  float u = dot(p-a,d);
+  return dot(n,front)>.999 && abs(dot(p-a,front))<.012 && u>=-.001 && u<=length(b-a)+.001;
+}
 float stuccoFloor(vec3 wp){
   // the walkway, its court and the garden passage stand on a 0.4 m platform; everything else on the street
   vec2 q = wp.xz - uWalkF.xy;
@@ -87,6 +123,21 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float foot = 1.0 - smoothstep(tideY - tw, tideY + tw, yf);
   float tide = (1.0 - smoothstep(0.0, 0.035 + tw, abs(yf - tideY))) * 0.7;
   if(westWall){ foot*=.15; tide*=.12; }
+  // IMG_2204/2205. The grey and striped shades anchor the same line
+  // of limewashed homes about 18 m from the fork, along the gate axis.
+  // Include stepped returns and the western patios. The splash, crevice
+  // and measured fixing traces remain independent of generic weathering.
+  vec2 poolAxis = normalize(vec2(19.67,33.76));
+  vec2 fromFork = wp.xz-vec2(-164.75,18.93);
+  float alongPool = dot(fromFork,poolAxis);
+  float crossPool = dot(fromFork,vec2(-poolAxis.y,poolAxis.x));
+  float poolFront = smoothstep(-24.,-21.,alongPool)*(1.-smoothstep(-13.,-9.,alongPool))
+    * smoothstep(-8.,-4.,crossPool)*(1.-smoothstep(22.,26.,crossPool));
+  float poolWest = smoothstep(18.,21.,crossPool)*(1.-smoothstep(25.,28.,crossPool))
+    * smoothstep(-21.,-17.,alongPool)*(1.-smoothstep(3.,7.,alongPool));
+  poolFront = max(poolFront,poolWest);
+  foot *= 1.-.73*poolFront;
+  tide *= 1.-.79*poolFront;
   // IMG_2197/2799. The solid wall opposite Elena has no sills. Its
   // repaired face spans ws 55.19–60.29. Feather onto both neighbours
   // while leaving the backing building and reverse face untouched.
@@ -150,6 +201,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float topRun = smoothstep(0.55, 0.85, vnoise2(vec2(q.x * 5.0, 3.0 + vPSeed * 7.0))) * smoothstep(1.4, 2.6, yf) * (1.0 - smoothstep(2.6, 3.2, yf));
   topRun *= 0.5 + 0.5 * vnoise2(vec2(q.x * 9.0, q.y * 1.2));
   if(!westWall) drip = max(drip, topRun * vert);
+  // Neither generic sill height follows the stepped pool frontage.
+  // The gate returns in 3169 lack the repeated generic sill streaks.
+  float gateWall=smoothstep(1.,4.,alongPool)*(1.-smoothstep(11.,13.,alongPool))
+    *smoothstep(-10.,-7.,crossPool)*(1.-smoothstep(14.,18.,crossPool));
+  drip *= (1.-poolFront)*(1.-.94*gateWall);
+  // IMG_3169/3170. The opposite white walls have no continuous row
+  // of runoff marks at 0.82 or 3.50 m. Retain measured fixing stains.
+  if (wp.x> -161. && wp.x< -151. && wp.z>8. && wp.z<24. && wn.x<-.8 &&
+      (poolEastFace(wp.xz,wn.xz,vec2(-156.05,16.44),vec2(-160.67,8.75)) ||
+       poolEastFace(wp.xz,wn.xz,vec2(-154.74,20.31),vec2(-156.79,16.88)) ||
+       poolEastFace(wp.xz,wn.xz,vec2(-151.61,23.59),vec2(-153.87,19.79))))
+    drip = 0.;
   // Provisional short rain traces under the 1.85 m coping. World
   // coordinates keep the runoff continuous across the mesh joints.
   if (southBed > 0.) {
@@ -175,6 +238,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       * (1.-smoothstep(.025,.12+.28*mid,below))*(1.-stain);
     drip=mix(drip,trace,backing);
   }
+  // North Pool westSouth. The generic two sill levels start bands
+  // across blank limewash on 6165501UF1366N_part2 edge 10. Keep the
+  // positioned uStains above, the surface grain and the damp at grade.
+  if (drip > 0. && poolEastFace(wp.xz,wn.xz,vec2(-194.47,24.95),vec2(-189.97,32.55)))
+    drip = 0.;
   base = mix(base, base * vec3(0.5, 0.43, 0.32), drip * 0.95);
   // patches where the limewash has flaked off: crisp-edged, slightly sunken, greyer render beneath
   float flakeN = fbm2(q * 2.4 + vPSeed * 11.0 + 31.0);
@@ -228,8 +296,13 @@ PS risePlaster(float across, float above, float course, float fw){
     scuff += .36*(1.-smoothstep(.0008,.0028+.4*fw,line))*detail
       *(1.-smoothstep(.08,.136,above));
   }
-  s.albedo = mix(vec3(.81,.74,.63),vec3(.95,.91,.83),crest);
-  s.albedo *= min(1.05,.93+.14*strokes+.22*grit-scuff);
+  // IMG_2286/2328. Coarser mineral deposits survive at walking
+  // distance. Keep them continuous on the face and the vertical lip.
+  float deposit = smoothstep(.47,.8,.72*wash+.28*strokes)
+                  *(1.-smoothstep(.025,.085,fw));
+  vec3 render = mix(vec3(.75,.635,.50),vec3(.46,.365,.265),deposit);
+  s.albedo = mix(render,vec3(.94,.88,.76),crest);
+  s.albedo *= max(.18,min(1.07,.84+.32*strokes+.33*grit-scuff));
   s.rough = .87-.09*crest+.06*scuff;
   s.height = .0014*wash+.0011*strokes+.0013*grit-.001*scuff;
   return s;
@@ -256,15 +329,93 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   }
   PS s = newPS();
   vec2 q = wallUV(wp, wn);
+  // IMG_2196/2327. Unwrap the foot of the riser in metres. Projecting
+  // world coordinates against a rotating normal stretches the plaster
+  // grain hundreds of times over a short curve.
+  bool lowerTurn=false;
+  if (wp.y >= 0. && wp.y < .13001 && abs(wn.y)<.1 && abs(wp.x+153.675)<1.5) {
+    vec2 delta=wp.xz-vec2(-153.675,55.486);
+    vec2 alongDoor=vec2(-.85866534,.51253667);
+    float along=dot(delta,alongDoor), depth=dot(delta,vec2(-alongDoor.y,alongDoor.x));
+    vec2 arc=vec2(abs(along)-.48,-.92-depth);
+    lowerTurn=abs(along)<.601 && depth<-.709 && depth> -1.041
+      && (abs(depth+1.04)<.001 || (abs(abs(along)-.60)<.001 && along*dot(wn.xz,alongDoor)>.59)
+          || (arc.x>=0. && arc.y>=0. && abs(length(arc)-.12)<.001));
+    if(lowerTurn){
+      float u=abs(along);
+      if(arc.x>0.) u=.48+.12*atan(arc.x,max(1e-6,arc.y))+max(0.,-arc.y);
+      q=vec2(sign(along)*u,wp.y);
+    }
+  }
   float n = fbm2(q * 3.0);
   float scuff = smoothstep(0.62, 0.8, fbm2(q * 7.0 + 4.0));
   vec3 c = vec3(0.82, 0.81, 0.78) * (0.95 + 0.07 * n);
   c = mix(c, vec3(0.5, 0.46, 0.42), scuff * 0.35);
+  // IMG_3170. Continuous world-space limewash across the short
+  // facets of the curved planter, with ochre splash at the foot.
+  bool riser=abs(vPSeed-3171.)<.01;
+  if (abs(vPSeed-3170.)<.01 || riser) {
+    float foot=riser ? mod(wp.y+.006,.15)-.006 : wp.y;
+    float wash=vnoise(wp*8.);
+    float dash=vnoise(wp*42.)-.5;
+    float grit=(vnoise(wp*137.)-.5)*(1.-smoothstep(.004,.015,facePixel));
+    float under=riser ? 1.-smoothstep(.028,.058,.15-foot) : 0.;
+    float base=1.-smoothstep(.003,.035+.12*wash+.017*dash,foot);
+    float pit=smoothstep(.24,.48,dash+.61*grit+.16*base);
+    float grime=base*(.36+.58*dash+.44*grit)+.29*pit;
+    if(!riser) {
+      float rim=smoothstep(.34,.46,foot)*(1.-smoothstep(.462,.47,foot));
+      grime+=rim*(.12+.24*wash)*(.56+.88*dash);
+    }
+    s.albedo=vec3(.86,.835,.79)*(.96+.11*wash+.10*dash+.16*grit)
+             *(1.-vec3(.58,.73,.88)*grime);
+    s.height=.0012*wash+.0014*dash+.0007*grit-.0014*pit;
+    s.ao=(1.-.47*under)*(.65+.35*smoothstep(.003,.046,foot));
+    s.rough=.85+.12*pit;
+    return s;
+  }
   float foot = 1.0 - smoothstep(0.0, 0.08, wp.y);
   c = mix(c, c * vec3(0.7, 0.66, 0.6), foot * 0.6);
   s.albedo = c;
   s.rough = 0.72;
   s.height = vnoise2(q * 30.0) * 0.0008 + n * 0.001;
+
+  // IMG_2800, 2967 and reverse IMG_2197. Both corner rims see the
+  // open crossing after the lane's plaster return falls away. Match
+  // the actual bed frame and fade back into the narrow shaded arms.
+  if (abs(vPSeed-2800.)<.01 || abs(vPSeed-2197.)<.01) {
+    bool fan = vPSeed>2500.;
+    vec2 axis = normalize(vec2(19.67,33.76));
+    vec2 rel = wp.xz-vec2(-145.08,52.69);
+    float west = dot(rel,vec2(-axis.y,axis.x));
+    float north = -dot(rel,axis)+.0101*west;
+    vec2 arm = vec2(north,abs(west))-.742;
+    // Roll off as the normal north-lane fill resumes (stations 38–35).
+    float lane = smoothstep(.36,3.36,arm.x);
+    float open = (1.-lane)/(1.+2.6*lane)*(1.-smoothstep(1.45,5.6,arm.y));
+    if (!fan) open = 1.-smoothstep(.10,.90,max(arm.x,arm.y));
+    float height = fan ? .50 : .208;
+    float top = max(0.,wn.y);
+    float outside = 1.-smoothstep(.005,.12,min(arm.x,arm.y));
+    float sky = mix(.14+.86*outside,.36,top)*open;
+    float midday = smoothstep(.12,.63,uSunDir.y);
+    float fill = uBounce*sky*(.21+4.39*midday)*smoothstep(.002,.095,wp.y);
+    s.ao += fill;
+    // Soft lime arris, irregular splash line and the fine split visible
+    // on the Elena face below the palms. Sizes and wear provisional.
+    float roll = 1.-smoothstep(0.,.024,top>.5 ? min(arm.x,arm.y) : height-wp.y);
+    float grain = (vnoise2(q*59.)-.5)*(1.-smoothstep(.006,.017,facePixel));
+    float wash = vnoise2(q*9.);
+    float mark = 1.-smoothstep(.007,.044+.042*wash+.015*grain,wp.y);
+    float crack = arm.x-.64-.026*wp.y-.018*(wash-.5)-.007*grain;
+    float width = max(.002,facePixel);
+    float split = clamp(min(.0025,.5*width+.00125-abs(crack))/width,0.,1.);
+    split *= fan && arm.y<.004 ? 1.-smoothstep(.45,.5,wp.y) : 0.;
+    s.albedo *= (1.+.064*roll+.10*grain+.065*(wash-.5)-.49*split)
+      *(1.-vec3(.14,.21,.29)*mark);
+    s.height += .0014*grain+.0012*wash-.0012*split;
+    s.rough = .83+.08*grain;
+  }
 
   // IMG_2342. The first lawn returns daylight to the CALLE ELENA
   // limewash. Select its outward face and short end, not the ramp.
@@ -289,12 +440,50 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     }
   }
 
-  // IMG_2459. Provisional wear on the three white lips and riser faces.
-  // Unfold the 40 mm lip at its arris so a chip wraps over the corner.
   vec2 axis = vec2(${gl(WALK.ax)},${gl(WALK.az)});
   vec2 rel = wp.xz - vec2(${gl(WALK.ox)},${gl(WALK.oz)});
   float along = dot(rel,axis);
   float across = dot(rel,vec2(-axis.y,axis.x));
+  // IMG_2974, 2456. The north pier shields the backing wall. Return
+  // daylight to the narrow street face and leave the reveal in shade.
+  // Follow the existing stepped cast and curved lining in elenaRepairs.
+  if (along>-.345 && along<.36 && across>1. && across<1.977 && wp.y<2.96) {
+    float front = -dot(wn.xz,axis);
+    float inner = -dot(wn.xz,vec2(-axis.y,axis.x));
+    float fade = 1.-smoothstep(2.34,2.96,wp.y);
+    float radius = length(vec2(across,max(0.,wp.y-1.72)));
+    if (along>.016 && abs(across-1.65)<.001 && inner>.999) {
+      // Provisional occlusion behind the 70 mm return. The higher
+      // plinth projects another 45 mm over the existing floor shade.
+      float recess = 1.-smoothstep(.02,.36,along);
+      s.ao *= 1.-fade*recess*mix(.34,.62,smoothstep(.37,.61,wp.y));
+    } else if (along<.044 && radius>1.526
+        && (wp.y>.203 || across<1.82 || (abs(along+.321)<.001 && front>.999))) {
+      // At grade select the outer face of the foot past the planter
+      // joint, leaving the adjoining 201 mm kerb alone.
+      float sky = uBounce*(.15+.85*smoothstep(.12,.63,uSunDir.y));
+      float street = smoothstep(.66,.98,front);
+      float reveal = max(0.,inner);
+      float ledge = smoothstep(.60,.98,wn.y);
+      // The 53 mm impost and lower plaster bead catch light only
+      // along the lip. Feather contact shade down the receiving face.
+      float below = 1.681-wp.y;
+      float bead = .89-wp.y;
+      float shade = (below>0. ? .60*exp(-below/.037) : 0.)
+                  + (bead>0. ? .30*exp(-bead/.018) : 0.);
+      float lip = smoothstep(1.685,1.699,wp.y)*(1.-smoothstep(1.729,1.735,wp.y))
+                + smoothstep(.890,.898,wp.y)*(1.-smoothstep(.919,.935,wp.y));
+      float low = smoothstep(.03,.20,wp.y)*(1.-smoothstep(.39,.59,wp.y));
+      float light = sky*(1.65*street+.48*ledge+.30*lip+.42*low*reveal);
+      float soffit = max(-wn.y,0.);
+      float contact = max(shade,.52*soffit);
+      s.ao *= mix(1.,(1.+light-.10*reveal)*(1.-contact),fade);
+      s.albedo *= 1.-vec3(.07,.045,.008)*reveal*fade;
+    }
+  }
+
+  // IMG_2459. Provisional wear on the three white lips and riser faces.
+  // Unfold the 40 mm lip at its arris so a chip wraps over the corner.
   float pitch = ${gl(risers[1]-risers[0])};
   float rise = ${gl(WALK_FLOOR/risers.length)};
   float indexStep = floor((along - ${gl(risers[0])}) / pitch + .5);
@@ -330,15 +519,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float course = floor((depth+1.04)/.33+.5);
       float width = course < .5 ? .60 : .50;
       float above = wp.y-.15*course;
-      bool riser = abs(a) < width+.001 && abs(depth+1.04-.33*course) < .001
-        && above <= .131 && dot(wn.xz,vec2(run.y,-run.x)) > .99;
+      bool riser = lowerTurn || (abs(a) < width+.001 && abs(depth+1.04-.33*course) < .001
+        && above <= .131 && dot(wn.xz,vec2(run.y,-run.x)) > .99);
+      if(lowerTurn) above=wp.y;
       float seat = 0.;
       bool innerSide = a*dot(wn.xz,run) < -.49;
       if (innerSide && abs(a) < .501) seat = .30;
       else if (abs(a) < .601 && (innerSide || abs(depth+.71) < .001)) seat = .15;
       float base = riser ? above : wp.y-seat;
       float under = riser ? 1.-smoothstep(.002,.038,.13-above) : 0.;
-      float corner = riser ? 1.-smoothstep(.006,.058,width-abs(a)) : 0.;
+      float corner = riser && !lowerTurn ? 1.-smoothstep(.006,.058,width-abs(a)) : 0.;
       float speck = vnoise2(q*vec2(19.,56.));
       float age = smoothstep(.27,.73,.52*n+.48*speck);
       float damp = 1.-smoothstep(.009,.055+.052*age,base);
@@ -396,7 +586,7 @@ vec3 terracottaTile(vec2 p, float tsz, float salt, out float rough, out float h)
 float g_elenaClay = 0.;
 // Sun-bleached cotto, lime joints and dark pinholes at the lawn (IMG_2342).
 vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course,
-                  float lane, vec2 lanePixel, out float rough, out float h) {
+                  float lane, vec2 lanePixel, vec2 risePixel, out float rough, out float h) {
   Tile t=tileLattice(p,vec2(pitch),0.);
   float id=hash21(t.id+4.27);
   vec2 local=t.local+id*19.;
@@ -421,6 +611,8 @@ vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course,
   float aa=max(.001,g_fw*.55);
   float joint=(1.-smoothstep(.008-aa,.011+aa,edge))*resolved(.052);
   float lip=1.-smoothstep(.009,.022,edge);
+  float coverage=joint;
+  vec3 lime=vec3(.49,.45,.395)*(.75+.37*wear+.58*grain);
   // IMG_2286. The tread grid restarts at each nose. Give each inset
   // its own firing tone and broken pale edges, leaving the landing alone.
   if(flight>0. && (course==0. || t.id.x==0.)) {
@@ -431,9 +623,23 @@ vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course,
     float scuff=smoothstep(.65,.84,speck+.5+.16*grit)
                *(1.-smoothstep(.014,.032,edge));
     vec3 tone=vec3(.12,.17,.20)*(kiln-.5)+.24*speck+.28*grit;
-    clay=mix(clay,mix(clay*(1.+tone),vec3(.70,.49,.34),.43*scuff),flight);
+    // IMG_2265/2540. Redder inserts, dusty cuts and pale lime on
+    // the slope. Retain the darker mortar between the raised insets.
+    bool slope=course==0.;
+    vec3 fired=clay*(1.+tone)*(slope ? vec3(.80,.71,.64) : vec3(.73,.57,.48));
+    clay=mix(clay,mix(fired,vec3(.66,.44,.28),.52*scuff),flight);
+
+    // Integrate the existing 19 mm joints separately in each axis.
+    // Foreshortening of the rows must not erase the long seams.
+    vec2 span=risePixel*vec2(slope ? pitch/.41 : 1.,1.);
+    vec2 dist=min(t.uv,1.-t.uv)*pitch;
+    float width=.0095+(t.edge-edge)*resolved(.048);
+    vec2 stripe=clamp(min(vec2(2.*width),.5*span+width-dist)/span,0.,1.);
+    stripe=mix(stripe,vec2(.019/pitch),smoothstep(.25*pitch,.65*pitch,span));
+    coverage=mix(joint,1.-(1.-stripe.x)*(1.-stripe.y),flight);
+    vec3 binder=slope ? vec3(.66,.60,.49) : vec3(.36,.30,.23);
+    lime=mix(lime,binder*(1.+.38*speck+.46*grit+.32*grain),flight);
   }
-  vec3 lime=vec3(.49,.45,.395)*(.75+.37*wear+.58*grain);
   // IMG_2330. Dusty red cotto continues across all four columns.
   // Carry the soft variation through the old apron fade. Keep the
   // cross joints distinct at grazing angles without widening the grid.
@@ -449,10 +655,11 @@ vec3 junctionClay(vec2 p, float pitch, float apron, float flight, float course,
     vec2 stripe=clamp(min(vec2(2.*width),.5*lanePixel+width-dist)/lanePixel,0.,1.);
     stripe=mix(stripe,vec2(2.*width/pitch),smoothstep(.25*pitch,.65*pitch,lanePixel));
     joint=mix(joint,1.-(1.-stripe.x)*(1.-stripe.y),lane);
+    coverage=joint;
   }
   rough=mix(.73+.15*wear,.95,joint);
   h=(.00032*grain-.0007*pits-.0011*lip-.0016*joint)*resolved(.021);
-  return mix(clay*(1.-.23*lip),lime,joint);
+  return mix(clay*(1.-.23*lip),lime,coverage);
 }
 vec3 azulejo(vec2 u, float id){
   vec2 a = abs(u);
@@ -466,6 +673,45 @@ vec3 azulejo(vec2 u, float id){
   c = mix(c, vec3(0.62, 0.42, 0.12), smoothstep(0.07, 0.03, r) * step(0.5, id));
   return c;
 }
+// IMG_2457 resolves a striped shield within the cobalt circle, with
+// four ornaments. Dimensions are estimates in fractions of a 60 mm tile.
+float hallInk(vec2 u, bool assorted, float seed){
+  vec2 a = abs(u);
+  float r = length(u);
+  float big = max(a.x,a.y), small = min(a.x,a.y);
+  float d;
+  if (!assorted) {
+    // Round the foot of the shield. Alternate the line direction by
+    // turning whole inserts as seen across the field in IMG_2537/2521.
+    float shield = max(u.y-.183,length(vec2(u.x,min(0.,u.y+.055)))-.174);
+    float bars = abs(abs((u.x-u.y)*.707)-.085)-.043;
+    d = min(abs(shield)-.017,max(shield,bars));
+    d = min(d,abs(r-.408)-.026);
+    vec2 bud = vec2(small,big-.296);
+    d = min(d,min(abs(bud.y)+.52*bud.x-.068,bud.x+.55*abs(bud.y)-.066));
+    d = min(d,length(a-.391)-.022);
+  } else if (seed < .34) {
+    // Vertical grille with a dotted edge, IMG_2690.
+    d = max(abs(a.x-.084)-.031,a.y-.234);
+    d = min(d,max(abs(a.x-.184)-.018,a.y-.249));
+    d = min(d,length(vec2(big-.342,mod(small+.058,.116)-.058))-.039);
+  } else if (seed < .7) {
+    // Blue trefoil inside a diamond.
+    d = abs((a.x+a.y)-.405)*.707-.019;
+    d = min(d,abs(a.x-.124)+.76*abs(u.y-.017)-.089);
+    d = min(d,a.x+.44*abs(u.y-.152)-.074);
+    d = min(d,max(a.x-.034,abs(u.y+.108)-.133));
+  } else {
+    // The small boat is only a silhouette in IMG_2520.
+    d = max(a.x-.27-.7*(u.y+.17),abs(u.y+.166)-.051);
+    d = min(d,max(abs(u.x+.015)-.019,abs(u.y-.097)-.235));
+    d = min(d,max(max(.046-u.x,-.075-u.y),u.x+.58*u.y-.217));
+    d = min(d,max(max(u.x+.064,-.065-u.y),-u.x+.52*u.y-.194));
+    d = min(d,max(abs(u.y+.301)-.023,a.x-.358));
+  }
+  float aa = .009 + .5*g_fw/.06;
+  return 1.-smoothstep(-aa,aa,d);
+}
 // Elena: the 17-cell repeat used by the Inspect model. The two lattice
 // vectors (4,1), (-1,4) leave one square insert per 4x4 clay tile.
 vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze){
@@ -478,6 +724,36 @@ vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze)
   vec2 f = (fract(q) + offset) / size - 0.5;
   float joint = (0.5 - max(abs(f.x), abs(f.y))) * size * 0.06;
   float seed = hash21(cell - offset);
+  // IMG_2520, 2690 and 2457. A plain course frames the mosaic.
+  // Provisional cuts fit the existing pebble footprint, with outer
+  // joints on the 60 mm grid so no blue insert is cut in half.
+  if (hall) {
+    vec2 lo = vec2(${gl(walkway.pebbleMat.along[0])},${gl(walkway.pebbleMat.across[0])});
+    vec2 hi = vec2(${gl(walkway.pebbleMat.along[1])},${gl(walkway.pebbleMat.across[1])});
+    vec2 outerLo = floor(lo/.06-vec2(2.,2.5))*.06;
+    vec2 outerHi = ceil(hi/.06+vec2(2.,2.5))*.06;
+    vec2 outside = max(lo-p,p-hi);
+    if (max(outside.x,outside.y) >= 0. && all(greaterThanEqual(p,outerLo)) && all(lessThanEqual(p,outerHi))) {
+      // Three full tiles, one narrow slip, then four along or
+      // three across. The clay course turns through solid corners.
+      vec2 pitch = (hi-lo)/vec2(7.+1./3.,6.25);
+      vec2 start = lo + 3.*pitch;
+      vec2 endCut = hi - vec2(4.,3.)*pitch;
+      vec2 first = mix(lo,endCut,step(endCut,p));
+      vec2 a = first + floor((p-first)/pitch)*pitch;
+      vec2 b = a+pitch;
+      vec2 slip = step(start,p)*(1.-step(endCut,p));
+      a = mix(mix(a,start,slip),outerLo,1.-step(lo,p));
+      b = mix(mix(b,endCut,slip),lo,1.-step(lo,p));
+      a = mix(a,hi,step(hi,p));
+      b = mix(b,outerHi,step(hi,p));
+      vec2 edge = min(p-a,b-p);
+      joint = min(edge.x,edge.y);
+      f = (p-a)/(b-a)-.5;
+      seed = hash21(floor((a+b)*50.));
+      insertTile = false;
+    }
+  }
   float wear = fbm2(p * 8.0 + seed * 5.0);
   float aa = max(g_fw * 0.55, 0.0006);
   float grout = 1.0 - smoothstep(0.0014 - aa, 0.0023 + aa, joint);
@@ -489,16 +765,33 @@ vec3 elenaTile(vec2 p, bool hall, out float rough, out float h, out float glaze)
     float grain = (vnoise2(p * 125.0) - 0.5) * resolved(0.018);
     float lip = 1.0 - smoothstep(0.002,0.008,joint + grain * 0.003);
     if (insertTile) {
-      vec2 u = abs(f);
-      float border = max(u.x,u.y);
-      float ring = abs(length(f)-0.33);
-      float diamond = abs(u.x + u.y - 0.35);
-      float stripe = abs(abs(u.x-0.09)-0.065);
-      float design = seed < 0.45 ? ring : (seed < 0.76 ? diamond : abs(border-0.37));
-      float band = min(design, max(stripe,u.y-0.18));
-      float ink = 1.0-smoothstep(0.015,0.06,band);
-      vec3 pattern = mix(vec3(1.,.94,.75),vec3(.018,.047,.235),ink);
-      col = mix(vec3(.64,.62,.56),pattern,resolved(.044));
+      if (cell.x >= floor(${gl(walkway.frame.length)}/.06)) {
+        // Keep the tile spanning the west threshold entirely in the court pattern.
+        vec2 u = abs(f);
+        float border = max(u.x,u.y);
+        float ring = abs(length(f)-0.33);
+        float diamond = abs(u.x + u.y - 0.35);
+        float stripe = abs(abs(u.x-0.09)-0.065);
+        float design = seed < 0.45 ? ring : (seed < 0.76 ? diamond : abs(border-0.37));
+        float band = min(design, max(stripe,u.y-0.18));
+        float ink = 1.0-smoothstep(0.015,0.06,band);
+        vec3 pattern = mix(vec3(1.,.94,.75),vec3(.018,.047,.235),ink);
+        col = mix(vec3(.64,.62,.56),pattern,resolved(.044));
+      } else {
+        float detail = resolved(.044);
+        col = vec3(.64,.62,.56);
+        if (detail > 0.) {
+          // IMG_2520 and 2690 show a mix immediately before the mosaic.
+          // Provisional extent and orientation. Keep the original repeat,
+          // clay course and joint coverage, including beyond the west arch.
+          bool mixed = cell.x >= 22. && cell.x < 38. && abs(cell.y) < 19.;
+          vec2 u = mixed || seed < .55 ? f.yx : vec2(f.x,-f.y);
+          float ink = hallInk(u,mixed,seed);
+          float rub = smoothstep(.55,.81,wear + .35*grain);
+          vec3 pattern = mix(vec3(.94,.88,.73),vec3(.012,.026,.107),ink*(1.-.29*rub));
+          col = mix(col,pattern,detail);
+        }
+      }
     } else {
       col = mix(vec3(.34,.097,.043),vec3(.51,.166,.077),seed);
       col *= .78 + .44 * wear + .16 * grain;
@@ -575,12 +868,12 @@ vec3 octagonDot(vec2 p, out float rough, out float h, out float glaze){
   return c;
 }
 vec2 uMatHalf = vec2(1.0);
-// IMG_2520: packed dark ovals in warm lime, with lighter rows outlining
+// IMG_2457 and 2520: packed dark ovals in warm lime, with lighter rows outlining
 // the flower and mitred border. Stone sizes and petal arcs are estimates.
 vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   // Stagger the stone centres off the tile axes. A small warp in
-  // stone space breaks up long rows without distorting the six arcs.
-  const float pitch = .017;
+  // stone space breaks up long rows without distorting the arcs.
+  const float pitch = .0195;
   const mat2 turn = mat2(.96,.28,-.28,.96);
   vec2 q = turn * m / pitch;
   q += .39 * sin(q.yx * .67 + q * .18);
@@ -590,7 +883,7 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   float nearest = 4.;
   for (int y=-1; y<=1; ++y) for (int x=-1; x<=1; ++x) {
     vec2 candidate = cell + vec2(float(x),float(y));
-    vec2 d = q - candidate - .15 - .7 * hash22(candidate);
+    vec2 d = q - candidate - .245 - .51 * hash22(candidate);
     float d2 = dot(d,d);
     if (d2 < nearest) { nearest = d2; id = candidate; delta = d; }
   }
@@ -601,55 +894,68 @@ vec3 elenaMosaic(vec2 m, vec2 halfSize, out float rough, out float h){
   vec2 centre = m - pitch * delta * detail;
   vec2 margin = halfSize - abs(centre);
   float radius = length(centre);
-  // Fold the rose into six sectors and follow the nearest circular arc.
-  float theta = atan(centre.y,centre.x + .00001);
-  // Each petal lies between arcs from the two adjacent sectors.
-  float sector = floor(theta / 1.04719755 + .5) * 1.04719755;
-  // Use the opposite neighbour. Its 60–90 degree separation puts
-  // the second intersection of the arc and radial line inside the rim.
-  float angle = sector + (theta > sector ? -1.04719755 : 1.04719755);
-  vec2 arc = centre - .394 * vec2(cos(angle),sin(angle));
-  float petal = abs(length(arc)-.394);
-  float line = min(abs(radius-.394),radius*.5);
-  vec2 tangent = vec2(-arc.y,arc.x);
-  if (radius < .394) line = min(line,petal);
-  else {
-    tangent = margin.x < margin.y ? vec2(0.,1.) : vec2(1.,0.);
-    line = min(line,abs(margin.x-margin.y));
+  // IMG_2457 and 2520. Fold the eight tips onto the tile axes
+  // and their diagonals. The pale courses separate slowly at the
+  // central stone, then turn back towards each tip at the rim.
+  const float sector = .78539816;
+  const float rim = .393;
+  float theta = radius < .0001 ? 0. : atan(centre.y,centre.x);
+  float angle = theta-sector*floor(theta/sector+.5);
+  float t = min(radius/rim,1.);
+  float bend = sector*t*t;
+  float petal = radius*abs(abs(angle)-.5*(sector-bend));
+  float ring = abs(radius-rim);
+  float edge = min(margin.x,margin.y);
+  float frame = abs(edge-.112);
+  float line = min(ring,frame);
+  // The border stones turn at mitred corners. The inner field
+  // follows the changing direction of the petals, even in dark rows.
+  vec2 radial = centre/max(.0001,radius);
+  vec2 circum = vec2(-radial.y,radial.x);
+  vec2 tangent = margin.x < margin.y ? vec2(0.,1.) : vec2(1.,0.);
+  if (radius < rim) {
+    line = min(line,petal);
+    tangent = radial-sign(angle)*bend*circum;
+  } else {
+    line = min(line,.7071*abs(margin.x-margin.y));
   }
+  if (ring < .014) tangent = circum;
   vec2 seed = hash22(id + 31.);
   vec2 axis = normalize(tangent + vec2(.00001));
-  axis = normalize(axis + vec2(-axis.y,axis.x)*(seed.x-.5)*.95);
+  axis = normalize(axis + vec2(-axis.y,axis.x)*(seed.x-.5)*.72);
   vec2 uv = vec2(dot(delta,axis),dot(delta,vec2(-axis.y,axis.x)));
-  float d = length(uv * mix(vec2(1.82,4.45),vec2(2.47,3.06),seed.x)) + .27*(seed.y-.5);
+  float d = length(uv * mix(vec2(1.58,4.65),vec2(1.96,3.48),seed.x)) + .27*(seed.y-.5);
   float aa = clamp(g_fw * 1.35 / pitch,.09,.92);
   float stone = 1.0 - smoothstep(.95-aa,.95+aa,d);
   // Keep the cream perimeter in the individual stones as well as
   // the distant filtered motif. Use a slightly fuller edge course.
-  float band = min(line,abs(min(margin.x,margin.y)-.033));
-  float pale = 1.0-smoothstep(.005,.017 + .25*g_fw,band);
+  float band = min(line,abs(edge-.011));
+  float pale = 1.0-smoothstep(.002,.011 + .18*g_fw,band);
   stone = mix(stone,1.-smoothstep(1.12-aa,1.12+aa,d),pale);
-  vec3 rock = mix(vec3(.021,.018,.016),vec3(.22,.185,.155),seed.y);
+  vec3 rock = mix(vec3(.021,.018,.016),vec3(.147,.132,.119),seed.y);
   vec3 cream = vec3(.99,.88,.65);
   rock = mix(rock,cream,pale);
   // Rounded dark river stones pick up the bright portal on their
   // polished tops. Keep those glints off the sand-coloured mortar.
   float crown = max(1.-d*d,0.);
-  rock += vec3(.41,.43,.45) * pow(crown,7.) * (.3+.7*seed.x);
+  rock += vec3(.24,.245,.25) * pow(crown,7.) * (.3+.7*seed.x);
   rough = mix(.87,.44,stone * crown * detail);
   h = .002 * crown * detail;
-  vec3 mortar = vec3(.60,.52,.39) * (.88+.24*seed.x);
-  // Filter the petal arcs separately from the 17 mm stone spacing.
+  vec3 mortar = vec3(.56,.505,.414) * (.88+.24*seed.x);
+  // Filter the petal arcs separately from the provisional stone spacing.
   // From the west return the whole mat is only about 20 pixels deep.
   float blur = clamp(g_fw*.45,.006,.047);
-  float motif = 1.-smoothstep(.005,.021+blur,band);
-  vec3 filtered = mix(vec3(.38,.313,.223),cream,.92*motif*resolved(.36));
+  float motif = 1.-smoothstep(.002,.014+blur,band);
+  vec3 filtered = mix(vec3(.315,.285,.232),cream,.59*motif*resolved(.36));
   // Preserve groups of related stone tones as the individual pebbles
   // fall below one pixel. Fade each band before it starts shimmering.
   float grouping = (vnoise2(m*13.)-.5)*(1.-smoothstep(.034,.08,g_fw));
   grouping += (vnoise2(m*6.)-.5)*(1.-smoothstep(.075,.16,g_fw));
   filtered *= 1.+.32*grouping;
-  return mix(filtered,mix(mortar,rock,stone),detail);
+  // One larger, smoothly rounded stone at the centre of the flower.
+  float boss = 1.-smoothstep(.011,.019+blur,length(m));
+  vec3 field = mix(filtered,mix(mortar,rock,stone),detail);
+  return mix(field,cream,boss*resolved(.23));
 }
 vec3 pebbles(vec2 p, vec2 lp, out float rough, out float h){
   vec2 q = p / 0.028;
@@ -721,6 +1027,10 @@ export type GroundUniforms = ReturnType<typeof groundUniforms>;
  * travertine deck or bed soil from the lane / rect tables, so there are no overlapping coplanar floors.
  */
 export function groundMaterial(u: GroundUniforms): THREE.MeshStandardMaterial {
+  const hatch = northFrontages.hatches.find(h => h.id === "np-east-deck-hatch")!;
+  const ladderFeet = north.ladders!.flatMap(([a,b])=>[a,b]);
+  const sockets = ladderFeet.map(p => `vec2(${p.map(gl).join(",")})`).join(",");
+  const angle = THREE.MathUtils.degToRad(hatch.turn);
   return pilotMaterial({
     key: "ground",
     physical: true,
@@ -733,6 +1043,18 @@ uniform vec4 uMatA[${limits.mats}];
 ${poolLookup}
 uniform vec4 uDeck;
 
+float westRamp(float startZ, float endZ, float z){
+  return clamp((startZ-z)/(startZ-endZ),0.,1.);
+}
+// Blend neighbouring world-space scales of short grass. A grazing
+// pixel can resolve several times more blades across than along the
+// view. Project its footprint into each clump's own pair of axes.
+float gateTuft(vec2 p, mat2 blades, vec2 dx, vec2 dy) {
+  vec2 span=max(abs(blades*dx),abs(blades*dy));
+  float lod=max(0.,log2(max(.01,max(span.x,span.y))/.78));
+  vec2 q=(blades*p)*exp2(-floor(lod));
+  return mix(vnoise2(q),vnoise2(.5*q),fract(lod))-.5;
+}
 vec3 lawn(vec2 p, out float rough, out float h){
   float n = fbm2(p * 0.8);
   float blades = mix(0.3, vnoise2(p * vec2(160.0, 40.0)) * vnoise2(p * vec2(40.0, 170.0)), resolved(0.02));
@@ -750,6 +1072,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   vec2 p = wp.xz;
   g_fw = pfwidth(p);
+  vec2 tuftPixel = max(abs(dFdx(p)),abs(dFdy(p)));
   bool middle = p.y > 82.0;
   vec3 plan = readPool(p, middle);
   if (wp.y < 0.05 && plan.r > 0.5) discard;
@@ -765,6 +1088,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 northGrid = grid;
   // Capture the two directional footprints before selecting a lane.
   vec2 northPixel = max(fwidth(northGrid),vec2(.003));
+  vec2 grassDx=dFdx(northGrid), grassDy=dFdy(northGrid);
   float clayEdge = 10.0;
   float apronEdge = 10.0;
   float best = 9.0;
@@ -832,7 +1156,65 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   }
   if (!middle && plan.g > 0.12 && kind < 0.5) kind = 4.0;
   if (!middle && plan.r > 0.12 && plan.r < 0.45) kind = 5.0;
+  float westDistance = 10.;
+  float westWear = 0.;
+  // IMG_2206. Retain the recorded 1.30 m path width perpendicular
+  // to the wall. Blend its grass edge back to the atlas at both ends.
+  // Only the local finish is estimated, never the navigation surface.
+  if (p.x < -179. && p.x > -191. && p.y >= 11.25 && p.y <= 24.6 && abs(wp.y)<.001) {
+    float wallX = ${westPavingEdge(westFace)};
+    float pathX = ${westPavingEdge(westPath)};
+    float vergeX = ${westPavingEdge(westVerge)};
+    float blend = smoothstep(11.25,14.5,p.y)*(1.-smoothstep(21.6,24.6,p.y));
+    float limit = mix(pathX+1.2,vergeX,blend);
+    // Scatter only the outer edge. Keep stone continuous at the riser.
+    float nick = .054*(vnoise2(p*8.)-.5)+.023*(vnoise2(p*25.)-.5);
+    limit += nick*blend;
+    westDistance = p.x-limit;
+    westWear = 1.-smoothstep(.53,.64,limit-pathX);
+    if (p.x >= wallX-.04 && (p.x <= pathX || kind == 5.)) {
+      kind = p.x <= limit ? 5. : 4.;
+    }
+  }
+  // The stone curves back into the southbound trace at the last
+  // measured wall corner. Keep the untraced garden beyond it open.
+  // Round the end of the infill rather than cutting it off square.
+  if (p.y>24.6 && p.y<26.24 && p.x> -190.49 && p.x< -186.65 && abs(wp.y)<.001) {
+    float along = clamp((p.x+190.45)/3.05,0.,1.);
+    float curve = 24.6+1.52*sqrt(max(0.,along*(2.-along)));
+    if (p.y<=curve) kind=5.;
+  }
   if (plan.g > 0.5) kind = 3.0;
+  // IMG_2974 / 2201 / 2363. The arch and paving axes diverge.
+  // Continue the aggregate to the patio wall and opposite troughs
+  // instead of showing mulch. Follow the last planter's angled return.
+  float gateSide=dot(gDelta,vec2(-uGateway.w,uGateway.z));
+  // IMG_3170. Fit the last pieces of stone against the rounded white
+  // planter instead of leaving a straight strip of lawn at its foot.
+  // This is a finish on the flat gate approach only.
+  float planterToe=1.;
+  if (garden<-.14 && garden> -4.33 && gateSide>.76 && gateSide<2.5 &&
+      abs(wp.y)<.001 && kind>=4. && p.x>uDeck.y) {
+    float end=max(0.,-garden-3.60);
+    float radial=length(vec2(end,gateSide-1.775))-.419;
+    planterToe=max(radial,garden+.30);
+    float width=1.53+.09*smoothstep(3.4,3.82,-garden)-.43*smoothstep(3.89,4.24,-garden);
+    if (garden> -4.26 && gateSide<width) kind=5.;
+  }
+  bool gateRun=abs(wp.y)<.001 && garden>=-.14 && garden<8.75 && abs(gateSide)<1.16;
+  if (gateRun && kind==0. && gateSide> -1.151 && gateSide<.791
+      && northGrid.y<max(.75,1.11-.341*(northGrid.x-18.55))) kind=1.;
+  // IMG_2974. The planter ends at station 20.099. Continue the
+  // flush pebble strip around its foot to the angled apron, leaving
+  // both the bed behind the return and the tiled apron untouched.
+  if (kind==0. && abs(wp.y)<.001 && apronEdge>0.
+      && northGrid.x>=20.099 && northGrid.x<20.30
+      && northGrid.y>=.75 && northGrid.y<1.11) kind=1.;
+  // IMG_3173 and 2517. Continue the flush binder to the south
+  // kerb end, stopping under the lip and clear of the planted bed.
+  if (kind==0. && abs(wp.y)<.001 && apronEdge>0.
+      && northGrid.x>23.56 && northGrid.x<23.702
+      && northGrid.y>=.75 && northGrid.y<1.108) kind=1.;
   vec2 riseStart = p-uCervantesRise.xy;
   vec2 uphill = normalize(uCervantesRise.zw-uCervantesRise.xy);
   vec2 verge = vec2(dot(riseStart,uphill),dot(riseStart,vec2(-uphill.y,uphill.x)));
@@ -844,7 +1226,15 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   bool foot=verge.x>-.16 && verge.x<3.01 && verge.y> -1.079 && verge.y<.78;
   // The tile apron continues to the planted edge on the east side.
   bool mouth = sg.x>-.35 && sg.x<9.97 && sg.y>-.99 && sg.y<.71;
-  bool entry=verge.x> -2.65 && verge.x<0. && verge.y> -1.08 && verge.y<1.02;
+  // IMG_2196/2327. Wrap the ground around the two rounded step ends,
+  // between the east kerb and the west return, into the .71 m setback.
+  bool stepToe=abs(wp.y)<.001 && verge.x> -2.35 && verge.x< -1.05
+    && verge.y>=1.02 && verge.y<1.30
+    // End on the joint just beyond the 120 mm round. The east kerb
+    // stops 30 mm short of the riser. Keep soil against its straight side.
+    && (verge.y<1.085 || verge.x> -2.315);
+  bool entry=stepToe || (verge.x> -2.65 && verge.x<0. && verge.y> -1.08 && verge.y<1.02
+    && (verge.x> -2.35 || verge.y<.865 || abs(wp.y)>=.001));
   if(foot || mouth || entry) kind=1.;
   vec2 evaAxis = uEva.zw;
   vec2 eve = p-uEva.xy;
@@ -910,7 +1300,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       tileP=vec2(row,across);
       edgeD=min(min(1.082+verge.y,.793-verge.y),min(verge.x+.008,3.07-verge.x));
       apronEdge=1.;
-    } else if(verge.x<0. && verge.x> -5. && verge.y<1.03 && verge.y> -11.1) {
+    } else if(stepToe || (verge.x<0. && verge.x> -5. && verge.y<1.03 && verge.y> -11.1)) {
       // Same grout lines on both arms. Ease the surveyed angle difference
       // into the lane, preserving its old grid outside the junction.
       vec2 phase=vec2(.725-verge.y,verge.x+.30)/.36;
@@ -974,14 +1364,41 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float edge=slab.edge+.006*tooth+.004*(vnoise2(tileP*23.)-.5);
       float aa=max(.001,.54*g_fw);
       float mortar=(1.-smoothstep(.009-aa,.013+aa,edge))*resolved(.084);
+      if (gateRun) {
+        // The longitudinal joints remain distinct when the transverse
+        // joints recede. Filter each estimated 22 mm stripe separately.
+        vec2 dist=min(slab.uv,1.-slab.uv)*pitch;
+        float halfJoint=.011+slab.edge-edge;
+        vec2 cover=clamp(min(vec2(2.*halfJoint),.5*northPixel+halfJoint-dist)/northPixel,0.,1.);
+        cover=mix(cover,vec2(2.*halfJoint/pitch),smoothstep(.25*pitch,.65*pitch,northPixel));
+        mortar=mix(mortar,1.-(1.-cover.x)*(1.-cover.y),1.-smoothstep(8.1,8.75,garden));
+      }
       float rim=1.-smoothstep(.011,.024,edge);
       float splash=smoothstep(.46,.60,wear+.15*tooth+.27*grain);
       float damp=smoothstep(.17,.74,seed+.19*smoothstep(-.48,.12,-grid.y));
       float stain=damp*(.24+.76*splash)*(1.-.64*rim);
       vec3 fired=mix(vec3(.385,.174,.14),vec3(.54,.272,.194),hash21(slab.id+5.2));
       fired*=.78+.40*wear+.15*grain-.43*pitting;
-      fired*=1.-.56*stain-.19*rim;
       vec3 joint=vec3(.61,.568,.493)*(.85+.28*wear+.42*tooth);
+      // IMG_2974 and reverse IMG_3172. Provisional drying marks follow
+      // the east side across joints. The gate and west edge are drier.
+      if (gateRun) {
+        float reach=smoothstep(-.14,.20,garden)*(1.-smoothstep(8.05,8.75,garden))
+          *(1.-smoothstep(.65,.74,abs(northGrid.y)));
+        float drift=vnoise2(northGrid*vec2(1.3,2.6)+3.1)-.5;
+        float grit=(vnoise2(northGrid*37.)-.5)*resolved(.052);
+        float path=(1.-smoothstep(-.23,.24,northGrid.y+.34*drift))
+          *smoothstep(2.15,5.3,garden+1.25*drift);
+        float retained=.47+(wear-.47)*(.25+.75*resolved(.10))
+          +.16*grit+.13*grain+.16*drift+.12*(seed-.5);
+        vec2 poolOffset=slab.uv-.5+vec2(.36*(seed-.5),.44*drift);
+        float broken=smoothstep(.39,.59,retained+.045*path-.29*dot(poolOffset,poolOffset));
+        float trace=(.13+.87*path)*(.09+.91*broken)*(1.-.71*rim);
+        stain=mix(stain,trace,reach);
+        joint*=1.+reach*(.34*grit+.17*drift-.13-.16*path);
+        fired*=1.+reach*(.12*grit-.23*smoothstep(.32,.49,grit));
+      }
+      fired*=1.-.56*stain-.19*rim;
       c=mix(c,mix(fired,joint,mortar),laneFinish);
       rough=mix(rough,mix(.83-.19*stain,.98,mortar),laneFinish);
       float relief=.00076*grain-.0006*pitting-.0012*rim-.0024*mortar;
@@ -1002,7 +1419,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float channel=smoothstep(-2.34,-1.62,verge.x)*(1.-smoothstep(-.32,-.16,verge.x))
         *smoothstep(-1.072,-.79,verge.y)*(1.-smoothstep(.46,.76,verge.y));
       lane=max(lane,.55*channel);
-      vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,flight,course,lane,lanePixel,jr,jh);
+      vec3 jc=junctionClay(tileP-seedOffset,pitch,gardenApron,flight,course,lane,lanePixel,drainPixel,jr,jh);
       // IMG_2342. Irregular darker patches remain near the lawn.
       // Keep the aggregate border, covers and channel independent.
       float runoff=smoothstep(-.31,.25,sg.x)*(1.-smoothstep(1.18,2.04,sg.x))
@@ -1028,6 +1445,29 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
         jc*=1.-darken*vec3(.87,1.,.97);
         jr*=1.-.13*darken;
       }
+      // IMG_2539/2540. Provisional pinholes on the approach faces.
+      // Subtract neighbouring samples to avoid adding broad colour wash.
+      if (wp.y<.05 && verge.x> -5. && verge.x< -1.13 && abs(verge.y)<.84 && g_fw<.0204) {
+        float reach=smoothstep(-5.,-4.06,verge.x)*(1.-smoothstep(-1.57,-1.13,verge.x))
+          *(1.-smoothstep(.60,.84,abs(verge.y)));
+        Tile face=tileLattice(tileP-seedOffset,vec2(pitch),0.);
+        // Clear the irregular mortar edge and its filtered fringe.
+        float inside=smoothstep(.015+.56*g_fw,.027+g_fw,face.edge);
+        float grain=vnoise2(p*84.)-vnoise2(p*84.+vec2(.81,.67));
+        float pit=smoothstep(.20,.40,-grain);
+        float detail=.17*grain-.145*pit;
+        // Close up, break the dark streaks into separate fired-clay pits.
+        // Estimate a 4 mm opening, centred near each negative noise peak.
+        if (g_fw<.0072) {
+          vec2 cell=p*84.+vec2(.31,.17);
+          vec2 offset=fract(cell)-.5-.20*(hash22(floor(cell))-.5);
+          float blur=clamp(42.*g_fw,.09,.21);
+          float hole=1.-smoothstep(.17-blur,.17+blur,length(offset));
+          float fine=.055*grain-.235*hole*smoothstep(.10,.33,-grain);
+          detail=mix(fine,detail,smoothstep(.0038,.0072,g_fw));
+        }
+        jc*=1.+reach*inside*resolved(.034)*detail;
+      }
       c=mix(c,jc,localFinish);
       rough=mix(rough,jr,localFinish);
       h=mix(h,jh,localFinish);
@@ -1051,13 +1491,65 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     float margin = west ? ${gl(cervantes.aggregate)} : 0.115;
     float edge = 1.0 - smoothstep(margin - g_fw, margin + 0.005 + g_fw, edgeD);
     float border = edge * smoothstep(-0.01,0.025,apronEdge);
+    // IMG_2196/2287. The last joint is at .725 m across, but cut
+    // cotto continues to the .960 m riser and adjoining planters.
+    // Stop on the existing cross joints, clear of the drain seating.
+    if (abs(wp.y)<.001 && verge.x> -3.20 && verge.x< -.28
+        && verge.y>.52 && (verge.y<1.02 || stepToe)) {
+      float aa=clamp(.5*drainPixel.x,.007,.017);
+      float cut=smoothstep(-3.182-aa,-3.182+aa,verge.x)
+               *(1.-smoothstep(-.30-aa,-.30+aa,verge.x));
+      border*=1.-cut*smoothstep(.52,.61,verge.y);
+    }
     float grit = mix(0.5, vnoise2(p * 165.0),resolved(0.013));
+    if (gateRun) {
+      // Flush grey pebble strip. Keep its edge on the third full column
+      // even at grazing angles. Fine stone fades before the binder.
+      float blend=1.-smoothstep(8.1,8.75,garden);
+      float strip=clamp(.5+(abs(northGrid.y)-.63)/northPixel.y,0.,1.);
+      border=mix(border,strip,max(blend,smoothstep(.70,.75,abs(northGrid.y))));
+      float chips=(vnoise2(p*83.)-.5)*resolved(.023);
+      float binder=(vnoise2(p*13.)-.5)*resolved(.14);
+      grit+=blend*(.94*chips+.35*binder);
+    }
+    // IMG_3173, 2517 and 2459. The grey stone continues across the
+    // apron. Follow the actual stair toe and both projecting plinths
+    // rather than widening the strip over the cut clay. Widths estimated.
+    if (abs(wp.y)<.001 && northGrid.x>20.099 && northGrid.x<23.702
+        && northGrid.y>.56 && northGrid.y<1.44) {
+      vec2 hall = p-uRectA[0].xy;
+      vec2 hallAxis = uRectA[0].zw;
+      float along = dot(hall,hallAxis);
+      float lateral = abs(dot(hall,vec2(-hallAxis.y,hallAxis.x)));
+      // The binder follows straight cuts at the projecting corners.
+      float pier = .17-max(-.32-along,1.535-lateral);
+      float tip = min(northGrid.y-.63,lateral-1.65);
+      float reach = max(max(pier,tip),along+.22);
+      float aa = clamp(.5*max(northPixel.x,northPixel.y),.003,.028);
+      // Ease both the edge filter and the grain into the lane margin
+      // beyond the cut tiles. Keep the full width against the plinth.
+      float fade = smoothstep(20.099,20.23,northGrid.x)*(1.-smoothstep(23.62,23.702,northGrid.x));
+      border = mix(border,max(border,smoothstep(-aa,aa,reach)),fade);
+      grit += fade*(.76*(vnoise2(p*83.)-.5)*resolved(.023)
+                  + .30*(vnoise2(p*13.)-.5)*resolved(.14));
+    }
     if(west) {
       float stone=mix(.5,vnoise2(p*96.),resolved(.019));
       grit=.62*stone+.38*grit;
       c=mix(c,vec3(.39,.365,.33)*(.48+1.04*grit),border);
     } else c = mix(c, vec3(0.295,0.282,0.255) * (0.7 + 0.6 * grit),border);
     h = mix(h, (grit - 0.5) * 0.003,border);
+    // IMG_2464/2540. Dry, weathered approach tiles. The roughness
+    // estimate fades out before the channel and across the margins.
+    if (wp.y<.05 && verge.x> -8.8 && verge.x< -2.18 && abs(verge.y)<.95) {
+      float clayWear = smoothstep(-8.8,-6.2,verge.x)*(1.-smoothstep(-3.35,-2.18,verge.x))
+        *(1.-smoothstep(.74,.95,abs(verge.y)));
+      // Let the firing variation converge at joints and in the distance.
+      Tile slab = tileLattice(tileP,vec2(pitch),0.);
+      float detail = resolved(.32)*smoothstep(.004,.016+g_fw,slab.edge);
+      float dry = .75+.105*mix(.5,hash21(slab.id+31.27),detail);
+      rough += clayWear*max(0.,dry-rough);
+    }
     rough = mix(rough - 0.08,0.94,border);
     float damp = (1.0 - smoothstep(0.0, 0.16, edgeD)) * smoothstep(0.35, 0.65, fbm2(p * 1.5));
     c *= 1.0 - 0.3 * damp;
@@ -1079,6 +1571,10 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       if (tileP.x < pitch) g_elenaClay=1.-surround;
       float contact = 1.-smoothstep(0.,.035,min(verge.y-.02,.78-verge.y));
       vec3 aggregate=vec3(.51,.46,.38)*(1.+.26*weather+.61*gravel+.54*chip);
+      // IMG_2265/2286. Darker aggregate along the planter side.
+      // Blend the first few centimetres into the original stone nose.
+      float exposed=smoothstep(.0,.06,tileP.x)*smoothstep(.57,.69,verge.y);
+      aggregate*=1.-exposed*(.24-.34*weather);
       c=mix(c,aggregate*(1.-.16*contact),surround);
       h=mix(h,.00036*chip+.00054*gravel,surround);
       rough=mix(rough,.91,surround);
@@ -1138,29 +1634,150 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       }
     }
   } else if (kind > 2.5 && kind < 3.5) {
-    // large-format tumbled travertine (60 x 40 cm, staggered): per-slab tone, banded veins, pores, crisp dark joints
-    Tile t = tileLattice(p, vec2(0.6, 0.4), 0.5);
-    float id = hash21(t.id + 4.0);
-    float id2 = hash21(t.id + 19.0);
-    float band = fbm2(vec2(p.x * 1.2 + id * 9.0, p.y * 7.0 + id2 * 5.0));
-    float vein = smoothstep(0.035, 0.0, abs(band - 0.5));
-    vec3 warm = mix(vec3(0.86, 0.76, 0.6), vec3(0.93, 0.86, 0.72), id);
-    c = warm * (0.9 + 0.16 * id2) * (0.92 + 0.14 * fbm2(p * 2.5 + id * 5.0));
-    c = mix(c, vec3(0.74, 0.62, 0.46), vein * 0.35 * resolved(0.03));
-    float pit = smoothstep(0.72, 0.8, vnoise2(p * 38.0 + id * 3.0)) * resolved(0.025);
-    c *= 1.0 - pit * 0.22;
-    float edgeDirt = 1.0 - smoothstep(0.0, 0.05, t.edge);
-    c *= 1.0 - 0.1 * edgeDirt;
-    float gw = max(g_fw, 0.001);
-    float grout = (1.0 - smoothstep(0.003 - gw * 0.5, 0.0065 + gw, t.edge)) * mix(0.45, 1.0, resolved(0.01));
-    c = mix(c, vec3(0.36, 0.31, 0.25), grout);
-    rough = mix(0.7 - 0.12 * id, 0.95, grout);
-    // lippage, raking-light pores and a soft tumbled surface
-    h = (-grout * 0.005 - pit * 0.0012) * resolved(0.01) + fbm2(p * 6.0 + id) * 0.0022 + (id2 - 0.5) * 0.0015 * (1.0 - grout) + vnoise2(p * 90.0) * 0.0004 * resolved(0.015);
+    // IMG_2204/2205. A broad buff apron with thin, irregular joints.
+    // Retain the legacy stagger as a provisional module. Bleaching and
+    // splash deposits span slabs, with only occasional dark open seams.
+    if (!middle && plan.g > .5) {
+      vec2 q = p-vec2(-176.66,20.09);
+      Tile slab = tileLattice(p,vec2(.6,.4),.5);
+      float stone = hash21(slab.id+17.);
+      float cloud = fbm2(mat2(1.2,.37,-.5,1.8)*q);
+      float wash = fbm2(mat2(4.,-1.,3.,7.)*q+1.4*cloud);
+      float mineral = (vnoise2(q*36.+wash)-.5)*resolved(.032);
+      float grain = (vnoise2(q*94.+cloud)-.5)*resolved(.014);
+      float stain = smoothstep(.46,.83,.57*cloud+.43*wash+.30*mineral+.15*grain);
+      float pit = smoothstep(.23,.48,mineral+.47*grain);
+      // Filter narrow mortar to its average coverage at grazing angles.
+      float px = max(.001,g_fw);
+      float joint = (1.-smoothstep(.0004,.0016+.63*px,slab.edge))*min(1.,.003/px);
+      float openJoint = smoothstep(.50,.79,wash+.22*mineral);
+      c = mix(vec3(.88,.79,.645),vec3(.646,.501,.338),stain);
+      c *= .94+.05*stone+.065*cloud+.098*mineral+.117*grain-.19*pit;
+      // Occasional long, fine course lines are legible across the bay
+      // in IMG_2205. Estimated pitch follows alternate legacy rows.
+      float line = abs(mod(p.y+.40,.80)-.40);
+      float seam = (1.-smoothstep(.0008,.002+.60*px,line))*min(1.,.006/px);
+      joint = max(joint,seam);
+      c *= 1.-joint*(.25+.37*openJoint);
+      // Estimated loss of diffuse sky at the ladder flanges and beneath
+      // the recessed toe on o4. Direct shadows still use the shadow map.
+      vec2 sockets[4] = vec2[4](${sockets});
+      float radius = 1.;
+      for (int i=0;i<4;i++) radius = min(radius,length(p-sockets[i]));
+      vec2 localPump = p-vec2(-171.28,19.6);
+      float turn = radians(40.1);
+      vec2 axis = vec2(cos(turn),sin(turn));
+      vec2 box = abs(mat2(axis,vec2(-axis.y,axis.x))*localPump)-vec2(.535,.435);
+      float toe = length(max(box,vec2(0.)));
+      s.ao *= (.61+.39*smoothstep(.064,.109,radius))*(.34+.66*smoothstep(0.,.14,toe));
+      rough = .65+.15*stain+.08*pit+.04*joint;
+      h = .0015*wash+.00055*grain+.0008*mineral-.0011*pit-.0013*joint;
+    } else {
+      // large-format tumbled travertine (60 x 40 cm, staggered): per-slab tone, banded veins, pores, crisp dark joints
+      Tile t = tileLattice(p, vec2(0.6, 0.4), 0.5);
+      float id = hash21(t.id + 4.0);
+      float id2 = hash21(t.id + 19.0);
+      float band = fbm2(vec2(p.x * 1.2 + id * 9.0, p.y * 7.0 + id2 * 5.0));
+      float vein = smoothstep(0.035, 0.0, abs(band - 0.5));
+      vec3 warm = mix(vec3(0.86, 0.76, 0.6), vec3(0.93, 0.86, 0.72), id);
+      c = warm * (0.9 + 0.16 * id2) * (0.92 + 0.14 * fbm2(p * 2.5 + id * 5.0));
+      c = mix(c, vec3(0.74, 0.62, 0.46), vein * 0.35 * resolved(0.03));
+      float pit = smoothstep(0.72, 0.8, vnoise2(p * 38.0 + id * 3.0)) * resolved(0.025);
+      c *= 1.0 - pit * 0.22;
+      float edgeDirt = 1.0 - smoothstep(0.0, 0.05, t.edge);
+      c *= 1.0 - 0.1 * edgeDirt;
+      float gw = max(g_fw, 0.001);
+      float grout = (1.0 - smoothstep(0.003 - gw * 0.5, 0.0065 + gw, t.edge)) * mix(0.45, 1.0, resolved(0.01));
+      c = mix(c, vec3(0.36, 0.31, 0.25), grout);
+      rough = mix(0.7 - 0.12 * id, 0.95, grout);
+      // lippage, raking-light pores and a soft tumbled surface
+      h = (-grout * 0.005 - pit * 0.0012) * resolved(0.01) + fbm2(p * 6.0 + id) * 0.0022 + (id2 - 0.5) * 0.0015 * (1.0 - grout) + vnoise2(p * 90.0) * 0.0004 * resolved(0.015);
+    }
   } else if (kind > 4.5) {
-    c = brokenStone(p, g_fw, rough, h);
+    // IMG_3169/3170. Match the overlapping apron exactly where it
+    // flares towards the patio. Fade back before the pool path fork.
+    float apron = abs(wp.y)<.001 ? smoothstep(.14,.28,-garden)
+      *(1.-smoothstep(7.45,8.43,-garden))*(1.-smoothstep(1.95,2.75,abs(gateSide))) : 0.;
+    if (apron>0.) {
+      c=gateStone(p,g_fw,0.,rough,h);
+      if (apron<1.) {
+        float r0,h0;
+        vec3 original=brokenStone(p,g_fw,r0,h0);
+        c=mix(original,c,apron);
+        rough=mix(r0,rough,apron);
+        h=mix(h0,h,apron);
+      }
+    } else c=brokenStone(p,g_fw,rough,h);
   } else if (kind > 3.5) {
     c = lawn(p, rough, h);
+    // IMG_3169 and 2205. The same short lawn surrounds the pump and
+    // continues towards the yucca. Blend across the old deck rectangle.
+    // Avoid the generic orthogonal blade grid and straight mowing stripes.
+    vec2 lawnOffset = abs(p-vec2(-169.,20.));
+    float gardenTurf = (1.-smoothstep(10.,14.,lawnOffset.x))*(1.-smoothstep(8.,11.,lawnOffset.y));
+    // IMG_2204 and 2206. Continue the same mixed straw and short
+    // turf around the western crescent. The old falloff left straight
+    // mowing stripes across its narrow strip. This only shades existing
+    // lawn pixels. Keep the floor, mulch and path boundaries unchanged.
+    float westTurf = smoothstep(-191.,-188.,p.x)*(1.-smoothstep(-179.,-178.,p.x))
+      *smoothstep(9.,12.,p.y)*(1.-smoothstep(26.,28.,p.y));
+    gardenTurf = max(gardenTurf,westTurf);
+    if (gardenTurf>0. && abs(wp.y)<.001) {
+      // Rotate the scales independently. Attenuate fine detail in distant
+      // or grazing views using the ground footprint computed before branching.
+      vec2 field = p-vec2(-169.,20.);
+      float dry = fbm2(field*1.36+5.);
+      float clump = (vnoise2(mat2(5.,-4.,3.,6.)*field+dry)-.5)
+        *(1.-smoothstep(.06,.15,g_fw));
+      float shoot = (vnoise2(mat2(19.,12.,-14.,29.)*field+clump)-.5)
+        *(1.-smoothstep(.014,.034,g_fw));
+      float tip = (vnoise2(mat2(44.,-38.,51.,36.)*field+shoot)-.5)
+        *(1.-smoothstep(.006,.016,g_fw));
+      // Inverse of the recorded hatch plan rotation. The width of the
+      // trampled fringe (roughly 4–13 cm) is provisional, as is the straw.
+      vec2 q = p-vec2(${hatch.at.map(gl).join(",")});
+      vec2 cs = vec2(${gl(Math.cos(angle))},${gl(Math.sin(angle))});
+      vec2 d = abs(mat2(cs,vec2(-cs.y,cs.x))*q)-.5*vec2(${hatch.size.map(gl).join(",")});
+      float border = min(length(max(d,vec2(0.))),max(0.,clayEdge-.36));
+      float wear = 1.-smoothstep(.005,.09+.09*clump+.05*shoot,border);
+      // Keep the straw in small groups. The photographed garden has
+      // blades interleaved with dry tips rather than broad bare patches.
+      float straw = .56*smoothstep(.29,.82,dry+.16*clump+.31*shoot+.22*tip);
+      float fibre = (vnoise2(mat2(109.,-52.,33.,76.)*field+tip)-.5)
+        *(1.-smoothstep(.003,.009,g_fw));
+      vec3 turf = mix(vec3(.096,.182,.053),vec3(.316,.278,.125),straw);
+      turf = mix(turf,vec3(.271,.201,.119),.72*wear);
+      turf *= max(.35,1.+.22*clump+.58*shoot+.76*tip+.86*fibre);
+      // IMG_3169. Short interleaved straw around the eastern hatch.
+      // Use projected blade spacing across each axis so angled views
+      // retain fine detail along the nearer axis without distance crawl.
+      float pump = 1.-smoothstep(1.6,3.4,length(field));
+      float across = (vnoise2(mat2(103.,26.,-38.,48.)*field+shoot)-.5)
+        *(1.-smoothstep(.54,1.1,max(103.*tuftPixel.x+38.*tuftPixel.y,26.*tuftPixel.x+48.*tuftPixel.y)));
+      float along = (vnoise2(mat2(42.,-59.,27.,115.)*field+shoot)-.5)
+        *(1.-smoothstep(.54,1.1,max(42.*tuftPixel.x+27.*tuftPixel.y,59.*tuftPixel.x+115.*tuftPixel.y)));
+      float stems = .64*across+.56*along;
+      vec3 cut = mix(vec3(.138,.184,.075),vec3(.335,.29,.148),
+        clamp(.15+straw+.51*stems+.42*wear,0.,1.));
+      cut *= max(.29,1.+.16*clump+.27*shoot+.52*tip+.65*fibre+1.06*stems);
+      turf = mix(turf,cut,pump);
+      // IMG_2206. Resolve short crossed tufts on the western crescent.
+      // Retain broad colour variation at grazing angles.
+      if(westTurf>0.) {
+        float blade = (vnoise2(mat2(17.,-6.,7.,23.)*field+clump)-.5)
+          *(1.-smoothstep(.49,1.11,max(17.*tuftPixel.x+7.*tuftPixel.y,6.*tuftPixel.x+23.*tuftPixel.y)));
+        float tuft = (vnoise2(mat2(9.,13.,-11.,7.)*field+.31*blade)-.5)
+          *(1.-smoothstep(.50,1.10,max(9.*tuftPixel.x+11.*tuftPixel.y,13.*tuftPixel.x+7.*tuftPixel.y)));
+        turf *= max(.45,1.+westTurf*(.66*blade+.53*tuft+.67*stems));
+      }
+      // Pale, threadbare tufts meet the limestone. Estimated wear
+      // remains within a hand span and breaks up in sheltered patches.
+      float foot = westWear*(1.-smoothstep(.015,.16+.11*clump,abs(westDistance)));
+      turf = mix(turf,vec3(.345,.278,.141)*(.91+.47*shoot+.32*tip),
+        foot*smoothstep(.17,.72,dry+.39*clump+.15*shoot));
+      c = mix(c,turf,gardenTurf);
+      h = mix(h,.002+.003*clump+.003*shoot+.002*tip-.002*wear,gardenTurf);
+    }
   } else {
     float n = fbm2(p * 3.5);
     // bark-mulched bed with low green moss and fallen leaves, never a black void
@@ -1222,6 +1839,62 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       c = mix(c, lcol, leafm); rough = mix(rough, 0.85, leafm); glaze *= 1.0 - leafm; h += leafm * 0.0008;
     }
   }
+  // IMG_3169/3170. Short, unevenly cut turf reaches across the last
+  // few centimetres of limestone. Keep this a surface finish on the
+  // gate approach. Leave the path geometry and the pool edge alone.
+  float joint=clayEdge-.36;
+  bool fringe=kind>4.5 && abs(joint)<.14 && (gateSide<-.7 || garden< -5.55)
+    && abs(northGrid.y)>.94 && abs(northGrid.y)<1.26 && northGrid.x>1.3;
+  if (abs(wp.y)<.001 && (kind==4. || fringe) && garden<-.14 && garden> -12.1
+      && gateSide> -7.4 && gateSide<18. && p.x> -183.) {
+    float reach=smoothstep(.14,.65,-garden)*(1.-smoothstep(9.5,12.1,-garden))
+      *smoothstep(-7.4,-4.2,gateSide)*(1.-smoothstep(13.,18.,gateSide))*smoothstep(-183.,-179.,p.x);
+    vec2 field=northGrid;
+    float group=vnoise2(field*vec2(3.4,4.7))-.5;
+    float cut=gateTuft(field,mat2(14.,-6.,7.,23.),grassDx,grassDy);
+    field+=.012*vec2(group,cut);
+    float blade=gateTuft(field,mat2(34.,14.,-29.,112.),grassDx,grassDy);
+    float tip=gateTuft(field,mat2(61.,-39.,46.,138.),grassDx,grassDy);
+    float fibre=gateTuft(field,mat2(96.,58.,-95.,86.),grassDx,grassDy);
+    float stems=.53*blade+.65*tip+.78*fibre;
+    // Irregular, dusty roots at the edge. Break the silhouette on
+    // two scales while retaining a narrow contact below the tips.
+    float overhang=max(.002,.035+.071*group+.059*cut+.040*stems);
+    float span=clamp(.52*northPixel.y,.003,.026);
+    float d=joint+overhang;
+    float cover=fringe ? smoothstep(-span,span,d) : 1.;
+    float edge=1.-smoothstep(.006,.071+.055*cut,d);
+    float dry=clamp(.16+.18*group+.13*cut+.28*stems+.26*edge,.01,.86);
+    vec3 turf=mix(vec3(.088,.148,.045),vec3(.323,.286,.147),dry);
+    turf=mix(turf,vec3(.189,.132,.074),.53*edge);
+    turf*=clamp(1.+.13*group+.25*cut+.84*stems,.32,2.08);
+    float contact=1.-smoothstep(.002,.026+span,abs(d));
+    s.ao*=1.-.32*reach*contact;
+    c=mix(c,turf,reach*cover);
+    h=mix(h,.0022+.0011*cut+.002*stems-.0016*edge,reach*cover);
+  }
+  // IMG_3169 and 3170. Occlude indirect light beneath the leaning yucca
+  // and the two runs of flowers in gateBorder. Estimated contact radii
+  // in GATE metres, continuous across the lawn and broken stone.
+  if (abs(wp.y)<.001 && kind>3.5 && garden< -4.8 && garden> -9.2 && gateSide>1. && gateSide<3.9) {
+    vec2 q=vec2(-garden,gateSide);
+    float foot=length(q-vec2(7.55,1.72));
+    float row=length(q-vec2(clamp(q.x,5.36,6.94),1.66));
+    float rear=length(q-vec2(clamp(q.x,7.89,8.29),1.66));
+    float flowers=1.-smoothstep(.10,.49,min(row,rear));
+    float bin=1.-smoothstep(.083,.42,length(q-vec2(8.34,1.78)));
+    float flank=length(q-vec2(clamp(q.x,7.22,8.33),clamp(q.y,2.20,3.09)));
+    float border=1.-smoothstep(.06,.49,flank);
+    s.ao*=1.-max(max(.62*flowers,.79*(1.-smoothstep(.20,.58,foot))),max(.8*bin,.68*border));
+  }
+  if (planterToe<.32) {
+    // Match the turn of addGateBed and its continuation on southApron.
+    float grit=vnoise2(p*31.);
+    float dust=(1.-smoothstep(.008,.04+.052*grit,planterToe))*(.43+.47*grit);
+    s.ao*=(.51+.49*smoothstep(.0,.064,planterToe))*(.76+.24*smoothstep(.0,.29,planterToe));
+    c*=1.-dust*vec3(.38,.44,.52);
+    rough=mix(rough,.98,dust);
+  }
   // IMG_2713: the pale edge meets broken stone and grass on a curve.
   // Fade across filtered atlas texels instead of thresholding two bump maps.
   float seam = smoothstep(0.26,0.5,plan.g) * (1.0-smoothstep(0.5,0.94,plan.g));
@@ -1249,6 +1922,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
 
 /** Terracotta treads (risers and nosings are painted white). */
 export function terracotta(key = "terracotta"): THREE.MeshStandardMaterial {
+  const runs = garden.steps.map(({front,back,width,top}) =>
+    `vec4(${[front,back,width,top].map(gl).join(",")})`);
   return pilotMaterial({
     key,
     surface: TERRACOTTA_GLSL + /* glsl */ `
@@ -1263,6 +1938,42 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if (abs(wn.y) > 0.7 && local.x > 1.5 && local.x < 5.6 && abs(local.y) < 2.85) q = local;
   if (tread) q = local * vec2(0.96,1.0);
   g_fw = pfwidth(q);
+  // IMG_2327/2196. Physical quarry tiles and recessed mortar on the
+  // private steps. Only these pieces carry the negative clay seed.
+  // Keep the choice constant across each primitive. Derivative helpers
+  // outside the edge must use the same bump field as covered samples.
+  if (vPSeed < 0.) {
+    vec2 d = wp.xz-vec2(${garden.origin.map(gl).join(",")});
+    vec2 along = vec2(${garden.along.map(gl).join(",")});
+    float a = dot(d,along), c = dot(d,vec2(-along.y,along.x));
+    float course = floor(wp.y/${gl(garden.steps[0].top)}+.5);
+    vec4 run = course<1.5 ? ${runs[0]} : (course<2.5 ? ${runs[1]} : ${runs[2]});
+    float depth = run.w-wp.y;
+    // Centre the tone changes inside the 4 mm gaps. The scribed
+    // corner continues the first tile of the lower back row.
+    float count = floor(run.z/${gl(garden.tile)}+.5);
+    float column = clamp(floor((a+.5*run.z+.002)*count/run.z),0.,count-1.);
+    float joint = .5*(run.x+run.y)-.002;
+    float row = step(joint,c);
+    float kiln = hash21(vec2(column,2.*course+row)+17.32);
+    vec3 body = vec3(a,wp.y,c);
+    float wear = (vnoise(body*26.)-.5)*resolved(.060);
+    float sand = vnoise(body*117.)-.5;
+    float grain = sand*resolved(.016);
+    float pits = smoothstep(.31,.45,sand)*resolved(.016);
+    vec3 red = mix(vec3(.456,.142,.101),vec3(.526,.174,.119),kiln);
+    s.albedo = red*(1.+.085*wear+.10*grain-.14*pits-.09*smoothstep(.003,.020,depth));
+    // IMG_2327. A millimetre of muted clay either side of the
+    // four-millimetre cross joint. Integrate over the pixel footprint
+    // to retain a quiet seam as the tread foreshortens.
+    float span = max(g_fw,.001);
+    float offset = abs(c-joint);
+    float area = clamp((.003-offset)/span+.5,0.,1.)-clamp((-.003-offset)/span+.5,0.,1.);
+    s.albedo *= 1.-.14*area;
+    s.height = .00028*wear+.00018*grain-.00016*pits;
+    s.rough = .84+.06*wear+.05*grain;
+    return s;
+  }
   s.albedo = terracottaTile(q, 0.24, 3.0, r, h);
   if (tread) s.albedo *= vec3(0.78,0.58,0.54);
   s.rough = r; s.height = h;
@@ -1278,12 +1989,27 @@ export function rubberRamp(): THREE.MeshStandardMaterial {
     surface: /* glsl */ `
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
-  vec2 f = fract(wp.xz / 0.03) - 0.5;
-  float stud = smoothstep(0.32, 0.22, length(f));
-  float dust = fbm2(wp.xz * 6.0);
-  s.albedo = mix(vec3(0.5, 0.045, 0.03), vec3(0.45, 0.2, 0.15), (1.0 - stud) * dust * 0.35);
-  s.rough = 0.8 - stud * 0.15;
-  s.height = stud * 0.0025;
+  // IMG_2459 and 2518. Rows follow the incline, with a slightly
+  // burnished crown and a dusty red web between the studs. Estimated
+  // pitch and sheet joins. Keep the vertical leading lip solid.
+  vec2 rel = wp.xz - vec2(${gl(WALK.ox)},${gl(WALK.oz)});
+  vec2 axis = vec2(${gl(WALK.ax)},${gl(WALK.az)});
+  vec2 p = vec2(dot(rel,axis),dot(rel,vec2(-axis.y,axis.x))-${gl(walkway.level.rampAcross[0])});
+  vec2 sheet = p/vec2(${gl(walkway.level.rampLength)},${gl(WALK_HW-walkway.level.rampAcross[0])});
+  vec2 grid = sheet*vec2(60.,54.);
+  float fw = max(length(dFdx(grid)),length(dFdy(grid)));
+  float fade = (1.-smoothstep(.22,.76,fw))*smoothstep(.4,.9,wn.y);
+  float radius = length(fract(grid)-.5);
+  float rim = .06+min(.19,.38*fw);
+  float stud = 1.-smoothstep(.33-rim,.33+rim,radius);
+  vec2 cut = abs(fract(sheet*vec2(4.,3.)+.5)-.5)*vec2(15.,18.);
+  float joint = (1.-smoothstep(.04,.105+.4*fw,min(cut.x,cut.y)))*fade;
+  float dust = fbm2(p*6.);
+  float wear = (dust-.46)*.48+.1*(vnoise2(p*24.)-.5);
+  float top = mix(.34,stud,fade);
+  s.albedo = mix(vec3(.217,.061,.060),vec3(.32,.094,.098),top)*(1.+wear-.26*joint);
+  s.rough = .87-.2*top;
+  s.height = (.00185*stud-.00058*radius)*fade-.00065*joint;
   return s;
 }`,
   });
@@ -1330,6 +2056,43 @@ export function timber(tone = new THREE.Color(0.28, 0.14, 0.07), key = "timber")
 uniform vec3 uTone;
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
+  // IMG_2692 and 2537. Cut the four grille leaves along the grain.
+  // The joints use face UVs, but each length of wood has its own figure.
+  float piece = abs(vPSeed);
+  if (piece > 1.5 && piece < 9.5) {
+    bool panel = piece > 3.5;
+    vec2 axis = uCoverA[0].zw;
+    vec2 offset = wp.xz - uCoverA[0].xy;
+    float side = dot(offset,vec2(-axis.y,axis.x));
+    float run = dot(offset,axis);
+    vec2 cut = vec2(run,wp.y);
+    if (piece > 2.5 && !panel) cut = cut.yx;
+    float px = pfwidth(cut);
+    cut.x += .32*side;
+    cut += vec2(1.23,.47)*piece;
+    float curl = vnoise2(cut*vec2(12.,2.8))-.5;
+    cut.x += .012*curl;
+    float grain = vnoise2(cut*vec2(88.,4.5))-.5;
+    float pores = (vnoise2(cut*vec2(420.,28.))-.5)*(1.-smoothstep(.0008,.003,px));
+    float figure = .32*curl + .36*grain*(1.-smoothstep(.004,.015,px)) + .43*pores;
+    // Provisional chestnut stain, darker in the inset and less polished
+    // close to the threshold. Keep the deeper tone on the NW leaf.
+    float foot = 1.-smoothstep(.02,.30,wp.y-${gl(WALK_FLOOR + THRESHOLD)});
+    vec3 stain = uTone*vec3(.31,.245,.205) + vec3(.017,.005,.002);
+    s.albedo = stain*(1.+figure+.045*foot);
+    s.rough = .46-.14*figure+.07*foot;
+    s.clear = .21-.08*foot;
+    s.ccRough = .34;
+    s.height = .00030*figure;
+    if (panel) {
+      float y = wp.y-${gl(WALK_FLOOR + THRESHOLD)};
+      float end = y < .86 ? min(y-.10,.82-y) : min(y-.90,1.90-y);
+      float edge = min(uv.x,.106-uv.x);
+      s.ao = mix(.45,1.,smoothstep(.004,.030,end))*mix(.63,1.,smoothstep(.001,.009,edge));
+      s.albedo *= .83;
+    }
+    return s;
+  }
   vec2 q = uv;
   float grain = fbm2(vec2(q.x * 60.0, q.y * 2.5) + vPSeed * 31.0);
   float rings = sin(q.x * 140.0 + grain * 9.0) * 0.5 + 0.5;
@@ -1345,7 +2108,30 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     * (1.-smoothstep(2.45,2.7,wp.y));
   c = mix(c, c * .34 + vec3(.036,.012,.005),door);
   s.albedo = c;
-  // Only the north-west Elena inset boards carry a negative height seed.
+  // IMG_2206. Dark stained west shutters and the shadowed recess
+  // glimpsed through each louvre. Preserve the other timber finishes.
+  if (vPSeed>9.5 && vPSeed<11.5) {
+    s.albedo *= vec3(.48,.42,.44);
+    if (vPSeed>10.5) s.ao=.36;
+  }
+  // IMG_3167 and 3169. The patio shutters have a cooler, dark brown
+  // finish. A separate seed marks the shadow inside each louvre bank.
+  if (vPSeed>11.5 && vPSeed<13.5) {
+    s.albedo = c*vec3(.37,.56,.94) + .009*grain;
+    if (vPSeed>12.5) s.ao=.32;
+  }
+  // IMG_3169. The recessed top of each tilted blade is shaded by its
+  // neighbour. Use the metric slat UV so the shadow follows the leaf.
+  if (vPSeed>13.5 && vPSeed<14.5) {
+    float edge = smoothstep(.022,.058,uv.y);
+    s.albedo = c*vec3(.44,.69,1.12) + .014*grain;
+    s.ao = 1.-.76*edge;
+  }
+  // The small private door is a lighter, weathered chestnut stain.
+  if (vPSeed>14.5 && vPSeed<15.5) {
+    s.albedo = c*vec3(1.22,1.36,1.64);
+  }
+  // The garden door still encodes its inset board heights as negative seeds.
   // Vertical UVs start at the absolute base height. The channels between
   // boards catch less light than the surrounding stile and rail edges.
   if (vPSeed < 0.) {
@@ -1376,8 +2162,34 @@ export function iron(colour: THREE.Color, key: string): THREE.MeshStandardMateri
 uniform vec3 uIron;
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
+  ${key === "ironBlack" ? `
+  // IMG_3170. Only the two covers and grate use these seeds. Filter the
+  // raised checker pattern before it falls below a pixel in the lane.
+  if (vPSeed < -3169.5) {
+    vec2 d = vec2(uv.x+uv.y,uv.x-uv.y)*31.;
+    float px = max(fwidth(d.x),fwidth(d.y));
+    vec2 cell = abs(fract(d)-.5);
+    float rib = (1.-smoothstep(.12,.21,min(cell.x,cell.y))) * (1.-smoothstep(.32,.95,px));
+    float patina = vnoise2(uv*83.);
+    vec3 casting = vPSeed < -3170.5 ? vec3(.18,.23,.26) : vec3(.082,.091,.097);
+    s.albedo = casting*(.78+.46*patina+.17*rib);
+    s.height = .00062*rib+.00016*patina;
+    s.rough = .76-.15*rib;
+    return s;
+  }` : ""}
   float n = fbm3(wp * 7.0);
-  float chip = smoothstep(0.68, 0.74, fbm3(wp * 23.0 + 3.0));
+  float wear = fbm3(wp * 23.0 + 3.0);
+  // IMG_2522, 2537, 2692. Only the small Elena grille rods carry
+  // this UV marker. Provisional rubbed green paint and dull bare metal.
+  if (uv.x < -511.5) {
+    float scuff = smoothstep(.61,.83,wear);
+    vec3 paint = mix(uIron,vec3(.026,.056,.045),.46);
+    s.albedo = mix(paint*(.76+.51*n),vec3(.062,.065,.054),.52*scuff);
+    s.rough = .53+.16*scuff;
+    s.height = .00018*n-.00009*scuff;
+    return s;
+  }
+  float chip = smoothstep(0.68, 0.74, wear);
   vec3 c = uIron * (0.8 + 0.4 * n);
   c = mix(c, vec3(0.16, 0.07, 0.035), chip);
   s.albedo = c;
@@ -1458,6 +2270,25 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.albedo = vec3(1.0) * (0.86 + 0.22 * vnoise2(uv * 6.0 + vPSeed * 40.0)) * (1.0 + vein);
   s.rough = uLeafRough;
   s.trans = 0.75;
+  s.height = vein * 0.0004;
+  ${key === "leaves" ? `
+  // IMG_3170. Gloss along the turned leaf edge, shadow on either
+  // side of the fold and mottled tips on the gate and terrace hedges.
+  if (wp.x< -158. && wp.x> -175. && wp.z>15. && wp.z<36. && wp.y<4.) {
+    float curl=abs(uv.x-.5);
+    float glint=smoothstep(.24,.48,curl)*max(.0,wn.y+.22);
+    float dotting=vnoise(wp*vec3(33.,42.,33.));
+    float fold=smoothstep(.025,.16,curl)*(1.-smoothstep(.16,.42,curl));
+    float tip=smoothstep(.33,.98,uv.y);
+    s.albedo*=vec3(1.04,.96,1.07)*max(.36,.72+.57*dotting+.22*tip-.21*fold+.25*glint);
+    s.rough=clamp(uLeafRough-.15*glint-.09*tip,.29,.78);
+    s.height=.00033*vein+.00016*dotting;
+  }` : key === "bracts" ? `
+  // The pale petals are opaque where several bracts overlap.
+  if (wp.x< -158. && wp.x> -175. && wp.z>15. && wp.z<36. && wp.y<4.) {
+    s.trans=.31;
+    s.albedo*=.86+.19*smoothstep(.08,.9,uv.y);
+  }` : ""}
   ${key === "fronds" ? `
   // IMG_2800 / 2967. The fan pleats overlap at the petiole. Keep
   // their centres deep green and transmit more light at the open tips.
@@ -1472,7 +2303,6 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float folded = abs(dot(wn.xz,fanAxis));
   s.trans *= mix(1.,(.14+.51*tip)*(.63+.37*folded),bed);
   s.albedo *= mix(vec3(1.),mix(vec3(.51,.68,.72),vec3(.86,.98,.91),tip),bed);` : ""}
-  s.height = vein * 0.0004;
   return s;
 }`,
   });
@@ -1494,6 +2324,74 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.albedo = uBark * (0.65 + 0.6 * n);
   s.rough = 0.9;
   s.height = n * 0.006 + f * 0.0015;
+  ${key === "bark" ? `
+  // IMG_3170. Provisional ashy bark split along the stem with short,
+  // pale scales. Only the leaning gate yucca has negative radial UVs.
+  float pixel = max(length(dFdx(wp)),length(dFdy(wp)));
+  if (uv.x < -1.5) {
+    vec3 grain = vec3(uv.x+2.,wp.y,uv.y);
+    float coarse = 1.-smoothstep(.013,.036,pixel);
+    float fine = 1.-smoothstep(.005,.015,pixel);
+    float fibre = vnoise(grain*vec3(36.,5.7,36.));
+    float crack = smoothstep(.54,.77,fibre+.2*(f-.5));
+    float scales = vnoise(grain*vec3(83.,45.,83.));
+    float chip = smoothstep(.46,.79,scales);
+    float relief = coarse*(.13-.56*crack+.57*(f-.5))+fine*(.68*chip-.23);
+    float split = smoothstep(.46,.72,vnoise(grain*vec3(19.,4.3,19.)+.23*f));
+    float ridges = smoothstep(.36,.78,scales+.17*(f-.5));
+    s.albedo = vec3(.258,.182,.146)*max(.14,.68+.73*n+1.28*relief-.43*split+.45*ridges);
+    s.ao *= 1.-.32*split;
+    s.height += .0028*ridges-.004*split;
+    s.height += coarse*(.0014*(f-.5)-.0025*crack)+.0012*fine*chip;
+  }` : ""}
+  ${key === "elena-east-bark" ? `
+  // IMG_2458. Only the pollard's bole carries negative radial UVs.
+  // Fade the estimated pale scales and old pruning scars at the fork.
+  float pixel = max(length(dFdx(wp)),length(dFdy(wp)));
+  if (uv.x < -1.5 && wp.y < 2.12) {
+    float wood = smoothstep(.01,.19,wp.y)*(1.-smoothstep(1.75,2.12,wp.y));
+    vec3 grain = vec3(uv.x+2.,wp.y,uv.y);
+    float coarse = 1.-smoothstep(.023,.061,pixel);
+    float fine = 1.-smoothstep(.006,.024,pixel);
+    float scale = vnoise(grain*vec3(28.,17.,28.))-.5;
+    float fleck = vnoise(grain*vec3(96.,68.,96.))-.5;
+    float y = wp.y+.019*scale+.045*uv.y;
+    float collar = length(vec2(uv.y-.038,(y-1.26)*.73));
+    float cut = min(abs(y-.46),min(abs(y-.79),abs(collar-.059)));
+    float scar = (1.-smoothstep(.004,.019+.45*pixel,cut))*.016/(.016+pixel);
+    float grainValue = coarse*(1.24*scale+.72*(f-.5)-1.03*scar) + fine*1.48*fleck;
+    s.albedo *= mix(vec3(1.),vec3(1.14,1.17,1.19)*clamp(1.+grainValue,.32,1.96),wood);
+    s.height += wood*(coarse*(.0027*scale-.0036*scar)+.002*fine*fleck);
+  }` : ""}
+  ${key === "elena-fork-bark" ? `
+  // IMG_2461. The grille trunk shares its batch with the short hedge
+  // at the gate. Restrict the provisional grey flakes to the trunk.
+  float px = max(length(dFdx(wp)),length(dFdy(wp)));
+  float mask = smoothstep(38.,40.,wp.z)*(1.-smoothstep(.008,.023,px));
+  if (mask > 0.) {
+    float scale = vnoise(wp*vec3(48.,19.,48.));
+    float split = smoothstep(.56,.79,scale+.33*(f-.5));
+    float fleck = smoothstep(.48,.78,vnoise(wp*96.))*(1.-smoothstep(.004,.011,px));
+    s.albedo *= 1.+mask*(vec3(.19,.26,.33)+1.25*fleck-.63*split);
+    s.height += mask*(.0012*fleck-.0016*split);
+  }` : ""}
+  ${key === "cervantes-trained-bark" ? `
+  // IMG_2342/2540. The lawn standard shares a batch with the trained
+  // pair. Fade the estimated bark grain into the first fork.
+  vec3 stem = wp - vec3(-154.30,0.,59.95);
+  float pixel = max(length(dFdx(wp)),length(dFdy(wp)));
+  float wood = (1.-smoothstep(.112,.161,length(stem.xz)))
+    *smoothstep(.04,.155,wp.y)*(1.-smoothstep(.94,1.17,wp.y));
+  if (wood > 0. && pixel < .024) {
+    float broad = wood*(1.-smoothstep(.009,.024,pixel));
+    float fine = wood*(1.-smoothstep(.0035,.012,pixel));
+    float fibre = vnoise(stem*vec3(58.,8.5,58.));
+    float groove = smoothstep(.56,.78,fibre+.18*(f-.5));
+    float fleck = (f-.5)*broad;
+    s.albedo *= 1.+vec3(.52,.59,.69)*fleck+vec3(.01,.025,.056)*broad
+      -.31*fine*groove;
+    s.height += .00069*fleck-.00064*fine*groove;
+  }` : ""}
   return s;
 }`,
   });
@@ -1824,35 +2722,48 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float across = dot(rel, vec2(-axis.y,axis.x));
   float mid = across > 0. ? ${gl(ELENA_SIDES.find(d => d.side > 0)!.bays[1])}
                           : ${gl(ELENA_SIDES.find(d => d.side < 0)!.bays[1])};
-  vec2 matP = vec2(dot(rel,axis)-mid,abs(across)-${gl(WALK_HW + .515)});
+  float depth = across > 0. ? ${gl(WALK_HW + .49)} : ${gl(WALK_HW + .515)};
+  vec2 matP = vec2(dot(rel,axis)-mid,abs(across)-depth);
   float aa = max(pfwidth(matP),.001);
   if (wn.y > .9 && abs(wp.y - ${gl(WALK_FLOOR + THRESHOLD + .019)}) < .002
-      && max(abs(matP.x),abs(matP.y)) < .30) {
+      && max(abs(matP.x),abs(matP.y)) < .301) {
     vec3 dye = vec3(.22,.027,.021);
     if (across > 0.) {
       // IMG_2537 crop: broken loops and angular marks on alternating
       // diagonals. Suggest the large printed strokes, not fine text.
-      vec2 diagonal = vec2(matP.x+matP.y,matP.x-matP.y)*.7071;
+      vec2 diagonal = vec2(matP.y-matP.x,matP.x+matP.y)*.7071-vec2(.083,.028);
       float row = floor(diagonal.y/.147+.5);
-      vec2 mark = mod(diagonal+vec2(.064+.056*row,.0735),vec2(.128,.147)) - vec2(.064,.0735);
+      vec2 mark = mod(diagonal+vec2(.07+.056*row,.0735),vec2(.14,.147)) - vec2(.07,.0735);
       float roundMark = abs(length(mark*vec2(1.19,.87))-.041);
       vec2 a = abs(mark);
       float bars = min(abs(a.x-.038),a.y);
       float angular = max(bars,max(a.x-.042,a.y-.051));
       float comb = max(min(abs(mark.x+.036),min(a.y,abs(a.y-.048))),max(a.x-.038,a.y-.05));
-      float indexMark = mod(floor(diagonal.x/.128+.5+.4375*row)+row,3.);
+      float indexMark = mod(floor(diagonal.x/.14+.5+.4*row)+row,3.);
       float stroke = indexMark<1. ? roundMark : (indexMark<2. ? angular : comb);
       // aa is the full longest pixel footprint. The half-width
       // keeps a dark printed core at the shallow angle across the hall.
       float ink = 1.-smoothstep(.014-.5*aa,.020+.5*aa,stroke);
       float worn = clamp(.054+.37*fray+.23*trod-.16*f,.005,.58);
-      vec3 weave = mix(vec3(.63,.342,.142),vec3(.009,.006,.005),ink*(1.-worn));
-      c = weave * (.64 + .74*f + .36*n);
+      // Filter the individual fibres once several tufts share a pixel.
+      // Keep the printed shapes distinct on the shaded threshold.
+      float fine = 1.-smoothstep(.004,.019,aa);
+      vec3 weave = mix(vec3(.414,.213,.101),vec3(.007,.004,.003),ink*(1.-worn));
+      c = weave * (.62 + .64*mix(.25,f,fine) + .36*n);
+      s.bump = .22+.78*fine;
     } else {
       float seal = length(matP + vec2(0.,.13))-.063;
       float stem = max(abs(matP.x)-.009,matP.y+.13);
       c = mix(c,dye*(.67+f),1.-smoothstep(-aa,aa,min(seal,stem)));
     }
+  }
+  // The gate trough and the higher terrace beds use the coir batch
+  // for recessed earth. Dark loam beneath the clipped leaves, 3170.
+  if (wn.y>.9 && wp.x < -158. && wp.z>12. && wp.z<33.
+      && min(abs(wp.y-.465),abs(wp.y-.457))<.001) {
+    float chips=smoothstep(.55,.77,vnoise2(q*vec2(41.,63.)));
+    c=mix(vec3(.128,.084,.048),vec3(.265,.174,.092),chips)*(.62+.93*f+.51*n);
+    s.ao*=.76;
   }
   // IMG_2197/2799. Provisional contact shade where the trained pair
   // intersects the soil at y=.138. Keep it off vertical kerbs and mats.
