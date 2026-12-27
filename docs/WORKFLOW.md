@@ -5,6 +5,10 @@ The rules are in [AGENTS.md](../AGENTS.md). What is happening now is in [STATUS.
 moves. Where it differs from [HANDOVER.md](HANDOVER.md), [CONTINUOUS_LOOP.md](CONTINUOUS_LOOP.md) or the pilot's
 `AGENT_QUEUE.md` on who picks work and how it is claimed, follow this page; they remain the reference for method.
 
+## Whole-resort dispatch
+
+While [tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) is active, the [coverage queue](resort-coverage/BACKLOG.md) sets the order for step 4. Follow the [worktree and verification guide](resort-coverage/WORKFLOW.md). Keep reading notes and link them to the relevant issue. Audit before opening new construction claims. The [Elena standard](ELENA_STANDARD.md) still sets the finish bar.
+
 ## Who does what
 
 | Role | Does | Does not |

@@ -2,7 +2,14 @@
 
 Taking over from another agent? [Start here](docs/START_HERE.md) for setup, the Afterlight code map and the restart checklist.
 
-## Current focus: Afterlight, area by area (Dave, 2026-12-26)
+## Current focus · whole-resort coverage (Dave, 27 December 2026)
+
+Follow the [whole-resort PRD](docs/resort-coverage/PRD.md), [issue order](docs/resort-coverage/BACKLOG.md) and [worktree guide](docs/resort-coverage/WORKFLOW.md).
+Audit the entire resort first. Preserve all Base content and richer Afterlight work. Prioritise connected public exploration in
+Afterlight, then bring unfinished areas to the Elena standard. The earlier restrictions on legacy Walk still apply to that mode.
+Keep the photo, independent verification, placement and merge rules below. Use one scoped issue per PR.
+
+## Area work (Dave, 26 December 2026)
 
 Dave: *"base has enough of a 'base' already and the remaining parts can be fixed when we get to afterlight version"*.
 **Build in Afterlight** (`src/pilot/`, `/afterlight`), one area at a time, up to the Calle Elena standard
