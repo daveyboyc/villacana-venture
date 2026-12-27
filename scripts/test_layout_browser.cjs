@@ -645,8 +645,29 @@ const path = require("node:path");
       walk([[gate.cross[0] - 3 * gate.along[1], gate.cross[1] + 3 * gate.along[0]], [gate.cross[0] + 3 * gate.along[1], gate.cross[1] - 3 * gate.along[0]]]);
       for (const bed of elenaNorthBeds) {
         const c = bed.ring.reduce((a, q) => [a[0] + q[0] / bed.ring.length, a[1] + q[1] / bed.ring.length], [0, 0]);
-        const out = world.solids.resolve(c[0], c[1], 0.42);
+        // The lower bed's vertex mean is beside the house, inside the player's
+        // radius of both the back kerb and the house. Ejecting from that point
+        // pushes into the house and back. Check the bed at the mean in isolation
+        // and approach its long kerb from the lane with all neighbours present.
+        const lower = bed.id === "elena-north-west-lower-bed";
+        const solids = lower ? new Solids(elenaNorthRings()) : world.solids;
+        const out = solids.resolve(c[0], c[1], 0.42);
         if (Math.hypot(out.x - c[0], out.z - c[1]) < 0.4) throw Error("Raised bed " + bed.id + " is not solid");
+        if (lower) {
+          const [[ax, az], [bx, bz]] = bed.ring;
+          const dx = bx - ax, dz = bz - az, length = Math.hypot(dx, dz);
+          const nx = -dz / length, nz = dx / length; // outward, towards the lane
+          for (const t of [0.04, 0.25, 0.5, 0.75, 0.96]) {
+            const x = ax + t * dx, z = az + t * dz;
+            player.place(x + nx, z + nz, 0);
+            const distance = () => (player.x - x) * nx + (player.z - z) * nz;
+            for (let i = 0; i < 180; i++) {
+              player.update(1 / 120, { ...input, moveZ: 1 }, world, Math.atan2(-nx, nz));
+              if (distance() < 0.41) throw Error("Player entered " + bed.id + " at " + t);
+            }
+            if (Math.abs(distance() - 0.42) > 0.01) throw Error("Player stopped short of " + bed.id + " at " + t);
+          }
+        }
       }
     }
     // Elena garden spur: enter between the beds, reach the door, then stop at it.
