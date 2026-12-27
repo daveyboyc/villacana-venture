@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "source": "refs/areas/main-pool.md#reviewed-references",
+  "local": [
+    {
+      "source": "public/photos-ref/IMG_2764.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "2a90de36a538f26aa6330458b59f8fca685433ae64a83122118e937d28a5d3c0"
+    },
+    {
+      "source": "public/photos-ref/IMG_2765.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "e2e0bbe9e2fb0578de76fc83b74b5e931261efa4a25e969ddd7220f4c3784a54"
+    },
+    {
+      "source": "public/photos-ref/IMG_2763.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "c3ad368a4ff1dfac03943306daa5bcae5f17a2e70da6a0eb25feffd443651142"
+    },
+    {
+      "source": "public/photos-ref/IMG_2759.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "eeef821fb464d144bef9de55c260119620f4603bfc731ac763027183857ece75"
+    },
+    {
+      "source": "public/photos-ref/IMG_2761.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "9f0507446da96abed8fe9fd008f13456f9a7f47f2ca55533e14e585f8a83b404"
+    },
+    {
+      "source": "public/photos-ref/IMG_2773.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "be3273cd43a6646f2d9af48d370678834c33a7be016de24b122e9f03ee5d9023"
+    },
+    {
+      "source": "public/photos-ref/IMG_2602.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "bca600bfc362b35d4a45090e43f22ecbdbe806c71826a0652cc12168b2583ef9"
+    },
+    {
+      "source": "public/photos-ref/IMG_2613.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "0b94b6449f2390c5acc8d96e4167abb5c59e9f07dd3b4fe50a0a6763afac278d"
+    },
+    {
+      "source": "public/photos-ref/IMG_2774.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "a76ad8a4bebb11d587502769ce3161e73072e2d21aff0c8b1db0ac03fce1c22b"
+    },
+    {
+      "source": "public/photos-ref/IMG_2600.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "2223c06da74a458f2716d17b1945dd3fd7cc521946c8cdfff658458f68af4933"
+    },
+    {
+      "source": "public/photos-ref/IMG_2760.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "1d66321b5f0e7a259468a1850a50596ba335fbe64af18aabad14ebb912edf063"
+    },
+    {
+      "source": "public/photos-ref/IMG_2762.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "03657f3bc76735da9fb7dd17d992c367ebe2f7ea62e7e7f893d1fa85160d855b"
+    },
+    {
+      "source": "public/photos-ref/IMG_2603.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "050c83e468b64396af92c14c58cce3d11b36f0fbc9cdbc76b72de4db9120257e"
+    },
+    {
+      "source": "public/photos-ref/IMG_2776.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "44379c65214cebff8029de3a908f3027872d56113611c1d469db330a7ca18f75"
+    },
+    {
+      "source": "reference/apple-maps/11-3d-guillermo-slope-to-paseo.png",
+      "pixels": [
+        1260,
+        2736
+      ],
+      "sha256": "d59dbe254123cd5b4586bbd3120ec535942e0b5fa6cb39c17f3afa7329c2b578"
+    },
+    {
+      "source": "reference/apple-maps/05-top-down-main-pool-and-lawn.png",
+      "pixels": [
+        1260,
+        2736
+      ],
+      "sha256": "a84610ae472246248b00c50e9839622ce0748bcf228b4deafd5db86c5bedc1ba"
+    },
+    {
+      "source": "public/photos-ref/IMG_2598.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "69672b61c6cca6ee523acf3776500d5f95e888c14712d0136ce7a59c51fb2b1e"
+    },
+    {
+      "source": "public/photos-ref/IMG_2775.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "2bca8919333e788c53c4b9977666f94a0fd15476ae7d1ccd4436c67bed737bbe"
+    },
+    {
+      "source": "public/photos-ref/IMG_2777.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "50e6b2908787ed3c00efd234b0f32431e44f3ab0bfaf25c16dbc14905340f5b7"
+    },
+    {
+      "source": "public/photos-ref/IMG_3077.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "29576dc77ca7d41e49405fabb99a2dbe7e6027eb5318e135b7b9f2c52a797f8b"
+    },
+    {
+      "source": "public/photos-ref/IMG_3073.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "81e95da37af5e47c8b3dcb9b18623919e002c6f1daea6d551d5fa28a1e36e21e"
+    },
+    {
+      "source": "public/photos-ref/IMG_3076.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "858c9211bb4b1798b9705fa90fca92a46ac79aaef2a4d69c42d186a8fc7d8912"
+    },
+    {
+      "source": "public/photos-ref/IMG_3075.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "5dff558a02de6d8c9e5d76f596c49584024234d49889f1c8cc3498dd4c803306"
+    },
+    {
+      "source": "reference/apple-maps/10-3d-guillermo-and-main-pool-from-sea-wide.png",
+      "pixels": [
+        1260,
+        2736
+      ],
+      "sha256": "0f5c2f32345cf2dd8d7bd3243d88fc17066f7104f4157153fca63bc792de4586"
+    },
+    {
+      "source": "reference/apple-maps/12-3d-main-pool-east-steps-picasso.png",
+      "pixels": [
+        1260,
+        2736
+      ],
+      "sha256": "a4117ce748d36d0c996df8a6c2f3dc5599bcfe6cf4e37ac157b3bb83cc49e9da"
+    },
+    {
+      "source": "reference/apple-maps/13-3d-main-pool-terrace-both-stairs.png",
+      "pixels": [
+        1260,
+        2736
+      ],
+      "sha256": "2b8250c2407f746a900acd9192876dc491189fcc3e80b5c3642e438cc65151fd"
+    },
+    {
+      "source": "public/photos-ref/IMG_2609.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "ced28ce5d5909fdaff03707ed27d2f5598b06474ecb44c45a73a400ee5951f38"
+    },
+    {
+      "source": "public/photos-ref/IMG_3118.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "7f21d67bcd0e0869eb710d651b85b7cbab64b8e754e1a527967a8e3e67ee51dd"
+    },
+    {
+      "source": "public/photos-ref/IMG_2226.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "a507ee957da1fb5784f44779595062036e718f6cf88968ee95772607fa9106f8"
+    },
+    {
+      "source": "public/photos-ref/IMG_2484.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "8f3f016bd83bf671d94c0f48c56a09c299ea8a20ecdd75f2988826fef9b613ac"
+    },
+    {
+      "source": "public/photos-ref/IMG_2597.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "354bd91378af61523f77d9b8e30b2fe708e60f9adbdf1d25c925bebe89a15cc8"
+    },
+    {
+      "source": "public/photos-ref/IMG_2630.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "ee0a268b834c2dcdd0c633e23e6cbd0b618fffe8e93c1e16ea4f4c9a84b05ee4"
+    },
+    {
+      "source": "public/photos-ref/IMG_2766.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "5b9f450dd024524d8355645a78ad0a17353179694c1882d8f26faa5f2446a3db"
+    },
+    {
+      "source": "public/photos-ref/IMG_2767.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "133a3ce29ea50681c25cd20ce8ab89b8fc5c5814c09fa8bd4fc3e64cf8b657e6"
+    },
+    {
+      "source": "public/photos-ref/IMG_2823.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "f180ecbfde1173708e31055bf9e79eec00763e5db626c737c3863b1c142d4b9a"
+    },
+    {
+      "source": "public/photos-ref/IMG_2485.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "47c42d38173a1a56074bbae4f44c500d615885203071f9a0af9d100166c57564"
+    },
+    {
+      "source": "public/photos-ref/IMG_2610.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "dc02cbe0cd6938a01e5ac7899f17de866c609cc3310654b8f22e7c1b0ef8e846"
+    },
+    {
+      "source": "public/photos-ref/IMG_3119.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "6ea0d4e8cb9a693a076147db9d7218990525c37b966fc529763923b159e3ca95"
+    },
+    {
+      "source": "public/photos-ref/IMG_2611.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "75297fd9067287e5f39774da7c6aba650c739b43aa13d96c8ac86e2a72b746f6"
+    },
+    {
+      "source": "public/photos-ref/IMG_2772.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "6a2eb009c525c109eceda769b553cfeb5dc9e0ae410372fc83fcae415429ba86"
+    },
+    {
+      "source": "public/photos-ref/IMG_2725.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "9d0aebf8e5ba897a9b7abb37385990ea7bbc6fe9e7b297ffedfab1f98e7c71c3"
+    },
+    {
+      "source": "public/photos-ref/IMG_3068.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "bf5ce677885b90ed44ce60e9bb67eeac881439b9b426c5aa91f70335377968f3"
+    },
+    {
+      "source": "public/photos-ref/IMG_3072.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "37371f574d9959b093c8913013d0a0b97495c9ee151ac4dfac5c305fe33fc0e2"
+    },
+    {
+      "source": "public/photos-ref/IMG_3074.jpg",
+      "pixels": [
+        1200,
+        1600
+      ],
+      "sha256": "001b826999c4788c99bcb54377df6849d31b5c65391c5b947e381ba2bc1d1960"
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "errors": [],
+  "shots": {
+    "desktop-approach": {
+      "region": "elena",
+      "frames": 4,
+      "x": -113.34448,
+      "z": 126.29344,
+      "yaw": 148.56,
+      "pitch": -12,
+      "camera": [
+        -113.34448,
+        1.6207743870631566,
+        126.29344
+      ],
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "desktop-stop": {
+      "region": "elena",
+      "frames": 34,
+      "x": -111.4559238911825,
+      "z": 129.20337080045803,
+      "yaw": 148.56,
+      "pitch": -12,
+      "camera": [
+        -111.4559242008072,
+        1.6197471145517954,
+        129.2033709897506
+      ],
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "desktop-back": {
+      "region": "elena",
+      "frames": 57,
+      "x": -113.17373181200901,
+      "z": 126.39356255996047,
+      "yaw": 148.56,
+      "pitch": -12,
+      "camera": [
+        -113.17369879019373,
+        1.6162650645818186,
+        126.3935423717017
+      ],
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "desktop-edge": {
+      "region": "elena",
+      "frames": 72,
+      "x": -113.87439903619745,
+      "z": 126.90203736458274,
+      "yaw": 148.56,
+      "pitch": -12,
+      "camera": [
+        -113.87439995212395,
+        1.6233228295136675,
+        126.90203792454473
+      ],
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "desktop-reverse": {
+      "region": "elena",
+      "frames": 79,
+      "x": -111.57097,
+      "z": 129.19425,
+      "yaw": 328.56000000000006,
+      "pitch": -10,
+      "camera": [
+        -111.57097,
+        1.6200699361994466,
+        129.19425
+      ],
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "desktop-low": {
+      "region": "elena",
+      "frames": 85,
+      "x": -111.57097,
+      "z": 129.19425,
+      "yaw": 148.56,
+      "pitch": -42,
+      "camera": [
+        -111.57097,
+        1.622345705692255,
+        129.19425
+      ],
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "desktop-MP2R": {
+      "region": "elena",
+      "frames": 91,
+      "x": -120.34000777381387,
+      "z": 114.16116363279983,
+      "yaw": 329,
+      "pitch": -10.999999999999998,
+      "camera": [
+        -120.34000777381387,
+        1.6160140586550997,
+        114.16116363279983
+      ],
+      "fov": 62,
+      "light": "midday",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "touch-approach": {
+      "region": "elena",
+      "frames": 3,
+      "x": -113.34448,
+      "z": 126.29344,
+      "yaw": 148.56,
+      "pitch": -12,
+      "camera": [
+        -113.34448,
+        1.6200472642590757,
+        126.29344
+      ],
+      "fov": 78,
+      "light": "midday",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "touch-stop": {
+      "region": "elena",
+      "frames": 36,
+      "x": -111.48243918215609,
+      "z": 129.22207365870395,
+      "yaw": 148.56,
+      "pitch": -12,
+      "camera": [
+        -111.48243945812793,
+        1.6239839055143532,
+        129.22207382742243
+      ],
+      "fov": 78,
+      "light": "midday",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "touch-back": {
+      "region": "elena",
+      "frames": 63,
+      "x": -113.09051264378269,
+      "z": 126.59175742309465,
+      "yaw": 148.56,
+      "pitch": -12,
+      "camera": [
+        -113.09050952690242,
+        1.6234338801681438,
+        126.59175551755479
+      ],
+      "fov": 78,
+      "light": "midday",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "touch-edge": {
+      "region": "elena",
+      "frames": 82,
+      "x": -113.8140470934434,
+      "z": 127.00156234339391,
+      "yaw": 148.56,
+      "pitch": -12,
+      "camera": [
+        -113.8140474356654,
+        1.616722041320554,
+        127.00156255261518
+      ],
+      "fov": 78,
+      "light": "midday",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "desktop-J2": {
+      "region": "jorge",
+      "frames": 3,
+      "x": -37.1584554589585,
+      "z": 135.38300341946984,
+      "yaw": 239.99999999999997,
+      "pitch": -12,
+      "camera": [
+        -37.1584554589585,
+        1.611032097980551,
+        135.38300341946984
+      ],
+      "fov": 62,
+      "light": "golden",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "desktop-J2A": {
+      "region": "jorge",
+      "frames": 9,
+      "x": -137.5446021834099,
+      "z": 193.50891455914075,
+      "yaw": 59.99999999999999,
+      "pitch": -8,
+      "camera": [
+        -137.5446021834099,
+        2.59481199353625,
+        193.50891455914075
+      ],
+      "fov": 62,
+      "light": "golden",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "desktop-J2B": {
+      "region": "jorge",
+      "frames": 15,
+      "x": -54.46641179076046,
+      "z": 145.4047122366545,
+      "yaw": 254.00000000000006,
+      "pitch": -19,
+      "camera": [
+        -54.46641179076046,
+        1.6153198808934792,
+        145.4047122366545
+      ],
+      "fov": 62,
+      "light": "golden",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "desktop-J2C": {
+      "region": "jorge",
+      "frames": 21,
+      "x": -19.77569658771744,
+      "z": 127.16684287915113,
+      "yaw": 329.99999999999994,
+      "pitch": -14,
+      "camera": [
+        -19.77569658771744,
+        1.402840696458438,
+        127.16684287915113
+      ],
+      "fov": 62,
+      "light": "golden",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "desktop-J2D": {
+      "region": "jorge",
+      "frames": 27,
+      "x": -23.583945938247602,
+      "z": 120.58981947306638,
+      "yaw": 150.00000000000003,
+      "pitch": -16,
+      "camera": [
+        -23.583945938247602,
+        1.438886626309564,
+        120.58981947306638
+      ],
+      "fov": 62,
+      "light": "golden",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    },
+    "desktop-J2E": {
+      "region": "jorge",
+      "frames": 33,
+      "x": -42.35084235849908,
+      "z": 138.38951606462524,
+      "yaw": 39,
+      "pitch": -32,
+      "camera": [
+        -42.35084235849908,
+        1.5905447010539395,
+        138.38951606462524
+      ],
+      "fov": 62,
+      "light": "golden",
+      "tier": "performance",
+      "walkable": true,
+      "surface": "tile"
+    }
+  },
+  "desktop": [
+    {
+      "a": 8.05,
+      "d": 2.4,
+      "walkable": false
+    },
+    {
+      "a": 26,
+      "d": 0.52,
+      "walkable": true
+    },
+    {
+      "a": 27,
+      "d": 0.52,
+      "walkable": true
+    },
+    {
+      "a": 27,
+      "d": 1.6,
+      "walkable": false
+    },
+    {
+      "a": 27,
+      "d": -0.5,
+      "walkable": false
+    },
+    {
+      "a": 29.46,
+      "d": 0.52,
+      "walkable": true
+    },
+    {
+      "a": 29.48,
+      "d": 0.52,
+      "walkable": false
+    },
+    {
+      "a": 29.7,
+      "d": 0.52,
+      "walkable": false
+    },
+    {
+      "a": 30.37,
+      "d": 0.52,
+      "walkable": false
+    }
+  ],
+  "touch": [
+    {
+      "a": 8.05,
+      "d": 2.4,
+      "walkable": false
+    },
+    {
+      "a": 26,
+      "d": 0.52,
+      "walkable": true
+    },
+    {
+      "a": 27,
+      "d": 0.52,
+      "walkable": true
+    },
+    {
+      "a": 27,
+      "d": 1.6,
+      "walkable": false
+    },
+    {
+      "a": 27,
+      "d": -0.5,
+      "walkable": false
+    },
+    {
+      "a": 29.46,
+      "d": 0.52,
+      "walkable": true
+    },
+    {
+      "a": 29.48,
+      "d": 0.52,
+      "walkable": false
+    },
+    {
+      "a": 29.7,
+      "d": 0.52,
+      "walkable": false
+    },
+    {
+      "a": 30.37,
+      "d": 0.52,
+      "walkable": false
+    }
+  ],
+  "jorge": [
+    {
+      "s": 117,
+      "d": 0,
+      "walkable": true
+    },
+    {
+      "s": 112.95,
+      "d": -1.1,
+      "walkable": false
+    },
+    {
+      "s": 115.25,
+      "d": -1.1,
+      "walkable": false
+    },
+    {
+      "s": 136.16,
+      "d": 5,
+      "walkable": false
+    },
+    {
+      "s": 136.16,
+      "d": -25,
+      "walkable": false
+    },
+    {
+      "s": 28,
+      "d": 0.6,
+      "walkable": false
+    },
+    {
+      "s": 55.8,
+      "d": 0.6,
+      "walkable": false
+    }
+  ],
+  "branches": [
+    {
+      "s": 50.94,
+      "d": -4.5,
+      "walkable": true
+    },
+    {
+      "s": 50.94,
+      "d": -5,
+      "walkable": false
+    },
+    {
+      "s": 93.415,
+      "d": -4.5,
+      "walkable": true
+    },
+    {
+      "s": 115.05,
+      "d": 2,
+      "walkable": false
+    },
+    {
+      "s": 110.4,
+      "d": 4.3,
+      "walkable": false
+    },
+    {
+      "s": 136.16,
+      "d": -24.6,
+      "walkable": true
+    },
+    {
+      "s": 136.16,
+      "d": 4.6,
+      "walkable": true
+    },
+    {
+      "s": 136.16,
+      "d": 5,
+      "walkable": false
+    }
+  ]
+}
