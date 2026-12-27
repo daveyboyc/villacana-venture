@@ -17,7 +17,7 @@ import { bark } from "../render/materials/surfaces";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import { MeshBuilder } from "../util/mesh";
-import { INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR, WALK_GARDEN, WALK_COURT } from "./site";
+import { INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, LANES, laneProject, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR, WALK_GARDEN, WALK_COURT } from "./site";
 
 /** Accumulates instance transforms and colours for one geometry, then emits an InstancedMesh. */
 class Scatter {
@@ -3242,11 +3242,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     crown(sprout,point(-7.77,1.84,.73),30,.46);
     group.add(blades.build("elena-gate-yucca")!);
   }
+  const turfSeeds: number[] = [];
+  let turfSeed = 0;
   {
     // IMG_2205 and IMG_3169. The east inspection frame is separate
     // from the two path covers. Invert the model's 20° yaw and allow
     // 6 cm of clearance for the tips of leaning blades.
     const angle = 20 * Math.PI / 180, c = Math.cos(angle), s = Math.sin(angle);
+    const link = LANES.find(l => l.id === "pool-link")!;
     const n = Math.round(9000 * D);
     for (let k = 0; k < n; k++) {
       const x = range(rng, DECK.x0 + 0.9, DECK.x1 - 0.3);
@@ -3264,7 +3267,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       // also closely mown. Keep the existing scatter further afield.
       const [a,b]=toLocal(GATE,x,z);
       const front=THREE.MathUtils.smoothstep(Math.max(a+6.4,-a-10.7,b-15.9,1.7-b),0,1.7);
-      place(tuftS, x, 0, z, rx, ry, rz, size*Math.min(.36+.64*cut,.13+.87*front), g);
+      // IMG_2205. Match the ground shader's rounded limestone margin
+      // around the link. Allow for lean, blade curl and wind after mowing.
+      const height = size*Math.min(.36+.64*cut,.13+.87*front);
+      turfSeed++;
+      if (laneProject(link,x,z).d < link.hw + .36 + .70*height) continue;
+      turfSeeds.push(turfSeed);
+      place(tuftS, x, 0, z, rx, ry, rz, height, g);
     }
   }
 
@@ -5593,6 +5602,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       }
     }
   }
+  // Restore one-based instance IDs across gaps left by trimmed lawn blades.
+  while (turfSeeds.length < tuftS.mats.length) turfSeeds.push(++turfSeed);
+  tuftS.geo.setAttribute("aSeed",new THREE.InstancedBufferAttribute(Uint16Array.from(turfSeeds),1));
   // 4. Meshes.
   const out = [
     corolla.build("patio-hibiscus-petals"), pollen.build("patio-hibiscus-stamens"),
