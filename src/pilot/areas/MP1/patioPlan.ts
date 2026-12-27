@@ -33,10 +33,10 @@ export default {
    "evidence": ["IMG_2245.jpg", "IMG_2246.jpg", "IMG_2247.jpg", "IMG_2505.jpg", "IMG_2679.jpg", "IMG_2680.jpg"],
    "trust": "Photographed: raised, stone-paved patios behind the planter, up to the arched doors, with cream and white parasols, a table and grey reclining chairs. Estimated: their edges and where each piece stands (about 1 m). The 0.5 m level is that of the side steps that lead up to them.",
    "level": 0.515,
-   "patios": [{"paving": "stone", "ring": [[1.0, -0.8], [11.8, -0.8], [11.8, 3.4], [9.8, 3.4], [9.5, 5.4], [1.1, 4.4], [1.0, 3.0]]}],
+   "patios": [{"paving": "stone", "ring": [[1.0, -0.8], [12.95, -0.8], [12.95, 0.0], [17.4, 0.0], [17.4, 2.3], [11.8, 2.3], [11.8, 3.4], [9.8, 3.4], [9.5, 5.4], [1.1, 4.4], [1.0, 3.0]]}],
    "lawns": [],
    "walls": [],
-   "hedges": [{"from": [7.6, 0.5], "to": [7.6, 3.0], "height": 1.2, "depth": 0.6}],
+   "hedges": [{"from": [7.6, 0.5], "to": [7.6, 3.0], "height": 1.2, "depth": 0.6}, {"from": [12.2, 2.75], "to": [17.2, 2.75], "height": 0.75, "depth": 0.7}],
    "trees": [],
    "furniture": [
     {"kind": "table", "at": [5.4, 2.4], "turn": 0.2, "chairs": 4, "wood": true},
@@ -49,26 +49,56 @@ export default {
   {
    "id": "middle-pool-east-front-patio",
    "name": "Middle pool · front patio beside the east gate",
-   "confidence": "inferred",
+   "confidence": "estimated",
    "front": [[-113.25, 84.44], [-108.69, 92.14]],
-   "evidence": ["/map/ground.jpg"],
-   "trust": "Seen only on the aerial (Esri World Imagery): pale paving against the houses and green in front, behind the photographed hedge. Its paving and edges are inferred, so no furniture is drawn.",
+   "evidence": ["IMG_2193.jpg", "IMG_2194.jpg", "IMG_2195.jpg", "/map/ground.jpg"],
+   "trust": "Photographed: a clipped hedge in front of the house behind the pool-side one, a dark leaning feathery tree beside the gate, a thick pollarded tree at the south end, and a white meter box with a tiled top at the end of the hedge. An Apple 3D map view (sent by Dave, 26 December 2026) shows terracotta paving against the house, an orange canopy at its south end and lawn outside it. Estimated: their exact places (about 1 m; the pollarded tree about 0.5 m, from the December 2020 upstairs view). Inferred: the paving edges and the table under the canopy.",
    "level": 0.02,
-   "patios": [{"paving": "terracotta", "ring": [[0.6, -0.2], [8.3, -0.2], [8.3, 2.8], [0.6, 2.8]]}],
-   "lawns": [[[0.6, 2.8], [6.5, 2.8], [6.5, 6.4], [5.7, 7.0], [0.4, 4.5]]],
-   "walls": [], "hedges": [], "trees": [], "furniture": []
+   "patios": [{"paving": "terracotta", "ring": [[0.3, -0.4], [8.6, -0.4], [8.6, 2.9], [0.3, 2.9]]}],
+   "lawns": [[[0.3, 2.9], [8.6, 2.9], [8.6, 4.2], [6.5, 6.2], [5.7, 7.0], [0.4, 4.5]]],
+   "walls": [],
+   "hedges": [{"from": [0.5, 3.2], "to": [6.6, 3.2], "height": 1.15, "depth": 0.6}],
+   "trees": [{"at": [0.6, 2.35], "height": 6.4, "crown": 3.3, "lean": [-0.55, 0.1]}, {"at": [7.1, 8.65], "height": 4.6, "crown": 2.6, "lean": [0, 0], "pollard": true}],
+   "furniture": [
+    {"kind": "table", "at": [7.2, 1.5], "turn": 0.1, "chairs": 4, "wood": true},
+    {"kind": "parasol", "at": [7.2, 1.5], "color": "orange"},
+    {"kind": "meter-box", "at": [-0.9, 5.35], "turn": 0.15}
+   ]
   },
   {
    "id": "middle-pool-south-front-gardens",
-   "name": "Middle pool · front gardens of the south row",
-   "confidence": "inferred",
-   "front": [[-116.64, 101.87], [-124.08, 106.29]],
-   "evidence": ["/map/ground.jpg"],
-   "trust": "Seen only on the aerial, mostly in shade: green between the photographed hedge and the houses, with a narrow paved strip assumed at the doors.",
+   "name": "Middle pool · front patios of the south row",
+   "confidence": "photographed",
+   "front": [[-124.08, 106.29], [-105.42, 95.2]],
+   "evidence": ["reference/photos/02-pool-from-upper-floor-2020-12.png", "IMG_2193.jpg", "IMG_2194.jpg"],
+   "trust": "Read off the December 2020 view from an upper window across the pool, through its solved camera (pool edge and house corners fit to a few tenths of a metre): a pale slab with a striped mat, a terracotta patio with a covered barbecue, a grey stone patio with a covered table, then terracotta again, with shrubs and a small pollarded tree between them, a big clipped shrub by the lane gate, two low garden lights, a strip of lawn and the stone path. Inferred: the last patio east of 16.5 m, which is out of the picture. The barbecue and covers are as in 2020.",
    "level": 0.02,
-   "patios": [{"paving": "terracotta", "ring": [[0.4, -0.2], [7.8, -0.2], [7.8, 1.7], [0.4, 1.7]]}],
-   "lawns": [[[-1.6, 1.8], [7.8, 1.8], [7.4, 6.0], [-1.7, 6.5]]],
-   "walls": [], "hedges": [], "trees": [], "furniture": []
+   "mirror": true,
+   "patios": [
+    {"paving": "stone", "ring": [[1.5, -0.2], [3.8, -0.2], [3.75, 2.5], [2.5, 2.75], [1.5, 2.3]]},
+    {"paving": "terracotta", "ring": [[4.8, -0.2], [8.6, -0.2], [8.5, 2.4], [4.8, 2.4]]},
+    {"paving": "stone", "ring": [[9.6, -0.2], [13.4, -0.2], [13.1, 2.4], [12.6, 2.9], [10.0, 2.75]]},
+    {"paving": "terracotta", "ring": [[14.5, -0.2], [21.4, -0.2], [21.4, 3.2], [14.6, 3.2]]}
+   ],
+   "lawns": [[[-0.4, -0.2], [21.4, -0.2], [21.4, 4.4], [15.2, 4.8], [11.0, 4.55], [6.0, 4.5], [-0.4, 4.4]], [[-1.4, 5.4], [3.4, 5.4], [7.5, 5.2], [7.5, 6.4], [3.6, 7.4], [-1.4, 7.6]], [[9.5, 4.3], [21.4, 4.3], [17.6, 6.2], [14.8, 10.0], [12.4, 8.6], [10.5, 5.6]]],
+   "path": [[-127.5, 102.05], [-125.27, 100.65], [-123.6, 99.12], [-121.3, 97.75], [-119.5, 96.9], [-118.0, 95.65], [-117.75, 94.3]],
+   "pathWidth": 1.05,
+   "walls": [],
+   "hedges": [{"from": [0.35, 3.3], "to": [2.0, 3.55], "height": 1.2, "depth": 1.4}],
+   "shrubs": [
+    {"at": [4.3, 0.75], "radius": 0.52, "height": 1.75},
+    {"at": [9.1, 1.2], "radius": 0.5, "height": 1.6},
+    {"at": [11.3, 0.4], "radius": 0.36, "height": 1.35},
+    {"at": [0.7, 0.55], "radius": 0.42, "height": 1.7}
+   ],
+   "trees": [{"at": [9.08, 2.25], "height": 3.0, "crown": 1.5, "lean": [0, 0], "pollard": true}],
+   "furniture": [
+    {"kind": "mat", "at": [2.7, 0.75], "turn": 0.12},
+    {"kind": "covered", "at": [6.75, 1.4], "size": [1.15, 0.8, 0.95], "color": "green"},
+    {"kind": "covered", "at": [10.35, 1.35], "size": [1.25, 0.95, 0.76], "color": "grey"},
+    {"kind": "light", "at": [3.0, 3.35]},
+    {"kind": "light", "at": [9.9, 3.8]}
+   ]
   }
  ]
 };

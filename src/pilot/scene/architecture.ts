@@ -1,13 +1,16 @@
 import { addElenaRepairs } from "./elenaRepairs";
 import { addElenaGrilleClimber, addElenaLaneRepairs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
+import { balconyCut, frontOn } from "../areas/MP1/frontPlan";
+import { photographedFront } from "../areas/MP1/fronts";
 import { lime } from "../areas/W2/surfaces";
 import { cuts, replaced, axis as evaAxis } from "../areas/W2/plan";
 import { buildSouth, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
 import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
+import { poolWestFront } from "../areas/MP1/westFronts";
 import { claimFront } from "../areas/NP1";
-import { patio as gatewayPatio } from "../areas/NP1/plan";
+import { westBed as gatewayBed } from "../areas/NP1/plan";
 import garden from "../../../data/cervantes_garden_door.json";
 import north from "../../../data/elena_north.json";
 import walls from "../../../data/lane_walls.json";
@@ -66,6 +69,8 @@ export interface ClimberSpot {
   top: number;
   base?: number;
   stemAt?: number;
+  /** Not in the photos: grown only so that later plants keep their random draws. */
+  hidden?: boolean;
 }
 
 export interface BedSpot {
@@ -417,7 +422,7 @@ function downpipe(B: Builders, box: Box6, u: number, H: number): void {
   for (let y = 0.6; y < H - 0.3; y += 1.2) box(B.ironB, u - 0.06, u + 0.06, 0.0, 0.05, y, y + 0.03);
   box(B.painted, u - 0.05, u + 0.12, 0.04, 0.16, 0.0, 0.14);
   box(B.painted, u - 0.11, u + 0.11, 0.0, 0.2, H - 0.22, H - 0.12);
-  // grey utility junction box beside the pipe, with water stain running under it
+  // grey utility junction box beside the pipe
   box(B.painted, u + 0.16, u + 0.42, 0, 0.09, 0.55, 0.88);
 }
 
@@ -870,6 +875,7 @@ export function buildArchitecture(M: Mats): Architecture {
   // 1. Registry masses minus the clearance buffers.
   const buffers = clipBuffers();
   for(const ring of cuts) buffers.push([close(ring)]);
+  buffers.push([close(balconyCut)]);
   const regPolys: Polygon[] = REGISTRY.filter((b) => !b.passage || b.passage === "Calle Elena covered walkway").map((b) => [close(b.ring), ...b.holes.map(close)]);
   let masses: MultiPolygon = [];
   try {
@@ -930,10 +936,12 @@ export function buildArchitecture(M: Mats): Architecture {
         const [chain, cross] = toLocal(evaAxis,(p[0]+q[0])/2,(p[1]+q[1])/2);
         const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
         const upper = gardenUpper(p,q);
-        // areas/NP1 draws the photographed front along the gateway patio.
         const claimed = claimFront(p,q,H);
-        if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
-        else if (!claimed) finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
+        const west = poolWestFront(p,q);
+        const pictured = frontOn(p, q);
+        if (pictured) photographedFront(B, { p, d, n, len, H }, pictured, lanterns);
+        else if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
+        else if (!claimed && west !== "traced") finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
         // classify by what lies just outside
         const mx = (p[0] + q[0]) / 2 + n[0] * 0.5;
         const mz = (p[1] + q[1]) / 2 + n[1] * 0.5;
@@ -961,7 +969,7 @@ export function buildArchitecture(M: Mats): Architecture {
         // Keep procedural candidates in their original order for B0's seeded
         // foliage stream. Discard only the geometry covered by the W1 front.
         const w1Replaced = replaceFront(mx,mz);
-        const undo = w1Replaced || claimed ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
+        const undo = w1Replaced || claimed || west === "traced" ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
           IRON_SMOOTH,TILE_MOUTHS,lanterns]) : undefined;
         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
         // how deep the house runs behind this wall (for the roof pitch)
@@ -982,11 +990,16 @@ export function buildArchitecture(M: Mats): Architecture {
         }
         if (kind === "lane" || kind === "pool") {
           const rng = mulberry32(hashString(p[0].toFixed(2) + "," + p[1].toFixed(2)));
+          // Generated openings and climbers give way to a photographed front. Later planting keeps its random draws.
+          const generated = pictured ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),IRON_SMOOTH,lanterns]) : undefined;
           detailFacade(B, e, rng, lanterns);
-          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2) });
+          generated?.();
+          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: !!pictured });
         }
         if (i < 0 || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
+        } else if (west) {
+          parapet(B, e); // the photos show flat white tops round the west of the pool
         } else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
         } else if (upper === "loggia") gardenLoggia(B, e);
@@ -2125,9 +2138,19 @@ export function buildArchitecture(M: Mats): Architecture {
     }
   }
   // deck perimeter: low white wall with hedge on the south and east
-  // Its south side stops at the raised patio by the Elena gateway.
-  const patioWest = Math.min(...gatewayPatio.outline.map((p) => p[0]));
-  B.painted.obox((DECK.x0 + patioWest) / 2, DECK.z1 + 0.1, 1, 0, patioWest - DECK.x0, 0.2, 0, 0.5);
+  // Mitre both edges against the oblique bed front. A square end either crosses
+  // the soil or leaves a wedge of lawn next to the white wall.
+  {
+    const [a,b] = gatewayBed.outline;
+    const join = (z: number) => a[0] + (z - a[1]) * (b[0] - a[0]) / (b[1] - a[1]);
+    const z = DECK.z1, back = z + 0.2;
+    const ring: P2[] = [[DECK.x0,z],[DECK.x0,back],[join(back),back],[join(z),z]];
+    B.painted.horizontal(ring,0.5);
+    ring.forEach(([x0,z0],i) => {
+      const [x1,z1] = ring[(i+1)%ring.length];
+      B.painted.quad([x0,0,z0],[x1,0,z1],[x1,0.5,z1],[x0,0.5,z0]);
+    });
+  }
 
   addElenaRepairs(B);
   addElenaLaneRepairs(B);

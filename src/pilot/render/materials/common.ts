@@ -243,8 +243,23 @@ const INDIRECT = /* glsl */ `
   float facade = smoothstep(25.,29.,station)*(1.-smoothstep(34.,36.,station))
     *smoothstep(.45,1.2,dot(lanePos,vec2(-northAxis.y,northAxis.x)))
     *(1.-smoothstep(.05,.8,-nWorld.y));
+  // IMG_2974 and IMG_3170 show the open approach between fork and gate.
+  // At low sun the lane and lawn estimates overlap here. Scale both
+  // by the light reaching level ground, allowing for diffuse sky.
+  // The sky fraction is estimated. Restore lane lighting past the gate.
+  float lowSun = 1.-smoothstep(.14,.48,uSunDir.y);
+  float groundReturn = mix(1.,.22+.78*max(0.,uSunDir.y),lowSun);
+  // Outside the gate, use distance from the paving for the return
+  // across the grass and up the plaster. The narrow lane's straight
+  // edges would otherwise project a bright column onto the houses.
+  float pastGate = smoothstep(10.84,13.,station);
+  float openGate = lowSun*smoothstep(2.25,5.,station)*(1.-pastGate);
+  float gateRadius2 = lateral*lateral + vPWorld.y*vPWorld.y;
+  float gateSpread = (1.-smoothstep(25.,49.,gateRadius2))/(1.+.22*gateRadius2);
   float lane = smoothstep(6.,10.,station)*(1.-smoothstep(35.,38.,station))
-    *(1.-smoothstep(2.1,2.85,lateral))*(1.-smoothstep(3.5+1.5*facade,5.+1.3*facade,vPWorld.y));
+    *mix(1.-smoothstep(2.1,2.85,lateral),gateSpread,openGate)
+    *(1.-smoothstep(3.5+1.5*facade,5.+1.3*facade,vPWorld.y));
+  lane *= mix(groundReturn,1.,pastGate);
   float liftLane = smoothstep(.12,2.65,vPWorld.y);
   iblIrradiance += laneSky*lane*(1.-inside)*(6.+liftLane*18.)
     *(.68+.32*max(nWorld.y,abs(dot(nWorld.xz,northAxis))));
@@ -433,9 +448,14 @@ const INDIRECT = /* glsl */ `
   #endif
   // The north gateway opens to a sunlit lawn. IMG_2974 shows a
   // brighter strip past the arch than inside the white passage.
-  float lawn = smoothstep(2.8,7.,station)*(1.-smoothstep(9.8,11.2,station))
-    *(1.-smoothstep(1.8,3.7,lateral))*(1.-smoothstep(2.3,4.4,vPWorld.y));
-  iblIrradiance += laneSky*lawn*(8.+17.*max(0.,dot(nWorld,uSunDir)));
+  // Spread low-sun bounce across the fork instead of starting mid-path.
+  // Stone, flush covers and turf share the ramp. Keep the deck clear.
+  float fork = lowSun*smoothstep(-168.25,-166.95,vPWorld.x);
+  float lawn = smoothstep(mix(2.8,.81,fork),mix(7.,6.4,fork),station)
+    *(1.-smoothstep(9.8,11.2,station))
+    *mix(1.-smoothstep(1.8,3.7,lateral),gateSpread,openGate)
+    *(1.-smoothstep(2.3,4.4,vPWorld.y));
+  iblIrradiance += laneSky*lawn*groundReturn*(8.+17.*max(0.,dot(nWorld,uSunDir)));
   #ifdef ELENA_LIME
     // IMG_2202 / 2361. Above the courtyard the sun reaches the upper
     // storey and the two returns. Fade at the eaves and at the garden edge.

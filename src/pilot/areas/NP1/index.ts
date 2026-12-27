@@ -22,6 +22,22 @@ export function claimFront(p: P2, q: P2, height: number): boolean {
   return true;
 }
 
+/** Cut the soil against a stair cheek, including where a curved bed meets the flight at an angle.
+ * Each bed lies on one side of the flight. Carry its edge 20 mm inside the wall to hide the cut. */
+function besideSteps(ring: P2[], frame: Frame, half: number, side: number): P2[] {
+  const distance = (p: P2) => side * toLocal(frame, ...p)[1] - half - 0.02;
+  const result: P2[] = [];
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i], b = ring[(i + 1) % ring.length], da = distance(a), db = distance(b);
+    if (da >= 0) result.push(a);
+    if (da * db < 0) {
+      const t = da / (da - db);
+      result.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+    }
+  }
+  return result;
+}
+
 /** The enclosed patio by Calle Elena's north gateway: levels, walls, the house front and what stands on it. */
 export function buildGatewayPatio(M: Mats) {
   const group = new Group();
@@ -33,25 +49,58 @@ export function buildGatewayPatio(M: Mats) {
   stone.horizontal(apron, 0.012);
   for (const t of [patio, planter]) stone.horizontal(t.outline, 0.008); // no lawn in the seams at the steps
   stone.horizontal(floorRing(patio), floor);
-  soil.horizontal(planter.outline, planter.rise + 0.012);
+  soil.horizontal(besideSteps(planter.outline, stairFrame, stair.width / 2, -1), planter.rise + 0.012);
   for (const run of plan.plantedRuns(patio)) {
     const side = inward(patio), t = patio.face.thickness;
-    soil.horizontal([...plan.moved(run, side * (t - 0.02)), ...plan.moved(run, side * 1.12).reverse()], floor + 0.012);
+    const band = [...plan.moved(run, side * (t - 0.02)), ...plan.moved(run, side * 1.12).reverse()];
+    const bed = besideSteps(band, stairFrame, pier.across, 1);
+    const bank = Math.sign(toLocal(notchFrame, ...run[0])[1]);
+    soil.horizontal(besideSteps(bed, notchFrame, notch.width / 2, bank), floor + 0.012);
   }
   steps(stairFrame, stair.stair.risers, stair.stair.tread, stair.width, 0);
   steps(notchFrame, notch.risers, notch.tread, notch.width, 0.01);
 
   // 2. Low walls: each run of faces is one plastered body, then the rounded pier and the plain ends.
-  for (const t of [patio, planter]) for (const run of faceRuns(t))
+  for (const t of [patio, planter]) for (const run of faceRuns(t)) {
+    // Finish the wall inside the round pier, not at the inner edge of its crown.
+    if (t === patio && Math.hypot(run[0][0] - t.outline[1][0], run[0][1] - t.outline[1][1]) < 0.001)
+      run[0] = toWorld(stairFrame, 0.025, pier.across);
     plasterWall(white, run, t.face.thickness, -0.03, wallTop(t), inward(t));
-  {
-    const ring = Array.from({ length: 13 }, (_, k): P2 => {
-      const a = (Math.PI * k) / 12;
-      return toWorld(stairFrame, pier.front + pier.r - Math.sin(a) * pier.r, pier.across - Math.cos(a) * pier.r);
-    });
-    plasterPier(white, [...ring, toWorld(stairFrame, pier.back, pier.across + pier.r), toWorld(stairFrame, pier.back, pier.across - pier.r)], -0.03, wallTop(patio));
   }
-  // The west end is not photographed: a plain face up to the floor and nothing on it, as in the model.
+  {
+    // IMG_3170: a low, round-topped stop. Keep the registered footprint and
+    // round off the leading shoulder in elevation as well as in plan.
+    const { r, across, front, back } = pier, centre = front + r, top = wallTop(patio);
+    const at = (s: number, c: number) => toWorld(stairFrame, s, across + c);
+    const start = white.vertexCount;
+    const ring = Array.from({ length: 17 }, (_, k) => at(centre - r * Math.sin(k * Math.PI / 16), -r * Math.cos(k * Math.PI / 16)));
+    plasterPier(white, [...ring, at(back, r), at(back, -r)], -0.03, top);
+    // Curve the nose down by a quarter ellipse. Transform normals by the
+    // inverse transpose of the same shear, leaving the buried base alone.
+    for (let i = 3 * start; i < white.pos.length; i += 3) {
+      const s = toLocal(stairFrame, white.pos[i], white.pos[i + 2])[0];
+      if (s >= centre || white.pos[i + 1] < 0) continue;
+      const t = Math.min(1, (centre - s) / r), h = Math.sqrt(1 - t * t);
+      white.pos[i + 1] -= r * (1 - h);
+      const n = new Vector3(white.nor[i], white.nor[i + 1], white.nor[i + 2]);
+      const slope = t / Math.max(h, 0.01);
+      n.set(n.x - slope * n.y * stairFrame.ax, n.y, n.z - slope * n.y * stairFrame.az).normalize();
+      white.nor[i] = n.x; white.nor[i + 1] = n.y; white.nor[i + 2] = n.z;
+    }
+  }
+  // IMG_3167. Continue only the visible bed. Close its soil sides without claiming a courtyard return.
+  {
+    const bed = plan.westBed;
+    const [a,b,c,d] = bed.outline;
+    const t = bed.face.thickness;
+    plasterWall(white, [a,b], t, -0.03, wallTop(bed), inward(bed));
+    const inner = plan.moved([a,b], inward(bed) * (t - 0.02));
+    const top = bed.rise + 0.012;
+    soil.horizontal([...inner,c,d], top);
+    for (const [u,v] of [[inner[1],c],[c,d],[d,inner[0]]])
+      white.quad([u[0],-0.03,u[1]], [v[0],-0.03,v[1]], [v[0],top,v[1]], [u[0],top,u[1]]);
+  }
+  // The west end beyond the hedge remains unphotographed.
   patio.edges.forEach((e, i) => {
     if (e.kind !== "end" || e.open || i === notch.edge) return;
     const { a, b, n } = terraceEdge(patio, i), t = patio.face.thickness;
@@ -74,12 +123,34 @@ export function buildGatewayPatio(M: Mats) {
     const half = width / 2 - gap, rise = floor / risers, run = (risers - 1) * tread, slab = 0.055;
     for (let i = 0; i < risers; i++) {
       const a = i * tread, y = rise * (i + 1), last = i === risers - 1;
-      bar(white, f, a, last ? run + 0.05 : run, -half, half, i ? rise * i - 0.01 : -0.03, y - slab);
+      const bottom = f === stairFrame && i === 0;
       const back = last ? run + 0.001 : a + tread + 0.02;
       const nose = Array.from({ length: 9 }, (_, k): P2 => [a - 0.022 - 0.012 * Math.sin(k * 2.7 + i * 1.9) - (k % 8 ? 0 : -0.014), -half + (2 * half * k) / 8]);
-      const ring = [...nose, [back, half] as P2, [back, -half] as P2].map(([s, c]) => toWorld(f, s, c));
+      if (bottom) {
+        // IMG_3170: the lowest stone widens left into the retreating planter.
+        // Trace its cheek in the stair frame and turn the outer corner on a
+        // provisional 85 mm radius. The centreline and rise do not move.
+        const flare: P2[] = [[back, -half], [0.21, -half - 0.055], [0.105, -half - 0.12]];
+        for (let j = 0; j <= 6; j++) {
+          const angle = (Math.PI * j) / 12;
+          flare.push([0.068 - 0.085 * Math.sin(angle), -half - 0.065 - 0.085 * Math.cos(angle)]);
+        }
+        nose.unshift(...flare);
+        // The plaster follows the stone right round the return. Extend a
+        // paving infill under the junction with the curved planter.
+        const base = [...nose, [back, half] as P2].map(([s, c]) => toWorld(f, s + 0.012, c));
+        for (let k = 1; k < base.length; k++) {
+          const [x, z] = base[k - 1], [u, v] = base[k];
+          white.quad([x,-0.03,z], [u,-0.03,v], [u,y-slab,v], [x,y-slab,z]);
+        }
+        stone.horizontal([[0.22,-half],[-0.11,-half],[-0.11,-half-0.28],[0.22,-half-0.28]].map(([s,c]) => toWorld(f,s,c)), 0.014);
+      } else {
+        bar(white, f, a, last ? run + 0.05 : run, -half, half, i ? rise * i - 0.01 : -0.03, y - slab);
+      }
+      const ring = [...nose, [back, half] as P2, ...(bottom ? [] : [[back, -half] as P2])].map(([s, c]) => toWorld(f, s, c));
       stone.horizontal(ring, y);
-      for (let k = 0; k < 8; k++) {
+      if (bottom) stone.horizontal(ring, y - slab, false);
+      for (let k = 0; k < (bottom ? nose.length : nose.length - 1); k++) {
         const [p, q] = [ring[k], ring[k + 1]];
         stone.quad([p[0], y - slab, p[1]], [q[0], y - slab, q[1]], [q[0], y, q[1]], [p[0], y, p[1]]);
         stone.quad([q[0], y - slab, q[1]], [p[0], y - slab, p[1]], [p[0], y, p[1]], [q[0], y, q[1]]);
@@ -129,12 +200,14 @@ export function buildGatewayPatio(M: Mats) {
     if (single) {
       const a = Math.min(...lanterns) - 0.2, b = Math.max(...lanterns) + 0.2, w = windows[0];
       wallPanel(white, frame, face, 0, rect(a, b, -0.02, sill - 0.1), [arch(at, foot, door.width, door.height, door.rise)]);
+      // IMG_3167. Close every projecting course on the underside, visible from the path.
+      // The standard bar has no bottom, leaving the receiver behind it exposed to the sky.
       for (const [y0, y1, out] of [[-0.1, -0.03, 0.1], [-0.16, -0.1, 0.06], [-0.2, -0.16, 0.03], [-0.62, -0.56, 0.07], [-0.68, -0.62, 0.035]])
-        bar(white, frame, a - out, b + out, face - out, 0, sill + y0, sill + y1);
+        wallPanel(white, frame, face - out, 0.004, rect(a - out, b + out, sill + y0, sill + y1));
       const half = w.width / 2, head = sill + w.height;
       wallPanel(white, frame, -0.045, 0, rect(w.at - half - 0.13, w.at + half + 0.13, sill - 0.04, head + 0.52), [arch(w.at, sill, w.width, w.height, w.rise)]);
       for (const [y0, y1, out] of [[0.1, 0.15, 0.05], [0.42, 0.47, 0.04], [0.47, 0.52, 0.08], [0.52, 0.57, 0.12]])
-        bar(white, frame, w.at - half - 0.13 - out, w.at + half + 0.13 + out, -0.045 - out, 0, head + y0, head + y1);
+        wallPanel(white, frame, -0.045 - out, 0.004, rect(w.at - half - 0.13 - out, w.at + half + 0.13 + out, head + y0, head + y1));
     }
     if (door.surround) wallPanel(white, frame, -0.04, 0, arch(at, floor, door.width, door.height, door.rise, door.surround), [arch(at, foot, door.width, door.height, door.rise)]);
     // Curved hood in three thin courses (IMG_3169).
@@ -144,7 +217,7 @@ export function buildGatewayPatio(M: Mats) {
     const l = at - door.width / 2, r = at + door.width / 2, spring = foot + door.height - door.rise, plane = 0.2;
     if (door.leaves === "louvred") {
       wallPanel(dark, frame, plane, plane + 0.05, arch(at, foot, door.width, door.height, door.rise, 0.01));
-      for (let k = 0; k < 4; k++) louvres(dark, frame, l + (door.width * k) / 4 + 0.003, l + (door.width * (k + 1)) / 4 - 0.003, foot + 0.015, spring + 0.02, plane - 0.04);
+      for (let k = 0; k < 4; k++) louvres(dark, frame, l + (door.width * k) / 4 + 0.003, l + (door.width * (k + 1)) / 4 - 0.003, foot + 0.015, spring + 0.02, plane - 0.04, foot + 0.96);
       bar(dark, frame, l, r, plane - 0.045, plane, spring + 0.02, spring + 0.06);
     } else {
       // Two glazed leaves set back under a timber head, the louvred shutters folded open against the sides (IMG_3170).
@@ -157,11 +230,15 @@ export function buildGatewayPatio(M: Mats) {
       small.seed = DARK;
       for (const a of [at - 0.05, at + 0.05]) bar(small, frame, a - 0.012, a + 0.012, plane - 0.03, plane + 0.012, foot + 0.98, foot + 1.1);
       for (const s of [-1, 1]) {
-        const hinge = toWorld(frame, s < 0 ? l + 0.02 : r - 0.02, plane - 0.02), tip = toWorld(frame, s < 0 ? l + 0.19 : r - 0.19, face - 0.16);
+        const hinge = toWorld(frame, s < 0 ? l + 0.045 : r - 0.045, plane - 0.02), tip = toWorld(frame, s < 0 ? l + 0.19 : r - 0.19, face - 0.16);
         const leaf = frameFrom(s < 0 ? hinge : tip, s < 0 ? [tip[0] - hinge[0], tip[1] - hinge[1]] : [hinge[0] - tip[0], hinge[1] - tip[1]]);
         const width = Math.hypot(tip[0] - hinge[0], tip[1] - hinge[1]);
-        louvres(brown, leaf, 0, width, foot + 0.015, spring - 0.04, -0.02);
-        bar(brown, leaf, 0.01, width - 0.01, 0.015, 0.03, foot + 0.015, spring - 0.04);
+        // IMG_3170. Looking along the patio exposes the back of each folded shutter.
+        // A thin core carries matching banks of slats. The 80 mm total thickness is estimated.
+        const reverse = frameFrom(toWorld(leaf, width, 0), [-leaf.ax, -leaf.az]);
+        for (const side of [leaf, reverse])
+          louvres(brown, side, 0, width, foot + 0.015, spring - 0.04, -0.04, foot + 0.86);
+        bar(brown, leaf, 0.01, width - 0.01, -0.005, 0.005, foot + 0.015, spring - 0.04);
       }
     }
     if (door.step) {
@@ -328,7 +405,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   add("soil", soil, M.soilMound, false);
   add("white", white, lime);
   add("shutters", dark, M.timberDark);
-  add("doors", brown, M.timber);
+  add("doors", brown, M.timberDark); // IMG_3170, dark stain around the glass and on the folded shutters
   add("glass", glass, M.glass, false);
   add("pieces", small, pieces);
   return group;

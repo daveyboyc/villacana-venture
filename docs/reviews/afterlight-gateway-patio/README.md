@@ -3,9 +3,9 @@
 Owner's note, left standing in the gateway: "this needs to be an enclosed patio space, where the windows are needs large
 double doors from the ground". The 3D model has had it since PR #503
 ([what each photo shows](../elena-north-pool-patio/README.md)); this builds it in Afterlight (`src/pilot/areas/NP1`).
-Not yet independently reviewed.
+The first review rejected the floating soil beside the main flight. This is the second candidate.
 
-Positions, outlines and levels are read from the model's `data/` files; none were changed.
+The existing patio and steps retain their recorded positions. The short western bed is a separate inferred record in `data/raised_terraces.json`.
 
 ## Built
 
@@ -38,14 +38,22 @@ hedge that ran into it.
 
 ## Missing or unsure
 
-- **West end:** no photo shows it. It is left as a plain low face with no wall, gate or hedge invented; walking stops there.
+- **West end.** IMG_3167 shows the wall and hedge beyond the second opening. Their continuation is provisional. The hidden enclosure is still unknown, and the existing stop remains. See photo request `north-pool-gateway-patio-west`.
 - The gateway itself was not changed. IMG_3170 shows a black iron gate and a flat-shouldered white arch, and suggests the
   gateway stands 1 to 1.5 m further west than it does now.
 - The neighbouring house to the west has a timber balcony bay in IMG_3167; Afterlight still draws its generated front.
 - The slatted litter bin by the yucca (IMG_3169) is not built.
 - The front faces north-north-west, so it was in shade in both the midday and golden-hour renders; the photos are brighter overall.
 
-## Pictures
+## Second candidate
+
+- At the main stair IMG_3170 shows stone right up to the white cheeks. Clip the soil inside both walls and test both flights with `node scripts/check_gateway_soil.cjs`. The test fails on f195cd5e with four hits up to 85 mm inside the flight. It also checks that the three existing beds retain soil.
+- The first stone flares about 150 mm towards the curved planter over a matching white riser. Its 85 mm corner radius and the pier's rounded shoulder are estimates. Check the narrow green sliver formerly visible at the lower left.
+- IMG_3167 shows the clipped hedge carrying on below the next shutters. The continuation follows the last wall direction for 2.2 m with a 1.27 m bed. These are inferred dimensions. The pool wall meets this face at an angle. The bed is private. No return across the lawn is inferred.
+- The projecting bands above the door have closed undersides. Slat spacing, brown stain, climber thickness and the dominant leaning trunk are estimated from IMG_3167, 3169 and 3170. The remaining crowns retain their original positions.
+- Independent recheck positions use `/afterlight?pose=-163.18,24.15,-150.38,-33.83&t=midday` for the steps and `/afterlight?pose=-169,24.4,-160.6,0&t=midday` for the western stair. Repeat in golden light. The current poses are diagnostic, not surveyed.
+
+## First candidate pictures
 
 Each is before, after, photo. `photo-*.jpg` stand roughly where the photo was taken (cameras by eye, not solved).
 IMG_3167 was taken from a spot that lies inside a wall in Afterlight, so that comparison stands nearer the pool.

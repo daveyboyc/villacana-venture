@@ -120,12 +120,13 @@ export function louvres(b: MeshBuilder, f: Frame, a0: number, a1: number, y0: nu
   for (const [p, q] of rails) bar(b, f, a0 + stile, a1 - stile, c + 0.003, c + 0.035, p, q);
   const at = (a: number, d: number, y: number): V3 => { const [x, z] = toWorld(f, a, d); return [x, y, z]; };
   for (let k = 1; k < rails.length; k++) {
-    const from = rails[k - 1][1], to = rails[k][0], count = Math.round((to - from) / 0.05), h = (to - from) / count;
+    // About eleven slats per half of each upper shutter in IMG_3169.
+    const from = rails[k - 1][1], to = rails[k][0], count = Math.round((to - from) / 0.046), h = (to - from) / count;
     for (let i = 0; i < count; i++) {
       const y = from + i * h, p = a0 + stile, q = a1 - stile;
       // Each slat falls towards the outside, so its face and its lower edge catch the light.
       b.quad(at(q, c + 0.006, y), at(p, c + 0.006, y), at(p, c + 0.03, y + h * 1.05), at(q, c + 0.03, y + h * 1.05));
-      b.quad(at(q, c + 0.014, y - 0.008), at(p, c + 0.014, y - 0.008), at(p, c + 0.006, y), at(q, c + 0.006, y));
+      b.quad(at(q, c + 0.016, y - 0.011), at(p, c + 0.016, y - 0.011), at(p, c + 0.006, y), at(q, c + 0.006, y));
     }
   }
 }

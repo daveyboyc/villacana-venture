@@ -17,6 +17,16 @@ export function plantGatewayPatio(beds: Beds) {
   const place = beds.place as (into: Leaves, ...rest: [number, number, number, number, number, number, number, THREE.Color]) => void;
   const { trunk } = beds, few = Math.sqrt(beds.density);
 
+  // The shared bark cylinders are open at both ends. Bury each end into the
+  // next segment so a turn or fork does not leave daylight between the rims.
+  type StemPoint = readonly [number, number, number];
+  function woody(a: StemPoint, b: StemPoint, r0: number, r1: number) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], length = Math.hypot(dx, dy, dz);
+    if (length < 0.0001) return;
+    const u = Math.min(0.25, r0 * 0.55 / length), v = Math.min(0.25, r1 * 0.55 / length);
+    trunk(a[0] - u * dx, a[1] - u * dy, a[2] - u * dz, b[0] + v * dx, b[1] + v * dy, b[2] + v * dz, r0, r1);
+  }
+
   // The clipped hedges: tall and broad-leaved in the curved planter (IMG_3170), lower and darker behind the long wall (IMG_3169).
   const bed = planter.planting!, row = patio.planting!;
   hedge(rounded(shrunk(planter.outline as P2[], -0.07), 2), planter.rise + 0.09, planter.rise + bed.height!, mulberry32(31701), 1);
@@ -116,7 +126,10 @@ export function plantGatewayPatio(beds: Beds) {
         const y1 = Math.min(floor + climber.height, y + Math.cos(nextLean) * l), c1 = THREE.MathUtils.clamp(c + range(rng, -0.035, 0.035), 0.16, 0.32);
         if (Math.abs(s1 - foot) > reach) s1 = foot + Math.sign(s1 - foot) * reach;
         const thin = r * (1 - (0.55 * (k + 1)) / steps);
-        trunk(...point(s, c, y), ...point(s1, c1, y1), r * (1 - (0.55 * k) / steps), thin);
+        // IMG_3170: heavy, tapering lower fork with distinct woody laterals.
+        // Preserve the branch centres and seeded shoots. Sizes are estimated.
+        const radius = (v: number) => Math.max(0.003, v * (order ? 1.4 : 1.18));
+        woody(point(s, c, y), point(s1, c1, y1), radius(r * (1 - (0.55 * k) / steps)), radius(thin));
         [s, c, y, lean] = [s1, c1, y1, nextLean * 0.92];
         path.push([s, c, y]);
         if (order < 3 && k && rng() < (order ? 0.55 : 0.7)) grow(s, c, y, lean + (rng() < 0.5 ? -1 : 1) * range(rng, 0.5, 1.15), thin * 0.62, left * range(rng, 0.35, 0.6), order + 1);
@@ -143,12 +156,17 @@ export function plantGatewayPatio(beds: Beds) {
     const rng = mulberry32(3169), [x, z] = yuccaBed.at, r = yuccaBed.r;
     const mound = new THREE.CylinderGeometry(r * 0.72, r, 0.11, 26, 1).translate(x, 0.045, z);
     beds.mounds.push(mound);
-    const stems: [number, number, number, number, number][] = [[0.35, 1.0, 3.3, 0.12, 1], [1.7, 0.7, 2.9, 0.085, 2], [2.9, 0.95, 3.0, 0.1, 3], [4.0, 0.4, 3.9, 0.105, 4], [5.2, 0.85, 3.5, 0.09, 5], [4.6, 0.3, 1.5, 0.05, 6]];
-    for (const [a, lean, h, w] of stems) {
+    const stems: [number, number, number, number, number][] = [[0.35, 1.0, 3.3, 0.16, 1], [1.7, 0.7, 2.9, 0.085, 2], [2.9, 0.95, 3.0, 0.1, 3], [4.0, 0.4, 3.9, 0.105, 4], [5.2, 0.85, 3.5, 0.09, 5], [4.6, 0.3, 1.5, 0.05, 6]];
+    for (const [a, lean, h, w, id] of stems) {
       // Swollen feet close together, the stems curving apart to heavy crowns.
       const [tx, tz] = [x + Math.cos(a) * 0.2, z + Math.sin(a) * 0.2];
-      const line = [0, 0.18, 0.45, 0.75, 1].map((t): [number, number, number] => [tx + Math.cos(a) * lean * t ** 1.25, h * t, tz + Math.sin(a) * lean * t ** 1.25]);
-      line.slice(1).forEach((q, i) => trunk(...line[i], ...q, w * (i ? 1.05 - i * 0.09 : 1.75), w * (1.05 - (i + 1) * 0.09)));
+      // The thick trunk nearest the gateway leans early, then turns upright
+      // (IMG_3169, IMG_3170). Keep the crown fixed and the lower stem in the bed.
+      const line = [0, 0.18, 0.45, 0.75, 1].map((t): [number, number, number] => {
+        const offset = lean * (id === 1 ? t + 0.11 * Math.sin(Math.PI * t) : t ** 1.25);
+        return [tx + Math.cos(a) * offset, h * t, tz + Math.sin(a) * offset];
+      });
+      line.slice(1).forEach((q, i) => woody(line[i], q, w * (i ? 1.05 - i * 0.09 : 1.75), w * (1.05 - (i + 1) * 0.09)));
       const [cx, cy, cz] = line[line.length - 1], crown = h > 2 ? 1 : 0.6;
       for (let k = 0; k < Math.round(210 * crown * Math.min(1, few + 0.2)); k++) {
         // Stiff blades all round: young ones upright, the old skirt hanging.

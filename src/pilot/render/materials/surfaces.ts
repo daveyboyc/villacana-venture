@@ -84,7 +84,9 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float pits = smoothstep(0.78, 0.9, vnoise2(q * 55.0 + 7.0)) * rFine;
   float rMid2 = 1.0 - smoothstep(0.02, 0.05, fw);
   s.rough = clamp(0.97 - 0.16 * stroke - 0.1 * patchy + 0.06 * pits - 0.08 * trowel, 0.55, 1.0);
-  s.height = bumps * 0.03 + trowel * 0.026 + stroke * 0.012 + (mid * 0.008) * rMid2 + (fine * 0.0018) * rFine
+  // Seen from a few steps away the render reads smooth and white (IMG_2193, 2245, 2680): only close up do the strokes show.
+  float close = mix(0.12, 1.0, 1.0 - smoothstep(0.002, 0.009, fw));
+  s.height = (bumps * 0.03 + trowel * 0.026 + stroke * 0.012) * close + (mid * 0.008) * rMid2 + (fine * 0.0018) * rFine
            + fbm2(q * 18.0) * 0.003 * rMid - pits * 0.0035;
   s.height *= 1.0-.94*eastWall;
   return s;

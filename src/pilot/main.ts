@@ -197,7 +197,11 @@ async function boot(): Promise<void> {
   pipeline.setAirBoxes(world.airs);
   renderer.shadowMap.needsUpdate = true;
 
-  const player = new Player({ walkable: (x, z) => world.walkable(x, z), groundY: (x, z) => world.groundY(x, z) });
+  const player = new Player({
+    walkable: (x, z) => world.walkable(x, z),
+    groundY: (x, z) => world.groundY(x, z),
+    slide: (x, z) => world.slide?.(x, z),
+  });
   function updateSections(direct = false) {
     const inX3 = region === "elena" && (x3ShadowZone > 0 ? player.x > -103 || player.z < -15 : player.x > -95 || player.z < -25);
     const south = x3ShadowZone === 2 ? player.z > 22 && player.x > -48 : player.z > 28 && player.x > -42;

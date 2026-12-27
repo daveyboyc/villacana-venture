@@ -1,5 +1,7 @@
 # Villacana project direction
 
+Taking over from another agent? [Start here](docs/START_HERE.md) for setup, the Afterlight code map and the restart checklist.
+
 ## Current focus: Afterlight, area by area (Dave, 2026-12-26)
 
 Dave: *"base has enough of a 'base' already and the remaining parts can be fixed when we get to afterlight version"*.

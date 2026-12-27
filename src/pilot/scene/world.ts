@@ -8,6 +8,7 @@ import { daliWalk } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
 import { onNorthPath } from "../areas/MP1/northGarden";
 import { buildPatios } from "../areas/MP1/patios";
+import { buildWestFronts } from "../areas/MP1/westFronts";
 import { buildGatewayPatio } from "../areas/NP1";
 import { patioWalk } from "../areas/NP1/plan";
 import { frontageWalk, local as frontageLocal } from "../areas/MP2/plan";
@@ -33,7 +34,7 @@ import { pointInPoly, distToPolyline, frameFrom, toLocal, toWorld, type Frame } 
 import { buildArchitecture, onPaving, type Architecture } from "./architecture";
 import { buildFoliage } from "./foliage";
 import { makeMats, type Mats } from "./materials";
-import { buildPool } from "./pool";
+import { buildPool, slidePastRing } from "./pool";
 import { buildProps } from "./props";
 import {
   EVA, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
@@ -51,6 +52,7 @@ export interface World {
   arch: Architecture;
   /** can the player stand here (centre point, metres)? */
   walkable: (x: number, z: number) => boolean;
+  slide?: typeof slidePastRing;
   groundY: (x: number, z: number) => number;
   surfaceAt: (x: number, z: number) => Surface;
   /** 0 outdoors, 1 inside a covered passage */
@@ -134,6 +136,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildE1(M, gmat));
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
+  group.add(buildWestFronts(M));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south
   // edge of Cervantes. The old rectangular overlap was only 1 mm deep.
@@ -226,6 +229,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (Math.abs(ma - MIGUEL_LEN + 0.15) < 0.36 && Math.abs(mc) > 0.9 && Math.abs(mc) < MIGUEL_HW + 0.3) return false;
     if (ma > MIGUEL_START-0.48 && ma < MIGUEL_START+0.15 && Math.abs(mc) > 1.14 && Math.abs(mc) < 1.94) return false;
     if (inMiddlePool(x,z,0.38) || inPool(x, z, 0.38)) return false;
+    if (slidePastRing(x, z)) return false;
     for (const o of obstacles) if (Math.hypot(x - o.x, z - o.z) < o.r + 0.2) return false;
     return true;
   };
@@ -305,5 +309,5 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   scene.add(group);
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
-  return { group, sections, mats: M, arch, walkable, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  return { group, sections, mats: M, arch, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
 }

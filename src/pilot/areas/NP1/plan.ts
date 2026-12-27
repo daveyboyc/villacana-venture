@@ -12,6 +12,7 @@ import { REGISTRY } from "../../data/registry";
 const terrace = (id: string) => raisedTerraces.find((t) => t.id === id)!;
 export const patio = terrace("north-pool-gateway-patio");
 export const planter = terrace("north-pool-gateway-planter");
+export const westBed = terrace("north-pool-gateway-west-bed");
 export const floor = patio.rise;
 export const thickness = patio.face.thickness;
 export const wallTop = (t: RaisedTerrace) => (t.face.height ?? t.rise) + t.face.coping.height;
@@ -64,6 +65,10 @@ export function moved(line: P2[], d: number): P2[] {
 export const hedgeRings: P2[][] = plantedRuns(patio).map((run) => {
   const { inset: middle, depth } = patio.planting!, side = inward(patio), end = 0.1;
   const trim = (p: P2, q: P2): P2 => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [p[0] + ((q[0] - p[0]) * end) / l, p[1] + ((q[1] - p[1]) * end) / l]; };
+  // The last photographed stretch continues beyond the second stair. Keep it one clipped mass.
+  const endPoint = run[run.length - 1];
+  if (Math.hypot(endPoint[0] - westBed.outline[0][0], endPoint[1] - westBed.outline[0][1]) < 0.002)
+    run = [...run, westBed.outline[1]];
   const n = run.length, line = [trim(run[0], run[1]), ...run.slice(1, -1), trim(run[n - 1], run[n - 2])];
   return [...moved(line, side * (middle - depth! / 2)), ...moved(line, side * (middle + depth! / 2)).reverse()];
 });
@@ -97,7 +102,7 @@ const houseEdges = patio.edges.flatMap((e, i) => (e.kind === "house" ? [edge(pat
 export const patioFront = (p: P2, q: P2) =>
   houseEdges.some((e) => distToSeg(...p, ...e.a, ...e.b) < 0.05 && distToSeg(...q, ...e.a, ...e.b) < 0.05);
 
-const box = [...patio.outline, ...planter.outline, ...apron].reduce((b, [x, z]) =>
+const box = [...patio.outline, ...planter.outline, ...westBed.outline, ...apron].reduce((b, [x, z]) =>
   [Math.min(b[0], x), Math.min(b[1], z), Math.max(b[2], x), Math.max(b[3], z)], [Infinity, Infinity, -Infinity, -Infinity]);
 const near = (x: number, z: number) => x > box[0] - 0.5 && x < box[2] + 0.5 && z > box[1] - 0.5 && z < box[3] + 0.5;
 
@@ -106,7 +111,7 @@ export const patioWest = Math.min(...apron.map((p) => p[0])) - 0.3;
 
 /** On the patio, its steps, its planter or the paving at its foot: nothing generated grows here. */
 export const onPatio = (x: number, z: number) => near(x, z) &&
-  (pointInPoly(x, z, patio.outline) || pointInPoly(x, z, planter.outline) || pointInPoly(x, z, apron));
+  (pointInPoly(x, z, patio.outline) || pointInPoly(x, z, planter.outline) || pointInPoly(x, z, westBed.outline) || pointInPoly(x, z, apron));
 
 /** Between the cheeks of the second opening, and how far in from its foot. */
 const inNotch = (x: number, z: number) => {
@@ -146,7 +151,7 @@ export function patioWalk(x: number, z: number): boolean | undefined {
   if (!near(x, z)) return undefined;
   const inside = pointInPoly(x, z, patio.outline) || inNotch(x, z) !== undefined;
   if (Math.hypot(x - yuccaBed.at[0], z - yuccaBed.at[1]) < yuccaBed.r + 0.1) return false;
-  if (beside(x, z, planter.outline, BODY) || solid.some((w) => distToSeg(x, z, ...w.a, ...w.b) < w.r)) return false;
+  if (beside(x, z, westBed.outline, BODY) || beside(x, z, planter.outline, BODY) || solid.some((w) => distToSeg(x, z, ...w.a, ...w.b) < w.r)) return false;
   if (!inside) return onFrontPaving(x, z) ? true : undefined;
   if (hedgeRings.some((ring) => beside(x, z, ring, BODY - 0.05))) return false;
   for (const f of furniture) {

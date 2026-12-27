@@ -47,6 +47,39 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Elena north gateway, second candidate (#523)
+
+- **Request** — Owner note 3, enclosed raised patio and floor-level double doors. Continue the rejected first version from f195cd5e.
+- **Evidence** — IMG_3170 shows the stone steps and pier, IMG_3169 the hedge and yucca, IMG_3167 the row of shutters and the hedge continuing west. IMG_2207 shows the furniture. The photos do not resolve the western return.
+- **Changes** — Reconcile the middle pool fronts and the Elena light and clearance work through 19d7c19. Restore uninterrupted treads, soften the pier and first step, close moulding undersides, revise shutters and plants, continue the short visible western bed and mitre the deck wall into it. [Estimates and retest views](reviews/afterlight-gateway-patio/README.md).
+- **Independent checks** — The first version had four intersections over the main treads. The technical reviewer found a second conflict between the old pool wall and the extended bed, then verified both ends of the corrected mitre, both flights and the private stops. The reported grass point near (−170, 33.9) is inside the house footprint.
+- **Checks** — The soil check, terrace geometry and source checks pass. The new inferred bed lacks a measured placement packet. Retain the placement finding and the existing request for a photograph of the western closure.
+- **Timing** — Began at 05:54 UTC. Software rendering is the slowest check. See the PR for the latest independent visual decision, run outcomes and time.
+- **Left open** — Keep the draft out of production pending independent acceptance and integration checks.
+
+### 26 December 2026 · Golden-hour gate and lifebuoy clearance (Calle Elena to north pool)
+
+- **Request** — Address the two approved robot findings along the same walk. See [#526 and the matched views](reviews/afterlight-elena-return/README.md).
+- **Evidence** — IMG_2974, 3169 and 3170 show the gate, lawn and paving. IMG_2204 and 2205 show the pool. The low-sun light is estimated.
+- **Changes** — Fade reflected light across the lawn and plaster. Allow glancing steps to slide around the three north lifebuoys without moving them. Add a two-way crouch regression to the Elena walk.
+- **Independent review** — The first lighting pass left a vertical band from the far lawn. The second passed seven walkable golden-hour views. The reviewer also found no intersections or new isolated pockets on a 10 cm grid around the rings.
+- **Checks** — Build, placement gate, layout browser regression, Elena route and four tourist tests passed. The 10 longer return walks all finished. The 40 short approaches went from 30 camera crossings to none.
+- **Time** — About 14 minutes through visual review. Rendering matched walks and compiling shaders took longest.
+- **Follow-up** — The old draft had closed, so the comparison uses a fresh main baseline. The first source push needed regenerated evidence hashes. Fixture placement, planting, the sampling alerts and a full-rate device check remain separate.
+
+### 26 December 2026 · Codex handover for Afterlight
+
+- Dave asked for a restart point after other sessions changed the workflow. Reviewed main through #524
+  (`716f5f3d`), the six notes through `493929e2`, claims #523, #525 and #526, and the closure of #471.
+- [Handover](START_HERE.md) and status reconciliation in #527. Documentation only.
+  No geometry, photo verdict or placement approval changed.
+- Checked public Afterlight H1, H16 and Base Layout responses. Captured H16 locally. Typecheck, the
+  source gate (six known failures) and the Elena walk passed. The separate MP1 probe failed on the baseline.
+- Incorporated the unmerged handover at `1ebcf663` and reproduced its stale public photo report (55 vs 82 requests).
+- From the draft at 22:58 to the write-up at 23:09 UTC. Browser checks took longest. The old probe assumes
+  superseded north risers. A wider ray found the Eva stone at the correct height where the probe
+  reported `gap: 1`. Confirm the full route against current photos and levels before repairs.
+
 ### 25 December 2026: the Calle Elena tunnel in the 3D model (elena)
 - **Asked for:** bring the model's covered walkway up to the original Afterlight; later, notes 1, 5 and 6
 - **Evidence:** twelve photos solved together (IMG_2203, 2255, 2459, 2518 to 2520, 2537, 2538, 2689, 2690, 2806, 2974) for shape
