@@ -2441,7 +2441,9 @@
    "kind": "reference feature",
    "source": "authored photo/map interpretation",
    "evidence": [
-    "IMG_2363.jpg"
+    "IMG_2363.jpg",
+    "IMG_2974.jpg",
+    "IMG_3170.jpg"
    ]
   },
   {
@@ -30836,6 +30838,12 @@
   },
   {
    "from": "photo:IMG_2974.jpg",
+   "to": "elena_north.json:elena-north-gateway",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
+  },
+  {
+   "from": "photo:IMG_2974.jpg",
    "to": "elena_portal_fittings.json:elena-portal-fittings",
    "relation": "cited-as-source",
    "visualValidation": "not established by citation"
@@ -34918,6 +34926,12 @@
    "relation": "possibly-in-view",
    "distance": 40.3,
    "angleOffset": 34.0
+  },
+  {
+   "from": "photo:IMG_3170.jpg",
+   "to": "elena_north.json:elena-north-gateway",
+   "relation": "cited-as-source",
+   "visualValidation": "not established by citation"
   },
   {
    "from": "photo:IMG_3170.jpg",

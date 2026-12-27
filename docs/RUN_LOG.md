@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Elena north photographic finish
+
+- **Scope** — [#544](https://github.com/daveyboyc/villacana-venture/pull/544) follows #538 in Afterlight. Planting, paving and architectural work started in separate worktrees at b12aa29. Integrated #542 and #540 at 2b30581.
+- **Review** — [Photos and camera comparisons](reviews/elena-543/README.md). H6 exposed a missing pair of timber doors and the reverse view showed a thin bed return. The close-up of the grille revealed exposed hedge cores. At H2 the first stair cut into a generic shrub, corrected in ee051b3. The photo-camera follow-up restored both mapped window grilles and fitted the adjacent planting in d831b9b.
+- **Checks** — The second pass cleared all five GitHub workflows. Rebuild the reference graph after every renderer edit. The later passes have an independent technical review including the stair and leaf clearances. The exact tile pitch, companion door and profiles remain provisional.
+- **Resume** — The route test caught an 80 mm headroom regression. Retain 2.20 m at the centre of the gate with a 2.18 m spring. Passes nine and ten filled the patio canopy and cleared the wall below it. Pass eight matched the gate soffit from both sides (72c9214) and added the patio vine (80df7de). Compare IMG_2974 and IMG_2806 with the latest frames. Resolve the occluded grille and wide step margin together using the paired view requested in elena-north-portal-pier. Keep full photographic and measured acceptance separate. Track open items in #543.
+
 ### 27 December 2026 · Picasso approach at the Cervantes planter
 
 - **Scope and evidence** — [#540, matched views](reviews/pilot/X3/THUJA.md). IMG_2444 shows the continuous white rim and clipped hedge. IMG_3202 shows the turn behind the pollard. IMG_2443 gives context farther along the lane. None locates the end precisely.

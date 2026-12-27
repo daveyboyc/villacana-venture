@@ -57,14 +57,16 @@
    0.75
   ],
   "height": 2.0,
-  "archSpring": 1.7,
+  "archSpring": 2.18,
   "archCrown": 2.2,
   "top": 2.55,
   "thickness": 0.3,
   "evidence": [
-   "IMG_2363.jpg"
+   "IMG_2363.jpg",
+   "IMG_2974.jpg",
+   "IMG_3170.jpg"
   ],
-  "trust": "Arched white gateway at the lane's end, crazy paving and the north pool lawn beyond (IMG_2363, looking down from the roof). Opening width and wall height estimated from door and tile sizes. Audit 2026-10-18: IMG_2202 shows the separate private 36/34 entry west of the covered walkway, not this lawn-end feature; its citation is removed. Position/dimensions unchanged and remain estimates. Owner correction 26 October: east wing now ends on unchanged registry house corner; lane patio junction uses the same line. This is source-supported topology with estimated plan anchors, not measured placement."
+  "trust": "IMG_2974 and IMG_3170 show a nearly level soffit below curved coping from opposite sides. The 2.20 m centre clearance is retained. The 2.18 m spring and 20 mm rise are provisional. Arched white gateway at the lane's end, crazy paving and the north pool lawn beyond (IMG_2363, looking down from the roof). Opening width and wall height estimated from door and tile sizes. Audit 2026-10-18: IMG_2202 shows the separate private 36/34 entry west of the covered walkway, not this lawn-end feature; its citation is removed. Position/dimensions unchanged and remain estimates. Owner correction 26 October: east wing now ends on unchanged registry house corner; lane patio junction uses the same line. This is source-supported topology with estimated plan anchors, not measured placement."
  },
  "walls": [
   {

@@ -596,6 +596,21 @@ const INDIRECT = /* glsl */ `
   float offsetFromGate = dot(lanePos,vec2(-northAxis.y,northAxis.x));
   float poolCoverage = (1.-smoothstep(-171.,-168.3,vPWorld.x))
     *(1.-smoothstep(24.,27.,vPWorld.z));
+  #if defined(ELENA_CROSSING) || defined(ELENA_UNDERPLANT)
+    // IMG_2974 and 3170. The fork beyond the gate sees open sky
+    // between the lane and the pool. Estimate its diffuse contribution
+    // only where the two existing returns leave a gap.
+    if (station > -7. && station < 6. && lateral < 4.5) {
+      float skyPatch = smoothstep(-7.,-3.,station)*(1.-smoothstep(1.,6.,station))
+        *(1.-smoothstep(1.6,4.5,lateral))*(1.-smoothstep(1.25,3.5,vPWorld.y))
+        *(1.-poolCoverage)*(1.-lawn)*(1.-inside);
+      float lit = max(0.,nWorld.y);
+      #ifdef ELENA_UNDERPLANT
+        lit = .36 + .64*max(lit,-ps.trans*nWorld.y);
+      #endif
+      iblIrradiance += laneSky*skyPatch*lit*(3.8+4.2*groundReturn);
+    }
+  #endif
   if (poolCoverage > 0. && station > -23. && station < 13. && offsetFromGate > -13. && offsetFromGate < 30.) {
     vec2 westAxis = vec2(-northAxis.y,northAxis.x);
     float strip = clamp(offsetFromGate,1.5,18.);

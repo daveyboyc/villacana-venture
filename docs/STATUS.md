@@ -8,6 +8,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 | Piece | Area | Where | State |
 |---|---|---|---|
+| [Elena north Afterlight photos](reviews/elena-543/README.md) | elena | #544 · #543 | Iterative review of the planting, paired patio doors, lamp, pier and clay paving. Stair, grille and gate seam checks passed. Photographic approval remains open at the lamp pier and stair margin. |
 | Elena north, saved notes 2 and 6 | elena | #538 | Base planting, white planters, lamp and window grilles. Positions provisional. #542 checks the lower kerb from the lane and the bed in isolation. |
 | [South upper window](reviews/mp1-south-window/README.md) | middle-pool | #534 | Each face now cuts its own openings. The window is clear and the two lamps draw once each. The pointed trim below the sill is missing and the glass is darker than in the photo. |
 | [West steps patrol](reviews/mp1-west-patrol/README.md) | middle-pool | #529 | Diagnostic only. 1,143 samples in both directions and across the bank. Exact step stations and bank profile remain estimates. |

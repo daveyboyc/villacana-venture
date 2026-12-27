@@ -20627,6 +20627,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "elena_north.json:elena-north-gateway",
    "elena_portal_fittings.json:elena-portal-fittings",
    "elena_walkway.json:elena-walkway-wall-details"
   ],
@@ -26618,6 +26619,7 @@
    "trust": "phone location"
   },
   "citedBy": [
+   "elena_north.json:elena-north-gateway",
    "raised_terraces.json:north-pool-gateway-patio",
    "raised_terraces.json:north-pool-gateway-planter",
    "ground_plan_north_pool.json:elena-gateway-approach-paving",

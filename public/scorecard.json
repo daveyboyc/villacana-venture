@@ -1521,7 +1521,7 @@
     "Facades: 0 of 71 kit parts traced from photos.",
     "How sure: 24 photographed, 29 estimated, 4 inferred, 5 known gaps.",
     "Placement: 0 of 58 features verified, 4 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 21 still open; 11 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 21 still open; 12 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -1652,6 +1652,19 @@
       "state": "open"
      },
      {
+      "id": "photo-elena-north-portal-pier",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "At the red ramp mouth, look towards the north lawn gate. Take a level 1× photo with the lamp pier foot, bottom stair, three tile columns, west grille and gate in frame. Step one tile towards the timber doors and repeat at the same height.",
+      "why": "Issue #543. The pier masks more of the grille than in IMG_2974 and the step margin looks wide in IMG_2806. A paired view with a known offset can separate camera error from wall, planter and stair placement.",
+      "photoRequest": "elena-north-portal-pier",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
       "id": "photo-elena-north-corner-square",
       "area": "elena",
       "kind": "photo",
@@ -1695,7 +1708,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 7 spots",
+    "headline": "Photos needed: 8 spots",
     "requests": [
      {
       "id": "elena-25-far-end",
@@ -1757,6 +1770,22 @@
       ],
       "ask": "On Cervantes at the mouth of Calle Elena north, stand on the south-side kerb opposite the CALLE DE ELENA corner and face it square-on: get the fan-palm bed's corner, the foot of the white wall behind it, the brown double door and the hedged tree bed across the mouth in one frame. Then one from 4-5 m up Elena north looking back down at the corner.",
       "why": "gap:elena-north-west-corner: the corner patio wall and the raised bed are built from unsolved photos and the registry house line; a solved ground view would fix the wall foot and the bed faces.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "elena-north-portal-pier",
+      "at": [
+       -152.5,
+       40.9
+      ],
+      "look": [
+       -158.6,
+       28.0
+      ],
+      "ask": "At the red ramp mouth, look towards the north lawn gate. Take a level 1× photo with the lamp pier foot, bottom stair, three tile columns, west grille and gate in frame. Step one tile towards the timber doors and repeat at the same height.",
+      "why": "Issue #543. The pier masks more of the grille than in IMG_2974 and the step margin looks wide in IMG_2806. A paired view with a known offset can separate camera error from wall, planter and stair placement.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -4914,7 +4943,7 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 130 photographed, 358 estimated, 69 inferred, 60 known gaps.",
     "Placement: 0 of 795 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 90 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 63 still open; 91 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -5852,6 +5881,19 @@
       "state": "open"
      },
      {
+      "id": "photo-elena-north-portal-pier",
+      "area": "elena",
+      "kind": "photo",
+      "ask": "At the red ramp mouth, look towards the north lawn gate. Take a level 1× photo with the lamp pier foot, bottom stair, three tile columns, west grille and gate in frame. Step one tile towards the timber doors and repeat at the same height.",
+      "why": "Issue #543. The pier masks more of the grille than in IMG_2974 and the step margin looks wide in IMG_2806. A paired view with a known offset can separate camera error from wall, planter and stair placement.",
+      "photoRequest": "elena-north-portal-pier",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
       "id": "photo-elena-north-corner-square",
       "area": "elena",
       "kind": "photo",
@@ -6233,7 +6275,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 75 spots",
+    "headline": "Photos needed: 76 spots",
     "requests": [
      {
       "id": "alberto",
@@ -6743,6 +6785,22 @@
       ],
       "ask": "On Cervantes at the mouth of Calle Elena north, stand on the south-side kerb opposite the CALLE DE ELENA corner and face it square-on: get the fan-palm bed's corner, the foot of the white wall behind it, the brown double door and the hedged tree bed across the mouth in one frame. Then one from 4-5 m up Elena north looking back down at the corner.",
       "why": "gap:elena-north-west-corner: the corner patio wall and the raised bed are built from unsolved photos and the registry house line; a solved ground view would fix the wall foot and the bed faces.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "elena-north-portal-pier",
+      "at": [
+       -152.5,
+       40.9
+      ],
+      "look": [
+       -158.6,
+       28.0
+      ],
+      "ask": "At the red ramp mouth, look towards the north lawn gate. Take a level 1× photo with the lamp pier foot, bottom stair, three tile columns, west grille and gate in frame. Step one tile towards the timber doors and repeat at the same height.",
+      "why": "Issue #543. The pier masks more of the grille than in IMG_2974 and the step margin looks wide in IMG_2806. A paired view with a known offset can separate camera error from wall, planter and stair placement.",
       "priority": 2,
       "state": "open",
       "photos": []

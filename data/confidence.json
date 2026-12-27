@@ -688,6 +688,10 @@
       "level": "photographed",
       "why": "Seen in two photos; spacing estimated to about 2 m. Head and height redrawn 4 Nov from IMG_2480/2604/2609/2618/2637: slim tube, solar panel over an LED housing, about 4 m (3.7-4.4 m)."
     },
+    "elena_north.json:elena-north-gateway": {
+      "level": "estimated",
+      "why": "IMG_2974 and IMG_3170 show a curved cap and almost level underside. Clearance, rise, opening width and location relative to the portal pier remain estimates."
+    },
     "elena_north.json:elena-north-garden-wall": {
       "level": "photographed",
       "why": "Wall and closed timber door clear in three ground photos; dimensions estimated."

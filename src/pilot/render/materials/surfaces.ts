@@ -903,30 +903,42 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       rough=mix(rough,.94,joint*cornerFinish);
       h-=.0008*joint*cornerFinish*resolved(.027);
     }
-    // IMG_2974, looking north from H6. Retain three full 420 mm courses
-    // across the existing grid. The irregular pale joints and staining
-    // are provisional, with a worn band along the middle and east rows.
+    // IMG_2686 and IMG_2806. The three 420 mm courses and pale mortar
+    // continue past the planters. Fade into the existing junction finish.
     float laneFinish=(1.-smoothstep(.78,1.6,abs(northGrid.y)))
-        *smoothstep(9.5,10.6,northGrid.x)*(1.-smoothstep(25.2,27.1,northGrid.x));
-    if (!west && !upperEva && !branch && laneFinish>0. && wp.y<.05) {
+        *smoothstep(9.5,10.6,northGrid.x)*(1.-smoothstep(35.9,37.3,northGrid.x));
+    if (west || upperEva || branch || wp.y>=.05) laneFinish=0.;
+    if (laneFinish>0.) {
       Tile slab=tileLattice(tileP,vec2(pitch),0.);
       float seed=hash21(slab.id+19.57);
       vec2 face=slab.local+seed*25.;
       float tooth=(vnoise2(tileP*76.)-.5)*resolved(.025);
       float grain=(vnoise2(face*154.)-.5)*resolved(.014);
-      float wear=fbm2(face*7.);
-      float pitting=smoothstep(.29,.46,grain);
-      float edge=slab.edge+.006*tooth+.004*(vnoise2(tileP*23.)-.5);
-      float aa=max(.001,.54*g_fw);
-      float mortar=(1.-smoothstep(.009-aa,.013+aa,edge))*resolved(.084);
-      float rim=1.-smoothstep(.011,.024,edge);
-      float splash=smoothstep(.46,.60,wear+.15*tooth+.27*grain);
-      float damp=smoothstep(.17,.74,seed+.19*smoothstep(-.48,.12,-grid.y));
-      float stain=damp*(.24+.76*splash)*(1.-.64*rim);
+      float wear=mix(.47,fbm2(face*7.),resolved(.24));
+      float pitting=smoothstep(.30,.44,grain);
+      // Filter the two axes independently so the long seams remain
+      // visible even as the joints across the path become subpixel.
+      float chip=(vnoise2(tileP*23.)-.5)*resolved(.085);
+      float width=.011+.004*tooth+.003*chip;
+      vec2 dist=min(slab.uv,1.-slab.uv)*pitch;
+      vec2 cover=clamp(min(vec2(2.*width),.5*northPixel+width-dist)/northPixel,0.,1.);
+      cover=mix(cover,vec2(2.*width/pitch),smoothstep(.25*pitch,.65*pitch,northPixel));
+      float mortar=1.-(1.-cover.x)*(1.-cover.y);
+      float rim=(1.-smoothstep(width,width+.012,slab.edge))*resolved(.048);
+      // IMG_2974. Damp marks favour the middle and east courses near
+      // the gate. Break the margins within individual tiles. Their
+      // spread and the transition to the drier garden are estimates.
+      float garden=smoothstep(21.8,26.,northGrid.x);
+      float damp=(1.-garden)*mix(.16,1.,smoothstep(-.44,.08,-northGrid.y));
+      float splash=smoothstep(.47,.61,wear+.17*tooth+.22*grain+.23*(seed-.5));
+      float stain=damp*(.12+.88*splash)*(1.-.77*rim);
       vec3 fired=mix(vec3(.385,.174,.14),vec3(.54,.272,.194),hash21(slab.id+5.2));
-      fired*=.78+.40*wear+.15*grain-.43*pitting;
-      fired*=1.-.56*stain-.19*rim;
-      vec3 joint=vec3(.61,.568,.493)*(.85+.28*wear+.42*tooth);
+      fired=mix(fired,vec3(.58,.304,.20),.36*garden);
+      fired*=.82+.37*wear+.13*grain-.62*pitting;
+      fired*=1.-.54*stain-.16*rim;
+      float scuff=smoothstep(.27,.45,chip+.22*tooth)*rim;
+      fired=mix(fired,vec3(.69,.49,.34),.39*scuff);
+      vec3 joint=vec3(.61,.568,.493)*(.85+.28*wear+.42*tooth-.28*pitting);
       c=mix(c,mix(fired,joint,mortar),laneFinish);
       rough=mix(rough,mix(.83-.19*stain,.98,mortar),laneFinish);
       float relief=.00076*grain-.0006*pitting-.0012*rim-.0024*mortar;
@@ -1002,6 +1014,49 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       grit=.62*stone+.38*grit;
       c=mix(c,vec3(.39,.365,.33)*(.48+1.04*grit),border);
     } else c = mix(c, vec3(0.295,0.282,0.255) * (0.7 + 0.6 * grit),border);
+    // IMG_2806. A pebbled strip meets the red ramp and the bottom
+    // riser. Estimate 240 mm by projecting the strip onto the plane
+    // at the pier foot. The registry apron is wider than the photo.
+    // Keep the three lane columns straight and use a provisional worn
+    // cement return for the excess width, without moving the stair.
+    if (laneFinish>0.) {
+      vec2 offset=p-vec2(${gl(WALK.ox)},${gl(WALK.oz)});
+      vec2 axis=vec2(${gl(WALK.ax)},${gl(WALK.az)});
+      float along=-dot(offset,axis);
+      float across=abs(dot(offset,vec2(-axis.y,axis.x)));
+      float aa=min(.07,northPixel.y*.55);
+      float apron=(1.-smoothstep(${gl(WALK_HW)}-.025,${gl(WALK_HW)},across))
+        *smoothstep(1.5*pitch-aa,1.5*pitch+aa,northGrid.y);
+      float footBand=1.-smoothstep(.24-aa,.24+aa,along);
+      float amount=max(border*laneFinish,apron);
+      if (amount>0.) {
+        float pebble=(vnoise2(p*89.)-.5)*resolved(.024);
+        float mineral=.98+.97*(grit-.5)+.54*pebble;
+        // IMG_2459 and 2806. A fine, exposed mix in pale cement.
+        // As the chips fall below a pixel, retain only soft clusters
+        // of flecks. Large dark patches read like individual stones.
+        if (footBand>0.) {
+          float fleck=(vnoise2(p*63.)-.5)*resolved(.034);
+          float cluster=(vnoise2(p*39.+vec2(.3,.8))-.5)*resolved(.058);
+          float gravel=.74*cluster+.83*fleck+.4*pebble;
+          float dark=smoothstep(.10,.34,gravel);
+          float chalk=smoothstep(.16,.39,-gravel);
+          mineral*=1.+footBand*(.018+.27*chalk-.34*dark-.21*gravel);
+          grit+=footBand*(.17*gravel-.07*dark);
+        }
+        float contact=1.-smoothstep(0.,.049,mix(edgeD,along,footBand));
+        vec3 stone=vec3(.282,.268,.229);
+        if (apron>0.) {
+          float seam=clamp(min(.006,.5*northPixel.y+.003-abs(along-.24))/northPixel.y,0.,1.);
+          float wear=vnoise2(p*7.)+.34*pebble;
+          vec3 cement=vec3(.365,.31,.252)*(.82+.32*wear);
+          stone=mix(stone,mix(cement,vec3(.46,.412,.341),footBand),apron);
+          mineral*=1.-.37*seam;
+        }
+        c=mix(c,stone*mineral*(1.-.33*contact),amount);
+        border=max(border,amount);
+      }
+    }
     h = mix(h, (grit - 0.5) * 0.003,border);
     rough = mix(rough - 0.08,0.94,border);
     float damp = (1.0 - smoothstep(0.0, 0.16, edgeD)) * smoothstep(0.35, 0.65, fbm2(p * 1.5));
@@ -1317,7 +1372,32 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if (tread) q = local * vec2(0.96,1.0);
   g_fw = pfwidth(q);
   s.albedo = terracottaTile(q, 0.24, 3.0, r, h);
-  if (tread) s.albedo *= vec3(0.78,0.58,0.54);
+  if (tread) {
+    // IMG_2459. Long narrow tiles face each white riser. Fit the
+    // measured 130 mm nose pitch and square back row to the built
+    // 500 mm step, leaving the painted 40 mm lip untouched.
+    float course=floor(local.x/.5);
+    float depth=local.x-.5*course-.04;
+    float across=${gl(walkway.level.rampAcross[0])}-local.y;
+    float joint=max(.001,g_fw);
+    float back=smoothstep(.23-.5*joint,.23+.5*joint,depth);
+    vec2 widths=vec2(${gl(walkway.measured.portal.noseTile[1])},.24);
+    vec2 dist=abs(fract(across/widths+.5)-.5)*widths;
+    // Thin lime joints with occasional worn edges, unlike the broad
+    // sandy mortar of the outdoor lane.
+    float edge=min(mix(dist.x,dist.y,back),min(abs(depth-.23),abs(depth-.46)));
+    float seam=clamp(min(.003,.5*joint+.0015-edge)/joint,0.,1.);
+    vec2 cell=floor(across/widths);
+    float seed=mix(hash21(vec2(course,cell.x)),hash21(vec2(course+4.,cell.y)),back);
+    float wear=fbm2(local*8.+seed*3.);
+    float grain=(vnoise2(local*95.)-.5)*resolved(.022);
+    float spot=smoothstep(.68,.86,wear+.38*grain);
+    vec3 clay=mix(vec3(.193,.061,.048),vec3(.304,.111,.086),seed);
+    clay*=.91+.19*wear+.14*grain-.26*spot;
+    s.albedo=mix(clay,vec3(.53,.43,.36)*(.77+.37*wear),seam);
+    r=mix(.58+.16*wear,.92,seam);
+    h=(.0003*grain-.0011*seam)*resolved(.017);
+  }
   s.rough = r; s.height = h;
   return s;
 }`,
@@ -1337,6 +1417,30 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.albedo = mix(vec3(0.5, 0.045, 0.03), vec3(0.45, 0.2, 0.15), (1.0 - stud) * dust * 0.35);
   s.rough = 0.8 - stud * 0.15;
   s.height = stud * 0.0025;
+  // The Elena ramp has dusty, squared rubber pads, aligned with the
+  // incline in IMG_2459. Other rubber fittings keep their own finish.
+  vec2 rel=wp.xz-uCoverA[0].xy;
+  vec2 axis=uCoverA[0].zw;
+  vec2 local=vec2(dot(rel,axis)+uCoverB[0].x,dot(rel,vec2(-axis.y,axis.x)));
+  vec2 pixel=max(fwidth(local),vec2(.0004));
+  if (local.x>=-.001 && local.x<${gl(walkway.level.rampLength)}+.001 &&
+      local.y>=${gl(walkway.level.rampAcross[0])}-.001 && local.y<=${gl(WALK_HW)}+.001) {
+    vec2 ramp=vec2(local.x*1.029,local.y-${gl(walkway.level.rampAcross[0])});
+    // Estimated 22 mm pitch. Average both axes at oblique angles
+    // instead of letting the raised dots shimmer during a walk.
+    vec2 d=abs(fract(ramp/.022)-.5)*.022;
+    vec2 pad=clamp(min(vec2(.016),.5*pixel+.008-d)/pixel,0.,1.);
+    pad=mix(pad,vec2(.016/.022),smoothstep(.005,.014,pixel));
+    float cap=pad.x*pad.y;
+    float grain=(vnoise2(ramp*83.)-.5)*(1.-smoothstep(.004,.012,max(pixel.x,pixel.y)));
+    float scuff=smoothstep(.46,.73,dust+.29*grain);
+    float edge=1.-smoothstep(.01,.14,ramp.x);
+    float powder=clamp(.07+.11*(1.-cap)+.19*scuff+.12*edge+.07*grain,0.,1.);
+    vec3 rubber=vec3(.247,.024,.027)*(.72+.35*cap+.16*dust);
+    s.albedo=mix(rubber,vec3(.345,.171,.142),powder);
+    s.rough=.87-.19*cap+.06*scuff;
+    s.height=.0019*cap+.00025*grain;
+  }
   return s;
 }`,
   });

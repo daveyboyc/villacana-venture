@@ -1,7 +1,7 @@
 import fittings from "../../../data/elena_portal_fittings.json";
 import * as THREE from "three";
 import { pilotMaterial } from "../render/materials/common";
-import { LANES, rectRing } from "./site";
+import { LANES, rectRing, WALK, WALK_HW } from "./site";
 import type { Mats } from "./materials";
 import { mulberry32 } from "../util/rng";
 import north from "../../../data/elena_north.json";
@@ -9,7 +9,17 @@ import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import { MeshBuilder, type V3 } from "../util/mesh";
 import type { Builders } from "./architecture";
 
-const { grilleStation, lantern } = fittings;
+const { grilleStation, lantern, shoulderStations } = fittings;
+// IMG_2974/2806. The first cage is directly behind the wall light.
+// Here the pilot's gate return is at lane offset ~1.62, in front of
+// the registry wall. Keep the shutter in front of that return and
+// leave soil between the sill and trough lip. Projection estimated.
+const gateShift = -.36;
+const grilleBays = [
+  { centre: shoulderStations[0], shift: gateShift },
+  { centre: shoulderStations[1], shift: 0 },
+  { centre: grilleStation, shift: 0 }
+];
 
 // IMG_2967, 2800 and 2197. North from the crossing along Elena, west
 // along Cervantes. The lane centrelines differ from square by 0.58°.
@@ -137,16 +147,7 @@ function underside(m: MeshBuilder, f: Frame, y: number, a: number, b: number, c:
   m.horizontal(rectRing(f,a,b,c,d),y,false);
 }
 
-/**
- * Provisional returns between existing wall ends, measured in the pilot
- * from the pool end of Elena. Stations increase toward Cervantes, positive
- * offsets are west. Only the wall junctions are inferred. No public opening
- * is closed. Refit these positions if the traced garden wall replaces the
- * current lane generator (its east face is about 1.35 m nearer the path).
- */
-export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberDark"|"ironG"|"terra"|"ironB"|"ceramic"|"coir">): void {
-  const { from, to } = north.lane;
-  const f = frameFrom(from as P2, [to[0] - from[0], to[1] - from[1]]);
+function masonry(f: Frame) {
   const box = (m: MeshBuilder, a: number, b: number, c: number, d: number, low: number, high: number) => {
     const [x,z] = toWorld(f, (a+b)/2, (c+d)/2);
     m.obox(x,z,f.ax,f.az,b-a,d-c,low,high);
@@ -162,6 +163,21 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
     if (c<w) underside(m,f,low,u,v,c,w);
     if (r<d) underside(m,f,low,u,v,r,d);
   };
+
+  return { box, cap };
+}
+
+/**
+ * Provisional returns between existing wall ends, measured in the pilot
+ * from the pool end of Elena. Stations increase toward Cervantes, positive
+ * offsets are west. Only the wall junctions are inferred. No public opening
+ * is closed. Refit these positions if the traced garden wall replaces the
+ * current lane generator (its east face is about 1.35 m nearer the path).
+ */
+export function addElenaLaneRepairs(B: LaneBuilders): void {
+  const { from, to } = north.lane;
+  const f = frameFrom(from as P2, [to[0] - from[0], to[1] - from[1]]);
+  const { box, cap } = masonry(f);
 
   // IMG_2200/2201, 2363 and 2974. The east gateway wing ends at offset
   // -1.00, the garden wall starts at -2.00. Retain the photographed dark
@@ -204,16 +220,51 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   // IMG_2974. Turn the impost moulding around the pier and mount
   // a tapered black carriage lamp over the bed. Size, attachment and
   // frosted daylight finish are provisional. No additional light source.
-  box(B.painted,19.95,20.431,1.043,1.43,1.679,1.741);
-  underside(B.painted,f,1.679,19.95,20.431,1.043,1.43);
+  // Keep both pilasters square to the arch. The existing face band
+  // projects to -0.36. The fillets return along the sides of the pier.
+  for (const side of [-1,1]) {
+    const centre = side*(WALK_HW+.125);
+    const moulding = (a:number,b:number,r:number,y:number,top:number) => {
+      const [x,z] = toWorld(WALK,(a+b)/2,centre);
+      B.painted.obox(x,z,WALK.ax,WALK.az,b-a,2*r,y,top);
+      underside(B.painted,WALK,y,a,b,centre-r,centre+r);
+    };
+    moulding(-.325,-.29,.153,.776,1.633);
+    moulding(-.339,.014,.182,1.633,1.67);
+    moulding(-.357,.043,.201,1.67,1.75);
+    moulding(-.367,.049,.206,1.75,1.768);
+  }
+
   const { station, offset } = lantern;
-  box(B.ironB,station-.05,station+.05,1.36,1.406,2.12,2.435);
-  box(B.ironB,station-.02,station+.02,offset-.007,1.377,2.364,2.395);
-  const lamp = (m: MeshBuilder, half: number, y: number, rim: number, top: number) =>
-    box(m,station-half,station+half,offset-rim,offset+rim,y,top);
-  lamp(B.ironB,.081,2.04,.081,2.066);
-  lamp(B.ironB,.129,2.292,.129,2.316);
-  lamp(B.ironB,.032,2.36,.032,2.431);
+  // The fixture sits beyond the end of the pier. Wrap the anchoring
+  // strap round to the masonry and carry the lamp on a scrolled arm.
+  const iron = (a:number,b:number,c:number,d:number,y:number,top:number) => {
+    box(B.ironB,a,b,c,d,y,top);
+    underside(B.ironB,f,y,a,b,c,d);
+  };
+  iron(station-.044,station+.044,1.333,1.373,1.816,2.112);
+  for (const h of [1.86,2.046]) iron(station-.018,20.076,1.35,1.389,h,h+.032);
+  iron(station-.016,station+.016,offset-.016,1.35,1.971,2.001);
+  iron(station-.021,station+.021,offset-.021,offset+.021,1.95,2.04);
+  // A curled strip of flat iron in the plane of the bracket.
+  const scroll = (i:number,j:number):V3 => {
+    const t=i/28, a=t*Math.PI*1.7;
+    const r=.128-.105*t+(j<2?.009:-.009);
+    const [x,z]=toWorld(f,station+(j===0||j===3?.011:-.011),1.208+r*Math.cos(a));
+    return [x,1.93-r*Math.sin(a),z];
+  };
+  for (let i=0;i<28;i++) for (let j=0;j<4;j++) {
+    const k=(j+1)%4;
+    B.ironB.quad(scroll(i,j),scroll(i,k),scroll(i+1,k),scroll(i+1,j));
+  }
+  B.ironB.quad(scroll(28,0),scroll(28,1),scroll(28,2),scroll(28,3));
+  const lamp = (half:number,y:number,top:number) =>
+    iron(station-half,station+half,offset-half,offset+half,y,top);
+  lamp(.047,2.021,2.04);
+  lamp(.081,2.04,2.066);
+  lamp(.129,2.292,2.316);
+  lamp(.032,2.36,2.381);
+  lamp(.015,2.381,2.431);
   const shade = (m: MeshBuilder, y: number, r: number, h: number, R: number, trim: number) => {
     const corner = (i: number, radius: number, height: number, inset=0): V3 => {
       const u = i%4 < 2 ? 1 : -1, v = (i+1)%4 < 2 ? 1 : -1;
@@ -235,6 +286,8 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   };
   shade(B.ceramic,2.065,.072,2.294,.112,.012);
   shade(B.ironB,2.315,.121,2.369,.03,0);
+  shade(B.ironB,2.384,.014,2.404,.027,0);
+  shade(B.ironB,2.404,.027,2.428,.012,0);
   // Soil behind the new kerb follows the same taper as the planting.
   B.coir.obox((start[0]+end[0])/2+.15*f.cx,(start[1]+end[1])/2+.15*f.cz,
     run/span,rise/span,span,.18,0,.174);
@@ -245,23 +298,50 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   box(B.stucco,10.655,10.855,2.38,2.58,-.02,2.01);
   cap(B.painted,2.01,2.075,[10.625,10.885,2.37,2.58],[10.655,10.855,2.38,2.58]);
 
+  for (const {centre,shift} of grilleBays) {
+    const [ox,oz] = toWorld(f,0,shift);
+    addGrille(B,{...f,ox,oz},centre,shift ? 2.24 : 2.04);
+  }
+
+  addCornerBeds(B);
+  addOppositeFrontage(B);
+
+  // IMG_2455 and 2800. Narrow return from the generated low wall into
+  // the taller plaque wall. Their ends are 40 mm apart longitudinally.
+  box(B.stucco,32.965,33.115,2.045,2.335,-.02,1.84);
+  box(B.painted,32.96,33.13,2.025,2.35,1.84,1.945);
+
+  // IMG_2540. Return the white wall around the garden corner behind
+  // the planting. Join the two perpendicular runs, including their coping.
+  box(B.stucco,36.54,37.035,-2.695,-2.065,-.02,1.845);
+  box(B.painted,36.53,37.065,-2.71,-2.04,1.845,1.965);
+  // The segmented Cervantes wall has a second 1 cm slit at its kink.
+  box(B.stucco,36.855,37.165,-3.555,-3.45,-.02,1.855);
+  box(B.painted,36.84,37.18,-3.56,-3.445,1.855,1.975);
+}
+
+type LaneBuilders = Pick<Builders,"stucco"|"painted"|"timberDark"|"ironG"|"terra"|"ironB"|"ceramic"|"coir">;
+
+function addGrille(B: LaneBuilders, f: Frame, centre: number, seat: number): void {
   // H7, IMG_2461 and 2201. The camera ray meets the blank west
   // frontage at station 28.99, offset 2.00. The rendered lane wall
   // stands forward of the house here. Return the surround to the house
   // above its coping and keep the adjacent bay beyond 30.2 separate.
   // All dimensions and this station are provisional photographic fits.
-  const centre = grilleStation;
+  const { box, cap } = masonry(f);
   const bay = (m: MeshBuilder, a: number, b: number, front: number, back: number, y: number, top: number) =>
     box(m, centre+a, centre+b, front, back, y, top);
   bay(B.stucco,-.565,.565,1.925,2.415,1.81,2.565);
-  bay(B.painted,-.565,.565,1.925,2.04,.34,1.82);
+  bay(B.painted,-.565,.565,1.925,seat,.34,1.82);
   bay(B.painted,-.63,.63,1.57,2.02,.055,.37);
   underside(B.painted,f,.055,centre-.63,centre+.63,1.57,2.02);
   cap(B.terra,.37,.405,[centre-.657,centre+.657,1.546,2.02],[centre-.63,centre+.63,1.57,2.02]);
   bay(B.terra,-.475,.475,1.805,1.95,1.365,1.404);
   underside(B.terra,f,1.365,centre-.475,centre+.475,1.805,1.925);
-  underside(B.stucco,f,1.81,centre-.565,centre+.565,2.04,2.415);
-  cap(B.painted,2.485,2.585,[centre-.60,centre+.60,1.79,2.41],[centre-.565,centre+.565,1.925,2.41]);
+  underside(B.stucco,f,1.81,centre-.565,centre+.565,seat,2.415);
+  // IMG_2971. Stepped plaster throat under the projecting cornice.
+  cap(B.painted,2.436,2.485,[centre-.578,centre+.578,1.851,2.395],[centre-.565,centre+.565,1.925,2.395]);
+  cap(B.painted,2.485,2.585,[centre-.60,centre+.60,1.79,2.41],[centre-.578,centre+.578,1.851,2.395]);
   for (const y of [.46,1.14,1.98,2.39]) {
     bay(B.ironG,-.557,.557,1.606,1.629,y,y+.018);
     for (const s of [-.548,.548]) bay(B.ironG,s-.01,s+.01,1.615,1.932,y,y+.018);
@@ -302,61 +382,49 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
       }
     }
   }
-
-  addCornerBeds(B);
-  addOppositeFrontage(B);
-
-  // IMG_2455 and 2800. Narrow return from the generated low wall into
-  // the taller plaque wall. Their ends are 40 mm apart longitudinally.
-  box(B.stucco,32.965,33.115,2.045,2.335,-.02,1.84);
-  box(B.painted,32.96,33.13,2.025,2.35,1.84,1.945);
-
-  // IMG_2540. Return the white wall around the garden corner behind
-  // the planting. Join the two perpendicular runs, including their coping.
-  box(B.stucco,36.54,37.035,-2.695,-2.065,-.02,1.845);
-  box(B.painted,36.53,37.065,-2.71,-2.04,1.845,1.965);
-  // The segmented Cervantes wall has a second 1 cm slit at its kink.
-  box(B.stucco,36.855,37.165,-3.555,-3.45,-.02,1.855);
-  box(B.painted,36.84,37.18,-3.56,-3.445,1.855,1.975);
 }
 
 /** IMG_2461. The two weathered shutters share one local material. The
  * projecting lips catch diffuse light from the opposite limewashed wall.
  * Stain, edge bevel and falloff into the recess are provisional. */
-function addGrilleShutter(group: THREE.Group, f: Frame): void {
+function addGrilleShutter(group: THREE.Group, lane: Frame): void {
   const wood = new MeshBuilder();
-  const board = (u: number, width: number, front: number, back: number, low: number, high: number) => {
-    const [x,z] = toWorld(f,grilleStation+u,(front+back)/2);
-    wood.obox(x,z,f.ax,f.az,width,back-front,low,high);
-  };
-  wood.seed = -1; // recessed backing
-  board(0,.88,1.896,1.95,1.40,2.425);
-  for (const offset of [-.22,.22]) {
-    wood.seed = 0;
-    for (const u of [offset-.194,offset+.194])
-      board(u,.044,1.853,1.904,1.403,2.43);
-    for (const y of [1.403,1.889,2.377]) {
-      board(offset,.35,1.852,1.905,y,y+.052);
-      // The lowest rail is bedded in the sill. The two higher ones
-      // project from the backing between the inner faces of the stiles.
-      const u = grilleStation+offset;
-      if (y>1.404) underside(wood,f,y,u-.172,u+.172,1.852,1.896);
-    }
-    for (let k=0;k<22;k++) {
-      wood.seed = 1+k+(offset>0 ? 22 : 0);
-      const y=1.456+.039*k+(k>=11?.052:0);
-      // Keep the 34 mm rise in each 39 mm pitch. The upper leading
-      // corner is eased within that profile. Ends embed in the stiles.
-      const edge = (side: number, depth: number, h: number): V3 => {
-        const [x,z] = toWorld(f,grilleStation+offset+side*.174,1.852+depth);
-        return [x,y+h,z];
-      };
-      const strip = (d0: number, h0: number, d1: number, h1: number) =>
-        wood.quad(edge(1,d0,h0),edge(-1,d0,h0),edge(-1,d1,h1),edge(1,d1,h1));
-      strip(0,0,0,.007);
-      strip(0,.007,.003,.0115);
-      strip(.003,.0115,.048,.034);
-      strip(.048,.024,0,0);
+  for (const {centre,shift} of grilleBays) {
+    const [ox,oz] = toWorld(lane,0,shift);
+    const f = {...lane,ox,oz};
+    const board = (u: number, width: number, front: number, back: number, low: number, high: number) => {
+      const [x,z] = toWorld(f,centre+u,(front+back)/2);
+      wood.obox(x,z,f.ax,f.az,width,back-front,low,high);
+    };
+    wood.seed = -1; // recessed backing
+    board(0,.88,1.896,1.95,1.40,2.425);
+    for (const offset of [-.22,.22]) {
+      wood.seed = 0;
+      for (const u of [offset-.194,offset+.194])
+        board(u,.044,1.853,1.904,1.403,2.43);
+      for (const y of [1.403,1.889,2.377]) {
+        board(offset,.35,1.852,1.905,y,y+.052);
+        // The lowest rail is bedded in the sill. The two higher ones
+        // project from the backing between the inner faces of the stiles.
+        const u = centre+offset;
+        if (y>1.404) underside(wood,f,y,u-.172,u+.172,1.852,1.896);
+      }
+      for (let k=0;k<22;k++) {
+        wood.seed = 1+k+(offset>0 ? 22 : 0);
+        const y=1.456+.039*k+(k>=11?.052:0);
+        // Keep the 34 mm rise in each 39 mm pitch. The upper leading
+        // corner is eased within that profile. Ends embed in the stiles.
+        const edge = (side: number, depth: number, h: number): V3 => {
+          const [x,z] = toWorld(f,centre+offset+side*.174,1.852+depth);
+          return [x,y+h,z];
+        };
+        const strip = (d0: number, h0: number, d1: number, h1: number) =>
+          wood.quad(edge(1,d0,h0),edge(-1,d0,h0),edge(-1,d1,h1),edge(1,d1,h1));
+        strip(0,0,0,.007);
+        strip(0,.007,.003,.0115);
+        strip(.003,.0115,.048,.034);
+        strip(.048,.024,0,0);
+      }
     }
   }
   const finish = pilotMaterial({
@@ -364,10 +432,13 @@ function addGrilleShutter(group: THREE.Group, f: Frame): void {
     surface: /* glsl */ `
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   PS s = newPS();
-  vec2 lane = vec2(${f.ax},${f.az});
-  vec2 p = wp.xz - vec2(${f.ox},${f.oz});
-  float u = dot(p,lane) - ${grilleStation};
-  float depth = dot(p,vec2(-lane.y,lane.x)) - 1.852;
+  vec2 lane = vec2(${lane.ax},${lane.az});
+  vec2 p = wp.xz - vec2(${lane.ox},${lane.oz});
+  float station = dot(p,lane);
+  bool gate = abs(station - ${shoulderStations[0]}) < 1.;
+  float u = gate ? station - ${shoulderStations[0]} :
+    (abs(station - ${shoulderStations[1]}) < 1. ? station - ${shoulderStations[1]} : station - ${grilleStation});
+  float depth = dot(p,vec2(-lane.y,lane.x)) - 1.852 - (gate ? ${gateShift} : 0.);
   bool slat = vPSeed > .5;
   vec2 grainUV = slat ? vec2(u,wp.y+depth) : vec2(wp.y,u);
   float grain = fbm2(grainUV*vec2(3.,83.)+vPSeed*3.19);
@@ -491,6 +562,68 @@ export function addElenaGrilleClimber(group: THREE.Group, M: Mats): void {
       spray(root.clone().lerp(fork,.35+.065*j),end);
     }
   }
+  // IMG_2461/2971. Pruned side spurs carry short drooping shoots.
+  // Work after the portal hedge to preserve its random sequence.
+  const secondary = [
+    bough([limbs[0][12],pos(28.16,1.83,1.36),pos(28.22,1.81,1.51)],.024,.008),
+    bough([limbs[0][20],pos(27.87,1.83,1.48),pos(27.91,1.85,1.67),
+      pos(27.86,1.84,1.83),limbs[2][15]],.028,.008),
+    bough([limbs[2][7],pos(28.15,1.82,2.08),pos(28.21,1.81,2.32),
+      pos(28.16,1.8,2.53)],.015,.004)
+  ];
+  const outer = new THREE.Vector3(-f.cx,0,-f.cz);
+  const along = new THREE.Vector3(f.ax,0,f.az);
+  const bladeAt = (p:THREE.Vector3,d:THREE.Vector3,size:number,width:number,tone:THREE.Color) => {
+    const q = new THREE.Quaternion().setFromUnitVectors(up,d.normalize());
+    q.multiply(new THREE.Quaternion().setFromAxisAngle(up,random()*Math.PI));
+    leaves.push(new THREE.Matrix4().compose(p,q,new THREE.Vector3(size*width,size,size)));
+    colours.push(tone);
+  };
+  for (const branch of [...secondary,limbs[0],limbs[2],limbs[3],main.slice(15)]) {
+    for (let j=2;j<branch.length;j+=3) {
+      const a=branch[j];
+      const rise=random()*.18+.055;
+      const end=a.clone().addScaledVector(along,(random()-.5)*.3)
+        .addScaledVector(outer,.045+random()*.105).addScaledVector(up,rise);
+      stem(a,end,.005,.0018);
+      for (let i=0;i<8;i++) {
+        const angle=i*2.4+j;
+        const dir=along.clone().multiplyScalar(Math.cos(angle))
+          .addScaledVector(outer,.4+.65*Math.sin(angle)).addScaledVector(up,random()-.9);
+        const tone=new THREE.Color(.042,.087,.027).lerp(new THREE.Color(.145,.182,.044),random()**3);
+        bladeAt(a.clone().lerp(end,.16+.12*i),dir,.078+.046*random(),1.24,tone);
+      }
+    }
+  }
+
+  // IMG_2461/2969. Extend the low existing bed masses with overlapping
+  // whorls. Estimated growth, brightest by the cane. The roots are
+  // inside the dark volume and the tips stay behind the .87 m kerb.
+  const shrub = (s:number,height:number,r:number,gold:boolean) => {
+    const centre=pos(s,1.45,height);
+    for(let j=0;j<212;j++) {
+      const y=.5+.5*Math.cos(j*2.39996);
+      const a=random()*Math.PI*1.26-.63*Math.PI;
+      const tilt=1.36*y-.36, radial=Math.sqrt(1-tilt*tilt);
+      const normal=along.clone().multiplyScalar(radial*Math.sin(a))
+        .addScaledVector(outer,radial*Math.cos(a)).addScaledVector(up,.85*tilt);
+      const base=centre.clone().addScaledVector(normal,r*.87);
+      const tip=centre.clone().addScaledVector(normal,r*(.96+.12*random()))
+        .addScaledVector(up,.015+random()*.032);
+      stem(base,tip,.003,.0016);
+      const light=gold && random()<.29;
+      const tint=light ? new THREE.Color(.32,.35,.076) : new THREE.Color(.059,.126,.038);
+      for(let k=0;k<5;k++) {
+        const angle=2.4*k+j;
+        const d=normal.clone().multiplyScalar(.6).addScaledVector(up,.24+random()*.56)
+          .addScaledVector(outer,.85*Math.cos(angle)).addScaledVector(along,.85*Math.sin(angle));
+        const tone=tint.clone().multiplyScalar((.54+random()*.82)*(.82+.38*y));
+        bladeAt(base.clone().lerp(tip,.32+.17*k),d,.071+random()*.043,1.08,tone);
+      }
+    }
+  };
+  shrub(28.05,.45,.395,true);
+  shrub(29.85,.45,.395,false);
   const blade = new THREE.BufferGeometry();
   blade.setAttribute("position",new THREE.Float32BufferAttribute(
     [0,0,0,-.28,.36,-.075,-.19,.69,-.06,0,1,-.20,.19,.69,-.06,.28,.36,-.075,0,.47,.015],3));
