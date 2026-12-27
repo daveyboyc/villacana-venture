@@ -1,3 +1,4 @@
+import { addPortalFittings, portalWindow } from "./elena-portal-fittings";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import data from "../data/elena_walkway.json";
@@ -41,6 +42,7 @@ export const walkwayRing = (): Vec2[] => [walkwayPoint(0, -HALF), walkwayPoint(L
 /** Whether a ground-floor wall position lies on the walkway's side walls or portal faces (generic shutters are skipped there). */
 export function inElenaWalkway(x: number, z: number): boolean {
   if (off()) return false;
+  if (portalWindow(x, z)) return true;
   const a = along(x, z), b = across(x, z);
   return a > -0.4 && a < LEN + 0.4 && Math.abs(b) < HALF + 0.4;
 }
@@ -202,6 +204,8 @@ export function addElenaWalkway(scene: THREE.Scene, details = false): THREE.Grou
   });
   const brown = solid("#503928", 0.5), brownDark = solid("#39281d", 0.55), brass = solid("#b08a3e", 0.35, 0.5), iron = solid("#2d4a41", 0.6), dark = solid("#1d2123", 0.6);
   const sillRed = solid("#a4492f", 0.7), cover = solid("#7c2a26", 0.75);
+
+  addPortalFittings(kit, root, LANE, outside, iron, brownDark, sillRed, dark);
 
   // ---- Floor.
   const T = M.floor.tile, unit = M.floor.insert, repeat: Vec2 = [unit * FLOOR_UNITS, unit * FLOOR_UNITS], from = M.floor.insertAt as Vec2;

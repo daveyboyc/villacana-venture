@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Elena north, inbox notes 2 and 6
+
+- **Scope** — [#538](https://github.com/daveyboyc/villacana-venture/pull/538) follows the two outstanding Base requests on main 281fc33. The gateway, enclosure and steps are already in the model. No note asked to change the sync test.
+- **Evidence** — Compared the highlighted wall and entrance against IMG_2686, 2198, 2201, 2969, 2971, 2461, 2806 and 2974. Used the provisional kerbed strip from #376. The two boxes remain at their original positions. The trained cane follows Afterlight station 28.28. The lamp and western grille positions now come from a single file for both renderers.
+- **Checks** — Run `node scripts/test_elena_notes.cjs` to test the planter meshes, path clearance and lamp contact. The first data change also flagged thirteen unrelated features because the fittings were a shared field. Recording them as their own feature keeps those existing positions unchanged. The bed and fittings still require measured placement. The stone shelf cannot yet be assigned to a window.
+
+
 ### 27 December 2026 · Gateway and north perimeter integration
 
 - Merged the #523 gateway from main into #530. The wall generator respects both the gallery and the perimeter wall height. Planting keeps the patio exclusions, north hedge replacements and draw order. The bed beyond the stair remains inferred.

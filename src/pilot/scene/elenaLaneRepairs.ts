@@ -1,3 +1,4 @@
+import fittings from "../../../data/elena_portal_fittings.json";
 import * as THREE from "three";
 import { pilotMaterial } from "../render/materials/common";
 import { LANES, rectRing } from "./site";
@@ -8,7 +9,7 @@ import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import { MeshBuilder, type V3 } from "../util/mesh";
 import type { Builders } from "./architecture";
 
-const grilleStation = 29.04;
+const { grilleStation, lantern } = fittings;
 
 // IMG_2967, 2800 and 2197. North from the crossing along Elena, west
 // along Cervantes. The lane centrelines differ from square by 0.58°.
@@ -205,17 +206,18 @@ export function addElenaLaneRepairs(B: Pick<Builders,"stucco"|"painted"|"timberD
   // frosted daylight finish are provisional. No additional light source.
   box(B.painted,19.95,20.431,1.043,1.43,1.679,1.741);
   underside(B.painted,f,1.679,19.95,20.431,1.043,1.43);
-  box(B.ironB,19.73,19.83,1.36,1.406,2.12,2.435);
-  box(B.ironB,19.76,19.8,.947,1.377,2.364,2.395);
+  const { station, offset } = lantern;
+  box(B.ironB,station-.05,station+.05,1.36,1.406,2.12,2.435);
+  box(B.ironB,station-.02,station+.02,offset-.007,1.377,2.364,2.395);
   const lamp = (m: MeshBuilder, half: number, y: number, rim: number, top: number) =>
-    box(m,19.78-half,19.78+half,.954-rim,.954+rim,y,top);
+    box(m,station-half,station+half,offset-rim,offset+rim,y,top);
   lamp(B.ironB,.081,2.04,.081,2.066);
   lamp(B.ironB,.129,2.292,.129,2.316);
   lamp(B.ironB,.032,2.36,.032,2.431);
   const shade = (m: MeshBuilder, y: number, r: number, h: number, R: number, trim: number) => {
     const corner = (i: number, radius: number, height: number, inset=0): V3 => {
       const u = i%4 < 2 ? 1 : -1, v = (i+1)%4 < 2 ? 1 : -1;
-      const [x,z] = toWorld(f,19.78+u*radius-v*inset,.954+v*radius+u*inset);
+      const [x,z] = toWorld(f,station+u*radius-v*inset,offset+v*radius+u*inset);
       return [x,height,z];
     };
     for (let j=0;j<4;j++) {

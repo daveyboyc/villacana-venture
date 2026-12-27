@@ -1676,7 +1676,7 @@
      "requests": [],
      "id": "elena-north-west-lower-bed",
      "kind": "completeness",
-     "description": "North of the raised corner bed, a lower kerbed bed runs along the house front under its barred windows on the west side of Elena north (IMG_2686, IMG_2969, with a trained climber on a wall with a stone shelf). It is not modelled; the two white planter boxes of elena_north.json stand in it.",
+     "description": "North of the raised corner bed, a lower kerbed bed runs along the house front under its barred windows on the west side of Elena north (IMG_2686, IMG_2969, with a trained climber on a wall with a stone shelf). The two white planter boxes of elena_north.json stand in it. The footprint and kerb height are estimated. The exact window with the shelf is unresolved.",
      "sources": [
       "IMG_2686.jpg",
       "IMG_2969.jpg",
@@ -1685,7 +1685,8 @@
      ],
      "features": [
       "elena_north.json:elena-north-planter-box-1",
-      "elena_north.json:elena-north-planter-box-2"
+      "elena_north.json:elena-north-planter-box-2",
+      "elena_north.json:elena-north-west-lower-bed"
      ],
      "state": "ready",
      "blockers": []
@@ -8462,7 +8463,7 @@
      "requests": [],
      "id": "elena-north-west-lower-bed",
      "kind": "completeness",
-     "description": "North of the raised corner bed, a lower kerbed bed runs along the house front under its barred windows on the west side of Elena north (IMG_2686, IMG_2969, with a trained climber on a wall with a stone shelf). It is not modelled; the two white planter boxes of elena_north.json stand in it.",
+     "description": "North of the raised corner bed, a lower kerbed bed runs along the house front under its barred windows on the west side of Elena north (IMG_2686, IMG_2969, with a trained climber on a wall with a stone shelf). The two white planter boxes of elena_north.json stand in it. The footprint and kerb height are estimated. The exact window with the shelf is unresolved.",
      "sources": [
       "IMG_2686.jpg",
       "IMG_2969.jpg",
@@ -8471,7 +8472,8 @@
      ],
      "features": [
       "elena_north.json:elena-north-planter-box-1",
-      "elena_north.json:elena-north-planter-box-2"
+      "elena_north.json:elena-north-planter-box-2",
+      "elena_north.json:elena-north-west-lower-bed"
      ],
      "state": "ready",
      "blockers": []
