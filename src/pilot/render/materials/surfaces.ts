@@ -2316,43 +2316,67 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   s.albedo *= mix(vec3(1.),mix(vec3(.51,.68,.72),vec3(.86,.98,.91),tip),bed);` : ""}
   ${key === "leaves" ? `
   if (gateBlade) {
-    // IMG_3170. Irregular branch veins rise from a light midrib.
+    // IMG_3170, 3167. The pale veins curve out of the rib, dividing
+    // the waxy surface into cushions. Keep every mark in leaf space.
     float x=uv.x-.5, side=abs(x);
     float width=max(.001,fwidth(uv.x));
-    float rib=(1.-smoothstep(.006,.028+width,side))*.028/(.028+width);
-    float rank=uv.y*(4.7+1.8*vPSeed)-side*(1.22+.55*uv.y)+vPSeed+.13*x;
+    float fine=1.-smoothstep(.026,.16,width);
+    float y=uv.y, seed=vPSeed;
+    float rib=(1.-smoothstep(.004,.019+width,side))*.028/(.028+width);
+    vec2 st=uv*vec2(4.,8.)+seed*41.;
+    float bloom=vnoise2(st*.54);
+    float spots=vnoise2(st*3.4);
+    float grain=(vnoise2(st*7.6)-.5)*fine;
+    float rank=y*(4.6+2.1*seed)-side*(1.52+.6*y-.75*side)
+      +seed+.41*x+.47*bloom+.10*spots;
     float footprint=fwidth(rank);
-    float branch=(1.-smoothstep(.008,.054+.45*footprint,abs(fract(rank)-.5)))
-      *(1.-smoothstep(.12,.62,footprint))*(1.-smoothstep(.17,.48,side));
-    float bloom=vnoise2(uv*vec2(2.3,5.4)+vPSeed*41.);
-    float rim=smoothstep(.38,.5,side)*(1.-smoothstep(.09,.42,width));
-    float young=smoothstep(.13,.94,uv.y);
-    float aged=smoothstep(.71,.98,vPSeed)*smoothstep(.64,.99,uv.y+.14*bloom);
-    float wax=clamp(.31+.36*young+.34*bloom-.46*aged,.0,1.);
-    // Groups of young tips emerge above older, shaded leaf bases.
-    float rosette=.78+.25*smoothstep(.0,.39,uv.y);
-    float fold=1.-smoothstep(.06,.43,side);
-    float freckles=vnoise2(uv*vec2(17.,31.)+vPSeed*77.);
-    float mottling=(freckles-.5)*(1.-smoothstep(.025,.10,width));
-    s.albedo=mix(vec3(.89,.94,.93),vec3(1.29,1.03,.74),aged)
-      *rosette*(.53+.49*bloom+.31*young+.69*rib+.30*branch+.26*rim+.28*mottling+.11*fold);
-    s.rough=.68-.39*wax+.08*rib;
-    s.trans=.42+.31*young+.13*rim;
-    s.height=.00034*rib+.00015*branch+.00021*bloom+.00032*fold;
+    float band=abs(fract(rank)-.5);
+    float branch=(1.-smoothstep(.004,.055+.38*footprint,band))
+      *(1.-smoothstep(.08,.5,footprint))*(1.-smoothstep(.13,.47,side));
+    float rim=smoothstep(.445,.5,side)*(1.-smoothstep(.06,.29,width));
+    float aged=smoothstep(.71,.94,seed)*smoothstep(.67,1.,y+.19*bloom);
+    float stain=smoothstep(.67,.87,spots+.19*grain)*fine;
+    float wax=clamp(.38+.38*bloom+.25*y-.56*aged-.21*stain,.0,1.);
+    float cell=smoothstep(.03,.45,band)*(1.-smoothstep(.12,.47,footprint));
+    // Deep evergreen, cool blue undersides and yellow-green new growth.
+    // Younger shoots here share the same clipping line as mature wood.
+    vec3 hue=mix(vec3(.62,.77,.73),vec3(.91,1.08,.61),smoothstep(.11,.95,seed));
+    hue=mix(hue,vec3(1.29,1.03,.51),aged);
+    hue=mix(hue,vec3(.80,.48,.24),stain*.61);
+    float flush=.74+.46*smoothstep(.03,.82,y);
+    s.albedo=hue*flush*(.48+.79*bloom+.98*rib+.42*branch+.48*rim
+      +.26*(spots-.5)+.26*grain+.10*cell);
+    float late=1.-smoothstep(.14,.48,uSunDir.y);
+    float low=1.-smoothstep(-.38,.77,wn.y);
+    float pocket=vnoise(wp*vec3(6.3,8.5,6.3));
+    s.albedo*=mix(vec3(1.),vec3(.62,.80,1.08),late*low);
+    s.albedo*=.73+.53*pocket;
+    s.rough=.62-.42*wax+.08*rib;
+    s.trans=clamp(.33+.39*y+.21*rim-.15*aged,.16,.94);
+    // The petiole and the inner third sit behind newer leaves.
+    s.ao=.46+.54*smoothstep(.0,.64,y+.13*bloom);
+    s.height=.00033*rib+.00016*branch+.00058*bloom+.00024*cell
+      +.00017*spots+.000042*grain+.00034*rim;
   }` : key === "fronds" ? `
   if (gateBlade) {
     // IMG_3169. Fibres run lengthwise along the folded sword leaves.
     // Estimate a narrow, pale margin and an occasional drying tip.
-    float width=max(.001,fwidth(uv.x));
-    float edge=smoothstep(.428,.5,abs(uv.x-.5))*(1.-smoothstep(.08,.36,width));
-    float fibre=(vnoise2(vec2(uv.x*17.+vPSeed*71.,uv.y*2.))-.5)
-      *(1.-smoothstep(.028,.11,width));
-    float dry=smoothstep(.78,.96,vPSeed)*smoothstep(.86,.99,uv.y+.05*fibre);
-    s.albedo*=mix(vec3(1.),vec3(1.56,.95,.55),dry)
-      *(.83+.30*uv.y+.46*fibre+.54*edge);
-    s.rough=.53+.17*dry-.08*edge;
-    s.trans=clamp(.37+.43*uv.y+.17*edge,.0,1.);
-    s.height+=.00023*fibre;
+    float width=max(.001,fwidth(uv.x)), u=abs(uv.x-.5);
+    float edge=smoothstep(.456-.52*width,.50,u)*.064/(.064+width);
+    float rib=(1.-smoothstep(.0,.031+.45*width,u))*.051/(.051+width);
+    float grain=uv.x+.012*sin(5.*uv.y+vPSeed*21.);
+    float band=(vnoise2(vec2(grain*6.+vPSeed*71.,uv.y*1.4))-.5)
+      *(1.-smoothstep(.055,.27,width));
+    float fibre=(vnoise2(vec2(grain*23.+vPSeed*39.,uv.y*2.8))-.5)
+      *(1.-smoothstep(.018,.078,width));
+    float dry=smoothstep(.71,.98,vPSeed)*smoothstep(.72,.99,uv.y+.12*band+.08*fibre);
+    float blade=mix(.84,1.19,smoothstep(.09,.89,uv.y));
+    vec3 stain=mix(vec3(.91,1.,1.05),vec3(1.16,1.04,.78),vPSeed);
+    s.albedo=mix(stain,vec3(1.84,1.04,.64),dry)
+      *(blade+.53*band+.58*fibre+.29*rib)+edge*vec3(1.49,1.16,.68);
+    s.rough=.49+.21*dry-.16*edge+.12*band;
+    s.trans=clamp(.32+.51*uv.y+.32*edge-.11*dry,.0,1.);
+    s.height=.00042*rib+.00036*band+.00017*fibre-.00017*edge;
   }` : ""}
   return s;
 }`,
@@ -2381,21 +2405,39 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float pixel = max(length(dFdx(wp)),length(dFdy(wp)));
   if (uv.x < -1.5) {
     vec3 grain = vec3(uv.x+2.,wp.y,uv.y);
-    float coarse = 1.-smoothstep(.013,.036,pixel);
-    float fine = 1.-smoothstep(.005,.015,pixel);
-    float fibre = vnoise(grain*vec3(36.,5.7,36.));
-    float crack = smoothstep(.54,.77,fibre+.2*(f-.5));
-    float scales = vnoise(grain*vec3(83.,45.,83.));
-    float chip = smoothstep(.46,.79,scales);
-    float relief = coarse*(.13-.56*crack+.57*(f-.5))+fine*(.68*chip-.23);
-    float split = smoothstep(.46,.72,vnoise(grain*vec3(19.,4.3,19.)+.23*f));
-    float ridges = smoothstep(.36,.78,scales+.17*(f-.5));
-    s.albedo = vec3(.258,.182,.146)*max(.14,.68+.73*n+1.28*relief-.43*split+.45*ridges);
-    s.ao *= 1.-.32*split;
-    s.height += .0028*ridges-.004*split;
-    s.height += coarse*(.0014*(f-.5)-.0025*crack)+.0012*fine*chip;
+    float coarse=1.-smoothstep(.014,.042,pixel);
+    float fine=1.-smoothstep(.004,.016,pixel);
+    float a=atan(grain.z+.000001,grain.x+.000001), y=wp.y;
+    // Match the twelve winding channels carved into the cane. Each
+    // rib splits into two irregular rows of scales with staggered ends.
+    float channel=12.*a+1.24*sin(4.*a+y*1.61)+.63*cos(7.*a-y*2.4);
+    float fibre=vnoise(grain*vec3(88.,12.,88.))-.5;
+    float grit=vnoise(grain*vec3(173.,135.,173.))-.5;
+    float split=smoothstep(.52,.98,cos(channel+.38*fibre))*coarse;
+    float col=channel/3.14159265+.22*fibre+.14*(f-.5);
+    float id=mod(floor(col),24.);
+    vec2 seed=hash22(vec2(id,6.81));
+    float row=y*(12.+8.*seed.x)+seed.y+.31*(f-.5)+.16*fibre;
+    float chip=hash21(vec2(id,floor(row)))-.5;
+    float side=abs(fract(col)-.5), end=fract(row);
+    float d=min(.5-side,min(end,1.-end)-.26*side*side);
+    float cut=(1.-smoothstep(.006,.102,d))*fine;
+    float lip=smoothstep(.58,.94,end)*(1.-cut)*fine;
+    float tone=.91+.39*(n-.5)+.39*coarse*fibre-.49*split
+      +fine*(.49*chip+.76*grit)+.35*lip-.38*cut;
+    s.albedo=mix(vec3(.181,.124,.091),vec3(.295,.256,.222),n+.22*lip)*max(.19,tone);
+    s.ao*=1.-.26*split-.24*cut;
+    s.height=.0028*coarse*fibre-.002*split+.0016*lip-.0023*cut+.0011*grit*fine;
   }` : ""}
   ${key === "elena-east-bark" ? `
+  // IMG_3170. Thin, tapering green-brown forks between the leaves.
+  if(uv.x>1.5) {
+    float bud=smoothstep(.04,.98,uv.y);
+    float fleck=vnoise(wp*255.);
+    s.albedo=mix(vec3(.038,.022,.012),vec3(.066,.055,.017),bud)*(.45+fleck);
+    s.ao=.69+.19*fleck;
+    s.height=.00022*fleck;
+  }
   // IMG_2458. Only the pollard's bole carries negative radial UVs.
   // Fade the estimated pale scales and old pruning scars at the fork.
   float pixel = max(length(dFdx(wp)),length(dFdy(wp)));
@@ -2539,11 +2581,12 @@ vec2 innerSpray(vec2 q,float pixel,float value) {
     dir=dot(dir,dir)>.0001 ? normalize(dir) : vec2(0.,1.);
     float t=dot(p,dir)/(.32+.088*seed.y);
     float side=dot(p,vec2(-dir.y,dir.x))+.038*t*t;
-    float w=(.164+.069*seed.x)*(1.-t*t)*(1.-.26*t);
+    float w=(.125+.079*seed.x)*(1.-t*t)*(1.-.26*t);
     float sd=abs(side)-w;
     float mask=1.-smoothstep(-pixel,pixel,sd);
     float vein=(1.-smoothstep(.0,.014+pixel,abs(side)))*.033/(.033+pixel);
-    float light=.4+.38*seed.x+.23*seed.y+.14*t+.13*clamp(side/pixel,-1.,1.)*dir.x;
+    float light=.17+.39*seed.x+.24*seed.y+.25*t+.23*clamp(side/pixel,-1.,1.)*dir.x;
+    light*=.56+.55*smoothstep(-.9,.34,t)+.24*sin(21.*t-19.*abs(side));
     value*=.99-.32*(1.-smoothstep(0.,.083,sd));
     value=mix(value,light+.17*vein,mask);
     relief=mix(relief,.43+.24*t+.17*vein+max(.0,-sd),mask);
@@ -2579,8 +2622,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
       if (pixel<.029) {
         vec2 q=vec2(g.x+g.y,wp.y+.48*(g.x-g.y));
         float close=1.-smoothstep(.006,.029,pixel);
-        vec2 spray=innerSpray(q*11.8,clamp(pixel*8.,.012,.18),.05+.28*detail);
-        vec3 colour=mix(vec3(.009,.012,.008),interior*(1.06+.41*lawn),spray.x);
+        vec2 spray=innerSpray(q*16.6,clamp(pixel*11.,.012,.18),.05+.28*detail);
+        vec3 colour=mix(vec3(.002,.002,.001),interior*(.79+.18*lawn),spray.x);
         colour*=mix(vec3(.90,.94,1.04),vec3(1.12,1.06,.97),clump);
         s.albedo=mix(s.albedo,colour,close);
         s.height=.0034*close*spray.y;

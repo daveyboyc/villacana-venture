@@ -2552,6 +2552,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const gateTrim = mulberry32(31702363);
   // One folded blade batch serves the two close views of the hedges.
   const cupped=new Scatter(new THREE.BufferGeometry(),M.leaves);
+  const outerGrowth=new Scatter(cupped.geo,M.leaves);
   // IMG_3170 and 3169. The sheltered patio hedge is cooler than the
   // olive gate hedge. Old leaves fade together along each branch.
   // Use the existing brightness draw for individual leaf variation.
@@ -2567,27 +2568,90 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     return tone.multiplyScalar(.61+.74*variation+.15*shoot);
   };
+  // IMG_3169/3170. The dark windows between sprays follow the wood,
+  // with short laterals rising through them towards the clipped face.
+  const hollow=(p:THREE.Vector3)=>THREE.MathUtils.smoothstep(
+    Math.sin(13*p.x-8*p.z+9*p.y)*Math.cos(12*p.y+7*p.z)
+      +.41*Math.cos(24*p.z-15*p.x-17*p.y)+.24*Math.sin(38*p.y+27*p.x),.24,1.06);
+  // IMG_3170. Fine laterals emerge at unequal intervals along older
+  // wood. A separate stream keeps the existing tip positions stable.
+  const twigRng=mulberry32(317016);
+  const droop=mulberry32(316716), inner=mulberry32(317018);
+  const apron=new Scatter(cupped.geo,M.leaves);
+  const hedgeFork=(root:THREE.Vector3,normal:THREE.Vector3,patio:boolean,growth:Rng,scale=1)=>{
+    const wood=(a:THREE.Vector3,b:THREE.Vector3,r:number,t:number)=>{
+      trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,t,eastWood);
+      // U 2..3 distinguishes these fine twigs from the older stems.
+      const uv=eastWood[eastWood.length-1].getAttribute("uv");
+      for(let i=0;i<uv.count;i++) uv.setX(i,uv.getX(i)+2);
+    };
+    const direction=new THREE.Vector3(0,1,0).projectOnPlane(normal).normalize()
+      .applyAxisAngle(normal,range(growth,-1.42,1.42));
+    const elbow=root.clone().addScaledVector(direction,scale*range(growth,.023,.057))
+      .addScaledVector(normal,scale*range(growth,.026,.043));
+    const girth=scale*range(twigRng,.48,1.06);
+    const knuckle=root.clone().lerp(elbow,range(twigRng,.29,.73))
+      .addScaledVector(normal,scale*range(twigRng,-.007,.012));
+    wood(root,knuckle,.0048*girth,.0037*girth);
+    wood(knuckle,elbow,.0037*girth,.0029*girth);
+    const sign=growth()<.5 ? -1 : 1;
+    for(const side of [sign,-sign]){
+      const stem=direction.clone().applyAxisAngle(normal,side*range(growth,.25,1.2));
+      const node=elbow.clone().addScaledVector(stem,scale*range(growth,.022,.052))
+        .addScaledVector(normal,scale*range(growth,.001,.014));
+      const joint=side===sign ? elbow : knuckle.clone().lerp(elbow,range(twigRng,0,1));
+      wood(joint,node,.00275*girth,.0011*girth);
+      const blade=stem.applyAxisAngle(normal,side*range(growth,-.68,.92))
+        .addScaledVector(normal,range(growth,.18,.66)).normalize();
+      const axis=new THREE.Vector3().crossVectors(blade,normal).normalize()
+        .applyAxisAngle(blade,range(growth,-.61,.61));
+      const length=scale*range(growth,.032,.064);
+      _m.makeBasis(axis,blade,axis.clone().cross(blade))
+        .scale(_s.set(length*range(growth,.78,1.19),length,length)).setPosition(node);
+      outerGrowth.add(_m,hedgeTone(node,growth()<.31,growth(),patio));
+      if(twigRng()<.74) {
+        const bud=joint.clone().lerp(node,range(twigRng,.14,.74));
+        const tilt=blade.clone().applyAxisAngle(normal,side*range(twigRng,.92,2.46));
+        const petiole=bud.clone().addScaledVector(tilt,scale*range(twigRng,.004,.016));
+        wood(bud,petiole,.00155*girth,.00084*girth);
+        axis.crossVectors(tilt,normal).normalize().applyAxisAngle(tilt,range(twigRng,-1.,1.));
+        const size=scale*range(twigRng,.026,.056);
+        _m.makeBasis(axis,tilt,axis.clone().cross(tilt))
+          .scale(_s.set(size*range(twigRng,.79,1.35),size,size)).setPosition(petiole);
+        outerGrowth.add(_m,hedgeTone(petiole,twigRng()<.23,twigRng(),patio).multiplyScalar(.83));
+      }
+    }
+  };
   {
     // IMG_3170. One shoulder rolls up and the other droops away from
     // the midrib. Split the normal at the ridge so the two faces catch
     // light separately. Round out the sides before the pointed tip. The gate
     // blades use U 2..3, with the vein at 2.5 throughout the fold.
     const bladeGeo=cupped.geo;
-    const base=[0,0,0], rib=[-.008,.458,.067], tip=[.023,1,-.174];
-    const left=[base,[-.162,.132,-.012],[-.257,.334,-.036],[-.244,.57,-.065],[-.142,.792,-.111],tip,rib];
-    const right=[base,[.174,.158,-.031],[.253,.368,-.045],[.234,.586,.009],[.134,.806,-.057],tip,rib];
+    const base=[0,0,0], rib=[-.008,.361,.061], bend=[.009,.696,.013], tip=[.023,1,-.174];
+    const left=[base,[-.112,.073,-.011],[-.191,.146,-.02],[-.241,.241,-.031],
+      [-.263,.363,-.039],[-.247,.47,-.048],[-.252,.527,-.055],[-.203,.673,-.078],
+      [-.118,.819,-.111],[-.048,.901,-.132],tip];
+    const right=[base,[.103,.056,-.015],[.192,.13,-.028],[.246,.252,-.038],
+      [.259,.392,-.029],[.238,.51,-.014],[.246,.558,.001],[.202,.704,-.018],
+      [.147,.785,-.042],[.075,.881,-.098],tip];
     const coords:number[]=[], tex:number[]=[], faces:number[]=[];
     for(const side of [left,right]){
       const start=coords.length/3;
-      for(const vertex of side){
-        const vein=vertex===base || vertex===rib || vertex===tip;
+      for(const vertex of [...side,rib,bend]){
+        const vein=vertex===base || vertex===rib || vertex===bend || vertex===tip;
         coords.push(...vertex);
         tex.push(vein ? 2.5 : side===left ? 2 : 3,vertex[1]);
       }
-      const ridge=start+side.length-1;
+      const ridge=start+side.length;
+      const triangle=(a:number,b:number,c:number)=>{
+        if(side===left) faces.push(a,c,b);
+        else faces.push(a,b,c);
+      };
       for(let k=start;k<ridge-1;k++){
-        if(side===left) faces.push(ridge,k+1,k);
-        else faces.push(ridge,k,k+1);
+        const lower=side[k-start][1]<.5;
+        triangle(lower ? ridge : ridge+1,k,k+1);
+        if(lower && side[k-start+1][1]>=.5) triangle(ridge,k+1,ridge+1);
       }
     }
     bladeGeo.setAttribute("position",new THREE.Float32BufferAttribute(coords,3));
@@ -2623,6 +2687,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     cores.push(body);
     const tri=new THREE.Triangle(), normal=new THREE.Vector3(), start=new THREE.Vector3();
     const blade=new THREE.Vector3(), edge=new THREE.Vector3(), up=new THREE.Vector3(0,1,0);
+    const forks=mulberry32(3170024);
     let slot=first;
     for (let i=0;i<pos.count;i+=3) {
       tri.a.fromBufferAttribute(pos,i);
@@ -2653,18 +2718,43 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         // The gate-side recess is protected by the existing wall guard.
         // Keep the path-facing tips inside the original planting strip.
         const free=Math.min(.14,c-1.26,2.32-c);
-        const size=Math.min(young ? range(gateTrim,.029,.06) : range(gateTrim,.041,.098),
+        const gap=hollow(start);
+        const size=Math.min((young ? range(gateTrim,.023,.061) : range(gateTrim,.038,.1))*(1-.48*gap),
           Math.max(0,free)/1.10,(start.y-.508)/1.10);
         const m=new THREE.Matrix4().makeBasis(edge,blade,edge.clone().cross(blade))
-          .scale(new THREE.Vector3(size*range(gateTrim,.87,1.29),size,size*range(gateTrim,.75,1.33))).setPosition(start);
+          .scale(new THREE.Vector3(size*range(gateTrim,.71,1.32),size,size*range(gateTrim,.59,1.36))).setPosition(start);
         // Clusters of lighter new tips break up older, shaded greens.
         const col=hedgeTone(start,young,gateTrim(),false);
         const recess=THREE.MathUtils.smoothstep(c,1.66,2.04)*(1-Math.max(0,normal.y));
-        col.multiplyScalar((.86+.27*patch+.19*(start.y-1))*(1-.33*recess));
+        col.multiplyScalar((.86+.27*patch+.19*(start.y-1))*(1-.33*recess)*(1-.42*gap));
+        // Behind the clip, short leaves grow across the surface rather
+        // than pointing out of it. Pin each whorl to an existing bud.
+        if(inward>.52 && start.y>.65 && start.y<1.58 && inner()<.48+.38*gap) {
+          const ray=blade.clone().projectOnPlane(normal).normalize();
+          const limit=Math.min(.068,free*.85);
+          for(let j=0;j<2;j++){
+            ray.applyAxisAngle(normal,range(inner,1.76,3.52));
+            const shoot=ray.clone().addScaledVector(normal,range(inner,.14,.42)).normalize();
+            const cross=shoot.clone().cross(normal).normalize().applyAxisAngle(shoot,range(inner,-.66,.66));
+            const size=limit*range(inner,.54,1);
+            _m.makeBasis(cross,shoot,cross.clone().cross(shoot))
+              .scale(_s.set(size*range(inner,.56,.97),size,size*.65)).setPosition(start);
+            apron.add(_m,hedgeTone(start,false,inner(),false).multiplyScalar(range(inner,.31,.73)));
+          }
+        }
         if (slot<hedgeS.mats.length) {
-          hedgeS.mats[slot]=m;
-          hedgeS.cols[slot++]=col;
+          // Keep the original interior leaf slots and the instance seeds
+          // that follow them. Only folded blades project beyond the clip.
+          outerGrowth.add(m,col);
+          hedgeS.mats[slot]=m.scale(_s.set(.54,.46,.54)).setPosition(
+            start.clone().addScaledVector(normal,-.013));
+          hedgeS.cols[slot++]=col.multiplyScalar(.36);
         } else cupped.add(m,col);
+        if((inward>.66 || nose>.66) && start.y>.71 && start.y<1.48 && s<-.54
+          && c>1.34 && c<2.15 && forks()<.027+.16*gap) {
+          // Both internodes and the cupped blade together span < 20 cm.
+          hedgeFork(start,normal,false,forks,Math.min(1,(c-1.26)/.2,(2.32-c)/.2));
+        }
       }
     }
   }
@@ -2768,27 +2858,44 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const [x,z] = toWorld(GATE,a,c);
       return new THREE.Vector3(x,y,z);
     };
-    const bole = (axis:THREE.Vector3[],radii:number[],sides:number) => {
+    const bole = (axis:THREE.Vector3[],radii:number[],facets:number) => {
       const path = new THREE.CatmullRomCurve3(axis);
-      const steps = 6*(axis.length-1);
+      // Four or more samples across each of the twelve principal
+      // splits. Carve into the existing radius, retaining the fork axes.
+      const sides=Math.max(48,3*facets);
+      const rings=[{p:axis[0],radius:radii[0]}];
+      for(let k=1;k<axis.length;k++){
+        const count=Math.max(1,Math.ceil(axis[k].distanceTo(axis[k-1])/.076));
+        for(let i=1;i<=count;i++) rings.push({
+          p:path.getPoint((k-1+i/count)/(axis.length-1)),
+          radius:THREE.MathUtils.lerp(radii[k-1],radii[k],i/count)
+        });
+      }
+      const steps=rings.length-1;
       const positions:number[] = [], indices:number[] = [], uv:number[] = [];
       // IMG_3170. Carry the radial section up the leaning axis, so
       // longitudinal cracks meet around the back without a UV seam.
       // Reserve U below -1.5 for this tree in the shared bark material.
       const grainRadius = (radii[0]+radii[radii.length-1])*.5;
       for (let j=0;j<=steps;j++) {
-        const p=path.getPoint(j/steps);
-        const k=Math.min(axis.length-2,Math.floor(j/6));
-        const radius=THREE.MathUtils.lerp(radii[k],radii[k+1],j/6-k);
+        const {p,radius}=rings[j];
+        // Where a short cut stem meets the cap, keep ring edges apart.
+        const jitter=j===0 || j===steps ? 0 :
+          Math.max(0,Math.min(.008,.22*(p.y-rings[j-1].p.y),.22*(rings[j+1].p.y-p.y)));
         for (let i=0;i<sides;i++) {
           const a=i*2*Math.PI/sides;
-          // Deep furrows run up the old canes. A few raised lips
-          // interrupt the ribs where older blades have fallen away.
-          const ridges=.047*Math.sin(5*a+j*.113)+.034*Math.cos(9*a-j*.12);
-          const collar=Math.max(0,Math.sin(2.44*j+2*a))**3;
-          const r=radius*(1+ridges+.064*collar-.018);
+          const y=p.y+jitter*Math.sin(3*a+j*.5);
+          const ridges=.047*Math.sin(5*a+y*1.1)+.034*Math.cos(9*a-y*1.2);
+          const collar=Math.max(0,Math.sin(16*y+2*a))**3;
+          // Keep the angular distortion in sync with the bark material.
+          // Short broken collars catch light along the older leaf scars.
+          const channel=12*a+1.24*Math.sin(4*a+y*1.61)+.63*Math.cos(7*a-y*2.4);
+          const groove=THREE.MathUtils.smoothstep(Math.cos(channel),-.22,.95);
+          const scar=Math.sin(6*a+31*y+1.25*Math.sin(9*a-y*4.3));
+          const cut=Math.min(.011,.082*radius)*groove*(.8+.2*Math.sin(5*a+3*y));
+          const r=radius*(1+ridges+.064*collar-.018)-cut-.0035*Math.max(0,scar)**4;
           uv.push(-2+grainRadius*Math.cos(a),grainRadius*Math.sin(a));
-          positions.push(p.x+r*Math.cos(a),p.y+(j===0 || j===steps ? 0 : .008*Math.sin(3*a+j)),p.z+r*Math.sin(a));
+          positions.push(p.x+r*Math.cos(a),y,p.z+r*Math.sin(a));
           if (j===steps) continue;
           const b=j*sides+i, c=j*sides+(i+1)%sides;
           indices.push(b,b+sides,c,c,b+sides,c+sides);
@@ -2842,7 +2949,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // instance batch for both the fresh spears and their dry skirts.
     // A smaller radial scale straightens the upright young leaves.
     const pos:number[]=[], uv:number[]=[], indices:number[]=[];
-    const widths=[.018,.034,.043,.035,.018,.0006];
+    const widths=[.016,.031,.038,.030,.014,.0005];
     const sections=widths.length-1;
     const secondRib=(sections+1)*3;
     for(let i=0;i<=sections;i++){
@@ -2851,10 +2958,10 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       // IMG_3169. The deep basal fold opens into a twisting blade.
       // Keep the tip narrow and the middle sample on the existing
       // swept axis used by the paving clearance check below.
-      const twist=.42*Math.sin(4.9*t-.65);
+      const twist=.56*Math.sin(5.65*t-.84)-.11*Math.sin(11.8*t);
       for(const edge of [-1,0,1]) {
-        const fold=w*((.66-.41*t)*Math.abs(edge)+edge*twist);
-        const span=w*(1-.18*Math.max(0,edge*twist));
+        const fold=w*((.84-.61*t)*Math.abs(edge)+edge*twist);
+        const span=w*(1-.22*Math.max(0,edge*twist)+.085*edge*Math.sin(9.5*t));
         pos.push(edge*span,rise+fold*Math.sin(angle),out-fold*Math.cos(angle));
         uv.push(2.5+edge*.5,t);
       }
@@ -4731,6 +4838,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   for(const [bed,points] of southBeds.entries()) {
     const shoots=mulberry32(31692207+bed), blooms=mulberry32(22073169+bed);
     const pairs=mulberry32(31691701+bed);
+    const forks=mulberry32(3169123+bed);
     const blade=new THREE.Vector3(), acrossLeaf=new THREE.Vector3(), face=new THREE.Vector3();
     const path=points.map(([x,z])=>new THREE.Vector2(x,z));
     const axes=path.slice(1).map((p,i)=>p.clone().sub(path[i]).normalize());
@@ -4838,7 +4946,6 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       // Concentrate leaves on the crown and the lawn side of the hedge.
       const lawn=-(normal.x*GATE.ax+normal.z*GATE.az);
       const front=lawn>.63 && Math.abs(normal.y)<.69 && Math.min(setback[i],setback[i+1],setback[i+2])>.28;
-      let firstNode:THREE.Vector3|undefined;
       const count=Math.floor(tri.getArea()*(normal.y<-.6 || lawn<-.33 ? 154 : 694)*D+shoots());
       for(let j=0;j<count;j++) {
         bud.lerpVectors(tri.a,tri.b,shoots()).lerp(tri.c,1-Math.sqrt(shoots()));
@@ -4848,24 +4955,19 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const lean=Math.sin(14*bud.x+7*bud.z-13*bud.y);
         const young=shoots()<.067+.12*flush+.163*Math.max(0,normal.y);
         const tint=hedgeTone(bud,young,shoots(),true);
-        tint.multiplyScalar((.27+.47*bud.y)*(.52+.86*flush)*(.92+.15*lean));
-        const tilt=(young ? .84 : 1.79)+.44*lean+range(shoots,-.61,.61);
+        const gap=front ? hollow(bud) : 0;
+        tint.multiplyScalar((.27+.47*bud.y)*(.52+.86*flush)*(.92+.15*lean)*(1-.44*gap));
+        const sweep=front ? Math.cos(8*bud.x-10*bud.z+5*bud.y)*Math.sin(14*bud.y+6*bud.z) : 0;
+        const tilt=(young ? .84 : 1.79)+.44*lean+range(shoots,-.61,.61)+sweep*.45;
         const yaw=Math.atan2(normal.x,normal.z)+.78*lean+range(shoots,-.89,.89);
-        const size=Math.min(bud.y-.47,young ? range(shoots,.034,.066) : range(shoots,.042,.087));
+        const size=Math.min(bud.y-.47,(young ? range(shoots,.028,.066) : range(shoots,.039,.087))*(1-.39*gap));
         place(lawn>.43 || young ? cupped : hedgeS,bud.x,bud.y,bud.z,tilt,yaw,
           range(shoots,-.93,.93),size,tint);
         // IMG_3169. The broad faces of neighbouring leaves overlap
         // along the clip. Turn them across it from the same bud, with
         // enough outward pitch for the hooked tip to clear the core.
         if(front && bud.y>.604 && bud.y<1.34) {
-          // Short exposed forks between adjacent leaf pairs on the
-          // same face. Keep them clear of both rounded stair ends.
-          if(i%12===0 && j===0) firstNode=bud.clone();
-          if(firstNode && j===1 && firstNode.distanceToSquared(bud)>.0025) {
-            const crotch=firstNode.clone().lerp(bud,.48).addScaledVector(normal,.018);
-            limb(firstNode,crotch,.0032,.0026);
-            limb(crotch,bud,.0026,.0017);
-          }
+          if(bud.y>.68 && bud.y<1.23 && forks()<.048+.19*gap) hedgeFork(bud,normal,true,forks);
           const sign=pairs()<.5 ? -1 : 1;
           const count=pairs()<.41 ? 2 : 1;
           for(let k=0;k<count;k++){
@@ -4874,10 +4976,27 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
               .addScaledVector(normal,range(pairs,.44,.91)).normalize();
             acrossLeaf.crossVectors(blade,normal).normalize().applyAxisAngle(blade,range(pairs,-.52,.52));
             face.crossVectors(acrossLeaf,blade);
-            const span=range(pairs,.062,.085);
-            _m.makeBasis(acrossLeaf,blade,face).scale(_s.set(span*range(pairs,.95,1.23),span,span)).setPosition(bud);
+            const span=range(pairs,.044,.093)*(1-.47*gap)*(1+.21*sweep);
+            _m.makeBasis(acrossLeaf,blade,face).scale(_s.set(span*range(pairs,.76,1.34),span,span*(1+.38*lean))).setPosition(bud);
             const tone=hedgeTone(bud,pairs()<.11,pairs(),true);
-            patioLeaves.add(_m,tone.multiplyScalar((.38+.4*bud.y)*(.61+.67*flush)));
+            patioLeaves.add(_m,tone.multiplyScalar((.38+.4*bud.y)*(.61+.67*flush)*(1-.37*gap)));
+          }
+        }
+        // IMG_3167. The last few untrimmed sprays trail across the
+        // older wood below the clip. Stay above the white planter rim.
+        if(front && bud.y>.68 && bud.y<.87 && droop()<.12+.23*sweep){
+          const fall=new THREE.Vector3(normal.x*.47,-1,normal.z*.47)
+            .addScaledVector(new THREE.Vector3(normal.z,0,-normal.x),range(droop,-.69,.69)).normalize();
+          const end=bud.clone().addScaledVector(fall,range(droop,.068,.139));
+          limb(bud,end,.0033,.0012);
+          for(let k=0;k<6;k++){
+            const b=bud.clone().lerp(end,(k+1)/6);
+            const shoot=fall.clone().applyAxisAngle(normal,(k%2 ? 1 : -1)*range(droop,.24,1.36));
+            const cross=shoot.clone().cross(normal).normalize().applyAxisAngle(shoot,range(droop,-.67,.67));
+            const size=Math.min(range(droop,.042,.086),(b.y-.478)*.88);
+            _m.makeBasis(cross,shoot,cross.clone().cross(shoot))
+              .scale(_s.set(size*range(droop,.84,1.18),size,size)).setPosition(b);
+            apron.add(_m,hedgeTone(b,false,droop(),true).multiplyScalar(.78));
           }
         }
         // A few red blooms on the upper shoots near the parasol.
@@ -5192,7 +5311,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
 
   // Append after every existing blade so its shader seed stays stable.
-  for(const batch of [patioLeaves,spurLeaves]) {
+  for(const batch of [patioLeaves,spurLeaves,outerGrowth,apron]) {
     for(let i=0;i<batch.mats.length;i++){
       cupped.mats.push(batch.mats[i]);
       cupped.cols.push(batch.cols[i]);

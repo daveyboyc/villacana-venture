@@ -1460,7 +1460,37 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
       "#include <aomap_fragment>",
       `reflectedLight.indirectDiffuse *= ps.ao;
        reflectedLight.indirectSpecular *= mix(1.0, ps.ao, 0.6);
-       ${o.translucency ? "reflectedLight.indirectSpecular *= 0.3; reflectedLight.directSpecular *= 0.45;" : ""}
+       ${o.key === "leaves" ? `
+       if (vPUv.x>1.5) {
+         // IMG_3170. A waxy, cupped surface reflects a narrow patch of
+         // visible sky even in the shade. Follow its perturbed normal,
+         // attenuating the reflection on the sheltered side of the fold.
+         vec3 eye=normalize(vViewPosition);
+         vec3 ray=inverseTransformDirection(reflect(-eye,normal),viewMatrix);
+         float sheen=1.-smoothstep(.28,.62,material.roughness);
+         float sky=smoothstep(.68,.98,ray.y);
+         float grazing=1.-clamp(dot(eye,normal),0.,1.);
+         float coat=(.032+.21*pow(grazing,4.))*sky*sky*sheen;
+         reflectedLight.indirectSpecular*=.51;
+         reflectedLight.indirectSpecular+=vec3(6.6,7.2,8.1)*coat*ps.ao*uBounce;
+         // Low sunlight catches the pale paving along the run. A gloss
+         // lobe towards the sky opening stays visible on turned tips.
+         float late=1.-smoothstep(.14,.48,uSunDir.y);
+         float tip=smoothstep(.29,.92,vPUv.y);
+         float flash=smoothstep(.57,.96,ray.y)*sheen*tip;
+         // IMG_3170. The gate strip catches only a sliver of the open
+         // sky. Break up the broad reflection along the curved margin.
+         vec2 delta=vPWorld.xz-vec2(-159.29062,28.30004);
+         float across=dot(delta,vec2(-.882531,.470254));
+         float gate=1.-smoothstep(.51,.76,abs(across-1.775));
+         float fold=abs(vPUv.x-2.5);
+         float roll=smoothstep(.22,.47,fold+.076*sin(vPUv.y*8.+vPSeed*9.));
+         float aperture=mix(1.,.20+.42*roll+.12*vPSeed,gate);
+         reflectedLight.indirectSpecular+=late*uBounce*ps.ao*aperture*
+           (vec3(12.,14.,17.)*coat+vec3(1.3,1.08,.78)*flash*flash);
+         reflectedLight.directSpecular*=.75;
+       } else { reflectedLight.indirectSpecular*=.3; reflectedLight.directSpecular*=.45; }`
+       : o.translucency ? "reflectedLight.indirectSpecular *= 0.3; reflectedLight.directSpecular *= 0.45;" : ""}
        ${o.translucency ? "{ vec3 sunV = normalize((viewMatrix * vec4(uSunDir, 0.0)).xyz); float back = max(dot(-normalize(vViewPosition), sunV), 0.0); float thru = ps.trans * (0.15 + 0.85 * pow(back, 4.0)) * g_sunVis; vec3 tc = diffuseColor.rgb * diffuseColor.rgb * 2.2; reflectedLight.directDiffuse += tc * uSunColor * 0.75 * thru; }" : ""}`,
     );
     f = f.replace(
