@@ -6,7 +6,7 @@
     "kerb": 10,
     "enclosure": 23,
     "gap": 33,
-    "context": 121
+    "context": 127
   },
   "records": [
     {
@@ -3835,6 +3835,43 @@
       "confidence": "photographed",
       "placement": "unreviewed",
       "basis": "Model group context, not a traced wall axis or quantity. Tall white west wall with terracotta tile ledge and yellow kerb traced against Esri aerial and IMG_2282, IMG_2284, IMG_2296, IMG_2297 (~0.5-1 m).",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "elena_portal_fittings.json:elena-portal-fittings",
+      "name": "Elena tunnel wall lantern and window grilles",
+      "kind": "context",
+      "points": [
+        [
+          -155.62,
+          36.5
+        ],
+        [
+          -157.25,
+          35.0
+        ],
+        [
+          -153.01,
+          42.27
+        ],
+        [
+          -151.52,
+          44.83
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "elena"
+      ],
+      "evidence": [
+        "IMG_2806.jpg",
+        "IMG_2974.jpg",
+        "IMG_2971.jpg",
+        "IMG_2461.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. IMG_2806 and IMG_2974 show the lantern. IMG_2971 and IMG_2461 show the window cages. Positions follow Afterlight and the registry window centres. Heights, depths and the wall bracket are estimated.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -8580,6 +8617,42 @@
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
+      "id": "plain_fronts.json:south-pool-front-west-terrace-house",
+      "name": "south pool front west terrace house",
+      "kind": "context",
+      "points": [
+        [
+          -98.94,
+          196.91
+        ],
+        [
+          -98.13,
+          196.91
+        ],
+        [
+          -98.13,
+          197.72
+        ],
+        [
+          -98.94,
+          197.72
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "south-pool"
+      ],
+      "evidence": [
+        "IMG_2645.jpg",
+        "IMG_2635.jpg",
+        "IMG_3033.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
       "id": "plain_fronts.json:north-pool-gated-patio-walls",
       "name": "north pool gated patio walls",
       "kind": "context",
@@ -8612,6 +8685,155 @@
       "confidence": "photographed",
       "placement": "disputed",
       "basis": "Model group context, not a traced wall axis or quantity. IMG_2206 and IMG_2208 show these walls bare; the generated hedge runs are left out, and the walls themselves are now the photographed patio walls (ground_plan_north_pool.json north-pool-west-gated-patio).",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "south_pool_fronts.json:west-terrace-house",
+      "name": "west terrace house",
+      "kind": "context",
+      "points": [
+        [
+          -99.4,
+          195.65
+        ],
+        [
+          -97.67,
+          198.98
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "south-pool"
+      ],
+      "evidence": [
+        "IMG_2645.jpg",
+        "IMG_2635.jpg",
+        "IMG_3033.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. IMG_2645, IMG_2635 and IMG_3033 show the chimney, terrace railing, hooded door and the three shuttered doors between columns. The arrangement is visible, but its offsets along the wall remain estimated.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "south_pool_fronts.json:west-terrace-hedge",
+      "name": "west terrace hedge",
+      "kind": "context",
+      "points": [
+        [
+          -102.13,
+          191.93
+        ],
+        [
+          -99.7,
+          195.89
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "south-pool"
+      ],
+      "evidence": [
+        "IMG_2645.jpg",
+        "IMG_3033.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Seen in IMG_2645 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "south_pool_fronts.json:north-row-terrace",
+      "name": "North row paved terrace",
+      "kind": "context",
+      "points": [
+        [
+          -100.91,
+          159.13
+        ],
+        [
+          -108.11,
+          163.65
+        ],
+        [
+          -107.54,
+          164.68
+        ],
+        [
+          -115.22,
+          169.23
+        ],
+        [
+          -114.93,
+          169.74
+        ],
+        [
+          -115.14,
+          169.86
+        ],
+        [
+          -114.63,
+          170.71
+        ],
+        [
+          -116.97,
+          172.11
+        ],
+        [
+          -115.95,
+          173.83
+        ],
+        [
+          -112.9,
+          172.1
+        ],
+        [
+          -111.7,
+          170.2
+        ],
+        [
+          -98.9,
+          163.94
+        ],
+        [
+          -99.2,
+          161.9
+        ]
+      ],
+      "closed": true,
+      "areas": [],
+      "evidence": [],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. Pale paving between the north row and its lawn shows on the aerial photo only. Its outline, stone and finish are guesses; its level is the laser survey's, 0.55 to 0.63 m.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "south_pool_fronts.json:east-corner-terrace",
+      "name": "East row corner terrace and outside stair",
+      "kind": "context",
+      "points": [
+        [
+          -71.27,
+          186.49
+        ],
+        [
+          -74.97,
+          188.86
+        ]
+      ],
+      "closed": false,
+      "areas": [
+        "south-pool"
+      ],
+      "evidence": [
+        "IMG_2643.jpg",
+        "IMG_3034.jpg",
+        "IMG_2642.jpg"
+      ],
+      "confidence": "estimated",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. IMG_2643, IMG_3034 and IMG_2642 show a one-storey corner with a terrace, an outside stair with a brown railing and a shuttered door. Its depth and the number of steps are estimated.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
