@@ -87,9 +87,10 @@ export function approachInner(t: number, side: "left" | "right"): number {
   const smooth = 0.5 - 0.5 * Math.cos(Math.PI * u);
   return ap.halfWidth + ap.flare.extra * smooth;
 }
+const archSillEnd = 0.38;
 const approachStations = [
   0,
-  0.38,
+  archSillEnd,
   ap.level,
   ap.flare.from,
   ap.flare.from + (ap.flare.to - ap.flare.from) * 0.2,
@@ -100,15 +101,37 @@ const approachStations = [
   ap.slope,
   ap.foot,
 ];
-/** The rise is measured from the asphalt at the foot: the terrain rule's guessed west rise falls away under the arch. */
+/** The 2 m grid includes the ground on either side of this narrow path. Use the
+ * surveyed profile from the asphalt toe for both paving and contact, even where
+ * the interpolated grid is higher (levels_survey.json: dali-south-approach). */
 export const approachBase = (): number => siteY(...approachPoint(ap.foot, 0));
+const approachY = (t: number) => approachBase() + approachSurface(t);
+const surfaceOffset = (p: Vec2, t: number) => approachY(t) - siteY(...p);
+const kerbProfile: [number, number][] = [[0, 0], [0.15, 0.045], [0.5, 0.068], [0.85, 0.045], [1, 0]];
+function approachKerbHeight(t: number, k: number): number {
+  const base = ap.kerbHeight * (0.78 + 0.22 * (t / ap.foot));
+  for (let i = 1; i < kerbProfile.length; i++) {
+    const [k0, h0] = kerbProfile[i - 1], [k1, h1] = kerbProfile[i];
+    if (k <= k1) return base + h0 + (h1 - h0) * (k - k0) / (k1 - k0);
+  }
+  return base;
+}
 function approachRise(x: number, z: number): number | undefined {
-  const t = dot([x, z], aArch, aOut), q = dot([x, z], aArch, aRight);
+  // The recorded direction is rounded. Invert the same basis used by approachPoint.
+  const norm = aOut[0] ** 2 + aOut[1] ** 2;
+  const t = dot([x, z], aArch, aOut) / norm, q = dot([x, z], aArch, aRight) / norm;
   if (t < 0 || t > ap.foot) return undefined;
-  const side = q >= 0 ? "right" : "left", inner = approachInner(t, side), base = approachBase() - siteY(x, z);
-  if (Math.abs(q) <= inner) return Math.max(0, base + approachSurface(t));
-  if (Math.abs(q) <= inner + ap.kerbWidth) return Math.max(0, base + approachSurface(t) + ap.kerbHeight);
-  return undefined;
+  // The curved flare is tessellated at the same stations as the paving.
+  const side = q >= 0 ? "right" : "left";
+  let inner = approachInner(t, side);
+  if (t > ap.flare.from && t < ap.flare.to) {
+    const i = approachStations.findIndex(station => station >= t);
+    const a = approachStations[i - 1], b = approachStations[i];
+    inner = THREE.MathUtils.lerp(approachInner(a, side), approachInner(b, side), (t - a) / (b - a));
+  }
+  const edge = Math.abs(q) - inner;
+  if (edge > ap.kerbWidth) return undefined;
+  return surfaceOffset([x, z], t) + (edge > 0 ? approachKerbHeight(t, edge / ap.kerbWidth) : 0);
 }
 export const approachRing: Vec2[] = [
   ...approachStations.map((t) => approachPoint(t, approachInner(t, "right") + ap.kerbWidth)),
@@ -132,6 +155,10 @@ export function doorSillsGroundOffset(x: number, z: number): number {
   if(x<bounds.minX||x>bounds.maxX||z<bounds.minZ||z>bounds.maxZ)return 0;
   // #342 handed footpathKerb s 0-2.5 to the Eva–Dalí corner footpath, which sets its own ground (src/boundaries.ts).
   if(cornerFootpathGroundOffset(x,z))return 0;
+  // The passage cut opens the registry facade at the arch. Its footprint must
+  // not erase the last centimetres of the approach before the tiled arcade.
+  const approach = approachRise(x, z);
+  if (approach !== undefined) return DALI_SURFACE - data.datums.legacyPlayerSurface + approach;
   const gap=(ring:Vec2[])=>pointInRing(x,z,ring)?0:Math.min(...ring.map((a,i)=>closestOnSegment(x,z,...a,...ring[(i+1)%ring.length]).d));
   const sillDistance=Math.min(...data.sills.map(s=>gap(sillRing(s))));
   const roadDistance=Math.min(...[footpathBandRing,footpathParkingApronRing,approachRing].map(gap));
@@ -139,7 +166,7 @@ export function doorSillsGroundOffset(x: number, z: number): number {
   if(distance>=reach||forbiddenGround.some(r=>pointInRing(x,z,r)))return 0;
   const weight=Math.max(0,Math.min(1,1-(distance-data.datums.fullApron)/data.datums.blendApron));
   const datum=(sillDistance<roadDistance?ELENA_SURFACE:DALI_SURFACE)-data.datums.legacyPlayerSurface;
-  return datum*weight + (sillRise(x,z) ?? approachRise(x,z) ?? kerbRise(x,z) ?? 0);
+  return datum*weight + (sillRise(x,z) ?? kerbRise(x,z) ?? 0);
 }
 
 // ---- Meshes. Built on the visual surface of each place, lifted by siteY per vertex (not draped).
@@ -226,48 +253,46 @@ export function addDoorSills(scene: THREE.Scene): void {
   });
   const concrete = new THREE.MeshStandardMaterial({ color: "#cbc4b5", roughness: 0.95, side: THREE.DoubleSide });
   const grooveMat = new THREE.MeshStandardMaterial({ color: "#767066", roughness: 0.98, side: THREE.DoubleSide });
-  const along = approachStations.filter((t) => t >= 0.38 && t <= ap.slope), stones: number[] = [], strip: number[] = [], grooves: number[] = [], kerbs: number[] = [];
+  const along = approachStations.filter((t) => t >= archSillEnd && t <= ap.slope), stones: number[] = [], strip: number[] = [], grooves: number[] = [], kerbs: number[] = [];
   const across = (t: number, f: number) => -approachInner(t, "left") + f * (approachInner(t, "left") + approachInner(t, "right"));
-  const span = (u: number, v: number) => approachPoint(u, across(u, v)), base = approachBase();
-  // Keep flagstones proud of live PNOA-LiDAR terrain & asphalt (+0.012 m at foot to flush with passageFloorY at arch) instead of burying under the +0.14 m terrain rise.
-  const surfaceOffset = (p: Vec2, t: number) => Math.max(0.012, base + approachSurface(t) - siteY(...p));
-  const level = (point: (u: number, v: number) => Vec2, extra = 0) => (u: number, v: number) => surfaceOffset(point(u, v), u) + extra;
-  stones.push(...sheet(span, along, [0, 1], level(span, 0), DALI_SURFACE));
-  // Smooth concrete sill band at arch mouth meeting arcade terracotta tiles (IMG_2984).
-  strip.push(...sheet(span, [0, 0.38], [0, 1], level(span, 0.004), DALI_SURFACE));
-  // Grooved concrete threshold strip at the asphalt foot with 3 transverse drainage grooves (IMG_2283, IMG_2985, IMG_2986).
-  strip.push(...sheet(span, [ap.slope, ap.foot], [0, 1], level(span, 0.004), DALI_SURFACE));
+  const span = (u: number, v: number) => approachPoint(u, across(u, v));
+  const level = (u: number, v: number) => surfaceOffset(span(u, v), u);
+  stones.push(...sheet(span, along, [0, 1], level, DALI_SURFACE));
+  // Both concrete strips meet the stones flush, with only the groove markings lifted.
+  strip.push(...sheet(span, [0, archSillEnd], [0, 1], level, DALI_SURFACE));
+  strip.push(...sheet(span, [ap.slope, ap.foot], [0, 1], level, DALI_SURFACE));
+  // A ray at the rounded road outline can pass through a 4–10 mm
+  // joint. Return the concrete 16 mm under the asphalt to close it.
+  // Leave the contact break and both recorded outlines at the toe.
+  strip.push(...sheet(span, [ap.foot, ap.foot + .016], [0, 1],
+    (u, v) => level(u, v) - .25 * (u - ap.foot), DALI_SURFACE));
   for (const frac of [0.28, 0.5, 0.72]) {
     const gt = ap.slope + (ap.foot - ap.slope) * frac;
-    grooves.push(...sheet(span, [gt - 0.018, gt + 0.018], [0.16, 0.84], level(span, 0.008), DALI_SURFACE));
+    grooves.push(...sheet(span, [gt - 0.018, gt + 0.018], [0.16, 0.84], (u, v) => level(u, v) + 0.004, DALI_SURFACE));
   }
   // Bullnose rounded white kerbs (5-profile arch across width for smooth rounded top, IMG_2283, IMG_2984, IMG_2985).
-  const kerbProfile: [number, number][] = [[0, 0], [0.15, 0.045], [0.5, 0.068], [0.85, 0.045], [1, 0]];
   for (const sign of [-1, 1]) {
     const side = sign > 0 ? "right" : "left";
     const edge = (t: number, k: number) => approachPoint(t, sign * (approachInner(t, side) + k * ap.kerbWidth));
-    const kerbH = (t: number) => ap.kerbHeight * (0.78 + 0.22 * (t / ap.foot));
+    // Tie the side faces to the paving, too. A bottom taken from the higher
+    // terrain grid would leave a gap under the kerb along the flare.
+    const vertex = (t: number, k: number, top: boolean) => {
+      const [x, z] = edge(t, k);
+      return [x, DALI_SURFACE + approachY(t) + (top ? approachKerbHeight(t, k) : -0.01), z];
+    };
+    const wall = (a: number, ka: number, b: number, kb: number) =>
+      quad(kerbs, vertex(a, ka, false), vertex(a, ka, true), vertex(b, kb, true), vertex(b, kb, false));
     for (let p = 1; p < kerbProfile.length; p++) {
-      const [k0, h0] = kerbProfile[p - 1], [k1, h1] = kerbProfile[p];
-      const stripPt = (t: number, v: number) => edge(t, k0 + (k1 - k0) * v);
-      const stripH = (t: number, v: number) => surfaceOffset(stripPt(t, v), t) + kerbH(t) + h0 + (h1 - h0) * v;
-      kerbs.push(...sheet(stripPt, approachStations, [0, 1], stripH, DALI_SURFACE));
+      const [k0] = kerbProfile[p - 1], [k1] = kerbProfile[p];
+      for (let i = 1; i < approachStations.length; i++) {
+        const a = approachStations[i - 1], b = approachStations[i];
+        quad(kerbs, vertex(a, k0, true), vertex(a, k1, true), vertex(b, k1, true), vertex(b, k0, true));
+      }
+      wall(ap.foot, k0, ap.foot, k1);
     }
-    const sideTop = (t: number, k: number) => surfaceOffset(edge(t, k), t) + kerbH(t);
     for (let i = 1; i < approachStations.length; i++) {
       const a = approachStations[i - 1], b = approachStations[i];
-      for (const k of [0, 1]) kerbs.push(...face(edge(a, k), edge(b, k), DALI_SURFACE, sideTop(a, k), sideTop(b, k)));
-    }
-    // Rounded foot end-cap facing the asphalt (IMG_2985, IMG_2986).
-    for (let p = 1; p < kerbProfile.length; p++) {
-      const [k0, h0] = kerbProfile[p - 1], [k1, h1] = kerbProfile[p];
-      kerbs.push(...face(
-        edge(ap.foot, k0),
-        edge(ap.foot, k1),
-        DALI_SURFACE,
-        sideTop(ap.foot, k0) + h0,
-        sideTop(ap.foot, k1) + h1,
-      ));
+      for (const k of [0, 1]) wall(a, k, b, k);
     }
   }
   scene.add(
