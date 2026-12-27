@@ -47,11 +47,19 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · North garden at the Calle Elena fork
+
+- **Request** — Restore the missing garden light, slatted bin and planted yucca bed, findings C and D. See [#528 with photos and matched views](reviews/afterlight-north-garden/README.md).
+- **Evidence** — IMG_2363, 3169, 3170, 2205 and 2207. The model supplies the east bollard and o13 trunk anchors. Offsets, dimensions and the arrangement of planting are estimated.
+- **Independent review** — The bed and bin read clearly. The first bollard foot crossed onto the visible stone by 6 cm. The second pass leaves 10 cm of grass clear. The reviewer also found no access change in 10,878 positions.
+- **Checks** — Build, placement and four robot tests passed. The new regression detected all three omissions on main. The updated scene passes all 183 lane samples and preserves the 56,000 surrounding access samples. None of ten longer lifebuoy returns or forty short approaches clipped.
+- **Time** — About twelve minutes through the second render. Simultaneous shader compilation delayed the robot and the first layout test timed out on the Cervantes view. Recheck that view separately.
+- **Follow-up** — The light stays unlit. The utility cover seen nearby in IMG_2363 has no matching anchor here. Leave it for separate review, along with the showers and meter alerts.
 ### 27 December 2026 · Elena north gateway, second candidate (#523)
 
 - **Request** — Owner note 3, enclosed raised patio and floor-level double doors. Continue the rejected first version from f195cd5e.
 - **Evidence** — IMG_3170 shows the stone steps and pier, IMG_3169 the hedge and yucca, IMG_3167 the row of shutters and the hedge continuing west. IMG_2207 shows the furniture. The photos do not resolve the western return.
-- **Changes** — Reconcile the middle pool fronts and the Elena light and clearance work through 19d7c19. Restore uninterrupted treads, soften the pier and first step, close moulding undersides, revise shutters and plants, continue the short visible western bed and mitre the deck wall into it. [Estimates and retest views](reviews/afterlight-gateway-patio/README.md).
+- **Changes** — Reconcile the middle pool fronts and the Elena light and clearance work through c34a122, keeping the #528 bin, light and planting as the sole set at the fork. Restore uninterrupted treads, soften the pier and first step, close moulding undersides, revise shutters and plants, continue the short visible western bed and mitre the deck wall into it. [Estimates and retest views](reviews/afterlight-gateway-patio/README.md).
 - **Independent checks** — The first version had four intersections over the main treads. The technical reviewer found a second conflict between the old pool wall and the extended bed, then verified both ends of the corrected mitre, both flights and the private stops. The reported grass point near (−170, 33.9) is inside the house footprint.
 - **Checks** — The soil check, terrace geometry and source checks pass. The new inferred bed lacks a measured placement packet. Retain the placement finding and the existing request for a photograph of the western closure.
 - **Timing** — Began at 05:54 UTC. Software rendering is the slowest check. See the PR for the latest independent visual decision, run outcomes and time.

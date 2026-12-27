@@ -76,12 +76,8 @@ export const hedgeRings: P2[][] = plantedRuns(patio).map((run) => {
 /** The dining set, chiminea and wrapped parasol. */
 export const furniture = fronts.furniture.filter((f) => f.id.startsWith("station-")) as unknown as { id: string; kind: string; at: P2; turn?: number; seats?: number }[];
 export const climber = fronts.climbers.find((c) => c.id === "gateway-patio-climber")!;
-export const bollard = fronts.bollards.find((b) => b.id === "np-bollard-east")!;
 /** Thickness of the render laid over the house wall behind the patio: it covers the end of the side roof. */
 export const skin = 0.14;
-/** The planted bed round the yucca in front, not in the 3D model yet: centre and size by eye, about the model's yucca
- *  (data/objects.json o13, 0.3 m east of here) and the place data/confidence.json gives the missing bed. */
-export const yuccaBed = { at: [-164.5, 22.55] as P2, r: 0.95 };
 export const table = { length: 1.8, width: 0.9 };
 
 export interface Door { at: P2; width: number; height: number; rise: number; leaves: string; surround?: number; hood?: number; step?: number; lanterns: number[] }
@@ -150,7 +146,6 @@ const beside = (x: number, z: number, ring: P2[], d: number) =>
 export function patioWalk(x: number, z: number): boolean | undefined {
   if (!near(x, z)) return undefined;
   const inside = pointInPoly(x, z, patio.outline) || inNotch(x, z) !== undefined;
-  if (Math.hypot(x - yuccaBed.at[0], z - yuccaBed.at[1]) < yuccaBed.r + 0.1) return false;
   if (beside(x, z, westBed.outline, BODY) || beside(x, z, planter.outline, BODY) || solid.some((w) => distToSeg(x, z, ...w.a, ...w.b) < w.r)) return false;
   if (!inside) return onFrontPaving(x, z) ? true : undefined;
   if (hedgeRings.some((ring) => beside(x, z, ring, BODY - 0.05))) return false;

@@ -1,12 +1,13 @@
 import * as THREE from "three";
 import { mulberry32, range, type Rng } from "../../util/rng";
 import { toLocal, toWorld, type P2 } from "../../util/geom";
-import { bays, climber, floor, hedgeRings, patio, planter, skin, yuccaBed } from "./plan";
+import { bays, climber, floor, hedgeRings, patio, planter, skin } from "./plan";
 
 /** The shared planting this area adds to, from scene/foliage.ts: no meshes or draw calls of its own. */
 export interface Beds {
-  leaf: Leaves; hedge: Leaves; bract: Leaves; flower: Leaves; blade: Leaves;
-  cores: THREE.BufferGeometry[]; mounds: THREE.BufferGeometry[]; density: number;
+  deckRow: [number, number, number];
+  leaf: Leaves; hedge: Leaves; bract: Leaves; flower: Leaves;
+  cores: THREE.BufferGeometry[]; density: number;
   place: (into: never, x: number, y: number, z: number, rx: number, ry: number, rz: number, size: number, colour: THREE.Color) => void;
   trunk: (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, r0: number, r1: number) => void;
 }
@@ -32,7 +33,13 @@ export function plantGatewayPatio(beds: Beds) {
   hedge(rounded(shrunk(planter.outline as P2[], -0.07), 2), planter.rise + 0.09, planter.rise + bed.height!, mulberry32(31701), 1);
   hedgeRings.forEach((ring, i) => hedge(rounded(ring, 2), floor + 0.13, floor + row.height!, mulberry32(31690 + i), 0));
 
-  function hedge(ring: P2[], y0: number, y1: number, rng: Rng, fresh: number) {
+  // The existing 0.70 m pool-side ribbon. A narrower core leaves room for
+  // the outer leaf pairs. Keep the sheared profile and no added flowers.
+  const [west, east, z] = beds.deckRow;
+  const band: P2[] = [[west,z-0.29],[west,z+0.29],[east,z+0.29],[east,z-0.29]];
+  hedge(rounded(band, 2), 0.09, 0.82, mulberry32(31671), 0, true);
+
+  function hedge(ring: P2[], y0: number, y1: number, rng: Rng, fresh: number, deck = false) {
     const outline = resampled(ring, 0.17), n = outline.length, levels = 9, rim = 0.13;
     // Drawn in at the soil, full at the shoulder, its top edges clipped round; a slight unevenness from the shears.
     const layer = (k: number): [number, number] => {
@@ -70,7 +77,7 @@ export function plantGatewayPatio(beds: Beds) {
     for (let i = 0; i < pos.length; i += 9) {
       face.a.fromArray(pos, i); face.b.fromArray(pos, i + 3); face.c.fromArray(pos, i + 6);
       face.getNormal(normal);
-      const count = Math.floor(face.getArea() * (fresh ? 640 : 720) * few + rng());
+      const count = Math.floor(face.getArea() * (deck ? 180 : fresh ? 640 : 720) * few + rng());
       for (let j = 0; j < count; j++) {
         root.lerpVectors(face.a, face.b, rng()).lerp(face.c, 1 - Math.sqrt(rng()));
         edge.set(0, 1, 0);
@@ -102,6 +109,7 @@ export function plantGatewayPatio(beds: Beds) {
       const [x, z] = foot[i], [u, v] = outline[(i + 1) % n];
       trunk(x + range(rng, -0.04, 0.04), y0 - 0.12, z + range(rng, -0.04, 0.04), (x + u) / 2, y0 + range(rng, 0.1, 0.24), (z + v) / 2, range(rng, 0.008, 0.017), 0.005);
     }
+    if (deck) return;
     // A few red hibiscus flowers (IMG_2207, IMG_3170).
     const blooms = Math.round(area(outline) * (turn ? 1 : -1) * 1.6);
     for (let k = 0; k < blooms; k++) {
@@ -151,41 +159,6 @@ export function plantGatewayPatio(beds: Beds) {
     grow(...old[4], -0.55, 0.036, 2.2, 1);
   }
 
-  // The many-stemmed yucca in its round bed of lantana and agaves, on the lawn's corner in front (IMG_3169, IMG_3170).
-  {
-    const rng = mulberry32(3169), [x, z] = yuccaBed.at, r = yuccaBed.r;
-    const mound = new THREE.CylinderGeometry(r * 0.72, r, 0.11, 26, 1).translate(x, 0.045, z);
-    beds.mounds.push(mound);
-    const stems: [number, number, number, number, number][] = [[0.35, 1.0, 3.3, 0.16, 1], [1.7, 0.7, 2.9, 0.085, 2], [2.9, 0.95, 3.0, 0.1, 3], [4.0, 0.4, 3.9, 0.105, 4], [5.2, 0.85, 3.5, 0.09, 5], [4.6, 0.3, 1.5, 0.05, 6]];
-    for (const [a, lean, h, w, id] of stems) {
-      // Swollen feet close together, the stems curving apart to heavy crowns.
-      const [tx, tz] = [x + Math.cos(a) * 0.2, z + Math.sin(a) * 0.2];
-      // The thick trunk nearest the gateway leans early, then turns upright
-      // (IMG_3169, IMG_3170). Keep the crown fixed and the lower stem in the bed.
-      const line = [0, 0.18, 0.45, 0.75, 1].map((t): [number, number, number] => {
-        const offset = lean * (id === 1 ? t + 0.11 * Math.sin(Math.PI * t) : t ** 1.25);
-        return [tx + Math.cos(a) * offset, h * t, tz + Math.sin(a) * offset];
-      });
-      line.slice(1).forEach((q, i) => woody(line[i], q, w * (i ? 1.05 - i * 0.09 : 1.75), w * (1.05 - (i + 1) * 0.09)));
-      const [cx, cy, cz] = line[line.length - 1], crown = h > 2 ? 1 : 0.6;
-      for (let k = 0; k < Math.round(210 * crown * Math.min(1, few + 0.2)); k++) {
-        // Stiff blades all round: young ones upright, the old skirt hanging.
-        const t = k / (210 * crown), tilt = 0.15 + 2.35 * t ** 0.8 + range(rng, -0.12, 0.12), low = t * 0.6 * crown;
-        const old = t > 0.9;
-        place(beds.blade, cx, cy + 0.12 - low, cz, tilt, k * 2.4 + rng() * 0.4, range(rng, -0.2, 0.2), range(rng, 0.85, 1.12) * crown,
-          old ? new THREE.Color(0.2, 0.16, 0.07) : new THREE.Color(range(rng, 0.055, 0.11), range(rng, 0.14, 0.23), range(rng, 0.035, 0.06)).multiplyScalar(1.15 - 0.4 * t));
-      }
-    }
-    for (let k = 0; k < Math.round(4600 * few); k++) {
-      const a = rng() * Math.PI * 2, d = r * Math.sqrt(0.12 + 0.88 * rng()), edge = d / r, h = 0.1 + 0.34 * Math.sin(Math.min(1, (1.04 - edge) * 2.6) * 1.57) * range(rng, 0.35, 1);
-      const px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d;
-      place(beds.leaf, px, h, pz, range(rng, -1.3, 1.3), rng() * 6.3, range(rng, -1, 1), range(rng, 0.03, 0.055), new THREE.Color(range(rng, 0.045, 0.09), range(rng, 0.13, 0.22), range(rng, 0.03, 0.05)));
-      if (k % 17 === 0) for (let j = 0; j < 5; j++)
-        place(beds.flower, px + range(rng, -0.02, 0.02), h + 0.045, pz + range(rng, -0.02, 0.02), -1.57 + range(rng, -0.6, 0.6), rng() * 6, rng() * 6, range(rng, 0.016, 0.026), new THREE.Color(range(rng, 0.5, 0.62), range(rng, 0.17, 0.25), range(rng, 0.6, 0.72)));
-    }
-    for (const [a, d, size] of [[4.4, 0.72, 0.5], [5.3, 0.78, 0.42], [3.3, 0.7, 0.4]]) for (let k = 0; k < 26; k++)
-      place(beds.blade, x + Math.cos(a) * d * r, 0.16, z + Math.sin(a) * d * r, 0.2 + 1.1 * (k / 26), k * 2.4, 0, size * range(rng, 0.8, 1.05), new THREE.Color(range(rng, 0.1, 0.14), range(rng, 0.19, 0.24), range(rng, 0.13, 0.17)));
-  }
 }
 
 /** Slow light and dark patches over the clipped faces. */

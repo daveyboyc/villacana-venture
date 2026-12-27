@@ -8,6 +8,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 | Piece | Area | Where | State |
 |---|---|---|---|
+| North garden bollard, slatted bin and planting around the yuccas | north-pool | [#528](reviews/afterlight-north-garden/README.md) | Second pass puts the post fully on the grass. All 56,000 access samples unchanged. Planting and fitting offsets estimated. Raised patio separate in #523. |
 | Elena gateway patio repairs | north-pool | [#523](reviews/afterlight-gateway-patio/README.md) | Second candidate. Soil trimmed, threshold and shutters revised. Western hedge length inferred, closure unverified. |
 | Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |

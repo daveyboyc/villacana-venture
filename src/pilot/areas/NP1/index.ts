@@ -12,7 +12,7 @@ import * as plan from "./plan";
 import { apron, bays, floor, furniture, inward, notch, notchFrame, patio, patioFront, pier, planter, skin, stair, stairFrame, table, wallTop, type Bay } from "./plan";
 
 /** Colours of the small painted, clay and cloth pieces: MeshBuilder.seed picks one. */
-const TREAD = 0, CLAY = 1, CREAM = 2, SLATS = 3, WHITE = 4, DARK = 5, WRAP = 6, GREEN = 7;
+const TREAD = 0, CLAY = 1, CREAM = 2, SLATS = 3, WHITE = 4, DARK = 5, WRAP = 6;
 
 /** House walls along the patio, handed over by scene/architecture.ts in place of the generated front. */
 const claimed: { p: P2; q: P2; height: number }[] = [];
@@ -116,7 +116,6 @@ export function buildGatewayPatio(M: Mats) {
 
   // 4. Furniture.
   for (const f of furniture) stand(f);
-  mushroom(plan.bollard.at as P2);
 
   /** Solid steps with white risers under thick stone treads whose broken front edges stand a little proud. */
   function steps(f: Frame, risers: number, tread: number, width: number, gap: number) {
@@ -331,16 +330,6 @@ export function buildGatewayPatio(M: Mats) {
       const dir: P2 = [(table[0] - at[0]) / l, (table[1] - at[1]) / l], mouth = frameFrom([at[0] + dir[0] * 0.205, at[1] + dir[1] * 0.205], [-dir[1], dir[0]]);
       wallPanel(small, mouth, -0.03, 0.03, arch(0, y + 0.3, 0.2, 0.22, 0.09));
     }
-  }
-
-  /** Garden light with a mushroom top on the lawn's edge (IMG_3169, IMG_2207). */
-  function mushroom(at: P2) {
-    small.seed = GREEN;
-    lathe(small, at, 0, [[0.07, 0], [0.07, 0.42], [0.075, 0.44]], 12);
-    small.seed = CREAM;
-    lathe(small, at, 0, [[0.06, 0.44], [0.06, 0.54]], 12);
-    small.seed = GREEN;
-    lathe(small, at, 0, [[0.06, 0.535], [0.105, 0.54], [0.1, 0.6], [0.06, 0.64], [0, 0.65]], 12);
   }
 
   const lime = pilotMaterial({

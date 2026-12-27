@@ -42,7 +42,7 @@ hedge that ran into it.
 - The gateway itself was not changed. IMG_3170 shows a black iron gate and a flat-shouldered white arch, and suggests the
   gateway stands 1 to 1.5 m further west than it does now.
 - The neighbouring house to the west has a timber balcony bay in IMG_3167; Afterlight still draws its generated front.
-- The slatted litter bin by the yucca (IMG_3169) is not built.
+- The yucca, garden light and slatted bin now come from #528. The patio no longer adds a second fitting or tree.
 - The front faces north-north-west, so it was in shade in both the midday and golden-hour renders; the photos are brighter overall.
 
 ## Second candidate
@@ -50,7 +50,7 @@ hedge that ran into it.
 - At the main stair IMG_3170 shows stone right up to the white cheeks. Clip the soil inside both walls and test both flights with `node scripts/check_gateway_soil.cjs`. The test fails on f195cd5e with four hits up to 85 mm inside the flight. It also checks that the three existing beds retain soil.
 - The first stone flares about 150 mm towards the curved planter over a matching white riser. Its 85 mm corner radius and the pier's rounded shoulder are estimates. Check the narrow green sliver formerly visible at the lower left.
 - IMG_3167 shows the clipped hedge carrying on below the next shutters. The continuation follows the last wall direction for 2.2 m with a 1.27 m bed. These are inferred dimensions. The pool wall meets this face at an angle. The bed is private. No return across the lawn is inferred.
-- The projecting bands above the door have closed undersides. Slat spacing, brown stain, climber thickness and the dominant leaning trunk are estimated from IMG_3167, 3169 and 3170. The remaining crowns retain their original positions.
+- The projecting bands above the door have closed undersides. Slat spacing, brown stain and climber thickness are estimated from IMG_3167, 3169 and 3170. The deck-side hedge retains its original collision pins beneath a rounded, leaf-covered crown.
 - Independent recheck positions use `/afterlight?pose=-163.18,24.15,-150.38,-33.83&t=midday` for the steps and `/afterlight?pose=-169,24.4,-160.6,0&t=midday` for the western stair. Repeat in golden light. The current poses are diagnostic, not surveyed.
 
 ## First candidate pictures
