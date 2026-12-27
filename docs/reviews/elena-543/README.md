@@ -95,3 +95,11 @@ The opposite views in [IMG_3170](../../../public/photos-ref/IMG_3170.jpg) and IM
 | ![Bare space over coping](door-8.jpg) | ![Vine meeting the wall above the paired doors](door-final.jpg) |
 
 The reviewer found a gap between the first canopy and the white cap. Lower sprays now reach the cap. The reviewer approved that change and recommended removing the four long hanging shoots to match the clear wall in IMG_2974. The final version removes them. The growth behind the cap is inferred. The west bed at the sill, alignment of the pier and the position of the yucca in the view remain unresolved.
+
+## Photo-based placement decisions for delivery
+
+The owner authorised estimates from the existing views. The wide margin in IMG_2806 and IMG_2459 is resolved provisionally by continuing cut clay into the step recess, right up to the 240 mm band. This supersedes the broad cement return shown above. The three full courses through the lane stay aligned.
+
+H6 now looks from a walkable station about 0.40 m towards the lane from the IMG_2974 camera estimate. That view separates the lamp pier from the first grille without shifting the registered portal. It is a viewing position, not a new camera solve. The thicker hedge was checked at six densities with at least 15 mm clearance from the sill. The lawn yucca keeps the root identified from IMG_2205. Only its high fork leans farther towards the gate as suggested by IMG_2974.
+
+The photographic fit of these details is provisional. The existing request for a paired view can refine the pier and stair offsets later. The only placement flag is the estimated spring height of the north gateway. The central clearance remains 2.20 m.
