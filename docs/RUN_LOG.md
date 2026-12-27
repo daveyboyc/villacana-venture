@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Silvia, Patricia, Jorge, Teodoro and Guillermo
+
+- **Audit** — [#582](https://github.com/daveyboyc/villacana-venture/pull/582) includes [the #555 inventory and repair proposals](coverage/areas/seaward-lanes/README.md). Silvia stops about 0.90 m short of the mapped Patricia axis. The return works. Guillermo also has an unresolved lower approach.
+The 2,449 records include 113 Base features. IMG_2664, IMG_2671 and the adjacent views constrain the passage geometry but leave the exact offset open. Coordinate the Guillermo connection with #556.
+- **Checks** — [Independent desktop and touch review](coverage/areas/seaward-lanes/independent/README.md) of b28bca9e. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+
 ### 27 December 2026 · Combined coverage report
 
 - **Delivery** — [#580](https://github.com/daveyboyc/villacana-venture/pull/580) combines #551–553 with [npm run audit:coverage](coverage/report/README.md). The [report](coverage/report/summary.md) covers 13 areas plus shared and unassigned records. None of the 892 Base IDs yet has an approved parity decision. This is an audit queue, not a missing-feature count.
