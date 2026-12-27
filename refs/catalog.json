@@ -1316,6 +1316,7 @@
   "citedBy": [
    "raised_terraces.json:north-pool-north-patios",
    "raised_terraces.json:north-pool-gateway-patio",
+   "raised_terraces.json:north-pool-gateway-west-bed",
    "ground_plan_north_pool.json:north-pool-patio-front-paving",
    "plain_fronts.json:north-pool-station-row",
    "plain_fronts.json:north-pool-station-near",
@@ -26475,6 +26476,7 @@
   },
   "citedBy": [
    "raised_terraces.json:north-pool-gateway-patio",
+   "raised_terraces.json:north-pool-gateway-west-bed",
    "plain_fronts.json:elena-gateway-bay",
    "north_pool_frontages.json:station-folded-parasol",
    "north_pool_frontages.json:gateway-patio-climber",

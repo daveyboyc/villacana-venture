@@ -6,9 +6,9 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 792,
+  "features": 793,
   "photosCitedByModel": 338,
-  "modelFeaturesWithPhotoCitations": 506
+  "modelFeaturesWithPhotoCitations": 507
  },
  "method": "GPS camera position, reported uncertainty + 2 m map tolerance; nearby features and heading cone are suggestions. No image recognition, occlusion check, subject-position inference, survey or automatic geometry editing.",
  "photos": [
@@ -1291,6 +1291,7 @@
    "citedBy": [
     "raised_terraces.json:north-pool-north-patios",
     "raised_terraces.json:north-pool-gateway-patio",
+    "raised_terraces.json:north-pool-gateway-west-bed",
     "ground_plan_north_pool.json:north-pool-patio-front-paving",
     "plain_fronts.json:north-pool-station-row",
     "plain_fronts.json:north-pool-station-near",
@@ -25891,6 +25892,7 @@
    ],
    "citedBy": [
     "raised_terraces.json:north-pool-gateway-patio",
+    "raised_terraces.json:north-pool-gateway-west-bed",
     "plain_fronts.json:elena-gateway-bay",
     "north_pool_frontages.json:station-folded-parasol",
     "north_pool_frontages.json:gateway-patio-climber",

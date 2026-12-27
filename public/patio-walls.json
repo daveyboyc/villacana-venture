@@ -6,7 +6,7 @@
     "kerb": 10,
     "enclosure": 23,
     "gap": 33,
-    "context": 120
+    "context": 121
   },
   "records": [
     {
@@ -5621,6 +5621,41 @@
       "confidence": "estimated",
       "placement": "unreviewed",
       "basis": "Model group context, not a traced wall axis or quantity. The curved planter and tall hedge fill the middle of IMG_3170. Its plan is read through an unsolved fit (about 0.5 m) and joined to the modelled gateway wing; the back is hidden.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
+      "id": "raised_terraces.json:north-pool-gateway-west-bed",
+      "name": "Elena gateway · western hedge continuation",
+      "kind": "context",
+      "points": [
+        [
+          -172.67,
+          29.07
+        ],
+        [
+          -174.53,
+          30.25
+        ],
+        [
+          -173.85,
+          31.32
+        ],
+        [
+          -171.99,
+          30.14
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "north-pool"
+      ],
+      "evidence": [
+        "IMG_3167.jpg",
+        "IMG_2207.jpg"
+      ],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. IMG_3167 shows hedge and low wall beyond the second stair. Length and depth are provisional from the shutter span. No western closure is established.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {

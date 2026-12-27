@@ -11,6 +11,223 @@
     "needs-photos": "Worth improving; more photos wanted."
   },
   "features": {
+    "south_pool_fronts.json:west-sea-end": {
+      "level": "estimated",
+      "why": "IMG_2635 and IMG_2645 show the upper windows and the one-storey extension with its door, hood and finials. Its 2 m depth and the door on its north side are read from one distant view (IMG_2188)."
+    },
+    "south_pool_fronts.json:west-grille-house": {
+      "level": "estimated",
+      "why": "IMG_2645, IMG_2635 and IMG_3033 show the glazed door in its sunk arch, the small balcony, the square window and the window cage. The arrangement is visible, but its offsets along the wall remain estimated."
+    },
+    "south_pool_fronts.json:west-arcade": {
+      "level": "estimated",
+      "why": "IMG_2645, IMG_2635, IMG_3033 and IMG_2978 show the six shutters, tiled eave, pilasters, lanterns and gate. The arch is drawn 2.6 m wide as photographed; the passage behind it stays at the model's narrower width. The arrangement is visible, but its offsets along the wall remain estimated."
+    },
+    "south_pool_fronts.json:west-terrace-house": {
+      "level": "estimated",
+      "why": "IMG_2645, IMG_2635 and IMG_3033 show the chimney, terrace railing, hooded door and the three shuttered doors between columns. The arrangement is visible, but its offsets along the wall remain estimated."
+    },
+    "south_pool_fronts.json:west-timber-balcony": {
+      "level": "estimated",
+      "why": "IMG_2645, IMG_2635 and IMG_3033 show the timber balcony, its tiled roof, the doors behind it and the wide door and lanterns below. The arrangement is visible, but its offsets along the wall remain estimated."
+    },
+    "south_pool_fronts.json:west-north-end-balcony": {
+      "level": "estimated",
+      "why": "The balcony door and cornice are clear in IMG_2645 and IMG_3033. The north half and its ground-floor projection are seen only at a flat angle."
+    },
+    "south_pool_fronts.json:west-north-end": {
+      "level": "estimated",
+      "why": "Seen only at a flat angle in IMG_3033 and IMG_2349, behind plants."
+    },
+    "south_pool_fronts.json:east-picture-window": {
+      "level": "estimated",
+      "why": "IMG_2642 and IMG_3034 show the picture window, its hood and sill, the glazed door and the awning box. The arrangement is visible, but its offsets along the wall remain estimated."
+    },
+    "south_pool_fronts.json:east-paired-doors": {
+      "level": "estimated",
+      "why": "IMG_2642 and IMG_3034 show the paired doors, balcony, wide door and awning box. The 0.18 m step back from the next wall is not in the registry footprint. The arrangement is visible, but its offsets along the wall remain estimated."
+    },
+    "south_pool_fronts.json:east-loggia": {
+      "level": "estimated",
+      "why": "IMG_3034 and IMG_2349 show the white columns, tiled roof and railings. Climbers hide the doors behind and most of the ground floor."
+    },
+    "south_pool_fronts.json:east-north-end": {
+      "level": "estimated",
+      "why": "IMG_3034 and IMG_2349 show the upper door and window. The hedge hides most of the ground floor."
+    },
+    "south_pool_fronts.json:east-corner-side": {
+      "level": "estimated",
+      "why": "IMG_2642 and IMG_2643 show a plain low wall with a moulded top; climbers cover much of it."
+    },
+    "south_pool_fronts.json:east-corner-sea": {
+      "level": "estimated",
+      "why": "The opening is mostly behind the cactus in IMG_3034."
+    },
+    "south_pool_fronts.json:north-single-door": {
+      "level": "estimated",
+      "why": "Seen from 45 m in IMG_2349 and IMG_3033; the ground floor is hidden."
+    },
+    "south_pool_fronts.json:north-paired-doors": {
+      "level": "estimated",
+      "why": "Seen from 45 m in IMG_2349 and IMG_3033."
+    },
+    "south_pool_fronts.json:north-long-balcony": {
+      "level": "estimated",
+      "why": "Seen from 45 m in IMG_2349 only. The depth of the roof block is a guess."
+    },
+    "south_pool_fronts.json:east-corner-terrace": {
+      "level": "estimated",
+      "why": "IMG_2643, IMG_3034 and IMG_2642 show a one-storey corner with a terrace, an outside stair with a brown railing and a shuttered door. Its depth and the number of steps are estimated."
+    },
+    "south_pool_fronts.json:east-turret": {
+      "level": "estimated",
+      "why": "IMG_3034, IMG_2644 and IMG_2350 show the arched shutter bays, slim columns and tiled cone. Bay spacing is measured on the lawn side only and repeated round the back; shutters shown closed, though some stand open."
+    },
+    "south_pool_fronts.json:east-candelabra": {
+      "level": "estimated",
+      "why": "IMG_3034, IMG_2642 and IMG_2643 show it. Its position crosses IMG_3034 with IMG_2642, whose camera is only weakly solved, so the position is not proven."
+    },
+    "south_pool_fronts.json:north-row-terrace": {
+      "level": "inferred",
+      "why": "Pale paving between the north row and its lawn shows on the aerial photo only. Its outline, stone and finish are guesses; its level is the laser survey's, 0.55 to 0.63 m."
+    },
+    "south_pool_fronts.json:east-white-planters": {
+      "level": "estimated",
+      "why": "Three low white boxes in IMG_3034; size by eye."
+    },
+    "south_pool_fronts.json:west-gate-hedge-sea": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645 and IMG_2642 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-gate-hedge-north": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645 and IMG_2642 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-terrace-hedge": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-north-hedge": {
+      "level": "estimated",
+      "why": "Seen in IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-round-shrub": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-strap-leaves": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-tall-shrub": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645 and IMG_2635. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-balcony-climber": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-corner-hedge": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034 and IMG_2642. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-middle-hedge": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034 and IMG_2642. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-loggia-hedge": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034 and IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-north-hedge": {
+      "level": "estimated",
+      "why": "Seen in IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-corner-climber": {
+      "level": "estimated",
+      "why": "Seen in IMG_2642 and IMG_3034. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-middle-climber": {
+      "level": "estimated",
+      "why": "Seen in IMG_2642 and IMG_3034. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-loggia-climber": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:turret-bougainvillea": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034 and IMG_2642. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:turret-shrub-west": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034 and IMG_2643. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:turret-shrub-middle": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034 and IMG_2643. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:north-row-climber": {
+      "level": "estimated",
+      "why": "Seen in IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:north-row-bougainvillea": {
+      "level": "estimated",
+      "why": "Seen in IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "plain_fronts.json:south-pool-front-west-sea-end": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-west-grille-house": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-west-arcade": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-west-terrace-house": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-west-timber-balcony": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-west-north-end-balcony": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-west-north-end": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-east-picture-window": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-east-loggia": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-east-north-end": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-east-corner-sea": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-north-paired-doors": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-north-long-balcony": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "building:6265201UF1366N_part1": {"level": "estimated", "why": "Registry fixes the single-storey footprint. IMG_3167 shows the shuttered gallery above it. The upper recess, rail height, canopy pitch and shutter widths are provisional estimates, not a surveyed floor change."},
     "area:beach": {
       "level": "estimated",
       "why": "Mapped outline with independent aerial shoreline review; width and edges approximate. IMG_2300 shows gravelly sand and a narrow breaking wave. Sand and pebble patches approximate the photographed beach. Swell height, timing, foam and the lingering wet sheen are visual estimates for a calm day."
@@ -197,7 +414,7 @@
     },
     "parking:Picasso car park": {
       "level": "estimated",
-      "why": "East edge on the long wall's inner face (aerial; 20 Dec 2026 remeasure: 0.13 m west of the wall centreline, original ring 3.6-11.2 m east of the wall). West edge at the face of the grass strip's retaining wall at the back of the west bays, 3.1 m west of their car line, with a gap where Calle Cervantes comes in (laser survey, 26 Nov 2026). The south edge and the north end are still the earlier map trace; the central bay row is read from car positions on the aerial (±1.5 m). No camera is solved."
+      "why": "East edge on the long wall's inner face (aerial; 20 Dec 2026 remeasure: 0.13 m west of the wall centreline, original ring 3.6-11.2 m east of the wall). West edge at the face of the grass strip's retaining wall at the back of the west bays, 3.1 m west of their car line, with a gap where Calle Cervantes comes in (laser survey, 26 Nov 2026). The south edge and the north end are still the earlier map trace; the central bay row is read from car positions on the aerial (\u00b11.5 m). No camera is solved."
     },
     "lane_walls.json:juan-gris-east-hedge": {
       "level": "estimated",
@@ -249,7 +466,7 @@
     },
     "loira_north_outlines.json:loira-north-outlines": {
       "level": "inferred",
-      "why": "Stage-2 layout outlines west of Gregorio Restaurante running along Calle Loira and north to the Camper Park turnaround and BV House. Building and parcel outlines come from Spanish Catastro (6267301UF1366N Gregorio Beach Camper Park, 6167905UF1366N Marbella Horses stables, 6167904UF1366N BV House + pool, 6166305UF1366N west corner villa + pool); roads (Calle Nilo, Calle Támesis, Calle de la Luz north) and equestrian sand rings come from OpenStreetMap (data/villacana.osm.gz ways 46692128, 46692115, 188318996, 625813538-625813540); parcel joins checked against registered Esri World Imagery (public/map/ground.jpg) and owner Google Maps satellite screenshot (Imagery © Google, 2026). Heights, fences, pitch dividers and unphotographed yard boundaries are schematic layout outlines pending ground-level photos; no solved camera covers this area."
+      "why": "Stage-2 layout outlines west of Gregorio Restaurante running along Calle Loira and north to the Camper Park turnaround and BV House. Building and parcel outlines come from Spanish Catastro (6267301UF1366N Gregorio Beach Camper Park, 6167905UF1366N Marbella Horses stables, 6167904UF1366N BV House + pool, 6166305UF1366N west corner villa + pool); roads (Calle Nilo, Calle T\u00e1mesis, Calle de la Luz north) and equestrian sand rings come from OpenStreetMap (data/villacana.osm.gz ways 46692128, 46692115, 188318996, 625813538-625813540); parcel joins checked against registered Esri World Imagery (public/map/ground.jpg) and owner Google Maps satellite screenshot (Imagery \u00a9 Google, 2026). Heights, fences, pitch dividers and unphotographed yard boundaries are schematic layout outlines pending ground-level photos; no solved camera covers this area."
     },
     "lisa_shop_ne_outlines.json:lisa-shop-ne-outlines": {
       "level": "inferred",
@@ -257,11 +474,11 @@
     },
     "lisa_shop_details.json:lisa-shop-details": {
       "level": "estimated",
-      "why": "Calle Bolivia frontage of 6268806UF1366N traced from Dave's four Oct 2024 Google Street View screenshots (Imagery © Google; reference/google-maps/09..12-street-view-bolivia-*.jpg): Lisa's Shop occupies only the recessed SE corner bay of part4 (blue barred 'Lisa's Shop' fruit-heart window on the east return wall, round projecting Coca-Cola sign and barred Coca-Cola side window on the projecting corner, short white 'Lisa's Shop' awning over the barred dark-wood shop door, raised terracotta-and-white-diamond landing with two white-riser steps, left ramp, low right planter and dark-green tubular kerb guardrail), while part2 is a blank bougainvillea-lined white wall and the central diamond-tiled walkway leads to tan glazed residential doors under an arched Juliet balcony, fronted by smooth white-kerbed raised lawns with steel bollards and a continuous terracotta sidewalk. Roof massing, 7 north gallery windows, external east stair, two-tone green/red tennis court, Calle de la Luz parking bays and Macdonald south pool courtyard come from Apple Maps 3D (reference/apple-maps/01-3d-overview-from-north.png), Esri aerial (public/map/ground.jpg), Catastro and OSM. Graded estimated because no camera is mathematically solved."
+      "why": "Calle Bolivia frontage of 6268806UF1366N traced from Dave's four Oct 2024 Google Street View screenshots (Imagery \u00a9 Google; reference/google-maps/09..12-street-view-bolivia-*.jpg): Lisa's Shop occupies only the recessed SE corner bay of part4 (blue barred 'Lisa's Shop' fruit-heart window on the east return wall, round projecting Coca-Cola sign and barred Coca-Cola side window on the projecting corner, short white 'Lisa's Shop' awning over the barred dark-wood shop door, raised terracotta-and-white-diamond landing with two white-riser steps, left ramp, low right planter and dark-green tubular kerb guardrail), while part2 is a blank bougainvillea-lined white wall and the central diamond-tiled walkway leads to tan glazed residential doors under an arched Juliet balcony, fronted by smooth white-kerbed raised lawns with steel bollards and a continuous terracotta sidewalk. Roof massing, 7 north gallery windows, external east stair, two-tone green/red tennis court, Calle de la Luz parking bays and Macdonald south pool courtyard come from Apple Maps 3D (reference/apple-maps/01-3d-overview-from-north.png), Esri aerial (public/map/ground.jpg), Catastro and OSM. Graded estimated because no camera is mathematically solved."
     },
     "ground_plan_north_lanes.json:juan-gris-paving": {
       "level": "estimated",
-      "why": "Four terracotta courses are visible inside the wall. The west extension follows the aerial path band to Dalí and reuses the adjacent lane finish."
+      "why": "Four terracotta courses are visible inside the wall. The west extension follows the aerial path band to Dal\u00ed and reuses the adjacent lane finish."
     },
     "ground_plan_north_lanes.json:loira-west-verge": {
       "level": "inferred",
@@ -297,7 +514,7 @@
     },
     "jorge_lane.json:jorge-lane-bench": {
       "level": "estimated",
-      "why": "The bench shape is clear in IMG_2231, IMG_2232 and IMG_2596, and IMG_2182/2229 show it on the lawn side of the lane. The station is the pin cluster, ±2 to ±5 m, set 1.55 m off the centreline."
+      "why": "The bench shape is clear in IMG_2231, IMG_2232 and IMG_2596, and IMG_2182/2229 show it on the lawn side of the lane. The station is the pin cluster, \u00b12 to \u00b15 m, set 1.55 m off the centreline."
     },
     "jorge_lane.json:jorge-lane-benches-aerial": {
       "level": "inferred",
@@ -305,11 +522,11 @@
     },
     "jorge_lane.json:jorge-lane-sign": {
       "level": "estimated",
-      "why": "IMG_2597 shows the CALLE DE JORGE plinth and the black lamp beside the path. The pin is ±2.6 m, so the plinth is estimated 1.2 m off the centreline."
+      "why": "IMG_2597 shows the CALLE DE JORGE plinth and the black lamp beside the path. The pin is \u00b12.6 m, so the plinth is estimated 1.2 m off the centreline."
     },
     "jorge_lane.json:jorge-lane-fittings": {
       "level": "estimated",
-      "why": "Square tiles, the SANEA cover and grate, slot drains at the Teodoro junction, the green cover in the grass, the dragon tree (a stout forked trunk with a ball of sword leaves on each limb, IMG_2230 and IMG_2594), the candelabra tree, house 20, the CALLE DE TEODORO plaque, the one lamp post on the kerb corner and the olive by the plinth are photographed in IMG_2183, IMG_2230, IMG_2231, IMG_2233, IMG_2234, IMG_2596 and IMG_2597. Stations are read from those pins, ±2 to ±5 m, so the positions are estimated. The candelabra tree stands on the open garden lawn about 6.8 m back from the lane; that distance, its 5.6 m height and 4.2 m spread are estimates."
+      "why": "Square tiles, the SANEA cover and grate, slot drains at the Teodoro junction, the green cover in the grass, the dragon tree (a stout forked trunk with a ball of sword leaves on each limb, IMG_2230 and IMG_2594), the candelabra tree, house 20, the CALLE DE TEODORO plaque, the one lamp post on the kerb corner and the olive by the plinth are photographed in IMG_2183, IMG_2230, IMG_2231, IMG_2233, IMG_2234, IMG_2596 and IMG_2597. Stations are read from those pins, \u00b12 to \u00b15 m, so the positions are estimated. The candelabra tree stands on the open garden lawn about 6.8 m back from the lane; that distance, its 5.6 m height and 4.2 m spread are estimates."
     },
     "jorge_lane.json:jorge-lane-verge": {
       "level": "estimated",
@@ -321,7 +538,7 @@
     },
     "jorge_lane.json:jorge-lane-west": {
       "level": "estimated",
-      "why": "IMG_2280 and IMG_2696-2698 show the west entrance from the Pintor Dalí car park: sandstone flags about 2 m wide between two white-painted kerbs, a lamp post at the end of the left kerb, lawn both sides, two round clipped trees on the north lawn, a shrub border and a house with bougainvillea on the south side, a white gateway at the far end. The aerial agrees on the lawns, tree crowns and house. Kerb length, path width and plant positions are estimated to about 1 m; the flags are built to 28 m, where the aerial shows a white mark read as the gateway."
+      "why": "IMG_2280 and IMG_2696-2698 show the west entrance from the Pintor Dal\u00ed car park: sandstone flags about 2 m wide between two white-painted kerbs, a lamp post at the end of the left kerb, lawn both sides, two round clipped trees on the north lawn, a shrub border and a house with bougainvillea on the south side, a white gateway at the far end. The aerial agrees on the lawns, tree crowns and house. Kerb length, path width and plant positions are estimated to about 1 m; the flags are built to 28 m, where the aerial shows a white mark read as the gateway."
     },
     "jorge_lane.json:jorge-lane-gateway": {
       "level": "estimated",
@@ -351,22 +568,10 @@
       "level": "estimated",
       "why": "IMG_2764 and IMG_2765 show tall slender palms on the main-pool lawn, the nearest about 19 m from the camera on a bearing of about 330 degrees. One is built there, 15 m tall; position good to about 4 m. Two short thick generic palms the photos contradict were removed (Dave, 2026-11-12: the palm is inaccurate). 2026-11-19 (Dave): it stands on the right of the pink path where the path meets the deck, seen from the gate (IMG_2765, IMG_2764, IMG_2603, IMG_3076); moved there, side photographed, position along the path good to about 1-2 m."
     },
-    "ground_plan_middle_pool.json:middle-pool-north-lawn": {
-      "level": "estimated",
-      "why": "Photographed lawn; its triangle inside the gate is good to about 0.3-0.5 m from two fitted photos, the rest is read off the aerial."
-    },
-    "ground_plan_middle_pool.json:middle-pool-north-garden": {
-      "level": "estimated",
-      "why": "Photographed lawn (IMG_2505, 2679, 2194); its extent is read off the aerial, about 0.5 m."
-    },
-    "ground_plan_middle_pool.json:middle-pool-north-front-patio": {
-      "level": "estimated",
-      "why": "Photographed terracotta patios (IMG_2505, 2679, 2194); their depth, about 2.7 m, is read off the aerial, about 0.5 m."
-    },
-    "ground_plan_middle_pool.json:middle-pool-north-path": {
-      "level": "estimated",
-      "why": "Photographed stone path (IMG_2331, 2341, 2505, 2679, 2714); line and width read off the aerial and two fitted photos, about 0.5 m; the short spur by the white wall (IMG_2193, 2194) is by eye."
-    },
+    "ground_plan_middle_pool.json:middle-pool-north-lawn": {"level": "estimated", "why": "Photographed lawn; its triangle inside the gate is good to about 0.3-0.5 m from two fitted photos, the rest is read off the aerial."},
+    "ground_plan_middle_pool.json:middle-pool-north-garden": {"level": "estimated", "why": "Photographed lawn (IMG_2505, 2679, 2194); its extent is read off the aerial, about 0.5 m."},
+    "ground_plan_middle_pool.json:middle-pool-north-front-patio": {"level": "estimated", "why": "Photographed terracotta patios (IMG_2505, 2679, 2194); their depth, about 2.7 m, is read off the aerial, about 0.5 m."},
+    "ground_plan_middle_pool.json:middle-pool-north-path": {"level": "estimated", "why": "Photographed stone path (IMG_2331, 2341, 2505, 2679, 2714); line and width read off the aerial and two fitted photos, about 0.5 m; the short spur by the white wall (IMG_2193, 2194) is by eye."},
     "ground_plan_main_pool.json:lawn-pink-paths": {
       "level": "estimated",
       "why": "IMG_2764, IMG_2765 and IMG_2603 show a wide pink path under the camera running toward the pool, with lawn to the right. The line now passes through the IMG_2764 pin. Width 2.4 m is by eye; the line is good to about 4 m. 12 Nov: now laid on the surveyed lawn (it was buried under it), and the first line ends at the gateway instead of on the paseo. 13 Nov: the branch to the shower leaves at the IMG_2764 camera and a second branch forks west two metres on (IMG_2603), as the photos show; checked through the photo cameras. 13 Nov: the main path is moved onto the 2.5 m brown strip the georeferenced aerial shows from the gate to the pool's south-west corner (it ran 5-6 m further east). Drawn as one smooth network with rounded joins (src/smooth-path.ts, docs/SMOOTH_PATHS.md)."
@@ -397,7 +602,7 @@
     },
     "main_pool_lawn.json:enrique-shop-front": {
       "level": "estimated",
-      "why": "IMG_2775 and IMG_2776 show three blue box awnings lettered FISH PORTIONS · MEATS · PUBLIC PEOPLE, RACIONES · PESCADOS · CARNES · PIZZAS and BAR & RESTAURANTE ENRIQUE, a wall lantern and menu boards at the head of the steps. They are built in that order, but the storey they hang on is not modelled (gap:enrique-shop-storey), so they stand in the air at an estimated spot."
+      "why": "IMG_2775 and IMG_2776 show three blue box awnings lettered FISH PORTIONS \u00b7 MEATS \u00b7 PUBLIC PEOPLE, RACIONES \u00b7 PESCADOS \u00b7 CARNES \u00b7 PIZZAS and BAR & RESTAURANTE ENRIQUE, a wall lantern and menu boards at the head of the steps. They are built in that order, but the storey they hang on is not modelled (gap:enrique-shop-storey), so they stand in the air at an estimated spot."
     },
     "south_pool_passage.json:south-pool-dali-passage": {
       "level": "estimated",
@@ -551,22 +756,11 @@
       "level": "photographed",
       "why": "Six-riser flight, walls and terrace clear in three photos; plan position about 1.5 m."
     },
-    "raised_terraces.json:north-pool-gateway-patio": {
-      "level": "estimated",
-      "why": "The hedge, low wall, steps and paved floor are plain in IMG_3170, IMG_3169 and IMG_2207. No camera there is solved: the wall line is good to about 0.5 m, the steps to about 0.5 m, the floor height to about 0.1 m; the west end is not traced."
-    },
-    "raised_terraces.json:north-pool-gateway-planter": {
-      "level": "estimated",
-      "why": "The curved planter and tall hedge fill the middle of IMG_3170. Its plan is read through an unsolved fit (about 0.5 m) and joined to the modelled gateway wing; the back is hidden."
-    },
-    "ground_plan_north_pool.json:elena-gateway-approach-paving": {
-      "level": "estimated",
-      "why": "Crazy paving up to the gate is plain in IMG_3170; the line and width are the mapped lane's, about 1 m east of where the photo reads."
-    },
-    "ground_plan_north_pool.json:north-pool-patio-front-paving": {
-      "level": "estimated",
-      "why": "Crazy paving at the wall foot and steps is plain in IMG_3169 and IMG_3170; its edges are read through unsolved fits (about 0.5 m)."
-    },
+    "raised_terraces.json:north-pool-gateway-west-bed": {"level": "inferred", "why": "IMG_3167 shows hedge and low wall beyond the second stair. Length and depth are provisional from the shutter span. No western closure is established."},
+    "raised_terraces.json:north-pool-gateway-patio": {"level": "estimated", "why": "The hedge, low wall, steps and paved floor are plain in IMG_3170, IMG_3169 and IMG_2207. No camera there is solved: the wall line is good to about 0.5 m, the steps to about 0.5 m, the floor height to about 0.1 m; the west end is not traced."},
+    "raised_terraces.json:north-pool-gateway-planter": {"level": "estimated", "why": "The curved planter and tall hedge fill the middle of IMG_3170. Its plan is read through an unsolved fit (about 0.5 m) and joined to the modelled gateway wing; the back is hidden."},
+    "ground_plan_north_pool.json:elena-gateway-approach-paving": {"level": "estimated", "why": "Crazy paving up to the gate is plain in IMG_3170; the line and width are the mapped lane's, about 1 m east of where the photo reads."},
+    "ground_plan_north_pool.json:north-pool-patio-front-paving": {"level": "estimated", "why": "Crazy paving at the wall foot and steps is plain in IMG_3169 and IMG_3170; its edges are read through unsolved fits (about 0.5 m)."},
     "raised_terraces.json:north-pool-north-patios": {
       "level": "photographed",
       "why": "Re-traced 2026-11-15 through the solved IMG_2205 camera (IMG_2204 cross-check): plinth wall foot and its three white-step openings, continuous clipped hedges, patios running back to the house walls. Depth along the view is good to about 0.5-0.8 m; the step up to the porch fronts and the east end are estimated."
@@ -643,10 +837,7 @@
       "level": "photographed",
       "why": "Low white wall and tall hedge beside the ramp clear in three photos; length, depth and exact position (about 1 m) estimated."
     },
-    "raised_terraces.json:middle-pool-north-terrace": {
-      "level": "estimated",
-      "why": "White wall and hedge photographed (IMG_2341, 2505, 2679); its line is good to about 0.8 m, and the depth of the soil strip, 1.3 m, is by eye."
-    },
+    "raised_terraces.json:middle-pool-north-terrace": {"level": "estimated", "why": "White wall and hedge photographed (IMG_2341, 2505, 2679); its line is good to about 0.8 m, and the depth of the soil strip, 1.3 m, is by eye."},
     "raised_terraces.json:middle-pool-nw-hedge-bed": {
       "level": "estimated",
       "why": "Wall and hedge between the steps and the gate clear in three photos; its line, length, depth and the end beside the steps are estimated to 0.3-0.5 m, not measured."
@@ -673,7 +864,7 @@
     },
     "barraka_boardwalk.json:barraka-barbecue-boat": {
       "level": "estimated",
-      "why": "IMG_2223, IMG_2346 and IMG_2347 show a sand-filled metal boat with logs and a flame left of the green aisle; the hull is a schematic about 3.2 m long and the position is estimated to ±3 m. The thatched cooking shelter, net mound and kayaks stay unbuilt."
+      "why": "IMG_2223, IMG_2346 and IMG_2347 show a sand-filled metal boat with logs and a flame left of the green aisle; the hull is a schematic about 3.2 m long and the position is estimated to \u00b13 m. The thatched cooking shelter, net mound and kayaks stay unbuilt."
     },
     "beach_verge.json:barraka-front-shrubs": {
       "level": "estimated",
@@ -983,30 +1174,12 @@
       "level": "photographed",
       "why": "Continuous crazy paving in IMG_2205 from the lawn to the iron gate and along the east block; its south end is hidden and estimated."
     },
-    "north_pool_frontages.json:gateway-patio-door-east": {
-      "level": "estimated",
-      "why": "Arched glazed doors with shutters are plain in IMG_3170 and IMG_3167, partly behind the yucca and hedge; position good to about 0.3 m, height by eye. The deep recess is not cut."
-    },
-    "north_pool_frontages.json:gateway-patio-door-west": {
-      "level": "estimated",
-      "why": "Louvred arched doors, moulding and lanterns are clear in IMG_3169 and IMG_3167; position good to about 0.3 m, height by eye, its foot hidden by the hedge."
-    },
-    "north_pool_frontages.json:gateway-patio-climber": {
-      "level": "estimated",
-      "why": "The climber is clear in IMG_3170 and IMG_3167; spread and height by eye, drawn leafier than the bare winter plant."
-    },
-    "north_pool_frontages.json:station-folded-parasol": {
-      "level": "estimated",
-      "why": "Tall white-wrapped folded parasol on a square cream base on the raised patio behind the hedge (IMG_2207, IMG_3169, IMG_3167); placed through an unsolved fit to about 0.4 m."
-    },
-    "north_pool_frontages.json:station-chiminea": {
-      "level": "estimated",
-      "why": "Small terracotta chiminea beside the parasol on the raised patio (IMG_2207); placed through the same fit as the parasol."
-    },
-    "north_pool_frontages.json:station-patio-dining": {
-      "level": "estimated",
-      "why": "Table and white chairs on the raised patio (IMG_2207); the near end is placed through the same fit, the far end is hidden."
-    },
+    "north_pool_frontages.json:gateway-patio-door-east": {"level": "estimated", "why": "Arched glazed doors with shutters are plain in IMG_3170 and IMG_3167, partly behind the yucca and hedge; position good to about 0.3 m, height by eye. The deep recess is not cut."},
+    "north_pool_frontages.json:gateway-patio-door-west": {"level": "estimated", "why": "Louvred arched doors, moulding and lanterns are clear in IMG_3169 and IMG_3167; position good to about 0.3 m, height by eye, its foot hidden by the hedge."},
+    "north_pool_frontages.json:gateway-patio-climber": {"level": "estimated", "why": "The climber is clear in IMG_3170 and IMG_3167; the woody fan, hanging bracts and winter leaf density above the door are estimated."},
+    "north_pool_frontages.json:station-folded-parasol": {"level": "estimated", "why": "Tall white-wrapped folded parasol on a square cream base on the raised patio behind the hedge (IMG_2207, IMG_3169, IMG_3167); placed through an unsolved fit to about 0.4 m."},
+    "north_pool_frontages.json:station-chiminea": {"level": "estimated", "why": "Small terracotta chiminea beside the parasol on the raised patio (IMG_2207); placed through the same fit as the parasol."},
+    "north_pool_frontages.json:station-patio-dining": {"level": "estimated", "why": "Table and white chairs on the raised patio (IMG_2207); the far end is hidden. Board width, colour and spacing are estimated."},
     "north_pool_frontages.json:np-shower-east": {
       "level": "photographed",
       "why": "Stainless swan-neck shower post beside the east pump box, cast through solved IMG_2204 and IMG_2205 (0.32 m cross-camera agreement)."
@@ -1047,10 +1220,7 @@
       "level": "estimated",
       "why": "Dark mushroom-top garden bollard light behind the hibiscus hedge in IMG_2208; position estimated relative to the hedge."
     },
-    "north_pool_frontages.json:np-bollard-east": {
-      "level": "estimated",
-      "why": "Garden bollard east of the path to the Elena gateway (IMG_2207, IMG_3169, IMG_3170); kept off the mapped lane, about 0.8 m from where it reads."
-    },
+    "north_pool_frontages.json:np-bollard-east": {"level": "estimated", "why": "Garden bollard east of the path to the Elena gateway (IMG_2207, IMG_3169, IMG_3170); kept off the mapped lane, about 0.8 m from where it reads."},
     "north_pool_frontages.json:np-near-block-creeper": {
       "level": "estimated",
       "why": "Lush green climbing shrub mass against the near block's lower west face in IMG_2206 and IMG_2208."
@@ -1097,7 +1267,7 @@
     },
     "lane_walls.json:cervantes-north-garden-wall-west": {
       "level": "estimated",
-      "why": "IMG_2274, IMG_2468, IMG_2275 and IMG_2264 show a white garden wall about 1.5-1.8 m high behind the planted bed on the north side from the Dalí exit to Elena. Its line is where the photographed patio partitions and the garden door wall stand (2.0 m off the centreline); height by eye; no door is visible from the lane. No camera is solved."
+      "why": "IMG_2274, IMG_2468, IMG_2275 and IMG_2264 show a white garden wall about 1.5-1.8 m high behind the planted bed on the north side from the Dal\u00ed exit to Elena. Its line is where the photographed patio partitions and the garden door wall stand (2.0 m off the centreline); height by eye; no door is visible from the lane. No camera is solved."
     },
     "lane_walls.json:cervantes-south-garden-wall-alberto": {
       "level": "estimated",
@@ -1285,7 +1455,7 @@
     },
     "dali_strip_levels.json:dali-apron-bed-pier": {
       "level": "estimated",
-      "why": "The pier and mailbox are photographed in IMG_3086 and IMG_3087. The pier's size is judged from the mailbox, and its position is ±0.5 m."
+      "why": "The pier and mailbox are photographed in IMG_3086 and IMG_3087. The pier's size is judged from the mailbox, and its position is \u00b10.5 m."
     },
     "dali_car_park_details.json:dali-car-park-details": {
       "level": "estimated",
@@ -1369,11 +1539,11 @@
     },
     "picasso_front_patios.json:picasso-patio-n0a": {
       "level": "estimated",
-      "why": "Estimated from IMG_3131 and Dave’s Google 3D top-down view (Imagery © Google 2026) against restored Catastro wing 6265501UF1366N_part4: low white wall with clipped hedge along Calle de Picasso turning along Calle de Juan Gris, with an open entry to the brown doorway on the south side. No solved camera."
+      "why": "Estimated from IMG_3131 and Dave\u2019s Google 3D top-down view (Imagery \u00a9 Google 2026) against restored Catastro wing 6265501UF1366N_part4: low white wall with clipped hedge along Calle de Picasso turning along Calle de Juan Gris, with an open entry to the brown doorway on the south side. No solved camera."
     },
     "picasso_front_patios.json:picasso-patio-n0b": {
       "level": "inferred",
-      "why": "Inferred. Recessed front garden between restored Catastro 6265501UF1366N_part5 and Calle de Picasso traced from Esri World Imagery zoom 19 and Dave’s Google 3D top-down view (Imagery © Google 2026); wall and gate style from IMG_3196.jpg."
+      "why": "Inferred. Recessed front garden between restored Catastro 6265501UF1366N_part5 and Calle de Picasso traced from Esri World Imagery zoom 19 and Dave\u2019s Google 3D top-down view (Imagery \u00a9 Google 2026); wall and gate style from IMG_3196.jpg."
     },
     "lane_walls.json:juan-gris-east-low-wall": {
       "level": "estimated",
@@ -1409,11 +1579,11 @@
     },
     "lane_walls.json:juan-gris-dali-patio-wall": {
       "level": "inferred",
-      "why": "Inferred continuation of the white house-side patio wall along the far-western stretch of Calle de Juan Gris toward Calle Pintor Dalí (background of IMG_3153-3155 and Esri World Imagery zoom 19)."
+      "why": "Inferred continuation of the white house-side patio wall along the far-western stretch of Calle de Juan Gris toward Calle Pintor Dal\u00ed (background of IMG_3153-3155 and Esri World Imagery zoom 19)."
     },
     "lane_walls.json:juan-gris-dali-bed": {
       "level": "inferred",
-      "why": "Inferred low white planting border continuing along the south side of Calle de Juan Gris toward the Calle Pintor Dalí bend (background of IMG_3153, IMG_3155 and Esri aerial)."
+      "why": "Inferred low white planting border continuing along the south side of Calle de Juan Gris toward the Calle Pintor Dal\u00ed bend (background of IMG_3153, IMG_3155 and Esri aerial)."
     },
     "lane_walls.json:juan-gris-middle-west-bed": {
       "level": "estimated",
@@ -1433,7 +1603,7 @@
     },
     "lane_walls.json:dali-north-patio-wall-1": {
       "level": "inferred",
-      "why": "Front garden wall behind the northern Dalí footpath in front of 6165501UF1366N_part2; inferred from IMG_2476 background and Esri aerial."
+      "why": "Front garden wall behind the northern Dal\u00ed footpath in front of 6165501UF1366N_part2; inferred from IMG_2476 background and Esri aerial."
     },
     "lane_walls.json:dali-north-patio-wall-2": {
       "level": "inferred",
@@ -1662,225 +1832,35 @@
     "dali_frontages.json:dali-patricia-north-corner-wall": {
       "level": "estimated",
       "why": "White corner patio wall closing the north side of Calle Patricia behind the mouth ramp (IMG_2293, IMG_2701); ~0.5-1 m aerial precision."
-    },
-    "south_pool_fronts.json:west-sea-end": {
-      "level": "estimated",
-      "why": "IMG_2635 and IMG_2645 show the upper windows and the one-storey extension with its door, hood and finials. Its 2 m depth and the door on its north side are read from one distant view (IMG_2188)."
-    },
-    "south_pool_fronts.json:west-grille-house": {
-      "level": "estimated",
-      "why": "IMG_2645, IMG_2635 and IMG_3033 show the glazed door in its sunk arch, the small balcony, the square window and the window cage. The arrangement is visible, but its offsets along the wall remain estimated."
-    },
-    "south_pool_fronts.json:west-arcade": {
-      "level": "estimated",
-      "why": "IMG_2645, IMG_2635, IMG_3033 and IMG_2978 show the six shutters, tiled eave, pilasters, lanterns and gate. The arch is drawn 2.6 m wide as photographed; the passage behind it stays at the model's narrower width. The arrangement is visible, but its offsets along the wall remain estimated."
-    },
-    "south_pool_fronts.json:west-terrace-house": {
-      "level": "estimated",
-      "why": "IMG_2645, IMG_2635 and IMG_3033 show the chimney, terrace railing, hooded door and the three shuttered doors between columns. The arrangement is visible, but its offsets along the wall remain estimated."
-    },
-    "south_pool_fronts.json:west-timber-balcony": {
-      "level": "estimated",
-      "why": "IMG_2645, IMG_2635 and IMG_3033 show the timber balcony, its tiled roof, the doors behind it and the wide door and lanterns below. The arrangement is visible, but its offsets along the wall remain estimated."
-    },
-    "south_pool_fronts.json:west-north-end-balcony": {
-      "level": "estimated",
-      "why": "The balcony door and cornice are clear in IMG_2645 and IMG_3033. The north half and its ground-floor projection are seen only at a flat angle."
-    },
-    "south_pool_fronts.json:west-north-end": {
-      "level": "estimated",
-      "why": "Seen only at a flat angle in IMG_3033 and IMG_2349, behind plants."
-    },
-    "south_pool_fronts.json:east-picture-window": {
-      "level": "estimated",
-      "why": "IMG_2642 and IMG_3034 show the picture window, its hood and sill, the glazed door and the awning box. The arrangement is visible, but its offsets along the wall remain estimated."
-    },
-    "south_pool_fronts.json:east-paired-doors": {
-      "level": "estimated",
-      "why": "IMG_2642 and IMG_3034 show the paired doors, balcony, wide door and awning box. The 0.18 m step back from the next wall is not in the registry footprint. The arrangement is visible, but its offsets along the wall remain estimated."
-    },
-    "south_pool_fronts.json:east-loggia": {
-      "level": "estimated",
-      "why": "IMG_3034 and IMG_2349 show the white columns, tiled roof and railings. Climbers hide the doors behind and most of the ground floor."
-    },
-    "south_pool_fronts.json:east-north-end": {
-      "level": "estimated",
-      "why": "IMG_3034 and IMG_2349 show the upper door and window. The hedge hides most of the ground floor."
-    },
-    "south_pool_fronts.json:east-corner-side": {
-      "level": "estimated",
-      "why": "IMG_2642 and IMG_2643 show a plain low wall with a moulded top; climbers cover much of it."
-    },
-    "south_pool_fronts.json:east-corner-sea": {
-      "level": "estimated",
-      "why": "The opening is mostly behind the cactus in IMG_3034."
-    },
-    "south_pool_fronts.json:north-single-door": {
-      "level": "estimated",
-      "why": "Seen from 45 m in IMG_2349 and IMG_3033; the ground floor is hidden."
-    },
-    "south_pool_fronts.json:north-paired-doors": {
-      "level": "estimated",
-      "why": "Seen from 45 m in IMG_2349 and IMG_3033."
-    },
-    "south_pool_fronts.json:north-long-balcony": {
-      "level": "estimated",
-      "why": "Seen from 45 m in IMG_2349 only. The depth of the roof block is a guess."
-    },
-    "south_pool_fronts.json:east-corner-terrace": {
-      "level": "estimated",
-      "why": "IMG_2643, IMG_3034 and IMG_2642 show a one-storey corner with a terrace, an outside stair with a brown railing and a shuttered door. Its depth and the number of steps are estimated."
-    },
-    "south_pool_fronts.json:east-turret": {
-      "level": "estimated",
-      "why": "IMG_3034, IMG_2644 and IMG_2350 show the arched shutter bays, slim columns and tiled cone. Bay spacing is measured on the lawn side only and repeated round the back; shutters shown closed, though some stand open."
-    },
-    "south_pool_fronts.json:east-candelabra": {
-      "level": "estimated",
-      "why": "IMG_3034, IMG_2642 and IMG_2643 show it. Its position crosses IMG_3034 with IMG_2642, whose camera is only weakly solved, so the position is not proven."
-    },
-    "south_pool_fronts.json:north-row-terrace": {
-      "level": "inferred",
-      "why": "Pale paving between the north row and its lawn shows on the aerial photo only. Its outline, stone and finish are guesses; its level is the laser survey's, 0.55 to 0.63 m."
-    },
-    "south_pool_fronts.json:east-white-planters": {
-      "level": "estimated",
-      "why": "Three low white boxes in IMG_3034; size by eye."
-    },
-    "south_pool_fronts.json:west-gate-hedge-sea": {
-      "level": "estimated",
-      "why": "Seen in IMG_2645 and IMG_2642 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:west-gate-hedge-north": {
-      "level": "estimated",
-      "why": "Seen in IMG_2645 and IMG_2642 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:west-terrace-hedge": {
-      "level": "estimated",
-      "why": "Seen in IMG_2645 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:west-north-hedge": {
-      "level": "estimated",
-      "why": "Seen in IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:west-round-shrub": {
-      "level": "estimated",
-      "why": "Seen in IMG_2645. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:west-strap-leaves": {
-      "level": "estimated",
-      "why": "Seen in IMG_2645. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:west-tall-shrub": {
-      "level": "estimated",
-      "why": "Seen in IMG_2645 and IMG_2635. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:west-balcony-climber": {
-      "level": "estimated",
-      "why": "Seen in IMG_2645 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:east-corner-hedge": {
-      "level": "estimated",
-      "why": "Seen in IMG_3034 and IMG_2642. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:east-middle-hedge": {
-      "level": "estimated",
-      "why": "Seen in IMG_3034 and IMG_2642. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:east-loggia-hedge": {
-      "level": "estimated",
-      "why": "Seen in IMG_3034 and IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:east-north-hedge": {
-      "level": "estimated",
-      "why": "Seen in IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:east-corner-climber": {
-      "level": "estimated",
-      "why": "Seen in IMG_2642 and IMG_3034. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:east-middle-climber": {
-      "level": "estimated",
-      "why": "Seen in IMG_2642 and IMG_3034. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:east-loggia-climber": {
-      "level": "estimated",
-      "why": "Seen in IMG_3034. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:turret-bougainvillea": {
-      "level": "estimated",
-      "why": "Seen in IMG_3034 and IMG_2642. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:turret-shrub-west": {
-      "level": "estimated",
-      "why": "Seen in IMG_3034 and IMG_2643. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:turret-shrub-middle": {
-      "level": "estimated",
-      "why": "Seen in IMG_3034 and IMG_2643. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:north-row-climber": {
-      "level": "estimated",
-      "why": "Seen in IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "south_pool_fronts.json:north-row-bougainvillea": {
-      "level": "estimated",
-      "why": "Seen in IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
-    },
-    "plain_fronts.json:south-pool-front-west-sea-end": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
-    },
-    "plain_fronts.json:south-pool-front-west-grille-house": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
-    },
-    "plain_fronts.json:south-pool-front-west-arcade": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
-    },
-    "plain_fronts.json:south-pool-front-west-terrace-house": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
-    },
-    "plain_fronts.json:south-pool-front-west-timber-balcony": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
-    },
-    "plain_fronts.json:south-pool-front-west-north-end-balcony": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
-    },
-    "plain_fronts.json:south-pool-front-west-north-end": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
-    },
-    "plain_fronts.json:south-pool-front-east-picture-window": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
-    },
-    "plain_fronts.json:south-pool-front-east-loggia": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
-    },
-    "plain_fronts.json:south-pool-front-east-north-end": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
-    },
-    "plain_fronts.json:south-pool-front-east-corner-sea": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
-    },
-    "plain_fronts.json:south-pool-front-north-paired-doors": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
-    },
-    "plain_fronts.json:south-pool-front-north-long-balcony": {
-      "level": "estimated",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     }
   },
   "gaps": [
+    {
+      "id": "gap:south-pool-unphotographed-fronts",
+      "name": "South pool row ends and paseo-side fronts still generated",
+      "at": [
+        -60.9,
+        179.5
+      ],
+      "photos": [
+        "IMG_2350.jpg",
+        "IMG_2644.jpg"
+      ],
+      "why": "No photo shows the north ends of the west and east rows or the sea end of the west row, and yuccas hide most of the east row's paseo side. Their openings are still generated."
+    },
+    {
+      "id": "gap:south-pool-corner-in-base",
+      "name": "South pool east corner is one storey in the photos, two in the 3D model",
+      "at": [
+        -73.1,
+        187.7
+      ],
+      "photos": [
+        "IMG_2643.jpg",
+        "IMG_3034.jpg"
+      ],
+      "why": "Afterlight builds the terrace, stair, turret roof, projections and photographed roof heights. The 3D model shows only the photographed doors, windows and balconies on the plain registry blocks."
+    },
     {
       "id": "gap:middle-pool-west-fronts",
       "name": "Middle pool, west house fronts: hidden and unmeasured parts",
@@ -1941,7 +1921,7 @@
     },
     {
       "id": "gap:elena-east-patios",
-      "name": "Elena north · patios behind the garden wall",
+      "name": "Elena north \u00b7 patios behind the garden wall",
       "at": [
         -146.5,
         40.5
@@ -1956,7 +1936,7 @@
     },
     {
       "id": "gap:elena-25-courtyard",
-      "name": "CALLE ELENA 25 · covered passage and inner courtyard",
+      "name": "CALLE ELENA 25 \u00b7 covered passage and inner courtyard",
       "at": [
         -121.75,
         59.26
@@ -1969,7 +1949,7 @@
     },
     {
       "id": "gap:elena-walkway-ceiling-height",
-      "name": "CALLE ELENA 18-36 walkway · ceiling height",
+      "name": "CALLE ELENA 18-36 walkway \u00b7 ceiling height",
       "at": [
         -158.9,
         40.8
@@ -1983,7 +1963,7 @@
     },
     {
       "id": "gap:elena-walkway-gate-distance",
-      "name": "CALLE ELENA 34 / 36 · distance of the paired gates from the walkway",
+      "name": "CALLE ELENA 34 / 36 \u00b7 distance of the paired gates from the walkway",
       "at": [
         -166.2,
         45.0
@@ -1997,7 +1977,7 @@
     },
     {
       "id": "gap:cervantes-east-planter-front",
-      "name": "Cervantes junction · lane-edge wall east of the garden-door planter",
+      "name": "Cervantes junction \u00b7 lane-edge wall east of the garden-door planter",
       "at": [
         -150.97,
         55.18
@@ -2010,7 +1990,7 @@
     },
     {
       "id": "gap:north-pool-west-terrace-tree",
-      "name": "North pool · spreading tree leaning over the north-west raised terrace",
+      "name": "North pool \u00b7 spreading tree leaning over the north-west raised terrace",
       "at": [
         -193.0,
         20.8
@@ -2079,7 +2059,7 @@
     },
     {
       "id": "gap:dali-house-fronts",
-      "name": "Pintor Dalí · house arches, palms and the seaward modern lamp",
+      "name": "Pintor Dal\u00ed \u00b7 house arches, palms and the seaward modern lamp",
       "at": [
         -154.0,
         160.0
@@ -2366,7 +2346,7 @@
     },
     {
       "id": "gap:jorge-silvia-lawn-wall",
-      "name": "Calle Jorge at Calle Silvia · white wall round the north-east corner of the south-pool lawn",
+      "name": "Calle Jorge at Calle Silvia \u00b7 white wall round the north-east corner of the south-pool lawn",
       "at": [
         -91.04,
         170.05
@@ -2379,7 +2359,7 @@
     },
     {
       "id": "gap:jorge-south-recesses",
-      "name": "Calle Jorge east stretch · gaps between the south-side house blocks",
+      "name": "Calle Jorge east stretch \u00b7 gaps between the south-side house blocks",
       "at": [
         -43.03,
         149.18
@@ -2392,7 +2372,7 @@
     },
     {
       "id": "gap:cervantes-east-seat-steps",
-      "name": "Cervantes east · white seat pillar and two brick-edged flights into the north garden",
+      "name": "Cervantes east \u00b7 white seat pillar and two brick-edged flights into the north garden",
       "at": [
         -92.81,
         20.02
@@ -2405,7 +2385,7 @@
     },
     {
       "id": "gap:cervantes-south-wall-door-72",
-      "name": "Cervantes east of Elena · second door in the south wall",
+      "name": "Cervantes east of Elena \u00b7 second door in the south wall",
       "at": [
         -131.65,
         46.26
@@ -2418,7 +2398,7 @@
     },
     {
       "id": "gap:cervantes-east-south-lawn-kerb",
-      "name": "Cervantes east · lawn and low rounded kerb on the south side by the seat",
+      "name": "Cervantes east \u00b7 lawn and low rounded kerb on the south side by the seat",
       "at": [
         -90.02,
         21.38
@@ -2431,7 +2411,7 @@
     },
     {
       "id": "gap:cervantes-alberto-south-return",
-      "name": "Cervantes at Alberto · the south wall turning down Calle Alberto",
+      "name": "Cervantes at Alberto \u00b7 the south wall turning down Calle Alberto",
       "at": [
         -113.45,
         36.75
@@ -2443,7 +2423,7 @@
     },
     {
       "id": "gap:elena-north-west-lower-bed",
-      "name": "Elena north · lower bed along the house front north of the corner",
+      "name": "Elena north \u00b7 lower bed along the house front north of the corner",
       "at": [
         -151.0,
         46.5
@@ -2580,29 +2560,27 @@
       "decision": "needs-photos"
     },
     {
-      "id": "gap:cervantes-north-side-east-of-elena",
-      "name": "Cervantes north side, just east of the Elena north mouth: kerb end, lantana, path and brown door",
-      "at": [
-        -139.6,
-        48.0
-      ],
-      "photos": [
-        "IMG_2797.jpg",
-        "IMG_2798.jpg",
-        "IMG_2453.jpg",
-        "IMG_2795.jpg",
-        "IMG_2197.jpg"
-      ],
-      "why": "The photos show the low kerb stopping at a cut end, lantana growing from the ground, a tiled path to a brown door with a curved white cap, and red-leaved shrubs. Seen along the lane only, so nothing fixes their positions; left out until the two photo requests here are answered.",
-      "decision": "needs-photos"
+     "id": "gap:cervantes-north-side-east-of-elena",
+     "name": "Cervantes north side, just east of the Elena north mouth: kerb end, lantana, path and brown door",
+     "at": [
+      -139.6,
+      48.0
+     ],
+     "photos": [
+      "IMG_2797.jpg",
+      "IMG_2798.jpg",
+      "IMG_2453.jpg",
+      "IMG_2795.jpg",
+      "IMG_2197.jpg"
+     ],
+     "why": "The photos show the low kerb stopping at a cut end, lantana growing from the ground, a tiled path to a brown door with a curved white cap, and red-leaved shrubs. Seen along the lane only, so nothing fixes their positions; left out until the two photo requests here are answered.",
+     "decision": "needs-photos"
     },
     {"id": "gap:gateway-patio-second-steps", "name": "Second stepped opening and west end of the raised patio", "at": [-170.71, 28.42], "photos": ["IMG_3167.jpg", "IMG_2207.jpg", "IMG_2208.jpg"], "why": "Built with two stone treads and the floor's edge; IMG_3167 and IMG_2207 show at least two, but not clearly how many or how deep. The patio's west end, in front of the wooden-balcony bay, is left open: the hedge goes on to the gap path (IMG_2208), but whether the paving and low wall do is not seen."},
     {"id": "gap:gateway-patio-yucca-bed", "name": "Planted bed round the yucca", "at": [-164.6, 22.6], "photos": ["IMG_3169.jpg", "IMG_3170.jpg"], "why": "Afterlight shows lantana, agaves and a slatted bin around o13 using IMG_3169 and IMG_3170. The bed extent and bin offset are estimated. Base still lacks these details."},
     {"id": "gap:gateway-patio-facade-band", "name": "Moulded band and window hood in the bay beside the gateway", "at": [-163.29, 30.24], "photos": ["IMG_3167.jpg"], "why": "A two-line moulded band runs under the first-floor window, which has a pedimented hood; not modelled."},
     {"id": "gap:elena-gateway-ironwork", "name": "Iron gates and position of the Elena gateway", "at": [-159.4, 28.2], "photos": ["IMG_3170.jpg", "IMG_3169.jpg"], "why": "The photos show a pair of green iron gates in the archway, and unsolved fits put the opening about 1-1.5 m west of the modelled one. The gateway was left as it stands."},
     {"id": "gap:gateway-patio-door-recess", "name": "Depth of the arched doorways on the raised patio", "at": [-165.35, 31.66], "photos": ["IMG_3170.jpg", "IMG_3167.jpg"], "why": "Both pairs of doors stand deep in the wall, the first with a thick arched soffit. The model draws them on the wall's face."},
-    {"id": "gap:gateway-patio-balcony-bay", "name": "Wooden-balcony bay west of the raised patio", "at": [-171.5, 34.4], "photos": ["IMG_3167.jpg"], "why": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; only the plain one-storey block is modelled."},
-    {"id": "gap:south-pool-unphotographed-fronts", "name": "South pool row ends and paseo-side fronts still generated", "at": [-60.9, 179.5], "photos": ["IMG_2350.jpg", "IMG_2644.jpg"], "why": "No photo shows the north ends of the west and east rows or the sea end of the west row, and yuccas hide most of the east row's paseo side. Their openings are still generated."},
-    {"id": "gap:south-pool-corner-in-base", "name": "South pool east corner is one storey in the photos, two in the 3D model", "at": [-73.1, 187.7], "photos": ["IMG_2643.jpg", "IMG_3034.jpg"], "why": "Afterlight builds the terrace, stair, turret roof, projections and photographed roof heights. The 3D model shows only the photographed doors, windows and balconies on the plain registry blocks."}
-  ]
+    {"id": "gap:gateway-patio-balcony-bay", "name": "Wooden-balcony bay west of the raised patio", "at": [-171.5, 34.4], "photos": ["IMG_3167.jpg"], "why": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; Afterlight models the gallery on the registry edge. Its depth, canopy and door dimensions are estimated. The second parasol and hidden return are unresolved."}
+   ]
 }
