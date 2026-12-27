@@ -108,10 +108,20 @@ At H10, IMG_2974 shows a pale sheet partly screened by planting on the left jamb
 
 Use the nine mobile foliage views above, then append `H17,deckLow,ladderEast,H6` for the opposite bank, low deck, ladder and approach. Compare both lights and presets. Use H8 for the Strelitzia bases. The overhead photos and walking views have different sightlines.
 
-- IMG_2204 and IMG_2206 show brown sheaths and exposed ground beneath the green stalks. The two roots stay at o7 and o8. Basal taper, ageing, colours, irregular soil extents and the 35 mm peak are provisional. Check that the soil stops short of the cream deck and that the crowns stay separated.
+- IMG_2204 and IMG_2206 show brown sheaths and exposed ground beneath the green stalks. The two roots stay at o7 and o8. The soil tapers towards the coping and extends between the clumps. A worn strip follows the line between their roots and fades into the turf over roughly 0.16–0.60 m from that line. The 18 mm soil crest, wear, colours and ageing of the outer sheaths are provisional. Check that the soil stops short of the cream deck and that the crowns stay separated.
 - IMG_2204 and IMG_2205 show a dark blue course below the coping and a paler blue-green margin at the water. The model lip ends at −0.018 m and the water surface stays at −0.160 m. The 82 mm visible cobalt band, 60 mm lower strip and damp finish over the last 35 mm are estimates. Check continuity around the lobes and at the ladder. The Middle Pool keeps its previous finish.
-- Compare H10 to IMG_2974 and check the reverse direction against IMG_3171 and IMG_3172. Darker areas break across the east and middle tile courses. Colour, intensity, drying state and the 0.48–4.65 m transition are provisional. Retain the three 420 mm courses, pale joints and aggregate edges.
+- Compare H10 to IMG_2974 and check the reverse direction against IMG_3171 and IMG_3172. Darker areas break across the east and middle tile courses. Colour, intensity, drying state and the 0.48–4.65 m transition are provisional. The extra mottling inside the last rows fades over an estimated 2.78 m from the gate. Retain the three 420 mm courses, pale joints and aggregate edges.
 
 The two soil patches share a mesh with the established gardens. The camera tests the original and added vertex bounds separately, then draws the required part of the index buffer. Both ranges remain available for shadows. Check H10, H17 and deckLow for accidental submission of distant garden soil. Three.js can count a zero-length draw when the combined bounds intersect but both parts are outside the view.
 
 For extra 390 × 844 touch checks, keep the lighting, exposure and position of H8 and turn to yaw 111°, pitch −17° to see the roots. From H10 use yaw 330°, pitch −34° for the tiles.
+
+To reproduce those two angles without changing the hero cameras, request the optional views by name. Use a new output directory for each run.
+
+```sh
+PATIO=1 PHONE=1 FOLIAGE_STATS=1 QUALITY=performance TIMES=midday,golden \
+  VIEWS=H8,H10,hedge,patioLeaves,yucca,NP6,NP5,NP7,stair,H17,deckLow,ladderEast,H6,H8root,H10floor \
+  node scripts/pilot_H1.cjs /tmp/north-turf-phone
+```
+
+Check for a continuous worn area between o7 and o8, clear stone coping, irregular patches within the tiles and clean grout. The photos establish the appearance of the marks but do not establish whether they are permanent.
