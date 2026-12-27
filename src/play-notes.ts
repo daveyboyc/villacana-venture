@@ -1,3 +1,4 @@
+import { downloadNotes } from "./notes-export";
 import * as THREE from "three";
 import "./play-notes.css";
 import {
@@ -324,6 +325,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       </nav>
       <section id="pn-panel-notes" class="pn-panel">
         <div class="pn-panel-toolbar">
+          <button id="pn-export" class="pn-primary" type="button">Download ZIP</button>
           <button id="pn-sync-all" type="button">Sync pending</button>
           <button id="pn-copy-prompt" type="button">Copy agent prompt</button>
         </div>
@@ -425,6 +427,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   const panelNotesEl = q(drawer, "#pn-panel-notes");
   const panelGithubEl = q(drawer, "#pn-panel-github");
   const notesListEl = q(drawer, "#pn-notes-list");
+  const exportBtn = q<HTMLButtonElement>(drawer, "#pn-export");
   const syncAllBtn = q<HTMLButtonElement>(drawer, "#pn-sync-all");
   const copyPromptBtn = q<HTMLButtonElement>(drawer, "#pn-copy-prompt");
   const drawerSubtitleEl = q(drawer, "#pn-drawer-subtitle");
@@ -508,6 +511,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     const pendingCount = notes.filter((n) => n.syncState === "local" || n.syncState === "error").length;
     syncAllBtn.textContent = pendingCount ? `Sync pending (${pendingCount})` : "All synced";
     syncAllBtn.disabled = pendingCount === 0 || !isGitHubConfigured(config);
+    exportBtn.disabled = notes.length === 0;
     copyPromptBtn.disabled = notes.length === 0;
   }
 
@@ -1013,6 +1017,13 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   window.addEventListener("resize", syncOverlayViewport, { signal });
   window.addEventListener("orientationchange", scheduleViewportSync, { signal });
 
+  exportBtn.addEventListener("click", () => {
+    try {
+      downloadNotes(notes);
+    } catch {
+      showToast("Could not export the ZIP. Your notes are still saved. Try individual downloads.", "error");
+    }
+  }, { signal });
   syncAllBtn.addEventListener("click", () => void syncAllPending(), { signal });
   copyPromptBtn.addEventListener(
     "click",

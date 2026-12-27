@@ -33,7 +33,7 @@ export default defineConfig({
   define: { __BUILD__: JSON.stringify(build()) },
   base: "./",
   plugins: [addresses()],
-  build: { rollupOptions: { input: ["index.html", "blueprint.html", "slice.html", "roam.html", "shared.html", "photos.html", "silvia-ramp.html", "pilot.html"] } },
+  build: { rollupOptions: { input: ["index.html", "blueprint.html", "slice.html", "roam.html", "shared.html", "photos.html", "silvia-ramp.html", "pilot.html", "notes-export.html"] } },
   server: { port: 4731, host: "0.0.0.0", strictPort: true },
   preview: { port: 4731, host: "0.0.0.0", strictPort: true },
 });

@@ -21,6 +21,7 @@
     "audit:roam": "node scripts/run_roam_patrol.mjs"
   },
   "dependencies": {
+    "fflate": "^0.8.3",
     "polygon-clipping": "^0.15.7",
     "posthog-js": "^1.450.0",
     "three": "^0.170.0"
