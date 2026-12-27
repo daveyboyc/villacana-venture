@@ -25,7 +25,7 @@ function stats(times) {
 }
 async function auditPage(browser, touch, findings) {
   const page = await browser.newPage({ viewport: touch ? mobile : desktop, deviceScaleFactor:1, hasTouch:touch, isMobile:touch })
-  page.setDefaultTimeout(480000)
+  page.setDefaultTimeout(900000)
   await page.routeWebSocket("**/*",()=>{}) // Isolate the audit from Vite hot reloads.
   page.on("pageerror",e=>console.error("Page error:",e.message))
   page.on('pageerror', e=>findings.push('Page error: '+e.message))
@@ -48,16 +48,15 @@ async function pilot(page,url,cam,pose=null,light='midday',hud=true) {
   await page.waitForFunction(()=>window.__pilot?.frames>=2)
   return page.evaluate(()=>Math.round(performance.now()))
 }
-async function actual(page) {
-  return page.evaluate(()=>{
+function readCamera() {
     const {camera,region,store,world,player} = window.__pilot
     const deg = rad=>+(rad*180/Math.PI).toFixed(4)
     if (window.lostContext) throw Error('Lost WebGL context')
     return { position:camera.position.toArray().map(n=>+n.toFixed(4)), yaw:deg(-camera.rotation.y),
       pitch:deg(camera.rotation.x), fov:camera.fov, light:store.value.time, quality:store.value.quality,
       region, walkable:world.walkable(player.x,player.z) }
-  })
 }
+const actual = page => page.evaluate(readCamera)
 async function screenshot(page,dir,file) {
   const bytes = await page.screenshot({path:path.join(dir,file),type:'jpeg',quality:87})
   return { file, sha256:hash(bytes) }
@@ -113,9 +112,11 @@ async function profile(browser,url,dir,touch,findings) {
       const key=forward?'w':'s'
       if (touch) await finger('touchStart',{x:stick.x+stick.width/2,y:stick.y+stick.height*(forward ? .08 : .92)})
       else await page.keyboard.down(key)
-      await page.waitForFunction(id=>window.__pilot.region===id&&!window.__pilot.moving,to)
+      await page.waitForFunction(id=>window.__pilot.moving||window.__pilot.region===id,to)
       if (touch) await finger('touchEnd')
       else await page.keyboard.up(key)
+      await page.waitForFunction(id=>window.__pilot.region===id&&!window.__pilot.moving,to)
+      console.error('Reached',to)
       const samples=await page.evaluate(async ()=>{
         const run=window.run
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
@@ -149,7 +150,7 @@ async function profile(browser,url,dir,touch,findings) {
 }
 async function launch() {
   return chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
-    args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']})
+    args:process.env.VIEWS_MESA ? ['--use-gl=angle','--use-angle=gl-egl','--ignore-gpu-blocklist','--disable-software-rasterizer','--no-sandbox'] : ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']})
 }
 
 const controls = {
@@ -158,7 +159,7 @@ const controls = {
 }
 async function comparePilot(browser,url,dir,findings) {
   const views=[]
-  for (const first of ['H1','E2']) {
+  for (const first of ['X3A','E2']) {
     const page=await auditPage(browser,false,findings)
     await pilot(page,url,first,null,'midday',false)
     const cams=await page.evaluate(async ({ids,first})=>{
@@ -173,16 +174,27 @@ async function comparePilot(browser,url,dir,findings) {
       views.push(view)
     }
     for (const light of ['midday','golden']) {
-      if (light==='golden') await pilot(page,url,first,null,light,false)
+      if (light==='golden') await page.evaluate(()=>{
+        const menu=document.querySelector('#s-time')
+        menu.value='golden'
+        menu.dispatchEvent(new Event('change'))
+      })
       for (const h of cams) {
         console.error(h.id,light)
-        await page.evaluate(async h=>{
+        const encoded=await page.evaluate(h=>{
           window.__pilot.goHero(h)
-          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
+          // Read the real frame immediately after the scheduled render. A WebGL canvas
+          // with preserveDrawingBuffer disabled is cleared before the next event.
+          return new Promise(resolve=>requestAnimationFrame(()=>{
+            resolve(document.querySelector('#view').toDataURL('image/jpeg',.87))
+          }))
         },h)
-        const view=views.find(v=>v.id===h.id)
+        const file=h.id+'-'+light+'.jpg'
+        const bytes=Buffer.from(encoded.split(',')[1],'base64')
+        fs.writeFileSync(path.join(dir,file),bytes)
         const camera=await actual(page)
-        view.captures.push({mode:'afterlight',camera,...await screenshot(page,dir,h.id+'-'+light+'.jpg')})
+        const view=views.find(v=>v.id===h.id)
+        view.captures.push({mode:'afterlight',camera,file,sha256:hash(bytes)})
       }
     }
     await page.close()
@@ -241,6 +253,7 @@ function fingerprint() {
 
 function verifyView(view,dir,photoDir='public/photos-ref') {
   const errors=[]
+  if (!view.photos.length) errors.push(view.id+' missing photo references')
   for (const photo of view.photos) {
     const file=path.join(photoDir,photo+'.jpg')
     if (!fs.existsSync(file)||!fs.statSync(file).size) errors.push(view.id+' missing photo '+photo)
@@ -260,6 +273,7 @@ function verifyView(view,dir,photoDir='public/photos-ref') {
 
 function verify(report,dir) {
   const errors=[]
+  if (report.views.length!==Object.keys(controls).length) errors.push('Unexpected view count')
   if (report.inputHash!==fingerprint()) errors.push('Stale input hash')
   for (const [id,area] of Object.entries(controls)) {
     const matches=report.views.filter(v=>v.id===id&&v.area===area)
@@ -273,6 +287,7 @@ function verify(report,dir) {
       if (trip.legs.map(l=>l.end.region).join(',')!=='elena,eva' ||
           trip.legs.some(l=>!l.end.walkable || !l.framesMs.length)) errors.push(name+' incomplete trip')
     }
+    if (profile.captures.length!==3) errors.push('Expected both approaches and note for '+name)
     for (const {file,sha256} of profile.captures) {
       const image=path.join(dir,file)
       if (!fs.existsSync(image)||hash(fs.readFileSync(image))!==sha256) errors.push('Missing or changed image '+file)
@@ -283,6 +298,7 @@ function verify(report,dir) {
 }
 function record(views,profiles,findings,browser,out,dir) {
   const report={version:1,revision:git('rev-parse','HEAD'),inputHash:fingerprint(),browser,
+    recordedAt:new Date().toISOString(),
     captureDir:path.relative(path.dirname(out),dir),viewport:desktop,dpr:1,
     physicalPhone:{status:'untested',proposed:'iPhone 13 Safari'},
     views,profiles,findings:[...new Set(findings)]}
