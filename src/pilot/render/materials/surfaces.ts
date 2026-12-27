@@ -1015,17 +1015,20 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       c=mix(c,vec3(.39,.365,.33)*(.48+1.04*grit),border);
     } else c = mix(c, vec3(0.295,0.282,0.255) * (0.7 + 0.6 * grit),border);
     // IMG_2806. A pebbled strip meets the red ramp and the bottom
-    // riser. Estimate 140 mm from the tile pitch. Use the actual portal
-    // axis so the surface ends at the masonry, without a second mesh.
+    // riser. Estimate 240 mm by projecting the strip onto the plane
+    // at the pier foot. The registry apron is wider than the photo.
+    // Keep the three lane columns straight and use a provisional worn
+    // cement return for the excess width, without moving the stair.
     if (laneFinish>0.) {
       vec2 offset=p-vec2(${gl(WALK.ox)},${gl(WALK.oz)});
       vec2 axis=vec2(${gl(WALK.ax)},${gl(WALK.az)});
       float along=-dot(offset,axis);
       float across=abs(dot(offset,vec2(-axis.y,axis.x)));
       float aa=min(.07,northPixel.y*.55);
-      float footBand=(1.-smoothstep(.14-aa,.14+aa,along))
-        *(1.-smoothstep(${gl(WALK_HW)}-.025,${gl(WALK_HW)},across));
-      float amount=max(border*laneFinish,footBand);
+      float apron=(1.-smoothstep(${gl(WALK_HW)}-.025,${gl(WALK_HW)},across))
+        *smoothstep(1.5*pitch-aa,1.5*pitch+aa,northGrid.y);
+      float footBand=1.-smoothstep(.24-aa,.24+aa,along);
+      float amount=max(border*laneFinish,apron);
       if (amount>0.) {
         float pebble=(vnoise2(p*89.)-.5)*resolved(.024);
         float mineral=.98+.97*(grit-.5)+.54*pebble;
@@ -1042,7 +1045,14 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
           grit+=footBand*(.17*gravel-.07*dark);
         }
         float contact=1.-smoothstep(0.,.049,mix(edgeD,along,footBand));
-        vec3 stone=mix(vec3(.282,.268,.229),vec3(.46,.412,.341),footBand);
+        vec3 stone=vec3(.282,.268,.229);
+        if (apron>0.) {
+          float seam=clamp(min(.006,.5*northPixel.y+.003-abs(along-.24))/northPixel.y,0.,1.);
+          float wear=vnoise2(p*7.)+.34*pebble;
+          vec3 cement=vec3(.365,.31,.252)*(.82+.32*wear);
+          stone=mix(stone,mix(cement,vec3(.46,.412,.341),footBand),apron);
+          mineral*=1.-.37*seam;
+        }
         c=mix(c,stone*mineral*(1.-.33*contact),amount);
         border=max(border,amount);
       }
