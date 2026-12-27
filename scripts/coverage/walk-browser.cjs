@@ -58,39 +58,47 @@ async function observe() {
       support: hit ? round(hit.point.y) : null, mesh: hit?.object.name || null };
   }
 
-  window.walkProbe = {
-    sample,
-    leg(code, target, targetRegion, limit) {
-      return new Promise((resolve, reject) => {
-        const trace = [sample()];
-        const distance = s => Math.hypot(target[0] - s.x, target[1] - s.z);
-        let best = distance(trace[0]), stalled = 0, settling = 0, reason;
-        const key = type => window.dispatchEvent(new KeyboardEvent(type, { code }));
-        function tick() {
-          try {
-            const s = sample();
-            trace.push(s);
-            if (!reason && !s.moving) {
-              const d = distance(s);
-              if (d < best - 0.01) { best = d; stalled = 0; }
-              else stalled++;
-              if (d < 0.18 && s.region === targetRegion) reason = "arrived";
-              else if (stalled >= 12) reason = "stalled";
-              else if (trace.length > limit) reason = "limit";
-              if (reason) key("keyup");
-            }
-            if (reason && !s.moving && (++settling > 45 || app.player.speed < 0.01))
-              return resolve({ trace, reason, code });
-            requestAnimationFrame(tick);
-          } catch (e) { key("keyup"); reject(e); }
-        }
-        key("keydown");
-        requestAnimationFrame(tick);
-      });
-    }
-  };
+  window.walkProbe = { sample };
   return { start: window.walkProbe.sample(), yaw: app.player.yaw * 180 / Math.PI,
     fov: app.camera.fov, camera: app.camera.position.toArray() };
+}
+
+// Executed in the page, separately testable with recorded animation samples.
+function driveLeg([code, target, targetRegion, limit]) {
+  const { sample } = window.walkProbe;
+  const app = window.__pilot;
+  return new Promise((resolve, reject) => {
+    const trace = [sample()];
+    const distance = s => Math.hypot(target[0] - s.x, target[1] - s.z);
+    let lastFrame = trace[0].frame, activeFrames = 0;
+    let best = distance(trace[0]), stalled = 0, settling = 0, reason;
+    const key = type => window.dispatchEvent(new KeyboardEvent(type, { code }));
+    function tick() {
+      try {
+        const s = sample();
+        trace.push(s);
+        // The veil may keep animation callbacks running for many seconds
+        // while main.ts suspends player updates. Keep every sample as evidence.
+        if (s.moving || s.frame === lastFrame) return requestAnimationFrame(tick);
+        lastFrame = s.frame;
+        if (!reason) {
+          activeFrames++;
+          const d = distance(s);
+          if (d < best - 0.01) { best = d; stalled = 0; }
+          else stalled++;
+          if (d < 0.18 && s.region === targetRegion) reason = "arrived";
+          else if (stalled >= 12) reason = "stalled";
+          else if (activeFrames >= limit) reason = "limit";
+          if (reason) key("keyup");
+        }
+        if (reason && (++settling > 45 || app.player.speed < 0.01))
+          return resolve({ trace, reason, code, activeFrames });
+        requestAnimationFrame(tick);
+      } catch (e) { key("keyup"); reject(e); }
+    }
+    key("keydown");
+    requestAnimationFrame(tick);
+  });
 }
 
 const cameras = { elena: "MP2R", eva: "E2", jorge: "J2A", coast: "P2" };
@@ -120,7 +128,7 @@ async function attempt(page, url, edge, back, captures) {
   };
   await capture("entry");
   const limit = Math.ceil(Math.hypot(start[0] - target[0], start[1] - target[1]) * 150 + 100);
-  const leg = (...args) => page.evaluate(args => window.walkProbe.leg(...args), args);
+  const leg = (...args) => page.evaluate(driveLeg, args);
   const result = await leg("KeyW", target, end, limit);
   await capture("exit");
   // Back away from a stop too. Dalí's automatic gate depends on facing, so its
@@ -133,4 +141,4 @@ async function attempt(page, url, edge, back, captures) {
   return { ...meta, ...result };
 }
 
-module.exports = { sites, attempt };
+module.exports = { sites, attempt, driveLeg };

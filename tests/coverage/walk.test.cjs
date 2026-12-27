@@ -72,3 +72,30 @@ test("a stationary trace alone cannot prove a blocked edge or a one-way trap", (
   assert.equal(classify(staticTrace).outcome, "inconclusive");
   assert.equal(oneWay(pass, staticTrace), false);
 });
+
+test("a long loading veil and repeated frames do not consume the travel budget", async () => {
+  const { driveLeg } = require("../../scripts/coverage/walk-browser.cjs");
+  const samples = [
+    { frame: 20, x: 0, z: 0 },
+    ...Array.from({ length: 559 }, () => ({ frame: 21, moving: true, x: 0.1, z: 0 })),
+    ...Array.from({ length: 20 }, () => ({ frame: 22, moving: false, x: 0.2, z: 0 })),
+    { frame: 23, x: 0.4, z: 0, region: "eva" },
+  ];
+  let index = 0;
+  const events = [];
+  global.window = { walkProbe: { sample: () => samples[index++] }, __pilot: { player: { speed: 0 } },
+    dispatchEvent: event => events.push(event.type) };
+  global.KeyboardEvent = class { constructor(type) { this.type = type; } };
+  global.requestAnimationFrame = queueMicrotask;
+  try {
+    const result = await driveLeg(["KeyW", [0.4, 0], "eva", 550]);
+    assert.equal(result.reason, "arrived");
+    assert.equal(result.activeFrames, 2);
+    assert.deepEqual(result.trace, samples);
+    assert.deepEqual(events, ["keydown", "keyup"]);
+  } finally {
+    delete global.window;
+    delete global.KeyboardEvent;
+    delete global.requestAnimationFrame;
+  }
+});
