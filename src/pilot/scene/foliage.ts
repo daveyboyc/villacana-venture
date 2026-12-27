@@ -2526,6 +2526,21 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const gateTrim = mulberry32(31702363);
   // One folded blade batch serves the two close views of the hedges.
   const cupped=new Scatter(new THREE.BufferGeometry(),M.leaves);
+  // IMG_3170 and 3169. The sheltered patio hedge is cooler than the
+  // olive gate hedge. Old leaves fade together along each branch.
+  // Use the existing brightness draw for individual leaf variation.
+  const hedgeTone=(p:THREE.Vector3,young:boolean,variation:number,patio:boolean)=>{
+    const shoot=Math.sin(17*p.x+11*p.y-6*p.z)*Math.cos(9*p.z+13*p.y);
+    const age=THREE.MathUtils.smoothstep(.54*variation-.46*shoot,.31,.91);
+    const tone=patio ? new THREE.Color(.083,.117,.068) : new THREE.Color(.068,.093,.045);
+    if(young) {
+      tone.lerp(patio ? new THREE.Color(.222,.272,.108) : new THREE.Color(.184,.213,.076),.49+.34*variation+.15*shoot);
+    } else {
+      tone.lerp(patio ? new THREE.Color(.135,.147,.071) : new THREE.Color(.099,.102,.048),age);
+      if(variation<.17) tone.multiplyScalar(.66);
+    }
+    return tone.multiplyScalar(.61+.74*variation+.15*shoot);
+  };
   {
     // IMG_3170. Close to the steps the two halves of the leaf catch
     // light separately. Raise the midrib and turn down the pointed tip.
@@ -2603,8 +2618,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const m=new THREE.Matrix4().makeBasis(edge,blade,edge.clone().cross(blade))
           .scale(new THREE.Vector3(size*range(gateTrim,.87,1.29),size,size*range(gateTrim,.75,1.33))).setPosition(start);
         // Clusters of lighter new tips break up older, shaded greens.
-        const col=young ? new THREE.Color(.155,.221,.057) : new THREE.Color(.058,.112,.034);
-        col.multiplyScalar((.81+.26*patch+.18*(start.y-1))*range(gateTrim,.63,1.37));
+        const col=hedgeTone(start,young,gateTrim(),false);
+        const recess=THREE.MathUtils.smoothstep(c,1.66,2.04)*(1-Math.max(0,normal.y));
+        col.multiplyScalar((.86+.27*patch+.19*(start.y-1))*(1-.33*recess));
         if (slot<hedgeS.mats.length) {
           hedgeS.mats[slot]=m;
           hedgeS.cols[slot++]=col;
@@ -4231,7 +4247,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const [a,b]=toLocal(GATE,bud.x,bud.z);
           const size=Math.min(.85*clearance(-a,b),bud.y+.024,range(skirt,.072,.127));
           if(size<.023) continue;
-          const col=green(skirt,2).multiplyScalar(range(skirt,.41,.87));
+          const col=green(skirt,2).multiplyScalar(range(skirt,.36,.73));
+          col.g*=.79;
           place(bigLeafS,bud.x,bud.y,bud.z,range(skirt,.75,2.61),turn+k*2.4,skirt()-.5,size,col);
         }
       }
@@ -4253,34 +4270,39 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           // near the paving, stem or ends, including their sway.
           const room = Math.min(clearance(-u,v),bud.y);
           if(room<=.018) continue;
-          const tint = green(tips,1).multiplyScalar(range(tips,1.04,2.02));
-          tint.r *= 1.78;
-          tint.b *= 1.38;
+          const tint = green(tips,1).multiplyScalar(range(tips,.81,1.54));
+          tint.r *= 1.61;
+          tint.g *= .81;
+          tint.b *= 1.22;
           place(bigLeafS,bud.x,bud.y,bud.z,range(tips,.51,2.13),angle+k*2.4,
             range(tips,-.65,.65),Math.min(.86*room,range(tips,.082,.143)),tint);
         }
         // Let the pink flowers rise above the darker foliage on
         // the upper shoots. Leave irregular gaps between clusters.
         if (tips()<(high ? bright ? .97 : .82 : .45)) {
-          const col = (bright ? new THREE.Color(1.55,.42,1.36) : new THREE.Color(1.23,.22,1.02))
-            .multiplyScalar(range(tips,.86,1.02));
+          const col = (bright ? new THREE.Color(1.35,.238,1.34) : new THREE.Color(.89,.104,.91))
+            .multiplyScalar(range(tips,.78,1.04));
           // IMG_3170. Each flower head has a ring of darker florets
           // and pale young flowers opening in the middle.
           const size=range(tips,.024,.037);
           // Give the pink cap a shaded base where the florets meet.
           place(flowerS,end.x,end.y,end.z,range(tips,.12,.66),angle,
-            range(tips,-.46,.46),size,col.clone().multiplyScalar(.58));
+            range(tips,-.46,.46),size,col.clone().multiplyScalar(.31));
           for(let n=0;n<4;n++) {
             const theta=angle+1.57*n;
             const spread=size*.44;
+            // One or two pale, newly opened flowers stand out from
+            // the older violet florets on the same head in IMG_3170.
+            const fresh=THREE.MathUtils.smoothstep(Math.cos(theta+3*s-2*side),.12,.92);
+            const petal=col.clone().lerp(new THREE.Color(1.92,.94,1.72),.86*fresh);
             place(flowerS,end.x+spread*Math.sin(theta),end.y+.011,end.z+spread*Math.cos(theta),
-              range(flush,.41,1.19),theta,.25,size*.66,col.clone().multiplyScalar(range(flush,.77,1.29)));
+              range(flush,.41,1.19),theta,.25,size*.66,petal.multiplyScalar(range(flush,.76,1.35)));
           }
           // Keep each smaller floret on the stalk below the head.
           if ((trail || i%4===1) && flush()>.29) {
             bud.lerpVectors(fork,end,range(flush,.68,.83));
             place(flowerS,bud.x,bud.y,bud.z,range(flush,.21,.73),angle,.35,
-              range(flush,.022,.034),col.clone().multiplyScalar(.87));
+              range(flush,.022,.034),col.clone().multiplyScalar(.68));
           }
         }
       }
@@ -4694,7 +4716,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
             const bud=start.clone().lerp(budEnd,range(spurs,.29,1));
             const size=Math.min(bud.y-.468,range(spurs,.061,.103));
             place(hedgeS,bud.x,bud.y,bud.z,range(spurs,.48,2.79),a+j*2.4,spurs()-.5,
-              size,green(spurs,2).multiplyScalar(range(spurs,.21,.58)));
+              size,green(spurs,2).multiplyScalar(range(spurs,.18,.47)).lerp(new THREE.Color(.036,.039,.027),.41));
           }
         }
       }
@@ -4735,8 +4757,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         // with darker green groups of curled blades on the lawn face.
         const lean=Math.sin(14*bud.x+7*bud.z-13*bud.y);
         const young=shoots()<.067+.12*flush+.163*Math.max(0,normal.y);
-        const tint=young ? new THREE.Color(.138,.204,.055) : new THREE.Color(.05,.087,.028);
-        tint.multiplyScalar((.13+.52*bud.y)*(.55+.78*flush)*range(shoots,.61,1.43));
+        const tint=hedgeTone(bud,young,shoots(),true);
+        tint.multiplyScalar((.27+.47*bud.y)*(.52+.86*flush)*(.92+.15*lean));
         const tilt=(young ? .84 : 1.79)+.44*lean+range(shoots,-.61,.61);
         const yaw=Math.atan2(normal.x,normal.z)+.78*lean+range(shoots,-.89,.89);
         const size=Math.min(bud.y-.47,young ? range(shoots,.034,.066) : range(shoots,.042,.087));
@@ -5001,7 +5023,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       for(let k=0;k<count;k++){
         const node=joint.clone().lerp(end,trailing());
         const size=Math.min(node.y-.51,range(trailing,.043,.082));
-        const tone=new THREE.Color(.058,.112,.031).multiplyScalar(range(trailing,.31,1.01));
+        const tone=new THREE.Color(.058,.078,.043).multiplyScalar(range(trailing,.27,.94));
         place(cupped,node.x,node.y,node.z,range(trailing,1.37,2.66),
           yaw+range(trailing,-1.25,1.25),trailing()-.5,size,tone);
       }

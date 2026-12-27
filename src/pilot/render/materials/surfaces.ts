@@ -12,7 +12,7 @@ import { north, poolMask, poolLookup, type PoolPlan } from "../../scene/poolPlan
 import * as THREE from "three";
 import { pilotMaterial } from "./common";
 import { G } from "../globals";
-import { ELENA_SIDES, RAMP, RISERS, THRESHOLD, WALK, WALK_FLOOR, WALK_HW } from "../../scene/site";
+import { ELENA_SIDES, GATE, RAMP, RISERS, THRESHOLD, WALK, WALK_FLOOR, WALK_HW } from "../../scene/site";
 
 // IMG_2206, x810–1210. Broken limestone meets the retaining wall and
 // the bottom riser. The pool mask ends at x=-189, before the stair.
@@ -1051,9 +1051,13 @@ float westRamp(float startZ, float endZ, float z){
 // view. Project its footprint into each clump's own pair of axes.
 float gateTuft(vec2 p, mat2 blades, vec2 dx, vec2 dy) {
   vec2 span=max(abs(blades*dx),abs(blades*dy));
-  float lod=max(0.,log2(max(.01,max(span.x,span.y))/.78));
-  vec2 q=(blades*p)*exp2(-floor(lod));
-  return mix(vnoise2(q),vnoise2(.5*q),fract(lod))-.5;
+  // Filter each axis independently. Foreshortening along the path
+  // should not blur resolved blades across the width of the lawn.
+  vec2 lod=log2(max(vec2(1.),span/.78));
+  vec2 q=(blades*p)*exp2(-floor(lod)), blend=fract(lod);
+  float row=mix(vnoise2(q),vnoise2(q*vec2(.5,1.)),blend.x);
+  float nextRow=mix(vnoise2(q*vec2(1.,.5)),vnoise2(.5*q),blend.x);
+  return mix(row,nextRow,blend.y)-.5;
 }
 vec3 lawn(vec2 p, out float rough, out float h){
   float n = fbm2(p * 0.8);
@@ -2480,6 +2484,24 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   float blade = vnoise(wp * vec3(38.0,65.0,38.0));
   float detail = smoothstep(0.32,0.76,0.65 * blade + 0.35 * clump);
   s.albedo = mix(vec3(0.009,0.024,0.005),vec3(0.074,0.18,0.029),detail);
+  // IMG_3167/3169/3170. In the three clipped beds the gaps between
+  // individual leaves show shaded wood and older olive foliage.
+  if (wp.y>.45 && wp.y<1.86) {
+    vec2 g=mat2(${GATE.ax},${GATE.cx},${GATE.az},${GATE.cz})*
+           (wp.xz-vec2(${GATE.ox},${GATE.oz}));
+    bool gateBed=abs(g.y-1.775)<.47 && g.x> -4.08 && g.x<0.;
+    bool longBed=abs(g.x+5.60)<.76 && g.y>2.56 && g.y<15.78;
+    bool endBed=abs(g.y-15.43)<.39 && g.x> -5.69 && g.x<.10;
+    if (gateBed || longBed || endBed) {
+      float tips=smoothstep(.8,gateBed ? 1.78 : 1.39,wp.y);
+      vec3 interior=mix(vec3(.038,.043,.022),vec3(.069,.091,.041),tips);
+      // IMG_3167. The lawn-facing side catches more reflected light
+      // from pale paving than the narrow bed beside the gate.
+      float lawn=gateBed ? 0. : smoothstep(.48,.93,wp.y);
+      s.albedo=mix(vec3(.012,.014,.009),interior,detail);
+      s.albedo*=1.+.55*lawn;
+    }
+  }
   s.height = 0.009 * detail + 0.02 * clump;
   s.rough = 0.88;
   return s;
