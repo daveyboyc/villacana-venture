@@ -47,6 +47,15 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · North garden at the Calle Elena fork
+
+- **Request** — Restore the missing garden light, slatted bin and planted yucca bed, findings C and D. See [#528 with photos and matched views](reviews/afterlight-north-garden/README.md).
+- **Evidence** — IMG_2363, 3169, 3170, 2205 and 2207. The model supplies the east bollard and o13 trunk anchors. Offsets, dimensions and the arrangement of planting are estimated.
+- **Independent review** — The bed and bin read clearly. The first bollard foot crossed onto the visible stone by 6 cm. The second pass leaves 10 cm of grass clear. The reviewer also found no access change in 10,878 positions.
+- **Checks** — Build, placement and four robot tests passed. The new regression detected all three omissions on main. The updated scene passes all 183 lane samples and preserves the 56,000 surrounding access samples. None of ten longer lifebuoy returns or forty short approaches clipped.
+- **Time** — About twelve minutes through the second render. Simultaneous shader compilation delayed the robot and the first layout test timed out on the Cervantes view. Recheck that view separately.
+- **Follow-up** — The light stays unlit. The utility cover seen nearby in IMG_2363 has no matching anchor here. Leave it for separate review, along with the showers and meter alerts.
+
 ### 26 December 2026 · Golden-hour gate and lifebuoy clearance (Calle Elena to north pool)
 
 - **Request** — Address the two approved robot findings along the same walk. See [#526 and the matched views](reviews/afterlight-elena-return/README.md).

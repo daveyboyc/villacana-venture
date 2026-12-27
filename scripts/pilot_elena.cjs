@@ -171,6 +171,27 @@ const { chromium } = require("playwright");
       const { default: north } = await import("/data/elena_north.json");
       const { from, to } = north.lane;
       const axis = frameFrom(from, [to[0]-from[0],to[1]-from[1]]);
+      // IMG_3169. Keep the two fittings on opposite verges, with room for
+      // the player's shoulders along the public path between them.
+      const { default: garden } = await import("/data/north_pool_frontages.json");
+      const { default: objects } = await import("/data/objects.json");
+      const post = garden.bollards.find(b => b.id === "np-bollard-east");
+      const yucca = objects.find(o => o.id === "o13");
+      for (const [name,x,z,dx,height] of [
+        [post.id,post.at[0]+.191,post.at[1],0,.54],
+        ["o13-bin",yucca.x-.57,yucca.z-.834,.21,.78], // rim, not the open centre
+      ]) {
+        const fittings = world.group.getObjectsByProperty("name",name);
+        const y = world.groundY(x,z) + height;
+        const down = new Raycaster(new Vector3(x+dx,y+.05,z),new Vector3(0,-1,0),0,.10);
+        if (fittings.length !== 1 || !down.intersectObjects(fittings,true).length || world.walkable(x,z))
+          blocked.push(["missing, doubled or walkable fitting",name]);
+      }
+      const blades = world.group.getObjectByName("north-garden-yucca");
+      if (!blades?.count || world.walkable(yucca.x,yucca.z)) blocked.push(["yucca bed"]);
+      for (let i=18; i<=78; i++) {
+        for (const side of [-.55,0,.55]) check("north garden",toWorld(axis,i/10,side));
+      }
       const joins = [];
       const capAt = (frame, a, c, top, bottom, material) => {
         const [x,z] = toWorld(frame,a,c);
