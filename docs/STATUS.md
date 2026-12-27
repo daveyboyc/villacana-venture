@@ -15,7 +15,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 | Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Merged 26 December. Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
 | Pintor Picasso and the car park in Afterlight | picasso | #516, #519 | Merged 26 December; approved against 11 photos, planting estimated by eye. Still short: office front and sign style (IMG_3098), palms and cars close up |
-| House fronts from the photos, in Afterlight | south-pool | `claude/youthful-dijkstra-yioq8z` | #525. West and east rows approved; north ground and corners revised, cactus position estimated. Independent recheck pending. Inventory in `docs/reviews/pilot/L3/FRONTS.md` |
+| [House fronts from the photos](reviews/pilot/L3/REVIEW.md) | south-pool | #525 | Independent review accepted all three rows and the ground repairs. 54 positions remain estimated or inferred. |
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |
@@ -78,7 +78,7 @@ Found by the reviewers and not yet fixed. Views open with `/afterlight?cam=<id>`
 | Picasso (X3) | all | Palms, plane trees and cars are simple close up; leaves cover part of the Calle de Juan Gris sign | |
 | South pool (L3) | L3W, L3G | Flower beds by the arcade path are not where the photos show them (older lawn data); west row roofs 0.2-0.3 m high | IMG_2642, IMG_2645 |
 | South pool (L3) | L3E | Turret shutters all closed, some open in the photo; yuccas, bollard lights and garden furniture not built | IMG_3034 |
-| South pool (L3) | L3N | Houses north-east of the lawn and the unphotographed row ends keep generated fronts | needs photos |
+| South pool (L3) | L3N | A cactus between the doors on wall 10 is missing. Houses north-east of the lawn and the row ends keep generated fronts | IMG_2349, south-pool-north-row-square-on |
 
 ## Parked
 
