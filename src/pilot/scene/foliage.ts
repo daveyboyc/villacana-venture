@@ -83,6 +83,11 @@ class Scatter {
   }
 }
 
+// Scratch space shared across cells. Rebuild from the actual camera so
+// a reflection or second view never uses the main camera's clip planes.
+const leafClip = new THREE.Matrix4();
+const leafFrustum = new THREE.Frustum();
+
 // Keep a single vertex/instance buffer. Only change which triangles
 // are submitted. The cached shadow always uses the full silhouette.
 function addLeafDistanceRange(mesh: THREE.InstancedMesh, distant: number[]) {
@@ -92,8 +97,25 @@ function addLeafDistanceRange(mesh: THREE.InstancedMesh, distant: number[]) {
   const near = () => geo.setDrawRange(0, full);
   near();
   mesh.onBeforeShadow = near;
+  // Long hedge cells can pass Three's sphere test while entirely offscreen.
+  // Include the maximum local bend before transforming each blade, then
+  // allow a millimetre for rounding. As below, cell space is world space.
+  geo.computeBoundingBox();
+  geo.boundingBox!.expandByScalar(.06);
+  mesh.computeBoundingBox();
+  const box = mesh.boundingBox!.expandByScalar(.001);
+  const count = mesh.count;
+  mesh.onAfterRender = () => { mesh.count = count; };
   const eye = new THREE.Vector3();
   mesh.onBeforeRender = (_r, _scene, camera) => {
+    leafClip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    leafFrustum.setFromProjectionMatrix(leafClip);
+    if (!leafFrustum.intersectsBox(box)) {
+      // Three skips instanced draws with zero instances. Restore the
+      // count in onAfterRender so shadow passes keep every blade.
+      mesh.count = 0;
+      return;
+    }
     const sphere = mesh.boundingSphere!;
     eye.setFromMatrixPosition(camera.matrixWorld);
     // This group and its parents have identity transforms. Keep the

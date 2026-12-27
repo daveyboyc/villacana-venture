@@ -1762,6 +1762,7 @@ function fbox(mb: MeshBuilder, f: Frame, a0: number, a1: number, c0: number, c1:
 }
 
 export function buildArchitecture(M: Mats): Architecture {
+  const lawnDoorCentre = -3.182; // GATE cross-axis, metres
   const aggregate = new MeshBuilder();
   const group = new THREE.Group();
   group.name = "architecture";
@@ -2937,7 +2938,7 @@ export function buildArchitecture(M: Mats): Architecture {
     // sits under its own swept cap. The estimate keeps the registry
     // corner and east wing intact. All relief projects towards the lawn.
     {
-      const centre=-3.182;
+      const centre=lawnDoorCentre;
       const front=(m:MeshBuilder,l:number,r:number,back:number,face:number,b:number,t:number)=>
         fbox(m,GATE,-face,-back,centre+l,centre+r,b,t);
       front(B.painted,-.503,.503,.146,.204,0,2.035);
@@ -3846,7 +3847,21 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   add(evaWalls, lime(), true, "eva-whitewash");
   northRoofTanks(B);
   northAlleyCanopy(B);
-  add(northPatios(B), northPatioStone(), true, "north-pool-north-patios");
+  const patioStone = northPatios(B);
+  // IMG_3169, below the narrow door east of the gate. Pale stones sit
+  // separately in the turf. Count, outlines and spacing are provisional.
+  // Use the apron finish and keep the lawn and private threshold intact.
+  patioStone.seed = 3170;
+  for (const [distance,offset,width,depth] of [
+    [.62,.01,.46,.34], [1.10,-.025,.42,.32],
+    [1.59,.015,.45,.33], [2.11,-.04,.40,.31],
+  ]) {
+    const outline = [[-.46,-.34],[-.21,-.50],[.39,-.46],[.50,.17],
+      [.28,.47],[-.33,.50],[-.50,.17]];
+    patioStone.horizontal(outline.map(([u,v]) =>
+      toWorld(GATE,-distance-v*depth,lawnDoorCentre+u*width)),.005);
+  }
+  add(patioStone, northPatioStone(), true, "north-pool-north-patios");
   // In the original model the stripe repeat is 1.2 m per four pairs.
   // Use fabric UVs to carry the stripes round the valance fold.
   add(northPoolShade(B,true), pilotMaterial({
