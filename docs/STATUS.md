@@ -12,6 +12,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 - [#552 · Visitor walking probe](reviews/coverage-552/README.md) — See #576 for four measured edges and 198 untested candidates.
 
+- [#553 · Visual and mobile baseline](reviews/coverage-553/README.md) — See #577 for ten matched controls, emulated touch and open performance questions.
+
 ## Being worked on
 
 | Piece | Area | Where | State |

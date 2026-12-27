@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Visual and mobile baseline
+
+- **Delivery** — [#577](https://github.com/daveyboyc/villacana-venture/pull/577) records ten [matched controls](coverage/views/README.md) in Base Layout, Details and Afterlight at midday and golden hour for #553. The camera check excludes the reflected sea view. Three round trips on each browser profile preserved movement but showed the loading veil on all twelve legs.
+- **Review** — [Independent captures](reviews/coverage-553/independent/README.md) compare X3A and X3B with IMG_2444 and IMG_3202 and the Eva crossing with IMG_2340. Touch, turn, saved note and return passed. H9 remained blank in both Base views. Verify the Inspect lighting separately. A short key tap was missed under load, while the held turn worked.
+- **Next** — Keep the gate sightline, scene discontinuity and H9 gap visible in #554. Recheck performance on actual hardware. Emulation and shared software rendering cannot certify mobile performance.
+
 ### 27 December 2026 · Visitor walking probe
 
 - **Delivery** — [#576](https://github.com/daveyboyc/villacana-venture/pull/576) adds a read-only [walking probe](coverage/walk/README.md) for #552. Of 202 candidate edges, four have browser observations. Both Eva legs crossed behind a loading veil. Silvia stopped before Patricia, the private MP2 threshold blocked entry and the closed Dalí gate shifted the visitor across.
