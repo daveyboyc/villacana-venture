@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Combined coverage report
+
+- **Delivery** — [#580](https://github.com/daveyboyc/villacana-venture/pull/580) combines #551–553 with [npm run audit:coverage](coverage/report/README.md). The [report](coverage/report/summary.md) covers 13 areas plus shared and unassigned records. None of the 892 Base IDs yet has an approved parity decision. This is an audit queue, not a missing-feature count.
+- **Review** — [Independent evidence](reviews/coverage-554/independent/README.md) uses IMG_2444, IMG_3202 and IMG_2340 for X3 and Eva. Review found invalid approvals based on displaced traces, disconnected destinations and unsupported matches. The repaired checks reject them. Two exact inventory signatures cover the Dalí banana cards and loaded models. All 45 fixtures and the fresh Chromium audit passed.
+- **Next** — Claim separate area audits starting at #555–557. Keep boundary decisions and gaps visible through #568 before construction. A successful audit command grants no finish, access or placement approval.
+
 ### 27 December 2026 · Visual and mobile baseline
 
 - **Delivery** — [#577](https://github.com/daveyboyc/villacana-venture/pull/577) records ten [matched controls](coverage/views/README.md) in Base Layout, Details and Afterlight at midday and golden hour for #553. The camera check excludes the reflected sea view. Three round trips on each browser profile preserved movement but showed the loading veil on all twelve legs.
