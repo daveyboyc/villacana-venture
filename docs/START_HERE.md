@@ -62,7 +62,9 @@ Planting uses a seeded sequence. Removing a draw in the middle can move plants e
 
 This guide incorporates findings from the [unmerged handover at 1ebcf663](https://github.com/daveyboyc/villacana-venture/commit/1ebcf663e66f43af67c60f74ce4b430ca21b4a55). Its separate `afterlight_views.cjs` helper was absent from main at the snapshot. The commands below use the existing `pilot_shot.cjs`. Follow WORKFLOW for ownership even if a draft has been quiet.
 
-## A reproducible investigation if middle pool is free
+## Middle pool west steps patrol
+
+[Run #529](reviews/mp1-west-patrol/README.md) followed up the historical failure below. Expect 1,143 samples with the revised diagnostic. The [south upper window](STATUS.md#middle-pool-follow-ups) remains a separate visual check if unclaimed.
 
 On clean main at `716f5f3d`, the extra [MP1 route probe](../scripts/pilot_MP1_route.cjs) failed across a run of **905 samples**. This probe runs separately from the seven automated Afterlight walks. Compare [west steps](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP1) and [reverse](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP1R) with IMG_2331, IMG_2332, IMG_2713 and the level survey. Use IMG_2333 and IMG_2248 for the separate Eva flight.
 
@@ -71,7 +73,7 @@ On clean main at `716f5f3d`, the extra [MP1 route probe](../scripts/pilot_MP1_ro
 | −137.602, 88.973 | Walkable, ground +0.1667 m, expected 0. The surface ray agrees with ground. | The probe still expects risers at 1.65, 2.45 and 3.25 m. [North steps](../data/middle_pool_north.json) now use 0.05, 0.50 and 0.95 m. [The Elena walk](../scripts/pilot_elena.cjs) checks the current profile. |
 | −135.835, 100.193 | Walkable at the expected +0.1667 m. The ray missed the five named targets. | `gap: 1` is a sentinel. A recursive ray against `world.group` hit `Eva-steps → Eva-stone` at +0.1667 m. That surface is absent from the target list. |
 
-These two samples point to outdated probe assumptions. The script prints only the first ten errors. Reproduce on current main first. Save the failing coordinates, camera, build SHA and both directions of travel. Separate visible geometry, walkable ground and the test's assumptions. Verify any fix with the narrow probe and regular walks. Keep the tolerances intact.
+These two samples point to outdated probe assumptions. The script prints only the first ten errors. For any recurrence, reproduce on current main first. Save the failing coordinates, camera, build SHA and both directions of travel. Separate visible geometry, walkable ground and the test's assumptions. Verify any fix with the narrow probe and regular walks. Keep the tolerances intact.
 
 ## Claim, build and verify
 
