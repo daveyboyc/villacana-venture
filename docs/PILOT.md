@@ -53,6 +53,22 @@ For a repeatable walking-height review plus a low stair view, run the Vite serve
 
 The three close views check the gate bed (`hedge`, IMG_3170), the clipped patio shrubs (`patioLeaves`, IMG_3167) and the leaning crown (`yucca`, IMG_3169). For this foliage pass, score each of the three views separately in midday and golden hour on Balanced at 1024 × 458. All six scores must reach 8/10. Keep the same camera and exposure settings for both revisions. Compare the leaf silhouettes, veins, visible wood between shoots and the bark scales and blade edges on the yucca. Look for overly bright edges on the sunny side, blocked detail on the shaded side and a visible transition between the warm paving reflection and cooler sky on the two open bays. Leaf profiles, bark relief, wind response and indirect light are provisional. The views sample the public path at estimated positions.
 
+### Mobile foliage review
+
+Run the six close-ups under both Balanced and Performance. Use a fresh page for each preset so it builds the corresponding foliage. The in-session quality control changes postprocessing and resolution. Reload with the intended preset to update the plant density, local shading and distance groups. Each view must score at least 8/10 in each light on both presets. IMG_3167 and IMG_3170 guide the lower hedge and the shaded soil. IMG_3169 guides the dense skirt and overlapping leaves around the yucca crown. On Performance, local shading approximates the ambient occlusion missing from this preset.
+
+For repeatable portrait measurements use the same Vite URL, Chromium version and script on the two revisions. Set `PILOT_BASE` and run the following with a new output directory.
+
+```sh
+PATIO=1 PHONE=1 FOLIAGE_STATS=1 QUALITY=performance TIMES=midday \
+  VIEWS=hedge,patioLeaves,yucca,NP6,NP5,NP7,stair,H10,H8 \
+  node scripts/pilot_H1.cjs /tmp/north-mobile
+```
+
+`PHONE=1` uses a 390 × 844 touch viewport. Omit it for 1024 × 458 landscape with `PATIO=1`. In `frames.json`, compare matching camera poses and the arithmetic mean of `totals` across views. The foliage counters cover the gate hedge, general leaves, flat hedge leaves, bougainvillea and flowers. The other counters cover the whole main camera. These are submitted triangles and draw calls after culling, excluding shadow and postprocessing passes. Measure frame time separately on hardware. More groups can increase draw calls even when fewer triangles reach the GPU.
+
+Performance groups the plants into fixed cells. A group can leave the camera view without disappearing from the shadow map. At more than 4.5 m beyond a cell's bounding sphere, a shorter index list uses the same vertices, colours, normals and UVs. Shadow rendering retains full detail. Check a slow walk past the gate for shape changes and stray shadows in addition to reviewing the stills.
+
 
 The pilot sets Elena at zero. The 0.60 m relative rise comes from the Cervantes laser survey. The drain, step spacing and run follow `data/cervantes_elena_steps.json`. The survey locates the rise roughly 2 m farther west. The private steps are separate, from `data/cervantes_garden_door.json`. Upper Cervantes and Miguel share a level in this study. Miguel's axis, length and fittings remain estimates from photo pins. No registry changes or placement approval are implied.
 

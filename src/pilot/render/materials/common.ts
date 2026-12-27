@@ -1368,6 +1368,8 @@ export function pilotMaterial(o: MaterialOpts): THREE.MeshStandardMaterial {
    ${o.key === "fronds"
      // Decouple the gate yucca's fibre and tip colour from its golden-angle spiral.
      ? "vPSeed = fract((float(gl_InstanceID) + aSeed) * (uv.x>1.5 ? .41421356 : .6180339));"
+     : o.key === "leaves" || o.key === "bracts"
+     ? "vPSeed = fract((aSeed > 0. ? aSeed - 1. : float(gl_InstanceID)) * 0.6180339);"
      : "vPSeed = fract(float(gl_InstanceID) * 0.6180339 + aSeed);"}
  #endif`,
       );
