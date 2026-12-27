@@ -2398,10 +2398,83 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     obstacles.push({ x, z, r: 0.35 * s + 0.2 });
   };
-  const strelitzia = (x: number, z: number, scale = 1) => {
+  // IMG_2204 / 2206. One folded paddle for the two Strelitzia crowns.
+  // Keep the midrib continuous where the margins split. The second UV
+  // band selects the existing waxy leaf veins and stiff attachment.
+  const paddle = new THREE.BufferGeometry();
+  {
+    const pos: number[] = [], uv: number[] = [], index: number[] = [];
+    const rows = [0,.09,.17,.29,.38,.48,.61,.69,.78,.86,.93,.975,1];
+    const widths = [.018,.07,.129,.163,.174,.183,.18,.177,.17,.152,.127,.084,.009];
+    for (const side of [-1,1]) {
+      let previous = -1;
+      for (let i=0; i<rows.length; i++) {
+        const t = rows[i];
+        const split = side<0 ? i===4 || i===8 : i===6 || i===9;
+        for (const seam of split ? [-1,1] : [0]) {
+          const start = pos.length/3;
+          for (const r of [0,.48,1]) {
+            const edge = side*r;
+            const x = edge*widths[i];
+            const lift = t*(1-t);
+            const y = t + lift*r*.18 + seam*r*r*.014;
+            const z = .39*t*t*t + lift*(.23*r*r + .07*edge*Math.sin(19*t))
+              + .014*seam*r*r + .007*(1-r)*t;
+            pos.push(x,y,z);
+            uv.push(2.5+.5*edge,t);
+          }
+          if (previous>=0 && seam!==1) {
+            for (let j=0;j<2;j++) {
+              const a=previous+j, b=start+j;
+              if (side>0) index.push(a,a+1,b, b,a+1,b+1);
+              else index.push(a,b,a+1, b,b+1,a+1);
+            }
+          }
+          previous=start;
+        }
+      }
+    }
+    paddle.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+    paddle.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+    paddle.setIndex(index);
+    paddle.computeVertexNormals();
+    paddle.computeBoundingSphere();
+    paddle.boundingSphere!.radius += .06*Math.hypot(1,.6,1);
+  }
+  const poolPaddles = new Scatter(paddle, M.leaves);
+  const strelitzia = (x: number, z: number, scale = 1, pool = false) => {
     for (let k = 0; k < 12; k++) {
       const yaw = rng() * 6.3;
       const tilt = range(rng, 0.1, 0.6);
+      if (pool) {
+        // IMG_2204, o7/o8. Broad upright paddles emerge from a close
+        // bundle of sheaths, with shorter leaves peeling out below.
+        // Stalk lengths, folds and olive tints are provisional. Consume
+        // the usual roll, length and colour draws in their original order.
+        const roll = range(rng, -.3, .3);
+        const length = range(rng, .5, .75) * scale;
+        const tint = green(rng, 0);
+        const age = k / 11;
+        const lean = .29 * tilt + .42 * age;
+        const stalk = (.73 - .45 * age + .19 * roll) * scale * (x === -178.87 ? 1 : .77);
+        const reach = Math.sin(lean) * stalk;
+        const tx = x + Math.sin(yaw) * reach;
+        const ty = Math.cos(lean) * stalk;
+        const tz = z + Math.cos(yaw) * reach;
+        trunk(x, 0, z, tx, ty, tz, .012 * scale, .005 * scale);
+        place(bladeS, x, .01, z, lean + .11, yaw, 0, stalk * .75,
+          tint.clone().lerp(new THREE.Color(.18,.13,.045), age).multiplyScalar(.68));
+        // Two spent stalks end in sheaths below the skirt.
+        if (k===7 || k===10) continue;
+        // Arch the older leaves below the crown. Keep the spears at
+        // its centre more upright, with light between successive tiers.
+        _e.set(lean + .65*age*age, yaw + 1.5*roll, roll, "YXZ");
+        _s.set(.49 + .16*age, .69 - .33*age, .19 + .58*age).multiplyScalar(length);
+        const olive = new THREE.Color(.37,.43,.23).lerp(new THREE.Color(.51,.45,.16), age);
+        poolPaddles.add(_m.compose(_p.set(tx,ty,tz), _q.setFromEuler(_e), _s),
+          tint.lerp(olive,.81).multiplyScalar(.87 + roll));
+        continue;
+      }
       trunk(x, 0, z, x + Math.sin(yaw) * Math.sin(tilt) * 0.5 * scale, Math.cos(tilt) * 0.5 * scale, z + Math.cos(yaw) * Math.sin(tilt) * 0.5 * scale, 0.012 * scale, 0.01 * scale);
       place(bladeS, x + Math.sin(yaw) * Math.sin(tilt) * 0.5 * scale, Math.cos(tilt) * 0.5 * scale, z + Math.cos(yaw) * Math.sin(tilt) * 0.5 * scale, -tilt - 0.2, yaw, range(rng, -0.3, 0.3), range(rng, 0.5, 0.75) * scale, green(rng, 0));
     }
@@ -2426,8 +2499,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const oldSouthPalm = discardPlant();
   tallPalm(-169.7, 28.4, 4.3);
   oldSouthPalm();
-  strelitzia(-178.87, 26.5, 2.4);
-  strelitzia(-178.15, 26.19, 2.1);
+  strelitzia(-178.87, 26.5, 2.4, true);
+  strelitzia(-178.15, 26.19, 2.1, true);
   const oldSouthFlower = discardPlant();
   strelitzia(-172.2, 28.4);
   oldSouthFlower();
@@ -5448,6 +5521,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     return indices;
   };
   group.add(...cupped.leafBatches("elena-gate-hedge", mobile ? 2 : 0, distantLeaf));
+  group.add(poolPaddles.build("pool-strelitzia")!);
   // 4. Meshes.
   const out = [
     corolla.build("patio-hibiscus-petals"), pollen.build("patio-hibiscus-stamens"),
