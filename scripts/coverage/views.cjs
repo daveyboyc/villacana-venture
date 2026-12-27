@@ -208,7 +208,7 @@ async function compareBase(browser,url,dir,views,findings) {
   for (const mode of ['layout','details']) {
     const page=await auditPage(browser,false,findings)
     await page.goto(url+'/photos-ref/manifest.json')
-    await page.setContent('<style>body{margin:0}iframe{border:0;width:100%;height:100%}</style><iframe></iframe>')
+    await page.setContent('<!doctype html><style>html,body{margin:0;height:100%}iframe{display:block;border:0;width:100vw;height:100vh}</style><iframe></iframe>')
     await page.evaluate(({mode,pose})=>{
       window.readRoamCamera=()=>window.target
       window.setTarget=([x,z,yaw,pitch])=>{
@@ -219,7 +219,9 @@ async function compareBase(browser,url,dir,views,findings) {
     },{mode,pose:views[0].pose})
     const frame=await (await page.waitForSelector('iframe')).contentFrame()
     await frame.waitForFunction(()=>document.querySelector('#scene')?.dataset.ready==='true'&&window.villacanaScene)
-    await frame.evaluate(()=>{
+    await frame.evaluate(({width,height})=>{
+      const bounds=document.querySelector('#scene').getBoundingClientRect()
+      if (bounds.width!==width||bounds.height!==height) throw Error('Base viewport mismatch: '+bounds.width+' × '+bounds.height)
       const scene=window.villacanaScene
       const original=scene.onBeforeRender
       scene.onBeforeRender=function(...args){
@@ -227,7 +229,7 @@ async function compareBase(browser,url,dir,views,findings) {
         const c=args[2]
         if (c.isPerspectiveCamera) window.lastCamera=c
       }
-    })
+    },desktop)
     for (const view of views) {
       console.error(view.id,mode)
       await page.evaluate(p=>window.setTarget(p),view.pose)
@@ -297,6 +299,10 @@ function verify(report,dir) {
   return errors
 }
 function record(views,profiles,findings,browser,out,dir) {
+  for (const p of profiles) {
+    if (p.name==='desktop' && Math.abs(p.look[0]-p.look[1])<.1)
+      findings.push('Desktop 350 ms ArrowRight tap produced no measurable turn')
+  }
   const report={version:1,revision:git('rev-parse','HEAD'),inputHash:fingerprint(),browser,
     recordedAt:new Date().toISOString(),
     captureDir:path.relative(path.dirname(out),dir),viewport:desktop,dpr:1,
