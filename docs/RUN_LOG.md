@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · Whole-resort coverage plan
+
+- **Request** — Preserve all Base content, connect public walking throughout Afterlight and distinguish travel from Elena finish. See [#548](resort-coverage/PRD.md) and the [dispatch queue](resort-coverage/BACKLOG.md).
+- **Baseline** — At 2f653203 the path inventory counts 25 routes and 183 segments. It marks no area inventory complete. The four-region walk test alone cannot close the audit. No scene, geometry or access changed.
+- **Checks** — Layout passed 21 routes both ways, 482 segments, both gate states and 224 Dalí samples. Independent review passed the plan and [sample checks](reviews/resort-coverage/README.md). The reviewer caught malformed photo IDs in the first issue descriptions. All 13 area tickets were corrected and rechecked. See #548 for CI. This is a test of the procedure, not area approval.
+- **Next** — Dispatch A, B and C after merge. E owns reconciliation before construction. Keep new photographic and travel findings separate.
+
 ### 27 December 2026 · Elena north photographic finish
 
 - **Delivery update** — The owner authorised photo-based estimates. The latest H6 uses a reachable lane viewpoint, a fuller west hedge, the lawn yucca leaning above the path and a cut clay return to the 240 mm stair strip. See the final section of the camera comparisons. The pier and yucca root retain their mapped positions.

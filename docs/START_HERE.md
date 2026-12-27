@@ -1,5 +1,7 @@
 # Villacana Afterlight · handover for Codex
 
+**Start with the [whole-resort queue](resort-coverage/BACKLOG.md)** and [tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549). Read the [PRD](resort-coverage/PRD.md) and [review procedure](resort-coverage/WORKFLOW.md) before claiming. Dispatch the audit before new construction. The snapshot below remains useful for setup and test commands.
+
 **26 December 2026 · [main at 716f5f3d](https://github.com/daveyboyc/villacana-venture/commit/716f5f3db2c5f1057a55e090c7a35ab548a3a7a9) · through PR #524.** Refresh the claims below before taking a piece.
 
 Build the resort **one area at a time in [Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1)**. Calle Elena is the standard of finish. Each area's own full-size photographs determine what belongs there. [Base](https://daveyboyc.github.io/villacana-venture/base) supplies positions, outlines and levels. Use the link in either page to switch at the same spot. When an Afterlight piece needs a correction, change the shared shape in `data/` and both consumers in that PR. Finish at visitor eye level on live Afterlight.
@@ -27,7 +29,7 @@ git ls-tree -r --name-only "$notes" feedback/play-notes/ | grep '/note.json$'
 
 - Inspect candidate PRs with `gh pr view NUMBER --json body,files,mergeable,statusCheckRollup` and compare active branches with main. A main-only fetch can hide other agents' branches locally. Leave other sessions' PRs and worktrees with their owners.
 - Read each new JSON with `git show "$notes:feedback/play-notes/FOLDER/note.json"` and inspect both images. New notes may give `source` and `links.openUrl`. Older ones have `camera`, `links.inspectUrl` and `links.playUrl`. Treat notes as model feedback. Add each to STATUS and close only after an independent same-view comparison.
-- Finish your workflow's existing claim first. Otherwise take Dave's note on an active area, then a fault there, then the first unfinished unclaimed area in the standard. Check scope again before starting. The lower PR number keeps overlapping work.
+- Finish your workflow's existing claim first. Otherwise follow the current whole-resort queue. Record new notes against the relevant audit or repair. Check scope again before starting. The lower PR number keeps overlapping work.
 
 ## What changed while earlier work was paused
 

@@ -4,6 +4,10 @@ Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the ta
 See the [Codex handover](START_HERE.md) for the restart checklist and active patrol coverage.
 Updated 27 December 2026. The coordinator is not scheduled yet.
 
+## Whole-resort coverage
+
+[Tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) · [PRD](resort-coverage/PRD.md) · [Queue](resort-coverage/BACKLOG.md). #548 defines the audit. First dispatch #551, #552 and #553 in separate worktrees. The statuses below describe earlier work and do not certify full coverage.
+
 ## Being worked on
 
 | Piece | Area | Where | State |
