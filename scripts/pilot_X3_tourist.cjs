@@ -1,12 +1,13 @@
 // Extended X3 robot tourist runner (Cervantes E1 -> Main Car Park -> Calle Pintor Picasso -> Beach Lane -> return).
-// Usage: REVISION=$(git rev-parse HEAD) LIGHT=midday FPS=1 node scripts/pilot_X3_tourist.cjs ../x3-midday [--movement-only]
+// Usage: REVISION=$(git rev-parse HEAD) LIGHT=midday FPS=1 node scripts/pilot_X3_tourist.cjs ../x3-midday [--movement-only] [--junction-only]
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
-const { x3TouristRoute } = require("./pilot_X3_route.cjs");
+const { X3_WAYPOINTS, x3TouristRoute } = require("./pilot_X3_route.cjs");
 
 const args = process.argv.slice(2);
 const movementOnly = args.includes("--movement-only");
+const junctionOnly = args.includes("--junction-only");
 const outDir = args.find((a) => !a.startsWith("-")) || "../x3-tourist-run";
 const base = process.env.PILOT_BASE || "http://localhost:4731";
 const light = process.env.LIGHT || "midday";
@@ -28,10 +29,23 @@ async function main() {
   const page = await browser.newPage({ viewport: { width: 640, height: 480 } });
   const errors = [];
   page.on("pageerror", (err) => errors.push(String(err)));
+  if (movementOnly) {
+    // The route advances the real player at 60 Hz. Suppress only the scene
+    // loop so slow rendering cannot interleave player updates with this run.
+    await page.addInitScript(() => {
+      const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = fn => fn.name === "loop" ? 0 : raf(fn);
+    });
+  }
   const url = `${base}/pilot.html?cam=E1&t=${light}&hud=0&q=low&w=640&h=480`;
   await page.goto(url, { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => Boolean(window.__pilot && window.__pilot.frames > 1), null, { timeout: 60000 });
-  await page.evaluate(x3TouristRoute, { fps, offset, speed });
+  await page.waitForFunction(
+    skipRender => Boolean(window.__pilot?.world && (skipRender || window.__pilot.frames > 1)),
+    movementOnly, { timeout: Number(process.env.PILOT_READY_TIMEOUT_MS || 240000), polling: 250 },
+  );
+  // Playwright serializes the function without its Node module scope.
+  const waypoints = junctionOnly ? X3_WAYPOINTS.slice(3, 6) : X3_WAYPOINTS;
+  await page.evaluate(x3TouristRoute, { waypoints, fps, offset, speed });
 
   const frames = [];
   while (true) {
@@ -55,6 +69,7 @@ async function main() {
     offset,
     speed,
     movementOnly,
+    junctionOnly,
     frameCount: frames.length,
     distanceM: last ? Number(last.distance.toFixed(2)) : 0,
     maxStepYM: last ? Number(last.maxStepY.toFixed(4)) : 0,
