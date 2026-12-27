@@ -2348,7 +2348,7 @@ export function buildArchitecture(M: Mats): Architecture {
   }
 
   {
-    // IMG_3164–67 and 3170. The iron leaves stand open on the lawn side.
+    // IMG_2974 and 3170. The iron leaves stand open on the lawn side.
     const gateSpec = north.gateway;
     const hw = gateSpec.opening[1];
     const half = gateSpec.thickness / 2;
@@ -2438,7 +2438,16 @@ export function buildArchitecture(M: Mats): Architecture {
         wall(B.painted,centre-pitch-.09,centre+pitch+.09,face-.079,face+.03,door.height,patio.height+.065);
         B.painted.horizontal(rectRing(lane,centre-pitch-.09,centre+pitch+.09,-face,.079-face),door.height,false);
         const hood = frameFrom(toWorld(lane,centre,-(face+.045)),[lane.cx,lane.cz]);
-        pairedCoping(0,0,pitch+.14,pitch/2,patio.height+.045,.17,hood);
+        pairedCoping(0,0,pitch+.14,pitch/2,patio.height+.045,.25,hood);
+        // IMG_2974. Two inset ceramic plates and a bell beside the hood.
+        // Provisional sizes. No invented numbers or resident names.
+        const post = centre+pitch+.27;
+        for (const [y,w,h] of [[1.64,.105,.16],[1.38,.22,.113]]) {
+          wall(B.ironB,post-w/2,post+w/2,face-.014,face+.003,y-h/2,y+h/2);
+          wall(B.painted,post-w/2+.012,post+w/2-.012,face-.018,face-.014,y-h/2+.012,y+h/2-.012);
+        }
+        wall(B.painted,post-.034,post+.034,face-.025,face+.002,1.035,1.145);
+        wall(B.ironB,post-.014,post+.014,face-.034,face-.025,1.076,1.104);
         continue;
       }
 

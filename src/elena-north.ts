@@ -99,9 +99,12 @@ export function addElenaNorth(scene: THREE.Scene): void {
   wall(scene, east[0], east[1], gateway.height, gateway.thickness, plaster, gateway.id);
   const half = (gateway.opening[1] - gateway.opening[0]) / 2, pier = 0.12;
   const head = new THREE.Shape();
-  head.moveTo(-half - pier, gateway.archSpring);
+  head.moveTo(-half - pier, gateway.height);
+  head.lineTo(-half, gateway.height);
+  head.lineTo(-half, gateway.archSpring);
   head.absellipse(0, gateway.archSpring, half, gateway.archCrown - gateway.archSpring, Math.PI, 0, true);
-  head.lineTo(half + pier, gateway.archSpring);
+  head.lineTo(half, gateway.height);
+  head.lineTo(half + pier, gateway.height);
   head.lineTo(half + pier, gateway.top);
   head.quadraticCurveTo(0, gateway.top + 0.18, -half - pier, gateway.top);
   head.closePath();
