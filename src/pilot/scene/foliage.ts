@@ -1,8 +1,11 @@
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import { patioHedges, patioShrubs, patioTrees } from "../areas/MP1/patios";
+import { poolWestFront, westVines } from "../areas/MP1/westFronts";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
+import objects from "../../../data/objects.json";
+import { BIN_OFFSET } from "./props";
 import bedsSouth from "../../../data/elena_south_beds.json";
 import { lawns } from "./south";
 import { onPoolDeck } from "./poolPlan";
@@ -1214,7 +1217,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // The generic over-wall mass at s=29.3 hides the Miguel fruit.
     // Consume it as before, then retain only the supported W1 replacement.
     const underMusa = s > 29 && s < 29.6 && o < -1.7 && o > -2.1;
-    const undo = (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa || c.hidden ? discardPlant() : undefined;
+    const undo = (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa || c.hidden || poolWestFront(c.p,c.q) === "traced" ? discardPlant() : undefined;
     // IMG_2203, looking out of the east arch. Only the first bay of the
     // 17.1 m opposing wall has this view. Keep all neighbouring masses.
     const [along, across] = toLocal(WALK, ...c.p);
@@ -2780,12 +2783,139 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     obstacles.push({ x, z, r: radius * 0.8 });
   }
   for (const t of patioTrees) if (t.pollard) tree(...t.at, t.height, t.crown, true); else featheryTree(...t.at, t.height, t.crown, t.lean);
+  // Climbers on the traced west fronts, replacing the generated ones above.
+  const vine = mulberry32(2680);
+  for (const v of westVines) {
+    const line = new THREE.CatmullRomCurve3(v.path.map((p) => new THREE.Vector3(...p)));
+    for (let i = 0; i < 12; i++) {
+      const a = line.getPoint(i / 12), b = line.getPoint((i + 1) / 12);
+      trunk(a.x, a.y, a.z, b.x, b.y, b.z, 0.03 - i * 0.0018, 0.0282 - i * 0.0018);
+    }
+    const [nx, nz] = v.out;
+    for (let i = 0; i < v.leaves * D; i++) {
+      // clumps along the stem, thinner at its foot and edges
+      const t = Math.pow(vine(), 0.75), c = line.getPoint(t), turn = vine() * Math.PI * 2, r = v.spread * Math.sqrt(vine()) * (0.65 + 0.35 * Math.sin(t * 23));
+      const along = Math.cos(turn) * r, off = vine() * Math.min(0.42, v.spread * 0.7);
+      const x = c.x - nz * along + nx * off, y = c.y + Math.sin(turn) * r, z = c.z + nx * along + nz * off;
+      if (y < 0.55) continue;
+      if (vine() < v.pink) place(bractS, x, y, z, vine() * 6, vine() * 6, vine() * 6, range(vine, 0.05, 0.08), magenta(vine));
+      else place(leafS, x, y, z, vine() * 6, vine() * 6, vine() * 6, range(vine, 0.1, 0.16), green(vine));
+    }
+  }
+
+  // IMG_3169 and 3170 at the fork, IMG_2205 and 2207 from the roof.
+  // The trunk is o13. The spread, heights and offsets of the individual
+  // stems and the bed around that point are estimates from the photographs.
+  const yucca = new THREE.PlaneGeometry(1, 1, 2, 6);
+  const blade = yucca.getAttribute("position");
+  for (let i = 0; i < blade.count; i++) {
+    const t = Math.floor(i / 3) / 6;
+    const w = blade.getX(i) * (.54 + .65 * Math.sin(Math.PI * t)) * (1 - .98 * t ** 5);
+    blade.setXYZ(i, w, t, -.19 * t * t + .018 * Math.abs(w));
+  }
+  yucca.computeVertexNormals();
+  const swords = new Scatter(yucca, M.fronds);
+  {
+    const tree = objects.find(o => o.id === "o13")!;
+    const bed = frameFrom([tree.x, tree.z], [corner.ax, corner.az]);
+    const leaves = mulberry32(31692205);
+    const flowers = mulberry32(3170);
+    obstacles.push({ x: tree.x, z: tree.z, r: .30 });
+
+    // Young upright spears open into a broad fan and finally a skirt
+    // below each fork. The two agaves have shorter, cupped blue blades.
+    const rosette = (base: THREE.Vector3 | THREE.CatmullRomCurve3, size: number) => {
+      const agave = base instanceof THREE.Vector3;
+      const shoot = !agave && size < .6;
+      const count = agave ? 34 : shoot ? 44 : 198;
+      const drop = agave ? .12 * size : .39 * size / base.getLength();
+      const phase = leaves() * 2 * Math.PI;
+      for (let i = 0; i < count; i++) {
+        const age = i / count;
+        const tilt = (agave ? 1.83 : shoot ? 1.18 : 2.85) * age + range(leaves, -.07, .10);
+        const len = size * range(leaves, .82, 1.1) * (.79 + .21 * Math.sin(age * Math.PI));
+        const pose = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(
+          -tilt, phase + 2.4 * i + leaves() * .15, range(leaves, -.19, .19), "YXZ"));
+        pose.scale(new THREE.Vector3(len * (agave ? .34 : .091), len, len));
+        // Attach old leaves lower down the leaning stem.
+        const p = agave ? base.clone().setY(base.y - age * drop) : base.getPointAt(1 - age * drop);
+        pose.setPosition(p);
+        const tone = agave ? new THREE.Color(.17, .30, .243) : new THREE.Color(.111, .195, .047);
+        tone.multiplyScalar(range(leaves, .72, 1.23) * (1.08 - .55 * age));
+        swords.add(pose, tone);
+      }
+    };
+
+    // One flared base splitting into leaning, tapered stems, including
+    // the short pollarded shoot above the bin. The low forks stay on
+    // the lawn, with the left crown reaching over the path above heads.
+    const cane = (knots: [number,number,number,number][], size: number) => {
+      const stem = eastBranch(knots.map(([a,c,y,r]) => {
+        const [u,v] = toLocal(WALK, ...toWorld(bed,a,c));
+        return [u,v,y,r];
+      }), trunks);
+      rosette(stem, size);
+    };
+    cane([[0,0,-.1,.18],[0,.10,.55,.18],[.05,.01,1.52,.15],[.14,-.51,2.68,.12],
+      [.16,-.74,3.65,.084]], 1.07);
+    cane([[0,.05,.2,.17],[.04,.04,1.4,.145],[.21,-.18,2.35,.11],[.49,-.15,4.21,.072]], 1.09);
+    cane([[.02,.2,-.12,.25],[-.1,.30,.82,.15],[-.38,.24,2.04,.115],
+      [-.63,.05,3.13,.097],[-.74,.02,4.48,.07]], 1.26);
+    cane([[.08,.32,-.13,.28],[.18,.55,.72,.17],[.36,1.01,2.05,.115],
+      [.51,1.35,3.24,.09],[.55,1.41,4.38,.078]], 1.16);
+    cane([[.01,.40,.09,.21],[-.09,.72,.92,.14],[-.26,1.20,2.02,.104],
+      [-.42,1.58,3.57,.086]], 1.19);
+    cane([[-.27,.33,.05,.18],[-.45,.45,.91,.135],[-.48,.62,1.55,.10]], .44);
+    for (const [a,c,h,size] of [[-.91,.89,.40,.56],[-.12,1.80,.33,.48]]) {
+      const [x,z] = toWorld(bed,a,c);
+      trunk(x,0,z,x,h,z,.086,.06);
+      rosette(new THREE.Vector3(x,h,z),size);
+    }
+
+    // Lantana runs right down to the grass. Overlap low irregular
+    // cushions and cluster small lilac-pink florets at the shoot tips.
+    const [binX, binZ] = BIN_OFFSET;
+    for (const [a,c,r] of [
+      [-.36,.15,.26],[.07,.28,.37],[.55,.33,.39],[.82,.77,.34],[.65,1.22,.37],
+      [.32,1.59,.32],[-.13,1.56,.36],[-.53,1.44,.39],[-.82,1.21,.32],
+      [-.91,.80,.27],[-.70,.56,.27],[.08,.90,.42],
+    ]) {
+      const [x,z] = toWorld(bed,a,c);
+      const y = r * .82;
+      foliageMass(x,y,z,r,.95);
+      mounds.push(new THREE.SphereGeometry(1,12,6).scale(r,.048,r).translate(x,0,z));
+      for (let i = 0; i < 4300 * r * r * (.6 + .4 * D); i++) {
+        const u = range(flowers,-.82,1), yaw = flowers() * 2 * Math.PI;
+        const rr = r * Math.sqrt(1 - u * u);
+        const px = x + rr * Math.sin(yaw), pz = z + rr * Math.cos(yaw);
+        const py = y + .94 * r * u;
+        if (Math.hypot(px - tree.x - binX,pz - tree.z - binZ) < .36) continue;
+        const tilt = Math.acos(u);
+        place(hedgeS,px,py,pz,tilt + range(flowers,-.64,.64),yaw,flowers()*6,
+          range(flowers,.053,.098),green(flowers,1));
+        if (u < -.22 || flowers() > .116) continue;
+        const head = new THREE.Vector3(px,py,pz);
+        head.y += .046;
+        head.x += .045 * Math.sin(yaw);
+        head.z += .045 * Math.cos(yaw);
+        trunk(x + .87 * (px-x),y + .87 * (py-y),z + .87 * (pz-z),
+          head.x,head.y,head.z,.0028,.0016);
+        for (let k = 0; k < 7; k++) {
+          const radius = k ? .017 : 0;
+          const tone = new THREE.Color(.90,range(flowers,.19,.45),range(flowers,.61,.85));
+          place(flowerS,head.x+radius*Math.cos(k),head.y+(k ? 0 : .007),head.z+radius*Math.sin(k),
+            tilt * .61,yaw,flowers() * .47,.014,tone);
+        }
+      }
+    }
+  }
 
   // 4. Meshes.
   const out = [
     leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
     fanS.build("fan-palms"), featherS.build("feather-palms"), sprayS.build("feathery-trees"), bladeS.build("blades"), tuftS.build("lawn-tufts"),
     petalS.build("fallen-petals"), dryS.build("dry-leaves"), herbS.build("herbs"), straps.build("elena-straps"),
+    swords.build("north-garden-yucca"),
   ];
   if (wires.vertexCount) {
     const wm = new THREE.Mesh(wires.build(), M.ironBlack);

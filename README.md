@@ -1,5 +1,9 @@
 # Villacana
 
+**Working on [Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight)?** Start with the [Codex handover](docs/START_HERE.md) and [current claims](docs/STATUS.md). Build one area at a time in Afterlight using the shapes and levels from [Base](https://daveyboyc.github.io/villacana-venture/base).
+
+## Base and Inspect
+
 A 3D model of the resort, matched to the map and the reference photos, and
 looked at in **Inspect**. **Walk is not the current work.** Layout is the clear
 structural view. **Show details** is where the photo-backed fittings have to be
@@ -48,7 +52,7 @@ Each has a link to the other that opens the same spot. [Calle Elena in Afterligh
 
 `vite.config.ts` serves them as copies of `pilot.html` and `index.html`, so older links keep working. A `pr-<number>/` address is one pull request's own copy, labelled as a preview. `roam.html?cam=H1&compare=1` keeps the earlier page that shows both from one position, for developers.
 
-After `npm run build`, run `npm run audit:shared` with Playwright Chromium installed. See the [patrol guide and swarm PRD](docs/AFTERLIGHT_PATROL_PRD.md) for scope, replay links and the original standalone pilot checks.
+Run `npm run test:afterlight` with Playwright Chromium installed to check the live walkthrough code. The [earlier patrol guide](docs/AFTERLIGHT_PATROL_PRD.md) and `npm run audit:shared` cover the older local shared page.
 
 ## Notes
 

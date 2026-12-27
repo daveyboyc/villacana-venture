@@ -1,29 +1,50 @@
 # Status
 
 Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the table in [ELENA_STANDARD.md](ELENA_STANDARD.md).
-Updated 26 December 2026. The coordinator is not scheduled yet.
+See the [Codex handover](START_HERE.md) for the restart checklist and active patrol coverage.
+Updated 27 December 2026. The coordinator is not scheduled yet.
 
 ## Being worked on
 
 | Piece | Area | Where | State |
 |---|---|---|---|
+| [South upper window](reviews/mp1-south-window/README.md) | middle-pool | #534 | Each face now cuts its own openings. The window is clear and the two lamps draw once each. The pointed trim below the sill is missing and the glass is darker than in the photo. |
+| [West steps patrol](reviews/mp1-west-patrol/README.md) | middle-pool | #529 | Diagnostic only. 1,143 samples in both directions and across the bank. Exact step stations and bank profile remain estimates. |
+| North garden bollard, slatted bin and planting around the yuccas | north-pool | [#528](reviews/afterlight-north-garden/README.md) | Second pass puts the post fully on the grass. All 56,000 access samples unchanged. Planting and fitting offsets estimated. Raised patio separate in #523. |
+| Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Merged 26 December. Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
 | Pintor Picasso and the car park in Afterlight | picasso | #516, #519 | Merged 26 December; approved against 11 photos, planting estimated by eye. Still short: office front and sign style (IMG_3098), palms and cars close up |
-| House fronts from the photos, in Afterlight | south-pool | `claude/youthful-dijkstra-yioq8z` | #525. West and east rows approved; far north row sent back (doors stand above the drawn lawn), being fixed. Inventory in `docs/reviews/pilot/L3/FRONTS.md` |
+| House fronts from the photos, in Afterlight | south-pool | `claude/youthful-dijkstra-yioq8z` | #525. West and east rows approved; north ground and corners revised, cactus position estimated. Independent recheck pending. Inventory in `docs/reviews/pilot/L3/FRONTS.md` |
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |
-| Clean white walls in Afterlight: stains, damp, flaking and grime taken out of the shared wall paint | all areas | branch `claude/afterlight-middle-pool-1798276835` | Being checked against the photos |
-| North side of the middle pool in Afterlight, drawn from the model's path, lawn, patio, wall and hedge shapes | middle-pool | branch `claude/afterlight-pool-north-1798277912` | Built; waiting for a verifier |
-| Middle pool house fronts in Afterlight, side by side with the photos | middle-pool | same session, after the north side | Next |
+| Clean white walls in Afterlight: stains, damp, flaking and grime taken out of the shared wall paint | all areas | #517, merged with #521 | Merged 26 December; approved after merging. Rough midday plaster it flagged is fixed with the west fronts |
+| North side of the middle pool in Afterlight, drawn from the model's path, lawn, patio, wall and hedge shapes | middle-pool | #521 | Merged 26 December; approved after merging, with follow-ups at the gate corner, wall end and east end |
+| South and east house fronts and patios in Afterlight | middle-pool | #522 | Merged 26 December. South window corrected in #534. Some bays and furniture inferred |
+| West house fronts in Afterlight | middle-pool | #524 | Merged 26 December after second review. Estimated positions. Check louvres through the white door and the capped strip at the south corner |
 | House fronts on blank blocks, Afterlight | eva, seaward-lanes, paseo | #494, brought to `main` by #498 | Live |
 | Path between the junction lawns | elena, cervantes | branch `claude/charming-hopper-4e63jr` | Approved with notes; placement check red |
 | Approval for measured heights | checks | branch `claude/height-approval` | Draft, no tests yet; the path above waits for it |
 
 ## Next
 
-1. The next Afterlight area in the ELENA_STANDARD.md table that nobody is working on.
-2. The raised patio by the Elena gateway (note 3) in Afterlight; Base has it since #503.
+1. Check new notes, branches and draft claims first. Note 3 belongs to #523. Check note 6 against #523 and the merged #528 (north garden) before picking any work near the tunnel.
+2. If middle pool is free, reproduce one of the faults below. Check the west door and the strip by the corner against current renders. The west steps probe and south upper window are covered by #529 and #534.
+3. Otherwise follow the first unfinished, unclaimed area in [the standard](ELENA_STANDARD.md) under [the workflow](WORKFLOW.md).
+
+## Middle pool follow-ups
+
+The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/commit/1ebcf663e66f43af67c60f74ce4b430ca21b4a55) collected these review findings. Reproduce each on current main before accepting the suggested cause. Pick one piece at a time.
+
+| Piece | Where to check |
+|---|---|
+| West door and capped strip by the corner | Check the overlap of `W2-lime` with the west front at `u=0.35–1.7` |
+| West lanterns, roof tiles, climber and exposed earth at the steps | IMG_2245, IMG_2679 and IMG_2680. Check the low wall, hedge and lawn |
+| North gate paving and wall taper | H15 near (−138.4, 82.6), IMG_2331 and IMG_2714. Compare `data/ground_plan_middle_pool.json` and `data/raised_terraces.json` |
+| North path end, bare strips and two plants | Around (−126, 82) to (−119, 83.5). Compare IMG_2505 and IMG_2679 |
+| Remaining inventory | Check the glass pool fence, north-west gate wall and hedge, bollard light, bin and north house fronts against current photos |
+
+**Reference data warning.** On `716f5f3d`, `python3 scripts/test_photo_coverage.py` reports 55 requests in the public copy versus 82 in the request list. It also flags stale inputs. Check current requests and source photos directly.
 
 ## Answered by Dave
 
@@ -37,7 +58,7 @@ Updated 26 December 2026. The coordinator is not scheduled yet.
 |---|---|---|---|
 | 1 | `2026-12-19T19-20-30Z_elena-north_f070` | Looks like floating objects; should have solid corners | Closed: solid piers, and the walls beside the arch reach the ground. Verifier compared the same view, `after-note-1.jpg` in `docs/reviews/elena-walkway-standard/` |
 | 2 | `2026-12-19T19-20-47Z_elena-north_xs6b` | Missing planters and plants | Paused 26 December: Base only, and Afterlight already has planting there. Photos show kerbed shrub beds, climbers and white planters along that wall |
-| 3 | `2026-12-23T12-22-14Z_elena-north_9v5v` | Should be an enclosed patio, with large double doors from the ground where the windows are | Built in #503, approved on the third check; estimated positions. Still open to the west (photo request `north-pool-gateway-patio-west`), and not in Afterlight yet. See run 1 in [RUN_LOG.md](RUN_LOG.md) |
+| 3 | `2026-12-23T12-22-14Z_elena-north_9v5v` | Should be an enclosed patio, with large double doors from the ground where the windows are | Built in #503, approved on the third check; estimated positions. Still open to the west (photo request `north-pool-gateway-patio-west`), and awaiting Afterlight repairs and independent recheck in #523. See run 1 in [RUN_LOG.md](RUN_LOG.md) |
 | 4 | `2026-12-23T12-33-41Z_elena-north_6gs1` | Sync test only | Closed, no change asked for |
 | 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Closed: the top rests on full piers and side walls. Verifier compared the same view, `after-note-5.jpg` |
 | 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | Answered by ELENA_STANDARD.md; open. The tunnel now corresponds; still missing around it: lantern by the arch, planting and climbers on both sides, window grilles |
@@ -92,4 +113,4 @@ new branch from `main` rather than merging the old one, check it against the pho
 - 65 tasks in `data/build_queue.json` say "in progress". Those with no open branch or pull request should go back to open.
 - Every push to `gh-pages` now waits while a live-site update is publishing (`scripts/gh_pages_wait.py`), so previews no
   longer cancel it. A publish still takes about five minutes because the branch is 2.6 GB: each preview is a full 330 MB copy
-  of the site. Closing the old pull requests above would remove theirs.
+  of the site.

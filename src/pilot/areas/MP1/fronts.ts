@@ -43,9 +43,13 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
     return out;
   };
 
-  plate(B.stucco, [[0, -0.02], [e.len, -0.02], [e.len, e.H], [0, e.H]], 0, front.openings.map((o) => outline(o)));
+  // The balcony cut splits the south front into two faces. Every planned opening fits
+  // wholly on one face. Passing holes outside its contour can triangulate over the glass.
+  const onFace = (u: number) => at(u) >= 0 && at(u) < e.len;
+  const openings = front.openings.filter(o => at(o.u) - o.width / 2 > 0 && at(o.u) + o.width / 2 < e.len);
+  plate(B.stucco, [[0, -0.02], [e.len, -0.02], [e.len, e.H], [0, e.H]], 0, openings.map((o) => outline(o)));
 
-  for (const o of front.openings) {
+  for (const o of openings) {
     const ring = outline(o), c = at(o.u), hw = o.width / 2, r = rise(o.width);
     ring.forEach(([u, y], i) => {
       const [v, h] = ring[(i + 1) % ring.length];
@@ -97,7 +101,7 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
     }
   }
 
-  if (front.bay) {
+  if (front.bay && onFace((front.bay.from + front.bay.to) / 2)) {
     // The pier strips either side of the doors, and the panel over them, stand 90 mm proud under a stepped cornice.
     const { from, to, top } = front.bay, [a, b] = [at(from), at(to)].sort((m, n) => m - n);
     const door = front.openings.find((o) => o.y < 0.3 && o.u > from && o.u < to)!;
@@ -111,7 +115,7 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
     for (const [out, y0, y1] of [[0.13, -0.62, -0.56], [0.16, -0.3, -0.2], [0.22, -0.09, 0]]) box(B.painted, a - out + 0.09, b + out - 0.09, 0, out, top + y0, top + y1);
   }
 
-  if (front.balcony) {
+  if (front.balcony && onFace((front.balcony.from + front.balcony.to) / 2)) {
     const { from, to, floor, depth } = front.balcony, [a, b] = [at(from), at(to)].sort((m, n) => m - n);
     box(B.timberDark, a, b, 0, depth, floor - 0.1, floor);
     box(B.painted, a - 0.04, b + 0.04, 0, depth + 0.05, floor - 0.2, floor - 0.1);
@@ -139,6 +143,7 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
   }
 
   for (const [u, y] of front.lamps) {
+    if (!onFace(u)) continue;
     const c = at(u);
     box(B.painted, c - 0.07, c + 0.07, 0, 0.03, y - 0.02, y + 0.34);
     box(B.lantern, c - 0.055, c + 0.055, 0.04, 0.15, y + 0.03, y + 0.27);

@@ -47,6 +47,58 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · South upper window (middle pool)
+
+- **Scope** — [#534](https://github.com/daveyboyc/villacana-venture/pull/534) followed #529 on `fef2389`. The six saved notes through `493929e2` were unchanged. No other claim covered the MP1 frontage.
+- **Evidence** — [December 2020 photo and matching before/after cameras](reviews/mp1-south-window/README.md). Two glazed leaves beneath an arch. The live path view reproduced the plaster triangle. The left approach was obscured by a tree.
+- **Change** — The balcony cut made two wall faces. Both used every opening and fitting. Restrict each cut, recess and fitting to its own face. The four unsplit fronts still produce identical buffers. No mapped position or feature dimensions changed.
+- **Independent review** — Approved `e3d4728` in round one for the rendering fix. The verifier confirmed all 17 openings, six lamps and a solid seam. Placement remains unapproved.
+- **Checks** — The new ray test failed against the old plaster at u=7.27 m and passed after the fix. MP1 passed 1,143 samples. Typecheck, production build, reference check, source, scene and placement gates passed after refreshing generated context hashes. See the PR for final layout and walk results.
+- **Timing** — Claimed at 08:57 UTC. Review reached approval at 09:07. Software rendering took longest.
+- **Open** — The glass is darker than the photo and the pointed trim below the sill is missing. Check the west door and capped corner strip next if unclaimed.
+
+### 27 December 2026 · West steps patrol (middle pool)
+
+- **Scope** — [#529](https://github.com/daveyboyc/villacana-venture/pull/529) took the unclaimed patrol on main `19d7c19`. Six saved notes through `493929e2` were already accounted for. No scene, placement or note status changed.
+- **Evidence** — [Paired views and reproduction](reviews/mp1-west-patrol/README.md). IMG_2331, 2332 and 2713 show the fork by the planter. IMG_2333 and 2248 distinguish the Eva flight and upper lane. Neither flight has surveyed tread stations.
+- **Change** — The old 905-sample probe reported 393 failures. Check the north plan's risers, planter clearance, adjacent clear line, Eva stone noses and bank profiles. The first bank revision incorrectly started the north junction at deck level. Check its separate rise and retain the original coordinates.
+- **Independent review** — Approved `474130c` for patrol only in round one. Both directions, low corners and 155 additional ray checks supported the result. A temporary negative control caught all 34 incorrect guard expectations, six omitted Eva hits and 20 altered bank heights. Finish remains below Elena.
+- **Checks** — 1,143 samples passed with a maximum 5 mm gap. Typecheck, build, references (687, zero problems), placement, source (six known failures), scene (no new or worse faults) and all seven walks in CI passed. The first sparse checkout lacked old photo evidence. Restoring the files cleared the failures. Local layout twice hit the 90 s reference-pin wait under software rendering. Layout passed with a 480 s local wait and unchanged assertions. The concurrent local joins walk reached 900 s. See the PR for the isolated retry and final checks.
+- **Timing** — Claimed at 05:51 UTC. The independent review took until about 06:05. Software rendering and browser walks took longest.
+- **Open** — Keep `middle-pool-sw-steps-position` open. Revisit the bank seams, exposed soil and tread finishes in a separate visual piece. Check the south upper window next if unclaimed.
+
+### 27 December 2026 · North garden at the Calle Elena fork
+
+- **Request** — Restore the missing garden light, slatted bin and planted yucca bed, findings C and D. See [#528 with photos and matched views](reviews/afterlight-north-garden/README.md).
+- **Evidence** — IMG_2363, 3169, 3170, 2205 and 2207. The model supplies the east bollard and o13 trunk anchors. Offsets, dimensions and the arrangement of planting are estimated.
+- **Independent review** — The bed and bin read clearly. The first bollard foot crossed onto the visible stone by 6 cm. The second pass leaves 10 cm of grass clear. The reviewer also found no access change in 10,878 positions.
+- **Checks** — Build, placement and four robot tests passed. The new regression detected all three omissions on main. The updated scene passes all 183 lane samples and preserves the 56,000 surrounding access samples. None of ten longer lifebuoy returns or forty short approaches clipped.
+- **Time** — About twelve minutes through the second render. Simultaneous shader compilation delayed the robot and the first layout test timed out on the Cervantes view. Recheck that view separately.
+- **Follow-up** — The light stays unlit. The utility cover seen nearby in IMG_2363 has no matching anchor here. Leave it for separate review, along with the showers and meter alerts.
+
+### 26 December 2026 · Golden-hour gate and lifebuoy clearance (Calle Elena to north pool)
+
+- **Request** — Address the two approved robot findings along the same walk. See [#526 and the matched views](reviews/afterlight-elena-return/README.md).
+- **Evidence** — IMG_2974, 3169 and 3170 show the gate, lawn and paving. IMG_2204 and 2205 show the pool. The low-sun light is estimated.
+- **Changes** — Fade reflected light across the lawn and plaster. Allow glancing steps to slide around the three north lifebuoys without moving them. Add a two-way crouch regression to the Elena walk.
+- **Independent review** — The first lighting pass left a vertical band from the far lawn. The second passed seven walkable golden-hour views. The reviewer also found no intersections or new isolated pockets on a 10 cm grid around the rings.
+- **Checks** — Build, placement gate, layout browser regression, Elena route and four tourist tests passed. The 10 longer return walks all finished. The 40 short approaches went from 30 camera crossings to none.
+- **Time** — About 14 minutes through visual review. Rendering matched walks and compiling shaders took longest.
+- **Follow-up** — The old draft had closed, so the comparison uses a fresh main baseline. The first source push needed regenerated evidence hashes. Fixture placement, planting, the sampling alerts and a full-rate device check remain separate.
+
+### 26 December 2026 · Codex handover for Afterlight
+
+- Dave asked for a restart point after other sessions changed the workflow. Reviewed main through #524
+  (`716f5f3d`), the six notes through `493929e2`, claims #523, #525 and #526, and the closure of #471.
+- [Handover](START_HERE.md) and status reconciliation in #527. Documentation only.
+  No geometry, photo verdict or placement approval changed.
+- Checked public Afterlight H1, H16 and Base Layout responses. Captured H16 locally. Typecheck, the
+  source gate (six known failures) and the Elena walk passed. The separate MP1 probe failed on the baseline.
+- Incorporated the unmerged handover at `1ebcf663` and reproduced its stale public photo report (55 vs 82 requests).
+- From the draft at 22:58 to the write-up at 23:09 UTC. Browser checks took longest. The old probe assumes
+  superseded north risers. A wider ray found the Eva stone at the correct height where the probe
+  reported `gap: 1`. Confirm the full route against current photos and levels before repairs.
+
 ### 25 December 2026: the Calle Elena tunnel in the 3D model (elena)
 - **Asked for:** bring the model's covered walkway up to the original Afterlight; later, notes 1, 5 and 6
 - **Evidence:** twelve photos solved together (IMG_2203, 2255, 2459, 2518 to 2520, 2537, 2538, 2689, 2690, 2806, 2974) for shape

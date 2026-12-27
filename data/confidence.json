@@ -1668,20 +1668,20 @@
       "why": "IMG_2635 and IMG_2645 show the upper windows and the one-storey extension with its door, hood and finials. Its 2 m depth and the door on its north side are read from one distant view (IMG_2188)."
     },
     "south_pool_fronts.json:west-grille-house": {
-      "level": "photographed",
-      "why": "IMG_2645, IMG_2635 and IMG_3033 show the glazed door in its sunk arch, the small balcony, the square window and the window cage."
+      "level": "estimated",
+      "why": "IMG_2645, IMG_2635 and IMG_3033 show the glazed door in its sunk arch, the small balcony, the square window and the window cage. The arrangement is visible, but its offsets along the wall remain estimated."
     },
     "south_pool_fronts.json:west-arcade": {
-      "level": "photographed",
-      "why": "IMG_2645, IMG_2635, IMG_3033 and IMG_2978 show the six shutters, tiled eave, pilasters, lanterns and gate. The arch is drawn 2.6 m wide as photographed; the passage behind it stays at the model's narrower width."
+      "level": "estimated",
+      "why": "IMG_2645, IMG_2635, IMG_3033 and IMG_2978 show the six shutters, tiled eave, pilasters, lanterns and gate. The arch is drawn 2.6 m wide as photographed; the passage behind it stays at the model's narrower width. The arrangement is visible, but its offsets along the wall remain estimated."
     },
     "south_pool_fronts.json:west-terrace-house": {
-      "level": "photographed",
-      "why": "IMG_2645, IMG_2635 and IMG_3033 show the chimney, terrace railing, hooded door and the three shuttered doors between columns."
+      "level": "estimated",
+      "why": "IMG_2645, IMG_2635 and IMG_3033 show the chimney, terrace railing, hooded door and the three shuttered doors between columns. The arrangement is visible, but its offsets along the wall remain estimated."
     },
     "south_pool_fronts.json:west-timber-balcony": {
-      "level": "photographed",
-      "why": "IMG_2645, IMG_2635 and IMG_3033 show the timber balcony, its tiled roof, the doors behind it and the wide door and lanterns below."
+      "level": "estimated",
+      "why": "IMG_2645, IMG_2635 and IMG_3033 show the timber balcony, its tiled roof, the doors behind it and the wide door and lanterns below. The arrangement is visible, but its offsets along the wall remain estimated."
     },
     "south_pool_fronts.json:west-north-end-balcony": {
       "level": "estimated",
@@ -1692,12 +1692,12 @@
       "why": "Seen only at a flat angle in IMG_3033 and IMG_2349, behind plants."
     },
     "south_pool_fronts.json:east-picture-window": {
-      "level": "photographed",
-      "why": "IMG_2642 and IMG_3034 show the picture window, its hood and sill, the glazed door and the awning box."
+      "level": "estimated",
+      "why": "IMG_2642 and IMG_3034 show the picture window, its hood and sill, the glazed door and the awning box. The arrangement is visible, but its offsets along the wall remain estimated."
     },
     "south_pool_fronts.json:east-paired-doors": {
-      "level": "photographed",
-      "why": "IMG_2642 and IMG_3034 show the paired doors, balcony, wide door and awning box. The 0.18 m step back from the next wall is not in the registry footprint."
+      "level": "estimated",
+      "why": "IMG_2642 and IMG_3034 show the paired doors, balcony, wide door and awning box. The 0.18 m step back from the next wall is not in the registry footprint. The arrangement is visible, but its offsets along the wall remain estimated."
     },
     "south_pool_fronts.json:east-loggia": {
       "level": "estimated",
@@ -1828,59 +1828,75 @@
       "why": "Seen in IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
     },
     "plain_fronts.json:south-pool-front-west-sea-end": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     },
     "plain_fronts.json:south-pool-front-west-grille-house": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     },
     "plain_fronts.json:south-pool-front-west-arcade": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     },
     "plain_fronts.json:south-pool-front-west-terrace-house": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     },
     "plain_fronts.json:south-pool-front-west-timber-balcony": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     },
     "plain_fronts.json:south-pool-front-west-north-end-balcony": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     },
     "plain_fronts.json:south-pool-front-west-north-end": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     },
     "plain_fronts.json:south-pool-front-east-picture-window": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     },
     "plain_fronts.json:south-pool-front-east-loggia": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     },
     "plain_fronts.json:south-pool-front-east-north-end": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     },
     "plain_fronts.json:south-pool-front-east-corner-sea": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     },
     "plain_fronts.json:south-pool-front-north-paired-doors": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     },
     "plain_fronts.json:south-pool-front-north-long-balcony": {
-      "level": "photographed",
-      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json."
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
     }
   },
   "gaps": [
+    {
+      "id": "gap:middle-pool-west-fronts",
+      "name": "Middle pool, west house fronts: hidden and unmeasured parts",
+      "at": [
+        -143.0,
+        94.0
+      ],
+      "photos": [
+        "IMG_2245.jpg",
+        "IMG_2678.jpg",
+        "IMG_2679.jpg",
+        "IMG_2680.jpg"
+      ],
+      "why": "Traced in Afterlight from data/middle_pool_west_fronts.json as estimates. The openings, their order, shape and colour are photographed; heights agree to about 0.1-0.3 m between two photos, but only IMG_2245 has a recorded solved camera. Not seen: the feet of the doors (hedges), most of the south house's door (strelitzia), and the end part of the return wall behind a tree.",
+      "decision": "needs-photos"
+    },
     {
       "id": "gap:dali-north-plateau-drop",
       "name": "Pintor Dalí northern stretch (s = 0-75 m) and 0.58 m plateau drop",
@@ -2580,108 +2596,13 @@
       "why": "The photos show the low kerb stopping at a cut end, lantana growing from the ground, a tiled path to a brown door with a curved white cap, and red-leaved shrubs. Seen along the lane only, so nothing fixes their positions; left out until the two photo requests here are answered.",
       "decision": "needs-photos"
     },
-    {
-      "id": "gap:gateway-patio-second-steps",
-      "name": "Second stepped opening and west end of the raised patio",
-      "at": [
-        -170.71,
-        28.42
-      ],
-      "photos": [
-        "IMG_3167.jpg",
-        "IMG_2207.jpg",
-        "IMG_2208.jpg"
-      ],
-      "why": "Built with two stone treads and the floor's edge; IMG_3167 and IMG_2207 show at least two, but not clearly how many or how deep. The patio's west end, in front of the wooden-balcony bay, is left open: the hedge goes on to the gap path (IMG_2208), but whether the paving and low wall do is not seen."
-    },
-    {
-      "id": "gap:gateway-patio-yucca-bed",
-      "name": "Planted bed round the yucca",
-      "at": [
-        -164.6,
-        22.6
-      ],
-      "photos": [
-        "IMG_3169.jpg",
-        "IMG_3170.jpg"
-      ],
-      "why": "A round bed of lantana and agaves with a slatted litter bin stands at the yucca's foot; not modelled."
-    },
-    {
-      "id": "gap:gateway-patio-facade-band",
-      "name": "Moulded band and window hood in the bay beside the gateway",
-      "at": [
-        -163.29,
-        30.24
-      ],
-      "photos": [
-        "IMG_3167.jpg"
-      ],
-      "why": "A two-line moulded band runs under the first-floor window, which has a pedimented hood; not modelled."
-    },
-    {
-      "id": "gap:elena-gateway-ironwork",
-      "name": "Iron gates and position of the Elena gateway",
-      "at": [
-        -159.4,
-        28.2
-      ],
-      "photos": [
-        "IMG_3170.jpg",
-        "IMG_3169.jpg"
-      ],
-      "why": "The photos show a pair of green iron gates in the archway, and unsolved fits put the opening about 1-1.5 m west of the modelled one. The gateway was left as it stands."
-    },
-    {
-      "id": "gap:gateway-patio-door-recess",
-      "name": "Depth of the arched doorways on the raised patio",
-      "at": [
-        -165.35,
-        31.66
-      ],
-      "photos": [
-        "IMG_3170.jpg",
-        "IMG_3167.jpg"
-      ],
-      "why": "Both pairs of doors stand deep in the wall, the first with a thick arched soffit. The model draws them on the wall's face."
-    },
-    {
-      "id": "gap:gateway-patio-balcony-bay",
-      "name": "Wooden-balcony bay west of the raised patio",
-      "at": [
-        -171.5,
-        34.4
-      ],
-      "photos": [
-        "IMG_3167.jpg"
-      ],
-      "why": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; only the plain one-storey block is modelled."
-    },
-    {
-      "id": "gap:south-pool-unphotographed-fronts",
-      "name": "South pool row ends and paseo-side fronts still generated",
-      "at": [
-        -60.9,
-        179.5
-      ],
-      "photos": [
-        "IMG_2350.jpg",
-        "IMG_2644.jpg"
-      ],
-      "why": "No photo shows the north ends of the west and east rows or the sea end of the west row, and yuccas hide most of the east row's paseo side. Their openings are still generated."
-    },
-    {
-      "id": "gap:south-pool-corner-in-base",
-      "name": "South pool east corner is one storey in the photos, two in the 3D model",
-      "at": [
-        -73.1,
-        187.7
-      ],
-      "photos": [
-        "IMG_2643.jpg",
-        "IMG_3034.jpg"
-      ],
-      "why": "Afterlight builds the terrace, stair, turret roof, projections and photographed roof heights. The 3D model shows only the photographed doors, windows and balconies on the plain registry blocks."
-    }
+    {"id": "gap:gateway-patio-second-steps", "name": "Second stepped opening and west end of the raised patio", "at": [-170.71, 28.42], "photos": ["IMG_3167.jpg", "IMG_2207.jpg", "IMG_2208.jpg"], "why": "Built with two stone treads and the floor's edge; IMG_3167 and IMG_2207 show at least two, but not clearly how many or how deep. The patio's west end, in front of the wooden-balcony bay, is left open: the hedge goes on to the gap path (IMG_2208), but whether the paving and low wall do is not seen."},
+    {"id": "gap:gateway-patio-yucca-bed", "name": "Planted bed round the yucca", "at": [-164.6, 22.6], "photos": ["IMG_3169.jpg", "IMG_3170.jpg"], "why": "Afterlight shows lantana, agaves and a slatted bin around o13 using IMG_3169 and IMG_3170. The bed extent and bin offset are estimated. Base still lacks these details."},
+    {"id": "gap:gateway-patio-facade-band", "name": "Moulded band and window hood in the bay beside the gateway", "at": [-163.29, 30.24], "photos": ["IMG_3167.jpg"], "why": "A two-line moulded band runs under the first-floor window, which has a pedimented hood; not modelled."},
+    {"id": "gap:elena-gateway-ironwork", "name": "Iron gates and position of the Elena gateway", "at": [-159.4, 28.2], "photos": ["IMG_3170.jpg", "IMG_3169.jpg"], "why": "The photos show a pair of green iron gates in the archway, and unsolved fits put the opening about 1-1.5 m west of the modelled one. The gateway was left as it stands."},
+    {"id": "gap:gateway-patio-door-recess", "name": "Depth of the arched doorways on the raised patio", "at": [-165.35, 31.66], "photos": ["IMG_3170.jpg", "IMG_3167.jpg"], "why": "Both pairs of doors stand deep in the wall, the first with a thick arched soffit. The model draws them on the wall's face."},
+    {"id": "gap:gateway-patio-balcony-bay", "name": "Wooden-balcony bay west of the raised patio", "at": [-171.5, 34.4], "photos": ["IMG_3167.jpg"], "why": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; only the plain one-storey block is modelled."},
+    {"id": "gap:south-pool-unphotographed-fronts", "name": "South pool row ends and paseo-side fronts still generated", "at": [-60.9, 179.5], "photos": ["IMG_2350.jpg", "IMG_2644.jpg"], "why": "No photo shows the north ends of the west and east rows or the sea end of the west row, and yuccas hide most of the east row's paseo side. Their openings are still generated."},
+    {"id": "gap:south-pool-corner-in-base", "name": "South pool east corner is one storey in the photos, two in the 3D model", "at": [-73.1, 187.7], "photos": ["IMG_2643.jpg", "IMG_3034.jpg"], "why": "Afterlight builds the terrace, stair, turret roof, projections and photographed roof heights. The 3D model shows only the photographed doors, windows and balconies on the plain registry blocks."}
   ]
 }

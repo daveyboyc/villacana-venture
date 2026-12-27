@@ -451,6 +451,10 @@ def features(s):
     wall_line=lambda b,i:[rings[b][i],rings[b][(i+1)%len(rings[b])]]
     for f in south_fronts['walls']+south_fronts['planting']:
         add('south_pool_fronts.json:'+f['id'],f['id'].replace('-',' '),'reference feature',south_fronts['accuracy'],evidence=f['evidence'],points=wall_line(f['building'],f['edge']))
+    north = south_fronts['northTerrace']
+    # The terrace note cites the georeferenced aerial. There is no ground photo of this strip.
+    add('south_pool_fronts.json:'+north['id'], 'North row paved terrace', 'reference feature',
+        north['note'], ring=north['outline'], evidence=[e for e in north['evidence'] if e != 'public/map/ground.jpg'])
     corner=south_fronts['terrace'];add('south_pool_fronts.json:east-corner-terrace','East row corner terrace and outside stair','reference feature',corner['note'],evidence=corner['evidence'],points=wall_line(corner['building'],73))
     turret=south_fronts['turret'];add('south_pool_fronts.json:east-turret','East row round tiled turret','reference feature',south_fronts['accuracy'],evidence=turret['evidence'],points=[turret['centre']])
     cactus=south_fronts['cactus'];add('south_pool_fronts.json:'+cactus['id'],'East corner candelabra cactus','reference feature',cactus['note'],evidence=cactus['evidence'],points=[cactus['at']])

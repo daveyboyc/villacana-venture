@@ -1,0 +1,82 @@
+{
+ "id": "middle-pool-west-fronts",
+ "about": "House fronts on the west side of the middle pool, traced from the photos. Each front runs along the registry building's own footprint between two numbered corners; `u` is metres from the first corner, `y` metres above the pool deck (the patio floor is 0.515). `opening` is [u0, u1, y0, crown]; the arch drops `sag` at its sides. Read by Afterlight (src/pilot/areas/MP1/westFronts.ts).",
+ "building": "6265801UF1366N_part5",
+ "confidence": "estimated",
+ "evidence": ["IMG_2245.jpg", "IMG_2678.jpg", "IMG_2679.jpg", "IMG_2680.jpg"],
+ "trust": "Which openings there are, their order, shape and colour are photographed. Heights come from the solved camera of IMG_2245 (check points within 0.28 m) and from IMG_2678 fitted to the same three upright corners; widths and spacing from IMG_2678 and IMG_2679. The two agree to about 0.1-0.3 m. The lower part of each door is hidden by hedges, and the south house's door by the strelitzia, so their feet are taken down to the patio floor. Not a survey.",
+ "patio": 0.515,
+ "recess": 0.17,
+ "fronts": [
+  {
+   "id": "south-house", "corners": [54, 52], "from": 0.35, "top": 7.5,
+   "openings": [
+    {"kind": "shutters", "opening": [2.02, 2.92, 4.63, 5.72], "sag": 0.12, "leaves": 2, "ajar": true},
+    {"kind": "shutters", "opening": [1.55, 3.4, 0.515, 2.93], "sag": 0.2, "leaves": 4, "ajar": true}
+   ],
+   "panels": [{"u": [1.1, 3.87], "y": [0.515, 4.52], "out": 0.12, "bands": [3.5, 4.0, 4.12, 4.52]}],
+   "windowHood": {"u": [1.93, 3.03], "y": [4.6, 6.0], "cornice": 6.25, "top": 6.52},
+   "awning": {"u": [1.15, 3.82], "y": 3.4, "drop": 0.36, "out": 0.42},
+   "lanterns": [[3.63, 2.25]]
+  },
+  {
+   "id": "twin-windows", "corners": [51, 50], "top": 7.15,
+   "openings": [
+    {"kind": "shutters", "opening": [1.1, 1.93, 4.58, 5.75], "sag": 0.16, "leaves": 2},
+    {"kind": "shutters", "opening": [2.22, 3.07, 4.58, 5.75], "sag": 0.16, "leaves": 2},
+    {"kind": "shutters", "opening": [1.24, 3.02, 0.515, 2.95], "sag": 0.2, "leaves": 4}
+   ],
+   "column": {"u": 2.075, "y": [4.58, 5.55]},
+   "sill": {"u": [1.05, 3.12], "y": 4.58},
+   "doorHoods": [{"u": [0.97, 3.28], "y": 3.12, "rise": 0.16}],
+   "lanterns": [[3.72, 2.35]]
+  },
+  {
+   "id": "balcony-house", "corners": [49, 48], "top": 6.75, "flat": false,
+   "openings": [
+    {"kind": "shutters", "opening": [0.62, 1.3, 3.36, 5.52], "sag": 0.14, "leaves": 2},
+    {"kind": "shutters", "opening": [1.72, 2.4, 3.36, 5.52], "sag": 0.14, "leaves": 2},
+    {"kind": "shutters", "opening": [2.85, 3.55, 3.36, 5.52], "sag": 0.14, "leaves": 2},
+    {"kind": "shutters", "opening": [0.72, 1.6, 0.515, 2.85], "sag": 0.16, "leaves": 2},
+    {"kind": "shutters", "opening": [2.5, 3.35, 0.515, 2.85], "sag": 0.16, "leaves": 2}
+   ]
+  },
+  {
+   "id": "french-window", "corners": [47, 46], "top": 7.15,
+   "openings": [
+    {"kind": "shutters", "opening": [1.66, 2.36, 3.36, 5.38], "sag": 0.14, "leaves": 2},
+    {"kind": "shutters", "opening": [1.05, 2.72, 0.515, 2.8], "sag": 0.18, "leaves": 4}
+   ],
+   "railings": [{"u": [1.58, 2.52], "y": [3.32, 4.15], "out": 0.26}],
+   "doorHoods": [{"u": [0.85, 2.95], "y": 2.97, "rise": 0.15}],
+   "lanterns": [[0.5, 2.4]]
+  },
+  {
+   "id": "return", "corners": [45, 46], "top": 7.12,
+   "openings": [
+    {"kind": "window", "opening": [2.6, 2.94, 4.76, 5.38], "sag": 0.07},
+    {"kind": "window", "opening": [3.92, 4.26, 4.68, 5.28], "sag": 0.07},
+    {"kind": "shutters", "opening": [0.65, 1.4, 3.42, 5.5], "sag": 0.16, "leaves": 2}
+   ],
+   "railings": [{"u": [0.55, 1.5], "y": [3.38, 4.2], "out": 0.24}],
+   "cornice": {"u": [0, 2.05], "y": 6.35, "out": 0.12},
+   "trust": "The two small windows are measured in IMG_2679. The end part with a cornice and a tall shuttered window is seen only in IMG_2680, partly behind a tree: its sizes are estimated."
+  }
+ ],
+ "steps": [{"corners": [52, 51], "top": 7.5}, {"corners": [50, 49], "top": 7.15}, {"corners": [48, 47], "top": 7.15}],
+ "corner": {"about": "The south house runs out to its corner beside the gate (IMG_2245, IMG_2678). The footprint kept clear for the gate lane leaves a gap there; this fills it, outside the walkway", "u": [0.35, 1.85], "deep": 4.2, "top": 7.5, "over": {"from": 2.1, "y": 6.0}},
+ "balcony": {
+  "corners": [50, 47], "u": [-0.06, 3.5], "out": 0.72, "deck": [3.18, 3.34], "rail": 4.2, "beam": 5.5,
+  "posts": [0.0, 1.1, 2.22, 3.38], "braces": [0.2, 1.72, 3.25], "braceFoot": 2.45,
+  "roof": {"u": [-0.38, 3.72], "eave": [0.98, 5.68], "ridge": 6.75}
+ },
+ "vines": [
+  {"id": "over the twin windows' door", "corners": [51, 50], "path": [[0.42, 0.5], [0.5, 2.4], [0.8, 3.7], [1.7, 4.15], [2.9, 3.62]], "leaves": 700, "spread": 0.22, "pink": 0.3},
+  {"id": "beside the balcony", "corners": [51, 50], "path": [[4.1, 0.5], [4.0, 1.9], [3.75, 2.9], [3.9, 3.9]], "leaves": 1100, "spread": 0.32, "pink": 0},
+  {"id": "bougainvillea by the french window", "corners": [47, 46], "path": [[0.86, 0.5], [0.72, 1.9], [0.3, 2.5], [0.42, 3.6], [0.7, 4.6]], "leaves": 2600, "spread": 0.36, "pink": 0},
+  {"id": "its flowering top", "corners": [47, 46], "path": [[0.55, 4.3], [0.4, 5.1], [1.0, 5.55]], "leaves": 900, "spread": 0.32, "pink": 0.75},
+  {"id": "climber in the corner", "corners": [47, 46], "path": [[3.5, 0.5], [3.55, 1.6], [3.6, 2.7], [3.55, 3.75]], "leaves": 15000, "spread": 1.05, "pink": 0.04},
+  {"id": "climber along the return", "corners": [45, 46], "path": [[4.7, 1.0], [4.3, 2.0], [3.6, 1.7], [2.7, 1.9], [1.9, 2.5]], "leaves": 8000, "spread": 0.6, "pink": 0.05}
+ ],
+ "limits": "The south house's front starts 0.35 m from its mapped corner, to stay clear of the bed beside the gate lane. The registry footprint is unchanged."
+}

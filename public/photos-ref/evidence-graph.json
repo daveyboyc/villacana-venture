@@ -6,7 +6,7 @@
   "needs-review": 273,
   "suggested": 369,
   "photos": 646,
-  "features": 791,
+  "features": 792,
   "photosCitedByModel": 338,
   "modelFeaturesWithPhotoCitations": 506
  },
@@ -7221,6 +7221,13 @@
    ]
   },
   {
+   "id": "south_pool_fronts.json:north-row-terrace",
+   "name": "North row paved terrace",
+   "kind": "reference feature",
+   "source": "Paved strip between the north row and its lawn. The aerial photo (Esri World Imagery, public/map/ground.jpg) shows pale paving there; no ground photo shows it. Level from the laser survey, 0.55 to 0.63 m, the same as the lawn beside it.",
+   "evidence": []
+  },
+  {
    "id": "south_pool_fronts.json:east-corner-terrace",
    "name": "East row corner terrace and outside stair",
    "kind": "reference feature",
@@ -7247,7 +7254,7 @@
    "id": "south_pool_fronts.json:east-candelabra",
    "name": "East corner candelabra cactus",
    "kind": "reference feature",
-   "source": "Position from crossing IMG_3034 and IMG_2642.",
+   "source": "Position estimated by crossing IMG_3034 with IMG_2642; the camera of IMG_2642 is only weakly solved, so it is not proven.",
    "evidence": [
     "IMG_3034.jpg",
     "IMG_2642.jpg",

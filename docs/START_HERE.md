@@ -1,0 +1,135 @@
+# Villacana Afterlight · handover for Codex
+
+**26 December 2026 · [main at 716f5f3d](https://github.com/daveyboyc/villacana-venture/commit/716f5f3db2c5f1057a55e090c7a35ab548a3a7a9) · through PR #524.** Refresh the claims below before taking a piece.
+
+Build the resort **one area at a time in [Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1)**. Calle Elena is the standard of finish. Each area's own full-size photographs determine what belongs there. [Base](https://daveyboyc.github.io/villacana-venture/base) supplies positions, outlines and levels. Use the link in either page to switch at the same spot. When an Afterlight piece needs a correction, change the shared shape in `data/` and both consumers in that PR. Finish at visitor eye level on live Afterlight.
+
+## Paste into a fresh Codex session
+
+> Coordinate one Villacana Afterlight run from current origin/main. Read AGENTS.md, docs/START_HERE.md, docs/WORKFLOW.md, docs/ELENA_STANDARD.md, docs/STATUS.md and the lessons and last three entries of docs/RUN_LOG.md. Check play-notes, recent branches and open PRs including drafts. Report what changed since this snapshot. Resume only this workflow's claim or claim one unowned piece in a fresh worktree with a NOT BUILT draft PR. Use a builder and a fresh independent verifier. Follow the photo, placement, review and merge rules. Record the verdict, checks, remaining uncertainties and next action in the repo. Return the PR and a live Afterlight camera link once deployed.
+
+## First five minutes
+
+Starting without a checkout? Run `git clone --single-branch --branch main https://github.com/daveyboyc/villacana-venture.git` and `cd villacana-venture`. This avoids fetching the large deployment branch. Use authenticated GitHub access for private branches and PRs. If the local main is stale, read the current rules with `git show origin/main:AGENTS.md` after fetching.
+
+[AGENTS.md](../AGENTS.md) sets current focus and merge rules. [WORKFLOW.md](WORKFLOW.md) governs selection and ownership over older handovers and pilot queues. [ELENA_STANDARD.md](ELENA_STANDARD.md) sets the order and quality bar. Cross-check its dated counts against [STATUS.md](STATUS.md), [RUN_LOG.md](RUN_LOG.md) and GitHub.
+
+```bash
+git fetch origin main
+git log -10 --oneline origin/main
+git worktree list
+gh pr list --state open --limit 100 --json number,isDraft,headRefName,title,updatedAt
+git ls-remote --heads origin 'claude/*' 'fix/*' 'feat/*' 'codex/*'
+git fetch origin play-notes
+notes=$(git rev-parse FETCH_HEAD)
+git ls-tree -r --name-only "$notes" feedback/play-notes/ | grep '/note.json$'
+```
+
+- Inspect candidate PRs with `gh pr view NUMBER --json body,files,mergeable,statusCheckRollup` and compare active branches with main. A main-only fetch can hide other agents' branches locally. Leave other sessions' PRs and worktrees with their owners.
+- Read each new JSON with `git show "$notes:feedback/play-notes/FOLDER/note.json"` and inspect both images. New notes may give `source` and `links.openUrl`. Older ones have `camera`, `links.inspectUrl` and `links.playUrl`. Treat notes as model feedback. Add each to STATUS and close only after an independent same-view comparison.
+- Finish your workflow's existing claim first. Otherwise take Dave's note on an active area, then a fault there, then the first unfinished unclaimed area in the standard. Check scope again before starting. The lower PR number keeps overlapping work.
+
+## What changed while earlier work was paused
+
+| On main | What a new agent should check |
+|---|---|
+| #498 connected Elena, Eva, Jorge and the coast. #514 made Base details the default. | [Afterlight entry](../src/pilot/main.ts), [joins](../src/pilot/joins.ts), [world](../src/pilot/scene/world.ts), [site](../src/pilot/scene/site.ts) and [camera starts](../src/pilot/area.ts). Use [Layout](https://daveyboyc.github.io/villacana-venture/base?details=0) for structure and [Map & photos](https://daveyboyc.github.io/villacana-venture/base?view=map) for references. |
+| #503 raised gateway patio and #509 Elena tunnel in Base | The patio still needs its Afterlight review. Tunnel appearance and structure passed. Positions remain unproven. |
+| #516 and #519 Picasso and car park | Wall, raised planter, drain and office sign landed. Planting positions remain estimates. |
+| #521, #522 and #524 [middle pool](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H16) | [MP1](../src/pilot/areas/MP1) has the north garden, south/east fronts and west fronts. Inspect the [north wall end](reviews/afterlight-pool-north/README.md) by the gate, the south upper window, and [west door and corner](reviews/afterlight-pool-west/README.md) for remaining seams. Some bays and furniture are inferred. |
+
+**Claims at handover** · [check live PRs](https://github.com/daveyboyc/villacana-venture/pulls) before relying on this list.
+
+| Owner's PR | Scope to leave alone | Outstanding at snapshot |
+|---|---|---|
+| [#523](https://github.com/daveyboyc/villacana-venture/pull/523) | Elena gateway raised patio in Afterlight, note 3 | Conflicts with main. First review rejected. Owner needs repairs and a fresh review against IMG_3167, 3169, 3170 and 2207. West end still needs photo request `north-pool-gateway-patio-west`. |
+| [#525](https://github.com/daveyboyc/villacana-venture/pull/525) | South pool house fronts | Draft with conflicts. Reconcile generated references after syncing main and recheck north row and cactus evidence. |
+| [#526](https://github.com/daveyboyc/villacana-venture/pull/526) | Elena gate and lawn fork lighting, north pool lifebuoy clearance | Draft already edits pilot main, player, world, pool, materials and the Elena walk at `6c58ecc8`. Leave verification to its owner and an independent reviewer. |
+
+Check the junction path and height-approval branches in STATUS before touching Cervantes. Six saved notes through `493929e2` were accounted for. Notes 1, 4 and 5 are closed, 2 is paused, 3 is owned above and 6 remains open around the tunnel lantern, planting, climbers and grilles. Check for overlap with Elena claims before taking it.
+
+## Where to look in the code
+
+| Under [src/pilot/](../src/pilot) | Area or responsibility |
+|---|---|
+| `areas/W1`, `S1` | Calle Elena, tunnel and Cervantes junction |
+| `areas/MP1`, `MP2`, `X3` | Middle pool, its frontage, Picasso and car park |
+| `areas/W2`, `E2`, `E1`, `D2` | Eva west and east, eastern walk and Dalí |
+| `areas/J2`, `L3`, `P2`, `B3` | Jorge, south pool, paseo and beach |
+| `scene/`, `render/materials/`, `camera/player.ts` | Construction and planting, surface appearance and camera movement |
+
+Planting uses a seeded sequence. Removing a draw in the middle can move plants elsewhere. Check the `checkpoint()` and `discardPlant()` patterns in [foliage.ts](../src/pilot/scene/foliage.ts) and compare nearby views after changes.
+
+This guide incorporates findings from the [unmerged handover at 1ebcf663](https://github.com/daveyboyc/villacana-venture/commit/1ebcf663e66f43af67c60f74ce4b430ca21b4a55). Its separate `afterlight_views.cjs` helper was absent from main at the snapshot. The commands below use the existing `pilot_shot.cjs`. Follow WORKFLOW for ownership even if a draft has been quiet.
+
+## Middle pool west steps patrol
+
+[Run #529](reviews/mp1-west-patrol/README.md) followed up the historical failure below. Expect 1,143 samples with the revised diagnostic. The [south upper window](reviews/mp1-south-window/README.md) was checked in #534. See [remaining follow-ups](STATUS.md#middle-pool-follow-ups) before claiming another piece.
+
+On clean main at `716f5f3d`, the extra [MP1 route probe](../scripts/pilot_MP1_route.cjs) failed across a run of **905 samples**. This probe runs separately from the seven automated Afterlight walks. Compare [west steps](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP1) and [reverse](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP1R) with IMG_2331, IMG_2332, IMG_2713 and the level survey. Use IMG_2333 and IMG_2248 for the separate Eva flight.
+
+| Local x, z in metres | Observation | What a second check found |
+|---|---|---|
+| −137.602, 88.973 | Walkable, ground +0.1667 m, expected 0. The surface ray agrees with ground. | The probe still expects risers at 1.65, 2.45 and 3.25 m. [North steps](../data/middle_pool_north.json) now use 0.05, 0.50 and 0.95 m. [The Elena walk](../scripts/pilot_elena.cjs) checks the current profile. |
+| −135.835, 100.193 | Walkable at the expected +0.1667 m. The ray missed the five named targets. | `gap: 1` is a sentinel. A recursive ray against `world.group` hit `Eva-steps → Eva-stone` at +0.1667 m. That surface is absent from the target list. |
+
+These two samples point to outdated probe assumptions. The script prints only the first ten errors. For any recurrence, reproduce on current main first. Save the failing coordinates, camera, build SHA and both directions of travel. Separate visible geometry, walkable ground and the test's assumptions. Verify any fix with the narrow probe and regular walks. Keep the tolerances intact.
+
+## Claim, build and verify
+
+Use a unique branch and path. Replace the example name. Enter the area, affected feature IDs, exclusions, photo IDs and intended checks when prompted.
+
+```bash
+git fetch origin main
+piece=afterlight-area-piece
+git worktree add -b "codex/$piece" "../$piece" origin/main
+cd "../$piece"
+git commit --allow-empty -m "Claim $piece"
+git push -u origin HEAD
+gh pr create --draft --base main --title "NOT BUILT · $piece"
+```
+
+**Coordinator** owns the claim, checkpoints and merge. Assign one small piece per run. Up to three pairs can work in distinct areas. Agree on one editor for shared files such as `src/pilot/main.ts`, `src/slice.ts` and terrain generation. Push checkpoints after each stage and write the last tested SHA, next action and unresolved questions in the draft so a usage interruption is recoverable.
+
+**Builder** opens Elena cameras H1, H9, H2, H12, H11 and H6, then inventories each side of the target from full-size photos. Start with [reference packs](../refs/README.md), `refs/areas/<id>.md`, contact sheets and `public/photos-ref/`. Run `python3 scripts/photo_loop.py --area <id>` and `python3 scripts/audit_wall_candidates.py --area <id>`. Check openings, boundaries and levels against the survey before fittings and planting. Keep walls clean white. Review shared shape changes in Base Layout, Details and Inspect's Afterlight lighting. Check the actual walkthrough early too.
+
+- Follow [placement verification](PLACEMENT_VERIFICATION.md). Declare affected IDs. Measured changes need two solved cameras or one solved camera plus georeferenced aerial, at most 0.3 m RMS on changed points or edges, reported held-out points and independent overlay review. Only a current `placement-verified-by` edge grants scoped placement approval.
+- Record [confidence](CONFIDENCE.md) and reasons in `data/confidence.json`. Track discrepancies and missing evidence in `data/discrepancies.json`, `data/photo_requests.json` or `data/evidence_requests.json`. Never guess a wall closure from a single view.
+
+**Fresh verifier** receives the scope, candidate SHA and source photos. Make independent renders and compare full-size photos before reading builder notes. Review stages independently, with no model edits. Walk both ways, look low at corners, stairs, gaps and floating props, and compare equal cameras and light. Save before, after and photo together under `docs/reviews/<piece>/`. Return one rejection for repair. After two, park it with a specific photo request and record the question under **For Dave**.
+
+## Run locally
+
+Use Node 22, Python 3.12 with Pillow and Playwright Chromium. For survey work also install `numpy rasterio pyproj matplotlib` and run `python3 scripts/lidar_check.py fetch`. The regular walk runner starts its own server. For the extra probe and screenshots keep Vite running in a separate shell in the same worktree.
+
+```bash
+npm ci
+python3 -m pip install Pillow==11.3.0
+npx playwright install --with-deps chromium
+npm run typecheck
+npm run build
+npm run test:layout
+npm run test:afterlight -- elena joins
+npm run test:afterlight
+npm run dev -- --port 4793 --strictPort
+```
+
+```bash
+export PILOT_BASE=http://127.0.0.1:4793
+export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(node -p "require('playwright').chromium.executablePath()")"
+node scripts/pilot_shot.cjs "cam=H16&hud=0&q=performance" /tmp/H16.png 880 500 5500
+node scripts/pilot_MP1_route.cjs
+```
+
+For an exact camera use a query such as `cam=H16&t=midday&pose=-133.8,86.6,248,8`. Pose means east and south in metres, compass bearing and pitch in degrees. Check the reported camera position because a blocked pose falls back to the named start. Inspect each PNG and increase the last argument (settling time in ms) if it shows the loading screen.
+
+For system Chromium set `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium` in each shell instead. The probe imports TypeScript directly and needs the dev server. [The walk runner](../scripts/check_afterlight_walks.cjs) covers Elena, joins, Eva, Jorge, south pool, paseo and beach. A pass covers sampled routes. Visual and placement review remain separate.
+
+**Patrol history.** [#471](https://github.com/daveyboyc/villacana-venture/pull/471) closed unmerged. Its eight routes, wall scan and replay target the older shared page. #470's Dalí fix belongs to that earlier Roam work. `npm run audit:shared` tests that local page. For future patrol work, port one check at a time against the active pilot's `groundY`, `walkable` and actual rendered surfaces. Reproduce failures at eye level before proposing repairs. Leave the old PR closed.
+
+## Close the run
+
+1. Sync current `origin/main` before final checks. If confidence changed, run `python3 scripts/build_confidence.py`. Regenerate derived references from source after relevant edits with `python3 scripts/assign_photo_map.py && python3 scripts/build_references.py`. Run `python3 scripts/check_placement_changes.py --base origin/main`, `python3 scripts/geometry_check.py --only source`, `python3 scripts/geometry_check.py --only scene --base origin/main` and the applicable browser tests above. Run layout locally even when GitHub is green.
+2. Update STATUS and RUN_LOG in the same PR, including failed attempts, review verdicts and what remains estimated. Mark ready after verification. Wait for all checks. Merge your own work into `main` only. Never force-push or push straight to main.
+3. Follow [AGENTS.md § Merging](../AGENTS.md#merging) exactly. The sole possible exception is `placement-evidence` failing only for unprovable position. Every other check must finish green, an independent non-builder must approve against full-size photos, and the PR must disclose the flags and uncertainty. Keep those features estimated or inferred with open discrepancies or requests where needed. This exception grants no placement approval.
+4. Confirm production deployed the merge and inspect the live camera. Give Dave `/afterlight?cam=…` and, if useful, `/base`. Label any `pr-<number>/` link as unfinished. Old page names redirect on the public site. The historical pilot branch does not publish production.
