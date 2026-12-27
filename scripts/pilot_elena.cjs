@@ -178,7 +178,7 @@ const { chromium } = require("playwright");
       const post = garden.bollards.find(b => b.id === "np-bollard-east");
       const yucca = objects.find(o => o.id === "o13");
       for (const [name,x,z,dx,height] of [
-        [post.id,...post.at,0,.54],
+        [post.id,post.at[0]+.191,post.at[1],0,.54],
         ["o13-bin",yucca.x-.57,yucca.z-.834,.21,.78], // rim, not the open centre
       ]) {
         const fittings = world.group.getObjectsByProperty("name",name);
