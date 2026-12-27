@@ -5,8 +5,8 @@
     "wall": 45,
     "kerb": 10,
     "enclosure": 23,
-    "gap": 32,
-    "context": 120
+    "gap": 33,
+    "context": 121
   },
   "records": [
     {
@@ -5624,6 +5624,41 @@
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
+      "id": "raised_terraces.json:north-pool-gateway-west-bed",
+      "name": "Elena gateway · western hedge continuation",
+      "kind": "context",
+      "points": [
+        [
+          -172.67,
+          29.07
+        ],
+        [
+          -174.53,
+          30.25
+        ],
+        [
+          -173.85,
+          31.32
+        ],
+        [
+          -171.99,
+          30.14
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "north-pool"
+      ],
+      "evidence": [
+        "IMG_3167.jpg",
+        "IMG_2207.jpg"
+      ],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. IMG_3167 shows hedge and low wall beyond the second stair. Length and depth are provisional from the shutter span. No western closure is established.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
       "id": "picasso_service_frontage.json:picasso-bin-yard",
       "name": "Bin store: walled bin yard at the car park's south-east corner (DEPOSITO BASURA), open to the street through a green sliding door",
       "kind": "context",
@@ -9463,6 +9498,28 @@
       "placement": "unreviewed",
       "basis": "Registry zero-storey outline only. Each edge may be wall, building face, opening or no boundary. Do not extrude this polygon into walls.",
       "levelState": "Floor and wall-top datums unresolved."
+    },
+    {
+      "id": "gap:middle-pool-west-fronts",
+      "name": "Middle pool, west house fronts: hidden and unmeasured parts",
+      "kind": "gap",
+      "points": [
+        [
+          -143.0,
+          94.0
+        ]
+      ],
+      "areas": [],
+      "evidence": [
+        "IMG_2245.jpg",
+        "IMG_2678.jpg",
+        "IMG_2679.jpg",
+        "IMG_2680.jpg"
+      ],
+      "confidence": "gap",
+      "placement": "unreviewed",
+      "basis": "Traced in Afterlight from data/middle_pool_west_fronts.json as estimates. The openings, their order, shape and colour are photographed; heights agree to about 0.1-0.3 m between two photos, but only IMG_2245 has a recorded solved camera. Not seen: the feet of the doors (hedges), most of the south house's door (strelitzia), and the end part of the return wall behind a tree.",
+      "levelState": "Evidence required before tracing or levelling."
     },
     {
       "id": "gap:loira-outer-frontage",
