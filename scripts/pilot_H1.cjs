@@ -166,20 +166,20 @@ if (process.env.NORTH_SWEEP === "1") {
           if (profile) {
             const names = new Set(["elena-gate-hedge", "leaves", "hedge-leaves", "bougainvillea", "flowers"]);
             renderer.renderBufferDirect = function (view, root, geometry, material, mesh, group) {
-              if (view === camera) {
-                const { start, count } = geometry.drawRange;
-                const size = geometry.index?.count ?? geometry.attributes.position.count;
-                const end = Math.min(size, start + count, group ? group.start + group.count : Infinity);
-                const indices = Math.max(0, end - Math.max(start, group?.start ?? 0));
-                const triangles = indices / 3 * (mesh.isInstancedMesh ? mesh.count : 1);
-                totals.triangles += triangles;
-                totals.calls++;
-                if (mesh.isInstancedMesh && mesh.parent?.name === "foliage" && names.has(mesh.name)) {
-                  totals.foliageTriangles += triangles;
-                  totals.foliageCalls++;
-                }
+              if (view !== camera) return submit.apply(this, arguments);
+              // Read actual primitive counts. Points and lines can add
+              // draws without submitting any triangles.
+              const info = renderer.info.render;
+              const before = info.triangles, callsBefore = info.calls;
+              const result = submit.apply(this, arguments);
+              const triangles = info.triangles - before, calls = info.calls - callsBefore;
+              totals.triangles += triangles;
+              totals.calls += calls;
+              if (mesh.isInstancedMesh && mesh.parent?.name === "foliage" && names.has(mesh.name)) {
+                totals.foliageTriangles += triangles;
+                totals.foliageCalls += calls;
               }
-              return submit.apply(this, arguments);
+              return result;
             };
           }
           try {

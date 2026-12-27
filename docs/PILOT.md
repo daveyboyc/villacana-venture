@@ -55,7 +55,7 @@ The three close views check the gate bed (`hedge`, IMG_3170), the clipped patio 
 
 ### Mobile foliage review
 
-Run the six close-ups under both Balanced and Performance. Use a fresh page for each preset so it builds the corresponding foliage. Both presets must clear 8/10 in each light. IMG_3167 and IMG_3170 guide the lower hedge and the shaded soil. IMG_3169 guides the dense skirt and overlapping leaves around the yucca crown. On Performance, local shading approximates the ambient occlusion missing from this preset.
+Run the six close-ups under both Balanced and Performance. Use a fresh page for each preset so it builds the corresponding foliage. The in-session quality control changes postprocessing and resolution. Reload with the intended preset to update the plant density, local shading and distance groups. Each view must score at least 8/10 in each light on both presets. IMG_3167 and IMG_3170 guide the lower hedge and the shaded soil. IMG_3169 guides the dense skirt and overlapping leaves around the yucca crown. On Performance, local shading approximates the ambient occlusion missing from this preset.
 
 For repeatable portrait measurements use the same Vite URL, Chromium version and script on the two revisions. Set `PILOT_BASE` and run the following with a new output directory.
 
