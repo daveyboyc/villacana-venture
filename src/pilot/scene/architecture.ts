@@ -2818,18 +2818,19 @@ export function buildArchitecture(M: Mats): Architecture {
     // heading and blocks of print resolve, so leave the wording unspecified.
     {
       const centre = hw + .146, face = half + .005;
-      fbox(B.painted,GATE,half-.001,face,centre-.11,centre+.11,1.575,1.935);
+      // Cool sheet and dark neutral lines share the non-shadow batches.
+      fbox(B.ceramic,GATE,half-.001,face,centre-.11,centre+.11,1.575,1.935);
       const band = (y:number,width:number,h:number) => {
         const [lx,lz] = toWorld(GATE,face+.002,centre+.081);
         const [rx,rz] = toWorld(GATE,face+.002,centre+.081-width);
-        B.ceramic.quad([lx,y,lz],[rx,y,rz],[rx,y+h,rz],[lx,y+h,lz]);
+        B.glass.quad([lx,y,lz],[rx,y,rz],[rx,y+h,rz],[lx,y+h,lz]);
       };
-      band(1.892,.157,.017);
+      band(1.892,.157,.014);
       for (const [y,w] of [[1.848,.164],[1.791,.151],[1.724,.166],[1.673,.154]]) {
-        band(y,w,.012);
-        band(y-.019,w*.81,.010);
+        band(y,w,.009);
+        band(y-.019,w*.81,.008);
       }
-      band(1.611,.169,.012);
+      band(1.611,.169,.009);
     }
     for (const point of gateSpec.points) {
       const edge = toLocal(GATE,point[0],point[1])[1], side = Math.sign(edge);
