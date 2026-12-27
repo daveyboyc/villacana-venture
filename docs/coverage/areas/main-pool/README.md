@@ -120,3 +120,6 @@ python3 "$area/inventory.py"
 The builder used Chromium on Linux, performance tier, desktop DPR 1. [Afterlight captures](capture.cjs) reuse a session per light. [Inspect](base.cjs) uses the Base scene directly via slice.html and an in-memory camera override. This preserves the scene sources. The report does not certify a physical phone, deployment, supported access beyond sampled routes, Elena finish or placement.
 
 For the red case, run `node docs/coverage/areas/main-pool/capture.cjs --check` on the saved travel file. At this baseline it prints the successful paseo, protected gate and water controls, then exits 1 on the inaccessible lawn, deck and stair cameras. It is an area diagnostic outside CI. An initial Inspect run was stopped after Layout to avoid streaming deferred details through software rendering. A reflected camera contaminated the Layout overview metadata, so that overview was discarded. The first Details pass lost its camera hook during lighting setup. The repeat waits for the switch before recording. The Details run loads the full kit before sampling and reconnects the normal Inspect lighting control after export.
+
+
+[Independent photo and browser review](independent/README.md)

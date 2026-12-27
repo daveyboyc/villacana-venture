@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 27 December 2026 · main pool and toddler pool
+
+- **Audit** — [#584](https://github.com/daveyboyc/villacana-venture/pull/584) includes [the #556 inventory and repair proposals](coverage/areas/main-pool/README.md). The main and toddler basins are absent from the coast build. The promenade works in both directions and the closed gate blocks entry.
+The inventory covers 111 Base features and two destinations. Compare IMG_2764, IMG_2777 and IMG_2766 with the gate and deck views. A fallback camera cannot confirm access to either basin. Preserve water restrictions and coordinate the Guillermo approach with #555.
+- **Checks** — [Independent desktop and touch review](coverage/areas/main-pool/independent/README.md) of d768cbeb. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+
 ### 27 December 2026 · Silvia, Patricia, Jorge, Teodoro and Guillermo
 
 - **Audit** — [#582](https://github.com/daveyboyc/villacana-venture/pull/582) includes [the #555 inventory and repair proposals](coverage/areas/seaward-lanes/README.md). Silvia stops about 0.90 m short of the mapped Patricia axis. The return works. Guillermo also has an unresolved lower approach.
