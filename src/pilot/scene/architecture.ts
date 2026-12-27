@@ -1180,7 +1180,31 @@ function blueFront(B: Builders, e: EdgeInfo) {
       } else box(B.painted,u-.006,u+.006,0,.21,top,top+.2);
     }
   }
-  box(B.painted,mid-half-.26,mid+half+.26,-.01,.275,sill-.1,sill);
+  // IMG_2204 x668 and 773. Pale glazed lanterns sit on the jambs
+  // below the striped shade. The 220 mm projection, frame section
+  // and heights are estimates. No visible daytime light source.
+  const fitting=(m:MeshBuilder,u:number,w:number,back:number,front:number,
+      bottom:number,top:number)=>{
+    box(m,u-w,u+w,back,front,bottom,top);
+    // edgeBox omits undersides, which are visible from the lower apron.
+    m.quad(point(u-w,back,bottom),point(u-w,front,bottom),
+      point(u+w,front,bottom),point(u+w,back,bottom));
+  };
+  for(const side of [-1,1]){
+    const u=mid+side*(half+.105), y=base+1.69;
+    fitting(B.painted,u,.045,.15,.182,y-.02,y+.22);
+    fitting(B.painted,u,.017,.18,.30,y+.18,y+.21);
+    fitting(B.painted,u,.018,.271,.303,y+.14,y+.19);
+    fitting(B.painted,u,.087,.202,.372,y+.112,y+.15);
+    fitting(B.pane,u,.062,.225,.349,y-.107,y+.112);
+    for(const a of [-1,1]) for(const b of [-1,1]){
+      const depth=.287+b*.063;
+      fitting(B.painted,u+a*.063,.009,depth-.009,depth+.009,y-.107,y+.112);
+    }
+    fitting(B.painted,u,.078,.21,.364,y-.14,y-.107);
+    fitting(B.painted,u,.024,.263,.311,y-.19,y-.14);
+  }
+  fitting(B.painted,mid,half+.26,-.01,.275,sill-.1,sill);
   for(const y of [sill+.06,sill+.76]){
     box(B.ironB,mid-half-.08,mid+half+.08,.215,.242,y,y+.026);
     for(const s of [-1,1]){

@@ -122,27 +122,39 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
 // IMG_2204/2205 share one elevated station. The eastern post conflicts
 // with o4, so leave it out until the two bases can be separated.
 function northFittings(pool: PoolBuild, M: Mats, metal: THREE.MeshStandardMaterial) {
-  const steel: THREE.BufferGeometry[] = [], nozzles: THREE.BufferGeometry[] = [];
+  const steel: THREE.BufferGeometry[] = [];
   const cylinder = (r: number, base: number, top: number, z = 0) =>
     new THREE.CylinderGeometry(r,r,top-base,16).translate(0,(base+top)/2,z);
-  steel.push(cylinder(.085,0,.018), cylinder(.024,.015,2.02),
-    cylinder(.032,1.04,1.12), cylinder(.024,1.97,2.02,.38));
-  const arch = new THREE.TorusGeometry(.19,.024,10,28,Math.PI);
-  steel.push(arch.rotateY(Math.PI/2).translate(0,2.02,.19),
-    new THREE.CylinderGeometry(.026,.058,.08,20).translate(0,1.94,.38),
-    new THREE.CylinderGeometry(.018,.018,.07,12).rotateX(Math.PI/2).translate(0,1.08,.05),
-    new THREE.CylinderGeometry(.012,.012,.12,10).rotateX(Math.PI/2).translate(0,.36,.07),
-    cylinder(.011,.31,.36,.13));
-  nozzles.push(cylinder(.052,1.895,1.901,.38));
-  const post = new THREE.Group();
-  for (const [parts,mat] of [[steel,metal],[nozzles,M.ironBlack]] as const) {
-    const mesh = new THREE.Mesh(mergeGeoms(parts),mat);
-    mesh.castShadow = mesh.receiveShadow = true;
-    post.add(mesh);
-  }
+  // Follow the Inspect kit's tapered foot, flared button and angled
+  // foot-wash spout. The photographed pipe enters the plate at its centre.
+  steel.push(new THREE.CylinderGeometry(.075,.085,.018,16).translate(0,.009,0),
+    cylinder(.032,1.04,1.12),
+    new THREE.CylinderGeometry(.022,.016,.065,16).rotateX(Math.PI/2).translate(0,1.08,.0525),
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0,.36,.02), new THREE.Vector3(0,.36,.10),
+      new THREE.Vector3(0,.35,.118), new THREE.Vector3(0,.31,.13),
+    ]),10,.012,10,false));
+  // IMG_3167 shows the two roses pointing apart. Only the upper neck
+  // swivels. The angle is provisional and the shared valve turns stay fixed.
+  const bend = new THREE.TorusGeometry(.19,.024,16,28,Math.PI)
+    .rotateY(Math.PI/2).translate(0,2.02,.19);
+  const rose = new THREE.LatheGeometry([
+    new THREE.Vector2(.050,1.9),new THREE.Vector2(.058,1.9),
+    new THREE.Vector2(.048,1.94),
+    new THREE.Vector2(.026,1.98),new THREE.Vector2(.024,1.98),
+  ],20).translate(0,0,.38);
+  const head = mergeGeoms([cylinder(.024,.015,2.02),bend,cylinder(.024,1.97,2.02,.38),rose]);
+  const nozzle = cylinder(.052,1.895,1.901,.38);
   for (const shower of frontage.showers.filter(s=>s.id.startsWith("np-shower-north-"))) {
     const [x,z] = shower.at;
-    const fixture = post.clone();
+    const fixture = new THREE.Group();
+    const swivel = THREE.MathUtils.degToRad(shower.id==="np-shower-north-w" ? -27 : 27);
+    const body = new THREE.Mesh(mergeGeoms([...steel,head.clone().rotateY(swivel)]),metal);
+    const face = new THREE.Mesh(nozzle.clone().rotateY(swivel),M.ironBlack);
+    for (const mesh of [body,face]) {
+      mesh.castShadow = mesh.receiveShadow = true;
+      fixture.add(mesh);
+    }
     fixture.name = shower.id;
     fixture.position.set(x,0,z);
     fixture.rotation.y = THREE.MathUtils.degToRad(shower.turn);

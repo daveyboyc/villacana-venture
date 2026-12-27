@@ -3609,12 +3609,82 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
+  // IMG_2204 x646 and x816, IMG_2206 x1380. The left pair overlap
+  // below a broad flowering crown. A taller single stem stands at the
+  // alley end. Estimate offsets from the striped bay on terrace edge 10.
+  // Keep the gateway meshes and existing instance numbering unchanged.
+  const terraceSwords = new Scatter(yucca, M.fronds);
+  {
+    const blades = mulberry32(22040816);
+    const tuft = (along:number, depth:number, height:number, size:number, lean:number) => {
+      const edge = westEdges[10];
+      const stem = eastBranch([0,.43,1].map(t => {
+        const [x,z] = edge.point(along+lean*t*t, depth+.065*t);
+        const [a,c] = toLocal(WALK,x,z);
+        return [a,c,westPatioY-.04+(height+.04)*t,.049-.022*t];
+      }), trunks);
+      for (let i=0; i<102; i++) {
+        const age = i/102;
+        const length = size*range(blades,.74,1.05)*(.77+.23*Math.sin(age*Math.PI));
+        const pose = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(
+          -age*2.68+range(blades,-.13,.09), 2.4*i+blades()*.19, range(blades,-.18,.18), "YXZ"));
+        pose.scale(new THREE.Vector3(length*.082,length,length));
+        pose.setPosition(stem.getPointAt(1-.18*age/height));
+        const tone = new THREE.Color(.27,.32,.085).multiplyScalar(range(blades,.71,1.26)*(1-.48*age));
+        terraceSwords.add(pose,tone);
+      }
+    };
+    tuft(3.48,1.66,1.86,.46,.08);
+    tuft(3.48,1.96,1.27,.51,-.05);
+    tuft(-.11,1.81,2.20,.51,-.10);
+
+    // Extend the highest existing tie on each side. Branch above
+    // the cassette and fan out across the neighbouring plaster,
+    // keeping the centre shutters and the alley canopy clear.
+    const bloom = mulberry32(22060625);
+    for (const side of [-1,1]) {
+      const fork = shadeShoots.filter(s=>s.side===side).pop();
+      if (!fork) continue;
+      const {joint,node} = fork;
+      const west = side<0;
+      const cane = (a:THREE.Vector3,b:THREE.Vector3,r:number) => {
+        trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,r*.54);
+        return b;
+      };
+      const base = cane(joint,node(-.08,4.03,.54),.021);
+      const bud = new THREE.Vector3();
+      for (let i=0; i<9; i++) {
+        const u = i/8;
+        const inward = west ? -.94+1.52*u : -.60+.89*u;
+        const y = (west ? 4.05 : 4.13) + (west ? .35 : .55)*Math.sin(Math.PI*u);
+        const tip = cane(base,node(inward,y+range(bloom,-.12,.1),range(bloom,.74,1.02)),.011);
+        foliageMass(tip.x,tip.y,tip.z,west ? .195 : .14,.92);
+        for (let j=0; j<19; j++) {
+          const phase = j*2.4;
+          const end = cane(tip,node(inward+.23*Math.cos(phase),
+            y+range(bloom,-.21,.31),.89+.22*Math.sin(phase)),.004);
+          const pink = bloom() < (west ? .71 : .46);
+          const count = Math.ceil(7*Math.sqrt(D));
+          for (let k=0; k<count; k++) {
+            bud.lerpVectors(tip,end,(k+.78)/count);
+            place(leafS,bud.x,bud.y,bud.z,bloom()*6,phase+k*2.4,bloom()*6,
+              range(bloom,.079,.132),green(bloom,1));
+            if (pink && k>=count-3)
+              place(bractS,bud.x,bud.y,bud.z,bloom()*6,phase+k*2.4,bloom()*6,
+                range(bloom,.052,.08),magenta(bloom));
+          }
+        }
+      }
+    }
+  }
+
   // 4. Meshes.
   const out = [
     leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
     fanS.build("fan-palms"), featherS.build("feather-palms"), sprayS.build("feathery-trees"), bladeS.build("blades"), tuftS.build("lawn-tufts"),
     petalS.build("fallen-petals"), dryS.build("dry-leaves"), herbS.build("herbs"), straps.build("elena-straps"),
     swords.build("north-garden-yucca"),
+    terraceSwords.build("north-terrace-yuccas"),
   ];
   if (wires.vertexCount) {
     const wm = new THREE.Mesh(wires.build(), M.ironBlack);
