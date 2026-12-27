@@ -78244,6 +78244,38 @@
    "why": "The raised patio beside the gateway is built, but no photo shows how many steps this second opening has or how deep they are, how the patio ends on the west, or the foot of the doors."
   },
   {
+   "id": "photo-request:north-pool-west-wall-end",
+   "kind": "photo-request",
+   "label": "From the public path by the tiled stair, look along the curved wall to its southern end. Take a reverse view from the two crowned doors. Keep the gate sign, hedge end, path junction and bottom of the wall in both pictures. Include a height reference.",
+   "area": "north-pool",
+   "state": "open",
+   "at": [
+    -188.0,
+    21.5
+   ],
+   "look": [
+    -190.89,
+    24.09
+   ],
+   "why": "IMG_2206 shows flowers over the wall but hides the foot and the junction with the next garden. Two reviews left this connection unresolved."
+  },
+  {
+   "id": "photo-request:north-pool-east-shower-foot",
+   "kind": "photo-request",
+   "label": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.",
+   "area": "north-pool",
+   "state": "open",
+   "at": [
+    -168.45,
+    18.95
+   ],
+   "look": [
+    -170.89,
+    22.32
+   ],
+   "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified."
+  },
+  {
    "id": "path-route:dali",
    "kind": "path-route",
    "name": "Calle Pintor Dalí",
@@ -139523,6 +139555,34 @@
    "evidenceKind": "photo"
   },
   {
+   "id": "evidence-request:photo-north-pool-west-wall-end",
+   "area": "north-pool",
+   "kind": "evidence-request",
+   "ask": "From the public path by the tiled stair, look along the curved wall to its southern end. Take a reverse view from the two crowned doors. Keep the gate sign, hedge end, path junction and bottom of the wall in both pictures. Include a height reference.",
+   "why": "IMG_2206 shows flowers over the wall but hides the foot and the junction with the next garden. Two reviews left this connection unresolved.",
+   "photoRequest": "north-pool-west-wall-end",
+   "status": "open",
+   "sources": [],
+   "features": [],
+   "tasks": [],
+   "state": "open",
+   "evidenceKind": "photo"
+  },
+  {
+   "id": "evidence-request:photo-north-pool-east-shower-foot",
+   "area": "north-pool",
+   "kind": "evidence-request",
+   "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.",
+   "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.",
+   "photoRequest": "north-pool-east-shower-foot",
+   "status": "open",
+   "sources": [],
+   "features": [],
+   "tasks": [],
+   "state": "open",
+   "evidenceKind": "photo"
+  },
+  {
    "id": "discrepancy:loira-outer-frontage",
    "area": "north-lanes",
    "kind": "model-discrepancy",
@@ -184891,6 +184951,16 @@
    "relation": "in-area"
   },
   {
+   "from": "photo-request:north-pool-west-wall-end",
+   "to": "area:north-pool",
+   "relation": "in-area"
+  },
+  {
+   "from": "photo-request:north-pool-east-shower-foot",
+   "to": "area:north-pool",
+   "relation": "in-area"
+  },
+  {
    "to": "area:dali",
    "relation": "in-area",
    "from": "path-route:dali"
@@ -207508,6 +207578,26 @@
   {
    "from": "evidence-request:photo-north-pool-gateway-patio-west",
    "to": "photo-request:north-pool-gateway-patio-west",
+   "relation": "requests-photo"
+  },
+  {
+   "from": "evidence-request:photo-north-pool-west-wall-end",
+   "to": "area:north-pool",
+   "relation": "in-area"
+  },
+  {
+   "from": "evidence-request:photo-north-pool-west-wall-end",
+   "to": "photo-request:north-pool-west-wall-end",
+   "relation": "requests-photo"
+  },
+  {
+   "from": "evidence-request:photo-north-pool-east-shower-foot",
+   "to": "area:north-pool",
+   "relation": "in-area"
+  },
+  {
+   "from": "evidence-request:photo-north-pool-east-shower-foot",
+   "to": "photo-request:north-pool-east-shower-foot",
    "relation": "requests-photo"
   },
   {
