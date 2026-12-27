@@ -1392,13 +1392,18 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
           *(1.-smoothstep(.65,.74,abs(northGrid.y)));
         float drift=vnoise2(northGrid*vec2(1.3,2.6)+3.1)-.5;
         float grit=(vnoise2(northGrid*37.)-.5)*resolved(.052);
-        float path=(1.-smoothstep(-.23,.24,northGrid.y+.34*drift))
-          *smoothstep(.48,4.65,garden+1.25*drift);
-        float retained=.47+(wear-.47)*(.25+.75*resolved(.10))
+        float east=1.-smoothstep(-.23,.24,northGrid.y+.34*drift);
+        float path=east*smoothstep(.48,4.65,garden+1.25*drift);
+        float detail=resolved(.10);
+        float retained=.47+(wear-.47)*(.25+.75*detail)
           +.16*grit+.13*grain+.16*drift+.12*(seed-.5);
         vec2 poolOffset=slab.uv-.5+vec2(.36*(seed-.5),.44*drift);
         float broken=smoothstep(.39,.59,retained+.045*path-.29*dot(poolOffset,poolOffset));
         float trace=(.26+.74*path)*(.09+.91*broken)*(1.-.71*rim);
+        // IMG_2974/3171: retain isolated darker interiors in the last
+        // few rows. Estimated 2.8 m fade, leaving dry edges and grout.
+        float patches=east*clamp(1.-.36*garden,0.,1.)*detail*(1.-rim);
+        trace+=.56*patches*broken*broken*(1.-trace);
         stain=mix(stain,trace,reach);
         joint*=1.+reach*(.34*grit+.17*drift-.13-.16*path);
         // Vary the red firing tone per slab, independently of the broad
@@ -1783,6 +1788,21 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float foot = westWear*(1.-smoothstep(.015,.16+.11*clump,abs(westDistance)));
       turf = mix(turf,vec3(.345,.278,.141)*(.91+.47*shoot+.32*tip),
         foot*smoothstep(.17,.72,dry+.39*clump+.15*shoot));
+      // IMG_2204/2206: the bare earth between o7 and o8 grades into
+      // dry, patchy grass. Provisional widths, reusing filtered turf
+      // detail. Fade out on the lawn side of the traced deck seam.
+      vec2 rootDelta = p-vec2(-178.87,26.50);
+      if (all(lessThan(abs(rootDelta-vec2(.36,-.155)),vec2(1.2,1.)))) {
+        vec2 span = vec2(.72,-.31);
+        float alongRoots = clamp(dot(rootDelta,span)/dot(span,span),0.,1.);
+        float radius = length(rootDelta-span*alongRoots);
+        float ragged = radius + .13*clump + .08*shoot + .035*tip;
+        float worn = (1.-smoothstep(.16,.60,ragged))*(1.-smoothstep(.26,.48,plan.g));
+        float strawEdge = smoothstep(.10,.36,ragged+.10*stems);
+        vec3 soil = mix(vec3(.116,.067,.038),vec3(.323,.238,.121),strawEdge);
+        soil *= max(.35,1.+.28*clump+.51*shoot+.56*tip+.71*fibre+.44*stems);
+        turf = mix(turf,soil,worn);
+      }
       c = mix(c,turf,gardenTurf);
       h = mix(h,.002+.003*clump+.003*shoot+.002*tip-.002*wear,gardenTurf);
     }

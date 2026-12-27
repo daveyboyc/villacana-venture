@@ -87,6 +87,11 @@ const views = {
 };
 // NORTH_SWEEP=1 adds two fixed-foot pans to the selected stills. These are
 // sparse wind samples, not frame-rate or continuous movement evidence.
+// Opt-in rotations preserve the original hero position, lighting and field of view.
+const detailAngles = {
+  H8root: { hero: "H8", yaw: 111, pitch: -17 },
+  H10floor: { hero: "H10", yaw: 330, pitch: -34 },
+};
 // Each pan gets its own exposure reset at the first mark only.
 const sweeps = {};
 if (process.env.NORTH_SWEEP === "1") {
@@ -129,19 +134,24 @@ if (process.env.NORTH_SWEEP === "1") {
       assert(selected.length, "No views selected");
       for (const id of selected) {
         const pan = sweeps[id];
-        assert(pan || Object.hasOwn(views, id));
-        const { jpeg, ...row } = await page.evaluate(async ({ id, pose, gate, near, junction, index, profile }) => {
+        const angle = Object.hasOwn(detailAngles, id) ? detailAngles[id] : undefined;
+        assert(pan || angle || Object.hasOwn(views, id));
+        const { jpeg, ...row } = await page.evaluate(async ({ id, angle, pose, gate, near, junction, index, profile }) => {
           const { findHero } = await import("/src/pilot/area.ts");
           const { G } = await import("/src/pilot/render/globals.ts");
           const { WALK, RAMP, GATE } = await import("/src/pilot/scene/site.ts");
           const { toWorld } = await import("/src/pilot/util/geom.ts");
           const { goHero, player, camera, pipeline, scene, store, world } = window.__pilot;
-          const h = findHero(near ? "H3" : junction ? "H12" : pose ? "H1" : id);
+          const h = findHero(near ? "H3" : junction ? "H12" : pose ? "H1" : (angle?.hero ?? id));
           if (!h) throw Error("Missing lighting reference for " + id);
           const fovs = { stair: 59, hedge: 46, patioLeaves: 44, yucca: 57, down2265: 74, gardenFit: 56, junction2800: 2 * Math.atan(800 / 1235) * 180 / Math.PI };
           camera.fov = fovs[id] ?? (near ? 62 : h.fov);
           camera.updateProjectionMatrix();
           if (!index) goHero(h);
+          if (angle) {
+            player.yaw = angle.yaw * Math.PI / 180;
+            player.pitch = angle.pitch * Math.PI / 180;
+          }
           if (pose) {
             const [a, c, yaw, pitch, eye = 1.62] = pose;
             const [x, z] = junction ? [a, c] : toWorld(gate ? GATE : near ? RAMP : WALK, a, c);
@@ -193,7 +203,7 @@ if (process.env.NORTH_SWEEP === "1") {
             xyz: camera.position.toArray(), yaw: player.yaw * 180 / Math.PI,
             pitch: player.pitch * 180 / Math.PI, fov: camera.fov,
             jpeg: gl.canvas.toDataURL("image/jpeg", 0.94).split(",")[1] };
-        }, { id, profile: process.env.FOLIAGE_STATS === "1", pose: pan?.pose ?? views[id], index: pan?.index, gate: Object.hasOwn(gateViews, id), near: Object.hasOwn(rampViews, id), junction: !!pan || Object.hasOwn(worldViews, id) });
+        }, { id, angle, profile: process.env.FOLIAGE_STATS === "1", pose: pan?.pose ?? views[id], index: pan?.index, gate: Object.hasOwn(gateViews, id), near: Object.hasOwn(rampViews, id), junction: !!pan || Object.hasOwn(worldViews, id) });
         assert.equal(row.time, time);
         assert.equal(row.quality, quality);
         assert.deepEqual(errors, []);

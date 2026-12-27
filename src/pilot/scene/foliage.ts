@@ -5560,13 +5560,19 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   {
     const roots = mulberry32(22042206);
     for (const [x,z] of poolFeet) {
-      // Flatten the soil towards the coping and bury its irregular rim.
+      // IMG_2206. The earth tails off into worn grass between the fans.
+      // Stretch the inner margins along the o7–o8 axis, keeping the side
+      // facing the coping narrow. The provisional crest is 18 mm high.
+      const inward = x===-178.87 ? 1 : -1;
       const soil = new THREE.SphereGeometry(1,12,3,0,Math.PI*2,0,Math.PI/2);
       const p = soil.getAttribute("position");
       for (let i=0; i<p.count; i++) {
-        const u=p.getX(i), v=p.getZ(i);
-        const r=1+.11*Math.sin(9*u+5*v+x)+.06*Math.cos(11*v-4*u);
-        p.setXYZ(i,.297*r*u,.042*p.getY(i)-.007,(v<0 ? .165 : .25)*r*v);
+        const u=p.getX(i), v=p.getZ(i), h=p.getY(i);
+        const ripple=.10*Math.sin(9*u+5*v+x)+.06*Math.cos(11*v-4*u);
+        const along=(u*inward>0 ? .335 : .224)*u*(1+ripple);
+        const across=(v<0 ? .157 : .216)*v*(1-ripple);
+        const lift=.023*h*h-.005+.035*ripple*(1-h);
+        p.setXYZ(i,.919*along+.395*across,lift,-.395*along+.919*across);
       }
       soil.computeVertexNormals();
       soil.translate(x,0,z);
@@ -5576,10 +5582,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       for (let j=0;j<18;j++) {
         const a=2.4*j+range(roots,-.18,.18);
         const age=j/17, radius=.045+.061*age;
-        const tone=new THREE.Color(.16,.21,.071).lerp(new THREE.Color(.49,.29,.134),age);
-        _p.set(x+radius*Math.sin(a),.014,z+radius*Math.cos(a));
-        _e.set(.07+.54*age*age,a,range(roots,-.24,.24),"YXZ");
-        _s.set(range(roots,.39,.61),(.49-.35*age)*range(roots,.86,1.15),.27);
+        const tone=new THREE.Color(.16,.21,.071).lerp(new THREE.Color(.58,.36,.18),age);
+        _p.set(x+radius*Math.sin(a),.005,z+radius*Math.cos(a));
+        const peel=.06+age*age*(.93+.37*Math.sin(3*a));
+        _e.set(peel,a,range(roots,-.42,.42),"YXZ");
+        _s.set(range(roots,.32,.60),(.49-.35*age)*range(roots,.79,1.18),.24);
+        // Keep the short dry remnants on o8 clear of the coping in gusts.
+        if (inward<0) _s.multiplyScalar(1+.39*Math.min(0,Math.cos(a)));
         bladeS.add(_m.compose(_p,_q.setFromEuler(_e),_s),tone.multiplyScalar(range(roots,.62,1.23)));
       }
     }
