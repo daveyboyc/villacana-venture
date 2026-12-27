@@ -123,3 +123,6 @@ node docs/coverage/areas/seaward-lanes/probe.cjs --check
 ~~~
 
 The last command works alone on the saved evidence. It checks local source digests, counts, stop and retreat, image checksums and camera alignment. When the generated D file is present it also reconciles all 2,449 record IDs and both directions of each edge against the captured variant. It deliberately rejects an incomplete capture set. Movement traces use the real Player integrator with synthetic forward input. The matched images are desktop Chromium. Neither emulated touch nor desktop establishes phone performance.
+
+
+[Independent photo and browser review](independent/README.md)

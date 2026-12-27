@@ -16,6 +16,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 - [#554 · Combined coverage report](reviews/coverage-554/README.md) — Use the [audit command](coverage/report/README.md) for #555–567 and reconcile in #568 before construction.
 
+- [#555 · Silvia, Patricia, Jorge, Teodoro and Guillermo](coverage/areas/seaward-lanes/README.md) — Silvia stops about 0.90 m short of the mapped Patricia axis. The return works. Guillermo also has an unresolved lower approach.
+
 ## Being worked on
 
 | Piece | Area | Where | State |
