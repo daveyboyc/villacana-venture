@@ -6,7 +6,7 @@
     "kerb": 10,
     "enclosure": 23,
     "gap": 33,
-    "context": 120
+    "context": 121
   },
   "records": [
     {
@@ -5624,6 +5624,41 @@
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
+      "id": "raised_terraces.json:north-pool-gateway-west-bed",
+      "name": "Elena gateway · western hedge continuation",
+      "kind": "context",
+      "points": [
+        [
+          -172.67,
+          29.07
+        ],
+        [
+          -174.53,
+          30.25
+        ],
+        [
+          -173.85,
+          31.32
+        ],
+        [
+          -171.99,
+          30.14
+        ]
+      ],
+      "closed": true,
+      "areas": [
+        "north-pool"
+      ],
+      "evidence": [
+        "IMG_3167.jpg",
+        "IMG_2207.jpg"
+      ],
+      "confidence": "inferred",
+      "placement": "unreviewed",
+      "basis": "Model group context, not a traced wall axis or quantity. IMG_3167 shows hedge and low wall beyond the second stair. Length and depth are provisional from the shutter span. No western closure is established.",
+      "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
+    },
+    {
       "id": "picasso_service_frontage.json:picasso-bin-yard",
       "name": "Bin store: walled bin yard at the car park's south-east corner (DEPOSITO BASURA), open to the street through a green sliding door",
       "kind": "context",
@@ -8600,7 +8635,7 @@
       ],
       "confidence": "estimated",
       "placement": "unreviewed",
-      "basis": "Model group context, not a traced wall axis or quantity. The climber is clear in IMG_3170 and IMG_3167; spread and height by eye, drawn leafier than the bare winter plant.",
+      "basis": "Model group context, not a traced wall axis or quantity. The climber is clear in IMG_3170 and IMG_3167; the woody fan, hanging bracts and winter leaf density above the door are estimated.",
       "levelState": "Resolve individual wall runs, openings, floor and wall-top datums from this group before estimating."
     },
     {
@@ -10123,7 +10158,7 @@
       ],
       "confidence": "gap",
       "placement": "unreviewed",
-      "basis": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; only the plain one-storey block is modelled.",
+      "basis": "A tiled wooden balcony with three arched shuttered doors over a row of arched openings and a second parasol; Afterlight models the gallery on the registry edge. Its depth, canopy and door dimensions are estimated. The second parasol and hidden return are unresolved.",
       "levelState": "Evidence required before tracing or levelling."
     }
   ]
