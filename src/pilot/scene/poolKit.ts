@@ -14,6 +14,37 @@ export interface PoolBuild {
   obstacles: { x: number; z: number; r: number }[];
 }
 
+// IMG_2204/2205: narrow cream arris above the dark mosaic, warmer
+// stone on the apron. Wetting, mineral flecks and joint width are
+// provisional. Follow the rolled profile rather than the camera.
+function northCoping() {
+  return pilotMaterial({
+    key: "north-pool-coping",
+    surface: /* glsl */ `
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  vec2 p = wp.xz - vec2(-176.66,20.09);
+  float fw = max(.0005,length(fwidth(wp)));
+  float wash = vnoise2(p*5.3);
+  float grain = (vnoise2(p*68.+wash)-.5)*(1.-smoothstep(.005,.016,fw));
+  float pit = smoothstep(.26,.47,grain);
+  // The deck-side slope runs from +30 mm down to +2 mm. Keep
+  // its thin bedding line off the pool-facing bevel.
+  float top = smoothstep(.65,.92,wn.y);
+  float seat = top*(1.-smoothstep(.002,.005+.2*fw,wp.y))*min(1.,.012/fw);
+  float damp = (1.-top)*(1.-smoothstep(-.013,.012,wp.y+.006*(wash-.5)));
+  float crest = smoothstep(.016,.03,wp.y);
+  vec3 cream = mix(vec3(.90,.835,.715),vec3(.76,.635,.476),.59*wash);
+  s.albedo = cream*(1.+.065*crest+.13*grain-.16*pit-.21*seat);
+  s.albedo *= mix(vec3(1.),vec3(.66,.76,.82),damp);
+  s.rough = .62+.09*pit-.22*damp-.08*crest;
+  s.ao = 1.-.39*damp-.15*seat;
+  s.height = .0005*grain-.00065*pit-.0006*seat;
+  return s;
+}`,
+  });
+}
+
 /** Shared edge vertices avoid gaps around the lobes. The narrow rolled lip
  * sits over the inlaid cream border in the ground material. */
 function basin(group: THREE.Group, plan: PoolPlan, M: Mats) {
@@ -41,7 +72,7 @@ function basin(group: THREE.Group, plan: PoolPlan, M: Mats) {
     arc = end;
   }
   for (const [builder, material, id] of [
-    [wall,M.poolTile,"mosaic"], [lip,M.coping,"coping"], [surface,water(plan),"water"],
+    [wall,M.poolTile,"mosaic"], [lip,name === "north" ? northCoping() : M.coping,"coping"], [surface,water(plan),"water"],
   ] as const) {
     const mesh = new THREE.Mesh(builder.build(),material);
     mesh.name = name + "-" + id;

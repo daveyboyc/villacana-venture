@@ -1368,11 +1368,16 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float edge=slab.edge+.006*tooth+.004*(vnoise2(tileP*23.)-.5);
       float aa=max(.001,.54*g_fw);
       float mortar=(1.-smoothstep(.009-aa,.013+aa,edge))*resolved(.084);
+      float jointDetail=resolved(.052);
       if (gateRun) {
         // The longitudinal joints remain distinct when the transverse
         // joints recede. Filter each estimated 22 mm stripe separately.
         vec2 dist=min(slab.uv,1.-slab.uv)*pitch;
-        float halfJoint=.011+slab.edge-edge;
+        // IMG_2974/3172. Mortar runs a little farther into worn corners.
+        // Estimated 0–5 mm loss over the last 40 mm of each clay edge.
+        float cornerWear=(1.-smoothstep(.012,.052,max(dist.x,dist.y)))
+          *(.003-.004*tooth)*jointDetail;
+        float halfJoint=.011+slab.edge-edge+cornerWear;
         vec2 cover=clamp(min(vec2(2.*halfJoint),.5*northPixel+halfJoint-dist)/northPixel,0.,1.);
         cover=mix(cover,vec2(2.*halfJoint/pitch),smoothstep(.25*pitch,.65*pitch,northPixel));
         mortar=mix(mortar,1.-(1.-cover.x)*(1.-cover.y),1.-smoothstep(8.1,8.75,garden));
@@ -1391,7 +1396,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
         float reach=smoothstep(-.14,.20,garden)*(1.-smoothstep(8.05,8.75,garden))
           *(1.-smoothstep(.65,.74,abs(northGrid.y)));
         float drift=vnoise2(northGrid*vec2(1.3,2.6)+3.1)-.5;
-        float grit=(vnoise2(northGrid*37.)-.5)*resolved(.052);
+        float grit=(vnoise2(northGrid*37.)-.5)*jointDetail;
         float east=1.-smoothstep(-.23,.24,northGrid.y+.34*drift);
         float path=east*smoothstep(.48,4.65,garden+1.25*drift);
         float detail=resolved(.10);
@@ -1406,6 +1411,11 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
         trace+=.56*patches*broken*broken*(1.-trace);
         stain=mix(stain,trace,reach);
         joint*=1.+reach*(.34*grit+.17*drift-.13-.16*path);
+        // IMG_2974 and 3171. Broken grey deposits hug the clay lip,
+        // leaving the centre of the pale joint exposed. Fade at distance.
+        float deposit=smoothstep(.02,.36,grit+.34*drift+.27*tooth);
+        float lip=1.-smoothstep(.002,.010,abs(edge-.011));
+        joint*=1.-.42*reach*jointDetail*lip*deposit;
         // Vary the red firing tone per slab, independently of the broad
         // light/dark mix above. Reuse the seed and filtered grit.
         vec3 kiln=vec3(-.12,-.072,-.028)+vec3(.19,.115,.055)*(seed-.5);
@@ -1765,20 +1775,20 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       // Use projected blade spacing across each axis so angled views
       // retain fine detail along the nearer axis without distance crawl.
       float pump = 1.-smoothstep(1.6,3.4,length(field));
-      // IMG_2205: close-cut straw and green blades beside the pump.
-      // Cross two compact tufts to avoid long rows at grazing angles.
-      // Spacing and colour are provisional. Use
-      // the same periods for the pixel filter and the blade pattern.
-      vec4 a = pump>0. ? vec4(91.,48.,34.,84.) : vec4(103.,26.,38.,48.);
-      vec4 b = pump>0. ? vec4(62.,65.,58.,107.) : vec4(42.,59.,27.,115.);
+      // IMG_3169 and IMG_2205. Compact green tips and pale clippings.
+      // Provisional 4–9 mm spacing. Cross two scales with independent
+      // offsets and fade the finer one first as the footprint widens.
+      vec4 a = pump>0. ? vec4(186.,69.,96.,136.) : vec4(103.,26.,38.,48.);
+      vec4 b = pump>0. ? vec4(93.,107.,73.,136.) : vec4(42.,59.,27.,115.);
+      vec2 fade = pump>0. ? vec2(.43,.87) : vec2(.54,1.1);
       float across = (vnoise2(mat2(a.x,a.y,-a.z,a.w)*field+shoot)-.5)
-        *(1.-smoothstep(.54,1.1,max(dot(a.xz,tuftPixel),dot(a.yw,tuftPixel))));
-      float along = (vnoise2(mat2(b.x,-b.y,b.z,b.w)*field+shoot)-.5)
-        *(1.-smoothstep(.54,1.1,max(dot(b.xz,tuftPixel),dot(b.yw,tuftPixel))));
+        *(1.-smoothstep(fade.x,fade.y,max(dot(a.xz,tuftPixel),dot(a.yw,tuftPixel))));
+      float along = (vnoise2(mat2(b.x,-b.y,b.z,b.w)*field+(pump>0. ? clump : shoot))-.5)
+        *(1.-smoothstep(fade.x,fade.y,max(dot(b.xz,tuftPixel),dot(b.yw,tuftPixel))));
       float stems = .64*across+.56*along;
-      vec3 cut = mix(vec3(.138,.184,.075),vec3(.335,.29,.148),
-        clamp(.15+straw+.53*stems+.42*wear,0.,1.));
-      cut *= max(.29,1.+.16*clump+.26*shoot+.49*tip+.62*fibre+1.09*stems);
+      vec3 cut = mix(vec3(.123,.181,.072),vec3(.334,.296,.156),
+        clamp(.13+straw+.61*stems+.42*wear,0.,1.));
+      cut *= max(.32,1.+.19*clump+.28*shoot+.37*tip+.39*fibre+1.26*stems);
       turf = mix(turf,cut,pump);
       // IMG_2206. Resolve short crossed tufts on the western crescent.
       // Retain broad colour variation at grazing angles.
