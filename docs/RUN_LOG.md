@@ -54,6 +54,15 @@ From run 1 (25 December 2026):
 Pass 22 incorporated the #528 garden and rebuilt the timber gallery, shade, low-sun response, pollard and flowering return. The second review accepted those changes in golden and midday light. Full Elena parity remains open. The separate eastern shower estimate passed the deck checks but lacked a verified placement packet. It was excluded. New photo requests cover the shower and west wall end.
 
 All eight active GitHub checks passed on the scene revision. The local layout run twice exceeded the wait for reference pins at the coastal gate. A local combination with the newer #523 patio compiled and matched both route traces. That patio remains separate. No release or merge.
+### 27 December 2026 · South upper window (middle pool)
+
+- **Scope** — [#534](https://github.com/daveyboyc/villacana-venture/pull/534) followed #529 on `fef2389`. The six saved notes through `493929e2` were unchanged. No other claim covered the MP1 frontage.
+- **Evidence** — [December 2020 photo and matching before/after cameras](reviews/mp1-south-window/README.md). Two glazed leaves beneath an arch. The live path view reproduced the plaster triangle. The left approach was obscured by a tree.
+- **Change** — The balcony cut made two wall faces. Both used every opening and fitting. Restrict each cut, recess and fitting to its own face. The four unsplit fronts still produce identical buffers. No mapped position or feature dimensions changed.
+- **Independent review** — Approved `e3d4728` in round one for the rendering fix. The verifier confirmed all 17 openings, six lamps and a solid seam. Placement remains unapproved.
+- **Checks** — The new ray test failed against the old plaster at u=7.27 m and passed after the fix. MP1 passed 1,143 samples. Typecheck, production build, reference check, source, scene and placement gates passed after refreshing generated context hashes. See the PR for final layout and walk results.
+- **Timing** — Claimed at 08:57 UTC. Review reached approval at 09:07. Software rendering took longest.
+- **Open** — The glass is darker than the photo and the pointed trim below the sill is missing. Check the west door and capped corner strip next if unclaimed.
 
 ### 27 December 2026 · West steps patrol (middle pool)
 

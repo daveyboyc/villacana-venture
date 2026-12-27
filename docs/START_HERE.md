@@ -64,7 +64,7 @@ This guide incorporates findings from the [unmerged handover at 1ebcf663](https:
 
 ## Middle pool west steps patrol
 
-[Run #529](reviews/mp1-west-patrol/README.md) followed up the historical failure below. Expect 1,143 samples with the revised diagnostic. The [south upper window](STATUS.md#middle-pool-follow-ups) remains a separate visual check if unclaimed.
+[Run #529](reviews/mp1-west-patrol/README.md) followed up the historical failure below. Expect 1,143 samples with the revised diagnostic. The [south upper window](reviews/mp1-south-window/README.md) was checked in #534. See [remaining follow-ups](STATUS.md#middle-pool-follow-ups) before claiming another piece.
 
 On clean main at `716f5f3d`, the extra [MP1 route probe](../scripts/pilot_MP1_route.cjs) failed across a run of **905 samples**. This probe runs separately from the seven automated Afterlight walks. Compare [west steps](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP1) and [reverse](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP1R) with IMG_2331, IMG_2332, IMG_2713 and the level survey. Use IMG_2333 and IMG_2248 for the separate Eva flight.
 
