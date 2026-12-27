@@ -51,7 +51,7 @@ export const HEROES: HeroCam[] = [
   { id: "H3", label: "Junction", photo: "IMG_2540", x: -146.3, z: 53.25, yaw: 239, pitch: 0, fov: 62, ev: 0.2, note: "Elena/Cervantes junction, looking west along Cervantes" },
   { id: "H4", label: "Calle Miguel", photo: "IMG_2541", x: -170.18, z: 70.26, yaw: 162, pitch: -5, fov: 62, ev: 0.45, note: "Inside the Calle Miguel covered passage" },
   { id: "H5", label: "Calle Miguel arch", photo: "IMG_2544", x: -168.75, z: 74.6, yaw: 342, pitch: 2, fov: 62, sunEl: 29, sunAz: 12, ev: 0.25, shafts: 2.0, glare: [0.385, 0.5, 0.6], note: "Looking back north through the Calle Miguel arch" },
-  { id: "H6", label: "Elena north", photo: "IMG_2974", x: -152.5, z: 40.9, yaw: 330, pitch: 0, fov: 62, note: "Calle Elena from the walkway mouth toward the north pool" },
+  { id: "H6", label: "Elena north", photo: "IMG_2974", x: -153.77, z: 38.905, yaw: 325, pitch: -8, fov: 67, note: "Calle Elena from the walkway mouth toward the north pool" },
   { id: "H7", label: "Grille", photo: "IMG_2461", x: -149.75, z: 43.65, yaw: 238, pitch: -2, fov: 62, note: "Green twisted-iron grille and shutters at hand distance" },
   { id: "H8", label: "North pool", photo: "IMG_2204", x: -183.1, z: 24.6, yaw: 78, pitch: -7, fov: 62, sunEl: 15, sunAz: 215, warm: 0.28, ev: -0.1, note: "North pool from the west deck: open water, stone coping and sunlit houses beyond" },
   { id: "H9", label: "Elena doorways", photo: "IMG_2537", x: -158.10, z: 42.68, yaw: 330.29, pitch: -13, fov: 62, shafts: 0.32, ev: 0.45, note: "Across the hallway from one recessed entrance to its opposite" },
