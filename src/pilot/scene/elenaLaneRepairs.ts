@@ -12,9 +12,9 @@ import type { Builders } from "./architecture";
 const { grilleStation, lantern, shoulderStations } = fittings;
 // IMG_2974/2806. The first cage is directly behind the wall light.
 // Here the pilot's gate return is at lane offset ~1.62, in front of
-// the registry wall. Fit the bars to the trough lip (~1.05) rather
-// than burying the shutter. Only this projection is provisional.
-const gateShift = -.56;
+// the registry wall. Keep the shutter in front of that return and
+// leave soil between the sill and trough lip. Projection estimated.
+const gateShift = -.36;
 const grilleBays = [
   { centre: shoulderStations[0], shift: gateShift },
   { centre: shoulderStations[1], shift: 0 },
