@@ -2824,16 +2824,22 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
 
     // Young upright spears open into a broad fan and finally a skirt
     // below each fork. The two agaves have shorter, cupped blue blades.
-    const rosette = (p: THREE.Vector3, size: number, count: number, agave = false) => {
+    const rosette = (base: THREE.Vector3 | THREE.CatmullRomCurve3, size: number) => {
+      const agave = base instanceof THREE.Vector3;
+      const shoot = !agave && size < .6;
+      const count = agave ? 34 : shoot ? 44 : 198;
+      const drop = agave ? .12 * size : .39 * size / base.getLength();
       const phase = leaves() * 2 * Math.PI;
       for (let i = 0; i < count; i++) {
         const age = i / count;
-        const tilt = (agave ? 1.83 : 2.72) * age + range(leaves, -.07, .10);
-        const len = size * range(leaves, .82, 1.1) * (.77 + .23 * Math.sin(age * Math.PI));
+        const tilt = (agave ? 1.83 : shoot ? 1.18 : 2.85) * age + range(leaves, -.07, .10);
+        const len = size * range(leaves, .82, 1.1) * (.79 + .21 * Math.sin(age * Math.PI));
         const pose = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(
           -tilt, phase + 2.4 * i + leaves() * .15, range(leaves, -.19, .19), "YXZ"));
         pose.scale(new THREE.Vector3(len * (agave ? .34 : .091), len, len));
-        pose.setPosition(p.x, p.y - age * size * (agave ? .12 : .36), p.z);
+        // Attach old leaves lower down the leaning stem.
+        const p = agave ? base.clone().setY(base.y - age * drop) : base.getPointAt(1 - age * drop);
+        pose.setPosition(p);
         const tone = agave ? new THREE.Color(.17, .30, .243) : new THREE.Color(.111, .195, .047);
         tone.multiplyScalar(range(leaves, .72, 1.23) * (1.08 - .55 * age));
         swords.add(pose, tone);
@@ -2848,7 +2854,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const [u,v] = toLocal(WALK, ...toWorld(bed,a,c));
         return [u,v,y,r];
       }), trunks);
-      rosette(stem.getPoint(1), size, size < .6 ? 24 : 170);
+      rosette(stem, size);
     };
     cane([[0,0,-.1,.18],[0,.10,.55,.18],[.05,.01,1.52,.15],[.14,-.51,2.68,.12],
       [.16,-.74,3.65,.084]], 1.07);
@@ -2863,7 +2869,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     for (const [a,c,h,size] of [[-.91,.89,.40,.56],[-.12,1.80,.33,.48]]) {
       const [x,z] = toWorld(bed,a,c);
       trunk(x,0,z,x,h,z,.086,.06);
-      rosette(new THREE.Vector3(x,h,z),size,34,true);
+      rosette(new THREE.Vector3(x,h,z),size);
     }
 
     // Lantana runs right down to the grass. Overlap low irregular
@@ -2878,7 +2884,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const y = r * .82;
       foliageMass(x,y,z,r,.95);
       mounds.push(new THREE.SphereGeometry(1,12,6).scale(r,.048,r).translate(x,0,z));
-      for (let i = 0; i < 3800 * r * r * D; i++) {
+      for (let i = 0; i < 4300 * r * r * (.6 + .4 * D); i++) {
         const u = range(flowers,-.82,1), yaw = flowers() * 2 * Math.PI;
         const rr = r * Math.sqrt(1 - u * u);
         const px = x + rr * Math.sin(yaw), pz = z + rr * Math.cos(yaw);
@@ -2887,16 +2893,18 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const tilt = Math.acos(u);
         place(hedgeS,px,py,pz,tilt + range(flowers,-.64,.64),yaw,flowers()*6,
           range(flowers,.053,.098),green(flowers,1));
-        if (u < -.22 || flowers() > .095) continue;
+        if (u < -.22 || flowers() > .116) continue;
         const head = new THREE.Vector3(px,py,pz);
         head.y += .046;
         head.x += .045 * Math.sin(yaw);
         head.z += .045 * Math.cos(yaw);
+        trunk(x + .87 * (px-x),y + .87 * (py-y),z + .87 * (pz-z),
+          head.x,head.y,head.z,.0028,.0016);
         for (let k = 0; k < 7; k++) {
           const radius = k ? .017 : 0;
-          const tone = new THREE.Color(.74,range(flowers,.11,.35),range(flowers,.50,.78));
+          const tone = new THREE.Color(.90,range(flowers,.19,.45),range(flowers,.61,.85));
           place(flowerS,head.x+radius*Math.cos(k),head.y+(k ? 0 : .007),head.z+radius*Math.sin(k),
-            tilt * .61,yaw,flowers() * .47,.012,tone);
+            tilt * .61,yaw,flowers() * .47,.014,tone);
         }
       }
     }
