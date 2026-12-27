@@ -2,6 +2,12 @@
 
 [Draft #530](https://github.com/daveyboyc/villacana-venture/pull/530) · [North patios](https://daveyboyc.github.io/villacana-venture/pr-530/afterlight?cam=NP1&t=golden) · [West stair](https://daveyboyc.github.io/villacana-venture/pr-530/afterlight?cam=NP4&t=midday)
 
+## Gateway integration
+
+The integrated scene at `194680d6` incorporates the gallery and terrace from [#523](../afterlight-gateway-patio/README.md) after they landed on main at 786105c9. The earlier comparison pictures below predate that integration. The current build keeps the patio facade exclusions, west planter return, canopy and hedge collision pins, along with the #528 garden and #534 middle pool fittings. A local combination with the same geometry matched the normal and slow route traces. The branch orders two planting exclusions differently. The soil check reported no exposed gaps and the gallery, dining boards, handrail and canopy checks passed.
+
+[Final planting and shade review](pass25-follow-up.md) covers both lighting presets and sampled walking views before the gateway integration. It grants no approval for the entire area.
+
 ## Passes 23 to 25
 
 The [full-size courtyard photograph](../../../reference/photos/07-north-pool-whole-courtyard-looking-north.jpg) shows two pale lanterns under the blue shade, two overlapping yellow-green crowns on the left, a taller one beside the alley and distinct flowering branches. IMG_2206 gives a second view of the terrace. IMG_3167 shows the two shower heads diverging above the fixed posts.
@@ -21,7 +27,7 @@ Each row holds the camera and light fixed. The detail has a 29° field of view f
 - **24, planting trial.** Independent review identified dark spherical clumps and straight spokes under the flowers. Replacing the upper cores with forked canes and individual leaves preserves the asymmetric silhouettes. The lowest sampled branch and foliage geometry is at 3.708 m above the pool datum, clear of the 3.63 m cassette.
 - **25, 73dd0d53.** Along the blue valance in photograph 07 the green channel shows about 37 repeats in a 239-pixel strip. The lower edge has about 15 scallops across the front. The model estimates an 87 mm repeat, 16% pale thread coverage and 30 mm vertical variation within the old hem depth. Filtering over the pixel footprint keeps the stripes from alternating sharply at a distance.
 
-The local test combining pass 23 with the separate #523 patio at 57d60c23 passed TypeScript and matched both route traces. The patio is excluded from this draft. The shade and planting changes use the existing terrace and introduce no new obstacles. The western threshold, wall junction, depth of the alley and eastern shower remain unverified. The glass barrier is excluded by the handover.
+The local test combining pass 23 with the separate #523 patio at 57d60c23 passed TypeScript and matched both route traces. Those renders preceded the gateway integration above. The shade and planting changes use the existing terrace and introduce no new obstacles. The western threshold, wall junction, depth of the alley and eastern shower remain unverified. The glass barrier is excluded by the handover.
 
 ### Independent verdict
 
@@ -31,7 +37,7 @@ Hold the draft. The next lighting comparison should show how the branches and aw
 
 ## How to compare
 
-Each row uses the same camera, 360 × 480 performance settings and time of day. The photographs are elevated inventory references. Their perspective differs from the walking views. The baseline is `19d7c191` with the gateway and ring fixes from #526. Pass 21 is the scoped port at `a44b6f73`. Pass 22 is `171df44a`, including the [gateway garden from #528](../afterlight-north-garden/README.md). The gate row shows that separate change too. The old west-south station failed the baseline walkability check, so the comparison there begins with pass 21. The #523 raised patio is separate.
+Each row uses the same camera, 360 × 480 performance settings and time of day. The photographs are elevated inventory references. Their perspective differs from the walking views. The baseline is `19d7c191` with the gateway and ring fixes from #526. Pass 21 is the scoped port at `a44b6f73`. Pass 22 is `171df44a`, including the [gateway garden from #528](../afterlight-north-garden/README.md). The gate row shows that separate change too. The old west-south station failed the baseline walkability check, so the comparison there begins with pass 21. The #523 raised patio was still separate at pass 22.
 
 ## Golden
 
@@ -80,7 +86,7 @@ The first independent review rejected the full perimeter. It identified the inco
 
 Keep the draft open. The wall end and hidden patio geometry are parked pending overlapping views. The west tree still needs its leaning silhouette and the alley needs its visible continuation. [Photo requests](../../../data/photo_requests.json) include the western wall, north row, stair, shower, gateway patio and Dalí approach.
 
-The separate #523 patio was tested locally with its updated source at d361b20d and its terrace data. After reconciling the facade and planting conditions, TypeScript passed and both simulated traces matched the candidate. This test did not establish the patio's appearance or change the draft.
+The separate #523 patio was tested locally with its updated source at d361b20d and its terrace data. After reconciling the facade and planting conditions, TypeScript passed and both simulated traces matched the candidate. This early test did not establish the patio’s appearance.
 
 ## Repeat the route
 
