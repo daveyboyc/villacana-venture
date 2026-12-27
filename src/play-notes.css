@@ -457,6 +457,7 @@ button.pn-primary {
 
 .pn-panel-toolbar {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 12px;
 }
@@ -795,10 +796,6 @@ button.pn-primary {
   .pn-note-actions button,
   .pn-note-link {
     min-height: 44px;
-  }
-
-  .pn-panel-toolbar {
-    flex-wrap: wrap;
   }
 
   .pn-gh-row {
