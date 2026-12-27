@@ -53,9 +53,18 @@ From run 1 (25 December 2026):
 - **Evidence** — [Paired views and reproduction](reviews/mp1-west-patrol/README.md). IMG_2331, 2332 and 2713 show the fork by the planter. IMG_2333 and 2248 distinguish the Eva flight and upper lane. Neither flight has surveyed tread stations.
 - **Change** — The old 905-sample probe reported 393 failures. Check the north plan's risers, planter clearance, adjacent clear line, Eva stone noses and bank profiles. The first bank revision incorrectly started the north junction at deck level. Check its separate rise and retain the original coordinates.
 - **Independent review** — Approved `474130c` for patrol only in round one. Both directions, low corners and 155 additional ray checks supported the result. A temporary negative control caught all 34 incorrect guard expectations, six omitted Eva hits and 20 altered bank heights. Finish remains below Elena.
-- **Checks** — 1,143 samples passed with a maximum 5 mm gap. Typecheck, build, references (687, zero problems), placement, source (six known failures), scene (no new or worse faults) and all seven walks in CI passed. The first sparse checkout lacked old photo evidence. Restoring the files cleared the failures. Local layout twice hit the 90 s reference-pin wait under software rendering. See the PR for the extended-timeout rerun and final checks.
+- **Checks** — 1,143 samples passed with a maximum 5 mm gap. Typecheck, build, references (687, zero problems), placement, source (six known failures), scene (no new or worse faults) and all seven walks in CI passed. The first sparse checkout lacked old photo evidence. Restoring the files cleared the failures. Local layout twice hit the 90 s reference-pin wait under software rendering. Layout passed with a 480 s local wait and unchanged assertions. The concurrent local joins walk reached 900 s. See the PR for the isolated retry and final checks.
 - **Timing** — Claimed at 05:51 UTC. The independent review took until about 06:05. Software rendering and browser walks took longest.
 - **Open** — Keep `middle-pool-sw-steps-position` open. Revisit the bank seams, exposed soil and tread finishes in a separate visual piece. Check the south upper window next if unclaimed.
+
+### 27 December 2026 · North garden at the Calle Elena fork
+
+- **Request** — Restore the missing garden light, slatted bin and planted yucca bed, findings C and D. See [#528 with photos and matched views](reviews/afterlight-north-garden/README.md).
+- **Evidence** — IMG_2363, 3169, 3170, 2205 and 2207. The model supplies the east bollard and o13 trunk anchors. Offsets, dimensions and the arrangement of planting are estimated.
+- **Independent review** — The bed and bin read clearly. The first bollard foot crossed onto the visible stone by 6 cm. The second pass leaves 10 cm of grass clear. The reviewer also found no access change in 10,878 positions.
+- **Checks** — Build, placement and four robot tests passed. The new regression detected all three omissions on main. The updated scene passes all 183 lane samples and preserves the 56,000 surrounding access samples. None of ten longer lifebuoy returns or forty short approaches clipped.
+- **Time** — About twelve minutes through the second render. Simultaneous shader compilation delayed the robot and the first layout test timed out on the Cervantes view. Recheck that view separately.
+- **Follow-up** — The light stays unlit. The utility cover seen nearby in IMG_2363 has no matching anchor here. Leave it for separate review, along with the showers and meter alerts.
 
 ### 26 December 2026 · Golden-hour gate and lifebuoy clearance (Calle Elena to north pool)
 

@@ -9,6 +9,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 | Piece | Area | Where | State |
 |---|---|---|---|
 | [West steps patrol](reviews/mp1-west-patrol/README.md) | middle-pool | #529 | Diagnostic only. 1,143 samples in both directions and across the bank. Exact step stations and bank profile remain estimates. |
+| North garden bollard, slatted bin and planting around the yuccas | north-pool | [#528](reviews/afterlight-north-garden/README.md) | Second pass puts the post fully on the grass. All 56,000 access samples unchanged. Planting and fitting offsets estimated. Raised patio separate in #523. |
 | Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Merged 26 December. Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
 | Pintor Picasso and the car park in Afterlight | picasso | #516, #519 | Merged 26 December including fixes to the long wall, hedge planter, drain and office sign. Planting estimated by eye |
@@ -26,7 +27,7 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 ## Next
 
-1. Check new notes, branches and draft claims first. Note 3 belongs to #523. Check note 6 against #523 and #528 (north garden) before picking any work near the tunnel.
+1. Check new notes, branches and draft claims first. Note 3 belongs to #523. Check note 6 against #523 and the merged #528 (north garden) before picking any work near the tunnel.
 2. If middle pool is free, reproduce one of the faults below. Start with the south window. The west steps probe is covered by #529.
 3. Otherwise follow the first unfinished, unclaimed area in [the standard](ELENA_STANDARD.md) under [the workflow](WORKFLOW.md).
 
