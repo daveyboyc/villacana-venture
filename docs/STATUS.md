@@ -8,8 +8,9 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 | Piece | Area | Where | State |
 |---|---|---|---|
+| [West steps patrol](reviews/mp1-west-patrol/README.md) | middle-pool | #529 | Diagnostic only. 1,143 samples in both directions and across the bank. Exact step stations and bank profile remain estimates. |
 | North garden bollard, slatted bin and planting around the yuccas | north-pool | [#528](reviews/afterlight-north-garden/README.md) | Second pass puts the post fully on the grass. All 56,000 access samples unchanged. Planting and fitting offsets estimated. Raised patio separate in #523. |
-| Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
+| Golden-hour light at the Elena gate and camera clearance at the north pool lifebuoys | elena, north-pool | [#526](reviews/afterlight-elena-return/README.md) | Merged 26 December. Second lighting pass after a wider gate check. All 10 return walks clear, with no ring crossings. |
 | Elena tunnel in the 3D model | elena | #509 | Merged 26 December; approved for appearance and structure, positions not proven |
 | Pintor Picasso and the car park in Afterlight | picasso | #516, #519 | Merged 26 December including fixes to the long wall, hedge planter, drain and office sign. Planting estimated by eye |
 | House fronts traced from the photos, in Afterlight | south-pool | #525 | Draft, conflicts with main. North row and cactus confidence need another independent check |
@@ -26,8 +27,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 ## Next
 
-1. Check new notes, branches and draft claims first. Note 3 belongs to #523. Check note 6 against #523 and #526 before picking any work near the tunnel.
-2. If middle pool is free, reproduce one of the faults below. Start with the south window for visual work or the west steps for a patrol investigation.
+1. Check new notes, branches and draft claims first. Note 3 belongs to #523. Check note 6 against #523 and the merged #528 (north garden) before picking any work near the tunnel.
+2. If middle pool is free, reproduce one of the faults below. Start with the south window. The west steps probe is covered by #529.
 3. Otherwise follow the first unfinished, unclaimed area in [the standard](ELENA_STANDARD.md) under [the workflow](WORKFLOW.md).
 
 ## Middle pool follow-ups
@@ -42,7 +43,6 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 | North gate paving and wall taper | H15 near (−138.4, 82.6), IMG_2331 and IMG_2714. Compare `data/ground_plan_middle_pool.json` and `data/raised_terraces.json` |
 | North path end, bare strips and two plants | Around (−126, 82) to (−119, 83.5). Compare IMG_2505 and IMG_2679 |
 | Remaining inventory | Check the glass pool fence, north-west gate wall and hedge, bollard light, bin and north house fronts against current photos |
-| [West steps patrol probe](START_HERE.md#a-reproducible-investigation-if-middle-pool-is-free) | Reproduced on `716f5f3d`. Separate the height discrepancy from the missed surface ray |
 
 **Reference data warning.** On `716f5f3d`, `python3 scripts/test_photo_coverage.py` reports 55 requests in the public copy versus 82 in the request list. It also flags stale inputs. Check current requests and source photos directly.
 
