@@ -1,6 +1,6 @@
 # Resort coverage audit
 
-Candidate `c120b6330406b9d9129da6f5128b1926fc1dc49e` · Input validation passed.
+Candidate `8c23a3030009cb83d28ae11729cf14851f852db8` · Input validation passed.
 Base inventory · two crossed banana cards.
 Review fingerprint `a05f7019a58f872d64aa57e796985b82ad659f40f937a398d40e0e993a898066`.
 
