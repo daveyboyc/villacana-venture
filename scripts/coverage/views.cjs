@@ -148,6 +148,26 @@ async function profile(browser,url,dir,touch,findings) {
   return {name,renderer,dpr,viewport:touch?mobile:desktop,coldLoadMs,start,trips,
     longestVeilMs:Math.max(0,...pauses),look:[before.yaw,after.yaw],note:{...note,reopen},captures}
 }
+// Isolate a held key from the short tap, without changing the three timed round trips.
+async function desktopTurn(browser,url,profile,findings) {
+  const page=await auditPage(browser,false,findings)
+  const [x,,z]=profile.start.position
+  const pose=[x,z,profile.start.yaw,-10]
+  await pilot(page,url,'E2',pose)
+  const before=await actual(page)
+  if (!cameraMatches(pose,before)) throw Error('Held-turn camera fallback')
+  const start=await page.evaluate(()=>({ frames:window.__pilot.frames, time:performance.now() }))
+  await page.keyboard.down('ArrowRight')
+  try {
+    await page.waitForFunction(({frames,yaw})=>{
+      const {camera,frames:current}=window.__pilot
+      return current>frames && -camera.rotation.y*180/Math.PI-yaw>=1
+    },{frames:start.frames,yaw:before.yaw},{timeout:120000})
+  } finally { await page.keyboard.up('ArrowRight') }
+  const end=await page.evaluate(()=>({ frames:window.__pilot.frames, time:performance.now() }))
+  profile.heldTurn={before,after:await actual(page),frames:end.frames-start.frames,elapsedMs:Math.round(end.time-start.time)}
+  await page.close()
+}
 async function launch() {
   return chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
     args:process.env.VIEWS_MESA ? ['--use-gl=angle','--use-angle=gl-egl','--ignore-gpu-blocklist','--disable-software-rasterizer','--no-sandbox'] : ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']})
@@ -289,6 +309,10 @@ function verify(report,dir) {
       if (trip.legs.map(l=>l.end.region).join(',')!=='elena,eva' ||
           trip.legs.some(l=>!l.end.walkable || !l.framesMs.length)) errors.push(name+' incomplete trip')
     }
+    if (name==='desktop') {
+      const turn=profile.heldTurn
+      if (!turn || turn.frames<1 || turn.after.yaw-turn.before.yaw<1) errors.push('Desktop held-turn check missing')
+    } else if (Math.abs(profile.look[0]-profile.look[1])<1) errors.push('No touch look response')
     if (profile.captures.length!==3) errors.push('Expected both approaches and note for '+name)
     for (const {file,sha256} of profile.captures) {
       const image=path.join(dir,file)
@@ -334,6 +358,7 @@ async function main() {
     const findings=[]
     const profiles=[]
     for (const touch of [false,true]) profiles.push(await profile(browser,url,dir,touch,findings))
+    await desktopTurn(browser,url,profiles[0],findings)
     const views=await comparePilot(browser,url,dir,findings)
     await compareBase(browser,url,dir,views,findings)
     record(views,profiles,findings,browser.version(),out,dir)
