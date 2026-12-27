@@ -42,3 +42,25 @@ The second pass resolved the door and hood and brought light back onto the path 
 The reverse camera stands at x −156.34, z 34.54, heading 150°, tilt −7°. The reviewer accepted the lamp support, pier and continuous paving, and flagged the bare end of the bed and the smooth trunk. [IMG_2538](../../../public/photos-ref/IMG_2538.jpg) and [IMG_2203](../../../public/photos-ref/IMG_2203.jpg) show exposed earth around the tree itself. The fourth pass kept this space clear while adding low shoots to the opposite return, textured branches and strappy plants further south. Close inspection of H7 also exposed generic wires and partially bare shrub cores.
 
 At H2 a generic mound projected through the bottom step. The fifth pass removed that visual batch. An independent geometry probe at planting densities 0.3 and 1 counted 38 and 61 vertices in the tested stair region before the fix, then zero at both densities. The two downstream random streams, final jade transform and obstacle count matched. The probe covered the generic beds through the jade and straps, excluding separate pots.
+
+| Before | Detail review |
+|---|---|
+| ![Grille before](before-H7.jpg) | ![Cane and shrub cover, pass four](grille-H7.jpg) |
+| ![Stairs before](before-H2.jpg) | ![Clear first riser, pass five](clear-H2.jpg) |
+| ![Reverse before](before-rev.jpg) | ![Tree and bed return, pass four](tree-rev.jpg) |
+
+## Review at the photo camera
+
+| IMG_2806 | Pass three, daytime |
+|---|---|
+| ![Photograph](../../../public/photos-ref/IMG_2806.jpg) | ![Apron and gate before final material and grille work](apron-2806.jpg) |
+
+The early daylight comparison exposed additional clay beyond the three-column run and a missing grille behind the lamp. For this diagnostic the saved pose uses the 0.767 m pier-foot level as Afterlight's zero. The model lens and field of view make this unsuitable for measurement approval.
+
+## Follow-up on the two window bays and portal
+
+The projection of IMG_2806 suggests a strip around 240–260 mm wide. The model has about 770 mm between the lane tiles and the stair. The later pass keeps the three main tile courses straight, uses 240 mm of aggregate and fills the remaining space with a provisional cement return. It preserves the existing stair and ramp positions. The steps use the recorded 130 mm nose pitch. The ramp pad pitch and wear are estimates.
+
+Both flanking grilles now use the stations already recorded for Base. The gateway wall stands forward of the registry wall. The first projection put the plinth through two shrubs. Moving it 200 mm toward the wall and replacing those two crowns with low growth kept the shutter visible. The second bay required narrowing the agave and groundcover at four bed stations. Their planted extents, the gate shutter recess, the new leaf lengths on the existing yucca and the reach of the violet climber remain estimates.
+
+The independent technical probe found no remaining intersections in either bay. On the gate side the sampled planting reaches 1.138 m from the lane axis, short of the sill lip at 1.186 m. At the second bay the sampled planting stays between 0.989 and 1.439 m, between the 0.87 m kerb and the 1.546 m sill. The collision layout remains unchanged.
