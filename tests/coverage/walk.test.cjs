@@ -49,3 +49,26 @@ test("preserves unresolved portals, off-network destinations and both directions
     e.forward.outcome === "untested" && e.reverse.outcome === "untested"));
   assert.ok(destinations.some(d => d.kind === "garden-gate" && d.access === "unknown"));
 });
+
+test("named replay enables visitor input instead of the frozen photo mode", async () => {
+  const { attempt } = require("../../scripts/coverage/walk-browser.cjs");
+  const stop = new Error("URL observed");
+  const page = {
+    async goto(url) {
+      const params = new URL(url).searchParams;
+      assert.equal(params.get("cam"), "MP2R");
+      assert.equal(params.get("hud"), "1");
+      assert.equal(params.get("autostart"), "1");
+      throw stop;
+    },
+  };
+  await assert.rejects(attempt(page, "http://localhost", {
+    id: "walk:eva-gate", regions: ["elena", "eva"], points: [[0, 0], [1, 0]],
+  }, false), e => e === stop);
+});
+
+test("a stationary trace alone cannot prove a blocked edge or a one-way trap", () => {
+  const staticTrace = { trace: [p(0), p(0), p(0)], reason: "stalled" };
+  assert.equal(classify(staticTrace).outcome, "inconclusive");
+  assert.equal(oneWay(pass, staticTrace), false);
+});

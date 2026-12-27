@@ -110,6 +110,10 @@ function inventory(s) {
   return { nodes: [...nodes.values()], edges, destinations };
 }
 
+function demonstratedStop({ reason, trace }) {
+  return reason === "stalled" && trace.some(s => Math.hypot(s.x - trace[0].x, s.z - trace[0].z) > 0.01);
+}
+
 function classify(attempt, access) {
   const { trace, reason } = attempt;
   const entry = trace[0], exit = trace.at(-1);
@@ -133,15 +137,15 @@ function classify(attempt, access) {
   else if (access === "restricted" && reason === "arrived") outcome = "boundary-breach";
   else if (unsupported) outcome = "unsupported";
   else if (reason === "arrived") outcome = defects.length ? "passable-with-defect" : "passed";
-  else if (reason === "stalled") outcome = "blocked";
+  else if (demonstratedStop(attempt)) outcome = "blocked";
   else outcome = "inconclusive";
   return { ...attempt, outcome, entry, exit, worstStep, longestStride, defects,
     ...(unsupported && { unsupported }), ...(reason === "stalled" && { stall: exit }) };
 }
 
 function oneWay(a, b) {
-  return (a.reason === "arrived" && b.reason === "stalled") ||
-    (b.reason === "arrived" && a.reason === "stalled");
+  return (a.reason === "arrived" && demonstratedStop(b)) ||
+    (b.reason === "arrived" && demonstratedStop(a));
 }
 
 async function run({ url, out, captures, edge, region }) {

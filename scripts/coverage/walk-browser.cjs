@@ -29,6 +29,10 @@ async function sites() {
 async function observe() {
   const T = await import("/node_modules/three/build/three.module.js");
   const app = window.__pilot;
+  // Named camera + hidden HUD freezes the visitor for stills in main.ts.
+  if (document.body.classList.contains("nohud") || document.querySelector("#hud").hidden ||
+      !document.querySelector("#title").hidden || !document.querySelector("#panel").hidden)
+    throw Error("Visitor controls disabled. Refusing to report false stalls.");
   const ray = new T.Raycaster(new T.Vector3(), new T.Vector3(0, -1, 0), 0, 0.6);
   const round = x => Math.round(x * 10000) / 10000;
   const origin = performance.now();
@@ -95,7 +99,7 @@ async function attempt(page, url, edge, back, captures) {
   const [region, end] = back ? [...edge.regions].reverse() : edge.regions;
   const yaw = Math.atan2(target[0] - start[0], start[1] - target[1]) * 180 / Math.PI;
   const pose = [...start, yaw, -12].map(x => x.toFixed(5)).join(",");
-  const replay = '/afterlight?cam=' + cameras[region] + '&pose=' + pose + '&hud=0&q=performance&t=midday';
+  const replay = '/afterlight?cam=' + cameras[region] + '&pose=' + pose + '&hud=1&autostart=1&q=performance&t=midday';
   console.log("Replaying", edge.id, back ? "reverse" : "forward", replay);
   await page.goto(url + replay, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => {
