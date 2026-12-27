@@ -29,3 +29,13 @@ At 16522a5f the 960 × 600 desktop scan found 6,640 geometry groups in Layout an
 Keep the 352 unlinked source features, 842 unlinked nested IDs, 9,804 unlinked runtime components and 57 ambiguous links visible to the area auditors. Five groups were skipped with reasons. For example, both modes contained an empty `main-pool-lawn/main-pool-deck-tiles` mesh. Check other rendered surfaces at the site before declaring the deck absent. The 27 repeated component signatures and six repeated instance signatures need individual review, including the clubhouse mullion. No mesh was deleted.
 
 The six midday Elena controls and [X3A](X3A-midday.jpg) were also inspected from the parallel #553 builder's Chromium session at 800 × 450, Performance, 62° vertical field of view, HUD off. Both checkouts share the scene. The first frames can differ in exposure while the renderer settles, especially X3A. H1 and X3A here are builder evidence only. A fresh reviewer must obtain independent captures.
+
+## Touch and both approaches
+
+On 488e6106, open [X3A](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3A&q=performance&t=midday&hud=1) in Chromium touch emulation, 390 × 844 CSS pixels, Performance, midday, HUD enabled. The actual camera was (−88.50, 1.346, 19.00), bearing 59°, vertical FOV 78°. Holding the upper movement stick until X exceeded −88 and releasing it advanced 0.83 m to (−87.789, 1.344, 18.573) on the same heading. The planter remains left of the tiled lane and the grille and downpipe remain on the right. No page exceptions appeared.
+
+| Start | After touch | Reverse desktop control from #553 |
+|---|---|---|
+| ![At rest](mobile-start.jpg) | ![After advancing](mobile-walk.jpg) | ![Looking back](X3B-midday.jpg) |
+
+For the movement check select each [named start](../../../src/pilot/areas/X3/views.ts) independently. On the active visitor page run 222 forward player updates of 1/30 second at walking speed per leg and test `world.walkable` after each update. X3A ended at (−75.377, 11.115). X3B ended at (−88.323, 18.885). All 444 samples passed. The camera matrix immediately after selecting a new start still described the previous frame, so the leg results use player coordinates. Only the settled captures above support a visual comparison. These short legs do not demonstrate continuous travel between regions.
