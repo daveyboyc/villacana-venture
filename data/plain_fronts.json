@@ -532,6 +532,271 @@
     "IMG_3167.jpg",
     "IMG_3169.jpg"
    ]
+  },
+  {
+   "id": "south-pool-front-west-sea-end",
+   "box": [
+    -92.11,
+    208.6,
+    -91.31,
+    209.41
+   ],
+   "facing": [
+    0.866,
+    -0.5
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2635.jpg",
+    "IMG_2645.jpg",
+    "IMG_2188.jpg"
+   ]
+  },
+  {
+   "id": "south-pool-front-west-grille-house",
+   "box": [
+    -94.16,
+    204.45,
+    -93.36,
+    205.25
+   ],
+   "facing": [
+    0.86,
+    -0.51
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south-pool-front-west-arcade",
+   "box": [
+    -97.21,
+    201.29,
+    -96.41,
+    202.09
+   ],
+   "facing": [
+    0.854,
+    -0.521
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg",
+    "IMG_2978.jpg"
+   ]
+  },
+  {
+   "id": "south-pool-front-west-terrace-house",
+   "box": [
+    -98.94,
+    196.91,
+    -98.13,
+    197.72
+   ],
+   "facing": [
+    0.887,
+    -0.461
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south-pool-front-west-timber-balcony",
+   "box": [
+    -101.31,
+    193.51,
+    -100.51,
+    194.31
+   ],
+   "facing": [
+    0.852,
+    -0.523
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_2635.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south-pool-front-west-north-end-balcony",
+   "box": [
+    -104.28,
+    187.61,
+    -103.47,
+    188.41
+   ],
+   "facing": [
+    0.859,
+    -0.512
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2645.jpg",
+    "IMG_3033.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south-pool-front-west-north-end",
+   "box": [
+    -107.95,
+    182.22,
+    -107.14,
+    183.02
+   ],
+   "facing": [
+    0.874,
+    -0.487
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_3033.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south-pool-front-east-picture-window",
+   "box": [
+    -78.92,
+    182.68,
+    -78.12,
+    183.48
+   ],
+   "facing": [
+    -0.853,
+    0.521
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2642.jpg",
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south-pool-front-east-loggia",
+   "box": [
+    -82.25,
+    176.58,
+    -81.44,
+    177.38
+   ],
+   "facing": [
+    -0.851,
+    0.524
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south-pool-front-east-north-end",
+   "box": [
+    -86.04,
+    171.29,
+    -85.24,
+    172.09
+   ],
+   "facing": [
+    -0.843,
+    0.538
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_3034.jpg",
+    "IMG_2349.jpg"
+   ]
+  },
+  {
+   "id": "south-pool-front-east-corner-sea",
+   "box": [
+    -73.52,
+    187.28,
+    -72.72,
+    188.08
+   ],
+   "facing": [
+    0.539,
+    0.842
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_3034.jpg"
+   ]
+  },
+  {
+   "id": "south-pool-front-north-paired-doors",
+   "box": [
+    -111.78,
+    166.55,
+    -110.98,
+    167.35
+   ],
+   "facing": [
+    0.51,
+    0.86
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2349.jpg",
+    "IMG_3033.jpg"
+   ]
+  },
+  {
+   "id": "south-pool-front-north-long-balcony",
+   "box": [
+    -104.91,
+    160.99,
+    -104.11,
+    161.79
+   ],
+   "facing": [
+    0.532,
+    0.847
+   ],
+   "noPorches": true,
+   "noOpenings": false,
+   "trust": "The generated balconies and porch roofs do not match the photos. The photographed ones are in data/south_pool_fronts.json, which also supplies this wall's doors and windows.",
+   "evidence": [
+    "IMG_2349.jpg"
+   ]
   }
  ],
  "parapets": [

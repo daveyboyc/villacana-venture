@@ -5,14 +5,16 @@ const AO_FRAG = /* glsl */ `
 uniform sampler2D tDepth; uniform sampler2D tG; uniform mat4 uProjInv; uniform mat4 uProj; uniform vec2 uRes; uniform float uRadius; uniform float uFrame;
 varying vec2 vUv;
 ${POST_COMMON}
-// Depth is read from the nearest pixel, so the position must use that pixel's centre too, and a sample that lands
-// on its own pixel (length 0) blocks nothing. Otherwise walls seen at a shallow angle shade themselves in dark bars.
-vec3 vp(vec2 uv){ vec2 size = vec2(textureSize(tDepth, 0)); uv = (floor(uv * size) + 0.5) / size; float d = texture2D(tDepth, uv).r; vec4 v = uProjInv * vec4(uv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0); return v.xyz / v.w; }
+// Depth is read from the nearest pixel, so every position uses that pixel's centre, and a sample that lands on its
+// own pixel (length 0) blocks nothing. Otherwise walls seen at a shallow angle shade themselves in dark bars.
+vec2 centre(vec2 uv){ vec2 size = vec2(textureSize(tDepth, 0)); return (floor(uv * size + 1e-3) + 0.5) / size; }
+vec3 vp(vec2 at){ vec2 uv = centre(at); float d = texture2D(tDepth, uv).r; vec4 v = uProjInv * vec4(uv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0); return v.xyz / v.w; }
 void main(){
-  float d0 = texture2D(tDepth, vUv).r;
+  vec2 uv0 = centre(vUv);
+  float d0 = texture2D(tDepth, uv0).r;
   if (d0 >= 0.99999) { gl_FragColor = vec4(1.0); return; }
-  vec4 g = texture2D(tG, vUv);
-  vec3 P = vp(vUv);
+  vec4 g = texture2D(tG, uv0);
+  vec3 P = vp(uv0);
   vec3 N = octDec(g.xy);
   vec3 V = normalize(-P);
   float n1 = ign(gl_FragCoord.xy + uFrame * 5.588);
@@ -36,8 +38,8 @@ void main(){
       float rr = (float(t) + n2) / 6.0;
       rr = max(rr * rr, 0.01);
       vec2 off = om * radiusUv * rr * asp;
-      vec3 S0 = vp(vUv + off);
-      vec3 S1 = vp(vUv - off);
+      vec3 S0 = vp(uv0 + off);
+      vec3 S1 = vp(uv0 - off);
       vec3 a = S0 - P; float l0 = length(a); float h0 = l0 < 1e-4 ? -1.0 : dot(a / l0, V);
       vec3 b = S1 - P; float l1 = length(b); float h1 = l1 < 1e-4 ? -1.0 : dot(b / l1, V);
       h0 = mix(-1.0, h0, clamp(1.0 - l0 * l0 / (uRadius * uRadius), 0.0, 1.0));

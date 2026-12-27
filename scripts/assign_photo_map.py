@@ -445,6 +445,20 @@ def features(s):
         add('plain_fronts.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['trust'],evidence=[e for e in f['evidence'] if e!='map:ground'],ring=box(f['box']))
     for f in plain_fronts.get('parapets',[]):
         add('plain_fronts.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['trust'],evidence=f['evidence'],points=[f['from'],f['to']])
+    # The photographed house fronts round the south pool (data/south_pool_fronts.json, src/pilot/areas/L3/fronts.ts).
+    south_fronts=json.loads((ROOT/'data/south_pool_fronts.json').read_text())
+    rings={b['id']:b['ring'] for b in s['buildings']}
+    wall_line=lambda b,i:[rings[b][i],rings[b][(i+1)%len(rings[b])]]
+    for f in south_fronts['walls']+south_fronts['planting']:
+        add('south_pool_fronts.json:'+f['id'],f['id'].replace('-',' '),'reference feature',south_fronts['accuracy'],evidence=f['evidence'],points=wall_line(f['building'],f['edge']))
+    north = south_fronts['northTerrace']
+    # The terrace note cites the georeferenced aerial. There is no ground photo of this strip.
+    add('south_pool_fronts.json:'+north['id'], 'North row paved terrace', 'reference feature',
+        north['note'], ring=north['outline'], evidence=[e for e in north['evidence'] if e != 'public/map/ground.jpg'])
+    corner=south_fronts['terrace'];add('south_pool_fronts.json:east-corner-terrace','East row corner terrace and outside stair','reference feature',corner['note'],evidence=corner['evidence'],points=wall_line(corner['building'],73))
+    turret=south_fronts['turret'];add('south_pool_fronts.json:east-turret','East row round tiled turret','reference feature',south_fronts['accuracy'],evidence=turret['evidence'],points=[turret['centre']])
+    cactus=south_fronts['cactus'];add('south_pool_fronts.json:'+cactus['id'],'East corner candelabra cactus','reference feature',cactus['note'],evidence=cactus['evidence'],points=[cactus['at']])
+    boxes=south_fronts['planters'];add('south_pool_fronts.json:'+boxes['id'],'East row white planter boxes','reference feature',south_fronts['accuracy'],evidence=boxes['evidence'],points=wall_line(boxes['building'],boxes['edge']))
     # Front gardens and facade details across the north pool (data/north_pool_frontages.json, src/north-pool-frontages.ts).
     fr=json.loads((ROOT/'data/north_pool_frontages.json').read_text())
     for f in fr['furniture']+fr['climbers']+fr['frontDoors']:

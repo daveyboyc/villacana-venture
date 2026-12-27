@@ -9221,6 +9221,1472 @@
    },
    "initialBasis": "Fitted by hand together with IMG_3169 on 25 December 2026, not solved with this tool: shared inspection covers, the gate's left jamb, the timber door and the house corner. Residuals mostly 5-20 px, but the arched door's sill and spring miss by 30-45 px, so positions read through it are good to about 0.5 m.",
    "points": []
+  },
+  "IMG_3033.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      141,
+      300
+     ],
+     "ref": "edge:south-pool-passage-upper@47",
+     "use": "control",
+     "note": "seaward end wall, right edge"
+    },
+    {
+     "pixel": [
+      490,
+      430
+     ],
+     "ref": "edge:south-pool-passage-upper@61",
+     "use": "control",
+     "note": "upper wall right end above the wooden balcony"
+    },
+    {
+     "pixel": [
+      618,
+      480
+     ],
+     "ref": "edge:south-pool-passage-upper@70",
+     "use": "check",
+     "note": "end block, left edge"
+    },
+    {
+     "pixel": [
+      806,
+      600
+     ],
+     "ref": "edge:south-pool-passage-upper@79",
+     "use": "control",
+     "note": "north corner"
+    },
+    {
+     "pixel": [
+      908,
+      620
+     ],
+     "ref": "building:6264601UF1366S_part1:15:corner",
+     "use": "control",
+     "note": "far row corner"
+    },
+    {
+     "pixel": [
+      1165,
+      640
+     ],
+     "ref": "building:6264601UF1366S_part1:12:corner",
+     "use": "check",
+     "note": "far row jog"
+    },
+    {
+     "vertical": [
+      [
+       141,
+       240
+      ],
+      [
+       142,
+       330
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       806,
+       560
+      ],
+      [
+       807,
+       640
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       384,
+       480
+      ],
+      [
+       384,
+       590
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       337,
+       300
+      ],
+      [
+       337,
+       345
+      ]
+     ],
+     "use": "control"
+    }
+   ],
+   "initial": {
+    "x": -75.9,
+    "y": 1.6,
+    "z": 198.8,
+    "yaw": 244.6,
+    "pitch": 0.0,
+    "roll": 0.0,
+    "f": 1201.8
+   },
+   "initialBasis": "phone pin; reviewed looksAt; ground eye height; 26 mm-equivalent lens from EXIF",
+   "station": "south-pool-lawn-seaward",
+   "heightPrior": [
+    1.65,
+    0.2
+   ],
+   "solved": {
+    "pose": {
+     "x": -77.901,
+     "y": 1.625,
+     "z": 205.432,
+     "yaw": 299.486,
+     "pitch": -5.044,
+     "roll": 0.484,
+     "f": 1202.769
+    },
+    "sigma": {
+     "x": 0.429,
+     "y": 0.199,
+     "z": 0.574,
+     "f": 23.961,
+     "yaw": 0.794,
+     "pitch": 1.655,
+     "roll": 1.002
+    },
+    "rmsControlPx": 3.18,
+    "rmsCheckPx": 8.62,
+    "rmsCheckM": 0.31,
+    "residuals": [
+     {
+      "ref": "edge:south-pool-passage-upper@47",
+      "use": "control",
+      "px": 5.5,
+      "m": 0.07,
+      "depth": 15.7
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@61",
+      "use": "control",
+      "px": 5.0,
+      "m": 0.1,
+      "depth": 23.0
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@70",
+      "use": "check",
+      "px": 4.3,
+      "m": 0.1,
+      "depth": 26.9
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@79",
+      "use": "control",
+      "px": 3.8,
+      "m": 0.12,
+      "depth": 38.5
+     },
+     {
+      "ref": "building:6264601UF1366S_part1:15:corner",
+      "use": "control",
+      "px": 0.8,
+      "m": 0.03,
+      "depth": 49.5
+     },
+     {
+      "ref": "building:6264601UF1366S_part1:12:corner",
+      "use": "check",
+      "px": 11.4,
+      "m": 0.43,
+      "depth": 45.5
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 1.2
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 2.9
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 0.8
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 0.5
+     }
+    ]
+   }
+  },
+  "IMG_3034.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      488,
+      560
+     ],
+     "ref": "building:6364801UF1366S_part2:0:corner",
+     "use": "control",
+     "note": "main block corner"
+    },
+    {
+     "pixel": [
+      212,
+      560
+     ],
+     "ref": "building:6364801UF1366S_part2:1:corner",
+     "use": "control",
+     "note": "flat wall ends, loggia begins"
+    },
+    {
+     "pixel": [
+      153,
+      580
+     ],
+     "ref": "building:6364801UF1366S_part2:3:corner",
+     "use": "check",
+     "note": "loggia ends, end block begins"
+    },
+    {
+     "pixel": [
+      5,
+      590
+     ],
+     "ref": "building:6364801UF1366S_part2:5:corner",
+     "use": "control",
+     "note": "north corner of the row"
+    },
+    {
+     "vertical": [
+      [
+       487,
+       420
+      ],
+      [
+       490,
+       650
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       1014,
+       520
+      ],
+      [
+       1014,
+       630
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       367,
+       570
+      ],
+      [
+       371,
+       655
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       243,
+       610
+      ],
+      [
+       247,
+       735
+      ]
+     ],
+     "use": "control"
+    }
+   ],
+   "initial": {
+    "x": -75.9,
+    "y": 1.6,
+    "z": 199.4,
+    "yaw": 10,
+    "pitch": 0.0,
+    "roll": 0.0,
+    "f": 1201.8
+   },
+   "initialBasis": "phone pin; phone heading; ground eye height; 26 mm-equivalent lens from EXIF",
+   "station": "south-pool-lawn-seaward",
+   "heightPrior": [
+    1.65,
+    0.2
+   ],
+   "solved": {
+    "pose": {
+     "x": -77.901,
+     "y": 1.625,
+     "z": 205.432,
+     "yaw": 10.929,
+     "pitch": -3.037,
+     "roll": -0.764,
+     "f": 1202.769
+    },
+    "sigma": {
+     "x": 0.429,
+     "y": 0.199,
+     "z": 0.574,
+     "f": 23.961,
+     "yaw": 0.993,
+     "pitch": 3.183,
+     "roll": 0.628
+    },
+    "rmsControlPx": 1.49,
+    "rmsCheckPx": 7.6,
+    "rmsCheckM": 0.18,
+    "residuals": [
+     {
+      "ref": "building:6364801UF1366S_part2:0:corner",
+      "use": "control",
+      "px": 2.4,
+      "m": 0.04,
+      "depth": 18.1
+     },
+     {
+      "ref": "building:6364801UF1366S_part2:1:corner",
+      "use": "control",
+      "px": 2.0,
+      "m": 0.04,
+      "depth": 25.2
+     },
+     {
+      "ref": "building:6364801UF1366S_part2:3:corner",
+      "use": "check",
+      "px": 7.6,
+      "m": 0.18,
+      "depth": 28.5
+     },
+     {
+      "ref": "building:6364801UF1366S_part2:5:corner",
+      "use": "control",
+      "px": 0.4,
+      "m": 0.01,
+      "depth": 34.5
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 1.1
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 0.5
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 2.0
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 0.4
+     }
+    ]
+   }
+  },
+  "IMG_2645.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      95,
+      300
+     ],
+     "ref": "edge:south-pool-passage-upper@44",
+     "use": "control",
+     "note": "jog"
+    },
+    {
+     "pixel": [
+      471,
+      330
+     ],
+     "ref": "edge:south-pool-passage-upper@47",
+     "use": "control",
+     "note": "right edge of the seaward end wall"
+    },
+    {
+     "pixel": [
+      877,
+      390
+     ],
+     "ref": "edge:south-pool-passage-upper@61",
+     "use": "control",
+     "note": "upper wall right end"
+    },
+    {
+     "pixel": [
+      1058,
+      410
+     ],
+     "ref": "edge:south-pool-passage-upper@70",
+     "use": "control",
+     "note": "end block, left edge"
+    },
+    {
+     "pixel": [
+      647,
+      360
+     ],
+     "ref": "edge:south-pool-passage-upper@56",
+     "use": "check",
+     "note": "chimney front left edge"
+    },
+    {
+     "vertical": [
+      [
+       471,
+       290
+      ],
+      [
+       471,
+       350
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       733,
+       450
+      ],
+      [
+       731,
+       570
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       805,
+       460
+      ],
+      [
+       802,
+       575
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       94,
+       235
+      ],
+      [
+       98,
+       430
+      ]
+     ],
+     "use": "control"
+    }
+   ],
+   "initial": {
+    "x": -75.1,
+    "y": 1.6,
+    "z": 200.4,
+    "yaw": 266,
+    "pitch": 0.0,
+    "roll": 0.0,
+    "f": 1201.8
+   },
+   "initialBasis": "phone pin; phone heading; ground eye height; 26 mm-equivalent lens from EXIF",
+   "heightPrior": [
+    1.65,
+    0.1
+   ],
+   "solved": {
+    "pose": {
+     "x": -77.054,
+     "y": 1.642,
+     "z": 200.781,
+     "yaw": 270.366,
+     "pitch": -6.648,
+     "roll": 0.939,
+     "f": 1205.24
+    },
+    "sigma": {
+     "x": 1.254,
+     "y": 0.1,
+     "z": 2.391,
+     "f": 23.869,
+     "yaw": 6.626,
+     "pitch": 1.34,
+     "roll": 0.744
+    },
+    "rmsControlPx": 4.85,
+    "rmsCheckPx": 9.9,
+    "rmsCheckM": 0.16,
+    "residuals": [
+     {
+      "ref": "edge:south-pool-passage-upper@44",
+      "use": "control",
+      "px": 4.4,
+      "m": 0.05,
+      "depth": 14.8
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@47",
+      "use": "control",
+      "px": 9.4,
+      "m": 0.13,
+      "depth": 17.3
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@61",
+      "use": "control",
+      "px": 7.3,
+      "m": 0.13,
+      "depth": 21.7
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@70",
+      "use": "control",
+      "px": 4.5,
+      "m": 0.09,
+      "depth": 23.9
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@56",
+      "use": "check",
+      "px": 9.9,
+      "m": 0.16,
+      "depth": 19.5
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 0.2
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 1.4
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 1.0
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 2.0
+     }
+    ]
+   }
+  },
+  "IMG_2635.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      22,
+      400
+     ],
+     "ref": "edge:south-pool-passage-upper@38",
+     "use": "control",
+     "note": "seaward corner"
+    },
+    {
+     "pixel": [
+      308,
+      390
+     ],
+     "ref": "edge:south-pool-passage-upper@44",
+     "use": "control",
+     "note": "jog"
+    },
+    {
+     "pixel": [
+      583,
+      460
+     ],
+     "ref": "edge:south-pool-passage-upper@47",
+     "use": "control",
+     "note": "right edge of the seaward end wall"
+    },
+    {
+     "pixel": [
+      907,
+      470
+     ],
+     "ref": "edge:south-pool-passage-upper@61",
+     "use": "control",
+     "note": "upper wall right end"
+    },
+    {
+     "pixel": [
+      1054,
+      490
+     ],
+     "ref": "edge:south-pool-passage-upper@70",
+     "use": "check",
+     "note": "end block, left edge"
+    },
+    {
+     "vertical": [
+      [
+       25,
+       325
+      ],
+      [
+       17,
+       480
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       787,
+       520
+      ],
+      [
+       787,
+       610
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       435,
+       470
+      ],
+      [
+       434,
+       575
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       1069,
+       540
+      ],
+      [
+       1069,
+       630
+      ]
+     ],
+     "use": "control"
+    }
+   ],
+   "initial": {
+    "x": -76.1,
+    "y": 1.6,
+    "z": 183.4,
+    "yaw": 267,
+    "pitch": 0.0,
+    "roll": 0.0,
+    "f": 1201.8
+   },
+   "initialBasis": "phone pin; phone heading; ground eye height; 26 mm-equivalent lens from EXIF",
+   "heightPrior": [
+    0.65,
+    0.2
+   ],
+   "solved": {
+    "pose": {
+     "x": -72.797,
+     "y": 0.546,
+     "z": 201.918,
+     "yaw": 269.341,
+     "pitch": -2.248,
+     "roll": 1.658,
+     "f": 1205.987
+    },
+    "sigma": {
+     "x": 1.309,
+     "y": 0.249,
+     "z": 7.934,
+     "f": 30.424,
+     "yaw": 20.816,
+     "pitch": 1.265,
+     "roll": 1.016
+    },
+    "rmsControlPx": 7.01,
+    "rmsCheckPx": 17.7,
+    "rmsCheckM": 0.42,
+    "residuals": [
+     {
+      "ref": "edge:south-pool-passage-upper@38",
+      "use": "control",
+      "px": 9.1,
+      "m": 0.13,
+      "depth": 17.7
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@44",
+      "use": "control",
+      "px": 7.8,
+      "m": 0.13,
+      "depth": 19.5
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@47",
+      "use": "control",
+      "px": 5.3,
+      "m": 0.1,
+      "depth": 22.0
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@61",
+      "use": "control",
+      "px": 12.4,
+      "m": 0.27,
+      "depth": 26.3
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@70",
+      "use": "check",
+      "px": 17.7,
+      "m": 0.42,
+      "depth": 28.5
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 6.4
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 3.1
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 1.4
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 3.9
+     }
+    ]
+   }
+  },
+  "IMG_2349.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      22,
+      410
+     ],
+     "ref": "edge:south-pool-passage-upper@70",
+     "use": "control",
+     "note": "end block, left edge"
+    },
+    {
+     "pixel": [
+      219,
+      530
+     ],
+     "ref": "edge:south-pool-passage-upper@79",
+     "use": "control",
+     "note": "north corner"
+    },
+    {
+     "pixel": [
+      315,
+      580
+     ],
+     "ref": "building:6264601UF1366S_part1:15:corner",
+     "use": "control",
+     "note": "far row corner"
+    },
+    {
+     "pixel": [
+      541,
+      580
+     ],
+     "ref": "building:6264601UF1366S_part1:12:corner",
+     "use": "check",
+     "note": "far row jog"
+    },
+    {
+     "pixel": [
+      993,
+      540
+     ],
+     "ref": "building:6364801UF1366S_part2:5:corner",
+     "use": "control",
+     "note": "west row north corner"
+    },
+    {
+     "pixel": [
+      1137,
+      470
+     ],
+     "ref": "building:6364801UF1366S_part2:3:corner",
+     "use": "check",
+     "note": "loggia ends, end block begins"
+    },
+    {
+     "vertical": [
+      [
+       219,
+       500
+      ],
+      [
+       221,
+       580
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       313,
+       550
+      ],
+      [
+       313,
+       650
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       745,
+       560
+      ],
+      [
+       745,
+       650
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       666,
+       600
+      ],
+      [
+       666,
+       650
+      ]
+     ],
+     "use": "control"
+    }
+   ],
+   "initial": {
+    "x": -77.6,
+    "y": 1.6,
+    "z": 201.6,
+    "yaw": 331,
+    "pitch": 0.0,
+    "roll": 0.0,
+    "f": 1109.3
+   },
+   "initialBasis": "phone pin; phone heading; ground eye height; assumed 24 mm-equivalent lens",
+   "heightPrior": [
+    0.65,
+    0.2
+   ],
+   "solved": {
+    "pose": {
+     "x": -80.329,
+     "y": 0.644,
+     "z": 205.715,
+     "yaw": 329.768,
+     "pitch": -4.344,
+     "roll": 0.18,
+     "f": 1138.459
+    },
+    "sigma": {
+     "x": 6.128,
+     "y": 0.2,
+     "z": 1.958,
+     "f": 142.288,
+     "yaw": 4.756,
+     "pitch": 2.297,
+     "roll": 1.118
+    },
+    "rmsControlPx": 0.85,
+    "rmsCheckPx": 14.61,
+    "rmsCheckM": 0.39,
+    "residuals": [
+     {
+      "ref": "edge:south-pool-passage-upper@70",
+      "use": "control",
+      "px": 1.3,
+      "m": 0.03,
+      "depth": 22.3
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@79",
+      "use": "control",
+      "px": 0.2,
+      "m": 0.01,
+      "depth": 35.3
+     },
+     {
+      "ref": "building:6264601UF1366S_part1:15:corner",
+      "use": "control",
+      "px": 0.2,
+      "m": 0.01,
+      "depth": 47.9
+     },
+     {
+      "ref": "building:6264601UF1366S_part1:12:corner",
+      "use": "check",
+      "px": 7.1,
+      "m": 0.3,
+      "depth": 48.6
+     },
+     {
+      "ref": "building:6364801UF1366S_part2:5:corner",
+      "use": "control",
+      "px": 0.2,
+      "m": 0.01,
+      "depth": 35.9
+     },
+     {
+      "ref": "building:6364801UF1366S_part2:3:corner",
+      "use": "check",
+      "px": 19.4,
+      "m": 0.46,
+      "depth": 27.2
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 0.3
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 1.6
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 1.1
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 0.4
+     }
+    ]
+   }
+  },
+  "IMG_2188.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      779,
+      590
+     ],
+     "ref": "edge:south-pool-passage-upper@38",
+     "use": "control",
+     "note": "seaward corner"
+    },
+    {
+     "pixel": [
+      841,
+      530
+     ],
+     "ref": "edge:south-pool-passage-upper@44",
+     "use": "control",
+     "note": "jog"
+    },
+    {
+     "pixel": [
+      947,
+      520
+     ],
+     "ref": "edge:south-pool-passage-upper@47",
+     "use": "control",
+     "note": "right edge of the seaward end wall"
+    },
+    {
+     "pixel": [
+      1026,
+      520
+     ],
+     "ref": "edge:south-pool-passage-upper@56",
+     "use": "control",
+     "note": "chimney front left edge"
+    },
+    {
+     "vertical": [
+      [
+       782,
+       552
+      ],
+      [
+       778,
+       624
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       1149,
+       545
+      ],
+      [
+       1145,
+       635
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       1029,
+       470
+      ],
+      [
+       1026,
+       520
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       944,
+       570
+      ],
+      [
+       944,
+       610
+      ]
+     ],
+     "use": "control"
+    }
+   ],
+   "initial": {
+    "x": -89.3,
+    "y": 1.6,
+    "z": 167.3,
+    "yaw": 171,
+    "pitch": 0.0,
+    "roll": 0.0,
+    "f": 1109.3
+   },
+   "initialBasis": "phone pin; phone heading; ground eye height; assumed 24 mm-equivalent lens",
+   "heightPrior": [
+    1.6,
+    0.2
+   ],
+   "solved": {
+    "pose": {
+     "x": -88.256,
+     "y": 1.596,
+     "z": 165.438,
+     "yaw": 174.083,
+     "pitch": -6.462,
+     "roll": 0.387,
+     "f": 1129.926
+    },
+    "sigma": {
+     "x": 4.57,
+     "y": 0.2,
+     "z": 4.551,
+     "f": 146.806,
+     "yaw": 5.291,
+     "pitch": 2.671,
+     "roll": 1.548
+    },
+    "rmsControlPx": 4.8,
+    "rmsCheckPx": null,
+    "rmsCheckM": null,
+    "residuals": [
+     {
+      "ref": "edge:south-pool-passage-upper@38",
+      "use": "control",
+      "px": 1.6,
+      "m": 0.06,
+      "depth": 44.3
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@44",
+      "use": "control",
+      "px": 1.4,
+      "m": 0.05,
+      "depth": 40.0
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@47",
+      "use": "control",
+      "px": 10.6,
+      "m": 0.33,
+      "depth": 35.7
+     },
+     {
+      "ref": "edge:south-pool-passage-upper@56",
+      "use": "control",
+      "px": 7.6,
+      "m": 0.22,
+      "depth": 32.6
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 2.2
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 1.4
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 0.6
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 1.6
+     }
+    ]
+   }
+  },
+  "IMG_2643.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      261,
+      840
+     ],
+     "ref": "building:6364801UF1366S_part2:74:corner",
+     "use": "control",
+     "note": "terrace corner"
+    }
+   ],
+   "initial": {
+    "x": -86.6,
+    "y": 1.6,
+    "z": 198.8,
+    "yaw": 66,
+    "pitch": 0.0,
+    "roll": 0.0,
+    "f": 1201.8
+   },
+   "initialBasis": "phone pin; phone heading; ground eye height; 26 mm-equivalent lens from EXIF"
+  },
+  "IMG_2644.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [],
+   "initial": {
+    "x": -77.6,
+    "y": 1.6,
+    "z": 200.1,
+    "yaw": 55,
+    "pitch": 0.0,
+    "roll": 0.0,
+    "f": 1201.8
+   },
+   "initialBasis": "phone pin; phone heading; ground eye height; 26 mm-equivalent lens from EXIF"
+  },
+  "IMG_2642.jpg": {
+   "image": [
+    1200,
+    1600
+   ],
+   "points": [
+    {
+     "pixel": [
+      401,
+      190
+     ],
+     "ref": "building:6364801UF1366S_part2:0:corner",
+     "use": "control",
+     "note": "main block corner"
+    },
+    {
+     "pixel": [
+      541,
+      480
+     ],
+     "ref": "building:6364801UF1366S_part2:74:corner",
+     "use": "control",
+     "note": "terrace corner"
+    },
+    {
+     "vertical": [
+      [
+       399,
+       155
+      ],
+      [
+       411,
+       325
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       168,
+       150
+      ],
+      [
+       182,
+       330
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       246,
+       250
+      ],
+      [
+       254,
+       335
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       262,
+       410
+      ],
+      [
+       268,
+       515
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       538,
+       350
+      ],
+      [
+       543,
+       520
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       537,
+       205
+      ],
+      [
+       537,
+       250
+      ]
+     ],
+     "use": "control"
+    },
+    {
+     "vertical": [
+      [
+       208,
+       430
+      ],
+      [
+       212,
+       480
+      ]
+     ],
+     "use": "control"
+    }
+   ],
+   "initial": {
+    "x": -95.8,
+    "y": 1.6,
+    "z": 207.2,
+    "yaw": 61,
+    "pitch": 0.0,
+    "roll": 0.0,
+    "f": 1201.8
+   },
+   "initialBasis": "phone pin; phone heading; ground eye height; 26 mm-equivalent lens from EXIF",
+   "heightPrior": [
+    1.65,
+    0.1
+   ],
+   "regionPrior": {
+    "polygon": [
+     [
+      -97.9,
+      201.4
+     ],
+     [
+      -97.0,
+      200.9
+     ],
+     [
+      -96.2,
+      202.2
+     ],
+     [
+      -97.1,
+      202.7
+     ]
+    ],
+    "sigma": 0.3
+   },
+   "solved": {
+    "pose": {
+     "x": -96.801,
+     "y": 1.643,
+     "z": 201.122,
+     "yaw": 63.817,
+     "pitch": -16.494,
+     "roll": -0.572,
+     "f": 1212.473
+    },
+    "sigma": {
+     "x": 23.049,
+     "y": 0.1,
+     "z": 37.452,
+     "f": 23.79,
+     "yaw": 100.533,
+     "pitch": 3.937,
+     "roll": 0.995
+    },
+    "rmsControlPx": 6.6,
+    "rmsCheckPx": null,
+    "rmsCheckM": null,
+    "residuals": [
+     {
+      "ref": "building:6364801UF1366S_part2:0:corner",
+      "use": "control",
+      "px": 13.7,
+      "m": 0.25,
+      "depth": 22.5
+     },
+     {
+      "ref": "building:6364801UF1366S_part2:74:corner",
+      "use": "control",
+      "px": 12.9,
+      "m": 0.26,
+      "depth": 24.2
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 3.3
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 3.9
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 0.8
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 2.9
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 1.2
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 1.0
+     },
+     {
+      "ref": "vertical",
+      "use": "control",
+      "px": 0.8
+     }
+    ]
+   }
   }
  }
 }

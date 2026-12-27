@@ -11,6 +11,222 @@
     "needs-photos": "Worth improving; more photos wanted."
   },
   "features": {
+    "south_pool_fronts.json:west-sea-end": {
+      "level": "estimated",
+      "why": "IMG_2635 and IMG_2645 show the upper windows and the one-storey extension with its door, hood and finials. Its 2 m depth and the door on its north side are read from one distant view (IMG_2188)."
+    },
+    "south_pool_fronts.json:west-grille-house": {
+      "level": "estimated",
+      "why": "IMG_2645, IMG_2635 and IMG_3033 show the glazed door in its sunk arch, the small balcony, the square window and the window cage. The arrangement is visible, but its offsets along the wall remain estimated."
+    },
+    "south_pool_fronts.json:west-arcade": {
+      "level": "estimated",
+      "why": "IMG_2645, IMG_2635, IMG_3033 and IMG_2978 show the six shutters, tiled eave, pilasters, lanterns and gate. The arch is drawn 2.6 m wide as photographed; the passage behind it stays at the model's narrower width. The arrangement is visible, but its offsets along the wall remain estimated."
+    },
+    "south_pool_fronts.json:west-terrace-house": {
+      "level": "estimated",
+      "why": "IMG_2645, IMG_2635 and IMG_3033 show the chimney, terrace railing, hooded door and the three shuttered doors between columns. The arrangement is visible, but its offsets along the wall remain estimated."
+    },
+    "south_pool_fronts.json:west-timber-balcony": {
+      "level": "estimated",
+      "why": "IMG_2645, IMG_2635 and IMG_3033 show the timber balcony, its tiled roof, the doors behind it and the wide door and lanterns below. The arrangement is visible, but its offsets along the wall remain estimated."
+    },
+    "south_pool_fronts.json:west-north-end-balcony": {
+      "level": "estimated",
+      "why": "The balcony door and cornice are clear in IMG_2645 and IMG_3033. The north half and its ground-floor projection are seen only at a flat angle."
+    },
+    "south_pool_fronts.json:west-north-end": {
+      "level": "estimated",
+      "why": "Seen only at a flat angle in IMG_3033 and IMG_2349, behind plants."
+    },
+    "south_pool_fronts.json:east-picture-window": {
+      "level": "estimated",
+      "why": "IMG_2642 and IMG_3034 show the picture window, its hood and sill, the glazed door and the awning box. The arrangement is visible, but its offsets along the wall remain estimated."
+    },
+    "south_pool_fronts.json:east-paired-doors": {
+      "level": "estimated",
+      "why": "IMG_2642 and IMG_3034 show the paired doors, balcony, wide door and awning box. The 0.18 m step back from the next wall is not in the registry footprint. The arrangement is visible, but its offsets along the wall remain estimated."
+    },
+    "south_pool_fronts.json:east-loggia": {
+      "level": "estimated",
+      "why": "IMG_3034 and IMG_2349 show the white columns, tiled roof and railings. Climbers hide the doors behind and most of the ground floor."
+    },
+    "south_pool_fronts.json:east-north-end": {
+      "level": "estimated",
+      "why": "IMG_3034 and IMG_2349 show the upper door and window. The hedge hides most of the ground floor."
+    },
+    "south_pool_fronts.json:east-corner-side": {
+      "level": "estimated",
+      "why": "IMG_2642 and IMG_2643 show a plain low wall with a moulded top; climbers cover much of it."
+    },
+    "south_pool_fronts.json:east-corner-sea": {
+      "level": "estimated",
+      "why": "The opening is mostly behind the cactus in IMG_3034."
+    },
+    "south_pool_fronts.json:north-single-door": {
+      "level": "estimated",
+      "why": "Seen from 45 m in IMG_2349 and IMG_3033; the ground floor is hidden."
+    },
+    "south_pool_fronts.json:north-paired-doors": {
+      "level": "estimated",
+      "why": "Seen from 45 m in IMG_2349 and IMG_3033."
+    },
+    "south_pool_fronts.json:north-long-balcony": {
+      "level": "estimated",
+      "why": "Seen from 45 m in IMG_2349 only. The depth of the roof block is a guess."
+    },
+    "south_pool_fronts.json:east-corner-terrace": {
+      "level": "estimated",
+      "why": "IMG_2643, IMG_3034 and IMG_2642 show a one-storey corner with a terrace, an outside stair with a brown railing and a shuttered door. Its depth and the number of steps are estimated."
+    },
+    "south_pool_fronts.json:east-turret": {
+      "level": "estimated",
+      "why": "IMG_3034, IMG_2644 and IMG_2350 show the arched shutter bays, slim columns and tiled cone. Bay spacing is measured on the lawn side only and repeated round the back; shutters shown closed, though some stand open."
+    },
+    "south_pool_fronts.json:east-candelabra": {
+      "level": "estimated",
+      "why": "IMG_3034, IMG_2642 and IMG_2643 show it. Its position crosses IMG_3034 with IMG_2642, whose camera is only weakly solved, so the position is not proven."
+    },
+    "south_pool_fronts.json:north-row-terrace": {
+      "level": "inferred",
+      "why": "Pale paving between the north row and its lawn shows on the aerial photo only. Its outline, stone and finish are guesses; its level is the laser survey's, 0.55 to 0.63 m."
+    },
+    "south_pool_fronts.json:east-white-planters": {
+      "level": "estimated",
+      "why": "Three low white boxes in IMG_3034; size by eye."
+    },
+    "south_pool_fronts.json:west-gate-hedge-sea": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645 and IMG_2642 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-gate-hedge-north": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645 and IMG_2642 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-terrace-hedge": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-north-hedge": {
+      "level": "estimated",
+      "why": "Seen in IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-round-shrub": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-strap-leaves": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-tall-shrub": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645 and IMG_2635. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:west-balcony-climber": {
+      "level": "estimated",
+      "why": "Seen in IMG_2645 and IMG_3033. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-corner-hedge": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034 and IMG_2642. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-middle-hedge": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034 and IMG_2642. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-loggia-hedge": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034 and IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-north-hedge": {
+      "level": "estimated",
+      "why": "Seen in IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-corner-climber": {
+      "level": "estimated",
+      "why": "Seen in IMG_2642 and IMG_3034. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-middle-climber": {
+      "level": "estimated",
+      "why": "Seen in IMG_2642 and IMG_3034. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:east-loggia-climber": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:turret-bougainvillea": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034 and IMG_2642. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:turret-shrub-west": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034 and IMG_2643. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:turret-shrub-middle": {
+      "level": "estimated",
+      "why": "Seen in IMG_3034 and IMG_2643. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:north-row-climber": {
+      "level": "estimated",
+      "why": "Seen in IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "south_pool_fronts.json:north-row-bougainvillea": {
+      "level": "estimated",
+      "why": "Seen in IMG_2349. Its line along the wall is measured from one camera; its depth and distance from the wall are by eye."
+    },
+    "plain_fronts.json:south-pool-front-west-sea-end": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-west-grille-house": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-west-arcade": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-west-terrace-house": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-west-timber-balcony": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-west-north-end-balcony": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-west-north-end": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-east-picture-window": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-east-loggia": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-east-north-end": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-east-corner-sea": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-north-paired-doors": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
+    "plain_fronts.json:south-pool-front-north-long-balcony": {
+      "level": "estimated",
+      "why": "The photos show different balconies and porch roofs from the generated ones; the photographed ones are in data/south_pool_fronts.json. The boundary used to suppress generated details is estimated."
+    },
     "building:6265201UF1366N_part1": {"level": "estimated", "why": "Registry fixes the single-storey footprint. IMG_3167 shows the shuttered gallery above it. The upper recess, rail height, canopy pitch and shutter widths are provisional estimates, not a surveyed floor change."},
     "area:beach": {
       "level": "estimated",
@@ -1619,6 +1835,32 @@
     }
   },
   "gaps": [
+    {
+      "id": "gap:south-pool-unphotographed-fronts",
+      "name": "South pool row ends and paseo-side fronts still generated",
+      "at": [
+        -60.9,
+        179.5
+      ],
+      "photos": [
+        "IMG_2350.jpg",
+        "IMG_2644.jpg"
+      ],
+      "why": "No photo shows the north ends of the west and east rows or the sea end of the west row, and yuccas hide most of the east row's paseo side. Their openings are still generated."
+    },
+    {
+      "id": "gap:south-pool-corner-in-base",
+      "name": "South pool east corner is one storey in the photos, two in the 3D model",
+      "at": [
+        -73.1,
+        187.7
+      ],
+      "photos": [
+        "IMG_2643.jpg",
+        "IMG_3034.jpg"
+      ],
+      "why": "Afterlight builds the terrace, stair, turret roof, projections and photographed roof heights. The 3D model shows only the photographed doors, windows and balconies on the plain registry blocks."
+    },
     {
       "id": "gap:middle-pool-west-fronts",
       "name": "Middle pool, west house fronts: hidden and unmeasured parts",
