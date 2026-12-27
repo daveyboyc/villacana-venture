@@ -6,7 +6,7 @@ const {parseArgs} = require('node:util')
 const baseReader = require('./base.cjs')
 const walkReader = require('./walk.cjs')
 const viewReader = require('./views.cjs')
-const {combine} = require('./report.cjs')
+const {combine,digest} = require('./report.cjs')
 
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:8e6}).trim()
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
@@ -22,6 +22,11 @@ function evidence(file) {
   return typeof file==='string' && /^(docs|src|data|public|refs|reference)\//.test(file) &&
     !file.split('/').includes('..') && fs.existsSync(file) && fs.statSync(file).isFile() &&
     fs.statSync(file).size>0 && fs.realpathSync(file).startsWith(process.cwd()+path.sep)
+}
+
+function counterpart(ref) {
+  const [file,id]=ref.split('#')
+  return evidence(file) && fs.readFileSync(file,'utf8').split(/[^A-Za-z0-9_$-]+/).includes(id)
 }
 
 function loadDecisions(areas) {
@@ -53,6 +58,7 @@ function render(report) {
   return [
     '# Resort coverage audit','',
     'Candidate `'+report.revision+'` · Input validation '+(report.valid?'passed':'failed')+'.',
+    'Base inventory · '+(report.inventory.representation || 'unrecognised')+'.',
     'Review fingerprint `'+report.fingerprint+'`.','',
     'Shared records appear in every affected area and only once globally. Unknown destinations and edges remain outside the public fractions until classified. A zero denominator is unassessed.','',
     '| Area | Base IDs matched | Excluded | Public directions passed | Public destinations reached | Access | Unknown access | Edges with untested directions | Unplaced | Elena finish | Findings |',
@@ -78,12 +84,22 @@ async function main() {
   const pathFor=id=>path.join(output,id)
   fs.mkdirSync(output,{recursive:true})
   if (fs.realpathSync(output)!==path.resolve(output)) throw Error('Refusing linked output directory')
+  const stem=pathFor(values.area || 'global')
+  for (const file of [stem+'.json',stem+'.md',pathFor('base.json')]) {
+    const stat=fs.lstatSync(file,{throwIfNoEntry:false})
+    if (stat && (!stat.isFile() || stat.nlink>1)) throw Error('Refusing linked output '+file)
+  }
   const baseFile=values.base || pathFor('base.json')
   if (!values.base) await capture(baseFile)
   const base=read(baseFile)
   const authority=baseReader.inventory(baseReader.sourceInventory(),{})
-  const digests={base:baseReader.inputDigest(),walk:walkReader.fingerprint(),views:viewReader.fingerprint()}
-  const expected={...catalog.base,features:authority.features,authoredRecords:authority.authoredRecords,
+  // The optional GLB can replace two crossed banana cards before or after A observes the kit.
+  // Validate the entire ledger for each observed state. An unrelated +4 must never pass.
+  const {timestamp,revision:captured,base:parent,...inventory}=base
+  const inventoryHash=digest(inventory)
+  const variant=read('docs/coverage/report/inventories.json')[inventoryHash]
+  const digests={walkEvidence:digest(catalog.walk),viewsEvidence:digest(catalog.views),base:baseReader.inputDigest(),walk:walkReader.fingerprint(),views:viewReader.fingerprint()}
+  const expected={...catalog.base,...variant,inventoryError:!variant,features:authority.features,authoredRecords:authority.authoredRecords,
     nodes:catalog.walk.nodes,edges:catalog.walk.edges,destinations:catalog.walk.destinations,
     views:catalog.views.views,digests}
   // A fresh local Base capture may follow a squash merge. The pinned exporter revision does
@@ -101,7 +117,8 @@ async function main() {
   }
   const viewErrors=viewReader.verify(views,path.resolve(path.dirname(sources.views),views.captureDir))
   const report=combine({base,walk,views,areas,revision,decisions:loadDecisions(areas),file:evidence,
-    expected,checkRevision,viewErrors})
+    expected,checkRevision,counterpart,viewErrors})
+  report.inventory={inventoryHash,...variant}
   report.sources={...sources,base:baseFile}
   if (values.area) {
     const local=r=>r.areas.includes(values.area)
@@ -111,7 +128,6 @@ async function main() {
     report.problems=report.problems.filter(p=>p.global||local(p))
     report.summaries=report.summaries.filter(s=>s.area===values.area)
   }
-  const stem=pathFor(values.area || 'global')
   fs.writeFileSync(stem+'.json',JSON.stringify(report)+'\n')
   fs.writeFileSync(stem+'.md',render(report))
   console.log(stem+'.json',stem+'.md',report.valid?'inputs valid':'invalid inputs')

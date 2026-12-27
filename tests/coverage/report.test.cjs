@@ -22,10 +22,10 @@ function sample() {
     nodes:walk.nodes,destinations:walk.destinations,views:[],digests})
   const review={owner:'eva',reviewer:'verifier',author:'builder',reviewedSha:revision,reason:'photo and return walk',
     pr:123,issue:345,evidence:['proof.jpg'],fingerprint:digest(digests)}
-  const decisions=[{...review,id:f.id,result:'richer',afterlight:['X3:planter'],confidence:'estimated',finish:'elena'},
+  const decisions=[{...review,id:f.id,result:'richer',afterlight:['src/pilot/planter.ts#planter'],confidence:'estimated',finish:'elena'},
     {...review,id:destination.id,access:'public',routes:[edge.id]}]
   return {base,walk,views,expected,revision,areas:['eva','middle-pool','whole-resort'],decisions,
-    file:f=>!!f && f!=='missing',checkRevision:(name,r)=>(r.revision || r.reviewedSha)===revision}
+    counterpart:ref=>ref==='src/pilot/planter.ts#planter',file:f=>!!f && f!=='missing',checkRevision:(name,r)=>(r.revision || r.reviewedSha)===revision}
 }
 const area=(data,id='eva')=>combine(data).summaries.find(s=>s.area===id)
 
@@ -62,6 +62,12 @@ for (const [label,damage] of Object.entries({
   'dangling endpoint':s=>s.walk.nodes.pop(),
   'missing evidence':s=>s.decisions[0].evidence=['missing'],
   'invented exclusion':s=>s.decisions[0].result='reviewed non-physical',
+  'unrelated trace':s=>s.walk.edges[0].forward.trace.forEach(t=>t.x+=100),
+  'wrong direction':s=>s.walk.edges[0].reverse.trace.reverse(),
+  'restricted destination':s=>s.walk.destinations[0].access=s.expected.destinations[0].access='restricted',
+  'unrelated route':s=>s.walk.destinations[0].bounds=s.expected.destinations[0].bounds=[99,99,100,100],
+  'invented counterpart':s=>s.decisions[0].afterlight=['src/pilot/planter.ts#imaginary'],
+  'self approval with spaces':s=>s.decisions[0].reviewer=' @BUILDER ',
   'self approval':s=>s.decisions[0].author='verifier',
   'conflicting reviews':s=>s.decisions.push(s.decisions[0]),
   'unrecognized decision':s=>s.decisions[0].id='not:here',

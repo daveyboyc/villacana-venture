@@ -13,6 +13,33 @@ const digest = value => createHash('sha256').update(JSON.stringify(value)).diges
 const statuses = ['unknown','equivalent','richer','missing','wrong','duplicate','reviewed non-physical']
 const accepted = state => state==='equivalent' || state==='richer'
 
+const identity = value => value.trim().replace(/^@/,'').toLowerCase()
+
+function travelled(points,direction,trace) {
+  if (points.length!==2 || trace.length<2 ||
+      trace.some(s=>![s.x,s.z,s.floor,s.support].every(Number.isFinite))) return false
+  const [start,end]=direction==='forward' ? points : points.toReversed()
+  if (![start,end].every(p=>Array.isArray(p) && p.length===2 && p.every(Number.isFinite))) return false
+  const tolerance=Math.min(0.25,Math.hypot(start[0]-end[0],start[1]-end[1])/3)
+  const near=(point,s)=>Math.hypot(s.x-point[0],s.z-point[1])<tolerance
+  return near(start,trace[0]) && near(end,trace.at(-1))
+}
+
+// Route order is authored. Allow either first direction, but require an unbroken chain to the site.
+function reaches(row,routes,rows,invalidIds) {
+  if (row.access==='restricted' || !validBounds(row.bounds) || !Array.isArray(routes) || !routes.length) return false
+  let ends
+  for (const id of routes) {
+    const e=rows.get(id)
+    if (e?.category!=='edge' || e.access!=='public' || invalidIds.has(id) ||
+        !directions.every(k=>e[k]==='passed')) return false
+    ends=[e.from,e.to].flatMap((id,i)=>!ends || ends.some(t=>t.id===id)
+      ? [{id:i ? e.from : e.to,point:e.points[1-i]}] : [])
+  }
+  const [x0,z0,x1,z1]=row.bounds
+  return ends.some(({point:[x,z]})=>x>=x0 && z>=z0 && x<=x1 && z<=z1)
+}
+
 function fraction(passed, required, blockers) {
   const state = !required ? 'unassessed' : passed===required && !blockers ? 'complete' : 'incomplete'
   return {passed,required,state}
@@ -62,7 +89,7 @@ function summarize(rows, problems, area) {
 }
 
 // Reviewed decisions are keyed by the unambiguous namespaced ID, never by a camera, label or proximity.
-function combine({base,walk,views,expected,areas,decisions=[],file,revision,checkRevision,viewErrors=[]}) {
+function combine({base,walk,views,expected,areas,decisions=[],file,revision,checkRevision,counterpart=()=>false,viewErrors=[]}) {
   const problems=[], rows=new Map(), invalidIds=new Set(), reviews=new Map()
   const issue=(type,row,layer='physical',invalid=false,extra={})=>{
     const id=row?.id || 'report:inputs'
@@ -99,10 +126,13 @@ function combine({base,walk,views,expected,areas,decisions=[],file,revision,chec
     headers[name]={revision:source.revision,base:source.base,timestamp:stamp,digest:hash}
     if (source.version!==1 || !Number.isFinite(Date.parse(stamp)) || !sha(source.revision) ||
         !checkRevision(name,source) || hash!==expected.digests[name]) error('stale-'+name)
+    if (expected.digests[name+'Evidence'] && expected.digests[name+'Evidence']!==digest(source))
+      error('changed-'+name+'-evidence')
     for (const detail of source.errors || []) error('capture-error',null,{name,detail})
   }
   for (const detail of viewErrors) error('view-validation',null,{detail})
   const fingerprint=digest(expected.digests)
+  if (expected.inventoryError) error('unrecognized-base-inventory')
 
   // Validate against the source reader as well as the supplied inventory. Missing records stay in scope.
   function reconcile(actual,required,kind,fields) {
@@ -161,7 +191,8 @@ function combine({base,walk,views,expected,areas,decisions=[],file,revision,chec
     if (links.length!==n.aliases.length) error('broken-authored-link',n)
     const row={...n,areas:sorted(links.flatMap(areasOf)),area:links.length===1?links[0].area:shared}
     if (!links.length) issue('unmatched-authored',row)
-    rows.set(n.id,{...row,category:'authored',areas:areasOf(row)})
+    if (rows.has(n.id)) error('duplicate-id',row)
+    else rows.set(n.id,{...row,category:'authored',areas:areasOf(row)})
   }
   if (components.size!==expected.components || base.summary.components!==components.size)
     error('component-inventory-changed')
@@ -193,7 +224,7 @@ function combine({base,walk,views,expected,areas,decisions=[],file,revision,chec
       else if (leg.outcome!=='untested') {
         result=classify({...leg,trace:leg.trace || []},e.access).outcome
         if (result!==leg.outcome) error('inconsistent-trace',row,{direction:d})
-        if (result==='passed' && (leg.trace.length<2 || leg.trace.some(s=>![s.x,s.z,s.floor,s.support].every(Number.isFinite)))) {
+        if (result==='passed' && (!travelled(e.points,d,leg.trace))) {
           result='inconclusive'
           error('invalid-trace',row,{direction:d})
         }
@@ -218,7 +249,7 @@ function combine({base,walk,views,expected,areas,decisions=[],file,revision,chec
     if (reviews.has(d.id)) {error('duplicate-decision',row); continue}
     reviews.set(d.id,d)
     if (d.owner!==row.area || d.fingerprint!==fingerprint || !sha(d.reviewedSha) ||
-        !checkRevision('decision',d) || !text(d.reviewer) || !text(d.author) || d.author===d.reviewer ||
+        !checkRevision('decision',d) || !text(d.reviewer) || !text(d.author) || identity(d.author)===identity(d.reviewer) ||
         !text(d.reason) || !Array.isArray(d.evidence) || !d.evidence.length || !d.evidence.every(file) ||
         !Number.isInteger(d.issue) || d.issue<1 || !Number.isInteger(d.pr) || d.pr<1) error('invalid-or-stale-decision',row)
   }
@@ -230,17 +261,14 @@ function combine({base,walk,views,expected,areas,decisions=[],file,revision,chec
         else if (d.result==='reviewed non-physical' && (!row.exclusionCandidate || row.components.length))
           error('invalid-exclusion',row)
         else if (accepted(d.result) && (row.exclusionCandidate || !validBounds(row.bounds) || !row.components.length ||
-            !Array.isArray(d.afterlight) || !d.afterlight.length || !d.afterlight.every(text))) error('unsupported-match',row)
+            !Array.isArray(d.afterlight) || !d.afterlight.length || !d.afterlight.every(ref=>text(ref) && /^src\/pilot\/[^#]+\.ts#[A-Za-z_$][\w$-]*$/.test(ref) && counterpart(ref)))) error('unsupported-match',row)
         else {
           row.review=d
           row.result=d.result
           row.finish=d.finish==='elena' && accepted(d.result) ? 'elena' : 'unverified'
         }
       } else if (row.category==='destination') {
-        if (d.access==='public' && d.routes?.length && d.routes.every(id=>{
-          const e=rows.get(id)
-          return e?.category==='edge' && e.access==='public' && directions.every(k=>e[k]==='passed') && !invalidIds.has(id)
-        })) Object.assign(row,{access:'public',reached:true,review:d})
+        if (d.access==='public' && reaches(row,d.routes,rows,invalidIds)) Object.assign(row,{access:'public',reached:true,review:d})
         else error('unsupported-destination',row)
       } else if (row.category==='edge' && row.access==='restricted' && d.access==='restricted' &&
           row.forward==='blocked' && ['unavailable','blocked'].includes(row.reverse)) {
@@ -253,6 +281,8 @@ function combine({base,walk,views,expected,areas,decisions=[],file,revision,chec
   const records=[...rows.values()].sort((a,b)=>a.id.localeCompare(b.id))
   const summaries=[undefined,...areas].map(area=>summarize(records,problems,area))
   return {version:1,revision,inputs:headers,fingerprint,summaries,records,problems,
+    camera:base.camera,datum:base.datum,viewSource:{browser:views.browser,viewport:views.viewport,dpr:views.dpr,
+      physicalPhone:views.physicalPhone,sourceNote:views.sourceNote,captureDir:views.captureDir},
     gaps:base.gaps,walk:{nodes:walk.nodes,edges:walk.edges},visualFindings:views.findings,profiles:views.profiles,
     valid:!problems.some(p=>p.invalid)}
 }
