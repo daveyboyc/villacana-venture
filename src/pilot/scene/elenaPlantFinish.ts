@@ -148,17 +148,17 @@ export function addElenaPlantFinish(hedge: Leaves, density: number,
     for (let j = 0; j < 6; j++) {
       const station = centre + (j - 2.5) * .126;
       const [x,z] = toWorld(GATE, station, .841);
-      const y = range(jade,.442,.476);
+      const y = range(jade,.475,.535);
       twig(x,.31,z,x,y,z,.007,.004);
       const crown = new THREE.IcosahedronGeometry(1,1)
-        .scale(.079,.086,.012).rotateY(-Math.atan2(GATE.az,GATE.ax)).translate(x,y,z);
+        .scale(.088,.139,.034).rotateY(-Math.atan2(GATE.az,GATE.ax)).translate(x,y,z);
       cores.push(crown);
       const points = crown.getAttribute("position");
-      for (let k = 0; k < Math.ceil(18 * Math.sqrt(d)); k++) {
+      for (let k = 0; k < Math.ceil(32 * Math.sqrt(d)); k++) {
         const i = 3 * Math.floor(jade() * points.count / 3);
         bud.fromBufferAttribute(points,i).lerp(edge.fromBufferAttribute(points,i+1),jade());
-        const lift = (bud.y - y) / .086;
-        flush(bud,outward,1.14 - .62*lift,.018,.95 + .38*lift,jade);
+        const lift = (bud.y - y) / .139;
+        flush(bud,outward,1.14 - .62*lift,.024,1.06 + .38*lift,jade);
       }
     }
   }

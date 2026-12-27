@@ -908,6 +908,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     float laneFinish=(1.-smoothstep(.78,1.6,abs(northGrid.y)))
         *smoothstep(9.5,10.6,northGrid.x)*(1.-smoothstep(35.9,37.3,northGrid.x));
     if (west || upperEva || branch || wp.y>=.05) laneFinish=0.;
+    vec3 returnClay=c;
     if (laneFinish>0.) {
       Tile slab=tileLattice(tileP,vec2(pitch),0.);
       float seed=hash21(slab.id+19.57);
@@ -939,7 +940,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float scuff=smoothstep(.27,.45,chip+.22*tooth)*rim;
       fired=mix(fired,vec3(.69,.49,.34),.39*scuff);
       vec3 joint=vec3(.61,.568,.493)*(.85+.28*wear+.42*tooth-.28*pitting);
-      c=mix(c,mix(fired,joint,mortar),laneFinish);
+      returnClay=mix(fired,joint,mortar);
+      c=mix(c,returnClay,laneFinish);
       rough=mix(rough,mix(.83-.19*stain,.98,mortar),laneFinish);
       float relief=.00076*grain-.0006*pitting-.0012*rim-.0024*mortar;
       h=mix(h,relief*resolved(.033),laneFinish);
@@ -1017,8 +1019,9 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     // IMG_2806. A pebbled strip meets the red ramp and the bottom
     // riser. Estimate 240 mm by projecting the strip onto the plane
     // at the pier foot. The registry apron is wider than the photo.
-    // Keep the three lane columns straight and use a provisional worn
-    // cement return for the excess width, without moving the stair.
+    // IMG_2459 shows red clay directly against the pale strip. Continue
+    // the grid into the recess only, clipping the return at the strip.
+    // The width of the cut pieces is provisional. Keep the stair fixed.
     if (laneFinish>0.) {
       vec2 offset=p-vec2(${gl(WALK.ox)},${gl(WALK.oz)});
       vec2 axis=vec2(${gl(WALK.ax)},${gl(WALK.az)});
@@ -1028,7 +1031,9 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
       float apron=(1.-smoothstep(${gl(WALK_HW)}-.025,${gl(WALK_HW)},across))
         *smoothstep(1.5*pitch-aa,1.5*pitch+aa,northGrid.y);
       float footBand=1.-smoothstep(.24-aa,.24+aa,along);
-      float amount=max(border*laneFinish,apron);
+      float amount=mix(border*laneFinish,footBand,apron);
+      // Suppress the generic lane edging across the mouth of the steps.
+      c=mix(c,returnClay,apron*(1.-footBand));
       if (amount>0.) {
         float pebble=(vnoise2(p*89.)-.5)*resolved(.024);
         float mineral=.98+.97*(grit-.5)+.54*pebble;
@@ -1048,9 +1053,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
         vec3 stone=vec3(.282,.268,.229);
         if (apron>0.) {
           float seam=clamp(min(.006,.5*northPixel.y+.003-abs(along-.24))/northPixel.y,0.,1.);
-          float wear=vnoise2(p*7.)+.34*pebble;
-          vec3 cement=vec3(.365,.31,.252)*(.82+.32*wear);
-          stone=mix(stone,mix(cement,vec3(.46,.412,.341),footBand),apron);
+          stone=mix(stone,vec3(.46,.412,.341),apron);
           mineral*=1.-.37*seam;
         }
         c=mix(c,stone*mineral*(1.-.33*contact),amount);
