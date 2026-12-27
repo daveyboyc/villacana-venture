@@ -4,13 +4,15 @@ import argparse
 import json
 from pathlib import Path
 from build_references import build, model_features, ROOT
-from placement_verification import FRAME, model_inventory, source_snapshot, packet_digest
+from placement_verification import FRAME, MEASURED_RMS_M, camera_snapshot, measured_sources, model_inventory, source_snapshot, packet_digest
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='command',required=True)
     template=sub.add_parser('template');template.add_argument('feature');template.add_argument('--task',required=True)
+    measured=sub.add_parser('measured',help="template for Dave's measured approval");measured.add_argument('feature');measured.add_argument('--task',required=True)
+    measured.add_argument('--cameras',nargs='+',required=True);measured.add_argument('--aerial',action='store_true')
     status=sub.add_parser('status');status.add_argument('feature')
     sha=sub.add_parser('digest');sha.add_argument('packet',type=Path)
     args=parser.parse_args()
@@ -25,6 +27,16 @@ def main():
     features=model_features(catalog);feature=next((f for f in features if f['id']==args.feature),None)
     if feature is None:raise SystemExit('Unknown model feature')
     state=model_inventory(ROOT,[feature['model']])[feature['id']]
+    if args.command=='measured':
+        cameras=set(args.cameras);required=set(feature['photos'])|cameras|({'map:ground'} if args.aerial else set())
+        blank=lambda source,use:{'id':'','use':use,'source':source,'sourcePixel':None,'modelPoint':None,'identification':'',**({} if source=='map:ground' else {'planeY':None,'planeBasis':''})}
+        used=sorted(cameras)+(['map:ground'] if args.aerial else [])
+        print(json.dumps({'id':'REPLACE_WITH_UNIQUE_REVIEW_ID','feature':feature['id'],'task':args.task,'method':'measured','author':'','checked':'','frame':FRAME,'toleranceM':MEASURED_RMS_M,'limitations':'','sources':sorted(required),
+            'snapshot':{'feature':state['featureDigest'],'sources':measured_sources(ROOT,required,{e['id']:e for e in catalog}),'cameras':camera_snapshot(ROOT,cameras)},
+            'points':[blank(s,'changed') for s in used]+[blank(used[0],'held-out') for _ in range(2)],
+            'residuals':{'rmsM':None,'worstM':None,'heldOutRmsM':None,'heldOutWorstM':None},
+            'overlay':{'path':'','sha256':''},'comparison':{'path':'','sha256':''},'render':{'path':'','sha256':''},'resolves':[],'supersedes':[],
+            'reviewer':{'id':'','kind':'agent','decision':'','reviewedAt':'','packetDigest':'','sourcesInspected':[],'evidence':{'path':'','sha256':''}}},indent=2,ensure_ascii=False));return
     required=set(feature['photos'])|{'map:ground'}
     packet={'id':'REPLACE_WITH_UNIQUE_REVIEW_ID','feature':feature['id'],'task':args.task,'author':'','checked':'','frame':FRAME,'toleranceM':None,'limitations':'',
             'snapshot':{'model':state['modelDigest'],'context':state['contextDigest'],'sources':source_snapshot(ROOT,required,{e['id']:e for e in catalog})},
