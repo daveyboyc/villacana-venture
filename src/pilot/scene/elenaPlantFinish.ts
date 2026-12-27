@@ -1,0 +1,75 @@
+import * as THREE from "three";
+import north from "../../../data/elena_north.json";
+import { frameFrom, toLocal, toWorld, type P2 } from "../util/geom";
+import { mulberry32, range } from "../util/rng";
+import { WALK, WALK_FLOOR } from "./site";
+
+type Leaves = { add(pose: THREE.Matrix4, tint: THREE.Color): void };
+type Twig = (x: number, y: number, z: number, tx: number, ty: number, tz: number,
+  radius: number, tipRadius: number) => void;
+
+/** Append to the existing hedge and bark batches just after the six clipped
+ * walkway crowns. Shoot lengths, colour and trimming are provisional. */
+export function addElenaPlantFinish(hedge: Leaves, density: number,
+  cores: readonly THREE.BufferGeometry[], twig?: Twig): void {
+  const d = Math.min(1, density);
+  const pose = new THREE.Matrix4(), scale = new THREE.Vector3();
+  const turn = new THREE.Euler(), rotation = new THREE.Quaternion();
+  const bud = new THREE.Vector3(), tone = new THREE.Color();
+  // Opposed, broad leaves with a shorter, upright pair at the centre.
+  // The whole shoot shares a tint; older leaves are darker underneath.
+  function flush(root: THREE.Vector3, yaw: number, pitch: number, length: number,
+    light: number, random: () => number) {
+    const olive = random();
+    for (let j = 0; j < 5; j++) {
+      const side = j % 2 ? -1 : 1;
+      const tilt = pitch + (j < 2 ? .38 : j < 4 ? .02 : -.46);
+      const azimuth = yaw + side * (j < 2 ? 1.25 : j < 4 ? .59 : .13);
+      turn.set(tilt, azimuth, side * range(random, .12, .56), "YXZ");
+      const size = length * range(random, .82, 1.12) * (j === 4 ? .78 : 1);
+      pose.compose(root, rotation.setFromEuler(turn), scale.set(1.16 * size, size, size));
+      tone.setRGB(.044 + olive * .048, .116 + olive * .056, .027 + olive * .01);
+      hedge.add(pose, tone.multiplyScalar(light * (.74 + .13 * j) * range(random, .84, 1.14)));
+    }
+  }
+
+  // IMG_2459. Pick actual vertices on the two potted shrubs, concentrating
+  // the pale new tips on the shoulders facing the light from the courtyard.
+  const pots = mulberry32(2459);
+  for (const crown of cores.slice(-6, -4)) {
+    const points = crown.getAttribute("position");
+    for (let i = 0; i < 240 * d; i++) {
+      bud.fromBufferAttribute(points, Math.floor(pots() * points.count));
+      const [a, c] = toLocal(WALK, bud.x, bud.z);
+      const height = bud.y - WALK_FLOOR;
+      if (a > 8.43 || height < .62 || Math.abs(c) < .57 || Math.abs(c) > 1.48) continue;
+      const sky = THREE.MathUtils.smoothstep(height, .73, 1.26);
+      const yaw = Math.atan2(bud.x - WALK.ox - WALK.ax * 8.25 - WALK.cx * Math.sign(c),
+        bud.z - WALK.oz - WALK.az * 8.25 - WALK.cz * Math.sign(c));
+      flush(bud, yaw, 1.45 - .77 * sky, range(pots, .058, .093), .46 + .84 * sky, pots);
+    }
+  }
+
+  // IMG_2974. New shoots on the lane face of the same thirteen stems
+  // below the grille in addElenaGrilleClimber. Leave the kerb exposed.
+  if (!twig) return;
+  const { from, to } = north.lane;
+  const f = frameFrom(from as P2, [to[0] - from[0], to[1] - from[1]]);
+  const hedgeRng = mulberry32(2974);
+  const outward = Math.atan2(-f.cx, -f.cz);
+  for (let i = 0; i < 13; i++) {
+    const s = 18.65 + .10 * i, c = Math.max(1.04, 1.32 - .341 * (s - 18.55));
+    const [x, z] = toWorld(f, s, c);
+    for (let j = 0; j < 9 * d; j++) {
+      const y = .29 + .345 * ((j * .618 + hedgeRng() * .23) % 1);
+      const depth = range(hedgeRng, .105, .177) * (y > .56 ? .67 : 1);
+      const [tx, tz] = toWorld(f, s + range(hedgeRng, -.065, .065), c - depth);
+      twig(x, Math.min(.32, y - .024), z, tx, y, tz, .004, .0015);
+      const yaw = outward + range(hedgeRng, -.54, .54);
+      flush(bud.set(tx, y, tz), yaw, 1.88 - 1.78 * y, range(hedgeRng, .061, .087),
+        .22 + 1.52 * y, hedgeRng);
+      flush(bud.lerp(new THREE.Vector3(x, Math.min(.32, y - .024), z), .25),
+        yaw + .68, 1.34, .074, .23 + .88 * y, hedgeRng);
+    }
+  }
+}
