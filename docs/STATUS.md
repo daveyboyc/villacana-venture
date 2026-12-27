@@ -18,6 +18,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 - [#555 · Silvia, Patricia, Jorge, Teodoro and Guillermo](coverage/areas/seaward-lanes/README.md) — Silvia stops about 0.90 m short of the mapped Patricia axis. The return works. Guillermo also has an unresolved lower approach.
 
+- [#556 · main pool and toddler pool](coverage/areas/main-pool/README.md) — The main and toddler basins are absent from the coast build. The promenade works in both directions and the closed gate blocks entry.
+
 ## Being worked on
 
 | Piece | Area | Where | State |
