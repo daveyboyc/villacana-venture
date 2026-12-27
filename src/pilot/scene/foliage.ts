@@ -1,4 +1,6 @@
 import { westEdges, westPlanting, westPatioY, northEdges, northPatioY, planting as patioHedge } from "./northPatios";
+import { plantGatewayPatio } from "../areas/NP1/planting";
+import { onPatio, patioFront, patioWest } from "../areas/NP1/plan";
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import { patioHedges, patioShrubs, patioTrees } from "../areas/MP1/patios";
 import { poolWestFront, westVines } from "../areas/MP1/westFronts";
@@ -1275,7 +1277,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         }
       }
     }
-    const undo = c.shadeHost || blueBay || (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa || c.hidden || poolWestFront(c.p,c.q) === "traced" ? discardPlant() : undefined;
+    const undo = c.shadeHost || blueBay || (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa || c.hidden || patioFront(c.p,c.q) || poolWestFront(c.p,c.q) === "traced" ? discardPlant() : undefined;
     // IMG_2203, looking out of the east arch. Only the first bay of the
     // 17.1 m opposing wall has this view. Keep all neighbouring masses.
     const [along, across] = toLocal(WALK, ...c.p);
@@ -1780,10 +1782,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const discardNorthPalm = discardPlant();
   tallPalm(-169.9, 11.6, 5.4);
   discardNorthPalm();
+  // The Elena gateway patio (areas/NP1) stands where these two grew. No photo shows either: keep only their draws.
+  const underPatio = discardPlant();
   tallPalm(-169.7, 28.4, 4.3);
+  underPatio();
   strelitzia(-178.87, 26.5, 2.4);
   strelitzia(-178.15, 26.19, 2.1);
+  const onApron = discardPlant();
   strelitzia(-172.2, 28.4);
+  onApron();
   agave(-178.0, 28.1, 0.75);
   // This old procedural agave straddles the traced coping.
   const oldAgave = discardPlant();
@@ -1990,9 +1997,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
 
   for (const side of [-1,1]){
     const a = toWorld(GATE,-0.3,side*1.6), b = toWorld(GATE,-3.7,side*1.6);
+    // The patio's planter and its own hedge stand on one side.
+    const planted = onPatio(...toWorld(GATE,-1.5,side*1.6)) ? discardPlant() : undefined;
     hedgeRow(...a,...b,side > 0 ? 1.1 : 0.74,0.68);
+    planted?.();
   }
-  hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7);
+  // Keep the old random draws and collision pins. NP1 now draws the rounded
+  // leaf canopy on this run, including its exposed end beside the west stair.
+  const undoDeckClip = discardPlant(true);
+  hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7, DECK.x1 - 2.2 - patioWest);
+  undoDeckClip();
   const oldWestRow = discardPlant();
   hedgeRow(DECK.x0 + 0.5, DECK.z0 + 0.8, DECK.x0 + 0.5, DECK.z1 - 2.6, 0.95, 0.7);
   oldWestRow();
@@ -2094,6 +2108,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const g = new THREE.Color(range(rng, 0.05, 0.1), range(rng, 0.12, 0.2), range(rng, 0.025, 0.045));
       const rx = range(rng, -0.35, 0.35), ry = rng() * 6.3;
       const rz = range(rng, -0.3, 0.3), size = range(rng, 0.06, 0.11);
+      if (onPatio(x,z)) continue;
       const dx = x + 169.65, dz = z - 18.10;
       if (Math.abs(c*dx - s*dz) < .59 + .06 && Math.abs(s*dx + c*dz) < .42 + .06) continue;
       // IMG_3169. Close-cut turf around the pump and hatch. Keep all
@@ -3608,6 +3623,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       }
     }
   }
+  // The enclosed patio by the Elena gateway (areas/NP1), also after everything that was here before it.
+  plantGatewayPatio({ deckRow: [DECK.x0 + 0.6, patioWest, DECK.z1 - 0.55], leaf: leafS, hedge: hedgeS, bract: bractS, flower: flowerS, cores, density: D, place, trunk });
 
   // IMG_2204 x646 and x816, IMG_2206 x1380. The left pair overlap
   // below a broad flowering crown. A taller single stem stands at the

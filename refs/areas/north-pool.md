@@ -268,15 +268,18 @@ graph LR
   F64 --> PIMG_3167_jpg(["IMG_3167"])
   F64 --> PIMG_3169_jpg(["IMG_3169"])
   F64 --> PIMG_3170_jpg(["IMG_3170"])
-  A --> F65["North pool · low northern patio plinths and white steps · disputed"]
-  F65 --> PIMG_2204_jpg(["IMG_2204"])
-  F65 --> PIMG_2205_jpg(["IMG_2205"])
+  A --> F65["Elena gateway · western hedge continuation · unreviewed"]
   F65 --> PIMG_2207_jpg(["IMG_2207"])
-  F65 --> PIMG_2208_jpg(["IMG_2208"])
-  A --> F66["North pool · north-west raised terrace and tiled stair · disputed"]
+  F65 --> PIMG_3167_jpg(["IMG_3167"])
+  A --> F66["North pool · low northern patio plinths and white steps · disputed"]
   F66 --> PIMG_2204_jpg(["IMG_2204"])
-  F66 --> PIMG_2206_jpg(["IMG_2206"])
+  F66 --> PIMG_2205_jpg(["IMG_2205"])
+  F66 --> PIMG_2207_jpg(["IMG_2207"])
   F66 --> PIMG_2208_jpg(["IMG_2208"])
+  A --> F67["North pool · north-west raised terrace and tiled stair · disputed"]
+  F67 --> PIMG_2204_jpg(["IMG_2204"])
+  F67 --> PIMG_2206_jpg(["IMG_2206"])
+  F67 --> PIMG_2208_jpg(["IMG_2208"])
 ```
 
 ## Placement evidence
@@ -350,6 +353,7 @@ graph LR
 | `pool:north` | disputed | matches | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy north-pool-ladder-recess |
 | `pool_decks.json:north-deck` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `raised_terraces.json:north-pool-gateway-patio` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `raised_terraces.json:north-pool-gateway-west-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `raised_terraces.json:north-pool-north-patios` | disputed | differs | open discrepancy photo-discrepancy:470b4812a010baec; open model-loop discrepancy north-row-front-depth |
 | `raised_terraces.json:north-pool-west-terrace` | disputed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy north-west-terrace-extents |
 
@@ -399,7 +403,7 @@ Renders from each photo's camera compared with the photo (`data/photo_checks.jso
 | [IMG_2205.jpg](../../public/photos-ref/IMG_2205.jpg) | upper-floor | layout, facades, view | North pool from above, looking north to the mountains **Looks at:** The north pool. **Note:** Taken from an upper floor; the camera pin is inside a building. _Used by: pool:north, backdrop.json:photo-trees, backdrop.json:aerial-trees, pool_decks.json:north-deck, raised_terraces.json:north-pool-north-patios, raised_terraces.json:north-pool-gateway-patio, ground_plan_north_pool.json:north-pool-lawn, ground_plan_north_pool.json:north-pool-lawn-path, ground_plan_north_pool.json:calle-isabel-crazy-paving, ground_plan_north_pool.json:calle-isabel-east-paving, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-north-row-recess, plain_fronts.json:north-pool-north-row-return, plain_fronts.json:north-pool-parasol-house, plain_fronts.json:north-pool-isabel-east-block, plain_fronts.json:north-pool-station-parapet, north_pool_frontages.json:np-patio-parasol, north_pool_frontages.json:np-patio-loungers, north_pool_frontages.json:np-patio-side-table, north_pool_frontages.json:np-patio-armchair, north_pool_frontages.json:np-patio-dining-a, north_pool_frontages.json:np-porch-armchairs-b, north_pool_frontages.json:np-porch-lounger-c, north_pool_frontages.json:np-porch-dining-d, north_pool_frontages.json:station-folded-parasol, north_pool_frontages.json:np-bougainvillea-3, north_pool_frontages.json:np-awning-grey, north_pool_frontages.json:np-awning-white, north_pool_frontages.json:np-shower-east, north_pool_frontages.json:np-shower-north-w, north_pool_frontages.json:np-shower-north-e, north_pool_frontages.json:np-east-deck-hatch, north_pool_frontages.json:np-cover-ne, north_pool_frontages.json:np-cover-se._ |
 | [IMG_2206.jpg](../../public/photos-ref/IMG_2206.jpg) | upper-floor | layout, facades | North pool from above, west side terraces **Looks at:** The north pool, west side. _Used by: pool:north, backdrop.json:photo-trees, backdrop.json:aerial-trees, pool_decks.json:north-deck, raised_terraces.json:north-pool-west-terrace, ground_plan_north_pool.json:north-pool-lawn, ground_plan_north_pool.json:north-pool-lawn-path, ground_plan_north_pool.json:north-pool-west-gated-patio, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-station-near, plain_fronts.json:north-pool-station-notch-west-face, plain_fronts.json:north-pool-gated-patio-walls, plain_fronts.json:north-pool-station-parapet, north_pool_frontages.json:west-patio-parasol, north_pool_frontages.json:west-patio-bougainvillea, north_pool_frontages.json:west-patio-gate-1, north_pool_frontages.json:west-patio-gate-2, north_pool_frontages.json:np-nw-roof-water-tanks, north_pool_frontages.json:np-cover-sw, north_pool_frontages.json:np-near-block-creeper, north_pool_frontages.json:np-plumbago-bed, north_pool_frontages.json:np-terrace-oleander-1, north_pool_frontages.json:np-terrace-oleander-2._ |
 | [IMG_2208.jpg](../../public/photos-ref/IMG_2208.jpg) | upper-floor | materials, layout | Barrel roof tiles, curved hedges and path below, pool edge **Looks at:** The north pool garden and path below the roof. _Used by: raised_terraces.json:north-pool-west-terrace, raised_terraces.json:north-pool-north-patios, ground_plan_north_pool.json:north-pool-lawn-path, ground_plan_north_pool.json:north-pool-west-gated-patio, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-station-near, plain_fronts.json:north-pool-gated-patio-walls, plain_fronts.json:north-pool-station-parapet, north_pool_frontages.json:west-patio-bougainvillea, north_pool_frontages.json:west-patio-gate-1, north_pool_frontages.json:west-patio-gate-2, north_pool_frontages.json:np-bollard-sw, north_pool_frontages.json:np-near-block-creeper, north_pool_frontages.json:np-plumbago-bed._ |
-| [IMG_2207.jpg](../../public/photos-ref/IMG_2207.jpg) | upper-floor | materials, planting | Looking down over lichen-mottled barrel roof tiles to the north pool garden **Looks at:** The north pool garden below the roof. **Compass:** the subject is 60° from the phone heading; trust looksAt, not the heading. _Used by: raised_terraces.json:north-pool-north-patios, raised_terraces.json:north-pool-gateway-patio, ground_plan_north_pool.json:north-pool-patio-front-paving, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-station-near, plain_fronts.json:north-pool-station-parapet, north_pool_frontages.json:station-folded-parasol, north_pool_frontages.json:station-chiminea, north_pool_frontages.json:station-patio-dining, north_pool_frontages.json:np-bollard-east._ |
+| [IMG_2207.jpg](../../public/photos-ref/IMG_2207.jpg) | upper-floor | materials, planting | Looking down over lichen-mottled barrel roof tiles to the north pool garden **Looks at:** The north pool garden below the roof. **Compass:** the subject is 60° from the phone heading; trust looksAt, not the heading. _Used by: raised_terraces.json:north-pool-north-patios, raised_terraces.json:north-pool-gateway-patio, raised_terraces.json:north-pool-gateway-west-bed, ground_plan_north_pool.json:north-pool-patio-front-paving, plain_fronts.json:north-pool-station-row, plain_fronts.json:north-pool-station-near, plain_fronts.json:north-pool-station-parapet, north_pool_frontages.json:station-folded-parasol, north_pool_frontages.json:station-chiminea, north_pool_frontages.json:station-patio-dining, north_pool_frontages.json:np-bollard-east._ |
 | `reference/apple-maps/02-3d-north-pool.png` | aerial | layout, facades | Apple Maps 3D: north pool and surrounding terraces _Used by: north_west_canopies.json:north-west-balcony-canopy-1, north_west_canopies.json:north-west-balcony-canopy-2, north_west_canopies.json:north-west-balcony-canopy-3._ |
 | `reference/apple-maps/08-3d-north-pool-looking-west-porches.png` | aerial | facades | Apple Maps 3D: north pool looking west, front porches, tiled canopies, balconies _Used by: north_west_canopies.json:north-west-balcony-canopy-1, north_west_canopies.json:north-west-balcony-canopy-2, north_west_canopies.json:north-west-balcony-canopy-3._ |
 | `reference/apple-maps/09-3d-north-pool-looking-south.png` | aerial | layout | Apple Maps 3D: north pool looking south, lawn ring, curved path, deck _Used by: north_west_canopies.json:north-west-balcony-canopy-1, north_west_canopies.json:north-west-balcony-canopy-2, north_west_canopies.json:north-west-balcony-canopy-3._ |
@@ -422,7 +426,7 @@ The camera stood in or near this area. Check what the picture actually shows bef
 
 | Reference | Viewpoint | Use for | What it shows |
 | --- | --- | --- | --- |
-| [IMG_3167.jpg](../../public/photos-ref/IMG_3167.jpg) | not reviewed | not reviewed | IMG_3167 _Used by: raised_terraces.json:north-pool-gateway-patio, plain_fronts.json:elena-gateway-bay, north_pool_frontages.json:station-folded-parasol, north_pool_frontages.json:gateway-patio-climber, north_pool_frontages.json:gateway-patio-door-east, north_pool_frontages.json:gateway-patio-door-west._ |
+| [IMG_3167.jpg](../../public/photos-ref/IMG_3167.jpg) | not reviewed | not reviewed | IMG_3167 _Used by: raised_terraces.json:north-pool-gateway-patio, raised_terraces.json:north-pool-gateway-west-bed, plain_fronts.json:elena-gateway-bay, north_pool_frontages.json:station-folded-parasol, north_pool_frontages.json:gateway-patio-climber, north_pool_frontages.json:gateway-patio-door-east, north_pool_frontages.json:gateway-patio-door-west._ |
 | [IMG_3160.jpg](../../public/photos-ref/IMG_3160.jpg) | not reviewed | not reviewed | IMG_3160 |
 | [IMG_3163.jpg](../../public/photos-ref/IMG_3163.jpg) | not reviewed | not reviewed | IMG_3163 |
 | [IMG_3164.jpg](../../public/photos-ref/IMG_3164.jpg) | not reviewed | not reviewed | IMG_3164 |
