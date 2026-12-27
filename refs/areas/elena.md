@@ -200,6 +200,8 @@ graph LR
   F26 --> PIMG_2201_jpg(["IMG_2201"])
   A --> F27["Elena north · arched gateway to the north pool lawn · unreviewed"]
   F27 --> PIMG_2363_jpg(["IMG_2363"])
+  F27 --> PIMG_2974_jpg(["IMG_2974"])
+  F27 --> PIMG_3170_jpg(["IMG_3170"])
   A --> F28["Elena north · magnolia bed · unreviewed"]
   F28 --> PIMG_2362_jpg(["IMG_2362"])
   F28 --> PIMG_2364_jpg(["IMG_2364"])
@@ -407,7 +409,7 @@ graph LR
 | `elena_lane_paving.json:elena-south-three-column` | disputed | not-comparable | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy elena-south-east-beds |
 | `elena_north.json:elena-north-garden-door-path` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `elena_north.json:elena-north-garden-wall` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
-| `elena_north.json:elena-north-gateway` | unreviewed | not-comparable | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `elena_north.json:elena-north-gateway` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `elena_north.json:elena-north-magnolia-bed` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `elena_north.json:elena-north-patio-divider` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `elena_north.json:elena-north-patio-east` | unreviewed | not-comparable | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |

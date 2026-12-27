@@ -924,6 +924,24 @@
       "why": "elena-south-east-beds: the two roof cameras disagree by 0.5 m on where the patio wall behind the hedge stands, which sets how deep the hedge bed is."
     },
     {
+      "id": "elena-north-portal-pier",
+      "area": "elena",
+      "at": [
+        -152.5,
+        40.9
+      ],
+      "look": [
+        -158.6,
+        28.0
+      ],
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-27",
+      "status": "open",
+      "ask": "At the red ramp mouth, look towards the north lawn gate. Take a level 1× photo with the lamp pier foot, bottom stair, three tile columns, west grille and gate in frame. Step one tile towards the timber doors and repeat at the same height.",
+      "why": "Issue #543. The pier masks more of the grille than in IMG_2974 and the step margin looks wide in IMG_2806. A paired view with a known offset can separate camera error from wall, planter and stair placement."
+    },
+    {
       "id": "elena-north-corner-square",
       "area": "elena",
       "at": [
