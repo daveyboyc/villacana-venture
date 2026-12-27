@@ -54,6 +54,12 @@ From run 1 (25 December 2026):
 - **Checks** — Run `node scripts/test_elena_notes.cjs` to test the planter meshes, path clearance and lamp contact. The first data change also flagged thirteen unrelated features because the fittings were a shared field. Recording them as their own feature keeps those existing positions unchanged. The bed and fittings still require measured placement. The stone shelf cannot yet be assigned to a window.
 
 
+### 27 December 2026 · Elena bed layout check after #538
+
+- **Failure** — Local layout on both main b12aa299 and #540 reported that the new lower bed was not solid. The vertex mean sits inside the bed near the house. Resolving from that impossible starting point against both surfaces moves the player only 0.287 m as the house pushes back.
+- **Evidence** — IMG_2686 and IMG_2969 show the kerb facing the lane. With the house excluded the probe moves 0.834 m. Eleven diagnostic approaches from the lane in the complete model all stopped at the 0.42 m player radius.
+- **Repair** — #542 retains an interior check and exercises the exposed kerb in the complete world. The geometry, route and player radius are unchanged. The original positions remain estimates. See the PR for the independent review and final layout results.
+
 ### 27 December 2026 · South pool integration and review
 
 - [#525 comparisons and independent verdict](reviews/pilot/L3/REVIEW.md). The reviewer accepted the repaired north door bases, closed corners, west arcade and east turret against eleven full-size photos. The two cacti are distinct. The eastern one is estimated and the one by north wall 10 is missing.
