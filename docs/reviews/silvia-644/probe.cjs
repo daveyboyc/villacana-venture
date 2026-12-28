@@ -29,10 +29,13 @@ const [a, b] = street("jorge"),
   j = frame(a, [b[0] - a[0], b[1] - a[1]]);
 const sill = (doorway.along[0] + doorway.along[1]) / 2;
 const cases = [
+  ["coast", "L3", "coast", [-120.92, 216.71], null],
   ["pool", "MP2R", "elena", at(26, 0.5), at(30.37, 0.5)],
   ["jorge", "J2", "jorge", j(50.94), j(50.94, -7)],
   ["private", "MP2R", "elena", at(sill), at(sill, doorway.across[1])],
 ];
+if (process.argv[2] && !cases.some(([id]) => id === process.argv[2]))
+  throw Error("Expected coast, pool, jorge or private");
 const lines = { north: street("silvia-north"), offset: [north, south], south: [south, end] };
 save("map", {
   lines,
@@ -44,6 +47,13 @@ save("map", {
 async function inspect({ lib, lines }) {
   const T = await import(lib),
     app = window.__pilot;
+  if (
+    document.body.classList.contains("nohud") ||
+    document.querySelector("#hud").hidden ||
+    !document.querySelector("#title").hidden ||
+    !document.querySelector("#panel").hidden
+  )
+    throw Error("Visitor controls disabled");
   const ray = new T.Raycaster(new T.Vector3(), new T.Vector3(0, -1, 0), 0, 0.6);
   const round = (n) => +n.toFixed(5);
   function sample() {
@@ -88,12 +98,30 @@ async function inspect({ lib, lines }) {
   }
   window.walkProbe = { sample };
   const runs = {};
+  // The coast builder draws a background strip. Test that mesh separately
+  // from collision. A hit alone says nothing about through access.
+  const strip = [];
+  app.world.group.traverseVisible((o) => {
+    if (o.isMesh && o.name === "lane-silvia-south" && o.layers.test(app.camera.layers)) strip.push(o);
+  });
+  const coast = { meshes: strip.length, samples: 0, hits: 0, walkableHits: 0, maxAbsDelta: null };
   for (const [name, [[x, z], [X, Z]]] of Object.entries(lines)) {
     const count = Math.ceil(Math.hypot(X - x, Z - z) * 10),
       spans = [];
     for (let i = 0; i <= count; i++) {
       const p = [x + ((X - x) * i) / count, z + ((Z - z) * i) / count],
         open = app.world.walkable(...p);
+      if (app.region === "coast" && name === "south") {
+        const y = app.world.groundY(...p);
+        ray.ray.origin.set(p[0], y + 0.3, p[1]);
+        const hit = ray.intersectObjects(strip, false)[0];
+        coast.samples++;
+        if (hit) {
+          coast.hits++;
+          if (open) coast.walkableHits++;
+          coast.maxAbsDelta = Math.max(coast.maxAbsDelta ?? 0, round(Math.abs(y - hit.point.y)));
+        }
+      }
       if (open !== spans.at(-1)?.open) spans.push({ open, from: p.map(round), count: 0 });
       spans.at(-1).count++;
       spans.at(-1).to = p.map(round);
@@ -106,6 +134,7 @@ async function inspect({ lib, lines }) {
     fov: app.camera.fov,
     yaw: (app.player.yaw * 180) / Math.PI,
     runs,
+    coast: app.region === "coast" ? coast : undefined,
     bundle: [...document.scripts].map((s) => s.src).filter(Boolean),
   };
 }
@@ -117,7 +146,8 @@ async function inspect({ lib, lines }) {
     fs.readFileSync(require.resolve("three").replace(/three\.cjs$/, "three.module.js")).toString("base64");
   try {
     for (const [id, cam, region, start, target] of cases) {
-      const yaw = (Math.atan2(target[0] - start[0], start[1] - target[1]) * 180) / Math.PI;
+      if (process.argv[2] && process.argv[2] !== id) continue;
+      const yaw = target ? (Math.atan2(target[0] - start[0], start[1] - target[1]) * 180) / Math.PI : 58;
       const pose = [...start, yaw, -12].map((n) => n.toFixed(5));
       const url =
         PILOT_BASE + "/afterlight?cam=" + cam + "&pose=" + pose + "&t=midday&q=performance&autostart=1";
@@ -138,6 +168,13 @@ async function inspect({ lib, lines }) {
       ) {
         save(id, report);
         throw Error(id + " unavailable or fallback start");
+      }
+      if (!target) {
+        save(id, report);
+        console.log(id, info.coast);
+        await p.close();
+        if (errors.length) throw Error("coast page errors");
+        continue;
       }
       for (const [leg, key, goal] of [
         ["out", "KeyW", target],
@@ -163,6 +200,8 @@ async function inspect({ lib, lines }) {
       await p.close();
       if (
         errors.length ||
+        !["stalled", "arrived"].includes(report.out.reason) ||
+        !report.out.trace.some(({ x, z }) => dist(start, [x, z]) > 0.18) ||
         report.back.reason !== "arrived" ||
         (id === "private" && report.out.reason !== "stalled")
       )
