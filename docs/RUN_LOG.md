@@ -422,6 +422,10 @@ Dave adopted the three-step process for all future improvements after the [trial
 
 Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #585 and #589 into Afterlight for #451. Used the production scene as the base to retain the resort joins, shower fittings, ring clearances and existing patios. See [the comparison protocol and estimates](PILOT.md#north-pool-integration-on-afterlight).
 
+## North Pool · #706 · ladder bends
+
+[PR #707](https://github.com/daveyboyc/villacana-venture/pull/707) tracks verification and deployment. The [direct views](reviews/north-706/README.md) compare each rail against the previous mesh in both lights. The first low south camera fell outside walkable space, so the repeat uses the ladderSouth station with a narrower field of view. Check silhouettes in addition to triangle counts. The same 35 spans per rail can follow the existing curved shoulders more closely when spaced by curvature. Neither the physical dimensions nor sustained phone performance have been measured.
+
 ## North Pool · #701 · gate soil and held #692
 
 [PR #702](https://github.com/daveyboyc/villacana-venture/pull/702) records the [gate soil comparison](reviews/north-701/README.md), tested revision, independent checks and deployment. [#693](https://github.com/daveyboyc/villacana-venture/pull/693) remains parked. The first low angle scored 7.0 and the second 7.8 despite the standard stair angle passing. The approved hedge is unchanged. The low view caught a bright opening beneath the canopy and implausible stems. Repeat this underside check when the lateral photos arrive. The separate planter material trial retained the same triangle and call counts across twelve matched frames.

@@ -137,6 +137,24 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   return steel;
 }
 
+// IMG_2204/2205 show rounded stainless shoulders. Redistribute the
+// original 35 spans without changing the Catmull path. These provisional
+// arc stations (in old ring units) limit chord error on both ladder widths.
+// Keep the socket, crown (12–13) and waterline through shaft (25–35) fixed.
+const ladderStations = [
+  0, 1, 3.79, 4.77, 5.46, 5.91, 6.37, 6.87, 7.66, 8.64, 9.78, 10.95, 12,
+  13, 14.08, 15.14, 16.11, 17, 17.83, 18.56, 19.29, 19.94, 20.75, 21.79, 23.15, 25,
+];
+class NorthLadderRail extends THREE.CatmullRomCurve3 {
+  // TubeGeometry uses this mapping for both ring centres and tangents.
+  override getUtoTmapping(u: number, distance: number) {
+    const ring = u * 35, i = Math.floor(ring);
+    if (ring > 1 && ring < 25)
+      u = THREE.MathUtils.lerp(ladderStations[i],ladderStations[i+1],ring-i) / 35;
+    return super.getUtoTmapping(u,distance);
+  }
+}
+
 export function buildPools(M: Mats, plans: PoolPlan[], northFinish = M.steel): PoolBuild {
   const group = new THREE.Group();
   group.name = "pool-gardens";
@@ -145,8 +163,8 @@ export function buildPools(M: Mats, plans: PoolPlan[], northFinish = M.steel): P
 
   const steel: THREE.BufferGeometry[] = [], court: THREE.BufferGeometry[] = [];
   const fittings = (plan: PoolPlan) => plan.id === "north" ? court : steel;
-  const pipe = (parts: THREE.BufferGeometry[], points: V3[], radius = 0.022) => {
-    const curve = new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+  const pipe = (parts: THREE.BufferGeometry[], points: V3[], radius = 0.022, Path = THREE.CatmullRomCurve3) => {
+    const curve = new Path(points.map(p=>new THREE.Vector3(...p)));
     const tube = new THREE.TubeGeometry(curve,points.length*7,radius,10,false);
     parts.push(tube);
     return tube;
@@ -173,7 +191,8 @@ export function buildPools(M: Mats, plans: PoolPlan[], northFinish = M.steel): P
       const [x,z] = sign < 0 ? a : b;
       const fx = mx+dx*sign/2, fz = mz+dz*sign/2;
       foot(parts,x,z);
-      const tube = pipe(parts,[[x,0,z],[x,0.59,z],[(x+fx)/2,0.79,(z+fz)/2],[fx,0.56,fz],[fx,-0.96,fz]]);
+      const path = parts === court ? NorthLadderRail : THREE.CatmullRomCurve3;
+      const tube = pipe(parts,[[x,0,z],[x,0.59,z],[(x+fx)/2,0.79,(z+fz)/2],[fx,0.56,fz],[fx,-0.96,fz]],.022,path);
       // Both rails are translates. Sample the first at TubeGeometry's
       // actual ring centres so the bowed shaft meets each tread.
       if (parts === court && sign < 0)
