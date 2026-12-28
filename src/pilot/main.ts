@@ -125,10 +125,13 @@ async function boot(): Promise<void> {
   let heroShafts = start().shafts ?? 1;
   let heroWarm = start().warm ?? 0;
   /** Picasso has its own two shadow boxes: 1 the car park, 2 the south end. 0 is anywhere else. */
+  // Keep both rows of casters around the North Pool in the shadow map.
+  const poolBounds = { x0:-203, x1:-137, z0:-4, z1:47 };
+  let nearNorthPool = false;
   let x3ShadowZone: 0 | 1 | 2 = 0;
   pipeline.viewEV = start().ev ?? 0;
   let skyState: SkyState = applyLook(store.value.time);
-  const shadowBounds = () => REGIONS[region].bounds ?? [undefined, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW][x3ShadowZone];
+  const shadowBounds = () => REGIONS[region].bounds ?? (nearNorthPool ? poolBounds : [undefined, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW][x3ShadowZone]);
   const refitShadow = (): void => {
     fitSunShadow(sun, skyState.dir, PRESETS[store.value.quality].shadowSize, shadowBounds());
     renderer.shadowMap.needsUpdate = true;
@@ -206,7 +209,12 @@ async function boot(): Promise<void> {
     const inX3 = region === "elena" && (x3ShadowZone > 0 ? player.x > -103 || player.z < -15 : player.x > -95 || player.z < -25);
     const south = x3ShadowZone === 2 ? player.z > 22 && player.x > -48 : player.z > 28 && player.x > -42;
     const zone = !inX3 ? 0 : south ? 2 : 1;
-    if (zone !== x3ShadowZone) {
+    // Hysteresis prevents repeated map rebuilds near the edge.
+    const pad = nearNorthPool ? 3 : 0;
+    const pool = region === "elena" && !inX3 &&
+      player.x > -195-pad && player.x < -143+pad && player.z > 1-pad && player.z < 37+pad;
+    if (zone !== x3ShadowZone || pool !== nearNorthPool) {
+      nearNorthPool = pool;
       x3ShadowZone = zone;
       if (G.uSkyWarm.value !== wantSkyWarm()) applyTime();
       else refitShadow();
@@ -608,6 +616,7 @@ async function boot(): Promise<void> {
       world = next;
       region = to;
       hero = start(); // links and notes made here reopen this build
+      nearNorthPool = false;
       x3ShadowZone = 0;
       pipeline.glareWorld = null;
       pipeline.glareAmt = 0;
@@ -640,7 +649,7 @@ async function boot(): Promise<void> {
   let lastPlace = "";
   let placeT = 0;
   const api = {
-    camera, pipeline, scene, store, player, frames: 0, fps: 0, openPanel, goHero,
+    camera, pipeline, scene, store, player, frames: 0, fps: 0, openPanel, goHero, updateSections,
     get world() { return world; },
     get region() { return region; },
     get moving() { return moving; },

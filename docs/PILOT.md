@@ -74,3 +74,25 @@ The Elena route follows the mapped lane. The alternate Miguel connection uses th
 Both pools use registry outlines extracted by `scripts/pilot_extract.py`. Keep every pool free of glass barriers, posts and invisible perimeter fences. The water itself stops the player.
 
 Click or tap the scene to enable audio on a direct camera link. Distant surf and intermittent birdsong are generated locally with Web Audio. The Sound toggle in Settings mutes the entire mix.
+
+## North Pool integration on Afterlight
+
+The North Pool and Calle Elena changes from the shared pilot through b627f41 are integrated into the connected resort. Use `/afterlight?cam=H17&t=midday` for the lawn or `/afterlight?cam=H8&t=golden` for the west deck. H6 retains the production approach. The optional H6pilot capture reproduces the earlier viewpoint.
+
+- IMG_2204 and IMG_2205 show the cream coping, blue mosaic and reflections of white fronts above darker planting. The damp return, cobalt strip, 13 m off-screen enclosure, six wave amplitudes and frequencies, and golden illumination are provisional. The two ladder centres follow o2 and o3 via the existing kit. The shader approximates the bowed shafts and three treads at 60, 320 and 580 mm below the water. The model and water heights stay fixed.
+- IMG_2204, IMG_2206 and IMG_3169 inform the split Strelitzia leaves at o7/o8, soil patches, fine turf and curved paving clearance. Shape, spacing, colour and wind allowance are provisional.
+- IMG_2974 and IMG_3169–3172 inform the gate sheet, narrow door, four stepping stones and worn mortar. The small details and dry patches are estimates. The wording on the sheet is unresolved. The six tile sounds are synthesized.
+
+Capture with a fresh directory for each run. Repeat for balanced and performance and set PHONE=1 for the additional portrait pass. In portrait use H8,H10,hedge,patioLeaves,yucca,NP6,NP5,NP7,stair,H17,deckLow,ladderEast,H6pilot,H6,H8root,H10floor. WATER_SWEEP adds four samples half a second apart at each light. Inspect rail contact at the water and glare along the treads. These samples cannot measure sustained mobile performance.
+
+```sh
+PATIO=1 FOLIAGE_STATS=1 WATER_SWEEP=1 QUALITY=balanced TIMES=midday,golden \
+  VIEWS=hedge,patioLeaves,yucca,NP6,NP5,NP7,stair,H10,H8,H17,deckLow,ladderEast,H6pilot,H6 \
+  node scripts/pilot_H1.cjs /tmp/north-main-balanced
+```
+
+### Gate review follow-up
+
+The production patio apron and the adjoining ground now use the same world-space stone pattern. Relative to the gateway, the finish fades back to the pool path between 8.5 and 9.48 m. The hedge follows the curved bed with an estimated 9–60 cm lateral correction to the pilot planting. The surface wear, stair-edge shading, hedge profile and stem shapes remain provisional. IMG_3169 and IMG_3170 inform the gate, with IMG_2974 for the lane. No mapped outline or level changed.
+
+The pilot lighting pipeline also changes the strength of edge darkening across Afterlight. Midday courtyard exposure follows the reconstructed surfaces, and the Performance preset approximates shade under the yucca crown. Existing porch shading, white walls, the mapped stair flights and production route joins are retained.

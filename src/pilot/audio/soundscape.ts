@@ -25,6 +25,64 @@ function noiseBuffer(ctx: AudioContext, seconds: number, pink = false): AudioBuf
   return b;
 }
 
+/** Bake a shoe landing on unglazed clay. The two contacts share the tile's
+ * short, uneven resonances. Only the softer sole drags across the grain. */
+function terracotta(ctx: AudioContext, noise: AudioBuffer, variant: number): AudioBuffer {
+  const hz = ctx.sampleRate;
+  const buffer = ctx.createBuffer(1, Math.ceil(hz * 0.19), hz);
+  const out = buffer.getChannelData(0);
+  const white = noise.getChannelData(0);
+  const offset = Math.floor(variant * hz * 0.25);
+  const pitch = 0.96 + 0.08 * Math.random();
+  const sole = 0.038 + 0.023 * Math.random();
+
+  // Damped modes of the shoe, the solid bed and the fired tile.
+  function contact(delay: number, strength: number, heel: boolean) {
+    const start = Math.floor(delay * hz);
+    const modes = [
+      [heel ? 125 : 175, 0.019, 0.085],
+      [335, 0.011, 0.054],
+      [820, 0.009, 0.046],
+      [1540, 0.006, 0.034],
+      [2780, 0.004, 0.022],
+    ];
+    for (const [frequency, decay, amplitude] of modes) {
+      const phase = Math.random() * Math.PI * 2;
+      // Damped sine recurrence keeps trigonometry out of the sample loop.
+      const angle = 2 * Math.PI * frequency * pitch / hz;
+      const fall = Math.exp(-1 / (hz * decay));
+      const pole = 2 * fall * Math.cos(angle);
+      let prev = strength * amplitude * Math.sin(phase - angle) / fall;
+      let sample = strength * amplitude * Math.sin(phase);
+      const end = Math.min(out.length, start + 8 * decay * hz);
+      for (let i = start; i < end; i++) {
+        out[i] += sample * Math.min(1, (i - start) / (0.001 * hz));
+        const next = pole * sample - fall * fall * prev;
+        prev = sample;
+        sample = next;
+      }
+    }
+  }
+  contact(0, 1, true);
+  contact(sole, 0.48 + 0.15 * Math.random(), false);
+  let low = 0;
+  const cutoff = 1 - Math.exp(-2 * Math.PI * 2300 / hz);
+  const tapFall = Math.exp(-1 / (hz * 0.009));
+  const scuffFall = Math.exp(-1 / (hz * 0.018));
+  const dragStart = Math.round((sole - 0.012) * hz);
+  let tap = 0.16, scuff = 0.092;
+  for (let i = 0; i < out.length; i++) {
+    low += cutoff * (white[offset + i] - low);
+    out[i] += low * tap * Math.min(1, i / (0.0015 * hz));
+    tap *= tapFall;
+    if (i >= dragStart) {
+      out[i] += low * scuff * (i - dragStart) / (0.018 * hz);
+      scuff *= scuffFall;
+    }
+  }
+  return buffer;
+}
+
 function impulse(ctx: AudioContext, seconds: number, early: number[]): AudioBuffer {
   const len = Math.floor(ctx.sampleRate * seconds);
   const b = ctx.createBuffer(2, len, ctx.sampleRate);
@@ -52,6 +110,8 @@ export class Soundscape {
   private courtSend!: GainNode;
   private noise!: AudioBuffer;
   private pink!: AudioBuffer;
+  private tiles: AudioBuffer[] = [];
+  private lastTile = 0;
   private cicadas: { g: GainNode; p: PannerNode; x: number; z: number }[] = [];
   private pools: Emitter[];
   private poolGain!: GainNode;
@@ -81,6 +141,7 @@ export class Soundscape {
     void ctx.resume();
     this.noise = noiseBuffer(ctx, 3);
     this.pink = noiseBuffer(ctx, 6, true);
+    this.tiles = Array.from({ length: 6 }, (_, i) => terracotta(ctx, this.noise, i));
     const hp = ctx.createBiquadFilter();
     hp.type = "highpass";
     hp.frequency.value = 36;
@@ -302,11 +363,22 @@ export class Soundscape {
     const ctx = this.ctx;
     const t = ctx.currentTime;
     const src = ctx.createBufferSource();
+    const g = ctx.createGain();
+    const lvl = (crouch ? 0.4 : 1) * (0.5 + Math.min(0.5, speed / 5)) * (0.94 + Math.random() * 0.12);
+    if (surface === "tile") {
+      const skip = 1 + Math.floor(Math.random() * (this.tiles.length - 1));
+      this.lastTile = (this.lastTile + skip) % this.tiles.length;
+      src.buffer = this.tiles[this.lastTile];
+      src.playbackRate.value = 0.97 + Math.random() * 0.06;
+      g.gain.value = 0.54 * lvl;
+      src.connect(g).connect(this.dry);
+      g.connect(this.wetIn);
+      src.start(t);
+      return;
+    }
     src.buffer = this.noise;
     const f = ctx.createBiquadFilter();
     const body = ctx.createBiquadFilter();
-    const g = ctx.createGain();
-    const lvl = (crouch ? 0.4 : 1) * (0.5 + Math.min(0.5, speed / 5)) * (0.94 + Math.random() * 0.12);
     let dec = 0.06;
     switch (surface) {
       case "glaze":

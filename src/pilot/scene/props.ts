@@ -386,7 +386,11 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     pot(x,RISE,z,false,"red");
   }
   // geranium pots on the junction steps and by doors along the lanes
-  for (const [x, z] of [[-150.6, 46.7], [-158.6, 26.6], [-146.0, 47.6]] as const) pot(x, 0, z, false, "red");
+  pot(-150.6,0,46.7,false,"red");
+  // IMG_3170 shows a shrub growing directly in the soil. Preserve the
+  // former pot's position in the seeded foliage sequence only.
+  balls.push({x:-158.6,y:.57,z:26.6,n:180,r:.28,flower:"red",retired:true});
+  pot(-146.0,0,47.6,false,"red");
 
   // dark timber bench in the Calle Miguel passage (IMG_2541)
   {
