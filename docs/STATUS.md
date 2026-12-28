@@ -5,9 +5,15 @@ See the [Codex handover](START_HERE.md) for the restart checklist and active pat
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 28 December 2026. The coordinator is not scheduled yet.
 
+## Review workflow
+
+[Three steps](WORKFLOW.md#build-verify-merge-and-record) apply to every improvement. The [North Pool command](PILOT.md#north-pool-review) from #598 protects 82 views and checks 38 supplemental captures.
+
 ## North Pool and Calle Elena · #451
 
 The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brings the shared pilot water, planting, gate finishes and footsteps to the connected resort. Preserve the production area transitions and placement rules.
+
+The [entrance step comparison](reviews/north-pool-step-edges/README.md) records the NP6 stone edge repair and independent portrait angle for #602.
 
 ## Whole-resort coverage
 
@@ -40,6 +46,8 @@ The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brin
 - [#594 · Coverage inputs after #593](reviews/coverage-594/README.md) — The refreshed inventory, travel and view reports apply to the runtime at 4c5d650c. Earlier area captures remain historical evidence.
 
 - [#561 · Picasso and car park](coverage/areas/picasso/README.md) — The player can cross the lowered entry barrier. The upper stair rises about 19 cm above the player’s supporting surface, and part of the service footway is inaccessible.
+
+- [#565 · Barraka and beach](coverage/areas/barraka-beach/README.md) — The boardwalk works both ways. The approach to open sand is blocked, and the restaurant deck and rail are missing.
 
 ## Being worked on
 
