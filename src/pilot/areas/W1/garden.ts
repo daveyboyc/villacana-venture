@@ -23,7 +23,13 @@ export function garden(M: Mats, density: number) {
   // leaf blades. Stems and their leaves share the same deformation.
   function train(p: Vec) {
     const [s, o] = station(p.x, p.z);
-    if (s < 10.1) return p;
+    if (s < 10.1) {
+      // The raised planter ends at the lamp return (s=8.84). Keep
+      // the lilac sprays and their stems on the soil side of the post.
+      if (s <= 8.5) return p;
+      const shift = s - 8.5 - 0.30 * Math.tanh((s - 8.5) / 0.30);
+      return new Vec(p.x - lane.ax * shift, p.y, p.z - lane.az * shift);
+    }
     const depth = -o - 1.55;
     if (depth <= 0) return p;
     const shift = depth - 0.30 * Math.tanh(depth / 0.30);
