@@ -1,0 +1,53 @@
+{
+  "errors": [],
+  "events": [
+    {
+      "label": "H17",
+      "pos": [
+        -170,
+        1.6198214375531852,
+        21.5
+      ],
+      "yaw": 278,
+      "pitch": -12,
+      "fov": 62,
+      "walk": true,
+      "wet": false,
+      "frames": 8,
+      "light": "midday",
+      "quality": "performance"
+    },
+    {
+      "label": "out",
+      "pos": [
+        -170.97236622967554,
+        1.6409116995207549,
+        21.356639516205753
+      ],
+      "yaw": 278,
+      "pitch": -12,
+      "fov": 62,
+      "walk": true,
+      "wet": false,
+      "frames": 16,
+      "light": "midday",
+      "quality": "performance"
+    },
+    {
+      "label": "back",
+      "pos": [
+        -170.02145489907042,
+        1.6510004353939463,
+        21.50791250995359
+      ],
+      "yaw": 278,
+      "pitch": -12,
+      "fov": 62,
+      "walk": true,
+      "wet": false,
+      "frames": 24,
+      "light": "midday",
+      "quality": "performance"
+    }
+  ]
+}

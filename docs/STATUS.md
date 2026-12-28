@@ -15,7 +15,11 @@ The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brin
 
 The [entrance step comparison](reviews/north-pool-step-edges/README.md) records the NP6 stone edge repair and independent portrait angle for #602.
 
+The [North Pool foliage review](reviews/north-mobile-607/README.md) tracks Performance rendering and the [#608 checkpoint](https://github.com/daveyboyc/villacana-venture/pull/608).
+
 ## Whole-resort coverage
+
+**[North Pool #564](coverage/areas/north-pool/README.md)** · [PR #597](https://github.com/daveyboyc/villacana-venture/pull/597) confirms a missing east shower. Its mapped position intersects the pump. The 26-leg perimeter and corrected 32-leg approach passed. The refreshed report accounts for all 2,019 rows. No placement or area approval.
 
 [Tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) · [PRD](resort-coverage/PRD.md) · [Queue](resort-coverage/BACKLOG.md). These are read-only audits. No area has been certified by the tools alone.
 
@@ -103,6 +107,8 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 - 26 December: people use two pages, Base and Afterlight, and Base opens with details by default (#514).
 
 ## Notes
+
+[Delivery and automatic intake](WORKFLOW.md#notes-from-dave) · #609. Three recent notes reported by Dave were absent from the inbox at the initial check. Await receipts before assigning IDs or closing anything.
 
 | # | Note | Said | State |
 |---|---|---|---|
