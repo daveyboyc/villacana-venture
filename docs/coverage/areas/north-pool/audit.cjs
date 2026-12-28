@@ -1,0 +1,173 @@
+// Run from repository root with Vite on 4564 and D's area JSON available.
+const fs = require('node:fs')
+const path = require('node:path')
+const {chromium} = require('playwright')
+const {cameraMatches} = require('../../../../scripts/coverage/views.cjs')
+const url = process.env.PILOT_BASE || 'http://localhost:4564'
+const root = process.env.NORTH_OUTPUT || __dirname
+const dir = path.join(root,'captures')
+if(process.env.NORTH_OUTPUT)fs.mkdirSync(dir,{recursive:true})
+const write = (name,data) => fs.writeFileSync(path.join(root,name+'.json'), JSON.stringify(data)+'\n')
+const hash = bytes => require('node:crypto').createHash('sha256').update(bytes).digest('hex')
+const desktop = {width:640,height:360}
+const errors = []
+async function pilotViews(page,result) {
+  const cams=await page.evaluate(async()=>{
+    const {HEROES}=await import('/src/pilot/area.ts')
+    return ['H1','H9','H2','H12','H11','H6','H8','H17','H10'].map(id=>HEROES.find(h=>h.id===id))
+  })
+  for (const light of ['midday','golden']){
+    if(light==='golden') await page.selectOption('#s-time','golden',{force:true})
+    for(const h of cams){
+      if(light==='golden' && !['H8','H17','H10'].includes(h.id))continue
+      const {id,x,z,yaw,pitch,photo}=h
+      const data=await page.evaluate(h=>{
+        const a=window.__pilot
+        if(!a.world.walkable(h.x,h.z)&&!h.label) return null
+        a.goHero(h)
+        return new Promise(resolve=>requestAnimationFrame(()=>{
+          const c=a.camera
+          resolve({encoded:document.querySelector('#view').toDataURL('image/jpeg',.87),
+            camera:{position:c.position.toArray(),yaw:-c.rotation.y*180/Math.PI,pitch:c.rotation.x*180/Math.PI,
+              fov:c.fov,light:a.store.value.time,tier:a.store.value.quality,region:a.region,walkable:a.world.walkable(a.player.x,a.player.z)}})
+        }))
+      },h)
+      console.log(id,light,data?.camera)
+      if(!data){errors.push(id+' unavailable');continue}
+      const pose=[x,z,yaw,pitch]
+      if(!cameraMatches(pose,data.camera)||light!==data.camera.light)throw Error(id+' fallback')
+      const bytes=Buffer.from(data.encoded.split(',')[1],'base64')
+      const file=id+'-'+light+'.jpg'
+      fs.writeFileSync(path.join(dir,file),bytes)
+      if(light==='midday')result.views.push({id,photo,pose,captures:[]})
+      result.views.find(v=>v.id===id).captures.push({mode:'afterlight',camera:data.camera,file,sha256:hash(bytes)})
+      write('views',result)
+    }
+  }
+}
+
+async function travel(page) {
+  const result=await page.evaluate(async ()=>{
+    const {world,player}=window.__pilot
+    const {north}=await import('/src/pilot/scene/poolPlan.ts')
+    const routes=[['water',[-183.1,24.6],north.centre],['patio',[-170,21.5],[-170,36]],['hedge',[-183.1,24.6],[-197,24.6]],['north',[-176,14],[-176,5]],['east',[-170,21.5],[-155,21.5]]]
+    const ring=[[-183.1,24.6],[-184,19],[-182,14],[-176,13],[-170,14],[-169,19],[-170,21.5],[-173,25.5],[-180,25.5],[-183.1,24.6]]
+    const gate=[[-153.77,38.905],[-157.55,31.29],[-161,25.4],[-164.26,19.21],[-169,19]]
+    for (const [name,path] of Object.entries({ring,gate})){
+      path.slice(1).forEach((b,i)=>routes.push([name+i,path[i],b]))
+    }
+    const round=n=>+n.toFixed(4)
+    function run(a,b,continuing=false){
+      const samples=[]
+      if(!a||!b)return {status:'unplaced'}
+      if(!continuing&&!world.walkable(...a))return {status:'no start'}
+      if(!continuing)player.teleport(...a,0,0)
+      let stall=0,worst=0
+      for(let i=0;i<1800;i++){
+        const {x,z}=player
+        const g=world.groundY(x,z)
+        if(samples.length)worst=Math.max(worst,Math.abs(g-samples.at(-1)[2]))
+        samples.push([x,z,g].map(round))
+        const dx=b[0]-x,dz=b[1]-z
+        const dist=Math.hypot(dx,dz)
+        if(dist<.11||stall>=8||i===1799)
+          return {status:dist<.11?'reached':stall>=8?'stopped':'timeout',worst:round(worst),samples}
+        player.update(.05,{move:{x:0,y:1},lookDX:Math.atan2(dx,-dz)-player.yaw,lookDY:0,run:false,crouch:false},0)
+        stall=Math.hypot(player.x-x,player.z-z)<.001?stall+1:0
+      }
+    }
+    return routes.map(([id,a,b])=>{
+      const forward=run(a,b)
+      const back=forward.samples&&run(b,a,true)
+      return {id,a,b,forward,back,reverse:run(b,a)}
+    })
+  })
+  return result
+}
+
+async function auditPage(browser,touch,findings){
+  const page=await browser.newPage({viewport:desktop,hasTouch:touch,isMobile:touch})
+  page.setDefaultTimeout(600000)
+  await page.routeWebSocket('**/*',()=>{})
+  page.on('pageerror',e=>findings.push(e.message))
+  page.on('response',r=>{if(r.status()>=400)findings.push([r.status(),r.url()])})
+  return page
+}
+
+// Inspect comparison host follows scripts/coverage/views.cjs. Capture from the
+// same animation callback as the scene and retain the real vertical offset.
+async function base(browser){
+  const result=JSON.parse(fs.readFileSync(path.join(root,'views.json')))
+  const views=result.views.filter(v=>['H8','H17','H10'].includes(v.id))
+  for(const mode of ['layout','details']){
+    const page=await auditPage(browser,false,result.errors)
+    await page.goto(url+'/photos-ref/manifest.json')
+    await page.setContent('<style>html,body{margin:0;height:100%}iframe{display:block;border:0;width:100vw;height:100vh}</style><iframe></iframe>')
+    await page.evaluate(({mode,pose})=>{
+      window.readRoamCamera=()=>window.target
+      window.setTarget=([x,z,yaw,pitch],golden=false)=>{
+        window.target={x,z,yaw:yaw*Math.PI/180,pitch:pitch*Math.PI/180,eye:1.62,fov:62,golden}
+      }
+      window.setTarget(pose)
+      document.querySelector('iframe').src='/slice.html?view=overview&embedded=1&compare=roam&ao=0&debugScene=1&details='+(mode==='layout'?0:1)
+    },{mode,pose:views[0].pose})
+    const frame=await (await page.waitForSelector('iframe')).contentFrame()
+    await frame.waitForFunction(()=>document.querySelector('#scene')?.dataset.ready==='true'&&window.villacanaScene)
+    const queue=views.map(v=>({id:v.id,mode,pose:v.pose}))
+    if(mode==='details')queue.push({...queue[0],mode:'lighting'})
+    const images=await frame.evaluate(async queue=>{
+      const scene=window.villacanaScene
+      const original=scene.onBeforeRender
+      let camera
+      scene.onBeforeRender=function(...args){
+        original.apply(this,args)
+        if(args[2].isPerspectiveCamera&&args[2].rotation.order==='YXZ')camera=args[2]
+      }
+      const canvas=document.querySelector('#scene')
+      const frames=[]
+      for(const {id,pose,mode} of queue){
+        parent.setTarget(pose,mode==='lighting')
+        await new Promise(resolve=>requestAnimationFrame(resolve))
+        const c=camera
+        frames.push({id,mode,encoded:canvas.toDataURL('image/jpeg',.87),
+          camera:{position:c.position.toArray(),yaw:-c.rotation.y*180/Math.PI,pitch:c.rotation.x*180/Math.PI,
+            fov:c.fov,light:canvas.dataset.light,details:canvas.dataset.details,finish:canvas.dataset.finish}})
+      }
+      return frames
+    },queue)
+    for(const {id,camera,encoded,mode} of images){
+      console.log(id,mode,camera)
+      const v=views.find(v=>v.id===id)
+      if(!cameraMatches(v.pose,camera))throw Error('Base mismatch '+id)
+      const file=id+'-'+mode+'.jpg'
+      const bytes=Buffer.from(encoded.split(',')[1],'base64')
+      fs.writeFileSync(path.join(dir,file),bytes)
+      v.captures.push({mode,camera,file,sha256:hash(bytes)})
+    }
+    write('views',result)
+    await page.close()
+  }
+}
+
+async function main(){
+  if(!process.env.NORTH_OUTPUT) throw Error('Set NORTH_OUTPUT to a scratch directory')
+  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE})
+  try{
+    if(process.argv.includes('--base'))return await base(browser)
+    const result={version:1,browser:browser.version(),desktop,dpr:1,errors,views:[]}
+    const traces={version:1,errors}
+    for(const device of ['desktop','touch']){
+      const page=await auditPage(browser,device==='touch',errors)
+      await page.goto(url+'/afterlight?cam=H8&q=performance&t=midday')
+      await page.waitForFunction(()=>window.__pilot?.frames>=2)
+      traces[device]=await travel(page)
+      write('traces',traces)
+      if(device==='desktop')await pilotViews(page,result)
+      await page.close()
+    }
+    await base(browser)
+
+  }finally{await browser.close()}
+}
+
+main().catch(e=>{console.error(e);process.exitCode=1})
