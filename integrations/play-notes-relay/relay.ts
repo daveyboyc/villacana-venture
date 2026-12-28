@@ -342,9 +342,11 @@ export function createRelayHandler(
     }
 
     const dirPath = `${folder}/${id}`;
-    const noteJson = JSON.stringify(payload.meta, null, 2) + "\n";
-    const readmeMd =
-      typeof payload.readme === "string" && payload.readme.trim()
+    const noteJson = JSON.stringify(payload.meta, null, expected === null ? 2 : undefined) + "\n";
+    // Public submissions cannot control rendered Markdown or commit messages.
+    const readmeMd = expected !== null
+      ? `# Play Note ${id}\n\n[Comment and camera](./note.json)\n\n![Annotated](./annotated.png)\n![Clean](./clean.png)\n`
+      : typeof payload.readme === "string" && payload.readme.trim()
         ? payload.readme
         : fallbackReadme(id, payload.meta);
 
@@ -388,9 +390,9 @@ export function createRelayHandler(
         }),
       ]);
 
-      const areaId = String(payload.meta.area?.id || "resort").slice(0, 32);
+      const areaId = expected === null ? String(payload.meta.area?.id || "resort").slice(0, 32) : "";
       const shortComment = comment.replace(/\s+/g, " ").slice(0, 68);
-      const commitMessage = `play-note(${areaId}): ${shortComment}`;
+      const commitMessage = expected !== null ? `Play note ${id}` : `play-note(${areaId}): ${shortComment}`;
 
       for (let attempt = 0; attempt < 3; attempt++) {
         const ref = await ghRequest<{ object: { sha: string } }>({

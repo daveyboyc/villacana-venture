@@ -58,9 +58,9 @@ Run `npm run test:afterlight` with Playwright Chromium installed to check the li
 
 Both views have a **Note** button (or press N). It takes a picture of what you see, lets you mark it and asks what is wrong. The note keeps the position, the objects under your marks, which view it was taken in and the commit that view was built from. **Save picture** keeps the picture on your device without a note.
 
-Notes are saved in the browser and, once it is paired with your private notes link, on the [`play-notes` branch](feedback/play-notes/README.md) for agents to work through.
+On the live site, **Save** keeps a browser copy and automatically publishes both screenshots, the comment and game location to the [public agent inbox](feedback/play-notes/README.md). Avoid private information. **Uploaded** means GitHub confirmed delivery. Reopen the game online in the same browser profile to resume after going offline. Open the drawer for review issues.
 
-The saved count includes local copies. **Local** means the agent inbox has no confirmed receipt. **Pending** means delivery is in progress or retrying. **Uploaded** means GitHub confirmed the files. Open the drawer for linked review issues. If your notes are local, keep the browser data and open the private pairing link once in that same browser and profile. Pending notes retry automatically. **Download ZIP** backs them up before changing devices. Never paste the private link into a note or issue.
+For older local-only notes, [review saved notes](https://daveyboyc.github.io/villacana-venture/afterlight#uploadSavedNotes) in the original browser and confirm publication once. Keep browser data until upload completes. ZIP backup is optional.
 
 ## Find a reference
 
