@@ -1013,7 +1013,7 @@
    "placement": {
     "features": 25,
     "verified": 0,
-    "disputed": 12
+    "disputed": 14
    },
    "discrepancies": [
     {
@@ -1116,17 +1116,36 @@
     "Facades: 0 of 32 kit parts traced from photos.",
     "How sure: 2 photographed, 22 estimated, 1 inferred, 3 known gaps.",
     "Placement: 0 of 25 features verified, 19 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 0 still open; 8 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 1 still open; 9 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
      "ready": 0,
-     "needs-evidence": 0,
+     "needs-evidence": 1,
      "needs-source-access": 0,
      "awaiting-review": 0,
      "accepted": 0
     },
     "requests": [
+     {
+      "id": "main-deck-fittings-and-finish",
+      "area": "main-pool",
+      "kind": "photo",
+      "ask": "From the foot of Enrique’s steps show both ends of the terracotta patch, the green mat and the ring post together. From each side of the Main Pool show the ladder sockets, the coping and the nearest permanent corner in one frame.",
+      "why": "Check the estimated paving limits and the stations of all three ladders along the registry edge.",
+      "features": [
+       "main_pool_lawn.json:main-pool-deck-tiles",
+       "ground_plan_main_pool.json:main-pool-deck-band"
+      ],
+      "tasks": [
+       "main-pool-lawn-cameras"
+      ],
+      "status": "open",
+      "sources": [
+       "IMG_2777.jpg"
+      ],
+      "state": "open"
+     },
      {
       "id": "photo-guillermo-lawn-edge",
       "area": "main-pool",
@@ -1243,7 +1262,7 @@
       "state": "open"
      }
     ],
-    "readyTasks": 5
+    "readyTasks": 4
    },
    "light": {
     "colour": "red",
@@ -4624,7 +4643,7 @@
    "placement": {
     "features": 795,
     "verified": 0,
-    "disputed": 87
+    "disputed": 89
    },
    "discrepancies": [
     {
@@ -4943,12 +4962,12 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 130 photographed, 358 estimated, 69 inferred, 60 known gaps.",
     "Placement: 0 of 795 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 91 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 64 still open; 92 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
      "ready": 35,
-     "needs-evidence": 19,
+     "needs-evidence": 20,
      "needs-source-access": 0,
      "awaiting-review": 9,
      "accepted": 0
@@ -5292,6 +5311,25 @@
        "IMG_2286.jpg",
        "IMG_2327.jpg",
        "IMG_2328.jpg"
+      ],
+      "state": "open"
+     },
+     {
+      "id": "main-deck-fittings-and-finish",
+      "area": "main-pool",
+      "kind": "photo",
+      "ask": "From the foot of Enrique’s steps show both ends of the terracotta patch, the green mat and the ring post together. From each side of the Main Pool show the ladder sockets, the coping and the nearest permanent corner in one frame.",
+      "why": "Check the estimated paving limits and the stations of all three ladders along the registry edge.",
+      "features": [
+       "main_pool_lawn.json:main-pool-deck-tiles",
+       "ground_plan_main_pool.json:main-pool-deck-band"
+      ],
+      "tasks": [
+       "main-pool-lawn-cameras"
+      ],
+      "status": "open",
+      "sources": [
+       "IMG_2777.jpg"
       ],
       "state": "open"
      },
@@ -6271,7 +6309,7 @@
       "state": "open"
      }
     ],
-    "readyTasks": 42
+    "readyTasks": 41
    },
    "light": {
     "colour": "red",
