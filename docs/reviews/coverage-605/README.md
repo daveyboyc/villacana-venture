@@ -97,3 +97,5 @@ node scripts/coverage/views.cjs --check --out docs/coverage/views/baseline.json
 ~~~
 
 All 13 [Walk](../../coverage/walk/README.md) and [Views](../../coverage/views/README.md) fixtures passed. Repeat profiling on an idle machine for timing comparisons. This evidence run overlapped the recorders on four shared CPUs with Mesa llvmpipe. No physical phone was tested.
+
+[Independent photo and browser review](independent/README.md) · [Base capture comparison](base.md)

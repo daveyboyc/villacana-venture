@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Coverage evidence after the North Pool stair update
+
+- **Review** — [#606](https://github.com/daveyboyc/villacana-venture/pull/606) refreshes the [coverage inputs](reviews/coverage-605/README.md) invalidated by #603. [Independent review](reviews/coverage-605/independent/README.md) at 9f4abcba3848cdc1dbf6585362ff989295358428. See the PR for integrated checks.
+- **Possible lesson** — The #564, #566 and #567 coordinator found stale dependencies during integration. Try running the combined check before dispatch after a runtime merge. Record whether the next wave catches a stale dependency before browser work starts. The reviewer also found a flat H9 image at a correct pose. Check pixel variation alongside pose and record the longest stall alongside p95.
+- **Next** — Use the new evidence for #564, #566 and #567. Keep all unresolved access and finish findings open. No area decisions or runtime edits.
+
 ### 28 December 2026 · Barraka and beach
 
 - **Audit** — [#599](https://github.com/daveyboyc/villacana-venture/pull/599) includes [the #565 inventory and repair proposals](coverage/areas/barraka-beach/README.md). The boardwalk works both ways. The approach to open sand is blocked, and the restaurant deck and rail are missing.

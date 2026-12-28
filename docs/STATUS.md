@@ -49,6 +49,8 @@ The [entrance step comparison](reviews/north-pool-step-edges/README.md) records 
 
 - [#565 · Barraka and beach](coverage/areas/barraka-beach/README.md) — The boardwalk works both ways. The approach to open sand is blocked, and the restaurant deck and rail are missing.
 
+- [#605 · Coverage inputs after #603](reviews/coverage-605/README.md) — The refreshed inventory, travel and view reports apply to the runtime at c626e675. Earlier area captures remain historical evidence.
+
 ## Being worked on
 
 | Piece | Area | Where | State |

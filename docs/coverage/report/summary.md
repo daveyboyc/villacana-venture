@@ -1,8 +1,8 @@
 # Resort coverage audit
 
-Candidate `88efe0efe7b7f78fe1c14b9d96f33c4e11c4711a` · Input validation passed.
+Candidate `9f4abcba3848cdc1dbf6585362ff989295358428` · Input validation passed.
 Base inventory · two crossed banana cards.
-Review fingerprint `5fb3abc98cb2c67a606530bb61d252312539b07206569fa39e2ba299b7d709f6`.
+Review fingerprint `8df98051b10601135af9a9c435b1f62ccd08ecea576e56ed7b35c18cb41438ee`.
 
 Shared records appear in every affected area and only once globally. Unknown destinations and edges remain outside the public fractions until classified. A zero denominator is unassessed.
 
