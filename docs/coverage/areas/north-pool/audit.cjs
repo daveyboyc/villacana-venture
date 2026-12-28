@@ -188,17 +188,18 @@ async function main(){
     }
     if(process.argv.includes('--base'))return await base(browser)
     const result={version:1,browser:browser.version(),desktop,dpr:1,errors,views:[]}
-    const traces={version:1,errors,preflight:JSON.parse(fs.readFileSync(path.join(root,'traces.json'))).preflight}
+    const traces=JSON.parse(fs.readFileSync(path.join(root,'traces.json')))
+    traces.errors=errors
     for(const device of ['desktop','touch']){
       const page=await auditPage(browser,device==='touch',errors)
       await page.goto(url+'/afterlight?cam=H8&q=performance&t=midday')
       await page.waitForFunction(()=>window.__pilot?.frames>=2)
-      traces[device]=await travel(page)
+      traces[device]=(await travel(page)).routeRuns
       write('traces',traces)
-      if(device==='desktop')await pilotViews(page,result)
+      if(device==='desktop'&&!process.argv.includes('--routes')) await pilotViews(page,result)
       await page.close()
     }
-    await base(browser)
+    if(!process.argv.includes('--routes')) await base(browser)
 
   }finally{await browser.close()}
 }
