@@ -93,3 +93,16 @@ test('every named area has ranked tickets, each assigned to one slice', () => {
     if (row.area === 'barraka-beach') assert.match(row.brief, /HOLD under #452/)
   }
 })
+
+test('repair briefs preserve the site-specific source and return checks', () => {
+  const queue = require('./repairs.json')
+  const evidence = new Map([
+    [615,'IMG_2711'], [616,'IMG_2244'], [617,'IMG_2334'], [618,'IMG_2333'],
+    [619,'IMG_2332'], [620,'IMG_2245'], [622,'IMG_2980'],
+    [628,'IMG_2616'], [629,'IMG_2606'], [630,'IMG_2223']
+  ])
+  for (const [issue, photo] of evidence) {
+    assert.ok(queue.find(r => r.issue === issue).brief.includes(photo), issue + ' ' + photo)
+  }
+  for (const row of queue) assert.match(row.rollback, /invalidate affected decisions/)
+})

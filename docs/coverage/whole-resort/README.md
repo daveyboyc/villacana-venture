@@ -20,7 +20,7 @@ The first line writes the full D observation file to ignored `layout-checks.loca
 
 The second line checks the published bytes. Use `--write` only when deliberately rebuilding the register. [Ownership](ownership.json) pins SHA-256 of D's JSON after removing the checkout revision, source paths and run headers. The full records, summaries, evidence, walk, findings, inventory key and fingerprint must agree. A, B and C input digests are also checked against the checkout. The register retains the original export headers under `baseline`. A later documentation commit can reproduce the same result. A changed dependency or observation requires investigating the diff, refreshing affected audits and independent review before changing the pin.
 
-The eight tests include removing each area and a shared component in each, both local copies in turn of every explicitly shared edge, each of 232 node records and each endpoint, coordinate and direction separately on all 202 B edges. They also remove each endpoint and direction on 81 additional exterior segments. Missing null locations fail too. Passing these checks establishes accounting. The register stays `complete: false`.
+The nine tests include removing each area and a shared component in each, both local copies in turn of every explicitly shared edge, each of 232 node records and each endpoint, coordinate and direction separately on all 202 B edges. They also remove each endpoint and direction on 81 additional exterior segments. Missing null locations fail too. Passing these checks establishes accounting. The register stays `complete: false`.
 
 ## Current counts by area
 
