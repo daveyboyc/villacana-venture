@@ -12,6 +12,13 @@ const viewport = phone ? { width: 390, height: 844 } : process.env.PATIO === "1"
 // The south reverse poses repeat walk 27 frames 008, 011 and 013. The survey fits supplement
 // the original named cameras, which retain their hero settings.
 const worldViews = {
+  ...(process.env.WATER_SWEEP === "1" ? {
+  // Supplemental sightlines for submerged treads on both ladders.
+  southFront: [-177.87,23.68,0,-54,1.62],
+  eastFront: [-172.62,17.95,356,-49,1.62],
+  southAngle: [-177.87,23.75,0,-43,1.05],
+  eastAngle: [-172.32,17.98,345,-39,1.05],
+  } : {}),
   // North Pool. IMG_2205 pump and turf, IMG_2204 ladders, IMG_3169 gate.
   // Diagnostic poses at walking height and low down, not solved camera matches.
   pumpHatch: [-168.45, 18.95, 305, -42, 1.35],
@@ -135,7 +142,7 @@ if (process.env.NORTH_SWEEP === "1") {
         const raf = window.requestAnimationFrame.bind(window);
         window.requestAnimationFrame = fn => window.__pilot?.frames && fn.name === "loop" ? 0 : raf(fn);
       });
-      await page.goto(base + "/pilot.html?cam=H1&hud=0&q=" + quality + "&t=" + time);
+      await page.goto(base + "/afterlight?cam=H1&hud=0&q=" + quality + "&t=" + time, { timeout: 180000 });
       await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, { timeout: Number(process.env.PILOT_READY_TIMEOUT_MS || 240000) });
       const stills = (process.env.VIEWS ?? Object.keys(views).join(",")).split(",").filter(Boolean);
       const selected = [...stills, ...Object.keys(sweeps)];
