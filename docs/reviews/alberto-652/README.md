@@ -68,3 +68,21 @@ Local Chromium at 45e9707e, Performance, midday. Start (−112.5865, 33.3246) fa
 | [Emulated touch](baseline-touch-turn.json) | [390 × 754](baseline-touch-turn-start.jpg) | [−113.487, 31.814](baseline-touch-turn-out.jpg) | [−112.432, 33.583](baseline-touch-turn-back.jpg) |
 
 Both runs stayed on walkable samples. No page errors. No physical handset was used. The reverse and south checks in these two traces are point samples. Separate independent runs test the south approach and ground support.
+
+## Independent verification
+
+Scoped pass for the trace and requests at 00041552. Detached 523ffb5a produced the same trace byte for byte. The reviewer corrected the plaque name at Juan Gris and verified the change in 6a0ce75a. The only intervening scene change was #724 at the Elena north planter. The reviewer checked [all ten refreshed views](after-724/views.json) and [the images](after-724/captures) again. No effect on E1, ground or movement.
+
+| Trial | Keyboard (X, Z) | Emulated touch (X, Z) | Result |
+|---|---|---|---|
+| North from 95.5 | [−113.504, 31.826](independent/keys-north-out.jpg) | [−113.517, 31.830](independent/touch-north-out.jpg) | Stops and retreats |
+| South restriction | [−112.222, 33.817](independent/keys-south-out.jpg) | [−112.182, 33.794](independent/touch-south-out.jpg) | Stops and retreats |
+| Mapped lane from (−112.29, 33.15) | [−113.255, 31.676](independent/keys-lane-out.jpg) | [−113.246, 31.669](independent/touch-lane-out.jpg) | Stops and retreats |
+| Steps to E1 | [−118.335, 36.378](independent/keys-steps-out.jpg) | [−119.175, 36.879](independent/touch-steps-out.jpg) | Out and back |
+| Ramp to E1 | [−117.970, 36.906](independent/keys-ramp-out.jpg) | [−118.847, 37.429](independent/touch-ramp-out.jpg) | Out and back |
+
+[Keyboard](independent/keys.json) and [stick](independent/touch.json) · [frames](independent/) · [low view](independent/keys-low-midday.jpg). The 5 m reverse point at (−115.1465, 29.0297) is blocked, with a surface 0.284 m below the ground reference. The mapped northern end at (−159.14, −43.23) is blocked and returned no hit in the scan range. Neither is a valid start.
+
+All 210 keyboard and 165 touch samples on the five out-and-back trials had ground support. Max vertical changes per frame were 0.135 m on the steps and 0.0236 m (keyboard) or 0.0427 m (touch) on the ramp. Full stick overshot the starts by 0.61–0.80 m on return. No reset or page or HTTP errors. The first keyboard renderer ran out of memory. The complete rerun used 336 × 189 for keyboard and 320 × 180 for touch in an 800 × 450 viewport.
+
+Captures contain a trace row, light and tier. Trace fields are frame, player XYZ, camera XYZ, yaw, pitch, vertical field of view in degrees, ground Y and walkability. Support records contain X, Z, walkability, ground Y and ray hits as height above ground, mesh and parent.
