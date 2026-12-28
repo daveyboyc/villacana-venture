@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:,">
 <title>Afterlight · Villacana — Calle Elena Pilot</title>
-  <script type="module" crossorigin src="./assets/pilot-EFpmf1Ug.js"></script>
+  <script type="module" crossorigin src="./assets/pilot-B_X52pst.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="./assets/asset-DmZE65Zp.js">
   <link rel="modulepreload" crossorigin href="./assets/materials-DZcirYF4.js">
@@ -16,10 +16,10 @@
   <link rel="modulepreload" crossorigin href="./assets/middle_pool-BDFqw3q0.js">
   <link rel="modulepreload" crossorigin href="./assets/play-notes-store-C9-3gUoS.js">
   <link rel="modulepreload" crossorigin href="./assets/notes-export-BFSnyJ-K.js">
-  <link rel="modulepreload" crossorigin href="./assets/notes-tool-CAy_e75r.js">
+  <link rel="modulepreload" crossorigin href="./assets/notes-tool-BGXSONKT.js">
   <link rel="modulepreload" crossorigin href="./assets/site-links-BFOZq_-j.js">
   <link rel="stylesheet" crossorigin href="./assets/notes-tool-C438SVc1.css">
-  <link rel="stylesheet" crossorigin href="./assets/pilot-DYvghZhm.css">
+  <link rel="stylesheet" crossorigin href="./assets/pilot-D673LWQJ.css">
 </head>
 <body>
 <canvas id="view" aria-label="First-person golden-hour walk through the Calle Elena covered walkway, the Elena/Cervantes junction, the Calle Miguel arch and the north pool"></canvas>
@@ -54,11 +54,20 @@
     <button id="btn-pause" class="gear" title="Camera &amp; light (Esc)" aria-label="Camera and light">&#9881;</button>
   </div>
   <div id="place"></div>
+  <section id="area-status" aria-label="Area coverage" aria-live="polite" aria-atomic="true" hidden>
+    <header><strong id="area-name"></strong><span id="area-evidence"></span></header>
+    <a id="area-access" aria-haspopup="dialog"></a>
+    <a id="area-finish" aria-haspopup="dialog"></a>
+  </section>
   <div id="toast"></div>
   <div id="stick" class="touch-only"><i></i></div>
   <button id="btn-crouch" class="touch-only round" aria-label="Crouch">C</button>
   <button id="btn-run" class="touch-only round" aria-label="Hurry">&#187;</button>
 </div>
+
+<dialog id="area-map" aria-label="Coverage map">
+  <button id="area-close" autofocus>Close map</button>
+</dialog>
 
 <aside id="panel" hidden>
   <header><h2>Camera &amp; light</h2><button id="panel-close" aria-label="Close">&times;</button></header>
@@ -79,6 +88,7 @@
     <label><input id="t-reflections" type="checkbox"> Reflections</label>
     <label><input id="t-flashlight" type="checkbox"> Flashlight <kbd>F</kbd></label>
     <label><input id="t-sound" type="checkbox"> Sound</label>
+    <label><input id="t-coverage" type="checkbox"> Show area status and map links</label>
     <label><input id="t-grain" type="checkbox"> Film grain</label>
   </section>
   <section>
