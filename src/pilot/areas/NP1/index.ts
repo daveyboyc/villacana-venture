@@ -2,8 +2,9 @@ import { Group, Material, Mesh, Vector3 } from "three";
 import { floorRing, terraceEdge } from "../../../raised-terraces";
 import { pilotMaterial } from "../../render/materials/common";
 import { stoneGLSL } from "../../render/materials/paving";
+import { GATE } from "../../scene/site";
 import type { Mats } from "../../scene/materials";
-import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../../util/geom";
+import { distToSeg, frameFrom, toLocal, toWorld, type Frame, type P2 } from "../../util/geom";
 import { MeshBuilder, type V3 } from "../../util/mesh";
 import { wallPanel } from "../../util/solid";
 import { rod } from "../W1/forms";
@@ -58,9 +59,12 @@ export function buildGatewayPatio(M: Mats) {
     const bank = Math.sign(toLocal(notchFrame, ...run[0])[1]);
     soil.horizontal(besideSteps(bed, notchFrame, notch.width / 2, bank), floor + 0.012);
   }
+  const slab = 0.055;
+  white.seed = 3171; // stair render
   steps(stairFrame, stair.stair.risers, stair.stair.tread, stair.width, 0);
   steps(notchFrame, notch.risers, notch.tread, notch.width, 0.01);
 
+  white.seed = 3170; // planter render
   // 2. Low walls: each run of faces is one plastered body, then the rounded pier and the plain ends.
   for (const t of [patio, planter]) for (const run of faceRuns(t)) {
     // Finish the wall inside the round pier, not at the inner edge of its crown.
@@ -109,6 +113,7 @@ export function buildGatewayPatio(M: Mats) {
       (b[1] - a[1]) / Math.hypot(b[0] - a[0], b[1] - a[1]), Math.hypot(b[0] - a[0], b[1] - a[1]), t, -0.03, floor - 0.004);
   });
 
+  white.seed = 0;
   // 3. The house front.
   for (const { p, q, height } of claimed)
     if (!plan.galleryFront(p, q) && !bays.some((b) => onBay(b, p) && onBay(b, q))) // run on into the front, so no light shows at the corner
@@ -121,7 +126,7 @@ export function buildGatewayPatio(M: Mats) {
 
   /** Solid steps with white risers under thick stone treads whose broken front edges stand a little proud. */
   function steps(f: Frame, risers: number, tread: number, width: number, gap: number) {
-    const half = width / 2 - gap, rise = floor / risers, run = (risers - 1) * tread, slab = 0.055;
+    const half = width / 2 - gap, rise = floor / risers, run = (risers - 1) * tread;
     for (let i = 0; i < risers; i++) {
       const a = i * tread, y = rise * (i + 1), last = i === risers - 1;
       const bottom = f === stairFrame && i === 0;
@@ -340,11 +345,53 @@ export function buildGatewayPatio(M: Mats) {
     }
   }
 
+  // IMG_3170. Reuse the mapped faces for the narrow shadow at their feet.
+  // Collapse straight runs to a single segment within 15 mm of the survey.
+  function contact(line: P2[]): string {
+    const a = line[0], b = line[line.length - 1];
+    const distances = line.map(q => distToSeg(...q, ...a, ...b));
+    const error = Math.max(...distances);
+    if (error > 0.015) {
+      const i = distances.indexOf(error);
+      return contact(line.slice(0, i + 1)) + contact(line.slice(i));
+    }
+    return `{
+      vec2 a=vec2(${a.join(",")}), d=vec2(${b.join(",")})-a;
+      vec2 q=wp.xz-a;
+      toe=min(toe,length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.)));
+    }
+`;
+  }
+  const rise = floor / stair.stair.risers;
   const lime = pilotMaterial({
     key: "gateway-lime",
     surface: `
 PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   PS s=newPS();
+  float facePixel=max(length(dFdx(wp)),length(dFdy(wp)));
+  // IMG_3170. Continuous world-space limewash across the short
+  // facets of the curved planter, with ochre splash at the foot.
+  bool riser=abs(vPSeed-3171.)<.01;
+  if (abs(vPSeed-3170.)<.01 || riser) {
+    float foot=riser ? mod(wp.y+.006,${rise})-.006 : wp.y-.012;
+    float wash=vnoise(wp*8.);
+    float dash=vnoise(wp*42.)-.5;
+    float grit=(vnoise(wp*137.)-.5)*(1.-smoothstep(.004,.015,facePixel));
+    float under=riser ? 1.-smoothstep(0.,.032,${rise-slab}-foot) : 0.;
+    float base=1.-smoothstep(.003,.035+.12*wash+.017*dash,foot);
+    float pit=smoothstep(.24,.48,dash+.61*grit+.16*base);
+    float grime=base*(.36+.58*dash+.44*grit)+.29*pit;
+    if(!riser) {
+      float rim=smoothstep(.34,.46,foot)*(1.-smoothstep(.462,.47,foot));
+      grime+=rim*(.12+.24*wash)*(.56+.88*dash);
+    }
+    s.albedo=vec3(.86,.835,.79)*(.96+.11*wash+.10*dash+.16*grit)
+             *(1.-vec3(.58,.73,.88)*grime);
+    s.height=.0012*wash+.0014*dash+.0007*grit-.0014*pit;
+    s.ao=(1.-.47*under)*(.65+.35*smoothstep(.003,.046,foot));
+    s.rough=.85+.12*pit;
+    return s;
+  }
   // Clean white render: only the trowel's slight waves and the brush. Solid noise, so rounded pieces stay smooth.
   float fade=1.-smoothstep(.003,.012,length(fwidth(wp)));
   float wave=fbm3(wp*2.3), trowel=fbm3(wp*vec3(4.1,6.3,4.1)+7.), grit=vnoise(wp*70.);
@@ -360,14 +407,49 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
     surface: `${stoneGLSL}
 PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   PS s=newPS();
-  float r,h;
-  s.albedo=brokenStone(wp.xz,pfwidth(wp.xz),r,h);
-  if(wn.y<.6){ // the broken edge of a tread
-    float split=fbm2(vec2(uv.x*7.,wp.y*60.));
-    s.albedo=mix(vec3(.17,.14,.11),vec3(.36,.30,.23),split);
-    r=.95; h=split*.006;
+  // The apron overlaps the path mid-slab. Use identical world space,
+  // filtering and mineral pattern there, with warmer stone on the terrace.
+  float pixel=max(length(dFdx(wp)),length(dFdy(wp)));
+  float level=${rise}*floor(wp.y/${rise}+.5);
+  vec2 stone=wp.xz+vec2(.53,-.78)*level;
+  s.albedo=gateStone(stone,pixel,step(${floor-.01},level),s.rough,s.height);
+  if(wn.y<.5){
+    float down=level-wp.y;
+    float wash=vnoise(wp*32.);
+    float chip=(vnoise(wp*116.)-.5)*(1.-smoothstep(.005,.018,pixel));
+    float lip=1.-smoothstep(.001,.005+.008*wash,down);
+    float nick=smoothstep(.56,.83,wash+.62*chip+.17*lip);
+    s.albedo*=vec3(.59,.53,.48)*(.76+.49*wash+.65*chip-.29*nick+.48*lip);
+    s.height+=.0013*chip-.002*nick-.001*lip;
+    s.ao*=.52+.48*smoothstep(.0,.012,${slab}-down);
+  } else if(level<${floor-.01}){
+    vec2 flight=mat2(${stairFrame.ax},${stairFrame.cx},${stairFrame.az},${stairFrame.cz})*
+                (wp.xz-vec2(${stairFrame.ox},${stairFrame.oz}));
+    float toe=length(vec2(flight.x-${stair.stair.tread}*level/${rise},max(abs(flight.y)-${stair.width/2},0.)));
+    float pier=length(vec2(min(0.,flight.x-${pier.front+pier.r}),flight.y-${pier.across}))-${pier.r};
+    toe=min(toe,pier);
+    if(flight.y<0.) {
+      ${faceRuns(planter).map(contact).join("")}
+    } else {
+      ${faceRuns(patio).map(contact).join("")}
+    }
+    float grit=vnoise2(wp.xz*31.);
+    float dust=(1.-smoothstep(.008,.04+.052*grit,toe))*(.43+.47*grit);
+    s.albedo*=1.-dust*vec3(.38,.44,.52);
+    s.rough=mix(s.rough,.98,dust);
+    s.ao*=(.51+.49*smoothstep(.0,.064,toe))*(.76+.24*smoothstep(.0,.29,toe));
+    // Continue the adjoining lawn's yucca and flower contact across the apron.
+    vec2 g=mat2(${GATE.ax},${GATE.cx},${GATE.az},${GATE.cz})*(wp.xz-vec2(${GATE.ox},${GATE.oz}));
+    vec2 q=vec2(-g.x,g.y);
+    float foot=length(q-vec2(7.55,1.72));
+    float row=length(q-vec2(clamp(q.x,5.36,6.94),1.66));
+    float rear=length(q-vec2(clamp(q.x,7.89,8.29),1.66));
+    float flowers=1.-smoothstep(.10,.49,min(row,rear));
+    float bin=1.-smoothstep(.083,.42,length(q-vec2(8.476,1.693)));
+    float flank=length(q-vec2(clamp(q.x,7.22,8.33),clamp(q.y,2.20,3.09)));
+    float border=1.-smoothstep(.06,.49,flank);
+    s.ao*=1.-max(max(.62*flowers,.79*(1.-smoothstep(.20,.58,foot))),max(.8*bin,.68*border));
   }
-  s.rough=r; s.height=h;
   return s;
 }`,
   });

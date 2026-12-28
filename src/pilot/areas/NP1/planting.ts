@@ -1,10 +1,12 @@
 import * as THREE from "three";
 import { mulberry32, range, type Rng } from "../../util/rng";
 import { toLocal, toWorld, type P2 } from "../../util/geom";
+import { GATE } from "../../scene/site";
 import { bays, climber, floor, hedgeRings, patio, planter, skin } from "./plan";
 
 /** The shared planting this area adds to, from scene/foliage.ts: no meshes or draw calls of its own. */
 export interface Beds {
+  foldedHedges?: boolean;
   deckRow: [number, number, number];
   leaf: Leaves; hedge: Leaves; bract: Leaves; flower: Leaves;
   cores: THREE.BufferGeometry[]; density: number;
@@ -29,10 +31,11 @@ export function plantGatewayPatio(beds: Beds) {
   }
 
   // The clipped hedges: tall and broad-leaved in the curved planter (IMG_3170), lower and darker behind the long wall (IMG_3169).
-  const bed = planter.planting!, row = patio.planting!;
-  hedge(rounded(shrunk(planter.outline as P2[], -0.07), 2), planter.rise + 0.09, planter.rise + bed.height!, mulberry32(31701), 1);
-  hedgeRings.forEach((ring, i) => hedge(rounded(ring, 2), floor + 0.13, floor + row.height!, mulberry32(31690 + i), 0));
-
+  if (!beds.foldedHedges) {
+    const bed = planter.planting!, row = patio.planting!;
+    hedge(rounded(shrunk(planter.outline as P2[], -0.07), 2), planter.rise + 0.09, planter.rise + bed.height!, mulberry32(31701), 1);
+    hedgeRings.forEach((ring, i) => hedge(rounded(ring, 2), floor + 0.13, floor + row.height!, mulberry32(31690 + i), 0));
+  }
   // The existing 0.70 m pool-side ribbon. A narrower core leaves room for
   // the outer leaf pairs. Keep the sheared profile and no added flowers.
   const [west, east, z] = beds.deckRow;
@@ -120,6 +123,8 @@ export function plantGatewayPatio(beds: Beds) {
     }
   }
 
+  // The folded hedge batch includes the photographed pair of twisted leaders.
+  if (beds.foldedHedges) return;
   // Old climber up the wall beside the doors: bare forked wood, a few leaves and magenta bracts (IMG_3170, IMG_3167).
   {
     const rng = mulberry32(3167), bay = bays.find((b) => { const [s, c] = toLocal(b.frame, ...(climber.at as P2)); return s > 0 && s < b.length && Math.abs(c) < 0.6; })!;
@@ -223,3 +228,10 @@ function resampled(ring: P2[], step: number): P2[] {
   }
   return points;
 }
+
+// IMG_3169. Estimated centre lines 27 cm behind the traced NP1 lip.
+// Keep both stair openings and end the second row inside the west bed.
+export const southBeds: P2[][] = [
+  [[-5.32,2.98],[-5.53,3.49],[-5.69,4.12],[-5.82,4.94],[-5.79,5.88],[-5.54,9.48]],
+  [[-5.46,10.80],[-5.34,12.17],[-5.15,14.30]],
+].map(line=>line.map(([a,c])=>toWorld(GATE,a,c)));
