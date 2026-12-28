@@ -381,7 +381,10 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
     float base=1.-smoothstep(.003,.035+.12*wash+.017*dash,foot);
     float pit=smoothstep(.24,.48,dash+.61*grit+.16*base);
     float grime=base*(.36+.58*dash+.44*grit)+.29*pit;
-    if(!riser) {
+    if(riser) {
+      // The white fronts in IMG_3170 carry little of the bed's ochre splash.
+      grime*=.32;
+    } else {
       float rim=smoothstep(.34,.46,foot)*(1.-smoothstep(.462,.47,foot));
       grime+=rim*(.12+.24*wash)*(.56+.88*dash);
     }
@@ -411,18 +414,30 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   // filtering and mineral pattern there, with warmer stone on the terrace.
   float pixel=max(length(dFdx(wp)),length(dFdy(wp)));
   float level=${rise}*floor(wp.y/${rise}+.5);
+  if(wn.y<.5){
+    // IMG_3170. The cut edges show mottled buff stone and an uneven
+    // whitewash line. Projecting the tread joints straight down the cut
+    // produced dark stripes. Grain scale and lime overlap are provisional.
+    float down=level-wp.y;
+    float bed=vnoise(wp*vec3(7.,19.,7.));
+    float wash=vnoise(wp*vec3(34.,59.,34.));
+    float chip=(vnoise(wp*116.)-.5)*(1.-smoothstep(.005,.018,pixel));
+    float lip=1.-smoothstep(.001,.005+.008*wash+.45*pixel,down);
+    float nick=smoothstep(.56,.83,wash+.62*chip+.17*lip);
+    float edge=${slab}-down;
+    float overlap=.001+.011*wash+.009*(bed-.5)+.005*chip;
+    float lime=1.-smoothstep(overlap-.002,overlap+.002+.55*pixel,edge);
+    vec3 cut=mix(vec3(.196,.164,.137),vec3(.433,.337,.232),bed);
+    cut*=.76+.49*wash+.65*chip-.29*nick+.48*lip;
+    s.albedo=mix(cut,vec3(.81,.784,.745)*(.93+.13*wash+.12*chip),lime);
+    s.height=.0018*wash+.0013*chip-.002*nick-.001*lip+.001*lime;
+    s.rough=.89+.07*nick;
+    s.ao*=.68+.32*smoothstep(.0,.012,edge);
+    return s;
+  }
   vec2 stone=wp.xz+vec2(.53,-.78)*level;
   s.albedo=gateStone(stone,pixel,step(${floor-.01},level),s.rough,s.height);
-  if(wn.y<.5){
-    float down=level-wp.y;
-    float wash=vnoise(wp*32.);
-    float chip=(vnoise(wp*116.)-.5)*(1.-smoothstep(.005,.018,pixel));
-    float lip=1.-smoothstep(.001,.005+.008*wash,down);
-    float nick=smoothstep(.56,.83,wash+.62*chip+.17*lip);
-    s.albedo*=vec3(.59,.53,.48)*(.76+.49*wash+.65*chip-.29*nick+.48*lip);
-    s.height+=.0013*chip-.002*nick-.001*lip;
-    s.ao*=.52+.48*smoothstep(.0,.012,${slab}-down);
-  } else if(level<${floor-.01}){
+  if(level<${floor-.01}){
     vec2 flight=mat2(${stairFrame.ax},${stairFrame.cx},${stairFrame.az},${stairFrame.cz})*
                 (wp.xz-vec2(${stairFrame.ox},${stairFrame.oz}));
     float toe=length(vec2(flight.x-${stair.stair.tread}*level/${rise},max(abs(flight.y)-${stair.width/2},0.)));

@@ -13,6 +13,8 @@ Updated 28 December 2026. The coordinator is not scheduled yet.
 
 The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brings the shared pilot water, planting, gate finishes and footsteps to the connected resort. Preserve the production area transitions and placement rules.
 
+The [entrance step comparison](reviews/north-pool-step-edges/README.md) records the NP6 stone edge repair and independent portrait angle for #602.
+
 ## Whole-resort coverage
 
 [Tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) · [PRD](resort-coverage/PRD.md) · [Queue](resort-coverage/BACKLOG.md). These are read-only audits. No area has been certified by the tools alone.
