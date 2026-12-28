@@ -1,0 +1,21 @@
+{
+  "errors": [],
+  "events": [
+    {
+      "label": "H17",
+      "pos": [
+        -170,
+        1.6224382786375275,
+        21.5
+      ],
+      "yaw": 278,
+      "pitch": -12,
+      "fov": 62,
+      "walk": true,
+      "wet": false,
+      "frames": 8,
+      "light": "midday",
+      "quality": "performance"
+    }
+  ]
+}
