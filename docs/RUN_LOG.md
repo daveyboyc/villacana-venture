@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Pintor Dalí
+
+- **Audit** — [#586](https://github.com/daveyboyc/villacana-venture/pull/586) includes [the #558 inventory and repair proposals](coverage/areas/dali/README.md). Both parking loops work, but the road continues past walkable ground. The ground changes by about 27 cm where the south arcade meets the turning area.
+The 5,210 records include 175 Base features. Compare D2 and D2R with IMG_2269 and IMG_2270. IMG_2985 and IMG_2986 show grooves at the L3 exit. Check the threshold with #563 and the sea gate transfer with #566.
+- **Checks** — [Independent desktop and touch review](coverage/areas/dali/independent/README.md) of 1d5e9f5b. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+
 ### 28 December 2026 · Calle Eva
 
 - **Audit** — [#587](https://github.com/daveyboyc/villacana-venture/pull/587) includes [the #559 inventory and repair proposals](coverage/areas/eva/README.md). The east gate overlooks empty lawn until the middle pool loads. The west ramp towards Patricia stops short and allows retreat.
