@@ -142,8 +142,11 @@ function staticRanges(parts: THREE.BufferGeometry[]) {
   for (const part of parts) {
     box.setFromBufferAttribute(part.getAttribute("position") as THREE.BufferAttribute);
     box.getCenter(centre);
-    // Sort west to east, then north to south within each 8 m strip.
-    const key = Math.floor(centre.x/8)*1024 + Math.floor(centre.z/8);
+    // Keep the existing 8 m cells contiguous. Four smaller boxes let
+    // the visible range start or end partway through a boundary cell.
+    const x = Math.floor(centre.x/4), z = Math.floor(centre.z/4);
+    const cell8 = Math.floor(x/2)*1024 + Math.floor(z/2);
+    const key = 4*cell8 + 2*(x & 1) + (z & 1);
     let cell = cells.get(key);
     if (!cell) {
       cell = { box: new THREE.Box3(), pieces: [] };
@@ -2641,7 +2644,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   // IMG_3170 and 3169. The sheltered patio hedge is cooler than the
   // olive gate hedge. Old leaves fade together along each branch.
   // Use the existing brightness draw for individual leaf variation.
-  const hedgeTone=(p:THREE.Vector3,young:boolean,variation:number,patio:boolean)=>{
+  const hedgeTone=(p:THREE.Vector3,young:boolean,variation:number,patio:boolean,reach?:number)=>{
     const shoot=Math.sin(17*p.x+11*p.y-6*p.z)*Math.cos(9*p.z+13*p.y);
     const age=THREE.MathUtils.smoothstep(.54*variation-.46*shoot,.31,.91);
     const tone=patio ? new THREE.Color(.083,.117,.068) : new THREE.Color(.068,.093,.045);
@@ -2650,6 +2653,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     } else {
       tone.lerp(patio ? new THREE.Color(.135,.147,.071) : new THREE.Color(.099,.102,.048),age);
       if(variation<.17) tone.multiplyScalar(.66);
+    }
+    // IMG_3170. A few tips stand clear of the darker, cooler folds in
+    // the gate hedge. Estimate sky exposure from how far each blade
+    // extends beyond its bud, in metres. Keep separate twig tints.
+    if(reach!==undefined){
+      const exposed=THREE.MathUtils.smoothstep(reach,.012,.059);
+      const light=(young ? .79 : .51)+(young ? .38 : .71)*exposed;
+      tone.r*=light*(.88+.12*exposed);
+      tone.g*=light;
+      tone.b*=light*(1.17-.17*exposed);
     }
     return tone.multiplyScalar(.61+.74*variation+.15*shoot);
   };
@@ -2816,7 +2829,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const m=new THREE.Matrix4().makeBasis(edge,blade,edge.clone().cross(blade))
           .scale(new THREE.Vector3(size*range(gateTrim,.71,1.32),size,size*range(gateTrim,.59,1.36))).setPosition(start);
         // Clusters of lighter new tips break up older, shaded greens.
-        const col=hedgeTone(start,young,gateTrim(),false);
+        const col=hedgeTone(start,young,gateTrim(),false,size*blade.dot(normal));
         const recess=THREE.MathUtils.smoothstep(c,1.66,2.04)*(1-Math.max(0,normal.y));
         col.multiplyScalar((.86+.27*patch+.19*(start.y-1))*(1-.33*recess)*(1-.42*gap));
         // Behind the clip, short leaves grow across the surface rather
@@ -5550,7 +5563,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   for (const m of out) if (m) group.add(m);
   const mergeAdd = (list: THREE.BufferGeometry[], mat: THREE.Material, name: string) => {
     if (!list.length) return;
-    const ranges = mobile && (list === trunks || list === cores) ? staticRanges(list) : undefined;
+    const stationary = list === trunks || list === cores || list === eastWood || list === trainedWood;
+    const ranges = mobile && stationary ? staticRanges(list) : undefined;
     const merged = mergeGeoms(list);
     const mesh = new THREE.Mesh(merged, mat);
     if (ranges) addStaticRanges(mesh,ranges);
