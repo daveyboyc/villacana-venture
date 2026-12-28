@@ -15,11 +15,13 @@ The north 18–36 walkway has three risers and a ramp at H2. Its geometry and th
 
 ## Where to measure
 
+![Rendered wall hit compared with the mapped street recess and courtyard edge](plan.png)
+
 Project each X,Z pair onto the first straight of [elena-south](../../../public/map/skeleton.json) from (−153.67, 57.81) toward (−141.24, 77.90). Station increases toward Middle Pool. Positive offset here means the east side. These numbers locate **model** features.
 
 | Feature | Station, m | East offset, m |
 |---|---:|---:|
-| Saved player | 17.014 | −0.700 |
+| Saved player | 17.015 | −0.700 |
 | Saved centre hit on stucco | 16.652 | 1.370 |
 | Outer recess lips of 6265601UF1366N_part1, ring[0] and ring[-3] | 14.881–18.044 | 0.883–0.901 |
 | Recess back, ring[-1] and ring[-2] | 14.886–18.089 | 2.032–1.943 |
@@ -31,8 +33,31 @@ The candidate centre is (−144.25, 71.34), station 16.46 m. Across the building
 
 ## What would unlock a repair
 
-Retain [elena-25-from-lane and elena-25-far-end](../../../data/photo_requests.json). Capture the whole arch from about eight metres back with both feet, adjacent doors, tile joints and a scale. Repeat at least a metre to one side with the same anchors. From the far arch where permitted, photograph the garden gate and the reverse to the lane. Confirm access separately. Keep the recess, far alignment and courtyard connection unverified pending measured review with held-out points. [passages.json](../../../data/passages.json) opens entire registry parts. Applying it to this multi-house block would remove ground-floor barriers far beyond the candidate. A repair needs a bounded shared opening, underside and floor, coordinated with the local wall, kerb, planting and collision.
+Keep [elena-25-passage](../../../data/build_queue.json) and [gap:elena-25-courtyard](../../../data/confidence.json) open. Retain [elena-25-from-lane and elena-25-far-end](../../../data/photo_requests.json). Capture the whole arch from about eight metres back with both feet, adjacent doors, tile joints and a scale. Repeat at least a metre to one side with the same anchors. From the far arch where permitted, photograph the garden gate and the reverse to the lane. Confirm access separately. Keep the recess, far alignment and courtyard connection unverified pending measured review with held-out points. [passages.json](../../../data/passages.json) opens entire registry parts. Applying it to this multi-house block would remove ground-floor barriers far beyond the candidate. A repair needs a bounded shared opening, underside and floor, coordinated with the local wall, kerb, planting and collision.
 
-[Candidate plan](plan.png) · [Reproduce the plan](plan.py) · [Browser diagnostic](../../../scripts/check_elena_722.cjs)
+## Browser comparison on unchanged Afterlight
 
-Start Vite on port 4722. Run `node scripts/check_elena_722.cjs ../elena-722-captures` with Chromium installed. The diagnostic asserts the current obstruction so a future opening will require a fresh review.
+| Saved pose, midday | Saved pose, golden |
+|---|---|
+| ![Midday planter and wall](midday.jpg) | ![Golden planter and wall](golden.jpg) |
+
+[IMG_2506](../../../public/photos-ref/IMG_2506.jpg) looks toward the junction past red sills, grilles and a lamp. [IMG_2330](../../../public/photos-ref/IMG_2330.jpg) looks back past the clipped trees. Neither resolves both street arch feet. The saved image measures 753 × 1295 with a 78° vertical lens. The note's viewport field says 420 × 372. A landscape replay would select 62° so the touch test uses 420 × 722 to match the image aspect and recorded lens.
+
+The builder ran the [browser diagnostic](../../../scripts/check_elena_722.cjs) with Mesa Chromium at Performance on Vite, using `cam=X3C&pose=-145.313,72.647,48.33,-12.20` from the saved link. A centre ray against the architecture checks the wall behind the flowers. The public lane at the camera is the walkable control. A camera fallback, missing wall, or permission to walk on the wall point should fail this particular reproduction. Only the lane is tested for travel. No physical handset or measured placement verdict.
+
+| From the junction side | From the pool side |
+|---|---|
+| ![Approach from the junction](from-junction.jpg) | ![Approach from the pool](from-pool.jpg) |
+
+[Camera and route log](browser.json) · [Reproduce the plan](plan.py)
+
+Start Vite on port 4722. Run `MESA=1 node scripts/check_elena_722.cjs ../elena-722-captures` with Chromium installed. The route starts at the note, turns down the lane to head 148.27° toward H15 and backs up without resetting. After the return, the diagnostic takes separate views three metres either side of the original pose, looking at the wall.
+
+Both views show the same unbroken white kerb, flowers and wall. The ray hit stucco at X −143.7434, Z 71.2500 on both profiles. The original camera hit at height 1.166 m. Breathing varied that height from 1.158 to 1.172 m in the two portrait captures.
+
+| Test at 521f8df | Outward X,Z | Return X,Z | Result |
+|---|---|---|---|
+| Emulated thumbstick, 420 × 722, 78° | −144.134, 74.472 | −145.384, 72.451 | Ground 0 m at both endpoints. No page or shader errors. |
+| Desktop W/S, 720 × 405, 62° | −144.225, 74.247 | −145.184, 72.696 | Ground 0 m at both endpoints. No page or shader errors. |
+
+The initial SwiftShader launch was stopped during loading to avoid competing with the Mesa run. Mesa completed both profiles. The runtime is unchanged from 523ffb5. This packet records the defect before repair.
