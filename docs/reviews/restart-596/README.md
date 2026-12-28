@@ -1,0 +1,16 @@
+# Independent review of #596 · coordinator handover
+
+Reviewed detached `fcb04f5371b47edae071fd6207742ea09079a474` against `4c5d650c`. The six changed files are Markdown. The runtime, scene and source geometry are identical.
+
+- Confirmed #549 is active. Startup directs the coordinator to audit in dependency order, publish #568 before construction, resume existing claims, maintain worktree isolation and seek an independent review. Each role reports a TLDR, evidence, next action and a possible lesson. The coordinator can trial a suggestion without promoting it to a rule.
+- Checked added local links and heading anchors, and ran `git diff --check`. Fetched the draft branch with the documented PR lookup. Its head matched GitHub exactly. A separate clean repository using the shared local object store and a main-only remote created a new builder worktree at that same SHA after fetching the branch. A pre-existing local branch correctly refuses duplicate creation. In a main-only clone, the short SHA alone was unavailable until the candidate was fetched. Keep the explicit fetch and preserve existing worktrees.
+- [Original IMG_2520](../../../public/photos-ref/IMG_2520.jpg) is the full-size Elena reference for H1. It shows a white passage opening onto planted gates, a pot on either side, a patterned foreground mat and shuttered windows.
+- Approved the supplemental documentation changes on issue-based recovery after merge and coordinator-only integration. Checked the [#451 issue checkpoint](https://github.com/daveyboyc/villacana-venture/issues/451#issuecomment-8147156792) via `gh issue view 451 --json state,body,comments`. It names production revision `4c5d650c`, lists live cameras and keeps sustained performance and thermal behaviour on a real phone open. These details are recoverable from GitHub after the preview expires.
+
+## Representative example on unchanged runtime
+
+[H1](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&t=midday&q=performance&hud=0&autostart=1) reproduced on local Vite port 4688 using Chromium with software WebGL. Compare the [desktop capture](desktop.jpg) and [camera data](desktop.json) with IMG_2520. The arch, doors, side windows, tiled passage, mat and pots are recognisable. The framing and the shapes of the shrubs differ. A blank frame or a camera falling back to another area would have failed the check. The walkable H1 start acts as a positive control. The camera reports a 62° lens on desktop, while the H1 source entry specifies 65°. Preserve actual browser telemetry for comparisons.
+
+Chromium accepted a touch start and end at (280, 290) on the same page after switching to 375 × 550 emulation. [Touch telemetry](touch.json) recorded five touch points, 78° FOV and the same walkable H1 position and bearing. Both runs had zero page errors. Playwright saved the [second capture](touch.jpg) at its original 640 × 400 size, so use the telemetry for emulation and leave portrait composition and physical-device performance unverified.
+
+**Verdict** · Approved the documentation and recovery procedure. No runtime change, placement approval, coverage grade or Elena finish decision. For future portrait visual checks create a fresh mobile context and compare output pixel dimensions with the requested viewport before accepting a capture.

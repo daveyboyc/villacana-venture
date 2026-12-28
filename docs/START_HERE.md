@@ -14,7 +14,7 @@
 
 ## Resume before claiming
 
-The [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) and pushed branch survive a session ending. They preserve work and instructions. A new session still has to fetch and validate them. Use the [completion format](WORKFLOW.md#agent-completion-report) at every handoff.
+Check the latest issue comments for a production checkpoint after merge. For work still in progress, the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) and pushed branch survive a session ending. They preserve work and instructions. A new session still has to fetch and validate them. Use the [completion format](WORKFLOW.md#agent-completion-report) at every handoff.
 
 ## First five minutes
 
@@ -130,6 +130,6 @@ For system Chromium set `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium` in ea
 ## Close the run
 
 1. Sync current `origin/main` before final checks. If confidence changed, run `python3 scripts/build_confidence.py`. Regenerate derived references from source after relevant edits with `python3 scripts/assign_photo_map.py && python3 scripts/build_references.py`. Run `python3 scripts/check_placement_changes.py --base origin/main`, `python3 scripts/geometry_check.py --only source`, `python3 scripts/geometry_check.py --only scene --base origin/main` and the applicable browser tests above. Run layout locally even when GitHub is green.
-2. Update STATUS and RUN_LOG in the same PR, including failed attempts, review verdicts and what remains estimated. Mark ready after verification. Wait for all checks. Merge your own work into `main` only. Never force-push or push straight to main.
+2. Update STATUS and RUN_LOG in the same PR, including failed attempts, review verdicts and what remains estimated. Mark ready after verification. Wait for all checks. Only the coordinator merges reviewed work into `main`. Never force-push or push straight to main.
 3. Follow [AGENTS.md § Merging](../AGENTS.md#merging) exactly. The sole possible exception is `placement-evidence` failing only for unprovable position. Every other check must finish green, an independent non-builder must approve against full-size photos, and the PR must disclose the flags and uncertainty. Keep those features estimated or inferred with open discrepancies or requests where needed. This exception grants no placement approval.
 4. Confirm production deployed the merge and inspect the live camera. Give Dave `/afterlight?cam=…` and, if useful, `/base`. Label any `pr-<number>/` link as unfinished. Old page names redirect on the public site. The historical pilot branch does not publish production.

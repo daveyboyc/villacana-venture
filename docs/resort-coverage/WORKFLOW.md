@@ -57,7 +57,9 @@ Blocker or open question · who owns it · condition to resume
 Next action · exact command or named review · remaining checks
 ~~~
 
-On restart, confirm ownership with the coordinator. From the repo root inspect the existing claim and check that the branch still matches the advertised head. Replace the example number with the PR number.
+After merge, carry the delivery result into the tracking issue or its existing handover thread. See the [North Pool production checkpoint](https://github.com/daveyboyc/villacana-venture/issues/451#issuecomment-8147156792). Include the merged and deployed revisions, permanent camera links, live checks, remaining uncertainties and next action. Keep a pending deployment distinct from verified delivery.
+
+On restart, read the latest issue comments with `gh issue view "$issue" --json state,body,comments`. A production checkpoint resumes on current main containing the merge. For unfinished work, confirm ownership with the coordinator. From the repo root inspect the existing claim and check that the branch still matches the advertised head. Replace the example number with the PR number.
 
 ~~~bash
 set -e
