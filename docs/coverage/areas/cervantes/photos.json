@@ -1,0 +1,1782 @@
+[
+  {
+    "number": 1,
+    "file": "public/photos-ref/IMG_2261.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "ef5120d603571cfa5ba45a646ea38f4c937b0ae2b28917eb0fa6394bb970ce75",
+    "camera": {
+      "id": "IMG_2261.jpg",
+      "kind": "pin",
+      "x": -150.2,
+      "z": 56.9,
+      "y": 2.25,
+      "heading": 195.8,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Upper window and pergola over lawn"
+  },
+  {
+    "number": 2,
+    "file": "public/photos-ref/IMG_2262.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "0c1c2626713e78dc84eeda5d7ebfc1a83e0502c8d640688cae0b0c566b0305eb",
+    "camera": {
+      "id": "IMG_2262.jpg",
+      "kind": "pin",
+      "x": -150.5,
+      "z": 56.9,
+      "y": 2.24,
+      "heading": 260.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Near lawn kerb meets drain and stairs"
+  },
+  {
+    "number": 3,
+    "file": "public/photos-ref/IMG_2275.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "1808b5888a4a7a9e3f558699d8aa11de1242c76bd3d4f66ee8fbc2ba6d5ce210",
+    "camera": {
+      "id": "IMG_2275.jpg",
+      "kind": "pin",
+      "x": -180.1,
+      "z": 70.2,
+      "y": 2.83,
+      "heading": 244.3,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Cover before road and white wing"
+  },
+  {
+    "number": 4,
+    "file": "public/photos-ref/IMG_2274.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "5383420a27c2af35517579371ab4f28bcc133beeb1240ace33d4a8b329dceaf8",
+    "camera": {
+      "id": "IMG_2274.jpg",
+      "kind": "pin",
+      "x": -177.3,
+      "z": 70.2,
+      "y": 2.85,
+      "heading": 47.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Banana over wall opposite grilles"
+  },
+  {
+    "number": 5,
+    "file": "public/photos-ref/IMG_2264.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "44ae91ba9a93e7b1ea418e38894d95e4be6e8b4938d667360700a367d723c607",
+    "camera": {
+      "id": "IMG_2264.jpg",
+      "kind": "pin",
+      "x": -153.7,
+      "z": 58.1,
+      "y": 2.2,
+      "heading": 238.7,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Raised garden approach by ramp"
+  },
+  {
+    "number": 6,
+    "file": "public/photos-ref/IMG_2260.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "a2b713cee3b2187b5547f6c2026fba6ed57805cc8cd87ad37271677406f46775",
+    "camera": {
+      "id": "IMG_2260.jpg",
+      "kind": "pin",
+      "x": -149.7,
+      "z": 56.9,
+      "y": 2.25,
+      "heading": 158.6,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Two lawns divided by tile path"
+  },
+  {
+    "number": 7,
+    "file": "public/photos-ref/IMG_2442.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "8854b87b7a531524d7acea3c045558e2a81d22d59dc093e344419fa06ffbd0db",
+    "camera": {
+      "id": "IMG_2442.jpg",
+      "kind": "pin",
+      "x": -88.5,
+      "z": 11.8,
+      "y": 2.04,
+      "heading": 238.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Cactus above white seat and brick flight"
+  },
+  {
+    "number": 8,
+    "file": "public/photos-ref/IMG_2455.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "8df46fe64934593ff1c9ed59d19678d683b6cc97d7b27327c9879b57cf211dc9",
+    "camera": {
+      "id": "IMG_2455.jpg",
+      "kind": "pin",
+      "x": -140.3,
+      "z": 48.9,
+      "y": 2.45,
+      "heading": 244.6,
+      "basis": "starting pose (not solved)"
+    },
+    "viewpoint": "ground",
+    "visible": "Pink climber behind white return"
+  },
+  {
+    "number": 9,
+    "file": "public/photos-ref/IMG_2965.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "8f54c3ed7f5fd0f067ab16c80726f2b021495e25cf9a7350d592cd98fcceb2a0",
+    "camera": {
+      "id": "IMG_2965.jpg",
+      "kind": "pin",
+      "x": -136.5,
+      "z": 49.2,
+      "y": 2.27,
+      "heading": 239.4,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Red transverse strip joins side bed"
+  },
+  {
+    "number": 10,
+    "file": "public/photos-ref/IMG_2794.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "d925c1a2fa43f9fffbb4a494b3bc6e5de8c987ffc8ed9030d03a071c8f6321c6",
+    "camera": {
+      "id": "IMG_2794.jpg",
+      "kind": "pin",
+      "x": -116.6,
+      "z": 35.6,
+      "y": 2.18,
+      "heading": 243.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Barred windows opposite white wall"
+  },
+  {
+    "number": 11,
+    "file": "public/photos-ref/IMG_3202.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "9b7e1b92ffd5fa9aa4402f4412e74e0dda8ef6cb50b205274746001d44832e27",
+    "camera": {
+      "id": "IMG_3202.jpg",
+      "kind": "pin",
+      "x": -73.9,
+      "z": 8.0,
+      "y": 1.77,
+      "heading": 285.1,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Bare forked tree by lamp and flush lawn with wicker beyond"
+  },
+  {
+    "number": 12,
+    "file": "public/photos-ref/IMG_2265.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "d076e55324aaf09adf7bf2cc2f512ec0b6d0193bac1d1f1b153b8acc865ebdcc",
+    "camera": {
+      "id": "IMG_2265.jpg",
+      "kind": "pin",
+      "x": -158.4,
+      "z": 60.0,
+      "y": 2.8,
+      "heading": 60.9,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Drain crosses tiles by clipped tree"
+  },
+  {
+    "number": 13,
+    "file": "public/photos-ref/IMG_2273.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "f14bbcd316d5f803d3c4115f283cd5e8c73e631f48d4c942dcc5872f064d9ea1",
+    "camera": {
+      "id": "IMG_2273.jpg",
+      "kind": "pin",
+      "x": -177.3,
+      "z": 70.5,
+      "y": 2.85,
+      "heading": 81.3,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Double grille with lantern"
+  },
+  {
+    "number": 14,
+    "file": "public/photos-ref/IMG_2263.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "2cc2451d1d335b3d6d53d63964cff0dd667b5a9ea992069fae4fd755dc348549",
+    "camera": {
+      "id": "IMG_2263.jpg",
+      "kind": "pin",
+      "x": -151.5,
+      "z": 57.2,
+      "y": 2.23,
+      "heading": 155.2,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Kerbed lawn and circular access cover"
+  },
+  {
+    "number": 15,
+    "file": "public/photos-ref/IMG_2443.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "44e88c53e18af3b2d61b331390656ce95a28488850d08482d74932bc6fc0c51b",
+    "camera": {
+      "id": "IMG_2443.jpg",
+      "kind": "pin",
+      "x": -89.8,
+      "z": 17.3,
+      "y": 2.04,
+      "heading": 249.8,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Candelabra stems beyond pillar"
+  },
+  {
+    "number": 16,
+    "file": "public/photos-ref/IMG_2449.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "58f22addf3f770e0f506054ac1d283cb0ee25688650542e1b1235c078f165003",
+    "camera": {
+      "id": "IMG_2449.jpg",
+      "kind": "pin",
+      "x": -112.7,
+      "z": 33.1,
+      "y": 1.93,
+      "heading": 238.3,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Street tiles beside two risers"
+  },
+  {
+    "number": 17,
+    "file": "public/photos-ref/IMG_2966.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "54f805f784da37e385dcbd26e273698c0d529a097796b0a3f8c59c7186ed43d1",
+    "camera": {
+      "id": "IMG_2966.jpg",
+      "kind": "pin",
+      "x": -139.0,
+      "z": 50.1,
+      "y": 2.45,
+      "heading": 253.8,
+      "basis": "starting pose (not solved)"
+    },
+    "viewpoint": "ground",
+    "visible": "Tiled aisle and bank of palms"
+  },
+  {
+    "number": 18,
+    "file": "public/photos-ref/IMG_2967.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "c3df7df7708a5fe9d27d6b92bf7710f5ad5d44515e11536b1c8a92752af228ad",
+    "camera": {
+      "id": "IMG_2967.jpg",
+      "kind": "pin",
+      "x": -142.3,
+      "z": 51.6,
+      "y": 2.28,
+      "heading": 264.3,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "White corner above red grate"
+  },
+  {
+    "number": 19,
+    "file": "public/photos-ref/IMG_2799.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "f309a2b894e1d7f8005b1a6e56abf1812f9730194f5244ca3ecd6c5570df24c7",
+    "camera": {
+      "id": "IMG_2799.jpg",
+      "kind": "pin",
+      "x": -138.8,
+      "z": 48.2,
+      "y": 2.23,
+      "heading": 238.7,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Narrow tiled run to raised branch"
+  },
+  {
+    "number": 20,
+    "file": "public/photos-ref/IMG_2800.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "13de0d18dd088ea77eebc4b1b47d2332fcd53cb4b7a02bbb598952bff4ed06df",
+    "camera": {
+      "id": "IMG_2800.jpg",
+      "kind": "pin",
+      "x": -141.39,
+      "z": 50.81,
+      "y": 2.45,
+      "heading": 257.9,
+      "basis": "starting pose (not solved)"
+    },
+    "viewpoint": "ground",
+    "visible": "Name tiles under flowering arch of foliage"
+  },
+  {
+    "number": 21,
+    "file": "public/photos-ref/IMG_2360.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "2f1f1ac3633048667b1dd4f91546dea2fff61e592338f61672dc1ab2e3252bc5",
+    "camera": {
+      "id": "IMG_2360.jpg",
+      "kind": "pin",
+      "x": -155.9,
+      "z": 52.02,
+      "y": 8.88,
+      "heading": 68.6,
+      "basis": "loose solve (sigma 4.5 m)"
+    },
+    "viewpoint": "roof",
+    "visible": "Cane roof and umbrellas viewed from above"
+  },
+  {
+    "number": 22,
+    "file": "public/photos-ref/IMG_2450.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "103c29e10a319b7a15118f8b06f3d924df52f577dfbda78a84f01f05566a6eee",
+    "camera": {
+      "id": "IMG_2450.jpg",
+      "kind": "pin",
+      "x": -121.9,
+      "z": 39.0,
+      "y": 2.24,
+      "heading": 236.9,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "White arch with moulded spring line"
+  },
+  {
+    "number": 23,
+    "file": "public/photos-ref/IMG_2448.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "91780d32e31c38b423d40261057f703170bce753de4c942ac68982d87224e397",
+    "camera": {
+      "id": "IMG_2448.jpg",
+      "kind": "pin",
+      "x": -111.2,
+      "z": 31.8,
+      "y": 1.92,
+      "heading": 241.3,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Octagons meet square field before split"
+  },
+  {
+    "number": 24,
+    "file": "public/photos-ref/IMG_2463.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "498fb923221337e6cea98fd67c4be35c173f8b9fb15bc6a114a57db7ee58e0a2",
+    "camera": {
+      "id": "IMG_2463.jpg",
+      "kind": "pin",
+      "x": -146.0,
+      "z": 53.8,
+      "y": 2.27,
+      "heading": 259.5,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Hedge raised above red-edged seat steps"
+  },
+  {
+    "number": 25,
+    "file": "public/photos-ref/IMG_2369.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "1ca7bb50bc093818b3d1800b38b754919b2496288af721e3ad5a03b7ed37ba35",
+    "camera": {
+      "id": "IMG_2369.jpg",
+      "kind": "pin",
+      "x": -153.0,
+      "z": 47.6,
+      "y": 8.44,
+      "heading": 227.6,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "roof",
+    "visible": "Dark opening behind cross walls"
+  },
+  {
+    "number": 26,
+    "file": "public/photos-ref/IMG_2444.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "1a0a9e9d6feda79e3a97fd21b365678a07710b2b6615b8b2331eec25292990df",
+    "camera": {
+      "id": "IMG_2444.jpg",
+      "kind": "pin",
+      "x": -90.0,
+      "z": 19.5,
+      "y": 1.89,
+      "heading": 64.6,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Drainpipe then grille opposite ended planter and bare tree"
+  },
+  {
+    "number": 27,
+    "file": "public/photos-ref/IMG_2446.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "65ff974dc6db51ad115843771af35468a38a20ebbbfbe977a7cb56e0985d41fc",
+    "camera": {
+      "id": "IMG_2446.jpg",
+      "kind": "pin",
+      "x": -103.2,
+      "z": 27.2,
+      "y": 1.97,
+      "heading": 270.5,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Door and lantern beside rising wall"
+  },
+  {
+    "number": 28,
+    "file": "public/photos-ref/IMG_2328.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "cddf246ed2bd824062a31644e84d9814f4549ce3991d47a1c9d604c423565656",
+    "camera": {
+      "id": "IMG_2328.jpg",
+      "kind": "pin",
+      "x": -150.5,
+      "z": 56.0,
+      "y": 2.24,
+      "heading": 246.2,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Two metal covers before drain"
+  },
+  {
+    "number": 29,
+    "file": "public/photos-ref/IMG_2359.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "f026badf250a6c2352a0d984f666be4f369c51b797b85acbb204c49b844fc9ea",
+    "camera": {
+      "id": "IMG_2359.jpg",
+      "kind": "pin",
+      "x": -156.53,
+      "z": 46.88,
+      "y": 8.54,
+      "heading": 214.7,
+      "basis": "loose solve (sigma 6.3 m)"
+    },
+    "viewpoint": "roof",
+    "visible": "Tree obscures near wall return"
+  },
+  {
+    "number": 30,
+    "file": "public/photos-ref/IMG_3203.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "fe9ea534b1686b60a7542a2025ccfe94ad04091a965f0409ade7b4461dc81729",
+    "camera": {
+      "id": "IMG_3203.jpg",
+      "kind": "pin",
+      "x": -89.5,
+      "z": 12.4,
+      "y": 2.08,
+      "heading": 308.7,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Narrow side gutter beside brick treads"
+  },
+  {
+    "number": 31,
+    "file": "public/photos-ref/IMG_2327.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "2e137e415f0383af9c698342a655920070d17713269e5aaf6d9e1e3ac4554953",
+    "camera": {
+      "id": "IMG_2327.jpg",
+      "kind": "pin",
+      "x": -150.5,
+      "z": 56.0,
+      "y": 2.15,
+      "heading": 263.0,
+      "basis": "starting pose (not solved)"
+    },
+    "viewpoint": "ground",
+    "visible": "Private red flight and raised threshold"
+  },
+  {
+    "number": 32,
+    "file": "public/photos-ref/IMG_2368.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "2a44a83c8f687123e1911473ed5a08876edd4b086f9ed005b00ecef5a09250a3",
+    "camera": {
+      "id": "IMG_2368.jpg",
+      "kind": "pin",
+      "x": -153.0,
+      "z": 47.6,
+      "y": 8.44,
+      "heading": 227.6,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "roof",
+    "visible": "Roof tiles hide wall feet"
+  },
+  {
+    "number": 33,
+    "file": "public/photos-ref/IMG_2329.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "9a45f700b9cb7aecd33d6370417cecc1a1585f7c94f768ca0615971c64600bb4",
+    "camera": {
+      "id": "IMG_2329.jpg",
+      "kind": "pin",
+      "x": -152.5,
+      "z": 56.9,
+      "y": 2.22,
+      "heading": 199.3,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Clipped crown and circular lid"
+  },
+  {
+    "number": 34,
+    "file": "public/photos-ref/IMG_2342.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "19a256c53a0a2e2b6643358f55509b7e7843ffa876400183c3f3cc2fca72eec1",
+    "camera": {
+      "id": "IMG_2342.jpg",
+      "kind": "pin",
+      "x": -150.7,
+      "z": 56.9,
+      "y": 2.24,
+      "heading": 200.6,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Low kerb turns before drain"
+  },
+  {
+    "number": 35,
+    "file": "public/photos-ref/IMG_2467.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "f2babc14ab71d036c26a711e4b2a5744cf9962198cfaf70c016a397a87fab4de",
+    "camera": {
+      "id": "IMG_2467.jpg",
+      "kind": "pin",
+      "x": -154.2,
+      "z": 59.1,
+      "y": 2.32,
+      "heading": 244.5,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Brown door with narrow strip of planting"
+  },
+  {
+    "number": 36,
+    "file": "public/photos-ref/IMG_2468.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "6b6fa66938b8f67ca69baf28cf74f2c4486d61de215600ea5cea7b870a1fcf31",
+    "camera": {
+      "id": "IMG_2468.jpg",
+      "kind": "pin",
+      "x": -167.1,
+      "z": 65.2,
+      "y": 2.82,
+      "heading": 249.2,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Curved porch with patterned floor"
+  },
+  {
+    "number": 37,
+    "file": "public/photos-ref/IMG_3087.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "f225fd3a7a4aae152edd9c2d309ce4963e099447e24883db53c02c462a710dbd",
+    "camera": {
+      "id": "IMG_3087.jpg",
+      "kind": "pin",
+      "x": -184.3,
+      "z": 76.4,
+      "y": 2.8,
+      "heading": 311.6,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Rounded white wall end and parked cars"
+  },
+  {
+    "number": 38,
+    "file": "public/photos-ref/IMG_2356.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "a7c9e17a417c08ad942eeba2fd4bbb5022a64d2cd07187ace070f6a72b5ed2b7",
+    "camera": {
+      "id": "IMG_2356.jpg",
+      "kind": "pin",
+      "x": -152.7,
+      "z": 52.6,
+      "y": 2.72,
+      "heading": 68.3,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Flowering hedge above white kerb"
+  },
+  {
+    "number": 39,
+    "file": "public/photos-ref/IMG_3088.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "74e080807f77b614882751bb4e4f622f11e4efd040f1b725ee160edcb1e92455",
+    "camera": {
+      "id": "IMG_3088.jpg",
+      "kind": "pin",
+      "x": -185.0,
+      "z": 75.4,
+      "y": 2.82,
+      "heading": 302.6,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Tyre and road at raised wing"
+  },
+  {
+    "number": 40,
+    "file": "public/photos-ref/IMG_2355.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "1430d88334e23a63a3ef36ac99c37c2a793c8be9ec4e49d7fbd3d73a73cf4789",
+    "camera": {
+      "id": "IMG_2355.jpg",
+      "kind": "pin",
+      "x": -154.5,
+      "z": 53.5,
+      "y": 2.64,
+      "heading": 171.5,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "White risers between ramp and hedge"
+  },
+  {
+    "number": 41,
+    "file": "public/photos-ref/IMG_2453.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "6e6561437a10daf58987ea4293547bf06902d10b10f8e74660167fc72c14705f",
+    "camera": {
+      "id": "IMG_2453.jpg",
+      "kind": "pin",
+      "x": -129.8,
+      "z": 44.2,
+      "y": 2.27,
+      "heading": 254.3,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Window grille behind red foliage"
+  },
+  {
+    "number": 42,
+    "file": "public/photos-ref/IMG_2796.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "8003f7f2f845a7582c6a09f39d88468411521afc89c07bf8889d901d0da19223",
+    "camera": {
+      "id": "IMG_2796.jpg",
+      "kind": "pin",
+      "x": -131.8,
+      "z": 44.5,
+      "y": 2.25,
+      "heading": 242.2,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Brown door flush beside tile path"
+  },
+  {
+    "number": 43,
+    "file": "public/photos-ref/IMG_2795.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "d722cdfd258c60aecd240a5f4d36f022c80b2b43840bdd8e2a881e6d9fd05b2f",
+    "camera": {
+      "id": "IMG_2795.jpg",
+      "kind": "pin",
+      "x": -129.8,
+      "z": 43.0,
+      "y": 2.24,
+      "heading": 243.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Narrow bed against barred opening"
+  },
+  {
+    "number": 44,
+    "file": "public/photos-ref/IMG_2797.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "7bab6450a65ac2867db2ed31951ec87319e87f5ce3852dc92fdb3f60bc6d465c",
+    "camera": {
+      "id": "IMG_2797.jpg",
+      "kind": "pin",
+      "x": -134.3,
+      "z": 44.8,
+      "y": 2.22,
+      "heading": 238.7,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Low wall ending by flowering shrub"
+  },
+  {
+    "number": 45,
+    "file": "public/photos-ref/IMG_2445.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "cc22f28b9aea576a53a37b53c9516f5a3f2e15e895c805906ef9d9a11d22527c",
+    "camera": {
+      "id": "IMG_2445.jpg",
+      "kind": "pin",
+      "x": -99.5,
+      "z": 24.7,
+      "y": 1.99,
+      "heading": 240.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Octagons with square inserts"
+  },
+  {
+    "number": 46,
+    "file": "public/photos-ref/IMG_2451.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "6cb007d9b900da10e599f5c8b264d4fd312f71a191e4be2cd7aa90db715f42fa",
+    "camera": {
+      "id": "IMG_2451.jpg",
+      "kind": "pin",
+      "x": -126.6,
+      "z": 41.1,
+      "y": 2.24,
+      "heading": 342.5,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Pendant above patterned passage"
+  },
+  {
+    "number": 47,
+    "file": "public/photos-ref/IMG_2452.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "1489fa3b833a2eeb2237a95aa2ce191eb1d2481a3d75e200aa3b681774462f3d",
+    "camera": {
+      "id": "IMG_2452.jpg",
+      "kind": "pin",
+      "x": -126.3,
+      "z": 41.7,
+      "y": 2.25,
+      "heading": 345.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Double door behind shaded plant"
+  },
+  {
+    "number": 48,
+    "file": "public/photos-ref/IMG_2464.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "863884838d396f314ed2530bc71cddf26ebe35d1736311d3f03fe8308b001b7e",
+    "camera": {
+      "id": "IMG_2464.jpg",
+      "kind": "pin",
+      "x": -147.2,
+      "z": 54.4,
+      "y": 2.27,
+      "heading": 245.2,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Wall planting to right of flight"
+  },
+  {
+    "number": 49,
+    "file": "public/photos-ref/IMG_2469.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "130cd4c383d5bd0bea4cc87994aad14d674833e461edc8e0c9a48c935f57de70",
+    "camera": {
+      "id": "IMG_2469.jpg",
+      "kind": "pin",
+      "x": -169.1,
+      "z": 67.1,
+      "y": 2.83,
+      "heading": 201.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Potted shrub below name tiles"
+  },
+  {
+    "number": 50,
+    "file": "public/photos-ref/IMG_2512.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "db5e6011fb982f5a291e7fd0a36840c8edef5a51526d6f762139a0d0fc0d5576",
+    "camera": {
+      "id": "IMG_2512.jpg",
+      "kind": "pin",
+      "x": -155.9,
+      "z": 55.7,
+      "y": 2.31,
+      "heading": 68.6,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Clipped hedge over raised white planter"
+  },
+  {
+    "number": 51,
+    "file": "public/photos-ref/IMG_2513.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "8ac07f2ec33fa4acf9c8ae4dbb89247736daff27750d4b2234473040fec24000",
+    "camera": {
+      "id": "IMG_2513.jpg",
+      "kind": "pin",
+      "x": -153.5,
+      "z": 53.8,
+      "y": 2.65,
+      "heading": 55.4,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Curved cap on brown garden door"
+  },
+  {
+    "number": 52,
+    "file": "public/photos-ref/IMG_2540.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "9965d7d1105c895cbefb305709df12b17e2ceb4b8ec8bbc902a33ff17a760d12",
+    "camera": {
+      "id": "IMG_2540.jpg",
+      "kind": "pin",
+      "x": -151.0,
+      "z": 55.7,
+      "y": 2.27,
+      "heading": 238.2,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Pair of covers by private flight"
+  },
+  {
+    "number": 53,
+    "file": "public/photos-ref/IMG_2541.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "776087e6ef70ed920bb1a54a24f0096596ac9b46dbec53278976f34804fa5a6d",
+    "camera": {
+      "id": "IMG_2541.jpg",
+      "kind": "pin",
+      "x": -170.6,
+      "z": 65.2,
+      "y": 2.82,
+      "heading": 161.6,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Flat soffit, facing doors and lantern"
+  },
+  {
+    "number": 54,
+    "file": "public/photos-ref/IMG_2543.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "e55412e4e311166c191097a9cb38c5f23ea8aad99fabda626dd7bacd380767c0",
+    "camera": {
+      "id": "IMG_2543.jpg",
+      "kind": "pin",
+      "x": -165.4,
+      "z": 70.5,
+      "y": 2.83,
+      "heading": 146.6,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Arch frames lane to another arch"
+  },
+  {
+    "number": 55,
+    "file": "public/photos-ref/IMG_2544.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "fc994fd6356e360afa4b85d429ec25bc6b70d285a2787497c62aa47050279dcd",
+    "camera": {
+      "id": "IMG_2544.jpg",
+      "kind": "pin",
+      "x": -165.4,
+      "z": 70.5,
+      "y": 2.83,
+      "heading": 145.8,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Paired planted edges inside narrow court"
+  },
+  {
+    "number": 56,
+    "file": "public/photos-ref/IMG_2545.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "8de6853b5b869418979d73864c051c83d5aa940c56f1fc4a7e128bcf59af11ed",
+    "camera": {
+      "id": "IMG_2545.jpg",
+      "kind": "pin",
+      "x": -164.2,
+      "z": 82.9,
+      "y": 2.82,
+      "heading": 124.2,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Garden door beside curved wall"
+  },
+  {
+    "number": 57,
+    "file": "public/photos-ref/IMG_2447.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "524aa70801b2c3c4476e6299382c34fb4aa293f801844b568668a77f3a2bee59",
+    "camera": {
+      "id": "IMG_2447.jpg",
+      "kind": "pin",
+      "x": -104.7,
+      "z": 27.5,
+      "y": 1.96,
+      "heading": 351.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Small tree and shadow on grass"
+  },
+  {
+    "number": 58,
+    "file": "public/photos-ref/IMG_2454.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "84f99f79fad769158036fdca54d9f50122bd3b31ba1f271904957d8c7cf7d06e",
+    "camera": {
+      "id": "IMG_2454.jpg",
+      "kind": "pin",
+      "x": -136.0,
+      "z": 46.4,
+      "y": 2.23,
+      "heading": 253.3,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Tiles framed by flush edges"
+  },
+  {
+    "number": 59,
+    "file": "public/photos-ref/IMG_2465.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "1a34cc1d8f9092f1b52fb14ebf8ec69cf1d025eabb8cc0e5fd73adcd3f604751",
+    "camera": {
+      "id": "IMG_2465.jpg",
+      "kind": "pin",
+      "x": -150.7,
+      "z": 56.6,
+      "y": 2.24,
+      "heading": 195.4,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Clipped tree by dark grate"
+  },
+  {
+    "number": 60,
+    "file": "public/photos-ref/IMG_2470.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "705c481d895bfff125eb00825d421c10d6b8d5832a756570d5dbd27465a90514",
+    "camera": {
+      "id": "IMG_2470.jpg",
+      "kind": "pin",
+      "x": -171.1,
+      "z": 68.6,
+      "y": 2.84,
+      "heading": 150.9,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Square mosaic inset and black seat"
+  },
+  {
+    "number": 61,
+    "file": "public/photos-ref/IMG_2471.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "79be7e49a7631fa87638e0a8bba7d4330a784f9f06c739e05d32ceac9cdb027e",
+    "camera": {
+      "id": "IMG_2471.jpg",
+      "kind": "pin",
+      "x": -181.8,
+      "z": 73.0,
+      "y": 2.86,
+      "heading": 242.2,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Approach down to outer road"
+  },
+  {
+    "number": 62,
+    "file": "public/photos-ref/IMG_2542.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "f5146d8faf3c9ae5334de8e43c05e75fb5c3a85fd0d18f380ae60492a68d064c",
+    "camera": {
+      "id": "IMG_2542.jpg",
+      "kind": "pin",
+      "x": -170.6,
+      "z": 65.9,
+      "y": 2.83,
+      "heading": 141.7,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Pebble mat before bench"
+  },
+  {
+    "number": 63,
+    "file": "public/photos-ref/IMG_3090.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "0b839cd2e1063eb7e4738001406b96b4a34b4dce2e288ca9d51d922b34a681c3",
+    "camera": {
+      "id": "IMG_3090.jpg",
+      "kind": "pin",
+      "x": -185.3,
+      "z": 74.8,
+      "y": 2.83,
+      "heading": 55.9,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Banana visible beyond darkened tile joints"
+  },
+  {
+    "number": 64,
+    "file": "public/photos-ref/IMG_3093.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "90e0dd6eb66b2d3b8b81e14c4b7996ff07d5ffb6c6ca92351b6da0f486e6938e",
+    "camera": {
+      "id": "IMG_3093.jpg",
+      "kind": "pin",
+      "x": -178.6,
+      "z": 70.5,
+      "y": 2.84,
+      "heading": 52.9,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Lantern and projecting grille"
+  },
+  {
+    "number": 65,
+    "file": "public/photos-ref/IMG_3094.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "2f8db84384417fc97616a008a4b584cb283072bcabe7e168b870b96fc0bb1d2b",
+    "camera": {
+      "id": "IMG_3094.jpg",
+      "kind": "pin",
+      "x": -175.1,
+      "z": 68.0,
+      "y": 2.83,
+      "heading": 52.4,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Arch over palm pot"
+  },
+  {
+    "number": 66,
+    "file": "public/photos-ref/IMG_2252.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "5d61b239fea27e6750cb14d68437e62fc29ce2bc79b2cbfaa16aae0d4240e725",
+    "camera": {
+      "id": "IMG_2252.jpg",
+      "kind": "pin",
+      "x": -159.5,
+      "z": 61.3,
+      "y": 2.8,
+      "heading": 60.9,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Ramp meets narrow lawn kerb"
+  },
+  {
+    "number": 67,
+    "file": "public/photos-ref/IMG_2288.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "3accca43084f6dec08b24921484ad98bb74b12c6c0b41ea725d65631cf384408",
+    "camera": {
+      "id": "IMG_2288.jpg",
+      "kind": "pin",
+      "x": -172.6,
+      "z": 65.9,
+      "y": 2.84,
+      "heading": 159.4,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "CALLE MIGUEL right of near double door, pendant and bench before far arch"
+  },
+  {
+    "number": 68,
+    "file": "public/photos-ref/IMG_2289.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "29429f74e2dee7c99ad0c3f3eeb5086b4f9b373cf91baf85fdd07e991a04022a",
+    "camera": {
+      "id": "IMG_2289.jpg",
+      "kind": "pin",
+      "x": -181.3,
+      "z": 70.8,
+      "y": 2.86,
+      "heading": 243.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Road landing and white wing"
+  },
+  {
+    "number": 69,
+    "file": "public/photos-ref/IMG_2798.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "4d43cc310d7276f517d985a76a66167655ad52acab765d888a89c3a3a94bac5c",
+    "camera": {
+      "id": "IMG_2798.jpg",
+      "kind": "pin",
+      "x": -137.3,
+      "z": 47.0,
+      "y": 2.24,
+      "heading": 243.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Flush red leaves by cut kerb"
+  },
+  {
+    "number": 70,
+    "file": "public/photos-ref/IMG_3091.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "dc934e57941034b69b3ee644c400aad8a232689369a8dcf339c138fcfb3eb3aa",
+    "camera": {
+      "id": "IMG_3091.jpg",
+      "kind": "pin",
+      "x": -184.8,
+      "z": 75.4,
+      "y": 2.82,
+      "heading": 94.4,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "CALLE DE MIGUEL on exterior by brown window"
+  },
+  {
+    "number": 71,
+    "file": "public/photos-ref/IMG_3096.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "46cb8107dbe554a9ac2c03547fb7a1dd4b83d0091f1015fc477c9bbdaa7cc60b",
+    "camera": {
+      "id": "IMG_3096.jpg",
+      "kind": "pin",
+      "x": -172.1,
+      "z": 66.2,
+      "y": 2.84,
+      "heading": 32.9,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Decorated insets and potted shrub"
+  },
+  {
+    "number": 72,
+    "file": "public/photos-ref/IMG_2266.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "3ea2dc65e7b0161dee8434e7a211e89677707ed28d6efeff51387c2fd05c678b",
+    "camera": {
+      "id": "IMG_2266.jpg",
+      "kind": "pin",
+      "x": -184.8,
+      "z": 76.4,
+      "y": 2.8,
+      "heading": 243.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Parked vehicle tight to apron"
+  },
+  {
+    "number": 73,
+    "file": "public/photos-ref/IMG_2462.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "13a17e8caaca0422a0815ac0c180d42575b46e60d7bd2bc449c576af9dfeefc1",
+    "camera": {
+      "id": "IMG_2462.jpg",
+      "kind": "pin",
+      "x": -145.5,
+      "z": 53.8,
+      "y": 2.3,
+      "heading": 289.3,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Pink flowers hanging over clipped hedge"
+  },
+  {
+    "number": 74,
+    "file": "public/photos-ref/IMG_3092.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "c162c7c34f8c6abf1f59ca9720444cbc5548c91553f0f09c3c85990ba60a3b44",
+    "camera": {
+      "id": "IMG_3092.jpg",
+      "kind": "pin",
+      "x": -180.1,
+      "z": 71.7,
+      "y": 2.85,
+      "heading": 44.2,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Banana leaf and fruit stalk overhead"
+  },
+  {
+    "number": 75,
+    "file": "public/photos-ref/IMG_3095.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "523a7dfad24ffbe8e19a1ca115979f4f4b058ce5ca3cb632e58cc8b234ffec69",
+    "camera": {
+      "id": "IMG_3095.jpg",
+      "kind": "pin",
+      "x": -174.3,
+      "z": 67.4,
+      "y": 2.84,
+      "heading": 58.7,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Light fixture above white arch"
+  },
+  {
+    "number": 76,
+    "file": "public/photos-ref/ELENA-ROOF-2026-11-17.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "f31e36605b2dfcc72b0fac7ffc3a7c9e1fdc5c6cce8abde166401c981d561d00",
+    "camera": {
+      "id": "ELENA-ROOF-2026-11-17.jpg",
+      "kind": "solved",
+      "x": -156.4,
+      "z": 51.48,
+      "y": 8.78,
+      "yaw": 173.1,
+      "sigma": 0.55
+    },
+    "viewpoint": "roof",
+    "visible": "Junction lawns seen along lane"
+  },
+  {
+    "number": 77,
+    "file": "public/photos-ref/IMG_2358.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "7042a789b021862cac772cd1df8f20a321f267cbb7074af654f42dbcf6a91c4a",
+    "camera": {
+      "id": "IMG_2358.jpg",
+      "kind": "solved",
+      "x": -156.74,
+      "z": 51.87,
+      "y": 8.77,
+      "yaw": 147.3,
+      "sigma": 0.25
+    },
+    "viewpoint": "roof",
+    "visible": "Cross path divides two lawns"
+  },
+  {
+    "number": 78,
+    "file": "public/photos-ref/IMG_2367.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "36e8af206e0eea16b4fa99a4b80d27711a530e7c74bf3a66e6463c6814339665",
+    "camera": {
+      "id": "IMG_2367.jpg",
+      "kind": "pin",
+      "x": -152.7,
+      "z": 47.9,
+      "y": 8.45,
+      "heading": 171.6,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "roof",
+    "visible": "Door approach and pollards in line"
+  },
+  {
+    "number": 79,
+    "file": "public/photos-ref/IMG_2514.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "aa76aa4baf1cb33eb6396dc9d2ab57596d6883778935e0db56cc6c8219f123b1",
+    "camera": {
+      "id": "IMG_2514.jpg",
+      "kind": "pin",
+      "x": -148.7,
+      "z": 52.3,
+      "y": 2.4,
+      "heading": 15.1,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Drain beside lawn corner"
+  },
+  {
+    "number": 80,
+    "file": "public/photos-ref/IMG_3084.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "7a70e9765deae8583a915752769dcb8c789bf8001675bbc6194a8459d6c77edd",
+    "camera": {
+      "id": "IMG_3084.jpg",
+      "kind": "pin",
+      "x": -176.3,
+      "z": 88.4,
+      "y": 2.79,
+      "heading": 315.9,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Planting strip between cars and tiles"
+  },
+  {
+    "number": 81,
+    "file": "public/photos-ref/IMG_2196.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "6e4046ac753887691d35d768a280ebb1edd85f2707840a8a5c7e421087b27de3",
+    "camera": {
+      "id": "IMG_2196.jpg",
+      "kind": "pin",
+      "x": -152.2,
+      "z": 59.1,
+      "y": 2.25,
+      "heading": 344.0,
+      "basis": "starting pose (not solved)"
+    },
+    "viewpoint": "ground",
+    "visible": "Brown doorway centred under curved coping"
+  },
+  {
+    "number": 82,
+    "file": "public/photos-ref/IMG_2286.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "8f2a6e3b81329a5b56fb869d0be5f51030dddf9d1c531dd507bb7bdee475eef7",
+    "camera": {
+      "id": "IMG_2286.jpg",
+      "kind": "pin",
+      "x": -151.0,
+      "z": 56.2,
+      "y": 2.24,
+      "heading": 245.9,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Three rises beside smooth ramp at grate"
+  },
+  {
+    "number": 83,
+    "file": "public/photos-ref/IMG_2287.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "139ec55ca381a405733232cc9157fdc2e15df1c32a0a2fe8b3a4bc100e38b5a2",
+    "camera": {
+      "id": "IMG_2287.jpg",
+      "kind": "pin",
+      "x": -152.2,
+      "z": 59.1,
+      "y": 2.25,
+      "heading": 345.0,
+      "basis": "starting pose (not solved)"
+    },
+    "viewpoint": "ground",
+    "visible": "Low planter beside red private steps"
+  },
+  {
+    "number": 84,
+    "file": "public/photos-ref/IMG_3086.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "9f69ca618650b0b95975bf5110e3963c08156929964d43374358b0de777cd280",
+    "camera": {
+      "id": "IMG_3086.jpg",
+      "kind": "pin",
+      "x": -183.8,
+      "z": 77.3,
+      "y": 2.79,
+      "heading": 330.1,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Metal post stands by narrow path"
+  },
+  {
+    "number": 85,
+    "file": "public/photos-ref/IMG_2511.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "090eddc9d3a3f9a93e0ec4cf95da18d963954d81b187e54eb1ab068ae7c977d7",
+    "camera": {
+      "id": "IMG_2511.jpg",
+      "kind": "pin",
+      "x": -151.5,
+      "z": 62.8,
+      "y": 2.31,
+      "heading": 306.3,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Door approach crossing lawn"
+  },
+  {
+    "number": 86,
+    "file": "public/photos-ref/IMG_2466.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "dc498d5da435faa7dab64d2afa33ae276f57baac9c792862776490a926428d5f",
+    "camera": {
+      "id": "IMG_2466.jpg",
+      "kind": "pin",
+      "x": -151.5,
+      "z": 56.9,
+      "y": 2.23,
+      "heading": 184.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Pale kerb and tree shadows"
+  },
+  {
+    "number": 87,
+    "file": "public/photos-ref/IMG_2539.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "ee8e57019a86d60435dc1b4b9aaa1e940d88557fb53fb82fea63c08709731614",
+    "camera": {
+      "id": "IMG_2539.jpg",
+      "kind": "pin",
+      "x": -152.7,
+      "z": 47.9,
+      "y": 2.55,
+      "heading": 243.0,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Grate near end of stepped half"
+  },
+  {
+    "number": 88,
+    "file": "public/photos-ref/IMG_2801.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "f42d3327c118680eaf0a3c990b443333fea63f24778beec01f933c1804a93c27",
+    "camera": {
+      "id": "IMG_2801.jpg",
+      "kind": "pin",
+      "x": -143.5,
+      "z": 51.3,
+      "y": 2.28,
+      "heading": 323.1,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "ground",
+    "visible": "Palms and irregular bare verge"
+  },
+  {
+    "number": 89,
+    "file": "public/photos-ref/IMG_3206.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "sha256": "50ce0b0a9f69a42af6774dccdfda874c80450cc1c465d65d9baa97b08c16b5c4",
+    "camera": {
+      "id": "IMG_3206.jpg",
+      "kind": "pin",
+      "x": -100.0,
+      "z": 24.1,
+      "y": 2.06,
+      "heading": 244.3,
+      "basis": "pin and reviewed looksAt"
+    },
+    "viewpoint": "not reviewed",
+    "visible": "White arch and octagons with grass on right, location unresolved"
+  }
+]
