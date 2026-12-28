@@ -1,5 +1,7 @@
 # Villacana project direction
 
+**Current priority** · Follow [Structure first in Afterlight](docs/STRUCTURE_FIRST.md) where earlier sequencing differs. The 13 area audits are reconciled. Resume active work, then restore missing Base features and public routes before cosmetic refinement. Require a clay check before new detailing. Preserve richer work, private boundaries and independent review.
+
 Taking over from another agent? [Start here](docs/START_HERE.md) for setup, the Afterlight code map and the restart checklist.
 
 Resume from the [existing PR checkpoint](docs/resort-coverage/WORKFLOW.md#resumable-checkpoint) before claiming new work. Every agent ends its job with the [completion report](docs/WORKFLOW.md#agent-completion-report) covering TLDR, evidence, next action and possible workflow lesson.

@@ -1,5 +1,7 @@
 # How the work runs
 
+**Current priority** · Follow [Structure first in Afterlight](STRUCTURE_FIRST.md) where earlier sequencing differs. The 13 area audits are reconciled. Resume active work, then restore missing Base features and public routes before cosmetic refinement. Require a clay check before new detailing. Preserve richer work, private boundaries and independent review.
+
 The goal, the order of areas and the builder and verifier instructions are in [ELENA_STANDARD.md](ELENA_STANDARD.md).
 The rules are in [AGENTS.md](../AGENTS.md). What is happening now is in [STATUS.md](STATUS.md). This page says how work
 moves. Where it differs from [HANDOVER.md](HANDOVER.md), [CONTINUOUS_LOOP.md](CONTINUOUS_LOOP.md) or the pilot's

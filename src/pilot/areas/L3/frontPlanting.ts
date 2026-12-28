@@ -5,7 +5,7 @@ import { seeded } from "../../../clipped-plants";
 import type { Skeleton, Vec2 } from "../../../types";
 import { MeshBuilder } from "../../util/mesh";
 import { rod } from "../W1/forms";
-import { finishes } from "./frontKit";
+import { finishes } from "../../kit/front";
 import { frontEdge } from "./fronts";
 
 type Plant = {

@@ -105,6 +105,20 @@ async function boot(): Promise<void> {
     return;
   }
   pipeline.debug = params.debug;
+  const view = $("s-view") as HTMLSelectElement;
+  const requested = new URLSearchParams(location.search).get("review");
+  function switchView(value: string | null) {
+    pipeline.view = value === "clay" || value === "material" ? value : "finished";
+    view.value = pipeline.view;
+  }
+  switchView(requested);
+  view.addEventListener("change", () => {
+    switchView(view.value);
+    const url = new URL(location.href);
+    if (pipeline.view === "finished") url.searchParams.delete("review");
+    else url.searchParams.set("review", pipeline.view);
+    history.replaceState(history.state, "", url);
+  });
   const renderer = pipeline.renderer;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(62, 16 / 9, 0.05, 400);
