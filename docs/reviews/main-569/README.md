@@ -66,3 +66,13 @@ The [Layout overview](round2/Layout.jpg) and [matched P2M view](round2/Layout-P2
 The 01e68708 [GitHub run](https://github.com/daveyboyc/villacana-venture/actions/runs/52361405843) failed the whole-resort patrol. Preview deployment, validation, placement, source, scene, Elena and Eva-to-beach checks passed on that revision. Locally, typecheck and production build passed. Source reported six known failures and no new failure. Scene reported no new or worse faults. The layout browser test timed out while taking the closed-gate screenshot with the bundled shell. With system Chromium it passed 21 routes in both directions over 482 segments. The placement change gate passed again after adding the photo requests. That gate explicitly requires renderer review. Neither these results nor the preview establish final acceptance.
 
 The current source stays parked. Do not reuse the incomplete runtime evidence as a fresh combined report. The remaining patrols, all protected Elena comparisons, matched performance measurements, final CI, production deployment and live walk still need a release candidate.
+
+[Base Details](round2/Details.jpg) · [P2M with foreground leaf](round2/Details-P2M.jpg) · [Enrique parapet](round2/Details-stairs.jpg) · [Base mat](round2/Details-mat.jpg) · [Afterlight mat](round2/mat.jpg). At the same low camera the Base terracotta meets cream paving directly. Afterlight inserts grass at the boundary. Original failing and obstructed frames are retained.
+
+## Reconciliation with main
+
+#700 advanced main to 76dd5a67 during verification. The restored planting, its tests and both coordinator records were retained at ddfc0121. Reference regeneration and validation, placement change gate, typecheck, bed fit and the isolated deck regression passed there. The independent verdict is for e371fdb2. The later merge does not resolve the two release blockers.
+
+The 19,319-record reproduction was on b26eeff8. Base, walk and view input fingerprints all changed on 76dd5a67. Treat the register as historical until the inputs are regenerated and the components reconciled. Do not promote these observations to current evidence.
+
+The verifier also captured [Inspect lighting](round2/Lighting.jpg) and [P2M lighting](round2/Lighting-P2M.jpg). The full Balanced pair and six fresh live Elena captures remain incomplete. See the [verifier’s scope and limitations](round2/VERDICT.md).

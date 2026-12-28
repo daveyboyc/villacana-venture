@@ -284,6 +284,174 @@
         "width": 390,
         "height": 844
       }
+    },
+    "Layout": {
+      "xyz": [
+        -7.816336934266568,
+        45.78435230617186,
+        115.73036372020161
+      ],
+      "quat": [
+        -0.5128987944375638,
+        0.1626914131780964,
+        0.09969742621913681,
+        0.8369747630292609
+      ],
+      "fov": 55,
+      "details": "0",
+      "finish": "none",
+      "url": "http://localhost:5179/slice.html?view=overview&pool=main&ao=0&inspect=-17%2C93%2C54%2C63%2C22&debugScene=1&details=0&wallGuides=0",
+      "viewport": {
+        "width": 512,
+        "height": 288
+      }
+    },
+    "Layout-P2M": {
+      "xyz": [
+        -4.85,
+        -1.2117852572466703,
+        87.3
+      ],
+      "quat": [
+        0.07582226829565514,
+        -0.6845836973043757,
+        -0.07195264598052574,
+        -0.7214006943107094
+      ],
+      "fov": 62,
+      "details": "0",
+      "finish": "none",
+      "url": "http://localhost:5179/slice.html?view=overview&pool=main&ao=0&inspect=-17%2C93%2C54%2C63%2C22&debugScene=1&details=0&wallGuides=0",
+      "viewport": {
+        "width": 512,
+        "height": 288
+      }
+    },
+    "Details": {
+      "xyz": [
+        -7.816336934266568,
+        45.78435230617186,
+        115.73036372020161
+      ],
+      "quat": [
+        -0.5128987944375638,
+        0.1626914131780964,
+        0.09969742621913681,
+        0.8369747630292609
+      ],
+      "fov": 55,
+      "details": "1",
+      "finish": "none",
+      "url": "http://localhost:5179/slice.html?view=overview&pool=main&ao=0&inspect=-17%2C93%2C54%2C63%2C22&debugScene=1&details=1&wallGuides=0",
+      "viewport": {
+        "width": 512,
+        "height": 288
+      }
+    },
+    "Details-P2M": {
+      "xyz": [
+        -4.85,
+        -1.2117852572466703,
+        87.3
+      ],
+      "quat": [
+        0.07582226829565514,
+        -0.6845836973043757,
+        -0.07195264598052574,
+        -0.7214006943107094
+      ],
+      "fov": 62,
+      "details": "1",
+      "finish": "none",
+      "url": "http://localhost:5179/slice.html?view=overview&pool=main&ao=0&inspect=-17%2C93%2C54%2C63%2C22&debugScene=1&details=1&wallGuides=0",
+      "viewport": {
+        "width": 512,
+        "height": 288
+      }
+    },
+    "Details-stairs": {
+      "xyz": [
+        -34,
+        1.4916607173245058,
+        98.2
+      ],
+      "quat": [
+        -0.19180230394737938,
+        -0.5091069603524715,
+        -0.11753660302600887,
+        0.8307870521801904
+      ],
+      "fov": 62,
+      "details": "1",
+      "finish": "none",
+      "url": "http://localhost:5179/slice.html?view=overview&pool=main&ao=0&inspect=-17%2C93%2C54%2C63%2C22&debugScene=1&details=1&wallGuides=0",
+      "viewport": {
+        "width": 512,
+        "height": 288
+      }
+    },
+    "Details-mat": {
+      "xyz": [
+        -27.5,
+        -2.2512017512268105,
+        98.5
+      ],
+      "quat": [
+        0.09826152849519389,
+        -0.8698861118829139,
+        -0.19284910811166128,
+        -0.44322911216610256
+      ],
+      "fov": 62,
+      "details": "1",
+      "finish": "none",
+      "url": "http://localhost:5179/slice.html?view=overview&pool=main&ao=0&inspect=-17%2C93%2C54%2C63%2C22&debugScene=1&details=1&wallGuides=0",
+      "viewport": {
+        "width": 512,
+        "height": 288
+      }
+    },
+    "Lighting": {
+      "xyz": [
+        -7.816336934266568,
+        45.78435230617186,
+        115.73036372020161
+      ],
+      "quat": [
+        -0.5128987944375638,
+        0.1626914131780964,
+        0.09969742621913681,
+        0.8369747630292609
+      ],
+      "fov": 55,
+      "details": "1",
+      "finish": "afterlight",
+      "url": "http://localhost:5179/slice.html?view=overview&pool=main&ao=0&inspect=-17%2C93%2C54%2C63%2C22&debugScene=1&details=1&wallGuides=0&finish=afterlight",
+      "viewport": {
+        "width": 512,
+        "height": 288
+      }
+    },
+    "Lighting-P2M": {
+      "xyz": [
+        -4.85,
+        -1.2117852572466703,
+        87.3
+      ],
+      "quat": [
+        0.07582226829565514,
+        -0.6845836973043757,
+        -0.07195264598052574,
+        -0.7214006943107094
+      ],
+      "fov": 62,
+      "details": "1",
+      "finish": "afterlight",
+      "url": "http://localhost:5179/slice.html?view=overview&pool=main&ao=0&inspect=-17%2C93%2C54%2C63%2C22&debugScene=1&details=1&wallGuides=0&finish=afterlight",
+      "viewport": {
+        "width": 512,
+        "height": 288
+      }
     }
   },
   "moves": {
@@ -677,7 +845,7 @@
       {
         "xyz": [
           -4.640695389092686,
-          0.00008861647908643005,
+          8.861647908643005e-05,
           133.81157320820708
         ],
         "yaw": 313.99999999999994,
@@ -828,7 +996,7 @@
             "allowed": false
           }
         ],
-        "distance": 0.000002002608141758401,
+        "distance": 2.002608141758401e-06,
         "inside": true
       },
       {
@@ -870,7 +1038,7 @@
             "allowed": false
           }
         ],
-        "distance": 7.323587653415383e-7,
+        "distance": 7.323587653415383e-07,
         "inside": true
       },
       {
@@ -912,7 +1080,7 @@
             "allowed": false
           }
         ],
-        "distance": 5.498774400148891e-7,
+        "distance": 5.498774400148891e-07,
         "inside": false
       },
       {
@@ -983,7 +1151,7 @@
                 -2.8295499279988903
               ]
             ],
-            "gap": -9.984839977050797e-8,
+            "gap": -9.984839977050797e-08,
             "inWater": false,
             "allowed": false
           }
@@ -1009,7 +1177,7 @@
                 -2.444699985493557
               ]
             ],
-            "gap": -1.7176731148538238e-8,
+            "gap": -1.7176731148538238e-08,
             "inWater": false,
             "allowed": false
           }
@@ -1019,7 +1187,7 @@
       }
     ],
     "count": 1269,
-    "error": 4.2078745243756543e-7,
+    "error": 4.2078745243756543e-07,
     "missing": [],
     "overlap": [],
     "meshes": [
@@ -1613,5 +1781,26 @@
       ]
     ]
   },
-  "shell": "156.0.8078.4"
+  "shell": "156.0.8078.4",
+  "abortedBeforeReadback": {
+    "mid-balanced": {
+      "xyz": [
+        -4.85,
+        -1.206168914413545,
+        87.3
+      ],
+      "yaw": 273,
+      "pitch": -12,
+      "fov": 62,
+      "t": "midday",
+      "q": "balanced",
+      "allowed": true,
+      "frame": 4,
+      "url": "http://localhost:5179/afterlight?cam=P2M&q=balanced&t=midday",
+      "viewport": {
+        "width": 512,
+        "height": 288
+      }
+    }
+  }
 }
