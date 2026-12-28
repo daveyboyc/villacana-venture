@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Picasso and car park
+
+- **Audit** — [#590](https://github.com/daveyboyc/villacana-venture/pull/590) includes [the #561 inventory and repair proposals](coverage/areas/picasso/README.md). The player can cross the lowered entry barrier. The upper stair rises about 19 cm above the player’s supporting surface, and part of the service footway is inaccessible.
+The 2,627 records include 111 Base features. Compare X3C with IMG_3131 and X3A with IMG_2444. Keep the planter return from #540 unresolved and check both sides of the joins with Eva and the promenade.
+- **Checks** — [Independent desktop and touch review](coverage/areas/picasso/independent/README.md) of 8eb77aa3. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+
 ### 28 December 2026 · South pool
 
 - **Audit** — [#592](https://github.com/daveyboyc/villacana-venture/pull/592) includes [the #563 inventory and repair proposals](coverage/areas/south-pool/README.md). The pool is missing from the Jorge approach until the next area loads. The crossing works in both directions with a change in ground height.

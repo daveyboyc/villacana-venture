@@ -32,6 +32,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 - [#563 · South pool](coverage/areas/south-pool/README.md) — The pool is missing from the Jorge approach until the next area loads. The crossing works in both directions with a change in ground height.
 
+- [#561 · Picasso and car park](coverage/areas/picasso/README.md) — The player can cross the lowered entry barrier. The upper stair rises about 19 cm above the player’s supporting surface, and part of the service footway is inaccessible.
+
 ## Being worked on
 
 | Piece | Area | Where | State |

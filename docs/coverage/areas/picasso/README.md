@@ -122,3 +122,6 @@ PICASSO_OUTPUT="$(mktemp -d)" node "$probe"
 ```
 
 Five X3 tests passed, including the closed hedge shoulders. The saved-data check asserts the observed defect and controls. It should change after repair. Captures were checkpointed after X3J and resumed with a fixed camera for the lane mouth, custom views and golden pass to prevent a crossing during the stills. The first run's controls and A–J have normal idle movement. Replays use fixed cameras throughout. Physical phone testing, frame budgets, final map layers and release decisions remain open.
+
+
+[Independent photo and browser review](independent/README.md)
