@@ -327,3 +327,7 @@ Supervised trial. Rejected twice and parked; Dave asked for a third round, which
 ## North Pool and Calle Elena · 28 December 2026
 
 Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #585 and #589 into Afterlight for #451. Used the production scene as the base to retain the resort joins, shower fittings, ring clearances and existing patios. See [the comparison protocol and estimates](PILOT.md#north-pool-integration-on-afterlight).
+
+## North Pool · #602 · entrance step edges
+
+[PR #603](https://github.com/daveyboyc/villacana-venture/pull/603) separates cut stone from the horizontal joint pattern. The standard phone crop missed the steps. The independent reviewer kept the NP6 eye position and turned towards the flight for the [matched comparison](reviews/north-pool-step-edges/README.md). Include a direct view whenever the protected camera misses the changed detail. See the PR checkpoint for final checks and deployment.
