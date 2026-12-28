@@ -28,8 +28,12 @@ PHOTOS.update(stair=3170, NP6=3170, H10=3165, hedge=3170, patioLeaves=3167,
 def views(profile, smoke):
     if smoke:
         return SMOKE
-    extra = {'phone': ['H10floor', 'H8root'], 'bal': DIRECT, 'perf': []}
-    return VIEWS + ['H6'] + extra[profile] + TIMED
+    # Match the approved traversal. Changing the order affects streamed
+    # geometry, shadow updates and the resulting JPEGs even at fixed poses.
+    if profile == 'phone':
+        return ('stair H10floor H8 H10 hedge patioLeaves yucca NP6 NP5 NP7 '
+                'H17 deckLow ladderEast H6pilot H6 H8root').split() + TIMED
+    return VIEWS + ['H6'] + (DIRECT if profile == 'bal' else []) + TIMED
 
 
 def profiles(smoke):

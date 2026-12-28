@@ -5,7 +5,8 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const out = process.argv[2] || "/tmp/h1";
 const base = process.env.PILOT_BASE || "http://localhost:4731";
-const route = process.env.NORTH_REVIEW === "1" ? "/afterlight" : "/pilot.html";
+const northReview = process.env.NORTH_REVIEW === "1";
+const route = northReview ? "/afterlight" : "/pilot.html";
 const quality = process.env.QUALITY || "performance";
 const phone = process.env.PHONE === "1";
 const viewport = phone ? { width: 390, height: 844 } : process.env.PATIO === "1" ? { width: 1024, height: 458 } : { width: 360, height: 480 };
@@ -13,7 +14,7 @@ const viewport = phone ? { width: 390, height: 844 } : process.env.PATIO === "1"
 // The south reverse poses repeat walk 27 frames 008, 011 and 013. The survey fits supplement
 // the original named cameras, which retain their hero settings.
 const worldViews = {
-  ...(process.env.NORTH_REVIEW === "1" ? {
+  ...(northReview ? {
     // Supplemental sightlines for submerged treads on both ladders.
     southFront: [-177.87,23.68,0,-54,1.62],
     eastFront: [-172.62,17.95,356,-49,1.62],
@@ -135,7 +136,7 @@ if (process.env.NORTH_SWEEP === "1") {
   });
   const frames = [], errors = [];
   try {
-    for (const time of (process.env.TIMES || "midday,golden").split(",")) {
+    const openView = async time => {
       const page = await browser.newPage({ viewport, isMobile: phone, hasTouch: phone });
       page.on("pageerror", e => errors.push(e.message));
       page.on("console", m => { if (/Shader Error|CONTEXT_LOST/.test(m.text())) errors.push(m.text()); });
@@ -145,6 +146,14 @@ if (process.env.NORTH_SWEEP === "1") {
       });
       await page.goto(base + route + "?cam=H1&hud=0&q=" + quality + "&t=" + time, { timeout: 180000 });
       await page.waitForFunction(() => window.__pilot?.frames > 0, undefined, { timeout: Number(process.env.PILOT_READY_TIMEOUT_MS || 240000) });
+      return page;
+    };
+    let page;
+    for (const time of (process.env.TIMES || "midday,golden").split(",")) {
+      // The approved North Pool run switched light in the same scene.
+      // Other capture callers still get a fresh page for each light.
+      if (!page) page = await openView(time);
+      else await page.locator("#s-time").selectOption(time, { force: true });
       const stills = (process.env.VIEWS ?? Object.keys(views).join(",")).split(",").filter(Boolean);
       const selected = [...stills, ...Object.keys(sweeps)];
       assert(selected.length, "No views selected");
@@ -237,8 +246,12 @@ if (process.env.NORTH_SWEEP === "1") {
         fs.writeFileSync(out + "/frames.partial.json", JSON.stringify(frames, null, 2) + "\n");
         console.log(id, time);
       }
-      await page.close();
+      if (!northReview) {
+        await page.close();
+        page = undefined;
+      }
     }
+    if (page) await page.close();
     fs.writeFileSync(out + "/frames.json", JSON.stringify({ browser: browser.version(), viewport, frames }, null, 2) + "\n");
     fs.unlinkSync(out + "/frames.partial.json");
   } finally {

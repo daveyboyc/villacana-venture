@@ -36,7 +36,10 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(len(review.VIEWS) * 6 + 4, 82)
         for profile in review.profiles(False):
             keys = [f'{v}-{t}' for v in review.views(profile, False) for t in ('midday', 'golden')]
-            self.assertCountEqual(keys, list(review.BASE['profiles'][profile]))
+            reference = list(review.BASE['profiles'][profile])
+            self.assertCountEqual(keys, reference)
+            self.assertEqual([v + '-midday' for v in review.views(profile, False)],
+                             [k for k in reference if k.endswith('-midday')])
         self.assertEqual(sum(len(x) for x in review.BASE['profiles'].values()), 120)
 
     def test_smoke_never_counts_as_full(self):
