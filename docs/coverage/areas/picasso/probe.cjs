@@ -256,7 +256,14 @@ function inventory() {
   }
   const {buildings}=require('../../../../public/map/skeleton.json')
   const parts=buildings.filter(b=>ids.has('building:'+b.id)).map(({id,floors})=>({id,floors}))
-  const supplement={parts,extra,sources}
+  const walls=JSON.parse(require('node:child_process').execFileSync('python3',
+    ['scripts/audit_wall_candidates.py','--area','picasso','--json'],{encoding:'utf8'})).areas.find(a=>a.areaId==='picasso')
+  const evidence={}
+  for(const [file,field] of Object.entries({photo_requests:'requests',evidence_requests:'requests',
+    discrepancies:'discrepancies',levels_survey:'items',confidence:'gaps'})){
+    evidence[file]=require('../../../../data/'+file+'.json')[field].filter(r=>r.id?.includes('picasso'))
+  }
+  const supplement={parts,extra,sources,walls,evidence}
   fs.writeFileSync(path.join(root,'inventory.json'),JSON.stringify({...d,supplement})+'\n')
 }
 
@@ -294,6 +301,11 @@ function check(){
   assert.equal(edge('booth').back.status,'reached')
   assert.equal(edge('footway').forward.status,'stopped')
   assert.deepEqual(network.errors,[])
+  const arm=network.booms[1]
+  assert.ok(arm.ok&&arm.hits[0][1]-arm.ground>.9)
+  const gap=network.upper.map(u=>u.profile[3].hits[0][1]-u.profile[3].ground)
+  assert.ok(gap[0]>.18&&gap[1]<.01)
+  assert.ok(network.footway.slice(14).every(r=>!r.walk.some(Boolean)))
   for(const id of ['walk:picasso','walk:promenade']){
     const pair=network.runs.filter(r=>r.name===id)
     assert.equal(pair.length,2)
