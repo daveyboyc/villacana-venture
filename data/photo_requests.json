@@ -2,6 +2,42 @@
   "about": "Photos wanted, one request per spot. at: where to stand ([x, z] map metres, +x east, +z south); look: what to point at (null for a roof station: several directions); radius: how close a photo's camera must be (plus up to 5 m of its GPS accuracy). status: open until photos taken on or after `since` are matched by scripts/photo_requests.py (it reports them as received); an agent who has looked at them sets status answered with answeredBy photo ids and a note, or keeps it open and says what is still missing. The scorecard colours an area red while it has open requests, amber while received or reviewed photos and open build tasks wait, green when nothing is open. See docs/SCORECARD.md.",
   "requests": [
     {
+      "id": "main-deck-enrique-landing",
+      "area": "main-pool",
+      "at": [
+        -31.04,
+        104.82
+      ],
+      "look": [
+        -27.57,
+        95.67
+      ],
+      "ask": "From the bottom landing of Enrique’s steps take a level wide view showing the last tread, parapet ends, entire green mat, closest ring, ladder sockets, pale coping and lawn kerb together. Include a tile or mat width and the distance from the kerb corner to the nearest socket if possible. Keep people out of frame.",
+      "why": "Tie the terracotta and mat to the pool edge. The current estimate leaves grass across the photographed paved join.",
+      "priority": 1,
+      "radius": 5,
+      "since": "2026-12-28",
+      "status": "open"
+    },
+    {
+      "id": "main-deck-enrique-reverse",
+      "area": "main-pool",
+      "at": [
+        -28.2,
+        96.2
+      ],
+      "look": [
+        -31.04,
+        104.82
+      ],
+      "ask": "From beside the nearest Main Pool ladder, look back along the green mat to the steps at Enrique’s. Include the same life ring and lawn kerb corner as the landing view, the coping and both ends of the mat. Keep people out of frame.",
+      "why": "Resolve the hidden paving return and check the ladder and ring against the landing view.",
+      "priority": 1,
+      "radius": 5,
+      "since": "2026-12-28",
+      "status": "open"
+    },
+    {
       "id": "north-pool-dali-approach",
       "area": "north-pool",
       "at": [

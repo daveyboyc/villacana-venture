@@ -80383,6 +80383,38 @@
    "resolutionReview": null
   },
   {
+   "id": "photo-request:main-deck-enrique-landing",
+   "kind": "photo-request",
+   "label": "From the bottom landing of Enrique’s steps take a level wide view showing the last tread, parapet ends, entire green mat, closest ring, ladder sockets, pale coping and lawn kerb together. Include a tile or mat width and the distance from the kerb corner to the nearest socket if possible. Keep people out of frame.",
+   "area": "main-pool",
+   "state": "open",
+   "at": [
+    -31.04,
+    104.82
+   ],
+   "look": [
+    -27.57,
+    95.67
+   ],
+   "why": "Tie the terracotta and mat to the pool edge. The current estimate leaves grass across the photographed paved join."
+  },
+  {
+   "id": "photo-request:main-deck-enrique-reverse",
+   "kind": "photo-request",
+   "label": "From beside the nearest Main Pool ladder, look back along the green mat to the steps at Enrique’s. Include the same life ring and lawn kerb corner as the landing view, the coping and both ends of the mat. Keep people out of frame.",
+   "area": "main-pool",
+   "state": "open",
+   "at": [
+    -28.2,
+    96.2
+   ],
+   "look": [
+    -31.04,
+    104.82
+   ],
+   "why": "Resolve the hidden paving return and check the ladder and ring against the landing view."
+  },
+  {
    "id": "photo-request:north-pool-dali-approach",
    "kind": "photo-request",
    "label": "From the south-west crazy-paving path at the north pool, photograph the approach towards Pintor Dalí. Include the west patio corner and adjacent house fronts. Take overlapping views from the Dalí side looking back, including any boundaries or openings.",
@@ -142619,6 +142651,7 @@
   },
   {
    "id": "evidence-request:main-deck-fittings-and-finish",
+   "photoRequest": "main-deck-enrique-landing",
    "area": "main-pool",
    "kind": "evidence-request",
    "ask": "From the foot of Enrique’s steps show both ends of the terracotta patch, the green mat and the ring post together. From each side of the Main Pool show the ladder sockets, the coping and the nearest permanent corner in one frame.",
@@ -142634,6 +142667,20 @@
    "sources": [
     "IMG_2777.jpg"
    ],
+   "state": "open",
+   "evidenceKind": "photo"
+  },
+  {
+   "id": "evidence-request:photo-main-deck-enrique-reverse",
+   "area": "main-pool",
+   "kind": "evidence-request",
+   "ask": "From beside the nearest Main Pool ladder, look back along the green mat to the steps at Enrique’s. Include the same life ring and lawn kerb corner as the landing view, the coping and both ends of the mat. Keep people out of frame.",
+   "why": "Resolve the hidden paving return and check the ladder and ring against the landing view.",
+   "photoRequest": "main-deck-enrique-reverse",
+   "status": "open",
+   "sources": [],
+   "features": [],
+   "tasks": [],
    "state": "open",
    "evidenceKind": "photo"
   },
@@ -189692,6 +189739,16 @@
    "relation": "changes-feature"
   },
   {
+   "from": "photo-request:main-deck-enrique-landing",
+   "to": "area:main-pool",
+   "relation": "in-area"
+  },
+  {
+   "from": "photo-request:main-deck-enrique-reverse",
+   "to": "area:main-pool",
+   "relation": "in-area"
+  },
+  {
    "from": "photo-request:north-pool-dali-approach",
    "to": "area:north-pool",
    "relation": "in-area"
@@ -212517,6 +212574,11 @@
   },
   {
    "from": "evidence-request:main-deck-fittings-and-finish",
+   "to": "photo-request:main-deck-enrique-landing",
+   "relation": "requests-photo"
+  },
+  {
+   "from": "evidence-request:main-deck-fittings-and-finish",
    "to": "model:main_pool_lawn.json:main-pool-deck-tiles",
    "relation": "needed-for"
   },
@@ -212534,6 +212596,16 @@
    "from": "ref:IMG_2777.jpg",
    "to": "evidence-request:main-deck-fittings-and-finish",
    "relation": "supplies-evidence"
+  },
+  {
+   "from": "evidence-request:photo-main-deck-enrique-reverse",
+   "to": "area:main-pool",
+   "relation": "in-area"
+  },
+  {
+   "from": "evidence-request:photo-main-deck-enrique-reverse",
+   "to": "photo-request:main-deck-enrique-reverse",
+   "relation": "requests-photo"
   },
   {
    "from": "evidence-request:photo-north-pool-dali-approach",
