@@ -57,7 +57,7 @@ async function travel(page) {
   const result=await page.evaluate(async edges=>{
     const {world,player}=window.__pilot
     const {barrakaAccess}=await import('/src/barraka-boardwalk.ts')
-    const {crossing,throughGate}=await import('/src/pilot/joins.ts')
+    const {crossing}=await import('/src/pilot/joins.ts')
     const {beachGate}=await import('/src/seafront-fence.ts')
     const line=(await (await fetch('/map/skeleton.json')).json()).seafront.paseo.points
     const routes=edges.map(e=>[e.id,...e.points])
@@ -104,10 +104,8 @@ async function travel(page) {
       const transfers=[]
       for(const leg of [forward,reverse]){
         for(const [x,z] of leg.samples||[]){
-          const target=leg===forward?b:a
-          const gate=throughGate('coast',x,z,Math.atan2(target[0]-x,z-target[1]))
           const join=crossing('coast',x,z)
-          if(gate||join){transfers.push({x,z,gate,join});break}
+          if(join){transfers.push({x,z,join});break}
         }
       }
       return {id,a,b,forward,back,reverse,transfers}
@@ -275,7 +273,14 @@ function check(){
   for(const leg of ['forward','reverse']){
     const transfer=id=>supplement.crossings.find(e=>e.id===id)[leg]
     assert.ok(transfer('walk:promenade').worstStep>.5)
-    assert.ok(transfer('walk:dali-gate').longestStride>1.8)
+    const gate=transfer('walk:dali-gate')
+    // The committed audit predates #675. Fresh recordings must stop at the leaf.
+    if(path.resolve(root)===__dirname)assert.ok(gate.longestStride>1.8)
+    else {
+      assert.equal(gate.outcome,'blocked')
+      assert.ok(gate.longestStride<=0.25)
+      assert.ok(gate.trace.every(sample=>!sample.moving))
+    }
     assert.equal(edge('walk:dali-gate')[leg].status,'stopped')
     assert.equal(edge('Guillermo')[leg].status,'stopped')
   }
