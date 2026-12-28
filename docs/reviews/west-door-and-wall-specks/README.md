@@ -1,4 +1,4 @@
-# West door and white specks on the walls
+# West door and white specks on the walls (#718)
 
 **West door, middle pool.** Calle Eva's end wall ran 2–3 cm past the front of the corner house, so white wall showed through the left shutter's slats and left a strip up the wall. It now stops 6–7 cm behind that front. The corner house's own wall covers the gap.
 
