@@ -81863,7 +81863,7 @@
     -114.93,
     132.39
    ],
-   "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. The ramp in IMG_2669 ends at a gate."
+   "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. IMG_2669 shows a gate beyond the arch, without a view of both turns."
   },
   {
    "id": "photo-request:silvia-south-fork",
@@ -142738,7 +142738,7 @@
    "area": "seaward-lanes",
    "kind": "evidence-request",
    "ask": "From the Middle Pool side of Silvia at Patricia, photograph along Patricia towards the other Silvia turn. Repeat from that turn looking back. Overlap the paving edges, concrete and red covers, wall returns and doorways. Include the 2–20 and 22–44 plaques and their steps or ramps in connecting views, plus one measured tile width.",
-   "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. The ramp in IMG_2669 ends at a gate.",
+   "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. IMG_2669 shows a gate beyond the arch, without a view of both turns.",
    "photoRequest": "silvia-patricia-corners",
    "features": [
     "street:silvia-north",
