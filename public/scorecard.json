@@ -250,7 +250,7 @@
     "Facades: 26 of 108 kit parts traced from photos.",
     "How sure: 32 photographed, 34 estimated, 2 inferred, 11 known gaps.",
     "Placement: 0 of 68 features verified, 9 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 10 still open; 9 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 10 still open; 10 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -394,6 +394,19 @@
       "state": "open"
      },
      {
+      "id": "photo-north-pool-gate-hedge-forks",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "At the curved white planter beside the North Pool gate, photograph the bottom of the clipped hedge at knee height from the path. Include the soil, white lip, trunk bases and first forks. Repeat from the stair looking along the same stems toward the gate.",
+      "why": "IMG_3170 shows short forks from the lawn. The path-side bark, branch angles and depth behind the rim are obscured. Two proposed openings exposed straight stems inconsistent with that view.",
+      "photoRequest": "north-pool-gate-hedge-forks",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
       "id": "photo-north-pool-east-shower-foot",
       "area": "north-pool",
       "kind": "photo",
@@ -411,7 +424,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 6 spots",
+    "headline": "Photos needed: 7 spots",
     "requests": [
      {
       "id": "north-pool-dali-approach",
@@ -441,6 +454,22 @@
       ],
       "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.",
       "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "north-pool-gate-hedge-forks",
+      "at": [
+       -160.99,
+       26.55
+      ],
+      "look": [
+       -161.81,
+       27.13
+      ],
+      "ask": "At the curved white planter beside the North Pool gate, photograph the bottom of the clipped hedge at knee height from the path. Include the soil, white lip, trunk bases and first forks. Repeat from the stair looking along the same stems toward the gate.",
+      "why": "IMG_3170 shows short forks from the lawn. The path-side bark, branch angles and depth behind the rim are obscured. Two proposed openings exposed straight stems inconsistent with that view.",
       "priority": 2,
       "state": "open",
       "photos": []
@@ -4943,7 +4972,7 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 130 photographed, 358 estimated, 69 inferred, 60 known gaps.",
     "Placement: 0 of 795 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 63 still open; 91 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 63 still open; 92 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -6206,6 +6235,19 @@
       "state": "open"
      },
      {
+      "id": "photo-north-pool-gate-hedge-forks",
+      "area": "north-pool",
+      "kind": "photo",
+      "ask": "At the curved white planter beside the North Pool gate, photograph the bottom of the clipped hedge at knee height from the path. Include the soil, white lip, trunk bases and first forks. Repeat from the stair looking along the same stems toward the gate.",
+      "why": "IMG_3170 shows short forks from the lawn. The path-side bark, branch angles and depth behind the rim are obscured. Two proposed openings exposed straight stems inconsistent with that view.",
+      "photoRequest": "north-pool-gate-hedge-forks",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
+      "state": "open"
+     },
+     {
       "id": "photo-north-pool-east-shower-foot",
       "area": "north-pool",
       "kind": "photo",
@@ -6275,7 +6317,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 76 spots",
+    "headline": "Photos needed: 77 spots",
     "requests": [
      {
       "id": "alberto",
@@ -7073,6 +7115,22 @@
       ],
       "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.",
       "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.",
+      "priority": 2,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "north-pool-gate-hedge-forks",
+      "at": [
+       -160.99,
+       26.55
+      ],
+      "look": [
+       -161.81,
+       27.13
+      ],
+      "ask": "At the curved white planter beside the North Pool gate, photograph the bottom of the clipped hedge at knee height from the path. Include the soil, white lip, trunk bases and first forks. Repeat from the stair looking along the same stems toward the gate.",
+      "why": "IMG_3170 shows short forks from the lawn. The path-side bark, branch angles and depth behind the rim are obscured. Two proposed openings exposed straight stems inconsistent with that view.",
       "priority": 2,
       "state": "open",
       "photos": []

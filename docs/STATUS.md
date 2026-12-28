@@ -23,6 +23,8 @@ The [North Pool foliage review](reviews/north-mobile-607/README.md) tracks Perfo
 
 The [gate hedge review](reviews/north-688/README.md) covers recessed leaf shading, tighter mobile culling and the unresolved eastern shower foot. [#626](https://github.com/daveyboyc/villacana-venture/issues/626) needs the existing lateral photo pair before a placement change.
 
+The [gate planter soil](reviews/north-701/README.md) uses darker earth beneath the existing foliage. #692 is parked after two independent rejections.
+
 ## Whole-resort coverage
 
 **The 13 inventories are reconciled. Public exploration is incomplete.** [Register #568](coverage/whole-resort/README.md) · [85 repair scopes](coverage/whole-resort/repairs.md) · [Device budgets](coverage/whole-resort/devices.md). All ten tested public directions show defects. Keep 218 unknown access records and 11 unplaced tunnels open. Next prove the shared reader at the Main and toddler basins under #569. Keep the Barraka hold.
@@ -181,6 +183,8 @@ new branch from `main` rather than merging the old one, check it against the pho
 | Patrol of eight areas with a replay page | checks | #471, `feat/phase4` | Written for the shared page, which visitors no longer see. The routes and wall scan could be reused for Afterlight |
 
 ## For Dave
+
+- North Pool gate hedge #692 needs two knee-height photographs. From the path, include the soil, first forks and curved white lip. Repeat from the stair looking along the same stems.
 
 - North Pool [#530](reviews/afterlight-north-pool/README.md) preserves the latest Elena gateway garden. The terrace details and low sun passed scoped review. The whole perimeter still needs work. Two new photo requests cover the west wall by the crowned doors and the shower foot through the glass.
 - How often the coordinator should run. Run 1 suggests one piece a day at most.

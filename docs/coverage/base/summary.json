@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "revision": "948c83a6005bd2e1c08a6ef73adc9a5f51b37ef8",
-  "base": "1210db6fcaf405cfaf8c56519f8d0ce126da63c5",
-  "inputDigest": "9408030d07c042e7ec992647831d8972ac33a2af913cc41fc300ce2d252ed214",
-  "timestamp": "2026-12-28T15:41:47.627Z",
+  "revision": "19c3c3b91c3d28ae01811c6ed127fbbf78dc050e",
+  "base": "76dd5a67bb0fb0ca1f573b0e65c1547066f8827f",
+  "inputDigest": "66e32f1af4b48c3de968b7d247e275891a1b045eff537abb9a4172f7889bf660",
+  "timestamp": "2026-12-28T19:11:15.505Z",
   "camera": "Inspect overview",
   "datum": "Base world metres, +X east, +Z south",
   "namedRecords": 1385,
