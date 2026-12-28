@@ -39,6 +39,7 @@ export interface Settings {
   ao: boolean;
   flashlight: boolean;
   sound: boolean;
+  coverage: boolean;
   grain: boolean;
   tone: ToneCurve;
 }
@@ -59,6 +60,7 @@ export const DEFAULTS: Settings = {
   ao: true,
   flashlight: false,
   sound: true,
+  coverage: false,
   grain: true,
   tone: "filmic",
 };

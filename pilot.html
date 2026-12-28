@@ -42,11 +42,20 @@
     <button id="btn-pause" class="gear" title="Camera &amp; light (Esc)" aria-label="Camera and light">&#9881;</button>
   </div>
   <div id="place"></div>
+  <section id="area-status" aria-label="Area coverage" aria-live="polite" aria-atomic="true" hidden>
+    <header><strong id="area-name"></strong><span id="area-evidence"></span></header>
+    <a id="area-access" aria-haspopup="dialog"></a>
+    <a id="area-finish" aria-haspopup="dialog"></a>
+  </section>
   <div id="toast"></div>
   <div id="stick" class="touch-only"><i></i></div>
   <button id="btn-crouch" class="touch-only round" aria-label="Crouch">C</button>
   <button id="btn-run" class="touch-only round" aria-label="Hurry">&#187;</button>
 </div>
+
+<dialog id="area-map" aria-label="Coverage map">
+  <button id="area-close" autofocus>Close map</button>
+</dialog>
 
 <aside id="panel" hidden>
   <header><h2>Camera &amp; light</h2><button id="panel-close" aria-label="Close">&times;</button></header>
@@ -67,6 +76,7 @@
     <label><input id="t-reflections" type="checkbox"> Reflections</label>
     <label><input id="t-flashlight" type="checkbox"> Flashlight <kbd>F</kbd></label>
     <label><input id="t-sound" type="checkbox"> Sound</label>
+    <label><input id="t-coverage" type="checkbox"> Show area status and map links</label>
     <label><input id="t-grain" type="checkbox"> Film grain</label>
   </section>
   <section>
