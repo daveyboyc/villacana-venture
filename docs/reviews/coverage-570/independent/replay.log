@@ -1,0 +1,18 @@
+OPEN d-silvia-patricia http://127.0.0.1:4670/afterlight?cam=MP2R&pose=-111.87465,127.73899,148.55904,-12.00000&hud=1&autostart=1&q=performance&t=midday&coverageView=1
+d-silvia-patricia start {"f":3,"cam":[-111.87465,1.6183239436548247,127.73899],"yaw":148.55904,"pitch":-12,"fov":62,"notice":"Replay · pose → pose (-111.87, 127.74) · Dismiss","ground":0,"ok":true,"region":"elena"}
+d-silvia-patricia resumed {"f":17,"cam":[-111.87465,1.6229350538645786,127.73899],"yaw":148.55904,"pitch":-12,"fov":62,"ground":0,"ok":true,"region":"elena"}
+d-silvia-patricia 1 {"f":23,"cam":[-111.26533695884795,1.6266633325421949,128.73788567438572],"yaw":148.55904,"pitch":-12,"fov":62,"ground":0,"ok":true,"region":"elena"}
+d-silvia-patricia -1 {"f":33,"cam":[-111.8609149655161,1.6283811707287257,127.75829562488883],"yaw":148.55904,"pitch":-12,"fov":62,"ground":0,"ok":true,"region":"elena"}
+OPEN t-mp2-threshold http://127.0.0.1:4670/afterlight?cam=MP2R&pose=-122.26792,110.73941,-121.44096,-12.00000&hud=1&autostart=1&q=performance&t=midday&coverageView=1
+t-mp2-threshold start {"f":3,"cam":[-122.26792,1.6186695155154451,110.73941],"yaw":-121.44096,"pitch":-12,"fov":78,"notice":"Replay · pose → pose (-122.27, 110.74) · Dismiss","ground":0,"ok":true,"region":"elena"}
+t-mp2-threshold resumed {"f":24,"cam":[-122.26792,1.6236622554195559,110.73941],"yaw":-121.44096,"pitch":-12,"fov":78,"ground":0,"ok":true,"region":"elena"}
+t-mp2-threshold 1 {"f":34,"cam":[-123.30638774099779,1.6240100668305852,111.37464353442783],"yaw":-121.44096,"pitch":-12,"fov":78,"ground":0,"ok":true,"region":"elena"}
+t-mp2-threshold -1 {"f":48,"cam":[-122.26967068713135,1.6231090199961218,110.73997210209963],"yaw":-121.44096,"pitch":-12,"fov":78,"ground":0,"ok":true,"region":"elena"}
+OPEN d-H1 http://127.0.0.1:4670/afterlight?cam=H1&hud=1&coverageView=1&autostart=1&q=performance&t=midday
+d-H1 start {"f":3,"cam":[-155.33,1.7493581448571391,38.82],"yaw":240.29000000000002,"pitch":-10,"fov":62,"notice":"Replay · H1 → H1 (-155.33, 38.82) · Dismiss","ground":0.13333333333333333,"ok":true,"region":"elena"}
+d-H1 H9 {"f":12,"cam":[-158.1,2.10498967160484,42.68],"yaw":330.29,"pitch":-13.000000000000002,"fov":62,"ground":0.487,"ok":true,"region":"elena"}
+d-H1 H2 {"f":18,"cam":[-153.56,1.622565258988516,38.15],"yaw":240.29000000000002,"pitch":-21,"fov":62,"ground":0,"ok":true,"region":"elena"}
+d-H1 H12 {"f":25,"cam":[-145.35,1.6213296991397061,52.76],"yaw":308.00000000000006,"pitch":-4,"fov":62,"ground":0,"ok":true,"region":"elena"}
+d-H1 H11 {"f":32,"cam":[-151.8,1.616061475579009,56.7],"yaw":238.99999999999997,"pitch":-10.999999999999998,"fov":62,"ground":0,"ok":true,"region":"elena"}
+d-H1 H6 {"f":38,"cam":[-153.77,1.6218624611211223,38.905],"yaw":325,"pitch":-8,"fov":62,"ground":0,"ok":true,"region":"elena"}
+d-H1 H1 {"f":45,"cam":[-155.33,1.7496367242840376,38.82],"yaw":240.29000000000002,"pitch":-10,"fov":62,"ground":0.13333333333333333,"ok":true,"region":"elena"}

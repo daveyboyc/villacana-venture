@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Coverage map
+
+- **TLDR** · [#695](https://github.com/daveyboyc/villacana-venture/pull/695) adds a plan for 13 areas and 202 paths, with separate source confidence, ten unclassified garden gates and a camera fallback notice.
+- **Evidence** · [Browser and photo record](reviews/coverage-570/README.md). Independent reviewer approved 2190b2fe plus regenerated indexes e88172f1 on 76dd5a67. All area photo and wall checks, typecheck, build, placement, layout (21 routes in both directions), seven Afterlight patrols and dashboard checks passed. Source retains six known failures. No new or worse scene faults. Restarted the first capture with file watching off after index regeneration reloaded the page. No real phone or new coverage approval.
+- **Next** · Confirm final CI and Pages before #571. Preserve the Dalí transition, Silvia gap and MP2 boundary findings pending separate repairs.
+- **Possible lesson** · Use a watcher-free Vite server when reference rebuilds run during long WebGL checks. A six-view run then completed without a reload.
+
 ### 28 December 2026 · Elena planting
 
 - **TLDR** · [#700](https://github.com/daveyboyc/villacana-venture/pull/700) tracks the three recovered [photo notes](STATUS.md#notes). Fit mounds and plant depth to narrow kerbs and keep the portal foliage off the two jambs.
