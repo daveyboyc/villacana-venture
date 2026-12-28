@@ -131,14 +131,10 @@ async function attempt(page, url, edge, back, captures) {
   const leg = (...args) => page.evaluate(driveLeg, args);
   const result = await leg("KeyW", target, end, limit);
   await capture("exit");
-  // Back away from a stop too. Dalí's automatic gate depends on facing, so its
-  // opposite approach is a fresh, explicitly separate walk.
-  if (edge.id !== "walk:dali-gate") {
-    const retreat = await leg("KeyS", start, region, limit);
-    const canStandAtTarget = await page.evaluate(([x, z]) => window.__pilot.world.walkable(x, z), target);
-    return { ...meta, ...result, retreat, canStandAtTarget };
-  }
-  return { ...meta, ...result };
+  // Back away without resetting, including when a closed gate stops the approach.
+  const retreat = await leg("KeyS", start, region, limit);
+  const canStandAtTarget = await page.evaluate(([x, z]) => window.__pilot.world.walkable(x, z), target);
+  return { ...meta, ...result, retreat, canStandAtTarget };
 }
 
 module.exports = { sites, attempt, driveLeg };

@@ -1,0 +1,387 @@
+{
+ "old": {
+  "errors": [],
+  "inside": {
+   "frames": 13,
+   "stop": [
+    -126.06104,
+    233.86551,
+    0.23331,
+    -126.05988,
+    1.85624,
+    233.86791
+   ],
+   "end": [
+    -126.06104,
+    233.86551,
+    0.23331,
+    -126.05988,
+    1.85624,
+    233.86791
+   ],
+   "worstStride": 1.8367831122100367,
+   "maxDY": 0.05234,
+   "maxSupportDelta": 0,
+   "unsupported": 0,
+   "transfer": 1,
+   "returnOffset": 3.8410502788820753,
+   "closestReturn": 3.8410502788820753,
+   "crossedPlane": true,
+   "stall": 0.648620441861038,
+   "supports": [
+    "P2/dali-coastal-parking-end",
+    "P2/dali-coastal-outer-apron"
+   ]
+  },
+  "outside": {
+   "frames": 15,
+   "stop": [
+    -121.93707,
+    231.86358,
+    0.33246,
+    -121.93725,
+    1.95519,
+    231.86321
+   ],
+   "end": [
+    -121.93688,
+    231.86349,
+    0.33246,
+    -121.9369,
+    1.95528,
+    231.86345
+   ],
+   "worstStride": 1.8367831122100367,
+   "maxDY": 0.05071999999999999,
+   "maxSupportDelta": 0,
+   "unsupported": 0,
+   "transfer": 1,
+   "returnOffset": 3.8433581618293053,
+   "closestReturn": 3.843147933465469,
+   "crossedPlane": true,
+   "stall": 0.4424141046576083,
+   "supports": [
+    "P2/dali-coastal-outer-apron",
+    "P2/dali-coastal-parking-end"
+   ]
+  }
+ },
+ "keys": {
+  "errors": [],
+  "inside": {
+   "frames": 24,
+   "stop": [
+    -123.73146,
+    232.79714,
+    0.31258,
+    -123.73145,
+    1.93214,
+    232.79716
+   ],
+   "end": [
+    -122.60427,
+    232.24996,
+    0.32594,
+    -122.60433,
+    1.94462,
+    232.24983
+   ],
+   "worstStride": 0.20989175305380822,
+   "maxDY": 0.004170000000000007,
+   "maxSupportDelta": 0,
+   "unsupported": 0,
+   "transfer": 0,
+   "returnOffset": 0.06186451406096298,
+   "closestReturn": 0.06186451406096298,
+   "crossedPlane": false,
+   "stall": 0.0005903388857350638,
+   "supports": [
+    "P2/dali-coastal-parking-end"
+   ]
+  },
+  "outside": {
+   "frames": 26,
+   "stop": [
+    -124.26848,
+    232.93283,
+    0.27432,
+    -124.26849,
+    1.89076,
+    232.93283
+   ],
+   "end": [
+    -125.34182,
+    233.45387,
+    0.2625,
+    -125.34173,
+    1.87902,
+    233.45406
+   ],
+   "worstStride": 0.20984703476581565,
+   "maxDY": 0.0049100000000000255,
+   "maxSupportDelta": 0,
+   "unsupported": 0,
+   "transfer": 0,
+   "returnOffset": 0.10252377919292843,
+   "closestReturn": 0.10252377919292843,
+   "crossedPlane": false,
+   "stall": 0.0006574191965610102,
+   "supports": [
+    "P2/dali-coastal-outer-apron"
+   ]
+  },
+  "mesh": {
+   "frames": 21,
+   "stop": [
+    -120.2,
+    233.88865,
+    0.2835,
+    -120.2,
+    1.90416,
+    233.88865
+   ],
+   "end": [
+    -120.2,
+    232.9877,
+    0.30299,
+    -120.19963,
+    1.92711,
+    232.9877
+   ],
+   "worstStride": 0.20887999999999352,
+   "maxDY": 0.0045600000000000085,
+   "maxSupportDelta": 0,
+   "unsupported": 0,
+   "transfer": 0,
+   "returnOffset": 0.012300000000010414,
+   "closestReturn": 0.010210000000000719,
+   "crossedPlane": null,
+   "stall": 0,
+   "supports": [
+    "P2/dali-coastal-parking-end"
+   ]
+  },
+  "reverse": {
+   "frames": 22,
+   "stop": [
+    -120.2,
+    234.57327,
+    0.13433,
+    -120.19992,
+    1.75092,
+    234.57327
+   ],
+   "end": [
+    -120.2,
+    235.55636,
+    0.10761,
+    -120.20027,
+    1.73195,
+    235.55636
+   ],
+   "worstStride": 0.2094900000000166,
+   "maxDY": 0.006280000000000008,
+   "maxSupportDelta": 0,
+   "unsupported": 0,
+   "transfer": 0,
+   "returnOffset": 0.05636000000001218,
+   "closestReturn": 0.03332000000000335,
+   "crossedPlane": null,
+   "stall": 0.004379999999997608,
+   "supports": [
+    "P2/dali-coastal-outer-apron"
+   ]
+  },
+  "apron": {
+   "frames": 56,
+   "stop": [
+    -117.78107,
+    239.98032,
+    0.03983,
+    -117.77751,
+    1.67649,
+    239.97505
+   ],
+   "end": [
+    -125.77061,
+    234.58478,
+    0.22521,
+    -125.77391,
+    1.86121,
+    234.58967
+   ],
+   "worstStride": 0.380004125372346,
+   "maxDY": 0.017369999999999997,
+   "maxSupportDelta": 0,
+   "unsupported": 0,
+   "transfer": 0,
+   "returnOffset": 0.20587234029855045,
+   "closestReturn": 0.16787190622613848,
+   "crossedPlane": null,
+   "stall": 1.177996235690079,
+   "supports": [
+    "P2/dali-coastal-outer-apron",
+    "P2/paseo-stamped-walk"
+   ]
+  }
+ },
+ "touch": {
+  "errors": [],
+  "inside": {
+   "frames": 35,
+   "stop": [
+    -123.72794,
+    232.80527,
+    0.31239,
+    -123.72794,
+    1.93357,
+    232.80527
+   ],
+   "end": [
+    -122.26756,
+    232.09634,
+    0.32818,
+    -122.26909,
+    1.9546,
+    232.09319
+   ],
+   "worstStride": 0.18059271441560934,
+   "maxDY": 0.003589999999999982,
+   "maxSupportDelta": 0,
+   "unsupported": 0,
+   "transfer": 0,
+   "returnOffset": 0.3502849345889663,
+   "closestReturn": 0.07391587718480348,
+   "crossedPlane": false,
+   "stall": 0.0005679788728489088,
+   "supports": [
+    "P2/dali-coastal-parking-end"
+   ]
+  },
+  "outside": {
+   "frames": 38,
+   "stop": [
+    -124.27206,
+    232.92473,
+    0.27432,
+    -124.27207,
+    1.89267,
+    232.92473
+   ],
+   "end": [
+    -125.68252,
+    233.60942,
+    0.25093,
+    -125.68243,
+    1.87316,
+    233.60961
+   ],
+   "worstStride": 0.18060171040164286,
+   "maxDY": 0.005840000000000012,
+   "maxSupportDelta": 0,
+   "unsupported": 0,
+   "transfer": 0,
+   "returnOffset": 0.2959378275922123,
+   "closestReturn": 0.10963158395279239,
+   "crossedPlane": false,
+   "stall": 0.0005679788728489088,
+   "supports": [
+    "P2/dali-coastal-outer-apron"
+   ]
+  },
+  "mesh": {
+   "frames": 29,
+   "stop": [
+    -120.2,
+    233.88553,
+    0.28356,
+    -120.2,
+    1.90652,
+    233.88553
+   ],
+   "end": [
+    -120.2,
+    232.67912,
+    0.30973,
+    -120.20036,
+    1.93113,
+    232.67912
+   ],
+   "worstStride": 0.18055999999998562,
+   "maxDY": 0.003939999999999999,
+   "maxSupportDelta": 0,
+   "unsupported": 0,
+   "transfer": 0,
+   "returnOffset": 0.3208799999999883,
+   "closestReturn": 0.06001000000000545,
+   "crossedPlane": null,
+   "stall": 0,
+   "supports": [
+    "P2/dali-coastal-parking-end"
+   ]
+  },
+  "reverse": {
+   "frames": 29,
+   "stop": [
+    -120.2,
+    234.58022,
+    0.13417,
+    -120.20005,
+    1.75225,
+    234.58022
+   ],
+   "end": [
+    -120.2,
+    235.78679,
+    0.10046,
+    -120.19971,
+    1.72294,
+    235.78679
+   ],
+   "worstStride": 0.18055999999998562,
+   "maxDY": 0.005580000000000002,
+   "maxSupportDelta": 0,
+   "unsupported": 0,
+   "transfer": 0,
+   "returnOffset": 0.2867899999999963,
+   "closestReturn": 0.08636000000001332,
+   "crossedPlane": null,
+   "stall": 0.0037599999999997635,
+   "supports": [
+    "P2/dali-coastal-outer-apron"
+   ]
+  },
+  "apron": {
+   "frames": 67,
+   "stop": [
+    -117.12985,
+    240.4201,
+    0.03975,
+    -117.12656,
+    1.67438,
+    240.41524
+   ],
+   "end": [
+    -126.26197,
+    234.25295,
+    0.21646,
+    -126.26216,
+    1.83704,
+    234.25324
+   ],
+   "worstStride": 0.3693648174907947,
+   "maxDY": 0.01684999999999999,
+   "maxSupportDelta": 0,
+   "unsupported": 0,
+   "transfer": 0,
+   "returnOffset": 0.7987853174664676,
+   "closestReturn": 0.01943981738597554,
+   "crossedPlane": null,
+   "stall": 1.1450103344948352,
+   "supports": [
+    "P2/dali-coastal-outer-apron",
+    "P2/paseo-stamped-walk"
+   ]
+  }
+ }
+}

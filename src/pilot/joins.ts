@@ -1,4 +1,3 @@
-import { coastalGate } from "../coastal-gate";
 import { at as evaAt } from "./areas/E2/views";
 import { at as jorgeAt } from "./areas/J2/views";
 import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "./util/geom";
@@ -77,18 +76,4 @@ export function crossing(region: RegionId, x: number, z: number): Crossing | nul
     };
   }
   return null;
-}
-
-// The Dalí pedestrian gate is photographed closed (IMG_2282, IMG_2297), so it stays closed: walking up to
-// it takes you through to the other side.
-const [p, q] = coastalGate.points;
-const doorway = frameFrom([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], [q[1] - p[1], p[0] - q[0]]);
-
-/** Walking into the closed Dalí gate at this heading: where you come out, or null. */
-export function throughGate(region: RegionId, x: number, z: number, yaw: number): P2 | null {
-  if (region !== "coast") return null;
-  const [s, d] = toLocal(doorway, x, z);
-  const facing = Math.sin(yaw) * doorway.ax - Math.cos(yaw) * doorway.az;
-  if (Math.abs(s) > 0.75 || Math.abs(d) > 0.6 || facing * -Math.sign(s) < 0.6) return null;
-  return toWorld(doorway, -Math.sign(s) * 1.1, 0);
 }

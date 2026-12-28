@@ -1,6 +1,6 @@
 # Middle Pool · reconnect the stone circuit · #615
 
-**Stage: round two built, waiting for a fresh verifier.** Starting main `5cd65927`.
+**Stage: parked after two rejected rounds. Do not merge. A third round needs Dave's go-ahead.** Starting main `5cd65927`.
 
 The drawn stone path along the south side stops the visitor after about 0.6 m east of the south gate.
 
@@ -33,6 +33,24 @@ The route was open and free of leaks, but three views scored below 8. The meter 
 the stone met the gate tiles in two bites; the stone strip from the pool deck to the bend was missing; square lawn edges cut
 into the stone at the south gate; the tree's error was understated. **Lesson:** the walk check passed while the view through
 the gate was wrong. For a path that ends at a gate, render from the gate photo's own standing point.
+
+## Round two: rejected at `047a1f0c`
+
+Every round one fault was confirmed fixed. The route is open both ways by keyboard. IMG_2193, 2194, 2195 and 2711 (stone only)
+score 8; IMG_2678 and IMG_2192 score 7. Left to fix:
+
+1. **The new bin can be walked through** at (-119.40, 85.55), and so can the very end of the pool-side hedge at (-118.95, 85.80).
+   Make both solid and add them to the check's closed list. The check passed because they were not in it.
+2. **East gate, IMG_2678:** the pool-side hedge stops short and the bin stands too far left, by about 1 m (0.6 to 1.4 m, by eye).
+3. **Bare soil beside the east gate tiles**, about (-116.5, 82.6) and (-115.3, 84.6). The photo shows hedges tight to the kerb.
+4. **South gate, IMG_2192:** grass between the stone and the hedge about (-125.4, 104.3). The photo shows a kerb with the hedge
+   directly behind it, running back beside the tiles.
+5. Small: slightly lobed stone corners at the east gate; the bin's lid is a dark lattice (IMG_2505).
+
+**Photo that would settle 2:** the bin and the hedge end, taken from the stone just inside the east gate, with the gate post and
+the pool edge both in the frame. Faults 1, 3 and 4 need no new photo.
+
+**Lesson:** when a round adds a solid object, add its centre to the walk check's closed list.
 
 ## Changed (Afterlight only)
 
