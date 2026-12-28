@@ -23,7 +23,7 @@ import { afterlightHref, baseHref, markPreview, readPose } from "../site-links";
 import { MAIN_PARKING_RING, NORTH_ENTRANCE_RING, X3_CARPARK_SHADOW, X3_SOUTH_SHADOW, serviceLocal } from "./areas/X3/plan";
 import { findX3View, x3Views } from "./areas/X3/views";
 import { pointInPoly } from "./util/geom";
-import { crossing, onJoin, throughGate, type RegionId } from "./joins";
+import { crossing, onJoin, type RegionId } from "./joins";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -661,12 +661,7 @@ async function boot(): Promise<void> {
   const walkOver = (): void => {
     if (moving) return;
     const step = crossing(region, player.x, player.z);
-    if (step) {
-      void enter(step.to, () => face(...step.spot), () => face(...step.back));
-      return;
-    }
-    const out = throughGate(region, player.x, player.z, player.yaw);
-    if (out) void behindVeil("", () => face(...out));
+    if (step) void enter(step.to, () => face(...step.spot), () => face(...step.back));
   };
 
   // ---------- loop ----------

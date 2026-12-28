@@ -47,6 +47,32 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · West door and white specks on the walls (middle pool, all areas)
+- **Asked for:** clean white walls (Dave), and the west door follow-up in STATUS.
+- **Evidence:** IMG_2245 and IMG_2678 show solid brown shutters and a plain corner. IMG_3165 shows even white render by the garden gate.
+- **Built:** Eva's end wall and its cornice stop behind the corner house; shallower pits in `stucco()`; #718.
+- **Verifier:** round 1 rejected: the cornice on the shortened wall had been left behind as a stub. Fixed; see #718 for round 2.
+- **Checks:** the full 120-picture North Pool set and GitHub's checks. Not checked: a real phone or graphics card, moving cameras.
+- **Went wrong:** three camera spots were blocked, so the first pictures showed the pool instead of the door. Read the position the picture tool prints.
+- **Left open:** plain west lanterns, roof tiles and climber; angular pool-edge corners (`eastTreads`).
+
+### 28 December 2026 · Dalí gate stop and return (#675)
+
+- **TLDR** · [#717](https://github.com/daveyboyc/villacana-venture/pull/717) removes the transfer through the closed gate from both approaches. [Production checkpoint](https://github.com/daveyboyc/villacana-venture/issues/675) follows deployment.
+- **Evidence** · [Before, after and independent review](reviews/gate-675/README.md). The original patrol required a jump. Ten directional joins and two stops retain 116,369 connected samples. Local layout timed out waiting for a pin, then passed on Mesa with 21 routes and 482 segments. The extra SwiftShader recording ended before export.
+- **Next** · Check #644 and the Silvia crossing owners. Keep operation unverified pending permission, both faces in use, latch and sill detail and a reverse from the promenade.
+- **Possible lesson** · Test the actual frame loop and local collision separately. Save each leg immediately so an interrupted return cannot erase the outward trace.
+
+### 28 December 2026 · Picasso lowered entry arm (#661)
+
+- **Asked for** · Stop walking through the lowered barrier without losing the exit, booth or local paths.
+- **Evidence** · [IMG_3131, Maps 03–08, IMG_2444, Elena controls and paired browser runs](reviews/picasso-661/README.md). Two new requests cover the island ends. No change to placement or access rights.
+- **Built** · [#710](https://github.com/daveyboyc/villacana-venture/pull/710) shares the offset, angle and footprint between X3 rendering and collision. Tests probe real mesh faces and a raised control.
+- **Verifier** · Independent placement check before edits. One scoped pass after edits. The detached reviewer found the old route endpoint overlaps a planter even where the ground ray passes. Check the highest visible surface too.
+- **Checks** · Typecheck, build and page aliases, placement, source with six known failures, scene, 21 layout routes in both directions, dashboard, X3 tests and keyboard and touch replays passed. See the PR for final patrol, CI and live receipts.
+- **Time** · Started 21:06 UTC. Software rendering dominated the first half hour. The initial 90 s launch timed out. Repeated with a longer startup allowance. Restarted patrols after merging the ladder change and rebuilding three conflicted indexes.
+- **Left open** · Two missing views, bollard collision, small rest gap and planter overlap. Prior global capture absent from this worktree. The historical register remains stale.
+
 ### 28 December 2026 · Clean white paint on walls and ceilings (all areas)
 - **Asked for:** Dave's standing rule that walls stay clean and white, as in the photos.
 - **Evidence:** IMG_2203, 2520, 3163 and 3165 show clean white tunnel, gate and garden walls. IMG_3170 shows the soil line on the curved planter, which stays.

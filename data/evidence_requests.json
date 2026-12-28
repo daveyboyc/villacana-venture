@@ -162,6 +162,40 @@
       ]
     },
     {
+      "id": "picasso-gatehouse-west-clearance",
+      "area": "picasso",
+      "ask": "From a safe public footway, photograph the Picasso entry by Juan Gris, including the white plinth, bollard, lowered arm and the end of the gatehouse island. Take eye-level views in both directions showing any pedestrian gaps, kerbs and signs. Stay out of the vehicle lanes.",
+      "why": "The aerial and IMG_3131 locate the corner but do not establish a public pedestrian route around this end of the island.",
+      "status": "open",
+      "kind": "photo",
+      "photoRequest": "picasso-gatehouse-west-clearance",
+      "features": [
+        "parking:Picasso car park",
+        "street:picasso"
+      ],
+      "sources": [
+        "IMG_3131.jpg",
+        "map:ground"
+      ]
+    },
+    {
+      "id": "picasso-gatehouse-east-clearance",
+      "area": "picasso",
+      "ask": "From a safe public footway, photograph the Picasso exit by the long wall, including the exit post and the other end of the gatehouse island. Take eye-level views in both directions showing any pedestrian gaps, kerbs and signs. Stay out of the vehicle lanes.",
+      "why": "The aerial and IMG_3131 locate the corner but do not establish a public pedestrian route around this end of the island.",
+      "status": "open",
+      "kind": "photo",
+      "photoRequest": "picasso-gatehouse-east-clearance",
+      "features": [
+        "parking:Picasso car park",
+        "street:picasso"
+      ],
+      "sources": [
+        "IMG_3131.jpg",
+        "map:ground"
+      ]
+    },
+    {
       "id": "picasso-car-park-north-entrance",
       "area": "picasso",
       "kind": "photo",

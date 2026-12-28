@@ -1,0 +1,265 @@
+{
+ "views": [
+  {
+   "id": "X3C",
+   "pose": [
+    -107.8,
+    -61.9,
+    258,
+    -12
+   ],
+   "captures": [
+    {
+     "mode": "layout",
+     "camera": {
+      "position": [
+       -107.8,
+       2.9155,
+       -61.9
+      ],
+      "yaw": 258,
+      "pitch": -12,
+      "fov": 62,
+      "light": "daylight",
+      "details": "off",
+      "finish": "none"
+     },
+     "file": "X3C-layout.jpg",
+     "sha256": "21ab3165934d8930aace7a1393b78ea64cf7e7100594049dec3d93ed7d886634"
+    },
+    {
+     "mode": "details",
+     "camera": {
+      "position": [
+       -107.8,
+       2.9155,
+       -61.9
+      ],
+      "yaw": 258,
+      "pitch": -12,
+      "fov": 62,
+      "light": "daylight",
+      "details": "done",
+      "finish": "none"
+     },
+     "file": "X3C-details.jpg",
+     "sha256": "99cc4c4c6f6a9d77209faf6ed62a01872f43f221461e43c1e4109ba1e17efdea"
+    },
+    {
+     "mode": "details",
+     "camera": {
+      "position": [
+       -107.8,
+       2.9155,
+       -61.9
+      ],
+      "yaw": 258,
+      "pitch": -12,
+      "fov": 62,
+      "light": "afterlight",
+      "details": "done",
+      "finish": "afterlight"
+     },
+     "file": "X3C-golden.jpg",
+     "sha256": "89aff3a9d26295e0edff6db5dd4ca6b5732918dbf24aff109d6a4e35739d1708"
+    }
+   ]
+  },
+  {
+   "id": "north",
+   "pose": [
+    -107.8,
+    -66,
+    180,
+    -14
+   ],
+   "captures": [
+    {
+     "mode": "layout",
+     "camera": {
+      "position": [
+       -107.8,
+       2.987,
+       -66
+      ],
+      "yaw": 180,
+      "pitch": -14,
+      "fov": 62,
+      "light": "daylight",
+      "details": "off",
+      "finish": "none"
+     },
+     "file": "north-layout.jpg",
+     "sha256": "7b4e450e104b144cbd924d5e5b424e24bb3904744f9713d3845bbe64a2e2a0f3"
+    },
+    {
+     "mode": "details",
+     "camera": {
+      "position": [
+       -107.8,
+       2.987,
+       -66
+      ],
+      "yaw": 180,
+      "pitch": -14,
+      "fov": 62,
+      "light": "daylight",
+      "details": "done",
+      "finish": "none"
+     },
+     "file": "north-details.jpg",
+     "sha256": "6d01f58985cd5347b1f0c4e355e7fba2c53c05dfb2cfd9cfc3459091a1d29388"
+    },
+    {
+     "mode": "details",
+     "camera": {
+      "position": [
+       -107.8,
+       2.987,
+       -66
+      ],
+      "yaw": 180,
+      "pitch": -14,
+      "fov": 62,
+      "light": "afterlight",
+      "details": "done",
+      "finish": "afterlight"
+     },
+     "file": "north-golden.jpg",
+     "sha256": "caf3091cdd95ab098f8de6e9448c61a81f2c6c71d64710f283432a4fbdbde658"
+    }
+   ]
+  },
+  {
+   "id": "south",
+   "pose": [
+    -107.7,
+    -60.4,
+    0,
+    -18
+   ],
+   "captures": [
+    {
+     "mode": "layout",
+     "camera": {
+      "position": [
+       -107.7,
+       2.8915,
+       -60.4
+      ],
+      "yaw": 0,
+      "pitch": -18,
+      "fov": 62,
+      "light": "daylight",
+      "details": "off",
+      "finish": "none"
+     },
+     "file": "south-layout.jpg",
+     "sha256": "c51368e4517df3df3b409fdb102075cfac2892768095737b5fdfeea4c148f4d9"
+    },
+    {
+     "mode": "details",
+     "camera": {
+      "position": [
+       -107.7,
+       2.8915,
+       -60.4
+      ],
+      "yaw": 0,
+      "pitch": -18,
+      "fov": 62,
+      "light": "daylight",
+      "details": "done",
+      "finish": "none"
+     },
+     "file": "south-details.jpg",
+     "sha256": "86b87383e741bd866f88fc2b986a673f55c81dd2ffbd2a3cf35d7f966bb27161"
+    },
+    {
+     "mode": "details",
+     "camera": {
+      "position": [
+       -107.7,
+       2.8915,
+       -60.4
+      ],
+      "yaw": 0,
+      "pitch": -18,
+      "fov": 62,
+      "light": "afterlight",
+      "details": "done",
+      "finish": "afterlight"
+     },
+     "file": "south-golden.jpg",
+     "sha256": "5134c3a78a7b5eb2b47733694f9868f99b02da0ebda7e08c9dd4519543e30692"
+    }
+   ]
+  },
+  {
+   "id": "X3A",
+   "pose": [
+    -88.5,
+    19,
+    59,
+    -8
+   ],
+   "captures": [
+    {
+     "mode": "layout",
+     "camera": {
+      "position": [
+       -88.5,
+       1.9225,
+       19
+      ],
+      "yaw": 59,
+      "pitch": -8,
+      "fov": 62,
+      "light": "daylight",
+      "details": "off",
+      "finish": "none"
+     },
+     "file": "X3A-layout.jpg",
+     "sha256": "e1bfcfe010c4b3c7756d7e9d11c4f538b7dff27428944773825de1d5e7ac5af1"
+    },
+    {
+     "mode": "details",
+     "camera": {
+      "position": [
+       -88.5,
+       1.9225,
+       19
+      ],
+      "yaw": 59,
+      "pitch": -8,
+      "fov": 62,
+      "light": "daylight",
+      "details": "done",
+      "finish": "none"
+     },
+     "file": "X3A-details.jpg",
+     "sha256": "611319de75c9e84ca52c697bb89678bcbd8259cce9008db46ad4222c2d229b15"
+    },
+    {
+     "mode": "details",
+     "camera": {
+      "position": [
+       -88.5,
+       1.9225,
+       19
+      ],
+      "yaw": 59,
+      "pitch": -8,
+      "fov": 62,
+      "light": "afterlight",
+      "details": "done",
+      "finish": "afterlight"
+     },
+     "file": "X3A-golden.jpg",
+     "sha256": "bd138193145054253389b0e68899f72c5ae076d3135dddf26e2068267eca9515"
+    }
+   ]
+  }
+ ],
+ "findings": []
+}
