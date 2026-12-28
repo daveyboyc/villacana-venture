@@ -5,7 +5,7 @@ import { pilotMaterial } from "../../render/materials/common";
 import { stoneGLSL } from "../../render/materials/paving";
 import type { Mats } from "../../scene/materials";
 import { offsetLine, outlineRing, smoothLine } from "../../../smooth-path";
-import type { P2 } from "../../util/geom";
+import { distToPolyline, type P2 } from "../../util/geom";
 import { MeshBuilder, type V3 } from "../../util/mesh";
 import { wallRun } from "../../util/solid";
 import { rod } from "../W1/forms";
@@ -31,6 +31,10 @@ export const patioTrees = data.sides.flatMap((side) => {
   const at = place(side);
   return (side.trees as { at: number[]; height: number; crown: number; lean: number[]; pollard?: boolean }[]).map((t) => ({ ...t, at: at(t.at) }));
 });
+
+const southPaths = data.sides.flatMap((side) => "path" in side ? [{ line: smoothLine(side.path as P2[]), half: side.pathWidth! / 2 }] : []);
+/** On the stone from the south gate round to the east gate, kept a little inside its edges. */
+export const onSouthPath = (x: number, z: number) => southPaths.some((p) => distToPolyline(x, z, p.line) < p.half - 0.12);
 
 /** Clipped free-standing shrubs. */
 export const patioShrubs = data.sides.flatMap((side) => {
@@ -74,6 +78,8 @@ export function buildPatios(M: Mats) {
       });
     }
     for (const ring of side.lawns) turf.horizontal(ring.map(at), y - 0.008);
+    // Lawn runs right up to the stone on both sides (IMG_2193, IMG_2194); clear of the paving at the two gates.
+    if ("path" in side) turf.horizontal(outlineRing(smoothLine(side.path as P2[]).slice(3, -4), 1.6), y - 0.012);
     if ("path" in side) stone.horizontal(outlineRing(smoothLine(side.path as P2[]), side.pathWidth! / 2), y + 0.004);
     for (const wall of side.walls as { points: number[][]; height: number; thickness: number }[]) {
       const points = wall.points.map(at), half = wall.thickness / 2;

@@ -52,17 +52,17 @@ export default {
    "confidence": "estimated",
    "front": [[-113.25, 84.44], [-108.69, 92.14]],
    "evidence": ["IMG_2193.jpg", "IMG_2194.jpg", "IMG_2195.jpg", "/map/ground.jpg"],
-   "trust": "Photographed: a clipped hedge in front of the house behind the pool-side one, a dark leaning feathery tree beside the gate, a thick pollarded tree at the south end, and a white meter box with a tiled top at the end of the hedge. An Apple 3D map view (sent by Dave, 26 December 2026) shows terracotta paving against the house, an orange canopy at its south end and lawn outside it. Estimated: their exact places (about 1 m; the pollarded tree about 0.5 m, from the December 2020 upstairs view). Inferred: the paving edges and the table under the canopy.",
+   "trust": "Photographed: a clipped hedge in front of the house behind the pool-side one, a dark leaning feathery tree beside the gate, a thick pollarded tree at the south end, and a white meter box with a tiled top at the end of the hedge. An Apple 3D map view (sent by Dave, 26 December 2026) shows terracotta paving against the house, an orange canopy at its south end and lawn outside it. Two hedges with the stone path between them lead to the gate (IMG_2678, aerial). Estimated: their exact places (about 0.5 m, from the aerial moved onto the pool deck). The pollarded tree stands on the pool side of the path, where its trunk hides the stone in the December 2020 upstairs view (about 1 m). Inferred: the paving edges and the table under the canopy.",
    "level": 0.02,
    "patios": [{"paving": "terracotta", "ring": [[0.3, -0.4], [8.6, -0.4], [8.6, 2.9], [0.3, 2.9]]}],
    "lawns": [[[0.3, 2.9], [8.6, 2.9], [8.6, 4.2], [6.5, 6.2], [5.7, 7.0], [0.4, 4.5]]],
    "walls": [],
-   "hedges": [{"from": [0.5, 3.2], "to": [6.6, 3.2], "height": 1.15, "depth": 0.6}],
-   "trees": [{"at": [0.6, 2.35], "height": 6.4, "crown": 3.3, "lean": [-0.55, 0.1]}, {"at": [7.1, 8.65], "height": 4.6, "crown": 2.6, "lean": [0, 0], "pollard": true}],
+   "hedges": [{"from": [-0.29, 4.24], "to": [1.69, 5.3], "height": 1.15, "depth": 0.7}, {"from": [1.69, 5.3], "to": [4.22, 5.75], "height": 1.15, "depth": 0.7}, {"from": [-1.25, 5.77], "to": [3.46, 8.21], "height": 1.02, "depth": 0.7}],
+   "trees": [{"at": [0.6, 2.35], "height": 6.4, "crown": 3.3, "lean": [-0.55, 0.1]}, {"at": [5.62, 9.66], "height": 4.6, "crown": 2.6, "lean": [0, 0], "pollard": true}],
    "furniture": [
     {"kind": "table", "at": [7.2, 1.5], "turn": 0.1, "chairs": 4, "wood": true},
     {"kind": "parasol", "at": [7.2, 1.5], "color": "orange"},
-    {"kind": "meter-box", "at": [-0.9, 5.35], "turn": 0.15}
+    {"kind": "meter-box", "at": [-1.91, 5.9], "turn": 0.15}
    ]
   },
   {
@@ -71,7 +71,7 @@ export default {
    "confidence": "photographed",
    "front": [[-124.08, 106.29], [-105.42, 95.2]],
    "evidence": ["reference/photos/02-pool-from-upper-floor-2020-12.png", "IMG_2193.jpg", "IMG_2194.jpg"],
-   "trust": "Read off the December 2020 view from an upper window across the pool, through its solved camera (pool edge and house corners fit to a few tenths of a metre): a pale slab with a striped mat, a terracotta patio with a covered barbecue, a grey stone patio with a covered table, then terracotta again, with shrubs and a small pollarded tree between them, a big clipped shrub by the lane gate, two low garden lights, a strip of lawn and the stone path. Inferred: the last patio east of 16.5 m, which is out of the picture. The barbecue and covers are as in 2020.",
+   "trust": "Read off the December 2020 view from an upper window across the pool, through its solved camera (pool edge and house corners fit to a few tenths of a metre): a pale slab with a striped mat, a terracotta patio with a covered barbecue, a grey stone patio with a covered table, then terracotta again, with shrubs and a small pollarded tree between them, a big clipped shrub by the lane gate, two low garden lights, a strip of lawn and the stone path. The path line from the south gate to its bend is measured on that view and on the aerial moved onto the pool deck, which agree to about 0.35 m; from the bend to the east gate it follows the aerial alone, between the two hedges. Inferred: the last patio east of 16.5 m, which is out of the picture. The barbecue and covers are as in 2020.",
    "level": 0.02,
    "mirror": true,
    "patios": [
@@ -81,7 +81,7 @@ export default {
     {"paving": "terracotta", "ring": [[14.5, -0.2], [21.4, -0.2], [21.4, 3.2], [14.6, 3.2]]}
    ],
    "lawns": [[[-0.4, -0.2], [21.4, -0.2], [21.4, 4.4], [15.2, 4.8], [11.0, 4.55], [6.0, 4.5], [-0.4, 4.4]], [[-1.4, 5.4], [3.4, 5.4], [7.5, 5.2], [7.5, 6.4], [3.6, 7.4], [-1.4, 7.6]], [[9.5, 4.3], [21.4, 4.3], [17.6, 6.2], [14.8, 10.0], [12.4, 8.6], [10.5, 5.6]]],
-   "path": [[-127.5, 102.05], [-125.27, 100.65], [-123.6, 99.12], [-121.3, 97.75], [-119.5, 96.9], [-118.0, 95.65], [-117.75, 94.3]],
+   "path": [[-127.5, 102.05], [-125.4, 100.55], [-124.0, 99.68], [-122.6, 98.92], [-121.2, 98.15], [-119.8, 97.35], [-118.4, 96.5], [-117.3, 95.55], [-116.65, 94.4], [-116.6, 93.2], [-117.05, 91.9], [-117.55, 90.5], [-117.8, 88.8], [-117.95, 87.0], [-118.1, 85.0]],
    "pathWidth": 1.05,
    "walls": [],
    "hedges": [{"from": [0.35, 3.3], "to": [2.0, 3.55], "height": 1.2, "depth": 1.4}],

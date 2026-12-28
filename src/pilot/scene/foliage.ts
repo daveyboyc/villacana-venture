@@ -3513,13 +3513,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   hedgeRow(-135.95,83.3,-125,82.1,1.15,0.65);
   hedgeRow(-124.9,82.1,-118.3,83.5,1.14,0.69);
   oldNorthHedge();
+  // This one stood on the stone path; the two hedges beside it are in areas/MP1/patioPlan.ts (IMG_2678, aerial).
+  const oldEastHedge = discardPlant();
   hedgeRow(-118.2,86.22,-117.1,93.57,1.04,0.85);
+  oldEastHedge();
   // IMG_2194: the lawn runs up to the south path, with no hedge between them. Planted only for its random draws.
   const oldSouthHedge = discardPlant();
   hedgeRow(-118.6,94.7,-127.7,100.67,0.87,0.62,0.74);
   oldSouthHedge();
   // Bird of paradise, garden beds and the palms behind the far patios.
-  for (const [x,z] of [[-123.85,81.3],[-121.22,81.9],[-118.35,87.51],[-118.17,88.23]]) strelitzia(x,z,2.38);
+  // The last two stood on the same path, and IMG_2193, 2194 and 2678 show none there.
+  for (const [x,z] of [[-123.85,81.3],[-121.22,81.9]]) strelitzia(x,z,2.38);
+  const oldEastStrelitzias = discardPlant();
+  for (const [x,z] of [[-118.35,87.51],[-118.17,88.23]]) strelitzia(x,z,2.38);
+  oldEastStrelitzias();
 
   // Continue the gardens beyond the eastern gate and the Eva sightline.
   // IMG_2193–2195 show the east patio without these three; its photographed trees are in areas/MP1/patioPlan.ts.
