@@ -1,5 +1,9 @@
 import { borders } from "./planting";
+import { frontGround, frontMassing, frontObstacles, massingGeometry, southFronts } from "./fronts";
+import { frontPlanting, plantObstacles } from "./frontPlanting";
 import * as T from "three";
+import clipping from "polygon-clipping";
+import frontPlan from "../../../../data/south_pool_fronts.json";
 import plan from "../../../../data/south_pool.json";
 import { approach } from "../../../../data/door_sills.json";
 import {
@@ -19,7 +23,6 @@ import {
   SOUTH_POOL_HOST,
   SOUTH_POOL_PASSAGE,
   southPoolGroundParts,
-  southPoolUpperParts,
 } from "../../../south-pool-passage";
 import type { Skeleton, Vec2 } from "../../../types";
 import { distToPolyline, pointInPoly } from "../../util/geom";
@@ -37,6 +40,9 @@ walls[1][0] = walls[1][0].map(
   (v, i) => v + 0.44 * (walls[1][1][i] - v),
 ) as Vec2;
 const palm: Vec2 = [-109.4, 173.3];
+/** Ground behind the south garden that no other surface covers, as far as the lanes round the north row. */
+const HINTERLAND: Vec2[] = [[-132, 128], [-84, 128], [-84, 148], [-70, 148], [-70, 166], [-84, 166], [-84, 181], [-104, 181], [-104, 201], [-132, 201]];
+const HINTERLAND_LANES = ["jorge", "silvia-south"];
 type Height = (x: number, z: number) => number;
 
 export function southGarden(map: Skeleton, inland: Height) {
@@ -101,6 +107,7 @@ export function southGarden(map: Skeleton, inland: Height) {
     if (south.apron(x, z)) return deckY;
     return inland(x, z) + (atPath(x, z) ? 0.028 : 0);
   }
+  const projections = [...frontObstacles(map), ...plantObstacles(map)];
   function walk(x: number, z: number) {
     if (!near(x, z)) return false;
     const [s, q] = local(x, z);
@@ -126,12 +133,15 @@ export function southGarden(map: Skeleton, inland: Height) {
       kit.obstacles.some((o) => Math.hypot(x - o.x, z - o.z) < o.r + 0.19)
     )
       return false;
+    if (projections.some((r) => pointInPoly(x, z, r) || distToPolyline(x, z, [...r, r[0]]) < 0.3)) return false;
     return !walls.some((line) => distToPolyline(x, z, line) < 0.56);
   }
   // Lower only the existing coastal backing under the passage and basin.
   function backing(x: number, z: number, y: number) {
     if (!near(x, z)) return y;
     if (south.apron(x, z, 1.7)) return Math.min(y, deckY - 0.65);
+    // Keep the coarse backing clear below the lawns: at equal height its facets showed as pale patches.
+    if (lawns.some((r) => pointInPoly(x, z, r))) y -= 0.06;
     const [s, q] = local(x, z);
     if (s < apronEnd + 1 && s > -12 && Math.abs(q) < 3.5)
       return Math.min(y, floor(x, z) - 0.24);
@@ -183,9 +193,8 @@ export function southGarden(map: Skeleton, inland: Height) {
       o.castShadow = true;
       return o;
     };
-    for (const part of southPoolGroundParts(host, [
-      { ring: host.ring, holes: host.holes ?? [] },
-    ]))
+    const massing = frontMassing(host);
+    for (const part of southPoolGroundParts(host, massing.solids[0].polys.map(([ring, ...holes]) => ({ ring, holes }))))
       extrude(
         part.ring,
         part.holes,
@@ -194,15 +203,9 @@ export function southGarden(map: Skeleton, inland: Height) {
         plaster,
         "arcade-ground",
       );
-    for (const part of southPoolUpperParts(host))
-      extrude(
-        part.ring,
-        part.holes,
-        west + map.floorHeight,
-        map.floorHeight,
-        plaster,
-        "arcade-upper",
-      );
+    // Upper floors at the photographed heights, one block of roof behind each front.
+    add("arcade-upper", massingGeometry(massing.solids.slice(1), frontGround(host.id)), plaster).castShadow = true;
+    stage.add(southFronts(map), frontPlanting(map, inland));
     stage.userData.layoutOnly = true;
     addSouthPoolPassage(stage);
     const arcadeGroup = stage.getObjectByName(SOUTH_POOL_PASSAGE.id)!;
@@ -210,12 +213,8 @@ export function southGarden(map: Skeleton, inland: Height) {
       .getObjectByName(SOUTH_POOL_PASSAGE.id + "-apron")!
       .removeFromParent();
     arcadeGroup.position.y = Math.min(west, east) - 0.02;
-    // IMG_2978 shows an arched lawn opening above the open iron leaves.
-    const portal = arcadeGroup.getObjectByName(SOUTH_POOL_PASSAGE.id + "-arch-dali")!.clone();
-    const [gx, gz] = passageAt(L - SOUTH_POOL_PASSAGE.arch.thickness, 0);
-    portal.name = "lawn-arch";
-    portal.position.set(gx, east - west, gz);
-    arcadeGroup.add(portal);
+    // The lawn gate and its wide arch are part of the photographed front (./fronts.ts).
+    for (const o of arcadeGroup.children.filter((o) => o.name === SOUTH_POOL_PASSAGE.id + "-gate")) o.removeFromParent();
     const ground: Height = (x, z) => {
       const [s, q] = local(x, z);
       return s > L ? apron(s, q) : arcade(s);
@@ -304,6 +303,17 @@ export function southGarden(map: Skeleton, inland: Height) {
       surfaceGeometry([[lawns[0], south.deck], [lawns[1]]], lawnY, 0, 4),
       turf,
     );
+    // The lawns stop short of the north row, and nothing was drawn between there and the lanes behind: the view fell
+    // through to the far backdrop 3 m below. Fill it on the same survey ground, a little under the finished surfaces.
+    const under = clipping.difference([[HINTERLAND]], [[host.ring]]) as Vec2[][][];
+    add("south-hinterland", surfaceGeometry(under, (x, z) => backing(x, z, inland(x, z)), -0.05, 5),
+      new T.MeshStandardMaterial({ color: 0x87945b }));
+    add("north-row-terrace", surfaceGeometry([[frontPlan.northTerrace.outline as Vec2[]]], inland, 0.004, 4), flag);
+    const lanes = map.boundaryReference!.roads.filter((r) => HINTERLAND_LANES.includes(r.id ?? ""));
+    for (const lane of lanes) {
+      const strip = clipping.intersection([[outlineRing(lane.points, lane.width / 2)]], [[HINTERLAND]]) as Vec2[][][];
+      add(`lane-${lane.id}`, surfaceGeometry(strip, inland, 0.012, 5), new T.MeshStandardMaterial({ map: photoTexture("terracotta") }));
+    }
     add(
       "south-deck",
       surfaceGeometry([[south.deck, south.water]], () => deckY, 0, 0),
@@ -354,5 +364,6 @@ export function southGarden(map: Skeleton, inland: Height) {
     kit.group.position.y = deckY;
     group.add(kit.group);
   }
-  return { walk, floor, build, basin, backing, south };
+  // build() replaces the arcade house's block, so say where its floor is: the ramp's top.
+  return { walk, floor, build, basin, backing, south, host: { id: host.id, floor: west } };
 }

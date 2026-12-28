@@ -593,6 +593,41 @@
       "notes": "Built: data/raised_terraces.json, src/raised-terraces.ts, docs/RAISED_TERRACES.md. Stair placed by a camera fit of IMG_2204 against the pool ring (bearing checked in IMG_2206); about 2.3 m from the survey centre."
     },
     {
+      "id": "middle-pool-ground-levels",
+      "area": "middle-pool",
+      "priority": 1,
+      "kind": "levels",
+      "title": "Middle pool: ground levels against the laser survey, and the beds beside the south-west steps",
+      "photos": [
+        "IMG_2333.jpg",
+        "IMG_2711.jpg",
+        "IMG_2712.jpg",
+        "IMG_2245.jpg",
+        "IMG_2246.jpg"
+      ],
+      "build": "Compare every ground point at the middle pool with the 2020-21 laser survey and remove what the photos and the survey do not show: the pit south-east of the steps and the trough at the north patios. Put the oleander bed on the upper level north-west of the steps, build the walled hedge on the other side of the ramp, and lower the west planter to its photographed height.",
+      "avoid": "No change to house or pool footprints, lanes, the photographed flights or Walk. Rewrite only the middle pool's part of data/terrain.json.",
+      "accept": [
+        "Ground within 0.05 m of the smoothed survey outside photographed steps",
+        "Structure signed off by a reviewer subagent in Inspect"
+      ],
+      "features": [
+        "raised_terraces.json:middle-pool-oleander-bed",
+        "raised_terraces.json:middle-pool-sw-hedge-bed",
+        "raised_terraces.json:middle-pool-nw-hedge-bed",
+        "middle_pool_north.json:middle-pool-north-white-steps",
+        "raised_terraces.json:middle-pool-north-terrace",
+        "raised_terraces.json:middle-pool-curved-hedge-patio",
+        "middle_pool.json:middle-pool-west-planter",
+        "middle_pool_north.json:middle-pool-north-planter-cap"
+      ],
+      "dependsOn": [
+        "middle-pool-raised-patios"
+      ],
+      "status": "in-progress",
+      "owner": "Claude"
+    },
+    {
       "id": "middle-pool-raised-patios",
       "area": "middle-pool",
       "priority": 3,
@@ -1946,7 +1981,13 @@
       "status": "open",
       "features": [
         "building:6265201UF1366N_part5",
-        "elena_gated_entry.json:elena-gated-entry"
+        "elena_gated_entry.json:elena-gated-entry",
+        "elena_walkway.json:elena-walkway-floor",
+        "elena_walkway.json:elena-walkway-steps-ramp",
+        "elena_walkway.json:elena-walkway-wall-details",
+        "elena_walkway.json:elena-walkway-east-bay-doors",
+        "elena_walkway.json:elena-walkway-court-kerbs",
+        "elena_walkway.json:elena-walkway-court-beds"
       ],
       "issue": 146
     },
@@ -3857,7 +3898,7 @@
         "street:elena-south"
       ],
       "dependsOn": [],
-      "status": "open",
+      "status": "in-progress",
       "owner": null
     },
     {
@@ -4465,6 +4506,50 @@
       ],
       "dependsOn": [],
       "status": "open"
+    },
+    {
+      "id": "south-pool-fronts",
+      "area": "south-pool",
+      "priority": 1,
+      "kind": "facade",
+      "title": "South pool: photographed house fronts in Afterlight",
+      "photos": [
+        "IMG_2645.jpg",
+        "IMG_3033.jpg",
+        "IMG_3034.jpg",
+        "IMG_2642.jpg",
+        "IMG_2635.jpg",
+        "IMG_2349.jpg"
+      ],
+      "build": "Replace the generated doors, windows, balconies and roofs on the houses facing the south pool with the photographed ones: the arcade row, the row with the round turret, and the far row. Shapes are in data/south_pool_fronts.json; finish is in src/pilot/areas/L3. Remaining: an independent check against the full-size photos, then the fronts listed in gap:south-pool-unphotographed-fronts when photos arrive.",
+      "avoid": "No change to house footprints or pool rings. No glass barriers, no names on plaques.",
+      "accept": [
+        "A second agent compares views L3W, L3E, L3H, L3G and L3N with their photos",
+        "check_afterlight_walks.cjs south-pool joins passes"
+      ],
+      "features": [
+        "south_pool_fronts.json:west-sea-end",
+        "south_pool_fronts.json:west-grille-house",
+        "south_pool_fronts.json:west-arcade",
+        "south_pool_fronts.json:west-terrace-house",
+        "south_pool_fronts.json:west-timber-balcony",
+        "south_pool_fronts.json:west-north-end-balcony",
+        "south_pool_fronts.json:west-north-end",
+        "south_pool_fronts.json:east-picture-window",
+        "south_pool_fronts.json:east-paired-doors",
+        "south_pool_fronts.json:east-loggia",
+        "south_pool_fronts.json:east-north-end",
+        "south_pool_fronts.json:east-corner-side",
+        "south_pool_fronts.json:east-corner-sea",
+        "south_pool_fronts.json:north-single-door",
+        "south_pool_fronts.json:north-paired-doors",
+        "south_pool_fronts.json:north-long-balcony",
+        "south_pool_fronts.json:east-corner-terrace",
+        "south_pool_fronts.json:east-turret"
+      ],
+      "dependsOn": [],
+      "status": "in-progress",
+      "owner": "Claude"
     }
   ]
 }

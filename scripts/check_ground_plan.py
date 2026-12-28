@@ -158,8 +158,9 @@ for path in files:
                         pts.append((q, run)); run += 0.1
                     return [q for q, d in pts if lo <= d <= hi]
                 span = e.get('span', [0, math.inf])
+                assert 0 <= e.get('line', 0) < len(f['lines']), f'{name}: edge line'
                 assert len(span) == 2 and 0 <= span[0] < span[1], f'{name}: edge span'
-                lines = [offset(t, s * off) for l in f['lines'] for t in [trim(l, *span)] if len(t) > 1 for s in ({'left': [1], 'right': [-1], 'both': [1, -1]}[e.get('side', 'left')])]
+                lines = [offset(t, s * off) for l in ([f['lines'][e['line']]] if 'line' in e else f['lines']) for t in [trim(l, *span)] if len(t) > 1 for s in ({'left': [1], 'right': [-1], 'both': [1, -1]}[e.get('side', 'left')])]
             else:
                 n = len(f['outline'])
                 fr, to = e.get('from', 0), e.get('to', n)

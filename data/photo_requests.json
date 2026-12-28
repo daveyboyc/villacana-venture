@@ -924,6 +924,24 @@
       "why": "elena-south-east-beds: the two roof cameras disagree by 0.5 m on where the patio wall behind the hedge stands, which sets how deep the hedge bed is."
     },
     {
+      "id": "elena-north-portal-pier",
+      "area": "elena",
+      "at": [
+        -152.5,
+        40.9
+      ],
+      "look": [
+        -158.6,
+        28.0
+      ],
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-27",
+      "status": "open",
+      "ask": "At the red ramp mouth, look towards the north lawn gate. Take a level 1× photo with the lamp pier foot, bottom stair, three tile columns, west grille and gate in frame. Step one tile towards the timber doors and repeat at the same height.",
+      "why": "Issue #543. The pier masks more of the grille than in IMG_2974 and the step margin looks wide in IMG_2806. A paired view with a known offset can separate camera error from wall, planter and stair placement."
+    },
+    {
       "id": "elena-north-corner-square",
       "area": "elena",
       "at": [
@@ -994,6 +1012,42 @@
       "radius": 8,
       "since": "2026-11-24",
       "status": "open"
+    },
+    {
+      "id": "picasso-gatehouse-west-clearance",
+      "area": "picasso",
+      "ask": "From a safe public footway, photograph the Picasso entry by Juan Gris, including the white plinth, bollard, lowered arm and the end of the gatehouse island. Take eye-level views in both directions showing any pedestrian gaps, kerbs and signs. Stay out of the vehicle lanes.",
+      "why": "The aerial and IMG_3131 locate the corner but do not establish a public pedestrian route around this end of the island.",
+      "status": "open",
+      "at": [
+        -107.8,
+        -61.9
+      ],
+      "look": [
+        -104.95,
+        -62.87
+      ],
+      "priority": 2,
+      "radius": 6,
+      "since": "2026-12-28"
+    },
+    {
+      "id": "picasso-gatehouse-east-clearance",
+      "area": "picasso",
+      "ask": "From a safe public footway, photograph the Picasso exit by the long wall, including the exit post and the other end of the gatehouse island. Take eye-level views in both directions showing any pedestrian gaps, kerbs and signs. Stay out of the vehicle lanes.",
+      "why": "The aerial and IMG_3131 locate the corner but do not establish a public pedestrian route around this end of the island.",
+      "status": "open",
+      "at": [
+        -93.2,
+        -62
+      ],
+      "look": [
+        -95.21,
+        -64.22
+      ],
+      "priority": 2,
+      "radius": 6,
+      "since": "2026-12-28"
     },
     {
       "id": "picasso-car-park-north-entrance",
@@ -1432,6 +1486,52 @@
       "radius": 6,
       "since": "2026-12-24",
       "status": "open"
-    }
+    },
+    {
+      "id": "elena-walkway-east-bays",
+      "area": "elena",
+      "at": [
+        -157.9,
+        40.3
+      ],
+      "look": [
+        -157.4,
+        38.0
+      ],
+      "ask": "Inside the CALLE ELENA 18-36 walkway, stand between the two doorways nearest the lane and photograph each one straight on, floor to ceiling. Then one photo from the lane end looking along the walkway with the whole ceiling in frame. If you can, measure floor to ceiling with a tape.",
+      "why": "task elena-tunnel-structure-correction: the doors at the back of the two east bays are in no photo, and the ceiling height needs a check",
+      "priority": 1,
+      "radius": 3,
+      "since": "2026-12-25",
+      "status": "open"
+    },
+    {
+      "id": "elena-walkway-west-gates",
+      "area": "elena",
+      "at": [
+        -162.8,
+        43.1
+      ],
+      "look": [
+        -167.5,
+        45.7
+      ],
+      "ask": "From under the walkway's west arch, photograph the paired 36 / 34 gates and the paving in front of them. Then stand at the gates and photograph back to the arch. Measure from the arch to the gates with a tape, and the path side of the hedge kerbs from the arch.",
+      "why": "task elena-tunnel-structure-correction: how far the gates stand from the arch, and where the hedge beds end",
+      "priority": 2,
+      "radius": 3,
+      "since": "2026-12-25",
+      "status": "open"
+    },
+ {"id": "middle-pool-nw-gate-square", "area": "middle-pool", "at": [-140.4, 79.6], "look": [-137.2, 87.0], "ask": "Stand about 2 m outside the middle pool's north-west gate and look in through it, with both gate posts, the hedge wall on the right, the white steps and the pool in one frame. Then one from the pool deck looking straight back at the gate with both posts in view.", "why": "The gate, steps and hedge walls are placed from two photos and the aerial, good to about 0.7 m; a square-on pair would fix them to about 0.3 m.", "priority": 2, "radius": 6, "since": "2026-12-25", "status": "open"},
+ {"id": "middle-pool-north-path-ends", "area": "middle-pool", "at": [-119.6, 84.6], "look": [-128.0, 83.4], "ask": "From just inside the middle pool's east gate, look west along the stone path with the hedge and the end of the low white wall in frame. Then one over the hedge near the wall's east end, showing what is behind it.", "why": "The hedge's end by the east gate is hidden, and it is unclear whether there is a small curved patio or only lawn behind the hedge.", "priority": 2, "radius": 6, "since": "2026-12-25", "status": "open"},
+  {"id": "north-pool-gateway-patio-west", "area": "north-pool", "at": [-170.0, 25.0], "look": [-170.5, 30.0], "ask": "North pool, on the lawn in front of the hedges west of the Elena gateway: stand by the pool side of the grass and look at the house (south). One photo of the second gap in the hedge with its steps in the middle, one a few steps to the right showing where the white wall and hedge end, and one through the gap at the foot of the arched doors. Stand something of known height, such as a water bottle, on the bottom step.", "why": "The raised patio beside the gateway is built, but no photo shows how many steps this second opening has or how deep they are, how the patio ends on the west, or the foot of the doors.", "priority": 2, "radius": 6, "since": "2026-12-25", "status": "open"},
+    {"id": "north-pool-west-wall-end", "area": "north-pool", "at": [-188.0, 21.5], "look": [-190.89, 24.09], "ask": "From the public path by the tiled stair, look along the curved wall to its southern end. Take a reverse view from the two crowned doors. Keep the gate sign, hedge end, path junction and bottom of the wall in both pictures. Include a height reference.", "why": "IMG_2206 shows flowers over the wall but hides the foot and the junction with the next garden. Two reviews left this connection unresolved.", "priority": 2, "radius": 5, "since": "2026-12-27", "status": "open"},
+    {"id": "north-pool-gate-hedge-forks", "area": "north-pool", "at": [-160.99, 26.55], "look": [-161.81, 27.13], "ask": "At the curved white planter beside the North Pool gate, photograph the bottom of the clipped hedge at knee height from the path. Include the soil, white lip, trunk bases and first forks. Repeat from the stair looking along the same stems toward the gate.", "why": "IMG_3170 shows short forks from the lawn. The path-side bark, branch angles and depth behind the rim are obscured. Two proposed openings exposed straight stems inconsistent with that view.", "priority": 2, "radius": 3, "since": "2026-12-28", "status": "open"},
+    {"id": "north-pool-east-shower-foot", "area": "north-pool", "at": [-168.45, 18.95], "look": [-170.89, 22.32], "ask": "From the east lawn by the hatch, frame the entire shower shaft through the glass and include its foot, the nearest panel clamps, the vented pump cover and coping. Move several metres towards the entrance and repeat with the same landmarks visible.", "why": "The two roof images share a station. The recorded shower point intersects the cover and the alternative flange position is unverified.", "priority": 2, "radius": 4, "since": "2026-12-27", "status": "open"},
+    {"id": "south-pool-east-row-square-on", "area": "south-pool", "at": [-88.5, 187.0], "look": [-79.5, 181.0], "ask": "South pool, on the pool deck, facing the houses on the sea side of the lawn (the row with white columns upstairs). Three photos square on, a few steps apart, with the ground floor and the hedge foot in view.", "why": "Climbers and the hedge hide the ground-floor doors under the columns, and all the photos of this row are taken at a flat angle.", "priority": 2, "radius": 6, "since": "2026-12-26", "status": "open"},
+    {"id": "south-pool-corner-terrace", "area": "south-pool", "at": [-76.5, 193.5], "look": [-73.0, 187.5], "ask": "South pool, on the lawn between the big cactus and the round tower. One photo of the corner behind the cactus, one of the outside stair, and one of the tower from close by with the ground in view.", "why": "The cactus hides the ground-floor opening and the foot of the stair, and the terrace depth is estimated.", "priority": 2, "radius": 6, "since": "2026-12-26", "status": "open"},
+    {"id": "south-pool-west-row-sea-end", "area": "south-pool", "at": [-86.0, 207.5], "look": [-91.5, 208.5], "ask": "South pool, on the lawn at the sea end of the arcade row. One photo facing the one-storey part with the pointed finials, one along its side wall, and one of the end of the house facing the paseo.", "why": "The one-storey part is not on the cadastral map. Its depth, its side door and the end wall have not been photographed from close by.", "priority": 2, "radius": 6, "since": "2026-12-26", "status": "open"},
+    {"id": "south-pool-north-row-square-on", "area": "south-pool", "at": [-96.0, 172.0], "look": [-104.0, 165.0], "ask": "South pool, at the far end of the lawn from the sea, facing the houses there. Two or three photos square on, with the ground-floor doors in view, and one towards each end.", "why": "This row has only been photographed from 45 m away through the pool fence.", "priority": 2, "radius": 6, "since": "2026-12-26", "status": "open"}
   ]
 }

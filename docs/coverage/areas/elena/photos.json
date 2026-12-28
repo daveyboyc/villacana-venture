@@ -1,0 +1,2468 @@
+[
+ {
+  "number": 1,
+  "file": "public/photos-ref/ELENA-ROOF-2026-11-17.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "f31e36605b2dfcc72b0fac7ffc3a7c9e1fdc5c6cce8abde166401c981d561d00",
+  "camera": {
+   "x": -156.402,
+   "y": 8.784,
+   "z": 51.476,
+   "yaw": 173.098,
+   "pitch": -24.333,
+   "roll": 1.974,
+   "f": 1165.897
+  },
+  "kind": "solved",
+  "viewpoint": "roof",
+  "visible": "Roof by Elena: morning view down Elena south and the junction lawns to the middle pool",
+  "reviewedTag": true
+ },
+ {
+  "number": 2,
+  "file": "public/photos-ref/IMG_2358.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "7042a789b021862cac772cd1df8f20a321f267cbb7074af654f42dbcf6a91c4a",
+  "camera": {
+   "x": -156.741,
+   "y": 8.77,
+   "z": 51.871,
+   "yaw": 147.343,
+   "pitch": -42.1,
+   "roll": -1.979,
+   "f": 1251.863
+  },
+  "kind": "solved",
+  "viewpoint": "roof",
+  "visible": "Roof by Elena: looking down on Elena south and the junction lawns",
+  "reviewedTag": true
+ },
+ {
+  "number": 3,
+  "file": "public/photos-ref/IMG_2367.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "36e8af206e0eea16b4fa99a4b80d27711a530e7c74bf3a66e6463c6814339665",
+  "camera": {
+   "x": -152.7,
+   "z": 47.9,
+   "heading": 170,
+   "accuracy": 3.9,
+   "altitude": 11.6,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "roof",
+  "visible": "Roof by Elena: looking south over the Cervantes/Elena junction",
+  "reviewedTag": true
+ },
+ {
+  "number": 4,
+  "file": "public/photos-ref/IMG_2330.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "fb967e35e84c63d8934bfe25cf48753c0d9117cd9d9278b97b25ace7c96407ec",
+  "camera": {
+   "x": -152.2,
+   "z": 56.6,
+   "heading": 169,
+   "accuracy": 3.4,
+   "altitude": 6.3,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena south from the junction, towards the middle pool",
+  "reviewedTag": true
+ },
+ {
+  "number": 5,
+  "file": "public/photos-ref/IMG_2201.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "d9eef823d34aab87f9768765fbb04878b327ffc81670e15c4bd495e08bd7fe27",
+  "camera": {
+   "x": -148.5,
+   "z": 46.4,
+   "heading": 328,
+   "accuracy": 3.5,
+   "altitude": 7.1,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: lane with window grilles and beds",
+  "reviewedTag": true
+ },
+ {
+  "number": 6,
+  "file": "public/photos-ref/IMG_2199.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "75037519d2cca4df82aed4a130ed530b02800c2edd9cad403adbb8c8aac7c896",
+  "camera": {
+   "x": -147.0,
+   "z": 48.2,
+   "heading": 359,
+   "accuracy": 3.4,
+   "altitude": 6.7,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: planting bed with pollarded tree and a garden door",
+  "reviewedTag": true
+ },
+ {
+  "number": 7,
+  "file": "public/photos-ref/IMG_2363.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "9409e8377a42d2dd505bd39b294da79eacecc7cc3ddd413635e419221a668081",
+  "camera": {
+   "x": -155.9,
+   "z": 33.1,
+   "heading": 343,
+   "accuracy": 4.7,
+   "altitude": 11.6,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "roof",
+  "visible": "Roof by Elena: looking down the lane to the north pool lawn gate",
+  "reviewedTag": true
+ },
+ {
+  "number": 8,
+  "file": "public/photos-ref/IMG_2366.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "ecef437153f7fff1120bb366d1899f81d6a4056068cb2b89d1e160de05c65c39",
+  "camera": {
+   "x": -152.2,
+   "z": 47.6,
+   "heading": 75,
+   "accuracy": 3.9,
+   "altitude": 11.9,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "roof",
+  "visible": "Roof by Elena: patios east of the Elena beds",
+  "reviewedTag": true
+ },
+ {
+  "number": 9,
+  "file": "public/photos-ref/IMG_2200.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "ebd7aadd8b808f356f04a43d784584a873ffab1293095b0efb3d839264e89466",
+  "camera": {
+   "x": -147.2,
+   "z": 47.6,
+   "heading": 346,
+   "accuracy": 3.5,
+   "altitude": 6.9,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: lane beside hedged beds and pollarded trees",
+  "reviewedTag": true
+ },
+ {
+  "number": 10,
+  "file": "public/photos-ref/IMG_2690.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "264bcbe620cf1a417f535463d5387eb0349196dbfbd3bcb5afb107042c90b391",
+  "camera": {
+   "x": -155.776,
+   "y": 2.467,
+   "z": 39.53,
+   "yaw": 231.925,
+   "pitch": -16.168,
+   "roll": 1.13,
+   "f": 1202.26
+  },
+  "kind": "solved",
+  "viewpoint": "ground",
+  "visible": "Elena covered walkway looking WSW to the paired iron gates",
+  "reviewedTag": true
+ },
+ {
+  "number": 11,
+  "file": "public/photos-ref/IMG_2197.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "ecbda642fb4610791be154bb1713b74e6b4bcc1e0f01949c50712b1420958ca6",
+  "camera": {
+   "x": -149.2,
+   "z": 52.3,
+   "heading": 58,
+   "accuracy": 3.5,
+   "altitude": 6.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: tiled lane between planted beds",
+  "reviewedTag": true
+ },
+ {
+  "number": 12,
+  "file": "public/photos-ref/IMG_2202.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "de7ff7c674a5e1fa69f66579c02469bf5f2914926833a756373876a53f48238b",
+  "camera": {
+   "x": -154.9,
+   "z": 35.3,
+   "heading": 245,
+   "accuracy": 5.3,
+   "altitude": 6.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena covered passage looking toward the private iron gates numbered 36/34",
+  "reviewedTag": true
+ },
+ {
+  "number": 13,
+  "file": "public/photos-ref/IMG_2255.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "4d2a7ca1a7d383e0739cdecadb6baab4c3ae734d448e04d8a044f36b4693d39b",
+  "camera": {
+   "x": -155.792,
+   "y": 2.499,
+   "z": 39.37,
+   "yaw": 247.29,
+   "pitch": -11.23,
+   "roll": -0.879,
+   "f": 1191.538
+  },
+  "kind": "solved",
+  "viewpoint": "ground",
+  "visible": "Covered arched passage on Elena north, patterned tiles",
+  "reviewedTag": true
+ },
+ {
+  "number": 14,
+  "file": "public/photos-ref/IMG_2514.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "aa76aa4baf1cb33eb6396dc9d2ab57596d6883778935e0db56cc6c8219f123b1",
+  "camera": {
+   "x": -148.7,
+   "z": 52.3,
+   "heading": 15,
+   "accuracy": 2.5,
+   "altitude": 8.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena north lane foot: hedged planting bed, red drain grating and aggregate margin",
+  "reviewedTag": true
+ },
+ {
+  "number": 15,
+  "file": "public/photos-ref/IMG_2521.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "e27c459d5fdcdc90d267328461319559f948d730f5a06ddfd8db8ec53ae64e8a",
+  "camera": {
+   "x": -155.4,
+   "z": 38.3,
+   "heading": 238,
+   "accuracy": 2.7,
+   "altitude": 7.2,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena covered walkway: round arch to the 36/34 gates, potted shrubs",
+  "reviewedTag": true
+ },
+ {
+  "number": 16,
+  "file": "public/photos-ref/IMG_2686.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "267e3bbe2473a98bf9fdae716a434831934d2f9b8863df341eb425ffaf2d7f3c",
+  "camera": {
+   "x": -145.5,
+   "z": 51.0,
+   "heading": 331,
+   "accuracy": 2.5,
+   "altitude": 8.1,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north from the Cervantes junction: hedged beds and white walls",
+  "reviewedTag": true
+ },
+ {
+  "number": 17,
+  "file": "public/photos-ref/IMG_2519.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "3686f5ec5ec2726cd88933f358d9b1f8c1585c5136da0150b04ad1f535d15261",
+  "camera": {
+   "x": -154.713,
+   "y": 2.163,
+   "z": 39.248,
+   "yaw": 246.785,
+   "pitch": -20.676,
+   "roll": 1.282,
+   "f": 1204.957
+  },
+  "kind": "solved",
+  "viewpoint": "ground",
+  "visible": "Elena covered walkway looking west to the arch and the 36/34 gates",
+  "reviewedTag": true
+ },
+ {
+  "number": 18,
+  "file": "public/photos-ref/IMG_2520.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "a75b85cb4f29548ca4af371623f00f5360c0efc12bb318095797b27edb60beef",
+  "camera": {
+   "x": -156.988,
+   "y": 2.618,
+   "z": 40.059,
+   "yaw": 243.691,
+   "pitch": -17.515,
+   "roll": 0.588,
+   "f": 1202.194
+  },
+  "kind": "solved",
+  "viewpoint": "ground",
+  "visible": "Elena covered walkway: patterned tile floor with pebble mosaic panel",
+  "reviewedTag": true
+ },
+ {
+  "number": 19,
+  "file": "public/photos-ref/IMG_2198.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "2e8c79079ec658d69b637f6f490c72e7c3355b6318db732a0b4def6079a2d5b7",
+  "camera": {
+   "x": -145.5,
+   "z": 49.8,
+   "heading": 328,
+   "accuracy": 3.3,
+   "altitude": 6.7,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: lane with low white bed walls and a spreading magnolia",
+  "reviewedTag": true
+ },
+ {
+  "number": 20,
+  "file": "public/photos-ref/IMG_2203.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "518bdd1778422c5961cf15c5a07acc185720d10c980bd1bcb8639164520e239a",
+  "camera": {
+   "x": -159.825,
+   "y": 2.704,
+   "z": 42.404,
+   "yaw": 56.68,
+   "pitch": -10.32,
+   "roll": -0.423,
+   "f": 1201.303
+  },
+  "kind": "solved",
+  "viewpoint": "ground",
+  "visible": "Covered passage looking out onto Calle Elena and its planted bed",
+  "reviewedTag": true
+ },
+ {
+  "number": 21,
+  "file": "public/photos-ref/IMG_2689.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "64461abfebf01f9622716041ab7ee403233a11a07c13452e18732d844d01b83b",
+  "camera": {
+   "x": -153.755,
+   "y": 2.235,
+   "z": 39.343,
+   "yaw": 286.671,
+   "pitch": -19.77,
+   "roll": 0.52,
+   "f": 1201.513
+  },
+  "kind": "solved",
+  "viewpoint": "ground",
+  "visible": "Calle Elena covered passage: steps and studded ramp under the sign Calle Elena 18-36",
+  "reviewedTag": true
+ },
+ {
+  "number": 22,
+  "file": "public/photos-ref/IMG_2518.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "62de59d893c88b23cbc9da8f22808cdf609a3b2ea0456745fa3b03b6e438bc82",
+  "camera": {
+   "x": -153.639,
+   "y": 2.216,
+   "z": 39.397,
+   "yaw": 285.136,
+   "pitch": -18.64,
+   "roll": 3.338,
+   "f": 1201.059
+  },
+  "kind": "solved",
+  "viewpoint": "ground",
+  "visible": "Elena covered walkway east portal: CALLE ELENA 18 36 plaque, two steps and ramp",
+  "reviewedTag": true
+ },
+ {
+  "number": 23,
+  "file": "public/photos-ref/IMG_2807.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "7ac2eb143bfdb442bd7d27929a56e446d009626c8fcde5fbe2a66d5e311ead3e",
+  "camera": {
+   "x": -151.5,
+   "z": 38.7,
+   "heading": 287,
+   "accuracy": 2.3,
+   "altitude": 7.7,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "CALLE ELENA 18 36 walkway mouth: steps, red ramp, CASA WILKES sign and hatch",
+  "reviewedTag": true
+ },
+ {
+  "number": 24,
+  "file": "public/photos-ref/IMG_2811.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "0dcadb9ea5845f1e6f1b328469e1b3b3eca610d83423d0c7c17bfef400bbe402",
+  "camera": {
+   "x": -154.0,
+   "z": 38.3,
+   "heading": 235,
+   "accuracy": 2.2,
+   "altitude": 10.0,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "West end of the Calle Elena 18 36 walkway looking through to the twin iron gates",
+  "reviewedTag": true
+ },
+ {
+  "number": 25,
+  "file": "public/photos-ref/IMG_2812.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "4223933bee5e9129b68160f710d69158ee5719607d6a2461b624ed848c97e1ac",
+  "camera": {
+   "x": -153.7,
+   "z": 38.3,
+   "heading": 237,
+   "accuracy": 2.2,
+   "altitude": 8.9,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena 18 36 covered walkway: barred window, potted shrubs and far gates",
+  "reviewedTag": true
+ },
+ {
+  "number": 26,
+  "file": "public/photos-ref/IMG_2196.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "6e4046ac753887691d35d768a280ebb1edd85f2707840a8a5c7e421087b27de3",
+  "camera": {
+   "x": -152.2,
+   "z": 59.1,
+   "heading": 342,
+   "accuracy": 3.0,
+   "altitude": 6.7,
+   "trust": "checked against photo content"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena junction: private brown door up tiled steps, bougainvillea",
+  "reviewedTag": true
+ },
+ {
+  "number": 27,
+  "file": "public/photos-ref/IMG_2286.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "8f2a6e3b81329a5b56fb869d0be5f51030dddf9d1c531dd507bb7bdee475eef7",
+  "camera": {
+   "x": -151.0,
+   "z": 56.2,
+   "heading": 245,
+   "accuracy": 1.5,
+   "trust": "checked against photo content"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena junction: side-by-side ramp and steps",
+  "reviewedTag": true
+ },
+ {
+  "number": 28,
+  "file": "public/photos-ref/IMG_2287.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "139ec55ca381a405733232cc9157fdc2e15df1c32a0a2fe8b3a4bc100e38b5a2",
+  "camera": {
+   "x": -152.2,
+   "z": 59.1,
+   "heading": 343,
+   "accuracy": 3.0,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena junction: private doorway and planting",
+  "reviewedTag": true
+ },
+ {
+  "number": 29,
+  "file": "public/photos-ref/IMG_2974.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "06be26dc463fec582ed19e62c16e86eaa637af7d00305bfe608ead946efc5a0b",
+  "camera": {
+   "x": -154.115,
+   "y": 2.172,
+   "z": 39.102,
+   "yaw": 323.592,
+   "pitch": -11.624,
+   "roll": -1.024,
+   "f": 1201.718
+  },
+  "kind": "solved",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north from walkway mouth looking north-north-west to north pool gate",
+  "reviewedTag": true
+ },
+ {
+  "number": 30,
+  "file": "public/photos-ref/IMG_2456.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "a8027bd275db45d9aa77568a41153ca339d57dd27b3400c9325851294692912b",
+  "camera": {
+   "x": -152.7,
+   "z": 46.7,
+   "heading": 43,
+   "accuracy": 19.8,
+   "altitude": 8.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena covered walkway: looking out through an arch to a courtyard with magnolia",
+  "reviewedTag": true
+ },
+ {
+  "number": 31,
+  "file": "public/photos-ref/IMG_2459.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "4348c7ed3aa30fd839f0f11f94f066f209cee6e675b24f08a1ea8aedbc1ff58c",
+  "camera": {
+   "x": -153.772,
+   "y": 2.197,
+   "z": 38.525,
+   "yaw": 243.81,
+   "pitch": -28.237,
+   "roll": 3.033,
+   "f": 1202.477
+  },
+  "kind": "solved",
+  "viewpoint": "ground",
+  "visible": "Elena covered walkway: three white steps beside a red studded ramp, azulejo floor, far arch",
+  "reviewedTag": true
+ },
+ {
+  "number": 32,
+  "file": "public/photos-ref/IMG_2365.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "e5f463fef7e01cbd0d240bd58408a29eb2095c2b117cba30cbd089e2880ed2eb",
+  "camera": {
+   "x": -152.5,
+   "z": 38.3,
+   "heading": 148,
+   "accuracy": 4.3,
+   "altitude": 13.1,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "roof",
+  "visible": "Roof by Elena: looking down on the Elena north lane and its planted bed",
+  "reviewedTag": true
+ },
+ {
+  "number": 33,
+  "file": "public/photos-ref/IMG_2806.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "dfbc1ef7f4e96816e5931bfa87564f8d7b61bb883511fa14441cf854fff67109",
+  "camera": {
+   "x": -152.946,
+   "y": 2.015,
+   "z": 40.366,
+   "yaw": 309.636,
+   "pitch": -12.612,
+   "roll": -2.087,
+   "f": 1201.537
+  },
+  "kind": "solved",
+  "viewpoint": "ground",
+  "visible": "CALLE ELENA 18 36 plaque at the covered walkway mouth",
+  "reviewedTag": true
+ },
+ {
+  "number": 34,
+  "file": "public/photos-ref/IMG_2808.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "09ca4b36fbd9ac52d0926ad81b23564e10f351e411897ce43b6b68b1b83dccbc",
+  "camera": {
+   "x": -153.0,
+   "z": 37.4,
+   "heading": 239,
+   "accuracy": 2.3,
+   "altitude": 7.7,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Inside the Calle Elena 18 36 covered walkway: patterned floor and far gates",
+  "reviewedTag": true
+ },
+ {
+  "number": 35,
+  "file": "public/photos-ref/IMG_2971.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "9de62b61c8062ab3eb49cad3a89c8fbc90aca8f51bd769430eca56fa4e8ecf94",
+  "camera": {
+   "x": -147.0,
+   "z": 47.6,
+   "heading": 305,
+   "accuracy": 3.3,
+   "altitude": 7.7,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: west house facades with projecting barred windows and balconies",
+  "reviewedTag": true
+ },
+ {
+  "number": 36,
+  "file": "public/photos-ref/IMG_2969.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "1cb2d40681dd2b3f044ef9b032c4cde67714e2140cfc5d177e19a0ca7cdb7eeb",
+  "camera": {
+   "x": -146.5,
+   "z": 49.2,
+   "heading": 280,
+   "accuracy": 3.4,
+   "altitude": 6.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Old trained climber on a white wall with a stone shelf, Calle Elena",
+  "reviewedTag": true
+ },
+ {
+  "number": 37,
+  "file": "public/photos-ref/IMG_2538.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "9c242291928abf891b519a5d98fc54a09d4df3dd164a20501c1c146ab9a75f92",
+  "camera": {
+   "x": -159.545,
+   "y": 2.706,
+   "z": 42.72,
+   "yaw": 45.416,
+   "pitch": -18.636,
+   "roll": -2.282,
+   "f": 1203.005
+  },
+  "kind": "solved",
+  "viewpoint": "ground",
+  "visible": "Elena covered walkway looking out of its east portal to the lane, plaque CALLE ELENA 18 36",
+  "reviewedTag": true
+ },
+ {
+  "number": 38,
+  "file": "public/photos-ref/IMG_2361.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "1bbf2e340ad7a14181c269099a134d2d0a0a25b8bd074cca697d0f661802b8d2",
+  "camera": {
+   "x": -161.7,
+   "z": 42.1,
+   "heading": 236,
+   "accuracy": 4.6,
+   "altitude": 9.2,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "roof",
+  "visible": "Roof by Elena: looking down into a gated tiled entry",
+  "reviewedTag": true
+ },
+ {
+  "number": 39,
+  "file": "public/photos-ref/IMG_2362.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "9f2530873c1d1b96cb4f8ffeec9e23ffc7c9d9d7deef0cf4c2bb8474fd65a312",
+  "camera": {
+   "x": -155.2,
+   "z": 36.5,
+   "heading": 107,
+   "accuracy": 4.7,
+   "altitude": 10.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "roof",
+  "visible": "Roof by Elena: looking east-south-east over the terraces to the sea",
+  "reviewedTag": true
+ },
+ {
+  "number": 40,
+  "file": "public/photos-ref/IMG_2364.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "5ab27d0c882b6e48d88512c654374733297128e4dc13566ca0c12139c1564bb1",
+  "camera": {
+   "x": -156.2,
+   "z": 33.4,
+   "heading": 137,
+   "accuracy": 4.7,
+   "altitude": 11.6,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "roof",
+  "visible": "Roof by Elena: barrel-tile lean-to over a magnolia bed",
+  "reviewedTag": true
+ },
+ {
+  "number": 41,
+  "file": "public/photos-ref/IMG_2537.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "8cbcca4dada3b236cc5d51e92377f0c44c66694f7511f3cdab73ae2a7c0a1299",
+  "camera": {
+   "x": -158.968,
+   "y": 2.815,
+   "z": 44.087,
+   "yaw": 330.005,
+   "pitch": -24.655,
+   "roll": 1.402,
+   "f": 1201.434
+  },
+  "kind": "solved",
+  "viewpoint": "ground",
+  "visible": "House entrance porch with arched door numbered 22 and patterned tile floor",
+  "reviewedTag": true
+ },
+ {
+  "number": 42,
+  "file": "public/photos-ref/IMG_2691.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "afeb66160e511de76e671073c1efb4aeb8bb2147833e0f5c69d627f8bdeb570e",
+  "camera": {
+   "x": -155.4,
+   "z": 37.4,
+   "heading": 205,
+   "accuracy": 2.3,
+   "altitude": 8.6,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Brown double door with warning sign in the Elena covered walkway",
+  "reviewedTag": true
+ },
+ {
+  "number": 43,
+  "file": "public/photos-ref/IMG_2809.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "2511154a44f3efb718c22130fb05de2f0c04640259a30a08c7b25c71a4865599",
+  "camera": {
+   "x": -153.7,
+   "z": 37.7,
+   "heading": 235,
+   "accuracy": 2.3,
+   "altitude": 8.0,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena 18 36 covered walkway: pebble mat, hanging lantern and far arch",
+  "reviewedTag": true
+ },
+ {
+  "number": 44,
+  "file": "public/photos-ref/IMG_2810.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "cc6fbd61a2b8d520c7c4e1c82ddb6a479a27f507d8e92b1356cac3e59819e3bb",
+  "camera": {
+   "x": -154.0,
+   "z": 38.3,
+   "heading": 233,
+   "accuracy": 2.2,
+   "altitude": 10.0,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Inside the Elena covered walkway: pebble mosaic and inserts",
+  "reviewedTag": true
+ },
+ {
+  "number": 45,
+  "file": "public/photos-ref/IMG_2975.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "54790aea40143761c4ad0ea883e2e8e94733e8d77f2ed34bb4a7731ff4d1ea3d",
+  "camera": {
+   "x": -153.5,
+   "z": 39.6,
+   "heading": 238,
+   "accuracy": 3.1,
+   "altitude": 8.9,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Inside the Calle Elena 18 36 covered walkway looking toward the twin iron gates",
+  "reviewedTag": true
+ },
+ {
+  "number": 46,
+  "file": "public/photos-ref/IMG_2256.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "26313d0bb35ec30ec2cc1ae38c39d8f4e7f88ded0ed4a376d336e5daad5ff90e",
+  "camera": {
+   "x": -153.0,
+   "z": 40.8,
+   "heading": 237,
+   "accuracy": 3.0,
+   "altitude": 7.3,
+   "trust": "checked against photo content"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Covered passage opening through an arch to a garden gate",
+  "reviewedTag": true
+ },
+ {
+  "number": 47,
+  "file": "public/photos-ref/IMG_2461.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "934535610a2efe485e6aa7d8cfd47749cdb9dac7ed8e0ca6f2a428a00e548791",
+  "camera": {
+   "x": -150.0,
+   "z": 44.5,
+   "heading": 210,
+   "accuracy": 2.7,
+   "altitude": 7.4,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Window grille detail: twisted iron bars and louvre shutters with red tile sill",
+  "reviewedTag": true
+ },
+ {
+  "number": 48,
+  "file": "public/photos-ref/IMG_2522.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "2308154d7030384e5fc6c9e10a51a064813a319f1fe8b3d7ef707eafb86f92e3",
+  "camera": {
+   "x": -156.9,
+   "z": 43.6,
+   "heading": 141,
+   "accuracy": 3.2,
+   "altitude": 7.2,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Brown timber house door with green iron grille",
+  "reviewedTag": true
+ },
+ {
+  "number": 49,
+  "file": "public/photos-ref/IMG_2692.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "b3461f1a897a81f8dcb5fea08d03fb083a6433a0968970f61fcb9fd5f9bbcf04",
+  "camera": {
+   "x": -157.2,
+   "z": 35.3,
+   "heading": 158,
+   "accuracy": 2.5,
+   "altitude": 8.7,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Arched brown entrance door with iron grille and doormat",
+  "reviewedTag": true
+ },
+ {
+  "number": 50,
+  "file": "public/photos-ref/IMG_2813.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "cd01da4194907ec1f9a264a8cc714a0904fa7413c71b3fe320504ecde9cea857",
+  "camera": {
+   "x": -153.5,
+   "z": 38.7,
+   "heading": 166,
+   "accuracy": 2.5,
+   "altitude": 7.9,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Brown door with iron grille and doormat, close view",
+  "reviewedTag": true
+ },
+ {
+  "number": 51,
+  "file": "public/photos-ref/IMG_2970.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "de4539e4b24bfeb4bceea4d96238c5e0936e2f70f0f96094ca6e6fe09c431c3e",
+  "camera": {
+   "x": -146.2,
+   "z": 48.2,
+   "heading": 280,
+   "accuracy": 3.3,
+   "altitude": 7.3,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: projecting barred window with moulded cornice on west facade",
+  "reviewedTag": true
+ },
+ {
+  "number": 52,
+  "file": "public/photos-ref/IMG_2253.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "6aa501046ac6335272a6c2c96293d3dd3b90bfa70b0d8d390d4454b297957954",
+  "camera": {
+   "x": -153.2,
+   "z": 55.7,
+   "heading": 141,
+   "accuracy": 2.1,
+   "altitude": 6.7,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena south: tiled lane beside a lawn",
+  "reviewedTag": true
+ },
+ {
+  "number": 53,
+  "file": "public/photos-ref/IMG_2254.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "2dba9e7fd6dfd0dcb6b86cec1b21e36320c6720718c36e864e577c867a753dfd",
+  "camera": {
+   "x": -155.4,
+   "z": 39.0,
+   "heading": 284,
+   "accuracy": 2.0,
+   "altitude": 8.2,
+   "trust": "checked against photo content"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Plaque reading CALLE ELENA 18-30",
+  "reviewedTag": true
+ },
+ {
+  "number": 54,
+  "file": "public/photos-ref/IMG_2457.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "a105f6f83bea584ca865b6e03c478d996cf5d540c5117bea34c936224f932eb4",
+  "camera": {
+   "x": -152.7,
+   "z": 46.7,
+   "heading": 331,
+   "accuracy": 19.8,
+   "altitude": 8.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Pebble mosaic panel in the terracotta floor of the Elena walkway",
+  "reviewedTag": true
+ },
+ {
+  "number": 55,
+  "file": "public/photos-ref/IMG_2523.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "8d9f27b144919aa638406b27cdb2a3424b9c412f79be1e2134b85a074c7e33e8",
+  "camera": {
+   "x": -156.7,
+   "z": 45.8,
+   "heading": 147,
+   "accuracy": 3.5,
+   "altitude": 6.7,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Doormat with blue-and-white lion tile border on terracotta threshold",
+  "reviewedTag": true
+ },
+ {
+  "number": 56,
+  "file": "public/photos-ref/IMG_2682.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "bb892c61bd389b65d60ab59cd0222d61f4d93c26b89b510010a4893951fab8bb",
+  "camera": {
+   "x": -139.0,
+   "z": 80.1,
+   "heading": 334,
+   "accuracy": 2.6,
+   "altitude": 7.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena south lane looking NNW with door steps and barred gate",
+  "reviewedTag": true
+ },
+ {
+  "number": 57,
+  "file": "public/photos-ref/IMG_2685.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "ae0b699ebeed1798921c040278bc81728cb883464d8fa5f838a7db890159328b",
+  "camera": {
+   "x": -146.7,
+   "z": 67.4,
+   "heading": 334,
+   "accuracy": 2.7,
+   "altitude": 7.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena looking north: barred wall frontage and lawn bed",
+  "reviewedTag": true
+ },
+ {
+  "number": 58,
+  "file": "public/photos-ref/IMG_2458.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "df22f357aca55664e40af11218c925161b0ab2fa1ca82583676a5d4c407f1fd6",
+  "camera": {
+   "x": -152.7,
+   "z": 46.7,
+   "heading": 59,
+   "accuracy": 14.0,
+   "altitude": 8.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Courtyard garden bed with magnolia and arched brown door beside the Elena walkway",
+  "reviewedTag": true
+ },
+ {
+  "number": 59,
+  "file": "public/photos-ref/IMG_2506.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "20447bb6ad62194798dff4fa9dc376d91222e5a874fcaee5d39289c9149dc308",
+  "camera": {
+   "x": -138.8,
+   "z": 78.5,
+   "heading": 331,
+   "accuracy": 2.6,
+   "altitude": 5.2,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena south lane: terracotta tiles past doors with red-tread steps",
+  "reviewedTag": true
+ },
+ {
+  "number": 60,
+  "file": "public/photos-ref/IMG_2510.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "420d986a1c399328e209bf89aaa500878f641ee744a61beb9bcf87c695432234",
+  "camera": {
+   "x": -149.7,
+   "z": 65.2,
+   "heading": 335,
+   "accuracy": 2.6,
+   "altitude": 6.9,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena lane: green iron-barred wall and gate beside a hedged garden",
+  "reviewedTag": true
+ },
+ {
+  "number": 61,
+  "file": "public/photos-ref/IMG_2511.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "090eddc9d3a3f9a93e0ec4cf95da18d963954d81b187e54eb1ab068ae7c977d7",
+  "camera": {
+   "x": -151.5,
+   "z": 62.8,
+   "heading": 307,
+   "accuracy": 2.6,
+   "altitude": 7.6,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena/Cervantes junction: steps beside the ramp, lawn with manhole cover",
+  "reviewedTag": true
+ },
+ {
+  "number": 62,
+  "file": "public/photos-ref/IMG_2515.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "324adb6d871a8e696b5b45da7a9f30b1ce2448b607500eb4f351ef728fa2c964",
+  "camera": {
+   "x": -147.0,
+   "z": 48.2,
+   "heading": 330,
+   "accuracy": 2.5,
+   "altitude": 8.7,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena north lane: tiled path between hedged beds towards the arched gateway",
+  "reviewedTag": true
+ },
+ {
+  "number": 63,
+  "file": "public/photos-ref/IMG_2516.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "46032d1204f7ff3180579628d63cb604468bd408c46703a5fa32ac4115857681",
+  "camera": {
+   "x": -150.7,
+   "z": 44.2,
+   "heading": 331,
+   "accuracy": 2.5,
+   "altitude": 8.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena north lane closer to the gateway: hedged beds, bars and lantern",
+  "reviewedTag": true
+ },
+ {
+  "number": 64,
+  "file": "public/photos-ref/IMG_2517.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "74333dd6c90c87484d03b1bb94b36607fe8ff8bf24d151db929ed0e64e8c36fd",
+  "camera": {
+   "x": -153.5,
+   "z": 38.7,
+   "heading": 307,
+   "accuracy": 2.5,
+   "altitude": 7.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena covered walkway east portal: plaque, steps and red ribbed ramp",
+  "reviewedTag": true
+ },
+ {
+  "number": 65,
+  "file": "public/photos-ref/IMG_2683.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "648529063d27342e0ca1b5dc2789f24fb018a5970dc50ff2d1127259c81e5dd3",
+  "camera": {
+   "x": -141.0,
+   "z": 72.0,
+   "heading": 303,
+   "accuracy": 2.6,
+   "altitude": 7.3,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena south: lawn with clipped trees beside the lane, bougainvillea houses",
+  "reviewedTag": true
+ },
+ {
+  "number": 66,
+  "file": "public/photos-ref/IMG_2684.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "d72dce8473ea02e650a5a855e40c1a2bfae5790a033a6b96c619947c3033fbc0",
+  "camera": {
+   "x": -142.3,
+   "z": 71.4,
+   "heading": 315,
+   "accuracy": 2.6,
+   "altitude": 7.6,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena south: lane between clipped-tree lawns toward balconied houses",
+  "reviewedTag": true
+ },
+ {
+  "number": 67,
+  "file": "public/photos-ref/IMG_2688.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "6db388f9da9fa60b2f124aa535368163404d517cc8702bd90ff0ab880fbf166c",
+  "camera": {
+   "x": -151.7,
+   "z": 41.1,
+   "heading": 313,
+   "accuracy": 2.5,
+   "altitude": 8.2,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: arched recessed entrance and lantern, lane to the north pool gateway",
+  "reviewedTag": true
+ },
+ {
+  "number": 68,
+  "file": "public/photos-ref/IMG_2968.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "5abf35cac3b066992993c092c6b55d45299d2de12e285c45e1ca532ac9c539c3",
+  "camera": {
+   "x": -145.0,
+   "z": 51.6,
+   "heading": 332,
+   "accuracy": 3.6,
+   "altitude": 6.7,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: terracotta path between hedged beds toward the north pool gate",
+  "reviewedTag": true
+ },
+ {
+  "number": 69,
+  "file": "public/photos-ref/IMG_2972.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "19a10309468458bdc8d3001cd81850e10c4220bbee79f7666896a922aa802b12",
+  "camera": {
+   "x": -147.7,
+   "z": 46.4,
+   "heading": 329,
+   "accuracy": 3.2,
+   "altitude": 7.9,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north looking north-north-west past spider-plant bed to north pool gate",
+  "reviewedTag": true
+ },
+ {
+  "number": 70,
+  "file": "public/photos-ref/IMG_2219.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "d7dbcf78c2eec2bd75017235b2196b19a81904c6a9dae0d95f0187560ce1c72a",
+  "camera": {
+   "x": -155.4,
+   "z": 50.4,
+   "heading": 347,
+   "accuracy": 4.7,
+   "altitude": 11.3,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "roof",
+  "visible": "Tiled roof terrace looking north, mountains behind",
+  "reviewedTag": true
+ },
+ {
+  "number": 71,
+  "file": "public/photos-ref/IMG_2460.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "1bd695d3fb9ce45e67d79c2060fa2c87ce80aa0c39a8f9f771c007556a57e3bc",
+  "camera": {
+   "x": -152.2,
+   "z": 41.7,
+   "heading": 139,
+   "accuracy": 3.1,
+   "altitude": 8.0,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena north garden path: tiled path, hedge bed and magnolia, two-storey white house beyond",
+  "reviewedTag": true
+ },
+ {
+  "number": 72,
+  "file": "public/photos-ref/IMG_2466.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "dc498d5da435faa7dab64d2afa33ae276f57baac9c792862776490a926428d5f",
+  "camera": {
+   "x": -151.5,
+   "z": 56.9,
+   "heading": 173,
+   "accuracy": 4.0,
+   "altitude": 7.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena south footpath beside the junction lawn: kerb, lawn and three clipped trees",
+  "reviewedTag": true
+ },
+ {
+  "number": 73,
+  "file": "public/photos-ref/IMG_2507.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "2cb0d36044acd6f8cdc2ed414963897c41a451aeffa7e16fe1674b8362ccf9a5",
+  "camera": {
+   "x": -143.3,
+   "z": 73.6,
+   "heading": 16,
+   "accuracy": 2.5,
+   "altitude": 5.2,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena 25 passage: street arch with potted schefflera",
+  "reviewedTag": true
+ },
+ {
+  "number": 74,
+  "file": "public/photos-ref/IMG_2508.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "8e20f9b1ce52031baa89822bf87c43ad8e8ec4c2bfada5685446756c7842ae5b",
+  "camera": {
+   "x": -144.0,
+   "z": 72.0,
+   "heading": 53,
+   "accuracy": 2.6,
+   "altitude": 6.0,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Covered passage signed CALLE ELENA 25, looking through to a garden gate",
+  "reviewedTag": true
+ },
+ {
+  "number": 75,
+  "file": "public/photos-ref/IMG_2509.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "043fe17e7b4298e62adaef6bd101bef6ffde5005d4b1d883b5320d1ae2dc3af1",
+  "camera": {
+   "x": -146.5,
+   "z": 68.6,
+   "heading": 331,
+   "accuracy": 2.6,
+   "altitude": 6.3,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena south lane: tiled path beside curved white kerb and lawn",
+  "reviewedTag": true
+ },
+ {
+  "number": 76,
+  "file": "public/photos-ref/IMG_2539.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "ee8e57019a86d60435dc1b4b9aaa1e940d88557fb53fb82fea63c08709731614",
+  "camera": {
+   "x": -152.7,
+   "z": 47.9,
+   "heading": 243,
+   "accuracy": 15.7,
+   "altitude": 8.2,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena north by the Cervantes junction: steps and tiled lane between planted beds",
+  "reviewedTag": true
+ },
+ {
+  "number": 77,
+  "file": "public/photos-ref/IMG_2687.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "78db7f67e426c8324c04628daf03ea73240e9b06b88a33ee84c766f4f52cde5f",
+  "camera": {
+   "x": -149.7,
+   "z": 44.5,
+   "heading": 320,
+   "accuracy": 2.5,
+   "altitude": 7.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena north: lane beside a house with window grilles, towards the lawns",
+  "reviewedTag": true
+ },
+ {
+  "number": 78,
+  "file": "public/photos-ref/IMG_2802.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "aaca70a8d3f50562f2eaeccd310a12148341ffd8b6019a21ea342978b4cd3f34",
+  "camera": {
+   "x": -145.0,
+   "z": 51.0,
+   "heading": 337,
+   "accuracy": 2.5,
+   "altitude": 8.4,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: lane past hedged beds and trees",
+  "reviewedTag": true
+ },
+ {
+  "number": 79,
+  "file": "public/photos-ref/IMG_2804.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "db92bfb28113a830c0375ee8bb44742eb7a331ffa69c53d53dec8ab3c5fd8d53",
+  "camera": {
+   "x": -148.7,
+   "z": 44.5,
+   "heading": 331,
+   "accuracy": 2.4,
+   "altitude": 8.6,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: lane with spider-plant beds",
+  "reviewedTag": true
+ },
+ {
+  "number": 80,
+  "file": "public/photos-ref/IMG_2220.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "699f92112c7bf4c67cfe778c90306d4c4390758e69ffe76f568eeecf6d56eceb",
+  "camera": {
+   "x": -159.133,
+   "y": 8.655,
+   "z": 50.76,
+   "yaw": 143.113,
+   "pitch": -23.178,
+   "roll": -0.985,
+   "f": 1254.128
+  },
+  "kind": "solved",
+  "viewpoint": "roof",
+  "visible": "From a roof looking down into the lane and lawns of Calle Elena south",
+  "reviewedTag": true
+ },
+ {
+  "number": 81,
+  "file": "public/photos-ref/IMG_2801.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "f42d3327c118680eaf0a3c990b443333fea63f24778beec01f933c1804a93c27",
+  "camera": {
+   "x": -143.5,
+   "z": 51.3,
+   "heading": 323,
+   "accuracy": 2.5,
+   "altitude": 8.9,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Lane between a raised planter and a rose bed",
+  "reviewedTag": true
+ },
+ {
+  "number": 82,
+  "file": "public/photos-ref/IMG_2803.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "689362ebd51c5b3bb20b71b8a14376b51bf9f16359deb1ec5b103618e0f46b52",
+  "camera": {
+   "x": -146.0,
+   "z": 48.9,
+   "heading": 331,
+   "accuracy": 2.5,
+   "altitude": 8.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: lane with low hedge beds",
+  "reviewedTag": true
+ },
+ {
+  "number": 83,
+  "file": "public/photos-ref/IMG_2805.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "0feb9cb7964fc48eb3ed36344b061ce6bc390dc5df65af2506f5945194bdaaac",
+  "camera": {
+   "x": -150.0,
+   "z": 41.7,
+   "heading": 328,
+   "accuracy": 2.4,
+   "altitude": 7.1,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Calle Elena north: arched porch beside the lane",
+  "reviewedTag": true
+ },
+ {
+  "number": 84,
+  "file": "public/photos-ref/IMG_2973.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "22387750e84062ba8a9c50b26a430cfc7e9e4aa9a4b71b5f5ddb9b9b0fcc4338",
+  "camera": {
+   "x": -149.2,
+   "z": 43.0,
+   "heading": 70,
+   "accuracy": 3.2,
+   "altitude": 8.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Clivia and monstera bed under the bougainvillea-draped Elena garden wall",
+  "reviewedTag": true
+ },
+ {
+  "number": 85,
+  "file": "public/photos-ref/IMG_2261.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "ef5120d603571cfa5ba45a646ea38f4c937b0ae2b28917eb0fa6394bb970ce75",
+  "camera": {
+   "x": -150.2,
+   "z": 56.9,
+   "heading": 167,
+   "accuracy": 3.0,
+   "trust": "checked against photo content"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes junction: another view of the same terraces",
+  "reviewedTag": true
+ },
+ {
+  "number": 86,
+  "file": "public/photos-ref/IMG_2262.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "0c1c2626713e78dc84eeda5d7ebfc1a83e0502c8d640688cae0b0c566b0305eb",
+  "camera": {
+   "x": -150.5,
+   "z": 56.9,
+   "heading": 226,
+   "accuracy": 4.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes junction: terracotta path, white curbs and drainage grate",
+  "reviewedTag": true
+ },
+ {
+  "number": 87,
+  "file": "public/photos-ref/IMG_2260.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "a2b713cee3b2187b5547f6c2026fba6ed57805cc8cd87ad37271677406f46775",
+  "camera": {
+   "x": -149.7,
+   "z": 56.9,
+   "heading": 158,
+   "accuracy": 3.0,
+   "trust": "checked against photo content"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes junction: white terraces and small lawns",
+  "reviewedTag": true
+ },
+ {
+  "number": 88,
+  "file": "public/photos-ref/IMG_2455.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "8df46fe64934593ff1c9ed59d19678d683b6cc97d7b27327c9879b57cf211dc9",
+  "camera": {
+   "x": -140.3,
+   "z": 48.9,
+   "heading": 258,
+   "accuracy": 2.7,
+   "altitude": 7.0,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes at Elena: raised white bed with palms, 'CALLE DE ELENA' sign and brown door",
+  "reviewedTag": true
+ },
+ {
+  "number": 89,
+  "file": "public/photos-ref/IMG_2965.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "8f54c3ed7f5fd0f067ab16c80726f2b021495e25cf9a7350d592cd98fcceb2a0",
+  "camera": {
+   "x": -136.5,
+   "z": 49.2,
+   "heading": 242,
+   "accuracy": 4.2,
+   "altitude": 6.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes east of Elena looking west-south-west toward the Elena junction",
+  "reviewedTag": true
+ },
+ {
+  "number": 90,
+  "file": "public/photos-ref/IMG_2265.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "d076e55324aaf09adf7bf2cc2f512ec0b6d0193bac1d1f1b153b8acc865ebdcc",
+  "camera": {
+   "x": -158.4,
+   "z": 60.0,
+   "heading": 61,
+   "accuracy": 4.7,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes: lane facing into the resort",
+  "reviewedTag": true
+ },
+ {
+  "number": 91,
+  "file": "public/photos-ref/IMG_2263.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "2cc2451d1d335b3d6d53d63964cff0dd667b5a9ea992069fae4fd755dc348549",
+  "camera": {
+   "x": -151.5,
+   "z": 57.2,
+   "heading": 155,
+   "accuracy": 4.1,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes: lane and clipped planting toward the junction",
+  "reviewedTag": true
+ },
+ {
+  "number": 92,
+  "file": "public/photos-ref/IMG_2966.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "54f805f784da37e385dcbd26e273698c0d529a097796b0a3f8c59c7186ed43d1",
+  "camera": {
+   "x": -139.0,
+   "z": 50.1,
+   "heading": 249,
+   "accuracy": 4.1,
+   "altitude": 6.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "CALLE DE ELENA corner plaque, fan-palm planter and garden doorway on Cervantes",
+  "reviewedTag": true
+ },
+ {
+  "number": 93,
+  "file": "public/photos-ref/IMG_2967.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "c3df7df7708a5fe9d27d6b92bf7710f5ad5d44515e11536b1c8a92752af228ad",
+  "camera": {
+   "x": -142.3,
+   "z": 51.6,
+   "heading": 264,
+   "accuracy": 3.8,
+   "altitude": 6.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Fan-palm corner planter under the CALLE DE ELENA plaque, terracotta path running west",
+  "reviewedTag": true
+ },
+ {
+  "number": 94,
+  "file": "public/photos-ref/IMG_2799.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "f309a2b894e1d7f8005b1a6e56abf1812f9730194f5244ca3ecd6c5570df24c7",
+  "camera": {
+   "x": -138.8,
+   "z": 48.2,
+   "heading": 239,
+   "accuracy": 2.5,
+   "altitude": 6.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Lane with a kerbed bed and a CALLE plaque ahead",
+  "reviewedTag": true
+ },
+ {
+  "number": 95,
+  "file": "public/photos-ref/IMG_2800.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "13de0d18dd088ea77eebc4b1b47d2332fcd53cb4b7a02bbb598952bff4ed06df",
+  "camera": {
+   "x": -140.8,
+   "z": 49.8,
+   "heading": 261,
+   "accuracy": 2.5,
+   "altitude": 7.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Fan palm bed and street plaque at a lane corner",
+  "reviewedTag": true
+ },
+ {
+  "number": 96,
+  "file": "public/photos-ref/IMG_2360.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "2f1f1ac3633048667b1dd4f91546dea2fff61e592338f61672dc1ab2e3252bc5",
+  "camera": {
+   "x": -155.902,
+   "y": 8.875,
+   "z": 52.015,
+   "yaw": 68.574,
+   "pitch": -18.832,
+   "roll": -3.477,
+   "f": 1244.945
+  },
+  "kind": "solved",
+  "viewpoint": "roof",
+  "visible": "Roof by Elena: looking east-north-east along Cervantes",
+  "reviewedTag": true
+ },
+ {
+  "number": 97,
+  "file": "public/photos-ref/IMG_2463.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "498fb923221337e6cea98fd67c4be35c173f8b9fb15bc6a114a57db7ee58e0a2",
+  "camera": {
+   "x": -146.0,
+   "z": 53.8,
+   "heading": 261,
+   "accuracy": 3.4,
+   "altitude": 7.2,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes at Elena from the east: garden door, hedge bed and the three steps",
+  "reviewedTag": true
+ },
+ {
+  "number": 98,
+  "file": "public/photos-ref/IMG_2328.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "cddf246ed2bd824062a31644e84d9814f4549ce3991d47a1c9d604c423565656",
+  "camera": {
+   "x": -150.5,
+   "z": 56.0,
+   "heading": 252,
+   "accuracy": 4.0,
+   "altitude": 6.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes at Elena: ramp and steps side by side, drain at the foot",
+  "reviewedTag": true
+ },
+ {
+  "number": 99,
+  "file": "public/photos-ref/IMG_2327.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "2e137e415f0383af9c698342a655920070d17713269e5aaf6d9e1e3ac4554953",
+  "camera": {
+   "x": -150.5,
+   "z": 56.0,
+   "heading": 264,
+   "accuracy": 4.2,
+   "altitude": 6.8,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes at Elena: steps up to a door beside the lane",
+  "reviewedTag": true
+ },
+ {
+  "number": 100,
+  "file": "public/photos-ref/IMG_2329.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "9a45f700b9cb7aecd33d6370417cecc1a1585f7c94f768ca0615971c64600bb4",
+  "camera": {
+   "x": -152.5,
+   "z": 56.9,
+   "heading": 199,
+   "accuracy": 3.6,
+   "altitude": 6.3,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes/Elena junction: lawn with a pollarded tree and white kerb",
+  "reviewedTag": true
+ },
+ {
+  "number": 101,
+  "file": "public/photos-ref/IMG_2342.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "19a256c53a0a2e2b6643358f55509b7e7843ffa876400183c3f3cc2fca72eec1",
+  "camera": {
+   "x": -150.7,
+   "z": 56.9,
+   "heading": 200,
+   "accuracy": 3.0,
+   "altitude": 7.3,
+   "trust": "checked against photo content"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes/Elena junction: lawn corner with pollarded tree and drain",
+  "reviewedTag": true
+ },
+ {
+  "number": 102,
+  "file": "public/photos-ref/IMG_2355.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "1430d88334e23a63a3ef36ac99c37c2a793c8be9ec4e49d7fbd3d73a73cf4789",
+  "camera": {
+   "x": -154.5,
+   "z": 53.5,
+   "heading": 264,
+   "accuracy": 4.4,
+   "altitude": 8.6,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes/Elena steps from the junction",
+  "reviewedTag": true
+ },
+ {
+  "number": 103,
+  "file": "public/photos-ref/IMG_2453.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "6e6561437a10daf58987ea4293547bf06902d10b10f8e74660167fc72c14705f",
+  "camera": {
+   "x": -129.8,
+   "z": 44.2,
+   "heading": 254,
+   "accuracy": 2.6,
+   "altitude": 6.4,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes west of the passage: lane with barred shuttered window and lantana beds",
+  "reviewedTag": true
+ },
+ {
+  "number": 104,
+  "file": "public/photos-ref/IMG_2464.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "863884838d396f314ed2530bc71cddf26ebe35d1736311d3f03fe8308b001b7e",
+  "camera": {
+   "x": -147.2,
+   "z": 54.4,
+   "heading": 239,
+   "accuracy": 3.7,
+   "altitude": 7.3,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Elena junction on Cervantes: three steps beside the ramp, drain and 'ELENA' plaque",
+  "reviewedTag": true
+ },
+ {
+  "number": 105,
+  "file": "public/photos-ref/IMG_2540.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "9965d7d1105c895cbefb305709df12b17e2ceb4b8ec8bbc902a33ff17a760d12",
+  "camera": {
+   "x": -151.0,
+   "z": 55.7,
+   "heading": 245,
+   "accuracy": 14.0,
+   "altitude": 7.1,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes/Elena junction: steps beside the ramp, kerbs and drain",
+  "reviewedTag": true
+ },
+ {
+  "number": 106,
+  "file": "public/photos-ref/IMG_2680.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "512cfd98a37e97bb1fafb0952b9e7aaae4e7d210e4b2575b1cd41fcf7fe09eba",
+  "camera": {
+   "x": -128.8,
+   "z": 82.9,
+   "heading": 272,
+   "accuracy": 2.8,
+   "altitude": 7.1,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Middle pool west lawn: crazy-paving path, white curved wall and house frontage",
+  "reviewedTag": true
+ },
+ {
+  "number": 107,
+  "file": "public/photos-ref/IMG_2681.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "204cdbf9cbdb7daa3a220cc3e369bfff821a1157a1c102352e2815da34c6429f",
+  "camera": {
+   "x": -131.6,
+   "z": 84.1,
+   "heading": 299,
+   "accuracy": 2.7,
+   "altitude": 8.2,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "West gate between Calle Elena and the middle pool lawn",
+  "reviewedTag": true
+ },
+ {
+  "number": 108,
+  "file": "public/photos-ref/IMG_2465.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "1a34cc1d8f9092f1b52fb14ebf8ec69cf1d025eabb8cc0e5fd73adcd3f604751",
+  "camera": {
+   "x": -150.7,
+   "z": 56.6,
+   "heading": 195,
+   "accuracy": 4.0,
+   "altitude": 7.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Junction lawn corner: white kerb, pollarded tree, manhole and house with balcony",
+  "reviewedTag": true
+ },
+ {
+  "number": 109,
+  "file": "public/photos-ref/IMG_2715.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "8ec5385fe33e1d0a981d7c36f5a3c0d2fd1351ad335ced25c8aff408f5d32e4f",
+  "camera": {
+   "x": -135.3,
+   "z": 86.3,
+   "heading": 352,
+   "accuracy": 2.3,
+   "altitude": 6.6,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Crazy-paving path to an arched gateway, hedged lawn",
+  "reviewedTag": true
+ },
+ {
+  "number": 110,
+  "file": "public/photos-ref/IMG_2214.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "62e3f7f18ea65e2969ac46939e4ea0be77833de981180dc0f6f2e52ca4e6f700",
+  "camera": {
+   "x": -154.9,
+   "z": 44.8,
+   "heading": 2,
+   "accuracy": 2.6,
+   "altitude": 10.3,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "roof",
+  "visible": "Roof terrace: flat roofs, solar panels, water tanks, mountains north",
+  "reviewedTag": true
+ },
+ {
+  "number": 111,
+  "file": "public/photos-ref/IMG_2215.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "d17693b85ead08e295a68df1b95cddcf28fa53de01ae8798f816cda4a2d7f06d",
+  "camera": {
+   "x": -154.7,
+   "z": 44.8,
+   "heading": 45,
+   "accuracy": 2.5,
+   "altitude": 10.6,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "roof",
+  "visible": "Roof terrace looking north-east: roofs, a tall tower block beyond",
+  "reviewedTag": true
+ },
+ {
+  "number": 112,
+  "file": "public/photos-ref/IMG_2252.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "5d61b239fea27e6750cb14d68437e62fc29ce2bc79b2cbfaa16aae0d4240e725",
+  "camera": {
+   "x": -159.5,
+   "z": 61.3,
+   "heading": 61,
+   "accuracy": 4.0,
+   "altitude": 7.3,
+   "trust": "checked against photo content"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Cervantes near Elena: tiled lane with a central sloping strip",
+  "reviewedTag": true
+ },
+ {
+  "number": 113,
+  "file": "public/photos-ref/IMG_2462.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "13a17e8caaca0422a0815ac0c180d42575b46e60d7bd2bc449c576af9dfeefc1",
+  "camera": {
+   "x": -145.5,
+   "z": 53.8,
+   "heading": 289,
+   "accuracy": 3.1,
+   "altitude": 7.0,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": "ground",
+  "visible": "Bougainvillea over a white wall above a plumbago and clipped hedge, Elena junction",
+  "reviewedTag": true
+ },
+ {
+  "number": 114,
+  "file": "public/photos-ref/IMG_3171.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "e6c44c310a1a914db6ade98bcbc50fa5f4b9109479ac702d0bfc6be7e59e1043",
+  "camera": {
+   "x": -158.2,
+   "z": 26.3,
+   "heading": 140,
+   "accuracy": 3.1,
+   "altitude": 6.4,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": null,
+  "visible": "IMG_3171",
+  "reviewedTag": false
+ },
+ {
+  "number": 115,
+  "file": "public/photos-ref/IMG_3172.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "7a4fea4cde02cc5eecdfc4ba31b3a09da7a98c1cad200f0e1ed299c68fcef155",
+  "camera": {
+   "x": -157.4,
+   "z": 29.4,
+   "heading": 153,
+   "accuracy": 3.1,
+   "altitude": 7.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": null,
+  "visible": "IMG_3172",
+  "reviewedTag": false
+ },
+ {
+  "number": 116,
+  "file": "public/photos-ref/IMG_3173.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "0f9bdf2708290233595e340c20cbca439616d9b34aeb50ce02fe7ff2025ddadb",
+  "camera": {
+   "x": -154.5,
+   "z": 33.4,
+   "heading": 167,
+   "accuracy": 3.3,
+   "altitude": 7.6,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": null,
+  "visible": "IMG_3173",
+  "reviewedTag": false
+ },
+ {
+  "number": 117,
+  "file": "public/photos-ref/IMG_3170.jpg",
+  "dimensions": [
+   1200,
+   1600
+  ],
+  "sha256": "b97bcdee5e2bd235b78ed5ff36eaa20be5701741b2d1a4baa8a5035262938a5c",
+  "camera": {
+   "x": -162.9,
+   "z": 17.0,
+   "heading": 157,
+   "accuracy": 3.6,
+   "altitude": 6.5,
+   "trust": "phone location"
+  },
+  "kind": "pin",
+  "viewpoint": null,
+  "visible": "IMG_3170",
+  "reviewedTag": false
+ }
+]

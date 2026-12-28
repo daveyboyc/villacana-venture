@@ -51,7 +51,7 @@ export const HEROES: HeroCam[] = [
   { id: "H3", label: "Junction", photo: "IMG_2540", x: -146.3, z: 53.25, yaw: 239, pitch: 0, fov: 62, ev: 0.2, note: "Elena/Cervantes junction, looking west along Cervantes" },
   { id: "H4", label: "Calle Miguel", photo: "IMG_2541", x: -170.18, z: 70.26, yaw: 162, pitch: -5, fov: 62, ev: 0.45, note: "Inside the Calle Miguel covered passage" },
   { id: "H5", label: "Calle Miguel arch", photo: "IMG_2544", x: -168.75, z: 74.6, yaw: 342, pitch: 2, fov: 62, sunEl: 29, sunAz: 12, ev: 0.25, shafts: 2.0, glare: [0.385, 0.5, 0.6], note: "Looking back north through the Calle Miguel arch" },
-  { id: "H6", label: "Elena north", photo: "IMG_2974", x: -152.5, z: 40.9, yaw: 330, pitch: 0, fov: 62, note: "Calle Elena from the walkway mouth toward the north pool" },
+  { id: "H6", label: "Elena north", photo: "IMG_2974", x: -153.77, z: 38.905, yaw: 325, pitch: -8, fov: 67, note: "Calle Elena from the walkway mouth toward the north pool" },
   { id: "H7", label: "Grille", photo: "IMG_2461", x: -149.75, z: 43.65, yaw: 238, pitch: -2, fov: 62, note: "Green twisted-iron grille and shutters at hand distance" },
   { id: "H8", label: "North pool", photo: "IMG_2204", x: -183.1, z: 24.6, yaw: 78, pitch: -7, fov: 62, sunEl: 15, sunAz: 215, warm: 0.28, ev: -0.1, note: "North pool from the west deck: open water, stone coping and sunlit houses beyond" },
   { id: "H9", label: "Elena doorways", photo: "IMG_2537", x: -158.10, z: 42.68, yaw: 330.29, pitch: -13, fov: 62, shafts: 0.32, ev: 0.45, note: "Across the hallway from one recessed entrance to its opposite" },
@@ -77,10 +77,19 @@ export const HEROES: HeroCam[] = [
   { id: "E1", label: "Alberto approach", photo: "IMG_2449", ...eastView(89,0), yaw: 59.2, pitch: -22, fov: 62, time: "midday", note: "Reverse approach down Cervantes, estimated" },
   { id: "E1R", label: "Alberto steps", photo: "IMG_2448", ...eastView(97,0), yaw: 239.2, pitch: -20, fov: 62, time: "midday", note: "Two steps beside the tiled ramp, estimated" },
   { id: "E1S", label: "Cervantes seat", photo: "IMG_3203", ...eastView(122,.48), yaw: 259, pitch: -21, fov: 62, time: "midday", note: "Private brick steps at the seat pillar, estimated" },
-  { id: "MP1", label: "West planter steps", photo: "IMG_2331", x: -138, z: 88.48, yaw: 249, pitch: -17, fov: 62, time: "midday", note: "Side flight and upper bank, estimated from the fork" },
-  { id: "MP1R", label: "West planter return", photo: "IMG_2331", x: -142.64, z: 90.2, yaw: 70, pitch: -19, fov: 62, time: "midday", note: "Reverse check looking down towards the middle pool" },
+  { id: "MP1", label: "West planter steps", photo: "IMG_2331", x: -137, z: 88.24, yaw: 249, pitch: -17, fov: 62, time: "midday", note: "Side flight and upper bank, estimated from the fork" },
+  { id: "MP1R", label: "West planter return", photo: "IMG_2331", x: -142.29, z: 90.88, yaw: 70, pitch: -19, fov: 62, time: "midday", note: "Reverse check looking down towards the middle pool" },
   { id: "MP2", label: "South gate gardens", photo: "IMG_2334", x: gateX, z: gateZ, yaw: 148.56, pitch: -12, fov: 62, y: 1.62, time: "midday", note: "Estimated sightline along the three planted borders" },
   { id: "MP2R", label: "Garden lane return", photo: "IMG_2334", x: returnX, z: returnZ, yaw: 329, pitch: -11, fov: 62, y: 1.62, time: "midday", note: "Reverse check from the provisional Silvia approach" },
+  // Walking-height checks on the tourist circuit. The named photos
+  // identify the subject from a higher station, not these viewpoints.
+  { id: "NP1", label: "North patios", photo: "IMG_2205", x: -173.77, y: 1.62, z: 14.33, yaw: 350, pitch: 4, fov: 62, ev: .3, note: "From the pool apron towards the pollard and the three private patios" },
+  { id: "NP2", label: "West terrace", photo: "IMG_2204", x: -182.98, y: 1.62, z: 21.72, yaw: 343, pitch: 6, fov: 62, ev: .3, note: "From the return circuit towards the striped shade and raised garden" },
+  { id: "NP3", label: "Patio alley", photo: "IMG_2204", x: -173.77, y: 1.62, z: 14.33, yaw: 316, pitch: 5, fov: 62, ev: .3, note: "Left from the pollard towards the parasol and alley mouth" },
+  { id: "NP4", label: "West garden stair", photo: "IMG_2204", x: -182.98, y: 1.62, z: 21.72, yaw: 302, pitch: -2, fov: 62, ev: .3, note: "The tiled private stair from the public apron" },
+  { id: "NP5", label: "Elena front garden", photo: "IMG_3167", x: -174.6, y: 1.62, z: 25.8, yaw: 133, pitch: 5, fov: 48, ev: .3, note: "From the pool path towards the raised private terrace beside Calle Elena" },
+  { id: "NP6", label: "Elena patio steps", photo: "IMG_3170", x: -162.35, y: 1.62, z: 22.56, yaw: 170, pitch: -8, fov: 55, ev: .3, note: "Looking back to the arched gate, curved bed and flight beside the yucca" },
+  { id: "NP7", label: "Gateway flowers", photo: "IMG_3169", x: -165.09, y: 1.62, z: 18.70, yaw: 165, pitch: -4, fov: 60, ev: .3, note: "From the fork towards the yucca, low border and arched entrance to Calle Elena" },
 ];
 
 export function findHero(id: string | null): HeroCam | null {

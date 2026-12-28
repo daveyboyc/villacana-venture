@@ -93,6 +93,18 @@ def features(s):
     elena=json.loads((ROOT/'data/elena_north.json').read_text())
     for f in [elena['gateway'],*elena['walls'],*elena['beds'],*elena['planters'],elena['gardenPath'],elena['frontPatioFloor']]:
         add('elena_north.json:'+f['id'],f['name'],'reference feature','authored photo/map interpretation',evidence=f['evidence'],**{k:f[k] for k in ('ring','points') if k in f})
+    fittings=json.loads((ROOT/'data/elena_portal_fittings.json').read_text())
+    # Locate the wall lamp and bars from the lane axis also used in both renderers.
+    def portal_point(station, offset):
+        x,z=elena['lane']['from']
+        u,v=elena['lane']['to']
+        length=math.hypot(u-x,v-z)
+        return [x+((u-x)*station-(v-z)*offset)/length, z+((v-z)*station+(u-x)*offset)/length]
+    lamp=fittings['lantern']
+    anchors=[portal_point(lamp['station'],lamp['offset'])]
+    anchors.extend(portal_point(s,1.608) for s in [*fittings['shoulderStations'],fittings['grilleStation']])
+    add('elena_portal_fittings.json:'+fittings['id'],fittings['name'],'reference feature',fittings['trust'],
+        points=anchors,evidence=fittings['evidence'])
     sw=json.loads((ROOT/'data/middle_pool_sw_gateway.json').read_text())
     fl=json.loads((ROOT/'data/middle_pool_steps.json').read_text());L=math.dist(fl['foot'],fl['toward'])
     gate=[fl['foot'][i]+(fl['toward'][i]-fl['foot'][i])/L*sw['gatewayAlong'] for i in range(2)]
@@ -113,10 +125,18 @@ def features(s):
     walkway=json.loads((ROOT/'data/elena_walkway.json').read_text()) # covered walkway details: steps, ramp, floor, doors
     wf=walkway['frame'];wl=walkway['level'];hw=wf['halfWidth'];wlen=wf['length']
     wp=lambda a,b:[round(wf['origin'][0]+wf['along'][0]*a+wf['across'][0]*b,2),round(wf['origin'][1]+wf['along'][1]*a+wf['across'][1]*b,2)]
-    top,ramp,split=wl['risers'][-1],wl['rampLength'],wl['rampAcross'][0]
-    add('elena_walkway.json:elena-walkway-floor','Calle Elena covered walkway · patterned floor and pebble mat','reference feature','photo-supported material; estimated extents and level',evidence=walkway['evidence'],ring=[wp(top,-hw),wp(wlen,-hw),wp(wlen,hw),wp(ramp,hw),wp(ramp,split),wp(top,split)])
-    add('elena_walkway.json:elena-walkway-steps-ramp','Calle Elena covered walkway · portal steps and red studded ramp','reference feature','photo-supported arrangement; estimated rise, treads and ramp length',evidence=walkway['evidence'],ring=[wp(0,-hw),wp(top,-hw),wp(top,split),wp(ramp,split),wp(ramp,hw),wp(0,hw)])
-    add('elena_walkway.json:elena-walkway-wall-details','Calle Elena covered walkway · tile signs, doors, hatch and lantern','reference feature','photo-supported details; positions along the walls estimated',evidence=walkway['evidence'],points=[wp(x['along'],x['side']*hw) for x in [*walkway['signs'],walkway['hatch'],*walkway['doors']]])
+    wm=walkway['measured'];wo=wm['portal'];hw=wm['walls']['halfWidth'] # what the photos show, measured together
+    top,ramp,split=wo['risers'][-1],wo['rampLength'],wo['split']
+    cited=lambda *nodes:sorted({p for n in nodes for p in n['evidence']})
+    add('elena_walkway.json:elena-walkway-floor','Calle Elena covered walkway · patterned floor and pebble mat','reference feature','measured from photos solved together; registry position and overall scale estimated',evidence=cited(wm['floor'],wm['pebbleMat']),ring=[wp(top,-hw),wp(wlen,-hw),wp(wlen,hw),wp(ramp,hw),wp(ramp,split),wp(top,split)])
+    add('elena_walkway.json:elena-walkway-steps-ramp','Calle Elena covered walkway · portal steps, ledges and red studded ramp','reference feature','measured from photos solved together; registry position and overall scale estimated',evidence=cited(wo),ring=[wp(0,-hw),wp(top,-hw),wp(top,split),wp(ramp,split),wp(ramp,hw),wp(0,hw)])
+    ws=wm['sides'];wd=[(sum(x['along'])/2,s['side'],x) for s in ws for x in [s['doubleDoor'],s['window'],*s['niches']]]+[(sum(wm['streetSign']['along'])/2,wm['streetSign']['side'],wm['streetSign'])]
+    add('elena_walkway.json:elena-walkway-wall-details','Calle Elena covered walkway · walls, arches, entrance bays, doors, windows and signs','reference feature','measured from photos solved together; the two east bay doors are inferred; registry position and overall scale estimated',evidence=cited(wm['walls'],wm['arches'],*[x for _,_,x in wd]),points=[wp(a,s*hw) for a,s,_ in wd])
+    we=[(s['side'],n) for s in ws for n in s['niches'] if n['door']=='inferred']
+    add('elena_walkway.json:elena-walkway-east-bay-doors','Calle Elena covered walkway · doors at the back of the two east bays','reference feature','inferred: bays photographed, doors assumed to match the west ones',evidence=cited(*[n for _,n in we]),points=[wp(sum(n['along'])/2,s*(hw+n['depth'])) for s,n in we])
+    wc=wm['courtBeds']
+    add('elena_walkway.json:elena-walkway-court-kerbs','Calle Elena covered walkway · kerb corners beside the path beyond the west arch','reference feature','estimated: three path-side kerb corners cast through cameras fitted to the tunnel, on an assumed level floor',evidence=wc['evidence'],points=[wp(*p) for b in wc['beds'] for p in b['measuredCorners']])
+    add('elena_walkway.json:elena-walkway-court-beds','Calle Elena covered walkway · hedge beds beyond the west arch','reference feature','photographed hedges and kerbs; corners that plants or the arch hide are estimated',evidence=wc['evidence'],points=[wp(a,c) for b in wc['beds'] for a in b['along'] for c in b['across'] if [a,c] not in b['measuredCorners']])
     east=json.loads((ROOT/'data/elena_east_patios.json').read_text()) # issue #38
     for f in [*east['walls'],east['pergola']]:
         add('elena_east_patios.json:'+f['id'],f['name'],'reference feature','authored photo/map interpretation',evidence=f['evidence'],**{k:f[k] for k in ('ring','points') if k in f})
@@ -437,9 +457,23 @@ def features(s):
         add('plain_fronts.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['trust'],evidence=[e for e in f['evidence'] if e!='map:ground'],ring=box(f['box']))
     for f in plain_fronts.get('parapets',[]):
         add('plain_fronts.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['trust'],evidence=f['evidence'],points=[f['from'],f['to']])
+    # The photographed house fronts round the south pool (data/south_pool_fronts.json, src/pilot/areas/L3/fronts.ts).
+    south_fronts=json.loads((ROOT/'data/south_pool_fronts.json').read_text())
+    rings={b['id']:b['ring'] for b in s['buildings']}
+    wall_line=lambda b,i:[rings[b][i],rings[b][(i+1)%len(rings[b])]]
+    for f in south_fronts['walls']+south_fronts['planting']:
+        add('south_pool_fronts.json:'+f['id'],f['id'].replace('-',' '),'reference feature',south_fronts['accuracy'],evidence=f['evidence'],points=wall_line(f['building'],f['edge']))
+    north = south_fronts['northTerrace']
+    # The terrace note cites the georeferenced aerial. There is no ground photo of this strip.
+    add('south_pool_fronts.json:'+north['id'], 'North row paved terrace', 'reference feature',
+        north['note'], ring=north['outline'], evidence=[e for e in north['evidence'] if e != 'public/map/ground.jpg'])
+    corner=south_fronts['terrace'];add('south_pool_fronts.json:east-corner-terrace','East row corner terrace and outside stair','reference feature',corner['note'],evidence=corner['evidence'],points=wall_line(corner['building'],73))
+    turret=south_fronts['turret'];add('south_pool_fronts.json:east-turret','East row round tiled turret','reference feature',south_fronts['accuracy'],evidence=turret['evidence'],points=[turret['centre']])
+    cactus=south_fronts['cactus'];add('south_pool_fronts.json:'+cactus['id'],'East corner candelabra cactus','reference feature',cactus['note'],evidence=cactus['evidence'],points=[cactus['at']])
+    boxes=south_fronts['planters'];add('south_pool_fronts.json:'+boxes['id'],'East row white planter boxes','reference feature',south_fronts['accuracy'],evidence=boxes['evidence'],points=wall_line(boxes['building'],boxes['edge']))
     # Front gardens and facade details across the north pool (data/north_pool_frontages.json, src/north-pool-frontages.ts).
     fr=json.loads((ROOT/'data/north_pool_frontages.json').read_text())
-    for f in fr['furniture']+fr['climbers']:
+    for f in fr['furniture']+fr['climbers']+fr['frontDoors']:
         add('north_pool_frontages.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['note'],evidence=f['evidence'],points=[f['at']])
     for f in fr['awnings']:
         add('north_pool_frontages.json:'+f['id'],f['id'].replace('-',' '),'reference feature',f['note'],evidence=f['evidence'],points=f['wall'])

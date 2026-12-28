@@ -1,4 +1,5 @@
 import { at } from "../W1/forms";
+import { buildX3 } from "../X3";
 import { garden } from "./garden";
 import { paving } from "./paving";
 import { Group, Mesh, type Material } from "three";
@@ -42,8 +43,7 @@ export function buildE1(m: Mats, terrain: Material) {
     [start + 0.5, -0.012],
     [90.8, -0.012],
     [93.1, lower - 0.014],
-    [128, lower - 0.014],
-    [130, 0],
+    [end, lower - 0.014],
   ];
   for (let i = 1; i < stations.length; i++) {
     const [a, h] = stations[i - 1],
@@ -67,7 +67,7 @@ export function buildE1(m: Mats, terrain: Material) {
   }
   box(tile, foot, 96.6, -0.95, 0.95, -0.4, lower);
   box(tile, 94.6, 96.6, -2, -0.95, -0.4, lower);
-  box(tile, 96.6, 128, -0.95, 0.95, -0.4, lower);
+  box(tile, 96.6, end, -0.95, 0.95, -0.4, lower);
   box(m.lawn, 96.6, 110.75, -4.8, -0.95, -0.4, lower);
   const wall = east.gardenWall;
   box(
@@ -238,6 +238,7 @@ export function buildE1(m: Mats, terrain: Material) {
     mesh.name = "E1-" + mat.name;
     group.add(mesh);
   }
+  group.add(buildX3(m, terrain));
   return group;
 }
 

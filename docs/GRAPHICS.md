@@ -69,6 +69,8 @@ per 3.1 m as the flat shutters were.
 
 ## Draw distance in Play (December 2026)
 
+Play was removed on 25 December 2026. Photo cameras (`src/photo-camera.ts`) still use this.
+
 Play (`?view=fps`) loads the whole resort with details on. Before this change a frame took about
 6,000 draw calls at the spawn (about 9,500 on desktop with ambient occlusion), most of them small
 pieces far away. `src/detail-distance.ts` now draws small pieces only as the player comes near,

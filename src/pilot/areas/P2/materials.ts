@@ -1,9 +1,10 @@
 import * as THREE from "three";
 
+const seen = new WeakSet<THREE.Material>(); // builds share cached materials: bind each only once
+
 /** Pilot renders two colour attachments. Preserve the reference textures and
  * alpha masks while supplying view normals for the pilot's post-processing. */
 export function bindCoastMaterials(group: THREE.Group) {
-  const seen = new Set<THREE.Material>();
   group.traverse((object) => {
     if (!(object instanceof THREE.Mesh)) return;
     for (const mat of [object.material].flat() as THREE.Material[]) {
@@ -22,7 +23,7 @@ export function bindCoastMaterials(group: THREE.Group) {
           gNormal = vec4(enc, material.roughness, 1.0);`
             : "gNormal = vec4(0.,0.,1.,1.);";
         shader.fragmentShader =
-          "layout(location = 1) out highp vec4 gNormal;\n" +
+          "#define PILOT_STANDARD\nlayout(location = 1) out highp vec4 gNormal;\n" +
           shader.fragmentShader.replace(
             "#include <opaque_fragment>",
             "#include <opaque_fragment>\n" + output,

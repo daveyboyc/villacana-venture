@@ -1,0 +1,21 @@
+simulated-current true Middle Pool
+Access × Blocked or disconnected
+Finish × Missing or incorrect
+390 844 { x: 14, y: 109, w: 308, h: 73.234375, conflicts: [] }
+320 568 { x: 14, y: 82, w: 190, h: 83.9375, conflicts: [] }
+844 390 { x: 61, y: 14, w: 308, h: 73.234375, conflicts: [] }
+568 320 { x: 46, y: 14, w: 308, h: 73.234375, conflicts: [] }
+480 320 { x: 14, y: 62, w: 308, h: 73.234375, conflicts: [] }
+360 640 { x: 14, y: 110, w: 308, h: 73.234375, conflicts: [] }
+412 620 { x: 14, y: 110, w: 282, h: 73.234375, conflicts: [] }
+375 635 { x: 14, y: 106, w: 308, h: 73.234375, conflicts: [] }
+480 360 { x: 34, y: 62, w: 308, h: 73.234375, conflicts: [] }
+320 480 { x: 14, y: 82, w: 190, h: 83.9375, conflicts: [] }
+[
+  [ 82.5, 'Elena' ],
+  [ 84.24, 'Elena' ],
+  [ 84.26, 'Middle Pool' ],
+  [ 83.76, 'Middle Pool' ],
+  [ 83.74, 'Elena' ]
+]
+[["north-pool","North Pool\nAccess ? Unverified\nFinish × Missing or incorrect","#north-pool"],["middle-pool","Middle Pool\nAccess × Blocked or disconnected\nFinish × Missing or incorrect","#middle-pool"],["south-pool","South Pool\nAccess ! Passable with defect\nFinish × Missing or incorrect","#south-pool"],["main-pool","Main Pool\nAccess ? Unverified\nFinish × Missing or incorrect","#main-pool"],["elena","Elena\nAccess ? Unverified\nFinish ? Unverified","#elena"],["cervantes","Cervantes\nAccess ? Unverified\nFinish ? Unverified","#cervantes"],["dali","Dalí\nAccess ! Passable with defect\nFinish ? Unverified","#dali"],["picasso","Picasso\nAccess ! Passable with defect\nFinish ? Unverified","#picasso"],["north-lanes","North Lanes\nAccess ? Unverified\nFinish ? Unverified","#north-lanes"],["eva","Eva\nAccess ! Passable with defect\nFinish ? Unverified","#eva"],["seaward-lanes","Seaward Lanes\nAccess × Blocked or disconnected\nFinish ? Unverified","#seaward-lanes"],["barraka-beach","Barraka Beach\nAccess ? Unverified\nFinish × Missing or incorrect","#barraka-beach"],["paseo","Paseo\nAccess ! Passable with defect\nFinish ? Unverified","#paseo"],["empty","Unknown area\nAccess ? Unverified\nFinish ? Unverified",null,null]]

@@ -7,6 +7,7 @@ const CROUCH_SPEED = 0.75;
 
 export interface PlayerEnv {
   walkable: (x: number, z: number) => boolean;
+  slide?: (x: number, z: number) => [number, number] | undefined;
   groundY: (x: number, z: number) => number;
 }
 
@@ -25,7 +26,7 @@ export class Player {
   yaw = 0; // radians, compass (0 = north / -z, clockwise)
   pitch = 0;
   eye = 1.62;
-  private y = 0;
+  y = 0;
   private vx = 0;
   private vz = 0;
   private phase = 0;
@@ -82,6 +83,13 @@ export class Player {
       if (this.env.walkable(nx, nz)) {
         this.x = nx;
         this.z = nz;
+        continue;
+      }
+      // A rounded fitting can deflect a glancing step. Recheck its proposed
+      // position against the whole world, including water and nearby posts.
+      const slide = this.env.slide?.(nx, nz);
+      if (slide && this.env.walkable(...slide)) {
+        [this.x, this.z] = slide;
       } else if (this.env.walkable(nx, this.z)) {
         this.x = nx;
         this.vz *= 0.5;

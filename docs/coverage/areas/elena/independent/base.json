@@ -1,0 +1,807 @@
+{
+  "views": [
+    {
+      "id": "H1",
+      "pose": [
+        -155.33,
+        38.82,
+        240.29000000000002,
+        -10
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -155.33,
+              2.4823,
+              38.82
+            ],
+            "yaw": 240.29,
+            "pitch": -10,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H1-layout.jpg",
+          "sha256": "063c44abb9d3ca48e372e8b5a9fc3cc80ed01d07a9693a2dd1ca4d49b4fe709d",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -155.33,
+              2.4823,
+              38.82
+            ],
+            "yaw": 240.29,
+            "pitch": -10,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H1-details.jpg",
+          "sha256": "de37bf1054e559268fd2fff098070c6f18e549cea95fa77d4742072949e4a620",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "H9",
+      "pose": [
+        -158.1,
+        42.68,
+        330.29,
+        -13.000000000000002
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -158.1,
+              2.6607,
+              42.68
+            ],
+            "yaw": 330.29,
+            "pitch": -13,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H9-layout.jpg",
+          "sha256": "27d4eceacba2a2e1b2263866619b30ed3d5f0a38949ac74508ecf35c8134834a",
+          "flat": true
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -158.1,
+              2.6607,
+              42.68
+            ],
+            "yaw": 330.29,
+            "pitch": -13,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H9-details.jpg",
+          "sha256": "27d4eceacba2a2e1b2263866619b30ed3d5f0a38949ac74508ecf35c8134834a",
+          "flat": true
+        }
+      ]
+    },
+    {
+      "id": "H9-axis",
+      "pose": [
+        -158.95,
+        40.88,
+        330.29,
+        -13
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -158.95,
+              2.7873,
+              40.88
+            ],
+            "yaw": 330.29,
+            "pitch": -13,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H9-axis-layout.jpg",
+          "sha256": "dc57d192c7f6602c9d282614c04d15c8bdcde8c6524f3f414866a2a033d5ab17",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -158.95,
+              2.7873,
+              40.88
+            ],
+            "yaw": 330.29,
+            "pitch": -13,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H9-axis-details.jpg",
+          "sha256": "ab012870248713f623bdd248eba299184c0e2b7863b161887c9db567193359cd",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "pose": [
+        -153.56,
+        38.15,
+        240.29000000000002,
+        -21
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -153.56,
+              2.3501,
+              38.15
+            ],
+            "yaw": 240.29,
+            "pitch": -21,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H2-layout.jpg",
+          "sha256": "0dc91aa5f9341794fec08a1d2843dfb87d3f8ec865460102c359ab1ccedcd069",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -153.56,
+              2.3501,
+              38.15
+            ],
+            "yaw": 240.29,
+            "pitch": -21,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H2-details.jpg",
+          "sha256": "5c6a504f642b44231046211aca25d1c0b7a897e776b4a7b23cdd9a0781880904",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "pose": [
+        -145.35,
+        52.76,
+        308.00000000000006,
+        -4
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -145.35,
+              2.3137,
+              52.76
+            ],
+            "yaw": 308,
+            "pitch": -4,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H12-layout.jpg",
+          "sha256": "7463c512f972d6e0f77674484d6184d9e71c4a627d099f05905a9e63e95db985",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -145.35,
+              2.3137,
+              52.76
+            ],
+            "yaw": 308,
+            "pitch": -4,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H12-details.jpg",
+          "sha256": "503e2ba1eff8675a69dae2fbb0b5e17fe68a71f808df2da87284f3b9934e003f",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "pose": [
+        -151.8,
+        56.7,
+        238.99999999999997,
+        -10.999999999999998
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -151.8,
+              2.2499,
+              56.7
+            ],
+            "yaw": 239,
+            "pitch": -11,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H11-layout.jpg",
+          "sha256": "ef214e239e7343c84b1cd95fd6c7baebb0cbab274c4c59dd6919361e9de1a39b",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -151.8,
+              2.2499,
+              56.7
+            ],
+            "yaw": 239,
+            "pitch": -11,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H11-details.jpg",
+          "sha256": "2126bf24ae196f8fc1970d4bbd1e3b17420592bbb338cd2584bc8825d142a366",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "H6",
+      "pose": [
+        -153.77,
+        38.905,
+        325,
+        -8
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -153.77,
+              2.3793,
+              38.905
+            ],
+            "yaw": 325,
+            "pitch": -8,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H6-layout.jpg",
+          "sha256": "01cf0a4693c4d77ef613786bb2ad7d8201055750eeea1998283ee922dbd6443f",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -153.77,
+              2.3793,
+              38.905
+            ],
+            "yaw": 325,
+            "pitch": -8,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H6-details.jpg",
+          "sha256": "2f958c3fe20d90412011258e5142c2104511b6fe5e8bf1647a803e74b7cfa4b5",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "H7",
+      "pose": [
+        -149.75,
+        43.65,
+        238,
+        -2
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -149.75,
+              2.3155,
+              43.65
+            ],
+            "yaw": 238,
+            "pitch": -2,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H7-layout.jpg",
+          "sha256": "a874784639f721788e5ac9d361619b3153b10669aaa8c9b8103d9a8224ce4d1a",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -149.75,
+              2.3155,
+              43.65
+            ],
+            "yaw": 238,
+            "pitch": -2,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H7-details.jpg",
+          "sha256": "189edd3afcce825b4798cf6c0b6612c3a6c73ab5b3854d3a7d96a985b6b33298",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "pose": [
+        -157.55,
+        31.29,
+        329.99999999999994,
+        -7
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -157.55,
+              2.3739,
+              31.29
+            ],
+            "yaw": 330,
+            "pitch": -7,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "H10-layout.jpg",
+          "sha256": "273e237d6e34aa8f9742cb43ab0c5baf4887ff10e6fd8487e3b0659b3976ce47",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -157.55,
+              2.3739,
+              31.29
+            ],
+            "yaw": 330,
+            "pitch": -7,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "H10-details.jpg",
+          "sha256": "f0775a3e8824b0ea7e9de1492609db5d1b56b2483993e7d7a05301f443780206",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "lane",
+      "pose": [
+        -146.3,
+        50.6,
+        329.99999999999994,
+        -8
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -146.3,
+              2.294,
+              50.6
+            ],
+            "yaw": 330,
+            "pitch": -8,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "lane-layout.jpg",
+          "sha256": "1322a0518c4940de1facd82b52b93c93cb5142b1e9055c965fd4143d9810f42d",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -146.3,
+              2.294,
+              50.6
+            ],
+            "yaw": 330,
+            "pitch": -8,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "lane-details.jpg",
+          "sha256": "4a9547680989552f2de68ebedf6bbffffc1b7697acb95ef14938358744d7e4e5",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "mouth",
+      "pose": [
+        -154.115,
+        39.102,
+        339,
+        -4
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -154.115,
+              2.3958,
+              39.102
+            ],
+            "yaw": 339,
+            "pitch": -4,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "mouth-layout.jpg",
+          "sha256": "6d8b7201545704eba60d027c6787bf1bc3b8c720f2b380a846ef352a04ced35e",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -154.115,
+              2.3958,
+              39.102
+            ],
+            "yaw": 339,
+            "pitch": -4,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "mouth-details.jpg",
+          "sha256": "a67707f604e5c83878895d1254b7e827713bbf3d1928de62f344e156d190e57a",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "note1",
+      "pose": [
+        -155.556,
+        34.203,
+        148.24982608792592,
+        -4.375920877166931
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -155.556,
+              2.3498,
+              34.203
+            ],
+            "yaw": 148.2498,
+            "pitch": -4.3759,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "note1-layout.jpg",
+          "sha256": "7b52f63a98a1d24fdda4109f864c846623671d381b043596237a49922011d6e3",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -155.556,
+              2.3498,
+              34.203
+            ],
+            "yaw": 148.2498,
+            "pitch": -4.3759,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "note1-details.jpg",
+          "sha256": "34db6ef11d522291eeb7de9a0e8c20b8a3e5aa36ad4a62ab629d8ac2ca4e2ddb",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "note2",
+      "pose": [
+        -153.854,
+        37.157,
+        148.24982608792592,
+        -4.375920877166931
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -153.854,
+              2.3535,
+              37.157
+            ],
+            "yaw": 148.2498,
+            "pitch": -4.3759,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "note2-layout.jpg",
+          "sha256": "ecd1e5fd613ee0daea8dc6d4421b97ed78521a3f5f85eca2ef5ad3da4b101cb7",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -153.854,
+              2.3535,
+              37.157
+            ],
+            "yaw": 148.2498,
+            "pitch": -4.3759,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "note2-details.jpg",
+          "sha256": "bb3412845d6d2545ac8b71b7c144252ab8bcc2fe49944ef3804bc0337bd9d399",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "note3",
+      "pose": [
+        -160.01610939849436,
+        23.626416221396454,
+        -166.79018945929232,
+        2.4175845174544044
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -160.0161,
+              2.3822,
+              23.6264
+            ],
+            "yaw": -166.7902,
+            "pitch": 2.4176,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "note3-layout.jpg",
+          "sha256": "9953be2a45df4b82656ff378fb7f76e8020ac4a0c36a2354ecc00fcd7ac53b0d",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -160.0161,
+              2.3822,
+              23.6264
+            ],
+            "yaw": -166.7902,
+            "pitch": 2.4176,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "note3-details.jpg",
+          "sha256": "10ac5201123dd74b6b024a579873ea087526f0fb0b44d33879ab80b36d7c6cc9",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "note4",
+      "pose": [
+        -157.44931091575233,
+        26.601373132906176,
+        174.5019551889501,
+        -10.412098824671999
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -157.4493,
+              2.3535,
+              26.6014
+            ],
+            "yaw": 174.502,
+            "pitch": -10.4121,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "note4-layout.jpg",
+          "sha256": "b0292c457c63fabd7ec20612ebddf74a890e74ff91e9f278b42253b9d9d2620f",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -157.4493,
+              2.3535,
+              26.6014
+            ],
+            "yaw": 174.502,
+            "pitch": -10.4121,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "note4-details.jpg",
+          "sha256": "a2877dbf42396cb37eb41e86650262365ed5dbf0e058b3427f55ac5a9ad48ed3",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "note5",
+      "pose": [
+        -155.28485865554373,
+        34.68078063286107,
+        -179.41988023243013,
+        -5.99164078476766
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -155.2849,
+              2.3532,
+              34.6808
+            ],
+            "yaw": -179.4199,
+            "pitch": -5.9916,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "note5-layout.jpg",
+          "sha256": "662c024673469b43f03e029c023e39c69b481de6502621cd2b4b7e6e33cee74f",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -155.2849,
+              2.3532,
+              34.6808
+            ],
+            "yaw": -179.4199,
+            "pitch": -5.9916,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "note5-details.jpg",
+          "sha256": "fc4cb33d97371462e880ea14e7379f561efed14be02843afed7ba6703466348b",
+          "flat": false
+        }
+      ]
+    },
+    {
+      "id": "note6",
+      "pose": [
+        -155.194622165508,
+        34.83998222295409,
+        -179.41988023243013,
+        -5.99164078476766
+      ],
+      "captures": [
+        {
+          "mode": "layout",
+          "camera": {
+            "position": [
+              -155.1946,
+              2.3542,
+              34.84
+            ],
+            "yaw": -179.4199,
+            "pitch": -5.9916,
+            "fov": 62,
+            "light": "daylight",
+            "details": "off"
+          },
+          "file": "note6-layout.jpg",
+          "sha256": "ad4d62bb1943bc2e48bee2ac2d070a1da520ee2ec64b4817ff586a640e3ef0b9",
+          "flat": false
+        },
+        {
+          "mode": "details",
+          "camera": {
+            "position": [
+              -155.1946,
+              2.3542,
+              34.84
+            ],
+            "yaw": -179.4199,
+            "pitch": -5.9916,
+            "fov": 62,
+            "light": "daylight",
+            "details": "done"
+          },
+          "file": "note6-details.jpg",
+          "sha256": "52e7aabfa390ef63ee906ccdbc63f868578f9bda7af94b0758c3ea696dc290bc",
+          "flat": false
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "H9-layout.jpg is a single colour. Unverified view, check camera obstruction.",
+    "H9-details.jpg is a single colour. Unverified view, check camera obstruction."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "url": "http://127.0.0.1:4688/afterlight?cam=H1&t=midday&q=performance&hud=0&autostart=1",
+  "result": {
+    "width": 375,
+    "height": 550,
+    "touch": 5,
+    "frames": 15,
+    "pos": [
+      -155.33,
+      1.7533333333333334,
+      38.82
+    ],
+    "fov": 78,
+    "yaw": 240.29000000000002,
+    "pitch": -10,
+    "walkable": true
+  },
+  "errors": []
+}

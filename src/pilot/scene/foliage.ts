@@ -1,7 +1,17 @@
+import { gateTroughs } from "./elenaLaneRepairs";
+import { addElenaPlantFinish } from "./elenaPlantFinish";
+import { westEdges, westPlanting, westPatioY, northEdges, northPatioY, planting as patioHedge } from "./northPatios";
+import { plantGatewayPatio } from "../areas/NP1/planting";
+import { southBeds } from "../areas/NP1/planting";
+import { floor as patioFloor, onPatio, patioFront, patioWest } from "../areas/NP1/plan";
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
+import { patioHedges, patioShrubs, patioTrees } from "../areas/MP1/patios";
+import { poolWestFront, westVines } from "../areas/MP1/westFronts";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
+import objects from "../../../data/objects.json";
+import { BIN_OFFSET } from "./props";
 import bedsSouth from "../../../data/elena_south_beds.json";
 import { lawns } from "./south";
 import { onPoolDeck } from "./poolPlan";
@@ -9,12 +19,14 @@ import garden from "../../../data/cervantes_garden_door.json";
 import lawn from "../../../data/junction_lawns.json";
 import { frameFrom, toWorld, toLocal, type P2 } from "../util/geom";
 import * as THREE from "three";
-import { mulberry32, range, type Rng } from "../util/rng";
+import poolFronts from "../../../data/north_pool_frontages.json";
+import { hashString, mulberry32, range, type Rng } from "../util/rng";
 import { bark } from "../render/materials/surfaces";
 import type { Mats } from "./materials";
+import { bedMound, narrowBed } from "./bedFit";
 import type { Architecture } from "./architecture";
 import { MeshBuilder } from "../util/mesh";
-import { INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR, WALK_GARDEN, WALK_COURT } from "./site";
+import { INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, LANES, laneProject, MIGUEL, MIGUEL_HW, MIGUEL_LEN, WALK, WALK_FLOOR, WALK_GARDEN, WALK_COURT } from "./site";
 
 /** Accumulates instance transforms and colours for one geometry, then emits an InstancedMesh. */
 class Scatter {
@@ -40,6 +52,171 @@ class Scatter {
     im.computeBoundingSphere();
     return im;
   }
+
+  // Partition high-count leaf batches once. Three culls each sphere
+  // independently for the main view, reflections and shadow cameras.
+  leafBatches(name: string, cellSize: number, distant?: number[]) {
+    const batches: THREE.InstancedMesh[] = [];
+    if (cellSize) {
+      const cells = new Map<string, number[]>();
+      for (let i = 0; i < this.mats.length; i++) {
+        const m = this.mats[i].elements;
+        const key = Math.floor(m[12] / cellSize) + "," + Math.floor(m[14] / cellSize);
+        let ids = cells.get(key);
+        if (!ids) cells.set(key, ids = []);
+        ids.push(i);
+      }
+      for (const ids of cells.values()) {
+        const geo = this.geo.clone();
+        // Preserve the shader's original gl_InstanceID after regrouping.
+        // Zero means an unpartitioned mesh on this shared leaf material.
+        geo.setAttribute("aSeed", new THREE.InstancedBufferAttribute(Float32Array.from(ids, i => i + 1), 1));
+        const cell = new Scatter(geo, this.mat, this.cast);
+        for (const i of ids) {
+          cell.mats.push(this.mats[i]);
+          cell.cols.push(this.cols[i]);
+        }
+        // Local blades span y=0..1. Bound gust * flex at one. Expand
+        // before computing the object sphere so instance scale applies.
+        geo.computeBoundingSphere();
+        geo.boundingSphere!.radius += .06 * Math.hypot(1, .6, 1);
+        const mesh = cell.build(name)!;
+        if (distant) addLeafDistanceRange(mesh, distant);
+        batches.push(mesh);
+      }
+    } else {
+      const mesh = this.build(name);
+      if (mesh) batches.push(mesh);
+    }
+    return batches;
+  }
+}
+
+// Scratch space shared across cells. Rebuild from the actual camera so
+// a reflection or second view never uses the main camera's clip planes.
+const leafClip = new THREE.Matrix4();
+const leafFrustum = new THREE.Frustum();
+
+// Keep a single vertex/instance buffer. Only change which triangles
+// are submitted. The cached shadow always uses the full silhouette.
+function addLeafDistanceRange(mesh: THREE.InstancedMesh, distant: number[]) {
+  const geo = mesh.geometry;
+  const full = geo.index!.count;
+  geo.setIndex([...geo.index!.array, ...distant]);
+  const near = () => geo.setDrawRange(0, full);
+  near();
+  mesh.onBeforeShadow = near;
+  // Long hedge cells can pass Three's sphere test while entirely offscreen.
+  // Include the maximum local bend before transforming each blade, then
+  // allow a millimetre for rounding. As below, cell space is world space.
+  geo.computeBoundingBox();
+  geo.boundingBox!.expandByScalar(.06);
+  mesh.computeBoundingBox();
+  const box = mesh.boundingBox!.expandByScalar(.001);
+  const count = mesh.count;
+  mesh.onAfterRender = () => { mesh.count = count; };
+  const eye = new THREE.Vector3();
+  mesh.onBeforeRender = (_r, _scene, camera) => {
+    leafClip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    leafFrustum.setFromProjectionMatrix(leafClip);
+    if (!leafFrustum.intersectsBox(box)) {
+      // Three skips instanced draws with zero instances. Restore the
+      // count in onAfterRender so shadow passes keep every blade.
+      mesh.count = 0;
+      return;
+    }
+    const sphere = mesh.boundingSphere!;
+    eye.setFromMatrixPosition(camera.matrixWorld);
+    // This group and its parents have identity transforms. Keep the
+    // closest edge of each cell detailed while walking beside the bed.
+    if (eye.distanceToSquared(sphere.center) > (sphere.radius + 4.5) ** 2)
+      geo.setDrawRange(full, distant.length);
+    else near();
+  };
+}
+
+// Only for opaque, stationary geometry. Group whole pieces by their centre,
+// retaining insertion order within each cell and bounding every vertex.
+function staticRanges(parts: THREE.BufferGeometry[]) {
+  const cells = new Map<number, { box: THREE.Box3; pieces: THREE.BufferGeometry[] }>();
+  const box = new THREE.Box3(), centre = new THREE.Vector3();
+  for (const part of parts) {
+    box.setFromBufferAttribute(part.getAttribute("position") as THREE.BufferAttribute);
+    box.getCenter(centre);
+    // Keep the existing 8 m cells contiguous. Four smaller boxes let
+    // the visible range start or end partway through a boundary cell.
+    const x = Math.floor(centre.x/4), z = Math.floor(centre.z/4);
+    const cell8 = Math.floor(x/2)*1024 + Math.floor(z/2);
+    const key = 4*cell8 + 2*(x & 1) + (z & 1);
+    let cell = cells.get(key);
+    if (!cell) {
+      cell = { box: new THREE.Box3(), pieces: [] };
+      cells.set(key,cell);
+    }
+    cell.box.union(box);
+    cell.pieces.push(part);
+  }
+  parts.length = 0;
+  let end = 0;
+  return [...cells.keys()].sort((a,b) => a-b).map(key => {
+    const { box, pieces } = cells.get(key)!;
+    const start = end;
+    for (const piece of pieces) {
+      parts.push(piece);
+      end += (piece.index ?? piece.getAttribute("position")).count;
+    }
+    return { start, end, box: box.expandByScalar(.001) };
+  });
+}
+
+function addStaticRanges(mesh: THREE.Mesh, ranges: ReturnType<typeof staticRanges>) {
+  const geo = mesh.geometry;
+  const restore = () => geo.setDrawRange(0,geo.index!.count);
+  restore();
+  mesh.onBeforeShadow = restore;
+  mesh.onAfterRender = restore;
+  mesh.onBeforeRender = (_r, _scene, camera) => {
+    leafClip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(mesh.matrixWorld);
+    leafFrustum.setFromProjectionMatrix(leafClip);
+    // Trim only the ends. Including gaps keeps the batch at one draw.
+    let first = 0, last = ranges.length-1;
+    while (first<=last && !leafFrustum.intersectsBox(ranges[first].box)) first++;
+    if (first>last) {
+      geo.setDrawRange(0,0);
+      return;
+    }
+    while (last>first && !leafFrustum.intersectsBox(ranges[last].box)) last--;
+    const start = ranges[first].start;
+    geo.setDrawRange(start,ranges[last].end-start);
+  };
+}
+
+// The two pool patches extend the garden batch's sphere across the pool.
+// Keep one draw when both are visible, but only submit the visible ranges.
+function addSoilRanges(mesh: THREE.Mesh, poolVertex: number, poolIndex: number) {
+  const geo = mesh.geometry;
+  const full = geo.index!.count;
+  const positions = geo.getAttribute("position").array;
+  const bounds = (start: number, end: number) => {
+    // View the merged vertex data without copying it or uploading a second buffer.
+    const part = new THREE.BufferGeometry();
+    part.setAttribute("position", new THREE.BufferAttribute(positions.subarray(start,end),3));
+    part.computeBoundingSphere();
+    return part.boundingSphere!;
+  };
+  const gardens = bounds(0, poolVertex*3);
+  const pool = bounds(poolVertex*3, positions.length);
+  const restore = () => geo.setDrawRange(0,full);
+  restore();
+  mesh.onBeforeShadow = restore;
+  mesh.onAfterRender = restore;
+  mesh.onBeforeRender = (_r, _scene, camera) => {
+    leafClip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(mesh.matrixWorld);
+    leafFrustum.setFromProjectionMatrix(leafClip);
+    const start = leafFrustum.intersectsSphere(gardens) ? 0 : poolIndex;
+    const end = leafFrustum.intersectsSphere(pool) ? full : poolIndex;
+    geo.setDrawRange(start,end-start);
+  };
 }
 
 /** Flat leaf blade, base at the origin, tip at +y = 1, in the xy plane. */
@@ -80,6 +257,32 @@ function bladeGeo(w = 0.16, fold = 0.5): THREE.BufferGeometry {
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** One overlapping hibiscus petal, rising from a narrow throat and
+ * curling back at the rounded, slightly crimped outer edge. */
+function hibiscusPetal(): THREE.BufferGeometry {
+  const pos:number[]=[], uv:number[]=[], indices:number[]=[];
+  const rows=[[.052,.69,.016],[.252,.79,.155],[.55,.84,.248],[.837,.71,.292],[1,.48,.257]];
+  for(const [i,[radius,halfAngle,height]] of rows.entries()){
+    for(let k=0;k<=6;k++){
+      const u=k/3-1, a=halfAngle*u+radius*.19;
+      const r=radius*(1-.15*u*u*radius+.019*Math.sin(8*u)*radius);
+      const y=height+radius*(.066*u+.085*u*u+.033*Math.cos(9*u)*radius);
+      pos.push(Math.cos(a)*r,y,Math.sin(a)*r);
+      uv.push(k/6,radius);
+      if(i && k){
+        const n=i*7+k;
+        indices.push(n-8,n-7,n,n-8,n,n-1);
+      }
+    }
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(indices);
   g.computeVertexNormals();
   return g;
 }
@@ -216,6 +419,38 @@ function featherFrondGeo(len = 2.6, pinnae = 34): THREE.BufferGeometry {
   return g;
 }
 
+/** A drooping twig of pinnate leaves, small paired leaflets on each (IMG_2341, 2505, 2679).
+ * Origin at the twig's base, reaching 0.8 m along -z. */
+function pinnateSprayGeo(): THREE.BufferGeometry {
+  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  const twig = (t: number) => new THREE.Vector3(0.03 * Math.sin(t * 5), 0.1 * t - 0.3 * t * t, -0.5 * t);
+  const up = new THREE.Vector3(0, 1, 0);
+  for (let k = 0; k < 6; k++) {
+    // Leaves alternate along the twig; the last one carries on from its tip.
+    const side = k === 5 ? 0.12 : k % 2 ? 1 : -1, root = twig(0.12 + k * 0.176);
+    const out = new THREE.Vector3(side * 0.85, 0.12, k === 5 ? -1 : -0.55).normalize(), len = 0.3 - 0.012 * k;
+    const across = new THREE.Vector3().crossVectors(out, up).normalize();
+    for (let j = 0; j < 6; j++) {
+      const t = (j + 1) / 6, base = root.clone().addScaledVector(out, len * t).addScaledVector(up, -0.17 * t * t);
+      const size = 0.098 * (1 - 0.45 * Math.abs(t - 0.45));
+      for (const s of [-1, 1]) {
+        const dir = across.clone().multiplyScalar(s).addScaledVector(out, 0.35).addScaledVector(up, -0.22).normalize();
+        const wide = out.clone().multiplyScalar(size * 0.24), b = pos.length / 3;
+        const mid = base.clone().addScaledVector(dir, size * 0.5), end = base.clone().addScaledVector(dir, size);
+        for (const v of [base, mid.clone().add(wide), end, mid.clone().sub(wide)]) pos.push(v.x, v.y, v.z);
+        uv.push(0.5, 0, 1, 0.5, 0.5, 1, 0, 0.5);
+        idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
 const _m = new THREE.Matrix4();
 const _q = new THREE.Quaternion();
 const _e = new THREE.Euler();
@@ -253,7 +488,7 @@ export interface Foliage {
   emitters: { x: number; z: number; kind: "cicada" }[];
 }
 
-export interface PlantBall { x: number; y: number; z: number; r: number; n: number; hall?: boolean; flower?: "red" | "none" }
+export interface PlantBall { x: number; y: number; z: number; r: number; n: number; hall?: boolean; retired?: boolean; flower?: "red" | "none" }
 
 export function buildFoliage(M: Mats, archi: Architecture, density: number, isWalkable: (x: number, z: number, m: number) => boolean, balls: PlantBall[] = []): Foliage {
   const group = new THREE.Group();
@@ -267,6 +502,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const fanS = new Scatter(fanFrondGeo(), M.fronds);
   const featherS = new Scatter(featherFrondGeo(), M.fronds);
   const bladeS = new Scatter(bladeGeo(0.16), M.fronds);
+  const sprayS = new Scatter(pinnateSprayGeo(), M.leaves);
   const tuftS = new Scatter(bladeGeo(0.05, 0.2), M.leaves, false);
   const cores: THREE.BufferGeometry[] = [];
   const mounds: THREE.BufferGeometry[] = [];
@@ -283,6 +519,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const obstacles: Obstacle[] = [];
   const emitters: Foliage["emitters"] = [];
   const D = Math.max(0.3, density);
+  const mobile = D === .5;
+  // Performance has no screen-space AO. Approximate the shelter of the
+  // yucca crown only on the marked gate fronds and trunks.
+  if (mobile) {
+    for (const material of [M.fronds, M.bark]) {
+      material.defines = { ...material.defines, GATE_PLANT_AO: 1 };
+    }
+  }
 
   const trunk = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, r0: number, r1: number, list = trunks) => {
     const len = Math.hypot(x1 - x0, y1 - y0, z1 - z0);
@@ -335,7 +579,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
 
   for (const b of balls) {
     // Keep the legacy random stream for every other planting group.
-    const discard = b.hall ? checkpoint([leafS.mats, leafS.cols, cores]) : undefined;
+    const discard = b.hall || b.retired ? checkpoint([leafS.mats, leafS.cols, flowerS.mats, flowerS.cols, cores]) : undefined;
     leafBall(b.x, b.y, b.z, b.r, Math.round(b.n * 1.6), 1, leafS, 0.092, b.flower === "red" ? { col: () => new THREE.Color(0.72, range(rng, 0.01, 0.05), 0.03), frac: 0.14, sc: flowerS, size: 0.032 } : undefined);
     discard?.();
   }
@@ -396,6 +640,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   clipped(10.08, 0.92, 0.35, 1.37, 0.73, 0.37, 0.02, 1550);
   clipped(11.15, -0.93, 0.35, 1.36, 0.73, 0.30, 0.015, 1300);
   clipped(11.55, 0.94, 0.35, 1.48, 0.68, 0.36, -0.03, 1500);
+  addElenaPlantFinish(hedgeS, D, cores, trunk);
 
   // IMG_2202 / 2521: slender leaves rise from the existing crown
   // before bending towards the floor. Each strip shares the same root.
@@ -500,6 +745,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const planting = mulberry32(3164);
   const {from, to} = north.lane;
   const corner = frameFrom(to as P2,[to[0]-from[0],to[1]-from[1]]);
+  const elena = frameFrom(from as P2,[to[0]-from[0],to[1]-from[1]]);
   const palms = [
     [1.98, 1.53, .57, .45],
     [2.43, 1.56, 1.33, .53],
@@ -548,12 +794,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       place(fanS,x,y,z,-tilt,yaw,roll,size,tone);
     }
   }
-  for(const side of [-1,1]) for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
-    const [x,z]=toWorld(GATE,a,side*0.97);
-    for(const offset of [-0.23,0,0.23]) for(let i=0;i<32;i++)
-      place(bladeS,x+offset*GATE.ax,0.313,z+offset*GATE.az,-range(planting,0.18,1.35),2.4*i,0,
-      range(planting,0.25,0.49),green(planting,2).multiplyScalar(i%4 ? 1 : 2.4));
-  }
+  // IMG_2363/2974. Neither side carries agaves. The two former rows
+  // led the blade batch, each station with three fans of 32 blades.
+  // Preserve their colour IDs and five planting draws per blade
+  // (tilt, scale, RGB) without allocating the discarded instances.
+  const retired = 2 * gateTroughs.length * 3 * 32;
+  for (let i=0; i<retired*5; i++) planting();
+  const offset = new Float32Array(bladeS.geo.getAttribute("position").count);
+  bladeS.geo.setAttribute("aSeed",new THREE.BufferAttribute(offset.fill(4 * 3 * 32),1));
   const standard = lawn.trees[0];
   const [tx,tz] = standard.point;
   // Preserve the historic scatter sequence outside this lawn.
@@ -581,7 +829,13 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const [along,across] = toLocal(SOUTH,b.x,b.z);
     const mouth = along>.7 && along<2.2 && across<0 && across> -1.55;
     const [station, lateral] = toLocal(WALK, b.x, b.z);
-    const portalBed = b.lane === "elena-north" && Math.abs(station + 2.86) < .12 && Math.abs(lateral) < 2.42;
+    // IMG_2459. The generic west mound at the south jamb projects
+    // through the first riser. The clipped jade already fills this return.
+    // Retire only its visual batch and preserve the seeded sequence.
+    const portalBed = b.lane === "elena-north" && (
+      (Math.abs(station + 2.86) < .12 && Math.abs(lateral) < 2.42) ||
+      (b.nx < 0 && Math.abs(b.s - 23.85) < .1)
+    );
     const [ga,gc] = toLocal(gardenFrame,b.x,b.z);
     const blueBed = b.lane==="cervantes" && Math.abs(ga-.72)<.10 && Math.abs(gc+.60)<.10;
     const trough = b.lane==="cervantes" && Math.abs(ga+1.08)<.10 && Math.abs(gc+.60)<.10;
@@ -611,6 +865,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // kerb. Keep the original scatter, including every random draw.
     const besideDoor = b.lane==="cervantes" && Math.abs(gc+.60)<.10 && ga> -1.8 && ga< -1.4;
     const restoreCorner=besideDoor ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols]) : undefined;
+    // Keep the original draws, ground litter and obstacle pins. Fit
+    // narrow beds and the west beds against the recessed grilles.
+    const byGrille = b.lane === "elena-north" && b.nx < 0 &&
+      b.s >= 19.6 && b.s < 30;
+    const narrow = narrowBed(b);
+    const before = byGrille || narrow ? {
+      cores: cores.length, soil: mounds.length,
+      batches: [leafS, hedgeS, bigLeafS, bladeS, flowerS, herbS].map(batch => ({ batch, first: batch.mats.length })),
+    } : undefined;
     const prev = beds[i - 1];
     const contiguous = prev && prev.lane === b.lane && Math.hypot(prev.x - b.x, prev.z - b.z) < 0.9;
     run = contiguous ? run + 1 : 0;
@@ -630,11 +893,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const base = b.lane === "garden" ? WALK_FLOOR : 0.0;
       const tx = -b.nz, tz = b.nx;
       if (i % 2 === 0 && w > 0.35) {
-        const mg = new THREE.SphereGeometry(1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2);
-        mg.scale(Math.min(0.6, w * 0.6), 0.2 + 0.06 * vr(), 0.45);
-        mg.rotateY(Math.atan2(b.nx, b.nz));
-        mg.translate(b.x, base + 0.08, b.z);
-        mounds.push(mg);
+        mounds.push(bedMound(b, base, 0.2 + 0.06 * vr(), narrow));
         const pick = mulberry32(i * 977 + zone)();
         if (pick < 0.5) {
           // rounded shrub with a dark core so it has real mass and self-shadow
@@ -670,7 +929,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const n = Math.round(120 * D);
           for (let k = 0; k < n; k++) {
             const a = vr() * Math.PI * 2, rr = Math.sqrt(vr()) * Math.min(0.32, w * 0.4);
-            const x = b.x + Math.cos(a) * rr, z = b.z + Math.sin(a) * rr;
+            let x = b.x + Math.cos(a) * rr, z = b.z + Math.sin(a) * rr;
+            // At the opposite pier a tilted herb crosses the lane face
+            // on Performance. Leave room for the spray, moving its flowers
+            // with the stem and preserving the seed for downstream beds.
+            if (b.lane === "elena-north" && Math.abs(station) < .3 && lateral > 1.95 && lateral < 2.6) {
+              const inset = Math.max(0, 2.18 - toLocal(WALK, x, z)[1]);
+              x += inset * WALK.cx;
+              z += inset * WALK.cz;
+            }
             const hgt = range(vr, 0.5, 0.9) * (1 - rr * 0.8);
             const col = new THREE.Color(range(vr, 0.12, 0.2), range(vr, 0.2, 0.28), range(vr, 0.12, 0.18));
             place(herbS, x, base + 0.1, z, range(vr, -0.35, 0.35) + (rr > 0.2 ? 0.2 : 0), vr() * 6.3, range(vr, -0.3, 0.3), hgt, col);
@@ -678,12 +945,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           }
         } else {
           // agave rosette: thick blue-grey blades fanning out from the soil
+          // Keep the rosettes in Miguel's first bay within the 1.25 m bed.
+          // Steepen the outer blades without shortening the upright tips.
+          const miguel = b.lane === "miguel-inner" && b.s < 9.5;
           const n = 16;
           for (let k = 0; k < n; k++) {
             const a = (k / n) * Math.PI * 2 + vr() * 0.3;
             const tilt = k < 5 ? range(vr, 0.15, 0.4) : range(vr, 0.6, 1.15);
             const col = new THREE.Color(range(vr, 0.17, 0.22), range(vr, 0.26, 0.32), range(vr, 0.22, 0.27));
-            place(bladeS, b.x, base + 0.16, b.z, -tilt, a, 0, range(vr, 0.75, 1.0), col);
+            place(bladeS, b.x, base + 0.16, b.z, miguel ? -tilt * .44 : -tilt, a, 0, range(vr, 0.75, 1.0), col);
           }
           obstacles.push({ x: b.x, z: b.z, r: 0.3 });
         }
@@ -747,6 +1017,31 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     } else {
       // low mounded ground cover
       leafBall(b.x, 0.18, b.z, 0.3, 90, 0, leafS, 0.07);
+    }
+    if (before) {
+      // The tile starts at 1.546 m and the kerb ends at .87 m beside
+      // the grille. Its wider mound moves with its existing plants.
+      // Narrow lanes already size the soil at construction.
+      const { cover, fan } = narrow ?? (() => {
+        const basis = new THREE.Matrix4().makeBasis(
+          new THREE.Vector3(elena.ax,0,elena.az), new THREE.Vector3(0,1,0),
+          new THREE.Vector3(elena.cx,0,elena.cz));
+        const local = basis.clone().setPosition(b.x,0,b.z).invert();
+        // The first painted returns project to c=1.39–1.43.
+        const shallow = b.s < 25;
+        // Shorten the two end clusters away from the portal jambs.
+        const end = b.s < 20 ? -1 : b.s < 24 ? 1 : 0;
+        const [x,z] = toWorld(elena,b.s + end * .41,shallow ? 1.13 : 1.20);
+        const fit = (depth: number) => basis.clone().setPosition(x,0,z)
+          .scale(new THREE.Vector3(end ? .52 : shallow ? .82 : 1,1,depth)).multiply(local);
+        return { cover: fit(shallow ? .30 : .40), fan: fit(shallow ? .21 : .28) };
+      })();
+      for (const { batch, first } of before.batches)
+        for (let j = first; j < batch.mats.length; j++)
+          batch.mats[j].premultiply(batch === bladeS ? fan : cover);
+      for (let j = before.cores; j < cores.length; j++) cores[j].applyMatrix4(cover);
+      if (byGrille)
+        for (let j = before.soil; j < mounds.length; j++) mounds[j].applyMatrix4(cover);
     }
     if (restoreCorner) {
       // IMG_2539/2463. The 500 mm rim behind the low trough belongs
@@ -992,14 +1287,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
 
   // Shared tapered, curved wood for the east tree and wall climbers.
-  const eastBranch = (stations: [number, number, number, number][], target = eastWood) => {
+  const eastBranch = (stations: [number, number, number, number][], target = eastWood, fluted = false) => {
     const curve = new THREE.CatmullRomCurve3(stations.map(([a,c,y]) => {
       const [x,z] = toWorld(WALK, a, c);
       return new THREE.Vector3(x, y, z);
     }));
     const length = curve.getLength();
-    const segments = stations.length * 3;
-    const sides = 10;
+    const segments = stations.length * (fluted ? 6 : 3);
+    const sides = fluted ? 32 : 10;
     const tube = new THREE.TubeGeometry(curve, segments, 1, sides);
     const pos = tube.getAttribute("position"), normals = tube.getAttribute("normal");
     const ring = new THREE.Vector3();
@@ -1011,9 +1306,22 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const radius = THREE.MathUtils.lerp(stations[k][3], stations[k + 1][3], t - k);
       for (let j = 0; j <= sides; j++) {
         const index = i * (sides + 1) + j;
-        const r = radius * (1 + .075 * Math.sin(6 * Math.PI * j / sides + 3 * u));
+        // IMG_2538. Taper shallow grooves into the trunk below the fork.
+        const phase = 2 * Math.PI * j / sides;
+        const grain = fluted ? .04 * Math.sin(7*phase + 4*u + .32*Math.sin(18*u)) +
+          .022 * Math.cos(13*phase - 5*u) + .013 * Math.sin(8*phase + 61*u) : 0;
+        const r = radius * (1 + .075 * Math.sin(6 * Math.PI * j / sides + 3 * u) + grain);
         pos.setXYZ(index, ring.x + r * normals.getX(index), ring.y + r * normals.getY(index),
           ring.z + r * normals.getZ(index));
+      }
+    }
+    if (fluted) {
+      tube.computeVertexNormals();
+      // Rejoin the two UV edges so the furrows wrap without a hard seam.
+      for (let i = 0; i <= segments; i++) {
+        const k = i * (sides + 1);
+        ring.fromBufferAttribute(normals, k).add(new THREE.Vector3().fromBufferAttribute(normals, k+sides)).normalize();
+        for (const edge of [k, k+sides]) normals.setXYZ(edge, ring.x, ring.y, ring.z);
       }
     }
     target.push(tube);
@@ -1096,36 +1404,116 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
-  // IMG_2203 and 2538: the toe is clipped low, exposing the soil
-  // and the slim shrub beside the tree. Stay behind the existing rim.
-  const toe = mulberry32(2538);
-  for (let i = 0; i < 22; i++) {
-    const c = 2.45 - i * .228;
-    const [x,z] = toWorld(WALK, -2.49 + .01*c, c);
-    const h = range(toe,.275,.33);
-    trunk(x,0,z,x,h,z,.022,.012,eastWood);
-    leafBall(x,h,z,.166,91,1,hedgeS,.061,undefined,toe);
-    const [bx,bz] = toWorld(WALK,-3.18 + .01*c,c);
-    trunk(bx,0,bz,bx,.145,bz,.014,.007,eastWood);
-    leafBall(bx,range(toe,.135,.235),bz,.17,48,1,leafS,.081,undefined,toe);
+  // IMG_2686. The west jade hedge turns in at the southern jamb.
+  // Photo note 5o2l. Ease the first three centres along the bed to
+  // clear the painted pier foot. Spacing is provisional, preserving
+  // the hedge profile, stem count and the far end against the grille.
+  const jade = mulberry32(268623);
+  for (const [station, offset, height, radius] of [
+    [24.11,1.095,.33,.155],[24.26,1.16,.40,.186],[24.42,1.105,.36,.165],
+    [24.58,1.15,.43,.195],[24.81,1.11,.39,.161],
+  ]) {
+    const [x,z] = toWorld(elena,station,offset);
+    trunk(x,0,z,x,height,z,.018,.008,eastWood);
+    leafBall(x,height,z,radius,155,1,hedgeS,.071,undefined,jade);
   }
-  // IMG_2203: provisional fan of stems with a dense lower skirt, leaving
-  // the bed soil around the tree visible. Separate seeds keep the forks
-  // anchored to the same positions at every leaf density.
-  const shrub = mulberry32(22032);
-  const [sx,sz] = toWorld(WALK,-2.96,.36);
-  for (let j = 0; j < 8; j++) {
-    const a = range(shrub,-3.05,-2.82), c = .045 + j * .084;
-    const [tx,tz] = toWorld(WALK,a,c);
-    const y = range(shrub,.68,.85) - .28 * Math.abs(c - .38);
-    trunk(sx,0,sz,tx,y,tz,.017,.006,eastWood);
-    for (let k = 0; k < 3; k++) {
-      const t = .33 + k * .23;
-      const [x,z] = toWorld(WALK,a + range(shrub,-.055,.078),c + range(shrub,-.045,.045));
-      const h = y * t + .105;
-      trunk(sx+(tx-sx)*t,y*t,sz+(tz-sz)*t,x,h,z,.006,.002,eastWood);
-      leafBall(x,h,z,range(shrub,.112,.156),52,k === 2 ? 2 : 1,leafS,.084,undefined,toe);
+
+  // IMG_2686. Pale strappy edging starts south of the clipped return,
+  // under the next magnolia. The soil at the arch itself stays exposed.
+  const edging = mulberry32(268625);
+  for (let j = 0; j < 12; j++) {
+    const [x,z] = toWorld(elena,24.83+.20*j, range(edging,-1.24,-1.19));
+    for (let k = 0; k < 24; k++) {
+      const yaw = 2.4*k + j;
+      const tilt = range(edging,-2.39,-1.68);
+      const outward = Math.sin(yaw)*elena.cx + Math.cos(yaw)*elena.cz;
+      const size = range(edging,.39,.53) * (1 - .29 * Math.max(0,outward));
+      const tint = new THREE.Color(.24,.31,.088).multiplyScalar(range(edging,.65,1.36));
+      place(straps,x,.01,z,tilt,yaw,range(edging,-.2,.2),size,tint);
     }
+  }
+
+  {
+  // IMG_2203, 2456 and 2538. Low clipped edging with a clear strip
+  // of soil to the wall planting. Heights and pruning are provisional.
+  const toe = mulberry32(2538), edging = mulberry32(2456);
+  // IMG_2458. The low rows are interwoven across the gaps between
+  // plants. Provisional lateral spread and mottled olive tips.
+  const edgeStems = mulberry32(24581), edgeTips = mulberry32(24582);
+  const clippedToe = (station: number, front: boolean, cut: number) => {
+    const c = station + range(edgeStems,-.026,.026);
+    const a = front ? -2.522 + range(edging,-.01,.01)
+      : (Math.abs(c) < .62 ? -3.207 : -3.155) + range(edgeStems,-.009,.011);
+    const [x,z] = toWorld(WALK,a + .009*c,c);
+    const h = front ? range(toe,.158,.177) : range(toe,.135,.235);
+    const height = front ? h*cut : .053 + .086*cut;
+    trunk(x,0,z,x,height,z,.012,.006,eastWood);
+    const sc = front ? hedgeS : leafS, start = sc.mats.length;
+    // Retain the original leaf counts and subsequent wind IDs.
+    const width = front ? .58 : .40, span = front ? .89 : .84;
+    leafBall(x,h,z,front ? range(edging,.146,.162) : .17,front ? 91 : 48,1,sc,.048,undefined,toe);
+    const angle = Math.atan2(WALK.az,WALK.ax);
+    cores[cores.length-1].translate(-x,-h,-z).rotateY(angle)
+      .scale(width,front ? cut*.87 : .34,span).rotateY(-angle).translate(x,height,z);
+    const shoots: THREE.Line3[] = [];
+    for (const side of [-1,1]) {
+      const base = new THREE.Vector3(x,height*range(edgeStems,.54,.81),z);
+      const reach = Math.min(range(edgeStems,.131,.178),2.48-side*c);
+      const at = (d: number, r: number, y: number) => new THREE.Vector3(
+        x+d*WALK.ax+side*r*WALK.cx,y,z+d*WALK.az+side*r*WALK.cz);
+      const elbow = at(front ? .058+side*.015 : side*.023,reach*.53,
+        height*range(edgeStems,1.02,1.35));
+      const end = at(front ? .046 : side*.017,reach,height*range(edgeStems,1.14,1.52));
+      for (const segment of [new THREE.Line3(base,elbow),new THREE.Line3(elbow,end)]) {
+        const {start:u,end:v} = segment;
+        trunk(u.x,u.y,u.z,v.x,v.y,v.z,u===base ? .005 : .003,u===base ? .003 : .0013,eastWood);
+        shoots.push(segment);
+      }
+    }
+    const bud = new THREE.Vector3();
+    for (let j = start; j < sc.mats.length; j++) {
+      const m = sc.mats[j], k = j-start;
+      if (k%9 === 8) bud.set(x,height*range(edgeTips,.76,1),z);
+      else shoots[k%4].at(range(edgeTips,.08,1),bud);
+      m.setPosition(bud);
+      const scale = Math.min(front ? 1.03 : 1.20,bud.y/.066);
+      m.scale(bud.setScalar(scale));
+      const top = THREE.MathUtils.smoothstep(m.elements[13],height*.65,height*1.28);
+      sc.cols[j].multiplyScalar(.57 + .82*top);
+      sc.cols[j].r *= 1.21 + .55*top;
+    }
+  };
+  for (let i = 0; i < 22; i++) {
+    const c = 2.39 - i * .226 + range(edging,-.016,.016);
+    const shoulder = THREE.MathUtils.smoothstep(Math.abs(c),.54,1.64);
+    clippedToe(c,true,range(edging,.15,.34)+.42*shoulder);
+    clippedToe(c,false,range(edging,.28,.62));
+  }
+
+  // Several bare forks are visible beneath the open spray beside the
+  // pollard. Keep their structure independent of the leaf density.
+  const shrub = mulberry32(22032), buds = mulberry32(25381);
+  const bud = new THREE.Vector3();
+  for (const [a,c,y] of [[-2.85,.086,.63],[-2.90,.31,.94],[-2.81,.48,.74],[-2.96,.71,.68]]) {
+    const [sx,sz] = toWorld(WALK,range(shrub,-2.955,-2.84),.36 + (c-.36)*.36);
+    const [tx,tz] = toWorld(WALK,a,c);
+    trunk(sx,0,sz,tx,y,tz,.014,.003,eastWood);
+    for (let k = 0; k < 6; k++) {
+      const t = .38 + k*.101;
+      const start = new THREE.Vector3(sx+(tx-sx)*t,y*t,sz+(tz-sz)*t);
+      const da = range(shrub,-.115,.095);
+      const dc = (k%2 ? -1 : 1)*range(shrub,.085,.19);
+      const tip = start.clone().add(new THREE.Vector3(da*WALK.ax+dc*WALK.cx,range(shrub,.075,.185),da*WALK.az+dc*WALK.cz));
+      trunk(start.x,start.y,start.z,tip.x,tip.y,tip.z,.004,.0015,eastWood);
+      for (let i = 0; i < Math.round(52*D); i++) {
+        bud.lerpVectors(start,tip,range(buds,.17,1));
+        const tone = green(buds,2).multiplyScalar(range(buds,.53,1.14));
+        tone.b *= 1.29;
+        place(leafS,bud.x,bud.y,bud.z,range(buds,.35,2.18),i*2.4 + k,
+          range(buds,-.65,.65),range(buds,.046,.093),tone);
+      }
+    }
+  }
   }
 
   // 1b. Blown petals and dry leaves tucked into the wall-floor corners of the walkway and Calle Miguel
@@ -1168,7 +1556,162 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     drift(MIGUEL, 1.0, MIGUEL_LEN - 0.3, MIGUEL_HW, RISE, 3);
   }
 
+  // IMG_3170. The reverse fork carries broad dark leaves, with an
+  // open notch above the split and a longer spray drooping left.
+  // Reach, density and tone are provisional. Append last so the
+  // existing batches retain their per-instance shader seeds.
+  const reverseGate: [THREE.Vector3,THREE.Vector3][] = [];
+  const fillGate = () => {
+    if (!reverseGate.length) return;
+    const flush = mulberry32(31702974), bud = new THREE.Vector3();
+    const facing = Math.atan2(-GATE.ax,-GATE.az);
+    for (let k=0;k<Math.round(1888*D);k++) {
+      const [p,q] = reverseGate[k%reverseGate.length];
+      bud.lerpVectors(p,q,range(flush,.06,1));
+      // IMG_3170. Broader leaves on the reverse side of the wall.
+      // Let the outer blades hang over the fork, clear of the iron.
+      const [a,c] = toLocal(GATE,bud.x,bud.z);
+      const free = Math.min(.79+a,-.18-a,-c-.97);
+      const size = Math.min(range(flush,.122,.202),.83*free);
+      const tone = (flush()<.21 ? new THREE.Color(.117,.17,.072)
+        : new THREE.Color(.057,.094,.053)).multiplyScalar(range(flush,.72,1.56));
+      const yaw = facing+range(flush,-1.3,1.3);
+      _e.set(range(flush,.92,2.97),yaw,range(flush,-1.06,1.06),"YXZ");
+      _s.set(size*range(flush,1.46,1.87),size,size);
+      leafS.add(_m.compose(bud,_q.setFromEuler(_e),_s),tone);
+    }
+  };
+  // IMG_2363/2974. The right-hand vine trails onto the curved coping.
+  // Estimate its stem paths and the smaller spray over the west return.
+  // Retain the two existing instance ranges, including their seed order.
+  const trainGate = (side:number, leaves:number, sprays:number) => {
+    const east = side < 0;
+    const cane = mulberry32(east ? 2363 : 2974), tips = mulberry32(east ? 29742363 : 23632974);
+    const point = (a:number,c:number,y:number) => {
+      const [x,z] = toWorld(GATE,a,side*c);
+      return new THREE.Vector3(x,y,z);
+    };
+    const shoots: [THREE.Vector3,THREE.Vector3,boolean][] = [];
+    const grow = (p:THREE.Vector3, q:THREE.Vector3, radius:number, count=0) => {
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,radius,radius*.72);
+      for (let j=0; j<count; j++) {
+        const base = p.clone().lerp(q,(j+range(cane,.27,.99))/count);
+        const [a,d] = toLocal(GATE,base.x,base.z);
+        // IMG_3170/2363. Let the tips trail sideways over the white
+        // cap, with a few dropping down the street face. Estimate
+        // the reach and the breaks between clusters from the photos.
+        const hanging = a>.301;
+        const crest = d*side<1.048;
+        const spread = d*side+range(cane,crest ? -.185 : -.121,.132);
+        const across = !east && base.y<2.64 && !crest ? Math.max(1.159,spread) : spread;
+        const depth = a+range(cane,-.087,.104);
+        const height = hanging ? base.y-range(cane,.05,.151)
+          : crest ? Math.max(north.gateway.top+.155-.145*(across/.98)**2,
+            base.y+range(cane,.036,.104)+.065*Math.sin(8*d)**4)
+          : base.y+range(cane,-.108,.143);
+        const end = point(hanging ? range(cane,.32,.383)
+          : !east && across>1.19 ? Math.min(depth,-.03) : depth,across,height);
+        trunk(base.x,base.y,base.z,end.x,end.y,end.z,.0034,.0014);
+        shoots.push([base,end,cane()<.4 && end.y>2.25]);
+      }
+      return q;
+    };
+    // IMG_3170. The woody fork hugs the reverse plaster face. Sweep
+    // back towards the street only above the return cap.
+    if (east) {
+      const foot = grow(point(-.198,1.74,0),point(-.202,1.81,.52),.043);
+      const joint = grow(foot,point(-.216,1.762,.937),.031);
+      const arm = grow(joint,point(-.213,1.32,1.32),.021);
+      const near = grow(arm,point(-.223,1.22,1.87),.013);
+      const outer = grow(near,point(-.152,1.31,2.285),.011);
+      const fork = grow(joint,point(-.224,1.914,1.56),.022);
+      const high = grow(fork,point(-.205,1.745,2.285),.013);
+      const sprout = mulberry32(31702363);
+      // Staggered boughs off the same cane. Keep the existing eight
+      // sprays, spreading the upper two across the top of the return.
+      const spray = (start:THREE.Vector3,c:number,y:number) => {
+        const limb = grow(start,point(range(sprout,-.509,-.431),c,y),.011);
+        for (let k=0;k<8;k++) {
+          const t = k*2.4+sprout();
+          const end = point(range(sprout,-.611,-.376),Math.max(1.089,c+range(sprout,.184,.342)*Math.cos(t)),
+            y+range(sprout,.174,.331)*Math.sin(t));
+          const base = start.clone().lerp(limb,range(sprout,.71,1));
+          reverseGate.push([base,grow(base,end,.005)]);
+        }
+      };
+      spray(arm,1.41,1.597);
+      spray(near,1.306,1.911);
+      spray(outer,1.772,2.134);
+      spray(high,2.254,2.112);
+      spray(fork,1.858,1.711);
+      spray(fork,2.276,1.473);
+      spray(fork,2.649,1.884);
+      spray(joint,2.115,1.034);
+      // IMG_3170. A low elbow below the main fork carries the hanging
+      // left spray. Further twigs fill out the fan near the plaster.
+      const elbow=grow(foot,point(-.291,2.11,.753),.023);
+      const low=grow(elbow,point(-.32,2.387,1.052),.015);
+      const back=grow(low,point(-.244,2.566,1.665),.011);
+      spray(low,2.37,1.085);
+      spray(back,2.535,1.637);
+      spray(high,2.034,1.927);
+      spray(arm,1.706,1.551);
+      grow(high,point(.05,1.376,2.37),.009,8);
+      grow(high,point(.13,2.153,2.28),.008,7);
+      const top = grow(outer,point(.064,1.128,2.62),.01,6);
+      const wing = grow(top,point(.241,1.462,2.435),.008,6);
+      grow(wing,point(.277,1.124,2.205),.006,7);
+      grow(top,point(-.021,1.345,2.712),.007,5);
+      // Follow the quadratic coping. The cane rests on the crown and
+      // lifts into short flowering spurs, leaving the west lip visible.
+      let lead = top;
+      for (const c of [.932,.745,.556,.367,.178,-.011,-.20]) {
+        const y = north.gateway.top+.08-.145*(c/.98)**2;
+        lead = grow(lead,point(.187+.012*Math.sin(c*6),c,y+.009),.009,3);
+        if (c===.745) grow(lead,point(.383,.619,2.629),.004,3);
+      }
+    } else {
+      const foot = grow(point(-.191,1.43,0),point(-.192,1.356,.72),.023);
+      const elbow = grow(foot,point(-.193,1.536,1.53),.018);
+      const fork = grow(elbow,point(-.22,1.295,2.231),.013);
+      const top = grow(fork,point(.005,1.16,2.555),.011,8);
+      grow(top,point(.091,1.167,2.353),.008,5);
+      grow(top,point(.015,1.576,2.68),.009,6);
+      const runner = grow(top,point(.176,.924,2.516),.007,2);
+      const middle = grow(runner,point(.197,.705,2.567),.006,3);
+      grow(middle,point(.337,.34,2.65),.005,2);
+      grow(fork,point(-.122,1.77,2.448),.008,6);
+      grow(fork,point(.025,1.181,2.289),.007,6);
+    }
+    const bud = new THREE.Vector3();
+    for (let i=0; i<leaves; i++) {
+      const [base,end] = shoots[i%shoots.length];
+      bud.lerpVectors(base,end,range(tips,.195,1));
+      const tone = green(tips,i%5 ? 1 : 2).multiplyScalar(range(tips,.62,1.28));
+      const [a,c] = toLocal(GATE,bud.x,bud.z);
+      const high = Math.abs(c)<1.106 && a<.329;
+      const pitch = high ? range(tips,.66,1.257) : range(tips,.45,2.67);
+      place(leafS,bud.x,bud.y,bud.z,pitch,i*2.4,range(tips,-.39,.39),
+        range(tips,.059,high ? .105 : .128),tone);
+    }
+    for (let i=0; i<sprays; i++) {
+      const [base,end,bloom] = shoots[i%shoots.length];
+      // Small green clusters along the wood. Colour opens at select tips.
+      const purple = bloom && tips()<(east ? .67 : .48);
+      bud.lerpVectors(base,end,range(tips,purple ? .78 : .68,1));
+      const tone = purple
+        ? new THREE.Color(range(tips,.26,.55),range(tips,.012,.04),range(tips,.17,.38))
+        : green(tips,1).multiplyScalar(range(tips,.44,1));
+      place(bractS,bud.x,bud.y,bud.z,tips()*6,tips()*6,tips()*6,
+        range(tips,.021,purple ? .043 : .05),tone);
+    }
+  };
+
   // 2. Bougainvillea over walls: woody trunks plus cascading bract and leaf masses on the wall face and coping.
+  // Collect the narrow side growth here, but append its leaves after
+  // the existing vegetation to preserve instance and wind ordering.
+  const shadeShoots:{joint:THREE.Vector3,side:number,
+    node:(inward:number,y:number,out:number)=>THREE.Vector3}[]=[];
   for (const c of archi.climbers) {
     const dx = c.q[0] - c.p[0];
     const dz = c.q[1] - c.p[1];
@@ -1180,7 +1723,59 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // The generic over-wall mass at s=29.3 hides the Miguel fruit.
     // Consume it as before, then retain only the supported W1 replacement.
     const underMusa = s > 29 && s < 29.6 && o < -1.7 && o > -2.1;
-    const undo = (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa ? discardPlant() : undefined;
+    // Consume the generic draw on this face only, then train the two vines.
+    const blueBay = c.p[0]===-184.28 && c.p[1]===9.32 && c.q[0]===-187.71 && c.q[1]===11.38;
+    // The grey cassette and window block the generic vine. Preserve
+    // its random sequence and train the recorded root on the pier.
+    if (c.shadeHost) {
+      // IMG_2204/2205, np-bougainvillea-3. Keep the woody stem against
+      // the wall behind the chair, then spread between shade and sill.
+      const plant = poolFronts.climbers.find(p=>p.id==="np-bougainvillea-3")!;
+      const [x,z] = plant.at;
+      const node = (u:number,y:number,v:number) => new THREE.Vector3(
+        x+ux*u+c.n[0]*v,y,z+uz*u+c.n[1]*v);
+      const cane = (a:THREE.Vector3,b:THREE.Vector3,r:number) =>
+        trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,.8*r);
+      const wood = mulberry32(42205), foliage = mulberry32(42204);
+      let previous = node(0,northPatioY-.05,.08);
+      const knee = node(-.04,1.04,.41);
+      cane(previous,knee,.039);
+      previous = knee;
+      const start = plant.from!, segments = 19;
+      for(let i=0;i<=segments;i++) {
+        const f = i/segments, y = start+f*(plant.height-start-.19);
+        const joint = node(.102*Math.sin(9*f),y,.425+.028*Math.sin(19*f));
+        cane(previous,joint,.037-.027*f);
+        previous = joint;
+        // Uneven sprays on a woody leader rather than paired horizontal
+        // tiers. Keep the lower growth narrow between the two canopies.
+        // The upper crown approaches the recorded 2.4 m spread.
+        for (const side of [-1,1]) {
+          const fan = THREE.MathUtils.smoothstep(y,3.69,4.15);
+          const limit = (side<0 ? .52 : .58);
+          const width = THREE.MathUtils.lerp(limit,plant.spread*.5-.11,fan);
+          const lift = range(wood,-.12,.18);
+          const elbow = node(side*range(wood,.04,width*.57),y+lift,.49);
+          cane(joint,elbow,.012);
+          const bloom = y>3.7 ? .63 : .23;
+          for(let n=0;n<7;n++) {
+            const dy = Math.min(.14+fan*.15,plant.height-y-.03);
+            const tip = node(side*range(wood,.02,width),y+range(wood,-.21,dy),range(wood,.49,.80));
+            cane(elbow,tip,.005);
+            const flowering = wood()<bloom;
+            for(let j=0;j<Math.ceil(14*D);j++) {
+              const v = (j%4===0 ? joint.clone().lerp(elbow,foliage()) : elbow.clone().lerp(tip,foliage()));
+              place(leafS,v.x,v.y,v.z,foliage()*6,j*2.4,foliage()*6,range(foliage,.082,.152),green(foliage,1));
+              if (flowering && j%2===0) {
+                v.lerp(tip,range(foliage,.72,.97));
+                place(bractS,v.x,v.y,v.z,foliage()*6,j*2.4,foliage()*6,range(foliage,.041,.069),magenta(foliage));
+              }
+            }
+          }
+        }
+      }
+    }
+    const undo = c.shadeHost || blueBay || (s>8 && s<26.1 && Math.abs(o)<2.3) || underMusa || c.hidden || patioFront(c.p,c.q) || poolWestFront(c.p,c.q) === "traced" ? discardPlant() : undefined;
     // IMG_2203, looking out of the east arch. Only the first bay of the
     // 17.1 m opposing wall has this view. Keep all neighbouring masses.
     const [along, across] = toLocal(WALK, ...c.p);
@@ -1198,6 +1793,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       if (isWalkable(bx, bz, 0.05)) continue;
       // Consume the original draws before removing the dense pink filler.
       const removePink = eastWall && k === 0 ? discardPlant() : undefined;
+      // Only the two short returns flanking this arch. Preserve the
+      // generic draw stream before replacing its unattached scatter.
+      const gate = c.top===2.42 && c.base===1.65 && Math.abs(toLocal(GATE,...c.p)[0]-.16)<.001;
+      const firstLeaf = leafS.mats.length, firstSpray = bractS.mats.length;
+      const undoGate = gate
+        ? checkpoint([trunks,leafS.mats,leafS.cols,bractS.mats,bractS.cols]) : undefined;
       const yb = 0;
       // the woody trunk hugs the wall; short canes stay hidden inside the bract masses (no bare sticks poking out)
       trunk(bx - c.n[0] * 0.06, yb, bz - c.n[1] * 0.06, bx - c.n[0] * 0.04, c.top * 0.7, bz - c.n[1] * 0.04, 0.045, 0.028);
@@ -1222,11 +1823,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const ox = range(rng, -1, 1) * cr;
           const oy = range(rng, -1, 0.6) * cr;
           const oz = range(rng, -0.4, 1) * cr;
-          const x = c.p[0] + ux * (s0 + t + ox) + c.n[0] * (cOut + oz);
+          let x = c.p[0] + ux * (s0 + t + ox) + c.n[0] * (cOut + oz);
           const y = cy + oy;
-          const z = c.p[1] + uz * (s0 + t + ox) + c.n[1] * (cOut + oz);
+          let z = c.p[1] + uz * (s0 + t + ox) + c.n[1] * (cOut + oz);
           if (y < 0.15) continue;
           if (isWalkable(x, z, -0.05) && y < 2.0) continue;
+          // Cervantes: up to 12 cm of blade plus 1 cm of projecting
+          // coping. Ease the lower sprays outward after the walk test
+          // so the cascade over the top and the random stream survive.
+          if (c.copingTop !== undefined && y < c.copingTop + .13) {
+            const d = cOut + oz - .15;
+            const shift = (Math.hypot(d, .05) - d) / 2;
+            x += c.n[0] * shift;
+            z += c.n[1] * shift;
+          }
           // The generic climber would grow through the lamp. Consume
           // its usual stream and train this end from the bed below.
           const trim=patio && toLocal(SOUTH,x,z)[0]<1.99
@@ -1238,75 +1848,154 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           trim?.();
         }
       }
+      if (undoGate) {
+        const leaves = leafS.mats.length-firstLeaf, sprays = bractS.mats.length-firstSpray;
+        undoGate();
+        trainGate(Math.sign(toLocal(GATE,...c.p)[1]),leaves,sprays);
+      }
       // galvanised training wires on the wall behind
       for (const wy of [1.2, 2.0, 2.8]) {
         if (c.base !== undefined || wy > c.top - 0.15 || wy < yb + 0.3) continue;
         const wx = c.p[0] + ux * s0 + c.n[0] * 0.035;
         const wz = c.p[1] + uz * s0 + c.n[1] * 0.035;
+        // IMG_2461. Keep the trained cane but omit generic wires across
+        // the west grille and its flanking plaster.
+        const [station, depth] = toLocal(elena, wx, wz);
+        const reach = Math.abs(ux * elena.ax + uz * elena.az) * (span / 2 + .2);
+        if (depth > 1.5 && depth < 2.6 && station + reach > 26.8 && station - reach < 31.1) continue;
         wires.obox(wx, wz, ux, uz, span + 0.4, 0.008, wy - 0.004, wy + 0.004);
       }
       removePink?.();
       emitters.push({ x: bx, z: bz, kind: "cicada" });
     }
     if (eastWall) {
-      // Estimated cane forks against the existing plaster face, in metres
-      // from its north end. The cropped tree in IMG_2203 is not a vine.
+      // IMG_2458, 2203 and 2538. Provisional cane stations from the north
+      // end. The left fork stays bare below the coping. Darker, broader
+      // leaves hang from the right-hand loops. Keep the same 30 leafy
+      // intervals (three with bracts) so downstream instance IDs stay put.
       const shoots = mulberry32(2203);
-      // Estimated lateral bows stay on the bed side of the wall.
       const sprigs = mulberry32(22033);
-      const cane = (path: P2[], radius: number, pink = false) => {
+      const facing = Math.atan2(c.n[0],c.n[1]);
+      const cane = (path: P2[], radius: number, first: number, pink = false) => {
         const curve = eastBranch(path.map(([t,h], i) => {
           const [a,b] = toLocal(WALK, c.p[0] + ux*t + c.n[0]*.094, c.p[1] + uz*t + c.n[1]*.094);
-          return [a,b,h,radius * .77 ** i];
+          return [a,b,h,radius * .79 ** i];
         }));
-        for (let i = 1; i < path.length; i++) {
-          if (path[i][1] < .9) continue;
+        const right = path[0][0] > 2.5;
+        for (let i = first; i < path.length; i++) {
           for (let k = 0; k < 4; k++) {
             const base = curve.getPoint((i - 1 + (k + .85)/4)/(path.length - 1));
-            const spread = (k % 2 ? -1 : 1) * range(sprigs,.065,.19);
-            const depth = range(sprigs,.032,.125);
+            const spread = (k % 2 ? -1 : 1) * range(sprigs,.041,.133);
+            const depth = range(sprigs,.014,.06);
             const tip = base.clone().add(new THREE.Vector3(ux*spread + c.n[0]*depth,
-              range(sprigs,-.14,.09), uz*spread + c.n[1]*depth));
-            trunk(base.x,base.y,base.z,tip.x,tip.y,tip.z,.004,.0015,eastWood);
+              range(sprigs,-.17,.08), uz*spread + c.n[1]*depth));
+            trunk(base.x,base.y,base.z,tip.x,tip.y,tip.z,.005,.0018,eastWood);
             for (let j = 0; j < Math.round(17 * D); j++) {
               const {x,y,z} = base.clone().lerp(tip,shoots());
-              if (pink && j % 5 === 0) place(bractS,x,y,z,shoots()*6,shoots()*6,shoots()*6,.063,magenta(shoots));
-              place(leafS,x,y,z,range(shoots,.2,2.9),shoots()*6.28,shoots()*6.28,
-                range(shoots,.082,.153),green(shoots,1).multiplyScalar(range(shoots,.4,.95)));
+              if (pink && j % 5 === 0) place(bractS,x,y,z,shoots()*6,shoots()*6,shoots()*6,.051,magenta(shoots));
+              const droop = j % 3 ? 2.68 : .42;
+              place(leafS,x,y,z,droop + range(shoots,-.24,.24),facing + range(shoots,-.42,.42),
+                range(shoots,-1.18,1.18),range(shoots,.094,right ? .188 : .158),
+                green(shoots,1).multiplyScalar(range(shoots,.21,right ? .57 : .76)));
             }
           }
         }
       };
-      cane([[1.33,0],[1.26,0.54],[1.46,0.96],[1.23,1.25],[1.05,1.73],[0.65,1.91]], 0.047);
-      cane([[1.46,0.96],[1.79,1.05],[2.02,1.52],[1.91,1.88]], 0.024);
-      cane([[1.26,0.54],[0.93,0.85],[0.89,1.31],[0.52,1.64]], 0.022);
-      cane([[.65,1.91],[.41,1.88],[.18,1.75],[.16,1.46]], .014, true);
-      cane([[1.05,1.73],[.98,1.87],[1.28,1.92],[1.43,1.72]], .014);
-      cane([[2.02,1.52],[2.24,1.56],[2.42,1.86]], .012);
-      cane([[3.32,0],[3.23,0.57],[3.59,0.81],[3.23,1.21],[3.29,1.79]], 0.036);
-      cane([[3.23,1.21],[2.97,1.15],[2.79,1.63],[2.48,1.87]], 0.019);
-      cane([[1.91,1.88],[1.65,1.79],[1.56,1.51]], .013);
-      cane([[2.79,1.63],[3.07,1.78],[3.33,1.94],[3.49,1.66]], .016);
-      cane([[3.59,.81],[3.72,1.12],[3.58,1.41],[3.61,1.72]], .018);
+      cane([[1.04,-.025],[1.13,.45],[1.27,.9],[1.5,1.12],[1.79,1.16],[2,1.46],[1.96,1.94]],.056,5);
+      cane([[1.27,.9],[1.12,1.32],[.86,1.69],[.53,1.92]],.035,3);
+      cane([[1.13,.45],[.86,.69],[.84,1.12],[.89,1.56],[.68,1.91]],.027,4);
+      cane([[.53,1.92],[.43,2.02],[.31,1.95],[.25,1.72]],.018,1,true);
+      cane([[1.79,1.16],[1.58,1.32],[1.46,1.57],[1.32,2.06]],.019,2);
+      cane([[1.96,1.94],[2.18,2.02],[2.21,1.7],[2.13,1.46]],.015,1);
+      cane([[3.23,-.025],[3.36,.33],[3.64,.48],[3.71,.84],[3.69,1.37],[3.71,1.78],[3.71,2.05]],.044,3);
+      cane([[3.64,.48],[3.51,.69],[3.25,.76],[3.18,1.17],[3.2,1.58],[3.14,1.87]],.024,3);
+      cane([[3.25,.76],[3.49,1.03],[3.67,1.37],[3.71,1.78]],.019,2);
+      cane([[3.71,1.78],[3.47,1.88],[3.24,1.96],[3.03,1.84]],.022,1);
+      cane([[3.69,1.37],[3.55,1.58],[3.37,1.4],[3.45,1.12]],.016,1);
+      cane([[3.71,1.78],[3.6,1.94],[3.71,1.97],[3.69,1.82]],.016,1);
     }
     undo?.();
+    if (blueBay) {
+      // IMG_2204 x585–670 and 770–850. Train the two existing stems
+      // around the blue shade, then fan the flowering crowns over it.
+      // Along the 4 m wall the shade spans .314–3.696, y 3.03–3.60.
+      for (const side of [1,-1]) {
+        const westEnd = side < 0;
+        const id = westEnd ? "np-bougainvillea-1" : "np-bougainvillea-2";
+        const plant = poolFronts.climbers.find(p => p.id === id)!;
+        const [x,z] = plant.at;
+        const wood = mulberry32(hashString(id)), sprig = mulberry32(hashString(id+"-leaves"));
+        const node = (inward:number, y:number, out:number) => new THREE.Vector3(
+          x + ux*side*inward + c.n[0]*out, y, z + uz*side*inward + c.n[1]*out);
+        const stem = (p:THREE.Vector3,q:THREE.Vector3,r:number) =>
+          trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,.78*r);
+        let cane = node(0,westPatioY-.04,.108);
+        // The bank hides the low stems in the photo. Their shape and
+        // lower leaves are provisional. Leave the centre shutters clear.
+        const count = 22;
+        for (let i=0; i<count; i++) {
+          const y = .58 + (plant.height-.72)*i/(count-1);
+          if (y < westPatioY+.32) continue;
+          const neck = y>2.67 && y<3.98;
+          const seat = neck ? (westEnd ? .024 : -.114)+.018*Math.sin(i*1.44) : .095+.05*Math.sin(i*.81);
+          const joint = node(seat,y,.12+.02*Math.cos(i));
+          stem(cane,joint,.038-.025*i/count);
+          cane = joint;
+          if (neck) {
+            shadeShoots.push({joint,side,node});
+            continue;
+          }
+          // The upper crowns fan out above the bar (IMG_2204).
+          // Outboard tips clear the plaster and the rail. Restrict
+          // the inner joints to the uncovered strip beside each jamb.
+          const crown = y>3.98;
+          const width = crown ? (westEnd ? .98 : .85) : .52;
+          const elbow = node(range(wood,.08,width*.67),y+.05,crown ? .35 : .28);
+          stem(joint,elbow,.011);
+          const pink = y>(westEnd ? 3.9 : 3.1) || (y>1.7 && wood()<.19);
+          for (let k=0; k<(crown ? 28 : 14); k++) {
+            const tip = node(range(wood,.03,width),y+range(wood,-.17,crown ? .23 : .14),
+              crown ? range(wood,.46,.82) : range(wood,.32,.67));
+            stem(elbow,tip,.004);
+            for (let j=0; j<Math.ceil(10*D); j++) {
+              const p = elbow.clone().lerp(tip,sprig());
+              place(leafS,p.x,p.y,p.z,sprig()*6,sprig()*6,sprig()*6,
+                range(sprig,.075,.124),green(sprig,1));
+              if (pink && j%2===0) {
+                const b = elbow.clone().lerp(tip,range(sprig,.72,1));
+                place(bractS,b.x,b.y,b.z,sprig()*6,sprig()*6,sprig()*6,
+                  range(sprig,.044,.061),magenta(sprig));
+              }
+            }
+          }
+        }
+      }
+    }
   }
 
   // 3. Trees and palms at the registry prop positions (public/map/skeleton.json props) and backdrop skyline.
   const tree = (x: number, z: number, h: number, crown: number, pollard: boolean) => {
-    if (isWalkable(x, z, 0.3)) return;
+    // IMG_2205 and data/objects.json o9. The walking rectangle includes
+    // the north lawn. Only this registered trunk clears the broad guard
+    // here, outside the apron. The fork starts at 2.94 m above the lawn.
+    const northLawnTree = x === -168.46 && z === 11.7 && !onPoolDeck(x,z);
+    if (!northLawnTree && isWalkable(x, z, 0.3)) return;
     // A pollarded fork with wood all the way to each leafy spray.
     // Keep branch positions stable when the quality setting changes.
     const wood = mulberry32(Math.round(x * 1009 + z * 1709));
     const leaves = mulberry32(Math.round(z * 1777 + x * 379));
     const fork = new THREE.Vector3(x + range(wood, -0.14, 0.14), h * 0.49, z + range(wood, -0.14, 0.14));
-    trunk(x, 0, z, fork.x, fork.y, fork.z, 0.16, 0.11);
+    const soil = x===-193.2 && z===20.6 ? westPatioY-.04 : northLawnTree ? -.02 : 0;
+    trunk(x, soil, z, fork.x, fork.y, fork.z, 0.16, 0.11);
     const limbs = pollard ? 6 : 5;
     for (let k = 0; k <= limbs; k++) {
       const angle = k * 2 * Math.PI / limbs + range(wood, -0.25, 0.25);
       const r = k === limbs ? 0 : crown * range(wood, 0.36, 0.52);
       const end = new THREE.Vector3(x + Math.cos(angle) * r,
         h * (k === limbs ? 0.87 : range(wood, 0.65, 0.78)), z + Math.sin(angle) * r);
+      // IMG_2205 x696–919. The lawn standard has a low, almost level
+      // olive crown. Keep its registered foot, fork and horizontal spread.
+      if (northLawnTree) end.y = 4.56 + .42 * (end.y - 4.56);
       trunk(fork.x, fork.y, fork.z, end.x, end.y, end.z, 0.084, 0.043);
       for (let j = 0; j < 6; j++) {
         const yaw = angle + j * 2.4;
@@ -1316,19 +2005,60 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         trunk(end.x, end.y, end.z, tip.x, tip.y, tip.z, 0.034, 0.012);
         const radius = crown * range(wood, 0.14, 0.21);
         // Overlapping inner clusters keep depth even at low leaf density.
-        foliageMass(tip.x, tip.y, tip.z, radius * 0.82, 0.84);
+        foliageMass(tip.x, tip.y, tip.z, radius * (northLawnTree ? .68 : .82), northLawnTree ? .71 : .84);
         for (let m = 0; m < 18; m++) {
           const a = m * 2.4 + yaw, u = (m + 0.5) / 9 - 1;
           const w = Math.sqrt(1 - u * u);
           const twig = new THREE.Vector3(Math.cos(a) * w, u * 0.84, Math.sin(a) * w).multiplyScalar(radius);
           const base = tip.clone().addScaledVector(twig, 0.53);
           const last = tip.clone().add(twig);
+          if (northLawnTree) last.y -= .19 * w * w;
           trunk(tip.x, tip.y, tip.z, last.x, last.y, last.z, 0.011, 0.004);
           for (let n = 0; n < Math.ceil(6 + 6 * D); n++) {
             const b = last.clone().lerp(base, leaves() * 0.42);
             place(leafS, b.x, b.y, b.z, range(leaves, 0.55, 2.25), Math.PI / 2 - a + range(leaves, -1.35, 1.35),
-              range(leaves, -0.75, 0.75), range(leaves, 0.10, 0.18), green(leaves, j % 3 === 0 ? 2 : 0));
+              range(leaves, -0.75, 0.75), range(leaves, 0.10, 0.18), northLawnTree
+                ? green(leaves, 2).multiplyScalar(1.28)
+                : green(leaves, j % 3 === 0 ? 2 : 0));
           }
+        }
+      }
+    }
+    obstacles.push({ x, z, r: 0.3 });
+    emitters.push({ x, z, kind: "cicada" });
+  };
+  /** Garden tree with a dark leaning trunk and a wide, airy crown of drooping sprays. `lean`: how far the fork is off the base. */
+  const featheryTree = (x: number, z: number, h: number, crown: number, lean: number[]) => {
+    const wood = mulberry32(Math.round(x * 1009 + z * 1709)), leaves = mulberry32(Math.round(z * 1777 + x * 379));
+    const line = (a: THREE.Vector3, b: THREE.Vector3, r0: number, r1: number) => trunk(a.x, a.y, a.z, b.x, b.y, b.z, r0, r1, eastWood);
+    const base = new THREE.Vector3(x, 0, z), fork = new THREE.Vector3(x + lean[0], h * 0.4, z + lean[1]);
+    const knee = base.clone().lerp(fork, 0.5).add(new THREE.Vector3(-lean[0] * 0.12, 0, -lean[1] * 0.12));
+    line(base, knee, 0.17, 0.145);
+    line(knee, fork, 0.145, 0.125);
+    const spray = (p: THREE.Vector3, yaw: number, pitch: number, size: number, old: boolean) => {
+      const c = green(leaves, old ? 0 : 2).multiplyScalar(1.4);
+      place(sprayS, p.x, p.y, p.z, pitch, yaw, range(leaves, -0.45, 0.45), size * range(leaves, 0.85, 1.25), c);
+    };
+    const limbs = 7;
+    for (let k = 0; k < limbs; k++) {
+      const inner = k === limbs - 1, angle = (k * 2 * Math.PI) / (limbs - 1) + range(wood, -0.25, 0.25);
+      const at = (r: number, y: number, a = angle) => new THREE.Vector3(fork.x + Math.cos(a) * r * crown, y * h, fork.z + Math.sin(a) * r * crown);
+      const elbow = at(inner ? 0.05 : 0.2, range(wood, 0.56, 0.61)), end = at(inner ? 0.1 : range(wood, 0.42, 0.5), range(wood, 0.72, 0.8));
+      line(fork, elbow, 0.082, 0.056);
+      line(elbow, end, 0.056, 0.032);
+      for (let j = 0; j < 7; j++) {
+        // Each bough ends on an umbrella: highest over the trunk, falling away to the rim.
+        const a = angle + (inner ? j * 0.9 : (j - 3) * 0.23) + range(wood, -0.1, 0.1);
+        const r = inner ? range(wood, 0.12, 0.4) : j % 2 ? range(wood, 0.52, 0.72) : range(wood, 0.74, 0.93);
+        const tip = at(r, 0.97 - 0.4 * r * r + range(wood, -0.07, 0.06), a), from = elbow.clone().lerp(end, range(wood, 0.45, 1));
+        const mid = from.clone().lerp(tip, 0.55).add(new THREE.Vector3(0, 0.05 * h, 0));
+        line(from, mid, 0.024, 0.015);
+        line(mid, tip, 0.015, 0.006);
+        const count = Math.ceil(10 + 8 * D);
+        for (let n = 0; n < count; n++) {
+          const t = Math.sqrt((n + 0.5) / count), p = t < 0.5 ? from.clone().lerp(mid, t * 2) : mid.clone().lerp(tip, t * 2 - 1);
+          // Leaves turn outwards round the bough; those at its end hang lowest.
+          spray(p, -Math.PI / 2 - a + range(leaves, -1.5, 1.5) * (1.25 - 0.6 * t), range(leaves, -0.55, 0.3) - 0.4 * t, 1.55, n % 3 === 0);
         }
       }
     }
@@ -1380,37 +2110,209 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const [bedX, bedZ] = toWorld(WALK, -2.93, -0.24);
   if (!isWalkable(bedX, bedZ, 0.3)) {
     const branchRng = mulberry32(22031);
-    // The lower bole flares at the root and bends through a low lateral
-    // scaffold on one side. Keep the crown split above this branch.
-    eastBranch([[-2.93,-.24,0,.154],[-2.92,-.24,.32,.096],[-2.96,-.18,1.14,.107],
+    // IMG_2458 and 2538. Retain the planted bole. Short pollarded
+    // stubs sit beside much thinner regrowth. Cuts, heights and spread
+    // are provisional. Give each pruning cut its own flat end grain.
+    type Knot = [number,number,number,number];
+    const bough = (path:Knot[]) => {
+      const limb = eastBranch(path);
+      const tube = eastWood[eastWood.length-1] as THREE.TubeGeometry;
+      const {radialSegments:n,tubularSegments:steps} = tube.parameters;
+      const pos = tube.getAttribute("position"), rim = pos.count-n-1;
+      const end = new THREE.BufferGeometry();
+      const indices:number[] = [];
+      for(let k=1;k<n-1;k++) indices.push(0,k+1,k);
+      end.setFromPoints(Array.from({length:n},(_,i)=>new THREE.Vector3().fromBufferAttribute(pos,rim+i)));
+      end.setIndex(indices);
+      end.computeVertexNormals();
+      eastWood.push(end);
+      return {limb,steps,tube};
+    };
+    const {tube: bole} = bough([[-2.93,-.24,0,.154],[-2.92,-.24,.32,.096],[-2.96,-.18,1.14,.107],
       [-2.91,-.14,1.98,.117],[-2.94,-.07,2.25,.099],[-2.86,.36,2.56,.051],[-2.84,.58,2.95,.018]]);
-    eastBranch([[-2.91,-.14,1.98,.086],[-2.88,-.44,2.16,.076],
-      [-2.86,-.88,2.24,.061],[-2.89,-1.12,2.39,.038],[-2.82,-1.29,2.74,.012]]);
-    const treeLeaves = mulberry32(22034);
-    for (const sign of [-1, 1]) {
-      const baseC = sign < 0 ? -.88 : .36;
-      const baseY = sign < 0 ? 2.24 : 2.56;
-      for (let i = 0; i < 5; i++) {
-        const a = range(branchRng,-3.05,-2.42), c = sign * (.32+i*.29);
-        const y = range(branchRng,2.71,3.16);
-        const limb = eastBranch([[-2.86,baseC,baseY,.033],
-          [(a-2.86)/2,baseC*.45+c*.55,baseY+(y-baseY)*.37,.021],[a,c,y,.008]]);
-        const [x,z] = toWorld(WALK,a,c);
-        leafBall(x,y,z,range(branchRng,.26,.41),162,1,leafS,.155,undefined,treeLeaves);
-        // Darker lower sprays break up the scalloped canopy silhouette.
-        const fork = limb.getPoint(.64);
-        const [tx,tz] = toWorld(WALK,a+.115,c+sign*.09);
-        const h = Math.max(2.45,y-.28);
-        trunk(fork.x,fork.y,fork.z,tx,h,tz,.014,.003,eastWood);
-        leafBall(tx,h,tz,range(branchRng,.124,.195),59,1,leafS,.14,undefined,treeLeaves);
-      }
+    // IMG_2456, 2458. Provisional root flare, slight sweep and a
+    // swollen pruning collar. Retain the root ring and upper scaffold.
+    const p = bole.getAttribute("position"), normal = bole.getAttribute("normal");
+    const grain = bole.getAttribute("uv");
+    for (let i = 0; i < p.count; i++) {
+      const h = p.getY(i), nx = normal.getX(i), nz = normal.getZ(i);
+      const side = nx*WALK.cx+nz*WALK.cz;
+      const face = nx*WALK.ax+nz*WALK.az;
+      // Continuous radial coordinates across the duplicated tube seam.
+      grain.setXY(i,-2+.112*face,.112*side);
+      if (h <= .01 || h >= 1.95) continue;
+      const swell = (y: number, spread: number) =>
+        1-THREE.MathUtils.smoothstep(Math.abs(h-y),0,spread);
+      const sweep = .025*swell(.68,.66) - .017*swell(1.42,.49);
+      const relief = .021*swell(.11,.21) + .009*swell(.79,.17)
+        + (.009+.021*Math.max(0,face+.35*side))*swell(1.26,.24)
+        + .012*swell(1.80,.15);
+      p.setXYZ(i,p.getX(i)+nx*relief+WALK.cx*sweep,h,p.getZ(i)+nz*relief+WALK.cz*sweep);
     }
+    bough([[-2.91,-.14,1.98,.101],[-2.88,-.49,2.21,.09],
+      [-2.86,-.88,2.33,.084],[-2.81,-1.04,2.31,.067]]);
+    bough([[-2.86,-.88,2.33,.058],[-2.77,-.86,2.41,.055],[-2.69,-.94,2.42,.044]]);
+    bough([[-2.94,-.07,2.25,.086],[-2.92,-.14,2.58,.07],[-2.98,-.11,2.95,.046]]);
+    bough([[-2.86,.36,2.56,.063],[-2.86,.65,2.66,.059],[-2.88,.91,2.86,.043]]);
+    const treeLeaves = mulberry32(22034);
+    // IMG_2203. Broad olive leaves hang in small fans above clear
+    // windows through the fork. Keep the outgoing instance indices
+    // unchanged at every quality setting, with no solid fill.
+    const bud = new THREE.Vector3();
+    const reach = (from:Knot, elbow:Knot, tip:Knot) => {
+      const {limb,steps} = bough([from,elbow,tip]);
+      const shoots: [THREE.Vector3,THREE.Vector3][] = [];
+      for (let j=0;j<11;j++) {
+        // Paired shoots originate at actual rings along the branch.
+        const base = limb.getPointAt(1-Math.floor((10-j)/2)/steps);
+        const yaw = j*2.4+branchRng(), spread = range(branchRng,.083,.235);
+        const end = base.clone().add(new THREE.Vector3(spread*Math.sin(yaw),
+          range(branchRng,-.08,.20),spread*Math.cos(yaw)));
+        trunk(base.x,base.y,base.z,end.x,end.y,end.z,.009,.003,eastWood);
+        shoots.push([base,end]);
+      }
+      const leaves = Math.round(162*D)+Math.round(59*D);
+      for (let i=0;i<leaves;i++) {
+        const [a,b] = shoots[i%shoots.length];
+        bud.lerpVectors(a,b,range(treeLeaves,.56,1));
+        const yaw = Math.atan2(b.x-a.x,b.z-a.z)+2.4*Math.floor(i/shoots.length);
+        const lift = THREE.MathUtils.smoothstep(bud.y,2.58,3.32);
+        const tone = green(treeLeaves,1).multiplyScalar(range(treeLeaves,.24,.55)+.19*lift);
+        tone.r *= 1.1;
+        tone.b *= 1.94;
+        place(leafS,bud.x,bud.y,bud.z,range(treeLeaves,.9,2.67),yaw,
+          range(treeLeaves,-.72,.72),range(treeLeaves,.13,.222),tone);
+      }
+    };
+    reach([-2.88,-.49,2.21,.053],[-2.91,-.77,2.77,.039],[-2.85,-1.42,2.95,.014]);
+    reach([-2.92,-.14,2.58,.062],[-2.89,-.55,2.95,.05],[-2.94,-.92,3.35,.023]);
+    reach([-2.89,-.55,2.95,.032],[-2.73,-.93,2.87,.024],[-2.52,-1.1,3.17,.012]);
+    reach([-2.92,-.14,2.58,.041],[-2.72,-.41,3.1,.031],[-2.53,-.54,3.28,.009]);
+    reach([-2.98,-.11,2.95,.038],[-3.02,.09,3.17,.022],[-2.87,-.16,3.48,.01]);
+    reach([-2.94,-.07,2.25,.044],[-2.66,.11,2.97,.034],[-2.63,.29,3.25,.011]);
+    reach([-2.86,.36,2.56,.042],[-2.76,.53,3.06,.026],[-2.65,.68,3.35,.01]);
+    reach([-2.86,.65,2.66,.033],[-2.93,.85,3.02,.02],[-2.84,1.08,3.19,.007]);
+    reach([-2.88,.91,2.86,.036],[-2.83,1.18,2.79,.023],[-2.8,1.61,2.78,.009]);
+    reach([-2.88,.91,2.86,.034],[-2.62,1.19,3.12,.019],[-2.45,1.4,3.35,.009]);
   }
   tree(-149.3, 37.0, 4.6, 2.6, true);
   tree(-147.2, 42.8, 4.2, 2.4, true);
   tree(-168.46, 11.7, 6.0, 3.4, false);
   tree(-163.0, 15.9, 5.2, 3.0, false);
-  tree(-175.35, 7.0, 4.4, 3.0, true);
+  // IMG_2204/2205, o12. Use the axes and radii of build_gnarled_pollard
+  // in scripts/build_north_pool_kit.py. Keep the recorded foot and 25°
+  // turn. Match the master onTerrace datum for wood and buds together.
+  // The grey shade must remain retracted clear of these forks.
+  {
+    const x = -175.35, z = 7, yaw = 25*Math.PI/180;
+    const point = (u:number,y:number,v:number) => new THREE.Vector3(
+      x + u*Math.cos(yaw) + v*Math.sin(yaw), northPatioY+y, z - u*Math.sin(yaw) + v*Math.cos(yaw));
+    // IMG_2205 x465–534. Retain the five kit axes and fit twisted
+    // fluting and old pruning scars. The swollen tips are estimated.
+    // One continuous skin per limb avoids spherical pads at every bend.
+    const limb = (axis:[number,number,number,number][], fork=false) => {
+      const path = axis.map(([u,y,v]) => point(u,y,v));
+      const last = path.length-1, sides = 24;
+      const verts:THREE.Vector3[] = [], indices:number[] = [];
+      const radial = new THREE.Vector3(), up = new THREE.Vector3(0,1,0);
+      const ring = (c:THREE.Vector3,tangent:THREE.Vector3,r:number,t:number,tip=false) => {
+        const zAxis=new THREE.Vector3(1,0,0).cross(tangent).normalize();
+        const xAxis=tangent.clone().cross(zAxis);
+        const base=verts.length;
+        for(let j=0;j<sides;j++) {
+          const a=2*Math.PI*j/sides, q=a+.24*t+.09*Math.sin(3*t);
+          radial.copy(xAxis).multiplyScalar(Math.cos(a)).addScaledVector(zAxis,Math.sin(a));
+          const groove=Math.pow(.5+.5*Math.cos(7*q+Math.sin(3*a)),4);
+          const knot=Math.hypot(2.65*Math.sin(.5*(a-1.25-.42*Math.sin(t))),4.3*(t-last*.62));
+          const dimple=.16*(1.-THREE.MathUtils.smoothstep(knot,.05,.59));
+          const ridge=.037*Math.sin(3*q)+.023*Math.sin(5*q+.8);
+          // Flare into the paving within the .30 m collision disc.
+          // Let the live edges swell towards the pool and sideways,
+          // preserving the old back profile next to the retracted shade.
+          const flare = fork ? (1-THREE.MathUtils.smoothstep(t,.12,.97))*(.14+.105*Math.cos(5*q)) : 0;
+          const head = fork ? 0 : THREE.MathUtils.smoothstep(t,last-.95,last-.1)
+            * (1-THREE.MathUtils.smoothstep(t,last+.22,last+.75))
+            * (.36+.115*Math.sin(4*a+path[last].x)+.08*Math.cos(7*q)) * Math.max(0,1+Math.min(0,radial.z)*3);
+          const radius=r*((tip ? 1 : .935+ridge-.128*groove-dimple)+flare+head);
+          verts.push(c.clone().addScaledVector(radial,radius));
+          if(!base) continue;
+          const b=base+j, n=base+(j+1)%sides;
+          indices.push(b-sides,b,n,b-sides,n,n-sides);
+        }
+      };
+      for(let i=0;i<=last*6;i++) {
+        const t=i/6, k=Math.min(last-1,Math.floor(t));
+        const centre=path[k].clone().lerp(path[k+1],t-k);
+        const normal=path[k+1].clone().sub(path[k]).normalize();
+        // Blend the section normal across each joint. Horizontal at the
+        // last knuckle so the existing upper shoots stay embedded.
+        if(i===last*6) normal.copy(up);
+        else if(k>0 && i%6===0) normal.add(path[k].clone().sub(path[k-1]).normalize()).normalize();
+        const radius=THREE.MathUtils.lerp(axis[k][3],axis[k+1][3],t-k);
+        ring(centre,normal,radius,t);
+      }
+      const p=path[last], r=axis[last][3];
+      // Model the two secondary stubs and the two main cuts as broad
+      // healed collars with a small inset core of exposed wood.
+      const rim=(height:number,radius:number) =>
+        ring(p.clone().addScaledVector(up,height*r),up,radius*r,last+height,true);
+      if(fork) {
+        rim(.45,.835);
+        rim(.86,.49);
+      } else {
+        rim(.38,.90);
+        rim(.70,.71);
+        rim(.77,.59);
+        rim(.69,.49);
+      }
+      const skin = new THREE.BufferGeometry().setFromPoints(verts);
+      skin.setIndex(indices);
+      skin.computeVertexNormals();
+      trunks.push(skin);
+      const cap=(points:THREE.Vector3[],base:boolean) => {
+        const g=new THREE.BufferGeometry().setFromPoints(points);
+        const fan:number[]=[];
+        for(let j=1;j<sides-1;j++) fan.push(0,base ? j : j+1,base ? j+1 : j);
+        g.setIndex(fan);
+        g.computeVertexNormals();
+        return g;
+      };
+      trunks.push(cap(verts.slice(0,sides),true));
+      (fork ? trunks : standardWood).push(cap(verts.slice(-sides),false));
+      // A healed lateral cut on each main head is visible from below.
+      // A raised bark lip encloses a slightly recessed, paler face.
+      if(!fork && r>.12) {
+        const left=p.x<x;
+        const dir=new THREE.Vector3(left ? -.62 : .37,left ? .04 : .21,1).normalize();
+        const centre=p.clone().lerp(path[last-1],left ? .28 : .13);
+        const outer=centre.clone().addScaledVector(dir,1.59*r);
+        const lip=outer.clone().addScaledVector(dir,.13*r);
+        trunk(centre.x,centre.y,centre.z,outer.x,outer.y,outer.z,.86*r,.61*r);
+        trunk(outer.x,outer.y,outer.z,lip.x,lip.y,lip.z,.61*r,.44*r);
+        const face=new THREE.CircleGeometry(.53*r,14);
+        face.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),dir));
+        const cut=outer.clone().addScaledVector(dir,.09*r);
+        standardWood.push(face.translate(cut.x,cut.y,cut.z));
+      }
+    };
+    limb([[0,-.06,0,.24],[.03,.35,.02,.18],[.06,.8,.04,.16],[.04,1.25,.02,.15],[.02,1.65,0,.17]],true);
+    limb([[.02,1.55,0,.14],[-.16,1.95,.04,.125],[-.36,2.4,.08,.11],[-.54,2.85,.1,.12],[-.62,3.05,.11,.135]]);
+    limb([[-.30,2.25,.06,.085],[-.48,2.48,-.10,.075],[-.62,2.68,-.18,.09]]);
+    limb([[.02,1.55,0,.145],[.18,2,-.02,.13],[.32,2.5,-.05,.115],[.45,2.98,-.04,.125],[.54,3.28,-.02,.14]]);
+    limb([[.28,2.38,-.04,.09],[.18,2.75,.14,.08],[.14,3.02,.22,.095]]);
+    // Sparse new shoots on the three live cuts, with no leafy crown.
+    const buds = mulberry32(122205);
+    for (const [u,y,v,r] of [[-.62,3.05,.11,.135],[.54,3.28,-.02,.14],[.14,3.02,.22,.095]]) {
+      const p = point(u,y,v);
+      for (let j=0; j<16; j++) {
+        const a = j*2.4;
+        place(leafS,p.x+r*.68*Math.cos(a),p.y+r*.68,p.z+r*.68*Math.sin(a),
+          range(buds,.2,1.4),a,0,range(buds,.07,.14),green(buds,2));
+      }
+    }
+    obstacles.push({ x, z, r:.3 });
+    emitters.push({ x, z, kind:"cicada" });
+  }
   // IMG_2286, 2540: only the canopy rises above the CALLE ELENA
   // wall. Provisional garden stem, 1.10 m behind its centreline.
   tree(-158.37, 62.56, 4.0, 2.2, true);
@@ -1419,8 +2321,21 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const discardPalm=discardPlant();
   tallPalm(-188.4,75.6,9); // superseded by the low fan palm in IMG_3088
   discardPalm();
-  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12], [-190.0, 12.0, 10]] as const) tallPalm(x, z, h);
-  for (const [x, z, h] of [[-187.5, 22.0, 9], [-187.0, 18.0, 8.5], [-133.5, 56.0, 8], [-178.0, 86.0, 9.5], [-160.5, 70.5, 8]] as const) cypress(x, z, h);
+  // Set the palm near z=92 back from the stucco face along its outward normal.
+  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.4, 92.24, 10.5], [-152.0, 90.0, 12]] as const) tallPalm(x, z, h);
+  // IMG_2204/2206 show a spreading crown over the dining table. The
+  // procedural palm emerged through the roof and the two cypresses cut
+  // across the lawn. Preserve their random draws for adjacent gardens.
+  const removeWestTrees = discardPlant();
+  tallPalm(-190.0, 12.0, 10);
+  cypress(-187.5, 22.0, 9);
+  cypress(-187.0, 18.0, 8.5);
+  removeWestTrees();
+  // np-nw-terrace-tree, data/objects.json. The existing crown remains
+  // fixed while the bole now meets its raised floor. Crown size estimated
+  // against the upper storey. The trunk is outside the walking garden.
+  tree(-193.2,20.6,5.7,3.6,false);
+  for (const [x, z, h] of [[-133.5, 56.0, 8], [-178.0, 86.0, 9.5], [-160.5, 70.5, 8]] as const) cypress(x, z, h);
   // bird of paradise and yucca by the pool
   const agave = (x: number, z: number, s: number) => {
     const n = 34;
@@ -1432,10 +2347,85 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     obstacles.push({ x, z, r: 0.35 * s + 0.2 });
   };
-  const strelitzia = (x: number, z: number, scale = 1) => {
+  // IMG_2204 / 2206. One folded paddle for the two Strelitzia crowns.
+  // Keep the midrib continuous where the margins split. The second UV
+  // band selects the existing waxy leaf veins and stiff attachment.
+  const paddle = new THREE.BufferGeometry();
+  {
+    const pos: number[] = [], uv: number[] = [], index: number[] = [];
+    const rows = [0,.09,.17,.29,.38,.48,.61,.69,.78,.86,.93,.975,1];
+    const widths = [.018,.07,.129,.163,.174,.183,.18,.177,.17,.152,.127,.084,.009];
+    for (const side of [-1,1]) {
+      let previous = -1;
+      for (let i=0; i<rows.length; i++) {
+        const t = rows[i];
+        const split = side<0 ? i===4 || i===8 : i===6 || i===9;
+        for (const seam of split ? [-1,1] : [0]) {
+          const start = pos.length/3;
+          for (const r of [0,.48,1]) {
+            const edge = side*r;
+            const x = edge*widths[i];
+            const lift = t*(1-t);
+            const y = t + lift*r*.18 + seam*r*r*.014;
+            const z = .39*t*t*t + lift*(.23*r*r + .07*edge*Math.sin(19*t))
+              + .014*seam*r*r + .007*(1-r)*t;
+            pos.push(x,y,z);
+            uv.push(2.5+.5*edge,t);
+          }
+          if (previous>=0 && seam!==1) {
+            for (let j=0;j<2;j++) {
+              const a=previous+j, b=start+j;
+              if (side>0) index.push(a,a+1,b, b,a+1,b+1);
+              else index.push(a,b,a+1, b,b+1,a+1);
+            }
+          }
+          previous=start;
+        }
+      }
+    }
+    paddle.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+    paddle.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+    paddle.setIndex(index);
+    paddle.computeVertexNormals();
+    paddle.computeBoundingSphere();
+    paddle.boundingSphere!.radius += .06*Math.hypot(1,.6,1);
+  }
+  const poolPaddles = new Scatter(paddle, M.leaves);
+  const poolFeet: P2[] = [];
+  const strelitzia = (x: number, z: number, scale = 1, pool = false) => {
+    if (pool) poolFeet.push([x,z]);
     for (let k = 0; k < 12; k++) {
       const yaw = rng() * 6.3;
       const tilt = range(rng, 0.1, 0.6);
+      if (pool) {
+        // IMG_2204, o7/o8. Broad upright paddles emerge from a close
+        // bundle of sheaths, with shorter leaves peeling out below.
+        // Stalk lengths, folds and olive tints are provisional. Consume
+        // the usual roll, length and colour draws in their original order.
+        const roll = range(rng, -.3, .3);
+        const length = range(rng, .5, .75) * scale;
+        const tint = green(rng, 0);
+        const age = k / 11;
+        const lean = .29 * tilt + .42 * age;
+        const stalk = (.73 - .45 * age + .19 * roll) * scale * (x === -178.87 ? 1 : .77);
+        const reach = Math.sin(lean) * stalk;
+        const tx = x + Math.sin(yaw) * reach;
+        const ty = Math.cos(lean) * stalk;
+        const tz = z + Math.cos(yaw) * reach;
+        trunk(x, 0, z, tx, ty, tz, .012 * scale, .005 * scale);
+        place(bladeS, x, .01, z, lean + .11, yaw, 0, stalk * .75,
+          tint.clone().lerp(new THREE.Color(.18,.13,.045), age).multiplyScalar(.68));
+        // Two spent stalks end in sheaths below the skirt.
+        if (k===7 || k===10) continue;
+        // Arch the older leaves below the crown. Keep the spears at
+        // its centre more upright, with light between successive tiers.
+        _e.set(lean + .65*age*age, yaw + 1.5*roll, roll, "YXZ");
+        _s.set(.49 + .16*age, .69 - .33*age, .19 + .58*age).multiplyScalar(length);
+        const olive = new THREE.Color(.37,.43,.23).lerp(new THREE.Color(.51,.45,.16), age);
+        poolPaddles.add(_m.compose(_p.set(tx,ty,tz), _q.setFromEuler(_e), _s),
+          tint.lerp(olive,.81).multiplyScalar(.87 + roll));
+        continue;
+      }
       trunk(x, 0, z, x + Math.sin(yaw) * Math.sin(tilt) * 0.5 * scale, Math.cos(tilt) * 0.5 * scale, z + Math.cos(yaw) * Math.sin(tilt) * 0.5 * scale, 0.012 * scale, 0.01 * scale);
       place(bladeS, x + Math.sin(yaw) * Math.sin(tilt) * 0.5 * scale, Math.cos(tilt) * 0.5 * scale, z + Math.cos(yaw) * Math.sin(tilt) * 0.5 * scale, -tilt - 0.2, yaw, range(rng, -0.3, 0.3), range(rng, 0.5, 0.75) * scale, green(rng, 0));
     }
@@ -1450,22 +2440,49 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
     obstacles.push({ x, z, r: 0.4 });
   };
-  // short feather palms on the pool lawn, framing the deck (IMG_2204)
+  // One feathery tree at o9, no second palm beside it. Consume the
+  // old palm's random draws so southern planting stays in place.
+  const discardNorthPalm = discardPlant();
   tallPalm(-169.9, 11.6, 5.4);
+  discardNorthPalm();
+  // The Elena gateway patio (areas/NP1) stands where these two grew. No photo shows either: keep only their draws.
+  const underPatio = discardPlant();
   tallPalm(-169.7, 28.4, 4.3);
-  strelitzia(-178.87, 26.5, 2.4);
-  strelitzia(-178.15, 26.19, 2.1);
+  underPatio();
+  strelitzia(-178.87, 26.5, 2.4, true);
+  strelitzia(-178.15, 26.19, 2.1, true);
+  const onApron = discardPlant();
   strelitzia(-172.2, 28.4);
+  onApron();
   agave(-178.0, 28.1, 0.75);
+  // This old procedural agave straddles the traced coping.
+  const oldAgave = discardPlant();
   agave(-183.1, 12.5, 0.9);
+  oldAgave();
   agave(-169.4, 12.2, 0.7);
 
   // pool garden: clipped hedges round the lawn and a lawn of tufts outside the deck (IMG_2204)
-  const hedgeRow = (x0: number, z0: number, x1: number, z1: number, h: number, dep: number, trim = 0, inset = 0) => {
+  // IMG_2245/2679. Recess the exposed Middle Pool end 6 cm at its
+  // corners and 5 cm at the crown, leaving the bend at the far end fixed.
+  const westBevel = (across: number, height: number) =>
+    .75*Math.max(0,Math.abs(across)-.27) + .625*Math.max(0,height-1.28);
+  const hedgeRow = (x0: number, z0: number, x1: number, z1: number, h: number, dep: number, trim = 0, inset = 0, westEnd = false) => {
     const len = Math.hypot(x1 - x0, z1 - z0);
     const ux = (x1 - x0) / len;
     const uz = (z1 - z0) / len;
-    const g = new THREE.BoxGeometry(len - trim, h - 0.08, dep - 0.1);
+    const g = new THREE.BoxGeometry(len - trim, h - 0.08, dep - 0.1, 1, westEnd ? 2 : 1, westEnd ? 3 : 1);
+    if (westEnd) {
+      // Put the extra segments at the two breaks in the bevel.
+      const pos = g.getAttribute("position");
+      for (let i=0; i<pos.count; i++) {
+        const z = Math.abs(pos.getZ(i)), y = pos.getY(i);
+        if (y === 0) pos.setY(i, .60);
+        if (z < .3) pos.setZ(i, Math.sign(pos.getZ(i)) * .27);
+        if (pos.getX(i) < 0)
+          pos.setX(i, -len/2 + westBevel(pos.getZ(i), pos.getY(i)+(h-.08)/2));
+      }
+      g.computeVertexNormals();
+    }
     if(inset>0){
       // Keep the far end and all collision pins at their original positions.
       const pos=g.getAttribute("position");
@@ -1482,8 +2499,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       let y = range(rng, 0.05, h);
       if (face < 0.4) y = h + range(rng, -0.04, 0.02);
       else o = (face < 0.7 ? -0.5 : 0.5) * dep + range(rng, -0.03, 0.03);
+      // Anchor the existing side and crown scatter in this end's core.
+      // Consume the original draws, including those below grade.
+      let station = s;
+      if (westEnd && s < .45) {
+        station = .115 + s*(.45-.115)/.45;
+        y = Math.min(y, h - .083);
+        o = THREE.MathUtils.clamp(o, -.347, .347);
+      }
       const clipped=s<inset ? checkpoint([hedgeS.mats,hedgeS.cols]) : undefined;
-      place(hedgeS, x0 + ux * s - uz * o, y, z0 + uz * s + ux * o, range(rng, -1.5, 1.5), rng() * 6.3, range(rng, -1, 1), 0.07 * range(rng, 0.8, 1.2), green(rng, 1));
+      place(hedgeS, x0 + ux * station - uz * o, y, z0 + uz * station + ux * o, range(rng, -1.5, 1.5), rng() * 6.3, range(rng, -1, 1), 0.07 * range(rng, 0.8, 1.2), green(rng, 1));
       clipped?.();
     }
     for (let s = 0.3; s < len - trim; s += 0.6) obstacles.push({ x: x0 + ux * s, z: z0 + uz * s, r: dep * 0.5 + 0.05 });
@@ -1657,21 +2682,558 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
-  for (const side of [-1,1]){
-    const a = toWorld(GATE,-0.3,side*1.6), b = toWorld(GATE,-3.7,side*1.6);
-    hedgeRow(...a,...b,side > 0 ? 1.1 : 0.74,0.68);
-  }
-  hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7);
-  hedgeRow(DECK.x0 + 0.5, DECK.z0 + 0.8, DECK.x0 + 0.5, DECK.z1 - 2.6, 0.95, 0.7);
-  hedgeRow(DECK.x0 + 1.2, DECK.z0 + 0.5, DECK.x1 - 3.0, DECK.z0 + 0.5, 0.8, 0.6);
+  // Follow the curved NP1 planter towards the stair. Shift every root,
+  // lower spray and leaf core together. Estimated offsets from the mapped rim.
+  const planterSetback = (d:number) => .091 + .51 * THREE.MathUtils.smoothstep(d,2.02,4.04);
+  // IMG_3170, from the lawn. The clipped west hedge sits in the curved
+  // white planter. Opposite it, a single shrub grows under the vine.
+  // Consume the old east row so other gardens retain their random stream.
+  const gateTrim = mulberry32(31702363);
+  // One folded blade batch serves the two close views of the hedges.
+  const distantLeaf: number[]=[];
+  const cupped=new Scatter(new THREE.BufferGeometry(),M.leaves);
+  const outerGrowth=new Scatter(cupped.geo,M.leaves);
+  // IMG_3170 and 3169. The sheltered patio hedge is cooler than the
+  // olive gate hedge. Old leaves fade together along each branch.
+  // Use the existing brightness draw for individual leaf variation.
+  const hedgeTone=(p:THREE.Vector3,young:boolean,variation:number,patio:boolean,reach?:number)=>{
+    const shoot=Math.sin(17*p.x+11*p.y-6*p.z)*Math.cos(9*p.z+13*p.y);
+    const age=THREE.MathUtils.smoothstep(.54*variation-.46*shoot,.31,.91);
+    const tone=patio ? new THREE.Color(.083,.117,.068) : new THREE.Color(.068,.093,.045);
+    if(young) {
+      tone.lerp(patio ? new THREE.Color(.222,.272,.108) : new THREE.Color(.184,.213,.076),.49+.34*variation+.15*shoot);
+    } else {
+      tone.lerp(patio ? new THREE.Color(.135,.147,.071) : new THREE.Color(.099,.102,.048),age);
+      if(variation<.17) tone.multiplyScalar(.66);
+    }
+    // IMG_3170. A few tips stand clear of the darker, cooler folds in
+    // the gate hedge. Estimate sky exposure from how far each blade
+    // extends beyond its bud, in metres. Keep separate twig tints.
+    if(reach!==undefined){
+      const exposed=THREE.MathUtils.smoothstep(reach,.012,.059);
+      const light=(young ? .79 : .51)+(young ? .38 : .71)*exposed;
+      tone.r*=light*(.88+.12*exposed);
+      tone.g*=light;
+      tone.b*=light*(1.17-.17*exposed);
+    }
+    return tone.multiplyScalar(.61+.74*variation+.15*shoot);
+  };
+  // IMG_3169/3170. The dark windows between sprays follow the wood,
+  // with short laterals rising through them towards the clipped face.
+  const hollow=(p:THREE.Vector3)=>THREE.MathUtils.smoothstep(
+    Math.sin(13*p.x-8*p.z+9*p.y)*Math.cos(12*p.y+7*p.z)
+      +.41*Math.cos(24*p.z-15*p.x-17*p.y)+.24*Math.sin(38*p.y+27*p.x),.24,1.06);
+  // IMG_3170. Fine laterals emerge at unequal intervals along older
+  // wood. A separate stream keeps the existing tip positions stable.
+  const twigRng=mulberry32(317016);
+  const droop=mulberry32(316716), inner=mulberry32(317018);
+  const apron=new Scatter(cupped.geo,M.leaves);
+  const hedgeFork=(root:THREE.Vector3,normal:THREE.Vector3,patio:boolean,growth:Rng,scale=1)=>{
+    const wood=(a:THREE.Vector3,b:THREE.Vector3,r:number,t:number)=>{
+      trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,t,eastWood);
+      // U 2..3 distinguishes these fine twigs from the older stems.
+      const uv=eastWood[eastWood.length-1].getAttribute("uv");
+      for(let i=0;i<uv.count;i++) uv.setX(i,uv.getX(i)+2);
+    };
+    const direction=new THREE.Vector3(0,1,0).projectOnPlane(normal).normalize()
+      .applyAxisAngle(normal,range(growth,-1.42,1.42));
+    const elbow=root.clone().addScaledVector(direction,scale*range(growth,.023,.057))
+      .addScaledVector(normal,scale*range(growth,.026,.043));
+    const girth=scale*range(twigRng,.48,1.06);
+    const knuckle=root.clone().lerp(elbow,range(twigRng,.29,.73))
+      .addScaledVector(normal,scale*range(twigRng,-.007,.012));
+    wood(root,knuckle,.0048*girth,.0037*girth);
+    wood(knuckle,elbow,.0037*girth,.0029*girth);
+    const sign=growth()<.5 ? -1 : 1;
+    for(const side of [sign,-sign]){
+      const stem=direction.clone().applyAxisAngle(normal,side*range(growth,.25,1.2));
+      const node=elbow.clone().addScaledVector(stem,scale*range(growth,.022,.052))
+        .addScaledVector(normal,scale*range(growth,.001,.014));
+      const joint=side===sign ? elbow : knuckle.clone().lerp(elbow,range(twigRng,0,1));
+      wood(joint,node,.00275*girth,.0011*girth);
+      const blade=stem.applyAxisAngle(normal,side*range(growth,-.68,.92))
+        .addScaledVector(normal,range(growth,.18,.66)).normalize();
+      const axis=new THREE.Vector3().crossVectors(blade,normal).normalize()
+        .applyAxisAngle(blade,range(growth,-.61,.61));
+      const length=scale*range(growth,.032,.064);
+      _m.makeBasis(axis,blade,axis.clone().cross(blade))
+        .scale(_s.set(length*range(growth,.78,1.19),length,length)).setPosition(node);
+      outerGrowth.add(_m,hedgeTone(node,growth()<.31,growth(),patio));
+      if(twigRng()<.74) {
+        const bud=joint.clone().lerp(node,range(twigRng,.14,.74));
+        const tilt=blade.clone().applyAxisAngle(normal,side*range(twigRng,.92,2.46));
+        const petiole=bud.clone().addScaledVector(tilt,scale*range(twigRng,.004,.016));
+        wood(bud,petiole,.00155*girth,.00084*girth);
+        axis.crossVectors(tilt,normal).normalize().applyAxisAngle(tilt,range(twigRng,-1.,1.));
+        const size=scale*range(twigRng,.026,.056);
+        _m.makeBasis(axis,tilt,axis.clone().cross(tilt))
+          .scale(_s.set(size*range(twigRng,.79,1.35),size,size)).setPosition(petiole);
+        outerGrowth.add(_m,hedgeTone(petiole,twigRng()<.23,twigRng(),patio).multiplyScalar(.83));
+      }
+    }
+  };
   {
+    // IMG_3170. One shoulder rolls up and the other droops away from
+    // the midrib. Split the normal at the ridge so the two faces catch
+    // light separately. Round out the sides before the pointed tip. The gate
+    // blades use U 2..3, with the vein at 2.5 throughout the fold.
+    const bladeGeo=cupped.geo;
+    const base=[0,0,0], rib=[-.008,.361,.061], bend=[.009,.696,.013], tip=[.023,1,-.174];
+    const left=[base,[-.112,.073,-.011],[-.191,.146,-.02],[-.241,.241,-.031],
+      [-.263,.363,-.039],[-.247,.47,-.048],[-.252,.527,-.055],[-.203,.673,-.078],
+      [-.118,.819,-.111],[-.048,.901,-.132],tip];
+    const right=[base,[.103,.056,-.015],[.192,.13,-.028],[.246,.252,-.038],
+      [.259,.392,-.029],[.238,.51,-.014],[.246,.558,.001],[.202,.704,-.018],
+      [.147,.785,-.042],[.075,.881,-.098],tip];
+    const coords:number[]=[], tex:number[]=[], faces:number[]=[];
+    for(const side of [left,right]){
+      const start=coords.length/3;
+      for(const vertex of [...side,rib,bend]){
+        const vein=vertex===base || vertex===rib || vertex===bend || vertex===tip;
+        coords.push(...vertex);
+        tex.push(vein ? 2.5 : side===left ? 2 : 3,vertex[1]);
+      }
+      const ridge=start+side.length;
+      // Same two midrib vertices and tip. Skip the subpixel scallops.
+      for(const [a,b,c] of [[ridge,start,start+3],[ridge,start+3,start+7],
+          [ridge,start+7,ridge+1],[ridge+1,start+7,start+10]]) {
+        if(side===left) distantLeaf.push(a,c,b);
+        else distantLeaf.push(a,b,c);
+      }
+      const triangle=(a:number,b:number,c:number)=>{
+        if(side===left) faces.push(a,c,b);
+        else faces.push(a,b,c);
+      };
+      for(let k=start;k<ridge-1;k++){
+        const lower=side[k-start][1]<.5;
+        triangle(lower ? ridge : ridge+1,k,k+1);
+        if(lower && side[k-start+1][1]>=.5) triangle(ridge,k+1,ridge+1);
+      }
+    }
+    bladeGeo.setAttribute("position",new THREE.Float32BufferAttribute(coords,3));
+    bladeGeo.setAttribute("uv",new THREE.Float32BufferAttribute(tex,2));
+    bladeGeo.setIndex(faces);
+    bladeGeo.computeVertexNormals();
+    const discard=discardPlant();
+    hedgeRow(...toWorld(GATE,-.3,-1.6),...toWorld(GATE,-3.7,-1.6),.74,.68);
+    discard();
+    const [x,z]=toWorld(GATE,-.44,-1.79);
+    obstacles.push({x,z,r:.31});
+    const first=hedgeS.mats.length;
+    hedgeRow(...toWorld(GATE,-.3,1.6),...toWorld(GATE,-3.7,1.6),1.1,.68);
+    cores.pop()?.dispose();
+    const body=new THREE.BoxGeometry(2,2,2,32,7,8).toNonIndexed();
+    const pos=body.getAttribute("position");
+    for (let j=0;j<pos.count;j++) {
+      const u=pos.getX(j), v=pos.getY(j), w=pos.getZ(j);
+      const t=.5+.5*v;
+      const roll=THREE.MathUtils.smoothstep(u,.76,1);
+      const width=.292+.08*THREE.MathUtils.smoothstep(t,.03,.21)
+        +.021*Math.sin(31*u+7*w-6*v)*Math.cos(15*v+9*w);
+      const radius=width*(1-.19*t**7);
+      const d=(.375-.156*THREE.MathUtils.smoothstep(t,.07,.27))*(1-u)/2+1.8*(1+u)
+        +roll*radius*Math.sqrt(Math.max(0,1-w*w));
+      const top=1.84-.047*d-.074*w*w+.042*Math.sin(5*d+w)-.038*roll;
+      const low=.572+.043*Math.cos(6*d+2*w)+.066*roll+.02*Math.sin(17*d+3*w);
+      const y=THREE.MathUtils.lerp(low,top,t);
+      const [x,z]=toWorld(GATE,-d,1.775+planterSetback(d)-w*radius+.008*Math.sin(11*d+v));
+      pos.setXYZ(j,x,y,z);
+    }
+    body.computeVertexNormals();
+    cores.push(body);
+    const tri=new THREE.Triangle(), normal=new THREE.Vector3(), start=new THREE.Vector3();
+    const blade=new THREE.Vector3(), edge=new THREE.Vector3(), up=new THREE.Vector3(0,1,0);
+    const forks=mulberry32(3170024);
+    let slot=first;
+    for (let i=0;i<pos.count;i+=3) {
+      tri.a.fromBufferAttribute(pos,i);
+      tri.b.fromBufferAttribute(pos,i+1);
+      tri.c.fromBufferAttribute(pos,i+2);
+      tri.getNormal(normal);
+      if (normal.y<-.6) continue;
+      const inward=-(normal.x*GATE.cx+normal.z*GATE.cz);
+      const nose=-(normal.x*GATE.ax+normal.z*GATE.az);
+      const weight=Math.max(.28,inward,nose,normal.y*.73);
+      const n=Math.floor(1080*Math.sqrt(D)*weight*tri.getArea()+gateTrim());
+      for (let j=0;j<n;j++) {
+        start.lerpVectors(tri.a,tri.b,gateTrim()).lerp(tri.c,1-Math.sqrt(gateTrim()));
+        if (start.y<.542) continue;
+        const [s,west]=toLocal(GATE,start.x,start.z);
+        const c=west-planterSetback(-s);
+        if (s>-.32) continue;
+        // New leaves on one spray share a lean. Older blades turn
+        // down while the light green tips curl up above the clip.
+        const patch=Math.sin(12*s+7*c-9*start.y)*Math.cos(14*start.y+7*s)
+          +.46*Math.sin(25*s+18*c+13*start.y);
+        const young=gateTrim()<.145+.095*patch;
+        edge.copy(Math.abs(normal.y)>.95 ? new THREE.Vector3(1,0,0) : up)
+          .cross(normal).normalize().applyAxisAngle(normal,patch*2.1+range(gateTrim,-1.46,1.46));
+        blade.copy(edge).addScaledVector(normal,range(gateTrim,.45,1.35));
+        blade.y+=young ? .68 : range(gateTrim,-.89,.07);
+        blade.normalize();
+        edge.crossVectors(blade,normal).normalize().applyAxisAngle(blade,range(gateTrim,-.58,.58));
+        // The gate-side recess is protected by the existing wall guard.
+        // Keep the path-facing tips inside the original planting strip.
+        const free=Math.min(.14,c-1.26,2.32-c);
+        const gap=hollow(start);
+        const size=Math.min((young ? range(gateTrim,.023,.061) : range(gateTrim,.038,.1))*(1-.48*gap),
+          Math.max(0,free)/1.10,(start.y-.508)/1.10);
+        const m=new THREE.Matrix4().makeBasis(edge,blade,edge.clone().cross(blade))
+          .scale(new THREE.Vector3(size*range(gateTrim,.71,1.32),size,size*range(gateTrim,.59,1.36))).setPosition(start);
+        // Clusters of lighter new tips break up older, shaded greens.
+        const col=hedgeTone(start,young,gateTrim(),false,size*blade.dot(normal));
+        const recess=THREE.MathUtils.smoothstep(c,1.66,2.04)*(1-Math.max(0,normal.y));
+        col.multiplyScalar((.86+.27*patch+.19*(start.y-1))*(1-.33*recess)*(1-.42*gap));
+        // Behind the clip, short leaves grow across the surface rather
+        // than pointing out of it. Pin each whorl to an existing bud.
+        if(inward>.52 && start.y>.65 && start.y<1.58 && inner()<.48+.38*gap) {
+          const ray=blade.clone().projectOnPlane(normal).normalize();
+          const limit=Math.min(.068,free*.85);
+          for(let j=0;j<2;j++){
+            ray.applyAxisAngle(normal,range(inner,1.76,3.52));
+            const shoot=ray.clone().addScaledVector(normal,range(inner,.14,.42)).normalize();
+            const cross=shoot.clone().cross(normal).normalize().applyAxisAngle(shoot,range(inner,-.66,.66));
+            const size=limit*range(inner,.54,1);
+            _m.makeBasis(cross,shoot,cross.clone().cross(shoot))
+              .scale(_s.set(size*range(inner,.56,.97),size,size*.65)).setPosition(start);
+            apron.add(_m,hedgeTone(start,false,inner(),false).multiplyScalar(range(inner,.31,.73)));
+          }
+        }
+        if (slot<hedgeS.mats.length) {
+          // Keep the original interior leaf slots and the instance seeds
+          // that follow them. Only folded blades project beyond the clip.
+          outerGrowth.add(m,col);
+          hedgeS.mats[slot]=m.scale(_s.set(.54,.46,.54)).setPosition(
+            start.clone().addScaledVector(normal,-.013));
+          hedgeS.cols[slot++]=col.multiplyScalar(.36);
+        } else cupped.add(m,col);
+        if((inward>.66 || nose>.66) && start.y>.71 && start.y<1.48 && s<-.54
+          && c>1.34 && c<2.15 && forks()<.027+.16*gap) {
+          // Both internodes and the cupped blade together span < 20 cm.
+          hedgeFork(start,normal,false,forks,Math.min(1,(c-1.26)/.2,(2.32-c)/.2));
+        }
+      }
+    }
+  }
+  // Keep the old random draws and collision pins. NP1 now draws the rounded
+  // leaf canopy on this run, including its exposed end beside the west stair.
+  const undoDeckClip = discardPlant(true);
+  hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7, DECK.x1 - 2.2 - patioWest);
+  undoDeckClip();
+  const oldWestRow = discardPlant();
+  hedgeRow(DECK.x0 + 0.5, DECK.z0 + 0.8, DECK.x0 + 0.5, DECK.z1 - 2.6, 0.95, 0.7);
+  oldWestRow();
+  // Consume the old straight hedge sequence, removing its pins as well.
+  // The replacement follows the private plinth beyond the walk boundary.
+  const oldNorthRow = discardPlant();
+  hedgeRow(DECK.x0 + 1.2, DECK.z0 + 0.5, DECK.x1 - 3.0, DECK.z0 + 0.5, 0.8, 0.6);
+  oldNorthRow();
+  // IMG_2206 x800–1050 and IMG_2204 x405–825. The west bank is
+  // clipped in separate bushes. Shape both the casting mass and leaf
+  // envelope together, leaving the measured breaks beside the steps.
+  // Estimated lobes are broadest on the oleander side of the flight.
+  const westBank = (edge:number, start:number, end:number) => {
+    const {point,rise,dx,dz}=westEdges[edge];
+    const {inset,depth=.7,height=.9}=westPlanting;
+    const width=end-start;
+    const phase=2.31*edge;
+    const crown=(s:number) => {
+      const u=s+phase;
+      return height + .047*Math.sin(4.1*u) + .039*Math.sin(7.6*u+phase)
+        + .024*Math.sin(15.1*u) + (edge>=4 ? .047 : 0);
+    };
+    // Local z is positive towards the pool. Roll the top over the face
+    // and pull the roots back behind the coping, with isolated sprays
+    // reaching over the lip. Preserve the patio-side planting limit.
+    const front=(s:number,t:number) => depth*.41
+      + Math.sin(Math.PI*t)*(.072+.044*Math.sin(5.1*s+phase)+.021*Math.cos(12*s+3*t))
+      - .072*t**6;
+    const core=new THREE.BoxGeometry(width,1,1,Math.ceil(width/.14),5,4);
+    const pos=core.getAttribute("position");
+    for(let i=0;i<pos.count;i++){
+      const s=pos.getX(i)+width/2+start, t=pos.getY(i)+.5, side=pos.getZ(i)*2;
+      const reach=side>0 ? front(s,t) : depth*.41-.039*t**5;
+      pos.setY(i,t*(crown(s)-.044-.072*side**4));
+      pos.setZ(i,side*reach);
+    }
+    core.computeVertexNormals();
+    core.rotateY(-Math.atan2(dz,dx));
+    const [x,z]=point((start+end)/2,inset);
+    cores.push(core.translate(x,rise,z));
+    // Keep the previous leaf count and wind IDs. Vary the tint by bush
+    // rather than tinting every blade independently. Lower shoots stay
+    // dark in the core, while the top growth catches the open sky.
+    const leaves=mulberry32(2206000+edge);
+    for(let k=0;k<width*650*D;k++) {
+      const s=range(leaves,start,end), side=leaves();
+      const top=side<.32, t=top ? 1 : range(leaves,.14,.98);
+      const d=top ? range(leaves,-1,1) : side<.86 ? 1 : -1;
+      const u=d*(d>0 ? front(s,t) : depth*.41-.039*t**5);
+      const [x,z]=point(s,inset-u-range(leaves,-.012,.049));
+      const h=t*(crown(s)-.072*d**4)+range(leaves,-.032,.021);
+      const flush=.5+.30*Math.sin(3.8*s+phase)+.20*Math.sin(10.9*s+phase);
+      const tone=green(leaves,leaves()<.13+.52*flush ? 2 : 1);
+      tone.r*=1.23+.32*flush;
+      tone.g*=.68+.21*flush;
+      tone.multiplyScalar((.54+.68*t)*(.68+.69*flush));
+      place(hedgeS,x,rise+h,z,leaves()*6,k*2.4,leaves()*6,range(leaves,.064,.110),tone);
+    }
+  };
+  for (const [hedge,edges] of [[patioHedge,northEdges],[westPlanting,westEdges]] as const) {
+    const west = edges===westEdges;
+    const shoots = mulberry32(west ? 22062204 : 22052204);
+    const {inset,depth=.7,height=.9} = hedge;
+    for (const edge of hedge.edges) {
+      const {solid,len,dx,dz,rise,point} = edges[edge];
+      for (const [a,b] of solid) {
+        // Stop short of the cheeks, allow for the leaf span and overlap
+        // adjacent runs around bends without overhanging the terrace ends.
+        const start = a+(west && edge===4 ? .48 : a>0 ? .12 : edge===0 ? .15 : -.08);
+        const end = b-(west ? edge===2 ? .48 : edge===8 ? .84 : -.08
+          : b<len || edge===1 ? .12 : edge===6 ? .15 : -.08);
+        if(west) { westBank(edge,start,end); continue; }
+        const [x,z] = point((start+end)/2,inset);
+        const core = new THREE.BoxGeometry(end-start,height-.075,depth-.12);
+        core.rotateY(-Math.atan2(dz,dx));
+        cores.push(core.translate(x,rise+(height-.075)/2,z));
+        for(let k=0;k<(end-start)*650*D;k++) {
+          const s = range(shoots,start,end), side = shoots();
+          const top = height+.025*Math.sin(s*6)+.013*Math.sin(s*11);
+          const y = side<.38 ? top+range(shoots,-.036,.02) : range(shoots,.09,top);
+          const offset = side<.38 ? range(shoots,-.5,.5) : side<.82 ? -.46 : .46;
+          const [u,v] = point(s,inset+depth*offset+range(shoots,-.025,.025));
+          const tint = green(shoots,shoots()<.22 ? 2 : 1).multiplyScalar(.64+.52*y);
+          place(hedgeS,u,rise+y,v,shoots()*6,k*2.4,shoots()*6,range(shoots,.052,.092),tint);
+        }
+      }
+    }
+  }
+  // IMG_3170 / 2974. A leaning yucca within the flower border frames
+  // the gate. Estimated trunk path in GATE metres, forks and leaf spans.
+  // Keep the low bole outside the walk. Only the high forks reach over it.
+  {
+    const point = (a:number,c:number,y:number) => {
+      const [x,z] = toWorld(GATE,a,c);
+      return new THREE.Vector3(x,y,z);
+    };
+    const bole = (axis:THREE.Vector3[],radii:number[],facets:number) => {
+      const path = new THREE.CatmullRomCurve3(axis);
+      // Four or more samples across each of the twelve principal
+      // splits. Carve into the existing radius, retaining the fork axes.
+      const sides=Math.max(48,3*facets);
+      const rings=[{p:axis[0],radius:radii[0]}];
+      for(let k=1;k<axis.length;k++){
+        const count=Math.max(1,Math.ceil(axis[k].distanceTo(axis[k-1])/.076));
+        for(let i=1;i<=count;i++) rings.push({
+          p:path.getPoint((k-1+i/count)/(axis.length-1)),
+          radius:THREE.MathUtils.lerp(radii[k-1],radii[k],i/count)
+        });
+      }
+      const steps=rings.length-1;
+      const positions:number[] = [], indices:number[] = [], uv:number[] = [];
+      // IMG_3170. Carry the radial section up the leaning axis, so
+      // longitudinal cracks meet around the back without a UV seam.
+      // Reserve U below -1.5 for this tree in the shared bark material.
+      const grainRadius = (radii[0]+radii[radii.length-1])*.5;
+      for (let j=0;j<=steps;j++) {
+        const {p,radius}=rings[j];
+        // Where a short cut stem meets the cap, keep ring edges apart.
+        const jitter=j===0 || j===steps ? 0 :
+          Math.max(0,Math.min(.008,.22*(p.y-rings[j-1].p.y),.22*(rings[j+1].p.y-p.y)));
+        for (let i=0;i<sides;i++) {
+          const a=i*2*Math.PI/sides;
+          const y=p.y+jitter*Math.sin(3*a+j*.5);
+          const ridges=.047*Math.sin(5*a+y*1.1)+.034*Math.cos(9*a-y*1.2);
+          const collar=Math.max(0,Math.sin(16*y+2*a))**3;
+          // Keep the angular distortion in sync with the bark material.
+          // Short broken collars catch light along the older leaf scars.
+          const channel=12*a+1.24*Math.sin(4*a+y*1.61)+.63*Math.cos(7*a-y*2.4);
+          const groove=THREE.MathUtils.smoothstep(Math.cos(channel),-.22,.95);
+          const scar=Math.sin(6*a+31*y+1.25*Math.sin(9*a-y*4.3));
+          const cut=Math.min(.011,.082*radius)*groove*(.8+.2*Math.sin(5*a+3*y));
+          const r=radius*(1+ridges+.064*collar-.018)-cut-.0035*Math.max(0,scar)**4;
+          uv.push(-2+grainRadius*Math.cos(a),grainRadius*Math.sin(a));
+          positions.push(p.x+r*Math.cos(a),y,p.z+r*Math.sin(a));
+          if (j===steps) continue;
+          const b=j*sides+i, c=j*sides+(i+1)%sides;
+          indices.push(b,b+sides,c,c,b+sides,c+sides);
+        }
+      }
+      // Close the cut ends, including the collars buried in the fork.
+      const last=steps*sides, foot=last+sides;
+      positions.push(...axis[0].toArray(),...axis[axis.length-1].toArray());
+      for(let i=0;i<sides;i++){
+        const next=(i+1)%sides;
+        indices.push(foot,i,next,foot+1,last+next,last+i);
+      }
+      const bark=new THREE.BufferGeometry();
+      bark.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+      uv.push(-2,0,-2,0);
+      bark.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+      bark.setIndex(indices);
+      bark.computeVertexNormals();
+      trunks.push(bark);
+    };
+    const fork=point(-6.022,1.554,2.236), split=point(-5.93,1.078,2.84);
+    const low=point(-5.75,.55,3.5), high=point(-5.88,.046,4.39);
+    const side=point(-5.49,1.26,3.946);
+    bole([point(-7.567,1.724,-.051),point(-7.28,1.66,.60),point(-6.78,1.619,1.25),
+      point(-6.36,1.58,1.75),fork,split,low],[.202,.177,.161,.146,.142,.123,.109],20);
+    bole([split,point(-5.993,.71,3.491),high],[.086,.072,.054],12);
+    bole([fork,point(-5.711,1.624,2.903),point(-5.638,1.463,3.268),side],[.107,.092,.074,.056],12);
+    // IMG_3169, IMG_2207. A clump of canes shares the original root
+    // collar. Retain the IMG_3170 lean over the path. The second fork
+    // fans over the lawn, with a low resprout on a cut stem. Crown
+    // depths and the back of the clump are estimated from the roof.
+    const lowerFork=point(-7.55,1.96,1.67), west=point(-7.37,2.73,3.28);
+    const back=point(-7.95,2.06,4.07), outer=point(-7.97,1.13,3.37);
+    const sprout=point(-7.82,1.97,1.56), lateral=point(-7.88,2.49,2.997);
+    bole([point(-7.57,1.84,-.046),point(-7.52,1.89,.71),lowerFork,
+      point(-7.53,2.35,2.49),west],[.156,.126,.109,.093,.074],16);
+    bole([lowerFork,point(-7.72,2.02,2.72),back],[.088,.074,.053],12);
+    bole([point(-7.64,1.72,-.03),point(-7.79,1.61,1.03),
+      point(-7.86,1.53,2.13),outer],[.131,.102,.081,.067],14);
+    // The front stump has a flared foot and a small rosette by the
+    // cut. Two pollarded ends show between the canes in IMG_3169.
+    bole([point(-7.59,1.75,.17),point(-7.77,1.84,.73),sprout,
+      point(-7.84,1.994,1.60)],[.18,.127,.096,.093],12);
+    bole([point(-7.56,1.83,.36),point(-7.46,1.74,.92),point(-7.42,1.77,1.49)],
+      [.132,.102,.087],10);
+    bole([point(-7.13,1.65,.791),point(-6.995,1.74,1.018),point(-6.956,1.799,1.294)],
+      [.125,.097,.082],10);
+    bole([lowerFork,point(-7.749,2.224,2.215),lateral],[.097,.085,.057],12);
+
+    // Sweep a pleated section around a bending midrib. Use a single
+    // instance batch for both the fresh spears and their dry skirts.
+    // A smaller radial scale straightens the upright young leaves.
+    const pos:number[]=[], uv:number[]=[], indices:number[]=[];
+    const widths=[.016,.031,.038,.030,.014,.0005];
+    const sections=widths.length-1;
+    const secondRib=(sections+1)*3;
+    for(let i=0;i<=sections;i++){
+      const t=i/sections, angle=t*1.06, w=widths[i];
+      const rise=Math.sin(angle)/1.06, out=(1-Math.cos(angle))/1.06;
+      // IMG_3169. The deep basal fold opens into a twisting blade.
+      // Keep the tip narrow and the middle sample on the existing
+      // swept axis used by the paving clearance check below.
+      const twist=.56*Math.sin(5.65*t-.84)-.11*Math.sin(11.8*t);
+      for(const edge of [-1,0,1]) {
+        const fold=w*((.84-.61*t)*Math.abs(edge)+edge*twist);
+        const span=w*(1-.22*Math.max(0,edge*twist)+.085*edge*Math.sin(9.5*t));
+        pos.push(edge*span,rise+fold*Math.sin(angle),out-fold*Math.cos(angle));
+        uv.push(2.5+edge*.5,t);
+      }
+      if(i===sections) continue;
+      const l=i*3, r=l+2, m=secondRib+i;
+      indices.push(l,l+1,l+4,l,l+4,l+3, m,r,r+3,m,r+3,m+1);
+    }
+    // Copy the midrib after the original rows. Each half keeps its own
+    // normals without changing the guard samples or adding triangles.
+    for(let i=0;i<=sections;i++){
+      const j=i*9+3;
+      pos.push(pos[j],pos[j+1],pos[j+2]);
+      uv.push(2.5,i/sections);
+    }
+    const strip=new THREE.BufferGeometry();
+    strip.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+    strip.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+    strip.setIndex(indices);
+    strip.computeVertexNormals();
+    const blades=new Scatter(strip,M.fronds);
+    const flush=mulberry32(31702974);
+    const maturity=mulberry32(31690317);
+    // IMG_3169. Keeping the same spiral as Balanced closes gaps over
+    // the fork for 82 extra blades. These two streams are tree-local.
+    // Only Performance omits GTAO. The shader checks the gate UV tag.
+    const crownDensity=Math.max(.8,D);
+    const crown=(p:THREE.Vector3,stem:THREE.Vector3,n:number,reach:number) => {
+      const phase=flush()*6.28;
+      n=Math.ceil(n*(1.22+.26*crownDensity));
+      for(let i=0;i<n;i++){
+        const age=i/(n-1), skirt=THREE.MathUtils.smoothstep(age,.45,.83);
+        const yaw=phase+i*2.39996+range(flush,-.095,.095);
+        // Stiff central spears, a spreading fan then a closely hanging
+        // skirt. Follow the stem down so lower blades stay attached.
+        const pitch=range(flush,-.19,.19)+.079+1.96*age+.63*skirt;
+        const curl=.18+.82*THREE.MathUtils.smoothstep(age,.06,.54)-.43*skirt;
+        const width=Math.min(1,reach*1.18)*range(flush,.74,1.16);
+        // IMG_3169. Drooping angle and colour do not change together.
+        // Vary when each blade darkens without moving the guarded tips.
+        const fade=THREE.MathUtils.smoothstep(age+range(maturity,-.119,.119),.30,.96);
+        const aged=age>.94 && flush()<.17;
+        const tone=aged
+          ? new THREE.Color(.092,.061,.034)
+          : new THREE.Color(.14,.205,.053).lerp(new THREE.Color(.030,.045,.026),fade);
+        tone.multiplyScalar(range(flush,.57,1.55)*(1-.28*age));
+        const offset=.022*width;
+        _p.lerpVectors(p,stem,.18*age*age*width/p.distanceTo(stem));
+        _p.x+=Math.sin(yaw)*offset;
+        _p.z+=Math.cos(yaw)*offset;
+        // IMG_3169. The long dark leaves droop almost vertically.
+        // Limit extra length above the paving to keep the route free.
+        let length=reach*range(flush,.83,1.12)*(1-.25*(1-age)**5+.28*skirt);
+        _e.set(pitch,yaw,range(flush,-.28,.28),"YXZ");
+        _q.setFromEuler(_e);
+        if(p!==sprout && _p.y-length<2.09 && skirt>.35) {
+          // Only the two lawn-side fans may trail further, wholly
+          // inside the flower border. Check the bending midrib too.
+          const mid=new THREE.Vector3();
+          for(let j=0;j<=sections;j++){
+            mid.fromArray(pos,j*9+3).multiply(_s.set(width,length,length*curl)).applyQuaternion(_q).add(_p);
+            const [a,c]=toLocal(GATE,mid.x,mid.z);
+            if(a> -6.64-.75*Math.max(0,c-2.4) || a< -8.58 || c<2.05 || c>3.23) {
+              length=_p.y-2.09;
+              break;
+            }
+          }
+        }
+        _m.compose(_p,_q,_s.set(width,length,length*curl));
+        blades.add(_m,tone);
+      }
+    };
+    crown(low,split,159,1.16);
+    crown(high,point(-5.993,.71,3.491),154,1.19);
+    crown(side,point(-5.638,1.463,3.268),131,1.06);
+    crown(west,point(-7.53,2.35,2.49),165,1.17);
+    crown(back,point(-7.72,2.02,2.72),148,1.19);
+    crown(outer,point(-7.86,1.53,2.13),146,1.079);
+    crown(lateral,point(-7.749,2.224,2.215),104,.846);
+    crown(sprout,point(-7.77,1.84,.73),30,.46);
+    group.add(blades.build("north-garden-yucca")!);
+  }
+  const turfSeeds: number[] = [];
+  let turfSeed = 0;
+  {
+    // IMG_2205 and IMG_3169. The east inspection frame is separate
+    // from the two path covers. Invert the model's 20° yaw and allow
+    // 6 cm of clearance for the tips of leaning blades.
+    const angle = 20 * Math.PI / 180, c = Math.cos(angle), s = Math.sin(angle);
+    const link = LANES.find(l => l.id === "pool-link")!;
     const n = Math.round(9000 * D);
     for (let k = 0; k < n; k++) {
       const x = range(rng, DECK.x0 + 0.9, DECK.x1 - 0.3);
       const z = range(rng, DECK.z0 + 0.9, DECK.z1 - 1.0);
       if (onPoolDeck(x,z)) continue;
       const g = new THREE.Color(range(rng, 0.05, 0.1), range(rng, 0.12, 0.2), range(rng, 0.025, 0.045));
-      place(tuftS, x, 0, z, range(rng, -0.35, 0.35), rng() * 6.3, range(rng, -0.3, 0.3), range(rng, 0.06, 0.11), g);
+      const rx = range(rng, -0.35, 0.35), ry = rng() * 6.3;
+      const rz = range(rng, -0.3, 0.3), size = range(rng, 0.06, 0.11);
+      if (onPatio(x,z)) continue;
+      const dx = x + 169.65, dz = z - 18.10;
+      if (Math.abs(c*dx - s*dz) < .59 + .06 && Math.abs(s*dx + c*dz) < .42 + .06) continue;
+      // IMG_3169. Close-cut turf around the pump and hatch. Keep all
+      // roots and the scatter sequence, tapering back to the older lawn.
+      const cut = THREE.MathUtils.smoothstep(Math.hypot(x+169,z-20),1.6,3.4);
+      // IMG_3169. The narrow lawn between the patio and the pool is
+      // also closely mown. Keep the existing scatter further afield.
+      const [a,b]=toLocal(GATE,x,z);
+      const front=THREE.MathUtils.smoothstep(Math.max(a+6.4,-a-10.7,b-15.9,1.7-b),0,1.7);
+      // IMG_2205. Match the ground shader's rounded limestone margin
+      // around the link. Allow for lean, blade curl and wind after mowing.
+      const height = size*Math.min(.36+.64*cut,.13+.87*front);
+      turfSeed++;
+      if (laneProject(link,x,z).d < link.hw + .36 + .70*height) continue;
+      turfSeeds.push(turfSeed);
+      place(tuftS, x, 0, z, rx, ry, rz, height, g);
     }
   }
 
@@ -1931,9 +3493,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tree(-139.07,98.45,5.5,2.6,false);
   // IMG_2334. The inferred trunk at (-126.07,103.95) occupied the south gate.
   // IMG_2245: the model's o31–33 pins fall on or beside the path.
-  // Keep the clumps in the adjacent bed, clear of the walking surface.
-  for(const [x,z] of [[-138.53,90.98],[-138.0,92.04],[-137.45,93.42]]) strelitzia(x,z,2.6);
-  hedgeRow(-138.64,90.42,-134.84,98.71,1.44,0.8);
+  // Centre the first clump in the bed so its stems clear the 65 cm wall.
+  for(const [x,z] of [[-138.05,90.98],[-138.0,92.04],[-137.45,93.42]]) strelitzia(x,z,2.6);
+  hedgeRow(-137.88,92.2,-134.84,98.71,1.44,0.8);
   for(let k=0;k<32;k++) {
     const t=k/32;
     const x=-138.39+t*3.68, z=90.36+t*8.22;
@@ -1946,17 +3508,26 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     leafBall(-134.95-i*0.2,1.37,98.66+i*0.12,0.235,80,1,leafS,0.08,
       {col:()=>new THREE.Color(0.71,0.024,0.04),frac:0.09,sc:flowerS,size:0.055});
   }
+  // The traced north hedge (areas/MP1/northGarden.ts) replaces these two; they still use up their random draws.
+  const oldNorthHedge = discardPlant();
   hedgeRow(-135.95,83.3,-125,82.1,1.15,0.65);
   hedgeRow(-124.9,82.1,-118.3,83.5,1.14,0.69);
+  oldNorthHedge();
   hedgeRow(-118.2,86.22,-117.1,93.57,1.04,0.85);
+  // IMG_2194: the lawn runs up to the south path, with no hedge between them. Planted only for its random draws.
+  const oldSouthHedge = discardPlant();
   hedgeRow(-118.6,94.7,-127.7,100.67,0.87,0.62,0.74);
+  oldSouthHedge();
   // Bird of paradise, garden beds and the palms behind the far patios.
-  for (const [x,z] of [[-123.85,82.46],[-121.22,82.97],[-118.35,87.51],[-118.17,88.23]]) strelitzia(x,z,2.38);
+  for (const [x,z] of [[-123.85,81.3],[-121.22,81.9],[-118.35,87.51],[-118.17,88.23]]) strelitzia(x,z,2.38);
 
   // Continue the gardens beyond the eastern gate and the Eva sightline.
+  // IMG_2193–2195 show the east patio without these three; its photographed trees are in areas/MP1/patioPlan.ts.
+  const oldEastPatio = discardPlant();
   tree(-112.4,84.9,5.7,3.3,false);
   tallPalm(-111.8,89.3,8.7);
   cypress(-115.2,86.8,5.4);
+  oldEastPatio();
 
   // IMG_2361 and 2202. Woody stems climb the private face of the gate.
   // Estimate the hidden roots inside the planted beds. Keep the middle
@@ -2690,11 +4261,1381 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     }
   }
 
+  // Middle pool front patios (areas/MP1/patioPlan.ts). Last, so earlier planting keeps its random draws.
+  const westTip: P2 = [-138.08,90.62], westBend: P2 = [-137.92,92.25];
+  hedgeRow(...westTip,...westBend,1.44,.8,0,0,true);
+  for (const h of patioHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
+  for (const { at: [x, z], radius, height } of patioShrubs) {
+    const tiers = Math.max(2, Math.round((height - radius) / (radius * 0.4)));
+    for (let k = 0; k < tiers; k++) leafBall(x, radius * 0.8 + ((height - radius * 1.65) * k) / (tiers - 1), z, radius * (0.88 + 0.12 * Math.sin((Math.PI * (k + 0.6)) / tiers)), 230, 0, leafS, 0.085);
+    obstacles.push({ x, z, r: radius * 0.8 });
+  }
+  for (const t of patioTrees) if (t.pollard) tree(...t.at, t.height, t.crown, true); else featheryTree(...t.at, t.height, t.crown, t.lean);
+  // Climbers on the traced west fronts, replacing the generated ones above.
+  const vine = mulberry32(2680);
+  for (const v of westVines) {
+    const line = new THREE.CatmullRomCurve3(v.path.map((p) => new THREE.Vector3(...p)));
+    for (let i = 0; i < 12; i++) {
+      const a = line.getPoint(i / 12), b = line.getPoint((i + 1) / 12);
+      trunk(a.x, a.y, a.z, b.x, b.y, b.z, 0.03 - i * 0.0018, 0.0282 - i * 0.0018);
+    }
+    const [nx, nz] = v.out;
+    for (let i = 0; i < v.leaves * D; i++) {
+      // clumps along the stem, thinner at its foot and edges
+      const t = Math.pow(vine(), 0.75), c = line.getPoint(t), turn = vine() * Math.PI * 2, r = v.spread * Math.sqrt(vine()) * (0.65 + 0.35 * Math.sin(t * 23));
+      const along = Math.cos(turn) * r, off = vine() * Math.min(0.42, v.spread * 0.7);
+      const x = c.x - nz * along + nx * off, y = c.y + Math.sin(turn) * r, z = c.z + nx * along + nz * off;
+      if (y < 0.55) continue;
+      if (vine() < v.pink) place(bractS, x, y, z, vine() * 6, vine() * 6, vine() * 6, range(vine, 0.05, 0.08), magenta(vine));
+      else place(leafS, x, y, z, vine() * 6, vine() * 6, vine() * 6, range(vine, 0.1, 0.16), green(vine));
+    }
+  }
+
+  // IMG_2206 x800–1050 and IMG_2204 x405–825. Young olive tips
+  // rise unevenly out of the existing clipped bank. Leave the flight
+  // open and put taller stems only at the two recorded oleanders.
+  // Append the extra leaves here so earlier plants keep their IDs.
+  {
+    const wood=mulberry32(220654), leaves=mulberry32(220454);
+    const shoot=(p:THREE.Vector3,q:THREE.Vector3,r:number) => {
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,r*.50);
+      return q;
+    };
+    const bud=new THREE.Vector3();
+    const spray=(p:THREE.Vector3,q:THREE.Vector3,bloom=false,light=1) => {
+      shoot(p,q,.004);
+      const angle=leaves()*Math.PI*2;
+      const nodes=Math.ceil(5*Math.sqrt(D));
+      for(let i=0;i<nodes;i++) {
+        bud.lerpVectors(p,q,(i+.55)/nodes);
+        for(let k=0;k<3;k++) {
+          const tint=green(leaves,2).multiplyScalar(light*range(leaves,.86,1.48));
+          tint.r*=1.18;
+          place(leafS,bud.x,bud.y,bud.z,range(leaves,.51,1.83),
+            angle+2.094*k+1.04*i,range(leaves,-.54,.54),range(leaves,.075,.138),tint);
+        }
+      }
+      if(bloom) {
+        const red=new THREE.Color(.85,.046,.068);
+        for(let i=0;i<4;i++) {
+          bud.lerpVectors(p,q,1.-.053*i);
+          place(flowerS,bud.x,bud.y,bud.z,range(leaves,.4,1.6),angle+2.4*i,.18,
+            range(leaves,.023,.035),red.clone().multiplyScalar(range(leaves,.81,1.25)));
+        }
+      }
+    };
+    const {inset,height=.9}=westPlanting;
+    for (const i of westPlanting.edges) {
+      const {len,point}=westEdges[i];
+      // The branches emerge from the opaque hedge core. Keep the
+      // raised cheek and handrail ends free of even the outer tips.
+      const end=len-(i===2 ? .70 : i===8 ? 1.06 : .18);
+      for(let s=i===4 ? .70 : .25;s<end;s+=range(wood,.12,.28)) {
+        const [x,z]=point(s,inset+range(wood,-.16,.16));
+        const p=new THREE.Vector3(x,westPatioY+height-.17,z);
+        // The pass 8 west pan showed a stripe of plaster below high
+        // shoots. Distribute half of each spray down its own cane. The
+        // shaded leaves bridge the clipped core and the sunlit tips.
+        // IMG_2204 x670–755. The growth below the shade dips between
+        // two bushes. Keep the recorded core and shorten only new wood.
+        const gap=i===6 ? len-s : i===7 ? s : 2;
+        const growth=.27+.73*THREE.MathUtils.smoothstep(gap,.17,.98);
+        const lift=(i===2 && s>.52 ? .26 : .15)*wood();
+        const q=shoot(p,p.clone().add(new THREE.Vector3(.03,(.16+lift)*growth,.01)),.009);
+        for(let j=0;j<6;j++) {
+          const a=j*2.4+s, low=j%2===0;
+          const base=low ? p.clone().lerp(q,.26+.1*j) : q;
+          const tip=base.clone().add(new THREE.Vector3(.13*Math.cos(a),
+            (range(wood,.04,.19)+(low ? .06 : 0))*growth,.13*Math.sin(a)));
+          spray(base,tip,false,low ? .66 : .93);
+        }
+      }
+    }
+    for(const shrub of poolFronts.shrubs) {
+      if(shrub.kind!=="oleander") continue;
+      const [x,z]=shrub.at, size=shrub.scale!;
+      const root=new THREE.Vector3(x,westPatioY-.02,z);
+      // The photo establishes taller flowering crowns, not individual
+      // branch lengths. Scale the estimated spread with the source.
+      for(let j=0;j<11;j++) {
+        const a=j*2.4;
+        const w=size*range(wood,.06,.36);
+        const joint=shoot(root,new THREE.Vector3(x+w*Math.cos(a),
+          westPatioY+size*range(wood,.89,1.33),z+w*Math.sin(a)),.017);
+        foliageMass(joint.x,joint.y,joint.z,.16*size,1.15);
+        for(let k=0;k<12;k++) {
+          const t=a+k*2.4;
+          const r=size*range(wood,.09,.27);
+          const tip=joint.clone().add(new THREE.Vector3(r*Math.cos(t),
+            size*range(wood,.05,.30),r*Math.sin(t)));
+          spray(joint,tip,wood()<.14);
+        }
+      }
+    }
+    // IMG_2206 x1010–1060. The clipped bank rounds off just beside
+    // the cheek. Fill the exposed ends from within each existing core,
+    // keeping even the outer leaves behind the white cap.
+    for(const edge of [2,4]) {
+      const {point,len}=westEdges[edge];
+      const tip=mulberry32(220600+edge);
+      const stem=(d:number,c:number,y:number) => {
+        const [x,z]=point(edge===2 ? len-d : d,inset+c);
+        return new THREE.Vector3(x,westPatioY+y,z);
+      };
+      for(let i=0;i<15;i++) {
+        const a=i*2.4;
+        const h=.20+.046*i;
+        const q=shoot(stem(.62,0,h-.09),stem(.50,.14*Math.sin(a),h+.052),.008);
+        for(let j=0;j<6;j++) {
+          const y=h+range(tip,.08,.23);
+          spray(q,stem(range(tip,.43,.55),range(tip,-.21,.21),y));
+        }
+      }
+    }
+  }
+
+  // IMG_2204 x405–825 and IMG_2206 x800–1050. Sparse, weighted
+  // shoots interrupt the line of the cap. Each forks from the planted
+  // core and bends outside the lip before dropping over the plaster.
+  // Keep this extra growth after the older batches to preserve wind IDs.
+  {
+    const rng=mulberry32(22060409), blades=mulberry32(22060410);
+    const at=(edge:number,s:number,d:number,h:number) => {
+      const [x,z]=westEdges[edge].point(s,d);
+      return new THREE.Vector3(x,westPatioY+h,z);
+    };
+    const cane=(a:THREE.Vector3,b:THREE.Vector3,r:number) => {
+      trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,r*.65);
+      return b;
+    };
+    const red=new THREE.Color(.75,.031,.038);
+    const blue=new THREE.Color(.51,.57,.96);
+    // Pin the leaf bases and flower centres to the actual twig.
+    const twig=(a:THREE.Vector3,b:THREE.Vector3,yaw:number,tilt:number,bloom?:THREE.Color) => {
+      cane(a,b,.0045);
+      const nodes=Math.ceil(5*Math.sqrt(D)), node=new THREE.Vector3();
+      const tint=green(blades,blades()<.55 ? 2 : 1).multiplyScalar(range(blades,.79,1.46));
+      tint.r*=1.31;
+      tint.g*=.77;
+      for(let i=0;i<nodes;i++){
+        node.lerpVectors(a,b,(i+.7)/nodes);
+        for(const side of [-1,1])
+          place(hedgeS,node.x,node.y,node.z,tilt+range(blades,-.46,.46),
+            yaw+side*range(blades,.31,1.22),range(blades,-.55,.55),range(blades,.068,.099),
+            tint.clone().multiplyScalar(range(blades,.83,1.32)));
+        if(bloom && i>=nodes-3)
+          place(flowerS,node.x,node.y,node.z,range(blades,.64,1.66),
+            yaw+range(blades,-1.3,1.3),i*1.4,range(blades,.025,.046),bloom);
+      }
+    };
+    // Keep most of the coping exposed (IMG_2204). Several low shoots
+    // share one pocket, with only the heaviest stems hanging below it.
+    // [edge, distance along that face, height of terminal above cap].
+    for(const [i,s,tip] of [
+      [0,.49,.07],[0,.65,.04],[1,1.52,.10],[2,.44,.012],[2,.66,.07],
+      [4,.95,.083],[5,.18,.05],[5,.41,.094],[6,.89,.047],[6,1.05,-.019],
+      [6,1.23,.055],[7,1.73,.10],[7,1.96,.041],[8,.38,.135]
+    ]) {
+      const {dx,dz}=westEdges[i];
+      const yaw=Math.atan2(-dz,dx);
+      const root=at(i,s,.43,range(rng,.27,.51));
+      const joint=cane(root,at(i,s,.075,range(rng,.213,.285)),.011);
+      const drift=range(rng,-.074,.074);
+      const elbow=cane(joint,at(i,s+drift,-.104,.182),.008);
+      for(const side of [-1,0,1]){
+        const u=s+drift+side*range(rng,.062,.126);
+        const h=.06+tip+(side===0 ? 0 : range(rng,.015,.074));
+        twig(elbow,at(i,u,-.15,h),yaw+side*.75,range(rng,1.43,2.46)+(.075-tip)*4);
+      }
+    }
+
+    // IMG_2206 x1125–1200. Reinforce the first registered oleander
+    // beside the flight. Unequal woody leaders carry olive whorls and
+    // scattered red umbels above the clipped bank. The height and lean
+    // are estimated from the lower shutters, not a second viewpoint.
+    const oleander=poolFronts.shrubs.find(s=>s.id==="np-terrace-oleander-1")!;
+    const [ox,oz]=oleander.at;
+    const bush=mulberry32(22061125);
+    const root=new THREE.Vector3(ox,westPatioY-.02,oz);
+    for(let i=0;i<11;i++){
+      const az=i*2.4;
+      const radius=range(bush,.10,.355), h=range(bush,1.31,1.87);
+      const node=(r:number,y:number)=>new THREE.Vector3(ox+r*Math.cos(az),westPatioY+y,oz+r*Math.sin(az));
+      const knee=cane(root,node(radius*.45,.79),.023);
+      const joint=cane(knee,node(radius,h-.30),.015);
+      const top=cane(joint,node(radius*.91,h),.009);
+      for(let j=0;j<12;j++){
+        const p=joint.clone().lerp(top,j/11);
+        const angle=az+j*2.4;
+        const reach=range(bush,.10,.207);
+        const q=p.clone().add(new THREE.Vector3(reach*Math.cos(angle),
+          range(bush,.033,.208),reach*Math.sin(angle)));
+        twig(p,q,Math.PI/2-angle,range(bush,.46,1.53),j>5 && bush()<.26 ? red : undefined);
+      }
+    }
+
+    // IMG_2206 x960–1100. A pale blue flowering climber grows up the
+    // return to the left of the gallery, then trains under the soffit.
+    // Estimate its extent within the 2.26 m clearance below the deck.
+    const wall=westEdges[16], yaw=Math.atan2(wall.dz,-wall.dx);
+    const branch=(s:number,h:number,d=.32)=>at(16,wall.len+s,d,h);
+    // Branches emerge at unequal heights and fork towards the sky.
+    // Keep the outer shoots within the checked envelope of the return.
+    let axis=branch(.37,-.02);
+    const spray=mulberry32(22060438);
+    for(let i=1;i<=11;i++){
+      const h=1.91*(i+range(spray,-.23,.16))/11;
+      const last=axis;
+      axis=cane(last,branch(.37+.063*Math.sin(i*1.6),h),.026-.0014*i);
+      for(let j=0;j<5;j++){
+        const a=(i*5+j)*2.4, spread=range(spray,.68,1.);
+        const bud=last.clone().lerp(axis,range(spray,.08,.97));
+        const u=.37+.215*spread*Math.cos(a), d=.39+.133*spread*Math.sin(a);
+        const y=Math.min(1.95,bud.y-westPatioY+range(spray,.06,.26));
+        const fork=branch(u,y,d);
+        twig(bud,fork,yaw+a,.81);
+        for(const side of [-1,1]){
+          const end=branch(u+side*range(spray,.036,.084),
+            Math.min(2.04,y+range(spray,-.075,.174)),d+range(spray,-.035,.047));
+          twig(fork,end,yaw+a+side*.83,range(spray,.48,1.88),i>3 && spray()<.44 ? blue : undefined);
+        }
+      }
+    }
+    for(let i=1;i<=9;i++){
+      const s=.37-.16*i;
+      axis=cane(axis,branch(s,2.025+.024*Math.sin(i)),.011);
+      for(let j=0;j<5;j++){
+        const end=branch(s+range(rng,-.11,.08),range(rng,1.78,2.04),range(rng,.285,.47));
+        twig(axis,end,yaw+range(rng,-1.51,1.51),2.16,rng()<.24 ? blue : undefined);
+      }
+    }
+
+    // IMG_2206 x960–1030. The blue-white flowers sit on a broad
+    // leafy bank at the base of the vine. Estimate interlocking lobes
+    // within the strip between the chair backs and the gallery knees.
+    // Each stem runs from the soil through the core to the outer tips.
+    const plumbago=mulberry32(22060960), petals=mulberry32(22060961);
+    const base=branch(.54,-.025,.59);
+    const white=new THREE.Color(.93,.92,.92);
+    for(const [u,h,d,r] of [
+      [.31,.21,.67,.174],[.73,.31,.71,.22],[.95,.47,.56,.16],
+      [.44,.52,.71,.215],[.88,.72,.58,.18],[.69,.91,.66,.199],
+      [.35,.87,.67,.199],[.19,1.13,.63,.169],[.45,1.23,.64,.196],
+      [.66,1.49,.66,.187],[.78,1.71,.59,.141],[.31,1.75,.61,.167]
+    ]){
+      const centre=cane(base,branch(u,h,d),.012+.018*r);
+      // Asymmetric fans on oblique and upright stems avoid a column
+      // of spherical clips. Each outer floret faces away from its cane.
+      foliageMass(centre.x,centre.y,centre.z,r*.72,1.23);
+      const lean=range(plumbago,-.087,.085);
+      for(let i=0;i<17;i++){
+        const a=i*2.4+h*7, y=range(plumbago,-.6,1);
+        const spread=r*Math.sqrt(1-y*y)*range(plumbago,1.04,1.38);
+        const end=branch(u+spread*Math.cos(a)+lean*y,h+r*y*1.38,d+spread*Math.sin(a));
+        const bloom=h>.36 && plumbago()<(h>1?.64:.29);
+        twig(centre,end,yaw+a,range(plumbago,.48,1.54),
+          bloom ? (plumbago()<.35 ? white : blue) : undefined);
+        // The earlier heads were hidden inside the clipping mass.
+        // Place a few five-petal florets at the tips of small stalks.
+        // Keep each cluster inside the terminal leaf's swept radius.
+        if (bloom && y>-.35) {
+          const axis=end.clone().sub(centre).normalize();
+          const size=petals()<.42 ? 4 : 2;
+          for(let k=0;k<size;k++) {
+            const az=a+k*2.4;
+            const head=end.clone().addScaledVector(axis,range(petals,.024,.041));
+            head.x+=.021*Math.cos(az);
+            head.z+=.021*Math.sin(az);
+            head.y+=range(petals,-.012,.012);
+            cane(end,head,.0018);
+            place(flowerS,head.x,head.y,head.z,range(petals,.62,1.63),
+              az,range(petals,-.55,.55),range(petals,.028,.042),petals()<.49 ? white : blue);
+          }
+        }
+      }
+    }
+
+    // IMG_2204 x585–670 and x770–850. Keep growth up both sides
+    // of the blue fabric narrow. Only the higher forks lean over it.
+    // The green shoots link the lower leaves to the magenta crowns.
+    const tie=mulberry32(22040670);
+    for(const {joint,side,node} of shadeShoots){
+      const across=joint.y>3.81, below=joint.y<2.87;
+      const seat=side<0 ? .024 : -.114;
+      const fork=cane(joint,node(seat,joint.y+.063,.28),.013);
+      // The striped fabric reaches 3.63 m at the cassette. Fold new
+      // foliage over the rail-free side margins at the shoulders,
+      // leaving the narrow supports intact only at fabric height.
+      if(across || below){
+        const axis=cane(fork,node(.16,joint.y+.034,.47),.009);
+        const radius=across ? .134 : .107;
+        foliageMass(axis.x,axis.y,axis.z,radius,.92);
+        for(let i=0;i<19;i++){
+          const a=i*2.4;
+          const tip=node(.21+.162*Math.cos(a),joint.y+range(tie,-.034,.144),.52+.172*Math.sin(a));
+          twig(axis,tip,a,range(tie,.5,1.79));
+        }
+      }
+      for(let k=0;k<12;k++){
+        const rise=range(tie,-.052,.207);
+        const inset=across || below ? range(tie,.064,.42) : seat+range(tie,-.032,.022);
+        const tip=node(inset,joint.y+rise,range(tie,.35,.62));
+        cane(fork,tip,.005);
+        const n=Math.ceil(8*Math.sqrt(D));
+        const pink=(across || joint.y>3.46 || below) && tie()<(across ? .72 : .28);
+        const angle=k*2.4;
+        for(let j=0;j<n;j++){
+          const bud=fork.clone().lerp(tip,(j+.72)/n);
+          place(hedgeS,bud.x,bud.y,bud.z,range(blades,.48,1.91),angle+2.4*j,
+            range(blades,-.63,.63),range(blades,.058,.088),green(blades,1));
+          if(j%2===0) place(hedgeS,bud.x,bud.y,bud.z,range(blades,.9,2.19),angle+2.4*j+Math.PI,
+            range(blades,-.55,.55),range(blades,.059,.087),green(blades,2));
+          if(pink && j>=n-3)
+            place(bractS,bud.x,bud.y,bud.z,blades()*6,angle+2.4*j,blades()*6,
+              range(blades,.04,.059),magenta(blades));
+        }
+      }
+    }
+
+    // IMG_2206 x625–795 y655–805. A loose magenta spray rounds the
+    // clipped bank at the south end. The exact return is untraced.
+    // Root the canes inside the existing hedge on face 0. Keep the
+    // drop close to the plaster and leave the paving and wall intact.
+    const returnBloom=mulberry32(22060755);
+    const returnRoot=at(0,.47,.48,-.025);
+    const knee=cane(returnRoot,at(0,.38,.44,.31),.024);
+    // Terminal station, setback, height above terrace, flowering fraction.
+    for(const [s,d,h,pink] of [
+      [-.14,.47,.56,.43],[-.17,.17,.23,.68],[-.11,-.10,-.19,.32],
+      [.06,.12,.86,.57],[.19,-.13,.13,.72],[.37,-.125,-.29,.21],
+      [.58,.13,.53,.63],[.84,-.105,.11,.34],[1.04,-.10,-.05,.14],
+    ]) {
+      const shoulder=cane(knee,at(0,Math.max(.09,s*.82),.22,Math.max(.30,h*.83)),.014);
+      const bend=cane(shoulder,at(0,s,d,.27+Math.max(0,h*.66)),.009);
+      const end=cane(bend,at(0,s,d,h),.007);
+      for(let k=0;k<12;k++) {
+        const bud=k<4 ? shoulder.clone().lerp(bend,(k+1)/4) : bend.clone().lerp(end,(k-3)/8);
+        const angle=k*2.4+s*3;
+        const reach=range(returnBloom,.086,.164);
+        const tip=bud.clone().add(new THREE.Vector3(
+          reach*Math.cos(angle), range(returnBloom,-.095,.17), reach*Math.sin(angle)));
+        // Drooping terminals stay outside the coping, including at the corner.
+        if(tip.y<westPatioY+.17) {
+          if(d<0) tip.x=Math.max(tip.x,at(0,s,-.085,0).x);
+          else tip.z=Math.max(tip.z,at(0,-.09,d,0).z);
+        }
+        twig(bud,tip,angle,range(returnBloom,.46,2.43));
+        if(returnBloom()<pink) {
+          const colour=magenta(returnBloom);
+          for(let j=0;j<5;j++){
+            const flower=bud.clone().lerp(tip,.6+.1*j);
+            place(bractS,flower.x,flower.y,flower.z,returnBloom()*6,j*2.4,
+              returnBloom()*6,range(returnBloom,.038,.064),colour);
+          }
+        }
+      }
+    }
+  }
+
+  // Reuse the terrace sword geometry beyond the gateway.
+  const yucca = new THREE.PlaneGeometry(1, 1, 2, 6);
+  const blade = yucca.getAttribute("position");
+  for (let i = 0; i < blade.count; i++) {
+    const t = Math.floor(i / 3) / 6;
+    const w = blade.getX(i) * (.54 + .65 * Math.sin(Math.PI * t)) * (1 - .98 * t ** 5);
+    blade.setXYZ(i, w, t, -.19 * t * t + .018 * Math.abs(w));
+  }
+  yucca.computeVertexNormals();
+  // IMG_2974 and the west strip in IMG_2363. Olive clipping over the
+  // low white rims, with a taller woody shrub beside the grille.
+  // Heights and fork placement provisional. Append after all existing
+  // scatter so previous leaf IDs, colours and sway remain unchanged.
+  {
+    const clip = mulberry32(29742363), buds = mulberry32(22012972);
+    const point = (a:number,c:number,y:number) => {
+      const [x,z] = toWorld(GATE,a,c);
+      return new THREE.Vector3(x,y,z);
+    };
+    // Allow for the tile projections of both west grilles.
+    const atSill = (a:number,r:number) =>
+      (a+r>2.45 && a-r<4.27) || (a+r>6.31 && a-r<8.11);
+    // IMG_3172/3171. Overlap sprays on rooted twigs across the
+    // planter joints. Estimate a slightly higher shoulder by the arch
+    // and a lower, mixed fringe below the woody fork.
+    const bud = new THREE.Vector3();
+    const count = Math.round(6+7*D);
+    for (const a of gateTroughs) {
+      const top = a>6 ? .713 : a<3 ? .69 : .644;
+      for (const da of [-.30,0,.30]) {
+        const middle = a+da;
+        const depth = atSill(middle,.32) ? .968 : 1.015;
+        const root = point(middle,depth,.316);
+        const base = point(middle,depth,range(clip,.363,.384));
+        const stem = point(middle+range(clip,-.033,.033),depth,range(clip,.495,.527));
+        trunk(root.x,root.y,root.z,base.x,base.y,base.z,.015,.012);
+        trunk(base.x,base.y,base.z,stem.x,stem.y,stem.z,.012,.007);
+        const tint = range(clip,.83,1.27);
+        const height = top+range(clip,-.018,.023)+(middle>7.59 ? .084 : 0);
+        // Low margin, sheltered soil behind, middle growth and upright tips.
+        for (const [y,d,age] of [[.342,.906,0],[.384,1.198,0],[.45,.93,1],
+          [.508,.958,1],[.581,.929,1],[height,.975,2]]) {
+          const joint = y<.48 ? base : stem;
+          for (const offset of [-.154,-.052,.052,.154]) {
+            const s = middle+offset+range(clip,-.022,.022);
+            const tip = point(s,d+range(clip,-.014,.014),y+range(clip,-1,1)*(age ? .031 : .008));
+            trunk(joint.x,joint.y,joint.z,tip.x,tip.y,tip.z,.0045,.0017);
+            const start = buds()*Math.PI*2;
+            for (let j=0; j<count; j++) {
+              bud.lerpVectors(joint,tip,range(buds,.59,1));
+              const [u,c] = toLocal(GATE,bud.x,bud.z);
+              // Leave space for the full wind displacement. Keep the
+              // rear tips below the shelf, taller ones in front of it.
+              const inside = atSill(u,.17);
+              const back = inside ? (d>1.1 ? .498-bud.y : 1.111-c) : 1.34-c;
+              const gap = .89*Math.min(c-.797,back);
+              const size = range(buds,.095,.133)*Math.pow(.5/D,.27);
+              const tone = green(buds,2).multiplyScalar(tint*(.77+.21*age)*range(buds,.78,1.33));
+              tone.r *= 1.27;
+              const pitch = age ? range(buds,.61,1.98)-.14*age : range(buds,.62,1.69);
+              place(hedgeS,bud.x,bud.y,bud.z,pitch,start+j*2.4,range(buds,-.44,.44),
+                Math.min(size,gap,(bud.y-.322)*(age ? 2.35 : 4.45)),tone);
+            }
+          }
+        }
+      }
+    }
+    // IMG_3172/3171. Keep the pale fork exposed between the low
+    // dark leaves and the taller canopy of broad leaf whorls.
+    const fork = (p:THREE.Vector3, a:number,c:number,y:number,r:number) => {
+      const q = point(a,c,y);
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,r*.72);
+      return q;
+    };
+    const wood = mulberry32(31722974), flush = mulberry32(31712363);
+    const spray = (p:THREE.Vector3, a:number,c:number,y:number, length:number) => {
+      const q = fork(p,a,c,y,.014);
+      for (let k=0; k<10; k++) {
+        const bud = p.clone().lerp(q,range(wood,.44,1));
+        const [s,d] = toLocal(GATE,bud.x,bud.z);
+        const angle = k*2.4+range(wood,-.4,.4);
+        const tip = fork(bud,s+Math.cos(angle)*length,
+          THREE.MathUtils.clamp(d+Math.sin(angle)*.096,.948,atSill(s,.32) ? .961 : 1.159),
+          bud.y+range(wood,-.09,.155),.004);
+        const fresh = tip.y>1.41 && flush()<.33;
+        const scale = range(flush,.109,.151)*(fresh ? .82 : 1);
+        const tint = range(flush,.69,1.22);
+        const count = 7+Math.round(2*D);
+        for (let j=0; j<count; j++) {
+          const yaw = angle+(j+range(flush,-.17,.17))*Math.PI*2/count;
+          const tone = fresh ? green(flush,2).multiplyScalar(1.63)
+            : new THREE.Color(.039,.095,.058);
+          tone.multiplyScalar(tint*range(flush,.78,1.25));
+          const pitch = range(flush,1.05,2.07)-(fresh ? .54 : 0);
+          place(bigLeafS,tip.x,tip.y,tip.z,pitch,yaw,range(flush,-.19,.19),
+            scale*range(flush,.81,1),tone);
+        }
+      }
+    };
+    // IMG_3171 and IMG_3172. The fork leans towards the hall
+    // grille from the adjoining trough. Keep the tall tips on the
+    // lane side of the projecting sill, inside the planting strip.
+    const root = fork(point(5.773,1.144,.316),5.773,1.144,.64,.047);
+    const joint = fork(root,6.045,.942,.918,.037);
+    const elbow = fork(joint,5.893,1.104,1.18,.028);
+    const leader = fork(elbow,5.985,1.077,1.57,.022);
+    const side = fork(joint,6.264,.96,1.21,.025);
+    const high = fork(side,6.372,.951,1.568,.019);
+    spray(root,5.59,1.079,.844,.134);
+    spray(joint,5.648,1.04,.939,.121);
+    spray(elbow,5.664,1.096,1.369,.134);
+    spray(leader,5.728,1.109,1.765,.134);
+    spray(leader,6.111,1.026,1.685,.143);
+    spray(high,6.243,.954,1.831,.132);
+    spray(high,6.521,.958,1.725,.135);
+    spray(side,6.495,.948,1.324,.127);
+    spray(side,6.124,1.022,1.323,.141);
+  }
+
+  fillGate();
+
+  const yuccaRoot = objects.find(o => o.id === "o13")!;
+  obstacles.push({ x: yuccaRoot.x, z: yuccaRoot.z, r: .30 });
+  const [binA,binC] = toLocal(GATE,yuccaRoot.x+BIN_OFFSET[0],yuccaRoot.z+BIN_OFFSET[1]);
+  // IMG_3170 and IMG_3169. Pink lantana nearly reaches the bin rim.
+  // Append to the broad leaf and flower batches after all existing IDs.
+  const binGap = (d:number,c:number) => Math.hypot(d+binA,c-binC)-.28;
+  const apronGap = (d:number,c:number) => d-6.46-.75*Math.max(0,c-2.4);
+  const gateBorder = () => {
+    const wood = mulberry32(3170755), tips = mulberry32(3170756);
+    const point = (d:number,c:number,y:number) => {
+      const [x,z] = toWorld(GATE,-d,c);
+      return new THREE.Vector3(x,y,z);
+    };
+    const shoot = (p:THREE.Vector3,q:THREE.Vector3,r:number) => {
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,r,r*.43);
+      return q;
+    };
+    // Distance from gate into lawn, offset and height. Keep a hollow around
+    // the trunk as it leans from 7.55 towards 7.28 at low level.
+    // The new stone apron reaches d=6.46 here. Cluster the pink
+    // flowers on the grass behind its edge rather than in the paving.
+    const clumps = [
+      [6.68,1.57,.389],[6.69,1.78,.486],[6.70,1.99,.52],
+      [6.89,1.556,.452],[6.89,1.78,.534],[6.90,1.973,.576],
+      [6.72,2.196,.386],[6.96,2.208,.525],[7.13,2.394,.413],
+      [7.35,2.354,.513],[7.55,2.524,.468],[7.77,2.413,.555],
+      [7.93,2.282,.53],[8.09,2.222,.488],[8.293,2.306,.44],
+      [7.17,2.629,.315],[7.413,2.732,.405],[7.72,2.753,.362],
+      [8.031,2.655,.294],
+      [7.12,2.85,.42],[7.33,3.04,.54],[7.57,3.11,.489],[7.78,3.13,.577],
+      [7.98,3.04,.442],[8.19,3.077,.52],[8.34,2.87,.566],[8.47,2.67,.392],
+      [8.5,2.23,.437],[8.56,2.44,.481],[7.88,2.85,.63],[7.45,2.95,.59],
+    ];
+    // IMG_3170. Provisional longer tips on the low outer sprays.
+    // Carry a few across the short gap before the bole. Keep their
+    // leaves attached and shorten the blades against the paving edge.
+    const flush = mulberry32(3170180), skirt = mulberry32(3169075);
+    const bud = new THREE.Vector3();
+    for (const [d,c,h] of clumps) {
+      const flank=c>2.2;
+      // IMG_3169. Dark leaves underneath the taller flowering stalks
+      // obscure the bare ground. Keep the inner volume off the paving.
+      const fork = shoot(point(d,c,-.009),point(d,c,h*.21),.008);
+      const phase = wood()*Math.PI*2;
+      const bright = wood()>.45;
+      const clearance=(u:number,v:number) => Math.min(v-1.185-.038*u,apronGap(u,v)*.8,
+        binGap(u,v),3.36-v,8.78-u,flank ? v-2.09 : Math.hypot(7.28-u,Math.max(0,1.66-v))-.255);
+      // IMG_3169. Low spreading branches turn down into the grass.
+      // Paired lateral leaves hide the stem bases right to soil level.
+      for(let j=0;j<12;j++){
+        const turn=phase+j*2.4, span=range(skirt,.145,.224);
+        const u=d+Math.cos(turn)*span, v=c+Math.sin(turn)*span;
+        if(clearance(u,v)<.044) continue;
+        const joint=shoot(fork,point(.38*d+.62*u,.38*c+.62*v,h*range(skirt,.28,.56)),.005);
+        const toe=shoot(joint,point(u,v,range(skirt,.016,.082)),.003);
+        const count=Math.ceil(12*Math.sqrt(D));
+        for(let k=0;k<count;k++){
+          bud.lerpVectors(joint,toe,(k+skirt())/count);
+          const [a,b]=toLocal(GATE,bud.x,bud.z);
+          const size=Math.min(.85*clearance(-a,b),bud.y+.024,range(skirt,.072,.127));
+          if(size<.023) continue;
+          const col=green(skirt,2).multiplyScalar(range(skirt,.36,.73));
+          col.g*=.79;
+          place(bigLeafS,bud.x,bud.y,bud.z,range(skirt,.75,2.61),turn+k*2.4,skirt()-.5,size,col);
+        }
+      }
+      for (let i=0;i<10;i++) {
+        const angle = phase+i*2.4;
+        const trail = d<7 && c<1.68 && i%3===1;
+        const reach = range(wood,.128,.215) + (trail ? .058 : 0);
+        const a = d+reach*Math.cos(angle);
+        const s = Math.max(6.53,flank ? a : Math.min(trail ? 7.012 : 6.964,a));
+        const side = Math.max(flank ? 2.17 : 1.221+.038*s,c+reach*Math.sin(angle));
+        if(binGap(s,side)<.087 || apronGap(s,side)<.095) continue;
+        const high = i%3!==0;
+        const y = h*range(wood,high ? .84 : .34,high ? 1.09 : .71) + (high ? .031 : 0);
+        const end = shoot(fork,point(s,side,y),.0036);
+        for (let k=0;k<13;k++) {
+          bud.lerpVectors(fork,end,range(tips,.19,high ? .93 : .99));
+          const [u,v] = toLocal(GATE,bud.x,bud.z);
+          // Reserve 255 mm around the lower trunk. Shorten blades
+          // near the paving, stem or ends, including their sway.
+          const room = Math.min(clearance(-u,v),bud.y);
+          if(room<=.018) continue;
+          const tint = green(tips,1).multiplyScalar(range(tips,.81,1.54));
+          tint.r *= 1.61;
+          tint.g *= .81;
+          tint.b *= 1.22;
+          place(bigLeafS,bud.x,bud.y,bud.z,range(tips,.51,2.13),angle+k*2.4,
+            range(tips,-.65,.65),Math.min(.86*room,range(tips,.082,.143)),tint);
+        }
+        // Let the pink flowers rise above the darker foliage on
+        // the upper shoots. Leave irregular gaps between clusters.
+        if (tips()<(high ? bright ? .97 : .82 : .45)) {
+          const col = (bright ? new THREE.Color(1.35,.238,1.34) : new THREE.Color(.89,.104,.91))
+            .multiplyScalar(range(tips,.78,1.04));
+          // IMG_3170. Each flower head has a ring of darker florets
+          // and pale young flowers opening in the middle.
+          const size=range(tips,.024,.037);
+          // Give the pink cap a shaded base where the florets meet.
+          place(flowerS,end.x,end.y,end.z,range(tips,.12,.66),angle,
+            range(tips,-.46,.46),size,col.clone().multiplyScalar(.31));
+          for(let n=0;n<4;n++) {
+            const theta=angle+1.57*n;
+            const spread=size*.44;
+            // One or two pale, newly opened flowers stand out from
+            // the older violet florets on the same head in IMG_3170.
+            const fresh=THREE.MathUtils.smoothstep(Math.cos(theta+3*s-2*side),.12,.92);
+            const petal=col.clone().lerp(new THREE.Color(1.92,.94,1.72),.86*fresh);
+            place(flowerS,end.x+spread*Math.sin(theta),end.y+.011,end.z+spread*Math.cos(theta),
+              range(flush,.41,1.19),theta,.25,size*.66,petal.multiplyScalar(range(flush,.76,1.35)));
+          }
+          // Keep each smaller floret on the stalk below the head.
+          if ((trail || i%4===1) && flush()>.29) {
+            bud.lerpVectors(fork,end,range(flush,.68,.83));
+            place(flowerS,bud.x,bud.y,bud.z,range(flush,.21,.73),angle,.35,
+              range(flush,.022,.034),col.clone().multiplyScalar(.68));
+          }
+        }
+      }
+    }
+  };
+  gateBorder();
+  // IMG_3169. The pale blue-green rosettes lean out of the pink bed.
+  // Keep the longest blades on the lawn side and the short ones near
+  // the fork. These use their own stream, without new collision pins.
+  {
+    const flush=mulberry32(31692207);
+    for(const [d,c,size] of [[8.18,2.546,.735],[7.163,2.47,.599],[7.644,2.759,.49]]){
+      const [x,z]=toWorld(GATE,-d,c);
+      trunk(x,-.018,z,x,.11,z,.083,.062);
+      for(let i=0;i<33;i++){
+        const age=i/32, tilt=age*1.42+range(flush,.12,.24), yaw=i*2.4;
+        // Shorten only the outer spears facing the bin, trunk or apron.
+        const dc=GATE.cx*Math.sin(yaw)+GATE.cz*Math.cos(yaw);
+        const dd=-GATE.ax*Math.sin(yaw)-GATE.az*Math.cos(yaw);
+        const reach=Math.min(dc<0 ? (c-2.13)/-dc : 1,
+          dd<.75*Math.max(dc,0) ? apronGap(d,c)/(.75*Math.max(dc,0)-dd) : 1);
+        const h=Math.min(size*range(flush,.81,1.06),reach*.81);
+        _e.set(tilt,yaw,range(flush,-.24,.24),"YXZ");
+        _m.compose(_p.set(x,.104-.06*age,z),_q.setFromEuler(_e),_s.set(h*1.94,h,h));
+        const tint=new THREE.Color(.126,.227,.181).lerp(new THREE.Color(.095,.12,.048),age**3);
+        bladeS.add(_m,tint.multiplyScalar(range(flush,.68,1.34)));
+      }
+    }
+  }
+
+  // IMG_3167, 3169 and 2207. Sweep a clipped crown along the two
+  // planter centrelines, with rounded ends either side of each stair.
+  // The open skirt and crossing lower branches show especially well
+  // on the lawn face in IMG_3169. Individual shrub spacing is estimated.
+  const patioLeaves=new Scatter(cupped.geo,M.leaves);
+  const spurLeaves=new Scatter(cupped.geo,M.leaves);
+  const corolla=new Scatter(hibiscusPetal(),M.bracts,false);
+  const pollen=new Scatter(new THREE.IcosahedronGeometry(1),M.bracts,false);
+  // IMG_2207 fixes the few red heads by the parasol. Petal folds and
+  // the projecting staminal column are estimated at garden scale.
+  const hibiscus=(head:THREE.Vector3,pitch:number,yaw:number,size:number)=>{
+    const orient=new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch,yaw,0,"YXZ"));
+    const phase=head.x*11+head.z*7;
+    const part=(batch:Scatter,x:number,y:number,z:number,turn:number,w:number,h:number,d:number,tint:THREE.Color)=>{
+      _p.set(x,y,z).multiplyScalar(size).applyQuaternion(orient).add(head);
+      _q.setFromAxisAngle(_s.set(0,1,0),turn).premultiply(orient);
+      batch.add(_m.compose(_p,_q,_s.set(w,h,d).multiplyScalar(size)),tint);
+    };
+    // Reuse the existing flower slot for the deep carmine eye.
+    part(flowerS,0,.11,0,phase,.29,.2,.29,new THREE.Color(.187,.004,.018));
+    for(let j=0;j<5;j++){
+      const turn=phase+j*Math.PI*2/5, fold=Math.sin(3*turn);
+      part(corolla,0,0,0,turn,.953+.047*fold,.95+.21*Math.cos(turn),.98+.063*fold,
+        new THREE.Color(.8,.017,.032).multiplyScalar(.93+.21*fold));
+    }
+    part(pollen,0,.016,0,0,.143,.097,.143,new THREE.Color(.18,.003,.012));
+    part(pollen,0,.397,0,0,.046,.47,.046,new THREE.Color(.97,.12,.043));
+    for(let j=0;j<12;j++){
+      const a=phase+j*2.4;
+      part(pollen,.053*Math.sin(a),.52+j*.021,.053*Math.cos(a),a,.042,.049,.055,
+        j>9 ? new THREE.Color(1.26,.13,.034) : new THREE.Color(1.42,.77,.088));
+    }
+  };
+  for(const [bed,points] of southBeds.entries()) {
+    // Generate the same branches, trailing sprays and hibiscus positions
+    // on both mobile and Balanced. Thin only after each shoot's draws,
+    // favouring the lawn face, tips and the irregular lower silhouette.
+    const density=mobile ? .8 : D;
+    const thin=mulberry32(31692017+bed);
+    // Performance omits screen-space occlusion under the canopy.
+    const shelter=(y:number)=>.29+.71*THREE.MathUtils.smoothstep(y,.55,1.13);
+    const shoots=mulberry32(31692207+bed), blooms=mulberry32(22073169+bed);
+    const pairs=mulberry32(31691701+bed);
+    const forks=mulberry32(3169123+bed);
+    const blade=new THREE.Vector3(), acrossLeaf=new THREE.Vector3(), face=new THREE.Vector3();
+    const path=points.map(([x,z])=>new THREE.Vector2(x,z));
+    const axes=path.slice(1).map((p,i)=>p.clone().sub(path[i]).normalize());
+    const offsets=path.map((_,i)=>{
+      const prev=axes[Math.max(i-1,0)], next=axes[Math.min(i,axes.length-1)];
+      const scale=1/(1+prev.dot(next));
+      return new THREE.Vector2(-prev.y-next.y,prev.x+next.x).multiplyScalar(scale);
+    });
+    // Share every bend across the upper and lower profiles. Carry the
+    // flare through the bend without opening a slot between hedge pieces.
+    const rings=[{p:path[0],offset:offsets[0],s:0}];
+    let length=0;
+    for(let j=0;j<axes.length;j++){
+      const span=path[j].distanceTo(path[j+1]), n=Math.ceil(span/.094);
+      for(let k=1;k<=n;k++) rings.push({
+        p:path[j].clone().lerp(path[j+1],k/n),
+        offset:offsets[j].clone().lerp(offsets[j+1],k/n),
+        s:length+span*k/n
+      });
+      length+=span;
+    }
+    // IMG_3169. Long bare patches between dense tufts, especially on
+    // the lawn side of the first run. Vary pruning by shrub, sharing
+    // the same line between the crown and the lower growth.
+    const cut=mulberry32(31690344+bed);
+    const gaps=Array.from({length:Math.ceil(length/.54)+2},()=>cut());
+    const lower=rings.map(({s})=>{
+      const u=s/.54, i=Math.floor(u);
+      const open=THREE.MathUtils.lerp(gaps[i],gaps[i+1],THREE.MathUtils.smoothstep(u-i,0,1));
+      return {open, height:.491+open**3*(bed ? .104 : .152)+range(cut,-.014,.024), lean:range(cut,-.025,.025)};
+    });
+    const barkSeed=mulberry32(31690917+bed), spurs=mulberry32(31690918+bed);
+    const limb=(a:THREE.Vector3,b:THREE.Vector3,r:number,t:number)=>
+      trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,t,eastWood);
+    // Root each fork in the soil inside the .212 m lip. Keep its
+    // branches in the clipped envelope, including at the stair noses.
+    for(let i=1;i<rings.length;i+=2+Math.floor(3*barkSeed())) {
+      const {p,offset,s}=rings[i];
+      const across=offset.clone().normalize();
+      const node=(along:number,side:number,y:number)=>{
+        const d=THREE.MathUtils.clamp(along,-s-.038,length-s+.038);
+        return new THREE.Vector3(p.x+d*across.y+side*across.x,y,p.y-d*across.x+side*across.y);
+      };
+      const foot=node(0,range(barkSeed,-.072,.072),.442);
+      const fork=node(range(barkSeed,-.057,.057),range(barkSeed,-.082,.082),range(barkSeed,.50,.60));
+      const r=range(barkSeed,.025,.041);
+      limb(foot,fork,r,r*.84);
+      const {open,height}=lower[i];
+      for(let k=0;k<5;k++) {
+        const a=k*2.4+s+range(barkSeed,-.52,.52), d=Math.sin(a), w=Math.cos(a);
+        const knee=node(d*.146,w*.138,range(barkSeed,.558,.711));
+        const end=node(d*.251,w*.164,range(barkSeed,.946,1.075));
+        limb(fork,knee,r*.53,.011);
+        limb(knee,end,.011,.006);
+        // Old lateral wood and a few untrimmed leafy shoots.
+        const tip=node(d*.32-w*.091,w*.22+d*.063,Math.max(.539,height+range(spurs,-.04,.226)));
+        limb(knee,tip,.009,.004);
+        // Bare laterals cross the neighbouring forks with occasional
+        // sprays hanging below the clipped edge, clear of both stairs.
+        for(let l=0;l<2;l++){
+          const start=knee.clone().lerp(tip,range(spurs,.48,1));
+          const side=range(spurs,.155,.262)*(l===0 || w>0 ? 1 : -1);
+          const along=d*.287+range(spurs,-.19,.18);
+          const budEnd=node(along,side,Math.max(.515,tip.y+range(spurs,-.166,.123)));
+          limb(start,budEnd,.005,.002);
+          if(spurs()<open*.37) continue;
+          const count=Math.ceil((16-5*open)*Math.sqrt(density));
+          for(let j=0;j<count;j++) {
+            const bud=start.clone().lerp(budEnd,range(spurs,.29,1));
+            const size=Math.min(bud.y-.468,range(spurs,.061,.103));
+            const pitch=range(spurs,.48,2.79), roll=spurs()-.5;
+            const tone=green(spurs,2).multiplyScalar(range(spurs,.18,.47)).lerp(new THREE.Color(.036,.039,.027),.41);
+            if(mobile){
+              const lawnSide=-(across.x*GATE.ax+across.y*GATE.az)*side;
+              if(thin()>(lawnSide>.02 ? 1 : .61)) continue;
+              tone.multiplyScalar(shelter(bud.y));
+            }
+            place(hedgeS,bud.x,bud.y,bud.z,pitch,a+j*2.4,roll,size,tone);
+          }
+        }
+      }
+    }
+    const core=new THREE.BoxGeometry(2,2,2,rings.length-1,8,8).toNonIndexed();
+    const pos=core.getAttribute("position");
+    const setback=new Float32Array(pos.count);
+    for(let i=0;i<pos.count;i++) {
+      const index=Math.round((pos.getX(i)+1)*.5*(rings.length-1));
+      const {p,offset,s}=rings[index], t=.5*(pos.getY(i)+1), w=pos.getZ(i);
+      const edge=Math.min(s,length-s);
+      setback[i]=edge;
+      const shoulder=1-THREE.MathUtils.smoothstep(edge,0,.32);
+      const flare=THREE.MathUtils.smoothstep(t,0,.28);
+      const {height,lean,open}=lower[index];
+      const skirt=height+.042*w*w+w*(lean+.034*open);
+      const radius=.134+lean*(1-t)+flare*(.109+.015*Math.sin(8*s+2*w)+.012*Math.sin(25*s+9*t)-.029*t**7);
+      const reach=radius*Math.sqrt(Math.max(0,1-w*w))*shoulder;
+      // Set the crown back over the rounded plaster noses so the
+      // outermost leaves clear both stair flights, even at full size.
+      const trim=(bed===0 && s<length*.5 ? .098 : .153)*(1-THREE.MathUtils.smoothstep(edge,0,.68));
+      const d=s<length*.5 ? trim-reach : reach-trim;
+      const axis=s<length*.5 ? axes[0] : axes[axes.length-1];
+      const crest=1.382+.031*Math.sin(3.42*s+bed)+.022*Math.cos(10*s+w)-.054*w**6-.046*shoulder;
+      pos.setXYZ(i,p.x+axis.x*d+offset.x*w*radius,skirt+(crest-skirt)*t,p.y+axis.y*d+offset.y*w*radius);
+    }
+    core.computeVertexNormals();
+    cores.push(core);
+    const tri=new THREE.Triangle(), normal=new THREE.Vector3(), bud=new THREE.Vector3();
+    for(let i=0;i<pos.count;i+=3) {
+      tri.setFromAttributeAndIndices(pos,i,i+1,i+2);
+      tri.getNormal(normal);
+      // Concentrate leaves on the crown and the lawn side of the hedge.
+      const lawn=-(normal.x*GATE.ax+normal.z*GATE.az);
+      const front=lawn>.63 && Math.abs(normal.y)<.69 && Math.min(setback[i],setback[i+1],setback[i+2])>.28;
+      const count=Math.floor(tri.getArea()*(normal.y<-.6 || lawn<-.33 ? 154 : 694)*density+shoots());
+      for(let j=0;j<count;j++) {
+        bud.lerpVectors(tri.a,tri.b,shoots()).lerp(tri.c,1-Math.sqrt(shoots()));
+        const flush=.5+.3*Math.sin(4*bud.x+6*bud.z)+.2*Math.cos(10*bud.z+7*bud.x);
+        // IMG_3169. Narrow fresh leaves catch the sky along the top,
+        // with darker green groups of curled blades on the lawn face.
+        const lean=Math.sin(14*bud.x+7*bud.z-13*bud.y);
+        const young=shoots()<.067+.12*flush+.163*Math.max(0,normal.y);
+        const tint=hedgeTone(bud,young,shoots(),true);
+        const gap=front ? hollow(bud) : 0;
+        tint.multiplyScalar((.27+.47*bud.y)*(.52+.86*flush)*(.92+.15*lean)*(1-.44*gap));
+        const sweep=front ? Math.cos(8*bud.x-10*bud.z+5*bud.y)*Math.sin(14*bud.y+6*bud.z) : 0;
+        const tilt=(young ? .84 : 1.79)+.44*lean+range(shoots,-.61,.61)+sweep*.45;
+        const yaw=Math.atan2(normal.x,normal.z)+.78*lean+range(shoots,-.89,.89);
+        const size=Math.min(bud.y-.47,(young ? range(shoots,.028,.066) : range(shoots,.039,.087))*(1-.39*gap));
+        const roll=range(shoots,-.93,.93);
+        if(mobile) tint.multiplyScalar(shelter(bud.y));
+        if(!mobile || young || lawn>.43 || normal.y>.46 || thin()<.36){
+          place(lawn>.43 || young ? cupped : hedgeS,bud.x,bud.y,bud.z,tilt,yaw,roll,size,tint);
+        }
+        // IMG_3169. The broad faces of neighbouring leaves overlap
+        // along the clip. Turn them across it from the same bud, with
+        // enough outward pitch for the hooked tip to clear the core.
+        if(front && bud.y>.604 && bud.y<1.34) {
+          if(bud.y>.68 && bud.y<1.23 && forks()<.048+.19*gap) hedgeFork(bud,normal,true,forks);
+          const sign=pairs()<.5 ? -1 : 1;
+          const count=pairs()<.41 ? 2 : 1;
+          for(let k=0;k<count;k++){
+            const angle=sign*(k ? -1 : 1)*range(pairs,1.08,2.77);
+            blade.set(0,1,0).projectOnPlane(normal).normalize().applyAxisAngle(normal,angle)
+              .addScaledVector(normal,range(pairs,.44,.91)).normalize();
+            acrossLeaf.crossVectors(blade,normal).normalize().applyAxisAngle(blade,range(pairs,-.52,.52));
+            face.crossVectors(acrossLeaf,blade);
+            const span=range(pairs,.044,.093)*(1-.47*gap)*(1+.21*sweep);
+            _m.makeBasis(acrossLeaf,blade,face).scale(_s.set(span*range(pairs,.76,1.34),span,span*(1+.38*lean))).setPosition(bud);
+            const tone=hedgeTone(bud,pairs()<.11,pairs(),true);
+            if(mobile){
+              // Retain one overlapping blade on each pair, plus longer
+              // secondary blades that still affect the outer contour.
+              if(k && span<.079) continue;
+              tone.multiplyScalar(shelter(bud.y));
+            }
+            patioLeaves.add(_m,tone.multiplyScalar((.38+.4*bud.y)*(.61+.67*flush)*(1-.37*gap)));
+          }
+        }
+        // IMG_3167. The last few untrimmed sprays trail across the
+        // older wood below the clip. Stay above the white planter rim.
+        if(front && bud.y>.68 && bud.y<.87 && droop()<.12+.23*sweep){
+          const fall=new THREE.Vector3(normal.x*.47,-1,normal.z*.47)
+            .addScaledVector(new THREE.Vector3(normal.z,0,-normal.x),range(droop,-.69,.69)).normalize();
+          const end=bud.clone().addScaledVector(fall,range(droop,.068,.139));
+          limb(bud,end,.0033,.0012);
+          for(let k=0;k<6;k++){
+            const b=bud.clone().lerp(end,(k+1)/6);
+            const shoot=fall.clone().applyAxisAngle(normal,(k%2 ? 1 : -1)*range(droop,.24,1.36));
+            const cross=shoot.clone().cross(normal).normalize().applyAxisAngle(shoot,range(droop,-.67,.67));
+            const size=Math.min(range(droop,.042,.086),(b.y-.478)*.88);
+            _m.makeBasis(cross,shoot,cross.clone().cross(shoot))
+              .scale(_s.set(size*range(droop,.84,1.18),size,size)).setPosition(b);
+            apron.add(_m,hedgeTone(b,false,droop(),true).multiplyScalar(mobile ? .78*shelter(b.y) : .78));
+          }
+        }
+        // A few red blooms on the upper shoots near the parasol.
+        if(!bed && bud.y>1.09 && normal.y>.26 && blooms()<.008) {
+          const head=bud.clone().addScaledVector(normal,.065);
+          const yaw=Math.atan2(normal.x,normal.z);
+          const side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+          const joint=bud.clone().lerp(head,.48).addScaledVector(side,.009);
+          limb(bud,joint,.005,.004);
+          limb(joint,head,.004,.003);
+          for(const sign of [-1,1]){
+            const spur=joint.clone().addScaledVector(side,.023*sign).addScaledVector(normal,.011);
+            limb(joint,spur,.0027,.0014);
+            place(spurLeaves,spur.x,spur.y,spur.z,1.29,yaw+sign*1.24,.18*sign,
+              .043,new THREE.Color(.092,.137,.046));
+          }
+          hibiscus(head,range(blooms,.48,1.37),yaw,range(blooms,.044,.062));
+        }
+      }
+    }
+  }
+
+  // IMG_3167, IMG_3170. Two twisted leaders meet at the fork above
+  // the hedge. Bare spurs stand out against the plaster below the fans.
+  {
+    const bay=frameFrom([-165.46,31.77],[3.83,-2.46]);
+    const knot=(u:number,y:number,d:number,r:number):[number,number,number,number] =>
+      [...toLocal(WALK,...toWorld(bay,u,-d)),y,r];
+    const stem=eastBranch([
+      knot(3.49,patioFloor-.01,.289,.052),knot(3.63,.91,.291,.045),
+      knot(3.71,1.31,.248,.039),knot(3.96,1.77,.24,.046),
+      knot(3.86,2.11,.225,.037),knot(3.73,2.48,.254,.043),
+      knot(3.38,2.68,.29,.031),knot(3.11,2.77,.291,.027),
+      knot(2.86,2.79,.281,.023),knot(2.72,2.96,.274,.019),
+      knot(2.23,3.04,.28,.015),knot(1.90,3.18,.31,.009),knot(1.47,2.95,.27,.004)
+    ]);
+    const spur=mulberry32(31673169), blades=mulberry32(31673170);
+    const twig=(a:THREE.Vector3,b:THREE.Vector3,r:number) =>
+      trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,r*.48,eastWood);
+    // The higher fork rises outside the lamp, then dips back under
+    // the lower string course. A few faded bracts hang at the tips.
+    const joint=stem.getPoint(.25);
+    const fork=eastBranch([
+      [...toLocal(WALK,joint.x,joint.z),joint.y,.034],
+      knot(4.11,1.98,.182,.029),knot(4.16,2.26,.192,.026),
+      knot(4.01,2.53,.243,.022),knot(3.86,2.81,.269,.019),
+      knot(3.49,3.01,.291,.016),knot(3.16,3.24,.312,.012),
+      knot(2.64,3.14,.29,.008),knot(2.01,3.28,.32,.005)
+    ]);
+    const flush=mulberry32(31672207);
+    // IMG_3167. Thick interwoven secondary canes stand out in front
+    // of the flat fan on the wall, then arc back to the trained tips.
+    const spray=mulberry32(3167391);
+    for(const [start,points] of [
+      [stem.getPoint(.33),[[3.69,2.23,.36],[3.57,2.59,.41],[3.22,2.72,.39],[2.82,3.1,.33],[2.54,3.25,.36]]],
+      [stem.getPoint(.39),[[3.68,2.45,.41],[3.92,2.86,.48],[3.72,3.17,.51],[3.44,3.28,.41],[3.25,3.65,.47]]],
+      [fork.getPoint(.38),[[4.02,2.94,.36],[3.69,3.06,.41],[3.18,3.02,.51],[2.78,2.95,.54],[2.41,3.26,.36]]],
+      [stem.getPoint(.63),[[2.71,2.76,.39],[2.43,2.94,.46],[2.11,2.88,.54],[1.77,3.01,.39],[1.42,2.77,.48]]],
+    ] as const){
+      const cane=eastBranch([
+        [...toLocal(WALK,start.x,start.z),start.y,.019],
+        ...points.map(([u,h,d],i)=>knot(u,h,d,.016-.003*i))
+      ]);
+      for(let i=0;i<13;i++){
+        const base=cane.getPoint((i+.6)/13);
+        const [u,d]=toLocal(bay,base.x,base.z);
+        const [x,z]=toWorld(bay,Math.max(1.31,u+range(spray,-.225,.17)),d-range(spray,.01,.178));
+        const end=new THREE.Vector3(x,base.y+range(spray,-.1,.236),z);
+        twig(base,end,.005);
+        if(i<3 || spray()<.23) continue;
+        for(let k=0;k<Math.ceil(23*D);k++) {
+          const p=base.clone().lerp(end,range(spray,.23,1));
+          place(bigLeafS,p.x,p.y,p.z,range(spray,.55,2.6),k*2.4+i,spray()-.5,
+            range(spray,.056,.108),green(spray,1).multiplyScalar(range(spray,.58,1.16)));
+        }
+      }
+    }
+    eastBranch([
+      knot(3.57,patioFloor-.01,.329,.029),knot(3.81,.91,.297,.023),
+      knot(3.92,1.24,.318,.02),knot(3.90,1.58,.295,.026),
+      [...toLocal(WALK,joint.x,joint.z),joint.y,.027]
+    ]);
+    // On the taller fan, bring the branches forward over the projecting
+    // courses at 3.50 m. Keep the left jamb light and the sill unobstructed.
+    for(const [base,stations] of [
+      [joint,[[3.82,1.92],[3.67,2.02],[3.61,2.29]]],
+      [joint,[[4.18,1.83],[4.24,2.04],[4.42,2.08]]],
+      [stem.getPoint(5/12),[[3.8,2.69],[3.59,3.04],[3.66,3.42],[3.48,3.67],[3.13,3.91]]],
+      [fork.getPoint(.375),[[4.19,2.88],[4.11,3.24],[4.18,3.58],[3.91,3.82]]],
+      [stem.getPoint(.50),[[3.14,2.97],[3.02,3.39],[2.76,3.56],[2.49,3.91]]],
+      [stem.getPoint(.75),[[2.52,3.26],[2.09,3.42],[1.73,3.66]]],
+      [stem.getPoint(1),[[1.39,2.89],[1.38,2.72]]]
+    ] as const) {
+      const leafy=base.y>2.4;
+      const branch=eastBranch([
+        [...toLocal(WALK,base.x,base.z),base.y,leafy ? .019 : .008],
+        ...stations.map(([u,h],i)=>knot(u,h,h>3.3 ? .448 : .312,
+          .004+(leafy ? .014 : .004)*(1-(i+1)/stations.length)))
+      ]);
+      for(let i=0;i<stations.length*2;i++){
+        const root=branch.getPoint((i+1)/(2*stations.length));
+        const [u,d]=toLocal(bay,root.x,root.z);
+        const [x,z]=toWorld(bay,Math.min(4.47,Math.max(leafy ? 1.27 : 3.58,
+          u+(i%2 ? 1 : -1)*range(flush,.095,.273))),d-range(flush,.043,.109));
+        const end=new THREE.Vector3(x,Math.min(4.02,root.y+range(flush,-.084,.23)),z);
+        twig(root,end,leafy ? .006 : .003);
+        if(!leafy) continue;
+        const n=Math.ceil(14*D);
+        for(let k=0;k<n;k++) {
+          const bud=root.clone().lerp(end,(k+.5)/n);
+          place(hedgeS,bud.x,bud.y,bud.z,range(flush,.43,2.5),i+k*2.4,flush()*6,
+            range(flush,.054,.104),green(flush,1).multiplyScalar(.73));
+          if(u<1.72 && k>=n-4)
+            place(bractS,bud.x,bud.y,bud.z,flush()*6,k*2.4,flush()*6,
+              range(flush,.039,.064),magenta(flush).multiplyScalar(.68));
+        }
+      }
+    }
+    for(const [t,du,dy] of [[.52,.18,.19],[.67,-.18,.16],[.88,-.21,-.11],[.96,-.23,-.27],[1,-.37,-.12]]){
+      const base=fork.getPoint(t);
+      const [u,d]=toLocal(bay,base.x,base.z);
+      const point=(a:number,h:number,o:number)=>{
+        const [x,z]=toWorld(bay,u+a,d-o);
+        return new THREE.Vector3(x,Math.min(3.34,base.y+h),z);
+      };
+      const elbow=point(.66*du,.45*dy,.044);
+      twig(base,elbow,.005);
+      for(let k=0;k<6;k++){
+        const end=point(du+range(flush,-.11,.11),dy+range(flush,-.13,.09),range(flush,.05,.17));
+        twig(elbow,end,.003);
+        for(let j=0;j<Math.ceil(9*D);j++) {
+          const bud=elbow.clone().lerp(end,flush());
+          place(leafS,bud.x,bud.y,bud.z,range(flush,.78,2.4),j*2.4+k,flush()*6.28,
+            range(flush,.067,.106),green(flush,1));
+        }
+        if(t>.84) for(let j=0;j<5;j++){
+          const petal=end.clone().lerp(elbow,range(flush,0,.29));
+          place(bractS,petal.x,petal.y,petal.z,flush()*6,2.4*j,flush()*6,
+            range(flush,.041,.063),new THREE.Color(.58,.038,.171).multiplyScalar(range(flush,.74,1.29)));
+        }
+      }
+    }
+    for(let j=0;j<22;j++){
+      const root=stem.getPoint(.46+.54*j/22);
+      const [u,d]=toLocal(bay,root.x,root.z);
+      const tip=(v:number,h:number,o:number)=>{
+        const [x,z]=toWorld(bay,Math.min(4.24,u+v),d-o);
+        return new THREE.Vector3(x,Math.min(3.36,root.y+h),z);
+      };
+      const sign=j%3===0 ? 1 : -1;
+      const spread=u>3.72 ? .21 : .45;
+      const elbow=tip(sign*range(spur,.04,.18),range(spur,.055,.27),range(spur,.025,.075));
+      twig(root,elbow,.006);
+      const pink=j>7 && spur()<.35;
+      for(let k=0;k<4;k++){
+        const end=tip(sign*range(spur,.13,spread),range(spur,u>3 ? .15 : -.14,.52),range(spur,.045,.171));
+        twig(elbow,end,.003);
+        const count=Math.ceil(10*D);
+        for(let i=0;i<count;i++) {
+          const p=elbow.clone().lerp(end,(i+.72)/count);
+          place(leafS,p.x,p.y,p.z,range(blades,.45,2.57),i*2.4+j,blades()*6.28,
+            range(blades,.064,.105),green(blades,1));
+          if(pink && i>=count-2)
+            place(bractS,p.x,p.y,p.z,blades()*6,i*2.4,blades()*6,range(blades,.033,.054),magenta(blades));
+        }
+      }
+    }
+  }
+
+  // IMG_3170 and 2974. Bougainvillea established in the wall fork
+  // spills above the arch. Cluster papery bracts on the last few nodes
+  // of each stem, leaving breaks in the silhouette. Estimated reach.
+  {
+    const r = mulberry32(317029740);
+    const point = (a:number,c:number,h:number) => {
+      const [x,z]=toWorld(GATE,a,c);
+      return new THREE.Vector3(x,h,z);
+    };
+    const twig = (p:THREE.Vector3,q:THREE.Vector3,radius:number) => {
+      trunk(p.x,p.y,p.z,q.x,q.y,q.z,radius,radius*.57);
+      return q;
+    };
+    const rosette = (p:THREE.Vector3,size:number,fresh:boolean) => {
+      const turn=r()*Math.PI*2;
+      for(let i=0;i<5;i++){
+        const col = fresh ? new THREE.Color(.145,.196,.057) : new THREE.Color(.04,.086,.041);
+        place(bigLeafS,p.x,p.y,p.z,range(r,.68,2.19),turn+i*2.4,range(r,-.68,.68),
+          size*range(r,.67,1.19),col.multiplyScalar(range(r,.68,1.43)));
+      }
+    };
+    const flowering = (base:THREE.Vector3,tip:THREE.Vector3,spread:number) => {
+      const elbow=base.clone().lerp(tip,.58);
+      elbow.y+=.082;
+      twig(base,elbow,.009);
+      twig(elbow,tip,.006);
+      for(let j=0;j<9;j++){
+        const root=j<4 ? base.clone().lerp(elbow,.19+.2*j) : elbow.clone().lerp(tip,(j-4)*.25);
+        const angle=j*2.4+r();
+        const p=root.clone().add(new THREE.Vector3(spread*Math.cos(angle),range(r,-.105,.146),spread*Math.sin(angle)));
+        twig(root,p,.003);
+        rosette(p,.125,j>6);
+        rosette(p.clone().lerp(root,.52),.103,false);
+        if(j<3 || r()<.2) continue;
+        const tint=new THREE.Color(range(r,.42,.78),.021,range(r,.30,.62));
+        for(let k=0;k<Math.ceil(6*Math.sqrt(D));k++){
+          const b=p.clone().lerp(root,range(r,0,.46));
+          b.x+=range(r,-.033,.033);
+          b.z+=range(r,-.032,.032);
+          place(bractS,b.x,b.y,b.z,range(r,.33,2.66),k*2.4,r()*6,range(r,.029,.055),
+            tint.clone().multiplyScalar(range(r,.66,1.34)));
+        }
+      }
+    };
+    const shoulder=point(-.152,-1.31,2.285), arch=point(.064,-1.128,2.62);
+    const wing=point(-.205,-1.745,2.285);
+    for(const [a,c,y] of [[-.38,-2.86,2.24],[-.24,-2.45,2.45],[-.49,-2.11,2.29],
+      [-.28,-1.86,2.74],[-.45,-1.32,2.36],[.28,-1.49,2.59],[.45,-1.02,2.22]]){
+      flowering(c < -1.69 ? wing : shoulder,point(a,c,y),.139);
+    }
+    for(const [a,c,y] of [[-.15,-.74,2.78],[.23,-.58,2.83],[-.14,-.21,2.72],[.39,-.87,2.55]])
+      flowering(arch,point(a,c,y),.115);
+    flowering(point(.005,1.16,2.555),point(-.15,1.49,2.83),.15);
+
+    // The compact green shrub is rooted under the trained stem, with
+    // no terracotta pot in this opening. Keep the woody fork visible.
+    for(let i=0;i<17;i++){
+      const turn=2.4*i;
+      const foot=point(-.38,-1.79,.013);
+      const p=twig(foot,point(-.44-.173*Math.cos(turn),-1.79+.27*Math.sin(turn),
+        range(r,.119,.314)),.007);
+      rosette(p,.112,true);
+      rosette(p.clone().lerp(foot,.36),.10,false);
+    }
+    // IMG_3169. Small woody shrubs flank the threshold on the lawn.
+    // IMG_2974. Taller blade clusters close the gap behind the first
+    // clipped trough. The estimated crowns stay inside the bed line.
+    const shrub=(a:number,c:number,y:number,radius:number,height:number)=>{
+      const root=point(a,c,y);
+      const joint=twig(root,point(a+.019,c-.035,y+.36*height),.023);
+      for(let i=0;i<23;i++){
+        const turn=i*2.4, spread=radius*range(r,.36,1);
+        const crown=point(a+spread*Math.sin(turn),c+spread*Math.cos(turn),
+          y+height*range(r,.45,1));
+        twig(joint,crown,.006);
+        for(let k=0;k<4;k++)rosette(crown.clone().lerp(joint,.19*k),.105,i%4===0);
+      }
+    };
+    shrub(-.49,-3.975,0,.276,.397);
+    shrub(-.55,-4.53,0,.33,.534);
+    shrub(-.43,-1.78,.015,.213,.295);
+    shrub(1.255,1.077,.318,.138,.805);
+    shrub(1.835,1.073,.318,.127,1.08);
+    shrub(2.186,1.081,.318,.13,.916);
+    // A few more trailing clusters along the wall under the high spurs.
+    flowering(wing,point(-.345,-2.351,2.139),.123);
+    flowering(wing,point(-.426,-1.958,2.43),.154);
+    flowering(arch,point(.224,-.465,2.736),.099);
+    // IMG_3170. The low window between the clipped leaves and
+    // the white lip exposes a sequence of small trunks in the soil.
+    const onBed = (a:number,c:number,y:number) => point(a,c+planterSetback(-a),y);
+    const trailing=mulberry32(3170175);
+    const drape=(base:THREE.Vector3,end:THREE.Vector3,yaw:number)=>{
+      const joint=base.clone().lerp(end,.61);
+      joint.y+=range(trailing,.024,.079);
+      twig(base,joint,.009);
+      twig(joint,end,.005);
+      const count=Math.ceil(19*Math.sqrt(D));
+      for(let k=0;k<count;k++){
+        const node=joint.clone().lerp(end,trailing());
+        const size=Math.min(node.y-.51,range(trailing,.043,.082));
+        const tone=new THREE.Color(.058,.078,.043).multiplyScalar(range(trailing,.27,.94));
+        place(cupped,node.x,node.y,node.z,range(trailing,1.37,2.66),
+          yaw+range(trailing,-1.25,1.25),trailing()-.5,size,tone);
+      }
+    };
+    for(let i=0;i<9;i++){
+      const a=-.52-.371*i, c=1.77+range(r,-.045,.045);
+      const elbow=twig(onBed(a,c,.455),onBed(a+.05,c-.026,.637),range(r,.021,.038));
+      // The planted side hangs over the inner rim in short sprays.
+      // Retain glimpses of soil between them, particularly at the bend.
+      for(let j=0;j<(i===5 ? 1 : 4);j++){
+        const tip=onBed(a+range(trailing,-.16,.10),range(trailing,1.368,1.465),range(trailing,.558,.686));
+        drape(elbow,tip,Math.atan2(-GATE.cx,-GATE.cz));
+      }
+      for(let j=0;j<5;j++){
+        const tip=onBed(a+range(r,-.20,.20),c+range(r,-.22,.24),range(r,.73,.88));
+        twig(elbow,tip,.014);
+        if(j%2===0)rosette(tip,.078,false);
+      }
+    }
+    // IMG_3170. The rounded end exposes stocky forks against the soil.
+    for(let i=0;i<5;i++){
+      const c=1.57+i*.099;
+      const root=onBed(-3.55-.107*Math.sin(i*.79),c,.45);
+      const split=twig(root,onBed(-3.671,c+range(r,-.074,.074),range(r,.53,.608)),.028);
+      for(let j=0;j<4;j++){
+        const end=twig(split,onBed(range(r,-3.88,-3.61),c+range(r,-.122,.122),range(r,.69,.79)),.016);
+        if(j%2)rosette(end,.084,false);
+        // Fan out under the rolled lip of the clipped end. Close the
+        // outside corners first, keeping the central wood visible.
+        const t=(i+r())*Math.PI/5;
+        const tip=onBed(-3.6-.318*Math.sin(t),1.775-.315*Math.cos(t),range(r,.55,.68));
+        twig(split,tip,.007);
+        if(i!==2 && j%2) drape(split,tip,Math.atan2(-GATE.ax,-GATE.az));
+        const count=Math.ceil((i===2 ? 5 : 16)*Math.sqrt(D));
+        for(let k=0;k<count;k++){
+          const bud=tip.clone().lerp(split,range(r,0,.56));
+          place(cupped,bud.x,bud.y,bud.z,range(r,.32,2.46),k*2.4,r()-.5,
+            Math.min(range(r,.056,.09),bud.y-.51),green(r,1).multiplyScalar(range(r,.37,.83)));
+        }
+      }
+    }
+  }
+
+  // Append after every existing blade so its shader seed stays stable.
+  for(const batch of [patioLeaves,spurLeaves,outerGrowth,apron]) {
+    for(let i=0;i<batch.mats.length;i++){
+      cupped.mats.push(batch.mats[i]);
+      cupped.cols.push(batch.cols[i]);
+    }
+  }
+  plantGatewayPatio({ foldedHedges: true, deckRow: [DECK.x0 + 0.6, patioWest, DECK.z1 - 0.55], leaf: leafS, hedge: hedgeS, bract: bractS, flower: flowerS, cores, density: D, place, trunk });
+
+  // IMG_2204 x646 and x816, IMG_2206 x1380. The left pair overlap
+  // below a broad flowering crown. A taller single stem stands at the
+  // alley end. Estimate offsets from the striped bay on terrace edge 10.
+  // Keep the gateway meshes and existing instance numbering unchanged.
+  const terraceSwords = new Scatter(yucca, M.fronds);
+  {
+    const blades = mulberry32(22040816);
+    const tuft = (along:number, depth:number, height:number, size:number, lean:number) => {
+      const edge = westEdges[10];
+      const stem = eastBranch([0,.43,1].map(t => {
+        const [x,z] = edge.point(along+lean*t*t, depth+.065*t);
+        const [a,c] = toLocal(WALK,x,z);
+        return [a,c,westPatioY-.04+(height+.04)*t,.049-.022*t];
+      }), trunks);
+      for (let i=0; i<102; i++) {
+        const age = i/102;
+        const length = size*range(blades,.74,1.05)*(.77+.23*Math.sin(age*Math.PI));
+        const pose = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(
+          -age*2.68+range(blades,-.13,.09), 2.4*i+blades()*.19, range(blades,-.18,.18), "YXZ"));
+        pose.scale(new THREE.Vector3(length*.082,length,length));
+        pose.setPosition(stem.getPointAt(1-.18*age/height));
+        const tone = new THREE.Color(.27,.32,.085).multiplyScalar(range(blades,.71,1.26)*(1-.48*age));
+        terraceSwords.add(pose,tone);
+      }
+    };
+    tuft(3.48,1.66,1.86,.46,.08);
+    tuft(3.48,1.96,1.27,.51,-.05);
+    tuft(-.11,1.81,2.20,.51,-.10);
+
+    // IMG_2204 x585–670 and x770–850. The west vine spills sideways
+    // across the iron balcony. The alley vine climbs more steeply.
+    // Join each to its existing cane above the striped cassette. Leaves
+    // grow on staggered twigs so the light can filter through the forks.
+    const wood = mulberry32(22060625), bloom = mulberry32(22040813);
+    for (const side of [-1,1]) {
+      const fork = shadeShoots.filter(s=>s.side===side).pop();
+      if (!fork) continue;
+      const {joint,node} = fork;
+      const west = side<0;
+      const cane = (a:THREE.Vector3,b:THREE.Vector3,r:number) => {
+        trunk(a.x,a.y,a.z,b.x,b.y,b.z,r,r*.66);
+        return b;
+      };
+      const base = cane(joint,node(-.08,4.03,.54),.021);
+      const bud = new THREE.Vector3();
+      const branch = (start:THREE.Vector3, knots:[number,number,number][], radius:number) => {
+        let root = start;
+        for (const [u,y,v] of knots) {
+          const next = cane(root,node(u,y,v),radius);
+          radius *= .76;
+          // Short leafy side branches and longer trailing flower sprays.
+          const count = 8+Math.floor(wood()*5);
+          for (let i=0; i<count; i++) {
+            const a = root.clone().lerp(next,(i+wood())/count);
+            const turn = (i%2 ? 1 : -1)*range(wood,.11,.26);
+            const drop = wood()<.35;
+            const h = y+range(wood,-.17,.17);
+            const out = range(wood,.61,.96);
+            const b = cane(a,node(u+turn*.42,Math.max(3.92,h),out),.005);
+            const end = cane(b,node(THREE.MathUtils.clamp(u+turn,west ? -1.10 : -.74,.65),
+              Math.max(3.85,h+(drop ? -.2 : .13)),out+range(wood,-.13,.14)),.003);
+            const pink = wood() < (west ? .73 : .49);
+            const n = Math.ceil(9*Math.sqrt(D));
+            for (let k=0; k<n; k++) {
+              const f = (k+.83)/n;
+              if (f<.5) bud.lerpVectors(a,b,f*2);
+              else bud.lerpVectors(b,end,f*2-1);
+              const angle=2.4*k+i;
+              for (const yaw of [angle,angle+Math.PI])
+                place(leafS,bud.x,bud.y,bud.z,range(bloom,.72,2.36),yaw,range(bloom,-.61,.61),
+                  range(bloom,.082,.138),green(bloom,k<n/2 ? 1 : 0));
+              if (pink && k>=n-3)
+                place(bractS,bud.x,bud.y,bud.z,bloom()*6,angle,bloom()*6,
+                  range(bloom,.054,.083),magenta(bloom));
+            }
+          }
+          root = next;
+        }
+        return root;
+      };
+      const split = branch(base,[[-.14,4.17,.66],[-.21,4.29,.74]],.016);
+      if (west) {
+        const outer = branch(split,[[-.45,4.32,.72],[-.71,4.23,.82]],.012);
+        branch(outer,[[-.92,4.12,.91],[-.97,3.98,.98]],.007);
+        branch(outer,[[-.83,4.41,.76],[-.93,4.49,.85]],.006);
+        branch(split,[[-.31,4.52,.73],[-.43,4.61,.85]],.01);
+        branch(base,[[.16,4.08,.75],[.34,4.16,.88],[.53,4.04,.98]],.011);
+      } else {
+        branch(split,[[-.39,4.49,.68],[-.49,4.71,.78]],.011);
+        branch(split,[[-.42,4.22,.82],[-.57,4.04,.92]],.009);
+        branch(split,[[-.08,4.54,.77],[.03,4.79,.68]],.009);
+        branch(base,[[.13,4.03,.67],[.28,4.16,.84],[.41,4.31,.94]],.011);
+      }
+    }
+  }
+
+  // Retain the six-point leaf profile and every other sample on a
+  // petal arc at a distance. All use the original normals and UVs.
+  const simpleLeaf = [0,2,3, 0,3,4, 0,4,5, 0,5,6];
+  const simpleBloom = (petals: number) => {
+    const indices: number[] = [];
+    for (let i=0; i<8*petals; i+=8) indices.push(i,i+1,i+3, i,i+3,i+5, i,i+5,i+7);
+    return indices;
+  };
+  group.add(poolPaddles.build("pool-strelitzia")!);
+  group.add(...cupped.leafBatches("elena-gate-hedge", mobile ? 2 : 0, distantLeaf));
+  const poolVertex = mounds.reduce((n,g) => n + g.getAttribute("position").count, 0);
+  const poolIndex = mounds.reduce((n,g) => n + (g.index ?? g.getAttribute("position")).count, 0);
+  // IMG_2204 and IMG_2206, o7/o8. Torn straw-coloured sheaths at the
+  // feet of the fans sit in patches of exposed earth. Append to existing
+  // batches to preserve all earlier blade IDs. Extents are provisional.
+  {
+    const roots = mulberry32(22042206);
+    for (const [x,z] of poolFeet) {
+      // IMG_2206. The earth tails off into worn grass between the fans.
+      // Stretch the inner margins along the o7–o8 axis, keeping the side
+      // facing the coping narrow. The provisional crest is 18 mm high.
+      const inward = x===-178.87 ? 1 : -1;
+      const soil = new THREE.SphereGeometry(1,12,3,0,Math.PI*2,0,Math.PI/2);
+      const p = soil.getAttribute("position");
+      for (let i=0; i<p.count; i++) {
+        const u=p.getX(i), v=p.getZ(i), h=p.getY(i);
+        const ripple=.10*Math.sin(9*u+5*v+x)+.06*Math.cos(11*v-4*u);
+        const along=(u*inward>0 ? .335 : .224)*u*(1+ripple);
+        const across=(v<0 ? .157 : .216)*v*(1-ripple);
+        const lift=.023*h*h-.005+.035*ripple*(1-h);
+        p.setXYZ(i,.919*along+.395*across,lift,-.395*along+.919*across);
+      }
+      soil.computeVertexNormals();
+      soil.translate(x,0,z);
+      mounds.push(soil);
+      trunk(x,-.012,z,x+.018,.24,z+.013,.119,.058);
+      // The older outer sheaths peel away below the upright green ones.
+      for (let j=0;j<18;j++) {
+        const a=2.4*j+range(roots,-.18,.18);
+        const age=j/17, radius=.045+.061*age;
+        const tone=new THREE.Color(.16,.21,.071).lerp(new THREE.Color(.58,.36,.18),age);
+        _p.set(x+radius*Math.sin(a),.005,z+radius*Math.cos(a));
+        const peel=.06+age*age*(.93+.37*Math.sin(3*a));
+        _e.set(peel,a,range(roots,-.42,.42),"YXZ");
+        _s.set(range(roots,.32,.60),(.49-.35*age)*range(roots,.79,1.18),.24);
+        // Keep the short dry remnants on o8 clear of the coping in gusts.
+        if (inward<0) _s.multiplyScalar(1+.39*Math.min(0,Math.cos(a)));
+        bladeS.add(_m.compose(_p,_q.setFromEuler(_e),_s),tone.multiplyScalar(range(roots,.62,1.23)));
+      }
+    }
+  }
+  // IMG_2245/2679. Short sprays across the end below the bird of
+  // paradise. Append last so wind IDs elsewhere stay fixed. Estimates
+  // follow the visible 0.625 m soil surface and the clipped crown.
+  {
+    const sprig = mulberry32(22452679);
+    const axis = new THREE.Vector3(westBend[0]-westTip[0],0,westBend[1]-westTip[1]).normalize();
+    const side = new THREE.Vector3(-axis.z,0,axis.x);
+    const bud = new THREE.Vector3(), blade = new THREE.Vector3(), cross = new THREE.Vector3();
+    const count = Math.round(17*Math.sqrt(D));
+    for (let row=0; row<count; row++) for (let col=0; col<count; col++) {
+      const o = .656*((col+range(sprig,.08,.92))/count-.5);
+      const y = .67 + .67*(row+range(sprig,.08,.92))/count;
+      // Match the two linear bevels, keeping each bud just inside.
+      const depth = .003 + westBevel(o, y);
+      bud.set(westTip[0],y,westTip[1]).addScaledVector(side,o).addScaledVector(axis,depth);
+      const phase = sprig()*Math.PI*2;
+      const tone = green(sprig,1).multiplyScalar(.75 + .58*(y-.67));
+      for (let j=0; j<3; j++) {
+        const angle = phase + j*2.094;
+        blade.copy(side).multiplyScalar(Math.cos(angle)).addScaledVector(axis,-range(sprig,.34,.97));
+        blade.y = Math.sin(angle)+.22;
+        if (y < .74) blade.y = Math.abs(blade.y);
+        blade.normalize();
+        cross.crossVectors(axis,blade).normalize().applyAxisAngle(blade,range(sprig,-.54,.54));
+        const size = range(sprig,.068,.107);
+        _m.makeBasis(cross,blade,_s.crossVectors(cross,blade)).scale(_s.setScalar(size)).setPosition(bud);
+        hedgeS.add(_m,tone.clone().multiplyScalar(range(sprig,.72,1.46)));
+      }
+    }
+  }
+  // Restore one-based instance IDs across gaps left by trimmed lawn blades.
+  while (turfSeeds.length < tuftS.mats.length) turfSeeds.push(++turfSeed);
+  tuftS.geo.setAttribute("aSeed",new THREE.InstancedBufferAttribute(Uint16Array.from(turfSeeds),1));
   // 4. Meshes.
   const out = [
-    leafS.build("leaves"), hedgeS.build("hedge-leaves"), bigLeafS.build("big-leaves"), bractS.build("bougainvillea"), flowerS.build("flowers"),
-    fanS.build("fan-palms"), featherS.build("feather-palms"), bladeS.build("blades"), tuftS.build("lawn-tufts"),
+    corolla.build("patio-hibiscus-petals"), pollen.build("patio-hibiscus-stamens"),
+    ...leafS.leafBatches("leaves", mobile ? 20 : 0, simpleLeaf),
+    ...hedgeS.leafBatches("hedge-leaves", mobile ? 16 : 0, simpleLeaf),
+    bigLeafS.build("big-leaves"),
+    ...bractS.leafBatches("bougainvillea", mobile ? 20 : 0, simpleBloom(3)),
+    ...flowerS.leafBatches("flowers", mobile ? 24 : 0, simpleBloom(5)),
+    fanS.build("fan-palms"), featherS.build("feather-palms"), sprayS.build("feathery-trees"), bladeS.build("blades"), tuftS.build("lawn-tufts"),
     petalS.build("fallen-petals"), dryS.build("dry-leaves"), herbS.build("herbs"), straps.build("elena-straps"),
+    terraceSwords.build("north-terrace-yuccas"),
   ];
   if (wires.vertexCount) {
     const wm = new THREE.Mesh(wires.build(), M.ironBlack);
@@ -2705,12 +5646,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   for (const m of out) if (m) group.add(m);
   const mergeAdd = (list: THREE.BufferGeometry[], mat: THREE.Material, name: string) => {
     if (!list.length) return;
+    const stationary = list === trunks || list === cores || list === eastWood || list === trainedWood;
+    const ranges = mobile && stationary ? staticRanges(list) : undefined;
     const merged = mergeGeoms(list);
     const mesh = new THREE.Mesh(merged, mat);
+    if (ranges) addStaticRanges(mesh,ranges);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     mesh.name = name;
     group.add(mesh);
+    return mesh;
   };
   mergeAdd(trunks, M.bark, "trunks");
   if (eastWood.length) mergeAdd(eastWood, bark(new THREE.Color(.064,.055,.046), "elena-east-bark"), "elena-east-wood");
@@ -2720,7 +5665,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   mergeAdd(palmTrunks, M.palmBark, "palm-trunks");
   mergeAdd(hedgeCores, M.foliageCore, "hedge-cores");
   mergeAdd(cores, M.foliageCore, "foliage-cores");
-  mergeAdd(mounds, M.soilMound, "soil-mounds");
+  const soil = mergeAdd(mounds, M.soilMound, "soil-mounds");
+  if (soil && poolIndex && poolIndex < soil.geometry.index!.count)
+    addSoilRanges(soil, poolVertex, poolIndex);
   return { group, obstacles, emitters };
 }
 

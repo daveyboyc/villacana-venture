@@ -1,0 +1,296 @@
+{
+ "id": "elena-walkway-court-kerbs-measured",
+ "feature": "elena_walkway.json:elena-walkway-court-kerbs",
+ "task": "elena-tunnel-structure-correction",
+ "method": "measured",
+ "author": "elena-walkway-builder",
+ "checked": "2026-12-25",
+ "frame": "map-metres-east-south",
+ "toleranceM": 0.3,
+ "limitations": "REFUSED. The kerb corners were set and tested with the same three photos, so agreement between them proves little. The held-out points are at the east steps and do not test the court. The floor level beyond the arch is assumed. The cameras are fitted to the tunnel, which stands on the registry strip (uncertain by 1 to 1.5 m). The one outside check beyond the arch, the 36/34 gate post, lands 3.1 to 3.8 m beyond the modelled gate. A taped distance or a view back from the gates is needed (photo request elena-walkway-west-gates).",
+ "sources": [
+  "IMG_2202.jpg",
+  "IMG_2255.jpg",
+  "IMG_2459.jpg",
+  "IMG_2518.jpg",
+  "IMG_2519.jpg",
+  "IMG_2520.jpg",
+  "IMG_2521.jpg",
+  "IMG_2690.jpg",
+  "IMG_2811.jpg",
+  "IMG_2812.jpg"
+ ],
+ "snapshot": {
+  "feature": "0092be4fd739b00c5109553e770208cfccb2984fe5b22f0a02e75648a1ef8907",
+  "sources": {
+   "IMG_2202.jpg": {
+    "pixels": "de7ff7c674a5e1fa69f66579c02469bf5f2914926833a756373876a53f48238b"
+   },
+   "IMG_2255.jpg": {
+    "pixels": "4d2a7ca1a7d383e0739cdecadb6baab4c3ae734d448e04d8a044f36b4693d39b"
+   },
+   "IMG_2459.jpg": {
+    "pixels": "4348c7ed3aa30fd839f0f11f94f066f209cee6e675b24f08a1ea8aedbc1ff58c"
+   },
+   "IMG_2518.jpg": {
+    "pixels": "62de59d893c88b23cbc9da8f22808cdf609a3b2ea0456745fa3b03b6e438bc82"
+   },
+   "IMG_2519.jpg": {
+    "pixels": "3686f5ec5ec2726cd88933f358d9b1f8c1585c5136da0150b04ad1f535d15261"
+   },
+   "IMG_2520.jpg": {
+    "pixels": "a75b85cb4f29548ca4af371623f00f5360c0efc12bb318095797b27edb60beef"
+   },
+   "IMG_2521.jpg": {
+    "pixels": "e27c459d5fdcdc90d267328461319559f948d730f5a06ddfd8db8ec53ae64e8a"
+   },
+   "IMG_2690.jpg": {
+    "pixels": "264bcbe620cf1a417f535463d5387eb0349196dbfbd3bcb5afb107042c90b391"
+   },
+   "IMG_2811.jpg": {
+    "pixels": "0dcadb9ea5845f1e6f1b328469e1b3b3eca610d83423d0c7c17bfef400bbe402"
+   },
+   "IMG_2812.jpg": {
+    "pixels": "4223933bee5e9129b68160f710d69158ee5719607d6a2461b624ed848c97e1ac"
+   }
+  },
+  "cameras": {
+   "IMG_2255.jpg": "5e613d5c0f090f6eb1e29cb709b9ea85a47b5e92149c45958a238b775c552e48",
+   "IMG_2459.jpg": "cb88843ed06cc8b0f24ccd00f1323d8081b6998a3c660c3529544de86505b79e",
+   "IMG_2518.jpg": "d5772a05b0088ee40d2acbdbdb4de4b4c7477c26234611ff4e11a7281cc9e26e",
+   "IMG_2519.jpg": "04a33ea3476d5dce9a0222f8814c19dfbef85dadff83cf7be1f1d9bfff6b00b0",
+   "IMG_2520.jpg": "27ed0cbeaadf70bac9b44954256d39e6f8414d143c321841c131e48b1ef3c0a9",
+   "IMG_2690.jpg": "f26e241dd6387d9e7d2398e71254a17464731cc0c3cdcb9448ad7a5428cc9e81"
+  }
+ },
+ "points": [
+  {
+   "id": "nearLow-2690",
+   "use": "changed",
+   "source": "IMG_2690.jpg",
+   "sourcePixel": [
+    955,
+    667
+   ],
+   "modelPoint": [
+    -163.33,
+    42.55
+   ],
+   "identification": "end of the near north kerb, path side, outer foot of the white kerb",
+   "planeY": 1.167,
+   "planeBasis": "tunnel floor level (0.40 m over the lane): the paving runs through the west arch without a step in IMG_2520 and 2690; that it stays level out to the kerbs is assumed"
+  },
+  {
+   "id": "nearLow-2520",
+   "use": "changed",
+   "source": "IMG_2520.jpg",
+   "sourcePixel": [
+    702,
+    687
+   ],
+   "modelPoint": [
+    -163.33,
+    42.55
+   ],
+   "identification": "end of the near north kerb, path side, outer foot of the white kerb",
+   "planeY": 1.167,
+   "planeBasis": "tunnel floor level (0.40 m over the lane): the paving runs through the west arch without a step in IMG_2520 and 2690; that it stays level out to the kerbs is assumed"
+  },
+  {
+   "id": "nearLow-2255",
+   "use": "changed",
+   "source": "IMG_2255.jpg",
+   "sourcePixel": [
+    601,
+    762
+   ],
+   "modelPoint": [
+    -163.33,
+    42.55
+   ],
+   "identification": "end of the near north kerb, path side, outer foot of the white kerb",
+   "planeY": 1.167,
+   "planeBasis": "tunnel floor level (0.40 m over the lane): the paving runs through the west arch without a step in IMG_2520 and 2690; that it stays level out to the kerbs is assumed"
+  },
+  {
+   "id": "farCorner-2690",
+   "use": "changed",
+   "source": "IMG_2690.jpg",
+   "sourcePixel": [
+    908,
+    612
+   ],
+   "modelPoint": [
+    -165.8,
+    44.01
+   ],
+   "identification": "near end of the far north kerb, path side, outer foot of the white kerb",
+   "planeY": 1.167,
+   "planeBasis": "tunnel floor level (0.40 m over the lane): the paving runs through the west arch without a step in IMG_2520 and 2690; that it stays level out to the kerbs is assumed"
+  },
+  {
+   "id": "farCorner-2520",
+   "use": "changed",
+   "source": "IMG_2520.jpg",
+   "sourcePixel": [
+    646,
+    613
+   ],
+   "modelPoint": [
+    -165.8,
+    44.01
+   ],
+   "identification": "near end of the far north kerb, path side, outer foot of the white kerb",
+   "planeY": 1.167,
+   "planeBasis": "tunnel floor level (0.40 m over the lane): the paving runs through the west arch without a step in IMG_2520 and 2690; that it stays level out to the kerbs is assumed"
+  },
+  {
+   "id": "farCorner-2255",
+   "use": "changed",
+   "source": "IMG_2255.jpg",
+   "sourcePixel": [
+    556,
+    713
+   ],
+   "modelPoint": [
+    -165.8,
+    44.01
+   ],
+   "identification": "near end of the far north kerb, path side, outer foot of the white kerb",
+   "planeY": 1.167,
+   "planeBasis": "tunnel floor level (0.40 m over the lane): the paving runs through the west arch without a step in IMG_2520 and 2690; that it stays level out to the kerbs is assumed"
+  },
+  {
+   "id": "south-2690",
+   "use": "changed",
+   "source": "IMG_2690.jpg",
+   "sourcePixel": [
+    739,
+    655
+   ],
+   "modelPoint": [
+    -162.7,
+    43.8
+   ],
+   "identification": "near end of the south kerb, path side, outer foot of the white kerb",
+   "planeY": 1.167,
+   "planeBasis": "tunnel floor level (0.40 m over the lane): the paving runs through the west arch without a step in IMG_2520 and 2690; that it stays level out to the kerbs is assumed"
+  },
+  {
+   "id": "south-2520",
+   "use": "changed",
+   "source": "IMG_2520.jpg",
+   "sourcePixel": [
+    458,
+    690
+   ],
+   "modelPoint": [
+    -162.7,
+    43.8
+   ],
+   "identification": "near end of the south kerb, path side, outer foot of the white kerb",
+   "planeY": 1.167,
+   "planeBasis": "tunnel floor level (0.40 m over the lane): the paving runs through the west arch without a step in IMG_2520 and 2690; that it stays level out to the kerbs is assumed"
+  },
+  {
+   "id": "south-2255",
+   "use": "changed",
+   "source": "IMG_2255.jpg",
+   "sourcePixel": [
+    392,
+    765
+   ],
+   "modelPoint": [
+    -162.7,
+    43.8
+   ],
+   "identification": "near end of the south kerb, path side, outer foot of the white kerb",
+   "planeY": 1.167,
+   "planeBasis": "tunnel floor level (0.40 m over the lane): the paving runs through the west arch without a step in IMG_2520 and 2690; that it stays level out to the kerbs is assumed"
+  },
+  {
+   "id": "held-step3-2459",
+   "use": "held-out",
+   "source": "IMG_2459.jpg",
+   "sourcePixel": [
+    757,
+    805
+   ],
+   "modelPoint": [
+    -155.9,
+    39.2
+   ],
+   "modelFeature": "elena_walkway.json:elena-walkway-floor",
+   "identification": "foot of the third riser where it meets the ramp",
+   "planeY": 1.034,
+   "planeBasis": "second tread, one riser (0.133 m) under the floor"
+  },
+  {
+   "id": "held-step3-2518",
+   "use": "held-out",
+   "source": "IMG_2518.jpg",
+   "sourcePixel": [
+    397,
+    985
+   ],
+   "modelPoint": [
+    -155.9,
+    39.2
+   ],
+   "modelFeature": "elena_walkway.json:elena-walkway-floor",
+   "identification": "foot of the third riser where it meets the ramp",
+   "planeY": 1.034,
+   "planeBasis": "second tread, one riser (0.133 m) under the floor"
+  },
+  {
+   "id": "held-step3-2519",
+   "use": "held-out",
+   "source": "IMG_2519.jpg",
+   "sourcePixel": [
+    1020,
+    1395
+   ],
+   "modelPoint": [
+    -155.9,
+    39.2
+   ],
+   "modelFeature": "elena_walkway.json:elena-walkway-floor",
+   "identification": "foot of the third riser where it meets the ramp",
+   "planeY": 1.034,
+   "planeBasis": "second tread, one riser (0.133 m) under the floor"
+  }
+ ],
+ "residuals": {
+  "rmsM": 0.1122,
+  "worstM": 0.2116,
+  "heldOutRmsM": 0.0183,
+  "heldOutWorstM": 0.0295
+ },
+ "overlay": {
+  "path": "docs/reviews/elena-walkway-standard/kerbs-overlay.jpg",
+  "sha256": "ea4280f9b28d5d404267b9e90269a97379ca6b9fe5e9210cb86dd57edec5d5d9"
+ },
+ "comparison": {
+  "path": "docs/reviews/elena-walkway-standard/kerbs-comparison.jpg",
+  "sha256": "cc6b56a7a49ff80a80573c92a76c1640cd7503fbb700344de5168446cd5b5fe5"
+ },
+ "render": {
+  "path": "docs/reviews/elena-walkway-standard/after-court-details.jpg",
+  "sha256": "f22a196eb3e450c6c360ccd0bcc5ab5a14dafe30dd5f2e9becbb90096f57ef7a"
+ },
+ "resolves": [],
+ "supersedes": [],
+ "reviewer": {
+  "id": "",
+  "kind": "agent",
+  "decision": "",
+  "reviewedAt": "",
+  "packetDigest": "",
+  "sourcesInspected": [],
+  "evidence": {
+   "path": "",
+   "sha256": ""
+  }
+ },
+ "status": "NOT APPROVED: refused by the independent reviewer on 2026-12-25. Record only; do not copy into data/placement_reviews.json."
+}

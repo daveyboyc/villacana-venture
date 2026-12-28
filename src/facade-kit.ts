@@ -10,6 +10,7 @@ import { inJorgePlainWall } from "./jorge-lane";
 import { SILVIA_HOST, silviaCloseCamera } from "./silvia-map";
 import type { SkeletonBuilding, Vec2 } from "./types";
 import traced from "../data/facade_kit.json";
+import southPool from "../data/south_pool_fronts.json";
 
 /**
  * The facade kit (public/models, built in Blender by scripts/build_kit.py) on the house walls.
@@ -32,6 +33,21 @@ type Traced = { part: (typeof PARTS)[number]; along: number; storey: number; wid
 const tracedWalls = new Map<string, Traced[]>(
   (traced as unknown as { walls: { building: string; edge: number; parts: Traced[] }[] }).walls.map((w) => [`${w.building}:${w.edge}`, w.parts]),
 );
+// The south pool fronts are measured opening by opening (data/south_pool_fronts.json). Here each opening
+// takes the nearest kit part; Afterlight builds the full fronts (src/pilot/areas/L3/fronts.ts).
+type Front = { building: string; edge: number; openings: { s: number[]; foot: number; crown: number; kind: string }[]; blocks?: { openings: Front["openings"] }[]; railings?: { s: number[]; y: number[] }[]; timber?: { posts: number[] } };
+for (const w of southPool.walls as unknown as Front[]) {
+  const parts = tracedWalls.get(`${w.building}:${w.edge}`) ?? [];
+  const mid = (s: number[]) => (s[0] + s[1]) / 2, wide = (s: number[]) => s[1] - s[0];
+  for (const o of [...w.openings, ...(w.blocks ?? []).flatMap((b) => b.openings)]) {
+    if (o.kind === "open") continue;
+    const tall = o.crown - o.foot > 1.7;
+    parts.push({ part: tall ? "shutter-door" : wide(o.s) < 1 ? "arched-window" : "shutter-window", along: mid(o.s), storey: o.crown > 2.9 ? 1 : 0, width: wide(o.s) });
+  }
+  for (const r of w.railings ?? []) if (r.y[0] > 2) parts.push({ part: "iron-balcony", along: mid(r.s), storey: 1, width: wide(r.s) });
+  if (w.timber) parts.push({ part: "wood-balcony", along: mid([w.timber.posts[0], w.timber.posts[w.timber.posts.length - 1]]), storey: 1, width: 4.3 });
+  tracedWalls.set(`${w.building}:${w.edge}`, parts);
+}
 type Kit = Record<(typeof PARTS)[number], THREE.Matrix4[]>;
 const key = (b: SkeletonBuilding, i: number) => `${b.id}:${i}`;
 const hash = (x: number, z: number) => { const v = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return v - Math.floor(v); };

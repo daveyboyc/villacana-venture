@@ -1,0 +1,875 @@
+[
+  {
+    "id": "NP6",
+    "area": "elena",
+    "pose": [
+      -162.35,
+      22.56,
+      170,
+      -8
+    ],
+    "photos": [
+      "IMG_3170"
+    ],
+    "authored": {
+      "id": "NP6",
+      "label": "Elena patio steps",
+      "photo": "IMG_3170",
+      "x": -162.35,
+      "y": 1.62,
+      "z": 22.56,
+      "yaw": 170,
+      "pitch": -8,
+      "fov": 55,
+      "ev": 0.3,
+      "note": "Looking back to the arched gate, curved bed and flight beside the yucca"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -162.35,
+            1.62,
+            22.56
+          ],
+          "yaw": 170,
+          "pitch": -8,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        },
+        "file": "NP6-midday.jpg",
+        "sha256": "6b52a50974cea5fc31b145b6830f6ce1cfe364c0a49179e5798c747269000cfc"
+      },
+      {
+        "mode": "layout",
+        "camera": {
+          "position": [
+            -162.35,
+            2.4549,
+            22.56
+          ],
+          "yaw": 170,
+          "pitch": -8,
+          "fov": 62,
+          "light": "daylight",
+          "details": "off"
+        },
+        "file": "NP6-layout.jpg",
+        "sha256": "82aa2edaeeb37a303d5e76ca8300c9f3cf21dcbc7e32748aa7e02b655c1f7cea"
+      },
+      {
+        "mode": "details",
+        "camera": {
+          "position": [
+            -162.35,
+            2.4549,
+            22.56
+          ],
+          "yaw": 170,
+          "pitch": -8,
+          "fov": 62,
+          "light": "daylight",
+          "details": "done"
+        },
+        "file": "NP6-details.jpg",
+        "sha256": "2990253fa2a5d25d1449e8c005dd8fcb750ddced768de5492a34438fd5006ac6"
+      }
+    ]
+  },
+  {
+    "id": "H10",
+    "area": "elena",
+    "pose": [
+      -157.55,
+      31.29,
+      330,
+      -7
+    ],
+    "photos": [
+      "IMG_3165"
+    ],
+    "authored": {
+      "id": "H10",
+      "label": "Pool garden gate",
+      "photo": "IMG_3165",
+      "x": -157.55,
+      "z": 31.29,
+      "yaw": 330,
+      "pitch": -7,
+      "fov": 62,
+      "ev": 0.3,
+      "note": "Open iron gates from Calle Elena onto the stone path"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -157.55,
+            1.62,
+            31.29
+          ],
+          "yaw": 330,
+          "pitch": -7,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        },
+        "file": "H10-midday.jpg",
+        "sha256": "6d19d6a1c6cff5014d25c4426eb023fee77e9b795486cd7b50a9c9f1d53f2893"
+      },
+      {
+        "mode": "layout",
+        "camera": {
+          "position": [
+            -157.55,
+            2.3739,
+            31.29
+          ],
+          "yaw": 330,
+          "pitch": -7,
+          "fov": 62,
+          "light": "daylight",
+          "details": "off"
+        },
+        "file": "H10-layout.jpg",
+        "sha256": "273e237d6e34aa8f9742cb43ab0c5baf4887ff10e6fd8487e3b0659b3976ce47"
+      },
+      {
+        "mode": "details",
+        "camera": {
+          "position": [
+            -157.55,
+            2.3739,
+            31.29
+          ],
+          "yaw": 330,
+          "pitch": -7,
+          "fov": 62,
+          "light": "daylight",
+          "details": "done"
+        },
+        "file": "H10-details.jpg",
+        "sha256": "f0775a3e8824b0ea7e9de1492609db5d1b56b2483993e7d7a05301f443780206"
+      }
+    ]
+  },
+  {
+    "id": "H17",
+    "area": "elena",
+    "pose": [
+      -170,
+      21.5,
+      278,
+      -12
+    ],
+    "photos": [
+      "IMG_2204"
+    ],
+    "authored": {
+      "id": "H17",
+      "label": "North pool garden",
+      "photo": "IMG_2204",
+      "x": -170,
+      "z": 21.5,
+      "yaw": 278,
+      "pitch": -12,
+      "fov": 62,
+      "sunEl": 24,
+      "sunAz": 213,
+      "note": "From the lawn looking west over the north pool"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -170,
+            1.62,
+            21.5
+          ],
+          "yaw": 278,
+          "pitch": -12,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        },
+        "file": "H17-midday.jpg",
+        "sha256": "cc078c1aa6fcf3f3d50b0d155516938121138fd6b193c1e2d4c2f668df3d4dff"
+      },
+      {
+        "mode": "layout",
+        "camera": {
+          "position": [
+            -170,
+            2.4975,
+            21.5
+          ],
+          "yaw": 278,
+          "pitch": -12,
+          "fov": 62,
+          "light": "daylight",
+          "details": "off"
+        },
+        "file": "H17-layout.jpg",
+        "sha256": "0db1fba715fdd3656cc7eb2b40a46f98125edfc11916f4e7f1db80f1faa12354"
+      },
+      {
+        "mode": "details",
+        "camera": {
+          "position": [
+            -170,
+            2.4975,
+            21.5
+          ],
+          "yaw": 278,
+          "pitch": -12,
+          "fov": 62,
+          "light": "daylight",
+          "details": "done"
+        },
+        "file": "H17-details.jpg",
+        "sha256": "4ce8813e10cf2532bc7d9e8a44266592f4593c0aaefd7b0d02a536d315b6ee4c"
+      }
+    ]
+  },
+  {
+    "id": "H1",
+    "area": "elena",
+    "pose": [
+      -155.33,
+      38.82,
+      240.29,
+      -10
+    ],
+    "photos": [
+      "IMG_2520"
+    ],
+    "authored": {
+      "id": "H1",
+      "label": "Calle Elena",
+      "photo": "IMG_2520",
+      "x": -155.33,
+      "z": 38.82,
+      "yaw": 240.29,
+      "pitch": -10,
+      "fov": 65,
+      "shafts": 0.32,
+      "ev": 0.45,
+      "note": "Covered walkway from the portal steps, looking west to the arch"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -155.33,
+            1.7533,
+            38.82
+          ],
+          "yaw": 240.29,
+          "pitch": -10,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        },
+        "file": "H1-midday.jpg",
+        "sha256": "c7ac396af5603e88efcdd0a9e0756a7180ac3b94db080c0f158962135a976da2"
+      },
+      {
+        "mode": "layout",
+        "camera": {
+          "position": [
+            -155.33,
+            2.4823,
+            38.82
+          ],
+          "yaw": 240.29,
+          "pitch": -10,
+          "fov": 62,
+          "light": "daylight",
+          "details": "off"
+        },
+        "file": "H1-layout.jpg",
+        "sha256": "063c44abb9d3ca48e372e8b5a9fc3cc80ed01d07a9693a2dd1ca4d49b4fe709d"
+      },
+      {
+        "mode": "details",
+        "camera": {
+          "position": [
+            -155.33,
+            2.4823,
+            38.82
+          ],
+          "yaw": 240.29,
+          "pitch": -10,
+          "fov": 62,
+          "light": "daylight",
+          "details": "done"
+        },
+        "file": "H1-details.jpg",
+        "sha256": "de37bf1054e559268fd2fff098070c6f18e549cea95fa77d4742072949e4a620"
+      }
+    ]
+  },
+  {
+    "id": "H9",
+    "area": "elena",
+    "pose": [
+      -158.1,
+      42.68,
+      330.29,
+      -13
+    ],
+    "photos": [
+      "IMG_2537"
+    ],
+    "authored": {
+      "id": "H9",
+      "label": "Elena doorways",
+      "photo": "IMG_2537",
+      "x": -158.1,
+      "z": 42.68,
+      "yaw": 330.29,
+      "pitch": -13,
+      "fov": 62,
+      "shafts": 0.32,
+      "ev": 0.45,
+      "note": "Across the hallway from one recessed entrance to its opposite"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -158.1,
+            2.107,
+            42.68
+          ],
+          "yaw": 330.29,
+          "pitch": -13,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        },
+        "file": "H9-midday.jpg",
+        "sha256": "5454b188bbacb65f44ab8eb354a158858e9c4a67ed84d4cd6a7f924198fdbfe3"
+      },
+      {
+        "mode": "layout",
+        "camera": {
+          "position": [
+            -158.1,
+            2.6607,
+            42.68
+          ],
+          "yaw": 330.29,
+          "pitch": -13,
+          "fov": 62,
+          "light": "daylight",
+          "details": "off"
+        },
+        "file": "H9-layout.jpg",
+        "sha256": "27d4eceacba2a2e1b2263866619b30ed3d5f0a38949ac74508ecf35c8134834a"
+      },
+      {
+        "mode": "details",
+        "camera": {
+          "position": [
+            -158.1,
+            2.6607,
+            42.68
+          ],
+          "yaw": 330.29,
+          "pitch": -13,
+          "fov": 62,
+          "light": "daylight",
+          "details": "done"
+        },
+        "file": "H9-details.jpg",
+        "sha256": "27d4eceacba2a2e1b2263866619b30ed3d5f0a38949ac74508ecf35c8134834a"
+      }
+    ]
+  },
+  {
+    "id": "H2",
+    "area": "elena",
+    "pose": [
+      -153.56,
+      38.15,
+      240.29,
+      -21
+    ],
+    "photos": [
+      "IMG_2459"
+    ],
+    "authored": {
+      "id": "H2",
+      "label": "Portal steps",
+      "photo": "IMG_2459",
+      "x": -153.56,
+      "z": 38.15,
+      "yaw": 240.29,
+      "pitch": -21,
+      "fov": 65,
+      "shafts": 0.32,
+      "ev": 0.45,
+      "note": "White-nosed steps and the red ramp at the walkway portal"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -153.56,
+            1.62,
+            38.15
+          ],
+          "yaw": 240.29,
+          "pitch": -21,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        },
+        "file": "H2-midday.jpg",
+        "sha256": "d408ea5412414bc4198ca08d4a9add9d21932744b85ff7b6345c5a39e387552c"
+      }
+    ]
+  },
+  {
+    "id": "H12",
+    "area": "elena",
+    "pose": [
+      -145.35,
+      52.76,
+      308,
+      -4
+    ],
+    "photos": [
+      "IMG_2800"
+    ],
+    "authored": {
+      "id": "H12",
+      "label": "Elena corner",
+      "photo": "IMG_2800",
+      "x": -145.35,
+      "z": 52.76,
+      "yaw": 308,
+      "pitch": -4,
+      "fov": 62,
+      "ev": 0.3,
+      "note": "Fan palms and street tiles at the turn into Elena"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -145.35,
+            1.62,
+            52.76
+          ],
+          "yaw": 308,
+          "pitch": -4,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        },
+        "file": "H12-midday.jpg",
+        "sha256": "6615d8de039d9b84ca9d59da2ee330117a77061a1534ff8ef29af2bc445525d2"
+      }
+    ]
+  },
+  {
+    "id": "H11",
+    "area": "cervantes",
+    "pose": [
+      -151.8,
+      56.7,
+      239,
+      -11
+    ],
+    "photos": [
+      "IMG_2286"
+    ],
+    "authored": {
+      "id": "H11",
+      "label": "Cervantes steps",
+      "photo": "IMG_2286",
+      "x": -151.8,
+      "z": 56.7,
+      "yaw": 239,
+      "pitch": -11,
+      "fov": 62,
+      "ev": 0.25,
+      "note": "Three risers and the ramp towards Miguel"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -151.8,
+            1.62,
+            56.7
+          ],
+          "yaw": 239,
+          "pitch": -11,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        },
+        "file": "H11-midday.jpg",
+        "sha256": "ca653acbcaaef85213a5f40cf6252565ce7b69003f9645a0717b64adffc3446b"
+      },
+      {
+        "mode": "layout",
+        "camera": {
+          "position": [
+            -151.8,
+            2.2499,
+            56.7
+          ],
+          "yaw": 239,
+          "pitch": -11,
+          "fov": 62,
+          "light": "daylight",
+          "details": "off"
+        },
+        "file": "H11-layout.jpg",
+        "sha256": "ef214e239e7343c84b1cd95fd6c7baebb0cbab274c4c59dd6919361e9de1a39b"
+      },
+      {
+        "mode": "details",
+        "camera": {
+          "position": [
+            -151.8,
+            2.2499,
+            56.7
+          ],
+          "yaw": 239,
+          "pitch": -11,
+          "fov": 62,
+          "light": "daylight",
+          "details": "done"
+        },
+        "file": "H11-details.jpg",
+        "sha256": "2126bf24ae196f8fc1970d4bbd1e3b17420592bbb338cd2584bc8825d142a366"
+      }
+    ]
+  },
+  {
+    "id": "H6",
+    "area": "elena",
+    "pose": [
+      -153.77,
+      38.905,
+      325,
+      -8
+    ],
+    "photos": [
+      "IMG_2974"
+    ],
+    "authored": {
+      "id": "H6",
+      "label": "Elena north",
+      "photo": "IMG_2974",
+      "x": -153.77,
+      "z": 38.905,
+      "yaw": 325,
+      "pitch": -8,
+      "fov": 67,
+      "note": "Calle Elena from the walkway mouth toward the north pool"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -153.77,
+            1.62,
+            38.905
+          ],
+          "yaw": 325,
+          "pitch": -8,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        },
+        "file": "H6-midday.jpg",
+        "sha256": "57d831fddede53805bb2afbe80fcfdccebc5e6a512fd82e5f1fa7202f695c0a7"
+      }
+    ]
+  },
+  {
+    "id": "X3A",
+    "area": "cervantes",
+    "pose": [
+      -88.5,
+      19,
+      59,
+      -8
+    ],
+    "photos": [
+      "IMG_2444"
+    ],
+    "authored": {
+      "id": "X3A",
+      "label": "Cervantes → Car Park",
+      "photo": "IMG_2444",
+      "x": -88.5,
+      "z": 19,
+      "yaw": 59,
+      "pitch": -8,
+      "fov": 62,
+      "time": "midday",
+      "note": "Approach from E1 s123 east along Cervantes across Calle de Picasso into the main car park"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -88.5,
+            1.3471,
+            19
+          ],
+          "yaw": 59,
+          "pitch": -8,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        },
+        "file": "X3A-midday.jpg",
+        "sha256": "3c883c7aa5d15feb0be4d75df400811db2d89a8d64e8d55e2ef7081c0b30a815"
+      }
+    ]
+  },
+  {
+    "id": "X3B",
+    "area": "cervantes",
+    "pose": [
+      -75.2,
+      11,
+      239,
+      -10
+    ],
+    "photos": [
+      "IMG_3202"
+    ],
+    "authored": {
+      "id": "X3B",
+      "label": "Cervantes east reverse",
+      "photo": "IMG_3202",
+      "x": -75.2,
+      "z": 11,
+      "yaw": 239,
+      "pitch": -10,
+      "fov": 62,
+      "time": "midday",
+      "note": "Reverse from the car-park opening looking WSW back into Calle Cervantes"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -75.2,
+            1.2296,
+            11
+          ],
+          "yaw": 239,
+          "pitch": -10,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "elena",
+          "walkable": true
+        },
+        "file": "X3B-midday.jpg",
+        "sha256": "7328f99d7d470f1a8e31b3d82ea8a38c501e40b1c2d7e75f35ded826b6496919"
+      },
+      {
+        "mode": "layout",
+        "camera": {
+          "position": [
+            -75.2,
+            1.8296,
+            11
+          ],
+          "yaw": 239,
+          "pitch": -10,
+          "fov": 62,
+          "light": "daylight",
+          "details": "off"
+        },
+        "file": "X3B-layout.jpg",
+        "sha256": "77aa2885edddcd772ec330031b6c3ad7b1d3ce1ccc8e9c6eeb766f0326f21b22"
+      },
+      {
+        "mode": "details",
+        "camera": {
+          "position": [
+            -75.2,
+            1.8296,
+            11
+          ],
+          "yaw": 239,
+          "pitch": -10,
+          "fov": 62,
+          "light": "daylight",
+          "details": "done"
+        },
+        "file": "X3B-details.jpg",
+        "sha256": "4a8adaf5ba032d7d78d965e34a34bcd8a26086a6e1068a9c9ca704cb423a0801"
+      }
+    ]
+  },
+  {
+    "id": "E2",
+    "area": "eva",
+    "pose": [
+      -110.77848750179398,
+      80.60734782159265,
+      59.6,
+      -11
+    ],
+    "photos": [
+      "IMG_2336"
+    ],
+    "authored": {
+      "id": "E2",
+      "label": "Eva · east lawn",
+      "photo": "IMG_2336",
+      "x": -110.77848750179398,
+      "z": 80.60734782159265,
+      "yaw": 59.6,
+      "pitch": -11,
+      "fov": 62,
+      "note": "Provisional · separate from pool, Jorge and Picasso"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -110.7785,
+            1.68,
+            80.6073
+          ],
+          "yaw": 59.6,
+          "pitch": -11,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "eva",
+          "walkable": true
+        },
+        "file": "E2-midday.jpg",
+        "sha256": "5a4b7ef629d9dc52b3adf5b34dadcd6dc928caad6c9017bfd6e8a6cc1b0d7f5e"
+      }
+    ]
+  },
+  {
+    "id": "E2A",
+    "area": "eva",
+    "pose": [
+      -100.4211762593996,
+      74.53724660100572,
+      239.6,
+      -12
+    ],
+    "photos": [
+      "IMG_2504",
+      "IMG_2340"
+    ],
+    "authored": {
+      "id": "E2A",
+      "label": "Eva · pool gate",
+      "photo": "IMG_2504",
+      "x": -100.4211762593996,
+      "z": 74.53724660100572,
+      "yaw": 239.6,
+      "pitch": -12,
+      "fov": 62,
+      "note": "Provisional · separate from pool, Jorge and Picasso"
+    },
+    "captures": [
+      {
+        "mode": "afterlight",
+        "camera": {
+          "position": [
+            -100.4212,
+            1.48,
+            74.5372
+          ],
+          "yaw": 239.6,
+          "pitch": -12,
+          "fov": 62,
+          "light": "midday",
+          "quality": "performance",
+          "region": "eva",
+          "walkable": true
+        },
+        "file": "E2A-midday.jpg",
+        "sha256": "c192496fd62a3bc678fcb273ef2a20b001ac7e9f10cc7692be4b49a5e9cc08fa"
+      },
+      {
+        "mode": "layout",
+        "camera": {
+          "position": [
+            -100.4212,
+            1.4313,
+            74.5372
+          ],
+          "yaw": 239.6,
+          "pitch": -12,
+          "fov": 62,
+          "light": "daylight",
+          "details": "off"
+        },
+        "file": "E2A-layout.jpg",
+        "sha256": "94fff7089d5532a3847ba36d2994cbdb316abe4b1a392fc42fbf0771470b99d3"
+      },
+      {
+        "mode": "details",
+        "camera": {
+          "position": [
+            -100.4212,
+            1.4313,
+            74.5372
+          ],
+          "yaw": 239.6,
+          "pitch": -12,
+          "fov": 62,
+          "light": "daylight",
+          "details": "done"
+        },
+        "file": "E2A-details.jpg",
+        "sha256": "a07a32bdb4626e5c18ac9c89cb6b10e39c078df7b34979634a8e8e9c685f23d7"
+      }
+    ]
+  }
+]

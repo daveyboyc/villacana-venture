@@ -359,14 +359,8 @@
       "model": "built",
       "task": "middle-pool-north-entrance",
       "compare": {
-        "low": [
-          -137.6,
-          89.6
-        ],
-        "high": [
-          -142.9,
-          90.3
-        ]
+        "low": [-137.3, 88.9],
+        "high": [-140.6, 90.7]
       },
       "note": "Read by Claude on 15 October after Dave pointed out the missing slopes. IMG_2332: looking north-north-west along the path between the raised planter and the pool fence, the paving rises at the planter's north end to a pergola gate and a white garden wall with a brown door; a white riser face shows under the upper paving. IMG_2331 (pin +-17 m), looking south-east down the north-west path, shows two or three white-nosed steps climbing to the right at the same corner. So the ground behind the planter is the upper (Dalí-side) level. The terrain now rises behind the planter (data/terrain.json), but the steps and the pergola gate are not built. Issue 48 source pass adds three white steps using the shared ramp-steps mechanism, following the existing 0-to-0.5 m terrain rise with tread-minus-siteY offsets only; no extra plateau. Pergola and short brown-door wall added as bounded fragments. Flight alignment and tread spacing remain estimates; final browser and image review pending."
     },
@@ -403,8 +397,8 @@
       "area": "middle-pool",
       "type": "raised-bed",
       "rise": [
-        0.7,
-        0.9
+        0.5,
+        0.7
       ],
       "confidence": "medium",
       "photos": [
@@ -413,7 +407,7 @@
         "IMG_2192.jpg"
       ],
       "model": "built",
-      "note": "A planter, not a change of ground level: about 0.8 m, a lower stepped section of about 0.4 m at its north end, and a 0.15-0.2 m plinth step at its foot (IMG_2192)."
+      "note": "A planter, not a change of ground level: its level top is about 0.6 m over the path (0.54-0.62 m, read 25 December 2026 through the solved cameras of IMG_2245 and IMG_2711, both loose; 0.8 m by eye before); the lower white piece at its north end is the side of the steps, and a 0.15-0.2 m plinth step at its foot (IMG_2192)."
     },
     {
       "id": "middle-pool-north-terrace",
@@ -436,13 +430,13 @@
       ],
       "model": "built",
       "task": "middle-pool-raised-patios",
-      "note": "A white wall of 0.6-1.0 m with a hedge beyond the north end of the deck, a patio with an umbrella and the houses behind it, raised above the lawn. Built as bounded nonwalkable raised-terrace fragments; north floor +0.45 m, bed/curved-patio floor +0.2 m. Face heights are independent (0.8 m north, 0.2 m kerb, 0.4 m curved face). Placement and untraced floor extents remain estimated; IMG_2341 location uncertain. See docs/MIDDLE_POOL_RAISED_PATIOS.md."
+      "note": "A white wall of 0.6-1.0 m with a hedge beyond the north end of the deck, a patio with an umbrella and the houses behind it, raised above the lawn. Built as bounded nonwalkable raised-terrace fragments; north floor +0.6 m, bed/curved-patio floor +0.2 m. Face heights are independent (0.8 m north, 0.2 m kerb, 0.4 m curved face). Placement and untraced floor extents remain estimated; IMG_2341 location uncertain. See docs/MIDDLE_POOL_RAISED_PATIOS.md."
     },
     {
       "id": "middle-pool-patio-beds",
       "area": "middle-pool",
       "type": "raised-patio",
-      "from": "the pool lawn",
+      "from": "the ground beside each: the lane at the south-west gate for the oleander bed, the pool lawn for the curved patio",
       "rise": [
         0.1,
         0.3
@@ -451,11 +445,51 @@
       "photos": [
         "IMG_2246.jpg",
         "IMG_2247.jpg",
-        "IMG_2341.jpg"
+        "IMG_2341.jpg",
+        "IMG_2711.jpg",
+        "IMG_2712.jpg"
       ],
       "model": "built",
       "task": "middle-pool-raised-patios",
-      "note": "Kerbed oleander bed of 0.15-0.2 m and a curved hedge wall of 0.35-0.45 m; the patios behind look level with the bed tops. Built as bounded nonwalkable raised-terrace fragments; north floor +0.45 m, bed/curved-patio floor +0.2 m. Face heights are independent (0.8 m north, 0.2 m kerb, 0.4 m curved face). Placement and untraced floor extents remain estimated; IMG_2341 location uncertain. See docs/MIDDLE_POOL_RAISED_PATIOS.md."
+      "note": "Kerbed oleander bed of 0.15-0.2 m on the upper level, along the north-west side of the lane above the stone steps (IMG_2711, IMG_2712, IMG_2333, IMG_2245; moved there 25 December 2026 from the wrong side of the lane at pool level). The survey reads that ground at 0.75-0.98 m. A curved hedge wall of 0.35-0.45 m; the patios behind look level with the bed tops. Built as bounded nonwalkable raised-terrace fragments, both +0.2 m. Untraced floor extents remain estimated; IMG_2341 location uncertain. See docs/MIDDLE_POOL_RAISED_PATIOS.md."
+    },
+    {
+      "id": "middle-pool-sw-hedge-bed",
+      "area": "middle-pool",
+      "type": "raised-bed",
+      "from": "the crazy paving at the foot of the south-west steps",
+      "rise": [
+        0.35,
+        0.55
+      ],
+      "confidence": "medium",
+      "photos": [
+        "IMG_2333.jpg",
+        "IMG_2711.jpg",
+        "IMG_2712.jpg"
+      ],
+      "model": "built",
+      "task": "middle-pool-raised-patios",
+      "note": "Low white wall with a tall hedge along the south-east side of the ramp: about knee height at the foot, its level top meeting the ramp near the top step. The laser survey reads the garden behind at 0.6-0.75 m."
+    },
+    {
+      "id": "middle-pool-nw-hedge-bed",
+      "area": "middle-pool",
+      "type": "raised-bed",
+      "from": "the pool path",
+      "rise": [
+        0.35,
+        0.6
+      ],
+      "confidence": "medium",
+      "photos": [
+        "IMG_2332.jpg",
+        "IMG_2331.jpg",
+        "IMG_2713.jpg"
+      ],
+      "model": "built",
+      "task": "middle-pool-raised-patios",
+      "note": "A low white wall with a clipped hedge runs from the north-west steps to the pergola gate and holds the upper ground: about 0.5 m over the path at the steps, less at the gate as the path climbs (IMG_2332, IMG_2331). The laser survey reads 0.86-0.89 m behind it and 0.3-0.45 m on the path."
     },
     {
       "id": "north-pool-west-stair",
@@ -626,7 +660,7 @@
       "confidence": "medium",
       "run": [
         0.9,
-        1.7
+        2.0
       ],
       "at": [
         -154.5,
@@ -642,7 +676,7 @@
       ],
       "model": "built",
       "task": "elena-walkway-details",
-      "note": "Three white-nosed risers (about 0.13 m each, treads about 0.5 m deep) up from the lane into the walkway (6265201UF1366N_part5), a red studded rubber ramp about 1.65 m long beside them on the north side; the floor then runs level to the west arch. Floor inside is terracotta with blue-and-white inset tiles. The first reading (two risers, 0.25-0.36 m) is replaced: IMG_2459, IMG_2518 and IMG_2689 show three risers. Built in data/elena_walkway.json at 0.40 m; under a roof, so the laser survey cannot check it."
+      "note": "Three white-nosed risers (about 0.13 m each, treads about 0.57 m deep) up from the lane into the walkway (6265201UF1366N_part5), a red studded rubber ramp about 1.97 m long beside them on the north side; the floor then runs level to the west arch. Floor inside is terracotta with blue-and-white inset tiles. The first reading (two risers, 0.25-0.36 m) is replaced: IMG_2459, IMG_2518 and IMG_2689 show three risers. Built in data/elena_walkway.json at 0.40 m; under a roof, so the laser survey cannot check it. Treads and ramp length re-measured from ten photos solved together; those photos read the rise as 0.43 m."
     },
     {
       "id": "dali-north-lawn-bed",
@@ -1010,8 +1044,9 @@
       ],
       "model": "none",
       "note": "2026-12-05 audit: IMG_2696-2698 and IMG_2280 confirm the Calle Jorge crazy-paving sandstone flagstone path meets the Dalí asphalt flush across a smooth concrete threshold apron between low white flank kerbs (no steps; LiDAR diff +0.035 m across the entry)."
-    }
-  ],
+    },
+  {"id": "north-pool-gateway-patio", "area": "north-pool", "type": "raised-patio", "from": "the crazy-paved path at the foot of the steps", "rise": [0.35, 0.55], "confidence": "medium", "risers": 3, "at": [-163.8, 25.2], "atAccuracy": 1.0, "photos": ["IMG_3170.jpg", "IMG_3169.jpg"], "model": "built", "task": "raised-terraces", "note": "Three shallow stone-topped steps with white faces, about 0.12-0.17 m each, up to the patio beside the Elena gateway (IMG_3170). The laser survey reads the patio at 1.0-1.3 m and the path in front at 0.72-0.77 m. The survey reads the patio as ground, so data/terrain.json was rebuilt under it (scripts/lidar_check.py grid --box -171 17 -161 33) and the rise is measured from the path."}
+ ],
   "photosWanted": [
     {
       "for": "north-pool-west-stair",

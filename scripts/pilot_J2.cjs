@@ -23,7 +23,7 @@ const { chromium } = require("playwright");
       const { at, jorgeViews } = await import("/src/pilot/areas/J2/views.ts");
       const { buildJorge } = await import("/src/pilot/areas/J2/index.ts");
       const { Player } = await import("/src/pilot/camera/player.ts");
-      const w = buildJorge(new Scene()),
+      const w = await buildJorge(new Scene()),
         player = new Player(w);
       w.group.updateMatrixWorld(true);
       const floors = w.group.children.filter((o) =>

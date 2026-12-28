@@ -5,7 +5,7 @@ import type { Mats } from "../../scene/materials";
 import { mulberry32 } from "../../util/rng";
 import type { V3 } from "../../util/mesh";
 import type { Batch } from "./details";
-import { floor } from "./plan";
+import { floor, gateBedBack, gateBedCentre } from "./plan";
 
 // A leaf starts exactly at a stem node. Two folded halves shade independently.
 export function garden(batch: Batch, m: Mats, density: number) {
@@ -91,7 +91,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       leaf(p, phase + j * 2.4, l, l * (random() * 1.9 - 0.96), l * (hue ? 0.43 : 0.24), hue, random, depth);
     }
   }
-  function bush(root: V, h: number, r: number, n: number, flower = 0) {
+  function bush(root: V, h: number, r: number, n: number, flower = 0, depth = 1) {
     // Preserve the seeded stream for every other garden when cutting the fork.
     const stems = bark.idx.length, blades = skin.idx.length;
     for (let i = 0; i < n * (0.55 + density * 0.45); i++) {
@@ -99,10 +99,10 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
         reach = r * Math.sqrt(random());
       const q = root
         .clone()
-        .add(new V(Math.cos(a) * reach, h * (0.5 + random() * 0.51), Math.sin(a) * reach));
+        .add(new V(Math.cos(a) * reach, h * (0.5 + random() * 0.51), Math.sin(a) * reach * depth));
       stem(root, q, 0.009, 0.003);
-      for (let j = 1; j <= 3; j++) spray(root.clone().lerp(q, j / 3), 0.089 + r * 0.13, 6);
-      if (flower && random() < 0.23) spray(q, 0.048, 7, flower);
+      for (let j = 1; j <= 3; j++) spray(root.clone().lerp(q, j / 3), 0.089 + r * 0.13, 6, 0, depth);
+      if (flower && random() < 0.23) spray(q, 0.048, 7, flower, depth);
     }
     if (root.x > mouth - r - .12 && root.x < daliFork[1] + r + .12 && root.z > 1) {
       bark.idx.length = stems;
@@ -125,14 +125,19 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
     [23.73, 29.43],
     [32.12, 34.13],
   ]) {
-    for (let s = a; s < b; s += 0.26)
+    // Fit the same eight shrubs between the MP1 wall and the gate return.
+    // Compress the row and its depth without changing downstream seeds.
+    for (let s = a; s < b; s += 0.26) {
+      const x = a > 32 ? a + (s - a) * .9 : Math.max(a + .15, Math.min(s, b - .22));
       bush(
-        new V(s, a > 32 ? 0.66 : floor(a) + 0.26, a > 32 ? -2.067 : -1.26),
+        new V(x, a > 32 ? floor(x) + .17 : floor(a) + .26, a > 32 ? gateBedCentre(x) : -1.26),
         0.46 + random() * 0.36,
         0.17,
         14,
         random() < 0.5 ? 2 : 1,
+        a > 32 ? (gateBedCentre(x) - gateBedBack) / .32 : .72,
       );
+    }
   }
   // IMG_2549 loquat-like tree. Forks carry each finer tier, including overhanging crowns.
   function crown(p: V, angle: number, len: number, depth: number, r: number) {
@@ -142,7 +147,12 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       // lower laterals to the bed and carry the taller leaders upward.
       if (depth === 3) q.y += 0.76 * len;
       q.z = Math.max(-1.24, Math.min(q.y < 2.98 ? -0.99 : 0.72, q.z));
-    } else q.z = Math.max(-3.19, Math.min(-2.28, q.z));
+    } else {
+      // IMG_2709. Reserve 32 cm for the terminal sprays before the
+      // Middle Pool return at station 32.075, including full density.
+      q.x = Math.min(q.x, 31.75);
+      q.z = Math.max(-3.19, Math.min(-2.28, q.z));
+    }
     if (r > 0.035) {
       const elbow = p.clone().lerp(q, 0.43);
       elbow.y -= 0.09 * len;
@@ -286,7 +296,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   function vine(root: V, tip: V, spread: V, colour: number, depth = 1) {
     const foliage = (p: V, size: number, n: number, hue = 0) => spray(p, size, n, hue, depth);
     const join = root.clone().lerp(tip, 0.68);
-    if (root.x > 33) join.set(34.25, 2.98, -2.12);
+    if (root.x > 33) join.set(34.25, 2.98, -1.68);
     join.x -= 0.16;
     stem(root, join, 0.032);
     stem(join, tip, 0.024);
@@ -356,13 +366,14 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
   vine(new V(27.6, 0.94, 0.94), new V(27.6, 2.78, 0.935), new V(0.78, 0, 0), 1, 0.165);
   vine(new V(28.87, 0.86, -1.22), new V(28.68, 3.68, -1.19), new V(1.49, 0, 0), 1);
   // Train the gate vine above head height and shorten the return at the porch.
-  vine(new V(33.73, 0.66, -2.05), new V(34.33, 3.38, -0.89), new V(0, 0, 1.32), 1);
+  vine(new V(33.73, floor(33.73) + .17, gateBedCentre(33.73)), new V(34.33, 3.38, -.89), new V(0, 0, .96), 1, .52);
   vine(new V(11.27, 0.77, -5.43), new V(11.24, 2.67, -4.58), new V(0, 0, 1.68), 1);
   vine(new V(24.05, 0.63, 1.69), new V(24.09, 2.74, 2.16), new V(0, 0, 0.94), 1);
-  for (let x = 32.2; x < 34.1; x += 0.13) {
-    const foot = new V(x, 0.68, -2.03);
+  for (let i = 0; i < 15; i++) {
+    const x = 32.2 + i * .108;
+    const foot = new V(x, floor(x) + .185, gateBedCentre(x));
     for (let i = 0; i < 13; i++)
-      leaf(foot, i * 2.4, 0.18 + random() * 0.21, 0.08 + random() * 0.36, 0.019);
+      leaf(foot, i * 2.4, 0.18 + random() * 0.21, 0.08 + random() * 0.36, .019, 0, random, (foot.z - gateBedBack) / .40);
   }
   for (let s = 16.58; s < 20.63; s += 0.3) {
     const root = new V(s, floor(16.3) + 0.295, -1.13);

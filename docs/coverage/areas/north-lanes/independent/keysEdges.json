@@ -1,0 +1,114 @@
+[
+  {
+    "id": "walk:path-segment:loira:1",
+    "samples": 41,
+    "blocked": 41,
+    "firstBlockedForward": [
+      -234.59,
+      -3.34,
+      false
+    ],
+    "firstBlockedReverse": [
+      -228.32,
+      -11.13,
+      false
+    ]
+  },
+  {
+    "id": "walk:path-segment:loira:2",
+    "samples": 247,
+    "blocked": 247,
+    "firstBlockedForward": [
+      -228.32,
+      -11.13,
+      false
+    ],
+    "firstBlockedReverse": [
+      -171.91,
+      -35.62,
+      false
+    ]
+  },
+  {
+    "id": "walk:path-segment:loira:3",
+    "samples": 297,
+    "blocked": 287,
+    "firstBlockedForward": [
+      -171.91,
+      -35.62,
+      false
+    ],
+    "firstBlockedReverse": [
+      -110.4876,
+      -72.1913,
+      false
+    ]
+  },
+  {
+    "id": "walk:path-segment:bolivia:1",
+    "samples": 91,
+    "blocked": 0,
+    "firstBlockedForward": null,
+    "firstBlockedReverse": null
+  },
+  {
+    "id": "walk:path-segment:isabel:1",
+    "samples": 33,
+    "blocked": 29,
+    "firstBlockedForward": [
+      -164.8612,
+      17.955,
+      false
+    ],
+    "firstBlockedReverse": [
+      -165.64,
+      11.13,
+      false
+    ]
+  },
+  {
+    "id": "walk:path-segment:isabel:2",
+    "samples": 19,
+    "blocked": 19,
+    "firstBlockedForward": [
+      -165.64,
+      11.13,
+      false
+    ],
+    "firstBlockedReverse": [
+      -162.96,
+      7.79,
+      false
+    ]
+  },
+  {
+    "id": "walk:path-segment:isabel:3",
+    "samples": 121,
+    "blocked": 121,
+    "firstBlockedForward": [
+      -162.96,
+      7.79,
+      false
+    ],
+    "firstBlockedReverse": [
+      -137.54,
+      -8.01,
+      false
+    ]
+  },
+  {
+    "id": "walk:path-segment:alberto:1",
+    "samples": 360,
+    "blocked": 352,
+    "firstBlockedForward": [
+      -159.14,
+      -43.23,
+      false
+    ],
+    "firstBlockedReverse": [
+      -113.334,
+      31.4479,
+      false
+    ]
+  }
+]

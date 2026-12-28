@@ -23,7 +23,7 @@ const { chromium } = require("playwright");
       const { at, evaViews } = await import("/src/pilot/areas/E2/views.ts");
       const { buildEva } = await import("/src/pilot/areas/E2/index.ts");
       const { Player } = await import("/src/pilot/camera/player.ts");
-      const w = buildEva(new Scene()),
+      const w = await buildEva(new Scene()),
         player = new Player(w);
       w.group.updateMatrixWorld(true);
       const floors = w.group.children.filter((o) => o.name === "course");

@@ -1,12 +1,16 @@
+import poolFronts from "../../../data/north_pool_frontages.json";
+import { northPatioY } from "./northPatios";
 import * as THREE from "three";
 import { MeshBuilder } from "../util/mesh";
-import { toWorld } from "../util/geom";
-import { INNER_LENGTH, INNER, RISE, MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "./site";
+import { toWorld, type P2 } from "../util/geom";
+import { groundY, INNER_LENGTH, INNER, RISE, MIGUEL, MIGUEL_HW, WALK, WALK_FLOOR } from "./site";
 import type { Mats } from "./materials";
 import type { Architecture } from "./architecture";
 import type { PlantBall } from "./foliage";
 import { pilotMaterial } from "../render/materials/common";
 import { ceramic } from "../render/materials/surfaces";
+import frontages from "../../../data/north_pool_frontages.json";
+import objects from "../../../data/objects.json";
 
 export interface Props {
   group: THREE.Group;
@@ -79,6 +83,61 @@ function lathe(profile: [number, number][], seg = 18): THREE.BufferGeometry {
   return new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), seg);
 }
 
+// IMG_3169: estimated metres from the o13 trunk to the pool-facing edge
+// of its bed. The planting uses the same offset to leave the slats clear.
+export const BIN_OFFSET: P2 = [-0.57, -0.834];
+
+function northGardenFittings(M: Mats, group: THREE.Group, obstacles: Props["obstacles"]) {
+  const fit = (name: string, x: number, z: number, r: number, ...parts: THREE.Mesh[]) => {
+    const fitting = new THREE.Group();
+    fitting.name = name;
+    fitting.position.set(x, groundY(x, z), z);
+    for (const part of parts) {
+      part.castShadow = part.receiveShadow = true;
+      fitting.add(part);
+    }
+    group.add(fitting);
+    obstacles.push({ x, z, r });
+  };
+
+  // IMG_2363, 2207 and 3169: flanged dark post and a pale rounded diffuser.
+  // The cap only reflects the scene light.
+  const post = frontages.bollards.find(b => b.id === "np-bollard-east")!;
+  const body = lathe([
+    [.12,-.015],[.12,.025],[.115,.033],[.1,.033],[.096,.052],
+    [.09,.06],[.09,.288],[.093,.292],[.093,.31],[.088,.315],[0,.315],
+  ], 24);
+  const cap = lathe([
+    [.08,.312],[.08,.465],[.077,.49],[.066,.512],[.048,.528],[.026,.537],[0,.54],
+  ], 24);
+  // Afterlight's stone extends .36 m beyond the .75 m lane half-width
+  // (surfaces.ts). An estimated .191 m east of the shared anchor puts the
+  // centre 1.331 m off the lane axis, leaving .10 m of grass past the foot.
+  const eastOffset = .191;
+  fit(post.id, post.at[0] + eastOffset, post.at[1], .12,
+    new THREE.Mesh(body, M.ironGreen), new THREE.Mesh(cap, M.ceramicWhite));
+
+  // IMG_3169: daylight under the basket, long supporting slats, a narrow
+  // metal lip and a dark open liner. Dimensions and slat count are estimates.
+  const tree = objects.find(o => o.id === "o13")!;
+  const slats = new MeshBuilder();
+  for (let i = 0; i < 27; i++) {
+    const angle = i * 2 * Math.PI / 27;
+    const x = Math.sin(angle), z = -Math.cos(angle);
+    slats.seed = i / 27;
+    slats.obox(.22 * x, .22 * z, -z, x, .039, .028, i % 9 === 0 ? -.015 : .16, .747);
+  }
+  const liner = lathe([
+    [0,.17],[.2,.17],[.207,.18],[.207,.758],[.194,.758],[.194,.198],[0,.198],
+  ], 36);
+  const rim = lathe([
+    [.203,.745],[.231,.745],[.236,.751],[.236,.773],[.229,.78],
+    [.193,.78],[.188,.775],[.188,.746],[.196,.746],
+  ], 36);
+  fit("o13-bin", tree.x + BIN_OFFSET[0], tree.z + BIN_OFFSET[1], .24,
+    new THREE.Mesh(slats.build(), M.timberBench), new THREE.Mesh(liner, M.ironBlack), new THREE.Mesh(rim, M.steel));
+}
+
 // IMG_2342. Provisional midpoint of two roof projections (±0.45 m).
 // One closed casting seated in the turf. Radius and height above grass
 // in millimetres, followed by normal angle from vertical in degrees.
@@ -139,6 +198,71 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   cover.position.set(-154.68,.098,61.42);
   cover.receiveShadow = true;
   return cover;
+}
+
+// IMG_2204/2205. The registry fixes the wall and Inspect supplies the
+// turn and floor. Depth within the private garden remains provisional.
+function patioFurniture(M: Mats, group: THREE.Group) {
+  const place = (id:string, b:MeshBuilder, material=M.painted) => {
+    const item=poolFronts.furniture.find(f=>f.id===id)!;
+    const mesh=new THREE.Mesh(b.build(),material);
+    mesh.name=id+(material===M.painted ? "" : "-canopy");
+    mesh.rotation.y=(item.turn??0)*Math.PI/180;
+    mesh.position.set(item.at[0],northPatioY,item.at[1]);
+    mesh.castShadow=mesh.receiveShadow=true;
+    group.add(mesh);
+  };
+  // Inspect dimensions, with open slatted backs and tubular-width rails.
+  function chair(b:MeshBuilder,x:number,z:number,side:number,arms=false) {
+    const back=z+side*.21;
+    for(const u of [x-.21,x+.21]) {
+      for(const v of [back,z-side*.21])
+        b.box(u-.015,0,v-.015,u+.015,v===back ? .85 : arms ? .62 : .42,v+.015);
+      if(arms) b.box(u-.02,.62,z-.23,u+.02,.66,z+.23);
+    }
+    b.box(x-.23,.42,z-.23,x+.23,.46,z+.23);
+    for(let j=0;j<4;j++) {
+      const y=.515+.097*j;
+      b.box(x-.225,y,back-.016,x+.225,y+.072,back+.016);
+    }
+  }
+  const dining=new MeshBuilder(), single=new MeshBuilder();
+  dining.box(-.90,.725,-.45,.90,.755,.45);
+  for(const side of [-1,1]) {
+    for(const x of [-.84,.84])
+      dining.box(x-.02,0,side*.39-.02,x+.02,.725,side*.39+.02);
+    for(const x of [-.55,0,.55]) chair(dining,x,side*.75,side);
+  }
+  chair(single,0,0,1,true);
+  place("np-patio-dining-a",dining);
+  place("np-patio-armchair",single);
+  // IMG_2205 x245–370. The Inspect pole is 0.92 m from the wall.
+  // Limit the half-span to 0.79 m so the back hem clears the render
+  // and the sill above. The pole and turn retain the evidence anchor.
+  const mast = new MeshBuilder(), fabric = new MeshBuilder();
+  mast.box(-.21,0,-.21,.21,.08,.21);
+  mast.box(-.023,.08,-.023,.023,2.76,.023);
+  mast.box(-.045,2.76,-.045,.045,2.81,.045);
+  const r=.79;
+  for(let i=0;i<4;i++){
+    const a=i*Math.PI/2, x=Math.cos(a), z=Math.sin(a);
+    const point=(u:number,y:number,d:number):[number,number,number] =>
+      [u*x-d*z,y,u*z+d*x];
+    fabric.quad(point(-r,2.33,r),point(r,2.33,r),point(.03,2.77,.03),point(-.03,2.77,.03));
+    fabric.quad(point(-r,2.24,r),point(r,2.24,r),point(r,2.33,r),point(-r,2.33,r));
+  }
+  place("np-patio-parasol",mast);
+  const canvas=pilotMaterial({
+    key:"np-patio-canvas",params:{side:THREE.DoubleSide},
+    surface:`
+PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
+  PS s = newPS();
+  s.albedo = vec3(.337,.366,.397)*(.93+.14*fbm2(uv*6.));
+  s.rough = .91;
+  return s;
+}`,
+  });
+  place("np-patio-parasol",fabric,canvas);
 }
 
 export function buildProps(M: Mats, archi: Architecture): Props {
@@ -262,7 +386,11 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     pot(x,RISE,z,false,"red");
   }
   // geranium pots on the junction steps and by doors along the lanes
-  for (const [x, z] of [[-150.6, 46.7], [-158.6, 26.6], [-146.0, 47.6]] as const) pot(x, 0, z, false, "red");
+  pot(-150.6,0,46.7,false,"red");
+  // IMG_3170 shows a shrub growing directly in the soil. Preserve the
+  // former pot's position in the seeded foliage sequence only.
+  balls.push({x:-158.6,y:.57,z:26.6,n:180,r:.28,flower:"red",retired:true});
+  pot(-146.0,0,47.6,false,"red");
 
   // dark timber bench in the Calle Miguel passage (IMG_2541)
   {
@@ -283,6 +411,8 @@ export function buildProps(M: Mats, archi: Architecture): Props {
     obstacles.push({ x: x + ux * 0.5, z: z + uz * 0.5, r: 0.35 }, { x: x - ux * 0.5, z: z - uz * 0.5, r: 0.35 });
   }
 
+  patioFurniture(M,group);
   group.add(lawnCover());
+  northGardenFittings(M, group, obstacles);
   return { group, balls, obstacles };
 }

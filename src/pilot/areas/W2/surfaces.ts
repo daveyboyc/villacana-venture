@@ -65,9 +65,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n) {
   float grain=vnoise2(q*108.);
   float drag=fbm2(q*vec2(16.,2.4));
   float wash=fbm2(q*2.35);
-  float dirt=(1.-smoothstep(.01,.22+drag*.19,y))*step(abs(n.y),.6);
   s.albedo=vec3(.921,.907,.86)*(.934+.091*wash+.042*grain);
-  s.albedo*=1.-dirt*(.15+drag*.24);
   s.ao=1.-.48*exp(-max(0.,y)*10.);
   s.height=.0021*wash+.0007*grain+.0008*drag;
   s.rough=.86+.08*wash;

@@ -43,13 +43,9 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   float grain = vnoise(wp*185.);
   float mottling = fbm2(wp.xz*13.+wp.y*5.);
-  float stain = (1.-smoothstep(.015,.095,uv.y+.025*(mottling-.5)))*(1.-max(0.,wn.y));
-  float chips = smoothstep(.65,.83,.7*grain+.3*mottling);
-  float dirt = smoothstep(.49,.73,mottling+.24*(grain-.5))*(1.-smoothstep(.02,.082,uv.y));
-  s.albedo = mix(vec3(.88,.835,.75),vec3(.32,.265,.19),min(1.,.78*stain+chips*.38+.54*dirt))
-             *(.8+.22*mottling+.14*grain);
+  s.albedo = vec3(.89,.87,.83)*(.95+.05*mottling+.03*grain);
   s.rough=.91;
-  s.height=.00075*grain+.0011*mottling-.001*chips;
+  s.height=.00075*grain+.0011*mottling;
   return s;
 }`,
     }),
@@ -131,12 +127,20 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
 ${poolLookup}
 PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   // D2's sightline skirts sit 4 cm above the water behind the ground.
-  // Respect the same hole as the ground until #389 trims the skirts.
-  if (abs(wp.y + 0.12) < 0.001 && readPool(wp.xz, wp.z > 82.0).r > 0.5) discard;
+  // The red mask stops short of the wall to support the bullnose at
+  // grade. Below it that 27.5 mm overlap leaves grass inside the basin.
+  // Cut the hidden turf back under the North rim only.
+  if (abs(wp.y + 0.12) < 0.001) {
+    bool middle = wp.z > 82.;
+    vec3 plan = readPool(wp.xz, middle);
+    if (plan.r > .5 || (!middle && plan.b > .33)) discard;
+  }
   PS s = newPS();
   float pixel = length(fwidth(wp.xz));
   float grain = vnoise2(wp.xz * 138.);
   float dry = smoothstep(0.36,0.77,fbm2(wp.xz*1.24)+0.15*(grain-0.52));
+  // IMG_2505 and 2714. The middle pool's lawns are watered: green, with only faint dry patches.
+  if (wp.x > -142. && wp.x < -106. && wp.z > 70. && wp.z < 109. && wp.y < .05) dry *= .25;
   s.albedo = mix(vec3(0.095,0.175,0.042),vec3(0.30,0.235,0.087),dry)*(0.68+0.58*grain);
   s.rough=0.94;
   s.height=grain*0.003;

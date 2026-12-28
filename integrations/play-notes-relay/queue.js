@@ -1,7 +1,8 @@
+import { admit, noteId, validNote } from "./intake.js";
 import { publish } from "./publish.js";
 import { installationToken } from "./github-app.js";
 
-// The paired browser posts once. D1 owns the lease and receipt, KV owns the
+// The browser posts once. D1 owns the lease and receipt, KV owns the
 // payload until GitHub confirms all four files. Cron recovers interrupted writes.
 const origin = "https://daveyboyc.github.io";
 const headers = {
@@ -11,7 +12,7 @@ const headers = {
   "Cache-Control": "no-store",
 };
 const reply = (body, status = 200) => Response.json(body, { status, headers });
-const denied = () => reply({ error: "Open your private Play Notes link to pair this device." }, 401);
+const denied = () => reply({ error: "Open Play Notes on Villacana Pages to submit." }, 401);
 function matches(value, secret) {
   const enc = new TextEncoder();
   return secret?.length === 64 && value?.length === 64 && /^[0-9a-f]+$/.test(value)
@@ -35,6 +36,7 @@ async function deliver(env, job) {
 
 export default {
   async scheduled(_event, env) {
+    await env.DB.prepare("DELETE FROM upload_limits WHERE expires<=unixepoch()").run();
     const job = await env.DB.prepare(
       "UPDATE notes SET next=unixepoch()+120 WHERE id=(SELECT id FROM notes WHERE receipt IS NULL AND next<=unixepoch() ORDER BY next LIMIT 1) RETURNING id,payload"
     ).first();
@@ -47,8 +49,11 @@ export default {
     if (method === "OPTIONS") return new Response(null, { status: 204, headers });
     const sql = (query, ...args) => env.DB.prepare(query).bind(...args);
     const id = searchParams.get("id") || "";
-    if (!matches(request.headers.get("X-Play-Notes-Passcode"), env.PAIRING)) return denied();
+    const paired = matches(request.headers.get("X-Play-Notes-Passcode"), env.PAIRING);
+    if (!paired && request.headers.get("Origin") !== origin) return denied();
+    if (method !== "GET" && method !== "POST") return reply({}, 405);
     if (pathname === "/health") {
+      if (!paired) return reply({ ok: true, branch: "play-notes", requiresPasscode: false });
       try {
         const token = await installationToken(env);
         const res = await fetch("https://api.github.com/repos/daveyboyc/villacana-venture/git/ref/heads/play-notes", {
@@ -56,21 +61,29 @@ export default {
           redirect: "manual", signal: AbortSignal.timeout(10000)
         });
         if (!res.ok) throw Error("GitHub branch unavailable");
-        return reply({ ok: true, headSha: (await res.json()).object.sha, branch: "play-notes", requiresPasscode: true });
+        return reply({ ok: true, headSha: (await res.json()).object.sha, branch: "play-notes", requiresPasscode: false });
       } catch {
         return reply({ error: "Cannot verify the GitHub App and play-notes branch." }, 503);
       }
     }
-    if (pathname !== "/api/notes" || !/^[a-zA-Z0-9_-]{4,100}$/.test(id)) return reply({ error: "Invalid note ID" }, 400);
+    if (pathname !== "/api/notes" || !noteId.test(id)) return reply({ error: "Invalid note ID" }, 400);
     const lookup = () => sql("SELECT receipt FROM notes WHERE id=?", id).first();
     let row = await lookup();
     if (!row && method === "POST") {
       const size = Number(request.headers.get("content-length"));
       if (!size || size > 24000000 || !request.body) return reply({ error: "Missing or oversized note" }, 413);
+      if (request.headers.get("content-type")?.split(";")[0] !== "application/json") return reply({}, 415);
+      if (!paired && !await admit(env.DB, request.headers.get("CF-Connecting-IP"))) {
+        return reply({ error: "Upload limit reached. Saved notes will retry later." }, 429);
+      }
+      const bytes = await request.arrayBuffer();
+      try {
+        if (!validNote(JSON.parse(new TextDecoder().decode(bytes)), id)) throw Error();
+      } catch {
+        return reply({ error: "Expected a Play Note with two PNG screenshots." }, 400);
+      }
       const key = crypto.randomUUID();
-      // A cloned Web stream loses its known length, so use the original
-      // request for KV and fetch the stored stream in the background.
-      await env.PAYLOADS.put(key, request.body);
+      await env.PAYLOADS.put(key, bytes);
       const insert = await sql("INSERT OR IGNORE INTO notes(id,payload,next) VALUES (?,?,unixepoch()+120)", id, key).run();
       if (insert.meta.changes) ctx.waitUntil(deliver(env, { id, payload: key }));
       else await env.PAYLOADS.delete(key);

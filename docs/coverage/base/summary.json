@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "revision": "19c3c3b91c3d28ae01811c6ed127fbbf78dc050e",
+  "base": "76dd5a67bb0fb0ca1f573b0e65c1547066f8827f",
+  "inputDigest": "66e32f1af4b48c3de968b7d247e275891a1b045eff537abb9a4172f7889bf660",
+  "timestamp": "2026-12-28T19:11:15.505Z",
+  "camera": "Inspect overview",
+  "datum": "Base world metres, +X east, +Z south",
+  "namedRecords": 1385,
+  "sourceFeatures": 892,
+  "registry": 234,
+  "graph": 795,
+  "props": 97,
+  "components": 16808,
+  "modes": {
+    "layout": 7183,
+    "details": 1008364
+  },
+  "counts": {
+    "unmatched-authored": 810,
+    "skipped": 5,
+    "ambiguous-link": 57,
+    "duplicate-component": 27,
+    "duplicate-instance": 6,
+    "unmatched-source": 352,
+    "review-exclusion": 5,
+    "unmatched-component": 9808
+  },
+  "controls": [
+    {
+      "id": "base:cervantes_lane_edges.json:cervantes-east-north-thuja-planter",
+      "mode": "layout",
+      "name": "cervantes-east-north-thuja-planter",
+      "minimum": 4,
+      "observed": 4
+    },
+    {
+      "id": "base:cervantes_lane_edges.json:cervantes-east-north-thuja-planter",
+      "mode": "details",
+      "name": "cervantes-east-north-thuja-planter",
+      "minimum": 4,
+      "observed": 4
+    },
+    {
+      "id": "base:cervantes_lane_edges.json:cervantes-east-north-thuja-planter",
+      "mode": "layout",
+      "name": "cervantes-east-north-thuja-planter-soil",
+      "minimum": 1,
+      "observed": 1
+    },
+    {
+      "id": "base:cervantes_lane_edges.json:cervantes-east-north-thuja-planter",
+      "mode": "details",
+      "name": "cervantes-east-north-thuja-planter-soil",
+      "minimum": 1,
+      "observed": 1
+    },
+    {
+      "id": "base:elena_walkway.json:elena-walkway-floor",
+      "mode": "layout",
+      "name": "walkway-floor",
+      "minimum": 1,
+      "observed": 3
+    },
+    {
+      "id": "base:elena_walkway.json:elena-walkway-floor",
+      "mode": "details",
+      "name": "walkway-floor",
+      "minimum": 1,
+      "observed": 3
+    },
+    {
+      "id": "base:elena_walkway.json:elena-walkway-floor",
+      "mode": "layout",
+      "name": "walkway-pebble-mat",
+      "minimum": 1,
+      "observed": 1
+    },
+    {
+      "id": "base:elena_walkway.json:elena-walkway-floor",
+      "mode": "details",
+      "name": "walkway-pebble-mat",
+      "minimum": 1,
+      "observed": 1
+    }
+  ]
+}

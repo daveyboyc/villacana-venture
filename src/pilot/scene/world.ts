@@ -1,4 +1,5 @@
-import { atElenaCornerBed } from "./elenaLaneRepairs";
+import { westOutline } from "./northPatios";
+import { atElenaCornerBed, atGateFrontage } from "./elenaLaneRepairs";
 import { groundBounds, streamDetails, surfaces } from "./sections";
 import { buildE1 } from "../areas/E1";
 import { insetGround } from "../areas/E1/ground";
@@ -6,6 +7,11 @@ import { eastWalk } from "../areas/E1/plan";
 import { buildD2 } from "../areas/D2";
 import { daliWalk } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
+import { onNorthPath } from "../areas/MP1/northGarden";
+import { buildPatios } from "../areas/MP1/patios";
+import { buildWestFronts } from "../areas/MP1/westFronts";
+import { buildGatewayPatio } from "../areas/NP1";
+import { patioWalk } from "../areas/NP1/plan";
 import { frontageWalk, local as frontageLocal } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
@@ -29,7 +35,7 @@ import { pointInPoly, distToPolyline, frameFrom, toLocal, toWorld, type Frame } 
 import { buildArchitecture, onPaving, type Architecture } from "./architecture";
 import { buildFoliage } from "./foliage";
 import { makeMats, type Mats } from "./materials";
-import { buildPool } from "./pool";
+import { buildPool, slidePastRing } from "./pool";
 import { buildProps } from "./props";
 import {
   EVA, SIDE_STAIR, INNER, INNER_LENGTH, RAMP, RUN, RISE, RISERS, GATE, DECK, MIDDLE_C, MIGUEL_START, LANES, MIGUEL, MIGUEL_CEIL, MIGUEL_HW, MIGUEL_LEN, POOL_C, RECTS, WALK, WALK_CEIL, WALK_COURT, WALK_FLOOR, WALK_GARDEN, WALK_HW, WALK_LEN,
@@ -47,6 +53,7 @@ export interface World {
   arch: Architecture;
   /** can the player stand here (centre point, metres)? */
   walkable: (x: number, z: number) => boolean;
+  slide?: typeof slidePastRing;
   groundY: (x: number, z: number) => number;
   surfaceAt: (x: number, z: number) => Surface;
   /** 0 outdoors, 1 inside a covered passage */
@@ -129,6 +136,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildD2(M));
   group.add(buildE1(M, gmat));
   group.add(buildMP2(M,q.foliageDensity));
+  group.add(buildPatios(M));
+  group.add(buildWestFronts(M));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south
   // edge of Cervantes. The old rectangular overlap was only 1 mm deep.
@@ -168,6 +177,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   const arch = buildArchitecture(M);
   arch.signs.push(...streetTiles);
   group.add(arch.group);
+  group.add(buildGatewayPatio(M));
   group.add(buildW2(M,q.foliageDensity,false));
   await tick();
 
@@ -182,6 +192,8 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   const walkable = (x: number, z: number): boolean => {
     // The shared junction apron overlaps the planted returns at both corners.
     if (atElenaCornerBed(x, z)) return false;
+    const patio = patioWalk(x, z);
+    if (patio !== undefined) return patio;
     // One continuous route across the apron, ramp and arch. Insetting
     // neighbouring rectangles separately leaves invisible gaps at the seams.
     const [a, c] = toLocal(WALK, x, z);
@@ -199,6 +211,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (!ok && x > -137.65 && x < -119.7 && z > 85.8 && z < 99.3) {
       ok = onPoolDeck(x,z) || (x > -137.58 + Math.max(0,z-89.43)*0.45 && x < -121 && z > 86.3 && z < 98);
     }
+    if (onNorthPath(x,z)) ok = true;
     const [stair, offset] = toLocal(SIDE_STAIR,x,z);
     if (stair >= -0.56 && stair < landingEnd - 0.22 && Math.abs(offset) < 0.31) ok = true;
     const [eva,side] = toLocal(EVA,x,z);
@@ -206,17 +219,23 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
     ok = eastWalk(x,z) || daliWalk(x,z) || frontageWalk(x,z) || (access(x,z) ?? ok);
     if (atGrille(x,z) || (!ok && !w1Walk(x,z))) return false;
+    // The north-west raised terrace clips only the corner of the
+    // accessible garden. Respect its visible plinth and private floor.
+    if (x < -181 && z > 9 && z < 25.3 &&
+        (pointInPoly(x,z,westOutline) || distToPolyline(x,z,westOutline)<.25)) return false;
     if (z>89 && z<101 && x<-134 && x>-140 &&
         (pointInPoly(x,z,westPlanter) || distToPolyline(x,z,westPlanter)<0.22)) return false;
     const [ia,ic] = toLocal(INNER,x,z);
     if (ia > INNER_LENGTH-1.39 && ia < INNER_LENGTH-0.78 && Math.abs(ic)>0.8 && Math.abs(ic)<1.8) return false;
     if (ia > -0.78 && ia < 0.1 && Math.abs(ic) > 0.63 && Math.abs(ic) < 1.9) return false;
     const [gateA, gateC] = toLocal(GATE,x,z);
+    if (atGateFrontage(gateA, gateC)) return false;
     if (gateA > -1 && gateA < 0.4 && Math.abs(gateC) > 0.51 && Math.abs(gateC) < 3.9) return false;
     const [ma, mc] = toLocal(MIGUEL,x,z);
     if (Math.abs(ma - MIGUEL_LEN + 0.15) < 0.36 && Math.abs(mc) > 0.9 && Math.abs(mc) < MIGUEL_HW + 0.3) return false;
     if (ma > MIGUEL_START-0.48 && ma < MIGUEL_START+0.15 && Math.abs(mc) > 1.14 && Math.abs(mc) < 1.94) return false;
     if (inMiddlePool(x,z,0.38) || inPool(x, z, 0.38)) return false;
+    if (slidePastRing(x, z)) return false;
     for (const o of obstacles) if (Math.hypot(x - o.x, z - o.z) < o.r + 0.2) return false;
     return true;
   };
@@ -296,5 +315,5 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   scene.add(group);
   progress(1, "Ready");
   const emitters = [...foliage.emitters, { x: MIDDLE_C[0], z: MIDDLE_C[1], kind: "pool" }, { x: POOL_C[0], z: POOL_C[1], kind: "pool" }];
-  return { group, sections, mats: M, arch, walkable, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
+  return { group, sections, mats: M, arch, walkable, slide: slidePastRing, groundY, surfaceAt, coverAt, airs, lights, emitters, motes };
 }

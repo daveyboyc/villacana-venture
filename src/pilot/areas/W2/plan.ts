@@ -6,6 +6,10 @@ export const axis = frameFrom([...eva.origin], [...eva.along]);
 export const end = eva.end; // B0 station 3.45
 export const stations = [0, 10, 18, 20.78, 22.212226, 23.61, 29.5, end];
 export const offset = (s: number) => -0.88552083 * Math.max(0, (s - 29.5) / (end - 29.5));
+// The Middle Pool frontage stands 15–16 cm in front of Eva's nominal
+// rear wall here. Stay inside its nearest face (-2.11) as the path bends.
+export const gateBedBack = -2.10;
+export const gateBedCentre = (s: number) => (gateBedBack + offset(s) - 1.081) / 2;
 export const at = (s: number, c = 0) => toWorld(axis, s, c + offset(s));
 // Survey trends, translated to the B0 step datum. Hold the existing Miguel floor at its outlet.
 const grades = [0.81, 0.8, 0.61, 0.6, 0.6, 0.6, 0.55, 0.5 + (0.1 * (eva.gate - eva.ramp.end)) / 13.2];
