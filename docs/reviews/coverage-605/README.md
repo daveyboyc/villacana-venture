@@ -35,3 +35,65 @@ Every change over 25 cm occurred across builds. Hold W at [Picasso](https://dave
 
 - Silvia stalled at (−111.0818, 128.9761), 0.896 m short of the Patricia target. The restricted MP2 doorway stopped the visitor at (−123.3958, 111.4629). Both allowed retreat and neither allowed an independent reverse start. [IMG_2664](../../../public/photos-ref/IMG_2664.jpg) and [IMG_2334](../../../public/photos-ref/IMG_2334.jpg) show raised beds flanking the tiled lane, the open double gate and stone paving outside it. They leave the Patricia junction and permission to enter the doorway unresolved.
 - Dalí interrupted travel on both separate approaches. The longest stride was 1.837 m each way, previously 1.981 m outward and 1.837 m back. [IMG_2297](../../../public/photos-ref/IMG_2297.jpg) shows a barred gate by the beach fence. Access remains unknown and the jump remains open.
+
+## Matched views
+
+Each pair links #594 and this run. Both use Inspect daylight for Base Layout and Details, then Afterlight Performance at midday and golden hour. The matched browser viewport is 800 × 450 at DPR 1 with a 62° vertical field of view. H1 uses 62° despite its authored 65°. Read the camera positions in [the report](../../coverage/views/baseline.json) for each renderer's standing height. The portrait originals have a different lens and framing. The recorder samples the first frame after a camera change, so use a settled view for lighting judgements.
+
+| Camera | Original | Layout | Details | Midday | Golden hour |
+|---|---|---|---|---|---|
+| [H1](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1&t=midday&q=performance) | [IMG_2520](../../../public/photos-ref/IMG_2520.jpg) | [old](../coverage-594/captures/H1-layout.jpg) / [new](captures/H1-layout.jpg) | [old](../coverage-594/captures/H1-details.jpg) / [new](captures/H1-details.jpg) | [old](../coverage-594/captures/H1-midday.jpg) / [new](captures/H1-midday.jpg) | [old](../coverage-594/captures/H1-golden.jpg) / [new](captures/H1-golden.jpg) |
+| [H9](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H9&t=midday&q=performance) | [IMG_2537](../../../public/photos-ref/IMG_2537.jpg) | [old](../coverage-594/captures/H9-layout.jpg) / [new](captures/H9-layout.jpg) | [old](../coverage-594/captures/H9-details.jpg) / [new](captures/H9-details.jpg) | [old](../coverage-594/captures/H9-midday.jpg) / [new](captures/H9-midday.jpg) | [old](../coverage-594/captures/H9-golden.jpg) / [new](captures/H9-golden.jpg) |
+| [H2](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H2&t=midday&q=performance) | [IMG_2459](../../../public/photos-ref/IMG_2459.jpg) | [old](../coverage-594/captures/H2-layout.jpg) / [new](captures/H2-layout.jpg) | [old](../coverage-594/captures/H2-details.jpg) / [new](captures/H2-details.jpg) | [old](../coverage-594/captures/H2-midday.jpg) / [new](captures/H2-midday.jpg) | [old](../coverage-594/captures/H2-golden.jpg) / [new](captures/H2-golden.jpg) |
+| [H12](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H12&t=midday&q=performance) | [IMG_2800](../../../public/photos-ref/IMG_2800.jpg) | [old](../coverage-594/captures/H12-layout.jpg) / [new](captures/H12-layout.jpg) | [old](../coverage-594/captures/H12-details.jpg) / [new](captures/H12-details.jpg) | [old](../coverage-594/captures/H12-midday.jpg) / [new](captures/H12-midday.jpg) | [old](../coverage-594/captures/H12-golden.jpg) / [new](captures/H12-golden.jpg) |
+| [H11](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H11&t=midday&q=performance) | [IMG_2286](../../../public/photos-ref/IMG_2286.jpg) | [old](../coverage-594/captures/H11-layout.jpg) / [new](captures/H11-layout.jpg) | [old](../coverage-594/captures/H11-details.jpg) / [new](captures/H11-details.jpg) | [old](../coverage-594/captures/H11-midday.jpg) / [new](captures/H11-midday.jpg) | [old](../coverage-594/captures/H11-golden.jpg) / [new](captures/H11-golden.jpg) |
+| [H6](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H6&t=midday&q=performance) | [IMG_2974](../../../public/photos-ref/IMG_2974.jpg) | [old](../coverage-594/captures/H6-layout.jpg) / [new](captures/H6-layout.jpg) | [old](../coverage-594/captures/H6-details.jpg) / [new](captures/H6-details.jpg) | [old](../coverage-594/captures/H6-midday.jpg) / [new](captures/H6-midday.jpg) | [old](../coverage-594/captures/H6-golden.jpg) / [new](captures/H6-golden.jpg) |
+| [X3A](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3A&t=midday&q=performance) | [IMG_2444](../../../public/photos-ref/IMG_2444.jpg) | [old](../coverage-594/captures/X3A-layout.jpg) / [new](captures/X3A-layout.jpg) | [old](../coverage-594/captures/X3A-details.jpg) / [new](captures/X3A-details.jpg) | [old](../coverage-594/captures/X3A-midday.jpg) / [new](captures/X3A-midday.jpg) | [old](../coverage-594/captures/X3A-golden.jpg) / [new](captures/X3A-golden.jpg) |
+| [X3B](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3B&t=midday&q=performance) | [IMG_3202](../../../public/photos-ref/IMG_3202.jpg) | [old](../coverage-594/captures/X3B-layout.jpg) / [new](captures/X3B-layout.jpg) | [old](../coverage-594/captures/X3B-details.jpg) / [new](captures/X3B-details.jpg) | [old](../coverage-594/captures/X3B-midday.jpg) / [new](captures/X3B-midday.jpg) | [old](../coverage-594/captures/X3B-golden.jpg) / [new](captures/X3B-golden.jpg) |
+| [E2](https://daveyboyc.github.io/villacana-venture/afterlight?cam=E2&t=midday&q=performance) | [IMG_2336](../../../public/photos-ref/IMG_2336.jpg) | [old](../coverage-594/captures/E2-layout.jpg) / [new](captures/E2-layout.jpg) | [old](../coverage-594/captures/E2-details.jpg) / [new](captures/E2-details.jpg) | [old](../coverage-594/captures/E2-midday.jpg) / [new](captures/E2-midday.jpg) | [old](../coverage-594/captures/E2-golden.jpg) / [new](captures/E2-golden.jpg) |
+| [E2A](https://daveyboyc.github.io/villacana-venture/afterlight?cam=E2A&t=midday&q=performance) | [IMG_2504](../../../public/photos-ref/IMG_2504.jpg) | [old](../coverage-594/captures/E2A-layout.jpg) / [new](captures/E2A-layout.jpg) | [old](../coverage-594/captures/E2A-details.jpg) / [new](captures/E2A-details.jpg) | [old](../coverage-594/captures/E2A-midday.jpg) / [new](captures/E2A-midday.jpg) | [old](../coverage-594/captures/E2A-golden.jpg) / [new](captures/E2A-golden.jpg) |
+
+- **Elena tunnel.** Both midday sets retain H1's paired pots, patterned tile and pebble panel. H9 shows a recessed door, grille and mat, though I cannot confirm the number 22 above the door as in IMG_2537. H2 shows three pale risers on the left and the red ramp on the right. The photographed ramp has a finer raised pattern.
+- **Elena corner and lane.** The sign and lamp remain clear in H12. The fan palm is thinner than in IMG_2800, which views the corner from the other side. The bed return remains uncertain. H11 has the transverse drain and three steps to the right of the ramp, but the photographed blue flowers extend farther over the wall. The golden view is still very dark. H6 retains the banded pier and lantern, green grille, paired doors and marks on the tiled approach. The right bed and the equivalent foreground in the saved desktop pose still show bare earth. Keep planting coverage and lamp attachment open.
+- **Cervantes.** X3A retains the white planter, shadowed paving, downpipe and barred opening. The car park has fewer vehicles than in IMG_2444. X3B shows the dark lamp post, two covers and pebble strips. The pollard is smoother and the clipped hedge return less clear than in IMG_3202.
+- **Eva.** The narrow tiled lane, lamp and left tree in E2 survive. Repeated rounded forms still replace the layered vegetation in IMG_2336. In E2A the opening frames empty lawn and horizon, while IMG_2504 shows hedges and an upper storey.
+
+The Views report recorded `b30ef380`. All ten authored cameras and all forty actual camera records match #594. All twenty Afterlight files and six profile images differ in bytes, with no broad change apparent in the paired controls. Eighteen of twenty Base JPEGs are identical. The remaining E2A differences occupy 48 × 18 pixels in Layout and 56 × 18 in Details, using bounding boxes of Pillow's absolute RGB difference. H9 in both Base modes is still a single colour. The doorway remains unverified there. The dark band in X3A, wedges in X3B and differences between the Base steps and planter and their Afterlight counterparts remain open.
+
+## Eva crossing and saved note
+
+[Start at Eva](https://daveyboyc.github.io/villacana-venture/afterlight?cam=E2&pose=-114.479684,82.776505,239.63,-10&t=midday&q=performance) facing the middle pool at 239.63°. Follow W then S or the upper then lower stick. Compare the [saved lane view](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H6&pose=-155.195,34.840,179.4,-6&t=midday&q=performance) after returning.
+
+| Profile | Eva | Pool | Saved fklb |
+|---|---|---|---|
+| Desktop | [old](../coverage-594/captures/desktop-eva.jpg) / [new](captures/desktop-eva.jpg) | [old](../coverage-594/captures/desktop-pool.jpg) / [new](captures/desktop-pool.jpg) | [old](../coverage-594/captures/desktop-note.jpg) / [new](captures/desktop-note.jpg) |
+| Touch emulation | [old](../coverage-594/captures/touch-emulation-eva.jpg) / [new](captures/touch-emulation-eva.jpg) | [old](../coverage-594/captures/touch-emulation-pool.jpg) / [new](captures/touch-emulation-pool.jpg) | [old](../coverage-594/captures/touch-emulation-note.jpg) / [new](captures/touch-emulation-note.jpg) |
+
+[IMG_2340](../../../public/photos-ref/IMG_2340.jpg) shows an open leaf on the left, a round cover in the tiled threshold and the hedge, glass, ladder and buildings already visible beyond. The desktop camera sees the iron leaf against empty lawn. After the transfer the red path meets only the tip of the angled stone paving with grass on either side.
+The touch crop excludes the iron leaf but shows the same missing scene and paving gap. Both profiles reopened the saved note facing the tunnel steps and red ramp. The portrait crop includes the lamp and pier but excludes most of the opposite flower bed.
+
+Both profiles completed three round trips without a reset. **The loading overlay appeared on all twelve legs.** Both reopened (−155.195, 34.840) at yaw 179.4° with 62° desktop and 78° touch FOV. The desktop 350 ms ArrowRight tap again had no measurable effect. A sustained key changed yaw from 239.63° to 249.94° in one frame over 1.938 s. A touch swipe reached 253.38°. No browser errors were recorded.
+
+| Profile, DPR 1 | Cold load (ms) | Trip p95 intervals (ms) | Worst interval (ms) | Longest overlay (ms) | Peak measured JS heap (MiB) |
+|---|---:|---:|---:|---:|---:|
+| Desktop 800 × 450 | 26,909 | 191,422.5 / 8,753.7 / 6,788.4 | 191,422.5 | 74,921 | 272.3 |
+| Touch emulation 390 × 844 | 18,428 | 14,020.2 / 3,824.6 / 5,022.4 | 208,187.1 | 75,544 | 273.3 |
+
+The worst intervals more than doubled from #594. The first touch trip's p95 hides a 208 s pause. Cold loads and warmed p95 stayed under the [provisional software ceilings](../../coverage/views/README.md#initial-observations-and-proposed-budgets), while JS heap again exceeded 265 and 266 MiB. The host also recorded an out-of-memory kill during the shared run. Both recorders finished successfully. Recheck in isolation before attributing timing or memory differences to the material.
+
+## Repeat
+
+Use the same clean checkout for Vite and the two recorders. Start `npm run dev -- --host 127.0.0.1 --port 4595 --strictPort` in a separate shell. Give every rerun its own image directory. The recorder stores paths relative to the report. To compare with #594, read both JSONs from `c626e675` using `git show c626e675:docs/coverage/walk/report.json` and `git show c626e675:docs/coverage/views/baseline.json`. The [earlier JPEGs](../coverage-594/captures/) remain available.
+
+~~~bash
+export PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium WALK_MESA=1 VIEWS_MESA=1
+export EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2
+dir=$(mktemp -d)
+node --test tests/coverage/{walk,views}.test.cjs
+node scripts/coverage/walk.cjs --url http://127.0.0.1:4595 --out "$dir/walk.json"
+node scripts/coverage/views.cjs --url http://127.0.0.1:4595 --out "$dir/views.json" --images "$dir/captures"
+node scripts/coverage/views.cjs --check --out "$dir/views.json"
+node scripts/coverage/views.cjs --check --out docs/coverage/views/baseline.json
+~~~
+
+All 13 [Walk](../../coverage/walk/README.md) and [Views](../../coverage/views/README.md) fixtures passed. Repeat profiling on an idle machine for timing comparisons. This evidence run overlapped the recorders on four shared CPUs with Mesa llvmpipe. No physical phone was tested.
