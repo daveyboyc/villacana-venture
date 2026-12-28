@@ -94,7 +94,7 @@ graph LR
   F4 --> PIMG_2603_jpg(["IMG_2603"])
   F4 --> PIMG_2760_jpg(["IMG_2760"])
   F4 --> PIMG_2761_jpg(["IMG_2761"])
-  A --> F5["Main pool deck: its outer edge towards the lawn · unreviewed"]
+  A --> F5["Main pool deck: its outer edge towards the lawn · disputed"]
   F5 --> PIMG_2764_jpg(["IMG_2764"])
   F5 --> PIMG_2765_jpg(["IMG_2765"])
   A --> F6["Concrete lane between the pool building's sheds and lawn wall and the east building's terrace · disputed"]
@@ -152,7 +152,7 @@ graph LR
   F18 --> PIMG_2762_jpg(["IMG_2762"])
   F18 --> PIMG_2763_jpg(["IMG_2763"])
   F18 --> PIMG_2765_jpg(["IMG_2765"])
-  A --> F19["Terracotta paving and green mat at the foot of the steps to Enrique's · unreviewed"]
+  A --> F19["Terracotta paving and green mat at the foot of the steps to Enrique's · disputed"]
   F19 --> PIMG_2764_jpg(["IMG_2764"])
   F19 --> PIMG_2777_jpg(["IMG_2777"])
   A --> F20["Raised terrace and eaves along the long building on the lane's east side (registry 6465801UF1366N_part2) · disputed"]
@@ -240,7 +240,7 @@ graph LR
 | `ground_plan_main_pool.json:lawn-pink-paths` | disputed | differs | open discrepancy photo-discrepancy:4fd6ed9df8230cc8 |
 | `ground_plan_main_pool.json:lawn-strip-guillermo` | disputed | differs | open discrepancy photo-discrepancy:c6145e80226c59a5; open discrepancy photo-discrepancy:2e3a3145c82ea16f; open discrepancy photo-discrepancy:57684c9d7786277b |
 | `ground_plan_main_pool.json:main-lawn` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
-| `ground_plan_main_pool.json:main-pool-deck-band` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `ground_plan_main_pool.json:main-pool-deck-band` | disputed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy main-deck-fittings-and-finish |
 | `ground_plan_picasso.json:picasso-beach-lane-concrete` | disputed | differs | open discrepancy photo-discrepancy:bd1a1210b0abfd53 |
 | `ground_plan_picasso.json:picasso-beach-lane-footway` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `jorge_lane.json:jorge-lane-guillermo-paving` | unreviewed | incomplete | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
@@ -254,7 +254,7 @@ graph LR
 | `main_pool_lawn.json:lawn-kiosk-plain` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `main_pool_lawn.json:lawn-sea-hedge` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `main_pool_lawn.json:lawn-white-rooms` | disputed | differs | open discrepancy photo-discrepancy:f0c43f8955aabe66; open discrepancy photo-discrepancy:4187d7425a4ae65c |
-| `main_pool_lawn.json:main-pool-deck-tiles` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
+| `main_pool_lawn.json:main-pool-deck-tiles` | disputed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist.; open model-loop discrepancy main-deck-fittings-and-finish |
 | `picasso_beach_lane.json:picasso-lane-east-terrace` | disputed | differs | open discrepancy photo-discrepancy:258c2534e7bd88df |
 | `picasso_lawn_wall.json:picasso-lawn-wall` | unreviewed | unchecked | No measured placement packet and independent approval recorded; earlier manual reviews may exist. |
 | `seafront_fence.json:guillermo-beach-gate` | disputed | differs | open discrepancy photo-discrepancy:58170dc8a5dd3aaa; open discrepancy photo-discrepancy:4d29ca0cdc7d5d41 |

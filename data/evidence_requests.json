@@ -345,6 +345,24 @@
         "IMG_2327.jpg",
         "IMG_2328.jpg"
       ]
+    },
+    {
+      "id": "main-deck-fittings-and-finish",
+      "area": "main-pool",
+      "kind": "photo",
+      "ask": "From the foot of Enrique’s steps show both ends of the terracotta patch, the green mat and the ring post together. From each side of the Main Pool show the ladder sockets, the coping and the nearest permanent corner in one frame.",
+      "why": "Check the estimated paving limits and the stations of all three ladders along the registry edge.",
+      "features": [
+        "main_pool_lawn.json:main-pool-deck-tiles",
+        "ground_plan_main_pool.json:main-pool-deck-band"
+      ],
+      "tasks": [
+        "main-pool-lawn-cameras"
+      ],
+      "status": "open",
+      "sources": [
+        "IMG_2777.jpg"
+      ]
     }
   ]
 }
