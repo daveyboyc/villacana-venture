@@ -22,6 +22,9 @@ Node 22 and Python 3.12 or later. Leave out the `gh-pages` branch, which is seve
 ```bash
 git clone --single-branch https://github.com/daveyboyc/villacana-venture.git
 cd villacana-venture
+git config --add remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'     # see everyone's branches...
+git config --add remote.origin.fetch '^refs/heads/gh-pages'                    # ...except the published site
+git fetch origin
 npm ci
 python3 -m pip install Pillow==11.3.0
 npx playwright install --with-deps chromium
@@ -42,16 +45,19 @@ No secret keys are needed to build, test or publish. Laser survey checks also ne
 
 | Folder in `src/pilot/` | What it holds |
 |---|---|
-| `areas/W1`, `S1` | Calle Elena, its tunnel and the Cervantes junction |
-| `areas/MP1`, `MP2` | Middle pool: patios, north garden, house fronts; and its frontage |
+| `scene/` | Calle Elena, its tunnel, the north and middle pools, and what all areas share: walls and roofs (`architecture.ts`), planting (`foliage.ts`), and `world.ts`, which puts them together |
+| `areas/MP1`, `MP2`, `S1` | Middle pool: patios, north garden, house fronts; its frontage; its south gate towards Patricia |
+| `areas/W1`, `E1` | Cervantes, west to Dalí and east to Alberto |
+| `areas/W2`, `E2` | Calle Eva, west and east, with Teodoro |
+| `areas/D2` | Calle Pintor Dalí and the Patricia footpath |
+| `areas/J2` | Calle Jorge and Guillermo |
+| `areas/L3` | South pool |
+| `areas/P2`, `B3` | The paseo, and Barraka and the beach |
 | `areas/X3` | Pintor Picasso and the car park |
-| `areas/W2`, `E2` | Calle Eva, west and east |
-| `areas/E1`, `D2` | The eastern walk and Calle Pintor Dalí |
-| `areas/J2`, `L3` | Calle Jorge, and the south pool |
-| `areas/P2`, `B3` | The paseo and the beach |
-| `scene/` | What all areas share: walls and roofs (`architecture.ts`), planting (`foliage.ts`), pools, and `world.ts`, which puts them together |
 | `render/materials/` | Plaster, paving and other surfaces. `stucco()` in `surfaces.ts` is the white wall everywhere |
 | `joins.ts` | Where one part of the resort leads into the next |
+
+`docs/reviews/pilot/area-queue.csv` lists every code, including areas not started (`M3` main pool, `N4` north lanes).
 
 Two things that catch people out:
 
@@ -78,7 +84,8 @@ python3 scripts/build_references.py          # refreshes the generated indexes; 
 python3 scripts/build_references.py --check
 npm run build
 node scripts/check_afterlight_walks.cjs joins                # or no name, for every walk
-git fetch origin main && python3 scripts/check_placement_changes.py --base origin/main
+git fetch origin main:refs/remotes/origin/main
+python3 scripts/check_placement_changes.py --base origin/main
 ```
 
 If the 3D model changed, also run `python3 scripts/geometry_check.py` and `npm run test:layout`. GitHub runs neither the
