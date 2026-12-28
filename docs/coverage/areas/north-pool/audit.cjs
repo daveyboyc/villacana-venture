@@ -11,13 +11,18 @@ const write = (name,data) => fs.writeFileSync(path.join(root,name+'.json'), JSON
 const hash = bytes => require('node:crypto').createHash('sha256').update(bytes).digest('hex')
 const desktop = {width:640,height:360}
 const errors = []
+const touchScreen = {width:384,height:234}
 async function pilotViews(page,result) {
   const cams=await page.evaluate(async()=>{
     const {HEROES}=await import('/src/pilot/area.ts')
-    return ['H1','H9','H2','H12','H11','H6','H8','H17','H10'].map(id=>HEROES.find(h=>h.id===id))
+    return ['H8','H17','H10','NP7','NP4','H6','H1','H9','H2','H12','H11'].map(id=>HEROES.find(h=>h.id===id))
   })
   for (const light of ['midday','golden']){
-    if(light==='golden') await page.selectOption('#s-time','golden',{force:true})
+    if(light==='golden') await page.evaluate(()=>{
+      const menu=document.querySelector('#s-time')
+      menu.value='golden'
+      menu.dispatchEvent(new Event('change'))
+    })
     for(const h of cams){
       if(light==='golden' && !['H8','H17','H10'].includes(h.id))continue
       const {id,x,z,yaw,pitch,photo}=h
@@ -39,7 +44,7 @@ async function pilotViews(page,result) {
       const bytes=Buffer.from(data.encoded.split(',')[1],'base64')
       const file=id+'-'+light+'.jpg'
       fs.writeFileSync(path.join(dir,file),bytes)
-      if(light==='midday')result.views.push({id,photo,pose,captures:[]})
+      if(!result.views.some(v=>v.id===id))result.views.push({id,photo,pose,captures:[]})
       result.views.find(v=>v.id===id).captures.push({mode:'afterlight',camera:data.camera,file,sha256:hash(bytes)})
       write('views',result)
     }
@@ -105,8 +110,38 @@ async function travel(page) {
   return result
 }
 
+async function touchRoundTrip(page){
+  const session=await page.context().newCDPSession(page)
+  const box=await page.locator('#stick').boundingBox()
+  if(!box)throw Error('Touch stick hidden')
+  const observe=()=>page.evaluate(()=>{
+    const {camera,player,world,frames}=window.__pilot
+    return {position:camera.position.toArray(),yaw:-camera.rotation.y*180/Math.PI,pitch:camera.rotation.x*180/Math.PI,fov:camera.fov,light:window.__pilot.store.value.time,quality:window.__pilot.store.value.quality,frames,walkable:world.walkable(player.x,player.z),
+      waterAccessible:world.walkable(-176.66,20.09)}
+  })
+  const bytes=await page.screenshot({type:'jpeg',quality:87,timeout:240000})
+  const file='H17-touch.jpg'
+  fs.writeFileSync(path.join(dir,file),bytes)
+  const start=await observe()
+  const points=[start]
+  for(const sign of [-1,1]){
+    const finger={x:box.x+box.width/2,y:box.y+box.height*(.5+sign*.42)}
+    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[finger]})
+    try{
+      await page.evaluate(async()=>{
+        const a=window.__pilot,initial=a.frames
+        while(a.frames<initial+4) await new Promise(requestAnimationFrame)
+      })
+    }finally{
+      await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+    }
+    points.push(await observe())
+  }
+  return {start:'H17',viewport:touchScreen,points,file,sha256:hash(bytes)}
+}
+
 async function auditPage(browser,touch,findings){
-  const page=await browser.newPage({viewport:desktop,hasTouch:touch,isMobile:touch})
+  const page=await browser.newPage({viewport:touch?touchScreen:desktop,hasTouch:touch,isMobile:touch})
   page.setDefaultTimeout(600000)
   await page.routeWebSocket('**/*',()=>{})
   page.on('pageerror',e=>findings.push(e.message))
@@ -171,7 +206,8 @@ async function base(browser){
 
 async function main(){
   if(!process.env.NORTH_OUTPUT) throw Error('Set NORTH_OUTPUT to a scratch directory')
-  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE})
+  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
+    args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
   try{
     if(process.argv.includes('--preflight')){
       const page=await browser.newPage()
@@ -188,19 +224,27 @@ async function main(){
       return write('traces',{version:1,preflight:await travel(page)})
     }
     if(process.argv.includes('--base'))return await base(browser)
-    const result={version:1,browser:browser.version(),desktop,dpr:1,errors,views:[]}
+    const afterlight=process.argv.includes('--afterlight')
+    const prior=afterlight?JSON.parse(fs.readFileSync(path.join(root,'views.json'))):{views:[]}
+    const result={version:1,browser:browser.version(),desktop,dpr:1,errors,views:prior.views}
     const traces=JSON.parse(fs.readFileSync(path.join(root,'traces.json')))
     traces.errors=errors
-    for(const device of ['desktop','touch']){
+    for(const device of ['touch','desktop']){
       const page=await auditPage(browser,device==='touch',errors)
-      await page.goto(url+'/afterlight?cam=H8&q=performance&t=midday')
+      console.log(device,'loading',new Date().toISOString())
+      await page.goto(url+'/afterlight?cam=H17&q=performance&t=midday&autostart=1&hud='+(device==='touch'?1:0))
       await page.waitForFunction(()=>window.__pilot?.frames>=2)
+      console.log(device,'ready',new Date().toISOString())
+      if(device==='touch'){
+        traces.stick=await touchRoundTrip(page)
+        write('traces',traces)
+      }
       traces[device]=(await travel(page)).routeRuns
       write('traces',traces)
       if(device==='desktop'&&!process.argv.includes('--routes')) await pilotViews(page,result)
       await page.close()
     }
-    if(!process.argv.includes('--routes')) await base(browser)
+    if(!afterlight&&!process.argv.includes('--routes')) await base(browser)
 
   }finally{await browser.close()}
 }
