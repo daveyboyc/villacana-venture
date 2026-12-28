@@ -111,7 +111,7 @@ export const DEFAULT_GITHUB_CONFIG: GitHubSyncConfig = {
   token: "",
 };
 
-const CONFIG_STORAGE_KEY = "villacana.playNotes.github.v1";
+export const CONFIG_STORAGE_KEY = "villacana.playNotes.github.v1";
 const DB_NAME = "villacana-play-notes";
 const DB_VERSION = 1;
 const STORE_NAME = "notes";
@@ -266,16 +266,23 @@ function openDb(): Promise<IDBDatabase | null> {
   });
 }
 
-export async function saveNoteLocal(note: StoredPlayNote): Promise<void> {
+// A memory fallback is useful for immediate delivery/export, but does not survive a reload.
+export async function saveNoteLocal(note: StoredPlayNote): Promise<boolean> {
   memoryFallback.set(note.id, note);
   const db = await openDb();
-  if (!db) return;
-  await new Promise<void>((resolve) => {
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    tx.objectStore(STORE_NAME).put(note);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => resolve();
-  });
+  if (!db) return false;
+  try {
+    return await new Promise<boolean>((resolve) => {
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = tx.onabort = () => resolve(false);
+      tx.objectStore(STORE_NAME).put(note);
+    });
+  } catch {
+    return false;
+  } finally {
+    db.close();
+  }
 }
 
 export async function listNotesLocal(): Promise<StoredPlayNote[]> {

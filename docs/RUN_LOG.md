@@ -47,6 +47,20 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · North Pool audit
+
+- **TLDR** · #564 in [PR #597](https://github.com/daveyboyc/villacana-venture/pull/597) documents the omitted east shower and overlap with the pump on the mapped footprint. No scene edits.
+- **Evidence** · [Builder captures](coverage/areas/north-pool/README.md) at `d744b1ef` and [independent checks](coverage/areas/north-pool/independent/README.md) through `26ac8376`. All 32 original photo hashes matched. Desktop and emulated touch reproduced 18 segment probes. The independent keyboard replay was stopped. The initial combined report rejected stale inputs.
+- **Next** · After #595 the combined inputs passed for 2,019 records. [Fresh independent review](coverage/areas/north-pool/independent/renewed/README.md) on f07e5952 repeated the browser and photo checks. Carry pump clearance and ownership into #568. See #597 for final checks.
+- **Lesson** · The verifier found two identical consecutive waypoints counted as successful legs. The builder added a duplicate-target check and reproduced 32 approach legs and 26 perimeter legs. Trial the same check in other area patrols before reporting route counts.
+
+### 28 December 2026 · Photo note delivery
+
+- **TLDR** · [#609](https://github.com/daveyboyc/villacana-venture/pull/609) separates browser storage, upload receipts and review. It retries on resume and schedules issue intake from main.
+- **Evidence** · The last published note was on 24 December. No relay backlog. A simulated interrupted queue with three notes recovered on desktop and emulated touch. The real intake dry run found no outstanding uploads. See the PR for final checks.
+- **Next** · Check the originating browser for pairing, then reconcile receipts and issues. No access to local-only phone photos from the coordinator.
+- **Possible lesson** · Test an offline save, interrupted tab, pairing and receipt together. A successful local write alone cannot verify delivery.
+
 ### 28 December 2026 · Barraka and beach
 
 - **Audit** — [#599](https://github.com/daveyboyc/villacana-venture/pull/599) includes [the #565 inventory and repair proposals](coverage/areas/barraka-beach/README.md). The boardwalk works both ways. The approach to open sand is blocked, and the restaurant deck and rail are missing.
@@ -338,6 +352,10 @@ Dave adopted the three-step process for all future improvements after the [trial
 ## North Pool and Calle Elena · 28 December 2026
 
 Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #585 and #589 into Afterlight for #451. Used the production scene as the base to retain the resort joins, shower fittings, ring clearances and existing patios. See [the comparison protocol and estimates](PILOT.md#north-pool-integration-on-afterlight).
+
+## North Pool · #607 · mobile foliage
+
+[PR #608](https://github.com/daveyboyc/villacana-venture/pull/608) tracks the tested revision, independent reviews and deployment. Performance skips offscreen ends of two large static batches. The [comparison](reviews/north-mobile-607/README.md) covers the gate and pool with matched phone views. No survey or planting changes. The mobile specialist's trial checks omitted triangles against clip planes and tests restoration before shadow passes. Keep that check with the photographs because a still image alone can miss an intermittent culling fault. Physical phone timing remains with #573.
 
 ## North Pool · #602 · entrance step edges
 
