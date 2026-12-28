@@ -112,3 +112,5 @@ The renewed run used a Mesa launcher with a minimum Playwright default timeout o
 ## North Pool audit after #597
 
 The [additional independent North Pool check](north-pool/README.md) covers the stair finish and offscreen foliage on desktop and emulated touch. The [merged audit](../../coverage/areas/north-pool/README.md) retains its original inventory. No gap disappeared in the recheck. From NP6 the player climbed the three 15 cm steps onto the raised gateway patio and returned. A different line stopped at (−164, 25). Treat access through the two openings as unresolved in #568. The live H17 check after #597 moved 0.77 m from (−170, 21.5) and returned within a millimetre without a page error.
+
+[Final independent check after #608](independent/foliage/README.md)
