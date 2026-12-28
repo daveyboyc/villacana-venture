@@ -5898,6 +5898,47 @@
    ],
    "requests": [
     {
+     "id": "silvia-patricia-corners",
+     "area": "seaward-lanes",
+     "kind": "photo",
+     "ask": "From the Middle Pool side of Silvia at Patricia, photograph along Patricia towards the other Silvia turn. Repeat from that turn looking back. Overlap the paving edges, concrete and red covers, wall returns and doorways. Include the 2–20 and 22–44 plaques and their steps or ramps in connecting views, plus one measured tile width.",
+     "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. IMG_2669 shows a gate beyond the arch, without a view of both turns.",
+     "photoRequest": "silvia-patricia-corners",
+     "features": [
+      "street:silvia-north",
+      "street:patricia",
+      "street:silvia-south"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2661.jpg",
+      "IMG_2662.jpg",
+      "IMG_2664.jpg",
+      "IMG_2669.jpg",
+      "IMG_2671.jpg"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "silvia-south-fork",
+     "area": "seaward-lanes",
+     "kind": "photo",
+     "ask": "From the south turn off Patricia, take overlapping views along Silvia towards Jorge and back. At the green mesh and oleander fork show both arms, paving edges, steps, gateposts and both leaves of any gate from public ground. Include posted access and hours or confirm who can pass and when. Tie the last view to the Jorge junction requested in jorge-silvia-junction.",
+     "why": "The fork photographs do not establish which arm continues to Jorge or whether a gate allows public through travel. The existing Jorge request covers the far junction only.",
+     "photoRequest": "silvia-south-fork",
+     "features": [
+      "street:silvia-south"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2571.jpg",
+      "IMG_2572.jpg",
+      "IMG_2651.jpg",
+      "IMG_2653.jpg"
+     ],
+     "state": "open"
+    },
+    {
      "id": "photo-guillermo-lane-walk",
      "area": "seaward-lanes",
      "kind": "photo",
@@ -9993,6 +10034,47 @@
       "IMG_2286.jpg",
       "IMG_2327.jpg",
       "IMG_2328.jpg"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "silvia-patricia-corners",
+     "area": "seaward-lanes",
+     "kind": "photo",
+     "ask": "From the Middle Pool side of Silvia at Patricia, photograph along Patricia towards the other Silvia turn. Repeat from that turn looking back. Overlap the paving edges, concrete and red covers, wall returns and doorways. Include the 2–20 and 22–44 plaques and their steps or ramps in connecting views, plus one measured tile width.",
+     "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. IMG_2669 shows a gate beyond the arch, without a view of both turns.",
+     "photoRequest": "silvia-patricia-corners",
+     "features": [
+      "street:silvia-north",
+      "street:patricia",
+      "street:silvia-south"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2661.jpg",
+      "IMG_2662.jpg",
+      "IMG_2664.jpg",
+      "IMG_2669.jpg",
+      "IMG_2671.jpg"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "silvia-south-fork",
+     "area": "seaward-lanes",
+     "kind": "photo",
+     "ask": "From the south turn off Patricia, take overlapping views along Silvia towards Jorge and back. At the green mesh and oleander fork show both arms, paving edges, steps, gateposts and both leaves of any gate from public ground. Include posted access and hours or confirm who can pass and when. Tie the last view to the Jorge junction requested in jorge-silvia-junction.",
+     "why": "The fork photographs do not establish which arm continues to Jorge or whether a gate allows public through travel. The existing Jorge request covers the far junction only.",
+     "photoRequest": "silvia-south-fork",
+     "features": [
+      "street:silvia-south"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2571.jpg",
+      "IMG_2572.jpg",
+      "IMG_2651.jpg",
+      "IMG_2653.jpg"
      ],
      "state": "open"
     },
