@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Villacana · Coverage</title>
+    <link rel="stylesheet" href="./src/coverage-dashboard/style.css" />
+  </head>
+  <body>
+    <header>
+      <strong>VILLACANA &nbsp; / &nbsp; DEVELOPMENT</strong
+      ><a href="./afterlight">Afterlight ↗</a>
+    </header>
+    <h1>Resort coverage</h1>
+    <p id="summary"></p>
+    <main>
+      <section>
+        <label
+          >Map layer
+          <select id="layer">
+            <option value="access">Walkability</option>
+            <option value="finish">Finish</option>
+            <option value="sources">Base evidence</option>
+          </select></label
+        >
+        <div id="map"></div>
+        <p id="legend"></p>
+        <details>
+          <summary>Unplaced paths</summary>
+          <ul id="unplaced"></ul>
+        </details>
+      </section>
+      <section>
+        <label
+          >Area
+          <select id="area"></select
+        ></label>
+        <div id="report" aria-live="polite"></div>
+      </section>
+    </main>
+    <script type="module" src="./src/coverage-dashboard/index.ts"></script>
+  </body>
+</html>
