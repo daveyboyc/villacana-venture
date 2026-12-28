@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Miguel de Cervantes
+
+- **Audit** — [#588](https://github.com/daveyboyc/villacana-venture/pull/588) includes [the #560 inventory and repair proposals](coverage/areas/cervantes/README.md). All 13 mapped Cervantes segments work in both directions. The north turn at Alberto stalls and the identity of the signed Miguel passage remains open.
+The 2,444 records include 101 Base features. Compare X3A with IMG_2444 and the return with IMG_3202. Reconcile the passage with IMG_2450–2452 and IMG_2469 before assigning access or changing the route.
+- **Checks** — [Independent desktop and touch review](coverage/areas/cervantes/independent/README.md) of 05801ad5. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+
 ### 28 December 2026 · Pintor Dalí
 
 - **Audit** — [#586](https://github.com/daveyboyc/villacana-venture/pull/586) includes [the #558 inventory and repair proposals](coverage/areas/dali/README.md). Both parking loops work, but the road continues past walkable ground. The ground changes by about 27 cm where the south arcade meets the turning area.
