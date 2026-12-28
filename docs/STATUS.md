@@ -5,6 +5,10 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 28 December 2026. The coordinator is not scheduled yet.
 
+## Picasso entry · #661
+
+[Replay both approaches and inspect the photographs](reviews/picasso-661/README.md) · [#710](https://github.com/daveyboyc/villacana-venture/pull/710). The lowered beam stops the player from both sides. Back up and use the brick path west of the island. The raised exit remains open in the simulation. Retire the direct diagonal through the arm and flag the planter at the old north-lanes endpoint for the next survey. No grade change. Both island-end photos remain outstanding.
+
 ## Planting detail · #708
 
 [Matched views and live cameras](reviews/planting-708/README.md) · [#709](https://github.com/daveyboyc/villacana-venture/pull/709). The exposed west hedge at Middle Pool has leaf sprays across the end. Eva and Teodoro use clipped rows on woody forks and branching climbers in the two tubs. The dimensions are estimates. Use the planter and wall tests below when changing these meshes.
@@ -98,6 +102,7 @@ The [gate planter soil](reviews/north-701/README.md) uses darker earth beneath t
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |
+| Scuffs taken out of the second white paint: Elena tunnel, garden gate walls, kerbs | all areas | #714 | [Before and after](reviews/white-paint-714/README.md); see the pull request for the review |
 | Clean white walls in Afterlight: stains, damp, flaking and grime taken out of the shared wall paint | all areas | #517, merged with #521 | Merged 26 December; approved after merging. Rough midday plaster it flagged is fixed with the west fronts |
 | North side of the middle pool in Afterlight, drawn from the model's path, lawn, patio, wall and hedge shapes | middle-pool | #521 | Merged 26 December; approved after merging, with follow-ups at the gate corner, wall end and east end |
 | South and east house fronts and patios in Afterlight | middle-pool | #522 | Merged 26 December. South window corrected in #534. Some bays and furniture inferred |

@@ -194,9 +194,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     }
   }
   float n = fbm2(q * 3.0);
-  float scuff = smoothstep(0.62, 0.8, fbm2(q * 7.0 + 4.0));
+  // Clean and white, like the photos (Dave): this paint also covers walls and ceilings, so no scuffs or blotches.
   vec3 c = vec3(0.82, 0.81, 0.78) * (0.95 + 0.07 * n);
-  c = mix(c, vec3(0.5, 0.46, 0.42), scuff * 0.35);
   // IMG_3170. Continuous world-space limewash across the short
   // facets of the curved planter, with ochre splash at the foot.
   bool riser=abs(vPSeed-3171.)<.01;

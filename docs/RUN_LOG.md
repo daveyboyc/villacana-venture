@@ -47,6 +47,25 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Picasso lowered entry arm (#661)
+
+- **Asked for** · Stop walking through the lowered barrier without losing the exit, booth or local paths.
+- **Evidence** · [IMG_3131, Maps 03–08, IMG_2444, Elena controls and paired browser runs](reviews/picasso-661/README.md). Two new requests cover the island ends. No change to placement or access rights.
+- **Built** · [#710](https://github.com/daveyboyc/villacana-venture/pull/710) shares the offset, angle and footprint between X3 rendering and collision. Tests probe real mesh faces and a raised control.
+- **Verifier** · Independent placement check before edits. One scoped pass after edits. The detached reviewer found the old route endpoint overlaps a planter even where the ground ray passes. Check the highest visible surface too.
+- **Checks** · Typecheck, build and page aliases, placement, source with six known failures, scene, 21 layout routes in both directions, dashboard, X3 tests and keyboard and touch replays passed. See the PR for final patrol, CI and live receipts.
+- **Time** · Started 21:06 UTC. Software rendering dominated the first half hour. The initial 90 s launch timed out. Repeated with a longer startup allowance. Restarted patrols after merging the ladder change and rebuilding three conflicted indexes.
+- **Left open** · Two missing views, bollard collision, small rest gap and planter overlap. Prior global capture absent from this worktree. The historical register remains stale.
+
+### 28 December 2026 · Clean white paint on walls and ceilings (all areas)
+- **Asked for:** Dave's standing rule that walls stay clean and white, as in the photos.
+- **Evidence:** IMG_2203, 2520, 3163 and 3165 show clean white tunnel, gate and garden walls. IMG_3170 shows the soil line on the curved planter, which stays.
+- **Built:** the scuff is removed from `paintedWhite()`; #714. #517 had cleaned `stucco()` only.
+- **Verifier:** one round, approved. It found no stain left on white walls or ceilings, and the photographed step wear is kept.
+- **Checks:** the full 120-picture North Pool set, plus GitHub's checks. Not checked: a real phone or graphics card, High quality, moving cameras.
+- **Went wrong:** #707 and #712 merged while the checks ran, so the generated files conflicted and the checks had to run again.
+- **Left open:** white glints on the right-hand garden wall at midday (H10), pale close pier in Performance (H6pilot), and angular pool-edge corners in the ladder close-ups (`eastTreads`). All three were there before.
+
 ### 28 December 2026 · Coordinator restart after #709
 
 - **TLDR** · [#712](https://github.com/daveyboyc/villacana-venture/pull/712) links the [dashboard](COORDINATOR.md) and a short prompt from the repo entry points. No scene changes.
