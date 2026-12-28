@@ -1,0 +1,92 @@
+{
+ "url": "http://localhost:4645/afterlight?cam=L3&pose=-120.92000,216.71000,58.00000,-12.00000&t=midday&q=performance&autostart=1",
+ "target": null,
+ "browser": "156.0.8078.79",
+ "errors": [],
+ "start": {
+  "frame": 4,
+  "x": -120.92,
+  "z": 216.71,
+  "region": "coast",
+  "moving": false,
+  "walkable": true,
+  "y": 0.44809,
+  "support": 0.44809,
+  "mesh": "dali-ramp"
+ },
+ "camera": [
+  -120.92,
+  2.0685942301771174,
+  216.71
+ ],
+ "fov": 62,
+ "yaw": 58,
+ "runs": {
+  "north": [
+   {
+    "open": false,
+    "from": [
+     -128.04,
+     101.3
+    ],
+    "count": 335,
+    "to": [
+     -110.64,
+     129.76
+    ]
+   }
+  ],
+  "offset": [
+   {
+    "open": false,
+    "from": [
+     -110.64,
+     129.76
+    ],
+    "count": 52,
+    "to": [
+     -114.93,
+     132.39
+    ]
+   }
+  ],
+  "south": [
+   {
+    "open": false,
+    "from": [
+     -114.93,
+     132.39
+    ],
+    "count": 414,
+    "to": [
+     -94.47856,
+     168.21974
+    ]
+   },
+   {
+    "open": true,
+    "from": [
+     -94.42904,
+     168.30649
+    ],
+    "count": 3,
+    "to": [
+     -94.33,
+     168.48
+    ]
+   }
+  ]
+ },
+ "coast": {
+  "meshes": 1,
+  "samples": 417,
+  "hits": 416,
+  "walkableHits": 2,
+  "maxAbsDelta": 0.03301
+ },
+ "bundle": [
+  "http://localhost:4645/@vite/client",
+  "http://localhost:4645/old-page.js",
+  "http://localhost:4645/src/pilot/main.ts"
+ ]
+}
