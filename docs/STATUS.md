@@ -39,6 +39,8 @@ The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brin
 
 - [#594 · Coverage inputs after #593](reviews/coverage-594/README.md) — The refreshed inventory, travel and view reports apply to the runtime at 4c5d650c. Earlier area captures remain historical evidence.
 
+- [#561 · Picasso and car park](coverage/areas/picasso/README.md) — The player can cross the lowered entry barrier. The upper stair rises about 19 cm above the player’s supporting surface, and part of the service footway is inaccessible.
+
 ## Being worked on
 
 | Piece | Area | Where | State |
