@@ -11,11 +11,11 @@ import garden from "../../../data/cervantes_garden_door.json";
 import beds from "../../../data/elena_south_beds.json";
 import courtyard from "../../../data/middle_pool_north.json";
 import middle from "../../../data/middle_pool.json";
-import { frameFrom, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
+import { frameFrom, lerp, smooth, toLocal, toWorld, type Frame, type P2 } from "../util/geom";
 import { MeshBuilder } from "../util/mesh";
 import type { Architecture, Builders } from "./architecture";
 import type { Mats } from "./materials";
-import { EVA, SOUTH, SIDE_STAIR, RAMP, RISE, RUN } from "./site";
+import { EVA, SOUTH, SOUTH_LANE, SIDE_STAIR, RAMP, RISE, RUN } from "./site";
 
 export const lawns = divisions.regions.filter(r => r.kind === "lawn").map(r => r.ring as P2[]);
 const west = "elena-south-lawn-west-wall";
@@ -39,23 +39,25 @@ function edging(b: MeshBuilder, pts: number[][], width: number, height: number) 
 // IMG_2262/2263/2342. Sweep one whitewashed section around each return.
 // A tangent arc leaves the straight runs on the traced axes. The inside
 // radius stays positive so adjacent sections never cross.
-function lawnRim(b: MeshBuilder, points: number[][], width: number, height: number, closed = false, incline = false, minHeight?: number) {
+function lawnRim(b: MeshBuilder, points: number[][], width: number, height: number, closed = false, incline = false, minHeight?: number, join?: P2) {
   const half = width / 2, roll = Math.min(0.020, half * 0.68);
   const path = points.map(([x,z]) => new THREE.Vector2(x,z));
   const rings: number[][] = [];
-  const section = (p: THREE.Vector2, t: THREE.Vector2, rise = 0) => {
+  const section = (p: THREE.Vector2, t: THREE.Vector2, rise = 0, blend = 0) => {
+    const extent = lerp(half,.06,blend);
+    const curve = lerp(roll,.001,blend);
     const ring: number[] = [];
     if (minHeight !== undefined) rise = Math.max(rise, minHeight - height);
     const vertex = (offset: number, y: number, side: number, up: number) =>
       ring.push(b.vertex([p.x-t.y*offset,y>0 ? y+rise : 0,p.y+t.x*offset],[-t.y*side,up,t.x*side],offset,y));
-    vertex(-half,0,-1,0);
+    vertex(-extent,0,-1,0);
     for (const side of [-1,1]) {
       for (let i=0;i<=5;i++) {
         const a = (side < 0 ? i : 5-i)*Math.PI/10;
-        vertex(side*(half-roll+roll*Math.cos(a)),height-roll+roll*Math.sin(a),side*Math.cos(a),Math.sin(a));
+        vertex(side*(extent-curve+curve*Math.cos(a)),height-curve+curve*Math.sin(a),side*Math.cos(a),Math.sin(a));
       }
     }
-    vertex(half,0,1,0);
+    vertex(extent,0,1,0);
     rings.push(ring);
   };
   const n = path.length;
@@ -89,6 +91,18 @@ function lawnRim(b: MeshBuilder, points: number[][], width: number, height: numb
       section(at,new THREE.Vector2(Math.cos(incoming.angle()+a),Math.sin(incoming.angle()+a)),rise);
     }
   });
+  if (join) {
+    // Ease out to the 12 cm × 20 cm painted kerb. Keep each cross-section
+    // across the lane so the walking side never overshoots the tile edge.
+    const end = new THREE.Vector2(...join);
+    const start = path[n-1], t = start.clone().sub(path[n-2]).normalize();
+    const run = end.clone().sub(start).dot(t);
+    const shift = end.clone().sub(start).addScaledVector(t,-run);
+    for (let i=1;i<=12;i++) {
+      const f=i/12, w=smooth(0,1,f);
+      section(start.clone().addScaledVector(t,run*f).addScaledVector(shift,w),t,(.20-height)*w,w);
+    }
+  }
   if (closed) rings.push(rings[0]);
   for (let k=1;k<rings.length;k++) {
     const a = rings[k-1], c = rings[k];
@@ -98,7 +112,9 @@ function lawnRim(b: MeshBuilder, points: number[][], width: number, height: numb
     }
   }
   if (!closed) {
-    for (const end of [rings[0].slice().reverse(),rings[rings.length-1]]) {
+    const caps = [rings[0].slice().reverse()];
+    if (!join) caps.push(rings[rings.length-1]);
+    for (const end of caps) {
       const cap = end.map(i => b.pos.slice(i*3,i*3+3) as [number,number,number]);
       const normal = new THREE.Vector3().subVectors(new THREE.Vector3(...cap[1]),new THREE.Vector3(...cap[0]))
         .cross(new THREE.Vector3().subVectors(new THREE.Vector3(...cap[cap.length-1]),new THREE.Vector3(...cap[0]))).normalize();
@@ -167,7 +183,21 @@ export function buildSouth(B: Builders, M: Mats, group: THREE.Group, signs: Arch
   }
   const spur = divisions.regions.find(r=>r.id === "cervantes-lawn-door-path")!;
   B.terra.horizontal(spur.ring as P2[],0.006);
-  for (const b of beds.planters) lawnRim(rim,b.ring,b.wall,b.height,true);
+  for (const b of beds.planters) {
+    if (b.id !== "elena-south-east-bed-house") {
+      lawnRim(rim,b.ring,b.wall,b.height,true);
+      continue;
+    }
+    // IMG_2330/2358. The hedge follows the lane. Its last 70 cm are
+    // provisional under the foliage. Keep the end wall at its traced
+    // station and bury its tip inside the continuous lane-facing rim.
+    const lane = frame(SOUTH_LANE.pts[0],SOUTH_LANE.pts[1]);
+    const offset = -(SOUTH_LANE.hw+.06);
+    const join = toWorld(lane,9.90,offset); // first 30 cm cell after the traced bed
+    const points = [toWorld(lane,b.s[1],offset), b.ring[2], b.ring[3], b.ring[0],
+      toWorld(lane,9.20,b.o[0])];
+    lawnRim(rim,points,b.wall,b.height,false,false,undefined,join);
+  }
   // IMG_2327/2540. Sweep one rolled face past the drain. The level
   // planter meets the rising rim 0.95 m uphill, then turns at the stair.
   const door=frameFrom(garden.origin as P2,garden.along as P2);
