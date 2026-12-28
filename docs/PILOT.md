@@ -139,3 +139,16 @@ Use the same 13 landscape poses in each preset and the 15 portrait poses above a
 - Compare the raised cream lip and darker return at H17 and ladderEast with IMG_2204 and IMG_2205. The crest above +16 mm, damp shading from −13 to +12 mm and thin deck-side joint are provisional finishes on the existing profile. The mosaic and water heights stay fixed. The North Pool uses a separate material from the Middle Pool.
 - Check deckLow against IMG_3169 and IMG_2205 for fine green tips interspersed with pale dry grass. The crossed patterns have provisional spacing of roughly 4–9 mm. Check for streaks and distance shimmer. Keep the curved paving clear.
 - Compare H10floor and H10 with IMG_2974 and IMG_3171/3172. The clay grid retains its 420 mm pitch and nominal 22 mm joints. Mortar extending up to 5 mm into worn corners and grey deposits near the lips are provisional. Check the approach from H6 for continuous joints.
+
+### North Pool reflections and submerged ladders
+
+Use the same cameras as the ground contact review. Compare H8 and H17 with IMG_2204/2205 for pale facades, dark planting and ripple breakup. The reflection outside the screen is an estimate. It uses the direction of the northern frontage in `data/north_pool_frontages.json`, a provisional 13 m enclosure half-width and a roof transition at 5.6–7.3 m. Balanced adds screen-space reflections. Performance uses the same local estimate. Neither the photos nor the model calibrate golden-hour brightness, wind or wave timing.
+
+Six crossing waves drive reflection and refraction together. Their amplitudes of 0.36–3.8 mm and wavelengths of 0.16–1.12 m are provisional. The existing opaque material shades the submerged steel where a refracted ray meets the fitted shafts or treads. The anchor pairs come from o2 and o3 via `north.ladders`. Compare against `poolKit.ts` and the ladder model for the 22 mm shaft radius and the three tread centres 60, 320 and 580 mm beneath the surface. The straight shaft approximation, submerged positions and steel appearance are provisional. There is no change to the actual ladder geometry, water plane, basin outline or collision.
+
+Set `WATER_SWEEP=1` to append four east ladder samples per light from the existing ladderEast position, yaw 272°, pitch −52°, eye height 0.88 m. Check the water entry of both rails and the three treads at 5.0, 5.5, 6.0 and 6.5 seconds. The first frame resets exposure. The next three preserve it. These are sparse samples and do not measure sustained frame rate or continuous shimmer.
+
+```sh
+PATIO=1 FOLIAGE_STATS=1 WATER_SWEEP=1 QUALITY=balanced TIMES=midday,golden \
+  VIEWS=ladderEast node scripts/pilot_H1.cjs /tmp/pool-water-balanced
+```
