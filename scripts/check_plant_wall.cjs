@@ -253,7 +253,7 @@ async function run(region, density = 0.5) {
     process.exitCode = 1;
   }
 }
-function blocked(region, { name, wall, at: [x, , z] }) {
+function blocked(region, { name, wall, at: [x, y, z] }) {
   if (region === "jorge")
     return (
       (name === "clipped-hedge-leaves-small" &&
@@ -270,8 +270,9 @@ function blocked(region, { name, wall, at: [x, , z] }) {
   if (region === "elena")
     return (
       ((name === "W2-leaves" || name === "W2-earth") && wall === "MP1-west-walls") ||
-      (name === "W1-garden" && ["W1-stucco", "painted"].includes(wall)) ||
-      (name === "soil-mounds" && wall === "painted" && x >= -170 && x <= -164 && z >= 64 && z <= 69)
+      (name === "W1-garden" && y < 3 && ["W1-stucco", "painted"].includes(wall)) ||
+      (["leaves", "blades", "soil-mounds", "foliage-cores"].includes(name) &&
+        wall === "painted" && x >= -170 && x <= -164 && z >= 64 && z <= 69)
     );
   return false;
 }
