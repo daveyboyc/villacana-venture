@@ -5,11 +5,17 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 28 December 2026. The coordinator is not scheduled yet.
 
+## Silvia across Patricia · #644
+
+[Approach diagnostics](reviews/silvia-644/README.md) · [Aerial and placement review](reviews/silvia-644/placement/README.md) · [#719](https://github.com/daveyboyc/villacana-venture/pull/719) · [Live follow-up](https://github.com/daveyboyc/villacana-venture/issues/644)
+
+**Construction on hold.** The 5.032 m offset is mapped. Neither turn has the measured placement and access evidence needed to open the route to Jorge. Keep the MP2 courses, grilles and private threshold. Preserve the separate Jorge branch. Recheck [the requests](#for-dave) and the existing `jorge-silvia-junction` request before any geometry edits.
+
 ## Dalí sea gate · #675
 
 [Gate views and checks](reviews/gate-675/README.md) · [PR #717](https://github.com/daveyboyc/villacana-venture/pull/717) · [Deployment and live replay](https://github.com/daveyboyc/villacana-venture/issues/675)
 
-Removed the transfer through the closed leaf. Keep both approaches, mesh restriction and the gravel to pink paving return. No change to Base, placement estimates or finish. Keep the original audit as the pre-repair record. Public confirmation follows the merge on #675.
+Removed the transfer through the closed leaf. Keep both approaches, mesh restriction and the gravel to pink paving return. No change to Base, placement estimates or finish. Keep the original audit as the pre-repair record. [Public replay passed on b301616](https://github.com/daveyboyc/villacana-venture/issues/675#issuecomment-8166428682).
 
 ## Picasso entry · #661
 
@@ -158,9 +164,9 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 | 7 | `2026-12-26T11-32-00Z_elena-north_5o2l` | Plant through the entrance wall | #697 · Recheck both jambs and the first step against the older preview and IMG_2459. |
 | 8 | `2026-12-27T09-36-30Z_elena-south_iwcw` | Planting outside the container | #698 · Check the narrow kerb strip and nearby beds from both saved angles. |
 | 9 | `2026-12-28T12-57-44Z_cervantes_ku63` | Mounds crossing the kerb | #699 · The Cervantes label is the nearest anchor. The camera faces the same Elena south bed as #698. |
-| 10 | `2026-12-28T23-06-19Z_elena-north_3313` | Why the gap here? | #721 · [Planter return at the north steps](reviews/elena-721/README.md) · #724. The short return is provisional. |
-| 11 | `2026-12-28T23-07-00Z_elena-south_j5q0` | Missing tunnel entrance | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) · [Saved camera and survey](reviews/elena-722/README.md) in [#726](https://github.com/daveyboyc/villacana-venture/pull/726). A generated wall fills the likely Elena 25 bay. Keep open pending survey and repair under #147. |
-| 12 | `2026-12-28T23-07-29Z_elena-south_exqv` | Stone paving crosses terracotta | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) · MP1 patios at the north gate, near H15. Coordinate with #615 and #713. |
+| 10 | [2026-12-28T23-06-19Z_elena-north_3313](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-153.792,36.532,170.62,-24.85) | Why the gap here ? | [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · [Planter return at the north steps](reviews/elena-721/README.md) merged in #724. The short return is provisional. |
+| 11 | [2026-12-28T23-07-00Z_elena-south_j5q0](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-145.313,72.647,48.33,-12.20) | Tunnel entrance is missing here | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) open · [Survey and independent replay](reviews/elena-722/README.md) in #726. A generated wall fills the likely entrance bay. #147 needs both street and courtyard views before a repair. |
+| 12 | [2026-12-28T23-07-29Z_elena-south_exqv](https://daveyboyc.github.io/villacana-venture/afterlight?cam=X3C&pose=-139.261,80.392,161.64,-25.40) | Needs fixing | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) open · The highlighted stone triangle overlaps the terracotta margin at Middle Pool. Keep with #615 and the third review of #713. |
 
 ## Known shortfalls in live Afterlight areas
 
@@ -209,6 +215,8 @@ new branch from `main` rather than merging the old one, check it against the pho
 ## For Dave
 
 - [Calle Elena 25](reviews/elena-722/README.md) · From about eight metres back, include both arch feet, adjacent doors and a tile of known width. Repeat a metre to one side. Where permitted, photograph the gate from the far arch and turn back towards the lane. These are the outstanding `elena-25-from-lane` and `elena-25-far-end` views.
+- **Silvia turns at Patricia** (`silvia-patricia-corners`). Please stand at each turn and photograph the other, with overlapping views of the covers, wall returns and drain. Include the 2–20 and 22–44 plaques, flights, a measured tile width and both paving edges in connecting views.
+- **South fork** (`silvia-south-fork`). Follow the public paving in both directions between Patricia and Jorge. Show both branches at the green mesh, gate leaves, notices and any steps. Include the view along Jorge from the junction. Who may pass the gate, and when?
 
 - North Pool gate hedge #692 needs two knee-height photographs. From the path, include the soil, first forks and curved white lip. Repeat from the stair looking along the same stems.
 

@@ -1,0 +1,685 @@
+{
+ "url": "http://localhost:4644/afterlight?cam=MP2R&pose=-113.34448,126.29344,148.55904,-12.00000&t=midday&q=performance&autostart=1",
+ "target": [
+  -111.06499683304045,
+  130.02182793315413
+ ],
+ "browser": "156.0.8078.79",
+ "errors": [],
+ "start": {
+  "frame": 5,
+  "x": -113.34448,
+  "z": 126.29344,
+  "region": "elena",
+  "moving": false,
+  "walkable": true,
+  "y": 0,
+  "support": 0,
+  "mesh": "ground"
+ },
+ "camera": [
+  -113.34448,
+  1.6210406424873687,
+  126.29344
+ ],
+ "fov": 62,
+ "yaw": 148.55904,
+ "runs": {
+  "north": [
+   {
+    "open": true,
+    "from": [
+     -128.04,
+     101.3
+    ],
+    "count": 326,
+    "to": [
+     -111.10886,
+     128.99311
+    ]
+   },
+   {
+    "open": false,
+    "from": [
+     -111.05677,
+     129.07832
+    ],
+    "count": 9,
+    "to": [
+     -110.64,
+     129.76
+    ]
+   }
+  ],
+  "offset": [
+   {
+    "open": false,
+    "from": [
+     -110.64,
+     129.76
+    ],
+    "count": 52,
+    "to": [
+     -114.93,
+     132.39
+    ]
+   }
+  ],
+  "south": [
+   {
+    "open": false,
+    "from": [
+     -114.93,
+     132.39
+    ],
+    "count": 417,
+    "to": [
+     -94.33,
+     168.48
+    ]
+   }
+  ]
+ },
+ "bundle": [
+  "http://localhost:4644/@vite/client",
+  "http://localhost:4644/old-page.js",
+  "http://localhost:4644/src/pilot/main.ts"
+ ],
+ "out": {
+  "trace": [
+   {
+    "frame": 7,
+    "x": -113.34448,
+    "z": 126.29344,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 8,
+    "x": -113.34234,
+    "z": 126.29694,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 9,
+    "x": -113.26182,
+    "z": 126.42864,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 10,
+    "x": -113.16099,
+    "z": 126.59357,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 11,
+    "x": -113.05406,
+    "z": 126.76846,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 12,
+    "x": -112.9453,
+    "z": 126.94635,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 13,
+    "x": -112.836,
+    "z": 127.12513,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 14,
+    "x": -112.72653,
+    "z": 127.30418,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 15,
+    "x": -112.61701,
+    "z": 127.48331,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 16,
+    "x": -112.50748,
+    "z": 127.66247,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 17,
+    "x": -112.39794,
+    "z": 127.84164,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 18,
+    "x": -112.2884,
+    "z": 128.0208,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 19,
+    "x": -112.25192,
+    "z": 128.08046,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 20,
+    "x": -112.14238,
+    "z": 128.25963,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 21,
+    "x": -112.03284,
+    "z": 128.4388,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 22,
+    "x": -111.9233,
+    "z": 128.61797,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 23,
+    "x": -111.81376,
+    "z": 128.79713,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 24,
+    "x": -111.70422,
+    "z": 128.9763,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 25,
+    "x": -111.59468,
+    "z": 129.15547,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 26,
+    "x": -111.48514,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 27,
+    "x": -111.47784,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 28,
+    "x": -111.47784,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 29,
+    "x": -111.47784,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 30,
+    "x": -111.47784,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 31,
+    "x": -111.47784,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 32,
+    "x": -111.47784,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 33,
+    "x": -111.47784,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 34,
+    "x": -111.47784,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 35,
+    "x": -111.47784,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 36,
+    "x": -111.47784,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 37,
+    "x": -111.47784,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 38,
+    "x": -111.47784,
+    "z": 129.21519,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   }
+  ],
+  "reason": "stalled",
+  "code": "KeyW",
+  "activeFrames": 31
+ },
+ "back": {
+  "trace": [
+   {
+    "frame": 42,
+    "x": -111.47749,
+    "z": 129.21576,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 43,
+    "x": -111.55417,
+    "z": 129.09034,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 44,
+    "x": -111.65385,
+    "z": 128.9273,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 45,
+    "x": -111.76043,
+    "z": 128.75297,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 46,
+    "x": -111.86909,
+    "z": 128.57525,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 47,
+    "x": -111.97836,
+    "z": 128.39652,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 48,
+    "x": -112.08771,
+    "z": 128.21766,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 49,
+    "x": -112.19723,
+    "z": 128.03853,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 50,
+    "x": -112.30676,
+    "z": 127.85938,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 51,
+    "x": -112.4163,
+    "z": 127.68021,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 52,
+    "x": -112.52584,
+    "z": 127.50105,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 53,
+    "x": -112.63538,
+    "z": 127.32188,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 54,
+    "x": -112.74492,
+    "z": 127.14271,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 55,
+    "x": -112.85446,
+    "z": 126.96355,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 56,
+    "x": -112.964,
+    "z": 126.78438,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 57,
+    "x": -113.07354,
+    "z": 126.60521,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 58,
+    "x": -113.18308,
+    "z": 126.42604,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 59,
+    "x": -113.29262,
+    "z": 126.24688,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 60,
+    "x": -113.30357,
+    "z": 126.22896,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 61,
+    "x": -113.30467,
+    "z": 126.22717,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   },
+   {
+    "frame": 62,
+    "x": -113.30478,
+    "z": 126.22699,
+    "region": "elena",
+    "moving": false,
+    "walkable": true,
+    "y": 0,
+    "support": 0,
+    "mesh": "ground"
+   }
+  ],
+  "reason": "arrived",
+  "code": "KeyS",
+  "activeFrames": 17
+ }
+}

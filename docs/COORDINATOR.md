@@ -2,7 +2,7 @@
 
 [Play Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight) · [Access map](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=access#seaward-lanes) · [Finish map](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=finish#elena) · [Start a new session](START_HERE.md#paste-into-a-fresh-codex-session)
 
-**28 December 2026 · 23:39 UTC.** [The north planter return](https://github.com/daveyboyc/villacana-venture/actions/runs/52409731990) was published at `cc02023`. [Check its camera replay](https://github.com/daveyboyc/villacana-venture/issues/721). Three new notes bring the inbox to twelve. [Elena 25](#calle-elena-25) has a likely entrance location, but the wall remains. Main Pool still needs the two views below. Check the live claims before starting the next survey.
+**28 December 2026 · 23:49 UTC.** [The north planter return](https://github.com/daveyboyc/villacana-venture/actions/runs/52409731990) went live at `cc02023`. [Check its camera replay](https://github.com/daveyboyc/villacana-venture/issues/721). The [Silvia survey](reviews/silvia-644/README.md) merged in #719. The crossing remains unresolved. [Elena 25](#calle-elena-25) has a likely entrance location, but the wall remains. Main Pool still needs the two views below. Check the live claims before starting the next survey.
 
 **Check live changes** · [Open claims and drafts][claims] · [Open photo notes][notes] · [Upload inbox][inbox] · [Latest deployments][deploy] · [Resort tracker #549][tracker]
 
@@ -21,11 +21,17 @@
 
 The camera faces a garden wall with pink flowers. The registry recess lines up with a courtyard edge about 8.18 m behind it. The photographs show a signed arch but leave both ends unregistered. Keep [#722](https://github.com/daveyboyc/villacana-venture/issues/722) open with [#147](https://github.com/daveyboyc/villacana-venture/issues/147). Get two overlapping street views that include both arch feet and neighbouring doors, plus a reverse from the far arch where permitted. Visitors can still follow the lane towards Middle Pool. This survey grants no access through the building.
 
+## Silvia across Patricia · #644
+
+[Middle Pool approach](https://daveyboyc.github.io/villacana-venture/afterlight?cam=MP2R&pose=-113.34448,126.29344,148.56,-12&autostart=1) · [Jorge approach](https://daveyboyc.github.io/villacana-venture/afterlight?cam=J2&pose=-94.32664,168.48471,-30.07184,-12&autostart=1) · [Measurements and traces](reviews/silvia-644/README.md) · [Issue and delivery record](https://github.com/daveyboyc/villacana-venture/issues/644)
+
+**No through route yet.** The two mapped turns are 5.03 m apart along Patricia. From Middle Pool, walking stops about 0.90 m before the first turn. From Jorge, the branch reaches about 4.75 m. The private MP2 step stays closed. [#719](https://github.com/daveyboyc/villacana-venture/pull/719) covers diagnosis and requests only. Use [For Dave](STATUS.md#for-dave) for the missing views and check the issue before restarting construction.
+
 ## Dalí sea gate · #675
 
 [Inside](https://daveyboyc.github.io/villacana-venture/afterlight?cam=P2&pose=-122.60561,232.18811,-115.89365,-12&autostart=1) · [Outside](https://daveyboyc.github.io/villacana-venture/afterlight?cam=P2&pose=-125.39439,233.54189,64.10635,-12&autostart=1) · [Independent comparison](reviews/gate-675/README.md) · [Delivery record](https://github.com/daveyboyc/villacana-venture/issues/675)
 
-Hold forward until the leaf stops you, then back away. Both approaches remain available. Keep the gate closed until access is confirmed. Keyboard and emulated touch both stopped and returned on [the live build at b301616](https://github.com/daveyboyc/villacana-venture/issues/675).
+Hold forward until the leaf stops you, then back away. Both approaches remain available. Keep the gate closed until access is confirmed. [Live replay on b301616](https://github.com/daveyboyc/villacana-venture/issues/675#issuecomment-8166428682) passed on keyboard and emulated touch from both sides.
 
 ## Photo notes
 
@@ -46,12 +52,11 @@ The [intake job](https://github.com/daveyboyc/villacana-venture/actions/workflow
 | PR and branch | Scope | Resume or hold |
 | --- | --- | --- |
 | [#694](https://github.com/daveyboyc/villacana-venture/pull/694) · `codex/main-deck` | Main and toddler pools · #569 | **Parked** after two rejected reviews. The paving join shows grass and P2M is disconnected. Obtain the two views below before retrying. |
-| [#713](https://github.com/daveyboyc/villacana-venture/pull/713) · `coverage/issue-615` | Middle Pool stone circuit · #615 | Round three in review. Check the north paving note separately from the south and east circuit. |
-| [#715](https://github.com/daveyboyc/villacana-venture/pull/715) · `claude/north-pool-east-southwest-1798492935` | North Pool NP2 east fronts and south-west patio | Parked after two rejections. The last changes still need independent review. |
-| [#719](https://github.com/daveyboyc/villacana-venture/pull/719) · `coverage/issue-644` | Silvia across Patricia | Evidence only. The crossing awaits the corner and fork views. |
-| [#720](https://github.com/daveyboyc/villacana-venture/pull/720) · `coverage/issue-652` | Alberto turn at Cervantes | Verify both edges before changing the turn. |
-| [#725](https://github.com/daveyboyc/villacana-venture/pull/725) · `claude/youthful-dijkstra-yioq8z` | Dalí ramp foot · #674 | Coordinate L3 and P2 support with this owner. |
-| [#727](https://github.com/daveyboyc/villacana-venture/pull/727) · `claude/height-approval` | Height evidence checks | Follow current main for approval rules. |
+| [#713](https://github.com/daveyboyc/villacana-venture/pull/713) · `coverage/issue-615` | Middle Pool stone circuit · #615 | Third review under way. Recheck the bin, hedge ends, soil, south kerb and #723 at its saved camera. |
+| [#715](https://github.com/daveyboyc/villacana-venture/pull/715) · `claude/north-pool-east-southwest-1798492935` | North Pool east house fronts and south-west walled patio · #451 | **Parked** after two reviews. Read the NP2 checkpoint before revisiting the fronts or shared architecture and foliage. |
+| [#720](https://github.com/daveyboyc/villacana-venture/pull/720) · `coverage/issue-652` | Alberto at Cervantes · #652 | Reserved for the E1 turn. Regenerate the shared request outputs after #719. |
+| [#725](https://github.com/daveyboyc/villacana-venture/pull/725) · `claude/youthful-dijkstra-yioq8z` | #674 · L3 ramp foot | Reserved for the Dalí and South Pool join. |
+| [#727](https://github.com/daveyboyc/villacana-venture/pull/727) · `claude/height-approval` | Measured heights | Draft tooling does not change the current placement rules. |
 | [#696](https://github.com/daveyboyc/villacana-venture/pull/696) · `codex/review-modes` | Clay and Material views, shared builders and proposed workflow | Check for new instructions on main after integration. Draft instructions do not govern other sessions. |
 
 **Photos that would unblock Main Pool.** From the bottom of Enrique’s steps, include the last tread, parapets, mat, ring, nearest ladder, coping and lawn kerb. Take the reverse view beside the ladder with the ring and kerb corner visible. Include a tile or mat width for scale. See the [parked checkpoint](https://github.com/daveyboyc/villacana-venture/pull/694) and [photo requests](../data/photo_requests.json).
@@ -59,10 +64,11 @@ The [intake job](https://github.com/daveyboyc/villacana-venture/actions/workflow
 ## What to do next
 
 1. Resume any unfinished claim owned by this coordinator. Check new uploads and [notes][notes] against their saved cameras and route them to the area owner.
-2. Follow the [repair order](coverage/whole-resort/repairs.md). The lowered Picasso arm and closed Dalí gate have shipped. Main Pool #569 holds #611, #572, #641 and #631. Check the evidence owners above before changing either crossing.
-3. Check [#627](https://github.com/daveyboyc/villacana-venture/issues/627) next for a survey of the two North Pool patio openings. Coordinate NP1 with #451 and the north steps review. Keep access unchanged pending #569 and independent evidence. If that overlaps, check [#645](https://github.com/daveyboyc/villacana-venture/issues/645) for the lower Guillermo bend.
+2. Recheck the [repair order](coverage/whole-resort/repairs.md). The 13-area audit and [gap register #568](coverage/whole-resort/README.md) are published. #569 is parked. [Picasso #710](reviews/picasso-661/README.md) and [white paint #714](reviews/white-paint-714/README.md) merged. See [#661](https://github.com/daveyboyc/villacana-venture/issues/661) for the Picasso delivery record. Keep #675 closed to travel pending evidence of permission, operation from both sides, the latch, sill and promenade reverse.
+3. Revisit #644 when the requested evidence arrives. [#611](https://github.com/daveyboyc/villacana-venture/issues/611), #572, #641 and #631 wait on #569. Alberto #652 is reserved under #720. The L3 foot #674 is reserved under #725. Recheck the note owners before taking the next unclaimed evidence task, [#627](https://github.com/daveyboyc/villacana-venture/issues/627), with the North Pool owner. Leave access unchanged pending #569 and review.
+4. Check [#627](https://github.com/daveyboyc/villacana-venture/issues/627) next for a survey of the two North Pool patio openings. Coordinate NP1 with #451 and the north steps review. Keep access unchanged pending #569 and independent evidence. If that overlaps, check [#645](https://github.com/daveyboyc/villacana-venture/issues/645) for the lower Guillermo bend.
 
-**What patrol passes mean.** [The main walks at 523ffb5](https://github.com/daveyboyc/villacana-venture/actions/runs/52401414930) passed. [The Dalí replay](reviews/gate-675/README.md) covered ten directional crossings, two closed-gate returns and 116,369 grid points without the gate shortcut. P2E is excluded behind the private Guillermo gate. The [register](coverage/whole-resort/README.md) still records continuity defects in all ten directions at five joins. Passing a walk does not certify seamless travel, public access, every imported asset or physical phone performance.
+**What patrol passes mean.** [The 523ffb5 patrol](https://github.com/daveyboyc/villacana-venture/actions/runs/52401414930) covered ten directional crossings, two closed-gate returns and 116,309 grid points without the gate shortcut. P2E is excluded behind the private Guillermo gate. The [register](coverage/whole-resort/README.md) still records continuity defects in all ten directions at five joins. Passing a walk does not certify seamless travel, public access, every imported asset or physical phone performance.
 
 ## Keep this page useful
 
