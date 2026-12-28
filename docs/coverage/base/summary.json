@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "revision": "6a0ca7f93655da9788e2e11f97ba0d8120e938a1",
-  "base": "4c5d650c6a55cf1f94bd3251865eaea4d2947696",
-  "inputDigest": "54ada24f2805a8c4e4b607a389329040b94dfe58253f69dc898d7f363073f982",
-  "timestamp": "2026-12-28T10:26:05.694Z",
+  "revision": "a3943f8c97dbbb294888bf296b571fbec31c318e",
+  "base": "398e71d0dbf7aef10d51ef4169989a81345e7364",
+  "inputDigest": "5198820046468d8416d0b83561ca1fcb541aad83aec5c03087d40377369c2064",
+  "timestamp": "2026-12-28T13:43:57.316Z",
   "camera": "Inspect overview",
   "datum": "Base world metres, +X east, +Z south",
   "namedRecords": 1385,
@@ -11,10 +11,10 @@
   "registry": 234,
   "graph": 795,
   "props": 97,
-  "components": 16804,
+  "components": 16808,
   "modes": {
     "layout": 7183,
-    "details": 1008360
+    "details": 1008364
   },
   "counts": {
     "unmatched-authored": 810,
@@ -24,7 +24,7 @@
     "duplicate-instance": 6,
     "unmatched-source": 352,
     "review-exclusion": 5,
-    "unmatched-component": 9804
+    "unmatched-component": 9808
   },
   "controls": [
     {
