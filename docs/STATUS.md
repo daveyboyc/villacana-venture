@@ -17,6 +17,8 @@ The [entrance step comparison](reviews/north-pool-step-edges/README.md) records 
 
 The [North Pool foliage review](reviews/north-mobile-607/README.md) tracks Performance rendering and the [#608 checkpoint](https://github.com/daveyboyc/villacana-venture/pull/608).
 
+The [gate hedge review](reviews/north-688/README.md) covers recessed leaf shading, tighter mobile culling and the unresolved eastern shower foot. [#626](https://github.com/daveyboyc/villacana-venture/issues/626) needs the existing lateral photo pair before a placement change.
+
 ## Whole-resort coverage
 
 **The 13 inventories are reconciled. Public exploration is incomplete.** [Register #568](coverage/whole-resort/README.md) · [85 repair scopes](coverage/whole-resort/repairs.md) · [Device budgets](coverage/whole-resort/devices.md). All ten tested public directions show defects. Keep 218 unknown access records and 11 unplaced tunnels open. Next prove the shared reader at the Main and toddler basins under #569. Keep the Barraka hold.
