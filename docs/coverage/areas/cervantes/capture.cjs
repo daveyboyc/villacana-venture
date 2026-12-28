@@ -245,7 +245,7 @@ async function main(){
     assert.equal(byId('alberto').back.status,'reached')
     assert.equal(byId('thuja').forward.status,'stopped','planter must stay solid')
     assert.equal(byId('walk:path-tunnel:miguel-source').forward.status,'unplaced')
-    assert(views.touch.legs[0][2]<18.56&&views.touch.legs[1][2]>18.88)
+    assert(views.touch?.legs?.[0] && views.touch.legs[0][2]<18.56&&views.touch.legs[1][2]>18.88)
     return
   }
   if(!process.env.CERVANTES_OUTPUT) throw Error('Set CERVANTES_OUTPUT to a scratch directory')

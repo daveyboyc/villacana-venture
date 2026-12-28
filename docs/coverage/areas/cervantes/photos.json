@@ -917,7 +917,7 @@
       "basis": "pin and reviewed looksAt"
     },
     "viewpoint": "ground",
-    "visible": "Pendant above patterned passage"
+    "visible": "Pendant, patterned passage and far gate, plaque appears to begin 10"
   },
   {
     "number": 47,
@@ -937,7 +937,7 @@
       "basis": "pin and reviewed looksAt"
     },
     "viewpoint": "ground",
-    "visible": "Double door behind shaded plant"
+    "visible": "Far gate, double door and number partly hidden by plant"
   },
   {
     "number": 48,
@@ -977,7 +977,7 @@
       "basis": "pin and reviewed looksAt"
     },
     "viewpoint": "ground",
-    "visible": "Potted shrub below name tiles"
+    "visible": "CALLE MIGUEL 1 19 above pots under arch"
   },
   {
     "number": 50,
