@@ -40,7 +40,7 @@ Review the resulting images, actual camera positions and path samples before rep
 
 ## Combined report and travel
 
-D rejected the capture on `39e6ade3` from `4c5d650c`. The current manifest did not recognise the new Base inventory and both walk and view evidence are stale. The attached `inventory.json` preserves the invalid D output in `combinedReport` for investigation only. Re-run after #594 before submitting any decision. The preliminary list contains 2,019 rows, including 88 authored records, 120 features, 1,810 components and one destination. Access for `walk:pool-surround:north` remains unknown. There are no D edge rows for this area. This is a limitation of the catalogue. None of these counts qualifies as an approved coverage fraction.
+The original capture on `39e6ade3` failed dependency checks after #593. [The #594 refresh](../../../reviews/coverage-594/README.md) restored valid Base, walk and camera inputs. The [updated inventory](inventory.json) uses a valid D run at `406c8a5c` on production `5ee89cff` with the 16,804-component Base capture. It has 1,551 open findings, no exclusions and zero of 120 features signed off. The report contains 2,019 rows, including 88 authored records, 120 features, 1,810 components and one destination. Access for `walk:pool-surround:north` remains unknown. There are no D edge rows for this area. This is a limitation of the catalogue. None of these counts qualifies as an approved coverage fraction.
 
 [Travel samples](traces.json) use the actual `Player` and `buildWorld` in Chromium with performance quality. The preflight runs those modules directly, separate from the rendered page. The player starts each circuit once, walks to each target within 0.11 m, then retraces the route without teleporting. Samples give x, z, ground in metres.
 
@@ -82,4 +82,4 @@ The six midday controls show the finish target. Compare the [tunnel](captures/H1
 
 At golden hour compare the [deck](captures/H8-golden.jpg), [lawn](captures/H17-golden.jpg) and [gateway](captures/H10-golden.jpg). The missing east post remains apparent at H8. The west front is darker from the lawn, and the gateway remains open to view. These lighting checks describe this capture tier.
 
-The sequential run completed with zero page or HTTP errors. All 22 builder images decoded and matched their hashes. Desktop poses matched the requested horizontal coordinates to 2 cm and heading and pitch to 0.2°. The emulated thumbstick movement is recorded separately. The final combined inventory and independent acceptance depend on #594.
+The sequential run completed with zero page or HTTP errors. All 22 builder images decoded and matched their hashes. Desktop poses matched the requested horizontal coordinates to 2 cm and heading and pitch to 0.2°. The emulated thumbstick movement is recorded separately. The inventory refresh changes no geometry. The original review predates the refreshed inputs.
