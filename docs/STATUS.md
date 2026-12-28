@@ -21,7 +21,7 @@ The [gate hedge review](reviews/north-688/README.md) covers recessed leaf shadin
 
 ## Whole-resort coverage
 
-**The 13 inventories are reconciled. Public exploration is incomplete.** [Register #568](coverage/whole-resort/README.md) · [85 repair scopes](coverage/whole-resort/repairs.md) · [Device budgets](coverage/whole-resort/devices.md). All ten tested public directions show defects. Keep 218 unknown access records and 11 unplaced tunnels open. Next prove the shared reader at the Main and toddler basins under #569. Keep the Barraka hold.
+**The 13 inventories are reconciled. Public exploration is incomplete.** [Register #568](coverage/whole-resort/README.md) · [85 repair scopes](coverage/whole-resort/repairs.md) · [Device budgets](coverage/whole-resort/devices.md). All ten tested public directions show defects. Keep 218 unknown access records and 11 unplaced tunnels open. The [#569 deck review](reviews/main-569/README.md) is parked on [#694](https://github.com/daveyboyc/villacana-venture/pull/694) after two visual rejections. The mat ends in grass at Enrique’s steps. Collect the landing and reverse views before resuming. P2M is disconnected and fails the whole-resort patrol. No public approach, parity or Elena finish credit. Keep the Barraka hold.
 
 **[North Pool #564](coverage/areas/north-pool/README.md)** · [PR #597](https://github.com/daveyboyc/villacana-venture/pull/597) confirms a missing east shower. Its mapped position intersects the pump. The 26-leg perimeter and corrected 32-leg approach passed. The refreshed report accounts for all 2,019 rows. No placement or area approval.
 
@@ -118,7 +118,7 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 
 ## Notes
 
-[Delivery and automatic intake](WORKFLOW.md#notes-from-dave) · #609 and #691. All three recovered notes reached GitHub on 28 December. Check #700 for independent results and live delivery.
+[Delivery and automatic intake](WORKFLOW.md#notes-from-dave) · #609 and #691. All three recovered notes reached GitHub on 28 December. Check #700 for independent results and live delivery. Delivery commits for notes 7–9 are 1263fd80, 018deaa and 013d865 respectively.
 
 | # | Note | Said | State |
 |---|---|---|---|

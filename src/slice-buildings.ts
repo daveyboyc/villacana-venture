@@ -27,7 +27,8 @@ import { SILVIA_CANOPY, SILVIA_HOST, silviaCloseCamera, silviaGroundParts } from
 import { inSouthPoolPassage, SOUTH_POOL_HOST, southPoolGroundParts, southPoolUpperParts } from "./south-pool-passage";
 import { addSprites, SPRITE_SIZE, type SpriteKind, type SpritePlacement } from "./sprites";
 import type { BoundaryReference, Skeleton, SkeletonBuilding, Vec2 } from "./types";
-import { nearestWall, poolSteps } from "./water";
+import { fittingAnchor } from "./pool-source";
+import { poolSteps } from "./water";
 
 const WALL = "#ffffff";
 const ROOF_GREY = "#d9d5cc";
@@ -416,9 +417,7 @@ export function addProps(
       case "pool_ladder": {
         // The Blender ladder (or the step handrail where the entry says so), on the wall
         // where it is within a metre, facing into the pool.
-        const wall = nearestWall(p.x, p.z, poolRings);
-        const [x, z] = wall && wall.d <= 1 ? wall.q : [p.x, p.z];
-        (fittings[p.fitting ?? "ladder"] ??= []).push({ x, y: groundY(x, z), z, turn: wall ? Math.atan2(wall.n[0], wall.n[1]) : 0 });
+        (fittings[p.fitting ?? "ladder"] ??= []).push(fittingAnchor(p, poolRings, groundY));
         break;
       }
       case "pump_box": {
@@ -428,8 +427,7 @@ export function addProps(
       }
       case "life_ring": {
         // The ring hangs on its post facing the nearest pool.
-        const wall = nearestWall(p.x, p.z, poolRings), d = wall ? Math.hypot(wall.q[0] - p.x, wall.q[1] - p.z) : 0;
-        (fittings["life-ring"] ??= []).push({ x: p.x, y: groundY(p.x, p.z), z: p.z, turn: wall && d > 0.01 ? Math.atan2(wall.q[0] - p.x, wall.q[1] - p.z) : 0 });
+        (fittings["life-ring"] ??= []).push(fittingAnchor(p, poolRings, groundY));
         break;
       }
       case "parasol": {

@@ -1,0 +1,56 @@
+{
+  "url": "https://daveyboyc.github.io/villacana-venture/pr-694/afterlight?cam=P2M&t=midday&q=performance&hud=1&autostart=1",
+  "start": {
+    "x": -4.85,
+    "z": 87.3,
+    "y": -2.83,
+    "yaw": 273,
+    "pitch": -12,
+    "xyz": [
+      -4.85,
+      -1.2090702763049441,
+      87.3
+    ],
+    "fov": 62,
+    "allowed": true,
+    "region": "coast",
+    "frames": 4
+  },
+  "out": {
+    "x": -4.889290120094308,
+    "z": 88.04970015199675,
+    "y": -2.83,
+    "yaw": 273,
+    "pitch": -12,
+    "xyz": [
+      -4.888707145854539,
+      -1.1716838726374221,
+      88.0385763408423
+    ],
+    "fov": 62,
+    "allowed": true,
+    "region": "coast",
+    "frames": 12
+  },
+  "back": {
+    "x": -4.8546342392762485,
+    "z": 87.38842655307378,
+    "y": -2.83,
+    "yaw": 273,
+    "pitch": -12,
+    "xyz": [
+      -4.854952798938322,
+      -1.1908167997929375,
+      87.394505033529
+    ],
+    "fov": 62,
+    "allowed": true,
+    "region": "coast",
+    "frames": 16
+  },
+  "wet": [
+    false,
+    false
+  ],
+  "errors": []
+}

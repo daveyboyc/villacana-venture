@@ -46,24 +46,24 @@ function standIn(kind: PoolFitting): THREE.BufferGeometry {
   return mergeGeometries(parts.map((p) => p.deleteAttribute("uv")), false)!;
 }
 
-export function addPoolFittings(scene: THREE.Object3D, kind: PoolFitting, places: FittingPlace[], material: THREE.Material): void {
-  addKitModel(scene, `/models/pool/${kind}.glb`, standIn(kind), places, material, `pool-fitting:${kind}`);
+export function addPoolFittings(scene: THREE.Object3D, kind: PoolFitting, places: FittingPlace[], material: THREE.Material) {
+  return addKitModel(scene, `/models/pool/${kind}.glb`, standIn(kind), places, material, `pool-fitting:${kind}`);
 }
 
 /**
  * Instances of a kit model (public/models/...glb) at each place: `standIn` is drawn at once in
  * `material` and swapped for the model when it has loaded (or kept if it cannot load).
  */
-export function addKitModel(scene: THREE.Object3D, url: string, standInGeometry: THREE.BufferGeometry, places: FittingPlace[], material: THREE.Material, name: string): void {
-  if (!places.length) return;
+export function addKitModel(scene: THREE.Object3D, url: string, standInGeometry: THREE.BufferGeometry, places: FittingPlace[], material: THREE.Material, name: string) {
+  if (!places.length) return Promise.resolve(true);
   const matrices = places.map(({ x, y, z, turn }) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn), new THREE.Vector3(1, 1, 1)));
   const rough = new THREE.InstancedMesh(standInGeometry, material, places.length);
   matrices.forEach((m, i) => rough.setMatrixAt(i, m));
   rough.castShadow = true;
   rough.name = name;
   scene.add(rough);
-  void kitModel(url).then((model) => {
-    if (!model || !rough.parent) return;
+  return kitModel(url).then((model) => {
+    if (!model || !rough.parent) return false;
     const parent = rough.parent, live = new THREE.Matrix4();
     model.traverse((o) => {
       const source = o as THREE.Mesh;
@@ -81,5 +81,6 @@ export function addKitModel(scene: THREE.Object3D, url: string, standInGeometry:
       parent.add(part);
     });
     parent.remove(rough);
+    return true;
   });
 }

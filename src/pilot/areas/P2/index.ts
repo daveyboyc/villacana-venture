@@ -1,3 +1,4 @@
+import { mainPools } from "./mainPools";
 import { southGarden } from "../L3";
 import { addBeach } from "../B3";
 import { addDetails } from "./details";
@@ -112,7 +113,10 @@ export async function buildCoast(
   // projects through the lowered edge, even on a diagonal.
   const boundary = [...coastalOuterApron!, coastalOuterApron![0]];
   const south = southGarden(map, inland);
+  const pair = await mainPools(map, inland);
+  stage.add(pair.mesh);
   const lawn = garden(sea.edge, (x, z) => {
+    if (pair.near(x,z)) return pair.floor - 0.35;
     const h = south.backing(x, z, inland(x, z));
     if (!pointInRing(x, z, boundary) && distance(boundary, x, z) > 1.6)
       return h;
@@ -157,7 +161,7 @@ export async function buildCoast(
     )[0];
   };
   const groundY = (x: number, z: number) =>
-    south.walk(x, z) ? south.floor(x, z) : groundHit(x, z)?.point.y ?? inland(x, z);
+    pair.walk(x,z) ? pair.groundY(x,z) : south.walk(x, z) ? south.floor(x, z) : groundHit(x, z)?.point.y ?? inland(x, z);
   const surfaceAt: World["surfaceAt"] = (x, z) => {
     if (!beach.walkable(x, z)) return "tile";
     const o = groundHit(x, z)?.object;
@@ -202,8 +206,10 @@ export async function buildCoast(
   );
   bindCoastMaterials(group);
   south.basin(group);
+  group.add(pair.basins);
   group.add(new THREE.HemisphereLight(0xfffaff, 0xe4caa8, 0.9));
   const walkable = (x: number, z: number) => {
+    if (pair.near(x,z)) return pair.walk(x,z);
     const dx = x - gx,
       dz = z - gz;
     const across = dz * ax - dx * az;

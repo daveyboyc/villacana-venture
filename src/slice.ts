@@ -58,6 +58,7 @@ import { drapeScene, refine, siteY, siteYLowered, siteYStreet } from "./terrain"
 import type { InputState, Skeleton, Vec2 } from "./types";
 import { bindWalkControls } from "./walk-controls";
 import { wallGuides } from "./wall-guides";
+import { poolSource } from "./pool-source";
 import { addPools, POOL_STAND } from "./water";
 
 export { deckSlabCanvas };
@@ -256,7 +257,8 @@ async function boot(): Promise<void> {
   scene.add(sun, sun.target);
   const finish = setupLook(renderer, scene, camera, sun, skyLight, reach);
 
-  const poolRings = skeleton.pools.filter((p) => near(p.ring)).map((p) => p.ring);
+  const nearbyPools = skeleton.pools.filter((p) => near(p.ring));
+  const poolRings = poolSource(nearbyPools).rings;
   if ((mainPool || shown.some((p) => p.id === "south")) && skeleton.seafront) seaside = makeSeaside(skeleton.seafront, skeleton.viewRotation);
 
   // Show details: pieces Layout leaves out. Built after Layout draws, a step per frame,
@@ -384,11 +386,10 @@ async function boot(): Promise<void> {
   if (mainPool) addPicassoLawnWall(scene);
   const mainRing = skeleton.pools.find((p) => p.id === "main")?.ring;
   const toddlerRing = skeleton.pools.find((p) => p.id === "toddler")?.ring;
-  if (mainPool && mainRing && toddlerRing) addMainPoolLawn(scene, mainRing, toddlerRing, !layoutOnly, liveGroundY);
+  if (mainPool && mainRing && toddlerRing) addMainPoolLawn(scene, mainRing, toddlerRing, !layoutOnly, liveGroundY, skeleton.props);
   addGroundPlan(scene, liveGroundY, !layoutOnly, (x, z) => Math.hypot(x - centre.x, z - centre.z) < RADIUS + 25);
   if (skeleton.seaWall) addSeaWall(scene, skeleton.seaWall.points, seaside ? paseoWallCovers : undefined);
 
-  const nearbyPools = skeleton.pools.filter((p) => near(p.ring));
   addPoolDecks(scene, nearbyPools, deckSlabCanvas(), skeleton.viewRotation);
   const pools = addPools(scene, poolRings, nearbyPools.map((p) => (p.kind === "toddler" ? { color: "#2346ab", tileColor: "#4563bf", deckY: LOWER_POOL_Y } : p.kind === "main" ? { color: "#35d5dc", tileColor: "#b8f2ef", deckY: LOWER_POOL_Y } : {})));
   const props = skeleton.props.filter((p) => Math.hypot(p.x - centre.x, p.z - centre.z) < RADIUS && !isExcludedFromGeneratedProps(p.x, p.z) && canPlaceDecoration(p.x, p.z, p.canopyOverhangs ? TRUNK_CLEARANCE : propRadius(p.kind)));

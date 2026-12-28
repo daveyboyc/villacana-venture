@@ -1,0 +1,161 @@
+{
+  "errors": [],
+  "views": {
+    "midday-fallback": {
+      "xyz": [
+        -7.3,
+        -0.24500006428160237,
+        131.3
+      ],
+      "yaw": 133,
+      "pitch": -4,
+      "fov": 62,
+      "light": "midday",
+      "region": "coast",
+      "allowed": true
+    },
+    "midday-deck": {
+      "xyz": [
+        -5,
+        -1.21,
+        87
+      ],
+      "yaw": 281,
+      "pitch": -12,
+      "fov": 62,
+      "light": "midday",
+      "region": "coast",
+      "allowed": true
+    },
+    "midday-reverse": {
+      "xyz": [
+        -21.4,
+        -1.1719999999999993,
+        105.6
+      ],
+      "yaw": 150.00000000000003,
+      "pitch": -8,
+      "fov": 62,
+      "light": "midday",
+      "region": "coast",
+      "allowed": false
+    },
+    "midday-stairs": {
+      "xyz": [
+        -34,
+        1.4876666666666667,
+        98.2
+      ],
+      "yaw": 63,
+      "pitch": -26.000000000000004,
+      "fov": 62,
+      "light": "midday",
+      "region": "coast",
+      "allowed": false
+    },
+    "midday-lawn": {
+      "xyz": [
+        -13,
+        -0.7089999046340489,
+        119.2
+      ],
+      "yaw": 337,
+      "pitch": -6,
+      "fov": 62,
+      "light": "midday",
+      "region": "coast",
+      "allowed": false
+    },
+    "midday-low": {
+      "xyz": [
+        -6.7,
+        -1.2147155508591094,
+        132
+      ],
+      "yaw": 133,
+      "pitch": -18,
+      "fov": 62,
+      "light": "midday",
+      "region": "coast",
+      "allowed": true
+    },
+    "golden-fallback": {
+      "xyz": [
+        -7.3,
+        -0.24500006428160237,
+        131.3
+      ],
+      "yaw": 133,
+      "pitch": -4,
+      "fov": 62,
+      "light": "golden",
+      "region": "coast",
+      "allowed": true
+    },
+    "golden-deck": {
+      "xyz": [
+        -5,
+        -1.21,
+        87
+      ],
+      "yaw": 281,
+      "pitch": -12,
+      "fov": 62,
+      "light": "golden",
+      "region": "coast",
+      "allowed": true
+    },
+    "golden-reverse": {
+      "xyz": [
+        -21.4,
+        -1.1719999999999993,
+        105.6
+      ],
+      "yaw": 150.00000000000003,
+      "pitch": -8,
+      "fov": 62,
+      "light": "golden",
+      "region": "coast",
+      "allowed": false
+    },
+    "golden-stairs": {
+      "xyz": [
+        -34,
+        1.4876666666666667,
+        98.2
+      ],
+      "yaw": 63,
+      "pitch": -26.000000000000004,
+      "fov": 62,
+      "light": "golden",
+      "region": "coast",
+      "allowed": false
+    },
+    "golden-lawn": {
+      "xyz": [
+        -13,
+        -0.7089999046340489,
+        119.2
+      ],
+      "yaw": 337,
+      "pitch": -6,
+      "fov": 62,
+      "light": "golden",
+      "region": "coast",
+      "allowed": false
+    },
+    "golden-low": {
+      "xyz": [
+        -6.7,
+        -1.2147155508591094,
+        132
+      ],
+      "yaw": 133,
+      "pitch": -18,
+      "fov": 62,
+      "light": "golden",
+      "region": "coast",
+      "allowed": true
+    }
+  }
+}

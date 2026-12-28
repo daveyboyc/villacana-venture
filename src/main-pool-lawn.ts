@@ -2,13 +2,15 @@ import * as THREE from "three";
 import layout from "../data/main_pool.json";
 import data from "../data/main_pool_lawn.json";
 import { looseShrub } from "./clipped-plants";
-import { centroid, closestOnSegment, pointInRing } from "./geom";
-import { plasterMaterial } from "./materials";
-import { accessSection, LOWER_POOL_Y, poolGroundY, poolLevelPoint } from "./pool-levels";
+import clipping from "polygon-clipping";
+import { surfaceGeometry } from "./smooth-path";
+import { nearestWall } from "./water";
+import { plasterMaterial, surfaceTexture } from "./materials";
+import { accessSection, LOWER_POOL_Y, lowerPoolRing, lowerPoolHoles, poolGroundY, poolLevelPoint } from "./pool-levels";
 import { addKitModel } from "./pool-kit";
 import { addSprites } from "./sprites";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import type { Vec2 } from "./types";
+import type { Skeleton, Vec2 } from "./types";
 
 /** Pink paths, flagstones, lawn walls and the step finish (data/main_pool_lawn.json).
  * The glass fence the November photos show stays out: Dave, 2026-10-11, and again 2026-11-12.
@@ -31,42 +33,6 @@ const flight = {
   width: layout.levels.enriqueSteps.width,
 };
 const stepCount = layout.levels.enriqueSteps.count;
-
-function resample(ring: Vec2[], step: number): Vec2[] {
-  const out: Vec2[] = [];
-  let carry = 0;
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i], b = ring[(i + 1) % ring.length];
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    if (!len) continue;
-    if (!out.length) out.push(a);
-    let d = step - carry;
-    while (d <= len) {
-      const t = d / len;
-      out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
-      d += step;
-    }
-    carry = len - (d - step);
-  }
-  return out;
-}
-
-function pushOut(ring: Vec2[], dist: number): Vec2[] {
-  const c = centroid(ring);
-  return ring.map((p) => {
-    const dx = p[0] - c.x, dz = p[1] - c.z, n = Math.hypot(dx, dz) || 1;
-    return [p[0] + (dx / n) * dist, p[1] + (dz / n) * dist] as Vec2;
-  });
-}
-
-function nearRing(p: Vec2, ring: Vec2[], dist: number): boolean {
-  if (pointInRing(p[0], p[1], ring)) return true;
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i], b = ring[(i + 1) % ring.length];
-    if (closestOnSegment(p[0], p[1], a[0], a[1], b[0], b[1]).d < dist) return true;
-  }
-  return false;
-}
 
 function stripRing(a: Vec2, b: Vec2, half: number): Vec2[] {
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
@@ -239,42 +205,39 @@ function addShop(group: THREE.Group, ground: Ground): void {
   group.add(front);
 }
 
-function addDeck(group: THREE.Group, mainRing: Vec2[], toddlerRing: Vec2[], ground: Ground): void {
-  const c = centroid(mainRing);
-  const terracotta = new THREE.MeshStandardMaterial({ color: "#c4745a", roughness: 0.92, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  const mat = new THREE.MeshStandardMaterial({ color: "#3f8f62", roughness: 0.85, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
-  const samples = resample(mainRing, 1.4);
-  const outer = pushOut(samples, data.deck.band), inner = pushOut(samples, 0.2);
-  const pos: number[] = [], idx: number[] = [];
-  const matPos: number[] = [];
-  for (let i = 0; i < samples.length; i++) {
-    const j = (i + 1) % samples.length;
-    const mid: Vec2 = [(outer[i][0] + outer[j][0]) / 2, (outer[i][1] + outer[j][1]) / 2];
-    const dx = mid[0] - c.x, dz = mid[1] - c.z, n = Math.hypot(dx, dz) || 1;
-    // IMG_2764 and IMG_2765 show a pale deck from the lawn. Terracotta squares are only
-    // the paving at the foot of Enrique's steps (IMG_2777), not a band around the pool.
-    if (Math.hypot(mid[0] + 31, mid[1] - 105) > 8) continue;
-    if (nearRing(mid, toddlerRing, 0.8)) continue;
-    const b = pos.length / 3;
-    for (const p of [inner[i], outer[i], outer[j], inner[j]]) pos.push(p[0], ground(p[0], p[1]) + 0.025, p[1]);
-    idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
-    if (dz / n > 0.45) for (const p of [inner[i], pushOut([samples[i]], 0.55)[0], pushOut([samples[j]], 0.55)[0], inner[j]]) matPos.push(p[0], ground(p[0], p[1]) + 0.03, p[1]);
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  geo.setIndex(idx); geo.computeVertexNormals();
-  const mesh = new THREE.Mesh(geo, terracotta); mesh.name = "main-pool-deck-tiles"; mesh.receiveShadow = true; group.add(mesh);
-  if (matPos.length) {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(matPos, 3));
-    const id: number[] = [];
-    for (let k = 0; k < matPos.length / 3; k += 4) id.push(k, k + 1, k + 2, k, k + 2, k + 3);
-    g.setIndex(id); g.computeVertexNormals();
-    const green = new THREE.Mesh(g, mat); green.name = "main-pool-edge-mat"; green.receiveShadow = true; group.add(green);
-  }
+/** IMG_2777. Estimated paving at the deck edge facing Enrique's stair, not
+ * a route from the stair. Neither the patch ends nor the mat have a solved pose. */
+export function addDeck(group: THREE.Group, mainRing: Vec2[], toddlerRing: Vec2[], ground: Ground, props: Skeleton["props"]): void {
+  const post = props.find(p => p.id === "main-pool-12");
+  if (!post) return;
+  const foot = flight.points[flight.points.length - 1];
+  const { q } = nearestWall(...foot, [mainRing])!;
+  // Across the sightline from the mapped stair foot towards the nearest lip.
+  // The old radius around the foot missed every sampled basin edge.
+  const dx = q[0] - foot[0], dz = q[1] - foot[1], len = Math.hypot(dx,dz);
+  const at = (along: number, out: number): Vec2 => [
+    post.x + (-dz*along - dx*out)/len, post.z + (dx*along - dz*out)/len,
+  ];
+  const band = data.deck.band;
+  // Retain the roughly 8 m patch estimate from confidence.json and the
+  // 35 cm mat width. Run the mat out towards the lawn beside the post.
+  const tiles = stripRing(at(-4,0), at(4,0), band/2);
+  const mat = stripRing(at(band/2,-band/2), at(band/2,band/2), 0.175);
+  const add = (name: string, outline: Vec2[], lift: number, material: THREE.MeshStandardMaterial) => {
+    const patch = clipping.intersection([outline], [lowerPoolRing,...lowerPoolHoles]);
+    const dry = clipping.difference(patch, [mainRing], [toddlerRing]);
+    const geometry = surfaceGeometry(dry.map(poly => poly.map(r => r.slice(0,-1))), ground, lift, 4);
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.name = name;
+    mesh.receiveShadow = true;
+    mesh.userData.evidence = "estimated";
+    group.add(mesh);
+  };
+  add(data.deck.id, tiles, 0.025, new THREE.MeshStandardMaterial({map: surfaceTexture("paving"), roughness: 0.92}));
+  add("main-pool-edge-mat", mat, 0.03, new THREE.MeshStandardMaterial({color: "#3f8f62", roughness: 0.85}));
 }
 
-export function addMainPoolLawn(scene: THREE.Scene, mainRing: Vec2[], toddlerRing: Vec2[], details: boolean, ground: Ground): void {
+export function addMainPoolLawn(scene: THREE.Scene, mainRing: Vec2[], toddlerRing: Vec2[], details: boolean, ground: Ground, props: Skeleton["props"]): void {
   const on = (p: Vec2): number => ground(p[0], p[1]);
   const group = new THREE.Group();
   group.name = "main-pool-lawn"; group.userData.noDrape = true;
@@ -294,7 +257,7 @@ export function addMainPoolLawn(scene: THREE.Scene, mainRing: Vec2[], toddlerRin
   const facing: Vec2 = [Math.sin(showerYaw), Math.cos(showerYaw)];
   const out = (d: number): Vec2 => [showerAt[0] + facing[0] * d, showerAt[1] + facing[1] * d];
   group.add(box("lawn-shower-panel", 0.9, 1.95, 0.04, showerTiles(), showerAt, on(showerAt) + 0.975, showerYaw));
-  addDeck(group, mainRing, toddlerRing, ground);
+  addDeck(group, mainRing, toddlerRing, ground, props);
   addSteps(group, details, ground);
   if (details) {
     addShop(group, ground);

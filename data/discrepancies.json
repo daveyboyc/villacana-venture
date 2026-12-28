@@ -1281,6 +1281,26 @@
       "features": [
         "south_pool_fronts.json:west-arcade"
       ]
+    },
+    {
+      "id": "main-deck-fittings-and-finish",
+      "area": "main-pool",
+      "kind": "placement",
+      "description": "IMG_2777 supports the paving and mat but does not fix the ends. The original radius filter emitted no paving. Raw ladder points main-pool-16 and main-pool-17 are approximately 2.09 m and 2.32 m from the Main ring. Mounting on the nearest lip avoids unsupported rails but cannot confirm their positions along it.",
+      "sources": [
+        "IMG_2777.jpg",
+        "IMG_2764.jpg",
+        "map:ground"
+      ],
+      "features": [
+        "main_pool_lawn.json:main-pool-deck-tiles",
+        "ground_plan_main_pool.json:main-pool-deck-band"
+      ],
+      "task": "main-pool-lawn-cameras",
+      "status": "open",
+      "requests": [
+        "main-deck-fittings-and-finish"
+      ]
     }
   ]
 }

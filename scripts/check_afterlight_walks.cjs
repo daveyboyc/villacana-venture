@@ -46,6 +46,7 @@ function run(file, env) {
     PLAYWRIGHT_CHROMIUM_EXECUTABLE: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || require("playwright").chromium.executablePath(),
   };
   const results = [];
+  if (names.includes("paseo")) results.push(["pool coverage", await run("check_main_deck.mjs", env)]);
   for (const name of names) {
     const start = Date.now();
     const ok = await run(walks[name], env);

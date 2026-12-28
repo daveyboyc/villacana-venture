@@ -2,7 +2,7 @@ import { southViews } from "../L3/views";
 import { beachViews } from "../B3/views";
 import type { HeroCam } from "../../area";
 
-export const coastBounds = { x0: -130, x1: 49, z0: 90, z1: 245 };
+export const coastBounds = { x0: -130, x1: 49, z0: 70, z1: 245 };
 export const coastViews: HeroCam[] = [
   {
     id: "P2",
@@ -80,6 +80,17 @@ export const coastViews: HeroCam[] = [
     pitch: -27,
     fov: 62,
     note: "Grate at the lane handoff",
+  },
+  {
+    id: "P2M",
+    label: "Main Pool · deck review",
+    photo: "IMG_2764",
+    x: -4.85,
+    z: 87.3,
+    yaw: 273,
+    pitch: -12,
+    fov: 72,
+    note: "Isolated deck check · approaches unverified · lawn photo for context only",
   },
   ...beachViews,
   ...southViews,

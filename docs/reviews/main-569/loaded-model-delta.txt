@@ -1,0 +1,6 @@
+removed component:939bcf33649af9da5c8761b9 pool-fitting:ladder
+removed component:e483e30a8610746e6d2e243c pool-fitting:ladder
+added component:1f76a216d482fb4058db0c53 pool-fitting:ladder
+added component:46c6d646e1103ea1848eb0f1 main-pool-lawn/main-pool-edge-mat
+added component:6a6d171bca3bcbf3b5ec5a6d main-pool-lawn/main-pool-deck-tiles
+added component:cb70152b0425364fd2cc137d pool-fitting:ladder
