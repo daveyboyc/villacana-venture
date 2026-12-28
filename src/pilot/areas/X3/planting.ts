@@ -3353,7 +3353,9 @@ export function buildX3PlantingAndProps(
     // Tall Washingtonia palms rising behind the long white car-park wall (IMG_3124/3125/3129)
     const [gpX, gpZ] = [-100.4, -70.6];
     buildTallPalm(palmBark, stemGreen, leaf, rng, gpX, gpZ, 11.2, 18, x3Y(gpX, gpZ) + 0.195);
-    const [bwp1X, bwp1Z] = servicePt(2.6, -5.6);
+    // The flowerpot wall (IMG_3099) runs across s=2.5. Root the
+    // Washingtonia in the north hedge, clear of both plaster faces.
+    const [bwp1X, bwp1Z] = servicePt(3.45, -5.6);
     const [bwp2X, bwp2Z] = servicePt(8.2, -4.4);
     buildTallPalm(palmBark, stemGreen, leaf, rng, bwp1X, bwp1Z, 11.8, 18);
     buildTallPalm(palmBark, stemGreen, leaf, rng, bwp2X, bwp2Z, 10.6, 16);

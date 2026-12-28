@@ -85,7 +85,7 @@ async function run(region, density = 0.5) {
     if (!m.isMesh) return;
     if (!m.name || /^(E1-|D2-|X3-mesh)$/.test(m.name)) {
       const shader = m.material.customProgramCacheKey?.();
-      if (shader && /^(?:painted|stucco|foliagecore|e1-garden|soil|mulch|leaves|x3-foliage)/i.test(shader))
+      if (shader && /^(?:painted|stucco|foliagecore|e1-garden|soil|mulch|leaves|x3-foliage|bark|palmbark|trunk)/i.test(shader))
         m.name += shader;
     }
     if (!m.name && region === "coast") {
@@ -106,7 +106,7 @@ async function run(region, density = 0.5) {
   const isWall =
     /rounded-return|wall|stucco|painted|kerb|white|lime|plaster|planter|pier|^\d+UF|^tub$|^return$|^wing$|^edge$|elena-hedge-bed/i;
   const isPlant =
-    /front-plant:|L3-border|mulch|Musa-bed|e1-garden|soil|leaves|hedge|shrubs|foliage|earth|^crown$|herbs|blades|yucca|straps|^W1-garden$|^vine$|cactus/i;
+    /front-plant:|L3-border|mulch|Musa-bed|e1-garden|soil|leaves|hedge|shrubs|foliage|earth|^crown$|herbs|blades|yucca|straps|^W1-garden$|^vine$|cactus|bark|trunk/i;
   // Partition vertical faces by metre. Vertices are transformed once per
   // instance. Each triangle straddling the plane by >2 mm is checked against
   // the actual finite wall triangle, excluding the last 12 mm at top and foot.
@@ -276,6 +276,7 @@ function blocked(region, { name, wall, at: [x, y, z] }) {
       (name.startsWith("X3-mesh") && name.includes("foliage") && wall === "X3-x3-plaster-clean" &&
         y < 1 && x >= -42 && x <= -36 && z >= 26 && z <= 31) ||
       ((name === "W2-leaves" || name === "W2-earth") && wall === "MP1-west-walls") ||
+      (name === "X3-meshpalmbark" && wall === "X3-x3-plaster-clean") ||
       (name === "W1-garden" && y < 3 && ["W1-stucco", "painted"].includes(wall)) ||
       (["leaves", "blades", "soil-mounds", "foliage-cores"].includes(name) &&
         wall === "painted" && x >= -170 && x <= -164 && z >= 64 && z <= 69)
