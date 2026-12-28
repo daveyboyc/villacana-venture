@@ -155,7 +155,7 @@ def change_errors(before, after, changed):
         errors+=errors_here
         if left==[]:continue  # every change is an approved height
         if placement.get('status')!='verified':
-            errors.append(f'{id}: changed geometry has no fresh verified placement packet')
+            errors.append(f'{id}: changed geometry has no fresh verified placement packet'+(', and its height approval does not cover: '+', '.join(left) if left and placement.get('heights') else ''))
         elif placement.get('method')=='measured':
             errors += [f'{id}: changed corner {p} has no measurement' for p in unmeasured(old.get(id),new[id],placement.get('measuredPoints',[]))]
             errors += [f'{id}: the measured approval did not inspect cited photo {p}' for p in placement.get('uninspected',[])]

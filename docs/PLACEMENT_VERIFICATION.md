@@ -47,7 +47,7 @@ and prop positions, is approved without a human reviewer when all of these hold:
    `data/placement_reviews.json` with `reviewer.kind: "agent"`, the residuals and the
    artifacts it looked at. The making agent never approves its own change.
 
-Hidden boundaries, heights and anything no source shows remain outside this approval.
+Hidden boundaries and anything no source shows remain outside this approval. Heights need a height approval, below.
 
 Record it as a review with `"method": "measured"`:
 
@@ -77,6 +77,40 @@ python3 scripts/placement_packet.py measured <feature ID> --task <task> --camera
 Arithmetic cannot tell that a pixel shows the claimed corner, that `planeY` is right or
 that a camera was solved fairly. The reviewer opens the photos and checks those.
 
+## Height approval (Dave, 2026-12-25)
+
+Approves one numeric height of one feature, such as `lift` or `raise`. It never approves where the feature stands: the
+placement stays `unreviewed`, and an outline, shared value or nested height changed with it still needs its own approval.
+
+| Field | What can show it |
+| --- | --- |
+| `lift`, `ground` (level surfaces) | The laser survey at three or more spots 1 m apart, or two solved cameras |
+| `raise`, `raiseStart`, `height`, `rise` (walls, kerbs, things that stand up) | Two solved cameras at least 1 m apart. The survey does not see them. |
+
+1. List the spots and the surface each one measures, then measure them in the base commit and in your working tree:
+
+   ```bash
+   python3 scripts/height_evidence.py write spots.json docs/reviews/<task>/heights.json --base origin/main
+   python3 scripts/placement_packet.py height <feature ID> --task <task> --fields lift [--cameras A.jpg B.jpg]
+   ```
+2. Fill in the points. `changed` spots lie on the feature. `held-out` spots (at least two, 0.5 m or more from the others) lie
+   on another feature that did not move and are measured the same way. A camera point gives the pixel of the top and of a
+   visible foot beside it, so an error in the camera's own height cancels.
+3. **The survey needs `reference` spots:** at least three, on unmoved surfaces within 10 m, spread over 2 m or more. Its zero
+   is not the model's, so it is taken from them. Use the surface a visitor sees and the feature meets, such as the lane's
+   tiles. The ground sheet is refused: it is drawn up to 0.3 m under the paving. On the Elena lawn path it made a correct
+   height look 0.29 m wrong; the tiles beside it put it within 0.02 m.
+4. A different agent runs `python3 scripts/height_evidence.py check docs/reviews/<task>/heights.json`, opens the full-size
+   photos, checks each pixel and reference surface, and records its approval as for a measured approval.
+
+It passes only when each field is within 0.15 m rms and 0.25 m at every spot, held-out spots are within 0.25 m rms, and the new
+height fits at least 0.05 m better than the old. The validator recomputes all of this; stated `residuals` must agree to 5 mm.
+What moved at each spot must be what the field's change explains. The approval goes stale when the feature, a source or a
+camera changes, and it cannot resolve a placement report. An open report or stale record on the feature blocks it.
+
+The check trusts the evidence file's drawn and surveyed heights; only the reviewer's `check` run proves them. It cannot tell
+that a reference surface was itself drawn at the right height, so say in `limitations` what the height is relative to.
+
 ## What the PR check asks for
 
 `scripts/check_placement_changes.py` compares each feature's own record, plus the
@@ -86,7 +120,7 @@ shared values in its file and any same-file feature it names, with the base bran
 | --- | --- |
 | Nothing in the feature; a neighbour or shared renderer code changed | Nothing. The check prints a `NOTE` naming the renderer files: feature data cannot show whether code moved something, so the reviewer compares before/after renders. |
 | Only its looks (`planting`, `species`, `material`, `colour`, `color`, `flowerColour`, when the value is a plain word; a `planting` object also holds heights and positions) | An `appearance` record in `data/discrepancies.json` whose independent review is `accepted` (`docs/ACCEPTANCE_STANDARD.md`). |
-| Its outline or any other field, or it is new | A current placement approval. A measured approval covers `ring` and `points` only, and must measure every corner that moved or was re-joined. A height, opening or shared value changed with it still fails. |
+| Its outline or any other field, or it is new | A current placement approval. A measured approval covers `ring` and `points` only, and must measure every corner that moved or was re-joined. A height needs a height approval of that field. An opening or shared value changed with it still fails. |
 | It was removed | Not accepted. Keep the record and mark it `retired`. |
 | It was marked `retired` and nothing else about it changed | A `retired.review` by a second agent, below. |
 | Records were reordered or moved between lists | Not accepted: some renderers read lists by position. Add new records at the end. |

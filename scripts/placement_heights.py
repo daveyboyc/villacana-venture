@@ -22,6 +22,8 @@ HELD_OUT_RMS_M = 0.25
 MIN_IMPROVEMENT_M = 0.05  # the new height must fit better than the old one by this much, or the evidence cannot tell them apart
 MAX_PLAN_MISS_M = 0.3
 MAX_OFF_FEATURE_M = 1.0
+MAX_REFERENCE_M = 10.0  # the survey's zero is taken from what the feature stands beside, not from across the resort
+HIDDEN_GROUND = 'ground sheet'  # drawn under the paving, up to 0.3 m below what a visitor sees
 
 
 def height_on_ray(pose, size, pixel, at):
@@ -113,7 +115,15 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
         target = review['feature'] if use == 'changed' else p.get('modelFeature')
         if not require(target in all_models, label+': unknown modelFeature'): continue
         require(off_feature(at, all_models[target]) <= MAX_OFF_FEATURE_M, f'{label}: is not on {target}')
+        require(isinstance(sample.get('mesh'), str) and sample['mesh'] != HIDDEN_GROUND, f'{label}: measure a surface that is seen, such as the paving, not the ground sheet beneath it')
         if use == 'changed' and not require(p.get('field') in fields, label+': changed points name the field they measure'): continue
+        if use == 'changed':
+            # Another edit must not be passed off as this field's effect. A taper may draw less than the full change.
+            step, field = sample['now']-sample['before'], fields[p['field']]
+            require(abs(step) >= .01, f'{label}: nothing moved there, so it cannot show the change')
+            if finite(field.get('was')) and finite(field.get('now')):
+                asked = field['now']-field['was']
+                require(step*asked > 0 and abs(step) <= abs(asked)+.03, f'{label}: moved {step:+.2f} m, which a change of {asked:+.2f} m in {p["field"]} does not explain')
         if use != 'changed': require(target != review['feature'] and abs(sample['now']-sample['before']) < .01, label+': reference and held-out points must lie on another feature that did not move')
         if source == SURVEY:
             require(use != 'changed' or p['field'] in SURFACE_FIELDS, f'{label}: the survey cannot show {p.get("field")}, only level surfaces')
@@ -143,6 +153,8 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
         zero = sorted(f[4] for f in fixed)[len(fixed)//2]
         require(rms([f[4]-zero for f in fixed]) <= HEIGHT_RMS_M, 'the reference spots disagree about the survey\'s zero')
         found = [(*f[:4], f[4]-zero, f[5]-zero) if f[2] == SURVEY else f for f in found]
+    for use, spot in {(f[0], f[3]) for f in found if f[0] != 'changed'}:
+        require(any(math.dist(spot, f[3]) <= MAX_REFERENCE_M for f in found if f[0] == 'changed'), f'{use} spot {list(spot)} is over {MAX_REFERENCE_M:.0f} m from the change')
     held, changed, worst = [f for f in found if f[0] == 'held-out'], [f for f in found if f[0] == 'changed'], None
     fixed_spots = [f[3] for f in found if f[0] == 'reference']
     require(len({f[3] for f in held}) >= 2, 'at least two held-out spots required')

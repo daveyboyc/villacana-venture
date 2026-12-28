@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 from build_references import build, model_features, ROOT
+from placement_heights import HEIGHT_RMS_M, SURVEY
 from placement_verification import FRAME, MEASURED_RMS_M, camera_snapshot, measured_sources, model_inventory, source_snapshot, packet_digest
 
 
@@ -13,6 +14,8 @@ def main():
     template=sub.add_parser('template');template.add_argument('feature');template.add_argument('--task',required=True)
     measured=sub.add_parser('measured',help="template for Dave's measured approval");measured.add_argument('feature');measured.add_argument('--task',required=True)
     measured.add_argument('--cameras',nargs='+',required=True);measured.add_argument('--aerial',action='store_true')
+    height=sub.add_parser('height',help='template for a height approval');height.add_argument('feature');height.add_argument('--task',required=True)
+    height.add_argument('--fields',nargs='+',required=True);height.add_argument('--cameras',nargs='*',default=[])
     status=sub.add_parser('status');status.add_argument('feature')
     sha=sub.add_parser('digest');sha.add_argument('packet',type=Path)
     args=parser.parse_args()
@@ -27,6 +30,17 @@ def main():
     features=model_features(catalog);feature=next((f for f in features if f['id']==args.feature),None)
     if feature is None:raise SystemExit('Unknown model feature')
     state=model_inventory(ROOT,[feature['model']])[feature['id']]
+    if args.command=='height':
+        cameras=set(args.cameras);required=set(feature['photos'])|cameras
+        blank=lambda source,use:{'id':'','use':use,'source':source,'sample':'','identification':'',**({'field':args.fields[0]} if use=='changed' else {'modelFeature':''}),**({} if source==SURVEY else {'topPixel':None,'footPixel':None})}
+        used=sorted(cameras) or [SURVEY]
+        points=[blank(s,'changed') for s in (used if cameras else used*3)]+[blank(used[0],'held-out') for _ in range(2)]+([] if cameras else [blank(SURVEY,'reference') for _ in range(3)])
+        print(json.dumps({'id':'REPLACE_WITH_UNIQUE_REVIEW_ID','feature':feature['id'],'task':args.task,'method':'height','author':'','checked':'','frame':FRAME,'toleranceM':HEIGHT_RMS_M,'limitations':'','sources':sorted(required),
+            'fields':{f:{'was':None,'now':None} for f in args.fields},
+            'snapshot':{'feature':state['featureDigest'],'sources':measured_sources(ROOT,required,{e['id']:e for e in catalog}),'cameras':camera_snapshot(ROOT,cameras)},
+            'points':points,'residuals':{f:{'nowRmsM':None,'beforeRmsM':None} for f in args.fields},
+            'evidence':{'path':'','sha256':''},'comparison':{'path':'','sha256':''},'render':{'path':'','sha256':''},'supersedes':[],
+            'reviewer':{'id':'','kind':'agent','decision':'','reviewedAt':'','packetDigest':'','sourcesInspected':[],'evidence':{'path':'','sha256':''}}},indent=2,ensure_ascii=False));return
     if args.command=='measured':
         cameras=set(args.cameras);required=set(feature['photos'])|cameras|({'map:ground'} if args.aerial else set())
         blank=lambda source,use:{'id':'','use':use,'source':source,'sourcePixel':None,'modelPoint':None,'identification':'',**({} if source=='map:ground' else {'planeY':None,'planeBasis':''})}

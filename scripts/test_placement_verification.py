@@ -519,6 +519,118 @@ class PlacementPolicy(unittest.TestCase):
         self.write('data/sample.json',{'id':'object','point':[5,6]});self.inventory=model_inventory(self.root,self.models)
         self.assertEqual(self.run_policy([r])[0]['status'],'stale')
 
+    def height(self, survey=False, fields=None, pick=lambda name: 0, edit_samples=lambda s: None):
+        """A height approval of `lift` 0.1 -> 0.3 (survey), or of `raise` 0.5 -> 0.8 seen by two cameras."""
+        poses=self.cameras();name='lift' if survey else 'raise';was,now=(.1,.3) if survey else (.5,.8)
+        self.models[0]={k:v for k,v in self.models[0].items() if k!='points'}|{'ring':[[4,4],[8,4],[8,8],[4,8]]}
+        self.write('data/sample.json',{'id':'object','ring':self.models[0]['ring'],name:now});self.inventory=model_inventory(self.root,self.models)
+        def up(pose,at,y):
+            from placement_heights import height_on_ray
+            u,v=800.0,600.0
+            for _ in range(60):
+                f=lambda a,b:(lambda h:(h[0]-y,self.side(pose,[a,b],at)))(height_on_ray(pose,[1600,1200],[a,b],at))
+                p,du,dv=f(u,v),f(u+1,v),f(u,v+1);A,B,C,D=du[0]-p[0],dv[0]-p[0],du[1]-p[1],dv[1]-p[1];det=A*D-B*C
+                u+=(-D*p[0]+B*p[1])/det;v+=(C*p[0]-A*p[1])/det
+            return [u,v]
+        samples,points=[],[]
+        def add(id,use,at,source,before,drawn,true):
+            if not any(s['id']==id for s in samples):
+                samples.append({'id':id,'at':at,'surface':'x','mesh':'paving','before':before,'now':drawn,**({'survey':true+100} if survey else {'foot':{'at':at,'surface':'g','before':0,'now':0}})})
+            p={'id':id+'-'+source,'sample':id,'use':use,'source':source,'identification':'Fixture '+id,**({'field':name} if use=='changed' else {'modelFeature':'building:validation'})}
+            if not survey:p.update(topPixel=up(poses[source],at,true),footPixel=up(poses[source],at,0))
+            points.append(p)
+        if survey:
+            for i,at in enumerate(([4.5,4.5],[7.5,4.5],[6,7])):add(f'c{i}','changed',at,'survey:lidar',.1,.3,.32)
+            for i,at in enumerate(([10,10],[5,8.6],[9,8])):add(f'r{i}','reference',at,'survey:lidar',0,0,0)
+            for i,at in enumerate(([9.5,9],[8.6,8.6])):add(f'h{i}','held-out',at,'survey:lidar',0,0,.05)
+        else:
+            for source in ('P1.jpg','P2.jpg'):add('c0','changed',[5,5],source,.5,.8,.82)
+            for i,at in enumerate(([10,10],[9,8.5])):add(f'h{i}','held-out',at,'P1.jpg',1,1,1.05)
+        edit_samples(samples);(self.root/'docs/heights.json').write_text(json.dumps({'samples':samples}))
+        cameras=set() if survey else {'P1.jpg','P2.jpg'};listed={'P1.jpg','P2.jpg'}
+        return self.sign({'id':'height-one','feature':'sample.json:object','task':'fix','method':'height','author':'fixture-builder','checked':'2026-12-28','frame':FRAME,'toleranceM':.15,
+            'limitations':'Synthetic test only.','sources':sorted(listed),'fields':fields or {name:{'was':was,'now':now}},'points':points,'residuals':{name:{'nowRmsM':.02,'beforeRmsM':.22 if survey else .32}},
+            'snapshot':{'feature':self.inventory['sample.json:object']['featureDigest'],'sources':measured_sources(self.root,listed,{s['id']:s for s in self.catalog}),'cameras':camera_snapshot(self.root,cameras)},
+            'evidence':self.artifact('heights.json'),'comparison':self.artifact('comparison.md'),'render':self.artifact('render.png'),'supersedes':[],
+            'reviewer':{'id':'fixture-independent','kind':'agent','decision':'approved','reviewedAt':'2026-12-28','sourcesInspected':sorted(listed),'evidence':self.artifact('independent.md')}})
+
+    def side(self,pose,pixel,at):
+        """Signed distance by which a pixel's ray passes a spot, so the fixture can solve for the pixel."""
+        a=cast_pixel(pose,[1600,1200],[pixel[0],1100],0);dx,dz=a[0]-pose['x'],a[1]-pose['z']
+        d=self.level(pose,pixel);n=math.hypot(*d)
+        return ((at[0]-pose['x'])*d[1]-(at[1]-pose['z'])*d[0])/n
+
+    def level(self,pose,pixel):
+        from placement_verification import rotation
+        r=rotation(pose['yaw'],pose['pitch'],pose['roll']);c=[(pixel[0]-800)/pose['f'],-(pixel[1]-600)/pose['f'],-1]
+        return [sum(r[i][k]*c[k] for k in range(3)) for i in (0,2)]
+
+    def test_height_approval_accepts_the_survey_or_two_cameras_but_not_placement(self):
+        for survey,name in ((True,'lift'),(False,'raise')):
+            state,errors=self.run_policy([self.height(survey)])
+            self.assertEqual(errors,[]);self.assertEqual(state['status'],'unreviewed');self.assertEqual(state['heights'][name]['review'],'height-one')
+
+    def test_height_approval_rejections(self):
+        def case(needle,edit=lambda r:None,sign=True,**k):
+            r=self.height(**k);edit(r)
+            if sign:self.sign(r)
+            with self.subTest(needle):self.assert_rejected(r,needle)
+        points=lambda use,change:lambda r:[change(p) for p in r['points'] if p['use']==use]
+        shift=lambda ids,**v:lambda samples:[s.update(v) for s in samples if s['id'][0] in ids]
+        both=dict(survey=True)
+        case('different from author',lambda r:r['reviewer'].update(id='FIXTURE-builder'))
+        case('exact packet bytes',lambda r:r.update(limitations='later'),sign=False)
+        case('every listed source',lambda r:r['reviewer'].update(sourcesInspected=['P1.jpg']))
+        case('tolerance is 0.15',lambda r:r.update(toleranceM=.5))
+        case('cannot resolve',lambda r:r.update(resolves=['wrong-place']))
+        case('stale feature',lambda r:r['snapshot'].update(feature='older'))
+        case('evidence bytes changed',lambda r:r['evidence'].update(sha256='0'*64))
+        case('four different files',lambda r:r.update(render=r['comparison']))
+        case('not a height field',lambda r:r['fields'].update(width={'was':1,'now':2}))
+        case('is not the height the feature has',lambda r:r['fields']['raise'].update(now=.9))
+        case('old and new height',lambda r:r['fields']['raise'].pop('was'))
+        case('do not match the recomputed',lambda r:r['residuals']['raise'].update(nowRmsM=.001))
+        case('two solved cameras',lambda r:r['points'].pop(1))
+        case('survey cannot show raise',points('changed',lambda p:p.update(source='survey:lidar')))
+        case('to the side of the spot',lambda r:r['points'][0]['topPixel'].__setitem__(0,r['points'][0]['topPixel'][0]+80))
+        case('two held-out spots',lambda r:r['points'].pop())
+        case('did not move',points('held-out',lambda p:p.update(modelFeature='sample.json:object')))
+        case('no drawn height',lambda r:r['points'][0].update(sample='absent'))
+        case('nothing moved there',edit_samples=shift('c',before=.8))
+        case('does not explain',edit_samples=shift('c',before=-.5))
+        case('three reference spots',lambda r:r['points'].__delitem__(slice(3,5)),**both)
+        case('at least three changed spots',lambda r:r['points'].pop(0),**both)
+        case('disagree about',edit_samples=lambda s:next(p for p in s if p['id']=='r0').update(survey=101),**both)
+        case('misses by',edit_samples=shift('c',survey=100.7),**both)
+        case('contradicts the measurement',edit_samples=shift('h',survey=100.6),**both)
+        case('does not favour the new height',edit_samples=shift('c',survey=100.2),**both)
+        case('no survey height',edit_samples=lambda s:s[0].pop('survey'),**both)
+        case('is not on',edit_samples=lambda s:s[0].update(at=[30,30]),**both)
+        case('ground sheet beneath',edit_samples=shift('r',mesh='ground sheet'),**both)
+        case('10 m from the change',edit_samples=lambda s:next(p for p in s if p['id']=='r0').update(at=[10,18]),**both)
+        case('needs a solved camera',lambda r:self.write('data/photo_poses.json',{'photos':{'P1.jpg':{},'P2.jpg':{}}}))
+
+    def test_height_approval_goes_stale_with_its_feature(self):
+        r=self.height(True);self.write('data/sample.json',{'id':'object','ring':self.models[0]['ring'],'lift':.35});self.inventory=model_inventory(self.root,self.models)
+        state,_=self.run_policy([r]);self.assertEqual(state['status'],'stale');self.assertNotIn('heights',state)
+
+    def test_ci_height_approval_covers_only_the_heights_it_names(self):
+        def errors(old,new,heights,basis='b',ring=None,**placement):
+            before,after=self.graph(old,ring=[[0,0],[1,0],[1,1]]),self.graph(new,basis=basis,ring=ring or [[0,0],[1,0],[1,1]],placement={'status':'unreviewed','heights':heights,**placement})
+            return change_errors(before,after,['data/sample.json'])
+        ok={'lift':{'was':1,'now':2,'review':'r','uninspected':[]}};old,new={'lift':1,'w':1},{'lift':2,'w':1}
+        self.assertEqual(errors(old,new,ok),[])
+        self.assertIn('no fresh verified',errors(old,new,{})[0])
+        self.assertIn('does not cover: w',errors(old,{'lift':2,'w':2},ok)[0])
+        self.assertIn('no fresh verified',errors({'lift':0,'w':1},new,ok)[0])
+        self.assertIn('shared values',errors(old,new,ok,basis='c')[0])
+        self.assertIn('outline',errors(old,new,ok,ring=[[0,0],[2,0],[1,1]])[0])
+        self.assertIn('did not inspect',errors(old,new,{'lift':{**ok['lift'],'uninspected':['P1.jpg']}})[0])
+        for status in ('disputed','stale','incomplete'):self.assertTrue(errors(old,new,ok,status=status))
+        measured=dict(status='verified',method='measured',measuredPoints=[[2,0],[0,0],[1,1]],uninspected=[])
+        self.assertEqual(errors(old,new,ok,ring=[[0,0],[2,0],[1,1]],**measured),[])
+        self.assertIn('outline only',errors(old,{'lift':2,'w':2},ok,ring=[[0,0],[2,0],[1,1]],**measured)[0])
+
     def test_cast_pixel_agrees_with_photo_pose(self):
         try:import photo_pose
         except ImportError:self.skipTest('photo_pose needs numpy')
