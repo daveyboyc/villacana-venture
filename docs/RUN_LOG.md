@@ -47,6 +47,12 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Coverage evidence after the North Pool stair update
+
+- **Review** — [#606](https://github.com/daveyboyc/villacana-venture/pull/606) refreshes the [coverage inputs](reviews/coverage-605/README.md) invalidated by #603 and #608. [Final verifier review](reviews/coverage-605/independent/foliage/README.md) on 6613dc7666200e8d49eac5e18679d0b84bb78829. [Independent review](reviews/coverage-605/independent/README.md) at 9f4abcba3848cdc1dbf6585362ff989295358428. See the PR for integrated checks.
+- **Possible lesson** — The #564, #566 and #567 coordinator found stale dependencies during integration. Try running the combined check before dispatch after a runtime merge. Record whether the next wave catches a stale dependency before browser work starts. The reviewer also found a flat H9 image at a correct pose. Check pixel variation alongside pose and record the longest stall alongside p95.
+- **Next** — Use the new evidence for #564, #566 and #567. Keep all unresolved access and finish findings open. No area decisions or runtime edits.
+
 ### 28 December 2026 · North Pool audit
 
 - **TLDR** · #564 in [PR #597](https://github.com/daveyboyc/villacana-venture/pull/597) documents the omitted east shower and overlap with the pump on the mapped footprint. No scene edits.

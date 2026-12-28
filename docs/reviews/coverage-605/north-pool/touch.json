@@ -1,0 +1,380 @@
+{
+  "revision": "978543ba6cad18ec9e36d04a329b568e08d7670e",
+  "version": "156.0.8078.79",
+  "viewport": {
+    "width": 390,
+    "height": 668
+  },
+  "log": [
+    {
+      "fn": "touch-NP6.jpg",
+      "pose": {
+        "xyz": [
+          -162.35,
+          1.6193133317827655,
+          22.56
+        ],
+        "yaw": 170,
+        "pitch": -8,
+        "fov": 55,
+        "time": "midday",
+        "q": "performance",
+        "walkable": true,
+        "floor": 0,
+        "surface": "tile",
+        "frames": 4
+      },
+      "walk": [
+        {
+          "xyz": [
+            -162.35,
+            1.6193133317827655,
+            22.56
+          ],
+          "yaw": 170,
+          "pitch": -8,
+          "fov": 55,
+          "time": "midday",
+          "q": "performance",
+          "walkable": true,
+          "floor": 0,
+          "surface": "tile",
+          "frames": 4
+        },
+        {
+          "xyz": [
+            -162.3124520899852,
+            1.6237757702663485,
+            22.77385197197154
+          ],
+          "yaw": 170,
+          "pitch": -8,
+          "fov": 55,
+          "time": "midday",
+          "q": "performance",
+          "walkable": true,
+          "floor": 0,
+          "surface": "tile",
+          "frames": 9
+        },
+        {
+          "xyz": [
+            -162.39885298571878,
+            1.620077481290335,
+            22.284928164928864
+          ],
+          "yaw": 170,
+          "pitch": -8,
+          "fov": 55,
+          "time": "midday",
+          "q": "performance",
+          "walkable": true,
+          "floor": 0,
+          "surface": "tile",
+          "frames": 14
+        }
+      ]
+    },
+    {
+      "fn": "touch-steps.jpg",
+      "pose": {
+        "xyz": [
+          -162.35,
+          1.6217622503312654,
+          22.56
+        ],
+        "yaw": 205,
+        "pitch": -21,
+        "fov": 55,
+        "time": "midday",
+        "q": "performance",
+        "walkable": true,
+        "floor": 0,
+        "surface": "tile",
+        "frames": 15
+      },
+      "walk": null
+    },
+    {
+      "fn": "touch-H17.jpg",
+      "pose": {
+        "xyz": [
+          -170,
+          1.6170017241127155,
+          21.5
+        ],
+        "yaw": 278,
+        "pitch": -12,
+        "fov": 62,
+        "time": "midday",
+        "q": "performance",
+        "walkable": true,
+        "floor": 0,
+        "surface": "tile",
+        "frames": 18
+      },
+      "walk": [
+        {
+          "xyz": [
+            -170,
+            1.622470561100274,
+            21.5
+          ],
+          "yaw": 278,
+          "pitch": -12,
+          "fov": 62,
+          "time": "midday",
+          "q": "performance",
+          "walkable": true,
+          "floor": 0,
+          "surface": "tile",
+          "frames": 19
+        },
+        {
+          "xyz": [
+            -170.23526842182653,
+            1.6168419293054943,
+            21.46673847363057
+          ],
+          "yaw": 278,
+          "pitch": -12,
+          "fov": 62,
+          "time": "midday",
+          "q": "performance",
+          "walkable": true,
+          "floor": 0,
+          "surface": "tile",
+          "frames": 24
+        },
+        {
+          "xyz": [
+            -169.7436986079842,
+            1.621128437019514,
+            21.53623247508314
+          ],
+          "yaw": 278,
+          "pitch": -12,
+          "fov": 62,
+          "time": "midday",
+          "q": "performance",
+          "walkable": true,
+          "floor": 0,
+          "surface": "tile",
+          "frames": 29
+        }
+      ]
+    },
+    {
+      "fn": "touch-H8.jpg",
+      "pose": {
+        "xyz": [
+          -183.1,
+          1.6192778491343476,
+          24.6
+        ],
+        "yaw": 78,
+        "pitch": -7,
+        "fov": 62,
+        "time": "midday",
+        "q": "performance",
+        "walkable": true,
+        "floor": 0,
+        "surface": "deck",
+        "frames": 30
+      },
+      "walk": [
+        {
+          "xyz": [
+            -183.1,
+            1.6172364313255059,
+            24.6
+          ],
+          "yaw": 78,
+          "pitch": -7,
+          "fov": 62,
+          "time": "midday",
+          "q": "performance",
+          "walkable": true,
+          "floor": 0,
+          "surface": "deck",
+          "frames": 31
+        },
+        {
+          "xyz": [
+            -182.91721900378047,
+            1.6166433810669123,
+            24.56087923347973
+          ],
+          "yaw": 78,
+          "pitch": -7,
+          "fov": 62,
+          "time": "midday",
+          "q": "performance",
+          "walkable": true,
+          "floor": 0,
+          "surface": "deck",
+          "frames": 36
+        },
+        {
+          "xyz": [
+            -183.40286422531315,
+            1.6175526427990208,
+            24.664127302770467
+          ],
+          "yaw": 78,
+          "pitch": -7,
+          "fov": 62,
+          "time": "midday",
+          "q": "performance",
+          "walkable": true,
+          "floor": 0,
+          "surface": "tile",
+          "frames": 41
+        }
+      ]
+    }
+  ],
+  "probe": {
+    "spots": [
+      [
+        [
+          -176.66,
+          20.09
+        ],
+        false
+      ],
+      [
+        [
+          -171.28,
+          19.6
+        ],
+        false
+      ],
+      [
+        [
+          -164,
+          25
+        ],
+        false
+      ],
+      [
+        [
+          -163.63342709805067,
+          25.291277534212803
+        ],
+        true
+      ],
+      [
+        [
+          -164.06939986893096,
+          26.191237390568062
+        ],
+        true
+      ],
+      [
+        [
+          -162.35,
+          22.56
+        ],
+        true
+      ]
+    ],
+    "rays": [
+      {
+        "a": [
+          -162.35,
+          22.56
+        ],
+        "b": [
+          -164.06939986893096,
+          26.191237390568062
+        ],
+        "end": [
+          -164.06394849643755,
+          26.179724520301132
+        ],
+        "back": [
+          -162.38851569292376,
+          22.641342116395204
+        ],
+        "samples": 81,
+        "issues": 23
+      },
+      {
+        "a": [
+          -183.1,
+          24.6
+        ],
+        "b": [
+          -176.66,
+          20.09
+        ],
+        "end": [
+          -182.47387256308426,
+          24.161516344644387
+        ],
+        "back": [
+          -183.07892969863425,
+          24.585244245472083
+        ],
+        "samples": 129,
+        "issues": 0
+      },
+      {
+        "a": [
+          -170,
+          21.5
+        ],
+        "b": [
+          -169,
+          19
+        ],
+        "end": [
+          -169.0195279709582,
+          19.04881992739556
+        ],
+        "back": [
+          -169.96657567563145,
+          21.4164391890786
+        ],
+        "samples": 55,
+        "issues": 0
+      },
+      {
+        "a": [
+          -161,
+          25.4
+        ],
+        "b": [
+          -164.26,
+          19.21
+        ],
+        "end": [
+          -164.2362454386172,
+          19.255104519926217
+        ],
+        "back": [
+          -161.04193838581364,
+          25.32036852509621
+        ],
+        "samples": 137,
+        "issues": 0
+      }
+    ],
+    "showers": [
+      [
+        "np-shower-east",
+        false
+      ],
+      [
+        "np-shower-north-e",
+        true
+      ],
+      [
+        "np-shower-north-w",
+        true
+      ]
+    ]
+  },
+  "errors": []
+}
