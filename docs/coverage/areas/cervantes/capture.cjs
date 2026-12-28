@@ -20,7 +20,7 @@ async function pilotViews(page) {
     for (const [id,photo,[x,z],yaw,pitch] of [
       ['door','IMG_2327',point(49,0),280,-38],
       ['wall','IMG_2794',point(71,0),65,-8],
-      ['pollard','IMG_2446',point(132,0),300,-12],
+      ['pollard','IMG_3202',point(132,0),300,-12],
       ['threshold','IMG_2275',point(6,0),239,-14],
     ]) cams.push({id,photo,x,z,yaw,pitch})
     return cams
@@ -29,7 +29,6 @@ async function pilotViews(page) {
   for (const light of ['midday','golden']){
     if(light==='golden') await page.selectOption('#s-time','golden',{force:true})
     for(const h of cams){
-
       const {id,x,z,yaw,pitch,photo}=h
       const data=await page.evaluate(h=>{
         const a=window.__pilot
@@ -80,7 +79,7 @@ async function travel(page) {
       ['alberto-south',point(95.5,0),point(95.5,5)],
       ['east-steps',point(90,-.32),point(95.5,-.32)],
       ['east-ramp',point(90,.32),point(95.5,.32)],
-      ['seat',point(119,0),point(119,2)],
+      ['opposite-seat',point(119,0),point(119,2)],
       ['thuja',point(126,0),point(126,-2)],
       ['lawn',point(132,0),point(132,-3)],
       ['picasso',point(137,0),point(141,0)])
@@ -211,6 +210,44 @@ async function touch(browser){
 }
 
 async function main(){
+  if(process.argv.includes('--check')){
+    const assert=require('node:assert/strict')
+    const load=name=>JSON.parse(fs.readFileSync(path.join(root,name+'.json')))
+    const {edges}=load('travel')
+    const views=load('views')
+    assert.deepEqual(views.errors,[])
+    assert.equal(views.views.length,23)
+    for(const v of views.views){
+      for(const light of ['midday','golden'])
+        assert(v.captures.some(c=>c.mode==='afterlight'&&c.camera.light===light),v.id+' '+light)
+      if(!['H1','H2','H6','H9'].includes(v.id)){
+        for(const mode of ['layout','details'])
+          assert(v.captures.some(c=>c.mode===mode),v.id+' '+mode)
+      }
+      for(const c of v.captures){
+        assert(cameraMatches(v.pose,c.camera),c.file)
+        assert.equal(c.camera.fov,62)
+        assert.equal(hash(fs.readFileSync(path.join(dir,c.file))),c.sha256,c.file)
+      }
+    }
+    const inventory=JSON.parse(fs.readFileSync(path.join(__dirname,'inventory.json')))
+    for(const e of inventory.records.filter(e=>e.category==='edge')){
+      const edge=edges.find(r=>r.id===e.id)
+      assert(edge?.forward&&edge.reverse,e.id)
+    }
+    const byId=id=>edges.find(e=>e.id===id)
+    for(const direction of ['forward','back','reverse']){
+      for(const id of ['east-ramp','east-steps'])
+        assert.equal(byId(id)[direction].status,'reached',id+' '+direction)
+    }
+    assert.equal(byId('alberto').forward.status,'stopped','known Alberto gap')
+    assert.equal(byId('alberto').reverse.status,'no start')
+    assert.equal(byId('alberto').back.status,'reached')
+    assert.equal(byId('thuja').forward.status,'stopped','planter must stay solid')
+    assert.equal(byId('walk:path-tunnel:miguel-source').forward.status,'unplaced')
+    assert(views.touch.legs[0][2]<18.56&&views.touch.legs[1][2]>18.88)
+    return
+  }
   if(!process.env.CERVANTES_OUTPUT) throw Error('Set CERVANTES_OUTPUT to a scratch directory')
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE})
   try{
