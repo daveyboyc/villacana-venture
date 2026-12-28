@@ -47,6 +47,11 @@ class ReviewTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing'):
             review.check(self.out, False)
 
+    def test_changed_traversal(self):
+        self.frames.reverse()
+        with self.assertRaisesRegex(ValueError, 'order'):
+            self.check()
+
     def test_repeated_view(self):
         self.frames.append(self.frames[0])
         with self.assertRaisesRegex(ValueError, 'duplicate'):

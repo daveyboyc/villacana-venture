@@ -324,6 +324,10 @@ Supervised trial. Rejected twice and parked; Dave asked for a third round, which
   patio in Afterlight.
 - **Pace:** one small piece used up the limit twice, so every three hours is too often. Start with one piece a day at most.
 
+## Review workflow adoption · #598
+
+Dave adopted the three-step process for all future improvements after the [trial](https://github.com/daveyboyc/villacana-venture/pull/598). Repeating the original traversal reduced differences on unchanged phone views from 28 to three. Keep the reference order fixed, use the smoke test early and verify the full packet on the stable head. The next application is #602.
+
 ## North Pool and Calle Elena · 28 December 2026
 
 Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #585 and #589 into Afterlight for #451. Used the production scene as the base to retain the resort joins, shower fittings, ring clearances and existing patios. See [the comparison protocol and estimates](PILOT.md#north-pool-integration-on-afterlight).
