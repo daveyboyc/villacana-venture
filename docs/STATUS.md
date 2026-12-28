@@ -5,6 +5,10 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 28 December 2026. The coordinator is not scheduled yet.
 
+## Picasso entry · #661
+
+[Replay both approaches and inspect the photographs](reviews/picasso-661/README.md) · [#710](https://github.com/daveyboyc/villacana-venture/pull/710). The lowered beam stops the player from both sides. Back up and use the brick path west of the island. The raised exit remains open in the simulation. Retire the direct diagonal through the arm and flag the planter at the old north-lanes endpoint for the next survey. No grade change. Both island-end photos remain outstanding.
+
 ## Planting detail · #708
 
 [Matched views and live cameras](reviews/planting-708/README.md) · [#709](https://github.com/daveyboyc/villacana-venture/pull/709). The exposed west hedge at Middle Pool has leaf sprays across the end. Eva and Teodoro use clipped rows on woody forks and branching climbers in the two tubs. The dimensions are estimates. Use the planter and wall tests below when changing these meshes.

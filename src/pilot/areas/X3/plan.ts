@@ -326,6 +326,35 @@ export function x3Height(x: number, z: number): number | undefined {
   return y;
 }
 
+// Both X3 booms pivot on a flange beside the cabinet. Keep the rendered
+// angle and the walking footprint together, in the frame of that flange.
+function barrier(spec: typeof carPark.barriers[number], raisedAngleDeg: number) {
+  const pivot = spec.pivot as P2;
+  const restPost = spec.restPost as P2;
+  const axis = frameFrom(pivot, [restPost[0] - pivot[0], restPost[1] - pivot[1]]);
+  const offset = 0.21;
+  const [ox, oz] = toWorld(axis, 0, offset);
+  const frame = { ...axis, ox, oz };
+  const rest: P2 = [restPost[0] + axis.cx * offset, restPost[1] + axis.cz * offset];
+  const pivY = x3Y(...pivot);
+  const restY = x3Y(...restPost);
+  // Preserve the existing end clearances and length along the grade.
+  const armLen = Math.hypot(rest[0] - ox - axis.ax * 0.07, rest[1] - oz - axis.az * 0.07, restY - pivY);
+  const angle = (raisedAngleDeg * Math.PI) / 180;
+  return { pivot, frame, rest, pivY, restY, armLen, angle, start: -0.04, halfWidth: 0.024 };
+}
+
+export const ENTRY_BARRIER = barrier(carPark.barriers[0], 0);
+export const EXIT_BARRIER = barrier(carPark.barriers[1], 68);
+
+function inLoweredArm(x: number, z: number, boom: typeof ENTRY_BARRIER): boolean {
+  if (boom.angle > 0) return false;
+  const [along, across] = toLocal(boom.frame, x, z);
+  const margin = 0.28; // Same shoulder clearance as parked cars.
+  return along >= boom.start - margin && along <= boom.armLen + margin &&
+    Math.abs(across) <= boom.halfWidth + margin;
+}
+
 /** Check whether (x, z) hits any parked vehicle footprint (with pedestrian shoulder margin). */
 function inParkedCar(x: number, z: number, margin = 0.28): boolean {
   for (const car of PARKED_CARS) {
@@ -417,6 +446,7 @@ export function x3Walk(x: number, z: number): boolean {
   // Bin yard, gatehouse, formal parterre bed, parked cars, X3I service dumpsters, beach-lane bollard
   if (pointInPoly(x, z, BIN_YARD_RING)) return false;
   if (pointInPoly(x, z, GATEHOUSE_RING)) return false;
+  if (inLoweredArm(x, z, ENTRY_BARRIER) || inLoweredArm(x, z, EXIT_BARRIER)) return false;
   if (pointInPoly(x, z, PARTERRE_RING)) return false;
   if (inParkedCar(x, z)) return false;
   for (const [dx0, dz0] of [
