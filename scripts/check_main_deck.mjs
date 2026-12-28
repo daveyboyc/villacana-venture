@@ -30,9 +30,13 @@ try {
     });
     const waters = ["main","toddler"].map(id => poolSource(map.pools).require(id));
     const circuit = [[-4.85,87.3],[-5,81],[-7,78],[-11,77.5],[-15,77.4],[-17,77],[-20,78],[-23,78.6],[-26.5,80.1],[-28.4,81.5],[-29.22,82.2],[-29.7,83.1],[-30,85],[-32,91],[-31,96],[-29,98],[-25,100],[-21,102],[-17,103.6],[-13,103],[-8,100],[-5,97],[-5,92]];
+    // The old direct leg crosses the Base east ladder's 53 cm socket.
+    // Reproduce that stop, then skirt both rails between the SAME endpoints.
+    const blockedSocket = !pair.walk(-6.604651162790698, 98.6046511627907);
+    circuit.splice(21,0,[-6,98.6]);
     const failed = [];
-    for (const [i,[x,z]] of circuit.entries()) {
-      const [a,b] = circuit[(i+1)%circuit.length];
+    for (const route of [circuit, [...circuit].reverse()]) for (const [i,[x,z]] of route.entries()) {
+      const [a,b] = route[(i+1)%route.length];
       const n = Math.ceil(Math.hypot(a-x,b-z)/0.1);
       for (let k=0;k<n;k++) {
         const u = x+(a-x)*k/n,v = z+(b-z)*k/n;
@@ -49,6 +53,13 @@ try {
     const changed = await mainPools(map,inland);
     const after = changed.basins.getObjectByName("main-water").geometry.getAttribute("position");
     return {
+      blockedSocket,
+      fittings: pair.loaded.every(Boolean) && pair.obstacles.length === 9 &&
+        new Set(pair.obstacles.map(({x,z})=>[x,z].join(","))).size === 9 &&
+        pair.obstacles.every(o=>!pair.walk(o.x,o.z)),
+      finish: ["main-pool-deck-tiles","main-pool-edge-mat","main-deck-surround"].every(name =>
+        pair.mesh.getObjectByName(name)?.geometry.attributes.position.count > 0) && !!pair.mesh.material.map,
+      datumError: Math.max(...waters.flat().map(([x,z])=>Math.abs(pair.groundY(x,z)-pair.floor))),
       floor: pair.floor, failed, surfaces: surfaces.sort(), registry: map.pools.map(p=>p.id).sort(),
       guards: waters.every(r=>r.every(([x,z])=>!pair.walk(x,z))),
       changed: hasVertex(before,old) && !hasVertex(after,old) && hasVertex(after,ring[3]) && source.rings.includes(ring),
@@ -59,6 +70,10 @@ try {
   console.log(result);
   assert.deepEqual(result.surfaces,result.registry);
   assert.equal(result.water,2);
+  assert.equal(result.blockedSocket,true);
+  assert.equal(result.fittings,true);
+  assert.equal(result.finish,true);
+  assert.ok(result.datumError < 1e-5);
   assert.equal(result.changed,true);
   assert.equal(result.guards,true);
   assert.equal(result.outside,false);

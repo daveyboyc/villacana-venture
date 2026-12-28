@@ -161,7 +161,7 @@ export async function buildCoast(
     )[0];
   };
   const groundY = (x: number, z: number) =>
-    pair.walk(x,z) ? pair.floor : south.walk(x, z) ? south.floor(x, z) : groundHit(x, z)?.point.y ?? inland(x, z);
+    pair.walk(x,z) ? pair.groundY(x,z) : south.walk(x, z) ? south.floor(x, z) : groundHit(x, z)?.point.y ?? inland(x, z);
   const surfaceAt: World["surfaceAt"] = (x, z) => {
     if (!beach.walkable(x, z)) return "tile";
     const o = groundHit(x, z)?.object;

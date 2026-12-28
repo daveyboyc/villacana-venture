@@ -1,4 +1,5 @@
-import type { SkeletonPool } from "./types";
+import { nearestWall } from "./water";
+import type { SkeletonPool, Vec2 } from "./types";
 
 /** Preserve registry order, including the correspondence with Base's per-ring styles. */
 export function poolSource(pools: SkeletonPool[]) {
@@ -16,4 +17,22 @@ export function poolSource(pools: SkeletonPool[]) {
       return pool.ring;
     },
   };
+}
+
+/** Base projects nearby ladders to the basin wall and turns each ring towards it. */
+export function fittingAnchor(
+  prop: { kind: string; x: number; z: number },
+  rings: Vec2[][],
+  ground: (x: number, z: number) => number,
+) {
+  const wall = nearestWall(prop.x, prop.z, rings);
+  let { x, z } = prop;
+  let turn = 0;
+  if (wall && prop.kind === "pool_ladder") {
+    if (wall.d <= 1) [x, z] = wall.q;
+    turn = Math.atan2(wall.n[0], wall.n[1]);
+  } else if (wall && wall.d > 0.01) {
+    turn = Math.atan2(wall.q[0] - x, wall.q[1] - z);
+  }
+  return { x, y: ground(x, z), z, turn };
 }

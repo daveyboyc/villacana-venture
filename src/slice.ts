@@ -386,7 +386,7 @@ async function boot(): Promise<void> {
   if (mainPool) addPicassoLawnWall(scene);
   const mainRing = skeleton.pools.find((p) => p.id === "main")?.ring;
   const toddlerRing = skeleton.pools.find((p) => p.id === "toddler")?.ring;
-  if (mainPool && mainRing && toddlerRing) addMainPoolLawn(scene, mainRing, toddlerRing, !layoutOnly, liveGroundY);
+  if (mainPool && mainRing && toddlerRing) addMainPoolLawn(scene, mainRing, toddlerRing, !layoutOnly, liveGroundY, skeleton.props);
   addGroundPlan(scene, liveGroundY, !layoutOnly, (x, z) => Math.hypot(x - centre.x, z - centre.z) < RADIUS + 25);
   if (skeleton.seaWall) addSeaWall(scene, skeleton.seaWall.points, seaside ? paseoWallCovers : undefined);
 
