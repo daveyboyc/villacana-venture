@@ -47,6 +47,8 @@ def clean_head():
 
 
 def capture(out, smoke):
+    if out.resolve().is_relative_to(ROOT):
+        raise ValueError('Keep review output outside the checkout')
     head = clean_head()
     out.mkdir(parents=True)
     with socket.socket() as port_probe:
@@ -68,7 +70,7 @@ def capture(out, smoke):
             raise ValueError('Vite did not become ready')
         for profile in profiles(smoke):
             stills = [v for v in views(profile, smoke) if v not in TIMED]
-            env = dict(os.environ, PILOT_BASE=base, PATIO='1', FOLIAGE_STATS='1',
+            env = dict(os.environ, PILOT_BASE=base, NORTH_REVIEW='1', PATIO='1', FOLIAGE_STATS='1',
                        PHONE=str(int(profile == 'phone')), NORTH_SWEEP='0',
                        QUALITY='balanced' if profile == 'bal' else 'performance',
                        WATER_SWEEP=str(int(not smoke)), VIEWS=','.join(stills),
@@ -81,13 +83,10 @@ def capture(out, smoke):
         server.wait(timeout=15)
     if clean_head() != head:
         raise ValueError('HEAD changed during capture')
-    (out / 'run.json').write_text(json.dumps({'head': head, 'smoke': smoke}) + '\n')
+    return head
 
 
 def check(out, smoke):
-    run = json.loads((out / 'run.json').read_text())
-    if run != {'head': clean_head(), 'smoke': smoke}:
-        raise ValueError('Wrong revision or capture mode')
     rows = []
     for profile in profiles(smoke):
         directory = out / profile
@@ -97,6 +96,7 @@ def check(out, smoke):
             raise ValueError(f'{profile}: wrong viewport')
         expected = {(v, t) for v in views(profile, smoke)
                     for t in (['midday'] if smoke else ['midday', 'golden'])}
+        sweeps = {}
         for frame in data['frames']:
             v, light = frame['id'], frame['time']
             if (v, light) not in expected:
@@ -124,20 +124,46 @@ def check(out, smoke):
                 raise ValueError(f'{label}: invalid render counts')
             old_calls, old_triangles, sha = BASE['profiles'][profile][key]
             digest = hashlib.sha256(image.read_bytes()).hexdigest()
+            if v in TIMED:
+                sweeps.setdefault(light, set()).add(digest)
             rows.append((label, v, digest != sha, calls-old_calls, triangles-old_triangles))
         if expected:
             raise ValueError(f'{profile}: missing {sorted(expected)}')
+        if any(len(hashes) == 1 for hashes in sweeps.values()):
+            raise ValueError(f'{profile}: four identical timed frames')
     return rows
 
 
-def report(out, smoke, rows):
+def receipt(out, head, smoke):
+    # Detect accidental changes to a completed packet. This is not a signature.
+    digest = hashlib.sha256()
+    for path in sorted(out.rglob('*')):
+        if path == out / 'run.json' or path.is_dir():
+            continue
+        digest.update(path.relative_to(out).as_posix().encode() + b'\0')
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return dict(head=head, smoke=smoke, sha256=digest.hexdigest())
+
+
+def recheck(out, smoke):
+    run = json.loads((out / 'run.json').read_text())
+    if run != receipt(out, clean_head(), smoke):
+        raise ValueError('Wrong revision, capture mode or modified evidence')
+    return check(out, smoke)
+
+
+def report(out, smoke, rows, head):
     title = 'SMOKE ONLY' if smoke else 'Full set'
     summary = (f'{title} · {len(rows)} captures · {sum(r[2] for r in rows)} changed JPEGs '
                f'vs {BASE["commit"][:8]} · independent review required')
     html = ['<!doctype html><meta charset="utf-8"><title>North Pool review</title>',
             '<style>body{font:16px system-ui;margin:3%}img{width:48%;max-height:72vh;object-fit:contain}</style>',
-            f'<h1>North Pool · {git("rev-parse", "HEAD")}</h1><p>{summary}</p>',
+            f'<h1>North Pool · {head}</h1><p>{summary}</p>',
             '<p>Reference photo on the left, candidate on the right. Counts are changes from baseline.</p>']
+    for i, metric in [(3, 'calls'), (4, 'triangles')]:
+        worst = max(rows, key=lambda row: row[i])
+        if worst[i] > 0:
+            html.append(f'<p>Largest increase in {metric} · {worst[0]} (+{worst[i]:,})</p>')
     photos = out / 'photos'
     photos.mkdir(exist_ok=True)
     for label, v, changed, calls, triangles in sorted(rows, key=lambda r: not r[2]):
@@ -159,8 +185,14 @@ if __name__ == '__main__':
     args = parser.parse_args()
     output = args.directory.resolve()
     try:
-        if not args.check:
-            capture(output, args.smoke)
-        report(output, args.smoke, check(output, args.smoke))
+        if args.check:
+            rows = recheck(output, args.smoke)
+            print(f'{len(rows)} captures verified · independent review required')
+        else:
+            head = capture(output, args.smoke)
+            rows = check(output, args.smoke)
+            report(output, args.smoke, rows, head)
+            record = receipt(output, head, args.smoke)
+            (output / 'run.json').write_text(json.dumps(record) + '\n')
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         parser.exit(1, f'North Pool review incomplete: {exc}\n')
