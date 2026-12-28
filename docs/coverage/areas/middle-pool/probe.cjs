@@ -212,4 +212,140 @@ async function run(){
   } finally {save(); await browser.close()}
 }
 
-run().catch(e=>{console.error(e);process.exitCode=1})
+// Test the drawn south path separately from the older straight Eva axis.
+// Rebuild the same world without a renderer, as in pilot_MP1_route.cjs.
+async function network(){
+  const previous=JSON.parse(fs.readFileSync(path.join(__dirname,'traces.json')))
+  const browser=await chromium.launch({executablePath})
+  try {
+    const page=await auditPage(browser,false,previous.findings)
+    await page.goto(url+'/map/skeleton.json')
+    previous.surround={revision:report.revision,browser:browser.version(),timestamp:report.timestamp,
+      ...await page.evaluate(async()=>{
+        const {Scene}=await import('/node_modules/three/build/three.module.js')
+        const {Player}=await import('/src/pilot/camera/player.ts')
+        const {PRESETS}=await import('/src/pilot/config.ts')
+        const {buildWorld}=await import('/src/pilot/scene/world.ts')
+        const {middle}=await import('/src/pilot/scene/poolPlan.ts')
+        const {northHedges}=await import('/src/pilot/areas/MP1/northGarden.ts')
+        const {default:patios}=await import('/src/pilot/areas/MP1/patioPlan.ts')
+        const world=await buildWorld(new Scene(),()=>{},PRESETS.performance)
+        const player=new Player(world)
+        const round=x=>+x.toFixed(4)
+        const meshes={}
+        world.group.traverse(o=>{
+          if(!o.isMesh)return
+          const name=[o.parent?.name,o.name||o.geometry.type].filter(Boolean).join('/')
+          meshes[name]=(meshes[name]||0)+(o.isInstancedMesh?o.count:1)
+        })
+        const spans=[],runs=[]
+        function survey(name,points){
+          const samples=[]
+          for(let i=1;i<points.length;i++){
+            const [a,b]=points[i-1],[x,z]=points[i],n=Math.ceil(10*Math.hypot(x-a,z-b))
+            for(let j=0;j<n;j++)samples.push([a+(x-a)*j/n,b+(z-b)*j/n])
+          }
+          samples.push(points.at(-1))
+          const sections=[]
+          for(const [x,z] of samples){
+            const open=world.walkable(x,z),pt=[x,z].map(round)
+            if(sections.at(-1)?.open!==open)sections.push({open,from:pt,count:0})
+            sections.at(-1).count++
+            sections.at(-1).to=pt
+          }
+          spans.push({name,sections})
+        }
+        // Independent starts at both endpoints. Each run retraces only
+        // checkpoints actually reached before the first stall.
+        function run(name,points){
+          for(const direction of ['out','reverse']){
+            const [start,...targets]=direction==='out'?points:[...points].reverse()
+            const log={name,direction,start,targets,trace:[],retreat:[]}
+            runs.push(log)
+            if(!world.walkable(...start)){log.blockedStart=true;continue}
+            player.teleport(...start,0,-10)
+            function move([X,Z],trace){
+              for(let j=0;j<500;j++){
+                const {x,z}=player
+                trace.push([x,z,world.groundY(x,z),player.y].map(round))
+                if(Math.hypot(x-X,z-Z)<.08)return true
+                player.yaw=Math.atan2(X-x,z-Z)
+                player.update(.05,{move:{x:0,y:1},lookDX:0,lookDY:0,crouch:false,run:false},0)
+                if(j>6&&Math.hypot(player.x-x,player.z-z)<.0001)break
+              }
+              return false
+            }
+            const reached=[start]
+            for(const pt of targets){
+              if(!move(pt,log.trace))break
+              reached.push(pt)
+            }
+            log.completed=reached.length===points.length
+            if(log.completed)reached.pop()
+            log.returned=reached.reverse().every(pt=>move(pt,log.retreat))
+          }
+        }
+        const south=patios.sides.find(s=>s.path).path
+        const ring=[...middle.deck,middle.deck[0]]
+        survey('deck perimeter',ring)
+        survey('south stone',south)
+        run('south stone',south)
+        run('south direct',[[-133.55,99.15],[-128.04,101.3]])
+        run('west to south gate',[[-133.55,99.15],[-133,97.45],[-130.5,97.45],[-129.61,98.73],[-126.48,103.85]])
+        run('east lawn',[[-117.75,94.3],[-118.3,85]])
+        run('north deck',[[-132.4,85.55],[-132.4,86.9],[-128.57,86.9],[-125,86.5],[-121.6,86.95]])
+        run('west deck',[[-136.5,93],[-135.6,91],[-134,88.4],[-132.4,86.9]])
+        run('west to water',[[-136.5,93],[-135.55,91],[-128.57,91.95]])
+        const hedgeEnds=northHedges.flatMap(h=>[h.from,h.to]).map(p=>({at:p.map(round),open:world.walkable(...p)}))
+        return {spans,runs,hedgeEnds,meshes}
+      })}
+    Object.assign(report,previous)
+    save()
+  }finally{await browser.close()}
+}
+
+async function check(){
+  const assert=require('node:assert/strict')
+  const d=require('./inventory.json')
+  const t=require('./traces.json')
+  assert.equal(d.valid,true)
+  assert.equal(new Set(d.records.map(r=>r.id)).size,1490)
+  assert.equal(d.summaries[0].missingParity.length,75)
+  const file='layout-checks.local/coverage/middle-pool.json'
+  if(fs.existsSync(file)){
+    const current=JSON.parse(fs.readFileSync(file))
+    assert.equal(current.fingerprint,d.fingerprint)
+    assert.deepEqual(current.records,d.records)
+    assert.deepEqual(current.summaries,d.summaries)
+  }
+  const photos=fs.readFileSync(path.join(__dirname,'photos.md'),'utf8')
+  const links=[...photos.matchAll(/\]\(\.\.\/\.\.\/\.\.\/\.\.\/([^)]+)\) \| [^|]+ \| `([a-f0-9]{16})`/g)]
+  assert.equal(links.length,43)
+  for(const [,source,digest] of links)assert.equal(hash(fs.readFileSync(source)).slice(0,16),digest,source)
+  assert.equal(t.views.length,16)
+  for(const view of t.views){
+    const control=/^H(1|2|6|9|11|12)$/.test(view.id)
+    assert.deepEqual(view.captures.map(c=>c.mode==='afterlight'?c.camera.light:c.mode),control?['midday']:['midday','golden','layout','details'])
+    for(const {file,camera,sha256,mode} of view.captures){
+      assert.equal(hash(fs.readFileSync(path.join(dir,file))),sha256,file)
+      assert.ok(cameraMatches(view.pose,camera),file)
+      assert.equal(camera.fov,62,file)
+      if(mode==='afterlight')assert.ok(camera.walkable,file)
+      else assert.equal(camera.details,mode==='layout'?'off':'done',file)
+    }
+  }
+  for(const name of ['west stairs','Eva stairs','Eva ramp','north','cross','Silvia']){
+    const pair=t.regions.elena.filter(r=>r.name===name)
+    assert.equal(pair.length,2)
+    assert.ok(pair.every(r=>r.reached),name)
+  }
+  for(const name of ['planter','water','south']){
+    assert.equal(t.regions.elena.find(r=>r.name===name&&r.direction==='out').reached,false)
+  }
+  assert.equal(t.surround.spans.length,2)
+  assert.equal(t.surround.runs.length,14)
+  console.log('Middle pool inventory, sources, captures and route controls checked. Browser findings:',t.findings)
+}
+
+const task=process.argv.includes('--check')?check:process.argv.includes('--network')?network:run
+task().catch(e=>{console.error(e);process.exitCode=1})
