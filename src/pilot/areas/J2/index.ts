@@ -191,6 +191,36 @@ function houses(group: THREE.Group, y: (s: number, d: number) => number) {
   }
 }
 
+// The shared hedge pieces have a leafy envelope wider than their nominal
+// length. Keep their roots on the same beds, clear of the J2 house returns.
+// Small offsets are estimated against the generated leaves and wall faces.
+const patioReturns = walls
+  .filter((w) => w.id.startsWith("jorge-patio-wall-"))
+  .map((w) => local(w.points[1][0], w.points[1][1])[0]);
+function fitPlant(o: THREE.Object3D, id: string, s: number, d: number) {
+  if (id === "hedge") {
+    if (patioReturns.some((station) => Math.abs(s - station) < 0.75)) {
+      // IMG_2182/2230. The hedge follows the 50 cm white plinth.
+      d = -data.boundary.offset;
+      o.scale.z *= 0.75;
+    } else if (Math.abs(s - 104.84) < 0.1) {
+      // Keep the first segment off the garden wall at station 104.41.
+      s += 0.10;
+      o.scale.x *= 0.83;
+    } else return;
+  } else if (id === "gateway-hedge") {
+    // IMG_2697. The three pieces run along the transverse gateway wall.
+    // Turn their long axes parallel to it and clear the pier by the path.
+    o.rotation.y -= Math.PI / 2;
+    d -= 0.17;
+  } else if (id === "west-shrub" && s > 23 && s < 26) {
+    // Both crowns abut the house front at offset 3.22 m.
+    d -= 0.16;
+  } else return;
+  o.userData.base = at(s, d);
+  [o.position.x, o.position.z] = o.userData.base;
+}
+
 export async function buildJorge(
   scene: THREE.Scene,
 ): Promise<Omit<World, "arch" | "mats">> {
@@ -297,6 +327,7 @@ export async function buildJorge(
       const base = o.userData.base as P2 | undefined;
       if (base) {
         const [s, d] = local(...base);
+        fitPlant(o, id, s, d);
         const onPath = id.startsWith("cover-") && id !== "cover-green";
         const support =
           id === "hedge"

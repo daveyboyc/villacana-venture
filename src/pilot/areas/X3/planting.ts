@@ -837,6 +837,7 @@ function buildClippedHedgeRun(
   seedMin = 0.14,
   seedMax = 0.38,
   yFn: (x: number, z: number) => number = x3Y,
+  plantingLengths?: number[],
 ): void {
   const segCount = closed ? pts.length : pts.length - 1;
   const coreW = width * 0.76;
@@ -883,7 +884,7 @@ function buildClippedHedgeRun(
 
     // Rooted woody inner stems & lush angled leaf tufts along both flanks and crown
     const tuftStep = 0.42;
-    const count = Math.max(1, Math.round(len / tuftStep));
+    const count = Math.max(1, Math.round((plantingLengths?.[i] ?? len) / tuftStep));
     for (let k = 0; k < count; k++) {
       const t = (k + 0.5) / count;
       const wx = a[0] + dx * t + (rng() - 0.5) * 0.06;
@@ -3352,7 +3353,9 @@ export function buildX3PlantingAndProps(
     // Tall Washingtonia palms rising behind the long white car-park wall (IMG_3124/3125/3129)
     const [gpX, gpZ] = [-100.4, -70.6];
     buildTallPalm(palmBark, stemGreen, leaf, rng, gpX, gpZ, 11.2, 18, x3Y(gpX, gpZ) + 0.195);
-    const [bwp1X, bwp1Z] = servicePt(2.6, -5.6);
+    // The flowerpot wall (IMG_3099) runs across s=2.5. Root the
+    // Washingtonia in the north hedge, clear of both plaster faces.
+    const [bwp1X, bwp1Z] = servicePt(3.45, -5.6);
     const [bwp2X, bwp2Z] = servicePt(8.2, -4.4);
     buildTallPalm(palmBark, stemGreen, leaf, rng, bwp1X, bwp1Z, 11.8, 18);
     buildTallPalm(palmBark, stemGreen, leaf, rng, bwp2X, bwp2Z, 10.6, 16);
@@ -3387,18 +3390,25 @@ export function buildX3PlantingAndProps(
     const inset = formalGarden.parterre.hedge.inset;
     const hu = halfU - inset;
     const hv = halfV - inset;
+    // The bin-store extension (IMG_3099) cuts diagonally across the north
+    // edge by up to 0.48 m, plus 0.12 m of plaster. Leave room for 0.5 m
+    // leaf sprays on the garden side. Keep the original tuft counts so the
+    // shared random stream for the rest of the garden stays unchanged.
+    const northV = -halfV + 1.2;
     buildClippedHedgeRun(
       core,
       bark,
       leaf,
       rng,
-      [parterrePt(-hu, -hv), parterrePt(hu, -hv), parterrePt(hu, hv), parterrePt(-hu, hv)],
+      [parterrePt(-hu, northV), parterrePt(hu, northV), parterrePt(hu, hv), parterrePt(-hu, hv)],
       0.55,
       0.65,
       true,
       0.04,
       0.14,
       0.36,
+      x3Y,
+      [2 * hu, 2 * hv, 2 * hu, 2 * hv],
     );
 
     // Seamless circular clipped boxwood ring around the parterre fountain (r = 2.65 m)

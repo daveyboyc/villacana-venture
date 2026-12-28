@@ -46,6 +46,19 @@ try {
   }
   check({lane: "garden", x: 0, z: 0, nx: 0, nz: 1, width: garden.hw - garden.path - .12},
     WALK_FLOOR, -.325, .325);
+  // Cervantes posts and the north garden wall, in the lane frame.
+  for (const [side, s, wall] of [[1, 41.95, 1.697], [1, 37.45, 1.89], [-1, 41.95, 1.89]]) {
+    const b = { lane: "cervantes", x: 0, z: 0, s, nx: side * .512, nz: side * .859, width: .95 };
+    const fit = narrowBed(b);
+    for (const [matrix, reach] of [[fit.cover, .8], [fit.fan, 1.1]]) {
+      for (const r of [-reach, reach]) {
+        const p = new Vector3(r*b.nx, .3, r*b.nz).applyMatrix4(matrix);
+        const offset = 1.4 + p.x*b.nx + p.z*b.nz;
+        assert.ok(offset > .874 && offset < wall, "Cervantes plant crossed the kerb or garden wall");
+      }
+    }
+    check(b, 0, .874 - 1.4, wall - 1.4);
+  }
   assert.equal(narrowBed({width: .95}), undefined, "wide beds stay unchanged");
   console.log("PASS lane soil, kerb clearance, downpipe, garden and plant depth");
 } finally {

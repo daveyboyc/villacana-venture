@@ -10,7 +10,7 @@ import { paving, lime, mulch } from "./surfaces";
 import * as THREE from "three";
 import type { Mats } from "../../scene/materials";
 import { MeshBuilder, type V3 } from "../../util/mesh";
-import { axis, end, floor, offset, stations } from "./plan";
+import { axis, end, floor, gateBedBack, offset, stations } from "./plan";
 
 export function buildW2(m: Mats, density = 1, includeGarden = true) {
   const group = new THREE.Group();
@@ -205,10 +205,10 @@ export function buildW2(m: Mats, density = 1, includeGarden = true) {
   slab(
     batch(earth),
     [
-      edgePoint(32.08, -2.27),
+      edgePoint(32.08, gateBedBack),
       edgePoint(32.08, offset(32.08) - 1.081),
       edgePoint(stop - 0.08, offset(stop - 0.08) - 1.081),
-      edgePoint(stop - 0.08, -2.27),
+      edgePoint(stop - 0.08, gateBedBack),
     ],
     0.02,
   );
