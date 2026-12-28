@@ -3190,6 +3190,24 @@
    ],
    "requests": [
     {
+     "id": "alberto-cervantes-reverse",
+     "area": "cervantes",
+     "ask": "From the public side of the Alberto mouth, look back towards Cervantes. Include both step corners, both paving seams, the smooth ramp, hedge foot, signs and opposite wall in one frame. If access is restricted, stay on Cervantes and show the restriction and both corners from there.",
+     "why": "IMG_2448 and IMG_2449 look along Cervantes. The reverse is needed to place both edges where Alberto meets the crossing.",
+     "status": "open",
+     "kind": "photo",
+     "photoRequest": "alberto-cervantes-reverse",
+     "features": [
+      "street:alberto",
+      "steps:cervantes-alberto-steps"
+     ],
+     "sources": [
+      "IMG_2448.jpg",
+      "IMG_2449.jpg"
+     ],
+     "state": "open"
+    },
+    {
      "id": "cervantes-garden-door-bed-soil",
      "area": "cervantes",
      "kind": "photo",
@@ -5205,25 +5223,32 @@
      "state": "open"
     },
     {
+     "id": "alberto",
+     "area": "north-lanes",
+     "ask": "From public paving take an overlapping eye-level sequence in both directions between the signed Juan Gris junction and the Cervantes steps. Keep both paving edges, wall feet, gates, side turns and signs in consecutive frames. Include the ground beyond the Juan Gris sign. Stop at any restriction and photograph it from the public side.",
+     "why": "IMG_3143 and IMG_3144 show the Juan Gris end and IMG_2448 and IMG_2449 show Cervantes. The intervening margins and continuity of the public path are unverified.",
+     "status": "open",
+     "kind": "photo",
+     "photoRequest": "alberto",
+     "features": [
+      "street:alberto",
+      "steps:cervantes-alberto-steps"
+     ],
+     "sources": [
+      "IMG_2448.jpg",
+      "IMG_2449.jpg",
+      "IMG_3143.jpg",
+      "IMG_3144.jpg"
+     ],
+     "state": "open"
+    },
+    {
      "id": "photo-juan-gris-house-side",
      "area": "north-lanes",
      "kind": "photo",
      "ask": "From the Alberto junction, photograph both directions along the house side of Juan Gris. Include the kerb ends, side passages and pergola posts in overlapping views.",
      "why": "Locate the endpoints and setbacks of the stepped wall and planting borders relative to the tiled walk.",
      "photoRequest": "juan-gris-house-side",
-     "status": "open",
-     "sources": [],
-     "features": [],
-     "tasks": [],
-     "state": "open"
-    },
-    {
-     "id": "photo-alberto",
-     "area": "north-lanes",
-     "kind": "photo",
-     "ask": "Calle Alberto: one photo along the lane from each end.",
-     "why": "no photos at all in the north lanes",
-     "photoRequest": "alberto",
      "status": "open",
      "sources": [],
      "features": [],
@@ -9979,6 +10004,44 @@
      "state": "open"
     },
     {
+     "id": "alberto",
+     "area": "north-lanes",
+     "ask": "From public paving take an overlapping eye-level sequence in both directions between the signed Juan Gris junction and the Cervantes steps. Keep both paving edges, wall feet, gates, side turns and signs in consecutive frames. Include the ground beyond the Juan Gris sign. Stop at any restriction and photograph it from the public side.",
+     "why": "IMG_3143 and IMG_3144 show the Juan Gris end and IMG_2448 and IMG_2449 show Cervantes. The intervening margins and continuity of the public path are unverified.",
+     "status": "open",
+     "kind": "photo",
+     "photoRequest": "alberto",
+     "features": [
+      "street:alberto",
+      "steps:cervantes-alberto-steps"
+     ],
+     "sources": [
+      "IMG_2448.jpg",
+      "IMG_2449.jpg",
+      "IMG_3143.jpg",
+      "IMG_3144.jpg"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "alberto-cervantes-reverse",
+     "area": "cervantes",
+     "ask": "From the public side of the Alberto mouth, look back towards Cervantes. Include both step corners, both paving seams, the smooth ramp, hedge foot, signs and opposite wall in one frame. If access is restricted, stay on Cervantes and show the restriction and both corners from there.",
+     "why": "IMG_2448 and IMG_2449 look along Cervantes. The reverse is needed to place both edges where Alberto meets the crossing.",
+     "status": "open",
+     "kind": "photo",
+     "photoRequest": "alberto-cervantes-reverse",
+     "features": [
+      "street:alberto",
+      "steps:cervantes-alberto-steps"
+     ],
+     "sources": [
+      "IMG_2448.jpg",
+      "IMG_2449.jpg"
+     ],
+     "state": "open"
+    },
+    {
      "id": "cervantes-garden-door-bed-soil",
      "area": "cervantes",
      "kind": "photo",
@@ -10214,19 +10277,6 @@
      "features": [],
      "tasks": [],
      "state": "received"
-    },
-    {
-     "id": "photo-alberto",
-     "area": "north-lanes",
-     "kind": "photo",
-     "ask": "Calle Alberto: one photo along the lane from each end.",
-     "why": "no photos at all in the north lanes",
-     "photoRequest": "alberto",
-     "status": "open",
-     "sources": [],
-     "features": [],
-     "tasks": [],
-     "state": "open"
     },
     {
      "id": "photo-isabel",

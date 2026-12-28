@@ -80700,7 +80700,7 @@
   {
    "id": "photo-request:alberto",
    "kind": "photo-request",
-   "label": "Calle Alberto: one photo along the lane from each end.",
+   "label": "From public paving take an overlapping eye-level sequence in both directions between the signed Juan Gris junction and the Cervantes steps. Keep both paving edges, wall feet, gates, side turns and signs in consecutive frames. Include the ground beyond the Juan Gris sign. Stop at any restriction and photograph it from the public side.",
    "area": "north-lanes",
    "state": "open",
    "at": [
@@ -80711,7 +80711,23 @@
     -130.0,
     3.0
    ],
-   "why": "no photos at all in the north lanes"
+   "why": "IMG_3143 and IMG_3144 show the Juan Gris end and IMG_2448 and IMG_2449 show Cervantes. The intervening margins and continuity of the public path are unverified."
+  },
+  {
+   "id": "photo-request:alberto-cervantes-reverse",
+   "kind": "photo-request",
+   "label": "From the public side of the Alberto mouth, look back towards Cervantes. Include both step corners, both paving seams, the smooth ramp, hedge foot, signs and opposite wall in one frame. If access is restricted, stay on Cervantes and show the restriction and both corners from there.",
+   "area": "cervantes",
+   "state": "open",
+   "at": [
+    -114.16,
+    30.69
+   ],
+   "look": [
+    -112.59,
+    33.32
+   ],
+   "why": "IMG_2448 and IMG_2449 look along Cervantes. The reverse is needed to place both edges where Alberto meets the crossing."
   },
   {
    "id": "photo-request:isabel",
@@ -142683,6 +142699,46 @@
    "evidenceKind": "photo"
   },
   {
+   "id": "evidence-request:alberto",
+   "area": "north-lanes",
+   "ask": "From public paving take an overlapping eye-level sequence in both directions between the signed Juan Gris junction and the Cervantes steps. Keep both paving edges, wall feet, gates, side turns and signs in consecutive frames. Include the ground beyond the Juan Gris sign. Stop at any restriction and photograph it from the public side.",
+   "why": "IMG_3143 and IMG_3144 show the Juan Gris end and IMG_2448 and IMG_2449 show Cervantes. The intervening margins and continuity of the public path are unverified.",
+   "status": "open",
+   "kind": "evidence-request",
+   "photoRequest": "alberto",
+   "features": [
+    "street:alberto",
+    "steps:cervantes-alberto-steps"
+   ],
+   "sources": [
+    "IMG_2448.jpg",
+    "IMG_2449.jpg",
+    "IMG_3143.jpg",
+    "IMG_3144.jpg"
+   ],
+   "state": "open",
+   "evidenceKind": "photo"
+  },
+  {
+   "id": "evidence-request:alberto-cervantes-reverse",
+   "area": "cervantes",
+   "ask": "From the public side of the Alberto mouth, look back towards Cervantes. Include both step corners, both paving seams, the smooth ramp, hedge foot, signs and opposite wall in one frame. If access is restricted, stay on Cervantes and show the restriction and both corners from there.",
+   "why": "IMG_2448 and IMG_2449 look along Cervantes. The reverse is needed to place both edges where Alberto meets the crossing.",
+   "status": "open",
+   "kind": "evidence-request",
+   "photoRequest": "alberto-cervantes-reverse",
+   "features": [
+    "street:alberto",
+    "steps:cervantes-alberto-steps"
+   ],
+   "sources": [
+    "IMG_2448.jpg",
+    "IMG_2449.jpg"
+   ],
+   "state": "open",
+   "evidenceKind": "photo"
+  },
+  {
    "id": "evidence-request:cervantes-garden-door-bed-soil",
    "area": "cervantes",
    "kind": "evidence-request",
@@ -142994,20 +143050,6 @@
    "features": [],
    "tasks": [],
    "state": "answered",
-   "evidenceKind": "photo"
-  },
-  {
-   "id": "evidence-request:photo-alberto",
-   "area": "north-lanes",
-   "kind": "evidence-request",
-   "ask": "Calle Alberto: one photo along the lane from each end.",
-   "why": "no photos at all in the north lanes",
-   "photoRequest": "alberto",
-   "status": "open",
-   "sources": [],
-   "features": [],
-   "tasks": [],
-   "state": "open",
    "evidenceKind": "photo"
   },
   {
@@ -190068,6 +190110,11 @@
    "relation": "in-area"
   },
   {
+   "from": "photo-request:alberto-cervantes-reverse",
+   "to": "area:cervantes",
+   "relation": "in-area"
+  },
+  {
    "from": "photo-request:isabel",
    "to": "area:north-lanes",
    "relation": "in-area"
@@ -212609,6 +212656,76 @@
    "relation": "supplies-evidence"
   },
   {
+   "from": "evidence-request:alberto",
+   "to": "area:north-lanes",
+   "relation": "in-area"
+  },
+  {
+   "from": "evidence-request:alberto",
+   "to": "photo-request:alberto",
+   "relation": "requests-photo"
+  },
+  {
+   "from": "evidence-request:alberto",
+   "to": "model:street:alberto",
+   "relation": "needed-for"
+  },
+  {
+   "from": "evidence-request:alberto",
+   "to": "model:steps:cervantes-alberto-steps",
+   "relation": "needed-for"
+  },
+  {
+   "from": "ref:IMG_2448.jpg",
+   "to": "evidence-request:alberto",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_2449.jpg",
+   "to": "evidence-request:alberto",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_3143.jpg",
+   "to": "evidence-request:alberto",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_3144.jpg",
+   "to": "evidence-request:alberto",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "evidence-request:alberto-cervantes-reverse",
+   "to": "area:cervantes",
+   "relation": "in-area"
+  },
+  {
+   "from": "evidence-request:alberto-cervantes-reverse",
+   "to": "photo-request:alberto-cervantes-reverse",
+   "relation": "requests-photo"
+  },
+  {
+   "from": "evidence-request:alberto-cervantes-reverse",
+   "to": "model:street:alberto",
+   "relation": "needed-for"
+  },
+  {
+   "from": "evidence-request:alberto-cervantes-reverse",
+   "to": "model:steps:cervantes-alberto-steps",
+   "relation": "needed-for"
+  },
+  {
+   "from": "ref:IMG_2448.jpg",
+   "to": "evidence-request:alberto-cervantes-reverse",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_2449.jpg",
+   "to": "evidence-request:alberto-cervantes-reverse",
+   "relation": "supplies-evidence"
+  },
+  {
    "from": "evidence-request:cervantes-garden-door-bed-soil",
    "to": "area:cervantes",
    "relation": "in-area"
@@ -212982,16 +213099,6 @@
    "from": "ref:IMG_2788.jpg",
    "to": "evidence-request:photo-eva-east",
    "relation": "supplies-evidence"
-  },
-  {
-   "from": "evidence-request:photo-alberto",
-   "to": "area:north-lanes",
-   "relation": "in-area"
-  },
-  {
-   "from": "evidence-request:photo-alberto",
-   "to": "photo-request:alberto",
-   "relation": "requests-photo"
   },
   {
    "from": "evidence-request:photo-isabel",
