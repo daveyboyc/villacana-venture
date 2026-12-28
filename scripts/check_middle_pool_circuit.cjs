@@ -1,4 +1,4 @@
-/** Walk the stone path from the middle pool's south gate to its east gate and back, in the real Afterlight world.
+/** Walk the stone round the middle pool, from its south-west ramp past the south gate to the east gate, in the real Afterlight world.
  * Run against a dev server: PILOT_BASE=http://localhost:4731 node scripts/check_middle_pool_circuit.cjs */
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
@@ -15,24 +15,30 @@ const { chromium } = require("playwright");
       const { world } = window.__pilot;
       const { default: plan } = await import("/src/pilot/areas/MP1/patioPlan.ts");
       const { smoothLine, offsetLine } = await import("/src/smooth-path.ts");
-      const line = smoothLine(plan.sides.find((s) => s.path).path, 0.1);
+      const south = plan.sides.find((s) => s.path);
+      const lines = [south.path, ...south.links.map((l) => l.line)].map((l) => smoothLine(l, 0.1));
       const blocked = [], steps = [];
-      for (const off of [-0.25, 0, 0.25]) for (const [x, z] of off ? offsetLine(line, off) : line)
-        if (!world.walkable(x, z)) blocked.push([off, +x.toFixed(2), +z.toFixed(2)]);
-      for (let i = 1; i < line.length; i++) {
-        const rise = world.groundY(...line[i]) - world.groundY(...line[i - 1]);
-        if (Math.abs(rise) > 0.06) steps.push([...line[i], rise]);
+      let samples = 0;
+      for (const line of lines) {
+        for (const off of [-0.2, 0, 0.2]) for (const [x, z] of off ? offsetLine(line, off) : line) {
+          samples++;
+          if (!world.walkable(x, z)) blocked.push([off, +x.toFixed(2), +z.toFixed(2)]);
+        }
+        for (let i = 1; i < line.length; i++) {
+          const rise = world.groundY(...line[i]) - world.groundY(...line[i - 1]);
+          if (Math.abs(rise) > 0.06) steps.push([...line[i], rise]);
+        }
       }
       // the working detour and both gates must stay open
       const open = { "south gate": [-126.48, 103.85], detour: [-129.61, 98.73], "south lawn": [-130.5, 97.45], "north path": [-120.3, 84.0], "east gate": [-117.2, 84.4] };
       // water, both hedges, the tree and private ground must stay closed
-      const shut = { water: [-127, 90], "west hedge": [-118.7, 89], "east hedge": [-116.8, 89], "pollarded tree": [-118.7, 94.2], "south patio": [-117, 101], "east patio": [-113.5, 88] };
-      return { samples: line.length * 3, blocked, steps,
+      const shut = { water: [-127, 90], "west hedge": [-118.75, 89], "east hedge": [-116.75, 89], "pollarded tree": [-118.45, 94.75], "west bank": [-131.5, 103.3], "south patio": [-117, 101], "east patio": [-113.5, 88] };
+      return { samples, blocked, steps,
         closed: Object.entries(open).filter(([, p]) => !world.walkable(...p)).map(([k]) => k),
         leaks: Object.entries(shut).filter(([, p]) => world.walkable(...p)).map(([k]) => k) };
     });
     console.log(JSON.stringify({ ...result, blocked: result.blocked.length, firstBlocked: result.blocked.slice(0, 8) }));
     assert.deepEqual([result.blocked, result.steps, result.closed, result.leaks], [[], [], [], []]);
-    console.log("Middle pool circuit: open from the south gate to the east gate");
+    console.log("Middle pool circuit: open from the south-west ramp past the south gate to the east gate");
   } finally { await browser.close(); }
 })().catch((e) => { console.error(e.message.slice(0, 600)); process.exit(1); });

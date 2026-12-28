@@ -1,10 +1,12 @@
 import { Group, Material, Mesh, Vector3 } from "three";
+import clipping, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import data from "./patioPlan";
-import { northBed, northGarden, northHedges, northLawn, northPath, northPatio } from "./northGarden";
+import { northBed, northGarden, northHedges, northLawn, northPathRings, northPatio } from "./northGarden";
 import { pilotMaterial } from "../../render/materials/common";
 import { stoneGLSL } from "../../render/materials/paving";
+import { middleDeck } from "../../scene/poolRings";
 import type { Mats } from "../../scene/materials";
-import { offsetLine, outlineRing, smoothLine } from "../../../smooth-path";
+import { offsetLine, outlineRing, smoothLine, smoothUnion } from "../../../smooth-path";
 import { distToPolyline, type P2 } from "../../util/geom";
 import { MeshBuilder, type V3 } from "../../util/mesh";
 import { wallRun } from "../../util/solid";
@@ -32,9 +34,28 @@ export const patioTrees = data.sides.flatMap((side) => {
   return (side.trees as { at: number[]; height: number; crown: number; lean: number[]; pollard?: boolean }[]).map((t) => ({ ...t, at: at(t.at) }));
 });
 
-const southPaths = data.sides.flatMap((side) => "path" in side ? [{ line: smoothLine(side.path as P2[]), half: side.pathWidth! / 2 }] : []);
-/** On the stone from the south gate round to the east gate, kept a little inside its edges. */
+const southPaths = data.sides.flatMap((side) => "path" in side
+  ? [{ line: side.path, width: side.pathWidth! }, ...side.links!].map((p) => ({ line: smoothLine(p.line as P2[]), half: p.width / 2 })) : []);
+/** On the stone between the south-west ramp, the south gate and the east gate, kept a little inside its edges. */
 export const onSouthPath = (x: number, z: number) => southPaths.some((p) => distToPolyline(x, z, p.line) < p.half - 0.12);
+
+/** The east gate's tiled lane: metres along it from its pool end, and across it. */
+const gateLane = ([a, c]: number[]): P2 => [-118.05 + 0.8627 * a + 0.5057 * c, 84.87 - 0.5057 * a + 0.8627 * c];
+const quad = (a0: number, a1: number, c: number): P2[] => [[a0, -c], [a1, -c], [a1, c], [a0, c]].map(gateLane);
+const THRESHOLD = 0.3; // the tiles meet the stone in one straight line, with a pebble strip (IMG_2678)
+const poly = (ring: P2[]): Polygon => [[...ring, ring[0]]];
+/** The inside corner at the south gate, rounded in the photo. */
+const southCorner: P2[] = [[-126.9, 101.6], [-125.0, 100.9], [-125.8, 102.3], [-126.02, 103.8], [-127, 103.4]];
+/** All the stone round the pool as one surface, so branches flare into each other (IMG_2192). */
+const circuit = clipping.difference(
+  smoothUnion([...northPathRings, ...southPaths.map((p) => outlineRing(p.line, p.half)), quad(-0.75, THRESHOLD, 0.86), southCorner], 1.1, 0.2)
+    .map((rings) => rings.map((r) => [...r, r[0]])) as MultiPolygon,
+  poly(quad(THRESHOLD, 3, 1.8)), poly(middleDeck));
+/** The lawn between that stone and the pool deck. Its west edge is read off the December 2020 upstairs view. */
+const poolLawn = clipping.difference(poly([
+  [-134.3, 95.15], [-134.05, 97.6], [-133.96, 98.33], [-133.8, 99.06], [-133.24, 99.63], [-132.6, 100.9], [-129.4, 102.1], [-127.6, 102.3],
+  [-125.4, 100.55], [-122.6, 98.92], [-119.8, 97.35], [-117.3, 95.55], [-116.6, 93.2], [-117.55, 90.5], [-118.0, 86.2], [-118.4, 85.2], [-120.3, 84.3], [-124, 90],
+]), poly(middleDeck));
 
 /** Clipped free-standing shrubs. */
 export const patioShrubs = data.sides.flatMap((side) => {
@@ -47,13 +68,21 @@ export function buildPatios(M: Mats) {
   const group = new Group();
   group.name = "MP1-patios";
   const tiles = new MeshBuilder(), stone = new MeshBuilder(), turf = new MeshBuilder(), soil = new MeshBuilder(), white = new MeshBuilder();
-  const cloth = new MeshBuilder(), frame = new MeshBuilder(), wood = new MeshBuilder();
+  const cloth = new MeshBuilder(), frame = new MeshBuilder(), wood = new MeshBuilder(), pebble = new MeshBuilder(), dark = new MeshBuilder();
 
   // North of the pool: lawn, then the tiled patios and the stone path just over it.
   for (const [ring, ...holes] of northLawn) turf.horizontal(ring, 0.012, true, undefined, holes);
   turf.horizontal(northGarden, 0.012);
   tiles.horizontal(northPatio, 0.022);
-  for (const [ring, ...holes] of northPath) stone.horizontal(ring, 0.022, true, undefined, holes);
+  const flat = (b: MeshBuilder, shape: MultiPolygon, y: number) => {
+    for (const rings of shape) {
+      const [ring, ...holes] = rings.map((r) => r.slice(0, -1) as P2[]);
+      b.horizontal(ring, y, true, undefined, holes);
+    }
+  };
+  flat(stone, circuit, 0.024);
+  flat(turf, poolLawn, 0.014);
+  pebble.horizontal(quad(THRESHOLD, THRESHOLD + 0.14, 0.72), 0.024);
   // The planted strip: white faces all round, with soil between them.
   soil.horizontal(northBed.ring, northBed.level);
   northBed.ring.forEach(([x, z], i) => {
@@ -80,7 +109,6 @@ export function buildPatios(M: Mats) {
     for (const ring of side.lawns) turf.horizontal(ring.map(at), y - 0.008);
     // Lawn runs right up to the stone on both sides (IMG_2193, IMG_2194); clear of the paving at the two gates.
     if ("path" in side) turf.horizontal(outlineRing(smoothLine(side.path as P2[]).slice(3, -4), 1.6), y - 0.012);
-    if ("path" in side) stone.horizontal(outlineRing(smoothLine(side.path as P2[]), side.pathWidth! / 2), y + 0.004);
     for (const wall of side.walls as { points: number[][]; height: number; thickness: number }[]) {
       const points = wall.points.map(at), half = wall.thickness / 2;
       wallRun(white, points.map(([x, z], i) => {
@@ -151,6 +179,14 @@ export function buildPatios(M: Mats) {
       box(white, 0, 0, 0.95, 0.42, 0, 0.98);
       box(tiles, 0, 0, 1.05, 0.52, 0.98, 1.03);
       box(frame, 0, 0.215, 0.4, 0.012, 0.5, 0.72);
+    } else if (piece.kind === "bin") {
+      // dark upright slats round a drum, with a flat lid
+      for (let i = 0; i < 16; i++) {
+        const t = (i / 16) * Math.PI * 2;
+        box(dark, Math.cos(t) * 0.24, Math.sin(t) * 0.24, 0.025, 0.07, 0.1, 0.84, t);
+      }
+      rod(dark, p(0, 0, 0.06), p(0, 0, 0.8), 0.215);
+      rod(dark, p(0, 0, 0.84), p(0, 0, 0.88), 0.27);
     } else if (piece.kind === "parasol") {
       cloth.seed = piece.color === "orange" ? 3 : piece.color === "dark" ? 0 : piece.color === "cream" ? 0.7 : 1;
       const n = 8, top = 2.62;
@@ -215,5 +251,7 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 wn){
   add("cloth", cloth, fabric);
   add("frames", frame, M.lounger);
   add("wood", wood, M.timber);
+  add("bin", dark, M.timberBench);
+  add("pebble", pebble, M.junctionStone, false);
   return group;
 }

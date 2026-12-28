@@ -1,6 +1,6 @@
 # Middle Pool · reconnect the stone circuit · #615
 
-**Stage: built, waiting for independent verification.** Starting main `5cd65927`.
+**Stage: round two built, waiting for a fresh verifier.** Starting main `5cd65927`.
 
 The drawn stone path along the south side stops the visitor after about 0.6 m east of the south gate.
 
@@ -27,20 +27,35 @@ The drawn stone path along the south side stops the visitor after about 0.6 m ea
 - **Bend to east gate.** Aerial only, about 0.5 m. No solved camera sees this part: it stays estimated.
 - The earlier line was about right along the south, and wrong at the bend and east of it, by up to about 1 m.
 
+## Round one: rejected at `46e578a2`
+
+The route was open and free of leaks, but three views scored below 8. The meter box stood bare in the east gate's view (5/10);
+the stone met the gate tiles in two bites; the stone strip from the pool deck to the bend was missing; square lawn edges cut
+into the stone at the south gate; the tree's error was understated. **Lesson:** the walk check passed while the view through
+the gate was wrong. For a path that ends at a gate, render from the gate photo's own standing point.
+
 ## Changed (Afterlight only)
 
-- The path follows the measured line and carries on to the east gate; walking follows the stone.
-- One hedge and two strelitzias stood on the path. The aerial and IMG_2678 show two hedges beside it, so there are now two;
-  IMG_2193, IMG_2194 and IMG_2678 show no strelitzias there.
-- The pollarded tree moved 1.8 m, off the stone to the pool side (about 1 m).
-- The meter box moved to the pool-side hedge's end (IMG_2193, IMG_2194). Lawn fills bare soil beside the stone.
+- **One stone surface** joins the north path, the south path, both gates and two links, with flared corners (IMG_2192):
+  - from the south-west ramp to the south gate. The lawn edge and the white wall's foot are read from the December 2020 view at
+    five and three points; the middle is hidden by the strelitzia;
+  - from the pool deck by the shower to the bend (IMG_2193, IMG_2194, IMG_2711), placed on the aerial, about 0.5 m.
+- **East gate:** the tiles meet the stone in one straight line with a pebble strip (IMG_2678). The old single hedge and two
+  strelitzias stood on the path; two hedges now stand beside it. The meter box is on the pool side of the hedge (IMG_2195) and
+  the slatted bin at its gate end (IMG_2678).
+- **Pollarded tree** moved off the stone to the pool side. Its foot is hidden in the upstairs view and the two sources differ, so
+  its place is good to about 1.5 m.
+- **One lawn** between the stone and the pool deck replaces two shades and bare soil.
 
 ## Check
 
-`node scripts/check_afterlight_walks.cjs middle-pool` walks 717 points across three lines. Starting main fails with 348 of 396
-blocked. Water, both hedges, the tree and both patios stay closed; the older detour stays open.
+`node scripts/check_afterlight_walks.cjs middle-pool` walks 1,221 points on the path and its links. The first version, on the path
+alone, failed the starting main with 348 of 396 blocked. Water, both hedges, the tree, both patios and the west bank stay closed;
+the older detour stays open.
 
-## Left
+## Not built
 
-- Independent verifier against the full-size photos.
-- Not built: the branch east from the bend to a house door, seen on the aerial and in IMG_2711.
+- The short branch from the bend to a house door (aerial, IMG_2711).
+- The planted bank behind the white wall between the ramp and the south gate, still bare soil (#618).
+- The big strelitzia on the pool-side lawn by the south gate (IMG_2192, December 2020 view).
+- The manhole covers and drain grille on the stone (IMG_2678, IMG_2192).
