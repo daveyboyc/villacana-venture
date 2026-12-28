@@ -5,6 +5,16 @@ The rules are in [AGENTS.md](../AGENTS.md). What is happening now is in [STATUS.
 moves. Where it differs from [HANDOVER.md](HANDOVER.md), [CONTINUOUS_LOOP.md](CONTINUOUS_LOOP.md) or the pilot's
 `AGENT_QUEUE.md` on who picks work and how it is claimed, follow this page; they remain the reference for method.
 
+## Build, verify, merge and record
+
+Use this cycle for every improvement. The existing queue, ownership, evidence and merge rules below still apply. Use one issue and its PR as the working record.
+
+1. **Build.** Claim the files, record the baseline, affected views, neighbours and acceptance criteria on the PR. Use a specialist for the change. Mark estimates as provisional. Test the affected detail early.
+2. **Verify.** A fresh verifier checks the candidate commit independently against the original evidence. For visual work, compare before and after under midday and golden light on Balanced, Performance and a portrait phone. Keep every protected view at 8/10 or better and return regressions for repair. For other work, exercise the affected behaviour and record the result. Keep technical review, placement checks, route tests and CI. Give reviewers the scope and references before sharing the builder's conclusions.
+3. **Merge and record.** Use the [same checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) for the tested SHA, evidence, independent verdicts, limitations and next action. Recheck changed commits. Follow [the merge rules](../AGENTS.md#merging), verify the deployed build and affected public links, and update the checkpoint with the live result. Link to it from the issue and run log. Temporary PR previews expire.
+
+For North Pool, Calle Elena or shared rendering changes, run the [North Pool command](PILOT.md#north-pool-review) once on the stable candidate. The optional smoke check is for iteration. Include direct views of the affected detail if the standard cameras miss it. Run the full set on the exact head before integration. Share the completed packet for independent review after the verifier's own inspection. A changed JPEG helps order the review. It cannot determine a score. For other areas use the same cycle with that area's cameras, photographs and routes. Do not substitute North Pool captures for local evidence.
+
 ## Whole-resort dispatch
 
 While [tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) is active, the [coverage queue](resort-coverage/BACKLOG.md) sets the order for step 4. Follow the [worktree and verification guide](resort-coverage/WORKFLOW.md). Keep reading notes and link them to the relevant issue. Audit before opening new construction claims. The [Elena standard](ELENA_STANDARD.md) still sets the finish bar.
