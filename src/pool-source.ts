@@ -21,7 +21,7 @@ export function poolSource(pools: SkeletonPool[]) {
 
 /** Base projects nearby ladders to the basin wall and turns each ring towards it. */
 export function fittingAnchor(
-  prop: { kind: string; x: number; z: number },
+  prop: { id: string; kind: string; x: number; z: number },
   rings: Vec2[][],
   ground: (x: number, z: number) => number,
 ) {
@@ -29,7 +29,10 @@ export function fittingAnchor(
   let { x, z } = prop;
   let turn = 0;
   if (wall && prop.kind === "pool_ladder") {
-    if (wall.d <= 1) [x, z] = wall.q;
+    // These three estimated photo pins identify a wall segment, not the
+    // sockets. The ordinary 1 m snap leaves #16 dry and #17 in open water.
+    const mainLadder = ["main-pool-15", "main-pool-16", "main-pool-17"].includes(prop.id);
+    if (mainLadder || wall.d <= 1) [x, z] = wall.q;
     turn = Math.atan2(wall.n[0], wall.n[1]);
   } else if (wall && wall.d > 0.01) {
     turn = Math.atan2(wall.q[0] - x, wall.q[1] - z);
