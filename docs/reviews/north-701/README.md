@@ -47,3 +47,5 @@ The isolated soil packet used ee90260. All 120 frames had the same triangle and 
 | Two loaded models | 16,808 | d49d2972 | 595a50bd |
 
 The [inventory summary](../../coverage/base/summary.json) uses the loaded state. The ordering difference can recur when models load concurrently. Preserve strict checking and inspect membership before accepting a new order.
+
+The [combined observations](coverage/README.md) and register describe the runtime at 19c3c3b, before the coverage dashboard landed. After #695 the dashboard treats this snapshot as archived. To reproduce the register use the clean checkout at 9175c22 and the loaded Base variant. The final North Pool command is separate and runs on the integrated dashboard build. See the PR for its exact head and verdict.
