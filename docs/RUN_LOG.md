@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Coordinator handover
+
+- **TLDR** · #596 updates the startup prompt, PR checkpoint and agent completion format for #549. Documentation only.
+- **Evidence** · The prior prompt omitted the #568 construction dependency and its branch filter missed coverage branches. See #596 for checks and independent review.
+- **Next** · Coordinator checks the current queue and existing checkpoints before assigning any issue.
+- **Possible lesson** · Try recovering a draft using only its PR at the next handoff. Record whether the new agent found the last tested SHA and next command without chat history.
+
 ### 28 December 2026 · South pool
 
 - **Audit** — [#592](https://github.com/daveyboyc/villacana-venture/pull/592) includes [the #563 inventory and repair proposals](coverage/areas/south-pool/README.md). The pool is missing from the Jorge approach until the next area loads. The crossing works in both directions with a change in ground height.

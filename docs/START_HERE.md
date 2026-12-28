@@ -2,26 +2,32 @@
 
 **Start with the [whole-resort queue](resort-coverage/BACKLOG.md)** and [tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549). Read the [PRD](resort-coverage/PRD.md) and [review procedure](resort-coverage/WORKFLOW.md) before claiming. Dispatch the audit before new construction. The snapshot below remains useful for setup and test commands.
 
-**26 December 2026 · [main at 716f5f3d](https://github.com/daveyboyc/villacana-venture/commit/716f5f3db2c5f1057a55e090c7a35ab548a3a7a9) · through PR #524.** Refresh the claims below before taking a piece.
-
-Build the resort **one area at a time in [Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight?cam=H1)**. Calle Elena is the standard of finish. Each area's own full-size photographs determine what belongs there. [Base](https://daveyboyc.github.io/villacana-venture/base) supplies positions, outlines and levels. Use the link in either page to switch at the same spot. When an Afterlight piece needs a correction, change the shared shape in `data/` and both consumers in that PR. Finish at visitor eye level on live Afterlight.
-
 ## Paste into a fresh Codex session
 
-> Coordinate one Villacana Afterlight run from current origin/main. Read AGENTS.md, docs/START_HERE.md, docs/WORKFLOW.md, docs/ELENA_STANDARD.md, docs/STATUS.md and the lessons and last three entries of docs/RUN_LOG.md. Check play-notes, recent branches and open PRs including drafts. Report what changed since this snapshot. Resume only this workflow's claim or claim one unowned piece in a fresh worktree with a NOT BUILT draft PR. Use a builder and a fresh independent verifier. Follow the photo, placement, review and merge rules. Record the verdict, checks, remaining uncertainties and next action in the repo. Return the PR and a live Afterlight camera link once deployed.
+> Coordinate Villacana Afterlight from fresh origin/main. Read AGENTS.md, docs/START_HERE.md, docs/WORKFLOW.md, docs/ELENA_STANDARD.md, docs/STATUS.md, the lessons and last three runs in docs/RUN_LOG.md, and PRD.md, BACKLOG.md and WORKFLOW.md in docs/resort-coverage/.
+>
+> Check live tracker #549, issue dependencies, play-notes, open PRs including drafts, recent branches and neighbouring owners. Resume this workflow’s existing PR from its checkpoint first. Leave other sessions’ claims intact. Dispatch eligible work in queue order. Complete the audits and publish the #568 gap register before new construction. Preserve Base coverage and richer Afterlight work. Prioritise connected public exploration, then Elena finish.
+>
+> Use up to three independent builder and verifier pairs on disjoint scopes. Each new issue gets a separate worktree off origin/main and a confirmed NOT BUILT draft PR before edits. Reserve shared files and ports. Keep audits read-only on the scene. Use the patrol and matched full-size photos. Have a fresh verifier independently check the candidate SHA in a detached worktree on desktop and touch. Follow placement, review and merge rules. Only the coordinator integrates, one PR at a time, then checks deployment and retests live.
+>
+> Push a resumable checkpoint after every stage. Update STATUS and RUN_LOG. Each agent returns a TLDR, evidence, next action and a possible workflow lesson. Continue through eligible work within the requested scope. If blocked, record the dependency and the exact restart step.
+
+## Resume before claiming
+
+The [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) and pushed branch survive a session ending. They preserve work and instructions. A new session still has to fetch and validate them. Use the [completion format](WORKFLOW.md#agent-completion-report) at every handoff.
 
 ## First five minutes
 
 Starting without a checkout? Run `git clone --single-branch --branch main https://github.com/daveyboyc/villacana-venture.git` and `cd villacana-venture`. This avoids fetching the large deployment branch. Use authenticated GitHub access for private branches and PRs. If the local main is stale, read the current rules with `git show origin/main:AGENTS.md` after fetching.
 
-[AGENTS.md](../AGENTS.md) sets current focus and merge rules. [WORKFLOW.md](WORKFLOW.md) governs selection and ownership over older handovers and pilot queues. [ELENA_STANDARD.md](ELENA_STANDARD.md) sets the order and quality bar. Cross-check its dated counts against [STATUS.md](STATUS.md), [RUN_LOG.md](RUN_LOG.md) and GitHub.
+[AGENTS.md](../AGENTS.md) sets current focus and merge rules. [WORKFLOW.md](WORKFLOW.md) governs selection and ownership over older handovers and pilot queues. [ELENA_STANDARD.md](ELENA_STANDARD.md) sets the quality bar. The [coverage backlog](resort-coverage/BACKLOG.md) sets dispatch order under #549. Cross-check its dated counts against [STATUS.md](STATUS.md), [RUN_LOG.md](RUN_LOG.md) and GitHub.
 
 ```bash
 git fetch origin main
 git log -10 --oneline origin/main
 git worktree list
 gh pr list --state open --limit 100 --json number,isDraft,headRefName,title,updatedAt
-git ls-remote --heads origin 'claude/*' 'fix/*' 'feat/*' 'codex/*'
+git ls-remote --heads origin
 git fetch origin play-notes
 notes=$(git rev-parse FETCH_HEAD)
 git ls-tree -r --name-only "$notes" feedback/play-notes/ | grep '/note.json$'
@@ -31,7 +37,9 @@ git ls-tree -r --name-only "$notes" feedback/play-notes/ | grep '/note.json$'
 - Read each new JSON with `git show "$notes:feedback/play-notes/FOLDER/note.json"` and inspect both images. New notes may give `source` and `links.openUrl`. Older ones have `camera`, `links.inspectUrl` and `links.playUrl`. Treat notes as model feedback. Add each to STATUS and close only after an independent same-view comparison.
 - Finish your workflow's existing claim first. Otherwise follow the current whole-resort queue. Record new notes against the relevant audit or repair. Check scope again before starting. The lower PR number keeps overlapping work.
 
-## What changed while earlier work was paused
+## Historical snapshot through #524
+
+The following claims describe December 26 at `716f5f3d`. Check live PRs and STATUS for current ownership.
 
 | On main | What a new agent should check |
 |---|---|
@@ -79,17 +87,7 @@ These two samples point to outdated probe assumptions. The script prints only th
 
 ## Claim, build and verify
 
-Use a unique branch and path. Replace the example name. Enter the area, affected feature IDs, exclusions, photo IDs and intended checks when prompted.
-
-```bash
-git fetch origin main
-piece=afterlight-area-piece
-git worktree add -b "codex/$piece" "../$piece" origin/main
-cd "../$piece"
-git commit --allow-empty -m "Claim $piece"
-git push -u origin HEAD
-gh pr create --draft --base main --title "NOT BUILT · $piece"
-```
+Follow the [coverage claim commands](resort-coverage/WORKFLOW.md#claim-and-isolate) for #549. Use the actual issue number and list the files, neighbouring interfaces, cameras, photo IDs and port before publishing the draft.
 
 **Coordinator** owns the claim, checkpoints and merge. Assign one small piece per run. Up to three pairs can work in distinct areas. Agree on one editor for shared files such as `src/pilot/main.ts`, `src/slice.ts` and terrain generation. Push checkpoints after each stage and write the last tested SHA, next action and unresolved questions in the draft so a usage interruption is recoverable.
 
