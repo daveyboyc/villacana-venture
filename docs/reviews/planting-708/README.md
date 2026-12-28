@@ -2,7 +2,7 @@
 
 Matched portrait views on the Performance preset in midday light. The comparisons use 390 × 844 simulated phone captures at the same position, angle and field of view. Each row links to the full source photo for planting character. The photos and diagnostic cameras differ in perspective.
 
-The starting scene is 55c0489a. The candidate includes Middle Pool 8249199a and Eva 5297dd87. The branch containing those two changes is recorded in [#709](https://github.com/daveyboyc/villacana-venture/pull/709).
+The starting scene is 55c0489a. The candidate includes Middle Pool a2dc7718 and Eva 163450e2 with the culling refinement 9648286e. The branch containing those two changes is recorded in [#709](https://github.com/daveyboyc/villacana-venture/pull/709).
 
 | Location and reference | Before | After |
 | --- | --- | --- |

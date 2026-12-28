@@ -51,8 +51,8 @@ From run 1 (25 December 2026):
 
 - **TLDR** · [#709](https://github.com/daveyboyc/villacana-venture/pull/709) covers the exposed hedge face with seeded leaves, gives the clipped rows woody forks and replaces stacked vine crowns with branching canes.
 - **Evidence** · [Matched cameras](reviews/planting-708/README.md). The geometry patrol covered four regions at three densities. The 20 Eva returns remained clear. The Performance end-on ray grid found 608 bare core hits after the change, down from 1,530 of 1,540. See the PR for the independent verdict, desktop checks and publication status.
-- **Next** · Check row culling from longer approaches before increasing leaf density. Retain the current camera set and compare the same angles.
-- **Possible lesson** · Measure submitted triangles as well as the total mesh size. Grouping leaves by row reduced the overall triangle count in Eva while increasing it in some tight views.
+- **Next** · Compare any higher leaf density from the same seven Eva and Teodoro poses. Keep a close downward view as well as the length of the lane.
+- **Possible lesson** · Measure submitted triangles as well as the total mesh size. Grouping leaves by row added 32,278 triangles in one downward phone view. Splitting the rows into stretches of at most 2.8 m cut that increase to 7,634 with all 14 portrait images unchanged.
 
 ### 28 December 2026 · Resort planting and edging
 
