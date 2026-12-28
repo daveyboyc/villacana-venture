@@ -68,16 +68,26 @@ const out = process.argv[2];
     await over("1-pool-to-eva", gate);
     await over("2-eva-to-jorge", teodoro);
     await over("3-jorge-to-south-pool", lawn);
-    // The photographed gate stays shut: walking into it comes out on the other side, both ways.
-    for (const [label, x, z, yaw] of [["4-gate-out", -122.6, 232.2, 244], ["5-gate-in", -125.5, 233.6, 64]]) {
-      await page.evaluate(([x, z, yaw]) => window.__pilot.player.teleport(x, z, yaw, -6), [x, z, yaw]);
+    // #675: approach the closed Dalí leaf head-on from 1.55 m away on each side.
+    // The player must reach the leaf, stop without a transfer and be able to back away.
+    for (const [label, x, z, yaw] of [
+      ["4-gate-out", -122.60561, 232.18811, -115.89365],
+      ["5-gate-in", -125.39439, 233.54189, 64.10635],
+    ]) {
+      await page.evaluate(([x, z, yaw]) => window.__pilot.player.teleport(x, z, yaw, -12), [x, z, yaw]);
       assert.ok((await state()).ok, label + ": cannot stand there");
-      await page.keyboard.down("KeyW");
-      await page.waitForFunction(([x, z]) => Math.hypot(window.__pilot.player.x - x, window.__pilot.player.z - z) > 1.9 && !window.__pilot.moving, [x, z]);
-      await page.keyboard.up("KeyW");
-      const s = await state();
-      assert.ok(s.ok && s.region === "coast", label);
-      console.log(label, "ok");
+      for (const key of ["KeyW", "KeyS"]) {
+        await page.keyboard.down(key);
+        await page.waitForFunction(([x, z, key]) => {
+          const { player: p, moving, region, world } = window.__pilot;
+          if (moving || region !== "coast" || !world.walkable(p.x, p.z)) throw Error("unexpected Dalí gate transfer or gap");
+          const progress = (p.x - x) * Math.sin(p.yaw) - (p.z - z) * Math.cos(p.yaw);
+          if (progress >= 1.55) throw Error("crossed the closed Dalí gate");
+          return key === "KeyW" ? progress > 0.8 && p.speed < 0.01 : progress < 0.2;
+        }, [x, z, key]);
+        await page.keyboard.up(key);
+      }
+      console.log(label, "stopped and returned");
     }
     await back("6-paseo-to-picasso", beach);
     await over("7-picasso-to-eva", picasso);
@@ -87,9 +97,9 @@ const out = process.argv[2];
     await back("11-jorge-to-eva", teodoro);
     await back("12-eva-to-picasso", picasso);
 
-    // Every build is loaded now. Flood the whole resort from the tunnel, through joins and the gate.
+    // Every build is loaded now. Flood the whole resort from the tunnel, through public joins only.
     const flood = await page.evaluate(async () => {
-      const { crossing, throughGate } = window.__joins;
+      const { crossing } = window.__joins;
       const all = window.__pilot.builds();
       const step = 0.25, key = (r, i, k) => r + ":" + i + ":" + k;
       const seen = new Set(), queue = [], push = (r, x, z) => {
@@ -102,7 +112,6 @@ const out = process.argv[2];
         const [r, i, k] = queue.pop(), x = i * step, z = k * step;
         const c = crossing(r, x, z);
         if (c) { for (const a of [-0.25, 0, 0.25]) for (const b of [-0.25, 0, 0.25]) push(c.to, c.spot[0] + a, c.spot[1] + b); continue; }
-        for (let y = 0; y < 6.3; y += 0.4) { const g = throughGate(r, x, z, y); if (g) push(r, ...g); }
         for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) push(r, (i + a) * step, (k + b) * step);
       }
       const count = {};
