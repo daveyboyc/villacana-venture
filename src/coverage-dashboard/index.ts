@@ -157,6 +157,7 @@ function finding(path: Route) {
   el("finding").innerHTML = `
     <h3>${escape(path.id)} · ${ticket(path.issue)}</h3>
     <p>${name(path.area)} · ${escape(path.classification)}${path.points.length ? "" : " · Unplaced"}</p>
+    ${path.area === "whole-resort" ? "<p>This finding spans the resort. The area report keeps your previous selection.</p>" : ""}
     ${ratings(path)}
     <p>${escape(path.cause)}</p>
     <p>Forward · ${escape(path.forward)} ${path.replay ? replay(path.replay, "Replay") : ""}<br>
