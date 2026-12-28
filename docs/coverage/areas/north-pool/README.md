@@ -45,7 +45,7 @@ D rejected the capture on `39e6ade3` from `4c5d650c`. The current manifest did n
 [Travel samples](traces.json) use the actual `Player` and `buildWorld` in Chromium with performance quality. The preflight runs those modules directly, separate from the rendered page. The player starts each circuit once, walks to each target within 0.11 m, then retraces the route without teleporting. Samples give x, z, ground in metres.
 
 - The deck and lawn circuit from H8 completed all 26 legs including return. The straight southern line from (−173, 25.5) to (−180, 25.5) stalled near (−174.75, 25.5). The reverse also stopped. The successful path bends via (−174, 26.1) and (−177.55, 25.41). Do not clear the obstruction based on the straight line alone.
-- The approach from H6 through H10 to the lawn, west deck, north side and back completed all 34 legs. The water control towards (−176.66, 20.09) stopped at (−182.47, 24.16) and allowed retreat. The four boundary rays stopped and returned. These rays test constrained movement and do not assign private status.
+- The approach from H6 through H10 to the lawn, west deck, north side and back completed all 32 nonzero legs. The water control towards (−176.66, 20.09) stopped at (−182.47, 24.16) and allowed retreat. The four boundary rays stopped and returned. These rays test constrained movement and do not assign private status.
 - Object lookup in the live scene graph found `np-shower-north-e` and `np-shower-north-w`. The east ID was absent, consistent with the explicit filter in the renderer.
 
 ## Browser views
@@ -57,3 +57,5 @@ Fresh Base Layout at 640 × 360 in Chromium shows the curved basin, both ladder 
 The [production H8](../../../reviews/afterlight-north-integration/after-H8.jpg), [H17](../../../reviews/afterlight-north-integration/after-H17.jpg) and [gate](../../../reviews/afterlight-north-integration/final-H10.jpg) are prior integration references only. Keep those separate from the fresh audit captures.
 
 On desktop the actual `/afterlight?cam=H8&q=performance&t=midday` page reproduced the 18 individual segment checks with identical samples to the preflight. No browser errors were observed through those traces. The circuit checks above run in preflight only. The input vectors drive the player directly. They do not verify touch gestures. Append `--routes` to the last command to isolate page travel from the separate image pass.
+
+[H8 Details](captures/H8-details.jpg) shows the isolated shower rising over the pump in projection. [H17 Details](captures/H17-details.jpg) shows the two northern posts and the tiled western stair. [H10 Details](captures/H10-details.jpg) shows the garden bollard through the gateway. [H8 Inspect lighting](captures/H8-lighting.jpg) preserves the same sightline. The independent check caught the repeated end of the gate route. The probe now rejects duplicate consecutive targets and the rerun counts only nonzero journeys.

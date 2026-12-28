@@ -84,6 +84,7 @@ async function travel(page) {
     function circuit(points){
       const legs=[]
       for(let i=1;i<points.length;i++){
+        if(Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1])<.11) throw Error("Duplicate circuit target")
         const check=run(points[i-1],points[i],i>1)
         legs.push(check)
         if(check.status!=='reached')break
@@ -92,7 +93,7 @@ async function travel(page) {
     }
     // Try the outer lawn around the southern edge. No teleport at joins.
     const perimeter=[...ring.slice(0,8),[-174,26.1],[-176.65,26.1],[-177.55,25.41],[-179.25,25.45],[-180,25.75],...ring.slice(9)]
-    const through=[...gate,ring[5],...perimeter.slice(6),...ring.slice(1,5)]
+    const through=[...gate,...perimeter.slice(6),...ring.slice(1,5)]
     const both=path=>circuit([...path,...path.slice(0,-1).reverse()])
     const fixtures={}
     for(const name of ['np-shower-north-e','np-shower-north-w','np-shower-east']){
