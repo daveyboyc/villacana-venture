@@ -18,6 +18,7 @@ import {
   isDirectConfigured,
   isGitHubConfigured,
   isRelayConfigured,
+  usesPublicRelay,
   listNotesLocal,
   makeNoteId,
   saveGitHubConfig,
@@ -230,6 +231,8 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   let currentSnapshot: PlayNotesContextSnapshot | null = null;
   let notes: StoredPlayNote[] = [];
   let config: GitHubSyncConfig = bootstrapRelayFromUrl();
+  const publicInbox = () => usesPublicRelay(config) && effectiveSyncMode(config) === "relay";
+  const needsConsent = (n: StoredPlayNote) => publicInbox() && n.syncState !== "synced" && !n.publishToInbox;
   let toastTimer: number | null = null;
 
   // --- The Note button and the count of saved notes ---
@@ -336,24 +339,26 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       <section id="pn-panel-github" class="pn-panel" hidden>
         <form id="pn-relay-form" class="pn-gh-form">
           <p class="pn-gh-help">
-            Open your private notes link once per device. Each save then publishes
+            When connected, each save publishes
             both screenshots and your comment to the public GitHub repository under
             <code>play-notes → feedback/play-notes/</code>.
           </p>
-          <label>
-            <span>Relay URL</span>
-            <input id="pn-relay-url" name="relayUrl" type="url" inputmode="url" placeholder="https://villacana-play-notes.deno.dev" />
-          </label>
-          <label>
-            <span>Device pairing key</span>
-            <div class="pn-gh-token-row">
-              <input id="pn-relay-passcode" name="passcode" type="password" autocomplete="off" spellcheck="false" placeholder="Use your private link" />
-              <button id="pn-relay-toggle-pass" type="button">Show</button>
+          <div id="pn-custom-relay">
+            <label>
+              <span>Relay URL</span>
+              <input id="pn-relay-url" name="relayUrl" type="url" inputmode="url" placeholder="https://villacana-play-notes.deno.dev" />
+            </label>
+            <label>
+              <span>Device pairing key</span>
+              <div class="pn-gh-token-row">
+                <input id="pn-relay-passcode" name="passcode" type="password" autocomplete="off" spellcheck="false" placeholder="Use your private link" />
+                <button id="pn-relay-toggle-pass" type="button">Show</button>
+              </div>
+            </label>
+            <div class="pn-gh-actions">
+              <button id="pn-relay-save" type="submit" class="pn-primary">Connect &amp; Test</button>
+              <button id="pn-relay-clear" type="button">Clear</button>
             </div>
-          </label>
-          <div class="pn-gh-actions">
-            <button id="pn-relay-save" type="submit" class="pn-primary">Connect &amp; Test</button>
-            <button id="pn-relay-clear" type="button">Clear</button>
           </div>
           <p id="pn-relay-status" class="pn-gh-status" role="status"></p>
         </form>
@@ -538,14 +543,17 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     syncDotEl.dataset.state = state;
     const outstanding = notes.filter(n => n.syncState !== "synced").length;
     const atRisk = notes.some(n => temporary.has(n.id) && n.syncState !== "synced");
-    const delivery = atRisk ? "· export now" : outstanding
+    const awaiting = notes.filter(needsConsent).length;
+    const delivery = atRisk ? "· export now" : awaiting ? "· " + awaiting + " local" : outstanding
       ? isGitHubConfigured(config) ? "· " + outstanding + " pending" : "· " + outstanding + " local"
       : notes.length ? "uploaded" : "saved";
     q(hudLayer, "#pn-delivery").textContent = delivery;
     openDrawerBtn.setAttribute("aria-label", "Open saved notes · " + notes.length + " " + delivery);
     const activeMode = effectiveSyncMode(config);
     drawerSubtitleEl.textContent =
-      activeMode === "relay"
+      publicInbox()
+        ? "Saving publishes screenshots, location and comments to public GitHub."
+        : activeMode === "relay"
         ? `Auto-pushing via relay → ${config.folder}/`
         : activeMode === "direct"
         ? `Syncing directly to ${config.owner}/${config.repo} (${config.branch}) · ${config.folder}`
@@ -554,7 +562,9 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     else if (outstanding && !isGitHubConfigured(config)) drawerSubtitleEl.textContent =
       "Only on this device. Open your private pairing link in this browser once to upload pending notes.";
     const pendingCount = notes.filter((n) => n.syncState === "local" || n.syncState === "error").length;
-    syncAllBtn.textContent = !isGitHubConfigured(config) && outstanding ? "Set up Auto-Sync" : pendingCount ? `Sync pending (${pendingCount})` : syncing ? "Uploading…" : "All synced";
+    syncAllBtn.textContent = awaiting ? `Publish to GitHub (${pendingCount})`
+      : !isGitHubConfigured(config) && outstanding ? "Set up Auto-Sync"
+      : pendingCount ? `Sync pending (${pendingCount})` : syncing ? "Uploading…" : "All synced";
     syncAllBtn.disabled = pendingCount === 0;
     exportBtn.disabled = notes.length === 0;
     copyPromptBtn.disabled = notes.length === 0;
@@ -576,7 +586,8 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
           n.syncState === "synced"
             ? "Saved to GitHub ✓" : temporary.has(n.id) ? "Temporary · export now"
             : n.syncState === "syncing"
-            ? "Syncing…"
+            ? "Uploading…"
+            : needsConsent(n) ? "Saved locally"
             : n.syncState === "error"
             ? isGitHubConfigured(config) ? "Pending · retrying" : "Saved locally"
             : "Saved locally";
@@ -605,7 +616,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
               <div class="pn-note-actions">
                 ${ghLink}
                 ${review ? `<a class="pn-note-link" href="https://github.com/daveyboyc/villacana-venture/issues/${review.number}" target="_blank" rel="noopener">${review.state} · #${review.number}</a>` : ""}
-                ${n.syncState !== "synced" ? `<button type="button" data-action="sync" data-id="${escapeHtml(n.id)}">Sync now</button>` : ""}
+                ${n.syncState !== "synced" ? `<button type="button" data-action="sync" data-id="${escapeHtml(n.id)}">${needsConsent(n) ? "Publish to GitHub" : "Sync now"}</button>` : ""}
                 <button type="button" data-action="download" data-id="${escapeHtml(n.id)}">Download</button>
                 <button type="button" data-action="delete" data-id="${escapeHtml(n.id)}">Delete</button>
               </div>
@@ -617,11 +628,14 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
   }
 
   function populateGithubForm(): void {
+    q(drawer, "#pn-custom-relay").hidden = usesPublicRelay(config);
     relayUrlInput.value = config.relayUrl;
     relayPasscodeInput.value = config.passcode;
     if (isRelayConfigured(config)) {
       relayStatusEl.dataset.kind = "ok";
-      relayStatusEl.textContent = `Relay connected: ${config.relayUrl} → ${config.folder}/`;
+      relayStatusEl.textContent = usesPublicRelay(config)
+        ? publicInbox() ? "Automatic uploads enabled. Offline notes retry when you return online." : "Using direct GitHub sync."
+        : `Relay connected: ${config.relayUrl} → ${config.folder}/`;
     } else {
       relayStatusEl.dataset.kind = "info";
       relayStatusEl.textContent = "Open your private notes link to connect this browser.";
@@ -678,7 +692,11 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     commentInput.placeholder = touch
       ? "What's wrong here? Tap Save or press Enter…"
       : "What's wrong here? Press Enter to autosave…";
-    if (isGitHubConfigured(config)) {
+    saveBtn.textContent = publicInbox() ? "Save publicly" : "Save";
+    if (publicInbox()) {
+      composerMetaEl.textContent = "Save or Enter publishes both pictures, location and comment to public GitHub.";
+      commentInput.placeholder = "Public GitHub note · avoid personal details";
+    } else if (isGitHubConfigured(config)) {
       composerMetaEl.textContent = touch
         ? `Tap Save or press Enter → GitHub (${config.folder})`
         : `Enter to autosave → GitHub (${config.folder})`;
@@ -792,7 +810,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     }
     if (inFlight.has(noteId) || notes[idx].syncState === "synced") return;
     inFlight.add(noteId);
-    const target: StoredPlayNote = { ...notes[idx], syncState: "syncing", syncError: undefined };
+    const target: StoredPlayNote = { ...notes[idx], publishToInbox: publicInbox(), syncState: "syncing", syncError: undefined };
     notes[idx] = target;
     if (await saveNoteLocal(target)) temporary.delete(noteId);
     renderNotesList();
@@ -849,18 +867,19 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     }
   }
 
-  async function syncAllPending(): Promise<void> {
+  async function syncAllPending(includeLocal = false): Promise<void> {
     if (!isGitHubConfigured(config)) {
       openDrawer("github");
       return;
     }
     const pendingIds = notes
-      .filter((n) => n.syncState === "local" || n.syncState === "error")
+      .filter((n) => (includeLocal || !needsConsent(n)) && (n.syncState === "local" || n.syncState === "error"))
       .map((n) => n.id);
-    for (const id of pendingIds) {
-      await syncSingleNote(id, false);
-    }
-    const failed = notes.filter((n) => n.syncState === "error").length;
+    if (!pendingIds.length) return;
+    // Persist approval for the whole batch before awaiting any network receipt.
+    // uploadNoteToGitHub serializes the actual uploads.
+    await Promise.all(pendingIds.map(id => syncSingleNote(id, false)));
+    const failed = notes.filter((n) => n.syncState === "error" && !needsConsent(n)).length;
     if (failed) {
       showToast(`Sync finished with ${failed} failure(s)`, "error");
     } else if (pendingIds.length && notes.every(n => n.syncState === "synced")) {
@@ -942,6 +961,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
         meta,
         annotatedDataUrl,
         cleanDataUrl: snap.cleanDataUrl,
+        publishToInbox: publicInbox(),
         syncState: configured ? "syncing" : "local",
       };
 
@@ -951,7 +971,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       renderNotesList();
 
       if (configured) {
-        showToast("Uploading to GitHub…", "info");
+        showToast(persisted ? "Saved locally · Uploading to GitHub…" : "Uploading to GitHub…", "info");
         void syncSingleNote(id, true);
       } else {
         showToast(persisted ? "Saved locally only · Pair this browser to upload" : "Temporary copy only · Download ZIP before leaving", "warn", {
@@ -1074,7 +1094,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
       showToast("Could not export the ZIP. Your notes are still saved. Try individual downloads.", "error");
     }
   }, { signal });
-  syncAllBtn.addEventListener("click", () => void syncAllPending(), { signal });
+  syncAllBtn.addEventListener("click", () => void syncAllPending(true), { signal });
   copyPromptBtn.addEventListener(
     "click",
     async () => {
@@ -1296,6 +1316,22 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     renderNotesList();
     retryPending();
   }, { signal });
+  // A link can reveal the drawer but can never authorize publishing private notes.
+  const reviewSaved = location.hash === "#uploadSavedNotes";
+  if (reviewSaved) history.replaceState(history.state, "", location.pathname + location.search);
+  let hydrated = false;
+  let prompted = false;
+  function offerRecovery() {
+    if (!enabled || !hydrated || prompted || disposed) return;
+    prompted = true;
+    if (reviewSaved) openDrawer("notes");
+    else if (notes.some(needsConsent)) {
+      showToast("Older notes are still on this device. Review before publishing to public GitHub.", "info", {
+        label: "Review", onClick: () => openDrawer("notes"),
+      });
+    }
+  }
+
   // Hydrate previously autosaved notes from IndexedDB and auto-push any pending ones if connected.
   void listNotesLocal().then((saved) => {
     if (disposed) return;
@@ -1304,6 +1340,8 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
     notes.push(...saved.filter(n => !current.has(n.id)).map((n): StoredPlayNote =>
       n.syncState === "syncing" ? { ...n, syncState: "local" } : n));
     renderNotesList();
+    hydrated = true;
+    offerRecovery();
     retryPending();
   });
 
@@ -1316,6 +1354,7 @@ export function createPlayNotes(options: PlayNotesOptions): PlayNotesController 
         if (drawerOpen) closeDrawer();
       } else {
         refreshBadges();
+        offerRecovery();
       }
     },
     isEnabled: () => enabled,
