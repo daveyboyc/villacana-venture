@@ -1,0 +1,155 @@
+{
+  "log": [
+    {
+      "id": "stickStart",
+      "xyz": [
+        -155.33,
+        1.7508615217403958,
+        38.82
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -10,
+      "fov": 78,
+      "time": "golden",
+      "ground": 0.13333333333333333,
+      "walkable": true,
+      "frames": 5
+    },
+    {
+      "id": "stickForward",
+      "xyz": [
+        -158.13821074465068,
+        2.0168628001481146,
+        40.421881508444486
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -10,
+      "fov": 78,
+      "time": "golden",
+      "ground": 0.4000000000000001,
+      "walkable": true,
+      "frames": 22
+    },
+    {
+      "id": "stickReturn",
+      "xyz": [
+        -155.33076320538856,
+        1.7436887087358024,
+        38.819594637183194
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -10,
+      "fov": 78,
+      "time": "golden",
+      "ground": 0.13333333333333333,
+      "walkable": true,
+      "frames": 39
+    },
+    {
+      "id": "stickCourt",
+      "xyz": [
+        -164.42,
+        2.017122921398928,
+        44.05
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -9,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0.4,
+      "walkable": true,
+      "frames": 45
+    },
+    {
+      "id": "stickGate",
+      "xyz": [
+        -165.9054484065786,
+        2.016238861032927,
+        44.86704459202932
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -9,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0.4,
+      "walkable": true,
+      "frames": 58
+    },
+    {
+      "id": "stickStop",
+      "xyz": [
+        -165.9054484481686,
+        2.021864200381896,
+        44.86704512006276
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -9,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0.4,
+      "walkable": true,
+      "frames": 72
+    },
+    {
+      "id": "stickBack",
+      "xyz": [
+        -163.09727325983172,
+        2.018492203155924,
+        43.26510459388196
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -9,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0.4,
+      "walkable": true,
+      "frames": 85
+    },
+    {
+      "id": "stickNorth",
+      "xyz": [
+        -157.55,
+        1.6237151011724162,
+        31.29
+      ],
+      "yaw": 329.99999999999994,
+      "pitch": -7,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0,
+      "walkable": true,
+      "frames": 91
+    },
+    {
+      "id": "stickStone",
+      "xyz": [
+        -160.28431314170766,
+        1.6176204919829476,
+        26.555488149261134
+      ],
+      "yaw": 329.99999999999994,
+      "pitch": -7,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0,
+      "walkable": true,
+      "frames": 115
+    },
+    {
+      "id": "stickNorthReturn",
+      "xyz": [
+        -157.5507697479218,
+        1.6223693101615067,
+        31.289909704086917
+      ],
+      "yaw": 329.99999999999994,
+      "pitch": -7,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0,
+      "walkable": true,
+      "frames": 138
+    }
+  ],
+  "errors": []
+}
