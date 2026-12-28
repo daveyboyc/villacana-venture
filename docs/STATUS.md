@@ -145,7 +145,7 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 
 ## Notes
 
-[Delivery and automatic intake](WORKFLOW.md#notes-from-dave) · #609 and #691. All three recovered notes reached GitHub on 28 December. Check #700 for independent results and live delivery.
+[Delivery and automatic intake](WORKFLOW.md#notes-from-dave) · #609 and #691. See #700 and #704 for the three earlier planting notes. The 23:06–23:07 UTC uploads are tracked separately below.
 
 | # | Note | Said | State |
 |---|---|---|---|
@@ -158,6 +158,9 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 | 7 | `2026-12-26T11-32-00Z_elena-north_5o2l` | Plant through the entrance wall | #697 · Recheck both jambs and the first step against the older preview and IMG_2459. |
 | 8 | `2026-12-27T09-36-30Z_elena-south_iwcw` | Planting outside the container | #698 · Check the narrow kerb strip and nearby beds from both saved angles. |
 | 9 | `2026-12-28T12-57-44Z_cervantes_ku63` | Mounds crossing the kerb | #699 · The Cervantes label is the nearest anchor. The camera faces the same Elena south bed as #698. |
+| 10 | `2026-12-28T23-06-19Z_elena-north_3313` | Gap at the steps | [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · North planter and pier, with [#724](https://github.com/daveyboyc/villacana-venture/pull/724). |
+| 11 | `2026-12-28T23-07-00Z_elena-south_j5q0` | Missing tunnel entrance | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) · [Saved camera and survey](reviews/elena-722/README.md) in [#726](https://github.com/daveyboyc/villacana-venture/pull/726). A generated wall fills the likely Elena 25 bay. Keep open pending survey and repair under #147. |
+| 12 | `2026-12-28T23-07-29Z_elena-south_exqv` | Stone paving crosses terracotta | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) · MP1 patios at the north gate, near H15. Coordinate with #615 and #713. |
 
 ## Known shortfalls in live Afterlight areas
 
@@ -204,6 +207,8 @@ new branch from `main` rather than merging the old one, check it against the pho
 | Patrol of eight areas with a replay page | checks | #471, `feat/phase4` | Written for the shared page, which visitors no longer see. The routes and wall scan could be reused for Afterlight |
 
 ## For Dave
+
+- [Calle Elena 25](reviews/elena-722/README.md) · From about eight metres back, include both arch feet, adjacent doors and a tile of known width. Repeat a metre to one side. Where permitted, photograph the gate from the far arch and turn back towards the lane. These are the outstanding `elena-25-from-lane` and `elena-25-far-end` views.
 
 - North Pool gate hedge #692 needs two knee-height photographs. From the path, include the soil, first forks and curved white lip. Repeat from the stair looking along the same stems.
 
