@@ -2787,13 +2787,18 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         +roll*radius*Math.sqrt(Math.max(0,1-w*w));
       const top=1.84-.047*d-.074*w*w+.042*Math.sin(5*d+w)-.038*roll;
       const low=.572+.043*Math.cos(6*d+2*w)+.066*roll+.02*Math.sin(17*d+3*w);
-      // IMG_3170. A few gaps between drooping sprays reveal the lower
-      // forks. Lift only the bottom ring over the existing woody stems.
-      // The pruning heights and patch widths are provisional metres.
+      // IMG_3170. Narrow openings in the path face show short forks
+      // against a dark interior. Keep the back of each spray down to
+      // the soil. Heights and patch widths are provisional metres.
       if(t===0){
-        const side=THREE.MathUtils.smoothstep(w,-.75,.12);
-        const patch=Math.min(Math.abs(d-1.26)/.26,Math.abs(d-2.375)/.38,Math.abs(d-3.1)/.23);
-        lift[j]=Math.max(0,.675-low)*side*(1-THREE.MathUtils.smoothstep(patch,.17,1));
+        const side=THREE.MathUtils.smoothstep(w,-.12,.74);
+        const patch=Math.min(Math.abs(d-1.26)/.19,Math.abs(d-2.41)/.23,Math.abs(d-3.08)/.17);
+        const open=1-THREE.MathUtils.smoothstep(patch,.12,1);
+        const tip=.653+.027*Math.sin(22*d+3*w);
+        // Back only the three cuts. Keep the rounded end's open forks.
+        const back=(1-THREE.MathUtils.smoothstep(Math.abs(w+.5),0,.6))*
+          (1-THREE.MathUtils.smoothstep(patch,1,1.75));
+        lift[j]=Math.max(0,tip-low)*side*open-(low-.458)*back;
       }
       const y=THREE.MathUtils.lerp(low,top,t);
       const [x,z]=toWorld(GATE,-d,1.775+planterSetback(d)-w*radius+.008*Math.sin(11*d+v));
@@ -5365,7 +5370,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     };
     for(let i=0;i<9;i++){
       const a=-.52-.371*i, c=1.77+range(r,-.045,.045);
-      const elbow=twig(onBed(a,c,.455),onBed(a+.05,c-.026,.637),range(r,.021,.038));
+      // Keep each root in place and fan the existing wood out at
+      // different heights under the clip, as at the turn in IMG_3170.
+      const root=onBed(a,c,.455), elbow=onBed(a+.05,c-.026,.637);
+      const radius=range(r,.021,.038);
+      trunk(root.x,root.y,root.z,elbow.x,elbow.y,elbow.z,radius,radius*.57,eastWood);
       // The planted side hangs over the inner rim in short sprays.
       // Retain glimpses of soil between them, particularly at the bend.
       for(let j=0;j<(i===5 ? 1 : 4);j++){
@@ -5374,7 +5383,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       }
       for(let j=0;j<5;j++){
         const tip=onBed(a+range(r,-.20,.20),c+range(r,-.22,.24),range(r,.73,.88));
-        twig(elbow,tip,.014);
+        const fork=root.clone().lerp(elbow,j<3 ? .27+.13*j+.09*Math.sin(i*3+j) : 1);
+        trunk(fork.x,fork.y,fork.z,tip.x,tip.y,tip.z,.014,.008,eastWood);
         if(j%2===0)rosette(tip,.078,false);
       }
     }
