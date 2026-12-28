@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Barraka and beach
+
+- **Audit** — [#599](https://github.com/daveyboyc/villacana-venture/pull/599) includes [the #565 inventory and repair proposals](coverage/areas/barraka-beach/README.md). The boardwalk works both ways. The approach to open sand is blocked, and the restaurant deck and rail are missing.
+The inventory covers 367 Base features. Compare B3 and B3A–D with IMG_2223, IMG_2225 and the neighbouring frames. Preserve the hold on #452 and measure the terrace before proposing repairs.
+- **Checks** — [Independent desktop and touch review](coverage/areas/barraka-beach/independent/README.md) of 4b69d10c. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+- **Next** — The #568 coordinator will reconcile the area evidence with its neighbours. **Possible lesson** — The #594 preflight trial confirmed current inputs before dispatch. Repeat it after any shared runtime change.
+
 ### 28 December 2026 · Picasso and car park
 
 - **Audit** — [#590](https://github.com/daveyboyc/villacana-venture/pull/590) includes [the #561 inventory and repair proposals](coverage/areas/picasso/README.md). The player can cross the lowered entry barrier. The upper stair rises about 19 cm above the player’s supporting surface, and part of the service footway is inaccessible.
@@ -324,6 +331,16 @@ Supervised trial. Rejected twice and parked; Dave asked for a third round, which
   patio in Afterlight.
 - **Pace:** one small piece used up the limit twice, so every three hours is too often. Start with one piece a day at most.
 
+## Review workflow adoption · #598
+
+Dave adopted the three-step process for all future improvements after the [trial](https://github.com/daveyboyc/villacana-venture/pull/598). Repeating the original traversal reduced differences on unchanged phone views from 28 to three. Keep the reference order fixed, use the smoke test early and verify the full packet on the stable head. The next application is #602.
+
 ## North Pool and Calle Elena · 28 December 2026
 
 Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #585 and #589 into Afterlight for #451. Used the production scene as the base to retain the resort joins, shower fittings, ring clearances and existing patios. See [the comparison protocol and estimates](PILOT.md#north-pool-integration-on-afterlight).
+
+## North Pool · #602 · entrance step edges
+
+[PR #603](https://github.com/daveyboyc/villacana-venture/pull/603) separates cut stone from the horizontal joint pattern. The standard phone crop missed the steps. The independent reviewer kept the NP6 eye position and turned towards the flight for the [matched comparison](reviews/north-pool-step-edges/README.md). Include a direct view whenever the protected camera misses the changed detail. See the PR checkpoint for final checks and deployment.
+
+The first #603 evidence job failed because the generated context digests were stale despite a passing placement check. Run `npm run build` before freezing the capture commit. Review and commit any regenerated evidence, then start the full set. Only context digests changed in this repair.

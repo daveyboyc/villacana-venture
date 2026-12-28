@@ -83,13 +83,21 @@ The North Pool and Calle Elena changes from the shared pilot through b627f41 are
 - IMG_2204, IMG_2206 and IMG_3169 inform the split Strelitzia leaves at o7/o8, soil patches, fine turf and curved paving clearance. Shape, spacing, colour and wind allowance are provisional.
 - IMG_2974 and IMG_3169–3172 inform the gate sheet, narrow door, four stepping stones and worn mortar. The small details and dry patches are estimates. The wording on the sheet is unresolved. The six tile sounds are synthesized.
 
-Capture with a fresh directory for each run. Repeat for balanced and performance and set PHONE=1 for the additional portrait pass. In portrait use H8,H10,hedge,patioLeaves,yucca,NP6,NP5,NP7,stair,H17,deckLow,ladderEast,H6pilot,H6,H8root,H10floor. WATER_SWEEP adds four samples half a second apart at each light. Inspect rail contact at the water and glare along the treads. These samples cannot measure sustained mobile performance.
+### North Pool review
+
+Use the existing issue and PR. Record which photos and routes may change. Keep the usual build, placement and walk checks. For a North Pool, Calle Elena or shared rendering change, run this from a clean candidate commit with npm dependencies, Pillow and Chromium installed. The command starts and stops its own local Vite server. Choose a fresh output folder outside Git.
 
 ```sh
-PATIO=1 FOLIAGE_STATS=1 WATER_SWEEP=1 QUALITY=balanced TIMES=midday,golden \
-  VIEWS=hedge,patioLeaves,yucca,NP6,NP5,NP7,stair,H10,H8,H17,deckLow,ladderEast,H6pilot,H6 \
-  node scripts/pilot_H1.cjs /tmp/north-main-balanced
+python3 scripts/review_north.py /tmp/north-review
 ```
+
+Use `--smoke` in a separate directory for a quick midday phone check of the planter and gate paving. It cannot clear the full review. On Linux with software Mesa set `MESA=1` if required. Chromium defaults to `/usr/bin/chromium`. Override with `PLAYWRIGHT_CHROMIUM_EXECUTABLE`.
+
+1. **Capture once.** The full run covers 82 gates across midday and golden hour (13 Balanced, 13 Performance and 15 portrait Performance per light). The other 38 frames cover production H6, direct ladder views and half-second water samples. A partial run cannot pass.
+2. **Review independently.** Share the directory with the reviewers. Open `index.html` for reference photos, changed images first and draw count differences. The photos guide materials and form, with provisional camera matches. Check every gate at 8/10 or better, inspect moving water and compare neighbouring views. Byte differences can reflect browser or hardware variation. Counts cannot establish phone frame rate. The command never scores or approves a view.
+3. **Record once.** On the PR record the tested SHA, evidence location, minimum score, independent visual and technical verdicts, performance changes, limitations and next action. Before using saved evidence, rerun the same command with `--check` on that commit. This verifies the local files without rendering. A changed head requires fresh evidence. Keep the existing merge and public deployment verification rules.
+
+The approved reference is #593 at `4c5d650`. `scripts/north_baseline.json` stores poses (XYZ, yaw, pitch, FOV) and per-frame draw calls, triangles and JPEG SHA-256. Reproduce the baseline from the approved scene if side-by-side renders are needed. Baseline updates require separate independent review. Run `python3 scripts/test_review_north.py` for the fast checks.
 
 ### Gate review follow-up
 
