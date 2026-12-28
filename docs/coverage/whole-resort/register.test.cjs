@@ -78,3 +78,18 @@ test('the least photographed and busiest public joins are unique on the stated m
   assert.deepEqual(ids(spotChecks.filter(i => !i.photos.length)),['walk:lawn'])
   assert.deepEqual(ids(spotChecks.filter(i => i.segments.length >= 7)),['walk:promenade'])
 })
+
+test('every named area has ranked tickets, each assigned to one slice', () => {
+  const queue = require('./repairs.json')
+  const page = require('node:fs').readFileSync(__dirname + '/repairs.md', 'utf8')
+  assert.equal(queue.length, 85)
+  assert.equal(new Set(queue.map(r => r.issue)).size, queue.length)
+  assert.deepEqual([...new Set(queue.map(r => r.area))].sort(), [...local.keys()].sort())
+  assert.equal(queue[0].issue, 569)
+  for (const [index, row] of queue.entries()) {
+    assert.equal(row.rank, index + 1)
+    assert.ok(row.brief.includes('/afterlight?cam='), row.title)
+    assert.ok(page.includes('/issues/' + row.issue + ')'), row.title)
+    if (row.area === 'barraka-beach') assert.match(row.brief, /HOLD under #452/)
+  }
+})
