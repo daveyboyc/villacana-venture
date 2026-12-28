@@ -1199,13 +1199,57 @@
    "name": "Main pool",
    "counts": {
     "ready": 0,
-    "needs-evidence": 0,
+    "needs-evidence": 1,
     "needs-source-access": 0,
     "awaiting-review": 0,
     "accepted": 0
    },
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "id": "main-deck-fittings-and-finish",
+     "area": "main-pool",
+     "kind": "placement",
+     "description": "IMG_2777 supports the paving and mat but does not fix the ends. The original radius filter emitted no paving. Raw ladder points main-pool-16 and main-pool-17 are approximately 2.09 m and 2.32 m from the Main ring. Mounting on the nearest lip avoids unsupported rails but cannot confirm their positions along it.",
+     "sources": [
+      "IMG_2777.jpg",
+      "IMG_2764.jpg",
+      "map:ground"
+     ],
+     "features": [
+      "main_pool_lawn.json:main-pool-deck-tiles",
+      "ground_plan_main_pool.json:main-pool-deck-band"
+     ],
+     "task": "main-pool-lawn-cameras",
+     "status": "open",
+     "requests": [
+      "main-deck-fittings-and-finish"
+     ],
+     "state": "needs-evidence",
+     "blockers": [
+      "From the foot of Enrique’s steps show both ends of the terracotta patch, the green mat and the ring post together. From each side of the Main Pool show the ladder sockets, the coping and the nearest permanent corner in one frame."
+     ]
+    }
+   ],
    "requests": [
+    {
+     "id": "main-deck-fittings-and-finish",
+     "area": "main-pool",
+     "kind": "photo",
+     "ask": "From the foot of Enrique’s steps show both ends of the terracotta patch, the green mat and the ring post together. From each side of the Main Pool show the ladder sockets, the coping and the nearest permanent corner in one frame.",
+     "why": "Check the estimated paving limits and the stations of all three ladders along the registry edge.",
+     "features": [
+      "main_pool_lawn.json:main-pool-deck-tiles",
+      "ground_plan_main_pool.json:main-pool-deck-band"
+     ],
+     "tasks": [
+      "main-pool-lawn-cameras"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2777.jpg"
+     ],
+     "state": "open"
+    },
     {
      "id": "photo-guillermo-lawn-edge",
      "area": "main-pool",
@@ -1542,13 +1586,6 @@
      "requests": []
     },
     {
-     "id": "main-pool-lawn-cameras",
-     "title": "Main pool lawn and Enrique's steps: solve the photo cameras and close what still differs",
-     "priority": 2,
-     "dependencies": [],
-     "requests": []
-    },
-    {
      "id": "path-network-inventory-main-pool",
      "title": "Main pool: full-source path, tunnel and boundary inventory",
      "priority": 2,
@@ -1556,7 +1593,17 @@
      "requests": []
     }
    ],
-   "waitingTasks": []
+   "waitingTasks": [
+    {
+     "id": "main-pool-lawn-cameras",
+     "title": "Main pool lawn and Enrique's steps: solve the photo cameras and close what still differs",
+     "priority": 2,
+     "dependencies": [],
+     "requests": [
+      "main-deck-fittings-and-finish"
+     ]
+    }
+   ]
   },
   {
    "id": "elena",
@@ -7974,7 +8021,7 @@
    "name": "The whole resort",
    "counts": {
     "ready": 35,
-    "needs-evidence": 19,
+    "needs-evidence": 20,
     "needs-source-access": 0,
     "awaiting-review": 9,
     "accepted": 0
@@ -9567,6 +9614,30 @@
      ],
      "state": "ready",
      "blockers": []
+    },
+    {
+     "id": "main-deck-fittings-and-finish",
+     "area": "main-pool",
+     "kind": "placement",
+     "description": "IMG_2777 supports the paving and mat but does not fix the ends. The original radius filter emitted no paving. Raw ladder points main-pool-16 and main-pool-17 are approximately 2.09 m and 2.32 m from the Main ring. Mounting on the nearest lip avoids unsupported rails but cannot confirm their positions along it.",
+     "sources": [
+      "IMG_2777.jpg",
+      "IMG_2764.jpg",
+      "map:ground"
+     ],
+     "features": [
+      "main_pool_lawn.json:main-pool-deck-tiles",
+      "ground_plan_main_pool.json:main-pool-deck-band"
+     ],
+     "task": "main-pool-lawn-cameras",
+     "status": "open",
+     "requests": [
+      "main-deck-fittings-and-finish"
+     ],
+     "state": "needs-evidence",
+     "blockers": [
+      "From the foot of Enrique’s steps show both ends of the terracotta patch, the green mat and the ring post together. From each side of the Main Pool show the ladder sockets, the coping and the nearest permanent corner in one frame."
+     ]
     }
    ],
    "requests": [
@@ -9908,6 +9979,25 @@
       "IMG_2286.jpg",
       "IMG_2327.jpg",
       "IMG_2328.jpg"
+     ],
+     "state": "open"
+    },
+    {
+     "id": "main-deck-fittings-and-finish",
+     "area": "main-pool",
+     "kind": "photo",
+     "ask": "From the foot of Enrique’s steps show both ends of the terracotta patch, the green mat and the ring post together. From each side of the Main Pool show the ladder sockets, the coping and the nearest permanent corner in one frame.",
+     "why": "Check the estimated paving limits and the stations of all three ladders along the registry edge.",
+     "features": [
+      "main_pool_lawn.json:main-pool-deck-tiles",
+      "ground_plan_main_pool.json:main-pool-deck-band"
+     ],
+     "tasks": [
+      "main-pool-lawn-cameras"
+     ],
+     "status": "open",
+     "sources": [
+      "IMG_2777.jpg"
      ],
      "state": "open"
     },
@@ -14362,13 +14452,6 @@
      "requests": []
     },
     {
-     "id": "main-pool-lawn-cameras",
-     "title": "Main pool lawn and Enrique's steps: solve the photo cameras and close what still differs",
-     "priority": 2,
-     "dependencies": [],
-     "requests": []
-    },
-    {
      "id": "path-network-inventory-barraka-beach",
      "title": "Barraka and the beach: full-source path, tunnel and boundary inventory",
      "priority": 2,
@@ -14607,6 +14690,15 @@
       "eva-lane-details"
      ],
      "requests": []
+    },
+    {
+     "id": "main-pool-lawn-cameras",
+     "title": "Main pool lawn and Enrique's steps: solve the photo cameras and close what still differs",
+     "priority": 2,
+     "dependencies": [],
+     "requests": [
+      "main-deck-fittings-and-finish"
+     ]
     },
     {
      "id": "ground-plan-dali",
