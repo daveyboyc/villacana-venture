@@ -266,9 +266,16 @@ function blocked(region, { name, wall, at: [x, y, z] }) {
       (name === "loose-shrub-leaves-small" && wall === "6263501UF1366S_part1")
     );
   if (region === "coast") return name.startsWith("front-plant:west-gate-hedge-") && wall === "front:6263501UF1366S_part1:white";
-  if (region === "eva") return name === "crown" && wall === "6264501UF1366S_part1";
+  if (region === "eva") {
+    // The woody forks and vine sprays share their leaf batches. Their
+    // roots may enter the soil, but neither batch should pierce a wall.
+    return name === "hedge-leaves" || name === "vine-leaves" ||
+      (name === "crown" && wall === "6264501UF1366S_part1");
+  }
   if (region === "elena")
     return (
+      // The exposed end of the west hedge beside the Middle Pool strelitzia.
+      (name === "hedge-leaves" && x > -139 && x < -136 && z > 90 && z < 93) ||
       // First Miguel bay and the west grille on Elena north.
       (name === "blades" && wall === "painted" && x > -168 && x < -164 && z > 79 && z < 84) ||
       (["hedge-leaves", "soil-mounds", "foliage-cores"].includes(name) &&

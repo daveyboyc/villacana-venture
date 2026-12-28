@@ -2462,11 +2462,27 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   agave(-169.4, 12.2, 0.7);
 
   // pool garden: clipped hedges round the lawn and a lawn of tufts outside the deck (IMG_2204)
-  const hedgeRow = (x0: number, z0: number, x1: number, z1: number, h: number, dep: number, trim = 0, inset = 0) => {
+  // IMG_2245/2679. Recess the exposed Middle Pool end 6 cm at its
+  // corners and 5 cm at the crown, leaving the bend at the far end fixed.
+  const westBevel = (across: number, height: number) =>
+    .75*Math.max(0,Math.abs(across)-.27) + .625*Math.max(0,height-1.28);
+  const hedgeRow = (x0: number, z0: number, x1: number, z1: number, h: number, dep: number, trim = 0, inset = 0, westEnd = false) => {
     const len = Math.hypot(x1 - x0, z1 - z0);
     const ux = (x1 - x0) / len;
     const uz = (z1 - z0) / len;
-    const g = new THREE.BoxGeometry(len - trim, h - 0.08, dep - 0.1);
+    const g = new THREE.BoxGeometry(len - trim, h - 0.08, dep - 0.1, 1, westEnd ? 2 : 1, westEnd ? 3 : 1);
+    if (westEnd) {
+      // Put the extra segments at the two breaks in the bevel.
+      const pos = g.getAttribute("position");
+      for (let i=0; i<pos.count; i++) {
+        const z = Math.abs(pos.getZ(i)), y = pos.getY(i);
+        if (y === 0) pos.setY(i, .60);
+        if (z < .3) pos.setZ(i, Math.sign(pos.getZ(i)) * .27);
+        if (pos.getX(i) < 0)
+          pos.setX(i, -len/2 + westBevel(pos.getZ(i), pos.getY(i)+(h-.08)/2));
+      }
+      g.computeVertexNormals();
+    }
     if(inset>0){
       // Keep the far end and all collision pins at their original positions.
       const pos=g.getAttribute("position");
@@ -2483,8 +2499,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       let y = range(rng, 0.05, h);
       if (face < 0.4) y = h + range(rng, -0.04, 0.02);
       else o = (face < 0.7 ? -0.5 : 0.5) * dep + range(rng, -0.03, 0.03);
+      // Anchor the existing side and crown scatter in this end's core.
+      // Consume the original draws, including those below grade.
+      let station = s;
+      if (westEnd && s < .45) {
+        station = .115 + s*(.45-.115)/.45;
+        y = Math.min(y, h - .083);
+        o = THREE.MathUtils.clamp(o, -.347, .347);
+      }
       const clipped=s<inset ? checkpoint([hedgeS.mats,hedgeS.cols]) : undefined;
-      place(hedgeS, x0 + ux * s - uz * o, y, z0 + uz * s + ux * o, range(rng, -1.5, 1.5), rng() * 6.3, range(rng, -1, 1), 0.07 * range(rng, 0.8, 1.2), green(rng, 1));
+      place(hedgeS, x0 + ux * station - uz * o, y, z0 + uz * station + ux * o, range(rng, -1.5, 1.5), rng() * 6.3, range(rng, -1, 1), 0.07 * range(rng, 0.8, 1.2), green(rng, 1));
       clipped?.();
     }
     for (let s = 0.3; s < len - trim; s += 0.6) obstacles.push({ x: x0 + ux * s, z: z0 + uz * s, r: dep * 0.5 + 0.05 });
@@ -4238,7 +4262,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
 
   // Middle pool front patios (areas/MP1/patioPlan.ts). Last, so earlier planting keeps its random draws.
-  hedgeRow(-138.08,90.62,-137.92,92.25,1.44,0.8); // the west planter hedge, north of its bend
+  const westTip: P2 = [-138.08,90.62], westBend: P2 = [-137.92,92.25];
+  hedgeRow(...westTip,...westBend,1.44,.8,0,0,true);
   for (const h of patioHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
   for (const { at: [x, z], radius, height } of patioShrubs) {
     const tiers = Math.max(2, Math.round((height - radius) / (radius * 0.4)));
@@ -5564,6 +5589,36 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         // Keep the short dry remnants on o8 clear of the coping in gusts.
         if (inward<0) _s.multiplyScalar(1+.39*Math.min(0,Math.cos(a)));
         bladeS.add(_m.compose(_p,_q.setFromEuler(_e),_s),tone.multiplyScalar(range(roots,.62,1.23)));
+      }
+    }
+  }
+  // IMG_2245/2679. Short sprays across the end below the bird of
+  // paradise. Append last so wind IDs elsewhere stay fixed. Estimates
+  // follow the visible 0.625 m soil surface and the clipped crown.
+  {
+    const sprig = mulberry32(22452679);
+    const axis = new THREE.Vector3(westBend[0]-westTip[0],0,westBend[1]-westTip[1]).normalize();
+    const side = new THREE.Vector3(-axis.z,0,axis.x);
+    const bud = new THREE.Vector3(), blade = new THREE.Vector3(), cross = new THREE.Vector3();
+    const count = Math.round(17*Math.sqrt(D));
+    for (let row=0; row<count; row++) for (let col=0; col<count; col++) {
+      const o = .656*((col+range(sprig,.08,.92))/count-.5);
+      const y = .67 + .67*(row+range(sprig,.08,.92))/count;
+      // Match the two linear bevels, keeping each bud just inside.
+      const depth = .003 + westBevel(o, y);
+      bud.set(westTip[0],y,westTip[1]).addScaledVector(side,o).addScaledVector(axis,depth);
+      const phase = sprig()*Math.PI*2;
+      const tone = green(sprig,1).multiplyScalar(.75 + .58*(y-.67));
+      for (let j=0; j<3; j++) {
+        const angle = phase + j*2.094;
+        blade.copy(side).multiplyScalar(Math.cos(angle)).addScaledVector(axis,-range(sprig,.34,.97));
+        blade.y = Math.sin(angle)+.22;
+        if (y < .74) blade.y = Math.abs(blade.y);
+        blade.normalize();
+        cross.crossVectors(axis,blade).normalize().applyAxisAngle(blade,range(sprig,-.54,.54));
+        const size = range(sprig,.068,.107);
+        _m.makeBasis(cross,blade,_s.crossVectors(cross,blade)).scale(_s.setScalar(size)).setPosition(bud);
+        hedgeS.add(_m,tone.clone().multiplyScalar(range(sprig,.72,1.46)));
       }
     }
   }
