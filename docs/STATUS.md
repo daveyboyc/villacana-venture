@@ -53,6 +53,8 @@ The [North Pool foliage review](reviews/north-mobile-607/README.md) tracks Perfo
 
 - [#565 · Barraka and beach](coverage/areas/barraka-beach/README.md) — The boardwalk works both ways. The approach to open sand is blocked, and the restaurant deck and rail are missing.
 
+- [#605 · Coverage inputs after #603 and #608](reviews/coverage-605/README.md) — The refreshed inventory, travel and view reports apply to the runtime at 398e71d0. Earlier area captures remain historical evidence.
+
 ## Being worked on
 
 | Piece | Area | Where | State |
