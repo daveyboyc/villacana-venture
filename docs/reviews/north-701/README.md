@@ -34,3 +34,16 @@ Use the order hedgeLow, hedgeStep, hedge, stair and NP7 for Performance and hedg
 | hedgeNose · golden | ![Before hedgeNose golden](hedgeNose-golden-before.jpg) | ![After hedgeNose golden](hedgeNose-golden-after.jpg) |
 
 All twelve diagnostic frames retained camera settings, triangles and draw calls on the isolated material revision 8887a7c.
+
+## Dependency and inventory checks
+
+The isolated soil packet used ee90260. All 120 frames had the same triangle and draw counts as the approved #689 packet. The independent diagnostic review scored hedgeLow 8.2, hedgeStep 8.3 and stair 8.4 in each light. Concurrent #700 then changed planting along a different lane. Integration at 19c3c3b uses the same two material source files and includes #700 in its main baseline. The [coverage evidence](coverage/README.md) uses that combined runtime on 76dd5a6.
+
+[Base](../../coverage/base/README.md) observed both supported plant-loading states. The first card run differed from the previous ledger in the order of ten of the 186 component IDs for cervantes-east-details. The sorted lists agreed and no other feature differed. That observation did not pass the strict ledger comparison and was excluded. A natural retry observed the loaded models. For the card observation, the local browser delayed the banana.glb response during Details. For the loaded control it waited for six banana meshes before the scan. The unmodified scans supply the new [inventory keys](../../coverage/report/inventories.json). For comparison only, hashing copies with the earlier input digest reproduced the entire corresponding key from #689.
+
+| Observed state | Components | Earlier key prefix | New key prefix |
+|---|---:|---|---|
+| Two crossed cards | 16,804 | 548db6fe | 9e11074b |
+| Two loaded models | 16,808 | d49d2972 | 595a50bd |
+
+The [inventory summary](../../coverage/base/summary.json) uses the loaded state. The ordering difference can recur when models load concurrently. Preserve strict checking and inspect membership before accepting a new order.
