@@ -116,7 +116,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   // Seen from a few steps away the render reads smooth and white (IMG_2193, 2245, 2680): only close up do the strokes show.
   float close = mix(0.12, 1.0, 1.0 - smoothstep(0.002, 0.009, fw));
   s.height = (bumps * 0.03 + trowel * 0.026 + stroke * 0.012) * close + (mid * 0.008) * rMid2 + (fine * 0.0018) * rFine
-           + fbm2(q * 18.0) * 0.003 * rMid - pits * 0.0035;
+           // shallow pits: deeper ones turn to face a grazing sun and show as white specks
+           + fbm2(q * 18.0) * 0.003 * rMid - pits * 0.0008;
   s.height *= 1.0-.94*eastWall;
   return s;
 }`,
