@@ -98,13 +98,16 @@ def check(out, smoke):
         size = (390, 844) if profile == 'phone' else (1024, 458)
         if data['viewport'] != dict(zip(('width', 'height'), size)):
             raise ValueError(f'{profile}: wrong viewport')
-        expected = {(v, t) for v in views(profile, smoke)
-                    for t in (['midday'] if smoke else ['midday', 'golden'])}
         sweeps = {}
-        for frame in data['frames']:
+        order = [(v, t) for t in (['midday'] if smoke else ['midday', 'golden'])
+                 for v in views(profile, smoke)]
+        expected = set(order)
+        for index, frame in enumerate(data['frames']):
             v, light = frame['id'], frame['time']
             if (v, light) not in expected:
                 raise ValueError(f'{profile}: duplicate or unexpected {v} {light}')
+            if (v, light) != order[index]:
+                raise ValueError(f'{profile}: capture order changed at {v} {light}')
             expected.remove((v, light))
             key = f'{v}-{light}'
             label = f'{profile}/{key}'

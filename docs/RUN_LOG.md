@@ -54,6 +54,13 @@ From run 1 (25 December 2026):
 - **Next** · After #595 lands, the coordinator integrates main and the builder reruns the north-pool report, refreshes the inventory and requests renewed independent review before final gates.
 - **Lesson** · The verifier found two identical consecutive waypoints counted as successful legs. The builder added a duplicate-target check and reproduced 32 approach legs and 26 perimeter legs. Trial the same check in other area patrols before reporting route counts.
 
+### 28 December 2026 · Barraka and beach
+
+- **Audit** — [#599](https://github.com/daveyboyc/villacana-venture/pull/599) includes [the #565 inventory and repair proposals](coverage/areas/barraka-beach/README.md). The boardwalk works both ways. The approach to open sand is blocked, and the restaurant deck and rail are missing.
+The inventory covers 367 Base features. Compare B3 and B3A–D with IMG_2223, IMG_2225 and the neighbouring frames. Preserve the hold on #452 and measure the terrace before proposing repairs.
+- **Checks** — [Independent desktop and touch review](coverage/areas/barraka-beach/independent/README.md) of 4b69d10c. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+- **Next** — The #568 coordinator will reconcile the area evidence with its neighbours. **Possible lesson** — The #594 preflight trial confirmed current inputs before dispatch. Repeat it after any shared runtime change.
+
 ### 28 December 2026 · Picasso and car park
 
 - **Audit** — [#590](https://github.com/daveyboyc/villacana-venture/pull/590) includes [the #561 inventory and repair proposals](coverage/areas/picasso/README.md). The player can cross the lowered entry barrier. The upper stair rises about 19 cm above the player’s supporting surface, and part of the service footway is inaccessible.
@@ -330,6 +337,10 @@ Supervised trial. Rejected twice and parked; Dave asked for a third round, which
 - **Left open:** the west end (photo request `north-pool-gateway-patio-west`), the gates and the gateway's position, the doors' recess, and building the
   patio in Afterlight.
 - **Pace:** one small piece used up the limit twice, so every three hours is too often. Start with one piece a day at most.
+
+## Review workflow adoption · #598
+
+Dave adopted the three-step process for all future improvements after the [trial](https://github.com/daveyboyc/villacana-venture/pull/598). Repeating the original traversal reduced differences on unchanged phone views from 28 to three. Keep the reference order fixed, use the smoke test early and verify the full packet on the stable head. The next application is #602.
 
 ## North Pool and Calle Elena · 28 December 2026
 

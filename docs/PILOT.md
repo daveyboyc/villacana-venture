@@ -83,9 +83,9 @@ The North Pool and Calle Elena changes from the shared pilot through b627f41 are
 - IMG_2204, IMG_2206 and IMG_3169 inform the split Strelitzia leaves at o7/o8, soil patches, fine turf and curved paving clearance. Shape, spacing, colour and wind allowance are provisional.
 - IMG_2974 and IMG_3169–3172 inform the gate sheet, narrow door, four stepping stones and worn mortar. The small details and dry patches are estimates. The wording on the sheet is unresolved. The six tile sounds are synthesized.
 
-### North Pool review trial
+### North Pool review
 
-Use the existing issue and PR. Record which photos and routes may change. Keep the usual build, placement and walk checks. For a North Pool or shared rendering change, run this from a clean candidate commit with npm dependencies, Pillow and Chromium installed. The command starts and stops its own local Vite server. Choose a fresh output folder outside Git.
+Use the existing issue and PR. Record which photos and routes may change. Keep the usual build, placement and walk checks. For a North Pool, Calle Elena or shared rendering change, run this from a clean candidate commit with npm dependencies, Pillow and Chromium installed. The command starts and stops its own local Vite server. Choose a fresh output folder outside Git.
 
 ```sh
 python3 scripts/review_north.py /tmp/north-review
