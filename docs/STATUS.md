@@ -5,6 +5,10 @@ See the [Codex handover](START_HERE.md) for the restart checklist and active pat
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 28 December 2026. The coordinator is not scheduled yet.
 
+## Review workflow
+
+[Three steps](WORKFLOW.md#build-verify-merge-and-record) apply to every improvement. The [North Pool command](PILOT.md#north-pool-review) from #598 protects 82 views and checks 38 supplemental captures.
+
 ## North Pool and Calle Elena · #451
 
 The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brings the shared pilot water, planting, gate finishes and footsteps to the connected resort. Preserve the production area transitions and placement rules.

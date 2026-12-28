@@ -1,5 +1,7 @@
 # Villacana Afterlight · handover for Codex
 
+For every improvement follow the [three-step workflow](WORKFLOW.md#build-verify-merge-and-record). Resume the existing PR before opening another one.
+
 **Start with the [whole-resort queue](resort-coverage/BACKLOG.md)** and [tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549). Read the [PRD](resort-coverage/PRD.md) and [review procedure](resort-coverage/WORKFLOW.md) before claiming. Dispatch the audit before new construction. The snapshot below remains useful for setup and test commands.
 
 ## Paste into a fresh Codex session

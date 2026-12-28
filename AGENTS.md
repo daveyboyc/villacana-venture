@@ -4,6 +4,8 @@ Taking over from another agent? [Start here](docs/START_HERE.md) for setup, the 
 
 Resume from the [existing PR checkpoint](docs/resort-coverage/WORKFLOW.md#resumable-checkpoint) before claiming new work. Every agent ends its job with the [completion report](docs/WORKFLOW.md#agent-completion-report) covering TLDR, evidence, next action and possible workflow lesson.
 
+Use [Build, verify, merge and record](docs/WORKFLOW.md#build-verify-merge-and-record) for every improvement. Keep a single PR checkpoint. Apply the protected [North Pool review](docs/PILOT.md#north-pool-review) to North Pool, Calle Elena and shared rendering changes.
+
 ## Current focus · whole-resort coverage (Dave, 27 December 2026)
 
 Follow the [whole-resort PRD](docs/resort-coverage/PRD.md), [issue order](docs/resort-coverage/BACKLOG.md) and [worktree guide](docs/resort-coverage/WORKFLOW.md).
