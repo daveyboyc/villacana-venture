@@ -227,6 +227,7 @@ export async function buildEva(
   ) {
     const m = mesh("crown", foliage, greens[i % 4], s, y, d);
     m.scale.set(w, h, w);
+    return m;
   }
   function bed(a: number, b: number, d: number, tall: boolean, across = false) {
     const count = Math.ceil((b - a) / 0.7),
@@ -371,14 +372,19 @@ export async function buildEva(
     }
     box("vine", -0.98, d, 0.052, 2.41, 0.053, 0.32, soil);
     for (let i = 0; i < 15; i++) {
-      crown(
-        -0.97,
+      // IMG_2493. Train the vine along the house. Keep the back
+      // clear of the plaster at s = -1.09 and preserve its front edge.
+      const radius = 0.13 + i * 0.009;
+      const depth = (radius + 0.11) / 2;
+      const spray = crown(
+        -0.97 + radius - depth,
         d + (0.29 * Math.sin(i) * i) / 15,
         0.19,
-        0.13 + i * 0.009,
+        radius,
         grade(-0.98, d) + 0.64 + i * 0.158,
         i,
       );
+      spray.scale.x = depth;
     }
   }
   const shutter = paint(0x653320);
