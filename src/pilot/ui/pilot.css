@@ -123,3 +123,11 @@ body[data-play-notes-busy="true"] #area-status,
 #area-map[open] { display: flex; flex-direction: column; }
 #area-close { align-self: end; min-height: 44px; }
 #area-map iframe { width: 100%; min-height: 0; flex: 1; border: 0; }
+
+/* With the area display on, leave the short landscape right rail free for Note. */
+@media (orientation: landscape) and (max-height: 380px) {
+  #hud:has(#area-status:not([hidden])) #btn-run {
+    bottom: calc(env(safe-area-inset-bottom) + 30px);
+    right: calc(env(safe-area-inset-right) + 88px);
+  }
+}
