@@ -109,3 +109,10 @@ node "$probe" --check
 ~~~
 
 The first check reads the saved captures. For a fresh run the script uses local Vite, Playwright and optional `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. It checks the observed failure list, image hashes, cameras, routes, known stops and ground support. The expected stops are regression controls for this audit, not instructions to keep a broken approach. Reassess them after a reviewed repair. No physical phone, production deployment, performance budget or independent sign-off is claimed here.
+
+
+In the renewed D records only the Afterlight image hashes at H1, H12, H2, H6 and H9 changed. Camera poses matched.
+
+## Evidence after the North Pool stair change
+
+The current [inventory](inventory.json) uses the [#605 refresh](../../../reviews/coverage-605/README.md) after #603 changed the entrance stair material and #608 changed foliage rendering. Its inputs supersede the original dependency hashes. The physical feature set is unchanged. Original photo and browser comparisons retain their capture dates. The change affects the appearance of North Pool steps and leaves geometry, collision and camera definitions unchanged.
