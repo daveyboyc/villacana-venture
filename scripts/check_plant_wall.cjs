@@ -276,6 +276,8 @@ function blocked(region, { name, wall, at: [x, y, z] }) {
       (name.startsWith("X3-mesh") && name.includes("foliage") && wall === "X3-x3-plaster-clean" &&
         y < 1 && x >= -42 && x <= -36 && z >= 26 && z <= 31) ||
       ((name === "W2-leaves" || name === "W2-earth") && wall === "MP1-west-walls") ||
+      (name === "trunks" && wall === "painted" && x > -139 && x < -137 && z > 90 && z < 93) ||
+      (name === "palm-trunks" && wall === "stucco" && x > -172 && x < -170 && z > 91 && z < 93) ||
       (name === "X3-meshpalmbark" && wall === "X3-x3-plaster-clean") ||
       (name === "W1-garden" && y < 3 && ["W1-stucco", "painted"].includes(wall)) ||
       (["leaves", "blades", "soil-mounds", "foliage-cores"].includes(name) &&

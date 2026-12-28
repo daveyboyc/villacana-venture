@@ -2321,7 +2321,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const discardPalm=discardPlant();
   tallPalm(-188.4,75.6,9); // superseded by the low fan palm in IMG_3088
   discardPalm();
-  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12]] as const) tallPalm(x, z, h);
+  // Set the palm near z=92 back from the stucco face along its outward normal.
+  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.4, 92.24, 10.5], [-152.0, 90.0, 12]] as const) tallPalm(x, z, h);
   // IMG_2204/2206 show a spreading crown over the dining table. The
   // procedural palm emerged through the roof and the two cypresses cut
   // across the lawn. Preserve their random draws for adjacent gardens.
@@ -3468,8 +3469,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tree(-139.07,98.45,5.5,2.6,false);
   // IMG_2334. The inferred trunk at (-126.07,103.95) occupied the south gate.
   // IMG_2245: the model's o31–33 pins fall on or beside the path.
-  // Keep the clumps in the adjacent bed, clear of the walking surface.
-  for(const [x,z] of [[-138.53,90.98],[-138.0,92.04],[-137.45,93.42]]) strelitzia(x,z,2.6);
+  // Centre the first clump in the bed so its stems clear the 65 cm wall.
+  for(const [x,z] of [[-138.05,90.98],[-138.0,92.04],[-137.45,93.42]]) strelitzia(x,z,2.6);
   hedgeRow(-137.88,92.2,-134.84,98.71,1.44,0.8);
   for(let k=0;k<32;k++) {
     const t=k/32;
