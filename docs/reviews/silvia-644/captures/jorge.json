@@ -1,0 +1,795 @@
+{
+ "url": "http://localhost:4644/afterlight?cam=J2&pose=-94.32664,168.48471,-30.07184,-12.00000&t=midday&q=performance&autostart=1",
+ "target": [
+  -97.834233308915,
+  162.42692292650003
+ ],
+ "browser": "156.0.8078.79",
+ "errors": [],
+ "start": {
+  "frame": 5,
+  "x": -94.32664,
+  "z": 168.48471,
+  "region": "jorge",
+  "moving": false,
+  "walkable": true,
+  "y": 0.30955,
+  "support": 0.30955,
+  "mesh": "tiles"
+ },
+ "camera": [
+  -94.32664,
+  1.932930186355358,
+  168.48471
+ ],
+ "fov": 62,
+ "yaw": -30.07184,
+ "runs": {
+  "north": [
+   {
+    "open": false,
+    "from": [
+     -128.04,
+     101.3
+    ],
+    "count": 335,
+    "to": [
+     -110.64,
+     129.76
+    ]
+   }
+  ],
+  "offset": [
+   {
+    "open": false,
+    "from": [
+     -110.64,
+     129.76
+    ],
+    "count": 52,
+    "to": [
+     -114.93,
+     132.39
+    ]
+   }
+  ],
+  "south": [
+   {
+    "open": false,
+    "from": [
+     -114.93,
+     132.39
+    ],
+    "count": 369,
+    "to": [
+     -96.70692,
+     164.31577
+    ]
+   },
+   {
+    "open": true,
+    "from": [
+     -96.6574,
+     164.40252
+    ],
+    "count": 48,
+    "to": [
+     -94.33,
+     168.48
+    ]
+   }
+  ]
+ },
+ "bundle": [
+  "http://localhost:4644/@vite/client",
+  "http://localhost:4644/old-page.js",
+  "http://localhost:4644/src/pilot/main.ts"
+ ],
+ "out": {
+  "trace": [
+   {
+    "frame": 6,
+    "x": -94.32664,
+    "z": 168.48471,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "tiles"
+   },
+   {
+    "frame": 7,
+    "x": -94.4003,
+    "z": 168.3575,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "tiles"
+   },
+   {
+    "frame": 8,
+    "x": -94.49606,
+    "z": 168.19212,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "tiles"
+   },
+   {
+    "frame": 9,
+    "x": -94.59844,
+    "z": 168.01529,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "tiles"
+   },
+   {
+    "frame": 10,
+    "x": -94.70282,
+    "z": 167.83503,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 11,
+    "x": -94.80779,
+    "z": 167.65374,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 12,
+    "x": -94.91294,
+    "z": 167.47214,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 13,
+    "x": -95.01815,
+    "z": 167.29044,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 14,
+    "x": -95.12337,
+    "z": 167.10872,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 15,
+    "x": -95.22859,
+    "z": 166.92699,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 16,
+    "x": -95.33382,
+    "z": 166.74526,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 17,
+    "x": -95.43905,
+    "z": 166.56353,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 18,
+    "x": -95.54428,
+    "z": 166.38179,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 19,
+    "x": -95.64951,
+    "z": 166.20006,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 20,
+    "x": -95.75473,
+    "z": 166.01833,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 21,
+    "x": -95.85996,
+    "z": 165.83659,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 22,
+    "x": -95.96519,
+    "z": 165.65486,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 23,
+    "x": -96.07042,
+    "z": 165.47313,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 24,
+    "x": -96.17565,
+    "z": 165.29139,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 25,
+    "x": -96.28087,
+    "z": 165.10966,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 26,
+    "x": -96.3861,
+    "z": 164.92793,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 27,
+    "x": -96.49133,
+    "z": 164.74619,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 28,
+    "x": -96.59656,
+    "z": 164.56446,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 29,
+    "x": -96.70179,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 30,
+    "x": -96.71582,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 31,
+    "x": -96.71582,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 32,
+    "x": -96.71582,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 33,
+    "x": -96.71582,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 34,
+    "x": -96.71582,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 35,
+    "x": -96.71582,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 36,
+    "x": -96.71582,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 37,
+    "x": -96.71582,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 38,
+    "x": -96.71582,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 39,
+    "x": -96.71582,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 40,
+    "x": -96.71582,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 41,
+    "x": -96.71582,
+    "z": 164.38272,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   }
+  ],
+  "reason": "stalled",
+  "code": "KeyW",
+  "activeFrames": 35
+ },
+ "back": {
+  "trace": [
+   {
+    "frame": 45,
+    "x": -96.71618,
+    "z": 164.38209,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 46,
+    "x": -96.64253,
+    "z": 164.5093,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 47,
+    "x": -96.54677,
+    "z": 164.67468,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 48,
+    "x": -96.44438,
+    "z": 164.8515,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 49,
+    "x": -96.34001,
+    "z": 165.03177,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 50,
+    "x": -96.23503,
+    "z": 165.21306,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 51,
+    "x": -96.12988,
+    "z": 165.39466,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 52,
+    "x": -96.02468,
+    "z": 165.57635,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 53,
+    "x": -95.91946,
+    "z": 165.75807,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 54,
+    "x": -95.81423,
+    "z": 165.9398,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 55,
+    "x": -95.709,
+    "z": 166.12154,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 56,
+    "x": -95.60378,
+    "z": 166.30327,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 57,
+    "x": -95.49855,
+    "z": 166.485,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 58,
+    "x": -95.39332,
+    "z": 166.66674,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 59,
+    "x": -95.28809,
+    "z": 166.84847,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 60,
+    "x": -95.18286,
+    "z": 167.0302,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 61,
+    "x": -95.07764,
+    "z": 167.21194,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 62,
+    "x": -94.97241,
+    "z": 167.39367,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 63,
+    "x": -94.86718,
+    "z": 167.5754,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 64,
+    "x": -94.76195,
+    "z": 167.75714,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "Silvia"
+   },
+   {
+    "frame": 65,
+    "x": -94.65672,
+    "z": 167.93887,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "tiles"
+   },
+   {
+    "frame": 66,
+    "x": -94.5515,
+    "z": 168.1206,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "tiles"
+   },
+   {
+    "frame": 67,
+    "x": -94.44627,
+    "z": 168.30234,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "tiles"
+   },
+   {
+    "frame": 68,
+    "x": -94.34104,
+    "z": 168.48407,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "tiles"
+   },
+   {
+    "frame": 69,
+    "x": -94.33052,
+    "z": 168.50225,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "tiles"
+   },
+   {
+    "frame": 70,
+    "x": -94.32946,
+    "z": 168.50406,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "tiles"
+   },
+   {
+    "frame": 71,
+    "x": -94.32936,
+    "z": 168.50424,
+    "region": "jorge",
+    "moving": false,
+    "walkable": true,
+    "y": 0.30955,
+    "support": 0.30955,
+    "mesh": "tiles"
+   }
+  ],
+  "reason": "arrived",
+  "code": "KeyS",
+  "activeFrames": 23
+ }
+}
