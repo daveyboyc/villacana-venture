@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Coordinator restart after #709
+
+- **TLDR** · [#712](https://github.com/daveyboyc/villacana-venture/pull/712) links the [dashboard](COORDINATOR.md) and a short prompt from the repo entry points. No scene changes.
+- **Evidence** · Main 5cd65927, notes 1263fd80. Nine folders contained both images and metadata. All nine were recorded, dry run empty, no open note issues. #568, #570 and #571 closed. #694 is parked.
+- **Next** · Recheck open claims, notes and the repair order, then reproduce #675 if still available. Keep #572 dependency and access restrictions intact.
+- **Possible lesson** · Give every dated queue a live link. #713 appeared while the handover was being written, and the previous prompt still asked for the published register.
+
 ### 28 December 2026 · Planting detail at Middle Pool, Eva and Teodoro
 
 - **TLDR** · [#709](https://github.com/daveyboyc/villacana-venture/pull/709) covers the exposed hedge face with seeded leaves, gives the clipped rows woody forks and replaces stacked vine crowns with branching canes.

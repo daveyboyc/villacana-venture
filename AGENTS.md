@@ -6,6 +6,8 @@ Resume from the [existing PR checkpoint](docs/resort-coverage/WORKFLOW.md#resuma
 
 Use [Build, verify, merge and record](docs/WORKFLOW.md#build-verify-merge-and-record) for every improvement. Keep a single PR checkpoint. Apply the protected [North Pool review](docs/PILOT.md#north-pool-review) to North Pool, Calle Elena and shared rendering changes.
 
+Use the [coordinator dashboard](docs/COORDINATOR.md) to find the last verified release, holds and live queues. Refresh its dated summary at handoff when these change. The active PR checkpoint remains the restart record.
+
 ## Current focus · whole-resort coverage (Dave, 27 December 2026)
 
 Follow the [whole-resort PRD](docs/resort-coverage/PRD.md), [issue order](docs/resort-coverage/BACKLOG.md) and [worktree guide](docs/resort-coverage/WORKFLOW.md).
