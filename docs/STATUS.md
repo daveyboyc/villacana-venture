@@ -5,6 +5,10 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 28 December 2026. The coordinator is not scheduled yet.
 
+## Ramp foot at the south pool arch · #674
+
+[Views and measurements](reviews/ramp-674/README.md) · [PR #725](https://github.com/daveyboyc/villacana-venture/pull/725). The ramp meets the asphalt level, with the photographed grooved strip. The passage floor inside the arch is not surveyed. Parking beside the ramp stays with #678 and #684.
+
 ## Dalí sea gate · #675
 
 [Gate views and checks](reviews/gate-675/README.md) · [PR #717](https://github.com/daveyboyc/villacana-venture/pull/717) · [Deployment and live replay](https://github.com/daveyboyc/villacana-venture/issues/675)
