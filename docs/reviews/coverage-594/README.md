@@ -88,3 +88,5 @@ node scripts/coverage/views.cjs --check --out docs/coverage/views/baseline.json
 ~~~
 
 The recorder writes the image directory relative to its JSON. The committed report points to [this capture set](captures/). All 13 fixtures passed, including the distinction between missing support on an active step and missing support under the loading overlay.
+
+[Independent photo and browser review](independent/README.md) · [Base capture comparison](base.md)
