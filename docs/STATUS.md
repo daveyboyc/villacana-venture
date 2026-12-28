@@ -9,6 +9,10 @@ Updated 28 December 2026. The coordinator is not scheduled yet.
 
 [#704](https://github.com/daveyboyc/villacana-venture/pull/704) tracks the Elena edging joint and planting corrections across all four Afterlight builds. Run `node scripts/check_plant_wall.cjs` for the geometry patrol. For a detailed report use `node scripts/check_plant_wall.cjs elena 0.8` (also eva, jorge, coast). Inspect both sides of contact candidates before changing planting. The report includes buried seams and trained climbers. Only confirmed regression areas fail the check. The walking patrol remains separate.
 
+## Resort coverage map · #570
+
+[Map review](reviews/coverage-570/README.md) · [#695](https://github.com/daveyboyc/villacana-venture/pull/695). The dashboard separates walking, finish and source evidence. The current scene differs from the audit. Keep the archived issues visible and the ten garden gates unclassified. The optional area indicator follows in #571.
+
 ## Review workflow
 
 [Three steps](WORKFLOW.md#build-verify-merge-and-record) apply to every improvement. The [North Pool command](PILOT.md#north-pool-review) from #598 protects 82 views and checks 38 supplemental captures.

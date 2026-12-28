@@ -51,8 +51,15 @@ From run 1 (25 December 2026):
 
 - **TLDR** · [#704](https://github.com/daveyboyc/villacana-venture/pull/704) joins the Elena south edging and fits planting at the north grilles, Miguel, Cervantes, west garden, Eva, Teodoro, Jorge, Picasso and the coastal gate.
 - **Evidence** · Use `check_south_edging.cjs` for the 201 joint samples, `check_eva_planters.mjs` for the rounded ends, `check_portal_planting.cjs` for both piers and `check_plant_wall.cjs` for the four builds. See the PR checkpoint for the reviewed commit, cameras, independent verdict and deployment.
-- **Next** · Compare future patrol reports against the same build and density. Check decorative imports in the browser because the CPU scan skips their downloads.
+- **Next** · Compare future patrol reports against the same build and density. Check decorative imports in the browser because the CPU scan skips their downloads. Include trunks in future scans. The Picasso wall hid a palm crossing until a front view revealed bark below a pot.
 - **Lesson** · Sample the low reverse view as well as the walking direction. A centred soil strip can still cut through a rounded cap, and moving a shrub away from one wall can push its mound through the next pier.
+
+### 28 December 2026 · Coverage map
+
+- **TLDR** · [#695](https://github.com/daveyboyc/villacana-venture/pull/695) adds a plan for 13 areas and 202 paths, with separate source confidence, ten unclassified garden gates and a camera fallback notice.
+- **Evidence** · [Browser and photo record](reviews/coverage-570/README.md). Independent reviewer approved 2190b2fe plus regenerated indexes e88172f1 on 76dd5a67. All area photo and wall checks, typecheck, build, placement, layout (21 routes in both directions), seven Afterlight patrols and dashboard checks passed. Source retains six known failures. No new or worse scene faults. Restarted the first capture with file watching off after index regeneration reloaded the page. No real phone or new coverage approval.
+- **Next** · Confirm final CI and Pages before #571. Preserve the Dalí transition, Silvia gap and MP2 boundary findings pending separate repairs.
+- **Possible lesson** · Use a watcher-free Vite server when reference rebuilds run during long WebGL checks. A six-view run then completed without a reload.
 
 ### 28 December 2026 · Elena planting
 

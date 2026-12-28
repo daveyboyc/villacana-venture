@@ -262,7 +262,8 @@ async function boot(): Promise<void> {
     const img = $<HTMLImageElement>("compare");
     img.src = "photos-ref/" + h.photo + ".jpg";
   };
-  goHero(hero ?? start(), !!hero);
+  const initialView = hero ?? start();
+  goHero(initialView, !!hero);
   // Arriving from Base at a particular spot: stand there if this scene has ground there, else stay at the view.
   const pose = readPose(location.search);
   const posed = !!pose && world.walkable(pose[0], pose[1]);
@@ -319,6 +320,18 @@ async function boot(): Promise<void> {
     if (m !== "play" && document.pointerLockElement) document.exitPointerLock();
   };
   setMode(mode);
+  const replay = new URLSearchParams(location.search);
+  if (params.hud && replay.get("coverageView") === "1") {
+    const requested = replay.has("pose") ? "pose" : wanted || initialView.id;
+    const target = posed ? pose : [initialView.x, initialView.z];
+    const shifted = Math.hypot(player.x - target[0], player.z - target[1]) > 0.05;
+    const fallback = shifted || (replay.has("pose") ? !posed : !!wanted && !hero);
+    const notice = document.createElement("button");
+    notice.id = "coverage-replay";
+    notice.textContent = `${fallback ? "Fallback" : "Replay"} · ${requested.slice(0, 24)} → ${posed ? "pose" : initialView.id} (${player.x.toFixed(2)}, ${player.z.toFixed(2)}) · Dismiss`;
+    notice.onclick = () => notice.remove();
+    hud.append(notice);
+  }
   if (pose && !posed) showToast("You can't stand at that spot in Afterlight yet");
 
   // Camera links skip Explore. Unlock Web Audio on the first play gesture
