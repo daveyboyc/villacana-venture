@@ -929,7 +929,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const n = Math.round(120 * D);
           for (let k = 0; k < n; k++) {
             const a = vr() * Math.PI * 2, rr = Math.sqrt(vr()) * Math.min(0.32, w * 0.4);
-            const x = b.x + Math.cos(a) * rr, z = b.z + Math.sin(a) * rr;
+            let x = b.x + Math.cos(a) * rr, z = b.z + Math.sin(a) * rr;
+            // At the opposite pier a tilted herb crosses the lane face
+            // on Performance. Leave room for the spray, moving its flowers
+            // with the stem and preserving the seed for downstream beds.
+            if (b.lane === "elena-north" && Math.abs(station) < .3 && lateral > 1.95 && lateral < 2.6) {
+              const inset = Math.max(0, 2.18 - toLocal(WALK, x, z)[1]);
+              x += inset * WALK.cx;
+              z += inset * WALK.cz;
+            }
             const hgt = range(vr, 0.5, 0.9) * (1 - rr * 0.8);
             const col = new THREE.Color(range(vr, 0.12, 0.2), range(vr, 0.2, 0.28), range(vr, 0.12, 0.18));
             place(herbS, x, base + 0.1, z, range(vr, -0.35, 0.35) + (rr > 0.2 ? 0.2 : 0), vr() * 6.3, range(vr, -0.3, 0.3), hgt, col);
@@ -1390,10 +1398,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   }
 
   // IMG_2686. The west jade hedge turns in at the southern jamb.
-  // Keep the provisional shoulder behind the existing kerb and apron.
+  // Photo note 5o2l. Ease the first three centres along the bed to
+  // clear the painted pier foot. Spacing is provisional, preserving
+  // the hedge profile, stem count and the far end against the grille.
   const jade = mulberry32(268623);
   for (const [station, offset, height, radius] of [
-    [23.94,1.095,.33,.155],[24.11,1.16,.40,.186],[24.34,1.105,.36,.165],
+    [24.11,1.095,.33,.155],[24.26,1.16,.40,.186],[24.42,1.105,.36,.165],
     [24.58,1.15,.43,.195],[24.81,1.11,.39,.161],
   ]) {
     const [x,z] = toWorld(elena,station,offset);
