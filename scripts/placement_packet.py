@@ -34,9 +34,9 @@ def main():
         cameras=set(args.cameras);required=set(feature['photos'])|cameras
         blank=lambda source,use:{'id':'','use':use,'source':source,'sample':'','identification':'',**({'field':args.fields[0]} if use=='changed' else {'modelFeature':''}),**({} if source==SURVEY else {'topPixel':None,'footPixel':None})}
         used=sorted(cameras) or [SURVEY]
-        points=[blank(s,'changed') for s in (used if cameras else used*3)]+[blank(used[0],'held-out') for _ in range(2)]+([] if cameras else [blank(SURVEY,'reference') for _ in range(3)])
+        points=[blank(s,'changed') for s in (used if cameras else used*3)]+[blank(s,'held-out') for s in (used if len(used)>1 else used*2)]+([] if cameras else [blank(SURVEY,'reference') for _ in range(3)])
         print(json.dumps({'id':'REPLACE_WITH_UNIQUE_REVIEW_ID','feature':feature['id'],'task':args.task,'method':'height','author':'','checked':'','frame':FRAME,'toleranceM':HEIGHT_RMS_M,'limitations':'','sources':sorted(required),
-            'fields':{f:{'was':None,'now':None} for f in args.fields},
+            'fields':{f:{'was':None,'default':None,'defaultBasis':'','now':None} for f in args.fields},
             'snapshot':{'feature':state['featureDigest'],'sources':measured_sources(ROOT,required,{e['id']:e for e in catalog}),'cameras':camera_snapshot(ROOT,cameras)},
             'points':points,'residuals':{f:{'nowRmsM':None,'beforeRmsM':None} for f in args.fields},
             'evidence':{'path':'','sha256':''},'comparison':{'path':'','sha256':''},'render':{'path':'','sha256':''},'supersedes':[],

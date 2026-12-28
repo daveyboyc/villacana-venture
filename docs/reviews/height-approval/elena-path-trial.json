@@ -1,4 +1,11 @@
 {
+ "feature": "frontage_divisions.json:cervantes-lawn-door-path",
+ "fields": {
+  "lift": {
+   "before": null,
+   "now": 0.27
+  }
+ },
  "base": "b30714856edbeeba6e2f960ae97f1e8139f31067",
  "head": "bbef8609c566084420ea5051bced5efedc869836",
  "edited": false,

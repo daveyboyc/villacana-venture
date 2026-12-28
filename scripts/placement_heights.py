@@ -7,7 +7,7 @@ See "Height approval" in docs/PLACEMENT_VERIFICATION.md.
 import itertools
 import json
 import math
-from placement_verification import (FRAME, MAX_CAMERA_CHECK_M, MIN_HELD_OUT_M, MIN_HELD_OUT_PX, MIN_STATION_SPACING_M, camera_snapshot, file_hash,
+from placement_verification import (FRAME, MAX_CAMERA_CHECK_M, MIN_HELD_OUT_PX, MIN_STATION_SPACING_M, camera_snapshot, file_hash,
                                     finite, measured_sources, packet_digest, point, real_date, rotation, safe_file, short)
 
 # Heights of a level surface, which the 1 m bare-earth survey can show.
@@ -22,6 +22,9 @@ HELD_OUT_RMS_M = 0.25
 MIN_IMPROVEMENT_M = 0.05  # the new height must fit better than the old one by this much, or the evidence cannot tell them apart
 MAX_PLAN_MISS_M = 0.3
 MAX_OFF_FEATURE_M = 1.0
+MIN_SPOT_SPACING_M = 0.5
+MIN_UPRIGHT_M = 0.1  # a camera height shorter than this says nothing about the camera
+STEP_SLACK_M = 0.03
 MAX_REFERENCE_M = 10.0  # the survey's zero is taken from what the feature stands beside, not from across the resort
 HIDDEN_GROUND = 'ground sheet'  # drawn under the paving, up to 0.3 m below what a visitor sees
 
@@ -79,6 +82,7 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
         require(name in HEIGHT_FIELDS, f'{name}: not a height field this approval can cover')
         now, was = value.get('now'), value.get('was')
         ok = require(finite(now) and 'was' in value and (was is None or finite(was)) and was != now, f'{name}: needs the old and new height as numbers (was null for a new field)')
+        if was is None: require(finite(value.get('default')) and value.get('defaultBasis') and value['default'] != now, f'{name}: a new field needs default, the height the model drew without it, and defaultBasis, the code that sets it')
         if ok: require(inventory.get('record', {}).get(name) == short(now), f'{name}: {now} is not the height the feature has')
 
     points, listed = review.get('points'), review.get('sources')
@@ -93,7 +97,13 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
     reviewer = review.get('reviewer') if isinstance(review.get('reviewer'), dict) else {}
     shas = [(review.get(n) or {}).get('sha256') for n in files]+[(reviewer.get('evidence') or {}).get('sha256')]
     require(len(set(shas)) == len(shas), 'evidence, comparison, render and review record must be four different files')
-    try: drawn = {s['id']: s for s in json.loads(safe_file(root, review['evidence']['path']).read_text())['samples']}
+    try:
+        proof = json.loads(safe_file(root, review['evidence']['path']).read_text())
+        drawn = {s['id']: s for s in proof['samples']}
+        # The scene measured must be the one holding these values, not an earlier draft of the change.
+        require(proof['feature'] == review['feature'], 'the height evidence is for another feature')
+        for name, value in fields.items(): require(proof['fields'].get(name) == {'before': value.get('was'), 'now': value.get('now')}, f'{name}: the height evidence was measured with other values; write it again')
+        require(proof['edited'] is False and all(isinstance(proof[k], str) and len(proof[k]) == 40 for k in ('base', 'head')), 'height evidence must be written from a committed change')
     except (ValueError, OSError, KeyError, TypeError): return errors+['height evidence is not a file written by scripts/height_evidence.py'], None
 
     poses = json.loads((root/'data/photo_poses.json').read_text())['photos'] if cameras else {}
@@ -105,7 +115,7 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
     names = [str(p.get('id')) for p in points]
     require(len(set(names)) == len(names), 'every point needs its own id')
     # Each entry: use, field, source, spot, measured minus drawn now, and before. For the survey these still carry its datum.
-    found, pixels = [], []
+    found, pixels, field_of = [], [], {}
     for p in points:
         label, use, source = f'point {p.get("id")}', p.get('use'), p['source']
         if not require(p.get('id') and p.get('identification') and use in ('changed', 'held-out', 'reference'), label+': needs id, identification and use'): continue
@@ -116,14 +126,16 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
         if not require(target in all_models, label+': unknown modelFeature'): continue
         require(off_feature(at, all_models[target]) <= MAX_OFF_FEATURE_M, f'{label}: is not on {target}')
         require(isinstance(sample.get('mesh'), str) and sample['mesh'] != HIDDEN_GROUND, f'{label}: measure a surface that is seen, such as the paving, not the ground sheet beneath it')
+        require(sample.get('mesh') == sample.get('meshBefore'), f'{label}: before and now were measured on different objects')
         if use == 'changed' and not require(p.get('field') in fields, label+': changed points name the field they measure'): continue
         if use == 'changed':
-            # Another edit must not be passed off as this field's effect. A taper may draw less than the full change.
+            # Another edit must not be passed off as this field's effect, nor one measurement serve two fields.
+            require(field_of.setdefault(tuple(at), p['field']) == p['field'], f'{label}: another field already uses this spot')
             step, field = sample['now']-sample['before'], fields[p['field']]
-            require(abs(step) >= .01, f'{label}: nothing moved there, so it cannot show the change')
-            if finite(field.get('was')) and finite(field.get('now')):
-                asked = field['now']-field['was']
-                require(step*asked > 0 and abs(step) <= abs(asked)+.03, f'{label}: moved {step:+.2f} m, which a change of {asked:+.2f} m in {p["field"]} does not explain')
+            old = field.get('default') if field.get('was') is None else field['was']
+            if finite(old) and finite(field.get('now')):
+                asked = field['now']-old
+                require(step*asked > 0 and abs(step-asked) <= STEP_SLACK_M, f'{label}: moved {step:+.2f} m, which a change of {asked:+.2f} m in {p["field"]} does not explain')
         if use != 'changed': require(target != review['feature'] and abs(sample['now']-sample['before']) < .01, label+': reference and held-out points must lie on another feature that did not move')
         if source == SURVEY:
             require(use != 'changed' or p['field'] in SURFACE_FIELDS, f'{label}: the survey cannot show {p.get("field")}, only level surfaces')
@@ -134,8 +146,12 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
             if not require(use != 'reference', label+': only the survey needs reference points'): continue
             foot, size = sample.get('foot') or {}, poses[source]['image']
             if not require(point(foot.get('at')) and finite(foot.get('now')) and finite(foot.get('before')) and math.dist(foot['at'], at) <= MAX_OFF_FEATURE_M, label+': a camera height needs a foot beside it in the evidence'): continue
+            require(isinstance(foot.get('mesh'), str) and foot['mesh'] != HIDDEN_GROUND and foot['mesh'] == foot.get('meshBefore'), label+': the foot must stand on one surface that is seen, not the ground sheet beneath it')
+            require(abs(foot['now']-foot['before']) < .01, label+': the foot moved, so it cannot carry the measurement')
+            require(sample['now']-foot['now'] >= MIN_UPRIGHT_M, f'{label}: a camera height must stand at least {MIN_UPRIGHT_M} m above its foot')
             pair = [p.get('topPixel'), p.get('footPixel')]
             if not require(all(point(q) and all(0 <= v < limit for v, limit in zip(q, size)) for q in pair), label+': needs topPixel and footPixel inside the image'): continue
+            require(math.dist(*pair) >= MIN_HELD_OUT_PX, label+': top and foot pixels must be at least 5 px apart')
             try: (top, a), (base, b) = height_on_ray(solved[source], size, pair[0], at), height_on_ray(solved[source], size, pair[1], foot['at'])
             except ValueError as e: errors.append(f'{label}: {e}'); continue
             require(max(a, b) <= MAX_PLAN_MISS_M, f'{label}: a pixel passes {max(a, b):.2f} m to the side of the spot it claims')
@@ -153,12 +169,14 @@ def height_review_errors(review, feature, inventory, catalog, tasks, root, all_m
         zero = sorted(f[4] for f in fixed)[len(fixed)//2]
         require(rms([f[4]-zero for f in fixed]) <= HEIGHT_RMS_M, 'the reference spots disagree about the survey\'s zero')
         found = [(*f[:4], f[4]-zero, f[5]-zero) if f[2] == SURVEY else f for f in found]
+    # Repeats would weight the median and the averages, so each spot counts once per source.
+    for a, b in itertools.combinations(found, 2):
+        require(a[3] == b[3] and a[2] != b[2] and a[0] == b[0] or math.dist(a[3], b[3]) >= MIN_SPOT_SPACING_M, f'spots {list(a[3])} and {list(b[3])} are repeats or under {MIN_SPOT_SPACING_M} m apart')
     for use, spot in {(f[0], f[3]) for f in found if f[0] != 'changed'}:
         require(any(math.dist(spot, f[3]) <= MAX_REFERENCE_M for f in found if f[0] == 'changed'), f'{use} spot {list(spot)} is over {MAX_REFERENCE_M:.0f} m from the change')
     held, changed, worst = [f for f in found if f[0] == 'held-out'], [f for f in found if f[0] == 'changed'], None
-    fixed_spots = [f[3] for f in found if f[0] == 'reference']
     require(len({f[3] for f in held}) >= 2, 'at least two held-out spots required')
-    require(all(math.dist(h[3], s) >= MIN_HELD_OUT_M for h in held for s in [f[3] for f in changed]+fixed_spots), 'held-out spots must be at least 0.5 m from changed and reference spots')
+    for source in sorted({f[2] for f in changed}): require(any(h[2] == source for h in held), f'{source}: every source behind the change needs a held-out spot of its own')
     for kind in sorted({f[2] == SURVEY for f in changed}):
         here = [f[4] for f in held if (f[2] == SURVEY) == kind]
         require(here, 'held-out spots must be measured the same way as the changed ones')

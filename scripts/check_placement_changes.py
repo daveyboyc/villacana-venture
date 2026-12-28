@@ -55,8 +55,8 @@ def unmeasured(old, new, measured):
 def height_errors(id, old, new, placement):
     """Problems with this feature's height approvals, and the changed fields they do not cover. An open or stale
     report blocks them, and they never excuse a new feature, its outline or a shared value."""
-    if old is None or 'record' not in old or 'record' not in new:return [],None
-    changed=fields_changed(old,new);approved=placement.get('heights') or {}
+    if not placement.get('heights') or old is None or 'record' not in old or 'record' not in new:return [],None
+    changed=fields_changed(old,new);approved=placement['heights']
     if placement.get('status') in ('disputed','stale','incomplete'):return [],changed+['blocked']
     covered=[k for k in changed if k in approved and approved[k]['was']==old['record'].get(k) and approved[k]['now']==new['record'].get(k)]
     errors=[f'{id}: the height approval for {k} did not inspect cited photo {p}' for k in covered for p in approved[k]['uninspected']]

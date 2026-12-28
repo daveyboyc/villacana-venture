@@ -9,7 +9,8 @@ const spots = JSON.parse(readFileSync(0, "utf8"));
 
 (async () => {
   const { createServer } = await import("vite");
-  const cacheDir = join(root, `.vite-heights-${process.pid}`);
+  const cacheDir = join(root, `node_modules/.vite-heights-${process.pid}`);
+  process.on("SIGTERM", () => { rmSync(cacheDir, { recursive: true, force: true }); process.exit(1); });
   const server = await createServer({ root, cacheDir, server: { host: "127.0.0.1", port: 0, strictPort: false }, logLevel: "error" });
   await server.listen();
   const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE, args: ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });

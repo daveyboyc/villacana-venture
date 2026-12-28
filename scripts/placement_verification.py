@@ -711,7 +711,7 @@ def evaluate(root, features, catalog, tasks, checks, inventory, problems):
     for id,review in list(valid.items()):
         for old in review.get('supersedes',[]):
             previous=review_by.get(old,{})
-            if previous.get('feature')!=review['feature'] or str(previous.get('checked',''))>str(review.get('checked','')) or reaches(old,id):
+            if previous.get('feature')!=review['feature'] or (previous.get('method')=='height')!=(review.get('method')=='height') or str(previous.get('checked',''))>str(review.get('checked','')) or reaches(old,id):
                 review_errors[id].append(f'invalid supersession {old}')
                 valid.pop(id,None)
             else:superseded.add(old)
