@@ -2967,6 +2967,24 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   vec2 q = wp.xz + wp.y * 0.7;
   float n = fbm2(q * 4.0);
   float crumbs = vnoise2(q * 60.0);
+  // IMG_3170. Dark broken earth underneath the clipped gate hedge.
+  // Reuse the three noise samples normally spent on chips and litter.
+  // Aggregate size and sky loss under the stem row are provisional.
+  float soilPixel=pfwidth(wp.xz);
+  if(abs(vPSeed-3172.)<.01){
+    vec2 g=mat2(${GATE.ax},${GATE.cx},${GATE.az},${GATE.cz})*(wp.xz-vec2(${GATE.ox},${GATE.oz}));
+    float row=1.775+.091+.51*smoothstep(2.02,4.04,-g.x);
+    float shelter=1.-smoothstep(.10,.53,abs(g.y-row));
+    float clod=vnoise2(q*23.+.75*crumbs)-.5;
+    float grit=(vnoise2(q*133.+clod)-.5)*(1.-smoothstep(.003,.011,soilPixel));
+    float grain=(vnoise2(q*287.+crumbs)-.5)*(1.-smoothstep(.0015,.005,soilPixel));
+    float earth=clamp(.46+.43*clod+.55*(crumbs-.5)+.74*grit+.58*grain+.32*(n-.5),0.,1.);
+    s.albedo=mix(vec3(.024,.015,.009),vec3(.142,.085,.043),earth*earth);
+    s.height=.009*n+.005*clod+.003*crumbs+.0017*grit+.0008*grain;
+    s.rough=.98;
+    s.ao=(.92-.38*shelter)*(.73+.27*earth);
+    return s;
+  }
   vec3 c = vec3(0.1, 0.065, 0.04) * (0.7 + 0.6 * n) * (0.8 + 0.4 * crumbs);
   float chip = smoothstep(0.72, 0.8, vnoise2(q * 18.0 + 4.0));
   c = mix(c, vec3(0.3, 0.19, 0.1), chip * 0.6);

@@ -51,7 +51,10 @@ export function buildGatewayPatio(M: Mats) {
   stone.horizontal(apron, 0.012);
   for (const t of [patio, planter]) stone.horizontal(t.outline, 0.008); // no lawn in the seams at the steps
   stone.horizontal(floorRing(patio), floor);
+  const soilSeed = soil.seed;
+  soil.seed = 3172; // IMG_3170, shaded earth inside the curved gate planter
   soil.horizontal(besideSteps(planter.outline, stairFrame, stair.width / 2, -1), planter.rise + 0.012);
+  soil.seed = soilSeed;
   for (const run of plan.plantedRuns(patio)) {
     const side = inward(patio), t = patio.face.thickness;
     const band = [...plan.moved(run, side * (t - 0.02)), ...plan.moved(run, side * 1.12).reverse()];
