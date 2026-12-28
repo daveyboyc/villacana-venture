@@ -184,12 +184,12 @@ async function base(browser){
 
 async function main(){
   if(process.argv.includes('--check'))return check()
+  if(process.argv.includes('--index'))return indexNames()
   if(!process.env.PASEO_OUTPUT) throw Error('Set PASEO_OUTPUT to a scratch directory')
   inventory()
   if(process.argv.includes('--inventory'))return
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE})
   try{
-
     const result={version:1,browser:browser.version(),desktop,dpr:1,errors,views:[]}
     const regions={}
     for(const cam of ['H1','P2']){
@@ -202,6 +202,7 @@ async function main(){
       await page.close()
     }
     await base(browser)
+    indexNames()
 
   }finally{await browser.close()}
 }
@@ -215,10 +216,6 @@ async function survey(page){
     const label=o=>o.parent.name+'/'+o.name
     w.group.traverse(o=>{
       if(!o.isMesh)return
-      const g=o.geometry
-      if(!g.boundingBox)g.computeBoundingBox()
-      const box=g.boundingBox.clone().applyMatrix4(o.matrixWorld)
-
       const id=label(o)
       catalogue[id]=(catalogue[id]||0)+1
       if(!o.isInstancedMesh)meshes.push(o)
@@ -254,4 +251,60 @@ function inventory() {
   const crossings=walk.edges.filter(e=>['walk:dali-gate','walk:promenade'].includes(e.id))
   const supplement={parts,extra,crossings,paseo:seafront.paseo}
   fs.writeFileSync(path.join(root,'inventory.json'),JSON.stringify({...d,supplement})+'\n')
+}
+
+// Reproduce the observed defects and preserve their controls. Revisit after repair.
+function check(){
+  const assert=require('node:assert/strict')
+  const load=name=>JSON.parse(fs.readFileSync(path.join(root,name+'.json')))
+  const {records,supplement}=load('inventory')
+  const {views,errors}=load('views')
+  assert.deepEqual(errors,[])
+  for(const v of views){
+    assert.equal(v.captures.length,v.id.startsWith('H')?1:v.id==='P2B'?5:4)
+    for(const c of v.captures){
+      assert.equal(hash(fs.readFileSync(path.join(dir,c.file))),c.sha256)
+      assert.ok(cameraMatches(v.pose,c.camera),v.id)
+    }
+  }
+  const {links,trip,out,runtime}=load('traces').regions.coast
+  const edge=id=>links.find(e=>e.id===id)
+  for(const r of records.filter(r=>r.category==='edge'))assert.ok(edge(r.id),r.id)
+  for(const leg of ['forward','reverse']){
+    const transfer=id=>supplement.crossings.find(e=>e.id===id)[leg]
+    assert.ok(transfer('walk:promenade').worstStep>.5)
+    assert.ok(transfer('walk:dali-gate').longestStride>1.8)
+    assert.equal(edge('walk:dali-gate')[leg].status,'stopped')
+    assert.equal(edge('Guillermo')[leg].status,'stopped')
+  }
+  const {supports}=runtime
+  for(const [id,leg,i] of [['paseo-east:5','forward',65],['paseo-west:1','reverse',0]]){
+    const e=edge('walk:path-segment:'+id)
+    assert.equal(e[leg].status,'stopped')
+    assert.equal(e.back.status,'reached')
+    assert.equal(e[leg==='forward'?'reverse':'forward'].status,'no start')
+    assert.ok(supports[i].hits.some(([mesh,y])=>mesh==='P2/paseo-stamped-walk'&&Math.abs(y-supports[i].ground)<.01))
+  }
+  for(const id of ['paseo-east:2','paseo-east:3']){
+    const e=edge('walk:path-segment:'+id)
+    assert.equal(e.forward.status,'reached')
+    assert.equal(e.reverse.status,'reached')
+  }
+  assert.equal(trip.length,(out.length-1)*2)
+  for(const leg of trip)assert.equal(leg.status,'reached')
+}
+// Optional offline join. Preserve unmatched features and avoid inferring
+// visibility from a name or absence from batched geometry.
+function indexNames(){
+  const file=path.join(root,'inventory.json')
+  const data=JSON.parse(fs.readFileSync(file))
+  const runtime=JSON.parse(fs.readFileSync(path.join(root,'traces.json'))).regions.coast.runtime
+  const labels=Object.keys(runtime.catalogue)
+  data.supplement.coastNames=data.records.filter(r=>r.category==='feature').map(r=>{
+    const part=r.sourceId.split(':').at(-1)
+    const candidates=labels.filter(k=>k.split('/').includes(part))
+    return {id:r.id,candidates}
+  })
+  console.log('Exact name candidates',data.supplement.coastNames.filter(r=>r.candidates.length).length)
+  fs.writeFileSync(file,JSON.stringify(data)+'\n')
 }
