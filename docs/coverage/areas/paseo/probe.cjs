@@ -258,6 +258,8 @@ function check(){
   const assert=require('node:assert/strict')
   const load=name=>JSON.parse(fs.readFileSync(path.join(root,name+'.json')))
   const {records,supplement}=load('inventory')
+  assert.deepEqual(supplement.coastNames.map(r=>r.id),records.filter(r=>r.category==='feature').map(r=>r.id))
+  assert.equal(supplement.coastNames.filter(r=>r.candidates.length).length,66)
   const {views,errors}=load('views')
   assert.deepEqual(errors,[])
   for(const v of views){
