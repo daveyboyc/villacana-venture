@@ -81,3 +81,6 @@ Use a local Chromium executable where the Mesa wrapper is unavailable. [Captures
 Bend looks down across the board edge into the blank lower wall. NE is oblique. IMG_2615 looks seaward and cannot establish the B3B inland reverse. P2F is an adjoining control beyond the local brief. Photo links describe subjects, without solved reprojection.
 
 Base B3C puts the white rail immediately against the right edge of the last boards. B3B looks back along the same rail. Both views open onto bare sand in Afterlight. B3D Details shows rope posts, signboards, parasol and dining chairs in front of the glass where Afterlight leaves a largely bare verge. P2F retains the striped blue post and dark drain but loses the long finished lane view in the coast build. Keep that separate from the boardwalk result. All 32 captures passed pose and lens checks. No recorded page or image errors.
+
+
+[Independent photo and browser review](independent/README.md)
