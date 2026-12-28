@@ -9,6 +9,8 @@ import { buildMP2 } from "../areas/MP2";
 import { onNorthPath } from "../areas/MP1/northGarden";
 import { buildPatios } from "../areas/MP1/patios";
 import { buildWestFronts } from "../areas/MP1/westFronts";
+import { buildNorthPatios } from "../areas/NP2";
+import { onNorthPatio } from "../areas/NP2/plan";
 import { frontageWalk, local as frontageLocal } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
@@ -133,6 +135,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildE1(M, gmat));
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
+  group.add(buildNorthPatios(M));
   group.add(buildWestFronts(M));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south
@@ -211,7 +214,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
     if (eva>=0 && eva<sw.end && (side < -0.6 || side > sw.across[1]) && Math.abs(side)<1.4) return false;
     if (eva>2.4 && eva<3.7 && Math.abs(side)>0.61 && Math.abs(side)<1.4) return false;
     ok = eastWalk(x,z) || daliWalk(x,z) || frontageWalk(x,z) || (access(x,z) ?? ok);
-    if (atGrille(x,z) || (!ok && !w1Walk(x,z))) return false;
+    if (atGrille(x,z) || (!ok && !w1Walk(x,z)) || onNorthPatio(x,z)) return false;
     if (z>89 && z<101 && x<-134 && x>-140 &&
         (pointInPoly(x,z,westPlanter) || distToPolyline(x,z,westPlanter)<0.22)) return false;
     const [ia,ic] = toLocal(INNER,x,z);

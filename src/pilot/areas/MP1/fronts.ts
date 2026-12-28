@@ -35,6 +35,7 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
       else b.tri(base + i, base + j, base + k);
     }
   };
+  const ground = (front.base ?? 0) + 0.3; // openings that start below this are doors onto the patio
   const rise = (w: number) => Math.min(0.24, w * 0.16);
   /** Outline of an opening grown by `m` at the sides and head. */
   const outline = (o: Opening, m = 0): number[][] => {
@@ -74,8 +75,8 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
           box(B.timber, u0 + 0.1, u1 - 0.1, front0, front0 + 0.03, o.y + (top - o.y) * a, o.y + (top - o.y) * b);
         else for (let y = o.y + 0.13; y < top - 0.09; y += 0.058) box(B.timber, u0 + 0.05, u1 - 0.05, front0 + 0.004, front0 + 0.03, y, y + 0.036);
       }
-      if (o.y < 0.3) box(B.timberDark, c + 0.03, c + 0.06, front0 + 0.04, front0 + 0.08, 1.02, 1.12);
-      if (o.y < 0.3) box(B.terra, c - hw, c + hw, -REVEAL, 0.02, 0, o.y + 0.005);
+      if (o.y < ground) box(B.timberDark, c + 0.03, c + 0.06, front0 + 0.04, front0 + 0.08, o.y + 0.96, o.y + 1.06);
+      if (o.y < ground) box(B.terra, c - hw, c + hw, -REVEAL, 0.02, front.base ?? 0, o.y + 0.005);
       else box(B.painted, c - hw - 0.08, c + hw + 0.08, 0, 0.09, o.y - 0.07, o.y);
     }
     if (o.hood) { // moulding that follows the arch, turned up at the ends
@@ -88,8 +89,9 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
         quad([p(a, 0, ya + y0), p(b, 0, yb + y0), p(b, o1, yb + y0), p(a, o1, ya + y0)]);
       }
     }
+    if (o.cap) for (const [m, d, y0, y1] of [[0.02, 0.1, 0.16, 0.3], [0.12, 0.17, 0.3, 0.36], [0, 0.12, 0.36, 0.44]]) box(B.painted, c - hw - m, c + hw + m, 0, d, o.top + y0, o.top + y1);
     if (o.rail) {
-      const y = o.y, w = hw + 0.12;
+      const y = o.y, w = o.railWidth ? o.railWidth / 2 : hw + 0.12;
       box(B.painted, c - w, c + w, 0, 0.24, y - 0.09, y);
       box(B.ironB, c - w, c + w, 0.2, 0.23, y + 0.93, y + 0.96);
       for (let u = c - w; u <= c + w + 0.01; u += 0.115) box(B.ironB, u - 0.007, u + 0.007, 0.208, 0.222, y, y + 0.93);
@@ -100,7 +102,7 @@ export function photographedFront(B: Builders, e: Face, front: Front, lanterns: 
   if (front.bay) {
     // The pier strips either side of the doors, and the panel over them, stand 90 mm proud under a stepped cornice.
     const { from, to, top } = front.bay, [a, b] = [at(from), at(to)].sort((m, n) => m - n);
-    const door = front.openings.find((o) => o.y < 0.3 && o.u > from && o.u < to)!;
+    const door = front.openings.find((o) => o.y < ground && o.u > from && o.u < to)!;
     const shape = [[a, 0], [a, top], [b, top], [b, 0]], arch = outline(door, 0.02).slice(2);
     plate(B.stucco, [...shape, ...[[at(door.u) + door.width / 2 + 0.02, 0], ...arch, [at(door.u) - door.width / 2 - 0.02, 0]]], 0.09);
     for (const u of [a, b]) for (const flip of [false, true]) {

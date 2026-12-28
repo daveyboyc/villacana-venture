@@ -1,6 +1,7 @@
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import { patioHedges, patioShrubs, patioTrees } from "../areas/MP1/patios";
 import { poolWestFront, westVines } from "../areas/MP1/westFronts";
+import { northHedges, northShrubs, northTrees, northVines } from "../areas/NP2/plan";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
@@ -1492,8 +1493,17 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const discardPalm=discardPlant();
   tallPalm(-188.4,75.6,9); // superseded by the low fan palm in IMG_3088
   discardPalm();
-  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12], [-190.0, 12.0, 10]] as const) tallPalm(x, z, h);
-  for (const [x, z, h] of [[-187.5, 22.0, 9], [-187.0, 18.0, 8.5], [-133.5, 56.0, 8], [-178.0, 86.0, 9.5], [-160.5, 70.5, 8]] as const) cypress(x, z, h);
+  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12], [-190.0, 12.0, 10]] as const) {
+    // IMG_2204–2206 show no palms or cypresses among the north pool's west patios.
+    const removed = x > -192 && x < -180 && z < 33 ? discardPlant() : undefined;
+    tallPalm(x, z, h);
+    removed?.();
+  }
+  for (const [x, z, h] of [[-187.5, 22.0, 9], [-187.0, 18.0, 8.5], [-133.5, 56.0, 8], [-178.0, 86.0, 9.5], [-160.5, 70.5, 8]] as const) {
+    const removed = x > -192 && x < -180 && z < 33 ? discardPlant() : undefined;
+    cypress(x, z, h);
+    removed?.();
+  }
   // bird of paradise and yucca by the pool
   const agave = (x: number, z: number, s: number) => {
     const n = 34;
@@ -1524,14 +1534,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     obstacles.push({ x, z, r: 0.4 });
   };
   // short feather palms on the pool lawn, framing the deck (IMG_2204)
+  // IMG_2204, IMG_3168: a feathery tree stands here instead (areas/NP2/plan.ts).
+  const oldLawnPalm = discardPlant();
   tallPalm(-169.9, 11.6, 5.4);
+  oldLawnPalm();
   tallPalm(-169.7, 28.4, 4.3);
   strelitzia(-178.87, 26.5, 2.4);
   strelitzia(-178.15, 26.19, 2.1);
   strelitzia(-172.2, 28.4);
   agave(-178.0, 28.1, 0.75);
+  // Neither photo shows these two on the lawn edge.
+  const oldLawnAgaves = discardPlant();
   agave(-183.1, 12.5, 0.9);
   agave(-169.4, 12.2, 0.7);
+  oldLawnAgaves();
 
   // pool garden: clipped hedges round the lawn and a lawn of tufts outside the deck (IMG_2204)
   const hedgeRow = (x0: number, z0: number, x1: number, z1: number, h: number, dep: number, trim = 0, inset = 0) => {
@@ -1734,9 +1750,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const a = toWorld(GATE,-0.3,side*1.6), b = toWorld(GATE,-3.7,side*1.6);
     hedgeRow(...a,...b,side > 0 ? 1.1 : 0.74,0.68);
   }
+  // Hedges straight along the deck are not in the photos: the traced ones (areas/NP2/plan.ts) replace them. They keep their random draws.
+  const oldPoolHedges = discardPlant();
   hedgeRow(DECK.x0 + 0.6, DECK.z1 - 0.55, DECK.x1 - 2.2, DECK.z1 - 0.55, 0.85, 0.7);
   hedgeRow(DECK.x0 + 0.5, DECK.z0 + 0.8, DECK.x0 + 0.5, DECK.z1 - 2.6, 0.95, 0.7);
   hedgeRow(DECK.x0 + 1.2, DECK.z0 + 0.5, DECK.x1 - 3.0, DECK.z0 + 0.5, 0.8, 0.6);
+  oldPoolHedges();
   {
     const n = Math.round(9000 * D);
     for (let k = 0; k < n; k++) {
@@ -2774,16 +2793,16 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
 
   // Middle pool front patios (areas/MP1/patioPlan.ts). Last, so earlier planting keeps its random draws.
   hedgeRow(-138.08,90.62,-137.92,92.25,1.44,0.8); // the west planter hedge, north of its bend
-  for (const h of patioHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
-  for (const { at: [x, z], radius, height } of patioShrubs) {
+  for (const h of [...patioHedges, ...northHedges]) hedgeRow(...h.from, ...h.to, h.height, h.depth);
+  for (const { at: [x, z], radius, height } of [...patioShrubs, ...northShrubs]) {
     const tiers = Math.max(2, Math.round((height - radius) / (radius * 0.4)));
     for (let k = 0; k < tiers; k++) leafBall(x, radius * 0.8 + ((height - radius * 1.65) * k) / (tiers - 1), z, radius * (0.88 + 0.12 * Math.sin((Math.PI * (k + 0.6)) / tiers)), 230, 0, leafS, 0.085);
     obstacles.push({ x, z, r: radius * 0.8 });
   }
-  for (const t of patioTrees) if (t.pollard) tree(...t.at, t.height, t.crown, true); else featheryTree(...t.at, t.height, t.crown, t.lean);
+  for (const t of [...patioTrees, ...northTrees]) if (t.pollard) tree(...t.at, t.height, t.crown, true); else featheryTree(...t.at, t.height, t.crown, t.lean);
   // Climbers on the traced west fronts, replacing the generated ones above.
   const vine = mulberry32(2680);
-  for (const v of westVines) {
+  for (const v of [...westVines, ...northVines]) {
     const line = new THREE.CatmullRomCurve3(v.path.map((p) => new THREE.Vector3(...p)));
     for (let i = 0; i < 12; i++) {
       const a = line.getPoint(i / 12), b = line.getPoint((i + 1) / 12);

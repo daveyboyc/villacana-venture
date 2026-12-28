@@ -9,6 +9,7 @@ import { buildSouth, lawns } from "./south";
 import { middleDeck } from "./poolPlan";
 import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
 import { poolWestFront } from "../areas/MP1/westFronts";
+import { balconyCuts, flatReturn, northFrontOn } from "../areas/NP2/plan";
 import garden from "../../../data/cervantes_garden_door.json";
 import north from "../../../data/elena_north.json";
 import walls from "../../../data/lane_walls.json";
@@ -873,7 +874,7 @@ export function buildArchitecture(M: Mats): Architecture {
   // 1. Registry masses minus the clearance buffers.
   const buffers = clipBuffers();
   for(const ring of cuts) buffers.push([close(ring)]);
-  buffers.push([close(balconyCut)]);
+  for (const cut of [balconyCut, ...balconyCuts]) buffers.push([close(cut)]);
   const regPolys: Polygon[] = REGISTRY.filter((b) => !b.passage || b.passage === "Calle Elena covered walkway").map((b) => [close(b.ring), ...b.holes.map(close)]);
   let masses: MultiPolygon = [];
   try {
@@ -935,8 +936,12 @@ export function buildArchitecture(M: Mats): Architecture {
         const finish = chain > -2 && chain < 32 && Math.abs(cross)<12 ? evaWalls : B.stucco;
         const upper = gardenUpper(p,q);
         const west = poolWestFront(p,q);
-        const pictured = frontOn(p, q);
-        if (pictured) photographedFront(B, { p, d, n, len, H }, pictured, lanterns);
+        const pictured = frontOn(p, q) ?? northFrontOn(p, q);
+        if (pictured?.whole) {
+          // Several mapped walls in one line: drawn once, from the one at its start.
+          const { from, to } = pictured;
+          if (Math.hypot(p[0] - from[0], p[1] - from[1]) < 0.1) photographedFront(B, { p, d, n, len: Math.hypot(to[0] - p[0], to[1] - p[1]), H }, pictured, lanterns);
+        } else if (pictured) photographedFront(B, { p, d, n, len, H }, pictured, lanterns);
         else if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
         else if (west !== "traced") finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], H, p[1]], [q[0], H, q[1]], 0, -0.02);
         // classify by what lies just outside
@@ -995,7 +1000,7 @@ export function buildArchitecture(M: Mats): Architecture {
         }
         if (i < 0 || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
-        } else if (west) {
+        } else if (west || pictured?.flat || flatReturn(p, q)) {
           parapet(B, e); // the photos show flat white tops round the west of the pool
         } else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
@@ -2134,8 +2139,6 @@ export function buildArchitecture(M: Mats): Architecture {
       acc += len;
     }
   }
-  // deck perimeter: low white wall with hedge on the south and east
-  B.painted.obox((DECK.x0 + DECK.x1) / 2, DECK.z1 + 0.1, 1, 0, DECK.x1 - DECK.x0, 0.2, 0, 0.5);
 
   addElenaRepairs(B);
   addElenaLaneRepairs(B);
