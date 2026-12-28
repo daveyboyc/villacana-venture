@@ -2,7 +2,7 @@
 
 [Play Afterlight](https://daveyboyc.github.io/villacana-venture/afterlight) · [Access map](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=access#seaward-lanes) · [Finish map](https://daveyboyc.github.io/villacana-venture/coverage.html?layer=finish#elena) · [Start a new session](START_HERE.md#paste-into-a-fresh-codex-session)
 
-**Where we left off · 28 December 2026, 23:14 UTC.** Silvia stops short of Patricia. The two corners, south fork and through access still need evidence. The [last checked public build](https://github.com/daveyboyc/villacana-venture/actions/runs/52401414784) was 523ffb5 with [the west door and white paint update](https://github.com/daveyboyc/villacana-venture/pull/718). Twelve uploads are recorded. Three new notes remain open. Main Pool, Middle Pool and the North Pool fronts have separate holds.
+**Where we left off · 28 December 2026, 23:27 UTC.** Silvia stops short of Patricia. The two corners, south fork and through access still need evidence. The [last checked public build](https://github.com/daveyboyc/villacana-venture/actions/runs/52401414784) was 523ffb5 with [the west door and white paint update](https://github.com/daveyboyc/villacana-venture/pull/718). Twelve uploads are recorded. Three new notes remain open. Main Pool, Middle Pool and the North Pool fronts have separate holds.
 
 **Check live changes** · [Open claims and drafts][claims] · [Open photo notes][notes] · [Upload inbox][inbox] · [Latest deployments][deploy] · [Resort tracker #549][tracker]
 
@@ -40,7 +40,7 @@ The [intake job](https://github.com/daveyboyc/villacana-venture/actions/workflow
 | PR and branch | Scope | Resume or hold |
 | --- | --- | --- |
 | [#694](https://github.com/daveyboyc/villacana-venture/pull/694) · `codex/main-deck` | Main and toddler pools · #569 | **Parked** after two rejected reviews. The paving join shows grass and P2M is disconnected. Obtain the two views below before retrying. |
-| [#713](https://github.com/daveyboyc/villacana-venture/pull/713) · `coverage/issue-615` | Middle Pool stone circuit · #615 | **Parked** after two rejected reviews. Check the bin, hedge end, soil and south kerb. The owner asks for approval before another review. |
+| [#713](https://github.com/daveyboyc/villacana-venture/pull/713) · `coverage/issue-615` | Middle Pool stone circuit · #615 | Third review under way. Recheck the bin, hedge ends, soil, south kerb and #723 at its saved camera. |
 | [#715](https://github.com/daveyboyc/villacana-venture/pull/715) · `claude/north-pool-east-southwest-1798492935` | North Pool east house fronts and south-west walled patio · #451 | **Parked** after two reviews. Read the NP2 checkpoint before revisiting the fronts or shared architecture and foliage. |
 | [#720](https://github.com/daveyboyc/villacana-venture/pull/720) · `coverage/issue-652` | Alberto at Cervantes · #652 | Reserved for the E1 turn. Regenerate the shared request outputs after #719. |
 | [#724](https://github.com/daveyboyc/villacana-venture/pull/724) · `codex/elena-north-3313` | #721 · north steps | Check the gap beside the planter at the saved camera. |
