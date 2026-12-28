@@ -21,7 +21,7 @@ Project each X,Z pair onto the first straight of [elena-south](../../../public/m
 
 | Feature | Station, m | East offset, m |
 |---|---:|---:|
-| Saved player | 17.015 | −0.700 |
+| Replay player (rounded URL pose) | 17.014 | −0.700 |
 | Saved centre hit on stucco | 16.652 | 1.370 |
 | Outer recess lips of 6265601UF1366N_part1, ring[0] and ring[-3] | 14.881–18.044 | 0.883–0.901 |
 | Recess back, ring[-1] and ring[-2] | 14.886–18.089 | 2.032–1.943 |

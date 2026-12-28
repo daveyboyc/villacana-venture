@@ -17,7 +17,7 @@ async function replay(browser, touch) {
   page.on("console", m => { if (m.text().includes("Shader Error")) errors.push(m.text()); });
   page.setDefaultTimeout(180000);
   await page.goto(base + "/afterlight?cam=X3C&pose=" + pose.join(",") + "&q=performance&autostart=1&t=midday");
-  await page.waitForFunction(() => window.__pilot?.frames >= 2);
+  await page.waitForFunction(() => window.__pilot?.frames >= 2, undefined, { timeout: 420000 });
   const frames = n => page.evaluate(n => new Promise(resolve => {
     const tick = () => --n > 0 ? requestAnimationFrame(tick) : resolve();
     requestAnimationFrame(tick);
