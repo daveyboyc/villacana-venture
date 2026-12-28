@@ -31,6 +31,7 @@ import { INNER, INNER_LENGTH, SOUTH, RAMP, GATE, RISE, DECK, LANES, laneProject,
 class Scatter {
   mats: THREE.Matrix4[] = [];
   cols: THREE.Color[] = [];
+  clipped?: Set<THREE.Matrix4>;
   constructor(public geo: THREE.BufferGeometry, public mat: THREE.Material, public cast = true) {}
   add(m: THREE.Matrix4, c: THREE.Color): void {
     this.mats.push(m.clone());
@@ -59,6 +60,7 @@ class Scatter {
     if (cellSize) {
       const cells = new Map<string, number[]>();
       for (let i = 0; i < this.mats.length; i++) {
+        if (this.clipped?.has(this.mats[i])) continue; // retain the seed indices of every surviving leaf
         const m = this.mats[i].elements;
         const key = Math.floor(m[12] / cellSize) + "," + Math.floor(m[14] / cellSize);
         let ids = cells.get(key);
@@ -2772,6 +2774,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     cores.pop()?.dispose();
     const body=new THREE.BoxGeometry(2,2,2,32,7,8).toNonIndexed();
     const pos=body.getAttribute("position");
+    const lift=new Float32Array(pos.count);
+    if(mobile) cupped.clipped=new Set();
     for (let j=0;j<pos.count;j++) {
       const u=pos.getX(j), v=pos.getY(j), w=pos.getZ(j);
       const t=.5+.5*v;
@@ -2783,11 +2787,18 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         +roll*radius*Math.sqrt(Math.max(0,1-w*w));
       const top=1.84-.047*d-.074*w*w+.042*Math.sin(5*d+w)-.038*roll;
       const low=.572+.043*Math.cos(6*d+2*w)+.066*roll+.02*Math.sin(17*d+3*w);
+      // IMG_3170. A few gaps between drooping sprays reveal the lower
+      // forks. Lift only the bottom ring over the existing woody stems.
+      // The pruning heights and patch widths are provisional metres.
+      if(t===0){
+        const side=THREE.MathUtils.smoothstep(w,-.75,.12);
+        const patch=Math.min(Math.abs(d-1.26)/.26,Math.abs(d-2.375)/.38,Math.abs(d-3.1)/.23);
+        lift[j]=Math.max(0,.675-low)*side*(1-THREE.MathUtils.smoothstep(patch,.17,1));
+      }
       const y=THREE.MathUtils.lerp(low,top,t);
       const [x,z]=toWorld(GATE,-d,1.775+planterSetback(d)-w*radius+.008*Math.sin(11*d+v));
       pos.setXYZ(j,x,y,z);
     }
-    body.computeVertexNormals();
     cores.push(body);
     const tri=new THREE.Triangle(), normal=new THREE.Vector3(), start=new THREE.Vector3();
     const blade=new THREE.Vector3(), edge=new THREE.Vector3(), up=new THREE.Vector3(0,1,0);
@@ -2804,7 +2815,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       const weight=Math.max(.28,inward,nose,normal.y*.73);
       const n=Math.floor(1080*Math.sqrt(D)*weight*tri.getArea()+gateTrim());
       for (let j=0;j<n;j++) {
-        start.lerpVectors(tri.a,tri.b,gateTrim()).lerp(tri.c,1-Math.sqrt(gateTrim()));
+        const along=gateTrim(), across=1-Math.sqrt(gateTrim());
+        start.lerpVectors(tri.a,tri.b,along).lerp(tri.c,across);
         if (start.y<.542) continue;
         const [s,west]=toLocal(GATE,start.x,start.z);
         const c=west-planterSetback(-s);
@@ -2826,8 +2838,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
         const gap=hollow(start);
         const size=Math.min((young ? range(gateTrim,.023,.061) : range(gateTrim,.038,.1))*(1-.48*gap),
           Math.max(0,free)/1.10,(start.y-.508)/1.10);
+        // Sample the unpruned surface first so branch counts and random
+        // draws stay fixed. Move the leaf with the same triangle weights.
+        const rise=THREE.MathUtils.lerp(THREE.MathUtils.lerp(lift[i],lift[i+1],along),lift[i+2],across);
+        const anchor=rise ? start.clone().setY(start.y+rise) : start;
         const m=new THREE.Matrix4().makeBasis(edge,blade,edge.clone().cross(blade))
-          .scale(new THREE.Vector3(size*range(gateTrim,.71,1.32),size,size*range(gateTrim,.59,1.36))).setPosition(start);
+          .scale(new THREE.Vector3(size*range(gateTrim,.71,1.32),size,size*range(gateTrim,.59,1.36))).setPosition(anchor);
         // Clusters of lighter new tips break up older, shaded greens.
         const col=hedgeTone(start,young,gateTrim(),false,size*blade.dot(normal));
         const recess=THREE.MathUtils.smoothstep(c,1.66,2.04)*(1-Math.max(0,normal.y));
@@ -2843,8 +2859,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
             const cross=shoot.clone().cross(normal).normalize().applyAxisAngle(shoot,range(inner,-.66,.66));
             const size=limit*range(inner,.54,1);
             _m.makeBasis(cross,shoot,cross.clone().cross(shoot))
-              .scale(_s.set(size*range(inner,.56,.97),size,size*.65)).setPosition(start);
+              .scale(_s.set(size*range(inner,.56,.97),size,size*.65)).setPosition(anchor);
             apron.add(_m,hedgeTone(start,false,inner(),false).multiplyScalar(range(inner,.31,.73)));
+            if(rise>.008 && (j || size<.054)) cupped.clipped?.add(apron.mats[apron.mats.length-1]);
           }
         }
         if (slot<hedgeS.mats.length) {
@@ -2852,16 +2869,18 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           // that follow them. Only folded blades project beyond the clip.
           outerGrowth.add(m,col);
           hedgeS.mats[slot]=m.scale(_s.set(.54,.46,.54)).setPosition(
-            start.clone().addScaledVector(normal,-.013));
+            anchor.clone().addScaledVector(normal,-.013));
           hedgeS.cols[slot++]=col.multiplyScalar(.36);
         } else cupped.add(m,col);
         if((inward>.66 || nose>.66) && start.y>.71 && start.y<1.48 && s<-.54
           && c>1.34 && c<2.15 && forks()<.027+.16*gap) {
           // Both internodes and the cupped blade together span < 20 cm.
-          hedgeFork(start,normal,false,forks,Math.min(1,(c-1.26)/.2,(2.32-c)/.2));
+          hedgeFork(anchor,normal,false,forks,Math.min(1,(c-1.26)/.2,(2.32-c)/.2));
         }
       }
     }
+    for(let i=0;i<pos.count;i++) if(lift[i]) pos.setY(i,pos.getY(i)+lift[i]);
+    body.computeVertexNormals();
   }
   // Keep the old random draws and collision pins. NP1 now draws the rounded
   // leaf canopy on this run, including its exposed end beside the west stair.
