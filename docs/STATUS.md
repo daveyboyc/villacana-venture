@@ -5,6 +5,12 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 28 December 2026. The coordinator is not scheduled yet.
 
+## Dalí sea gate · #675
+
+[Gate views and checks](reviews/gate-675/README.md) · [PR #717](https://github.com/daveyboyc/villacana-venture/pull/717) · [Deployment and live replay](https://github.com/daveyboyc/villacana-venture/issues/675)
+
+Removed the transfer through the closed leaf. Keep both approaches, mesh restriction and the gravel to pink paving return. No change to Base, placement estimates or finish. Keep the original audit as the pre-repair record. Public confirmation follows the merge on #675.
+
 ## Picasso entry · #661
 
 [Replay both approaches and inspect the photographs](reviews/picasso-661/README.md) · [#710](https://github.com/daveyboyc/villacana-venture/pull/710). The lowered beam stops the player from both sides. Back up and use the brick path west of the island. The raised exit remains open in the simulation. Retire the direct diagonal through the arm and flag the planter at the old north-lanes endpoint for the next survey. No grade change. Both island-end photos remain outstanding.
