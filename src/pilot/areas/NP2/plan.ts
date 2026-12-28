@@ -135,9 +135,10 @@ export const shrubs = [
   { at: [-181.85, 33.55] as P2, radius: 0.75, height: 2.3 }, // np-near-block-creeper
   { at: [-182.5, 29.9] as P2, radius: 0.45, height: 1.05 }, // np-plumbago-bed
 ];
+/** Pruned hard in IMG_3168, so the crowns are kept small. */
 export const trees = [
-  { at: eastAt([5.2, 2.85]), height: 4.3, crown: 2.6 },
-  { at: eastAt([15.9, 2.75]), height: 4.3, crown: 2.6 },
+  { at: eastAt([5.2, 2.85]), height: 4.2, crown: 1.7 },
+  { at: eastAt([15.9, 2.75]), height: 4.2, crown: 1.7 },
 ];
 /** A generated palm stood where the walled patio is. */
 export const clearOfPalms = (x: number, z: number) => x > -188 && x < -180 && z > 29 && z < 38;
@@ -152,6 +153,7 @@ const climb = (at: P2, o: P2, base: number, top: number, spread: number, leaves:
 });
 export const vines = [
   climb([-183.35, 29.95], [0.5, -0.86], 0.9, 2.4, 0.95, 1300, 0.6), // west-patio-bougainvillea
+  climb([-193.36, 26.84], [0.86, -0.51], 0.1, 3.0, 0.5, 520, 0), // IMG_2206: between the west doors
   climb(eastAt([0.75, 0]), face, 0.1, 3.1, 0.5, 420, 0),
   climb(eastAt([3.75, 0]), face, 0.1, 3, 0.5, 420, 0),
   climb(eastAt([8.6, 0]), face, 0.1, 2.9, 0.6, 520, 0.06),
