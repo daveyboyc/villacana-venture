@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "main": "e7864e8db35273b346532285c575fde8fef3d629",
+  "candidate": "3c1557bf430a06fd99dc6eb0f6bacd916bd9937b",
+  "globalSnapshot": "3511d009792eb6c36ee49617319e5bbeb877f38190de7a26b7745cc33b266681",
+  "areaIssues": {
+    "seaward-lanes": 555, "main-pool": 556, "north-lanes": 557, "dali": 558,
+    "eva": 559, "cervantes": 560, "picasso": 561, "middle-pool": 562,
+    "south-pool": 563, "north-pool": 564, "barraka-beach": 565, "paseo": 566, "elena": 567
+  },
+  "areaPRs": [582,584,583,586,587,588,590,591,592,597,599,600,601],
+  "loaderReplacements": {
+    "component:0cb88c62c43ef44245d3c150": [
+      "component:16e467ac627727d3d3c4cc1e", "component:790ecb602211f1da4e8be79e", "component:b8471b3e38b4fb492bd61b07"
+    ],
+    "component:471288711bdecfb4ef4ec9fd": [
+      "component:38547d2956f7ac6e45c55c4e", "component:96195c08eacedef9501348c2", "component:aa58eacd0008087611a840b6"
+    ]
+  },
+  "gapPrefixes": {
+    "south-pool": "south-pool", "middle-pool": "middle-pool", "north-pool": "north-pool",
+    "main-pool": "main-pool", "dali": "dali", "loira": "north-lanes", "elena": "elena",
+    "cervantes": "cervantes", "barraka": "barraka-beach", "patricia": "seaward-lanes",
+    "eva": "eva", "calle-alberto": "eva", "jorge": "seaward-lanes", "enrique": "main-pool",
+    "beach-gate": "main-pool", "slope": "paseo", "kiosk": "main-pool",
+    "picasso": "picasso", "gateway": "north-pool"
+  },
+  "visualOwners": ["middle-pool", "middle-pool", "whole-resort", "elena", "elena"]
+}

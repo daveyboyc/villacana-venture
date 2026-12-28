@@ -1,0 +1,80 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const {load,build,checkAreas,checkEdge,network,checkOutside,reconcile} = require('./register.cjs')
+const input = load()
+const {b,d,local} = input
+const published = require('./register.json')
+
+test('rebuild every published ID, association, evidence hash and outcome', () => {
+  assert.deepEqual(JSON.parse(JSON.stringify(build(input))),published)
+  assert.equal(published.complete,false)
+  assert.equal(published.summaries[0].parity.passed,0)
+  const findings = Object.values(published.records).reduce((n,r) => n+(r.problems?.length || 0),0)
+  assert.equal(findings+published.standalone.length,d.problems.length)
+})
+
+test('reject deleting any one of 13 inventories, or a single shared component in each', () => {
+  for (const [area,audit] of local) {
+    const others = new Map(local)
+    others.delete(area)
+    assert.throws(() => checkAreas(others),/missing inventory/)
+    const expected = d.records.filter(r => r.areas.includes(area))
+    const target = expected.find(r => r.category === 'component' && r.areas.length > 1 && audit.rows.has(r.id))
+    const rows = new Map(audit.rows)
+    rows.delete(target.id)
+    assert.throws(() => reconcile(area,{...audit,rows},expected),/ missing /)
+  }
+})
+
+test('reject both endpoint deletions and both direction deletions independently on every B edge', () => {
+  for (const edge of b.edges) {
+    for (const key of ['from','to','forward','reverse']) {
+      const broken = {...edge}
+      delete broken[key]
+      assert.throws(() => checkEdge(broken,edge))
+    }
+    for (const end of [0,1]) {
+      const points = [...edge.points]
+      points.splice(end,1)
+      assert.throws(() => checkEdge({...edge,points},edge))
+    }
+  }
+})
+
+test('reject removal of any one of the 232 node records, including null locations', () => {
+  for (const node of b.nodes) {
+    const walk = {...d.walk,nodes:d.walk.nodes.filter(i => i.id !== node.id)}
+    assert.throws(() => network({...input,d:{...d,walk}}),/missing endpoint/)
+  }
+})
+
+test('11 shared edges need a local record on each side even when D and all totals survive', () => {
+  const shared = b.edges.filter(e => e.neighbours.length)
+  assert.equal(shared.length,11)
+  for (const edge of shared) for (const area of [edge.area,...edge.neighbours]) {
+    const broken = new Map(local)
+    const audit = local.get(area)
+    const rows = new Map(audit.rows)
+    rows.delete(edge.id)
+    broken.set(area,{...audit,rows})
+    assert.throws(() => network({...input,local:broken}),/missing edge/)
+  }
+})
+
+test('all exterior segments require both coordinates and directions', () => {
+  const rows = published.source.outside
+  for (const [i,row] of rows.entries()) {
+    for (const point of row.points)
+      assert.throws(() => checkOutside(rows.with(i,{...row,points:[point]})))
+    for (const dir of ['forward','reverse'])
+      assert.throws(() => checkOutside(rows.with(i,{...row,[dir]:undefined})))
+  }
+})
+
+test('the least photographed and busiest public joins are unique on the stated measures', () => {
+  const {spotChecks} = published
+  assert.equal(spotChecks.length,5)
+  const ids = rows => rows.map(i => i.id)
+  assert.deepEqual(ids(spotChecks.filter(i => !i.photos.length)),['walk:lawn'])
+  assert.deepEqual(ids(spotChecks.filter(i => i.segments.length >= 7)),['walk:promenade'])
+})
