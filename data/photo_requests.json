@@ -1550,6 +1550,42 @@
     {"id": "south-pool-east-row-square-on", "area": "south-pool", "at": [-88.5, 187.0], "look": [-79.5, 181.0], "ask": "South pool, on the pool deck, facing the houses on the sea side of the lawn (the row with white columns upstairs). Three photos square on, a few steps apart, with the ground floor and the hedge foot in view.", "why": "Climbers and the hedge hide the ground-floor doors under the columns, and all the photos of this row are taken at a flat angle.", "priority": 2, "radius": 6, "since": "2026-12-26", "status": "open"},
     {"id": "south-pool-corner-terrace", "area": "south-pool", "at": [-76.5, 193.5], "look": [-73.0, 187.5], "ask": "South pool, on the lawn between the big cactus and the round tower. One photo of the corner behind the cactus, one of the outside stair, and one of the tower from close by with the ground in view.", "why": "The cactus hides the ground-floor opening and the foot of the stair, and the terrace depth is estimated.", "priority": 2, "radius": 6, "since": "2026-12-26", "status": "open"},
     {"id": "south-pool-west-row-sea-end", "area": "south-pool", "at": [-86.0, 207.5], "look": [-91.5, 208.5], "ask": "South pool, on the lawn at the sea end of the arcade row. One photo facing the one-storey part with the pointed finials, one along its side wall, and one of the end of the house facing the paseo.", "why": "The one-storey part is not on the cadastral map. Its depth, its side door and the end wall have not been photographed from close by.", "priority": 2, "radius": 6, "since": "2026-12-26", "status": "open"},
-    {"id": "south-pool-north-row-square-on", "area": "south-pool", "at": [-96.0, 172.0], "look": [-104.0, 165.0], "ask": "South pool, at the far end of the lawn from the sea, facing the houses there. Two or three photos square on, with the ground-floor doors in view, and one towards each end.", "why": "This row has only been photographed from 45 m away through the pool fence.", "priority": 2, "radius": 6, "since": "2026-12-26", "status": "open"}
+    {"id": "south-pool-north-row-square-on", "area": "south-pool", "at": [-96.0, 172.0], "look": [-104.0, 165.0], "ask": "South pool, at the far end of the lawn from the sea, facing the houses there. Two or three photos square on, with the ground-floor doors in view, and one towards each end.", "why": "This row has only been photographed from 45 m away through the pool fence.", "priority": 2, "radius": 6, "since": "2026-12-26", "status": "open"},
+    {
+      "id": "silvia-patricia-corners",
+      "area": "seaward-lanes",
+      "at": [
+        -110.64,
+        129.76
+      ],
+      "look": [
+        -114.93,
+        132.39
+      ],
+      "ask": "From the Middle Pool side of Silvia at Patricia, photograph along Patricia towards the other Silvia turn. Repeat from that turn looking back. Overlap the paving edges, concrete and red covers, wall returns and doorways. Include the 2–20 and 22–44 plaques and their steps or ramps in connecting views, plus one measured tile width.",
+      "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. IMG_2669 shows a gate beyond the arch, without a view of both turns.",
+      "priority": 1,
+      "radius": 4,
+      "since": "2026-12-28",
+      "status": "open"
+    },
+    {
+      "id": "silvia-south-fork",
+      "area": "seaward-lanes",
+      "at": [
+        -114.93,
+        132.39
+      ],
+      "look": [
+        -94.33,
+        168.48
+      ],
+      "ask": "From the south turn off Patricia, take overlapping views along Silvia towards Jorge and back. At the green mesh and oleander fork show both arms, paving edges, steps, gateposts and both leaves of any gate from public ground. Include posted access and hours or confirm who can pass and when. Tie the last view to the Jorge junction requested in jorge-silvia-junction.",
+      "why": "The fork photographs do not establish which arm continues to Jorge or whether a gate allows public through travel. The existing Jorge request covers the far junction only.",
+      "priority": 1,
+      "radius": 4,
+      "since": "2026-12-28",
+      "status": "open"
+    }
   ]
 }
