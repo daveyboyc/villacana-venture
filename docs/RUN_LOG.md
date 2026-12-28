@@ -47,6 +47,16 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Alberto turn at Cervantes (#652)
+
+- **Asked for** · Connect station 95.5 to the next supported public node.
+- **Evidence** · [Trace and paired views](reviews/alberto-652/README.md). IMG_2448–49 look west and IMG_3143–44 show the far junction. Neither pair locates both margins between them. The independent placement reviewer withheld clearance.
+- **Built** · #720 documents the missing connection and requests the reverse and continuous margins. No route or geometry edits.
+- **Verifier** · Scoped pass after correcting the sign name to CALLE DE ALBERTO. Both north lines stop. The steps and ramp passed both ways, with 375 ground checks across keyboard and emulated touch.
+- **Checks** · Typecheck, build, placement, source with six known exceptions, scene, layout and seven walking patrols passed. See the PR for the integrated revision, CI and public replay.
+- **Time and failures** · Started 23:10 UTC. The first keyboard run lost its GPU process under concurrent load. The repeated renderer used 336 × 189. The reviewer rechecked all ten Afterlight views after #724.
+- **Left open** · #652, #133 and #156. Keep the failed reverse and avoid treating the 24 cm between the limit and the last paving as a connection.
+
 ### 28 December 2026 · West door and white specks on the walls (middle pool, all areas)
 - **Asked for:** clean white walls (Dave), and the west door follow-up in STATUS.
 - **Evidence:** IMG_2245 and IMG_2678 show solid brown shutters and a plain corner. IMG_3165 shows even white render by the garden gate.
