@@ -28,6 +28,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 - [#560 · Miguel de Cervantes](coverage/areas/cervantes/README.md) — All 13 mapped Cervantes segments work in both directions. The north turn at Alberto stalls and the identity of the signed Miguel passage remains open.
 
+- [#562 · Middle pool](coverage/areas/middle-pool/README.md) — The south stone path stops after about 60 cm. The deck detour reaches the gate approach both ways. The double gate and two planting beds are missing.
+
 ## Being worked on
 
 | Piece | Area | Where | State |
