@@ -53,6 +53,20 @@ From run 1 (25 December 2026):
 The 2,627 records include 111 Base features. Compare X3C with IMG_3131 and X3A with IMG_2444. Keep the planter return from #540 unresolved and check both sides of the joins with Eva and the promenade.
 - **Checks** — [Independent desktop and touch review](coverage/areas/picasso/independent/README.md) of 8eb77aa3. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
 
+### 28 December 2026 · Coverage evidence after the North Pool integration
+
+- **Review** — [#595](https://github.com/daveyboyc/villacana-venture/pull/595) refreshes the [coverage inputs](reviews/coverage-594/README.md) invalidated by #593. [Independent review](reviews/coverage-594/independent/README.md) at 133b0a1f. See the PR for integrated checks.
+- **Possible lesson** — The #561 coordinator found stale dependencies during integration. Try running the combined check before dispatch after a runtime merge. Record whether the next wave catches a stale dependency before browser work starts. The reviewer also found a flat H9 image at a correct pose. Check pixel variation alongside pose and record the longest stall alongside p95.
+- **Next** — Use the new evidence for #561. Keep all unresolved access and finish findings open. No area decisions or runtime edits.
+
+### 28 December 2026 · Coordinator handover
+
+- **TLDR** · #596 updates the startup prompt, PR checkpoint and agent completion format for #549. Documentation only.
+- **Evidence** · The prior prompt omitted the #568 construction dependency and its branch filter missed coverage branches. [Independent review](reviews/restart-596/README.md) approved recovery. Desktop and emulated touch reached H1. The capture retained desktop dimensions. Local layout timed out waiting for a pin during concurrent rendering. See #596 for retries and final gates.
+- **Next** · Coordinator checks the current queue and existing checkpoints before assigning any issue.
+- **Possible lesson** · Try a fresh mobile browser context and check image dimensions against the requested viewport before accepting portrait evidence.
+- **Trial** · An independent reviewer recovered the exact #596 head from its draft in a detached checkout. Check the issue comments too when the PR already merged. #451 records the deployed version and open phone checks there.
+
 ### 28 December 2026 · South pool
 
 - **Audit** — [#592](https://github.com/daveyboyc/villacana-venture/pull/592) includes [the #563 inventory and repair proposals](coverage/areas/south-pool/README.md). The pool is missing from the Jorge approach until the next area loads. The crossing works in both directions with a change in ground height.

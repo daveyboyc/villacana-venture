@@ -2,7 +2,8 @@
 
 Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the table in [ELENA_STANDARD.md](ELENA_STANDARD.md).
 See the [Codex handover](START_HERE.md) for the restart checklist and active patrol coverage.
-Updated 27 December 2026. The coordinator is not scheduled yet.
+Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
+Updated 28 December 2026. The coordinator is not scheduled yet.
 
 ## North Pool and Calle Elena · #451
 
@@ -35,6 +36,8 @@ The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brin
 - [#562 · Middle pool](coverage/areas/middle-pool/README.md) — The south stone path stops after about 60 cm. The deck detour reaches the gate approach both ways. The double gate and two planting beds are missing.
 
 - [#563 · South pool](coverage/areas/south-pool/README.md) — The pool is missing from the Jorge approach until the next area loads. The crossing works in both directions with a change in ground height.
+
+- [#594 · Coverage inputs after #593](reviews/coverage-594/README.md) — The refreshed inventory, travel and view reports apply to the runtime at 4c5d650c. Earlier area captures remain historical evidence.
 
 - [#561 · Picasso and car park](coverage/areas/picasso/README.md) — The player can cross the lowered entry barrier. The upper stair rises about 19 cm above the player’s supporting surface, and part of the service footway is inaccessible.
 
