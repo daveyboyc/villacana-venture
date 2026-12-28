@@ -269,6 +269,10 @@ function blocked(region, { name, wall, at: [x, y, z] }) {
   if (region === "eva") return name === "crown" && wall === "6264501UF1366S_part1";
   if (region === "elena")
     return (
+      // First Miguel bay and the west grille on Elena north.
+      (name === "blades" && wall === "painted" && x > -168 && x < -164 && z > 79 && z < 84) ||
+      (["hedge-leaves", "soil-mounds", "foliage-cores"].includes(name) &&
+        wall === "painted" && x > -152.5 && x < -150 && z > 43.5 && z < 45.6) ||
       (name.startsWith("X3-mesh") && name.includes("foliage") && wall === "X3-x3-plaster-clean" &&
         y < 1 && x >= -42 && x <= -36 && z >= 26 && z <= 31) ||
       ((name === "W2-leaves" || name === "W2-earth") && wall === "MP1-west-walls") ||

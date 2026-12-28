@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Resort planting and edging
+
+- **TLDR** · [#704](https://github.com/daveyboyc/villacana-venture/pull/704) joins the Elena south edging and fits planting at the north grilles, Miguel, Cervantes, west garden, Eva, Teodoro, Jorge, Picasso and the coastal gate.
+- **Evidence** · Use `check_south_edging.cjs` for the 201 joint samples, `check_eva_planters.mjs` for the rounded ends, `check_portal_planting.cjs` for both piers and `check_plant_wall.cjs` for the four builds. See the PR checkpoint for the reviewed commit, cameras, independent verdict and deployment.
+- **Next** · Compare future patrol reports against the same build and density. Check decorative imports in the browser because the CPU scan skips their downloads.
+- **Lesson** · Sample the low reverse view as well as the walking direction. A centred soil strip can still cut through a rounded cap, and moving a shrub away from one wall can push its mound through the next pier.
+
 ### 28 December 2026 · Elena planting
 
 - **TLDR** · [#700](https://github.com/daveyboyc/villacana-venture/pull/700) tracks the three recovered [photo notes](STATUS.md#notes). Fit mounds and plant depth to narrow kerbs and keep the portal foliage off the two jambs.
