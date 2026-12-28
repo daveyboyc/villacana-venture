@@ -281,7 +281,7 @@ function check(){
   for(const [id,leg,i] of [['paseo-east:5','forward',65],['paseo-west:1','reverse',0]]){
     const e=edge('walk:path-segment:'+id)
     assert.equal(e[leg].status,'stopped')
-    assert.equal(e.back.status,'reached')
+    assert.equal((leg==='forward'?e:edge('SW')).back.status,'reached')
     assert.equal(e[leg==='forward'?'reverse':'forward'].status,'no start')
     assert.ok(supports[i].hits.some(([mesh,y])=>mesh==='P2/paseo-stamped-walk'&&Math.abs(y-supports[i].ground)<.01))
   }
