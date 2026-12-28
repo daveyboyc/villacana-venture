@@ -1,13 +1,13 @@
 {
   "version": 1,
   "issue": 568,
-  "baseline": {"base":{"revision":"a3943f8c97dbbb294888bf296b571fbec31c318e","base":"398e71d0dbf7aef10d51ef4169989a81345e7364","timestamp":"2026-12-28T13:43:57.316Z","digest":"5198820046468d8416d0b83561ca1fcb541aad83aec5c03087d40377369c2064"},"walk":{"revision":"a3943f8c97dbbb294888bf296b571fbec31c318e","base":"398e71d0dbf7aef10d51ef4169989a81345e7364","timestamp":"2026-12-28T13:44:39.335Z","digest":"4aaae2589b299cbb94be609367013187d9bf90f87d49333b781473afc397f266"},"views":{"revision":"a3943f8c97dbbb294888bf296b571fbec31c318e","timestamp":"2026-12-28T14:07:54.498Z","digest":"f83d8e79c25e61d98be972ac43202c9ae5d44735f859fd9f8da4ebc263c1b203"}},
-  "main": "e7864e8db35273b346532285c575fde8fef3d629",
-  "candidate": "3c1557bf430a06fd99dc6eb0f6bacd916bd9937b",
-  "fingerprint": "193c8d3f9c5e5c25ab9b3a5976acfab630c7bc2ee8fb35d7c3a28823a8224918",
-  "snapshot": "3511d009792eb6c36ee49617319e5bbeb877f38190de7a26b7745cc33b266681",
-  "dependencies": {"base":"5198820046468d8416d0b83561ca1fcb541aad83aec5c03087d40377369c2064","walk":"4aaae2589b299cbb94be609367013187d9bf90f87d49333b781473afc397f266","views":"f83d8e79c25e61d98be972ac43202c9ae5d44735f859fd9f8da4ebc263c1b203"},
-  "inventory": {"inventoryHash":"bc4dd1d1b4e86a14f28f3b96f355fec946de9ad40fcfaf55d30beae5afa83eb4","components":16808,"modes":{"layout":7183,"details":1008364},"representation":"two loaded banana models"},
+  "baseline": {"base":{"revision":"948c83a6005bd2e1c08a6ef73adc9a5f51b37ef8","base":"1210db6fcaf405cfaf8c56519f8d0ce126da63c5","timestamp":"2026-12-28T15:41:47.627Z","digest":"9408030d07c042e7ec992647831d8972ac33a2af913cc41fc300ce2d252ed214"},"walk":{"revision":"948c83a6005bd2e1c08a6ef73adc9a5f51b37ef8","base":"1210db6fcaf405cfaf8c56519f8d0ce126da63c5","timestamp":"2026-12-28T15:36:14.388Z","digest":"1d91ed3b1cf8cf4a4929128541556c83f0aded5c48cd234a82aad5741e867ec9"},"views":{"revision":"948c83a6005bd2e1c08a6ef73adc9a5f51b37ef8","timestamp":"2026-12-28T16:02:32.947Z","digest":"5d6e7b55f6c3aac8881e14c62c7f8851544082c3ba4338b637aa89751355db63"}},
+  "main": "1210db6fcaf405cfaf8c56519f8d0ce126da63c5",
+  "candidate": "5d22a5c362000002a1af15303bfc6bb7d9ce2e0e",
+  "fingerprint": "c2218f3beb4e389414c23a2d5ba0c3b267f7fcb827f31dbefbeaddf424f0aaa0",
+  "snapshot": "e5c8ed2b17833cd41a85c2700d66b9f970b1a8fa5f3ff7d5290da9d3d4ac5d3d",
+  "dependencies": {"base":"9408030d07c042e7ec992647831d8972ac33a2af913cc41fc300ce2d252ed214","walk":"1d91ed3b1cf8cf4a4929128541556c83f0aded5c48cd234a82aad5741e867ec9","views":"5d6e7b55f6c3aac8881e14c62c7f8851544082c3ba4338b637aa89751355db63"},
+  "inventory": {"inventoryHash":"d49d297295909833605101bacbf4ad97ecaaab7728d20c2ec2b0b424c0117c1e","components":16808,"modes":{"layout":7183,"details":1008364},"representation":"two loaded banana models"},
   "datum": "Base world metres, +X east, +Z south",
   "complete": false,
   "summaries": [
@@ -1162,7 +1162,7 @@
       "fingerprint": "193c8d3f9c5e5c25ab9b3a5976acfab630c7bc2ee8fb35d7c3a28823a8224918",
       "rows": 1581,
       "currentRows": 1581,
-      "changes": [],
+      "changes": [{"id":"view:H1","key":"captures","old":"ddee39d18e11c2e4d147d569c69d8de9129a8534716dcca1fdb3dd3657b0b5fa","current":"bcdfd57afc6b8445d9a40dcee67f89cee55949a831e39f61fa75f4b5640d32fd"},{"id":"view:H12","key":"captures","old":"5bafaad027c05ec2addd227a959ebdb5f1df336a66195f93d086081c4ee9d08f","current":"9a38ac95b3bc7a0635c6ba728b5adf16321e47acea7d9dc49e0c387180c66c88"},{"id":"view:H2","key":"captures","old":"c2149cdc8da54d18e6e04d72605c63f404fabf24630f9946f99bb4b577738b2f","current":"344a39ff7e7fdd3f1ab8880d71eff94d303af5ae5015482119f942bb3d663acf"},{"id":"view:H6","key":"captures","old":"7341b6d1e2923f615f2f10fbafcd525686a09aea6c70308aeb46b9254f4228d9","current":"cb6d6bb2465196a0e96a88d2d40695e330bd530425dd162a8d931fe07269ba5e"},{"id":"view:H9","key":"captures","old":"9a5a330b63855bbec77ce8e457e223a0c25118a5910e77af767f5fdc86c19d0b","current":"479af1b10177ce3fea6956aaa67ecb39cf4ccbc2487a04d20cf195084cc2b62c"}],
       "evidence": {
         "README.md": "c85df90382461548d3eb421e60739002e5a4739f473722c642ef88cbe91ae373",
         "images/H1-details.jpg": "af91f558109c68e69bfcc3e175f6738a9e7f9e8185572e2bf9a674efed8756d0",
@@ -1347,9 +1347,9 @@
         {"id":"base:cervantes_garden_door.json:cervantes-junction-north-bed","key":"sourceInputs","old":["data/cervantes_garden_door.json","src/cervantes-garden-door.ts","src/pilot/scene/architecture.ts","src/pilot/scene/foliage.ts","src/pilot/scene/south.ts"],"current":["data/cervantes_garden_door.json","src/cervantes-garden-door.ts","src/pilot/render/materials/surfaces.ts","src/pilot/scene/architecture.ts","src/pilot/scene/foliage.ts","src/pilot/scene/south.ts"]},
         {"id":"base:cervantes_garden_door.json:cervantes-junction-north-patio","key":"sourceInputs","old":["data/cervantes_garden_door.json","src/cervantes-garden-door.ts","src/pilot/scene/architecture.ts","src/pilot/scene/foliage.ts","src/pilot/scene/south.ts"],"current":["data/cervantes_garden_door.json","src/cervantes-garden-door.ts","src/pilot/render/materials/surfaces.ts","src/pilot/scene/architecture.ts","src/pilot/scene/foliage.ts","src/pilot/scene/south.ts"]},
         {"id":"component:471288711bdecfb4ef4ec9fd","replacements":["component:38547d2956f7ac6e45c55c4e","component:96195c08eacedef9501348c2","component:aa58eacd0008087611a840b6"]},
-        {"id":"view:H11","key":"captures","old":"4e536276599e2ab27984642309a910d56f7f1231a4fe59844df24958f879d0bf","current":"a1aa49f86f4b15a01fd9b9dc3d8e5da51e17b2c5d8381d77abd8d6b081f59126"},
-        {"id":"view:X3A","key":"captures","old":"a75bc2a376d22d2853b143af1dfbc426e13d9929e3ab42adb0d01ac5f08b27ea","current":"f23cdc50d213d120cf0ca3aa5f32e94df42ae17ea869d51c5b0d7ffc7e78e30f"},
-        {"id":"view:X3B","key":"captures","old":"8de86bc601d088c82688b352058f61dae004c4d8fe21242e2a323004292fccdc","current":"c7997a647d70c58eabed90a865b1cfbdf9b613a1bbd211c8965ac15559c8a54f"}
+        {"id":"view:H11","key":"captures","old":"4e536276599e2ab27984642309a910d56f7f1231a4fe59844df24958f879d0bf","current":"0ef5faeafab4579b138c79a684444cac381d14f9f24d6d4d4da41afc3456a53d"},
+        {"id":"view:X3A","key":"captures","old":"a75bc2a376d22d2853b143af1dfbc426e13d9929e3ab42adb0d01ac5f08b27ea","current":"ff3a5ad754342d1b39ef68bf920bd6a3e2ae8f7edb4945b181e6f1ff327c79df"},
+        {"id":"view:X3B","key":"captures","old":"8de86bc601d088c82688b352058f61dae004c4d8fe21242e2a323004292fccdc","current":"e0d2bc0a5656c48e7d15b8664bd033c6a4e8ca3e0add9fe3085723ae97fc02d5"}
       ],
       "evidence": {
         "README.md": "4ef16cc670ef1b9bb231862dfc0e323e3e68733978354c31831355b4fb91a3d1",
@@ -1774,7 +1774,7 @@
       "fingerprint": "a05f7019a58f872d64aa57e796985b82ad659f40f937a398d40e0e993a898066",
       "rows": 1433,
       "currentRows": 1433,
-      "changes": [{"id":"view:E2","key":"captures","old":"26124b5a1a6c8b69a1478295e735611fd0152319ed44471d19def2d6311725a2","current":"624276c7e82eca3dd86b808cdcb199570d5db99d481464abe4bab4f0693fb6c0"},{"id":"view:E2A","key":"captures","old":"d5de6c9428ca6f17a6dfbccc6371d95cb4d7604ee34afe9bbffb023dba41f8df","current":"f212bd04ed43ce99b2d6eddd4b525613f5bc95b2ee519d69d3509eec04ede16c"},{"id":"walk:picasso","key":"forward","old":"untested","current":"passable-with-defect"},{"id":"walk:picasso","key":"reverse","old":"untested","current":"passable-with-defect"},{"id":"walk:teodoro","key":"forward","old":"untested","current":"passable-with-defect"},{"id":"walk:teodoro","key":"reverse","old":"untested","current":"passable-with-defect"}],
+      "changes": [{"id":"view:E2","key":"captures","old":"26124b5a1a6c8b69a1478295e735611fd0152319ed44471d19def2d6311725a2","current":"585459c9451ab9b75580afff089a773a68223da2441fea425bfd8f670a5fc15b"},{"id":"view:E2A","key":"captures","old":"d5de6c9428ca6f17a6dfbccc6371d95cb4d7604ee34afe9bbffb023dba41f8df","current":"bf1ecd7fa7744298e0a5c860766f2510094306ebf2a839bd8184365a51948eb8"},{"id":"walk:picasso","key":"forward","old":"untested","current":"passable-with-defect"},{"id":"walk:picasso","key":"reverse","old":"untested","current":"passable-with-defect"},{"id":"walk:teodoro","key":"forward","old":"untested","current":"passable-with-defect"},{"id":"walk:teodoro","key":"reverse","old":"untested","current":"passable-with-defect"}],
       "evidence": {
         "README.md": "ab0d2cdf227e55ff647dd382ef27af827332bceb8dda6fd8129a1301f928ddc5",
         "captures/E2-details.jpg": "40a13ecde790d0ecefcfd5194a8121c3913f8cc74fbce37b8b7015e710e93adf",

@@ -380,6 +380,10 @@ Dave adopted the three-step process for all future improvements after the [trial
 
 Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #585 and #589 into Afterlight for #451. Used the production scene as the base to retain the resort joins, shower fittings, ring clearances and existing patios. See [the comparison protocol and estimates](PILOT.md#north-pool-integration-on-afterlight).
 
+## North Pool · #688 · hedge and mobile rendering
+
+[PR #689](https://github.com/daveyboyc/villacana-venture/pull/689) records the tested head, coverage refresh, independent verdicts and live checks. The [comparison](reviews/north-688/README.md) shows the gate hedge at both lights. The mobile trial narrowed static batch ranges and checked the tradeoff between smaller cells and CPU cost. The first 22 portrait comparisons submitted 54,723,916 triangles against 55,966,808 previously, with 3,376 draws in each run. Measure sustained handset performance under #573. The eastern shower is still parked under #626. Two images from one station gave similar provisional flange estimates but cannot resolve depth. Check camera centres before treating image agreement as independent placement evidence.
+
 ## North Pool · #607 · mobile foliage
 
 [PR #608](https://github.com/daveyboyc/villacana-venture/pull/608) tracks the tested revision, independent reviews and deployment. Performance skips offscreen ends of two large static batches. The [comparison](reviews/north-mobile-607/README.md) covers the gate and pool with matched phone views. No survey or planting changes. The mobile specialist's trial checks omitted triangles against clip planes and tests restoration before shadow passes. Keep that check with the photographs because a still image alone can miss an intermittent culling fault. Physical phone timing remains with #573.

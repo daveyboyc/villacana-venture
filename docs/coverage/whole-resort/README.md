@@ -4,7 +4,7 @@
 
 **0 of 892 Base IDs have signed equivalence or richer coverage. None is excluded.** All five known public joins are passable with defects both ways. **0 of 10 directions** meet the continuity standard. All 22 destinations have unknown access, so public reachability is **unassessed (0/0)**. Every area's Elena finish remains unverified. These are gaps in assurance. Even a clearly visible improvement can lack a signed comparison.
 
-The audit reconciles 13 area inventories with [D](../report/README.md) on main `e7864e8d`, empty claim `3c1557bf`. No change to the scene or access rules. Earlier browser and photo verdicts apply only at their own revisions. Keep all richer work, controls, approaches, private thresholds, walls, water, gates, silhouettes, materials, lighting and rear details through repair. Recheck invalidated claims on the integrated runtime before granting credit. Use the linked independent reports for their actual captures, rejected attempts and limits.
+The original audit reconciled 13 area inventories on main `e7864e8d`. The [North Pool refresh](../../reviews/north-688/inventory.md) uses [D](../report/README.md) at `5d22a5c` on main `1210db6`. Area membership, access decisions and findings are unchanged. Earlier browser and photo verdicts apply only at their own revisions. Keep all richer work, controls, approaches, private thresholds, walls, water, gates, silhouettes, materials, lighting and rear details through repair. Recheck invalidated claims on the integrated runtime before granting credit. Use the linked independent reports for their actual captures, rejected attempts and limits.
 
 ## Reproduce and challenge the snapshot
 
@@ -16,7 +16,7 @@ node docs/coverage/whole-resort/register.cjs
 node --test docs/coverage/whole-resort/register.test.cjs
 ~~~
 
-The first line writes the full D observation file to ignored `layout-checks.local/coverage/global.json`. This snapshot uses the [loaded banana models](../../reviews/coverage-605/base.md) from the A export at `a3943f8c`. If A instead observed crossed cards, rerun the fresh capture until the loaded variant appears. Both states have [separate complete inventory hashes](../report/inventories.json). Never edit the capture, accept a count match or combine instances across states.
+The first line writes the full D observation file to ignored `layout-checks.local/coverage/global.json`. This snapshot uses the [loaded banana models](../../reviews/north-688/inventory.md) from the A export at `948c83a6`. If A instead observed crossed cards, rerun the fresh capture until the loaded variant appears. Both states have [separate complete inventory hashes](../report/inventories.json). Never edit the capture, accept a count match or combine instances across states.
 
 The second line checks the published bytes. Use `--write` only when deliberately rebuilding the register. [Ownership](ownership.json) pins SHA-256 of D's JSON after removing the checkout revision, source paths and run headers. The full records, summaries, evidence, walk, findings, inventory key and fingerprint must agree. A, B and C input digests are also checked against the checkout. The register retains the original export headers under `baseline`. A later documentation commit can reproduce the same result. A changed dependency or observation requires investigating the diff, refreshing affected audits and independent review before changing the pin.
 
