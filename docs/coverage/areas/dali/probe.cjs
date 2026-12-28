@@ -6,7 +6,7 @@ const {cameraMatches} = require('../../../../scripts/coverage/views.cjs')
 const url = process.env.PILOT_BASE || 'http://localhost:4558'
 const root = process.env.DALI_OUTPUT || __dirname
 const dir = path.join(root,'captures')
-fs.mkdirSync(dir,{recursive:true})
+if(process.env.DALI_OUTPUT)fs.mkdirSync(dir,{recursive:true})
 const write = (name,data) => fs.writeFileSync(path.join(root,name+'.json'), JSON.stringify(data,null,2)+'\n')
 const hash = bytes => require('node:crypto').createHash('sha256').update(bytes).digest('hex')
 const desktop = {width:840,height:480}
@@ -183,6 +183,7 @@ async function base(browser){
 }
 
 async function main(){
+  if(process.argv.includes('--check'))return check()
   if(!process.env.DALI_OUTPUT) throw Error('Set DALI_OUTPUT to a scratch directory')
   inventory()
   if(process.argv.includes('--inventory'))return
@@ -298,4 +299,39 @@ async function threshold(browser){
   write('traces',data)
   write('views',result)
   await page.close()
+}
+
+// These assertions describe the reported baseline. They must change on repair.
+function check(){
+  const assert=require('node:assert/strict')
+  const load=name=>JSON.parse(fs.readFileSync(path.join(root,name+'.json')))
+  const {regions}=load('traces')
+  const {records}=load('inventory')
+  const {views,errors}=load('views')
+  assert.deepEqual(errors,[])
+  for(const v of views)for(const capture of v.captures){
+    assert.equal(hash(fs.readFileSync(path.join(dir,capture.file))),capture.sha256)
+    assert.ok(cameraMatches(v.pose,capture.camera),v.id)
+  }
+  for(const region of Object.values(regions)){
+    const ids=new Set(region.edges.map(e=>e.id))
+    for(const e of records.filter(r=>r.category==='edge'))assert.ok(ids.has(e.id),e.id)
+  }
+  const edge=(name,id)=>regions[name].edges.find(e=>e.id===id)
+  for(const q of [-.2,0,.2]){
+    const at=t=>regions.coast.threshold.find(row=>row.q===q&&row.t===t)
+    assert.ok(at(10.21).ground-at(10.19).ground>.25)
+    assert.equal(at(10.19).hits[0][0],"dali-ramp")
+    assert.equal(at(10.21).hits[0][0],"dali-coastal-parking-end")
+  }
+  for(const leg of ['forward','reverse']){
+    for(const id of ['aisle','east','west','apron','ramp'])assert.equal(edge('elena',id)[leg].status,'reached')
+    assert.equal(edge('coast','mesh')[leg].status,'stopped')
+    assert.ok(edge('coast','approach')[leg].worst>.25)
+    assert.ok(edge('coast','arcade')[leg].worst<.01)
+  }
+  for(const id of ['north','south','patricia-path','hedge']){
+    assert.equal(edge('elena',id).forward.status,'stopped')
+    assert.equal(edge('elena',id).back.status,'reached')
+  }
 }
