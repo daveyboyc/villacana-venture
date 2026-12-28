@@ -57,3 +57,14 @@ The NE start is at station 96.444, outside the inset for the turn. Both through 
 | [H6 · IMG_2974](../../../public/photos-ref/IMG_2974.jpg) | — | — | — | [midday](captures/H6-midday.jpg) | — |
 
 The E1R view faces west like IMG_2448. E1 looks back east along the ramp, so IMG_2449 supports the ramp detail only. Base Layout shows paving extending across the junction. Details adds the hedge, garden frontage and doors. Afterlight retains the two white risers, parallel incline and clipped hedge. At the side approaches it shows bare terrain where Base draws more paving. The missing continuation remains a Base coverage gap. At golden hour the ramp falls into deeper shadow. Elena retains the arch, tile changes, mats, doors, steps, lamp, hedges and palms. No Elena finish claim for this crossing.
+
+## Real player
+
+Local Chromium at 45e9707e, Performance, midday. Start (−112.5865, 33.3246) facing 329.2°, pitch −25°. Hold W, then S. For touch, drag the visible stick up and then down. Each row is one continuous run with no reset. The reverse point 5 m north is unavailable. Do not spawn on the bare terrain or count a retreat as a successful return from Juan Gris.
+
+| Input and trace | Start | Stop (X, Z) | Back (X, Z) |
+|---|---|---|---|
+| [Keyboard](baseline-keys-turn.json) | [720 × 405](baseline-keys-turn-start.jpg) | [−113.531, 31.839](baseline-keys-turn-out.jpg) | [−112.705, 33.224](baseline-keys-turn-back.jpg) |
+| [Emulated touch](baseline-touch-turn.json) | [390 × 754](baseline-touch-turn-start.jpg) | [−113.487, 31.814](baseline-touch-turn-out.jpg) | [−112.432, 33.583](baseline-touch-turn-back.jpg) |
+
+Both runs stayed on walkable samples. No page errors. No physical handset was used. The reverse and south checks in these two traces are point samples. Separate independent runs test the south approach and ground support.
