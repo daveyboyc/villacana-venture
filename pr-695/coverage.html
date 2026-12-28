@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Villacana · Coverage</title>
+    <script type="module" crossorigin src="./assets/coverage-DCtOqHSU.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="./assets/coverage-Djg2Yerr.css">
+  </head>
+  <body>
+    <header>
+      <strong>VILLACANA &nbsp; / &nbsp; DEVELOPMENT</strong
+      ><a href="./afterlight">Afterlight ↗</a>
+    </header>
+    <h1>Resort coverage</h1>
+    <p id="summary"></p>
+    <main>
+      <section>
+        <label
+          >Map layer
+          <select id="layer">
+            <option value="access">Walkability</option>
+            <option value="finish">Finish</option>
+            <option value="sources">Base evidence</option>
+          </select></label
+        >
+        <div id="map"></div>
+        <p id="legend"></p>
+        <details>
+          <summary>Unplaced paths</summary>
+          <ul id="unplaced"></ul>
+        </details>
+      </section>
+      <section>
+        <label
+          >Area
+          <select id="area"></select
+        ></label>
+        <div id="report" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>
