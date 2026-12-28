@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 (async () => {
   process.env.VITE_PLAY_NOTES_RELAY_URL = "https://villacana-play-notes.daveyboyc.workers.dev";
   const { createServer } = await import("vite");
+  const { validNote, noteId } = await import("../integrations/play-notes-relay/intake.js");
   const server = await createServer({server:{host:"127.0.0.1",port:4783,strictPort:true},logLevel:"error"});
   await server.listen();
   const browser = await chromium.launch({executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE});
@@ -25,6 +26,7 @@ const assert = require("node:assert/strict");
           attempts++;
           const data=req.postDataJSON();
           assert.equal(data.id,id);
+          assert.ok(noteId.test(id) && validNote(data,id), "Worker must accept the submitted capture");
           assert.equal(req.headers()["x-play-notes-passcode"],undefined);
           if (attempts===1 || attempts===5) return r.abort("failed");
           receipts.add(id);
@@ -39,7 +41,7 @@ const assert = require("node:assert/strict");
         const v=[0,0,0];
         for(const syncState of ["local","syncing","error"]){
           const id=store.makeNoteId("north-pool");
-          await store.saveNoteLocal({id,syncState,cleanDataUrl:image,annotatedDataUrl:image,meta:{id,createdAt:new Date().toISOString(),area:{name:"North",distanceM:0},player:{position:v},camera:{position:v,lookAt:v,yawDeg:0,pitchDeg:0},comment:"test",links:{},highlights:[],raycast:{meshNames:[]}}});
+          await store.saveNoteLocal({id,syncState,cleanDataUrl:image,annotatedDataUrl:image,meta:{version:1,id,createdAt:new Date().toISOString(),area:{id:"north-pool",name:"North",distanceM:0},player:{position:v},camera:{position:v,lookAt:v,yawDeg:0,pitchDeg:0},comment:"test",links:{},highlights:[],raycast:{meshNames:[]}}});
         }
       });
       async function mount(){
