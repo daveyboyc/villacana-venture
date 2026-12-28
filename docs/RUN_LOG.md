@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Elena planting
+
+- **TLDR** · [#700](https://github.com/daveyboyc/villacana-venture/pull/700) tracks the three recovered [photo notes](STATUS.md#notes). Fit mounds and plant depth to narrow kerbs and keep the portal foliage off the two jambs.
+- **Evidence** · Compare the saved cameras in #697, #698 and #699 against b26eeff8. Run `node scripts/test_bed_fit.mjs` and `node scripts/check_portal_planting.cjs`. The PR checkpoint holds the exact reviewed commit, visual results and deployment status.
+- **Next** · Keep the wider Elena north garden work in #637 separate. Use #700 for the confirmation at the three cameras.
+- **Lesson** · Compare camera and hit positions before assigning fixes. A Cervantes label and an Elena south label pointed at the same bed. Check both foliage densities because the opposite pier showed a separate contact on Performance.
+
 ### 28 December 2026 · Whole-resort audit and repair order
 
 - **TLDR** · [#610](https://github.com/daveyboyc/villacana-venture/pull/610) reconciles 13 inventories into [19,319 unique records](coverage/whole-resort/README.md). The 11,482 findings and 85 scopes include unresolved evidence. No construction or access approval.
