@@ -60,6 +60,8 @@ Both views have a **Note** button (or press N). It takes a picture of what you s
 
 Notes are saved in the browser and, once it is paired with your private notes link, on the [`play-notes` branch](feedback/play-notes/README.md) for agents to work through.
 
+The saved count includes local copies. **Local** means the agent inbox has no confirmed receipt. **Pending** means delivery is in progress or retrying. **Uploaded** means GitHub confirmed the files. Open the drawer for linked review issues. If your notes are local, keep the browser data and open the private pairing link once in that same browser and profile. Pending notes retry automatically. **Download ZIP** backs them up before changing devices. Never paste the private link into a note or issue.
+
 ## Find a reference
 
 Search an ID (`IMG_2206`), place (`north-pool`) or subject (`boat`) in **Map & photos**.
