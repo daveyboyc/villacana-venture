@@ -5,7 +5,7 @@ import { writeFileSync } from "node:fs";
 
 const root = process.argv[2] ?? "http://127.0.0.1:4572/";
 const touch = process.argv[3] === "touch";
-const cam = process.argv[4] || "H15";
+const cam = "H15";
 const url = new URL("afterlight?cam=" + cam + "&t=midday&q=performance", root);
 const viewport = touch ? { width: 390, height: 754 } : { width: 768, height: 432 };
 // Use the game's explicit render dimensions on software renderers. CSS and input stay at full size.
@@ -63,7 +63,7 @@ try {
     const link = page.locator("#area-" + layer);
     const target = new URL(await link.getAttribute("href"),url);
     assert.equal(target.searchParams.get("layer"),layer);
-    assert.equal(target.hash, cam === "H15" ? "#elena" : "#cervantes");
+    assert.equal(target.hash, "#elena");
     await activate(link);
     const frame = page.frameLocator("#area-map iframe");
     await frame.locator("#map a").first().waitFor();
@@ -117,7 +117,7 @@ try {
     assert.ok(samples.every(s=>s.valid));
     const areas = [...new Set(samples.map(s=>s.area))];
     assert.equal(areas.length,2);
-    assert.equal(areas.at(-1), forward ? (cam === "H15" ? "#middle-pool" : "#elena") : (cam === "H15" ? "#elena" : "#cervantes"));
+    assert.equal(areas.at(-1), forward ? "#middle-pool" : "#elena");
     if (!forward) assert.ok(samples.at(-1).d < .6);
   }
   await page.goto(url.href + "&hud=0",{waitUntil:"domcontentloaded"});

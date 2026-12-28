@@ -11,6 +11,8 @@ try {
     contentType:"text/javascript",
     body:`
       import "/src/pilot/ui/pilot.css";
+      import "/src/play-notes.css";
+      document.body.insertAdjacentHTML("beforeend",'<section id="notes-tool" data-source="afterlight"><div id="play-notes-hud"><button id="pn-capture">Note</button><button id="pn-open-drawer">0 saved</button></div></section>');
       import {mountCoverage} from "/src/pilot/ui/coverage.ts";
       document.body.classList.add("touch");
       for (const id of ["title","loader"]) document.getElementById(id).hidden = true;
@@ -25,17 +27,20 @@ try {
     window.updateArea(true,-155.33,38.82);
     return document.querySelector("#area-access").hash === "#elena";
   });
-  for (const [width,height] of [[320,640],[390,844],[844,390],[568,320]]) {
+  for (const [width,height] of [[320,480],[320,640],[390,844],[844,390],[568,320]]) {
     await p.setViewportSize({width,height});
-    const inset = {top:24,bottom:16,left:width>height?36:0,right:width>height?36:0};
+    const inset = {top:width>height?0:24,bottom:16,left:width>height?36:0,right:width>height?36:0};
     await cdp.send("Emulation.setSafeAreaInsetsOverride",{insets:inset});
     const box = await p.locator("#area-status").boundingBox();
     assert.ok(box.x >= inset.left && box.y >= inset.top && box.x + box.width <= width-inset.right);
-    for (const control of [".hud-top","#stick","#btn-run","#btn-crouch"]) {
+    for (const control of [".hud-top","#stick","#btn-run","#btn-crouch","#pn-capture","#pn-open-drawer"]) {
       const b = await p.locator(control).boundingBox();
       assert.ok(b && (box.x+box.width <= b.x || box.x >= b.x+b.width ||
         box.y+box.height <= b.y || box.y >= b.y+b.height), width + " " + control);
     }
+    const run = await p.locator("#btn-run").boundingBox();
+    const saved = await p.locator("#pn-open-drawer").boundingBox();
+    assert.ok(saved.y+saved.height <= run.y || saved.x >= run.x+run.width, "Saved Notes overlaps Hurry");
     console.log(width,height,box);
   }
   await move(-138.37,83.9);
