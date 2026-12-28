@@ -22,7 +22,7 @@ SMOKE = ['stair', 'H10floor']
 PHOTOS = dict.fromkeys(VIEWS + DIRECT + TIMED, 2205)
 PHOTOS.update(stair=3170, NP6=3170, H10=3165, hedge=3170, patioLeaves=3167,
               yucca=3169, NP5=3167, NP7=3169, H8=2204, H17=2204, H6pilot=2974,
-              H6=2974, H10floor=3169, H8root=2206)
+              H6=2974, H10floor=2974, H8root=2206)
 
 
 def views(profile, smoke):
