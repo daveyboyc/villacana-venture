@@ -183,7 +183,14 @@ async function base(browser){
 async function main(){
   if(process.argv.includes('--check'))return check()
   if(!process.env.PICASSO_OUTPUT) throw Error('Set PICASSO_OUTPUT to a scratch directory')
-  inventory()
+  // An isolated camera/travel replay cannot replace a validated D inventory.
+  if(process.argv.includes('--observations-only')){
+    if(process.argv.includes('--inventory'))throw Error('Use normal D validation for inventory output.')
+    const saved=JSON.parse(fs.readFileSync(path.join(__dirname,'inventory.json')))
+    const report=JSON.parse(fs.readFileSync('layout-checks.local/coverage/picasso.json'))
+    if(!saved.valid || JSON.stringify(report.records)!==JSON.stringify(saved.records))
+      throw Error('Picasso source records changed. Refresh D before replay.')
+  }else inventory()
   if(process.argv.includes('--inventory'))return
   const browser=await chromium.launch({timeout:600000,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE})
   try{
@@ -272,7 +279,8 @@ function check(){
   const assert=require('node:assert/strict')
   const load=name=>JSON.parse(fs.readFileSync(path.join(root,name+'.json')))
   const {regions,network}=load('traces')
-  const {records}=load('inventory')
+  const {records,valid}=load('inventory')
+  assert.equal(valid,true,'Saved D report was invalid')
   const {views,errors}=load('views')
   assert.deepEqual(errors,[])
   for(const v of views)for(const capture of v.captures){

@@ -23,11 +23,11 @@
           "camera": {
             "position": [
               -155.33,
-              1.7566358562051334,
+              1.7533333333333334,
               38.82
             ],
             "yaw": 240.29000000000002,
-            "pitch": -10.11324124607282,
+            "pitch": -10,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -35,7 +35,7 @@
             "walkable": true
           },
           "file": "H1-midday.jpg",
-          "sha256": "a148cc4e23d9d55c6f7916919629673f603354c310b0242ae46adb54fb72bab3"
+          "sha256": "b400d4214f7c922d040f5650ef0ec1827447ae86b0318e9a8ad9741ee17b2f88"
         }
       ]
     },
@@ -54,11 +54,11 @@
           "camera": {
             "position": [
               -158.1,
-              2.1095584129576874,
+              2.107,
               42.68
             ],
             "yaw": 330.29,
-            "pitch": -13.105766147680717,
+            "pitch": -13.000000000000002,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -66,7 +66,7 @@
             "walkable": true
           },
           "file": "H9-midday.jpg",
-          "sha256": "c72fa134cf7d188a0c50fd4dd18e90d79cac3badfdd73893bc7686ef2481e576"
+          "sha256": "c18ff233e3c3ae804a523bc2c1e7b1482a777dc47e9b5fd942a2955ac9aa6bd3"
         }
       ]
     },
@@ -85,11 +85,11 @@
           "camera": {
             "position": [
               -153.56,
-              1.6231033259119296,
+              1.62,
               38.15
             ],
             "yaw": 240.29000000000002,
-            "pitch": -20.946857496701107,
+            "pitch": -21,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -97,7 +97,7 @@
             "walkable": true
           },
           "file": "H2-midday.jpg",
-          "sha256": "b97bace158dbd43ccaf54463ee3b7dd93134ecccfb9968701fcca8295e641679"
+          "sha256": "3441bc6e387fd33a0cd75d32f990e54a6401a6865e0b283b3eb6fa39ec004709"
         }
       ]
     },
@@ -116,11 +116,11 @@
           "camera": {
             "position": [
               -145.35,
-              1.6201727656914473,
+              1.62,
               52.76
             ],
             "yaw": 308.00000000000006,
-            "pitch": -4.0464119897633815,
+            "pitch": -4,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -128,7 +128,7 @@
             "walkable": true
           },
           "file": "H12-midday.jpg",
-          "sha256": "d1b8eff38d7b66e85ffa432bf6606ead27c1329a63c2d4c04ede6cde7de164ad"
+          "sha256": "67ffa1dc054c6e824e5399e5c0f57eb529dfaecd1279cd6910af70ec7a495a13"
         }
       ]
     },
@@ -147,11 +147,11 @@
           "camera": {
             "position": [
               -151.8,
-              1.6161713290953035,
+              1.62,
               56.7
             ],
             "yaw": 238.99999999999997,
-            "pitch": -11.108569146411071,
+            "pitch": -10.999999999999998,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -159,7 +159,7 @@
             "walkable": true
           },
           "file": "H11-midday.jpg",
-          "sha256": "0bf785dcb91adf25f51416f6f0fd27ddca6656952aa842ea5a3caf569031b3b7"
+          "sha256": "c99fb9036600e76bc09f88a672b040caf69e9659a787567025d1d98b2e6bcb37"
         }
       ]
     },
@@ -178,11 +178,11 @@
           "camera": {
             "position": [
               -153.77,
-              1.6195709853390674,
+              1.62,
               38.905
             ],
             "yaw": 325,
-            "pitch": -7.886465046115351,
+            "pitch": -8,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -190,7 +190,7 @@
             "walkable": true
           },
           "file": "H6-midday.jpg",
-          "sha256": "2b36bce79a449bf3544c14255f00739a84dfe411b5ac73c0937e8655d5e8cf37"
+          "sha256": "4e9f49e91bdd57efbf18642459bcc785e411d9097c348912fe7b9010cc8abce3"
         }
       ]
     },
@@ -209,11 +209,11 @@
           "camera": {
             "position": [
               -88.5,
-              1.3484086313362134,
+              1.3471170322340211,
               19
             ],
             "yaw": 59,
-            "pitch": -7.887872536443702,
+            "pitch": -8,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -221,7 +221,7 @@
             "walkable": true
           },
           "file": "X3A-midday.jpg",
-          "sha256": "77d930290cd57ab45da5b6e9abecf823e371b1edb40224510ea079d9acc6f8a1"
+          "sha256": "d253d332e8a872aa12dc34f7cfab992d547d1e91e02761ef8bb98544c35b6157"
         },
         {
           "mode": "afterlight",
@@ -240,7 +240,7 @@
             "walkable": true
           },
           "file": "X3A-golden.jpg",
-          "sha256": "152d9457891f30d228627cedac6bb405024f979b5d1b20f9fa5c5915031c8b10"
+          "sha256": "dd8408723bd7be68d2b275d04e8badeae06fcdf75a6fc501e387362d370169bd"
         },
         {
           "mode": "layout",
@@ -310,11 +310,11 @@
           "camera": {
             "position": [
               -75.2,
-              1.2331634082075655,
+              1.2296072900619714,
               11
             ],
             "yaw": 238.99999999999997,
-            "pitch": -9.938933064665585,
+            "pitch": -10,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -322,7 +322,7 @@
             "walkable": true
           },
           "file": "X3B-midday.jpg",
-          "sha256": "69f76c022979f3a33c2e35d2770bf6994af6bb238a5da0543d0b64db710488cc"
+          "sha256": "ec27934a0600cdd6cd3685ae97ce73932a06519efdb3f7b5e259991487970700"
         },
         {
           "mode": "afterlight",
@@ -341,7 +341,7 @@
             "walkable": true
           },
           "file": "X3B-golden.jpg",
-          "sha256": "fca2edc0475945f4ce50f3c777873bc96c73d4206454901ace26c68bd520c8db"
+          "sha256": "8d76d5dec9494082d3d308bf94986175489e4b51b3a1f5c38e66d264fe95490e"
         },
         {
           "mode": "layout",
@@ -394,11 +394,11 @@
           "camera": {
             "position": [
               -107.8,
-              2.3118515872393957,
+              2.3155,
               -61.9
             ],
             "yaw": 258,
-            "pitch": -11.984074058906153,
+            "pitch": -12,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -406,7 +406,7 @@
             "walkable": true
           },
           "file": "X3C-midday.jpg",
-          "sha256": "0b41cce3a6724083065b9b09dcb40af988dbbd655533773e6040d049eb7d027e"
+          "sha256": "f846ca739a7924a988fd89c6c7b128e9d070c8e4b914662fa25f12dfe18187da"
         },
         {
           "mode": "afterlight",
@@ -425,7 +425,7 @@
             "walkable": true
           },
           "file": "X3C-golden.jpg",
-          "sha256": "1b67b7c62227c4cfbd9b6f1231736782d5f198234dbf2802adb86b3953675dae"
+          "sha256": "ad98c609ee6d4281ddb0e7ec7b0731aba7284ebb91576937380da5885d09f008"
         },
         {
           "mode": "layout",
@@ -478,11 +478,11 @@
           "camera": {
             "position": [
               -42.5,
-              0.8190132982635805,
+              0.8225,
               22
             ],
             "yaw": 312,
-            "pitch": -8.06305066937419,
+            "pitch": -8,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -490,7 +490,7 @@
             "walkable": true
           },
           "file": "X3D-midday.jpg",
-          "sha256": "6b628a14dd3ecf3a92064a9d7dfb7ddb20a987cc55692333ca4211cc85bf20bb"
+          "sha256": "75845e378570bebfa227e7f051316cceb4a04fcefafb9448e4ac26e3b623d836"
         },
         {
           "mode": "layout",
@@ -543,11 +543,11 @@
           "camera": {
             "position": [
               -56,
-              0.9900918000410853,
+              0.9925,
               21.5
             ],
             "yaw": 168,
-            "pitch": -11.906625705561531,
+            "pitch": -12,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -555,7 +555,7 @@
             "walkable": true
           },
           "file": "X3E-midday.jpg",
-          "sha256": "e29c22f3f8c9dc1f611d81eeedd0526b197330156cbf0ac6592ef0fda1a44459"
+          "sha256": "9d766209a0194f224fc38cfe4b80384543e77ea58eca73f5d00a8541e26e9e55"
         },
         {
           "mode": "layout",
@@ -608,11 +608,11 @@
           "camera": {
             "position": [
               -48.5,
-              0.8904670523532023,
+              0.8940000000000001,
               20.8
             ],
             "yaw": 94,
-            "pitch": -6.1145686831581845,
+            "pitch": -6,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -620,7 +620,7 @@
             "walkable": true
           },
           "file": "X3F-midday.jpg",
-          "sha256": "f296485b5e28ca6cfe65b0ad62a70ce86714dd6bb572e5e2fae3a4c504a13244"
+          "sha256": "3be148227078b4d9c907df182f4c3fd048aab7f80a8b9106e4834c0acbceface"
         },
         {
           "mode": "layout",
@@ -673,11 +673,11 @@
           "camera": {
             "position": [
               -36.2,
-              0.4836522684482212,
+              0.47999999999999976,
               15.3
             ],
             "yaw": 326,
-            "pitch": -5.069102039166133,
+            "pitch": -5,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -685,7 +685,7 @@
             "walkable": true
           },
           "file": "X3G-midday.jpg",
-          "sha256": "0f2b27c773b3114a1a059d45a1fc39e4f94275de90e5a1a72da61c1a74ace226"
+          "sha256": "d4f502670bcab1ed1aea959f6af3de52c6b5921b4bf590aa575f3a5d58d09343"
         },
         {
           "mode": "layout",
@@ -738,11 +738,11 @@
           "camera": {
             "position": [
               -25,
-              0.25013739362048953,
+              0.25,
               32.5
             ],
             "yaw": 308.00000000000006,
-            "pitch": -7.9035081816206505,
+            "pitch": -8,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -750,7 +750,7 @@
             "walkable": true
           },
           "file": "X3H-midday.jpg",
-          "sha256": "f435e6fe31b2b33b9e3f814fa62ea45da7d3aefca36459b398f1765418653074"
+          "sha256": "e26be1f8a38db77744dac893f91d3984e6e4817b77daa629ccf096005f7b44a9"
         },
         {
           "mode": "afterlight",
@@ -769,7 +769,7 @@
             "walkable": true
           },
           "file": "X3H-golden.jpg",
-          "sha256": "73fc95a6161bd5f80b240c83f70e159ba5990fd85041a1afa068d27a8ff843e0"
+          "sha256": "f468222bd52bedf477d05470e5994fd57acabb33211424ef957df75ece512f52"
         },
         {
           "mode": "layout",
@@ -822,11 +822,11 @@
           "camera": {
             "position": [
               -31.5,
-              0.3644966455287071,
+              0.3650000000000002,
               26.5
             ],
             "yaw": 145,
-            "pitch": -5.897507416257635,
+            "pitch": -6,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -834,7 +834,7 @@
             "walkable": true
           },
           "file": "X3I-midday.jpg",
-          "sha256": "1849edb5143756fd9a5fe111dee714a95bfdcabbcd04246d1ed5504ea6a43708"
+          "sha256": "494dd3df6fa9f00135ed835fa79c0a142fa80bc89cd91faabf0d6d17d785b033"
         },
         {
           "mode": "layout",
@@ -851,7 +851,7 @@
             "details": "off"
           },
           "file": "X3I-layout.jpg",
-          "sha256": "42df78c78e89f8c863b61f47294648bdfeeef1caaea4c215b0c54d05ffd31924"
+          "sha256": "8335408f463564fcdb0350515ad79b2d1e6de21369cabdc0d7f5aeec8c850fb2"
         },
         {
           "mode": "details",
@@ -868,7 +868,7 @@
             "details": "done"
           },
           "file": "X3I-details.jpg",
-          "sha256": "5cd45b11067536b6c9569ef1e7942e2e7eadf986d1497ef78576a9d9849bda42"
+          "sha256": "be853e41e04d6634513a8a89f5679e2075b1fb822167db91a603fc28015c18d8"
         }
       ]
     },
@@ -887,11 +887,11 @@
           "camera": {
             "position": [
               4.5,
-              -0.4275417312506812,
+              -0.4249999999999998,
               70.5
             ],
             "yaw": 315,
-            "pitch": -4.936849773648368,
+            "pitch": -5,
             "fov": 62,
             "light": "midday",
             "tier": "performance",
@@ -899,7 +899,7 @@
             "walkable": true
           },
           "file": "X3J-midday.jpg",
-          "sha256": "f5f5f8cd0d6f363477a32ce6fdb7b9f3be4f435d091cf62fabdd6c02dfe89cd9"
+          "sha256": "1d9cd20e65f53726bdfb906b1698697285c2616eedb7d93e09b127cebac7d046"
         },
         {
           "mode": "layout",
@@ -964,7 +964,7 @@
             "walkable": true
           },
           "file": "X3K-midday.jpg",
-          "sha256": "1e01d178bcc7ac0e1140d110a850c733acef722a8b8cf69de3231146cf0af9ea"
+          "sha256": "1bfc920826c3a61a35b7963dd770ebd9739fa8b83f4241000bfe4e8eb6950371"
         },
         {
           "mode": "afterlight",
@@ -983,7 +983,7 @@
             "walkable": true
           },
           "file": "X3K-golden.jpg",
-          "sha256": "4c530838281ac2a3a98def0063371df73d925a57eaa903a2399ba0ca7e530946"
+          "sha256": "b651d856858234714ffc039c2b09a00897c8393068300976f8e9431dfb681af7"
         },
         {
           "mode": "layout",
@@ -1000,7 +1000,7 @@
             "details": "off"
           },
           "file": "X3K-layout.jpg",
-          "sha256": "7cb11355ea9967fe0966ff667aa1a0cedf6e63c48859ff05ce056b3138947542"
+          "sha256": "0e66b46e9fcaf49b79e5834078154615d32966247c461daac2fa3944f77cb5f7"
         },
         {
           "mode": "details",
@@ -1017,7 +1017,7 @@
             "details": "done"
           },
           "file": "X3K-details.jpg",
-          "sha256": "4484c93a0da84c40d92d23cfd224986dc0d02dd4331979743cbfa6be56dcaecc"
+          "sha256": "41dfc3c496522e8bcbc189a0c56efb50824d58d4699ba6efdc89c1cb18d5b962"
         }
       ]
     },
@@ -1048,7 +1048,7 @@
             "walkable": true
           },
           "file": "corner-midday.jpg",
-          "sha256": "1ae81eb3f94c655b1df196f67662cb86e143eb39acddd894be77201eb6661a12"
+          "sha256": "c21b990bc12db24dcc7b5add9add01cc8b53ec730d4d9f9fb654076765887fbd"
         },
         {
           "mode": "afterlight",
@@ -1067,7 +1067,7 @@
             "walkable": true
           },
           "file": "corner-golden.jpg",
-          "sha256": "f6179ddd03a16628e19ccd0a60b598256e28a8f01f233c878a1273ea9c013d89"
+          "sha256": "c3b058c9cacf88ada6a1ada0f7c12d42c0b27dd74621a759295a03911f15eb8e"
         },
         {
           "mode": "layout",
@@ -1132,7 +1132,7 @@
             "walkable": true
           },
           "file": "upper-midday.jpg",
-          "sha256": "c09ef628d19f53a9d2c56c2cf3888e2813d63af2fc4903010d5e0f90bbfccbe3"
+          "sha256": "4ac6670d3d6d1eff6c6483569b71530d41e15969f1177af875c8a14ab3b265a2"
         },
         {
           "mode": "layout",
@@ -1197,7 +1197,7 @@
             "walkable": true
           },
           "file": "west-midday.jpg",
-          "sha256": "f43679bcdaa2f76950f77f8628e0a9582598f2afe09c4c50d395d136e5c8c812"
+          "sha256": "d66f66c555de339461cabc28305bfc3ef2c900dfbbf69b315bae3e85dd5e01f6"
         },
         {
           "mode": "layout",
@@ -1262,7 +1262,7 @@
             "walkable": true
           },
           "file": "lower-midday.jpg",
-          "sha256": "432d65f6a2ec96041b2efe1543d9489ea87a1710f4ddcbceaaea9a45de6d63ae"
+          "sha256": "1464e0505fd5bd553cd245de3eb6c780e19627c496880a71d427cc4b4e25a2b2"
         },
         {
           "mode": "layout",
@@ -1327,7 +1327,7 @@
             "walkable": true
           },
           "file": "beyond-midday.jpg",
-          "sha256": "e64d3264bafdc555e0c06a67ee743971e9bc1598054f23e33bf4eb413f89f84c"
+          "sha256": "c61f6dd7b4631c8c240d0fcf75cf5f89e94952fffb8df3a7d885e8f988437be5"
         },
         {
           "mode": "layout",
@@ -1344,7 +1344,7 @@
             "details": "off"
           },
           "file": "beyond-layout.jpg",
-          "sha256": "d84850736f5a6f58648db2e1e11eb360447a22f5b643d6d8cd1b7d22ab15b371"
+          "sha256": "d11829342c88bc7b7d597a00c314009606368d4435c420196ee98004302f142c"
         },
         {
           "mode": "details",
@@ -1361,7 +1361,7 @@
             "details": "done"
           },
           "file": "beyond-details.jpg",
-          "sha256": "735d5925c972a29e018b70e2414d8a775fba54a79578c45fcfb626ac4f1509d3"
+          "sha256": "959789da7be96b0722257e91ec027179415a9f1c8377c9f13a88a8b6980f1160"
         }
       ]
     }

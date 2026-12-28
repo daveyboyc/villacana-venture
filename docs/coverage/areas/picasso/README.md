@@ -11,7 +11,9 @@
 
 ## Evidence boundary
 
-Main `887b0b19a7525c8add2d1f790d7bdfcdfeee1fbe`, empty claim `a2c26458f0dbc82e6417bb1b6576b429107a8fee`. Identical runtime for before and after, including the A export at `85d6613f` (two crossed banana cards). No edits to public, src or data. This is an observation record. No permission to open a boundary, approval of placement, signed grade or evidence of when a defect first appeared.
+**Runtime refresh after #593.** Captures and movement use integrated revision `3c4d860ad01b53c48353c07752f07b10973f55a9` on main `4c5d650c6a55cf1f94bd3251865eaea4d2947696`. The [previous captures](https://github.com/daveyboyc/villacana-venture/tree/8eb77aa32fa17f35fbf2fafdc44c67f2c52cc587/docs/coverage/areas/picasso/captures) predate the shared rendering changes. This audit itself changes no runtime, access, grade or placement.
+
+**Historical inventory.** The table uses the last valid D report at claim `a2c26458f0dbc82e6417bb1b6576b429107a8fee` over `887b0b19`. The A export at `85d6613f` used two crossed banana cards. The rerun at `3c4d860a` returned identical local records but rejected the global evidence with stale-base, stale-walk, stale-views and view-validation. Those four additional validation flags bring the provisional count to 2,201. Keep the last valid inventory separate from the new browser evidence pending refreshed A/B/C inputs and renewed independent review.
 
 | D measure | At the claim |
 |---|---|
@@ -27,6 +29,14 @@ Read the [Base map](https://daveyboyc.github.io/villacana-venture/base?view=map&
 [All 36 brief entries and four additional frames](photos.md) were decoded at repository resolution. Compared the sheet, native detail crops and whole IMG_2444, IMG_3202, IMG_3131 and IMG_2613 frames. IMG_3134 remains a pin suggestion. Google Maps top-down 05 (Imagery © Google 2026) separates entrance and exit. Street View 03–04 and 06–08 (Imagery © Google, October 2024) shows barriers and an island. Apple Maps 07 and 12 give roof and pool context. None resolves pedestrian rights. The [photo loop](../../../../scripts/photo_loop.py) lists zero solved cameras and 28 needing a solve or recorded limitation. The saved views match each other in plan. Original photo lenses remain uncalibrated.
 
 The wall audit reports 11 untraced enclosures (183.1 m), the 30 m SW setback at stations 144–174 m and six recorded gaps. Nine candidates need photos, nine are ready only for estimates. Keep `gap:picasso-90-miles-front`, `gap:picasso-bin-store-inside-arch`, `gap:picasso-bin-store-roofed-part`, `gap:picasso-forecourt-east-enclosure`, `gap:picasso-low-box-light-well` and `gap:picasso-utility-row-part1-face` open. The broader wall list cannot be reduced to D’s single zero-storey part. See `supplement.walls` for literal candidates and `supplement.evidence` for 14 discrepancy records, ten evidence requests, four survey items, 16 photo requests (14 open), and nine confidence gaps matching Picasso. The light-well ID occurs twice. Reconcile both entries before counting unique gaps.
+
+## Photo comparison after #593
+
+* The six refreshed Elena controls retain the paired pots and patterned inset (H1, IMG_2520), separate recessed doorways (H9, IMG_2537), three nosings beside a red ramp (H2, IMG_2459), planted street corner (H12, IMG_2800) and drain below the flight (H11, IMG_2286). The H6 corner now has a moulded white pier like IMG_2974. Changes to brightness and tile colour are visible even at the same time setting.
+* X3A still shows a closed planter edge, though in deeper shade than IMG_2444. The X3B base still stops before the hedge return visible in IMG_3202. At X3C, IMG_3131's arm and bollard remain recognisable. The stripe pattern and collision issue persist. The sky appears brighter over the island, bay markings and bin facade in X3D–F. The island ring, two wheelchair markings and collection sign remain in view against IMG_3100, 3098 and 3099.
+* The X3G wall remains unbroken, with a much darker face than IMG_3125. The X3H recess, X3I raised footway and X3J tower remain identifiable against IMG_3124, 3105 and 3118. X3K retains the drain and striped bollard from IMG_2613. The simplified lane and missing details recorded below remain open. The upper risers, flush lower path and bare west strip persist. At golden hour the sunlit kerb and planter edges stand out, but the foliage is still difficult to distinguish in shade.
+* Rechecked all 61 captures and their hashes. The 28 Afterlight frames changed. In Base, 27 of 33 files matched exactly, including the X3A lighting check. X3I, X3K and the reverse coast view differed slightly in Layout and Details. The kerb, bollard, grate and Barraka frontage still line up between revisions. No page errors were recorded.
+* The runtime catalogue changed in eight shared foliage groups, including leaves, flowers, hedge leaves and bougainvillea. X3 batch counts, all 60 local tests, the 52 continuous legs, eight original surface samples and the entire cross-region replay match the previous capture. This does not establish per-plant equivalence.
 
 ## Structure, levels and finish
 
@@ -66,7 +76,7 @@ All 3,083 points sampled at ≤0.10 m on eight D street axes were walkable in th
 
 These are local ground-function values across builds. X3 subtracts 0.54 m, E2 uses a smoothed grade and P2 uses surface hits or inland fallback. The 0.58–0.65 m raw differences warrant datum reconciliation. They do not establish visible jumps of those heights. [main.ts](../../../../src/pilot/main.ts) uses a veil and repositions the player at a join. This needs rendered, repeated device testing. Keep continuity open even if the centreline works.
 
-**Layout checks.** Base camera heights are 0.516–0.604 m higher in the raw world coordinates. Avoid interpreting that difference as a wall error. At X3B and `lower`, Base shows the three inferred lower risers on one side while Afterlight omits them. Both show the upper flight. At `west`, the same open slot has a grass inset and paved margins in Base. At X3E the Base fountain stands behind the bays. At X3G the Base long wall renders black while the road face in X3 is white. Treat the dark surface as a rendering question, distinct from a missing wall. At `beyond`, Base shows the Barraka frontage and striped access over sand where the frozen X3 view has bare ground. Preserve the coast build’s version when joining the views. Keep the 90 Miles frontage and big-pool lawn separate from Barraka.
+**Layout checks.** Base camera heights are 0.516–0.600 m higher in the raw world coordinates. Avoid interpreting that difference as a wall error. At X3B and `lower`, Base shows the three inferred lower risers on one side while Afterlight omits them. Both show the upper flight. At `west`, the same open slot has a grass inset and paved margins in Base. At X3E the Base fountain stands behind the bays. At X3G the Base long wall renders black while the road face in X3 is white. Treat the dark surface as a rendering question, distinct from a missing wall. At `beyond`, Base shows the Barraka frontage and striped access over sand where the frozen X3 view has bare ground. Preserve the coast build’s version when joining the views. Keep the 90 Miles frontage and big-pool lawn separate from Barraka.
 
 **Details and light.** In Details, X3A brings back the planted run, X3B adds a pollard, and X3C shows a continuous red border much closer to IMG_3131 than X3’s alternating stripes. At X3E a grey vehicle covers the right bay in Base. X3 keeps both markings visible. Base has a dense clipped mass over the X3F signs, with a different door and car arrangement. X3G still has a black wall. X3H–J show only simplified utility openings compared with the authored doors, hotel balconies, tower slits and canopy. At X3K, Base has repeated brown openings along the east side where IMG_2613 shows a white face below projecting beams. X3 captures that projection. Base Details fills the west plot with planting and has a tree, hedge and furniture missing from this Afterlight angle. At the coast, Base adds Barraka signage and seats. Protect these components in the appropriate build. X3’s runtime catalogue has 48 unnamed material batches under `X3/X3-mesh`, clean plaster and nine sign batches. Resolving any of them to individual Base objects needs finer mapping. The six golden checks retain the white edge, arm, recess and drain silhouettes, though shade hides some hedge detail.
 
@@ -109,7 +119,7 @@ Prioritise confirmed access defects before inferred detail. Revert each scoped s
 
 ## Reproduce on the unchanged application
 
-Use Node 22 with the project dependencies and Linux Playwright Chromium. Serve Vite separately on port 4561. The original run used Mesa software rendering and the pinned export in `inventory.inputs.base`. Substitute a local path for that export or run the full A capture. The probe writes a scratch directory only when PICASSO_OUTPUT is set.
+Use Node 22 with the project dependencies and Linux Playwright Chromium. Serve Vite separately on port 4561. The original run used Mesa software rendering and the pinned export in `inventory.inputs.base`. If D reports stale inputs, preserve that failure. For a separate camera and travel replay only, append `--observations-only` to the last command. This checks all local records against the last valid inventory and leaves it untouched. Substitute a local path for that export or run the full A capture. The probe writes a scratch directory only when PICASSO_OUTPUT is set.
 
 ```bash
 python3 scripts/photo_loop.py --area picasso
@@ -121,7 +131,7 @@ node "$probe" --check
 PICASSO_OUTPUT="$(mktemp -d)" node "$probe"
 ```
 
-Five X3 tests passed, including the closed hedge shoulders. The saved-data check asserts the observed defect and controls. It should change after repair. Captures were checkpointed after X3J and resumed with a fixed camera for the lane mouth, custom views and golden pass to prevent a crossing during the stills. The first run's controls and A–J have normal idle movement. Replays use fixed cameras throughout. Physical phone testing, frame budgets, final map layers and release decisions remain open.
+Five X3 tests passed, including the closed hedge shoulders. The saved-data check asserts the observed defect and controls. It should change after repair. The previous controls and A–J midday stills included normal idle movement. The refresh uses fixed cameras throughout to prevent a crossing during the stills. Physical phone testing, frame budgets, final map layers and release decisions remain open.
 
 
-[Independent photo and browser review](independent/README.md)
+[Independent photo and browser review](independent/README.md) · Check the reviewed SHA before applying its verdict to the refreshed captures.
