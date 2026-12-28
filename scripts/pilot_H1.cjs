@@ -94,6 +94,13 @@ const detailAngles = {
 };
 // Each pan gets its own exposure reset at the first mark only.
 const sweeps = {};
+// Fixed feet and lens. Only simulation time advances between these samples.
+if (process.env.WATER_SWEEP === "1") {
+  const [x, z] = worldViews.ladderEast;
+  for (let i = 0; i < 4; i++) {
+    sweeps["eastTreads" + i] = { pose: [x, z, 272, -52, .88], index: i };
+  }
+}
 if (process.env.NORTH_SWEEP === "1") {
   for (const [name, from, to] of [
     ["north", worldViews.northPier, worldViews.northRow],

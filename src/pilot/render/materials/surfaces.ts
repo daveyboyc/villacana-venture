@@ -2711,10 +2711,23 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
 /** Pool water: layered wind ripples (normals), refracted mosaic floor, depth absorption from the shallow steps to the deep
  * end, and a soft organic caustic shimmer (domain-warped ridged noise, never a cell grid). Fresnel sky and sun glints come
  * from the clear-coat specular on the rippled normal. */
-export function water({ centre, depths, steps }: PoolPlan): THREE.MeshStandardMaterial {
+export function water({ id, centre, depths, steps }: PoolPlan): THREE.MeshStandardMaterial {
+  // Keep the same program source for every basin. Offsets in metres
+  // from the submerged ends fit poolKit's bowed tubes at water level.
+  function ladder(index: number, dx: number, dz: number) {
+    const [a,b,base] = north.ladders![index];
+    const pair = (x: number, z: number) => `vec2(${x.toFixed(5)},${z.toFixed(5)})`;
+    return {
+      centre: pair(base[0]+dx,base[1]+dz),
+      halfSpan: pair((b[0]-a[0])/2,(b[1]-a[1])/2),
+    };
+  }
+  const west = ladder(0,-.00127,-.05865);
+  const east = ladder(1,-.02705,-.05985);
   return pilotMaterial({
     key: "water",
     uniforms: {
+      uNorthPool: { value: id === "north" ? 1 : 0 },
       uBasin: { value: new THREE.Vector4(...centre, ...depths) },
       uFlight: { value: steps ? new THREE.Vector4(...steps.start, ...steps.forward) : new THREE.Vector4() },
       uBend: { value: new THREE.Vector3(...(steps?.bend ?? [0,0]), steps?.bend ? 2 : steps ? 1 : 0) },
@@ -2723,6 +2736,56 @@ export function water({ centre, depths, steps }: PoolPlan): THREE.MeshStandardMa
     surface: /* glsl */ `
 uniform vec4 uBasin, uFlight;
 uniform vec3 uBend;
+uniform float uNorthPool;
+// IMG_2204/2205 locate the o2/o3 ladders. The opaque surface normally
+// hides the kit below y=-.16. Trace the refracted ray in metres of
+// vertical depth and let the existing absorption tint the nearest hit.
+void northLadder(vec2 p, vec3 ray, float pixel, inout vec3 tile, inout float depth) {
+  // Centres interpolated between poolKit's 35 tube rings at the water
+  // plane. Linear fits through the three treads approximate the bow.
+  bool east = p.x > -175.;
+  vec2 rel = p - (east ? ${east.centre} : ${west.centre});
+  // Flat-water refraction allows .92 m over the .80 m shaft. Leave
+  // room for half the tread width and the moving water normal.
+  if (dot(rel,rel)>1.69) return;
+  vec2 halfSpan = east ? ${east.halfSpan} : ${west.halfSpan};
+  vec2 lean = east ? vec2(.040,.089) : vec2(.0019,.087);
+  vec2 slope = ray.xz/max(-ray.y,.25);
+  vec2 drift = slope-lean;
+  float aa = clamp(.55*pixel,.001,.038);
+  float visibility = 1.-smoothstep(.045,.115,pixel);
+  // A 28 mm thick, 100 mm deep box at each kit tread. Project its
+  // thickness into the ray footprint, keeping the front edge shaded.
+  float width = length(halfSpan);
+  vec2 axis = halfSpan/width;
+  mat2 local = mat2(axis.x,-axis.y,axis.y,axis.x);
+  vec2 run = local*rel, stepRay = local*drift;
+  vec2 extent = vec2(width,.05);
+  for (int i=2;i>=0;i--) {
+    float y = .06+.26*float(i);
+    vec2 gap = abs(run+y*stepRay)-extent-.014*abs(stepRay);
+    float edge = max(gap.x,gap.y);
+    float cover = visibility*(1.-smoothstep(-aa,aa,edge));
+    float face = smoothstep(-aa,aa,abs(run.y+(y-.014)*stepRay.y)-.05);
+    tile = mix(tile,mix(vec3(.61,.66,.69),vec3(.12,.16,.19),face),cover);
+    depth = mix(depth,y-.014,cover);
+  }
+  // Closest approach to each 22 mm radius rail in the moving frame.
+  float invSpeed2 = 1./max(dot(drift,drift),.000001);
+  for (int side=-1;side<=1;side+=2) {
+    vec2 offset = rel - float(side)*halfSpan;
+    float y = clamp(-dot(offset,drift)*invSpeed2,0.,.80);
+    vec2 miss = offset+y*drift;
+    float d2 = dot(miss,miss);
+    float cover = visibility*(1.-smoothstep(.022-aa,.022+aa,sqrt(d2)));
+    float hit = max(0.,y-sqrt(max(0.,.022*.022-d2)*invSpeed2));
+    if (hit<depth) {
+      float sheen = 1.-smoothstep(.0,.022*.022,d2);
+      tile = mix(tile,vec3(.12,.16,.19)+vec3(.46,.49,.51)*sheen,cover);
+      depth = mix(depth,hit,cover);
+    }
+  }
+}
 float ridgeN(vec2 p){ return 1.0 - abs(vnoise2(p) * 2.0 - 1.0); }
 float causticOrganic(vec2 p, float t, float fw){
   vec2 w = vec2(fbm2(p * 0.7 + vec2(t * 0.11, 0.0)), fbm2(p * 0.7 + vec2(3.7, t * 0.09))) * 1.6;
@@ -2736,14 +2799,33 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   PS s = newPS();
   vec2 p = wp.xz;
   float t = uTime;
-  // wind ripples: long swell, cross chop and fine cat's-paw octaves
   float h = 0.0;
-  h += sin(dot(p, vec2(0.9, 0.45)) * 1.7 + t * 0.9) * 0.004;
-  h += (fbm2(p * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02;
-  h += (fbm2(p * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
-  h += (vnoise2(p * 9.0 + vec2(t * 0.6, -t * 0.4)) - 0.5) * 0.0028;
+  vec3 waveNormal = vec3(0.,1.,0.);
+  if (uNorthPool > .5) {
+    // IMG_2204/2205. Small crossing ripples leave the steps readable.
+    // Directions, wavelengths and millimetre amplitudes are provisional.
+    // Fade each wave before the projected pixel spans half a cycle.
+    vec2 q = p-uBasin.xy;
+    float footprint = pfwidth(p);
+    vec3 ax = vec3(5.2,-3.7,12.8), az = vec3(2.1,8.3,-4.4);
+    vec3 bx = vec3(-16.1,9.7,35.6), bz = vec3(-8.1,25.4,13.7);
+    vec3 ka = vec3(5.61,9.09,13.54), kb = vec3(18.02,27.19,38.15);
+    vec3 pa = ax*q.x + az*q.y - t*sqrt(9.81*ka);
+    vec3 pb = bx*q.x + bz*q.y - t*sqrt(9.81*kb) + vec3(1.4,3.8,2.1);
+    vec3 a = vec3(.0038,.0026,.0018)*(1.-smoothstep(.75,2.2,ka*footprint));
+    vec3 b = vec3(.0012,.0007,.00036)*(1.-smoothstep(.75,2.2,kb*footprint));
+    h = dot(a,sin(pa)) + dot(b,sin(pb));
+    // Analytic slopes keep both rays tied to the same moving surface.
+    vec3 da = a*cos(pa), db = b*cos(pb);
+    waveNormal = normalize(vec3(-dot(da,ax)-dot(db,bx),1.,-dot(da,az)-dot(db,bz)));
+  } else {
+    h += sin(dot(p, vec2(0.9, 0.45)) * 1.7 + t * 0.9) * 0.004;
+    h += (fbm2(p * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02;
+    h += (fbm2(p * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
+    h += (vnoise2(p * 9.0 + vec2(t * 0.6, -t * 0.4)) - 0.5) * 0.0028;
+  }
   vec3 V = normalize(wp - cameraPosition);
-  vec3 R = refract(V, vec3(0.0, 1.0, 0.0), 1.0 / 1.33);
+  vec3 R = refract(V, waveNormal, 1.0 / 1.33);
   float dc = length(p - uBasin.xy);
   float depth = mix(uBasin.z, uBasin.w, smoothstep(0.5, 5.5, dc));
   vec2 fp = p + R.xz / max(-R.y, 0.25) * depth;
@@ -2766,6 +2848,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   float nose = 1.0 - smoothstep(0.012,0.032+fw,abs(mod(run+0.19,0.38)-0.19));
   tile = mix(tile,vec3(0.56,0.91,0.95)-nose*vec3(0.43,0.42,0.24),steps);
   depth = mix(depth,0.21+0.23*tread,steps);
+  float ladderPixel = pfwidth(p);
+  if (uNorthPool>.5 && ladderPixel<.115) northLadder(p,R,ladderPixel,tile,depth);
   float cs = causticOrganic(fp * 1.6, t, fw * 1.6);
   // turquoise over the shallows, rich teal-blue in the deep: red goes first, then green
   vec3 absorb = exp(-vec3(1.42, 0.42, 0.14) * depth * 1.7);
@@ -2775,34 +2859,64 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   // Fresnel reflection on the rippled surface: warm amber sky low down, deep blue overhead, and the warm band of
   // sunlit cream / terracotta house fronts around the pool near the horizon (the SSR adds the exact facades on top)
   {
-    vec2 e1 = vec2(0.03, 0.0);
-    float hc = (fbm2(p * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02 + (fbm2(p * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
-    float hx = (fbm2((p + e1) * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02 + (fbm2((p + e1) * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
-    float hz = (fbm2((p + e1.yx) * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02 + (fbm2((p + e1.yx) * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
-    vec3 Nr = normalize(vec3(-(hx - hc) / 0.03 * 2.2, 1.0, -(hz - hc) / 0.03 * 2.2));
+    vec3 Nr = waveNormal;
+    if (uNorthPool <= .5) {
+      vec2 e1 = vec2(0.03, 0.0);
+      float hc = (fbm2(p * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02 + (fbm2(p * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
+      float hx = (fbm2((p + e1) * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02 + (fbm2((p + e1) * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
+      float hz = (fbm2((p + e1.yx) * 1.3 + vec2(t * 0.16, t * 0.07)) - 0.5) * 0.02 + (fbm2((p + e1.yx) * 3.4 + vec2(-t * 0.25, t * 0.21)) - 0.5) * 0.009;
+      Nr = normalize(vec3(-(hx - hc) / 0.03 * 2.2, 1.0, -(hz - hc) / 0.03 * 2.2));
+    }
     vec3 Rr = reflect(V, Nr);
     float cosV = clamp(dot(-V, Nr), 0.0, 1.0);
     float F = 0.02 + 0.98 * pow(1.0 - cosV, 5.0);
     float ry = max(Rr.y, 0.0);
-    vec3 skyR = mix(vec3(1.0, 0.58, 0.28), vec3(0.3, 0.42, 0.72), smoothstep(0.05, 0.55, ry));
-    float az = atan(Rr.z, Rr.x);
-    float facade = 0.82 + 0.18 * vnoise2(vec2(az * 14.0, 0.0)) - 0.35 * smoothstep(0.55, 0.62, vnoise2(vec2(az * 40.0, ry * 30.0)));
-    vec3 houseR = mix(vec3(1.0, 0.8, 0.55), vec3(0.85, 0.42, 0.25), smoothstep(0.13, 0.16, ry) * 0.7) * facade;
-    float band = 1.0 - smoothstep(0.15, 0.2, ry);
-    vec3 refl = mix(skyR * 0.75, houseR, band) * uSunColor * 0.16;
-    s.emissive += refl * F * 2.3;
-    s.albedo *= 1.0 - F * 0.6;
+    if (uNorthPool > .5) {
+      // IMG_2204/2205: pale walls above dark hedges. The north awning
+      // walls in north_pool_frontages lie about 13 m from the basin
+      // centre along (.515,.857). Other extents and heights provisional.
+      mat2 court = mat2(.857,.515,-.515,.857);
+      vec2 origin = court*(p-uBasin.xy), ray = court*Rr.xz;
+      vec2 exits = (vec2(13.)-sign(ray)*origin)/max(abs(ray),vec2(.001));
+      float travel = min(min(exits.x,exits.y),32.);
+      vec2 hit = origin+travel*ray;
+      float up = travel*ry;
+      // Soft openings for off-screen walls. Balanced also adds SSR.
+      float openings = vnoise2(vec2((hit.x+hit.y)*.48,up*.68));
+      float lime = smoothstep(.95,2.15,up)*(.42+.58*smoothstep(.22,.68,openings));
+      vec3 wall = mix(vec3(.085,.145,.115),vec3(.81,.82,.80),lime);
+      wall *= mix(vec3(.83,.91,1.),uSunColor,.42);
+      vec3 horizon = mix(vec3(1.,.60,.30),vec3(.72,.84,.98),smoothstep(.14,.55,uSunDir.y));
+      vec3 sky = mix(horizon,vec3(.23,.43,.88),smoothstep(.10,.85,ry));
+      vec3 reflected = mix(wall,sky,smoothstep(5.6,7.3,up));
+      s.emissive += reflected*F*.53;
+      s.albedo *= 1.-F*.76;
+      // Shadowed direct specular supplies glints on the disturbed normal.
+      // Weaken the flat clear coat. The renderer filters distant highlights.
+      s.rough = .0525; // Three.js minimum physical roughness
+      s.clear = .18;
+      s.ccRough = .085;
+    } else {
+      vec3 skyR = mix(vec3(1.0, 0.58, 0.28), vec3(0.3, 0.42, 0.72), smoothstep(0.05, 0.55, ry));
+      float az = atan(Rr.z, Rr.x);
+      float facade = 0.82 + 0.18 * vnoise2(vec2(az * 14.0, 0.0)) - 0.35 * smoothstep(0.55, 0.62, vnoise2(vec2(az * 40.0, ry * 30.0)));
+      vec3 houseR = mix(vec3(1.0, 0.8, 0.55), vec3(0.85, 0.42, 0.25), smoothstep(0.13, 0.16, ry) * 0.7) * facade;
+      float band = 1.0 - smoothstep(0.15, 0.2, ry);
+      vec3 refl = mix(skyR * 0.75, houseR, band) * uSunColor * 0.16;
+      s.emissive += refl * F * 2.3;
+      s.albedo *= 1.0 - F * 0.6;
+      // golden sun glints dancing on the ripple crests (stronger toward grazing view)
+      float gl = vnoise2(p * 6.0 + vec2(t * 0.7, -t * 0.5)) * vnoise2(p * 9.5 - vec2(t * 0.4, t * 0.6));
+      float gl2 = vnoise2(p * 17.0 + vec2(-t * 0.9, t * 0.8));
+      float glint = smoothstep(0.6, 0.7, gl) * smoothstep(0.66, 0.8, gl2) * (1.0 - smoothstep(0.03, 0.09, pfwidth(p)));
+      float graze = 1.0 - abs(V.y);
+      // crisp golden sparkles on the sunward ripple crests
+      float sunward = 0.6 + 0.4 * max(dot(normalize(vec2(uSunDir.x, uSunDir.z)), normalize(V.xz)), 0.0);
+      s.emissive += uSunColor * vec3(1.0, 0.72, 0.36) * glint * (0.5 + 2.2 * graze * graze) * 2.4 * sunward;
+      s.rough = 0.02;
+      s.clear = 1.0; s.ccRough = 0.02;
+    }
   }
-  // golden sun glints dancing on the ripple crests (stronger toward grazing view)
-  float gl = vnoise2(p * 6.0 + vec2(t * 0.7, -t * 0.5)) * vnoise2(p * 9.5 - vec2(t * 0.4, t * 0.6));
-  float gl2 = vnoise2(p * 17.0 + vec2(-t * 0.9, t * 0.8));
-  float glint = smoothstep(0.6, 0.7, gl) * smoothstep(0.66, 0.8, gl2) * (1.0 - smoothstep(0.03, 0.09, pfwidth(p)));
-  float graze = 1.0 - abs(V.y);
-  // crisp golden sparkles on the sunward ripple crests
-  float sunward = 0.6 + 0.4 * max(dot(normalize(vec2(uSunDir.x, uSunDir.z)), normalize(V.xz)), 0.0);
-  s.emissive += uSunColor * vec3(1.0, 0.72, 0.36) * glint * (0.5 + 2.2 * graze * graze) * 2.4 * sunward;
-  s.rough = 0.02;
-  s.clear = 1.0; s.ccRough = 0.02;
   s.height = h * (1.0 - smoothstep(0.02, 0.1, pfwidth(p)) * 0.5);
   return s;
 }`,
