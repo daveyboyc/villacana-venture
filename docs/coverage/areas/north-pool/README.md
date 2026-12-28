@@ -75,3 +75,7 @@ Fresh 640 × 360 Performance renders from the unchanged scene. The Base and Afte
 | [H8](captures/H8-details.jpg) | [West deck](captures/H8-midday.jpg) | The swan neck visible above the east pump in Base is absent in Afterlight. The ladder and mounted ring remain separate. Compare with IMG_2205. |
 | [H17](captures/H17-details.jpg) | [East lawn](captures/H17-midday.jpg) | The two north showers remain on the right. The western stair, handrails, white border and hedge remain visible across the water. |
 | [H10](captures/H10-details.jpg) | [Elena gate](captures/H10-midday.jpg) | The path continues through the opening in both. Retain Afterlight's gate frame, sign, planted bed and the bollard beside the path. |
+
+[NP4](captures/NP4-midday.jpg) looks from the apron towards the private tiled stair, gallery, gate and hedge. [NP7](captures/NP7-midday.jpg) looks towards the gateway and planted fork in IMG_3169. The bin, multi-trunk yucca, low wall and bollard are individually visible. The photo has a fuller clump and an irregular fan of trunks. The screenshot projection alone cannot prove their exact offsets.
+
+The six midday controls show the finish target. Compare the [tunnel](captures/H1-midday.jpg), [door recesses](captures/H9-midday.jpg), [entrance steps](captures/H2-midday.jpg), [junction](captures/H12-midday.jpg), [Cervantes steps](captures/H11-midday.jpg) and [north lane](captures/H6-midday.jpg). All use a fixed 62° field of view for this comparison. The source photos and some authored presets have different lenses.
