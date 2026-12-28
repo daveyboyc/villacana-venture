@@ -270,8 +270,10 @@ export async function buildEva(
       dirt.position[along] += inset * (start - end) / 2;
       core.position[along] += trim * (start - end) / 2;
       plants.hedge(core.position, length, across, !!start, !!end);
+      // Long rows extend as far as 15 m. Let the camera cull each
+      // 2.8 m stretch independently when looking down at a planter.
+      if ((i + 1) % 4 === 0 || end) mesh("hedge-leaves", plants.takeGeometry(), leaves);
     }
-    mesh("hedge-leaves", plants.geometry(), leaves);
   }
   bed(-15.96, -1.05, 1.34, false);
   bed(-1.92, -0.68, -1.43, false);
@@ -367,7 +369,7 @@ export async function buildEva(
       plants.cover(cover.position,cover.scale);
     }
     plants.vine(d,soilTop-.02);
-    mesh("vine-leaves", plants.geometry(), leaves);
+    mesh("vine-leaves", plants.takeGeometry(), leaves);
   }
   const shutter = paint(0x653320);
   box("shutter", -1.09, 31.8, 0.11, 1.32, 0.85, 0.83, shutter);

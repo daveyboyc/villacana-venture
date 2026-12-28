@@ -7,7 +7,7 @@ const colours = [0x3b5025, 0x5f7836, 0x425e30, 0x738342, 0x506c2f].map(
   (c) => new T.Color(c),
 );
 
-// One opaque batch per row or tub so the adjoining lanes can cull independently.
+// Opaque batches let the renderer skip stretches outside the camera view.
 // Keep the branch roots in the soil and the leaf bases inside their supports.
 export class Planting {
   private readonly random: () => number;
@@ -167,13 +167,16 @@ export class Planting {
     }
   }
 
-  geometry() {
+  // Drain each section without resetting the seed for the next one.
+  takeGeometry() {
     const geo = new T.BufferGeometry();
     geo.setAttribute(
       "position",
       new T.Float32BufferAttribute(this.positions, 3),
     );
     geo.setAttribute("color", new T.Float32BufferAttribute(this.colours, 3));
+    this.positions.length = 0;
+    this.colours.length = 0;
     geo.computeVertexNormals();
     return geo;
   }

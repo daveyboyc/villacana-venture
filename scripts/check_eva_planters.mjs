@@ -35,7 +35,12 @@ try {
   const meshes = name => group.children.filter(m => m.name === name);
   const rims = meshes("planter"), soil = meshes("soil"), hedges = meshes("hedge");
   const rows = meshes("hedge-leaves"), vines = meshes("vine-leaves");
-  assert.equal(rows.length, 10, "Expected one culled foliage batch per hedge");
+  assert.ok(rows.length >= 36 && rows.length <= 45, "Unexpected hedge batch count");
+  for (const m of rows) {
+    m.geometry.computeBoundingBox();
+    const size = m.geometry.boundingBox.getSize(new Vector3());
+    assert.ok(size.y > .5 && Math.max(size.x, size.z) < 3.1, "Missing or oversized leaf group");
+  }
   assert.equal(vines.length, 2, "Missing planted tub");
   const planting = [...hedges, ...rows];
   let triangles = 0;
