@@ -120,3 +120,6 @@ All 55 files passed the camera, digest, dimensions and image-variation checks. N
 ## Evidence after the North Pool stair change
 
 The current [inventory](inventory.json) uses the [#605 refresh](../../../reviews/coverage-605/README.md) after #603 changed the entrance stair material and #608 changed foliage rendering. Its inputs supersede the original dependency hashes. The physical feature set is unchanged. Original photo and browser comparisons retain their capture dates. The change affects the appearance of North Pool steps and leaves geometry, collision and camera definitions unchanged.
+
+
+[Independent photo and browser review](independent/README.md)

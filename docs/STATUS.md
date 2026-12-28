@@ -57,6 +57,8 @@ The [North Pool foliage review](reviews/north-mobile-607/README.md) tracks Perfo
 
 - [#567 · Calle Elena](coverage/areas/elena/README.md) — Eight mapped segments work both ways. The garden spur stops short and two possible tunnel locations remain unplaced. The Base view at H9 is almost blank.
 
+- [#566 · Paseo](coverage/areas/paseo/README.md) — The coast route works both ways, but both ends of the promenade block movement on visible paving. Guillermo’s private-zone sign loses its lettering.
+
 ## Being worked on
 
 | Piece | Area | Where | State |

@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Paseo
+
+- **Audit** — [#600](https://github.com/daveyboyc/villacana-venture/pull/600) includes [the #566 inventory and repair proposals](coverage/areas/paseo/README.md). The coast route works both ways, but both ends of the promenade block movement on visible paving. Guillermo’s private-zone sign loses its lettering.
+Check IMG_2485 and IMG_2766 against P2D. The 6,648 records include 280 Base features. Preserve both private-gate stops. Coordinate the eastern approach with #565 and the western end with #558.
+- **Checks** — [Independent desktop and touch review](coverage/areas/paseo/independent/README.md) of 7cabd958. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+- **Next** — The #568 coordinator will reconcile the area evidence with its neighbours. **Possible lesson** — The #594 preflight trial confirmed current inputs before dispatch. Repeat it after any shared runtime change.
+
 ### 28 December 2026 · Calle Elena
 
 - **Audit** — [#601](https://github.com/daveyboyc/villacana-venture/pull/601) includes [the #567 inventory and repair proposals](coverage/areas/elena/README.md). Eight mapped segments work both ways. The garden spur stops short and two possible tunnel locations remain unplaced. The Base view at H9 is almost blank.
