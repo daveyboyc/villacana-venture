@@ -457,6 +457,10 @@ Dave adopted the three-step process for all future improvements after the [trial
 
 Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #585 and #589 into Afterlight for #451. Used the production scene as the base to retain the resort joins, shower fittings, ring clearances and existing patios. See [the comparison protocol and estimates](PILOT.md#north-pool-integration-on-afterlight).
 
+## Calle Elena north · #721 · planter end
+
+[PR #724](https://github.com/daveyboyc/villacana-venture/pull/724) records the exact build, verification and public links. [Matched cameras](reviews/elena-721/README.md) cover the marked station, low angle and reverse. The generated kerb stopped short of the pier. A provisional white return closes the exposed end within the existing painted batch. Use the uploaded image aspect ratio when it differs from the recorded viewport. The projecting trim is wider than the pier foot, so verify both heights before inferring contact. Leave #722 and #723 to their own area reviews.
+
 ## North Pool · #706 · ladder bends
 
 [PR #707](https://github.com/daveyboyc/villacana-venture/pull/707) tracks verification and deployment. The [direct views](reviews/north-706/README.md) compare each rail against the previous mesh in both lights. The first low south camera fell outside walkable space, so the repeat uses the ladderSouth station with a narrower field of view. Check silhouettes in addition to triangle counts. The same 35 spans per rail can follow the existing curved shoulders more closely when spaced by curvature. Neither the physical dimensions nor sustained phone performance have been measured.
