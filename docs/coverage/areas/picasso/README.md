@@ -13,15 +13,15 @@
 
 **Runtime refresh after #593.** Captures and movement use integrated revision `3c4d860ad01b53c48353c07752f07b10973f55a9` on main `4c5d650c6a55cf1f94bd3251865eaea4d2947696`. The [previous captures](https://github.com/daveyboyc/villacana-venture/tree/8eb77aa32fa17f35fbf2fafdc44c67f2c52cc587/docs/coverage/areas/picasso/captures) predate the shared rendering changes. This audit itself changes no runtime, access, grade or placement.
 
-**Historical inventory.** The table uses the last valid D report at claim `a2c26458f0dbc82e6417bb1b6576b429107a8fee` over `887b0b19`. The A export at `85d6613f` used two crossed banana cards. The rerun at `3c4d860a` returned identical local records but rejected the global evidence with stale-base, stale-walk, stale-views and view-validation. Those four additional validation flags bring the provisional count to 2,201. Keep the last valid inventory separate from the new browser evidence pending refreshed A/B/C inputs and renewed independent review.
+**Refreshed inventory.** After #593 the original checks rejected stale Base, travel and view inputs. [The #594 refresh](../../../reviews/coverage-594/README.md) remeasured the same runtime. The table uses the new D report and the 16,804-component Base capture at `6a0ca7f9`. Both Picasso crossings were exercised in each direction. Loading still interrupts travel.
 
-| D measure | At the claim |
+| D measure | After #594 |
 |---|---|
 | Distinct physical feature IDs | **0/111 verified**. All 111 under `summaries[0].missingParity`, zero exclusions. 42 owned by Picasso and 69 by whole-resort. 52 estimated, 34 registry, 24 inferred and one unknown. |
 | Scope | 2,627 records, 2,149 shared. 56 authored entries, 2,449 components, 111 Base features, ten edges, one destination. No unplaced D rows. Cross-area counts belong in #568 once. |
 | Buildings | 34 parts in `supplement.parts`. 22 single-storey, nine two-storey, one five-storey and one eleven-storey. Retain zero-storey `6465301UF1366N_part3` for outline review. No clearance of back faces, roofs or supports by footprint. |
-| 2,197 flags | 2,130 unmatched components, 41 unmatched sources, ten untested edges, five instance counts and one ambiguous link. Exact IDs under `byProblem`. Three broad hedge batches, one box and one cylinder need cross-area reconciliation. Resolve tower `component:953a95aa7cf7ee236a2f51b4` against `base:picasso_beach_lane.json:picasso-lane-tower` and roadway `base:street:picasso-beach-lane` before matching. |
-| Travel | D **0/4** public directions. Both ways of `walk:picasso` and `walk:promenade` untested there. Destination denominator zero, unassessed. Unknown access for `walk:parking:Picasso car park` and eight street segments. No D restriction failures recorded. See separate tests below. |
+| 2,197 flags | 2,130 unmatched components, 41 unmatched sources, eight untested edges, two edges passable with defects, five instance counts and one ambiguous link. Exact IDs under `byProblem`. Three broad hedge batches, one box and one cylinder need cross-area reconciliation. Resolve tower `component:953a95aa7cf7ee236a2f51b4` against `base:picasso_beach_lane.json:picasso-lane-tower` and roadway `base:street:picasso-beach-lane` before matching. |
+| Travel | D **0/4** public directions. Both ways of `walk:picasso` and `walk:promenade` reach their targets with defects. Destination denominator zero, unassessed. Unknown access for `walk:parking:Picasso car park` and eight street segments. No D restriction failures recorded. See separate tests below. |
 | Additional sources | `supplement.sources` retains all 13 Picasso JSON files, including nested fittings, vehicles, surface geometry, levels, evidence and uncertainties. `supplement.extra` names 40 IDs without an exact feature or authored sourceId match. Some are containers, aliases or subordinate objects. Do not add 40 to parity. |
 
 Read the [Base map](https://daveyboyc.github.io/villacana-venture/base?view=map&photo=IMG_2444) with [street points](../../../../data/street_layout.json), [Afterlight plan](../../../../src/pilot/areas/X3/plan.ts) and [region joins](../../../../src/pilot/joins.ts). Distinguish the western pedestrian line `picasso-access` from the eastern road `picasso`. The car park lies between them. The [Base skeleton](../../../../public/map/skeleton.json) streets and boundary roads exactly match all 15 X3 source points (seven road, five beach, three path). The eight-point main parking rings agree too. Nominal widths are 6, 3.2 and 1.8 m respectively. The beach street retains an asphalt label beside the separate `picasso-beach-lane-concrete` surface. Resolve that material mapping before deduplication. The western retaining wall opens at Cervantes, the eastern wall separates the road. The map's road continues onto `picasso-beach-lane`, which lacks its own segments in the D area slice. Check the forecourt, west footway, drain and turn with #566. The car park entrance, individual aisles, accessible bays, plaza, formal garden, office, bin front, utility apron, hotel drive and Juan Gris turn also lack separate destination IDs here. The garden centre and private rear boundaries remain unassessed.
@@ -124,7 +124,7 @@ Use Node 22 with the project dependencies and Linux Playwright Chromium. Serve V
 ```bash
 python3 scripts/photo_loop.py --area picasso
 python3 scripts/audit_wall_candidates.py --area picasso
-npm run audit:coverage -- --base /tmp/base551.json --area picasso
+npm run audit:coverage -- --area picasso
 node --test scripts/pilot_X3_test.cjs
 probe=docs/coverage/areas/picasso/probe.cjs
 node "$probe" --check
@@ -134,4 +134,4 @@ PICASSO_OUTPUT="$(mktemp -d)" node "$probe"
 Five X3 tests passed, including the closed hedge shoulders. The saved-data check asserts the observed defect and controls. It should change after repair. The previous controls and A–J midday stills included normal idle movement. The refresh uses fixed cameras throughout to prevent a crossing during the stills. Physical phone testing, frame budgets, final map layers and release decisions remain open.
 
 
-[Independent photo and browser review](independent/README.md) · Check the reviewed SHA before applying its verdict to the refreshed captures.
+[Independent photo and browser review](independent/README.md)
