@@ -96,6 +96,7 @@ The [gate planter soil](reviews/north-701/README.md) uses darker earth beneath t
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |
+| Scuffs taken out of the second white paint: Elena tunnel, garden gate walls, kerbs | all areas | #714 | [Before and after](reviews/white-paint-714/README.md); see the pull request for the review |
 | Clean white walls in Afterlight: stains, damp, flaking and grime taken out of the shared wall paint | all areas | #517, merged with #521 | Merged 26 December; approved after merging. Rough midday plaster it flagged is fixed with the west fronts |
 | North side of the middle pool in Afterlight, drawn from the model's path, lawn, patio, wall and hedge shapes | middle-pool | #521 | Merged 26 December; approved after merging, with follow-ups at the gate corner, wall end and east end |
 | South and east house fronts and patios in Afterlight | middle-pool | #522 | Merged 26 December. South window corrected in #534. Some bays and furniture inferred |
