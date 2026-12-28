@@ -1,0 +1,253 @@
+{
+  "revision": "92ede01e70d68ce258d17a2992fca9a3c67bed00",
+  "version": "156.0.8078.79",
+  "viewport": {
+    "width": 390,
+    "height": 668
+  },
+  "log": [
+    {
+      "fn": "foliage-touch-NP6.jpg",
+      "pose": {
+        "xyz": [
+          -162.35,
+          1.6237571588157658,
+          22.56
+        ],
+        "yaw": 170,
+        "pitch": -8,
+        "fov": 55,
+        "time": "midday",
+        "q": "performance",
+        "walkable": true,
+        "floor": 0,
+        "surface": "tile",
+        "frames": 4
+      },
+      "walk": null
+    },
+    {
+      "fn": "foliage-touch-steps.jpg",
+      "pose": {
+        "xyz": [
+          -162.35,
+          1.6212361761975593,
+          22.56
+        ],
+        "yaw": 205,
+        "pitch": -21,
+        "fov": 55,
+        "time": "midday",
+        "q": "performance",
+        "walkable": true,
+        "floor": 0,
+        "surface": "tile",
+        "frames": 6
+      },
+      "walk": null
+    },
+    {
+      "fn": "foliage-touch-H17.jpg",
+      "pose": {
+        "xyz": [
+          -170,
+          1.62261009519293,
+          21.5
+        ],
+        "yaw": 278,
+        "pitch": -12,
+        "fov": 62,
+        "time": "midday",
+        "q": "performance",
+        "walkable": true,
+        "floor": 0,
+        "surface": "tile",
+        "frames": 8
+      },
+      "walk": null
+    },
+    {
+      "fn": "foliage-touch-H8.jpg",
+      "pose": {
+        "xyz": [
+          -183.1,
+          1.6201382746661739,
+          24.6
+        ],
+        "yaw": 78,
+        "pitch": -7,
+        "fov": 62,
+        "time": "midday",
+        "q": "performance",
+        "walkable": true,
+        "floor": 0,
+        "surface": "deck",
+        "frames": 10
+      },
+      "walk": null
+    },
+    {
+      "fn": "foliage-touch-NP7.jpg",
+      "pose": {
+        "xyz": [
+          -165.09,
+          1.6233587131333698,
+          18.7
+        ],
+        "yaw": 164.99999999999997,
+        "pitch": -4,
+        "fov": 60,
+        "time": "midday",
+        "q": "performance",
+        "walkable": true,
+        "floor": 0,
+        "surface": "tile",
+        "frames": 12
+      },
+      "walk": null
+    }
+  ],
+  "probe": {
+    "spots": [
+      [
+        [
+          -176.66,
+          20.09
+        ],
+        false
+      ],
+      [
+        [
+          -171.28,
+          19.6
+        ],
+        false
+      ],
+      [
+        [
+          -164,
+          25
+        ],
+        false
+      ],
+      [
+        [
+          -163.63342709805067,
+          25.291277534212803
+        ],
+        true
+      ],
+      [
+        [
+          -164.06939986893096,
+          26.191237390568062
+        ],
+        true
+      ],
+      [
+        [
+          -162.35,
+          22.56
+        ],
+        true
+      ]
+    ],
+    "rays": [
+      {
+        "a": [
+          -162.35,
+          22.56
+        ],
+        "b": [
+          -164.06939986893096,
+          26.191237390568062
+        ],
+        "end": [
+          -164.06394849643755,
+          26.179724520301132
+        ],
+        "back": [
+          -162.38851569292376,
+          22.641342116395204
+        ],
+        "samples": 81,
+        "issues": 23
+      },
+      {
+        "a": [
+          -183.1,
+          24.6
+        ],
+        "b": [
+          -176.66,
+          20.09
+        ],
+        "end": [
+          -182.47387256308426,
+          24.161516344644387
+        ],
+        "back": [
+          -183.07892969863425,
+          24.585244245472083
+        ],
+        "samples": 129,
+        "issues": 0
+      },
+      {
+        "a": [
+          -170,
+          21.5
+        ],
+        "b": [
+          -169,
+          19
+        ],
+        "end": [
+          -169.0195279709582,
+          19.04881992739556
+        ],
+        "back": [
+          -169.96657567563145,
+          21.4164391890786
+        ],
+        "samples": 55,
+        "issues": 0
+      },
+      {
+        "a": [
+          -161,
+          25.4
+        ],
+        "b": [
+          -164.26,
+          19.21
+        ],
+        "end": [
+          -164.2362454386172,
+          19.255104519926217
+        ],
+        "back": [
+          -161.04193838581364,
+          25.32036852509621
+        ],
+        "samples": 137,
+        "issues": 0
+      }
+    ],
+    "showers": [
+      [
+        "np-shower-east",
+        false
+      ],
+      [
+        "np-shower-north-e",
+        true
+      ],
+      [
+        "np-shower-north-w",
+        true
+      ]
+    ]
+  },
+  "errors": []
+}
