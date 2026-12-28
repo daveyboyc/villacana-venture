@@ -34,6 +34,28 @@ try {
   group.updateMatrixWorld(true);
   const meshes = name => group.children.filter(m => m.name === name);
   const rims = meshes("planter"), soil = meshes("soil"), hedges = meshes("hedge");
+  const rows = meshes("hedge-leaves"), vines = meshes("vine-leaves");
+  assert.ok(rows.length >= 36 && rows.length <= 45, "Unexpected hedge batch count");
+  for (const m of rows) {
+    m.geometry.computeBoundingBox();
+    const size = m.geometry.boundingBox.getSize(new Vector3());
+    assert.ok(size.y > .5 && Math.max(size.x, size.z) < 3.1, "Missing or oversized leaf group");
+  }
+  assert.equal(vines.length, 2, "Missing planted tub");
+  const planting = [...hedges, ...rows];
+  let triangles = 0;
+  for (const m of [...planting, ...vines]) {
+    const geo = m.geometry;
+    triangles += (geo.index?.count ?? geo.attributes.position.count) / 3;
+  }
+  // The previous rows alone cost 144 rounded boxes and 432 spheres.
+  assert.ok(triangles <= 144 * 300 + 432 * 140, "Planting geometry grew beyond the prior row budget");
+  for (const m of vines) {
+    m.geometry.computeBoundingBox();
+    const { min, max } = m.geometry.boundingBox;
+    assert.ok(min.x > -1.09 && max.x < -.60, "Vine reaches house or walk");
+    assert.ok(max.y - min.y > 2.3, "Missing trained growth");
+  }
   let ends = 0, soilLeaks = 0, hedgeLeaks = 0;
   for (const rim of rims) {
     const across = Math.abs(rim.position.z) > 40;
@@ -56,11 +78,11 @@ try {
         const wall = ray.intersectObject(rim)[0]?.distance;
         assert.ok(wall, "No white planter face");
         if (ray.intersectObjects(soil)[0]?.distance < wall) soilLeaks++;
-        if (ray.intersectObjects(hedges)[0]?.distance < wall) hedgeLeaks++;
+        if (ray.intersectObjects(planting)[0]?.distance < wall) hedgeLeaks++;
       }
     }
   }
-  console.log({sections:rims.length, ends, soilLeaks, hedgeLeaks});
+  console.log({sections:rims.length, ends, soilLeaks, hedgeLeaks, triangles});
   assert.equal(ends, 20);
   assert.equal(hedges.length, rims.length);
   assert.equal(soil.length, rims.length + 2); // Two separate vine tubs.
