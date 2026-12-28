@@ -20,6 +20,8 @@ import type { X3Mats } from "./materials";
 import {
   BEACH_BOLLARD,
   CENTRE_PALM_PITS,
+  ENTRY_BARRIER,
+  EXIT_BARRIER,
   ISLAND_CENTRE,
   PARKED_CARS,
   PICASSO_ACCESS_PTS,
@@ -2080,9 +2082,7 @@ function buildRedWhiteBollard(
 function buildBarrier(
   mats: X3Mats,
   batch: (mat: Material) => MeshBuilder,
-  pivot: P2,
-  restPost: P2,
-  raisedAngleDeg = 0,
+  boom: typeof ENTRY_BARRIER,
 ): void {
   const white = batch(mats.base.painted);
   const red = batch(mats.base.lifeRing);
@@ -2090,14 +2090,8 @@ function buildBarrier(
   const dark = batch(mats.base.ironBlack);
   const steel = batch(mats.base.steel);
 
-  const dx = restPost[0] - pivot[0];
-  const dz = restPost[1] - pivot[1];
-  const len = Math.hypot(dx, dz) || 1;
-  const ux = dx / len;
-  const uz = dz / len;
-
-  const pivY = x3Y(pivot[0], pivot[1]);
-  const restY = x3Y(restPost[0], restPost[1]);
+  const { pivot, frame, rest, pivY, restY, armLen, angle, start, halfWidth } = boom;
+  const { ax: ux, az: uz, cx: vx, cz: vz, ox: hubX, oz: hubZ } = frame;
 
   // Pivot housing cabinet (white painted body, dark steel plinth, red cap)
   obox6(dark, pivot[0], pivot[1], ux, uz, -0.21, 0.21, -0.19, 0.19, pivY - 0.12, pivY + 0.08);
@@ -2114,34 +2108,25 @@ function buildBarrier(
   );
 
   // Red-and-white striped boom arm: map uv.x from 2.0..(2.0 + armLen) so isBoom (> 1.2) is active along 100% of boom
-  const vx = -uz;
-  const vz = ux;
-  const armOffset = 0.21;
-  const armStart = v3(pivot[0] + vx * armOffset + ux * 0.05, pivY + 0.95, pivot[1] + vz * armOffset + uz * 0.05);
-  const armEnd = v3(restPost[0] + vx * armOffset - ux * 0.02, restY + 0.95, restPost[1] + vz * armOffset - uz * 0.02);
-  const armLen = armStart.distanceTo(armEnd);
-  const hubX = pivot[0] + vx * armOffset;
   const hubY = pivY + 0.95;
-  const hubZ = pivot[1] + vz * armOffset;
-  const rad = (raisedAngleDeg * Math.PI) / 180;
-  const cosA = Math.cos(rad);
-  const sinA = Math.sin(rad);
-  const slopeY = raisedAngleDeg > 0 ? 0 : (restY - pivY) / Math.max(0.1, armLen);
+  const cosA = Math.cos(angle);
+  const sinA = Math.sin(angle);
+  const slopeY = angle > 0 ? 0 : (restY - pivY) / Math.max(0.1, armLen);
   const armPt = (a: number, h: number, s: number): V3 => [
     hubX + ux * (a * cosA - h * sinA) + vx * s,
     hubY + a * sinA + h * cosA + a * slopeY,
     hubZ + uz * (a * cosA - h * sinA) + vz * s,
   ];
   const u0 = 2.0;
-  const u1 = 2.0 + armLen + 0.04;
-  const b00 = armPt(-0.04, -0.045, -0.024);
-  const b10 = armPt(armLen, -0.045, -0.024);
-  const b11 = armPt(armLen, -0.045, 0.024);
-  const b01 = armPt(-0.04, -0.045, 0.024);
-  const t00 = armPt(-0.04, 0.045, -0.024);
-  const t10 = armPt(armLen, 0.045, -0.024);
-  const t11 = armPt(armLen, 0.045, 0.024);
-  const t01 = armPt(-0.04, 0.045, 0.024);
+  const u1 = 2.0 + armLen - start;
+  const b00 = armPt(start, -0.045, -halfWidth);
+  const b10 = armPt(armLen, -0.045, -halfWidth);
+  const b11 = armPt(armLen, -0.045, halfWidth);
+  const b01 = armPt(start, -0.045, halfWidth);
+  const t00 = armPt(start, 0.045, -halfWidth);
+  const t10 = armPt(armLen, 0.045, -halfWidth);
+  const t11 = armPt(armLen, 0.045, halfWidth);
+  const t01 = armPt(start, 0.045, halfWidth);
   // +v, -v, +y, -y long faces carry u = 2.0..2.0+armLen for crisp alternating boom stripes
   stripe.quadUV(b01, b11, t11, t01, [u0, 0], [u1, 0], [u1, 0.09], [u0, 0.09]);
   stripe.quadUV(b10, b00, t00, t10, [u1, 0], [u0, 0], [u0, 0.09], [u1, 0.09]);
@@ -2152,8 +2137,7 @@ function buildBarrier(
   stripe.quadUV(b00, b01, t01, t00, [u0, 0], [u0 + 0.05, 0], [u0 + 0.05, 0.09], [u0, 0.09]);
 
   // Red steel square rest post with bolted steel baseplate, V-cradle fork & black photocell box
-  const rx = restPost[0] + vx * armOffset;
-  const rz = restPost[1] + vz * armOffset;
+  const [rx, rz] = rest;
   const rBaseY = x3Y(rx, rz);
   obox6(steel, rx, rz, ux, uz, -0.11, 0.11, -0.11, 0.11, rBaseY - 0.1, rBaseY + 0.025);
   obox6(red, rx, rz, ux, uz, -0.04, 0.04, -0.04, 0.04, rBaseY + 0.025, rBaseY + 0.91);
@@ -3726,12 +3710,12 @@ export function buildX3PlantingAndProps(
   // =========================================================================
   {
     // 5a. North entrance entry barrier (closed at h = 0.95 m) & exit barrier (raised open at 68 deg) + bollard + plinth lantern (IMG_3131)
-    const [entryB, exitB] = carPark.barriers;
-    buildBarrier(mats, batch, entryB.pivot as P2, entryB.restPost as P2, 0);
+    const [entryB] = carPark.barriers;
+    buildBarrier(mats, batch, ENTRY_BARRIER);
     if (entryB.bollard) {
       buildRedWhiteBollard(mats, batch, entryB.bollard[0], entryB.bollard[1], 0.87);
     }
-    buildBarrier(mats, batch, exitB.pivot as P2, exitB.restPost as P2, 68);
+    buildBarrier(mats, batch, EXIT_BARRIER);
 
     const [plLanX, plLanZ] = entranceDetails.lantern.at as P2;
     buildLanternPost(mats, batch, plLanX, plLanZ, 3.55, 0.05);
