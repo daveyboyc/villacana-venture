@@ -5,6 +5,12 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 28 December 2026. The coordinator is not scheduled yet.
 
+## Dalí sea gate · #675
+
+[Gate views and checks](reviews/gate-675/README.md) · [PR #717](https://github.com/daveyboyc/villacana-venture/pull/717) · [Deployment and live replay](https://github.com/daveyboyc/villacana-venture/issues/675)
+
+Removed the transfer through the closed leaf. Keep both approaches, mesh restriction and the gravel to pink paving return. No change to Base, placement estimates or finish. Keep the original audit as the pre-repair record. Public confirmation follows the merge on #675.
+
 ## Picasso entry · #661
 
 [Replay both approaches and inspect the photographs](reviews/picasso-661/README.md) · [#710](https://github.com/daveyboyc/villacana-venture/pull/710). The lowered beam stops the player from both sides. Back up and use the brick path west of the island. The raised exit remains open in the simulation. Retire the direct diagonal through the arm and flag the planter at the old north-lanes endpoint for the next survey. No grade change. Both island-end photos remain outstanding.
@@ -103,6 +109,7 @@ The [gate planter soil](reviews/north-701/README.md) uses darker earth beneath t
 | Ground levels, paths, north-west corner | middle-pool | #491, #497, #501, #504 | Merged 25 December |
 | Triangular lawn, north path and its hedge | middle-pool | #508 | Merged 26 December |
 | Lawn and tiled patios in front of the north row; duplicate wall retired | middle-pool | #511 | Merged 26 December; positions are estimates |
+| West door shutters cleared; white specks taken off plaster walls | middle-pool, all areas | #718 | [Before and after](reviews/west-door-and-wall-specks/README.md) |
 | Scuffs taken out of the second white paint: Elena tunnel, garden gate walls, kerbs | all areas | #714 | [Before and after](reviews/white-paint-714/README.md); see the pull request for the review |
 | Clean white walls in Afterlight: stains, damp, flaking and grime taken out of the shared wall paint | all areas | #517, merged with #521 | Merged 26 December; approved after merging. Rough midday plaster it flagged is fixed with the west fronts |
 | North side of the middle pool in Afterlight, drawn from the model's path, lawn, patio, wall and hedge shapes | middle-pool | #521 | Merged 26 December; approved after merging, with follow-ups at the gate corner, wall end and east end |
@@ -115,7 +122,7 @@ The [gate planter soil](reviews/north-701/README.md) uses darker earth beneath t
 ## Next
 
 1. Check new notes, branches and draft claims first. Note 3 was addressed in #523. Check note 6 against #523 and #528 (north garden) before picking any work near the tunnel.
-2. If middle pool is free, reproduce one of the faults below. Check the west door and the strip by the corner against current renders. The west steps probe and south upper window are covered by #529 and #534.
+2. If middle pool is free, reproduce one of the faults below. The west door and strip are covered in [this review](reviews/west-door-and-wall-specks/README.md). The west steps probe and south upper window are covered by #529 and #534.
 3. Otherwise follow the first unfinished, unclaimed area in [the standard](ELENA_STANDARD.md) under [the workflow](WORKFLOW.md).
 
 ## Middle pool follow-ups
@@ -124,7 +131,6 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 
 | Piece | Where to check |
 |---|---|
-| West door and capped strip by the corner | Check the overlap of `W2-lime` with the west front at `u=0.35–1.7` |
 | West lanterns, roof tiles, climber and exposed earth at the steps | IMG_2245, IMG_2679 and IMG_2680. Check the low wall, hedge and lawn |
 | North gate paving and wall taper | H15 near (−138.4, 82.6), IMG_2331 and IMG_2714. Compare `data/ground_plan_middle_pool.json` and `data/raised_terraces.json` |
 | North path end, bare strips and two plants | Around (−126, 82) to (−119, 83.5). Compare IMG_2505 and IMG_2679 |

@@ -1,0 +1,186 @@
+{
+ "browser": "156.0.8078.79",
+ "errors": [],
+ "views": {
+  "integrated-inside-midday": {
+   "pose": [
+    -122.60561,
+    232.18811,
+    -115.89365,
+    -12
+   ],
+   "xyz": [
+    -122.60561,
+    1.9469824417936072,
+    232.18811
+   ],
+   "yaw": -115.89365,
+   "pitch": -12,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance"
+  },
+  "integrated-outside-midday": {
+   "pose": [
+    -125.39439,
+    233.54189,
+    64.10635,
+    -12
+   ],
+   "xyz": [
+    -125.39439,
+    1.880167173713299,
+    233.54189
+   ],
+   "yaw": 64.10635,
+   "pitch": -12,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance"
+  },
+  "integrated-low-midday": {
+   "pose": [
+    -123.1,
+    232.43,
+    -115.89365,
+    -54
+   ],
+   "xyz": [
+    -123.1,
+    0.9934284701709706,
+    232.43
+   ],
+   "yaw": -115.89365,
+   "pitch": -54,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance"
+  },
+  "integrated-wide-midday": {
+   "pose": [
+    -120.7,
+    230,
+    -127,
+    -10
+   ],
+   "xyz": [
+    -120.7,
+    1.9956274923682207,
+    230
+   ],
+   "yaw": -127.00000000000003,
+   "pitch": -10,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance"
+  },
+  "integrated-return-midday": {
+   "pose": [
+    -117.9,
+    239.9,
+    -56,
+    -19
+   ],
+   "xyz": [
+    -117.9,
+    1.6598436672927326,
+    239.9
+   ],
+   "yaw": -56,
+   "pitch": -19,
+   "fov": 62,
+   "light": "midday",
+   "tier": "performance"
+  },
+  "integrated-inside-golden": {
+   "pose": [
+    -122.60561,
+    232.18811,
+    -115.89365,
+    -12
+   ],
+   "xyz": [
+    -122.60561,
+    1.9469824417936072,
+    232.18811
+   ],
+   "yaw": -115.89365,
+   "pitch": -12,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance"
+  },
+  "integrated-outside-golden": {
+   "pose": [
+    -125.39439,
+    233.54189,
+    64.10635,
+    -12
+   ],
+   "xyz": [
+    -125.39439,
+    1.880167173713299,
+    233.54189
+   ],
+   "yaw": 64.10635,
+   "pitch": -12,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance"
+  },
+  "integrated-low-golden": {
+   "pose": [
+    -123.1,
+    232.43,
+    -115.89365,
+    -54
+   ],
+   "xyz": [
+    -123.1,
+    0.9934284701709706,
+    232.43
+   ],
+   "yaw": -115.89365,
+   "pitch": -54,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance"
+  },
+  "integrated-wide-golden": {
+   "pose": [
+    -120.7,
+    230,
+    -127,
+    -10
+   ],
+   "xyz": [
+    -120.7,
+    1.9956274923682207,
+    230
+   ],
+   "yaw": -127.00000000000003,
+   "pitch": -10,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance"
+  },
+  "integrated-return-golden": {
+   "pose": [
+    -117.9,
+    239.9,
+    -56,
+    -19
+   ],
+   "xyz": [
+    -117.9,
+    1.6598436672927326,
+    239.9
+   ],
+   "yaw": -56,
+   "pitch": -19,
+   "fov": 62,
+   "light": "golden",
+   "tier": "performance"
+  }
+ }
+}

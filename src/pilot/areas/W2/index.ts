@@ -134,7 +134,8 @@ export function buildW2(m: Mats, density = 1, includeGarden = true) {
     for (const x of [a, b - 0.066]) box(plaster, x, x + 0.066, c, -1.078, y, y + 0.067);
   }
   wall(29.54, 29.68, -3.51, -1.8, 5.77);
-  wall(32, 34.2, -3.51, -2.27, 5.77);
+  // Stops behind the Middle Pool corner house, whose own front starts at about 34.17.
+  wall(32, 34.1, -3.51, -2.27, 5.77);
   box(plaster, 29.68, 32, -3.51, -1.8, 3.13, 6.31);
   // Metric tile skins and solid finished nosings. Profile marks are per
   // face, so no UV threshold can change the material partway across a tile.
