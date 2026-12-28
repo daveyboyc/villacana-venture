@@ -371,6 +371,19 @@
      "state": "open"
     },
     {
+     "id": "photo-north-pool-gate-hedge-forks",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "At the curved white planter beside the North Pool gate, photograph the bottom of the clipped hedge at knee height from the path. Include the soil, white lip, trunk bases and first forks. Repeat from the stair looking along the same stems toward the gate.",
+     "why": "IMG_3170 shows short forks from the lawn. The path-side bark, branch angles and depth behind the rim are obscured. Two proposed openings exposed straight stems inconsistent with that view.",
+     "photoRequest": "north-pool-gate-hedge-forks",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
      "id": "photo-north-pool-east-shower-foot",
      "area": "north-pool",
      "kind": "photo",
@@ -10815,6 +10828,19 @@
      "ask": "From the public path by the tiled stair, look along the curved wall to its southern end. Take a reverse view from the two crowned doors. Keep the gate sign, hedge end, path junction and bottom of the wall in both pictures. Include a height reference.",
      "why": "IMG_2206 shows flowers over the wall but hides the foot and the junction with the next garden. Two reviews left this connection unresolved.",
      "photoRequest": "north-pool-west-wall-end",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
+     "state": "open"
+    },
+    {
+     "id": "photo-north-pool-gate-hedge-forks",
+     "area": "north-pool",
+     "kind": "photo",
+     "ask": "At the curved white planter beside the North Pool gate, photograph the bottom of the clipped hedge at knee height from the path. Include the soil, white lip, trunk bases and first forks. Repeat from the stair looking along the same stems toward the gate.",
+     "why": "IMG_3170 shows short forks from the lawn. The path-side bark, branch angles and depth behind the rim are obscured. Two proposed openings exposed straight stems inconsistent with that view.",
+     "photoRequest": "north-pool-gate-hedge-forks",
      "status": "open",
      "sources": [],
      "features": [],

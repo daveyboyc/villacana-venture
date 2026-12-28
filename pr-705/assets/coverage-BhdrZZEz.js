@@ -2,7 +2,7 @@ import"./modulepreload-polyfill-B5Qt9EMX.js";import{paths as J,gardens as K,glob
     <div>Access ${k(D(),j)}</div>
     <div>Finish ${k(q(),L)}</div>
   </div>${`<p class="past">At audit · Access ${k(e.access,j)} · Finish ${k(t,L)}</p>`}`}if(window.parent!==window){i("visit").remove(),i("return").hidden=!1;const e=()=>parent.postMessage({type:"coverage-close"},location.origin);i("return").onclick=e,window.addEventListener("keydown",t=>{t.key==="Escape"&&(t.preventDefault(),e())})}i("audit").innerHTML=`<strong>Stale evidence</strong> · 2026-12-28 ·
-  ${m(T+"whole-resort/README.md","1210db6f".slice(0,8))}`;i("summary").innerHTML=`
+  ${m(T+"whole-resort/README.md","76dd5a67".slice(0,8))}`;i("summary").innerHTML=`
   <div><b>${b.blocked}</b> blocked</div>
   <div><b>${b.untested}</b> untested</div>
   <div><b>${b.unknown}</b> unknown access</div>
