@@ -79,3 +79,7 @@ Fresh 640 × 360 Performance renders from the unchanged scene. The Base and Afte
 [NP4](captures/NP4-midday.jpg) looks from the apron towards the private tiled stair, gallery, gate and hedge. [NP7](captures/NP7-midday.jpg) looks towards the gateway and planted fork in IMG_3169. The bin, multi-trunk yucca, low wall and bollard are individually visible. The photo has a fuller clump and an irregular fan of trunks. The screenshot projection alone cannot prove their exact offsets.
 
 The six midday controls show the finish target. Compare the [tunnel](captures/H1-midday.jpg), [door recesses](captures/H9-midday.jpg), [entrance steps](captures/H2-midday.jpg), [junction](captures/H12-midday.jpg), [Cervantes steps](captures/H11-midday.jpg) and [north lane](captures/H6-midday.jpg). All use a fixed 62° field of view for this comparison. The source photos and some authored presets have different lenses.
+
+At golden hour compare the [deck](captures/H8-golden.jpg), [lawn](captures/H17-golden.jpg) and [gateway](captures/H10-golden.jpg). The missing east post remains apparent at H8. The west front is darker from the lawn, and the gateway remains open to view. These lighting checks describe this capture tier.
+
+The sequential run completed with zero page or HTTP errors. All 22 builder images decoded and matched their hashes. Desktop poses matched the requested horizontal coordinates to 2 cm and heading and pitch to 0.2°. The emulated thumbstick movement is recorded separately. The final combined inventory and independent acceptance depend on #594.
