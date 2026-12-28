@@ -30,7 +30,10 @@ function build(): string {
 }
 
 export default defineConfig({
-  define: { __BUILD__: JSON.stringify(build()) },
+  define: {
+    __BUILD__: JSON.stringify(build()),
+    ...JSON.parse(execFileSync(process.execPath, ["scripts/dashboard-current.cjs"], { encoding: "utf8" })),
+  },
   base: "./",
   plugins: [addresses()],
   build: { rollupOptions: { input: ["coverage.html", "index.html", "blueprint.html", "slice.html", "roam.html", "shared.html", "photos.html", "silvia-ramp.html", "pilot.html", "notes-export.html"] } },
