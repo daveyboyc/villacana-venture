@@ -1116,7 +1116,7 @@
     "Facades: 0 of 32 kit parts traced from photos.",
     "How sure: 2 photographed, 22 estimated, 1 inferred, 3 known gaps.",
     "Placement: 0 of 25 features verified, 19 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 1 still open; 9 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 1 still open; 10 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -1129,6 +1129,7 @@
     "requests": [
      {
       "id": "main-deck-fittings-and-finish",
+      "photoRequest": "main-deck-enrique-landing",
       "area": "main-pool",
       "kind": "photo",
       "ask": "From the foot of Enrique’s steps show both ends of the terracotta patch, the green mat and the ring post together. From each side of the Main Pool show the ladder sockets, the coping and the nearest permanent corner in one frame.",
@@ -1144,6 +1145,19 @@
       "sources": [
        "IMG_2777.jpg"
       ],
+      "state": "open"
+     },
+     {
+      "id": "photo-main-deck-enrique-reverse",
+      "area": "main-pool",
+      "kind": "photo",
+      "ask": "From beside the nearest Main Pool ladder, look back along the green mat to the steps at Enrique’s. Include the same life ring and lawn kerb corner as the landing view, the coping and both ends of the mat. Keep people out of frame.",
+      "why": "Resolve the hidden paving return and check the ladder and ring against the landing view.",
+      "photoRequest": "main-deck-enrique-reverse",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
       "state": "open"
      },
      {
@@ -1266,7 +1280,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 6 spots",
+    "headline": "Photos needed: 8 spots",
     "requests": [
      {
       "id": "guillermo-foot-closure",
@@ -1280,6 +1294,38 @@
       ],
       "ask": "At the very end of Calle Guillermo: one photo along the lane to where it meets the seafront wall, one turning left down the inner tiled path towards the gate, and one of the wall there from the lane side.",
       "why": "Dave (13 Nov): the slope down has no opening and the only way out is the gate. The lane now ends inside the wall and the inner path is drawn from IMG_2600/2601; where the lane stops, how the path turns and how far it falls are by eye",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "main-deck-enrique-landing",
+      "at": [
+       -31.04,
+       104.82
+      ],
+      "look": [
+       -27.57,
+       95.67
+      ],
+      "ask": "From the bottom landing of Enrique’s steps take a level wide view showing the last tread, parapet ends, entire green mat, closest ring, ladder sockets, pale coping and lawn kerb together. Include a tile or mat width and the distance from the kerb corner to the nearest socket if possible. Keep people out of frame.",
+      "why": "Tie the terracotta and mat to the pool edge. The current estimate leaves grass across the photographed paved join.",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "main-deck-enrique-reverse",
+      "at": [
+       -28.2,
+       96.2
+      ],
+      "look": [
+       -31.04,
+       104.82
+      ],
+      "ask": "From beside the nearest Main Pool ladder, look back along the green mat to the steps at Enrique’s. Include the same life ring and lawn kerb corner as the landing view, the coping and both ends of the mat. Keep people out of frame.",
+      "why": "Resolve the hidden paving return and check the ladder and ring against the landing view.",
       "priority": 1,
       "state": "open",
       "photos": []
@@ -4962,7 +5008,7 @@
     "Facades: 30 of 2482 kit parts traced from photos.",
     "How sure: 130 photographed, 358 estimated, 69 inferred, 60 known gaps.",
     "Placement: 0 of 795 features verified, 73 open discrepancies.",
-    "Model loop: 0 tracked findings accepted, 64 still open; 92 evidence requests. This is not whole-area acceptance."
+    "Model loop: 0 tracked findings accepted, 64 still open; 93 evidence requests. This is not whole-area acceptance."
    ],
    "loop": {
     "counts": {
@@ -5316,6 +5362,7 @@
      },
      {
       "id": "main-deck-fittings-and-finish",
+      "photoRequest": "main-deck-enrique-landing",
       "area": "main-pool",
       "kind": "photo",
       "ask": "From the foot of Enrique’s steps show both ends of the terracotta patch, the green mat and the ring post together. From each side of the Main Pool show the ladder sockets, the coping and the nearest permanent corner in one frame.",
@@ -5331,6 +5378,19 @@
       "sources": [
        "IMG_2777.jpg"
       ],
+      "state": "open"
+     },
+     {
+      "id": "photo-main-deck-enrique-reverse",
+      "area": "main-pool",
+      "kind": "photo",
+      "ask": "From beside the nearest Main Pool ladder, look back along the green mat to the steps at Enrique’s. Include the same life ring and lawn kerb corner as the landing view, the coping and both ends of the mat. Keep people out of frame.",
+      "why": "Resolve the hidden paving return and check the ladder and ring against the landing view.",
+      "photoRequest": "main-deck-enrique-reverse",
+      "status": "open",
+      "sources": [],
+      "features": [],
+      "tasks": [],
       "state": "open"
      },
      {
@@ -6313,7 +6373,7 @@
    },
    "light": {
     "colour": "red",
-    "headline": "Photos needed: 76 spots",
+    "headline": "Photos needed: 78 spots",
     "requests": [
      {
       "id": "alberto",
@@ -6615,6 +6675,38 @@
       ],
       "ask": "Where the Calle Silvia lane crosses: one photo along Calle Jorge towards the sea showing the second white portal seen through the gateway, and one down each arm of the cross lane.",
       "why": "The second portal is photographed only through the gateway; where it stands is a guess",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "main-deck-enrique-landing",
+      "at": [
+       -31.04,
+       104.82
+      ],
+      "look": [
+       -27.57,
+       95.67
+      ],
+      "ask": "From the bottom landing of Enrique’s steps take a level wide view showing the last tread, parapet ends, entire green mat, closest ring, ladder sockets, pale coping and lawn kerb together. Include a tile or mat width and the distance from the kerb corner to the nearest socket if possible. Keep people out of frame.",
+      "why": "Tie the terracotta and mat to the pool edge. The current estimate leaves grass across the photographed paved join.",
+      "priority": 1,
+      "state": "open",
+      "photos": []
+     },
+     {
+      "id": "main-deck-enrique-reverse",
+      "at": [
+       -28.2,
+       96.2
+      ],
+      "look": [
+       -31.04,
+       104.82
+      ],
+      "ask": "From beside the nearest Main Pool ladder, look back along the green mat to the steps at Enrique’s. Include the same life ring and lawn kerb corner as the landing view, the coping and both ends of the mat. Keep people out of frame.",
+      "why": "Resolve the hidden paving return and check the ladder and ring against the landing view.",
       "priority": 1,
       "state": "open",
       "photos": []

@@ -1233,6 +1233,7 @@
    "requests": [
     {
      "id": "main-deck-fittings-and-finish",
+     "photoRequest": "main-deck-enrique-landing",
      "area": "main-pool",
      "kind": "photo",
      "ask": "From the foot of Enrique’s steps show both ends of the terracotta patch, the green mat and the ring post together. From each side of the Main Pool show the ladder sockets, the coping and the nearest permanent corner in one frame.",
@@ -1248,6 +1249,19 @@
      "sources": [
       "IMG_2777.jpg"
      ],
+     "state": "open"
+    },
+    {
+     "id": "photo-main-deck-enrique-reverse",
+     "area": "main-pool",
+     "kind": "photo",
+     "ask": "From beside the nearest Main Pool ladder, look back along the green mat to the steps at Enrique’s. Include the same life ring and lawn kerb corner as the landing view, the coping and both ends of the mat. Keep people out of frame.",
+     "why": "Resolve the hidden paving return and check the ladder and ring against the landing view.",
+     "photoRequest": "main-deck-enrique-reverse",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
      "state": "open"
     },
     {
@@ -9984,6 +9998,7 @@
     },
     {
      "id": "main-deck-fittings-and-finish",
+     "photoRequest": "main-deck-enrique-landing",
      "area": "main-pool",
      "kind": "photo",
      "ask": "From the foot of Enrique’s steps show both ends of the terracotta patch, the green mat and the ring post together. From each side of the Main Pool show the ladder sockets, the coping and the nearest permanent corner in one frame.",
@@ -9999,6 +10014,19 @@
      "sources": [
       "IMG_2777.jpg"
      ],
+     "state": "open"
+    },
+    {
+     "id": "photo-main-deck-enrique-reverse",
+     "area": "main-pool",
+     "kind": "photo",
+     "ask": "From beside the nearest Main Pool ladder, look back along the green mat to the steps at Enrique’s. Include the same life ring and lawn kerb corner as the landing view, the coping and both ends of the mat. Keep people out of frame.",
+     "why": "Resolve the hidden paving return and check the ladder and ring against the landing view.",
+     "photoRequest": "main-deck-enrique-reverse",
+     "status": "open",
+     "sources": [],
+     "features": [],
+     "tasks": [],
      "state": "open"
     },
     {
