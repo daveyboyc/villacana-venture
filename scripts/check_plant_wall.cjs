@@ -85,7 +85,7 @@ async function run(region, density = 0.5) {
     if (!m.isMesh) return;
     if (!m.name || /^(E1-|D2-|X3-mesh)$/.test(m.name)) {
       const shader = m.material.customProgramCacheKey?.();
-      if (shader && /^(?:painted|stucco|foliagecore|e1-garden|soil|mulch|leaves|x3-leaf)/i.test(shader))
+      if (shader && /^(?:painted|stucco|foliagecore|e1-garden|soil|mulch|leaves|x3-foliage)/i.test(shader))
         m.name += shader;
     }
     if (!m.name && region === "coast") {
@@ -269,6 +269,8 @@ function blocked(region, { name, wall, at: [x, y, z] }) {
   if (region === "eva") return name === "crown" && wall === "6264501UF1366S_part1";
   if (region === "elena")
     return (
+      (name.startsWith("X3-mesh") && name.includes("foliage") && wall === "X3-x3-plaster-clean" &&
+        y < 1 && x >= -42 && x <= -36 && z >= 26 && z <= 31) ||
       ((name === "W2-leaves" || name === "W2-earth") && wall === "MP1-west-walls") ||
       (name === "W1-garden" && y < 3 && ["W1-stucco", "painted"].includes(wall)) ||
       (["leaves", "blades", "soil-mounds", "foliage-cores"].includes(name) &&
