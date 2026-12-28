@@ -32,7 +32,8 @@ const { chromium } = require("playwright");
       // the working detour and both gates must stay open
       const open = { "south gate": [-126.48, 103.85], detour: [-129.61, 98.73], "south lawn": [-130.5, 97.45], "north path": [-120.3, 84.0], "east gate": [-117.2, 84.4] };
       // water, both hedges, the tree and private ground must stay closed
-      const shut = { water: [-127, 90], "west hedge": [-118.75, 89], "east hedge": [-116.75, 89], "pollarded tree": [-118.45, 94.75], "west bank": [-131.5, 103.3], "south patio": [-117, 101], "east patio": [-113.5, 88] };
+      const shut = { water: [-127, 90], "west hedge": [-118.75, 89], "east hedge": [-116.75, 89], "pollarded tree": [-118.45, 94.75], bin: [-120.2, 85.2], "hedge by the bin": [-119.6, 85.41], "hedge corner": [-118.95, 85.8],
+        "meter box": [-119.48, 86.75], "east gate, left hedge": [-115.7, 84.91], "east gate, right hedge": [-116.94, 82.8], "south gate hedge": [-125.0, 104.7], "west bank": [-131.5, 103.3], "south patio": [-117, 101], "east patio": [-113.5, 88] };
       return { samples, blocked, steps,
         closed: Object.entries(open).filter(([, p]) => !world.walkable(...p)).map(([k]) => k),
         leaks: Object.entries(shut).filter(([, p]) => world.walkable(...p)).map(([k]) => k) };

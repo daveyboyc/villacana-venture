@@ -8,7 +8,7 @@ import { buildD2 } from "../areas/D2";
 import { daliWalk } from "../areas/D2/plan";
 import { buildMP2 } from "../areas/MP2";
 import { onNorthPath } from "../areas/MP1/northGarden";
-import { buildPatios, onSouthPath } from "../areas/MP1/patios";
+import { buildPatios, onSouthPath, patioObstacles } from "../areas/MP1/patios";
 import { buildWestFronts } from "../areas/MP1/westFronts";
 import { buildGatewayPatio } from "../areas/NP1";
 import { patioWalk } from "../areas/NP1/plan";
@@ -188,7 +188,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(props.group);
   await tick();
 
-  const obstacles = [...pool.obstacles, ...props.obstacles];
+  const obstacles = [...pool.obstacles, ...props.obstacles, ...patioObstacles];
   const walkable = (x: number, z: number): boolean => {
     // The shared junction apron overlaps the planted returns at both corners.
     if (atElenaCornerBed(x, z)) return false;

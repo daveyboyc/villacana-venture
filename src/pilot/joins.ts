@@ -27,8 +27,9 @@ function join(a: RegionId, from: P2, b: RegionId, to: P2, cross: P2, strip: numb
 }
 
 export const joins: Join[] = [
-  // Middle pool deck, along the path that both builds draw, through the open Eva gate (IMG_2340, IMG_2504).
-  join("elena", evaAt(-24.5, 0), "eva", evaAt(-13, 0), evaAt(-16.9, 0), 0.5),
+  // From the stone path round the middle pool, through the open Eva gate (IMG_2340, IMG_2504). It starts on the stone:
+  // a linking strip ignores solid things, and further back it would run through the hedge and the bin.
+  join("elena", evaAt(-20.4, 0), "eva", evaAt(-13, 0), evaAt(-16.9, 0), 0.5),
   // Eva's far end opens straight onto Calle Pintor Picasso.
   join("elena", evaAt(56, 0), "eva", evaAt(47, 0), evaAt(51.4, 0), 0.36),
   // Teodoro stops 1 m short of the Jorge branch in both builds.

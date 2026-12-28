@@ -1,6 +1,6 @@
 # Middle Pool · reconnect the stone circuit · #615
 
-**Stage: parked after two rejected rounds. Do not merge. A third round needs Dave's go-ahead.** Starting main `5cd65927`.
+**Stage: round three, taken over with Dave's go-ahead (28 December 2026).** Starting main `5cd65927`.
 
 The drawn stone path along the south side stops the visitor after about 0.6 m east of the south gate.
 
@@ -51,6 +51,25 @@ score 8; IMG_2678 and IMG_2192 score 7. Left to fix:
 the pool edge both in the frame. Faults 1, 3 and 4 need no new photo.
 
 **Lesson:** when a round adds a solid object, add its centre to the walk check's closed list.
+
+## Round three
+
+Each picture: photo, round two, round three.
+
+![East gate](round3-east-gate.jpg)
+![South gate](round3-south-gate.jpg)
+
+1. **Nothing solid can be walked through.** The bin, the meter box and every hedge end now stop you. The real cause was in
+   `src/pilot/joins.ts`: the strip that links the pool to Calle Eva ignores solid things and ran from the deck through the
+   hedge corner. It now starts on the stone. All of them are in the check's closed list.
+2. **East gate:** the pool-side hedge turns along the stone for another 1.1 m and the bin stands at its new end. Placed by eye
+   from IMG_2678, so good to about 0.5 m.
+3. **East gate, bare soil:** a clipped hedge now stands tight to the kerb on each side of the tiles (IMG_2678).
+4. **South gate, IMG_2192:** a low stone kerb with a hedge directly behind it, running back beside the tiles, replaces the grass.
+   The hedge covers most of the lane's old planter; how far back it runs is inferred.
+5. The bin's lid is a lattice (IMG_2505).
+
+**Lesson:** when something solid can be walked through, look for an override first. `onJoin` wins over every obstacle.
 
 ## Changed (Afterlight only)
 

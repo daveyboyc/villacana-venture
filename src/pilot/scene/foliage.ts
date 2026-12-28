@@ -5,7 +5,7 @@ import { plantGatewayPatio } from "../areas/NP1/planting";
 import { southBeds } from "../areas/NP1/planting";
 import { floor as patioFloor, onPatio, patioFront, patioWest } from "../areas/NP1/plan";
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
-import { patioHedges, patioShrubs, patioTrees } from "../areas/MP1/patios";
+import { gateHedges, patioHedges, patioShrubs, patioTrees } from "../areas/MP1/patios";
 import { poolWestFront, westVines } from "../areas/MP1/westFronts";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
@@ -4278,6 +4278,7 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     obstacles.push({ x, z, r: radius * 0.8 });
   }
   for (const t of patioTrees) if (t.pollard) tree(...t.at, t.height, t.crown, true); else featheryTree(...t.at, t.height, t.crown, t.lean);
+  for (const h of gateHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
   // Climbers on the traced west fronts, replacing the generated ones above.
   const vine = mulberry32(2680);
   for (const v of westVines) {

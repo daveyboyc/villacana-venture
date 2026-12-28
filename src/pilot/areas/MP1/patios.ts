@@ -23,12 +23,23 @@ function place(side: Side): (p: number[]) => P2 {
   return ([u, v]) => [ax + ux * u - uz * v * m, az + uz * u + ux * v * m];
 }
 
-/** Hedges between neighbours and garden trees, for the shared planting (scene/foliage.ts). */
-export const patioHedges = [...northHedges, ...data.sides.flatMap((side) => {
+type Hedge = { from: number[]; to: number[]; height: number; depth: number };
+const hedgesOf = (side: Side, hedges: Hedge[]) => {
   const at = place(side);
-  return (side.hedges as { from: number[]; to: number[]; height: number; depth: number }[])
-    .map((h) => ({ from: at(h.from), to: at(h.to), height: h.height + side.level, depth: h.depth }));
-})];
+  return hedges.map((h) => ({ from: at(h.from), to: at(h.to), height: h.height + side.level, depth: h.depth }));
+};
+/** Hedges tight to the paving at the two gates (IMG_2678, IMG_2192). Planted after the rest, so nothing else moves. */
+export const gateHedges = data.sides.flatMap((side) => "gateHedges" in side ? hedgesOf(side, side.gateHedges!) : []);
+/** Solid things the shared planting does not stop you walking into: the bin, the meter box and the very ends of the hedges. */
+export const patioObstacles = [
+  ...data.sides.flatMap((side) => (side.furniture as Piece[]).filter((p) => p.kind === "bin" || p.kind === "meter-box")
+    .map((p) => { const [x, z] = place(side)(p.at); return { x, z, r: p.kind === "bin" ? 0.27 : 0.4 }; })),
+  ...data.sides.flatMap((side) => [...hedgesOf(side, side.hedges as Hedge[]), ...("gateHedges" in side ? hedgesOf(side, side.gateHedges!) : [])])
+    .flatMap((h) => [h.from, h.to].map(([x, z]) => ({ x, z, r: h.depth / 2 }))),
+];
+
+/** Hedges between neighbours and garden trees, for the shared planting (scene/foliage.ts). */
+export const patioHedges = [...northHedges, ...data.sides.flatMap((side) => hedgesOf(side, side.hedges as Hedge[]))];
 export const patioTrees = data.sides.flatMap((side) => {
   const at = place(side);
   return (side.trees as { at: number[]; height: number; crown: number; lean: number[]; pollard?: boolean }[]).map((t) => ({ ...t, at: at(t.at) }));
@@ -47,10 +58,11 @@ const poly = (ring: P2[]): Polygon => [[...ring, ring[0]]];
 /** The inside corner at the south gate, rounded in the photo. */
 const southCorner: P2[] = [[-126.9, 101.6], [-125.0, 100.9], [-125.8, 102.3], [-126.02, 103.8], [-127, 103.4]];
 /** All the stone round the pool as one surface, so branches flare into each other (IMG_2192). */
-const circuit = clipping.difference(
+const circuit = clipping.union(clipping.difference(
   smoothUnion([...northPathRings, ...southPaths.map((p) => outlineRing(p.line, p.half)), quad(-0.75, THRESHOLD, 0.86), southCorner], 1.1, 0.2)
     .map((rings) => rings.map((r) => [...r, r[0]])) as MultiPolygon,
-  poly(quad(THRESHOLD, 3, 1.8)), poly(middleDeck));
+  poly(quad(THRESHOLD, 3, 1.8)), poly(middleDeck)),
+  poly([[-1, 3.22], [-0.3, 3.22], [-0.3, 3.5], [-1, 3.7]].map(place(data.sides.find((s) => "kerbs" in s)!)))); // square to the tiles and kerb at the south gate
 /** The lawn between that stone and the pool deck. Its west edge is read off the December 2020 upstairs view. */
 const poolLawn = clipping.difference(poly([
   [-134.3, 95.15], [-134.05, 97.6], [-133.96, 98.33], [-133.8, 99.06], [-133.24, 99.63], [-132.6, 100.9], [-129.4, 102.1], [-127.6, 102.3],
@@ -109,6 +121,10 @@ export function buildPatios(M: Mats) {
     for (const ring of side.lawns) turf.horizontal(ring.map(at), y - 0.008);
     // Lawn runs right up to the stone on both sides (IMG_2193, IMG_2194); clear of the paving at the two gates.
     if ("path" in side) turf.horizontal(outlineRing(smoothLine(side.path as P2[]).slice(3, -4), 1.6), y - 0.012);
+    if ("kerbs" in side) for (const k of side.kerbs!) {
+      const [[ax, az], [bx, bz]] = k.line.map(at), l = Math.hypot(bx - ax, bz - az);
+      stone.obox((ax + bx) / 2, (az + bz) / 2, (bx - ax) / l, (bz - az) / l, l, k.width, 0, k.height);
+    }
     for (const wall of side.walls as { points: number[][]; height: number; thickness: number }[]) {
       const points = wall.points.map(at), half = wall.thickness / 2;
       wallRun(white, points.map(([x, z], i) => {
@@ -186,7 +202,13 @@ export function buildPatios(M: Mats) {
         box(dark, Math.cos(t) * 0.24, Math.sin(t) * 0.24, 0.025, 0.07, 0.1, 0.84, t);
       }
       rod(dark, p(0, 0, 0.06), p(0, 0, 0.8), 0.215);
-      rod(dark, p(0, 0, 0.84), p(0, 0, 0.88), 0.27);
+      rod(dark, p(0, 0, 0.84), p(0, 0, 0.87), 0.27);
+      // the lid is a lattice (IMG_2505)
+      for (const i of [-0.18, -0.09, 0, 0.09, 0.18]) {
+        const w = 2 * Math.sqrt(0.26 ** 2 - i * i);
+        box(frame, i, 0, 0.022, w, 0.87, 0.885);
+        box(frame, 0, i, w, 0.022, 0.87, 0.885);
+      }
     } else if (piece.kind === "parasol") {
       cloth.seed = piece.color === "orange" ? 3 : piece.color === "dark" ? 0 : piece.color === "cream" ? 0.7 : 1;
       const n = 8, top = 2.62;
