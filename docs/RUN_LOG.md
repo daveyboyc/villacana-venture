@@ -331,3 +331,5 @@ Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #
 ## North Pool · #602 · entrance step edges
 
 [PR #603](https://github.com/daveyboyc/villacana-venture/pull/603) separates cut stone from the horizontal joint pattern. The standard phone crop missed the steps. The independent reviewer kept the NP6 eye position and turned towards the flight for the [matched comparison](reviews/north-pool-step-edges/README.md). Include a direct view whenever the protected camera misses the changed detail. See the PR checkpoint for final checks and deployment.
+
+The first #603 evidence job failed because the generated context digests were stale despite a passing placement check. Run `npm run build` before freezing the capture commit. Review and commit any regenerated evidence, then start the full set. Only context digests changed in this repair.
