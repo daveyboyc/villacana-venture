@@ -50,8 +50,8 @@ The [traces](traces.json) record the coast region with `player.update` at 50 ms 
 
 | Transfer | Player and page behaviour |
 |---|---|
-| walk:dali-gate | The integrated KeyW patrol reached the other side in both directions with a veil and 1.981 m / 1.837 m longest strides. [throughGate](../../../../src/pilot/joins.ts) checks proximity and facing before [walkOver](../../../../src/pilot/main.ts) relocates. [IMG_2282](../../../../public/photos-ref/IMG_2282.jpg) shows the low plinth, mesh bend, signs and right-hand pier against the sea. IMG_2297 isolates the shut leaf. Visitors' rights and actual operation unresolved. Keep the mesh solid. |
-| walk:promenade | The KeyW patrol reached coast and returned from that arrival without a manual reset. Maximum floor steps 0.5941 m out and 0.5750 m back, with transitions. Compare the X3 floor −2.5127 m to coast −1.9363 m near the two ends. The visible lane continuation in one region alone cannot certify continuous support in both. |
+| walk:dali-gate | The integrated KeyW patrol reached the other side in both directions with a veil and 1.913 m / 1.979 m longest strides. [throughGate](../../../../src/pilot/joins.ts) checks proximity and facing before [walkOver](../../../../src/pilot/main.ts) relocates. [IMG_2282](../../../../public/photos-ref/IMG_2282.jpg) shows the low plinth, mesh bend, signs and right-hand pier against the sea. IMG_2297 isolates the shut leaf. Visitors' rights and actual operation unresolved. Keep the mesh solid. |
+| walk:promenade | The KeyW patrol reached coast and returned from that arrival without a manual reset. Maximum floor steps 0.5946 m out and 0.5745 m back, with transitions. Compare the X3 floor −2.5127 m to coast −1.9376 m near the two ends. The visible lane continuation in one region alone cannot certify continuous support in both. |
 
 **Both tails stop on visible paving.** The centreline trip from Dalí's outer apron via the 64 playable stations and the Barraka boardwalk to (43,115) and back completed 68 legs each way, 2,367 and 2,368 samples including shared endpoints. Worst ground increments 0.0273 and 0.0338 m. The 71 station rays hit paseo-stamped-walk within 1 cm of ground at points 0–65 inclusive. No such match at 66–70. At 66–67 there were no nearby mesh hits. The last three returned only distant backing. A finite fallback height does not prove physical ground.
 
@@ -98,7 +98,7 @@ After the combined report, split the following work. Reproduce against this reco
 
 ## Reproduction
 
-From the repository root, start Vite on 4566 with strictPort. Use [A](../../base/README.md) for a matching validated export, or substitute the refreshed #594 JSON. Set PLAYWRIGHT_CHROMIUM_EXECUTABLE for system Chromium where needed. Save fresh evidence separately from this record.
+From the repository root, start Vite on 4566 with strictPort. Use [A](../../base/README.md) for a matching validated export, or substitute the refreshed #605 loaded-model JSON. Set PLAYWRIGHT_CHROMIUM_EXECUTABLE for system Chromium where needed. Save fresh evidence separately from this record.
 
 ~~~sh
 python3 scripts/photo_loop.py --area paseo
@@ -109,6 +109,7 @@ probe=docs/coverage/areas/paseo/probe.cjs
 node "$probe" --check
 export PASEO_OUTPUT="$(mktemp -d)"
 node "$probe"
+node "$probe" --index
 node "$probe" --check
 ~~~
 
