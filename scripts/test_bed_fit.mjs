@@ -19,6 +19,10 @@ try {
     for (let i = 0; i < soil.count; i++) {
       const p = new Vector3().fromBufferAttribute(soil, i);
       assert.ok(offset(p) > min && offset(p) < max, "soil crossed the rim or frontage");
+      if (b.s === 10.05) {
+        const station = b.s - (p.x-b.x)*b.nz + (p.z-b.z)*b.nx;
+        assert.ok(station >= 9.90, "soil crossed the transverse planter wall");
+      }
       low = Math.min(low, p.y);
       high = Math.max(high, p.y);
     }

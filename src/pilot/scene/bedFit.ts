@@ -14,9 +14,14 @@ export function narrowBed(b: BedSpot) {
   // At the east return the downpipe shoe projects .16 m into the bed.
   // Reserve that depth on the wall side, keeping the kerb side fixed.
   const shoe = b.lane === "elena-south" && b.nx > 0 && Math.abs(b.s - 27.37) < .05 ? .16 : 0;
-  frame.setPosition(b.x - b.nx * shoe / 2, 0, b.z - b.nz * shoe / 2);
+  // The traced east hedge ends at station 9.85 with a 6 cm end wall.
+  // Ease the first cluster away from that wall along the lane, keeping
+  // its soil, leaves and roots together inside the first kerb section.
+  const first = b.lane === "elena-south" && b.nx > 0 && Math.abs(b.s - 10.05) < .05;
+  const shift = first ? .14 : 0;
+  frame.setPosition(b.x - b.nx * shoe / 2 - b.nz * shift, 0, b.z - b.nz * shoe / 2 + b.nx * shift);
   const fit = (radius: number) => frame.clone()
-    .scale(new Vector3(1, 1, (b.width - shoe) / (2 * radius))).multiply(local);
+    .scale(new Vector3(first ? .62 : 1, 1, (b.width - shoe) / (2 * radius))).multiply(local);
   // Agave blades are up to a metre long. Keep the fan along the wall.
   return { cover: fit(moundRadius), fan: fit(1.02) };
 }
