@@ -2,7 +2,7 @@ import"./modulepreload-polyfill-B5Qt9EMX.js";const q=JSON.parse('{"houses":"M-19
     <div>Access ${M(H(),P)}</div>
     <div>Finish ${M(X(),E)}</div>
   </div>${`<p class="past">At audit · Access ${M(e.access,P)} · Finish ${M(a,E)}</p>`}`}window.parent!==window&&(o("visit").remove(),o("return").hidden=!1,o("return").onclick=()=>parent.postMessage({type:"coverage-close"},location.origin));o("audit").innerHTML=`<strong>Stale evidence</strong> · 2026-12-28 ·
-  ${f(j+"whole-resort/README.md","1210db6f".slice(0,8))}`;o("summary").innerHTML=`
+  ${f(j+"whole-resort/README.md","76dd5a67".slice(0,8))}`;o("summary").innerHTML=`
   <div><b>${y.blocked}</b> blocked</div>
   <div><b>${y.untested}</b> untested</div>
   <div><b>${y.unknown}</b> unknown access</div>
