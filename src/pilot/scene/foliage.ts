@@ -866,9 +866,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const besideDoor = b.lane==="cervantes" && Math.abs(gc+.60)<.10 && ga> -1.8 && ga< -1.4;
     const restoreCorner=besideDoor ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols]) : undefined;
     // Keep the original draws, ground litter and obstacle pins. Fit
-    // narrow beds and the four west beds beside the second grille.
+    // narrow beds and the west beds against the recessed grilles.
     const byGrille = b.lane === "elena-north" && b.nx < 0 &&
-      b.s > 25 && b.s < 27;
+      b.s >= 19.6 && b.s < 30;
     const narrow = narrowBed(b);
     const before = byGrille || narrow ? {
       cores: cores.length, soil: mounds.length,
@@ -945,12 +945,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           }
         } else {
           // agave rosette: thick blue-grey blades fanning out from the soil
+          // Keep the rosettes in Miguel's first bay within the 1.25 m bed.
+          // Steepen the outer blades without shortening the upright tips.
+          const miguel = b.lane === "miguel-inner" && b.s < 9.5;
           const n = 16;
           for (let k = 0; k < n; k++) {
             const a = (k / n) * Math.PI * 2 + vr() * 0.3;
             const tilt = k < 5 ? range(vr, 0.15, 0.4) : range(vr, 0.6, 1.15);
             const col = new THREE.Color(range(vr, 0.17, 0.22), range(vr, 0.26, 0.32), range(vr, 0.22, 0.27));
-            place(bladeS, b.x, base + 0.16, b.z, -tilt, a, 0, range(vr, 0.75, 1.0), col);
+            place(bladeS, b.x, base + 0.16, b.z, miguel ? -tilt * .44 : -tilt, a, 0, range(vr, 0.75, 1.0), col);
           }
           obstacles.push({ x: b.x, z: b.z, r: 0.3 });
         }
@@ -1024,10 +1027,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           new THREE.Vector3(elena.ax,0,elena.az), new THREE.Vector3(0,1,0),
           new THREE.Vector3(elena.cx,0,elena.cz));
         const local = basis.clone().setPosition(b.x,0,b.z).invert();
-        const [x,z] = toWorld(elena,b.s,1.20);
+        // The first painted returns project to c=1.39–1.43.
+        const shallow = b.s < 25;
+        // Shorten the two end clusters away from the portal jambs.
+        const end = b.s < 20 ? -1 : b.s < 24 ? 1 : 0;
+        const [x,z] = toWorld(elena,b.s + end * .41,shallow ? 1.13 : 1.20);
         const fit = (depth: number) => basis.clone().setPosition(x,0,z)
-          .scale(new THREE.Vector3(1,1,depth)).multiply(local);
-        return { cover: fit(.40), fan: fit(.28) };
+          .scale(new THREE.Vector3(end ? .52 : shallow ? .82 : 1,1,depth)).multiply(local);
+        return { cover: fit(shallow ? .30 : .40), fan: fit(shallow ? .21 : .28) };
       })();
       for (const { batch, first } of before.batches)
         for (let j = first; j < batch.mats.length; j++)
