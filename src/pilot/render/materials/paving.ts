@@ -97,4 +97,68 @@ vec3 brokenStone(vec2 p, float fw, out float rough, out float h) {
   h=0.004*grain+tone*0.002-joint*0.006;
   return c;
 }
+
+// IMG_3170, 3169. The approach and the raised apron touch in mid-stone.
+// Use the same world coordinates on both. The private landing in 2207
+// has warmer stone and conspicuous pale bedding under the dining set.
+// Individual cuts, joint widths and mineral colours are estimates.
+vec3 gateStone(vec2 p, float fw, float patio, out float rough, out float h) {
+  float mid = 1.-smoothstep(.014,.044,fw);
+  float fine = 1.-smoothstep(.004,.014,fw);
+  vec2 grit = (vec2(vnoise2(p*59.),vnoise2(p*67.+1.8))-.5)*mid;
+  float sand = (vnoise2(p*146.)-.5)*fine;
+  vec2 warp = vec2(vnoise2(p*2.25),vnoise2(p*2.05+7.4))-.5;
+  vec2 chip = vec2(vnoise2(p*14.),vnoise2(p*18.+1.8))-.5;
+  vec2 q = (p + .183*warp + .024*chip + .008*grit)*vec2(2.04,2.74);
+
+  // Weighted centres give broad slabs and occasional narrow infill.
+  // Retain the centre of the nearest piece for a second oblique cut.
+  float first=10., second=10.;
+  vec2 id=vec2(0.), local=vec2(0.);
+  for (int j=-1;j<=1;j++) for (int i=-1;i<=1;i++) {
+    vec2 cell=floor(q)+vec2(float(i),float(j));
+    vec2 r=q-cell-.12-.76*hash22(cell);
+    float d=dot(r,r)-.24*hash21(cell+2.7);
+    if (d<first) {
+      second=first; first=d; local=r; id=cell;
+    } else second=min(second,d);
+  }
+  vec2 split=hash22(id+25.);
+  float angle=split.y*3.14159;
+  vec2 axis=vec2(cos(angle),sin(angle));
+  float cut=dot(local,axis)+.31*(split.x-.25);
+  float edge=.205*(second-first);
+  if (split.x<.53) {
+    edge=min(edge,.41*abs(cut));
+    if (cut>0.) id+=31.7;
+  }
+
+  // Grey, gritty repair mortar. A narrow dark separation survives on
+  // some edges, with a much paler chalky shoulder on the exposed face.
+  vec2 colour=hash22(id+5.3);
+  float weather=vnoise2(p*6.7);
+  float width=max(.004,.004+.021*weather+.012*chip.x+.009*grit.y);
+  float dist=edge-width;
+  float aa=.0015+.53*fw;
+  float mortar=(1.-smoothstep(-aa,aa,dist))*min(1.,2.*width/aa);
+  float gap=(1.-smoothstep(.0005,.003+aa,abs(dist)))*min(1.,.007/aa)
+           *smoothstep(.26,.61,colour.x+.42*chip.y+.30*grit.x);
+  float rim=1.-smoothstep(.002,.014+aa,abs(dist));
+  vec3 binder=mix(vec3(.435,.387,.355),vec3(.72,.64,.53),patio)
+             *(.88+.21*weather+.47*grit.x+.67*sand);
+
+  // Discontinuous sediment bands change direction from slab to slab.
+  vec2 bed=vec2(dot(p,axis),dot(p,vec2(-axis.y,axis.x)));
+  float cloud=fbm2(bed*vec2(3.2,10.)+.29*chip+id)-.47;
+  float band=abs(cloud+.065*grit.y+.036*sand-.09);
+  float vein=(1.-smoothstep(.006,.026+fw*3.,band))*mid;
+  float pore=smoothstep(.28,.46,-grit.x-.48*sand);
+  vec3 slab=mix(vec3(.445,.427,.426),vec3(.716,.525,.359),colour.y);
+  slab*=mix(.76,1.27,colour.x);
+  slab*=1.+.65*cloud+.20*grit.x+.40*sand-.31*pore-.28*vein+.12*rim;
+  rough=mix(.74+.13*colour.y+.09*pore,.95,mortar);
+  h=(.0027*cloud+.0008*grit.x+.00045*sand-.0009*pore-.0008*vein
+    -.0031*mortar-.0015*gap-.0007*rim)*(1.-smoothstep(.023,.062,fw));
+  return mix(slab,binder,mortar)*(1.-.53*gap);
+}
 `;

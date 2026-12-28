@@ -21,6 +21,41 @@ const grilleBays = [
   { centre: grilleStation, shift: 0 }
 ];
 
+// IMG_2201 and 2974. The troughs are on the west side only. The
+// plaster returns and lane centreline use slightly different axes.
+export const gateTroughs = [1.3, 2.2, 4.7, 5.6, 6.5, 7.4] as const;
+
+// IMG_2974 shows both gates open towards the lawn. The east leaf is
+// slightly further back against the vine. Estimated angles about the
+// existing hinge pins. Share the exact segment with the clearance test.
+export function gateLeaf(side:number) {
+  const angle=(side<0 ? 29 : 21)*Math.PI/180;
+  const hingeA=-.165, hingeC=side*(north.gateway.opening[1]-.022);
+  const da=Math.cos(angle), dc=-side*Math.sin(angle);
+  return {a:hingeA-.75*da,c:hingeC-.75*dc,da,dc};
+}
+
+/** Clearance from open leaves and west troughs in GATE metres. */
+export function atGateFrontage(a: number, c: number): boolean {
+  if (a < -1.116 || a > 8.96 || c < -1.56 || c > 1.57) return false;
+  const touches = (a0: number, a1: number, c0: number, c1: number) => {
+    const da = Math.max(a0-a, 0, a-a1);
+    const dc = Math.max(c0-c, 0, c-c1);
+    return da*da + dc*dc < .20*.20;
+  };
+  if (a < -.1) {
+    const {a:x,c:z,da,dc}=gateLeaf(c<0?-1:1);
+    const along=Math.max(0,Math.min(.75,(a-x)*da+(c-z)*dc));
+    return Math.hypot(a-x-along*da,c-z-along*dc)<.216;
+  }
+  // The registered east wall follows the lane, not the angled gate.
+  // Its positions and the NP1 planter stay on their existing guards.
+  if (c < 0) return false;
+  for (const t of gateTroughs)
+    if (touches(t-.4,t+.4,.79,1.36)) return true;
+  return false;
+}
+
 // IMG_2967, 2800 and 2197. North from the crossing along Elena, west
 // along Cervantes. The lane centrelines differ from square by 0.58°.
 const crossing = frameFrom(north.lane.to as P2,

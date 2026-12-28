@@ -2,7 +2,7 @@ import { northPatios, northPatioStone, northPatioY, westPatioY } from "./northPa
 import poolFronts from "../../../data/north_pool_frontages.json";
 import plainFronts from "../../../data/plain_fronts.json";
 import { addElenaRepairs } from "./elenaRepairs";
-import { addElenaGrilleClimber, addElenaLaneRepairs } from "./elenaLaneRepairs";
+import { addElenaGrilleClimber, addElenaLaneRepairs, gateLeaf, gateTroughs } from "./elenaLaneRepairs";
 import { fronts as gardenFronts } from "../areas/MP2/plan";
 import { balconyCut, frontOn } from "../areas/MP1/frontPlan";
 import { photographedFront } from "../areas/MP1/fronts";
@@ -1827,6 +1827,7 @@ export function buildArchitecture(M: Mats): Architecture {
     B.painted.quad([p00[0], 0, p00[1]], [p10[0], 0, p10[1]], [p10[0], WALK_FLOOR, p10[1]], [p00[0], 0.005, p00[1]]);
   }
   // east portal arch and the facade over it, west arch to the court
+  const paintedArches = new Set<THREE.BufferGeometry>();
   const archGeoms: THREE.BufferGeometry[] = [];
   archGeoms.push(archWall(W, -0.3, WALK_HW + 0.3, 0, top, WALK_HW - 0.05, 1.72, 0.3));
   archGeoms.push(archWall(W, wl - 0.3, WALK_HW + 0.3, WALK_FLOOR - 0.01, top, 1.15, WALK_FLOOR + 1.42, 0.32));
@@ -2356,8 +2357,9 @@ export function buildArchitecture(M: Mats): Architecture {
     const head = new THREE.Shape();
     head.moveTo(-hw - 0.16, 0);
     head.lineTo(-hw, 0);
-    head.lineTo(-hw, gateSpec.archSpring);
-    head.absellipse(0, gateSpec.archSpring, hw, gateSpec.archCrown - gateSpec.archSpring, Math.PI, 0, true, 0);
+    const lintel = gateSpec.archCrown+.033; // Leave full clearance below the iron header.
+    head.lineTo(-hw, lintel);
+    head.lineTo(hw, lintel);
     head.lineTo(hw, 0);
     head.lineTo(hw + 0.16, 0);
     head.lineTo(hw + 0.16, gateSpec.top - 0.13);
@@ -2366,25 +2368,56 @@ export function buildArchitecture(M: Mats): Architecture {
     gateHead.rotateY(Math.atan2(GATE.ax,GATE.az));
     const [gx,gz] = toWorld(GATE,-half,0);
     gateHead.translate(gx,0,gz);
+    // IMG_2974 and 3170. Continuous whitewash across the gate and
+    // both returns. The generic stucco adds a sill stain at .82 m
+    // where this wall has no window.
+    paintedArches.add(gateHead);
     archGeoms.push(gateHead);
-    // Curved overhanging coping with a narrow drip edge.
-    const lip = new THREE.Shape();
-    const topY = gateSpec.top - 0.13;
-    lip.moveTo(-0.98,topY-0.02);
-    lip.quadraticCurveTo(0,topY+0.27,0.98,topY-0.02);
-    lip.lineTo(0.98,topY+0.065);
-    lip.quadraticCurveTo(0,topY+0.355,-0.98,topY+0.065);
-    const cap = new THREE.ExtrudeGeometry(lip,{depth:0.42,bevelEnabled:false,curveSegments:24});
-    const [lx,lz] = toWorld(GATE,-0.21,0);
-    cap.rotateY(Math.atan2(GATE.ax,GATE.az)).translate(lx,0,lz);
-    archGeoms.push(cap);
-    // Flush burgundy inspection lids on the lawn side (IMG_3167).
-    for (const [a,c,size] of [[-1.75,0.28,0.38],[-2.15,0.28,0.38],[-2.9,-0.55,0.32]]) {
-      const r = size/2;
-      fbox(B.ironB,GATE,a-r,a+r,c-r,c+r,0,0.004);
-      fbox(B.rubber,GATE,a-r+0.011,a+r-0.011,c-r+0.011,c+r-0.011,0.004,0.007);
-      fbox(B.ironB,GATE,a-0.016,a+0.016,c-0.04,c+0.04,0.007,0.009);
+    // IMG_2974 and 3170. The white coping sweeps above a straight
+    // lintel. Nest the second step inside the existing roof outline.
+    const moulding = (w:number,d:number,drop:number,h:number) => {
+      const lip = new THREE.Shape();
+      const rise = .145*(w/.98)**2;
+      const y = gateSpec.top-.005-rise-drop;
+      lip.moveTo(-w,y);
+      lip.quadraticCurveTo(0,y+2*rise,w,y);
+      lip.lineTo(w,y+h);
+      lip.quadraticCurveTo(0,y+h+2*rise,-w,y+h);
+      const g = new THREE.ExtrudeGeometry(lip,{depth:2*d,bevelEnabled:false,curveSegments:24});
+      const [x,z] = toWorld(GATE,-d,0);
+      return g.rotateY(Math.atan2(GATE.ax,GATE.az)).translate(x,0,z);
+    };
+    const coping = mergeGeoms([moulding(.98,.21,0,.085), moulding(.94,.178,.059,.063)]);
+    paintedArches.add(coping);
+    archGeoms.push(coping);
+    fbox(B.ironB,GATE,-.141,.01,-hw,hw,gateSpec.archCrown,lintel+.002);
+    B.ironB.horizontal(rectRing(GATE,-.141,.01,-hw,hw),gateSpec.archCrown,false);
+    // IMG_3170, checked against IMG_2363. Two dark covers interrupt
+    // the east grass edge, with a short grate next to the nearer one.
+    // Estimated positions in GATE. Keep the old ground plane and the
+    // original iron batch. All metal sits within 5 mm of grade.
+    const lidSeed = B.ironB.seed;
+    for (const [a,c,rim,size] of [[-3.20,-.73,.018,.68],[-6.68,-.86,.043,.62]]) {
+      const r=size/2, inner=r-rim;
+      fbox(B.ironB,GATE,a-r,a+r,c-r,c+r,-.004,.002);
+      B.ironB.seed=-3170;
+      fbox(B.ironB,GATE,a-inner,a+inner,c-inner,c+inner,.002,.004);
+      B.ironB.seed=lidSeed;
+      for (const sign of [-1,1]) {
+        const u=a+sign*(inner-.045);
+        fbox(B.ironB,GATE,u-.018,u+.018,c-.006,c+.006,.004,.005);
+      }
     }
+    // The slots expose the dark seat, never the lawn under it.
+    fbox(B.ironB,GATE,-3.45,-3.19,-.39,-.15,-.004,.002);
+    B.ironB.seed=-3171;
+    for (const c of [-.39,-.164])
+      fbox(B.ironB,GATE,-3.45,-3.19,c,c+.014,.002,.005);
+    for (let j=0;j<9;j++) {
+      const u=-3.45+.03*j;
+      fbox(B.ironB,GATE,u,u+.02,-.376,-.164,.002,.005);
+    }
+    B.ironB.seed=lidSeed;
     // IMG_2974: pale notice left of the opening when facing the lawn.
     // Size and height are provisional from the 1.5 m opening. Only the
     // heading and blocks of print resolve, so leave the wording unspecified.
@@ -2404,57 +2437,59 @@ export function buildArchitecture(M: Mats): Architecture {
       }
       band(1.611,.169,.009);
     }
-    // IMG_3169 and the left edge of IMG_3170. A narrow private door
-    // sits under its own swept cap. The estimate keeps the registry
-    // corner and east wing intact. All relief projects towards the lawn.
-    {
-      const centre=lawnDoorCentre;
-      const front=(m:MeshBuilder,l:number,r:number,back:number,face:number,b:number,t:number)=>
-        fbox(m,GATE,-face,-back,centre+l,centre+r,b,t);
-      front(B.painted,-.503,.503,.146,.204,0,2.035);
-      front(B.ironB,-.405,.405,.201,.21,.025,1.967);
-      const previousFinish=B.timberDark.seed;
-      B.timberDark.seed=15;
-      front(B.timberDark,-.381,.381,.208,.231,.05,1.928);
-      for(const sign of [-1,1]){
-        const u=sign*.346;
-        front(B.timberDark,u-.034,u+.034,.227,.249,.05,1.93);
-        const jamb=sign*.447;
-        front(B.painted,jamb-.043,jamb+.043,.202,.276,0,2.012);
-      }
-      for(const [bottom,top] of [[.05,.149],[.699,.788],[1.826,1.93]])
-        front(B.timberDark,-.313,.313,.228,.249,bottom,top);
-      B.timberDark.seed=previousFinish;
-      front(B.terra,-.429,.429,.188,.359,.004,.041);
-      front(B.ironB,-.344,-.309,.244,.257,.883,1.014);
-      const [x,z]=toWorld(GATE,-.278,centre-.327);
-      IRON_SMOOTH.push(new THREE.SphereGeometry(.031,10,8).translate(x,.969,z));
-      // Exposed upper curve has two nested white plaster courses.
-      for (const [w,depth,base,h] of [[.523,.309,2.006,.076],[.556,.342,2.081,.047]]) {
-        const band=new THREE.Shape();
-        band.moveTo(-w,base);
-        band.quadraticCurveTo(0,base+.154,w,base);
-        band.lineTo(w,base+h);
-        band.quadraticCurveTo(0,base+h+.154,-w,base+h);
-        band.closePath();
-        const g=new THREE.ExtrudeGeometry(band,{depth:depth+.164,bevelEnabled:false,curveSegments:18});
-        const [u,v]=toWorld(GATE,-depth,centre);
-        g.rotateY(Math.atan2(GATE.ax,GATE.az)).translate(u,0,v);
-        archGeoms.push(g);
-      }
-      front(B.painted,-.452,.452,.152,.24,1.97,2.084);
-    }
     for (const point of gateSpec.points) {
       const edge = toLocal(GATE,point[0],point[1])[1], side = Math.sign(edge);
       const box: Box6 = (m,a,b,c,d,y,h) => fbox(m,GATE,a,b,Math.min(c*side,d*side),Math.max(c*side,d*side),y,h);
-      box(B.stucco,-half,half,hw+0.15,Math.abs(edge),0,gateSpec.height);
+      box(B.painted,-half,half,hw+0.16,Math.abs(edge),0,gateSpec.height);
       box(B.painted,-half-0.025,half+0.025,hw+0.14,Math.abs(edge),1.99,2.06);
-      for (let i=0;i<=8;i++) {
-        const u = -0.9 + 0.091*i, r = i === 0 || i === 8 ? 0.018 : 0.009;
-        box(B.ironG,u-r,u+r,hw-0.044,hw-0.016,0.045,1.99);
+      for (const a of [-half-.025,half])
+        B.painted.horizontal(rectRing(GATE,a,a+.025,side*(hw+.14),edge),1.99,false);
+      // IMG_2974 shows both leaves open. Use the closed half in the
+      // reverse view IMG_3170 for bar count, rail spacing and roundels.
+      // The pitch and shallow swing into the lawn remain provisional.
+      const swing=gateLeaf(side);
+      const origin = toWorld(GATE,swing.a,swing.c);
+      const leaf = frameFrom(origin,[swing.da*GATE.ax+swing.dc*GATE.cx,swing.da*GATE.az+swing.dc*GATE.cz]);
+      const rail = (lo:number,hi:number,r:number,y:number,h:number) => {
+        fbox(B.ironB,leaf,lo,hi,-r,r,y,h);
+        B.ironB.horizontal(rectRing(leaf,lo,hi,-r,r),y,false);
+      };
+      const pitch = .72/6, mid = 1.085;
+      rail(0,.75,.014,.045,.076);
+      rail(0,.75,.014,2.094,2.125);
+      for (const a of [.015,.735]) rail(a-.014,a+.014,.015,.073,2.097);
+      for (const y of [mid-.335,mid+.335]) rail(.026,.724,.009,y-.006,y+.006);
+      for (let i=1;i<=5;i++) {
+        const a = .015+pitch*i;
+        if (i===1 || i===5) {
+          rail(a-.007,a+.007,.0055,.074,mid-.041);
+          rail(a-.007,a+.007,.0055,mid+.041,2.096);
+          const [x,z] = toWorld(leaf,a,0);
+          IRON_SMOOTH.push(new THREE.TorusGeometry(.041,.007,6,16)
+            .rotateY(-Math.atan2(leaf.az,leaf.ax)).translate(x,mid,z));
+        } else rail(a-.006,a+.006,.005,.074,2.096);
       }
-      for (const y of [0.045,0.26,1.01,1.78,1.96]) box(B.ironG,-0.92,-0.15,hw-0.05,hw,y,y+0.032);
-      for (const y of [0.23,1.54]) box(B.ironB,-0.22,-0.1,hw-0.06,hw+0.04,y,y+0.07);
+      // IMG_3170. The diamond curls back on itself against each
+      // neighbouring bar, with smaller paired scrolls at both tips.
+      for (const x of [-1,1]) for (const y of [-1,1]) {
+        const scroll = (profile:number[][]) => {
+          const path = profile.map(([u,v])=>{
+            const [px,pz] = toWorld(leaf,.375+x*u,0);
+            return new THREE.Vector3(px,mid+y*v,pz);
+          });
+          IRON_SMOOTH.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path),20,.0045,5,false));
+        };
+        scroll([[0,.247],[.062,.155],[.114,.071],[.103,.024],[.055,.004],
+          [.012,.034],[.03,.073],[.06,.063],[.05,.045]]);
+        scroll([[.032,.253],[.04,.242],[.025,.233],[.008,.249],[.016,.274],
+          [.043,.301],[.03,.325],[.012,.314],[.021,.302]]);
+      }
+      for (const y of [-1,1]) rail(.363,.387,.009,mid+y*.244-.017,mid+y*.244+.017);
+      box(B.ironB,-.14,-.101,hw-.026,hw+.002,0,gateSpec.archCrown+.003);
+      for(const y of [.23,1.54]) {
+        box(B.ironB,-.22,-.112,hw-.037,hw+.04,y,y+.07);
+        B.ironB.horizontal(rectRing(GATE,-.22,-.112,side*(hw-.037),side*(hw+.04)),y,false);
+      }
       const [x,z] = toWorld(GATE,0.16,side*1.01);
       const [ex,ez] = toWorld(GATE,0.16,side*2.38);
       climbers.push({p:[x,z],q:[ex,ez],n:[-GATE.ax,-GATE.az],top:2.42,base:1.65});
@@ -2511,25 +2546,99 @@ export function buildArchitecture(M: Mats): Architecture {
         continue;
       }
 
-      const wall = 1.36, u = 2.55, w = 1.62;
-      box(B.painted,0.13,8.75,wall,wall+0.18,0,2.78);
-      box(B.painted,0.13,8.75,wall-0.025,wall+0.205,1.87,1.94);
-      box(B.timberDark,u,u+w,wall-0.03,wall,0.62,2.02);
-      for(let j=0;j<28;j++) box(B.timber,u,u+w,wall-0.045,wall-0.03,0.63+j*0.049,0.67+j*0.049);
-      box(B.painted,u-0.065,u+w+0.065,wall-0.22,wall,0.51,0.6);
-      box(B.terra,u-0.08,u+w+0.08,wall-0.24,wall,0.6,0.635);
-      for(let j=0;j<=12;j++){
-        const a = u+w*j/12;
-        box(B.ironG,a-0.011,a+0.011,wall-0.212,wall-0.19,0.63,2.07);
+      // The second, taller bay is the data-backed shoulder grille in
+      // addElenaLaneRepairs. Keep the pilot's shorter window here.
+      const wall = 1.36;
+      box(B.painted,.13,8.75,wall,wall+.18,0,2.78);
+      box(B.painted,.13,8.75,wall-.025,wall+.205,1.87,1.94);
+      for (const lip of [wall-.025,wall+.18])
+        B.painted.horizontal(rectRing(GATE,.13,8.75,lip,lip+.025),1.87,false);
+      {
+        const u=2.55, head=2.02;
+        const w = 1.62, end = u+w;
+        const underside = (m:MeshBuilder,l:number,r:number,front:number,back:number,y:number) =>
+          m.horizontal(rectRing(GATE,l,r,front,back),y,false);
+        box(B.timberDark,u,end,wall-.03,wall,.62,head);
+        const rows = Math.round((head-.65)/.049);
+        const pitch = (head-.65)/rows;
+        for (let j=0;j<rows;j++) {
+          const y = .635+j*pitch;
+          box(B.timber,u,end,wall-.045,wall-.03,y,y+pitch-.009);
+          underside(B.timber,u,end,wall-.045,wall-.03,y);
+        }
+        const left = u-.065, right = end+.065;
+        box(B.painted,left,right,wall-.22,wall,.51,.60);
+        box(B.terra,u-.08,end+.08,wall-.24,wall,.60,.635);
+        underside(B.painted,left,right,wall-.22,wall,.51);
+        underside(B.terra,left,right,wall-.24,wall-.22,.60);
+        for (const [lo,hi] of [[u-.08,left],[right,end+.08]])
+          underside(B.terra,lo,hi,wall-.24,wall,.60);
+
+        // Paired light cross rails and thin pickets return into both
+        // cheeks. The estimated depth stays behind the planter lip.
+        const bars = 12, radius = .011;
+        const iron = B.ironG;
+        const top = head+.05;
+        for(let j=0;j<=bars;j++){
+          const a = u+w*j/bars;
+          box(iron,a-radius,a+radius,wall-.212,wall-.19,.63,top);
+        }
+        const levels = [.7,1.46,2.04];
+        const thickness = .028;
+        for (const y of levels) {
+          box(iron,u,end,wall-.22,wall-.185,y,y+thickness);
+          underside(iron,u,end,wall-.22,wall-.185,y);
+          for (const a of [u,end]) {
+            box(iron,a-.01,a+.01,wall-.185,wall,y,y+thickness);
+            underside(iron,a-.01,a+.01,wall-.185,wall,y);
+          }
+        }
       }
-      for(const y of [0.7,1.46,2.04]) {
-        box(B.ironG,u,u+w,wall-0.22,wall-0.18,y,y+0.028);
-        for(const a of [u,u+w]) box(B.ironG,a-0.012,a+0.012,wall-0.2,wall,y,y+0.028);
-      }
-      for(const a of [1.3,2.2,4.7,5.6,6.5,7.4]) {
+      for(const a of gateTroughs) {
         box(B.painted,a-0.4,a+0.4,0.79,wall,0,0.31);
         box(B.coir,a-0.36,a+0.36,0.84,wall-0.05,0.31,0.32);
       }
+    }
+    // IMG_3169 and the left edge of IMG_3170. A narrow private door
+    // sits under its own swept cap. The estimate keeps the registry
+    // corner and east wing intact. All relief projects towards the lawn.
+    {
+      const centre=lawnDoorCentre;
+      const front=(m:MeshBuilder,l:number,r:number,back:number,face:number,b:number,t:number)=>
+        fbox(m,GATE,-face,-back,centre+l,centre+r,b,t);
+      front(B.painted,-.503,.503,.146,.204,0,2.035);
+      front(B.ironB,-.405,.405,.201,.21,.025,1.967);
+      const previousFinish=B.timberDark.seed;
+      B.timberDark.seed=15;
+      front(B.timberDark,-.381,.381,.208,.231,.05,1.928);
+      for(const sign of [-1,1]){
+        const u=sign*.346;
+        front(B.timberDark,u-.034,u+.034,.227,.249,.05,1.93);
+        const jamb=sign*.447;
+        front(B.painted,jamb-.043,jamb+.043,.202,.276,0,2.012);
+      }
+      for(const [bottom,top] of [[.05,.149],[.699,.788],[1.826,1.93]])
+        front(B.timberDark,-.313,.313,.228,.249,bottom,top);
+      B.timberDark.seed=previousFinish;
+      front(B.terra,-.429,.429,.188,.359,.004,.041);
+      front(B.ironB,-.344,-.309,.244,.257,.883,1.014);
+      const [x,z]=toWorld(GATE,-.278,centre-.327);
+      IRON_SMOOTH.push(new THREE.SphereGeometry(.031,10,8).translate(x,.969,z));
+      // Exposed upper curve has two nested white plaster courses.
+      for (const [w,depth,base,h] of [[.523,.309,2.006,.076],[.556,.342,2.081,.047]]) {
+        const band=new THREE.Shape();
+        band.moveTo(-w,base);
+        band.quadraticCurveTo(0,base+.154,w,base);
+        band.lineTo(w,base+h);
+        band.quadraticCurveTo(0,base+h+.154,-w,base+h);
+        band.closePath();
+        const g=new THREE.ExtrudeGeometry(band,{depth:depth+.164,bevelEnabled:false,curveSegments:18});
+        const [u,v]=toWorld(GATE,-depth,centre);
+        g.rotateY(Math.atan2(GATE.ax,GATE.az)).translate(u,0,v);
+        paintedArches.add(g);
+        archGeoms.push(g);
+      }
+      front(B.painted,-.452,.452,.152,.24,1.97,2.084);
     }
     // Street corner from lane_walls and elena_north_corner_details.
     const corner = walls.walls.find(w => w.id === "elena-north-corner-patio-wall")!;
@@ -3208,7 +3317,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn) {
   add(B.hose, M.hose, true, "hose");
   add(B.rubber, M.rubber, false, "rubber");
   for (const [index, g] of archGeoms.entries()) {
-    const m = new THREE.Mesh(g, index < 2 ? M.painted : M.stucco);
+    const m = new THREE.Mesh(g, index < 2 || paintedArches.has(g) ? M.painted : M.stucco);
     m.castShadow = true;
     m.receiveShadow = true;
     group.add(m);

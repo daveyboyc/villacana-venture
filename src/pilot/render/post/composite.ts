@@ -8,6 +8,7 @@ const MERGE_FRAG = /* glsl */ `
 uniform sampler2D tDepth; uniform vec2 uShaftRes; uniform float uNear; uniform float uFar;
 uniform sampler2D tColor; uniform sampler2D tG; uniform sampler2D tAO; uniform sampler2D tShaft; uniform sampler2D tSSR;
 uniform float uAO; uniform float uShaft; uniform float uSSR;
+uniform mat4 uClipToCourt; uniform bool uLocalDaylight;
 uniform vec4 uHazeCol; uniform vec2 uGRes;
 varying vec2 vUv;
 ${POST_COMMON}
@@ -32,9 +33,10 @@ void main(){
     float mirror = 1.0 - smoothstep(0.03, 0.09, r);
     c += s.rgb * s.a * mix(0.55, 0.12, smoothstep(0.1, 0.45, r)) * (F * 4.0) * uSSR * (1.0 + 2.6 * mirror);
   }
+  float dep = 1.0;
+  if (uShaft > 0.0 || uHazeCol.a > 0.0 || uLocalDaylight) dep = texture2D(tDepth, vUv).r;
   if (uShaft > 0.0) {
     // joint-bilateral upsample of the low-res beams: taps at a different depth from this pixel are rejected
-    float dep = texture2D(tDepth, vUv).r;
     float z = dep >= 0.99999 ? 1000.0 : -perspectiveDepthToViewZ(dep, uNear, uFar);
     vec2 st = vUv * uShaftRes - 0.5;
     vec2 b0 = floor(st);
@@ -62,8 +64,7 @@ void main(){
   }
   // warm golden aerial perspective toward the distant backdrop (open golden-hour views only)
   if (uHazeCol.a > 0.0 && isSky < 0.5) {
-    float dep2 = texture2D(tDepth, vUv).r;
-    float z2 = -perspectiveDepthToViewZ(dep2, uNear, uFar);
+    float z2 = -perspectiveDepthToViewZ(dep, uNear, uFar);
     float hz = (1.0 - exp(-max(z2 - 10.0, 0.0) * uHazeCol.a)) * 0.6;
     c = mix(c, uHazeCol.rgb, hz);
   }
@@ -71,7 +72,29 @@ void main(){
   // smeared by the bloom pyramid into a stray white glowing disc
   if (!(dot(c, vec3(1.0)) < 3.0e4) || any(isnan(c))) c = vec3(0.0);
   c = max(c, vec3(0.0));
-  gl_FragColor = vec4(c, 1.0);
+  // IMG_2196 / 2286 / 2540. Anchor the provisional daylight footprint to
+  // actual surfaces. Carry it in spare alpha, leaving metered HDR untouched.
+  float weight = 1.0;
+  if (uLocalDaylight) {
+    weight = 0.0;
+    if (isSky < 0.5 && dep > 0.0 && dep < 0.99999) {
+      vec4 h = uClipToCourt * vec4(vUv * 2.0 - 1.0, dep * 2.0 - 1.0, 1.0);
+      if (h.w > 1e-6) {
+        // In the ramp frame the opening reaches the sign wall (+6.8 m)
+        // and the recessed garden facade (+8.6 m across). Keep the
+        // original shoulder on the approach and round the far corners.
+        vec3 site = h.xyz / h.w;
+        vec2 ramp = vec2(-0.85866534, 0.51253667);
+        vec2 lane = vec2(dot(site.xz, ramp), dot(site.xz, vec2(-ramp.y, ramp.x)));
+        // Above the west lawn the sun also reaches the set-back upper
+        // storey, while the lane behind the plaques stays shaded at grade.
+        float west = smoothstep(0.85, 3.25, site.y) * (1.0 - smoothstep(0.5, 4.5, lane.y));
+        vec2 nearest = clamp(lane, vec2(0.0, -2.2), vec2(3.9 + 4.9 * west, 5.65));
+        weight = 1.0 - smoothstep(3.1, 7.0, length(lane - nearest));
+      }
+    }
+  }
+  gl_FragColor = vec4(c, weight);
 }`;
 
 const COMP_FRAG = /* glsl */ `
@@ -135,7 +158,8 @@ void main(){
   float e = meter * exp2(uEV);
   if (uAutoExp < 0.5) e = exp2(uEV) * 1.0;
   // no lateral colour: chromatic fringing put red/orange edges on the lantern irons and the arch, so it is off
-  vec3 raw = texture2D(tHdr, uv).rgb;
+  vec4 hdr = texture2D(tHdr, uv);
+  vec3 raw = hdr.rgb;
   vec3 blm = texture2D(tBloom, uv).rgb * BLOOM_NORM * e;
   vec3 col = raw * e + blm * uBloomAmt;
   // sharpen on luminance (CAS-like)
@@ -207,15 +231,18 @@ void main(){
   }
   // optical vignette: smooth cos^4-like falloff, no hard housing edge
   float vr = r2 * 1.35;
-  float fall = mix(1.0, 1.0 / ((1.0 + vr * 0.55) * (1.0 + vr * 0.55)), 0.6 * uBodycam);
+  float fall = mix(1.0, 1.0 / ((1.0 + vr * 0.55) * (1.0 + vr * 0.55)), 0.15 * uBodycam);
   // In the open court apply lens falloff to light, before the film
   // shoulder. Keep dark timber and contact shadows off the daylight lift.
-  if (uCourt > 0.0) {
+  // Provisional clear midday sky exposure is constant along the walk.
+  // Never infer the sky's brightness from the eye or a far-plane position.
+  float court = uCourt * mix(clamp(hdr.a, 0.0, 1.0), 0.82, skyW);
+  if (court > 0.0) {
     // Use the meter before the exposure slider, sharpening or bloom.
     // A narrow linear ramp exaggerates wear on clay and stone. Blend
     // over several exposure stops to retain variation within each tile.
     float sunlit = smoothstep(-6.35, -2.6, log2(max(luma(raw) * meter, 1e-5)));
-    col *= mix(1.0, fall, uCourt) * exp2(1.55 * uCourt * sunlit);
+    col *= mix(1.0, fall, court) * exp2(1.55 * court * sunlit);
   }
   // white balance cooled at the low end to keep the amber of the sun
   float lm = luma(col);
@@ -239,7 +266,7 @@ void main(){
     mapped = mix(mapped, sk, skyW);
   }
   vec3 outc = oetf(clamp(mapped, 0.0, 1.0));
-  outc *= mix(fall, 1.0, uCourt);
+  outc *= mix(fall, 1.0, court);
   // grain, animated; dither
   float gn = ign(gl_FragCoord.xy + floor(uTime * 24.0) * 11.3) - 0.5;
   outc += gn * uGrain * (0.35 + 0.65 * (1.0 - lm / (lm + 0.5)));
@@ -291,6 +318,8 @@ export class CompositePass {
       tShaft: { value: null },
       tSSR: { value: null },
       tDepth: { value: null },
+      uLocalDaylight: { value: false },
+      uClipToCourt: { value: new THREE.Matrix4() },
       uShaftRes: { value: new THREE.Vector2(1, 1) },
       uNear: { value: 0.05 },
       uFar: { value: 400 },
@@ -339,9 +368,14 @@ export class CompositePass {
     this.merge.uniforms.uHazeCol.value.set(r, g, b, density);
   }
 
-  mergeInputs(r: THREE.WebGLRenderer, c: THREE.Texture, g: THREE.Texture, ao: THREE.Texture | null, shaft: THREE.Texture | null, ssr: THREE.Texture | null, depth?: THREE.Texture, cam?: THREE.PerspectiveCamera, shaftRes?: THREE.Vector2): void {
+  mergeInputs(r: THREE.WebGLRenderer, c: THREE.Texture, g: THREE.Texture, ao: THREE.Texture | null, shaft: THREE.Texture | null, ssr: THREE.Texture | null, depth?: THREE.Texture, cam?: THREE.PerspectiveCamera, shaftRes?: THREE.Vector2, court = false): void {
     const u = this.merge.uniforms;
     u.tDepth.value = depth ?? null;
+    u.uLocalDaylight.value = !!(court && depth && cam?.isPerspectiveCamera && !(cam instanceof THREE.ArrayCamera) && !r.xr.isPresenting);
+    if (cam && u.uLocalDaylight.value) {
+      // Translate before uploading so the reconstruction stays close to zero.
+      u.uClipToCourt.value.makeTranslation(151.8, 0, -58.4).multiply(cam.matrixWorld).multiply(cam.projectionMatrixInverse);
+    }
     if (cam) {
       u.uNear.value = cam.near;
       u.uFar.value = cam.far;
@@ -363,7 +397,7 @@ export class CompositePass {
     hdr: THREE.Texture,
     bloom: THREE.Texture,
     exposure: THREE.Texture,
-    o: { glare?: THREE.Vector3; gbuf: THREE.Texture; court: number; ev: number; bodycam: number; sharp: number; grain: number; time: number; tone: number; auto: boolean; sunUV: THREE.Vector3; sunCol: THREE.Color; flare: number },
+    o: { glare?: THREE.Vector3; gbuf: THREE.Texture; court: boolean; ev: number; bodycam: number; sharp: number; grain: number; time: number; tone: number; auto: boolean; sunUV: THREE.Vector3; sunCol: THREE.Color; flare: number },
   ): void {
     const u = this.comp.uniforms;
     u.uSunUV.value.copy(o.sunUV);
@@ -375,7 +409,8 @@ export class CompositePass {
     u.tBloom.value = bloom;
     u.tExp.value = exposure;
     u.tG.value = o.gbuf;
-    u.uCourt.value = o.court;
+    // External HDR accumulators need not preserve the merge alpha channel.
+    u.uCourt.value = o.court && hdr === this.merged.texture && this.merge.uniforms.uLocalDaylight.value ? 1 : 0;
     u.uEV.value = o.ev;
     u.uBodycam.value = o.bodycam;
     u.uSharp.value = o.sharp;
