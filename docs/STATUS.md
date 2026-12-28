@@ -15,6 +15,8 @@ The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brin
 
 The [entrance step comparison](reviews/north-pool-step-edges/README.md) records the NP6 stone edge repair and independent portrait angle for #602.
 
+The [North Pool foliage review](reviews/north-mobile-607/README.md) tracks Performance rendering and the [#608 checkpoint](https://github.com/daveyboyc/villacana-venture/pull/608).
+
 ## Whole-resort coverage
 
 [Tracker #549](https://github.com/daveyboyc/villacana-venture/issues/549) · [PRD](resort-coverage/PRD.md) · [Queue](resort-coverage/BACKLOG.md). These are read-only audits. No area has been certified by the tools alone.
