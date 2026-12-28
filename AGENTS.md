@@ -2,6 +2,8 @@
 
 Taking over from another agent? [Start here](docs/START_HERE.md) for setup, the Afterlight code map and the restart checklist.
 
+Resume from the [existing PR checkpoint](docs/resort-coverage/WORKFLOW.md#resumable-checkpoint) before claiming new work. Every agent ends its job with the [completion report](docs/WORKFLOW.md#agent-completion-report) covering TLDR, evidence, next action and possible workflow lesson.
+
 ## Current focus · whole-resort coverage (Dave, 27 December 2026)
 
 Follow the [whole-resort PRD](docs/resort-coverage/PRD.md), [issue order](docs/resort-coverage/BACKLOG.md) and [worktree guide](docs/resort-coverage/WORKFLOW.md).

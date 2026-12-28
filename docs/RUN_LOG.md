@@ -47,6 +47,14 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Coordinator handover
+
+- **TLDR** · #596 updates the startup prompt, PR checkpoint and agent completion format for #549. Documentation only.
+- **Evidence** · The prior prompt omitted the #568 construction dependency and its branch filter missed coverage branches. [Independent review](reviews/restart-596/README.md) approved recovery. Desktop and emulated touch reached H1. The capture retained desktop dimensions. Local layout timed out waiting for a pin during concurrent rendering. See #596 for retries and final gates.
+- **Next** · Coordinator checks the current queue and existing checkpoints before assigning any issue.
+- **Possible lesson** · Try a fresh mobile browser context and check image dimensions against the requested viewport before accepting portrait evidence.
+- **Trial** · An independent reviewer recovered the exact #596 head from its draft in a detached checkout. Check the issue comments too when the PR already merged. #451 records the deployed version and open phone checks there.
+
 ### 28 December 2026 · South pool
 
 - **Audit** — [#592](https://github.com/daveyboyc/villacana-venture/pull/592) includes [the #563 inventory and repair proposals](coverage/areas/south-pool/README.md). The pool is missing from the Jorge approach until the next area loads. The crossing works in both directions with a change in ground height.

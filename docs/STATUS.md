@@ -2,7 +2,8 @@
 
 Kept by the coordinator ([WORKFLOW.md](WORKFLOW.md)). Area progress is in the table in [ELENA_STANDARD.md](ELENA_STANDARD.md).
 See the [Codex handover](START_HERE.md) for the restart checklist and active patrol coverage.
-Updated 27 December 2026. The coordinator is not scheduled yet.
+Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
+Updated 28 December 2026. The coordinator is not scheduled yet.
 
 ## North Pool and Calle Elena · #451
 
