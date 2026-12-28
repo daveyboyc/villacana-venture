@@ -81,6 +81,8 @@ Thus 16/16 placed segment directions succeeded locally. Four candidate direction
 
 The golden pass preserves the main openings, sill and gate silhouettes. [H11 at golden hour](images/H11-golden.jpg) is strongly backlit. The steps and lawn lose contrast compared with midday. Keep the darker approach as a lighting control.
 
+**Touch emulation.** Chromium at 840 × 480, performance, midday, H1. The real thumbstick received forward and reverse touch events. The 20-frame trace in `views.touch` records frame, player X/Z, ground and camera XYZ. From (−155.330, 38.820) at +0.133 m the player reached (−156.337, 39.395) at +0.400 m, then returned within 1 cm at +0.133 m without a reset. No page or HTTP errors recorded. The four unavailable entries are notes 3 and 4 in both lights. The first partial check lacked this trace. The final saved check passed.
+
 ## Repair proposals for #568
 
 Order by confirmed public impact after reconciliation. Each reservation is for a future separate issue. Resolve shared ownership first, preserve alternate entrances, keep failed positions visible and revert the scoped source and regenerated data together if a control regresses. Rerun D, the same two lights, Layout, Details, continuous out-and-back and boundary controls after each. Require independent desktop and touch review beside local photos. A survey request cannot grant access or measured placement.
