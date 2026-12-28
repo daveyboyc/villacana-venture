@@ -32,7 +32,18 @@ Start Vite on 127.0.0.1 port 4564. Use the [combined report instructions](../../
 export PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium
 export NORTH_OUTPUT="$(mktemp -d)"
 python3 docs/coverage/areas/north-pool/inventory.py "$NORTH_OUTPUT"
+node docs/coverage/areas/north-pool/audit.cjs --preflight
 node docs/coverage/areas/north-pool/audit.cjs
 ~~~
 
 Review the resulting images, actual camera positions and path samples before replacing any evidence. No scene, calibration, exclusion, test threshold or approval was changed.
+
+## Combined report and travel
+
+D rejected the capture on `39e6ade3` from `4c5d650c`. The current manifest did not recognise the new Base inventory and both walk and view evidence are stale. The attached `inventory.json` preserves the invalid D output in `combinedReport` for investigation only. Re-run after #594 before submitting any decision. The preliminary list contains 2,019 rows, including 88 authored records, 120 features, 1,810 components and one destination. Access for `walk:pool-surround:north` remains unknown. There are no D edge rows for this area. This is a limitation of the catalogue. None of these counts qualifies as an approved coverage fraction.
+
+[Travel samples](traces.json) use the actual `Player` and `buildWorld` in Chromium with performance quality. The preflight runs those modules directly, separate from the rendered page. The player starts each circuit once, walks to each target within 0.11 m, then retraces the route without teleporting. Samples give x, z, ground in metres.
+
+- The deck and lawn circuit from H8 completed all 26 legs including return. The straight southern line from (−173, 25.5) to (−180, 25.5) stalled near (−174.75, 25.5). The reverse also stopped. The successful path bends via (−174, 26.1) and (−177.55, 25.41). Do not clear the obstruction based on the straight line alone.
+- The approach from H6 through H10 to the lawn, west deck, north side and back completed all 34 legs. The water control towards (−176.66, 20.09) stopped at (−182.47, 24.16) and allowed retreat. The four boundary rays stopped and returned. These rays test constrained movement and do not assign private status.
+- Object lookup in the live scene graph found `np-shower-north-e` and `np-shower-north-w`. The east ID was absent, consistent with the explicit filter in the renderer.

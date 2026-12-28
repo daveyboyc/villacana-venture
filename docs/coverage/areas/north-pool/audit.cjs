@@ -76,11 +76,30 @@ async function travel(page) {
         stall=Math.hypot(player.x-x,player.z-z)<.001?stall+1:0
       }
     }
-    return routes.map(([id,a,b])=>{
+    const routeRuns=routes.map(([id,a,b])=>{
       const forward=run(a,b)
       const back=forward.samples&&run(b,a,true)
       return {id,a,b,forward,back,reverse:run(b,a)}
     })
+    function circuit(points){
+      const legs=[]
+      for(let i=1;i<points.length;i++){
+        const check=run(points[i-1],points[i],i>1)
+        legs.push(check)
+        if(check.status!=='reached')break
+      }
+      return {points,legs}
+    }
+    // Try the outer lawn around the southern edge. No teleport at joins.
+    const perimeter=[...ring.slice(0,8),[-174,26.1],[-176.65,26.1],[-177.55,25.41],[-179.25,25.45],[-180,25.75],...ring.slice(9)]
+    const through=[...gate,ring[5],...perimeter.slice(6),...ring.slice(1,5)]
+    const both=path=>circuit([...path,...path.slice(0,-1).reverse()])
+    const fixtures={}
+    for(const name of ['np-shower-north-e','np-shower-north-w','np-shower-east']){
+      const item=world.group.getObjectByName(name)
+      fixtures[name]=item?item.position.toArray():null
+    }
+    return {routeRuns,fixtures,perimeter:both(perimeter),approach:both(through)}
   })
   return result
 }
@@ -153,9 +172,23 @@ async function main(){
   if(!process.env.NORTH_OUTPUT) throw Error('Set NORTH_OUTPUT to a scratch directory')
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE})
   try{
+    if(process.argv.includes('--preflight')){
+      const page=await browser.newPage()
+      await page.route('**/np-test',r=>r.fulfill({contentType:'text/html',body:'<!doctype html>'}))
+      await page.goto(url+'/np-test')
+      await page.evaluate(async()=>{
+        const {Scene}=await import('/node_modules/three/build/three.module.js')
+        const {buildWorld}=await import('/src/pilot/scene/world.ts')
+        const {PRESETS}=await import('/src/pilot/config.ts')
+        const {Player}=await import('/src/pilot/camera/player.ts')
+        const world=await buildWorld(new Scene(),()=>{},PRESETS.performance)
+        window.__pilot={world,player:new Player({walkable:(x,z)=>world.walkable(x,z),groundY:(x,z)=>world.groundY(x,z),slide:(x,z)=>world.slide?.(x,z)})}
+      })
+      return write('traces',{version:1,preflight:await travel(page)})
+    }
     if(process.argv.includes('--base'))return await base(browser)
     const result={version:1,browser:browser.version(),desktop,dpr:1,errors,views:[]}
-    const traces={version:1,errors}
+    const traces={version:1,errors,preflight:JSON.parse(fs.readFileSync(path.join(root,'traces.json'))).preflight}
     for(const device of ['desktop','touch']){
       const page=await auditPage(browser,device==='touch',errors)
       await page.goto(url+'/afterlight?cam=H8&q=performance&t=midday')
