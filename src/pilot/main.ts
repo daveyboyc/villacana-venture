@@ -260,7 +260,12 @@ async function boot(): Promise<void> {
       pipeline.glareAmt = h.glare[2];
     }
     const img = $<HTMLImageElement>("compare");
-    img.src = "photos-ref/" + h.photo + ".jpg";
+    // P2M is a diagnostic deck pose. IMG_2764 was taken from the lawn.
+    const overlay = $<HTMLInputElement>("t-compare");
+    overlay.disabled = h.id === "P2M";
+    overlay.parentElement!.hidden = overlay.disabled;
+    img.hidden = overlay.disabled || !overlay.checked;
+    if (!overlay.disabled) img.src = "photos-ref/" + h.photo + ".jpg";
   };
   goHero(hero ?? start(), !!hero);
   // Arriving from Base at a particular spot: stand there if this scene has ground there, else stay at the view.

@@ -90,7 +90,7 @@ export const coastViews: HeroCam[] = [
     yaw: 273,
     pitch: -12,
     fov: 72,
-    note: "Isolated deck check · approaches unverified",
+    note: "Isolated deck check · approaches unverified · lawn photo for context only",
   },
   ...beachViews,
   ...southViews,
