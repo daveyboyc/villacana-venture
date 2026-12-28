@@ -81850,6 +81850,38 @@
    "why": "This row has only been photographed from 45 m away through the pool fence."
   },
   {
+   "id": "photo-request:silvia-patricia-corners",
+   "kind": "photo-request",
+   "label": "From the Middle Pool side of Silvia at Patricia, photograph along Patricia towards the other Silvia turn. Repeat from that turn looking back. Overlap the paving edges, concrete and red covers, wall returns and doorways. Include the 2–20 and 22–44 plaques and their steps or ramps in connecting views, plus one measured tile width.",
+   "area": "seaward-lanes",
+   "state": "open",
+   "at": [
+    -110.64,
+    129.76
+   ],
+   "look": [
+    -114.93,
+    132.39
+   ],
+   "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. The ramp in IMG_2669 ends at a gate."
+  },
+  {
+   "id": "photo-request:silvia-south-fork",
+   "kind": "photo-request",
+   "label": "From the south turn off Patricia, take overlapping views along Silvia towards Jorge and back. At the green mesh and oleander fork show both arms, paving edges, steps, gateposts and both leaves of any gate from public ground. Include posted access and hours or confirm who can pass and when. Tie the last view to the Jorge junction requested in jorge-silvia-junction.",
+   "area": "seaward-lanes",
+   "state": "open",
+   "at": [
+    -114.93,
+    132.39
+   ],
+   "look": [
+    -94.33,
+    168.48
+   ],
+   "why": "The fork photographs do not establish which arm continues to Jorge or whether a gate allows public through travel. The existing Jorge request covers the far junction only."
+  },
+  {
    "id": "path-route:dali",
    "kind": "path-route",
    "name": "Calle Pintor Dalí",
@@ -142702,6 +142734,49 @@
    "evidenceKind": "photo"
   },
   {
+   "id": "evidence-request:silvia-patricia-corners",
+   "area": "seaward-lanes",
+   "kind": "evidence-request",
+   "ask": "From the Middle Pool side of Silvia at Patricia, photograph along Patricia towards the other Silvia turn. Repeat from that turn looking back. Overlap the paving edges, concrete and red covers, wall returns and doorways. Include the 2–20 and 22–44 plaques and their steps or ramps in connecting views, plus one measured tile width.",
+   "why": "IMG_2661 and IMG_2662 show the paving and wall but do not locate both turns of the mapped five-metre offset. The ramp in IMG_2669 ends at a gate.",
+   "photoRequest": "silvia-patricia-corners",
+   "features": [
+    "street:silvia-north",
+    "street:patricia",
+    "street:silvia-south"
+   ],
+   "status": "open",
+   "sources": [
+    "IMG_2661.jpg",
+    "IMG_2662.jpg",
+    "IMG_2664.jpg",
+    "IMG_2669.jpg",
+    "IMG_2671.jpg"
+   ],
+   "state": "open",
+   "evidenceKind": "photo"
+  },
+  {
+   "id": "evidence-request:silvia-south-fork",
+   "area": "seaward-lanes",
+   "kind": "evidence-request",
+   "ask": "From the south turn off Patricia, take overlapping views along Silvia towards Jorge and back. At the green mesh and oleander fork show both arms, paving edges, steps, gateposts and both leaves of any gate from public ground. Include posted access and hours or confirm who can pass and when. Tie the last view to the Jorge junction requested in jorge-silvia-junction.",
+   "why": "The fork photographs do not establish which arm continues to Jorge or whether a gate allows public through travel. The existing Jorge request covers the far junction only.",
+   "photoRequest": "silvia-south-fork",
+   "features": [
+    "street:silvia-south"
+   ],
+   "status": "open",
+   "sources": [
+    "IMG_2571.jpg",
+    "IMG_2572.jpg",
+    "IMG_2651.jpg",
+    "IMG_2653.jpg"
+   ],
+   "state": "open",
+   "evidenceKind": "photo"
+  },
+  {
    "id": "evidence-request:photo-north-pool-dali-approach",
    "area": "north-pool",
    "kind": "evidence-request",
@@ -190504,6 +190579,16 @@
    "relation": "in-area"
   },
   {
+   "from": "photo-request:silvia-patricia-corners",
+   "to": "area:seaward-lanes",
+   "relation": "in-area"
+  },
+  {
+   "from": "photo-request:silvia-south-fork",
+   "to": "area:seaward-lanes",
+   "relation": "in-area"
+  },
+  {
    "to": "area:dali",
    "relation": "in-area",
    "from": "path-route:dali"
@@ -212636,6 +212721,91 @@
   {
    "from": "ref:IMG_2328.jpg",
    "to": "evidence-request:cervantes-garden-door-bed-soil",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "evidence-request:silvia-patricia-corners",
+   "to": "area:seaward-lanes",
+   "relation": "in-area"
+  },
+  {
+   "from": "evidence-request:silvia-patricia-corners",
+   "to": "photo-request:silvia-patricia-corners",
+   "relation": "requests-photo"
+  },
+  {
+   "from": "evidence-request:silvia-patricia-corners",
+   "to": "model:street:silvia-north",
+   "relation": "needed-for"
+  },
+  {
+   "from": "evidence-request:silvia-patricia-corners",
+   "to": "model:street:patricia",
+   "relation": "needed-for"
+  },
+  {
+   "from": "evidence-request:silvia-patricia-corners",
+   "to": "model:street:silvia-south",
+   "relation": "needed-for"
+  },
+  {
+   "from": "ref:IMG_2661.jpg",
+   "to": "evidence-request:silvia-patricia-corners",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_2662.jpg",
+   "to": "evidence-request:silvia-patricia-corners",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_2664.jpg",
+   "to": "evidence-request:silvia-patricia-corners",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_2669.jpg",
+   "to": "evidence-request:silvia-patricia-corners",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_2671.jpg",
+   "to": "evidence-request:silvia-patricia-corners",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "evidence-request:silvia-south-fork",
+   "to": "area:seaward-lanes",
+   "relation": "in-area"
+  },
+  {
+   "from": "evidence-request:silvia-south-fork",
+   "to": "photo-request:silvia-south-fork",
+   "relation": "requests-photo"
+  },
+  {
+   "from": "evidence-request:silvia-south-fork",
+   "to": "model:street:silvia-south",
+   "relation": "needed-for"
+  },
+  {
+   "from": "ref:IMG_2571.jpg",
+   "to": "evidence-request:silvia-south-fork",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_2572.jpg",
+   "to": "evidence-request:silvia-south-fork",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_2651.jpg",
+   "to": "evidence-request:silvia-south-fork",
+   "relation": "supplies-evidence"
+  },
+  {
+   "from": "ref:IMG_2653.jpg",
+   "to": "evidence-request:silvia-south-fork",
    "relation": "supplies-evidence"
   },
   {

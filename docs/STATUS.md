@@ -5,11 +5,17 @@ Start with the [coordinator dashboard](COORDINATOR.md) for the release, claims a
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 28 December 2026. The coordinator is not scheduled yet.
 
+## Silvia across Patricia · #644
+
+[Approach diagnostics](reviews/silvia-644/README.md) · [Aerial and placement review](reviews/silvia-644/placement/README.md) · [#719](https://github.com/daveyboyc/villacana-venture/pull/719) · [Live follow-up](https://github.com/daveyboyc/villacana-venture/issues/644)
+
+**Construction on hold.** The 5.032 m offset is mapped. Neither turn has the measured placement and access evidence needed to open the route to Jorge. Keep the MP2 courses, grilles and private threshold. Preserve the separate Jorge branch. Recheck [the requests](#for-dave) and the existing `jorge-silvia-junction` request before any geometry edits.
+
 ## Dalí sea gate · #675
 
 [Gate views and checks](reviews/gate-675/README.md) · [PR #717](https://github.com/daveyboyc/villacana-venture/pull/717) · [Deployment and live replay](https://github.com/daveyboyc/villacana-venture/issues/675)
 
-Removed the transfer through the closed leaf. Keep both approaches, mesh restriction and the gravel to pink paving return. No change to Base, placement estimates or finish. Keep the original audit as the pre-repair record. Public confirmation follows the merge on #675.
+Removed the transfer through the closed leaf. Keep both approaches, mesh restriction and the gravel to pink paving return. No change to Base, placement estimates or finish. Keep the original audit as the pre-repair record. [Public replay passed on b301616](https://github.com/daveyboyc/villacana-venture/issues/675#issuecomment-8166428682).
 
 ## Picasso entry · #661
 
@@ -204,6 +210,9 @@ new branch from `main` rather than merging the old one, check it against the pho
 | Patrol of eight areas with a replay page | checks | #471, `feat/phase4` | Written for the shared page, which visitors no longer see. The routes and wall scan could be reused for Afterlight |
 
 ## For Dave
+
+- **Silvia turns at Patricia** (`silvia-patricia-corners`). Please stand at each turn and photograph the other, with overlapping views of the covers, wall returns and drain. Include the 2–20 and 22–44 plaques, flights, a measured tile width and both paving edges in connecting views.
+- **South fork** (`silvia-south-fork`). Follow the public paving in both directions between Patricia and Jorge. Show both branches at the green mesh, gate leaves, notices and any steps. Include the view along Jorge from the junction. Who may pass the gate, and when?
 
 - North Pool gate hedge #692 needs two knee-height photographs. From the path, include the soil, first forks and curved white lip. Repeat from the stair looking along the same stems.
 

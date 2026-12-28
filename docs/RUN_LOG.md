@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Silvia across Patricia · #644
+
+- **TLDR** · [#719](https://github.com/daveyboyc/villacana-venture/pull/719) records two disconnected approaches and two photo requests. No change to access or geometry. [#644](https://github.com/daveyboyc/villacana-venture/issues/644) remains open for construction and the delivery record.
+- **Evidence** · [Diagnostic, captures and placement review](reviews/silvia-644/README.md). On 523ffb5, MP2 ends 0.898 m before the first mapped turn. The two turns are 5.032 m apart. The Jorge branch allows 4.75 m. The aerial and available photos cannot establish both edges or uninterrupted visitor access. The main patrol timed out in checkout and passed on retry.
+- **Next** · Obtain overlapping corner and fork views, confirm access and measure the paving with held-out checks. Keep the private step and unresolved routes closed.
+- **Possible lesson** · Record rendered paving, standing permission and reachable distance separately for each region. A visible strip can exist in another region without supporting travel.
+
 ### 28 December 2026 · West door and white specks on the walls (middle pool, all areas)
 - **Asked for:** clean white walls (Dave), and the west door follow-up in STATUS.
 - **Evidence:** IMG_2245 and IMG_2678 show solid brown shutters and a plain corner. IMG_3165 shows even white render by the garden gate.
