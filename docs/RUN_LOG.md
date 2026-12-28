@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Barraka and beach
+
+- **Audit** — [#599](https://github.com/daveyboyc/villacana-venture/pull/599) includes [the #565 inventory and repair proposals](coverage/areas/barraka-beach/README.md). The boardwalk works both ways. The approach to open sand is blocked, and the restaurant deck and rail are missing.
+The inventory covers 367 Base features. Compare B3 and B3A–D with IMG_2223, IMG_2225 and the neighbouring frames. Preserve the hold on #452 and measure the terrace before proposing repairs.
+- **Checks** — [Independent desktop and touch review](coverage/areas/barraka-beach/independent/README.md) of 4b69d10c. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+- **Next** — The #568 coordinator will reconcile the area evidence with its neighbours. **Possible lesson** — The #594 preflight trial confirmed current inputs before dispatch. Repeat it after any shared runtime change.
+
 ### 28 December 2026 · Picasso and car park
 
 - **Audit** — [#590](https://github.com/daveyboyc/villacana-venture/pull/590) includes [the #561 inventory and repair proposals](coverage/areas/picasso/README.md). The player can cross the lowered entry barrier. The upper stair rises about 19 cm above the player’s supporting surface, and part of the service footway is inaccessible.

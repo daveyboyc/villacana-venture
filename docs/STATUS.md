@@ -45,6 +45,8 @@ The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brin
 
 - [#561 · Picasso and car park](coverage/areas/picasso/README.md) — The player can cross the lowered entry barrier. The upper stair rises about 19 cm above the player’s supporting surface, and part of the service footway is inaccessible.
 
+- [#565 · Barraka and beach](coverage/areas/barraka-beach/README.md) — The boardwalk works both ways. The approach to open sand is blocked, and the restaurant deck and rail are missing.
+
 ## Being worked on
 
 | Piece | Area | Where | State |
