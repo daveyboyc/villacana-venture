@@ -47,3 +47,7 @@ Select `walk:dali-gate` on Access. Follow each replay link independently using 3
 | [Outside](dali-reverse-start.jpg) −125.39439, 233.54189 | 64.10635° | [Inside](dali-reverse-end.jpg) −122.60054, 232.18565 | [3.106 m](dali-reverse.json) |
 
 [IMG_2297](../../../public/photos-ref/IMG_2297.jpg) gives sea-facing street context. It does not certify passage through the closed gate. The jump and transition remain [#675](https://github.com/daveyboyc/villacana-venture/issues/675). Only the links and arrival reporting are accepted here.
+
+## Independent decision
+
+The detached reviewer approved dashboard behaviour at 2190b2fe with only three regenerated indexes at e88172f1. See [independent captures](independent/) and [poses](independent/replay.log). Keyboard at 1320 × 900 and touch at 375 × 780 covered the layers and test fixtures. The 720 × 420 Silvia replay matched the recorded pose, showing bare terrain where [2664](../../../public/photos-ref/IMG_2664.jpg) shows a tiled lane. The 375 × 700 MP2 replay preserved the threshold pose. [2334](../../../public/photos-ref/IMG_2334.jpg) shows the surrounding gate approach, not the precise private boundary. Walking forward and back returned within 24 mm and 2 mm respectively. Keep #644 and the existing access restrictions. No geometry, access rights or finish grades approved.
