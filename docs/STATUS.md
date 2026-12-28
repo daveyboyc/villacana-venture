@@ -106,6 +106,8 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 
 ## Notes
 
+[Delivery and automatic intake](WORKFLOW.md#notes-from-dave) · #609. Three recent notes reported by Dave were absent from the inbox at the initial check. Await receipts before assigning IDs or closing anything.
+
 | # | Note | Said | State |
 |---|---|---|---|
 | 1 | `2026-12-19T19-20-30Z_elena-north_f070` | Looks like floating objects; should have solid corners | Closed: solid piers, and the walls beside the arch reach the ground. Verifier compared the same view, `after-note-1.jpg` in `docs/reviews/elena-walkway-standard/` |

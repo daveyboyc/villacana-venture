@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Photo note delivery
+
+- **TLDR** · [#609](https://github.com/daveyboyc/villacana-venture/pull/609) separates browser storage, upload receipts and review. It retries on resume and schedules issue intake from main.
+- **Evidence** · The last published note was on 24 December. No relay backlog. A simulated interrupted queue with three notes recovered on desktop and emulated touch. The real intake dry run found no outstanding uploads. See the PR for final checks.
+- **Next** · Check the originating browser for pairing, then reconcile receipts and issues. No access to local-only phone photos from the coordinator.
+- **Possible lesson** · Test an offline save, interrupted tab, pairing and receipt together. A successful local write alone cannot verify delivery.
+
 ### 28 December 2026 · Barraka and beach
 
 - **Audit** — [#599](https://github.com/daveyboyc/villacana-venture/pull/599) includes [the #565 inventory and repair proposals](coverage/areas/barraka-beach/README.md). The boardwalk works both ways. The approach to open sand is blocked, and the restaurant deck and rail are missing.

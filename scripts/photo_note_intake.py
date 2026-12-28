@@ -1,6 +1,7 @@
 """Read the inbox as data only. Never check out or execute the upload branch."""
 import json
 import re
+import argparse
 import subprocess
 
 REPO = "daveyboyc/villacana-venture"
@@ -19,7 +20,7 @@ def api(path, **payload):
 def issues():
     page = 1
     while True:
-        batch = api(f"issues?state=all&per_page=100&page={page}")
+        batch = api(f"issues?state=all&creator=github-actions%5Bbot%5D&per_page=100&page={page}")
         for item in batch:
             if "pull_request" not in item:
                 yield item
@@ -55,6 +56,9 @@ def pending(tree, status, existing):
 
 if __name__ == "__main__":
     from pathlib import Path
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
     tree = api("git/trees/play-notes?recursive=1")
     for payload in pending(tree, Path("docs/STATUS.md").read_text(), issues()):
-        print(api("issues", **payload)["html_url"])
+        print(payload["title"] if args.dry_run else api("issues", **payload)["html_url"])

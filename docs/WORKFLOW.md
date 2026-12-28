@@ -54,6 +54,10 @@ A run that finds nothing to do ends without a commit.
 
 ## Notes from Dave
 
+[Photo note intake](../.github/workflows/photo-notes.yml) runs from main at 15-minute intervals, subject to GitHub scheduling. It files one issue per complete, untracked upload. It skips notes already recorded in STATUS and existing bot issues, including closed issues. Preview the queue with `python3 scripts/photo_note_intake.py --dry-run`. The workflow also supports manual dispatch for recovery.
+
+At startup check these issues and the branch, including uploads awaiting intake. Link each note to its area and owner before starting new work. Assign the issue or use the `under review` label when review starts. Keep the issue marker when editing. Link the independent same-camera evidence and STATUS entry before closing as completed. Leave unresolved issues open. Issue creation does not start an agent or approve a fix. The drawer looks up the latest 100 updated bot issues when opened. Offline or rate-limited lookups leave the upload receipt intact.
+
 The **Note** button in Afterlight and Base saves to the `play-notes` branch:
 
 ```bash
