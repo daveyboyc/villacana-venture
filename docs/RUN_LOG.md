@@ -47,6 +47,15 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · West door and white specks on the walls (middle pool, all areas)
+- **Asked for:** clean white walls (Dave), and the west door follow-up in STATUS.
+- **Evidence:** IMG_2245 and IMG_2678 show solid brown shutters and a plain corner. IMG_3165 shows even white render by the garden gate.
+- **Built:** Eva's end wall and its cornice stop behind the corner house; shallower pits in `stucco()`; #718.
+- **Verifier:** round 1 rejected: the cornice on the shortened wall had been left behind as a stub. Fixed; see #718 for round 2.
+- **Checks:** the full 120-picture North Pool set and GitHub's checks. Not checked: a real phone or graphics card, moving cameras.
+- **Went wrong:** three camera spots were blocked, so the first pictures showed the pool instead of the door. Read the position the picture tool prints.
+- **Left open:** plain west lanterns, roof tiles and climber; angular pool-edge corners (`eastTreads`).
+
 ### 28 December 2026 · Dalí gate stop and return (#675)
 
 - **TLDR** · [#717](https://github.com/daveyboyc/villacana-venture/pull/717) removes the transfer through the closed gate from both approaches. [Production checkpoint](https://github.com/daveyboyc/villacana-venture/issues/675) follows deployment.
