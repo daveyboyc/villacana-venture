@@ -2,6 +2,7 @@ import { DoubleSide, Group, Mesh, Vector3 as Vec } from "three";
 import { MeshBuilder } from "../../util/mesh";
 import { pilotMaterial } from "../../render/materials/common";
 import { mulberry32 } from "../../util/rng";
+import { lane, station } from "./plan";
 import { at, xyz, rod } from "./forms";
 import type { Mats } from "../../scene/materials";
 import { plantSprays } from "../../util/planting";
@@ -17,6 +18,23 @@ export function garden(M: Mats, density: number) {
   const leaf = new MeshBuilder(),
     wood = new MeshBuilder(),
     palm = new MeshBuilder();
+  // Train the north bed against the lane side of the garden wall
+  // (o = -1.89). Ease rear growth toward the face without flattening
+  // leaf blades. Stems and their leaves share the same deformation.
+  function train(p: Vec) {
+    const [s, o] = station(p.x, p.z);
+    if (s < 10.1) {
+      // The raised planter ends at the lamp return (s=8.84). Keep
+      // the lilac sprays and their stems on the soil side of the post.
+      if (s <= 8.5) return p;
+      const shift = s - 8.5 - 0.30 * Math.tanh((s - 8.5) / 0.30);
+      return new Vec(p.x - lane.ax * shift, p.y, p.z - lane.az * shift);
+    }
+    const depth = -o - 1.55;
+    if (depth <= 0) return p;
+    const shift = depth - 0.30 * Math.tanh(depth / 0.30);
+    return new Vec(p.x + lane.cx * shift, p.y, p.z + lane.cz * shift);
+  }
   // Each blade starts on its parent node. Midrib fold and sag are geometric.
   function blade(root: Vec, a: number, len: number, w: number, rise: number, sag: number, tint: number, n = 2) {
     const right = radial(a + Math.PI / 2, 1, 0);
@@ -39,10 +57,10 @@ export function garden(M: Mats, density: number) {
       ];
       for (let k = 0; k < 2; k++) {
         leaf.quadUV(
-          xyz(last[k]),
-          xyz(next[k]),
-          xyz(next[k + 1]),
-          xyz(last[k + 1]),
+          xyz(train(last[k])),
+          xyz(train(next[k])),
+          xyz(train(next[k + 1])),
+          xyz(train(last[k + 1])),
           [k / 2, (j - 1) / n],
           [k / 2, t],
           [(k + 1) / 2, t],
@@ -57,7 +75,7 @@ export function garden(M: Mats, density: number) {
     density,
     (p, q, a, b, sides) => {
       // Thicken fine pedicels so attachment survives the performance downsample.
-      rod(wood, p, q, Math.max(a, 0.007), Math.max(b, 0.0035), sides);
+      rod(wood, train(p), train(q), Math.max(a, 0.007), Math.max(b, 0.0035), sides);
       // Carry basal foliage on the shrub forks, leaving the vine trunks open
       // between the clipped edge and the wall canopy (IMG_2274).
       if (sides === 5 && p.y < 0.69) {
@@ -133,7 +151,7 @@ export function garden(M: Mats, density: number) {
   rng = mulberry32(724199201);
   // IMG_3086: squat cycad under the overhanging vine, not a second fan palm.
   const centre = at(11.84, -1.65, 1.31);
-  rod(palm, at(11.82, -1.54, 0.684), centre, 0.14, 0.109, 9);
+  rod(palm, at(11.82, -1.54, 0.684), train(centre), 0.14, 0.109, 9);
   for (let j = 0; j < 19; j++) {
     const a = j * 2.4,
       reach = 0.63 + 0.15 * rng(),
@@ -142,7 +160,7 @@ export function garden(M: Mats, density: number) {
     for (let k = 1; k <= 20; k++) {
       const t = k / 20,
         p = centre.clone().add(radial(a, reach * t, lift * t - 0.38 * t * t));
-      rod(wood, prev, p, 0.009, 0.007, 3);
+      rod(wood, train(prev), train(p), 0.009, 0.007, 3);
       if (k >= 3)
         for (const side of [-1, 1])
           blade(p, a + side * 1.12, 0.176 * Math.sin(t * 2.99), 0.011, 0.088, 0.045, 0.24);

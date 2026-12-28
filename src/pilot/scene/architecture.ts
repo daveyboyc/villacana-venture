@@ -73,6 +73,8 @@ export interface ClimberSpot {
   base?: number;
   stemAt?: number;
   shadeHost?: boolean;
+  /** Train lower sprays on the public face until they clear the coping. */
+  copingTop?: number;
   /** Not in the photos: grown only so that later plants keep their random draws. */
   hidden?: boolean;
 }
@@ -2864,7 +2866,7 @@ export function buildArchitecture(M: Mats): Architecture {
     fbox(B.painted,wallFrame,0,length,-0.14,0.14,gardenWall.height+RISE,gardenWall.height+RISE+0.065);
     for(const a of [0.15,2.6,6.2,9.5,13.8,18.3,21.6,25.2,28.7])
       climbers.push({p:toWorld(wallFrame,a,-0.13),q:toWorld(wallFrame,a+2.12,-0.13),
-        n:[-wallFrame.cx,-wallFrame.cz],top:2.75,base:1.25});
+        n:[-wallFrame.cx,-wallFrame.cz],top:2.75,base:1.25,copingTop:gardenWall.height+RISE+.065});
     // IMG_2355: one transverse casting, shaded in the ramp surface.
     // IMG_2328: two inset pebbled lids in neighbouring tile bays.
     for(const c of [-.535,-.175]){

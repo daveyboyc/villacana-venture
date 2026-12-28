@@ -866,9 +866,9 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     const besideDoor = b.lane==="cervantes" && Math.abs(gc+.60)<.10 && ga> -1.8 && ga< -1.4;
     const restoreCorner=besideDoor ? checkpoint([cores,mounds,leafS.mats,leafS.cols,flowerS.mats,flowerS.cols]) : undefined;
     // Keep the original draws, ground litter and obstacle pins. Fit
-    // narrow beds and the four west beds beside the second grille.
+    // narrow beds and the west beds against the recessed grilles.
     const byGrille = b.lane === "elena-north" && b.nx < 0 &&
-      b.s > 25 && b.s < 27;
+      b.s >= 19.6 && b.s < 30;
     const narrow = narrowBed(b);
     const before = byGrille || narrow ? {
       cores: cores.length, soil: mounds.length,
@@ -945,12 +945,15 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           }
         } else {
           // agave rosette: thick blue-grey blades fanning out from the soil
+          // Keep the rosettes in Miguel's first bay within the 1.25 m bed.
+          // Steepen the outer blades without shortening the upright tips.
+          const miguel = b.lane === "miguel-inner" && b.s < 9.5;
           const n = 16;
           for (let k = 0; k < n; k++) {
             const a = (k / n) * Math.PI * 2 + vr() * 0.3;
             const tilt = k < 5 ? range(vr, 0.15, 0.4) : range(vr, 0.6, 1.15);
             const col = new THREE.Color(range(vr, 0.17, 0.22), range(vr, 0.26, 0.32), range(vr, 0.22, 0.27));
-            place(bladeS, b.x, base + 0.16, b.z, -tilt, a, 0, range(vr, 0.75, 1.0), col);
+            place(bladeS, b.x, base + 0.16, b.z, miguel ? -tilt * .44 : -tilt, a, 0, range(vr, 0.75, 1.0), col);
           }
           obstacles.push({ x: b.x, z: b.z, r: 0.3 });
         }
@@ -1024,10 +1027,14 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           new THREE.Vector3(elena.ax,0,elena.az), new THREE.Vector3(0,1,0),
           new THREE.Vector3(elena.cx,0,elena.cz));
         const local = basis.clone().setPosition(b.x,0,b.z).invert();
-        const [x,z] = toWorld(elena,b.s,1.20);
+        // The first painted returns project to c=1.39–1.43.
+        const shallow = b.s < 25;
+        // Shorten the two end clusters away from the portal jambs.
+        const end = b.s < 20 ? -1 : b.s < 24 ? 1 : 0;
+        const [x,z] = toWorld(elena,b.s + end * .41,shallow ? 1.13 : 1.20);
         const fit = (depth: number) => basis.clone().setPosition(x,0,z)
-          .scale(new THREE.Vector3(1,1,depth)).multiply(local);
-        return { cover: fit(.40), fan: fit(.28) };
+          .scale(new THREE.Vector3(end ? .52 : shallow ? .82 : 1,1,depth)).multiply(local);
+        return { cover: fit(shallow ? .30 : .40), fan: fit(shallow ? .21 : .28) };
       })();
       for (const { batch, first } of before.batches)
         for (let j = first; j < batch.mats.length; j++)
@@ -1816,11 +1823,20 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
           const ox = range(rng, -1, 1) * cr;
           const oy = range(rng, -1, 0.6) * cr;
           const oz = range(rng, -0.4, 1) * cr;
-          const x = c.p[0] + ux * (s0 + t + ox) + c.n[0] * (cOut + oz);
+          let x = c.p[0] + ux * (s0 + t + ox) + c.n[0] * (cOut + oz);
           const y = cy + oy;
-          const z = c.p[1] + uz * (s0 + t + ox) + c.n[1] * (cOut + oz);
+          let z = c.p[1] + uz * (s0 + t + ox) + c.n[1] * (cOut + oz);
           if (y < 0.15) continue;
           if (isWalkable(x, z, -0.05) && y < 2.0) continue;
+          // Cervantes: up to 12 cm of blade plus 1 cm of projecting
+          // coping. Ease the lower sprays outward after the walk test
+          // so the cascade over the top and the random stream survive.
+          if (c.copingTop !== undefined && y < c.copingTop + .13) {
+            const d = cOut + oz - .15;
+            const shift = (Math.hypot(d, .05) - d) / 2;
+            x += c.n[0] * shift;
+            z += c.n[1] * shift;
+          }
           // The generic climber would grow through the lamp. Consume
           // its usual stream and train this end from the bed below.
           const trim=patio && toLocal(SOUTH,x,z)[0]<1.99
@@ -2305,7 +2321,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const discardPalm=discardPlant();
   tallPalm(-188.4,75.6,9); // superseded by the low fan palm in IMG_3088
   discardPalm();
-  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.0, 92.0, 10.5], [-152.0, 90.0, 12]] as const) tallPalm(x, z, h);
+  // Set the palm near z=92 back from the stucco face along its outward normal.
+  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.4, 92.24, 10.5], [-152.0, 90.0, 12]] as const) tallPalm(x, z, h);
   // IMG_2204/2206 show a spreading crown over the dining table. The
   // procedural palm emerged through the roof and the two cypresses cut
   // across the lawn. Preserve their random draws for adjacent gardens.
@@ -3452,8 +3469,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tree(-139.07,98.45,5.5,2.6,false);
   // IMG_2334. The inferred trunk at (-126.07,103.95) occupied the south gate.
   // IMG_2245: the model's o31–33 pins fall on or beside the path.
-  // Keep the clumps in the adjacent bed, clear of the walking surface.
-  for(const [x,z] of [[-138.53,90.98],[-138.0,92.04],[-137.45,93.42]]) strelitzia(x,z,2.6);
+  // Centre the first clump in the bed so its stems clear the 65 cm wall.
+  for(const [x,z] of [[-138.05,90.98],[-138.0,92.04],[-137.45,93.42]]) strelitzia(x,z,2.6);
   hedgeRow(-137.88,92.2,-134.84,98.71,1.44,0.8);
   for(let k=0;k<32;k++) {
     const t=k/32;
