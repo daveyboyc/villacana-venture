@@ -102,3 +102,6 @@ node docs/coverage/areas/middle-pool/probe.cjs --check
 ~~~
 
 The last command alone checks saved hashes and known stops and compares a local D snapshot if present. Update those expectations after a reviewed repair. Physical phone behaviour and Elena approval remain unverified.
+
+
+[Independent photo and browser review](independent/README.md)
