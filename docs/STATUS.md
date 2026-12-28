@@ -158,7 +158,7 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 | 7 | `2026-12-26T11-32-00Z_elena-north_5o2l` | Plant through the entrance wall | #697 · Recheck both jambs and the first step against the older preview and IMG_2459. |
 | 8 | `2026-12-27T09-36-30Z_elena-south_iwcw` | Planting outside the container | #698 · Check the narrow kerb strip and nearby beds from both saved angles. |
 | 9 | `2026-12-28T12-57-44Z_cervantes_ku63` | Mounds crossing the kerb | #699 · The Cervantes label is the nearest anchor. The camera faces the same Elena south bed as #698. |
-| 10 | `2026-12-28T23-06-19Z_elena-north_3313` | Gap at the steps | [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · North planter and pier, with [#724](https://github.com/daveyboyc/villacana-venture/pull/724). |
+| 10 | `2026-12-28T23-06-19Z_elena-north_3313` | Why the gap here? | #721 · [Planter return at the north steps](reviews/elena-721/README.md) · #724. The short return is provisional. |
 | 11 | `2026-12-28T23-07-00Z_elena-south_j5q0` | Missing tunnel entrance | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) · [Saved camera and survey](reviews/elena-722/README.md) in [#726](https://github.com/daveyboyc/villacana-venture/pull/726). A generated wall fills the likely Elena 25 bay. Keep open pending survey and repair under #147. |
 | 12 | `2026-12-28T23-07-29Z_elena-south_exqv` | Stone paving crosses terracotta | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) · MP1 patios at the north gate, near H15. Coordinate with #615 and #713. |
 

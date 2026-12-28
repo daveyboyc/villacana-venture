@@ -33,7 +33,7 @@ All 12 uploads at [2a6394db](https://github.com/daveyboyc/villacana-venture/tree
 
 | Saved view | Follow-up |
 | --- | --- |
-| [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · north steps | [#724](https://github.com/daveyboyc/villacana-venture/pull/724) owns the planter end and pier. |
+| [#721](https://github.com/daveyboyc/villacana-venture/issues/721) · north steps | [#724](https://github.com/daveyboyc/villacana-venture/pull/724) closed the planter end at the pier in [cc02023](reviews/elena-721/README.md). Its length remains provisional. |
 | [#722](https://github.com/daveyboyc/villacana-venture/issues/722) · missing entrance | [#726](https://github.com/daveyboyc/villacana-venture/pull/726) investigates the south passage. The survey and construction are separate. |
 | [#723](https://github.com/daveyboyc/villacana-venture/issues/723) · stone triangle | The rays hit MP1 paving. Check the north approach with [#615](https://github.com/daveyboyc/villacana-venture/issues/615) and [#713](https://github.com/daveyboyc/villacana-venture/pull/713) before a separate repair. |
 
