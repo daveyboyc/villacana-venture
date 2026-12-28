@@ -47,6 +47,22 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Clean white paint on walls and ceilings (all areas)
+- **Asked for:** Dave's standing rule that walls stay clean and white, as in the photos.
+- **Evidence:** IMG_2203, 2520, 3163 and 3165 show clean white tunnel, gate and garden walls. IMG_3170 shows the soil line on the curved planter, which stays.
+- **Built:** the scuff is removed from `paintedWhite()`; #714. #517 had cleaned `stucco()` only.
+- **Verifier:** one round, approved. It found no stain left on white walls or ceilings, and the photographed step wear is kept.
+- **Checks:** the full 120-picture North Pool set, plus GitHub's checks. Not checked: a real phone or graphics card, High quality, moving cameras.
+- **Went wrong:** #707 and #712 merged while the checks ran, so the generated files conflicted and the checks had to run again.
+- **Left open:** white glints on the right-hand garden wall at midday (H10), pale close pier in Performance (H6pilot), and angular pool-edge corners in the ladder close-ups (`eastTreads`). All three were there before.
+
+### 28 December 2026 · Coordinator restart after #709
+
+- **TLDR** · [#712](https://github.com/daveyboyc/villacana-venture/pull/712) links the [dashboard](COORDINATOR.md) and a short prompt from the repo entry points. No scene changes.
+- **Evidence** · Main 5cd65927, notes 1263fd80. Nine folders contained both images and metadata. All nine were recorded, dry run empty, no open note issues. #568, #570 and #571 closed. #694 is parked.
+- **Next** · Recheck open claims, notes and the repair order, then reproduce #675 if still available. Keep #572 dependency and access restrictions intact.
+- **Possible lesson** · Give every dated queue a live link. #713 appeared while the handover was being written, and the previous prompt still asked for the published register.
+
 ### 28 December 2026 · Planting detail at Middle Pool, Eva and Teodoro
 
 - **TLDR** · [#709](https://github.com/daveyboyc/villacana-venture/pull/709) covers the exposed hedge face with seeded leaves, gives the clipped rows woody forks and replaces stacked vine crowns with branching canes.
@@ -414,6 +430,10 @@ Dave adopted the three-step process for all future improvements after the [trial
 ## North Pool and Calle Elena · 28 December 2026
 
 Integrated the visitor-facing changes from #545, #546, #550, #578, #579, #581, #585 and #589 into Afterlight for #451. Used the production scene as the base to retain the resort joins, shower fittings, ring clearances and existing patios. See [the comparison protocol and estimates](PILOT.md#north-pool-integration-on-afterlight).
+
+## North Pool · #706 · ladder bends
+
+[PR #707](https://github.com/daveyboyc/villacana-venture/pull/707) tracks verification and deployment. The [direct views](reviews/north-706/README.md) compare each rail against the previous mesh in both lights. The first low south camera fell outside walkable space, so the repeat uses the ladderSouth station with a narrower field of view. Check silhouettes in addition to triangle counts. The same 35 spans per rail can follow the existing curved shoulders more closely when spaced by curvature. Neither the physical dimensions nor sustained phone performance have been measured.
 
 ## North Pool · #701 · gate soil and held #692
 
