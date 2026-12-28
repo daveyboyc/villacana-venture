@@ -51,7 +51,8 @@ From run 1 (25 December 2026):
 
 - **Audit** — [#590](https://github.com/daveyboyc/villacana-venture/pull/590) includes [the #561 inventory and repair proposals](coverage/areas/picasso/README.md). The player can cross the lowered entry barrier. The upper stair rises about 19 cm above the player’s supporting surface, and part of the service footway is inaccessible.
 The 2,627 records include 111 Base features. Compare X3C with IMG_3131 and X3A with IMG_2444. Keep the planter return from #540 unresolved and check both sides of the joins with Eva and the promenade.
-- **Checks** — [Independent desktop and touch review](coverage/areas/picasso/independent/README.md) of 8eb77aa3. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+- **Checks** — [Independent desktop and touch review](coverage/areas/picasso/independent/README.md) of 4a740818 after the #593 renderer update on 4c5d650c. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+- **Next** — The coordinator will carry the barrier and stair findings to #568. The original D validation failed after #593. The #594 refresh restored valid inputs. **Possible lesson** — Follow the early validation trial recorded under #594.
 
 ### 28 December 2026 · Coverage evidence after the North Pool integration
 
