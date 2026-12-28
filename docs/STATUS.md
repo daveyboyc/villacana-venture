@@ -22,6 +22,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 - [#557 · Loira, Bolivia, Alberto and Isabel](coverage/areas/north-lanes/README.md) — The visitor passes through the lowered Picasso barrier. Bolivia works both ways, while the Loira continuation remains blocked.
 
+- [#559 · Calle Eva](coverage/areas/eva/README.md) — The east gate overlooks empty lawn until the middle pool loads. The west ramp towards Patricia stops short and allows retreat.
+
 ## Being worked on
 
 | Piece | Area | Where | State |

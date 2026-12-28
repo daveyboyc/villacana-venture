@@ -101,3 +101,6 @@ node docs/coverage/areas/eva/probe.cjs --check
 ~~~
 
 The final check alone tests the saved observations and image hashes. When D output is present it also compares records and summary. Refresh after a repair because the spur stop is an intentional check of the current defect.
+
+
+[Independent photo and browser review](independent/README.md)
