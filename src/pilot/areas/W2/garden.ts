@@ -147,7 +147,12 @@ PS pilotSurface(vec3 wp,vec2 uv,vec3 n){
       // lower laterals to the bed and carry the taller leaders upward.
       if (depth === 3) q.y += 0.76 * len;
       q.z = Math.max(-1.24, Math.min(q.y < 2.98 ? -0.99 : 0.72, q.z));
-    } else q.z = Math.max(-3.19, Math.min(-2.28, q.z));
+    } else {
+      // IMG_2709. Reserve 32 cm for the terminal sprays before the
+      // Middle Pool return at station 32.075, including full density.
+      q.x = Math.min(q.x, 31.75);
+      q.z = Math.max(-3.19, Math.min(-2.28, q.z));
+    }
     if (r > 0.035) {
       const elbow = p.clone().lerp(q, 0.43);
       elbow.y -= 0.09 * len;
