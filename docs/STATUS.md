@@ -19,6 +19,8 @@ Updated 28 December 2026. The coordinator is not scheduled yet.
 
 ## North Pool and Calle Elena · #451
 
+The [ladder comparison](reviews/north-706/README.md) records the rail profile change for [#707](https://github.com/daveyboyc/villacana-venture/pull/707). Both North Pool ladders retain the existing provisional dimensions, submerged fittings and triangle count.
+
 The [Afterlight integration](PILOT.md#north-pool-integration-on-afterlight) brings the shared pilot water, planting, gate finishes and footsteps to the connected resort. Preserve the production area transitions and placement rules.
 
 The [entrance step comparison](reviews/north-pool-step-edges/README.md) records the NP6 stone edge repair and independent portrait angle for #602.
