@@ -5,6 +5,10 @@ See the [Codex handover](START_HERE.md) for the restart checklist and active pat
 Use the [PR checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) to restart and the [completion report](WORKFLOW.md#agent-completion-report) at handoff.
 Updated 28 December 2026. The coordinator is not scheduled yet.
 
+## Planting detail · #708
+
+[Matched views and live cameras](reviews/planting-708/README.md) · [#709](https://github.com/daveyboyc/villacana-venture/pull/709). The exposed west hedge at Middle Pool has leaf sprays across the end. Eva and Teodoro use clipped rows on woody forks and branching climbers in the two tubs. The dimensions are estimates. Use the planter and wall tests below when changing these meshes.
+
 ## Resort planting · #703
 
 [#704](https://github.com/daveyboyc/villacana-venture/pull/704) tracks the Elena edging joint and planting corrections across all four Afterlight builds. Run `node scripts/check_plant_wall.cjs` for the geometry patrol. For a detailed report use `node scripts/check_plant_wall.cjs elena 0.8` (also eva, jorge, coast). Inspect both sides of contact candidates before changing planting. The report includes buried seams and trained climbers. Only confirmed regression areas fail the check. The walking patrol remains separate.

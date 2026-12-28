@@ -8,6 +8,7 @@ import { bindCoastMaterials } from "../P2/materials";
 import { buildMotes } from "../../scene/motes";
 import type { World } from "../../scene/world";
 import { axis, local } from "./views";
+import { Planting } from "./planting";
 import { clay } from "./materials";
 
 // Smoothed terrain samples. Keep the entire T level, then ease into the J2 datum.
@@ -229,7 +230,10 @@ export async function buildEva(
     m.scale.set(w, h, w);
     return m;
   }
+  const leaves = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide });
+  const shade = paint(0x314324);
   function bed(a: number, b: number, d: number, tall: boolean, across = false) {
+    const plants = new Planting(Math.round(100*a + 1000*d));
     const count = Math.ceil((b - a) / 0.7),
       step = (b - a) / count;
     const h = tall ? 0.45 : 0.12;
@@ -257,20 +261,18 @@ export async function buildEva(
       const inset = 0.03;
       const trim = inset + 0.04; // The hedge overlaps its neighbour by 8 cm.
       const dirt = part("soil", step - inset * (start + end), 0.51, 0.035, h - 0.026, soil);
-      const core = part("hedge", step + 0.08 - trim * (start + end), 0.49, 0.73, h - 0.05, greens[1], 0.11);
+      const length = step + 0.08 - trim * (start + end);
+      const core = mesh(
+        "hedge",
+        new RoundedBoxGeometry(across ? .45 : length, .58, across ? length : .45, 1, .065),
+        shade, s, grade(s,z)+h+.41, z,
+      );
       dirt.position[along] += inset * (start - end) / 2;
       core.position[along] += trim * (start - end) / 2;
-      for (let j = 0; j < 3; j++) {
-        const t = ((j - 1) * step) / 3;
-        crown(
-          s + (across ? 0 : t),
-          z + (across ? t : 0),
-          0.24 + 0.065 * Math.sin(i * 13 + j),
-          0.275,
-          grade(s, z) + h + 0.55,
-          i + j,
-        );
-      }
+      plants.hedge(core.position, length, across, !!start, !!end);
+      // Long rows extend as far as 15 m. Let the camera cull each
+      // 2.8 m stretch independently when looking down at a planter.
+      if ((i + 1) % 4 === 0 || end) mesh("hedge-leaves", plants.takeGeometry(), leaves);
     }
   }
   bed(-15.96, -1.05, 1.34, false);
@@ -360,32 +362,14 @@ export async function buildEva(
   for (const d of [36.42, 33.84]) {
     box("tub", -0.89, d, 0.49, 0.39, 0.67, -0.07);
     box("soil", -0.89, d, 0.38, 0.05, 0.55, 0.28, soil);
+    const plants = new Planting(Math.round(d*100));
+    const soilTop = grade(-.89,d)+.33;
     for (let i = 0; i < 5; i++) {
-      crown(
-        -0.89,
-        d + 0.09 * (i - 2),
-        0.28 + 0.09 * Math.sin(i),
-        0.186,
-        grade(-0.89, d) + 0.48,
-        i,
-      );
+      const cover = crown(-.89,d+.09*(i-2),.15+.045*Math.sin(i),.14,soilTop+.05,i);
+      plants.cover(cover.position,cover.scale);
     }
-    box("vine", -0.98, d, 0.052, 2.41, 0.053, 0.32, soil);
-    for (let i = 0; i < 15; i++) {
-      // IMG_2493. Train the vine along the house. Keep the back
-      // clear of the plaster at s = -1.09 and preserve its front edge.
-      const radius = 0.13 + i * 0.009;
-      const depth = (radius + 0.11) / 2;
-      const spray = crown(
-        -0.97 + radius - depth,
-        d + (0.29 * Math.sin(i) * i) / 15,
-        0.19,
-        radius,
-        grade(-0.98, d) + 0.64 + i * 0.158,
-        i,
-      );
-      spray.scale.x = depth;
-    }
+    plants.vine(d,soilTop-.02);
+    mesh("vine-leaves", plants.takeGeometry(), leaves);
   }
   const shutter = paint(0x653320);
   box("shutter", -1.09, 31.8, 0.11, 1.32, 0.85, 0.83, shutter);
