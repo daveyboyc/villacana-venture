@@ -11,7 +11,7 @@ Updated 28 December 2026. The coordinator is not scheduled yet.
 
 ## Resort coverage map · #570
 
-[Map review](reviews/coverage-570/README.md) · [#695](https://github.com/daveyboyc/villacana-venture/pull/695). The dashboard separates walking, finish and source evidence. The current scene differs from the audit. Keep the archived issues visible and the ten garden gates unclassified. The optional area indicator follows in #571.
+[Map review](reviews/coverage-570/README.md) · [#695](https://github.com/daveyboyc/villacana-venture/pull/695). The dashboard separates walking, finish and source evidence. The current scene differs from the audit. Keep the archived issues visible and the ten garden gates unclassified. The [optional area indicator](reviews/coverage-571/README.md) in [#705](https://github.com/daveyboyc/villacana-venture/pull/705) uses the same data. Enable **Show area status and map links** in Camera & light to inspect either layer without losing the current pose.
 
 ## Review workflow
 

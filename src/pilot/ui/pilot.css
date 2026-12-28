@@ -80,3 +80,54 @@ body.touch .touch-only { display: block !important; }
   background: #291c14ed;
   color: white;
 }
+
+#area-status {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 14px);
+  left: calc(env(safe-area-inset-left) + 14px);
+  width: min(22rem, 100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 28px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #170f0bf0;
+  border: 1px solid #f2b36a70;
+  border-radius: 10px;
+  font-size: .87rem;
+  line-height: 1.25;
+}
+#area-status header { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 6px 10px; }
+#area-evidence { color: var(--amber); }
+#area-status a { display: grid; place-items: center; min-height: 44px; padding: 4px 8px; text-align: center; border-top: 1px solid #f2b36a55; }
+#area-status a + a { border-left: 1px solid #f2b36a55; }
+#area-status a[href] { pointer-events: auto; color: var(--ink); text-underline-offset: 2px; }
+#area-status a[href]:is(:hover, :focus-visible) { color: var(--amber); }
+body[data-play-notes-busy="true"] #area-status,
+#hud:has(#coverage-replay) #area-status,
+#place:has(+ #area-status:not([hidden])) { display: none; }
+@media (max-width: 560px) {
+  #area-status { top: calc(env(safe-area-inset-top) + 62px); }
+}
+/* Short portrait screens need a clear right-hand column for both Note buttons. */
+@media (max-width: 455px) and (max-height: 620px) {
+  #area-status { width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 130px); }
+}
+#area-map {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border: 0;
+  background: var(--bg);
+}
+#area-map[open] { display: flex; flex-direction: column; }
+#area-close { align-self: end; min-height: 44px; }
+#area-map iframe { width: 100%; min-height: 0; flex: 1; border: 0; }
+
+/* With the area display on, leave the short landscape right rail free for Note. */
+@media (orientation: landscape) and (max-height: 380px) {
+  #hud:has(#area-status:not([hidden])) #btn-run {
+    bottom: calc(env(safe-area-inset-bottom) + 30px);
+    right: calc(env(safe-area-inset-right) + 88px);
+  }
+}

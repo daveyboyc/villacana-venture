@@ -1,0 +1,42 @@
+stale false Elena
+Stale evidence
+Access ? Unverified
+Finish ? Unverified
+390 844 { x: 14, y: 109, w: 308, h: 73.234375, conflicts: [] }
+320 568 { x: 14, y: 82, w: 190, h: 73.234375, conflicts: [] }
+844 390 { x: 61, y: 14, w: 308, h: 73.234375, conflicts: [] }
+568 320 { x: 46, y: 14, w: 308, h: 73.234375, conflicts: [] }
+480 320 { x: 14, y: 62, w: 308, h: 73.234375, conflicts: [] }
+360 640 { x: 14, y: 110, w: 308, h: 73.234375, conflicts: [] }
+412 620 { x: 14, y: 110, w: 282, h: 73.234375, conflicts: [] }
+375 635 { x: 14, y: 106, w: 308, h: 73.234375, conflicts: [] }
+480 360 { x: 34, y: 62, w: 308, h: 73.234375, conflicts: [] }
+320 480 { x: 14, y: 82, w: 190, h: 73.234375, conflicts: [] }
+[
+  [ 82.5, 'Elena' ],
+  [ 84.24, 'Elena' ],
+  [ 84.26, 'Middle Pool' ],
+  [ 83.76, 'Middle Pool' ],
+  [ 83.74, 'Elena' ]
+]
+stale true Elena
+Stale evidence
+Access ? Unverified
+Finish ? Unverified
+390 844 { x: 14, y: 109, w: 308, h: 73.234375, conflicts: [] }
+320 568 { x: 14, y: 82, w: 190, h: 73.234375, conflicts: [] }
+844 390 { x: 61, y: 14, w: 308, h: 73.234375, conflicts: [] }
+568 320 { x: 46, y: 14, w: 308, h: 73.234375, conflicts: [] }
+480 320 { x: 14, y: 62, w: 308, h: 73.234375, conflicts: [] }
+360 640 { x: 14, y: 110, w: 308, h: 73.234375, conflicts: [] }
+412 620 { x: 14, y: 110, w: 282, h: 73.234375, conflicts: [] }
+375 635 { x: 14, y: 106, w: 308, h: 73.234375, conflicts: [] }
+480 360 { x: 34, y: 62, w: 308, h: 73.234375, conflicts: [] }
+320 480 { x: 14, y: 82, w: 190, h: 73.234375, conflicts: [] }
+[
+  [ 82.5, 'Elena' ],
+  [ 84.24, 'Elena' ],
+  [ 84.26, 'Middle Pool' ],
+  [ 83.76, 'Middle Pool' ],
+  [ 83.74, 'Elena' ]
+]
