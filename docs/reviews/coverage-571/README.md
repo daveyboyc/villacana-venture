@@ -54,3 +54,7 @@ After [#702](https://github.com/daveyboyc/villacana-venture/pull/702) and [#704]
 | Positions | [Keyboard trace](keys-H15.json) | [Touch trace](touch-H15.json) |
 
 Both traces use half render dimensions and full CSS viewports. Touch was recorded before #704. The keyboard repeat used the integrated scene. Both stay on valid floor, cross once each way, open the two correct layers and restore the player after closing the map. The final settled return offsets after walking are approximately 0.38 m on each. These are separate from the identical stored poses on map return.
+
+[Integrated controls](integrated/compare.jpg) · [Desktop](integrated/desktop.log) · [Touch](integrated/touch.log) · [Short landscape](integrated/touch-568.jpg) · [H9 door](integrated/desktop-door.jpg)
+
+The independent repeat on 7a80ae2e used both layers, walked across the boundary and back, opened Note and checked the seven clean views. The H9 door stopped the player at (−160.31812, 38.93524) for four held frames. The next 5, 15, 25 and 50 cm were all non-walkable. The short landscape check toggled Hurry and crouched with area status enabled.
