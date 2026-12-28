@@ -38,3 +38,19 @@ The independent [control poses](independent/controls.log) match the [Elena refer
 See the [desktop log](independent/desktop.log), [touch log](independent/touch.log) and [forced offline state](independent/desktop-offline.jpg). A deliberate HTTP 503 left the setting checked but removed map links and displayed Unknown area. The unassigned test camera in the desktop log actually belongs to Barraka Beach. Use the simulated empty cell and 503 as the negative controls. The [door approach](independent/desktop-door-stop.jpg) checks the area label only.
 
 The detached reviewer approved runtime 1a76b3ad and the short-landscape stylesheet in 4030663d. The test-only current ratings and unavailable data cases are separate from the production register.
+
+## Integration
+
+After [#702](https://github.com/daveyboyc/villacana-venture/pull/702) and [#704](https://github.com/daveyboyc/villacana-venture/pull/704), the rebuilt candidate 7a80ae2e includes the North Pool and Elena changes on 55c0489a. The HUD, dashboard, camera settings and grid have no further changes. The repeat test waits for the closing frame to detach and keyboard focus to return before attempting to open the other layer. An earlier run stalled during rapid layer switching.
+
+| H15 | Keyboard · 768 × 432 | Touch · 390 × 754 |
+|---|---|---|
+| Before opting in | [Default](keys-H15-default.jpg) | [Default](touch-H15-default.jpg) |
+| Visible | [Elena](keys-H15-enabled.jpg) | [Elena](touch-H15-enabled.jpg) |
+| Saved preference | [Reload](keys-H15-reload.jpg) | [Reload](touch-H15-reload.jpg) |
+| Outward | [Middle Pool](keys-H15-out.jpg) | [Middle Pool](touch-H15-out.jpg) |
+| Return | [Elena](keys-H15-back.jpg) | [Elena](touch-H15-back.jpg) |
+| HUD off | [Clean](keys-H15-clean.jpg) | [Clean](touch-H15-clean.jpg) |
+| Positions | [Keyboard trace](keys-H15.json) | [Touch trace](touch-H15.json) |
+
+Both traces use half render dimensions and full CSS viewports. Touch was recorded before #704. The keyboard repeat used the integrated scene. Both stay on valid floor, cross once each way, open the two correct layers and restore the player after closing the map. The final settled return offsets after walking are approximately 0.38 m on each. These are separate from the identical stored poses on map return.

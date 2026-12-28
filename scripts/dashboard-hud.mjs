@@ -73,6 +73,9 @@ try {
     if (layer === "access") await activate(frame.locator("#return"));
     else await page.keyboard.press("Escape");
     await page.locator("#area-map").waitFor({state:"hidden",timeout:30000});
+    await page.locator("#area-map iframe").waitFor({state:"detached",timeout:30000});
+    await page.waitForFunction(id => document.activeElement?.id === id, "area-" + layer,{timeout:30000});
+    console.log("Resumed from",layer);
     assert.deepEqual(await pose(),before);
   }
   console.log("Note control",await page.locator("#pn-capture").isVisible());
