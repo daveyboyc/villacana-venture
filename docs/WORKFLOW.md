@@ -66,3 +66,17 @@ from the same viewpoint with it. If the photos contradict a note, say so in its 
 - something would be deleted that the work did not create
 
 Put the question under **For Dave** in STATUS.md, and carry on with another piece.
+
+
+## Agent completion report
+
+Every builder, verifier and coordinator ends each job, including blocked runs, with this short report. Put it in the agent response. The coordinator carries the combined result into the PR and run log and gives Dave the short version. Keep builder findings out of the verifier’s initial brief.
+
+| Field | What to say |
+|---|---|
+| TLDR | One sentence on the result for a visitor or agent. Distinguish audited, implemented, verified, merged and live. |
+| Evidence | Link the issue, PR, tested SHA, checks and captures. State failures, skipped checks and uncertainties. |
+| Next | Name the highest priority eligible action, its owner and any dependency. Link the [checkpoint](resort-coverage/WORKFLOW.md#resumable-checkpoint) for unfinished work. |
+| Possible lesson | What happened, what cost or defect it caused, one specific workflow or test change to try, and how to tell if it works. Say “No new lesson” when appropriate. |
+
+The coordinator checks proposals against RUN_LOG lessons before the next run. Record a proposal with its source and a trial or follow-up. Promote it to Lessons only when evidence changes what the next run should do. Record why a trial was accepted or dropped. Take rule changes to Dave under **For Dave**. A proposal alone never changes a gate or grants approval.

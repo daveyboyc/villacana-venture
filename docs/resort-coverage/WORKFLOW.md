@@ -45,6 +45,39 @@ gh pr list --state open --limit 100
 
 Confirm the draft exists before building. If another claim overlaps, the lower PR number wins. Stop overlapping edits and release or rescope the later claim. On restart, fetch the existing branch and resume its checkpoint. Keep other agents' changes intact. Push each stage with the last tested commit, open questions and next action in the PR.
 
+## Resumable checkpoint
+
+After each stage, push the branch and update one checkpoint in the draft body. Keep the claim and review history intact. Do this before pausing, switching agents or waiting on a dependency. Include blocked and rejected work. Keep verifier conclusions separate until the fresh reviewer has made independent captures.
+
+~~~text
+Checkpoint · UTC · issue / PR · owner / role · branch · stage
+Base SHA · pushed head · last tested SHA or untested · reviewed SHA or pending
+Owned files / port / neighbours · evidence paths · commands and actual results
+Blocker or open question · who owns it · condition to resume
+Next action · exact command or named review · remaining checks
+~~~
+
+After merge, carry the delivery result into the tracking issue or its existing handover thread. See the [North Pool production checkpoint](https://github.com/daveyboyc/villacana-venture/issues/451#issuecomment-8147156792). Include the merged and deployed revisions, permanent camera links, live checks, remaining uncertainties and next action. Keep a pending deployment distinct from verified delivery.
+
+On restart, read the latest issue comments with `gh issue view "$issue" --json state,body,comments`. A production checkpoint resumes on current main containing the merge. For unfinished work, confirm ownership with the coordinator. From the repo root inspect the existing claim and check that the branch still matches the advertised head. Replace the example number with the PR number.
+
+~~~bash
+set -e
+pr=123
+gh pr view "$pr" --json state,headRefName,headRefOid,body,files,comments
+test "$(gh pr view "$pr" --json state -q .state)" = OPEN
+branch=$(gh pr view "$pr" --json headRefName -q .headRefName)
+git fetch origin main
+git fetch origin "refs/heads/$branch"
+candidate=$(git rev-parse FETCH_HEAD)
+test "$candidate" = "$(gh pr view "$pr" --json headRefOid -q .headRefOid)"
+git worktree list
+git log -4 --oneline "$candidate"
+git diff --stat origin/main..."$candidate"
+~~~
+
+Reuse your existing builder worktree after checking its status. On a fresh clone with no local builder branch, use `git worktree add -b "$branch" "../resume-$pr" "$candidate"`. Preserve dirty work. If ownership, head, base or dependencies changed, reconcile with the owner and recheck affected evidence before continuing. A verifier gets a separate detached checkout and the limited brief below. Never open a duplicate claim to recover work.
+
 ## Build and verify
 
 The builder sets up the checkout with `npm ci` and uses a dedicated port for Vite. The builder records the starting main SHA, captures the baseline and makes a reproducible failing check for a defect. For each affected area run `python3 scripts/photo_loop.py --area AREA` and `python3 scripts/audit_wall_candidates.py --area AREA`. Review inventory, structure and levels before detail. Reuse shared shape and level data in both consumers. Follow [placement verification](../PLACEMENT_VERIFICATION.md) and retain explicit estimates, discrepancies and missing-photo requests.
@@ -103,3 +136,6 @@ See the [worked photo and browser example](../reviews/resort-coverage/README.md)
 - Estimates, placement flags, discrepancies, requests and next action
 - After merge, deployed SHA, live camera URL and result
 ~~~
+
+
+End the handover with the [agent completion report](../WORKFLOW.md#agent-completion-report). Preserve the detailed evidence above.
