@@ -1,0 +1,155 @@
+{
+  "log": [
+    {
+      "id": "walkStart",
+      "xyz": [
+        -155.33,
+        1.7567958190576984,
+        38.82
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -10,
+      "fov": 62,
+      "time": "golden",
+      "ground": 0.13333333333333333,
+      "walkable": true,
+      "frames": 5
+    },
+    {
+      "id": "walkGate",
+      "xyz": [
+        -165.88992428155115,
+        2.018288909388475,
+        44.89414843532875
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -10,
+      "fov": 62,
+      "time": "golden",
+      "ground": 0.4,
+      "walkable": true,
+      "frames": 51
+    },
+    {
+      "id": "walkStop",
+      "xyz": [
+        -165.88996583460192,
+        2.0201394050972517,
+        44.894172146325054
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -10,
+      "fov": 62,
+      "time": "golden",
+      "ground": 0.4,
+      "walkable": true,
+      "frames": 62
+    },
+    {
+      "id": "walkReturn",
+      "xyz": [
+        -154.66338824083155,
+        1.6125463602094268,
+        38.48854839564474
+      ],
+      "yaw": 240.29000000000002,
+      "pitch": -10,
+      "fov": 62,
+      "time": "golden",
+      "ground": 0,
+      "walkable": true,
+      "frames": 100
+    },
+    {
+      "id": "walkLane",
+      "xyz": [
+        -146.7713515369815,
+        1.617722512440445,
+        49.787808927715176
+      ],
+      "yaw": 329.78,
+      "pitch": -6,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0,
+      "walkable": true,
+      "frames": 116
+    },
+    {
+      "id": "walkCorner",
+      "xyz": [
+        -144.88716412873694,
+        1.6241974354163806,
+        53.02074832514669
+      ],
+      "yaw": 329.78,
+      "pitch": -6,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0,
+      "walkable": true,
+      "frames": 133
+    },
+    {
+      "id": "gardenStair",
+      "xyz": [
+        -161.95953637165366,
+        1.6234800295022034,
+        23.886673963707093
+      ],
+      "yaw": 185,
+      "pitch": -21.999999999999996,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0,
+      "walkable": true,
+      "frames": 140
+    },
+    {
+      "id": "walkNorth",
+      "xyz": [
+        -157.55,
+        1.6160118369952319,
+        31.29
+      ],
+      "yaw": 329.99999999999994,
+      "pitch": -7,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0,
+      "walkable": true,
+      "frames": 147
+    },
+    {
+      "id": "walkStone",
+      "xyz": [
+        -159.96007575836168,
+        1.624242118394389,
+        27.1170219540095
+      ],
+      "yaw": 329.99999999999994,
+      "pitch": -7,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0,
+      "walkable": true,
+      "frames": 167
+    },
+    {
+      "id": "walkNorthReturn",
+      "xyz": [
+        -157.54964954059653,
+        1.6208585165136582,
+        31.28930998272206
+      ],
+      "yaw": 329.99999999999994,
+      "pitch": -7,
+      "fov": 65,
+      "time": "golden",
+      "ground": 0,
+      "walkable": true,
+      "frames": 186
+    }
+  ],
+  "errors": []
+}

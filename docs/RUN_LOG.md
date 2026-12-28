@@ -47,6 +47,13 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Calle Elena
+
+- **Audit** — [#601](https://github.com/daveyboyc/villacana-venture/pull/601) includes [the #567 inventory and repair proposals](coverage/areas/elena/README.md). Eight mapped segments work both ways. The garden spur stops short and two possible tunnel locations remain unplaced. The Base view at H9 is almost blank.
+The 1,581 records include 104 Base features. Compare IMG_2686 and IMG_2974 with the six benchmark cameras. Preserve private gates and check north garden planting with #564.
+- **Checks** — [Independent desktop and touch review](coverage/areas/elena/independent/README.md) of 74b8eda8. See the PR for integrated checks. The runtime is unchanged. Keep unresolved access, placement and finish findings open for #568.
+- **Next** — The #568 coordinator will reconcile the area evidence with its neighbours. **Possible lesson** — The #594 preflight trial confirmed current inputs before dispatch. Repeat it after any shared runtime change.
+
 ### 28 December 2026 · Coverage evidence after the North Pool stair update
 
 - **Review** — [#606](https://github.com/daveyboyc/villacana-venture/pull/606) refreshes the [coverage inputs](reviews/coverage-605/README.md) invalidated by #603 and #608. [Final verifier review](reviews/coverage-605/independent/foliage/README.md) on 6613dc7666200e8d49eac5e18679d0b84bb78829. [Independent review](reviews/coverage-605/independent/README.md) at 9f4abcba3848cdc1dbf6585362ff989295358428. See the PR for integrated checks.
