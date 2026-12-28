@@ -12,6 +12,7 @@ import { buildPatios } from "../areas/MP1/patios";
 import { buildWestFronts } from "../areas/MP1/westFronts";
 import { buildGatewayPatio } from "../areas/NP1";
 import { patioWalk } from "../areas/NP1/plan";
+import { buildNorthPoolSides } from "../areas/NP2";
 import { frontageWalk, local as frontageLocal } from "../areas/MP2/plan";
 import { landingEnd } from "../areas/MP1/grade";
 import { buildW1 } from "../areas/W1";
@@ -137,6 +138,7 @@ export async function buildWorld(scene: THREE.Scene, progress: (p: number, t: st
   group.add(buildE1(M, gmat));
   group.add(buildMP2(M,q.foliageDensity));
   group.add(buildPatios(M));
+  group.add(buildNorthPoolSides(M));
   group.add(buildWestFronts(M));
   strip(RAMP, RUN, b0Run, -1.12, 1.12, RISE);
   // Intersect each side of the oblique Miguel passage with the south

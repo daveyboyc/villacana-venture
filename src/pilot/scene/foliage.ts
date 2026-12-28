@@ -7,6 +7,7 @@ import { floor as patioFloor, onPatio, patioFront, patioWest } from "../areas/NP
 import { checkpoint, replaceBeds, station } from "../areas/W1/plan";
 import { patioHedges, patioShrubs, patioTrees } from "../areas/MP1/patios";
 import { poolWestFront, westVines } from "../areas/MP1/westFronts";
+import * as northSides from "../areas/NP2/plan";
 import walls from "../../../data/lane_walls.json";
 import junction from "../../../data/elena_junction_details.json";
 import north from "../../../data/elena_north.json";
@@ -2322,7 +2323,11 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   tallPalm(-188.4,75.6,9); // superseded by the low fan palm in IMG_3088
   discardPalm();
   // Set the palm near z=92 back from the stucco face along its outward normal.
-  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.4, 92.24, 10.5], [-152.0, 90.0, 12]] as const) tallPalm(x, z, h);
+  for (const [x, z, h] of [[-197.6, 59.5, 12], [-186.0, 31.0, 11.5], [-136.0, 30.0, 12.5], [-171.4, 92.24, 10.5], [-152.0, 90.0, 12]] as const) {
+    const underPatio = northSides.clearOfPalms(x, z) ? discardPlant() : undefined;
+    tallPalm(x, z, h);
+    underPatio?.();
+  }
   // IMG_2204/2206 show a spreading crown over the dining table. The
   // procedural palm emerged through the roof and the two cypresses cut
   // across the lawn. Preserve their random draws for adjacent gardens.
@@ -4265,15 +4270,18 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
   const westTip: P2 = [-138.08,90.62], westBend: P2 = [-137.92,92.25];
   hedgeRow(...westTip,...westBend,1.44,.8,0,0,true);
   for (const h of patioHedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
-  for (const { at: [x, z], radius, height } of patioShrubs) {
+  const clippedShrubs = (shrubs: { at: P2; radius: number; height: number }[]) => {
+  for (const { at: [x, z], radius, height } of shrubs) {
     const tiers = Math.max(2, Math.round((height - radius) / (radius * 0.4)));
     for (let k = 0; k < tiers; k++) leafBall(x, radius * 0.8 + ((height - radius * 1.65) * k) / (tiers - 1), z, radius * (0.88 + 0.12 * Math.sin((Math.PI * (k + 0.6)) / tiers)), 230, 0, leafS, 0.085);
     obstacles.push({ x, z, r: radius * 0.8 });
   }
+  };
+  clippedShrubs(patioShrubs);
   for (const t of patioTrees) if (t.pollard) tree(...t.at, t.height, t.crown, true); else featheryTree(...t.at, t.height, t.crown, t.lean);
   // Climbers on the traced west fronts, replacing the generated ones above.
-  const vine = mulberry32(2680);
-  for (const v of westVines) {
+  const climb = (vines: Pick<typeof westVines[number], "path" | "out" | "spread" | "leaves" | "pink">[], vine: () => number) => {
+  for (const v of vines) {
     const line = new THREE.CatmullRomCurve3(v.path.map((p) => new THREE.Vector3(...p)));
     for (let i = 0; i < 12; i++) {
       const a = line.getPoint(i / 12), b = line.getPoint((i + 1) / 12);
@@ -4290,6 +4298,8 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       else place(leafS, x, y, z, vine() * 6, vine() * 6, vine() * 6, range(vine, 0.1, 0.16), green(vine));
     }
   }
+  };
+  climb(westVines, mulberry32(2680));
 
   // IMG_2206 x800–1050 and IMG_2204 x405–825. Young olive tips
   // rise unevenly out of the existing clipped bank. Leave the flight
@@ -5622,6 +5632,12 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
       }
     }
   }
+  // North pool, east side and south-west corner (areas/NP2). Last, so all the planting above keeps its random draws.
+  for (const h of northSides.hedges) hedgeRow(...h.from, ...h.to, h.height, h.depth);
+  clippedShrubs(northSides.shrubs);
+  for (const t of northSides.trees) tree(...t.at, t.height, t.crown, false);
+  climb(northSides.vines, mulberry32(3168));
+
   // Restore one-based instance IDs across gaps left by trimmed lawn blades.
   while (turfSeeds.length < tuftS.mats.length) turfSeeds.push(++turfSeed);
   tuftS.geo.setAttribute("aSeed",new THREE.InstancedBufferAttribute(Uint16Array.from(turfSeeds),1));

@@ -117,11 +117,11 @@ export const fronts: Front[] = [
 export const balconyCut: P2[] = [[-116.64, 101.87], [-117.36, 100.62], [-113.19, 98.2], [-112.53, 99.32]];
 
 /** The photographed front that a wall face belongs to, whichever way round the face runs. */
-export function frontOn(p: P2, q: P2) {
+export function frontOn(p: P2, q: P2, among = fronts) {
   const on = (f: Front, [x, z]: P2) => {
     const dx = f.to[0] - f.from[0], dz = f.to[1] - f.from[1], l = Math.hypot(dx, dz);
     const u = ((x - f.from[0]) * dx + (z - f.from[1]) * dz) / l;
     return u > -0.05 && u < l + 0.05 && Math.abs((x - f.from[0]) * dz - (z - f.from[1]) * dx) / l < 0.12;
   };
-  return fronts.find((f) => on(f, p) && on(f, q));
+  return among.find((f) => on(f, p) && on(f, q));
 }

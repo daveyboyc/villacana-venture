@@ -13,6 +13,7 @@ import { middleDeck } from "./poolPlan";
 import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
 import { poolWestFront } from "../areas/MP1/westFronts";
 import { claimFront } from "../areas/NP1";
+import { northFront } from "../areas/NP2/plan";
 import { westBed as gatewayBed } from "../areas/NP1/plan";
 import garden from "../../../data/cervantes_garden_door.json";
 import north from "../../../data/elena_north.json";
@@ -1692,8 +1693,16 @@ export function buildArchitecture(M: Mats): Architecture {
         const upper = gardenUpper(p,q);
         const claimed = claimFront(p,q,H);
         const west = poolWestFront(p,q);
-        const pictured = frontOn(p, q);
-        if (pictured) photographedFront(B, { p, d, n, len, H }, pictured, lanterns);
+        const side = northFront(p, q), behind = side !== "open" ? side?.wall : undefined;
+        const pictured = frontOn(p, q) ?? (side !== "open" ? side?.front : undefined);
+        if (behind) {
+          // The map draws the balcony as part of the house. The real wall stands behind it.
+          const [a, b] = behind, l = Math.hypot(b[0]-a[0],b[1]-a[1]), t: P2 = [(b[0]-a[0])/l,(b[1]-a[1])/l];
+          const wall: EdgeInfo = { p: a, q: b, d: t, n: [t[1],-t[0]], len: l, H, kind: "pool" };
+          photographedFront(B, wall, pictured!, lanterns);
+          parapet(B, wall);
+        } else if (side === "open") { /* the balcony's ends */ }
+        else if (pictured) photographedFront(B, { p, d, n, len, H }, pictured, lanterns);
         else if (upper) gardenCasements(B,{p,d,n,len,H},upper === "loggia");
         else if (!claimed && west !== "traced") finish.quad([q[0], -0.02, q[1]], [p[0], -0.02, p[1]], [p[0], wallTop, p[1]], [q[0], wallTop, q[1]], 0, -0.02);
         // classify by what lies just outside
@@ -1723,7 +1732,7 @@ export function buildArchitecture(M: Mats): Architecture {
         // Keep procedural candidates in their original order for B0's seeded
         // foliage stream. Discard only the geometry covered by the W1 front.
         const w1Replaced = replaceFront(mx,mz);
-        const undo = w1Replaced || claimed || west === "traced" ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
+        const undo = w1Replaced || claimed || west === "traced" || behind || side === "open" ? checkpoint([...Object.values(B).map((m: MeshBuilder)=>m.idx),
           IRON_SMOOTH,TILE_MOUTHS,lanterns]) : undefined;
         const e: EdgeInfo = { p, q, d, n, len, H, kind, lane };
         // how deep the house runs behind this wall (for the roof pitch)
@@ -1755,11 +1764,11 @@ export function buildArchitecture(M: Mats): Architecture {
             windowUnit(B,edgeBox(e),e.len/2,1.70,northPatioY,northPatioY+2.19);
             porchGallery(B,e);
           }
-          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: !!pictured, shadeHost: greyShadeHost(e) });
+          if (rng() < 0.35 && len > 2) climbers.push({ p, q, n, top: Math.min(H, 3.2), hidden: !!pictured || !!side, shadeHost: greyShadeHost(e) });
         }
         if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
-        } else if (west || creamPorch(e) || greyShadeHost(e) || westParapet(e) || westIronBay(e)) {
+        } else if (west || side || creamPorch(e) || greyShadeHost(e) || westParapet(e) || westIronBay(e)) {
           parapet(B, e); // the photos show flat white tops round the west of the pool
         } else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);
