@@ -32,3 +32,37 @@ The browser comparison intercepts the same skeleton response for each consumer a
 [First review of 243d45d1](round1/ROUND1.md) rejected the plain deck, stepped raster perimeter and missing rings. [P2M](round1/P2M.jpg) and [Enrique](round1/stairs.jpg) preserve the rejected views. The original Base one-metre snap limit also left two ladder anchors off the lip. The reviewer identified both from their original pins. The existing web photo notes for main-pool-15 to 17 specify steel rails at the pool edge. Project only those estimated Main ladders to the nearest wall. Keep the raw source coordinates for comparison and the unresolved longitudinal positions under `main-deck-fittings-and-finish`.
 
 For the matched stills run `node docs/reviews/main-569/match.cjs http://127.0.0.1:5180 /path/to/output` against each checkout. This diagnostic uses the normal renderer once for each still and records the camera, permission and light. It cannot measure performance or continuity. Diagnostic moves to unsupported positions confer no access.
+
+## Second review and disposition
+
+**Parked after two visual rejections.** The [independent review](round2/VERDICT.md) of `e371fdb2` rejected the grass break at the stair-side paving. Compare the [original IMG_2777](../../../public/photos-ref/IMG_2777.jpg), [initial unsolved lens](round2/IMG_2777.jpg) and [low close-up](round2/mat.jpg). The mat ends in turf. A post meets the ground but its mounting plate is buried under the 25 mm surface layer. Do not accept the patch as a faithful restoration. The standing positions along the wall and the two outer ring posts remain estimates.
+
+| Diagnostic | b26eeff8 before | Repairs after | Result |
+|---|---|---|---|
+| Deck | [Midday](before/midday-deck.jpg) · [Golden](before/golden-deck.jpg) | [Midday](after/midday-deck.jpg) · [Golden](after/golden-deck.jpg) | Both waters and slab joints visible, diagnostic start allowed |
+| Enrique | [Midday](before/midday-stairs.jpg) · [Golden](before/golden-stairs.jpg) | [Midday](after/midday-stairs.jpg) · [Golden](after/golden-stairs.jpg) | Paving detached, approach not walkable |
+| Lawn | [Midday](before/midday-lawn.jpg) · [Golden](before/golden-lawn.jpg) | [Midday](after/midday-lawn.jpg) · [Golden](after/golden-lawn.jpg) | Paths and frontage incomplete |
+| Reverse | [Midday](before/midday-reverse.jpg) · [Golden](before/golden-reverse.jpg) | [Midday](after/midday-reverse.jpg) · [Golden](after/golden-reverse.jpg) | Outside dry support |
+| Gate | [Fallback](before/midday-fallback.jpg) · [Low](before/midday-low.jpg) | [Fallback](after/midday-fallback.jpg) · [Low](after/midday-low.jpg) | Closed |
+
+All 12 [original positions](before/travel.json) match the [candidate positions](after/travel.json). The six lower-level sockets passed the [support and collision check](socket-result.txt). The northwest diagonal strikes a rail. The original endpoints and negative sample remain in the test, with a detour around the actual ladder. [Browser source comparison](shared.jsonl) reproduced both shifted vertices in both pages. This test spanned edits to fitting placement, so repeat on the release revision. No physical device certification.
+
+The loaded Base comparison of b26eeff8 with 01e68708 kept 892 features and moved from 16,808 to 16,810 components. The [complete component delta](loaded-model-delta.txt) shows two ladder signatures replaced and two finishes added. The candidate’s other loader state, route and view exports were stopped on rejection. Keep the committed register as the main baseline. Rerun all inputs and reconcile changes before claiming parity.
+
+[Whole resort patrol](https://github.com/daveyboyc/villacana-venture/actions/runs/52361405843/job/161954046161) failed on 01e68708. The flood reached all four regions but found P2M outside the walk alongside the known private P2E. The public camera list currently includes P2M. Preserve the exact diagnostic link, keep unconfirmed approaches closed and resolve camera registration before acceptance. The patrol remains unchanged.
+
+Resume after the requested landing and reverse photographs in `main-deck-enrique-landing` and `main-deck-enrique-reverse`. Establish a common edge for the two finishes in Base and P2, check the mat and ring plate against that surface, repeat the original failing cameras and get fresh independent review.
+
+## Preview check
+
+The [preview capture](visit.jpg) and [keyboard trace](visit.json) came from PR #694 at 01e68708. In Performance at midday with HUD enabled the player started in coast at (−4.85, 87.3), yaw 273°, pitch −12°, camera FOV 62°, ground Y −2.83 m. The A/D return finished within 9 cm of the start without a reset. Both water centres rejected standing. This is an isolated spawn on a temporary review build. The first capture used the frozen HUD-off mode and was discarded for movement.
+
+## Open Base comparison
+
+The [Layout overview](round2/Layout.jpg) and [matched P2M view](round2/Layout-P2M.jpg) show the deep blue toddler water and broader pale coping joints. The [Afterlight view](round2/P2M.jpg) still reads as a lighter blue basin with a thin lip. Preserve the animated water and check its tint and coping against Base before granting material parity. The two-tier clubhouse and lawn connection in Layout remain separate missing coverage. Neither supports a public route claim.
+
+## Verification record
+
+The 01e68708 [GitHub run](https://github.com/daveyboyc/villacana-venture/actions/runs/52361405843) failed the whole-resort patrol. Preview deployment, validation, placement, source, scene, Elena and Eva-to-beach checks passed on that revision. Locally, typecheck and production build passed. Source reported six known failures and no new failure. Scene reported no new or worse faults. The layout browser test timed out while taking the closed-gate screenshot with the bundled shell. With system Chromium it passed 21 routes in both directions over 482 segments. The placement change gate passed again after adding the photo requests. That gate explicitly requires renderer review. Neither these results nor the preview establish final acceptance.
+
+The current source stays parked. Do not reuse the incomplete runtime evidence as a fresh combined report. The remaining patrols, all protected Elena comparisons, matched performance measurements, final CI, production deployment and live walk still need a release candidate.

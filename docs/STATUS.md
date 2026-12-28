@@ -21,7 +21,7 @@ The [gate hedge review](reviews/north-688/README.md) covers recessed leaf shadin
 
 ## Whole-resort coverage
 
-**The 13 inventories are reconciled. Public exploration is incomplete.** [Register #568](coverage/whole-resort/README.md) · [85 repair scopes](coverage/whole-resort/repairs.md) · [Device budgets](coverage/whole-resort/devices.md). All ten tested public directions show defects. Keep 218 unknown access records and 11 unplaced tunnels open. Next prove the shared reader at the Main and toddler basins under #569. Keep the Barraka hold.
+**The 13 inventories are reconciled. Public exploration is incomplete.** [Register #568](coverage/whole-resort/README.md) · [85 repair scopes](coverage/whole-resort/repairs.md) · [Device budgets](coverage/whole-resort/devices.md). All ten tested public directions show defects. Keep 218 unknown access records and 11 unplaced tunnels open. The [#569 deck review](reviews/main-569/README.md) is parked on [#694](https://github.com/daveyboyc/villacana-venture/pull/694) after two visual rejections. The mat ends in grass at Enrique’s steps. Collect the landing and reverse views before resuming. P2M is disconnected and fails the whole-resort patrol. No public approach, parity or Elena finish credit. Keep the Barraka hold.
 
 **[North Pool #564](coverage/areas/north-pool/README.md)** · [PR #597](https://github.com/daveyboyc/villacana-venture/pull/597) confirms a missing east shower. Its mapped position intersects the pump. The 26-leg perimeter and corrected 32-leg approach passed. The refreshed report accounts for all 2,019 rows. No placement or area approval.
 
@@ -118,7 +118,7 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 
 ## Notes
 
-[Delivery and automatic intake](WORKFLOW.md#notes-from-dave) · #609. Three recent notes reported by Dave were absent from the inbox at the initial check. Await receipts before assigning IDs or closing anything.
+[Delivery and automatic intake](WORKFLOW.md#notes-from-dave) · #609. All nine uploads are present through 1263fd80. [#700](https://github.com/daveyboyc/villacana-venture/pull/700) owns the three latest checks. Keep their camera evidence separate from Main Pool.
 
 | # | Note | Said | State |
 |---|---|---|---|
@@ -128,6 +128,9 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 | 4 | `2026-12-23T12-33-41Z_elena-north_6gs1` | Sync test only | Closed, no change asked for |
 | 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Closed: the top rests on full piers and side walls. Verifier compared the same view, `after-note-5.jpg` |
 | 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | Independently reviewed at the saved camera in [#538](reviews/elena-north-notes/README.md). Base still has sparser planting and a simpler lamp bracket. The portal wall lantern and grille follow shared Afterlight positions. New grilles flank the entrance and low planting fills the returns. Wider parity remains open. |
+| 7 | `2026-12-26T11-32-00Z_elena-north_5o2l` | Plant in doorway wall | [#697](https://github.com/daveyboyc/villacana-venture/issues/697) · receipt 1263fd80 · north entrance |
+| 8 | `2026-12-27T09-36-30Z_elena-south_iwcw` | Plants through kerb | [#698](https://github.com/daveyboyc/villacana-venture/issues/698) · receipt 018deaa · south planter |
+| 9 | `2026-12-28T12-57-44Z_cervantes_ku63` | Soil protruding through wall | [#699](https://github.com/daveyboyc/villacana-venture/issues/699) · receipt 013d865 · reverse angle of south planter |
 
 ## Known shortfalls in live Afterlight areas
 

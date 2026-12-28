@@ -47,6 +47,14 @@ From run 1 (25 December 2026):
 
 ## Entries
 
+### 28 December 2026 · Main and toddler deck · #569
+
+- **Parked** · [#694](https://github.com/daveyboyc/villacana-venture/pull/694) from b26eeff8. Two separate waters, a dry circuit, shared fittings and finish geometry in the draft. No production change. Keep #452 held and #626 unresolved.
+- **Evidence** · [Round one and two](reviews/main-569/README.md). The verifier rejected the bare sawtooth edge and missing rings on 243d45d1. The repair e371fdb2 restored the three rings, ladder mounts and slabs. The second review found a grass gap across the mat in the IMG_2777 comparison and at low eye height. Neither approval nor a solved camera is available.
+- **Checks** · Both circuit directions, water and gate controls, keyboard and emulated touch, both-page source perturbation, typecheck, build, placement gate, source and scene passed. The whole-resort patrol failed on P2M isolation. Candidate report refresh stopped on rejection. The main register still reproduces with 19,319 records. No device certification.
+- **Next** · Request the bottom landing and reverse ladder views recorded in data/photo_requests.json. Recheck the shared paving boundary and actual fixture supports. Keep the P2M diagnostic pose and avoid implying public access. Reconcile current main and refresh all runtime evidence before release.
+- **Lesson** · Verify vertex counts and support under individual fittings. A named paving mesh had no triangles and two estimated ladder pins missed the lip by over two metres.
+
 ### 28 December 2026 · Whole-resort audit and repair order
 
 - **TLDR** · [#610](https://github.com/daveyboyc/villacana-venture/pull/610) reconciles 13 inventories into [19,319 unique records](coverage/whole-resort/README.md). The 11,482 findings and 85 scopes include unresolved evidence. No construction or access approval.

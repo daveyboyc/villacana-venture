@@ -1,0 +1,59 @@
+{
+  formerSocketClear: true,
+  blockedNW: true,
+  sockets: [
+    {
+      id: 'main-pool-15',
+      u: -27.74239939498741,
+      v: 96.22028031320583,
+      error: 7.629394538355427e-8,
+      supported: true
+    },
+    {
+      id: 'main-pool-15',
+      u: -28.12202769617005,
+      v: 95.89488462647783,
+      error: 7.629394538355427e-8,
+      supported: true
+    },
+    {
+      id: 'main-pool-16',
+      u: -7.79936674561775,
+      v: 96.67698763028156,
+      error: 7.629394893626795e-8,
+      supported: true
+    },
+    {
+      id: 'main-pool-16',
+      u: -8.124762432345715,
+      v: 97.05661593146422,
+      error: 7.629394538355427e-8,
+      supported: true
+    },
+    {
+      id: 'main-pool-17',
+      u: -29.233750450331513,
+      v: 82.8074041521576,
+      error: 7.629394538355427e-8,
+      supported: true
+    },
+    {
+      id: 'main-pool-17',
+      u: -28.94313135347197,
+      v: 82.40053741655424,
+      error: 7.629394538355427e-8,
+      supported: true
+    }
+  ],
+  fittings: true,
+  finish: true,
+  datumError: 0,
+  floor: -2.83,
+  failed: [],
+  surfaces: [ 'main', 'middle', 'north', 'south', 'toddler' ],
+  registry: [ 'main', 'middle', 'north', 'south', 'toddler' ],
+  guards: true,
+  changed: true,
+  outside: false,
+  water: 2
+}
