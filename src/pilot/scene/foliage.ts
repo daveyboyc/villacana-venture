@@ -5676,23 +5676,23 @@ export function buildFoliage(M: Mats, archi: Architecture, density: number, isWa
     // Full to the ground: the lower half keeps the width of the middle.
     const skirt = (ny: number) => ny < 0 ? 0.92 / Math.max(0.3, Math.sqrt(1 - ny * ny)) : 1;
     for (let i = 0; i < pos.count; i++) {
-      const [nx, ny, nz] = [pos.getX(i), pos.getY(i), pos.getZ(i)], r = 0.56 * lobe(nx, ny, nz) * skirt(ny);
-      pos.setXYZ(i, x + nx * r * a, Math.max(0, h * (0.42 + 0.42 * ny)), z + nz * r * b);
+      const [nx, ny, nz] = [pos.getX(i), pos.getY(i), pos.getZ(i)], r = 0.36 * lobe(nx, ny, nz) * skirt(ny);
+      pos.setXYZ(i, x + nx * r * a, Math.max(0, h * (0.38 + 0.36 * ny)), z + nz * r * b);
     }
     heart.computeVertexNormals();
     cores.push(heart);
-    const n = 1050 * (a + b) * h * D;
+    const full = Math.max(D, 0.8), n = 1500 * (a + b) * h * full; // never thin enough to show the heart
     for (let i = 0; i < n; i++) {
       const u = vineTone() * 2 - 1, turn = vineTone() * Math.PI * 2, w = Math.sqrt(1 - u * u);
       const [nx, ny, nz] = [w * Math.cos(turn), u, w * Math.sin(turn)], deep = Math.pow(vineTone(), 0.6);
-      const r = lobe(nx, ny, nz) * (0.5 + 0.5 * deep) * skirt(ny);
-      const y = h * (0.44 + 0.52 * ny * (0.75 + 0.25 * deep) * lobe(nx, ny, nz));
+      const r = lobe(nx, ny, nz) * (0.3 + 0.7 * deep) * skirt(ny);
+      const y = h * (0.44 + 0.52 * ny * (0.6 + 0.4 * deep) * lobe(nx, ny, nz));
       if (y < 0.04) continue;
       const px = x + nx * r * a, pz = z + nz * r * b;
       if (bloom && deep > 0.35 && ny > -0.45 && vineTone() < bloom.share * (0.6 + 0.8 * Math.max(0, Math.sin(nx * 7 + nz * 5 + ny * 6)))) {
         const tone = new THREE.Color(...bloom.colour).multiplyScalar(range(vineTone, 0.7, 1.35));
         place(bloom.share > 0.3 ? bractS : flowerS, px, y, pz, vineTone() * 6, vineTone() * 6, vineTone() * 6, range(vineTone, 0.05, 0.075), tone);
-      } else place(leafS, px, y, pz, Math.acos(u) + range(vineTone, -0.9, 0.9), Math.atan2(nx, nz) + range(vineTone, -0.9, 0.9), range(vineTone, -0.9, 0.9), range(vineTone, 0.07, 0.12), green(vineTone, 0));
+      } else place(leafS, px, y, pz, Math.acos(u) + range(vineTone, -0.9, 0.9), Math.atan2(nx, nz) + range(vineTone, -0.9, 0.9), range(vineTone, -0.9, 0.9), range(vineTone, 0.08, 0.135), green(vineTone, 0));
     }
     obstacles.push({ x, z, r: Math.min(a, b) * 0.8 });
   }

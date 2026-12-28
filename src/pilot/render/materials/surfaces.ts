@@ -1008,7 +1008,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   if (!middle && plan.r > 0.12 && plan.r < 0.45) kind = 5.0;
   // North pool, east side and south-west corner (areas/NP2/plan.ts).
   bool sideTurf = false;
-  if (abs(wp.y) < .001 && p.y > 7. && p.y < 35. && (p.x < -179. || p.x > -163.5) && p.x < -149. && p.x > -195.) {
+  if (abs(wp.y) < .001 && p.y > 7. && p.y < 35. && (p.x < -177.5 || p.x > -163.5) && p.x < -149. && p.x > -195.) {
 ${northSides.map(({ ring, stone }) => `    { bool inside = false;
 ${ring.map(([x, z], i) => { const [a, b] = ring[(i + ring.length - 1) % ring.length]; return `      if ((${gl(z)} > p.y) != (${gl(b)} > p.y) && p.x < ${gl(+((a - x) / (b - z || 1e-6)).toFixed(5))}*(p.y-${gl(z)})+${gl(x)}) inside = !inside;`; }).join("\n")}
       if (inside && kind < 4.5 && kind != 3.) { kind = ${stone ? "5." : "4."}; ${stone ? "edgeD = .3;" : "sideTurf = true;"} } }`).join("\n")}

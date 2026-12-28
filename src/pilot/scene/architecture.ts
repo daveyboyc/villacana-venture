@@ -1519,8 +1519,12 @@ function range01(r: Rng): number {
 /** Flat roof with a painted parapet and coping (the white flat-roofed houses of IMG_2204). */
 function parapet(B: Builders, e: EdgeInfo): void {
   const box = edgeBox(e);
-  box(B.stucco, -0.02, e.len + 0.02, -0.22, 0, e.H, e.H + 0.55);
+  // Lap the wall below by 20 mm: butted at the same height, sky shows through the joint in single pixels.
+  box(B.stucco, -0.02, e.len + 0.02, -0.22, 0, e.H - 0.02, e.H + 0.55);
   box(B.painted, -0.04, e.len + 0.04, -0.25, 0.04, e.H + 0.55, e.H + 0.62);
+  // The coping overhangs, and boxes have no underside.
+  const at = (u: number, o: number): P2 => [e.p[0] + e.d[0] * u + e.n[0] * o, e.p[1] + e.d[1] * u + e.n[1] * o];
+  B.painted.horizontal([at(-0.04, -0.25), at(e.len + 0.04, -0.25), at(e.len + 0.04, 0.04), at(-0.04, 0.04)], e.H + 0.55, false);
 }
 
 /** Overhanging pantile roof pitched back from the facade top: timber rafter tails under the eave, a fascia row of
