@@ -90,3 +90,9 @@ PATIO=1 FOLIAGE_STATS=1 WATER_SWEEP=1 QUALITY=balanced TIMES=midday,golden \
   VIEWS=hedge,patioLeaves,yucca,NP6,NP5,NP7,stair,H10,H8,H17,deckLow,ladderEast,H6pilot,H6 \
   node scripts/pilot_H1.cjs /tmp/north-main-balanced
 ```
+
+### Gate review follow-up
+
+The production patio apron and the adjoining ground now use the same world-space stone pattern. Relative to the gateway, the finish fades back to the pool path between 8.5 and 9.48 m. The hedge follows the curved bed with an estimated 9–60 cm lateral correction to the pilot planting. The surface wear, stair-edge shading, hedge profile and stem shapes remain provisional. IMG_3169 and IMG_3170 inform the gate, with IMG_2974 for the lane. No mapped outline or level changed.
+
+The pilot lighting pipeline also changes the strength of edge darkening across Afterlight. Midday courtyard exposure follows the reconstructed surfaces, and the Performance preset approximates shade under the yucca crown. Existing porch shading, white walls, the mapped stair flights and production route joins are retained.

@@ -1565,8 +1565,8 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   } else if (kind > 4.5) {
     // IMG_3169/3170. Match the overlapping apron exactly where it
     // flares towards the patio. Fade back before the pool path fork.
-    float apron = abs(wp.y)<.001 ? smoothstep(.14,.28,-garden)
-      *(1.-smoothstep(7.45,8.43,-garden))*(1.-smoothstep(1.95,2.75,abs(gateSide))) : 0.;
+    float apron = abs(wp.y)<.001 ? smoothstep(.08,.15,-garden)
+      *(1.-smoothstep(8.5,9.48,-garden))*(1.-smoothstep(1.95,2.75,abs(gateSide))) : 0.;
     if (apron>0.) {
       c=gateStone(p,g_fw,0.,rough,h);
       if (apron<1.) {

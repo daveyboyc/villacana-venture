@@ -123,6 +123,8 @@ export function plantGatewayPatio(beds: Beds) {
     }
   }
 
+  // The folded hedge batch includes the photographed pair of twisted leaders.
+  if (beds.foldedHedges) return;
   // Old climber up the wall beside the doors: bare forked wood, a few leaves and magenta bracts (IMG_3170, IMG_3167).
   {
     const rng = mulberry32(3167), bay = bays.find((b) => { const [s, c] = toLocal(b.frame, ...(climber.at as P2)); return s > 0 && s < b.length && Math.abs(c) < 0.6; })!;
