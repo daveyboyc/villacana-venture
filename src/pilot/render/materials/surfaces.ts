@@ -8,6 +8,7 @@ import { limits } from "../../scene/surfaceTable";
 import type { groundUniforms } from "../../scene/b0Ground";
 import { frontageTiles } from "../../areas/MP2/tiles";
 import { cervantes, cervantesGLSL, eva, gl, stoneGLSL } from "./paving";
+import { groundPatches as northSides } from "../../areas/NP2/plan";
 import { north, poolMask, poolLookup, type PoolPlan } from "../../scene/poolPlan";
 import * as THREE from "three";
 import { pilotMaterial } from "./common";
@@ -1006,6 +1007,13 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
   }
   if (!middle && plan.g > 0.12 && kind < 0.5) kind = 4.0;
   if (!middle && plan.r > 0.12 && plan.r < 0.45) kind = 5.0;
+  // North pool, east side and south-west corner (areas/NP2/plan.ts).
+  bool sideTurf = false;
+  if (abs(wp.y) < .001 && p.y > 7. && p.y < 35. && (p.x < -179. || p.x > -163.5) && p.x < -149. && p.x > -195.) {
+${northSides.map(({ ring, stone }) => `    { bool inside = false;
+${ring.map(([x, z], i) => { const [a, b] = ring[(i + ring.length - 1) % ring.length]; return `      if ((${gl(z)} > p.y) != (${gl(b)} > p.y) && p.x < ${gl(+((a - x) / (b - z || 1e-6)).toFixed(5))}*(p.y-${gl(z)})+${gl(x)}) inside = !inside;`; }).join("\n")}
+      if (inside && kind < 4.5 && kind != 3.) { kind = ${stone ? "5." : "4."}; ${stone ? "edgeD = .3;" : "sideTurf = true;"} } }`).join("\n")}
+  }
   float westDistance = 10.;
   float westWear = 0.;
   // IMG_2206. Retain the recorded 1.30 m path width perpendicular
@@ -1591,6 +1599,7 @@ PS pilotSurface(vec3 wp, vec2 uv, vec3 wn){
     float westTurf = smoothstep(-191.,-188.,p.x)*(1.-smoothstep(-179.,-178.,p.x))
       *smoothstep(9.,12.,p.y)*(1.-smoothstep(26.,28.,p.y));
     gardenTurf = max(gardenTurf,westTurf);
+    if (sideTurf) gardenTurf = 1.;
     if (gardenTurf>0. && abs(wp.y)<.001) {
       // Rotate the scales independently. Attenuate fine detail in distant
       // or grazing views using the ground footprint computed before branching.

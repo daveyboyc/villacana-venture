@@ -13,7 +13,7 @@ import { middleDeck } from "./poolPlan";
 import { checkpoint, replaceBeds, replaceFront } from "../areas/W1/plan";
 import { poolWestFront } from "../areas/MP1/westFronts";
 import { claimFront } from "../areas/NP1";
-import { northFront } from "../areas/NP2/plan";
+import { flatRoofed, northFront } from "../areas/NP2/plan";
 import { westBed as gatewayBed } from "../areas/NP1/plan";
 import garden from "../../../data/cervantes_garden_door.json";
 import north from "../../../data/elena_north.json";
@@ -1663,7 +1663,8 @@ export function buildArchitecture(M: Mats): Architecture {
     }
     B.stucco.seed = (hashString(String(cx.toFixed(1))) % 997) / 997;
     // roof type per mass: barrel-tile pitched eaves all round, or a flat roof behind a parapet
-    const pitched = mulberry32(hashString(cx.toFixed(1) + "/" + cz.toFixed(1)))() < 0.62;
+    const flat = flatRoofed(poly[0].slice(0, -1) as P2[]);
+    const pitched = !flat && mulberry32(hashString(cx.toFixed(1) + "/" + cz.toFixed(1)))() < 0.62;
     const rings = poly.map((r, i) => {
       const ring = (r as P2[]).slice(0, -1);
       const area = signedArea(ring);
@@ -1768,7 +1769,7 @@ export function buildArchitecture(M: Mats): Architecture {
         }
         if (belowGallery || ring !== rings[0]) {
           /* courtyard holes keep plain walls */
-        } else if (west || side || creamPorch(e) || greyShadeHost(e) || westParapet(e) || westIronBay(e)) {
+        } else if (west || side || flat || creamPorch(e) || greyShadeHost(e) || westParapet(e) || westIronBay(e)) {
           parapet(B, e); // the photos show flat white tops round the west of the pool
         } else if (pitched || kind === "lane" || kind === "pool") {
           if (len > 0.8) eave(B, e, depth / 2 - 0.05);

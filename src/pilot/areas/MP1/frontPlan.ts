@@ -33,6 +33,10 @@ export interface Front {
   bay?: { from: number; to: number; top: number };
   /** Timber balcony on posts that carry the roof, over the doors below. */
   balcony?: { from: number; to: number; floor: number; depth: number };
+  /** Porch: two columns and a deep moulded beam, open below. */
+  porch?: { from: number; to: number; beam: number; top: number; depth: number };
+  /** Raised plaster strips: [from, to, bottom, top, out]. A top of 0 runs to the roof. */
+  strips?: number[][];
   confidence: "photographed" | "estimated" | "inferred";
   evidence: string[];
 }

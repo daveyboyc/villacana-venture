@@ -36,7 +36,8 @@ const fronts: Front[] = [
       { u: 6.05, width: 0.85, y: 4, top: 5.35, kind: "shutters" },
       { u: 7.3, width: 0.85, y: 4, top: 5.35, kind: "shutters" },
     ],
-    bay: { from: 0.5, to: 4, top: 4.4 },
+    porch: { from: 0.35, to: 4.1, beam: 3.2, top: 4.35, depth: 0.7 },
+    strips: [[4.6, 4.85, 0, 0, 0.07], [6.6, 6.75, 3.95, 5.25, 0.09]],
     lamps: [[5.2, 1.9], [8.2, 1.85]], confidence: "estimated", evidence: east,
   },
   {
@@ -64,9 +65,13 @@ const fronts: Front[] = [
       { u: 0.95, width: 0.9, y: 3.15, top: 5.1, kind: "shutters", rail: true },
       { u: 6.3, width: 0.85, y: 3.15, top: 5.1, kind: "shutters", rail: true },
     ],
-    lamps: [], confidence: "estimated", evidence: ["IMG_2206.jpg"],
+    strips: [[0, 0.22, 0, 0, 0.06], [2.25, 2.5, 0, 0, 0.06], [8.58, 8.82, 0, 0, 0.06]],
+    lamps: [[2, 1.75], [4.35, 1.75]], confidence: "estimated", evidence: ["IMG_2206.jpg"],
   },
 ];
+
+/** The west house has a flat roof behind a plain white parapet all round (IMG_2206). */
+export const flatRoofed = (ring: P2[]) => ring.some((p, i) => { const f = northFront(p, ring[(i + 1) % ring.length]); return f && f !== "open" && f.front.id === "north-pool-west-front"; });
 
 /** The mapped outline of the balcony, round its three outer walls. */
 const projection: P2[] = [[-156.05, 16.44], [-156.79, 16.88], [-154.74, 20.31], [-153.87, 19.79]];
@@ -90,8 +95,8 @@ const E0: P2 = [-160.67, 8.75], E1: P2 = [-151.61, 23.59], el = Math.hypot(E1[0]
 const ex = (E1[0] - E0[0]) / el, ez = (E1[1] - E0[1]) / el;
 const eastAt = ([u, v]: number[]): P2 => [E0[0] + ex * u - ez * v, E0[1] + ez * u + ex * v];
 const eastTurn = Math.atan2(ez, ex);
-export const eastPatio = [[0.4, -0.1], [17.2, -0.1], [17.2, 2.4], [15.6, 3], [9.8, 2.95], [4.2, 2.95], [0.4, 2.75]].map(eastAt);
-export const eastLawn = [[0.6, 2.6], [17.2, 2.2], [17.2, 4.1], [9.8, 4.4], [0.6, 4.1]].map(eastAt);
+const eastPatio = [[0.4, -0.1], [17.2, -0.1], [17.2, 2.4], [15.6, 3], [9.8, 2.95], [4.2, 2.95], [0.4, 2.75]].map(eastAt);
+const eastLawn = [[0.4, 2.6], [17.2, 2.2], [17.2, 5.2], [0.4, 4.3]].map(eastAt);
 
 // ---- South-west corner
 
@@ -103,11 +108,16 @@ export const patioWalls = [
   { from: [-184, 29.8] as P2, to: [-183.3, 30.08] as P2, gate: undefined },
   { from: [-183.3, 30.08] as P2, to: [-180.5, 34.15] as P2, gate: data.gates.find((g) => g.id === "west-patio-gate-2")! },
 ];
-export const westPaving: P2[] = [[-194.4, 25.05], [-190, 32.5], [-187.12, 32.3], [-187.12, 29.9], [-190.6, 25.05]];
-/** Grass from the stone path to the hedge and the patio wall. */
-export const southLawns: P2[][] = [
-  [[-190.2, 25.05], [-188.1, 25], [-187, 25.9], [-186.2, 27], [-184.3, 28.65], [-182.5, 28.95], [-181.2, 29.4], [-183.4, 29.95], [-184, 29.7], [-186.9, 29.65], [-187.3, 29.75]],
-  [[-183.1, 29.65], [-180.3, 29.65], [-179.95, 31.4], [-180.35, 34.1]],
+/**
+ * Grass and broken stone, picked by the one ground material (render/materials/surfaces.ts) so they join the lawn and
+ * paths already there without a seam. Existing stone always wins. IMG_2208 shows the stone path to the east gate.
+ */
+export const groundPatches: { stone: boolean; ring: P2[] }[] = [
+  { stone: false, ring: eastLawn },
+  { stone: false, ring: [[-190.8, 25], [-186.6, 25.2], [-184, 28], [-181, 29.3], [-179.6, 29.3], [-179.6, 31.4], [-180.35, 34.2], [-183.3, 30.1], [-184, 29.85], [-187, 29.8], [-187.1, 32.3], [-189, 32.3]] },
+  { stone: true, ring: eastPatio },
+  { stone: true, ring: [[-194.4, 25.05], [-190, 32.5], [-187, 32.4], [-187, 29.8], [-188.6, 28.6], [-190.7, 25.05]] },
+  { stone: true, ring: [[-182.72, 30.75], [-181.2, 30.2], [-179.7, 29.9], [-179.7, 31.2], [-181, 31.35], [-182.1, 31.75]] },
 ];
 
 export interface Piece { kind: string; at: P2; angle: number; chairs?: number; color?: string; closed?: boolean; dark?: boolean }
@@ -131,14 +141,19 @@ export const hedges = [
   ...[[3.35, 5.6], [7.75, 9.95], [10.75, 13.8]].map(([a, b]) => ({ from: eastAt([a, 2.15]), to: eastAt([b, 2.15]), height: 1.5, depth: 0.85 })),
   { from: [-190, 25.75] as P2, to: [-187.65, 29.2] as P2, height: 1.15, depth: 0.7 },
 ];
-export const shrubs = [
-  { at: [-181.85, 33.55] as P2, radius: 0.75, height: 2.3 }, // np-near-block-creeper
-  { at: [-182.5, 29.9] as P2, radius: 0.45, height: 1.05 }, // np-plumbago-bed
+/** Loose mounds of leaf, each [x, z, half width along x, half width along z, height], with the share and colour of flowers. */
+export const mounds: { bloom?: { colour: [number, number, number]; share: number }; at: number[][] }[] = [
+  // np-near-block-creeper: a tall, uneven mass against the near house and the patio wall (IMG_2206, IMG_2208).
+  { at: [[-182, 33.8, 0.85, 0.75, 2.3], [-182.8, 34.5, 0.75, 0.7, 2.6], [-181.35, 33, 0.55, 0.5, 1.5]] },
+  // west-patio-bougainvillea: it spills over the corner of the patio wall to the ground.
+  { bloom: { colour: [0.6, 0.03, 0.29], share: 0.6 }, at: [[-183.6, 30, 0.9, 0.5, 2.25], [-184.5, 29.85, 0.6, 0.4, 2]] },
+  // Pale blue plumbago at its foot, and np-plumbago-bed the other side of the gate.
+  { bloom: { colour: [0.36, 0.45, 0.84], share: 0.13 }, at: [[-182.85, 30.15, 0.36, 0.34, 1.05], [-181.4, 32.35, 0.42, 0.42, 1.35]] },
 ];
 /** Pruned hard in IMG_3168, so the crowns are kept small. */
 export const trees = [
-  { at: eastAt([5.2, 2.85]), height: 4.2, crown: 1.7 },
-  { at: eastAt([15.9, 2.75]), height: 4.2, crown: 1.7 },
+  { at: eastAt([5.2, 2.85]), height: 4.2, crown: 1.7, pollard: true },
+  { at: eastAt([15.9, 2.75]), height: 4.2, crown: 1.7, pollard: true },
 ];
 /** A generated palm stood where the walled patio is. */
 export const clearOfPalms = (x: number, z: number) => x > -188 && x < -180 && z > 29 && z < 38;
@@ -149,13 +164,19 @@ const climb = (at: P2, o: P2, base: number, top: number, spread: number, leaves:
     const side = i % 2 ? 0.16 : -0.08;
     return [at[0] + o[0] * 0.08 - o[1] * side, base + (top - base) * t, at[1] + o[1] * 0.08 + o[0] * side];
   }),
-  out: o, spread, leaves, pink,
+  out: o, spread, leaves, pink, stem: 1.3,
+});
+/** A woody stem through points given in metres along the east front, out from it and up. */
+const trained = (points: number[][], spread: number, leaves: number) => ({
+  path: points.map(([u, v, y]): [number, number, number] => { const [x, z] = eastAt([u, v]); return [x, y, z]; }),
+  out: face, spread, leaves, pink: 0, stem: 2,
 });
 export const vines = [
-  climb([-183.35, 29.95], [0.5, -0.86], 0.9, 2.4, 0.95, 1300, 0.6), // west-patio-bougainvillea
-  climb([-193.36, 26.84], [0.86, -0.51], 0.1, 3.0, 0.5, 520, 0), // IMG_2206: between the west doors
-  climb(eastAt([0.75, 0]), face, 0.1, 3.1, 0.5, 420, 0),
-  climb(eastAt([3.75, 0]), face, 0.1, 3, 0.5, 420, 0),
-  climb(eastAt([8.6, 0]), face, 0.1, 2.9, 0.6, 520, 0.06),
-  climb(eastAt([15.9, 0]), face, 0.1, 2.6, 0.7, 600, 0),
+  climb([-193.36, 26.84], [0.86, -0.51], 0.1, 3.0, 0.42, 1100, 0), // IMG_2206: between the west doors
+  climb([-191.9, 29.3], [0.86, -0.51], 0.1, 3.3, 0.42, 1100, 0),
+  // IMG_3168: two old vines trained up the porch columns and across under its beam.
+  trained([[0.95, 0.75, 0], [0.8, 0.8, 0.9], [0.95, 0.8, 1.9], [1.35, 0.8, 2.7], [2.2, 0.8, 3.05], [3.1, 0.8, 2.85]], 0.34, 1500),
+  trained([[3.6, 0.75, 0], [3.75, 0.8, 1], [3.6, 0.8, 1.9], [3.7, 0.8, 2.7], [3.2, 0.8, 3.0]], 0.3, 900),
+  climb(eastAt([8.6, 0]), face, 0.1, 2.9, 0.42, 1100, 0.04),
+  climb(eastAt([15.9, 0]), face, 0.1, 2.6, 0.42, 900, 0),
 ];
