@@ -1,0 +1,307 @@
+{
+  "errors": [],
+  "P2": {
+    "xyz": [
+      -120.7,
+      1.9951051452253092,
+      230
+    ],
+    "yaw": 228.99999999999997,
+    "pitch": -6,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "coast",
+    "frames": 5,
+    "moving": false
+  },
+  "gate-out": {
+    "xyz": [
+      -126.39842196096913,
+      1.80456401677867,
+      235.19658624538354
+    ],
+    "yaw": 228.99999999999997,
+    "pitch": -6,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "coast",
+    "frames": 33,
+    "moving": false
+  },
+  "gate-back": {
+    "xyz": [
+      -119.66587997776209,
+      2.0168514956402452,
+      229.47181579479184
+    ],
+    "yaw": 49,
+    "pitch": -6,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "coast",
+    "frames": 65,
+    "moving": false
+  },
+  "arcade": {
+    "xyz": [
+      -120.92,
+      2.064872052708105,
+      216.71
+    ],
+    "yaw": 58,
+    "pitch": -5,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "coast",
+    "frames": 70,
+    "moving": false
+  },
+  "lip": {
+    "xyz": [
+      -120.92,
+      2.0640942908094098,
+      216.71
+    ],
+    "yaw": 238,
+    "pitch": -36,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "coast",
+    "frames": 76,
+    "moving": false
+  },
+  "egress": {
+    "xyz": [
+      -124.68383695086955,
+      2.2505511485944414,
+      219.05607089604098
+    ],
+    "yaw": 238,
+    "pitch": -36,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "coast",
+    "frames": 97,
+    "moving": false
+  },
+  "return": {
+    "xyz": [
+      -120.92096055882239,
+      2.0826446082350705,
+      216.71732824894698
+    ],
+    "yaw": 238,
+    "pitch": -36,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "coast",
+    "frames": 118,
+    "moving": false
+  },
+  "D2": {
+    "xyz": [
+      -194.62,
+      2.4660489956230953,
+      82.22
+    ],
+    "yaw": 153.53,
+    "pitch": -8,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "elena",
+    "frames": 5,
+    "moving": false
+  },
+  "aisle": {
+    "xyz": [
+      -192.78779113018368,
+      2.4750061813400372,
+      85.90861731295718
+    ],
+    "yaw": 153.53,
+    "pitch": -8,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "elena",
+    "frames": 27,
+    "moving": false
+  },
+  "back": {
+    "xyz": [
+      -194.58859020828984,
+      2.4681180965207328,
+      82.28148719164881
+    ],
+    "yaw": 153.53,
+    "pitch": -8,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "elena",
+    "frames": 48,
+    "moving": false
+  },
+  "fence": {
+    "xyz": [
+      -196.21420809420528,
+      2.4690048318266022,
+      83.1238161955554
+    ],
+    "yaw": 153.53,
+    "pitch": -8,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "elena",
+    "frames": 67,
+    "moving": false
+  },
+  "fence2": {
+    "xyz": [
+      -196.2142509246565,
+      2.466443232040668,
+      83.12383752203728
+    ],
+    "yaw": 153.53,
+    "pitch": -8,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "elena",
+    "frames": 83,
+    "moving": false
+  },
+  "release": {
+    "xyz": [
+      -193.95123391757795,
+      2.4873225406872645,
+      81.99701794048853
+    ],
+    "yaw": 153.53,
+    "pitch": -8,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "elena",
+    "frames": 99,
+    "moving": false
+  },
+  "D2R": {
+    "xyz": [
+      -174.072065,
+      2.4260455274297863,
+      123.487328
+    ],
+    "yaw": 333.53,
+    "pitch": -9,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "elena",
+    "frames": 105,
+    "moving": false
+  },
+  "D2R-out": {
+    "xyz": [
+      -175.53823431409643,
+      2.43358603067384,
+      120.53633859820276
+    ],
+    "yaw": 333.53,
+    "pitch": -9,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "elena",
+    "frames": 123,
+    "moving": false
+  },
+  "D2R-back": {
+    "xyz": [
+      -174.07685441551217,
+      2.4396154986402205,
+      123.4849961948343
+    ],
+    "yaw": 333.53,
+    "pitch": -9,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "elena",
+    "frames": 141,
+    "moving": false
+  },
+  "D2E": {
+    "xyz": [
+      -171.9,
+      2.4267272612298654,
+      123.35
+    ],
+    "yaw": 59,
+    "pitch": -16,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "elena",
+    "frames": 147,
+    "moving": false
+  },
+  "D2E-out": {
+    "xyz": [
+      -169.07924885589003,
+      2.4485784237474135,
+      121.64665084331811
+    ],
+    "yaw": 59,
+    "pitch": -16,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "elena",
+    "frames": 166,
+    "moving": false
+  },
+  "D2E-back": {
+    "xyz": [
+      -171.57389001087122,
+      2.4347212932057,
+      123.15320036492248
+    ],
+    "yaw": 59,
+    "pitch": -16,
+    "fov": 78,
+    "time": "midday",
+    "quality": "performance",
+    "walkable": true,
+    "region": "elena",
+    "frames": 184,
+    "moving": false
+  }
+}

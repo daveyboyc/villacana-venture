@@ -24,6 +24,8 @@ Updated 27 December 2026. The coordinator is not scheduled yet.
 
 - [#559 · Calle Eva](coverage/areas/eva/README.md) — The east gate overlooks empty lawn until the middle pool loads. The west ramp towards Patricia stops short and allows retreat.
 
+- [#558 · Pintor Dalí](coverage/areas/dali/README.md) — Both parking loops work, but the road continues past walkable ground. The ground changes by about 27 cm where the south arcade meets the turning area.
+
 ## Being worked on
 
 | Piece | Area | Where | State |
