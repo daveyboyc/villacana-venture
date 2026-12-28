@@ -118,7 +118,7 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 
 ## Notes
 
-[Delivery and automatic intake](WORKFLOW.md#notes-from-dave) · #609. All nine uploads are present through 1263fd80. [#700](https://github.com/daveyboyc/villacana-venture/pull/700) owns the three latest checks. Keep their camera evidence separate from Main Pool.
+[Delivery and automatic intake](WORKFLOW.md#notes-from-dave) · #609 and #691. All three recovered notes reached GitHub on 28 December. Check #700 for independent results and live delivery. Delivery commits for notes 7–9 are 1263fd80, 018deaa and 013d865 respectively.
 
 | # | Note | Said | State |
 |---|---|---|---|
@@ -128,9 +128,9 @@ The [earlier handover branch](https://github.com/daveyboyc/villacana-venture/com
 | 4 | `2026-12-23T12-33-41Z_elena-north_6gs1` | Sync test only | Closed, no change asked for |
 | 5 | `2026-12-24T20-22-45Z_elena-north_6ew7` | Why is the top of the entrance floating? | Closed: the top rests on full piers and side walls. Verifier compared the same view, `after-note-5.jpg` |
 | 6 | `2026-12-24T20-23-47Z_elena-north_fklb` | The model does not match Afterlight; it should be its clay version | Independently reviewed at the saved camera in [#538](reviews/elena-north-notes/README.md). Base still has sparser planting and a simpler lamp bracket. The portal wall lantern and grille follow shared Afterlight positions. New grilles flank the entrance and low planting fills the returns. Wider parity remains open. |
-| 7 | `2026-12-26T11-32-00Z_elena-north_5o2l` | Plant in doorway wall | [#697](https://github.com/daveyboyc/villacana-venture/issues/697) · receipt 1263fd80 · north entrance |
-| 8 | `2026-12-27T09-36-30Z_elena-south_iwcw` | Plants through kerb | [#698](https://github.com/daveyboyc/villacana-venture/issues/698) · receipt 018deaa · south planter |
-| 9 | `2026-12-28T12-57-44Z_cervantes_ku63` | Soil protruding through wall | [#699](https://github.com/daveyboyc/villacana-venture/issues/699) · receipt 013d865 · reverse angle of south planter |
+| 7 | `2026-12-26T11-32-00Z_elena-north_5o2l` | Plant through the entrance wall | #697 · Recheck both jambs and the first step against the older preview and IMG_2459. |
+| 8 | `2026-12-27T09-36-30Z_elena-south_iwcw` | Planting outside the container | #698 · Check the narrow kerb strip and nearby beds from both saved angles. |
+| 9 | `2026-12-28T12-57-44Z_cervantes_ku63` | Mounds crossing the kerb | #699 · The Cervantes label is the nearest anchor. The camera faces the same Elena south bed as #698. |
 
 ## Known shortfalls in live Afterlight areas
 
